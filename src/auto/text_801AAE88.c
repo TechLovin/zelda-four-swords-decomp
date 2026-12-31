@@ -13,3 +13,23 @@ typedef struct UnkActor_801AAE88 {
 
 void fn_801AAF44(UnkActor_801AAE88* self);
 void fn_801AB6A8(UnkActor_801AAE88* self);
+
+void fn_801AAE88(UnkActor_801AAE88* self) {
+    s32 i;
+
+    switch (self->unk_0x254) {
+        case 0:
+        case 2:
+            fn_801AB6A8(self);
+            break;
+        case 1:
+        case 3:
+            fn_801AAF44(self);
+            break;
+    }
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x234[i] > 0) {
+            self->unk_0x234[i]--;
+        }
+    }
+}

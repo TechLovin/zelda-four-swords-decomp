@@ -1055,6 +1055,22 @@ typedef struct TRKEvent {
     /* 0x08 */ s32 msgBufID;
 } TRKEvent; // size 0xC
 
+typedef struct TRKEventQueue {
+    /* 0x00 */ u32 mutex;
+    /* 0x04 */ s32 count;
+    /* 0x08 */ s32 first;
+    /* 0x0C */ TRKEvent events[2];
+    /* 0x24 */ u32 eventID;
+} TRKEventQueue; // size 0x28
+
+extern TRKEventQueue lbl_804B6698; // gTRKEventQueue
+
+extern void* fn_80003488(void* dst, const void* src, u32 n); // TRK_memcpy
+extern s32 fn_800618C0(void);        // TRKTerminateSerialHandler
+extern s32 fn_80063500(void* mutex); // TRKReleaseMutex
+extern s32 fn_80063508(void* mutex); // TRKAcquireMutex
+extern s32 fn_80063510(void* mutex); // TRKInitializeMutex
+
 extern BOOL lbl_804B8090[]; // IsTRKConnected (one BOOL in .bss; unsized so it isn't addressed as small data)
 
 extern void* memset(void* dst, int val, u32 n);

@@ -53,6 +53,23 @@ static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
 }
 
 extern f32 lbl_80539D40[]; /* __float_max */
+extern "C" u8 fn_801F75B4(UnkManager_801F75B4* self, s32 arg1, const UnkRect_801F75B4* rect) {
+    UnkActor_801F75B4* actor;
+    s32 i;
+    BOOL result = TRUE;
+    s32 actorCount = getCount(self);
+
+    for (i = 0; i < actorCount; i++) {
+        actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C == true && arg1 == actor->unk_0x004 && actor->unk_0x1A8 == 1 &&
+            rect->isInside(actor->mPosition) == true) {
+            result = FALSE;
+            break;
+        }
+    }
+    return result;
+}
+
 extern "C" s32 fn_801F7664(UnkManager_801F75B4* self, const Vec2f* pos, f32* outDistance) {
     UnkActor_801F75B4* actor;
     s32 i;

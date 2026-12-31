@@ -12,3 +12,17 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern const s32 lbl_8046C850[4]; // parameter shifts: 22, 17, 12, 7
+
+void fn_802AA0B8(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x234 = self->unk_0x90 & 0x1F;
+    if (self->unk_0x234 != 5) {
+        self->unk_0x230 = 0;
+    } else {
+        self->unk_0x230 = 7;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x244[i] = (self->unk_0x90 >> lbl_8046C850[i]) & 0x1F;
+    }
+}

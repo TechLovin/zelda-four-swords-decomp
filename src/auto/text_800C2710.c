@@ -2564,10 +2564,6 @@ J3DMaterialAnm* fn_800C774C(J3DMaterialAnm* self, s16 flag) {
 }
 
 extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
-void dtor_800C781C(void); /* J3DMatColorAnm::~J3DMatColorAnm */
-void dtor_800C7858(void); /* J3DTexMtxAnm::~J3DTexMtxAnm */
-void dtor_800C7894(void); /* J3DTexNoAnm::~J3DTexNoAnm */
-void dtor_800C78DC(void); /* J3DTevColorAnm::~J3DTevColorAnm */
 void dtor_800C7918(void); /* J3DTevKColorAnm::~J3DTevKColorAnm */
 void fn_8003F648(void); /* PPCSync */
 void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */

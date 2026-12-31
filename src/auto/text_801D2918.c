@@ -59,7 +59,7 @@ static inline f32 Vec2f_LengthSq(const Vec2f* v) {
 static inline void Vec2f_Normalize(Vec2f* v) {
     f32 lengthSq = Vec2f_LengthSq(v);
 
-    if (!(lengthSq <= lbl_8053F058 * lbl_80539D44[0])) {
+    if (!(lengthSq <= lbl_8053F058 * FLT_EPSILON)) {
         Vec2f_Scale(v, invSqrt(lengthSq));
     }
 }

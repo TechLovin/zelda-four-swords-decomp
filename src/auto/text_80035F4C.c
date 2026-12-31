@@ -392,6 +392,31 @@ extern "C" JASTrack* fn_8003626C(JASTrack* track, s16 shouldDelete) {
     }
     return track;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80036310(JASTrack* track, u32 count) {
+    track->mChannelMgrCount = 1;
+    for (u32 i = 1; i < count; i++) {
+        if (track->mChannelMgrs[i] == NULL) {
+            track->mChannelMgrs[i] = newChannelMgr(track);
+            if (track->mChannelMgrs[i] == NULL) {
+                return;
+            }
+        }
+        track->mChannelMgrCount++;
+    }
+    for (u32 i = track->mChannelMgrCount; i < 4; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr != NULL) {
+            freeChannelMgr(mgr);
+            track->mChannelMgrs[i] = 0;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -741,13 +766,28 @@ extern "C" void fn_800879A0(TNodeLinkList* list, TLinkListNode* node); /* TNodeL
 struct TTrackLinkList : public TNodeLinkList {
     struct iterator : public TNodeLinkList::iterator {
         explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
+
+        iterator& operator++() {
+            TNodeLinkList::iterator::operator++();
+            return *this;
+        }
+        JASTrack& operator*() const { return *Element_toValue(mNode); }
+        friend bool operator==(iterator a, iterator b) {
+            return (TNodeLinkList::iterator&)a == (TNodeLinkList::iterator&)b;
+        }
     };
 
     static TLinkListNode* Element_toNode(JASTrack* element) { return &element->mNode; }
+    static JASTrack* Element_toValue(TLinkListNode* node) { return (JASTrack*)((u8*)node - 0x248); }
 
+    iterator begin() {
+        return iterator(TNodeLinkList::begin());
+    }
     iterator end() {
         return iterator(TNodeLinkList::end());
     }
+
+    void Remove(JASTrack* element) { fn_800879A0(this, Element_toNode(element)); }
 
     iterator Insert(iterator pos, JASTrack* element) {
         return iterator(fn_80087950(this, pos, Element_toNode(element)));

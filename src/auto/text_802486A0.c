@@ -24,6 +24,7 @@ static inline s32 getGroupNum(UnkPlayer* player, s32 index) {
     s32 self;
     s32 count = 0;
     s32 i;
+    s32 playerIndex = player->mIndex;
 
     for (i = 0; i < 4; i++) {
         if (i == index) {
@@ -49,7 +50,9 @@ static inline s32 getGroupNum(UnkPlayer* player, s32 index) {
 
 /* Mode of the player's group, 5 when the player is alone. */
 s32 fn_802486A0(UnkPlayer* player) {
-    if (getGroupNum(player, player->mIndex) <= 1) {
+    s32 index = player->mIndex;
+
+    if (getGroupNum(player, index) <= 1) {
         return 5;
     }
     if (player->mLeader >= 0) {

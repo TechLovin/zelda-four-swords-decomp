@@ -5430,7 +5430,7 @@ extern "C" void fn_800DD148(J3DPEBlockFogOff* self, J3DPEBlock* block) {
     case 'PEFG':
     case 'PEFL':
         self->mAlphaComp = *block->getAlphaComp();
-        self->mBlend = *block->getBlend();
+        *(u32*)&self->mBlend = *(const u32*)block->getBlend();
         self->mZMode = *block->getZMode();
         self->mZCompLoc = block->getZCompLoc();
         break;

@@ -102,7 +102,9 @@ typedef struct J3DMaterialInitData {
     /* 0x094 */ u8 unk_0x94[0x28];
     /* 0x0BC */ u16 mTevOrderIdx[16];
     /* 0x0DC */ u16 mTevColorIdx[4];
-    /* 0x0E4 */ u8 unk_0xE4[0x62];
+    /* 0x0E4 */ u8 unk_0xE4[0x40];
+    /* 0x124 */ u16 mTevSwapModeTableIdx[4];
+    /* 0x12C */ u8 unk_0x12C[0x1A];
     /* 0x146 */ u16 mAlphaCompIdx;
     /* 0x148 */ u16 mBlendIdx;
     /* 0x14A */ u16 mNBTScaleIdx;

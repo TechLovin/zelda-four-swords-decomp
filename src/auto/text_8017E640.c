@@ -35,6 +35,11 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 
+void fn_8017EAB4(UnkStruct_8017EAB4* self) {
+    self->unk_0xF4 |= 1;
+    self->unk_0x24 = 1;
+}
+
 void fn_8017EADC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;

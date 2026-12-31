@@ -1564,6 +1564,8 @@ void fn_8008C390(JUTException* self) {
     self->mFrameMemory = object;
 }
 
+#pragma dont_inline reset
+
 JUTErrorHandler fn_8008C484(JUTErrorHandler callback) {
     JUTErrorHandler previous = lbl_8053A904;
 

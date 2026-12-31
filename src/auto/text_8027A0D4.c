@@ -29,3 +29,12 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 void fn_8024F0E8(UnkActor* self, s32 arg1);
+
+void fn_8027A0D4(UnkActor* self) {
+    self->unk_0x0458 = 0;
+    if (self->mEffect == NULL) {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x565, 0, -1, NULL, self->unk_0x130C, 1, lbl_8054029C);
+    }
+    fn_801F9484(fn_801F856C(), 'PEFF', self->mLayer, &self->mPos, (self->mParams & 3) | 0x10, -1, -1);
+    fn_8024F0E8(self, 0x2002A);
+}

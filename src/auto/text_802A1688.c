@@ -79,14 +79,15 @@ static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer,
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type) {
+void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type) {
     UnkVec2_80226AE0 tilePos;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer);
     self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
     if (self->mTile == 0x81) {
+        u32 soundId;
+
         if (type != 'SBAL') {
             setTile(lbl_8053AC98, pos, layer, 0x9D);
             if (layer >= 8) {
@@ -96,7 +97,7 @@ extern "C" void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer
                 fn_8013CC50(layer, pos, 0xFA, 1, 0, NULL, NULL, 1, lbl_80540790);
             }
         }
-        u32 soundId = 0x50045;
+        soundId = 0x50045;
         self->mSoundObj->vtbl->startSound(self->mSoundObj, &soundId);
     }
     fn_802A3164(self, pos, -1, layer);

@@ -89,3 +89,47 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_8053C9F0;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_80123B94(UnkActor* self) {
+    s32 id;
+    UnkActor* other;
+
+    if (!self->unkVirtual_0x78()) {
+        return 0;
+    }
+    id = fn_801F26CC(self, lbl_80464CD8);
+    if (id < 0) {
+        return 0;
+    }
+    other = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+    if (other != NULL) {
+        switch (other->mType) {
+        case 'FIRE':
+            if (other->unk_0x230 == 0) {
+                return 0;
+            }
+        case 'OKTM':
+            switch (other->unk_0x230) {
+            case 2:
+                return 0;
+            }
+            break;
+        }
+    }
+    self->mHealth -= 2;
+    if (self->mHealth > 0) {
+        if (id >= 0) {
+            UnkActor* target = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+            if (target != NULL) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, &target->mPos);
+                self->mDirection = fn_801F681C(atan2Angle(pos.x - self->mPos.x, (pos.y - pos.z) - (self->mPos.y - self->mPos.z)));
+            }
+        }
+        self->unkVirtual_0x94();
+    }
+    return 1;
+}
+#pragma cplusplus reset

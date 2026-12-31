@@ -1,6 +1,44 @@
 /* Functions from 0x80067A8C to 0x80079E64, found by decomp-toolkit. */
 #include "common.h"
 
+/* JGadget::TLinkListNode */
+typedef struct TLinkListNode {
+    /* 0x0 */ struct TLinkListNode* mNext;
+    /* 0x4 */ struct TLinkListNode* mPrev;
+} TLinkListNode;
+
+/* JMessage::TResource (member names after JSystem's, only the size is certain) */
+typedef struct TResource {
+    /* 0x00 */ TLinkListNode mNode;
+    /* 0x08 */ const void* mHeader;
+    /* 0x0C */ const void* mInfo;
+    /* 0x10 */ const void* mData;
+    /* 0x14 */ const void* mStringAttribute;
+    /* 0x18 */ const void* mMessageID;
+} TResource;
+
+/* JMessage::TResourceContainer::TCResource, a JGadget::TLinkList_factory */
+typedef struct TCResource {
+    /* 0x0 */ u32 mCount;
+    /* 0x4 */ TLinkListNode mNode;
+    /* 0xC */ void** vtable;
+} TCResource;
+
+/* JMessage::TResourceContainer */
+typedef struct TResourceContainer {
+    /* 0x00 */ u8 mEncodingType;
+    /* 0x04 */ BOOL (*mIsLeadByte)(int c);
+    /* 0x08 */ TCResource mResources;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+} TResourceContainer;
+
+extern void* lbl_804989E4[]; /* TCResource vtable */
+extern void* lbl_804989F8[]; /* TLinkList_factory vtable */
+
+void* fn_80084370(u32 size);    /* operator new */
+void dtor_80084580(void* ptr);  /* operator delete */
+
 void __end_critical_region(void) {
 
 }
@@ -11,6 +49,22 @@ void __begin_critical_region(void) {
 
 void __kill_critical_regions(void) {
 
+}
+
+extern s32 fn_8006E5C8(f64 x, f64* y);
+extern f64 fn_8006E968(f64 x, f64 y);
+extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy);
+extern const f64 lbl_8053B6A8;
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+extern BOOL fn_80070AF0(u32* status);
+extern BOOL fn_80070C78(u32 addr, void* buffer, s32 count);
+extern BOOL fn_80070D54(u32* mail);
+extern u32 lbl_8053A750;
+extern s32 lbl_8053A754;
+extern u8 lbl_8053A75C;
+f32 fn_80070578(f32 x) {
+    return (f32)fn_8007023C(x);
 }
 
 void fn_800705E0(void) {
@@ -55,6 +109,16 @@ void fn_80070618(void) {
 
 void fn_8007061C(void) {
 
+}
+
+s32 fn_80070880(void* buffer, s32 count) {
+    BOOL level = OSDisableInterrupts();
+
+    fn_80070C78(((lbl_8053A750 & 0x10000) ? 0x1000 : 0) + 0x1E000, buffer, (count + 3) & ~3);
+    lbl_8053A754 = 0;
+    lbl_8053A75C = 0;
+    OSRestoreInterrupts(level);
+    return 0;
 }
 
 void fn_80077124(void) {

@@ -9,6 +9,10 @@ s32 fn_80083AC8(void) {
     return 0;
 }
 
+s32 fn_80083E4C(void) {
+    return 0;
+}
+
 void fn_800845C8(void) {
 
 }

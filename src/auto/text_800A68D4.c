@@ -109,7 +109,6 @@ struct J2DTevBlock {
     /* 0x9C */ virtual void unk_0x9C();
     /* 0xA0 */ virtual JUTTexture* getTexture(u32 index);
     /* 0xA4 */ virtual JUTPalette* getPalette(u32 index);
-    /* 0xA4 */ virtual void unk_0xA4();
     /* 0xA8 */ virtual void unk_0xA8();
     /* 0xAC */ virtual void unk_0xAC();
     /* 0xB0 */ virtual void unk_0xB0();

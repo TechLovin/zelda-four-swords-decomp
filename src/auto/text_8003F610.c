@@ -377,7 +377,12 @@ extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback
 extern s32 fn_80053214(s32 chan, CARDControl** pcard);        // __CARDGetControlBlock
+extern s32 fn_800532CC(CARDControl* card, s32 result);        // __CARDPutControlBlock
 extern s32 fn_80053480(s32 chan);                             // __CARDSync
+extern s32 fn_800549E4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback); // __CARDWrite
+extern s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback); // CARDCreateAsync
+extern s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback); // CARDReadAsync
+extern void fn_80057F04(s32 chan, s32 result);                // WriteCallback
 extern s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback); // CARDMountAsync
 extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
 extern BOOL fn_80072574(s32 chan);                            // EXIProbe

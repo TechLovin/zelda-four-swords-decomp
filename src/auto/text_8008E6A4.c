@@ -44,10 +44,36 @@ typedef struct ResFontInf1 {
 
 /* JUTResFont */
 typedef struct JUTResFont {
-    /* 0x00 */ u8 unk_0x00[0x48];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mValid;
+    /* 0x05 */ u8 unk_0x05[0x17];
+    /* 0x1C */ s32 mWidth;
+    /* 0x20 */ s32 mHeight;
+    /* 0x24 */ u8 mTexObj[0x20]; /* GXTexObj */
+    /* 0x44 */ s32 mTexPageIdx;
     /* 0x48 */ void* mResFont;
     /* 0x4C */ ResFontInf1* mInf1Ptr;
-} JUTResFont;
+    /* 0x50 */ void** mpMemBlocks;
+    /* 0x54 */ void** mpWidthBlocks;
+    /* 0x58 */ void** mpGlyphBlocks;
+    /* 0x5C */ void** mpMapBlocks;
+} JUTResFont; /* the rest isn't known yet */
+
+extern u8 lbl_80499428[]; /* JUTFont's vtable */
+extern u8 lbl_804994C0[]; /* JUTResFont's vtable */
+
+void fn_800845A4(void* ptr);                                       /* operator delete[] */
+void fn_8008CC6C(JUTResFont* self);                                /* JUTFont::initialize_state */
+void fn_80090EF0(JUTResFont* self);                                /* JUTResFont::deleteMemBlocks_ResFont */
+void fn_80090F14(JUTResFont* self);                                /* JUTResFont::initialize_state */
+u8 fn_80090FC0(JUTResFont* self, const void* resFont, void* heap); /* JUTResFont::protected_initiate */
+
+/* JUTFont::~JUTFont */
+static inline void JUTFont_destroy(JUTResFont* self) {
+    if (self != NULL) {
+        self->vtable = lbl_80499428;
+    }
+}
 
 /* JUTResReference */
 typedef struct JUTResReference {
@@ -361,6 +387,22 @@ void fn_8009304C(JUTXfb* self) {
     self->mDrawingXfbIndex = -1;
     self->mDrawnXfbIndex = -1;
     self->mDisplayingXfbIndex = -1;
+}
+
+#pragma use_lmw_stmw on
+JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
+    if (lbl_8053A998 == NULL) {
+        lbl_8053A998 = JUTXfb_construct(fn_80084370(sizeof(JUTXfb)), heap, bufferNum);
+    }
+    return lbl_8053A998;
+}
+#pragma use_lmw_stmw reset
+
+void fn_80093108(void) {
+    if (lbl_8053A998 != NULL) {
+        JUTXfb_delete(lbl_8053A998);
+    }
+    lbl_8053A998 = NULL;
 }
 
 void fn_80093338(s32 *arg0, s32 arg1) {

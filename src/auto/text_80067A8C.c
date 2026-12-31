@@ -103,10 +103,6 @@ extern const char lbl_8053B6BC[4]; /* "MGCL" */
 extern void* lbl_804989A8[]; /* TParseColor vtable */
 extern void* lbl_804989D0[]; /* TParse_header_block vtable */
 
-static inline void TParse_setVtable(TParseColor* self, void** vtable) {
-    self->vtable = vtable;
-}
-
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
 #pragma cplusplus on
 class TProcessor {

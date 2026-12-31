@@ -49,13 +49,12 @@ void fn_8002E65C(JASBasicInst* self, u32 count, JKRHeap* heap) {
 }
 
 void fn_8002E6E8(JASBasicInst* self, JASInstEffect* effect) {
-    JASInstEffect* node;
+    JASInstEffect* node = self->mEffects;
 
-    if (self->mEffects == NULL) {
+    if (node == NULL) {
         self->mEffects = effect;
         return;
     }
-    node = self->mEffects;
     while (node->mNext != NULL) {
         node = node->mNext;
     }

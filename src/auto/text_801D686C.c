@@ -175,10 +175,12 @@ public:
     inline UnkActor();
 
     void resetEntries() {
-        for (s32 i = 0; i < 4; i++) {
+        int i;
+
+        for (i = 0; i < 4; i++) {
             fn_801D789C(&unk_0x2A8.mEntries[i]);
         }
-        for (s32 i = 0; i < 16; i++) {
+        for (i = 0; i < 16; i++) {
             fn_801D7874(&unk_0x308.mEntries[i]);
         }
     }

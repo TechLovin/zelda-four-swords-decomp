@@ -64,3 +64,17 @@ void* fn_80026428(void* self, s16 shouldDelete);
 void fn_80066F84(void* array, void* dtor, u32 size, u32 count);     /* __destroy_arr */
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete);        /* JSUPtrList::~JSUPtrList */
 void dtor_80084580(void* ptr);                                      /* operator delete */
+
+void* dtor_8003AE9C(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_80495480;
+        if (self != NULL) {
+            *self = lbl_80495450;
+            fn_80021D60(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

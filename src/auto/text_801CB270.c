@@ -69,6 +69,22 @@ void fn_8005DCC8(void* tlutObj, const void* lut, u32 format, u16 numEntries);
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj);
 
+static inline GXTlutFmt getColorFormat(const ResTIMG* timg) {
+    return (GXTlutFmt)timg->colorFormat;
+}
+
+static inline GXTexFilter getMinFilter(const ResTIMG* timg) {
+    return (GXTexFilter)timg->minFilter;
+}
+
+static inline GXTexFilter getMagFilter(const ResTIMG* timg) {
+    return (GXTexFilter)timg->magFilter;
+}
+
+static inline GXAnisotropy getMaxAnisotropy(const ResTIMG* timg) {
+    return (GXAnisotropy)timg->maxAnisotropy;
+}
+
 static inline ResTIMG* getTimg(const char* name) {
     return (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
 }
@@ -84,19 +100,16 @@ f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
         fn_8005D92C(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,
                     (GXTexWrapMode)timg->wrapT, mipmap, 0);
         if (tlutObj != NULL) {
-            u16 numColors = timg->numColors;
+            u8* palette = (u8*)timg;
 
-            fn_8005DCC8(tlutObj, (u8*)timg + timg->paletteOffset, (GXTlutFmt)timg->colorFormat, numColors);
+            palette += timg->paletteOffset;
+            fn_8005DCC8(tlutObj, palette, timg->colorFormat, timg->numColors);
         }
     } else {
         fn_8005D6E0(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,
                     (GXTexWrapMode)timg->wrapT, mipmap);
     }
-
-    u8 biasClamp = timg->biasClamp;
-    u8 doEdgeLOD = timg->doEdgeLOD;
-    fn_8005D974(texObj, (GXTexFilter)timg->minFilter, (GXTexFilter)timg->magFilter, 0.125f * (s8)timg->minLOD,
-                0.125f * (s8)timg->maxLOD, 0.01f * timg->LODBias, biasClamp, doEdgeLOD,
-                (GXAnisotropy)timg->maxAnisotropy);
+    fn_8005D974(texObj, timg->minFilter, timg->magFilter, 0.125f * (s8)timg->minLOD, 0.125f * (s8)timg->maxLOD,
+                0.01f * timg->LODBias, timg->biasClamp, timg->doEdgeLOD, timg->maxAnisotropy);
     return timg->height * (1.0f / timg->width);
 }

@@ -104,14 +104,9 @@ Vec3f* fn_8023E604(s32 index) {
     return &lbl_804CF460;
 }
 
-void fn_8023E690(s32 index, Vec3f* pos) {
+void fn_8023E690(s32 index, const Vec3f* pos) {
     if (lbl_8053AC90 != NULL && isPlayerActive(index)) {
-        UnkPlayer* player = lbl_8053AC90->unk_0x4[index];
-        f32 x = pos->x;
-        f32 y = pos->y;
-        f32 z = pos->z;
-
-        setPlayerPos(player, x, y, z);
+        UnkPlayer_setPos(lbl_8053AC90->unk_0x4[index], pos);
     }
 }
 

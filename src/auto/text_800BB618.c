@@ -1,5 +1,14 @@
 /* Functions from 0x800BB618 to 0x800BDA0C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 /* J3D's material blocks. */
 typedef struct J3DTevOrder {
@@ -240,6 +249,20 @@ void* fn_800BC48C(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049A414;
         if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+extern u8 lbl_8049A400[];
+HandlerTable* fn_800BC4D4(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A400;
+        if (self != NULL) {
+            self->vtable = lbl_8049A414;
+        }
+        if (shouldDelete > 0) {
             dtor_80084580(self);
         }
     }

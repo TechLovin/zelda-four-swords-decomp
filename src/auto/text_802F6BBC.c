@@ -17,3 +17,24 @@ static inline u16* getBuffer(UnkStruct_802F6BBC* self, s32 index) {
     }
     return self->unk_0x48[index - 8];
 }
+
+static inline void copyBuffer(const u16* src, u16* dst) {
+    int i;
+
+    for (i = 0; i < 0x1000; i++) {
+        dst[i] = src[i];
+    }
+}
+
+void fn_802F6BBC(UnkStruct_802F6BBC* self, s32 srcIndex, s32 dstIndex) {
+    u16* src = getBuffer(self, srcIndex);
+    u16* dst = getBuffer(self, dstIndex);
+    int i;
+    int j;
+
+    for (i = 0; i < 256; i++) {
+        for (j = 0; j < 16; j++) {
+            dst[i * 16 + j] = src[i * 16 + j];
+        }
+    }
+}

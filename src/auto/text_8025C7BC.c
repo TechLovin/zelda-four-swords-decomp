@@ -38,3 +38,28 @@ static inline void UnkChild_release(UnkChild_8025C7BC* child) {
     child->unk_0xF4 |= 1;
     child->unk_0x24 = 1;
 }
+
+void fn_8025C7BC(UnkStruct_8025C7BC* self) {
+    UnkObject_8025C7BC* obj;
+    s32 id;
+
+    if (self->unk_0x12CC != NULL) {
+        UnkChild_clearFlag40(self->unk_0x12CC);
+        UnkChild_release(self->unk_0x12CC);
+        self->unk_0x12CC = NULL;
+    }
+    if (self->unk_0x12E4 != NULL) {
+        UnkChild_clearFlag40(self->unk_0x12E4);
+        UnkChild_release(self->unk_0x12E4);
+        self->unk_0x12E4 = NULL;
+    }
+    id = self->unk_0x12C0;
+    if (id >= 0) {
+        obj = fn_801F666C(fn_801F856C(), id);
+        if (obj != NULL) {
+            obj->unk_0x11C = 0;
+        }
+        self->unk_0x12C0 = -1;
+    }
+    self->unk_0x40C = 0;
+}

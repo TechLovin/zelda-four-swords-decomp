@@ -1127,6 +1127,18 @@ typedef struct J3DAnmColorFullData {
     /* 0x30 */ u32 mAOffset;
 } J3DAnmColorFullData;
 
+/* Per color channel: the number of frames and where they start in the channel's values */
+typedef struct J3DAnmColorFullTable {
+    /* 0x0 */ u16 mRMaxFrame;
+    /* 0x2 */ u16 mROffset;
+    /* 0x4 */ u16 mGMaxFrame;
+    /* 0x6 */ u16 mGOffset;
+    /* 0x8 */ u16 mBMaxFrame;
+    /* 0xA */ u16 mBOffset;
+    /* 0xC */ u16 mAMaxFrame;
+    /* 0xE */ u16 mAOffset;
+} J3DAnmColorFullTable; /* size = 0x10 */
+
 #pragma cplusplus on
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
 typedef struct J3DAnmColor {
@@ -3668,7 +3680,7 @@ void* fn_800CA644(void* self, s16 flag) {
 extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no);
 extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
     J3DTexCoord coord[8];
-    u8 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+    u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
 
     for (u8 i = 0; i < texGenNum; i++) {
         coord[i] = fn_800CB194(self, idx, i);
@@ -4585,7 +4597,7 @@ extern "C" void fn_800CC9A0(J3DModelLoader* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCAEC(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags) {
+extern "C" void fn_800CCAEC(J3DModelLoader* self, const J3DModelInfoBlock* __restrict block, u32 flags) {
     J3DMtxCalcObj* mtxCalc = 0;
 
     self->mpModelData->mFlags = flags | block->mFlags;
@@ -4604,7 +4616,7 @@ extern "C" void fn_800CCAEC(J3DModelLoader* self, const J3DModelInfoBlock* block
     self->mpModelData->getJointTree().mBasicMtxCalc = mtxCalc;
     J3DModelData_getVertexData(self->mpModelData)->mPacketNum = block->mPacketNum;
     J3DModelData_getVertexData(self->mpModelData)->mVtxNum = block->mVtxNum;
-    self->mpModelData->getJointTree().mHierarchy = fn_800CE21C(block, block->mHierarchyOffset);
+    self->mpModelData->getJointTree().setHierarchy(fn_800CE21C(block, block->mHierarchyOffset));
 }
 #pragma cplusplus reset
 
@@ -6707,21 +6719,22 @@ extern "C" void fn_800D87B4(J3DTevBlock4* self) {
 }
 
 extern "C" void fn_800D8884(J3DTevBlock4* self) {
+    u32 i;
     u8* start;
     u8 tevStageNum;
 
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
     tevStageNum = self->mTevStageNum;
-    for (u32 i = 0; i < 8; i++) {
+    for (i = 0; i < 8; i++) {
         if (self->mTexNo[i] != 0xFFFF) {
             fn_800C179C(i, &self->mTexNo[i]);
         }
     }
-    for (u32 i = 0; i < tevStageNum; i += 2) {
-        u32 next = i + 1;
-        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
-        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+    for (u32 stage = 0; stage < tevStageNum; stage += 2) {
+        u32 next = stage + 1;
+        fn_800D27A8(stage, self->mTevOrder[stage].mTexCoord, self->mTevOrder[stage].mTexMap, self->mTevOrder[stage].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
+        loadTexCoordScale(self->mTevOrder[stage].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[stage].mTexMap & 7]);
         loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
@@ -6767,19 +6780,15 @@ extern "C" void fn_800D8AD0(J3DTevBlock16* self) {
 }
 
 extern "C" void fn_800D8BA0(J3DTevBlock16* self) {
-    u8* start;
-    u8 stageNum;
-    u32 i;
-
     GDSetCurrOffset(self->mTexNoOffset);
-    start = GDGetCurrPointer();
-    stageNum = self->mTevStageNum;
-    for (i = 0; i < 8; i++) {
+    u8* start = GDGetCurrPointer();
+    u8 stageNum = self->mTevStageNum;
+    for (u32 i = 0; i < 8; i++) {
         if (self->mTexNo[i] != 0xFFFF) {
             fn_800C179C(i, &self->mTexNo[i]);
         }
     }
-    for (i = 0; i < stageNum; i += 2) {
+    for (u32 i = 0; i < stageNum; i += 2) {
         u32 next = i + 1;
         fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
         loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);

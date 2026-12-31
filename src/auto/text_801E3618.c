@@ -58,9 +58,7 @@ static inline u8 isInsideArea(const UnkActor* self, const Vec3f* pos, u8 useOwnA
         top = self->unk_0x5E4;
         bottom = top + self->unk_0x5E9 * 16.0f;
     } else {
-        s32 index = self->unk_0x5D8;
-        UnkScene* scene = fn_802D6A9C();
-        const UnkBox* box = index < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+        const UnkBox* box = getLayerBox(self->unk_0x5D8);
 
         if (self->unk_0x230 & 0x2000) {
             left = 160.0f + box->left;

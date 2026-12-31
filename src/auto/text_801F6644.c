@@ -26,3 +26,27 @@ s32 fn_801F6644(UnkObjectManager* self, s32 index) {
     }
     return self->unk_0x200C;
 }
+
+void* fn_801F666C(UnkObjectManager* self, s32 id) {
+    UnkObject* result = NULL;
+
+    if (id >= 0) {
+        UnkObject* object;
+        s32 i;
+
+        if (self->unk_0x2014 >= 0 && (object = self->mObjects[self->unk_0x2014]) != NULL && object->unk_0x11C != 0 &&
+            id == object->unk_0x198) {
+            result = object;
+        } else {
+            for (i = 0; i < self->mCount; i++) {
+                object = self->mObjects[i];
+                if (object != NULL && object->unk_0x11C != 0 && id == object->unk_0x198) {
+                    result = self->mObjects[i];
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+

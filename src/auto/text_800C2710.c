@@ -92,7 +92,7 @@ typedef struct J3DTevStage {
 /* fn_800DDC10 returns its type, 'TV16' */
 typedef struct J3DTevBlock16 {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ u32 unk_0x4;
+    /* 0x004 */ u32 mTexNoOffset;
     /* 0x008 */ u16 mTexNo[8];
     /* 0x018 */ J3DTevOrder mTevOrder[16];
     /* 0x058 */ u8 mTevStageNum;

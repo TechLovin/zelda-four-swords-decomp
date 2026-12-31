@@ -17,3 +17,15 @@ typedef struct UnkTarget {
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 void fn_8021C468(void* self);
+
+void fn_801C11A4(UnkActor* self) {
+    s32 id = self->unk_0x50;
+
+    if (id >= 0) {
+        UnkTarget* obj = fn_801F666C(fn_801F856C(), id);
+
+        if (obj != NULL) {
+            fn_8021C468(obj->unk_0x2D8);
+        }
+    }
+}

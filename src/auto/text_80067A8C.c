@@ -1064,6 +1064,26 @@ BOOL fn_80077734(TParseColor* self, const void** data, u32* blockNum, u32 flags)
     return TRUE;
 }
 
+BOOL fn_800777F0(TParseColor* self, const void** data, u32* size, u32 flags) {
+    const TResourceBlock* block = *data;
+    TResourceContainer* container;
+
+    *data = (const u8*)block + block->mSize;
+    *size = block->mSize;
+    container = self->mContainer;
+    switch (block->mType) {
+        case 'CLT1':
+            container->unk_0x1C = block;
+            break;
+        default:
+            if (!(flags & 0x10)) {
+                return FALSE;
+            }
+            break;
+    }
+    return TRUE;
+}
+
 extern u8 lbl_80498B00[];
 void* fn_80077844(void* self, s16 flag) {
     if (self != NULL) {

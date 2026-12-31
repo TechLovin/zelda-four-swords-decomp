@@ -6060,16 +6060,17 @@ void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha) {
 }
 
 void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1) {
+    GXData* gx = __GXData;
     u32 reg;
 
     reg = 0xF3000000;
-    SET_REG_FIELD(reg, 8, 0, ref0);
-    SET_REG_FIELD(reg, 8, 8, ref1);
-    SET_REG_FIELD(reg, 3, 16, comp0);
-    SET_REG_FIELD(reg, 3, 19, comp1);
-    SET_REG_FIELD(reg, 2, 22, op);
+    reg = (reg & ~0x000000FF) | ref0;
+    reg = (reg & ~0x0000FF00) | (ref1 << 8);
+    reg = (reg & ~0x00070000) | ((comp0 << 16) & 0x00070000);
+    reg = (reg & ~0x00380000) | ((comp1 << 19) & 0x00380000);
+    reg = (reg & ~0x00C00000) | ((op << 22) & 0x00C00000);
     GX_WRITE_BP_REG(reg);
-    __GXData->bpSent = 0;
+    gx->bpSent = 0;
 }
 
 void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
@@ -6141,15 +6142,16 @@ void fn_8005F50C(u8 updateEnable) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable) {
-    u32 reg = __GXData->zmode;
+void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable) {
+    GXData* gx = __GXData;
+    u32 reg = gx->zmode;
 
     SET_REG_FIELD(reg, 1, 0, compareEnable);
     SET_REG_FIELD(reg, 3, 1, func);
     SET_REG_FIELD(reg, 1, 4, updateEnable);
     GX_WRITE_BP_REG(reg);
-    __GXData->zmode = reg;
-    __GXData->bpSent = 0;
+    gx->zmode = reg;
+    gx->bpSent = 0;
 }
 
 void fn_8005F674(u8 dither) {
@@ -6190,20 +6192,15 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
 }
 
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
-    u32 tp;
-    u32 lf;
-    u32 bm;
-    u32 rt;
-
-    tp = GET_REG_FIELD(__GXData->suScis0, 11, 0);
-    lf = GET_REG_FIELD(__GXData->suScis0, 11, 12);
-    bm = GET_REG_FIELD(__GXData->suScis1, 11, 0);
-    rt = GET_REG_FIELD(__GXData->suScis1, 11, 12);
+    u32 scis0 = __GXData->suScis0;
+    u32 scis1 = __GXData->suScis1;
+    u32 lf = GET_REG_FIELD(scis0, 11, 12);
+    u32 tp = GET_REG_FIELD(scis0, 11, 0);
 
     *left = lf - 342;
     *top = tp - 342;
-    *width = rt - lf + 1;
-    *height = bm - tp + 1;
+    *width = GET_REG_FIELD(scis1, 11, 12) - lf + 1;
+    *height = GET_REG_FIELD(scis1, 11, 0) - tp + 1;
 }
 
 void fn_80060180(s32 xOffset, s32 yOffset) {
@@ -6399,6 +6396,16 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     }
     return error;
 }
+
+void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {
+    buffer->length = 0;
+    buffer->position = 0;
+
+    if (!keepData) {
+        fn_80003458(buffer->data, 0, sizeof(buffer->data));
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_800618C0(void) {

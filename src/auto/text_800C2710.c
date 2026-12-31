@@ -1154,6 +1154,10 @@ struct J3DGXColorS10* fn_800DE564(J3DTevBlock2* block, u32 idx) {
     return &block->mTevColor[idx];
 }
 
+void fn_800DE634(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0x34) = arg1;
+}
+
 void fn_800DE6DC(J3DTevBlock2* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;

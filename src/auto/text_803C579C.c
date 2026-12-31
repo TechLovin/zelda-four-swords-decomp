@@ -18,3 +18,16 @@ extern u8 lbl_8051C1A0[]; // the memory card manager
 
 s32 fn_803B9BDC(void* self);
 void fn_803BF004(UnkStruct_803C579C* self);
+
+void fn_803C579C(UnkStruct_803C579C* self) {
+    s32 result = fn_803B9BDC(lbl_8051C1A0);
+
+    if (result == 2) {
+        self->unk_0x084 = 0;
+        self->unk_0x080 = 0x68;
+        self->mPrevState = self->mState;
+        self->mState = 0;
+    } else if (result == 1) {
+        fn_803BF004(self);
+    }
+}

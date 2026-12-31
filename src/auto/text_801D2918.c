@@ -47,3 +47,18 @@ static inline void Vec2f_Normalize(Vec2f* v) {
         Vec2f_Scale(v, invSqrt(lengthSq));
     }
 }
+
+BOOL fn_801D2918(UnkKnockback* self) {
+    BOOL finished = FALSE;
+
+    if (self->mTimer > 0) {
+        self->mTimer--;
+        Vec2f_Scale(&self->mVelocity, lbl_8053F050);
+    }
+    if (self->mTimer <= 0) {
+        self->mTimer = 0;
+        finished = TRUE;
+        Vec2f_Set(&self->mVelocity, lbl_8053F054, lbl_8053F054);
+    }
+    return finished;
+}

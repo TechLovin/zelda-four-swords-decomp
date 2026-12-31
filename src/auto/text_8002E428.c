@@ -133,7 +133,6 @@ UnkEntry_8002E800* fn_8002E824(UnkTable_8002E800* self, u32 index) {
     return &self->mEntries[index];
 }
 
-extern u8 lbl_804919BC[];
 void* fn_8002E848(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_804919BC;

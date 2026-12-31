@@ -47,6 +47,10 @@ typedef struct UnkColor_8017ECF4 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053DDC8; /* -1.0f */
 
+void fn_8017EC38(UnkRect* __restrict dst, const UnkRect* __restrict src) {
+    *dst = *src;
+}
+
 u8 fn_8017EC70(const Vec2f* pos, f32 arg1) {
     UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
     BOOL result = FALSE;

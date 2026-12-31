@@ -856,14 +856,18 @@ extern "C" void fn_80091AF0(JUTFont* self, int chr, s32 texMapID, JUTFontWidth* 
 void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
     s32 code = fn_80091D0C(self, chr);
     ResFontWid1** blocks = self->mpWidthBlocks;
-    s32 num = self->mWid1BlockNum;
     s32 i;
 
     width->unk_0x0 = 0;
     width->unk_0x1 = self->mInf1Ptr->width;
-    for (i = 0; i < num; i++) {
-        if (blocks[i]->startCode <= code && code <= blocks[i]->endCode) {
-            *width = blocks[i]->widths[code - blocks[i]->startCode];
+    for (i = 0; i < self->mWid1BlockNum; i++) {
+        const ResFontWid1* block = blocks[i];
+
+        if (block->startCode <= code && code <= block->endCode) {
+            const JUTFontWidth* entry = &blocks[i]->widths[code - blocks[i]->startCode];
+
+            width->unk_0x0 = entry->unk_0x0;
+            width->unk_0x1 = entry->unk_0x1;
             break;
         }
     }
@@ -1091,6 +1095,30 @@ void fn_80092AF0(void) {
         JUTVideo_delete(lbl_8053A980);
         lbl_8053A980 = NULL;
     }
+}
+
+JUTVideo* fn_80092B38(JUTVideo* self, const GXRenderModeObj* mode) {
+    self->vtable = lbl_80499510;
+    self->mRenderObj = NULL;
+    fn_8004BD78();
+    self->mSetBlack = 1;
+    self->mSetBlackFrameCount = 2;
+    fn_80092FD0(self, mode);
+    fn_8004D0C4(TRUE);
+    fn_8004CF18();
+    self->unk_0x08 = 0;
+    self->mRetraceCount = fn_8004D140();
+    self->unk_0x10 = 1;
+    self->unk_0x18 = 0;
+    lbl_8053A984 = OSGetTick();
+    lbl_8053A988 = 670000;
+    self->mPreRetraceCallback = fn_8004BA50(fn_80092C94);
+    self->mPostRetraceCallback = fn_8004BA94(fn_80092F84);
+    self->mPreCallback = NULL;
+    self->mPostCallback = NULL;
+    fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+    fn_8005C094(fn_80092EFC);
+    return self;
 }
 
 JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {

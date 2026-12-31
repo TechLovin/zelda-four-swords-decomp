@@ -904,10 +904,10 @@ typedef struct J3DJointBlock {
 typedef struct J3DEnvelopeBlock {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u16 mWEvlpMtxNum;
-    /* 0x0C */ u32 mWEvlpMixMtxNumOffset;
-    /* 0x10 */ u32 mWEvlpMixMtxIndexOffset;
-    /* 0x14 */ u32 mWEvlpMixWeightOffset;
-    /* 0x18 */ u32 mInvJointMtxOffset;
+    /* 0x0C */ void* mWEvlpMixMtxNumOffset;
+    /* 0x10 */ void* mWEvlpMixMtxIndexOffset;
+    /* 0x14 */ void* mWEvlpMixWeightOffset;
+    /* 0x18 */ void* mInvJointMtxOffset;
 } J3DEnvelopeBlock;
 
 typedef struct J3DDrawBlock {
@@ -1979,6 +1979,32 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const
     anm->mAnmTable = fn_800D06D0(data, data->mTableOffset);
     anm->mWeight = fn_800A652C(data, data->mWeightOffset);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
+    anm->base.base.mFrameMax = data->mFrameMax;
+    anm->base.base.mAttribute = data->mAttribute;
+    anm->base.base.mFrame = 0.0f;
+    anm->base.mAnmTableNum[0] = data->mAnmTableNum[0];
+    anm->base.mAnmTableNum[1] = data->mAnmTableNum[1];
+    anm->mAnmTable[0] = fn_800A6454(data, data->mTableOffsets[0]);
+    anm->mAnmTable[1] = fn_800A6454(data, data->mTableOffsets[1]);
+    anm->base.mVtxColorIndexData[0] = fn_800A6484(data, data->mVtxColorIndexDataOffsets[0]);
+    anm->base.mVtxColorIndexData[1] = fn_800A6484(data, data->mVtxColorIndexDataOffsets[1]);
+    u16* indices0 = fn_800A64FC(data, data->mVtxColorIndexPointerOffsets[0]);
+    u16* indices1 = fn_800A64FC(data, data->mVtxColorIndexPointerOffsets[1]);
+    for (s32 i = 0; i < anm->base.mAnmTableNum[0]; i++) {
+        anm->base.mVtxColorIndexData[0][i].mpData = indices0 + (u32)anm->base.mVtxColorIndexData[0][i].mpData;
+    }
+    for (s32 i = 0; i < anm->base.mAnmTableNum[1]; i++) {
+        anm->base.mVtxColorIndexData[1][i].mpData = indices1 + (u32)anm->base.mVtxColorIndexData[1][i].mpData;
+    }
+    anm->mColorR = fn_800A64CC(data, data->mROffset);
+    anm->mColorG = fn_800A64CC(data, data->mGOffset);
+    anm->mColorB = fn_800A64CC(data, data->mBOffset);
+    anm->mColorA = fn_800A64CC(data, data->mAOffset);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, const J3DAnmTransformKeyData* __restrict data) {

@@ -1856,6 +1856,47 @@ extern "C" s32 fn_8009C2A4(J2DPrint* self, const u8** str, s32 defaultValue, s32
     *str = (const u8*)end + 1;
     return number;
 }
+
+#pragma cplusplus on
+extern "C" f32 fn_8009C3B8(J2DPrint* self, const u8** str, f32 defaultValue, f32 errorValue, int base) {
+    const u8* start = *str;
+    char* end;
+    s32 number;
+
+    if (*start != '[') {
+        return defaultValue;
+    }
+    *str = start + 1;
+    number = 0;
+    if (base == 10) {
+        number = fn_8006DA94((const char*)*str, &end, base);
+    } else if (base == 16) {
+        u32 length;
+
+        number = fn_8006DB84((const char*)*str, &end, base);
+        length = (const u8*)end - *str;
+        if (length != 8) {
+            if (length == 6) {
+                number = (number << 8) | 0xFF;
+            } else {
+                *str = start;
+                return errorValue;
+            }
+        }
+    }
+    if (*(const u8*)end != ']') {
+        *str = start;
+        return errorValue;
+    }
+    if (*str == (const u8*)end) {
+        *str = (const u8*)end + 1;
+        return defaultValue;
+    }
+    *str = (const u8*)end + 1;
+    return number;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

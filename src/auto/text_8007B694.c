@@ -81,3 +81,19 @@ JKRDisposer* fn_8007E6F4(JKRDisposer* self) {
     return self;
 }
 
+JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_80498D50;
+        if (self->mHeap != NULL) {
+            fn_80087298(&self->mHeap->mDisposerList, &self->mLink);
+        }
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

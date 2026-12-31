@@ -122,6 +122,12 @@ public:
     /* 0x40 */ virtual bool isLeadByte(int chr) const;
     /* 0x44 */ virtual void loadImage(int code, s32 texMapID);
 };
+
+/* The virtual function JUTResFont adds; its fields are in JUTResFont below */
+class JUTResFontVirtual : public JUTFont {
+public:
+    /* 0x48 */ virtual void setBlock();
+};
 #pragma cplusplus reset
 
 /* JUTResFont */

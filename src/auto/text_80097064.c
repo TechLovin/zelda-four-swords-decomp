@@ -45,3 +45,7 @@ void fn_800A21AC(void) {
 
 }
 
+void fn_800A21B0(void) {
+
+}
+

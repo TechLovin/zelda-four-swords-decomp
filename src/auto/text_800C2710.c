@@ -2051,7 +2051,7 @@ extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     joint->mYounger = child;
 }
 
-#pragma cplusplus on
+/* J3DJoint::initialize */
 extern "C" void fn_800C8B14(J3DJoint* self) {
     self->mCallBackUserData = NULL;
     self->mCallBack = NULL;

@@ -49,3 +49,7 @@ void fn_80121424(void) {
 
 }
 
+s32 fn_80121430(void) {
+    return 0;
+}
+

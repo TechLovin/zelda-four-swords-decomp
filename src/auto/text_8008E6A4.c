@@ -454,6 +454,11 @@ JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {
     return self;
 }
 
+void fn_80092EC8(void) {
+    lbl_8053A98C = 1;
+    fn_8005BD44();
+}
+
 void fn_80092EF0(void) {
     extern s8 lbl_8053A98C;
     lbl_8053A98C = 0;

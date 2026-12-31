@@ -4,25 +4,41 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor_801DAE24 UnkActor_801DAE24;
+#pragma cplusplus on
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
 
-typedef struct UnkActorVtbl_801DAE24 {
-    /* 0x00 */ u8 unk_0x00[0x24];
-    /* 0x24 */ void (*unk_0x24)(UnkActor_801DAE24* self);
-} UnkActorVtbl_801DAE24;
-
-struct UnkActor_801DAE24 {
-    /* 0x000 */ UnkActorVtbl_801DAE24* vtbl;
     /* 0x004 */ u8 unk_0x004[0x108];
     /* 0x10C */ s32 unk_0x10C;
 };
 
-typedef struct UnkActorList_801DAE24 {
+struct UnkActorList {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ s32 mIds[30];
     /* 0x80 */ s32 mCount;
-} UnkActorList_801DAE24;
+};
 
-void* fn_801F856C(void); /* actor manager */
-void* fn_801F666C(void* manager, s32 id);
+extern "C" void* fn_801F856C(void); /* actor manager */
+extern "C" void* fn_801F666C(void* manager, s32 id);
 
+extern "C" void fn_801DAE24(UnkActorList* self) {
+    s32 count = self->mCount;
+
+    for (s32 i = 0; i < count; i++) {
+        UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->mIds[i]);
+
+        if (actor != 0) {
+            actor->unk_0x10C = -1;
+            actor->unkVirtual_0x24();
+        }
+    }
+}
+#pragma cplusplus reset

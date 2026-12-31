@@ -1300,6 +1300,32 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
     return self;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800A8FD4(J2DTevBlock2* self, u32 index, const ResTLUT* tlut) {
+    if (index >= 2) {
+        return false;
+    }
+    if (tlut != NULL) {
+        if (self->mPalette[index] == NULL) {
+            self->mPalette[index] = new JUTPalette(index, tlut);
+            if (self->mPalette[index] == NULL) {
+                return false;
+            }
+        } else {
+            fn_8008EB34(self->mPalette[index], 0, tlut);
+        }
+        if (self->mTexture[index] != NULL) {
+            fn_800926F0(self->mTexture[index], self->mPalette[index]);
+        }
+    } else {
+        dtor_80084580(self->mPalette[index]);
+        self->mPalette[index] = 0;
+    }
+    return true;
+}
+#pragma pop
+
 extern "C" void fn_800A90A4(J2DTevBlock2* self, u8 index, bool insert) {
     u8 fontFlag = self->mUndeleteFlag & 0x80;
 

@@ -3991,6 +3991,30 @@ void fn_8004942C(DVDCommandBlock* block) {
     fn_800477FC(&BB2_804B58E0, sizeof(DVDBB2), 0x420, fn_80049578);
 }
 
+extern void fn_80049908(void);
+void fn_80049464(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234568);
+        DVDReset();
+        cbForStateError(0);
+        return;
+    }
+
+    if (intType & 2) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234567);
+        DVDLowStopMotor(cbForStateError);
+        return;
+    }
+
+    lbl_8053A53C = 0;
+    if (!CheckCancel(1)) {
+        executing_8053A508->state = 6;
+        fn_80049908();
+    }
+}
+
 void fn_80049578(u32 intType) {
     if (intType == 16) {
         executing_8053A508->state = -1;
@@ -8554,6 +8578,7 @@ void fn_80062D44(const u8* data, s32 length) {
     MWTRACE(8, lbl_8045D87C);
 }
 
+#pragma dont_inline on
 s32 fn_80062DEC(u32 handle, u32* position, u8 origin, u32* ioResult) {
     CommandFileRequest request;
     s32 error;
@@ -8591,8 +8616,7 @@ s32 fn_80062DEC(u32 handle, u32* position, u8 origin, u32* ioResult) {
     fn_800616F4(bufferId);
     return error;
 }
-
-#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 // TRKGetBuffer is in another original file: keep the call
 #pragma dont_inline on

@@ -116,6 +116,7 @@ struct J3DAlphaCompInfo;
 struct J3DIndInitData;
 struct J3DTexCoordInfo;
 struct J3DTexMtxInfo;
+struct J3DTevOrderInfo;
 #pragma cplusplus reset
 
 typedef struct J3DMaterialFactory {

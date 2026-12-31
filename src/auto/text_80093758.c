@@ -411,12 +411,12 @@ extern "C" J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 w
     self->mColorTR = 0xFFFFFFFF;
     self->mColorBR = 0xFFFFFFFF;
     self->mColorBL = 0xFFFFFFFF;
-    self->setColor(TColor(0xFFFFFFFF));
+    TColor color(0xFFFFFFFF);
+    self->setColor(color);
     fn_80094598(self, 6);
     return self;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_80093F10(J2DGrafContext* self) {
     self->setScissor();
     self->setup2D();
@@ -527,6 +527,37 @@ extern "C" J2DPane* fn_80096668(J2DPane* self) {
     }
     return self->mPaneTree.getParent()->getObject();
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096A94(J2DPane* self, J2DAnmBase* anm) {
+    if (anm != 0) {
+        switch (anm->getKind()) {
+            case J2D_ANM_KIND_TRANSFORM:
+                self->setAnimation((J2DAnmTransform*)anm);
+                break;
+            case J2D_ANM_KIND_COLOR:
+                self->setAnimation((J2DAnmColor*)anm);
+                break;
+            case J2D_ANM_KIND_VTX_COLOR:
+                self->setAnimation((J2DAnmVtxColor*)anm);
+                break;
+            case J2D_ANM_KIND_TEXTURE_SRT:
+                self->setAnimation((J2DAnmTextureSRTKey*)anm);
+                break;
+            case J2D_ANM_KIND_TEX_PATTERN:
+                self->setAnimation((J2DAnmTexPattern*)anm);
+                break;
+            case J2D_ANM_KIND_VISIBILITY:
+                self->setAnimation((J2DAnmVisibilityFull*)anm);
+                break;
+            case J2D_ANM_KIND_TEV_REG:
+                self->setAnimation((J2DAnmTevRegKey*)anm);
+                break;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

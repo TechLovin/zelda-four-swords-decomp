@@ -570,8 +570,9 @@ extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
     if (data == NULL) {
         return 0;
     }
-    block->mRegion.set(data, size);
+    block->mRegion.mAddr = data;
     block->mSoundID = id;
+    block->mRegion.mSize = size;
     {
         JASCriticalSection criticalSection;
         if (fn_8003BC0C(&self->mSeqDataMgr, block)) {
@@ -758,13 +759,7 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
 extern "C" JAUSection* fn_8003E6F8(JAUSection* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_804955A4;
-        /* the section's data starts with mSeqDataMgr */
-        if (&self->mSeqDataMgr != NULL) {
-            JSUList_dt(&self->unk_0xC4);
-            JSUListHolder_dt(&self->mBankTables);
-            JSUList_dt(&self->unk_0x60);
-            JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
-        }
+        JAUSectionData_dt(&static_cast<JAUSectionData&>(*self));
         if (&self->mLink != NULL) {
             fn_80086E44(&self->mLink, 0);
         }

@@ -879,7 +879,8 @@ typedef struct GXData {
     /* 0x03C */ u32 vatB[8];
     /* 0x05C */ u32 vatC[8];
     /* 0x07C */ u32 lpSize;
-    /* 0x080 */ u8 unk_0x080[0x88 - 0x80];
+    /* 0x080 */ u32 matIdxA;
+    /* 0x084 */ u32 matIdxB;
     /* 0x088 */ u32 indexBase[4];
     /* 0x098 */ u32 indexStride[4];
     /* 0x0A8 */ u32 ambColor[2];
@@ -6033,6 +6034,35 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     __GXData->bpSent = 0;
 }
 
+void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha) {
+    u32* Kreg;
+
+    Kreg = &__GXData->tevKsel[table * 2];
+    SET_REG_FIELD(*Kreg, 2, 0, red);
+    SET_REG_FIELD(*Kreg, 2, 2, green);
+    GX_WRITE_BP_REG(*Kreg);
+
+    Kreg = &__GXData->tevKsel[table * 2 + 1];
+    SET_REG_FIELD(*Kreg, 2, 0, blue);
+    SET_REG_FIELD(*Kreg, 2, 2, alpha);
+    GX_WRITE_BP_REG(*Kreg);
+
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1) {
+    u32 reg;
+
+    reg = 0xF3000000;
+    SET_REG_FIELD(reg, 8, 0, ref0);
+    SET_REG_FIELD(reg, 8, 8, ref1);
+    SET_REG_FIELD(reg, 3, 16, comp0);
+    SET_REG_FIELD(reg, 3, 19, comp1);
+    SET_REG_FIELD(reg, 2, 22, op);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+}
+
 void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
     u32 zenv0;
     u32 zenv1;
@@ -6069,6 +6099,120 @@ void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
 void fn_8005F11C(u8 nStages) {
     SET_REG_FIELD(__GXData->genMode, 4, 10, nStages - 1);
     __GXData->dirtyState |= 4;
+}
+
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
+    u32 reg = __GXData->cmode0;
+
+    reg = (reg & ~0x800) | ((type == 3) << 11);
+    reg = (reg & ~1) | (type & 1);
+    reg = (reg & ~2) | ((type == 2) << 1);
+    reg = (reg & ~0xF000) | (op << 12);
+    reg = (reg & ~0x700) | (srcFactor << 8);
+    reg = (reg & ~0xE0) | (dstFactor << 5);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode0 = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F4E0(u32 updateEnable) {
+    u32 reg = __GXData->cmode0;
+
+    SET_REG_FIELD(reg, 1, 3, updateEnable);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode0 = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F50C(u32 updateEnable) {
+    u32 reg = __GXData->cmode0;
+
+    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode0 = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable) {
+    u32 reg = __GXData->zmode;
+
+    SET_REG_FIELD(reg, 1, 0, compareEnable);
+    SET_REG_FIELD(reg, 3, 1, func);
+    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    GX_WRITE_BP_REG(reg);
+    __GXData->zmode = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F674(u8 dither) {
+    u32 reg = __GXData->cmode0;
+
+    SET_REG_FIELD(reg, 1, 2, dither);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode0 = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F6A0(u8 enable, u8 alpha) {
+    u32 reg = __GXData->cmode1;
+
+    SET_REG_FIELD(reg, 8, 0, alpha);
+    SET_REG_FIELD(reg, 1, 8, enable);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode1 = reg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F6DC(u8 oddMask, u8 evenMask) {
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 1, 0, evenMask);
+    SET_REG_FIELD(reg, 1, 1, oddMask);
+    SET_REG_FIELD(reg, 8, 24, 0x44);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
+    SET_REG_FIELD(__GXData->lpSize, 1, 22, halfAspectRatio);
+    GX_WRITE_BP_REG(__GXData->lpSize);
+    __GXFlushTextureState();
+    GX_WRITE_BP_REG(0x68000000 | fieldMode);
+    __GXFlushTextureState();
+}
+
+void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
+    u32 tp;
+    u32 lf;
+    u32 bm;
+    u32 rt;
+
+    tp = GET_REG_FIELD(__GXData->suScis0, 11, 0);
+    lf = GET_REG_FIELD(__GXData->suScis0, 11, 12);
+    bm = GET_REG_FIELD(__GXData->suScis1, 11, 0);
+    rt = GET_REG_FIELD(__GXData->suScis1, 11, 12);
+
+    *left = lf - 342;
+    *top = tp - 342;
+    *width = rt - lf + 1;
+    *height = bm - tp + 1;
+}
+
+void fn_80060180(s32 xOffset, s32 yOffset) {
+    u32 reg = 0;
+    u32 hx = (u32)(xOffset + 342) >> 1;
+    u32 hy = (u32)(yOffset + 342) >> 1;
+
+    SET_REG_FIELD(reg, 10, 0, hx);
+    SET_REG_FIELD(reg, 10, 10, hy);
+    SET_REG_FIELD(reg, 8, 24, 0x59);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+}
+
+void fn_800601C0(s32 mode) {
+    GX_WRITE_XF_REG(5, mode);
+    __GXData->bpSent = 1;
 }
 
 void fn_80060AB4(void) {

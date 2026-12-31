@@ -146,5 +146,13 @@ static inline int getEfbHeight(const JUTVideo* video) {
 
 extern "C" void fn_803B7E64(UnkStruct_803B7DCC* self) {
     fn_8013B490(lbl_8053AB10);
+    if (self->unk_0x294 == 3 || self->unk_0x294 == 4) {
+        lbl_8053ADC8->unk_0x20 = 1;
+        lbl_8053ADC8->unk_0x21 = 2;
+    }
+    self->mPicture->setAlpha(self->mAlpha);
+    self->mPicture->draw(lbl_80543440, lbl_80543440, lbl_80543450, lbl_80543454, false, false, false);
+    fn_8013B414(lbl_8053AB10,
+                TBox2(lbl_80543440, lbl_80543440, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980)), 1);
 }
 #pragma cplusplus reset

@@ -42,3 +42,7 @@ void fn_8026FC8C(UnkPlayer* player) {
     player->unk_0x468 = 10;
 }
 
+BOOL fn_8026FCB0(UnkPlayer* player) {
+    return player->unk_0xC9C != 0;
+}
+

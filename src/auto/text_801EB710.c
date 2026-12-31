@@ -58,34 +58,44 @@ static inline s16 getAngle(const UnkStruct_801EB950* self, s32 index) {
     return self->mAngle + index * 0x1F70;
 }
 
+static inline UnkEffect* createEffect(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4) {
+    return fn_8013CC50(layer, pos, id, arg3, arg4, NULL, NULL, 1, lbl_8053F67C);
+}
+
 static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
 }
 
-void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos) {
-    s32 i;
-    f32 offsetY = lbl_8053F698;
-    f32 z = pos->z;
-    f32 y = pos->y;
-    f32 x = pos->x;
-    f32 offsetX = lbl_8053F678;
-    u8 alpha;
-
-    self->mPos.x = x;
-    self->mPos.y = y;
-    self->mPos.z = z;
+#pragma cplusplus on
+extern "C" SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+extern "C" const f32 lbl_8053F678; /* 0.0f */
+extern "C" const f32 lbl_8053F67C; /* 1.0f */
+extern "C" const f32 lbl_8053F698; /* 14.0f */
+extern "C" UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+extern "C" void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos) {
+    self->mPos.x = pos->x;
+    self->mPos.y = pos->y;
+    self->mPos.z = pos->z;
     self->unk_0x5C = 0;
-    alpha = (s32)self->mAlpha;
 
-    for (i = 0; i < 7; i++) {
-        s16 angle = -(s16)(self->mAngle + i * 0x1F70);
+    u8 alpha = getAlpha(self);
+    f32 offsetX = lbl_8053F678;
+    f32 offsetY = lbl_8053F698;
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+
+    for (s32 i = 0; i < 7; i++) {
+        s16 angle = -getAngle(self, i);
         f32 sin = sinShort(angle);
         f32 cos = cosShort(angle);
         Vec3f effectPos;
 
-        Vec3f_set(&effectPos, x + (offsetX * cos - offsetY * sin), y + (offsetX * sin + offsetY * cos), z);
+        effectPos.x = x + (offsetX * cos - offsetY * sin);
+        effectPos.y = y + (offsetX * sin + offsetY * cos);
+        effectPos.z = z;
 
         if (self->mEffects[i] == NULL) {
             self->mEffects[i] = fn_8013CC50(layer, &effectPos, i + 0x233, self->unk_0x0C, self->unk_0x10, NULL, NULL, 1, lbl_8053F67C);

@@ -61,3 +61,7 @@ void fn_800A63F0(void) {
 
 }
 
+void fn_800A6568(void) {
+
+}
+

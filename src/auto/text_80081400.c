@@ -140,12 +140,12 @@ extern "C" JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     if (alignedSize < sizeof(JKRExpHeap) + sizeof(CMemBlock)) {
         return 0;
     }
-    memory = (u8*)fn_80083868(alignedSize, 0x10, parent);
+    memory = (u8*)JKRAllocFromHeap(parent, alignedSize, 0x10);
     data = memory + sizeof(JKRExpHeap);
     if (memory == 0) {
         return 0;
     }
-    heap = (JKRExpHeap*)operator new(sizeof(JKRExpHeap), memory);
+    heap = (JKRExpHeap*)memory;
     if (heap != 0) {
         heap = fn_8008163C(heap, data, alignedSize - sizeof(JKRExpHeap), parent, errorFlag);
     }

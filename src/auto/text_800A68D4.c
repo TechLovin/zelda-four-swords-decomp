@@ -1603,6 +1603,22 @@ extern "C" J2DTevBlock8* fn_800AACAC(J2DTevBlock8* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AB21C(J2DTevBlock8* self, u8 num) {
+    for (u8 i = 0; i < num; i++) {
+        if (i >= 8) {
+            return false;
+        }
+        if (self->mTexture[i] == NULL) {
+            self->mTexture[i] = new JUTTexture();
+            if (self->mTexture[i] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << i;
+        }
+    }
+    return true;
+}
+
 extern "C" bool fn_800ABDF8(J2DTevBlock8* self, ResFONT* resFont) {
     if (resFont == NULL) {
         return false;

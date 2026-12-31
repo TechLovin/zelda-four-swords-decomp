@@ -303,7 +303,7 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
     return self;
 }
 
-void fn_800BB774(J3DVertexBuffer* self) {
+void fn_800BB774(const J3DVertexBuffer* self) {
     J3DSys_setVtxPos(&lbl_80536C50, self->mCurrentVtxPos);
     J3DSys_setVtxNrm(&lbl_80536C50, self->mCurrentVtxNrm);
     J3DSys_setVtxCol(&lbl_80536C50, self->mCurrentVtxCol);

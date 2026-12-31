@@ -38,6 +38,21 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
-static inline u8 isPlayerFlag(s32 index) {
-    return lbl_8053AAF8->unk_0x82 & (u8)(1 << index);
+
+
+void fn_8028434C(UnkActor* self) {
+    Vec3f_add(&self->unk_0x8, &self->unk_0x344);
+    self->unk_0x344.z -= lbl_80540398;
+    if (self->unk_0x344.z < lbl_80540404) {
+        self->unk_0x344.z = lbl_80540404;
+    }
+    if (self->unk_0x344.z < lbl_80540360 && self->unk_0x8.z <= lbl_80540360) {
+        self->unk_0x8.z = lbl_80540360;
+        self->unk_0x124D = 0;
+        if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << self->unk_0x4)) && !fn_80240808(self)) {
+            fn_80251AEC(self, 0);
+        } else {
+            fn_80251AEC(self, 0xC);
+        }
+    }
 }

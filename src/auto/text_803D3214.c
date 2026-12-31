@@ -64,14 +64,6 @@ static inline u8 getSlotFlags(void) {
     return lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65;
 }
 
-static inline void setSlotFlags(u8 flags) {
-    lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 = flags;
-}
-
-static inline u32 getSlotUnk08(void) {
-    return lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x08;
-}
-
 static inline SaveSlot* getCurrentSlot(void) {
     return &lbl_8050EC80.mSlots[lbl_8050EC80.mIndex];
 }

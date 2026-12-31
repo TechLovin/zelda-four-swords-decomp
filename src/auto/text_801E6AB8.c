@@ -25,3 +25,16 @@ extern const AnimFrame* lbl_8053A158[1];
 
 void* fn_801D267C(void* self);
 void fn_801D2608(void* anim, const AnimFrame** anims, s32 count);
+
+UnkStruct_801E6AB8* fn_801E6AB8(UnkStruct_801E6AB8* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x08 = 1;
+    fn_801D267C(self->anim);
+    self->unk_0x0C = 0;
+    self->unk_0x0D = 0;
+    self->unk_0x0E = 0;
+    self->unk_0x0F = 0;
+    fn_801D2608(self->anim, lbl_8053A158, 1);
+    return self;
+}

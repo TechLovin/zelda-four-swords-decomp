@@ -477,6 +477,43 @@ BOOL fn_804286A0(void) {
     return lbl_8053AEB8 == 2;
 }
 
+BOOL fn_804286B4(s32 volume, s32 time) {
+    BOOL level;
+    s32 samplePerMs;
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mAudioExist) {
+        samplePerMs = fn_8004F7B8() == 0 ? 32 : 48;
+
+        if (volume > 127) {
+            volume = 127;
+        }
+        if (volume < 0) {
+            volume = 0;
+        }
+        if (time > 60000) {
+            time = 60000;
+        }
+        if (time < 0) {
+            time = 0;
+        }
+
+        level = OSDisableInterrupts();
+
+        lbl_8052AAD0.mTargetVolume = volume;
+        if (time) {
+            lbl_8052AAD0.mRampCount = samplePerMs * time;
+            lbl_8052AAD0.mDeltaVolume = (lbl_8052AAD0.mTargetVolume - lbl_8052AAD0.mCurVolume) / lbl_8052AAD0.mRampCount;
+        } else {
+            lbl_8052AAD0.mRampCount = 0;
+            lbl_8052AAD0.mCurVolume = lbl_8052AAD0.mTargetVolume;
+        }
+
+        OSRestoreInterrupts(level);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 fn_804287DC(void) {
     return lbl_8052AAD0.mState;
 }

@@ -3935,6 +3935,13 @@ extern "C" J3DAnmKeyTableBase* fn_800D06B8(const void* base, u32 offset) {
     return (J3DAnmKeyTableBase*)((u8*)base + offset);
 }
 
+extern "C" J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (J3DAnmClusterFullTable*)((u8*)base + offset);
+}
+
 #pragma cplusplus reset
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;

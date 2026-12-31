@@ -8,8 +8,10 @@ typedef struct UnkStruct_8053AAF8 {
 
 /* where the 0xC8-byte entries start is a guess */
 typedef struct UnkEntry_8050EC80 {
-    /* 0x00 */ u8 unk_0x00[0x66];
-    /* 0x66 */ u8 unk_0x66;
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u32 unk_0x14; // 4 bits for each of 8 indices
+    /* 0x18 */ u8 unk_0x18[0x4E];
+    /* 0x66 */ u8 unk_0x66; // 1 bit for each of 8 indices
     /* 0x67 */ u8 unk_0x67[0x61];
 } UnkEntry_8050EC80; // size 0xC8
 

@@ -1555,6 +1555,14 @@ void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     }
 }
 
+J3DMaterial* fn_800CD398(J3DMaterial* self) {
+    self->vtable = lbl_8049A4A0;
+    self->mCurrentMtx[0] = 0x3CF3CF00;
+    self->mCurrentMtx[1] = 0x00F3CF3C;
+    fn_800BEBAC(self);
+    return self;
+}
+
 s32 fn_800CDF0C(void) {
     return 0;
 }

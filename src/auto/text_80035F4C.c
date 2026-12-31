@@ -395,6 +395,16 @@ u8 fn_800374C8(JASTrack* track, u32 index) {
     return TRUE;
 }
 
+void fn_8003750C(JASTrack* track, JASChannel* channel) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (track->mOscData[i].mTable != NULL) {
+            fn_8002AE34(channel, i, &track->mOscData[i]);
+        }
+    }
+}
+
 void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
     MoveParam* param = &track->mMoveParams[index];
 

@@ -15,9 +15,15 @@ typedef struct UnkPlayer {
 s32 fn_8022F3DC(s32 index); /* leader of a player, -1 if none */
 u8 fn_8022F514(s32 index);  /* whether a player follows another */
 
+static inline s32 UnkPlayer_getIndex(const UnkPlayer* player) {
+    return player->mIndex;
+}
+
 /* Number of players in this player's group, itself included. */
 s32 fn_80248970(UnkPlayer* player) {
     s32 index = player->mIndex;
+    s32 leader;
+    s32 self;
     s32 count = 0;
     s32 i;
 
@@ -25,15 +31,13 @@ s32 fn_80248970(UnkPlayer* player) {
         if (i == index) {
             count++;
         } else if (fn_8022F514(i)) {
-            s32 leader = player->mLeader;
-
+            leader = player->mLeader;
             if (leader >= 0) {
                 if (leader == fn_8022F3DC(i)) {
                     count++;
                 }
             } else {
-                s32 self = player->mIndex;
-
+                self = player->mIndex;
                 if (self == fn_8022F3DC(i)) {
                     count++;
                 }

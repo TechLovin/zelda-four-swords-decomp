@@ -964,6 +964,10 @@ typedef struct GXLightObj {
 extern GXData* const __GXData;
 extern void* __piReg;
 extern void* __cpReg;
+extern void* __peReg;
+
+#define GX_GET_PE_REG(offset) (*(volatile u16*)((volatile u16*)__peReg + (offset)))
+#define GX_SET_PE_REG(offset, val) (*(volatile u16*)((volatile u16*)__peReg + (offset)) = (val))
 
 #define GX_GET_PI_REG(offset) (*(volatile u32*)((volatile u32*)__piReg + (offset)))
 #define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)__cpReg + (offset)))

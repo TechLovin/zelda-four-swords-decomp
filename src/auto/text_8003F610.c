@@ -809,6 +809,7 @@ typedef struct CARDControl {
 
 #define CARD_FILENAME_MAX 32
 #define CARD_MAX_FILE 127
+#define CARD_PAGE_SIZE 0x80
 #define CARD_SYSTEM_BLOCK_SIZE 0x2000
 #define CARD_NUM_SYSTEM_BLOCK 5
 
@@ -2120,6 +2121,38 @@ void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSCont
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
+
+void fn_8004061C(OSAlarm* alarm) {
+    OSAlarm* next;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    if (alarm->handler == NULL) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+
+    next = alarm->next;
+    if (next == NULL) {
+        AlarmQueue_8053A410.tail = alarm->prev;
+    } else {
+        next->prev = alarm->prev;
+    }
+
+    if (alarm->prev != NULL) {
+        alarm->prev->next = next;
+    } else {
+        AlarmQueue_8053A410.head = next;
+        if (next != NULL) {
+            SetTimer(next);
+        }
+    }
+
+    alarm->handler = NULL;
+    OSRestoreInterrupts(enabled);
+}
+
 #pragma auto_inline reset
 
 BOOL fn_800409B8(BOOL final) {
@@ -4638,11 +4671,10 @@ BOOL fn_8004B27C(DVDCommandBlock* block) {
 
 extern u32 lbl_80496330[18]; /* ErrorTable */
 u8 ErrorCode2Num(u32 errorCode) {
-    u32* entry = lbl_80496330;
     u32 i;
 
-    for (i = 0; i < 18; i++, entry++) {
-        if (*entry == errorCode) {
+    for (i = 0; i < 18; i++) {
+        if (lbl_80496330[i] == errorCode) {
             return i;
         }
     }
@@ -5678,6 +5710,51 @@ void fn_800522EC(s32 chan, OSContext* context) {
         }
     }
 }
+
+#pragma dont_inline on
+void fn_800523C4(s32 chan, OSContext* context) {
+    CARDControl* card;
+    CARDCallback callback;
+    u8 status;
+    s32 result;
+
+    card = &lbl_804B5BA0[chan];
+
+    fn_8004061C(&card->alarm);
+
+    if (!card->attached) {
+        return;
+    }
+
+    if (!EXILock(chan, 0, NULL)) {
+        result = CARD_RESULT_FATAL_ERROR;
+        goto fatal;
+    }
+
+    if ((result = fn_800526C8(chan, &status)) < 0 || (result = fn_800527B8(chan)) < 0) {
+        goto error;
+    }
+
+    if ((result = (status & 0x18) ? CARD_RESULT_IOERROR : CARD_RESULT_READY) == CARD_RESULT_IOERROR &&
+        --card->retry > 0) {
+        result = fn_80052908(chan);
+        if (result >= 0) {
+            return;
+        }
+        goto fatal;
+    }
+
+error:
+    EXIUnlock(chan);
+
+fatal:
+    callback = card->exiCallback;
+    if (callback != NULL) {
+        card->exiCallback = NULL;
+        callback(chan, result);
+    }
+}
+#pragma dont_inline reset
 
 void fn_800524DC(s32 chan, OSContext* context) {
     CARDControl* card = &lbl_804B5BA0[chan];

@@ -1164,6 +1164,10 @@ J3DTevStage* fn_800DE9D4(J3DTevBlock1* block, u32 idx) {
     return &block->mTevStage[idx];
 }
 
+void fn_800DE9E8(J3DTevBlock1* block, u32 idx, const J3DIndTevStage* stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
+}
+
 void fn_800DEA88(void) {
 
 }

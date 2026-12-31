@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0xB4];
@@ -43,4 +44,60 @@ static inline f32 bitsToFloat(u32 bits) {
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8054177C;
+}
+
+void fn_80310904(UnkActor* self) {
+    s32 actorCount = fn_801F856C()->mActorCount;
+    s32 count = 0;
+    s32 i;
+    s32 temp;
+
+    for (i = 0; i < actorCount; i++) {
+        UnkActor* actor = fn_801F856C()->mActors[i];
+
+        if (actor != NULL && actor->mType == 'GMTB') {
+            self->unk_0x250[count++] = i;
+            if (count >= 3) {
+                break;
+            }
+        }
+    }
+
+    if (count == 0) {
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    self->unk_0x24C = count;
+    switch ((s32)(lbl_8054178C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))) {
+        case 0:
+            temp = self->unk_0x250[0];
+            self->unk_0x250[0] = self->unk_0x250[1];
+            self->unk_0x250[1] = temp;
+            break;
+        case 1:
+            temp = self->unk_0x250[1];
+            self->unk_0x250[1] = self->unk_0x250[2];
+            self->unk_0x250[2] = temp;
+            break;
+        case 2:
+            temp = self->unk_0x250[0];
+            self->unk_0x250[0] = self->unk_0x250[2];
+            self->unk_0x250[2] = temp;
+            break;
+        case 3:
+            temp = self->unk_0x250[0];
+            self->unk_0x250[0] = self->unk_0x250[1];
+            self->unk_0x250[1] = self->unk_0x250[2];
+            self->unk_0x250[2] = temp;
+            break;
+        case 4:
+            temp = self->unk_0x250[0];
+            self->unk_0x250[0] = self->unk_0x250[2];
+            self->unk_0x250[2] = self->unk_0x250[1];
+            self->unk_0x250[1] = temp;
+            break;
+        case 5:
+            break;
+    }
 }

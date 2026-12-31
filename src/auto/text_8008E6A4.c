@@ -1248,9 +1248,11 @@ JUTTexture* dtor_80092364(JUTTexture* self, s16 shouldDelete) {
     return self;
 }
 
-void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, u8 tlutName); /* JUTTexture::storeTIMG */
+/* JUTTexture::storeTIMG with a palette and a GXTlut */
+void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName);
+
 void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {
-    u8 tlutName;
+    s32 tlutName;
 
     if (palette != NULL) {
         tlutName = palette->mTlutName;

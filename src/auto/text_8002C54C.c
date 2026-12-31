@@ -162,6 +162,21 @@ void fn_8002C630(void) {
     }
 }
 
+JASDSPChannel* fn_8002C790(u8 priority, JASDSPChannelCallback callback, void* data) {
+    JASDSPChannel* channel = fn_8002C880(priority);
+
+    if (channel == NULL) {
+        return NULL;
+    }
+    channel->mStatus = 1;
+    fn_8002C5A8(channel);
+    channel->mPriority = priority;
+    channel->unk_0xC = 0;
+    channel->mCallback = callback;
+    channel->mCallbackData = data;
+    return channel;
+}
+
 void fn_8002C874(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
 }

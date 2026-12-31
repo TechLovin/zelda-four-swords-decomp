@@ -34,8 +34,7 @@ static inline f32 square(f32 x) {
 
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053C6D0) {
-        f32 guess = __frsqrte(x);
-        x = guess * x;
+        x = __frsqrte(x) * x;
     }
     return x;
 }
@@ -97,4 +96,28 @@ static inline void Vec3f_Normalize(Vec3f* v) {
     if (!(lengthSq <= lbl_8053C6F4 * lbl_80539D44[0])) {
         Vec3f_Scale(v, invSqrt(lengthSq));
     }
+}
+
+void fn_80115BC4(UnkActor* self, const Vec3f* pos, Vec3f* offset) {
+    Vec3f pull;
+    Vec3f push;
+
+    Vec3f_Set(&pull, lbl_8053C6D0, lbl_8053C6D0, lbl_8053C6D0);
+    if (pos->z <= lbl_8053C6E4) {
+        f32 distance = fastSqrt(square(pos->x - self->mPos.x) + square(pos->y - self->mPos.y));
+
+        if (distance <= lbl_8053C6DC) {
+            /* stronger the closer it is */
+            f32 strength = clamp01((distance - lbl_8053C6DC) * lbl_8053C6E8) * lbl_8053C6F0 + lbl_8053C6EC;
+
+            Vec3f_Sub(&pull, &self->mPos, pos);
+            pull.z = lbl_8053C6D0;
+            Vec3f_Normalize(&pull);
+            Vec3f_Scale(&pull, minf(distance, strength));
+        }
+    }
+
+    fn_80115D8C(self, pos, &push);
+    Vec3f_Set(offset, pull.x, pull.y, pull.z);
+    Vec3f_Add(offset, &push);
 }

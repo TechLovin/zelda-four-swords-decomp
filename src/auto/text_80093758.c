@@ -775,6 +775,66 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
     fn_80095218(self, 0);
     self->calcMtx();
 }
+
+void fn_80095218(void *arg0, void *arg1) {
+    extern f32 lbl_8053B9B0;
+    extern f32 lbl_8053B9C8;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 var_f3;
+    f32 var_f4;
+    s32 temp_r0;
+    s32 temp_r0_3;
+    u32 temp_r0_2;
+    u32 temp_r0_4;
+
+    var_f3 = lbl_8053B9B0;
+    var_f4 = var_f3;
+    temp_r0 = M2C_FIELD(arg0, u8 *, 0xB7) % 3;
+    if (temp_r0 == 1) {
+        var_f3 = (M2C_FIELD(arg0, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x20)) * lbl_8053B9C8;
+    } else if (temp_r0 == 2) {
+        var_f3 = M2C_FIELD(arg0, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x20);
+    }
+    temp_r0_2 = M2C_FIELD(arg0, u8 *, 0xB7) / 3;
+    if ((s32) temp_r0_2 == 1) {
+        var_f4 = (M2C_FIELD(arg0, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x24)) * lbl_8053B9C8;
+    } else if ((s32) temp_r0_2 == 2) {
+        var_f4 = M2C_FIELD(arg0, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x24);
+    }
+    M2C_FIELD(arg0, f32 *, 0xD4) = (f32) (M2C_FIELD(arg0, f32 *, 0x20) + var_f3);
+    M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + var_f4);
+    M2C_FIELD(arg0, f32 *, 0xC4) = var_f3;
+    M2C_FIELD(arg0, f32 *, 0xC8) = var_f4;
+    temp_f2 = -M2C_FIELD(arg0, f32 *, 0xD4);
+    temp_f1 = -M2C_FIELD(arg0, f32 *, 0xD8);
+    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (M2C_FIELD(arg0, f32 *, 0x20) + temp_f2);
+    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + temp_f1);
+    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + temp_f2);
+    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + temp_f1);
+    if (arg1 != NULL) {
+        temp_f2_2 = M2C_FIELD(arg1, f32 *, 0x28) - M2C_FIELD(arg1, f32 *, 0x20);
+        temp_f3 = M2C_FIELD(arg1, f32 *, 0x2C) - M2C_FIELD(arg1, f32 *, 0x24);
+        temp_r0_3 = M2C_FIELD(arg1, u8 *, 0xB7) % 3;
+        if (temp_r0_3 == 1) {
+            M2C_FIELD(arg0, f32 *, 0xD4) = (f32) -((temp_f2_2 * lbl_8053B9C8) - M2C_FIELD(arg0, f32 *, 0xD4));
+        } else if (temp_r0_3 == 2) {
+            M2C_FIELD(arg0, f32 *, 0xD4) = (f32) (M2C_FIELD(arg0, f32 *, 0xD4) - temp_f2_2);
+        }
+        temp_r0_4 = M2C_FIELD(arg1, u8 *, 0xB7) / 3;
+        switch ((s32) temp_r0_4) {                  /* irregular */
+        case 1:
+            M2C_FIELD(arg0, f32 *, 0xD8) = (f32) -((temp_f3 * lbl_8053B9C8) - M2C_FIELD(arg0, f32 *, 0xD8));
+            return;
+        case 2:
+            M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (M2C_FIELD(arg0, f32 *, 0xD8) - temp_f3);
+            return;
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

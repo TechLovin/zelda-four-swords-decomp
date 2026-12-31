@@ -49,3 +49,19 @@ static inline s32 getPlayerScrollY(s32 index) {
     }
     return fn_80252F68(lbl_8053AC90->unk_0x4[index]);
 }
+
+u16 fn_8023D4F8(const Vec3f* pos, s32 index) {
+    s32 y;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0xE0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0xE0;
+    }
+    y = (s32)(pos->y - pos->z) - getPlayerScrollY(index);
+    if (y >= -0x20 && y < 0xE0) {
+        return y;
+    }
+    return 0xE0;
+}

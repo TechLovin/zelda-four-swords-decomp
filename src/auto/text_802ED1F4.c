@@ -33,3 +33,31 @@ void dtor_80084580(void* ptr);
 static inline s32 getCount(const UnkManager_802ED1F4* self) { return self->mCount; }
 static inline UnkActor_802ED1F4* getActor(const UnkManager_802ED1F4* self, s32 index) { return self->mActors[index]; }
 
+/* same body as fn_802ED140, inlined in the destructor */
+static inline void deactivate(UnkActor_802ED1F4* self) {
+    s32 count = getCount(fn_801F856C());
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        UnkActor_802ED1F4* actor = getActor(fn_801F856C(), i);
+
+        if (actor != NULL && actor->mName == 'ITMS') {
+            fn_802AC09C(actor);
+        }
+    }
+    fn_80134FBC(lbl_8053AAF8, 0);
+    fn_80458658(lbl_8053AF80, 0);
+    self->unk_0x11C = 0;
+}
+
+UnkActor_802ED1F4* fn_802ED1F4(UnkActor_802ED1F4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AA2D8;
+        deactivate(self);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

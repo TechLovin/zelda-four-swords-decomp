@@ -701,6 +701,20 @@ J3DJointTree* fn_800E34CC(J3DJointTree* self) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800E3820(J3DJointTree* self, struct J3DMtxBuffer* mtxBuffer, const Vec& scale, const Mtx& mtx) {
+    J3DJoint* root;
+
+    self->mBasicMtxCalc->init(scale, mtx);
+    fn_800E3890((u32)mtxBuffer);
+    root = self->mRootNode;
+    if (root != NULL) {
+        lbl_8053A9F0 = self->mBasicMtxCalc;
+        fn_800C8DAC(root);
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 extern u32 lbl_8053A9E8;

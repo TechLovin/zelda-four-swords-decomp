@@ -23,15 +23,11 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 
-static inline void setDrawBuffers(J3DSys* __restrict sys, const UnkStruct_8053AB10* __restrict scene) {
-    sys->mDrawBuffer[0] = scene->unk_0x08;
-    sys->mDrawBuffer[1] = scene->unk_0x0C;
-}
-
 void fn_8013AC54(const Mtx viewMtx) {
-    const UnkStruct_8053AB10* __restrict scene = lbl_8053AB10;
+    void* opaBuffer = lbl_8053AB10->unk_0x08;
+    void* xluBuffer = lbl_8053AB10->unk_0x0C;
 
-    lbl_80536C50.mDrawBuffer[0] = scene->unk_0x08;
-    lbl_80536C50.mDrawBuffer[1] = scene->unk_0x0C;
+    lbl_80536C50.mDrawBuffer[0] = opaBuffer;
+    lbl_80536C50.mDrawBuffer[1] = xluBuffer;
     fn_800468C4(viewMtx, lbl_80536C50.mViewMtx);
 }

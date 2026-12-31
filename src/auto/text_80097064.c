@@ -891,6 +891,10 @@ void fn_8009F578(s32 *arg0, void *arg1) {
     *arg0 = M2C_FIELD(arg1, s32 *, 0x12C);
 }
 
+void fn_8009F584(s32 *arg0, void *arg1) {
+    *arg0 = M2C_FIELD(arg1, s32 *, 0x128);
+}
+
 s32 fn_8009F590(void) {
     return 0;
 }

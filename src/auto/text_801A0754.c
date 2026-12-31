@@ -65,9 +65,9 @@ extern const f32 lbl_8053E4FC; /* 1.0f */
 void fn_801F06F0(UnkActor_801A0754* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053E4F0;
-    mtx[1][3] = lbl_8053E4F0;
-    mtx[2][3] = lbl_8053E4F0;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
@@ -116,4 +116,20 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801A0754(UnkActor_801A0754* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, lbl_8053E4F4, lbl_8053E4F4, lbl_8053E4F4);
+    if (self->unk_0x274 == 2) {
+        Mtx_setScale(mtx, lbl_8053E4F8, lbl_8053E4F8, lbl_8053E4F8);
+    }
+    params.mMtx = &mtx;
+    params.unk_0x30 = 0x11;
+    params.mPaletteMap.mColor.rgba.a = self->mAlpha;
+    fn_801F06F0(self, lbl_804684E8, self->unk_0x264 + 0x2BA, lbl_8053E4FC, lbl_8053E4FC, &params, 0);
 }

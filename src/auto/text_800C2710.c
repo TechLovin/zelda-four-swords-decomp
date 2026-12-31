@@ -5184,6 +5184,17 @@ void fn_800DB8F4(J3DPEBlockFull* self) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800DBC64(J3DPEBlock* self, u32 flags) {
+    if (flags & 0x10000000) {
+        self->diffFog();
+    }
+    if (flags & 0x20000000) {
+        self->diffBlend();
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800DBCCC(J3DColorBlockLightOff* self, J3DColorBlock* block) {
     u32 i;
 

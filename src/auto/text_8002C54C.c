@@ -69,6 +69,10 @@ void fn_8002C874(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
 }
 
+JASDSPChannel* fn_8002CD70(u32 index) {
+    return &lbl_8053A328[index];
+}
+
 void fn_80039B80(void);
 void fn_8002CDCC(void) {
     fn_80039B80();

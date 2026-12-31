@@ -63,9 +63,7 @@ void fn_801D5180(UnkActor* self, s32 arg1) {
                 self->mFlags |= 0x4000;
             }
         }
-        pos.x = self->mPos.x;
-        pos.y = self->mPos.y;
-        pos.z = lbl_8053F0EC;
+        Vec3f_set(&pos, self->mPos.x, self->mPos.y, lbl_8053F0EC);
         fn_801EB418(self->unk_0x464, &pos);
         if (fn_801EB648(self->unk_0x464)) {
             fn_801F0E34(self, 0x40051, 0);

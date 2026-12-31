@@ -1695,16 +1695,24 @@ struct J3DTexGenBlock {
     /* 0x5C */ virtual J3DNBTScale* getNBTScale();
 };
 
-struct J3DShape;
+/* J3DMaterial, for its virtual functions */
+struct J3DMaterialVirtual {
+    /* 0x08 */ virtual void calc(const Mtx mtx);
+    /* 0x0C */ virtual void calcDiffTexMtx(const Mtx mtx);
+};
 
 typedef struct J3DMaterial {
     J3DShape* getShape() { return mShape; }
+    J3DJoint* getJoint() { return mJoint; }
+    J3DTexGenBlock* getTexGenBlock() { return mTexGenBlock; }
     J3DNBTScale* getNBTScale() { return mTexGenBlock->getNBTScale(); }
+    void calcDiffTexMtx(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calcDiffTexMtx(mtx); }
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x4];
-    /* 0x08 */ struct J3DShape* mShape;
-    /* 0x0C */ u8 unk_0x0C[0x1C];
+    /* 0x08 */ J3DShape* mShape;
+    /* 0x0C */ J3DJoint* mJoint;
+    /* 0x10 */ u8 unk_0x10[0x18];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ u8 unk_0x2C[0x14];
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */

@@ -40,3 +40,7 @@ void fn_8002C588(JASDSPChannel* self) {
     self->mCallbackData = NULL;
 }
 
+void fn_8002C598(JASDSPChannel* self) {
+    self->mFlags |= 1;
+}
+

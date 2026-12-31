@@ -45,6 +45,18 @@ static inline s32 UnkAnim_getFrame(UnkAnim_801DA7C0* self) {
     return frame;
 }
 
+BOOL fn_801DA894(UnkAnim_801DA7C0* self) {
+    BOOL result = FALSE;
+
+    if (self->mode == 2 && !(self->flags & ANIM_FLAG_STOPPED)) {
+        if (self->timer + 1 == lbl_804A4EA8[self->pattern][self->step] &&
+            lbl_804A4E68[self->pattern][self->step + 1] == ANIM_PATTERN_END) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+
 BOOL fn_801DA904(UnkAnim_801DA7C0* self) {
     return UnkAnim_getFrame(self) >= 0x1C ? TRUE : FALSE;
 }

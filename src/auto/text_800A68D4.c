@@ -908,6 +908,10 @@ void fn_800AE6C0(J2DTevBlock16* self, u32 index, u16 texNo) {
     self->mTexNo[index] = texNo;
 }
 
+u16 fn_800AE6D0(J2DTevBlock16* self, u32 index) {
+    return self->mTexNo[index];
+}
+
 void fn_800AE6E0(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = arg1;
 }

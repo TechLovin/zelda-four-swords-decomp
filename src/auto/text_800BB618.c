@@ -326,7 +326,6 @@ extern J3DIndBlockVtbl lbl_8049B8E4;          /* J3DIndBlockFull's vtable */
 
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 void* fn_80084370(u32 size);                                                /* operator new */
-s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
 void fn_800BC2DC(J3DDisplayListObj* self);             /* J3DDisplayListObj::callDL */
 
 typedef struct GDLObj {

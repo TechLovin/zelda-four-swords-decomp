@@ -1531,6 +1531,26 @@ extern "C" void fn_80099E0C(J2DPicture* self) {
     self->mBlendKonstColor = konstColor;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80099F5C(J2DPicture* self) {
+    u32 konstAlpha = 0;
+
+    for (u8 i = 1; i < self->mTextureNum; i++) {
+        f32 sum = 0.0f;
+        for (u8 j = 0; j < i; j++) {
+            sum += self->mBlendAlphaRatio[j];
+        }
+
+        f32 total = sum + self->mBlendAlphaRatio[i];
+        if (total != 0.0f) {
+            konstAlpha |= (u8)(255.0f * (1.0f - sum / total)) << ((i - 1) * 8);
+        }
+    }
+
+    self->mBlendKonstAlpha = konstAlpha;
+}
+#pragma cplusplus reset
+
 extern "C" void fn_8009A0AC(J2DPicture* self, JUTColor* color) {
     color[0] = self->mCornerColor[0];
     color[1] = self->mCornerColor[1];
@@ -2860,6 +2880,31 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
     fn_800A2510(self, box, self->mContentsBounds);
     fn_8009614C(self, self->mContentsBounds);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A3290(J2DWindowEx* self, const TBox2& box) {
+    JUTTexture* textures[4];
+    bool missing = false;
+    for (s32 i = 0; i < 4; i++) {
+        if (self->mFrameMaterial[i] == 0 || self->mFrameMaterial[i]->getTevBlock() == 0) {
+            return;
+        }
+        textures[i] = (JUTTexture*)self->mFrameMaterial[i]->getTevBlock()->getTexture(0);
+        if (textures[i] == 0) {
+            missing = true;
+        }
+    }
+
+    TBox2 contentsBox;
+    if (!missing) {
+        contentsBox.set(textures[0]->getWidth(), textures[0]->getHeight(), box.getWidth() - textures[1]->getWidth(),
+                        box.getHeight() - textures[2]->getHeight());
+    } else {
+        contentsBox.set(0.0f, 0.0f, box.getWidth(), box.getHeight());
+    }
+    self->draw_private(box, contentsBox);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800A3424(J2DWindowEx* __restrict self, const TBox2& __restrict box, const TBox2& contentsBox) {

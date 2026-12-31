@@ -114,6 +114,10 @@ static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+void fn_800E6E54(JPAEmitterWorkData* work) {
+    work->mClrKeyFrame = 0;
+}
+
 void fn_800E77A0(void) {
 
 }

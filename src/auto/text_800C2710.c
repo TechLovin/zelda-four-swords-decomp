@@ -2788,6 +2788,10 @@ void fn_800DF3B0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x16) = arg1;
 }
 
+void fn_800DF3B8(void *arg0, u8 *arg1) {
+    M2C_FIELD(arg0, u8 *, 0x16) = (u8) *arg1;
+}
+
 u8 fn_800DF3C4(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x16);
 }

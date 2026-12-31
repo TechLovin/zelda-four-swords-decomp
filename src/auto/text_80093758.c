@@ -361,11 +361,15 @@ struct TColor {
     TColor(u32 color) { set(color); }
 
     TColor& operator=(const TColor& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
+        set(other.r, other.g, other.b, other.a);
         return *this;
+    }
+
+    void set(u8 r_, u8 g_, u8 b_, u8 a_) {
+        r = r_;
+        g = g_;
+        b = b_;
+        a = a_;
     }
 
     void set(u32 color) { *(u32*)&r = color; }
@@ -616,18 +620,15 @@ extern "C" void fn_8009447C(J2DGrafContext* self, TColor colorTL, TColor colorTR
     self->unk_0xB0.set(1, 4, 5); /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA */
     self->mLinePart.set(1, 4, 5);
     self->mBoxPart.set(1, 4, 5);
-    if ((u8)self->mColorTL != 0xFF) {
-        return;
+    if ((u8)self->mColorTL == 0xFF) {
+        self->unk_0xB0.set(0, 1, 0); /* GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO */
+        if ((u8)self->mColorBR == 0xFF) {
+            self->mLinePart.set(0, 1, 0);
+            if ((u8)self->mColorTR == 0xFF && (u8)self->mColorBL == 0xFF) {
+                self->mBoxPart.set(0, 1, 0);
+            }
+        }
     }
-    self->unk_0xB0.set(0, 1, 0); /* GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO */
-    if ((u8)self->mColorBR != 0xFF) {
-        return;
-    }
-    self->mLinePart.set(0, 1, 0);
-    if ((u8)self->mColorTR != 0xFF || (u8)self->mColorBL != 0xFF) {
-        return;
-    }
-    self->mBoxPart.set(0, 1, 0);
 }
 #pragma cplusplus reset
 /* J2DGrafContext::setLineWidth */

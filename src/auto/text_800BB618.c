@@ -184,12 +184,6 @@ typedef struct J3DSys {
     /* 0x114 */ void* mVtxCol;
 } J3DSys;
 
-static inline void J3DSys_setVtxArrays(J3DSys* sys, void* pos, void* nrm, void* col) {
-    sys->mVtxPos = pos;
-    sys->mVtxNrm = nrm;
-    sys->mVtxCol = col;
-}
-
 typedef struct J3DVertexData {
     /* 0x00 */ u32 mVtxNum;
     /* 0x04 */ u32 mNrmNum;

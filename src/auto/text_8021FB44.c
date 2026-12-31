@@ -23,3 +23,21 @@ typedef struct UnkStruct_8021FB44 {
 extern const f32 lbl_8053FDD8;
 extern const f32 lbl_8053FDDC;
 
+void fn_8021FB44(UnkStruct_8021FB44* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x08 = lbl_8053FDDC;
+    self->unk_0x0C = lbl_8053FDDC;
+    self->unk_0x10 = lbl_8053FDDC;
+    self->unk_0x14 = lbl_8053FDDC;
+    self->unk_0x18 = lbl_8053FDDC;
+    self->unk_0x1C = lbl_8053FDDC;
+    self->unk_0x20 = lbl_8053FDDC;
+    self->unk_0x24 = lbl_8053FDDC;
+    self->unk_0x28 = lbl_8053FDDC;
+    self->unk_0x2C = lbl_8053FDDC;
+    self->unk_0x30 = lbl_8053FDD8;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 0;
+    self->unk_0x3C = 0;
+}

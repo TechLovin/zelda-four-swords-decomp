@@ -198,7 +198,10 @@ void fn_801F6204(void* self, s8 arg1);
 void fn_801F7CAC(void* self);
 void fn_801F7E88(void* self);
 void* fn_801F856C(void); /* actor manager */
+s32 fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void fn_80231424(void);
+u16 fn_8023CBC0(s32 index);
+Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_802D8328(UnkStruct_802D7544* self, s32 arg1, s32 arg2);
 void fn_802D8D50(UnkStruct_802D7544* self, s32 arg1);
 void fn_80308D0C(void);

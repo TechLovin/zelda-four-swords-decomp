@@ -863,7 +863,8 @@ typedef struct GXData {
     /* 0x07C */ u8 unk_0x07C[0x88 - 0x7C];
     /* 0x088 */ u32 indexBase[4];
     /* 0x098 */ u32 indexStride[4];
-    /* 0x0A8 */ u8 unk_0x0A8[0xB8 - 0xA8];
+    /* 0x0A8 */ u32 ambColor[2];
+    /* 0x0B0 */ u32 matColor[2];
     /* 0x0B8 */ u32 suTs0[8];
     /* 0x0D8 */ u32 suTs1[8];
     /* 0x0F8 */ u8 unk_0x0F8[0x1DC - 0xF8];
@@ -5423,17 +5424,12 @@ void fn_8005B93C(u8 nTexGens) {
 }
 
 void fn_8005BE5C(void) {
-    GXData* gx = __GXData;
-
-    GX_WRITE_BP_REG(gx->bpMask);
-    gx->bpSent = 0;
+    GX_WRITE_BP_REG(__GXData->bpMask);
+    __GXData->bpSent = 0;
 }
 
 void fn_8005BE80(s32 func, u8 threshold) {
-    u32 reg = threshold;
-
-    SET_REG_FIELD(reg, 24, 8, func);
-    GX_SET_PE_REG(3, reg);
+    GX_SET_PE_REG(3, __rlwimi(threshold, func, 8, 0, 23));
 }
 
 void fn_8005BE94(s32 mode) {
@@ -5472,9 +5468,9 @@ void fn_8005BF6C(u8 dither) {
 void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
     u32 reg = 0;
 
-    SET_REG_FIELD(reg, 1, 0, compareEnable);
-    SET_REG_FIELD(reg, 3, 1, func);
-    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    reg = (reg & ~1) | (compareEnable & 1);
+    reg = (reg & ~0xE) | ((func << 1) & 0xE);
+    reg = (reg & ~0x10) | ((updateEnable << 4) & 0x10);
     GX_SET_PE_REG(0, reg);
 }
 
@@ -5660,18 +5656,18 @@ void TRKDestructEvent(TRKEvent* event) {
 }
 
 s32 fn_80060CBC(TRKEvent* event) {
-    s32 nextEventID;
     s32 ret = 0;
 
     fn_80063508(&lbl_804B6698);
     if (lbl_804B6698.count == 2) {
         ret = 0x100;
     } else {
-        nextEventID = (lbl_804B6698.first + lbl_804B6698.count) % 2;
-        fn_80003488(&lbl_804B6698.events[nextEventID], event, sizeof(TRKEvent));
+        s32 nextEventID = (lbl_804B6698.first + lbl_804B6698.count) % 2;
+        TRKEvent* next = &lbl_804B6698.events[nextEventID];
+
+        fn_80003488(next, event, sizeof(TRKEvent));
         lbl_804B6698.events[nextEventID].eventID = lbl_804B6698.eventID;
-        lbl_804B6698.eventID++;
-        if (lbl_804B6698.eventID < 0x100) {
+        if (++lbl_804B6698.eventID < 0x100) {
             lbl_804B6698.eventID = 0x100;
         }
         lbl_804B6698.count++;

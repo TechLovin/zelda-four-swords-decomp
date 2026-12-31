@@ -69,7 +69,7 @@ static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
 
 /* Indices of the entries before and after the current one. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* next) {
-    u32 index = RingIndex_getIndex(fn_80214244(self));
+    u32 index = fn_80214244(self)->index;
     u8 nextIndex;
     u8 prevIndex;
 
@@ -94,17 +94,13 @@ u8 fn_801C976C(UnkActor* self) {
 
     UnkRoute_getNeighbours(&self->route, &prev, &next);
     if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EED8) {
-        s32 layer = self->mLayer;
-
         result = next;
-        if (layer != fn_800FE25C(fn_80214244(&self->route), result)) {
+        if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), result)) {
             result = prev;
         }
     } else {
-        s32 layer = self->mLayer;
-
         result = prev;
-        if (layer != fn_800FE25C(fn_80214244(&self->route), result)) {
+        if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), result)) {
             result = next;
         }
     }

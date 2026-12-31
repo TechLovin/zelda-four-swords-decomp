@@ -2297,6 +2297,15 @@ extern "C" void fn_800B0E38(J2DTexCoord* texCoord, J2DMaterialFactory* factory, 
     }
 }
 
+extern "C" u8 fn_800B0F98(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mCullModeIdx != 0xFF) {
+        return factory->mpCullMode[initData->mCullModeIdx];
+    }
+    return 0xFF;
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

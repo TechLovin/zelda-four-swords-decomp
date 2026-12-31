@@ -46,3 +46,32 @@ s32 fn_8024FF6C(UnkPlayer* player);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" BOOL fn_802728AC(UnkPlayer* player, const TBox2* box, s32 layer, s32 arg3) {
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    if (fn_8024FF6C(player) >= 0 && arg3 != fn_8024FF6C(player)) {
+        return FALSE;
+    }
+    if (!fn_8024FEFC(player)) {
+        return FALSE;
+    }
+
+    f32 x = player->mPos.x;
+    f32 y = player->mPos.y;
+    x += lbl_8046BD48[player->mDirection].x;
+    y += lbl_8046BD48[player->mDirection].y;
+    if (!box->isInside(x, y)) {
+        return FALSE;
+    }
+
+    if (player->unk_0xDA4 < 0) {
+        player->unk_0xDA4 = arg3;
+    }
+    return TRUE;
+}
+#pragma cplusplus reset

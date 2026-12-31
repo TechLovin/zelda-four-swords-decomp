@@ -18,3 +18,20 @@ typedef struct UnkStruct_802BE628 {
 } UnkStruct_802BE628;
 
 extern const f32 lbl_8046D448[6];
+
+void fn_802BE628(UnkStruct_802BE628* self) {
+    self->unk_0x234 = self->params & 0x3FFFF;
+    self->unk_0x23C = (self->params >> 19) & 7;
+    self->unk_0x240 = (self->params >> 22) & 0x1F;
+    self->unk_0x254 = (self->params >> 18) & 1;
+    self->unk_0x244 = 0;
+    self->unk_0x238 = self->unk_0x234;
+    self->unk_0x248 = lbl_8046D448[self->unk_0x23C];
+    self->unk_0x24C = 1;
+    self->unk_0x250 = 1;
+    if (self->unk_0x23C == 4 || self->unk_0x23C == 5) {
+        self->unk_0x24C = self->unk_0x238 / 5;
+        self->unk_0x250 = self->unk_0x24C;
+    }
+    self->unk_0x230 = 0;
+}

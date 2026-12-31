@@ -55,9 +55,24 @@ static inline void setPlayerPos(UnkPlayer* player, f32 x, f32 y, f32 z) {
     Vec3f_set(&player->unk_0x2C, x, y, z);
 }
 
+u8 fn_8023E45C(s32 index, s32 arg1) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return lbl_8053AC90->unk_0x4[index]->unk_0x284[arg1];
+    }
+    return 0;
+}
+
 void fn_8023E690(s32 index, Vec3f* pos) {
     if (lbl_8053AC90 != NULL && isPlayerActive(index)) {
-        setPlayerPos(lbl_8053AC90->unk_0x4[index], pos->x, pos->y, pos->z);
+        UnkPlayer* player = lbl_8053AC90->unk_0x4[index];
+        f32 x = pos->x;
+        f32 y = pos->y;
+        f32 z = pos->z;
+
+        setPlayerPos(player, x, y, z);
     }
 }
 

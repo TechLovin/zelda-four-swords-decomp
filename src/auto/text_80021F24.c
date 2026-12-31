@@ -224,6 +224,31 @@ void fn_800225D8(void) {
 
 }
 
+void fn_800225DC(JAISeq* self) {
+    switch (self->mSound.mStatus.mState) {
+    case 2:
+        self->mSound.mStatus.die();
+        break;
+    case 0:
+        if (JAISeq_prepareGetSeqData(self)) {
+            self->mSound.mStatus.mState = 5;
+        }
+        break;
+    case 1:
+        if (JAISeq_prepareGetSeqData(self)) {
+            self->mSound.mStatus.mState = 3;
+        }
+        break;
+    case 4:
+        self->mSound.mStatus.mState = 5;
+        break;
+    case 3:
+    case 5:
+    case 6:
+        break;
+    }
+}
+
 s32 fn_80022784(s32 arg0) {
     return arg0 + 0xC8;
 }

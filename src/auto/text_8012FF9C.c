@@ -19,3 +19,12 @@ extern DestructorChain lbl_804BE200;
 extern s8 lbl_8053AAC0;
 extern UnkSingleton lbl_8053AAC4;
 
+#pragma exceptions on
+UnkSingleton* fn_8012FF9C(void) {
+    if (!lbl_8053AAC0) {
+        lbl_8053AAC4.unk_0x4 = 0;
+        __register_global_object(&lbl_8053AAC4, fn_8012FFF4, &lbl_804BE200);
+        lbl_8053AAC0 = 1;
+    }
+    return &lbl_8053AAC4;
+}

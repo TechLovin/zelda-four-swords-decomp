@@ -1,6 +1,28 @@
 /* Functions from 0x8027023C to 0x80270360, found by decomp-toolkit. */
 #include "common.h"
 
+#define COUNTER_MAX 99999999
+
+typedef struct UnkStruct_8027023C {
+    /* 0x0000 */ u8 unk_0x0000[4];
+    /* 0x0004 */ s32 unk_0x0004; // index into lbl_80529DEC.unk_0x1F4
+    /* 0x0008 */ u8 unk_0x0008[0xC6C];
+    /* 0x0C74 */ s32 unk_0x0C74;
+    /* 0x0C78 */ s32 unk_0x0C78;
+    /* 0x0C7C */ s32 unk_0x0C7C;
+    /* 0x0C80 */ u8 unk_0x0C80[0x4FC];
+    /* 0x117C */ s32 unk_0x117C[8];
+    /* 0x119C */ u8 unk_0x119C[4][4];
+} UnkStruct_8027023C;
+
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x1F4];
+    /* 0x1F4 */ s16 unk_0x1F4[8];
+    /* 0x204 */ u8 unk_0x204[0x150];
+} UnkStruct_80529DEC; // size 0x354
+
+extern UnkStruct_80529DEC lbl_80529DEC;
+
 s32 fn_802702E4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC74);
 }

@@ -471,8 +471,14 @@ static inline void loadTevOrderTexCoordScale(const J3DTevOrder* order) {
     loadTexCoordScale(order->mTexCoord & 7, &lbl_80536E3C[order->mTexMap & 7]);
 }
 
-static inline u8 J3DTevBlock4_getTevStageNum(const J3DTevBlock4* self) {
-    return self->mTevStageNum;
+static inline void J3DTevBlock4_loadTexNo(const J3DTevBlock4* self) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
 }
 
 static inline void GDSetCurrOffset(u32 offset) {
@@ -3627,9 +3633,9 @@ extern "C" void fn_800C8968(const J3DTransformInfo* __restrict info) {
 
     fn_800BBADC(info, anmMtx);
     if (info->mScale.x == 1.0f && info->mScale.y == 1.0f && info->mScale.z == 1.0f) {
-        mtxBuffer->setScaleFlag(jntNo, 1);
+        mtxBuffer->mpScaleFlagArr[jntNo] = 1;
     } else {
-        mtxBuffer->setScaleFlag(jntNo, 0);
+        mtxBuffer->mpScaleFlagArr[jntNo] = 0;
         fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
     }
     if (joint->mScaleCompensate == 1) {
@@ -3796,6 +3802,21 @@ void* fn_800CA644(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no);
+extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
+    J3DTexCoord coord[8];
+    u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+
+    for (u8 i = 0; i < texGenNum; i++) {
+        coord[i] = fn_800CB194(self, idx, i);
+    }
+    J3DCurrentMtx_setCurrentTexMtx(material->mCurrentMtx, coord[0].getTexGenMtx(), coord[1].getTexGenMtx(),
+                                   coord[2].getTexGenMtx(), coord[3].getTexGenMtx(), coord[4].getTexGenMtx(),
+                                   coord[5].getTexGenMtx(), coord[6].getTexGenMtx(), coord[7].getTexGenMtx());
+}
+#pragma cplusplus reset
 
 void fn_800CAAA8(void) {
 

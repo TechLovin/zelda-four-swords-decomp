@@ -5693,11 +5693,8 @@ void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht) {
 }
 
 void fn_8005C600(u16 width, u16 height) {
-    u16 stride;
-
     __GXData->cpDispStride = 0;
-    stride = (s32)width * 2;
-    SET_REG_FIELD(__GXData->cpDispStride, 10, 0, stride >> 5);
+    SET_REG_FIELD(__GXData->cpDispStride, 10, 0, (u16)(width * 2) >> 5);
     SET_REG_FIELD(__GXData->cpDispStride, 8, 24, 0x4D);
 }
 
@@ -5707,9 +5704,11 @@ void fn_8005C764(s32 mode) {
 }
 
 void fn_8005C788(u32 clamp) {
-    u8 clampTop = (clamp & 1) == 1;
-    u8 clampBottom = (clamp & 2) == 2;
+    u8 clampBottom;
+    u8 clampTop;
 
+    clampTop = (clamp & 1) == 1;
+    clampBottom = (clamp & 2) == 2;
     SET_REG_FIELD(__GXData->cpDisp, 1, 0, clampTop);
     SET_REG_FIELD(__GXData->cpDisp, 1, 1, clampBottom);
     SET_REG_FIELD(__GXData->cpTex, 1, 0, clampTop);
@@ -5933,6 +5932,11 @@ void fn_8005DF34(u32 tmap, u32 tcoord) {
     GX_WRITE_BP_REG(__GXData->suTs0[tcoord]);
     GX_WRITE_BP_REG(__GXData->suTs1[tcoord]);
     __GXData->bpSent = 0;
+}
+
+void fn_8005E8B8(u8 nIndStages) {
+    SET_REG_FIELD(__GXData->genMode, 3, 16, nIndStages);
+    __GXData->dirtyState |= 6;
 }
 
 void fn_8005E988(void) {

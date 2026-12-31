@@ -255,7 +255,7 @@ void fn_80025490(JAISound* self, JAISoundHandle* handle) {
     self->mHandle->mSound = self;
 }
 
-void fn_800254FC(JAISoundParams* self, const JASSoundParams* in, JASSoundParams* out, f32 volume) {
+void fn_800254FC(JAISoundParams* self, const JASSoundParams* __restrict in, JASSoundParams* __restrict out, f32 volume) {
     out->mVolume = self->mMove.mParams.mVolume * (in->mVolume * self->mProperty.mVolume) * volume;
     out->mFxMix = self->mMove.mParams.mFxMix + (in->mFxMix + self->mProperty.mFxMix);
     out->mPitch = self->mMove.mParams.mPitch * (in->mPitch * self->mProperty.mPitch);

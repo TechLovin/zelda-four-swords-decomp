@@ -519,6 +519,10 @@ void fn_8042E4C4(s32 arg0) {
     fn_8042B02C(lbl_8053AE7C, arg0);
 }
 
+void* fn_8042E4EC(void* param) {
+    return fn_8042A5E0(lbl_8053AE84, param);
+}
+
 void fn_8042AFD4(MovieOpenThread* self, OSMessage readBuffer);
 OSMessage fn_8042B0AC(MovieOpenThread* self);
 THPReadBuffer* fn_8042E58C(void) {

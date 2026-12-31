@@ -159,6 +159,11 @@ typedef struct JASChannel {
     /* 0x74 */ JASLfo mTremolo;
     /* 0x8C */ u8 unk_0x8C[0x10];
     /* 0x9C */ JASChannelParams mParams;
+    /* 0xB4 */ u8 unk_0xB4[0x14];
+    /* 0xC8 */ s16 mKey;
+    /* 0xCA */ s16 mVelocity;
+    /* 0xCC */ u8 unk_0xCC[0xC];
+    /* 0xD8 */ u32 mSkipSamples;
 } JASChannel;
 
 static inline void JASChannel_setVibrate(JASChannel* channel, f32 depth, f32 pitch) {

@@ -1223,6 +1223,10 @@ s32 fn_800A1E80(void) {
     return 0;
 }
 
+void fn_800A1E88(void) {
+    fn_800963B0();
+}
+
 void fn_800A1EA8(void) {
 
 }

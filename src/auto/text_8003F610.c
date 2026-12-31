@@ -6430,6 +6430,7 @@ s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count) {
     return error;
 }
 
+extern s32 fn_80061554(TRKBuffer* buffer, void* data, u32 length);
 #pragma push
 #pragma defer_codegen on
 s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
@@ -6437,7 +6438,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     s32 i;
 
     for (i = 0, error = 0; error == 0 && i < count; i++) {
-        error = TRKReadBuffer1_ui8(buffer, &data[i]);
+        error = fn_80061554(buffer, &data[i], sizeof(u8));
     }
     return error;
 }
@@ -6720,6 +6721,9 @@ void fn_80062D44(const u8* data, s32 length) {
     MWTRACE(8, lbl_8045D87C);
 }
 #pragma use_lmw_stmw reset
+
+// TRKGetBuffer is in another original file: keep the call
+#pragma dont_inline on
 s32 fn_80062EFC(u32 handle, u32* ioResult) {
     CommandFileRequest request;
     s32 error;

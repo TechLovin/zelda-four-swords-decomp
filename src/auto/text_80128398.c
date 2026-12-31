@@ -15,3 +15,13 @@ void fn_80128398(UnkList_80128398* self, UnkObject_80128398* object) {
     self->mEntries[self->mCount] = object->unk_0x198;
     self->mCount++;
 }
+
+void fn_801283BC(UnkList_80128398* self) {
+    s32 i;
+
+    self->mCount = 0;
+    for (i = 0; i < 8; i++) {
+        self->mEntries[i] = NULL;
+    }
+}
+

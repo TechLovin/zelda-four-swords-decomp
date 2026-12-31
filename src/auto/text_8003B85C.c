@@ -181,8 +181,8 @@ static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
     return false;
 }
 
-static inline u32 getBlockSeqData(JSUPtrList* blocks, JAISoundID id) {
-    if (id.mId == 0xFFFFFFFF) {
+static inline u32 getBlockSeqData(JSUPtrList* blocks, const JAISoundID& id) {
+    if (id.isAnonymous()) {
         return 0;
     }
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {

@@ -1024,8 +1024,37 @@ int fseek(FILE* file, s32 offset, int whence) {
     return ret;
 }
 
-u32 __fwrite(const void* buffer, u32 size, u32 count, FILE* file);
-int fn_8006AA78(FILE* file, u32 offset, int whence); /* _fseek */
+static inline s32 _ftell(FILE* file) {
+    s32 undoCount = 0;
+    s32 position;
+
+    if ((file->file_mode.file_kind != 1 && file->file_mode.file_kind != 2) || file->file_state.error) {
+        lbl_8053A738 = 0x28;
+        return -1;
+    }
+    if (file->file_state.io_state == 0) {
+        return file->position;
+    }
+
+    position = file->buffer_pos + (file->buffer_ptr - file->buffer);
+    if (file->file_state.io_state >= 3) {
+        undoCount = file->file_state.io_state - 2;
+        position -= undoCount;
+    }
+    if (!file->file_mode.binary_io) {
+        s32 count = file->buffer_ptr - file->buffer - undoCount;
+        u8* p = file->buffer;
+
+        while (count--) {
+            if (*p++ == '\n') {
+                position++;
+            }
+        }
+    }
+    return position;
+}
+
+/* ftell */
 s32 fn_8006ACE8(FILE* file) {
     s32 position;
     s32 undoCount;

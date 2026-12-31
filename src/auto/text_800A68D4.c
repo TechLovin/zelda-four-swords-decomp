@@ -1207,12 +1207,29 @@ void fn_800AE520(J2DTevBlock8* self, u32 index, u8 sel) {
     self->mTevKAlphaSel[index] = sel;
 }
 
+u8 fn_800AE52C(J2DTevBlock8* self, u32 index) {
+    return self->mTevKAlphaSel[index];
+}
+
 void fn_800AE538(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x56) = arg1;
 }
 
 u8 fn_800AE540(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x56);
+}
+
+void fn_800AE548(J2DTevBlock8* __restrict self, u32 index, const J2DTevStage* __restrict stage) {
+    self->mTevStage[index].mData[1] = stage->mData[1];
+    self->mTevStage[index].mData[2] = stage->mData[2];
+    self->mTevStage[index].mData[3] = stage->mData[3];
+    self->mTevStage[index].mData[5] = stage->mData[5];
+    self->mTevStage[index].mData[6] = stage->mData[6];
+    self->mTevStage[index].mData[7] = stage->mData[7];
+}
+
+J2DTevStage* fn_800AE584(J2DTevBlock8* self, u32 index) {
+    return &self->mTevStage[index];
 }
 
 #pragma cplusplus on

@@ -1010,6 +1010,10 @@ J3DTevOrder* fn_800DE4F8(J3DTevBlock2* block, u32 idx) {
     return &block->mTevOrder[idx];
 }
 
+struct J3DGXColorS10* fn_800DE564(J3DTevBlock2* block, u32 idx) {
+    return &block->mTevColor[idx];
+}
+
 void fn_800DE6DC(J3DTevBlock2* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     J3DTevStage* stage = &block->mTevStage[idx];
 

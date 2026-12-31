@@ -164,6 +164,27 @@ void fn_80024A00(void);
 JAITempoMgr* fn_80024A04(JAISeq* self);
 }
 
+extern "C" {
+extern JASGenericMemPool lbl_804B21BC;                     /* JASTrack's pool */
+JASTrack* fn_80036188(JASTrack* self);                     /* JASTrack::JASTrack */
+BOOL fn_80036BA8(JASTrack* self, u32 index, JASTrack* child); /* JASTrack::connectChild */
+}
+
+/* JASTrack::operator new */
+static inline void* JASTrack_alloc() {
+    JASCriticalSection cs;
+    return fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
+}
+
+/* new JASTrack */
+static inline JASTrack* JASTrack_create() {
+    JASTrack* track = (JASTrack*)JASTrack_alloc();
+    if (track != 0) {
+        track = fn_80036188(track);
+    }
+    return track;
+}
+
 /* JAISeq::releaseChildTracks_ (name inferred) */
 static inline void JAISeq_releaseChildTracks(JAISeq* self) {
     JASTrack* track;

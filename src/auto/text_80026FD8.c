@@ -201,6 +201,25 @@ extern "C" void fn_80027458(JAIStreamMgr* self) {
         fn_80026874((JAIStream*)link->mObject, self->mParams, self->mActivity);
     }
 }
+
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" JAIStream* fn_800274B4(JAIStreamMgr* self) {
+    if (self->mStreamAramMgr == 0) {
+        return 0;
+    }
+    JAIStream* stream = (JAIStream*)fn_80028A8C(&lbl_804B21FC, sizeof(JAIStream));
+    if (stream != 0) {
+        stream = fn_80026590(stream, self, self->mStrategyMgr);
+    }
+    if (stream == 0) {
+        return 0;
+    }
+    fn_80086F58(&self->mStreamList, stream);
+    return stream;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma cplusplus on
 

@@ -386,9 +386,11 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     if (index < 0 || index >= self->mUnitCount) {
         return;
     }
-    const u8* mask = &lbl_8053B770[index & 7];
+    u8* bitmap = (u8*)self->mBitmap;
+    s32 byte = index / 8;
+    u8 used = bitmap[byte];
 
-    ((u8*)self->mBitmap)[index / 8] |= *mask;
+    bitmap[byte] = used | lbl_8053B770[index & 7];
 }
 #pragma cplusplus reset
 

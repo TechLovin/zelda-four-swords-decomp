@@ -42,11 +42,7 @@ static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
 
 static inline u32 packParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
     u32 params = arg0 << 30;
-    params |= arg1 << 29;
-    params |= (arg2 & 0x1F) << 24;
-    params |= arg3 << 8;
-    params |= layer;
-    return params;
+    return params | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
 }
 
 static inline void addEntryKey(Vec2f key, Vec2f pos, u32 params, u32 id) {
@@ -63,22 +59,23 @@ static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
 
 void fn_802C1674(UnkStruct_802C1674* self) {
     if (self->unk_0x240 == 4 && self->unk_0xC4 == 0) {
-        if (!isUnk2AF(self)) {
-            return;
-        }
-        if (self->unk_0x2A8 != 0xFFFF) {
-            Vec2f pos;
-            Vec2f key;
-            u32 params = makeParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
-            u32 id = self->unk_0x238;
+        if (self->unk_0x2AF != 0) {
+            if (self->unk_0x2A8 != 0xFFFF) {
+                Vec2f pos;
+                Vec2f key;
+                u32 params = packParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
+                u32 id = self->unk_0x238;
 
-            key.x = self->unk_0x230;
-            key.y = self->unk_0x234;
-            pos.x = self->mPosX;
-            pos.y = self->mPosY;
-            addEntry(pos, key, params, id);
-            self->unk_0x2A8 = 0xFFFF;
-            self->unk_0x2AF = 0;
+                key.x = self->unk_0x230;
+                key.y = self->unk_0x234;
+                pos.x = self->mPosX;
+                pos.y = self->mPosY;
+                addEntryKey(key, pos, params, id);
+                self->unk_0x2A8 = 0xFFFF;
+                self->unk_0x2AF = 0;
+            }
+        } else {
+            return;
         }
     }
 }

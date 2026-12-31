@@ -172,6 +172,7 @@ typedef struct JUTXfb {
     /* 0x18 */ s16 mDisplayingXfbIndex;
     /* 0x1C */ s32 mSDrawingFlag;
 } JUTXfb; /* size = 0x20 */
+#pragma cplusplus reset
 
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 extern JUTXfb* lbl_8053A998;   /* JUTXfb::sManager */
@@ -524,16 +525,18 @@ JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
 
         if (xfb != NULL) {
             const GXRenderModeObj* mode;
-            u16 efbHeight;
             u16 width;
+            u16 efbHeight;
+            f32 yScale;
 
             xfb->mBufferNum = bufferNum;
             JUTXfb_clearIndex(xfb);
             xfb->mSDrawingFlag = 99;
             mode = lbl_8053A980->mRenderObj;
-            efbHeight = mode->efbHeight;
             width = mode->fbWidth;
-            fn_80093198(xfb, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
+            efbHeight = mode->efbHeight;
+            yScale = fn_8005C870(efbHeight, mode->xfbHeight);
+            fn_80093198(xfb, width, fn_8005C7E0(efbHeight, yScale), heap, bufferNum);
         }
         lbl_8053A998 = xfb;
     }
@@ -571,6 +574,32 @@ void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum)
     } else {
         self->mBuffer[2] = NULL;
         self->mXfbAllocated[2] = FALSE;
+    }
+}
+
+f32 fn_80093280(const Vec3f* vec) {
+    f32 square = vec->x * vec->x + vec->y * vec->y + vec->z * vec->z;
+
+    if (square == 0.0f) {
+        return square;
+    }
+    return square * (f32)__frsqrte(square);
+}
+
+void fn_800932AC(const Vec3f* a, const Vec3f* b, Vec3f* dst, f32 scale) {
+    dst->x = a->x * scale + b->x;
+    dst->y = a->y * scale + b->y;
+    dst->z = a->z * scale + b->z;
+}
+
+void fn_800932D4(const f32 (*src)[4], f32 (*dst)[4], f32 xScale, f32 yScale, f32 zScale) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        dst[i][0] = src[i][0] * xScale;
+        dst[i][1] = src[i][1] * yScale;
+        dst[i][2] = src[i][2] * zScale;
+        dst[i][3] = src[i][3];
     }
 }
 

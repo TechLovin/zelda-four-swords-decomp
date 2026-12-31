@@ -1164,6 +1164,37 @@ void fn_80049058(u32 intType) {
 
 extern volatile u32 ResumeFromHere_8053A530;
 extern void stateBusy_80049C44(DVDCommandBlock* block);
+extern volatile BOOL PauseFlag_8053A514;
+extern BOOL autoInvalidation_80539C44;
+extern BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock* block);
+extern void OSCreateAlarm(OSAlarm* alarm);
+extern void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSContext* context));
+extern void AlarmHandler(OSAlarm* alarm, OSContext* context);
+
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+#define OSMillisecondsToTicks(msec) ((msec) * (OS_TIMER_CLOCK / 1000))
+
+static inline BOOL issueCommand(s32 prio, DVDCommandBlock* block) {
+    BOOL level;
+    BOOL result;
+
+    if (autoInvalidation_80539C44 &&
+        (block->command == 1 || block->command == 4 || block->command == 5 || block->command == 14)) {
+        DCInvalidateRange(block->addr, block->length);
+    }
+
+    level = OSDisableInterrupts();
+    block->state = 2;
+    result = __DVDPushWaitingQueue(prio, block);
+
+    if (executing_8053A508 == NULL && PauseFlag_8053A514 == FALSE) {
+        stateReady();
+    }
+
+    OSRestoreInterrupts(level);
+    return result;
+}
 
 static inline BOOL CheckCancel(u32 resume) {
     DVDCommandBlock* finished;

@@ -88,6 +88,12 @@ struct J3DGXColorS10 : public GXColorS10 {
 
 extern const GXColorS10 lbl_8053BBBC; /* j3dDefaultTevColor */
 
+/* GXColorS10 copied as two words, where C++ assignment copies each member */
+static inline void GXColorS10_copy(GXColorS10* dst, const GXColorS10* src) {
+    ((u32*)dst)[0] = ((const u32*)src)[0];
+    ((u32*)dst)[1] = ((const u32*)src)[1];
+}
+
 /* Assigned in C, which copies the struct by words; C++ copies each member */
 static inline void GXColorS10_setDefaultTevColor(GXColorS10* color) {
     *color = lbl_8053BBBC;
@@ -4330,9 +4336,9 @@ extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
 extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* file) {
     u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 i = 0;
+    u32 i;
 
-    while (i < blockNum) {
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':
             fn_800CF650(self, (const J3DAnmTransformFullData*)block);
@@ -4353,7 +4359,6 @@ extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* fi
             fn_800CFA04(self, (const J3DAnmVtxColorData*)block);
             break;
         }
-        i++;
         block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
     return self->mAnm;
@@ -4474,6 +4479,37 @@ extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, cons
     anm->mColorG = fn_800A64CC(data, data->mGOffset);
     anm->mColorB = fn_800A64CC(data, data->mBOffset);
     anm->mColorA = fn_800A64CC(data, data->mAOffset);
+}
+
+extern "C" void* fn_800CFB9C(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'ANK1':
+                fn_800CFE04((J3DAnmTransformKeyLoader*)self, (const J3DAnmTransformKeyData*)block);
+                break;
+            case 'PAK1':
+                fn_800D00C8((J3DAnmColorKeyLoader*)self, (const J3DAnmColorKeyData*)block);
+                break;
+            case 'CLK1':
+                fn_800D01DC((J3DAnmClusterKeyLoader*)self, (const J3DAnmClusterKeyData*)block);
+                break;
+            case 'TTK1':
+                fn_800CFEC8((J3DAnmTextureSRTKeyLoader*)self, (const J3DAnmTextureSRTKeyData*)block);
+                break;
+            case 'TRK1':
+                fn_800D0270((J3DAnmTevRegKeyLoader*)self, (const J3DAnmTevRegKeyData*)block);
+                break;
+            case 'VCK1':
+                fn_800D0424((J3DAnmVtxColorKeyLoader*)self, (const J3DAnmVtxColorData*)block);
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+    return self->mAnm;
 }
 
 extern "C" void fn_800CFE04(J3DAnmTransformKeyLoader* self, const J3DAnmTransformKeyData* data) {
@@ -5002,6 +5038,17 @@ loop_9:
     temp_r3_11 = M2C_FIELD(lbl_8053A760, u8 **, 8);
     M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_11 + 1);
     *temp_r3_11 = temp_r9;
+}
+
+void fn_800D302C(u8 enable, u16 center, const u16* table) {
+    s32 i;
+
+    if (enable) {
+        for (i = 0; i < 5; i++) {
+            GDWriteBPCmd((i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2]);
+        }
+    }
+    GDWriteBPCmd(0xE8 << 24 | (center + 342) | enable << 10);
 }
 
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {

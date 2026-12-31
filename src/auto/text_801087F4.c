@@ -16,3 +16,12 @@ extern u8 lbl_8049CD48[]; /* vtable */
 
 void* fn_801F5AE0(void* self); /* base constructor */
 void* fn_801D267C(void* self);
+
+UnkActor_801087F4* fn_801087F4(UnkActor_801087F4* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049CD48;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = -1;
+    fn_801D267C(self->unk_0x238);
+    return self;
+}

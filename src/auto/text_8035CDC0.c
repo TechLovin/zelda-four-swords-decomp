@@ -53,22 +53,14 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
 }
 
-#pragma pack(push, 4)
-typedef struct PSVec3f {
-    __vec2x32float__ xy;
-    f32 z;
-} PSVec3f;
-#pragma pack(pop)
-
 void fn_8035CDC0(Vec3f* out, UnkStruct_8035CDC0* self) {
     Vec3f pos;
     Vec3f temp;
     s16 prevAngle = self->mAngle;
 
     self->mAngle += 0x400;
-    temp.x = self->unk_0x264 - lbl_8054293C + lbl_80542938 * cosShort(self->mAngle);
-    temp.y = self->unk_0x268 + self->unk_0x25C - lbl_80542938 + lbl_80542938 * sinShort(self->mAngle);
-    temp.z = self->mPos.z;
+    Vec3f_set(&temp, self->unk_0x264 - lbl_8054293C + lbl_80542938 * cosShort(self->mAngle),
+              self->unk_0x268 + self->unk_0x25C - lbl_80542938 + lbl_80542938 * sinShort(self->mAngle), self->mPos.z);
     Vec3f_copy(&pos, &temp);
 
     if (self->mAngle >= 0x4000 && prevAngle < 0x4000) {

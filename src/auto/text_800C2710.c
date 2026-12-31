@@ -1567,6 +1567,40 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
     return self;
 }
 
+void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
+    u16 num = block->mTextureNum;
+    void* res = fn_800CE1BC(block, block->mTextureResOffset);
+    JUTNameTab* nameTab;
+    J3DTexture* texture;
+
+    if (block->mNameTabOffset != 0) {
+        nameTab = fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != NULL) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+        }
+        self->mpMaterialTable->mTextureName = nameTab;
+    } else {
+        self->mpMaterialTable->mTextureName = NULL;
+    }
+    texture = fn_80084370(sizeof(J3DTexture));
+    if (texture != NULL) {
+        J3DTexture_ct(texture, num, res);
+    }
+    self->mpMaterialTable->mTexture = texture;
+}
+
+void fn_800CDE90(J3DModelLoader* self, u32 flags) {
+    J3DMaterialFactory factory;
+    u16 i;
+
+    if (flags & 0x2000) {
+        fn_800C8F54(&factory, self->mpMaterialBlock);
+        for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            fn_800CA68C(&factory, self->mpMaterialTable->mMaterialNodePointer[i], i);
+        }
+    }
+}
+
 s32 fn_800CDF0C(void) {
     return 0;
 }

@@ -56,6 +56,15 @@ static inline void setPlayerEntry(s32 player, s32 index, u8 arg2, u8 arg3, u8 ar
     lbl_80506DD8[player] = fn_8022EA0C(player);
 }
 
+static inline void setPlayerEntries(s32 player, const UnkPacket_802F53F4* packet) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        setPlayerEntry(player, i, (packet->unk_0x6 >> (i * 2)) & 3, (packet->unk_0x7_0 >> i) & 1,
+                       (packet->unk_0x7_4 >> i) & 1);
+    }
+}
+
 void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packet) {
     s32 i;
 
@@ -69,10 +78,8 @@ void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packe
             }
             if (packet->unk_0x2.mFlags.mBuffer) {
                 for (i = 0; i < 4; i++) {
-                    lbl_80506DA8[player][i] = (packet->unk_0x6 >> (i * 2)) & 3;
-                    lbl_80506DB8[player][i] = (packet->unk_0x7_0 >> i) & 1;
-                    lbl_80506DC8[player][i] = (packet->unk_0x7_4 >> i) & 1;
-                    lbl_80506DD8[player] = fn_8022EA0C(player);
+                    setPlayerEntry(player, i, (packet->unk_0x6 >> (i * 2)) & 3, (packet->unk_0x7_0 >> i) & 1,
+                                   (packet->unk_0x7_4 >> i) & 1);
                 }
             }
         }

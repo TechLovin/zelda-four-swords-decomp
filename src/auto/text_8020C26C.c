@@ -50,11 +50,19 @@ static inline bool UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer,
 }
 
 bool fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos) {
+    bool result;
+    s32 id;
     const u32* excludeIds = 0;
 
     if (self->unk_0x230 & 7) {
         excludeIds = lbl_8053F9E0;
     }
-    return fn_802265DC(pos, layer, 0) ||
-           UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, excludeIds);
+    result = true;
+    if (!fn_802265DC(pos, layer, 0)) {
+        id = self->unk_0x198;
+        if (!UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, id, excludeIds)) {
+            result = false;
+        }
+    }
+    return result;
 }

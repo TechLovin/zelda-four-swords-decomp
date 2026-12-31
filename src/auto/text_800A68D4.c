@@ -511,6 +511,7 @@ struct JUTColor : public J2DGXColor {
     JUTColor(u32 color) { set(color); }
     JUTColor(J2DGXColor color) { set(color.r, color.g, color.b, color.a); }
 
+    u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
     void set(u8 cR, u8 cG, u8 cB, u8 cA) {
         r = cR;

@@ -713,6 +713,9 @@ extern void* __cpReg;
 
 #define GX_GET_PI_REG(offset) (*(volatile u32*)((volatile u32*)__piReg + (offset)))
 #define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)__cpReg + (offset)))
+#define GX_SET_CP_REG(offset, val) (*(volatile u16*)((volatile u16*)__cpReg + (offset)) = (val))
+#define SET_REG_FIELD(reg, size, shift, val) \
+    ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
 
 extern GXFifoObj* lbl_8053A6C8; // CPUFifo
 extern GXFifoObj* lbl_8053A6CC; // GPFifo

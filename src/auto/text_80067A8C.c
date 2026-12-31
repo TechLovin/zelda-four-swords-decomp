@@ -583,20 +583,65 @@ s32 fn_8006DA94(const char* str, char** end, int base) {
     return svalue;
 }
 
+/* the math functions were separate files: their callers don't inline them */
+#pragma auto_inline off
+/* __kernel_sin */
+f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
+    f64 z, r, v;
+    s32 ix;
+
+    ix = *(s32*)&x & 0x7fffffff;
+    if (ix < 0x3e400000) {
+        if ((s32)x == 0) {
+            return x;
+        }
+    }
+    z = x * x;
+    v = z * x;
+    r = lbl_8053B5F0 + z * (lbl_8053B5F8 + z * (lbl_8053B600 + z * (lbl_8053B608 + z * lbl_8053B610)));
+    if (iy == 0) {
+        return x + v * (lbl_8053B618 + z * r);
+    } else {
+        return x - ((z * (lbl_8053B620 * y - v * r) - y) - v * lbl_8053B618);
+    }
+}
+
+/* copysign */
 f64 fn_8006FCAC(f64 x, f64 y) {
     *(s32*)&x = (*(s32*)&x & 0x7fffffff) | (*(s32*)&y & 0x80000000);
     return x;
 }
 
-extern const f64 lbl_8053B5F0; /* S2 */
-extern const f64 lbl_8053B5F8; /* S3 */
-extern const f64 lbl_8053B600; /* S4 */
-extern const f64 lbl_8053B608; /* S5 */
-extern const f64 lbl_8053B610; /* S6 */
-extern const f64 lbl_8053B618; /* S1 */
-extern const f64 lbl_8053B620; /* 0.5 */
-extern const f64 lbl_8053B660; /* 0.0 */
+/* cos */
+f64 fn_8006FCD4(f64 x) {
+    f64 y[2];
+    s32 n, ix;
+
+    ix = *(s32*)&x;
+    ix &= 0x7fffffff;
+    if (ix <= 0x3fe921fb) {
+        return fn_8006E968(x, lbl_8053B660);
+    } else if (ix >= 0x7ff00000) {
+        return x - x;
+    } else {
+        n = fn_8006E5C8(x, y);
+        switch (n & 3) {
+            case 0:
+                return fn_8006E968(y[0], y[1]);
+            case 1:
+                return -fn_8006F8B0(y[0], y[1], 1);
+            case 2:
+                return -fn_8006E968(y[0], y[1]);
+            default:
+                return fn_8006F8B0(y[0], y[1], 1);
+        }
+    }
+}
+#pragma auto_inline reset
+
 extern const f64 lbl_8053B678; /* 2^54 */
+
+/* frexp */
 f64 fn_8006FEF0(f64 x, s32* eptr) {
     s32 hx, ix, lx;
 

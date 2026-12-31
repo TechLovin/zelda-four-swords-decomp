@@ -71,18 +71,51 @@ void fn_80039C80(f32 level) {
     lbl_80539BE0 = lbl_8053B290 * level;
 }
 
+/* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
+typedef struct AudioArcInterpreter AudioArcInterpreter;
+
+typedef struct AudioArcInterpreterVtbl {
+    /* 0x00 */ void* rtti[2];
+    /* 0x08 */ void* (*dtor)(AudioArcInterpreter* self, s16 flag);
+    /* 0x0C */ void (*readWS)(AudioArcInterpreter* self, u32 id, const void* data, u32 flag);
+    /* 0x10 */ void (*readBNK)(AudioArcInterpreter* self, u32 id, const void* data);
+    /* 0x14 */ void (*readBSC)(AudioArcInterpreter* self, const void* data, u32 size);
+    /* 0x18 */ void (*readBST)(AudioArcInterpreter* self, const void* data, u32 size);
+    /* 0x1C */ void (*readBSTN)(AudioArcInterpreter* self, const void* data, u32 size);
+    /* 0x20 */ void (*readBMS)(AudioArcInterpreter* self, u32 id, const void* data, u32 size);
+    /* 0x24 */ void (*readBMS_fromArchive)(AudioArcInterpreter* self, u32 id);
+    /* 0x28 */ void (*newVoiceBank)(AudioArcInterpreter* self, u32 id, u32 arg2);
+    /* 0x2C */ void (*newDynamicSeqBlock)(AudioArcInterpreter* self, u32 size);
+    /* 0x30 */ void (*readBSFT)(AudioArcInterpreter* self, const void* data);
+    /* 0x34 */ void (*readMaxSeCategory)(AudioArcInterpreter* self, u8 arg1, u8 arg2, u8 arg3);
+    /* 0x38 */ void (*beginBNKList)(AudioArcInterpreter* self, u32 arg1, u32 arg2);
+    /* 0x3C */ void (*endBNKList)(AudioArcInterpreter* self);
+    /* 0x40 */ void (*readCommandMore)(AudioArcInterpreter* self, u32 command);
+} AudioArcInterpreterVtbl;
+
+struct AudioArcInterpreter {
+    /* 0x00 */ const AudioArcInterpreterVtbl* vtable;
+    /* 0x04 */ const u32* mParsePointer;
+    /* 0x08 */ const u8* mBase;
+}; // size 0xC
+
+extern const AudioArcInterpreterVtbl lbl_804953C0;
+extern u8 lbl_8053A3B0;
+
+u8 fn_8003A5E4(AudioArcInterpreter* self);
+
 void fn_8003A500(void) {
-    extern s8 lbl_8053A3B0;
     lbl_8053A3B0 = 1;
 }
+
+BOOL fn_8003A570(AudioArcInterpreter* self, const void* data);
 
 s32 fn_8003A5DC(void) {
     return 0;
 }
 
-void fn_8003A570(void);
-void fn_8003AA54(void) {
-    fn_8003A570();
+BOOL fn_8003AA54(AudioArcInterpreter* self, const void* data) {
+    return fn_8003A570(self, data);
 }
 
 void* fn_8003AB38(UnkNodeOwner* self, u32 index, void* arg2) {

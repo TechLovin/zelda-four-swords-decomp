@@ -23,18 +23,8 @@ typedef struct J2DTevOrder {
     }
 } J2DTevOrder;
 
-typedef struct GXColorS10 {
+typedef struct J2DGXColorS10 {
     /* 0x0 */ s16 r, g, b, a;
-} GXColorS10;
-
-typedef struct J2DGXColorS10 : public GXColorS10 {
-    J2DGXColorS10() {}
-    J2DGXColorS10(const J2DGXColorS10& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
-    }
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {

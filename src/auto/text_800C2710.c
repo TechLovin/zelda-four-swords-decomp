@@ -1,5 +1,10 @@
 /* Functions from 0x800C2710 to 0x800DF6DC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct JSUIosBase {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 mState;
+} JSUIosBase;
+
 typedef struct TLinkListNode {
     struct TLinkListNode* mNext;
     struct TLinkListNode* mPrev;
@@ -2132,6 +2137,23 @@ s32 fn_800C6BFC(void) {
 
 void fn_800C6C04(void) {
 
+}
+
+extern u8 lbl_8049A944[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800C6C08(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049A944;
+        if (self != NULL) {
+            self->vtbl = lbl_8049A96C;
+            if (self != NULL) {
+                self->vtbl = lbl_8049AA08;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 s32 fn_800C6C74(void) {

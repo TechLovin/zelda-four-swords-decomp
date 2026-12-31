@@ -52,3 +52,7 @@ void fn_8017ECF4(UnkColor_8017ECF4* color, u8 r, u8 g, u8 b, u8 a) {
     color->a = a;
 }
 
+void fn_8017ED08(void) {
+    lbl_8053AB10->unk_0x20->unk_0x216 = 1;
+}
+

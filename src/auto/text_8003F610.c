@@ -2020,13 +2020,28 @@ extern const char lbl_8045D9D4[]; // "%s\n"
 typedef struct TRKCPUState {
     /* 0x000 */ u32 gpr[32];
     /* 0x080 */ u32 pc;
-    /* 0x084 */ u8 unk_0x84[0x1F8 - 0x84];
+    /* 0x084 */ u8 unk_0x84[0x1A8 - 0x84];
+    /* 0x1A8 */ u32 sr[16]; // first of the "extended 1" registers
+    /* 0x1E8 */ u32 tbl;
+    /* 0x1EC */ u32 tbu;
+    /* 0x1F0 */ u8 unk_0x1F0[0x1F8 - 0x1F0];
     /* 0x1F8 */ u32 msr;
     /* 0x1FC */ u8 unk_0x1FC[0x238 - 0x1FC];
     /* 0x238 */ u32 dbat3u;
-    /* 0x23C */ u8 unk_0x23C[0x2F8 - 0x23C];
+    /* 0x23C */ u8 unk_0x23C[0x278 - 0x23C];
+    /* 0x278 */ u32 dec;
+    /* 0x27C */ u8 unk_0x27C[0x2F8 - 0x27C];
     /* 0x2F8 */ u32 exceptionID;
 } TRKCPUState;
+
+// Registers to restore when the program resumes (names inferred)
+typedef struct TRKRestoreFlags {
+    /* 0x0 */ u8 tbr;
+    /* 0x1 */ u8 dec;
+    /* 0x2 */ u8 unk_0x2[7];
+} TRKRestoreFlags; // size 0x9
+
+extern TRKRestoreFlags gTRKRestoreFlags;
 
 typedef struct TRKStepStatus {
     /* 0x00 */ BOOL active;

@@ -420,6 +420,10 @@ void fn_800D91D8(void) {
 
 }
 
+J3DZMode* fn_800DDAD4(J3DPEBlockFogOff* block) {
+    return &block->mZMode;
+}
+
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }

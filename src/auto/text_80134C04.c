@@ -20,3 +20,25 @@ static inline void JUTException_setGamePad(JUTException* self, void* gamePad, s3
     self->mGamePad = gamePad;
     self->mPadPort = port;
 }
+
+void fn_80134C04(void) {
+    u32 trigger;
+    s32 i = 0;
+
+    fn_8008C308(200);
+    JUTException_setGamePad(lbl_8053A900, (void*)-1, -1);
+
+    while (lbl_804655FC[i] != 0) {
+        fn_8008C308(100);
+        fn_8008B8B4(lbl_8053A900, &trigger, NULL);
+        if (trigger != 0) {
+            if (trigger == lbl_804655FC[i]) {
+                i++;
+            } else {
+                i = 0;
+            }
+        }
+    }
+
+    JUTException_setGamePad(lbl_8053A900, NULL, -1);
+}

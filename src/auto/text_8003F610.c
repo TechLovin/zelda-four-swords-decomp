@@ -5957,6 +5957,10 @@ BOOL TRKTargetStopped(void) {
     return gTRKState.stopped;
 }
 
+u32 fn_80063D88(void) {
+    return gTRKCPUState.pc;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

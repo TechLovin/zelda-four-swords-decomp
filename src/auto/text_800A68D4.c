@@ -914,6 +914,26 @@ extern "C" bool fn_800A76D4(J2DTevBlock1* self, u8 count) {
     }
     return count <= 1;
 }
+
+extern "C" bool fn_800A7C0C(J2DTevBlock1* self, ResFONT* resFont) {
+    if (resFont == NULL) {
+        return false;
+    }
+    JUTFont* font = (JUTFont*)fn_80084370(0x70);
+    if (font != NULL) {
+        font = fn_80090DF0(font, resFont, NULL);
+    }
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag = (self->mUndeleteFlag & 0x7F) | 0x80;
+    return true;
+}
+
 #pragma cplusplus reset
 
 u32 fn_800ADF0C(void) {

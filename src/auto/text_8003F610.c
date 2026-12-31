@@ -6931,6 +6931,11 @@ s32 fn_80065DC8(const void* bytes, u32 length) {
     return result == 0 ? 0 : -1;
 }
 
+s32 fn_80065E04(void* bytes, u32 length) {
+    s32 result = gDBCommTable.read(bytes, length);
+    return result == 0 ? 0 : -1;
+}
+
 s32 TRKTargetContinue(void) {
     TRKTargetSetStopped(FALSE);
     UnreserveEXI2Port();

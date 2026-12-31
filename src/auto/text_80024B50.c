@@ -253,7 +253,7 @@ extern "C" JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
     self->unk_0x10 = NULL;
     self->unk_0x70 = 0x10;
     JAISoundParamsMove_init(&self->mParams);
-    self->mActivity = 0;
+    *(u8*)&self->mActivity = 0;
     return self;
 }
 

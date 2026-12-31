@@ -536,6 +536,20 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+#pragma auto_inline off
+int fn_8006AEE4(const void* s1, const void* s2, u32 n) {
+    const u8* p1;
+    const u8* p2;
+
+    for (p1 = (const u8*)s1 - 1, p2 = (const u8*)s2 - 1, n++; --n;) {
+        if (*++p1 != *++p2) {
+            return (*p1 < *p2) ? -1 : 1;
+        }
+    }
+    return 0;
+}
+#pragma auto_inline reset
+
 void fn_8006B054(void* dst, const void* src, u32 n); /* __copy_longs_rev_unaligned */
 void fn_8006B100(void* dst, const void* src, u32 n); /* __copy_longs_unaligned */
 void fn_8006B1C0(void* dst, const void* src, u32 n); /* __copy_longs_rev_aligned */

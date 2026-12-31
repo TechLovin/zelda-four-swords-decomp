@@ -18,9 +18,13 @@ public:
 
     /* number of players in this player's group */
     s32 getGroupNum() const {
-        s32 num = 0;
-        s32 index = getIndex();
-        for (s32 i = 0; i < 4; i++) {
+        s32 num;
+        s32 i;
+        s32 index;
+
+        index = getIndex();
+        num = 0;
+        for (i = 0; i < 4; i++) {
             if (i == index) {
                 num++;
             } else if (fn_8022F514(i)) {

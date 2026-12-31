@@ -397,6 +397,21 @@ s32 fn_80082160(JKRExpHeap* self, void* ptr) {
     return block->mSize;
 }
 
+s32 fn_800821E8(JKRExpHeap* self) {
+    s32 size;
+    CMemBlock* block;
+
+    fn_80043568(self->mMutex);
+    size = 0;
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        if (size < (s32)block->mSize) {
+            size = block->mSize;
+        }
+    }
+    fn_80043644(self->mMutex);
+    return size;
+}
+
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {
     self->mMagic = 'HM';
     self->mFlags = flags;

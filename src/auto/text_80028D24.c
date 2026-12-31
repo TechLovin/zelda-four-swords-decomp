@@ -385,9 +385,4 @@ void fn_8002A478(s16* buffer, u32 count, JASMixCallback callback) {
         }
     }
 }
-
-#pragma pop
-
-#pragma pop
-
 #pragma pop

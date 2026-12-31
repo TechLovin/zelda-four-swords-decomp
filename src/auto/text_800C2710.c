@@ -4372,8 +4372,7 @@ extern "C" void fn_800CD828(J3DModelLoader* self, const J3DMaterialBlock* block,
             (u32)self->mpMaterialTable->mMaterialNodePointer + factory.mpMaterialID[i];
     }
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_800CD974(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory_v21 factory;
 
@@ -4397,7 +4396,7 @@ extern "C" void fn_800CD974(J3DModelLoader* self, const J3DMaterialBlock* block,
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
     J3DMaterialFactory factory;
     u16 i;
 
@@ -6164,7 +6163,7 @@ extern "C" void fn_800D84A8(J3DTevBlock2* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
-void fn_800D8578(J3DTevBlock2* self) {
+extern "C" void fn_800D8578(J3DTevBlock2* self) {
     u8* start;
     u32 i;
 

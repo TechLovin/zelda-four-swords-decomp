@@ -326,7 +326,6 @@ class JASBank {
 public:
     /* 0x08 */ virtual ~JASBank();
     /* 0x0C */ virtual bool getParam(int program, int key, int velocity, JASInstParam* param) const;
-    bool getParam(int key, int velocity, JASInstParam* param) const;
 
     /* 0x04 */ JASWaveBankVirtual* mWaveBank;
 };

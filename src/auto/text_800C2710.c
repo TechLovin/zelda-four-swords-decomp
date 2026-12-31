@@ -3500,6 +3500,23 @@ extern "C" void fn_800CE0D8(J3DMtxCalc* self) {
     fn_800C8800(&lbl_8053A9EC->mTransformInfo);
 }
 
+extern u8 lbl_8049AD68[]; /* vtable */
+extern "C" JSUIosBase* fn_800CE100(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049AD68;
+        if (self != NULL) {
+            self->vtbl = lbl_8049AD94;
+            if (self != NULL) {
+                self->vtbl = lbl_80498B20;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" void fn_800CE16C(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) {
     fn_800C85B8(scale, mtx);
 }

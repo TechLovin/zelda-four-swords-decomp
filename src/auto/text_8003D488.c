@@ -434,6 +434,11 @@ JAUSeqDataBlock* fn_8003BA20(JAUSeqDataBlock* self);                    /* JAUSe
 u8 fn_8003BC0C(JAUDynamicSeqDataMgr* self, JAUSeqDataBlock* block);     /* JAUDynamicSeqDataBlocks::appendDynamicSeqDataBlock */
 }
 
+/* JSULink<JAUSeqDataBlock> */
+struct JAUSeqDataBlockLink : public JSUPtrLink {
+    JAUSeqDataBlockLink(JAUSeqDataBlock* block) { fn_80086E2C(this, block); }
+}; // size 0x10
+
 struct JASCriticalSection {
     JASCriticalSection() { mInterruptState = OSDisableInterrupts(); }
     ~JASCriticalSection() { OSRestoreInterrupts(mInterruptState); }

@@ -3715,6 +3715,10 @@ extern "C" J3DAnmTransformKey* fn_800D0620(J3DAnmTransformKey* self, s16 flag) {
     return self;
 }
 
+extern "C" s32 fn_800D068C(void) {
+    return 8;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);

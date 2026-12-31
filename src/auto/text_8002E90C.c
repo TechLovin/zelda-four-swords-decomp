@@ -298,6 +298,13 @@ JASWaveInfo* fn_8002F240(JASWaveHandle* self) {
     return &self->mWaveInfo;
 }
 
+JASWaveGroup* fn_8002F248(JASBasicWaveBank* self, u32 index) {
+    if (index >= self->mGroupCount) {
+        return NULL;
+    }
+    return self->mGroupArray[index];
+}
+
 u32 fn_8002F26C(UnkStruct_8002F248* self) {
     return self->unk_0x28;
 }

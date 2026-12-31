@@ -41,3 +41,22 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
 }
+
+void fn_8012C638(UnkActor_8012C638* self) {
+    Vec3f pos;
+    s32 i;
+
+    Vec3f_copy(&pos, &self->mPos);
+    for (i = 0; i < 6; i++) {
+        Vec3f_copy(&self->mPos, &self->unk_0x25C[i]);
+        fn_801F06F0(self, lbl_804650E0, self->unk_0x2A4[i] + self->unk_0x2C0, lbl_8053CB90, lbl_8053CB90, NULL, 7);
+    }
+    if (self->unk_0x230 > 0) {
+        for (i = 0; i < 4; i++) {
+            if (fn_80230188(i)) {
+                fn_80230498(i, &self->unk_0x3B8[i], self->unk_0x3E8 + self->unk_0x3EC, 0xFF, -0x80, -0x80, 1);
+            }
+        }
+    }
+    Vec3f_copy(&self->mPos, &pos);
+}

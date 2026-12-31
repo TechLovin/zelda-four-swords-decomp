@@ -1189,21 +1189,13 @@ struct J3DModelVirtual {
     /* 0x10 */ virtual void calc();
 };
 
-typedef struct J3DModelVtbl {
-    /* 0x00 */ void* unk_0x00[2];
-    /* 0x08 */ void (*update)(struct J3DModel* self);
-    /* 0x0C */ void (*entry)(struct J3DModel* self);
-    /* 0x10 */ void (*calc)(struct J3DModel* self);
-    /* 0x14 */ void* unk_0x14[4];
-} J3DModelVtbl; /* size = 0x24 */
-
 typedef struct J3DModel {
     J3DModelData* getModelData() { return mModelData; }
     Mtx33* getNrmMtxPtr() const { return mMtxBuffer->getNrmMtxPtr(); }
     Mtx33* getBumpMtxPtr(int idx) const { return mMtxBuffer->getBumpMtxPtr(idx); }
     u32 checkFlag(u32 flag) const { return mFlags & flag; }
 
-    /* 0x00 */ J3DModelVtbl* vtable;
+    /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mModelData;
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u8 unk_0x0C[0x48];
@@ -1222,7 +1214,7 @@ void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
 /* J3DShape::calcNBTScale */
 void fn_800BCDEC(struct J3DShape* self, const f32* scale, Mtx33* nrmMtx, Mtx33* bumpMtx);
 
-extern J3DModelVtbl lbl_8049A8B8[]; /* J3DModel vtable */
+extern void* lbl_8049A8B8[]; /* J3DModel vtable */
 
 J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 flag); /* J3DVertexBuffer::~J3DVertexBuffer */
 
@@ -1355,8 +1347,10 @@ extern "C" void fn_800C305C(J3DModel* self) {
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
     for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
-        if (self->getModelData()->getJointNodePointer(i)->getMesh() != NULL) {
-            fn_800C8C10(self->getModelData()->getJointNodePointer(i));
+        J3DJoint* joint = self->getModelData()->getJointNodePointer(i);
+
+        if (joint->getMesh() != NULL) {
+            fn_800C8C10(joint);
         }
     }
 }
@@ -2409,7 +2403,9 @@ extern "C" void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, co
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const J3DAnmClusterFullData* __restrict data) {
+extern "C" void fn_800CF998(void* self, J3DAnmBase* __restrict param, const J3DAnmClusterFullData* __restrict data) {
+    J3DAnmClusterFull* anm = (J3DAnmClusterFull*)param;
+
     anm->base.mFrameMax = data->mFrameMax;
     anm->base.mAttribute = data->mAttribute;
     anm->base.mFrame = 0.0f;

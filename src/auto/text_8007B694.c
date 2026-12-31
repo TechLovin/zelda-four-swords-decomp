@@ -33,15 +33,19 @@ typedef struct OSMessageQueue {
 } OSMessageQueue; // size 0x20
 
 typedef struct JKRDecompCommand {
-    /* 0x00 */ u8 unk_0x0[0x14];
+    /* 0x00 */ u32 unk_0x0;
+    /* 0x04 */ u8* mSrcBuffer;
+    /* 0x08 */ u8* mDstBuffer;
+    /* 0x0C */ u32 mSrcLength;
+    /* 0x10 */ u32 mDstLength;
     /* 0x14 */ void (*mCallback)(u32);
     /* 0x18 */ struct JKRDecompCommand* mThis;
-    /* 0x1C */ void* unk_0x1C;
-    /* 0x20 */ void* unk_0x20;
-    /* 0x24 */ u32 unk_0x24;
+    /* 0x1C */ OSMessageQueue* unk_0x1C;
+    /* 0x20 */ s32 unk_0x20;
+    /* 0x24 */ void* mAMCommand;
     /* 0x28 */ OSMessageQueue mMessageQueue;
     /* 0x48 */ OSMessage mMessage;
-} JKRDecompCommand;
+} JKRDecompCommand; // size 0x4C
 
 typedef struct OSThread OSThread;
 

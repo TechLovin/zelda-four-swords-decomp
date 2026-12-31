@@ -1663,6 +1663,59 @@ void* __FileWrite(void* file, const char* buffer, u32 count) {
     return count == fwrite(buffer, 1, count, (FILE*)file) ? file : NULL;
 }
 
+void fn_8006C628(decimal* dec, int new_length) {
+    char c;
+    char* p;
+    int carry;
+
+    if (new_length < 0) {
+    return_zero:
+        dec->exponent = 0;
+        dec->sig.length = 1;
+        *dec->sig.text = '0';
+        return;
+    }
+
+    if (new_length >= dec->sig.length) {
+        return;
+    }
+
+    p = (char*)dec->sig.text + new_length + 1;
+    c = *--p - '0';
+
+    if (c == 5) {
+        char* q = &((char*)dec->sig.text)[dec->sig.length];
+
+        while (--q > p && *q == '0') {
+        }
+        carry = (q == p) ? p[-1] & 1 : 1;
+    } else {
+        carry = (c > 5);
+    }
+
+    while (new_length != 0) {
+        c = *--p - '0' + carry;
+
+        if ((carry = (c > 9)) != 0 || c == 0) {
+            --new_length;
+        } else {
+            *p = c + '0';
+            break;
+        }
+    }
+
+    if (carry != 0) {
+        dec->exponent += 1;
+        dec->sig.length = 1;
+        *dec->sig.text = '1';
+        return;
+    } else if (new_length == 0) {
+        goto return_zero;
+    }
+
+    dec->sig.length = new_length;
+}
+
 int fn_8006D668(void* ctrl, int ch, int action) {
     __InStrCtrl* isc = ctrl;
     char ret;
@@ -2745,6 +2798,45 @@ BOOL fn_800727B4(s32 chan) {
     OSRestoreInterrupts(enabled);
     return TRUE;
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+BOOL EXISelect(s32 chan, u32 dev, u32 freq) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    u32 cpr;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    if ((exi->state & EXI_STATE_SELECTED)
+        || (chan != 2
+            && ((dev == 0 && !(exi->state & EXI_STATE_ATTACHED) && !__EXIProbe(chan))
+                || !(exi->state & EXI_STATE_LOCKED) || exi->dev != dev))) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->state |= EXI_STATE_SELECTED;
+    cpr = __EXIRegs[chan * 5];
+    cpr &= 0x405;
+    cpr |= ((1 << dev) << 7) | (freq << 4);
+    __EXIRegs[chan * 5] = cpr;
+
+    if (exi->state & EXI_STATE_ATTACHED) {
+        switch (chan) {
+        case 0:
+            __OSMaskInterrupts(0x100000);
+            break;
+        case 1:
+            __OSMaskInterrupts(0x20000);
+            break;
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 #pragma dont_inline on
 BOOL EXIDeselect(s32 chan) {
@@ -4261,9 +4353,10 @@ extern "C" bool fn_80078E30(TControl* self, u16 groupID, u16 index) {
     if (!fn_80078F4C(self, TControl_getProcessor(self), groupID, index)) {
         return false;
     }
-    if (TControl_isReady_update(self)) {
-        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14,
-                            (const char*)self->unk_0x18);
+
+    const char* text = (const char*)self->unk_0x18;
+    if (text != 0 && self->mSequenceProcessor != 0) {
+        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14, text);
     }
     return true;
 }

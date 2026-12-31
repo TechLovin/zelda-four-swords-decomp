@@ -3065,6 +3065,12 @@ extern "C" bool fn_800B2C0C(J2DPictureEx* self, u8 index) {
     return true;
 }
 
+extern "C" void fn_800B387C(J2DPictureEx* self, s32 texMapID, u8 index) {
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        self->mMaterial->mTevBlock->loadTexture(texMapID, index);
+    }
+}
+
 extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
     for (u8 i = 0; i < stageNum; i++) {
         if (i < 4) {

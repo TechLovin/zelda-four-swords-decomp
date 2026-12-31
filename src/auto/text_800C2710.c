@@ -3697,6 +3697,24 @@ extern "C" s32 fn_800D0618(void) {
     return 6;
 }
 
+extern "C" void* lbl_8049AE4C[]; /* J3DAnmVisibilityFull vtable */
+extern "C" void* lbl_8049AE5C[]; /* J3DAnmTransformKey vtable */
+extern "C" J3DAnmTransformKey* fn_800D0620(J3DAnmTransformKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.base.vtable = lbl_8049AE5C;
+        if (self != NULL) {
+            self->base.base.vtable = lbl_8049A9F4;
+            if (self != NULL) {
+                self->base.base.vtable = lbl_8049AA08;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);

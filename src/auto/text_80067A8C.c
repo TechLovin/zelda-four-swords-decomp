@@ -794,6 +794,24 @@ void exit(int status) {
     _ExitProcess();
 }
 
+void fn_80067C9C(void) {
+    fn_8006D6F8(SIGABRT);
+    __aborting = 1;
+
+    __begin_critical_region(0);
+    while (__atexit_curr_func > 0) {
+        __atexit_funcs[--__atexit_curr_func]();
+    }
+    __end_critical_region(0);
+    __kill_critical_regions();
+
+    if (__console_exit != NULL) {
+        __console_exit();
+        __console_exit = NULL;
+    }
+    _ExitProcess();
+}
+
 void fn_80067D38(void* ptr) {
     __begin_critical_region(1);
     fn_80067DA8(get_malloc_pool(), ptr);

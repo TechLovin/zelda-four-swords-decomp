@@ -165,6 +165,40 @@ JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection
     return self;
 }
 
+JKRDvdArchive* fn_8007FC18(JKRDvdArchive* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_80498D88;
+        if (self->mIsMounted == TRUE) {
+            if (self->mArcInfoBlock != NULL) {
+                SDIFileEntry* fileEntry = self->mFiles;
+                u32 i;
+                for (i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
+                    if (fileEntry->data != NULL) {
+                        fn_800838F4(fileEntry->data, self->mHeap);
+                    }
+                    fileEntry++;
+                }
+                fn_800838F4(self->mArcInfoBlock, self->mHeap);
+                self->mArcInfoBlock = NULL;
+            }
+            if (self->mExpandedSize != NULL) {
+                fn_800838F4(self->mExpandedSize, NULL);
+                self->mExpandedSize = NULL;
+            }
+            if (self->mDvdFile != NULL) {
+                delete self->mDvdFile;
+            }
+            fn_80087298(&lbl_8052E844, &self->mFileLoaderLink);
+            self->mIsMounted = FALSE;
+        }
+        fn_8007BD24(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
     u32 fileSize = fileEntry->dataSize;
     u32 size = fileSize;

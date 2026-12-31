@@ -169,7 +169,7 @@ extern "C" void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
+extern "C" void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap) {
     fn_800845A4(self->mWaveTable);
     self->mWaveTable = (JASWaveHandle**)fn_80084514(count * sizeof(JASWaveHandle*), heap, 0);
     fn_80027B18(self->mWaveTable, count * 4);

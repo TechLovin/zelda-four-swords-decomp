@@ -105,6 +105,32 @@ class UnkActor : public UnkBase_8010E074 {
 public:
     inline UnkActor();
 
+    void clearEmitters() {
+        s32 i;
+
+        for (i = 0; i < 7; i++) {
+            unk_0x35C[i] = 0;
+            if (i < 2) {
+                unk_0x3B4[i] = 0;
+            }
+            if (i < 3) {
+                unk_0x378[i] = 0;
+            }
+            if (i < 5) {
+                unk_0x384[i] = 0;
+                unk_0x3EC[i] = 0;
+                unk_0x400[i] = 0;
+                unk_0x294[i] = 0;
+            }
+            if (i < 6) {
+                unk_0x3BC[i] = 0;
+                unk_0x3D4[i] = 0;
+                unk_0x39C[i] = 0;
+                unk_0x2F8[i] = 0;
+            }
+        }
+    }
+
     /* 0x230 */ s32 unk_0x230;
     /* 0x234 */ u8 unk_0x234;
     /* 0x235 */ u8 unk_0x235;
@@ -213,66 +239,9 @@ inline UnkActor::UnkActor()
 }
 #pragma cplusplus reset
 
-UnkObject_8036C750* fn_8036C750(UnkObject_8036C750* self) {
-    s32 i;
-
-    fn_8010E074(self);
-    self->vtable = lbl_804AE088;
-    self->unk_0x230 = 0;
-    self->unk_0x234 = 1;
-    self->unk_0x235 = 1;
-    self->unk_0x236 = 0;
-    self->unk_0x237 = 0;
-    self->unk_0x238 = 1;
-    self->unk_0x23C = 0;
-    self->unk_0x240 = 0;
-    self->unk_0x244 = 0;
-    self->unk_0x248 = 0;
-    self->unk_0x24C = 0;
-    self->unk_0x250 = lbl_80542C6C;
-    self->unk_0x254 = 0;
-    self->unk_0x258 = 0;
-    self->unk_0x25C = -1;
-    self->unk_0x26C = 0;
-    self->unk_0x270 = 0;
-    self->unk_0x274 = 0;
-    self->unk_0x278 = lbl_80542C6C;
-    self->unk_0x27C = lbl_80542C6C;
-    self->unk_0x280 = lbl_80542C6C;
-    self->unk_0x284 = lbl_80542C6C;
-    self->unk_0x288 = lbl_80542C6C;
-    self->unk_0x28C = -1;
-    self->unk_0x290 = lbl_80542C6C;
-    fn_80066FFC(self->unk_0x2A8, (void*)fn_8003B2CC, NULL, sizeof(UnkVec_8036C750), 6);
-    self->unk_0x2F0 = 0;
-    self->unk_0x310 = 0;
-    self->unk_0x314 = 0;
-    fn_801D267C(self->unk_0x318);
-    self->unk_0x350 = 0;
-    self->unk_0x354 = 0;
-    self->unk_0x358 = 0;
-    self->unk_0x398 = NULL;
-    for (i = 0; i < 7; i++) {
-        self->unk_0x35C[i] = NULL;
-        if (i < 2) {
-            self->unk_0x3B4[i] = NULL;
-        }
-        if (i < 3) {
-            self->unk_0x378[i] = NULL;
-        }
-        if (i < 5) {
-            self->unk_0x384[i] = NULL;
-            self->unk_0x3EC[i] = NULL;
-            self->unk_0x400[i] = NULL;
-            self->unk_0x294[i] = NULL;
-        }
-        if (i < 6) {
-            self->unk_0x3BC[i] = NULL;
-            self->unk_0x3D4[i] = NULL;
-            self->unk_0x39C[i] = NULL;
-            self->unk_0x2F8[i] = NULL;
-        }
-    }
-    fn_80458F9C(lbl_8053AF80, 60);
+#pragma cplusplus on
+extern "C" UnkActor* fn_8036C750(UnkActor* self) {
+    self->__ct();
     return self;
 }
+#pragma cplusplus reset

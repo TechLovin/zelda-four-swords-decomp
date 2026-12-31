@@ -590,6 +590,13 @@ extern "C" void fn_8009A830(J2DPicture* self, f32 x, f32 y, u8 index, bool mirro
         self->draw(x, y, self->mTexture[index]->getWidth(), self->mTexture[index]->getHeight(), mirrorX, mirrorY, rotate90);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009A8C8(J2DPicture* self, f32 x, f32 y, bool mirrorX, bool mirrorY, bool rotate90) {
+    self->draw(x, y, 0, mirrorX, mirrorY, rotate90);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 u8 fn_8009AA18(void *arg0) {

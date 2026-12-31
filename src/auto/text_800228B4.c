@@ -416,5 +416,32 @@ extern "C" void fn_800232F8(UnkStruct_800232F8* self, UnkClass_800232F8* arg1) {
     self->unk_0xC = arg1;
     self->unk_0xC->unkVirtual_0x14(self);
 }
+
+extern "C" void fn_8002334C(UnkStruct_800232F8* self) {
+    if (self->unk_0xC != 0) {
+        self->unk_0xC->unkVirtual_0x14(0);
+        self->unk_0xC = 0;
+    }
+}
 #pragma cplusplus reset
+
+void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
+
+/* JAISeMgr::~JAISeMgr */
+JAISeMgr* fn_800239D0(JAISeMgr* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_80491718;
+        fn_80066F84(self->mCategories, fn_80022D44, sizeof(JAISeCategoryMgr), 16);
+        fn_80024B50(self, 0);
+        if (self != NULL) {
+            if (lbl_8053A29C == self) {
+                lbl_8053A29C = NULL;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
 

@@ -20,3 +20,13 @@ BOOL fn_801227D4(UnkActor* self) {
     }
     return FALSE;
 }
+
+BOOL fn_80122804(UnkActor* self) {
+    self->unk_0x358++;
+    if (self->unk_0x358 >= 15) {
+        self->unk_0x358 = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+

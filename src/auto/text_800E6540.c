@@ -472,6 +472,12 @@ void fn_800E6D34(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mClrKeyFrame = keyFrame;
 }
 
+void fn_800E6D5C(JPAEmitterWorkData* work) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+
+    work->mClrKeyFrame = work->mEmitter->mTick % (JPABaseShape_getClrAnmMaxFrm(shape) + 1);
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);

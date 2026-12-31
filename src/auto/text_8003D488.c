@@ -548,6 +548,15 @@ extern "C" s32 fn_8003E80C(JAUSectionHeap* self, JAISeqDataUser* user) {
     return 1;
 }
 
+extern "C" s32 fn_8003E94C(JAUSectionHeap* self, JAISoundID id, JAISeqData* seqData) {
+    for (JSUPtrLink* link = self->mSectionList.mHead; link != 0; link = link->mNext) {
+        if (fn_8003BAA4(&((JAUSection*)link->mObject)->mSeqDataMgr, id, self->mSeqDataUser, seqData, false) == 2) {
+            return 2;
+        }
+    }
+    return fn_8003BAA4(&self->mSeqDataMgr, id, self->mSeqDataUser, seqData, true);
+}
+
 extern "C" s32 fn_8003E9FC(void) {
     return 0;
 }

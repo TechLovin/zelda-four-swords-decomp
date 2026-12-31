@@ -8,6 +8,12 @@ typedef struct {
 } Vec3f;
 
 
+void fn_8017EADC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 void fn_8017EB0C(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;

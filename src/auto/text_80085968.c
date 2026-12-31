@@ -2173,7 +2173,6 @@ extern JUTExceptionCallbackObject lbl_804BA1B0; /* exCallbackObject */
 extern u32 lbl_8053A918;                        /* JUTException::msr */
 extern u32 lbl_8053A91C;                        /* JUTException::fpscr */
 
-u32 PPCMfmsr(void);
 s32 OSEnableScheduler(void);
 void fn_80041E08(OSContext* context);                                  /* OSFillFPUContext */
 BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */

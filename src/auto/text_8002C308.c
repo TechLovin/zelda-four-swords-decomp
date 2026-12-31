@@ -1,2 +1,18 @@
 /* Functions from 0x8002C308 to 0x8002C4CC, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct QueueEntry {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
+} QueueEntry;
+
+typedef struct Queue {
+    /* 0x000 */ QueueEntry entries[32];
+} Queue; // size 0x100
+
+extern Queue lbl_804B2550[3];
+extern u16 lbl_80539BD0;
+extern u32 lbl_80539BD4;
+
+BOOL fn_80027EC4(Queue* queue, u32 arg1, u32 arg2);
+int fn_80027F60(Queue* queue, u32 arg1, u32 arg2);

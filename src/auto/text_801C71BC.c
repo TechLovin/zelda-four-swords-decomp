@@ -81,9 +81,16 @@ static inline u8 UnkRoute_peekIndex(UnkRoute* self, u8 current, s8 delta) {
 
 /* Indices of the entries before and after the current one, and the current one itself. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
-    u8 index = RingIndex_getIndex(fn_80214244(self));
-    u8 nextIndex = UnkRoute_peekIndex(self, index, 1);
-    u8 prevIndex = UnkRoute_peekIndex(self, index, -1);
+    u16 index = RingIndex_getIndex(fn_80214244(self));
+    u8 nextIndex;
+    u8 prevIndex;
+
+    fn_800FD818(fn_80214244(self), 1);
+    nextIndex = RingIndex_getIndex(fn_80214244(self));
+    RingIndex_setIndex(fn_80214244(self), index);
+    fn_800FD818(fn_80214244(self), -1);
+    prevIndex = RingIndex_getIndex(fn_80214244(self));
+    RingIndex_setIndex(fn_80214244(self), index);
 
     if (prev != NULL) {
         *prev = prevIndex;

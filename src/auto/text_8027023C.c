@@ -23,6 +23,12 @@ typedef struct UnkStruct_80529DEC {
 
 extern UnkStruct_80529DEC lbl_80529DEC;
 
+void fn_802702A4(UnkStruct_8027023C* self) {
+    if (self->unk_0x0C7C < COUNTER_MAX) {
+        self->unk_0x0C7C++;
+    }
+}
+
 s32 fn_802702E4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC74);
 }

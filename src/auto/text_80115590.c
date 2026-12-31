@@ -33,7 +33,7 @@ typedef struct UnkObject_80115590 {
     /* 0x2A4 */ s32 unk_0x2A4;
     /* 0x2A8 */ s32 unk_0x2A8[7];
     /* 0x2C4 */ s32 unk_0x2C4[3];
-    /* 0x2D0 */ UnkHandle_80115590 unk_0x2D0[5];
+    /* 0x2D0 */ s32 unk_0x2D0[5];
     /* 0x2E4 */ s32 unk_0x2E4;
     /* 0x2E8 */ s32 unk_0x2E8[2];
 } UnkObject_80115590;
@@ -81,15 +81,15 @@ UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     self->unk_0x2A4 = 0;
     self->unk_0x2E4 = 0;
     for (i = 0; i < 7; i++) {
-        clearEntry(&self->unk_0x2A8[i]);
+        setUnk2A8(self, i, 0);
         if (i < 2) {
-            clearEntry(&self->unk_0x2E8[i]);
+            *getUnk2E8(self, i) = 0;
         }
         if (i < 3) {
-            clearEntry(&self->unk_0x2C4[i]);
+            *(self->unk_0x2C4 + i) = 0;
         }
         if (i < 5) {
-            clearEntry(&self->unk_0x2D0[i]);
+            *(u32*)&self->unk_0x2D0[i] = 0;
         }
     }
     fn_80458F9C(lbl_8053AF80, 60);

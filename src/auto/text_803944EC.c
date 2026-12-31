@@ -4,7 +4,7 @@
 
 #pragma exceptions on
 
-extern const f32 lbl_805431DC; /* 0.0f */
+extern f32 lbl_805431DC; /* 0.0f */
 
 #pragma cplusplus on
 

@@ -999,7 +999,7 @@ void fn_80084C60(JKRSolidHeap* self) {
 }
 
 JKRSolidHeap* fn_80084CC0(JKRSolidHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
-    fn_8008353C(self, data, size, parent, errorFlag);
+    fn_8008353C((JKRHeap*)self, data, size, parent, errorFlag);
     self->vtbl = lbl_80498F48;
     self->mFreeSize = self->mSize;
     self->mSolidHead = self->mStart;

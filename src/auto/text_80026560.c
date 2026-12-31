@@ -5,6 +5,10 @@ s32 fn_80026E78(void) {
     return 0;
 }
 
+s32 fn_80026E80(void) {
+    return 0;
+}
+
 void fn_80026E88(void) {
 
 }

@@ -58,9 +58,9 @@ static inline void drawJoint(f32 posX, f32 posY, f32 offsetX, f32 offsetY, f32 z
 
     GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
     GXTexCoord2f32(lbl_8053F600, t);
-    offsetX = -offsetX;
-    offsetY = -offsetY;
-    GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
+    negX = -offsetX;
+    negY = -offsetY;
+    GXPosition3f32(posX + negX, z + (posY + negY), z);
     GXTexCoord2f32(lbl_8053F5FC, t);
 }
 
@@ -75,11 +75,12 @@ void fn_801E8B1C(void* self, Vec2f* pos, s16 angle, s16 nextAngle, f32 length, f
     f32 x;
     f32 scale;
     f32 y;
-    f32 oldX;
     f32 cos;
     f32 sin;
     f32 z;
     f32 t;
+    f32 offsetX;
+    f32 offsetY;
 
     if (!lbl_8053AC44) {
         lbl_8053AC44 = 1;
@@ -94,11 +95,10 @@ void fn_801E8B1C(void* self, Vec2f* pos, s16 angle, s16 nextAngle, f32 length, f
     rotation = -(s16)(diff - 0x4000);
     cos = lbl_8052EBC0[(u16)rotation >> 5].cos;
     sin = lbl_8052EBC0[(u16)rotation >> 5].sin;
-    oldX = x;
-    x = oldX * cos - y * sin;
-    y = oldX * sin + y * cos;
-    x *= scale;
-    y *= scale;
+    offsetX = x * cos - y * sin;
+    offsetY = x * sin + y * cos;
+    x = offsetX * scale;
+    y = offsetY * scale;
     z = lbl_8053AC40;
 
     drawJoint(pos->x, pos->y, x, y, z, t);

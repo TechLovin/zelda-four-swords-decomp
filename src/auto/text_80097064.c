@@ -317,6 +317,14 @@ struct ResTIMG {
 
 /* JUtility::TColor */
 struct JUTColor {
+    JUTColor() { set(0xFFFFFFFF); }
+    JUTColor(u32 color) { set(color); }
+    JUTColor(const JUTColor& other) { set(other.toUInt32()); }
+
+    operator u32() const { return toUInt32(); }
+    u32 toUInt32() const { return *(u32*)&r; }
+    void set(u32 color) { *(u32*)&r = color; }
+
     /* 0x00 */ u8 r;
     /* 0x01 */ u8 g;
     /* 0x02 */ u8 b;

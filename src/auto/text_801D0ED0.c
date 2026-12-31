@@ -29,3 +29,17 @@ extern const f32 lbl_8053EFDC; /* 8.0f */
 extern const f32 lbl_8053F010; /* -8.0f */
 
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
+
+void fn_801D0ED0(UnkActor_801D0ED0* self) {
+    self->unk_0x60 = lbl_8053F010;
+    self->unk_0x64 = lbl_8053F010;
+    self->unk_0x68 = lbl_8053EFDC;
+    self->unk_0x6C = lbl_8053EFDC;
+    self->unk_0x80 = lbl_8053F010;
+    self->unk_0x84 = lbl_8053F010;
+    self->unk_0x88 = lbl_8053EFDC;
+    self->unk_0x8C = lbl_8053EFDC;
+    self->unk_0xB0 = 0x11101;
+    self->unk_0x98 = fn_801CD664(4);
+    self->unk_0x244 = self->unk_0x108;
+}

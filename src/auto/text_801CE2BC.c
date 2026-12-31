@@ -47,6 +47,14 @@ public:
 
 class UnkActor : public UnkActorBase {
 public:
+    void addCount(s32 amount) {
+        unk_0x24C += amount;
+        if (unk_0x24C < 0) {
+            unk_0x24C = 0;
+        }
+        unkVirtual_0x90();
+    }
+
     /* 0x004 */ u8 unk_0x4[0x24C - 0x4];
     /* 0x24C */ s32 unk_0x24C;
 };

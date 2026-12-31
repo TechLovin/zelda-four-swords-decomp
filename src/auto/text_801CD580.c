@@ -26,3 +26,17 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EF60;
 }
 
+s32 fn_801CD580(s32 exclude) {
+    s32 candidates[3];
+    s32* candidate = candidates;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (i != exclude) {
+            *candidate++ = i;
+            count++;
+        }
+    }
+    return candidates[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+}

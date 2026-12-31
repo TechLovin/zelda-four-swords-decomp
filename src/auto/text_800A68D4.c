@@ -377,11 +377,13 @@ extern const J2DTevOrder lbl_8053BAF8;         /* j2dDefaultTevOrderInfo */
 extern const J2DTevSwapModeTable lbl_8053BB24; /* j2dDefaultTevSwapModeTable */
 
 /* J2DTevOrder::setTevOrderInfo(const J2DTevOrderInfo&) */
-static inline void J2DTevOrder_setTevOrderInfo(J2DTevOrder* self, const J2DTevOrder* info) {
+#pragma cplusplus on
+static inline void J2DTevOrder_setTevOrderInfo(J2DTevOrder* __restrict self, const J2DTevOrder* __restrict info) {
     self->mTexCoordID = info->mTexCoordID;
     self->mTexMapID = info->mTexMapID;
     self->mColorChannelID = info->mColorChannelID;
 }
+#pragma cplusplus reset
 
 extern void* lbl_80499ED0[]; /* J2DTevBlock1's vtable */
 extern void* lbl_80499F8C[]; /* J2DTevBlock's vtable */
@@ -417,8 +419,11 @@ void fn_800A7338(void) {
 }
 
 #pragma cplusplus on
-extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
-    J2DTevOrder_setTevOrderInfo(self, &lbl_8053BAF8);
+extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* __restrict self) {
+    const J2DTevOrder& info = lbl_8053BAF8;
+    self->mTexCoordID = info.mTexCoordID;
+    self->mTexMapID = info.mTexMapID;
+    self->mColorChannelID = info.mColorChannelID;
     return self;
 }
 

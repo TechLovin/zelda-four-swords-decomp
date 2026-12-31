@@ -1541,6 +1541,11 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
     self->mTevColor[index].b = color->b;
     self->mTevColor[index].a = color->a;
 }
+
+J2DGXColorS10* fn_800AE9F8(J2DTevBlock2* self, u32 index) {
+    return &self->mTevColor[index];
+}
+
 #pragma cplusplus reset
 
 J2DGXColor* fn_800AEA38(J2DTevBlock2* self, u32 index) {
@@ -1578,6 +1583,10 @@ void fn_800AEA8C(J2DTevBlock2* __restrict self, u32 index, const J2DTevStage* __
     self->mTevStage[index].mData[5] = stage->mData[5];
     self->mTevStage[index].mData[6] = stage->mData[6];
     self->mTevStage[index].mData[7] = stage->mData[7];
+}
+
+J2DTevStage* fn_800AEAC8(J2DTevBlock2* self, u32 index) {
+    return &self->mTevStage[index];
 }
 
 #pragma cplusplus on

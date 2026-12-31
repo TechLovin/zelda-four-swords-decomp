@@ -1176,6 +1176,18 @@ void fn_800BFF34(void) {
 
 }
 
+void fn_800BFF38(const J3DLightInfo* self, u32 lightNo) {
+    u32 light;
+
+    GDOverflowCheck(0x48);
+    light = 1 << lightNo;
+    fn_800D0DE4(light, self->mLightPosition.x, self->mLightPosition.y, self->mLightPosition.z);
+    fn_800D09BC(light, self->mCosAtten.x, self->mCosAtten.y, self->mCosAtten.z, self->mDistAtten.x,
+                self->mDistAtten.y, self->mDistAtten.z);
+    fn_800D0CD4(light, self->mColor);
+    fn_800D0FD0(light, self->mLightDirection.x, self->mLightDirection.y, self->mLightDirection.z);
+}
+
 void fn_800C1128(void);
 void fn_800C1108(void) {
     fn_800C1128();

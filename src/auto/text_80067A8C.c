@@ -941,6 +941,7 @@ static inline u32 __msize_inline(void* ptr) {
 
 extern FILE __files[];
 int fn_8006A718(FILE* file); /* fflush */
+int fn_8006A850(FILE* file); /* fclose */
 
 void __unregister_fragment(int fragmentID) {
     FragmentInfo* f;
@@ -2644,6 +2645,32 @@ BOOL fn_80074260(BOOL enable) {
     OSRestoreInterrupts(enabled);
     return rc;
 }
+
+#pragma dont_inline on
+BOOL fn_800743C4(SIPollingHandler handler) {
+    BOOL enabled;
+    s32 i;
+
+    enabled = OSDisableInterrupts();
+    for (i = 0; i < 4; i++) {
+        if (lbl_804B9A38[i] == handler) {
+            lbl_804B9A38[i] = NULL;
+            for (i = 0; i < 4; i++) {
+                if (lbl_804B9A38[i] != NULL) {
+                    break;
+                }
+            }
+            if (i == 4) {
+                fn_80074260(FALSE);
+            }
+            OSRestoreInterrupts(enabled);
+            return TRUE;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return FALSE;
+}
+#pragma dont_inline reset
 
 void SIInit(void) {
     OSRegisterVersion(__SIVersion);

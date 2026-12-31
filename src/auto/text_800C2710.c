@@ -496,8 +496,8 @@ struct J3DGXColorS10* fn_800DDCE4(J3DTevBlock16* block, u32 idx) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800DDCF8(J3DTevBlock16* block, u32 idx, const J3DGXColor* color) {
-    (J3DGXColor&)block->mTevKColor[idx] = *color;
+extern "C" void fn_800DDCF8(J3DTevBlock16* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mTevKColor[idx] = *color;
 }
 #pragma cplusplus reset
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {

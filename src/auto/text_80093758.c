@@ -12,6 +12,8 @@ typedef enum GXCullMode {
 
 class J2DPane;
 struct J2DAnmTransform;
+struct J2DAnmVisibilityFull;
+struct J2DAnmVtxColor;
 struct JSUPtrList;
 
 struct JSUPtrLink {

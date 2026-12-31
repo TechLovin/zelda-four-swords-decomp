@@ -31,6 +31,13 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->bottom = bottom;
 }
 
+static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
+}
+
 /* length in tiles, at least 1 */
 static inline s32 UnkActor_getLength(UnkActor* self) {
     s32 length = (self->mParams >> 12) & 0x1F;
@@ -38,3 +45,27 @@ static inline s32 UnkActor_getLength(UnkActor* self) {
     return length != 0 ? length : 1;
 }
 
+void fn_8029B95C(UnkActor* self) {
+    s32 direction = (self->mParams >> 17) & 0x3;
+    s32 length;
+
+    switch (direction) {
+        case 0:
+            length = UnkActor_getLength(self);
+            UnkRect_set(&self->unk_0x060, lbl_805406F8, lbl_805406FC, lbl_805406FC, lbl_80540700 * length);
+            break;
+        case 1:
+            length = UnkActor_getLength(self);
+            UnkRect_set(&self->unk_0x060, lbl_80540700, lbl_805406FC, lbl_80540704, lbl_80540700 * length);
+            break;
+        case 2:
+            length = UnkActor_getLength(self);
+            UnkRect_set(&self->unk_0x060, lbl_805406FC, lbl_805406F8, lbl_80540700 * length, lbl_805406FC);
+            break;
+        case 3:
+            length = UnkActor_getLength(self);
+            UnkRect_set(&self->unk_0x060, lbl_805406FC, lbl_80540700, lbl_80540700 * length, lbl_80540704);
+            break;
+    }
+    UnkRect_set(&self->unk_0x080, self->unk_0x060.left, self->unk_0x060.top, self->unk_0x060.right, self->unk_0x060.bottom);
+}

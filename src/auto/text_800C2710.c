@@ -2181,7 +2181,7 @@ extern "C" s32 fn_800C9224(const J3DMaterialFactory* self) {
     return count;
 }
 
-J3DMaterial* fn_800C926C(J3DMaterialFactory* self, J3DMaterial* material, s32 type, s32 idx, u32 flags) {
+extern "C" J3DMaterial* fn_800C926C(J3DMaterialFactory* self, J3DMaterial* material, s32 type, s32 idx, u32 flags) {
     switch (type) {
     case 0:
         material = fn_800C92E8(self, material, idx, flags);

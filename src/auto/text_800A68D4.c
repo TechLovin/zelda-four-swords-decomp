@@ -560,17 +560,26 @@ static inline void J2DBlend_setGX(const J2DBlend* self) {
     fn_8005F48C(self->mType, self->mSrcFactor, self->mDstFactor, self->mOp);
 }
 
-typedef struct J2DIndTexOrder {
+#pragma cplusplus on
+typedef struct J2DIndTexOrderInfo {
     /* 0x0 */ u8 mTexCoordID;
     /* 0x1 */ u8 mTexMapID;
+
+    J2DIndTexOrderInfo& operator=(const J2DIndTexOrderInfo& other) {
+        mTexCoordID = other.mTexCoordID;
+        mTexMapID = other.mTexMapID;
+        return *this;
+    }
+} J2DIndTexOrderInfo;
+
+typedef struct J2DIndTexOrder : public J2DIndTexOrderInfo {
 } J2DIndTexOrder;
 
-#pragma cplusplus on
-typedef struct J2DIndTexMtx {
+typedef struct J2DIndTexMtxInfo {
     /* 0x00 */ f32 mMtx[2][3];
     /* 0x18 */ s8 mScaleExp;
 
-    J2DIndTexMtx& operator=(const J2DIndTexMtx& other) {
+    J2DIndTexMtxInfo& operator=(const J2DIndTexMtxInfo& other) {
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 3; j++) {
                 mMtx[i][j] = other.mMtx[i][j];
@@ -2451,14 +2460,11 @@ extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 i
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
 }
 
-extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* __restrict self, u8 index) {
+extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
     if (self->mMaterial == 0) {
         return 0;
     }
-    if (self->mMaterial->mTevBlock == 0) {
-        return 0;
-    }
-    return self->mMaterial->mTevBlock->getTexture(index);
+    return self->mMaterial->mTevBlock == 0 ? 0 : self->mMaterial->mTevBlock->getTexture(index);
 }
 
 extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {

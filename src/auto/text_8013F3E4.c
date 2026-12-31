@@ -96,10 +96,10 @@ extern "C" UnkObject_8013F378* fn_8013F3E4(UnkObject_8013F378* self, JKRHeap* pa
 
     resMgr = (JPAResourceManager*)fn_8008440C(sizeof(JPAResourceManager), self->mHeap, 0);
     if (resMgr != NULL) {
-        resMgr = fn_800F3750(resMgr, lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80465980 + 0xB8), self->mHeap);
+        resMgr = fn_800F3750(resMgr, lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80465A38), self->mHeap);
     }
     self->mResourceManager = resMgr;
-    OSReport(lbl_80465980 + 0xC8);
+    OSReport(lbl_80465A48);
 
     emitterMgr = (JPAEmitterManager*)fn_8008440C(0x30, self->mHeap, 0);
     if (emitterMgr != NULL) {
@@ -107,7 +107,7 @@ extern "C" UnkObject_8013F378* fn_8013F3E4(UnkObject_8013F378* self, JKRHeap* pa
     }
     self->mEmitterManager = emitterMgr;
     fn_800EC2AC(self->mEmitterManager, self->mResourceManager, 0);
-    fn_800F37E8(self->mResourceManager, lbl_8053AB10->unk_0x34->unk_0x20, lbl_80465980 + 0xE8);
+    fn_800F37E8(self->mResourceManager, lbl_8053AB10->unk_0x34->unk_0x20, lbl_80465A68);
     fn_80084D84(self->mHeap);
 
     self->unk_0x4110[0] = 200;

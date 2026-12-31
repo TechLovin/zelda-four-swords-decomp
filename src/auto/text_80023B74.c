@@ -1,19 +1,129 @@
 /* Functions from 0x80023B74 to 0x80024A0C, found by decomp-toolkit. */
 #include "common.h"
 
-s32 fn_8002488C(void) {
-    return 0x20;
+/* JSystem's JAudio2: JAISeq (names inferred from JAudio2). */
+#pragma cplusplus on
+
+extern "C" {
+extern const f32 lbl_8053AFC0; /* 1.0f */
+extern const f32 lbl_8053AFC4; /* 0.0f */
+extern const f32 lbl_8053AFC8; /* 0.5f */
 }
 
-s32 fn_800249C0(s32 arg0) {
-    return arg0 + 0xA8;
+struct JASGenericMemPool;
+struct JAISe;
+struct JAISeq;
+struct JAIStream;
+
+struct JASCriticalSection {
+    /* 0x0 */ s32 mInterruptState;
+}; // size 0x4
+
+struct JASSoundParams {
+    void init() {
+        mVolume = lbl_8053AFC0;
+        mPitch = lbl_8053AFC0;
+        mFxMix = lbl_8053AFC4;
+        mPan = lbl_8053AFC8;
+        mDolby = lbl_8053AFC4;
+    }
+
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+}; // size 0x14
+
+struct JAITransition {
+    /* 0x0 */ f32 mIncrement;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mRemainingSteps;
+}; // size 0xC
+
+struct JAISoundParamsMove {
+    /* 0x00 */ JASSoundParams mParams;
+    /* 0x14 */ JAITransition mTransitions[5];
+}; // size 0x50
+
+struct JAISoundChild {
+    /* 0x00 */ JAISoundParamsMove mMove;
+    /* 0x50 */ JASSoundParams mParams;
+}; // size 0x64
+
+struct JAITempoMgr {
+    /* 0x0 */ f32 mTempo;
+    /* 0x4 */ JAITransition mTransition;
+}; // size 0x10
+
+struct JASTrack {
+    /* 0x000 */ u8 unk_0x0[0x130];
+    /* 0x130 */ JASTrack* mChildren[16];
+    /* 0x170 */ u8 unk_0x170[0xD0];
+    /* 0x240 */ s32 mTrackStatus;
+    /* 0x244 */ u8 unk_0x244[0xC];
+}; // size 0x250
+
+struct JAISound {
+    /* 0x08 */ virtual s32 getNumChild();
+    /* 0x0C */ virtual JAISoundChild* getChild(s32 index);
+    /* 0x10 */ virtual void releaseChild(s32 index);
+    /* 0x14 */ virtual JAISe* asSe();
+    /* 0x18 */ virtual JAISeq* asSeq();
+    /* 0x1C */ virtual JAIStream* asStream();
+    /* 0x20 */ virtual JASTrack* getTrack();
+    /* 0x24 */ virtual JASTrack* getChildTrack(s32 index);
+
+    /* 0x04 */ u8 unk_0x4[0x94];
+}; // size 0x98
+
+struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ void* mList;
+    /* 0x8 */ JSUPtrLink* mPrev;
+    /* 0xC */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JAISeq : public JAISound, public JSUPtrLink {
+    /* 0x0A8 */ JASTrack mTrack;
+    /* 0x2F8 */ JAISoundChild* mChildren[32];
+    /* 0x378 */ JAITempoMgr mTempoMgr;
+    /* 0x388 */ u8 unk_0x388[0x2C];
+}; // size 0x3B4
+
+extern "C" {
+extern JASGenericMemPool lbl_804B220C; /* JAISoundChild's pool */
+
+s32 OSRestoreInterrupts(s32 level);
+void dtor_80084580(void* ptr);                                            /* operator delete */
+void fn_80025D68(JAISoundChild* self);                                    /* JAISoundChild::init */
+void* fn_80028A8C(JASGenericMemPool* self, u32 size);                     /* JASGenericMemPool::alloc */
+void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size);           /* JASGenericMemPool::free */
+void fn_800367C4(JASTrack* self, s32 index, JASSoundParams* params);      /* JASTrack::assignExtBuffer */
+
+JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete);
+s32 fn_8002488C(void);
+JAISoundChild* fn_80024894(JAISeq* self, s32 index);
+void fn_8002493C(JAISeq* self, s32 index);
+JASTrack* fn_800249C0(JAISeq* self);
+JASTrack* fn_800249C8(JAISeq* self, u32 index);
+void fn_80024A00(void);
+JAITempoMgr* fn_80024A04(JAISeq* self);
+}
+
+s32 fn_8002488C(void) {
+    return 32;
+}
+
+JASTrack* fn_800249C0(JAISeq* self) {
+    return &self->mTrack;
 }
 
 void fn_80024A00(void) {
 
 }
 
-s32 fn_80024A04(s32 arg0) {
-    return arg0 + 0x378;
+JAITempoMgr* fn_80024A04(JAISeq* self) {
+    return &self->mTempoMgr;
 }
 

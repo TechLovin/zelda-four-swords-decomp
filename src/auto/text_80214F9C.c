@@ -87,7 +87,8 @@ UnkStruct_80214F9C* dtor_80214F9C(UnkStruct_80214F9C* self, s16 shouldDelete) {
         s32 id;
 
         if (self->unk_0x00 != NULL) {
-            fn_800EC240(fn_8013C824()->unk_0x0C, self->unk_0x00);
+            UnkStruct_8053AB10_0x28* particle = fn_8013C824();
+            fn_800EC240(particle->unk_0x0C, self->unk_0x00);
             self->unk_0x00 = NULL;
         }
         id = self->unk_0x30;
@@ -99,7 +100,8 @@ UnkStruct_80214F9C* dtor_80214F9C(UnkStruct_80214F9C* self, s16 shouldDelete) {
             self->unk_0x30 = -1;
         }
         if (self->unk_0x18 != NULL) {
-            fn_800EC240(fn_8013C824()->unk_0x0C, self->unk_0x18);
+            UnkStruct_8053AB10_0x28* particle = fn_8013C824();
+            fn_800EC240(particle->unk_0x0C, self->unk_0x18);
             self->unk_0x18 = NULL;
         }
         fn_801CDC8C(self->unk_0x34, 0x4000E);

@@ -358,52 +358,52 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
-void fn_8006B268(void* dst, const void* src, u32 n) {
-    const u8* cps = (const u8*)src - 1;
-    u8* cpd = (u8*)dst - 1;
-    const u32* __restrict lps;
-    u32* __restrict lpd;
+void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n) {
     u32 i;
 
     i = (-(u32)dst) & 3;
+
+    src = (u8*)src - 1;
+    dst = (u8*)dst - 1;
+
     if (i) {
         n -= i;
         do {
-            *++cpd = *++cps;
+            *++((u8*)dst) = *++((u8*)src);
         } while (--i);
     }
 
-    lps = (const u32*)(cps + 1) - 1;
-    lpd = (u32*)(cpd + 1) - 1;
+    src = (u32*)((u8*)src + 1) - 1;
+    dst = (u32*)((u8*)dst + 1) - 1;
 
     i = n >> 5;
     if (i) {
         do {
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
         } while (--i);
     }
 
     i = (n & 31) >> 2;
     if (i) {
         do {
-            *++lpd = *++lps;
+            *++((u32*)dst) = *++((u32*)src);
         } while (--i);
     }
 
-    cps = (const u8*)(lps + 1) - 1;
-    cpd = (u8*)(lpd + 1) - 1;
+    src = (u8*)((u32*)src + 1) - 1;
+    dst = (u8*)((u32*)dst + 1) - 1;
 
     n &= 3;
     if (n) {
         do {
-            *++cpd = *++cps;
+            *++((u8*)dst) = *++((u8*)src);
         } while (--n);
     }
 }
@@ -918,6 +918,14 @@ u32 fn_80074884(u32 poll) {
     __SIRegs[12] = poll;
     OSRestoreInterrupts(enabled);
     return poll;
+}
+
+u32 fn_80075400(s32 chan) {
+    return fn_800752B4(SIGetType(chan));
+}
+
+void fn_80075508(void) {
+    SISetSamplingRate(SamplingRate_8053A790);
 }
 
 s32 fn_80075624(s32 chan, u8* status, GBACallback callback) {

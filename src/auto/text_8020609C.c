@@ -45,7 +45,7 @@ u8 fn_801CD2F8(s32 index);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" bool fn_8020609C(const UnkActor* __restrict self) {
+extern "C" bool fn_8020609C(const UnkActor* self) {
     bool isOutside = false;
 
     if (self->unk_0x94 == 1 && !fn_801CD2F8(self->mLayer) &&

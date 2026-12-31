@@ -1164,6 +1164,16 @@ extern "C" void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 bin
     fn_8009A250(self, self->mTexCoord, texture, binding, mirror, rotate90);
 }
 
+extern "C" bool fn_8009A568(J2DPicture* self, const ResTIMG* img) {
+    for (u8 i = 0; i < self->mTextureNum; i++) {
+        if (self->mTexture[i] != NULL && self->mTexture[i]->getTexInfo() == img) {
+            return true;
+        }
+    }
+    return fn_80096328(self, img);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" s32 fn_8009A69C(J2DPicture* self, const ResTIMG* img, u8 index) {
     if (img->numColors > 0x100) {

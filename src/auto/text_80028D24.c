@@ -67,6 +67,9 @@ struct TLoadResInfo {
 }; // size 0x1C
 #pragma cplusplus reset
 
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+
 typedef s64 OSTime;
 typedef struct OSThread OSThread;
 typedef struct JKRHeap JKRHeap;
@@ -306,6 +309,38 @@ void fn_80029A50(s32 outputRate) {
         lbl_80539BC8 = 48000.0f;
     }
     lbl_80539BC8 *= 1.0008897f;
+}
+
+void fn_80029BF0(void) {
+    u32 tick;
+    u32 elapsed;
+    u32 subFrames;
+    u32 remaining;
+
+    fn_80028DA8(3, lbl_8045CAE0);
+    fn_8002CE70();
+    fn_800280E8();
+    fn_8002C47C();
+    if (!lbl_8053A314) {
+        lbl_8053A310 = 0;
+        lbl_8053A314 = 1;
+    }
+    tick = OSGetTick();
+    elapsed = tick - lbl_8053A310;
+    lbl_8053A310 = tick;
+    subFrames = fn_8002A1F8();
+    remaining = lbl_8053A318;
+    lbl_804918A8[remaining - subFrames] = elapsed;
+    if (subFrames != remaining && (f32)lbl_804918A8[0] / (f32)elapsed < 1.1f) {
+        fn_80028F54(lbl_8045CAEC);
+        fn_8002CC10();
+    }
+    fn_8002C1E8();
+    fn_8002CB9C();
+    fn_8002C454();
+    fn_8002D6C8(&lbl_8052E318, 32028.5f / fn_8002A1F0());
+    fn_80028E14(3);
+    lbl_8053A304++;
 }
 
 void fn_8002A1E4(s32 arg0, s32 arg1) {

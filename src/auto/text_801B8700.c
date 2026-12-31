@@ -22,7 +22,7 @@ typedef struct UnkActor_801B8700 {
 } UnkActor_801B8700;
 
 extern const f32 lbl_8053EB20; /* 0.0f */
-extern const f32 lbl_8053EB28; /* 1.5f */
+extern f32 lbl_8053EB28; /* 1.5f, read again in each pass: not const */
 extern const f32 lbl_8053EB2C; /* 4.5f */
 
 void* fn_801F856C(void); /* actor manager */
@@ -41,4 +41,29 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_801B8700(UnkActor_801B8700* self) {
+    if (self->unk_0x248 == 5) {
+        s32 i;
+
+        for (i = 0; i < 2; i++) {
+            s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 2);
+
+            if (id >= 0) {
+                UnkActor_801B8700* rupee = fn_801F666C(fn_801F856C(), id);
+
+                if (rupee != NULL) {
+                    Vec3f vec;
+                    f32 speedX = lbl_8053EB28;
+
+                    if (i != 0) {
+                        speedX = -lbl_8053EB28;
+                    }
+                    Vec3f_set(&vec, speedX, lbl_8053EB20, lbl_8053EB2C);
+                    Vec3f_copy(&rupee->unk_0x03C, &vec);
+                }
+            }
+        }
+    }
 }

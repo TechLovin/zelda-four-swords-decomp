@@ -642,6 +642,10 @@ void fn_800BC764(J3DMatPacket* self, J3DShapePacket* packet) {
     }
 }
 
+void fn_800BC784(J3DMatPacket* self) {
+    fn_800BC3C4(self->mpInitShapePacket->base.mpDisplayListObj);
+}
+
 BOOL fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other) {
     return self->mDiffFlag == other->mDiffFlag && (self->mDiffFlag >> 31) == 0;
 }

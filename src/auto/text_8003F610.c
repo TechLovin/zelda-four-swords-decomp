@@ -778,6 +778,7 @@ static inline void SetTimeoutAlarm(s64 timeout) {
     OSSetAlarm(&AlarmForTimeout_804B5878, timeout, AlarmHandlerForTimeout);
 }
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
+#define OSNanosecondsToTicks(nsec) (((nsec) * (OS_TIMER_CLOCK / 125000)) / 8000)
 
 typedef struct DVDLowCommand {
     /* 0x00 */ s32 cmd;
@@ -8856,6 +8857,58 @@ void fn_8005CB74(GXColor color, u32 z) {
 
 void fn_8005CDF4(s32 gamma) {
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
+}
+
+void fn_8005CE08(void* dest, u8 clear) {
+    u32 reg;
+    u32 tempPeCtrl;
+    u32 phyAddr;
+    u8 changePeCtrl;
+
+    if (clear) {
+        reg = __GXData->zmode;
+        SET_REG_FIELD(reg, 1, 0, 1);
+        SET_REG_FIELD(reg, 3, 1, 7);
+        GX_WRITE_BP_REG(reg);
+
+        reg = __GXData->cmode0;
+        SET_REG_FIELD(reg, 1, 0, 0);
+        SET_REG_FIELD(reg, 1, 1, 0);
+        GX_WRITE_BP_REG(reg);
+    }
+
+    changePeCtrl = FALSE;
+    if ((clear || GET_REG_FIELD(__GXData->bpMask, 3, 0) == 3) && GET_REG_FIELD(__GXData->bpMask, 1, 6) == 1) {
+        changePeCtrl = TRUE;
+        tempPeCtrl = __GXData->bpMask;
+        SET_REG_FIELD(tempPeCtrl, 1, 6, 0);
+        GX_WRITE_BP_REG(tempPeCtrl);
+    }
+
+    GX_WRITE_BP_REG(__GXData->cpDispSrc);
+    GX_WRITE_BP_REG(__GXData->cpDispSize);
+    GX_WRITE_BP_REG(__GXData->cpDispStride);
+
+    phyAddr = (u32)dest & 0x3FFFFFFF;
+    reg = 0;
+    SET_REG_FIELD(reg, 21, 0, phyAddr >> 5);
+    SET_REG_FIELD(reg, 8, 24, 0x4B);
+    GX_WRITE_BP_REG(reg);
+
+    SET_REG_FIELD(__GXData->cpDisp, 1, 11, clear);
+    SET_REG_FIELD(__GXData->cpDisp, 1, 14, 1);
+    SET_REG_FIELD(__GXData->cpDisp, 8, 24, 0x52);
+    GX_WRITE_BP_REG(__GXData->cpDisp);
+
+    if (clear) {
+        GX_WRITE_BP_REG(__GXData->zmode);
+        GX_WRITE_BP_REG(__GXData->cmode0);
+    }
+
+    if (changePeCtrl) {
+        GX_WRITE_BP_REG(__GXData->bpMask);
+    }
+    __GXData->bpSent = 0;
 }
 
 void fn_8005D0FC(void) {

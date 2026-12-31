@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 typedef struct CARDFileInfo CARDFileInfo;
 
 /* one 0x2000-byte block of the memory card file */

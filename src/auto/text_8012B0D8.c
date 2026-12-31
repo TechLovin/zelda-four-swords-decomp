@@ -83,7 +83,7 @@ struct TVec3f {
     f32 z;
 };
 
-extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, const TVec3f& pos, s32 arg4);
+extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);
 
 extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
     u8 done = fn_8012A5EC(self);
@@ -92,7 +92,7 @@ extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
         TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f, lbl_8053CB8C);
         pos.y += lbl_8053CBB4;
         fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
-        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, pos, 0x22)) {
+        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, TVec3f(pos), 0x22)) {
             self->unk_0x254++;
             fn_80118454(fn_8011921C());
             self->unk_0x230++;

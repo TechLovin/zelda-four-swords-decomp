@@ -352,6 +352,18 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
     return 0;
 }
 
+extern void* lbl_80498D40[];
+void* fn_8007E0E4(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80498D40;
+        fn_80085674(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void* fn_8007E144(void* self) {
     OSMessage message;
     JKRDecompCommand* command;

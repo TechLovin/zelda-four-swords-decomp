@@ -258,6 +258,7 @@ typedef void (*JPACalcVolumeFunc)(JPAEmitterWorkData* work);
 typedef struct JPADynamicsBlockData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u32 mResUserWork;
 } JPADynamicsBlockData;
 
 typedef struct JPADynamicsBlock {

@@ -3101,6 +3101,13 @@ s32 DVDGetDriveStatus(void) {
     return retVal;
 }
 
+s32 fn_8004AAE4(s32 heap) {
+    s32 prev = autoInvalidation_80539C44;
+
+    autoInvalidation_80539C44 = heap;
+    return prev;
+}
+
 void fn_8004AAF4(void) {
     BOOL enabled;
 

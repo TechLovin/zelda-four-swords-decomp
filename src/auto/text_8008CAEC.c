@@ -43,6 +43,22 @@ BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */
 
+void fn_8008D910(CButton* self) {
+    self->mButton = 0;
+    self->mTrigger = 0;
+    self->mRelease = 0;
+    self->mRepeat = 0;
+    self->mAnalogA = 0;
+    self->mAnalogB = 0;
+    self->mTriggerLeft = 0;
+    self->mTriggerRight = 0;
+    self->mRepeatTimer = 0;
+    self->mRepeatCount = 0;
+    self->mRepeatMask = 0;
+    self->mRepeatDelay = 0;
+    self->mRepeatRate = 0;
+}
+
 void fn_8008DADC(CStick* self) {
     self->mPosX = lbl_8053B8A0;
     self->mPosY = lbl_8053B8A0;

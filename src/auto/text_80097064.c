@@ -293,7 +293,7 @@ extern void* lbl_80499B5C[]; /* J3DAnmBase vtable */
 extern void* lbl_8049A338[]; /* J3DAnmColor vtable */
 
 extern const J3DTevStageInfo lbl_80463250;    /* j3dDefaultTevStageInfo */
-extern const J3DTevSwapModeInfo lbl_8053BB10; /* j3dDefaultTevSwapMode */
+extern J3DTevSwapModeInfo lbl_8053BB10;       /* j3dDefaultTevSwapMode */
 
 void dtor_80084580(void* ptr);
 void fn_800845A4(void* ptr); /* operator delete[] */
@@ -586,8 +586,7 @@ void fn_800A65E0(J2DDataManage* self) {
 
 J3DTevStage* fn_800A6650(J3DTevStage* self) {
     fn_800A66B8(self, &lbl_80463250);
-    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (lbl_8053BB10.mTexSel << 2);
-    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | lbl_8053BB10.mRasSel;
+    J3DTevStage_setTevSwapModeInfo(self, &lbl_8053BB10);
     return self;
 }
 

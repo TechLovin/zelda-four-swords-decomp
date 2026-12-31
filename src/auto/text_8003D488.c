@@ -254,7 +254,8 @@ typedef struct JAUSectionHeap {
     /* 0x0D8 */ JKRHeap* mHeap;
     /* 0x0DC */ u8 unk_0x0DC[0x4];
     /* 0x0E0 */ JSUPtrList mSectionList; /* of JAUSection */
-    /* 0x0EC */ u8 unk_0x0EC[0x4F0 - 0xEC];
+    /* 0x0EC */ JASWaveBankTable mWaveBanks;
+    /* 0x0F4 */ u8 unk_0x0F4[0x4F0 - 0xF4];
     /* 0x4F0 */ JAISeqDataUser* mSeqDataUser;
     /* 0x4F4 */ JAUDynamicSeqDataMgr mSeqDataMgr;
     /* 0x51C */ struct JAUSeqDataMgr_SeqCollection* mSeqCollection;

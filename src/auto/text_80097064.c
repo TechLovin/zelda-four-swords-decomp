@@ -353,6 +353,17 @@ public:
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
     /* 0x158 */ u8 unk_0x158[0x8];
     /* 0x160 */ J2DMaterial* mContentsMaterial;
+    /* 0x164 */ u8 unk_0x164[0x4];
+    /* 0x168 */ u16 mVtxColorIndex[4];
+    /* 0x170 */ u8 unk_0x170[0x4];
+    /* 0x174 */ void* unk_0x174;
+    /* 0x178 */ const J3DAnmVtxColorKey* mAnmVtxColor;
+    /* 0x17C */ u8 mAnmVtxColorFlag;
+};
+
+struct J2DWindowExMaterial {
+    /* 0x00 */ J2DMaterial* mFrameMaterial[4];
+    /* 0x10 */ J2DMaterial* mContentsMaterial;
 };
 #pragma cplusplus reset
 

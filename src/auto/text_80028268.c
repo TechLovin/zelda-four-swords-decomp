@@ -21,6 +21,7 @@ struct JSUPtrList {
 }; // size 0xC
 
 extern "C" u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
+extern "C" u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                    /* JSUPtrList::remove */
 
 /* JSUTree<T>: a list of children and a link in the parent's list. */
 struct JSUTree : public JSUPtrList, public JSUPtrLink {
@@ -28,11 +29,20 @@ struct JSUTree : public JSUPtrList, public JSUPtrLink {
     JSUTree* getLastChild() { return static_cast<JSUTree*>(mTail); }
     JSUTree* getPrevChild() { return static_cast<JSUTree*>(mPrev); }
     JSUTree* getNextChild() { return static_cast<JSUTree*>(mNext); }
+    JSUTree* getParent() { return static_cast<JSUTree*>(mList); }
     void* getObject() { return mObject; }
     u8 insertChild(JSUTree* next, JSUTree* child) { return fn_800870C8(this, next, child); }
+    u8 removeChild(JSUTree* child) { return fn_80087298(this, child); }
 }; // size 0x1C
+
+/* Told when its heap is freed. */
+struct JASDisposer {
+    virtual ~JASDisposer();
+    virtual void onDispose();
+}; // size 0x4
 #pragma cplusplus reset
 
+typedef struct JASDisposer JASDisposer;
 typedef struct JSUPtrLink JSUPtrLink;
 typedef struct JSUPtrList JSUPtrList;
 typedef struct JSUTree JSUTree;

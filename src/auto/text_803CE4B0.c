@@ -7,3 +7,10 @@ typedef struct UnkStruct_8053ADB0 {
 } UnkStruct_8053ADB0;
 
 extern UnkStruct_8053ADB0* lbl_8053ADB0;
+
+s32 fn_803CE4B0(void) {
+    if (lbl_8053ADB0 != NULL) {
+        return lbl_8053ADB0->unk_0x1A8;
+    }
+    return 3;
+}

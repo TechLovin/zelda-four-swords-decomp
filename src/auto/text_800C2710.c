@@ -1538,6 +1538,10 @@ void fn_800DF1A4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
 }
 
+u32 fn_800DF208(void) {
+    return 'CLAB';
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

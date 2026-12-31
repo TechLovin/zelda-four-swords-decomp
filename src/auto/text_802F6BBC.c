@@ -5,10 +5,6 @@ typedef struct UnkBuffer {
     /* 0x0000 */ u16 unk_0x0000[0x1000];
 } UnkBuffer; // size 0x2000
 
-typedef struct UnkTileBuffer {
-    /* 0x0000 */ u16 unk_0x0000[256][16];
-} UnkTileBuffer; // size 0x2000
-
 typedef struct UnkStruct_802F6BBC {
     /* 0x00 */ u8 unk_0x00[0x28];
     /* 0x28 */ UnkBuffer* unk_0x28[4]; /* buffers 0-3 */
@@ -32,9 +28,6 @@ static inline UnkBuffer* getBuffer(UnkStruct_802F6BBC* self, s32 index) {
 void fn_802F6BBC(UnkStruct_802F6BBC* self, s32 srcIndex, s32 dstIndex) {
     UnkBuffer* src = getBuffer(self, srcIndex);
     UnkBuffer* dst = getBuffer(self, dstIndex);
-    int i;
 
-    for (i = 0; i < 0x1000; i++) {
-        dst->unk_0x0000[i] = src->unk_0x0000[i];
-    }
+    *dst = *src;
 }

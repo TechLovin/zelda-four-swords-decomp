@@ -385,6 +385,15 @@ void fn_8003F628(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
 }
 
+void fn_8003F74C(void) {
+    u32* contextAddr = (u32*)OS_CURRENT_CONTEXT_PADDR;
+    OSContext* context = OSPhysicalToCached(*contextAddr);
+
+    OSReport("DBExceptionDestination\n");
+    OSDumpContext(context);
+    PPCHalt();
+}
+
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
     __OSExceptionHandler oldHandler = *entry;
@@ -1041,6 +1050,14 @@ s32 ddh_cc_open(void) {
 }
 
 s32 ddh_cc_shutdown(void) {
+    return 0;
+}
+
+s32 ddh_cc_initialize(void* inputPendingPtr, void* callback) {
+    MWTRACE(1, "CALLING EXI2_Init\n");
+    fn_800705E0(inputPendingPtr, callback);
+    MWTRACE(1, "DONE CALLING EXI2_Init\n");
+    fn_80066994(&lbl_804B8E38, lbl_804B8638, DDH_BUFFER_SIZE);
     return 0;
 }
 

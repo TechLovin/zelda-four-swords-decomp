@@ -12,6 +12,40 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+#pragma exceptions on
+
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox; // size 0x10
+
+typedef struct UnkScene {
+    /* 0x00 */ u8 unk_0x00[0xCC];
+    /* 0xCC */ UnkBox unk_0xCC;
+    /* 0xDC */ UnkBox unk_0xDC;
+} UnkScene;
+
+typedef struct UnkActor {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x004[0x8];
+    /* 0x00C */ Vec3f unk_0x00C;
+    /* 0x018 */ u8 unk_0x018[0x78];
+    /* 0x090 */ u32 unk_0x090;
+    /* 0x094 */ u8 unk_0x094[0x284];
+    /* 0x318 */ void* unk_0x318[2];
+} UnkActor;
+
+extern u8 lbl_804A1630[]; /* vtable */
+
+void dtor_80084580(void* ptr); /* operator delete */
+void dtor_801F593C(void* self, s16 shouldDelete);
+void fn_801EE434(void* arg0);
+void fn_8022ADCC(void);
+UnkScene* fn_802D6A9C(void);
+void fn_802D7440(void* self, s32 arg1);
+
 
 void fn_80182640(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;

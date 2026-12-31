@@ -1411,6 +1411,29 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 #pragma cplusplus on
 /* J3DModel::update */
 #pragma cplusplus on
+#pragma cplusplus on
+extern "C" void fn_800C2710(J3DModel* self) {
+    self->mModelData = 0;
+    self->mFlags = 0;
+    self->mDiffFlag = 0;
+    self->mCalcCallBack = NULL;
+    self->mUserArea = 0;
+    self->mBaseScale.x = 1.0f;
+    self->mBaseScale.y = 1.0f;
+    self->mBaseScale.z = 1.0f;
+    fn_80046898(self->mBaseTransformMtx);
+    fn_80046898(self->mInternalView);
+    self->mMtxBuffer = 0;
+    self->mMatPacket = NULL;
+    self->mShapePacket = 0;
+    self->mDeformData = NULL;
+    self->mSkinDeform = NULL;
+    self->mVtxColorCalc = NULL;
+    self->unk_0xD4 = NULL;
+    self->unk_0xD8 = NULL;
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     u16 shapeNum = modelData->mShapeTable.mShapeNum;
 

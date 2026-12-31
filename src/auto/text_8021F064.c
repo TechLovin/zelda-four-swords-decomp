@@ -4,7 +4,8 @@
 typedef struct UnkStruct_804CE640 {
     /* 0x00 */ u16 unk_0x00;
     /* 0x04 */ s32 unk_0x04;
-} UnkStruct_804CE640;
+    /* 0x08 */ u8 unk_0x08[0x118];
+} UnkStruct_804CE640; // size 0x120
 
 extern UnkStruct_804CE640 lbl_804CE640;
 extern s8 lbl_8053AC78; // set once lbl_804CE640 is initialised

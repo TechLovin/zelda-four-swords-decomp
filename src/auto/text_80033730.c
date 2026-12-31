@@ -77,6 +77,12 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
     return 0;
 }
 
+extern void fn_80036038(void* track, u32 index);
+s32 fn_80034070(s32 unused, void* obj, u32* args) {
+    fn_80036038(obj, args[0]);
+    return 0;
+}
+
 s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
     u8 port = args[0];
     JASTrack* child = track->mChildren[port >> 4];

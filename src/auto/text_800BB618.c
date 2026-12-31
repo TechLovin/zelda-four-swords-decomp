@@ -641,45 +641,16 @@ void fn_800BC670(J3DDrawPacket* self) {
 }
 
 extern u8 lbl_8049A3EC[]; /* J3DMatPacket's vtable */
-#pragma cplusplus on
-inline void* operator new(unsigned long, void* p) { return p; }
-struct PacketFields {
-    void* mNext;
-    void* mChild;
-    void* mUser;
-};
-class PacketBase {
-public:
-    inline PacketBase() { mNext = 0; mChild = 0; mUser = 0; }
-    virtual void entry();
-    void* mNext;
-    void* mChild;
-    void* mUser;
-};
-class DrawPacketBase : public PacketBase {
-public:
-    inline DrawPacketBase() { mFlags = 0; mDL = 0; mTex = 0; }
-    virtual void entry();
-    u32 mFlags;
-    u8 pad[0xC];
-    void* mDL;
-    void* mTex;
-};
-class MatPacketBase : public DrawPacketBase {
-public:
-    inline MatPacketBase() { mInit = 0; mMat = 0; mDiff = 0xFFFFFFFF; mTexture = 0; mAnm = 0; }
-    virtual void entry();
-    void* mInit;
-    void* mShape;
-    void* mMat;
-    u32 mDiff;
-    void* mTexture;
-    void* mAnm;
-};
-extern "C" void* fn_800BC69C(void* self) {
-    return new (self) MatPacketBase();
+J3DMatPacket* fn_800BC69C(J3DMatPacket* self) {
+    J3DDrawPacket_ct(&self->base);
+    self->base.vtbl = lbl_8049A3EC;
+    self->mpInitShapePacket = NULL;
+    self->mpMaterial = NULL;
+    self->mDiffFlag = 0xFFFFFFFF;
+    self->mpTexture = NULL;
+    self->mpMaterialAnm = NULL;
+    return self;
 }
-#pragma cplusplus reset
 
 extern u8 lbl_8049A3EC[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800BC6F8(JSUIosBase* self, s16 shouldDelete) {

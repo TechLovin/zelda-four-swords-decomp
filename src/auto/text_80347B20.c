@@ -15,19 +15,6 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f; // size 0xC
 
-typedef struct UnkActorParams {
-    u32 unk_b0 : 3;
-    u32 mSpeed : 2; /* 0: not moving, else the row of lbl_80472010 plus one */
-    u32 unk_b5 : 3;
-    u32 mDirection : 2;
-    u32 unk_b10 : 13;
-    u32 unk_b23 : 1;
-    u32 unk_b24 : 3;
-    u32 unk_b27 : 1;
-    u32 unk_b28 : 3;
-    u32 unk_b31 : 1;
-} UnkActorParams; // size 0x4
-
 typedef struct UnkActor {
     /* 0x000 */ u8 pad_0x0[0x4];
     /* 0x004 */ s32 mLayer;

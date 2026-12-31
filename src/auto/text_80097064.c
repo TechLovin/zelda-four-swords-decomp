@@ -1172,8 +1172,9 @@ struct J2DPrint {
 };
 
 /* J2DPrint::private_initiate */
-extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
-                            JUTColor black, JUTColor white, bool useFontLeading);
+extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing,
+                            JUTColor charColor = JUTColor(0xFFFFFFFF), JUTColor gradColor = JUTColor(0xFFFFFFFF),
+                            JUTColor black = JUTColor(0), JUTColor white = JUTColor(0xFFFFFFFF), bool useFontLeading = false);
 
 /* J2DPrint::J2DPrint(JUTFont*, f32, f32) */
 extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing) {

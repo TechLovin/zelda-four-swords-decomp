@@ -54,15 +54,13 @@ u8 fn_802233A4(UnkActor* self) {
     f32 y1 = x1;
 
     if (self->mState == 5) {
-        f32 x;
-        f32 y;
-
         x0 = lbl_8053FF10;
         y0 = x0;
         x1 = lbl_8053FF14;
         y1 = x1;
         switch (self->mDirection) {
-            case 0:
+            case 0: {
+                f32 y, x;
                 x = lbl_8053FF18;
                 y = lbl_8053FF1C;
                 x0 += x;
@@ -70,7 +68,9 @@ u8 fn_802233A4(UnkActor* self) {
                 x1 += x;
                 y1 += y;
                 break;
-            case 1:
+            }
+            case 1: {
+                f32 y, x;
                 x = lbl_8053FF20;
                 y = lbl_8053FF1C;
                 x0 += x;
@@ -78,7 +78,9 @@ u8 fn_802233A4(UnkActor* self) {
                 x1 += x;
                 y1 += y;
                 break;
-            case 2:
+            }
+            case 2: {
+                f32 y, x;
                 x = lbl_8053FF1C;
                 y = lbl_8053FF18;
                 x0 += x;
@@ -86,7 +88,9 @@ u8 fn_802233A4(UnkActor* self) {
                 x1 += x;
                 y1 += y;
                 break;
-            case 3:
+            }
+            case 3: {
+                f32 y, x;
                 x = lbl_8053FF1C;
                 y = lbl_8053FF20;
                 x0 += x;
@@ -94,6 +98,7 @@ u8 fn_802233A4(UnkActor* self) {
                 x1 += x;
                 y1 += y;
                 break;
+            }
         }
     }
 

@@ -62,6 +62,13 @@ private:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_800397D0(JASGenericMemPool* pool, void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(pool, ptr, size);
+}
+#pragma cplusplus reset
+
 void* fn_80039940(PointerTable* table, u32 index) {
     if (index >= table->mCount) {
         return NULL;

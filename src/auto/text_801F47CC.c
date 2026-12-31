@@ -27,3 +27,11 @@ extern "C" void* fn_802D6A9C(void);
 extern "C" void fn_802D8050(void* self, s32 index, u8 set, u8 value);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_801F47CC(UnkActor* self, u8 value, u8 set) {
+    if (self->unkVirtual_0x3C() != 0) {
+        int index = self->unkVirtual_0x3C();
+        fn_802D8050(fn_802D6A9C(), index, set, value);
+    }
+}
+#pragma cplusplus reset

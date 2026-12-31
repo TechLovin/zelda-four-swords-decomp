@@ -175,6 +175,14 @@ BOOL fn_802D72BC(void* self, s32 index) {
     return FALSE;
 }
 
+/* Inlined form of fn_802D9C7C */
+static inline const char* getMapGroupName(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
+    if (lbl_8053AAF8->unk_0x7F == 1) {
+        return lbl_804A9530[arg1][arg2];
+    }
+    return lbl_80541128;
+}
+
 void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     s32 word = index / 32;
     s32 bit = index % 32;
@@ -182,7 +190,7 @@ void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     if (set) {
         self->unk_0x12FE8[word] |= 1 << bit;
     } else {
-        u32 mask = (1 << bit) ^ 0xFFFFFFFFLL;
+        u64 mask = (1 << bit) ^ 0xFFFFFFFFLL;
         self->unk_0x12FE8[word] &= mask;
     }
 }
@@ -201,7 +209,7 @@ void fn_802D73CC(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     if (set) {
         self->unk_0x12F68[word] |= 1 << bit;
     } else {
-        self->unk_0x12F68[word] &= (1U << bit) ^ 0xFFFFFFFFLL;
+        self->unk_0x12F68[word] = ((1 << bit) ^ 0xFFFFFFFFLL) & self->unk_0x12F68[word];
     }
 }
 

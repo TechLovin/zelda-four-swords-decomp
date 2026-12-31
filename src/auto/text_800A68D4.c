@@ -1776,6 +1776,25 @@ void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
     }
 }
 
+/* J2DMaterial::setAnimation(J2DAnmTextureSRTKey*) */
+void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm);
+/* J2DMaterial::setAnimation(J2DAnmTexPattern*) */
+void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);
+
+/* J2DTextBoxEx::setAnimation(J2DAnmTextureSRTKey*) */
+void fn_800B77F0(J2DTextBoxEx* self, J2DAnmTextureSRTKey* anm) {
+    if (self->mMaterial != NULL) {
+        fn_800AF738(self->mMaterial, anm);
+    }
+}
+
+/* J2DTextBoxEx::setAnimation(J2DAnmTexPattern*) */
+void fn_800B781C(J2DTextBoxEx* self, J2DAnmTexPattern* anm) {
+    if (self->mMaterial != NULL) {
+        fn_800AF8DC(self->mMaterial, anm);
+    }
+}
+
 #pragma cplusplus on
 typedef struct J2DAnmTevRegKey J2DAnmTevRegKey;
 typedef struct J2DAnmTransform J2DAnmTransform;

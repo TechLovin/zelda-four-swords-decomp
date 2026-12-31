@@ -27,3 +27,20 @@ typedef struct UnkActor_8032EB28 {
 extern const f32 lbl_80541E40; /* 0.0f */
 
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
+
+BOOL fn_8032EB28(UnkActor_8032EB28* self, s32 layer, UnkPos* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    if (type == 12 || type == 3 || type == 14) {
+        self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_80541E40;
+        self->mState = 5;
+        return FALSE;
+    }
+    if (type == 13) {
+        self->unk_0x248 = 0;
+        self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_80541E40;
+        self->mState = 6;
+        return FALSE;
+    }
+    return type != 0;
+}

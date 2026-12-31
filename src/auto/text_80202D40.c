@@ -14,3 +14,9 @@ extern void* lbl_8049C718[];
 
 void* fn_801F5AE0(void* self);
 
+UnkClass_80202D40* fn_80202D40(UnkClass_80202D40* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049C718;
+    self->unk_0x29C = 0;
+    return self;
+}

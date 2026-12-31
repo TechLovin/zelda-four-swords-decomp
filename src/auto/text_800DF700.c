@@ -189,18 +189,24 @@ typedef struct J3DZMode {
     /* 0x0 */ u16 mZModeID;
 } J3DZMode;
 
+typedef struct Vec {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec;
+
 typedef struct J3DNBTScaleInfo {
     /* 0x0 */ u8 mbHasScale;
-    /* 0x4 */ f32 mScale[3];
+    /* 0x4 */ Vec mScale;
 } J3DNBTScaleInfo; /* size = 0x10 */
 
 typedef struct J3DNBTScale : public J3DNBTScaleInfo {
     J3DNBTScale() {}
     J3DNBTScale(const J3DNBTScaleInfo& info) {
         mbHasScale = info.mbHasScale;
-        mScale[0] = info.mScale[0];
-        mScale[1] = info.mScale[1];
-        mScale[2] = info.mScale[2];
+        mScale.x = info.mScale.x;
+        mScale.y = info.mScale.y;
+        mScale.z = info.mScale.z;
     }
 } J3DNBTScale; /* size = 0x10 */
 #pragma cplusplus reset
@@ -393,6 +399,19 @@ extern "C" J3DTexCoord fn_800E0BBC(J3DMaterialFactory_v21* factory, s32 idx, s32
     }
     return J3DTexCoord(lbl_80463450[0]);
 }
+
+#pragma cplusplus on
+extern "C" J3DGXColor fn_800E0DF8(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DGXColor defaultColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevKColorIdx[no] != 0xFFFF) {
+        return factory->mpTevKColor[initData->mTevKColorIdx[no]];
+    }
+    return defaultColor;
+}
+#pragma cplusplus reset
 
 extern "C" u8 fn_800E0E50(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];

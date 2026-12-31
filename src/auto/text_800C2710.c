@@ -779,6 +779,10 @@ void fn_800DDFAC(void) {
 
 }
 
+J3DTevSwapModeTable* fn_800DE32C(J3DTevBlock4* block, u32 idx) {
+    return &block->mTevSwapModeTable[idx];
+}
+
 void fn_800DE33C(J3DTevBlock4* block, u32 idx, const J3DIndTevStage* stage) {
     block->mIndTevStage[idx] = *stage;
 }

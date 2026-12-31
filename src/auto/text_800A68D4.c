@@ -1340,6 +1340,23 @@ s32 fn_800A7184(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" J2DTevBlock1* fn_800A718C(J2DTevBlock1* self) {
+    self->vtable = lbl_80499F8C;
+    self->vtable = lbl_80499ED0;
+    fn_80066FFC(self->mTevOrder, (void*)fn_800A733C, 0, sizeof(J2DTevOrder), 1);
+    fn_80066FFC(self->mTevColor, (void*)fn_800A7338, 0, sizeof(J2DGXColorS10), 4);
+    fn_80066FFC(self->mTevStage, (void*)fn_800A6650, 0, sizeof(J2DTevStage), 1);
+    fn_80066FFC(self->mTevKColor, (void*)fn_8009711C, 0, sizeof(J2DGXColor), 4);
+    fn_80066FFC(self->mTevSwapModeTable, (void*)fn_800A732C, 0, sizeof(J2DTevSwapModeTable), 4);
+    fn_80066FFC(self->mIndTevStage, (void*)fn_800A7298, 0, sizeof(J2DIndTevStage), 1);
+    self->mTexture[0] = 0;
+    self->mUndeleteFlag = 0;
+    ((J2DTevBlock*)self)->initialize();
+    return self;
+}
+#pragma cplusplus reset
+
 J2DIndTevStage* fn_800A7298(J2DIndTevStage* self) {
     J2DIndTevStageInfo info = lbl_80463264;
     self->mFlags = (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |

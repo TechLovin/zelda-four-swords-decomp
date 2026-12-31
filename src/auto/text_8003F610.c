@@ -1987,6 +1987,23 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+void fn_80044D28(u32 on) {
+    OSSram* sram;
+
+    on <<= 7;
+    on &= 0x80;
+
+    sram = LockSram(0);
+    if (on == (sram->flags & 0x80)) {
+        fn_80044800(FALSE, 0);
+        return;
+    }
+
+    sram->flags &= ~0x80;
+    sram->flags |= on;
+    fn_80044800(TRUE, 0);
+}
+
 u16 fn_80044DCC(s32 chan) {
     OSSramEx* sram;
     u16 id;
@@ -4926,6 +4943,10 @@ void EnableMetroTRKInterrupts(void) {
 
 void TRKUARTInterruptHandler(void) {
 
+}
+
+u8 fn_800661E0(void) {
+    return lbl_804B8630[0];
 }
 
 s32 udp_cc_post_stop(void) {

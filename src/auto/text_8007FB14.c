@@ -99,7 +99,7 @@ typedef struct JKRDvdArchive {
     /* 0x5C */ s32 mCompression;
     /* 0x60 */ s32 mMountDirection;
     /* 0x64 */ s32 mDataOffset; /* where the files' data starts in the archive */
-    /* 0x68 */ void* mDvdFile;
+    /* 0x68 */ JKRDvdFile* mDvdFile;
 } JKRDvdArchive;
 
 extern "C" {

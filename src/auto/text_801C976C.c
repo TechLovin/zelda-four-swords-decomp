@@ -61,7 +61,7 @@ static inline u8 RingIndex_getIndex(RingIndex* self) {
     return self->index;
 }
 
-static inline void RingIndex_setIndex(RingIndex* self, u32 index) {
+static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
     if (index < self->count) {
         self->index = index;
     }

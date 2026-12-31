@@ -298,7 +298,21 @@ typedef struct J3DSys {
     /* 0x34 */ u32 mFlags;
     /* 0x38 */ u8 unk_0x38[0x1C];
     /* 0x54 */ u32 mMaterialMode;
+    /* 0x58 */ u8 unk_0x58[0xC0];
+    /* 0x118 */ f32* mNBTScale;
 } J3DSys;
+
+static inline void J3DSys_setNBTScale(J3DSys* self, f32* scale) {
+    self->mNBTScale = scale;
+}
+
+typedef struct J3DNBTScale {
+    /* 0x0 */ u8 mbHasScale;
+    /* 0x4 */ f32 mScale[3];
+} J3DNBTScale; // size 0x10
+
+void fn_800D1DB4(u32 texMap, u32 imageRaw);   /* J3DGDSetTexImgPtrRaw */
+extern u8 lbl_805393B4[0x400];                /* j3dTevSwapTableTable */
 
 extern J3DSys lbl_80536C50;                   /* j3dSys */
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */

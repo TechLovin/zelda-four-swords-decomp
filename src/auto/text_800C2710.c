@@ -1395,6 +1395,10 @@ extern "C" void fn_800DEC8C(J3DTevBlockPatched* __restrict block, u32 idx, const
     block->mTevColor[idx] = *color;
 }
 
+struct J3DGXColorS10* fn_800DECE4(J3DTevBlockPatched* block, u32 idx) {
+    return &block->mTevColor[idx];
+}
+
 extern "C" void fn_800DECF8(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
@@ -1486,6 +1490,10 @@ void fn_800DF114(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* color
 
 void fn_800DF170(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x40) = arg1;
+}
+
+void fn_800DF178(J3DColorBlockLightOn* block, const u8* cullMode) {
+    block->mCullMode = *cullMode;
 }
 
 u8 fn_800DF184(void *arg0) {

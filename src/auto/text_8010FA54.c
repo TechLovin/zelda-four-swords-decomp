@@ -16,3 +16,8 @@ BOOL fn_8010FA54(UnkStruct_8010FA54* arg0) {
             return FALSE;
     }
 }
+
+s32 fn_8010FA84(UnkStruct_8010FA54* arg0) {
+    return arg0->unk_0x238;
+}
+

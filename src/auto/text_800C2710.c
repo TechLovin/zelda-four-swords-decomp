@@ -4723,6 +4723,11 @@ void fn_800DDE5C(J3DTevBlock16* __restrict block, u32 idx, const J3DTevSwapModeI
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;
 }
 
+void fn_800DDE94(J3DTevBlock16* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;
+}
+
 void fn_800DDECC(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeTable* table) {
     block->mTevSwapModeTable[idx].mIdx = table->mIdx;
 }

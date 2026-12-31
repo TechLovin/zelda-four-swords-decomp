@@ -81,7 +81,10 @@ typedef struct J3DMaterialFactory {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ void* unk_0xC;
     /* 0x10 */ GXColor* mpMatColor;
-    /* 0x14 */ void* unk_0x14[0x17];
+    /* 0x14 */ void* unk_0x14[0x14];
+    /* 0x64 */ struct J3DBlendInfo* mpBlendInfo;
+    /* 0x68 */ struct J3DZModeInfo* mpZModeInfo;
+    /* 0x6C */ u8* mpZCompLoc;
     /* 0x70 */ u8* mpDither;
     /* 0x74 */ struct J3DNBTScaleInfo* mpNBTScaleInfo;
     /* 0x78 */ void* unk_0x78[4];
@@ -1437,9 +1440,10 @@ extern "C" void fn_800C2710(J3DModel* self) {
 /* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     if (modelData->getShapeNum() != 0) {
-        self->mShapePacket = (J3DShapePacket*)fn_800671B0(
-            fn_80084478(modelData->getShapeNum() * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
-            (void*)fn_800BC958, sizeof(J3DShapePacket), modelData->getShapeNum());
+        u32 shapeNum = modelData->getShapeNum();
+        self->mShapePacket =
+            (J3DShapePacket*)fn_800671B0(fn_80084478(shapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
+                                         (void*)fn_800BC958, sizeof(J3DShapePacket), shapeNum);
 
         for (int i = 0; i < modelData->getShapeNum(); i++) {
             self->mShapePacket[i].setShape(modelData->getShapeNodePointer(i));

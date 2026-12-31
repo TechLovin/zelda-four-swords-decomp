@@ -17,3 +17,15 @@ typedef struct UnkClass_804AA8D8 {
 
 extern u8 lbl_804AA8D8[]; /* vtable */
 
+UnkClass_804AA8D8* fn_8030BDF8(UnkClass_804AA8D8* self) {
+    self->vtable = lbl_804AA8D8;
+    self->unk_0x28C = 0;
+    self->unk_0x2B4 = -1;
+    self->unk_0x2B0 = -1;
+    self->unk_0x288 = -1;
+    self->unk_0x2B8 = 0;
+    self->unk_0x2BA = 0;
+    self->unk_0x2BC = 0xFF;
+    self->unk_0x284 = 0;
+    return self;
+}

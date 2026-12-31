@@ -4249,6 +4249,20 @@ void fn_800D8720(J3DTevBlock4* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+void fn_800D8A3C(J3DTevBlockPatched* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D8D58(J3DTevBlock* self, u32 flags) {
     if ((flags >> 16) & 0xF) {

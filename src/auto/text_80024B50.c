@@ -26,14 +26,36 @@ typedef struct JAISeqDataRegion {
 } JAISeqDataRegion; // size 0x8
 
 typedef struct JAISound {
-    /* 0x00 */ u8 unk_0x0[0x98];
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x1A];
+    /* 0x1E */ u8 mState;
+    /* 0x1F */ u8 unk_0x1F[0x79];
 } JAISound; // size 0x98
+
+typedef struct JASTrack {
+    /* 0x000 */ u8 unk_0x0[0x250];
+} JASTrack; // size 0x250
 
 typedef struct JAISeq {
     /* 0x000 */ JAISound mSound;
-    /* 0x098 */ u8 unk_0x98[0x304];
+    /* 0x098 */ JSUPtrLink mLink;
+    /* 0x0A8 */ JASTrack mTrack;
+    /* 0x2F8 */ void* mChildren[32];
+    /* 0x378 */ u8 unk_0x378[0x24];
     /* 0x39C */ JAISeqData mSeqData;
-} JAISeq;
+    /* 0x3A4 */ u8 unk_0x3A4[0x4];
+    /* 0x3A8 */ struct JAISeqMgr* mSeqMgr;
+    /* 0x3AC */ void* mStrategyMgr;
+    /* 0x3B0 */ void* mStrategy;
+} JAISeq; // size 0x3B4
+
+typedef struct JAISoundActivity {
+    /* 0x0 */ u8 mFlags;
+} JAISoundActivity; // size 0x1
+
+typedef struct JAISoundHandle {
+    /* 0x0 */ JAISound* mSound;
+} JAISoundHandle; // size 0x4
 
 typedef struct JASSoundParams {
     /* 0x00 */ f32 mVolume;
@@ -157,5 +179,62 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
         }
     }
     return false;
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    u32 size = region.mSize;
+    u32 addr = region.mAddr;
+    bool found = false;
+    s32 result;
+
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        if (intersectsLink(addr, size, link)) {
+            fn_80025784(&((JAISeq*)link->mObject)->mSound);
+            found = true;
+        }
+    }
+    result = 2;
+    if (found) {
+        result = 1;
+    }
+    return result;
+}
+#pragma cplusplus reset
+JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
+    if (setInstance) {
+        lbl_8053A298 = self;
+    }
+    self->vtbl = lbl_804917A8;
+    self->vtbl = lbl_804917C0;
+    self->unk_0x8 = NULL;
+    JASSoundParams_init(&self->mParams.mParams);
+    fn_80086F44(&self->mSeqList);
+    self->unk_0xC = NULL;
+    self->unk_0x10 = NULL;
+    self->unk_0x70 = 0x10;
+    JAISoundParamsMove_init(&self->mParams);
+    self->mActivity = 0;
+    return self;
+}
+
+#pragma cplusplus reset
+JAISeqMgr* fn_800252D4(JAISeqMgr* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_804917C0;
+        if (&self->mSeqList != NULL) {
+            fn_80086EDC(&self->mSeqList, 0);
+        }
+        fn_80024B50(self, 0);
+        if (self != NULL) {
+            if (lbl_8053A298 == self) {
+                lbl_8053A298 = NULL;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 

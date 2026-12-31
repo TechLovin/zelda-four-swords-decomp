@@ -1,5 +1,9 @@
 /* Functions from 0x8008CAEC to 0x8008E594, found by decomp-toolkit. */
 #include "common.h"
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
 
 /* JSystem's JUTGamePad. */
 
@@ -42,6 +46,18 @@ extern const f32 lbl_8053B8A0;     /* 0.0f */
 BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */
+
+extern void* fn_80086EDC(GlobalObject* object, s16 flag);
+extern void dtor_80084580(void* ptr);
+void* fn_8008CAEC(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_80086EDC(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
 
 void fn_8008D864(void) {
     if (!lbl_8053A951) {

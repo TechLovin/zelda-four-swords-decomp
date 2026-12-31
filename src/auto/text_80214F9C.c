@@ -43,38 +43,6 @@ void fn_801CDC8C(void* self, u32 soundId);
 void* fn_800EF320(void* self, s16 flag);
 void dtor_80084580(void* ptr);
 
-static inline JPAEmitterManager* getEmitterManager(void) {
-    return fn_8013C824()->unk_0x0C;
-}
-
-/* Same as fn_80214900 */
-static inline void UnkStruct_80214F9C_stop(UnkStruct_80214F9C* self) {
-    s32 id = self->unk_0x30;
-
-    if (id >= 0) {
-        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-        if (actor != NULL) {
-            actor->unk_0x11C = 0;
-        }
-        self->unk_0x30 = -1;
-    }
-    if (self->unk_0x18 != NULL) {
-        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-        fn_800EC240(manager, self->unk_0x18);
-        self->unk_0x18 = NULL;
-    }
-    fn_801CDC8C(self->unk_0x34, 0x4000E);
-}
-
-static inline void UnkStruct_80214F9C_release(UnkStruct_80214F9C* self) {
-    if (self->unk_0x00 != NULL) {
-        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-        fn_800EC240(manager, self->unk_0x00);
-        self->unk_0x00 = NULL;
-    }
-    UnkStruct_80214F9C_stop(self);
-}
-
 static inline void UnkCallback_80214F9C_dtor(UnkCallback_80214F9C* self) {
     if (self != NULL) {
         self->vtable = lbl_804A64A8;

@@ -360,6 +360,14 @@ public:
 struct TColor {
     TColor(u32 color) { set(color); }
 
+    TColor& operator=(const TColor& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+        return *this;
+    }
+
     void set(u32 color) { *(u32*)&r = color; }
     u32 toUInt32() const { return *(u32*)&r; }
 
@@ -599,49 +607,29 @@ extern "C" void fn_80094448(J2DGrafContext* __restrict self, const TBox2* __rest
     self->mScissorBounds = *bounds;
 }
 
-void fn_8009447C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    M2C_FIELD(arg0, u8 *, 0x24) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x25) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x26) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x27) = (u8) M2C_FIELD(arg1, u8 *, 3);
-    M2C_FIELD(arg0, u8 *, 0x28) = (u8) M2C_FIELD(arg2, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x29) = (u8) M2C_FIELD(arg2, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x2A) = (u8) M2C_FIELD(arg2, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x2B) = (u8) M2C_FIELD(arg2, u8 *, 3);
-    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) M2C_FIELD(arg3, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x2D) = (u8) M2C_FIELD(arg3, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x2E) = (u8) M2C_FIELD(arg3, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) M2C_FIELD(arg3, u8 *, 3);
-    M2C_FIELD(arg0, u8 *, 0x30) = (u8) M2C_FIELD(arg4, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x31) = (u8) M2C_FIELD(arg4, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x32) = (u8) M2C_FIELD(arg4, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x33) = (u8) M2C_FIELD(arg4, u8 *, 3);
-    M2C_FIELD(arg0, s8 *, 0xB0) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB1) = 4;
-    M2C_FIELD(arg0, s8 *, 0xB2) = 5;
-    M2C_FIELD(arg0, s8 *, 0xB3) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB4) = 4;
-    M2C_FIELD(arg0, s8 *, 0xB5) = 5;
-    M2C_FIELD(arg0, s8 *, 0xB6) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB7) = 4;
-    M2C_FIELD(arg0, s8 *, 0xB8) = 5;
-    if ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x24) == 0xFF) {
-        M2C_FIELD(arg0, s8 *, 0xB0) = 0;
-        M2C_FIELD(arg0, s8 *, 0xB1) = 1;
-        M2C_FIELD(arg0, s8 *, 0xB2) = 0;
-        if ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x2C) == 0xFF) {
-            M2C_FIELD(arg0, s8 *, 0xB3) = 0;
-            M2C_FIELD(arg0, s8 *, 0xB4) = 1;
-            M2C_FIELD(arg0, s8 *, 0xB5) = 0;
-            if (((u8) (s32) M2C_FIELD(arg0, u8 *, 0x28) == 0xFF) && ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x30) == 0xFF)) {
-                M2C_FIELD(arg0, s8 *, 0xB6) = 0;
-                M2C_FIELD(arg0, s8 *, 0xB7) = 1;
-                M2C_FIELD(arg0, s8 *, 0xB8) = 0;
-            }
-        }
+#pragma cplusplus on
+extern "C" void fn_8009447C(J2DGrafContext* self, TColor colorTL, TColor colorTR, TColor colorBR, TColor colorBL) {
+    *(TColor*)&self->mColorTL = colorTL;
+    *(TColor*)&self->mColorTR = colorTR;
+    *(TColor*)&self->mColorBR = colorBR;
+    *(TColor*)&self->mColorBL = colorBL;
+    self->unk_0xB0.set(1, 4, 5); /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA */
+    self->mLinePart.set(1, 4, 5);
+    self->mBoxPart.set(1, 4, 5);
+    if ((u8)self->mColorTL != 0xFF) {
+        return;
     }
+    self->unk_0xB0.set(0, 1, 0); /* GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO */
+    if ((u8)self->mColorBR != 0xFF) {
+        return;
+    }
+    self->mLinePart.set(0, 1, 0);
+    if ((u8)self->mColorTR != 0xFF || (u8)self->mColorBL != 0xFF) {
+        return;
+    }
+    self->mBoxPart.set(0, 1, 0);
 }
-
+#pragma cplusplus reset
 /* J2DGrafContext::setLineWidth */
 extern "C" void fn_80094598(J2DGrafContext* self, u8 width) {
     self->mLineWidth = width;

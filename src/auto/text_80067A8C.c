@@ -476,6 +476,18 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+char* fn_8006D950(char* dst, const char* src) {
+    const u8* p = (u8*)src - 1;
+    u8* q = (u8*)dst - 1;
+
+    while (*++q) {
+    }
+    q--;
+    while (*++q = *++p) {
+    }
+    return dst;
+}
+
 char* fn_8006D97C(char* dst, const char* src, u32 n) {
     const u8* p = (const u8*)src - 1;
     u8* q = (u8*)dst - 1;

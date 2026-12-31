@@ -2241,6 +2241,10 @@ typedef struct J3DDeformData {
     /* 0x8 */ J3DCluster* mClusterPointer;
 } J3DDeformData; /* the rest isn't known yet */
 
+static inline u16 J3DDeformData_getClusterKeyNum(const J3DDeformData* self, u16 idx) {
+    return self->mClusterPointer[idx].mKeyNum;
+}
+
 /* The base class of J3DAnmClusterFull / J3DAnmClusterKey, for its virtual functions */
 #pragma cplusplus on
 struct J3DAnmCluster {
@@ -2458,7 +2462,7 @@ extern "C" void fn_800C2B8C(J3DModel* self) {
 
     u16 materialNum = self->getModelData()->getMaterialNum();
     for (u16 i = 0; i < materialNum; i++) {
-        lbl_80536C50.setMatPacket(&self->mMatPacket[i]);
+        lbl_80536C50.setMatPacket(self->getMatPacket(i));
 
         J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
         if (material->getMaterialAnm() != 0) {
@@ -3365,13 +3369,15 @@ extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
 
 extern "C" void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]); /* J3DGetTranslateRotateMtx */
 extern "C" void fn_800C8800(const J3DTransformInfo* info) {
+    f32 x = info->mTranslate.x * lbl_80536E24.x;
+    f32 y = info->mTranslate.y * lbl_80536E24.y;
+    f32 z = info->mTranslate.z * lbl_80536E24.z;
     J3DJoint* joint = lbl_8053A9EC;
     J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
     u16 jntNo = joint->mJntNo;
     f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
 
-    fn_800BBB8C(info->mRotation[0], info->mRotation[1], info->mRotation[2], info->mTranslate.x * lbl_80536E24.x,
-                info->mTranslate.y * lbl_80536E24.y, info->mTranslate.z * lbl_80536E24.z, anmMtx);
+    fn_800BBB8C(info->mRotation[0], info->mRotation[1], info->mRotation[2], x, y, z, anmMtx);
     fn_800468F8(lbl_80536DF4, anmMtx, lbl_80536DF4);
     lbl_80536E24.x *= info->mScale.x;
     lbl_80536E24.y *= info->mScale.y;
@@ -3531,6 +3537,21 @@ void* fn_800CA644(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no);
+extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
+    J3DTexCoord coord[8];
+    u8 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+
+    for (u8 i = 0; i < texGenNum; i++) {
+        coord[i] = fn_800CB194(self, idx, i);
+    }
+    J3DCurrentMtx_setCurrentTexMtx(material->mCurrentMtx, coord[0].getTexGenMtx(), coord[1].getTexGenMtx(),
+                                   coord[2].getTexGenMtx(), coord[3].getTexGenMtx(), coord[4].getTexGenMtx(),
+                                   coord[5].getTexGenMtx(), coord[6].getTexGenMtx(), coord[7].getTexGenMtx());
+}
+#pragma cplusplus reset
 
 void fn_800CAAA8(void) {
 

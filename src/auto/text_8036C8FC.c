@@ -25,10 +25,9 @@ typedef struct MemberFuncPtr {
 extern void fn_80369DDC(void);
 extern void fn_80368CD8(void);
 
-static MemberFuncPtr lbl_804AE058[2] = {
-    { 0, -1, fn_80369DDC },
-    { 0, -1, fn_80368CD8 },
-};
+// One constant per member pointer, copied into the table at start-up.
+static MemberFuncPtr lbl_804AE058 = { 0, -1, fn_80369DDC };
+static MemberFuncPtr lbl_804AE064 = { 0, -1, fn_80368CD8 };
 static MemberFuncPtr lbl_804AE070[2] = { 0 };
 
 extern void* __register_global_object(void* object, void* destructor, void* registration);

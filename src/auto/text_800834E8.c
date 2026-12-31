@@ -380,10 +380,12 @@ extern "C" void fn_800845A4(void* ptr) {
 }
 
 /* JKRHeap::TState */
-struct JKRHeapState {
+typedef struct JKRHeapState {
     /* 0x00 */ u32 mUsedSize;
     /* 0x04 */ u32 mCheckCode;
-};
+    /* 0x08 */ u8 unk_0x8[0xC];
+    /* 0x14 */ u32 mId;
+} JKRHeapState; // size 0x18
 
 struct SDIDirEntry {
     /* 0x00 */ u32 type;

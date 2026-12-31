@@ -62,6 +62,63 @@ static inline u8 isState7Or8(u8 state) {
     return FALSE;
 }
 
+void fn_8037A580(UnkStruct_8053AD68* self) {
+    if (self->unk_0x04 != NULL) {
+        u8 state = lbl_8053ADA0->unk_0x4C0;
+        if (state != 5 && state != 8 && state != 7) {
+            fn_803A8F5C(lbl_8053ADA0);
+        } else {
+            fn_8037AA7C();
+            fn_803B31AC(lbl_8053ADA0);
+        }
+    }
+    if (self->unk_0x08 != NULL) {
+        if (lbl_8053ADA8->unk_0x294 == 5 || isState7Or8(lbl_8053ADA8->unk_0x294)) {
+            fn_8037AA7C();
+            fn_803B7DCC(lbl_8053ADA8);
+        }
+    }
+    if (self->unk_0x0C != NULL) {
+        s32 state = lbl_8053ADC0->unk_0x76;
+        if ((u8)state == 2 || (u8)state == 8 || (u8)state == 7) {
+            fn_803D8364(lbl_8053ADC0);
+            fn_803D82EC(lbl_8053ADC0);
+        }
+    }
+}
+
+void fn_8037A664(UnkStruct_8053AD68* self) {
+    if (self->unk_0x04 != NULL) {
+        u8 state;
+        if ((state = lbl_8053ADA0->unk_0x4C0) != 5 && state != 8 && state != 7) {
+            fn_803A97A0(lbl_8053ADA0);
+        }
+    }
+    if (self->unk_0x08 != NULL) {
+        u8 state = lbl_8053ADA8->unk_0x294;
+        BOOL stopped = state == 5 || state == 8 || state == 7;
+        if (!stopped) {
+            fn_803B7E64(lbl_8053ADA8);
+        }
+    }
+    if (self->unk_0x0C != NULL) {
+        fn_803D8670(lbl_8053ADC0);
+    }
+}
+
+void fn_8037A708(UnkStruct_8053AD68* self) {
+    if (self->unk_0x04 != NULL) {
+        fn_803B6768(self->unk_0x04);
+    }
+    if (self->unk_0x08 != NULL) {
+        fn_803B8188(self->unk_0x08);
+    }
+    if (self->unk_0x0C != NULL) {
+        fn_803D87C0(self->unk_0x0C);
+    }
+    self->unk_0x1C = 0;
+}
+
 void fn_8037AA34(void) {
     fn_803D5090(lbl_8053ADB8);
 }

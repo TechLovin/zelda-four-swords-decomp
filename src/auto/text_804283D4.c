@@ -248,6 +248,7 @@ typedef union PPCWGPipe {
 /* State of the THP video decoder (the Dolphin SDK's THPDec.c) */
 extern u8* lbl_8053AE38;     // __THPHuffmanBits
 extern u8* lbl_8053AE3C;     // __THPHuffmanSizeTab
+extern u16* lbl_8053AE40;    // __THPHuffmanCodeTab
 extern u8* lbl_8053AE70;     // __THPWorkArea
 extern s16* lbl_8052AAB8[6]; // __THPMCUBuffer
 

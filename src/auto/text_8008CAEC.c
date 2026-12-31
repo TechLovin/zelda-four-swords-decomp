@@ -305,7 +305,6 @@ extern "C" JUTFont* fn_8008CC40(JUTFont* self) {
     return self;
 }
 
-#pragma cplusplus on
 extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color); /* JUTFont::setCharColor */
 extern "C" void fn_8008CC6C(JUTFont* self) {
     fn_8008CCB8(self, JUTColor(0xFFFFFFFF));
@@ -313,28 +312,22 @@ extern "C" void fn_8008CC6C(JUTFont* self) {
     self->mFixedWidth = 0;
     self->mValid = false;
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
+/* JUTFont::setCharColor */
 extern "C" void fn_8008CCB8(JUTFont* __restrict self, JUTColor color) {
     self->mColor1 = color;
     self->mColor2 = color;
     self->mColor3 = color;
     self->mColor4 = color;
 }
-#pragma cplusplus reset
-extern "C" void fn_8008CD0C(JUTFont* __restrict self, const JUTColor* __restrict color1, const JUTColor* __restrict color2) {
-    self->mColor1 = *color1;
-    self->mColor2 = *color1;
-    self->mColor3 = *color2;
-    self->mColor4 = *color2;
+
+/* JUTFont::setGradColor */
+extern "C" void fn_8008CD0C(JUTFont* __restrict self, JUTColor color1, JUTColor color2) {
+    self->mColor1 = color1;
+    self->mColor2 = color1;
+    self->mColor3 = color2;
+    self->mColor4 = color2;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 extern u8 lbl_80499428[];

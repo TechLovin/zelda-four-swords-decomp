@@ -219,21 +219,6 @@ extern "C" void fn_80024244(JAISeq* self) {
     fn_800257D4(self);
 }
 #pragma use_lmw_stmw reset
-/* JAISeq::releaseChildTracks_ (name inferred) */
-static inline void JAISeq_releaseChildTracks(JAISeq* self) {
-    for (u32 group = 0; group < 2; group++) {
-        JASTrack* track = self->mTrack.mChildren[group];
-        if (track != 0) {
-            for (u32 index = 0; index < 16; index++) {
-                if (track->mChildren[index] != 0) {
-                    fn_8003626C(track->mChildren[index], 1);
-                }
-            }
-            fn_8003626C(track, 1);
-        }
-    }
-}
-
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
     if (self != NULL) {
         OSRestoreInterrupts(self->mInterruptState);

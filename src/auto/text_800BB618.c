@@ -571,7 +571,8 @@ void fn_800BBD94(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
     dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
     dst[2][2] = lbl_8053BB84;
 }
-#pragma cplusplus reset
+
+/* J3DGetTextureMtxMayaOld */
 void fn_800BBE3C(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
     f32 scaleX = srt->mScaleX;
     f32 scaleY = srt->mScaleY;

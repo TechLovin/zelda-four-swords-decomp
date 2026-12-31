@@ -22,7 +22,7 @@ extern void* fn_80021B68(GlobalObject* object, s16 flag);
 extern void* fn_80021B14(GlobalObject* object, s16 flag);
 extern void* fn_80021AC0(GlobalObject* object, s16 flag);
 extern void* fn_80021A6C(GlobalObject* object, s16 flag);
-static DestructorChain lbl_804BE200[22];
+static DestructorChain lbl_804BE200; /* used by fn_8012FF9C (text_8012FF9C.c), same original file */
 static DestructorChain lbl_804BE20C;
 static DestructorChain lbl_804BE218;
 static DestructorChain lbl_804BE224;
@@ -55,47 +55,47 @@ extern s8 lbl_8053A2B4;
 void fn_801300EC(void) {
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);
-        __register_global_object(&lbl_804B21AC, fn_80021D0C, &lbl_804BE200[1]);
+        __register_global_object(&lbl_804B21AC, fn_80021D0C, &lbl_804BE20C);
         lbl_8053A2AC = 1;
     }
     if (!lbl_8053A2AD) {
         fn_80028974(&lbl_804B21BC);
-        __register_global_object(&lbl_804B21BC, fn_80021CB8, &lbl_804BE200[2]);
+        __register_global_object(&lbl_804B21BC, fn_80021CB8, &lbl_804BE218);
         lbl_8053A2AD = 1;
     }
     if (!lbl_8053A2AE) {
         fn_80028974(&lbl_804B21CC);
-        __register_global_object(&lbl_804B21CC, fn_80021C64, &lbl_804BE200[3]);
+        __register_global_object(&lbl_804B21CC, fn_80021C64, &lbl_804BE224);
         lbl_8053A2AE = 1;
     }
     if (!lbl_8053A2AF) {
         fn_80028974(&lbl_804B21DC);
-        __register_global_object(&lbl_804B21DC, fn_80021C10, &lbl_804BE200[4]);
+        __register_global_object(&lbl_804B21DC, fn_80021C10, &lbl_804BE230);
         lbl_8053A2AF = 1;
     }
     if (!lbl_8053A2B0) {
         fn_80028974(&lbl_804B21EC);
-        __register_global_object(&lbl_804B21EC, fn_80021BBC, &lbl_804BE200[5]);
+        __register_global_object(&lbl_804B21EC, fn_80021BBC, &lbl_804BE23C);
         lbl_8053A2B0 = 1;
     }
     if (!lbl_8053A2B1) {
         fn_80028974(&lbl_804B21FC);
-        __register_global_object(&lbl_804B21FC, fn_80021B68, &lbl_804BE200[6]);
+        __register_global_object(&lbl_804B21FC, fn_80021B68, &lbl_804BE248);
         lbl_8053A2B1 = 1;
     }
     if (!lbl_8053A2B2) {
         fn_80028974(&lbl_804B220C);
-        __register_global_object(&lbl_804B220C, fn_80021B14, &lbl_804BE200[7]);
+        __register_global_object(&lbl_804B220C, fn_80021B14, &lbl_804BE254);
         lbl_8053A2B2 = 1;
     }
     if (!lbl_8053A2B3) {
         fn_80028974(&lbl_804B221C);
-        __register_global_object(&lbl_804B221C, fn_80021AC0, &lbl_804BE200[8]);
+        __register_global_object(&lbl_804B221C, fn_80021AC0, &lbl_804BE260);
         lbl_8053A2B3 = 1;
     }
     if (!lbl_8053A2B4) {
         fn_80028974(&lbl_804B222C);
-        __register_global_object(&lbl_804B222C, fn_80021A6C, &lbl_804BE200[9]);
+        __register_global_object(&lbl_804B222C, fn_80021A6C, &lbl_804BE26C);
         lbl_8053A2B4 = 1;
     }
 }

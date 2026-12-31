@@ -71,3 +71,13 @@ static inline s32 remapIndex(s32 index) {
     }
     return index;
 }
+
+extern "C" s32 fn_8037E54C(s32 index) {
+    if (index >= 0 && index < 4) {
+        index = remapIndex(index);
+        if (lbl_80529DEC.unk_0x118 >= 8 && lbl_80529DEC.unk_0x11C == 0) {
+            return lbl_8053AD78->unk_0x4C[index];
+        }
+    }
+    return 0;
+}

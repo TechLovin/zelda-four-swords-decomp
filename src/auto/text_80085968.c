@@ -158,6 +158,16 @@ JSUPtrList* fn_80085968(JSUPtrList* self, s16 shouldDelete) {
     return self;
 }
 
+JSUPtrList* fn_800859BC(JSUPtrList* self, s16 shouldDelete) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80498FB8;

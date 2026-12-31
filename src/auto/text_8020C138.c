@@ -79,3 +79,11 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8020C138(UnkActor_8020C138* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.mPaletteMap.mEntries[2] = 4;
+    fn_801F06F0(self, lbl_8046A3AC, self->unk_0x280 + 0x2C9, lbl_8053F9E8, lbl_8053F9E8, &params, 0);
+}

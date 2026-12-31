@@ -40,3 +40,22 @@ s32 fn_80226850(UnkVec2_80226AE0* pos, s32 layer); /* the tile at a position */
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_8012F02C(UnkActor* self) {
+    fn_801F5930(self);
+
+    switch (self->mState) {
+    case 0:
+        if (self->mTile != (u16)fn_80226850(&self->mPos, self->mLayer)) {
+            if (self->unkVirtual_0x3C() > 0) {
+                self->unkVirtual_0x30(0xFF, 1);
+            }
+            self->mState = 1;
+        }
+        break;
+    case 1:
+        break;
+    }
+}
+#pragma cplusplus reset

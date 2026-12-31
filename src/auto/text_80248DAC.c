@@ -10,3 +10,7 @@ typedef struct UnkPlayer {
     /* 0x121F */ u8 unk_0x121F[0x1238 - 0x121F];
     /* 0x1238 */ s32 unk_0x1238;
 } UnkPlayer;
+
+void fn_80248DAC(UnkPlayer* player) {
+    player->unk_0x121E = 0;
+}

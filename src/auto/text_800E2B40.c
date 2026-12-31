@@ -432,12 +432,44 @@ UnkStruct_800E39DC* fn_800E39DC(UnkStruct_800E39DC* self) {
     return self;
 }
 
+s32 fn_800E3BA0(J3DMtxBuffer* self, J3DModelData* modelData) {
+    if (modelData->mJointTree.mWEvlpMtxNum != 0) {
+        self->mpEvlpScaleFlagArr = fn_80084478(modelData->mJointTree.mWEvlpMtxNum);
+        self->mpWeightEvlpMtx = fn_80084478(modelData->mJointTree.mWEvlpMtxNum * sizeof(Mtx));
+    }
+    return 0;
+}
+
 s32 fn_800E3BFC(J3DMtxBuffer* self) {
     self->mpDrawMtxArr[0] = self->mpDrawMtxArr[1] = &lbl_80539E20;
     self->mpNrmMtxArr[0] = self->mpNrmMtxArr[1] = &lbl_80539E24;
     self->mpBumpMtxArr[0] = self->mpBumpMtxArr[1] = NULL;
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
+    s32 i;
+    u32 j;
+
+    if (viewNum != 0) {
+        for (i = 0; i < 2; i++) {
+            self->mpDrawMtxArr[i] = fn_80084478(viewNum * sizeof(Mtx*));
+            self->mpNrmMtxArr[i] = fn_80084478(viewNum * sizeof(Mtx33*));
+            self->mpBumpMtxArr[i] = NULL;
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < viewNum; j++) {
+            if (modelData->mJointTree.mDrawMtxData.mEntryNum != 0) {
+                self->mpDrawMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx), 0x20);
+                self->mpNrmMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33), 0x20);
+            }
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
 
 void fn_800E4870(J3DTexMtxInfo* __restrict dst, const J3DTexMtxInfo* __restrict src) {
     dst->mProjection = src->mProjection;

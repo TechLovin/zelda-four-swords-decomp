@@ -29,11 +29,12 @@ static inline u8 minU8(u8 value, u8 max) {
 void fn_801ED5C8(UnkTimer* timer, f32 fraction) {
     if (lbl_8053F708 != fraction) {
         u8 running = TRUE;
+        u8 hundredths;
 
         timer->frames--;
         if (timer->unk_0x0 == 0) {
             timer->seconds = minU8(timer->frames / 60, 119);
-            timer->hundredths = minU8(roundToInt(lbl_8053F6F0 * (timer->frames % 60 * 100)), 99);
+            timer->hundredths = minU8(roundToU8(lbl_8053F6F0 * (timer->frames % 60 * 100)), 99);
         }
 
         if (fraction > lbl_8053F708) {
@@ -42,7 +43,8 @@ void fn_801ED5C8(UnkTimer* timer, f32 fraction) {
             fraction = lbl_8053F6FC;
         }
 
-        timer->hundredths += roundToInt(lbl_8053F6F0 * (lbl_8053F70C * fraction));
+        hundredths = timer->hundredths;
+        timer->hundredths = hundredths + roundToU8(lbl_8053F6F0 * (lbl_8053F70C * fraction));
         if (timer->hundredths > 99) {
             timer->hundredths -= 100;
             timer->seconds++;

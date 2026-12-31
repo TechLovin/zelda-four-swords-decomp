@@ -225,6 +225,10 @@ extern void fn_80049464(u32 intType);            // cbForStateCheckID1
 extern void fn_80049578(u32 intType);            // cbForStateCheckID2
 extern void fn_8004965C(u32 intType);            // cbForStateCheckID3
 extern OSThreadQueue __DVDThreadQueue;
+extern volatile BOOL PauseFlag_8053A514;
+extern volatile BOOL PausingFlag_8053A518;
+extern BOOL fn_8004AB44(DVDCommandBlock* block, DVDCBCallback callback); // DVDCancelAsync
+extern void fn_8004AE6C(s32 result, DVDCommandBlock* block); // cbForCancelSync
 extern DVDBB2 BB2_804B58E0;
 
 extern void OSRegisterVersion(const char* id);
@@ -1297,6 +1301,28 @@ void fn_8004965C(u32 intType) {
             executing_8053A508->state = 1;
             stateBusy_80049C44(executing_8053A508);
         }
+    } else {
+        fn_80048C80();
+    }
+}
+
+void AlarmHandler(OSAlarm* alarm, OSContext* context) {
+    DVDReset();
+    DCInvalidateRange(&lbl_804B5900, sizeof(DVDDiskID));
+    lbl_8053A54C = fn_80049868;
+    fn_80049868(executing_8053A508);
+}
+
+void fn_80049898(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 1) {
+        lbl_8053A53C = 0;
+        fn_80049270();
     } else {
         fn_80048C80();
     }

@@ -1208,7 +1208,7 @@ extern JUTConsole* lbl_8053A914;  /* JUTException::sConsole */
 
 OSTime OSGetTime(void);
 JUTConsole* fn_80087E48(u32 columns, void* buffer, u32 bufferSize);      /* JUTConsole::create */
-void fn_80088DE8(JUTConsoleManager* self, BOOL waitRetrace);              /* JUTConsoleManager::drawDirect */
+void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace);              /* JUTConsoleManager::drawDirect */
 void fn_80088E64(JUTConsoleManager* self, JUTConsole* console);           /* JUTConsoleManager::setDirectConsole */
 void fn_8008AFBC(JUTException* self, u32 address, BOOL beginWithNewline); /* JUTException::showMapInfo_subroutine */
 void fn_8008C308(s32 timeout);                                            /* JUTException::waitTime */

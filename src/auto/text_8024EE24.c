@@ -40,11 +40,8 @@ void fn_80402FBC(s32 player, const Vec3f* pos);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 /* same body as fn_8024EFF8 */
@@ -75,4 +72,30 @@ static inline void sendPlayerPos(s32 index) {
 
     Vec3f_copy(&pos, fn_8023E214(fn_8022EA0C(index)));
     fn_80402FBC(index, &pos);
+}
+
+void fn_8024EE24(UnkPlayer* player) {
+    if (player->unk_0xD60 >= 0) {
+        return;
+    }
+    if (player->unk_0x11DC > 0) {
+        player->unk_0x11DC--;
+        if (player->unk_0x11DC < 0x60) {
+            if (!player->unk_0x11E0 && !(player->unk_0x11DC & 0x10)) {
+                lbl_8053ACD8[player->mIndex] = 1;
+            } else {
+                lbl_8053ACD8[player->mIndex] = 0;
+            }
+            if ((player->unk_0x11DC & 0x1F) == 0xF) {
+                UnkPlayer_playSound(player, 9);
+            }
+        }
+        if (fn_8023E10C(fn_8022EA0C(player->mIndex)) < 8) {
+            sendPlayerPos(player->mIndex);
+        }
+    } else if (fn_8023DE58(fn_8022EA0C(player->mIndex)) < 8) {
+        lbl_8053ACD8[player->mIndex] = 1;
+    } else {
+        lbl_8053ACD8[player->mIndex] = 0;
+    }
 }

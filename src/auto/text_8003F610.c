@@ -1226,14 +1226,12 @@ extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't ad
 #define DSERR_MessageBufferReadError 0x302
 
 // TRKReadBuffer
-static s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
+static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
-    u32 bytesLeft;
 
-    bytesLeft = buffer->length - buffer->position;
-    if (length > bytesLeft) {
+    if (length > buffer->length - buffer->position) {
         error = DSERR_MessageBufferReadError;
-        length = bytesLeft;
+        length = buffer->length - buffer->position;
     }
     fn_80003488(data, &buffer->data[buffer->position], length);
     buffer->position += length;
@@ -5944,8 +5942,21 @@ void fn_8005E8DC(s32 tevStage) {
     fn_8005E4A4(tevStage, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
+void fn_8005E924(s32 tevStage, s32 indStage, u8 signedOffset, u8 replaceMode, s32 mtxSel) {
+    s32 wrap = replaceMode ? 6 : 0;       // GX_ITW_0 : GX_ITW_OFF
+    s32 biasSel = signedOffset ? 7 : 0;   // GX_ITB_STU : GX_ITB_NONE
+
+    fn_8005E4A4(tevStage, indStage, 0, biasSel, mtxSel, wrap, wrap, 0, 0, 0);
+}
+
 void fn_8005E988(void) {
 
+}
+
+void __GXSetIndirectMask(u32 mask) {
+    SET_REG_FIELD(__GXData->iref, 8, 0, mask);
+    GX_WRITE_BP_REG(__GXData->iref);
+    __GXData->bpSent = 0;
 }
 
 void fn_80060AB4(void) {

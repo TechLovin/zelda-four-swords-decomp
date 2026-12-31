@@ -16,3 +16,11 @@ public:
 extern "C" {
 extern UnkClass_804446A4::StateFunc lbl_804B1B30[4];
 }
+
+extern "C" BOOL fn_804446A4(UnkClass_804446A4* self) {
+    if (self->mState != 4) {
+        (self->*lbl_804B1B30[self->mState])();
+        return FALSE;
+    }
+    return TRUE;
+}

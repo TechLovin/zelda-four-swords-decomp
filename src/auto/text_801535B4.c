@@ -107,7 +107,7 @@ void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
     rect->end.y = endY;
 }
 
-void fn_801545A4(Vec3f* dst, const Vec3f* src) {
+void fn_801545A4(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;

@@ -30,3 +30,19 @@ typedef struct UnkActor_8010DBC0 {
 void fn_801D1C18(UnkAnim* anim);
 void fn_801F5930(void);
 void fn_80239914(UnkRect* rect, s32 arg1, s32 arg2);
+
+void fn_8010DBC0(UnkActor_8010DBC0* self) {
+    UnkRect rect;
+
+    fn_801F5930();
+    rect.left = self->unk_0x060.left;
+    rect.top = self->unk_0x060.top;
+    rect.right = self->unk_0x060.right;
+    rect.bottom = self->unk_0x060.bottom;
+    rect.left += self->mPosX;
+    rect.top += self->mPosY;
+    rect.right += self->mPosX;
+    rect.bottom += self->mPosY;
+    fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
+    fn_801D1C18((UnkAnim*)self->mAnim);
+}

@@ -1648,6 +1648,41 @@ void OSClearContext(OSContext* context) {
     }
 }
 
+void __OSModuleInit(void) {
+    __OSModuleInfoList.head = __OSModuleInfoList.tail = NULL;
+    __OSStringTable = NULL;
+}
+
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* msgArray, s32 msgCount) {
+    OSInitThreadQueue(&queue->queueSend);
+    OSInitThreadQueue(&queue->queueReceive);
+    queue->msgArray = msgArray;
+    queue->msgCount = msgCount;
+    queue->firstIndex = 0;
+    queue->usedCount = 0;
+}
+
+BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags) {
+    BOOL enabled = OSDisableInterrupts();
+    s32 lastIndex;
+
+    while (queue->msgCount <= queue->usedCount) {
+        if (!(flags & OS_MESSAGE_BLOCK)) {
+            OSRestoreInterrupts(enabled);
+            return FALSE;
+        }
+        fn_8004613C(&queue->queueSend);
+    }
+
+    lastIndex = (queue->firstIndex + queue->usedCount) % queue->msgCount;
+    queue->msgArray[lastIndex] = message;
+    queue->usedCount++;
+
+    fn_80046228(&queue->queueReceive);
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
 BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -1996,6 +2031,37 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
         }
     }
     __PIRegs[0] = 2;
+}
+
+BOOL __OSSyncSram(void) {
+    return Scb_804B4DC0.sync;
+}
+
+u32 fn_80044B94(void) {
+    OSSram* sram;
+    u32 mode;
+
+    sram = LockSram(0);
+    mode = (sram->flags & 4) ? 1 : 0;
+    fn_80044800(FALSE, 0);
+    return mode;
+}
+
+void fn_80044C14(u32 mode) {
+    OSSram* sram;
+
+    mode <<= 2;
+    mode &= 4;
+
+    sram = LockSram(0);
+    if (mode == (sram->flags & 4)) {
+        fn_80044800(FALSE, 0);
+        return;
+    }
+
+    sram->flags &= ~4;
+    sram->flags |= mode;
+    fn_80044800(TRUE, 0);
 }
 
 u32 fn_80044CB8(void) {

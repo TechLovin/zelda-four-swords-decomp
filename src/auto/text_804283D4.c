@@ -161,6 +161,30 @@ void fn_8042A428(THPAudioDecode* self) {
     }
 }
 
+void fn_8042A608(THPAudioDecode* self, THPReadBuffer* readBuffer) {
+    THPAudioBuffer* audioBuffer;
+    u32* offsets;
+    u8* file;
+    u32 i;
+
+    offsets = (u32*)(readBuffer->mPtr + 8);
+    file = readBuffer->mPtr + lbl_8052AAD0.mCompInfo.mNumComponents * 4 + 8;
+    audioBuffer = fn_8042E5D8();
+
+    for (i = 0; i < lbl_8052AAD0.mCompInfo.mNumComponents; i++) {
+        switch (lbl_8052AAD0.mCompInfo.mFrameComp[i]) {
+        case 1:
+            audioBuffer->mValidSample =
+                fn_8042DD54(audioBuffer->mBuffer, file + *offsets * lbl_8052AAD0.mCurAudioTrack, 0);
+            audioBuffer->mCurPtr = audioBuffer->mBuffer;
+            fn_8042E5B0(audioBuffer);
+            return;
+        }
+        file += *offsets;
+        offsets++;
+    }
+}
+
 void fn_8042A6DC(THPAudioDecode* self, OSMessage audioBuffer) {
     fn_80042F1C(&self->mDecodedAudioBufferQueue, audioBuffer, 1);
 }

@@ -41,12 +41,11 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
-    static J2DScreen* create() {
-        J2DScreen* screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
+    static J2DScreen* construct(void* screen) {
         if (screen != 0) {
-            fn_8009C4EC(screen);
+            fn_8009C4EC((J2DScreen*)screen);
         }
-        return screen;
+        return (J2DScreen*)screen;
     }
 
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
@@ -92,17 +91,20 @@ extern "C" UnkKokkoScreen* lbl_8053AF08;
 #pragma exceptions on
 #pragma cplusplus on
 extern "C" UnkKokkoScreen* fn_80447C30(UnkKokkoScreen* self) {
+    s32 i;
+    J2DScreen* screen;
+
     self->mVtable = lbl_804B1C20;
     lbl_8053AF08 = self;
 
-    J2DScreen* screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
+    screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
     if (screen != 0) {
         fn_8009C4EC(screen);
     }
     self->mScreen = screen;
     fn_8009C69C(self->mScreen, lbl_80490698, 0x1100000, lbl_80529DEC.mArchive);
 
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         self->unk_0x08[i] = new UnkPane();
         fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_80490410[i][0][6]));
 

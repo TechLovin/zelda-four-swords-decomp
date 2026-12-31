@@ -1452,6 +1452,77 @@ void fn_800B60F8(J2DIndTexCoordScale* self, u8 indStage);    /* J2DIndTexCoordSc
 void fn_800B6128(J2DIndTexOrder* self, u8 indStage);         /* J2DIndTexOrder::load */
 }
 
+extern "C" void* lbl_80499BE0[]; /* J2DTevBlock16's vtable */
+
+#pragma use_lmw_stmw on
+/* J2DTevBlock8::setPalette(u32, const ResTLUT*) */
+extern "C" bool fn_800ABF28(J2DTevBlock8* self, u32 index, const ResTLUT* tlut) {
+    if (index >= 8) {
+        return false;
+    }
+    if (tlut != NULL) {
+        if (self->mPalette[index] == NULL) {
+            self->mPalette[index] = new JUTPalette(index, tlut);
+            if (self->mPalette[index] == NULL) {
+                return false;
+            }
+        } else {
+            fn_8008EB34(self->mPalette[index], 0, tlut);
+        }
+        if (self->mTexture[index] != NULL) {
+            fn_800926F0(self->mTexture[index], self->mPalette[index]);
+        }
+    } else {
+        dtor_80084580(self->mPalette[index]);
+        self->mPalette[index] = 0;
+    }
+    return true;
+}
+
+/* J2DTevBlock8::shiftDeleteFlag(u8, bool) */
+extern "C" void fn_800ABFF8(J2DTevBlock8* self, u8 index, bool insert) {
+    if (insert) {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        self->mUndeleteFlag = low | (high << 1);
+    } else {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        self->mUndeleteFlag = low | (high >> 1);
+    }
+}
+
+/* J2DTevBlock8::loadTexture(GXTexMapID, u32) */
+extern "C" void fn_800AC34C(J2DTevBlock8* self, s32 texMapID, u32 index) {
+    if (index < 8 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
+/* J2DTevBlock16::~J2DTevBlock16() */
+extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499BE0;
+        for (s32 i = 0; i < 8; i++) {
+            if (self->mUndeleteFlag & (1 << i)) {
+                dtor_80092364(self->mTexture[i], 1);
+            }
+            dtor_80084580(self->mPalette[i]);
+        }
+        if (self->field_0x1B1) {
+            delete self->mFont;
+        }
+        if (self != NULL) {
+            *(void**)self = lbl_80499F8C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma use_lmw_stmw reset
+
 /* J2DTevBlock16::shiftDeleteFlag(u8, bool) */
 extern "C" void fn_800AD8B8(J2DTevBlock16* self, u8 index, bool insert) {
     if (insert) {

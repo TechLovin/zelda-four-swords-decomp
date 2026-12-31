@@ -1119,7 +1119,12 @@ typedef struct J2DScreen {
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */
 
+#pragma cplusplus on
 typedef struct J2DAnmTextureSRTKey {
+    u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
+    u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
+    u8 getUpdateTexMtxID(u16 index) const { return mUpdateTexMtxID[index]; }
+
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u8 unk_0x10[0x4];
     /* 0x14 */ u16 mTrackNum; // three tracks per material
@@ -1130,6 +1135,7 @@ typedef struct J2DAnmTextureSRTKey {
     /* 0x48 */ u8 unk_0x48[0x28];
     /* 0x70 */ JUTNameTab mPostUpdateMaterialName;
 } J2DAnmTextureSRTKey;
+#pragma cplusplus reset
 
 typedef struct J2DAnmTexPatternTIMGPointer {
     /* 0x0 */ const ResTIMG* mRes;

@@ -2985,6 +2985,12 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
+extern "C" void fn_800B1F50(J2DPictureEx* self, Mtx* mtx) {
+    self->drawTexCoord(self->mBounds.i.x, self->mBounds.i.y, self->mTexCoord[0].x, self->mTexCoord[0].y,
+                       self->mTexCoord[1].x, self->mTexCoord[1].y, self->mTexCoord[2].x, self->mTexCoord[2].y,
+                       self->mTexCoord[3].x, self->mTexCoord[3].y, mtx);
+}
+
 extern "C" bool fn_800B2260(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {
     if (self->mMaterial == 0) {
         return false;

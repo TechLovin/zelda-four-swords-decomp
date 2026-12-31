@@ -50,15 +50,18 @@ typedef struct JASOscillatorPoint {
     /* 0x4 */ s16 mValue;
 } JASOscillatorPoint; /* size: 0x6 */
 
-/* JSystem's JASOscillator::Data */
-typedef struct JASOscillatorData {
+#pragma cplusplus on
+/* JSystem's JASOscillator::Data; a C++ struct, it's copied member by member */
+struct JASOscillatorData {
     /* 0x00 */ u32 mTarget;
     /* 0x04 */ f32 mRate;
     /* 0x08 */ const JASOscillatorPoint* mTable;
     /* 0x0C */ const JASOscillatorPoint* mReleaseTable;
     /* 0x10 */ f32 mScale;
     /* 0x14 */ f32 mVertex;
-} JASOscillatorData; /* size: 0x18 */
+}; /* size: 0x18 */
+#pragma cplusplus reset
+typedef struct JASOscillatorData JASOscillatorData;
 
 /* JSystem's JASTrack */
 typedef struct JASTrack {

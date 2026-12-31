@@ -2035,6 +2035,23 @@ extern "C" void fn_800AC34C(J2DTevBlock8* self, s32 texMapID, u32 index) {
     }
 }
 
+extern "C" J2DTevBlock16* fn_800AC394(J2DTevBlock16* self) {
+    *(void**)self = lbl_80499F8C;
+    *(void**)self = lbl_80499BE0;
+    fn_80066FFC(self->mTevOrder, (void*)fn_800A733C, 0, sizeof(J2DTevOrder), 16);
+    fn_80066FFC(self->mTevColor, (void*)fn_800A7338, 0, sizeof(J2DGXColorS10), 4);
+    fn_80066FFC(self->mTevStage, (void*)fn_800A6650, 0, sizeof(J2DTevStage), 16);
+    fn_80066FFC(self->mTevKColor, (void*)fn_8009711C, 0, sizeof(J2DGXColor), 4);
+    fn_80066FFC(self->mTevSwapModeTable, (void*)fn_800A732C, 0, sizeof(J2DTevSwapModeTable), 4);
+    fn_80066FFC(self->mIndTevStage, (void*)fn_800A7298, 0, sizeof(J2DIndTevStage), 16);
+    for (int i = 0; i < 8; i++) {
+        self->mTexture[i] = 0;
+    }
+    self->mUndeleteFlag = 0;
+    self->initialize();
+    return self;
+}
+
 /* J2DTevBlock16::~J2DTevBlock16() */
 extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
     if (self != NULL) {

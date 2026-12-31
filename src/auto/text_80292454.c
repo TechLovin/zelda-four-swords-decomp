@@ -20,3 +20,13 @@ typedef struct UnkActor {
 } UnkActor;
 
 s32 fn_8024EFA0(UnkActor* actor, s32 arg1);
+
+void fn_80292454(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x458 = 0;
+    actor->unk_0x3DC = 3;
+    actor->unk_0x3E8 = 3;
+    if (actor->unk_0x3B4 >= 8 && actor->unk_0xCE4 < 8) {
+        fn_8024EFA0(actor, 0);
+    }
+}

@@ -71,11 +71,16 @@ void fn_8021827C(UnkActor* self) {
 
         if (box->top < self->mPos.y && self->mPos.y < box->bottom) {
             f32 right = self->mPos.x;
-            f32 left = right;
+            f32 offsetLeft;
+            f32 offsetRight;
+            f32 left;
 
-            if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
-                left += self->unk_0x060.left;
-                right += self->unk_0x060.right;
+            offsetRight = self->unk_0x060.right;
+            offsetLeft = self->unk_0x060.left;
+            left = right;
+            if (offsetRight - offsetLeft > lbl_8053FC40) {
+                left = right + offsetLeft;
+                right += offsetRight;
             }
             if (isInsideX(box, left, right)) {
                 Vec3f pos;

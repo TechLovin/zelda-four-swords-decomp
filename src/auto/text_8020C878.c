@@ -58,11 +58,6 @@ public:
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual u8 unkVirtual_0x4C(s32 layer, const Vec3f* pos);
 
-    void setState(s32 state) {
-        mState = state;
-        unk_0x24C = 0;
-    }
-
     // Whether the actor's box lies within the given box
     bool isInside(const TBox2& box) const {
         return box.contains(unk_0x080.x0 + mPos.x, unk_0x080.y0 + mPos.y, unk_0x080.x1 + mPos.x,

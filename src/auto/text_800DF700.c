@@ -525,6 +525,13 @@ extern J3DShapeMtxConcatViewLoadFunc lbl_8049BB50[4]; /* J3DShapeMtxConcatView::
 extern u32 lbl_8053AA08;                              /* J3DShapeMtx::sCurrentPipeline */
 extern f32 (*lbl_8053AA18[2])[3][4];                  /* J3DShapeMtxConcatView::sMtxPtrTbl */
 
+#pragma cplusplus on
+static inline void J3DShapeMtx_loadMtxIndx(const J3DShapeMtx* self, s32 slot, u16 index) {
+    J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
+    (self->*func)(slot, index);
+}
+#pragma cplusplus reset
+
 void fn_800BBF48(f32 (*mtx)[3], const Vec* scale); /* J3DScaleNrmMtx33 */
 
 static inline f32 (*J3DSys_getModelDrawMtx(J3DSys* self, u16 index))[4] {
@@ -1011,7 +1018,8 @@ extern "C" void fn_800E1D34(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
 }
 #pragma cplusplus on
 extern "C" void fn_800E1E08(const J3DShapeMtx* self) {
-    (self->*lbl_8049BAF0[lbl_8053AA08])(0, self->mUseMtxIndex);
+    J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
+    (self->*func)(0, self->mUseMtxIndex);
 }
 #pragma cplusplus reset
 void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {

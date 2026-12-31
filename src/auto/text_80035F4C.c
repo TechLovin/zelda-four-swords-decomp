@@ -277,6 +277,13 @@ void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
     param->mTime = time;
 }
 
+void fn_80037F1C(JASTrack* track, u8 paused) {
+    track->mPaused = paused;
+    if (paused) {
+        fn_80037C8C(track, 10);
+    }
+}
+
 void fn_80037C8C(JASTrack* track, u16 release);
 extern const JASOscillatorData lbl_8045D368;
 void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release) {

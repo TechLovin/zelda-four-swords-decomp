@@ -1290,7 +1290,6 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
     fn_8008E9B8(anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
-#pragma scheduling 750
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

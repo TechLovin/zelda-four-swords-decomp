@@ -16,3 +16,13 @@ typedef struct UnkTable_8002E800 {
 void dtor_80084580(void* ptr); /* operator delete */
 void fn_800845A4(void* ptr); /* operator delete[] */
 void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */
+
+UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete) {
+    if (self != NULL) {
+        fn_800845A4(self->mEntries);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

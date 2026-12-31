@@ -40,8 +40,30 @@ extern s16 lbl_80539BE0;
 u16 fn_8002D574(u32 index);
 s32 fn_80039E20(u32* commands, u32 count, void (*callback)(void));
 
+extern const f32 lbl_8053B290;
+void fn_80039B80(u32 index) {
+    u32 commands[2];
+
+    commands[0] = (index << 16) | fn_8002D574(index);
+    fn_80039E20(commands, 0, NULL);
+}
+
 void fn_80039BE0(void) {
     lbl_8053A3A0 = 0;
+}
+
+void fn_80039C00(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    u32 commands[5];
+
+    commands[0] = (arg0 & 0xFFFF) | 0x81000000;
+    commands[1] = arg1;
+    commands[2] = arg2;
+    commands[3] = arg3;
+    commands[4] = arg4;
+    lbl_8053A3A0 = 1;
+    fn_80039E20(commands, 5, fn_80039BE0);
+    while (lbl_8053A3A0 != 0) {
+    }
 }
 
 void fn_8003A500(void) {

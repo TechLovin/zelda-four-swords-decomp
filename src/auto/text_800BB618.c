@@ -358,6 +358,15 @@ void fn_800BB798(J3DDrawMtxData* self) {
     self->mDrawMtxIndex = NULL;
 }
 
+void* fn_800BB7AC(void* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mMaxSize = (size + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = displayList;

@@ -401,10 +401,9 @@ extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
 }
 #pragma cplusplus on
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {
-    J2DStackOrthoGraph ortho;
-    J2DGrafContext* graf = ortho.getGraf();
-    graf->setColor(color);
-    fn_800945C4(graf, box);
+    J2DStackOrthoGraph graf;
+    graf.getGraf()->setColor(color);
+    fn_800945C4(graf.getGraf(), box);
 }
 #pragma cplusplus reset
 

@@ -3893,9 +3893,11 @@ extern "C" void fn_800D6404(J3DColorBlockLightOff* self) {
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
 }
 
-#pragma cplusplus off
+#pragma cplusplus reset
+
 void fn_800BFFEC(u32 texGenNum, const J3DTexCoord* texCoords); /* loadTexGen */
 void fn_800C051C(void* texMtx, u32 idx);                       /* J3DTexMtx::load */
+
 void fn_800D6B04(J3DTexGenBlockBasic* self) {
     u8* start;
     u32 i;

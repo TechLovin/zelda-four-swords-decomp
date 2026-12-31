@@ -333,6 +333,10 @@ s32 fn_800D3E68(void) {
     return 0x8C;
 }
 
+s32 fn_800D3E70(void) {
+    return 0x1E;
+}
+
 void fn_800D8300(void) {
 
 }

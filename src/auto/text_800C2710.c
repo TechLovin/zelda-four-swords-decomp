@@ -535,15 +535,47 @@ typedef struct J3DColorBlockAmbientOn {
 } J3DColorBlockAmbientOn;
 #pragma cplusplus reset
 
-typedef struct J3DTexCoord {
+void* fn_80084370(u32 size); /* operator new */
+
+#pragma cplusplus on
+typedef struct J3DTexCoordInfo {
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;
     /* 0x2 */ u8 mTexGenMtx;
     /* 0x3 */ u8 unk_0x3;
+} J3DTexCoordInfo; /* size = 0x4 */
+
+typedef struct J3DTexCoord : public J3DTexCoordInfo {
+    J3DTexCoord() {}
+    J3DTexCoord(const J3DTexCoordInfo& info) : J3DTexCoordInfo(info) { mTexMtxReg = mTexGenMtx; }
+
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; /* size = 0x6 */
 
+typedef struct J3DTexMtxInfo {
+    /* 0x00 */ u8 mProjection;
+    /* 0x01 */ u8 mInfo;
+    /* 0x04 */ f32 mCenter[3];
+    /* 0x10 */ f32 mScale[2];
+    /* 0x18 */ s16 mRotation;
+    /* 0x1C */ f32 mTranslation[2];
+    /* 0x24 */ f32 mEffectMtx[4][4];
+} J3DTexMtxInfo; /* size = 0x64 */
+#pragma cplusplus reset
+
+void fn_800E4870(J3DTexMtxInfo* dst, const J3DTexMtxInfo* src); /* J3DTexMtxInfo::operator= */
+
+extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
+
 #pragma cplusplus on
+typedef struct J3DTexMtx : public J3DTexMtxInfo {
+    J3DTexMtx(const J3DTexMtxInfo& info) { fn_800E4870(this, &info); }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x64 */ f32 mMtx[3][4];
+} J3DTexMtx; /* size = 0x94 */
+
 typedef struct J3DNBTScaleInfo {
     /* 0x0 */ u8 mbHasScale;
     /* 0x4 */ f32 mScale[3];

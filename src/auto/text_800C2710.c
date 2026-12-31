@@ -3885,7 +3885,7 @@ extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
-extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no) {
+extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, u32 no) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
 
@@ -6618,9 +6618,11 @@ extern "C" void fn_800D80DC(J3DTevBlockPatched* self) {
     }
     for (u32 i = 0; i < stageNum; i += 2) {
         u32 next = i + 1;
-        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
-        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
-        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
+        const J3DTevOrder& order0 = self->mTevOrder[i];
+        const J3DTevOrder& order1 = self->mTevOrder[next];
+        fn_800D27A8(i, order0.mTexCoord, order0.mTexMap, order0.mColorChan, order1.mTexCoord, order1.mTexMap, order1.mColorChan);
+        loadTexCoordScale(order0.mTexCoord & 7, &lbl_80536E3C[order0.mTexMap & 7]);
+        loadTexCoordScale(order1.mTexCoord & 7, &lbl_80536E3C[order1.mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

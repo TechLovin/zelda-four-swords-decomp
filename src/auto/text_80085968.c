@@ -1350,6 +1350,42 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+/* JUTException::showStack */
+void fn_8008AC7C(JUTException* self) {
+    u32 i;
+    u32* stackPointer;
+
+    if (lbl_8053A914 == NULL) {
+        return;
+    }
+    fn_80088710(lbl_8053A914, lbl_8045E878 + 0x150);
+    stackPointer = self->mStackPointer;
+    fn_80088684(lbl_8053A914, lbl_8045E878 + 0x178);
+    for (i = 0; stackPointer != NULL && stackPointer != (u32*)0xFFFFFFFF && i++ < 16;) {
+        if (i > self->mTraceSuppress) {
+            fn_80088710(lbl_8053A914, lbl_8045E878 + 0x198);
+            break;
+        }
+        fn_80088684(lbl_8053A914, lbl_8045E878 + 0x1AC, stackPointer, stackPointer[0], stackPointer[1]);
+        fn_8008AFBC(self, stackPointer[1], FALSE);
+        fn_80088DE8(lbl_8053A8E0, TRUE);
+        fn_8008C308(self->mPrintWaitTime);
+        stackPointer = (u32*)stackPointer[0];
+    }
+}
+
+/* JUTException::waitTime */
+void fn_8008C308(s32 timeout) {
+    if (timeout != 0) {
+        OSTime start = OSGetTime();
+        OSTime elapsed;
+
+        do {
+            elapsed = OSTicksToMilliseconds(OSGetTime() - start);
+        } while (elapsed < timeout);
+    }
+}
+
 void fn_8008C390(JUTException* self) {
     GXRenderModeObj* renderMode = &lbl_80497194;
     void* end = OSGetArenaHi();

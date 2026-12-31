@@ -350,7 +350,58 @@ static inline const char* TSequenceProcessor_getEntry(const TSequenceProcessor* 
 static inline const char* TSequenceProcessor_getEntry_code(const TSequenceProcessor* self, u32 code) {
     return TSequenceProcessor_getEntry(self, code >> 16, code);
 }
+
+extern "C" const char* fn_800780AC(TProcessor* self, const char* end);         /* TSequenceProcessor: process */
+extern "C" TResource* fn_80077944(const TProcessor* self, u16 groupID); /* getResource_groupID */
+
+static inline bool TControl_isReady_update(const TControl* self) {
+    return self->unk_0x18 != 0 && self->mSequenceProcessor != 0;
+}
+
+static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
+    const TResource* resource = fn_80077944(self, groupID);
+
+    if (resource == 0) {
+        return 0;
+    }
+    return TResource_getMessageEntry(resource, index);
+}
 #pragma cplusplus reset
+
+/* JSystem's JKRAram (names from JSystem, inferred) */
+typedef struct JKRHeap JKRHeap;
+typedef struct JKRAramHeap JKRAramHeap;
+typedef struct JKRAramStream JKRAramStream;
+typedef struct JKRDecomp JKRDecomp;
+struct OSThread;
+
+typedef struct JKRThread {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x28];
+    /* 0x2C */ struct OSThread* mThreadRecord;
+    /* 0x30 */ u8 unk_0x30[0x4C];
+} JKRThread; // size 0x7C
+
+typedef struct JKRAram {
+    /* 0x00 */ JKRThread mThread;
+    /* 0x7C */ u32 mAudioMemoryPtr;
+    /* 0x80 */ u32 mAudioMemorySize;
+    /* 0x84 */ u32 mGraphMemoryPtr;
+    /* 0x88 */ u32 mGraphMemorySize;
+    /* 0x8C */ u32 mUserMemoryPtr;
+    /* 0x90 */ u32 mUserMemorySize;
+    /* 0x94 */ JKRAramHeap* mAramHeap;
+    /* 0x98 */ u32 mStackArray[3];
+} JKRAram; // size 0xA4
+
+extern JKRAram* lbl_8053A7A0; /* JKRAram::sAramObject */
+extern JKRHeap* lbl_8053A8A8; /* sSystemHeap */
+
+s32 fn_80045D44(struct OSThread* thread);                                               /* OSResumeThread */
+JKRAram* fn_8007913C(JKRAram* self, u32 audioSize, u32 graphSize, s32 priority);        /* JKRAram's constructor */
+JKRAramStream* fn_8007B694(s32 priority);                                               /* JKRAramStream::create */
+JKRDecomp* fn_8007E034(s32 priority);                                                   /* JKRDecomp::create */
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                              /* operator new */
 
 extern void* lbl_804989E4[]; /* TCResource vtable */
 extern void* lbl_804989F8[]; /* TLinkList_factory vtable */

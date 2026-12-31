@@ -265,6 +265,19 @@ extern OSResetFunctionQueue ResetFunctionQueue_8053A458;
         }                                                            \
     } while (0)
 
+// Dolphin SDK OSResetSW.c
+typedef void (*OSResetCallback)(void);
+
+#define OS_INTERRUPTMASK_PI_RSW 0x200
+#define OS_RESETCODE_RESTART 0x80000000
+
+volatile u32 __PIRegs[12] : 0xCC003000;
+
+extern OSResetCallback lbl_8053A468; // ResetCallback
+extern BOOL lbl_8053A46C;            // Down
+extern BOOL lbl_8053A470;            // LastState
+extern s64 lbl_8053A480;             // HoldDown
+
 // Dolphin SDK fstload.c
 typedef struct DVDCommandBlock DVDCommandBlock;
 typedef struct DVDDiskID DVDDiskID;

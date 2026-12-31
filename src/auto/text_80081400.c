@@ -392,6 +392,22 @@ void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8
     self->mNext = next;
 }
 
+CMemBlock* fn_80082CF4(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2) {
+    CMemBlock* newBlock = NULL;
+
+    self->mGroupId = groupId1;
+    self->mFlags = flags1;
+    if (self->mSize >= size + sizeof(CMemBlock)) {
+        newBlock = (CMemBlock*)(size + (u32)self);
+        newBlock = newBlock + 1;
+        newBlock->mGroupId = groupId2;
+        newBlock->mFlags = flags2;
+        newBlock->mSize = self->mSize - (size + sizeof(CMemBlock));
+        self->mSize = size;
+    }
+    return newBlock;
+}
+
 CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2) {
     CMemBlock* newBlock = NULL;
 

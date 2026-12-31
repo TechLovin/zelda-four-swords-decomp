@@ -5777,6 +5777,10 @@ JSUIosBase* fn_800DF280(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+struct J3DGXColor* fn_800DF344(J3DColorBlockLightOff* block, u32 idx) {
+    return &block->mMatColor[idx];
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

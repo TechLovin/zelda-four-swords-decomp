@@ -45,6 +45,14 @@ static inline s32 UnkAnim_getFrame(UnkAnim_801DA7C0* self) {
     return frame;
 }
 
+BOOL fn_801DA904(UnkAnim_801DA7C0* self) {
+    return UnkAnim_getFrame(self) >= 0x1C ? TRUE : FALSE;
+}
+
+void* fn_801DA938(UnkAnim_801DA7C0* self) {
+    return lbl_804A4DA8[UnkAnim_getFrame(self)];
+}
+
 s32 fn_801DA96C(UnkAnim_801DA7C0* self) {
     s32 frame = self->frame;
     s32 result = frame;

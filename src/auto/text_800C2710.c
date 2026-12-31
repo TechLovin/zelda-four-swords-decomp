@@ -4356,6 +4356,10 @@ s32 fn_800DE050(void) {
     return 0x54564234;
 }
 
+void fn_800DE05C(J3DTevBlock16* block, u32 idx, u16 texNo) {
+    block->mTexNo[idx] = texNo;
+}
+
 void fn_800DE090(J3DTevBlock4* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }

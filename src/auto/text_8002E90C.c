@@ -66,6 +66,16 @@ void* fn_8002F34C(JASBNKHeader* header, JKRHeap* heap);
 void* fn_8002FB90(JASBNKHeader* header, JKRHeap* heap);
 s32 fn_80083A3C(JKRHeap* heap);
 
+extern u8 lbl_80491A10[]; /* JASBasicWaveBank vtable */
+extern u8 lbl_80491A28[]; /* JASWaveBank vtable */
+
+void fn_80027B18(void* ptr, u32 size);                      /* JASCalc::bzero */
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);  /* operator new */
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment);  /* operator new[] */
+void dtor_80084580(void* ptr);                              /* operator delete */
+void fn_800845A4(void* ptr);                                /* operator delete[] */
+JASWaveGroup* fn_8002EBDC(JASWaveGroup* self, JASBasicWaveBank* bank);
+
 static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
     self->mBaseKey = 60;
     self->unk_0x24 = lbl_80539BD8;

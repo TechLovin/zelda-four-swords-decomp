@@ -65,6 +65,9 @@ static inline bool isTargetLost(s32 id) {
 void fn_80129598(UnkActor_80129598* self) {
     s32 limit;
 
+    if (self->unkVirtual_0x3C() > 0 && !self->unkVirtual_0x34()) {
+        return;
+    }
 
     switch (self->mState) {
         case 0:

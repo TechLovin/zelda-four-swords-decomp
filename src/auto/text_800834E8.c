@@ -752,6 +752,28 @@ s32 fn_80084D84(JKRSolidHeap* self) {
     return -1;
 }
 
+void* fn_80084FD0(JKRSolidHeap* self, u32 size, int alignment) {
+    void* ptr;
+    u32 start;
+    u32 totalSize;
+
+    size = (size + 3) & ~3;
+    ptr = 0;
+    start = ((u32)self->mSolidTail - size) & ~(alignment - 1);
+    totalSize = (u32)self->mSolidTail - start;
+    if (totalSize <= self->mFreeSize) {
+        ptr = (void*)start;
+        self->mSolidTail -= totalSize;
+        self->mFreeSize -= totalSize;
+    } else {
+        fn_800890B0(lbl_8045E6E4, totalSize);
+        if (self->mErrorFlag == TRUE && lbl_8053A8B4 != 0) {
+            lbl_8053A8B4(self, size, alignment);
+        }
+    }
+    return ptr;
+}
+
 void fn_800850A0(JKRSolidHeap* self, void* ptr) {
     fn_800890B0(lbl_8045E718, ptr);
 }

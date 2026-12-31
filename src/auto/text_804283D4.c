@@ -364,6 +364,15 @@ void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet) {
     fn_80042F1C(&self->mDecodedTextureSetQueue, textureSet, 1);
 }
 
+OSMessage fn_8042ACCC(THPVideoDecode* self, s32 flags) {
+    OSMessage textureSet;
+
+    if (fn_80042FE4(&self->mDecodedTextureSetQueue, &textureSet, flags) == TRUE) {
+        return textureSet;
+    }
+    return NULL;
+}
+
 extern u8 lbl_804B15E8[0x10];             /* vtable */
 UnkStruct_8030ABFC* fn_8042AD70(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     if (self != NULL) {

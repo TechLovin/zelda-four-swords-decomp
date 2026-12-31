@@ -77,11 +77,13 @@ u8 fn_80340734(UnkActor* self) {
                 f32 dx = self->mPos.x - fn_8023E724(i)->x;
                 f32 dy = self->mPos.y - fn_8023E724(i)->y;
 
-                if (square(dx) + square(dy) < lbl_805422B0) {
+                if (dx * dx + dy * dy < lbl_805422B0) {
                     Vec3f offset;
-                    u16 angle = atan2Angle(dx, dy) + 0x3000;
+                    s32 angle = atan2Angle(dx, dy) + 0x3000;
+                    f32 cos = cosTable(angle);
+                    f32 sin = sinTable(angle);
 
-                    Vec3f_set(&offset, lbl_8052EBC0[angle >> 5].sin, lbl_8052EBC0[angle >> 5].cos, lbl_80542268);
+                    Vec3f_set(&offset, sin, cos, lbl_80542268);
                     fn_8023DFF4(i, &offset);
                     found = TRUE;
                 }
@@ -92,10 +94,13 @@ u8 fn_80340734(UnkActor* self) {
             if (self->mEffect == NULL) {
                 self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x553, -1, -2, NULL, NULL, 1, lbl_805422B4);
             }
-        } else if (self->mEffect != NULL) {
-            self->mEffect->unk_0xF4 |= 1;
-            self->mEffect->unk_0x24 = 1;
-            self->mEffect = NULL;
+        } else {
+            UnkEffect* effect = self->mEffect;
+            if (effect != NULL) {
+                effect->unk_0xF4 |= 1;
+                effect->unk_0x24 = 1;
+                self->mEffect = NULL;
+            }
         }
     }
     return found;

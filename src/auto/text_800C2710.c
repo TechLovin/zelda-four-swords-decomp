@@ -1265,6 +1265,14 @@ void fn_800C765C(const J3DTexNoAnm* self, u16* texNo) {
     fn_800C615C(self->mAnmTexPattern, self->mAnmIndex, texNo);
 }
 
+void fn_800C768C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) {
+    if (anm == NULL) {
+        self->mTexMtxAnm[idx].mAnmFlag = 0;
+    } else {
+        J3DMaterialValueAnm_copy(&self->mTexMtxAnm[idx], anm);
+    }
+}
+
 void fn_800C9CF4(void) {
 
 }

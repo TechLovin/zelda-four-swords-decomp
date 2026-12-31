@@ -480,6 +480,13 @@ void fn_80092EFC(void) {
     }
 }
 
+void fn_80092F84(u32 retraceCount) {
+    if (lbl_8053A980->mPostCallback != NULL) {
+        lbl_8053A980->mPostCallback(retraceCount);
+    }
+    fn_80042F1C(&lbl_8053A980->mMessageQueue, (OSMessage)fn_8004D140(), 0);
+}
+
 void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode) {
     if (self->mRenderObj != NULL && mode->viTVmode != self->mRenderObj->viTVmode) {
         self->mSetBlack = TRUE;

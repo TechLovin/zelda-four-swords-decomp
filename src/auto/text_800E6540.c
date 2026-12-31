@@ -364,7 +364,7 @@ typedef struct JPABaseParticle {
     /* 0x80 */ s16 mAge;
     /* 0x82 */ s16 mLifeTime;
     /* 0x84 */ f32 mTime;
-    /* 0x88 */ s16 mRotateAngle;
+    /* 0x88 */ u16 mRotateAngle;
     /* 0x8A */ u8 unk_0x8A[0x2];
     /* 0x8C */ GXColor mPrmClr;
     /* 0x90 */ GXColor mEnvClr;
@@ -868,13 +868,13 @@ void fn_800E67B4(JPAEmitterWorkData* work) {
     GXColor prm = emitter->mPrmClr;
     GXColor env = emitter->mEnvClr;
 
-    prm.r = (prm.r * (emitter->mGlobalPrmClr.r + 1)) >> 8;
-    prm.g = (prm.g * (emitter->mGlobalPrmClr.g + 1)) >> 8;
-    prm.b = (prm.b * (emitter->mGlobalPrmClr.b + 1)) >> 8;
-    prm.a = (prm.a * (emitter->mGlobalPrmClr.a + 1)) >> 8;
-    env.r = (env.r * (emitter->mGlobalEnvClr.r + 1)) >> 8;
-    env.g = (env.g * (emitter->mGlobalEnvClr.g + 1)) >> 8;
-    env.b = (env.b * (emitter->mGlobalEnvClr.b + 1)) >> 8;
+    prm.r = (prm.r * (emitter->mGlobalPrmClr.r + 1U)) >> 8;
+    prm.g = (prm.g * (emitter->mGlobalPrmClr.g + 1U)) >> 8;
+    prm.b = (prm.b * (emitter->mGlobalPrmClr.b + 1U)) >> 8;
+    prm.a = (prm.a * (emitter->mGlobalPrmClr.a + 1U)) >> 8;
+    env.r = (env.r * (emitter->mGlobalEnvClr.r + 1U)) >> 8;
+    env.g = (env.g * (emitter->mGlobalEnvClr.g + 1U)) >> 8;
+    env.b = (env.b * (emitter->mGlobalEnvClr.b + 1U)) >> 8;
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }
@@ -964,11 +964,15 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
-    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 div = (ptcl->mAge + offset) / maxFrm;
-    s32 mod = (ptcl->mAge + offset) % maxFrm;
+    s32 maxFrm;
+    s32 frame;
+    s32 div;
+    s32 mod;
 
+    frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    div = frame / maxFrm;
+    mod = frame % maxFrm;
     work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }
 
@@ -1183,8 +1187,8 @@ void fn_800E7A70(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
     if (!(ptcl->mStatus & 8)) {
         fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
-        sinRot = lbl_8052EBC0[ptcl->mRotateAngle >> 5].sin;
-        cosRot = lbl_8052EBC0[ptcl->mRotateAngle >> 5].cos;
+        sinRot = lbl_8052EBC0[(u16)ptcl->mRotateAngle >> 5].sin;
+        cosRot = lbl_8052EBC0[(u16)ptcl->mRotateAngle >> 5].cos;
         scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
         scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
         mtx[0][0] = cosRot * scaleX;

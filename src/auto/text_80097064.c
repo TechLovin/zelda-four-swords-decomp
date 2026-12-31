@@ -77,12 +77,6 @@ typedef struct J3DAnmKeyLoader {
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];
 
-/* base class constructor, inlined in the derived loaders' */
-static inline J3DAnmKeyLoader* J3DAnmLoader_ct(J3DAnmKeyLoader* self) {
-    self->vtable = lbl_80499B10;
-    return self;
-}
-
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void* fn_800A649C(const void* base, u32 offset);
 void* fn_800A64E4(const void* base, u32 offset);

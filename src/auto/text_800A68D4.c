@@ -2212,8 +2212,8 @@ extern "C" void fn_800AF59C(J2DIndTexMtx* self) {
     *self = lbl_80463234;
 }
 
-extern "C" const J2DIndTexCoordScale lbl_8053BAFC; /* j2dDefaultIndTexCoordScaleInfo */
-extern "C" void fn_800AF5DC(J2DIndTexCoordScale* self) {
+extern "C" const J2DIndTexOrderInfo lbl_8053BAFC; /* j2dDefaultIndTexOrderInfo */
+extern "C" void fn_800AF5DC(J2DIndTexOrderInfo* self) {
     *self = lbl_8053BAFC;
 }
 

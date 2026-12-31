@@ -4444,6 +4444,10 @@ void fn_800DED70(J3DTevBlockPatched* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
 
+u8 fn_800DED80(J3DTevBlockPatched* block, u32 idx) {
+    return block->mTevKColorSel[idx];
+}
+
 u32 fn_800DED94(J3DTevBlockPatched* block) {
     return block->mTevRegOffset;
 }

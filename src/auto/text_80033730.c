@@ -70,6 +70,7 @@ extern u8 fn_80039A44(JASTrackPort* port, u32 index);
 extern void fn_80033098(u16* registers, s32 index, u32 value);
 extern u16 fn_80038128(JASTrack* track, u32 index);
 extern void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value);
+extern s32 fn_80033984(void* unused, JASTrack* track, u32 index);
 extern s32 fn_8003611C(JASTrack* track);
 extern BOOL fn_80033514(JASTrack* track);
 

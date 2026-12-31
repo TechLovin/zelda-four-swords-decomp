@@ -16,6 +16,10 @@ struct UnkRect_80226AE0 {
     f32 top;
     f32 right;
     f32 bottom;
+
+    bool contains(const UnkVec2_80226AE0& pos) const {
+        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+    }
 };
 
 struct UnkStruct_802D6A9C {
@@ -66,4 +70,13 @@ static inline u16 getTile(UnkVec2_80226AE0* pos, int layer) {
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
                        ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
+}
+
+s32 fn_80224A04(UnkVec2_80226AE0* pos, s32 layer) {
+    u16 tile = getTile(pos, layer);
+
+    if (layer < 8 && fn_802D6A9C()->unk_0x131F1 != 0 && (tile == 0x1B0 || tile == 0x1BB)) {
+        return TRUE;
+    }
+    return FALSE;
 }

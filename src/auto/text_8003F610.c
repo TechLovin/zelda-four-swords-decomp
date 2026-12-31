@@ -1383,6 +1383,9 @@ extern s32 fn_80061A3C(void);        // TRKTestForPacket
 
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
 extern void fn_80061B7C(const char* msg);            // usr_puts_serial
+extern BOOL fn_80062D34(void);                       // GetTRKConnected
+extern void fn_80062D28(BOOL isConnected);           // SetTRKConnected
+extern void fn_800661F0(u8 useSerialIO);             // SetUseSerialIO
 
 #define DSERR_NoMessageBufferAvailable 0x300
 #define DSERR_MessageBufferReadError 0x302
@@ -6846,25 +6849,25 @@ void fn_8005ECBC(s32 id, GXColor color) {
     u32 regBG;
 
     regRA = 0;
-    regBG = 0;
     SET_REG_FIELD(regRA, 8, 0, color.r);
     SET_REG_FIELD(regRA, 8, 12, color.a);
+    SET_REG_FIELD(regRA, 4, 20, 8);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
+
+    regBG = 0;
     SET_REG_FIELD(regBG, 8, 0, color.b);
     SET_REG_FIELD(regBG, 8, 12, color.g);
-    SET_REG_FIELD(regRA, 4, 20, 8);
     SET_REG_FIELD(regBG, 4, 20, 8);
-    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
     SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
+
     GX_WRITE_BP_REG(regRA);
     GX_WRITE_BP_REG(regBG);
     __GXData->bpSent = 0;
 }
 
 void fn_8005ED30(s32 stage, s32 sel) {
-    u32* Kreg;
+    u32* Kreg = &__GXData->tevKsel[stage >> 1];
 
-    Kreg = __GXData->tevKsel;
-    Kreg += stage >> 1;
     if (stage & 1) {
         SET_REG_FIELD(*Kreg, 5, 14, sel);
     } else {

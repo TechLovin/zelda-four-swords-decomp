@@ -39,10 +39,6 @@ typedef struct UnkActorManager {
 void fn_801F31C4(UnkActor* actor, UnkBox* box);
 UnkScene* fn_802D6A9C(void);
 
-static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
-    return self->mCount;
-}
-
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
@@ -85,10 +81,13 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
     s32 i;
     UnkActor* actor;
     u32* type;
-    s32 layer = self->mLayer;
-    u8 ignoreHeight = fn_802D6A9C()->unk_0x131DF[layer];
-    s32 count = manager->mCount;
+    s32 layer;
+    u8 ignoreHeight;
+    s32 count;
 
+    layer = self->mLayer;
+    ignoreHeight = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+    count = manager->mCount;
     for (i = 0; i < count; i++) {
         actor = manager->mActors[i];
         if (actor == NULL) {

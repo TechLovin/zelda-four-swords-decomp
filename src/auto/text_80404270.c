@@ -24,6 +24,33 @@ typedef struct UnkStruct_8050EC80 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x23F];
+    /* 0x23F */ u8 unk_0x23F;
+    /* 0x240 */ u8 unk_0x240[0x114];
+} UnkStruct_80529DEC; // size 0x354
+
+typedef struct UnkStruct_80404270 {
+    /* 0x000 */ u8 unk_0x000[0x656];
+    /* 0x656 */ u8 unk_0x656;
+} UnkStruct_80404270;
+
+extern UnkStruct_80529DEC lbl_80529DEC;
+
+static inline BOOL isIndexFlagSet(s32 index) {
+    if (lbl_8053AAF8->unk_0x7E != 0) {
+        return ((u8)(1 << index) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66) != 0;
+    }
+    return FALSE;
+}
+
+static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+    if (index < 0 || index > 7) {
+        return FALSE;
+    }
+    return ((1 << (index * 4 + bit)) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+}
+
 BOOL fn_804045F8(void* self, s32 arg1) {
     if (lbl_8053AAF8->unk_0x7E != 0) {
         return ((u8)(1 << arg1) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66) != 0;

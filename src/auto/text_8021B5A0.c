@@ -15,3 +15,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern void fn_801CB7A0(UnkChild* self);
+
+void fn_8021B5A0(UnkActor* self) {
+    fn_801CB7A0(self->unk_0x2C4);
+}

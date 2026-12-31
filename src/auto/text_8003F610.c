@@ -1346,6 +1346,11 @@ extern GXFifoObj* lbl_8053A6CC; // GPFifo
 extern OSThread* lbl_8053A6D0;  // __GXCurrentThread
 extern u8 lbl_8053A6D4;         // CPGPLinked
 extern BOOL lbl_8053A6D8;       // GXOverflowSuspendInProgress
+extern void (*lbl_8053A6DC)(void); // BreakPointCB
+extern u32 lbl_8053A6E0;        // __GXOverflowCount
+
+extern s32 fn_80045D44(OSThread* thread); // OSResumeThread
+extern s32 fn_80045FCC(OSThread* thread); // OSSuspendThread
 
 extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
 extern void fn_8003F648(void);                              // PPCSync
@@ -6180,6 +6185,37 @@ void fn_80052B34(s32 chan, s32 result) {
     }
 }
 
+s32 fn_80052DF8(s32 chan, CARDCallback callback) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    s32 result;
+
+    card->cmd[0] = 0x52;
+    card->cmd[1] = (card->addr >> 17) & 0x7F;
+    card->cmd[2] = (card->addr >> 9) & 0xFF;
+    card->cmd[3] = (card->addr >> 7) & 0x03;
+    card->cmd[4] = card->addr & 0x7F;
+    card->cmdlen = 5;
+    card->mode = 0;
+    card->retry = 0;
+
+    result = fn_80052C44(chan, callback, NULL);
+    if (result == CARD_RESULT_BUSY) {
+        result = CARD_RESULT_READY;
+    } else if (result >= 0) {
+        if (!fn_80071F64(chan, card->cmd, card->cmdlen, 1) ||
+            !fn_80071F64(chan, (u8*)card->workArea + CARD_SEG_SIZE, card->latency, 1) ||
+            !EXIDma(chan, card->buffer, CARD_SEG_SIZE, card->mode, fn_800524DC)) {
+            card->txCallback = NULL;
+            EXIDeselect(chan);
+            EXIUnlock(chan);
+            result = CARD_RESULT_NOCARD;
+        } else {
+            result = CARD_RESULT_READY;
+        }
+    }
+    return result;
+}
+
 s32 fn_80052F2C(s32 chan, CARDCallback callback) {
     CARDControl* card = &lbl_804B5BA0[chan];
     s32 result;
@@ -6850,6 +6886,7 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
     return CARD_RESULT_NOPERM;
 }
 
+#pragma auto_inline on
 #pragma use_lmw_stmw on
 s32 fn_80057360(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
@@ -6873,6 +6910,7 @@ s32 fn_80057360(CARDControl* card, CARDDir* ent) {
     return result;
 }
 #pragma use_lmw_stmw reset
+#pragma auto_inline reset
 
 // __CARDGetFileNo
 static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pfileNo) {
@@ -7027,6 +7065,56 @@ s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo
 
     return fn_80053480(chan);
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void fn_80057C48(s32 chan, s32 result) {
+    CARDFileInfo* fileInfo;
+    CARDControl* card;
+    CARDCallback callback;
+    u16* fat;
+    s32 length;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    fileInfo = card->fileInfo;
+    if (fileInfo->length < 0) {
+        result = CARD_RESULT_CANCELED;
+        goto error;
+    }
+
+    length = (s32)TRUNC(fileInfo->offset + card->sectorSize, card->sectorSize) - fileInfo->offset;
+    fileInfo->length -= length;
+    if (fileInfo->length <= 0) {
+        goto error;
+    }
+
+    fat = fn_80054A48(card);
+    fileInfo->offset += length;
+    fileInfo->iBlock = fat[fileInfo->iBlock];
+    if (!CARDIsValidBlockNo(card, fileInfo->iBlock)) {
+        result = CARD_RESULT_BROKEN;
+        goto error;
+    }
+
+    length = fileInfo->length < card->sectorSize ? fileInfo->length : card->sectorSize;
+    result = fn_800548A4(chan, card->sectorSize * (u32)fileInfo->iBlock, length, card->buffer, fn_80057C48);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    fn_800532CC(card, result);
+    callback(chan, result);
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 s32 fn_80057EBC(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset) {
     s32 result = fn_80057D78(fileInfo, buf, length, offset, fn_800522B8);

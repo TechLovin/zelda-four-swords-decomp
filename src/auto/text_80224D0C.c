@@ -68,27 +68,11 @@ static inline UnkRect_80226AE0 getLayerRect(s32 layer) {
 
 static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
     UnkRect_80226AE0 rect = getLayerRect(layer);
-    bool inRect = pos->x >= rect.left && pos->y >= rect.top && pos->x < rect.right && pos->y < rect.bottom;
-    s32 x;
-    s32 y;
 
-    if (!inRect) {
+    if (!rect.contains(*pos)) {
         return 0xF;
     }
-    x = pos->x - rect.left;
-    y = pos->y - rect.top;
-    if (x < 0) {
-        x = 0;
-    } else if (x >= 0x200) {
-        x = 0x1FF;
-    }
-    if (y < 0) {
-        y = 0;
-    } else if (y >= 0x200) {
-        y = 0x1FF;
-    }
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
-                       ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(*pos)) & 0x3FF;
 }
 
 s32 fn_80224D0C(UnkVec2_80226AE0* pos, u32 layer) {

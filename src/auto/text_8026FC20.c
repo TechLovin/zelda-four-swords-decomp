@@ -13,3 +13,9 @@ s32 fn_8023A1A4(s32 index);
 s32 fn_80240644(UnkPlayer* player); // leader of a player
 u8 fn_80240808(UnkPlayer* player);  // has a leader
 
+s32 fn_8026FC20(UnkPlayer* player) {
+    if (fn_80240808(player)) {
+        return fn_8023A1A4(fn_80240644(player));
+    }
+    return player->unk_0xBAC;
+}

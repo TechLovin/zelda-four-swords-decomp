@@ -884,6 +884,22 @@ void* fn_800921F8(JUTResReference* self, u32 resType, void* archive) {
     return resource;
 }
 
+#pragma use_lmw_stmw on
+JUTTexture* dtor_80092364(JUTTexture* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self->mFlags & JUTTEXTURE_OWNS_TEXINFO) {
+            fn_800845A4(self->mOwnTexInfo);
+        }
+        if (self->mFlags & JUTTEXTURE_OWNS_PALETTE) {
+            dtor_80084580(self->mEmbPalette);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {
     u8 tlutName;
 
@@ -927,6 +943,30 @@ extern "C" void fn_80092798(JUTTexture* self) {
                 self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
                 self->mTexInfo->maxAnisotropy);
 }
+
+#pragma use_lmw_stmw on
+void fn_80092888(JUTTexture* self, u8 tlutName) {
+    u8 mipmap = self->mTexInfo->mipmapEnabled > 0;
+    const u8* image;
+
+    self->mTlutName = tlutName;
+    image = (const u8*)self->mTexInfo;
+    image += self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20;
+    fn_8005D92C(self->mTexObj, image, self->mTexInfo->width, self->mTexInfo->height, self->mTexInfo->format,
+                self->mWrapS, self->mWrapT, mipmap, tlutName);
+    fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD / 8.0f, self->mMaxLOD / 8.0f,
+                self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
+                self->mTexInfo->maxAnisotropy);
+}
+
+#pragma use_lmw_stmw on
+void fn_80092984(JUTTexture* self, s32 mapID) {
+    if (self->mAttachedPalette != NULL) {
+        fn_8008EC0C(self->mAttachedPalette);
+    }
+    fn_8005DC74(self->mTexObj, mapID);
+}
+
 #pragma cplusplus reset
 void fn_80092AF0(void) {
     if (lbl_8053A980 != NULL) {

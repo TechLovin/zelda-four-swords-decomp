@@ -1299,6 +1299,12 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
     return self;
 }
 
+extern "C" void fn_800A9414(J2DTevBlock2* self, s32 texMapID, u32 index) {
+    if (index < 2 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
 extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {
     if (index < 4 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {

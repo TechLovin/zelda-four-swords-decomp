@@ -37,3 +37,28 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+s32 fn_802A1554(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos) {
+    UnkVec2_80226AE0 tilePos;
+    s32 type;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, 0);
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, 0, self->mTileIndex);
+
+    if (lbl_8046CB88[self->mTile] == 0) {
+        return 1;
+    }
+    if (self->mTile == 0x75 || self->mTile == 0x68 || self->mTile == 0x69 || self->mTile == 0x6A ||
+        self->mTile == 0x6B || self->mTile == 0x82 || self->mTile == 0x5F || self->mTile == 0x70 ||
+        self->mTile == 0x71 || self->mTile == 0x72 || self->mTile == 0x40 || self->mTile == 0x41 ||
+        self->mTile == 0x42 || self->mTile == 0x43 || self->mTile == 0x44 || self->mTile == 0xE5 ||
+        self->mTile == 0x58) {
+        return 1;
+    }
+    type = fn_8022461C(pos, 0);
+    if (type == 0xE || type == 3 || (type == 0x22 && fn_802D6A9C()->unk_0x170 == 0)) {
+        return 1;
+    }
+    return 0;
+}

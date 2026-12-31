@@ -470,7 +470,51 @@ s32 gdev_cc_write(const u8* data, s32 size) {
     return 0;
 }
 
+s32 gdev_cc_read(void* data, u32 size) {
+    u8 buffer[GDEV_BUFFER_SIZE];
+    s32 poll;
+    u32 result;
+    u32 expectedSize;
+
+    result = 0;
+    if (!lbl_8053A710) {
+        return DDH_ERR_NOT_INITIALIZED;
+    }
+
+    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", size, size);
+    expectedSize = size;
+
+    while ((u32)fn_800669E4(&lbl_804B9358) < expectedSize) {
+        result = 0;
+        poll = fn_8007090C();
+        if (poll != 0) {
+            result = fn_80070880(buffer, expectedSize);
+            if (result == 0) {
+                fn_8006688C(&lbl_804B9358, buffer, poll);
+            }
+        }
+    }
+
+    if (result == 0) {
+        fn_80066784(&lbl_804B9358, data, expectedSize);
+    } else {
+        MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
+    }
+
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 s32 gdev_cc_close(void) {
+    return 0;
+}
+
+s32 gdev_cc_open(void) {
+    if (lbl_8053A710) {
+        return DDH_ERR_ALREADY_INITIALIZED;
+    }
+
+    lbl_8053A710 = TRUE;
     return 0;
 }
 

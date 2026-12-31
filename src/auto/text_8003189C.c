@@ -196,6 +196,16 @@ extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }
 
+extern "C" void fn_80031E54(void* arg) {
+    JASAramStream* stream = (JASAramStream*)arg;
+
+    fn_8002C360(fn_800323A0, stream);
+    if (stream->mCallback != 0) {
+        stream->mCallback(0, stream, stream->mCallbackArg);
+        stream->mCallback = 0;
+    }
+}
+
 extern "C" void fn_80031EB4(void* arg) {
     JASAramStream* stream = (JASAramStream*)arg;
 

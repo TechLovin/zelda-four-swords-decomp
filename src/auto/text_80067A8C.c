@@ -2408,6 +2408,11 @@ void SIInterruptHandler(s16 interrupt, OSContext* context);
 
 typedef void (*SIPollingHandler)(s16 interrupt, OSContext* context);
 extern SIPollingHandler lbl_804B9A38[4]; /* RDSTHandler */
+
+#define SI_ERROR_BUSY 0x80
+
+typedef void (*SITypeAndStatusCallback)(s32 chan, u32 type);
+extern SITypeAndStatusCallback lbl_804B99F8[4][4]; /* TypeCallback */
 BOOL fn_8007456C(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
                  void (*callback)(s32 chan, u32 error, void* context)); /* __SITransfer */
 
@@ -4423,10 +4428,8 @@ extern "C" bool fn_80078E30(TControl* self, u16 groupID, u16 index) {
     if (!fn_80078F4C(self, TControl_getProcessor(self), groupID, index)) {
         return false;
     }
-
-    const char* text = (const char*)self->unk_0x18;
-    if (text != 0 && self->mSequenceProcessor != 0) {
-        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14, text);
+    if (TControl_isReady_update(self)) {
+        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14, self->unk_0x18);
     }
     return true;
 }

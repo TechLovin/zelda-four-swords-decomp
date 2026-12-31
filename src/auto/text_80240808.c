@@ -41,3 +41,7 @@ u8 fn_80240870(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xCFE);
 }
 
+void fn_80240878(UnkPlayer* player) {
+    player->unk_0x1224++;
+}
+

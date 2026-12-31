@@ -470,9 +470,63 @@ typedef struct JPAEmitterWorkData {
 } JPAEmitterWorkData;
 
 typedef void (*JPAProjectionFunc)(JPAEmitterWorkData* work, const Mtx mtx);
+typedef void (*JPADirTypeFunc)(JPAEmitterWorkData* work, JPABaseParticle* ptcl, TVec3f* dir);
+typedef void (*JPARotTypeFunc)(Mtx dst, f32 sin, f32 cos);
+typedef void (*JPAPlaneFunc)(Mtx mtx, f32 scaleX, f32 scaleY);
 
-extern JPAProjectionFunc lbl_8049BF00[3]; // loads the projection texture matrix, by mPrjType
-extern u8 lbl_8049BEC0[0x20];             // display list of a particle's quad
+void fn_800E77A0(void);
+void fn_800E77A4(JPAEmitterWorkData* work, const Mtx mtx);
+void fn_800E77DC(JPAEmitterWorkData* work, const Mtx mtx);
+void fn_800E7DB4(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir);
+void fn_800E7DD0(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir);
+void fn_800E7DEC(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir);
+void fn_800E7E20(JPAEmitterWorkData* __restrict work, JPABaseParticle* ptcl, TVec3f* __restrict dir);
+void fn_800E7E3C(JPAEmitterWorkData* work, JPABaseParticle* ptcl, TVec3f* dir);
+void fn_800E7ED4(Mtx dst, f32 sin, f32 cos);
+void fn_800E7F14(Mtx dst, f32 sin, f32 cos);
+void fn_800E7F54(Mtx dst, f32 sin, f32 cos);
+void fn_800E7F94(Mtx dst, f32 sin, f32 cos);
+void fn_800E7FF0(Mtx mtx, f32 scaleX, f32 scaleY);
+void fn_800E803C(Mtx mtx, f32 scaleX, f32 scaleY);
+void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY);
+
+/* Display list of a particle's quad */
+u8 lbl_8049BEC0[0x20] __attribute__((aligned(32))) = {
+    0x80, 0x00, 0x04, 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03,
+};
+
+/* Display list of two crossed quads */
+u8 lbl_8049BEE0[0x20] __attribute__((aligned(32))) = {
+    0x80, 0x00, 0x08, 0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03,
+    0x48, 0x00, 0x49, 0x01, 0x4A, 0x02, 0x4B, 0x03,
+};
+
+/* Loads the projection texture matrix, by mPrjType */
+JPAProjectionFunc lbl_8049BF00[3] = {
+    (JPAProjectionFunc)fn_800E77A0,
+    fn_800E77A4,
+    fn_800E77DC,
+};
+
+/* Direction of a particle, by mDirType */
+JPADirTypeFunc lbl_8049BF0C[5] = {
+    fn_800E7DB4, fn_800E7DD0, fn_800E7DEC, fn_800E7E20, fn_800E7E3C,
+};
+
+/* Rotation matrix, by mRotType */
+JPARotTypeFunc lbl_8049BF20[5] = {
+    fn_800E7ED4, fn_800E7F14, fn_800E7F54, fn_800E7F94, fn_800E7ED4,
+};
+
+/* Scales the plane a particle is drawn in, by mPlaneType */
+JPAPlaneFunc lbl_8049BF34[3] = {
+    fn_800E7FF0,
+    fn_800E803C,
+    fn_800E8088,
+};
+
+/* Display lists, by mDLType */
+u8* lbl_80539E60[2] = { lbl_8049BEC0, lbl_8049BEE0 };
 
 typedef union PPCWGPipe {
     u8 u8;
@@ -1286,6 +1340,35 @@ void fn_800E70C0(void) {
     fn_8005B6BC(0, 0, 0, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
 }
 
+void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    f32 frame = ptcl->mAge;
+    f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
+    f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
+    f32 transX = centerS + (frame * shape->mTexCrdMtxAnm->mIncTransX + shape->mTexCrdMtxAnm->mInitTransX);
+    f32 transY = centerT + (frame * shape->mTexCrdMtxAnm->mIncTransY + shape->mTexCrdMtxAnm->mInitTransY);
+    f32 scaleX = frame * shape->mTexCrdMtxAnm->mIncScaleX + shape->mTexCrdMtxAnm->mInitScaleX;
+    f32 scaleY = frame * shape->mTexCrdMtxAnm->mIncScaleY + shape->mTexCrdMtxAnm->mInitScaleY;
+    s16 angle = frame * shape->mTexCrdMtxAnm->mIncRot + shape->mTexCrdMtxAnm->mInitRot;
+    f32 sin = JMASSin(angle);
+    f32 cos = JMASCos(angle);
+    Mtx mtx;
+
+    mtx[0][0] = scaleX * cos;
+    mtx[0][1] = -scaleX * sin;
+    mtx[0][2] = 0.0f;
+    mtx[0][3] = scaleX * (sin * transY - cos * transX) + centerS;
+    mtx[1][0] = scaleY * sin;
+    mtx[1][1] = scaleY * cos;
+    mtx[1][2] = 0.0f;
+    mtx[1][3] = -scaleY * (sin * transX + cos * transY) + centerT;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
+    mtx[2][2] = 1.0f;
+    mtx[2][3] = 0.0f;
+    fn_8005FEC8(mtx, 0x1E, 1); /* GX_TEXMTX0, GX_MTX2x4 */
+}
+
 void fn_800E7400(JPAEmitterWorkData* work) {
     JPABaseShape* shape = work->mResource->mBaseShape;
 
@@ -1938,6 +2021,17 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     }
     return NULL;
 }
+
+#pragma dont_inline on
+void fn_800EB7B8(JPABaseEmitter* self) {
+    while (self->mAlivePtclBase.mNum != 0) {
+        JPAList_push_front(self->mPtclFreeList, JPAList_pop_back(&self->mAlivePtclBase));
+    }
+    while (self->mAlivePtclChild.mNum != 0) {
+        JPAList_push_front(self->mPtclFreeList, JPAList_pop_back(&self->mAlivePtclChild));
+    }
+}
+#pragma dont_inline reset
 
 BOOL fn_800EB92C(JPABaseEmitter* self) {
     if (self->mWaitTime >= self->mResource->mDynamicsBlock->mData->mStartFrame) {
@@ -2700,6 +2794,27 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
             fn_800F27AC(self, work);
         }
     }
+}
+
+void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work) {
+    u8 hasPlane = JPAChildShape_getType(self->mChildShape) == 3 || JPAChildShape_getType(self->mChildShape) == 7;
+    u32 plane = hasPlane ? JPAChildShape_getBasePlaneType(self->mChildShape) : 0;
+
+    fn_8005B620(9, lbl_8049C1A0 + plane * 0x6C + 0x30, 3); /* GX_VA_POS */
+    fn_8005B620(13, lbl_8049C300, 2);                      /* GX_VA_TEX0 */
+    fn_8005EF80(0, 0, 1, 0xFF);                            /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL */
+    fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY */
+    fn_8005E8DC(0);
+    fn_8005F11C(1);
+    fn_8005E8B8(0);
+    if (JPAChildShape_isClipOn(self->mChildShape)) {
+        GXSetMisc(1, 8); /* GX_MT_XF_FLUSH */
+        fn_800601C0(0);  /* GX_CLIP_ENABLE */
+    } else {
+        fn_800601C0(1); /* GX_CLIP_DISABLE */
+    }
+    fn_8005B93C(1);
+    fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[JPAChildShape_getTexIdx(self->mChildShape)]]->mTexture, 1);
 }
 
 void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

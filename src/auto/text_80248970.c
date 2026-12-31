@@ -44,4 +44,3 @@ s32 fn_80248970(UnkPlayer* player) {
     }
     return count;
 }
-#pragma cplusplus reset

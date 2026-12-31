@@ -400,6 +400,9 @@ BOOL __DBIsExceptionMarked(__OSException exception) {
     return __DBInterface->exceptionMask & mask;
 }
 
+void DBPrintf(char* str, ...) {
+}
+
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
     __OSExceptionHandler oldHandler = *entry;
@@ -1040,6 +1043,29 @@ s32 udp_cc_shutdown(void) {
 
 s32 udp_cc_initialize(void) {
     return -1;
+}
+
+s32 ddh_cc_write(const u8* data, s32 size) {
+    s32 written;
+
+    if (!lbl_8053A708) {
+        MWTRACE(8, "cc not initialized\n");
+        return DDH_ERR_NOT_INITIALIZED;
+    }
+
+    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", data, size);
+
+    while (size > 0) {
+        MWTRACE(1, "cc_write sending %ld bytes\n", size);
+        written = fn_800705F8(data, size);
+        if (written == 0) {
+            break;
+        }
+        data += written;
+        size -= written;
+    }
+
+    return 0;
 }
 
 s32 ddh_cc_read(void* data, u32 size) {

@@ -596,7 +596,6 @@ struct J3DNBTScaleData : public J3DNBTScale {
 
 struct TexGenBlock {
     TexGenBlock() {}
-    void* operator new(u32 size) { return fn_80084370(size); }
 
     /* 0x08 */ virtual void reset(TexGenBlock* block);
 };
@@ -1689,15 +1688,16 @@ extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800C1B0C(void) {
-    for (u32 i = 0; i < 8; i++) {
-        u32 comp0 = i * 32;
-        for (int j = 0; j < 4; j++) {
-            u32 op = j * 8;
-            for (u32 k = 0; k < 8; k++) {
-                u32 idx = comp0 + op + k;
-                lbl_805397B4[idx * 3 + 0] = i;
-                lbl_805397B4[idx * 3 + 1] = j;
-                lbl_805397B4[idx * 3 + 2] = k;
+    u32 i;
+    int j;
+    u32 k;
+
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 4; j++) {
+            for (k = 0; k < 8; k++) {
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 0] = i;
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 1] = j;
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 2] = k;
             }
         }
     }

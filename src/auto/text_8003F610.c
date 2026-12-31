@@ -9423,6 +9423,45 @@ s32 fn_80062EFC(u32 handle, u32* ioResult) {
     fn_800616F4(bufferId);
     return error;
 }
+
+#pragma dont_inline on
+s32 fn_80062FE4(const char* path, u8 mode, u32* handle, u32* ioResult) {
+    CommandOpenFileRequest request;
+    s32 error;
+    s32 replyBufferId;
+    s32 bufferId;
+    TRKBuffer* buffer;
+    TRKBuffer* replyBuffer;
+
+    memset(&request, 0, sizeof(CommandOpenFileRequest));
+    *handle = 0;
+    request.commandID = DSMSG_OpenFile;
+    request.length = sizeof(CommandOpenFileRequest) + strlen(path) + 1;
+    request.mode = mode;
+    request.pathLength = strlen(path) + 1;
+
+    fn_80061784(&bufferId, &buffer);
+    error = fn_800613F0(buffer, &request, sizeof(CommandOpenFileRequest));
+    if (error == 0) {
+        error = fn_800613F0(buffer, path, strlen(path) + 1);
+    }
+
+    if (error == 0) {
+        *ioResult = 0;
+        error = fn_80063100(buffer, &replyBufferId, 7, 3, FALSE);
+        if (error == 0) {
+            replyBuffer = TRKGetBuffer(replyBufferId);
+        }
+        *ioResult = ((FileRequestReply*)replyBuffer->data)->ioResult;
+        *handle = ((FileRequestReply*)replyBuffer->data)->handle;
+        fn_800616F4(replyBufferId);
+    }
+
+    fn_800616F4(bufferId);
+    return error;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 s32 fn_80063500(void* mutex) {

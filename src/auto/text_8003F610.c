@@ -5103,6 +5103,11 @@ void TRKNubWelcome(void) {
     TRK_board_display(&lbl_804B2650);
 }
 
+s32 TRKTerminateNub(void) {
+    fn_800618C0();
+    return 0;
+}
+
 s32 fn_800618C0(void) {
     return 0;
 }

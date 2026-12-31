@@ -467,6 +467,37 @@ extern "C" bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     return result;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link) {
+    bool result = link->mList == self;
+
+    if (result) {
+        if (self->mLength == 1) {
+            self->mHead = 0;
+            self->mTail = 0;
+        } else if (link == self->mHead) {
+            link->mNext->mPrev = 0;
+            self->mHead = link->mNext;
+        } else if (link == self->mTail) {
+            link->mPrev->mNext = 0;
+            self->mTail = link->mPrev;
+        } else {
+            link->mPrev->mNext = link->mNext;
+            link->mNext->mPrev = link->mPrev;
+        }
+        link->mList = 0;
+        self->mLength--;
+    }
+    return result;
+}
+#pragma cplusplus reset
+
+void fn_80087348(JSUMemoryInputStream* self, const void* buffer, s32 length) {
+    self->mBuffer = buffer;
+    self->mLength = length;
+    self->mPosition = 0;
+}
+
 #pragma cplusplus reset
 
 /* JSUMemoryInputStream::seekPos */
@@ -491,6 +522,20 @@ s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
         self->mPosition = self->mLength;
     }
     return self->mPosition - oldPosition;
+}
+
+JSUMemoryInputStream* fn_80087450(JSUMemoryInputStream* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->base.vtbl = lbl_80499068;
+        if (self != NULL) {
+            self->base.vtbl = lbl_80499028;
+            fn_80086A9C((HandlerTable*)self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 #pragma cplusplus on

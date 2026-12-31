@@ -606,6 +606,22 @@ extern "C" void fn_80096BBC(J2DPane* self) {
         iter->clearAnmTransform();
     }
 }
+
+#pragma cplusplus on
+extern "C" const J2DAnmTransform* fn_80096C38(J2DPane* self, const J2DAnmTransform* transform) {
+    const J2DAnmTransform* anm = transform;
+
+    if (self->mTransform != 0) {
+        anm = self->mTransform;
+    }
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        iter->animationTransform(anm);
+    }
+    fn_80096EE0(self, anm);
+    return anm;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -27,11 +27,11 @@ extern u8 lbl_80491994[];
 void fn_80027B18(void* ptr, u32 size);
 void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
 void fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
-UnkStruct_8002E200* fn_8002E200(s32 arg0);
+u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
 
 void fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
-    if (fn_8002E200(self->unk_0x14)->unk_0x08 == 1) {
+    if (((UnkStruct_8002E200*)fn_8002E200((u8*)self, self->unk_0x14))->unk_0x08 == 1) {
         fn_8002DF5C(self, arg1);
     } else {
         fn_8002DD34(self, arg1);

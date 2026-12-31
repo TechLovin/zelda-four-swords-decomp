@@ -48,3 +48,20 @@ static inline void Vec3f_set(Vec3f* dst, f32 x, f32 y, f32 z) {
     dst->y = y;
     dst->z = z;
 }
+
+void fn_8033C968(UnkActor_8033C968* self) {
+    self->unk_0x240 = self->unk_0x090 & 3;
+    self->unk_0x108 = 8;
+    self->unk_0x23C = 0;
+    Vec3f_set(&self->unk_0x248, lbl_80542190, lbl_80542190, lbl_80542190);
+    Vec3f_set(&self->unk_0x03C, lbl_80542190, lbl_80542190, lbl_80542190);
+    self->unk_0x03C.x = lbl_8054218C;
+    self->unk_0x248.z = lbl_80542194;
+    self->unk_0x03C.y = lbl_80542198;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 180;
+    self->unk_0x244 = 0;
+    self->unk_0x230 = 0;
+    self->mEffect1 = fn_8013CC50(self->mLayer, &self->mPos, 0x183, 0, 0, NULL, NULL, 1, lbl_80542178);
+    self->mEffect2 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, 0, NULL, NULL, 1, lbl_80542178);
+}

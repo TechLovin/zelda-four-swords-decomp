@@ -1176,6 +1176,12 @@ extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* fact
     }
 }
 
+extern "C" void fn_800B5538(J2DPictureEx* self) {
+    if (self->mMaterial != 0) {
+        self->mAlpha = self->mMaterial->mMatColor.a;
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

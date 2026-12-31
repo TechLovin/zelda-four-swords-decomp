@@ -23,3 +23,9 @@ extern const f32 lbl_80543D80; // 26.0f
 
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
+
+void fn_80444590(UnkStruct_80444590* self) {
+    if (fn_80402940(self->mPane, 5, 0, lbl_80543D80, lbl_80543D78)) {
+        self->mState = 2;
+    }
+}

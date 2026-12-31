@@ -12,24 +12,25 @@ typedef struct Vec {
     /* 0x8 */ f32 z;
 } Vec;
 
-typedef struct J3DModel J3DModel;
+#pragma cplusplus on
+/* J3DModel, for its virtual functions */
+struct J3DModelVirtual {
+    /* 0x08 */ virtual void update();
+    /* 0x0C */ virtual void entry();
+    /* 0x10 */ virtual void calc();
+    /* 0x14 */ virtual void calcMaterial();
+    /* 0x18 */ virtual void calcDiffTexMtx();
+    /* 0x1C */ virtual void viewCalc();
+};
 
-typedef struct J3DModelVtbl {
-    /* 0x00 */ void* rtti[2];
-    /* 0x08 */ void (*update)(J3DModel* self);
-    /* 0x0C */ void (*entry)(J3DModel* self);
-    /* 0x10 */ void (*calc)(J3DModel* self);
-    /* 0x14 */ void (*calcMaterial)(J3DModel* self);
-    /* 0x18 */ void (*calcDiffTexMtx)(J3DModel* self);
-    /* 0x1C */ void (*viewCalc)(J3DModel* self);
-} J3DModelVtbl;
-
-struct J3DModel {
-    /* 0x00 */ const J3DModelVtbl* vtable;
+struct J3DModel : public J3DModelVirtual {
     /* 0x04 */ u8 unk_0x04[0x14];
     /* 0x18 */ Vec mBaseScale;
     /* 0x24 */ Mtx mBaseTransformMtx;
-};
+}; /* the rest isn't needed here */
+#pragma cplusplus reset
+
+typedef struct J3DModel J3DModel;
 
 typedef struct UnkCamera {
     /* 0x000 */ u8 unk_0x000[0x4];

@@ -34,3 +34,16 @@ u8 fn_803865B8(s32 player);
 u8 fn_80388EEC(s32 playerIdx);
 void* fn_8011921C(void); /* returns a lazily constructed singleton */
 void fn_801183BC(void* self);
+
+void fn_8012B02C(UnkStruct_8012B0D8* self) {
+    fn_8012A5EC(self);
+    fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+    if (fn_803865B8(0)) {
+        fn_80388EEC(0);
+        fn_801183BC(fn_8011921C());
+        self->unk_0x250 = 0x604;
+        self->unk_0x230++;
+        self->unk_0x244 = (self->unk_0x23C - (lbl_8053CB84 + self->unk_0x3F4)) / lbl_8053CBC0;
+        self->unk_0x24C = (self->unk_0x248 - lbl_8053CB88) / lbl_8053CBC0;
+    }
+}

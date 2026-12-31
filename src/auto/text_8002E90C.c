@@ -27,7 +27,24 @@ typedef struct JASHeap {
     /* 0x38 */ u8* mBase;
 } JASHeap;
 
+#pragma cplusplus on
 typedef struct JASWaveInfo {
+    JASWaveInfo& operator=(const JASWaveInfo& __restrict other) {
+        unk_0x00 = other.unk_0x00;
+        mBaseKey = other.mBaseKey;
+        unk_0x04 = other.unk_0x04;
+        mOffsetStart = other.mOffsetStart;
+        unk_0x0C = other.unk_0x0C;
+        unk_0x10 = other.unk_0x10;
+        unk_0x14 = other.unk_0x14;
+        unk_0x18 = other.unk_0x18;
+        unk_0x1C = other.unk_0x1C;
+        unk_0x20 = other.unk_0x20;
+        unk_0x22 = other.unk_0x22;
+        unk_0x24 = other.unk_0x24;
+        return *this;
+    }
+
     /* 0x00 */ u8 unk_0x00;
     /* 0x01 */ u8 mBaseKey;
     /* 0x04 */ f32 unk_0x04;
@@ -210,7 +227,7 @@ extern "C" JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     return self;
 }
 
-extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
+extern "C" void fn_8002EEC4(JASWaveGroup* __restrict self, s32 index, u32 waveId, const JASWaveInfo* __restrict info) {
     self->unk_0x78[index].unk_0x30 = waveId;
     self->unk_0x78[index].mWaveInfo = *info;
     self->unk_0x78[index].mWaveInfo.unk_0x24 = (s32*)&self->unk_0x04[0x44];

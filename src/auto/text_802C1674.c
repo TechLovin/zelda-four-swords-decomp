@@ -32,4 +32,40 @@ typedef struct UnkStruct_802C1674 {
 } UnkStruct_802C1674;
 
 void* fn_802D6A9C(void);
-u8 fn_802D6D70(void* scene, Vec2f pos, Vec2f key, u32 params, u32 id);
+u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 id);
+
+#pragma exceptions on
+
+static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
+    return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
+}
+
+static inline void addEntry(Vec2f pos, Vec2f key, u32 params, u32 id) {
+    fn_802D6D70(fn_802D6A9C(), &pos, &key, params, id);
+}
+
+static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
+    return self->unk_0x2AF != 0;
+}
+
+void fn_802C1674(UnkStruct_802C1674* self) {
+    if (self->unk_0x240 == 4 && self->unk_0xC4 == 0) {
+        if (!isUnk2AF(self)) {
+            return;
+        }
+        if (self->unk_0x2A8 != 0xFFFF) {
+            Vec2f pos;
+            Vec2f key;
+            u32 params = makeParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
+            u32 id = self->unk_0x238;
+
+            key.x = self->unk_0x230;
+            key.y = self->unk_0x234;
+            pos.x = self->mPosX;
+            pos.y = self->mPosY;
+            addEntry(pos, key, params, id);
+            self->unk_0x2A8 = 0xFFFF;
+            self->unk_0x2AF = 0;
+        }
+    }
+}

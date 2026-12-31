@@ -53,7 +53,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
 }
 
-#pragma cplusplus on
 void fn_8035CD00(Vec3f* out, UnkStruct_8035CD00* self) {
     Vec3f pos;
     Vec3f temp;

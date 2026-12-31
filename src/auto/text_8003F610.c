@@ -1397,26 +1397,6 @@ extern TRKFramingState lbl_804B8078; // gTRKFramingState
 extern s32 fn_80061A3C(void);        // TRKTestForPacket
 
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
-// MetroTRK's string literals, still in the shared .rodata unit. Put the literals back in their functions
-// when MetroTRK gets its own files.
-typedef struct TRKSerialHandlerStrings {
-    /* 0x00 */ char packetHeader[0x24];  // "TRK_Packet_Header \t    %ld bytes\n"
-    /* 0x24 */ char readMemory[0x24];    // "TRK_CMD_ReadMemory     %ld bytes\n"
-    /* 0x48 */ char writeMemory[0x24];   // "TRK_CMD_WriteMemory    %ld bytes\n"
-    /* 0x6C */ char connect[0x20];       // "TRK_CMD_Connect \t    %ld bytes\n"
-    /* 0x8C */ char replyAck[0x20];      // "TRK_CMD_ReplyAck\t    %ld bytes\n"
-    /* 0xAC */ char readRegisters[0x24]; // "TRK_CMD_ReadRegisters\t%ld bytes\n"
-} TRKSerialHandlerStrings;
-
-typedef struct TRKSetOptionStrings {
-    /* 0x00 */ char serialIO[0x20]; // "\nMetroTRK Option : SerialIO - "
-    /* 0x20 */ char enable[0x8];    // "Enable\n"
-    /* 0x28 */ char disable[0xC];   // "Disable\n"
-} TRKSetOptionStrings;
-
-extern const TRKSerialHandlerStrings lbl_8045D4C8;
-extern const TRKSetOptionStrings lbl_8045D698;
-
 typedef s32 UARTError;
 extern UARTError fn_80061B7C(const char* msg);       // usr_puts_serial
 extern BOOL fn_80062D34(void);                       // GetTRKConnected

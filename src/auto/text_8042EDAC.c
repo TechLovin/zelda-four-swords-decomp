@@ -52,3 +52,21 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 f32 fn_803832BC(char* dst, s32 messageId, s32 number, char* line2, char* line3);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_8042EDAC(UnkStruct_8042EB24* self, s32 messageId, u8 number) {
+    if (self->unk_0x12 == 0) {
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tmmt01')), messageId, number, 0, 0);
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tmmt02')), messageId, number, 0, 0);
+
+        fn_80402E08(self->unk_0x08, lbl_80543AF8, lbl_80543AFC);
+        self->unk_0x08->unk_0x20[1] = 0;
+        self->unk_0x0C->mPane->setAlpha(0);
+        self->unk_0x0C->unk_0x20[3] = 0;
+        self->unk_0x10 = 0;
+        self->unk_0x12 = 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

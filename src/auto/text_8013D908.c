@@ -1,3 +1,34 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef f32 Mtx[3][4];
+
+typedef struct UnkMtxPair {
+    /* 0x00 */ Mtx mViewMtx;
+    /* 0x30 */ Mtx mProjMtx;
+} UnkMtxPair;
+
+typedef struct UnkCamera {
+    /* 0x00 */ u8 unk_0x00[0xE4];
+    /* 0xE4 */ UnkMtxPair unk_0xE4;
+} UnkCamera;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ UnkCamera* unk_0x24;
+} UnkStruct_8053AB10;
+
+typedef struct UnkClass_800EBF88 UnkClass_800EBF88;
+
+typedef struct UnkStruct_8013DB2C {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ UnkClass_800EBF88* unk_0x0C;
+} UnkStruct_8013DB2C;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
+void fn_8013B438(UnkStruct_8053AB10* self);
+void fn_800EBF88(UnkClass_800EBF88* self, UnkMtxPair* mtx, u8 arg2);

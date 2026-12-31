@@ -64,9 +64,9 @@ public:
 
     void construct(const TAllocator<T>& allocator, ExtendFunc extend) {
         mAllocator = allocator;
-        mBegin = NULL;
-        mEnd = NULL;
-        mCapacity = NULL;
+        mBegin = 0;
+        mEnd = 0;
+        mCapacity = 0;
         mExtend = extend;
     }
 

@@ -169,6 +169,14 @@ void fn_800367D8(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800367F8(JASTrack* track) {
+    JASCriticalSection cs;
+    fn_80039154(&lbl_8052E77C, track);
+    track->unk_0x240 = 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80036848(JASTrack* track) {
     JASCriticalSection cs;
     track->unk_0x244_6 = 1;

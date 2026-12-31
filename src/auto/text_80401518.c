@@ -22,3 +22,33 @@ extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_802B1D98* lbl_8053ACA8;
 extern BOOL lbl_8053ADE0; // a drive error is being shown
 extern s8 lbl_8053ADE4;   // init guard of lbl_8053ADE0
+
+BOOL fn_80401518(void* self) {
+    s32 driveStatus;
+
+    if (!lbl_8053ADE4) {
+        lbl_8053ADE0 = FALSE;
+        lbl_8053ADE4 = TRUE;
+    }
+
+    driveStatus = DVDGetDriveStatus();
+    if (driveStatus != 0 && driveStatus != 1) {
+        lbl_8053ADE0 = TRUE;
+    }
+
+    if (lbl_8053ADE0) {
+        if (driveStatus == 0) {
+            lbl_8053ADE0 = FALSE;
+        } else if (DVDGetDriveStatus() != -1 && fn_802B1DCC(lbl_8053ACA8)) {
+            fn_802B1DE8(lbl_8053ACA8);
+            fn_802B1BE0(lbl_8053ACA8, 1, 0x80000000, FALSE);
+        } else {
+            fn_80401318(self, driveStatus);
+        }
+    }
+
+    if (lbl_8053ADE0 == TRUE) {
+        lbl_80529DEC.unk_0x250 = 1;
+    }
+    return lbl_8053ADE0;
+}

@@ -177,6 +177,7 @@ extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 extern s32 OSDisableScheduler(void);
 extern s32 OSEnableScheduler(void);
+extern s32 Reschedule_8053A490;
 extern void OSInitThreadQueue(OSThreadQueue* queue);
 extern void fn_80043568(OSMutex* mutex);       // OSLockMutex
 extern OSThread* fn_80045214(void);            // OSGetCurrentThread
@@ -1447,6 +1448,28 @@ void OSClearContext(OSContext* context) {
     }
 }
 
+BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags) {
+    BOOL enabled = OSDisableInterrupts();
+
+    while (queue->usedCount == 0) {
+        if (!(flags & OS_MESSAGE_BLOCK)) {
+            OSRestoreInterrupts(enabled);
+            return FALSE;
+        }
+        fn_8004613C(&queue->queueReceive);
+    }
+
+    if (message != NULL) {
+        *message = queue->msgArray[queue->firstIndex];
+    }
+    queue->firstIndex = (queue->firstIndex + 1) % queue->msgCount;
+    queue->usedCount--;
+
+    fn_80046228(&queue->queueSend);
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
 BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags) {
     BOOL enabled = OSDisableInterrupts();
 
@@ -1746,12 +1769,52 @@ void fn_80043DA8(s32 resetCode) {
     Reset(resetCode * 8);
 }
 
+u32 OSGetResetCode(void) {
+    if (*(u8*)0x800030E2 != 0) {
+        return OS_RESETCODE_RESTART;
+    }
+    return (__PIRegs[9] & ~7) >> 3;
+}
+
+void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
+    OSResetCallback callback;
+
+    lbl_8053A480 = __OSGetSystemTime();
+    while (__OSGetSystemTime() - lbl_8053A480 < OSMicrosecondsToTicks(100) && !(__PIRegs[0] & 0x10000)) {
+    }
+    if (!(__PIRegs[0] & 0x10000)) {
+        lbl_8053A470 = lbl_8053A46C = TRUE;
+        __OSMaskInterrupts(OS_INTERRUPTMASK_PI_RSW);
+        if (lbl_8053A468 != NULL) {
+            callback = lbl_8053A468;
+            lbl_8053A468 = NULL;
+            callback();
+        }
+    }
+    __PIRegs[0] = 2;
+}
+
 void fn_800450A8(void) {
 
 }
 
 OSThread* fn_80045214(void) {
     return *(OSThread**)0x800000E4;
+}
+
+BOOL fn_80045220(OSThread* thread) {
+    return (thread->state == OS_THREAD_STATE_MORIBUND || thread->state == 0) ? TRUE : FALSE;
+}
+
+extern s32 Reschedule_8053A490;
+s32 OSEnableScheduler(void) {
+    BOOL enabled;
+    s32 count;
+
+    enabled = OSDisableInterrupts();
+    count = Reschedule_8053A490--;
+    OSRestoreInterrupts(enabled);
+    return count;
 }
 
 void fn_800452D4(OSThread* thread) {

@@ -82,6 +82,19 @@ J3DShapeFactory* fn_800CE43C(J3DShapeFactory* factory, const J3DShapeBlock* bloc
 s32 fn_800CEB28(J3DShapeFactory* factory, s32 idx, u32 flags);
 s32 fn_800CEBB4(J3DShapeFactory* factory, u32 count);
 
+u32 fn_800E309C(J3DModelLoader* self, const J3DJointBlock* block) {
+    u32 size = 0;
+    u32 count;
+
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    count = block->mJointNum;
+    size += count * sizeof(J3DJoint*);
+    size += count * sizeof(J3DJoint);
+    return size;
+}
+
 u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
     s32 size = 0;
     J3DShapeFactory factory;

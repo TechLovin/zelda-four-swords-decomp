@@ -29,6 +29,10 @@ void fn_802B1D98(UnkStruct_802B1D98* self) {
     self->unk_0x06 = 0;
 }
 
+BOOL fn_802B1DB0(void) {
+    return lbl_80529DEC.unk_0x220 != 0;
+}
+
 void fn_802B1EB0(void) {
 
 }

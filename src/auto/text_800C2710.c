@@ -859,6 +859,10 @@ void fn_800DDA9C(J3DPEBlockFogOff* block, const J3DBlendInfo* blend) {
     *(u32*)&block->mBlend = *(const u32*)blend;
 }
 
+J3DBlendInfo* fn_800DDAB4(J3DPEBlockFogOff* block) {
+    return &block->mBlend;
+}
+
 void fn_800DDABC(J3DPEBlockFogOff* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
 }

@@ -2659,12 +2659,13 @@ typedef struct SIPacket {
     /* 0x08 */ u32 outputBytes;
     /* 0x0C */ void* input;
     /* 0x10 */ u32 inputBytes;
-    /* 0x14 */ void (*callback)(s32 chan, u32 error, void* context);
+    /* 0x14 */ void (*callback)(s32 chan, u32 sr, OSContext* context);
     /* 0x18 */ s64 fire;
 } SIPacket;
 
 extern SIControl Si_80498424;
 extern SIPacket Packet_804B9898[4];
+extern s64 lbl_804B99D8[4]; /* XferTime */
 extern const char* __SIVersion;
 void SIInterruptHandler(s16 interrupt, OSContext* context);
 
@@ -2698,7 +2699,7 @@ extern SIPollingHandler lbl_804B9A38[4]; /* RDSTHandler */
 typedef void (*SITypeAndStatusCallback)(s32 chan, u32 type);
 extern SITypeAndStatusCallback lbl_804B99F8[4][4]; /* TypeCallback */
 BOOL fn_8007456C(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
-                 void (*callback)(s32 chan, u32 error, void* context)); /* __SITransfer */
+                 void (*callback)(s32 chan, u32 sr, OSContext* context)); /* __SITransfer */
 
 typedef struct OSAlarm OSAlarm;
 struct OSAlarm {

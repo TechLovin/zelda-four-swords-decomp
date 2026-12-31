@@ -182,6 +182,10 @@ void fn_800BECE0(void) {
 
 }
 
+s32 fn_800BECE4(void) {
+    return 2;
+}
+
 s32 fn_800BECEC(void) {
     return 0;
 }

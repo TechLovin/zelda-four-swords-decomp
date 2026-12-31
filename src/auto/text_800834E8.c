@@ -448,13 +448,38 @@ void* fn_8008584C(void* param);
 static inline JKRThread* JKRThread_searchThread(OSThread* record) {
     JSUPtrLink* link;
 
-    for (link = lbl_8052E850.mHead; link != 0; link = link->mNext) {
+    for (link = lbl_8052E850.getFirstLink(); link != 0; link = link->mNext) {
         JKRThread* thread = (JKRThread*)link->mObject;
         if (thread->mThreadRecord == record) {
             return thread;
         }
     }
     return 0;
+}
+
+/* JKRThread::setCommon_mesgQueue */
+extern "C" void fn_8008574C(JKRThread* self, JKRHeap* heap, s32 messageCount) {
+    self->mMessageCount = messageCount;
+    self->mMessages = (OSMessage*)fn_80083868(self->mMessageCount * sizeof(OSMessage), 0, heap);
+    fn_80042EBC(&self->mMessageQueue, self->mMessages, self->mMessageCount);
+    fn_80086F58(&lbl_8052E850, &self->mThreadListLink);
+    self->mCurrentHeap = 0;
+    self->mCurrentHeapError = 0;
+}
+
+/* JKRThread::setCommon_heapSpecified */
+extern "C" void fn_800857BC(JKRThread* self, JKRHeap* heap, u32 stackSize, s32 priority) {
+    self->mHeap = heap;
+    self->mStackSize = stackSize & ~0x1F;
+    self->mStackMemory = fn_80083868(self->mStackSize, 0x20, self->mHeap);
+    self->mThreadRecord = (OSThread*)fn_80083868(sizeof(OSThread), 0x20, self->mHeap);
+    fn_8004581C(self->mThreadRecord, fn_8008584C, self, (u8*)self->mStackMemory + self->mStackSize, self->mStackSize,
+                priority, 1);
+}
+
+/* JKRThread::start */
+extern "C" void* fn_8008584C(void* param) {
+    return ((JKRThread*)param)->run();
 }
 
 #pragma cplusplus reset

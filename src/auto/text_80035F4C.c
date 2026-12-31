@@ -53,6 +53,33 @@ void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
 s32 fn_80038904(JASTrack* track);
 void fn_800391E0(void* list);
 
+extern const u32 lbl_8053B288;
+u16 fn_800399B4(JASTrackPort* port, u32 index);
+void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
+void fn_800334D0(void* intrMgr, u32 index);
+void fn_80037FC8(JASTrack* track, s16* values) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        track->unk_0x1F4[i] = values[i];
+    }
+    track->unk_0x214 &= lbl_8053B288;
+    track->unk_0x214 |= 8;
+}
+
+void fn_80038028(JASTrack* track, s16* values) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        track->unk_0x204[i] = values[i];
+    }
+    track->unk_0x214 |= lbl_8053B288;
+}
+
+u16 fn_8003807C(JASTrack* track, u32 index) {
+    return fn_800399B4(&track->mPort, index);
+}
+
 s32 fn_80039060(JASTrack* track) {
     if (track->unk_0x244_6) {
         fn_800378A0(track, 1, 1.0f);

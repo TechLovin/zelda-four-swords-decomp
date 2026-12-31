@@ -374,7 +374,7 @@ static inline f32 JPAFieldBlock_calcFadeAffect(const JPAFieldBlock* self, f32 ti
     } else if ((status & 0x40) && time >= self->mData->mFadeOutTime) {
         affect = self->mFadeOutRate * (self->mData->mDisTime - time);
     } else if ((status & 0x20) && time < self->mData->mFadeInTime) {
-        affect = (time - self->mData->mEnTime) * self->mFadeInRate;
+        affect = self->mFadeInRate * (time - self->mData->mEnTime);
     }
     return affect;
 }

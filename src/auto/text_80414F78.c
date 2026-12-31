@@ -16,3 +16,24 @@ extern void* lbl_8053AEC4; /* global instance */
 u32 fn_80309C4C(void* self, u32 mask, s32 count);
 BOOL fn_8042EBEC(void* self);
 BOOL fn_8042EC7C(void* self);
+
+void fn_80414F78(UnkStruct_80414F78* self) {
+    switch (self->mState) {
+    case 0:
+        if (fn_8042EC7C(lbl_8053AEC4)) {
+            self->mState = 1;
+        }
+        break;
+    case 1:
+        if (fn_80309C4C(lbl_8053AD30, 0x1300, -1) != 0) {
+            self->mState = 2;
+        }
+        break;
+    case 2:
+        if (fn_8042EBEC(lbl_8053AEC4)) {
+            self->mState = 0;
+            self->unk_0x109 = 1;
+        }
+        break;
+    }
+}

@@ -31,3 +31,13 @@ extern const f32 lbl_80543CE8;
 extern const f32 lbl_80543CEC;
 
 UnkStruct_80536C40* fn_80095FB4(void*);
+
+f32 fn_8043D514(UnkStruct_8053AED0* self) {
+    f32 result = lbl_80543C88;
+
+    if (self->unk_0x10B && self->unk_0x10C == 1) {
+        UnkStruct_80536C40* bounds = fn_80095FB4(self->unk_0x064->unk_0x04);
+        result = lbl_80543CE8 * (lbl_80543CEC - (bounds->unk_0x04 - lbl_80543CC8)) / lbl_80543CC4;
+    }
+    return result;
+}

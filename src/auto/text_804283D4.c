@@ -121,7 +121,9 @@ typedef struct THPPlayer {
     /* 0xA2 */ u8 mInternalState;
     /* 0xA3 */ u8 mPlayFlag;
     /* 0xA4 */ u8 mAudioExist;
-    /* 0xA5 */ u8 unk_0xA5[0xF];
+    /* 0xA5 */ u8 unk_0xA5[0xB];
+    /* 0xB0 */ u8 mOnMemory;
+    /* 0xB1 */ u8 unk_0xB1[0x3];
     /* 0xB4 */ u8* mMovieData;
     /* 0xB8 */ s32 mInitOffset;
     /* 0xBC */ s32 mInitReadSize;

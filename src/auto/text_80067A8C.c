@@ -1459,6 +1459,15 @@ BOOL fn_8007580C(BOOL final) {
     return TRUE;
 }
 
+void fn_800769FC(s32 chan) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->ret != 0) {
+        return;
+    }
+    gba->status[0] = gba->input[0] & 0x3A;
+}
+
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     BOOL enabled;
@@ -1556,6 +1565,21 @@ TCResource* fn_80077134(TCResource* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID) {
+    TResourceContainerEnumerator enumerator(*self);
+
+    while (enumerator) {
+        TResource* resource = &*enumerator;
+
+        if (groupID == ((const TResourceInfoBlock*)resource->mInfo)->mGroupID) {
+            return resource;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
 
 TResource* fn_8007722C(TCResource* self) {
     TResource* resource = fn_80084370(sizeof(TResource));

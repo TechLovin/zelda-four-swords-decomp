@@ -18,7 +18,7 @@ typedef struct UnkAnim {
     /* 0x18 */ s32 unk_0x18;
     /* 0x1C */ s32 unk_0x1C;
     /* 0x20 */ u8 unk_0x20;
-    /* 0x24 */ u8 mFrameCtrl[0x4]; // real size unknown
+    /* 0x24 */ UnkFrameCtrl mFrameCtrl;
 } UnkAnim;
 
 typedef struct UnkActor {
@@ -37,17 +37,19 @@ void fn_8021B668(UnkActor* self);
 
 void fn_8021917C(UnkActor* self) {
     s32 prev;
+    s32 cur;
 
     if (self->mAnim.unk_0x8 == 1) {
-        if (fn_800C3638(self->mAnim.mFrameCtrl, lbl_8053FC78) || fn_800C3638(self->mAnim.mFrameCtrl, lbl_8053FC7C) ||
-            fn_800C3638(self->mAnim.mFrameCtrl, lbl_8053FC80)) {
+        if (fn_800C3638(&self->mAnim.mFrameCtrl, lbl_8053FC78) || fn_800C3638(&self->mAnim.mFrameCtrl, lbl_8053FC7C) ||
+            fn_800C3638(&self->mAnim.mFrameCtrl, lbl_8053FC80)) {
             fn_801F0E34(self, 0x4006B, 0);
         }
     }
 
     prev = self->mAnim.unk_0x10;
     fn_801CE4BC(self);
-    if (self->mAnim.unk_0x8 == 1 && prev != 5 && self->mAnim.unk_0x10 == 5) {
+    cur = self->mAnim.unk_0x10;
+    if (self->mAnim.unk_0x8 == 1 && prev != 5 && cur == 5) {
         fn_8021B668(self);
     }
 }

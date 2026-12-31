@@ -116,12 +116,13 @@ void* fn_80033730(void* self, s16 flag) {
 }
 
 /* JASSeqParser::conditionCheck: tests register 3 for the conditional commands */
-static inline u8 JASSeqParser_conditionCheck(void* self, JASTrack* track, s32 condition) {
+#pragma cplusplus on
+static inline bool JASSeqParser_conditionCheck(void* self, JASTrack* track, s32 condition) {
     u16 value = fn_80033984(self, track, 3);
 
     switch (condition) {
         case 0:
-            return TRUE;
+            return true;
         case 1:
             return value == 0;
         case 2:
@@ -133,8 +134,9 @@ static inline u8 JASSeqParser_conditionCheck(void* self, JASTrack* track, s32 co
         case 5:
             return value < 0x8000;
     }
-    return FALSE;
+    return false;
 }
+#pragma cplusplus reset
 
 s32 fn_80033BAC(s32 unused, u32* obj, u32* args) {
     u32 offset = args[1];
@@ -156,6 +158,13 @@ s32 fn_80033C1C(s32 unused, void* obj, u32* args) {
 extern void fn_80035FF8(void* track, u32 index);
 s32 fn_80033C48(s32 unused, void* obj, u32* args) {
     fn_80035FF8(obj, args[0]);
+    return 0;
+}
+
+s32 fn_80033C74(void* self, JASTrack* track, u32* args) {
+    if (JASSeqParser_conditionCheck(self, track, args[0])) {
+        fn_80035FF8(track, args[1]);
+    }
     return 0;
 }
 

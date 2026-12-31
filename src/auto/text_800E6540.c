@@ -399,7 +399,8 @@ typedef struct JPAFieldBlockData {
     /* 0x0C */ TVec3f mPos;
     /* 0x18 */ TVec3f mDir;
     /* 0x24 */ f32 mMag;
-    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x28 */ u8 unk_0x28[0x4];
+    /* 0x2C */ f32 mVal1; // meaning depends on the field type
     /* 0x30 */ f32 mFadeInTime;
     /* 0x34 */ f32 mFadeOutTime;
     /* 0x38 */ f32 mEnTime;

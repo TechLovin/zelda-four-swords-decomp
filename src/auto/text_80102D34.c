@@ -78,3 +78,28 @@ static inline void setState(UnkActor* self, s32 state) {
     self->unk_0x244 = 0;
 }
 
+void fn_80102D34(UnkActor* self) {
+    self->unk_0x060 = lbl_8053C1C4;
+    self->unk_0x064 = lbl_8053C1C4;
+    self->unk_0x068 = lbl_8053C1C8;
+    self->unk_0x06C = lbl_8053C1C8;
+    self->unk_0x235 = 1;
+    self->unk_0x238 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x23C = -1;
+    self->unk_0x236 = fn_80138A30(lbl_8053AAF8);
+    self->unk_0x24C = (s32)(lbl_8053C1CC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 0x10;
+    if (self->unk_0x24C == 0x14) {
+        self->unk_0x24C = 0x13;
+    }
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 0;
+    self->unk_0x27C = 0;
+    self->unk_0x280 = 0;
+
+    if (self->unkVirtual_0x34()) {
+        setState(self, 7);
+    } else {
+        setState(self, 0);
+    }
+}

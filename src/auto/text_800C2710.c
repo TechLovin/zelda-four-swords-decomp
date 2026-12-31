@@ -1184,19 +1184,17 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
-#pragma cplusplus on
 J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
-    J3DAnmColor* color = J3DAnmColor_ct((J3DAnmColor*)self);
-
-    color->base.vtable = lbl_8049A91C;
-    self->mColorR = 0;
-    self->mColorG = 0;
-    self->mColorB = 0;
-    self->mColorA = 0;
-    self->mAnmTable = 0;
+    J3DAnmColor_ct((J3DAnmColor*)self);
+    self->base.vtable = lbl_8049A91C;
+    self->mColorR = NULL;
+    self->mColorG = NULL;
+    self->mColorB = NULL;
+    self->mColorA = NULL;
+    self->mAnmTable = NULL;
     return self;
 }
-#pragma cplusplus reset
+
 J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A930;

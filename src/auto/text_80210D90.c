@@ -23,3 +23,41 @@ void fn_80212ECC(UnkActor_80210D90* self);
 void* fn_802D6A9C(void);
 void fn_802D8050(void* self, s32 arg1, u8 arg2, u8 arg3);
 
+void fn_80210D90(UnkActor_80210D90* self) {
+    UnkActor_80210D90* target;
+    s32 id;
+    s32 flag;
+
+    self->unk_0x230 |= 0x20000;
+    fn_801F3604(self);
+    switch (self->unk_0x248) {
+        case 1:
+            id = self->unk_0x388;
+            if (id >= 0) {
+                target = fn_801F666C(fn_801F856C(), id);
+                if (target != NULL) {
+                    fn_80212ECC(target);
+                }
+            }
+            flag = self->unk_0x2B8;
+            if (flag != 0) {
+                fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
+            }
+            break;
+        case 6:
+            flag = self->unk_0x2B8;
+            if (flag != 0) {
+                fn_802D8050(fn_802D6A9C(), flag, 0, 0xFF);
+            }
+            break;
+    }
+    id = self->unk_0x388;
+    if (id >= 0) {
+        target = fn_801F666C(fn_801F856C(), id);
+        if (target != NULL) {
+            target->unk_0x230 |= 0x4000;
+        }
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x248 = 6;
+}

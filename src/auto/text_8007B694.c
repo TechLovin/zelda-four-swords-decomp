@@ -498,6 +498,39 @@ SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     return NULL;
 }
 
+SDIFileEntry* fn_8007C59C(JKRArchive* self, const char* name) {
+    SDIFileEntry* fileEntry = self->mFiles;
+    JKRArcName arcName;
+    u32 i;
+
+    fn_8007C6F4(&arcName, name);
+    for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+        if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
+            return fileEntry;
+        }
+    }
+    return NULL;
+}
+
+SDIFileEntry* fn_8007C674(JKRArchive* self, u16 id) {
+    SDIFileEntry* fileEntry;
+    u32 i;
+
+    if (id != 0xFFFF) {
+        fileEntry = &self->mFiles[id];
+        if (fileEntry->fileID == id && ((fileEntry->typeFlagsAndNameOffset >> 24) & 1)) {
+            return fileEntry;
+        }
+        fileEntry = self->mFiles;
+        for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+            if (fileEntry->fileID == id && ((fileEntry->typeFlagsAndNameOffset >> 24) & 1)) {
+                return fileEntry;
+            }
+        }
+    }
+    return NULL;
+}
+
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
     int index = fileEntry - self->mFiles;
 

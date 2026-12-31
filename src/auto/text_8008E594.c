@@ -75,3 +75,4 @@ void fn_8008E594(void) {
     fn_80086EA4(&lbl_8052EB98, FALSE);
     __register_global_object(&lbl_8052EB98, fn_8008E6A4, &lbl_804BA4A4);
 }
+__declspec(section ".ctors") extern void (*const fn_8008E594_reference)(void) = fn_8008E594;

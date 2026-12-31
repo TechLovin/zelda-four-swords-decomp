@@ -167,7 +167,43 @@ struct JPAResource {
     /* 0x00 */ u8 unk_0x0[0x1C];
     /* 0x1C */ JPABaseShape* mBaseShape;
     /* 0x20 */ JPAExtraShape* mExtraShape;
+    /* 0x24 */ u8 unk_0x24[0x8];
+    /* 0x2C */ struct JPADynamicsBlock* mDynamicsBlock;
+    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x3C */ u16 mUsrIdx;
 };
+
+typedef struct ResTIMG ResTIMG;
+
+typedef struct JUTTexture {
+    /* 0x00 */ u8 mTexObj[0x20]; /* GXTexObj */
+    /* 0x20 */ const ResTIMG* mTexInfo;
+    /* 0x24 */ u8 unk_0x24[0x1C];
+} JUTTexture; // size 0x40
+
+typedef struct JPATextureData {
+    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x0C */ char mName[0x14];
+} JPATextureData;
+
+typedef struct JPATexture {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JUTTexture mTexture;
+    /* 0x44 */ const JPATextureData* mData;
+} JPATexture; // size 0x48
+
+struct JPAResourceManager {
+    /* 0x00 */ void* mHeap;
+    /* 0x04 */ JPAResource** mResources;
+    /* 0x08 */ JPATexture** mTextures;
+    /* 0x0C */ u16 mResMaxNum;
+    /* 0x0E */ u16 mResRegNum;
+    /* 0x10 */ u16 mTexMaxNum;
+    /* 0x12 */ u16 mTexRegNum;
+};
+
+s32 fn_8006D828(const char* a, const char* b);                       // strcmp
+void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName); // JUTTexture::storeTIMG
 
 typedef struct JPABaseParticle {
     /* 0x00 */ u8 unk_0x0[0xC];

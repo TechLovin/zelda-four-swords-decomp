@@ -5963,7 +5963,7 @@ void fn_8005E988(void) {
 }
 
 void __GXSetIndirectMask(u32 mask) {
-    __GXData->iref = (__GXData->iref & ~0xFF) | (mask & 0xFF);
+    SET_REG_FIELD(__GXData->iref, 8, 0, mask);
     GX_WRITE_BP_REG(__GXData->iref);
     __GXData->bpSent = 0;
 }
@@ -6162,7 +6162,6 @@ s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count) {
     return error;
 }
 
-#pragma use_lmw_stmw on
 s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     s32 error;
     s32 i;

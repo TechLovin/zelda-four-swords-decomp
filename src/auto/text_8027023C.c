@@ -40,6 +40,11 @@ s32 fn_802702E4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC74);
 }
 
+void fn_802702EC(UnkStruct_8027023C* self) {
+    self->unk_0x0C74 = 0;
+    lbl_80529DEC.unk_0x1F4[self->unk_0x0004] = 0;
+}
+
 s32 fn_80270310(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC70);
 }

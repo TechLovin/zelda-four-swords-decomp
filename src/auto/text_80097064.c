@@ -765,6 +765,9 @@ class J2DAnmTransform;
 class J2DAnmColor;
 
 extern "C" {
+void fn_80099E0C(J2DPicture* self);                                    /* J2DPicture::setBlendKonstColor */
+void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
+                 bool rotate90);                                       /* J2DPicture::setTexCoord */
 void fn_80095BCC(J2DPane* self, const TBox2& bounds);                  /* J2DPane::place */
 void fn_800AFC6C(J2DMaterial* self);                                   /* J2DMaterial::animation */
 void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */

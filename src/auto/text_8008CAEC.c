@@ -207,6 +207,12 @@ public:
     /* 0x20 */ virtual int getDescent() const;
     /* 0x24 */ virtual int getHeight() const;
     /* 0x28 */ virtual int getWidth() const;
+    /* 0x2C */ virtual void getWidthEntry(int chr, struct JUTFontWidth* width) const;
+    /* 0x30 */ virtual int getCellWidth() const;
+    /* 0x34 */ virtual int getCellHeight() const;
+    /* 0x38 */ virtual int getFontType() const;
+    /* 0x3C */ virtual void* getResFont() const;
+    /* 0x40 */ virtual bool isLeadByte(int chr) const;
 
     /* 0x04 */ u8 mValid;
     /* 0x05 */ u8 mFixed;
@@ -589,6 +595,24 @@ JUTGamePad* fn_8008E328(s32 port) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008E364(u32 mask) {
+    for (int i = 0; i < 4; i++) {
+        if (!(lbl_8053A938 & lbl_80499480[i])) {
+            if (lbl_8053A934[i] && (lbl_8053A938 & lbl_80499470[i])) {
+                fn_8004EA24(i, PAD_MOTOR_STOP);
+                lbl_8053A934[i] = FALSE;
+            }
+            JUTGamePad* pad = fn_8008E328(i);
+            if (pad != NULL) {
+                fn_8008E2B8(&pad->mRumble, pad->mPortNum);
+            }
+        }
+    }
+    lbl_8053A938 = mask & 0xF0000000;
+}
+#pragma cplusplus reset
 
 void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
     self->mRepeatCount = 0;

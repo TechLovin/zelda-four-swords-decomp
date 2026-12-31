@@ -34,3 +34,19 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter);
 u8 fn_80219E04(UnkActor* self);
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
+void fn_8021B5C4(UnkActor* self) {
+    s32 layer;
+    s8 arg4;
+
+    if (self->unk_0x2C4 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x2C4);
+        self->unk_0x2C4 = NULL;
+    }
+    layer = self->mLayer;
+    arg4 = 0;
+    if (fn_80219E04(self)) {
+        arg4 = -6;
+    }
+    self->unk_0x2C4 = fn_8013CC50(layer, &self->mPos, 0x344, 0, arg4, NULL, NULL, 1, lbl_8053FCD4);
+}

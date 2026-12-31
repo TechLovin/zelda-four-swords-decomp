@@ -454,12 +454,14 @@ public:
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
+    /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
 
     /* 0x04 */ u16 unk_0x04;
     /* 0x06 */ u8 unk_0x06[0x20 - 0x06];
     /* 0x20 */ TBox2 mBounds;
     /* 0x30 */ TBox2 mGlobalBounds;
-    /* 0x40 */ u8 unk_0x40[0x80 - 0x40];
+    /* 0x40 */ u8 unk_0x40[0x50 - 0x40];
+    /* 0x50 */ Mtx mPositionMtx;
     /* 0x80 */ Mtx mGlobalMtx;
     /* 0xB0 */ u8 unk_0xB0;
     /* 0xB1 */ u8 mCullMode;
@@ -472,14 +474,13 @@ public:
 
 class J2DAnmTransform;
 
-/* The panes that are drawn into a box; animationTransform and draw are the only slots known. */
+/* The panes that are drawn into a box; rewriteAlpha, animationTransform and draw are the only slots known. */
 class J2DDrawPane : public J2DPane {
 public:
-    /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
     /* 0x54 */ virtual void unkVirtual_0x54();
-    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x58 */ virtual void rewriteAlpha();
     /* 0x5C */ virtual void unkVirtual_0x5C();
     /* 0x60 */ virtual void unkVirtual_0x60();
     /* 0x64 */ virtual void unkVirtual_0x64();

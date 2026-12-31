@@ -172,7 +172,10 @@ void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEnt
 u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression,
                 void** outBuffer); /* JKRAramArchive::fetchResource_subroutine, allocating the buffer */
 u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize,
-                s32 compression); /* JKRAramArchive::fetchResource_subroutine */
+                                  s32 compression); /* JKRAramArchive::fetchResource_subroutine */
+SDIFileEntry* fn_8007C640(const JKRAramArchive* self, const void* resource); /* JKRArchive::findPtrResource */
+u32 fn_8007AAF8(JKRAramArchive* self, const void* resource); /* JKRAramArchive::getExpandedResSize */
+
 
 extern JSUPtrList lbl_8052E7D8; /* JKRAramHeap::sAramList */
 extern u8 lbl_80498C10[];       /* JKRAramHeap's vtable */

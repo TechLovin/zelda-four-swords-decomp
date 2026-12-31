@@ -3619,6 +3619,39 @@ extern "C" void fn_800C8800(J3DTransformInfo* __restrict info) {
     }
 }
 
+extern "C" void fn_800C8968(const J3DTransformInfo* __restrict info) {
+    J3DJoint* joint = lbl_8053A9EC;
+    J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
+    u16 jntNo = joint->mJntNo;
+    f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
+
+    fn_800BBADC(info, anmMtx);
+    if (info->mScale.x == 1.0f && info->mScale.y == 1.0f && info->mScale.z == 1.0f) {
+        mtxBuffer->setScaleFlag(jntNo, 1);
+    } else {
+        mtxBuffer->setScaleFlag(jntNo, 0);
+        fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
+    }
+    if (joint->mScaleCompensate == 1) {
+        f32 invX = __fres(lbl_80536E30.x);
+        f32 invY = __fres(lbl_80536E30.y);
+        f32 invZ = __fres(lbl_80536E30.z);
+
+        anmMtx[0][0] *= invX;
+        anmMtx[0][1] *= invX;
+        anmMtx[0][2] *= invX;
+        anmMtx[1][0] *= invY;
+        anmMtx[1][1] *= invY;
+        anmMtx[1][2] *= invY;
+        anmMtx[2][0] *= invZ;
+        anmMtx[2][1] *= invZ;
+        anmMtx[2][2] *= invZ;
+    }
+    fn_800468F8(lbl_80536DF4, anmMtx, lbl_80536DF4);
+    fn_800468C4(lbl_80536DF4, anmMtx);
+    lbl_80536E30 = info->mScale;
+}
+
 extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     J3DJoint* joint;
 
@@ -3763,21 +3796,6 @@ void* fn_800CA644(void* self, s16 flag) {
     }
     return self;
 }
-
-#pragma cplusplus on
-extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, u32 no);
-extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
-    J3DTexCoord coord[8];
-    u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
-
-    for (u8 i = 0; i < texGenNum; i++) {
-        coord[i] = fn_800CB194(self, idx, i);
-    }
-    J3DCurrentMtx_setCurrentTexMtx(material->mCurrentMtx, coord[0].getTexGenMtx(), coord[1].getTexGenMtx(),
-                                   coord[2].getTexGenMtx(), coord[3].getTexGenMtx(), coord[4].getTexGenMtx(),
-                                   coord[5].getTexGenMtx(), coord[6].getTexGenMtx(), coord[7].getTexGenMtx());
-}
-#pragma cplusplus reset
 
 void fn_800CAAA8(void) {
 
@@ -6874,22 +6892,23 @@ extern "C" void fn_800D8AD0(J3DTevBlock16* self) {
 }
 
 extern "C" void fn_800D8BA0(J3DTevBlock16* self) {
-    GDSetCurrOffset(self->mTexNoOffset);
-    u8* start = GDGetCurrPointer();
-    u32 stageNum = self->mTevStageNum;
+    u8* start;
+    u8 stageNum;
     u32 i;
 
-    for (u32 texNo = 0; texNo < 8; texNo++) {
-        if (self->mTexNo[texNo] != 0xFFFF) {
-            fn_800C179C(texNo, &self->mTexNo[texNo]);
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    stageNum = self->mTevStageNum;
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
         }
     }
     for (i = 0; i < stageNum; i += 2) {
-        const J3DTevOrder* order = self->mTevOrder;
         u32 next = i + 1;
-        fn_800D27A8(i, order[i].mTexCoord, order[i].mTexMap, order[i].mColorChan, order[next].mTexCoord, order[next].mTexMap, order[next].mColorChan);
-        loadTexCoordScale(order[i].mTexCoord & 7, &lbl_80536E3C[order[i].mTexMap & 7]);
-        loadTexCoordScale(order[next].mTexCoord & 7, &lbl_80536E3C[order[next].mTexMap & 7]);
+        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

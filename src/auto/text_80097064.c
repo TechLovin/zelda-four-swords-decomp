@@ -337,10 +337,7 @@ struct TBox2 {
         i = pos;
         f.set(x1, y1);
     }
-    TBox2(const TBox2& other) {
-        i.set(other.i.x, other.i.y);
-        f.set(other.f.x, other.f.y);
-    }
+    TBox2(const TBox2& other) : i(other.i), f(other.f) {}
 
     void addPos(f32 x, f32 y) {
         i.add(x, y);

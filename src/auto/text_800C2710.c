@@ -576,6 +576,8 @@ typedef struct J3DAnmColorFullData {
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
 #pragma cplusplus on
 typedef struct J3DAnmColor {
+    J3DAnmColor() {}
+    J3DAnmColor(void* vtbl);
     inline J3DAnmColor* construct();
 
     /* 0x00 */ J3DAnmBase base;
@@ -1980,6 +1982,7 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const
     anm->mWeight = fn_800A652C(data, data->mWeightOffset);
 }
 
+#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;
@@ -2005,6 +2008,7 @@ extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, cons
     anm->mColorA = fn_800A64CC(data, data->mAOffset);
 }
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, const J3DAnmTransformKeyData* __restrict data) {

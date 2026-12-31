@@ -2509,6 +2509,16 @@ extern "C" u16 fn_800CB2CC(J3DMaterialFactory* factory, s32 idx, s32 no) {
     return 0xFFFF;
 }
 
+extern "C" J3DTevOrder fn_800CB314(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevOrderIdx[no] != 0xFFFF) {
+        return factory->mpTevOrderInfo[initData->mTevOrderIdx[no]];
+    }
+    return lbl_8053BBB4;
+}
+
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexMtx defaultMtx;
 

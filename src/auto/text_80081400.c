@@ -433,6 +433,47 @@ void* fn_80081AAC(JKRExpHeap* self, u32 size) {
     return NULL;
 }
 
+#pragma use_lmw_stmw on
+void* fn_80081B90(JKRExpHeap* self, u32 size, int alignment) {
+    u32 offset = 0;
+    CMemBlock* foundBlock = NULL;
+    CMemBlock* newBlock = NULL;
+    u32 usedSize;
+    u32 start;
+    CMemBlock* block;
+
+    for (block = self->mTail; block != NULL; block = block->mPrev) {
+        start = ((u32)(block + 1) + block->mSize - size) & ~(alignment - 1);
+        usedSize = (u32)(block + 1) + block->mSize - start;
+        if (block->mSize >= usedSize) {
+            foundBlock = block;
+            offset = block->mSize - usedSize;
+            newBlock = (CMemBlock*)start - 1;
+            break;
+        }
+    }
+
+    if (foundBlock != NULL) {
+        if (offset >= sizeof(CMemBlock)) {
+            fn_80082CD4(newBlock, NULL, NULL, usedSize, self->mCurrentGroupId, 0x80);
+            foundBlock->mSize = foundBlock->mSize - usedSize - sizeof(CMemBlock);
+            fn_8008232C(self, newBlock);
+            return newBlock + 1;
+        }
+        if (offset != 0) {
+            fn_80082414(self, foundBlock);
+            fn_80082CD4(newBlock, NULL, NULL, usedSize, self->mCurrentGroupId, offset | 0x80);
+            fn_8008232C(self, newBlock);
+            return newBlock + 1;
+        }
+        fn_80082414(self, foundBlock);
+        fn_80082CD4(newBlock, NULL, NULL, usedSize, self->mCurrentGroupId, 0x80);
+        fn_8008232C(self, newBlock);
+        return newBlock + 1;
+    }
+    return NULL;
+}
+#pragma use_lmw_stmw reset
 /* JKRExpHeap::allocFromTail(size) */
 void* fn_80081CE8(JKRExpHeap* self, u32 size) {
     CMemBlock* foundBlock = NULL;
@@ -641,6 +682,26 @@ void fn_80082414(JKRExpHeap* self, CMemBlock* block) {
         next->mPrev = prev;
     }
 }
+
+extern JKRHeap* lbl_8053A8AC;           /* sCurrentHeap */
+void fn_800890B0(const char* fmt, ...); /* JUTWarningConsole_f */
+#pragma cplusplus on
+extern "C" void fn_8008262C(JKRExpHeap* self, CMemBlock* block) {
+    CMemBlock* next = block->mNext;
+    u32 endAddr = (u32)block + block->mSize + sizeof(CMemBlock);
+    u32 nextAddr = (u32)next - (next->mFlags & 0x7F);
+
+    if (endAddr > nextAddr) {
+        fn_800890B0(lbl_8045E300 + 0x4C);
+        lbl_8053A8AC->dump();
+        fn_8008A324(lbl_8045E300 + 0x28, 1820, lbl_8053B708, lbl_8045E300 + 0x70);
+    }
+    if (endAddr == nextAddr) {
+        block->mSize = next->mSize + (next->mFlags & 0x7F) + block->mSize + sizeof(CMemBlock);
+        fn_800823C8(self, block, block->mPrev, next->mNext);
+    }
+}
+#pragma cplusplus reset
 
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {
     self->mMagic = 'HM';

@@ -410,11 +410,13 @@ JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size) {
 }
 
 JKRAramBlock* fn_8007B138(JKRAramHeap* self, u32 size) {
+    JKRAramBlock* block;
+    JSUPtrLink* link;
     u32 alignedSize = (size + 0x1F) & ~0x1F;
     JKRAramBlock* tailBlock = NULL;
 
-    for (JSUPtrLink* link = lbl_8052E7D8.mTail; link != NULL; link = link->mPrev) {
-        JKRAramBlock* block = (JKRAramBlock*)link->mObject;
+    for (link = lbl_8052E7D8.mTail; link != NULL; link = link->mPrev) {
+        block = (JKRAramBlock*)link->mObject;
         if (block->mFreeSize >= alignedSize) {
             tailBlock = block;
             break;

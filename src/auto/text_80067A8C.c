@@ -489,29 +489,6 @@ u32 fn_80074884(u32 poll) {
     return poll;
 }
 
-/* GBA (Dolphin SDK; names after the SDK's) */
-typedef void (*GBACallback)(s32 chan, s32 ret);
-
-typedef struct GBAControlBlock {
-    /* 0x00 */ u8 output[5];
-    /* 0x05 */ u8 input[5];
-    /* 0x0C */ s32 unk_0x0C;
-    /* 0x10 */ s32 unk_0x10;
-    /* 0x14 */ u8* status;
-    /* 0x18 */ u8* ptr;
-    /* 0x1C */ GBACallback callback;
-    /* 0x20 */ s32 ret;
-    /* 0x24 */ u8 unk_0x24[0xDC];
-} GBAControlBlock; /* size 0x100 */
-
-extern GBAControlBlock lbl_804B9BA0[4]; /* __GBA */
-extern BOOL lbl_8053A798;               /* __GBAReset */
-
-void fn_8007552C(s32 chan);          /* ShortCommandProc */
-void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
-s32 fn_80076C94(s32 chan);           /* __GBASync */
-s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
-
 void fn_80077124(void) {
 
 }

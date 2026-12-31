@@ -1,0 +1,2 @@
+/* Functions from 0x8036D91C to 0x8036D924, found by decomp-toolkit. */
+#include "common.h"

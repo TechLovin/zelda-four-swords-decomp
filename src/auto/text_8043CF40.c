@@ -26,3 +26,28 @@ extern const f32 lbl_80543CC8; /* 13.0f */
 
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
+
+void fn_8043CF40(UnkStruct_8043CF40* self) {
+    f32 start;
+    f32 end;
+    s32 i;
+    u8 arrived;
+
+    if (self->unk_0x10C == 0) {
+        start = lbl_80543CC4;
+        end = lbl_80543C88;
+    } else {
+        end = lbl_80543CC8 - self->mPanes[9]->unk_0xC;
+        start = end - lbl_80543CC4;
+    }
+
+    arrived = fn_80402940(self->mPanes[0], 19, 0, start, end);
+    for (i = 1; i < 12; i++) {
+        fn_80402940(self->mPanes[i], 19, 0, start, end);
+    }
+
+    if (arrived) {
+        self->unk_0x104 = 160;
+        self->unk_0x10B = 2;
+    }
+}

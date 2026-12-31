@@ -38,3 +38,39 @@ s32 fn_801CD950(f32* value, f32 target, f32 step);
 s32 fn_801D05F8(Actor* actor, Vec3f* pos, f32 range);
 void fn_801DB6C8(Actor* actor);
 void fn_801DB950(Actor* actor, s32 state);
+
+void fn_801DB5C0(Actor* actor) {
+    s32 index;
+    s32 step;
+
+    switch (actor->mState) {
+        case 0:
+            if (actor->mStateTimer >= actor->unk_0x250) {
+                fn_801DB950(actor, 1);
+            }
+            break;
+        case 1:
+            fn_801CD950(&actor->unk_0x2D4, actor->unk_0x2D8, lbl_8053F2E0);
+            fn_801CD950(&actor->unk_0x2E0, lbl_8053F2F4, lbl_8053F2F8);
+            if (actor->unk_0x2DE != 0x200) {
+                step = 0x20;
+                if (actor->unk_0x2DE > 0x200) {
+                    step = 0x800;
+                }
+                fn_801CD930(&actor->unk_0x2DE, 0x200, step);
+            }
+            index = fn_801D05F8(actor, &actor->unk_0x2BC, actor->unk_0x2B0);
+            if (index == -1) {
+                actor->unk_0x2A8 = -1;
+                actor->unk_0x2AC = 0;
+            } else {
+                actor->unk_0x2AC++;
+                if (actor->unk_0x2A8 != index && actor->unk_0x2AC >= 90) {
+                    actor->unk_0x2A8 = index;
+                    actor->unk_0x2AC = 0;
+                }
+            }
+            fn_801DB6C8(actor);
+            break;
+    }
+}

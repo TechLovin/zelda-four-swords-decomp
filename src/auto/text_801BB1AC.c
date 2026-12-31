@@ -4,8 +4,10 @@
 
 #pragma exceptions on
 
-typedef struct AnimFrame AnimFrame;
-typedef struct UnkActor_801BB1AC UnkActor_801BB1AC;
+#pragma cplusplus on
+
+struct AnimFrame;
+struct UnkActor_801BB1AC;
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;

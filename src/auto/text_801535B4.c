@@ -93,6 +93,10 @@ void fn_801545A4(Vec3f* dst, Vec3f* src) {
     dst->z = z;
 }
 
+s32 fn_801545E0(UnkStruct_801545E0* self) {
+    return self->unk_0x9C;
+}
+
 void fn_801546BC(Vec3f* vec) {
     vec->x = vec->y = vec->z = 0.0f;
 }

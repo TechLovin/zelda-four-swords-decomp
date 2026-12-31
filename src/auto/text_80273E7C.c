@@ -5,30 +5,44 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-typedef struct Vec2f {
+#pragma cplusplus on
+
+struct Vec2f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
-} Vec2f;
+};
 
-typedef struct UnkBox {
+struct UnkBox {
+    UnkBox(f32 left_, f32 top_, f32 right_, f32 bottom_) {
+        left = left_;
+        top = top_;
+        right = right_;
+        bottom = bottom_;
+    }
+
+    void move(f32 x, f32 y) {
+        left += x;
+        top += y;
+        right += x;
+        bottom += y;
+    }
+
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
     /* 0xC */ f32 bottom;
-} UnkBox;
+};
 
-typedef struct UnkScene {
+struct UnkScene {
     /* 0x00 */ u8 unk_0x00[0xCC];
     /* 0xCC */ UnkBox unk_0xCC; // layers 0-7
     /* 0xDC */ UnkBox unk_0xDC; // layers 8 and up
-} UnkScene;
+};
 
-typedef struct UnkPlayer {
+struct UnkPlayer {
     /* 0x000 */ u8 unk_0x000[0x3B4];
     /* 0x3B4 */ s32 mLayer;
-} UnkPlayer;
-
-#pragma cplusplus on
+};
 
 extern "C" {
 u8 fn_802413F0(UnkPlayer* player);

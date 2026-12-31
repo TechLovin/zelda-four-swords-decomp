@@ -159,10 +159,10 @@ static inline s32 getOrder(const UnkPlayer* player) {
     s32 leader;
     s32 index;
 
-    leader = player->mLeader;
-    if (leader < 0) {
+    if (player->mLeader < 0) {
         return 0;
     }
+    leader = player->mLeader;
     num = 0;
     index = player->mIndex;
     for (i = 0; i < index; i++) {
@@ -182,7 +182,7 @@ extern "C" bool fn_80240670(UnkPlayer* self) {
         return true;
     }
     if (getMode(self) == 4) {
-        return isOutOfTurn(self);
+        return getTurn(self) != getOrder(self);
     }
     return self->mLeader >= 0;
 }

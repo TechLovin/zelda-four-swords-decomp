@@ -127,6 +127,37 @@ typedef struct J3DAnmVtxColorKeyData {
     /* 0x3C */ u32 mAOffset;
 } J3DAnmVtxColorKeyData;
 
+typedef struct J3DAnmVtxColorFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ J3DAnmVtxColorIndexData* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+    /* 0x24 */ void* mAnmTable[2];
+    /* 0x2C */ u8* mColorR;
+    /* 0x30 */ u8* mColorG;
+    /* 0x34 */ u8* mColorB;
+    /* 0x38 */ u8* mColorA;
+} J3DAnmVtxColorFull;
+
+typedef struct J3DAnmVtxColorFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mAnmTableNum[2];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u32 mTableOffsets[2];
+    /* 0x20 */ u32 mVtxColorIndexDataOffsets[2];
+    /* 0x28 */ u32 mVtxColorIndexPointerOffsets[2];
+    /* 0x30 */ u32 mROffset;
+    /* 0x34 */ u32 mGOffset;
+    /* 0x38 */ u32 mBOffset;
+    /* 0x3C */ u32 mAOffset;
+} J3DAnmVtxColorFullData;
+
 typedef struct J3DAnmVisibilityFull {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 mAttribute;

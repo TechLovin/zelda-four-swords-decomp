@@ -119,6 +119,10 @@ BOOL fn_802D75BC(UnkStruct_802D7544* self, s32 index) {
     return FALSE;
 }
 
+void fn_802D7618(UnkStruct_802D7544* self, s32 index) {
+    self->unk_0x6768[self->unk_0x18][self->unk_0x14][index / 32] |= 1 << (index % 32);
+}
+
 void fn_802D766C(UnkStruct_802D7544* self, u8 arg1, s32 arg2) {
     if (arg1) {
         self->unk_0x6748[arg2 < 8 ? 0 : arg2 - 7]++;

@@ -53,6 +53,15 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
+JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
+    fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+    self->mCallback = NULL;
+    self->unk_0x1C = NULL;
+    self->mThis = self;
+    self->unk_0x20 = NULL;
+    return self;
+}
+
 JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete) {
     if (self != NULL) {
         if (shouldDelete > 0) {
@@ -61,3 +70,14 @@ JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete) {
     }
     return self;
 }
+
+JKRDisposer* fn_8007E6F4(JKRDisposer* self) {
+    self->vtbl = lbl_80498D50;
+    fn_80086E2C(&self->mLink, self);
+    self->mHeap = fn_80083B50(self);
+    if (self->mHeap != NULL) {
+        fn_80086F58(&self->mHeap->mDisposerList, &self->mLink);
+    }
+    return self;
+}
+

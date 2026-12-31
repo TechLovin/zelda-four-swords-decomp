@@ -172,21 +172,6 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-typedef struct UnkActor {
-    /* 0x000 */ u8 pad_0x000[0xC];
-    /* 0x00C */ Vec3f mPos;
-    /* 0x018 */ u8 pad_0x018[0x188];
-    /* 0x1A0 */ u32 mId; /* four-character code */
-    /* 0x1A4 */ u8 pad_0x1A4[0x8C];
-    /* 0x230 */ s32 unk_0x230;
-} UnkActor; /* the rest isn't known yet */
-
-typedef struct UnkActorManager {
-    /* 0x0000 */ u8 pad_0x0000[0x8];
-    /* 0x0008 */ UnkActor* mActors[0x400];
-    /* 0x1008 */ s32 mCount;
-} UnkActorManager; /* the rest isn't known yet */
-
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern const f32 lbl_80541160; /* -70.0f */
 extern const f32 lbl_80541164;

@@ -102,6 +102,23 @@ struct UnkBox {
     bool contains(const UnkVec2_80226AE0& pos) const {
         return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;
     }
+
+    int getTileIndex(const UnkVec2_80226AE0& pos) const {
+        int x = pos.x - min.x;
+        int y = pos.y - min.y;
+
+        if (x < 0) {
+            x = 0;
+        } else if (x >= 0x200) {
+            x = 0x1FF;
+        }
+        if (y < 0) {
+            y = 0;
+        } else if (y >= 0x200) {
+            y = 0x1FF;
+        }
+        return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+    }
 };
 
 struct UnkScene {
@@ -148,5 +165,5 @@ static inline s32 isInTable(const u16* table, u16 tile) {
 }
 
 s32 fn_80224E88(UnkVec2_80226AE0* pos, s32 layer) {
-    return isInTable(lbl_8053FF4C, getTile(fn_802D6A9C(), pos, layer));
+    return isInTable(lbl_8053FF4C, getTile((UnkScene*)fn_802D6A9C(), *pos, layer));
 }

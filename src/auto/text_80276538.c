@@ -29,6 +29,15 @@ static inline void setRect(Rect_80276538* rect, f32 left, f32 top, f32 right, f3
     rect->bottom = bottom;
 }
 
+void fn_80276538(UnkActor_80276538* self) {
+    setRect(&self->unk_0x4C0, self->x - 7.0f, self->y - 7.0f, self->x + 7.0f, self->y + 7.0f);
+    setRect(&self->unk_0x4D0, -15.0f, -15.0f, 15.0f, 15.0f);
+    self->unk_0x4D0.left += self->x;
+    self->unk_0x4D0.top += self->y;
+    self->unk_0x4D0.right += self->x;
+    self->unk_0x4D0.bottom += self->y;
+}
+
 void fn_80277100(void) {
 
 }

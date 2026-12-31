@@ -1152,6 +1152,10 @@ extern u8 lbl_8049AE38[];
 void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data);
 void fn_800CF828(void* self, J3DAnmTexPatternFull* __restrict anm, const J3DAnmTexPatternFullData* __restrict data);
 void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data);
+void fn_800CF734(void* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data);
+void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClusterFullData* __restrict data);
+void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data);
+extern u8 lbl_8049AE24[]; /* J3DAnmFullLoader's vtable */
 void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 

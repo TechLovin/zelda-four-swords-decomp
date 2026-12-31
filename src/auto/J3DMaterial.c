@@ -584,6 +584,49 @@ static inline J3DTexGenBlockBasic* J3DTexGenBlockBasic_ct(J3DTexGenBlockBasic* s
     return self;
 }
 
+#pragma cplusplus on
+struct J3DNBTScaleData : public J3DNBTScale {
+    J3DNBTScaleData(J3DNBTScale& info) {
+        mbHasScale = info.mbHasScale;
+        mScale[0] = info.mScale[0];
+        mScale[1] = info.mScale[1];
+        mScale[2] = info.mScale[2];
+    }
+};
+
+struct TexGenBlock {
+    TexGenBlock() { vtbl = lbl_8049A5E4; }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x00 */ void* vtbl;
+};
+
+struct TexGenBlockPatched : public TexGenBlock {
+    TexGenBlockPatched() {
+        vtbl = lbl_8049B5F4;
+        fn_80066FFC(mTexCoord, (void*)fn_800BDF28, 0, sizeof(J3DTexCoord), 8);
+        fn_800D3660((J3DTexGenBlockPatched*)this);
+    }
+
+    /* 0x04 */ u32 mTexGenNum;
+    /* 0x08 */ J3DTexCoord mTexCoord[8];
+    /* 0x38 */ J3DTexMtx* mTexMtx[8];
+    /* 0x58 */ u32 unk_0x58;
+};
+
+struct TexGenBlock4 : public TexGenBlockPatched {
+    TexGenBlock4() : mNBTScale((vtbl = lbl_8049B588, lbl_8046353C)) { fn_800D3690((J3DTexGenBlockBasic*)this); }
+
+    /* 0x5C */ J3DNBTScaleData mNBTScale;
+};
+
+struct TexGenBlockBasic : public TexGenBlockPatched {
+    TexGenBlockBasic() : mNBTScale((vtbl = lbl_8049B51C, lbl_8046353C)) { fn_800D36B0((J3DTexGenBlockBasic*)this); }
+
+    /* 0x5C */ J3DNBTScaleData mNBTScale;
+};
+#pragma cplusplus reset
+
 /* J3DDrawBuffer and the packets it sorts */
 #pragma cplusplus on
 class J3DDrawBuffer;
@@ -1636,12 +1679,12 @@ void fn_800C19AC(void) {
     u8 texMtx[] = { 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60 };
     u32 i;
     u32 j;
-    u32 k;
+    int k;
 
     for (i = 0; i < 11; i++) {
         for (j = 0; j < 21; j++) {
-            for (k = 0; (int)k < 11; k++) {
-                u32 idx = k + (j * 11 + i * 231);
+            for (k = 0; k < 11; k++) {
+                u32 idx = i * 21 * 11 + (int)(j * 11) + k;
                 lbl_80536E8C[idx].mTexGenType = i;
                 lbl_80536E8C[idx].mTexGenSrc = j;
                 lbl_80536E8C[idx].mTexGenMtx = texMtx[k];
@@ -1658,11 +1701,10 @@ extern "C" void fn_800C1B0C(void) {
     for (u32 i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
             for (u32 k = 0; k < 8; k++) {
-                u32 idx = i * 32 + j * 8 + k;
-                u8* entry = &lbl_805397B4[idx * 3];
-                entry[0] = i;
-                entry[1] = j;
-                entry[2] = k;
+                u32 idx = calcAlphaCmpID(i, j, k);
+                lbl_805397B4[idx * 3 + 0] = i;
+                lbl_805397B4[idx * 3 + 1] = j;
+                lbl_805397B4[idx * 3 + 2] = k;
             }
         }
     }
@@ -1671,15 +1713,14 @@ extern "C" void fn_800C1B0C(void) {
 #pragma cplusplus reset
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
 void fn_800C1C3C(void) {
-    u8* table = lbl_80539AB4;
     int i;
     int j;
-    int k;
+    u32 k;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                u8* entry = &table[(j * 2 + i * 16 + k) * 3];
+                u8* entry = &lbl_80539AB4[(j * 2 + i * 16 + k) * 3];
 
                 entry[0] = i;
                 entry[1] = j;

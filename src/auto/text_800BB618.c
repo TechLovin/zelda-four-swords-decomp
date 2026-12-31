@@ -178,7 +178,31 @@ typedef struct J3DSys {
     /* 0x34 */ u32 mFlags;
     /* 0x38 */ u8 unk_0x38[0x1C];
     /* 0x54 */ u32 mMaterialMode;
+    /* 0x58 */ u8 unk_0x58[0xB4];
+    /* 0x10C */ void* mVtxPos;
+    /* 0x110 */ void* mVtxNrm;
+    /* 0x114 */ void* mVtxCol;
 } J3DSys;
+
+typedef struct J3DVertexBuffer {
+    /* 0x00 */ void* mVtxData;
+    /* 0x04 */ void* mVtxPosArray[2];
+    /* 0x0C */ void* mVtxNrmArray[2];
+    /* 0x14 */ void* mVtxColArray[2];
+    /* 0x1C */ void* mTransformedVtxPosArray[2];
+    /* 0x24 */ void* mTransformedVtxNrmArray[2];
+    /* 0x2C */ void* mCurrentVtxPos;
+    /* 0x30 */ void* mCurrentVtxNrm;
+    /* 0x34 */ void* mCurrentVtxCol;
+} J3DVertexBuffer; // size 0x38
+
+typedef struct J3DDrawMtxData {
+    /* 0x00 */ u16 mEntryNum;
+    /* 0x04 */ u8* mDrawMtxFlag;
+    /* 0x08 */ u16* mDrawMtxIndex;
+} J3DDrawMtxData; // size 0xC
+
+void dtor_80084580(void* ptr); /* operator delete */
 
 extern J3DSys lbl_80536C50;                   /* j3dSys */
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */

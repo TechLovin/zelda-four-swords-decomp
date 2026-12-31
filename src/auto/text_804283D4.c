@@ -148,6 +148,13 @@ void fn_80429DE0(void) {
 
 }
 
+void fn_8042A3E4(THPAudioDecode* self) {
+    if (self->mThreadCreated) {
+        OSCancelThread(&self->mThread);
+        self->mThreadCreated = FALSE;
+    }
+}
+
 void fn_8042A428(THPAudioDecode* self) {
     if (self->mThreadCreated) {
         fn_80045D44(&self->mThread);

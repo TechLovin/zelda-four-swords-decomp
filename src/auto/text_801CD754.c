@@ -30,11 +30,11 @@ static inline f32 clamp(f32 value, f32 min, f32 max) {
 static inline f32 sqrtf(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053EF7C) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 /* Same as fn_801CD8E4 (text_801CD8E4.c) */

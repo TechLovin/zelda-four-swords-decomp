@@ -1614,6 +1614,14 @@ extern "C" void fn_800A0CE4(J2DWindow* __restrict self, const JUTColor& __restri
     self->mContentsColor[2] = color2.toUInt32();
     self->mContentsColor[3] = color3.toUInt32();
 }
+
+extern "C" void fn_800A0D90(J2DPicture* self, f32 x, f32 y) {
+    Mtx mtx;
+
+    fn_80046898(mtx);
+    self->drawSelf(x, y, &mtx);
+}
+
 extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
     Mtx drawMtx;
     TBox2 box(self->mBounds);

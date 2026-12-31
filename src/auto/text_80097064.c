@@ -675,6 +675,24 @@ extern "C" bool fn_80098AB4(J2DPicture* self, JUTTexture* texture) {
     return self->remove(i);
 }
 
+extern "C" const ResTIMG* fn_80098B14(J2DPicture* self, const ResTIMG* img, u8 index) {
+    if (index > self->mTextureNum || index >= 4 || img == 0) {
+        return 0;
+    }
+    if (index < self->mTextureNum) {
+        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
+        u8 tlutID = 0;
+
+        if (img->indexTexture != 0) {
+            tlutID = self->getUsableTlut(index);
+        }
+        fn_800923D8(self->getTexture(index), img, tlutID);
+        return oldImg;
+    }
+    self->append(img, lbl_8053B9D8);
+    return 0;
+}
+
 extern "C" const ResTIMG* fn_80098C20(J2DPicture* self, const char* name, u8 index) {
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
 }

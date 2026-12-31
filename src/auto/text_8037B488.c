@@ -25,3 +25,21 @@ void fn_8037B488(UnkStruct_8037B488* arg0) {
         arg0->unk_0x238 = 0;
     }
 }
+
+void fn_8037B4D0(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 == 35) {
+        arg0->unk_0x238 = 1;
+    } else if (arg0->unk_0x234 == 20) {
+        arg0->unk_0x238 = 2;
+    } else if (arg0->unk_0x234 == 18) {
+        arg0->unk_0x238 = 0;
+    } else if (arg0->unk_0x234 == 17) {
+        arg0->unk_0x238 = 1;
+    } else if (arg0->unk_0x234 == 2) {
+        arg0->unk_0x238 = 2;
+    } else if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x238 = 0;
+        arg0->unk_0x234 = 55;
+    }
+}
+

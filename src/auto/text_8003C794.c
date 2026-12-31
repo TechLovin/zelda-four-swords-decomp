@@ -108,10 +108,58 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef f32 Mtx[3][4];
+
+typedef struct AudibleChannel {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ Vec3f mRelPos;
+    /* 0x20 */ f32 mDistance;
+} AudibleChannel;
+
+/* JAIAudible */
 typedef struct UnkStruct_8003CE04 {
-    /* 0x00 */ u8 unk_0x0[0x18];
-    /* 0x18 */ void* unk_0x18[1]; /* length unknown */
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ Vec3f mPos;
+    /* 0x10 */ u8 unk_0x10_0 : 4;
+    /* 0x10 */ u8 mCalcPriority : 1;
+    /* 0x10 */ u8 mCalcVolume : 1;
+    /* 0x10 */ u8 mCalcFxMix : 1;
+    /* 0x10 */ u8 unk_0x10_7 : 1; /* too far away: lowest priority */
+    /* 0x11 */ u8 unk_0x11[7];
+    /* 0x18 */ AudibleChannel* unk_0x18[1]; /* length unknown */
 } UnkStruct_8003CE04;
+
+typedef struct UnkAudienceMic {
+    /* 0x00 */ Mtx mViewMtx;
+} UnkAudienceMic; // size 0x30
+
+typedef struct UnkAudience {
+    /* 0x00 */ UnkAudienceParam mParam;
+    /* 0x50 */ s32 mNumPlayers;
+    /* 0x54 */ UnkAudienceMic mMics[1]; /* length unknown */
+} UnkAudience;
+
+void fn_80046E84(const Mtx m, const Vec3f* src, Vec3f* dst); /* PSMTXMultVec */
+f32 fn_80047090(const Vec3f* vec);                           /* PSVECMag */
+
+static inline u32 UnkAudienceParam_calcPriority(const UnkAudienceParam* self, f32 distance, u32 dropWhenFar) {
+    if (distance > self->unk_0x4) {
+        if (dropWhenFar) {
+            return -1;
+        }
+        return self->unk_0x38;
+    }
+    if (distance < self->unk_0x8) {
+        return 0;
+    }
+    return self->unk_0x48 * (distance - self->unk_0x8);
+}
 
 extern void* lbl_80495450[];
 extern void* lbl_80495480[];
@@ -181,8 +229,9 @@ void fn_8003C8D8(UnkAudienceParam* self) {
 }
 
 extern void* lbl_804916A0[];
+#pragma cplusplus on
 void fn_8003C984(UnkAudienceParam* self) {
-    UnkAudience_construct(&self->vtable);
+    self->vtable = lbl_804916A0;
     self->vtable = lbl_80495450;
     self->unk_0x4 = 7000.0f;
     self->unk_0x8 = 800.0f;
@@ -195,12 +244,16 @@ void fn_8003C984(UnkAudienceParam* self) {
     self->unk_0x1C = 0.8f;
     self->unk_0x20 = 0.0f;
     self->unk_0x2C = 0.5f;
-    self->unk_0x38 = 0xFF;
     self->unk_0x30 = 3000.0f;
     self->unk_0x34 = 1.5f;
-    fn_8003C8D8(self);
+    self->unk_0x38 = 0xFF;
+    self->unk_0x3C = (self->unk_0x20 - self->unk_0x1C) / self->unk_0x10;
+    self->unk_0x40 = (self->unk_0x18 - self->unk_0x1C) / self->unk_0x14;
+    self->unk_0x44 = (self->unk_0xC - 1.0f) / (self->unk_0x4 - self->unk_0x8);
+    self->unk_0x48 = self->unk_0x38 / (self->unk_0x4 - self->unk_0x8);
+    self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
 }
-
+#pragma cplusplus reset
 extern void* lbl_804954D8[];
 void* fn_8003CAB0(void** self, s16 shouldDelete) {
     if (self != NULL) {

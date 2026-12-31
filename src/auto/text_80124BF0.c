@@ -10,3 +10,10 @@ typedef struct UnkActor_80124BF0 {
 } UnkActor_80124BF0;
 
 s32 fn_80123D88(UnkActor_80124BF0* self);
+
+s32 fn_80124BF0(UnkActor_80124BF0* self) {
+    if (self->unk_0x33C >= 6 || self->unk_0x33C <= 3) {
+        return 0;
+    }
+    return fn_80123D88(self);
+}

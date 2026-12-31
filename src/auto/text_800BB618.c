@@ -61,13 +61,64 @@ typedef struct J3DDisplayListObj {
     /* 0x0C */ u32 mMaxSize;
 } J3DDisplayListObj; // size 0x10
 
+/* The blocks' vtables, as far as they're used here. */
+typedef struct J3DColorBlock {
+    /* 0x00 */ struct J3DColorBlockVtbl* vtbl;
+} J3DColorBlock;
+
+typedef struct J3DColorBlockVtbl {
+    /* 0x00 */ void* unk_0x00[10];
+    /* 0x28 */ s32 (*countDLSize)(J3DColorBlock* self);
+} J3DColorBlockVtbl;
+
+typedef struct J3DTexGenBlock {
+    /* 0x00 */ struct J3DTexGenBlockVtbl* vtbl;
+} J3DTexGenBlock;
+
+typedef struct J3DTexGenBlockVtbl {
+    /* 0x00 */ void* unk_0x00[12];
+    /* 0x30 */ s32 (*countDLSize)(J3DTexGenBlock* self);
+} J3DTexGenBlockVtbl;
+
+typedef struct J3DTevBlock {
+    /* 0x00 */ struct J3DTevBlockVtbl* vtbl;
+} J3DTevBlock;
+
+typedef struct J3DTevBlockVtbl {
+    /* 0x00 */ void* unk_0x00[17];
+    /* 0x44 */ s32 (*countDLSize)(J3DTevBlock* self);
+} J3DTevBlockVtbl;
+
+typedef struct J3DIndBlockVtbl {
+    /* 0x00 */ void* unk_0x00[5];
+    /* 0x14 */ s32 (*countDLSize)(J3DIndBlock* self);
+} J3DIndBlockVtbl;
+
+typedef struct J3DPEBlock {
+    /* 0x00 */ struct J3DPEBlockVtbl* vtbl;
+} J3DPEBlock;
+
+typedef struct J3DPEBlockVtbl {
+    /* 0x00 */ void* unk_0x00[8];
+    /* 0x20 */ s32 (*countDLSize)(J3DPEBlock* self);
+} J3DPEBlockVtbl;
+
 typedef struct J3DMaterial {
     /* 0x00 */ void* vtbl;
-    /* 0x04 */ u8 unk_0x04[0xC];
+    /* 0x04 */ struct J3DMaterial* mNext;
+    /* 0x08 */ void* mShape;
+    /* 0x0C */ void* mJoint;
     /* 0x10 */ u32 mMaterialMode;
-    /* 0x14 */ u8 unk_0x14[0xC];
+    /* 0x14 */ u16 mIndex;
+    /* 0x18 */ u32 mInvalid;
+    /* 0x1C */ u32 unk_0x1C;
     /* 0x20 */ u32 mDiffFlag;
-    /* 0x24 */ u8 unk_0x24[0x18];
+    /* 0x24 */ J3DColorBlock* mColorBlock;
+    /* 0x28 */ J3DTexGenBlock* mTexGenBlock;
+    /* 0x2C */ J3DTevBlock* mTevBlock;
+    /* 0x30 */ J3DIndBlock* mIndBlock;
+    /* 0x34 */ J3DPEBlock* mPEBlock;
+    /* 0x38 */ struct J3DMaterial* mpOrigMaterial;
     /* 0x3C */ void* mpMaterialAnm;
     /* 0x40 */ u8 unk_0x40[0x8];
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;

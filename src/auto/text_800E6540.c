@@ -158,16 +158,27 @@ typedef struct JPABaseEmitter {
 
 typedef struct JPABaseShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];
-    /* 0x08 */ u32 mFlags; // 0x400000: children are drawn before their parents
-    /* 0x0C */ u8 unk_0xC[0x13];
+    /* 0x08 */ u32 mFlags; // 0x400000: children are drawn before their parents, 0x1000000: texture coordinate animation
+    /* 0x0C */ s16 mPrmClrAnmOffset;
+    /* 0x0E */ s16 mEnvClrAnmOffset;
+    /* 0x10 */ u8 unk_0x10[0xE];
+    /* 0x1E */ u8 mTexFlags; // 0x1: texture index animation
     /* 0x1F */ u8 mTexAnmNum;
     /* 0x20 */ u8 mTexIdx;
-    /* 0x21 */ u8 unk_0x21[0x3];
+    /* 0x21 */ u8 mClrFlags; // 0x2: prm color animation, 0x8: env color animation
+    /* 0x22 */ u8 mPrmClrKeyNum;
+    /* 0x23 */ u8 mEnvClrKeyNum;
     /* 0x24 */ s16 mClrAnmMaxFrm;
     /* 0x26 */ u8 unk_0x26[0x9];
     /* 0x2F */ u8 mClrAnmRndmMask;
     /* 0x30 */ u8 mTexAnmRndmMask;
-} JPABaseShapeData;
+    /* 0x31 */ u8 unk_0x31[0x3];
+} JPABaseShapeData; // size 0x34
+
+typedef struct JPAClrAnmKeyData {
+    /* 0x00 */ s16 mFrame;
+    /* 0x02 */ GXColor mColor;
+} JPAClrAnmKeyData; // size 0x6
 
 typedef struct JPABaseShape {
     /* 0x00 */ const JPABaseShapeData* mData;
@@ -810,6 +821,22 @@ void fn_800E6730(JPAEmitterWorkData* work) {
     env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
     env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
     env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(2, env);
+}
+
+void fn_800E67B4(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = emitter->mPrmClr;
+    GXColor env = emitter->mEnvClr;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }
 

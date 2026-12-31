@@ -204,10 +204,9 @@ static inline const u8* TResourceInfoBlock_getContent(const void* self) {
 
 /* entry of a message in the resource's 'INF1' block: starts with the text's offset */
 static inline const u32* TResource_getMessageEntry(const TResource* self, u16 index) {
-    const TResourceInfoBlock* info = (const TResourceInfoBlock*)self->mInfo;
-
-    if (index < info->mEntryNum) {
-        return (const u32*)(TResourceInfoBlock_getContent(info) + index * info->mEntrySize);
+    if (index < ((const TResourceInfoBlock*)self->mInfo)->mEntryNum) {
+        return (const u32*)(TResourceInfoBlock_getContent(self->mInfo)
+                            + index * ((const TResourceInfoBlock*)self->mInfo)->mEntrySize);
     }
     return 0;
 }
@@ -2536,6 +2535,69 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+void fn_80075ACC(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        ret = fn_80075718(chan, bootInfo->status, fn_80075B74);
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
+}
+
+void fn_80075B74(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0 && *bootInfo->status != lbl_804985A0[0x25]) {
+        ret = 3;
+    }
+    if (ret == 0) {
+        ret = fn_80075624(chan, bootInfo->status, fn_80075C44);
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
+}
+
+void fn_80075C44(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0 && *bootInfo->status != lbl_804985A0[0]) {
+        ret = 3;
+    }
+    if (ret == 0) {
+        ret = fn_800768FC(chan, bootInfo->readbuf, bootInfo->status, fn_80075D14);
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
 }
 
 extern u8 lbl_804985A0[]; /* key table of the joy boot; expected status bytes at 0 and 0x25 */

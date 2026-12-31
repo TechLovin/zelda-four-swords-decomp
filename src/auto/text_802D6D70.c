@@ -186,11 +186,14 @@ static inline const char* getMapGroupName(UnkStruct_802D7544* self, s32 arg1, s3
 void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     s32 word = index / 32;
     s32 bit = index % 32;
+    u32 mask;
 
     if (set) {
-        self->unk_0x12FE8[word] |= 1 << bit;
+        mask = 1 << bit;
+        self->unk_0x12FE8[word] |= mask;
     } else {
-        self->unk_0x12FE8[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
+        mask = (u32)(1 << bit) ^ 0xFFFFFFFFLL;
+        self->unk_0x12FE8[word] &= mask;
     }
 }
 
@@ -204,11 +207,14 @@ BOOL fn_802D7384(UnkStruct_8053AAF8_04_0C* self, s32 index) {
 void fn_802D73CC(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     s32 word = index / 32;
     s32 bit = index % 32;
+    u32 mask;
 
     if (set) {
-        self->unk_0x12F68[word] |= 1 << bit;
+        mask = 1 << bit;
+        self->unk_0x12F68[word] |= mask;
     } else {
-        self->unk_0x12F68[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
+        mask = (u32)(1 << bit) ^ 0xFFFFFFFFLL;
+        self->unk_0x12F68[word] &= mask;
     }
 }
 
@@ -393,9 +399,11 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
 }
 
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
-    arg1 = arg1 < 8 ? 0 : arg1 - 7;
-    arg2 = 60 - arg2 * 4;
-    return ((0xFULL << arg2) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][arg1]) >> arg2;
+    s32 shift = 60 - arg2 * 4;
+    s32 index = arg1 < 8 ? 0 : arg1 - 7;
+    u64 mask = 0xFULL << shift;
+
+    return (mask & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
 }
 
 u8 fn_802D7E04(void* self, s32 index) {
@@ -456,7 +464,7 @@ void fn_802D8050(UnkStruct_802D7544* self, s32 index, u8 set, u8 value) {
         fn_802D7E34(self, index);
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = value;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1u << index) ^ 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (u32)((1 << index) ^ 0xFFFFFFFFLL);
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = 0xFF;
     }
 }
@@ -634,7 +642,10 @@ static inline BOOL isStage(UnkStruct_8053AAF8_04* arg0, s32 arg1, s32 arg2) {
 
 BOOL fn_802DE93C(void) {
     if (lbl_8053AAF8->unk_0x7F != 0) {
-        if (isStage(lbl_8053AAF8->unk_0x04, 4, 0) || isStage(lbl_8053AAF8->unk_0x04, 7, 2)) {
+        UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
+
+        if ((obj->unk_0x0C->unk_0x04 == 4 && obj->unk_0x0C->unk_0x08 == 0) ||
+            (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 7 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 2)) {
             return TRUE;
         }
         return FALSE;

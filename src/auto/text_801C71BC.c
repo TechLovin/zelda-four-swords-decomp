@@ -90,9 +90,9 @@ static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current,
 /* Moves on to the current entry when it joins two entries of different kinds. */
 static inline u8 UnkActor_checkRoute(UnkActor* self) {
     u8 result = FALSE;
-    u8 next;
-    u8 current;
     u8 prev;
+    u8 current;
+    u8 next;
 
     UnkRoute_getNeighbours(&self->route, &prev, &current, &next);
     if (fn_800FD4C0(fn_80214244(&self->route), current, prev) ||
@@ -109,4 +109,15 @@ static inline u8 UnkActor_checkRoute(UnkActor* self) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_801C71BC(UnkActor* self) {
+    self->flags &= ~0x100000;
+    if ((self->flags & 0x2000000) || !UnkActor_checkRoute(self)) {
+        fn_801C8B50(self);
+        self->unk_0x33C += fn_801CD664(0x4001) - 0x2000;
+        if (!(self->unk_0x524 & 0x40)) {
+            fn_801C3B7C(self, 0x1C);
+        }
+    }
 }

@@ -103,6 +103,19 @@ typedef struct JASNoteFlags {
 typedef s32 (JASSeqParser::*JASSeqCommand)(JASTrack* track, u32* args);
 #pragma cplusplus reset
 
+/* Same struct as in text_80030828.c */
+typedef struct Random {
+    /* 0x0 */ u32 mSeed;
+} Random;
+
+extern void fn_80093338(Random* self, u32 seed);
+extern s8 lbl_8053A38C;     // lbl_8053A390 is initialised
+extern Random lbl_8053A390;
+
+static inline u32 Random_next(Random* self) {
+    return self->mSeed = self->mSeed * 0x19660D + 0x3C6EF35F;
+}
+
 extern u8 lbl_80493624[];
 void dtor_80084580(void* ptr);
 void* fn_80033730(void* self, s16 flag) {

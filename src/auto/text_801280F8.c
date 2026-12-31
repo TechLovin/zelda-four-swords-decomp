@@ -19,3 +19,20 @@ typedef struct UnkActorList_801280F8 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+BOOL fn_801280F8(UnkActorList_801280F8* self) {
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801280F8* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
+
+        if (actor != NULL && actor->mType == 'FZRA') {
+            switch (actor->mState) {
+                case 2:
+                case 3:
+                case 9:
+                    return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}

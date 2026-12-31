@@ -179,7 +179,7 @@ static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
 }
 
 static inline u32 getBlockSeqData(JSUPtrList* blocks, JAISoundID id) {
-    if (id.isAnonymous()) {
+    if (id.mId == 0xFFFFFFFF) {
         return 0;
     }
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {

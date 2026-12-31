@@ -467,12 +467,64 @@ public:
 };
 
 typedef struct J3DMaterial {
+    /* values from 0xC0000000 up aren't pointers */
+    struct J3DMaterialAnm* getMaterialAnm() const {
+        if ((u32)mMaterialAnm < 0xC0000000) {
+            return mMaterialAnm;
+        } else {
+            return 0;
+        }
+    }
+
     /* 0x00 */ u8 unk_0x00[0x2C];
     /* 0x2C */ J3DTevBlock* mTevBlock;
-    /* 0x30 */ u8 unk_0x30[0x18];
+    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x3C */ struct J3DMaterialAnm* mMaterialAnm;
+    /* 0x40 */ u8 unk_0x40[0x8];
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial; /* size = 0x4C */
+
+/* An animation of one of a material's values, as in text_800C2710.c */
+typedef struct J3DMaterialValueAnm {
+    J3DMaterialValueAnm(u16 index, const void* data) : mAnmIndex(index), mAnmFlag(1), mAnmData(data) {}
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ const void* mAnmData;
+} J3DMaterialValueAnm; /* size = 0x8 */
 #pragma cplusplus reset
+
+void fn_800C76CC(struct J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm); /* setTevColorAnm */
+void fn_800C770C(struct J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm); /* setTevKColorAnm */
+
+typedef struct J3DAnmKeyTableBase {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+    /* 0x4 */ u16 mType;
+} J3DAnmKeyTableBase; /* size = 0x6 */
+
+typedef struct J3DAnmTevRegKeyTable {
+    /* 0x00 */ J3DAnmKeyTableBase mRTable;
+    /* 0x06 */ J3DAnmKeyTableBase mGTable;
+    /* 0x0C */ J3DAnmKeyTableBase mBTable;
+    /* 0x12 */ J3DAnmKeyTableBase mATable;
+    /* 0x18 */ u8 mColorId;
+    /* 0x19 */ u8 pad_0x19[3];
+} J3DAnmTevRegKeyTable; /* size = 0x1C */
+
+typedef struct J3DAnmTevRegKey {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ u16 mCRegUpdateMaterialNum;
+    /* 0x0E */ u16 mKRegUpdateMaterialNum;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ u16* mCRegUpdateMaterialID;
+    /* 0x24 */ u8 unk_0x24[0x10];
+    /* 0x34 */ u16* mKRegUpdateMaterialID;
+    /* 0x38 */ u8 unk_0x38[0x10];
+    /* 0x48 */ J3DAnmTevRegKeyTable* mAnmCRegKeyTable;
+    /* 0x4C */ J3DAnmTevRegKeyTable* mAnmKRegKeyTable;
+    /* 0x50 */ u8 unk_0x50[0x20];
+} J3DAnmTevRegKey; /* size = 0x70, the other fields are in text_800C2710.c */
 
 extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
 

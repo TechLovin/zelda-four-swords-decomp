@@ -25,3 +25,16 @@ void fn_8002C350(u32 arg0) {
     lbl_80539BD4 = arg0;
 }
 
+int fn_8002C360(u32 arg0, u32 arg1) {
+    int count;
+
+    count = fn_80027F60(&lbl_804B2550[0], arg0, arg1);
+    count += fn_80027F60(&lbl_804B2550[1], arg0, arg1);
+    count += fn_80027F60(&lbl_804B2550[2], arg0, arg1);
+    return count;
+}
+
+BOOL fn_8002C3EC(u32 arg0, u32 arg1) {
+    return fn_80027EC4(&lbl_804B2550[0], arg0, arg1);
+}
+

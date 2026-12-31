@@ -51,7 +51,9 @@ void fn_801F02BC(UnkActor_8013123C* self, const char* fileName, s32 index, f32 s
                  s32 arg7, s32 arg8);
 
 static inline void Mtx_makeScale(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][3] = mtx[1][3] = mtx[2][3] = lbl_8053CCA0;
+    mtx[0][3] = lbl_8053CCA0;
+    mtx[1][3] = lbl_8053CCA0;
+    mtx[2][3] = lbl_8053CCA0;
     mtx[0][0] = x;
     mtx[0][1] = lbl_8053CCA0;
     mtx[0][2] = lbl_8053CCA0;

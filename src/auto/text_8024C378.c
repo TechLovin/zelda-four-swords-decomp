@@ -40,17 +40,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
-    self->x += x;
-    self->y += y;
-}
-
-static inline Vec3f* Vec3f_setMoved(Vec3f* dst, const Vec3f* src, f32 x, f32 y) {
-    Vec3f_copy(dst, src);
-    Vec3f_addXY(dst, x, y);
-    return dst;
-}
-
 Vec3f* fn_8024C378(UnkPlayer* self) {
     if (self->mLayer == 8) {
         UnkScene* scene = fn_802D6A9C();

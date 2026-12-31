@@ -17,7 +17,7 @@ public:
 };
 
 extern "C" {
-extern UnkClass_8035E57C::StateFunc lbl_804AD6A8[];
+extern UnkClass_8035E57C::StateFunc lbl_804AD6A8[6];
 }
 
 extern "C" void fn_8035E57C(UnkClass_8035E57C* self) {

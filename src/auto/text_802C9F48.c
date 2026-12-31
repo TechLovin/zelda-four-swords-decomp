@@ -38,9 +38,9 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
 }
 
 static inline void UnkActor_setHalfSize(UnkActor* self, f32 halfWidth, f32 halfHeight) {
-    halfWidth -= lbl_80540D84;
-    halfHeight -= lbl_80540D84;
-    UnkRect_set(&self->mRect, -halfWidth, -halfHeight, halfWidth, halfHeight);
+    f32 bottom = halfHeight - lbl_80540D84;
+    f32 right = halfWidth - lbl_80540D84;
+    UnkRect_set(&self->mRect, -right, -bottom, right, bottom);
 }
 
 void fn_802C9F48(UnkActor* self) {
@@ -60,7 +60,7 @@ void fn_802C9F48(UnkActor* self) {
         self->unk_0x241 = FALSE;
     }
 
-    UnkActor_setHalfSize(self, ((self->mColumns * 8) >> 1) - lbl_80540D84, ((self->mRows * 8) >> 1) - lbl_80540D84);
+    UnkActor_setHalfSize(self, (self->mColumns * 8) >> 1, (self->mRows * 8) >> 1);
 
     if (self->mParams & 0x4000000) {
         self->unk_0x242 = TRUE;

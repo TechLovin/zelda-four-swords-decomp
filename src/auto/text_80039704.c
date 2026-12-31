@@ -33,6 +33,27 @@ typedef struct JASGenericMemPool {
     /* 0xC */ s32 unk_0xC;
 } JASGenericMemPool; /* size: 0x10 */
 
+/* JSystem's JASOscillator::Data */
+typedef struct JASOscillatorData {
+    /* 0x00 */ s32 mTarget;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ const void* unk_0x08;
+    /* 0x0C */ const void* unk_0x0C;
+    /* 0x10 */ f32 mScale;
+    /* 0x14 */ f32 unk_0x14;
+} JASOscillatorData; /* size: 0x18 */
+
+/* JSystem's JASInstParam */
+typedef struct JASInstParam {
+    /* 0x00 */ u8 unk_0x00[0x18];
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ const JASOscillatorData** mOscData;
+    /* 0x20 */ u32 mOscCount;
+} JASInstParam;
+
+extern const JASOscillatorData lbl_8045D398;
+extern const JASOscillatorData* lbl_8053A398;
+
 #define BANK_TABLE_SIZE 256
 
 #pragma cplusplus on

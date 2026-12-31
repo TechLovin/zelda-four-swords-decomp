@@ -72,4 +72,3 @@ void fn_8035CD00(Vec3f* out, UnkStruct_8035CD00* self) {
     }
     Vec3f_copy(out, &pos);
 }
-#pragma cplusplus reset

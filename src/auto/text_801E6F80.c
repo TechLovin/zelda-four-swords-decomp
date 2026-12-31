@@ -10,3 +10,9 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_801CDD58(UnkActor* self);
+
+void fn_801E6F80(UnkActor* self) {
+    if (!(self->unk_0x230 & 0x8000)) {
+        fn_801CDD58(self);
+    }
+}

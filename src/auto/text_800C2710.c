@@ -219,6 +219,25 @@ static inline u8* GDGetCurrPointer(void) {
     return lbl_8053A760->ptr;
 }
 
+void fn_800D2930(u32 reg, GXColor color);    /* J3DGDSetTevKColor */
+void fn_800D2A98(u32 reg, GXColorS10 color); /* J3DGDSetTevColorS10 */
+
+static inline void GDWrite_u8(u8 data) {
+    *lbl_8053A760->ptr++ = data;
+}
+
+static inline void GDWrite_u32(u32 data) {
+    GDWrite_u8((data >> 24) & 0xFF);
+    GDWrite_u8((data >> 16) & 0xFF);
+    GDWrite_u8((data >> 8) & 0xFF);
+    GDWrite_u8(data & 0xFF);
+}
+
+static inline void GDWriteBPCmd(u32 regval) {
+    GDWrite_u8(0x61);
+    GDWrite_u32(regval);
+}
+
 typedef struct J3DAlphaComp {
     /* 0x0 */ u16 mID;
     /* 0x2 */ u8 mRef0;

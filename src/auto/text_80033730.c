@@ -230,6 +230,11 @@ s32 fn_80034470(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_800344A8(void* unused, JASTrack* track, u32* args) {
+    fn_80037F54(track, args[0], track->mReader.mBase + args[1]);
+    return 0;
+}
+
 s32 fn_800344E0(void* unused, JASTrack* track, u32* args) {
     fn_80037F70(track, args[0], args[1], args[2], args[3], args[4]);
     return 0;

@@ -108,3 +108,12 @@ void fn_80033504(JASSeqCtrl* ctrl, u32 mask) {
     ctrl->unk_0x4E &= ~mask;
 }
 
+BOOL fn_80033514(JASSeqCtrl* ctrl) {
+    if (ctrl->unk_0x44 == 0) {
+        return FALSE;
+    }
+    ctrl->mReader.mCurPos = (u8*)ctrl->unk_0x44;
+    ctrl->unk_0x44 = 0;
+    return TRUE;
+}
+

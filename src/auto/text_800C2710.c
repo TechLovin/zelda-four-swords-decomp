@@ -829,7 +829,7 @@ typedef struct Vec3f {
 #pragma cplusplus on
 struct Vec {
     Vec() {}
-    Vec& operator=(const Vec3f& other) {
+    Vec& operator=(const Vec3f& __restrict other) {
         x = other.x;
         y = other.y;
         z = other.z;
@@ -1952,7 +1952,7 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 /* Not inlined in its caller fn_800CDFD0 */
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" void fn_800C85B8(const Vec3f* scale, const Mtx mtx) {
+extern "C" void fn_800C85B8(Vec3f* scale, const Mtx mtx) {
     Vec3f init = lbl_80463558;
 
     lbl_80536E24 = *scale;

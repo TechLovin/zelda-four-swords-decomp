@@ -562,14 +562,15 @@ void fn_8042E3F4(void) {
     fn_8042A428(lbl_8053AE84);
 }
 
-void fn_8042A85C(void* arg0);
+void fn_8042A85C(THPVideoDecode* self);
 void fn_8042E418(void) {
     fn_8042A85C(lbl_8053AE80);
 }
 
-void fn_8042ADDC(void* self, s32 arg1);
-void fn_8042E43C(s32 arg0) {
-    fn_8042ADDC(lbl_8053AE7C, arg0);
+BOOL fn_8042ADDC(MovieOpenThread* self, s32 priority);
+/* CreateReadThread */
+BOOL fn_8042E43C(s32 priority) {
+    return fn_8042ADDC(lbl_8053AE7C, priority);
 }
 
 void fn_8042E464(s32 arg0, void* arg1) {

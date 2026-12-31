@@ -92,6 +92,15 @@ struct UnkStruct_800E3920 {
     /* 0x00 */ UnkVtable_800E3920* vtable;
 }; /* only the start is known */
 
+extern u8 lbl_8049BDF8[]; /* J3DShapeDraw vtable */
+
+#pragma cplusplus on
+class UnkClass_800E3920 {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08(void* arg1);
+}; /* only the first virtual is known */
+#pragma cplusplus reset
+
 typedef struct UnkStruct_800E39DC {
     /* 0x00 */ void* unk_0x00;
     /* 0x04 */ void* unk_0x04;
@@ -363,7 +372,10 @@ void fn_800E4910(J3DFogInfo* __restrict dst, const J3DFogInfo* __restrict src) {
     dst->mEndZ = src->mEndZ;
     dst->mNearZ = src->mNearZ;
     dst->mFarZ = src->mFarZ;
-    dst->mColor = src->mColor;
+    dst->mColor.r = src->mColor.r;
+    dst->mColor.g = src->mColor.g;
+    dst->mColor.b = src->mColor.b;
+    dst->mColor.a = src->mColor.a;
     dst->mFogAdjTable[0] = src->mFogAdjTable[0];
     dst->mFogAdjTable[1] = src->mFogAdjTable[1];
     dst->mFogAdjTable[2] = src->mFogAdjTable[2];

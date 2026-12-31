@@ -71,3 +71,12 @@ s32 fn_8002A66C(void* data);
 void fn_8002A7F0(JASAudioThread* self) {
     fn_800430C0(&self->mMessageQueue, (OSMessage)AUDIOMSG_STOP, OS_MESSAGE_BLOCK);
 }
+
+void fn_8002A958(void) {
+    JASAudioThread* thread = lbl_8053A2A8;
+
+    fn_80028E14(4);
+    fn_80028DA8(4, lbl_8045CB28);
+    fn_80042F1C(&thread->mMessageQueue, (OSMessage)AUDIOMSG_DMA, OS_MESSAGE_NOBLOCK);
+}
+

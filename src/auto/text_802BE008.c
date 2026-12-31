@@ -52,3 +52,28 @@ static inline void Rect_move(Rect* self, const f32* x, const f32* y) {
     self->bottom += *y;
 }
 
+void fn_802BE008(UnkActor_802BE008* self) {
+    self->unk_0x230 = 0;
+    self->mType = self->mParams & 0x1F;
+    self->unk_0x238 = (self->mParams >> 7) & 0x1F;
+    self->mWidth = ((self->mParams >> 22) & 0x1F) + 1;
+    self->mHeight = ((self->mParams >> 17) & 0x1F) + 1;
+    self->unk_0x254 = (self->mParams >> 12) & 0x1F;
+    self->unk_0x250 = 0;
+    switch (self->mType) {
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+        Rect_set(&self->mArea, lbl_80540BE8 * -self->mWidth, lbl_80540BE8 * -self->mHeight,
+                 lbl_80540BE8 * self->mWidth, lbl_80540BE8 * self->mHeight);
+        Rect_move(&self->mArea, &self->mPos.x, &self->mPos.y);
+        break;
+    case 4:
+    case 5:
+    case 8:
+    case 9:
+        fn_802BDCC0(self);
+        break;
+    }
+}

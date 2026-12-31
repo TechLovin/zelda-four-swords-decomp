@@ -91,7 +91,7 @@ struct J2DTevBlock {
     /* 0x54 */ virtual void unk_0x54();
     /* 0x58 */ virtual u8 getTevStageNum();
     /* 0x5C */ virtual void unk_0x5C();
-    /* 0x60 */ virtual void unk_0x60();
+    /* 0x60 */ virtual J2DTevStage* getTevStage(u32 index);
     /* 0x64 */ virtual void unk_0x64();
     /* 0x68 */ virtual void unk_0x68();
     /* 0x6C */ virtual void unk_0x6C();

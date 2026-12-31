@@ -1148,8 +1148,6 @@ extern "C" bool fn_800A1C8C(J2DWindow* self, const ResTIMG* img) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
 s32 fn_800A1D44(void) {
     return 0x11;
 }

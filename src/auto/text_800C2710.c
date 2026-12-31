@@ -1084,28 +1084,18 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 }
 
 /* J3DAnmColor::J3DAnmColor */
-#pragma cplusplus on
-static inline JUTNameTab* JUTNameTab_ct(JUTNameTab* self) {
-    return fn_8008E93C(self);
-}
-
-inline J3DAnmColor* J3DAnmColor::construct() {
-    J3DAnmBase_ct(&base);
-    base.vtable = lbl_8049A930;
-    unk_0x0C = 0;
-    unk_0x0E = 0;
-    unk_0x10 = 0;
-    unk_0x12 = 0;
-    mUpdateMaterialNum = 0;
-    mUpdateMaterialID = 0;
-    JUTNameTab_ct(&mUpdateMaterialName);
-    return this;
-}
-
 static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
-    return self->construct();
+    J3DAnmBase_ct(&self->base);
+    self->base.vtable = lbl_8049A930;
+    self->unk_0x0C = 0;
+    self->unk_0x0E = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x12 = 0;
+    self->mUpdateMaterialNum = 0;
+    self->mUpdateMaterialID = NULL;
+    fn_8008E93C(&self->mUpdateMaterialName);
+    return self;
 }
-#pragma cplusplus reset
 
 /* The constructor of UnkStruct_800C54B4's base class */
 static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {

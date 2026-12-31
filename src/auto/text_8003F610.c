@@ -1543,6 +1543,7 @@ typedef struct DBCommTable {
 
 extern DBCommTable gDBCommTable;
 extern u8 TRK_Use_BBA[]; // one u8 in .bss; unsized so it isn't addressed as small data
+extern const char lbl_8045D9D4[]; // "%s\n"
 
 #define DSMSG_NotifyException 0x91
 #define DSMSG_NotifyStopped 0x90
@@ -4827,22 +4828,18 @@ void fn_80052220(DSPTaskInfo* task) {
         if (task->next != NULL) {
             lbl_8053A690 = task->next;
             task->next->prev = NULL;
-            return;
+        } else {
+            lbl_8053A690 = lbl_8053A68C = lbl_8053A694 = NULL;
         }
-        lbl_8053A690 = lbl_8053A68C = lbl_8053A694 = NULL;
-        return;
-    }
-
-    if (lbl_8053A68C == task) {
+    } else if (lbl_8053A68C == task) {
         lbl_8053A68C = task->prev;
         task->prev->next = NULL;
         lbl_8053A694 = lbl_8053A690;
-        return;
+    } else {
+        lbl_8053A694 = task->next;
+        task->prev->next = task->next;
+        task->next->prev = task->prev;
     }
-
-    lbl_8053A694 = task->next;
-    task->prev->next = task->next;
-    task->next->prev = task->prev;
 }
 
 void fn_800522B4(void) {

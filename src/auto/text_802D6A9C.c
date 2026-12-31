@@ -42,13 +42,22 @@ extern const f32 lbl_8054111C;
 extern const f32 lbl_80541120;
 
 static inline u8 isNearZero(f32 value, f32 range) {
-    return -range <= value && value <= range;
+    u8 result = FALSE;
+
+    if (-range <= value && value <= range) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
-    f32 range = lbl_80541120 * lbl_80539D44[0];
+    f32 range = lbl_80541120 * FLT_EPSILON;
+    u8 result = FALSE;
 
-    return isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range);
+    if (isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range)) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {

@@ -15,3 +15,7 @@ typedef struct UnkGrid_802D39CC {
     /* 0x1C */ u8 unk_0x1C[0x44];
     /* 0x60 */ u8 mCells[1][10];
 } UnkGrid_802D39CC;
+
+void fn_802D39B8(UnkStruct_802D39B8* self, s32 index, s32 value) {
+    self->unk_0x131A8[index] = value;
+}

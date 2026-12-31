@@ -36,9 +36,23 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 
+static inline UnkStruct_8013F5B0_0x20* getModel(void) {
+    return lbl_8053AB10->unk_0x28->unk_0x0C->unk_0x20;
+}
+
+static inline UnkStruct_8053AB10_0x24* getView(void) {
+    return lbl_8053AB10->unk_0x24;
+}
+
 extern void* lbl_8049F184[];
 void* fn_800EB208(void* self, s16 flag);
 void dtor_80084580(void* ptr);
+void fn_8013F6BC(void) {
+    UnkStruct_8013F5B0_0x20* model = lbl_8053AB10->unk_0x28->unk_0x0C->unk_0x20;
+
+    fn_800468C4(lbl_8053AB10->unk_0x24->unk_0xE4, model->unk_0x184);
+}
+
 void* fn_8013F6F8(void** self, s16 flag) {
     if (self != NULL) {
         *self = lbl_8049F184;

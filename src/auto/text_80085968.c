@@ -434,6 +434,20 @@ extern "C" bool fn_80086890(JKRUnitHeap* self) {
     heap->unlock();
     return result;
 }
+
+extern "C" s32 fn_80083A68(JKRHeap* heap); /* JKRHeap::getTotalFreeSize */
+
+/* JKRUnitHeap::state_register: the check code is the sum of the bitmap's words */
+extern "C" void fn_8008693C(JKRUnitHeap* self, HeapState* state, u32 id) {
+    state->mId = id;
+    state->mUsedSize = ((JKRHeap*)self)->mSize - fn_80083A68((JKRHeap*)self);
+
+    u32 checkCode = 0;
+    for (u32* bits = (u32*)self->mBitmap; bits < (u32*)self->mUnits; bits++) {
+        checkCode += *bits;
+    }
+    state->mCheckCode = checkCode;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus reset

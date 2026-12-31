@@ -8,6 +8,7 @@ typedef struct UnkActor_8024119C {
     /* 0x11E4 */ s32 unk_0x11E4;
     /* 0x11E8 */ u8 unk_0x11E8[0x1240 - 0x11E8];
     /* 0x1240 */ s32 unk_0x1240; // state
+    /* 0x1244 */ s32 unk_0x1244;
 } UnkActor_8024119C;
 
 BOOL fn_802411C4(UnkActor_8024119C* self) {

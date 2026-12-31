@@ -259,12 +259,12 @@ void fn_8042A74C(THPAudioDecode* self, OSMessage audioBuffer) {
     fn_80042F1C(&self->mFreeAudioBufferQueue, audioBuffer, 0);
 }
 
-/* PopFreeTextureSet */
-OSMessage fn_8042A778(THPVideoDecode* self) {
-    OSMessage textureSet;
+/* PopFreeAudioBuffer */
+OSMessage fn_8042A778(THPAudioDecode* self) {
+    OSMessage audioBuffer;
 
-    fn_80042FE4(&self->mFreeTextureSetQueue, &textureSet, 1);
-    return textureSet;
+    fn_80042FE4(&self->mFreeAudioBufferQueue, &audioBuffer, 1);
+    return audioBuffer;
 }
 
 /* Constructor */

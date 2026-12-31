@@ -191,6 +191,25 @@ JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
     return self;
 }
 
+JUTGamePad* dtor_8008D028(JUTGamePad* self, s16 flag) {
+    if (self != NULL) {
+        self->mDisposer.vtbl = lbl_80499490;
+        if (self->mPortNum >= 0) {
+            lbl_8053A924[self->mPortNum]--;
+            self->mPortNum = -1;
+        }
+        fn_80087298(&lbl_8052E8A0, &self->mLink);
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        fn_8007E75C(&self->mDisposer, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 flag);   /* JKRDisposer::~JKRDisposer */
 JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);     /* JSUPtrLink::~JSUPtrLink */
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::remove */

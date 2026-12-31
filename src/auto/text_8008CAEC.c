@@ -186,7 +186,11 @@ JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
     fn_8008DE64(&self->mRumble, self);
     fn_80086E2C(&self->mLink, self);
     self->mResetHeld = FALSE;
-    JUTGamePad_assignPort(self, port);
+    self->mPortNum = port;
+    if (self->mPortNum >= 0) {
+        lbl_8053A924[port]++;
+    }
+    fn_8008D0D4(self);
     fn_80086F58(&lbl_8052E8A0, &self->mLink);
     fn_8008D538(self);
     self->mPadRecord = NULL;

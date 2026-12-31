@@ -87,6 +87,10 @@ s32 fn_800C7648(void) {
     return 0;
 }
 
+s32 fn_800C7650(void) {
+    return 0;
+}
+
 void fn_800C7658(void) {
 
 }

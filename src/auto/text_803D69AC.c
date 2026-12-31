@@ -57,3 +57,22 @@ static inline void setState(UnkStruct_803D69AC* self, s32 state) {
     fn_801365C8(lbl_8053AAF8, 0);
     self->mTimer = 1;
 }
+
+void fn_803D69AC(UnkStruct_803D69AC* self) {
+    s32 i;
+
+    self->mTimer--;
+    requestUnk7F8(lbl_8053AB10->unk_0x24, -1);
+    if (self->mTimer <= 0) {
+        if (self->mPlayer == -1) {
+            setState(self, 4);
+        } else {
+            for (i = 0; i < 4; i++) {
+                if (self->unk_0x241[i] != 0 && (i == self->mPlayer || self->mPlayer == fn_8022F3DC(i))) {
+                    fn_80230498(i, fn_8023E724(i), 0x3E, 0xFF, -0x80, -0x80, 1);
+                }
+            }
+            setState(self, 3);
+        }
+    }
+}

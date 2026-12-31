@@ -35,3 +35,26 @@ extern UnkStruct_8053ADA0* lbl_8053ADA0;
 extern UnkStruct_8053ADA8* lbl_8053ADA8;
 extern UnkStruct_8053ADC0* lbl_8053ADC0;
 
+BOOL fn_80379F84(UnkStruct_8053AD68* self) {
+    if (lbl_8053AAF8->unk_0x7F == 1 && lbl_8053AAF8->unk_0x7E == 1 && lbl_8053AD68 != NULL && self->unk_0x04 != NULL) {
+        u8 state = lbl_8053ADA0->unk_0x4C0;
+        if (state != 5 && state != 8 && state != 7 && state != 9) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+u8 fn_8037A120(void) {
+    if (lbl_8053AD68->unk_0x04 != NULL) {
+        return lbl_8053ADA0->unk_0x4C0;
+    }
+    if (lbl_8053AD68->unk_0x08 != NULL) {
+        return lbl_8053ADA8->unk_0x294;
+    }
+    if (lbl_8053AD68->unk_0x0C != NULL) {
+        return lbl_8053ADC0->unk_0x76;
+    }
+    return 0;
+}
+

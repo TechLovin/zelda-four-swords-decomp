@@ -65,3 +65,22 @@ extern const f32 lbl_80543EB0; /* 0.0f */
 void fn_80022C24(JAISeCategoryMgr* self, u8 paused);
 void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count); /* JAISoundParamsMove::moveVolume */
 void fn_80458744(UnkStruct_8053AF80* self, s32 state);
+
+void fn_804593D4(UnkStruct_8053AF80* self) {
+    self->unk_0x8E = 1;
+    fn_80458744(self, 1);
+
+    fn_80022C24(&self->mSeMgr->mCategories[1], TRUE);
+    fn_80022C24(&self->mSeMgr->mCategories[2], TRUE);
+    fn_80022C24(&self->mSeMgr->mCategories[3], TRUE);
+    fn_80022C24(&self->mSeMgr->mCategories[4], TRUE);
+    fn_80022C24(&self->mSeMgr->mCategories[5], TRUE);
+    fn_80022C24(&self->mSeMgr->mCategories[6], TRUE);
+
+    fn_800262AC(&self->mSeMgr->mCategories[1].mParams, lbl_80543EB0, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[2].mParams, lbl_80543EB0, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[3].mParams, lbl_80543EB0, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[4].mParams, lbl_80543EB0, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[5].mParams, lbl_80543EB0, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[6].mParams, lbl_80543EB0, 3);
+}

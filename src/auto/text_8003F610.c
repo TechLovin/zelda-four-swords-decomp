@@ -623,7 +623,7 @@ typedef struct VIPositionInfo {
 // vi.c's .bss
 typedef struct VIBss {
     /* 0x00 */ volatile u16 regs[59];
-    /* 0x78 */ volatile u16 shdwRegs[59];
+    /* 0x78 */ volatile u16 shdwRegs[59] __attribute__((aligned(8)));
     /* 0xF0 */ VIPositionInfo HorVer __attribute__((aligned(8)));
 } VIBss;
 
@@ -5017,6 +5017,28 @@ void fn_8004C228(void) {
     OSRestoreInterrupts(enabled);
 }
 
+void fn_8004CF18(void) {
+    extern s32 lbl_8053A5B8;
+    VIBss* vi = &lbl_804B5A08;
+    BOOL enabled;
+    s32 regIndex;
+
+    enabled = OSDisableInterrupts();
+    lbl_8053A5A0 |= lbl_8053A590;
+    lbl_8053A590 = 0;
+    lbl_8053A5A8 |= lbl_8053A598;
+
+    while (lbl_8053A598) {
+        regIndex = cntlzd(lbl_8053A598);
+        vi->shdwRegs[regIndex] = vi->regs[regIndex];
+        lbl_8053A598 &= ~(1ULL << (63 - regIndex));
+    }
+
+    lbl_8053A570 = 1;
+    lbl_8053A5B8 = vi->HorVer.bufAddr;
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_8004D048(void* fb) {
     VIBss* vi = &lbl_804B5A08;
     BOOL enabled = OSDisableInterrupts();
@@ -5165,16 +5187,8 @@ void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
         y = -y;
     }
 
-    if (x <= min) {
-        x = 0;
-    } else {
-        x -= min;
-    }
-    if (y <= min) {
-        y = 0;
-    } else {
-        y -= min;
-    }
+    x = (x <= min) ? 0 : x - min;
+    y = (y <= min) ? 0 : y - min;
 
     if (x == 0 && y == 0) {
         *px = *py = 0;
@@ -6923,6 +6937,54 @@ s32 fn_800576A4(CARDFileInfo* fileInfo) {
     fileInfo->chan = -1;
     return fn_800532CC(card, CARD_RESULT_READY);
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void fn_800576F8(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDDir* ent;
+    CARDCallback callback;
+
+    card = &lbl_804B5BA0[chan];
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    if (result < 0) {
+        goto error;
+    }
+
+    ent = fn_80054DB0(card) + card->freeNo;
+    memcpy(ent->gameName, card->diskID->gameName, sizeof(ent->gameName));
+    memcpy(ent->company, card->diskID->company, sizeof(ent->company));
+    ent->permission = CARD_ATTR_PUBLIC;
+    ent->copyTimes = 0;
+    ent->startBlock = card->startBlock;
+
+    ent->bannerFormat = 0;
+    ent->iconAddr = 0xFFFFFFFF;
+    ent->iconFormat = 0;
+    ent->iconSpeed = 0;
+    ent->commentAddr = 0xFFFFFFFF;
+    ent->iconSpeed = (ent->iconSpeed & ~3) | 1;
+
+    card->fileInfo->offset = 0;
+    card->fileInfo->iBlock = ent->startBlock;
+
+    ent->time = (u32)(OSGetTime() / OS_TIMER_CLOCK);
+
+    result = fn_80054F50(chan, callback);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    fn_800532CC(card, result);
+    if (callback != NULL) {
+        callback(chan, result);
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo) {
     s32 result = fn_80057828(chan, fileName, size, fileInfo, fn_800522B8);

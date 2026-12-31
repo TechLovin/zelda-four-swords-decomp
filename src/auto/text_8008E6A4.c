@@ -515,6 +515,13 @@ JUTGraphFifo* fn_8008E880(JUTGraphFifo* self, s16 flag) {
     }
     return self;
 }
+
+JUTNameTab* fn_8008E93C(JUTNameTab* self) {
+    self->vtable = lbl_804994B0;
+    fn_8008E9B8(self, NULL);
+    return self;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on

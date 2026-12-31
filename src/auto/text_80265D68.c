@@ -13,3 +13,12 @@ void fn_80265D68(UnkStruct_80265D68* self) {
         self->unk_0xCA0 = 0;
     }
 }
+
+void fn_80265D8C(UnkStruct_80265D68* self) {
+    if (self->unk_0xCA0 <= 0xFF - 8) {
+        self->unk_0xCA0 += 8;
+    } else {
+        self->unk_0xCA0 = 0xFF;
+    }
+}
+

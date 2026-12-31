@@ -456,6 +456,15 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
+void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
+    int index = fileEntry - self->mFiles;
+
+    if (self->mExpandedSize == NULL || index >= self->mArcInfoBlock->numFileEntries) {
+        return;
+    }
+    self->mExpandedSize[index] = expandSize;
+}
+
 BOOL fn_8007D0B0(JKRArchive* self, void* resource) {
     SDIFileEntry* fileEntry = fn_8007C640(self, resource);
 

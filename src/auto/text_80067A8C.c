@@ -1918,6 +1918,44 @@ typedef struct SIPacket {
 
 extern SIControl Si_80498424;
 extern SIPacket Packet_804B9898[4];
+extern const char* __SIVersion;
+void SIInterruptHandler(s16 interrupt, OSContext* context);
+BOOL fn_8007456C(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                 void (*callback)(s32 chan, u32 error, void* context)); /* __SITransfer */
+
+typedef struct OSAlarm OSAlarm;
+struct OSAlarm {
+    /* 0x00 */ void (*handler)(OSAlarm* alarm, OSContext* context);
+    /* 0x04 */ u32 tag;
+    /* 0x08 */ s64 fire;
+    /* 0x10 */ OSAlarm* prev;
+    /* 0x14 */ OSAlarm* next;
+    /* 0x18 */ s64 period;
+    /* 0x20 */ s64 start;
+}; /* size 0x28 */
+
+extern OSAlarm lbl_804B9918[4]; /* Alarm */
+
+typedef struct OSResetFunctionInfo OSResetFunctionInfo;
+struct OSResetFunctionInfo {
+    /* 0x00 */ BOOL (*func)(BOOL final);
+    /* 0x04 */ u32 priority;
+    /* 0x08 */ OSResetFunctionInfo* next;
+    /* 0x0C */ OSResetFunctionInfo* prev;
+};
+
+extern OSResetFunctionInfo lbl_80498590; /* GBA library's ResetFunctionInfo */
+extern GBASecParam lbl_804B9AA0[4];      /* SecParams */
+
+void OSRegisterVersion(const char* id);
+void OSRegisterResetFunction(OSResetFunctionInfo* info);
+void OSInitThreadQueue(OSThreadQueue* queue);
+void OSInitAlarm(void);
+void fn_80051D40(void); /* DSPInit */
+
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+#define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
 volatile u32 __SIRegs[64] : 0xCC006400;
 
 /* sinf */
@@ -3125,12 +3163,13 @@ extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageTex
 
 /* text of a message in the cached resource */
 extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
-    const u32* entry = TResource_getMessageEntry(self->getResourceCache(), index);
+    const TResource* resource = self->getResourceCache();
+    const u32* entry = TResource_getMessageEntry(resource, index);
 
     if (entry == 0) {
         return 0;
     }
-    return TResource_getMessageText(self->getResourceCache(), entry);
+    return TResource_getMessageText(resource, entry);
 }
 
 #pragma auto_inline off

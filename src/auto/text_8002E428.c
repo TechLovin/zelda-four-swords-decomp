@@ -26,3 +26,10 @@ UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete) {
     }
     return self;
 }
+
+void fn_8002E7A0(UnkTable_8002E800* self, u32 count, JKRHeap* heap) {
+    fn_800845A4(self->mEntries);
+    self->mEntries = fn_80084514(count * sizeof(UnkEntry_8002E800), heap, 0);
+    self->mCount = count;
+}
+

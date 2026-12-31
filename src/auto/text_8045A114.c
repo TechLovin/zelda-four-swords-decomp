@@ -70,26 +70,22 @@ typedef struct Audience {
     /* 0x50 */ s32 mNumPlayers;
 } Audience;
 
-#define lbl_80543EB0 0.0f
-#define lbl_80543EB4 1.0f
-#define lbl_80543EC4 0.5f
-#define lbl_80543ED0 32.0f
-extern f32 lbl_80539D44[];     // __float_epsilon
+extern f32 lbl_80539D44[]; // __float_epsilon
 
 static inline void JASSoundParams_init(JASSoundParams* params) {
-    params->mVolume = lbl_80543EB4;
-    params->mPitch = lbl_80543EB4;
-    params->mFxMix = lbl_80543EB0;
-    params->mPan = lbl_80543EC4;
-    params->mDolby = lbl_80543EB0;
+    params->mVolume = 1.0f;
+    params->mPitch = 1.0f;
+    params->mFxMix = 0.0f;
+    params->mPan = 0.5f;
+    params->mDolby = 0.0f;
 }
 
 static inline f32 clamp01(f32 value) {
-    if (value < lbl_80543EB0) {
-        return lbl_80543EB0;
+    if (value < 0.0f) {
+        return 0.0f;
     }
-    if (value > lbl_80543EB4) {
-        return lbl_80543EB4;
+    if (value > 1.0f) {
+        return 1.0f;
     }
     return value;
 }
@@ -99,10 +95,13 @@ static inline f32 Audience_calcVolume(const Audience* self, f32 distance) {
         return self->mMinVolume;
     }
     if (distance < self->mMinDistance) {
-        return lbl_80543EB4;
+        return 1.0f;
     }
-    return clamp01(lbl_80543EB4 + self->mVolumeScale * (distance - self->mMinDistance));
+    return clamp01(1.0f + self->mVolumeScale * (distance - self->mMinDistance));
 }
+#define lbl_80543EB0 0.0f
+#define lbl_80543EC4 0.5f
+#define lbl_80543ED0 32.0f
 
 static inline f32 Audience_calcDolby(const Audience* self, f32 z) {
     if (z > self->mDolbyBehindDistance) {

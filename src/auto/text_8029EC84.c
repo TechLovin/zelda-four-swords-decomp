@@ -67,8 +67,13 @@ static inline void moveTile(int layer, int index, u16 upperTile, u16 lowerTile) 
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, upperTile);
 }
 
+static inline int getAttributeSlot(void* scene, int layer, u16 index) {
+    u32 slot = fn_802D4C10(scene, layer, index);
+    return lbl_8046C4C8[slot / 4];
+}
+
 static inline void updateTileAttribute(void* scene, int layer, u16 index, u16 tile) {
-    s32 slot = lbl_8046C4C8[(u32)fn_802D4C10(scene, layer, index) >> 2];
+    int slot = getAttributeSlot(scene, layer, index);
 
     switch (tile) {
         case 0:
@@ -124,7 +129,9 @@ static inline void setTileAttribute(s32 layer, s32 index, u16 tile) {
     }
 }
 
-void fn_8029EC84(void* unused, u32 index, s32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
-    setTilePair(layer + layerOffset, index, upperTile, lowerTile);
-    setSceneTileAttribute(fn_802D6A9C(), layer, index, upperTile);
+#pragma cplusplus on
+extern "C" void fn_8029EC84(void* unused, s32 index, s32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
+    moveTile(layer + layerOffset, index, upperTile, lowerTile);
+    updateTileAttribute(fn_802D6A9C(), layer, index, upperTile);
 }
+#pragma cplusplus reset

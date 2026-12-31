@@ -2935,7 +2935,7 @@ extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
     return self;
 }
 
-extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
+extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self) {
     *self = lbl_8053BB08;
 }
 

@@ -39,23 +39,12 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
 }
 
 /* same code as fn_801D76B4 */
-static inline void UnkStruct_801D74E0_init(UnkStruct_801D74E0* self) {
-    self->mIds[0] = -1;
-    self->mIds[1] = -1;
-    self->mIds[2] = -1;
-    self->mIds[3] = -1;
-    self->mIds[4] = -1;
-    self->mIds[5] = -1;
-    self->mIds[6] = -1;
-    self->mIds[7] = -1;
-    self->mIds[8] = -1;
-    self->mIds[9] = -1;
-    self->mIds[10] = -1;
-    self->mIds[11] = -1;
-    self->mIds[12] = -1;
-    self->mIds[13] = -1;
-    self->mIds[14] = -1;
-    self->mIds[15] = -1;
+static inline void UnkStruct_801D74E0_init(UnkStruct_801D74E0* __restrict self) {
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        self->mIds[i] = -1;
+    }
     self->mLayer = 0;
     self->unk_0x44 = 0;
     self->mPos.x = lbl_8053F150;
@@ -75,11 +64,25 @@ static inline void UnkStruct_801D74E0_setup(UnkStruct_801D74E0* self, s32 layer,
     Vec3f_set(&self->mPos, x, y, z);
 }
 
-void fn_801D74E0(UnkStruct_801D74E0* self, const Vec3f* pos, s32 layer) {
+void fn_801D74E0(UnkStruct_801D74E0* __restrict self, const Vec3f* __restrict pos, s32 layer) {
     s32 count;
-    s32 i;
+    int i;
 
-    UnkStruct_801D74E0_init(self);
+    for (i = 0; i < 16; i++) {
+        self->mIds[i] = -1;
+    }
+    self->mLayer = 0;
+    self->unk_0x44 = 0;
+    self->mPos.x = lbl_8053F150;
+    self->mPos.y = lbl_8053F150;
+    self->mPos.z = lbl_8053F150;
+    self->unk_0x54 = 0;
+    self->unk_0x56 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5C = lbl_8053F150;
+    self->unk_0x60 = lbl_8053F150;
+    self->unk_0x64 = 0;
+
     self->mLayer = layer;
     Vec3f_set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
 

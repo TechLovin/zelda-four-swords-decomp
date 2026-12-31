@@ -226,6 +226,43 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x68 */ J3DNBTScaleInfo* mpNBTScaleInfo;
 } J3DMaterialFactory_v21;
 
+/* the GX write gather pipe */
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+#define GX_LOAD_INDX_A 0x20
+#define GX_LOAD_INDX_B 0x28
+
+static inline void J3DFifoLoadIndx(u8 cmd, u16 index, u16 addr) {
+    GXWGFifo.u8 = cmd;
+    GXWGFifo.u16 = index;
+    GXWGFifo.u16 = addr;
+}
+
+typedef struct J3DShapePacket {
+    /* 0x00 */ u8 unk_0x00[0x30];
+    /* 0x30 */ f32 (*mpBaseMtxPtr)[3][4];
+} J3DShapePacket; /* only the start is known */
+
+typedef struct J3DSys {
+    /* 0x00 */ u8 unk_0x00[0x40];
+    /* 0x40 */ J3DShapePacket* mShapePacket;
+} J3DSys; /* only the start is known */
+
+extern J3DSys lbl_80536C50;  /* j3dSys */
+extern u16 lbl_80539B14[10]; /* J3DShapeMtx::sMtxLoadCache */
+
+void fn_800BA658(J3DSys* self, s32 slot, u16 index);
+void fn_800BA67C(J3DSys* self, s32 slot, u16 index);
+void fn_800D3168(f32 (*mtx)[4], u32 id);
+void fn_800D31E8(f32 (*mtx)[4], u32 id);
+
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 

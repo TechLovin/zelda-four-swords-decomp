@@ -459,6 +459,7 @@ typedef struct VIBss {
 
 volatile u16 __DSPRegs[32] : 0xCC005000;
 volatile u16 __VIRegs[59] : 0xCC002000;
+volatile u32 __DIRegs[16] : 0xCC006000;
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
 
@@ -1459,6 +1460,50 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][1] = 0.0f;
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
+}
+
+void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
+    u32 newOffset;
+
+    if ((offset & ~0x7FFF) == 0) {
+        newOffset = 0;
+    } else {
+        newOffset = (offset & ~0x7FFF) + WorkAroundSeekLocation_8053A4C8;
+    }
+
+    CommandList_804B5810[0].cmd = 2;
+    CommandList_804B5810[0].offset = newOffset;
+    CommandList_804B5810[0].callback = callback;
+    CommandList_804B5810[1].cmd = 1;
+    CommandList_804B5810[1].addr = addr;
+    CommandList_804B5810[1].length = length;
+    CommandList_804B5810[1].offset = offset;
+    CommandList_804B5810[1].callback = callback;
+    CommandList_804B5810[2].cmd = -1;
+    NextCommandNumber_8053A4E4 = 0;
+    fn_80047A94(newOffset, callback);
+}
+
+BOOL fn_80047A94(u32 offset, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xAB000000;
+    regs[3] = offset >> 2;
+    regs[7] = 1;
+    SetTimeoutAlarm(OSSecondsToTicks(10));
+    return TRUE;
+}
+
+BOOL DVDLowWaitCoverClose(DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    WaitingCoverClose_8053A4BC = TRUE;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[1] = 2;
+    return TRUE;
 }
 
 BOOL fn_80047B54(DVDDiskID* diskID, DVDLowCallback callback) {
@@ -2583,32 +2628,19 @@ u32 fn_8004D184(void) {
 }
 
 u32 fn_8004D1EC(void) {
-    u32 vcount;
-    u32 hcount;
-    u32 field;
     BOOL enabled = OSDisableInterrupts();
+    u32 field = fn_8004D184() ^ 1;
 
-    fn_8004D148(&hcount, &vcount);
-    field = ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw < lbl_8053A5B0->nhlines ? 1 : 0;
     OSRestoreInterrupts(enabled);
-    return field ^ 1 ^ (lbl_804B5AF8.AdjustedDispPosY & 1);
+    return field ^ (lbl_804B5AF8.AdjustedDispPosY & 1);
 }
 
 u32 fn_8004D288(void) {
     u32 halfLine;
     VITiming* timing = lbl_8053A5B0;
     BOOL enabled = OSDisableInterrupts();
-    u32 hcount;
-    u32 vcount0;
-    u32 vcount;
 
-    vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
-    do {
-        vcount0 = vcount;
-        hcount = __VIRegs[VI_HORIZ_COUNT] & 0x7FF;
-        vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
-    } while (vcount0 != vcount);
-    halfLine = ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
+    halfLine = getCurrentHalfLine();
     OSRestoreInterrupts(enabled);
     if (halfLine >= timing->nhlines) {
         halfLine -= timing->nhlines;

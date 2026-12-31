@@ -1005,6 +1005,10 @@ extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexMtx[index];
 }
 
+extern "C" void fn_800ADFB0(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexCoordScale* __restrict scale) {
+    self->mIndTexCoordScale[index] = *scale;
+}
+
 extern "C" J2DIndTexCoordScale* fn_800ADFCC(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexCoordScale[index];
 }

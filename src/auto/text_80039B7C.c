@@ -469,6 +469,17 @@ u8 fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
     return fn_8003A570(self, data);
 }
 
+u8 fn_8003AA74(UnkNodeOwner* self, u32 id) {
+    u8 result;
+    void* data = fn_8003DC90(self->unk_0x0C, id, 1, 0);
+
+    result = FALSE;
+    if (data != NULL && fn_8003A570((struct JAUAudioArcInterpreter*)self, data)) {
+        result = TRUE;
+    }
+    return result;
+}
+
 void fn_8003DDA4(UnkNode* node, u32 id, const void* data);
 void fn_8003DE70(UnkNode* node, u32 id, u32 flag);
 void fn_8003AAD8(UnkNodeOwner* self, u32 id, const void* data, u32 flag) {

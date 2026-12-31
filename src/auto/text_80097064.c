@@ -1156,14 +1156,13 @@ extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800A0CE4(J2DWindow* self, JUTColor color0, JUTColor color1, JUTColor color2, JUTColor color3) {
-    self->mContentsColor[0] = JUTColor(color0);
-    self->mContentsColor[1] = JUTColor(color1);
-    self->mContentsColor[2] = JUTColor(color2);
-    self->mContentsColor[3] = JUTColor(color3);
+extern "C" void fn_800A0CE4(J2DWindow* __restrict self, const JUTColor* __restrict color0, const JUTColor* __restrict color1,
+                            const JUTColor* __restrict color2, const JUTColor* __restrict color3) {
+    self->mContentsColor[0] = JUTColor(*color0);
+    self->mContentsColor[1] = JUTColor(*color1);
+    self->mContentsColor[2] = JUTColor(*color2);
+    self->mContentsColor[3] = JUTColor(*color3);
 }
-
-#pragma cplusplus on
 extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
     Mtx drawMtx;
     TBox2 box(self->mBounds);
@@ -1751,6 +1750,13 @@ extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restr
 #pragma cplusplus reset
 void fn_800A63F0(void) {
 
+}
+
+u8* fn_800A640C(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
 }
 
 u32 fn_800A655C(void) {

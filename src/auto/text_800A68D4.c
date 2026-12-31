@@ -5,6 +5,10 @@ s32 fn_800A717C(void) {
     return 0;
 }
 
+s32 fn_800A7184(void) {
+    return 0;
+}
+
 void fn_800A7338(void) {
 
 }

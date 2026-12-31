@@ -493,7 +493,10 @@ auto/text_800BB5F0.c:
 	.ctors      start:0x8045BDDC end:0x8045BDE0
 
 auto/text_800BB618.c:
-	.text       start:0x800BB618 end:0x800C262C
+	.text       start:0x800BB618 end:0x800BDA0C
+
+auto/J3DMaterial.c:
+	.text       start:0x800BDA0C end:0x800C262C
 
 auto/text_800C262C.c:
 	.text       start:0x800C262C end:0x800C2710

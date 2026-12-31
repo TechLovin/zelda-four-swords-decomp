@@ -210,22 +210,22 @@ extern "C" u32 fn_800285B8(JASHeap* self) {
         return FALSE;
     }
 
-    JSUTree* child = self->mTree.getFirstChild();
-    while (child != 0) {
-        JSUTree* next = child->getNextChild();
-        fn_800285B8((JASHeap*)child->getObject());
-        child = next;
+    JSUTreeIterator it;
+    JSUTreeIterator next;
+    for (it = self->mTree.getFirstChild(); it != 0; it = next) {
+        next = it;
+        ++next;
+        fn_800285B8((JASHeap*)it.getObject());
     }
 
     JSUTree* parentTree = self->mTree.getParent();
     if (parentTree != 0) {
-        JASHeap* parent = (JASHeap*)parentTree->getObject();
-        if (parent->unk_0x40 == self) {
+        if (((JASHeap*)parentTree->getObject())->unk_0x40 == self) {
             JSUTree* prev = self->mTree.getPrevChild();
             if (prev != 0) {
-                parent->unk_0x40 = (JASHeap*)prev->getObject();
+                ((JASHeap*)parentTree->getObject())->unk_0x40 = (JASHeap*)prev->getObject();
             } else {
-                parent->unk_0x40 = 0;
+                ((JASHeap*)parentTree->getObject())->unk_0x40 = 0;
             }
         }
         parentTree->removeChild(&self->mTree);

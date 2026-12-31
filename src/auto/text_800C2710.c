@@ -3501,6 +3501,14 @@ extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlo
     return self;
 }
 
+extern u8 lbl_8049AD68[];
+void* fn_800CE424(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8*)base + offset;
+}
+
 extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* block) {
     self->mpShapeInitData = fn_800CE234(block, block->mShapeInitDataOffset);
     self->mpIndexTable = fn_800CE24C(block, block->mIndexTableOffset);

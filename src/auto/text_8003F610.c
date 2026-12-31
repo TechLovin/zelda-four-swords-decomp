@@ -6747,6 +6747,7 @@ s32 fn_80062EFC(u32 handle, u32* ioResult) {
     fn_800616F4(bufferId);
     return error;
 }
+#pragma dont_inline reset
 
 s32 fn_80063500(void* mutex) {
     return 0;

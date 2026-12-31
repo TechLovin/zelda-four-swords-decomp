@@ -343,3 +343,8 @@ void fn_8042E6C0(void) {
     fn_8042AD3C(lbl_8053AE80);
 }
 
+void fn_8042B054(void* arg0);
+void fn_8042E734(void) {
+    fn_8042B054(lbl_8053AE7C);
+}
+

@@ -257,25 +257,24 @@ public:
         }
     }
 
-    const TReference* getReference() const { return (const TReference*)unk_0x04[0]; }
-    TResource* getResourceCache() const { return (TResource*)unk_0x04[1]; }
+    const TReference* getReference() const { return mReference; }
+    TResource* getResourceCache() const { return mResourceCache; }
     void setReference(const TReference* reference) {
-        unk_0x04[0] = (void*)reference;
-        unk_0x04[1] = 0;
+        mReference = reference;
+        mResourceCache = 0;
     }
 
     bool isResourceCache_groupID(u16 groupID) const {
-        return getResourceCache() != 0
-               && groupID == ((const TResourceInfoBlock*)getResourceCache()->mInfo)->mGroupID;
+        return mResourceCache != 0 && groupID == ((const TResourceInfoBlock*)mResourceCache->mInfo)->mGroupID;
     }
 
     TResource* getResource_groupID(u16 groupID) {
         if (isResourceCache_groupID(groupID)) {
-            return getResourceCache();
+            return mResourceCache;
         }
-        TResourceContainer* container = getReference()->mContainer;
+        TResourceContainer* container = mReference->mContainer;
         TResource* resource = container == 0 ? 0 : fn_800771A8((TResourceLinkList*)&container->mResources, groupID);
-        unk_0x04[1] = resource;
+        mResourceCache = resource;
         return resource;
     }
 
@@ -287,13 +286,8 @@ public:
         return TResource_getMessageEntry(resource, index);
     }
 
-    union {
-        void* unk_0x04[2];
-        struct {
-            /* 0x04 */ const TReference* mReference;
-            /* 0x08 */ TResource* mResourceCache;
-        };
-    };
+    /* 0x04 */ const TReference* mReference;
+    /* 0x08 */ TResource* mResourceCache;
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];
@@ -3723,6 +3717,69 @@ extern "C" JKRAram* fn_80079258(JKRAram* self, s16 shouldDelete) {
     }
     return self;
 }
+
+void* fn_800792E8(void* self) {
+    JKRAramCommand* message;
+
+    fn_80042EBC(&lbl_80498B60, lbl_80498B50, 4);
+    for (;;) {
+        s32 type;
+        JKRAMCommand* command;
+
+        fn_80042FE4(&lbl_80498B60, (OSMessage*)&message, 1);
+        type = message->mType;
+        command = message->mCommand;
+        dtor_80084580(message);
+        switch (type) {
+            case 1:
+                fn_8007B418(command);
+                break;
+        }
+    }
+}
+
+u8* fn_80079CE8(void) {
+    u8* buffer;
+    u32 length;
+    u32 size;
+
+    lbl_8053A7C0 = lbl_8053A7A8 - 0x19;
+    buffer = lbl_8053A7A4;
+    length = lbl_8053A7A8 - lbl_8053A7A4;
+    size = lbl_8053A7BC < length ? lbl_8053A7BC : length;
+    fn_8007B268(1, lbl_8053A7C4 + lbl_8053A7B8, (u32)buffer, (size + 0x1F) & ~0x1F, NULL);
+    lbl_8053A7B8 += size;
+    lbl_8053A7BC -= size;
+    if (lbl_8053A7BC == 0) {
+        lbl_8053A7C0 = buffer + size;
+    }
+    return buffer;
+}
+
+u8* fn_80079D8C(u8* src) {
+    u8* buffer;
+    u32 limit = lbl_8053A7A8 - src;
+    u32 size;
+
+    if (limit & 0x1F) {
+        buffer = lbl_8053A7A4 + 0x20 - (limit & 0x1F);
+    } else {
+        buffer = lbl_8053A7A4;
+    }
+    memcpy(buffer, src, limit);
+    size = lbl_8053A7A8 - (buffer + limit);
+    if (size > lbl_8053A7BC) {
+        size = lbl_8053A7BC;
+    }
+    fn_8007B268(1, lbl_8053A7C4 + lbl_8053A7B8, (u32)(buffer + limit), (size + 0x1F) & ~0x1F, NULL);
+    lbl_8053A7B8 += size;
+    lbl_8053A7BC -= size;
+    if (lbl_8053A7BC == 0) {
+        lbl_8053A7C0 = buffer + limit + size;
+    }
+    return buffer;
+}
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset

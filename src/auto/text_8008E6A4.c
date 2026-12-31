@@ -530,6 +530,24 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
     return object;
 }
 
+JUTGraphFifo* fn_8008E7A4(JUTGraphFifo* self, u32 size) {
+    self->vtable = lbl_804994A0;
+    self->mSize = (size + 0x1F) & ~0x1F;
+    if (lbl_8053A958) {
+        self->mFifo = fn_800838C8(lbl_8053A8A8, self->mSize + 0x80, 0x20);
+        self->mBase = (u8*)self->mFifo + 0x80;
+        GXInitFifoBase(self->mFifo, self->mBase, self->mSize);
+        fn_80059D2C(self->mFifo, self->mBase, self->mBase);
+    } else {
+        self->mBase = fn_800838C8(lbl_8053A8A8, self->mSize + 0xA0, 0x20);
+        self->mBase = (void*)(((u32)self->mBase + 0x1F) & ~0x1F);
+        self->mFifo = GXInit(self->mBase, self->mSize);
+        lbl_8053A958 = TRUE;
+        lbl_8053A95C = self;
+    }
+    return self;
+}
+
 #pragma use_lmw_stmw on
 JUTGraphFifo* fn_8008E880(JUTGraphFifo* self, s16 flag) {
     if (self != NULL) {

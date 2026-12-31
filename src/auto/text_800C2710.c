@@ -205,3 +205,7 @@ void fn_800D91D8(void) {
 
 }
 
+void fn_800DDFAC(void) {
+
+}
+

@@ -162,6 +162,24 @@ void fn_8042A428(THPAudioDecode* self) {
     }
 }
 
+BOOL fn_8042A458(THPAudioDecode* self, s32 priority, void* param) {
+    if (param != NULL) {
+        if (!fn_8004581C(&self->mThread, fn_8042E514, param, self->mStack + sizeof(self->mStack),
+                         sizeof(self->mStack), priority, 1)) {
+            return FALSE;
+        }
+    } else {
+        if (!fn_8004581C(&self->mThread, fn_8042E4EC, NULL, self->mStack + sizeof(self->mStack),
+                         sizeof(self->mStack), priority, 1)) {
+            return FALSE;
+        }
+    }
+    fn_80042EBC(&self->mFreeAudioBufferQueue, self->mFreeAudioBufferMessage, 3);
+    fn_80042EBC(&self->mDecodedAudioBufferQueue, self->mDecodedAudioBufferMessage, 3);
+    self->mThreadCreated = TRUE;
+    return TRUE;
+}
+
 void fn_8042A534(THPAudioDecode* self, u8* ptr) {
     THPReadBuffer readBuffer;
     s32 readFrame;

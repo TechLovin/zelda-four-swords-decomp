@@ -106,13 +106,6 @@ extern JKRExpHeapVtbl lbl_80498DD8; /* JKRExpHeap vtable */
 extern JKRHeap* lbl_8053A8B0;       /* sRootHeap */
 
 void dtor_80084580(void* ptr); /* operator delete */
-
-static inline void StreamBuffer_setBuffer(StreamBuffer* self, u8* start, s32 size) {
-    self->unk_0x10 = size > 0;
-    self->mStart = start;
-    self->mEnd = start + (size - 1);
-    self->mCurrent = self->mStart;
-}
 JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag);
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags);
 void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
@@ -228,8 +221,6 @@ void* fn_80082F44(StreamBuffer* self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
-    s32 last;
-
     self->vtbl = &lbl_80498E38;
     self->unk_0x10 = 0;
     self->unk_0x11 = 0;
@@ -237,8 +228,7 @@ extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, 
     self->unk_0x14 = arg1;
     self->unk_0x10 = size > 0;
     self->mStart = start;
-    last = size - 1;
-    self->mEnd = start + last;
+    self->mEnd = (u8*)((u32)start + (size - 1));
     self->mCurrent = self->mStart;
     ((StreamBufferBase*)self)->init();
     return self;

@@ -1223,6 +1223,33 @@ extern JUTConsole* lbl_8053A914;  /* JUTException::sConsole */
 OSTime OSGetTime(void);
 JUTConsole* fn_80087E48(u32 columns, void* buffer, u32 bufferSize);      /* JUTConsole::create */
 void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace);              /* JUTConsoleManager::drawDirect */
+/* JUTConsole::EConsoleType */
+typedef enum JUTConsoleType {
+    JUTConsoleType_ACTIVE,
+    JUTConsoleType_INACTIVE,
+    JUTConsoleType_DIRECT
+} JUTConsoleType;
+
+typedef struct JUTVideo {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ GXRenderModeObj* mRenderMode;
+} JUTVideo; /* the rest isn't needed yet */
+
+extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+
+/* JUTVideo::getFbWidth */
+static inline u16 JUTVideo_getFbWidth(const JUTVideo* self) {
+    return self->mRenderMode->fbWidth;
+}
+
+/* JUTVideo::getEfbHeight */
+static inline u16 JUTVideo_getEfbHeight(const JUTVideo* self) {
+    return self->mRenderMode->efbHeight;
+}
+
+BOOL fn_8004853C(DVDFileInfo* fileInfo);                                  /* DVDClose */
+void fn_800880CC(const JUTConsole* self, JUTConsoleType type);            /* JUTConsole::doDraw */
+void fn_800892B4(JUTDbPrint* self, int x, int y, int width, int height);  /* JUTDbPrint::flush */
 void fn_80088E64(JUTConsoleManager* self, JUTConsole* console);           /* JUTConsoleManager::setDirectConsole */
 void fn_8008AFBC(JUTException* self, u32 address, BOOL beginWithNewline); /* JUTException::showMapInfo_subroutine */
 void fn_8008C308(s32 timeout);                                            /* JUTException::waitTime */

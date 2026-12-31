@@ -433,6 +433,14 @@ void* fn_800DF798(void* self, s16 flag) {
     return self;
 }
 
+void fn_800DF908(J3DModelData* self) {
+    if (self->mFlags & 0x20) {
+        lbl_80536C50.mFlags |= 0x40000000;
+    } else {
+        lbl_80536C50.mFlags &= ~0x40000000;
+    }
+}
+
 void fn_800DF9DC(UnkStruct_800DF9DC* self) {
     self->unk_0x4 = 0;
     self->unk_0x6 = 0;

@@ -63,11 +63,11 @@ static inline s32 getMode(UnkPlayer* player) {
 
 /* Number of players in the group, 1 in mode 4. */
 s32 fn_802487FC(UnkPlayer* player) {
-    s32 index;
-    s32 i;
-    s32 count;
     s32 leader;
     s32 self;
+    s32 count;
+    s32 i;
+    s32 index;
 
     if (getMode(player) == 4) {
         return 1;

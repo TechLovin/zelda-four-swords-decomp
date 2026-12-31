@@ -28,3 +28,19 @@ void fn_8005F4E0(u32 updateEnable);
 void fn_8005F50C(u8 updateEnable);
 void fn_800C24D0(const void* self);
 void fn_800C1EA4(void* self); /* J3DDrawBuffer::frameInit */
+
+void fn_8013AB2C(void) {
+    void* opaBuffer = lbl_8053AB10->unk_0x08;
+    void* xluBuffer = lbl_8053AB10->unk_0x0C;
+
+    fn_800BA6A4(&lbl_80536C50);
+    fn_800BAE5C(&lbl_80536C50);
+    fn_8005F4E0(1);
+    fn_8005F50C(0);
+    lbl_80536C50.mDrawMode = 3;
+    fn_800C24D0(opaBuffer);
+    lbl_80536C50.mDrawMode = 4;
+    fn_800C24D0(xluBuffer);
+    fn_800C1EA4(opaBuffer);
+    fn_800C1EA4(xluBuffer);
+}

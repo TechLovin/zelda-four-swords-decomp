@@ -31,3 +31,33 @@ void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+UnkActor_80223060* fn_80223060(UnkActor_80223060* self, s16 shouldDelete) {
+    if (self != NULL) {
+        s32 id;
+
+        self->vtable = lbl_804A6C38;
+        id = self->unk_0x2B8;
+        if (id >= 0) {
+            UnkTarget_80223060* target = fn_801F666C(fn_801F856C(), id);
+            if (target != NULL) {
+                target->unk_0x108 = 0;
+            }
+            self->unk_0x2B8 = -1;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_804A6A00;
+            if (self != NULL) {
+                self->vtable = lbl_804A4808;
+                if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                    self->unk_0x270.vtable = lbl_8049CC34;
+                }
+                dtor_801F593C(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

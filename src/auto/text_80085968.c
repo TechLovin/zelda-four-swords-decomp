@@ -317,6 +317,7 @@ struct TNodeLinkList {
     };
 
     TNodeLinkList() { Initialize_(); }
+    ~TNodeLinkList() {}
 
     void Initialize_() {
         mCount = 0;

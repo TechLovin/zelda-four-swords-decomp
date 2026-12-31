@@ -1175,6 +1175,13 @@ typedef struct J3DShapePacket {
     /* 0x34 */ u8 unk_0x34[0x8];
 } J3DShapePacket; /* size = 0x3C */
 
+/* J3DModel, for its virtual functions */
+struct J3DModelVirtual {
+    /* 0x08 */ virtual void update();
+    /* 0x0C */ virtual void entry();
+    /* 0x10 */ virtual void calc();
+};
+
 typedef struct J3DModelVtbl {
     /* 0x00 */ void* unk_0x00[2];
     /* 0x08 */ void (*update)(struct J3DModel* self);
@@ -2280,6 +2287,12 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
                                 drawInitData->mDisplayListSize);
     }
     return shapeDraw;
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo);
+s32 fn_800CEBB4(J3DShapeFactory* self, u32 count) {
+    return (count * 0xC0 + 0x1F) & ~0x1F;
 }
 
 #pragma cplusplus on

@@ -46,26 +46,6 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
-#pragma cplusplus on
-struct TVec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    inline TVec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-    inline TVec3f(const TVec3f& other) {
-        f32 otherZ = other.z;
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        z = otherZ;
-        *(__vec2x32float__*)&x = xy;
-    }
-};
-#pragma cplusplus reset
-
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;

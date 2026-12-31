@@ -117,7 +117,7 @@ static inline u16 getTileAttribute(UnkVec2_80226AE0* pos, int layer) {
     } else if (attribute == 0xE && lbl_8053AAF8->unk_0x7F != 0 &&
                ((fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) ||
                 (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 3 &&
-                 fn_802D6A9C()->getRoom(fn_802D6A9C()->unk_0x14, fn_802D6A9C()->unk_0x18) == 0x10 &&
+                 getCurrentRoom() == 0x10 &&
                  pos->y > lbl_8053FF50))) {
         return 0x51;
     }

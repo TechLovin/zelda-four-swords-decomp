@@ -953,6 +953,57 @@ void fn_80066F08(void* array, void* dtor);
 J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 flag);
 
 #pragma cplusplus on
+/* J2DDataManage: a list of named resources */
+typedef struct J2DDataManageNode {
+    /* 0x0 */ void* mData;
+    /* 0x4 */ const char* mName;
+    /* 0x8 */ struct J2DDataManageNode* mNext;
+} J2DDataManageNode;
+
+typedef struct J2DDataManage {
+    /* 0x0 */ J2DDataManageNode* mList;
+} J2DDataManage;
+
+struct JSUInputStream {
+    /* 0x08 */ virtual ~JSUInputStream();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 amount);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
+};
+
+typedef struct J2DResReference {
+    /* 0x0 */ u16 mCount;
+    /* 0x2 */ u16 mOffsets[1];
+} J2DResReference;
+
+#define J2D_COLOR_BLOCK_MOVED
+typedef struct J2DColorChanInfo {
+    /* 0x0 */ u8 field_0x0;
+    /* 0x1 */ u8 mColorChan;
+    /* 0x2 */ u8 field_0x2[2];
+} J2DColorChanInfo; // size 0x4
+
+typedef struct J2DColorChan {
+    /* 0x0 */ u16 mColorChan;
+
+    void setColorChanInfo(const J2DColorChanInfo& info) { mColorChan = info.mColorChan; }
+} J2DColorChan; // size 0x2
+
+typedef struct J2DColorBlock {
+    /* 0x00 */ JUTColor mMatColor[2];
+    /* 0x08 */ u8 mColorChanNum;
+    /* 0x0A */ J2DColorChan mColorChan[4];
+    /* 0x12 */ u8 mCullMode;
+    /* 0x14 */ void* vtable;
+} J2DColorBlock; // size 0x18
+
+extern "C" {
+s32 fn_8006D828(const char* a, const char* b);                   /* strcmp */
+s32 fn_80086AF8(JSUInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
+extern const J2DGXColor lbl_8053BAF4;                            /* j2dDefaultColInfo */
+extern const J2DColorChanInfo lbl_8053BB20;                      /* j2dDefaultColorChanInfo */
+}
+
 /* J2DTexGenBlock::~J2DTexGenBlock() */
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
@@ -2305,6 +2356,15 @@ extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* fact
     } else {
         J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &lbl_8053BB14);
     }
+}
+
+extern "C" J2DBlend fn_800B1750(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mBlendIdx != 0xFFFF) {
+        return J2DBlend(factory->mpBlendInfo[initData->mBlendIdx]);
+    }
+    return J2DBlend();
 }
 
 /* J2DMaterialFactory::newDither */

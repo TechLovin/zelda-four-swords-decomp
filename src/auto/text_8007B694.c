@@ -440,6 +440,13 @@ JKRArchive* fn_8007BD24(JKRArchive* self, s16 shouldDelete) {
     return self;
 }
 
+BOOL fn_8007BD84(JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
+    if (name->mHash != nameHash) {
+        return FALSE;
+    }
+    return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
+}
+
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;
 }

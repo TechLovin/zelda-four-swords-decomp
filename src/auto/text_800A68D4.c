@@ -1,5 +1,10 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct JSUIosBase {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 mState;
+} JSUIosBase;
+
 typedef struct UnkStruct_8002C54C {
     /* 0x0 */ u32 unk_0x0;
     /* 0x4 */ u32 unk_0x4;
@@ -1419,6 +1424,24 @@ J2DAnmTextureSRTKey* fn_800B9E24(J2DAnmTextureSRTKey* self, s16 flag) {
             self->base.vtable = lbl_80499B5C;
         }
         if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+extern u8 lbl_8049A2E8[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_80499B34[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800B9EAC(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049A2E8;
+        if (self != NULL) {
+            self->vtbl = lbl_80499B34;
+            if (self != NULL) {
+                self->vtbl = lbl_80499B5C;
+            }
+        }
+        if (shouldDelete > 0) {
             dtor_80084580(self);
         }
     }

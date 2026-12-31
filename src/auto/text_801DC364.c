@@ -18,3 +18,10 @@ typedef struct UnkActor_801DC364 {
 u8 fn_801F2DB4(UnkActor_801DC364* self, u32 id, u32 excludeId, u32* excludeIds);
 
 extern const f32 lbl_8053F344; /* 0.0f */
+
+s32 fn_801DC364(UnkActor_801DC364* self) {
+    if (self->unk_0x68 - self->unk_0x60 > lbl_8053F344 && self->unk_0x6C - self->unk_0x64 > lbl_8053F344) {
+        fn_801F2DB4(self, self->unk_0x1A0, 'NULL', NULL);
+    }
+    return 0;
+}

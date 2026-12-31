@@ -14,6 +14,8 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x131D8 */ u8 unk_0x131D8[4];
     /* 0x131DC */ u16 unk_0x131DC;
     /* 0x131DE */ u8 unk_0x131DE;
+    /* 0x131DF */ u8 pad_0x131DF[0x10];
+    /* 0x131EF */ u8 unk_0x131EF;
 } UnkStruct_8053AAF8_04_0C; /* the rest isn't known yet */
 
 typedef struct UnkStruct_8053AAF8_04 {
@@ -52,7 +54,7 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {
-    return (self->unk_0x131B8[index] & mask) != 0;
+    return (mask & self->unk_0x131B8[index]) != 0;
 }
 
 void fn_802D782C(void* self, u8 value) {

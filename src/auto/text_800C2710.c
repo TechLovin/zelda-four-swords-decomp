@@ -225,3 +225,7 @@ void fn_800DE950(void) {
 
 }
 
+void fn_800DEA88(void) {
+
+}
+

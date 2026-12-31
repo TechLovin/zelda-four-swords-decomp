@@ -1036,6 +1036,17 @@ extern "C" void fn_800D5120(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
 }
+
+extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
+    if (flags & 1) {
+        self->diffMatColor();
+    }
+    if ((flags & 2) || ((flags >> 4) & 0xF)) {
+        self->diffLight();
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

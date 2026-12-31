@@ -7012,6 +7012,7 @@ s32 fn_80057494(CARDControl* card, CARDDir* ent) {
     return result;
 }
 
+#pragma auto_inline off
 #pragma use_lmw_stmw on
 s32 fn_80057588(s32 chan, const char* fileName, CARDFileInfo* fileInfo) {
     CARDControl* card;

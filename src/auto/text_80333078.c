@@ -57,7 +57,7 @@ void fn_80333078(UnkActor_80333078* self) {
         }
         other = fn_801F666C(fn_801F856C(), id);
         if (other != NULL && other->unk_0x198 != self->unk_0x198 && other->unk_0x16C == self->unk_0x16C) {
-            if (!isOutsideLayerBox(other, 16.0f) || other->unk_0x0C4 == 1) {
+            if (!isOutsideLayerBox(other, lbl_80541EEC) || other->unk_0x0C4 == 1) {
                 self->unk_0x11C = 0;
                 break;
             }

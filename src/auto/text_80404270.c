@@ -1,2 +1,24 @@
 /* Functions from 0x80404270 to 0x80404648, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x7E];
+    /* 0x7E */ u8 unk_0x7E;
+} UnkStruct_8053AAF8;
+
+/* where the 0xC8-byte entries start is a guess */
+typedef struct UnkEntry_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x66];
+    /* 0x66 */ u8 unk_0x66;
+    /* 0x67 */ u8 unk_0x67[0x61];
+} UnkEntry_8050EC80; // size 0xC8
+
+typedef struct UnkStruct_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ s32 mIndex;
+    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+} UnkStruct_8050EC80;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern UnkStruct_8050EC80 lbl_8050EC80;
+

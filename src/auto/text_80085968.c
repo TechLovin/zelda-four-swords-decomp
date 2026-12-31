@@ -255,10 +255,10 @@ extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHe
         fn_800838F4(memory, 0);
         return 0;
     }
+    u8* end = memory + size;
     u32 bitmapSize = (unitCount / 8 + 3) & ~3;
     u32 bitmapEnd = (u32)(bitmap + bitmapSize);
     u8* units = (u8*)((alignment - 1 + bitmapEnd) & ~(alignment - 1));
-    u8* end = memory + size;
     u32 unitsSize = end - units;
     unitCount = unitsSize / alignedUnitSize;
     JKRUnitHeap* heap = constructUnitHeap((JKRUnitHeap*)memory, bitmap, units, alignedUnitSize, unitCount, unitsSize,
@@ -2354,22 +2354,22 @@ void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
     extern f64 lbl_8053B828;
     extern f64 lbl_8053B830;
     extern f64 lbl_8053B838;
-    s16 temp_r0;
-    s16 temp_r0_2;
+    s16 cb;
+    s16 cr;
 
     M2C_FIELD(arg0, u8 *, 0x18) = arg1;
     M2C_FIELD(arg0, u8 *, 0x19) = arg2;
     M2C_FIELD(arg0, u8 *, 0x1A) = arg3;
     M2C_FIELD(arg0, s8 *, 0x1B) = 0xFF;
     M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (((s32) (lbl_8053B820 + ((lbl_8053B828 * (f64) arg3) + ((lbl_8053B830 * (f64) arg1) + (lbl_8053B838 * (f64) arg2)))) << 8) & 0xFF00);
-    temp_r0 = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x1E) = temp_r0;
-    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) temp_r0 >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) temp_r0 >> 2U) & 0x3FFF);
-    temp_r0_2 = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x24) = temp_r0_2;
-    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) temp_r0_2 >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
+    cb = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x1E) = cb;
+    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) cb >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) cb >> 2U) & 0x3FFF);
+    cr = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x24) = cr;
+    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) cr >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) cr >> 2U) & 0x3FFF);
 }
 
 extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {

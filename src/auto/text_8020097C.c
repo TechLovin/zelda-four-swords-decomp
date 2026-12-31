@@ -22,3 +22,11 @@ void* fn_801F5AE0(void* self); /* base constructor */
 void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 
+UnkActor_8020097C* fn_8020097C(UnkActor_8020097C* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804ADF28;
+    fn_80066FFC(self->unk_0x27C, fn_8003B2CC, NULL, sizeof(Vec3), 3);
+    fn_80066FFC(self->unk_0x2A0, fn_8003B2CC, NULL, sizeof(Vec3), 3);
+    fn_80066FFC(self->unk_0x2C4, fn_8003B2CC, NULL, sizeof(Vec3), 3);
+    return self;
+}

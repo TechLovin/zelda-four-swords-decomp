@@ -116,6 +116,12 @@ s32 fn_80034574(s32 unused, void* obj, u32* args) {
     return 0;
 }
 
+extern void fn_80033504(void* track, u32 index);
+s32 fn_800345A0(s32 unused, void* obj, u32* args) {
+    fn_80033504(obj, args[0]);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

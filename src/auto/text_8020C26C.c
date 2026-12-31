@@ -32,23 +32,29 @@ typedef struct UnkActor_8020C26C {
     /* 0x230 */ u32 unk_0x230;
 } UnkActor_8020C26C;
 
+#pragma cplusplus on
+
+extern "C" {
 /* list of ids ending with 'NULL': { 'TOMI', 'NULL' } */
 extern const u32 lbl_8053F9E0[2];
 
-u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+bool fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
 UnkStruct_804CB8B0* fn_8020D58C(void);
-u8 fn_8020D6AC(UnkList_8020D60C* list, s32 layer, UnkPos* pos, s32 id, const u32* excludeIds);
+bool fn_8020D6AC(UnkList_8020D60C* list, s32 layer, UnkPos* pos, s32 id, const u32* excludeIds);
+bool fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos);
+}
 
-static inline u8 UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, UnkPos* pos, s32 id,
-                                          const u32* excludeIds) {
+static inline bool UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, UnkPos* pos, s32 id,
+                                            const u32* excludeIds) {
     return fn_8020D6AC(&self->mLists[self->unk_0x1], layer, pos, id, excludeIds);
 }
 
-BOOL fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos) {
-    const u32* excludeIds = NULL;
+bool fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos) {
+    const u32* excludeIds = 0;
 
     if (self->unk_0x230 & 7) {
         excludeIds = lbl_8053F9E0;
     }
-    return UnkActor_8020C26C_isBlocked(self, layer, pos, excludeIds);
+    return fn_802265DC(pos, layer, 0) ||
+           UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, excludeIds);
 }

@@ -9,3 +9,7 @@ typedef struct UnkActor {
     /* 0x234 */ s32 unk_0x234;
 } UnkActor;
 
+void fn_802EF530(UnkActor* self) {
+    self->unk_0x230 = self->unk_0x90 & 0x7F;
+    self->unk_0x234 = 500;
+}

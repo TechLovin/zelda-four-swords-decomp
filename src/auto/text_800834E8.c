@@ -573,7 +573,10 @@ typedef struct JKRSolidHeap {
 #define JKR_SOLID_HEAP_SIZE ((sizeof(JKRSolidHeap) + 0xF) & ~0xF)
 
 extern "C" {
+extern const char lbl_8045E6E4[]; /* "allocFromTail: cannot alloc memory (0x%x byte).\n" */
+extern const char lbl_8045E718[]; /* "free: cannot free memory block (%08x)\n" */
 extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */
+extern const char lbl_8045E770[]; /* "getSize: cannot get memory block size (%08x)\n" */
 extern const char lbl_8045E7A0[]; /* "check: bad total memory block size (%08X, %08X)\n" */
 
 void fn_80043568(OSMutex* mutex);                     /* OSLockMutex */

@@ -169,6 +169,38 @@ void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 void* fn_801F8544(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void* fn_801F9484(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+
+typedef struct {
+    /* 0x000 */ u8 unk_0x000[0x94];
+    /* 0x094 */ u16 unk_0x094;
+    /* 0x096 */ u8 unk_0x096[0x22];
+    /* 0x0B8 */ s32 unk_0x0B8;
+    /* 0x0BC */ s32 unk_0x0BC;
+    /* 0x0C0 */ u8 unk_0x0C0[0x48];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ u8 unk_0x10C[0x8C];
+    /* 0x198 */ s32 unk_0x198;
+    /* 0x19C */ u8 unk_0x19C[0xE8];
+    /* 0x284 */ s32 unk_0x284;
+    /* 0x288 */ u8 unk_0x288[0x1C];
+    /* 0x2A4 */ s32 unk_0x2A4; /* actor ID */
+} UnkStruct_8015394C;
+
+extern s32 lbl_804BF850[4];
+extern s32 lbl_80539F68;
+extern s32 lbl_8053AB44;
+extern s32 lbl_8053AB48;
+
+static inline void resetActorCounter(s32 id) {
+    if (id >= 0) {
+        UnkStruct_80154490* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            actor->unk_0x290 = -1;
+        }
+    }
+}
+
 void* fn_80154248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_801F8544(fn_801F856C(), arg0, arg1, arg2, arg3);
 }

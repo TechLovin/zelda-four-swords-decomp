@@ -168,13 +168,14 @@ struct JAISoundID {
 extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
 
 /* Whether loading the sequence failed; its block is free to use again. */
-static inline bool hasFailedBlock(JSUPtrList* blocks, u32 id) {
+static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
     JAUSeqDataBlock* block;
+    u32 soundID = id.mId;
     JSUPtrLink* link;
 
     for (link = blocks->mHead; link != 0; link = link->mNext) {
         block = (JAUSeqDataBlock*)link->mObject;
-        if (block->mSoundID == id) {
+        if (block->mSoundID == soundID) {
             block->mSoundID = 0xFFFFFFFF;
             return true;
         }
@@ -307,7 +308,7 @@ void fn_8003BA9C(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_8003BAA4(JAUDynamicSeqDataMgr* self, JAISoundID id, JAISeqDataUser* user, JAISeqData* seqData, bool releaseIdle) {
     fn_8003BEC8(&self->mBlocks);
-    if (hasFailedBlock(&self->mBlocks.mFreeBlocks, id)) {
+    if (clearFailedBlock(self->mBlocks.mFreeBlocks.mHead, id)) {
         return 0;
     }
     if (getBlockSeqData(&self->mBlocks.mLoadingBlocks, id) != 0) {

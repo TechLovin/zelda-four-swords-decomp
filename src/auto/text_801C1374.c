@@ -29,8 +29,7 @@ void fn_802D7440(void* self, s32 arg1);
 }
 
 static inline bool hasActor(UnkStruct_801C1374* self) {
-    bool result = self->mActorId >= 0;
-    return result;
+    return self->mActorId >= 0 ? TRUE : FALSE;
 }
 
 extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
@@ -40,7 +39,7 @@ extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
     self->mTimer++;
     timer = self->mTimer;
 
-    if (timer == self->mDuration && (!active || arg1)) {
+    if (self->mTimer == self->mDuration && (!active || arg1)) {
         if (arg1) {
             self->mFlags |= 0x200;
         }

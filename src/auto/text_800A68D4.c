@@ -1583,9 +1583,44 @@ void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
     }
 }
 
+#pragma cplusplus on
+typedef struct J2DAnmTevRegKey J2DAnmTevRegKey;
+typedef struct J2DAnmTransform J2DAnmTransform;
+
+/* J2DMaterial::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm);
+/* J2DAnmVisibilityFull::getVisibility */
+extern "C" void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible);
+/* J2DPane::animationPane */
+extern "C" const J2DAnmTransform* fn_80096E40(J2DTextBoxEx* self, const J2DAnmTransform* transform);
+
+/* J2DTextBoxEx::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_800B7848(J2DTextBoxEx* self, J2DAnmTevRegKey* anm) {
+    if (self->mMaterial != 0) {
+        fn_800AFA70(self->mMaterial, anm);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm) {
     self->mAnmVisibility = anm;
 }
+
+#pragma cplusplus on
+/* J2DTextBoxEx::animationPane */
+extern "C" const J2DAnmTransform* fn_800B787C(J2DTextBoxEx* self, const J2DAnmTransform* transform) {
+    if (self->mAnmVisibility != 0 && self->mAnmVisibilityIndex != 0xFFFF) {
+        u8 visible;
+        fn_800B95C0(self->mAnmVisibility, self->mAnmVisibilityIndex, &visible);
+        if (visible) {
+            self->mVisible = true;
+        } else {
+            self->mVisible = false;
+        }
+    }
+    return fn_80096E40(self, transform);
+}
+#pragma cplusplus reset
 
 s32 fn_800B78FC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x138);

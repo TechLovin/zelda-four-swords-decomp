@@ -71,7 +71,15 @@ typedef struct ResFontGly1 {
     /* 0x0A */ u16 endCode;
     /* 0x0C */ u16 cellWidth;
     /* 0x0E */ u16 cellHeight;
-} ResFontGly1; /* only the start is declared */
+    /* 0x10 */ u32 textureSize;
+    /* 0x14 */ u16 textureFormat;
+    /* 0x16 */ u16 numRows;
+    /* 0x18 */ u16 numColumns;
+    /* 0x1A */ u16 textureWidth;
+    /* 0x1C */ u16 textureHeight;
+    /* 0x1E */ u16 unk_0x1E;
+    /* 0x20 */ u8 data[1]; /* textureSize bytes per page */
+} ResFontGly1;
 
 /* MAP1 block of a BFN font resource */
 typedef struct ResFontMap1 {

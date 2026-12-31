@@ -891,7 +891,11 @@ typedef struct GXData {
     /* 0x1E4 */ u32 cpDispSize;
     /* 0x1E8 */ u32 cpDispStride;
     /* 0x1EC */ u32 cpDisp;
-    /* 0x1F0 */ u8 unk_0x1F0[0x204 - 0x1F0];
+    /* 0x1F0 */ u32 cpTexSrc;
+    /* 0x1F4 */ u32 cpTexSize;
+    /* 0x1F8 */ u32 cpTexStride;
+    /* 0x1FC */ u32 cpTex;
+    /* 0x200 */ u8 unk_0x200[0x204 - 0x200];
     /* 0x204 */ u32 genMode;
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
@@ -5549,6 +5553,19 @@ void fn_8005BEB4(u8 updateEnable) {
     SET_REG_FIELD(GX_GET_PE_REG(1), 1, 4, updateEnable);
 }
 
+void fn_8005BECC(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
+    u32 reg = GX_GET_PE_REG(1);
+
+    SET_REG_FIELD(reg, 1, 0, type == 1 || type == 3);
+    SET_REG_FIELD(reg, 1, 11, type == 3);
+    SET_REG_FIELD(reg, 1, 1, type == 2);
+    SET_REG_FIELD(reg, 4, 12, op);
+    SET_REG_FIELD(reg, 3, 8, srcFactor);
+    SET_REG_FIELD(reg, 3, 5, dstFactor);
+    SET_REG_FIELD(reg, 8, 24, 0x41);
+    GX_SET_PE_REG(1, reg);
+}
+
 void fn_8005BF30(u8 updateEnable) {
     SET_REG_FIELD(GX_GET_PE_REG(1), 1, 3, updateEnable);
 }
@@ -5574,6 +5591,51 @@ void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
     SET_REG_FIELD(reg, 3, 1, func);
     SET_REG_FIELD(reg, 1, 4, updateEnable);
     peReg[0] = reg;
+}
+
+void fn_8005BFA4(u16 x, u16 y, u32* color) {
+    u32 addr = 0xC8000000;
+
+    SET_REG_FIELD(addr, 10, 2, x);
+    SET_REG_FIELD(addr, 10, 12, y);
+    SET_REG_FIELD(addr, 2, 22, 0);
+    *color = *(u32*)addr;
+}
+
+void fn_8005C00C(s16 interrupt, OSContext* context) {
+    u16 token;
+    OSContext exceptionContext;
+    u32 reg;
+
+    token = GX_GET_PE_REG(7);
+    if (lbl_8053A6E8 != NULL) {
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        lbl_8053A6E8(token);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+    reg = GX_GET_PE_REG(5);
+    SET_REG_FIELD(reg, 1, 2, 1);
+    GX_SET_PE_REG(5, reg);
+}
+
+void fn_8005C0D8(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    u32 reg;
+
+    reg = GX_GET_PE_REG(5);
+    SET_REG_FIELD(reg, 1, 3, 1);
+    GX_SET_PE_REG(5, reg);
+    lbl_8053A6F0 = 1;
+    if (lbl_8053A6EC != NULL) {
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        lbl_8053A6EC();
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+    fn_80046228(&lbl_8053A6F4);
 }
 
 u32 fn_8005CAA8(f32 vscale) {

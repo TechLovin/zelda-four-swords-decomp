@@ -2153,6 +2153,19 @@ void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
 }
 
+extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {
+    if (lbl_8053A900 == 0) {
+        JUTException* exception = (JUTException*)fn_8008440C(sizeof(JUTException), lbl_8053A8A8, 0);
+
+        if (exception != 0) {
+            JUTException_ct(exception, directPrint);
+        }
+        lbl_8053A900 = exception;
+        fn_80045D44(exception->mThreadRecord);
+    }
+    return lbl_8053A900;
+}
+
 #pragma cplusplus reset
 
 extern OSMessageQueue lbl_80499390;             /* JUTException::sMessageQueue */

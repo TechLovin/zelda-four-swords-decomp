@@ -47,3 +47,52 @@ static inline u8 getHitPlayer(u8 flags) {
     }
     return player;
 }
+
+s32 fn_802C2300(UnkActor_802C2300* self, u8 flags) {
+    u8 player;
+
+    if (self->mState != 0) {
+        return 0;
+    }
+    if (!fn_802DE7CC()) {
+        return 0;
+    }
+
+    player = 0;
+    if (flags & 2) {
+        player = 1;
+    } else if (flags & 4) {
+        player = 2;
+    } else if (flags & 8) {
+        player = 3;
+    }
+
+    if (fn_8022CAF8(player) == 4) {
+        if (fn_8022F478(player)) {
+            return 0;
+        }
+        self->mPlayer = player;
+        if (fn_8022F514(player)) {
+            player = fn_8022F3DC(player);
+        }
+        self->mLeader = player;
+    } else {
+        if (fn_8022F514(player)) {
+            player = fn_8022F3DC(player);
+        }
+        self->mPlayer = player;
+        self->mLeader = player;
+    }
+
+    if (!fn_802D46D8(fn_802D6A9C(), self->mLeader, 0x168, 0)) {
+        if (lbl_8053AAF8->unk_0x7E == 1) {
+            if (fn_802308E0(self->mLeader) == 1) {
+                fn_8022FE80(self->mPlayer, self->mLayer, self->mId, 0, 0);
+            }
+        } else if (fn_8023077C() == 1) {
+            fn_8022FE80(self->mPlayer, self->mLayer, self->mId, 0, 0);
+        }
+        return 1;
+    }
+    return 0;
+}

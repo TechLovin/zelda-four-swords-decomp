@@ -88,3 +88,18 @@ static inline void releaseEmitter(JPABaseEmitter* emitter) {
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void* dtor_801F593C(UnkActor* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A5770;
+        releaseEmitter(self->unk_0x100);
+        releaseEmitter(self->unk_0x104);
+        fn_801F8448(fn_801F856C(), self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

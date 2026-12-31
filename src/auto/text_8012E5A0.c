@@ -58,3 +58,34 @@ extern const f32 lbl_8053CC60;
 void fn_801F5938(UnkActor_8012E5A0* self);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+void fn_8012E5A0(UnkActor_8012E5A0* self) {
+    fn_801F5938(self);
+    self->unk_0x060 = lbl_8053CC58;
+    self->unk_0x064 = lbl_8053CC5C;
+    self->unk_0x068 = lbl_8053CC60;
+    self->unk_0x06C = lbl_8053CC50;
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x080 = self->unk_0x060;
+    self->unk_0x084 = self->unk_0x064;
+    self->unk_0x088 = self->unk_0x068;
+    self->unk_0x08C = self->unk_0x06C;
+    self->unk_0x108 = 1000;
+    self->unk_0x0B8 = 1;
+    self->unk_0x0F8 = 2;
+    self->unk_0x0BC = 3;
+    self->unk_0x1A4 = 1;
+    self->unk_0x0B0 = 0x0A040304;
+    if (self->mTimg == NULL) {
+        self->mTimg = fn_804032E8('TIMG', lbl_80539F40);
+    }
+    if (self->unk_0x240 == NULL) {
+        self->unk_0x240 = fn_8013CC50(self->mLayer, &self->mPos, 0x452, 0, 0, NULL, NULL, 1, lbl_8053CC3C);
+    }
+    if (self->unk_0x244 == NULL) {
+        self->unk_0x244 = fn_8013CC50(self->mLayer, &self->mPos, 0x453, 0, 0, NULL, NULL, 1, lbl_8053CC3C);
+    }
+}

@@ -86,6 +86,30 @@ typedef struct J3DTevBlock16 {
     /* 0x11A */ u8 mTevKAlphaSel[16];
 } J3DTevBlock16;
 
+typedef struct J3DTevSwapModeTable {
+    /* 0x0 */ u8 mIdx;
+} J3DTevSwapModeTable;
+
+typedef struct J3DIndTevStage {
+    /* 0x0 */ u32 mInfo;
+} J3DIndTevStage;
+
+typedef struct J3DTevBlock4 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 unk_0x4;
+    /* 0x08 */ u16 mTexNo[4];
+    /* 0x10 */ J3DTevOrder mTevOrder[4];
+    /* 0x20 */ u8 mTevStageNum;
+    /* 0x21 */ u8 mTevStage[4][8];
+    /* 0x42 */ struct J3DGXColorS10 mTevColor[4];
+    /* 0x62 */ struct J3DGXColor mTevKColor[4];
+    /* 0x72 */ u8 mTevKColorSel[4];
+    /* 0x76 */ u8 mTevKAlphaSel[4];
+    /* 0x7A */ J3DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x80 */ J3DIndTevStage mIndTevStage[4];
+    /* 0x90 */ u32 mTevRegOffset;
+} J3DTevBlock4;
+
 typedef struct J3DAlphaComp {
     /* 0x0 */ u16 mID;
     /* 0x2 */ u8 mRef0;

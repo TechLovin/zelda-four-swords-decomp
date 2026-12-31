@@ -366,7 +366,9 @@ typedef struct J3DSys {
     /* 0x34 */ u32 mFlags;
     /* 0x38 */ u8 unk_0x38[0x8];
     /* 0x40 */ J3DShapePacket* mShapePacket;
-    /* 0x44 */ u8 unk_0x44[0xC0];
+    /* 0x44 */ u8 unk_0x44[0x14];
+    /* 0x58 */ void* mTexture;
+    /* 0x5C */ u8 unk_0x5C[0xA8];
     /* 0x104 */ f32 (*mModelDrawMtx)[3][4];
 } J3DSys; /* the rest isn't known yet */
 

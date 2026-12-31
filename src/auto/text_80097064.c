@@ -1136,6 +1136,10 @@ void* fn_800A6454(const void* base, u32 offset);
 void* fn_800A646C(const void* base, u32 offset);
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
+void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
+void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);
+void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data);
+void fn_800A6040(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data); /* readAnmTransform */
 void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data); /* readAnmTextureSRT */
 void fn_800A5894(J3DAnmKeyLoader* self, const J3DAnmColorKeyData* data);     /* readAnmColor */

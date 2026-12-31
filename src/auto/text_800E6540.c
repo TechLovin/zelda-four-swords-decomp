@@ -88,6 +88,18 @@ JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     return self;
 }
 
+JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800EEA7C(void) {
 
 }

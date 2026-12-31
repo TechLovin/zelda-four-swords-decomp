@@ -29,3 +29,30 @@ extern const f32 lbl_80543690;
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 
+void fn_803E8210(UnkStruct_803E8210* self) {
+    u8 arrived0 = FALSE;
+    u8 arrived1 = FALSE;
+    u8 arrived2 = FALSE;
+    s32 i;
+
+    self->mTimer++;
+
+    if (self->mTimer > 0) {
+        arrived0 = fn_80402940(self->unk_0x64, 22, 0, lbl_8054368C, lbl_80543664);
+    }
+
+    if (self->mTimer > 16) {
+        arrived1 = fn_80402940(self->unk_0x78, 24, 0, lbl_8054368C, lbl_80543664);
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (i <= self->unk_0x1BC && self->mTimer > i * 5 + 4) {
+            arrived2 = fn_80402940(self->unk_0x68[i], 18, 0, lbl_80543690, lbl_80543664);
+        }
+    }
+
+    if (arrived0 && arrived1 && arrived2) {
+        self->mPrevState = self->mState;
+        self->mState = 13;
+    }
+}

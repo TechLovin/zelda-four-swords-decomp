@@ -33,12 +33,10 @@ static inline s32 getEntryUnk4(s32 index) {
 void fn_802EF4AC(UnkStruct_802EF4AC* self) {
     self->mTimer--;
     if (self->mTimer == 0) {
-        s32 value;
-        s32 index;
+        s32 index = self->mIndex;
+        s32 value = getEntryUnk0(index);
 
-        index = self->mIndex;
-        value = lbl_8046F610[index].unk_0x0;
-        fn_802D9FF4(fn_802D6A9C(), value, lbl_8046F610[index].unk_0x4);
+        fn_802D9FF4(fn_802D6A9C(), value, getEntryUnk4(index));
         fn_80136798(lbl_8053AAF8, 0xF, 0);
     }
 }

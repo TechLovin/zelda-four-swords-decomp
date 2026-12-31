@@ -18,3 +18,24 @@ extern void* lbl_8049DEE8[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
+
+UnkClass_8011FC84* fn_8011FC84(UnkClass_8011FC84* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_8049DEE8;
+        for (i = 0; i < 3; i++) {
+            fn_801EE434(self->unk_0x244[i]);
+            self->unk_0x244[i] = NULL;
+        }
+        fn_801EE434(self->unk_0x250);
+        self->unk_0x250 = NULL;
+        fn_801EE434(self->unk_0x254);
+        self->unk_0x254 = NULL;
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

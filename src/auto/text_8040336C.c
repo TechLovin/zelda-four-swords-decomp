@@ -19,8 +19,35 @@ typedef struct UnkStruct_80529DEC {
     /* 0x11C */ s32 unk_0x11C;
 } UnkStruct_80529DEC;
 
+/* where the 0xC8-byte entries start is a guess */
+typedef struct UnkEntry_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u32 unk_0x14; // 4 bits for each of 8 indices
+    /* 0x18 */ u8 unk_0x18[0xB0];
+} UnkEntry_8050EC80; // size 0xC8
+
+typedef struct UnkStruct_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ s32 mIndex;
+    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+} UnkStruct_8050EC80;
+
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_80529DEC lbl_80529DEC;
+extern UnkStruct_8050EC80 lbl_8050EC80;
+
+static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+    u32 mask;
+
+    if (index < 0 || index > 7) {
+        return FALSE;
+    }
+    if (bit < 0 || bit > 3) {
+        return FALSE;
+    }
+    mask = 1 << (index * 4 + bit);
+    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+}
 
 s32 fn_8040336C(s32 index) {
     if (lbl_8053AAF8->unk_0x7F != 0) {

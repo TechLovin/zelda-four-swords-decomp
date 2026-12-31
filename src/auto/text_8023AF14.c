@@ -41,3 +41,16 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+s32 fn_8023AF14(const Box2f* box, s32 arg1, f32 arg2, u8 arg3) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_802730D8(lbl_8053AC90->unk_0x4[i], box, arg1, arg2, arg3)) {
+            return i;
+        }
+    }
+    return -1;
+}

@@ -28,3 +28,30 @@ s32 fn_8022E8D4(s32 index);         /* fn_80248778 of a player by index */
 Vec3f* fn_8023E724(s32 player);     /* the player's position */
 s32 fn_802486A0(UnkPlayer* player); /* mode of the player's group */
 s32 fn_80248778(UnkPlayer* player);
+
+void fn_8027F854(UnkPlayer* player, Vec3f* pos, s32 leader) {
+    Vec3f* leaderPos = fn_8023E724(leader);
+
+    pos->x = leaderPos->x;
+    pos->y = leaderPos->y;
+    pos->z = leaderPos->z;
+
+    switch (fn_802486A0(player)) {
+    case 3:
+        pos->x += lbl_8046BF98[leader][player->mIndex].x;
+        pos->y += lbl_8046BF98[leader][player->mIndex].y;
+        break;
+    case 2:
+        pos->x += lbl_8046C018[leader][player->mIndex].x;
+        pos->y += lbl_8046C018[leader][player->mIndex].y;
+        break;
+    case 0:
+        pos->x += lbl_80540368 * (fn_80248778(player) - fn_8022E8D4(leader));
+        break;
+    case 1:
+        pos->y += lbl_80540368 * (fn_80248778(player) - fn_8022E8D4(leader));
+        break;
+    case 5:
+        break;
+    }
+}

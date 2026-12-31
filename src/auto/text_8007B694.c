@@ -140,6 +140,24 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
+s32 fn_8007EB7C(JKRDvdFile* self, void* addr, s32 length, s32 offset) {
+    s32 result;
+
+    fn_80043568(&self->mMutex);
+    if (self->mThread != NULL) {
+        fn_80043644(&self->mMutex);
+        return -1;
+    }
+    self->mThread = fn_80045214();
+    result = -1;
+    if (fn_80048784(&self->mFileInfo, addr, length, offset, fn_8007EC9C, 2)) {
+        result = fn_8007EC48(self);
+    }
+    self->mThread = NULL;
+    fn_80043644(&self->mMutex);
+    return result;
+}
+
 s32 fn_8007EC48(JKRDvdFile* self) {
     OSMessage message;
 

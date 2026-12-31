@@ -4959,6 +4959,16 @@ void fn_800D934C(J3DTevBlock1* self) {
     loadTexCoordScale(self->mTevOrder[0].mTexCoord, &lbl_80536E3C[self->mTevOrder[0].mTexMap & 7]);
 }
 
+void fn_800D93B4(J3DTevBlock2* self) {
+    u32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+}
+
 void fn_800D9AAC(J3DTevBlockPatched* self) {
     u32 i;
 

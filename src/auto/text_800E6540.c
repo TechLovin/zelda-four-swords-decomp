@@ -124,7 +124,9 @@ typedef struct JPAEmitterWorkData {
     /* 0x010 */ TVec3f mVolumePos;
     /* 0x01C */ TVec3f mVelOmni;
     /* 0x028 */ TVec3f mVelAxis;
-    /* 0x034 */ u8 unk_0x34[0x1E0];
+    /* 0x034 */ u8 unk_0x34[0x110];
+    /* 0x144 */ f32 mGlobalPtclSclX;
+    /* 0x148 */ u8 unk_0x148[0xCC];
     /* 0x214 */ s16 mClrKeyFrame;
 } JPAEmitterWorkData;
 

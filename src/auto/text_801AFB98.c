@@ -133,12 +133,12 @@ void fn_801AFB98(UnkActor_801AFB98* self) {
     f32 scaleX;
 
     UnkDrawParams_init(&params);
-    scaleX = lbl_8053E888;
+    scaleX = 1.0f;
     if (self->unk_0x98 == 0) {
-        scaleX = lbl_8053E88C;
+        scaleX = -1.0f;
     }
-    Mtx_setScale(mtx, scaleX, lbl_8053E888, lbl_8053E888);
+    Mtx_setScale(mtx, scaleX, 1.0f, 1.0f);
     Mtx_clearTranslation(mtx);
     params.mMtx = &mtx;
-    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A34F8[self->unk_0x250]), &params, 3, lbl_8053E890, lbl_8053E894, lbl_8053E890);
+    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A34F8[self->unk_0x250]), &params, 3, 0.0f, -9.0f, 0.0f);
 }

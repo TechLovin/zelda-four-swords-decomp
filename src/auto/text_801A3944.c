@@ -30,9 +30,14 @@ static inline void setState(UnkActor801A3944* actor, s32 state) {
 
 void fn_801A3944(UnkActor801A3944* actor) {
     s32 index;
+    s32 i;
 
-    actor->unk_0x294 = actor->unk_0x290 = actor->unk_0x28C = 0;
-    actor->unk_0x288 = actor->unk_0x284 = actor->unk_0x280 = 0;
+    actor->unk_0x28C = 0;
+    actor->unk_0x290 = 0;
+    actor->unk_0x294 = 0;
+    actor->unk_0x280 = 0;
+    actor->unk_0x284 = 0;
+    actor->unk_0x288 = 0;
 
     index = (actor->mParams & 0xFF) * 2;
     actor->mResTag = 0;

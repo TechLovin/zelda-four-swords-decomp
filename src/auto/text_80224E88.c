@@ -99,6 +99,8 @@ struct UnkBox {
     UnkVec2_80226AE0 min;
     UnkVec2_80226AE0 max;
 
+    UnkBox(const UnkBox& other) : min(other.min), max(other.max) {}
+
     bool contains(const UnkVec2_80226AE0& pos) const {
         return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;
     }

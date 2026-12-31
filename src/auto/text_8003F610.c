@@ -2929,6 +2929,7 @@ u32 __OSUnmaskInterrupts(u32 global) {
     OSRestoreInterrupts(enabled);
     return prev;
 }
+#pragma auto_inline reset
 
 void __OSModuleInit(void) {
     __OSModuleInfoList.tail = NULL;
@@ -11281,17 +11282,17 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
 #pragma dont_inline on
 s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply, BOOL read) {
     CommandAccessFileRequest request;
-    s32 length;
-    u32 position;
-    BOOL done;
-    TRKBuffer* replyBuffer;
     s32 error;
-    u8 replyIOResult;
-    u32 replyLength;
-    u8 commandID;
     s32 replyBufferId;
+    TRKBuffer* replyBuffer;
     s32 bufferId;
     TRKBuffer* buffer;
+    u32 replyLength;
+    u8 replyIOResult;
+    u8 commandID;
+    BOOL done;
+    u32 position;
+    s32 length;
 
     if (data == NULL || *count == 0) {
         return DS_ParameterError;

@@ -388,13 +388,6 @@ void fn_80095218(J2DPane* self, const J2DPane* parent);             /* J2DPane::
 void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* GXSetViewport */
 }
 
-/* JSUTree<J2DPane>::JSUTree(J2DPane*) */
-static inline JSUPaneTree* JSUPaneTree_ct(JSUPaneTree* self, J2DPane* owner) {
-    self->JSUPtrList::init();
-    self->JSUPtrLink::init(owner);
-    return self;
-}
-
 /* Constructs the pane's tree node, with the pane as its object */
 static inline void J2DPane_initTree(J2DPane* self) {
     JSUPaneTree* tree = &self->mPaneTree;
@@ -711,21 +704,28 @@ extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __restrict bounds) {
-    f32 y1;
-    f32 x1;
-    f32 y0;
-    f32 x0;
-
     self->mKind = 'PAN1';
     self->mVisible = true;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    x0 = bounds.i.x;
-    y0 = bounds.i.y;
-    x1 = bounds.f.x;
-    y1 = bounds.f.y;
-    self->mBounds.set(x0, y0, x1, y1);
-    fn_80094A1C(self);
+    self->mBounds.i.set(bounds.i.x, bounds.i.y);
+    self->mBounds.f.set(bounds.f.x, bounds.f.y);
+    self->unk_0x04 = 0xFFFF;
+    self->mRotateX = 0.0f;
+    self->mRotateY = 0.0f;
+    self->mRotateZ = 0.0f;
+    self->mRotateOffsetX = 0.0f;
+    self->mRotateOffsetY = 0.0f;
+    self->mBasePosition = 0;
+    self->mRotateAxis = ROTATE_Z;
+    self->mScaleX = 1.0f;
+    self->mScaleY = 1.0f;
+    self->mCullMode = GX_CULL_NONE;
+    self->mAlpha = 255;
+    self->mIsInfluencedAlpha = true;
+    self->mColorAlpha = 255;
+    self->mConnected = false;
+    self->calcMtx();
     fn_80095218(self, 0);
     self->calcMtx();
 }

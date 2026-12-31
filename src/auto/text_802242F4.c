@@ -51,7 +51,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 
 void fn_801A3C50(UnkActor* self, s32 player);
 void fn_801F31C4(UnkActor* actor, Rect* rect);
-s32 fn_8023A7BC(Rect* rect, s32 layer, s32* arg2);
+s32 fn_8023A7BC(Rect* rect, s32 layer, Vec2f* outPos);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 UnkScene* fn_802D6A9C(void);
 
@@ -63,8 +63,8 @@ s32 fn_802242F4(UnkActor* self) {
 
         fn_801F31C4(self, &rect);
         if (rect.right - rect.left > lbl_8053FF40 && rect.bottom - rect.top > lbl_8053FF40) {
-            s32 sp8;
-            s32 player = fn_8023A7BC(&rect, self->mLayer, &sp8);
+            Vec2f pos;
+            s32 player = fn_8023A7BC(&rect, self->mLayer, &pos);
 
             if (player >= 0 && player < 4) {
                 s32 layer = self->mLayer;

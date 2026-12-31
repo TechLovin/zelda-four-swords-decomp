@@ -1339,6 +1339,13 @@ s32 fn_8009DEFC(void) {
 extern "C" void fn_8009DF04(J2DPane* self) {
     self->makeMatrix(self->mTranslateX, self->mTranslateY);
 }
+
+extern "C" void fn_80096B7C(J2DPane* self, J2DAnmTransform* anm); /* J2DPane::setAnimation */
+
+/* J2DScreen::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_8009DF38(J2DScreen* self, J2DAnmTransform* anm) {
+    fn_80096B7C(self, anm);
+}
 #pragma cplusplus reset
 
 void fn_8009DF98(void) {

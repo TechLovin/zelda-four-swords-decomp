@@ -4283,7 +4283,7 @@ extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     }
 }
 
-void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
+extern "C" void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
     if (screen != NULL && screen->mNameTable != NULL) {
         u16 i;
         for (i = 0; i < (u16)(self->mTrackNum / 3); i++) {

@@ -149,3 +149,7 @@ void fn_800CBDCC(void) {
 
 }
 
+void fn_800CBDD0(void) {
+
+}
+

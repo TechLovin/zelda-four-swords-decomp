@@ -397,6 +397,17 @@ extern void* lbl_80499F8C[]; /* J2DTevBlock's vtable */
 #pragma cplusplus on
 extern "C" void dtor_80084580(void* ptr);                     /* operator delete */
 extern "C" void dtor_80092364(JUTTexture* self, s16 destroy); /* JUTTexture::~JUTTexture() */
+extern "C" void dtor_8009EC54(void* self, s16 destroy);       /* J2DTextBox::~J2DTextBox() */
+
+extern "C" void* lbl_8049A1F8[]; /* J2DTextBoxEx's vtable */
+
+/* GXSetTevIndirect */
+extern "C" void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT,
+                            u8 addPrev, u8 utcLod, s32 alphaSel);
+/* GXSetIndTexMtx */
+extern "C" void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp);
+/* GXSetIndTexOrder */
+extern "C" void fn_8005E688(s32 indStage, s32 texCoord, s32 texMap);
 #pragma cplusplus reset
 
 s32 fn_800A717C(void) {

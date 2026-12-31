@@ -785,7 +785,7 @@ extern "C" void fn_800ADF28(J2DIndBlockFull* __restrict self, u32 index, const J
     self->mIndTexOrder[index].mTexMapID = order->mTexMapID;
 }
 
-J2DIndTexCoordScale* fn_800ADFCC(J2DIndBlockFull* self, u32 index) {
+extern "C" J2DIndTexCoordScale* fn_800ADFCC(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexCoordScale[index];
 }
 

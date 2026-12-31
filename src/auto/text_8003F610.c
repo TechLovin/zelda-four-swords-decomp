@@ -4958,6 +4958,34 @@ void fn_8005B5AC(s32 fmt, GXVtxAttrFmtList* vat) {
     vat->attr = GX_VA_NULL;
 }
 
+void fn_8005B620(s32 attr, const void* base, u8 stride) {
+    s32 cpAttr;
+    u32 phyAddr;
+    s32 idx;
+
+    if (attr == GX_VA_NBT) {
+        attr = GX_VA_NRM;
+    }
+    cpAttr = attr - GX_VA_POS;
+    phyAddr = (u32)base & 0x3FFFFFFF;
+
+    GX_WRITE_CP_REG(cpAttr | 0xA0, phyAddr);
+    idx = cpAttr - 12;
+    if (idx >= 0 && idx < 4) {
+        __GXData->indexBase[idx] = phyAddr;
+    }
+
+    GX_WRITE_CP_REG(cpAttr | 0xB0, stride);
+    idx = cpAttr - 12;
+    if (idx >= 0 && idx < 4) {
+        __GXData->indexStride[idx] = stride;
+    }
+}
+
+void fn_8005B6AC(void) {
+    GXWGFifo.u8 = 0x48;
+}
+
 void fn_8005D160(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }

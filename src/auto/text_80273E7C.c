@@ -60,7 +60,7 @@ static inline UnkBox* getLayerBox(s32 layer) {
     }
 }
 
-s32 fn_80273E7C(UnkPlayer* player, UnkBox* box, s32 layer, Vec2f* pos, s32 arg4) {
+extern "C" s32 fn_80273E7C(UnkPlayer* player, const UnkBox* __restrict box, s32 layer, Vec2f* pos, s32 arg4) {
     if (!fn_802413F0(player)) {
         return FALSE;
     }
@@ -68,11 +68,12 @@ s32 fn_80273E7C(UnkPlayer* player, UnkBox* box, s32 layer, Vec2f* pos, s32 arg4)
         return FALSE;
     }
 
-    f32 left = box->left;
-    f32 top = box->top;
-    f32 right = box->right;
-    f32 bottom = box->bottom;
-    UnkBox local(left, top, right, bottom);
+    UnkBox local;
+    local.left = box->left;
+    local.top = box->top;
+    local.right = box->right;
+    local.bottom = box->bottom;
+
     UnkBox* layerBox = getLayerBox(layer);
     f32 x = -layerBox->left;
     f32 y = -layerBox->top;

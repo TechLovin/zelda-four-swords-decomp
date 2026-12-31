@@ -55,13 +55,21 @@ void fn_80154518(Vec3f* vec, f32 x, f32 y, f32 z) {
 }
 
 void fn_80154528(Rect2f* rect, Vec2f* center) {
-    f32 y;
-    f32 x;
+    f32 x0 = rect->start.x;
+    f32 y0 = rect->start.y;
+    f32 x1 = rect->end.x;
+    f32 y1 = rect->end.y;
 
-    x = 0.5f * (rect->start.x - rect->end.x) + rect->end.x;
-    y = 0.5f * (rect->start.y - rect->end.y) + rect->end.y;
-    center->x = x;
-    center->y = y;
+    center->x = 0.5f * (x0 - x1) + x1;
+    center->y = 0.5f * (y0 - y1) + y1;
+}
+
+void fn_8015457C(Vec2f* dst, Vec2f* src) {
+    f32 x = src->x;
+    f32 y = src->y;
+
+    dst->x = x;
+    dst->y = y;
 }
 
 void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
@@ -79,6 +87,10 @@ void fn_801545A4(Vec3f* dst, Vec3f* src) {
     dst->x = x;
     dst->y = y;
     dst->z = z;
+}
+
+void fn_801546BC(Vec3f* vec) {
+    vec->x = vec->y = vec->z = 0.0f;
 }
 
 void fn_801546E4(void) {

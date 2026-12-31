@@ -110,7 +110,9 @@ extern u8 lbl_8053A0B8[], lbl_8053A0C0[], lbl_8053A0C4[], lbl_8053A0CC[], lbl_80
 /* Base frame of each animation. */
 static s16 lbl_804A1FF8[16] = { 48, 0, 5, 5, 5, 12, 16, 16, 16, 30, 30, 30, 41, 53, 53, 53 };
 
-/* Frame and duration lists of the first part; 0xFF ends a list. */
+/* Frame and duration lists of the first part; 0xFF ends a list.
+   The last 8 duration pointers of both parts are paired with the frame lists by length,
+   not read from the original. */
 static u8 lbl_804A2018[] = { 0, 1, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 0xFF };
 static u8 lbl_804A2038[] = { 8, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 0xFF };
 static u8 lbl_804A2058[] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0xFF };

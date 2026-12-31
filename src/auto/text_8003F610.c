@@ -1227,8 +1227,7 @@ BOOL fn_80047D10(DVDDriveInfo* info, DVDLowCallback callback) {
     regs[5] = (u32)info;
     regs[6] = sizeof(DVDDriveInfo);
     regs[7] = 3;
-    OSCreateAlarm(&AlarmForTimeout_804B5878);
-    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    SetTimeoutAlarm(OSSecondsToTicks(10));
     return TRUE;
 }
 
@@ -1241,8 +1240,7 @@ BOOL fn_80047DAC(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback) {
     regs[3] = offset >> 2;
     regs[4] = length;
     regs[7] = 1;
-    OSCreateAlarm(&AlarmForTimeout_804B5878);
-    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    SetTimeoutAlarm(OSSecondsToTicks(10));
     return TRUE;
 }
 
@@ -1293,9 +1291,10 @@ BOOL fn_80048028(void) {
 }
 
 DVDLowCallback fn_8004803C(void) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
     DVDLowCallback old;
 
-    ((volatile u32*)0xCC006000)[1] = 0;
+    regs[1] = 0;
     old = Callback_8053A4A8;
     WaitingCoverClose_8053A4BC = FALSE;
     Callback_8053A4A8 = NULL;
@@ -2279,6 +2278,87 @@ s32 fn_80054DB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x84);
 }
 
+void fn_80054DB8(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    CARDDir* dir0;
+    CARDDir* dir1;
+
+    card = &lbl_804B5BA0[chan];
+    if (result >= 0) {
+        dir0 = (CARDDir*)((u8*)card->workArea + 1 * CARD_SYSTEM_BLOCK_SIZE);
+        dir1 = (CARDDir*)((u8*)card->workArea + 2 * CARD_SYSTEM_BLOCK_SIZE);
+        if (card->currentDir == dir0) {
+            card->currentDir = dir1;
+            memcpy(dir1, dir0, CARD_SYSTEM_BLOCK_SIZE);
+        } else {
+            card->currentDir = dir0;
+            memcpy(dir0, dir1, CARD_SYSTEM_BLOCK_SIZE);
+        }
+    }
+
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->eraseCallback;
+    if (callback != NULL) {
+        card->eraseCallback = NULL;
+        callback(chan, result);
+    }
+}
+
+void fn_80054E88(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    CARDDir* dir;
+    u32 addr;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    dir = card->currentDir;
+    addr = ((u32)dir - (u32)card->workArea) / CARD_SYSTEM_BLOCK_SIZE * card->sectorSize;
+    result = fn_800549E4(chan, addr, CARD_SYSTEM_BLOCK_SIZE, dir, fn_80054DB8);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->eraseCallback;
+    if (callback != NULL) {
+        card->eraseCallback = NULL;
+        callback(chan, result);
+    }
+}
+
+s32 fn_80054F50(s32 chan, CARDCallback callback) {
+    CARDDir* dir;
+    CARDControl* card;
+    CARDDirCheck* check;
+    u32 addr;
+
+    card = &lbl_804B5BA0[chan];
+    if (!card->attached) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    dir = card->currentDir;
+    check = CARDGetDirCheck(dir);
+    ++check->checkCode;
+    fn_80055014(dir, CARD_SYSTEM_BLOCK_SIZE - sizeof(u32), &check->checkSum, &check->checkSumInv);
+    fn_80040F90(dir, CARD_SYSTEM_BLOCK_SIZE);
+
+    card->eraseCallback = callback;
+    addr = ((u32)dir - (u32)card->workArea) / CARD_SYSTEM_BLOCK_SIZE * card->sectorSize;
+    return fn_80053048(chan, addr, fn_80054E88);
+}
+
 s32 fn_8005590C(CARDControl* card) {
     s32 result;
     s32 errors;
@@ -2603,18 +2683,18 @@ void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
     fifo->loWatermark = loWatermark;
 }
 
-s32 fn_8005A44C(void) {
-    extern s32 lbl_8053A6D0;
+OSThread* fn_8005A44C(void) {
+    extern OSThread* lbl_8053A6D0;
     return lbl_8053A6D0;
 }
 
-s32 fn_8005A454(void) {
-    extern s32 lbl_8053A6C8;
+GXFifoObj* fn_8005A454(void) {
+    extern GXFifoObj* lbl_8053A6C8;
     return lbl_8053A6C8;
 }
 
-s32 fn_8005A45C(void) {
-    extern s32 lbl_8053A6CC;
+GXFifoObj* fn_8005A45C(void) {
+    extern GXFifoObj* lbl_8053A6CC;
     return lbl_8053A6CC;
 }
 

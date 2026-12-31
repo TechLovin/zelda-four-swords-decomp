@@ -229,6 +229,23 @@ extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy); /* __kernel_sin */
 extern f64 fn_8007023C(f64 x);                /* sin */
 extern const f64 lbl_8053B6A8;                /* 0.0 */
 
+/* strtoul (MSL) */
+typedef struct __InStrCtrl {
+    /* 0x0 */ char* NextChar;
+    /* 0x4 */ int NullCharDetected;
+} __InStrCtrl;
+
+int fn_8006D668(void* ctrl, int ch, int action); /* __StringRead */
+/* __strtoul */
+u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void* readProcArg, int* chars_scanned,
+                int* negative, int* overflow);
+
+extern int lbl_8053A738; /* errno */
+
+#define ERANGE 0x22
+#define LONG_MAX 0x7FFFFFFFL
+#define LONG_MIN (-LONG_MAX - 1)
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 

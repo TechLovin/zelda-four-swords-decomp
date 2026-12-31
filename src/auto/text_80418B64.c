@@ -112,32 +112,7 @@ s32 fn_80418B64(UnkStruct_80418B64* self) {
     }
 
     if (self->unk_0x218) {
-        if (isPositionUsed(lbl_8053AED0, 0)) {
-            if (isPositionUsed(lbl_8053AED0, 1)) {
-                if (isPositionUsed(lbl_8053AED0, 2)) {
-                    if (isPositionUsed(lbl_8053AED0, 3)) {
-                        return 4;
-                    }
-                    return 3;
-                }
-                return 1;
-            }
-            return 2;
-        }
-        return 0;
+        return getFreePositionFromTop(lbl_8053AED0);
     }
-
-    if (isPositionUsed(lbl_8053AED0, 2)) {
-        if (isPositionUsed(lbl_8053AED0, 3)) {
-            if (isPositionUsed(lbl_8053AED0, 0)) {
-                if (isPositionUsed(lbl_8053AED0, 1)) {
-                    return 4;
-                }
-                return 2;
-            }
-            return 0;
-        }
-        return 3;
-    }
-    return 1;
+    return getFreePositionFromBottom(lbl_8053AED0);
 }

@@ -51,9 +51,18 @@ static inline BOOL isIndexBitSet(s32 index, s32 bit) {
     return ((1 << (index * 4 + bit)) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
 }
 
-BOOL fn_804045F8(void* self, s32 arg1) {
-    if (lbl_8053AAF8->unk_0x7E != 0) {
-        return ((u8)(1 << arg1) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66) != 0;
+BOOL fn_80404270(UnkStruct_80404270* self, s32 arg1) {
+    if (lbl_80529DEC.unk_0x23F == 0 && lbl_8053AAF8->unk_0x7E != 0 && self->unk_0x656 == 0 && !isIndexFlagSet(arg1)) {
+        if ((arg1 == 0 && isIndexBitSet(arg1, 1)) || (arg1 == 1 && isIndexBitSet(arg1, 1)) ||
+            (arg1 == 2 && isIndexBitSet(arg1, 1)) || (arg1 == 3 && isIndexBitSet(arg1, 1)) ||
+            (arg1 == 4 && isIndexBitSet(arg1, 1)) || (arg1 == 5 && isIndexBitSet(arg1, 1)) ||
+            (arg1 == 6 && isIndexBitSet(arg1, 1)) || (arg1 == 7 && isIndexBitSet(arg1, 2))) {
+            return TRUE;
+        }
     }
     return FALSE;
+}
+
+BOOL fn_804045F8(UnkStruct_80404270* self, s32 arg1) {
+    return isIndexFlagSet(arg1);
 }

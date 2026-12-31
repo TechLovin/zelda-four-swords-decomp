@@ -1143,6 +1143,17 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     self->unk_0x14 = NULL;
 }
 
+J3DModel* fn_800C355C(J3DModel* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A8B8;
+        dtor_800BB738(&self->mVertexBuffer, -1);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 UnkStruct_800C35C0* fn_800C35C0(UnkStruct_800C35C0* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A8DC;
@@ -1987,6 +1998,45 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     fn_800468C4(mtx, lbl_80536DF4);
 }
 
+s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
+    const J3DShapeInitData* initData = self->mpShapeInitData;
+    s32 idx = self->mpIndexTable[shapeNo];
+    s32 size = 0;
+
+    switch (flags & 0x10) {
+        case 0x10:
+            switch (initData[idx].mShapeMtxType) {
+                case 0:
+                    size = 8;
+                    break;
+                case 1:
+                    size = 8;
+                    break;
+                case 2:
+                    size = 8;
+                    break;
+                case 3:
+                    size = 0x10;
+                    break;
+            }
+            break;
+        case 0:
+        default:
+            switch (initData[idx].mShapeMtxType) {
+                case 0:
+                case 1:
+                case 2:
+                    size = 8;
+                    break;
+                case 3:
+                    size = 0x10;
+                    break;
+            }
+            break;
+    }
+    return size;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;
@@ -2108,6 +2158,11 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     anm->base.mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
+
+void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
+    fn_800C4C5C(self, self->base.base.mFrame, idx, info);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

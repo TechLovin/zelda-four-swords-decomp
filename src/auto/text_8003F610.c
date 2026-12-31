@@ -969,7 +969,8 @@ typedef struct GXData {
     /* 0x0D8 */ u32 suTs1[8];
     /* 0x0F8 */ u32 suScis0;
     /* 0x0FC */ u32 suScis1;
-    /* 0x100 */ u8 unk_0x100[0x124 - 0x100];
+    /* 0x100 */ u8 unk_0x100[0x120 - 0x100];
+    /* 0x120 */ u32 indTexOrder;
     /* 0x124 */ u32 iref;
     /* 0x128 */ u8 unk_0x128[0x130 - 0x128];
     /* 0x130 */ u32 tevc[16];

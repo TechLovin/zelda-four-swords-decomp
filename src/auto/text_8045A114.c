@@ -277,7 +277,9 @@ void** fn_8045A338(void** self, s16 shouldDelete) {
 }
 
 extern void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b);
-void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audible, int channelIndex) {
+#pragma cplusplus on
+extern "C" void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b);
+extern "C" void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, JAIAudible* audible, int channelIndex) {
     JASSoundParams params;
     AudibleChannel* channel = audible->mChannels[channelIndex];
 
@@ -294,7 +296,8 @@ void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audibl
             params.mDolby = self->mDolbyCenter;
         }
         if (audible->mCalcPan) {
-            if (!(audible->mPanFlags & 1) || ((audible->mPanFlags & 1) && (audible->mPanFlags & 2))) {
+            u32 isPanSet = audible->mPanFlags & 1;
+            if (!isPanSet || (isPanSet && (audible->mPanFlags & 2))) {
                 if (self->mNumPlayers > 2) {
                     params.mPan = (channelIndex & 1) ? 1.0f : 0.0f;
                 } else {
@@ -306,12 +309,8 @@ void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audibl
             }
         }
         params.mPitch = 1.0f;
-        if (audible->mCalcFxMix) {
-            params.mFxMix = Audience_calcFxMix(self, channel->mDistance);
-        } else {
-            params.mFxMix = 0.0f;
-        }
-        fn_8002DC74(audible->vtable->getOuterParams(audible, channelIndex), inParams, &params);
+        params.mFxMix = audible->mCalcFxMix ? Audience_calcFxMix(self, channel->mDistance) : 0.0f;
+        fn_8002DC74(audible->getOuterParams(channelIndex), inParams, &params);
     }
 }
-
+#pragma cplusplus reset

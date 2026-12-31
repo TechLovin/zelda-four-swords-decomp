@@ -50,7 +50,7 @@ static inline BOOL isIndexBitSet(s32 index, s32 bit) {
         return FALSE;
     }
     mask = 1 << (index * 4 + bit);
-    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+    return (mask & getCurrentEntry()->unk_0x14) != 0;
 }
 
 s32 fn_8040336C(s32 index) {

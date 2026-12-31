@@ -139,7 +139,11 @@ struct J3DTevSwapModeTableInfo;
 struct J3DFog;
 #pragma cplusplus reset
 
+#pragma cplusplus on
+struct J3DTevStageInfo;
 typedef struct J3DMaterialFactory {
+    ~J3DMaterialFactory() {}
+
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;
@@ -175,6 +179,7 @@ typedef struct J3DMaterialFactory {
     /* 0x80 */ void* mpCurrentMtxInfo;
     /* 0x84 */ u8* mpMaterialMode;
 } J3DMaterialFactory; /* size = 0x88 */
+#pragma cplusplus reset
 
 /* The material block of a file whose materials are display lists */
 typedef struct J3DMaterialDLBlock {
@@ -4392,25 +4397,22 @@ extern "C" void fn_800CD974(J3DModelLoader* self, const J3DMaterialBlock* block,
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
+extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory factory;
+    u16 i;
 
     fn_800C8F54(&factory, block);
     self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
     self->mpMaterialTable->mUniqueMatNum = fn_800C9224(&factory);
     if (block->mpNameTable != 0) {
-        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
-        if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
-        }
-        self->mpMaterialTable->mMaterialName = nameTab;
+        self->mpMaterialTable->mMaterialName = J3DMaterialBlock_newNameTab(block);
     } else {
         self->mpMaterialTable->mMaterialName = 0;
     }
     self->mpMaterialTable->mMaterialNodePointer =
         (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
     self->mpMaterialTable->unk_0x10 = 0;
-    for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
         self->mpMaterialTable->mMaterialNodePointer[i] = fn_800C926C(&factory, 0, 2, i, flags);
         self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
             ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + J3DMaterialFactory_getMaterialID(&factory, i);

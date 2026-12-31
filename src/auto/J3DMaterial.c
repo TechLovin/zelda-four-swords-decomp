@@ -1567,7 +1567,8 @@ extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C24D0(const J3DDrawBuffer* __restrict self) {
+/* J3DDrawBuffer::draw */
+extern "C" void fn_800C24D0(const J3DDrawBuffer* self) {
     J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
     (self->*func)();
 }

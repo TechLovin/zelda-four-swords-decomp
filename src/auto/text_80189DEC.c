@@ -107,6 +107,10 @@ typedef struct UnkActor_80189F74 {
     /* 0x314 */ JPABaseEmitter* unk_0x314;
 } UnkActor_80189F74;
 
+static inline s32 UnkActor_getLayer(UnkActor_80189F74* self) {
+    return self->mLayer;
+}
+
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 UnkStruct_802D6A9C* fn_801F856C(void);
 void fn_801F6884(UnkStruct_802D6A9C* self);

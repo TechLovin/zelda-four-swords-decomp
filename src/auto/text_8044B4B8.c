@@ -78,3 +78,31 @@ extern "C" UnkVolleyballScreen* lbl_8053AF28;
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" UnkVolleyballScreen* fn_8044B4B8(UnkVolleyballScreen* self) {
+    J2DScreen* screen;
+
+    self->mVtable = lbl_804B1D00;
+    lbl_8053AF28 = self;
+
+    screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
+    if (screen != NULL) {
+        fn_8009C4EC(screen);
+    }
+    self->mScreen = screen;
+    fn_8009C69C(self->mScreen, lbl_80490F30, 0x1100000, lbl_80529DEC.mArchive);
+
+    self->mPanes[0] = new UnkPane();
+    fn_80402F04(self->mPanes[0], self->mScreen->search('Ndata00'));
+
+    self->mPanes[1] = new UnkPane();
+    fn_80402F04(self->mPanes[1], self->mScreen->search('Ndata01'));
+
+    self->unk_0x10 = 0;
+    self->unk_0x12 = 0;
+    self->unk_0x13 = 0;
+    self->unk_0x14 = 0;
+    return self;
+}
+#pragma cplusplus reset

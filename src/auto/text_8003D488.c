@@ -136,6 +136,119 @@ struct JAUStreamFileTable {
     /* 0x8 */ s32* mEntryNums;
 };
 
+struct JASBank;
+struct JASHeap;
+struct JASWaveArc;
+
+/* Only declares the virtual functions, to call them. */
+class JASWaveBank {
+public:
+    /* 0x08 */ virtual ~JASWaveBank();
+    /* 0x0C */ virtual void* getWaveHandle(u32 index) const;
+    /* 0x10 */ virtual JASWaveArc* getWaveArc(u32 index);
+    /* 0x14 */ virtual u32 getArcCount() const;
+};
+
+typedef struct FILE {
+    u8 unk_0x00[0x50];
+} FILE; // size 0x50
+
+extern "C" {
+extern FILE __files[];
+extern const char lbl_8045D3F4[]; /* "index out of range of bitset::test" */
+extern const char lbl_8045D418[]; /* "index out of range of bitset::set" */
+extern u8 lbl_80493660[];         /* JASBankList's vtable */
+extern u8 lbl_80495588[];         /* JAUBankTable's vtable */
+extern u8 lbl_80495574[];         /* JAUBankTableLink's vtable */
+
+void* memset(void* dst, int val, u32 n);
+s32 fn_8006B5F4(FILE* file, const char* format, ...);      /* fprintf */
+void fn_80067C9C(void);                                    /* abort */
+void* fn_80084478(u32 size);                               /* operator new[] */
+void* fn_80086E2C(void* self, void* object);               /* JSUPtrLink::JSUPtrLink */
+void fn_8003B288(JSUPtrList* self, JSUPtrLink* link);      /* JAUBankTableDictionary::appendBankTable */
+JASWaveBank* fn_8002DCD0(const void* data, JKRHeap* heap); /* JASWSParser::createWaveBank */
+bool fn_80031158(JASWaveArc* self, JASHeap* heap);         /* JASWaveArc::load */
+void fn_8003EC5C(BitSet256* self, u32 index, u8 value);
+u8 fn_8003ECBC(const BitSet256* self, u32 index);
+}
+
+/* std::bitset<255>::test */
+static inline bool testBit(const BitSet256* self, u32 index) {
+    if (index >= 255) {
+        fn_8006B5F4(&__files[2], lbl_8045D3F4);
+        fn_80067C9C();
+    }
+    return fn_8003ECBC(self, index);
+}
+
+/* std::bitset<255>::set */
+static inline void setBit(BitSet256* self, u32 index, bool value) {
+    if (index >= 255) {
+        fn_8006B5F4(&__files[2], lbl_8045D418);
+        fn_80067C9C();
+    }
+    fn_8003EC5C(self, index, value);
+}
+
+/* JASPtrTable<JASWaveBank> */
+struct JASWaveBankTable {
+    JASWaveBank* get(u32 index) {
+        if (index >= mSize) {
+            return 0;
+        }
+        return mTable[index];
+    }
+
+    /* 0x0 */ JASWaveBank** mTable;
+    /* 0x4 */ u32 mSize;
+}; // size 0x8
+
+/* JASPtrTable<JASBank> */
+struct JASBankPtrTable {
+    JASBankPtrTable(JASBank** table, u32 size) {
+        mTable = table;
+        mSize = size;
+        memset(mTable, 0, size * sizeof(JASBank*));
+    }
+
+    /* 0x0 */ JASBank** mTable;
+    /* 0x4 */ u32 mSize;
+}; // size 0x8
+
+struct JASBankList {
+    JASBankList() { vtbl = lbl_80493660; }
+
+    /* 0x0 */ void* vtbl;
+}; // size 0x4
+
+/* Sets JAUBankTable's vtable before its members are constructed */
+struct JAUBankTableBase : public JASBankList {
+    JAUBankTableBase() { vtbl = lbl_80495588; }
+}; // size 0x4
+
+struct JAUBankTable : public JAUBankTableBase {
+    JAUBankTable(u32 id, JASBank** banks, u32 count) : mBanks(banks, count) { mId = id; }
+
+    /* 0x4 */ JASBankPtrTable mBanks;
+    /* 0xC */ u32 mId;
+}; // size 0x10
+
+struct JAUBankTableListLink : public JSUPtrLink {
+    JAUBankTableListLink(JAUBankTable* table) { fn_80086E2C(this, table); }
+}; // size 0x10
+
+struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    JAUBankTableLink(u32 id, JASBank** banks, u32 count) : JAUBankTableListLink(this), JAUBankTable(id, banks, count) {
+        linkVtbl = lbl_80495574;
+        vtbl = lbl_80495574 + 8;
+    }
+
+    /* 0x20 */ void* linkVtbl;
+}; // size 0x24
+
 typedef struct JAUSectionHeap {
     /* 0x000 */ u8 unk_0x000[0xD8];
     /* 0x0D8 */ JKRHeap* mHeap;

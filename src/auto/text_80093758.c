@@ -590,6 +590,49 @@ extern "C" void fn_80094448(J2DGrafContext* __restrict self, const TBox2* __rest
     self->mScissorBounds = *bounds;
 }
 
+void fn_8009447C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+    M2C_FIELD(arg0, u8 *, 0x24) = (u8) M2C_FIELD(arg1, u8 *, 0);
+    M2C_FIELD(arg0, u8 *, 0x25) = (u8) M2C_FIELD(arg1, u8 *, 1);
+    M2C_FIELD(arg0, u8 *, 0x26) = (u8) M2C_FIELD(arg1, u8 *, 2);
+    M2C_FIELD(arg0, u8 *, 0x27) = (u8) M2C_FIELD(arg1, u8 *, 3);
+    M2C_FIELD(arg0, u8 *, 0x28) = (u8) M2C_FIELD(arg2, u8 *, 0);
+    M2C_FIELD(arg0, u8 *, 0x29) = (u8) M2C_FIELD(arg2, u8 *, 1);
+    M2C_FIELD(arg0, u8 *, 0x2A) = (u8) M2C_FIELD(arg2, u8 *, 2);
+    M2C_FIELD(arg0, u8 *, 0x2B) = (u8) M2C_FIELD(arg2, u8 *, 3);
+    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) M2C_FIELD(arg3, u8 *, 0);
+    M2C_FIELD(arg0, u8 *, 0x2D) = (u8) M2C_FIELD(arg3, u8 *, 1);
+    M2C_FIELD(arg0, u8 *, 0x2E) = (u8) M2C_FIELD(arg3, u8 *, 2);
+    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) M2C_FIELD(arg3, u8 *, 3);
+    M2C_FIELD(arg0, u8 *, 0x30) = (u8) M2C_FIELD(arg4, u8 *, 0);
+    M2C_FIELD(arg0, u8 *, 0x31) = (u8) M2C_FIELD(arg4, u8 *, 1);
+    M2C_FIELD(arg0, u8 *, 0x32) = (u8) M2C_FIELD(arg4, u8 *, 2);
+    M2C_FIELD(arg0, u8 *, 0x33) = (u8) M2C_FIELD(arg4, u8 *, 3);
+    M2C_FIELD(arg0, s8 *, 0xB0) = 1;
+    M2C_FIELD(arg0, s8 *, 0xB1) = 4;
+    M2C_FIELD(arg0, s8 *, 0xB2) = 5;
+    M2C_FIELD(arg0, s8 *, 0xB3) = 1;
+    M2C_FIELD(arg0, s8 *, 0xB4) = 4;
+    M2C_FIELD(arg0, s8 *, 0xB5) = 5;
+    M2C_FIELD(arg0, s8 *, 0xB6) = 1;
+    M2C_FIELD(arg0, s8 *, 0xB7) = 4;
+    M2C_FIELD(arg0, s8 *, 0xB8) = 5;
+    if ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x24) == 0xFF) {
+        M2C_FIELD(arg0, s8 *, 0xB0) = 0;
+        M2C_FIELD(arg0, s8 *, 0xB1) = 1;
+        M2C_FIELD(arg0, s8 *, 0xB2) = 0;
+        if ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x2C) == 0xFF) {
+            M2C_FIELD(arg0, s8 *, 0xB3) = 0;
+            M2C_FIELD(arg0, s8 *, 0xB4) = 1;
+            M2C_FIELD(arg0, s8 *, 0xB5) = 0;
+            if (((u8) (s32) M2C_FIELD(arg0, u8 *, 0x28) == 0xFF) && ((u8) (s32) M2C_FIELD(arg0, u8 *, 0x30) == 0xFF)) {
+                M2C_FIELD(arg0, s8 *, 0xB6) = 0;
+                M2C_FIELD(arg0, s8 *, 0xB7) = 1;
+                M2C_FIELD(arg0, s8 *, 0xB8) = 0;
+            }
+        }
+    }
+}
+
 /* J2DGrafContext::setLineWidth */
 extern "C" void fn_80094598(J2DGrafContext* self, u8 width) {
     self->mLineWidth = width;

@@ -94,6 +94,49 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 UnkStruct_802D6A9C* fn_801F856C(void);
 void fn_801F6884(UnkStruct_802D6A9C* self);
 
+extern u8 lbl_804A1A98[];
+extern const f32 lbl_8053E024;
+void fn_801EE434(JPABaseEmitter* emitter);
+void* fn_802D6A9C(void);
+void fn_802D7440(void* self, s32 arg1);
+void fn_8022ADCC(void);
+void* fn_801F666C(UnkStruct_802D6A9C* self, s32 id);
+void* dtor_801F593C(void* self, s16 flag);
+void dtor_80084580(void* ptr);
+UnkActor_80189F74* fn_80189F74(UnkActor_80189F74* self, s16 flag) {
+    s32 id;
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A1A98;
+        for (i = 0; i < 4; i++) {
+            fn_801EE434(self->unk_0x2F4[i]);
+            fn_801EE434(self->unk_0x304[i]);
+        }
+        fn_801EE434(self->unk_0x314);
+        if (self->unk_0x90 == 0) {
+            fn_802D7440(fn_802D6A9C(), 1);
+            fn_8022ADCC();
+        }
+        if (self->unk_0x90 == 10) {
+            id = self->unk_0x274;
+            if (id >= 0) {
+                UnkActor_80189F74* actor = fn_801F666C(fn_801F856C(), id);
+
+                if (actor != NULL) {
+                    actor->unk_0x28C = lbl_8053E024;
+                    self->unk_0x274 = -1;
+                }
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8018A588(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x108) = arg1;
 }

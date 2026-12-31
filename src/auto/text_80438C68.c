@@ -118,10 +118,10 @@ void fn_80438C68(UnkStruct_80438E10* self) {
                     fn_80458F9C(lbl_8053AF80, 20);
                     count = getCount(fn_801F856C());
                     for (i = 0; i < count; i++) {
-                        UnkActor* actor = getDeth(i);
+                        UnkActor* actor = fn_801F856C()->mActors[i];
 
-                        if (actor != NULL) {
-                            fn_802B7CD8(actor);
+                        if (actor != NULL && actor->mType == 'DETH') {
+                            endDeth(actor);
                         }
                     }
                     break;

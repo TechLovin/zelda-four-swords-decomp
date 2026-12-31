@@ -21,14 +21,11 @@ static inline void addSpeedY(UnkStruct_801CE594* self, f32 accel, f32 minSpeed) 
 }
 
 void fn_801CE594(UnkStruct_801CE594* arg0) {
-    f32 minSpeed;
-
     if (arg0->unk_0xD8 > 0 && arg0->unk_0xF8 == 2) {
         return;
     }
-    minSpeed = lbl_8053EFD8;
-    arg0->unk_0x44 += lbl_8053EFD4;
-    if (arg0->unk_0x44 < minSpeed) {
-        arg0->unk_0x44 = minSpeed;
+    arg0->unk_0x44 += -0.2f;
+    if (arg0->unk_0x44 < -4.0f) {
+        arg0->unk_0x44 = -4.0f;
     }
 }

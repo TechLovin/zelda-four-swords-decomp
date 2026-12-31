@@ -39,8 +39,8 @@ static inline f32 square(f32 x) {
 }
 
 static inline s32 findNearest(const SlotTable* table, const Vec3f* pos) {
-    s32 nearest = 0;
     s32 count = table->unk_0x54;
+    s32 nearest = 0;
 
     if (count > 1) {
         f32 minDistance = lbl_80539D40[0];

@@ -461,6 +461,10 @@ static inline void loadTexCoordScale(u32 texCoord, const J3DTexCoordScaleInfo* s
     fn_800D18D4(texCoord, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
 }
 
+static inline u8 J3DTevBlock4_getTevStageNum(const J3DTevBlock4* self) {
+    return self->mTevStageNum;
+}
+
 static inline void GDSetCurrOffset(u32 offset) {
     lbl_8053A760->ptr = lbl_8053A760->start + offset;
 }

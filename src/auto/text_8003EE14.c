@@ -49,6 +49,31 @@ public:
     /* 0x10 */ virtual bool stopOK(JAISoundHandle* handle);
 };
 
+class JAISoundID {
+public:
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
+    /* 0x00 */ u32 mId;
+};
+
+class JAISoundStarter {
+public:
+    /* 0x08 */ virtual ~JAISoundStarter();
+    /* 0x0C */ virtual bool startSound(JAISoundID id, JAISoundHandle* handle, const void* position);
+};
+
+extern "C" {
+extern JAISoundStarter* lbl_8053A2A0; /* JAISoundStarter's global instance */
+
+JAISoundHandle* fn_80026060(JAUSoundObject* self, JAISoundID id);
+void fn_80026100(JAUSoundObject* self, const void* position);
+void fn_8003F00C(JAUSoundObject* self);
+JAISoundHandle* fn_8003F03C(JAUSoundObject* self, JAISoundID id);
+JAISoundHandle* fn_8003F110(JAUSoundObject* self, JAISoundID id, u8 index);
+JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id);
+JAISoundHandle* fn_8003F4A8(JAUSoundObject* self);
+}
+
 static inline void JAISoundHandles_ct(JAUSoundObject* self, JAISoundHandle* handles, s32 numHandles) {
     self->mHandles = handles;
     self->mNumHandles = numHandles;

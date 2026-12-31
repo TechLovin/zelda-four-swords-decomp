@@ -1057,6 +1057,8 @@ J3DAnmTexPatternFull* fn_800C60E4(J3DAnmTexPatternFull* self) {
     return self;
 }
 
+/* Probably in another original file than its caller fn_800C765C, which doesn't inline it */
+#pragma auto_inline off
 void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
     u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
 

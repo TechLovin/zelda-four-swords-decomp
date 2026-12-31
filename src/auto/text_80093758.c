@@ -418,6 +418,18 @@ inline void J2DGrafContext::setColor(TColor color) {
     fn_8009447C(this, color, color, color, color);
 }
 
+inline void J2DGrafContext::line(TVec2 start, TVec2 end) {
+    fn_8005F48C(mLinePart.mType, mLinePart.mSrcFactor, mLinePart.mDstFactor, 15); /* GX_LO_SET */
+    fn_8005FDF4(mPosMtx, 0);
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0xA8, 0, 2);    /* GX_LINES */
+    GXPosition3f32(start.x, start.y, 0.0f);
+    GXColor1u32(mColorTL);
+    GXPosition3f32(end.x, end.y, 0.0f);
+    GXColor1u32(mColorBR);
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+
 /* A J2DOrthoGraph on the stack: its inline default constructor and destructor, with the vtables by address */
 struct J2DDefaultOrthoGraph {
     J2DDefaultOrthoGraph() {

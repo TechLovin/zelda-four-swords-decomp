@@ -42,13 +42,10 @@ void fn_801C8C84(UnkActor* self, u8 arg1, u8 arg2);
 s16 fn_801D02E0(UnkActor* self, const UnkVec2* target);
 
 void fn_801C8B50(UnkActor* self) {
-    s16 angle;
-
     self->waypointCount = 0;
     self->flags &= ~0x1000;
     fn_800FDE38(fn_80214244(&self->route));
     fn_801C8C84(self, 0, 0);
-    angle = fn_801D02E0(self, &self->target);
-    self->targetAngle = angle;
+    self->targetAngle = fn_801D02E0(self, &self->target);
     self->flags &= ~0x20000;
 }

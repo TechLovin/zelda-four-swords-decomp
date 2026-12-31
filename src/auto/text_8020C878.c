@@ -105,4 +105,40 @@ void fn_801F3668(UnkActor* self);
 u16 fn_801F6874(s32 direction); // direction to angle
 UnkScene* fn_802D6A9C(void);
 }
+
+static inline s32 randomRange(s32 min, s32 max) {
+    s32 value = fn_801CD664(max - min + 1) + min;
+
+    return value;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8020C878(UnkActor* self) {
+    fn_801D0ED0(self);
+    if (self->unk_0x090 & 1) {
+        self->unk_0x230 |= 0x2000;
+    }
+    self->unk_0x0B0 = 0x31101;
+    if (self->mDirection == 3 && fn_801CF144(self)) {
+        self->mDirection = fn_801CF720(self, 3);
+    }
+    self->mAngle = fn_801F6874(self->mDirection);
+    self->unk_0x194 = 1;
+    self->mState = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = fn_801CD664(61) + 40;
+    self->unk_0x254 = lbl_8053F9F4;
+    self->unk_0x258 = lbl_8053F9F4;
+    fn_801D2608(&self->mAnim, lbl_8053A178, 1);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+    fn_801D1D60(&self->mAnim);
+    if (self->unk_0x230 & 0x2000) {
+        if (self->unkVirtual_0x4C(self->mLayer, &self->mPos)) {
+            fn_801F3668(self);
+        } else if (!self->isInside(fn_802D6A9C()->getLayerBox(self->mLayer))) {
+            fn_801F3668(self);
+        }
+    }
+}
 #pragma cplusplus reset

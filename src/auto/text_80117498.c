@@ -14,3 +14,8 @@ BOOL fn_80117498(UnkStruct_80117498* arg0) {
             return FALSE;
     }
 }
+
+s32 fn_801174B8(UnkStruct_80117498* arg0) {
+    return arg0->unk_0x234;
+}
+

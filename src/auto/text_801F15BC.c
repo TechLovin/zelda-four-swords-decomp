@@ -36,3 +36,21 @@ u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* igno
 static inline u8 UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes) {
     return fn_8020D6AC(&self->mLists[self->unk_0x1], layer, pos, id, ignoredTypes);
 }
+
+static inline BOOL isBlocked(UnkPos* pos, s32 layer, s32 id) {
+    return UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, id, NULL);
+}
+
+static inline BOOL checkPos(UnkStruct_801F15BC* self, UnkPos* pos, s32 layer) {
+    return fn_802265DC(pos, layer, 0) || UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, NULL);
+}
+
+BOOL fn_801F15BC(UnkStruct_801F15BC* self, s32 layer, UnkPos* pos) {
+    BOOL result = TRUE;
+
+    if (!fn_802265DC(pos, layer, 0) &&
+        !UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, NULL)) {
+        result = FALSE;
+    }
+    return result;
+}

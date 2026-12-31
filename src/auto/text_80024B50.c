@@ -125,6 +125,35 @@ static inline void JAISoundParamsMove_init(JAISoundParamsMove* move) {
 #pragma cplusplus on
 extern "C" void fn_80025784(JAISound* self); /* JAISound::stop */
 
+struct JASGenericMemPool;
+
+extern "C" {
+extern u8 lbl_8049175C[];              /* JAISeq's vtable */
+extern JASGenericMemPool lbl_804B221C; /* JAISeq's pool */
+
+JAISeq* fn_80023B74(JAISeq* self, JAISeqMgr* mgr, void* strategyMgr); /* JAISeq::JAISeq */
+void fn_800246A8(JAISeq* self, const JAISoundParamsMove& params, JAISoundActivity activity);
+void fn_80025490(JAISound* self, JAISoundHandle* handle);       /* JAISound::attachHandle */
+void* fn_80028A8C(JASGenericMemPool* self, u32 size);           /* JASGenericMemPool::alloc */
+void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size); /* JASGenericMemPool::free */
+JASTrack* fn_8003626C(JASTrack* self, s16 flag);                /* JASTrack::~JASTrack */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);            /* JSUPtrLink::~JSUPtrLink */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);             /* JSUPtrList::append */
+}
+
+static inline void JAISeq_delete(JAISeq* seq) {
+    if (seq != NULL) {
+        seq->mSound.vtbl = lbl_8049175C;
+        if (&seq->mTrack != NULL) {
+            fn_8003626C(&seq->mTrack, -1);
+        }
+        if (&seq->mLink != NULL) {
+            fn_80086E44(&seq->mLink, 0);
+        }
+        fn_80028AD8(&lbl_804B221C, seq, sizeof(JAISeq));
+    }
+}
+
 /* JAISeqDataRegion::intersects */
 static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& seqData) {
     if (region.mAddr + region.mSize < seqData.mAddr) {

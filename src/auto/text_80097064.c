@@ -451,8 +451,13 @@ class J2DColorBlock {
 public:
     JUTColor* getMatColor(u32 index) { return &mMatColor[index]; }
 
+    void setCullMode(u8 cullMode) { mCullMode = cullMode; }
+
     /* 0x00 */ JUTColor mMatColor[2];
-};
+    /* 0x08 */ u8 unk_0x08[0x12 - 0x08];
+    /* 0x12 */ u8 mCullMode;
+    /* 0x13 */ u8 unk_0x13;
+}; // size 0x14
 
 class J2DMaterial {
 public:
@@ -461,7 +466,7 @@ public:
 
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ J2DColorBlock mColorBlock;
-    /* 0x18 */ u8 unk_0x18[0x70 - 0x18];
+    /* 0x24 */ u8 unk_0x24[0x70 - 0x24];
     /* 0x70 */ J2DTevBlock* mTevBlock;
 };
 
@@ -973,12 +978,18 @@ extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
     self->mAlpha = alpha;
     for (u32 i = 0; i < 4; i++) {
         J2DMaterial* material = self->mFrameMaterial[i];
-        if (material != NULL && material->getColorBlock() != NULL) {
-            material->getColorBlock()->getMatColor(0)->a = alpha;
+        if (material != NULL) {
+            J2DColorBlock* colorBlock = material->getColorBlock();
+            if (colorBlock != NULL) {
+                colorBlock->getMatColor(0)->a = alpha;
+            }
         }
     }
-    if (self->mContentsMaterial != NULL && self->mContentsMaterial->getColorBlock() != NULL) {
-        self->mContentsMaterial->getColorBlock()->getMatColor(0)->a = alpha;
+    if (self->mContentsMaterial != NULL) {
+        J2DColorBlock* colorBlock = self->mContentsMaterial->getColorBlock();
+        if (colorBlock != NULL) {
+            colorBlock->getMatColor(0)->a = alpha;
+        }
     }
 }
 

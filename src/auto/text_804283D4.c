@@ -360,6 +360,10 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet) {
+    fn_80042F1C(&self->mDecodedTextureSetQueue, textureSet, 1);
+}
+
 extern u8 lbl_804B15E8[0x10];             /* vtable */
 UnkStruct_8030ABFC* fn_8042AD70(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     if (self != NULL) {

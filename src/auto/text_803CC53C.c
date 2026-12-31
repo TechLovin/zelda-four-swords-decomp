@@ -38,3 +38,19 @@ s32 fn_80058748(s32 chan, u64* serialNo); // CARDGetSerialNo
 s32 fn_803B93E8(void* self, SaveSlot* slots, UnkBuffer_803B93E8* buffers, s32 index); // resets a slot
 void fn_803B9D54(UnkStruct_8051C1A0* self, const void* src1, u32 size1, const void* src2, u32 size2, s32 offset);
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
+
+void fn_803CC53C(UnkStruct_803CC53C* self) {
+    u64 serialNo;
+
+    fn_803B93E8(lbl_8050EC80, self->mSlots, self->mBuffers, 0);
+    fn_803BACF8(self->mSlots, 0);
+    fn_803B93E8(lbl_8050EC80, self->mSlots, self->mBuffers, 1);
+    fn_803BACF8(self->mSlots, 1);
+    fn_803B93E8(lbl_8050EC80, self->mSlots, self->mBuffers, 2);
+    fn_803BACF8(self->mSlots, 2);
+    fn_803B9D54(&lbl_8051C1A0, self->mSlots, 0x258, self->mBuffers, 0x1D4C, 0);
+    self->unk_0x112 = self->unk_0x110;
+    self->unk_0x110 = 9;
+    fn_80058748(lbl_8051C1A0.mChannel, &serialNo);
+    lbl_8051C1A0.mSerialNo = serialNo;
+}

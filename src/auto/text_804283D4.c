@@ -584,12 +584,45 @@ BOOL fn_804290B4(void) {
     return FALSE;
 }
 
+BOOL fn_80429400(void) {
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 0) {
+        lbl_8052AAD0.mOpen = FALSE;
+        fn_8004853C(&lbl_8052AAD0.mFileInfo);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_80429748(void) {
     LCDisable();
     fn_804298C4();
     lbl_8053AE88 = FALSE;
     lbl_8052AAD0.mDvdError = 0;
     lbl_8052AAD0.mVideoError = 0;
+}
+
+u8 fn_80429784(s32 audioSystem) {
+    BOOL level;
+
+    memset(&lbl_8052AAD0, 0, sizeof(THPPlayer));
+    fn_80041168();
+    fn_80042EBC(&lbl_8052AD00, lbl_8052AD20, 3);
+    if (!fn_8042B148()) {
+        return FALSE;
+    }
+    level = OSDisableInterrupts();
+    lbl_8053AEA0 = audioSystem;
+    lbl_8053AE94 = 0;
+    lbl_8053AE98 = NULL;
+    lbl_8053AE9C = NULL;
+    fn_804298EC();
+    OSRestoreInterrupts(level);
+    if (lbl_8053AEA0 == 0) {
+        memset(lbl_8052AD40, 0, sizeof(lbl_8052AD40));
+        fn_80040F90(lbl_8052AD40, sizeof(lbl_8052AD40));
+    }
+    lbl_8053AE88 = TRUE;
+    return TRUE;
 }
 
 #pragma use_lmw_stmw reset

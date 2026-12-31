@@ -67,6 +67,34 @@ extern "C" BOOL fn_802D49A8(UnkStruct_802D7544* self, s32 layer, u16 tileIndex) 
     return FALSE;
 }
 
+extern "C" BOOL fn_802D4ADC(UnkStruct_802D7544* self, s32 layer, u16 tileIndex) {
+    s32 layerIndex = layer < 8 ? 0 : layer - 7;
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        if (tileIndex == getScene()->getTileIndex(layerIndex, i)) {
+            u64 mask;
+
+            if (i >= 64) {
+                return FALSE;
+            }
+            mask = 1;
+            while (TRUE) {
+                if (i == 0) {
+                    break;
+                }
+                i--;
+                mask <<= 1;
+            }
+            if (mask & getNibbles(self, layer)) {
+                return TRUE;
+            }
+            return FALSE;
+        }
+    }
+    return FALSE;
+}
+
 extern "C" s32 fn_802D4C10(UnkStruct_802D7544* self, s32 layer, u16 index) {
     s32 layerIndex = layer < 8 ? 0 : layer - 7;
     s32 i;

@@ -498,6 +498,15 @@ J3DError fn_800BC1FC(J3DDisplayListObj* self, u32 maxSize) {
     return kJ3DError_Success;
 }
 
+s32 fn_800BC254(J3DDisplayListObj* self) {
+    if (self->mpDisplayList[0] == self->mpDisplayList[1]) {
+        self->mpDisplayList[1] = fn_800844C4(self->mMaxSize, 0x20);
+        memcpy(self->mpDisplayList[1], self->mpDisplayList[0], self->mMaxSize);
+        fn_80040F90(self->mpDisplayList[1], self->mMaxSize);
+    }
+    return kJ3DError_Success;
+}
+
 /* J3DDisplayListObj::J3DDisplayListObj */
 static inline J3DDisplayListObj* J3DDisplayListObj_ct(J3DDisplayListObj* self) {
     self->mpDisplayList[0] = NULL;

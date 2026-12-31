@@ -1014,6 +1014,7 @@ void exit(int status) {
     }
     _ExitProcess();
 }
+#pragma auto_inline reset
 
 void fn_80067C9C(void) {
     fn_8006D6F8(SIGABRT);

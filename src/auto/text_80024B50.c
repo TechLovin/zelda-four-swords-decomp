@@ -143,12 +143,12 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);             /* JSUPtrList::a
 
 static inline void JAISeq_delete(JAISeq* seq) {
     if (seq != NULL) {
-        *(void**)seq = lbl_8049175C;
+        seq->vtbl = lbl_8049175C;
         if (&seq->mTrack != NULL) {
             fn_8003626C(&seq->mTrack, -1);
         }
-        if ((JSUPtrLink*)((u8*)seq + 0x98) != NULL) {
-            fn_80086E44((JSUPtrLink*)((u8*)seq + 0x98), 0);
+        if ((JSUPtrLink*)&seq->mObject != NULL) {
+            fn_80086E44((JSUPtrLink*)&seq->mObject, 0);
         }
         fn_80028AD8(&lbl_804B221C, seq, sizeof(JAISeq));
     }

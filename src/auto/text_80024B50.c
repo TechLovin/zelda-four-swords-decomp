@@ -161,11 +161,11 @@ static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& 
     return true;
 }
 
-static inline bool intersectsRange(u32 addr, u32 size, const JAISeqData& seqData) {
-    if (addr + size < seqData.mAddr) {
+static inline bool intersectsRange(u32 start, u32 end, const JAISeqData& seqData) {
+    if (end < seqData.mAddr) {
         return false;
     }
-    if (seqData.mAddr + seqData.mSize < addr) {
+    if (seqData.mAddr + seqData.mSize < start) {
         return false;
     }
     return true;

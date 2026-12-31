@@ -289,6 +289,17 @@ s32 fn_8007788C(void) {
     return 0;
 }
 
+extern u8 lbl_80498AB8[];
+void* fn_80077894(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80498AB8;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800779C4(void) {
 
 }

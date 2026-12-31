@@ -69,3 +69,11 @@ static inline s32 remapIndex(s32 index) {
     return index;
 }
 
+extern "C" s32 fn_8037EE8C(s32 index) {
+    s32 next = lbl_8053AD78->unk_0x114[remapIndex(index)]->unk_0x2C + 1;
+
+    if (next > 3) {
+        next = 0;
+    }
+    return next;
+}

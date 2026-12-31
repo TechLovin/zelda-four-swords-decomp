@@ -1274,6 +1274,22 @@ extern "C" const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransfo
     fn_80096EE0(self, anm);
     return anm;
 }
+
+extern "C" void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform) {
+    if (self->unk_0x04 != 0xFFFF && transform != 0) {
+        J3DTransformInfo info;
+        transform->getTransform(self->unk_0x04, &info);
+        self->mScaleX = info.mScaleX;
+        self->mScaleY = info.mScaleZ;
+        self->mRotateX = 360.0f * (u16)info.mRotationX / 65535.0f;
+        self->mRotateY = 360.0f * (u16)info.mRotationZ / 65535.0f;
+        self->mRotateZ = 360.0f * (u16)info.mRotationY / 65535.0f;
+        self->mTranslateX = info.mTranslateX;
+        self->mTranslateY = info.mTranslateZ;
+        self->calcMtx();
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_80096FE8(void) {

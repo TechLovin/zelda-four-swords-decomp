@@ -193,7 +193,23 @@ typedef struct JKRAramStream {
 
 typedef struct JKRAramStreamCommand {
     /* 0x00 */ s32 mType; /* 1: read, 2: write */
+    /* 0x04 */ u32 mAramAddress;
+    /* 0x08 */ u32 mSize;
+    /* 0x0C */ u32 unk_0xC;
+    /* 0x10 */ void* mStream;
+    /* 0x14 */ u32 mOffset;
+    /* 0x18 */ u32* mReturnSize;
+    /* 0x1C */ u8* mTransferBuffer;
+    /* 0x20 */ u32 mTransferBufferSize;
+    /* 0x24 */ JKRHeap* mHeap;
+    /* 0x28 */ u8 mAllocatedTransferBuffer;
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ OSMessageQueue mMessageQueue;
 } JKRAramStreamCommand;
+
+extern u8* lbl_8053A7E4;      // JKRAramStream::sTransBuffer
+extern u32 lbl_8053A7E8;      // JKRAramStream::sTransSize
+extern JKRHeap* lbl_8053A7EC; // JKRAramStream::sTransHeap
 
 #pragma cplusplus on
 class JSURandomInputStream {

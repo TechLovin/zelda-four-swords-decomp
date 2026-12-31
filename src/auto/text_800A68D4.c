@@ -161,7 +161,7 @@ extern "C" void fn_80092984(JUTTexture* self, s32 texMapID);
 extern "C" void fn_800926F0(JUTTexture* self, JUTPalette* palette);
 
 struct JUTPalette {
-    JUTPalette(u8 tlutName, const ResTLUT* tlut) { fn_8008EB34(this, tlutName, tlut); }
+    JUTPalette(s32 tlutName, const ResTLUT* tlut) { fn_8008EB34(this, tlutName, tlut); }
 
     void* operator new(u32 size) { return fn_80084370(size); }
 

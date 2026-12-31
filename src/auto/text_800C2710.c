@@ -2232,6 +2232,19 @@ s32 fn_800C6D68(void) {
     return 13;
 }
 
+HandlerTable* fn_800C6D70(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A994;
+        if (self != NULL) {
+            self->vtable = lbl_8049AA08;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6DCC(void) {
     return 3;
 }

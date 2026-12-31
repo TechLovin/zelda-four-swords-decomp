@@ -224,33 +224,6 @@ extern u8 lbl_80498D60[];             // JKRDvdFile's vtable
 JKRDisposer* fn_8007E6F4(JKRDisposer* self); // JKRDisposer's constructor
 void fn_8007E9A0(JKRDvdFile* self);          // JKRDvdFile::initiate
 
-#pragma cplusplus on
-/* JKRFile's data and its inline constructor. */
-class JKRFileData {
-public:
-    JKRFileData() {
-        fn_8007E6F4(&mDisposer);
-        mDisposer.vtbl = lbl_80498B90;
-        mIsAvailable = FALSE;
-    }
-
-    /* 0x00 */ JKRDisposer mDisposer;
-    /* 0x18 */ u8 mIsAvailable;
-}; // size 0x1C
-
-/* What JKRDvdFile's constructors share. */
-class JKRDvdFileData : public JKRFileData {
-public:
-    JKRDvdFileData() {
-        mDisposer.vtbl = lbl_80498D60;
-        fn_80086E2C(&((JKRDvdFile*)this)->mDvdLink, this);
-        fn_8007E9A0((JKRDvdFile*)this);
-    }
-};
-
-inline void* operator new(u32 size, void* ptr) { return ptr; }
-#pragma cplusplus reset
-
 /* JKRFile's data, the start of a JKRDvdFile. */
 typedef struct JKRFileBase {
     /* 0x00 */ JKRDisposer mDisposer;

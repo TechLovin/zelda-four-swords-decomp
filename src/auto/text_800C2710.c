@@ -70,11 +70,16 @@ typedef struct J3DTevOrder {
 
 /* fn_800DDC10 returns its type, 'TV16' */
 typedef struct J3DTevBlock16 {
-    /* 0x00 */ void* vtable;
-    /* 0x04 */ u32 unk_0x4;
-    /* 0x08 */ u16 mTexNo[8];
-    /* 0x18 */ J3DTevOrder mTevOrder[16];
-    /* 0x58 */ u8 mTevStageNum;
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u32 unk_0x4;
+    /* 0x008 */ u16 mTexNo[8];
+    /* 0x018 */ J3DTevOrder mTevOrder[16];
+    /* 0x058 */ u8 mTevStageNum;
+    /* 0x059 */ u8 mTevStage[16][8];
+    /* 0x0DA */ GXColorS10 mTevColor[4];
+    /* 0x0FA */ GXColor mTevKColor[4];
+    /* 0x10A */ u8 mTevKColorSel[16];
+    /* 0x11A */ u8 mTevKAlphaSel[16];
 } J3DTevBlock16;
 
 typedef struct J3DAlphaComp {

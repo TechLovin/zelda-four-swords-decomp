@@ -852,9 +852,9 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800DFD94(J3DMaterialTable* self, J3DAnmTevRegKey* anm) {
-    s32 result = 0;
     u16 cRegNum = anm->mCRegUpdateMaterialNum;
     u16 kRegNum = anm->mKRegUpdateMaterialNum;
+    s32 result = 0;
 
     if (self->unk_0x1C == 1) {
         return 2;

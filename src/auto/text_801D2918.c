@@ -41,11 +41,11 @@ static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
 }
 
 static inline void Vec2f_Sub(Vec2f* dst, const Vec2f* a, const Vec2f* b) {
-    f32 y;
-    f32 x;
+    f32 x = a->x;
+    f32 y = a->y;
 
-    x = a->x - b->x;
-    y = a->y - b->y;
+    x -= b->x;
+    y -= b->y;
     dst->x = x;
     dst->y = y;
 }
@@ -78,7 +78,7 @@ BOOL fn_801D2918(UnkKnockback* self) {
 }
 
 void fn_801D2978(UnkKnockback* self, const Vec2f* to, const Vec2f* from, s32 timer, f32 speed) {
-    Vec2f_Set(&self->mVelocity, to->x - from->x, to->y - from->y);
+    Vec2f_Sub(&self->mVelocity, to, from);
     Vec2f_Normalize(&self->mVelocity);
     Vec2f_Scale(&self->mVelocity, lbl_8053F064 * speed);
     self->mTimer = timer;

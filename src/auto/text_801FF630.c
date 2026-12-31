@@ -13,3 +13,7 @@ void fn_801FF664(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x110) = arg1;
 }
 
+void fn_801FF66C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x170) = arg1;
+}
+

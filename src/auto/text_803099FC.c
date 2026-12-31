@@ -33,3 +33,10 @@ u8 fn_80309A38(UnkStruct_8030ABFC* self, s32 port) {
     return self->unk_0xE6[port];
 }
 
+u32 fn_80309A54(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
+    if (port == PORT_NONE) {
+        return 0;
+    }
+    return self->unk_0x94[port] & mask;
+}
+

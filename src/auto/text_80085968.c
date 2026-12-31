@@ -487,6 +487,29 @@ extern "C" s32 fn_80086B50(JSURandomInputStream* self, s32 amount) {
     return i;
 }
 
+extern "C" s32 fn_80086BD8(JSURandomInputStream* self, s32 alignment) {
+    s32 position = self->getPosition();
+    s32 amount = ((position + alignment - 1) & ~(alignment - 1)) - position;
+
+    if (amount != 0) {
+        s32 skipped = self->seekPos(amount, 0);
+
+        if (skipped != amount) {
+            self->setState(1);
+        }
+    }
+    return amount;
+}
+
+extern "C" s32 fn_80086C64(JSURandomInputStream* self, s32 amount) {
+    s32 skipped = self->seekPos(amount, 1);
+
+    if (skipped != amount) {
+        self->setState(1);
+    }
+    return skipped;
+}
+
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
     s32 result = self->seekPos(offset, whence);

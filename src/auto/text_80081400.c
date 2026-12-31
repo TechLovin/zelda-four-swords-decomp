@@ -761,6 +761,16 @@ JKRArcFinder* fn_800830C4(JKRArcFinder* self, s16 shouldDelete) {
     return self;
 }
 
+JKRFileLoader* fn_80083120(JKRFileLoader* self) {
+    fn_8007E6F4(self);
+    self->vtable = lbl_80498E58;
+    fn_80086E2C(&self->mFileLoaderLink, self);
+    self->mVolumeName = NULL;
+    self->mVolumeType = 0;
+    self->mMountCount = 0;
+    return self;
+}
+
 JKRFileLoader* fn_80083178(JKRFileLoader* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80498E58;

@@ -239,8 +239,6 @@ struct JAUBankTableListLink : public JSUPtrLink {
 }; // size 0x10
 
 struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
-    void* operator new(u32 size) { return fn_80084370(size); }
-
     JAUBankTableLink(u32 id, JASBank** banks, u32 count) : JAUBankTableListLink(this), JAUBankTable(id, banks, count) {
         linkVtbl = lbl_80495574;
         vtbl = lbl_80495574 + 8;
@@ -423,13 +421,12 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
     return self->mSectionHeap->mSeqCollection;
 }
 #pragma cplusplus on
-extern "C" bool fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
-    void* block = fn_8003DA30(self, id, size);
-    if (block == NULL) {
-        return false;
+extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
+    if (void* block = fn_8003DA30(self, id, size)) {
+        memcpy(block, data, size);
+        return TRUE;
     }
-    memcpy(block, data, size);
-    return true;
+    return FALSE;
 }
 #pragma cplusplus reset
 extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
@@ -450,7 +447,9 @@ extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
 #pragma cplusplus on
 extern "C" void* fn_8003DC90(JAUSection* self, const char* path, bool fromTail, s32 expandSwitch) {
     TPushCurrentHeap push(self->mSectionHeap->mHeap);
-    return fn_80080774(path, 0, expandSwitch, 0, self->mSectionHeap->mHeap, fromTail ? 2 : 1, 0, 0, 0);
+    JKRHeap* heap = self->mSectionHeap->mHeap;
+    return fn_80080774(path, 0, expandSwitch, 0, heap, fromTail ? ALLOC_DIRECTION_BACKWARD : ALLOC_DIRECTION_FORWARD,
+                       0, 0, 0);
 }
 #pragma cplusplus reset
 

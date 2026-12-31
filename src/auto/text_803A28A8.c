@@ -251,6 +251,10 @@ s32 fn_803A3200(void) {
     return lbl_80529DEC.unk_0x11C;
 }
 
+s32 fn_803A3210(void) {
+    return lbl_80529DEC.unk_0x118;
+}
+
 s32 fn_803A3220(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x280);
 }

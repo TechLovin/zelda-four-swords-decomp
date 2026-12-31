@@ -9,25 +9,25 @@ typedef struct UnkStruct_801C1440 {
 } UnkStruct_801C1440;
 
 void fn_801C1440(UnkStruct_801C1440* self, s32 value) {
+    s32 i = 0;
     s32* entry = self->entries;
     u8 found = FALSE;
-    s32 i;
 
-    if (self->count <= 0) {
-        return;
-    }
-
-    for (i = 0; i < self->count; i++, entry++) {
-        if (!found) {
-            if (value == *entry) {
-                found = TRUE;
+    if (self->count > 0) {
+        for (; i < self->count; i++) {
+            if (!found) {
+                if (value == *entry) {
+                    found = TRUE;
+                }
+            } else {
+                entry[-1] = *entry;
             }
-        } else {
-            entry[-1] = *entry;
+            entry++;
+        }
+
+        if (found) {
+            self->count--;
         }
     }
-
-    if (found) {
-        self->count--;
-    }
 }
+#pragma cplusplus reset

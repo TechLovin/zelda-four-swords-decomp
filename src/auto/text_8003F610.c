@@ -814,7 +814,7 @@ CARDControl lbl_804B5BA0[2];        // __CARDBlock
 extern u32 lbl_80496C60[8];         // SectorSizeTable
 extern u16 lbl_80539CC8;            // __CARDVendorID
 extern u8 lbl_80539CCA;             // __CARDPermMask
-DVDDiskID lbl_804B5DC0;             // __CARDDiskNone
+extern DVDDiskID lbl_804B5DC0;      // __CARDDiskNone
 extern const char* lbl_80539CB8;    // __CARDVersion
 extern u16 lbl_8053A698;            // __CARDEncode
 extern OSResetFunctionInfo lbl_80496AF0; // ResetFunctionInfo (CARDBios.c)

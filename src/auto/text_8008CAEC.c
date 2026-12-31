@@ -43,6 +43,11 @@ BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */
 
+void fn_8008D8E4(void) {
+    fn_8008E364(0);
+    fn_8008E4A4(0xF0000000);
+}
+
 void fn_8008D910(CButton* self) {
     self->mButton = 0;
     self->mTrigger = 0;

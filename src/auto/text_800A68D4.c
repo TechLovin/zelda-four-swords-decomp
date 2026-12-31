@@ -1,5 +1,14 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 /* JSystem's J2D code. The original is C++: its virtual calls and classes don't match as plain C. */
 #pragma cplusplus on
@@ -1020,6 +1029,20 @@ void fn_800B00E0(void) {
 
 u32 fn_800B00E4(void) {
     return 'IBLN';
+}
+
+extern u8 lbl_8049A058[];
+HandlerTable* fn_800B00F0(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A058;
+        if (self != NULL) {
+            self->vtable = lbl_80499BA8;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 #pragma cplusplus on

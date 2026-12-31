@@ -9,6 +9,26 @@ typedef struct UnkSub_8021BD18 {
 
 extern const s32 lbl_8046A678[4];
 
+static inline s32 getIndexForType(s32 type) {
+    s32 index = 0;
+
+    switch (type) {
+        case 0:
+            index = 2;
+            break;
+        case 1:
+            index = 0;
+            break;
+        case 2:
+            index = 1;
+            break;
+        case 3:
+            index = 3;
+            break;
+    }
+    return index;
+}
+
 void fn_8021BCBC(UnkSub_8021BD18* self) {
     self->unk_0x8++;
     if (self->unk_0x8 >= 4) {
@@ -20,3 +40,25 @@ void fn_8021BCBC(UnkSub_8021BD18* self) {
     }
     self->unk_0x0 = lbl_8046A678[self->unk_0x4] + 0x3B5;
 }
+
+void fn_8021BD18(UnkSub_8021BD18* self, s32 type) {
+    s32 index = self->unk_0x8 = 0;
+
+    switch (type) {
+        case 0:
+            index = 2;
+            break;
+        case 1:
+            index = 0;
+            break;
+        case 2:
+            index = 1;
+            break;
+        case 3:
+            index = 3;
+            break;
+    }
+    self->unk_0x4 = index;
+    self->unk_0x0 = lbl_8046A678[self->unk_0x4] + 0x3B5;
+}
+

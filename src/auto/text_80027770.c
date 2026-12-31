@@ -110,3 +110,17 @@ void fn_800280E8(void) {
     fn_8002819C(&lbl_8052E19C);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8002811C(JSUPtrList* list) {
+    JASCriticalSection cs;
+    JSUPtrLink* next;
+
+    for (JSUPtrLink* link = list->mHead; link != NULL; link = next) {
+        UnkCallbackLink_8002811C* callback = (UnkCallbackLink_8002811C*)link->mObject;
+        next = link->mNext;
+        callback->mFunc(callback->mArg);
+        fn_80087298(list, link);
+    }
+}
+#pragma cplusplus reset
+

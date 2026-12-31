@@ -42,3 +42,19 @@ static inline void UnkPlayer_requestState(UnkPlayer* player, s32 state) {
         }
     }
 }
+
+void fn_80248DD8(UnkPlayer* player) {
+    player->unk_0x1214 = 1;
+    if (player->unk_0xD60 >= 0) {
+        Vec3f* pos;
+
+        player->unk_0x1215 = 1;
+        pos = fn_8023E724(player->unk_0xD60);
+        player->mPos.x = pos->x;
+        player->mPos.y = pos->y;
+        player->mPos.z = pos->z;
+        UnkPlayer_requestState(player, 3);
+    }
+    player->unk_0x1224 = 0;
+    player->unk_0x1217 = 0;
+}

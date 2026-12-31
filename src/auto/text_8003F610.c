@@ -1373,7 +1373,7 @@ s32 fn_8004D0BC(void) {
 }
 
 s32 fn_8004D140(void) {
-    extern s32 lbl_8053A56C;
+    extern volatile u32 lbl_8053A56C;
     return lbl_8053A56C;
 }
 

@@ -1213,14 +1213,25 @@ struct J2DPrint {
     /* 0x04 */ JUTFont* mFont;
     /* 0x08 */ JUTColor unk_0x08;
     /* 0x0C */ JUTColor unk_0x0C;
-    /* 0x10 */ u8 unk_0x10[0x38 - 0x10];
+    /* 0x10 */ f32 mCurCharSpacing;
+    /* 0x14 */ f32 mCurLineSpacing;
+    /* 0x18 */ f32 mCurFontSizeX;
+    /* 0x1C */ f32 mCurFontSizeY;
+    /* 0x20 */ s16 mCurTabWidth;
+    /* 0x22 */ u8 unk_0x22; // current value of unk_0x5A
+    /* 0x24 */ f32 mCursorX;
+    /* 0x28 */ f32 mCursorY;
+    /* 0x2C */ f32 unk_0x2C;
+    /* 0x30 */ f32 unk_0x30;
+    /* 0x34 */ f32 unk_0x34;
     /* 0x38 */ JUTColor mBlack;
     /* 0x3C */ JUTColor mWhite;
     /* 0x40 */ JUTColor mCharColor;
     /* 0x44 */ JUTColor mGradColor;
     /* 0x48 */ f32 mCharSpacing;
     /* 0x4C */ f32 mLineSpacing;
-    /* 0x50 */ u8 unk_0x50[0x58 - 0x50];
+    /* 0x50 */ f32 mFontSizeX;
+    /* 0x54 */ f32 mFontSizeY;
     /* 0x58 */ s16 mTabWidth;
     /* 0x5A */ u8 unk_0x5A;
 };

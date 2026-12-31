@@ -349,6 +349,7 @@ void fn_8002A2D8(s16* buffer, u32 count, JASMixCallback callback) {
 
 void fn_8002A398(s16* buffer, u32 count, JASMixCallback callback) {
     s16* right;
+    s16* dst;
     s16* left;
     u32 samples;
     u32 i;
@@ -358,12 +359,13 @@ void fn_8002A398(s16* buffer, u32 count, JASMixCallback callback) {
     if (right != NULL) {
         fn_80028E14(5);
         fn_80028DA8(6, lbl_8053B0A8);
+        dst = buffer;
         samples = lbl_80539BCC * 0x50;
         left = right + samples;
         for (i = count; i != 0; i--) {
-            buffer[0] = fn_80027E9C(buffer[0] + left[0]);
-            buffer[1] = fn_80027E9C(buffer[1] + right[0]);
-            buffer += 2;
+            dst[0] = fn_80027E9C(dst[0] + left[0]);
+            dst[1] = fn_80027E9C(dst[1] + right[0]);
+            dst += 2;
             left++;
             right++;
         }

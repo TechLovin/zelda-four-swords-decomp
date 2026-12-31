@@ -470,7 +470,7 @@ s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan
 void fn_8007689C(s32 chan);          /* ReadProc */
 void fn_800769FC(s32 chan);          /* WriteProc */
 
-/* body of fn_800768FC (GBAReadAsync), which isn't written yet */
+/* body of fn_800768FC (GBAReadAsync) */
 static inline s32 GBAReadAsync(s32 chan, u8* dst, u8* status, GBACallback callback) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
 
@@ -1956,13 +1956,13 @@ TCResource* fn_80077134(TCResource* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID) {
-    TResourceEnumerator enumerator(self->begin(), self->end());
+    TResourceContainerEnumerator enumerator(*self);
 
     while (enumerator) {
-        const TResource& resource = *enumerator;
+        TResource* resource = &*enumerator;
 
-        if (groupID == ((const TResourceInfoBlock*)resource.mInfo)->mGroupID) {
-            return (TResource*)&resource;
+        if (groupID == ((const TResourceInfoBlock*)resource->mInfo)->mGroupID) {
+            return resource;
         }
     }
     return 0;

@@ -420,6 +420,10 @@ void fn_800D91D8(void) {
 
 }
 
+void fn_800DDABC(J3DPEBlockFogOff* block, const J3DZMode* zMode) {
+    block->mZMode = *zMode;
+}
+
 J3DZMode* fn_800DDAD4(J3DPEBlockFogOff* block) {
     return &block->mZMode;
 }

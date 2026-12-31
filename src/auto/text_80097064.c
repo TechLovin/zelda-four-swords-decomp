@@ -185,6 +185,7 @@ typedef struct J3DAnmColorFull {
 typedef struct J3DAnmColorFullData {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 unk_0x09[0x3];
     /* 0x0C */ s16 mFrameMax;
     /* 0x0E */ u16 mUpdateMaterialNum;
     /* 0x10 */ u8 unk_0x10[0x8];
@@ -1392,6 +1393,43 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
     anm->mColorG = fn_800A6514(data, data->mGOffset);
     anm->mColorB = fn_800A6514(data, data->mBOffset);
     anm->mColorA = fn_800A6514(data, data->mAOffset);
+}
+
+void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
+    anm->mTrackNum = data->mTrackNum;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->mAnmTable = fn_800A646C(data, data->mTableOffset);
+    anm->mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->mTransData = fn_800A652C(data, data->mTransOffset);
+}
+
+void fn_800A5E80(J3DAnmKeyLoader* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data) {
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->mAnmTable = fn_800A6454(data, data->mTableOffset);
+    anm->mColorR = fn_800A64CC(data, data->mROffset);
+    anm->mColorG = fn_800A64CC(data, data->mGOffset);
+    anm->mColorB = fn_800A64CC(data, data->mBOffset);
+    anm->mColorA = fn_800A64CC(data, data->mAOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+}
+
+void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const J3DAnmTexPatternFullData* __restrict data) {
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->unk_0x1A = data->unk_0x0C;
+    anm->mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->mAnmTable = fn_800A643C(data, data->mTableOffset);
+    anm->mTextureIndex = fn_800A64FC(data, data->mTextureIndexOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
 #pragma cplusplus on

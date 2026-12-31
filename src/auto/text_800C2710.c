@@ -2815,6 +2815,10 @@ void fn_800D3DB4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
 }
 
+s32 fn_800D3E10(void) {
+    return 0x22;
+}
+
 s32 fn_800D3E48(void) {
     return 0x69;
 }

@@ -39,10 +39,7 @@ s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params
 UnkScene* fn_802D6A9C(void);
 void fn_802D6C10(UnkScene* scene, Vec2f pos, u32 id);
 
-static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
-    self->x = x;
-    self->y = y;
-}
+
 
 void fn_802C1DFC(UnkActor* self) {
     s32 layer = self->mLayer;

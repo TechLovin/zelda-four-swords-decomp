@@ -314,6 +314,19 @@ u8 fn_80429454(const char* fileName, u8 onMemory);       // THPPlayerOpen
 void* fn_8042E250(void* param);                          // calls fn_804285F4 on lbl_8053AE7C
 
 /* Has the thread finished? */
+BOOL fn_80428448(void) {
+    fn_80428858(&lbl_8052BEC0);
+    fn_80428810(&lbl_8052BECC);
+    lbl_8053AEA4 = (fn_8042828C(fn_80428294())->fbWidth - lbl_8052BEC0.mXSize) >> 1;
+    lbl_8053AEA8 = (fn_8042828C(fn_80428294())->efbHeight - lbl_8052BEC0.mYSize) >> 1;
+    fn_804291F0(lbl_8053AEAC);
+    lbl_8053AEB0 = lbl_8052BECC.mSndNumTracks != 1 ? OSGetTick() % lbl_8052BECC.mSndNumTracks : 0;
+    if (!fn_80428AC8(0, 0, lbl_8053AEB0)) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 void fn_80428524(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
@@ -390,6 +403,20 @@ BOOL fn_80428858(THPVideoInfo* videoInfo) {
     }
     return FALSE;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_804288A0(const GXRenderModeObj* rmode, s16 x, s16 y, s16 polygonWidth, s16 polygonHeight) {
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState && lbl_8052AAD0.mDispTextureSet != NULL) {
+        fn_80429E08(rmode);
+        fn_80429BE4(lbl_8052AAD0.mDispTextureSet->mYTexture, lbl_8052AAD0.mDispTextureSet->mUTexture,
+                    lbl_8052AAD0.mDispTextureSet->mVTexture, x, y, lbl_8052AAD0.mVideoInfo.mXSize,
+                    lbl_8052AAD0.mVideoInfo.mYSize, polygonWidth, polygonHeight);
+        fn_8042A2CC();
+        return (lbl_8052AAD0.mDispTextureSet->mFrameNumber + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+    }
+    return -1;
+}
+#pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {
     OSMessage textureSet;

@@ -4,11 +4,21 @@
 
 #pragma exceptions on
 
-typedef struct Vec3f {
+#pragma cplusplus on
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f;
+};
 
 typedef struct UnkEntry_800FD498 {
     /* 0x00 */ u8 unk_0x00[0x4];
@@ -81,4 +91,20 @@ static inline void getEntryPos(Vec3f* dst, const UnkStruct_800FD498* self, u8 id
     } else {
         Vec3f_copy(dst, &self->mEntries[idx]->mPos);
     }
+}
+
+Vec3f fn_800FDC70(const UnkStruct_800FD498* self, const Vec3f* pos, s32 frames, u8 idx) {
+    Vec3f step;
+    Vec3f entryPos;
+    f32 distance;
+
+    getEntryPos(&entryPos, self, idx);
+    Vec3f_copy(&step, &entryPos);
+    Vec3f_subFrom(&step, pos);
+    distance = fn_80047090(&step);
+    if (frames != 0) {
+        Vec3f_normalize(&step);
+        Vec3f_scale(&step, distance / frames);
+    }
+    return step;
 }

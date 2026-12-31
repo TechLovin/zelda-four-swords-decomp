@@ -2,6 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+typedef struct UnkStruct_8053AAF8_04_0C_348 {
+    /* 0x000 */ u8 pad_0x000[0x80];
+    /* 0x080 */ u64 unk_0x80; /* bit flags */
+    /* 0x088 */ u8 pad_0x088[0x298];
+} UnkStruct_8053AAF8_04_0C_348; /* size = 0x320; where an entry starts is a guess */
+
 typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x000 */ u8 pad_0x000[0x58];
     /* 0x058 */ s32 unk_0x58;
@@ -79,10 +85,12 @@ void fn_802D7584(UnkStruct_802D7544* self, s32 index, u8 value) {
     }
 }
 
-BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {
-    u16 flags = self->unk_0x131B8[index];
+BOOL fn_802D75BC(UnkStruct_802D7544* self, s32 index) {
+    return (self->unk_0x6768[self->unk_0x18][self->unk_0x14][index / 32] & (1 << (index % 32))) != 0;
+}
 
-    return (flags & mask) != 0;
+BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u32 mask) {
+    return (self->unk_0x131B8[index] & (u16)mask) != 0;
 }
 
 void fn_802D782C(void* self, u8 value) {

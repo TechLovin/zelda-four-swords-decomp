@@ -7104,6 +7104,38 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
     __GXData->bpSent = 0;
 }
 
+void fn_8005E7CC(s32 indStage, u32 texCoord, u32 texMap) {
+    if (texMap == 0xFF) {
+        texMap = 0;
+    }
+    if (texCoord == 0xFF) {
+        texCoord = 0;
+    }
+
+    switch (indStage) {
+    case 0:
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 0, texMap);
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 3, texCoord);
+        break;
+    case 1:
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 6, texMap);
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 9, texCoord);
+        break;
+    case 2:
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 12, texMap);
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 15, texCoord);
+        break;
+    case 3:
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 18, texMap);
+        SET_REG_FIELD(__GXData->indTexOrder, 3, 21, texCoord);
+        break;
+    }
+
+    GX_WRITE_BP_REG(__GXData->indTexOrder);
+    __GXData->dirtyState |= 3;
+    __GXData->bpSent = 0;
+}
+
 void fn_8005E8B8(u8 nIndStages) {
     SET_REG_FIELD(__GXData->genMode, 3, 16, nIndStages);
     __GXData->dirtyState |= 6;
@@ -7923,6 +7955,29 @@ s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length) {
         error = TRKAppendBuffer1_ui8(buffer, bytes[i]);
     }
     return error;
+}
+
+s32 fn_80061458(TRKBuffer* buffer, u64 data) {
+    u8* bigEndianData;
+    u8* byteData;
+    u8 swapBuffer[sizeof(data)];
+
+    if (gTRKBigEndian[0]) {
+        bigEndianData = (u8*)&data;
+    } else {
+        byteData = (u8*)&data;
+        bigEndianData = swapBuffer;
+        bigEndianData[0] = byteData[7];
+        bigEndianData[1] = byteData[6];
+        bigEndianData[2] = byteData[5];
+        bigEndianData[3] = byteData[4];
+        bigEndianData[4] = byteData[3];
+        bigEndianData[5] = byteData[2];
+        bigEndianData[6] = byteData[1];
+        bigEndianData[7] = byteData[0];
+    }
+
+    return TRKAppendBuffer(buffer, bigEndianData, sizeof(data));
 }
 
 s32 fn_80061554(TRKBuffer* buffer, void* data, u32 length) {

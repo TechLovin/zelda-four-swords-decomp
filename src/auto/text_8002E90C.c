@@ -315,6 +315,15 @@ u32 fn_8002F26C(UnkStruct_8002F248* self) {
     return self->unk_0x28;
 }
 
+extern u8 lbl_804919F8[]; /* JASWaveGroup vtable */
+void* fn_80030FD0(void* self, s16 shouldDelete); /* JASWaveArc::~JASWaveArc */
+void fn_80066F08(void* array, void* dtor);       /* __destroy_new_array */
+JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete);
+void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap);
+void* fn_8002F274(JASBNKHeader* header, JKRHeap* heap) {
+    return fn_8002F294(header, heap);
+}
+
 void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap) {
     s32 freeSize;
     void* bank;

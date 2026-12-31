@@ -31,3 +31,32 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F78F4(void* manager, u32 name, s32 prevId); /* next actor id with that name, -1 if none */
 u8 fn_801F6758(const Vec3f* pos, s32 layer, f32 margin); /* outside the layer's box */
+
+static inline u8 isOutsideLayerBox(const UnkActor_80333078* actor, f32 margin) {
+    return fn_801F6758(&actor->mPos, actor->mLayer, margin);
+}
+
+void fn_80333078(UnkActor_80333078* self) {
+    s32 id = -1;
+
+    if (self->unk_0x16C == -1) {
+        return;
+    }
+    while (TRUE) {
+        void* obj;
+        UnkActor_80333078* other;
+
+        id = fn_801F78F4(fn_801F856C(), 'NIWA', id);
+        if (id < 0) {
+            break;
+        }
+        obj = fn_801F666C(fn_801F856C(), id);
+        other = obj;
+        if (other != NULL && other->unk_0x198 != self->unk_0x198 && other->unk_0x16C == self->unk_0x16C) {
+            if (!fn_801F6758(&other->mPos, other->mLayer, lbl_80541EEC) || other->unk_0x0C4 == 1) {
+                self->unk_0x11C = 0;
+                break;
+            }
+        }
+    }
+}

@@ -28,3 +28,14 @@ struct UnkStruct_8043A208 {
     /* 0x1D0 */ u8 unk_0x1D0[0x254 - 0x1D0];
     /* 0x254 */ u8 unk_0x254;
 };
+
+extern "C" void fn_8043A208(UnkStruct_8043A208* self, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    if (self->unk_0x010 != NULL) {
+        self->unk_0x1C0 = arg1;
+        self->unk_0x1C4 = arg2;
+        self->unk_0x1C8 = arg3;
+        self->unk_0x1CC = arg4;
+        self->unk_0x010->unkVirtual_0x24();
+        self->unk_0x254 = 1;
+    }
+}

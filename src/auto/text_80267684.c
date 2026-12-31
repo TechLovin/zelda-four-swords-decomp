@@ -101,6 +101,32 @@ void fn_802678CC(UnkActor* self) {
     }
 }
 
+void fn_80267990(UnkActor* self) {
+    if (self->unk_0x3FB == 1) {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x14F;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x152;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x155;
+        } else {
+            self->unk_0x3C4 = 0x158;
+        }
+        self->unk_0x3C4 += self->unk_0x3F9;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x13F;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x143;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x147;
+        } else {
+            self->unk_0x3C4 = 0x14B;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    }
+}
+
 void fn_80267A54(UnkActor* self) {
     if (self->unk_0x3FB == 0) {
         if (self->unk_0x3DC == 0) {

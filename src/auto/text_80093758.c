@@ -628,6 +628,38 @@ void fn_80095BC8(void) {
 }
 
 #pragma cplusplus on
+extern "C" {
+extern TBox2 lbl_80536C40; /* J2DPane::static_mBounds */
+
+void fn_80095BCC(J2DPane* self, const TBox2& bounds); /* J2DPane::place */
+J2DPane* fn_80096668(J2DPane* self);                  /* J2DPane::getParentPane */
+}
+
+/* J2DPane::move */
+extern "C" void fn_80095E14(J2DPane* self, f32 x, f32 y) {
+    fn_80095BCC(self, TBox2(x, y, x + self->mBounds.getWidth(), y + self->mBounds.getHeight()));
+}
+
+/* J2DPane::add */
+extern "C" void fn_80095E68(J2DPane* self, f32 x, f32 y) {
+    self->mTranslateX += x;
+    self->mTranslateY += y;
+    self->calcMtx();
+}
+
+/* J2DPane::getBounds */
+extern "C" TBox2* fn_80095FB4(J2DPane* self) {
+    lbl_80536C40 = self->mBounds;
+    lbl_80536C40.addPos(self->mTranslateX, self->mTranslateY);
+    J2DPane* parent = fn_80096668(self);
+    if (parent != 0) {
+        lbl_80536C40.addPos(-parent->mBounds.i.x, -parent->mBounds.i.y);
+    }
+    return &lbl_80536C40;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 /* J2DPane::rotate */
 extern "C" void fn_80096094(J2DPane* self, f32 offsetX, f32 offsetY, J2DRotateAxis axis, f32 angle) {
     self->mRotateOffsetX = offsetX;

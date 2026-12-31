@@ -272,8 +272,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        u32 all = 0xFFFFFFFF;
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ all;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -355,6 +354,30 @@ void fn_802D7E34(void* self, s32 index) {
 
 u8 fn_802D7E5C(void* self, u8 index, s32 bit) {
     return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80) != 0;
+}
+
+void fn_802D7EB0(void* self, u8 index, s32 bit, u8 set) {
+    if (set) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 |= 1 << bit;
+    } else {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 &= (1 << bit) ^ 0xFFFFFFFF;
+    }
+}
+
+BOOL fn_802D7F40(UnkStruct_8053AAF8_04_0C* self, s32 bit) {
+    return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08]) != 0;
+}
+
+void fn_802D7F84(UnkStruct_8053AAF8_04_0C* self, s32 bit, u8 set) {
+    if (set) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] |= 1 << bit;
+    } else {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] &= (1 << bit) ^ -1;
+    }
+}
+
+BOOL fn_802D800C(UnkStruct_802D7544* self, s32 bit) {
+    return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14]) != 0;
 }
 
 const char* fn_802D9C1C(UnkStruct_802D9FBC* arg0) {

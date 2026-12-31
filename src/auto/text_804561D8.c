@@ -6,8 +6,17 @@
 #pragma cplusplus on
 
 /* JSystem's JAudio2 types (names inferred from JSystem). */
+struct JAISoundIDInfo {
+    /* 0x0 */ u8 mSectionID;
+    /* 0x1 */ u8 mGroupID;
+    /* 0x2 */ u16 mWaveID;
+};
+
 struct JAISoundID {
-    /* 0x0 */ u32 mId;
+    union {
+        /* 0x0 */ u32 mFull;
+        /* 0x0 */ JAISoundIDInfo mInfo;
+    } mId;
 }; // size 0x4
 
 struct JASSoundParams {

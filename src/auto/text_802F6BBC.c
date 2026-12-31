@@ -28,6 +28,9 @@ static inline UnkBuffer* getBuffer(UnkStruct_802F6BBC* self, s32 index) {
 void fn_802F6BBC(UnkStruct_802F6BBC* self, s32 srcIndex, s32 dstIndex) {
     UnkBuffer* src = getBuffer(self, srcIndex);
     UnkBuffer* dst = getBuffer(self, dstIndex);
+    int i;
 
-    *dst = *src;
+    for (i = 0; i < 0x1000; i++) {
+        dst->unk_0x0000[i] = src->unk_0x0000[i];
+    }
 }

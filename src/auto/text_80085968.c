@@ -237,3 +237,8 @@ void fn_80087ABC(void) {
 
 }
 
+void fn_80088F88(s32 arg0) {
+    extern s32 lbl_8053A8E4;
+    lbl_8053A8E4 = arg0;
+}
+

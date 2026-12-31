@@ -53,30 +53,30 @@ static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
 void fn_802BE8F8(UnkStruct_802BE8F8* arg0) {
     UnkVec pos;
     GXColor color;
+    f32 scale;
 
     if (arg0->unk_0x250 == 0) {
-        if (arg0->unk_0x254 > lbl_80540C10) {
-            arg0->unk_0x254 -= lbl_80540C14;
-            if (arg0->unk_0x254 <= lbl_80540C10) {
-                arg0->unk_0x254 = lbl_80540C10;
+        if (arg0->unk_0x254 > 0.0f) {
+            arg0->unk_0x254 -= 4.0f;
+            if (arg0->unk_0x254 <= 0.0f) {
+                arg0->unk_0x254 = 0.0f;
             }
         } else {
-            arg0->unk_0x254 = lbl_80540C10;
+            arg0->unk_0x254 = 0.0f;
         }
     } else {
-        if (arg0->unk_0x254 < lbl_80540C18) {
-            arg0->unk_0x254 += lbl_80540C14;
+        if (arg0->unk_0x254 < 70.0f) {
+            arg0->unk_0x254 += 4.0f;
         } else {
-            arg0->unk_0x254 = lbl_80540C18;
+            arg0->unk_0x254 = 70.0f;
         }
     }
 
-    pos.x = lbl_80540C1C + arg0->unk_0x00C.x;
-    pos.y = lbl_80540C1C + arg0->unk_0x00C.y;
-    pos.z = lbl_80540C10;
+    scale = arg0->unk_0x254;
+    Vec3f_set(&pos, 8.0f + arg0->unk_0x00C.x, 8.0f + arg0->unk_0x00C.y, 0.0f);
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 0x80;
-    drawShadow(arg0->unk_0x004, &pos, color, arg0->unk_0x254);
+    drawShadow(arg0->unk_0x004, &pos, color, scale);
 }

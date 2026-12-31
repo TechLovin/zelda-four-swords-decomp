@@ -17,9 +17,38 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[16];
 } JASTrackPort; /* size: 0x24 */
 
+/* JSystem's JASSeqReader */
+typedef struct JASSeqReader {
+    /* 0x00 */ u8* mBase;
+    /* 0x04 */ u8* mCurPos;
+    /* 0x08 */ u32 mStackDepth;
+    /* 0x0C */ u8* mReturnAddr[8];
+    /* 0x2C */ u16 mLoopTimer[8];
+} JASSeqReader; /* size: 0x3C */
+
+static inline u32 JASSeqReader_get24(JASSeqReader* reader, s32 offset) {
+    return *(u32*)(reader->mBase + offset - 1) & 0xFFFFFF;
+}
+
+typedef struct JASTrack JASTrack;
+
+/* JSystem's JASSeqParser */
+#pragma cplusplus on
+struct JASSeqParser {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 parse(JASTrack* track);
+    /* 0x10 */ virtual void unkVirtual_0x10(JASTrack* track, u32 arg1, u32 arg2, u32 arg3);
+    /* 0x14 */ virtual void unkVirtual_0x14(JASTrack* track, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+};
+#pragma cplusplus reset
+typedef struct JASSeqParser JASSeqParser;
+
+extern s32 fn_8003607C(JASSeqReader* reader); /* JASSeqReader::loopEnd */
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
-    /* 0x000 */ u8 unk_0x000[0x40];
+    /* 0x000 */ JASSeqReader mReader;
+    /* 0x03C */ JASSeqParser* mParser;
     /* 0x040 */ s32 unk_0x040;
     /* 0x044 */ u32 unk_0x044; /* return position of the running interrupt, 0: none */
     /* 0x048 */ u32 unk_0x048; /* offset of the interrupt table */

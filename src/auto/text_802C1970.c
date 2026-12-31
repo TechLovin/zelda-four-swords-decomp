@@ -30,9 +30,8 @@ typedef struct UnkStruct_802C18BC {
     /* 0x288 */ s32 mTimer;
 } UnkStruct_802C18BC;
 
-extern const f32 lbl_80540C70;
-extern const f32 lbl_80540C74;
-extern const f32 lbl_80540C78;
+extern const f32 lbl_80540C70; /* 15.0f */
+extern const f32 lbl_80540C74; /* 0.0f */
 
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
 u16 fn_80226850(UnkPos* pos, s32 layer); /* the tile at a position */

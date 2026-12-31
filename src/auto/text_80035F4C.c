@@ -147,6 +147,7 @@ s32 fn_8003843C(JASTrack* track);
 s32 fn_80038904(JASTrack* track);
 u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 release);
 void fn_800391E0(void* list);
+JASTrack* fn_800388EC(JASTrack* track); /* JASTrack::getRootTrack */
 
 void fn_80037C8C(JASTrack* track, u16 release);
 

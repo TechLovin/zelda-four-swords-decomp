@@ -6,3 +6,6 @@ typedef struct UnkStruct_8020A008 {
     /* 0x230 */ u32 unk_0x230; // flags
 } UnkStruct_8020A008;
 
+void fn_8020A008(UnkStruct_8020A008* arg0) {
+    arg0->unk_0x230 |= 0x80;
+}

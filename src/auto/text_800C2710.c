@@ -786,7 +786,10 @@ typedef struct J3DTexCoordInfo {
 extern "C" const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
 
 typedef struct J3DTexCoord : public J3DTexCoordInfo {
-    J3DTexCoord() : J3DTexCoordInfo(lbl_80463450[0]) { mTexMtxReg = mTexGenMtx; }
+    J3DTexCoord() {
+        *(J3DTexCoordInfo*)this = lbl_80463450[0];
+        mTexMtxReg = mTexGenMtx;
+    }
     J3DTexCoord(const J3DTexCoordInfo& info) : J3DTexCoordInfo(info) { mTexMtxReg = mTexGenMtx; }
 
     /* mTexMtxReg stays */

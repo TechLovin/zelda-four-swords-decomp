@@ -25,23 +25,23 @@ static inline s32 randomRange(s32 min, s32 max) {
 s16 fn_8021B904(UnkStruct_8021BA30* self, s16 angle, u8 blocked) {
     if (blocked) {
         self->mDriftTimer = 0;
-        self->mDriftDuration = fn_801CD664(21) + 10;
+        self->mDriftDuration = randomRange(10, 30);
         self->mTurnTimer++;
         if (self->mTurnTimer >= self->mTurnDuration) {
             angle += -0x8000;
-            angle += fn_801CD664(0x4001) - 0x2000;
+            angle += randomRange(-0x2000, 0x2000);
             self->mTurnTimer = 0;
-            self->mTurnDuration = fn_801CD664(91) + 30;
+            self->mTurnDuration = randomRange(30, 120);
         }
         self->mAngle = angle;
     } else {
         self->mTurnTimer = 0;
-        self->mTurnDuration = fn_801CD664(91) + 30;
+        self->mTurnDuration = randomRange(30, 120);
         self->mDriftTimer++;
         if (self->mDriftTimer >= self->mDriftDuration) {
-            self->mAngle += fn_801CD664(0x8001) - 0x4000;
+            self->mAngle += randomRange(-0x4000, 0x4000);
             self->mDriftTimer = 0;
-            self->mDriftDuration = fn_801CD664(21) + 10;
+            self->mDriftDuration = randomRange(10, 30);
         }
         fn_801CD930(&angle, self->mAngle, 0x200);
     }

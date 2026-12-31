@@ -381,10 +381,29 @@ typedef struct GXRenderModeObj {
     /* 0x6 */ u16 efbHeight;
 } GXRenderModeObj; /* only the start is known */
 
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x00[0x20];
+} OSMessageQueue; // size 0x20
+
 typedef struct JUTVideo {
-    /* 0x0 */ void* vtable;
-    /* 0x4 */ GXRenderModeObj* mRenderMode;
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ GXRenderModeObj* mRenderMode;
+    /* 0x08 */ u8 unk_0x08[0x30];
+    /* 0x38 */ OSMessageQueue mMessageQueue;
 } JUTVideo; /* only the start is known */
+
+s64 OSGetTime(void);
+s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSReceiveMessage */
+u32 fn_8004D140(void);                                                 /* VIGetRetraceCount */
+void fn_800E5AB4(JFWDisplay* self, s64 time);                          /* JFWDisplay::threadSleep */
+
+extern JFWDisplay* lbl_8053AA48; /* JFWDisplay::sManager */
+extern s64 lbl_8053AA58;         /* waitForTick: nextTick */
+extern s8 lbl_8053AA60;          /* its guard */
+extern u32 lbl_8053AA64;         /* waitForTick: nextCount */
+extern s8 lbl_8053AA68;          /* its guard */
 
 extern JSUPtrList lbl_80539BA0; /* JFWAlarm::sList */
 extern GXTexObj lbl_804BA5D4;   /* clear_z_tobj */

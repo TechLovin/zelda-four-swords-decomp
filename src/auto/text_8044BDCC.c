@@ -14,3 +14,16 @@ typedef struct UnkClass_8053AF30 {
 
 extern u8 lbl_804B1D10[]; /* vtable */
 extern UnkClass_8053AF30* lbl_8053AF30;
+
+UnkClass_8053AF30* fn_8044BDCC(UnkClass_8053AF30* self) {
+    self->vtable = lbl_804B1D10;
+    lbl_8053AF30 = self;
+    self->unk_0x4 = 0;
+    self->unk_0x8 = 0;
+    self->unk_0xC = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x15 = 0xFF;
+    self->unk_0x16 = 0;
+    return self;
+}

@@ -209,6 +209,25 @@ JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_80085CB8(JKRUnitHeap* self) {
+    u8* bitmap = self->mBitmap;
+    s32 i;
+
+    for (i = 0; i < (s32)self->mUnitCount / 8; i++) {
+        *bitmap++ = 0;
+    }
+    if (self->mUnitCount & 7) {
+        *bitmap = 0;
+        for (i = self->mUnitCount & 7; i < 8; i++) {
+            *bitmap |= lbl_8053B770[i];
+        }
+        bitmap++;
+    }
+    while ((u32)bitmap & 3) {
+        *bitmap++ = 0xFF;
+    }
+}
+
 s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
     u32 wordCount;
     u32 used;
@@ -231,9 +250,10 @@ s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
             }
         }
     } else {
-        wordCount = (self->mUnitCount + 31) / 32;
-        word = (u32*)self->mBitmap + wordCount - 1;
-        for (i = wordCount - 1; i >= 0; i--, word--) {
+        u32* bitmap = self->mBitmap;
+
+        word = bitmap + (self->mUnitCount + 31) / 32 - 1;
+        for (i = (self->mUnitCount + 31) / 32 - 1; i >= 0; i--, word--) {
             used = *word;
             if (used != 0xFFFF) {
                 for (bit = 31; bit >= 0; bit--) {

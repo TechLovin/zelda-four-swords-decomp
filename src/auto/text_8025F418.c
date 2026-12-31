@@ -9,3 +9,10 @@ typedef struct UnkPlayer {
     /* 0xD6C */ u8 unk_0xD6C[0xD70 - 0xD6C];
     /* 0xD70 */ s32 unk_0xD70; /* 0-3 when valid */
 } UnkPlayer;
+
+u8 fn_8025F418(UnkPlayer* player) {
+    if (player->unk_0xD70 >= 0 && player->unk_0xD70 < 4 && player->unk_0xD64 == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}

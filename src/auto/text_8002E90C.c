@@ -194,7 +194,7 @@ extern "C" JASWaveGroup* fn_8002EC34(JASWaveGroup* self, s16 shouldDelete) {
     return self;
 }
 
-JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
+extern "C" JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     if (self != NULL) {
         if (self != NULL) {
             self->vtable = lbl_804919D0;

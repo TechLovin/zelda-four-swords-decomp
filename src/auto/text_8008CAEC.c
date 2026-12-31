@@ -447,6 +447,16 @@ void fn_8008D424(JUTGamePad* self) {
     }
 }
 
+void fn_8008D4CC(JUTGamePad* self, s64 holdTime) {
+    if (holdTime >= lbl_8053A948) {
+        lbl_8053A951 = TRUE;
+        lbl_8053A954 = self->mPortNum;
+        if (lbl_8053A93C != NULL) {
+            lbl_8053A93C(self->mPortNum, lbl_8053A940);
+        }
+    }
+}
+
 void fn_8008D864(void) {
     if (!lbl_8053A951) {
         if (fn_80044474()) {

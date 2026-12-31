@@ -15,3 +15,7 @@ typedef struct UnkStruct_804595E4 {
 
 s32 fn_8002A5A4(JASAudioReseter* self, u32 fadeCount, u8 stopThread);
 
+void fn_804595E4(UnkStruct_804595E4* self, u8 stopThread) {
+    fn_8002A5A4(self->mAudioReseter, 5, stopThread);
+    self->unk_0x7C = 1;
+}

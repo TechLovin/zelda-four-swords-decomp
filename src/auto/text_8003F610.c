@@ -569,6 +569,11 @@ VITiming* fn_8004BAD8(VITVMode mode) {
     return NULL;
 }
 
+s32 fn_8004D0B4(void) {
+    extern s32 lbl_8053A5B8;
+    return lbl_8053A5B8;
+}
+
 void fn_80051A18(void) {
 
 }

@@ -620,7 +620,11 @@ typedef struct J2DIndTexOrderInfo {
     }
 } J2DIndTexOrderInfo;
 
+extern "C" const J2DIndTexOrderInfo lbl_8053BAFC; /* j2dDefaultIndTexOrderInfo */
+
 typedef struct J2DIndTexOrder : public J2DIndTexOrderInfo {
+    J2DIndTexOrder() { J2DIndTexOrderInfo::operator=(lbl_8053BAFC); }
+    J2DIndTexOrder(const J2DIndTexOrderInfo& info) { J2DIndTexOrderInfo::operator=(info); }
 } J2DIndTexOrder;
 
 typedef struct J2DIndTexMtxInfo {

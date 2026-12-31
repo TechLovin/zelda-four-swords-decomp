@@ -365,25 +365,13 @@ static inline bool TControl_isReady_update(const TControl* self) {
     return self->unk_0x18 != 0 && self->mSequenceProcessor != 0;
 }
 
-static inline const u32* TResourceInfoBlock_getEntry(const TResourceInfoBlock* self, u16 index) {
-    if (index < self->mEntryNum) {
-        return (const u32*)((const u8*)self + index * self->mEntrySize + 0x10);
-    }
-    return 0;
-}
-
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);
 
     if (resource == 0) {
         return 0;
     }
-    return TResourceInfoBlock_getEntry((const TResourceInfoBlock*)resource->mInfo, index);
-}
-
-static inline void TControl_setMessageIndex(TControl* self, u16 index, const TResource* resource) {
-    self->mMessageIndex = index;
-    self->unk_0x10 = (void*)resource;
+    return TResource_getMessageEntry(resource, index);
 }
 #pragma cplusplus reset
 
@@ -3266,9 +3254,18 @@ extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageTex
 /* text of a message in the cached resource */
 extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
     const TResource* resource = self->getResourceCache();
-    const u32* entry = TResource_getMessageEntry(resource, index);
+    const TResourceInfoBlock* info = (const TResourceInfoBlock*)resource->mInfo;
+    const u32* entry;
 
-    return entry == 0 ? 0 : TResource_getMessageText(resource, entry);
+    if (index < info->mEntryNum) {
+        entry = (const u32*)(TResourceInfoBlock_getContent(info) + index * info->mEntrySize);
+    } else {
+        entry = 0;
+    }
+    if (entry == 0) {
+        return 0;
+    }
+    return TResource_getMessageText(resource, entry);
 }
 
 #pragma auto_inline off
@@ -3289,9 +3286,8 @@ extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
 }
 
 extern "C" const char* fn_80077D7C(TProcessor* self, u32 code) {
-    u16 groupID = code >> 16;
-    u16 index = code;
-    const u32* entry = self->getMessageEntry(groupID, index);
+    const TResource* resource = self->getResource_groupID(code >> 16);
+    const u32* entry = resource == 0 ? 0 : TResource_getMessageEntry(resource, code);
 
     if (entry == 0) {
         return 0;
@@ -3636,7 +3632,8 @@ extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 gro
         return false;
     }
     self->mMessageCode = groupID;
-    TControl_setMessageIndex(self, index, processor->getResourceCache());
+    self->mMessageIndex = index;
+    self->unk_0x10 = processor->getResourceCache();
     self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
     self->unk_0x20 = self->unk_0x18;
     self->unk_0x24 = 0;

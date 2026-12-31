@@ -18,3 +18,11 @@ void fn_80284DD0(UnkPlayer* player) {
     player->unk_0x458 = 0;
     player->unk_0xDA4 = -1;
 }
+
+void fn_80284DE4(UnkPlayer* player) {
+    player->unk_0xD94 = -1;
+    player->unk_0xD9C = -1;
+    player->unk_0xD98 = 0;
+    player->unk_0x1170 = 60;
+}
+

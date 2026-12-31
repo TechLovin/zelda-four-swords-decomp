@@ -45,3 +45,34 @@ void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 
 static inline s32 getCount(const UnkManager_803D6BDC* self) { return self->mCount; }
+
+void fn_803D6BDC(UnkStruct_803D6BDC* self) {
+    if (fn_80239F10()) {
+        s32 i;
+        s32 count;
+        s32 j;
+
+        for (i = 0; i < 4; i++) {
+            if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && !fn_80236B50(i)) {
+                self->unk_0x234 = i;
+            }
+        }
+        if (self->unk_0x234 >= 0) {
+            lbl_80529DEC.unk_0x1A8 = self->unk_0x234;
+        } else {
+            lbl_80529DEC.unk_0x1A8 = 4;
+        }
+
+        count = getCount(fn_801F856C());
+        for (j = 0; j < count; j++) {
+            UnkActor_803D6BDC* actor = fn_801F856C()->mActors[j];
+
+            if (actor != NULL && actor->unk_0x1A0 == 'SWEV') {
+                fn_802B3A48(actor);
+            }
+        }
+        fn_802D7440(fn_802D6A9C(), 0);
+        lbl_80529DEC.unk_0x240 = 1;
+        self->unk_0x230 = 1;
+    }
+}

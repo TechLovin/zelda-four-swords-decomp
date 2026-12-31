@@ -27,9 +27,6 @@ class UnkClass_80454DEC {
 public:
     UnkClass_80454DEC() { fn_80454DEC(this); }
 
-    void* operator new(u32 size) { return fn_80084370(size); }
-    void operator delete(void* ptr) { dtor_80084580(ptr); }
-
     /* 0x00 */ u8 unk_0x00[0x5C];
 }; // size 0x5C
 

@@ -19,4 +19,4 @@ void __destroy_global_chain(void) {
     }
 }
 
-__declspec(section ".dtors") extern void (*const __destroy_global_chain_reference)(void) = __destroy_global_chain;
+__declspec(section ".dtors") static void (*const __destroy_global_chain_reference)(void) = __destroy_global_chain;

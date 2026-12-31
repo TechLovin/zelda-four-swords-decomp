@@ -15,3 +15,13 @@ typedef struct UnkEmitterManager_8013C8CC {
 } UnkEmitterManager_8013C8CC;
 
 void fn_800EB7B8(JPABaseEmitter* self); // JPABaseEmitter::deleteAllParticle
+
+void fn_8013C8CC(UnkEmitterManager_8013C8CC* self) {
+    s32 i;
+
+    for (i = 0; i < self->mEmitterCount; i++) {
+        if (self->mEmitterIds[i] == 0x349 || self->mEmitterIds[i] == 0x34A || self->mEmitterIds[i] == 0x34B) {
+            fn_800EB7B8(self->mEmitters[i]);
+        }
+    }
+}

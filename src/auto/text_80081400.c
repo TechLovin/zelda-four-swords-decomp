@@ -392,8 +392,8 @@ CMemBlock* fn_80082DF0(void* ptr) {
 }
 
 void fn_80082E0C(JKRExpHeap* self, HeapState* state, u32 id) {
-    CMemBlock* block;
     u32 checkCode;
+    CMemBlock* block;
 
     state->mId = id;
     if (id <= 0xFF) {

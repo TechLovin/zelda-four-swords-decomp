@@ -99,11 +99,9 @@ public:
 class JAISeMgr;
 
 extern "C" {
-extern JAISoundInfo* lbl_8053A294; /* JAISoundInfo's global instance */
-extern JAISeMgr* lbl_8053A29C;     /* JAISeMgr's global instance */
+extern JAISeMgr* lbl_8053A29C; /* JAISeMgr's global instance */
 
 bool fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* position);
-void fn_800256C8(JAISound* self, u32 fadeCount);
 }
 
 class JAISoundStarter {

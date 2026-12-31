@@ -32,7 +32,78 @@ typedef struct CStick {
     /* 0x4 */ f32 mPosY;
     /* 0x8 */ f32 mValue;
     /* 0xC */ s16 mAngle;
-} CStick;
+    /* 0xE */ u8 unk_0xE;
+    /* 0xF */ u8 unk_0xF;
+} CStick; // size 0x10
+
+/* JUTGamePad::CRumble */
+typedef struct CRumble {
+    /* 0x00 */ u32 unk_0x0[5];
+} CRumble; // size 0x14
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JKRDisposer {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ struct JKRHeap* mHeap;
+    /* 0x08 */ JSUPtrLink mLink;
+} JKRDisposer; // size 0x18
+
+typedef struct JUTGamePad {
+    /* 0x00 */ JKRDisposer mDisposer;
+    /* 0x18 */ CButton mButton;
+    /* 0x48 */ CStick mMainStick;
+    /* 0x58 */ CStick mSubStick;
+    /* 0x68 */ CRumble mRumble;
+    /* 0x7C */ s16 mPortNum;
+    /* 0x7E */ u8 mErrorStatus;
+    /* 0x80 */ JSUPtrLink mLink;
+    /* 0x90 */ void* mPadRecord;
+    /* 0x94 */ void* mPadReplay;
+    /* 0x98 */ u8 mResetHeld; /* the reset buttons are being held since mResetTime */
+    /* 0xA0 */ s64 mResetTime;
+    /* 0xA8 */ u8 unk_0xA8;
+} JUTGamePad; // size 0xB0
+
+JKRDisposer* fn_8007E6F4(JKRDisposer* self);               /* JKRDisposer::JKRDisposer */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);   /* JSUPtrLink::JSUPtrLink */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);        /* JSUPtrList::append */
+void fn_8008D0D4(void);                                    /* JUTGamePad::initList */
+void fn_8008D148(JUTGamePad* self);                        /* JUTGamePad::clearForReset */
+void fn_8008D538(JUTGamePad* self);                        /* JUTGamePad::update */
+void fn_8008D910(CButton* self);                           /* JUTGamePad::CButton::clear */
+void fn_8008DADC(CStick* self);                            /* JUTGamePad::CStick::clear */
+void fn_8008DE64(CRumble* self, JUTGamePad* pad);          /* JUTGamePad::CRumble::clear */
+
+extern u8 lbl_80499490[];       /* JUTGamePad's vtable */
+extern JSUPtrList lbl_8052E8A0; /* JUTGamePad::mPadList */
+extern u8 lbl_8053A924[4];      /* JUTGamePad::mPadAssign */
+
+#pragma cplusplus on
+class JUTFont {
+public:
+    /* 0x08 */ virtual ~JUTFont();
+    /* 0x0C */ virtual void setGX();
+    /* 0x10 */ virtual void setGX(const void* color1, const void* color2);
+    /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
+    /* 0x18 */ virtual int getLeading() const;
+    /* 0x1C */ virtual int getAscent() const;
+    /* 0x20 */ virtual int getDescent() const;
+    /* 0x24 */ virtual int getHeight() const;
+    /* 0x28 */ virtual int getWidth() const;
+};
+#pragma cplusplus reset
 
 typedef void (*ResetCallback)(s32 port, void* arg);
 

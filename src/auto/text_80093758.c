@@ -243,6 +243,12 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
+extern "C" {
+extern u8 lbl_80499590[]; /* J2DPane vtable */
+
+void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds); /* J2DPane::initialize */
+}
+
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
 

@@ -294,6 +294,17 @@ J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
     return self;
 }
 
+extern u8 lbl_8049A4D0[];
+void* fn_800BEA24(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049A4D0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800BEB30(s32 flags) {
     if (flags != 0) {
         return 0x7C;

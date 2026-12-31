@@ -1504,7 +1504,7 @@ J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* block);
 struct J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, void* vtxDescList); /* J3DShapeFactory::create */
 void fn_800CEA1C(J3DShapeFactory* self, u32 count); /* J3DShapeFactory::allocVcdVatCmdBuffer */
 
-static inline void* J3DShapeFactory_getVtxDescList(const J3DShapeFactory* self, u16 shapeNo) {
+static inline void* J3DShapeFactory_getVtxDescList(const J3DShapeFactory* self, s32 shapeNo) {
     return (u8*)self->mpVtxDescList + self->mpShapeInitData[self->mpIndexTable[shapeNo]].mVtxDescListIndex;
 }
 
@@ -3848,6 +3848,38 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
+    J3DShapeFactory factory;
+    J3DShapeTable* shapeTable = self->mpModelData->getShapeTable();
+    JUTNameTab* nameTab;
+    const J3DModelHierarchy* hierarchy;
+    void* vtxDescList;
+
+    self->mpShapeBlock = (void*)block;
+    fn_800CE43C(&factory, block);
+    shapeTable->mShapeNum = block->mShapeNum;
+    if (block->mNameTabOffset != 0) {
+        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != 0) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+        }
+        shapeTable->mShapeName = nameTab;
+    } else {
+        shapeTable->mShapeName = 0;
+    }
+    shapeTable->mShapeNodePointer = (J3DShape**)fn_80084478(shapeTable->mShapeNum * sizeof(J3DShape*));
+    fn_800CEA1C(&factory, shapeTable->mShapeNum);
+    vtxDescList = 0;
+    for (hierarchy = self->mpModelData->getHierarchy(); hierarchy->mType != 0; hierarchy++) {
+        if (hierarchy->mType == 0x12) {
+            shapeTable->mShapeNodePointer[hierarchy->mValue] = fn_800CE4EC(&factory, hierarchy->mValue, flags, vtxDescList);
+            vtxDescList = J3DShapeFactory_getVtxDescList(&factory, hierarchy->mValue);
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800CD764(J3DModelLoader* __restrict const self, const J3DTextureBlock* __restrict const block) {
     const u16 num = block->mTextureNum;
     ResTIMG* const res = (ResTIMG*)fn_800CE1BC(block, block->mTextureResOffset);
@@ -5083,7 +5115,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        self->mTevColor[i] = lbl_8053BBBC;
+        (GXColorS10&)self->mTevColor[i] = lbl_8053BBBC;
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

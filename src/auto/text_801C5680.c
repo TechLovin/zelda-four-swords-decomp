@@ -32,3 +32,24 @@ void dtor_80214F9C(void* self, s16 shouldDelete);
 UnkStruct_801C1440* fn_801C0D70(void); /* returns the lbl_804C7E70 singleton */
 void fn_801C1440(UnkStruct_801C1440* self, s32 value);
 
+UnkObject_801C5680* fn_801C5680(UnkObject_801C5680* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A43E8;
+        fn_801C1440(fn_801C0D70(), self->unk_0x198);
+        dtor_80214F9C(self->unk_0x4EC, -1);
+        if (self != NULL) {
+            self->vtable = lbl_804A46F4;
+            if (self != NULL) {
+                self->vtable = lbl_804A4808;
+                if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                    self->unk_0x270.vtable = lbl_8049CC34;
+                }
+                dtor_801F593C(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

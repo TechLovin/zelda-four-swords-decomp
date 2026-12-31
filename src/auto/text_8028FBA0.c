@@ -24,3 +24,19 @@ typedef struct UnkPlayer {
 extern const f32 lbl_805405A8;
 
 u8 fn_80290070(UnkPlayer* player, s32 arg1, Vec3f* arg2, Vec3f* arg3, s32 arg4);
+
+u8 fn_8028FBA0(UnkPlayer* self) {
+    Vec3f pos;
+
+    pos.x = self->unk_0xCB0.x;
+    pos.y = self->unk_0xCB0.y;
+    pos.z = self->unk_0xCB0.z;
+    if (self->unk_0xCF2 == 0) {
+        pos.y -= lbl_805405A8;
+    }
+    if (fn_80290070(self, 0, &self->unk_0x8, &pos, 5)) {
+        self->unk_0xBDC = 0;
+        return 1;
+    }
+    return 0;
+}

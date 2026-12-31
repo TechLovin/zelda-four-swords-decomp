@@ -2,14 +2,15 @@
 #include "common.h"
 
 #pragma push
-#pragma optimize_for_size on
+#pragma optimization_level 1
 u8 fn_803006E8(u32 data) {
     u32 crc = 0;
+    u32 mask;
     u32 i;
 
-    for (i = 0x80; i != 0; i >>= 1) {
+    for (mask = 0x80; mask != 0; mask >>= 1) {
         crc <<= 1;
-        if (data & i) {
+        if (data & mask) {
             if (crc & 0x100) {
                 crc ^= 0xCC;
             } else {
@@ -20,9 +21,9 @@ u8 fn_803006E8(u32 data) {
         }
     }
     data >>= 8;
-    for (i = 0x80; i != 0; i >>= 1) {
+    for (mask = 0x80; mask != 0; mask >>= 1) {
         crc <<= 1;
-        if (data & i) {
+        if (data & mask) {
             if (crc & 0x100) {
                 crc ^= 0xCC;
             } else {

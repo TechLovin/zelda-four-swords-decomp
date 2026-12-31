@@ -12,3 +12,11 @@ typedef struct UnkActor {
 void* fn_801C0D70(void);
 void fn_801C1374(void* self, u8 arg1);
 void fn_801F4F28(void* self);
+
+void fn_801C27F0(UnkActor* self) {
+    BOOL flag = (self->unk_0x230 & 0x8000000) != 0;
+    void* manager = fn_801C0D70();
+
+    fn_801C1374(manager, flag);
+    fn_801F4F28(self);
+}

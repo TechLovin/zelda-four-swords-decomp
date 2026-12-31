@@ -1066,7 +1066,7 @@ void fn_80092748(JUTTexture* self) {
 #pragma cplusplus on
 void fn_80092798(JUTTexture* self) {
     BOOL mipmap = self->mTexInfo->mipmapEnabled > 0;
-    const u8* image = (const u8*)self->mTexInfo;
+    u8* image = (u8*)self->mTexInfo;
 
     image += self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20;
     fn_8005D6E0(self->mTexObj, image, self->mTexInfo->width, self->mTexInfo->height,

@@ -1335,3 +1335,18 @@ J3DIndTexCoordScale* fn_800DF620(J3DIndBlockFull* block, u32 idx) {
     return &block->mIndTexCoordScale[idx];
 }
 
+J3DIndBlockFull* fn_800DF634(J3DIndBlockFull* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B8E4;
+        fn_80066F84(self->mIndTexCoordScale, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
+        fn_80066F84(self->mIndTexMtx, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
+        if (self != NULL) {
+            self->vtable = lbl_8049A598;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

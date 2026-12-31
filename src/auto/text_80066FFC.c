@@ -4,7 +4,7 @@
 
 #pragma exceptions on
 #pragma cplusplus on
-#pragma defer_codegen on
+#pragma optimize_for_size on
 
 typedef void* ConstructorDestructor;
 

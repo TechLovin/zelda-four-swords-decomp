@@ -47,3 +47,16 @@ BOOL fn_801E1CF8(UnkActor_801E1CF8* self) {
     }
     return result;
 }
+
+BOOL fn_801E1D7C(UnkActor_801E1CF8* self) {
+    BOOL result = FALSE;
+
+    switch (self->unk_0x248) {
+        case 11:
+        case 12:
+            result = TRUE;
+            break;
+    }
+    return result;
+}
+

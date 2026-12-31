@@ -2862,6 +2862,7 @@ u16 fn_800425E0(void) {
     return lbl_80539C18;
 }
 
+#pragma auto_inline off /* OSInterrupt.c: other SDK files call this */
 __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler) {
     __OSInterruptHandler oldHandler;
 
@@ -2869,6 +2870,7 @@ __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler
     InterruptHandlerTable_8053A430[interrupt] = handler;
     return oldHandler;
 }
+#pragma auto_inline reset
 
 __OSInterruptHandler fn_800426A0(s16 interrupt) {
     return InterruptHandlerTable_8053A430[interrupt];
@@ -3792,6 +3794,65 @@ void fn_80045CA4(OSThread* thread) {
     fn_80046228(&thread->queueJoin);
     OSRestoreInterrupts(enabled);
 }
+
+#pragma auto_inline off
+s32 fn_80045FCC(OSThread* thread) {
+    BOOL enabled;
+    s32 suspendCount;
+    OSThread* next;
+    OSThread* prev;
+    OSThread* tail;
+
+    enabled = OSDisableInterrupts();
+    suspendCount = thread->suspend++;
+    if (suspendCount == 0) {
+        switch (thread->state) {
+        case OS_THREAD_STATE_RUNNING:
+            RunQueueHint_8053A48C = TRUE;
+            thread->state = OS_THREAD_STATE_READY;
+            break;
+        case OS_THREAD_STATE_READY:
+            fn_800452D4(thread);
+            break;
+        case OS_THREAD_STATE_WAITING:
+            next = thread->link.next;
+            prev = thread->link.prev;
+            if (next == NULL) {
+                thread->queue->tail = prev;
+            } else {
+                next->link.prev = prev;
+            }
+            if (prev == NULL) {
+                thread->queue->head = next;
+            } else {
+                prev->link.next = next;
+            }
+
+            thread->priority = 32;
+            tail = thread->queue->tail;
+            if (tail == NULL) {
+                thread->queue->head = thread;
+            } else {
+                tail->link.next = thread;
+            }
+            thread->link.prev = tail;
+            thread->link.next = NULL;
+            thread->queue->tail = thread;
+
+            if (thread->mutex != NULL) {
+                UpdatePriority(thread->mutex->thread);
+            }
+            break;
+        }
+
+        if (RunQueueHint_8053A48C) {
+            SelectThread(FALSE);
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return suspendCount;
+}
+#pragma auto_inline reset
 
 void fn_8004613C(OSThreadQueue* queue) {
     BOOL enabled = OSDisableInterrupts();
@@ -6111,6 +6172,7 @@ u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
 
+#pragma auto_inline off
 void fn_8004F908(u8* stack) {
     if (lbl_8053A608 == TRUE) {
         return;
@@ -6125,8 +6187,8 @@ void fn_8004F908(u8* stack) {
     lbl_8053A630 = OSNanosecondsToTicks(3000);
 
     __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
-    fn_8004F8DC(0);
-    fn_8004F8B0(0);
+    AISetStreamVolRight(0);
+    AISetStreamVolLeft(0);
     __AIRegs[3] = 0;
 
     fn_8004F7CC(1);
@@ -6143,8 +6205,7 @@ void fn_8004F908(u8* stack) {
 
     lbl_8053A608 = TRUE;
 }
-
-#pragma dont_inline on
+#pragma auto_inline reset
 void fn_8004FA74(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
 
@@ -7981,6 +8042,58 @@ s32 fn_80057EBC(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset) {
     return fn_80053480(fileInfo->chan);
 }
 
+#pragma dont_inline on
+void fn_80057F04(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    u16* fat;
+    CARDDir* dir;
+    CARDDir* ent;
+    CARDFileInfo* fileInfo;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    fileInfo = card->fileInfo;
+    if (fileInfo->length < 0) {
+        result = CARD_RESULT_CANCELED;
+        goto error;
+    }
+
+    fileInfo->length -= card->sectorSize;
+    if (fileInfo->length <= 0) {
+        dir = fn_80054DB0(card);
+        ent = &dir[fileInfo->fileNo];
+        ent->time = (u32)(OSGetTime() / OS_TIMER_CLOCK);
+        callback = card->apiCallback;
+        card->apiCallback = NULL;
+        result = fn_80054F50(chan, callback);
+    } else {
+        fat = fn_80054A48(card);
+        fileInfo->offset += card->sectorSize;
+        fileInfo->iBlock = fat[fileInfo->iBlock];
+        if (!CARDIsValidBlockNo(card, fileInfo->iBlock)) {
+            result = CARD_RESULT_BROKEN;
+            goto error;
+        }
+        result = fn_80053048(chan, card->sectorSize * (u32)fileInfo->iBlock, fn_80058074);
+    }
+
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    fn_800532CC(card, result);
+    callback(chan, result);
+}
+#pragma dont_inline reset
+
 void fn_80058074(s32 chan, s32 result) {
     CARDControl* card;
     CARDCallback callback;
@@ -9021,6 +9134,7 @@ void fn_8005CDF4(s32 gamma) {
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
 }
 
+#pragma peephole off
 void fn_8005CE08(void* dest, u8 clear) {
     u32 reg;
     u32 tempPeCtrl;
@@ -9070,7 +9184,7 @@ void fn_8005CE08(void* dest, u8 clear) {
     }
     __GXData->bpSent = 0;
 }
-
+#pragma peephole reset
 void fn_8005D0FC(void) {
     u32 reg;
 

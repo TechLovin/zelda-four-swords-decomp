@@ -4523,6 +4523,45 @@ static inline DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
     return tmp;
 }
 
+extern DVDCommandBlock* __DVDPopWaitingQueue(void);
+
+static inline void DVDPause(void) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    PauseFlag_8053A514 = TRUE;
+    if (executing_8053A508 == NULL) {
+        PausingFlag_8053A518 = TRUE;
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+static inline BOOL DVDCancelAllAsync(DVDCBCallback callback) {
+    BOOL enabled;
+    DVDCommandBlock* p;
+    BOOL retVal;
+
+    enabled = OSDisableInterrupts();
+    DVDPause();
+
+    while ((p = __DVDPopWaitingQueue()) != NULL) {
+        fn_8004AB44(p, NULL);
+    }
+
+    if (executing_8053A508) {
+        retVal = fn_8004AB44(executing_8053A508, callback);
+    } else {
+        retVal = TRUE;
+        if (callback) {
+            callback(0, NULL);
+        }
+    }
+
+    fn_8004AAF4(); // DVDResume
+    OSRestoreInterrupts(enabled);
+    return retVal;
+}
+
 s32 fn_8004AE90(void) {
     return 0x80000000;
 }
@@ -5896,6 +5935,37 @@ void fn_80052B34(s32 chan, s32 result) {
     }
 }
 
+extern BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, void (*callback)(s32 chan, OSContext* context));
+s32 fn_80052F2C(s32 chan, CARDCallback callback) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    s32 result;
+
+    card->cmd[0] = 0xF2;
+    card->cmd[1] = (card->addr >> 17) & 0x7F;
+    card->cmd[2] = (card->addr >> 9) & 0xFF;
+    card->cmd[3] = (card->addr >> 7) & 0x03;
+    card->cmd[4] = card->addr & 0x7F;
+    card->cmdlen = 5;
+    card->mode = 1;
+    card->retry = 3;
+
+    result = fn_80052C44(chan, NULL, callback);
+    if (result == CARD_RESULT_BUSY) {
+        result = CARD_RESULT_READY;
+    } else if (result >= 0) {
+        if (!fn_80071F64(chan, card->cmd, card->cmdlen, 1) ||
+            !EXIDma(chan, card->buffer, CARD_PAGE_SIZE, card->mode, fn_800524DC)) {
+            card->exiCallback = NULL;
+            EXIDeselect(chan);
+            EXIUnlock(chan);
+            result = CARD_RESULT_NOCARD;
+        } else {
+            result = CARD_RESULT_READY;
+        }
+    }
+    return result;
+}
+
 #pragma dont_inline reset
 
 s32 fn_80053048(s32 chan, u32 addr, CARDCallback callback) {
@@ -6227,6 +6297,58 @@ error:
         callback(chan, result);
     }
 }
+
+extern s32 fn_80054D04(s32 chan, u16* fat, CARDCallback callback);
+#pragma dont_inline on
+s32 fn_80054BEC(s32 chan, u32 cBlock, CARDCallback callback) {
+    CARDControl* card;
+    u16* fat;
+    u16 iBlock;
+    u16 startBlock;
+    u16 prevBlock;
+    u16 count;
+
+    card = &lbl_804B5BA0[chan];
+    if (!card->attached) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    fat = card->currentFat;
+    if (fat[CARD_FAT_FREEBLOCKS] < cBlock) {
+        return CARD_RESULT_INSSPACE;
+    }
+
+    fat[CARD_FAT_FREEBLOCKS] -= cBlock;
+    startBlock = 0xFFFF;
+    iBlock = fat[CARD_FAT_LASTSLOT];
+    count = 0;
+    while (0 < cBlock) {
+        if (card->cBlock - CARD_NUM_SYSTEM_BLOCK < ++count) {
+            return CARD_RESULT_BROKEN;
+        }
+
+        iBlock++;
+        if (!CARDIsValidBlockNo(card, iBlock)) {
+            iBlock = CARD_NUM_SYSTEM_BLOCK;
+        }
+
+        if (fat[iBlock] == CARD_FAT_AVAIL) {
+            if (startBlock == 0xFFFF) {
+                startBlock = iBlock;
+            } else {
+                fat[prevBlock] = iBlock;
+            }
+            prevBlock = iBlock;
+            fat[iBlock] = 0xFFFF;
+            --cBlock;
+        }
+    }
+    fat[CARD_FAT_LASTSLOT] = iBlock;
+    card->startBlock = startBlock;
+
+    return fn_80054D04(chan, fat, callback);
+}
+#pragma dont_inline reset
 
 s32 fn_80054D04(s32 chan, u16* fat, CARDCallback callback) {
     CARDControl* card;

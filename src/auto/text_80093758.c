@@ -703,7 +703,12 @@ extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
         while (iter != self->mPaneTree.getEndChild()) {
             delete (iter++).getObject();
         }
-        self->mPaneTree.destroy();
+        if (&self->mPaneTree != 0) {
+            if (&self->mPaneTree.mObject != 0) {
+                fn_80086E44((JSUPtrLink*)&self->mPaneTree.mObject, 0);
+            }
+            self->mPaneTree.JSUPtrList::destroy();
+        }
         if (flag > 0) {
             dtor_80084580(self);
         }

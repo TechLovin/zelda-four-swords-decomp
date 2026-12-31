@@ -332,6 +332,14 @@ s32 fn_800A7184(void) {
     return 0;
 }
 
+J2DIndTevStage* fn_800A7298(J2DIndTevStage* self) {
+    J2DIndTevStageInfo info = lbl_80463264;
+    self->mFlags = (info.mIndStage << 0) | (info.mIndFormat << 2) | (info.mBiasSel << 4) | (info.mWrapS << 8) |
+                   (info.mWrapT << 11) | (info.mMtxSel << 16) | (info.mPrev << 20) | (info.mLod << 21) |
+                   (info.mAlphaSel << 22);
+    return self;
+}
+
 void fn_800A7338(void) {
 
 }
@@ -548,6 +556,11 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
     self->mTevColor[index].b = color->b;
     self->mTevColor[index].a = color->a;
 }
+
+u32 fn_800AEBF4(void) {
+    return 'TVB1';
+}
+
 #pragma cplusplus reset
 
 void fn_800AED20(void) {
@@ -748,6 +761,10 @@ void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
 
 void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm) {
     self->mAnmVisibility = anm;
+}
+
+s32 fn_800B78FC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x138);
 }
 
 void fn_800B7960(void) {

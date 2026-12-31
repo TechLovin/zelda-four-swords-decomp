@@ -281,6 +281,19 @@ JAISeCategoryMgr* fn_80022D44(JAISeCategoryMgr* self, s16 flag) {
     return self;
 }
 
+void fn_80086F44(JSUPtrList* self);
+JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
+    self->vtbl = lbl_804917A8;
+    self->vtbl = lbl_8049172C;
+    JASSoundParams_init(&self->mParams.mParams);
+    fn_80086F44(&self->mSeList);
+    JAISoundParamsMove_init(&self->mParams);
+    self->unk_0x68 = 0;
+    self->unk_0x64 = 0;
+    self->unk_0x4 = 0;
+    return self;
+}
+
 void fn_800232F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }

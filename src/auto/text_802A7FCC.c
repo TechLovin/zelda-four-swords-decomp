@@ -16,3 +16,12 @@ typedef struct UnkStruct_802A7FCC {
 extern const f32 lbl_80540834;
 extern const f32 lbl_80540838;
 
+void fn_802A7FCC(UnkStruct_802A7FCC* self) {
+    self->unk_0x60 = lbl_80540834;
+    self->unk_0x64 = lbl_80540834;
+    self->unk_0x68 = lbl_80540838;
+    self->unk_0x6C = lbl_80540838;
+    self->unk_0x238 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 20;
+}

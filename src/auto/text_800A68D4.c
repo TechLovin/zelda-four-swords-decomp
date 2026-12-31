@@ -883,6 +883,7 @@ typedef struct J2DIndBlockFull {
     /* 0x64 */ J2DIndTexCoordScale mIndTexCoordScale[4];
 } J2DIndBlockFull;
 
+#ifndef J2D_IND_TEV_STAGE_INFO
 typedef struct J2DIndTevStageInfo {
     /* 0x0 */ u8 mIndStage;
     /* 0x1 */ u8 mIndFormat;
@@ -897,6 +898,7 @@ typedef struct J2DIndTevStageInfo {
 } J2DIndTevStageInfo;
 
 extern const J2DIndTevStageInfo lbl_80463264;  /* j2dDefaultIndTevStageInfo */
+#endif
 extern const J2DTevOrder lbl_8053BAF8;         /* j2dDefaultTevOrderInfo */
 extern const J2DTevSwapModeTable lbl_8053BB24; /* j2dDefaultTevSwapModeTable */
 

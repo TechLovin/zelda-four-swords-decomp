@@ -535,6 +535,17 @@ void fn_800EEA7C(void) {
 
 }
 
+extern u8 lbl_8049C178[];
+void* fn_800EF320(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049C178;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800F059C(void) {
 
 }

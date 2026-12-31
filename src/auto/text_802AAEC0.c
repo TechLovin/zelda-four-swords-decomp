@@ -4,16 +4,33 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor_802AAEC0 UnkActor_802AAEC0;
-typedef struct JKRArchive JKRArchive;
+#pragma cplusplus on
 
-typedef struct UnkActorVtbl_802AAEC0 {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*unk_0x34)(UnkActor_802AAEC0* self);
-} UnkActorVtbl_802AAEC0;
+/* Class, slot and parameter names follow JSystem (inferred) */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual bool becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+};
 
-struct UnkActor_802AAEC0 {
-    /* 0x000 */ UnkActorVtbl_802AAEC0* vtbl;
+class UnkActor_802AAEC0 {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual u8 unkVirtual_0x34();
+
     /* 0x004 */ u8 unk_0x004[0x90 - 0x4];
     /* 0x090 */ u32 unk_0x90; /* spawn parameters */
     /* 0x094 */ u8 unk_0x094[0x11C - 0x94];
@@ -24,31 +41,22 @@ struct UnkActor_802AAEC0 {
     /* 0x238 */ s32 unk_0x238;
 };
 
-/* Class and slot names follow JSystem (inferred) */
-typedef struct JKRArchiveVtbl {
-    /* 0x00 */ u8 unk_0x00[0x18];
-    /* 0x18 */ void* (*getResource)(JKRArchive* self, u32 type, const char* name);
-} JKRArchiveVtbl;
-
-struct JKRArchive {
-    /* 0x0 */ JKRArchiveVtbl* vtbl;
-};
-
-typedef struct UnkStruct_8053AAF8 {
+struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0xA4];
     /* 0xA4 */ JKRArchive* unk_0xA4;
-} UnkStruct_8053AAF8;
+};
 
-typedef struct UnkStruct_8053AB10 {
+struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ void* unk_0x20;
-} UnkStruct_8053AB10;
+};
 
-typedef struct UnkActorManager_802AAEC0 {
+struct UnkActorManager_802AAEC0 {
     /* 0x0000 */ u8 unk_0x0000[0x305C];
     /* 0x305C */ u8 unk_0x305C;
-} UnkActorManager_802AAEC0;
+};
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_8046C878[]; /* "bg_tenso_sch.bin" */
@@ -57,3 +65,21 @@ UnkActorManager_802AAEC0* fn_801F856C(void);
 void* fn_802D6A9C(void);
 void fn_802D7920(void* self, u8 value);
 void fn_802FA160(void* arg0, void* sch, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void fn_802AAEC0(UnkActor_802AAEC0* self);
+}
+
+void fn_802AAEC0(UnkActor_802AAEC0* self) {
+    self->unk_0x234 = (u8)self->unk_0x90;
+
+    if ((self->unk_0x234 == 0 && self->unkVirtual_0x34()) ||
+        (self->unk_0x234 != 0 && fn_801F856C()->unk_0x305C == 1)) {
+        void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C878);
+        fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0x180, 0, 0x40, 0xC0);
+        fn_802D7920(fn_802D6A9C(), 0);
+        self->unk_0x11C = 0;
+    } else {
+        fn_802D7920(fn_802D6A9C(), 1);
+        self->unk_0x230 = 0;
+        self->unk_0x238 = 0xF;
+    }
+}

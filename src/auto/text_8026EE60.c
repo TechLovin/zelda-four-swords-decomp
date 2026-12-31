@@ -55,6 +55,18 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline void getDirectionOffset(Vec3f* out, s32 direction) {
+    const Vec3f* offset = &lbl_8046B998[direction];
+
+    Vec3f_set(out, offset->x, offset->y, offset->z);
+}
+
+static inline BOOL isPlayerDirection(s32 direction, UnkPlayer* player) {
+    s32 playerDirection = player->mDirection;
+
+    return direction == playerDirection;
+}
+
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
     self->z += other->z;

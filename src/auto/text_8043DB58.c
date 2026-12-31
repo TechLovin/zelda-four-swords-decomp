@@ -68,6 +68,11 @@ void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 void fn_80440928(f32 x, f32 y);
 
+void fn_8043EDE8(UnkClass_8053AED0* self, s32 arg1) {
+    self->unk_0xE0 = arg1;
+    self->unk_0xE4 = 30;
+}
+
 void fn_804408F0(const Vec3f* pos) {
     Vec3f copy;
 

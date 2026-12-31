@@ -23,3 +23,19 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 u8 fn_8035C15C(UnkActor_8035DF48* self, s32 sequence);
 void fn_8035C1C4(UnkActor_8035DF48* self, s32 sequence, s32 arg2);
+
+void fn_8035DF48(UnkActor_8035DF48* self) {
+    if (self->unk_0x010 < lbl_80542988) {
+        if (fn_8035C15C(self, 6) == TRUE) {
+            fn_8035C1C4(self, 6, 0x9B);
+        }
+        self->unk_0x010 += lbl_8054298C;
+    } else {
+        UnkActor_8035DF48* target = fn_801F666C(fn_801F856C(), self->unk_0x23C);
+        if (target != NULL) {
+            target->unk_0x230 = 7;
+            target->unk_0x234 = 0;
+        }
+        self->unk_0x11C = 0;
+    }
+}

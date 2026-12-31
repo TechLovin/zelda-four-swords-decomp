@@ -3853,6 +3853,11 @@ extern "C" void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, co
     anm->mAnmTable = fn_800A63F4(data, data->mTableOffset);
     anm->mValues = fn_800A64CC(data, data->mValuesOffset);
 }
+
+extern "C" void fn_800CF970(J3DAnmFullLoader* self, const J3DAnmClusterFullData* data) {
+    fn_800CF998(self, (J3DAnmClusterFull*)self->mAnm, data);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

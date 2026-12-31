@@ -42,3 +42,32 @@ void fn_8024BAEC(UnkPlayer* player);
 void fn_8024F0E8(UnkPlayer* player, s32 arg1);
 void fn_8027EB04(UnkPlayer* player);
 
+void fn_80259660(UnkPlayer* player) {
+    s32 i;
+
+    player->unk_0x458 = 0;
+    fn_8027EB04(player);
+    player->unk_0x344 = lbl_805400C4;
+    player->unk_0x348 = lbl_805400C4;
+    player->unk_0x34C = lbl_805400C4;
+    player->unk_0x34C = lbl_8054010C;
+    fn_8024F0E8(player, 0x10002);
+    player->unk_0x368 = lbl_805400C4;
+    player->unk_0x36C = lbl_805400C4;
+    player->unk_0x370 = lbl_805400C4;
+    player->unk_0xB79 = 0;
+    player->unk_0x1204 = 0;
+    if (fn_8024B24C(player) && fn_802486A0(player) == 5 && !fn_80240808(player)) {
+        for (i = 0; i < PLAYER_COUNT; i++) {
+            if (fn_80243194(player, i) && i != player->mPlayerIdx) {
+                fn_8023E690(i, &player->mPos);
+            }
+        }
+        fn_8024BAEC(player);
+    }
+    if (fn_8024B24C(player)) {
+        player->unk_0x1204 = 1;
+    } else {
+        player->unk_0x1204 = 0;
+    }
+}

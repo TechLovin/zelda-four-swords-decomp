@@ -765,6 +765,50 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     return self;
 }
 
+extern "C" {
+void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 startOffset, s32* compression, u32* returnSize); /* JKRDvdRipper::loadToMainRAM */
+void DCInvalidateRange(void* addr, u32 length);
+}
+
+/* JKRMemArchive::open(entryNum, mountDirection) */
+extern "C" u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection) {
+    self->mArcHeader = 0;
+    self->mArcInfoBlock = 0;
+    self->mArchiveData = 0;
+    self->mNodes = 0;
+    self->mFiles = 0;
+    self->mStringTable = 0;
+    self->mIsOpen = FALSE;
+    self->mMountDirection = mountDirection;
+
+    if (self->mMountDirection == 1) {
+        u32 loadedSize;
+        self->mArcHeader = (SArcHeader*)fn_80080828(entryNum, 0, 1, 0, self->mHeap, 1, 0, &self->mCompression, &loadedSize);
+        if (self->mArcHeader != 0) {
+            DCInvalidateRange(self->mArcHeader, loadedSize);
+        }
+    } else {
+        u32 loadedSize;
+        self->mArcHeader = (SArcHeader*)fn_80080828(entryNum, 0, 1, 0, self->mHeap, 2, 0, &self->mCompression, &loadedSize);
+        if (self->mArcHeader != 0) {
+            DCInvalidateRange(self->mArcHeader, loadedSize);
+        }
+    }
+
+    if (self->mArcHeader == 0) {
+        self->mMountMode = 0;
+    } else {
+        self->mArcInfoBlock = (SArcDataInfo*)((u8*)self->mArcHeader + self->mArcHeader->headerLength);
+        self->mNodes = (SDIDirEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->nodeOffset);
+        self->mFiles = (SDIFileEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->fileEntryOffset);
+        self->mStringTable = (const char*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->stringTableOffset);
+        self->mArchiveData = (u8*)self->mArcHeader + (self->mArcHeader->headerLength + self->mArcHeader->fileDataOffset);
+        self->mIsOpen = TRUE;
+    }
+    return self->mMountMode != 0;
+}
+
 extern "C" void* fn_800848BC(JKRMemArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
     if (fileEntry->data == 0) {
         fileEntry->data = self->mArchiveData + fileEntry->dataOffset;

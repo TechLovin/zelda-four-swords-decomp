@@ -87,17 +87,6 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, const
     }
 }
 
-static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x0, f32 y0, f32 x1, f32 y1) {
-    if (camera->unk_0x7F5 == 0) {
-        camera->unk_0x7F4 = 1;
-        camera->unk_0x7F8 = value;
-        camera->unk_0x808 = x0;
-        camera->unk_0x80C = y0;
-        camera->unk_0x810 = x1;
-        camera->unk_0x814 = y1;
-        camera->unk_0x7F6 = 0;
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

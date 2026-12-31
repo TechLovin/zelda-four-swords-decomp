@@ -55,15 +55,6 @@ extern const f32 lbl_8053DD28;
 
 extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
-static inline u8 isInCamera(UnkStruct_8053AB10_24* camera, f32 x, f32 y) {
-    Vec3f pos;
-
-    pos.x = x;
-    pos.y = y;
-    pos.z = lbl_8053DD28;
-    return fn_8030C2A8(camera, &pos);
-}
-
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0xF4 |= 1;

@@ -13,3 +13,16 @@ typedef struct UnkActor_802F3C24 {
 
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_802F3C24(UnkActor_802F3C24* self) {
+    s32 id = self->unk_0x23C;
+
+    if (id >= 0) {
+        UnkActor_802F3C24* target = fn_801F666C(fn_801F856C(), id);
+        if (target != NULL) {
+            target->unk_0x11C = 0;
+        }
+        self->unk_0x23C = -1;
+    }
+    self->unk_0x11C = 0;
+}

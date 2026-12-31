@@ -39,6 +39,21 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
+void fn_80040B04(s32 heap, void* ptr) {
+    Cell* cell = (Cell*)((u8*)ptr - HEADERSIZE);
+    HeapDesc* hd = &lbl_8053A418[heap];
+
+    hd->allocated = DLExtract(hd->allocated, cell);
+    hd->free = fn_80040A58(hd->free, cell);
+}
+
+s32 fn_80040B80(s32 heap) {
+    s32 prev = lbl_80539C00;
+
+    lbl_80539C00 = heap;
+    return prev;
+}
+
 void fn_800450A8(void) {
 
 }

@@ -99,6 +99,10 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
+s32 fn_800BC460(void) {
+    return 1;
+}
+
 void fn_800BC488(void) {
 
 }

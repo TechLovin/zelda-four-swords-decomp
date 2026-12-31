@@ -63,6 +63,12 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_80543DFC;
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(s32, s32, f32, f32);
+void fn_804522C8(UnkStruct_804522C8* self) {
+    if (self->unk_0xFA == 7 || self->unk_0xFA == 8 || self->unk_0xFA == 9) {
+        fn_804316EC(lbl_8053AEC0);
+    }
+}
+
 void fn_80452308(UnkStruct_80440EE8* arg0) {
     fn_8013B490(lbl_8053AB10);
     fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
@@ -89,3 +95,8 @@ void fn_80453874(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_80453884(J2DWindow* window, JUTColor* colors) {
+    fn_800A0CE4(window, colors[0], colors[1], colors[2], colors[3]);
+}
+

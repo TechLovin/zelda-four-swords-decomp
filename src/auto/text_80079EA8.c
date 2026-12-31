@@ -30,15 +30,16 @@ typedef struct SArcDataInfo {
     /* 0x14 */ u32 stringTableOffset;
 } SArcDataInfo;
 
-/* Any object with a virtual destructor in its vtable's first slot. */
-typedef struct JKRDisposerObj {
-    /* 0x00 */ struct JKRDisposerVtbl* vtbl;
-} JKRDisposerObj;
+/* The original is C++: virtual calls only match as such. The functions keep C linkage for their fn_ names. */
+#pragma cplusplus on
+#undef NULL
+#define NULL 0
 
-typedef struct JKRDisposerVtbl {
-    /* 0x00 */ u32 rtti[2];
-    /* 0x08 */ void (*dtor)(JKRDisposerObj* self, s32 shouldDelete);
-} JKRDisposerVtbl;
+/* Base of the objects the archive owns: the virtual destructor is the first in the vtable. */
+class JKRDisposer {
+public:
+    virtual ~JKRDisposer();
+};
 
 typedef struct JKRAramArchive {
     /* 0x00 */ void* vtbl;
@@ -59,15 +60,16 @@ typedef struct JKRAramArchive {
     /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ s32 mCompression;
     /* 0x60 */ s32 mMountDirection;
-    /* 0x64 */ JKRDisposerObj* mBlock;
-    /* 0x68 */ JKRDisposerObj* mDvdFile;
+    /* 0x64 */ JKRDisposer* mBlock;
+    /* 0x68 */ JKRDisposer* mDvdFile;
 } JKRAramArchive;
 
-extern u8 lbl_80498BB0[];         /* JKRAramArchive's vtable */
-extern u8 lbl_8052E844[];         /* sVolumeList */
-extern u32 lbl_8053A7F0;          /* sCurrentDirID */
+extern "C" {
+extern u8 lbl_80498BB0[];            /* JKRAramArchive's vtable */
+extern u8 lbl_8052E844[];            /* sVolumeList */
+extern u32 lbl_8053A7F0;             /* sCurrentDirID */
 extern JKRAramArchive* lbl_8053A8A0; /* sCurrentVolume */
-extern JKRHeap* lbl_8053A8AC;     /* sCurrentHeap */
+extern JKRHeap* lbl_8053A8AC;        /* sCurrentHeap */
 
 void* fn_8007BC30(JKRAramArchive* self);
 void* fn_8007BC7C(JKRAramArchive* self, s32 entryNum, s32 mountMode);
@@ -75,7 +77,13 @@ void* fn_8007C8F0(s32 entryNum, JKRHeap* heap);
 void fn_800838F4(void* ptr, JKRHeap* heap);
 void fn_80087010(void* list, void* link);
 void fn_80087298(void* list, void* link);
+
+JKRAramArchive* fn_80079EFC(JKRAramArchive* self);
+JKRAramArchive* fn_80079F38(JKRAramArchive* self, s32 entryNum, s32 mountDirection);
+u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection);
+void fn_8007A298(JKRAramArchive* self);
 u8 fn_8007A398(JKRAramArchive* self, s32 entryNum);
+}
 
 JKRAramArchive* fn_80079EFC(JKRAramArchive* self) {
     fn_8007BC30(self);

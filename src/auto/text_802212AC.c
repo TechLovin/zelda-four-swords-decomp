@@ -40,3 +40,14 @@ extern const f32 lbl_8053FE80;
 BOOL fn_801D22A0(AnimPlayer* anim, s32 index, s32 mode);
 void fn_801F3668(UnkActor* self);
 
+void fn_802212AC(UnkActor* self) {
+    if (self->mTimer == 45) {
+        self->unk_0x258 = lbl_8053FE74;
+        fn_801D22A0(&self->mAnim, self->mDirection + 4, 2);
+    } else if (self->mTimer > 45) {
+        if (fabsf(self->mTargetPos.x - self->mPos.x) < lbl_8053FE80 &&
+            fabsf(self->mTargetPos.y - self->mPos.y) < lbl_8053FE80) {
+            fn_801F3668(self);
+        }
+    }
+}

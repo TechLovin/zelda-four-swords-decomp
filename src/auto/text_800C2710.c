@@ -313,6 +313,13 @@ typedef struct J3DBlendInfo {
 
 extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
 
+#pragma cplusplus on
+struct J3DBlend : public J3DBlendInfo {
+    J3DBlend() {}
+    J3DBlend(const J3DBlendInfo& info) : J3DBlendInfo(info) {}
+};
+#pragma cplusplus reset
+
 typedef struct J3DZModeInfo {
     /* 0x0 */ u8 mCompareEnable;
     /* 0x1 */ u8 mFunc;
@@ -1680,18 +1687,9 @@ extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
 }
 #pragma cplusplus reset
 
-UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
-    *(void**)self = lbl_8049AA08;
-    self->base.mAttribute = 0;
-    self->base.unk_0x5 = 0;
-    self->base.mFrameMax = 0;
-    self->base.mFrame = 0.0f;
-    *(void**)self = lbl_8049A96C;
-    self->unk_0xC = 0;
-    self->unk_0xE = 0;
-    self->unk_0x10 = NULL;
-    self->unk_0x14 = NULL;
-    *(void**)self = lbl_8049A958;
+UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* __restrict self) {
+    UnkStruct_800C54B4_baseCt(self);
+    self->base.vtable = lbl_8049A958;
     self->unk_0x18 = NULL;
     self->unk_0x1C = NULL;
     return self;
@@ -2213,6 +2211,16 @@ extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) 
     return defaultColor;
 }
 
+extern "C" J3DBlendInfo fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mBlendIdx != 0xFFFF) {
+        return factory->mpBlendInfo[initData->mBlendIdx];
+    }
+    return lbl_8053BBD4;
+}
+
 extern "C" J3DZMode fn_800CBACC(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
@@ -2629,9 +2637,9 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
-    u16 num = block->mTextureNum;
-    ResTIMG* res = (ResTIMG*)fn_800CE1BC(block, block->mTextureResOffset);
+extern "C" void fn_800CD764(J3DModelLoader* const self, const J3DTextureBlock* const block) {
+    const u16 num = block->mTextureNum;
+    ResTIMG* const res = (ResTIMG*)fn_800CE1BC(block, block->mTextureResOffset);
 
     if (block->mNameTabOffset != 0) {
         self->mpMaterialTable->mTextureName = J3DTextureBlock_newNameTab(block);

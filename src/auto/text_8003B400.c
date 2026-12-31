@@ -49,3 +49,19 @@ extern const f32 lbl_8053B2A8; /* 1.0f */
 
 void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count); /* JASGenericMemPool::newMemPool */
 s32 fn_80083A3C(JKRHeap* heap);                                 /* JKRHeap::getFreeSize */
+
+void fn_8003B400(JAU_JASInitializer* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 0;
+    self->unk_0x14 = -1;
+    self->unk_0x18 = -1;
+    self->unk_0x8 = 0x1000;
+    self->mAudioThreadPriority = 3;
+    self->unk_0x10 = 2;
+    self->unk_0x1C = 0x80;
+    self->unk_0x2C = lbl_8053B2A8;
+    self->unk_0x24 = 0x2760;
+    self->unk_0x28 = 2;
+    self->unk_0x20 = 0;
+    self->unk_0x30 = 0;
+}

@@ -17,3 +17,19 @@ typedef struct UnkActor_80335688 {
 } UnkActor_80335688;
 
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
+
+BOOL fn_80335688(UnkActor_80335688* self, s32 layer, UnkPos* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    if (self->mState != 3 && (type == 12 || type == 3 || type == 14)) {
+        if (self->mState != 7) {
+            self->mTimer = 30;
+        }
+        self->mState = 7;
+        return FALSE;
+    }
+    if (type != 0 && type != 34) {
+        return TRUE;
+    }
+    return FALSE;
+}

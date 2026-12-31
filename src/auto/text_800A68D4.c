@@ -1005,7 +1005,9 @@ typedef struct J2DAnmBase {
 
 struct J2DAnmColor {
     /* 0x00 */ J2DAnmBase base;
-    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
     /* 0x20 */ JUTNameTab mUpdateMaterialName;
 };
 

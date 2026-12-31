@@ -147,6 +147,21 @@ void fn_8002585C(JAISound* self);
 bool fn_800258A8(JAISound* self);                                                 /* JAISound::calc_JAISound_ */
 void fn_800225DC(JAISeq* self);
 
+/* JAISeq::prepare_getSeqData_ */
+static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
+    switch (self->mSeqMgr->mSeqDataMgr->getSeqData(self->mSound.mSoundID, &self->mSeqData)) {
+    case 0:
+        self->mSound.mStatus.mState = 2;
+        return false;
+    case 1:
+        fn_8002585C(&self->mSound);
+        return false;
+    case 2:
+        return true;
+    }
+    return false;
+}
+
 void fn_800223BC(JAISeq* self) {
     fn_800225DC(self);
 
@@ -181,7 +196,7 @@ s32 fn_800224B8(JAISeq* self) {
     return 0;
 }
 
-void fn_80022540(JAISeq* self, const JAISoundID& id, const Vec3f* pos, void* audience) {
+void fn_80022540(JAISeq* self, JAISoundID id, const Vec3f* pos, void* audience) {
     fn_800255A4(&self->mSound, id, pos, audience);
     self->mPlaying = 0;
 

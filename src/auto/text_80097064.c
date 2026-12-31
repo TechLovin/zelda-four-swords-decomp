@@ -80,6 +80,11 @@ typedef struct J3DAnmColor {
     /* 0x20 */ JUTNameTab mUpdateMaterialName;
 } J3DAnmColor;
 
+typedef struct J3DAnmVtxColorIndexData {
+    /* 0x0 */ u16 mNum;
+    /* 0x4 */ u32 mOffset;
+} J3DAnmVtxColorIndexData; // size 0x8
+
 typedef struct J3DAnmVtxColorKey {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 mAttribute;
@@ -87,7 +92,7 @@ typedef struct J3DAnmVtxColorKey {
     /* 0x08 */ f32 mFrame;
     /* 0x0C */ s32 unk_0x0C;
     /* 0x10 */ u16 mAnmTableNum[2];
-    /* 0x14 */ void* mVtxColorIndexData[2];
+    /* 0x14 */ J3DAnmVtxColorIndexData* mVtxColorIndexData[2];
     /* 0x1C */ u16* mVtxColorIndexPointer[2];
     /* 0x24 */ void* mAnmTable[2];
     /* 0x2C */ s16* mColorR;

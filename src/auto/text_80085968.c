@@ -520,6 +520,70 @@ void* fn_80084370(u32 size);                                               /* op
 void fn_80088710(JUTConsole* self, const char* string);                    /* JUTConsole::print */
 void fn_80088FA8(const char* format, ...);
 
+/* JUTException. */
+typedef struct OSContext OSContext;
+typedef void (*JUTErrorHandler)(u16 error, OSContext* context, u32 dsisr, u32 dar);
+
+typedef struct GXRenderModeObj {
+    /* 0x00 */ u32 viTVmode;
+    /* 0x04 */ u16 fbWidth;
+    /* 0x06 */ u16 efbHeight;
+    /* 0x08 */ u16 xfbHeight;
+    /* 0x0A */ u16 viXOrigin;
+    /* 0x0C */ u16 viYOrigin;
+    /* 0x0E */ u16 viWidth;
+    /* 0x10 */ u16 viHeight;
+    /* 0x14 */ u32 xFBmode;
+    /* 0x18 */ u8 field_rendering;
+    /* 0x19 */ u8 aa;
+    /* 0x1A */ u8 sample_pattern[12][2];
+    /* 0x32 */ u8 vfilter[7];
+} GXRenderModeObj; // size 0x3C
+
+typedef struct JUTExternalFB {
+    /* 0x00 */ GXRenderModeObj* mRenderMode;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u32 unk_0x8;
+    /* 0x0C */ u16 unk_0xC;
+    /* 0x0E */ u16 mGamma;
+    /* 0x10 */ u8 unk_0x10;
+} JUTExternalFB; // size 0x14
+
+typedef struct JUTException {
+    /* 0x00 */ u8 unk_0x0[0x7C];
+    /* 0x7C */ JUTExternalFB* mFrameMemory;
+    /* 0x80 */ JUTDirectPrint* mDirectPrint;
+} JUTException; /* the rest isn't known yet */
+
+typedef struct JUTMapFile {
+    /* 0x00 */ const char* mPath;
+    /* 0x04 */ JSUPtrLink mLink;
+} JUTMapFile; // size 0x14
+
+extern GXRenderModeObj lbl_80497194;  /* the exception screen's render mode */
+extern JSUPtrList lbl_8052E894;       /* JUTException::sMapFileList */
+extern JUTErrorHandler lbl_8053A904;  /* JUTException's user callback */
+extern const char lbl_8053B880[5];    /* ".map" */
+
+void* OSGetArenaHi(void);
+s32 fn_8006D828(const char* a, const char* b);     /* strcmp */
+char* fn_8006D950(char* dst, const char* src);     /* strcat */
+char* fn_8006D9C0(char* dst, const char* src);     /* strcpy */
+void fn_8004C6F0(const GXRenderModeObj* mode);     /* VIConfigure */
+void fn_8004CF18(void);                            /* VIFlush */
+void fn_8004D048(void* frameBuffer);               /* VISetNextFrameBuffer */
+void fn_8004D0C4(BOOL black);                      /* VISetBlack */
+u32 fn_8004D140(void);                             /* VIGetRetraceCount */
+void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height); /* JUTDirectPrint::changeFrameBuffer */
+JUTExternalFB* fn_8008CA24(JUTExternalFB* self, GXRenderModeObj* mode, u16 gamma, void* buffer, u32 size);
+/* JUTException::queryMapAddress_single */
+u8 fn_8008C608(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
+               u32 lineLength, u8 print, u8 beginWithNewline);
+
+static inline JSUPtrLink* JSUPtrList_getFirst(const JSUPtrList* self) {
+    return self->mHead;
+}
+
 /* JUTDirectPrint::getManager */
 static inline JUTDirectPrint* getManager(void) {
     return lbl_8053A8F8;

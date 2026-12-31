@@ -79,3 +79,17 @@ public:
     /* 0x09A */ u8 unk_0x9A[0x10C - 0x9A];
 }; // size 0x10C
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_8002AC14(JASChannel* self) {
+    JASDSPChannel* dspChannel = fn_8002C6B4(self->mPriority, fn_8002B18C, self);
+    if (!dspChannel) {
+        delete self;
+        return 0;
+    }
+    self->mDspChannel = dspChannel;
+    fn_8002C598(dspChannel);
+    self->mStatus = 1;
+    return 1;
+}
+#pragma cplusplus reset

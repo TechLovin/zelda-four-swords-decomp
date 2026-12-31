@@ -87,7 +87,6 @@ s32 fn_80045FCC(OSThread* thread); // OSSuspendThread
 void OSCancelThread(OSThread* thread);
 void* fn_8042E4EC(void* param);              // AudioDecoder
 void* fn_8042E514(void* param);              // AudioDecoderForOnMemory
-void fn_8042E53C(THPReadBuffer* readBuffer); // AudioDecode
 u32 fn_8042DD54(s16* audioBuffer, u8* audioFrame, s32 flag); // THPAudioDecode
 void fn_8042E53C(THPReadBuffer* readBuffer);                 // AudioDecode
 void fn_8042E564(THPReadBuffer* readBuffer);                 // PushReadedBuffer2

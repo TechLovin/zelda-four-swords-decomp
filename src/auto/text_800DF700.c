@@ -518,6 +518,16 @@ void fn_800DF700(J3DModelData* self) {
     self->mbHasBillboard = 0;
 }
 
+J3DModelData* fn_800DF718(J3DModelData* self) {
+    self->vtable = lbl_8049BAA4;
+    fn_800E34CC(&self->mJointTree);
+    fn_800DFA04(&self->mMaterialTable);
+    J3DShapeTable_ct(&self->mShapeTable);
+    fn_800BB618(&self->mVertexData);
+    fn_800DF700(self);
+    return self;
+}
+
 void* fn_800DF798(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049BA98;

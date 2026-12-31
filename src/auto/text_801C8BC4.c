@@ -36,7 +36,7 @@ s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801C8BC4(UnkActor* self, u8 arg1) {
     if (arg1) {
         u8 indices[0x30];
-        u8 count = fn_800FD894(fn_80214244(&self->route), self->mLayer, indices, 0x30);
+        s32 count = fn_800FD894(fn_80214244(&self->route), self->mLayer, indices, 0x30);
 
         if (count <= 3) {
             self->unk_0x55D = 1;
@@ -48,7 +48,10 @@ void fn_801C8BC4(UnkActor* self, u8 arg1) {
                 self->unk_0x55D++;
             }
             max = count - 2;
-            self->unk_0x55D = max < self->unk_0x55D ? max : self->unk_0x55D;
+            if (max >= self->unk_0x55D) {
+                max = self->unk_0x55D;
+            }
+            self->unk_0x55D = max;
         }
     } else {
         self->unk_0x55D = fn_801CD664(12) + 1;

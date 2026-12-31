@@ -73,8 +73,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053C6D0; /* 0.0f */
-extern const f32 lbl_8053C730; /* 0.8f */
 
 void fn_801158B8(UnkActor_80116458* self);
 void fn_8010DF58(UnkActor_80116458* self);

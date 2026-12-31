@@ -428,6 +428,10 @@ void fn_800DDADC(J3DPEBlockFogOff* block, u8 zCompLoc) {
     block->mZCompLoc = zCompLoc;
 }
 
+void fn_800DDAE4(J3DPEBlockFogOff* block, const u8* zCompLoc) {
+    block->mZCompLoc = *zCompLoc;
+}
+
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }

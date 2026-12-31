@@ -263,18 +263,20 @@ typedef struct J3DPEBlockFull {
     /* 0x3B */ u8 mDither;
 } J3DPEBlockFull;
 
-/* fn_800DF014 returns its type, 'CLON' */
-#pragma cplusplus on
-typedef struct J3DColorBlockLightOn {
-    /* 0x0 */ void* vtable;
-    /* 0x4 */ J3DGXColor mMatColor[2];
-    /* 0xC */ J3DGXColor mAmbColor[2];
-} J3DColorBlockLightOn;
-#pragma cplusplus reset
-
 typedef struct J3DColorChan {
     /* 0x0 */ u16 mColorChanID;
 } J3DColorChan;
+
+/* fn_800DF014 returns its type, 'CLON' */
+#pragma cplusplus on
+typedef struct J3DColorBlockLightOn {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DGXColor mMatColor[2];
+    /* 0x0C */ J3DGXColor mAmbColor[2];
+    /* 0x14 */ u8 mColorChanNum;
+    /* 0x16 */ J3DColorChan mColorChan[4];
+} J3DColorBlockLightOn;
+#pragma cplusplus reset
 
 typedef struct J3DColorBlockLightOff {
     /* 0x00 */ void* vtable;

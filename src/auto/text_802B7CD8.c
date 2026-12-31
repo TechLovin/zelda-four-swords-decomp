@@ -21,3 +21,9 @@ extern "C" void* fn_802D6A9C(void);
 extern "C" void fn_802D9FBC(void* self);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802B7CD8(UnkActor* self) {
+    fn_802D9FBC(fn_802D6A9C());
+    self->unkVirtual_0x24();
+}
+#pragma cplusplus reset

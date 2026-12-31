@@ -25,3 +25,18 @@ s32 fn_80240644(UnkPlayer* player); // leader of a player
 u8 fn_80240808(UnkPlayer* player);  // has a leader
 u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
 
+void fn_80270D34(UnkPlayer* player, s32 amount) {
+    if (fn_80240808(player)) {
+        player->unk_0x0BFC = fn_80237774(fn_80240644(player));
+    } else {
+        player->unk_0x0BFC -= amount;
+    }
+    if (player->unk_0x0BFC <= 0) {
+        player->unk_0x0BFC = 0;
+        fn_80251AEC(player, 0x33);
+    }
+    if (amount > 0) {
+        player->unk_0x0C74 = 0;
+        lbl_80529DEC.unk_0x1F4[player->unk_0x0004] = 0;
+    }
+}

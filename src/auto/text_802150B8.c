@@ -17,3 +17,17 @@ typedef struct UnkStruct_802150B8 {
 
 extern void* lbl_8049C178[];
 extern void* lbl_804A64A8[];
+
+UnkStruct_802150B8* fn_802150B8(UnkStruct_802150B8* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x04.vtable = lbl_8049C178;
+    self->unk_0x04.vtable = lbl_804A64A8;
+    self->unk_0x04.unk_0x10 = 0;
+    self->unk_0x04.unk_0x14 = 0;
+    self->unk_0x1C.vtable = lbl_8049C178;
+    self->unk_0x1C.vtable = lbl_804A64A8;
+    self->unk_0x1C.unk_0x10 = 0;
+    self->unk_0x1C.unk_0x14 = -1;
+    self->unk_0x34 = 0;
+    return self;
+}

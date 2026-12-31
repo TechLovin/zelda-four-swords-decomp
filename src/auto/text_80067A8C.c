@@ -2599,6 +2599,8 @@ void fn_80051D40(void); /* DSPInit */
 #define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
+#define OSMillisecondsToTicks(msec) ((msec) * (OS_TIMER_CLOCK / 1000))
+#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 volatile u32 __SIRegs[64] : 0xCC006400;
 
 /* sinf */
@@ -4472,6 +4474,42 @@ void fn_80078524(void) {
 void fn_80078528(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 1;
 }
+
+#pragma cplusplus on
+extern "C" const char* fn_800786D8(TSequenceProcessor* self);
+extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index);
+extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index);
+extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data, u32 size) {
+    u16 code = tag;
+
+    switch ((tag >> 16) & 0xFF) {
+        case 0xFC:
+            self->mStatus = 3;
+            self->setJump(fn_800786D8, code);
+            break;
+        case 0xFB:
+            self->setBranch(fn_800787A8, data, code);
+            break;
+        case 0xFA:
+            self->setBranch(fn_80078818, data, code);
+            break;
+        case 0xF9:
+            self->branchQuery(code);
+            break;
+        case 0xF8:
+            self->setBranch(fn_800787A8, (const u16*)data + 1, *(const u16*)data);
+            self->branchQuery(code);
+            break;
+        case 0xF7:
+            self->setBranch(fn_80078818, (const u16*)data + 1, *(const u16*)data);
+            self->branchQuery(code);
+            break;
+        default:
+            fn_800779FC(self, tag, data, size);
+            break;
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data, u32 size) {

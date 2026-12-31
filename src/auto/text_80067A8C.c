@@ -198,13 +198,16 @@ public:
 
 extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID); /* Get_groupID */
 
+static inline const u8* TResourceInfoBlock_getContent(const void* self) {
+    return (const u8*)self + 0x10;
+}
+
 /* entry of a message in the resource's 'INF1' block: starts with the text's offset */
 static inline const u32* TResource_getMessageEntry(const TResource* self, u16 index) {
     const TResourceInfoBlock* info = (const TResourceInfoBlock*)self->mInfo;
 
     if (index < info->mEntryNum) {
-        const u8* entry = (const u8*)info + index * info->mEntrySize;
-        return (const u32*)(entry + 0x10);
+        return (const u32*)(TResourceInfoBlock_getContent(info) + index * info->mEntrySize);
     }
     return 0;
 }

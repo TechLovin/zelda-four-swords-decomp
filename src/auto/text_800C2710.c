@@ -1000,6 +1000,17 @@ struct J3DGXColorS10* fn_800DE124(J3DTevBlock4* block, u32 idx) {
     return &block->mTevColor[idx];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DE210(J3DTevBlock4* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+#pragma cplusplus reset
+
 J3DTevStage* fn_800DE288(J3DTevBlock4* block, u32 idx) {
     return &block->mTevStage[idx];
 }

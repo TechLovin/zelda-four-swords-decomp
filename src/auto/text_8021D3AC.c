@@ -68,3 +68,44 @@ void fn_801D0ED0(UnkActor* self);
 void fn_801F3668(UnkActor* self);
 void fn_8021D3AC(UnkActor* self);
 }
+
+void fn_8021D3AC(UnkActor* self) {
+    fn_801D0ED0(self);
+
+    if (lbl_8053AAF8->unk_0x7E != 0) {
+        if ((self->mParams >> 1) & 1) {
+            self->unk_0x11C = FALSE;
+            return;
+        }
+    } else if (self->mParams & 1) {
+        self->unk_0x11C = FALSE;
+        return;
+    }
+
+    self->unk_0x60 = lbl_8053FD40;
+    self->unk_0x64 = lbl_8053FD40;
+    self->unk_0x68 = lbl_8053FD44;
+    self->unk_0x6C = lbl_8053FD44;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = lbl_8053FD40;
+    self->unk_0x84 = lbl_8053FD40;
+    self->unk_0x88 = lbl_8053FD44;
+    self->unk_0x8C = lbl_8053FD44;
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x248 = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x24C = 0;
+    self->unk_0x254 = lbl_8053FD48;
+    self->unk_0x258 = lbl_8053FD48;
+
+    if (self->unkVirtual_0x34()) {
+        fn_801F3668(self);
+    }
+}

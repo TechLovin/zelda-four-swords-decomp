@@ -6,6 +6,21 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
+
+typedef struct {
+    /* 0x00 */ u8 unk_0x00[0xA4];
+    /* 0xA4 */ Vec3f unk_0xA4;
+} UnkStruct_80178EB8;
+
+typedef struct {
+    /* 0x00 */ u8 unk_0x00[0x18];
+    /* 0x18 */ Vec3f unk_0x18;
+} UnkStruct_80178EE4;
 
 void fn_80178F00(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;

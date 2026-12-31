@@ -218,8 +218,6 @@ public:
 }; // size 0x618
 
 inline UnkActor::UnkActor() : UnkBase_801D0F40(lbl_804A4958) {
-    s32 i;
-
     unk_0x5B0 = -1;
     unk_0x5B4 = 0;
     unk_0x5B8 = 0;

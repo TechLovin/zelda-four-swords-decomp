@@ -9,6 +9,14 @@ typedef struct Queue {
 } Queue;
 
 
+// Dolphin SDK vec.c
+typedef struct Vec {
+    f32 x, y, z;
+} Vec;
+
+extern void fn_8004704C(const Vec* src, Vec* unit);  // PSVECNormalize
+extern f32 fn_800470D4(const Vec* a, const Vec* b);  // PSVECDotProduct
+
 // Dolphin SDK OS.c
 typedef u8 __OSException;
 typedef struct OSContext OSContext;
@@ -1197,6 +1205,47 @@ void DCFlushRangeNoSync(void* addr, u32 length) {
     } while (length > 0);
 }
 
+void fn_80040FEC(u8* addr, u32 nBytes) {
+    u32 i;
+
+    if (nBytes == 0) {
+        return;
+    }
+    i = (nBytes + ((u32)addr & 0x1F) + 0x1F) >> 5;
+    do {
+        __dcbst(addr, 0);
+        addr += 0x20;
+    } while (--i);
+}
+
+void fn_80041018(u8* addr, u32 nBytes) {
+    u32 i;
+
+    if (nBytes == 0) {
+        return;
+    }
+    i = (nBytes + ((u32)addr & 0x1F) + 0x1F) >> 5;
+    do {
+        __dcbz(addr, 0);
+        addr += 0x20;
+    } while (--i);
+}
+
+void ICInvalidateRange(u8* addr, u32 nBytes) {
+    u32 i;
+
+    if (nBytes == 0) {
+        return;
+    }
+    i = (nBytes + ((u32)addr & 0x1F) + 0x1F) >> 5;
+    do {
+        __icbi(addr, 0);
+        addr += 0x20;
+    } while (--i);
+    __sync();
+    __isync();
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -1207,6 +1256,53 @@ void OSClearContext(OSContext* context) {
     if (context == __OSFPUContext) {
         __OSFPUContext = NULL;
     }
+}
+
+BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags) {
+    BOOL enabled = OSDisableInterrupts();
+
+    while (queue->msgCount <= queue->usedCount) {
+        if (!(flags & OS_MESSAGE_BLOCK)) {
+            OSRestoreInterrupts(enabled);
+            return FALSE;
+        }
+        fn_8004613C(&queue->queueSend);
+    }
+
+    queue->firstIndex = (queue->firstIndex + queue->msgCount - 1) % queue->msgCount;
+    queue->msgArray[queue->firstIndex] = message;
+    queue->usedCount++;
+
+    fn_80046228(&queue->queueReceive);
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+BOOL fn_80043194(BOOL final) {
+    volatile u16* regs = (volatile u16*)0xCC004000;
+
+    if (final) {
+        regs[8] = 0xFF;
+        __OSMaskInterrupts(0xF0000000);
+    }
+    return TRUE;
+}
+
+void MEMIntrruptHandler(s16 interrupt, OSContext* context) {
+    volatile u16* regs = (volatile u16*)0xCC004000;
+    u32 addr;
+    u32 cause;
+
+    cause = regs[15];
+    addr = ((u32)(regs[18] & 0x3FF) << 16) | regs[17];
+    regs[16] = 0;
+
+    if (__OSErrorTable[OS_ERROR_PROTECTION] != NULL) {
+        __OSErrorTable[OS_ERROR_PROTECTION](OS_ERROR_PROTECTION, context, cause, addr);
+        return;
+    }
+
+    __OSUnhandledException(OS_ERROR_PROTECTION, context, cause, addr);
 }
 
 void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control) {

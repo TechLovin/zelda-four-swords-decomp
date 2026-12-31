@@ -421,6 +421,7 @@ typedef union JUTColor {
     } channels;
     u32 rgba;
 } JUTColor; // size 0x4
+#pragma cplusplus reset
 
 typedef struct JUTDbPrint {
     /* 0x00 */ void* mFirst;

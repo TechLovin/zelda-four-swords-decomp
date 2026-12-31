@@ -1286,12 +1286,12 @@ typedef struct J3DModel {
     /* 0xD4 */ void* unk_0xD4;
     /* 0xD8 */ void* unk_0xD8;
 } J3DModel; /* size = 0xDC */
+#pragma cplusplus reset
 
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
 void fn_800BC900(void);    /* J3DShapePacket::J3DShapePacket */
 void fn_800BC958(void);    /* J3DShapePacket::~J3DShapePacket */
-#pragma cplusplus reset
 
 void fn_800C8C10(J3DJoint* self);     /* J3DJoint::entryIn */
 void fn_800DF908(J3DModelData* self); /* J3DModelData::syncJ3DSysFlags */

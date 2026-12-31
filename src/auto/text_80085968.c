@@ -275,9 +275,46 @@ void fn_80087ABC(void) {
 
 }
 
-void fn_80088F88(s32 arg0) {
-    extern s32 lbl_8053A8E4;
-    lbl_8053A8E4 = arg0;
+/* JSystem's JUtility. */
+typedef struct JKRHeap JKRHeap;
+typedef struct JUTFont JUTFont;
+
+typedef struct JUTConsole {
+    /* 0x00 */ u8 unk_0x0[0x58];
+    /* 0x58 */ u32 mOutput;
+} JUTConsole;
+
+typedef union JUTColor {
+    struct {
+        /* 0x00 */ u8 r;
+        /* 0x01 */ u8 g;
+        /* 0x02 */ u8 b;
+        /* 0x03 */ u8 a;
+    } channels;
+    u32 rgba;
+} JUTColor; // size 0x4
+
+typedef struct JUTDbPrint {
+    /* 0x00 */ void* mFirst;
+    /* 0x04 */ JUTFont* mFont;
+    /* 0x08 */ JUTColor mColor;
+    /* 0x0C */ u8 mVisible;
+    /* 0x10 */ JKRHeap* mHeap;
+} JUTDbPrint; // size 0x14
+
+extern JKRHeap* lbl_8053A8AC;      /* JKRHeap::sCurrentHeap */
+extern JUTConsole* lbl_8053A8E4;   /* the report console */
+extern JUTDbPrint* lbl_8053A8F0;   /* JUTDbPrint::sDebugPrint */
+extern const char lbl_8053B7D0[3]; /* "%s" */
+
+s32 fn_8006B4E8(char* buffer, u32 size, const char* format, va_list args); /* vsnprintf */
+void* fn_80084370(u32 size);                                               /* operator new */
+void fn_80088710(JUTConsole* self, const char* string);                    /* JUTConsole::print */
+void fn_80088FA8(const char* format, ...);
+
+/* JUTSetReportConsole */
+void fn_80088F88(JUTConsole* console) {
+    lbl_8053A8E4 = console;
 }
 
 void fn_80088F98(s32 arg0) {

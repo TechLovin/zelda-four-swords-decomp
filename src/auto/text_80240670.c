@@ -94,8 +94,78 @@ public:
     /* 0x1224 */ s32 mTurn;
 };
 
+/* number of players in this player's group */
+static inline s32 getGroupNum(const UnkPlayer* player) {
+    s32 leader;
+    s32 self;
+    s32 num;
+    s32 i;
+    s32 index;
+
+    num = 0;
+    index = player->mIndex;
+    for (i = 0; i < 4; i++) {
+        if (i == index) {
+            num++;
+        } else if (fn_8022F514(i)) {
+            leader = player->mLeader;
+            if (leader >= 0) {
+                if (leader == fn_8022F3DC(i)) {
+                    num++;
+                }
+            } else {
+                self = player->mIndex;
+                if (self == fn_8022F3DC(i)) {
+                    num++;
+                }
+            }
+        } else if (i == player->mLeader) {
+            num++;
+        }
+    }
+    return num;
+}
+
+static inline s32 getMode(const UnkPlayer* player) {
+    if (getGroupNum(player) <= 1) {
+        return 5;
+    }
+    if (player->mLeader >= 0) {
+        return fn_8022CAF8(player->mLeader);
+    }
+    return player->mMode;
+}
+
+static inline s32 getTurn(const UnkPlayer* player) {
+    if (player->mLeader >= 0) {
+        return fn_80234004(player->mLeader);
+    }
+    return player->mTurn;
+}
+
+/* position of this player behind the leader, 0 for the leader */
+static inline s32 getOrder(const UnkPlayer* player) {
+    s32 index;
+    s32 leader;
+    s32 i;
+    s32 num;
+
+    leader = player->mLeader;
+    if (leader < 0) {
+        return 0;
+    }
+    num = 0;
+    index = player->mIndex;
+    for (i = 0; i < index; i++) {
+        if (leader == fn_8022F3DC(i)) {
+            num++;
+        }
+    }
+    return num + 1;
+}
+
 extern "C" bool fn_80240670(UnkPlayer* self) {
-    if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) && self->mLeader < 0) {
+    if (!isPlayerActive(self->getIndex()) && self->mLeader < 0) {
         return true;
     }
     if (self->getMode() == 4) {

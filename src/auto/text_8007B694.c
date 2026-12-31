@@ -805,6 +805,7 @@ extern "C" u32 fn_8007CEF8(JKRArchive* self, void* buffer, u32 bufferSize, const
     return 0;
 }
 
+#pragma dont_inline on
 #pragma cplusplus on
 extern "C" u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id) {
     SDIFileEntry* fileEntry = fn_8007C674(self, id);
@@ -818,6 +819,7 @@ extern "C" u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 i
     return 0;
 }
 #pragma cplusplus reset
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 

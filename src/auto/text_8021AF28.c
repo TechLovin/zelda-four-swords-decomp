@@ -19,3 +19,19 @@ u8 fn_80219E04(UnkActor* self);
 void fn_8021AFB8(UnkActor* self);
 void fn_8021B1AC(UnkActor* self);
 
+void fn_8021AF28(UnkActor* self) {
+    self->mPosY += lbl_8053FCC8;
+    if (fn_80219E04(self)) {
+        fn_8021B1AC(self);
+    } else {
+        switch (self->mState) {
+            case 4:
+            case 5:
+            case 11:
+            case 12:
+                fn_8021AFB8(self);
+                break;
+        }
+    }
+    self->mPosY -= lbl_8053FCC8;
+}

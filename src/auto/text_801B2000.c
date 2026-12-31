@@ -41,3 +41,31 @@ static inline f32 fabsf(f32 x) {
     return (f32)__fabs(x);
 }
 
+void fn_801B2000(UnkStruct_801B2000* self, s32 arg1, f32 height) {
+    f32 targetY = self->unk_0x010;
+    s32 i;
+
+    targetY -= height;
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && UnkStruct_801B2000_GetUnk4(self) == fn_8023DE58(i)) {
+            Vec3f* pos = fn_8023E724(i);
+
+            self->unk_0x288[i].x = pos->x;
+            self->unk_0x288[i].y = pos->y;
+            self->unk_0x288[i].z = pos->z;
+            if (arg1 == 0) {
+                if (self->unk_0x258 == 1) {
+                    self->unk_0x288[i].y = targetY;
+                }
+                fn_80230498(i, &self->unk_0x288[i], 0x3E, 0xFF, -0x80, -0x80, 1);
+            } else {
+                fn_801F71A4(&self->unk_0x288[i].y, targetY, lbl_8053E908, lbl_8053E8E0);
+                fn_80230BF4(i, 2);
+                fn_802303FC(i, &self->unk_0x288[i], 0xFF);
+                if (fabsf(fn_8023E724(i)->y - targetY) < lbl_8053E8E0) {
+                    self->unk_0x258 = 1;
+                }
+            }
+        }
+    }
+}

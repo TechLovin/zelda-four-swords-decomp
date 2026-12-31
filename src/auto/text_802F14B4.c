@@ -40,3 +40,24 @@ void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_802F14B4* fn_802F14B4(UnkStruct_802F14B4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AA590;
+        for (int i = 0; i < 4; i++) {
+            if (self->unk_0x234[i]) {
+                fn_801EE434(self->unk_0x234[i]);
+            }
+        }
+        if (self->unk_0x230) {
+            delete self->unk_0x230;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

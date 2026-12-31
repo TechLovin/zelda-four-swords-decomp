@@ -44,3 +44,30 @@ extern const f32 lbl_805402A0;
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8024F0E8(UnkPlayer* player, s32 arg1);
 void fn_8027EB04(UnkPlayer* player);
+
+void fn_8027A908(UnkPlayer* player) {
+    s32 i;
+
+    player->unk_0x0BF4 = 8;
+    player->unk_0x0458 = 0;
+    player->unk_0x0BB9 = 0;
+    player->unk_0x0BBA = 0;
+    player->unk_0x0BBC = lbl_805402A0;
+    player->mPos.z = lbl_8054028C;
+    fn_8027EB04(player);
+    for (i = 0; i < 8; i++) {
+        player->unk_0x117C[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        player->unk_0x119C[i] = 0;
+        player->unk_0x11A0[i] = 0;
+        player->unk_0x11A4[i] = 0;
+        player->unk_0x11A8[i] = 0;
+    }
+    if (player->unk_0x0490 == 1) {
+        fn_8024F0E8(player, 0x40075);
+        fn_8013CC50(player->mLayer, &player->mPos, 0x503, 1, 1, NULL, NULL, 1, lbl_80540288);
+    } else {
+        player->unk_0x03FD = 1;
+    }
+}

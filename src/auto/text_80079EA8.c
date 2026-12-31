@@ -176,6 +176,16 @@ extern u8 lbl_80498C10[];       /* JKRAramHeap's vtable */
 void fn_80043568(void* mutex); /* OSLockMutex */
 void fn_80043644(void* mutex); /* OSUnlockMutex */
 
+extern u8 lbl_80498C00[]; /* JKRAramBlock's vtable */
+
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);            /* operator new */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);              /* JSUPtrLink::JSUPtrLink */
+void* fn_80086E44(JSUPtrLink* self, s16 flag);                        /* JSUPtrLink::~JSUPtrLink */
+u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
+
+JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSize, u8 groupID,
+                          u8 isTempMemory);                /* JKRAramBlock::JKRAramBlock */
+JKRAramBlock* fn_8007AC98(JKRAramBlock* self, s16 flag); /* JKRAramBlock::~JKRAramBlock */
 JKRAramBlock* fn_8007AD54(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocHead */
 JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocTail */
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag);                 /* JKRAramHeap::~JKRAramHeap */

@@ -8,3 +8,8 @@ u8 fn_802412C4(void *arg0) {
 u8 fn_802412CC(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x460);
 }
+
+void fn_80241454(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xC80) = arg1;
+}
+

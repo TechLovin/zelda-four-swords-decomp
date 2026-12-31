@@ -102,6 +102,13 @@ void fn_8008EC50(JUTProcBarTime* self) {
     self->unk_0x0C = 0;
 }
 
+void fn_8008ED94(void) {
+    if (lbl_8053A968 != NULL) {
+        JUTProcBar_delete(lbl_8053A968);
+    }
+    lbl_8053A968 = NULL;
+}
+
 void fn_8008EDD4(void) {
     JUTProcBarTime_start(&lbl_8053A968->mIdle, 255, 129, 30);
     JUTProcBarTime_start(&lbl_8053A968->mCpu, 255, 129, 30);

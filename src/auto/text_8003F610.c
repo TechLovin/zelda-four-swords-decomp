@@ -77,6 +77,85 @@ extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
 extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
 extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
 
+// Dolphin SDK fstload.c
+typedef struct DVDCommandBlock DVDCommandBlock;
+typedef struct DVDDiskID DVDDiskID;
+typedef void (*DVDCBCallback)(s32 result, DVDCommandBlock* block);
+
+typedef struct DVDBB2 {
+    /* 0x00 */ u32 bootFilePosition;
+    /* 0x04 */ u32 FSTPosition;
+    /* 0x08 */ u32 FSTLength;
+    /* 0x0C */ u32 FSTMaxLength;
+    /* 0x10 */ void* FSTAddress;
+    /* 0x14 */ u32 userPosition;
+    /* 0x18 */ u32 userLength;
+    /* 0x1C */ u32 padding0;
+} DVDBB2; // size 0x20
+
+extern s32 lbl_8053A558; // status
+extern DVDBB2* bb2_8053A55C;
+extern DVDDiskID* idTmp_8053A560;
+
+extern BOOL fn_8004A678(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback); // DVDReadAbsAsyncForBS
+extern BOOL DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback);
+extern void DVDReset(void);
+
+// Dolphin SDK vi.c
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+
+typedef struct VITiming {
+    /* 0x00 */ u8 equ;
+    /* 0x02 */ u16 acv;
+    /* 0x04 */ u16 prbOdd;
+    /* 0x06 */ u16 prbEven;
+    /* 0x08 */ u16 psbOdd;
+    /* 0x0A */ u16 psbEven;
+    /* 0x0C */ u8 bs1;
+    /* 0x0D */ u8 bs2;
+    /* 0x0E */ u8 bs3;
+    /* 0x0F */ u8 bs4;
+    /* 0x10 */ u16 be1;
+    /* 0x12 */ u16 be2;
+    /* 0x14 */ u16 be3;
+    /* 0x16 */ u16 be4;
+    /* 0x18 */ u16 nhlines;
+    /* 0x1A */ u16 hlw;
+    /* 0x1C */ u8 hsy;
+    /* 0x1D */ u8 hcs;
+    /* 0x1E */ u8 hce;
+    /* 0x1F */ u8 hbe640;
+    /* 0x20 */ u16 hbs640;
+    /* 0x22 */ u8 hbeCCIR656;
+    /* 0x24 */ u16 hbsCCIR656;
+} VITiming; // size 0x26
+
+typedef struct VIData {
+    /* 0x00 */ char version[0x44];
+    /* 0x44 */ VITiming timing[10];
+} VIData;
+
+typedef enum VITVMode {
+    VI_TVMODE_NTSC_INT = 0,
+    VI_TVMODE_NTSC_DS = 1,
+    VI_TVMODE_NTSC_PROG = 2,
+    VI_TVMODE_NTSC_3D = 3,
+    VI_TVMODE_PAL_INT = 4,
+    VI_TVMODE_PAL_DS = 5,
+    VI_TVMODE_MPAL_INT = 8,
+    VI_TVMODE_MPAL_DS = 9,
+    VI_TVMODE_DEBUG_PAL_INT = 16,
+    VI_TVMODE_DEBUG_PAL_DS = 17,
+    VI_TVMODE_EURGB60_INT = 20,
+    VI_TVMODE_EURGB60_DS = 21,
+    VI_TVMODE_GCA_INT = 24,
+    VI_TVMODE_GCA_PROG = 26
+} VITVMode;
+
+extern VIData lbl_804963E8;
+extern VIRetraceCallback lbl_8053A57C;
+extern void (*lbl_8053A550)(void);
+
 static inline Cell* DLExtract(Cell* list, Cell* cell) {
     if (cell->next != NULL) {
         cell->next->prev = cell->prev;
@@ -142,6 +221,40 @@ s32 fn_80040C00(void* start, void* end) {
         }
     }
     return -1;
+}
+
+BOOL fn_8004377C(OSMutex* mutex) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = fn_80045214();
+    BOOL locked;
+
+    if (mutex->thread == NULL) {
+        OSMutex* prev;
+
+        mutex->thread = currentThread;
+        mutex->count++;
+        prev = currentThread->queueMutex.tail;
+        if (prev == NULL) {
+            currentThread->queueMutex.head = mutex;
+        } else {
+            prev->link.next = mutex;
+        }
+        mutex->link.prev = prev;
+        mutex->link.next = NULL;
+        currentThread->queueMutex.tail = mutex;
+        locked = TRUE;
+    } else if (mutex->thread == currentThread) {
+        mutex->count++;
+        locked = TRUE;
+    } else {
+        locked = FALSE;
+    }
+    OSRestoreInterrupts(enabled);
+    return locked;
+}
+
+void fn_80043838(OSCond* cond) {
+    OSInitThreadQueue(&cond->queue);
 }
 
 void fn_800450A8(void) {

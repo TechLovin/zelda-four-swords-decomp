@@ -41,7 +41,10 @@ typedef struct UnkStruct_80390B64 {
     /* 0x4C */ UnkSubStruct_80390B64* unk_0x4C; /* used in states 3-5 */
 } UnkStruct_80390B64;
 
-static inline u16 makeU16(u8 high, u8 low) {
+/* reads a big-endian u16 from unaligned data */
+static inline u16 readU16(const u8* data) {
+    u8 low = data[1];
+    u8 high = data[0];
     return (high << 8) | low;
 }
 
@@ -101,7 +104,7 @@ u16 fn_80390C6C(UnkStruct_80390B64* self) {
     if (self->mState == 3) {
         switch (self->unk_0x41) {
             case 0:
-                self->unk_0x26 = self->unk_0x0C[1] | (self->unk_0x0C[0] << 8);
+                self->unk_0x26 = makeU16(self->unk_0x0C[0], self->unk_0x0C[1]);
                 self->unk_0x41 = 1;
                 self->unk_0x10 = 2;
                 self->unk_0x14 = 0;
@@ -119,7 +122,7 @@ u16 fn_80390C6C(UnkStruct_80390B64* self) {
                 self->unk_0x41 = 2;
                 /* fallthrough */
             case 2:
-                self->unk_0x26 = self->unk_0x0C[1] | (self->unk_0x0C[0] << 8);
+                self->unk_0x26 = makeU16(self->unk_0x0C[0], self->unk_0x0C[1]);
                 if (self->unk_0x26 == 0xFFF0) {
                     self->unk_0x10 += 2;
                     self->unk_0x14++;

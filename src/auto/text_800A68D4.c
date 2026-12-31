@@ -4094,6 +4094,17 @@ extern "C" void fn_800B2C60(J2DPictureEx* self, f32 x, f32 y, u8 index, bool mir
         }
     }
 }
+
+extern "C" void fn_800B332C(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, f32 s, f32 t) {
+    if (self->mMaterial != NULL && self->mMaterial->mTevBlock != NULL && self->mVisible) {
+        JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(0);
+        if (texture != NULL) {
+            self->drawOut(TBox2(x, y, x + width, y + height),
+                          TBox2(s, t, s + texture->getWidth(), t + texture->getHeight()));
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 extern "C" void fn_800B387C(J2DPictureEx* self, s32 texMapID, u8 index) {

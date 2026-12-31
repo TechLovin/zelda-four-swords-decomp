@@ -24,3 +24,13 @@ static inline void releaseChild(UnkChild_802E4D60** ptr) {
         *ptr = NULL;
     }
 }
+
+void fn_802E4D60(UnkStruct_802E4D60* self) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        releaseChild(&self->unk_0x230[i]);
+        releaseChild(&self->unk_0x270[i]);
+        releaseChild(&self->unk_0x2B0[i]);
+    }
+}

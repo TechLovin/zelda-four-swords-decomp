@@ -1262,6 +1262,39 @@ s32 fn_8006ACE8(FILE* file) {
 }
 
 #pragma auto_inline off
+static int unicode_to_UTF8(char* s, u16 wchar) {
+    int number_of_bytes;
+    char* target_ptr;
+    char first_byte_mark[4] = { 0x00, 0x00, 0xc0, 0xe0 };
+
+    if (!s) {
+        return 0;
+    }
+
+    if (wchar < 0x0080) {
+        number_of_bytes = 1;
+    } else if (wchar < 0x0800) {
+        number_of_bytes = 2;
+    } else {
+        number_of_bytes = 3;
+    }
+
+    target_ptr = s + number_of_bytes;
+
+    switch (number_of_bytes) {
+        case 3:
+            *--target_ptr = (wchar & 0x003f) | 0x80;
+            wchar >>= 6;
+        case 2:
+            *--target_ptr = (wchar & 0x003f) | 0x80;
+            wchar >>= 6;
+        case 1:
+            *--target_ptr = wchar | first_byte_mark[number_of_bytes];
+    }
+
+    return number_of_bytes;
+}
+
 int fn_8006AEE4(const void* s1, const void* s2, u32 n) {
     const u8* p1;
     const u8* p2;

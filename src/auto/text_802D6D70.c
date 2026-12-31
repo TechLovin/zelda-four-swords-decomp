@@ -52,7 +52,8 @@ typedef struct UnkStruct_8053AAF8_04 {
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 pad_0x00[0x4];
     /* 0x04 */ UnkStruct_8053AAF8_04* unk_0x04;
-    /* 0x08 */ u8 pad_0x08[0x77];
+    /* 0x08 */ u8 pad_0x08[0x76];
+    /* 0x7E */ u8 unk_0x7E;
     /* 0x7F */ u8 unk_0x7F;
 } UnkStruct_8053AAF8;
 

@@ -858,7 +858,10 @@ typedef struct GXData {
     /* 0x07C */ u8 unk_0x07C[0x88 - 0x7C];
     /* 0x088 */ u32 indexBase[4];
     /* 0x098 */ u32 indexStride[4];
-    /* 0x0A8 */ u8 unk_0x0A8[0x1DC - 0xA8];
+    /* 0x0A8 */ u8 unk_0x0A8[0xB8 - 0xA8];
+    /* 0x0B8 */ u32 suTs0[8];
+    /* 0x0D8 */ u32 suTs1[8];
+    /* 0x0F8 */ u8 unk_0x0F8[0x1DC - 0xF8];
     /* 0x1DC */ u32 bpMask;
     /* 0x1E0 */ u8 unk_0x1E0[0x204 - 0x1E0];
     /* 0x204 */ u32 genMode;
@@ -4276,6 +4279,38 @@ u32 fn_8004F7B8(void) {
     return ((__AIRegs[0] >> 6) & 1) ^ 1;
 }
 
+void fn_8004F7CC(u32 rate) {
+    BOOL enabled;
+    u32 state;
+    u8 volLeft;
+    u8 volRight;
+    u32 dspRate;
+
+    if (rate == fn_8004F8A0()) {
+        return;
+    }
+
+    state = __AIRegs[0] & 1;
+    volLeft = fn_8004F8CC();
+    volRight = fn_8004F8F8();
+    fn_8004F8DC(0);
+    fn_8004F8B0(0);
+
+    dspRate = __AIRegs[0] & 0x40;
+    __AIRegs[0] &= ~0x40;
+
+    enabled = OSDisableInterrupts();
+    fn_8004FBF4();
+    __AIRegs[0] |= dspRate;
+    __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
+    __AIRegs[0] = (__AIRegs[0] & ~2) | (rate << 1);
+    OSRestoreInterrupts(enabled);
+
+    fn_8004F5F0(state);
+    fn_8004F8B0(volLeft);
+    fn_8004F8DC(volRight);
+}
+
 u32 fn_8004F8A0(void) {
     return (__AIRegs[0] >> 1) & 1;
 }
@@ -5253,6 +5288,10 @@ void fn_8005B93C(u8 nTexGens) {
 void fn_8005BE5C(void) {
     GX_WRITE_BP_REG(__GXData->bpMask);
     __GXData->bpSent = 0;
+}
+
+void fn_8005BE80(s32 func, u8 threshold) {
+    GX_SET_PE_REG(3, (func << 8) | threshold);
 }
 
 void fn_8005D0FC(void) {

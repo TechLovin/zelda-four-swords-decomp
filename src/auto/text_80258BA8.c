@@ -18,3 +18,9 @@ typedef struct UnkStruct_80258BA8 {
 } UnkStruct_80258BA8;
 
 extern const f32 lbl_805400C4; /* 0.0f */
+
+void fn_80258BA8(UnkStruct_80258BA8* self) {
+    self->unk_0x458 = 0;
+    self->unk_0xB9F = 0;
+    self->unk_0xBA0 = 0;
+}

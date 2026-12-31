@@ -283,6 +283,31 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
+class JSURandomInputStream {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 amount);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
+    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
+};
+
+/* The header of a block in a screen resource */
+struct J2DScrnBlockHeader {
+    /* 0x00 */ u32 mTag;
+    /* 0x04 */ s32 mSize;
+}; // size 0x8
+
+extern "C" {
+s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length);          /* JSURandomInputStream::read */
+s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length);          /* JSURandomInputStream::peek */
+s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);            /* JSURandomInputStream::seek */
+void fn_80094ED8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream); /* J2DPane::makePaneStream */
+void fn_80096684(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream); /* J2DPane::makePaneExStream */
+}
+
 extern "C" {
 extern u8 lbl_80499590[]; /* J2DPane vtable */
 

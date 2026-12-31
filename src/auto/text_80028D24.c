@@ -347,6 +347,8 @@ void fn_80029A50(s32 outputRate) {
     lbl_80539BC8 *= 1.0008897f;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80029BF0(void) {
     u32 tick;
     u32 elapsed;
@@ -366,7 +368,7 @@ void fn_80029BF0(void) {
     lbl_8053A310 = tick;
     subFrames = fn_8002A1F8();
     remaining = lbl_8053A318;
-    lbl_804918A8[remaining - subFrames] = elapsed;
+    lbl_804918A8[subFrames - remaining] = elapsed;
     if (subFrames != remaining && (f32)lbl_804918A8[0] / (f32)elapsed < 1.1f) {
         fn_80028F54(lbl_8045CAEC);
         fn_8002CC10();
@@ -378,7 +380,7 @@ void fn_80029BF0(void) {
     fn_80028E14(3);
     lbl_8053A304++;
 }
-
+#pragma pop
 void fn_8002A1E4(s32 arg0, s32 arg1) {
     lbl_8053A2FC = arg0;
     lbl_80539BC4 = arg1;

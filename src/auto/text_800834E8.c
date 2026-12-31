@@ -383,6 +383,10 @@ void fn_800850CC(JKRSolidHeap* self);
 void fn_8008512C(JKRSolidHeap* self);
 }
 
+static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
 JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     if (self != 0) {
         self->vtbl = lbl_80498EF8;

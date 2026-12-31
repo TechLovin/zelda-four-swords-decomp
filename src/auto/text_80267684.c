@@ -75,6 +75,32 @@ void fn_80267818(UnkActor* self) {
     self->unk_0x3C4 += self->unk_0x3FB;
 }
 
+void fn_802678CC(UnkActor* self) {
+    if (self->unk_0x3FB == 1) {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x2F6;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x2F9;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x2FC;
+        } else {
+            self->unk_0x3C4 = 0x2FF;
+        }
+        self->unk_0x3C4 += self->unk_0x3F9;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x2E6;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x2EA;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x2EE;
+        } else {
+            self->unk_0x3C4 = 0x2F2;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    }
+}
+
 void fn_80267A54(UnkActor* self) {
     if (self->unk_0x3FB == 0) {
         if (self->unk_0x3DC == 0) {

@@ -27,3 +27,17 @@ typedef struct UnkActorList_80127E20 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+void fn_80127E20(UnkActorList_80127E20* list, const Vec3f* pos) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&pos->x;
+    f32 z = pos->z;
+    s32 i;
+
+    for (i = 0; i < list->count; i++) {
+        UnkActor_80127E20* actor = fn_801F666C(fn_801F856C(), list->ids[i]);
+
+        if (actor != NULL && actor->unk_0x1A0 == 'FZRA' && actor->unk_0x258 == 0) {
+            *(__vec2x32float__*)&actor->mPos.x = xy;
+            actor->mPos.z = z;
+        }
+    }
+}

@@ -24,3 +24,12 @@ static inline UnkPlayer* getPlayer(s32 index) {
     }
     return lbl_8053AC90->unk_0x4[index];
 }
+
+void fn_8023F78C(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_80254744(getPlayer(i));
+    }
+    lbl_8053A190 = -1;
+}

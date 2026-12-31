@@ -33,3 +33,30 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void* dtor_801F593C(void* self, s16 shouldDelete);
 void dtor_80084580(void* ptr);
 
+UnkActor* fn_801B609C(UnkActor* self, s16 shouldDelete) {
+    s32 i;
+    s32 j;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A38D4;
+        for (i = 0; i < 3; i++) {
+            if (self->unk_0x294[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
+                fn_800EC240(manager, self->unk_0x294[i]);
+                self->unk_0x294[i] = NULL;
+            }
+        }
+        for (j = 0; j < 20; j++) {
+            if (self->unk_0x2A0[j] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
+                fn_800EC240(manager, self->unk_0x2A0[j]);
+                self->unk_0x2A0[j] = NULL;
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

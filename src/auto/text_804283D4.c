@@ -23,7 +23,9 @@ typedef struct THPAudioDecode {
     /* 0x00320 */ u8 mStack[0x64000];
     /* 0x64320 */ OSMessageQueue mFreeAudioBufferQueue;
     /* 0x64340 */ OSMessageQueue mDecodedAudioBufferQueue;
-} THPAudioDecode; // the original is larger
+    /* 0x64360 */ OSMessage mFreeAudioBufferMessage[3];
+    /* 0x6436C */ OSMessage mDecodedAudioBufferMessage[3];
+} THPAudioDecode;
 
 /* The Dolphin SDK's THPVideoDecode.c as a class; its threads use lbl_8053AE80. */
 typedef struct THPVideoDecode {
@@ -158,6 +160,37 @@ void fn_8042A3E4(THPAudioDecode* self) {
 void fn_8042A428(THPAudioDecode* self) {
     if (self->mThreadCreated) {
         fn_80045D44(&self->mThread);
+    }
+}
+
+void fn_8042A534(THPAudioDecode* self, u8* ptr) {
+    THPReadBuffer readBuffer;
+    s32 readFrame;
+    s32 readSize;
+    s32 nextSize;
+    u32 frame;
+
+    readSize = lbl_8052AAD0.mInitReadSize;
+    readFrame = 0;
+    readBuffer.mPtr = ptr;
+
+    while (TRUE) {
+        readBuffer.mFrameNumber = readFrame;
+        fn_8042E53C(&readBuffer);
+        frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+        if (frame == lbl_8052AAD0.mNumFrames - 1) {
+            if (lbl_8052AAD0.mPlayFlag & 1) {
+                readSize = *(s32*)readBuffer.mPtr;
+                readBuffer.mPtr = lbl_8052AAD0.mMovieData;
+            } else {
+                fn_80045FCC(&self->mThread);
+            }
+        } else {
+            nextSize = *(s32*)readBuffer.mPtr;
+            readBuffer.mPtr += readSize;
+            readSize = nextSize;
+        }
+        readFrame++;
     }
 }
 

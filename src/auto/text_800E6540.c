@@ -1,5 +1,9 @@
 /* Functions from 0x800E6540 to 0x800F39EC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
 
 #pragma use_lmw_stmw on
 
@@ -256,6 +260,17 @@ static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+extern void* fn_80086EDC(GlobalObject* object, s16 flag);
+void* fn_800E6540(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_80086EDC(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
 }
 
 void fn_800E6594(JPAEmitterWorkData* work) {

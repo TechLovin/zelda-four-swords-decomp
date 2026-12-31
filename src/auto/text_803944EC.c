@@ -4,8 +4,6 @@
 
 #pragma exceptions on
 
-extern f32 lbl_805431DC; /* 0.0f */
-
 #pragma cplusplus on
 
 /* names from JSystem, inferred */

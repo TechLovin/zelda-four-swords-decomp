@@ -99,6 +99,11 @@ void* fn_8002F34C(JASBNKHeader* header, JKRHeap* heap);
 void* fn_8002FB90(JASBNKHeader* header, JKRHeap* heap);
 s32 fn_80083A3C(JKRHeap* heap);
 
+void* fn_80030FD0(void* self, s16 shouldDelete); /* JASWaveArc::~JASWaveArc */
+void fn_80066F08(void* array, void* dtor);       /* __destroy_new_array */
+JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete);
+
+extern u8 lbl_804919F8[]; /* JASWaveGroup vtable */
 extern u8 lbl_80491A10[]; /* JASBasicWaveBank vtable */
 extern u8 lbl_80491A28[]; /* JASWaveBank vtable */
 
@@ -176,6 +181,28 @@ extern "C" void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap) {
     fn_80027B18(self->mWaveTable, count * 4);
     self->mWaveTableSize = count;
 }
+
+JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self != NULL) {
+            self->vtable = lbl_804919D0;
+            if (self != NULL) {
+                self->vtable = lbl_804919E4;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
+    self->unk_0x78[index].unk_0x30 = waveId;
+    self->unk_0x78[index].mWaveInfo = *info;
+    self->unk_0x78[index].mWaveInfo.unk_0x24 = (s32*)&self->unk_0x04[0x44];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

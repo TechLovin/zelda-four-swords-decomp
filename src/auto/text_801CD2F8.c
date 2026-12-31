@@ -9,3 +9,23 @@ BOOL fn_801CD2F8(s32 index) {
     }
     return result;
 }
+
+s32 fn_801CD30C(s32 index) {
+    s32 result = 0;
+
+    switch (index) {
+        case 0:
+            result = 3;
+            break;
+        case 1:
+            result = 2;
+            break;
+        case 2:
+            break;
+        case 3:
+            result = 1;
+            break;
+    }
+    return result;
+}
+

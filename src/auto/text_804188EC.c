@@ -26,11 +26,10 @@ extern void fn_80416038(void);
 extern void fn_80415028(void);
 extern void fn_80414F78(void);
 
-static MemberFuncPtr lbl_804B1330[3] = {
-    { 0, -1, fn_80416038 },
-    { 0, -1, fn_80415028 },
-    { 0, -1, fn_80414F78 },
-};
+// Pointer-to-member constants (one object each), copied into the table at startup.
+static MemberFuncPtr lbl_804B1330 = { 0, -1, fn_80416038 };
+static MemberFuncPtr lbl_804B133C = { 0, -1, fn_80415028 };
+static MemberFuncPtr lbl_804B1348 = { 0, -1, fn_80414F78 };
 static MemberFuncPtr lbl_804B1354[3] = { 0 };
 
 extern void* __register_global_object(void* object, void* destructor, void* registration);

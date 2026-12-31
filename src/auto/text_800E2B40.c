@@ -53,3 +53,34 @@ J3DShapeFactory* fn_800CE43C(J3DShapeFactory* factory, const J3DShapeBlock* bloc
 s32 fn_800CEB28(J3DShapeFactory* factory, s32 idx, u32 flags);
 s32 fn_800CEBB4(J3DShapeFactory* factory, u32 count);
 
+u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
+    J3DShapeFactory factory;
+    J3DModelHierarchy* hierarchy;
+    u32 size = 0;
+    u16 count;
+
+    fn_800CE43C(&factory, block);
+    count = block->mShapeNum;
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += count * sizeof(void*);
+    size += fn_800CEBB4(&factory, count);
+    for (hierarchy = self->mpModelHierarchy; hierarchy->mType != 0; hierarchy++) {
+        if (hierarchy->mType == 0x12) {
+            size += fn_800CEB28(&factory, hierarchy->mValue, flags);
+        }
+    }
+    return size;
+}
+
+u32 fn_800E3284(J3DModelLoader* self, const J3DTextureBlock* block) {
+    u32 size = 0;
+
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += 0xC;
+    return size;
+}
+

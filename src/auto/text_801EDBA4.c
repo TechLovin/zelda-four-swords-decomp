@@ -45,4 +45,3 @@ void fn_801EDBA4(UnkActor_801EDBA4* self) {
         self->mPos.z = pos.z;
     }
 }
-#pragma scheduling reset

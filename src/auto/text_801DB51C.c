@@ -12,3 +12,8 @@ typedef struct UnkStruct_801DB51C {
 
 void fn_801CE0A4(UnkStruct_801DB51C* self);
 void fn_8013CB44(void* self, void* arg1, s32 arg2, s32 arg3, s32 arg4);
+
+void fn_801DB51C(UnkStruct_801DB51C* self) {
+    fn_801CE0A4(self);
+    fn_8013CB44(self->unk_0x2E4, self->unk_0x00C, 1, 0, 1);
+}

@@ -100,3 +100,31 @@ static inline u32 clampU32(u32 value, u32 min, u32 max) {
     }
     return value;
 }
+
+void fn_801BB1AC(UnkActor_801BB1AC* self) {
+    fn_801D0ED0(self);
+    fn_801D0E58(self);
+    self->unk_0x98 = 2;
+    Rect_set(&self->unk_0x60, lbl_8053EBB0, lbl_8053EBB0, lbl_8053EBC8, lbl_8053EBC8);
+    Rect_copy(&self->unk_0x70, &self->unk_0x60);
+    self->unk_0x80 = lbl_8053EBE4;
+    self->unk_0x84 = lbl_8053EBE4;
+    self->unk_0x88 = lbl_8053EBE8;
+    self->unk_0x8C = lbl_8053EBE8;
+    if (self->unk_0x1A0 == 'LTZR') {
+        self->unk_0xB0 = 0;
+    } else {
+        self->unk_0xB0 = 0x10101;
+    }
+    self->unk_0x230 |= 0x100;
+    Vec3f_set(&self->unk_0x54, lbl_8053EBAC, lbl_8053EBAC, lbl_8053EBAC);
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = fn_801CD664(121) + 60;
+    self->unk_0x254 = lbl_8053EBAC;
+    self->unk_0x258 = lbl_8053EBAC;
+    fn_801D2608(&self->mAnim, lbl_804A3D68, 5);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+    fn_801D1D60(&self->mAnim);
+    self->unk_0x90 = clampU32(self->unk_0x90, 0, 15);
+}

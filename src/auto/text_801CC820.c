@@ -25,3 +25,31 @@ s32 fn_8023B2B0(s32 playerIndex);
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void fn_801F3668(UnkActor_801CC820* actor);
+
+#pragma exceptions on
+BOOL fn_801CC820(s32 playerIndex, Vec3_801CC820* pos) {
+    s32 id;
+    BOOL result = FALSE;
+
+    if (pos != NULL) {
+        pos->x = lbl_8053EF7C;
+        pos->y = lbl_8053EF7C;
+        pos->z = lbl_8053EF7C;
+    }
+    id = fn_8023B2B0(playerIndex);
+    if (id >= 0) {
+        UnkActor_801CC820* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL && actor->unk_0x11C != 0 && actor->mType == 'ARRW' && actor->unk_0x108 > 0) {
+            result = TRUE;
+            if (pos != NULL) {
+                pos->x = actor->mPos.x;
+                pos->y = actor->mPos.y;
+                pos->z = actor->mPos.z;
+            }
+            fn_801F3668(actor);
+        }
+    }
+    return result;
+}
+#pragma exceptions reset

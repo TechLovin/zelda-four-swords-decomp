@@ -14,6 +14,7 @@ struct Vec3f {
 // JGeometry::TBox2<f32>
 struct TBox2 {
     bool isInside(f32 x, f32 y) const { return x >= x0 && y >= y0 && x < x1 && y < y1; }
+    bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
 
     /* 0x0 */ f32 x0;
     /* 0x4 */ f32 y0;
@@ -44,3 +45,20 @@ struct UnkActorManager {
 };
 
 extern "C" UnkScene* fn_802D6A9C(void);
+
+extern "C" void fn_801F7E88(UnkActorManager* self) {
+    UnkScene* scene = fn_802D6A9C();
+    s32 count = self->mCount;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        UnkActor* actor = self->mActors[i];
+
+        if (actor != NULL && actor->unk_0x11C) {
+            if (actor->mLayer != 0 ||
+                (actor->unk_0x194 && !scene->unk_0xCC.isInside(actor->mPos.x, actor->mPos.y))) {
+                actor->unk_0x11C = false;
+            }
+        }
+    }
+}

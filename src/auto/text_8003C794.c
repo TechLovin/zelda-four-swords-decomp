@@ -98,8 +98,7 @@ extern "C" const char* fn_8003C7F8(UnkStreamFileTable* self, int index) {
     if (self->data == 0) {
         return 0;
     }
-    u32 offset = index * 4 + 8;
-    return (const char*)self->data + *(u32*)((u8*)self->data + offset);
+    return (const char*)self->data + ((u32*)self->data)[index + 2]; /* the offsets follow magic and count */
 }
 
 extern "C" s32 fn_8003C820(UnkStreamFileMgr* self, UnkSoundID* id) {

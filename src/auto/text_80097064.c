@@ -812,7 +812,7 @@ J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPan
 bool fn_80096328(J2DPane* self, const ResTIMG* img);                   /* J2DPane::isUsed */
 void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
-void fn_800A3670(J2DWindowEx* self, J3DTevStage* stage, u32 type);    /* J2DWindowEx::setTevStage */
+void fn_800A3670(J2DWindowEx* self, J3DTevStage* stage, J2DWindowEx::stage_enum type); /* J2DWindowEx::setStage */
 bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the frame material is set and not shared with an earlier one */
 void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm);                 /* J2DMaterial::setAnimation */
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                    /* PSMTXConcat */

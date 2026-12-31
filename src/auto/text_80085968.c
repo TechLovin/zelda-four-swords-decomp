@@ -539,6 +539,17 @@ extern "C" s32 fn_80086C64(JSURandomInputStream* self, s32 amount) {
     return skipped;
 }
 
+/* JSURandomInputStream::peek */
+extern "C" s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length) {
+    s32 position = self->getPosition();
+    s32 readLength = fn_80086AF8(self, buffer, length);
+
+    if (readLength != 0) {
+        self->seekPos(position, JSUStreamSeekFrom_SET);
+    }
+    return readLength;
+}
+
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
     s32 result = self->seekPos(offset, whence);

@@ -20,3 +20,12 @@ void fn_803703C8(UnkStruct_80370C18* self);
 void fn_8022FE80(s32 index, s32 arg1, s32 arg2, u8 arg3, u8 arg4);
 u8 fn_80388EEC(s32 playerIdx);
 
+void fn_80370C18(UnkStruct_80370C18* self) {
+    fn_803703C8(self);
+    fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+    if (fn_80388EEC(0)) {
+        self->unk_0x240 = 30;
+        self->unk_0x230 = 6;
+        self->unk_0x23C = 0;
+    }
+}

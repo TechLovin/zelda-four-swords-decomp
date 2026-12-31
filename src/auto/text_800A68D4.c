@@ -1253,7 +1253,8 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
     return value - elapsed * slope;
 }
 
-/* The same cubic for s16 keys */
+/* The same cubic for s16 keys, converted through the fast cast GQRs */
+#pragma gecko_float_typecasts on
 static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s16* value0, const s16* tangent0,
                                            const s16* time1, const s16* value1, const s16* tangent1) {
     f32 start = *time0;

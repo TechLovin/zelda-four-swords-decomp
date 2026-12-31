@@ -1,3 +1,80 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct AnimPlayer AnimPlayer;
+typedef struct UnkEffect UnkEffect;
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct Vec3fPair {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} Vec3fPair;
+
+/* An animation is a list of these, ended by a negative frame. */
+typedef struct AnimFrame {
+    /* 0x0 */ s16 frame;
+    /* 0x2 */ s16 duration;
+} AnimFrame;
+
+typedef struct UnkActor_801334CC UnkActor_801334CC;
+
+typedef struct UnkActorVtable_801334CC {
+    /* 0x00 */ u8 unk_0x00[0x34];
+    /* 0x34 */ u8 (*unk_0x34)(UnkActor_801334CC* self);
+} UnkActorVtable_801334CC;
+
+struct UnkActor_801334CC {
+    /* 0x000 */ UnkActorVtable_801334CC* vtable;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0xC - 0x8];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x60 - 0x18];
+    /* 0x060 */ f32 unk_0x060;
+    /* 0x064 */ f32 unk_0x064;
+    /* 0x068 */ f32 unk_0x068;
+    /* 0x06C */ f32 unk_0x06C;
+    /* 0x070 */ f32 unk_0x070;
+    /* 0x074 */ f32 unk_0x074;
+    /* 0x078 */ f32 unk_0x078;
+    /* 0x07C */ f32 unk_0x07C;
+    /* 0x080 */ f32 unk_0x080;
+    /* 0x084 */ f32 unk_0x084;
+    /* 0x088 */ f32 unk_0x088;
+    /* 0x08C */ f32 unk_0x08C;
+    /* 0x090 */ u32 mParams; /* spawn parameters */
+    /* 0x094 */ u8 unk_0x094[0x11D - 0x94];
+    /* 0x11D */ u8 unk_0x11D;
+    /* 0x11E */ u8 unk_0x11E[0x238 - 0x11E];
+    /* 0x238 */ s32 unk_0x238;
+    /* 0x23C */ u8 unk_0x23C[0x248 - 0x23C];
+    /* 0x248 */ s32 unk_0x248;
+    /* 0x24C */ u8 unk_0x24C[0x250 - 0x24C];
+    /* 0x250 */ u8 anim[0x288 - 0x250]; /* AnimPlayer */
+    /* 0x288 */ UnkEffect* mEffect;
+};
+
+extern const AnimFrame* lbl_8049EB80[3];
+extern const f32 lbl_8053CCF0;
+extern const f32 lbl_8053CD00;
+extern const f32 lbl_8053CD08;
+extern const f32 lbl_8053CD28;
+
+void fn_8010DF98(UnkActor_801334CC* self);
+void fn_80132454(UnkActor_801334CC* self, s32 state);
+void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
+void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
+void fn_801D1F14(AnimPlayer* anim, f32 value);
+UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;
+    dst->z = src->z;
+}

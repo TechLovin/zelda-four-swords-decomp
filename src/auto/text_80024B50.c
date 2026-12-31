@@ -143,8 +143,12 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);             /* JSUPtrList::a
 
 static inline void JAISeq_delete(JAISeq* seq) {
     if (seq != NULL) {
+        *(void**)seq = lbl_8049175C;
         if (&seq->mTrack != NULL) {
             fn_8003626C(&seq->mTrack, -1);
+        }
+        if ((JSUPtrLink*)((u8*)seq + 0x98) != NULL) {
+            fn_80086E44((JSUPtrLink*)((u8*)seq + 0x98), 0);
         }
         fn_80028AD8(&lbl_804B221C, seq, sizeof(JAISeq));
     }
@@ -218,16 +222,13 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
-    u32 size = region.mSize;
+    JAISeqDataRegion range = region;
     bool found = false;
-    u32 start = region.mAddr;
-    u32 end = start + size;
-    JSUPtrLink* link;
     s32 result;
 
-    for (link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
-        if (intersectsRange(start, end, seq->mSeqData)) {
+        if (intersectsRange(range.mAddr, range.mAddr + range.mSize, seq->mSeqData)) {
             fn_80025784(&seq->mSound);
             found = true;
         }

@@ -119,6 +119,10 @@ void fn_800838F4(void* ptr, JKRHeap* heap);                                     
 s32 fn_80083AD0(JKRHeap* heap, int alignment); /* JKRHeap::getMaxAllocatableSize */
 void fn_8008425C(void* self);                  /* JKRHeap::dispose */
 
+static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
 #pragma cplusplus on
 extern "C" JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRExpHeap* heap;
@@ -141,7 +145,7 @@ extern "C" JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     if (memory == 0) {
         return 0;
     }
-    heap = (JKRExpHeap*)memory;
+    heap = (JKRExpHeap*)operator new(sizeof(JKRExpHeap), memory);
     if (heap != 0) {
         heap = fn_8008163C(heap, data, alignedSize - sizeof(JKRExpHeap), parent, errorFlag);
     }

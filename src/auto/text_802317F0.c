@@ -15,7 +15,8 @@ typedef struct UnkPlayerManager {
 } UnkPlayerManager;
 
 extern UnkPlayerManager* lbl_8053AC90;
-s32 fn_80290070(UnkPlayer* player);
+// arg2 and arg3 each point to three floats.
+s32 fn_80290070(UnkPlayer* player, s32 arg1, f32* arg2, f32* arg3, s32 arg4);
 
 static inline u8 isPlayerActive(s32 index) {
     if (lbl_8053AC90 == NULL) {
@@ -31,4 +32,14 @@ static inline u8 isPlayerActive(s32 index) {
         return 0;
     }
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
+}
+
+s32 fn_802317F0(s32 index, s32 arg1, f32* arg2, f32* arg3, s32 arg4) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return fn_80290070(lbl_8053AC90->unk_0x4[index], arg1, arg2, arg3, arg4);
+    }
+    return 0;
 }

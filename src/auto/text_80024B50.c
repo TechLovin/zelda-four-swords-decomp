@@ -218,15 +218,15 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
-    bool found = false;
-    u32 size = region.mSize;
     u32 addr = region.mAddr;
+    u32 size = region.mSize;
+    bool found = false;
     s32 result;
 
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
         if (intersectsRange(addr, size, seq->mSeqData)) {
-            fn_80025784(&seq->mSound);
+            fn_80025784((JAISound*)seq);
             found = true;
         }
     }

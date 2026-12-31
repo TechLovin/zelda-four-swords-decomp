@@ -9,3 +9,14 @@ typedef struct UnkSub_8021BD18 {
 
 extern const s32 lbl_8046A678[4];
 
+void fn_8021BCBC(UnkSub_8021BD18* self) {
+    self->unk_0x8++;
+    if (self->unk_0x8 >= 4) {
+        self->unk_0x8 = 0;
+        self->unk_0x4++;
+        if (self->unk_0x4 >= sizeof(lbl_8046A678) / sizeof(lbl_8046A678[0])) {
+            self->unk_0x4 = 0;
+        }
+    }
+    self->unk_0x0 = lbl_8046A678[self->unk_0x4] + 0x3B5;
+}

@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     f32 x;
@@ -30,4 +31,12 @@ static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_8023F1D4(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, u8 arg4) {
+    fn_80252F80(lbl_8053AC90->unk_0x4[index], pos, arg2, arg3, arg4);
+    Vec3f_Copy(&lbl_8053AC90->unk_0x14[index], pos);
+    lbl_8053AC90->unk_0x44[index] = arg2;
+    lbl_8053AC90->unk_0x54[index] = arg3;
+    lbl_8053AC90->unk_0x64[index] = arg4;
 }

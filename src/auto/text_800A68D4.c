@@ -97,6 +97,10 @@ void fn_800AEEC4(void) {
 
 }
 
+s32 fn_800AEEC8(void) {
+    return 0;
+}
+
 void fn_800AEF18(void) {
 
 }

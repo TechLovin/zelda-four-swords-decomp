@@ -16,20 +16,6 @@ typedef struct JSUPtrList {
     /* 0x08 */ u32 mLength;
 } JSUPtrList; // size 0xC
 
-typedef struct JSUTree {
-    /* 0x00 */ JSUPtrList mList;
-    /* 0x0C */ JSUPtrLink mLink;
-} JSUTree; // size 0x1C
-
-typedef struct JASHeap {
-    /* 0x00 */ JSUTree mTree;
-    /* 0x1C */ u8 mMutex[0x18];
-    /* 0x34 */ void* mDisposer;
-    /* 0x38 */ u8* mBase;
-    /* 0x3C */ u32 mSize;
-    /* 0x40 */ u32 unk_0x40;
-} JASHeap; // size 0x44
-
 // Node of the runtime's global destructor chain.
 typedef struct DestructorChain {
     struct DestructorChain* next;
@@ -44,22 +30,40 @@ void fn_80086E2C(JSUPtrLink* self, void* object);
 void fn_80086F44(JSUPtrList* self);
 
 extern DestructorChain lbl_804B24B0;
-extern JASHeap lbl_804B24BC; /* JASKernel's ARAM heap */
 
-static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
-    fn_80086F44(&self->mList);
-    fn_80086E2C(&self->mLink, owner);
-    return self;
-}
+#pragma cplusplus on
+inline void* operator new(u32 size, void* ptr) { return ptr; }
 
-static inline JASHeap* JASHeap_ct(JASHeap* self, void* disposer) {
-    JSUTree_ct(&self->mTree, self);
-    self->mDisposer = disposer;
-    self->mBase = NULL;
-    self->mSize = 0;
-    self->unk_0x40 = 0;
-    fn_80043530(self->mMutex);
-    return self;
-}
+class JSUTree {
+public:
+    JSUTree(void* owner) {
+        fn_80086F44(&mList);
+        fn_80086E2C(&mLink, owner);
+    }
+
+    /* 0x00 */ JSUPtrList mList;
+    /* 0x0C */ JSUPtrLink mLink;
+}; // size 0x1C
+
+class JASHeap {
+public:
+    JASHeap(void* disposer) : mTree(this) {
+        mDisposer = disposer;
+        mBase = 0;
+        mSize = 0;
+        unk_0x40 = 0;
+        fn_80043530(mMutex);
+    }
+
+    /* 0x00 */ JSUTree mTree;
+    /* 0x1C */ u8 mMutex[0x18];
+    /* 0x34 */ void* mDisposer;
+    /* 0x38 */ u8* mBase;
+    /* 0x3C */ u32 mSize;
+    /* 0x40 */ u32 unk_0x40;
+}; // size 0x44
+
+extern "C" JASHeap lbl_804B24BC; /* JASKernel's ARAM heap */
+#pragma cplusplus reset
 
 

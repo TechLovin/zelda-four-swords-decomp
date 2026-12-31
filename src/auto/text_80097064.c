@@ -1110,6 +1110,14 @@ extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 heig
 }
 
 #pragma cplusplus on
+extern "C" bool fn_800A1DE4(J2DWindow* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
+    self->mBlack = *black;
+    self->mWhite = *white;
+    return true;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" JUTColor fn_800A1E2C(const J2DWindow* self) {
     return self->mBlack;
 }

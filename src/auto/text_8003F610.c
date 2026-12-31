@@ -9580,6 +9580,44 @@ s32 fn_80064DF0(u32* instruction, u32 address) {
     return error;
 }
 
+s32 fn_80064E3C(void* data, u32 start, u32* length, s32 accessOptions, BOOL read) {
+    s32 error;
+    u32 targetMSR;
+    void* address;
+    u32 trkMSR;
+    TRKExceptionStatus savedStatus = gTRKExceptionStatus_804979FC;
+
+    gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
+
+    address = (void*)fn_80065B84(start);
+    error = fn_80064F88((u32)address, *length, read ? VALIDMEM_Readable : VALIDMEM_Writeable);
+
+    if (error != 0) {
+        *length = 0;
+    } else {
+        trkMSR = fn_800636A0();
+        targetMSR = trkMSR | (gTRKCPUState.msr & MSR_DR);
+
+        if (read) {
+            fn_800636B0(data, address, *length, trkMSR, targetMSR);
+        } else {
+            fn_800636B0(address, data, *length, targetMSR, trkMSR);
+            fn_800635B0(address, *length);
+            if ((void*)start != address) {
+                fn_800635B0((void*)start, *length);
+            }
+        }
+    }
+
+    if (gTRKExceptionStatus_804979FC.exceptionDetected) {
+        error = DS_CWDSException;
+        *length = 0;
+    }
+
+    gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
+}
+
 s32 TRKInitializeTarget(void) {
     gTRKState.stopped = TRUE;
     gTRKState.msr = fn_800636A0();

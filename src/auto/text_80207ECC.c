@@ -8,3 +8,12 @@ typedef struct UnkActor_80207ECC {
 } UnkActor_80207ECC;
 
 void fn_80208244(UnkActor_80207ECC* self, s32 state);
+
+#pragma exceptions on
+void fn_80207ECC(UnkActor_80207ECC* self) {
+    switch (self->unk_0x248) {
+        case 1:
+            fn_80208244(self, 3);
+            break;
+    }
+}

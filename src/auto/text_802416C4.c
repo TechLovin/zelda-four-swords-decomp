@@ -12,3 +12,10 @@ typedef struct UnkPlayer {
 } UnkPlayer;
 
 s32 fn_802373EC(s32 index);
+
+s32 fn_802416C4(UnkPlayer* player) {
+    if (player->unk_0xD60 >= 0) {
+        return fn_802373EC(player->unk_0xD60);
+    }
+    return player->unk_0xC10;
+}

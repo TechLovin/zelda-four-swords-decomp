@@ -37,28 +37,6 @@ extern "C" s32 fn_8023EF50(s32 index);
 extern "C" SlotTable* fn_80204638(void);
 extern "C" void fn_802048F4(SlotTable* self);
 
-/* stores the actor id of every player in the scene, -1 for the missing ones */
-static inline void updatePlayerIds(void) {
-    s32 i;
-    s32 id;
-
-    for (i = 0; i < 4; i++) {
-        fn_802D39B8(fn_802D6A9C(), i, -1);
-        if (fn_8023EBB8(i)) {
-            id = fn_8023EF50(i);
-            fn_802D39B8(fn_802D6A9C(), i, id);
-        }
-    }
-}
-
-static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
-    return self->mActors[index];
-}
-
-static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
-    return self->mCount;
-}
-
 /* deactivates every actor but the players' ones and a few types */
 static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
     s32 i;

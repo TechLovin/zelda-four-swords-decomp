@@ -47,10 +47,15 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
 }
 
 static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
-    f32 left = src->left;
-    f32 top = src->top;
-    f32 right = src->right;
-    f32 bottom = src->bottom;
+    f32 left;
+    f32 bottom;
+    f32 right;
+    f32 top;
+
+    left = src->left;
+    top = src->top;
+    right = src->right;
+    bottom = src->bottom;
 
     dst->left = left;
     dst->top = top;

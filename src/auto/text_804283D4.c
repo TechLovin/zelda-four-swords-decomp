@@ -60,3 +60,22 @@ UnkThread_8042A7FC* fn_8042A7FC(UnkThread_8042A7FC* self) {
     return self;
 }
 
+BOOL fn_8042A88C(UnkThread_8042A7FC* self, s32 priority, void* param) {
+    if (param != NULL) {
+        if (!fn_8004581C(&self->mThread, fn_8042E624, param, self->mStack + sizeof(self->mStack),
+                         sizeof(self->mStack), priority, 1)) {
+            return FALSE;
+        }
+    } else {
+        if (!fn_8004581C(&self->mThread, fn_8042E5FC, NULL, self->mStack + sizeof(self->mStack),
+                         sizeof(self->mStack), priority, 1)) {
+            return FALSE;
+        }
+    }
+    fn_80042EBC(&self->mQueue1, self->mMessages1, 3);
+    fn_80042EBC(&self->mQueue2, self->mMessages2, 3);
+    self->mCreated = TRUE;
+    self->unk_0x64378 = TRUE;
+    return TRUE;
+}
+

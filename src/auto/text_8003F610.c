@@ -5091,6 +5091,32 @@ void fn_800522EC(s32 chan, OSContext* context) {
     }
 }
 
+#pragma dont_inline on
+void fn_80052864(OSAlarm* alarm, OSContext* context) {
+    s32 chan;
+    CARDControl* card;
+    CARDCallback callback;
+
+    for (chan = 0; chan < 2; chan++) {
+        card = &lbl_804B5BA0[chan];
+        if (alarm == &card->alarm) {
+            break;
+        }
+    }
+
+    if (!card->attached) {
+        return;
+    }
+
+    fn_80072384(chan, NULL);
+    callback = card->exiCallback;
+    if (callback != NULL) {
+        card->exiCallback = NULL;
+        callback(chan, CARD_RESULT_IOERROR);
+    }
+}
+#pragma dont_inline reset
+
 s32 fn_80053048(s32 chan, u32 addr, CARDCallback callback) {
     CARDControl* card = &lbl_804B5BA0[chan];
     s32 result;
@@ -6793,21 +6819,20 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005ECBC(s32 id, GXColor* color) {
-    u32 regRA = 0;
+void fn_8005ECBC(s32 id, GXColor color) {
+    u32 regRA;
     u32 regBG;
 
-    SET_REG_FIELD(regRA, 8, 0, color->r);
-    SET_REG_FIELD(regRA, 8, 12, color->a);
-    SET_REG_FIELD(regRA, 4, 20, 8);
-    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
-
+    regRA = 0;
     regBG = 0;
-    SET_REG_FIELD(regBG, 8, 0, color->b);
-    SET_REG_FIELD(regBG, 8, 12, color->g);
+    SET_REG_FIELD(regRA, 8, 0, color.r);
+    SET_REG_FIELD(regRA, 8, 12, color.a);
+    SET_REG_FIELD(regBG, 8, 0, color.b);
+    SET_REG_FIELD(regBG, 8, 12, color.g);
+    SET_REG_FIELD(regRA, 4, 20, 8);
     SET_REG_FIELD(regBG, 4, 20, 8);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
     SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
-
     GX_WRITE_BP_REG(regRA);
     GX_WRITE_BP_REG(regBG);
     __GXData->bpSent = 0;
@@ -7954,6 +7979,13 @@ s32 fn_80064DF0(u32* instruction, u32 address) {
     }
 
     return error;
+}
+
+s32 TRKInitializeTarget(void) {
+    gTRKState.stopped = TRUE;
+    gTRKState.msr = fn_800636A0();
+    lbl_804B8618[0] = 0xE0000000;
+    return 0;
 }
 
 void fn_80065E70(void);

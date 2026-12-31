@@ -84,6 +84,9 @@ extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
 extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
 extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
 
+// Dolphin SDK OSReboot.c
+extern BOOL lbl_8053A450; // Prepared
+
 // Dolphin SDK fstload.c
 typedef struct DVDCommandBlock DVDCommandBlock;
 typedef struct DVDDiskID DVDDiskID;
@@ -172,6 +175,20 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     }
     cell->prev->next = cell->next;
     return list;
+}
+
+__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
+    __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
+    __OSExceptionHandler oldHandler = *entry;
+
+    *entry = handler;
+    return oldHandler;
+}
+
+__OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
+    __OSExceptionHandler* table = OSExceptionTable_8053A3F4;
+
+    return table[exception];
 }
 
 void fn_80040B04(s32 heap, void* ptr) {
@@ -308,6 +325,79 @@ void fn_800450A8(void) {
 
 void fn_800489B0(void) {
 
+}
+
+void fn_8004B56C(void) {
+    if (lbl_8053A550 != NULL) {
+        lbl_8053A550();
+    }
+}
+
+void cb(s32 result, DVDCommandBlock* block) {
+    if (result > 0) {
+        switch (lbl_8053A558) {
+            case 0:
+                lbl_8053A558 = 1;
+                fn_8004A678(block, bb2_8053A55C, ROUND_UP_32(sizeof(DVDBB2)), 0x420, cb);
+                break;
+            case 1:
+                lbl_8053A558 = 2;
+                fn_8004A678(block, bb2_8053A55C->FSTAddress, ROUND_UP_32(bb2_8053A55C->FSTLength),
+                            bb2_8053A55C->FSTPosition, cb);
+                break;
+        }
+    } else if (result == -1) {
+    } else if (result == -4) {
+        lbl_8053A558 = 0;
+        DVDReset();
+        DVDReadDiskID(block, idTmp_8053A560, cb);
+    }
+}
+
+VIRetraceCallback fn_8004BA50(VIRetraceCallback callback) {
+    BOOL enabled;
+    VIRetraceCallback prev = lbl_8053A57C;
+
+    enabled = OSDisableInterrupts();
+    lbl_8053A57C = callback;
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+
+VITiming* fn_8004BAD8(VITVMode mode) {
+    VIData* data = &lbl_804963E8;
+
+    switch (mode) {
+        case VI_TVMODE_NTSC_INT:
+            return &data->timing[0];
+        case VI_TVMODE_NTSC_DS:
+            return &data->timing[1];
+        case VI_TVMODE_PAL_INT:
+            return &data->timing[2];
+        case VI_TVMODE_PAL_DS:
+            return &data->timing[3];
+        case VI_TVMODE_EURGB60_INT:
+            return &data->timing[0];
+        case VI_TVMODE_EURGB60_DS:
+            return &data->timing[1];
+        case VI_TVMODE_MPAL_INT:
+            return &data->timing[4];
+        case VI_TVMODE_MPAL_DS:
+            return &data->timing[5];
+        case VI_TVMODE_NTSC_PROG:
+            return &data->timing[6];
+        case VI_TVMODE_NTSC_3D:
+            return &data->timing[7];
+        case VI_TVMODE_DEBUG_PAL_INT:
+            return &data->timing[2];
+        case VI_TVMODE_DEBUG_PAL_DS:
+            return &data->timing[3];
+        case VI_TVMODE_GCA_INT:
+            return &data->timing[8];
+        case VI_TVMODE_GCA_PROG:
+            return &data->timing[9];
+    }
+    return NULL;
 }
 
 void fn_80051A18(void) {

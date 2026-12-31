@@ -178,7 +178,7 @@ extern "C" void fn_8003B85C(JAUSeqCollection* self, const void* data) {
 
 #pragma cplusplus on
 extern "C" JAUSeqDataMgr_SeqCollection* fn_8003B8AC(JAUSeqDataMgr_SeqCollection* self) {
-    self->vtbl = lbl_80491790;
+    initSeqDataMgr(&self->vtbl);
     self->mCollection.mData = 0;
     self->vtbl = lbl_804954A0;
     self->mUser = 0;
@@ -208,10 +208,12 @@ extern "C" s32 fn_8003B940(JAUSeqDataMgr_SeqCollection* self, const JAISoundIDIn
     if (!self->mCollection.isValid()) {
         return 0;
     }
-    if (self->mCollection.getSeqData(soundID->mGroupID, soundID->mWaveID, seqData)) {
-        return 2;
+    bool found = self->mCollection.getSeqData(soundID->mGroupID, soundID->mWaveID, seqData);
+    s32 result = 0;
+    if (found) {
+        result = 2;
     }
-    return 0;
+    return result;
 }
 #pragma cplusplus reset
 

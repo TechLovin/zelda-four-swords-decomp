@@ -60,6 +60,45 @@ typedef struct JPABaseEmitter {
     /* 0x113 */ u8 mResMgrID;
 } JPABaseEmitter; // size 0x114
 
+typedef struct JPABaseShapeData {
+    /* 0x00 */ u8 unk_0x0[0x24];
+    /* 0x24 */ s16 mClrAnmMaxFrm;
+    /* 0x26 */ u8 unk_0x26[0x9];
+    /* 0x2F */ u8 mClrAnmRndmMask;
+} JPABaseShapeData;
+
+typedef struct JPABaseShape {
+    /* 0x00 */ const JPABaseShapeData* mData;
+} JPABaseShape;
+
+struct JPAResource {
+    /* 0x00 */ u8 unk_0x0[0x1C];
+    /* 0x1C */ JPABaseShape* mBaseShape;
+};
+
+typedef struct JPABaseParticle {
+    /* 0x00 */ u8 unk_0x0[0x80];
+    /* 0x80 */ s16 mAge;
+    /* 0x84 */ f32 mTime;
+    /* 0x88 */ u8 unk_0x88[0xD];
+    /* 0x95 */ u8 mAnmRandom;
+} JPABaseParticle;
+
+typedef struct JPAEmitterWorkData {
+    /* 0x000 */ JPABaseEmitter* mEmitter;
+    /* 0x004 */ JPAResource* mResource;
+    /* 0x008 */ u8 unk_0x8[0x20C];
+    /* 0x214 */ s16 mClrKeyFrame;
+} JPAEmitterWorkData;
+
+static inline s32 JPABaseShape_getClrAnmMaxFrm(const JPABaseShape* self) {
+    return self->mData->mClrAnmMaxFrm;
+}
+
+static inline u32 JPABaseShape_getClrLoopOffset(const JPABaseShape* self, u8 random) {
+    return random & self->mData->mClrAnmRndmMask;
+}
+
 void dtor_80084580(void* ptr);
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);

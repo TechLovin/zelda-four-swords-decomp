@@ -52,8 +52,27 @@ void fn_8017EADC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->z = src->z;
 }
 
+void fn_8017EAF8(UnkStruct_8017EAB4* self, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&self->unk_0x3C.x = xy;
+    self->unk_0x3C.z = z;
+}
+
 void fn_8017EB0C(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
 }
+
+BOOL fn_8017EB1C(f32 arg0) {
+    UnkStruct_8053AB10_30* obj = lbl_8053AB10->unk_0x30;
+
+    if (obj->unk_0x284 == 0) {
+        obj->unk_0x284 = 1;
+        obj->unk_0x28C = arg0;
+    }
+    return FALSE;
+}
+

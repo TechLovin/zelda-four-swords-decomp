@@ -679,6 +679,28 @@ u32 fn_800E33FC(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags
     }
     return size;
 }
+
+J3DJointTree* fn_800E34CC(J3DJointTree* self) {
+    self->vtable = lbl_8049BDE4;
+    self->mHierarchy = NULL;
+    self->mFlags = 0;
+    self->mModelDataType = 0;
+    self->mRootNode = NULL;
+    self->mBasicMtxCalc = NULL;
+    self->mJointNodePointer = NULL;
+    self->mJointNum = 0;
+    self->mWEvlpMtxNum = 0;
+    self->mWEvlpMixMtxNum = NULL;
+    self->mWEvlpMixMtxIndex = NULL;
+    self->mWEvlpMixWeight = NULL;
+    self->mInvJointMtx = NULL;
+    self->mWEvlpImportantMtxIdx = NULL;
+    fn_800BB798(&self->mDrawMtxData);
+    self->unk_0x40 = 0;
+    self->mJointName = NULL;
+    return self;
+}
+
 #pragma use_lmw_stmw reset
 
 extern u32 lbl_8053A9E8;
@@ -960,6 +982,17 @@ void fn_800E6198(JFWDisplay* self) {
     if (self->mCombinationRatio > 1.0f) {
         self->mCombinationRatio = 1.0f;
     }
+}
+
+void fn_800E6224(void) {
+    JFWAlarm alarm;
+
+    fn_80086E2C(&alarm.mLink, &alarm);
+    createAlarm(&alarm);
+    OSSetAlarm(&alarm.mAlarm, fn_80067944(0.5 * OS_TIMER_CLOCK), fn_800E6314);
+    fn_8005BDDC();
+    cancelAlarm(&alarm);
+    destroyLink(&alarm.mLink);
 }
 
 void fn_800E6314(OSAlarm* alarm, OSContext* context) {

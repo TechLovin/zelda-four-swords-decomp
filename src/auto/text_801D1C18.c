@@ -48,12 +48,11 @@ static inline s32 clampValue(s32 value, s32 min, s32 max) {
 // Finds the entry the current frame falls in and takes its value.
 static inline void updateValue(AnimPlayer* anim) {
     f32 frame = anim->frameCtrl.frame;
-    AnimFrame* frames = anim->anims[anim->animIndex];
-    AnimFrame* entry;
+    AnimFrame* entry = anim->anims[anim->animIndex];
     s32 time = 0;
     s32 i = 0;
 
-    for (entry = frames; entry->value >= 0; entry++, i++) {
+    for (; entry->value >= 0; entry++, i++) {
         s32 end = time + entry->duration;
         if (time <= frame && frame < end) {
             anim->value = clampValue(entry->value, anim->minValue, anim->maxValue);

@@ -122,3 +122,9 @@ void fn_80196D30(void* arg0, void* arg1) {
     fn_80134DE4(lbl_8053AAF8, arg0, arg1);
 }
 
+void fn_80196D60(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+

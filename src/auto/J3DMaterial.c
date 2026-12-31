@@ -444,7 +444,7 @@ typedef struct J3DTexMtx {
 } J3DTexMtx; // size 0x94
 
 void fn_800C0558(const J3DTexMtx* self, u32 idx);        /* J3DTexMtx::loadTexMtx */
-void fn_800C05BC(const f32 (*mtx)[4], u32 id, u32 type); /* J3DGDLoadTexMtxImm */
+void fn_800C05BC(const f32 (*mtx)[4], u32 id, s32 type); /* J3DGDLoadTexMtxImm */
 void fn_800C0B3C(const J3DTexMtx* self, u32 idx);        /* J3DTexMtx::loadPostTexMtx */
 void fn_800C0B9C(const f32 (*mtx)[4], u32 id);           /* J3DGDLoadPostTexMtxImm */
 
@@ -872,6 +872,18 @@ void fn_800BF624(void) {
 void fn_800BF628(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_800BF62C(J3DMaterial* self) {
+    if (lbl_80536C50.mFlags & 0x40000000) {
+        self->mTexGenBlock->unkVirtual_0x14();
+    } else {
+        self->mTexGenBlock->unkVirtual_0x0C();
+    }
+    fn_800BF718(self);
+    fn_800BF700(self);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800BF6A4(J3DMaterial* self, const f32 (*mtx)[4]) {
@@ -1489,25 +1501,21 @@ extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C24D0(J3DDrawBuffer* self) {
-    J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
-    (self->*func)();
+extern "C" void fn_800C24D0(const J3DDrawBuffer& self) {
+    J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self.mDrawMode];
+    (self.*func)();
 }
 #pragma cplusplus on
-extern "C" void fn_800C2524(J3DDrawBuffer* self) {
-    J3DPacket** buffer = self->mpBuffer;
-    u32 size = self->mEntryTableSize;
+extern "C" void fn_800C2524(const J3DDrawBuffer& self) {
+    u32 size = self.mEntryTableSize;
+    J3DPacket** buffer = self.mpBuffer;
     for (u32 i = 0; i < size; i++) {
         for (J3DPacket* packet = buffer[i]; packet != NULL; packet = packet->mpNextPacket) {
             packet->draw();
         }
     }
 }
-
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_800C25A8(const J3DDrawBuffer* self) {
     for (int i = self->mEntryTableSize - 1; i >= 0; i--) {
         for (J3DPacket* packet = self->mpBuffer[i]; packet != NULL; packet = packet->mpNextPacket) {

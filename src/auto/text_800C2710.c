@@ -3791,6 +3791,10 @@ extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+extern "C" void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data) {
+    fn_800CF678(self, (J3DAnmTransformFull*)self->mAnm, data);
+}
+
 #pragma cplusplus reset
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;

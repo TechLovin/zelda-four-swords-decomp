@@ -23,7 +23,8 @@ typedef struct JASDSPChannel {
 typedef struct JASDspTChannel {
     /* 0x000 */ u16 mIsActive;
     /* 0x002 */ u16 mIsFinished;
-    /* 0x004 */ u8 unk_0x4[0x10 - 0x4];
+    /* 0x004 */ u16 mPitch;
+    /* 0x006 */ u8 unk_0x6[0x10 - 0x6];
     /* 0x010 */ u16 mMixer[8][4];
     /* 0x050 */ u16 unk_0x50;
     /* 0x052 */ u16 unk_0x52;

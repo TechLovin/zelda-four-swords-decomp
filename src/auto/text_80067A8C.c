@@ -794,6 +794,21 @@ void exit(int status) {
     _ExitProcess();
 }
 
+void fn_80067DA8(__mem_pool_obj* pool, void* ptr) {
+    u32 size;
+
+    if (ptr == NULL) {
+        return;
+    }
+
+    size = __msize_inline(ptr);
+    if (size <= max_fix_size) {
+        fn_80067E00(pool, ptr, size);
+    } else {
+        fn_80067F58(pool, ptr);
+    }
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -995,6 +1010,16 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
 
     va_start(args, format);
     return __vsnprintf(str, size, format, args);
+}
+
+void* fn_8006B6D4(void* ctrl, const char* buffer, u32 count) {
+    __OutStrCtrl* osc = ctrl;
+    u32 chars;
+
+    chars = (osc->CharsWritten + count <= osc->MaxCharCount) ? count : osc->MaxCharCount - osc->CharsWritten;
+    memcpy(osc->CharStr + osc->CharsWritten, buffer, chars);
+    osc->CharsWritten += chars;
+    return (void*)1;
 }
 
 void* __FileWrite(void* file, const char* buffer, u32 count) {

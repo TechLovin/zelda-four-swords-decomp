@@ -231,6 +231,21 @@ static inline JKRDvdFile* JKRFile_ct(JKRDvdFile* self) {
     self->mIsAvailable = FALSE;
     return self;
 }
+
+/* JKRFile's data, the start of a JKRDvdFile. */
+typedef struct JKRFileBase {
+    /* 0x00 */ JKRDisposer mDisposer;
+    /* 0x18 */ u8 mIsAvailable;
+} JKRFileBase; // size 0x1C
+
+/* JKRFile's constructor. */
+static inline JKRFileBase* JKRFileBase_ct(JKRFileBase* self) {
+    fn_8007E6F4(&self->mDisposer);
+    self->mDisposer.vtbl = lbl_80498B90;
+    self->mIsAvailable = FALSE;
+    return self;
+}
+
 extern JSUPtrList lbl_8052E820;       // JKRDvdFile::sDvdList
 extern const char lbl_8045E200[];     // "JKRDvdFile.cpp"
 extern const char lbl_8045E210[];
@@ -255,6 +270,26 @@ s32 fn_8007B82C(JKRAramStreamCommand* command);                                 
 void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                             // JKRAramStream::setTransBuffer
 
 #pragma cplusplus on
+extern "C" JKRDvdFile* fn_8007E7E0(JKRDvdFile* self) {
+    JKRFile_ct(self);
+    self->mDisposer.vtbl = lbl_80498D60;
+    fn_80086E2C(&self->mDvdLink, self);
+    fn_8007E9A0(self);
+    return self;
+}
+
+extern "C" JKRDvdFile* fn_8007E854(JKRDvdFile* self, s32 entryNum) {
+    JKRFile_ct(self);
+    self->mDisposer.vtbl = lbl_80498D60;
+    fn_80086E2C(&self->mDvdLink, self);
+    fn_8007E9A0(self);
+    self->mIsAvailable = ((JKRDvdFileVirtual*)self)->openEntry(entryNum);
+    if (self->mIsAvailable) {
+        return self;
+    }
+    return self;
+}
+
 extern "C" JKRDvdFile* fn_8007E904(JKRDvdFile* self, s16 shouldDelete) {
     if (self != NULL) {
         self->mDisposer.vtbl = lbl_80498D60;

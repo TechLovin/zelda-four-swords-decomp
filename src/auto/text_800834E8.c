@@ -789,7 +789,7 @@ void DCInvalidateRange(void* addr, u32 length);
 }
 
 /* JKRMemArchive::open(entryNum, mountDirection) */
-extern "C" u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection) {
+extern "C" OpenResult fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection) {
     self->mArcHeader = 0;
     self->mArcInfoBlock = 0;
     self->mArchiveData = 0;

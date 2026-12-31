@@ -72,3 +72,12 @@ public:
     /* 0x0C */ TVector<UnkActor*> mActors;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void fn_80118798(UnkClass_80118798* self, UnkActor* actor) {
+    UnkActor** it = find_if(self->mActors.begin(), self->mActors.end(), UnkActorIdEqual(actor->unk_0x198));
+    if (it != self->mActors.end()) {
+        self->mActors.erase(it);
+    }
+}

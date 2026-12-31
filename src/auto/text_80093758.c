@@ -220,6 +220,7 @@ public:
 
 /* JUtility::TColor */
 struct TColor {
+    TColor(u32 color) { set(color); }
     TColor(const TColor& other) { set(other.toUInt32()); }
 
     void set(u32 color) { *(u32*)&r = color; }

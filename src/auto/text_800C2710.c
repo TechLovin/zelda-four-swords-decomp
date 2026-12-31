@@ -86,6 +86,11 @@ struct J3DGXColorS10 : public GXColorS10 {
 };
 #pragma cplusplus reset
 
+/* GXColorS10 assignment as C: a block copy, where C++ copies each member */
+static inline void GXColorS10_copy(GXColorS10* dst, const GXColorS10* src) {
+    *dst = *src;
+}
+
 typedef struct J3DMaterialInitData {
     /* 0x000 */ u8 mMaterialMode;
     /* 0x001 */ u8 mCullModeIdx;
@@ -3848,14 +3853,15 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
+extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* __restrict block, u32 flags) {
     J3DShapeFactory factory;
-    J3DShapeTable* shapeTable = self->mpModelData->getShapeTable();
+    J3DShapeTable* shapeTable;
     JUTNameTab* nameTab;
     const J3DModelHierarchy* hierarchy;
     void* vtxDescList;
 
     self->mpShapeBlock = (void*)block;
+    shapeTable = self->mpModelData->getShapeTable();
     fn_800CE43C(&factory, block);
     shapeTable->mShapeNum = block->mShapeNum;
     if (block->mNameTabOffset != 0) {

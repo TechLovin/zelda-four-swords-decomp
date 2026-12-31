@@ -510,6 +510,15 @@ void fn_800B7720(J2DTextBoxEx* self) {
     }
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800B7738(J2DTextBoxEx* self, const ResFONT* font) {
+    if (self->getFont() && self->getFont()->getResFont() == font) {
+        return true;
+    }
+    return fn_800963B0(self, font);
+}
+#pragma cplusplus reset
+
 void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
     if (self->mMaterial != NULL) {
         fn_800AF5F4(self->mMaterial, anm);

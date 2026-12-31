@@ -11,6 +11,7 @@ struct JAUSoundObject;
 class JAISoundID {
 public:
     JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
     /* 0x00 */ u32 mId;
 }; // size 0x4

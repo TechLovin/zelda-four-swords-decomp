@@ -135,6 +135,9 @@ extern JKRHeap* lbl_8053A2C0;      // JASDram
 extern void* lbl_80491898[];       // vtable
 extern JASProbe* lbl_8052E1A8[16]; // JASProbe::sProbeTable
 extern const char lbl_8045CB0C[];  // "MONO-MIX"
+extern const char lbl_8045CB18[];  // "MONO(W)-MIX"
+extern const char lbl_8053B0A0[7]; // "DSPMIX"
+extern const char lbl_8053B0A8[7]; // "MIXING"
 
 #pragma cplusplus on
 class JASCriticalSection {

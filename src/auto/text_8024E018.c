@@ -38,7 +38,7 @@ BOOL fn_8024E03C(UnkPlayer* player) {
     return FALSE;
 }
 
-BOOL fn_8024E060(UnkPlayer* player) {
+u8 fn_8024E060(UnkPlayer* player) {
     if (player->unk_0x454 != 0) {
         return FALSE;
     }

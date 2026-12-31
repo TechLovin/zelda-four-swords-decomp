@@ -152,6 +152,43 @@ static inline void JUTProcBar_delete(JUTProcBar* self) {
     }
 }
 
+static inline void JUTXfb_clearIndex(JUTXfb* self) {
+    self->mDrawingXfbIndex = -1;
+    self->mDrawnXfbIndex = -1;
+    self->mDisplayingXfbIndex = -1;
+}
+
+static inline JUTXfb* JUTXfb_construct(JUTXfb* self, void* heap, s32 bufferNum) {
+    if (self != NULL) {
+        const GXRenderModeObj* mode;
+        u16 efbHeight;
+        u16 width;
+
+        self->mBufferNum = bufferNum;
+        JUTXfb_clearIndex(self);
+        self->mSDrawingFlag = 99;
+        mode = lbl_8053A980->mRenderObj;
+        efbHeight = mode->efbHeight;
+        width = mode->fbWidth;
+        fn_80093198(self, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
+    }
+    return self;
+}
+
+static inline void JUTXfb_delete(JUTXfb* self) {
+    if (self != NULL) {
+        s32 i;
+
+        for (i = 0; i < 3; i++) {
+            if (self->mXfbAllocated[i] && self->mBuffer[i] != NULL) {
+                dtor_80084580(self->mBuffer[i]);
+            }
+        }
+        lbl_8053A998 = NULL;
+        dtor_80084580(self);
+    }
+}
+
 static inline u8 JSUHiByte(u16 value) {
     return value >> 8;
 }

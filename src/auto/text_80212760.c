@@ -32,3 +32,20 @@ void dtor_801F593C(void* self, s16 shouldDelete);
 UnkList* fn_80212AC0(void);
 void fn_80212BA0(UnkList* self, s32 value);
 
+UnkClass_80212800* fn_80212760(UnkClass_80212800* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A6270;
+        fn_80212BA0(fn_80212AC0(), self->unk_0x198);
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

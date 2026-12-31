@@ -205,6 +205,7 @@ struct JPAResourceManager {
 
 s32 fn_8006D828(const char* a, const char* b);                       // strcmp
 void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName); // JUTTexture::storeTIMG
+void fn_80092984(JUTTexture* self, s32 mapID);                       // JUTTexture::load
 
 typedef struct JPABaseParticle {
     /* 0x00 */ u8 unk_0x0[0xC];

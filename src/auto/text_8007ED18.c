@@ -111,12 +111,53 @@ void* fn_8007F2B4(void** self, s16 shouldDelete) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking) {
+    JKRDvdFile* dvdFile = command->mDvdFile;
+
+    fn_80043568(&dvdFile->unk_0x34);
+    if (command->mStreamCommand != NULL) {
+        JKRAramStreamCommand* result = fn_8007BB3C(command->mStreamCommand, isNonBlocking);
+        command->unk_0x48 = result == NULL ? -1 : 0;
+        if (isNonBlocking && result == NULL) {
+            fn_80043644(&dvdFile->unk_0x34);
+            return FALSE;
+        }
+    }
+    fn_80087298(&lbl_8052E82C, &command->mLink);
+    if (command->mStreamCommand != NULL) {
+        dtor_80084580(command->mStreamCommand);
+    }
+    delete (JKRVirtualObject*)dvdFile->unk_0x54;
+    dvdFile->unk_0x50 = 0;
+    fn_80043644(&dvdFile->unk_0x34);
+    return TRUE;
+}
+#pragma cplusplus reset
+
 JKRADCommand* fn_8007F404(JKRADCommand* self) {
     fn_80086E2C(&self->mLink, self);
     self->unk_0x48 = 0;
     self->unk_0x4C = 0;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" JKRADCommand* fn_8007F444(JKRADCommand* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self->unk_0x4C == 1) {
+            delete (JKRVirtualObject*)self->mDvdFile;
+        }
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
 
 u8* fn_8007F8C8(void) {
     u8* buffer;

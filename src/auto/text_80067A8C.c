@@ -1139,6 +1139,7 @@ void fn_80067E00(__mem_pool_obj* pool, void* ptr, u32 size) {
     }
 }
 
+#pragma auto_inline off
 int fn_800681EC(void) {
     int result = 0;
     FILE* file = &__files[0];
@@ -1151,6 +1152,7 @@ int fn_800681EC(void) {
     }
     return result;
 }
+#pragma auto_inline reset
 
 void __close_all(void) {
     FILE* file = &__files[0];
@@ -3303,6 +3305,30 @@ void fn_80074B24(OSAlarm* alarm, OSContext* context) {
             packet->chan = -1;
         }
     }
+}
+
+u32 fn_80075178(s32 chan, SITypeAndStatusCallback callback) {
+    BOOL enabled;
+    u32 type;
+    int i;
+
+    enabled = OSDisableInterrupts();
+    type = SIGetType(chan);
+    if (Type_80498438[chan] & SI_ERROR_BUSY) {
+        for (i = 0; i < 4; i++) {
+            if (lbl_804B99F8[chan][i] == callback) {
+                break;
+            }
+            if (lbl_804B99F8[chan][i] == NULL) {
+                lbl_804B99F8[chan][i] = callback;
+                break;
+            }
+        }
+    } else {
+        callback(chan, type);
+    }
+    OSRestoreInterrupts(enabled);
+    return type;
 }
 
 u32 fn_80075400(s32 chan) {

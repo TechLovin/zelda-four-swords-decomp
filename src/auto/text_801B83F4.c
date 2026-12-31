@@ -45,3 +45,29 @@ static inline u8 isState1To3(UnkActor* self) {
     }
     return result;
 }
+
+u8 fn_801B83F4(UnkActor* self) {
+    u8 result = 0;
+
+    if (self->unk_0x60.right - self->unk_0x60.left > lbl_8053EB20 &&
+        self->unk_0x60.bottom - self->unk_0x60.top > lbl_8053EB20) {
+        if (isState1To3(self)) {
+            Rect rect;
+
+            fn_801F31C4(self, &rect);
+            fn_802397B4(&rect, self->unk_0x4, self->unk_0x198);
+        } else {
+            result = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+            if (result && self->mState == 5) {
+                s32 i;
+
+                for (i = 0; i < 4; i++) {
+                    if (result & (1 << i)) {
+                        fn_80236074(i, 100, 0);
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}

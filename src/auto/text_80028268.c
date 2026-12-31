@@ -64,6 +64,48 @@ static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap)
     self->mCurrentHeap = heap ? heap : lbl_8053A8AC;
 }
 
+typedef struct JASMemChunk {
+    /* 0x00 */ struct JASMemChunk* mNext;
+} JASMemChunk;
+
+typedef struct JASGenericMemPool {
+    /* 0x00 */ JASMemChunk* mFreeList;
+    /* 0x04 */ s32 mFreeCount;
+    /* 0x08 */ s32 mTotalCount;
+    /* 0x0C */ u32 mUsedMax;
+} JASGenericMemPool; // size 0x10
+
+extern u8* lbl_8053A2C4;     /* JASKernel's ARAM base */
+extern JASHeap lbl_804B24BC; /* JASKernel's ARAM heap */
+
+void fn_80043568(void* mutex); /* OSLockMutex */
+void fn_80043644(void* mutex); /* OSUnlockMutex */
+
+#pragma cplusplus on
+/* JSystem's scoped lock. */
+class JASCriticalSection {
+public:
+    JASCriticalSection(void* mutex) {
+        mMutex = mutex;
+        fn_80043568(mMutex);
+    }
+    ~JASCriticalSection() { fn_80043644(mMutex); }
+
+private:
+    /* 0x00 */ void* mMutex;
+};
+
+/* JASHeap::initRootHeap */
+static inline void initRootHeap(JASHeap* self, u8* base, u32 size) {
+    JASCriticalSection lock(self->mMutex);
+    u8* alignedBase = (u8*)(((u32)base + 0x1F) & ~0x1F);
+
+    self->mBase = alignedBase;
+    self->mSize = size - (alignedBase - base);
+    self->unk_0x40 = 0;
+}
+#pragma cplusplus reset
+
 void* fn_80028268(void* self, s16 flag) {
     if (self != NULL) {
         if (self != NULL) {

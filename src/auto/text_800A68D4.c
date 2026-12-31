@@ -384,7 +384,9 @@ u16 fn_800AE98C(J2DTevBlock2* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800AE994(J2DTevBlock2* self, u32 index, J2DTevOrder order) {
-    self->mTevOrder[index] = order;
+    self->mTevOrder[index].mTexCoordID = order.mTexCoordID;
+    self->mTevOrder[index].mTexMapID = order.mTexMapID;
+    self->mTevOrder[index].mColorChannelID = order.mColorChannelID;
 }
 #pragma cplusplus reset
 
@@ -512,6 +514,10 @@ void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
     if (self->mMaterial != NULL) {
         fn_800AF5F4(self->mMaterial, anm);
     }
+}
+
+void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm) {
+    self->mAnmVisibility = anm;
 }
 
 void fn_800B7960(void) {

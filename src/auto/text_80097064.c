@@ -1012,6 +1012,21 @@ extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800A409C(J2DWindowEx* self, s32 cullMode) {
+    self->mCullMode = cullMode;
+    for (int i = 0; i < 4; i++) {
+        if (self->mFrameMaterial[i] != NULL) {
+            self->mFrameMaterial[i]->getColorBlock()->setCullMode(cullMode);
+        }
+    }
+    if (self->mContentsMaterial != NULL) {
+        self->mContentsMaterial->getColorBlock()->setCullMode(cullMode);
+    }
+    fn_80096578(self, cullMode);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

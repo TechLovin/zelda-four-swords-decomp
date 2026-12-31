@@ -219,7 +219,7 @@ class TProcessor {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();
     /* 0x0C */ virtual void unkVirtual_0x0C();
-    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x10 */ virtual void unkVirtual_0x10(const void* entry, const char* text);
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
@@ -229,7 +229,7 @@ public:
     /* 0x2C */ virtual void unkVirtual_0x2C();
     /* 0x30 */ virtual void do_reset(const char* text);
     /* 0x34 */ virtual void unkVirtual_0x34();
-    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x38 */ virtual void unkVirtual_0x38(const void* entry, const char* text);
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual void unkVirtual_0x44();
@@ -3475,6 +3475,48 @@ s32 fn_80076C94(s32 chan) {
     ret = gba->ret;
     OSRestoreInterrupts(enabled);
     return ret;
+}
+
+extern OSContext* fn_80041848(void); /* OSGetCurrentContext */
+extern void __OSReschedule(void);
+extern BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes, void (*callback)(s32 chan, u32 sr, OSContext* context), s64 delay);
+void fn_80076D00(s32 chan, u32 type) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    OSContext exceptionContext;
+    OSContext* context;
+    GBACallback callback;
+    void (*proc)(s32 chan);
+
+    if (lbl_8053A798) {
+        return;
+    }
+
+    if ((type & 0xFF) != 0 || (type & 0xFFFF0000) != 0x00040000) {
+        gba->ret = 1;
+    } else {
+        if (SITransfer(chan, gba->output, gba->unk_0x0C, gba->input, gba->unk_0x10, fn_80076B84, gba->delay)) {
+            return;
+        }
+        gba->ret = 2;
+    }
+
+    if (gba->proc != NULL) {
+        proc = gba->proc;
+        gba->proc = NULL;
+        proc(chan);
+    }
+
+    if (gba->callback != NULL) {
+        context = fn_80041848();
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        callback = gba->callback;
+        gba->callback = NULL;
+        callback(chan, gba->ret);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+        __OSReschedule();
+    }
 }
 
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)) {

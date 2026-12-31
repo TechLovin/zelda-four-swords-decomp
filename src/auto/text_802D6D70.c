@@ -418,7 +418,7 @@ void fn_802D7EB0(void* self, u8 index, s32 bit, u8 set) {
     if (set) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 |= 1 << bit;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 &= (u32)((1 << bit) ^ 0xFFFFFFFFLL);
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 &= (u32)(1 << bit) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -430,10 +430,14 @@ BOOL fn_802D7F40(UnkStruct_8053AAF8_04_0C* self, s32 bit) {
 }
 
 void fn_802D7F84(UnkStruct_8053AAF8_04_0C* self, s32 bit, u8 set) {
+    u32 mask;
+
     if (set) {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] |= 1 << bit;
+        mask = 1 << bit;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] |= mask;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] &= (1 << bit) ^ 0xFFFFFFFFLL;
+        mask = (u32)(1 << bit) ^ 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] &= mask;
     }
 }
 

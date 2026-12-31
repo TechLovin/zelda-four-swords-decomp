@@ -82,6 +82,15 @@ extern const f32 lbl_8053B120;       // 4.0f
 void fn_80039C80(f32 level);
 void fn_80039D60(DSPCallback requestCallback);
 
+struct JKRHeap;
+extern struct JKRHeap* lbl_8053A2C0; // JASDram
+
+void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new[] */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+void fn_8002C95C(JASDSPChannel* self);     // JASDSPChannel::updateProc
+void fn_8002CDCC(u32 index);               // JASDsp::syncFrame
+JASDspTChannel* fn_8002CE60(s32 index);    // JASDsp::getDSPHandle
+
 void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;

@@ -21,3 +21,13 @@ extern const f32 lbl_8054227C;
 extern const f32 lbl_80542288;
 
 void fn_801BB1AC(void* actor);
+
+void fn_80340BF0(UnkActor_80340BF0* self) {
+    fn_801BB1AC(self);
+    self->unk_0xC -= lbl_80542288;
+    self->unk_0x24 -= lbl_80542288;
+    self->unk_0x10 -= lbl_80542288;
+    self->unk_0x28 -= lbl_80542288;
+    self->unk_0x2B4 = lbl_8054227C;
+    self->unk_0x2B1 = 1;
+}

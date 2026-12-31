@@ -1,2 +1,90 @@
 /* Functions from 0x8003EE14 to 0x8003F504, found by decomp-toolkit. */
 #include "common.h"
+
+/* JSystem's JAudio code: JAUSoundObject, a set of sound handles tied to a position. */
+typedef struct JKRHeap JKRHeap;
+typedef struct JAISound JAISound;
+
+typedef struct JAISoundHandle {
+    /* 0x00 */ JAISound* mSound;
+} JAISoundHandle; // size 0x4
+
+typedef struct JAUSoundObject {
+    /* 0x00 */ JAISoundHandle* mHandles;
+    /* 0x04 */ u32 mNumHandles;
+    /* 0x08 */ void* vtable;
+    /* 0x0C */ u8 unk_0x0C;
+    /* 0x10 */ u32 unk_0x10;
+    /* 0x14 */ void* mPosition;
+} JAUSoundObject; // size 0x18
+
+extern u8 lbl_804955B8[]; /* JAUSoundObject's vtable */
+
+/* The original is C++: virtual calls need a real class, C function pointers don't reproduce them. */
+#pragma cplusplus on
+extern "C" {
+void fn_80025474(JAISoundHandle* self);
+void fn_80025784(JAISound* self);
+void* fn_8003B2D0(JAISoundHandle* self, s16 shouldDelete);
+JAISoundHandle* fn_8003B320(JAISoundHandle* self);
+void fn_80066F08(void* array, void* dtor);
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count);
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment);
+void dtor_80084580(void* ptr);
+JAUSoundObject* fn_8003EE34(JAUSoundObject* self, void* position, u8 numHandles, JKRHeap* heap);
+JAUSoundObject* dtor_8003EEE0(JAUSoundObject* self, s16 shouldDelete);
+void fn_8003EF58(JAUSoundObject* self);
+}
+
+class JAISoundHandles {
+public:
+    /* 0x00 */ JAISoundHandle* mHandles;
+    /* 0x04 */ u32 mNumHandles;
+};
+
+class IJAUSoundObject : public JAISoundHandles {
+public:
+    /* 0x08 */ virtual void process();
+    /* 0x0C */ virtual void dispose();
+    /* 0x10 */ virtual bool stopOK(JAISoundHandle* handle);
+};
+
+JAUSoundObject* fn_8003EE34(JAUSoundObject* self, void* position, u8 numHandles, JKRHeap* heap) {
+    self->mHandles = (JAISoundHandle*)fn_800671B0(
+        fn_80084514(numHandles * sizeof(JAISoundHandle) + 0x10, heap, 0), (void*)fn_8003B320,
+        (void*)fn_8003B2D0, sizeof(JAISoundHandle), numHandles);
+    self->mNumHandles = numHandles;
+    self->vtable = lbl_804955B8;
+    self->unk_0x10 = 0;
+    self->mPosition = position;
+    self->unk_0x0C = 1;
+    return self;
+}
+
+JAUSoundObject* dtor_8003EEE0(JAUSoundObject* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_804955B8;
+        ((IJAUSoundObject*)self)->dispose();
+        fn_80066F08(self->mHandles, (void*)fn_8003B2D0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+void fn_8003EF58(JAUSoundObject* self) {
+    u32 i;
+
+    for (i = 0; i < self->mNumHandles; i++) {
+        if (self->mHandles[i].mSound != 0) {
+            if (((IJAUSoundObject*)self)->stopOK(&self->mHandles[i])) {
+                fn_80025784(self->mHandles[i].mSound);
+            } else {
+                fn_80025474(&self->mHandles[i]);
+            }
+        }
+    }
+    self->unk_0x0C = 0;
+}
+#pragma cplusplus reset

@@ -4576,6 +4576,16 @@ void fn_8005F11C(u8 numStages);               /* GXSetNumTevStages */
 extern J2DGXColor lbl_80539DB8; /* ColorBlack (inferred) */
 extern J2DGXColor lbl_80539DBC; /* ColorWhite (inferred) */
 extern u8 lbl_8049A380[0x10];   /* NullTexData (inferred) */
+extern const f32 lbl_8049A3C0[2][3]; /* IndMtx (inferred) */
+
+void fn_8005E8DC(s32 tevStage); /* GXSetTevDirect */
+/* GXSetFog */
+void fn_8005F144(s32 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, J2DGXColor color);
+void fn_8005F368(u8 enable, u16 center, const void* table);     /* GXSetFogRangeAdj */
+void fn_8005F4E0(u32 updateEnable);                             /* GXSetColorUpdate */
+void fn_8005F50C(u8 updateEnable);                              /* GXSetAlphaUpdate */
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
+void fn_8005F56C(u8 beforeTex);                                 /* GXSetZCompLoc */
 
 /* J3DSys, names inferred from J3DGraphBase */
 void fn_800BAEB8(J3DSys* self); /* reinitGenMode */

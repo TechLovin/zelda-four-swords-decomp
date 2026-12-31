@@ -29,6 +29,18 @@ typedef struct UnkStruct_800DFA98 {
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 
+void fn_800DFA04(UnkStruct_800DF9DC* self) {
+    self->vtable = lbl_8049BAB0;
+    self->unk_0x4 = 0;
+    self->unk_0x6 = 0;
+    self->unk_0x8 = 0;
+    self->unk_0xC = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+}
+
 void fn_800DFA80(UnkStruct_800DFA80* self) {
     self->unk_0x0 = 0;
     self->unk_0x2 = 1;

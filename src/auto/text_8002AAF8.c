@@ -69,6 +69,49 @@ private:
     BOOL mLevel;
 };
 
+/* JAudio2's JASLfo */
+typedef struct JASLfo {
+    /* 0x00 */ u32 unk_0x0;
+    /* 0x04 */ u32 unk_0x4;
+    /* 0x08 */ f32 mDepth;
+    /* 0x0C */ f32 mPitch;
+    /* 0x10 */ f32 mPhase;
+    /* 0x14 */ u16 mDelay;
+    /* 0x16 */ u16 mDelayCounter;
+} JASLfo; // size 0x18
+
+typedef struct JASWaveInfo {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+    /* 0x24 */ s32* unk_0x24;
+} JASWaveInfo; // size 0x28
+
+typedef struct JASChannelParams {
+    /* 0x00 */ f32 mPitch;
+    /* 0x04 */ f32 mVolume;
+    /* 0x08 */ f32 unk_0x08;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ f32 unk_0x14;
+} JASChannelParams; // size 0x18
+
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mPitch;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ f32 mVolume;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+} JASSoundParams; // size 0x14
+
 /* JAudio2's JASChannel */
 class JASChannel {
 public:

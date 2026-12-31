@@ -1,3 +1,73 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; /* size = 0xC */
+
+typedef struct UnkStruct_801D84E4 {
+    /* 0x000 */ u8 unk_0x000[0xC];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x230];
+    /* 0x248 */ s32 unk_0x248;
+} UnkStruct_801D84E4;
+
+typedef struct UnkStruct_8053AB10_24 {
+    /* 0x000 */ u8 unk_0x000[0x178];
+    /* 0x178 */ u8 unk_0x178;
+    /* 0x179 */ u8 unk_0x179;
+    /* 0x17A */ u8 unk_0x17A[0x67A];
+    /* 0x7F4 */ u8 unk_0x7F4;
+    /* 0x7F5 */ u8 unk_0x7F5;
+    /* 0x7F6 */ u8 unk_0x7F6;
+    /* 0x7F8 */ s32 unk_0x7F8;
+    /* 0x7FC */ Vec3f unk_0x7FC;
+} UnkStruct_8053AB10_24;
+
+typedef struct UnkStruct_8053AB10_30 {
+    /* 0x000 */ u8 unk_0x000[0x284];
+    /* 0x284 */ u8 unk_0x284;
+    /* 0x285 */ u8 unk_0x285[0x7];
+    /* 0x28C */ f32 unk_0x28C;
+} UnkStruct_8053AB10_30;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
+    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
+} UnkStruct_8053AB10;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_8053F1E0;
+
+u8 fn_8030C210(UnkStruct_8053AB10_24* self, Vec3f* pos);
+
+static inline void startFade(UnkStruct_8053AB10_30* fade, f32 speed) {
+    if (fade->unk_0x284 == 0) {
+        fade->unk_0x284 = 1;
+        fade->unk_0x28C = speed;
+    }
+}
+
+static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, const Vec3f* pos) {
+    if (camera->unk_0x7F5 == 0) {
+        camera->unk_0x7F4 = 1;
+        camera->unk_0x7F8 = value;
+        camera->unk_0x7FC.x = pos->x;
+        camera->unk_0x7FC.y = pos->y;
+        camera->unk_0x7FC.z = pos->z;
+        camera->unk_0x7F6 = 0;
+    }
+}
+
+static inline void requestUnk178(UnkStruct_8053AB10_24* camera) {
+    if (camera->unk_0x179 == 0) {
+        camera->unk_0x178 = 1;
+    }
+}

@@ -54,8 +54,7 @@ void fn_801E6DE8(UnkStruct_801E6DE8* self) {
         case 2:
             x = fn_80210B34(self->unk_0x98);
             y = fn_80210AF8(self->unk_0x98);
-            pos.x = self->pos.x + x;
-            pos.y = self->pos.y + y;
+            Vec2f_set(&pos, self->pos.x + x, self->pos.y + y);
             fn_801EA108(fn_801E9AFC(), &pos, self->angle, lbl_8053AC38);
             break;
         case 1:

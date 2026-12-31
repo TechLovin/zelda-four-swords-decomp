@@ -320,10 +320,26 @@ public:
         mJumpTarget = target;
     }
 
+    /* targets: table of message indices or codes, one per choice */
+    void setBranch(const char* (*branch)(TSequenceProcessor* self, u32 index), const void* targets, u32 num) {
+        mBranch = branch;
+        mJumpTarget = (u32)targets;
+        mBranchNum = num;
+    }
+
+    void branchQuery(u16 code) {
+        mStatus = 4;
+        do_branchQuery(code);
+    }
+
     /* 0x38 */ void* mControl;
-    /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping */
-    /* 0x40 */ const char* (*mJump)(TSequenceProcessor* self);
-    /* 0x44 */ u32 mJumpTarget;
+    /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping, 4: branching */
+    union {
+        /* 0x40 */ const char* (*mJump)(TSequenceProcessor* self);
+        /* 0x40 */ const char* (*mBranch)(TSequenceProcessor* self, u32 index);
+    };
+    /* 0x44 */ u32 mJumpTarget; /* the branch's table when branching */
+    /* 0x48 */ u32 mBranchNum;
 };
 
 extern "C" BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */

@@ -20,3 +20,56 @@ void fn_802D7790(void* self, s32 index, s32 flags);
 void fn_802D77BC(void* self, s32 index, s32 flags);
 u8 fn_802D800C(void* self, s32 bit);
 
+static inline u8 UnkActor_isPlayerOnLayer(UnkActor* self) {
+    u8 found = FALSE;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->mLayer == fn_8023DE58(i) && fn_802373EC(i) == 2) {
+            found = TRUE;
+            break;
+        }
+    }
+    return found;
+}
+
+void fn_802E03F0(UnkActor* self) {
+    if (self->unk_0x90 & 2) {
+        u8 found = FALSE;
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            if (self->mLayer == fn_8023DE58(i) && fn_802373EC(i) == 2) {
+                found = TRUE;
+                break;
+            }
+        }
+        if (fn_802D800C(fn_802D6A9C(), self->unk_0x230) || found) {
+            fn_802D7790(fn_802D6A9C(), self->mLayer, 2);
+        } else {
+            fn_802D77BC(fn_802D6A9C(), self->mLayer, 2);
+        }
+    }
+    if (self->unk_0x90 & 0xC) {
+        s32 bit = self->unk_0x230;
+
+        if (bit != 0) {
+            if (fn_802D800C(fn_802D6A9C(), bit)) {
+                fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & 0xC);
+            } else {
+                fn_802D7790(fn_802D6A9C(), self->mLayer, 0xC);
+            }
+        }
+    }
+    if (self->unk_0x90 & 0x3000) {
+        s32 bit = self->unk_0x230;
+
+        if (bit != 0) {
+            if (fn_802D800C(fn_802D6A9C(), bit)) {
+                fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & 0x3000);
+            } else {
+                fn_802D7790(fn_802D6A9C(), self->mLayer, 0x3000);
+            }
+        }
+    }
+}

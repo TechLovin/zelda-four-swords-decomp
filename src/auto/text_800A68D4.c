@@ -1932,10 +1932,7 @@ extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor w
         return false;
     }
     u8 stageNum = texGenNum == 1 ? 2 : texGenNum + 2;
-    if (stageNum > maxStage) {
-        return false;
-    }
-    return true;
+    return stageNum <= maxStage;
 }
 
 /* J2DPictureEx::getBlack */
@@ -2696,6 +2693,35 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
 }
 
 #pragma cplusplus reset
+
+/* the GX write gather pipe */
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+#define GX_LOAD_INDX_A 0x20
+#define GX_LOAD_INDX_B 0x28
+
+static inline void J3DFifoLoadIndx(u8 cmd, u16 index, u16 addr) {
+    GXWGFifo.u8 = cmd;
+    GXWGFifo.u16 = index;
+    GXWGFifo.u16 = addr;
+}
+
+/* Loads a position matrix from the matrix array */
+void fn_800BA658(void* self, s32 slot, u16 index) {
+    J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));
+}
+
+/* Loads a 3x3 normal matrix from the matrix array */
+void fn_800BA67C(void* self, s32 slot, u16 index) {
+    J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
+}
 
 void fn_800BB5EC(void) {
 

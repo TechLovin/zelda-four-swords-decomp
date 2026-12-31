@@ -269,7 +269,94 @@ s32 fn_8008544C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x70);
 }
 
+#pragma cplusplus on
+
+typedef void* OSMessage;
+
+struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+}; // size 0x20
+
+struct OSThread {
+    /* 0x000 */ u8 unk_0x000[0x318];
+}; // size 0x318
+
+class JKRDisposer {
+public:
+    /* 0x08 */ virtual ~JKRDisposer();
+
+    /* 0x04 */ JKRHeap* mDisposerHeap;
+    /* 0x08 */ JSUPtrLink mDisposerLink;
+}; // size 0x18
+
+class JKRThread : public JKRDisposer {
+public:
+    /* JKRThread::TLoad */
+    struct TLoad {
+        /* 0x00 */ u8 mValid;
+        /* 0x04 */ u32 mSwitchCount;
+        /* 0x08 */ u32 mCost;
+        /* 0x0C */ u32 mLastTick;
+        /* 0x10 */ s32 mThreadId;
+
+        void clear() {
+            mCost = 0;
+            mSwitchCount = 0;
+            mLastTick = 0;
+        }
+    }; // size 0x14
+
+    /* 0x08 */ virtual ~JKRThread();
+    /* 0x0C */ virtual void* run();
+
+    /* 0x18 */ JSUPtrLink mThreadListLink;
+    /* 0x28 */ JKRHeap* mHeap;
+    /* 0x2C */ OSThread* mThreadRecord;
+    /* 0x30 */ OSMessageQueue mMessageQueue;
+    /* 0x50 */ OSMessage* mMessages;
+    /* 0x54 */ s32 mMessageCount;
+    /* 0x58 */ void* mStackMemory;
+    /* 0x5C */ u32 mStackSize;
+    /* 0x60 */ TLoad mLoadInfo;
+    /* 0x74 */ JKRHeap* mCurrentHeap;
+    /* 0x78 */ JKRHeap* mCurrentHeapError;
+}; // size 0x7C
+
+extern "C" {
+extern JSUPtrList lbl_8052E850; /* JKRThread::sThreadList */
+
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count); /* OSInitMessageQueue */
+BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, s32 priority,
+                 u16 attribute);                                       /* OSCreateThread */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);                    /* JSUPtrList::append */
+void* fn_8008584C(void* param);
+}
+
+/* JKRThread::searchThread */
+static inline JKRThread* JKRThread_searchThread(OSThread* record) {
+    JSUPtrLink* link;
+
+    for (link = lbl_8052E850.mHead; link != 0; link = link->mNext) {
+        JKRThread* thread = (JKRThread*)link->mObject;
+        if (thread->mThreadRecord == record) {
+            return thread;
+        }
+    }
+    return 0;
+}
+
+#pragma cplusplus reset
+
 s32 fn_80085878(void) {
     return 0;
 }
+
+#pragma cplusplus on
+
+/* JKRThreadSwitch::enter */
+extern "C" JKRThread* fn_80085880(void* self, JKRThread* thread, s32 threadId) {
+    return 0;
+}
+
+#pragma cplusplus reset
 

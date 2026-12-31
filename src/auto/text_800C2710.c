@@ -42,6 +42,22 @@ typedef struct J3DMaterialFactory {
     /* 0x10 */ GXColor* mpMatColor;
 } J3DMaterialFactory;
 
+typedef struct J3DTevOrder {
+    /* 0x0 */ u8 mTexCoord;
+    /* 0x1 */ u8 mTexMap;
+    /* 0x2 */ u8 mColorChan;
+    /* 0x3 */ u8 unk_0x3;
+} J3DTevOrder;
+
+/* fn_800DDC10 returns its type, 'TV16' */
+typedef struct J3DTevBlock16 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 unk_0x4;
+    /* 0x08 */ u16 mTexNo[8];
+    /* 0x18 */ J3DTevOrder mTevOrder[16];
+    /* 0x58 */ u8 mTevStageNum;
+} J3DTevBlock16;
+
 extern const GXColor lbl_8053BC70;
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
@@ -129,6 +145,16 @@ s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
     }
     size += 0x10;
     return size;
+}
+
+GXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    GXColor defaultColor = lbl_8053BC70;
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mMatColorIdx[no] != 0xFFFF) {
+        return factory->mpMatColor[initData->mMatColorIdx[no]];
+    }
+    return defaultColor;
 }
 
 void fn_800CBC44(void) {

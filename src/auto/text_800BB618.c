@@ -1,2 +1,6 @@
 /* Functions from 0x800BB618 to 0x800C262C, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_800BC488(void) {
+
+}

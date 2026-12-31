@@ -1079,7 +1079,10 @@ extern BOOL lbl_8053A6D8;       // GXOverflowSuspendInProgress
 extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
 extern void fn_8005BA0C(void);                              // GXFlush
 extern s32 fn_8005DAD8(void* obj); // GXGetTexObjFmt
-extern u8 fn_8005DAE0(void* obj);  // GXGetTexObjMipMap
+extern u8 fn_8005DAE0(GXTexObj* obj); // GXGetTexObjMipMap
+extern void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT,
+                        u8 mipmap); // GXInitTexObj
+extern void fn_8005DAF8(GXTexObj* obj, GXTexRegion* region, s32 id); // GXLoadTexObjPreLoaded
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback

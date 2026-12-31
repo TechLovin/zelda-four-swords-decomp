@@ -26,3 +26,8 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 u8 fn_8030C210(void* self, Vec3f* pos);
 
+void fn_801E8EE8(UnkStruct_801E8EE8* arg0) {
+    if (arg0->unk_0x230 & 0x2000) {
+        fn_8030C210(lbl_8053AB10->unk_0x24, &arg0->unk_0x00C);
+    }
+}

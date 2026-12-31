@@ -24,16 +24,11 @@ typedef struct UnkPlayer {
 
 void fn_8024B2E0(UnkPlayer* player);
 
-typedef struct Vec3fPair {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-} Vec3fPair;
-
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
-    __vec2x32float__ xy = ((const Vec3fPair*)src)->xy;
 
-    ((Vec3fPair*)dst)->xy = xy;
+    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
 

@@ -1248,6 +1248,11 @@ void OSSetArenaHi(s32 newHi) {
     __OSArenaHi_8053A428 = newHi;
 }
 
+void OSSetArenaLo(s32 newLo) {
+    extern s32 __OSArenaLo_80539C08;
+    __OSArenaLo_80539C08 = newLo;
+}
+
 extern s32 OSGetTick(void);
 void __OSStopAudioSystem(void) {
     u16 reg;

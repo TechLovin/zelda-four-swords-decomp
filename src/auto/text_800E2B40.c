@@ -944,8 +944,8 @@ extern "C" void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelH
 #pragma cplusplus reset
 
 void fn_800E36AC(J3DJointTree* self) {
-    const s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
-    const u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
+    s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
+    s32 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
     u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
     f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
     u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
@@ -971,7 +971,7 @@ void fn_800E36AC(J3DJointTree* self) {
             }
         }
 
-        importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
+        importantMtxIdx[j + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
     }
 }
 
@@ -1149,40 +1149,6 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-static inline void createBumpMtxPointers(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
-    for (s32 i = 0; i < 2; i++) {
-        u16 materialNum = modelData->getMaterialNum();
-        u32 offset = 0;
-
-        for (u16 j = 0; j < materialNum; j++) {
-            J3DMaterial* material = modelData->getMaterialNodePointer(j);
-            if (material->getNBTScale()->mbHasScale == 1) {
-                self->mpBumpMtxArr[i][offset] = (Mtx33**)fn_80084478(viewNum * sizeof(Mtx33*));
-                material->getShape()->mBumpMtxOffset = offset;
-                offset++;
-            }
-        }
-    }
-}
-
-static inline void createBumpMtxBuffers(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
-    for (s32 i = 0; i < 2; i++) {
-        u16 materialNum = modelData->getMaterialNum();
-        u32 offset = 0;
-
-        for (u16 j = 0; j < materialNum; j++) {
-            J3DMaterial* material = modelData->getMaterialNodePointer(j);
-            if (material->getNBTScale()->mbHasScale == 1) {
-                for (u32 k = 0; k < viewNum; k++) {
-                    self->mpBumpMtxArr[i][offset][k] =
-                        (Mtx33*)fn_800844C4(modelData->getDrawMtxNum() * sizeof(Mtx33), 0x20);
-                }
-                offset++;
-            }
-        }
-    }
-}
-
 extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     if (modelData->getModelDataType() == 0) {
         u32 bumpMtxNum = 0;
@@ -1197,11 +1163,11 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
             }
         }
         if ((u16)bumpMtxNum != 0 && viewNum != 0) {
-            for (s32 i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {
                 self->mpBumpMtxArr[i] = (Mtx33***)fn_80084478(bumpMaterialNum * sizeof(Mtx33**));
             }
         }
-        for (s32 i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             u16 materialNum = modelData->getMaterialNum();
             u32 offset = 0;
 
@@ -1214,9 +1180,9 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
                 }
             }
         }
-        for (s32 i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             u16 materialNum = modelData->getMaterialNum();
-            u32 offset = 0;
+            int offset = 0;
 
             for (u16 j = 0; j < materialNum; j++) {
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);

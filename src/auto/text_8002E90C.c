@@ -128,6 +128,15 @@ void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
     self->mWaveTableSize = count;
 }
 
+void* fn_8002F0F0(JASWaveHandle* self) {
+    u8* base = self->unk_0x2C->mBase;
+
+    if (base == NULL) {
+        return NULL;
+    }
+    return base + self->mWaveInfo.mOffsetStart;
+}
+
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->vtable = lbl_804919E4;
     self->vtable = lbl_804919D0;

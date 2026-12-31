@@ -7,6 +7,10 @@
 #pragma cplusplus on
 class UnkClass_802E47C4_230 {
 public:
+    /* 0x00 */ u32 unk_0x00;
+    /* 0x04 */ u32 unk_0x04;
+
+    /* vtable pointer at 0x08 */
     /* 0x08 */ virtual void unk_vfunc_0x08();
     /* 0x0C */ virtual void unk_vfunc_0x0C();
     /* 0x10 */ virtual void unk_vfunc_0x10();

@@ -533,6 +533,12 @@ void fn_800E77A0(void) {
 
 }
 
+void fn_800E7DB4(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir) {
+    dir->x = ptcl->mVelocity.x;
+    dir->y = ptcl->mVelocity.y;
+    dir->z = ptcl->mVelocity.z;
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }

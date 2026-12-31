@@ -271,7 +271,6 @@ void fn_8042B1A8(void);     // OSInitFastCast
 
 #define AUDIO_BUFFER_SAMPLES 0x460
 
-extern s16 lbl_8052AD40[2][AUDIO_BUFFER_SAMPLES]; // SoundBuffer
 extern s32 lbl_8053AE94;                          // SoundBufferIndex
 
 // The file's .bss. C++ mode keeps it in declaration order; names from the Dolphin SDK (inferred).

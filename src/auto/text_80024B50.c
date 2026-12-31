@@ -247,6 +247,22 @@ JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
     return self;
 }
 
+extern "C" void fn_80025158(JAISeqMgr* self) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+        JAISoundActivity activity;
+        activity.mFlags = self->mActivity;
+        fn_800246A8((JAISeq*)link->mObject, self->mParams, activity);
+    }
+}
+
+extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
+    JAISeq* seq = (JAISeq*)fn_80028A8C(&lbl_804B221C, sizeof(JAISeq));
+    if (seq != 0) {
+        seq = fn_80023B74(seq, self, self->unk_0x10);
+    }
+    return seq;
+}
+
 #pragma cplusplus reset
 JAISeqMgr* fn_800252D4(JAISeqMgr* self, s16 flag) {
     if (self != NULL) {

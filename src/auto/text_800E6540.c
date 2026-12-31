@@ -470,6 +470,14 @@ static inline u32 JPADynamicsBlock_getVolumeType(const JPADynamicsBlock* self) {
     return (self->mData->mFlags >> 8) & 7;
 }
 
+static inline u32 JPADynamicsBlock_getResUserWork(const JPADynamicsBlock* self) {
+    return self->mData->mResUserWork;
+}
+
+static inline JPADynamicsBlock* JPAResource_getDyn(const JPAResource* self) {
+    return self->mDynamicsBlock;
+}
+
 static inline JPANode* JPAList_pop_front(JPAList* self) {
     JPANode* node = NULL;
 

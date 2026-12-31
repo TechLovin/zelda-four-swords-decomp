@@ -26,7 +26,7 @@ extern void* fn_80021B14(GlobalObject* object, s16 flag);
 extern void* fn_80021AC0(GlobalObject* object, s16 flag);
 extern void* fn_80021A6C(GlobalObject* object, s16 flag);
 
-static DestructorChain lbl_804B2140[1];
+static DestructorChain lbl_804B2140;
 static DestructorChain lbl_804B214C;
 static DestructorChain lbl_804B2158;
 static DestructorChain lbl_804B2164;

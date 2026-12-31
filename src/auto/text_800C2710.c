@@ -2620,6 +2620,13 @@ u8* fn_800CC040(u8* base, u32 offset) {
     return base + offset;
 }
 
+u8* fn_800CC058(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 s32 fn_800CC088(void) {
     return 0x534D5458;
 }

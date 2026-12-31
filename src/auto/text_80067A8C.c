@@ -635,6 +635,40 @@ void fn_80067AF4(void* ptr) {
     fn_80040B04(lbl_80539C00, ptr);
 }
 
+void exit(int status) {
+    void (**dtor)(void);
+
+    if (!__aborting) {
+        __begin_critical_region(0);
+        __end_critical_region(0);
+        __destroy_global_chain();
+
+        dtor = _dtors;
+        while (*dtor != NULL) {
+            (*dtor)();
+            dtor++;
+        }
+
+        if (__stdio_exit != NULL) {
+            __stdio_exit();
+            __stdio_exit = NULL;
+        }
+    }
+
+    __begin_critical_region(0);
+    while (__atexit_curr_func > 0) {
+        __atexit_funcs[--__atexit_curr_func]();
+    }
+    __end_critical_region(0);
+    __kill_critical_regions();
+
+    if (__console_exit != NULL) {
+        __console_exit();
+        __console_exit = NULL;
+    }
+    _ExitProcess();
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -1415,6 +1449,16 @@ BOOL fn_80072574(s32 chan) {
         rc = EXIGetID(chan, 0, &id) ? TRUE : FALSE;
     }
     return rc;
+}
+
+s32 fn_800725F4(s32 chan) {
+    if (fn_80072574(chan)) {
+        return 1;
+    } else if (((s32*)0x800030C0)[chan] != 0) {
+        return 0;
+    } else {
+        return -1;
+    }
 }
 
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {

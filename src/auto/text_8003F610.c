@@ -29,6 +29,10 @@ void usr_put_initialize(void) {
 
 }
 
+s32 TRKInitializeDispatcher(void) {
+    return 0;
+}
+
 s32 fn_80062B8C(void) {
     return 0;
 }

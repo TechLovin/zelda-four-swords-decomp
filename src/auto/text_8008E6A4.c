@@ -810,13 +810,14 @@ u16 fn_80091C84(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xE);
 }
 
-s32 fn_80091C90(const JUTResFont* self) {
+#pragma cplusplus on
+extern "C" int fn_80091C90(const JUTResFont* self) {
     if (self->mpGlyphBlocks != NULL && self->mpGlyphBlocks[0] != NULL) {
         return self->mpGlyphBlocks[0]->cellHeight;
     }
-    return self->vtable->getHeight(self);
+    return ((const JUTFont*)self)->getHeight();
 }
-
+#pragma cplusplus reset
 BOOL fn_80091CDC(const JUTResFont* self, s32 chr) {
     return (*self->mIsLeadByte)(chr);
 }
@@ -857,6 +858,28 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
         self->mName[self->mNameLength] = '\0';
     }
     return fn_800921F8(self, resType, archive);
+}
+
+void* fn_8007CC98(u32 type, const char* name, void* archive); /* JKRFileLoader::getGlbResource(type, name, archive) */
+void* fn_80083254(const char* path);                          /* JKRFileLoader::getGlbResource(path) */
+void* fn_800832A0(const char* name, void* fileLoader);        /* JKRFileLoader::getGlbResource(name, loader) */
+void* fn_800921F8(JUTResReference* self, u32 resType, void* archive) {
+    void* resource = NULL;
+
+    switch (self->mType) {
+        case 1:
+            break;
+        case 2:
+            resource = fn_8007CC98(resType, self->mName, archive);
+            break;
+        case 3:
+            resource = fn_800832A0(self->mName, archive);
+            break;
+        case 4:
+            resource = fn_80083254(self->mName);
+            break;
+    }
+    return resource;
 }
 
 void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {

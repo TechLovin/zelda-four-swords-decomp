@@ -62,3 +62,26 @@ extern const f32 lbl_80543DFC; /* 0.0f */
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8044C968(UnkStruct_8044C968* self) {
+    for (s32 i = 0; i < 3; i++) {
+        fn_80402E08(self->unk_0x048[i], lbl_80543DF8, lbl_80543DFC);
+        fn_80402E08(self->unk_0x060[i], lbl_80543DF8, lbl_80543DFC);
+        self->unk_0x048[i]->unk_0x20 = 0;
+        self->unk_0x060[i]->unk_0x20 = 0;
+        self->unk_0x048[i]->mPane->setAlpha(0);
+        self->unk_0x048[i]->unk_0x26 = 0;
+        self->unk_0x054[i]->mPane->setAlpha(0);
+        self->unk_0x054[i]->unk_0x26 = 0;
+        self->unk_0x060[i]->mPane->setAlpha(0);
+        self->unk_0x060[i]->unk_0x26 = 0;
+    }
+
+    self->mScreen->search('Pcul01')->move(lbl_80543DF8 + self->unk_0x114, self->unk_0x118 + self->unk_0x108[self->unk_0x0F8]);
+    self->mScreen->search('Pcul01')->setAlpha(0);
+    self->unk_0x132 = 0;
+    self->unk_0x0FE = 0;
+    self->unk_0x0FA = 2;
+}
+#pragma cplusplus reset

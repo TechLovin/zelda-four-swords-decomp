@@ -654,21 +654,19 @@ BOOL fn_802DE93C(void) {
 }
 
 BOOL fn_802DE9A0(void) {
-    UnkStruct_8053AAF8_04* temp;
-    UnkStruct_8053AAF8_04_0C* obj;
-    s32 value;
+    s32 index;
 
     if (lbl_8053AAF8->unk_0x7F != 0) {
-        temp = lbl_8053AAF8->unk_0x04;
-        obj = temp->unk_0x0C;
-        if ((obj->unk_0x04 == 2 && obj->unk_0x08 == 3) ||
-            (temp->unk_0x0C->unk_0x04 == 7 && temp->unk_0x0C->unk_0x08 == 1)) {
+        UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
+
+        if ((obj->unk_0x0C->unk_0x04 == 2 && obj->unk_0x0C->unk_0x08 == 3) ||
+            (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 7 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 1)) {
             return TRUE;
         }
         return FALSE;
     }
-    value = lbl_80529DEC.unk_0x12C + lbl_80529DEC.unk_0x128 * 4;
-    if (value == 1 || value == 6) {
+    index = lbl_80529DEC.unk_0x12C + lbl_80529DEC.unk_0x128 * 4;
+    if (index == 1 || index == 6) {
         return TRUE;
     }
     return FALSE;

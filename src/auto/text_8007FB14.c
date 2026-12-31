@@ -112,8 +112,13 @@ u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrLi
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                 /* JSUPtrList::~JSUPtrList */
 void dtor_80084580(void* ptr);                                       /* operator delete */
 
+void* fn_8007BD24(JKRDvdArchive* self, s16 flag);                    /* JKRArchive::~JKRArchive */
+void fn_800838F4(void* ptr, JKRHeap* heap);                          /* JKRHeap::free */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrList::remove */
+
 JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag); /* JSUList<JKRArchive>::~JSUList */
 JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection);
+JKRDvdArchive* fn_8007FC18(JKRDvdArchive* self, s16 flag); /* JKRDvdArchive::~JKRDvdArchive */
 u8 fn_8007FD44(JKRDvdArchive* self, s32 entryNum); /* JKRDvdArchive::open */
 void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
 u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s32 fileCompression,

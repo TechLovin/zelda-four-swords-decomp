@@ -700,7 +700,11 @@ typedef struct J2DIndTexCoordScaleInfo {
     }
 } J2DIndTexCoordScaleInfo;
 
+extern "C" const J2DIndTexCoordScaleInfo lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
+
 typedef struct J2DIndTexCoordScale : public J2DIndTexCoordScaleInfo {
+    J2DIndTexCoordScale() { J2DIndTexCoordScaleInfo::operator=(lbl_8053BB08); }
+    J2DIndTexCoordScale(const J2DIndTexCoordScaleInfo& info) { J2DIndTexCoordScaleInfo::operator=(info); }
 } J2DIndTexCoordScale;
 
 /* The indirect texture part of a material */

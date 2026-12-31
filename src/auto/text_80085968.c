@@ -1618,6 +1618,16 @@ BOOL fn_80089578(JUTDirectFile* self, const char* path) {
     return TRUE;
 }
 
+void fn_80089620(JUTDirectFile* self) {
+    if (self->mIsOpen) {
+        BOOL interrupts = OSEnableInterrupts();
+
+        fn_8004853C(&self->mFileInfo);
+        OSRestoreInterrupts(interrupts);
+        self->mIsOpen = FALSE;
+    }
+}
+
 void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     u16* pixel;
     s32 i;

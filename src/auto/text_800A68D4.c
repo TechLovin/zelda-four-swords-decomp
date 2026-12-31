@@ -823,8 +823,8 @@ extern "C" void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel,
                             u8 addPrev, u8 utcLod, s32 alphaSel);
 /* GXSetIndTexMtx */
 extern "C" void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp);
-/* GXSetIndTexOrder */
-extern "C" void fn_8005E688(s32 indStage, s32 texCoord, s32 texMap);
+/* GXSetIndTexCoordScale */
+extern "C" void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT);
 
 typedef struct J2DVec {
     /* 0x0 */ f32 x, y, z;

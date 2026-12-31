@@ -67,5 +67,5 @@ void fn_8029B95C(UnkActor* self) {
             UnkRect_set(&self->unk_0x060, lbl_805406FC, lbl_80540700, lbl_80540700 * length, lbl_80540704);
             break;
     }
-    UnkRect_set(&self->unk_0x080, self->unk_0x060.left, self->unk_0x060.top, self->unk_0x060.right, self->unk_0x060.bottom);
+    UnkRect_copy(&self->unk_0x080, &self->unk_0x060);
 }

@@ -148,21 +148,42 @@ void fn_800A4870(void) {
 
 }
 
+/* The original is C++: a derived loader's constructor with its base's inlined. */
 #pragma cplusplus on
-extern "C" void fn_800A52A4(void** self) {
-    *self = lbl_80499B10;
-    *self = lbl_80499AFC;
+class J3DAnmLoaderBase {
+public:
+    void init() { vtable = lbl_80499B10; }
+
+    /* 0x00 */ void* vtable;
+};
+
+class J3DAnmKeyLoaderBase : public J3DAnmLoaderBase {
+public:
+    void init() {
+        J3DAnmLoaderBase::init();
+        vtable = lbl_80499AFC;
+    }
+};
+
+extern "C" void fn_800A52A4(J3DAnmKeyLoader* self) {
+    ((J3DAnmKeyLoaderBase*)self)->init();
 }
 #pragma cplusplus reset
+
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data) {
-    anm->mTrackNum = data->mTrackNum;
-    anm->mFrameMax = data->mFrameMax;
-    anm->mAttribute = data->mAttribute;
-    anm->mDecShift = data->mDecShift;
+    u16 trackNum = data->mTrackNum;
+    s16 frameMax = data->mFrameMax;
+    u8 attribute = data->mAttribute;
+    s32 decShift = data->mDecShift;
+
+    anm->mTrackNum = trackNum;
+    anm->mFrameMax = frameMax;
+    anm->mAttribute = attribute;
+    anm->mDecShift = decShift;
     anm->mFrame = 0.0f;
     anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
     anm->mScaleData = fn_800A652C(data, data->mScaleOffset);

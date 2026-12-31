@@ -39,6 +39,27 @@ u8 fn_8023F264(s32 index);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 
+UnkStruct_8019C500* fn_8019C7EC(UnkStruct_8019C500* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A2944;
+        for (i = 0; i < 13; i++) {
+            fn_801EE434(self->unk_0x304[i]);
+        }
+        if (self->unk_0x090 == 0) {
+            fn_802D7440(fn_802D6A9C(), 1);
+            lbl_8053AB98 = 0;
+            lbl_8053ABA8 = 0;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8019CD9C(s32 arg0) {
     fn_8013670C(lbl_8053AAF8, arg0);
 }

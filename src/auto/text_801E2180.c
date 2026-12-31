@@ -69,13 +69,6 @@ static inline void addValue(s32 amount) {
     }
 }
 
-static inline void addToSaveData(s32 amount) {
-    getCurrentEntry()->unk_0x18 += amount;
-    if (getCurrentEntry()->unk_0x18 < 0) {
-        getCurrentEntry()->unk_0x18 = 0;
-    }
-}
-
 UnkClass_801E2180* fn_801E2180(UnkClass_801E2180* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_804A51E4;

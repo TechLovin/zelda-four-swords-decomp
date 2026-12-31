@@ -25,3 +25,19 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkStruct_80440EE8* fn_80440F30(UnkStruct_80440EE8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B1988;
+        delete self->unk_0x4;
+        self->unk_0x4 = 0;
+        delete self->unk_0x8;
+        self->unk_0x8 = 0;
+        lbl_8053AED8 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

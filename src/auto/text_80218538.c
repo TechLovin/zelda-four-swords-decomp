@@ -53,11 +53,11 @@ static inline void setBox(UnkBox* box, f32 left, f32 top, f32 right, f32 bottom)
 
 static inline void getOffsetBox(const UnkActor* self, UnkBox* box) {
     setBox(box, self->mPos.x, self->mPos.y, self->mPos.x, self->mPos.y);
-    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
+    if (self->unk_0x060.right - self->unk_0x060.left > 0.0f) {
         box->left += self->unk_0x060.left;
         box->right += self->unk_0x060.right;
     }
-    if (self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053FC40) {
+    if (self->unk_0x060.bottom - self->unk_0x060.top > 0.0f) {
         box->top += self->unk_0x060.top;
         box->bottom += self->unk_0x060.bottom;
     }
@@ -81,23 +81,10 @@ static inline u8 isBoxInView(const UnkBox* box) {
 }
 
 u8 fn_80218538(UnkActor* __restrict self) {
-    UnkBox box;
-    f32 y = self->mPos.y;
-    f32 x = self->mPos.x;
     u8 result = FALSE;
+    UnkBox box;
 
-    box.top = y;
-    box.left = x;
-    box.right = x;
-    box.bottom = y;
-    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
-        box.left += self->unk_0x060.left;
-        box.right += self->unk_0x060.right;
-    }
-    if (self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053FC40) {
-        box.top += self->unk_0x060.top;
-        box.bottom += self->unk_0x060.bottom;
-    }
+    getOffsetBox(self, &box);
     if (fn_801CD2F8(self->mLayer)) {
         if (fn_8022B978(self->mLayer, &box, FALSE)) {
             result = TRUE;

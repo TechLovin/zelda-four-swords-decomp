@@ -28,3 +28,16 @@ extern const f32 lbl_80540BB8;    /* 1.0f */
 
 void fn_801F06F0(UnkActor_802BC930* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_802BC930(UnkActor_802BC930* self) {
+    if (self->mState != 6) {
+        s32 layer = self->unk_0x4;
+
+        if (layer >= 8) {
+            fn_803075AC(self->unk_0x198, layer, &self->mPos, (self->unk_0x280 >> 1) + 0x109, 0, 2, -1, 0, 0, 0);
+        }
+    } else {
+        fn_801F06F0(self, lbl_8046D430, 0x18E, lbl_80540BB8, lbl_80540BB8, NULL, 0);
+        fn_803075AC(self->unk_0x198, self->unk_0x4, &self->mPos, 0x18E, 0, 2, -1, 0, 0, 0);
+    }
+}

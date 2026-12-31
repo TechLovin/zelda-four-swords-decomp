@@ -35,6 +35,10 @@ inline f32 lerp(f32 ratio, f32 start, f32 end) {
 }
 
 struct UnkBox {
+    void getCenter(Vec2f* center) const {
+        center->x = 0.5f * (left - right) + right;
+        center->y = 0.5f * (top - bottom) + bottom;
+    }
     Vec2f getCenter() const { return Vec2f(0.5f * (left - right) + right, 0.5f * (top - bottom) + bottom); }
 
     /* 0x0 */ f32 left;
@@ -86,12 +90,9 @@ extern "C" void fn_8012D6E8(UnkActor* self) {
     if (self->mEmitter == 0) {
         Vec3f pos;
         UnkBox box = fn_802D6A9C()->unk_0xCC;
-        f32 centerY;
-        f32 centerX;
+        Vec2f center = box.getCenter();
 
-        centerX = 0.5f * (box.left - box.right) + box.right;
-        centerY = 0.5f * (box.top - box.bottom) + box.bottom;
-        pos.set(centerX, centerY, 0.0f);
+        pos.set(center.x, center.y, 0.0f);
         self->mEmitter = fn_8013CC50(self->mLayer, &pos, 0x58, 1, 0, 0, 0, 1, 1.0f);
     }
     if (self->mEmitter != 0) {

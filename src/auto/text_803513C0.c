@@ -35,3 +35,26 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 void* fn_801F856C(void);
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+
+void fn_803513C0(UnkActor* self) {
+    s32 layer = self->mLayer;
+
+    if (layer >= 8) {
+        if (layer >= 8) {
+            fn_801F9484(fn_801F856C(), 'KMRI', layer, &self->mPos, 0x83, -1, -1);
+            self->unk_0x28C = lbl_805425F0;
+        } else {
+            fn_8013CC50(layer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_805425E8);
+        }
+        fn_801F0E34(self, 0x30003, 0);
+    } else {
+        fn_8013CC50(layer, &self->mPos, 0x459, 0, -3, NULL, NULL, 1, lbl_805425F0);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x45A, 0, -3, NULL, NULL, 1, lbl_805425F0);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x45B, 0, -3, NULL, NULL, 1, lbl_805425F0);
+    }
+    fn_801F0E34(self, 0x30065, 0);
+    self->unk_0x254 = 30;
+    self->unk_0x258 = 12;
+    self->unk_0x230 = 0;
+    self->unk_0x240 = 10;
+}

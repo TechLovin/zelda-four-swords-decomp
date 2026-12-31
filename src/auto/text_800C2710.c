@@ -1402,6 +1402,11 @@ struct J3DGXColorS10* fn_800DECE4(J3DTevBlockPatched* block, u32 idx) {
 extern "C" void fn_800DECF8(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
+
+struct J3DGXColor* fn_800DED50(J3DTevBlockPatched* block, u32 idx) {
+    return &block->mTevKColor[idx];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1486,6 +1491,10 @@ u8 fn_800DF10C(J3DColorBlockLightOn* block) {
 
 void fn_800DF114(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* colorChan) {
     block->mColorChan[idx].mColorChanID = colorChan->mColorChanID;
+}
+
+J3DColorChan* fn_800DF13C(J3DColorBlockLightOn* block, u32 idx) {
+    return &block->mColorChan[idx];
 }
 
 void fn_800DF170(void *arg0, s8 arg1) {

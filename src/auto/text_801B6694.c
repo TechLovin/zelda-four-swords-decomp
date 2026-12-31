@@ -127,6 +127,6 @@ void fn_801B6694(UnkActor_801B6694* self) {
     params.unk_0x1D = 1;
     params.unk_0x20 = 0;
     params.unk_0x2D = 1;
-    fn_801F06F0(self, lbl_80469120, 0xE6, lbl_8053EA9C, lbl_8053EA9C, &params, 0);
+    fn_801F06F0(self, lbl_80469120, 0xE6, 1.0f, 1.0f, &params, 0);
     fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0xE6, 0, 2, -1, 0, 0, 1);
 }

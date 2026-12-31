@@ -9,3 +9,12 @@ typedef struct DestructorChain {
 } DestructorChain;
 
 extern DestructorChain* __global_destructor_chain;
+
+void __destroy_global_chain(void) {
+    DestructorChain* chain;
+
+    while ((chain = __global_destructor_chain) != NULL) {
+        __global_destructor_chain = chain->next;
+        chain->destructor(chain->object, -1);
+    }
+}

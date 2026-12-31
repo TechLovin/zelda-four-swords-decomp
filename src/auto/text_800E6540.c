@@ -680,6 +680,16 @@ void fn_800E70C0(void) {
     fn_8005B6BC(0, 0, 0, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
 }
 
+void fn_800E7400(JPAEmitterWorkData* work) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+
+    fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[JPABaseShape_getTexIdx(shape)]]->mTexture, 0);
+}
+
+void fn_800E7454(JPAEmitterWorkData* work) {
+    fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[work->mEmitter->mTexAnmIdx]]->mTexture, 0);
+}
+
 void fn_800E74A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[ptcl->mTexAnmIdx]]->mTexture, 0);
 }

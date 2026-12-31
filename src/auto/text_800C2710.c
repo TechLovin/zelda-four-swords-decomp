@@ -196,6 +196,47 @@ typedef struct J3DAnmTextureSRTKey {
     /* 0x64 */ JUTNameTab mPostUpdateMaterialName;
 } J3DAnmTextureSRTKey;
 
+typedef f32 Mtx[3][4];
+
+#pragma cplusplus on
+struct Vec {
+    Vec() {}
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+};
+#pragma cplusplus reset
+
+typedef struct J3DTransformInfo {
+    /* 0x00 */ struct Vec mScale;
+    /* 0x0C */ s16 mRotation[3];
+    /* 0x14 */ struct Vec mTranslate;
+} J3DTransformInfo; /* size = 0x20 */
+
+typedef struct J3DJoint {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u16 mJntNo;
+    /* 0x16 */ u8 mKind;
+    /* 0x17 */ u8 mScaleCompensate;
+    /* 0x18 */ J3DTransformInfo mTransformInfo;
+} J3DJoint;
+
+typedef struct J3DMtxCalc {
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ void* vtable;
+} J3DMtxCalc;
+
+extern J3DJoint* lbl_8053A9EC;   /* J3DMtxCalc::mJoint */
+extern Mtx lbl_80536DF4;         /* J3DSys::mCurrentMtx */
+extern struct Vec lbl_80536E24;  /* J3DSys::mCurrentS */
+extern struct Vec lbl_80536E30;  /* J3DSys::mParentS */
+extern void* lbl_8049ADC0[];     /* J3DMtxCalc vtable */
+
+void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
+void fn_800C8650(const struct Vec* scale, const Mtx mtx);
+void fn_800C8968(const J3DTransformInfo* info);
+
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_8049A9BC[]; /* J3DAnmTextureSRTKey vtable */
 extern void* lbl_8049AA08[]; /* J3DAnmBase vtable */

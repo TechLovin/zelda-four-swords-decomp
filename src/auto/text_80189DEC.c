@@ -87,6 +87,10 @@ BOOL fn_8018A614(s32 arg0) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << arg0)) != 0;
 }
 
+void fn_8018A63C(void) {
+    fn_801F6884(fn_801F856C());
+}
+
 UnkStruct_802D6A9C* fn_801F856C(void);
 void fn_801F68E0(UnkStruct_802D6A9C* self);
 void fn_8018A660(void) {

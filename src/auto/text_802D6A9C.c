@@ -51,9 +51,13 @@ static inline u8 isNearZero(f32 value, f32 range) {
 }
 
 static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
+    u8 result = FALSE;
     f32 range = 32.0f * FLT_EPSILON;
 
-    return isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range);
+    if (isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range)) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {

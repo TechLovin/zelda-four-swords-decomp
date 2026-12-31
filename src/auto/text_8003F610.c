@@ -4302,8 +4302,8 @@ u32 fn_80051CD4(void) {
 
 /* DSPSendMailToDSP */
 void fn_80051CEC(u32 mail) {
-    __DSPRegs[0] = mail >> 16;
-    __DSPRegs[1] = mail;
+    __DSPRegs[0] = (u16)(mail >> 16);
+    __DSPRegs[1] = (u16)(mail & 0xFFFF);
 }
 
 void fn_80051E04(char* str, ...) {

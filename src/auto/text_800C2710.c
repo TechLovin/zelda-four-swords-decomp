@@ -812,8 +812,8 @@ J3DTevSwapModeTable* fn_800DE32C(J3DTevBlock4* block, u32 idx) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800DE33C(J3DTevBlock4* block, u32 idx, J3DIndTevStage stage) {
-    block->mIndTevStage[idx] = stage;
+extern "C" void fn_800DE33C(J3DTevBlock4* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
 }
 #pragma cplusplus reset
 J3DIndTevStage* fn_800DE364(J3DTevBlock4* block, u32 idx) {

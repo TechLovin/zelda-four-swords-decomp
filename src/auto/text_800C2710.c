@@ -1407,14 +1407,6 @@ typedef struct JUTDataFileHeader {
     /* 0x20 */ JUTDataBlockHeader mFirstBlock;
 } JUTDataFileHeader;
 
-static inline u32 JUTDataFileHeader_getBlockNum(const JUTDataFileHeader* file) {
-    return file->mBlockNum;
-}
-
-static inline const JUTDataBlockHeader* JUTDataBlockHeader_getNext(const JUTDataBlockHeader* block) {
-    return (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
-}
-
 void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data);
 void fn_800CF70C(J3DAnmFullLoader* self, const J3DAnmColorFullData* data);
 void fn_800CF800(J3DAnmFullLoader* self, const J3DAnmTexPatternFullData* data);
@@ -4377,28 +4369,22 @@ extern "C" void fn_800CD828(J3DModelLoader* self, const J3DMaterialBlock* block,
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD974(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
+extern "C" void fn_800CD974(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory_v21 factory;
-    JUTNameTab* nameTab;
-    u16 i;
 
     fn_800DFEFC(&factory, block);
     self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
     if (block->mpNameTable != 0) {
-        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
-        if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
-        }
-        self->mpMaterialTable->mMaterialName = nameTab;
+        self->mpMaterialTable->mMaterialName = J3DMaterialBlock_newNameTab(block);
     } else {
         self->mpMaterialTable->mMaterialName = 0;
     }
     self->mpMaterialTable->mMaterialNodePointer =
         (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
-    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+    for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
         self->mpMaterialTable->mMaterialNodePointer[i] = fn_800E0128(&factory, 0, i, flags);
     }
-    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+    for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
         self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
             ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + factory.mpMaterialID[i];
     }

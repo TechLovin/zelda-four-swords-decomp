@@ -778,6 +778,14 @@ void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     fn_8042CD24();
 }
 
+void fn_8042CF9C(void) {
+    lbl_8053AE74->RST = TRUE;
+    lbl_8053AE74->file += 2;
+    lbl_8053AE74->nMCU = (u16)(lbl_8053AE74->file[0] << 8 | lbl_8053AE74->file[1]);
+    lbl_8053AE74->file += 2;
+    lbl_8053AE74->currMCU = lbl_8053AE74->nMCU;
+}
+
 void fn_8042D144(void) {
     s32 p;
     s32 l;

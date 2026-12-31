@@ -509,7 +509,6 @@ void fn_8002D604(JASLfo* self) {
     self->mDelayCounter = 0;
 }
 
-#pragma cplusplus on
 f32 fn_8002D634(JASLfo* self) {
     if (self->mDelayCounter != 0) {
         return 0.0f;
@@ -519,7 +518,7 @@ f32 fn_8002D634(JASLfo* self) {
     }
     return self->mDepth * JASLfo_sin(self->mPhase);
 }
-#pragma cplusplus reset
+
 void fn_8002D6C8(JASLfo* self, f32 delta) {
     if (self->mDelayCounter != 0) {
         self->mDelayCounter--;

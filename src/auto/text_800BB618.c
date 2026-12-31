@@ -1,4 +1,4 @@
-/* Functions from 0x800BB618 to 0x800C262C, found by decomp-toolkit. */
+/* Functions from 0x800BB618 to 0x800BDA0C, found by decomp-toolkit. */
 #include "common.h"
 
 /* J3D's material blocks. */
@@ -244,6 +244,11 @@ void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mSize = size;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BC2DC(J3DDisplayListObj* self) {
+    fn_8005FC54(self->mpDisplayList[0], self->mSize);
+}
+#pragma cplusplus reset
 void fn_800BC308(J3DDisplayListObj* self) {
     void* temp = self->mpDisplayList[0];
     self->mpDisplayList[0] = self->mpDisplayList[1];

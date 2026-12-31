@@ -350,12 +350,13 @@ void fn_800E6730(JPAEmitterWorkData* work) {
 void fn_800E68CC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor prm = emitter->mPrmClr;
+    u8 alpha;
 
-    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
-    prm.a = COLOR_MULTI(prm.a, ptcl->mPrmColorAlphaAnm);
     prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
     prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
     prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = alpha = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.a = COLOR_MULTI(alpha, ptcl->mPrmColorAlphaAnm);
     fn_8005EBC4(1, prm);
 }
 

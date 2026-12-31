@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 s32 fn_8022F3DC(s32 player); /* leader of a player, -1 if none */
 u8 fn_8022F514(s32 player);
 s32 fn_80236228(s32 player);

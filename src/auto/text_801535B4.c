@@ -361,3 +361,7 @@ void fn_80154718(s32 arg0) {
     fn_8030C210(lbl_8053AB10->unk_0x24, arg0);
 }
 
+f32 fn_80154744(void) {
+    return UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+}
+

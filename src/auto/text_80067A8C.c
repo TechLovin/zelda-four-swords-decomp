@@ -274,6 +274,17 @@ BOOL fn_800772F4(int c) {
     return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
 }
 
+extern u8 lbl_80498B00[];
+void* fn_80077844(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80498B00;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_8007788C(void) {
     return 0;
 }

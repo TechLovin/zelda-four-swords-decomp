@@ -5,6 +5,10 @@ s32 fn_8002488C(void) {
     return 0x20;
 }
 
+s32 fn_800249C0(s32 arg0) {
+    return arg0 + 0xA8;
+}
+
 void fn_80024A00(void) {
 
 }

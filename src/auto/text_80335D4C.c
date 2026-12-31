@@ -58,3 +58,17 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
+
+#pragma push
+#pragma opt_propagation off
+void fn_80335D4C(UnkStruct_80335D4C* self) {
+    self->unk_0x0B0 = 0x2000;
+    Vec3f_copy(&self->unk_0x230, &self->mPos);
+    self->unk_0x23C = lbl_80542020;
+    self->unk_0x244 = self->mParams >> 8;
+    self->unk_0x245 = self->mParams >> 16;
+    self->unk_0x240 = self->unk_0x245 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x246 = 5;
+    self->unk_0x247 = self->mParams & 0xF;
+    self->unk_0x248 = (self->mParams >> 4) & 0xF;
+}

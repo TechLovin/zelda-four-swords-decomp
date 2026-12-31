@@ -52,3 +52,26 @@ static inline u8 UnkActor_IsWalking(UnkActor* self) {
     }
     return walking;
 }
+
+void fn_8020FADC(UnkActor* self) {
+    u8 stop = FALSE;
+
+    if (fn_8022461C(&self->mPos, self->mLayer) == 0x39) {
+        if (UnkActor_IsWalking(self)) {
+            fn_801F0E34(self, 0x4007F, 0);
+            if (self->mEmitter == NULL) {
+                self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x4D2, 0, 0, NULL, NULL, 1, lbl_8053FA94);
+            }
+        } else {
+            stop = TRUE;
+        }
+    } else {
+        stop = TRUE;
+    }
+    if (stop && self->mEmitter != NULL && !(self->mEmitter->mFlags & 0x40)) {
+        fn_801CB7A0(self->mEmitter);
+    }
+    if (self->mEmitter != NULL) {
+        fn_801CB71C(&self->mEmitter, &self->mPos, 0, 0);
+    }
+}

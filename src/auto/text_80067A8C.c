@@ -1285,9 +1285,9 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
-TParseColor* fn_800776B4(TParseColor* __restrict self, TResourceContainer* container) {
-    self->vtable = lbl_804989D0;
-    self->vtable = lbl_804989A8;
+TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
+    TParse_setVtable(self, lbl_804989D0);
+    TParse_setVtable(self, lbl_804989A8);
     self->mContainer = container;
     return self;
 }
@@ -1468,14 +1468,17 @@ extern "C" const char* fn_80077FF0(TProcessor* self) {
 }
 
 /* TProcessor's constructor */
-static inline TProcessor* TProcessor_construct(TProcessor* self, void* reference) {
+static inline void TProcessor_setOnEnd(TProcessor* self, BOOL (*onEnd)(TProcessor* self)) {
+    self->mOnEnd = onEnd;
+}
+
+static inline void TProcessor_construct(TProcessor* self, void* reference) {
     *(void**)self = lbl_80498AB8;
     self->unk_0x04[0] = reference;
     self->unk_0x04[1] = NULL;
     self->mCurrent = 0;
     self->mStackSize = 0;
-    self->mOnEnd = fn_80077E68;
-    return self;
+    TProcessor_setOnEnd(self, fn_80077E68);
 }
 
 /* TSequenceProcessor's constructor */

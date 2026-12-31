@@ -48,7 +48,6 @@ extern const f32 lbl_8053CBB4; /* -16.0f */
 
 u8 fn_8012A5EC(UnkStruct_8012B0D8* self);
 void fn_8022FE80(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, Vec3f* pos, s32 arg4);
 void* fn_8011921C(void);
 void fn_80118454(void* arg0);
 
@@ -60,35 +59,37 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
-}
+#pragma cplusplus on
+struct TVec3f {
+    TVec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    TVec3f(const TVec3f& other) {
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
+    }
 
-static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-    return dst;
-}
+    f32 x;
+    f32 y;
+    f32 z;
+};
 
-void fn_8012B0D8(UnkStruct_8012B0D8* self) {
-    Vec3f pos;
-    Vec3f posCopy;
+extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);
+
+extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
     u8 done = fn_8012A5EC(self);
 
     if (self->unk_0x23C == lbl_8053CB74 + self->unk_0x3F4 && lbl_8053CB78 == self->unk_0x248 && done == 1) {
-        Vec3f_set(&pos, getFbWidth(lbl_8053A980) * lbl_8053CBB0, getEfbHeight(lbl_8053A980) * lbl_8053CBB0,
-                  lbl_8053CB8C);
+        TVec3f pos(getFbWidth(lbl_8053A980) * 0.5f, getEfbHeight(lbl_8053A980) * 0.5f, lbl_8053CB8C);
         pos.y += lbl_8053CBB4;
         fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
-        Vec3f_copy(&posCopy, &pos);
-        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, &posCopy, 0x22)) {
+        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, pos, 0x22)) {
             self->unk_0x254++;
             fn_80118454(fn_8011921C());
             self->unk_0x230++;
         }
     }
 }
+#pragma cplusplus reset

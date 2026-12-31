@@ -73,3 +73,45 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->right = right;
     self->bottom = bottom;
 }
+
+void fn_8031F97C(UnkActor_8031F97C* self) {
+    s32 i;
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        fn_801F3668(self);
+        return;
+    }
+
+    self->unk_0x244 = self->mParams & 3;
+    self->unk_0x248 = (self->mParams >> 8) & 0xFF;
+    self->unk_0x094 = (self->mParams >> 16) & 0xFF;
+    self->mTile = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x234 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x24C[i] = 0;
+        self->unk_0x25C[i] = 0;
+    }
+    self->unk_0x108 = 10000;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = -1;
+    self->unk_0x230 = 0;
+
+    self->mPos.x = lbl_80541A6C * ((s32)self->mPos.x / 16) + lbl_80541A74;
+    self->mPos.y = lbl_80541A6C * ((s32)self->mPos.y / 16) + lbl_80541A74;
+
+    if (self->unk_0x094 == 1 || self->unk_0x094 == 4) {
+        self->unk_0x230 = 1;
+        self->mTile = fn_80226850(&self->mPos, self->mLayer);
+    }
+    if (self->unk_0x094 == 2) {
+        self->unk_0x230 = 2;
+    }
+    if (self->unk_0x094 == 3 || self->unk_0x094 == 5) {
+        self->unk_0x230 = 2;
+    }
+
+    Vec3f_set(&self->mVelocity, lbl_80541A60, lbl_80541A60, lbl_80541A60);
+    UnkRect_set(&self->unk_0x080, lbl_80541A80, lbl_80541A80, lbl_80541A74, lbl_80541A74);
+    UnkRect_set(&self->unk_0x060, lbl_80541A84, lbl_80541A84, lbl_80541A88, lbl_80541A88);
+}

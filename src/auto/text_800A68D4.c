@@ -1,5 +1,10 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UnkStruct_8002C54C {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
+} UnkStruct_8002C54C;
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -1220,6 +1225,11 @@ void fn_800B7964(void) {
 void fn_80096A94(void);
 void fn_800B7984(void) {
     fn_80096A94();
+}
+
+void fn_800B931C(UnkStruct_8002C54C* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 0;
 }
 
 J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {

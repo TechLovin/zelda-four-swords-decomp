@@ -139,7 +139,8 @@ void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* 
 void* fn_800332D0(void* seqCtrl); /* JASSeqCtrl's constructor */
 void fn_80033018(void* registerParam); /* JASRegisterParam's constructor */
 void fn_80036420(JASTrack* track); /* JASTrack::init */
-void fn_800392F4(TChannelMgr* mgr, JASTrack* track);
+typedef void ChannelMgrResult;
+ChannelMgrResult fn_800392F4(TChannelMgr* mgr, JASTrack* track); /* TChannelMgr's constructor */
 void fn_80039560(MoveParam_* param);
 void fn_80036898(JASTrack* track);
 void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
@@ -575,6 +576,15 @@ void fn_800383D4(JASTrack* track, u8 value) {
         fn_800334D0(track, value == 0);
     }
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8003843C(JASTrack* track) {
+    if (track->mParent != NULL) {
+        return (s8)track->unk_0x22A + fn_8003843C(track->mParent);
+    }
+    return (s8)track->unk_0x22A;
+}
+#pragma use_lmw_stmw reset
 
 void fn_8003872C(JASTrack* track, u16 tempo) {
     track->mTempo = tempo;

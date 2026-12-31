@@ -55,3 +55,39 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+static inline void callFn_8029D8F0(f32 x, f32 y, f32 z, s32 layer, s32 arg3, s32 arg4) {
+    Vec3f pos;
+
+    Vec3f_set(&pos, x, y, z);
+    fn_8029D8F0(lbl_8053AC98, &pos, layer, arg3, arg4);
+}
+
+void fn_802B7568(UnkActor_802B7568* self) {
+    self->unk_0x238 = (self->unk_0x90 >> 22) & 0x1F;
+    self->mPos.x += lbl_80540AA0;
+    self->unk_0x60 = lbl_80540AA8;
+    self->unk_0x64 = lbl_80540AAC;
+    self->unk_0x68 = lbl_80540AB0;
+    self->unk_0x6C = lbl_80540AB4;
+    self->unk_0x1A4 = 1;
+    if (self->mLayer < 8) {
+        self->unk_0x244 = 1;
+    } else {
+        self->unk_0x244 = 8;
+    }
+    self->unk_0x23C = 2;
+    self->unk_0x234 = 0;
+    self->unk_0x248 = fn_802D9C4C(fn_802D6A9C());
+    self->unk_0x230 = 0;
+    self->unk_0x240 = 0;
+    if (fn_802D7544(fn_802D6A9C(), self->unk_0x16C)) {
+        Vec3f pos;
+
+        pos.x = self->mPos.x - lbl_80540AA0;
+        pos.y = self->mPos.y;
+        pos.z = self->mPos.z;
+        fn_8029D8F0(lbl_8053AC98, &pos, self->mLayer, self->unk_0x244, 0);
+        self->unk_0x11C = 0;
+    }
+}

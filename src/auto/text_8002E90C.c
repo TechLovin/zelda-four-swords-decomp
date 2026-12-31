@@ -82,34 +82,39 @@ static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
     return self;
 }
 
-JASBasicWaveBank* fn_8002E96C(JASBasicWaveBank* self, s16 shouldDelete) {
-    u32 i;
-
-    if (self != NULL) {
-        self->vtable = lbl_80491A10;
-        fn_800845A4(self->mWaveTable);
-        for (i = 0; i < self->mGroupCount; i++) {
-            JASWaveGroup* group = self->mGroupArray[i];
-            if (group != NULL) {
-                group->vtable->destroy(group, 1);
-            }
-        }
-        fn_800845A4(self->mGroupArray);
-        if (self != NULL) {
-            self->vtable = lbl_80491A28;
-        }
-        if (shouldDelete > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
 JASWaveGroup* fn_8002EA3C(JASBasicWaveBank* self, u32 index) {
     if (index >= self->mGroupCount) {
         return NULL;
     }
     return self->mGroupArray[index];
+}
+
+void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
+    u32 i;
+
+    for (i = 0; i < self->mGroupCount; i++) {
+        JASWaveGroup* group = self->mGroupArray[i];
+        if (group != NULL) {
+            group->vtable->destroy(group, 1);
+        }
+    }
+    fn_800845A4(self->mGroupArray);
+    self->mGroupCount = count;
+    self->mGroupArray = fn_80084514(count * sizeof(JASWaveGroup*), heap, 0);
+    for (i = 0; i < self->mGroupCount; i++) {
+        JASWaveGroup* group = fn_8008440C(sizeof(JASWaveGroup), heap, 0);
+        if (group != NULL) {
+            group = fn_8002EBDC(group, self);
+        }
+        self->mGroupArray[i] = group;
+    }
+}
+
+void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
+    fn_800845A4(self->mWaveTable);
+    self->mWaveTable = fn_80084514(count * sizeof(JASWaveHandle*), heap, 0);
+    fn_80027B18(self->mWaveTable, count * sizeof(JASWaveHandle*));
+    self->mWaveTableSize = count;
 }
 
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {

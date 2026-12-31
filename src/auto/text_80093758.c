@@ -99,6 +99,14 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
+    /* the constructor */
+    JSUPaneTree* construct(J2DPane* owner) {
+        JSUPaneTree* self = this;
+
+        fn_80086F44(self);
+        fn_80086E2C(&static_cast<JSUPtrLink&>(*self), owner);
+        return self;
+    }
     void destroy();
 
     bool appendChild(JSUPaneTree* child) { return fn_80086F58(this, child); }

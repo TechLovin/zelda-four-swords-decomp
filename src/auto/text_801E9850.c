@@ -28,3 +28,18 @@ extern const f32 lbl_8053F5FC;
 void* fn_801D0F40(void* self); /* base class constructor */
 void fn_801546E4(void);        /* empty Vec2f constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+UnkClass_801E9850* fn_801E9850(UnkClass_801E9850* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A5568;
+    self->unk_0x2A8 = 0;
+    self->unk_0x2AC = 0;
+    self->unk_0x2AD = 0;
+    fn_80066FFC(self->unk_0x2B0, fn_801546E4, NULL, sizeof(Vec2f), 32);
+    self->unk_0x3B0 = 0;
+    self->unk_0x3B4 = lbl_8053F5FC;
+    self->unk_0x3B8 = -1;
+    self->unk_0x3BC = 0;
+    self->unk_0x3C0 = 0;
+    return self;
+}

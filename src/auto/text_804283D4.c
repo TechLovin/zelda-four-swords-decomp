@@ -239,6 +239,13 @@ u8 fn_804287DC(void) {
     return lbl_8052AAD0.mState;
 }
 
+u32 fn_804287EC(void) {
+    if (lbl_8052AAD0.mOpen) {
+        return lbl_8052AAD0.mNumFrames;
+    }
+    return 0;
+}
+
 OSMessage fn_80429850(void) {
     OSMessage textureSet;
 

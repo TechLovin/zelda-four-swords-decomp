@@ -301,3 +301,16 @@ void fn_8008DADC(CStick* self) {
     self->mValue = lbl_8053B8A0;
     self->mAngle = 0;
 }
+
+JUTGamePad* fn_8008E328(s32 port) {
+    JSUPtrLink* link;
+
+    for (link = lbl_8052E8A0.mHead; link != NULL; link = link->mNext) {
+        JUTGamePad* pad = link->mObject;
+        if (port == pad->mPortNum) {
+            return pad;
+        }
+    }
+    return NULL;
+}
+

@@ -67,7 +67,11 @@ typedef struct PSVec3f {
 #pragma pack(pop)
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(PSVec3f*)dst = *(const PSVec3f*)src;
+    __vec2x32float__ xy = ((const PSVec3f*)src)->xy;
+    f32 z = ((const PSVec3f*)src)->z;
+
+    ((PSVec3f*)dst)->z = z;
+    ((PSVec3f*)dst)->xy = xy;
 }
 
 void fn_802B8C44(UnkActor* self) {

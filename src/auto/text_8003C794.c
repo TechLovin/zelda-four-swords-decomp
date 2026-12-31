@@ -137,6 +137,27 @@ void fn_8003C8D8(UnkAudienceParam* self) {
     self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
 }
 
+extern void* lbl_804954D8[];
+void* fn_8003CAB0(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_804954D8;
+        if (self != NULL) {
+            *self = lbl_804954F8;
+            if (self != NULL) {
+                *self = lbl_80495480;
+                if (self != NULL) {
+                    *self = lbl_80495450;
+                    fn_80021D60(self, 0);
+                }
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void* fn_8003CB40(void** self, s16 shouldDelete) {
     if (self != NULL) {
         *self = lbl_804954F8;

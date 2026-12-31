@@ -1372,6 +1372,31 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
+    u16* pixel;
+    s32 i;
+    s32 j;
+
+    if (self->mFrameBuffer == NULL) {
+        return;
+    }
+    if (self->mFbWidth > 400) {
+        x <<= 1;
+        width <<= 1;
+    }
+    if (self->mFbHeight > 300) {
+        y <<= 1;
+        height <<= 1;
+    }
+    pixel = self->mFrameMemory + self->mStride * y + x;
+    for (i = 0; i < height; i++) {
+        for (j = 0; j < width; j++) {
+            *pixel++ = 0x1080;
+        }
+        pixel += self->mStride - width;
+    }
+}
+
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {
     u32 i;

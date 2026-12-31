@@ -4,6 +4,16 @@
 
 #pragma exceptions on
 
+typedef struct UnkStruct_3B8 {
+    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x28 */ u16 unk_0x28; /* flags */
+} UnkStruct_3B8;
+
+typedef struct UnkStruct_8050DB0C {
+    /* 0x00 */ u8 unk_0x00[0x4C];
+    /* 0x4C */ s16 unk_0x4C;
+} UnkStruct_8050DB0C;
+
 typedef struct UnkActor {
     /* 0x000 */ u8 unk_0x000[0x13C];
     /* 0x13C */ s32 unk_0x13C[3];

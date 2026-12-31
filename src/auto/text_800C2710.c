@@ -162,7 +162,7 @@ typedef struct J3DMaterialFactory {
     /* 0x50 */ struct J3DTevStageInfo* mpTevStageInfo;
     /* 0x54 */ void* unk_0x54;
     /* 0x58 */ struct J3DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
-    /* 0x5C */ void* unk_0x5C;
+    /* 0x5C */ struct J3DFog* mpFogInfo;
     /* 0x60 */ struct J3DAlphaCompInfo* mpAlphaCompInfo;
     /* 0x64 */ struct J3DBlendInfo* mpBlendInfo;
     /* 0x68 */ struct J3DZModeInfo* mpZModeInfo;
@@ -3173,6 +3173,46 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
     return size;
 }
 
+s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
+    s32 size = 0;
+    u32 stageNum;
+    u32 tevStageNum;
+    u32 texGenNum;
+    u32 texGenFlag;
+    u32 colorFlag;
+    u32 peFlag;
+    u32 indFlag;
+    J3DMaterialInitData* initData;
+    s32 i;
+
+    if (factory->mpDisplayListInit != NULL) {
+        return fn_800CAEC8(factory, material, idx, flags);
+    }
+    stageNum = J3DMaterialFactory_countStages(factory, idx);
+    tevStageNum = (flags & 0x001F0000) >> 16;
+    tevStageNum = stageNum > tevStageNum ? stageNum : tevStageNum;
+    texGenNum = J3DMaterialFactory_newTexGenNum(factory, idx);
+    texGenFlag = texGenNum > 4 ? 0 : flags & 0x0C000000;
+    colorFlag = flags & 0xC0000000;
+    peFlag = flags & 0x30000000;
+    indFlag = (flags & 0x01000000) ? 1 : 0;
+    if (material == NULL) {
+        size = 0x4C;
+    }
+    size += fn_800BEA6C(colorFlag);
+    size += fn_800BEABC(texGenFlag);
+    size += fn_800BEAE8((u16)tevStageNum);
+    size += fn_800BEB30(indFlag);
+    size += fn_800BEB44(peFlag, factory->mpMaterialInitData[factory->mpMaterialID[idx]].mMaterialMode);
+    initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    for (i = 0; i < 8; i++) {
+        if (initData->mTexMtxIdx[i] != 0xFFFF) {
+            size += 0x94;
+        }
+    }
+    return size;
+}
+
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
     s32 size = 0;
     u32 indFlag;
@@ -5121,7 +5161,7 @@ void fn_800D302C(u8 enable, u16 center, const u16* table) {
             GDWriteBPCmd((i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2]);
         }
     }
-    GDWriteBPCmd((center + 342) | enable << 10 | 0xE8 << 24);
+    GDWriteBPCmd((u32)(center + 342) | 0xE8000000 | (u32)enable << 10);
 }
 
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {

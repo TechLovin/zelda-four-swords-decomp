@@ -1997,9 +1997,10 @@ typedef struct J3DJointFactory {
     /* 0x4 */ u16* mIndexTable;
 } J3DJointFactory; /* size = 0x8 */
 
-/* J3DTransformInfo::operator=, with x and y of the vectors as paired singles */
+/* J3DTransformInfo::operator=; the original copies x and y of the vectors as paired singles */
 static inline void J3DTransformInfo_copy(J3DTransformInfo& __restrict dst, const J3DTransformInfo& __restrict src) {
-    *(__vec2x32float__*)&dst.mScale.x = *(const __vec2x32float__*)&src.mScale.x;
+    dst.mScale.x = src.mScale.x;
+    dst.mScale.y = src.mScale.y;
     dst.mScale.z = src.mScale.z;
     *(u32*)&dst.mRotation[0] = *(const u32*)&src.mRotation[0];
     dst.mRotation[2] = src.mRotation[2];

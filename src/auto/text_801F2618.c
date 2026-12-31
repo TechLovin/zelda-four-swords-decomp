@@ -29,16 +29,16 @@ typedef struct UnkActor {
     /* 0x174 */ s32 unk_0x174;
 } UnkActor;
 
-u8 fn_801F23BC(s32 layer, const Vec3f* pos, const Vec3f* prevPos, const UnkBox* box, Vec3f* outPos, Vec3f* outNormal,
-               s32 arg6);
+u8 fn_801F23BC(UnkActor* actor, s32 layer, const Vec3f* pos, const Vec3f* prevPos, const UnkBox* box, Vec3f* outPos,
+               Vec3f* outNormal, s32 arg7);
 
 BOOL fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2) {
     u8 result = FALSE;
     Vec3f hitPos;
     Vec3f hitNormal;
 
-    if (actor->unk_0x174 <= 0 && fn_801F23BC(actor->mLayer, &actor->mPos, &actor->unk_0x018, &actor->unk_0x080,
-                                             &hitPos, &hitNormal, arg2)) {
+    if (actor->unk_0x174 <= 0 && fn_801F23BC(actor, actor->mLayer, &actor->mPos, &actor->unk_0x018,
+                                             &actor->unk_0x080, &hitPos, &hitNormal, arg2)) {
         actor->mPos.x = hitPos.x;
         actor->mPos.y = hitPos.y;
         actor->mPos.z = hitPos.z;

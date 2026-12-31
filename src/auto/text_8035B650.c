@@ -40,3 +40,36 @@ void* fn_80119DD0(void);
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 void fn_80230498(s32 index, Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+
+void fn_8035B650(UnkStruct_8035B650* self) {
+    if (self->unk_0x234 == 0) {
+        fn_80119998(fn_80119DD0(), 150, 0, 1, 0, 0, 250, 0);
+        self->unk_0x234++;
+        self->unk_0x260 = 284;
+    } else if (self->unk_0x260 == 0) {
+        if (self->unk_0x298 != NULL) {
+            self->unk_0x298->mFlags |= 0x100;
+            self->unk_0x298 = NULL;
+        }
+        if (self->unk_0x29C != NULL) {
+            self->unk_0x29C->mFlags |= 0x100;
+            self->unk_0x29C = NULL;
+        }
+        if (self->unk_0x2A0 != NULL) {
+            self->unk_0x2A0->mFlags |= 0x100;
+            self->unk_0x2A0 = NULL;
+        }
+        self->unk_0x11C = 0;
+    } else if (self->unk_0x260 == 1) {
+        Vec3f pos;
+        s32 i;
+
+        fn_801F9484(fn_801F856C(), 'ENDM', self->mLayer, &self->mPos, 0, -1, -1);
+        pos.x = lbl_805428D0;
+        pos.y = lbl_805428D0;
+        pos.z = lbl_805428D4;
+        for (i = 0; i < 4; i++) {
+            fn_80230498(i, &pos, 0, 0xFF, -0x80, -0x80, 1);
+        }
+    }
+}

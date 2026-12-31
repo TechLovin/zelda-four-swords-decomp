@@ -483,30 +483,45 @@ public:
     /* 0x0C */ virtual bool getParam(int key, int velocity, JASInstParam* param) const;
 };
 
-/* The bank chunk of a version 0 BNK file; offsets are relative to the file's header. */
-struct JASBNKBankChunk {
-    /* 0x000 */ u32 unk_0x000;
-    /* 0x004 */ u32 mInstOffsets[128];
-};
-
-struct JASBNKInst {
-    /* 0x00 */ u8 unk_0x00[0x10];
-    /* 0x10 */ u32 mOscOffsets[2];
-};
-
 extern "C" Handler* fn_8002E2F0(HandlerTable* self, s32 index); /* JASBasicBank::getInst */
 extern "C" u8* fn_8003043C(u8* base, u32 offset);
 extern "C" u8* fn_80030454(u8* base, u32 offset);
 
+struct JASBNKInst;
+
+/* Offsets in the file, relative to its header. */
+struct JASBNKInstOffset {
+    JASBNKInst* ptr(const void* base) const { return (JASBNKInst*)fn_80030454((u8*)base, mOffset); }
+
+    /* 0x0 */ u32 mOffset;
+};
+
+struct JASBNKOscOffset {
+    u8* ptr(const void* base) const { return fn_8003043C((u8*)base, mOffset); }
+
+    /* 0x0 */ u32 mOffset;
+};
+
+/* The bank chunk of a version 0 BNK file. */
+struct JASBNKBankChunk {
+    /* 0x000 */ u32 unk_0x000;
+    /* 0x004 */ JASBNKInstOffset mInstOffsets[128];
+};
+
+struct JASBNKInst {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ JASBNKOscOffset mOscOffsets[2];
+};
+
 /* Finds the oscillator data an instrument of the bank already built from the same part of the file. */
 extern "C" const void* fn_8003026C(HandlerTable* bank, JASBNKHeader* header, const u8* osc) {
+    JASBNKBankChunk* chunk = (JASBNKBankChunk*)&header->mBank;
+
     for (int i = 0; i < 128; i++) {
-        JASBNKBankChunk* chunk = (JASBNKBankChunk*)((u8*)header + 0x20);
-        JASBNKInst* instData = (JASBNKInst*)fn_80030454((u8*)header, chunk->mInstOffsets[i]);
+        JASBNKInst* instData = chunk->mInstOffsets[i].ptr(header);
         if (instData != 0) {
             for (int j = 0; j < 2; j++) {
-                u8* oscData = fn_8003043C((u8*)header, instData->mOscOffsets[j]);
-                if (oscData == osc) {
+                if (instData->mOscOffsets[j].ptr(header) == osc) {
                     JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
                     if (inst != 0) {
                         JASInstParam param;

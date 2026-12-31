@@ -2086,7 +2086,7 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     return NULL;
 }
 
-#pragma dont_inline on
+#pragma auto_inline off
 void fn_800EB7B8(JPABaseEmitter* self) {
     while (self->mAlivePtclBase.mNum != 0) {
         JPAList_push_front(self->mPtclFreeList, JPAList_pop_back(&self->mAlivePtclBase));
@@ -2095,7 +2095,7 @@ void fn_800EB7B8(JPABaseEmitter* self) {
         JPAList_push_front(self->mPtclFreeList, JPAList_pop_back(&self->mAlivePtclChild));
     }
 }
-#pragma dont_inline reset
+#pragma auto_inline reset
 
 BOOL fn_800EB92C(JPABaseEmitter* self) {
     if (self->mWaitTime >= self->mResource->mDynamicsBlock->mData->mStartFrame) {

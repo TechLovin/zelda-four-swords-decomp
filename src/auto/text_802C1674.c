@@ -40,25 +40,6 @@ static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
     return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
 }
 
-static inline u32 packParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
-    u32 params = arg0 << 30;
-    return params | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
-}
-
-static inline u32 getParams(const UnkStruct_802C1674* self) {
-    u32 params = self->unk_0x23C << 30;
-    params |= self->unk_0x2B5 << 29;
-    return params | ((self->unk_0x280 & 0x1F) << 24) | (self->unk_0x2A8 << 8) | (self->mLayer & 0xFF);
-}
-
-static inline u32 getPlayerParam(s32 player) {
-    return player << 30;
-}
-
-static inline u32 joinParams(u32 player, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
-    return player | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
-}
-
 static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
     Vec2f entryPos;
     Vec2f entryKey;

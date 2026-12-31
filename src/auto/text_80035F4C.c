@@ -16,10 +16,10 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[16];
 } JASTrackPort; /* size: 0x24 */
 
-/* one oscillator's envelope, set by the sequence */
-typedef struct JASTrackEnvelope {
+/* set as a block by fn_80037FC8 and fn_80038028 */
+typedef struct JASTrackTable {
     /* 0x0 */ s16 mValues[8];
-} JASTrackEnvelope; /* size: 0x10 */
+} JASTrackTable; /* size: 0x10 */
 
 /* JSystem's JASTrack */
 typedef struct JASTrack {

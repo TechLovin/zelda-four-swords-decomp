@@ -374,10 +374,10 @@ public:
     /* 0x100 */ virtual void unkVirtual_0x100();
     /* 0x104 */ virtual void unkVirtual_0x104();
     /* 0x108 */ virtual void unkVirtual_0x108();
-    /* 0x10C */ virtual void unkVirtual_0x10C();
-    /* 0x110 */ virtual void unkVirtual_0x110();
-    /* 0x114 */ virtual void unkVirtual_0x114();
-    /* 0x118 */ virtual void unkVirtual_0x118();
+    /* 0x10C */ virtual const ResTIMG* changeTexture(const char* name, u8 index);
+    /* 0x110 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index);
+    /* 0x114 */ virtual const ResTIMG* changeTexture(const char* name, u8 index, JUTPalette* palette);
+    /* 0x118 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index, JUTPalette* palette);
     /* 0x11C */ virtual void unkVirtual_0x11C();
     /* 0x120 */ virtual void unkVirtual_0x120();
     /* 0x124 */ virtual void unkVirtual_0x124();

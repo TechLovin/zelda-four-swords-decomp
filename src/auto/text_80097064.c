@@ -432,7 +432,7 @@ public:
     /* 0x84 */ virtual void unkVirtual_0x84();
     /* 0x88 */ virtual void unkVirtual_0x88();
     /* 0x8C */ virtual void unkVirtual_0x8C();
-    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x90 */ virtual const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform);
     /* 0x94 */ virtual void draw(const TBox2& box);
 };
 

@@ -41,3 +41,13 @@ extern const f32 lbl_805403B4;
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 index, f32 arg2, f32 arg3, u8 arg4);
 void fn_802F601C(void* self, Vec3f* pos, s32 type, Vec3f* direction, f32 arg4, f32 arg5);
+
+void fn_80282094(UnkPlayer* self) {
+    self->unk_0x458 = 0;
+    self->unk_0x344 = lbl_805403AC;
+    self->unk_0x348 = lbl_80540380;
+    self->unk_0x34C = lbl_80540360;
+    fn_802D79E8(fn_802D6A9C(), self->unk_0x3B4, lbl_80540384, lbl_80540360, 0);
+    fn_802F601C(lbl_8053AB10->unk_0x20, &self->unk_0xCB0, 1, NULL, lbl_8054036C, lbl_805403B4);
+    self->unk_0x3FC = 20;
+}

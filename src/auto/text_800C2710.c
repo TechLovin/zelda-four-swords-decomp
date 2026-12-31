@@ -1507,9 +1507,11 @@ void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransfor
 #pragma cplusplus on
 typedef struct J3DShape {
     struct J3DMaterial* getMaterial() const { return mMaterial; }
+    u16 getIndex() const { return mIndex; }
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ struct J3DMaterial* mMaterial;
+    /* 0x08 */ u16 mIndex;
 } J3DShape; /* the rest isn't known here */
 #pragma cplusplus reset
 

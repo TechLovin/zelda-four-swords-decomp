@@ -215,6 +215,24 @@ void fn_80026560(s32 type, JASAramStream* aramStream, void* arg) {
     }
 }
 
+void fn_80026CC8(JAIStream* self) {
+    if (self->mFinished) {
+        self->mPhase = 0;
+        self->mSound.mStatus.die();
+    }
+
+    if (fn_800258A8(&self->mSound)) {
+        for (s32 i = 0; i < 6; i++) {
+            if (self->mChildren[i] != 0) {
+                fn_80025E38(self->mChildren[i]);
+            }
+        }
+        if (self->mStrategy != 0) {
+            self->mStrategy->calc(self);
+        }
+    }
+}
+
 s32 fn_80026D88(void) {
     return 6;
 }

@@ -626,6 +626,7 @@ volatile u32 __AIRegs[8] : 0xCC006C00;
 
 extern void fn_8004F5F0(u32 state);  // AISetStreamPlayState
 extern u32 fn_8004F6C8(void);        // AIGetStreamPlayState
+extern u32 fn_8004F7B8(void);        // AIGetDSPSampleRate
 extern u32 fn_8004F8A0(void);        // AIGetStreamSampleRate
 extern void fn_8004F8B0(u8 volume);  // AISetStreamVolLeft
 extern u8 fn_8004F8CC(void);         // AIGetStreamVolLeft
@@ -5305,6 +5306,13 @@ void fn_8005E988(void) {
 
 void fn_80060AB4(void) {
     GX_SET_CP_REG(2, 4);
+}
+
+void fn_80060AC4(u32* xfWaitIn, u32* xfWaitOut, u32* rasBusy, u32* clocks) {
+    *rasBusy = __GXReadCPCounterU32(32, 33);
+    *clocks = __GXReadCPCounterU32(34, 35);
+    *xfWaitIn = __GXReadCPCounterU32(36, 37);
+    *xfWaitOut = __GXReadCPCounterU32(38, 39);
 }
 
 BOOL TRKGetNextEvent(TRKEvent* event) {

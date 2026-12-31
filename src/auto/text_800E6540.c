@@ -1,5 +1,10 @@
 /* Functions from 0x800E6540 to 0x800F39EC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UnkStruct_8002C54C {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
+} UnkStruct_8002C54C;
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -469,6 +474,11 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;
+}
+
+void fn_800EBD00(UnkStruct_8002C54C* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 0;
 }
 
 JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete) {

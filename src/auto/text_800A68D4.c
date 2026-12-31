@@ -1059,6 +1059,17 @@ extern "C" const void* fn_800A6A00(const J2DResReference* self, u16 index) {
     return (const u8*)self + self->mOffsets[index];
 }
 
+extern "C" void fn_800A6B98(J2DColorBlock* self) {
+    for (int i = 0; i < 2; i++) {
+        self->mMatColor[i] = JUTColor(lbl_8053BAF4);
+    }
+    self->mColorChanNum = 2;
+    for (int i = 0; i < 4; i++) {
+        self->mColorChan[i].setColorChanInfo(lbl_8053BB20);
+    }
+    self->mCullMode = GX_CULL_NONE;
+}
+
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A048;
@@ -3038,8 +3049,8 @@ extern "C" void fn_800B60C8(J2DIndTexMtx* self, u8 index) {
     fn_8005E510(index + 1, self->mMtx, self->mScaleExp);
 }
 
-extern "C" void fn_800B60F8(J2DIndTexOrder* self, u8 indStage) {
-    fn_8005E688(indStage, self->mTexCoordID, self->mTexMapID);
+extern "C" void fn_800B60F8(J2DIndTexCoordScale* self, u8 indStage) {
+    fn_8005E688(indStage, self->mScaleS, self->mScaleT);
 }
 
 extern "C" void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);

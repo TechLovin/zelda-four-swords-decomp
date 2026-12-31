@@ -1265,6 +1265,49 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
     return (ctrH0 << 16) | ctrL;
 }
 
+// Dolphin SDK GXMisc.c, helpers of __GXAbort
+extern void* __memReg;
+extern s64 OSGetTime(void);
+
+#define GX_GET_MEM_REG(offset) (*(volatile u16*)((volatile u16*)__memReg + (offset)))
+
+static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
+    u32 ctrH0;
+    u32 ctrH1;
+    u32 ctrL;
+
+    ctrH0 = GX_GET_MEM_REG(regAddrH);
+    do {
+        ctrH1 = ctrH0;
+        ctrL = GX_GET_MEM_REG(regAddrL);
+        ctrH0 = GX_GET_MEM_REG(regAddrH);
+    } while (ctrH0 != ctrH1);
+
+    return (ctrH0 << 16) | ctrL;
+}
+
+static inline void __GXAbortWait(u32 clocks) {
+    s64 time0;
+    s64 time1;
+
+    time0 = OSGetTime();
+    do {
+        time1 = OSGetTime();
+    } while (time1 - time0 <= clocks);
+}
+
+static inline void __GXAbortWaitPECopyDone(void) {
+    u32 peCnt0;
+    u32 peCnt1;
+
+    peCnt0 = __GXReadMEMCounterU32(0x28, 0x27);
+    do {
+        peCnt1 = peCnt0;
+        __GXAbortWait(8);
+        peCnt0 = __GXReadMEMCounterU32(0x28, 0x27);
+    } while (peCnt0 != peCnt1);
+}
+
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 #define GET_REG_FIELD(reg, size, shift) ((u32)((reg) >> (shift)) & ((1 << (size)) - 1))
@@ -6044,6 +6087,39 @@ u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
 
+void fn_8004F908(u8* stack) {
+    if (lbl_8053A608 == TRUE) {
+        return;
+    }
+
+    OSRegisterVersion(lbl_80539C98);
+
+    lbl_8053A610 = OSNanosecondsToTicks(31524);
+    lbl_8053A618 = OSNanosecondsToTicks(42024);
+    lbl_8053A620 = OSNanosecondsToTicks(42000);
+    lbl_8053A628 = OSNanosecondsToTicks(63000);
+    lbl_8053A630 = OSNanosecondsToTicks(3000);
+
+    __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
+    fn_8004F8DC(0);
+    fn_8004F8B0(0);
+    __AIRegs[3] = 0;
+
+    fn_8004F7CC(1);
+    fn_8004F6D8(0);
+
+    lbl_8053A5F8 = NULL;
+    lbl_8053A5FC = NULL;
+    lbl_8053A600 = stack;
+
+    __OSSetInterruptHandler(5, fn_8004FAF0);
+    __OSUnmaskInterrupts(0x04000000);
+    __OSSetInterruptHandler(8, fn_8004FA74);
+    __OSUnmaskInterrupts(0x800000);
+
+    lbl_8053A608 = TRUE;
+}
+
 #pragma dont_inline on
 void fn_8004FA74(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
@@ -6885,27 +6961,78 @@ BOOL fn_80053518(BOOL final) {
     return TRUE;
 }
 
-u32 fn_80053568(u32 data) {
-    u32 wk;
-    u32 i;
-    u32 k = 0;
-    u32 j = 1;
+s32 fn_80053568(u32 arg0) {
+    s32 var_ctr;
+    s32 var_r10;
+    s32 var_r7;
+    s32 var_r7_2;
+    s32 var_r7_3;
+    s32 var_r7_4;
+    s32 var_r9;
+    u32 temp_r6;
+    u32 temp_r8;
+    u32 temp_r8_2;
+    u32 temp_r8_3;
+    u32 var_r8;
 
-    wk = 0;
-    for (i = 0; i < 32; i++) {
-        if (i > 15) {
-            if (i == 31) {
-                wk |= (data & (1 << 31)) >> 31;
+    var_ctr = 8;
+    temp_r6 = arg0 >> 0x1FU;
+    var_r9 = 0;
+    var_r10 = 1;
+    var_r7 = 0;
+    var_r8 = 0;
+    do {
+        if (var_r8 > 0xFU) {
+            if (var_r8 == 0x1F) {
+                var_r7_2 = var_r7 | temp_r6;
             } else {
-                wk |= (data & (1 << i)) >> j;
-                j += 2;
+                var_r7_2 = var_r7 | ((u32) (arg0 & (1 << var_r8)) >> var_r10);
+                var_r10 += 2;
             }
         } else {
-            wk |= (data & (1 << i)) << (31 - i - k);
-            k++;
+            var_r7_2 = var_r7 | ((arg0 & (1 << var_r8)) << ((0x1F - var_r8) - var_r9));
+            var_r9 += 1;
         }
-    }
-    return wk;
+        temp_r8 = var_r8 + 1;
+        if (temp_r8 > 0xFU) {
+            if (temp_r8 == 0x1F) {
+                var_r7_3 = var_r7_2 | temp_r6;
+            } else {
+                var_r7_3 = var_r7_2 | ((u32) (arg0 & (1 << temp_r8)) >> var_r10);
+                var_r10 += 2;
+            }
+        } else {
+            var_r7_3 = var_r7_2 | ((arg0 & (1 << temp_r8)) << ((0x1F - temp_r8) - var_r9));
+            var_r9 += 1;
+        }
+        temp_r8_2 = temp_r8 + 1;
+        if (temp_r8_2 > 0xFU) {
+            if (temp_r8_2 == 0x1F) {
+                var_r7_4 = var_r7_3 | temp_r6;
+            } else {
+                var_r7_4 = var_r7_3 | ((u32) (arg0 & (1 << temp_r8_2)) >> var_r10);
+                var_r10 += 2;
+            }
+        } else {
+            var_r7_4 = var_r7_3 | ((arg0 & (1 << temp_r8_2)) << ((0x1F - temp_r8_2) - var_r9));
+            var_r9 += 1;
+        }
+        temp_r8_3 = temp_r8_2 + 1;
+        if (temp_r8_3 > 0xFU) {
+            if (temp_r8_3 == 0x1F) {
+                var_r7 = var_r7_4 | temp_r6;
+            } else {
+                var_r7 = var_r7_4 | ((u32) (arg0 & (1 << temp_r8_3)) >> var_r10);
+                var_r10 += 2;
+            }
+        } else {
+            var_r7 = var_r7_4 | ((arg0 & (1 << temp_r8_3)) << ((0x1F - temp_r8_3) - var_r9));
+            var_r9 += 1;
+        }
+        var_r8 = temp_r8_3 + 1;
+        var_ctr -= 1;
+    } while (var_ctr != 0);
+    return var_r7;
 }
 
 #pragma dont_inline on
@@ -11012,6 +11139,7 @@ s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply,
     s32 error;
     u8 replyIOResult;
     u32 replyLength;
+    u8 commandID;
     s32 replyBufferId;
     s32 bufferId;
     TRKBuffer* buffer;
@@ -11030,7 +11158,11 @@ s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply,
 
         length = *count - position > TRK_FILE_CHUNK_SIZE ? TRK_FILE_CHUNK_SIZE : *count - position;
 
-        request.commandID = read ? (u8)DSMSG_ReadFile : (u8)DSMSG_WriteFile;
+        commandID = DSMSG_WriteFile;
+        if (read) {
+            commandID = DSMSG_ReadFile;
+        }
+        request.commandID = commandID;
         request.length = read ? sizeof(CommandAccessFileRequest) : length + sizeof(CommandAccessFileRequest);
         request.handle = handle;
         request.dataLength = length;

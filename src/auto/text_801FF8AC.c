@@ -22,3 +22,16 @@ extern const f32 lbl_8053F830; /* 0.0f */
 
 void* fn_801F5AE0(void* self); /* base constructor */
 void* fn_801D267C(void* self);
+
+UnkObject_801FF8AC* fn_801FF8AC(UnkObject_801FF8AC* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049ED30;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = -1;
+    self->unk_0x23C = lbl_8053F830;
+    fn_801D267C(self->unk_0x240);
+    self->unk_0x278 = 0;
+    self->unk_0x27C = 0;
+    return self;
+}

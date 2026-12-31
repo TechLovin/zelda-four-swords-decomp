@@ -1237,6 +1237,13 @@ typedef struct GXLightObj {
 extern GXData* const __GXData;
 extern u32 lbl_804974B0[4][5]; // TEVCOpTableST0, TEVCOpTableST1, TEVAOpTableST0, TEVAOpTableST1
 extern u32 lbl_80497528[8]; // GXSetPixelFmt p2f
+extern u8 lbl_80539CE8[8];  // GXTexMode0Ids
+extern u8 lbl_80539CF0[8];  // GXTexMode1Ids
+extern u8 lbl_80539CF8[8];  // GXTexImage0Ids
+extern u8 lbl_80539D00[8];  // GXTexImage1Ids
+extern u8 lbl_80539D08[8];  // GXTexImage2Ids
+extern u8 lbl_80539D10[8];  // GXTexImage3Ids
+extern u8 lbl_80539D18[8];  // GXTexTlutIds
 extern u8 lbl_80539D20[8];  // GX2HWFiltConv
 extern void fn_8005C1CC(void); // __GXSetDirtyState
 extern void fn_8005C31C(void); // __GXSendFlushPrim
@@ -7682,6 +7689,65 @@ BOOL fn_80056048(s32 chan) {
     return fn_80072574(chan);
 }
 
+extern s32 fn_800725F4(s32 chan);
+extern u32 fn_80073200(s32 chan);
+extern s32 EXIGetID(s32 chan, u32 dev, u32* id);
+#pragma dont_inline on
+s32 fn_80056080(s32 chan, s32* memSize, s32* sectorSize) {
+    u32 id;
+    CARDControl* card;
+    BOOL enabled;
+    s32 result;
+    s32 probe;
+
+    if (chan < 0 || chan >= 2) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+    if (*(u8*)0x800030E3 & 0x80) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    card = &lbl_804B5BA0[chan];
+    enabled = OSDisableInterrupts();
+
+    probe = fn_800725F4(chan);
+    if (probe == -1) {
+        result = CARD_RESULT_NOCARD;
+    } else if (probe == 0) {
+        result = CARD_RESULT_BUSY;
+    } else if (card->attached) {
+        if (card->mountStep < 1) {
+            result = CARD_RESULT_BUSY;
+        } else {
+            if (memSize != NULL) {
+                *memSize = card->size;
+            }
+            if (sectorSize != NULL) {
+                *sectorSize = card->sectorSize;
+            }
+            result = CARD_RESULT_READY;
+        }
+    } else if (fn_80073200(chan) & 8) {
+        result = CARD_RESULT_WRONGDEVICE;
+    } else if (!EXIGetID(chan, 0, &id)) {
+        result = CARD_RESULT_BUSY;
+    } else if (fn_80055F7C(id)) {
+        if (memSize != NULL) {
+            *memSize = (s32)(id & 0xFC);
+        }
+        if (sectorSize != NULL) {
+            *sectorSize = lbl_80496C60[(id & 0x3800) >> 11];
+        }
+        result = CARD_RESULT_READY;
+    } else {
+        result = CARD_RESULT_WRONGDEVICE;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline on
 void fn_8005660C(s32 chan, s32 result) {
     CARDControl* card;
@@ -9888,19 +9954,18 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
             break;
     }
 
+    mtx[0] = (s32)(1024.0f * offset[0][0]) & 0x7FF;
+    mtx[1] = (s32)(1024.0f * offset[1][0]) & 0x7FF;
     scaleExp += 17;
-
-    mtx[0] = 1024.0f * offset[0][0];
-    mtx[1] = 1024.0f * offset[1][0];
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[0]);
     SET_REG_FIELD(reg, 11, 11, mtx[1]);
-    SET_REG_FIELD(reg, 2, 22, scaleExp & 3);
+    SET_REG_FIELD(reg, 2, 22, scaleExp);
     SET_REG_FIELD(reg, 8, 24, id * 3 + 6);
     GX_WRITE_BP_REG(reg);
 
-    mtx[2] = 1024.0f * offset[0][1];
-    mtx[3] = 1024.0f * offset[1][1];
+    mtx[2] = (s32)(1024.0f * offset[0][1]) & 0x7FF;
+    mtx[3] = (s32)(1024.0f * offset[1][1]) & 0x7FF;
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[2]);
     SET_REG_FIELD(reg, 11, 11, mtx[3]);
@@ -9908,8 +9973,8 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
     SET_REG_FIELD(reg, 8, 24, id * 3 + 7);
     GX_WRITE_BP_REG(reg);
 
-    mtx[4] = 1024.0f * offset[0][2];
-    mtx[5] = 1024.0f * offset[1][2];
+    mtx[4] = (s32)(1024.0f * offset[0][2]) & 0x7FF;
+    mtx[5] = (s32)(1024.0f * offset[1][2]) & 0x7FF;
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[4]);
     SET_REG_FIELD(reg, 11, 11, mtx[5]);
@@ -11956,7 +12021,7 @@ void TRKPostInterruptEvent(void) {
 
 s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {
     s32 error;
-    u32 count;
+    s32 count;
     u32* data;
     TRKExceptionStatus savedStatus;
 
@@ -11970,7 +12035,7 @@ s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* len
     *length = 0;
 
     if (firstRegister <= lastRegister) {
-        data = &gTRKCPUState.sr[firstRegister];
+        data = gTRKCPUState.sr + firstRegister;
         count = lastRegister - firstRegister + 1;
         *length += count * sizeof(u32);
 

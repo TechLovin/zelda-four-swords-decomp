@@ -38,3 +38,23 @@ u8 fn_801F15BC(void* self, s32 layer, UnkPos* pos);
 SlotTable* fn_80204638(void);
 u8 fn_802064E0(UnkActor* self);
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
+
+u8 fn_80206B30(UnkActor* self, s32 layer, UnkPos* pos) {
+    if (self->unk_0xC4 != 0 || self->mState == 3) {
+        return FALSE;
+    }
+
+    switch (fn_8022461C(pos, layer)) {
+        case 0x39:
+            return FALSE;
+        case 0x20:
+            if (fn_80204638()->unk_0x0 != 0 || fn_802064E0(self)) {
+                return TRUE;
+            }
+            if (self->mState == 4 && self->mPos.z > lbl_8053F8A8) {
+                return FALSE;
+            }
+            break;
+    }
+    return fn_801F15BC(self, layer, pos);
+}

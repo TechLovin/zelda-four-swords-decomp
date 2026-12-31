@@ -20,3 +20,25 @@ typedef struct UnkStruct_802B394C {
     /* 0x320 */ s32 unk_0x320;
 } UnkStruct_802B394C;
 
+void fn_802B394C(UnkStruct_802B394C* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    self->unk_0x240 = arg6;
+    if (arg6 == 9) {
+        self->unk_0x2E0 = arg1;
+        self->unk_0x2E4 = arg2;
+        self->unk_0x2E8 = arg3;
+        self->unk_0x2EC = arg4;
+        self->unk_0x310 = arg5;
+    } else {
+        self->unk_0x2F0 = arg1;
+        self->unk_0x2F4 = arg2;
+        self->unk_0x2F8 = arg3;
+        self->unk_0x2EC = arg4;
+        self->unk_0x314 = arg5;
+        self->unk_0x318 = (self->unk_0x2F0 - self->unk_0x2E0) / 4;
+        self->unk_0x31C = (self->unk_0x2F4 - self->unk_0x2E4) / 4;
+        self->unk_0x320 = (self->unk_0x2F8 - self->unk_0x2E8) / 4;
+        if (self->unk_0x310 < self->unk_0x314) {
+            self->unk_0x240 = 12;
+        }
+    }
+}

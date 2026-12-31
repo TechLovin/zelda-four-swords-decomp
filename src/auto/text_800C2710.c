@@ -1292,6 +1292,10 @@ void fn_800DEEE4(J3DTexGenBlockBasic* block, u32 idx, const J3DTexCoord* texCoor
     *(u32*)&block->mTexCoord[idx] = *(const u32*)texCoord;
 }
 
+s32 fn_800DEF2C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x58);
+}
+
 void fn_800DF004(void) {
 
 }

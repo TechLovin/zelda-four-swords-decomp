@@ -858,7 +858,9 @@ typedef struct GXData {
     /* 0x07C */ u8 unk_0x07C[0x88 - 0x7C];
     /* 0x088 */ u32 indexBase[4];
     /* 0x098 */ u32 indexStride[4];
-    /* 0x0A8 */ u8 unk_0x0A8[0x204 - 0xA8];
+    /* 0x0A8 */ u8 unk_0x0A8[0x1DC - 0xA8];
+    /* 0x1DC */ u32 bpMask;
+    /* 0x1E0 */ u8 unk_0x1E0[0x204 - 0x1E0];
     /* 0x204 */ u32 genMode;
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];

@@ -484,6 +484,30 @@ extern "C" bool fn_8003DF84(JAUSection* self, u32 bankNo) {
     return false;
 }
 
+extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
+    JAUBankTableLink* bankTable = 0;
+    {
+        TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        JASBank** banks = (JASBank**)fn_80084478(count * sizeof(JASBank*));
+        if (banks != NULL) {
+            bankTable = new JAUBankTableLink(id, banks, count);
+            if (bankTable != NULL) {
+                self->mBuildingBankTable = bankTable;
+            }
+        }
+    }
+    return bankTable != NULL;
+}
+
+extern "C" JAUBankTable* fn_8003E3A4(JAUSection* self) {
+    if (self->mBuildingBankTable == NULL) {
+        return 0;
+    }
+    fn_8003B288(&self->mBankTables, self->mBuildingBankTable);
+    self->mBuildingBankTable = 0;
+    return self->mBuildingBankTable;
+}
+
 extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
     fn_8003BA9C(&self->mSeqDataMgr, arg1);
     for (JSUPtrLink* link = self->mSectionList.mHead; link != 0; link = link->mNext) {
@@ -502,26 +526,28 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
     return sectionHeap;
 }
 
-#pragma cplusplus reset
+extern "C" {
+extern void* lbl_80495594[]; /* JAUStreamFileTable's vtable */
 
-#pragma cplusplus reset
-
-s32 fn_8003E804(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x524);
+void* fn_80026FD8(void* self, s16 flag);
+void fn_8003EC9C(BitSet256* self, u32 index);
+BitSet256* fn_8003ECE4(BitSet256* self);
 }
 
-s32 fn_8003E80C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4F0) = arg1;
+extern "C" JAUSoundTable* fn_8003E804(JAUSectionHeap* self) {
+    return self->mSoundTable;
+}
+
+extern "C" s32 fn_8003E80C(JAUSectionHeap* self, JAISeqDataUser* user) {
+    self->mSeqDataUser = user;
     return 1;
 }
 
-s32 fn_8003E9FC(void) {
+extern "C" s32 fn_8003E9FC(void) {
     return 0;
 }
 
-extern void* lbl_80495594[];
-void* fn_80026FD8(void* self, s16 flag);
-void* fn_8003EBD4(void** self, s16 flag) {
+extern "C" void* fn_8003EBD4(void** self, s16 flag) {
     if (self != NULL) {
         *self = lbl_80495594;
         fn_80026FD8(self, 0);

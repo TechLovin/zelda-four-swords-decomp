@@ -4753,6 +4753,11 @@ J3DTevSwapModeTable* fn_800DDEEC(J3DTevBlock16* block, u32 idx) {
 extern "C" void fn_800DDEFC(J3DTevBlock16* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
     block->mIndTevStage[idx].mInfo = stage->mInfo;
 }
+
+extern "C" void fn_800DDF10(J3DTevBlock16* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
+}
+
 #pragma cplusplus reset
 
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {

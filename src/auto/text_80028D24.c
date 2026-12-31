@@ -1,6 +1,86 @@
 /* Functions from 0x80028D24 to 0x8002A504, found by decomp-toolkit. */
 #include "common.h"
 
+typedef s64 OSTime;
+typedef struct OSThread OSThread;
+typedef struct JKRHeap JKRHeap;
+
+typedef struct OSThreadQueue {
+    /* 0x0 */ OSThread* head;
+    /* 0x4 */ OSThread* tail;
+} OSThreadQueue; // size 0x8
+
+typedef struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ void* mList;
+    /* 0x8 */ struct JSUPtrLink* mPrev;
+    /* 0xC */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x0 */ JSUPtrLink* mHead;
+    /* 0x4 */ JSUPtrLink* mTail;
+    /* 0x8 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JSUTree {
+    /* 0x0 */ JSUPtrList mList;
+    /* 0xC */ JSUPtrLink mLink;
+} JSUTree; // size 0x1C
+
+/* JAudio2's JASProbe */
+typedef struct JASProbe {
+    /* 0x000 */ const char* mName;
+    /* 0x004 */ u32 mStartTime;
+    /* 0x008 */ f32 mTime;
+    /* 0x00C */ f32 mAverage;
+    /* 0x010 */ f32 mMax;
+    /* 0x014 */ f32 mSum;
+    /* 0x018 */ f32 mHistory[100];
+    /* 0x1A8 */ u32 mCount;
+} JASProbe; // size 0x1AC
+
+/* A JKRThread with a thread queue, the base of JASAudioThread */
+typedef struct JASThread {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x4[0x78];
+    /* 0x7C */ OSThreadQueue mThreadQueue;
+    /* 0x84 */ u8 unk_0x84;
+} JASThread; // size 0x88
+
+typedef s16* (*JASMixCallback)(u32 count);
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+extern OSTime OSGetTime(void);
+extern void OSInitThreadQueue(OSThreadQueue* queue);
+
+extern JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 shouldDelete); // JSUPtrLink's destructor
+extern JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete); // JSUPtrList's destructor
+extern void dtor_80084580(void* ptr);                               // operator delete
+extern void* fn_8008552C(void* self, JKRHeap* heap, u32 stackSize, s32 messageCount,
+                         s32 priority); // JKRThread's constructor
+extern s16 fn_80027E9C(s32 value);      // clamps to s16
+
+void fn_80028DA8(s32 index, const char* name); // JASProbe::start
+void fn_80028E14(s32 index);                   // JASProbe::stop
+
+extern JKRHeap* lbl_8053A2C0;      // JASDram
+extern void* lbl_80491898[];       // vtable
+extern JASProbe* lbl_8052E1A8[16]; // JASProbe::sProbeTable
+extern const char lbl_8045CB0C[];  // "MONO-MIX"
+
+#pragma cplusplus on
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+#pragma cplusplus reset
+
 void fn_80028D9C(void) {
 
 }

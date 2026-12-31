@@ -25,3 +25,8 @@ extern const f32 lbl_80543C88;
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(UnkStruct_8009D340*, s32, f32, f32);
 
+void fn_8043D5F0(UnkStruct_8053AED0* self) {
+    fn_8013B490(lbl_8053AB10);
+    self->unk_0x04->unk_0x100 = 1;
+    fn_8009D340(self->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543C88, lbl_80543C88);
+}

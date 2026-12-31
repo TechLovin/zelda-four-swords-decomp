@@ -944,7 +944,8 @@ void fn_8007DD58(JKRArchive* self) {
         SDIFileEntry* fileEntry = self->mFiles;
         u32 i;
 
-        for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+        /* fileEntry never advances in the original: only the first entry is freed. */
+        for (i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
             u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
 
             if (fileEntry->data != NULL) {

@@ -6,8 +6,22 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0x7F */ u8 unk_0x7F;
 } UnkStruct_8053AAF8;
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; /* size = 0xC */
+
+typedef struct UnkColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} UnkColor; /* size = 0x4 */
+
 typedef struct UnkStruct_80529DEC {
-    /* 0x000 */ u8 unk_0x000[0x68];
+    /* 0x000 */ u8 unk_0x000[0x64];
+    /* 0x064 */ s32 unk_0x064;
     /* 0x068 */ s32 unk_0x068[4]; /* 0x068-0x094: used when unk_0x7F is set */
     /* 0x078 */ s32 unk_0x078[4];
     /* 0x088 */ s32 unk_0x088[4];

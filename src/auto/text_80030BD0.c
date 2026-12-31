@@ -111,7 +111,6 @@ private:
 
 /* JASWaveArc::loadSetup */
 static inline bool loadSetup(JASWaveArc* self, u32 arg1) {
-    self->unk_0x5A--;
     JASCriticalSection lock(self->mMutex);
 
     if (self->unk_0x58 != arg1) {
@@ -297,4 +296,16 @@ JASWaveArc* fn_80030FD0(JASWaveArc* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80031074(JASWaveArcLoadParams* params) {
+    JASWaveArc* arc = params->mWaveArc;
+
+    if (fn_8007ED6C(params->mEntryNum, params->mBase, 0, 0, 0, 0) != 0) {
+        if (loadSetup(arc, params->unk_0x0C)) {
+            ((JASWaveArcVirtual*)arc)->onLoadDone();
+        }
+    }
+}
+#pragma cplusplus reset
 

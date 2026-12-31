@@ -88,6 +88,11 @@ void fn_800BE308(void) {
 
 }
 
+J3DTevOrder* fn_800BE630(J3DTevOrder* self) {
+    *self = lbl_8053BBB4;
+    return self;
+}
+
 s32 fn_800BECB8(void) {
     return 0;
 }

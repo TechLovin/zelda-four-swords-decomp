@@ -1112,12 +1112,43 @@ BOOL fn_8007580C(BOOL final) {
     return TRUE;
 }
 
+s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    gba->proc = proc;
+    gba->unk_0x0C = outputBytes;
+    gba->unk_0x10 = inputBytes;
+    fn_80075178(chan, fn_80076D00);
+    OSRestoreInterrupts(enabled);
+    return 0;
+}
+
 s64 fn_80076E98(s32 chan, s64 delay) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     s64 oldDelay = gba->delay;
 
     gba->delay = delay;
     return oldDelay;
+}
+
+void fn_80076EBC(void* task) {
+    s32 chan = GBATaskToChan(task);
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    fn_80051CEC(0xABBA0000);
+    while (fn_80051CB4()) {
+    }
+    fn_80051CEC((u32)gba->param);
+    while (fn_80051CB4()) {
+    }
+}
+
+void fn_80076F98(void* task) {
+    s32 chan = GBATaskToChan(task);
+
+    fn_80075D94(chan, 0);
 }
 
 void fn_80077124(void) {
@@ -1196,7 +1227,7 @@ void* dtor_8007734C(void** self, s16 flag) {
 }
 
 TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
-    self->vtable = lbl_804989D0;
+    TParse_header_block_ct(self);
     self->vtable = lbl_804989A8;
     self->mContainer = container;
     return self;

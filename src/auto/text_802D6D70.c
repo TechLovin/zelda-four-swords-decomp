@@ -270,7 +270,8 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFFFFFFFFFFLL;
+        u32 all = 0xFFFFFFFF;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ all;
     }
 }
 
@@ -421,6 +422,19 @@ void* fn_802DE604(void* self, s16 flag) {
         }
     }
     return self;
+}
+
+BOOL fn_802DE7CC(void) {
+    UnkStruct_8053AAF8_04_0C* obj;
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    if (obj->unk_0x04 == 0 && obj->unk_0x08 == 0) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 BOOL fn_802DEA34(void) {

@@ -54,3 +54,28 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801CE4E8(UnkActor* self) {
+    switch (self->mDirection) {
+        case 0:
+            self->mVelocityX = self->mSpeed;
+            self->mVelocityY = lbl_8053EFC4;
+            break;
+        case 1:
+            self->mVelocityX = -self->mSpeed;
+            self->mVelocityY = lbl_8053EFC4;
+            break;
+        case 2:
+            self->mVelocityX = lbl_8053EFC4;
+            self->mVelocityY = self->mSpeed;
+            break;
+        case 3:
+            self->mVelocityX = lbl_8053EFC4;
+            self->mVelocityY = -self->mSpeed;
+            break;
+    }
+
+    self->unkVirtual_0x84();
+}
+#pragma cplusplus reset

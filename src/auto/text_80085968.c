@@ -81,6 +81,29 @@ struct JSUFileInputStream {
 }; // size 0x10
 #pragma cplusplus reset
 
+/* JSystem's JKRUnitHeap: a heap of equally sized blocks, with a bitmap of the used ones. */
+typedef struct JKRUnitHeap {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x68]; /* JKRHeap */
+    /* 0x6C */ u32 mUnitSize;
+    /* 0x70 */ u32 mUnitCount;
+    /* 0x74 */ u32 unk_0x74;
+    /* 0x78 */ void* mBitmap;
+    /* 0x7C */ u8* mUnits;
+    /* 0x80 */ s32 mFreeSize;
+    /* 0x84 */ u8 mAllocMode;
+} JKRUnitHeap;
+
+extern u8 lbl_80498FB8[]; /* JKRUnitHeap's vtable */
+extern const u8 lbl_8053B770[8]; /* the bit of each unit in a byte of the bitmap */
+
+void* fn_80083660(void* self, s16 shouldDelete); /* JKRHeap::~JKRHeap */
+void fn_8008425C(void* self);                    /* JKRHeap::dispose */
+s32 fn_80085F0C(JKRUnitHeap* self, s32 direction);
+s32 fn_8008603C(JKRUnitHeap* self, u32 count);
+s32 fn_800861C4(JKRUnitHeap* self, u32 count);
+s32 fn_8008668C(JKRUnitHeap* self, void* ptr);
+
 void dtor_80084580(void* ptr);
 void fn_80086F44(JSUPtrList* self);
 #pragma cplusplus on

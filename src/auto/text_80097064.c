@@ -1200,6 +1200,22 @@ J2DTextBox* fn_8009E018(J2DTextBox* self, const char* fontName, const char* stri
     return self;
 }
 
+#pragma cplusplus on
+/* J2DTextBox::J2DTextBox(J2DPane*, JSURandomInputStream*, JKRArchive*) */
+extern "C" J2DTextBox* fn_8009E0BC(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
+    fn_800948E0(self);
+    self->vtable = lbl_80499888;
+    self->mFont = 0;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = 0;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+    fn_8009E904(self, parent, stream, archive);
+    return self;
+}
+#pragma cplusplus reset
+
 void fn_8009E5B0(void) {
 
 }
@@ -1209,6 +1225,22 @@ s32 fn_8009E5B4(void) {
 }
 
 #pragma cplusplus on
+/* J2DTextBox::J2DTextBox(u64, const TBox2&, const ResFONT*, const char*, s16, HBinding, VBinding) */
+extern "C" J2DTextBox* fn_8009E5BC(J2DTextBox* self, u64 tag, const TBox2* bounds, const ResFONT* font, const char* string,
+                                   s16 length, s32 hBinding, s32 vBinding) {
+    fn_80094C4C(self, tag, bounds);
+    self->vtable = lbl_80499888;
+    self->mFont = 0;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = 0;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+    fn_8009E6DC(self, font, string, length, hBinding, vBinding);
+    return self;
+}
+
+/* J2DTextBox::J2DTextBox(u64, const TBox2&, const char*, const char*, s16, HBinding, VBinding) */
 extern "C" J2DTextBox* fn_8009E648(J2DTextBox* self, u64 tag, const TBox2* bounds, const char* fontName, const char* string,
                                    s16 length, s32 hBinding, s32 vBinding) {
     fn_80094C4C(self, tag, bounds);

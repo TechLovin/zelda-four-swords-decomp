@@ -1,2 +1,21 @@
 /* Functions from 0x8022B130 to 0x8022B278, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkPlayer UnkPlayer;
+
+typedef struct UnkPlayerManager {
+    /* 0x00 */ s32 unk_0x0;
+    /* 0x04 */ UnkPlayer* unk_0x4[4];
+    /* 0x14 */ u8 unk_0x14[0x58];
+    /* 0x6C */ u8 unk_0x6C;
+    /* 0x6D */ u8 unk_0x6D;
+    /* 0x6E */ u8 unk_0x6E;
+    /* 0x6F */ u8 unk_0x6F;
+    /* 0x70 */ u8 unk_0x70;
+    /* 0x71 */ u8 unk_0x71;
+    /* 0x72 */ u8 unk_0x72;
+    /* 0x73 */ u8 unk_0x73;
+} UnkPlayerManager;
+
+extern UnkPlayerManager* lbl_8053AC90;
+

@@ -125,6 +125,17 @@ s32 fn_8002488C(void) {
     return 32;
 }
 
+void fn_8002493C(JAISeq* self, s32 index) {
+    if (self->mTrack.mTrackStatus == 1 && self->mChildren[index] != 0) {
+        JASTrack* track = self->getChildTrack(index);
+        if (track != 0) {
+            fn_800367C4(track, 0, 0);
+        }
+        fn_80028AD8(&lbl_804B220C, self->mChildren[index], sizeof(JAISoundChild));
+        self->mChildren[index] = 0;
+    }
+}
+
 JASTrack* fn_800249C0(JAISeq* self) {
     return &self->mTrack;
 }

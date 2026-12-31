@@ -440,7 +440,8 @@ void fn_800C179C(u32 texMap, const u16* texNo); /* loadTexNo */
 /* J3DGDSetTexCoordScale2 */
 void fn_800D18D4(u32 texCoord, u16 scaleS, u8 biasS, u8 wrapS, u16 scaleT, u8 biasT, u8 wrapT);
 /* J3DGDSetTevOrder */
-void fn_800D27A8(u32 stage, u8 texCoord0, u8 texMap0, u8 color0, u8 texCoord1, u8 texMap1, u8 color1);
+void fn_800D27A8(s32 stage, s32 texCoord0, s32 texMap0, s32 color0, s32 texCoord1, s32 texMap1, s32 color1);
+extern u8 lbl_8049AF08[16]; /* GX channel ID to the TEV order register's color channel */
 
 static inline void loadTexCoordScale(u32 texCoord, const J3DTexCoordScaleInfo* scale) {
     fn_800D18D4(texCoord, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);

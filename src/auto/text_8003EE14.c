@@ -56,6 +56,45 @@ public:
     /* 0x00 */ u32 mId;
 };
 
+struct JAISound {
+    void updateLifeTime(u32 lifeTime) {
+        if (mLifeTime < lifeTime) {
+            mLifeTime = lifeTime;
+        }
+    }
+    void setLifeTime(u32 lifeTime) {
+        mLifeTime = lifeTime;
+        unk_0x1D_7 = 1;
+        unk_0x1D_6 = 1;
+    }
+
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ u32 mLifeTime;
+    /* 0x14 */ u8 unk_0x14[0x4];
+    /* 0x18 */ JAISoundID mSoundID;
+    /* 0x1C */ u8 unk_0x1C;
+    /* 0x1D */ u8 unk_0x1D_7 : 1;
+    /* 0x1D */ u8 unk_0x1D_6 : 1;
+    /* 0x1D */ u8 unk_0x1D_0 : 6;
+};
+
+class JAISoundInfo {
+public:
+    /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
+    /* 0x0C */ virtual s32 getCategory(JAISoundID id);
+    /* 0x10 */ virtual u32 getPriority(JAISoundID id);
+};
+
+class JAISeMgr;
+
+extern "C" {
+extern JAISoundInfo* lbl_8053A294; /* JAISoundInfo's global instance */
+extern JAISeMgr* lbl_8053A29C;     /* JAISeMgr's global instance */
+
+bool fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* position);
+void fn_800256C8(JAISound* self, u32 fadeCount);
+}
+
 class JAISoundStarter {
 public:
     /* 0x08 */ virtual ~JAISoundStarter();

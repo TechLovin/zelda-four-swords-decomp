@@ -87,7 +87,7 @@ typedef struct JASWaveGroup {
     /* 0x00 */ JASWaveGroupVtable* vtable;
     /* 0x04 */ u8 unk_0x04[0x70];
     /* 0x74 */ struct JASBasicWaveBank* mBank;
-    /* 0x78 */ JASWaveHandle* __restrict unk_0x78; /* wave array */
+    /* 0x78 */ JASWaveHandle* unk_0x78; /* wave array */
     /* 0x7C */ u32 unk_0x7C;            /* wave count */
 } JASWaveGroup; // size 0x80
 

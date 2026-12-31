@@ -1441,6 +1441,14 @@ void fn_800EC76C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
 }
 
+void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    s32 cycle = work->mResource->mExtraShape->mData->mScaleAnmCycleY;
+    s32 odd = (ptcl->mAge / cycle) & 1;
+    f32 anm = (f32)(ptcl->mAge % cycle) / cycle;
+
+    work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
+}
+
 JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
     self->mData = data;
     fn_800ECA1C(self);

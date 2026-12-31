@@ -1814,7 +1814,7 @@ typedef struct J3DModelData {
     J3DTexture* getTexture() const { return mMaterialTable.mTexture; }
     u16 getDrawMtxNum() const { return mJointTree.mDrawMtxData.mEntryNum; }
     u16 getMaterialNum() const { return mMaterialTable.mMaterialNum; }
-    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.mMaterialNodePointer[idx]; }
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.getMaterialNodePointer(idx); }
     u16 getShapeNum() const { return mShapeTable.mShapeNum; }
     struct J3DShape* getShapeNodePointer(u16 idx) const { return mShapeTable.mShapeNodePointer[idx]; }
     bool checkBumpFlag() const { return mbHasBumpArray == 1; }

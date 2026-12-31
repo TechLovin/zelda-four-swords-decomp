@@ -112,6 +112,16 @@ void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }
 
+BOOL fn_8003BC0C(JAUDynamicSeqDataBlocks* self, JAUSeqDataBlock* block) {
+    fn_8003BEC8(self);
+    if (block->mSoundID == 0xFFFFFFFF) {
+        fn_80086F58(&self->mFreeBlocks, &block->mLink);
+    } else {
+        fn_80086F58(&self->mLoadedBlocks, &block->mLink);
+    }
+    return TRUE;
+}
+
 void fn_8003BC74(u32 size, JAUSeqDataBlock** arg) {
     JAUSeqDataBlock* block = *arg;
 

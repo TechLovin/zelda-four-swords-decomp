@@ -283,6 +283,28 @@ typedef struct JFWDisplay {
     /* 0x20 */ u32 mTickRate;
 } JFWDisplay; /* only the start is known */
 
+extern JSUPtrList lbl_80539BA0; /* JFWAlarm::sList */
+extern GXTexObj lbl_804BA5D4;   /* clear_z_tobj */
+extern u8 lbl_8049BE60[];       /* clear_z_TX */
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+void OSCreateAlarm(OSAlarm* alarm);
+void OSSetAlarm(OSAlarm* alarm, s64 tick, OSAlarmHandler handler);
+OSThread* fn_80045214(void);                                   /* OSGetCurrentThread */
+s32 fn_80045D44(OSThread* thread);                             /* OSResumeThread */
+s32 fn_80045FCC(OSThread* thread);                             /* OSSuspendThread */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);       /* JSUPtrLink::JSUPtrLink */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);           /* JSUPtrLink::~JSUPtrLink */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);            /* JSUPtrList::append */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);            /* JSUPtrList::remove */
+/* GXInitTexObj */
+void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
+/* GXInitTexObjLOD */
+void fn_8005D974(GXTexObj* obj, s32 minFilter, s32 magFilter, f32 minLod, f32 maxLod, f32 lodBias, u8 biasClamp,
+                 u8 edgeLod, s32 maxAniso);
+void fn_800E5C10(JFWDisplay* self, GXColor color); /* JFWDisplay::clearEfb */
+
 extern u8 lbl_8049BEA0[];   /* JFWDisplay vtable */
 extern void* lbl_8053A980;  /* JUTVideo::sManager */
 void fn_8008ED94(void);

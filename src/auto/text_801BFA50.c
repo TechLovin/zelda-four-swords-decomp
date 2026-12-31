@@ -18,7 +18,7 @@ typedef struct UnkActor {
     /* 0x230 */ u32 unk_0x230;
 } UnkActor;
 
-extern const f32 lbl_8053ED38;
+extern const f32 lbl_8053ED38; // 16.0f
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];

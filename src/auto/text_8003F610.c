@@ -1037,7 +1037,12 @@ extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_Wr
 
 // MetroTRK debugger, message handlers
 #define DSMSG_ReplyACK 0x80
+#define NUBEVENT_Null 0
 #define NUBEVENT_Shutdown 1
+#define NUBEVENT_Request 2
+#define NUBEVENT_Breakpoint 3
+#define NUBEVENT_Exception 4
+#define NUBEVENT_Support 5
 
 typedef struct TRKBuffer {
     /* 0x000 */ u32 unk_0x0;

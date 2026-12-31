@@ -35,3 +35,19 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 UnkScene* fn_802D6A9C(void);
 u8 fn_801CC9F8(UnkVec3* pos, s32 layer);
 s32 fn_801D0280(UnkActor* self, s32 idx);
+
+void fn_801C6784(UnkActor* self) {
+    s32 layer = self->mLayer;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 && !fn_801CC9F8(&self->mPos, self->mLayer)) {
+        const UnkVec3* target = &self->unk_0x1AC[self->unk_0x590];
+
+        if (self->mPos.x < target->x) {
+            self->unk_0x33C = 0x4000;
+        } else {
+            self->unk_0x33C = -0x4000;
+        }
+    } else {
+        self->unk_0x33C = fn_801D0280(self, self->unk_0x590);
+    }
+}

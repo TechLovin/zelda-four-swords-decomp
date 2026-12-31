@@ -42,3 +42,14 @@ static inline u8 isPlayerActive(s32 index) {
 
 void fn_8024CD20(UnkPlayer* player, UnkRect* rect, s32 arg2, s32 arg3, u8 arg4, u8 arg5);
 
+void fn_8022FEB8(UnkRect* rect, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
+    s32 i;
+
+    if (lbl_8053AC90 != NULL) {
+        for (i = 0; i < 4; i++) {
+            if (isPlayerActive(i)) {
+                fn_8024CD20(lbl_8053AC90->unk_0x4[i], rect, arg1, arg2, arg3, arg4);
+            }
+        }
+    }
+}

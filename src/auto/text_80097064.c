@@ -1184,8 +1184,7 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
     self->mWhite.set(0xFFFFFFFF);
     self->mCharColor.set(0xFFFFFFFF);
     self->mGradColor.set(0xFFFFFFFF);
-    fn_8009AC68(self, font, charSpacing, lineSpacing, JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0),
-                JUTColor(0xFFFFFFFF), false);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0xFFFFFFFF, false);
     return self;
 }
 #pragma cplusplus reset

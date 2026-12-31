@@ -1139,6 +1139,17 @@ s32 fn_8009F0D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x124);
 }
 
+#pragma cplusplus on
+/* J2DTextBox::isUsed(const ResFONT*) */
+extern "C" bool fn_8009F464(J2DTextBox* self, const ResFONT* font) {
+    JUTFont* textFont = (JUTFont*)self->mFont;
+    if (textFont && textFont->getResFont() == font) {
+        return true;
+    }
+    return fn_800963B0((J2DPane*)self, font);
+}
+#pragma cplusplus reset
+
 s32 fn_8009F4D0(void) {
     return 0x13;
 }
@@ -1148,6 +1159,18 @@ s32 fn_8009F4D8(void *arg0) {
 }
 
 #pragma cplusplus on
+/* J2DTextBox::setBlack */
+extern "C" bool fn_8009F4E0(J2DTextBox* __restrict self, const JUTColor* __restrict black) {
+    *(JUTColor*)&self->mBlack = *black;
+    return true;
+}
+
+/* J2DTextBox::setWhite */
+extern "C" bool fn_8009F508(J2DTextBox* __restrict self, const JUTColor* __restrict white) {
+    *(JUTColor*)&self->mWhite = *white;
+    return true;
+}
+
 /* J2DTextBox::setBlackWhite */
 extern "C" bool fn_8009F530(J2DTextBox* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
     *(JUTColor*)&self->mBlack = *black;

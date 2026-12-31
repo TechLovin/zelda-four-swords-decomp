@@ -997,6 +997,10 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+void* __FileWrite(void* file, const char* buffer, u32 count) {
+    return count == fwrite(buffer, 1, count, (FILE*)file) ? file : NULL;
+}
+
 char* strchr(const char* str, int chr) {
     const u8* p = (u8*)str - 1;
     u32 c = chr & 0xFF;

@@ -86,31 +86,24 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
 
 /* does the rect touch the one given by its edges? */
 static inline u8 UnkRect_intersectsEdges(const UnkRect* a, f32 left, f32 top, f32 right, f32 bottom) {
-    f32 x0;
-    f32 y1;
-    f32 x1;
-    f32 y0;
+    UnkRect rect;
     u8 result;
 
-    x0 = a->left;
-    y0 = a->top;
-    x1 = a->right;
-    y1 = a->bottom;
-
-    if (x0 <= left) {
-        x0 = left;
+    UnkRect_copy(&rect, a);
+    if (rect.left <= left) {
+        rect.left = left;
     }
-    if (y0 <= top) {
-        y0 = top;
+    if (rect.top <= top) {
+        rect.top = top;
     }
-    if (x1 >= right) {
-        x1 = right;
+    if (rect.right >= right) {
+        rect.right = right;
     }
-    if (y1 >= bottom) {
-        y1 = bottom;
+    if (rect.bottom >= bottom) {
+        rect.bottom = bottom;
     }
     result = FALSE;
-    if (x1 >= x0 && y1 >= y0) {
+    if (rect.right >= rect.left && rect.bottom >= rect.top) {
         result = TRUE;
     }
     return result;

@@ -109,6 +109,22 @@ private:
     /* 0x00 */ void* mMutex;
 };
 
+/* JASWaveArc::loadSetup */
+static inline bool loadSetup(JASWaveArc* self, u32 arg1) {
+    self->unk_0x5A--;
+    JASCriticalSection lock(self->mMutex);
+
+    if (self->unk_0x58 != arg1) {
+        return false;
+    }
+    if (self->unk_0x4C != 1) {
+        return false;
+    }
+    self->unk_0x48 = 1;
+    self->unk_0x4C = 2;
+    return true;
+}
+
 /* Only declares the virtual functions, to call them on a JASWaveArc. */
 class JASWaveArcVirtual {
 public:
@@ -171,8 +187,21 @@ JASWaveHandle* fn_80030DA8(JASSimpleWaveBank* self, u32 index) {
     return &self->mWaveTable[index];
 }
 
-void fn_80030DCC(JASSimpleWaveBank* self, s32 index, const JASWaveInfo* info) {
-    JASWaveInfo_copy(&self->mWaveTable[index].mWaveInfo, info);
+void fn_80030DCC(JASSimpleWaveBank* self, s32 index, const JASWaveInfo* __restrict info) {
+    JASWaveInfo* __restrict waveInfo = &self->mWaveTable[index].mWaveInfo;
+
+    waveInfo->unk_0x00 = info->unk_0x00;
+    waveInfo->mBaseKey = info->mBaseKey;
+    waveInfo->unk_0x04 = info->unk_0x04;
+    waveInfo->mOffsetStart = info->mOffsetStart;
+    waveInfo->unk_0x0C = info->unk_0x0C;
+    waveInfo->unk_0x10 = info->unk_0x10;
+    waveInfo->unk_0x14 = info->unk_0x14;
+    waveInfo->unk_0x18 = info->unk_0x18;
+    waveInfo->unk_0x1C = info->unk_0x1C;
+    waveInfo->unk_0x20 = info->unk_0x20;
+    waveInfo->unk_0x22 = info->unk_0x22;
+    waveInfo->unk_0x24 = info->unk_0x24;
     self->mWaveTable[index].mWaveInfo.unk_0x24 = &self->mWaveArc.unk_0x48;
     self->mWaveTable[index].mHeap = &self->mWaveArc.mHeap;
 }

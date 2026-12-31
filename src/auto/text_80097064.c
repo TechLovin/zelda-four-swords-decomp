@@ -764,7 +764,7 @@ public:
 /* Member names follow JSystem where the use is clear */
 class J2DWindow : public J2DDrawPane {
 public:
-    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x98 */ virtual void draw_private(const TBox2& box, const TBox2& contentsBox);
     /* 0x9C */ virtual void unkVirtual_0x9C();
     /* 0xA0 */ virtual void unkVirtual_0xA0();
     /* 0xA4 */ virtual void unkVirtual_0xA4();

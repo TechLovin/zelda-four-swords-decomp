@@ -28,6 +28,10 @@ UnkStruct_80030EA4* fn_80030EA4(UnkStruct_80030EA4* self) {
     return self;
 }
 
+s32 fn_80030ED8(s32 arg0) {
+    return arg0 + 4;
+}
+
 s32 fn_80030EE0(void) {
     return 1;
 }

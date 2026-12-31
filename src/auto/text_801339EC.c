@@ -24,8 +24,6 @@ struct GXColor {
 struct JUTColor : public GXColor {
     JUTColor(u8 red, u8 green, u8 blue, u8 alpha) { set(red, green, blue, alpha); }
 
-    u32 toUInt32() const { return *(u32*)&r; }
-    void set(u32 color) { *(u32*)&r = color; }
     void set(u8 red, u8 green, u8 blue, u8 alpha) {
         r = red;
         g = green;

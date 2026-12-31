@@ -11,3 +11,7 @@ typedef struct UnkVector {
 } UnkVector;
 
 s32* fn_801188E0(UnkVector* self, s32* pos, const s32* value);
+
+void fn_801188B8(UnkVector* self, const s32* value) {
+    fn_801188E0(self, self->end, value);
+}

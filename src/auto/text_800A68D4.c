@@ -400,6 +400,12 @@ J2DTevOrder* fn_800AE9B8(J2DTevBlock2* self, u32 index) {
     return &self->mTevOrder[index];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AE9CC(J2DTevBlock2* self, u32 index, J2DGXColorS10 color) {
+    self->mTevColor[index] = color;
+}
+#pragma cplusplus reset
+
 void fn_800AED20(void) {
 
 }
@@ -498,6 +504,12 @@ void fn_800B00DC(void) {
 
 void fn_800B00E0(void) {
 
+}
+
+void fn_800B7720(J2DTextBoxEx* self) {
+    if (self->mMaterial != NULL) {
+        self->mAlpha = self->mMaterial->mMatColor.a;
+    }
 }
 
 void fn_800B7960(void) {

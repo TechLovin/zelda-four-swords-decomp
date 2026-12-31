@@ -63,3 +63,12 @@ void fn_801DA9E8(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {
     UnkAnim_start(self, pattern, mode);
 }
 
+void fn_801DAA24(UnkAnim_801DA7C0* self) {
+    self->pattern = 0;
+    self->frame = 0;
+    self->timer = 0;
+    self->step = 0;
+    self->mode = 2;
+    self->flags = 0;
+}
+

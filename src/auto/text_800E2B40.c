@@ -392,8 +392,8 @@ typedef struct J3DMaterialTable {
 } J3DMaterialTable; /* only the start is known */
 
 typedef struct J3DModelData {
-    u32 getModelDataType() const { return mJointTree.mModelDataType; }
-    u16 getDrawMtxNum() const { return mJointTree.mDrawMtxData.mEntryNum; }
+    u32 getModelDataType() const { return mJointTree.getModelDataType(); }
+    u16 getDrawMtxNum() const { return mJointTree.getDrawMtxNum(); }
     u16 getMaterialNum() const { return mMaterialTable.getMaterialNum(); }
     J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.getMaterialNodePointer(idx); }
     void setBumpFlag(u32 flag) { mbHasBumpArray = flag; }
@@ -955,31 +955,35 @@ extern "C" void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelH
 #pragma use_lmw_stmw reset
 
 /* J3DJointTree::findImportantMtxIndex */
-extern "C" void fn_800E36AC(J3DJointTree* self) {
+void fn_800E36AC(J3DJointTree* self) {
     s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
-    s32 mixIdx = 0;
-    u16 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
     u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
     f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
     u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
+    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
+    s32 mixIdx;
+    u16 i;
+    s32 j;
+    s32 k;
 
-    for (u16 i = 0; i < drawFullWgtMtxNum; i++) {
+    for (i = 0; i < drawFullWgtMtxNum; i++) {
         importantMtxIdx[i] = self->mDrawMtxData.mDrawMtxIndex[i];
     }
 
-    for (s32 i = 0; i < wEvlpMtxNum; i++) {
-        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, i);
+    mixIdx = 0;
+    for (j = 0; j < wEvlpMtxNum; j++) {
+        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, j);
         u16 idx = 0;
         f32 weight = -0.1f;
 
-        for (s32 j = 0; j < mixNum; j++, mixIdx++) {
+        for (k = 0; k < mixNum; k++, mixIdx++) {
             if (weight < mixWeight[mixIdx]) {
                 weight = mixWeight[mixIdx];
                 idx = mixMtxIndex[mixIdx];
             }
         }
 
-        importantMtxIdx[i + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
+        importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
     }
 }
 

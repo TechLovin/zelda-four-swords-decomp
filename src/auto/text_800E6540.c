@@ -55,7 +55,10 @@ typedef struct JPABaseEmitter {
     /* 0x058 */ JSUPtrLink mLink;
     /* 0x068 */ u8 unk_0x68[0x3C];
     /* 0x0A4 */ TVec3f mGlobalTrans;
-    /* 0x0B0 */ u8 unk_0xB0[0x14];
+    /* 0x0B0 */ u8 unk_0xB0[0x8];
+    /* 0x0B8 */ GXColor mGlobalPrmClr;
+    /* 0x0BC */ GXColor mGlobalEnvClr;
+    /* 0x0C0 */ u8 unk_0xC0[0x4];
     /* 0x0C4 */ u32 mRandomSeed;
     /* 0x0C8 */ JPAList mAlivePtclBase;
     /* 0x0D4 */ JPAList mAlivePtclChild;

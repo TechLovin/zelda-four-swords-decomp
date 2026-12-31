@@ -52,6 +52,13 @@ static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
     rect->y2 += y;
 }
 
+static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
+    f32 x = sceneRect->x1;
+    f32 y = sceneRect->y1;
+
+    UnkRect_move(rect, -x, -y);
+}
+
 static inline void UnkActor_getRect(const UnkActor_802C2684* self, UnkRect* rect) {
     rect->x1 = self->unk_0x60.x1;
     rect->y1 = self->unk_0x60.y1;
@@ -89,4 +96,31 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_802C2684(void* self, UnkActor_802C2684* other, const UnkRect* area) {
+    if (other == NULL) {
+        return FALSE;
+    }
+
+    if (other->mName == 'LIFT' || other->mName == 'LIF2' || other->mName == 'CLOD' ||
+        (other->mName == 'OBLF' && other->unk_0x230.oblf == 0) ||
+        (other->mName == 'SSLF' && (other->unk_0x230.sslf & 0x7FFF) == 0)) {
+        UnkRect rect;
+        const UnkRect* sceneRect;
+        s32 layer;
+        f32 offsetY;
+        f32 offsetX;
+
+        UnkActor_getRect(other, &rect);
+        layer = other->mLayer;
+        sceneRect = UnkScene_getRect(fn_802D6A9C(), layer);
+        offsetX = -sceneRect->x1;
+        offsetY = -sceneRect->y1;
+        UnkRect_move(&rect, offsetX, offsetY);
+        if (UnkRect_intersects(&rect, area)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

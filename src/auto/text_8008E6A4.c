@@ -170,6 +170,11 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
     return fn_800921F8(self, resType, archive);
 }
 
+void fn_80092EF0(void) {
+    extern s8 lbl_8053A98C;
+    lbl_8053A98C = 0;
+}
+
 void fn_80093048(void) {
 
 }

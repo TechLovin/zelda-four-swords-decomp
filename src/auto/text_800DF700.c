@@ -397,6 +397,26 @@ extern "C" u8 fn_800E0E50(J3DMaterialFactory_v21* factory, s32 idx) {
     return 0xFF;
 }
 
+extern "C" void fn_800E0E88(J3DTevStage* stage, J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevStageIdx[no] != 0xFFFF) {
+        fn_800CB4C0(stage, &factory->mpTevStageInfo[initData->mTevStageIdx[no]]);
+    } else {
+        fn_800BE3F0(stage);
+    }
+}
+
+extern "C" J3DTevSwapModeTable fn_800E0EE8(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevSwapModeTableIdx[no] != 0xFFFF) {
+        return J3DTevSwapModeTable(factory->mpTevSwapModeTableInfo[initData->mTevSwapModeTableIdx[no]]);
+    }
+    return J3DTevSwapModeTable(lbl_8053BBD0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" J3DZMode fn_800E1188(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];

@@ -4,3 +4,8 @@
 void fn_800948DC(void) {
 
 }
+
+void fn_80095BC4(void) {
+
+}
+

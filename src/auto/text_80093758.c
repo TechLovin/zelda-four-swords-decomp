@@ -71,6 +71,8 @@ JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);     /* JSUPtrList::~JSUPtrL
 }
 
 struct JSUPtrLink {
+    JSUPtrLink(void* object) { fn_80086E2C(this, object); }
+
     void init(void* object) { fn_80086E2C(this, object); }
     void destroy() {
         if (this != 0) {
@@ -937,7 +939,7 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
 #pragma use_lmw_stmw on
 extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream, bool isEx) {
     *(void**)self = lbl_80499590;
-    J2DPane_initTree(self);
+    self->mPaneTree.construct(self);
     self->mTransform = 0;
     if (!isEx) {
         s32 position = stream->getPosition();

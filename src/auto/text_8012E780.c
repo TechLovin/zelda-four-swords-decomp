@@ -19,3 +19,15 @@ extern void* lbl_8049E8A0[]; /* vtable */
 extern const f32 lbl_8053CC3C; /* 1.0f */
 
 void* fn_801F5AE0(void* self); /* base class constructor */
+
+UnkClass_8012E780* fn_8012E780(UnkClass_8012E780* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049E8A0;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = lbl_8053CC3C;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    return self;
+}

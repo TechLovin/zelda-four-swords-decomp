@@ -453,6 +453,13 @@ void fn_800A4870(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
+    self->draw(TBox2(TVec2(x, y), x + width, y + height));
+}
+#pragma cplusplus reset
+
+/* destructor, with those of the name table and the base class inlined */
 J3DAnmColor* fn_800A518C(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A338;

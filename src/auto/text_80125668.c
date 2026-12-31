@@ -6,14 +6,16 @@
 
 #pragma cplusplus on
 
-struct TVec3f {
-    TVec3f(const TVec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 z_ = other.z;
+static inline void setVec3f(const f32* src, f32* dst) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
+    f32 z = src[2];
 
-        z = z_;
-        *(__vec2x32float__*)&x = xy;
-    }
+    dst[2] = z;
+    *(__vec2x32float__*)dst = xy;
+}
+
+struct TVec3f {
+    TVec3f(const TVec3f& other) { setVec3f(&other.x, &x); }
 
     f32 x;
     f32 y;
@@ -72,4 +74,38 @@ void fn_8022FE80(s32 player, s32 layer, s32 id, u8 arg3, u8 arg4);
 u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_80125668(UnkActor* self, s32* arg1) {
+    if (self->mState == 0x11) {
+        return 3;
+    }
+    if (!self->unkVirtual_0x54()) {
+        return 0;
+    }
+    if (!fn_80130030(fn_8012FF9C(), arg1)) {
+        switch (self->mState) {
+        case 0:
+        case 3:
+            break;
+        default: {
+            s32 player;
+
+            fn_8022FE80(fn_8022EA0C(fn_8012285C(self)), self->mLayer, self->mId, 0, 0);
+            player = fn_8022FD8C(self->mId);
+            if (player >= 0 && fn_8038AD24(player, 0x442, self->mId, self->mLayer, self->mPos, 0x28)) {
+                self->mPrevState = self->mState;
+                self->setState(3);
+            }
+            break;
+        }
+        }
+        return 1;
+    }
+    if (self->unkVirtual_0x58()) {
+        return 2;
+    }
+    return 1;
+}
 #pragma cplusplus reset

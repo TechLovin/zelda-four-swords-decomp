@@ -107,7 +107,8 @@ static inline u32 SoundTableGroup_getItemOffset(const SoundTableGroup* self, int
     if (index >= self->itemCount) {
         return 0;
     }
-    return self->items[index].typeAndOffset & 0xFFFFFF;
+    /* the items start at word 2 of the group */
+    return ((const u32*)self)[index + 2] & 0xFFFFFF;
 }
 
 void fn_8003C30C(SoundTable* self, const void* data) {

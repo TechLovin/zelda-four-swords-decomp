@@ -5,6 +5,13 @@ typedef struct {
     f32 y;
 } Vec2f;
 
+typedef struct UnkRect {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkRect;
+
 typedef struct UnkStruct_8053AB10_20 {
     /* 0x000 */ u8 pad_0x000[0x216];
     /* 0x216 */ u8 unk_0x216;
@@ -39,6 +46,40 @@ typedef struct UnkColor_8017ECF4 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053DDC8; /* -1.0f */
+
+u8 fn_8017EC70(const Vec2f* pos, f32 arg1) {
+    UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+    BOOL result = FALSE;
+
+    if (camera->unk_0x840 == 0) {
+        f32 y;
+        f32 x;
+
+        result = TRUE;
+        camera->unk_0x840 = result;
+        x = pos->x;
+        y = pos->y;
+        camera->unk_0x84C.x = x;
+        camera->unk_0x844.x = x;
+        camera->unk_0x84C.y = y;
+        camera->unk_0x844.y = y;
+        camera->unk_0x854 = arg1;
+        camera->unk_0x1D4 = lbl_8053DDC8;
+        camera->unk_0x1D8 = lbl_8053DDC8;
+    }
+    return result;
+}
+
+u8 fn_8017ECC0(void) {
+    UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+    BOOL result = FALSE;
+
+    if (camera->unk_0x179 == 0) {
+        result = TRUE;
+        camera->unk_0x178 = result;
+    }
+    return result;
+}
 
 void fn_8017ECE8(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;

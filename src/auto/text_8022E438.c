@@ -4,9 +4,10 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
 typedef struct UnkPlayer {
     u8 unk_0x0[0xCAC];
-    u8 unk_0xCAC;
+    bool unk_0xCAC;
 } UnkPlayer;
 
 typedef struct UnkPlayerManager {
@@ -14,7 +15,6 @@ typedef struct UnkPlayerManager {
     UnkPlayer* unk_0x4[4];
 } UnkPlayerManager;
 
-#pragma cplusplus on
 extern "C" {
 extern UnkPlayerManager* lbl_8053AC90;
 

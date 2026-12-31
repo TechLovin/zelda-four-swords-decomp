@@ -66,6 +66,28 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
+/* one step along the rail, starting from mPos + (x, y); returns fn_800FDEA0's result */
+static inline s32 moveOnRail(UnkActor* self, f32 x, f32 y, f32 speed, s16* angle) {
+    Vec3f velocity;
+    Vec3f pos;
+    Vec3f railPos;
+    s32 layer;
+    s32 result;
+
+    Vec3f_set(&velocity, lbl_8053C9B4, lbl_8053C9B4, lbl_8053C9B4);
+    layer = self->mLayer;
+    Vec3f_copy(&pos, &self->mPos);
+    pos.x += x;
+    pos.y += y;
+    Vec3f_copy(&railPos, &pos);
+    result = fn_800FDEA0(&self->mRail, &railPos, &velocity, &layer, angle, 0x200, speed);
+    self->mVelocity.x = velocity.x;
+    self->mVelocity.y = velocity.y;
+    self->mVelocity.z = velocity.z;
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    return result;
+}
+
 /* fn_80122730 with useAltAnim = FALSE, delayed = TRUE */
 static inline void setDirection(UnkActor* self, s32 direction) {
     if (direction < 0) {
@@ -84,4 +106,40 @@ static inline void setDirection(UnkActor* self, s32 direction) {
         fn_801D22DC(&self->mAnim, direction, 2, 0);
         fn_801D1F14(&self->mAnim, lbl_8053C9B4);
     }
+}
+
+BOOL fn_80121BB8(UnkActor* self, const Vec2f* offset, f32 speed) {
+    s32 result;
+    Vec3f velocity;
+    Vec3f pos;
+    Vec3f railPos;
+    s32 layer;
+    s16 angle;
+    f32 x;
+    f32 y;
+
+    if (self->mRail.unk_0xF4 <= 0) {
+        return TRUE;
+    }
+
+    x = offset->x;
+    y = offset->y;
+    angle = 0;
+    Vec3f_set(&velocity, lbl_8053C9B4, lbl_8053C9B4, lbl_8053C9B4);
+    layer = self->mLayer;
+    Vec3f_copy(&pos, &self->mPos);
+    pos.x += x;
+    pos.y += y;
+    Vec3f_copy(&railPos, &pos);
+    result = fn_800FDEA0(&self->mRail, &railPos, &velocity, &layer, &angle, 0x200, speed);
+    self->mVelocity.x = velocity.x;
+    self->mVelocity.y = velocity.y;
+    self->mVelocity.z = velocity.z;
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    setDirection(self, fn_801F681C(angle));
+
+    if (result == 3 || (result == 1 && fn_800FD894(&self->mRail, -1, NULL, 0) == 1)) {
+        return TRUE;
+    }
+    return FALSE;
 }

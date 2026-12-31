@@ -412,7 +412,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
                 if (fn_8002C358() == 0) {
                     level *= scale;
                 } else {
-                    level *= JMASinRadian(0.5f * (JAS_PI * scale));
+                    level *= JMASinRadian(scale * TAngleConstant::RADIAN_DEG180() * 0.5f);
                 }
                 break;
             }
@@ -443,7 +443,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
             switch (type) {
             case 3:
             case 7:
-                level *= JMASinRadian(0.5f * (JAS_PI * (0.34776f * scale + 0.32612f)));
+                level *= JMASinRadian((0.34776f * scale + 0.32612f) * TAngleConstant::RADIAN_DEG180() * 0.5f);
                 break;
             case 2:
             case 6:
@@ -453,7 +453,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
                 if (fn_8002C358() == 0) {
                     level *= scale;
                 } else {
-                    level *= JMASinRadian(0.5f * (JAS_PI * scale));
+                    level *= JMASinRadian(scale * TAngleConstant::RADIAN_DEG180() * 0.5f);
                 }
                 break;
             }

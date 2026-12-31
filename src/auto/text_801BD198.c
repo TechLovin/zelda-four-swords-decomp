@@ -42,11 +42,39 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline s16 getAngleSpeed(UnkActor_801BD198* self) {
-    s32 bit = self->mSwitch;
-    s16 speed = self->mAngleSpeed;
+    s16 speed;
+    s32 bit;
 
+    bit = self->mSwitch;
+    speed = self->mAngleSpeed;
     if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
         speed = -speed;
     }
     return speed;
+}
+
+void fn_801BD198(UnkActor_801BD198* self) {
+    Vec3f pos;
+    f32 stepX;
+    f32 stepY;
+    s32 i;
+
+    self->mAngle += getAngleSpeed(self);
+    if (getAngleSpeed(self) < 0) {
+        self->mPartAngle = self->mAngle - 0x4000;
+    } else {
+        self->mPartAngle = self->mAngle + 0x4000;
+    }
+
+    Vec3f_copy(&pos, &self->mPos);
+    stepX = lbl_8052EBC0[(u16)self->mAngle >> 5].sin * 16.0f;
+    stepY = lbl_8052EBC0[(u16)self->mAngle >> 5].cos * 16.0f;
+    pos.x += self->mFirstPart * stepX;
+    pos.y += self->mFirstPart * stepY;
+
+    for (i = 0; i < self->mPartCount; i++) {
+        fn_801BD8C0(fn_801F666C(fn_801F856C(), self->mPartIds[i]), &pos, self->mPartAngle);
+        pos.x += stepX;
+        pos.y += stepY;
+    }
 }

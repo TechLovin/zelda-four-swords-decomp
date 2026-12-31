@@ -837,6 +837,10 @@ J3DBlendInfo* fn_800DD950(J3DPEBlockFull* block) {
     return &block->mBlend;
 }
 
+void fn_800DD958(J3DPEBlockFull* block, const J3DZMode* zMode) {
+    block->mZMode = *zMode;
+}
+
 u32 fn_800DDA50(void) {
     return 'PEFG';
 }

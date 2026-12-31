@@ -230,7 +230,7 @@ void fn_8003C8D8(UnkAudienceParam* self) {
 
 extern void* lbl_804916A0[];
 #pragma cplusplus on
-void fn_8003C984(UnkAudienceParam* self) {
+extern "C" UnkAudienceParam* fn_8003C984(UnkAudienceParam* self) {
     self->vtable = lbl_804916A0;
     self->vtable = lbl_80495450;
     self->unk_0x4 = 7000.0f;
@@ -244,14 +244,11 @@ void fn_8003C984(UnkAudienceParam* self) {
     self->unk_0x1C = 0.8f;
     self->unk_0x20 = 0.0f;
     self->unk_0x2C = 0.5f;
+    self->unk_0x38 = 0xFF;
     self->unk_0x30 = 3000.0f;
     self->unk_0x34 = 1.5f;
-    self->unk_0x38 = 0xFF;
-    self->unk_0x3C = (self->unk_0x20 - self->unk_0x1C) / self->unk_0x10;
-    self->unk_0x40 = (self->unk_0x18 - self->unk_0x1C) / self->unk_0x14;
-    self->unk_0x44 = (self->unk_0xC - 1.0f) / (self->unk_0x4 - self->unk_0x8);
-    self->unk_0x48 = self->unk_0x38 / (self->unk_0x4 - self->unk_0x8);
-    self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
+    self->calc();
+    return self;
 }
 #pragma cplusplus reset
 extern void* lbl_804954D8[];
@@ -301,6 +298,39 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
         return NULL;
     }
     return self->unk_0x18[index];
+}
+
+#pragma use_lmw_stmw on
+/* JAIAudience::calcPriority */
+u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
+    u32 priorities[1];
+    u32 minPriority;
+    s32 i;
+
+    if (!audible->mCalcPriority) {
+        for (i = 0; i < self->mNumPlayers; i++) {
+            AudibleChannel* channel = audible->unk_0x18[i];
+            if (channel != NULL) {
+                fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
+                channel->mDistance = fn_80047090(&channel->mRelPos);
+            }
+        }
+        return 0;
+    }
+
+    minPriority = -1;
+    for (i = 0; i < self->mNumPlayers; i++) {
+        AudibleChannel* channel = audible->unk_0x18[i];
+        if (channel != NULL) {
+            fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
+            channel->mDistance = fn_80047090(&channel->mRelPos);
+            priorities[i] = UnkAudienceParam_calcPriority(&self->mParam, channel->mDistance, audible->unk_0x10_7 != 0);
+            if (priorities[i] < minPriority) {
+                minPriority = priorities[i];
+            }
+        }
+    }
+    return minPriority;
 }
 
 #pragma cplusplus on

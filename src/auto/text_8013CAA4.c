@@ -44,11 +44,10 @@ u8 fn_8013CAA4(UnkStruct_8013CAA4* self, f32 angle) {
     if (self != NULL) {
         Mtx mtx;
 
-        angle += lbl_8053CE08;
-        makeRotate(mtx, lbl_8053CE00, lbl_8053CE04, lbl_8053CE04, angle);
-        mtx[0][0] *= lbl_8053CE0C;
-        mtx[0][1] *= lbl_8053CE0C;
-        mtx[0][2] *= lbl_8053CE0C;
+        makeRotate(mtx, 0.0f, 1.0f, 1.0f, angle + lbl_8053CE08);
+        mtx[0][0] *= -1.0f;
+        mtx[0][1] *= -1.0f;
+        mtx[0][2] *= -1.0f;
         fn_800EF0A4(mtx, self->unk_0x68);
         result = TRUE;
     }

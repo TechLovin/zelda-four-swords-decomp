@@ -62,7 +62,7 @@ static inline void updateValue(AnimPlayer* anim) {
         }
         time = end;
     }
-    anim->value = clampValue(frames->value, anim->minValue, anim->maxValue);
+    anim->value = clampValue(anim->anims[anim->animIndex]->value, anim->minValue, anim->maxValue);
     anim->frameIndex = 0;
 }
 

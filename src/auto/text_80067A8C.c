@@ -187,6 +187,31 @@ extern void* lbl_804989D0[]; /* TParse_header_block vtable */
 
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
 #pragma cplusplus on
+/* JMessage::TReference */
+class TReference {
+public:
+    /* 0x08 */ virtual ~TReference();
+    /* 0x0C */ virtual const char* do_word(u32 index) const;
+
+    /* 0x04 */ TResourceContainer* mContainer;
+};
+
+extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID); /* Get_groupID */
+
+/* entry of a message in the resource's 'INF1' block: starts with the text's offset */
+static inline const u32* TResource_getMessageEntry(const TResource* self, u16 index) {
+    const TResourceInfoBlock* info = (const TResourceInfoBlock*)self->mInfo;
+
+    if (index < info->mEntryNum) {
+        return (const u32*)((const u8*)info + index * info->mEntrySize + 0x10);
+    }
+    return 0;
+}
+
+static inline const char* TResource_getMessageText(const TResource* self, const u32* entry) {
+    return (const char*)self->mData + *entry;
+}
+
 class TProcessor {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

@@ -1,6 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x7E];
+    /* 0x7E */ u8 unk_0x7E;
+    /* 0x7F */ u8 unk_0x7F[4];
+    /* 0x83 */ u8 unk_0x83;
+} UnkStruct_8053AAF8;
+
 
 #pragma exceptions on
 
@@ -48,6 +55,12 @@ void fn_8018E890(void) {
 
 void fn_8018E894(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x234) = arg1;
+}
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+void fn_80138A30(void* arg0);
+void fn_8018E89C(void) {
+    fn_80138A30(lbl_8053AAF8);
 }
 
 void fn_8018E8DC(s32 arg0, u8 arg1, s8 arg2) {

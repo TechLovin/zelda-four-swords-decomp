@@ -1250,6 +1250,10 @@ void fn_800C7658(void) {
 
 }
 
+void fn_800C765C(const J3DTexNoAnm* self, u16* texNo) {
+    fn_800C615C(self->mAnmTexPattern, self->mAnmIndex, texNo);
+}
+
 void fn_800C9CF4(void) {
 
 }
@@ -2253,6 +2257,10 @@ void fn_800DE1B0(J3DTevBlock4* block, u32 idx, const u8* sel) {
 
 void fn_800DE1F4(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x20) = arg1;
+}
+
+void fn_800DE1FC(void *arg0, u8 *arg1) {
+    M2C_FIELD(arg0, u8 *, 0x20) = (u8) *arg1;
 }
 
 u8 fn_800DE208(void *arg0) {

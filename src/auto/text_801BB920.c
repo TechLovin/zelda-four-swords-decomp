@@ -33,3 +33,49 @@ void fn_801D00B4(UnkActor_801BB920* self, s32 player, f32 maxSpeed, UnkVec2_801B
 /* velocity towards the given position, at most maxSpeed long */
 void fn_801D01A0(UnkActor_801BB920* self, UnkVec2_801BB920* target, UnkVec2_801BB920* out, f32 maxSpeed);
 void fn_801CE4E8(UnkActor_801BB920* self);
+
+void fn_801BB920(UnkActor_801BB920* self) {
+    self->unk_0x3C = lbl_8053EC0C;
+    self->unk_0x40 = lbl_8053EC0C;
+    self->unk_0x44 = lbl_8053EC0C;
+    switch (self->mState) {
+        case 1:
+        case 2:
+            self->unk_0x44 = lbl_8053EC18;
+            if (self->mPlayer >= 0) {
+                UnkVec2_801BB920 velocity;
+
+                fn_801D00B4(self, self->mPlayer, lbl_8053EC08, &velocity);
+                self->unk_0x3C = velocity.x;
+                self->unk_0x40 = velocity.y;
+            }
+            break;
+        case 4:
+            self->unk_0x44 = lbl_8053EC1C;
+            break;
+        case 5:
+            self->unk_0x44 = lbl_8053EC20;
+            break;
+        case 6: {
+            UnkVec2_801BB920 velocity;
+
+            fn_801D01A0(self, &self->mTargetPos, &velocity, lbl_8053EC20);
+            self->unk_0x3C = velocity.x;
+            self->unk_0x40 = velocity.y;
+            break;
+        }
+        case 7:
+            self->unk_0x44 = lbl_8053EC1C;
+            break;
+        case 8:
+            self->unk_0x44 = lbl_8053EC24;
+            break;
+        case 0:
+        case 3:
+        case 9:
+            break;
+        case 10:
+            fn_801CE4E8(self);
+            break;
+    }
+}

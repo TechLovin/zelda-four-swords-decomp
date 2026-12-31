@@ -531,8 +531,8 @@ extern "C" u8 fn_800E0CB4(J3DMaterialFactory_v21* factory, s32 idx) {
     }
     return 0xFF;
 }
-#pragma cplusplus reset
-u16 fn_800E0CF4(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+#pragma cplusplus on
+extern "C" u16 fn_800E0CF4(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
 
@@ -541,8 +541,7 @@ u16 fn_800E0CF4(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
     }
     return 0xFFFF;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" J3DTevOrder fn_800E0D3C(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];

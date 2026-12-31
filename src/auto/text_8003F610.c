@@ -5976,6 +5976,20 @@ s32 fn_80063D98(u32 rangeStart, u32 rangeEnd, BOOL stepOver) {
     return error;
 }
 
+s32 fn_80063E50(s32 count, BOOL stepOver) {
+    s32 error;
+
+    if (stepOver) {
+        error = DS_UnsupportedError;
+    } else {
+        lbl_80497A0C.type = DSSTEP_IntoCount;
+        lbl_80497A0C.count = count;
+        error = TRKTargetDoStep();
+    }
+
+    return error;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

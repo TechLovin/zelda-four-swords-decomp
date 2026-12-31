@@ -23,3 +23,16 @@ void fn_8022CA6C(s32 index, s32 arg1, u8 arg2);
 void fn_8022FE80(s32 index, s32 arg1, s32 arg2, u8 arg3, u8 arg4);
 u8 fn_80230534(s32 index);
 u8 fn_80388EEC(s32 playerIdx);
+
+void fn_803711F0(UnkStruct_803711F0* self) {
+    fn_803703C8(self);
+    fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+    if (fn_80388EEC(0) && fn_80230534(0)) {
+        self->unk_0x230 = 3;
+        self->unk_0x3A4 = -1;
+        self->unk_0x3AC = 3;
+        self->unk_0x3A8 = 0;
+        self->unk_0x3A0 = -1;
+        fn_8022CA6C(0, 5, 0);
+    }
+}

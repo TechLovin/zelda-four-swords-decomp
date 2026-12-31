@@ -162,6 +162,17 @@ void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
     return chunk;
 }
 
+/* JASGenericMemPool::free */
+void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size) {
+    JASMemChunk* chunk = (JASMemChunk*)ptr;
+
+    if (chunk != NULL) {
+        chunk->mNext = self->mFreeList;
+        self->mFreeList = chunk;
+        self->mFreeCount++;
+    }
+}
+
 s32 fn_80028C0C(void) {
     extern s32 lbl_8053A2C8;
     return lbl_8053A2C8;

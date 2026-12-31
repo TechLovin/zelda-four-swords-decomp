@@ -69,10 +69,15 @@ struct Vec2 {
 
 #pragma cplusplus reset
 
-static inline void approach(f32* value, f32 target, f32 ratio) {
-    if (ratio > lbl_8053EF60) {
-        ratio = lbl_8053EF60;
+static inline f32 min(f32 a, f32 b) {
+    if (a > b) {
+        a = b;
     }
+    return a;
+}
+
+static inline void approach(f32* value, f32 target, f32 ratio) {
+    ratio = min(ratio, lbl_8053EF60);
     *value += ratio * (target - *value);
 }
 
@@ -82,8 +87,7 @@ extern "C" bool fn_801CD754(Vec2* __restrict pos, const Vec2* target, f32 ratio,
     u8 reached;
 
     ratio = clamp(ratio, lbl_8053EF7C, lbl_8053EF60);
-    Vec2 diff = *target - *pos;
-    distance = diff.length();
+    distance = (*target - *pos).length();
     if (distance > lbl_8053EF7C) {
         if (distance * ratio < minStep) {
             ratio = clamp(minStep * (lbl_8053EF60 / distance), ratio, lbl_8053EF60);

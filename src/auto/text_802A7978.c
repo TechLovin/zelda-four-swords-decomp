@@ -65,17 +65,12 @@ void fn_802A7978(UnkActor* self) {
     self->mPosX += lbl_80540804;
     self->mPosY += lbl_80540804;
     if (self->mType == 2 || self->mType == 3) {
-        self->mRect.left = lbl_80540808;
-        self->mRect.top = lbl_80540808;
-        self->mRect.right = lbl_8054080C;
-        self->mRect.bottom = lbl_8054080C;
+        UnkRect_set(&self->mRect, lbl_80540808, lbl_80540808, lbl_8054080C, lbl_8054080C);
     } else if (self->mType == 7) {
-        UnkRect_setHalfSize(&self->mRect, lbl_80540810 * self->mWidth, lbl_80540810 * self->mHeight);
+        UnkRect_set(&self->mRect, -(lbl_80540810 * self->mWidth), -(lbl_80540810 * self->mHeight),
+                    lbl_80540810 * self->mWidth, lbl_80540810 * self->mHeight);
     } else {
-        self->mRect.left = lbl_80540808;
-        self->mRect.top = lbl_80540808;
-        self->mRect.right = lbl_8054080C;
-        self->mRect.bottom = lbl_8054080C;
+        UnkRect_set(&self->mRect, lbl_80540808, lbl_80540808, lbl_8054080C, lbl_8054080C);
     }
     self->unk_0x248 = 0;
     if (self->mType == 4 || self->mType == 7) {

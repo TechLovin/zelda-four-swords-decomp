@@ -385,7 +385,7 @@ public:
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
-    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x20 */ virtual void setCullBack(s32 cullMode);
     /* 0x24 */ virtual void unkVirtual_0x24();
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();

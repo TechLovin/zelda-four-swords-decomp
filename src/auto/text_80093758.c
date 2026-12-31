@@ -103,7 +103,8 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
-    /* the constructor */
+    JSUPaneTree(J2DPane* owner) : JSUPtrList(), JSUPtrLink(owner) {}
+
     JSUPaneTree* construct(J2DPane* owner) {
         JSUPaneTree* self = this;
 
@@ -877,16 +878,12 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 
 #pragma cplusplus on
 extern "C" void fn_80094B2C(J2DPane* __restrict self, J2DPane* parent, bool visible, u64 tag, const TBox2& __restrict bounds) {
-    f32 x0 = bounds.i.x;
-    f32 y0 = bounds.i.y;
-    f32 x1 = bounds.f.x;
-    f32 y1 = bounds.f.y;
-
     self->mKind = 'PAN1';
     self->mVisible = visible;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    self->mBounds.set(x0, y0, x1, y1);
+    self->mBounds.i.set(bounds.i);
+    self->mBounds.f.set(bounds.f);
     if (parent != 0) {
         parent->mPaneTree.appendChild(&self->mPaneTree);
     }

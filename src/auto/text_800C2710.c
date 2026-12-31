@@ -402,6 +402,10 @@ static inline u8* GDGetCurrPointer(void) {
     return lbl_8053A760->ptr;
 }
 
+static inline u32 GDGetCurrOffset(void) {
+    return lbl_8053A760->ptr - lbl_8053A760->start;
+}
+
 void fn_800D2930(u32 reg, GXColor color);    /* J3DGDSetTevKColor */
 void fn_800D2A98(u32 reg, GXColorS10 color); /* J3DGDSetTevColorS10 */
 

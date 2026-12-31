@@ -246,6 +246,14 @@ u32 fn_804287EC(void) {
     return 0;
 }
 
+BOOL fn_80428810(THPAudioInfo* audioInfo) {
+    if (lbl_8052AAD0.mOpen) {
+        memcpy(audioInfo, &lbl_8052AAD0.mAudioInfo, sizeof(THPAudioInfo));
+        return TRUE;
+    }
+    return FALSE;
+}
+
 OSMessage fn_80429850(void) {
     OSMessage textureSet;
 

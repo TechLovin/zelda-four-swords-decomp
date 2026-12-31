@@ -53,3 +53,12 @@ void* fn_8026FCC4(UnkPlayer* player) {
     return player->unk_0x8;
 }
 
+BOOL fn_8026FCE0(UnkPlayer* player) {
+    BOOL result = FALSE;
+
+    if (player->unk_0xB9A != 0 || player->unk_0xB9C != 0 || player->unk_0xB9D != 0) {
+        result = TRUE;
+    }
+    return result;
+}
+

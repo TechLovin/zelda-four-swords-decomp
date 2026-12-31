@@ -25,16 +25,6 @@ void fn_801EAB0C(UnkStruct_801EAB0C* arg0) {
     }
 }
 
-BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
-    BOOL result = FALSE;
-
-    if (index >= 0 && index < 4 && arg0->unk_0x00[index] == 0) {
-        arg0->unk_0x00[index] = 24;
-        result = TRUE;
-    }
-    return result;
-}
-
 static inline u8 hasId(UnkStruct_801EAB0C* arg0, s32 id) {
     u8 result = FALSE;
     int i;
@@ -46,6 +36,16 @@ static inline u8 hasId(UnkStruct_801EAB0C* arg0, s32 id) {
                 break;
             }
         }
+    }
+    return result;
+}
+
+BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
+    BOOL result = FALSE;
+
+    if (index >= 0 && index < 4 && arg0->unk_0x00[index] == 0) {
+        arg0->unk_0x00[index] = 24;
+        result = TRUE;
     }
     return result;
 }

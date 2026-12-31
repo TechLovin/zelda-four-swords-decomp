@@ -33,7 +33,7 @@ typedef struct UnkActor_801E77A0 {
     /* 0x254 */ f32 unk_0x254;
     /* 0x258 */ f32 unk_0x258;
     /* 0x25C */ u8 unk_0x25C[0x2B0 - 0x25C];
-    /* 0x2B0 */ u16 mAngle;
+    /* 0x2B0 */ s16 mAngle;
     /* 0x2B4 */ s32 unk_0x2B4;
 } UnkActor_801E77A0;
 
@@ -87,9 +87,5 @@ void fn_801E77A0(UnkActor_801E77A0* self) {
     self->unk_0x108 = 1000;
     self->unk_0x244 = self->unk_0x108;
     self->mAngle = fn_801F6874(self->mDirection);
-    self->unk_0x248 = 0;
-    self->unk_0x24C = 0;
-    self->unk_0x250 = -1;
-    self->unk_0x254 = lbl_8053F5C4;
-    self->unk_0x258 = lbl_8053F5C4;
+    UnkActor_801E77A0_resetState(self);
 }

@@ -41,3 +41,49 @@ extern const f32 lbl_8053C69C; /* 0.0f */
 void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
 void fn_80458F9C(void* self, u32 fadeCount);
+
+static inline void clearEntry(s32* entry) {
+    *entry = 0;
+}
+
+UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
+    s32 i;
+
+    fn_8010E074(self);
+    self->vtable = lbl_8049D83C;
+    self->unk_0x230 = 1;
+    self->unk_0x231 = 1;
+    self->unk_0x232 = 0;
+    self->unk_0x233 = 0;
+    self->unk_0x234 = 1;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = lbl_8053C69C;
+    self->unk_0x254 = lbl_8053C69C;
+    self->unk_0x258 = lbl_8053C69C;
+    self->unk_0x25C = lbl_8053C69C;
+    self->unk_0x260 = 0;
+    fn_801D267C(self->unk_0x264);
+    self->unk_0x29C = 0;
+    self->unk_0x2A0 = 0;
+    self->unk_0x2A4 = 0;
+    self->unk_0x2E4 = 0;
+    for (i = 0; i < 7; i++) {
+        self->unk_0x2A8[i] = 0;
+        if (i < 2) {
+            self->unk_0x2E8[i] = 0;
+        }
+        if (i < 3) {
+            self->unk_0x2C4[i] = 0;
+        }
+        if (i < 5) {
+            self->unk_0x2D0[i] = 0;
+        }
+    }
+    fn_80458F9C(lbl_8053AF80, 60);
+    return self;
+}

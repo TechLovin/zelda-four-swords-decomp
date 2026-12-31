@@ -645,6 +645,12 @@ JKRArcFinder* fn_8007D1E0(JKRArchive* self, const char* path) {
     return NULL;
 }
 
+#pragma cplusplus on
+extern "C" u32 fn_8007D28C(const JKRFileLoader* self, const void* resource) {
+    return self->getResSize(resource);
+}
+#pragma cplusplus reset
+
 JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     fn_8007BC7C(self, entryNum, 4);
     self->mDisposer.vtbl = lbl_80498CB0;

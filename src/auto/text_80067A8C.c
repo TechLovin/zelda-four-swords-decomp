@@ -1260,6 +1260,49 @@ void fn_8006B054(void* dst, const void* src, u32 n) {
     }
 }
 
+void fn_8006B1C0(void* __restrict dst, const void* __restrict src, u32 n) {
+    u32 i;
+
+    src = (u8*)src + n;
+    dst = (u8*)dst + n;
+
+    i = (u32)dst & 3;
+    if (i) {
+        n -= i;
+        do {
+            *--((u8*)dst) = *--((u8*)src);
+        } while (--i);
+    }
+
+    i = n >> 5;
+    if (i) {
+        do {
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+            *--((u32*)dst) = *--((u32*)src);
+        } while (--i);
+    }
+
+    i = (n & 31) >> 2;
+    if (i) {
+        do {
+            *--((u32*)dst) = *--((u32*)src);
+        } while (--i);
+    }
+
+    n &= 3;
+    if (n) {
+        do {
+            *--((u8*)dst) = *--((u8*)src);
+        } while (--n);
+    }
+}
+
 void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n) {
     u32 i;
 
@@ -3109,6 +3152,17 @@ extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data
             break;
     }
 }
+
+#pragma cplusplus on
+extern "C" const char* fn_800786D8(const TSequenceProcessor* self) {
+    const TResource* resource = self->getResourceCache();
+
+    return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,
+                                       self->mJumpTarget);
+}
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus on
 
 #pragma cplusplus on
 extern "C" const char* fn_80078744(TSequenceProcessor* self) {

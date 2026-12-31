@@ -164,6 +164,10 @@ struct OSThread {
 };
 
 #define __OSCurrentThread (*(OSThread**)0x800000E4)
+#define __OSActiveThreadQueue (*(OSThreadQueue*)0x800000DC)
+
+extern volatile BOOL RunQueueHint_8053A48C;
+extern OSThread* SelectThread(BOOL yield);
 
 extern u32 fn_800419AC(void); // OSGetStackPointer
 

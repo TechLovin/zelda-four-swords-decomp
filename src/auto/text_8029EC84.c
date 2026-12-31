@@ -13,9 +13,9 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const s32 lbl_8046C4C8[16]; /* 15 down to 0 */
 
-s32 fn_802D4C10(void* self, int layer, u16 index);
+s32 fn_802D4C10(void* self, s32 layer, u16 index);
 void* fn_802D6A9C(void);
-void fn_802D7BE8(void* self, int layer, int index, int value);
+void fn_802D7BE8(void* self, s32 layer, s32 index, s32 value);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
 
 #pragma cplusplus on

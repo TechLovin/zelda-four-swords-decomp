@@ -114,8 +114,34 @@ static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    s32 div = (ptcl->mAge + offset) / maxFrm;
+    s32 mod = (ptcl->mAge + offset) % maxFrm;
+
+    work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
+}
+
 void fn_800E6E54(JPAEmitterWorkData* work) {
     work->mClrKeyFrame = 0;
+}
+
+void fn_800E6E60(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape) + 1;
+
+    work->mClrKeyFrame = ((s32)(ptcl->mTime * maxFrm) + offset) % maxFrm;
+}
+
+void fn_800E6EDC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape) + 1;
+
+    work->mClrKeyFrame = offset % maxFrm;
 }
 
 void fn_800E77A0(void) {

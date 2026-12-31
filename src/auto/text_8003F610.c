@@ -4949,6 +4949,10 @@ u8 fn_800661E0(void) {
     return lbl_804B8630[0];
 }
 
+void fn_800661F0(u8 useSerialIO) {
+    lbl_804B8630[0] = useSerialIO;
+}
+
 s32 udp_cc_post_stop(void) {
     return -1;
 }

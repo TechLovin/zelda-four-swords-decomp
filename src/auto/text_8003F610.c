@@ -6987,7 +6987,6 @@ static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pf
     return CARD_RESULT_NOFILE;
 }
 
-#pragma auto_inline off /* __CARDIsReadable and CARDOpen call __CARDAccess */
 s32 fn_80057494(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
     s32 result;

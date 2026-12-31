@@ -16,8 +16,8 @@ static inline u8 isUnkD64Set(UnkPlayer_8025FCC8* player) {
 }
 
 static inline u8 isUnkD64SetBool(UnkPlayer_8025FCC8* player) {
-    u8 isSet = player->unk_0xD64 == 1;
-    return isSet;
+    u8 isSet = isUnkD64Set(player);
+    return isSet != FALSE;
 }
 
 static inline u8 isUnkD70Valid(UnkPlayer_8025FCC8* player) {
@@ -28,15 +28,17 @@ static inline u8 isUnkD70Valid(UnkPlayer_8025FCC8* player) {
 }
 
 BOOL fn_8025FCC8(UnkPlayer_8025FCC8* player) {
-    s32 state = player->unk_0x1244;
-
     if (player->unk_0x1244 == 0x11 ||
-        (state == 0x12 || state == 0x13 || state == 0x14 || state == 0x15 || state == 0x16) || state == 0x18 ||
-        (state == 0x1B || state == 0x1C || state == 0x1D) ||
+        (player->unk_0x1244 == 0x12 || player->unk_0x1244 == 0x13 || player->unk_0x1244 == 0x14 ||
+         player->unk_0x1244 == 0x15 || player->unk_0x1244 == 0x16) ||
+        player->unk_0x1244 == 0x18 ||
+        (player->unk_0x1244 == 0x1B || player->unk_0x1244 == 0x1C || player->unk_0x1244 == 0x1D) ||
         (isUnkD64SetBool(player) && !isUnkD70Valid(player) &&
-         (state == 0x20 || state == 0x21 || state == 0x22 || state == 0x23 || state == 0x24 || state == 0x25)) ||
-        (player->unk_0xD6C == 'KEY0' && (state == 0x1E || state == 0x1F)) ||
-        (player->unk_0xD64 == 1 && !isUnkD70Valid(player) && (state == 0x4C || state == 0x4D))) {
+         (player->unk_0x1244 == 0x20 || player->unk_0x1244 == 0x21 || player->unk_0x1244 == 0x22 ||
+          player->unk_0x1244 == 0x23 || player->unk_0x1244 == 0x24 || player->unk_0x1244 == 0x25)) ||
+        (player->unk_0xD6C == 'KEY0' && (player->unk_0x1244 == 0x1E || player->unk_0x1244 == 0x1F)) ||
+        (player->unk_0xD64 == 1 && !isUnkD70Valid(player) &&
+         (player->unk_0x1244 == 0x4C || player->unk_0x1244 == 0x4D))) {
         return FALSE;
     }
     return TRUE;

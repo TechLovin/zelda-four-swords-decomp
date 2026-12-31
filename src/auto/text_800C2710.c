@@ -2245,12 +2245,11 @@ void fn_800D9D50(J3DTevBlock16* self) {
     u32 i;
 
     for (i = 0; i < stageNum; i += 2) {
-        J3DTevOrder* order = &self->mTevOrder[i];
-        J3DTevOrder* nextOrder;
+        u32 next;
 
-        loadTexCoordScale(order->mTexCoord & 7, &lbl_80536E3C[order->mTexMap & 7]);
-        nextOrder = &self->mTevOrder[i + 1];
-        loadTexCoordScale(nextOrder->mTexCoord & 7, &lbl_80536E3C[nextOrder->mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        next = i + 1;
+        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
     }
 }
 

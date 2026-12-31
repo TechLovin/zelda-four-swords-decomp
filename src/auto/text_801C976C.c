@@ -36,11 +36,13 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const f32 lbl_8053EEC8; /* 1.0f */
 extern const f32 lbl_8053EED8; /* 0.5f */
 
+extern "C" {
 RingIndex* fn_80214244(UnkRoute* route);
 /* Steps the index by delta. */
 void fn_800FD818(RingIndex* index, s8 delta);
 /* Layer of entry idx (0xFF: the current one). */
 s32 fn_800FE25C(RingIndex* index, u8 idx);
+}
 
 static inline s32 UnkActor_getLayer(UnkActor* self) {
     return self->mLayer;

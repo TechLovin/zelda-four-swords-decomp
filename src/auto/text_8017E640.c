@@ -257,8 +257,8 @@ void fn_8017E770(UnkActor_8017E640* self) {
             break;
         case 10:
             for (i = 0; i < 4; i++) {
-                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[0][(u32)i].unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
-                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[0][(u32)i].unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
                 if (i != 0) {
                     if (self->unk_0x2BC[i] != NULL) {
                         self->unk_0x2BC[i]->unk_0xF4 |= 4;

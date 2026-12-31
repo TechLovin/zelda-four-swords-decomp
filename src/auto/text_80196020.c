@@ -350,6 +350,7 @@ void fn_80196208(UnkActor* self, s32 mode) {
         }
     }
 }
+#pragma pop
 
 void fn_801964AC(UnkActor* self) {
     if (self->unk_0x28C != self->unk_0x290) {

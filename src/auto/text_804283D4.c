@@ -301,3 +301,7 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+u16 fn_8042E1FC(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 0x1C);
+}
+

@@ -30,17 +30,6 @@ static inline u8 isPlayOnce(UnkAnim* self) {
     return self->mFrameCtrl.mMode == 0;
 }
 
-static inline BOOL isStopped(UnkAnim* self) {
-    BOOL result = FALSE;
-
-    if ((self->mFrameCtrl.mState & 1) ||
-        (self->mFrameCtrl.mMode == 0 && lbl_8053F040 == self->mFrameCtrl.mRate &&
-         self->mFrameCtrl.mFrame > (f32)self->mFrameMax - lbl_8053F048)) {
-        result = TRUE;
-    }
-    return result;
-}
-
 static inline BOOL isLoopEnd(UnkAnim* self) {
     BOOL result = FALSE;
 

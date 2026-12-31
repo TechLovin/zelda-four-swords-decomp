@@ -80,7 +80,7 @@ extern "C" {
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkSelectWindow* lbl_8053AEC0;
 extern const f32 lbl_805434C0;
-extern const f32 lbl_805434D0;
+extern f32 lbl_805434D0; // not const: the original reloads it in the loop
 extern const f32 lbl_805434D4;
 extern const f32 lbl_805434E8;
 extern const f32 lbl_805434F0;
@@ -135,7 +135,7 @@ extern "C" void fn_803D5554(UnkClass_803D5090* self) {
     self->unk_0x24->mMoveTimer = 0;
     self->unk_0x28->mPane->mVisible = FALSE;
     for (i = 0; i < 8; i++) {
-        fn_80402CE0(self->unk_0x2C[i], lbl_805434D0, lbl_805434D0);
+        UnkPane_setScale(self->unk_0x2C[i], lbl_805434D0);
         self->unk_0x2C[i]->mScaleTimer = 0;
         self->unk_0x2C[i]->mPane->setAlpha(0);
         self->unk_0x2C[i]->mAlphaTimer = 0;

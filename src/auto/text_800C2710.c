@@ -1160,6 +1160,7 @@ struct J3DGXColorS10* fn_800DE124(J3DTevBlock4* block, u32 idx) {
 extern "C" void fn_800DE138(J3DTevBlock4* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
+#pragma cplusplus reset
 
 struct J3DGXColor* fn_800DE190(J3DTevBlock4* block, u32 idx) {
     return &block->mTevKColor[idx];
@@ -1172,8 +1173,6 @@ void fn_800DE1A4(J3DTevBlock4* block, u32 idx, u8 sel) {
 void fn_800DE1B0(J3DTevBlock4* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
-
-#pragma cplusplus reset
 
 void fn_800DE1F4(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x20) = arg1;

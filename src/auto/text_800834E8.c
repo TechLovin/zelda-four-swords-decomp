@@ -67,7 +67,10 @@ public:
     /* 0x48 */ virtual s32 getTotalFreeSize();
     /* 0x4C */ virtual s32 changeGroupID(u8 groupID);
 
-    /* 0x18 */ u8 unk_0x18[0x28];
+    /* 0x18 */ u8 unk_0x18[0x18];
+    /* 0x30 */ u8* mStart;
+    /* 0x34 */ u8* mEnd;
+    /* 0x38 */ u8 unk_0x38[0x8];
     /* 0x40 */ JSUHeapTree mChildTree;
     /* 0x5C */ JSUPtrList mDisposerList;
 };

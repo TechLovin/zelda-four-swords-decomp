@@ -59,3 +59,35 @@ extern const f32 lbl_8053BF98;
 extern const f32 lbl_8053BF9C;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800F7CC8(UnkActor* self) {
+    self->unk_0x060 = lbl_8053BF98;
+    self->unk_0x064 = lbl_8053BF98;
+    self->unk_0x068 = lbl_8053BF68;
+    self->unk_0x06C = lbl_8053BF68;
+    self->unk_0x080 = lbl_8053BF98;
+    self->unk_0x084 = lbl_8053BF98;
+    self->unk_0x088 = lbl_8053BF68;
+    self->unk_0x08C = lbl_8053BF68;
+    self->unk_0x235 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x234 = self->unk_0x090 & 0xF;
+    self->unk_0x23C = 1;
+    self->unk_0x238 = 0;
+    self->unk_0x260 = self->unk_0x264 = lbl_8053BF48;
+    if (self->unk_0x090 & 0x100) {
+        self->unk_0x230 = 1;
+    }
+    if (self->unkVirtual_0x3C() != 0) {
+        self->unk_0x230 = 4;
+    }
+    if (self->unk_0x090 & 0x400) {
+        self->unk_0x23C = 0;
+        self->unk_0x014 = lbl_8053BF9C;
+    }
+    self->unk_0x24C = 0;
+}
+#pragma cplusplus reset

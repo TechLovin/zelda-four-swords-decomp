@@ -25,3 +25,7 @@ void fn_8023FF90(UnkPlayer* __restrict player, const Vec3f* __restrict src) {
     player->unk_0xC90.z = src->z;
 }
 
+BOOL fn_8023FFAC(UnkPlayer* player) {
+    return player->unk_0xC8C < lbl_80540030;
+}
+

@@ -32,7 +32,7 @@ static inline void TAtanTable_init(f32* table) {
     u32 i;
 
     for (i = 0; i < 1024; i++) {
-        table[i] = fn_8006F950((s32)i * (1.0 / 1024.0));
+        table[i] = fn_8006F950((1.0 / 1024.0) * (s32)i);
     }
     table[0] = 0.0f;
     table[1024] = 0.7853982f;

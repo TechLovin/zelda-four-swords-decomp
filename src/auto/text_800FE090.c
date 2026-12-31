@@ -1,2 +1,33 @@
 /* Functions from 0x800FE090 to 0x800FE2E4, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkEntry_800FD498 {
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ s32 mType;
+    /* 0x08 */ u8 unk_0x08[0x4];
+    /* 0x0C */ Vec3f mPos;
+    /* 0x18 */ u8 unk_0x18[0x78];
+    /* 0x90 */ u32 mFlags;
+} UnkEntry_800FD498;
+
+typedef struct UnkStruct_800FD498 {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 unk_0x01;
+    /* 0x02 */ u8 unk_0x02;
+    /* 0x03 */ u8 unk_0x03;
+    /* 0x04 */ UnkEntry_800FD498* mEntries[1];
+} UnkStruct_800FD498;
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}

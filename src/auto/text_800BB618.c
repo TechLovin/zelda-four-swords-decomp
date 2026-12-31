@@ -305,6 +305,23 @@ void fn_800BB618(J3DVertexData* self) {
     self->mVtxNrmType = 4; /* GX_F32 */
 }
 
+void fn_800BB680(J3DVertexBuffer* self, J3DVertexData* data) {
+    self->mVtxData = data;
+    self->mVtxPosArray[0] = data->mVtxPosArray;
+    self->mVtxNrmArray[0] = data->mVtxNrmArray;
+    self->mVtxColArray[0] = data->mVtxColorArray[0];
+    self->mVtxPosArray[1] = NULL;
+    self->mVtxNrmArray[1] = NULL;
+    self->mVtxColArray[1] = NULL;
+    self->mTransformedVtxPosArray[0] = data->mVtxPosArray;
+    self->mTransformedVtxNrmArray[0] = data->mVtxNrmArray;
+    self->mTransformedVtxPosArray[1] = NULL;
+    self->mTransformedVtxNrmArray[1] = NULL;
+    self->mCurrentVtxPos = self->mVtxPosArray[0];
+    self->mCurrentVtxNrm = self->mVtxNrmArray[0];
+    self->mCurrentVtxCol = self->mVtxColArray[0];
+}
+
 void fn_800BB6E0(J3DVertexBuffer* self) {
     self->mVtxData = NULL;
     self->mVtxPosArray[0] = self->mVtxPosArray[1] = NULL;

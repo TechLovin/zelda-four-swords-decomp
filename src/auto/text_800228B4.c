@@ -52,11 +52,6 @@ typedef struct JAISe {
     /* 0x318 */ JAISeqData mSeqData;
 } JAISe;
 
-typedef struct JAISeqMgr {
-    /* 0x00 */ u8 unk_0x0[0x58];
-    /* 0x58 */ JSUPtrList mSeqList;
-} JAISeqMgr;
-
 typedef struct JASSoundParams {
     /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 mFxMix;
@@ -74,11 +69,17 @@ typedef struct JAITransition {
 typedef struct JAISoundParamsMove {
     /* 0x00 */ JASSoundParams mParams;
     /* 0x14 */ JAITransition mVolume;
-    /* 0x20 */ JAITransition mFxMix;
-    /* 0x2C */ JAITransition mPitch;
+    /* 0x20 */ JAITransition mPitch;
+    /* 0x2C */ JAITransition mFxMix;
     /* 0x38 */ JAITransition mPan;
     /* 0x44 */ JAITransition mDolby;
 } JAISoundParamsMove; // size 0x50
+
+typedef struct JAISeqMgr {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ JAISoundParamsMove mParams;
+    /* 0x58 */ JSUPtrList mSeqList;
+} JAISeqMgr;
 
 typedef struct JAISeCategoryMgr {
     /* 0x00 */ void* vtbl;
@@ -119,6 +120,7 @@ JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                         /* 
 void dtor_80084580(void* ptr);                                               /* operator delete */
 JAISeCategoryMgr* fn_80022D44(JAISeCategoryMgr* self, s16 flag);
 JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self);
+void fn_800223BC(JAISeq* self);
 
 static inline void JASSoundParams_init(JASSoundParams* params) {
     params->mVolume = 1.0f;
@@ -134,13 +136,33 @@ static inline void JAITransition_init(JAITransition* transition) {
     transition->mTarget = 0.0f;
 }
 
+/* Moves the value one step closer to the transition's target */
+static inline f32 JAITransition_apply(JAITransition* transition, f32 value) {
+    if (transition->mRemainingSteps > 1) {
+        transition->mRemainingSteps--;
+        value += transition->mIncrement;
+    } else if (transition->mRemainingSteps == 1) {
+        transition->mRemainingSteps = 0;
+        value = transition->mTarget;
+    }
+    return value;
+}
+
 static inline void JAISoundParamsMove_init(JAISoundParamsMove* move) {
     JASSoundParams_init(&move->mParams);
     JAITransition_init(&move->mVolume);
-    JAITransition_init(&move->mFxMix);
     JAITransition_init(&move->mPitch);
+    JAITransition_init(&move->mFxMix);
     JAITransition_init(&move->mPan);
     JAITransition_init(&move->mDolby);
+}
+
+static inline void JAISoundParamsMove_calc(JAISoundParamsMove* move) {
+    move->mParams.mVolume = JAITransition_apply(&move->mVolume, move->mParams.mVolume);
+    move->mParams.mPitch = JAITransition_apply(&move->mPitch, move->mParams.mPitch);
+    move->mParams.mFxMix = JAITransition_apply(&move->mFxMix, move->mParams.mFxMix);
+    move->mParams.mDolby = JAITransition_apply(&move->mDolby, move->mParams.mDolby);
+    move->mParams.mPan = JAITransition_apply(&move->mPan, move->mParams.mPan);
 }
 
 s32 fn_800224B8(JAISeq* self);

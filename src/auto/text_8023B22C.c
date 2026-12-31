@@ -46,3 +46,20 @@ s32 fn_8023B22C(s32 index) {
     }
     return -1;
 }
+
+s32 fn_8023B2B0(s32 index) {
+    UnkPlayer* player;
+
+    if (lbl_8053AC90 == NULL) {
+        return -1;
+    }
+    if (!isPlayerActive(index)) {
+        return -1;
+    }
+    player = lbl_8053AC90->unk_0x4[index];
+    if (player->unk_0xB7C < 0 || player->unk_0xB7C >= 3) {
+        return -1;
+    }
+    return player->unk_0xB00[player->unk_0xB7C];
+}
+

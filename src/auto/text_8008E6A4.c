@@ -236,22 +236,18 @@ static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
     return NULL;
 }
 
-static inline JUTXfb* JUTXfb_construct(JUTXfb* self, void* heap, s32 bufferNum) {
-    if (self != NULL) {
-        const GXRenderModeObj* mode;
-        u16 width;
-        u16 efbHeight;
+#pragma cplusplus on
+inline JUTXfb::JUTXfb(void* heap, s32 bufferNum) {
+    mBufferNum = bufferNum;
+    JUTXfb_clearIndex(this);
+    mSDrawingFlag = 99;
 
-        self->mBufferNum = bufferNum;
-        JUTXfb_clearIndex(self);
-        self->mSDrawingFlag = 99;
-        mode = lbl_8053A980->mRenderObj;
-        efbHeight = mode->efbHeight;
-        width = mode->fbWidth;
-        fn_80093198(self, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
-    }
-    return self;
+    const GXRenderModeObj* mode = lbl_8053A980->mRenderObj;
+    u16 efbHeight = mode->efbHeight;
+    u16 width = mode->fbWidth;
+    fn_80093198(this, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
 }
+#pragma cplusplus reset
 
 static inline void JUTXfb_delete(JUTXfb* self) {
     if (self != NULL) {

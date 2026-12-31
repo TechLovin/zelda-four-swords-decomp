@@ -1140,7 +1140,7 @@ typedef struct J3DAnmTevRegKeyLoader {
     /* 0x04 */ J3DAnmTevRegKey* mAnm;
 } J3DAnmTevRegKeyLoader;
 
-void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
+void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
@@ -3886,6 +3886,36 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
 
 extern "C" void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyData* data) {
     fn_800D0298(self, self->mAnm, data);
+}
+
+extern "C" void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data) {
+    anm->base.mFrameMax = data->mFrameMax;
+    anm->base.mAttribute = data->mAttribute;
+    anm->base.mFrame = 0.0f;
+    anm->mCRegUpdateMaterialNum = data->mCRegUpdateMaterialNum;
+    anm->mAnmCRegKeyTable = fn_800A6424(data, data->mCRegTableOffset);
+    anm->mCRegUpdateMaterialID = fn_800A64FC(data, data->mCRegUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mCRegUpdateMaterialName, fn_800A64E4(data, data->mCRegNameTabOffset));
+    anm->mKRegUpdateMaterialNum = data->mKRegUpdateMaterialNum;
+    anm->mAnmKRegKeyTable = fn_800A640C(data, data->mKRegTableOffset);
+    anm->mKRegUpdateMaterialID = fn_800A64FC(data, data->mKRegUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mKRegUpdateMaterialName, fn_800A64E4(data, data->mKRegNameTabOffset));
+    anm->mCRegDataCountR = data->mCRegDataCountR;
+    anm->mCRegDataCountG = data->mCRegDataCountG;
+    anm->mCRegDataCountB = data->mCRegDataCountB;
+    anm->mCRegDataCountA = data->mCRegDataCountA;
+    anm->mAnmCRegDataR = fn_800A6514(data, data->mCROffset);
+    anm->mAnmCRegDataG = fn_800A6514(data, data->mCGOffset);
+    anm->mAnmCRegDataB = fn_800A6514(data, data->mCBOffset);
+    anm->mAnmCRegDataA = fn_800A6514(data, data->mCAOffset);
+    anm->mKRegDataCountR = data->mKRegDataCountR;
+    anm->mKRegDataCountG = data->mKRegDataCountG;
+    anm->mKRegDataCountB = data->mKRegDataCountB;
+    anm->mKRegDataCountA = data->mKRegDataCountA;
+    anm->mAnmKRegDataR = fn_800A6514(data, data->mKROffset);
+    anm->mAnmKRegDataG = fn_800A6514(data, data->mKGOffset);
+    anm->mAnmKRegDataB = fn_800A6514(data, data->mKBOffset);
+    anm->mAnmKRegDataA = fn_800A6514(data, data->mKAOffset);
 }
 
 extern "C" void fn_800D0424(J3DAnmVtxColorKeyLoader* self, const J3DAnmVtxColorData* data) {

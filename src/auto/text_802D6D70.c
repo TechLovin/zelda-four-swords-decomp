@@ -2,12 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-typedef struct UnkStruct_8053AAF8_04_0C_348 {
-    /* 0x000 */ u8 pad_0x000[0x80];
-    /* 0x080 */ u64 unk_0x80; /* bit flags */
-    /* 0x088 */ u8 pad_0x088[0x298];
-} UnkStruct_8053AAF8_04_0C_348; /* size = 0x320; where an entry starts is a guess */
-
 typedef struct UnkStruct_8053AAF8_04_0C_3C8 {
     /* 0x000 */ u64 unk_0x00; /* bit flags */
     /* 0x008 */ u8 pad_0x008[0x318];

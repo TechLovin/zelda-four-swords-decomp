@@ -814,7 +814,7 @@ extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
 extern u32 lbl_80496C60[8];         // SectorSizeTable
 extern u16 lbl_80539CC8;            // __CARDVendorID
 extern u8 lbl_80539CCA;             // __CARDPermMask
-extern DVDDiskID lbl_804B5DC0;      // __CARDDiskNone
+DVDDiskID lbl_804B5DC0;             // __CARDDiskNone
 extern const char* lbl_80539CB8;    // __CARDVersion
 extern u16 lbl_8053A698;            // __CARDEncode
 extern OSResetFunctionInfo lbl_80496AF0; // ResetFunctionInfo (CARDBios.c)
@@ -4693,6 +4693,45 @@ void fn_8004FA74(s16 interrupt, OSContext* context) {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
+
+u32 fn_8004FE1C(void) {
+    BOOL enabled;
+    u32 val;
+
+    enabled = OSDisableInterrupts();
+    val = __DSPRegs[5] & 0x200;
+    OSRestoreInterrupts(enabled);
+    return val;
+}
+
+void fn_8004FE58(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    __DSPRegs[16] = (__DSPRegs[16] & ~0x3FF) | (mainmem_addr >> 16);
+    __DSPRegs[17] = (__DSPRegs[17] & ~0xFFE0) | (mainmem_addr & 0xFFFF);
+    __DSPRegs[18] = (__DSPRegs[18] & ~0x3FF) | (aram_addr >> 16);
+    __DSPRegs[19] = (__DSPRegs[19] & ~0xFFE0) | (aram_addr & 0xFFFF);
+    __DSPRegs[20] = (__DSPRegs[20] & ~0x8000) | (type << 15);
+    __DSPRegs[20] = (__DSPRegs[20] & ~0x3FF) | (length >> 16);
+    __DSPRegs[21] = (__DSPRegs[21] & ~0xFFE0) | (length & 0xFFFF);
+    OSRestoreInterrupts(enabled);
+}
+
+u32 fn_8004FF48(u32 length) {
+    u32 tmp;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    tmp = lbl_8053A648;
+    lbl_8053A648 += length;
+    *lbl_8053A650 = length;
+    lbl_8053A650++;
+    lbl_8053A64C--;
+    OSRestoreInterrupts(enabled);
+    return tmp;
+}
+
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -4881,6 +4920,7 @@ void fn_800522EC(s32 chan, OSContext* context) {
     }
 }
 
+#pragma dont_inline on
 void fn_80053128(void) {
     s32 chan;
 
@@ -4903,7 +4943,7 @@ void fn_80053128(void) {
     fn_800531DC((DVDDiskID*)OSPhysicalToCached(0));
     OSRegisterResetFunction(&lbl_80496AF0);
 }
-
+#pragma dont_inline reset
 u16 fn_800531D4(void) {
     extern u16 lbl_8053A698;
     return lbl_8053A698;
@@ -6156,6 +6196,69 @@ void fn_8005DCC8(GXTlutObj* obj, void* lut, s32 format, u16 numEntries) {
     obj->numEntries = numEntries;
 }
 
+void fn_8005DD00(GXTlutObj* obj, u32 idx) {
+    GXTlutRegion* region = __GXData->tlutRegionCallback(idx);
+
+    __GXFlushTextureState();
+    GX_WRITE_BP_REG(obj->loadTlut0);
+    GX_WRITE_BP_REG(region->loadTlut1);
+    __GXFlushTextureState();
+    SET_REG_FIELD(obj->tlut, 10, 0, region->loadTlut1);
+    region->tlutObj = *obj;
+}
+
+void GXInitTexCacheRegion(GXTexRegion* region, u8 is32bMipmap, u32 tmemEven, s32 sizeEven, u32 tmemOdd, s32 sizeOdd) {
+    u32 widthExp2;
+
+    switch (sizeEven) {
+        case 0:
+            widthExp2 = 3;
+            break;
+        case 1:
+            widthExp2 = 4;
+            break;
+        case 2:
+            widthExp2 = 5;
+            break;
+    }
+
+    region->image1 = 0;
+    SET_REG_FIELD(region->image1, 15, 0, tmemEven >> 5);
+    SET_REG_FIELD(region->image1, 3, 15, widthExp2);
+    SET_REG_FIELD(region->image1, 3, 18, widthExp2);
+    SET_REG_FIELD(region->image1, 1, 21, 0);
+
+    switch (sizeOdd) {
+        case 0:
+            widthExp2 = 3;
+            break;
+        case 1:
+            widthExp2 = 4;
+            break;
+        case 2:
+            widthExp2 = 5;
+            break;
+        case 3:
+            widthExp2 = 0;
+            break;
+    }
+
+    region->image2 = 0;
+    SET_REG_FIELD(region->image2, 15, 0, tmemOdd >> 5);
+    SET_REG_FIELD(region->image2, 3, 15, widthExp2);
+    SET_REG_FIELD(region->image2, 3, 18, widthExp2);
+    region->is32bMipmap = is32bMipmap;
+    region->isCached = 1;
+}
+
+void GXInitTlutRegion(GXTlutRegion* region, u32 tmemAddr, u32 tlutSize) {
+    region->loadTlut1 = 0;
+    tmemAddr -= 0x80000;
+    SET_REG_FIELD(region->loadTlut1, 10, 0, tmemAddr >> 9);
+    SET_REG_FIELD(region->loadTlut1, 11, 10, tlutSize);
+    SET_REG_FIELD(region->loadTlut1, 8, 24, 0x65);
+}
+
 void fn_8005DEC4(void) {
     __GXFlushTextureState();
     GX_WRITE_BP_REG(0x66001000);
@@ -6193,6 +6296,24 @@ void fn_8005DF34(u32 tmap, u32 tcoord) {
     SET_REG_FIELD(__GXData->suTs1[tcoord], 1, 16, t_bias);
     GX_WRITE_BP_REG(__GXData->suTs0[tcoord]);
     GX_WRITE_BP_REG(__GXData->suTs1[tcoord]);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT, u8 addPrev,
+                 u8 utcLod, s32 alphaSel) {
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 2, 0, indStage);
+    SET_REG_FIELD(reg, 2, 2, format);
+    SET_REG_FIELD(reg, 3, 4, biasSel);
+    SET_REG_FIELD(reg, 2, 7, alphaSel);
+    SET_REG_FIELD(reg, 4, 9, mtxSel);
+    SET_REG_FIELD(reg, 3, 13, wrapS);
+    SET_REG_FIELD(reg, 3, 16, wrapT);
+    SET_REG_FIELD(reg, 1, 19, utcLod);
+    SET_REG_FIELD(reg, 1, 20, addPrev);
+    SET_REG_FIELD(reg, 8, 24, tevStage + 0x10);
+    GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
 }
 

@@ -39,3 +39,29 @@ void fn_801F0E34(UnkActor_8031662C* actor, u32 soundId, s32 arg2);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
 s32 fn_80316E34(UnkStruct_80316E34* self);
 s32 fn_80316E74(UnkStruct_80316E34* self, s32 arg1);
+
+void fn_8031662C(UnkActor_8031662C* self) {
+    s32 index;
+    u32 soundId;
+
+    if (self->unk_0x230 == 3) {
+        return;
+    }
+
+    if (self->unk_0x234 == 1 && self->unk_0x254 >= 0) {
+        soundId = fn_80316E74(self->unk_0x278, self->unk_0x254);
+        if (fn_80316E34(self->unk_0x278) >= 0) {
+            index = fn_80316E34(self->unk_0x278);
+            if (soundId != 0xFFFFFFFF) {
+                fn_801F0E34(self, soundId, 0);
+            }
+        } else {
+            index = lbl_80471518[self->unk_0x270];
+        }
+    } else {
+        index = lbl_80471518[self->unk_0x270];
+    }
+
+    fn_801F06F0(self, lbl_80471528, index + 0xC0, lbl_80541888, lbl_80541888, NULL, 7);
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index + 0xC0, 0, 2, -1, 0, 0, 0);
+}

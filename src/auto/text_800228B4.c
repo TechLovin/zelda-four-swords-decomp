@@ -1,2 +1,49 @@
 /* Functions from 0x800228B4 to 0x80023A68, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct UnkRange {
+    /* 0x00 */ u32 mStart;
+    /* 0x04 */ u32 mSize;
+} UnkRange;
+
+/* The objects a UnkSoundMgr keeps in its list. */
+typedef struct UnkSound {
+    /* 0x000 */ u8 unk_0x0[0x10];
+    /* 0x010 */ u8 unk_0x10[0xA0];
+    /* 0x0B0 */ u32 unk_0xB0;
+    /* 0x0B4 */ u8 unk_0xB4[0x264];
+    /* 0x318 */ UnkRange unk_0x318;
+} UnkSound;
+
+typedef struct UnkSoundMgr {
+    /* 0x00 */ u8 unk_0x0[0x58];
+    /* 0x58 */ JSUPtrList mList;
+} UnkSoundMgr;
+
+s32 fn_800224B8(UnkSound* self);
+void fn_80025784(void* self);
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+
+static inline u8 UnkRange_overlaps(UnkRange* self, u32 start, u32 end) {
+    if (end < self->mStart) {
+        return FALSE;
+    }
+    if (self->mStart + self->mSize < start) {
+        return FALSE;
+    }
+    return TRUE;
+}

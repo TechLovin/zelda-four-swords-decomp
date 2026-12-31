@@ -902,12 +902,13 @@ extern "C" void fn_800BCD7C(J3DShape* self) {
 }
 #pragma use_lmw_stmw on
 
+#pragma cplusplus on
 extern "C" void fn_800BCDEC(J3DShape* self, const f32* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
     for (u16 i = 0; i < self->mMtxGroupNum; i++) {
         self->mShapeMtx[i]->calcNBTScale(scale, nrmMtx, bumpMtx);
     }
 }
-
+#pragma use_lmw_stmw reset
 extern "C" u32 fn_800BCE64(const J3DShape* self) {
     u32 num = 0;
     u16 mtxGroupNum = self->mMtxGroupNum;

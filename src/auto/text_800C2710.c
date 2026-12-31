@@ -92,7 +92,8 @@ typedef struct J3DMaterialInitData {
     /* 0x008 */ u16 mMatColorIdx[2];
     /* 0x00C */ u16 mColorChanIdx[4];
     /* 0x014 */ u16 mAmbColorIdx[2];
-    /* 0x018 */ u8 unk_0x18[0x130];
+    /* 0x018 */ u8 unk_0x18[0x12E];
+    /* 0x146 */ u16 mAlphaCompIdx;
     /* 0x148 */ u16 mBlendIdx;
     /* 0x14A */ u16 mNBTScaleIdx;
 } J3DMaterialInitData; /* size = 0x14C */
@@ -101,13 +102,15 @@ typedef struct J3DMaterialInitData {
 struct J3DNBTScaleInfo;
 struct J3DBlendInfo;
 struct J3DZModeInfo;
+struct J3DAlphaCompInfo;
+struct J3DIndInitData;
 #pragma cplusplus reset
 
 typedef struct J3DMaterialFactory {
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;
-    /* 0x0C */ void* unk_0xC;
+    /* 0x0C */ struct J3DIndInitData* mpIndInitData;
     /* 0x10 */ GXColor* mpMatColor;
     /* 0x14 */ u8* mpColorChanNum;
     /* 0x18 */ void* mpColorChanInfo;
@@ -2331,11 +2334,11 @@ extern "C" u8 fn_800CAF38(J3DMaterialFactory* factory, s32 idx) {
 
 extern "C" J3DGXColor fn_800CB104(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DGXColor defaultColor = (GXColor){0x32, 0x32, 0x32, 0x32};
-    u16 materialID = factory->mpMaterialID[idx];
-    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+    const J3DMaterialInitData& initData = factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u16 colorIdx = initData.mAmbColorIdx[no];
 
-    if (initData->mAmbColorIdx[no] != 0xFFFF) {
-        return factory->mpAmbColor[initData->mAmbColorIdx[no]];
+    if (colorIdx != 0xFFFF) {
+        return factory->mpAmbColor[colorIdx];
     }
     return defaultColor;
 }

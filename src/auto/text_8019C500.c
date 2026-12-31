@@ -38,3 +38,7 @@ s32 fn_8023DE58(s32 index);
 u8 fn_8023F264(s32 index);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
+
+void fn_8019CD9C(s32 arg0) {
+    fn_8013670C(lbl_8053AAF8, arg0);
+}

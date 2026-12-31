@@ -662,6 +662,7 @@ extern void (*lbl_8053A550)(void);
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
 #define CARD_RESULT_READY 0
+#define CARD_RESULT_BUSY -1
 #define CARD_RESULT_NOCARD -3
 #define CARD_RESULT_NOFILE -4
 #define CARD_RESULT_BROKEN -6
@@ -6429,6 +6430,8 @@ s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count) {
     return error;
 }
 
+#pragma push
+#pragma defer_codegen on
 s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     s32 error;
     s32 i;
@@ -6438,7 +6441,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     }
     return error;
 }
-
+#pragma pop
 s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     s32 error;
     u8* bigEndianData;

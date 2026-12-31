@@ -5345,6 +5345,16 @@ void fn_800D8E14(J3DTevBlockPatched* self) {
     }
 }
 
+void fn_800D8E70(J3DTevBlockPatched* self) {
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i++) {
+        GDWriteBPCmd(*(u32*)&self->mTevStage[i].unk_0x0);
+        GDWriteBPCmd(*(u32*)&self->mTevStage[i].unk_0x4);
+    }
+}
+
 void fn_800D8F78(J3DTevBlockPatched* self) {
     u8 stageNum = self->mTevStageNum;
     u32 i;

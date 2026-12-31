@@ -1,2 +1,35 @@
 /* Functions from 0x8030C058 to 0x8030C2A8, found by decomp-toolkit. */
 #include "common.h"
+
+#pragma cplusplus on
+
+struct Vec3f {
+    void set(const Vec3f& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+    }
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+}; // size 0xC
+
+// JGeometry::TBox2<f32>
+struct TBox2 {
+    bool isInside(f32 x, f32 y) const { return x >= x0 && y >= y0 && x < x1 && y < y1; }
+
+    /* 0x0 */ f32 x0;
+    /* 0x4 */ f32 y0;
+    /* 0x8 */ f32 x1;
+    /* 0xC */ f32 y1;
+}; // size 0x10
+
+// constructor fn_8030E718, destructor fn_8030E6D0
+struct UnkStruct_8030E718 {
+    /* 0x000 */ u8 unk_0x000[0x154];
+    /* 0x154 */ TBox2 unk_0x154;
+    /* 0x164 */ u8 unk_0x164[0x1F0 - 0x164];
+    /* 0x1F0 */ Vec3f unk_0x1F0[128];
+    /* 0x7F0 */ s32 unk_0x7F0; // number of positions in unk_0x1F0
+};

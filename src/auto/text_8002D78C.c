@@ -117,18 +117,12 @@ void fn_8002DBB4(JASOscillator* self, f32 time) {
     self->unk_0x8 = self->unk_0xC * rate + self->unk_0x10 * (lbl_8053B154 - rate);
 }
 
-void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b) {
-    f32 volume = a->mVolume * b->mVolume;
-    f32 pitch = a->mPitch * b->mPitch;
-    f32 fxMix = a->mFxMix + b->mFxMix;
-    f32 pan = a->mPan + b->mPan - lbl_8053B178;
-    f32 dolby = a->mDolby + b->mDolby;
-
-    self->mVolume = volume;
-    self->mPitch = pitch;
-    self->mFxMix = fxMix;
-    self->mPan = pan;
-    self->mDolby = dolby;
+void fn_8002DC74(JASSoundParams* __restrict self, const JASSoundParams* __restrict a, const JASSoundParams* __restrict b) {
+    self->mVolume = a->mVolume * b->mVolume;
+    self->mPitch = a->mPitch * b->mPitch;
+    self->mFxMix = a->mFxMix + b->mFxMix;
+    self->mPan = a->mPan + b->mPan - lbl_8053B178;
+    self->mDolby = a->mDolby + b->mDolby;
 }
 
 void* fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {

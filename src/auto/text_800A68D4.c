@@ -629,7 +629,11 @@ typedef struct J2DMaterialFactory {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ u8 unk_0x0C[0x4];
     /* 0x10 */ J2DGXColor* mpMatColor;
-    /* 0x14 */ u8 unk_0x14[0x3C - 0x14];
+    /* 0x14 */ u8* mpColorChanNum;
+    /* 0x18 */ struct J2DColorChanInfo* mpColorChanInfo;
+    /* 0x1C */ u8* mpTexGenNum;
+    /* 0x20 */ struct J2DTexCoordInfo* mpTexCoordInfo;
+    /* 0x24 */ u8 unk_0x24[0x3C - 0x24];
     /* 0x3C */ J2DGXColor* mpTevKColor;
     /* 0x40 */ u8* mpTevStageNum;
     /* 0x44 */ J2DTevStageInfo* mpTevStageInfo;

@@ -830,7 +830,9 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
+#pragma cplusplus reset
 
+/* J3DColorBlockLightOn::initialize */
 #pragma cplusplus on
 extern "C" void fn_800D358C(J3DColorBlockLightOn* self) {
     s32 i;
@@ -850,6 +852,7 @@ extern "C" void fn_800D358C(J3DColorBlockLightOn* self) {
 }
 #pragma cplusplus reset
 
+/* J3DTexGenBlockPatched::initialize */
 void fn_800D3660(J3DTexGenBlockBasic* self) {
     s32 i;
 
@@ -860,6 +863,7 @@ void fn_800D3660(J3DTexGenBlockBasic* self) {
     self->unk_0x58 = 0;
 }
 
+/* J3DTexGenBlock4::initialize */
 void fn_800D3690(J3DTexGenBlockBasic* self) {
     s32 i;
 
@@ -870,11 +874,10 @@ void fn_800D3690(J3DTexGenBlockBasic* self) {
     self->unk_0x58 = 0;
 }
 
+/* J3DTevBlockNull::initialize */
 void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;
 }
-
-#pragma cplusplus reset
 
 s32 fn_800D3E50(void) {
     return 0x14F;

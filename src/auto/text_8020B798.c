@@ -70,3 +70,12 @@ static inline void getScreenPos(UnkActor* self, Vec3f* result) {
     Vec3f_set(result, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053F9C4);
     result->y = maxf(lbl_8053F9D0 + box->top, result->y);
 }
+
+void fn_8020B798(UnkActor* self) {
+    if (self->unk_0x248 != 0) {
+        Vec3f pos;
+
+        getScreenPos(self, &pos);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+    }
+}

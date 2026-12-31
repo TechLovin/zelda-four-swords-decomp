@@ -65,16 +65,23 @@ typedef void (*DVDCallback)(s32 result, DVDFileInfo* fileInfo);
 
 typedef struct JKRDvdFile {
     /* 0x00 */ JKRDisposer mDisposer;
-    /* 0x18 */ u8 unk_0x18[4];
+    /* 0x18 */ u8 mIsAvailable;
+    /* 0x19 */ u8 unk_0x19[3];
     /* 0x1C */ OSMutex mMutex;
-    /* 0x34 */ u8 unk_0x34[0x28];
+    /* 0x34 */ OSMutex unk_0x34;
+    /* 0x4C */ u32 unk_0x4C;
+    /* 0x50 */ u32 unk_0x50;
+    /* 0x54 */ u32 unk_0x54;
+    /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ DVDFileInfo mFileInfo;
     /* 0x98 */ struct JKRDvdFile* mThis; /* the DVD callback finds the file here, right after its DVDFileInfo */
-    /* 0x9C */ u8 unk_0x9C[0x24];
+    /* 0x9C */ OSMessageQueue unk_0x9C;
+    /* 0xBC */ OSMessage unk_0xBC;
     /* 0xC0 */ OSMessageQueue mMessageQueue;
-    /* 0xE0 */ u8 unk_0xE0[0x14];
+    /* 0xE0 */ OSMessage mMessage;
+    /* 0xE4 */ JSUPtrLink mDvdLink;
     /* 0xF4 */ OSThread* mThread;
-} JKRDvdFile;
+} JKRDvdFile; // size 0xF8
 
 /* What a JKRDvdFile's DVD callback is given: the file info and the owner behind it. */
 typedef struct JKRDvdFileInfo {

@@ -35,6 +35,7 @@ void fn_8034C358(void) {
     s32 ids[30];
     s32 id = -1;
     s32 count = 0;
+    u32 randomBits;
     UnkActor_8034C358* actor;
 
     while (TRUE) {
@@ -48,7 +49,8 @@ void fn_8034C358(void) {
             count++;
         }
     }
-    actor = fn_801F666C(fn_801F856C(), ids[UnkStruct_8053AAF8_getRandomInt(lbl_8053AAF8, count)]);
+    randomBits = UnkStruct_8053AAF8_getRandomFloatBits(lbl_8053AAF8);
+    actor = fn_801F666C(fn_801F856C(), ids[(s32)(count * (*(f32*)&randomBits - lbl_80542518))]);
     if (actor != NULL) {
         actor->unk_0x2A3 = 1;
     }

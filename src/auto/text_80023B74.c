@@ -100,7 +100,8 @@ struct JAITempoMgr {
 
 struct JASTrack {
     JASTrack* getChild(u32 index) { return mChildren[index]; }
-    bool isStopped() const { return mTrackStatus == 0 || mTrackStatus == 2; }
+    u32 getStatus() const { return mTrackStatus; }
+    bool isStopped() const { return getStatus() == 0 || getStatus() == 2; }
 
     /* 0x000 */ u8 unk_0x0[0x130];
     /* 0x130 */ JASTrack* mChildren[16];
@@ -353,6 +354,25 @@ extern "C" void fn_80024244(JAISeq* self) {
     JAISeq_releaseChildTracks(self);
     fn_800257D4(self);
 }
+
+extern "C" void fn_80036848(JASTrack* self); /* JASTrack::stopSeq */
+#pragma use_lmw_stmw on
+extern "C" bool fn_80024338(JAISeq* self) {
+    if (self->mTrack.isStopped()) {
+        fn_80024244(self);
+        return true;
+    }
+
+    self->mFader.forceOut();
+    self->mDead = 1;
+    {
+        JASCriticalSection cs;
+        fn_80036848(&self->mTrack);
+    }
+    return false;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
     if (self != NULL) {

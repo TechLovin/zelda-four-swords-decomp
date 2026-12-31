@@ -114,6 +114,13 @@ extern "C" void fn_8002AD9C(JASChannel* self, u16 directRelease) {
 extern "C" void fn_8002AE34(JASChannel* self, u32 index, const void* data) {
     fn_8002D7BC(&self->mOscillators[index], data);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002AE68(JASChannel* self, u32 index, u16 mixConfig) {
+    self->mMixConfig[index] = mixConfig;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

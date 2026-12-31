@@ -151,6 +151,11 @@ void* fn_80154248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_801F8544(fn_801F856C(), arg0, arg1, arg2, arg3);
 }
 
+void* fn_801F7818(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void* fn_801542AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return fn_801F7818(fn_801F856C(), arg0, arg1, arg2, arg3);
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 void* fn_80154310(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -278,7 +283,7 @@ s32 fn_801545E8(UnkStruct_801545E8* self) {
 }
 
 void fn_801545F0(PSVec3f* __restrict dst, const PSVec3f* __restrict src) {
-    dst->xy = __ps_add(dst->xy, src->xy);
+    dst->xy = dst->xy + src->xy;
     dst->z += src->z;
 }
 

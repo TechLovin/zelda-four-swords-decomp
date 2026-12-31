@@ -1186,6 +1186,25 @@ s32 fn_800C6ED8(void) {
     return 4;
 }
 
+J3DAnmTransform* fn_800C6EE0(J3DAnmTransform* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A9CC;
+        if (self != NULL) {
+            self->base.vtable = lbl_8049A9E0;
+            if (self != NULL) {
+                self->base.vtable = lbl_8049A9F4;
+                if (self != NULL) {
+                    self->base.vtable = lbl_8049AA08;
+                }
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6F5C(void) {
     return 0x10;
 }

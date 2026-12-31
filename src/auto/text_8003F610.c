@@ -2020,6 +2020,14 @@ u16 fn_800425E0(void) {
     return lbl_80539C18;
 }
 
+__OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler) {
+    __OSInterruptHandler oldHandler;
+
+    oldHandler = InterruptHandlerTable_8053A430[interrupt];
+    InterruptHandlerTable_8053A430[interrupt] = handler;
+    return oldHandler;
+}
+
 __OSInterruptHandler fn_800426A0(s16 interrupt) {
     return InterruptHandlerTable_8053A430[interrupt];
 }
@@ -4527,6 +4535,10 @@ u8 fn_8004F8CC(void) {
     return __AIRegs[1] & 0xFF;
 }
 
+void fn_8004F8DC(u8 volume) {
+    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
+}
+
 u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
@@ -5499,14 +5511,11 @@ void fn_8005BE5C(void) {
 }
 
 void fn_8005BE80(s32 func, u8 threshold) {
-    u16 reg = threshold;
-
-    SET_REG_FIELD(reg, 24, 8, func);
-    GX_SET_PE_REG(3, reg);
+    GX_SET_PE_REG(3, (func << 8) | threshold);
 }
 
 void fn_8005BE94(s32 mode) {
-    s32 reg = 0;
+    u16 reg = 0;
 
     SET_REG_FIELD(reg, 2, 0, mode);
     SET_REG_FIELD(reg, 1, 2, 1);
@@ -5522,7 +5531,12 @@ void fn_8005BF30(u8 updateEnable) {
 }
 
 void fn_8005BF48(u8 enable, u8 alpha) {
-    GX_SET_PE_REG(2, __rlwimi(__rlwimi(0, alpha, 0, 24, 31), enable, 8, 23, 23));
+    volatile u16* peReg = __peReg;
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 8, 0, alpha);
+    SET_REG_FIELD(reg, 1, 8, enable);
+    peReg[2] = reg;
 }
 
 void fn_8005BF6C(u8 dither) {
@@ -5530,7 +5544,13 @@ void fn_8005BF6C(u8 dither) {
 }
 
 void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
-    GX_SET_PE_REG(0, __rlwimi(__rlwimi(__rlwimi(0, compareEnable, 0, 31, 31), func, 1, 28, 30), updateEnable, 4, 27, 27));
+    volatile u16* peReg = __peReg;
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 1, 0, compareEnable);
+    SET_REG_FIELD(reg, 3, 1, func);
+    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    peReg[0] = reg;
 }
 
 u32 fn_8005CAA8(f32 vscale) {
@@ -5679,6 +5699,10 @@ void fn_8005D1E8(s32 chan, GXColor color) {
 
 s32 fn_8005DAD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
+u8 fn_8005DAE0(GXTexObj* obj) {
+    return (obj->flags & 1) == 1;
 }
 
 void fn_8005DEC4(void) {
@@ -5852,6 +5876,31 @@ s32 fn_80061040(TRKBuffer* buffer) {
     MWTRACE(1, "MessageSend : cc_write returned %ld\n", result);
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count) {
+    s32 error;
+    s32 i;
+
+    for (i = 0, error = 0; error == 0 && i < count; i++) {
+        error = TRKReadBuffer1_ui32(buffer, &data[i]);
+    }
+    return error;
+}
+
+#pragma use_lmw_stmw on
+s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
+    s32 error;
+    s32 i;
+
+    for (i = 0, error = 0; error == 0 && i < count; i++) {
+        error = TRKReadBuffer1_ui8(buffer, &data[i]);
+    }
+    return error;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
 
 s32 fn_800618C0(void) {
     return 0;

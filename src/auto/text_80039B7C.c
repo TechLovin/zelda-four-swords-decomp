@@ -35,7 +35,7 @@ void* fn_8003D65C(UnkNode* node, void* data, u32 size, u8 arg3);
 BOOL fn_8003DB58(UnkNode* node, u32* id, void* dst, u32 size);
 
 extern volatile s32 lbl_8053A3A0; // cleared by the DSP callback fn_80039BE0
-extern s16 lbl_80539BE0;
+extern u16 lbl_80539BE0;
 
 u16 fn_8002D574(u32 index);
 

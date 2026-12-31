@@ -6044,19 +6044,19 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
 }
 
 void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha) {
-    u32* Kreg;
+    GXData* gx = __GXData;
+    u32* Kreg0 = &gx->tevKsel[table * 2];
+    u32* Kreg1 = &gx->tevKsel[table * 2 + 1];
 
-    Kreg = &__GXData->tevKsel[table * 2];
-    SET_REG_FIELD(*Kreg, 2, 0, red);
-    SET_REG_FIELD(*Kreg, 2, 2, green);
-    GX_WRITE_BP_REG(*Kreg);
+    SET_REG_FIELD(*Kreg0, 2, 0, red);
+    SET_REG_FIELD(*Kreg0, 2, 2, green);
+    GX_WRITE_BP_REG(*Kreg0);
 
-    Kreg = &__GXData->tevKsel[table * 2 + 1];
-    SET_REG_FIELD(*Kreg, 2, 0, blue);
-    SET_REG_FIELD(*Kreg, 2, 2, alpha);
-    GX_WRITE_BP_REG(*Kreg);
+    SET_REG_FIELD(*Kreg1, 2, 0, blue);
+    SET_REG_FIELD(*Kreg1, 2, 2, alpha);
+    GX_WRITE_BP_REG(*Kreg1);
 
-    __GXData->bpSent = 0;
+    gx->bpSent = 0;
 }
 
 void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1) {
@@ -6154,7 +6154,7 @@ void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable) {
     gx->bpSent = 0;
 }
 
-void fn_8005F674(u8 dither) {
+void fn_8005F674(u32 dither) {
     u32 reg = __GXData->cmode0;
 
     SET_REG_FIELD(reg, 1, 2, dither);
@@ -6205,11 +6205,9 @@ void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
 
 void fn_80060180(s32 xOffset, s32 yOffset) {
     u32 reg = 0;
-    u32 hx = (u32)(xOffset + 342) >> 1;
-    u32 hy = (u32)(yOffset + 342) >> 1;
 
-    SET_REG_FIELD(reg, 10, 0, hx);
-    SET_REG_FIELD(reg, 10, 10, hy);
+    reg = (reg & ~0x3FF) | (((u32)(xOffset + 342) >> 1) & 0x3FF);
+    reg = (reg & ~0xFFC00) | ((((u32)(yOffset + 342) >> 1) << 10) & 0xFFC00);
     SET_REG_FIELD(reg, 8, 24, 0x59);
     GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
@@ -6403,6 +6401,17 @@ void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {
 
     if (!keepData) {
         fn_80003458(buffer->data, 0, sizeof(buffer->data));
+    }
+}
+
+void fn_800616F4(s32 bufferId) {
+    TRKBuffer* buffer;
+
+    if (bufferId != -1 && bufferId >= 0 && bufferId < TRK_NUM_BUFFERS) {
+        buffer = &lbl_804B66C8[bufferId];
+        fn_80063508(buffer);
+        buffer->isInUse = FALSE;
+        fn_80063500(buffer);
     }
 }
 

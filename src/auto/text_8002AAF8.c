@@ -189,12 +189,18 @@ extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 
 #define JAS_PI 3.1415927f
 
-/* JMASinRadian; 325.94932f is 2048 / (2 * pi) */
+/* JGeometry's TAngleConstant_<f32> */
+struct TAngleConstant {
+    static inline f32 RADIAN_DEG180() { return 3.1415927f; }
+    static inline f32 RADIAN_DEG360() { return 6.2831855f; }
+};
+
+/* JMath's sine of an angle in radians */
 static inline f32 JMASinRadian(f32 radian) {
     if (radian < 0.0f) {
-        return -lbl_8052EBC0[(s32)(-325.94932f * radian) & 0x7FF].sin;
+        return -lbl_8052EBC0[(s32)(radian * (-2048.0f / TAngleConstant::RADIAN_DEG360())) & 0x7FF].sin;
     }
-    return lbl_8052EBC0[(s32)(325.94932f * radian) & 0x7FF].sin;
+    return lbl_8052EBC0[(s32)(radian * (2048.0f / TAngleConstant::RADIAN_DEG360())) & 0x7FF].sin;
 }
 
 /* JAudio2's JASChannel::MixConfig */
@@ -366,8 +372,8 @@ extern "C" void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 vo
 #pragma cplusplus on
 extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 pan, f32 fxmix, f32 dolby) {
     for (u32 i = 0; i < 6; i++) {
-        f32 scale;
         f32 level = volume;
+        f32 scale;
         JASMixConfig config;
         config.whole = self->mMixConfig[i];
         if (config.parts.upper == 0) {
@@ -406,7 +412,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
                 if (fn_8002C358() == 0) {
                     level *= scale;
                 } else {
-                    level *= JMASinRadian(0.5f * (scale * JAS_PI));
+                    level *= JMASinRadian(0.5f * (JAS_PI * scale));
                 }
                 break;
             }
@@ -437,7 +443,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
             switch (type) {
             case 3:
             case 7:
-                level *= JMASinRadian(0.5f * ((0.34776f * scale + 0.32612f) * JAS_PI));
+                level *= JMASinRadian(0.5f * (JAS_PI * (0.34776f * scale + 0.32612f)));
                 break;
             case 2:
             case 6:
@@ -447,7 +453,7 @@ extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 
                 if (fn_8002C358() == 0) {
                     level *= scale;
                 } else {
-                    level *= JMASinRadian(0.5f * (scale * JAS_PI));
+                    level *= JMASinRadian(0.5f * (JAS_PI * scale));
                 }
                 break;
             }

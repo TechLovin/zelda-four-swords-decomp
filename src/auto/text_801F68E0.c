@@ -21,6 +21,8 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
 } UnkStruct_8053AB10;
 
+#pragma cplusplus on
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern void* lbl_8053AD70;
 extern const f32 lbl_8053F808; /* 0.05f */
@@ -32,3 +34,48 @@ u8 fn_8023E854(s32 player);
 u8 fn_8023ED8C(s32 player);
 u8 fn_8023F264(s32 player);
 void fn_8037AE00(void* self);
+}
+#pragma cplusplus reset
+
+BOOL fn_801F68E0(UnkStruct_801F6884* self) {
+    UnkStruct_8053AB10_30* obj = lbl_8053AB10->unk_0x30;
+    s32 i;
+    u8 players;
+    s32 count;
+
+    if (obj->unk_0x284 == 0) {
+        obj->unk_0x284 = 1;
+        obj->unk_0x28C = lbl_8053F808;
+    }
+
+    count = 0;
+    players = 0;
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && fn_8023ED8C(i)) {
+            fn_80230C6C(i);
+            count++;
+        }
+    }
+    if (count != 0) {
+        return FALSE;
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i)) {
+            players |= 1 << i;
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && fn_802300EC(i) == TRUE && !fn_8023E854(i)) {
+            fn_80230AD4(i);
+            self->unk_0x3041 |= 1 << i;
+        }
+    }
+
+    if (self->unk_0x3041 == players) {
+        fn_8037AE00(lbl_8053AD70);
+        return TRUE;
+    }
+    return FALSE;
+}

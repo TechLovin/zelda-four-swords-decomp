@@ -28,3 +28,21 @@ extern const SequenceStep lbl_804742A8[];
 
 void fn_8021A570(void* self, s32 arg1);
 void fn_80360914(UnkClass_8035FF70* self);
+
+void fn_8035FF70(UnkClass_8035FF70* self) {
+    if (self->unk_0x2B0 == 1) {
+        if (self->unk_0x270 == 0) {
+            fn_8021A570(self->unk_0x2A0, 1);
+        } else if (self->mStepTimer == 0) {
+            if (lbl_804742A8[self->mStepIndex].value < 0) {
+                self->mStepIndex = 0;
+            }
+            self->mStepTimer = lbl_804742A8[self->mStepIndex].timer;
+            self->mStepValue = lbl_804742A8[self->mStepIndex].value;
+            self->mStepIndex++;
+        }
+    }
+    if (self->unk_0x280 == 0) {
+        fn_80360914(self);
+    }
+}

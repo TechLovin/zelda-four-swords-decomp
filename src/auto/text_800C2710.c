@@ -3499,6 +3499,33 @@ extern "C" void fn_800CE16C(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) 
     fn_800C85B8(scale, mtx);
 }
 
+extern "C" void fn_800C86E8(const J3DTransformInfo* info);
+extern "C" void fn_800CE194(J3DMtxCalc* self) {
+    fn_800C86E8(&lbl_8053A9EC->mTransformInfo);
+}
+
+/* JSUConvertOffsetToPtr instances */
+extern "C" void* fn_800CE1BC(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
+extern "C" Mtx* fn_800CE1D4(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (Mtx*)((u8*)base + offset);
+}
+
+extern "C" void* fn_800CE1EC(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
 extern "C" u8* fn_800CE204(u8* base, u32 offset) {
     if (offset == 0) {
         return 0;

@@ -1284,6 +1284,10 @@ void fn_800DEED0(J3DTexGenBlockBasic* block, const u32* texGenNum) {
     block->mTexGenNum = *texGenNum;
 }
 
+s32 fn_800DEEDC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4);
+}
+
 void fn_800DEEE4(J3DTexGenBlockBasic* block, u32 idx, const J3DTexCoord* texCoord) {
     *(u32*)&block->mTexCoord[idx] = *(const u32*)texCoord;
 }

@@ -101,3 +101,11 @@ extern const f32 lbl_8054356C;
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(J2DScreen* screen, f32 x, f32 y, const J2DGrafContext* grafContext); /* J2DScreen::draw (inferred) */
 }
+
+extern "C" void fn_803D8670(UnkStruct_803D8670* self) {
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(self->unk_0x04, lbl_80543534, lbl_80543534, lbl_8053AB10->mGrafContext);
+    fn_8009D340(self->unk_0x08, lbl_80543534, lbl_80543534, lbl_8053AB10->mGrafContext);
+    self->mPicture->setAlpha(self->mAlpha);
+    self->mPicture->draw(lbl_80543534, lbl_80543534, lbl_80543568, lbl_8054356C, false, false, false);
+}

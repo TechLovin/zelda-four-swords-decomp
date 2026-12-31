@@ -1482,12 +1482,18 @@ void fn_80088070(JUTConsole* self);                             /* JUTConsole::c
 void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console); /* JUTConsoleManager::appendConsole */
 }
 
+/* JKRAllocFromHeap */
+static inline void* allocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
 /* JUTConsole::create */
 extern "C" JUTConsole* fn_80087DC0(u32 columns, u32 maxLines, JKRHeap* heap) {
+    JUTConsole* console;
     JUTConsoleManager* manager = lbl_8053A8E0;
-    u8* buffer = (u8*)fn_80083868(fn_80088050(columns, maxLines), 0, heap);
-    JUTConsole* console = (JUTConsole*)buffer;
+    u8* buffer = (u8*)allocFromHeap(heap, fn_80088050(columns, maxLines), 0);
 
+    console = (JUTConsole*)buffer;
     if (console != 0) {
         console = fn_80087EE0(console, columns, maxLines, true);
     }

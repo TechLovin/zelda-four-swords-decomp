@@ -402,6 +402,15 @@ static inline void J2DPane_initTree(J2DPane* self) {
     tree->JSUPtrLink::init(self);
 }
 
+/* The body of J2DPane::J2DPane(u64, const TBox2&) */
+static inline J2DPane* J2DPane_ct(J2DPane* self, u64 tag, const TBox2& bounds) {
+    *(void**)self = lbl_80499590;
+    J2DPane_initTree(self);
+    self->mTransform = 0;
+    fn_80094CC4(self, tag, bounds);
+    return self;
+}
+
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {
@@ -703,19 +712,22 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 #pragma use_lmw_stmw on
 extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
     *(void**)self = lbl_80499590;
-    JSUPaneTree_ct(&self->mPaneTree, self);
+    J2DPane_initTree(self);
     self->mTransform = 0;
     fn_80094CC4(self, tag, bounds);
     return self;
 }
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __restrict bounds) {
-    f32 x0 = bounds.i.x;
-    f32 y0 = bounds.i.y;
-    f32 x1 = bounds.f.x;
-    f32 y1 = bounds.f.y;
+#pragma cplusplus on
+extern "C" void fn_80094CC4(J2DPane* self, u64 tag, const TBox2& bounds) {
+    f32 y1;
+    f32 x1;
+    f32 y0;
+    f32 x0;
 
+    x0 = bounds.i.x;
+    y0 = bounds.i.y;
+    x1 = bounds.f.x;
+    y1 = bounds.f.y;
     self->mKind = 'PAN1';
     self->mVisible = true;
     self->mInfoTag = tag;

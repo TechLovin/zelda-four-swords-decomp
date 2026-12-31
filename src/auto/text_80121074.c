@@ -8,3 +8,9 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_80124278(UnkActor* self);
+
+void fn_80121074(UnkActor* self) {
+    if (self->unk_0x33C != 0xF) {
+        fn_80124278(self);
+    }
+}

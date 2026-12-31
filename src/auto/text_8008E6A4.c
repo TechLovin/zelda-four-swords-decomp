@@ -219,10 +219,21 @@ typedef struct OSMessageQueue {
 typedef void (*VIRetraceCallback)(u32 retraceCount);
 
 /* JUTVideo (names from JSystem, inferred) */
+struct JUTVideo;
+
+typedef struct JUTVideoVtable {
+    /* 0x00 */ void* unk_0x00[2];
+    /* 0x08 */ struct JUTVideo* (*dtor)(struct JUTVideo* self, s16 flag);
+} JUTVideoVtable;
+
 typedef struct JUTVideo {
     /* 0x00 */ void* vtable;
     /* 0x04 */ const GXRenderModeObj* mRenderObj;
-    /* 0x08 */ u8 unk_0x08[0x14];
+    /* 0x08 */ u32 unk_0x08;
+    /* 0x0C */ u32 mRetraceCount;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
     /* 0x1C */ VIRetraceCallback mPreRetraceCallback;
     /* 0x20 */ VIRetraceCallback mPostRetraceCallback;
     /* 0x24 */ VIRetraceCallback mPreCallback;
@@ -787,13 +798,14 @@ void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width
     }
 }
 
-s32 fn_80091C38(const JUTResFont* self) {
+#pragma cplusplus on
+extern "C" int fn_80091C38(const JUTResFont* self) {
     if (self->mpGlyphBlocks != NULL && self->mpGlyphBlocks[0] != NULL) {
         return self->mpGlyphBlocks[0]->cellWidth;
     }
-    return self->vtable->getWidth(self);
+    return ((const JUTFont*)self)->getWidth();
 }
-
+#pragma cplusplus reset
 u16 fn_80091C84(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xE);
 }

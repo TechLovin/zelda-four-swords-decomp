@@ -104,6 +104,38 @@ u32 fn_800E30D8(J3DModelLoader* self, const J3DDrawBlock* block) {
     return (block->mMtxNum - self->mEnvelopeSize) * sizeof(u16);
 }
 
+#pragma use_lmw_stmw on
+u32 fn_800E30EC(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    s32 size = 0;
+    J3DMaterialFactory factory;
+    u32 count;
+    u16 uniqueCount;
+
+    fn_800C8F54(&factory, block);
+    count = block->mMaterialNum;
+    uniqueCount = fn_800C9224(&factory);
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += count * sizeof(J3DMaterial*);
+    if (flags & 0x200000) {
+        size += (uniqueCount * sizeof(J3DMaterial) + 0x1F) & ~0x1F;
+    }
+    if (flags & 0x200000) {
+        u32 i;
+        for (i = 0; i < uniqueCount; i++) {
+            size += fn_800CAAB4(&factory, NULL, 0, i, flags);
+        }
+    }
+    {
+        u32 i;
+        for (i = 0; i < count; i++) {
+            size += fn_800CAAB4(&factory, NULL, 0, i, flags);
+        }
+    }
+    return size;
+}
+#pragma use_lmw_stmw reset
 u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
     s32 size = 0;
     J3DShapeFactory factory;

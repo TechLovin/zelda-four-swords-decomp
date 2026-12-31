@@ -134,3 +134,7 @@ void fn_80196D70(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->z = src->z;
 }
 
+void fn_80196D8C(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
+    fn_802D79E8(fn_802D6A9C(), arg0, arg1, arg2, arg3);
+}
+

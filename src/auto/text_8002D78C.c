@@ -23,3 +23,10 @@ extern u8 lbl_80491994[];
 
 void fn_80027B18(void* ptr, u32 size);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
+
+u8* fn_8002E170(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}

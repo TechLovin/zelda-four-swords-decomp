@@ -4438,8 +4438,13 @@ void fn_800D2930(s32 arg0, void *arg1) {
 }
 #pragma auto_inline off /* the tev blocks, a separate file, call it */
 extern "C" void fn_800D2A98(u32 reg, GXColorS10 color) {
-    u32 regRA = (color.r & 0x7FF) | (color.a & 0x7FF) << 12 | (0xE0 + reg * 2) << 24;
-    u32 regBG = (color.b & 0x7FF) | (color.g & 0x7FF) << 12 | (0xE1 + reg * 2) << 24;
+    u32 regRA;
+    u32 regBG;
+
+    regRA = (color.r & 0x7FF) | (color.a & 0x7FF) << 12;
+    regBG = (color.b & 0x7FF) | (color.g & 0x7FF) << 12;
+    regRA = (regRA & ~0xFF000000) | (0xE0 + reg * 2) << 24;
+    regBG = (regBG & ~0xFF000000) | (0xE1 + reg * 2) << 24;
 
     GDOverflowCheck(20);
     GDWriteBPCmd(regRA);
@@ -5395,6 +5400,7 @@ extern "C" void fn_800D9778(J3DTevBlock4* self) {
     }
 }
 
+#pragma cplusplus reset
 void fn_800D9810(J3DTevBlock4* self) {
     u8 stageNum = self->mTevStageNum;
     u32 i;
@@ -5404,8 +5410,6 @@ void fn_800D9810(J3DTevBlock4* self) {
         GDWriteBPCmd(*(u32*)&self->mTevStage[i].unk_0x4);
     }
 }
-
-#pragma cplusplus reset
 
 void fn_800D9918(J3DTevBlock4* self) {
     u8 stageNum = self->mTevStageNum;

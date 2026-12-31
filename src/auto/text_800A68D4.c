@@ -223,6 +223,10 @@ JUTTexture* fn_800AE3A8(J2DTevBlock16* self, u32 index) {
     return self->mTexture[index];
 }
 
+void fn_800AE6A0(J2DTevBlock8* self) {
+    self->field_0x121 = 0;
+}
+
 u32 fn_800AE6AC(void) {
     return 'TVB4';
 }

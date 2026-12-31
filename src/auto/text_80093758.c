@@ -625,7 +625,9 @@ void fn_800948DC(void) {
 #pragma cplusplus on
 extern "C" J2DPane* fn_800948E0(J2DPane* self) {
     *(void**)self = lbl_80499590;
-    self->mPaneTree.init(self);
+    JSUPaneTree* tree = &self->mPaneTree;
+    fn_80086F44(tree);
+    tree->JSUPtrLink::init(self);
     self->mTransform = 0;
     self->mKind = 'PAN1';
     self->mVisible = true;
@@ -699,9 +701,7 @@ extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
         JSUPaneTreeIterator iter;
         iter = self->mPaneTree.getFirstChild();
         while (iter != self->mPaneTree.getEndChild()) {
-            J2DPane* child = iter.operator->();
-            ++iter;
-            delete child;
+            delete (iter++).getObject();
         }
         self->mPaneTree.destroy();
         if (flag > 0) {

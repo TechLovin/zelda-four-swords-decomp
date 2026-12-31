@@ -109,6 +109,11 @@ void fn_80154528(Rect2f* rect, Vec2f* center) {
     center->y = 0.5f * (y0 - y1) + y1;
 }
 
+void fn_80154558(Vec2f* __restrict dst, const Vec2f* __restrict src) {
+    dst->x += src->x;
+    dst->y += src->y;
+}
+
 void fn_8015457C(Vec2f* dst, Vec2f* src) {
     f32 x = src->x;
     f32 y = src->y;

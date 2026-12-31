@@ -705,6 +705,90 @@ static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
     return self->mData->mFlags & 0x400000;
 }
 
+/* JPABaseShape.cpp's .data, which starts at lbl_8049BEC0: a particle's quad, then the GX values the
+   shape's settings are indices into */
+typedef struct JPABaseShapeTables {
+    /* 0x000 */ u8 mDisplayList[0x20];
+    /* 0x020 */ u8 unk_0x20[0x60];
+    /* 0x080 */ s32 mBlendMode[3];
+    /* 0x08C */ s32 mBlendFactor[10];
+    /* 0x0B4 */ s32 mLogicOp[16];
+    /* 0x0F4 */ s32 mCompare[8];
+    /* 0x114 */ s32 mAlphaOp[4];
+    /* 0x124 */ s32 mTevColorArg[6][4];
+    /* 0x184 */ s32 mTevAlphaArg[2][4];
+} JPABaseShapeTables; // size 0x1A4
+
+#define JPA_BASE_SHAPE_TABLES ((const JPABaseShapeTables*)lbl_8049BEC0)
+
+static inline s32 JPABaseShape_getBlendMode(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mBlendMode[self->mData->mBlendModeCfg & 3];
+}
+
+static inline s32 JPABaseShape_getBlendSrc(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mBlendFactor[(self->mData->mBlendModeCfg >> 2) & 0xF];
+}
+
+static inline s32 JPABaseShape_getBlendDst(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mBlendFactor[(self->mData->mBlendModeCfg >> 6) & 0xF];
+}
+
+static inline s32 JPABaseShape_getLogicOp(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mLogicOp[(self->mData->mBlendModeCfg >> 10) & 0xF];
+}
+
+static inline u8 JPABaseShape_getZEnable(const JPABaseShape* self) {
+    return self->mData->mZModeCfg & 1;
+}
+
+static inline s32 JPABaseShape_getZCmp(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mCompare[(self->mData->mZModeCfg >> 1) & 7];
+}
+
+static inline u8 JPABaseShape_getZUpd(const JPABaseShape* self) {
+    return (self->mData->mZModeCfg >> 4) & 1;
+}
+
+static inline u8 JPABaseShape_getZCompLoc(const JPABaseShape* self) {
+    return (self->mData->mZModeCfg >> 5) & 1;
+}
+
+static inline s32 JPABaseShape_getAlphaCmp0(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mCompare[self->mData->mAlphaCompareCfg & 7];
+}
+
+static inline u8 JPABaseShape_getAlphaRef0(const JPABaseShape* self) {
+    return self->mData->mAlphaRef0;
+}
+
+static inline s32 JPABaseShape_getAlphaOp(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mAlphaOp[(self->mData->mAlphaCompareCfg >> 3) & 3];
+}
+
+static inline s32 JPABaseShape_getAlphaCmp1(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mCompare[(self->mData->mAlphaCompareCfg >> 5) & 7];
+}
+
+static inline u8 JPABaseShape_getAlphaRef1(const JPABaseShape* self) {
+    return self->mData->mAlphaRef1;
+}
+
+static inline const s32* JPABaseShape_getTevColorArg(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mTevColorArg[(self->mData->mFlags >> 15) & 7];
+}
+
+static inline const s32* JPABaseShape_getTevAlphaArg(const JPABaseShape* self) {
+    return JPA_BASE_SHAPE_TABLES->mTevAlphaArg[(self->mData->mFlags >> 18) & 1];
+}
+
+void fn_8005E8DC(s32 tevStage);                                    // GXSetTevDirect
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);           // GXSetTevColorIn
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);           // GXSetTevAlphaIn
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);  // GXSetAlphaCompare
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);  // GXSetBlendMode
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable);   // GXSetZMode
+void fn_8005F56C(u8 beforeTex);                                    // GXSetZCompLoc
+
 static inline void JPABaseEmitter_setStatus(JPABaseEmitter* self, u32 status) {
     self->mStatus |= status;
 }
@@ -1698,6 +1782,20 @@ void fn_800EA928(JPAEmitterWorkData* work) {
     TVec3f_set(&work->mVolumePos, work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter),
                work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter),
                work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter));
+    TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
+    TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
+}
+
+void fn_800EACAC(JPAEmitterWorkData* work) {
+    s16 theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
+    f32 rad = JPABaseEmitter_getRandomF(work->mEmitter);
+
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
+        rad = 1.0f - rad * rad;
+    }
+    rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
+    TVec3f_set(&work->mVolumePos, rad * JMASSin(theta), work->mVolumeSize * JPABaseEmitter_getRandomRF(work->mEmitter),
+               rad * JMASCos(theta));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
     TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
 }

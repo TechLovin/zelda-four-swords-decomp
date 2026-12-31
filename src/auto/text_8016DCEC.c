@@ -91,13 +91,4 @@ static inline bool isRemapped(void) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void fn_8016DCEC(UnkStruct_8016DCEC* self) {
-    if (isRemapped() && self->unk_0x1CF && lbl_8053AAF8->unk_0x4C != UNK_MODE_B) {
-        UnkCamera* camera = lbl_8053AB10->unk_0x24;
 
-        fn_8016D398(camera->mViewMtx, self->unk_0x1C0, 0, self->unk_0x1D0 == 0, &self->unk_0x140, &self->unk_0x1B0,
-                    &self->unk_0x1B8, &self->unk_0x1B4, self->unk_0x54, self->unk_0x6C, lbl_8053D968 / camera->unk_0x858);
-    }
-}
-#pragma cplusplus reset

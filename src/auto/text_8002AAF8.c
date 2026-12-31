@@ -192,9 +192,9 @@ extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 /* JMASinRadian; 325.94932f is 2048 / (2 * pi) */
 static inline f32 JMASinRadian(f32 radian) {
     if (radian < 0.0f) {
-        return -lbl_8052EBC0[(s32)(radian * -325.94932f) & 0x7FF].sin;
+        return -lbl_8052EBC0[(s32)(-325.94932f * radian) & 0x7FF].sin;
     }
-    return lbl_8052EBC0[(s32)(radian * 325.94932f) & 0x7FF].sin;
+    return lbl_8052EBC0[(s32)(325.94932f * radian) & 0x7FF].sin;
 }
 
 /* JAudio2's JASChannel::MixConfig */
@@ -362,6 +362,103 @@ extern "C" void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 vo
     volume = JASCalc_clamp01(volume);
     fn_8002D374(dspChannel, volume * fn_8002C328(), 127.5f * pan, 127.5f * dolby, 127.5f * fxmix, 0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 pan, f32 fxmix, f32 dolby) {
+    for (u32 i = 0; i < 6; i++) {
+        f32 scale;
+        f32 level = volume;
+        JASMixConfig config;
+        config.whole = self->mMixConfig[i];
+        if (config.parts.upper == 0) {
+            mixerVolume[i] = 0;
+            continue;
+        }
+
+        u32 type = config.parts.lower0;
+        if (type != 0) {
+            switch (type) {
+            case 1:
+                scale = pan;
+                break;
+            case 2:
+                scale = fxmix;
+                break;
+            case 3:
+                scale = dolby;
+                break;
+            case 5:
+                scale = 1.0f - pan;
+                break;
+            case 6:
+                scale = 1.0f - fxmix;
+                break;
+            case 7:
+                scale = 1.0f - dolby;
+                break;
+            }
+            switch (type) {
+            case 2:
+            case 6:
+                level *= scale;
+                break;
+            default:
+                if (fn_8002C358() == 0) {
+                    level *= scale;
+                } else {
+                    level *= JMASinRadian(0.5f * (scale * JAS_PI));
+                }
+                break;
+            }
+        }
+
+        type = config.parts.lower1;
+        if (type != 0) {
+            switch (type) {
+            case 1:
+                scale = pan;
+                break;
+            case 2:
+                scale = fxmix;
+                break;
+            case 3:
+                scale = dolby;
+                break;
+            case 5:
+                scale = 1.0f - pan;
+                break;
+            case 6:
+                scale = 1.0f - fxmix;
+                break;
+            case 7:
+                scale = 1.0f - dolby;
+                break;
+            }
+            switch (type) {
+            case 3:
+            case 7:
+                level *= JMASinRadian(0.5f * ((0.34776f * scale + 0.32612f) * JAS_PI));
+                break;
+            case 2:
+            case 6:
+                level *= scale;
+                break;
+            default:
+                if (fn_8002C358() == 0) {
+                    level *= scale;
+                } else {
+                    level *= JMASinRadian(0.5f * (scale * JAS_PI));
+                }
+                break;
+            }
+        }
+
+        level = JASCalc_clamp01(level);
+        mixerVolume[i] = level * fn_8002C328();
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

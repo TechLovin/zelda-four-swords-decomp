@@ -514,6 +514,10 @@ J2DTevOrder* fn_800AE1D4(J2DTevBlock16* self, u32 index) {
     return &self->mTevOrder[index];
 }
 
+J2DGXColorS10* fn_800AE214(J2DTevBlock16* self, u32 index) {
+    return &self->mTevColor[index];
+}
+
 void fn_800AE298(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x76) = arg1;
 }

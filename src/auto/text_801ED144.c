@@ -29,3 +29,16 @@ void* fn_801D0F40(void* self); /* base class constructor */
 s32 fn_80138A30(void* arg0);
 void fn_801ED974(u16* arg0); /* sets it to 0 */
 UnkStruct_80216178* fn_80216178(UnkStruct_80216178* self);
+
+UnkActor_801ED144* fn_801ED144(UnkActor_801ED144* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A5630;
+    self->unk_0x2A8 = fn_80138A30(lbl_8053AAF8);
+    self->unk_0x2AC = 0;
+    self->unk_0x2B0 = -1;
+    self->unk_0x2B4 = 0;
+    fn_801ED974(&self->unk_0x2B6);
+    fn_80216178(&self->unk_0x2B8);
+    lbl_8053A160 = -1;
+    return self;
+}

@@ -65,6 +65,93 @@ static inline void setActorRect(UnkActorRect* self, f32 x, f32 y, s32 direction)
     self->mDirection = direction;
 }
 
+void fn_80216A8C(UnkActorRect* self) {
+    UnkAnim* anim;
+
+    clearRect(&self->mRect);
+    anim = &self->mActor->unk_0x340;
+    if (anim->mAnim == 2) {
+        if (anim->mIndex >= 3) {
+            switch (anim->mDirection) {
+                case 0:
+                    setActorRect(self, lbl_8053FC18, lbl_8053FC00, 0);
+                    break;
+                case 1:
+                    setActorRect(self, lbl_8053FC1C, lbl_8053FC00, 1);
+                    break;
+                case 2:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC18, 2);
+                    break;
+                case 3:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC1C, 3);
+                    break;
+            }
+        }
+    } else if (anim->mAnim == 3) {
+        if (anim->mIndex >= 1) {
+            switch (anim->mDirection) {
+                case 0:
+                    setActorRect(self, lbl_8053FC18, lbl_8053FC00, 0);
+                    break;
+                case 1:
+                    setActorRect(self, lbl_8053FC1C, lbl_8053FC00, 1);
+                    break;
+                case 2:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC18, 2);
+                    break;
+                case 3:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC1C, 3);
+                    break;
+            }
+        }
+    } else if (anim->mAnim == 6) {
+        if (anim->mIndex >= 2) {
+            switch (anim->mFrame) {
+                case 0x90:
+                case 0x9B:
+                case 0xA1:
+                    setActorRect(self, lbl_8053FC18, lbl_8053FC00, 0);
+                    break;
+                case 0x91:
+                case 0x9C:
+                case 0xA2:
+                    setActorRect(self, lbl_8053FC20, lbl_8053FC20, 2);
+                    break;
+                case 0x92:
+                case 0x9D:
+                case 0xA3:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC18, 2);
+                    break;
+                case 0x93:
+                case 0x9E:
+                case 0xA4:
+                    setActorRect(self, lbl_8053FC24, lbl_8053FC20, 1);
+                    break;
+                case 0x94:
+                case 0x97:
+                case 0xA5:
+                    setActorRect(self, lbl_8053FC1C, lbl_8053FC00, 1);
+                    break;
+                case 0x95:
+                case 0x98:
+                case 0xA6:
+                    setActorRect(self, lbl_8053FC24, lbl_8053FC24, 3);
+                    break;
+                case 0x96:
+                case 0x99:
+                case 0x9F:
+                    setActorRect(self, lbl_8053FC00, lbl_8053FC1C, 3);
+                    break;
+                case 0x8F:
+                case 0x9A:
+                case 0xA0:
+                    setActorRect(self, lbl_8053FC20, lbl_8053FC24, 0);
+                    break;
+            }
+        }
+    }
+}
+
 void fn_80217128(UnkActorRect* self) {
     self->mActor = NULL;
     self->mDirection = 0;

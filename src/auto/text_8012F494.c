@@ -10,7 +10,7 @@ typedef struct UnkList_80128398 {
 } UnkList_80128398;
 
 void fn_8012F494(UnkList_80128398* self) {
-    s32 i;
+    int i;
 
     self->mCount = 0;
     for (i = 0; i < 64; i++) {

@@ -158,6 +158,49 @@ typedef struct J3DNBTScaleInfo {
     /* 0x4 */ f32 mScale[3];
 } J3DNBTScaleInfo; /* size = 0x10 */
 
+typedef f32 Mtx[3][4];
+typedef f32 Mtx33[3][3];
+
+typedef struct J3DDrawMtxData {
+    /* 0x0 */ u16 mEntryNum;
+    /* 0x2 */ u16 mDrawFullWgtMtxNum;
+    /* 0x4 */ u8* mDrawMtxFlag;
+    /* 0x8 */ u16* mDrawMtxIndex;
+} J3DDrawMtxData; /* size = 0xC */
+
+typedef struct J3DJointTree {
+    /* 0x00 */ u8 unk_0x00[0x1C];
+    /* 0x1C */ u16 mJointNum;
+    /* 0x1E */ u16 mWEvlpMtxNum;
+    /* 0x20 */ u8 unk_0x20[0x14];
+    /* 0x34 */ J3DDrawMtxData mDrawMtxData;
+    /* 0x40 */ u8 unk_0x40[0x8];
+} J3DJointTree; /* size = 0x48 */
+
+typedef struct J3DModelData {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ J3DJointTree mJointTree;
+} J3DModelData; /* the rest isn't known yet */
+
+typedef struct J3DMtxBuffer {
+    /* 0x00 */ J3DJointTree* mJointTree;
+    /* 0x04 */ u8* mpScaleFlagArr;
+    /* 0x08 */ u8* mpEvlpScaleFlagArr;
+    /* 0x0C */ Mtx* mpAnmMtx;
+    /* 0x10 */ Mtx* mpWeightEvlpMtx;
+    /* 0x14 */ Mtx** mpDrawMtxArr[2];
+    /* 0x1C */ Mtx33** mpNrmMtxArr[2];
+    /* 0x24 */ Mtx33*** mpBumpMtxArr[2];
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ u32 mCurrentViewNo;
+    /* 0x34 */ Mtx* mpUserAnmMtx;
+} J3DMtxBuffer; /* size = 0x38 */
+
+extern Mtx* lbl_80539E20;   /* J3DMtxBuffer::sNoUseDrawMtxPtr */
+extern Mtx33* lbl_80539E24; /* J3DMtxBuffer::sNoUseNrmMtxPtr */
+
+void* fn_80084478(u32 size);                /* operator new[] */
+void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);

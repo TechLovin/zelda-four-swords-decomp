@@ -1254,8 +1254,6 @@ void fn_8042D144(void) {
 u8 fn_8042D7B8(void) {
     u8 i;
     u8 utmp8;
-    u8 dcTab;
-    u8 acTab;
 
     lbl_8053AE74->file += 2;
     utmp8 = *(lbl_8053AE74->file)++;
@@ -1266,15 +1264,13 @@ u8 fn_8042D7B8(void) {
     for (i = 0; i < 3; i++) {
         lbl_8053AE74->file++;
         utmp8 = *(lbl_8053AE74->file)++;
-        dcTab = (u8)(utmp8 >> 4);
-        acTab = (u8)(utmp8 & 15);
-        lbl_8053AE74->components[i].DCTableSelector = dcTab;
-        lbl_8053AE74->components[i].ACTableSelector = acTab;
+        lbl_8053AE74->components[i].DCTableSelector = (u8)(utmp8 >> 4);
+        lbl_8053AE74->components[i].ACTableSelector = (u8)(utmp8 & 15);
 
-        if ((lbl_8053AE74->validHuffmanTabs & (1 << dcTab)) == 0) {
+        if ((lbl_8053AE74->validHuffmanTabs & (1 << (utmp8 >> 4))) == 0) {
             return 15;
         }
-        if ((lbl_8053AE74->validHuffmanTabs & (1 << (acTab + 1))) == 0) {
+        if ((lbl_8053AE74->validHuffmanTabs & (1 << ((utmp8 & 15) + 1))) == 0) {
             return 15;
         }
     }

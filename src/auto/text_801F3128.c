@@ -48,10 +48,6 @@ static inline void Rect_GetCenter(const Rect* rect, Vec2f* center) {
     center->y = lbl_8053F74C * (rect->top - rect->bottom) + rect->bottom;
 }
 
-static inline f32 lerp(f32 a, f32 b, f32 t) {
-    return t * (a - b) + b;
-}
-
 void fn_801F3128(UnkActor* actor, Vec2f* center) {
     Rect moved;
 

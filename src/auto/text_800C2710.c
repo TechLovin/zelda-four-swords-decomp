@@ -2808,6 +2808,10 @@ void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
     block->mColorChanOffset = offset;
 }
 
+s32 fn_800DF3EC(void) {
+    return 0x5045584C;
+}
+
 u32 fn_800DF4BC(void) {
     return 'PEOP';
 }

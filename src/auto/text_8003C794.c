@@ -135,6 +135,12 @@ typedef struct UnkStruct_8003CE04 {
     /* 0x18 */ AudibleChannel* unk_0x18[1]; /* length unknown */
 } UnkStruct_8003CE04;
 
+typedef struct JAIAudible JAIAudible; /* its base class */
+
+static inline AudibleChannel* UnkAudible_getChannel(UnkStruct_8003CE04* self, s32 index) {
+    return self->unk_0x18[index];
+}
+
 typedef struct UnkAudienceMic {
     /* 0x00 */ Mtx mViewMtx;
 } UnkAudienceMic; // size 0x30
@@ -304,12 +310,13 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
 /* JAIAudience::calcPriority */
 u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
     u32 priorities[1];
+    AudibleChannel* channel;
     u32 minPriority;
     s32 i;
 
     if (!audible->mCalcPriority) {
         for (i = 0; i < self->mNumPlayers; i++) {
-            AudibleChannel* channel = audible->unk_0x18[i];
+            channel = audible->unk_0x18[i];
             if (channel != NULL) {
                 fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
                 channel->mDistance = fn_80047090(&channel->mRelPos);
@@ -320,7 +327,7 @@ u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
 
     minPriority = -1;
     for (i = 0; i < self->mNumPlayers; i++) {
-        AudibleChannel* channel = audible->unk_0x18[i];
+        channel = audible->unk_0x18[i];
         if (channel != NULL) {
             fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
             channel->mDistance = fn_80047090(&channel->mRelPos);

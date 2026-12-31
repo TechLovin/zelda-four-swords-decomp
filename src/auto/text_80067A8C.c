@@ -389,7 +389,22 @@ typedef struct GBABootInfo {
     /* 0x04 */ s32 paletteSpeed;
     /* 0x08 */ u8* programp;
     /* 0x0C */ s32 length;
-} GBABootInfo; /* first members only */
+    /* 0x10 */ u8* status;
+    /* 0x14 */ GBACallback callback;
+    /* 0x18 */ u8 readbuf[4];
+    /* 0x1C */ u8 unk_0x1C[4];
+    /* 0x20 */ s32 i;
+    /* 0x24 */ u32 start; /* OSGetTick() */
+    /* 0x28 */ s64 begin;
+    /* 0x30 */ s32 unk_0x30;
+    /* 0x34 */ s32 unk_0x34;
+    /* 0x38 */ s32 unk_0x38;
+    /* 0x3C */ u32 dummyWord[7];
+    /* 0x58 */ u32 keyA;
+    /* 0x5C */ s32 keyB;
+    /* 0x60 */ u32 initialCode;
+    /* 0x64 */ s32 unk_0x64;
+} GBABootInfo; /* size 0x68 */
 
 /* parameters of the DSP key task */
 typedef struct GBASecParam {
@@ -456,7 +471,6 @@ typedef struct GBAControlBlock {
     /* 0x38 */ void (*proc)(s32 chan);
     /* 0x3C */ u8 unk_0x3C[0x4];
     /* 0x40 */ GBABootInfo bootInfo;
-    /* 0x50 */ u8 unk_0x50[0x58];
     /* 0xA8 */ u8 task[0x50]; /* DSPTaskInfo */
     /* 0xF8 */ void* param;   /* DSP parameter block */
     /* 0xFC */ u8 unk_0xFC[0x4];

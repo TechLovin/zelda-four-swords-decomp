@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 /* Any class whose first virtual function is its destructor */
@@ -29,5 +30,31 @@ extern void* lbl_8053AF80;
 
 void fn_80459274(void* self);
 void dtor_80084580(void* ptr); /* operator delete */
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AF48* fn_80454CD8(UnkStruct_8053AF48* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804B1DA8;
+        fn_80459274(lbl_8053AF80);
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        delete self->unk_0x0C;
+        self->unk_0x0C = 0;
+        for (i = 0; i < 3; i++) {
+            delete self->unk_0x10[i];
+            self->unk_0x10[i] = 0;
+        }
+        lbl_8053AF48 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 #pragma cplusplus reset

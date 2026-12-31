@@ -302,6 +302,7 @@ extern "C" void fn_80031074(JASWaveArcLoadParams* params) {
     JASWaveArc* arc = params->mWaveArc;
 
     if (fn_8007ED6C(params->mEntryNum, params->mBase, 0, 0, 0, 0) != 0) {
+        arc->unk_0x5A--;
         if (loadSetup(arc, params->unk_0x0C)) {
             ((JASWaveArcVirtual*)arc)->onLoadDone();
         }

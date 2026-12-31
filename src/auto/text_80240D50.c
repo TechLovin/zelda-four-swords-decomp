@@ -10,3 +10,8 @@ typedef struct UnkActor_80240D50 {
 BOOL fn_80240D50(UnkActor_80240D50* self) {
     return self->unk_0x1240 == 0x4F;
 }
+
+BOOL fn_80240D64(UnkActor_80240D50* self) {
+    return self->unk_0x1240 == 0x4C || self->unk_0x1240 == 0x4D || self->unk_0x1240 == 0x4E;
+}
+

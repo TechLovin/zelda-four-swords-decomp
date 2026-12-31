@@ -40,18 +40,11 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 static inline void stepToward(f32* value, f32 target, f32 steps) {
-    if (steps < lbl_80539D44[0]) {
+    if (steps < FLT_EPSILON) {
         *value = target;
     } else {
         *value += lbl_8053FC38 / steps * (target - *value);
     }
-}
-
-static inline f32 approach(f32 from, f32 to, f32 steps) {
-    if (steps < lbl_80539D44[0]) {
-        return to;
-    }
-    return from + lbl_8053FC38 / steps * (to - from);
 }
 
 void fn_8021775C(UnkStruct_8021775C* self, f32 steps) {

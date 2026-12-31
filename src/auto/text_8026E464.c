@@ -26,3 +26,24 @@ typedef struct Unk_8026E464 {
     /* 0xB9 */ u8 unk_0xB9;
     /* 0xBA */ u8 unk_0xBA;
 } Unk_8026E464;
+
+void fn_8026E464(Unk_8026E464* self) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
+        self->unk_0x40[i] = self->unk_0x48[i];
+        self->unk_0x48[i] = 0;
+        self->unk_0x30[i] = 0;
+    }
+    for (i = 0; i < 80; i++) {
+        self->mPlayer->unk_0xEF0[i] = -1;
+    }
+    self->unk_0xB5 = self->unk_0xB4;
+    self->unk_0xB4 = 0;
+    self->unk_0xB6 = 0;
+    self->unk_0xB7 = 0;
+    self->unk_0xB8 = 0;
+    self->unk_0xB9 = 0;
+    self->unk_0xBA = 0;
+    self->unk_0xAC = 0;
+}

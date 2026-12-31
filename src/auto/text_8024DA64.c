@@ -88,3 +88,16 @@ public:
     /* 0x1240 */ s32 unk_0x1240;
 };
 
+extern "C" BOOL fn_8024DA64(UnkPlayer* self, s32 arg1, u8 arg2) {
+    if (self->unk_0x1240 != 0) {
+        return FALSE;
+    }
+    if (arg1 == 0xE8 && self->getMode() == 4 && self->getTurn() != self->getOrder()) {
+        self->unk_0x450 = 0x1C5;
+    } else if (arg1 >= 0) {
+        self->unk_0x450 = arg1;
+    }
+    self->unk_0xCA2 = arg2;
+    self->unk_0x456 = true;
+    return TRUE;
+}

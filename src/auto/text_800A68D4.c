@@ -1467,6 +1467,24 @@ J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
     return self;
 }
 
+extern u8 lbl_8049A34C[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_80499B48[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049A34C;
+        if (self != NULL) {
+            self->vtbl = lbl_80499B48;
+            if (self != NULL) {
+                self->vtbl = lbl_80499B5C;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 typedef struct J3DAnmKeyTableBase {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;

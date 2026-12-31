@@ -63,3 +63,28 @@ extern const f32 lbl_8053CCEC;
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
+
+void fn_80131984(UnkActor_80131AF0* self) {
+    self->unk_0x274 = (self->mParams >> 8) & 0xFF;
+    self->unk_0x270 = (self->mParams >> 16) & 0xFF;
+    self->unk_0x60 = lbl_8053CCE8;
+    self->unk_0x64 = lbl_8053CCE8;
+    self->unk_0x68 = lbl_8053CCD8;
+    self->unk_0x6C = lbl_8053CCEC;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = lbl_8053CCA0;
+    self->unk_0x84 = lbl_8053CCA0;
+    self->unk_0x88 = lbl_8053CCA0;
+    self->unk_0x8C = lbl_8053CCA0;
+    self->unk_0x108 = 0;
+    self->unk_0xB0 = 0x50303;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_80539F48, 1);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CCA0);
+    self->unk_0x284 = self->mPosX;
+    self->unk_0x288 = self->mPosY;
+    self->unk_0x28C = self->mPosZ;
+}

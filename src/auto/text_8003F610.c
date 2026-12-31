@@ -535,6 +535,18 @@ static inline void SetTimeoutAlarm(s64 timeout) {
     OSSetAlarm(&AlarmForTimeout_804B5878, timeout, AlarmHandlerForTimeout);
 }
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
+
+typedef struct DVDLowCommand {
+    /* 0x00 */ s32 cmd;
+    /* 0x04 */ void* addr;
+    /* 0x08 */ u32 length;
+    /* 0x0C */ u32 offset;
+    /* 0x10 */ DVDLowCallback callback;
+} DVDLowCommand; // size 0x14
+
+extern DVDLowCommand CommandList_804B5810[3];
+extern volatile u32 NextCommandNumber_8053A4E4;
+extern BOOL fn_80047A94(u32 offset, DVDLowCallback callback); // DVDLowSeek
 extern void fn_800490F0(void);           // stateGoToRetry
 extern void fn_80049058(u32 intType);    // cbForUnrecoveredErrorRetry
 
@@ -1447,6 +1459,32 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][1] = 0.0f;
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
+}
+
+BOOL fn_80047B54(DVDDiskID* diskID, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xA8000040;
+    regs[3] = 0;
+    regs[4] = sizeof(DVDDiskID);
+    regs[5] = (u32)diskID;
+    regs[6] = sizeof(DVDDiskID);
+    regs[7] = 3;
+    SetTimeoutAlarm(OSSecondsToTicks(10));
+    return TRUE;
+}
+
+BOOL DVDLowStopMotor(DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xE3000000;
+    regs[7] = 1;
+    SetTimeoutAlarm(OSSecondsToTicks(10));
+    return TRUE;
 }
 
 BOOL fn_80047C84(DVDLowCallback callback) {
@@ -2540,12 +2578,8 @@ static inline u32 getCurrentHalfLine(void) {
     return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
 }
 
-BOOL fn_8004D184(void) {
-    u32 hcount;
-    u32 vcount;
-
-    fn_8004D148(&hcount, &vcount);
-    return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw < lbl_8053A5B0->nhlines ? TRUE : FALSE;
+u32 fn_8004D184(void) {
+    return getCurrentHalfLine() < lbl_8053A5B0->nhlines ? 1 : 0;
 }
 
 u32 fn_8004D1EC(void) {

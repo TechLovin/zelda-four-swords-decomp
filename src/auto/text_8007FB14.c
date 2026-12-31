@@ -149,6 +149,12 @@ inline u32 JKRDecompExpandSize(const u8* src) {
     return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
 }
 
+/* Reads the header of a compressed file in the archive */
+inline void JKRReadExpandHeader(s32 entryNum, u32 offset, u8* header) {
+    fn_80080828(entryNum, header, 2, 0x20, NULL, 1, offset, NULL, NULL);
+    DCInvalidateRange(header, 0x20);
+}
+
 inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }
@@ -321,5 +327,31 @@ u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompr
             fn_8008A324(lbl_8045E228, 758, lbl_8053B6F8, lbl_8045E264);
             return 0;
     }
+}
+
+u32 fn_80080630(JKRDvdArchive* self, const void* resource) {
+    if (self->mExpandedSize == NULL) {
+        return ((JKRArchive*)self)->getResSize(resource);
+    }
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+    if (fileEntry == NULL) {
+        return -1;
+    }
+    if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x04)) {
+        return ((JKRArchive*)self)->getResSize(resource);
+    }
+    u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+    if (expandSize != 0) {
+        return expandSize;
+    }
+    u8 headerBuffer[0x40];
+    u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+    s32 entryNum = self->mEntryNum;
+    u32 dataOffset = self->mDataOffset;
+    fn_80080828(entryNum, header, 2, 0x20, NULL, 1, dataOffset + fileEntry->dataOffset, NULL, NULL);
+    DCInvalidateRange(header, 0x20);
+    expandSize = JKRDecompExpandSize(header);
+    ((JKRArchive*)self)->setExpandSize(fileEntry, expandSize);
+    return expandSize;
 }
 

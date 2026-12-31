@@ -209,8 +209,6 @@ extern "C" JAIStreamMgr* fn_80027020(JAIStreamMgr* self, u8 setInstance) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
-    JAISoundInfo* soundInfo;
-
     if (handle != 0 && handle->mSound != 0) {
         fn_80025784(handle->mSound);
     }
@@ -219,7 +217,7 @@ extern "C" s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* ha
         return 0;
     }
     JAIStream* stream = fn_800274B4(self);
-    soundInfo = lbl_8053A294;
+    JAISoundInfo* soundInfo = JAISoundInfo::getInstance();
     s32 category = -1;
     if (soundInfo != 0) {
         category = soundInfo->getCategory(id);

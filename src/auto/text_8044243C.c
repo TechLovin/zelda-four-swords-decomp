@@ -119,3 +119,33 @@ extern "C" Manager80442368* lbl_8053AEE0; /* the only instance */
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" Manager80442368* fn_8044243C(Manager80442368* self) {
+    self->mVtable = lbl_804B19F0;
+    lbl_8053AEE0 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_8048FAF0, 0x1100000, lbl_80529DEC.unk_0x20);
+
+    JUTFont* font = lbl_8053AD78->mFont;
+    ((J2DTextBox*)self->mScreen->search('Twt01'))->setFont(font);
+
+    self->unk_0x08 = new UnkPane();
+    fn_80402F04(self->unk_0x08, self->mScreen->search('Pwblk01'));
+
+    self->unk_0x0C = new UnkPane();
+    fn_80402F04(self->unk_0x0C, self->mScreen->search('Ndatag01'));
+
+    self->unk_0x08->mPane->setAlpha(0);
+    self->unk_0x08->unk_0x20[3] = 0;
+    fn_80402E08(self->unk_0x0C, lbl_80543D40, lbl_80543D44);
+    self->unk_0x0C->unk_0x20[1] = 0;
+
+    self->unk_0x10 = 0x16;
+    self->unk_0x14 = 0;
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+    return self;
+}
+#pragma cplusplus reset

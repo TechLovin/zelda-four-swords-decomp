@@ -58,6 +58,8 @@ typedef struct UnkSpriteDrawer_802FF3F0 {
 } UnkSpriteDrawer_802FF3F0;
 
 typedef struct UnkView_802FF3F0 {
+    void setScissor(const TBox2& box) { scissor = box; }
+
     /* 0x000 */ u8 pad_0x000[0x144];
     /* 0x144 */ UnkScissorBase_802FF3F0 scissor;
 } UnkView_802FF3F0;
@@ -126,7 +128,9 @@ void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
     if (self->useScissor && self->scissor.f.x != 0) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
-        TBox2 scissor(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
+        u32 height = getEfbHeight(lbl_8053A980);
+        u32 width = getFbWidth(lbl_8053A980);
+        TBox2 scissor(0, 0, width, height);
 
         setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }

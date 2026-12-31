@@ -833,6 +833,19 @@ void fn_80067DA8(__mem_pool_obj* pool, void* ptr) {
     }
 }
 
+int fn_800681EC(void) {
+    int result = 0;
+    FILE* file = &__files[0];
+
+    while (file != NULL) {
+        if (file->file_mode.file_kind != 0 && fn_8006A718(file) != 0) {
+            result = -1;
+        }
+        file = file->next_file_struct;
+    }
+    return result;
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 

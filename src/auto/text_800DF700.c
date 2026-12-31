@@ -559,6 +559,8 @@ extern u32 lbl_8053AA14;                              /* J3DShapeMtx::sTexMtxLoa
 void fn_800D32C0(f32 (*mtx)[4], u32 id);
 
 void fn_800BBF48(f32 (*mtx)[3], const Vec* scale); /* J3DScaleNrmMtx33 */
+void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale); /* J3DScaleNrmMtx */
+void fn_800BB7E8(f32 (*mtx)[4]);                   /* J3DCalcBBoardMtx */
 
 static inline f32 (*J3DSys_getModelDrawMtx(J3DSys* self, u16 index))[4] {
     return self->mModelDrawMtx[index];

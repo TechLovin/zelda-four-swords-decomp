@@ -725,6 +725,20 @@ extern "C" void fn_8009614C(J2DPane* self, const TBox2& bounds) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+/* J2DPane::search */
+extern "C" J2DPane* fn_800961C8(J2DPane* self, u64 tag) {
+    if (tag == self->mInfoTag) {
+        return self;
+    }
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        J2DPane* pane = iter->search(tag);
+        if (pane != 0) {
+            return pane;
+        }
+    }
+    return 0;
+}
+
 extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {
     self->mCullMode = cullMode;
     for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {

@@ -1399,14 +1399,17 @@ J3DIndTevStage* fn_800DEC78(J3DTevBlockPatched* block, u32 idx) {
 extern "C" void fn_800DEC8C(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColorS10* __restrict color) {
     block->mTevColor[idx] = *color;
 }
+#pragma cplusplus reset
 
 struct J3DGXColorS10* fn_800DECE4(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevColor[idx];
 }
 
+#pragma cplusplus on
 extern "C" void fn_800DECF8(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
+#pragma cplusplus reset
 
 struct J3DGXColor* fn_800DED50(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevKColor[idx];
@@ -1415,10 +1418,6 @@ struct J3DGXColor* fn_800DED50(J3DTevBlockPatched* block, u32 idx) {
 void fn_800DED64(J3DTevBlockPatched* block, u32 idx, u8 sel) {
     block->mTevKColorSel[idx] = sel;
 }
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 u32 fn_800DEE00(void) {
     return 'TGBC';

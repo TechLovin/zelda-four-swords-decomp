@@ -532,10 +532,10 @@ typedef struct J2DBlendInfo {
     /* 0x3 */ u8 mOp;
 } J2DBlendInfo; // size 0x4
 
-extern "C" const J2DBlendInfo lbl_8053BB18; /* j2dDefaultBlendInfo */
-extern "C" const u16 lbl_8053BB26;          /* j2dDefaultAlphaCmp */
+extern "C" J2DBlendInfo lbl_8053BB18; /* j2dDefaultBlendInfo */
+extern "C" const u16 lbl_8053BB26;    /* j2dDefaultAlphaCmp */
 
-static inline u16 J2DCalcAlphaCmp(u8 comp0, u8 op, u8 comp1) {
+static inline u16 J2DCalcAlphaCmp(s32 comp0, s32 op, s32 comp1) {
     return (comp0 << 5) | (op << 3) | comp1;
 }
 

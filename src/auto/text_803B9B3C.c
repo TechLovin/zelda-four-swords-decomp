@@ -23,3 +23,11 @@ typedef struct UnkThreadOwner {
 BOOL fn_8004377C(OSMutex* mutex); // OSTryLockMutex
 void fn_80043644(OSMutex* mutex); // OSUnlockMutex
 void fn_8004392C(OSCond* cond);   // OSSignalCond
+
+void fn_803B9B3C(UnkThreadOwner* self) {
+    if (fn_8004377C(&self->mMutex)) {
+        self->unk_0x1FCC = 2;
+        fn_80043644(&self->mMutex);
+        fn_8004392C(&self->mCond);
+    }
+}

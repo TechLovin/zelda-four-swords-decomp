@@ -43,3 +43,24 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
+
+BOOL fn_804317AC(UnkSelectWindow* self) {
+    if (self->unk_0xEC != 0) {
+        self->unk_0xE8++;
+        if (self->unk_0xE8 < 10) {
+            s32 remaining = 10 - self->unk_0xE8;
+
+            fn_80402E08(self->unk_0x0C, 0.0f, -500.0f * (f32)(remaining * remaining) / 100.0f + 20.0f);
+        } else {
+            s32 remaining = 13 - self->unk_0xE8;
+
+            fn_80402E08(self->unk_0x0C, 0.0f, 20.0f * (f32)(remaining * remaining) / 9.0f);
+            if (self->unk_0xE8 >= 13) {
+                self->unk_0xE8 = (s32)(11.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 10;
+                self->unk_0x0C->mFrame = 0;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}

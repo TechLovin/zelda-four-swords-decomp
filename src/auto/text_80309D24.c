@@ -110,6 +110,13 @@ u8 fn_8030A258(UnkStruct_8030ABFC* self, s32 port) {
     return lbl_8053ACE4[port];
 }
 
+BOOL fn_8030A2E4(UnkStruct_8030ABFC* self, s32 port) {
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    return self->unk_0xDC[port] < 3;
+}
+
 u8 fn_8030A308(UnkStruct_8030ABFC* self, s32 port) {
     if (port == PORT_NONE) {
         return FALSE;

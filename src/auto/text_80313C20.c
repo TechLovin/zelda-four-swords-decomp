@@ -6,13 +6,17 @@
 
 #pragma cplusplus on
 
+static inline void setVec3f(const f32* src, f32* dst) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
+    f32 z = src[2];
+
+    dst[2] = z;
+    *(__vec2x32float__*)dst = xy;
+}
+
 struct TVec3f {
     TVec3f(const TVec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 z_ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = z_;
+        setVec3f(&other.x, &x);
     }
 
     f32 x;
@@ -68,4 +72,32 @@ u8 fn_80388CAC(s32 player, s32 id);
 u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80313C20(UnkActor* self) {
+    Rect rect(self->unk_0x060);
+    rect.move(self->mPos.x, self->mPos.y);
+
+    if (self->mState != 1) {
+        fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
+
+        s32 player = fn_8022FD8C(self->mId);
+        if (player >= 0 && fn_802300EC(player) && fn_80230CFC(player) == 3) {
+            s32 message = self->mMessage;
+
+            if (fn_8038AD24(player, message, self->mId, self->mLayer, self->mPos, 0x220)) {
+                self->mPlayerIndex = player;
+                self->mMessage = message;
+                self->mState = 1;
+            }
+        }
+    } else {
+        fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_80388CAC(self->mPlayerIndex, self->mId)) {
+            self->mPlayerIndex = -1;
+            self->mState = 0;
+        }
+    }
+}
 #pragma cplusplus reset

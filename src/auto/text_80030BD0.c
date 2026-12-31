@@ -537,6 +537,17 @@ extern "C" void fn_80031358(JASWaveArc* self, const char* fileName) {
     }
     setEntryNum(self, entryNum);
 }
+
+extern "C" JASDisposer* fn_8003143C(JASDisposer* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491B28;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 
 #pragma cplusplus reset

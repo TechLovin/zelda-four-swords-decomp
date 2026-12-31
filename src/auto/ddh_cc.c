@@ -309,6 +309,8 @@ extern VIRetraceCallback lbl_8053A57C;
 extern void (*lbl_8053A550)(void);
 
 // MetroTRK debugger, DDH (EXI2) communication
+#pragma use_lmw_stmw on
+
 typedef struct CircleBuffer {
     /* 0x00 */ u8* readPtr;
     /* 0x04 */ u8* writePtr;

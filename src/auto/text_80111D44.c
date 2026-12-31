@@ -35,6 +35,29 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
+}
+
+void fn_80111D44(UnkActor_80111D44* self) {
+    UnkClass_8011921C* manager = fn_8011921C();
+    UnkActor_80111D44** it = fn_8011871C(manager, manager->mBegin, 'DMGL');
+
+    if (it != fn_8011921C()->mEnd) {
+        Vec3f_copy(&self->unk_0x27C, &(*it)->mPos);
+    }
+
+    it = fn_8011921C()->mBegin;
+    do {
+        it = fn_8011871C(fn_8011921C(), it, 'DMMD');
+        if (it == fn_8011921C()->mEnd) {
+            break;
+        }
+        if ((*it)->unk_0x234 < 6) {
+            Vec3f_copy(&self->unk_0x288[(*it)->unk_0x234], &(*it)->mPos);
+            ++it;
+        }
+    } while (it != fn_8011921C()->mEnd);
+
+    Vec3f_copy(&self->unk_0x2D0, &self->mPos);
 }

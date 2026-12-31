@@ -79,7 +79,7 @@ struct UnkScene {
     /* 0x131DF */ u8 unk_0x131DF[0x10];
 
     const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
-    int getRoom(int x, int y) const { return unk_0x60[y][x]; }
+    int getRoom(int y, int x) const { return unk_0x60[y][x]; }
 };
 
 static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {

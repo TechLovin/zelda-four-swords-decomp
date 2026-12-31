@@ -51,3 +51,20 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+void fn_801E2004(UnkActor* self) {
+    s32 layer;
+    UnkScene* scene;
+    const UnkBox* box;
+
+    fn_801F7AB8(fn_801F856C(), self->unk_0x1A0, self->unk_0x198);
+    layer = self->mLayer;
+    scene = fn_802D6A9C();
+    if (layer < 8) {
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
+    }
+    self->mPos.x = box->left - lbl_8053F4A4;
+    Vec2f_set(&self->unk_0x2C4, self->mPos.x, self->mPos.y);
+}

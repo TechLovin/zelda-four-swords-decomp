@@ -136,39 +136,37 @@ static inline u8 JSUHeapTree_removeChild(JSUHeapTree* self, JSUHeapTree* child) 
 }
 
 /* JKRHeap::~JKRHeap */
-extern "C" void* fn_80083660(void* self, s16 flag) {
-    JKRHeap* heap = (JKRHeap*)self;
-
-    if (heap != 0) {
-        *(void**)heap = lbl_80498E98;
-        fn_80087298(heap->mChildTree.getParent(), &heap->mChildTree);
+extern "C" JKRHeap* fn_80083660(JKRHeap* self, s16 flag) {
+    if (self != 0) {
+        *(void**)self = lbl_80498E98;
+        JSUHeapTree_removeChild(self->mChildTree.getParent(), &self->mChildTree);
 
         JSUHeapTree* nextRootHeap = lbl_8053A8B0->mChildTree.getFirstChild();
 
-        if (lbl_8053A8AC == heap) {
+        if (lbl_8053A8AC == self) {
             lbl_8053A8AC = nextRootHeap == 0 ? lbl_8053A8B0 : nextRootHeap->getObject();
         }
-        if (lbl_8053A8A8 == heap) {
+        if (lbl_8053A8A8 == self) {
             lbl_8053A8A8 = nextRootHeap == 0 ? lbl_8053A8B0 : nextRootHeap->getObject();
         }
 
-        if (&heap->mDisposerList != 0) {
-            fn_80086EDC(&heap->mDisposerList, 0);
+        if (&self->mDisposerList != 0) {
+            fn_80086EDC(&self->mDisposerList, 0);
         }
-        if (&heap->mChildTree != 0) {
-            if ((JSUPtrLink*)&heap->mChildTree != 0) {
-                fn_80086E44(&heap->mChildTree, 0);
+        if (&self->mChildTree != 0) {
+            if ((JSUPtrLink*)&self->mChildTree != 0) {
+                fn_80086E44(&self->mChildTree, 0);
             }
-            if ((JSUPtrList*)&heap->mChildTree != 0) {
-                fn_80086EDC(&heap->mChildTree, 0);
+            if ((JSUPtrList*)&self->mChildTree != 0) {
+                fn_80086EDC(&self->mChildTree, 0);
             }
         }
-        fn_8007E75C(heap, 0);
+        fn_8007E75C(self, 0);
         if (flag > 0) {
-            dtor_80084580(heap);
+            dtor_80084580(self);
         }
     }
-    return heap;
+    return self;
 }
 
 extern "C" BOOL fn_80083774(char** memory, u32* size, int maxHeaps) {

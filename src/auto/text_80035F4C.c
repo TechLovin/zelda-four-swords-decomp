@@ -190,12 +190,54 @@ static inline void freeTrack(JASTrack* track) {
 extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */
 
 void fn_80033394(void);
+u8 fn_8003607C(JASSeqReader* reader) {
+    u16 count;
+
+    if (reader->mStackDepth == 0) {
+        return FALSE;
+    }
+    count = reader->mLoopTimer[reader->mStackDepth - 1];
+    if (count != 0) {
+        count--;
+    }
+    if (count == 0) {
+        reader->mStackDepth--;
+        return TRUE;
+    }
+    reader->mLoopTimer[reader->mStackDepth - 1] = count;
+    reader->mCurPos = reader->mReturnAddr[reader->mStackDepth - 1];
+    return TRUE;
+}
+
 u8 fn_800360E8(JASSeqReader* reader) {
     if (reader->mStackDepth == 0) {
         return FALSE;
     }
     reader->mCurPos = reader->mReturnAddr[--reader->mStackDepth];
     return TRUE;
+}
+
+u32 fn_8003611C(JASSeqReader* reader) {
+    s32 i;
+    u32 value = JASSeqReader_readByte(reader);
+
+    if (!(value & 0x80)) {
+        return value;
+    }
+    value &= 0x7F;
+    for (i = 0;; i++) {
+        u32 byte;
+
+        if (i > 2) {
+            return 0;
+        }
+        byte = JASSeqReader_readByte(reader);
+        value = (value << 7) | (byte & 0x7F);
+        if (!(byte & 0x80)) {
+            break;
+        }
+    }
+    return value;
 }
 
 void fn_80036750(JASTrack* track) {

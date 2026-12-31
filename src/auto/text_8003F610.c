@@ -8728,7 +8728,15 @@ void fn_8005BA68(void) {
 }
 
 void fn_8005BBD4(void) {
-    fn_8005BA68();
+    if (__GXData->abtWaitPECopy && fn_8005A45C() != NULL) {
+        __GXAbortWaitPECopyDone();
+    }
+
+    __PIRegs[6] = 1;
+    __GXAbortWait(50);
+    __PIRegs[6] = 0;
+    __GXAbortWait(5);
+
     fn_8005A300();
 }
 
@@ -9145,6 +9153,7 @@ void fn_8005CDF4(s32 gamma) {
 void fn_8005CE08(void* dest, u8 clear) {
     u32 reg;
     u32 tempPeCtrl;
+    u32 phyAddr;
     u8 changePeCtrl;
 
     if (clear) {
@@ -9171,8 +9180,9 @@ void fn_8005CE08(void* dest, u8 clear) {
     GX_WRITE_BP_REG(__GXData->cpDispSize);
     GX_WRITE_BP_REG(__GXData->cpDispStride);
 
+    phyAddr = (u32)dest & 0x3FFFFFFF;
     reg = 0;
-    SET_REG_FIELD(reg, 21, 0, (u32)dest >> 5);
+    SET_REG_FIELD(reg, 21, 0, phyAddr >> 5);
     SET_REG_FIELD(reg, 8, 24, 0x4B);
     GX_WRITE_BP_REG(reg);
 
@@ -11284,19 +11294,19 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
 }
 
 #pragma dont_inline on
-s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply, BOOL read) {
+s32 fn_800632E0(u32 handle, u8* data, u32* count, s32* ioResult, BOOL needReply, BOOL read) {
     CommandAccessFileRequest request;
     s32 error;
     s32 replyBufferId;
     TRKBuffer* replyBuffer;
     s32 bufferId;
     TRKBuffer* buffer;
-    u32 replyLength;
+    s32 length;
+    u32 position;
     u8 replyIOResult;
+    u32 replyLength;
     u8 commandID;
     BOOL done;
-    u32 position;
-    s32 length;
 
     if (data == NULL || *count == 0) {
         return DS_ParameterError;

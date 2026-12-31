@@ -48,6 +48,7 @@ static inline s32 remapIndex(s32 index) {
     return index;
 }
 
-s32 fn_8037E9F4(s32 index) {
+extern "C" s32 fn_8037E9F4(s32 index) {
     return fn_80390850(lbl_8053AD78->unk_0x114[remapIndex(index)]);
 }
+#pragma cplusplus reset

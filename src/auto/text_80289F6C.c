@@ -57,4 +57,57 @@ extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const char* lbl_8053A198;
 }
+
+/* length in tiles */
+static inline s32 getLength(const UnkStruct_80289F6C* self) {
+    return (self->unk_0x090.raw >> 7) & 0x1F;
+}
+
+/* 0, 1: along unk_0x23C; 2, 3: along unk_0x238 */
+static inline s32 getDirection(const UnkStruct_80289F6C* self) {
+    return (self->unk_0x090.raw >> 12) & 0x1F;
+}
+
+static inline s32 getParam17(const UnkStruct_80289F6C* self) {
+    return (self->unk_0x090.raw >> 17) & 0x1F;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
+    if (self->unk_0x090.bits.length == 0) {
+        self->unk_0x090.raw |= 1 << 7;
+    }
+    if (self->unk_0x090.bits.unk_10 == 0) {
+        self->unk_0x090.raw |= 1 << 17;
+    }
+
+    self->unk_0x240 = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8053A198);
+    self->unk_0x108 = 0;
+
+    switch (self->unk_0x090.bits.direction) {
+    case 0:
+        break;
+    case 1:
+        self->unk_0x00C += 16.0f;
+        break;
+    case 2:
+        break;
+    case 3:
+        self->unk_0x010 += 16.0f;
+        break;
+    }
+
+    if (self->unk_0x090.bits.direction < 2) {
+        self->unk_0x238 = 0.0f;
+        self->unk_0x23C = 16.0f * self->unk_0x090.bits.length;
+    } else {
+        self->unk_0x238 = 16.0f * self->unk_0x090.bits.length;
+        self->unk_0x23C = 0.0f;
+    }
+
+    self->unk_0x230 = self->unk_0x238 / self->unk_0x240->width;
+    self->unk_0x234 = self->unk_0x23C / self->unk_0x240->height;
+    self->unk_0x244 = 0;
+}
 #pragma cplusplus reset

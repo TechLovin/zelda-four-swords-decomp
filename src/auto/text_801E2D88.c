@@ -46,3 +46,29 @@ static inline void Rect_copy(Rect* self, const Rect* other) {
     self->right = other->right;
     self->bottom = other->bottom;
 }
+
+void fn_801E2D88(UnkActor_801E2D88* self) {
+    switch (self->unk_0x248) {
+        case 0:
+        case 14:
+            Rect_set(&self->unk_0x60, lbl_8053F4E0, lbl_8053F4E0, lbl_8053F4D8, lbl_8053F4D8);
+            Rect_copy(&self->unk_0x70, &self->unk_0x60);
+            break;
+        case 12:
+            Rect_set(&self->unk_0x60, lbl_8053F4EC, lbl_8053F4EC, lbl_8053F4D0, lbl_8053F4D0);
+            Rect_set(&self->unk_0x70, lbl_8053F4EC, lbl_8053F4F0, lbl_8053F4D0, lbl_8053F4D0);
+            break;
+        default:
+            if (fn_801E1DB4(self)) {
+                Rect_set(&self->unk_0x60, lbl_8053F4F4, lbl_8053F4F8, lbl_8053F4FC, lbl_8053F500);
+            } else {
+                Rect_set(&self->unk_0x60, lbl_8053F4EC, lbl_8053F504, lbl_8053F4D0, lbl_8053F500);
+            }
+            if (fn_801D0DD4(self)) {
+                self->unk_0x60.top += lbl_8053F500;
+                self->unk_0x60.bottom += lbl_8053F500;
+            }
+            Rect_copy(&self->unk_0x70, &self->unk_0x60);
+            break;
+    }
+}

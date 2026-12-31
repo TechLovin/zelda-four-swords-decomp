@@ -471,7 +471,7 @@ public:
     /* 0x9C */ virtual void unkVirtual_0x9C();
     /* 0xA0 */ virtual void unkVirtual_0xA0();
     /* 0xA4 */ virtual void unkVirtual_0xA4();
-    /* 0xA8 */ virtual void unkVirtual_0xA8();
+    /* 0xA8 */ virtual bool setBlackWhite(JUTColor black, JUTColor white);
     /* 0xAC */ virtual void unkVirtual_0xAC();
     /* 0xB0 */ virtual void unkVirtual_0xB0();
     /* 0xB4 */ virtual void unkVirtual_0xB4();
@@ -934,8 +934,8 @@ void fn_800A3D28(void) {
 }
 
 #pragma cplusplus on
-extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor white) {
-    if (black == 0 && white == 0xFFFFFFFF) {
+extern "C" bool fn_800A3EC0(const J2DWindowEx* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
+    if (*black == 0 && *white == 0xFFFFFFFF) {
         return true;
     }
     for (int i = 0; i < 4; i++) {
@@ -968,10 +968,15 @@ extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
 
 extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
     self->mAlpha = alpha;
-    for (u8 i = 0; i < 4; i++) {
-        J2DWindowEx::setMaterialAlpha(self->mFrameMaterial[i], alpha);
+    for (u32 i = 0; i < 4; i++) {
+        J2DMaterial* material = self->mFrameMaterial[i];
+        if (material != NULL && material->getColorBlock() != NULL) {
+            material->getColorBlock()->getMatColor(0)->a = alpha;
+        }
     }
-    J2DWindowEx::setMaterialAlpha(self->mContentsMaterial, alpha);
+    if (self->mContentsMaterial != NULL && self->mContentsMaterial->getColorBlock() != NULL) {
+        self->mContentsMaterial->getColorBlock()->getMatColor(0)->a = alpha;
+    }
 }
 
 #pragma cplusplus reset

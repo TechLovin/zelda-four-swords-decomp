@@ -54,12 +54,15 @@ u8 fn_803798D0(UnkActor_80379A90* self);
 void fn_80379A90(UnkActor_80379A90* self);
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+/* Vec3f with x and y as a paired single */
+struct Vec3fPair {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+};
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;
+    dst->z = src->z;
 }
 
 /* Whether the actor touches a wall; its position is left unchanged. */
@@ -74,4 +77,43 @@ static inline bool isTouchingWall(UnkActor_80379A90* self) {
     }
     Vec3f_copy(&self->mPos, &pos);
     return result;
+}
+
+void fn_80379A90(UnkActor_80379A90* self) {
+    bool isTouching;
+    u8 index;
+    UnkRect rect;
+    Vec3f pos;
+
+    if (self->unk_0x234 == 0 || self->unkVirtual_0x34()) {
+        switch (self->unk_0x230) {
+            case 0:
+                if (!fn_803798D0(self)) {
+                    return;
+                }
+                break;
+            case 1:
+                Vec3f_copy(&pos, &self->mPos);
+                isTouching = false;
+                if (fn_801F2618(self, 0, 0)) {
+                    isTouching = true;
+                }
+                Vec3f_copy(&self->mPos, &pos);
+                if (!isTouching) {
+                    return;
+                }
+                break;
+        }
+
+        index = (self->mDirection & 3) + self->unk_0x230 * 4;
+        rect.left = lbl_80475340[index].left;
+        rect.top = lbl_80475340[index].top;
+        rect.right = lbl_80475340[index].right;
+        rect.bottom = lbl_80475340[index].bottom;
+        rect.left += self->mPos.x;
+        rect.top += self->mPos.y;
+        rect.right += self->mPos.x;
+        rect.bottom += self->mPos.y;
+        fn_80239914(&rect, self->mLayer, self->mId);
+    }
 }

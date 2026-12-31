@@ -679,15 +679,18 @@ typedef struct J2DIndTexMtx : public J2DIndTexMtxInfo {
     J2DIndTexMtx(const J2DIndTexMtxInfo& info) { J2DIndTexMtxInfo::operator=(info); }
 } J2DIndTexMtx;
 
-typedef struct J2DIndTexCoordScale {
+typedef struct J2DIndTexCoordScaleInfo {
     /* 0x0 */ u8 mScaleS;
     /* 0x1 */ u8 mScaleT;
 
-    J2DIndTexCoordScale& operator=(const J2DIndTexCoordScale& other) {
+    J2DIndTexCoordScaleInfo& operator=(const J2DIndTexCoordScaleInfo& other) {
         mScaleS = other.mScaleS;
         mScaleT = other.mScaleT;
         return *this;
     }
+} J2DIndTexCoordScaleInfo;
+
+typedef struct J2DIndTexCoordScale : public J2DIndTexCoordScaleInfo {
 } J2DIndTexCoordScale;
 
 /* The indirect texture part of a material */

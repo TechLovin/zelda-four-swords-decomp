@@ -214,7 +214,7 @@ public:
     /* 0x90 */ virtual const J2DAnmTransform* animationPane(const J2DAnmTransform* transform);
 
     /* 0x04 */ u16 unk_0x04;
-    /* 0x06 */ u8 unk_0x06[0x10 - 0x06];
+    /* 0x08 */ u32 mKind;
     /* 0x10 */ u64 mInfoTag;
     /* 0x18 */ u64 mUserInfoTag;
     /* 0x20 */ TBox2 mBounds;

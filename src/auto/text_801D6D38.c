@@ -40,7 +40,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    x = lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    return x;
 }
 
 static inline void Vec2f_Set(Vec2f* v, f32 x, f32 y) {
@@ -68,4 +69,23 @@ static inline void Vec2f_Normalize(Vec2f* v) {
         return;
     }
     Vec2f_Scale(v, invSqrt(lengthSq));
+}
+
+void fn_801D6D38(UnkStruct_801D6D38* self, const Vec2f* direction) {
+    f32 x = direction->x;
+    f32 y = direction->y;
+    f32 length = x * x + y * y;
+
+    if (length <= lbl_8053F158 * lbl_80539D44[0]) {
+        x = lbl_8053F150;
+        y = lbl_8053F15C;
+    } else if (!(length <= lbl_8053F158 * lbl_80539D44[0])) {
+        length = invSqrt(length);
+        x *= length;
+        y *= length;
+    }
+    x *= lbl_8053F168;
+    y *= lbl_8053F168;
+    fn_801E4AB0(&self->unk_0x00, 60, 0x2000, x);
+    fn_801E4AB0(&self->unk_0x14, 60, 0x2000, y);
 }

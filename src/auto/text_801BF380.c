@@ -53,7 +53,11 @@ static inline f32 angleToDegrees(s16 angle) {
 void fn_801BF380(UnkActor* self) {
     self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x1B, 0, self->unk_0x094, NULL, NULL, 1, lbl_8053ED00);
     if (self->mEmitter != NULL) {
-        fn_8013CB44(self->mEmitter, &self->mPos, 0, self->unk_0x24C < 2 ? self->unk_0x094 : 1, 1);
+        s32 arg3 = 1;
+        if (self->unk_0x24C < 2) {
+            arg3 = self->unk_0x094;
+        }
+        fn_8013CB44(self->mEmitter, &self->mPos, 0, arg3, 1);
         fn_8013CAA4(self->mEmitter, lbl_8053ED08 * angleToDegrees(atan2Angle(self->unk_0x03C, self->unk_0x040)));
     }
 }

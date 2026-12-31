@@ -20,3 +20,18 @@ extern void* lbl_804AF72C[];
 
 void* dtor_800788C0(void* self, s16 flag);
 void dtor_80084580(void* ptr);
+
+UnkObject_803972A4* fn_803972A4(UnkObject_803972A4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF72C;
+        if (&self->unk_0x38 != NULL) {
+            self->unk_0x38.vtable = lbl_804AF6E4;
+            dtor_800788C0(&self->unk_0x38, 0);
+        }
+        dtor_800788C0(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

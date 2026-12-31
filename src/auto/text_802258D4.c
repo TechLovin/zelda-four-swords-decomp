@@ -93,11 +93,20 @@ static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer
 
 static inline u16 remapAttribute(u16 attribute) {
     if (attribute == 0) {
-        attribute = 2;
+        return 2;
     } else if (attribute == 0x61) {
-        attribute = 0;
+        return 0;
     }
     return attribute;
+}
+
+static inline u8 isLayerRemapped(int layer) {
+    UnkScene* self = fn_802D6A9C();
+    return self->unk_0x131DF[layer];
+}
+
+static inline int getCurrentRoom() {
+    return fn_802D6A9C()->unk_0x60[fn_802D6A9C()->unk_0x18][fn_802D6A9C()->unk_0x14];
 }
 
 static inline u16 getTileAttribute(UnkVec2_80226AE0* pos, int layer) {
@@ -126,4 +135,8 @@ static inline s32 isInTable(const u16* table, u16 tile) {
         }
     }
     return result;
+}
+
+s32 fn_802258D4(UnkVec2_80226AE0* pos, s32 layer) {
+    return isInTable(lbl_8046AAC8, getTileAttribute(pos, layer));
 }

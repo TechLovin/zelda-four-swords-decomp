@@ -12,4 +12,8 @@ typedef struct UnkActor {
 extern const f32 lbl_8053F748;
 
 void* fn_801F856C(void);
-s32 fn_801F7F58(void* manager, UnkActor* actor, f32 range, u32* types, s32 id);
+s32 fn_801F7F58(void* manager, UnkActor* actor, u32* types, s32 id, f32 range);
+
+s32 fn_801F26CC(UnkActor* self, u32* types) {
+    return fn_801F7F58(fn_801F856C(), self, types, self->unk_0x198, lbl_8053F748);
+}

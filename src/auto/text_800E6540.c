@@ -878,8 +878,7 @@ void fn_800E6730(JPAEmitterWorkData* work) {
     fn_8005EBC4(2, env);
 }
 
-#pragma cplusplus on
-extern "C" void fn_800E67B4(JPAEmitterWorkData* work) {
+void fn_800E67B4(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor prm = emitter->mPrmClr;
     GXColor env = emitter->mEnvClr;
@@ -894,7 +893,7 @@ extern "C" void fn_800E67B4(JPAEmitterWorkData* work) {
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }
-#pragma cplusplus reset
+
 void fn_800E68CC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor prm = emitter->mPrmClr;

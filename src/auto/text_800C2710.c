@@ -134,6 +134,8 @@ typedef struct J3DTevBlock1 {
     /* 0x4 */ u32 mTexNoOffset;
     /* 0x8 */ u16 mTexNo[1];
     /* 0xA */ J3DTevOrder mTevOrder[1];
+    /* 0xE */ J3DTevStage mTevStage[1];
+    /* 0x18 */ J3DIndTevStage mIndTevStage[1];
 } J3DTevBlock1;
 
 typedef struct J3DTevBlock2 {

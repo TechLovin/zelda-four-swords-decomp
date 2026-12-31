@@ -30,6 +30,11 @@ s32 fn_80033D80(s32 unused, void* obj) {
     return fn_800360E8(obj) ? 0 : 0;
 }
 
+s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
+    obj[1] = obj[0] + args[0];
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

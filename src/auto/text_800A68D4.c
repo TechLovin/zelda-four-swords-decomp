@@ -598,6 +598,10 @@ u16 fn_800AE6E8(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0xC);
 }
 
+J2DGXColor* fn_800AE794(J2DTevBlock4* self, u32 index) {
+    return &self->mTevKColor[index];
+}
+
 void fn_800AE7D8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x3E) = arg1;
 }

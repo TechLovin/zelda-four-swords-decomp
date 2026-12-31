@@ -1365,9 +1365,12 @@ s32 fn_800A1E80(void) {
     return 0;
 }
 
-void fn_800A1E88(void* self, const void* font) {
-    fn_800963B0(self, font);
+#pragma cplusplus on
+/* J2DWindow::isUsed(const ResFONT*) */
+extern "C" bool fn_800A1E88(J2DWindow* self, const ResFONT* font) {
+    return fn_800963B0(self, font);
 }
+#pragma cplusplus reset
 
 void fn_800A1EA8(void) {
 

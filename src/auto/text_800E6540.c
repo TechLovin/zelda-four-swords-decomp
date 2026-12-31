@@ -1808,6 +1808,7 @@ void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* p
     }
 }
 
+#pragma dont_inline on
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx mtx;
 
@@ -1815,7 +1816,7 @@ void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     fn_800468F8(work->mEmitter->mGlobalRot, mtx, work->mGlobalRot);
     fn_80046ED8(work->mGlobalRot, &work->mEmitter->mLocalDir, &work->mGlobalEmtrDir);
 }
-
+#pragma dont_inline reset
 JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr) {
     if (data->mVersion == '2-10') {
         fn_800F3398(self, data, resMgr);

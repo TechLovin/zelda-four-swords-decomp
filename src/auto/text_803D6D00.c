@@ -22,3 +22,12 @@ typedef struct UnkStruct_8053ADC8 {
 extern UnkClass_8053AED0* lbl_8053AED0;
 extern UnkStruct_8053ADC8* lbl_8053ADC8;
 
+void fn_803D6D00(UnkStruct_803D6D00* self) {
+    if (self->unk_0x240 != 0xFF) {
+        lbl_8053AED0->unk_0x256 = self->unk_0x240;
+    }
+    if (self->mState == 6) {
+        lbl_8053ADC8->unk_0x20 = 1;
+        lbl_8053ADC8->unk_0x21 = 3;
+    }
+}

@@ -70,12 +70,12 @@ struct TVec3f {
         copy(&other.x, &x);
     }
     static inline void copy(const f32* src, f32* dst) {
-        const f32* s = src;
-        f32* d = dst;
-        f32 z = s[2];
-        __vec2x32float__ xy = *(const __vec2x32float__*)s;
-        d[2] = z;
+        const register f32* s = src;
+        register f32* d = dst;
+        register __vec2x32float__ xy = *(const __vec2x32float__*)s;
+        register f32 z = s[2];
         *(__vec2x32float__*)d = xy;
+        d[2] = z;
     }
 
     f32 x;

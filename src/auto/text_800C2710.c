@@ -5106,6 +5106,15 @@ void fn_800DE650(J3DTevBlock2* __restrict block, u32 idx, const J3DTevStage* __r
     block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
 }
 
+void fn_800DE68C(J3DTevBlock2* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+
 J3DTevStage* fn_800DE6C8(J3DTevBlock2* block, u32 idx) {
     return &block->mTevStage[idx];
 }

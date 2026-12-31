@@ -670,6 +670,13 @@ void fn_8004395C(void) {
     lbl_8053A450 = TRUE;
 }
 
+void fn_80043CA8(s32 arg0, s32 arg1) {
+    extern s32 lbl_8053A448;
+    extern s32 lbl_8053A44C;
+    lbl_8053A448 = arg0;
+    lbl_8053A44C = arg1;
+}
+
 void fn_800450A8(void) {
 
 }
@@ -1273,6 +1280,23 @@ s32 fn_800568E4(s32 chan, void* workArea, CARDCallback detachCallback) {
         return result;
     }
     return fn_80053480(chan);
+}
+
+void fn_8005692C(s32 chan, s32 result) {
+    CARDControl* card;
+    BOOL enabled;
+
+    card = &lbl_804B5BA0[chan];
+    enabled = OSDisableInterrupts();
+    if (card->attached) {
+        fn_80072384(chan, NULL);
+        fn_800727B4(chan);
+        fn_8004061C(&card->alarm);
+        card->attached = FALSE;
+        card->result = result;
+        card->mountStep = 0;
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 s32 fn_8005A44C(void) {

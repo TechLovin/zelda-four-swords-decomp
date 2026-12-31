@@ -985,6 +985,7 @@ extern void* lbl_8049A9E0[]; /* its base class's vtable, derived from J3DAnmTran
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_8049A9BC[]; /* J3DAnmTextureSRTKey vtable */
 extern void* lbl_8049AA08[]; /* J3DAnmBase vtable */
+extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
 extern const GXColor lbl_8053BBA8; /* j3dDefaultColInfo */
 extern const GXColor lbl_8053BBAC; /* j3dDefaultAmbInfo */
 extern const GXColor lbl_8053BC70;

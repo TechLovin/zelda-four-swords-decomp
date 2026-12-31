@@ -758,6 +758,46 @@ void fn_8008EC50(JUTProcBarTime* self) {
     self->unk_0x0C = 0;
 }
 
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+JUTProcBar* fn_8008EC64(void) {
+    if (lbl_8053A968 == NULL) {
+        JUTProcBar* bar = (JUTProcBar*)fn_80084370(sizeof(JUTProcBar));
+
+        if (bar != NULL) {
+            s32 efbHeight;
+
+            fn_8008EC50(&bar->mIdle);
+            fn_8008EC50(&bar->mGp);
+            fn_8008EC50(&bar->mCpu);
+            fn_8008EC50(&bar->mGpWait);
+            fn_8008EC50(&bar->mWholeLoop);
+            fn_80066FFC(bar->mUsers, fn_8008EC50, NULL, sizeof(JUTProcBarTime), 8);
+            bar->mVisible = TRUE;
+            bar->mHeapBarVisible = TRUE;
+            bar->unk_0x108 = 0;
+            efbHeight = JUTVideo_getEfbHeight(lbl_8053A980);
+            if (efbHeight > 400) {
+                bar->mBarWidth = 2;
+                bar->mPosX = 39;
+                bar->mPosY = efbHeight - 40;
+                bar->mWidth = 562;
+                bar->mUserPosition = efbHeight - 70;
+            } else {
+                bar->mBarWidth = 1;
+                bar->mPosX = 39;
+                bar->mPosY = efbHeight - 20;
+                bar->mWidth = 562;
+                bar->mUserPosition = efbHeight - 35;
+            }
+            bar->unk_0x110 = 1;
+            bar->unk_0x128 = 0;
+            bar->mWatchHeap = NULL;
+        }
+        lbl_8053A968 = bar;
+    }
+    return lbl_8053A968;
+}
+
 void fn_8008ED94(void) {
     if (lbl_8053A968 != NULL) {
         JUTProcBar_delete(lbl_8053A968);

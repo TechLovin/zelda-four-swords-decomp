@@ -5433,7 +5433,9 @@ void fn_8005BE5C(void) {
 }
 
 void fn_8005BE80(s32 func, u8 threshold) {
-    GX_SET_PE_REG(3, __rlwimi(threshold, func, 8, 0, 23));
+    u32 reg = (func << 8) | threshold;
+
+    GX_SET_PE_REG(3, reg);
 }
 
 void fn_8005BE94(s32 mode) {
@@ -5489,6 +5491,10 @@ void fn_8005CB74(GXColor color, u32 z) {
     SET_REG_FIELD(reg, 8, 24, 0x51);
     GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
+}
+
+void fn_8005CDF4(s32 gamma) {
+    SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
 }
 
 void fn_8005D0FC(void) {

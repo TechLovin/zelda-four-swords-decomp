@@ -39,3 +39,24 @@ void fn_80036898(JASTrack* track);
 void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
 s32 fn_80038904(JASTrack* track);
 void fn_800391E0(void* list);
+
+s32 fn_80039060(JASTrack* track) {
+    if (track->unk_0x244_6) {
+        fn_800378A0(track, 1, 1.0f);
+        fn_80036898(track);
+        return -1;
+    }
+
+    while (track->unk_0x1D8 >= 1.0f) {
+        track->unk_0x1D8 -= 1.0f;
+        if (fn_80038904(track) < 0) {
+            fn_800378A0(track, 0, 1.0f);
+            fn_80036898(track);
+            return -1;
+        }
+    }
+
+    track->unk_0x1D8 += track->unk_0x1DC;
+    fn_800378A0(track, 0, 1.0f);
+    return 0;
+}

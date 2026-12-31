@@ -5797,6 +5797,35 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
     self->mTexNoOffset = 0;
     self->mTevRegOffset = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D39E0(J3DTevBlock4* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    self->mTevStageNum = 1;
+    for (i = 0; i < 4; i++) {
+        J3DTevStage_setStageNo(&self->mTevStage[i], i);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKColorSel[i] = 0xC;
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKAlphaSel[i] = 0x1C;
+    }
+    for (i = 0; i < 3; i++) {
+        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKColor[i] = lbl_8053BBC8;
+    }
+    self->mTexNoOffset = 0;
+    self->mTevRegOffset = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800D3DB4(void *arg0) {

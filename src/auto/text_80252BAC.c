@@ -5,6 +5,10 @@ void fn_80252F40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xD28) = arg1;
 }
 
+s32 fn_80252F48(s32 arg0) {
+    return arg0 + 0x11B4;
+}
+
 void fn_80252FBC(void) {
 
 }

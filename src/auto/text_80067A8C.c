@@ -17,3 +17,7 @@ void fn_800705E0(void) {
 
 }
 
+void fn_800705E4(void) {
+
+}
+

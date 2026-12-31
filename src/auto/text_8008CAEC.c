@@ -43,6 +43,23 @@ BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */
 
+void fn_8008D864(void) {
+    if (!lbl_8053A951) {
+        if (fn_80044474()) {
+            lbl_8053A950 = TRUE;
+        } else {
+            if (lbl_8053A950 == TRUE) {
+                lbl_8053A951 = TRUE;
+                lbl_8053A954 = -1;
+                if (lbl_8053A93C != NULL) {
+                    lbl_8053A93C(-1, lbl_8053A940);
+                }
+            }
+            lbl_8053A950 = FALSE;
+        }
+    }
+}
+
 void fn_8008D8E4(void) {
     fn_8008E364(0);
     fn_8008E4A4(0xF0000000);

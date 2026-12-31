@@ -955,6 +955,16 @@ extern "C" JUTColor fn_800A3F58(const J2DWindowEx* self) {
     return black;
 }
 
+extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
+    JUTColor black;
+    JUTColor white;
+
+    if (!fn_800A3D2C(self, &black, &white)) {
+        return JUTColor(0xFFFFFFFF);
+    }
+    return white;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -26,7 +26,6 @@ extern f32 lbl_8053E278;
 
 extern "C" void fn_80192038(UnkActor* self) {
     fn_801F0E34(self, 0x40006, 0);
-    f32 value = lbl_8053E278;
-    self->unkVirtual_0x28(2, value, value);
+    self->unkVirtual_0x28(2, 0.0f, 0.0f);
 }
 #pragma cplusplus reset

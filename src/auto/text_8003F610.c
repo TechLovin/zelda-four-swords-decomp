@@ -360,7 +360,9 @@ typedef struct CARDControl {
     /* 0x00C */ s32 sectorSize;
     /* 0x010 */ u8 unk_0x10[0x14];
     /* 0x024 */ s32 mountStep;
-    /* 0x028 */ u8 unk_0x28[0x8C];
+    /* 0x028 */ u8 unk_0x28[0x58];
+    /* 0x080 */ void* workArea;
+    /* 0x084 */ u8 unk_0x84[0x30];
     /* 0x0B4 */ void* buffer;
     /* 0x0B8 */ u8 unk_0xB8[0x8];
     /* 0x0C0 */ CARDFileInfo* fileInfo;
@@ -754,6 +756,19 @@ void fn_800450A8(void) {
 
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+typedef f32 Mtx[3][4];
+f32 fn_80070578(f32 x);                                  /* sinf */
+f32 fn_8007059C(f32 x);                                  /* cosf */
+void fn_80046B2C(Mtx m, char axis, f32 sinA, f32 cosA);  /* PSMTXRotTrig */
+void fn_80046ABC(Mtx m, char axis, f32 rad) {
+    f32 sinA;
+    f32 cosA;
+
+    sinA = fn_80070578(rad);
+    cosA = fn_8007059C(rad);
+    fn_80046B2C(m, axis, sinA, cosA);
 }
 
 BOOL fn_80048400(s32 entrynum, DVDFileInfo* fileInfo) {
@@ -1337,6 +1352,40 @@ s32 fn_80054DB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x84);
 }
 
+BOOL fn_80055F7C(u32 id) {
+    u32 size;
+    s32 sectorSize;
+
+    if ((id & 0xFFFF0000) && (id != 0x80000004 || lbl_80539CC8 == 0xFFFF)) {
+        return FALSE;
+    }
+    if ((id & 3) != 0) {
+        return FALSE;
+    }
+
+    size = id & 0xFC;
+    switch (size) {
+        case 4:
+        case 8:
+        case 16:
+        case 32:
+        case 64:
+        case 128:
+            break;
+        default:
+            return FALSE;
+    }
+
+    sectorSize = lbl_80496C60[(id & 0x3800) >> 11];
+    if (sectorSize == 0) {
+        return FALSE;
+    }
+    if ((size * 1024 * 1024 / 8) / sectorSize < 8) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 BOOL fn_80056048(s32 chan) {
     if (*(u8*)0x800030E3 & 0x80) {
         return FALSE;
@@ -1380,6 +1429,36 @@ s32 fn_800569C8(s32 chan) {
     }
     fn_8005692C(chan, CARD_RESULT_NOCARD);
     return CARD_RESULT_READY;
+}
+
+s32 fn_80057210(s32 chan) {
+    s32 result = fn_80056BB8(chan, fn_800531D4(), fn_800522B8);
+
+    if (result < 0) {
+        return result;
+    }
+    return fn_80053480(chan);
+}
+
+BOOL fn_80057264(CARDDir* ent, const char* fileName) {
+    char* entName;
+    char c1;
+    char c2;
+    int n;
+
+    entName = (char*)ent->fileName;
+    n = CARD_FILENAME_MAX;
+    while (0 <= --n) {
+        if ((c1 = *entName++) != (c2 = *fileName++)) {
+            return FALSE;
+        } else if (c2 == '\0') {
+            return TRUE;
+        }
+    }
+    if (*fileName == '\0') {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 s32 fn_800576A4(CARDFileInfo* fileInfo) {

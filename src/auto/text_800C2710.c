@@ -1346,6 +1346,10 @@ void fn_800DF114(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* color
     block->mColorChan[idx].mColorChanID = colorChan->mColorChanID;
 }
 
+u8 fn_800DF184(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x40);
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

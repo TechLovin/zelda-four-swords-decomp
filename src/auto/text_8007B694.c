@@ -53,10 +53,9 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
-/* JSULink<T>::JSULink(T*) */
-static inline JSUPtrLink* JSULink_ct(JSUPtrLink* self, void* object) {
-    fn_80086E2C(self, object);
-    return self;
+/* JKRDisposer's mLink(this) */
+static inline void JKRDisposer_initLink(JKRDisposer* self) {
+    fn_80086E2C(&self->mLink, self);
 }
 
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
@@ -79,7 +78,7 @@ JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete) {
 
 JKRDisposer* fn_8007E6F4(JKRDisposer* self) {
     self->vtbl = lbl_80498D50;
-    fn_80086E2C(&self->mLink, self);
+    JSULink_ct(&self->mLink, self);
     self->mHeap = fn_80083B50(self);
     if (self->mHeap != NULL) {
         fn_80086F58(&self->mHeap->mDisposerList, &self->mLink);

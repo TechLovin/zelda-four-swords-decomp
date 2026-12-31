@@ -1,6 +1,155 @@
 /* Functions from 0x80021F24 to 0x800227A8, found by decomp-toolkit. */
 #include "common.h"
 
+/* JSystem's JAudio2: JAISeq (names inferred from JSystem). */
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+#pragma cplusplus on
+
+class JAISoundID {
+public:
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAISeqData {
+    /* 0x0 */ void* mBase;
+    /* 0x4 */ u32 mOffset;
+}; // size 0x8
+
+struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+}; // size 0x14
+
+struct JAITransition {
+    f32 apply(f32 value) {
+        if (mRemainingSteps > 1) {
+            mRemainingSteps--;
+            value += mIncrement;
+        } else if (mRemainingSteps == 1) {
+            mRemainingSteps = 0;
+            value = mTarget;
+        }
+        return value;
+    }
+
+    /* 0x0 */ f32 mIncrement;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mRemainingSteps;
+}; // size 0xC
+
+struct JAISoundFader {
+    bool isOut() const { return mTransition.mRemainingSteps == 0 && mIntensity < 0.01f; }
+
+    /* 0x0 */ f32 mIntensity;
+    /* 0x4 */ JAITransition mTransition;
+}; // size 0x10
+
+struct JAITempoMgr {
+    void calc() { mTempo = mTransition.apply(mTempo); }
+
+    /* 0x0 */ f32 mTempo;
+    /* 0x4 */ JAITransition mTransition;
+}; // size 0x10
+
+struct JAISoundStatus {
+    /* 0x0 */ u8 mMute : 1;
+    /* 0x0 */ u8 mPaused : 1;
+    /* 0x0 */ u8 unk_0x0_2 : 6;
+    /* 0x1 */ u8 unk_0x1_0 : 1;
+    /* 0x1 */ u8 unk_0x1_1 : 1;
+    /* 0x1 */ u8 unk_0x1_2 : 1;
+    /* 0x1 */ u8 unk_0x1_3 : 5;
+    /* 0x2 */ u8 mState;
+    /* 0x3 */ u8 mDead : 1;
+    /* 0x3 */ u8 unk_0x3_1 : 3;
+    /* 0x3 */ u8 mFadingOut : 1;
+    /* 0x3 */ u8 unk_0x3_5 : 3;
+}; // size 0x4
+
+struct JAISound {
+    bool isStopping() const {
+        return mStatus.mDead && (!mStatus.mFadingOut || mFader.isOut());
+    }
+
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ void* mHandle;
+    /* 0x08 */ void* mAudible;
+    /* 0x0C */ void* mAudience;
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ JAISoundID mSoundID;
+    /* 0x1C */ JAISoundStatus mStatus;
+    /* 0x20 */ u8 unk_0x20[0x4];
+    /* 0x24 */ JAISoundFader mFader;
+    /* 0x34 */ u32 mPriority;
+    /* 0x38 */ u8 unk_0x38[0x60];
+}; // size 0x98
+
+struct JASTrack {
+    /* 0x000 */ u8 unk_0x0[0x130];
+    /* 0x130 */ JASTrack* mChildren[16];
+    /* 0x170 */ u8 unk_0x170[0xD0];
+    /* 0x240 */ s32 mTrackStatus;
+    /* 0x244 */ u8 unk_0x244[0xC];
+}; // size 0x250
+
+struct JAISeq;
+
+struct JAISeqStrategy {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void calc(JAISeq* seq);
+    /* 0x10 */ virtual void mixOut(JAISeq* seq, JASSoundParams& params);
+};
+
+struct JAISeqStrategyMgr {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JAISeqStrategy* getStrategy(JAISoundID id);
+    /* 0x10 */ virtual void freeStrategy(JAISeqStrategy* strategy);
+};
+
+struct JAISeqDataMgr {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 getSeqData(JAISoundID id, JAISeqData* seqData);
+};
+
+struct JAISeqMgr {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ JAISeqDataMgr* mSeqDataMgr;
+};
+
+struct JAISeq {
+    /* 0x000 */ u8 mLink[0x10];
+    /* 0x010 */ JAISound mSound;
+    /* 0x0A8 */ void* vtbl;
+    /* 0x0AC */ s32 unk_0xAC;
+    /* 0x0B0 */ s32 unk_0xB0;
+    /* 0x0B4 */ JASSoundParams mParams;
+    /* 0x0C8 */ JASTrack mTrack;
+    /* 0x318 */ JAISeqData mSeqData;
+    /* 0x320 */ u8 mPlaying;
+    /* 0x324 */ JAISeqMgr* mSeqMgr;
+    /* 0x328 */ JAISeqStrategyMgr* mStrategyMgr;
+    /* 0x32C */ JAISeqStrategy* mStrategy;
+    /* 0x330 */ JAITempoMgr mTempo;
+}; // size 0x340
+
+extern "C" {
+
+void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, void* audience); /* JAISound::start_JAISound_ */
+void fn_800257D4(JAISound* self);                                                 /* JAISound::die_JAISound_ */
+void fn_8002585C(JAISound* self);
+bool fn_800258A8(JAISound* self);                                                 /* JAISound::calc_JAISound_ */
+void fn_800225DC(JAISeq* self);
+
 s32 fn_800225C8(void) {
     return 0;
 }
@@ -24,4 +173,8 @@ void fn_8002279C(void) {
 s32 fn_800227A0(s32 arg0) {
     return arg0 + 0x330;
 }
+
+}
+
+#pragma cplusplus reset
 

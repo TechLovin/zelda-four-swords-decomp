@@ -231,6 +231,10 @@ void fn_800AE940(J2DTevBlock4* self) {
     self->mUndeleteFlag &= 0x7F;
 }
 
+u32 fn_800AE950(void) {
+    return 'TVB2';
+}
+
 u16 fn_800AE98C(J2DTevBlock2* self) {
     return self->mFontNo;
 }

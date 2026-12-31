@@ -209,10 +209,14 @@ void fn_801F7CAC(void* self);
 void fn_801F7E88(void* self);
 
 typedef struct UnkActor_802D6D70 {
-    /* 0x000 */ u8 pad_0x000[0x90];
+    /* 0x000 */ u8 pad_0x000[0xC];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 pad_0x018[0x78];
     /* 0x090 */ u32 unk_0x90;
     /* 0x094 */ u8 pad_0x094[0x10C];
     /* 0x1A0 */ u32 mType; /* four-character code */
+    /* 0x1A4 */ u8 pad_0x1A4[0x8C];
+    /* 0x230 */ s32 unk_0x230;
 } UnkActor_802D6D70; /* the rest isn't known yet */
 
 typedef struct UnkActorManager_802D6D70 {
@@ -705,6 +709,47 @@ u8 fn_802DA630(UnkStruct_802D9FBC* self) {
         }
     }
     return busy;
+}
+
+extern const Vec3f lbl_8046E148[4]; /* player start positions */
+extern void* lbl_8053AD70;
+void fn_8022BD70(void);
+void fn_8023F1D4(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, u8 arg4);
+void fn_8037AE30(void* self);
+void fn_8038D454(void);
+u8 fn_802DEDFC(s32* direction);
+void fn_802DA788(UnkStruct_802D9FBC* arg0) {
+    s32 i;
+
+    if (arg0->unk_0x14 < arg0->unk_0x1C) {
+        arg0->unk_0x2C = 1;
+        arg0->unk_0x30 = 0;
+    } else {
+        arg0->unk_0x2C = -1;
+        arg0->unk_0x30 = 0;
+    }
+    if (fn_802DEDFC(&arg0->unk_0x2C)) {
+        fn_8038D454();
+        fn_801F7CAC(fn_801F856C());
+        fn_801F6204(fn_801F856C(), 0);
+        fn_80308D0C();
+        fn_802D782C(arg0, 0);
+        fn_8013C8CC(fn_8013C824());
+        arg0->unk_0xC9 = 0;
+        for (i = 0; i < 4; i++) {
+            Vec3f pos;
+
+            pos.x = lbl_8046E148[i].x;
+            pos.y = lbl_8046E148[i].y;
+            pos.z = lbl_8046E148[i].z;
+            pos.x += arg0->unk_0xCC;
+            pos.y += arg0->unk_0xD0;
+            fn_8023F1D4(i, &pos, 2, 0, 0);
+        }
+        fn_8022BD70();
+        fn_8037AE30(lbl_8053AD70);
+        fn_802D9FBC(arg0);
+    }
 }
 
 u8 fn_802DCD0C(void) {

@@ -58,3 +58,57 @@ static inline void JPABaseEmitter_becomeInvalidEmitter(JPABaseEmitter* emitter) 
     emitter->mFlags |= 1;
     emitter->mMaxFrame = 1;
 }
+
+void fn_8027BC90(UnkPlayer_8027BC90* self) {
+    UnkObject_8027BC90* obj;
+    s32 id;
+    s32 i;
+
+    if (self->unk_0x1274 != NULL) {
+        JPABaseEmitter_quitImmortalEmitter(self->unk_0x1274);
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x1274);
+        self->unk_0x1274 = NULL;
+    }
+    if (self->unk_0x128C != NULL) {
+        JPABaseEmitter_quitImmortalEmitter(self->unk_0x128C);
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x128C);
+        self->unk_0x128C = NULL;
+    }
+    if (self->unk_0x12B0 != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x12B0);
+        self->unk_0x12B0 = NULL;
+    }
+    if (self->unk_0x12B4 != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x12B4);
+        self->unk_0x12B4 = NULL;
+    }
+    if (self->unk_0x12B8 != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x12B8);
+        self->unk_0x12B8 = NULL;
+    }
+    id = self->unk_0x12C0;
+    if (id >= 0) {
+        obj = fn_801F666C(fn_801F856C(), id);
+        if (obj != NULL) {
+            obj->unk_0x11C = 0;
+        }
+        self->unk_0x12C0 = -1;
+    }
+    if (self->mState != 0xF) {
+        self->unk_0x10 = lbl_8054028C;
+    }
+    if (self->unk_0xCAE == 1) {
+        for (i = 0; i < 4; i++) {
+            if (i != self->mIndex && fn_8022E438(self->mIndex, i)) {
+                fn_802356B8(i);
+            }
+        }
+    }
+    if (self->unk_0xCAE == 1 || self->unk_0xCAF == 1 || (self->mState != 0x38 && self->mState != 0x37)) {
+        self->unk_0xCAD = 0;
+        self->unk_0x403 = 0;
+    }
+    self->unk_0xCAE = 0;
+    self->unk_0xCAF = 0;
+    self->unk_0x40C = 0;
+}

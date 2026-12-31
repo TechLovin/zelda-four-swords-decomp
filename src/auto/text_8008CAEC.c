@@ -217,6 +217,13 @@ void fn_8008D0D4(JUTGamePad* self) {
     }
 }
 
+BOOL fn_8008D110(void) {
+    fn_8004EADC(5);
+    lbl_8053A92C = 3;
+    fn_8004F294(3);
+    return fn_8004E5D4();
+}
+
 JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 flag);   /* JKRDisposer::~JKRDisposer */
 JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);     /* JSUPtrLink::~JSUPtrLink */
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::remove */

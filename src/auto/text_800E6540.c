@@ -626,6 +626,13 @@ void fn_800E77A0(void) {
 
 }
 
+void fn_800E77A4(JPAEmitterWorkData* work, const Mtx mtx) {
+    Mtx prjMtx;
+
+    fn_800468F8(work->mPrjMtx, mtx, prjMtx);
+    fn_8005FEC8(prjMtx, 0x1E, 0); /* GX_TEXMTX0, GX_MTX3x4 */
+}
+
 void fn_800E7DB4(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir) {
     dir->x = ptcl->mVelocity.x;
     dir->y = ptcl->mVelocity.y;

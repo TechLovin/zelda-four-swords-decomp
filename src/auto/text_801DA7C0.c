@@ -78,7 +78,12 @@ BOOL fn_801DA894(UnkAnim_801DA7C0* self) {
 }
 
 BOOL fn_801DA904(UnkAnim_801DA7C0* self) {
-    return UnkAnim_getFrame(self) >= 0x1C ? TRUE : FALSE;
+    BOOL result = FALSE;
+
+    if (UnkAnim_getFrame(self) >= 0x1C) {
+        result = TRUE;
+    }
+    return result;
 }
 
 void* fn_801DA938(UnkAnim_801DA7C0* self) {

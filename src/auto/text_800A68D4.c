@@ -480,6 +480,10 @@ u8 fn_800AE7E0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x3E);
 }
 
+s32 fn_800AE928(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xAC);
+}
+
 void fn_800AE940(J2DTevBlock4* self) {
     self->mUndeleteFlag &= 0x7F;
 }

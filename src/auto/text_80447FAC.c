@@ -116,3 +116,51 @@ f32 fn_8043D57C(UnkClass_8053AED0* self);
 
 #pragma use_lmw_stmw on
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_80447FAC(UnkKokkoScreen* self) {
+    const ResTIMG* timg;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (i < 2) {
+            fn_80402E08(self->unk_0x08[i], lbl_80543DA0, fn_8043D514(lbl_8053AED0));
+            fn_80402E08(self->unk_0x18[i], lbl_80543DA0, fn_8043D514(lbl_8053AED0));
+        } else {
+            fn_80402E08(self->unk_0x08[i], lbl_80543DA0, fn_8043D57C(lbl_8053AED0));
+            fn_80402E08(self->unk_0x18[i], lbl_80543DA0, fn_8043D57C(lbl_8053AED0));
+        }
+
+        if (self->unk_0x2C & (u8)(1 << i)) {
+            if (!self->mScreen->search(lbl_804906A8[i][0][6])->isVisible()) {
+                self->mScreen->search(lbl_804906A8[i][0][6])->show();
+                self->mScreen->search(lbl_804906A8[i][1][6])->show();
+            }
+        } else {
+            if (self->mScreen->search(lbl_804906A8[i][0][6])->isVisible()) {
+                self->mScreen->search(lbl_804906A8[i][0][6])->hide();
+                self->mScreen->search(lbl_804906A8[i][1][6])->hide();
+            }
+        }
+
+        if (self->mScreen->search(lbl_804906A8[i][0][6])->isVisible()) {
+            if (self->unk_0x28[i] >= 100) {
+                self->unk_0x28[i] = 99;
+            }
+
+            s32 tens = self->unk_0x28[i] / 10;
+            s32 ones = self->unk_0x28[i] % 10;
+
+            timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1C30[tens]);
+            ((J2DPicture*)self->mScreen->search(lbl_804906A8[i][1][2]))->changeTexture(timg, 0);
+            ((J2DPicture*)self->mScreen->search(lbl_804906A8[i][1][3]))->changeTexture(timg, 0);
+
+            timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1C30[ones]);
+            ((J2DPicture*)self->mScreen->search(lbl_804906A8[i][1][4]))->changeTexture(timg, 0);
+            ((J2DPicture*)self->mScreen->search(lbl_804906A8[i][1][5]))->changeTexture(timg, 0);
+        }
+    }
+
+    self->unk_0x2C = 0;
+}
+#pragma cplusplus reset

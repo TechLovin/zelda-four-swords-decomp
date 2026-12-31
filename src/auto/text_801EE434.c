@@ -61,3 +61,18 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801EE434(JPABaseEmitter* emitter) {
+    if (emitter != 0) {
+        UnkScene* scene = fn_802D6A9C();
+
+        if (scene->unk_0xCC.isInside(emitter->mGlobalTrs.x, emitter->mGlobalTrs.y - emitter->mGlobalTrs.z)) {
+            emitter->quitImmortalEmitter();
+            emitter->becomeInvalidEmitter();
+        } else {
+            fn_800EC240(fn_8013C824()->unk_0x0C, emitter);
+        }
+    }
+}
+#pragma cplusplus reset

@@ -102,6 +102,16 @@ u32 fn_800E32A0(J3DModelLoader* self, J3DMaterialBlock* block, u32 flags) {
     return size;
 }
 
+u32 fn_800E3340(J3DModelLoader* self, const J3DTextureBlock* block) {
+    u32 size = 0;
+
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += 0xC;
+    return size;
+}
+
 u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     s32 size = 0;
     s32 count = block->mMaterialNum;

@@ -16,8 +16,12 @@ public:
 class JPAEmitterManager;
 class JPABaseEmitter;
 
+extern "C" void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
+
 class UnkStruct_8053AB10_0x28 {
 public:
+    void forceDeleteEmitter(JPABaseEmitter* emitter) { fn_800EC240(unk_0x0C, emitter); }
+
     /* 0x00 */ u8 unk_0x00[0xC];
     /* 0x0C */ JPAEmitterManager* unk_0x0C;
 };
@@ -41,5 +45,41 @@ extern UnkStruct_8053AEC8* lbl_8053AEC8;
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 void dtor_80084580(void* ptr); /* operator delete */
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AEC8* fn_80439B28(UnkStruct_8053AEC8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B17A0;
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        delete self->unk_0x34;
+        self->unk_0x34 = 0;
+        for (s32 i = 0; i < 8; i++) {
+            if (self->unk_0x0C[i] != 0) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x0C[i]);
+                self->unk_0x0C[i] = 0;
+            }
+        }
+        if (self->unk_0x2C != 0) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x2C);
+            self->unk_0x2C = 0;
+        }
+        if (self->unk_0x30 != 0) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x30);
+            self->unk_0x30 = 0;
+        }
+        lbl_8053AEC8 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 #pragma cplusplus reset

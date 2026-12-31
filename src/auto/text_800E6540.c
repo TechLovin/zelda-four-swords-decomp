@@ -347,6 +347,31 @@ void fn_800E6730(JPAEmitterWorkData* work) {
     fn_8005EBC4(2, env);
 }
 
+void fn_800E68CC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = emitter->mPrmClr;
+
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.a = COLOR_MULTI(prm.a, ptcl->mPrmColorAlphaAnm);
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    fn_8005EBC4(1, prm);
+}
+
+void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = ptcl->mPrmClr;
+    u8 alpha;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = alpha = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.a = COLOR_MULTI(alpha, ptcl->mPrmColorAlphaAnm);
+    fn_8005EBC4(1, prm);
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);

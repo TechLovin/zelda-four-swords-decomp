@@ -146,7 +146,8 @@ extern "C" BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking) {
     fn_80043568(&dvdFile->unk_0x34);
     if (command->mStreamCommand != NULL) {
         JKRAramStreamCommand* result = fn_8007BB3C(command->mStreamCommand, isNonBlocking);
-        command->unk_0x48 = -(result == NULL);
+        bool isPending = result == NULL;
+        command->unk_0x48 = -isPending;
         if (isNonBlocking && result == NULL) {
             fn_80043644(&dvdFile->unk_0x34);
             return FALSE;
@@ -242,5 +243,17 @@ u8* fn_8007F97C(u8* src) {
         lbl_8053A828 = buffer + limit + size;
     }
     return buffer;
+}
+
+u32 fn_8007FA68(u32 address) {
+    u32 length;
+
+    if (lbl_8053A81C == lbl_8053A814) {
+        return 0;
+    }
+    length = (lbl_8053A81C - lbl_8053A814 + 0x1F) & ~0x1F;
+    fn_8007B268(0, (u32)lbl_8053A814, address, length, NULL);
+    lbl_8053A81C = lbl_8053A814;
+    return length;
 }
 

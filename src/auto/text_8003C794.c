@@ -33,7 +33,7 @@ typedef struct UnkSoundID {
 } UnkSoundID;
 
 typedef struct UnkAudienceParam {
-    /* 0x00 */ f32 unk_0x0;
+    /* 0x00 */ void* vtable;
     /* 0x04 */ f32 unk_0x4;
     /* 0x08 */ f32 unk_0x8;
     /* 0x0C */ f32 unk_0xC;

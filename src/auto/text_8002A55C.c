@@ -19,6 +19,17 @@ typedef s32 (*JASDriverCallback)(void* data);
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
+#pragma cplusplus on
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+#pragma cplusplus reset
+
 extern void fn_8002A7F0(void* thread);                          // JASAudioThread::stop
 extern void fn_8002C308(f32 level);                             // JASDriver::setDSPLevel
 extern f32 fn_8002C330(void);                                   // JASDriver::getDSPLevel

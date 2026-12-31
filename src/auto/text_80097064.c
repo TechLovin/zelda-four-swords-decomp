@@ -1132,6 +1132,21 @@ extern "C" JUTTexture* fn_800A1C10(const J2DWindow* self, u8 frame, u8 index) {
     }
     return textures[frame];
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800A1C8C(J2DWindow* self, const ResTIMG* img) {
+    JUTTexture* textures[5] = { self->mFrameTexture[0], self->mFrameTexture[1], self->mFrameTexture[2],
+                                self->mFrameTexture[3], self->mContentsTexture };
+
+    for (u8 i = 0; i < 5; i++) {
+        if (textures[i] != 0 && textures[i]->getTexInfo() == img) {
+            return true;
+        }
+    }
+    return fn_80096328(self, img);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_800A1D44(void) {

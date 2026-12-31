@@ -1148,7 +1148,8 @@ void fn_8009F5B8(void) {
 }
 
 #pragma cplusplus on
-static inline void J2DWindow_setContentsColor(J2DWindow* self, JUTColor color) {
+static inline void J2DWindow_setContentsColor(J2DWindow* self, const JUTColor& contentsColor) {
+    JUTColor color(contentsColor);
     fn_800A0CE4(self, JUTColor(color), JUTColor(color), JUTColor(color), JUTColor(color));
 }
 
@@ -1169,7 +1170,8 @@ extern "C" J2DWindow* fn_8009F5BC(J2DWindow* self) {
     self->mWhite.set(0xFFFFFFFF);
     self->mBlack.set(0xFFFFFFFF);
     self->unk_0x144 = 0;
-    J2DWindow_setContentsColor(self, JUTColor(0xFFFFFFFF));
+    JUTColor contentsColor(0xFFFFFFFF);
+    J2DWindow_setContentsColor(self, contentsColor);
     self->mBlack = JUTColor(0);
     self->mWhite = JUTColor(0xFFFFFFFF);
     return self;

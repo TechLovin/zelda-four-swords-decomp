@@ -38,3 +38,19 @@ void fn_8024D98C(UnkPlayer* player);
 void fn_8024BAEC(UnkPlayer* player);
 void fn_80248E94(UnkPlayer* player, s32 arg1);
 void fn_8026FC8C(UnkPlayer* player);
+
+void fn_8022AF78(void) {
+    s32 i;
+
+    if (lbl_8053AC90 != NULL) {
+        lbl_8053AC90->unk_0x71 = 0;
+        for (i = 0; i < 4; i++) {
+            if (isPlayerActive(i)) {
+                fn_8024D98C(lbl_8053AC90->unk_0x4[i]);
+                fn_8024BAEC(lbl_8053AC90->unk_0x4[i]);
+                fn_80248E94(lbl_8053AC90->unk_0x4[i], 0);
+                fn_8026FC8C(lbl_8053AC90->unk_0x4[i]);
+            }
+        }
+    }
+}

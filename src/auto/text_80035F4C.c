@@ -193,7 +193,10 @@ void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
 s32 fn_8003843C(JASTrack* track);
 s32 fn_80038904(JASTrack* track);
 u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 release);
-void fn_800391E0(void* list);
+#pragma cplusplus on
+struct TTrackList;
+extern "C" void fn_800391E0(TTrackList* list); /* JASTrack::TList::seqMain */
+#pragma cplusplus reset
 JASTrack* fn_800388EC(JASTrack* track); /* JASTrack::getRootTrack */
 
 void fn_80037C8C(JASTrack* track, u16 release);
@@ -694,6 +697,46 @@ void fn_80038744(JASTrack* track, f32 rate) {
 void fn_8003875C(JASTrack* track, u16 timebase) {
     track->mTimebase = timebase;
     track->mTempoChanged = TRUE;
+}
+
+void fn_80038774(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, TChannelMgr* mgr) {
+    JASTrack* track = mgr->mTrack;
+    s32 i;
+
+    switch (type) {
+        case 0:
+        case 1:
+            channel->mParams.mVolume = mgr->mVolume;
+            channel->mParams.mPitch = mgr->mPitch;
+            channel->mParams.mFxMix = mgr->mFxMix;
+            channel->mParams.mPan = mgr->mPan;
+            channel->mParams.mDolby = mgr->mDolby;
+            channel->mParams.unk_0x14 = mgr->unk_0x34;
+            JASChannel_setVibrate(channel, track->mVibDepth, track->mVibPitch);
+            JASChannel_setTremolo(channel, track->mTremDepth, track->mTremPitch);
+            if (track->unk_0x214 & 0x20) {
+                fn_8002D4C4(dspChannel, track->unk_0x204);
+            }
+            if (track->unk_0x214 & 0x1F) {
+                fn_8002D508(dspChannel, track->unk_0x1F4);
+            }
+            fn_8002D48C(dspChannel, track->unk_0x214);
+            fn_8002D54C(dspChannel, 32767.0f * track->mMoveParams[5].mCurrent);
+            break;
+        case 3:
+            fn_8002AD9C(channel, 0);
+            fn_8002C19C(channel);
+            mgr->mChannels[0] = NULL;
+            break;
+        case 2:
+            for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+                if (channel == mgr->mChannels[i]) {
+                    mgr->mChannels[i] = NULL;
+                    break;
+                }
+            }
+            break;
+    }
 }
 
 JASTrack* fn_800388EC(JASTrack* track) {

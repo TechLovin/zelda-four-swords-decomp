@@ -836,6 +836,33 @@ typedef struct CARDID {
 
 extern s32 fn_800572CC(CARDControl* card, CARDDir* ent); // __CARDAccess
 
+// Dolphin SDK dsp_task.c
+typedef void (*DSPCallback)(void* task);
+
+typedef struct DSPTaskInfo {
+    /* 0x00 */ volatile u32 state;
+    /* 0x04 */ volatile u32 priority;
+    /* 0x08 */ volatile u32 flags;
+    /* 0x0C */ u16* iram_mmem_addr;
+    /* 0x10 */ u32 iram_length;
+    /* 0x14 */ u32 iram_addr;
+    /* 0x18 */ u16* dram_mmem_addr;
+    /* 0x1C */ u32 dram_length;
+    /* 0x20 */ u32 dram_addr;
+    /* 0x24 */ u16 dsp_init_vector;
+    /* 0x26 */ u16 dsp_resume_vector;
+    /* 0x28 */ DSPCallback init_cb;
+    /* 0x2C */ DSPCallback res_cb;
+    /* 0x30 */ DSPCallback done_cb;
+    /* 0x34 */ DSPCallback req_cb;
+    /* 0x38 */ struct DSPTaskInfo* next;
+    /* 0x3C */ struct DSPTaskInfo* prev;
+} DSPTaskInfo;
+
+extern DSPTaskInfo* lbl_8053A68C; // __DSP_last_task
+extern DSPTaskInfo* lbl_8053A690; // __DSP_first_task
+extern DSPTaskInfo* lbl_8053A694; // __DSP_curr_task
+
 // Dolphin SDK GXInit.c
 typedef struct GXTexObj {
     /* 0x00 */ u32 mode0;

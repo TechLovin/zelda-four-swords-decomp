@@ -21,3 +21,13 @@ extern const f32 lbl_805405B4;
 
 void fn_8024EFA0(UnkActor* actor, s32 arg1);
 void fn_8024F0E8(UnkActor* actor, s32 arg1);
+
+void fn_80291CB8(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x10 = lbl_805405B4;
+    actor->unk_0x458 = 0;
+    fn_8024F0E8(actor, 0x2002E);
+    if (actor->unk_0x3B4 >= 8 && actor->unk_0xCE4 < 8) {
+        fn_8024EFA0(actor, 0);
+    }
+}

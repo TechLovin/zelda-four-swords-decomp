@@ -60,9 +60,10 @@ static inline JSUPtrList* JSUList_ct(JSUPtrList* self) {
 }
 
 static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
-    JSUList_ct(&self->mList);
-    fn_80086E2C(&self->mLink, owner);
-    return self;
+    JSUTree* tree = (JSUTree*)JSUList_ct(&self->mList);
+
+    fn_80086E2C(&tree->mLink, owner);
+    return tree;
 }
 
 static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap) {

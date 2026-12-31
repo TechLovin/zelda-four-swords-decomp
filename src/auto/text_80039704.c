@@ -92,6 +92,11 @@ extern "C" void fn_800397D0(JASGenericMemPool* pool, void* ptr, u32 size) {
     fn_80028AD8(pool, ptr, size);
 }
 
+extern "C" void fn_80039830(JASGenericMemPool* pool, void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(pool, ptr, size);
+}
+
 extern "C" void fn_80039890(void* ptr, u32 size) {
     JASCriticalSection cs;
     fn_80028AD8(&lbl_804B21BC, ptr, size);

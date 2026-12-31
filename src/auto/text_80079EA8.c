@@ -41,6 +41,49 @@ public:
     virtual ~JKRDisposer();
 };
 
+class JKRAramBlock {
+public:
+    /* 0x00 */ virtual ~JKRAramBlock();
+
+    u32 getAddress() const { return mAddress; }
+
+    /* 0x04 */ u8 mBlockLink[0x10];
+    /* 0x14 */ u32 mAddress;
+};
+
+/* JKRArchive's virtual functions, for calls through the vtable. */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void* fetchResource(SDIFileEntry* fileEntry, u32* resourceSize);
+    /* 0x44 */ virtual void* fetchResource(void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
+    /* 0x48 */ virtual void setExpandSize(SDIFileEntry* fileEntry, u32 expandSize);
+    /* 0x4C */ virtual u32 getExpandSize(SDIFileEntry* fileEntry) const;
+};
+
+typedef struct JSUPtrList {
+    /* 0x0 */ void* mHead;
+    /* 0x4 */ void* mTail;
+    /* 0x8 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JKRFile {
+    /* 0x00 */ void* vtbl;
+} JKRFile;
+
 typedef struct JKRAramArchive {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ u8 unk_0x4[0x14];

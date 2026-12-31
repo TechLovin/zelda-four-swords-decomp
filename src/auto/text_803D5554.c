@@ -91,3 +91,55 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void fn_804310CC(UnkSelectWindow* self);
 }
 
+/* Scales the pane by the same factor both ways */
+static inline void UnkPane_setScale(UnkPane* self, f32 scale) {
+    fn_80402CE0(self, scale, scale);
+}
+
+extern "C" void fn_803D5554(UnkClass_803D5090* self) {
+    s32 i;
+
+    fn_804310CC(lbl_8053AEC0);
+    self->unk_0x54 = 0;
+    self->unk_0x50 = 0;
+    self->unk_0x216E = 0;
+    self->unk_0x78 = 0;
+    self->unk_0x88 = 0;
+    self->unk_0x2170 = 0;
+    self->unk_0x2171 = 0;
+    self->unk_0x7C = -1;
+    self->mTimer = 0;
+    self->unk_0x216F = 0;
+    self->unk_0x80 = 0;
+    self->unk_0x82 = 0;
+    self->unk_0x86 = 0;
+    self->mWindowState = 0;
+    self->mWindowAlpha = 0;
+    self->unk_0x2177 = 0;
+    self->unk_0x2175 = 0;
+    self->unk_0x01B4 = 0;
+    self->unk_0x2170 = 0;
+    self->unk_0x54 = 123;
+    self->unk_0x2177 = 1;
+    self->mState = 2;
+
+    self->unk_0x14->mPane->setAlpha(0);
+    self->unk_0x14->mAlphaTimer = 0;
+    fn_80402E08(self->unk_0x18, lbl_805434C0, lbl_805434F0);
+    self->unk_0x18->mMoveTimer = 0;
+    for (i = 0; i < 2; i++) {
+        fn_80402E08(self->unk_0x1C[i], lbl_805434C0, lbl_805434D4);
+        self->unk_0x1C[i]->mMoveTimer = 0;
+    }
+    fn_80402E08(self->unk_0x24, lbl_805434C0, lbl_805434E8);
+    self->unk_0x24->mMoveTimer = 0;
+    self->unk_0x28->mPane->mVisible = FALSE;
+    for (i = 0; i < 8; i++) {
+        fn_80402CE0(self->unk_0x2C[i], lbl_805434D0, lbl_805434D0);
+        self->unk_0x2C[i]->mScaleTimer = 0;
+        self->unk_0x2C[i]->mPane->setAlpha(0);
+        self->unk_0x2C[i]->mAlphaTimer = 0;
+    }
+    fn_803D49A4(self);
+    lbl_80529DEC.unk_0x243 = 0;
+}

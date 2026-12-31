@@ -1,6 +1,242 @@
 /* Functions from 0x80025474 to 0x80025C94, found by decomp-toolkit. */
 #include "common.h"
 
+/* JSystem's JAudio2: JAISound (names inferred from JSystem). */
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+#pragma cplusplus on
+
+struct JAISound;
+
+struct JAISoundID {
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAISoundHandle {
+    bool isSoundAttached() const { return mSound != 0; }
+
+    /* 0x0 */ JAISound* mSound;
+}; // size 0x4
+
+struct JASSoundParams {
+    void init() {
+        mVolume = 1.0f;
+        mPitch = 1.0f;
+        mFxMix = 0.0f;
+        mPan = 0.5f;
+        mDolby = 0.0f;
+    }
+
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+}; // size 0x14
+
+struct JAITransition {
+    void zero() {
+        mIncrement = 0.0f;
+        mRemainingSteps = 0;
+        mTarget = 0.0f;
+    }
+
+    void set(f32 target, f32 value, u32 steps) {
+        mRemainingSteps = steps;
+        mIncrement = (target - value) / mRemainingSteps;
+        mTarget = target;
+    }
+
+    f32 apply(f32 value) {
+        if (mRemainingSteps > 1) {
+            mRemainingSteps--;
+            value += mIncrement;
+        } else if (mRemainingSteps == 1) {
+            mRemainingSteps = 0;
+            value = mTarget;
+        }
+        return value;
+    }
+
+    /* 0x0 */ f32 mIncrement;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mRemainingSteps;
+}; // size 0xC
+
+struct JAISoundFader {
+    void forceIn() {
+        mIntensity = 1.0f;
+        mTransition.zero();
+    }
+
+    void forceOut() {
+        mIntensity = 0.0f;
+        mTransition.zero();
+    }
+
+    void fadeOut(u32 steps) {
+        if (steps != 0) {
+            mTransition.set(0.0f, mIntensity, steps);
+        } else {
+            forceOut();
+        }
+    }
+
+    bool isOut() const { return mTransition.mRemainingSteps == 0 && mIntensity < 0.01f; }
+    void calc() { mIntensity = mTransition.apply(mIntensity); }
+
+    /* 0x0 */ f32 mIntensity;
+    /* 0x4 */ JAITransition mTransition;
+}; // size 0x10
+
+struct JAISoundParamsProperty {
+    void init() {
+        mVolume = 1.0f;
+        mFxMix = 0.0f;
+        mPitch = 1.0f;
+    }
+
+    /* 0x0 */ f32 mVolume;
+    /* 0x4 */ f32 mFxMix;
+    /* 0x8 */ f32 mPitch;
+}; // size 0xC
+
+struct JAISoundParamsTransition {
+    void init() {
+        mVolume.zero();
+        mPitch.zero();
+        mFxMix.zero();
+        mPan.zero();
+        mDolby.zero();
+    }
+
+    /* 0x00 */ JAITransition mVolume;
+    /* 0x0C */ JAITransition mPitch;
+    /* 0x18 */ JAITransition mFxMix;
+    /* 0x24 */ JAITransition mPan;
+    /* 0x30 */ JAITransition mDolby;
+}; // size 0x3C
+
+struct JAISoundParamsMove {
+    void init() {
+        mParams.init();
+        mTransition.init();
+    }
+
+    void calc() {
+        mParams.mVolume = mTransition.mVolume.apply(mParams.mVolume);
+        mParams.mPitch = mTransition.mPitch.apply(mParams.mPitch);
+        mParams.mFxMix = mTransition.mFxMix.apply(mParams.mFxMix);
+        mParams.mDolby = mTransition.mDolby.apply(mParams.mDolby);
+        mParams.mPan = mTransition.mPan.apply(mParams.mPan);
+    }
+
+    /* 0x00 */ JASSoundParams mParams;
+    /* 0x14 */ JAISoundParamsTransition mTransition;
+}; // size 0x50
+
+struct JAISoundParams {
+    void init() {
+        mMove.init();
+        mProperty.init();
+    }
+
+    /* 0x00 */ JAISoundParamsProperty mProperty;
+    /* 0x0C */ JAISoundParamsMove mMove;
+}; // size 0x5C
+
+struct JAISoundStatus {
+    void init() {
+        *(u8*)this = 0;
+        ((u8*)this)[1] = 0;
+        *(u16*)&mState = 0;
+    }
+
+    void die() {
+        mFadingOut = 0;
+        mDead = 1;
+    }
+
+    void fadeOut() {
+        mFadingOut = 1;
+        mDead = 1;
+    }
+
+    bool isPlaying() const { return mState == 5; }
+    bool isPaused() const { return mPaused; }
+
+    /* 0x0 */ u8 mMute : 1;
+    /* 0x0 */ u8 mPaused : 1;
+    /* 0x0 */ u8 unk_0x0_2 : 6;
+    /* 0x1 */ u8 mPersistent : 1;
+    /* 0x1 */ u8 mHasLifeTime : 1;
+    /* 0x1 */ u8 unk_0x1_2 : 6;
+    /* 0x2 */ u8 mState;
+    /* 0x3 */ u8 mDead : 1;
+    /* 0x3 */ u8 mCalculated : 1;
+    /* 0x3 */ u8 unk_0x3_2 : 2;
+    /* 0x3 */ u8 mFadingOut : 1;
+    /* 0x3 */ u8 unk_0x3_5 : 3;
+}; // size 0x4
+
+struct JASChannelParams;
+
+struct JAIAudible {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JASSoundParams* getOuterParams(int index);
+    /* 0x10 */ virtual void calc();
+};
+
+struct JAIAudience {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JAIAudible* newAudible(const Vec3f* pos, JAISoundID id, const Vec3f* param_3, u32 param_4);
+    /* 0x10 */ virtual int getMaxChannels();
+    /* 0x14 */ virtual void deleteAudible(JAIAudible* audible);
+    /* 0x18 */ virtual u32 calcPriority(JAIAudible* audible);
+};
+
+struct JAISoundVtbl {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x2C */ bool (*tryDie)(JAISound* self);
+}; // size 0x30
+
+struct JAISound {
+    bool isStopping() const {
+        return mStatus.mDead && (!mStatus.mFadingOut || mFader.isOut());
+    }
+
+    void releaseHandle() {
+        if (mHandle != 0) {
+            mHandle->mSound = 0;
+            mHandle = 0;
+        }
+    }
+
+    /* 0x00 */ JAISoundVtbl* vtbl;
+    /* 0x04 */ JAISoundHandle* mHandle;
+    /* 0x08 */ JAIAudible* mAudible;
+    /* 0x0C */ JAIAudience* mAudience;
+    /* 0x10 */ u32 mLifeTime;
+    /* 0x14 */ u32 mPrepareCount;
+    /* 0x18 */ JAISoundID mSoundID;
+    /* 0x1C */ JAISoundStatus mStatus;
+    /* 0x20 */ u32 mUserData;
+    /* 0x24 */ JAISoundFader mFader;
+    /* 0x34 */ u32 mPriority;
+    /* 0x38 */ u32 mCount;
+    /* 0x3C */ JAISoundParams mParams;
+}; // size 0x98
+
+extern "C" {
+
+extern JAISoundVtbl lbl_804917D8; /* JAISound's vtable */
+
+void fn_80025784(JAISound* self); /* JAISound::stop */
+
 s32 fn_800257BC(void) {
     return 0;
 }
@@ -12,4 +248,8 @@ s32 fn_800257C4(void) {
 s32 fn_800257CC(void) {
     return 0;
 }
+
+}
+
+#pragma cplusplus reset
 

@@ -67,11 +67,11 @@ extern "C" BOOL fn_80431900(UnkSelectWindow* self, s32 arg1, s32 arg2, u8* arg3)
         fn_8042EF9C(self, fn_8009F0D0(self->mScreen->search('Twt01')), arg1, arg2);
 
         if (arg3 != NULL) {
-            self->mScreen->search('Pwcur01')->mVisible = TRUE;
-            self->mScreen->search('Pwcur02')->mVisible = TRUE;
+            self->mScreen->search('Pwcur01')->show();
+            self->mScreen->search('Pwcur02')->show();
         } else {
-            self->mScreen->search('Pwcur01')->mVisible = FALSE;
-            self->mScreen->search('Pwcur02')->mVisible = FALSE;
+            self->mScreen->search('Pwcur01')->hide();
+            self->mScreen->search('Pwcur02')->hide();
         }
 
         fn_80402E08(self->unk_0x0C, lbl_80543AF8, lbl_80543AFC);

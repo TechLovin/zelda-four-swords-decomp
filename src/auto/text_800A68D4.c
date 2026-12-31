@@ -931,6 +931,14 @@ u16 fn_800AEC30(J2DTevBlock1* self) {
     return self->mFontNo;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AEC38(J2DTevBlock1* __restrict self, u32 index, const J2DTevOrder* __restrict order) {
+    self->mTevOrder[index].mTexCoordID = order->mTexCoordID;
+    self->mTevOrder[index].mTexMapID = order->mTexMapID;
+    self->mTevOrder[index].mColorChannelID = order->mColorChannelID;
+}
+#pragma cplusplus reset
+
 J2DTevOrder* fn_800AEC5C(J2DTevBlock1* self, u32 index) {
     return &self->mTevOrder[index];
 }

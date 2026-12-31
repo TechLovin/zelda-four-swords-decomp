@@ -78,3 +78,43 @@ static inline void UnkBox_set(UnkBox* box, f32 left, f32 top, f32 right, f32 bot
 static inline s32 UnkActor_spawn(const UnkActor801AF05C* self, s32 type, s32 params) {
     return fn_801F9484(fn_801F856C(), type, self->mLayer, &self->mPos, params, -1, -1);
 }
+
+void fn_801AF05C(UnkActor801AF05C* self) {
+    UnkBox_set(&self->unk_0x060, lbl_8053E85C, lbl_8053E85C, lbl_8053E860, lbl_8053E860);
+    UnkBox_set(&self->unk_0x080, lbl_8053E85C, lbl_8053E85C, lbl_8053E860, lbl_8053E860);
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+
+    if (fn_80138A30(lbl_8053AAF8) <= 1) {
+        s32 index = (self->mParams >> 8) & 0xF;
+        if (index > 2) {
+            index = 0;
+        }
+        if (UnkActor_spawn(self, lbl_804A33B8[index], lbl_804A33C4[index]) >= 0) {
+            self->unk_0x11C = FALSE;
+        }
+        return;
+    }
+
+    self->unk_0x26C.x = self->unk_0x26C.y = self->unk_0x26C.z = lbl_8053E838;
+    self->unk_0x278.x = self->unk_0x278.y = self->unk_0x278.z = lbl_8053E838;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = -1;
+    self->unk_0x25C = 0;
+    self->unk_0x250 = self->mParams & 1;
+    if (self->unk_0x250 == 0) {
+        self->mDirection = 0;
+        fn_801AF7D0(self, 0);
+    } else {
+        self->mDirection = 2;
+        fn_801AF7D0(self, 4);
+    }
+    self->unk_0x260.x = self->unk_0x260.y = self->unk_0x260.z = lbl_8053E838;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053E838;
+    self->unk_0x0B0 = 0xA042004;
+    self->unk_0x230 = 0;
+}

@@ -150,15 +150,17 @@ JKRExpHeap* fn_80081454(int maxHeaps, u8 errorFlag) {
         u32 memorySize;
         u8* start;
         u32 alignedSize;
+        JKRExpHeap* rootHeap;
 
         fn_80083774(&memory, &memorySize, maxHeaps);
         start = (u8*)memory + sizeof(JKRExpHeap);
         alignedSize = memorySize - sizeof(JKRExpHeap);
-        heap = (JKRExpHeap*)memory;
-        if (heap != NULL) {
-            heap = fn_8008163C(heap, start, alignedSize, NULL, errorFlag);
+        rootHeap = (JKRExpHeap*)memory;
+        if (rootHeap != NULL) {
+            rootHeap = fn_8008163C(rootHeap, start, alignedSize, NULL, errorFlag);
         }
-        lbl_8053A8B0 = (JKRHeap*)heap;
+        heap = rootHeap;
+        lbl_8053A8B0 = (JKRHeap*)rootHeap;
     }
     heap->unk_0x6E = TRUE;
     return heap;

@@ -119,7 +119,12 @@ struct JAISeq : public JAISound, public JSUPtrLink {
     /* 0x0A8 */ JASTrack mTrack;
     /* 0x2F8 */ JAISoundChild* mChildren[32];
     /* 0x378 */ JAITempoMgr mTempoMgr;
-    /* 0x388 */ u8 unk_0x388[0x2C];
+    /* 0x388 */ JASSoundParams mParams;
+    /* 0x39C */ u8 unk_0x39C[0x8];
+    /* 0x3A4 */ s32 unk_0x3A4;
+    /* 0x3A8 */ struct JAISeqMgr* mSeqMgr;
+    /* 0x3AC */ JAISeqStrategyMgr* mStrategyMgr;
+    /* 0x3B0 */ JAISeqStrategy* mStrategy;
 }; // size 0x3B4
 
 extern "C" {

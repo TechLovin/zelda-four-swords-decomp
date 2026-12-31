@@ -3931,6 +3931,16 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
     return shapeDraw;
 }
 
+#pragma cplusplus on
+extern "C" void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
+extern "C" void fn_800CEA1C(J3DShapeFactory* self, u32 count) {
+    self->mpVcdVatCmdBuffer = (u8*)fn_800844C4(count * 0xC0, 0x20);
+    for (u32 i = 0; i < (count * 0xC0) / 4; i++) {
+        ((u32*)self->mpVcdVatCmdBuffer)[i] = 0;
+    }
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_800CEB28(J3DShapeFactory* self, s32 shapeNo, u32 flags) {
     s32 size = 0;
     u32 mtxGroupNum = self->mpShapeInitData[self->mpIndexTable[shapeNo]].mMtxGroupNum;

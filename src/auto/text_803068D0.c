@@ -37,8 +37,8 @@ extern const u8 lbl_80541618[4]; /* packet size in words */
 
 s32 fn_8022F340(s32 index);
 
-static inline s32 getSpriteCount(const UnkPacket_802F53F4* packet) {
-    return lbl_80541618[packet->mSizeType] - 7;
+static inline s32 getPacketSize(s32 sizeType) {
+    return lbl_80541618[sizeType];
 }
 
 static inline s32 getTile(UnkSprite* sprite) {
@@ -56,11 +56,12 @@ void fn_803068D0(UnkPacket_802F53F4* packet) {
         UnkSprite(*buffers)[SPRITE_COUNT] = lbl_80506F88[fn_8022F340(packet->mPlayer)];
         UnkSprite* sprites = buffers[buffer];
         const UnkSprite* src = packet->mSprites;
-        s32 sizeType = packet->mSizeType;
+        u8 sizeType = packet->mSizeType;
+        UnkSprite* dst;
         s32 i;
 
-        for (i = 0; i < lbl_80541618[sizeType] - 7; i++, src++) {
-            sprites[i] = *src;
+        for (i = 0, dst = sprites; i < lbl_80541618[sizeType] - 7; i++, src++, dst++) {
+            *dst = *src;
         }
         for (; i < SPRITE_COUNT; i++) {
             setX(&sprites[i], SPRITE_X_HIDDEN);

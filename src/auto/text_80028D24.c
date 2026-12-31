@@ -183,8 +183,10 @@ extern "C" void fn_80028DA8(s32 index, const char* name) {
         }
     }
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
+/* JASReport */
 extern "C" void fn_80028F54(const char* format, ...) {
     va_list args;
 

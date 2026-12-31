@@ -510,6 +510,7 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
     return size;
 }
 
+#pragma use_lmw_stmw on
 u32 fn_800E33FC(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags) {
     s32 size = 0;
     J3DMaterialFactory factory;

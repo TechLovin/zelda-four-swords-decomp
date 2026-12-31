@@ -283,9 +283,8 @@ extern const f32 lbl_8053B1F8; /* 0.5f */
 class JASInstParam {
 public:
     JASInstParam() {
-        mVolume = lbl_8053B1F0;
+        mPitch = mVolume = lbl_8053B1F0;
         unk_0x04 = lbl_8053B1F4;
-        mPitch = lbl_8053B1F0;
         mPan = lbl_8053B1F8;
         unk_0x10 = lbl_8053B1F4;
         unk_0x14 = 0;
@@ -613,6 +612,8 @@ extern "C" JASDisposer* fn_8003143C(JASDisposer* self, s16 shouldDelete) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" JASChannel* fn_80031750(s32 oscType, u8 key, u8 velocity, u16 priority, JASChannelCallback callback, void* data);
+#pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" JASChannel* fn_80031484(JASBank* bank, s32 program, u8 key, u8 velocity, u16 priority,
                                    JASChannelCallback callback, void* data) {
     if (program >= 0xF0) {
@@ -623,7 +624,7 @@ extern "C" JASChannel* fn_80031484(JASBank* bank, s32 program, u8 key, u8 veloci
     }
 
     JASInstParam param;
-    if (!bank->getParam(key, velocity, &param)) {
+    if (!bank->getParam(program, key, velocity, &param)) {
         return 0;
     }
 

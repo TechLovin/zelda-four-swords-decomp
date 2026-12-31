@@ -6,3 +6,8 @@ typedef struct UnkStruct_8044C028 {
     /* 0x14 */ f32 unk_0x14;
     /* 0x18 */ u8 unk_0x18;
 } UnkStruct_8044C028;
+
+void fn_8044C028(UnkStruct_8044C028* self, f32 value) {
+    self->unk_0x18 = 1;
+    self->unk_0x14 = value;
+}

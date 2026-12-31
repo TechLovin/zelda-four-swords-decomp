@@ -60,6 +60,13 @@ struct JASOscillatorData {
     /* 0x10 */ f32 mScale;
     /* 0x14 */ f32 mVertex;
 }; /* size: 0x18 */
+
+struct JASBank;
+
+/* JAudio2's JASBankList */
+struct JASBankList {
+    virtual JASBank* getBank(u32 bankNumber) const = 0;
+};
 #pragma cplusplus reset
 typedef struct JASOscillatorData JASOscillatorData;
 
@@ -690,12 +697,14 @@ s32 fn_8003843C(JASTrack* track) {
 }
 
 #pragma cplusplus on
-JASTrackFlag fn_800385AC(JASTrack* track) {
+#pragma use_lmw_stmw on
+extern "C" bool fn_800385AC(JASTrack* track) {
     if (track->mParent != NULL) {
         return track->mPaused || fn_800385AC(track->mParent);
     }
     return track->mPaused;
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset

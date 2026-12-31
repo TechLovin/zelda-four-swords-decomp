@@ -1806,6 +1806,49 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
 
 extern "C" void* fn_8009DB08(const char* name);
 extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
+/* J2DPictureEx::insertCommon */
+extern "C" void fn_800B2508(J2DPictureEx* self, u8 index, f32 blend);
+/* J2DPictureEx::isInsert */
+extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index);
+
+/* J2DPictureEx::append(JUTTexture*, f32) */
+extern "C" bool fn_800B22F0(J2DPictureEx* self, JUTTexture* texture, f32 blend) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    return self->insert(texture, self->mMaterial->mTexGenNum, blend);
+}
+
+/* J2DPictureEx::insert(const ResTIMG*, JUTPalette*, u8, f32) */
+extern "C" bool fn_800B2338(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend) {
+    if (img == 0) {
+        return false;
+    }
+    if (!fn_800B283C(self, index)) {
+        return false;
+    }
+    fn_800B2508(self, index, blend);
+    self->mMaterial->mTevBlock->insertTexture(index, img, palette);
+    return true;
+}
+
+/* J2DPictureEx::insert(const char*, JUTPalette*, u8, f32) */
+extern "C" bool fn_800B23EC(J2DPictureEx* self, const char* name, JUTPalette* palette, u8 index, f32 blend) {
+    return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
+}
+
+/* J2DPictureEx::insert(JUTTexture*, u8, f32) */
+extern "C" bool fn_800B2464(J2DPictureEx* self, JUTTexture* texture, u8 index, f32 blend) {
+    if (texture == 0) {
+        return false;
+    }
+    if (!fn_800B283C(self, index)) {
+        return false;
+    }
+    fn_800B2508(self, index, blend);
+    self->mMaterial->mTevBlock->insertTexture(index, texture);
+    return true;
+}
 
 /* J2DPictureEx::setBlendColorRatio */
 extern "C" void fn_800B4798(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
@@ -1875,21 +1918,21 @@ extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
 }
 
 /* J2DPictureEx::isSetBlackWhite */
-extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white) {
+extern "C" bool fn_800B5348(const J2DPictureEx* self, const JUTColor& black, const JUTColor& white) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         return true;
     }
     u8 texGenNum = self->mMaterial->mTexGenNum;
     self->mMaterial->mTevBlock->getTevStageNum();
-    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
-    if (maxStage == 16) {
+    int maxStage = self->mMaterial->mTevBlock->getMaxStage();
+    if ((u8)maxStage == 16) {
         return true;
     }
-    if (maxStage == 1) {
+    if ((u8)maxStage == 1) {
         return false;
     }
     u8 stageNum = texGenNum == 1 ? 2 : texGenNum + 2;
-    return maxStage >= stageNum;
+    return stageNum <= (u8)maxStage;
 }
 
 /* J2DPictureEx::getBlack */

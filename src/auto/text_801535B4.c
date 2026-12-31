@@ -170,6 +170,10 @@ void fn_801545F0(PSVec3f* __restrict dst, const PSVec3f* __restrict src) {
     dst->z += src->z;
 }
 
+void fn_80154614(UnkStruct_80154614* self, s32 arg1) {
+    self->unk_0xB8 = arg1;
+}
+
 u8 fn_80154624(s32 index) {
     UnkStruct_802D6A9C* self = fn_802D6A9C();
 

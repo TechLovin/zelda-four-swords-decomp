@@ -20,3 +20,34 @@ typedef struct UnkStruct_8035533C {
 u8 fn_801F132C(void* self, s32 layer, UnkPos* pos, s32* timer);
 u8 fn_801F15BC(void* self, s32 layer, UnkPos* pos);
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
+
+u8 fn_8035533C(UnkStruct_8035533C* self, s32 layer, UnkPos* pos) {
+    if (self->unk_0x230 == 0) {
+        s32 type = fn_8022461C(pos, layer);
+
+        if (type == 0x27 || type == 3) {
+            return FALSE;
+        }
+
+        /* half tiles: only one side of the 16x16 tile blocks */
+        if (type == 4 || type == 0x28 || type == 0x2C) {
+            if (((s32)pos->y & 0xF) >= 8) {
+                return FALSE;
+            }
+        } else if (type == 5 || type == 0x29 || type == 0x2D) {
+            if (((s32)pos->y & 0xF) < 8) {
+                return FALSE;
+            }
+        } else if (type == 6 || type == 0x2A || type == 0x2E) {
+            if (((s32)pos->x & 0xF) >= 8) {
+                return FALSE;
+            }
+        } else if (type == 7 || type == 0x2B || type == 0x2F) {
+            if (((s32)pos->x & 0xF) < 8) {
+                return FALSE;
+            }
+        }
+        return fn_801F15BC(self, layer, pos);
+    }
+    return fn_801F132C(self, layer, pos, &self->unk_0x2B8);
+}

@@ -354,6 +354,17 @@ void fn_800EAF6C(JPADynamicsBlock* self) {
     }
 }
 
+JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
+    if (self->mPtclFreeList->mNum != 0) {
+        JPANode* node = JPAList_pop_front(self->mPtclFreeList);
+
+        JPAList_push_front(&self->mAlivePtclChild, node);
+        fn_800EFC0C(&node->mObject, self->mManager->mWorkData, parent);
+        return &node->mObject;
+    }
+    return NULL;
+}
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;

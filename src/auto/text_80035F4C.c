@@ -63,7 +63,9 @@ typedef struct TChannelMgr {
 
 void fn_80036898(JASTrack* track);
 void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
+s32 fn_8003843C(JASTrack* track);
 s32 fn_80038904(JASTrack* track);
+u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 release);
 void fn_800391E0(void* list);
 
 extern const u32 lbl_8053B288;

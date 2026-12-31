@@ -83,7 +83,8 @@ typedef struct JASTrack {
     /* 0x1E4 */ f32 mVibPitch;
     /* 0x1E8 */ f32 mTremDepth;
     /* 0x1EC */ f32 mTremPitch;
-    /* 0x1F0 */ u8 unk_0x1F0[4];
+    /* 0x1F0 */ u16 mVibDelay;
+    /* 0x1F2 */ u16 mTremDelay;
     /* 0x1F4 */ s16 unk_0x1F4[8];
     /* 0x204 */ s16 unk_0x204[8];
     /* 0x214 */ u8 unk_0x214;
@@ -402,7 +403,11 @@ extern "C" void fn_80036310(JASTrack* track, u32 count) {
     track->mChannelMgrCount = 1;
     for (u32 i = 1; i < count; i++) {
         if (track->mChannelMgrs[i] == NULL) {
-            track->mChannelMgrs[i] = newChannelMgr(track);
+            TChannelMgr* mgr = (TChannelMgr*)allocChannelMgr();
+            if (mgr != NULL) {
+                mgr = fn_800392F4(mgr, track);
+            }
+            track->mChannelMgrs[i] = mgr;
             if (track->mChannelMgrs[i] == NULL) {
                 return;
             }
@@ -852,6 +857,27 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
     }
     list->Push_back(track);
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800391E0(TTrackList* list) {
+    TTrackLinkList::iterator it = list->begin();
+    while (!(it == list->end())) {
+        TTrackLinkList::iterator next = it;
+        ++next;
+        JASTrack* track = &*it;
+        if (fn_80039060(track) < 0) {
+            list->Remove(track);
+            if (track->mAutoDelete) {
+                fn_8003626C(track, 1);
+            }
+        }
+        it = next;
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 TChannelMgr* fn_800392F4(TChannelMgr* mgr, JASTrack* track) {

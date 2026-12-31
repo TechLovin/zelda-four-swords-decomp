@@ -14,50 +14,87 @@ typedef struct UnkPlayerManager {
     UnkPlayer* unk_0x4[4];
 } UnkPlayerManager;
 
+#pragma cplusplus on
+extern "C" {
 extern UnkPlayerManager* lbl_8053AC90;
 
-s32 fn_80240644(UnkPlayer* player); // leader of a player
-u8 fn_80240808(UnkPlayer* player);  // has a leader
-
-inline u8 fn_8023F984(UnkPlayer* player) {
-    return player->unk_0xCAC;
+s32 fn_80240644(UnkPlayer* player);  // leader of a player
+bool fn_80240808(UnkPlayer* player); // has a leader
 }
 
-// is the player active
-inline u8 fn_8023F264(s32 index) {
-    if (lbl_8053AC90 == NULL) {
-        return 0;
+static inline bool isPlayerActive(s32 index) {
+    if (!lbl_8053AC90) {
+        return false;
     }
     if (index < 0) {
-        return 0;
+        return false;
     }
     if (index >= 4) {
-        return 0;
+        return false;
     }
-    if (lbl_8053AC90->unk_0x4[index] == NULL) {
-        return 0;
+    if (!lbl_8053AC90->unk_0x4[index]) {
+        return false;
     }
-    return fn_8023F984(lbl_8053AC90->unk_0x4[index]);
+    return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
 // does the player have a leader
-inline u8 fn_8022F514(s32 index) {
-    if (lbl_8053AC90 == NULL) {
-        return 0;
+static inline bool hasLeader(s32 index) {
+    if (!lbl_8053AC90) {
+        return false;
     }
-    if (!fn_8023F264(index)) {
-        return 0;
+    if (!isPlayerActive(index)) {
+        return false;
     }
     return fn_80240808(lbl_8053AC90->unk_0x4[index]);
 }
 
 // leader of a player, -1 if none
-inline s32 fn_8022F3DC(s32 index) {
-    if (lbl_8053AC90 == NULL) {
+static inline s32 getLeader(s32 index) {
+    if (!lbl_8053AC90) {
         return -1;
     }
-    if (!fn_8023F264(index)) {
+    if (!isPlayerActive(index)) {
         return -1;
     }
     return fn_80240644(lbl_8053AC90->unk_0x4[index]);
 }
+
+// are two players the same, or in the same group (one leads the other, or they share a leader)
+extern "C" bool fn_8022E438(s32 index, s32 otherIndex) {
+    if (!lbl_8053AC90) {
+        return false;
+    }
+    if (index < 0) {
+        return false;
+    }
+    if (index >= 4) {
+        return false;
+    }
+    if (otherIndex < 0) {
+        return false;
+    }
+    if (otherIndex >= 4) {
+        return false;
+    }
+    if (!isPlayerActive(index)) {
+        return false;
+    }
+    if (!isPlayerActive(otherIndex)) {
+        return false;
+    }
+    if (index == otherIndex) {
+        return true;
+    }
+    if (hasLeader(index)) {
+        if (otherIndex == getLeader(index)) {
+            return true;
+        }
+        return getLeader(index) == getLeader(otherIndex);
+    }
+    if (hasLeader(otherIndex)) {
+        return index == getLeader(otherIndex);
+    }
+    return false;
+}
+#pragma cplusplus reset

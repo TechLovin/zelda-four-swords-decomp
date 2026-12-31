@@ -28,3 +28,17 @@ UnkScene* fn_802D6A9C(void);
 u8 fn_801CE9F8(UnkActor* self);
 u8 fn_801CEA60(UnkActor* self);
 
+u8 fn_801BFA50(UnkActor* self) {
+    u8 result = 0;
+
+    if (!(self->unk_0x230 & 0x4000)) {
+        s32 layer = self->mLayer;
+
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0 && self->unk_0x14 > lbl_8053ED38) {
+            result = fn_801CEA60(self);
+        } else {
+            result = fn_801CE9F8(self);
+        }
+    }
+    return result;
+}

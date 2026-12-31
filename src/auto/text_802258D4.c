@@ -125,16 +125,14 @@ static inline u16 getTileAttribute(UnkVec2_80226AE0* pos, int layer) {
 }
 
 static inline s32 isInTable(const u16* table, u16 tile) {
-    s32 result = FALSE;
     s32 i;
 
     for (i = 0; i < 9; i++) {
         if (tile == table[i]) {
-            result = TRUE;
-            break;
+            return TRUE;
         }
     }
-    return result;
+    return FALSE;
 }
 
 s32 fn_802258D4(UnkVec2_80226AE0* pos, s32 layer) {

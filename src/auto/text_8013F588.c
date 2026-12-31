@@ -12,3 +12,7 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_8013C958(void* self, void* actor);
+
+void fn_8013F588(void* self, void* actor) {
+    fn_8013C958(lbl_8053AB10->unk_0x28, actor);
+}

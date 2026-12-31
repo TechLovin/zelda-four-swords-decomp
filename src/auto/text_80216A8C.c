@@ -64,3 +64,9 @@ static inline void setActorRect(UnkActorRect* self, f32 x, f32 y, s32 direction)
     moveRect(&self->mRect, x, y);
     self->mDirection = direction;
 }
+
+void fn_80217128(UnkActorRect* self) {
+    self->mActor = NULL;
+    self->mDirection = 0;
+    clearRect(&self->mRect);
+}

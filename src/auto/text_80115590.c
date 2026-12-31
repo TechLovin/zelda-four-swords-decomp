@@ -31,12 +31,22 @@ typedef struct UnkObject_80115590 {
     /* 0x29C */ s32 unk_0x29C;
     /* 0x2A0 */ s32 unk_0x2A0;
     /* 0x2A4 */ s32 unk_0x2A4;
-    /* 0x2A8 */ s32 unk_0x2A8[7];
-    /* 0x2C4 */ s32 unk_0x2C4[3];
-    /* 0x2D0 */ s32 unk_0x2D0[5];
+    /* 0x2A8 */ UnkHandle_80115590 unk_0x2A8[7];
+    /* 0x2C4 */ UnkHandle_80115590 unk_0x2C4[3];
+    /* 0x2D0 */ UnkHandle_80115590 unk_0x2D0[5];
     /* 0x2E4 */ s32 unk_0x2E4;
-    /* 0x2E8 */ void* unk_0x2E8[2];
+    /* 0x2E8 */ UnkHandle_80115590 unk_0x2E8[2];
 } UnkObject_80115590;
+
+static inline void UnkHandle_80115590_clear(UnkHandle_80115590* self) {
+    self->mPtr = NULL;
+}
+
+static inline UnkHandle_80115590 UnkHandle_80115590_null(void) {
+    UnkHandle_80115590 handle;
+    handle.mPtr = NULL;
+    return handle;
+}
 
 extern u8 lbl_8049D83C[]; /* vtable */
 extern void* lbl_8053AF80;

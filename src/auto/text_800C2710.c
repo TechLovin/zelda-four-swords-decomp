@@ -14,12 +14,19 @@ typedef struct UnkStruct_800CAAAC {
     /* 0x4 */ s32 unk_0x4;
 } UnkStruct_800CAAAC;
 
+#pragma cplusplus on
 typedef struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;
     /* 0x2 */ u8 b;
     /* 0x3 */ u8 a;
 } GXColor;
+
+struct J3DGXColor : public GXColor {
+    J3DGXColor() {}
+    J3DGXColor(const GXColor& color) : GXColor(color) {}
+};
+#pragma cplusplus reset
 
 typedef struct J3DMaterialInitData {
     /* 0x000 */ u8 mMaterialMode;

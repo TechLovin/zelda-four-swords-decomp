@@ -30,6 +30,10 @@ void dtor_80084580(void* ptr);
 void fn_8003D7F4(UnkNode* node, s32 arg1, s32 arg2);
 void fn_8003E818(UnkNode* node, s32 arg1);
 
+s32 fn_8003A5DC(void) {
+    return 0;
+}
+
 void fn_8003AC64(UnkNodeOwner* self, s32 arg1) {
     UnkNode* node = self->unk_0x0C;
 

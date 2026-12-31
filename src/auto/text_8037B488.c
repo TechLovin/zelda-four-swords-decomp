@@ -1,2 +1,17 @@
 /* Functions from 0x8037B488 to 0x8037B7F8, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkStruct_8037B488 {
+    /* 0x000 */ u8 unk_0x000[0x234];
+    /* 0x234 */ s32 unk_0x234; /* frames left */
+    /* 0x238 */ s32 unk_0x238; /* pattern shown */
+    /* 0x23C */ s32 unk_0x23C; /* step in the pattern table */
+    /* 0x240 */ u8 unk_0x240[0x8];
+    /* 0x248 */ s32 unk_0x248;
+} UnkStruct_8037B488;
+
+extern u8 lbl_8053A1F8[4];
+extern u8 lbl_8053A1FC[4];
+extern u8 lbl_8053A200[4];
+extern u8 lbl_8053A204[8];
+

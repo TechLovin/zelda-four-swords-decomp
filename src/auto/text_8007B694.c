@@ -457,6 +457,17 @@ void fn_8007E9A0(JKRDvdFile* self) {
     self->unk_0x58 = 0;
 }
 
+u8 fn_8007EA0C(JKRDvdFile* self, const char* path) {
+    if (!self->mIsAvailable) {
+        self->mIsAvailable = fn_80048474(path, &self->mFileInfo) != FALSE;
+        if (self->mIsAvailable) {
+            fn_80086F58(&lbl_8052E820, &self->mDvdLink);
+            fn_8004A9EC(&self->mFileInfo);
+        }
+    }
+    return self->mIsAvailable;
+}
+
 s32 fn_8007EB7C(JKRDvdFile* self, void* addr, s32 length, s32 offset) {
     s32 result;
 

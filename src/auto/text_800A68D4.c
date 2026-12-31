@@ -137,7 +137,9 @@ typedef struct J2DMaterial {
     /* 0x10 */ J2DGXColor mMatColor;
     /* 0x14 */ u8 unk_0x14[0x22 - 0x14];
     /* 0x22 */ u8 mCullMode;
-    /* 0x23 */ u8 unk_0x23[0x70 - 0x23];
+    /* 0x23 */ u8 unk_0x23[0x28 - 0x23];
+    /* 0x28 */ u32 mTexGenNum; // the start of the material's J2DTexGenBlock
+    /* 0x2C */ u8 unk_0x2C[0x70 - 0x2C];
     /* 0x70 */ J2DTevBlock* mTevBlock;
 } J2DMaterial;
 

@@ -38,7 +38,9 @@ typedef struct UnkStruct_8053AAF8_04_0C {
             /* 0x3C8 */ UnkStruct_8053AAF8_04_0C_3C8 unk_0x3C8[1]; /* more than one, count unknown */
         };
     };
-    /* 0x6E8 */ u8 pad_0x6E8[0x12880];
+    /* 0x6E8 */ u8 pad_0x6E8[0x960];
+    /* 0x1048 */ u64 unk_0x1048[10][10][8]; /* 4 bits per entry; the first dimension is a guess */
+    /* 0x2948 */ u8 pad_0x2948[0x10620];
     /* 0x12F68 */ u32 unk_0x12F68[32]; /* bit flags */
     /* 0x12FE8 */ u32 unk_0x12FE8[32]; /* bit flags, count unknown */
     /* 0x13068 */ u8 pad_0x13068[0x150];
@@ -432,6 +434,34 @@ BOOL fn_802DE7CC(void) {
     }
     obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
     if (obj->unk_0x04 == 0 && obj->unk_0x08 == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_802DE93C(void) {
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if ((lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 4 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 0) ||
+            (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 7 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 2)) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    return FALSE;
+}
+
+BOOL fn_802DE9A0(void) {
+    s32 value;
+
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if ((lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 2 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 3) ||
+            (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 7 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 1)) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    value = lbl_80529DEC.unk_0x12C + lbl_80529DEC.unk_0x128 * 4;
+    if (value == 1 || value == 6) {
         return TRUE;
     }
     return FALSE;

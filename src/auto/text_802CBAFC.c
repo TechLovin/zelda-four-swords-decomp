@@ -65,3 +65,35 @@ static inline u32 getParams(const UnkActor* self) {
 static inline u32 getSwitchId(u32 params, s32 index) {
     return (params >> lbl_8046D8F8[index]) & 0x1F;
 }
+
+void fn_802CBAFC(UnkActor* self) {
+    s32 count = getCount(fn_801F856C());
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        UnkActor* actor = getActor(fn_801F856C(), i);
+
+        if (actor != NULL && (actor->mType == 'SWT4' || actor->mType == 'LOSW') &&
+            self->unk_0x170 == actor->unk_0x170) {
+            u32 params = getParams(actor);
+            s32 j;
+
+            for (j = 0; j < 4; j++) {
+                if (self->unk_0x244 == getSwitchId(params, j)) {
+                    self->unk_0x258 = params >> 27;
+                    if (fn_802D800C(fn_802D6A9C(), self->unk_0x258)) {
+                        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xBE);
+                        if (self->unk_0x230 == NULL) {
+                            self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0x428, 1, 0, NULL, NULL, 1, lbl_80540DC0);
+                        }
+                        if (self->unk_0x234 == NULL) {
+                            self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0x429, 1, 0, NULL, NULL, 1, lbl_80540DC0);
+                        }
+                        self->unk_0x238 = 4;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}

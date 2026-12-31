@@ -42,6 +42,46 @@ void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JK
                   u32 offset, s32* compression, u32* returnSize);
 u8* fn_800811D4(void); // firstSrcData
 
+void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize) {
+    JKRDvdFile file;
+    void* result;
+
+    fn_8007E7E0(&file);
+    if (!fn_8007EA0C(&file, path)) {
+        fn_8007E904(&file, -1);
+        return NULL;
+    }
+    result = fn_800808DC(&file, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression, returnSize);
+    fn_8007E904(&file, -1);
+    return result;
+}
+
+u8* fn_800811D4(void) {
+    u8* buffer;
+    u32 length;
+    u32 size;
+
+    lbl_8053A864 = lbl_8053A84C - 0x19;
+    buffer = lbl_8053A848;
+    length = lbl_8053A84C - lbl_8053A848;
+    size = lbl_8053A860 < length ? lbl_8053A860 : length;
+    while (TRUE) {
+        s32 result = fn_80048874(&lbl_8053A868->mFileInfo, buffer, size, lbl_8053A85C, 2);
+        if (result >= 0) {
+            break;
+        }
+        if (result == -3 || !lbl_80539D70) {
+            return NULL;
+        }
+        fn_8004C228();
+    }
+    DCInvalidateRange(buffer, size);
+    lbl_8053A85C += size;
+    lbl_8053A860 -= size;
+    return buffer;
+}
+
 u8 fn_800813B4(void) {
     return lbl_80539D70;
 }

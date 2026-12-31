@@ -40,6 +40,19 @@ static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
     return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
 }
 
+static inline u32 packParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
+    u32 params = arg0 << 30;
+    params |= arg1 << 29;
+    params |= (arg2 & 0x1F) << 24;
+    params |= arg3 << 8;
+    params |= layer;
+    return params;
+}
+
+static inline void addEntryKey(Vec2f key, Vec2f pos, u32 params, u32 id) {
+    fn_802D6D70(fn_802D6A9C(), &pos, &key, params, id);
+}
+
 static inline void addEntry(Vec2f pos, Vec2f key, u32 params, u32 id) {
     fn_802D6D70(fn_802D6A9C(), &pos, &key, params, id);
 }

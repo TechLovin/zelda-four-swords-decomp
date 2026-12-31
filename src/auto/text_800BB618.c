@@ -293,3 +293,7 @@ void fn_800BFF1C(void) {
 
 }
 
+void fn_800BFF30(void) {
+
+}
+

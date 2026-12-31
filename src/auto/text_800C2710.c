@@ -41,3 +41,7 @@ void fn_800C9D14(void) {
 
 }
 
+void fn_800C9D18(void) {
+
+}
+

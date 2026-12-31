@@ -133,7 +133,7 @@ struct JUTResFont {
     /* 0x20 */ s32 mHeight;
     /* 0x24 */ u8 mTexObj[0x20]; /* GXTexObj */
     /* 0x44 */ s32 mTexPageIdx;
-    /* 0x48 */ void* mResFont;
+    /* 0x48 */ ResFONT* mResFont;
     /* 0x4C */ ResFontInf1* mInf1Ptr;
     /* 0x50 */ void** mpMemBlocks;
     /* 0x54 */ ResFontWid1** mpWidthBlocks;

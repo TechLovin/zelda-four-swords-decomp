@@ -311,6 +311,33 @@ typedef struct J3DTexGenBlockBasic {
     /* 0x5C */ J3DNBTScale mNBTScale;
 } J3DTexGenBlockBasic; /* size = 0x6C */
 
+typedef struct J3DIndTexOrder {
+    /* 0x0 */ u8 mCoord;
+    /* 0x1 */ u8 mMap;
+    /* 0x2 */ u8 unk_0x2[2];
+} J3DIndTexOrder; /* size = 0x4 */
+
+typedef struct J3DIndTexMtx {
+    /* 0x00 */ f32 mOffsetMtx[2][3];
+    /* 0x18 */ s8 mScaleExp;
+} J3DIndTexMtx; /* size = 0x1C */
+
+typedef struct J3DIndTexCoordScale {
+    /* 0x0 */ u8 mScaleS;
+    /* 0x1 */ u8 mScaleT;
+    /* 0x2 */ u8 unk_0x2[2];
+} J3DIndTexCoordScale; /* size = 0x4 */
+
+typedef struct J3DIndBlockFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mIndTexStageNum;
+    /* 0x05 */ J3DIndTexOrder mIndTexOrder[4];
+    /* 0x18 */ J3DIndTexMtx mIndTexMtx[3];
+    /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
+} J3DIndBlockFull; /* size = 0x7C */
+
+void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src); /* J3DIndTexMtx::operator= */
+
 typedef struct JUTNameTab {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xC];
@@ -1175,6 +1202,9 @@ void fn_800DF0F8(J3DColorBlockLightOn* block, const u8* colorChanNum) {
     block->mColorChanNum = *colorChanNum;
 }
 
+void fn_800DF374(J3DColorBlockLightOff* block, u32 idx, const J3DColorChan* chan) {
+    block->mColorChan[idx] = *chan;
+}
 
 u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
     return block->mMatColorOffset;

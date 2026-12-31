@@ -492,6 +492,13 @@ typedef struct JPAFieldPoint {
     /* 0x1C */ f32 mSqDist;
 } JPAFieldPoint;
 
+typedef struct JPAFieldVortex {
+    /* 0x00 */ JPAFieldBase base;
+    /* 0x10 */ TVec3f mAxis;
+    /* 0x1C */ f32 mSqRadius;
+    /* 0x20 */ f32 mInvSqRadius;
+} JPAFieldVortex; // size 0x24
+
 typedef struct JPAFieldBlock {
     /* 0x00 */ const JPAFieldBlockData* mData;
     /* 0x04 */ JPAFieldBase* mField;
@@ -863,10 +870,10 @@ void fn_800E67B4(JPAEmitterWorkData* work) {
     prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
     prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
     prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
-    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
     env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
     env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
     env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }

@@ -43,16 +43,6 @@ struct JAISoundHandle {
 }; // size 0x4
 
 struct JAISoundHandles {
-    JAISoundHandle* findHandle(u32 id) {
-        for (s32 i = 0; i < mNumHandles; i++) {
-            JAISound* sound = mHandles[i].mSound;
-            if (sound != 0 && sound->getID() == id) {
-                return &mHandles[i];
-            }
-        }
-        return 0;
-    }
-
     /* 0x0 */ JAISoundHandle* mHandles;
     /* 0x4 */ s32 mNumHandles;
 }; // size 0x8
@@ -64,9 +54,15 @@ void fn_80026100(JAISoundHandles* self, const Vec3f* pos);
 }
 
 JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
+    u32 soundID = id;
+
     for (s32 i = 0; i < self->mNumHandles; i++) {
-        if (self->mHandles[i].hasSoundID(id)) {
-            return &self->mHandles[i];
+        JAISound* sound = self->mHandles[i].mSound;
+        if (sound != 0) {
+            u32 handleID = sound->getID();
+            if (handleID == soundID) {
+                return &self->mHandles[i];
+            }
         }
     }
     return 0;

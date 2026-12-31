@@ -64,12 +64,15 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
 }
 
 extern "C" void fn_8035C3A8(UnkClass_8035C3A8* self) {
-    f32 x = self->unk_0x23C;
-    f32 y = self->unk_0x240;
-    f32 range = self->unk_0x254;
+    f32 bottom, top, y, x;
+
+    y = self->unk_0x240;
+    bottom = y + self->unk_0x254;
+    top = y - self->unk_0x254;
+    x = self->unk_0x23C;
 
     lbl_8053AB10->unk_0x24->unk_0x179 = 1;
-    requestUnk7F8(lbl_8053AB10->unk_0x24, 5, x, y - range, x, y + range);
+    requestUnk7F8(lbl_8053AB10->unk_0x24, 5, x, top, x, bottom);
 
     self->unk_0x274++;
     if (self->unk_0x260 != 0) {

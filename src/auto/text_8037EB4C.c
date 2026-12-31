@@ -47,15 +47,6 @@ extern const f32 lbl_805430C4;
 #pragma cplusplus on
 extern "C" void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 
-static inline f32 getScale(const UnkStruct_80390B64* entry) {
-    f32 scale = lbl_805430C4;
-
-    if ((entry->unk_0x28 >> 6) & 1) {
-        scale = lbl_8050DB0C.unk_0x38;
-    }
-    return scale;
-}
-
 static inline UnkStruct_80390B64* getEntry(s32 index) {
     return lbl_8053AD78->unk_0x114[index];
 }

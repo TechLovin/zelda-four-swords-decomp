@@ -15,3 +15,15 @@ void fn_80029A10(void) {
     fn_8004F5C0();
 }
 
+void fn_80029A50(s32 outputRate) {
+    lbl_8053A300 = outputRate;
+    if (outputRate == 0) {
+        lbl_80539BCC = 7;
+        lbl_80539BC8 = 32000.0f;
+    } else {
+        lbl_80539BCC = 10;
+        lbl_80539BC8 = 48000.0f;
+    }
+    lbl_80539BC8 *= 1.0008897f;
+}
+

@@ -15,3 +15,17 @@ typedef struct UnkEntryList {
 s32 fn_80215E48(UnkEntryList* self, s32 index) {
     return self->mEntries[index].mId;
 }
+
+s32 fn_80215E58(UnkEntryList* self, s32 id) {
+    s32 result = -1;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        if (id == self->mEntries[i].mId) {
+            result = i;
+            break;
+        }
+    }
+    return result;
+}
+

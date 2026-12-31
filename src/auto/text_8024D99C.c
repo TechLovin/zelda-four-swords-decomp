@@ -24,11 +24,36 @@ typedef struct UnkPlayer {
 
 void fn_8024B2E0(UnkPlayer* player);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+typedef struct Vec3fPair {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} Vec3fPair;
 
-    *(__vec2x32float__*)&dst->x = xy;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    f32 z = src->z;
+    __vec2x32float__ xy = ((const Vec3fPair*)src)->xy;
+
+    ((Vec3fPair*)dst)->xy = xy;
     dst->z = z;
 }
 
+s32 fn_8024D99C(UnkPlayer* player, const Vec3f* arg1, u8 arg2) {
+    Vec3f_copy(&player->unk_0x32C, arg1);
+    player->unk_0x452++;
+    if (player->unk_0x452 >= 0x18) {
+        player->unk_0x452 = 0;
+    }
+    if (player->unk_0x3DC == 0) {
+        player->unk_0x450 = 0;
+    } else if (player->unk_0x3DC == 1) {
+        player->unk_0x450 = 8;
+    } else if (player->unk_0x3DC == 2) {
+        player->unk_0x450 = 0x10;
+    } else {
+        player->unk_0x450 = 0x18;
+    }
+    player->unk_0x450 += (u8)(player->unk_0x452 / 3);
+    player->unk_0xCA2 = arg2;
+    fn_8024B2E0(player);
+    return 1;
+}

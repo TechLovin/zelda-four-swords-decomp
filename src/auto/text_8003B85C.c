@@ -154,6 +154,42 @@ typedef struct JAISoundMgr {
 
 extern void* lbl_804954B8[]; /* JAISoundMgr's vtable */
 
+#pragma cplusplus on
+union JAISoundID {
+    bool isAnonymous() const { return mId == 0xFFFFFFFF; }
+
+    /* 0x00 */ u32 mId;
+    /* 0x00 */ JAISoundIDInfo mInfo;
+}; // size 0x4
+
+extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
+
+/* Whether loading the sequence failed; its block is free to use again. */
+static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
+    for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
+        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == id.mId) {
+            block->mSoundID = 0xFFFFFFFF;
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline u32 getBlockSeqData(JSUPtrList* blocks, JAISoundID id) {
+    if (id.isAnonymous()) {
+        return 0;
+    }
+    for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
+        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == id.mId) {
+            return block->mRegion.mAddr;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance);
 void fn_8002339C(JAISeMgr* self);
 JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance);
@@ -177,12 +213,13 @@ extern "C" void fn_8003B85C(JAUSeqCollection* self, const void* data) {
 }
 
 #pragma cplusplus on
-extern "C" JAUSeqDataMgr_SeqCollection* fn_8003B8AC(JAUSeqDataMgr_SeqCollection* self) {
+extern "C" void fn_8003B8AC(JAUSeqDataMgr_SeqCollection* self) {
+    JAUSeqCollection* collection = &self->mCollection;
+
     initSeqDataMgr(&self->vtbl);
-    self->mCollection.mData = 0;
+    collection->mData = 0;
     self->vtbl = lbl_804954A0;
     self->mUser = 0;
-    return self;
 }
 #pragma cplusplus reset
 

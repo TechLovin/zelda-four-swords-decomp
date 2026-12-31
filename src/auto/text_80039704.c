@@ -16,3 +16,9 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[TRACK_PORT_MAX];
 } JASTrackPort; /* size: 0x24 */
 
+void* fn_80039940(PointerTable* table, u32 index) {
+    if (index >= table->mCount) {
+        return NULL;
+    }
+    return table->mEntries[index];
+}

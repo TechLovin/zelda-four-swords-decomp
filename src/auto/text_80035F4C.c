@@ -240,6 +240,30 @@ u32 fn_8003611C(JASSeqReader* reader) {
     return value;
 }
 
+JASTrack* fn_80036188(JASTrack* track) {
+    s32 i;
+
+    fn_800332D0(track);
+    fn_80033018(track->unk_0x080);
+    for (i = 0; i < TRACK_MOVE_PARAM_MAX; i++) {
+        track->mMoveParams[i].mCurrent = 0.0f;
+        track->mMoveParams[i].mTarget = 0.0f;
+        track->mMoveParams[i].mTime = 0;
+    }
+    fn_80066FFC(track->mMoveParams, fn_80039560, NULL, sizeof(MoveParam), TRACK_MOVE_PARAM_MAX);
+    fn_800392F4((TChannelMgr*)track->unk_0x180, track);
+    track->mChannelMgrCount = 1;
+    track->unk_0x240 = 0;
+    track->mNode.mNext = NULL;
+    track->mNode.mPrev = NULL;
+    track->mChannelMgrs[0] = (TChannelMgr*)track->unk_0x180;
+    for (i = 1; i < 4; i++) {
+        track->mChannelMgrs[i] = NULL;
+    }
+    fn_80036420(track);
+    return track;
+}
+
 void fn_80036750(JASTrack* track) {
     s32 i;
 

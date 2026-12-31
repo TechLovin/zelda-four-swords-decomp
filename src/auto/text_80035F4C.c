@@ -49,9 +49,25 @@ typedef struct JASTrack {
     /* 0x248 */ TLinkListNode mNode;
 } JASTrack; /* size: 0x250 */
 
+/* JSystem's JASTrack::MoveParam_ */
+typedef struct MoveParam_ {
+    /* 0x0 */ f32 mValue;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mCount;
+} MoveParam_; /* size: 0xC */
+
+/* JSystem's JASChannel, only the start */
+typedef struct JASChannel {
+    /* 0x0 */ s32 mStatus;
+    /* 0x4 */ u8 unk_0x4;
+} JASChannel;
+
+void fn_8002AD9C(JASChannel* channel, u16 directRelease); /* JASChannel::release */
+void fn_8002C19C(JASChannel* channel);
+
 /* JSystem's JASTrack::TChannelMgr */
 typedef struct TChannelMgr {
-    /* 0x00 */ void* mChannels[TRACK_CHANNEL_MAX];
+    /* 0x00 */ JASChannel* mChannels[TRACK_CHANNEL_MAX];
     /* 0x20 */ f32 mVolume;
     /* 0x24 */ f32 mPitch;
     /* 0x28 */ f32 mFxMix;

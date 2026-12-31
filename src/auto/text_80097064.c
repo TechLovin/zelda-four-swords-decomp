@@ -1148,6 +1148,57 @@ void fn_8009F5B8(void) {
 }
 
 #pragma cplusplus on
+static inline void J2DWindow_setContentsColor(J2DWindow* self, JUTColor color) {
+    fn_800A0CE4(self, JUTColor(color), JUTColor(color), JUTColor(color), JUTColor(color));
+}
+
+/* J2DWindow::J2DWindow() */
+extern "C" J2DWindow* fn_8009F5BC(J2DWindow* self) {
+    fn_800948E0(self);
+    *(void***)self = lbl_80499948;
+    self->mFrameTexture[0] = 0;
+    self->mFrameTexture[1] = 0;
+    self->mFrameTexture[2] = 0;
+    self->mFrameTexture[3] = 0;
+    self->mContentsTexture = 0;
+    self->mPalette = 0;
+    self->mContentsColor[0].set(0xFFFFFFFF);
+    self->mContentsColor[1].set(0xFFFFFFFF);
+    self->mContentsColor[2].set(0xFFFFFFFF);
+    self->mContentsColor[3].set(0xFFFFFFFF);
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    self->unk_0x144 = 0;
+    J2DWindow_setContentsColor(self, JUTColor(0xFFFFFFFF));
+    self->mBlack = JUTColor(0);
+    self->mWhite = JUTColor(0xFFFFFFFF);
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* J2DWindow::J2DWindow(J2DPane*, JSURandomInputStream*, JKRArchive*) */
+extern "C" J2DWindow* fn_8009F6B4(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
+    fn_800948E0(self);
+    *(void***)self = lbl_80499948;
+    self->mFrameTexture[0] = 0;
+    self->mFrameTexture[1] = 0;
+    self->mFrameTexture[2] = 0;
+    self->mFrameTexture[3] = 0;
+    self->mContentsTexture = 0;
+    self->mPalette = 0;
+    self->mContentsColor[0].set(0xFFFFFFFF);
+    self->mContentsColor[1].set(0xFFFFFFFF);
+    self->mContentsColor[2].set(0xFFFFFFFF);
+    self->mContentsColor[3].set(0xFFFFFFFF);
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    fn_8009FCC0(self, parent, stream, archive);
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 #pragma auto_inline off
 extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
     if (self != NULL) {

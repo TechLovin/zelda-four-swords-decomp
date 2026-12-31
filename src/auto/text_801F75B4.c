@@ -22,11 +22,12 @@ typedef struct UnkManager_801F75B4 {
     /* 0x1008 */ s32 mCount;
 } UnkManager_801F75B4;
 
-s32 fn_801F7884(UnkManager_801F75B4* self, u32 type, s32 arg2) {
+extern "C" s32 fn_801F7884(UnkManager_801F75B4* self, u32 type, s32 arg2) {
+    UnkActor_801F75B4* actor;
     s32 i;
 
     for (i = 0; i < self->mCount; i++) {
-        UnkActor_801F75B4* actor = self->mActors[i];
+        actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && arg2 == actor->unk_0x004 && type == actor->unk_0x1A0) {
             return self->mActors[i]->unk_0x198;
         }

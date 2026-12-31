@@ -318,3 +318,8 @@ s32 fn_80034938(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_80034B2C(void* unused, JASTrack* track, u32* args) {
+    fn_80033778(unused, track, args[0], args[1]);
+    return 0;
+}
+

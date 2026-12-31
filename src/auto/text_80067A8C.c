@@ -412,6 +412,7 @@ extern FILE __files[]; /* stdin, stdout, stderr, ... */
 
 u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file);
 u32 __fwrite(const void* buffer, u32 size, u32 count, FILE* file);
+int fn_8006AA78(FILE* file, u32 offset, int whence); /* _fseek */
 int fwide(FILE* file, int mode);
 void* __FileWrite(void* file, const char* buffer, u32 count);
 

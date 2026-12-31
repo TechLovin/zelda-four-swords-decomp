@@ -739,7 +739,8 @@ public:
 #pragma cplusplus reset
 
 /* J3DGDSetFog */
-void fn_800D2CCC(u8 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, GXColor color);
+void fn_800D2CCC(u32 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, GXColor color);
+u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
 /* J3DGDSetFogRangeAdj */
 void fn_800D302C(u8 enable, u16 center, const u16* table);
 

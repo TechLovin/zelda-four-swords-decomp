@@ -528,12 +528,11 @@ BOOL fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other) {
 
 #pragma cplusplus on
 extern "C" void fn_800BC86C(J3DMatPacket* self) {
-    J3DShapePacket* packet;
-
     self->mpMaterial->load();
     fn_800BC2DC(self->base.mpDisplayListObj);
-    packet = self->mpShapePacket;
-    fn_800BD36C(packet->mpShape);
+    J3DShapePacket* packet = self->mpShapePacket;
+    void* shape = packet->mpShape;
+    fn_800BD36C(shape);
     while (packet != NULL) {
         if (packet->base.mpDisplayListObj != NULL) {
             fn_800BC2DC(packet->base.mpDisplayListObj);
@@ -542,6 +541,24 @@ extern "C" void fn_800BC86C(J3DMatPacket* self) {
         packet = (J3DShapePacket*)packet->base.mpNextPacket;
     }
     lbl_8053A9D8 = NULL;
+}
+#pragma cplusplus reset
+
+void fn_800BC900(J3DShapePacket* self) {
+    self->base.vtbl = lbl_8049A414;
+    self->base.mpNextPacket = NULL;
+    self->base.mpFirstChild = NULL;
+    self->base.mpUserData = NULL;
+    self->base.vtbl = lbl_8049A400;
+    self->base.mFlags = 0;
+    self->base.mpDisplayListObj = NULL;
+    self->base.mpTexMtxObj = NULL;
+    self->base.vtbl = lbl_8049A3D8;
+    self->mpShape = NULL;
+    self->mpMtxBuffer = NULL;
+    self->mpBaseMtxPtr = NULL;
+    self->mDiffFlag = 0;
+    self->mpModel = NULL;
 }
 
 J3DShapePacket* fn_800BC958(J3DShapePacket* self, s16 shouldDelete) {

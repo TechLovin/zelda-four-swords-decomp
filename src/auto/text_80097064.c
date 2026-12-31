@@ -1228,6 +1228,24 @@ extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 f
     return fn_8009C7E0(self, stream, flags, archive);
 }
 
+/* The header of a screen resource */
+struct J2DScrnHeader {
+    /* 0x00 */ u32 mTag;
+    /* 0x04 */ u32 mType;
+    /* 0x08 */ u8 unk_0x08[0x20 - 0x08];
+}; // size 0x20
+
+/* J2DScreen::checkSignature */
+extern "C" bool fn_8009C920(J2DScreen* self, JSURandomInputStream* stream) {
+    J2DScrnHeader header;
+
+    fn_80086AF8(stream, &header, sizeof(header));
+    if (header.mTag != 'SCRN' || (header.mType != 'blo1' && header.mType != 'blo2')) {
+        return false;
+    }
+    return true;
+}
+
 /* J2DScreen::getScreenInformation */
 extern "C" bool fn_8009C980(J2DScreen* self, JSURandomInputStream* stream) {
     J2DScrnInfoHeader info;

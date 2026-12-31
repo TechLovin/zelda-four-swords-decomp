@@ -856,11 +856,11 @@ f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
     }
     z = x * x;
     v = z * x;
-    r = lbl_8053B5F0 + z * (lbl_8053B5F8 + z * (lbl_8053B600 + z * (lbl_8053B608 + z * lbl_8053B610)));
+    r = lbl_8053B5F0 + z * (lbl_8053B5F8 + z * (lbl_8053B600 + z * (lbl_8053B608 + lbl_8053B610 * z)));
     if (iy == 0) {
         return x + v * (lbl_8053B618 + z * r);
     } else {
-        return x - ((z * (lbl_8053B620 * y - v * r) - y) - v * lbl_8053B618);
+        return x - ((z * (lbl_8053B620 * y - v * r) - y) - lbl_8053B618 * v);
     }
 }
 

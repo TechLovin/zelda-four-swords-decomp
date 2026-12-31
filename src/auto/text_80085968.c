@@ -134,8 +134,14 @@ public:
 
 struct JKRHeap : public JKRDisposer {
     /* 0x08 */ virtual ~JKRHeap();
+    /* 0x0C */ virtual void callAllDisposer();
+    /* 0x10 */ virtual u32 getHeapType();
+    /* 0x14 */ virtual bool check();
 
-    /* 0x18 */ u8 unk_0x18[0x18];
+    void lock() { fn_80043568(mMutex); }
+    void unlock() { fn_80043644(mMutex); }
+
+    /* 0x18 */ u8 mMutex[0x18]; /* OSMutex */
     /* 0x30 */ u8* mStart;
     /* 0x34 */ u8* mEnd;
     /* 0x38 */ u32 mSize;

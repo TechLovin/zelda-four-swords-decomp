@@ -91,14 +91,13 @@ u16 fn_8003807C(JASTrack* track, u32 index) {
 void fn_800380C4(JASTrack* track, u32 index, u16 value) {
     fn_800399FC(&track->mPort, index, value);
     if (index == 0 || index == 1) {
-        u32 interrupt;
+        void* intrMgr = track;
+        u32 interrupt = 3;
 
         if (index == 0) {
             interrupt = 2;
-        } else {
-            interrupt = 3;
         }
-        fn_800334D0(track, interrupt);
+        fn_800334D0(intrMgr, interrupt);
     }
 }
 

@@ -84,7 +84,8 @@ typedef struct JKRExpHeapVtbl {
 
 struct JKRExpHeap {
     /* 0x00 */ JKRExpHeapVtbl* vtable;
-    /* 0x04 */ u8 unk_0x4[0x30 - 0x4];
+    /* 0x04 */ u8 unk_0x4[0x18 - 0x4];
+    /* 0x18 */ u8 mMutex[0x18]; /* OSMutex */
     /* 0x30 */ u8* mStart;
     /* 0x34 */ u8* mEnd;
     /* 0x38 */ u32 mSize;

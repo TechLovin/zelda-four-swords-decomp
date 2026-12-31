@@ -28,8 +28,33 @@ typedef struct THPVideoDecode {
     /* 0x64378 */ BOOL mFirst;
 } THPVideoDecode;
 
+typedef struct THPReadBuffer {
+    /* 0x0 */ u8* mPtr;
+    /* 0x4 */ s32 mFrameNumber;
+    /* 0x8 */ BOOL mIsValid;
+} THPReadBuffer; // size 0xC
+
+typedef struct THPAudioBuffer {
+    /* 0x0 */ s16* mBuffer;
+    /* 0x4 */ s16* mCurPtr;
+    /* 0x8 */ u32 mValidSample;
+} THPAudioBuffer; // size 0xC
+
+typedef struct THPFrameCompInfo {
+    /* 0x0 */ u32 mNumComponents;
+    /* 0x4 */ u8 mFrameComp[16];
+} THPFrameCompInfo; // size 0x14
+
+typedef struct THPPlayer {
+    /* 0x00 */ u8 unk_0x00[0x6C];
+    /* 0x6C */ THPFrameCompInfo mCompInfo;
+    /* 0x80 */ u8 unk_0x80[0x6C];
+    /* 0xEC */ s32 mCurAudioTrack;
+} THPPlayer; // the original is larger
+
 extern void* lbl_804B15DC[3]; // vtable
 extern THPVideoDecode* lbl_8053AE84;
+extern THPPlayer lbl_8052AAD0; // ActivePlayer
 
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);     // OSInitMessageQueue
 s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);      // OSSendMessage

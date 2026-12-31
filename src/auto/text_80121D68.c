@@ -10,6 +10,11 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+typedef struct PSVec3f {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} PSVec3f;
+
 typedef struct UnkStruct_800FE3EC {
     /* 0x00 */ u8 unk_0x00[0xC8];
 } UnkStruct_800FE3EC;
@@ -35,3 +40,10 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
 s32 fn_800FE3EC(UnkStruct_800FE3EC* self, s32 arg1, const Vec3f* pos, s32 arg3);
 
+s32 fn_80121D68(UnkActor* actor) {
+    Vec3f pos;
+
+    Vec3f_copy(&pos, &actor->mPos);
+    fn_800FE3EC(&actor->unk_0x268, actor->unk_0x35C, &pos, actor->unk_0x004);
+    return 1;
+}

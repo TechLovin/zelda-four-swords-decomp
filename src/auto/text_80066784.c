@@ -470,11 +470,14 @@ s32 gdev_cc_write(const u8* data, s32 size) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+#pragma dont_inline on
 s32 gdev_cc_read(void* data, u32 size) {
     u8 buffer[GDEV_BUFFER_SIZE];
-    s32 poll;
+    s32 originalSize;
     u32 result;
-    u32 expectedSize;
+    s32 expectedSize;
+    s32 poll;
 
     result = 0;
     if (!lbl_8053A710) {
@@ -482,6 +485,7 @@ s32 gdev_cc_read(void* data, u32 size) {
     }
 
     MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", size, size);
+    originalSize = size;
     expectedSize = size;
 
     while ((u32)fn_800669E4(&lbl_804B9358) < expectedSize) {
@@ -496,13 +500,14 @@ s32 gdev_cc_read(void* data, u32 size) {
     }
 
     if (result == 0) {
-        fn_80066784(&lbl_804B9358, data, expectedSize);
+        fn_80066784(&lbl_804B9358, data, originalSize);
     } else {
         MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
     }
 
     return result;
 }
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 s32 gdev_cc_close(void) {

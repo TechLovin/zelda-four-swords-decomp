@@ -279,6 +279,17 @@ u8 fn_8007EA0C(JKRDvdFile* self, const char* path) {
     return self->mIsAvailable;
 }
 
+u8 fn_8007EA84(JKRDvdFile* self, const char* path) {
+    if (!self->mIsAvailable) {
+        self->mIsAvailable = fn_80048400(path, &self->mFileInfo) != FALSE;
+        if (self->mIsAvailable) {
+            fn_80086F58(&lbl_8052E820, &self->mDvdLink);
+            fn_8004A9EC(&self->mFileInfo);
+        }
+    }
+    return self->mIsAvailable;
+}
+
 void fn_8007EAFC(JKRDvdFile* self) {
     if (self->mIsAvailable) {
         if (fn_8004853C(&self->mFileInfo)) {

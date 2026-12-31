@@ -39,3 +39,32 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 void fn_801CDC8C(void* self, u32 soundId);
 void fn_801EE434(void* arg0);
 
+UnkActor_80223F90* fn_80223F90(UnkActor_80223F90* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A6D00;
+        if (self->unk_0x2B8 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x2B8);
+            self->unk_0x2B8 = NULL;
+        }
+        fn_801CDC8C(self, 0x4000E);
+        fn_801EE434(self->unk_0x2BC);
+        fn_801EE434(self->unk_0x2C0);
+        self->unk_0x2BC = NULL;
+        self->unk_0x2C0 = NULL;
+        if (self != NULL) {
+            self->vtable = lbl_804A6A00;
+            if (self != NULL) {
+                self->vtable = lbl_804A4808;
+                if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                    self->unk_0x270.vtable = lbl_8049CC34;
+                }
+                dtor_801F593C(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

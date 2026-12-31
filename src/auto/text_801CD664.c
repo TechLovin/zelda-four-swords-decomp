@@ -25,3 +25,7 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EF60;
 }
+
+s32 fn_801CD664(s32 max) {
+    return max * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+}

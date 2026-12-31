@@ -381,6 +381,12 @@ THPAudioDecode* fn_8042A7FC(THPAudioDecode* self) {
     return self;
 }
 
+void fn_8042A85C(THPVideoDecode* self) {
+    if (self->mThreadCreated) {
+        fn_80045D44(&self->mThread);
+    }
+}
+
 /* CreateVideoDecodeThread */
 BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     if (param != NULL) {

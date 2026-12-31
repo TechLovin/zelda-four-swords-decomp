@@ -12,3 +12,11 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern Vec2f lbl_8053AC60; // position the actors are sorted around
+
+static inline f32 square(f32 x) {
+    return x * x;
+}
+
+static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
+    return square(a->x - b->x) + square(a->y - b->y);
+}

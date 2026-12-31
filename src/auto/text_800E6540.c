@@ -1679,7 +1679,6 @@ void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 }
 #pragma gecko_float_typecasts reset
 
-#pragma gecko_float_typecasts on
 void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;

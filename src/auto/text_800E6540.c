@@ -55,7 +55,10 @@ typedef struct JPABaseEmitter {
     /* 0x0E8 */ JPAResource* mResource;
     /* 0x0EC */ void* mEmitterCallBack;
     /* 0x0F0 */ void* mParticleCallBack;
-    /* 0x0F4 */ u8 unk_0xF4[0x1E];
+    /* 0x0F4 */ u8 unk_0xF4[0xC];
+    /* 0x100 */ u32 mTick;
+    /* 0x104 */ u8 unk_0x104[0xD];
+    /* 0x111 */ u8 mTexAnmIdx;
     /* 0x112 */ u8 mGroupID;
     /* 0x113 */ u8 mResMgrID;
 } JPABaseEmitter; // size 0x114
@@ -116,10 +119,10 @@ static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
     s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
-    s32 div = frame / maxFrm;
-    s32 mod = frame % maxFrm;
+    s32 div = (ptcl->mAge + offset) / maxFrm;
+    s32 mod = (ptcl->mAge + offset) % maxFrm;
 
     work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }

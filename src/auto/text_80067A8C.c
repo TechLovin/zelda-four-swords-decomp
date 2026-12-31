@@ -491,6 +491,32 @@ extern u32 lbl_8053A7BC; /* transLeft */
 extern u8* lbl_8053A7C0; /* srcLimit */
 extern u32 lbl_8053A7C4; /* srcAddress */
 
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x00[0x18];
+} OSMutex; // size 0x18
+
+extern OSMutex lbl_804B9FAC; /* decompMutex */
+extern u32 lbl_80539D60;     /* sSZSBufferSize */
+extern u8* lbl_8053A7AC;     /* refBuf */
+extern u8* lbl_8053A7B0;     /* refEnd */
+extern u8* lbl_8053A7B4;     /* refCurrent */
+extern u32 lbl_8053A7C8;     /* fileOffset */
+extern u32 lbl_8053A7CC;     /* readCount */
+extern u32 lbl_8053A7D0;     /* maxDest */
+extern u8 lbl_8053A7D4;      /* isInitMutex */
+extern u32* lbl_8053A7D8;    /* tsPtr */
+extern u32 lbl_8053A7DC;     /* tsArea */
+
+void fn_80040FEC(u8* addr, u32 nBytes);                    /* DCStoreRangeNoSync */
+void fn_80043530(OSMutex* mutex);                          /* OSInitMutex */
+void fn_80043568(OSMutex* mutex);                          /* OSLockMutex */
+void fn_80043644(OSMutex* mutex);                          /* OSUnlockMutex */
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); /* JKRHeap::alloc */
+void fn_800838F4(void* ptr, JKRHeap* heap);                /* JKRHeap::free */
+s32 fn_80079A40(u8* src, u8* dst);                         /* decompSZS_subroutine */
+u8* fn_80079CE8(void);                                     /* firstSrcData */
+u8* fn_80079D8C(u8* src);                                  /* nextSrcData */
+
 void* fn_80085674(void* self, s16 shouldDelete);                       /* ~JKRThread */
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count); /* OSInitMessageQueue */
 s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSReceiveMessage */

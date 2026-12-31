@@ -21,3 +21,25 @@ s32 fn_8030AAF4(s32 arg0);
 u8 fn_8030381C(s32 index);
 void fn_803037D4(s32 index, s32 arg1);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+void fn_8024EFF8(UnkPlayer* player, u32 arg1) {
+    if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(player->unk_0x11EC)) && fn_8030381C(player->mIndex)) {
+        if (arg1 == 4) {
+            fn_803037D4(player->mIndex, 4);
+            return;
+        }
+        if (arg1 == 9) {
+            fn_803037D4(player->mIndex, 5);
+            return;
+        }
+        if (arg1 == 5) {
+            fn_803037D4(player->mIndex, 6);
+            return;
+        }
+    }
+    if (player->unk_0x3B4 >= 8 && fn_8030381C(player->mIndex) && arg1 == 3) {
+        fn_803037D4(player->mIndex, 0xF);
+    } else {
+        fn_80458880(lbl_8053AF80, arg1, player->mIndex);
+    }
+}

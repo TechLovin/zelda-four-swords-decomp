@@ -182,6 +182,12 @@ struct TBox2 {
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
 
+typedef enum J2DRotateAxis {
+    ROTATE_X = 'x',
+    ROTATE_Y = 'y',
+    ROTATE_Z = 'z'
+} J2DRotateAxis;
+
 typedef enum GXProjectionType {
     GX_PERSPECTIVE,
     GX_ORTHOGRAPHIC
@@ -465,7 +471,7 @@ extern "C" void fn_80094598(J2DGrafContext* self, u8 width) {
 }
 
 /* J2DGrafContext::fillBox */
-extern "C" void fn_800945C4(J2DGrafContext* __restrict self, const TBox2& __restrict box) {
+extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */

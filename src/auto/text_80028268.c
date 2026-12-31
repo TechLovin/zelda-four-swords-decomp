@@ -97,6 +97,10 @@ private:
     /* 0x00 */ void* mMutex;
 };
 
+inline void* operator new[](u32 size, JKRHeap* heap, s32 alignment) {
+    return fn_80084514(size, heap, alignment);
+}
+
 /* JASHeap::initRootHeap */
 static inline void initRootHeap(JASHeap* self, u8* base, u32 size) {
     JASCriticalSection lock(self->mMutex);
@@ -187,18 +191,17 @@ JASGenericMemPool* fn_8002898C(JASGenericMemPool* self, s16 flag) {
     return self;
 }
 
-void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count) {
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        JASMemChunk* chunk = fn_80084514(size, lbl_8053A2C0, 0);
-        chunk->mNext = self->mFreeList;
-        self->mFreeList = chunk;
+#pragma cplusplus on
+extern "C" void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        void* chunk = fn_80084514(size, lbl_8053A2C0, 0);
+        ((JASMemChunk*)chunk)->mNext = self->mFreeList;
+        self->mFreeList = (JASMemChunk*)chunk;
     }
     self->mFreeCount += count;
     self->mTotalCount += count;
 }
-
+#pragma cplusplus reset
 void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
     JASMemChunk* chunk = self->mFreeList;
 

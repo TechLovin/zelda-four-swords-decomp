@@ -456,21 +456,20 @@ extern "C" TNodeLinkList* fn_80087868(TNodeLinkList* self, s16 shouldDelete) {
 
 /* JGadget::TNodeLinkList::erase */
 extern "C" TNodeLinkList::iterator fn_800878A4(TNodeLinkList* self, TNodeLinkList::iterator position) {
-    TNodeLinkList::iterator next(position);
+    TNodeLinkList::iterator next(position.mNode->getNext());
 
-    ++next;
     return fn_800878F0(self, position, next);
 }
 
 /* JGadget::TNodeLinkList::erase, for a range */
 extern "C" TNodeLinkList::iterator fn_800878F0(TNodeLinkList* self, TNodeLinkList::iterator first,
                                                TNodeLinkList::iterator last) {
+    TLinkListNode* next;
     TLinkListNode* node = first.mNode;
-    TLinkListNode* end = last.mNode;
+    TLinkListNode* const end = last.mNode;
 
     while (node != end) {
-        TLinkListNode* next = node->getNext();
-
+        next = node->getNext();
         fn_8008797C(self, node);
         node = next;
     }
@@ -489,6 +488,13 @@ extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkLis
     self->mCount++;
     return TNodeLinkList::iterator(node);
 }
+
+#pragma cplusplus on
+extern "C" u8 lbl_804989D0[];
+extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node) {
+    return self->Erase(node);
+}
+#pragma cplusplus reset
 
 /* JGadget::TNodeLinkList::remove */
 extern "C" void fn_800879A0(TNodeLinkList* self, TLinkListNode* node) {

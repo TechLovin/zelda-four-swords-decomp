@@ -37,3 +37,23 @@ extern GlobalObject lbl_804B21CC;
 extern s8 lbl_8053A2AC;
 extern s8 lbl_8053A2AD;
 extern s8 lbl_8053A2AE;
+
+void fn_8003363C(void) {
+    lbl_8053A380.mVtable = lbl_80493624;
+    __register_global_object(&lbl_8053A380, fn_80033730, &lbl_804B28E8);
+    if (!lbl_8053A2AC) {
+        fn_80028974(&lbl_804B21AC);
+        __register_global_object(&lbl_804B21AC, fn_80021D0C, &lbl_804B28F4);
+        lbl_8053A2AC = 1;
+    }
+    if (!lbl_8053A2AD) {
+        fn_80028974(&lbl_804B21BC);
+        __register_global_object(&lbl_804B21BC, fn_80021CB8, &lbl_804B2900);
+        lbl_8053A2AD = 1;
+    }
+    if (!lbl_8053A2AE) {
+        fn_80028974(&lbl_804B21CC);
+        __register_global_object(&lbl_804B21CC, fn_80021C64, &lbl_804B290C);
+        lbl_8053A2AE = 1;
+    }
+}

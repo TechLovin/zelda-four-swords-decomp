@@ -671,6 +671,17 @@ s32 fn_800D3E90(void) {
     return 0x55;
 }
 
+void fn_800D8294(J3DTevBlock1* self) {
+    u8* start;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    if (self->mTexNo[0] != 0xFFFF) {
+        fn_800C179C(0, &self->mTexNo[0]);
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
 void fn_800D8300(void) {
 
 }
@@ -825,6 +836,10 @@ extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, con
 
 u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
     return block->mMatColorOffset;
+}
+
+u32 fn_800DF3D4(J3DColorBlockLightOff* block) {
+    return block->mColorChanOffset;
 }
 
 #pragma cplusplus reset

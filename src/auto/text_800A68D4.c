@@ -863,8 +863,29 @@ u16 fn_800AE448(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x14);
 }
 
-J2DTevOrder* fn_800AE474(J2DTevBlock16* self, u32 index) {
+#pragma cplusplus on
+extern "C" void fn_800AE450(J2DTevBlock8* __restrict self, u32 index, const J2DTevOrder* __restrict order) {
+    self->mTevOrder[index].mTexCoordID = order->mTexCoordID;
+    self->mTevOrder[index].mTexMapID = order->mTexMapID;
+    self->mTevOrder[index].mColorChannelID = order->mColorChannelID;
+}
+#pragma cplusplus reset
+
+J2DTevOrder* fn_800AE474(J2DTevBlock8* self, u32 index) {
     return &self->mTevOrder[index];
+}
+
+#pragma cplusplus on
+extern "C" void fn_800AE488(J2DTevBlock8* __restrict self, u32 index, const J2DGXColorS10* __restrict color) {
+    self->mTevColor[index].r = color->r;
+    self->mTevColor[index].g = color->g;
+    self->mTevColor[index].b = color->b;
+    self->mTevColor[index].a = color->a;
+}
+#pragma cplusplus reset
+
+J2DGXColorS10* fn_800AE4B4(J2DTevBlock8* self, u32 index) {
+    return &self->mTevColor[index];
 }
 
 J2DGXColor* fn_800AE4F4(J2DTevBlock8* self, u32 index) {

@@ -102,8 +102,8 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     Vec3f pos;
     s32 ring;
     s32 step;
-    u16 offset;
-    u16 angle;
+    s32 angle;
+    f32 radius;
     f32 x;
     f32 y;
     f32 z;
@@ -128,10 +128,10 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
         ring = 5;
         step = 0x2000;
     }
-    offset = count * step + ring * 0x1000;
-    angle = owner->mAngle + offset;
-    x = owner->mRadius * (lbl_8049C634[ring] * JMASSin(angle)) + owner->mPos.x;
-    y = owner->mRadius * (lbl_8049C634[ring] * JMASCos(angle)) + owner->mPos.y;
+    angle = count * step + ring * 0x1000 + owner->mAngle;
+    radius = lbl_8049C634[ring];
+    x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
+    y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
     z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
     Vec3f_set(&pos, x, y, z);
     owner->mCount++;
@@ -181,30 +181,30 @@ void fn_800F953C(UnkActor_800F953C* self) {
 
         getRingPos(owner, &pos);
         Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
-        self->unk_0x249 = 1;
         speed = lbl_8053BFC0;
+        self->unk_0x249 = 1;
     } else if (owner->mState == 4) {
         Vec3f pos;
         u8 count = owner->mCount;
 
         getArmPos(owner, &pos);
         Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
-        self->unk_0x249 = 1;
         speed = getArmSpeed(count);
+        self->unk_0x249 = 1;
     } else if (owner->mState == 1) {
         Vec3f pos;
 
         getRingPos(owner, &pos);
         Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
-        self->unk_0x249 = 1;
         speed = lbl_8053C028;
+        self->unk_0x249 = 1;
     } else {
         Vec3f pos;
 
         getRingPos(owner, &pos);
         Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
-        self->unk_0x249 = 0;
         speed = lbl_8053C00C;
+        self->unk_0x249 = 0;
     }
 
     if (fn_801F3D94(self, 1) == 0) {

@@ -18,3 +18,21 @@ typedef struct UnkStruct_8053AAF8 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
+static inline s32 getLayerIndex(s32 layer) {
+    return layer < 8 ? 0 : layer - 7;
+}
+
+static inline u16* getTileIndex(s32 layerIndex, s32 i) {
+    return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[layerIndex][i];
+}
+
+s32 fn_802D4C10(void* self, s32 layer, u16 index) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        if (index == lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[layer < 8 ? 0 : layer - 7][i]) {
+            return i;
+        }
+    }
+    return -1;
+}

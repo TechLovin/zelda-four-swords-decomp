@@ -691,6 +691,19 @@ void fn_800EBEF8(JPAEmitterManager* self, u8 groupID) {
     }
 }
 
+void fn_800EC1E0(JPAEmitterManager* self, u8 groupID) {
+    while (self->mUseLists[groupID].mLength != 0) {
+        fn_800EC240(self, (JPABaseEmitter*)self->mUseLists[groupID].mHead->mObject);
+    }
+}
+
+void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter) {
+    fn_800EB7B8(emitter);
+    emitter->mStatus |= 0x300;
+    fn_80087298(&self->mUseLists[emitter->mGroupID], &emitter->mLink);
+    fn_80087010(&self->mFreeList, &emitter->mLink);
+}
+
 void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }

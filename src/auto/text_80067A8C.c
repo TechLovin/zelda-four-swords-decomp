@@ -770,6 +770,10 @@ void fn_80075D14(s32 chan, s32 ret);
 s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback); /* GBAReadAsync */
 void fn_80077040(s32 chan, u8* readbuf);                              /* starts the DSP key task */
 
+u32 OSGetTick(void);
+void fn_80076408(s32 chan, s32 ret); /* joy boot: checks the bytes read back */
+void fn_8007657C(s32 chan, s32 ret); /* joy boot: polls the status */
+
 extern volatile u8 lbl_804985A0[]; /* joy boot constants; expected status bytes at 0 and 0x25 */
 
 /* body of fn_800768FC (GBAReadAsync) */
@@ -4501,15 +4505,15 @@ extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, 
             break;
         case 'DAT1': {
             self->mResource->mData = block + 1;
-            u16 groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
+            u32 groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
             if (flags & 0x80) {
                 /* the new resource replaces the older ones of its group */
                 TResourceLinkList::iterator it = resources.begin();
                 while (&*it != self->mResource) {
-                    if (groupID == ((const TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
-                        it = resources.Erase_destroy(&*it);
-                    } else {
+                    if (groupID != ((const TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
                         ++it;
+                    } else {
+                        it = resources.Erase_destroy(&*it);
                     }
                 }
             }
@@ -4894,6 +4898,8 @@ extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index);
 extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index);
 extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data, u32 size) {
     u16 code = tag;
+    const u16* targets;
+    u32 num;
 
     switch ((tag >> 16) & 0xFF) {
         case 0xFC:
@@ -4910,10 +4916,15 @@ extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data,
             self->branchQuery(code);
             break;
         case 0xF8:
-            self->queryBranch(code, fn_800787A8, (const u8*)data + 2, TSequenceProcessor::parseValue_u16(data));
+            targets = (const u16*)data + 1;
+            num = *(const u16*)data;
+            self->setBranch(fn_800787A8, targets, num);
+            self->branchQuery(code);
             break;
         case 0xF7:
-            self->setBranch(fn_80078818, (const u8*)data + 2, TSequenceProcessor::parseValue_u16(data));
+            targets = (const u16*)data + 1;
+            num = *(const u16*)data;
+            self->setBranch(fn_80078818, targets, num);
             self->branchQuery(code);
             break;
         default:

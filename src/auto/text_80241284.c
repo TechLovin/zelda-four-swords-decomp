@@ -24,12 +24,30 @@ typedef struct UnkActor_80241284 {
     /* 0x1240 */ s32 unk_0x1240; // state
 } UnkActor_80241284;
 
+BOOL fn_80241284(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 9 || self->unk_0x1240 == 0xA) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_802412A4(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 9 || self->unk_0x1240 == 0xA) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 fn_802412C4(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x458);
 }
 
 u8 fn_802412CC(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x460);
+}
+
+void fn_802412D4(UnkActor_80241284* self) {
+    self->unk_0xCAF = 1;
 }
 
 u8 fn_802413E8(void *arg0) {

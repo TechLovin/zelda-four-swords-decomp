@@ -64,6 +64,11 @@ static inline s32 getUnkC14(UnkPlayer* player) {
     return player->unk_0xC14;
 }
 
+/* Parameters of the 'LSTI' actor. */
+static inline s32 makeLstiParams(s32 index, s32 arg1, s32 arg2) {
+    return arg1 | ((arg2 << 22) | (index << 17));
+}
+
 /* Same code as fn_8024157C, inlined here. */
 static inline BOOL setUnkC14(UnkPlayer* player, s32 arg1) {
     if (player->unk_0xC10 == 0 || (arg1 >= 2 && player->unk_0xC10 == 2)) {
@@ -89,4 +94,18 @@ static inline BOOL setUnkC10(UnkPlayer* player, s32 arg1, s32 arg2) {
         }
     }
     return TRUE;
+}
+
+void fn_8024E500(UnkPlayer* player) {
+    if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4)) && getUnkC10(player) != 0) {
+        s32 level;
+        s32 type;
+        s32 index;
+
+        index = player->unk_0x4;
+        type = getUnkC10(player);
+        level = getUnkC14(player);
+        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, type | ((level << 22) | (index << 17)), -1, -1);
+        setUnkC10(player, 0, 1);
+    }
 }

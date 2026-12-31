@@ -738,6 +738,17 @@ extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* s
     return (J2DResReference*)buffer;
 }
 
+#pragma auto_inline off
+void* fn_8009DB08(const char* name) {
+    void* resource = fn_800832A0(name, NULL);
+
+    if (resource == NULL && lbl_8053A9B0 != NULL) {
+        resource = fn_800A68D4(lbl_8053A9B0, name);
+    }
+    return resource;
+}
+#pragma auto_inline reset
+
 #pragma cplusplus reset
 
 s32 fn_8009DEFC(void) {

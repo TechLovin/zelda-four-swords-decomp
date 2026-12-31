@@ -19,3 +19,17 @@ typedef struct UnkStruct_804CB8B0 {
 void fn_8020D65C(void) {
 
 }
+
+void fn_8020D660(UnkStruct_804CB8B0* self) {
+    self->unk_0x0 ^= 1;
+    self->unk_0x1 ^= 1;
+    self->mLists[self->unk_0x0].mCount = 0;
+}
+
+void fn_8020D690(UnkStruct_804CB8B0* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x1 = 1;
+    self->mLists[0].mCount = 0;
+    self->mLists[1].mCount = 0;
+}
+

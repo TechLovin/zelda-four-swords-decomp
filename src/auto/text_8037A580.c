@@ -188,6 +188,39 @@ void fn_8037A708(UnkStruct_8053AD68* self) {
     self->unk_0x1C = 0;
 }
 
+#pragma cplusplus on
+extern "C" UnkStruct_8053AD68* fn_8037A8D4(UnkStruct_8053AD68* self) {
+    self->vtable = lbl_804AE9A0;
+    fn_80083A68(lbl_80529DEC.unk_0x08);
+    lbl_8053AD68 = self;
+    fn_80158B3C(lbl_8053AB10->unk_0x2C);
+    self->unk_0x14 = lbl_80529DEC.unk_0x38;
+    self->unk_0x18 = 0;
+    self->unk_0x1D = 0;
+    self->unk_0x1E = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = 0;
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (lbl_8053AAF8->unk_0x7E != 0) {
+            self->unk_0x18 = lbl_80529DEC.unk_0x44;
+            lbl_80529DEC.unk_0x3C = self->unk_0x18;
+            self->unk_0x04 = new UnkClass_803B6FD8();
+        } else {
+            self->unk_0x18 = lbl_80529DEC.unk_0x40;
+            lbl_80529DEC.unk_0x3C = self->unk_0x18;
+            self->unk_0x08 = new UnkClass_803B8414();
+        }
+    } else {
+        self->unk_0x0C = new UnkClass_803D901C();
+    }
+    fn_80083A68(lbl_80529DEC.unk_0x08);
+    self->unk_0x10 = new UnkClass_803D58E0(lbl_8053AD68->unk_0x14, 1);
+    self->unk_0x1C = 0;
+    return self;
+}
+#pragma cplusplus reset
+
 u8 fn_8037AA28(void) {
     return lbl_8053ADB8->unk_0x216C;
 }

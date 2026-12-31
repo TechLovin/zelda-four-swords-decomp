@@ -16,7 +16,7 @@ typedef struct UnkStruct_80409330_Child {
 
 typedef struct UnkStruct_80409330 {
     /* 0x000 */ u8 unk_0x000[0x278];
-    /* 0x278 */ UnkStruct_80409330_Child* unk_0x278[15];
+    /* 0x278 */ UnkStruct_80409330_Child* unk_0x278[3][5];
     /* 0x2B4 */ u8 unk_0x2B4[0x350 - 0x2B4];
     /* 0x350 */ s32 unk_0x350;
     /* 0x354 */ u8 unk_0x354[0x3A0 - 0x354];

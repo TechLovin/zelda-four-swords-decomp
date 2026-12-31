@@ -326,6 +326,48 @@ extern VIData lbl_804963E8;
 extern VIRetraceCallback lbl_8053A57C;
 extern void (*lbl_8053A550)(void);
 
+// Dolphin SDK card library
+typedef void (*CARDCallback)(s32 chan, s32 result);
+
+#define CARD_RESULT_READY 0
+#define CARD_RESULT_NOCARD -3
+
+typedef struct OSAlarm OSAlarm;
+
+struct OSAlarm {
+    /* 0x00 */ void (*handler)(OSAlarm* alarm, OSContext* context);
+    /* 0x04 */ u32 tag;
+    /* 0x08 */ s64 fire;
+    /* 0x10 */ OSAlarm* prev;
+    /* 0x14 */ OSAlarm* next;
+    /* 0x18 */ s64 period;
+    /* 0x20 */ s64 start;
+}; // size 0x28
+
+typedef struct CARDControl {
+    /* 0x000 */ BOOL attached;
+    /* 0x004 */ s32 result;
+    /* 0x008 */ u8 unk_0x8[0x1C];
+    /* 0x024 */ s32 mountStep;
+    /* 0x028 */ u8 unk_0x28[0xA8];
+    /* 0x0D0 */ CARDCallback apiCallback;
+    /* 0x0D4 */ u8 unk_0xD4[0xC];
+    /* 0x0E0 */ OSAlarm alarm;
+    /* 0x108 */ u32 unk_0x108;
+    /* 0x10C */ DVDDiskID* diskID;
+} CARDControl; // size 0x110
+
+extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
+
+extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
+extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback
+extern s32 fn_80053214(s32 chan, CARDControl** pcard);        // __CARDGetControlBlock
+extern s32 fn_80053480(s32 chan);                             // __CARDSync
+extern s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback); // CARDMountAsync
+extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
+extern BOOL fn_80072574(s32 chan);                            // EXIProbe
+extern BOOL fn_800727B4(s32 chan);                            // EXIDetach
+
 // MetroTRK debugger, DDH (EXI2) communication
 typedef struct CircleBuffer {
     /* 0x00 */ u8* readPtr;
@@ -832,6 +874,24 @@ u32 fn_80048CA8(u32 error) {
     }
 }
 
+void fn_80049058(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 2) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234567);
+        DVDLowStopMotor(cbForStateError);
+    } else {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(((volatile u32*)0xCC006000)[8]);
+        DVDLowStopMotor(cbForStateError);
+    }
+}
+
 extern volatile u32 ResumeFromHere_8053A530;
 extern void stateBusy_80049C44(DVDCommandBlock* block);
 
@@ -906,6 +966,39 @@ void fn_800493B8(u32 intType) {
 
 void fn_8004942C(DVDCommandBlock* block) {
     fn_800477FC(&BB2_804B58E0, sizeof(DVDBB2), 0x420, fn_80049578);
+}
+
+void fn_80049578(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 1) {
+        lbl_8053A53C = 0;
+        fn_80048A80();
+    } else {
+        fn_80048C80();
+    }
+}
+
+void fn_8004965C(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 1) {
+        lbl_8053A53C = 0;
+        if (!CheckCancel(0)) {
+            executing_8053A508->state = 1;
+            stateBusy_80049C44(executing_8053A508);
+        }
+    } else {
+        fn_80048C80();
+    }
 }
 
 typedef struct DVDQueue DVDQueue;

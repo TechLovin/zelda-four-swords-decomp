@@ -13,3 +13,12 @@ typedef struct UnkStruct_80285074 {
 void fn_80285068(u8* arg0) {
     arg0[0x458] = 0;
 }
+
+void fn_80285074(UnkStruct_80285074* self) {
+    if (self->unk_0x1244 != 0xE) {
+        self->unk_0xD94 = -1;
+        self->unk_0xD9C = -1;
+        self->unk_0xD98 = 0;
+    }
+}
+

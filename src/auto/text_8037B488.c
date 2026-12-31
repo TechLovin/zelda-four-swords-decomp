@@ -43,3 +43,21 @@ void fn_8037B4D0(UnkStruct_8037B488* arg0) {
     }
 }
 
+void fn_8037B554(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x23C++;
+        arg0->unk_0x23C &= 3;
+        arg0->unk_0x234 = lbl_8053A200[arg0->unk_0x23C];
+        arg0->unk_0x238 = lbl_8053A204[arg0->unk_0x248 / 2 * 4 + arg0->unk_0x23C];
+    }
+}
+
+void fn_8037B5B4(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x23C++;
+        arg0->unk_0x23C &= 3;
+        arg0->unk_0x234 = lbl_8053A1F8[arg0->unk_0x23C];
+        arg0->unk_0x238 = lbl_8053A1FC[arg0->unk_0x23C];
+    }
+}
+

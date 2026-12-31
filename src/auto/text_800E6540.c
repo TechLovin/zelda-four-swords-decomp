@@ -69,6 +69,16 @@ u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 void fn_800EB250(JPABaseEmitter* self, JPAEmitterManager* manager, JPAResource* resource);
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex);
 
+static inline void TVec3f_copy(TVec3f* self, const TVec3f* other) {
+    f32 x = other->x;
+    f32 y = other->y;
+    f32 z = other->z;
+
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
 static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -110,6 +120,29 @@ JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self) {
     self->mAlivePtclChild.mLast = NULL;
     self->mAlivePtclChild.mNum = 0;
     return self;
+}
+
+JPABaseEmitter* fn_800EBE1C(JPAEmitterManager* self, const TVec3f* pos, u16 resID, u8 groupID, u8 resMgrID,
+                            void* emitterCallBack, void* particleCallBack) {
+    JPAResource* resource = fn_800F37A8(self->mResMgrs[resMgrID], resID);
+
+    if (resource != NULL && self->mFreeList.mLength != 0) {
+        JSUPtrLink* link = self->mFreeList.mHead;
+        JPABaseEmitter* emitter;
+
+        fn_80087298(&self->mFreeList, link);
+        fn_80086F58(&self->mUseLists[groupID], link);
+        emitter = link->mObject;
+        fn_800EB250(emitter, self, resource);
+        emitter->mPtclFreeList = &self->mPtclFreeList;
+        emitter->mEmitterCallBack = emitterCallBack;
+        emitter->mParticleCallBack = particleCallBack;
+        emitter->mGroupID = groupID;
+        emitter->mResMgrID = resMgrID;
+        TVec3f_set(&emitter->mGlobalTrans, pos->x, pos->y, pos->z);
+        return emitter;
+    }
+    return NULL;
 }
 
 void fn_800EEA7C(void) {

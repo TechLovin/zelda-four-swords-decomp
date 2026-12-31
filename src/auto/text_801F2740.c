@@ -50,3 +50,26 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8022D75C(s32 index);
 u8 fn_8022E438(s32 index, s32 otherIndex);
 u8 fn_8023B190(s32 index, const UnkRect* rect, s32 layer);
+
+s32 fn_801F2740(UnkActor* self, s32 player) {
+    s32 layer;
+    u8 mask = 0;
+    s32 i;
+    UnkRect rect;
+
+    UnkRect_set(&rect, self->unk_0x60.left + self->mPos.x, self->unk_0x60.top + self->mPos.y - self->mPos.z,
+                self->unk_0x60.right + self->mPos.x, self->unk_0x60.bottom + self->mPos.y - self->mPos.z);
+
+    for (i = 0; i < 4; i++) {
+        if (i != player) {
+            layer = self->mLayer;
+            if ((UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 ||
+                 !(__fabsf(self->mPos.z - fn_8023E724(i)->z) > lbl_8053F748)) &&
+                !fn_8022E438(i, player) && !fn_8022D75C(i) && fn_8023B190(i, &rect, self->mLayer)) {
+                mask |= 1 << i;
+            }
+        }
+    }
+    return mask;
+}
+#pragma cplusplus reset

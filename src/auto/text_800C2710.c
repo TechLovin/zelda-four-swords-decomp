@@ -627,13 +627,22 @@ typedef struct J3DTexGenBlockBasic {
     /* 0x5C */ J3DNBTScale mNBTScale;
 } J3DTexGenBlockBasic; /* size = 0x6C */
 
-typedef struct J3DIndTexOrder {
+#pragma cplusplus on
+typedef struct J3DIndTexOrderInfo {
     /* 0x0 */ u8 mCoord;
     /* 0x1 */ u8 mMap;
     /* 0x2 */ u8 unk_0x2[2];
-} J3DIndTexOrder; /* size = 0x4 */
+} J3DIndTexOrderInfo; /* size = 0x4 */
+#pragma cplusplus reset
+
+extern const J3DIndTexOrderInfo lbl_8053BBB8; /* j3dDefaultIndTexOrderInfo */
 
 #pragma cplusplus on
+typedef struct J3DIndTexOrder : public J3DIndTexOrderInfo {
+    J3DIndTexOrder() : J3DIndTexOrderInfo(lbl_8053BBB8) {}
+    J3DIndTexOrder(const J3DIndTexOrderInfo& info) : J3DIndTexOrderInfo(info) {}
+} J3DIndTexOrder; /* size = 0x4 */
+
 typedef struct J3DIndTexMtxInfo {
     /* 0x00 */ f32 mOffsetMtx[2][3];
     /* 0x18 */ s8 mScaleExp;
@@ -2517,6 +2526,17 @@ extern "C" J3DTevOrder fn_800CB314(J3DMaterialFactory* factory, s32 idx, s32 no)
         return factory->mpTevOrderInfo[initData->mTevOrderIdx[no]];
     }
     return lbl_8053BBB4;
+}
+
+extern "C" J3DGXColorS10 fn_800CB360(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DGXColorS10 defaultColor = (GXColorS10){0, 0, 0, 0};
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevColorIdx[no] != 0xFFFF) {
+        return factory->mpTevColor[initData->mTevColorIdx[no]];
+    }
+    return defaultColor;
 }
 
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {

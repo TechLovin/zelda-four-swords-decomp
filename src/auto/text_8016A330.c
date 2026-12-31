@@ -47,3 +47,34 @@ typedef struct UnkStruct_8053AAF8 {
 } UnkStruct_8053AAF8;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
+
+void fn_8016A330(UnkStruct_8016A330* self) {
+    self->unk_0x1EC = 0;
+    self->unk_0x1ED = 0;
+    self->unk_0x1EE = 0;
+    self->unk_0x1EF = 0;
+    self->unk_0x1F0 = 0;
+    self->unk_0x1F1 = 0;
+    self->unk_0x1F2 = 0;
+    self->unk_0x1F3 = 0;
+    self->unk_0x1F4 = 0;
+    self->unk_0x1F5 = 0;
+    self->unk_0x1C4 = 0;
+    self->unk_0x1C5 = 0;
+    self->unk_0x1C6 = 0;
+    self->unk_0x1C7 = 0;
+    self->unk_0x1C8 = 0;
+    self->unk_0x1C9 = 0;
+    self->unk_0x1CA = 0;
+    self->unk_0x1CB = 0;
+    self->unk_0x1CC = 0;
+    self->unk_0x1CD = 0;
+    self->unk_0x1CE = 0;
+    self->unk_0x1CF = 0;
+    self->unk_0x1D1 = 0;
+    self->unk_0x1D2 = 0;
+    self->unk_0x1D3 = 0;
+    self->unk_0x1D8 = -1;
+    self->unk_0x1DC = 0;
+    self->unk_0x1DD = 0;
+}

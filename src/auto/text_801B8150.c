@@ -70,13 +70,13 @@ static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053EB20;
-    mtx[0][2] = lbl_8053EB20;
-    mtx[1][0] = lbl_8053EB20;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053EB20;
-    mtx[2][0] = lbl_8053EB20;
-    mtx[2][1] = lbl_8053EB20;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -121,7 +121,7 @@ void fn_801B8150(UnkActor_801B8150* self) {
 
     UnkDrawParams_init(&params);
     if (self->unk_0x230 & 0x2000) {
-        Mtx_clearTranslation(mtx);
+        Mtx_setTranslation(mtx, lbl_8053EB20, lbl_8053EB20, lbl_8053EB20);
         Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.z);
         params.mMtx = &mtx;
     }

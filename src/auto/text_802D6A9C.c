@@ -31,7 +31,7 @@ UnkScene* fn_802D6A9C(void) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C;
 }
 
-void fn_802D6AAC(u8 value) {
+void fn_802D6AAC(UnkScene* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F9 = value;
 }
 

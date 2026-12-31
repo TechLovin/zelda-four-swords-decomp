@@ -126,7 +126,7 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
-void dtor_80084580(void* ptr) {
+extern "C" void dtor_80084580(void* ptr) {
     fn_800838F4(ptr, 0);
 }
 

@@ -53,3 +53,10 @@ OSMessage fn_8042A778(UnkThread_8042A7FC* self) {
     return message;
 }
 
+UnkThread_8042A7FC* fn_8042A7FC(UnkThread_8042A7FC* self) {
+    self->vtable = lbl_804B15DC;
+    lbl_8053AE84 = self;
+    self->mCreated = FALSE;
+    return self;
+}
+

@@ -41,13 +41,17 @@ u8 fn_8037AA28(void);
 void fn_8037AA34(void);
 
 void fn_80409330(UnkStruct_80409330* self) {
-    s32 i;
+    int i;
+    int j;
 
     fn_8037AA34();
     if (fn_8037AA28() == 0x1A) {
         if (self->unk_0x65D == 0) {
-            for (i = 0; i < 15; i++) {
-                self->unk_0x65D = 1;
+            for (i = 0; i < 3; i++) {
+                for (j = 0; j < 5; j++) {
+                    self->unk_0x278[i][j]->unk_0x26 = 0;
+                    self->unk_0x65D = 1;
+                }
             }
         }
         self->unk_0x350 = 15;

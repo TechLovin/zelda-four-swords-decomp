@@ -218,6 +218,7 @@ extern "C" void fn_800286DC(JASHeap* self, JASHeap* heap, JASHeap* next, u8* bas
     heap->unk_0x40 = 0;
     JSUTree_insertChild(&self->mTree, &next->mTree, &heap->mTree);
 }
+#pragma use_lmw_stmw reset
 
 /* JASHeap::getTailHeap */
 extern "C" JASHeap* fn_800287BC(JASHeap* self) {

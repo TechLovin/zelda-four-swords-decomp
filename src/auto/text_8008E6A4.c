@@ -543,12 +543,16 @@ void fn_8008E9B8(JUTNameTab* self, const ResNTAB* nameTable) {
 
 #pragma use_lmw_stmw on
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name) {
-    const ResNTABEntry* entry = self->mNameTable->mEntries;
-    u16 keyCode = fn_8008EABC(self, name);
-    u16 nameNum = self->mNameNum;
-    const ResNTAB* nameTable = self->mNameTable;
+    const ResNTAB* nameTable;
+    const ResNTABEntry* entry;
+    u16 keyCode;
+    u16 nameNum;
     u16 i;
 
+    entry = self->mNameTable->mEntries;
+    keyCode = fn_8008EABC(self, name);
+    nameTable = self->mNameTable;
+    nameNum = self->mNameNum;
     for (i = 0; i < nameNum; entry++, i++) {
         if (entry->mKeyCode == keyCode && fn_8006D828(ResNTAB_getName(nameTable, i), name) == 0) {
             return i;
@@ -593,6 +597,15 @@ void fn_8008EB34(JUTPalette* self, u8 tlutName, ResTLUT* tlut) {
     self->mTransparency = tlut->mTransparency;
     self->mNumColors = tlut->mNumColors;
     self->mColorTable = tlut + 1;
+    fn_8005DCC8(self->mTlutObj, self->mColorTable, self->mFormat, self->mNumColors);
+}
+
+void fn_8008EBCC(JUTPalette* self, u8 tlutName, u8 format, u8 transparency, u16 numColors, void* colorTable) {
+    self->mTlutName = tlutName;
+    self->mFormat = format;
+    self->mTransparency = transparency;
+    self->mNumColors = numColors;
+    self->mColorTable = colorTable;
     fn_8005DCC8(self->mTlutObj, self->mColorTable, self->mFormat, self->mNumColors);
 }
 

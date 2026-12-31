@@ -16,26 +16,24 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_802F9974(UnkTileLayers* self, s32 layer, s32 index, u16 tile);
 
-// Sets four tiles below each other, continuing in the next screen at the edge of this one.
-static inline void setTileColumn(s32 layer, s32 index, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
-    s32 below;
-
+// Sets four tiles side by side, continuing in the next screen at the edge of this one.
+static inline void setTileRow(s32 layer, s32 index, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
-    below = index + 0x10;
-    if ((index & 0x100) != (below & 0x100)) {
-        below = index + 0x110;
+    index++;
+    if ((index & 0xF) == 0) {
+        index += 0xF0;
     }
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile1);
-    index = below + 0x10;
-    if ((below & 0x100) != (index & 0x100)) {
-        index = below + 0x110;
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile1);
+    index++;
+    if ((index & 0xF) == 0) {
+        index += 0xF0;
     }
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
-    below = index + 0x10;
-    if ((index & 0x100) != (below & 0x100)) {
-        below = index + 0x110;
+    index++;
+    if ((index & 0xF) == 0) {
+        index += 0xF0;
     }
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile3);
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
 }
 
 void fn_8029DD50(void* self, u32 layer, s32 index, s32 vertical, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
@@ -57,23 +55,6 @@ void fn_8029DD50(void* self, u32 layer, s32 index, s32 vertical, s32 tile0, s32 
         }
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
     } else {
-        s32 below;
-
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
-        below = index + 0x10;
-        if ((index & 0x100) != (below & 0x100)) {
-            below = index + 0x110;
-        }
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile1);
-        index = below + 0x10;
-        if ((below & 0x100) != (index & 0x100)) {
-            index = below + 0x110;
-        }
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
-        below = index + 0x10;
-        if ((index & 0x100) != (below & 0x100)) {
-            below = index + 0x110;
-        }
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile3);
+        setTileColumn(layer, index, tile0, tile1, tile2, tile3);
     }
 }

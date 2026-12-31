@@ -23,3 +23,30 @@ s32 fn_801DA96C(UnkAnim_801DA7C0* self);
 void fn_801DE12C(UnkActor* self);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
+void fn_801D8A30(UnkActor* self) {
+    u8 playSound = FALSE;
+    s32 prevFrame = fn_801DA96C(&self->mAnim);
+
+    fn_801DA7C0(&self->mAnim);
+    switch (self->mAnim.pattern) {
+        case 8:
+            if (prevFrame != 0x1E && fn_801DA96C(&self->mAnim) == 0x1E) {
+                playSound = TRUE;
+            }
+            break;
+        case 14:
+            if (prevFrame != 0x2C && fn_801DA96C(&self->mAnim) == 0x2C) {
+                playSound = TRUE;
+            }
+            break;
+        case 15:
+            if (prevFrame != 0x2F && fn_801DA96C(&self->mAnim) == 0x2F) {
+                playSound = TRUE;
+            }
+            break;
+    }
+    if (playSound) {
+        fn_801F0E34(self, 0x40058, 0);
+    }
+    fn_801DE12C(self);
+}

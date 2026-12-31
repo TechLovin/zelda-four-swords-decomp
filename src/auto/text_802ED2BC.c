@@ -22,3 +22,12 @@ extern void* lbl_8053AF80;
 void fn_80134FBC(void* arg0, s8 arg1);
 void fn_80458658(void* self, u8 arg1);
 
+void fn_802ED2BC(UnkStruct_802ED2BC* self) {
+    if (lbl_8053AAF8->unk_0x7E == 0) {
+        self->unk_0x230 = 100;
+        fn_80134FBC(lbl_8053AAF8, 1);
+        fn_80458658(lbl_8053AF80, 1);
+    } else {
+        self->unk_0x11C = 0;
+    }
+}

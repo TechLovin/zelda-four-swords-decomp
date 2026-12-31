@@ -1365,6 +1365,12 @@ void OSInitAlarm(void) {
     }
 }
 
+extern u16 lbl_80539C18;
+void OSCreateAlarm(OSAlarm* alarm) {
+    alarm->handler = NULL;
+    alarm->tag = 0;
+}
+
 extern void InsertAlarm(OSAlarm* alarm, s64 fire, void (*handler)(OSAlarm* alarm, OSContext* context));
 extern BOOL fn_8004B0AC(OSAlarm* alarm);
 extern void fn_8004061C(OSAlarm* alarm);
@@ -4959,9 +4965,9 @@ void fn_8005B5AC(s32 fmt, GXVtxAttrFmtList* vat) {
 }
 
 void fn_8005B620(s32 attr, const void* base, u8 stride) {
+    s32 idx;
     s32 cpAttr;
     u32 phyAddr;
-    s32 idx;
 
     if (attr == GX_VA_NBT) {
         attr = GX_VA_NRM;
@@ -4984,6 +4990,12 @@ void fn_8005B620(s32 attr, const void* base, u8 stride) {
 
 void fn_8005B6AC(void) {
     GXWGFifo.u8 = 0x48;
+}
+
+void fn_8005B93C(u8 nTexGens) {
+    SET_REG_FIELD(__GXData->genMode, 4, 0, nTexGens);
+    GX_WRITE_XF_REG(0x3F, nTexGens);
+    __GXData->dirtyState |= 4;
 }
 
 void fn_8005D160(void *arg0, s32 *arg1) {

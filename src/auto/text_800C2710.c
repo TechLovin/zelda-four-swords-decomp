@@ -5329,6 +5329,10 @@ u8 fn_800DED80(J3DTevBlockPatched* block, u32 idx) {
     return block->mTevKColorSel[idx];
 }
 
+s32 fn_800DED8C(UnkStruct_800DDF24* arg0) {
+    return arg0->unk_0x4;
+}
+
 u32 fn_800DED94(J3DTevBlockPatched* block) {
     return block->mTevRegOffset;
 }

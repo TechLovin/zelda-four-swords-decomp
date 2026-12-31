@@ -7,11 +7,19 @@
 /* The original is C++: this uses virtual calls, which C function pointers don't reproduce. */
 #pragma cplusplus on
 
-typedef struct Vec3f {
+extern const f32 lbl_80540D58; /* 8.0f */
+
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(const Vec3f& other) {
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+}; // size 0xC
 
 typedef struct UnkScene {
     /* 0x00000 */ u8 unk_0x0[0x131DF];
@@ -71,4 +79,50 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_802C8530(UnkActor* self) {
+    s32 id = -1;
+    s32 layer = self->mLayer;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        return FALSE;
+    }
+
+    while (TRUE) {
+        UnkActor* key;
+        Vec3f pos;
+
+        id = fn_801F78F4(fn_801F856C(), 'KEY0', id);
+        if (id < 0) {
+            return FALSE;
+        }
+        if (id == self->unk_0x198) {
+            continue;
+        }
+        key = fn_801F666C(fn_801F856C(), id);
+        if (key == NULL) {
+            continue;
+        }
+        Vec3f_copy(&pos, &key->mPos);
+        if (self->mLayer != key->mLayer) {
+            continue;
+        }
+        if (!self->isNear(8.0f + self->mPos.x, pos.x, 8.0f)) {
+            continue;
+        }
+        if (!self->isNear(8.0f + self->mPos.y, pos.y, 8.0f)) {
+            continue;
+        }
+        if (!self->isNear(self->mPos.z, pos.z, 8.0f)) {
+            continue;
+        }
+        if (!fn_802C1970(key, self->mLayer, &self->mPos)) {
+            continue;
+        }
+        fn_802C2B64(key);
+        return TRUE;
+    }
+}
 #pragma cplusplus reset

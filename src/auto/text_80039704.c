@@ -163,12 +163,28 @@ void fn_800399FC(JASTrackPort* port, u32 index, u16 value) {
     port->mValues[index] = value;
 }
 
+void fn_80039A20(JASTrackPort* port, u32 index, u16 value) {
+    port->unk_0x02 |= 1 << index;
+    port->mValues[index] = value;
+}
+
 BOOL fn_80039A44(const u16* flags, s32 bit) {
     return (*flags & (1 << bit)) != 0;
 }
 
 BOOL fn_80039A64(const JASTrackPort* port, u32 index) {
     return (port->unk_0x02 & (1 << index)) != 0;
+}
+
+BOOL fn_80039A84(void* self, s32 program, s32 key, s32 velocity, JASInstParam* param) {
+    if (program < 0) {
+        return FALSE;
+    }
+    lbl_8053A398 = &lbl_8045D398;
+    param->unk_0x18 = program;
+    param->mOscData = &lbl_8053A398;
+    param->mOscCount = 1;
+    return TRUE;
 }
 
 extern u8 lbl_80493670[];

@@ -743,16 +743,57 @@ typedef struct GXTlutRegion {
 } GXTlutRegion; // size 0x10
 
 typedef struct GXData {
-    /* 0x000 */ u8 unk_0x000[0x8];
+    /* 0x000 */ u16 unk_0x000;
+    /* 0x002 */ u16 bpSent;
+    /* 0x004 */ u8 unk_0x004[0x4];
     /* 0x008 */ u32 cpEnable;
     /* 0x00C */ u32 cpStatus;
     /* 0x010 */ u32 cpClr;
-    /* 0x014 */ u8 unk_0x014[0x1F4];
+    /* 0x014 */ u32 vcdLo;
+    /* 0x018 */ u32 vcdHi;
+    /* 0x01C */ u8 unk_0x01C[0x1EC];
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
     /* 0x308 */ GXTexRegion TexRegions2[8];
     /* 0x388 */ GXTlutRegion TlutRegions[20];
+    /* 0x4C8 */ u8 unk_0x4C8[0xC];
+    /* 0x4D4 */ u8 hasNrms;
+    /* 0x4D5 */ u8 hasBiNrms;
 } GXData;
+
+// Dolphin SDK GXAttr.c
+typedef struct GXVtxDescList {
+    /* 0x0 */ s32 attr;
+    /* 0x4 */ s32 type;
+} GXVtxDescList; // size 0x8
+
+#define GX_VA_TEX7 20
+#define GX_VA_NBT 25
+#define GX_VA_NULL 0xFF
+
+extern void fn_8005AB38(s32 attr, s32* type); // GXGetVtxDesc
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+#define GX_WRITE_CP_REG(addr, val) \
+    do {                           \
+        GXWGFifo.u8 = 0x08;        \
+        GXWGFifo.u8 = (addr);      \
+        GXWGFifo.u32 = (val);      \
+    } while (0)
+
+#define GX_WRITE_XF_REG(addr, val)       \
+    do {                                 \
+        GXWGFifo.u8 = 0x10;              \
+        GXWGFifo.u32 = 0x1000 + (addr);  \
+        GXWGFifo.u32 = (val);            \
+    } while (0)
 
 // Dolphin SDK GXFifo.c
 typedef struct GXFifoObj {

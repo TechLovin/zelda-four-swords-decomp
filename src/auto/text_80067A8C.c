@@ -271,8 +271,9 @@ public:
             return getResourceCache();
         }
         TResourceContainer* container = getReference()->mContainer;
-        unk_0x04[1] = container == 0 ? 0 : fn_800771A8((TResourceLinkList*)&container->mResources, groupID);
-        return getResourceCache();
+        TResource* resource = container == 0 ? 0 : fn_800771A8((TResourceLinkList*)&container->mResources, groupID);
+        unk_0x04[1] = resource;
+        return resource;
     }
 
     const u32* getMessageEntry(u16 groupID, u16 index) {

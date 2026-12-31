@@ -18,8 +18,9 @@ public:
     /* number of players in this player's group */
     s32 getGroupNum() const {
         s32 num = 0;
+        s32 index = getIndex();
         for (s32 i = 0; i < 4; i++) {
-            if (i == getIndex()) {
+            if (i == index) {
                 num++;
             } else if (fn_8022F514(i)) {
                 if (getLeader() >= 0) {
@@ -54,3 +55,9 @@ public:
     /* 0x120C */ s32 mMode;
 };
 
+extern "C" s32 fn_802487FC(UnkPlayer* self) {
+    if (self->getMode() == 4) {
+        return 1;
+    }
+    return self->getGroupNum();
+}

@@ -49,6 +49,11 @@ struct UnkStruct_8053AB10 {
 
 extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_8053F1CC; /* 0.0f */
+extern const f32 lbl_8053F1D0; /* -16.0f */
+extern const f32 lbl_8053F1D4; /* 50.0f */
+extern const f32 lbl_8053F1D8; /* 1.0f */
+extern const f32 lbl_8053F1DC; /* -1.0f */
 
 void fn_801CDD58(UnkActor_801D8430* self);
 }

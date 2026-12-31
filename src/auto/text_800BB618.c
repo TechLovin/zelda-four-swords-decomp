@@ -522,6 +522,46 @@ JSUIosBase* fn_800BC6F8(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+BOOL fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other) {
+    return self->mDiffFlag == other->mDiffFlag && (self->mDiffFlag >> 31) == 0;
+}
+
+#pragma cplusplus on
+extern "C" void fn_800BC86C(J3DMatPacket* self) {
+    J3DShapePacket* packet;
+
+    self->mpMaterial->load();
+    fn_800BC2DC(self->base.mpDisplayListObj);
+    packet = self->mpShapePacket;
+    fn_800BD36C(packet->mpShape);
+    while (packet != NULL) {
+        if (packet->base.mpDisplayListObj != NULL) {
+            fn_800BC2DC(packet->base.mpDisplayListObj);
+        }
+        fn_800BCB84(packet);
+        packet = (J3DShapePacket*)packet->base.mpNextPacket;
+    }
+    lbl_8053A9D8 = NULL;
+}
+
+J3DShapePacket* fn_800BC958(J3DShapePacket* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->base.vtbl = lbl_8049A3D8;
+        if (self != NULL) {
+            self->base.vtbl = lbl_8049A400;
+            if (self != NULL) {
+                self->base.vtbl = lbl_8049A414;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+#pragma cplusplus reset
+
 s32 fn_800BC9C4(void) {
     return 1;
 }

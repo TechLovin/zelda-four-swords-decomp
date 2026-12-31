@@ -19,10 +19,8 @@ static inline void clearActorFlags(s32* ids) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        s32 id = ids[i];
-
-        if (id >= 0) {
-            UnkActor_801D7730* actor = fn_801F666C(fn_801F856C(), id);
+        if (ids[i] >= 0) {
+            UnkActor_801D7730* actor = fn_801F666C(fn_801F856C(), ids[i]);
 
             if (actor != NULL) {
                 actor->unk_0x11C = 0;

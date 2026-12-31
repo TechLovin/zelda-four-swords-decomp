@@ -55,6 +55,10 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
+    return self->mActors[index];
+}
+
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     f32 left;
     f32 bottom;
@@ -84,4 +88,56 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
         result = TRUE;
     }
     return result;
+}
+
+s32 fn_801F8108(UnkActor* self, f32 range, u32 type, s32 excludeId) {
+    UnkBox otherBox;
+    UnkBox box;
+    u32 types[2];
+    s32 i;
+    s32 foundId;
+    UnkActorManager* manager;
+    u8 ignoreHeight;
+    UnkActor* actor;
+    u32* it;
+    s32 layer;
+
+    manager = lbl_8053AAF8->unk_0x04->unk_0x08;
+    types[0] = type;
+    types[1] = 'NULL';
+    foundId = -1;
+    layer = self->mLayer;
+    ignoreHeight = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+    for (i = 0; i < manager->mCount; i++) {
+        actor = manager->mActors[i];
+        if (actor == NULL) {
+            continue;
+        }
+        if (actor->unk_0x11C == 0) {
+            continue;
+        }
+        if (actor->mLayer != self->mLayer) {
+            continue;
+        }
+        if (excludeId == actor->mId) {
+            continue;
+        }
+        if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
+            continue;
+        }
+        for (it = types; *it != 'NULL'; it++) {
+            if (*it == actor->mType) {
+                fn_801F31C4(self, &box);
+                fn_801F31C4(actor, &otherBox);
+                if (UnkBox_intersects(&box, &otherBox)) {
+                    foundId = actor->mId;
+                    break;
+                }
+            }
+        }
+        if (foundId >= 0) {
+            break;
+        }
+    }
+    return foundId;
 }

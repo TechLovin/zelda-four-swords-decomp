@@ -8082,6 +8082,19 @@ void EnableMetroTRKInterrupts(void) {
     fn_80065E70();
 }
 
+#pragma dont_inline on
+s32 TRK_main(void) {
+    MWTRACE(1, "TRK_Main \n");
+    TRK_mainError_804B8620[0] = TRKInitializeNub();
+    if (TRK_mainError_804B8620[0] == 0) {
+        TRKNubWelcome();
+        TRKNubMainLoop();
+    }
+    TRK_mainError_804B8620[0] = TRKTerminateNub();
+    return TRK_mainError_804B8620[0];
+}
+#pragma dont_inline reset
+
 void TRKUARTInterruptHandler(void) {
 
 }

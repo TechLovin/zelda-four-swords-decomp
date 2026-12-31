@@ -1415,6 +1415,10 @@ u32 fn_800DF4BC(void) {
     return 'PEOP';
 }
 
+void fn_800DF530(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 4) = arg1;
+}
+
 u8 fn_800DF538(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 4);
 }

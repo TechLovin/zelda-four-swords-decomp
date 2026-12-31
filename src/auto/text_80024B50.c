@@ -222,14 +222,15 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    bool found = false;
     u32 size = region.mSize;
     u32 addr = region.mAddr;
-    bool found = false;
     s32 result;
 
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
-        if (intersectsLink(addr, size, link)) {
-            fn_80025784(&((JAISeq*)link->mObject)->mSound);
+        JAISeq* seq = (JAISeq*)link->mObject;
+        if (intersectsRange(addr, size, seq->mSeqData)) {
+            fn_80025784(&seq->mSound);
             found = true;
         }
     }
@@ -273,20 +274,6 @@ extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
     return seq;
 }
 
-extern "C" s32 fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle) {
-    JAISeq* seq = (JAISeq*)newSeq->mLink.mObject;
-    if (seq != 0) {
-        if (seq->mSound.mState != 6) {
-            fn_80086F58(&self->mSeqList, newSeq != 0 ? &newSeq->mLink : 0);
-            if (handle != 0) {
-                fn_80025490(&seq->mSound, handle);
-            }
-            return 1;
-        }
-        JAISeq_delete(seq);
-    }
-    return 0;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -417,9 +417,7 @@ void fn_800A7338(void) {
 }
 
 J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
-    self->mTexCoordID = lbl_8053BAF8.mTexCoordID;
-    self->mTexMapID = lbl_8053BAF8.mTexMapID;
-    self->mColorChannelID = lbl_8053BAF8.mColorChannelID;
+    J2DTevOrder_setTevOrderInfo(self, &lbl_8053BAF8);
     return self;
 }
 

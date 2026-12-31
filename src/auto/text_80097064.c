@@ -660,6 +660,22 @@ extern "C" bool fn_8009797C(J2DPicture* self, const char* name, u8 index, f32 bl
     return self->insert(name, 0, index, blend);
 }
 
+extern "C" bool fn_80098328(J2DPicture* self, u8 num) {
+    for (u8 i = 0; i < num; i++) {
+        if (i >= 4) {
+            return false;
+        }
+        if (self->mTexture[i] == 0) {
+            self->mTexture[i] = new JUTTexture();
+            if (self->mTexture[i] == 0) {
+                return false;
+            }
+            self->unk_0x111 |= 1 << i;
+        }
+    }
+    return true;
+}
+
 extern "C" bool fn_80098734(J2DPicture* self, const char* name, JUTPalette* palette, u8 index, f32 blend) {
     return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
 }

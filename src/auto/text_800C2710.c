@@ -1898,6 +1898,18 @@ void fn_800BC958(void);    /* J3DShapePacket::~J3DShapePacket */
 
 void fn_800C8C10(J3DJoint* self);     /* J3DJoint::entryIn */
 void fn_800DF908(J3DModelData* self); /* J3DModelData::syncJ3DSysFlags */
+extern J3DMtxBuffer* lbl_8053A9E8; /* J3DMtxCalc::mMtxBuffer */
+
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);             /* PSMTXConcat */
+void fn_800BBADC(const J3DTransformInfo* info, f32 (*dst)[4]); /* J3DGetTranslateRotateMtx */
+
+static inline BOOL checkScaleOne(const struct Vec* scale) {
+    if (scale->x == 1.0f && scale->y == 1.0f && scale->z == 1.0f) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_800E43B4(J3DMtxBuffer* self); /* J3DMtxBuffer::calcNrmMtx */
 void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
 /* J3DShape::calcNBTScale */
@@ -4417,7 +4429,7 @@ extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
 }
 
 #pragma cplusplus reset
-void fn_800D0CD4(s32 light, GXColor color) {
+extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     u16 idx;
     u32 reg;
 
@@ -4987,6 +4999,36 @@ void fn_800D3898(J3DTevBlock1* self) {
     J3DTevStage_setStageNo(&self->mTevStage[0], 0);
     self->mTexNoOffset = 0;
 }
+
+extern const GXColorS10 lbl_8053BBBC; /* j3dDefaultTevColor */
+extern const GXColor lbl_8053BBC8;    /* j3dDefaultTevKColor */
+#pragma cplusplus on
+extern "C" void fn_800D38C0(J3DTevBlock2* self) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    self->mTevStageNum = 1;
+    for (i = 0; i < 2; i++) {
+        J3DTevStage_setStageNo(&self->mTevStage[i], i);
+    }
+    for (i = 0; i < 2; i++) {
+        self->mTevKColorSel[i] = 0xC;
+    }
+    for (i = 0; i < 2; i++) {
+        self->mTevKAlphaSel[i] = 0x1C;
+    }
+    for (i = 0; i < 3; i++) {
+        self->mTevColor[i] = lbl_8053BBBC;
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKColor[i] = lbl_8053BBC8;
+    }
+    self->mTexNoOffset = 0;
+    self->mTevRegOffset = 0;
+}
+#pragma cplusplus reset
 
 void fn_800D3DB4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;

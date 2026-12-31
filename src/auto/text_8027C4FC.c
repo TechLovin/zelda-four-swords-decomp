@@ -49,3 +49,40 @@ static inline void Vec3f_setAll(Vec3f* v, f32 value) {
     v->y = value;
     v->z = value;
 }
+
+void fn_8027C4FC(UnkPlayer* player) {
+    player->unk_0x0BF4 = 2;
+    player->unk_0x0458 = 1;
+    player->unk_0x0CAE = 0;
+    player->unk_0x0CAF = 0;
+
+    if (player->unk_0x0CAD == 0) {
+        player->unk_0x0CAD = 1;
+        player->unk_0x0403 = 0;
+    }
+
+    Vec3f_setAll(&player->unk_0x0344, lbl_8054028C);
+
+    if (player->unk_0x0403 < 0x30) {
+        if (player->unk_0x12B0 == NULL) {
+            player->unk_0x12B0 = fn_8013CC50(player->mLayer, &player->mPos, 0x26F, 0, 1, NULL, NULL, 1, lbl_80540288);
+        }
+    } else if (player->unk_0x12B4 == NULL) {
+        if (fn_80241544(player) == 2) {
+            if (player->unk_0x03DC == 0 || player->unk_0x03DC == 1) {
+                player->unk_0x12B4 = fn_8013CC50(player->mLayer, &player->unk_0x12A4, 0x271, 0, -1, NULL, NULL, 1, lbl_80540288);
+            } else {
+                player->unk_0x12B4 = fn_8013CC50(player->mLayer, &player->unk_0x12A4, 0x273, 0, -1, NULL, NULL, 1, lbl_80540288);
+            }
+        } else {
+            if (player->unk_0x03DC == 0 || player->unk_0x03DC == 1) {
+                player->unk_0x12B4 = fn_8013CC50(player->mLayer, &player->unk_0x12A4, 0x270, 0, -1, NULL, NULL, 1, lbl_80540288);
+            } else {
+                player->unk_0x12B4 = fn_8013CC50(player->mLayer, &player->unk_0x12A4, 0x272, 0, -1, NULL, NULL, 1, lbl_80540288);
+            }
+        }
+    }
+
+    player->unk_0x0404 = 0;
+    player->unk_0x040C = 0;
+}

@@ -148,6 +148,20 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
+void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
+    JASMemChunk* chunk = self->mFreeList;
+
+    if (chunk == NULL) {
+        return NULL;
+    }
+    self->mFreeList = chunk->mNext;
+    self->mFreeCount--;
+    if (self->mUsedMax < self->mTotalCount - self->mFreeCount) {
+        self->mUsedMax = self->mTotalCount - self->mFreeCount;
+    }
+    return chunk;
+}
+
 s32 fn_80028C0C(void) {
     extern s32 lbl_8053A2C8;
     return lbl_8053A2C8;

@@ -2157,8 +2157,8 @@ void fn_8008927C(JUTDbPrint* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800892B4(JUTDbPrint* self, int x, int y, int width, int height) {
-    JUTDbPrintEntry* entry = self->mFirst;
     JUTDbPrintEntry** prev = &self->mFirst;
+    JUTDbPrintEntry* entry = self->mFirst;
 
     if (self->mFont != 0 && entry != 0) {
         J2DStackOrthoGraph graph(x, y, width, height, -1.0f, 1.0f);

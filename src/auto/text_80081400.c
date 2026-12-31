@@ -156,6 +156,18 @@ JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent,
     return self;
 }
 
+JKRExpHeap* fn_800816D4(JKRExpHeap* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = &lbl_80498DD8;
+        fn_8008425C(self);
+        fn_80083660(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80081F48(void) {
 
 }
@@ -186,6 +198,20 @@ void* fn_80082F44(StreamBuffer* self, s16 flag) {
             dtor_80084580(self);
         }
     }
+    return self;
+}
+
+StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
+    self->vtbl = &lbl_80498E38;
+    self->unk_0x10 = 0;
+    self->unk_0x11 = 0;
+    self->vtbl = &lbl_80498E48;
+    self->unk_0x14 = arg1;
+    self->unk_0x10 = size > 0;
+    self->mStart = start;
+    self->mEnd = start + (size - 1);
+    self->mCurrent = self->mStart;
+    self->vtbl->init(self);
     return self;
 }
 

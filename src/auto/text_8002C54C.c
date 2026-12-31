@@ -281,3 +281,13 @@ u16 fn_8002D574(u32 index) {
     return mask;
 }
 
+void fn_8002D604(JASLfo* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 1;
+    self->mPhase = lbl_8053B138;
+    self->mDepth = lbl_8053B138;
+    self->mPitch = lbl_8053B13C;
+    self->mDelay = 0;
+    self->mDelayCounter = 0;
+}
+

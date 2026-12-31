@@ -535,6 +535,37 @@ s32 fn_8006DA94(const char* str, char** end, int base) {
     return svalue;
 }
 
+extern const f64 lbl_8053B5F0; /* S2 */
+extern const f64 lbl_8053B5F8; /* S3 */
+extern const f64 lbl_8053B600; /* S4 */
+extern const f64 lbl_8053B608; /* S5 */
+extern const f64 lbl_8053B610; /* S6 */
+extern const f64 lbl_8053B618; /* S1 */
+extern const f64 lbl_8053B620; /* 0.5 */
+extern const f64 lbl_8053B660; /* 0.0 */
+extern const f64 lbl_8053B678; /* 2^54 */
+f64 fn_8006FEF0(f64 x, s32* eptr) {
+    s32 hx, ix, lx;
+
+    hx = *(s32*)&x;
+    ix = 0x7fffffff & hx;
+    lx = *(1 + (s32*)&x);
+    *eptr = 0;
+    if (ix >= 0x7ff00000 || ((ix | lx) == 0)) {
+        return x;
+    }
+    if (ix < 0x00100000) {
+        x *= lbl_8053B678;
+        hx = *(s32*)&x;
+        ix = hx & 0x7fffffff;
+        *eptr = -54;
+    }
+    *eptr += (ix >> 20) - 1022;
+    hx = (hx & 0x800fffff) | 0x3fe00000;
+    *(s32*)&x = hx;
+    return x;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma auto_inline off
@@ -857,21 +888,36 @@ s32 fn_80073938(void) {
     return 0;
 }
 
+extern u32 lbl_804B9A78[4];
 BOOL fn_80073BC4(void) {
-    if (Si_80498424.chan != -1) {
-        return TRUE;
-    }
-    return FALSE;
+    return Si_80498424.chan != -1 ? TRUE : FALSE;
 }
 
 BOOL fn_80073BE4(s32 chan) {
-    SIPacket* packet = &Packet_804B9898[chan];
-    BOOL busy = TRUE;
+    return Packet_804B9898[chan].chan != -1 || Si_80498424.chan == chan;
+}
 
-    if (packet->chan == -1 && Si_80498424.chan != chan) {
-        busy = FALSE;
+BOOL fn_80074260(BOOL enable) {
+    BOOL enabled;
+    BOOL rc;
+    u32 reg;
+    s32 i;
+
+    enabled = OSDisableInterrupts();
+    reg = __SIRegs[13];
+    rc = (reg & 0x08000000) ? TRUE : FALSE;
+    if (enable) {
+        reg |= 0x08000000;
+        for (i = 0; i < 4; i++) {
+            lbl_804B9A78[i] = 0;
+        }
+    } else {
+        reg &= ~0x08000000;
     }
-    return busy;
+    reg &= ~0x80000001;
+    __SIRegs[13] = reg;
+    OSRestoreInterrupts(enabled);
+    return rc;
 }
 
 void fn_800747F4(s32 chan, u32 command) {
@@ -1063,10 +1109,11 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
-void fn_800776B4(TParseColor* self, TResourceContainer* container) {
+TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
     self->vtable = lbl_804989D0;
     self->vtable = lbl_804989A8;
     self->mContainer = container;
+    return self;
 }
 
 extern void* lbl_804989A8[];

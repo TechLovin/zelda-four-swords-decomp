@@ -547,7 +547,7 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
-SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* name) {
+SDIFileEntry* fn_8007C140(JKRArchive* const self, u32 type, const char* name) {
     if (type != 0) {
         JKRArcName arcName;
         SDIDirEntry* dirEntry;
@@ -627,7 +627,7 @@ void fn_8007C6F4(JKRArcName* self, const char* name) {
 }
 
 #pragma cplusplus on
-extern "C" const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
+extern "C" const char* fn_8007C78C(JKRArcName* const self, const char* name, char endChar) {
     s32 length = 0;
 
     self->mHash = 0;
@@ -693,6 +693,65 @@ JKRArchive* fn_8007C95C(const char* path, s32 mountMode, JKRHeap* heap, s32 moun
 }
 
 #pragma cplusplus on
+extern "C" JKRArchive* fn_8007C9C0(s32 entryNum, s32 mountMode, JKRHeap* heap, s32 mountDirection) {
+    JKRArchive* archive;
+    s32 alignment;
+    JKRArchive* mounted = fn_8007C8F0(entryNum, heap);
+
+    if (mounted != 0) {
+        return mounted;
+    }
+
+    if (mountDirection == 1) {
+        alignment = 4;
+    } else {
+        alignment = -4;
+    }
+
+    switch (mountMode) {
+    case 1: {
+        JKRArchive* memArchive = (JKRArchive*)fn_8008440C(0x70, heap, alignment);
+        if (memArchive != 0) {
+            memArchive = fn_800845F0(memArchive, entryNum, mountDirection);
+        }
+        archive = memArchive;
+        break;
+    }
+    case 2: {
+        JKRArchive* aramArchive = (JKRArchive*)fn_8008440C(0x6C, heap, alignment);
+        if (aramArchive != 0) {
+            aramArchive = fn_80079F38(aramArchive, entryNum, mountDirection);
+        }
+        archive = aramArchive;
+        break;
+    }
+    case 3: {
+        JKRArchive* dvdArchive = (JKRArchive*)fn_8008440C(0x6C, heap, alignment);
+        if (dvdArchive != 0) {
+            dvdArchive = fn_8007FB68(dvdArchive, entryNum, mountDirection);
+        }
+        archive = dvdArchive;
+        break;
+    }
+    case 4: {
+        JKRArchive* compArchive = (JKRArchive*)fn_8008440C(0x80, heap, alignment);
+        if (compArchive != 0) {
+            compArchive = fn_8007D2B8(compArchive, entryNum, mountDirection);
+        }
+        archive = compArchive;
+        break;
+    }
+    }
+
+    if (archive != 0 && archive->mMountMode == 0) {
+        delete (JKRFileLoader*)archive;
+        archive = 0;
+    }
+    return archive;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_8007CB98(JKRArchive* self, const char* path) {
     SDIDirEntry* dirEntry;
 
@@ -719,13 +778,15 @@ extern "C" bool fn_8007CB98(JKRArchive* self, const char* path) {
 #pragma dont_inline on
 extern "C" BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     SDIFileEntry* fileEntry = fn_8007C574(self, index);
+    const char* stringTable;
 
     if (fileEntry == 0) {
         return FALSE;
     }
+    stringTable = self->mStringTable;
     dirEntry->mFlags = fileEntry->typeFlagsAndNameOffset >> 24;
     dirEntry->mId = fileEntry->fileID;
-    dirEntry->mName = self->mStringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF);
+    dirEntry->mName = stringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF);
     return TRUE;
 }
 #pragma dont_inline reset

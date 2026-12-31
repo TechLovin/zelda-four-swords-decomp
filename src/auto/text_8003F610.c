@@ -4954,8 +4954,8 @@ u16 fn_800531D4(void) {
 }
 
 void fn_800531DC(DVDDiskID* id) {
-    lbl_804B5BA0[0].diskID = id != NULL ? id : &lbl_804B5DC0;
-    lbl_804B5BA0[1].diskID = id != NULL ? id : &lbl_804B5DC0;
+    lbl_804B5BA0[0].diskID = id ? id : &lbl_804B5DC0;
+    lbl_804B5BA0[1].diskID = id ? id : &lbl_804B5DC0;
 }
 
 s32 fn_80053214(s32 chan, CARDControl** pcard) {
@@ -6227,7 +6227,7 @@ void GXInitTexCacheRegion(GXTexRegion* region, u8 is32bMipmap, u32 tmemEven, s32
     }
 
     region->image1 = 0;
-    SET_REG_FIELD(region->image1, 15, 0, tmemEven >> 5);
+    region->image1 = (region->image1 & ~0x7FFF) | ((tmemEven >> 5) & 0x7FFF);
     SET_REG_FIELD(region->image1, 3, 15, widthExp2);
     SET_REG_FIELD(region->image1, 3, 18, widthExp2);
     SET_REG_FIELD(region->image1, 1, 21, 0);
@@ -7425,6 +7425,11 @@ void fn_80065E70(void) {
     if (TRK_Use_BBA[0] == 0 && gDBCommTable.initInterrupts != NULL) {
         gDBCommTable.initInterrupts();
     }
+}
+
+void TRKEXICallBack(s16 interrupt, OSContext* context) {
+    OSEnableScheduler();
+    TRKLoadContext(context, 0x500);
 }
 
 s32 TRKTargetContinue(void) {

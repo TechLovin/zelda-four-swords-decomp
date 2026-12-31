@@ -4033,6 +4033,10 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+extern "C" void fn_800D01DC(J3DAnmClusterKeyLoader* self, const J3DAnmClusterKeyData* data) {
+    fn_800D0204(self, self->mAnm, data);
+}
+
 extern "C" void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyData* data) {
     fn_800D0298(self, self->mAnm, data);
 }

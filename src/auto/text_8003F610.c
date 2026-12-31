@@ -1966,6 +1966,39 @@ extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
 extern s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length); // TRKAppendBuffer_ui8
 extern TRKBuffer* TRKGetBuffer(s32 bufferId);
 extern s32 TRKDispatchMessage(TRKBuffer* buffer);
+
+// Commands handled by TRKDispatchMessage (names inferred from the SDK)
+#define DSMSG_Connect 0x01
+#define DSMSG_Disconnect 0x02
+#define DSMSG_Reset 0x03
+#define DSMSG_Versions 0x04
+#define DSMSG_SupportMask 0x05
+#define DSMSG_Override 0x07
+#define DSMSG_ReadMemory 0x10
+#define DSMSG_WriteMemory 0x11
+#define DSMSG_ReadRegisters 0x12
+#define DSMSG_WriteRegisters 0x13
+#define DSMSG_SetOption 0x17
+#define DSMSG_Continue 0x18
+#define DSMSG_Step 0x19
+#define DSMSG_Stop 0x1A
+
+#define TRK_DISPATCH_ERROR 0x500
+
+extern s32 fn_80061D7C(TRKBuffer* buffer); // TRKDoSetOption
+extern s32 fn_80061E24(TRKBuffer* buffer); // TRKDoStop
+extern s32 fn_80061ECC(TRKBuffer* buffer); // TRKDoStep
+extern s32 fn_800620EC(TRKBuffer* buffer); // TRKDoContinue
+extern s32 fn_8006219C(TRKBuffer* buffer); // TRKDoWriteRegisters
+extern s32 fn_8006242C(TRKBuffer* buffer); // TRKDoReadRegisters
+extern s32 fn_8006270C(TRKBuffer* buffer); // TRKDoWriteMemory
+extern s32 fn_80062948(TRKBuffer* buffer); // TRKDoReadMemory
+extern s32 fn_80062B8C(TRKBuffer* buffer); // TRKDoSupportMask
+extern s32 fn_80062B94(TRKBuffer* buffer); // TRKDoVersions
+extern s32 fn_80062B9C(TRKBuffer* buffer); // TRKDoOverride
+extern s32 fn_80062BF4(TRKBuffer* buffer); // TRKDoReset
+extern s32 fn_80062C4C(TRKBuffer* buffer); // TRKDoDisconnect
+extern s32 fn_80062CC4(TRKBuffer* buffer); // TRKDoConnect
 extern void TRKGetInput(void);
 extern s32 TRKTargetInterrupt(TRKEvent* event);
 extern s32 TRKTargetSupportRequest(void);

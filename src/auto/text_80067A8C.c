@@ -613,6 +613,21 @@ void __unregister_fragment(int fragmentID) {
     }
 }
 
+int __register_fragment(void* info, void* TOC) {
+    FragmentInfo* f;
+    int i;
+
+    for (i = 0, f = fragmentinfo_804B9378; i < MAXFRAGMENTS; ++i, ++f) {
+        if (f->active == 0) {
+            f->exception_info = info;
+            f->TOC = TOC;
+            f->active = 1;
+            return i;
+        }
+    }
+    return -1;
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -1366,6 +1381,23 @@ u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {
     return prev;
 }
 
+EXICallback fn_80072384(s32 chan, EXICallback exiCallback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    EXICallback prev;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    prev = exi->exiCallback;
+    exi->exiCallback = exiCallback;
+    if (chan != 2) {
+        SetExiInterruptMask(chan, exi);
+    } else {
+        SetExiInterruptMask(0, &Ecb_804B97D8[0]);
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -1676,6 +1708,39 @@ s32 fn_80076AC0(s32 chan, u8* src, u8* status) {
         return ret;
     }
     return fn_80076C94(chan);
+}
+
+void fn_80076B84(s32 chan, u32 sr, OSContext* context) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    OSContext exceptionContext;
+    GBACallback callback;
+    void (*proc)(s32 chan);
+
+    if (lbl_8053A798) {
+        return;
+    }
+
+    if (sr & 0xF) {
+        gba->ret = 1;
+    } else {
+        gba->ret = 0;
+    }
+
+    if (gba->proc != NULL) {
+        proc = gba->proc;
+        gba->proc = NULL;
+        proc(chan);
+    }
+
+    if (gba->callback != NULL) {
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        callback = gba->callback;
+        gba->callback = NULL;
+        callback(chan, gba->ret);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
 }
 
 void fn_80076C60(s32 chan, s32 ret) {

@@ -242,5 +242,4 @@ s32 fn_800BC9CC(void) {
     return 0;
 }
 
-/* J3DMaterial::createIndBlock */
 

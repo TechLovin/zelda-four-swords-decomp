@@ -5651,6 +5651,11 @@ extern "C" void fn_800DF08C(J3DColorBlockLightOn* __restrict block, u32 idx, con
 extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mAmbColor[idx] = *color;
 }
+
+extern "C" J3DGXColor* fn_800DF0E4(J3DColorBlockLightOn* block, u32 idx) {
+    return &block->mAmbColor[idx];
+}
+
 #pragma cplusplus reset
 
 void fn_800DF0F8(J3DColorBlockLightOn* block, const u8* colorChanNum) {

@@ -106,7 +106,7 @@ static inline s32 getGroupOrder(UnkPlayer* player) {
     }
     count = 0;
     for (i = 0; i < player->unk_0x4; i++) {
-        if (player->unk_0xD60 == fn_8022F3DC(i)) {
+        if (isFollowing(i, player->unk_0xD60)) {
             count++;
         }
     }

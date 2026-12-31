@@ -33,3 +33,7 @@ void fn_80096B74(void) {
 
 }
 
+void fn_80096B78(void) {
+
+}
+

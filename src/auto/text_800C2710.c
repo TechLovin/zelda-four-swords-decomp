@@ -3495,6 +3495,11 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     fn_800468C4(mtx, lbl_80536DF4);
 }
 
+extern "C" void fn_800C8800(const J3DTransformInfo* info);
+extern "C" void fn_800CE0D8(J3DMtxCalc* self) {
+    fn_800C8800(&lbl_8053A9EC->mTransformInfo);
+}
+
 extern "C" void fn_800CE16C(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) {
     fn_800C85B8(scale, mtx);
 }

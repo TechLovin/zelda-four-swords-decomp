@@ -158,9 +158,9 @@ JAITempoMgr* fn_80024A04(JAISeq* self);
 
 /* JAISeq::releaseChildTracks_ (name inferred) */
 static inline void JAISeq_releaseChildTracks(JAISeq* self) {
+    JASTrack* track;
     u32 group;
     u32 index;
-    JASTrack* track;
 
     for (group = 0; group < 2; group++) {
         track = self->mTrack.mChildren[group];

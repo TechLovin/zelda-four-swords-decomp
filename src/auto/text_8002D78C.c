@@ -62,6 +62,16 @@ void fn_8002E2E0(HandlerTable* self, s32 index, Handler* handler) {
     self->handlers[index] = handler;
 }
 
+Handler* fn_8002E2F0(HandlerTable* self, s32 index) {
+    if (index < 0) {
+        return NULL;
+    }
+    if (index >= 240) {
+        return NULL;
+    }
+    return self->handlers[index];
+}
+
 void dtor_80084580(void* ptr);
 UnkStruct_8002E200* fn_8002E200(s32 arg0);
 void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);

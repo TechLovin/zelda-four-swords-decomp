@@ -156,6 +156,11 @@ f32 fn_80070578(f32 x) {
     return (f32)fn_8007023C(x);
 }
 
+extern f64 fn_8006FCD4(f64 x);                /* sin */
+f32 fn_8007059C(f32 x) {
+    return (f32)fn_8006FCD4(x);
+}
+
 void fn_80070354(void);
 void fn_800705C0(void) {
     fn_80070354();

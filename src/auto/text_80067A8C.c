@@ -3776,7 +3776,5 @@ u8* fn_80079D8C(u8* src) {
     return buffer;
 }
 
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 

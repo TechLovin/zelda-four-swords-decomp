@@ -35,6 +35,16 @@ typedef struct UnkStruct_8019CEF8 {
 extern UnkStruct_8050EC80 lbl_8050EC80;
 extern UnkStruct_80529DEC lbl_80529DEC;
 
+void fn_8019CDE4(s32 index, s32 bit) {
+    if (index < 0 || index > 7) {
+        return;
+    }
+    if (bit < 0 || bit > 3) {
+        return;
+    }
+    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 |= 1 << (index * 4 + bit);
+}
+
 void fn_8019CEAC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xB0) = arg1;
 }

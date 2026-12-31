@@ -769,7 +769,9 @@ typedef struct CARDControl {
     /* 0x0B8 */ s32 xferred;
     /* 0x0BC */ u8 unk_0xBC[0x4];
     /* 0x0C0 */ CARDFileInfo* fileInfo;
-    /* 0x0C4 */ u8 unk_0xC4[0xC];
+    /* 0x0C4 */ CARDCallback extCallback;
+    /* 0x0C8 */ CARDCallback txCallback;
+    /* 0x0CC */ CARDCallback exiCallback;
     /* 0x0D0 */ CARDCallback apiCallback;
     /* 0x0D4 */ CARDCallback xferCallback;
     /* 0x0D8 */ CARDCallback eraseCallback;
@@ -6242,16 +6244,12 @@ void fn_800601C0(s32 mode) {
 }
 
 void fn_800601E8(s32 matIdxAttr) {
-    u32 reg;
-
     if (matIdxAttr < 5) {
-        reg = __GXData->matIdxA;
-        GX_WRITE_CP_REG(0x30, reg);
-        GX_WRITE_XF_REG(0x18, reg);
+        GX_WRITE_CP_REG(0x30, __GXData->matIdxA);
+        GX_WRITE_XF_REG(0x18, __GXData->matIdxA);
     } else {
-        reg = __GXData->matIdxB;
-        GX_WRITE_CP_REG(0x40, reg);
-        GX_WRITE_XF_REG(0x19, reg);
+        GX_WRITE_CP_REG(0x40, __GXData->matIdxB);
+        GX_WRITE_XF_REG(0x19, __GXData->matIdxB);
     }
     __GXData->bpSent = 1;
 }

@@ -2727,18 +2727,24 @@ void fn_8005A144(u8* overhi, u8* underlow, u8* readIdle, u8* cmdIdle, u8* brkpt)
     *brkpt = (__GXData->cpStatus >> 4) & 1;
 }
 
+void __GXFifoInit(void) {
+    __OSSetInterruptHandler(0x11, fn_80059B8C);
+    __OSUnmaskInterrupts(0x4000);
+    lbl_8053A6D0 = fn_80045214();
+    lbl_8053A6D8 = FALSE;
+    lbl_8053A6C8 = NULL;
+    lbl_8053A6CC = NULL;
+}
+
 OSThread* fn_8005A44C(void) {
-    extern OSThread* lbl_8053A6D0;
     return lbl_8053A6D0;
 }
 
 GXFifoObj* fn_8005A454(void) {
-    extern GXFifoObj* lbl_8053A6C8;
     return lbl_8053A6C8;
 }
 
 GXFifoObj* fn_8005A45C(void) {
-    extern GXFifoObj* lbl_8053A6CC;
     return lbl_8053A6CC;
 }
 

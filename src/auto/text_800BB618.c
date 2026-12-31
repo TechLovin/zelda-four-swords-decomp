@@ -174,7 +174,7 @@ J3DIndBlock* fn_800BE684(s32 flags) {
     block = fn_80084370(sizeof(J3DIndBlock));
     if (block != NULL) {
         J3DIndBlock_ct(block);
-        block->vtbl = lbl_8049A54C;
+        block->vtbl = &lbl_8049A54C;
     }
     return block;
 }

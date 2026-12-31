@@ -28,7 +28,6 @@ extern u8 lbl_804A2944[]; /* vtable */
 extern void* lbl_8053AAF8;
 extern u8 lbl_8053AB98;
 extern u8 lbl_8053ABA8;
-extern const f32 lbl_8053E3EC; /* 32.0f */
 
 void dtor_80084580(void* ptr);
 void dtor_801F593C(void* self, s16 shouldDelete);

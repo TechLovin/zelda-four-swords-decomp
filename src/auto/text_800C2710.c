@@ -389,14 +389,87 @@ typedef struct JUTNameTab {
     /* 0x04 */ u8 unk_0x04[0xC];
 } JUTNameTab; /* size = 0x10 */
 
+typedef struct J3DAnmBase {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u8 mAttribute;
+    /* 0x5 */ u8 unk_0x5;
+    /* 0x6 */ s16 mFrameMax;
+    /* 0x8 */ f32 mFrame;
+} J3DAnmBase; /* size = 0xC */
+
 /* fn_800C6ED8 returns its kind, 4 */
 typedef struct J3DAnmTextureSRTKey {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x2C];
+    /* 0x04 */ u8 mAttribute;
+    /* 0x05 */ u8 unk_0x5;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 mDecShift;
+    /* 0x10 */ void* mAnmTable;
+    /* 0x14 */ u16 mTrackNum;
+    /* 0x16 */ u16 mScaleNum;
+    /* 0x18 */ u16 mRotNum;
+    /* 0x1A */ u16 mTransNum;
+    /* 0x1C */ f32* mScaleData;
+    /* 0x20 */ s16* mRotData;
+    /* 0x24 */ f32* mTransData;
+    /* 0x28 */ u8 unk_0x28[0x8];
     /* 0x30 */ JUTNameTab mUpdateMaterialName;
-    /* 0x40 */ u8 unk_0x40[0x24];
+    /* 0x40 */ u8 unk_0x40[0x4];
+    /* 0x44 */ u16 mPostScaleNum;
+    /* 0x46 */ u16 mPostRotNum;
+    /* 0x48 */ u16 mPostTransNum;
+    /* 0x4A */ u16 mPostTrackNum;
+    /* 0x4C */ f32* mPostScaleData;
+    /* 0x50 */ s16* mPostRotData;
+    /* 0x54 */ f32* mPostTransData;
+    /* 0x58 */ void* mPostAnmTable;
+    /* 0x5C */ u8 unk_0x5C[0x8];
     /* 0x64 */ JUTNameTab mPostUpdateMaterialName;
-} J3DAnmTextureSRTKey;
+    /* 0x74 */ u8 unk_0x74[0x4];
+    /* 0x78 */ u32 mTexMtxCalcType;
+} J3DAnmTextureSRTKey; /* size = 0x7C */
+
+typedef struct J3DAnmKeyTableBase {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+    /* 0x4 */ u16 mType;
+} J3DAnmKeyTableBase; /* size = 0x6 */
+
+typedef struct J3DAnmClusterFullTable {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+} J3DAnmClusterFullTable; /* size = 0x4 */
+
+typedef struct J3DAnmClusterFull {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ f32* mWeight;
+    /* 0x10 */ J3DAnmClusterFullTable* mAnmTable;
+} J3DAnmClusterFull;
+
+typedef struct J3DAnmClusterKey {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ f32* mWeight;
+    /* 0x10 */ J3DAnmKeyTableBase* mAnmTable;
+} J3DAnmClusterKey;
+
+/* A color animation: 0xC-0x14 belong to its base class (vtable lbl_8049A96C) */
+typedef struct UnkStruct_800C54B4 {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ u16 unk_0xC;
+    /* 0x0E */ u16 unk_0xE;
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ void* unk_0x14;
+    /* 0x18 */ void* unk_0x18;
+    /* 0x1C */ void* unk_0x1C;
+} UnkStruct_800C54B4; /* size = 0x20 */
+
+extern void* lbl_8049A958[]; /* UnkStruct_800C54B4 vtable */
+extern void* lbl_8049A96C[]; /* its base class's vtable */
+
+JUTNameTab* fn_8008E93C(JUTNameTab* self); /* JUTNameTab::JUTNameTab */
+/* J3DHermiteInterpolation of a key track */
+f32 fn_800C7270(const J3DAnmKeyTableBase* table, const f32* data, f32 frame);
 
 typedef f32 Mtx[3][4];
 

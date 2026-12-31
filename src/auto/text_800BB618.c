@@ -587,7 +587,7 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
-void fn_800BBADC(const J3DTransformInfo* __restrict info, f32 (*dst)[4]) {
+void fn_800BBADC(const J3DTransformInfo* info, f32 (*__restrict dst)[4]) {
     f32 sinX = lbl_8052EBC0[(u16)info->mRotationX >> 5].sin;
     f32 cosX = lbl_8052EBC0[(u16)info->mRotationX >> 5].cos;
     f32 sinY = lbl_8052EBC0[(u16)info->mRotationY >> 5].sin;
@@ -647,13 +647,15 @@ void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4
     dst[2][3] = z;
 }
 
-void fn_800BBC3C(const J3DTextureSRTInfo* __restrict srt, const Vec3f* __restrict center, f32 (*dst)[4]) {
+void fn_800BBC3C(const J3DTextureSRTInfo* srt, const Vec3f* center, f32 (*__restrict dst)[4]) {
+    f32 scaleX = srt->mScaleX;
+    f32 scaleY = srt->mScaleY;
     f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
     f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
-    f32 sinX = srt->mScaleX * sin;
-    f32 cosX = srt->mScaleX * cos;
-    f32 sinY = srt->mScaleY * sin;
-    f32 cosY = srt->mScaleY * cos;
+    f32 sinX = scaleX * sin;
+    f32 cosX = scaleX * cos;
+    f32 sinY = scaleY * sin;
+    f32 cosY = scaleY * cos;
 
     dst[0][0] = cosX;
     dst[0][1] = -sinX;
@@ -1072,6 +1074,26 @@ extern "C" BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
         }
     }
     return TRUE;
+}
+
+extern "C" void fn_800BD2CC(J3DShape* self) {
+    GDLObj dl;
+
+    if (!lbl_8053A9D4) {
+        lbl_8053A9D0 = OSDisableInterrupts();
+        lbl_8053A9D4 = 1;
+    }
+    OSDisableScheduler();
+    fn_80071098(&dl, self->mVcdVatCmd, 0xC0);
+    lbl_8053A760 = &dl;
+    fn_80071204(self->mVtxDesc);
+    fn_800BCFD0(self);
+    fn_800D11BC(0, self->mVertexData->mVtxAttrFmtList, self->mHasNBT);
+    fn_800710DC();
+    fn_800710B0();
+    lbl_8053A760 = 0;
+    OSEnableScheduler();
+    OSRestoreInterrupts(lbl_8053A9D0);
 }
 
 void fn_800BD36C(const J3DShape* self) {

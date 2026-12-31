@@ -132,7 +132,7 @@ struct UnkScene {
 };
 
 static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
-    const UnkBox& rect = self->getLayerBox(layer);
+    UnkBox rect(self->getLayerBox(layer));
 
     if (!rect.contains(pos)) {
         return 0xF;

@@ -1064,7 +1064,7 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 
 /* J3DAnmColor::J3DAnmColor */
 #pragma cplusplus on
-inline J3DAnmColor* J3DAnmColor::construct() {
+inline J3DAnmColor::J3DAnmColor() {
     J3DAnmBase_ct(&base);
     base.vtable = lbl_8049A930;
     unk_0x0C = 0;
@@ -1074,6 +1074,10 @@ inline J3DAnmColor* J3DAnmColor::construct() {
     mUpdateMaterialNum = 0;
     mUpdateMaterialID = 0;
     fn_8008E93C(&mUpdateMaterialName);
+}
+
+inline J3DAnmColor* J3DAnmColor::construct() {
+    this->J3DAnmColor::J3DAnmColor();
     return this;
 }
 
@@ -1851,28 +1855,27 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
     return self;
 }
 
-void fn_800CD764(J3DModelLoader* __restrict self, const J3DTextureBlock* __restrict block) {
+#pragma cplusplus on
+extern "C" void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
     u16 num = block->mTextureNum;
     void* res = fn_800CE1BC(block, block->mTextureResOffset);
-    JUTNameTab* nameTab;
-    J3DTexture* texture;
 
     if (block->mNameTabOffset != 0) {
-        nameTab = fn_80084370(sizeof(JUTNameTab));
-        if (nameTab != NULL) {
+        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != 0) {
             nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
         }
         self->mpMaterialTable->mTextureName = nameTab;
     } else {
-        self->mpMaterialTable->mTextureName = NULL;
+        self->mpMaterialTable->mTextureName = 0;
     }
-    texture = fn_80084370(sizeof(J3DTexture));
-    if (texture != NULL) {
+    J3DTexture* texture = (J3DTexture*)fn_80084370(sizeof(J3DTexture));
+    if (texture != 0) {
         J3DTexture_ct(texture, num, res);
     }
     self->mpMaterialTable->mTexture = texture;
 }
-
+#pragma cplusplus reset
 void fn_800CDE90(J3DModelLoader* self, u32 flags) {
     J3DMaterialFactory factory;
     u16 i;

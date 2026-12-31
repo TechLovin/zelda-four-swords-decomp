@@ -248,6 +248,12 @@ DSPTaskInfo* fn_8003A040(DSPTaskInfo* task) {
     return task;
 }
 
+void fn_8003A4A0(void) {
+    if (lbl_8053A3B4) {
+        fn_8003A440(lbl_804B4A80[0], lbl_804B4A80[1], lbl_804B4A80[2]);
+    }
+}
+
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
 extern const void* lbl_804953C0[]; /* JAUAudioArcInterpreter vtable */
 

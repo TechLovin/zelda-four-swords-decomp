@@ -806,7 +806,7 @@ typedef struct J2DMaterialFactory {
     /* 0x18 */ struct J2DColorChanInfo* mpColorChanInfo;
     /* 0x1C */ u8* mpTexGenNum;
     /* 0x20 */ struct J2DTexCoordInfo* mpTexCoordInfo;
-    /* 0x24 */ u8 unk_0x24[0x4];
+    /* 0x24 */ struct J2DTexMtxInfo* mpTexMtxInfo;
     /* 0x28 */ u16* mpTexNo;
     /* 0x2C */ u16* mpFontNo;
     /* 0x30 */ u32* mpCullMode;

@@ -2736,12 +2736,6 @@ void fn_80075C44(s32 chan, s32 ret) {
     gba->ret = ret;
 }
 
-extern u8 lbl_804985A0[]; /* key table of the joy boot; expected status bytes at 0 and 0x25 */
-void fn_80077040(s32 chan, u8* readbuf); /* starts the DSP key task */
-void fn_80075B74(s32 chan, s32 ret);
-void fn_80075C44(s32 chan, s32 ret);
-void fn_80075D14(s32 chan, s32 ret);
-s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback);
 void fn_80075D14(s32 chan, s32 ret) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     GBABootInfo* bootInfo = &gba->bootInfo;

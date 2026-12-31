@@ -666,8 +666,8 @@ extern "C" void fn_80094A1C(J2DPane* self) {
 }
 
 #pragma cplusplus on
-extern u8 lbl_80499590[]; /* J2DPane vtable */
-void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds); /* J2DPane::initialize */
+#pragma use_lmw_stmw on
+/* J2DPane::J2DPane(J2DPane*, bool, u64, const TBox2&) */
 extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
     *(void**)self = lbl_80499590;
     self->mPaneTree.init(self);
@@ -675,6 +675,7 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
     fn_80094B2C(self, parent, visible, tag, bounds);
     return self;
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -18,6 +18,9 @@ extern SinCosEntry lbl_8052EBC0[2048]; /* JMath sin/cos table */
 extern f32 lbl_80534C00[1025];         /* JMath atan table */
 extern f32 lbl_80535C20[1025];         /* JMath asin/acos table */
 
+/* JGeometry's TAngleConstant_<f32>::RADIAN_DEG360 */
+static inline f32 RADIAN_DEG360(void) { return 6.2831855f; }
+
 static inline void TSinCosTable_init(SinCosEntry* table) {
     s32 i;
 

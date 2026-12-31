@@ -138,14 +138,15 @@ extern "C" void fn_8003B458(JAU_JASInitializer* self, JKRHeap* heap) {
         fn_800282C8(self->mAudioThreadPriority, 0x80, 0x1000);
         fn_8002A740(self->unk_0x10);
 
-        JKRThreadSwitch* threadSwitch = lbl_8053A8D0;
+        JKRThreadSwitch* threadSwitch = JKRThreadSwitch_getManager();
         if (threadSwitch != NULL) {
             s32 threadId = self->unk_0x14;
             if (threadId >= 0) {
                 fn_80085880(threadSwitch, fn_800282C0(), threadId);
             }
-            if (self->unk_0x18 >= 0) {
-                fn_80085880(threadSwitch, lbl_8053A2A8, self->unk_0x18);
+            threadId = self->unk_0x18;
+            if (threadId >= 0) {
+                fn_80085880(threadSwitch, lbl_8053A2A8, threadId);
             }
         }
         fn_8002C308(self->unk_0x2C);

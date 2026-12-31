@@ -966,6 +966,46 @@ static inline u32 JPABaseShape_getTilingT(const JPABaseShape* self) {
     return (self->mData->mFlags >> 26) & 1;
 }
 
+static inline f32 JPABaseShape_getInitTransX(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mInitTransX;
+}
+
+static inline f32 JPABaseShape_getInitTransY(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mInitTransY;
+}
+
+static inline f32 JPABaseShape_getInitScaleX(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mInitScaleX;
+}
+
+static inline f32 JPABaseShape_getInitScaleY(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mInitScaleY;
+}
+
+static inline f32 JPABaseShape_getInitRot(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mInitRot;
+}
+
+static inline f32 JPABaseShape_getIncTransX(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mIncTransX;
+}
+
+static inline f32 JPABaseShape_getIncTransY(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mIncTransY;
+}
+
+static inline f32 JPABaseShape_getIncScaleX(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mIncScaleX;
+}
+
+static inline f32 JPABaseShape_getIncScaleY(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mIncScaleY;
+}
+
+static inline f32 JPABaseShape_getIncRot(const JPABaseShape* self) {
+    return self->mTexCrdMtxAnm->mIncRot;
+}
+
 static inline u32 JPABaseShape_getTexIdx(const JPABaseShape* self) {
     return self->mData->mTexIdx;
 }

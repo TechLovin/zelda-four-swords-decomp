@@ -257,6 +257,43 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
 
 #pragma cplusplus reset
 
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x0[0x18];
+} OSMutex; // size 0x18
+
+/* JKRSolidHeap::Unknown: saved heap states */
+typedef struct JKRSolidHeapState JKRSolidHeapState;
+struct JKRSolidHeapState {
+    /* 0x00 */ u32 mName;
+    /* 0x04 */ u32 mFreeSize;
+    /* 0x08 */ u8* mSolidHead;
+    /* 0x0C */ u8* mSolidTail;
+    /* 0x10 */ JKRSolidHeapState* mNext;
+};
+
+typedef struct JKRSolidHeap {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x14];
+    /* 0x18 */ OSMutex mMutex;
+    /* 0x30 */ u8* mStart;
+    /* 0x34 */ u8* mEnd;
+    /* 0x38 */ u32 mSize;
+    /* 0x3C */ u8 unk_0x3C[0x30];
+    /* 0x6C */ u32 mFreeSize;
+    /* 0x70 */ u8* mSolidHead;
+    /* 0x74 */ u8* mSolidTail;
+    /* 0x78 */ JKRSolidHeapState* mStates;
+} JKRSolidHeap;
+
+extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */
+extern const char lbl_8045E7A0[]; /* "check: bad total memory block size (%08X, %08X)\n" */
+
+void fn_80043568(OSMutex* mutex);                   /* OSLockMutex */
+void fn_80043644(OSMutex* mutex);                   /* OSUnlockMutex */
+void fn_80083968(void* self);                       /* JKRHeap::callAllDisposer */
+void fn_800841B8(void* self, void* begin, void* end); /* JKRHeap::dispose(begin, end) */
+void fn_800890B0(const char* fmt, ...);             /* JUTWarningConsole_f */
+
 void fn_800851B8(void) {
 
 }

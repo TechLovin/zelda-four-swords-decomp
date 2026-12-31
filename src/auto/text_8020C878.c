@@ -92,7 +92,7 @@ public:
     /* 0x25C */ u8 unk_0x25C[0x270 - 0x25C];
     /* 0x270 */ AnimPlayer mAnim;
     /* 0x2A8 */ u8 unk_0x2A8[0x2AE - 0x2A8];
-    /* 0x2AE */ u16 mAngle;
+    /* 0x2AE */ s16 mAngle;
 };
 
 extern "C" {

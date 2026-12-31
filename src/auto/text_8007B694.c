@@ -617,6 +617,23 @@ s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
     return self->mExpandedSize[index];
 }
 
+JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
+    JSUPtrLink* link;
+
+    if (heap == NULL) {
+        heap = lbl_8053A8AC;
+    }
+    for (link = lbl_8052E844.mHead; link != NULL; link = link->mNext) {
+        JKRArchive* archive = (JKRArchive*)link->mObject;
+
+        if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == heap) {
+            archive->mMountCount++;
+            return archive;
+        }
+    }
+    return NULL;
+}
+
 void fn_8007D018(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
         SDIFileEntry* fileEntry = self->mFiles;

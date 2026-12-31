@@ -4,3 +4,8 @@
 void fn_80081F48(void) {
 
 }
+
+u8 fn_80082F3C(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x6D);
+}
+

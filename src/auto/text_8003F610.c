@@ -806,7 +806,10 @@ typedef struct GXData {
     /* 0x010 */ u32 cpClr;
     /* 0x014 */ u32 vcdLo;
     /* 0x018 */ u32 vcdHi;
-    /* 0x01C */ u8 unk_0x01C[0x1EC];
+    /* 0x01C */ u32 vatA[8];
+    /* 0x03C */ u32 vatB[8];
+    /* 0x05C */ u32 vatC[8];
+    /* 0x07C */ u8 unk_0x07C[0x208 - 0x7C];
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
     /* 0x308 */ GXTexRegion TexRegions2[8];
@@ -3767,6 +3770,35 @@ u16 fn_800531D4(void) {
     extern u16 lbl_8053A698;
     return lbl_8053A698;
 }
+
+#pragma dont_inline on
+s32 fn_80053818(void) {
+    s32 length;
+    u32 shift = 1;
+    u32 count = 0;
+
+    lbl_80539CC0 = OSGetTick();
+    lbl_80539CC0 = lbl_80539CC0 * 1103515245 + 12345;
+    length = ((lbl_80539CC0 / 65536) & 0x1F) + 1;
+
+    while (length < 4 && count < 10) {
+        u32 seed = OSGetTick() << shift;
+        shift++;
+        if (shift > 16) {
+            shift = 1;
+        }
+        lbl_80539CC0 = seed;
+        count++;
+        lbl_80539CC0 = lbl_80539CC0 * 1103515245 + 12345;
+        length = ((lbl_80539CC0 / 65536) & 0x1F) + 1;
+    }
+
+    if (length < 4) {
+        length = 4;
+    }
+    return length;
+}
+#pragma dont_inline reset
 
 void fn_80054434(void* task) {
     s32 chan;

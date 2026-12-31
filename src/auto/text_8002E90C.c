@@ -26,6 +26,31 @@ typedef struct UnkStruct_8002F248 {
     /* 0x28 */ u32 unk_0x28;
 } UnkStruct_8002F248;
 
+struct JASBasicWaveBank;
+struct JASWaveGroup;
+
+typedef struct JASWaveGroupVtable {
+    /* 0x00 */ void* unk_0x00[2];
+    /* 0x08 */ void (*destroy)(struct JASWaveGroup* self, s16 shouldDelete);
+} JASWaveGroupVtable;
+
+typedef struct JASWaveGroup {
+    /* 0x00 */ JASWaveGroupVtable* vtable;
+    /* 0x04 */ u8 unk_0x04[0x70];
+    /* 0x74 */ struct JASBasicWaveBank* mBank;
+    /* 0x78 */ u32 unk_0x78;
+    /* 0x7C */ void* unk_0x7C;
+} JASWaveGroup; // size 0x80
+
+typedef struct JASBasicWaveBank {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x18];
+    /* 0x1C */ JASWaveHandle** mWaveTable;
+    /* 0x20 */ u32 mWaveTableSize;
+    /* 0x24 */ JASWaveGroup** mGroupArray;
+    /* 0x28 */ u32 mGroupCount;
+} JASBasicWaveBank; // size 0x2C
+
 typedef struct JASBNKHeader {
     /* 0x00 */ u8 unk_0x00[0xC];
     /* 0x0C */ s32 mVersion;

@@ -1162,6 +1162,12 @@ extern s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length); // TRKA
 extern TRKBuffer* TRKGetBuffer(s32 bufferId);
 extern BOOL TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);
+extern void TRKTargetSetStopped(BOOL stopped);
+extern void UnreserveEXI2Port(void);
+extern void ReserveEXI2Port(void);
+extern void TRKSwapAndGo(void);
+extern u8 fn_80065240(s32 command, u32 handle);          // TRKCloseFile
+extern u8 lbl_804B8630[];
 
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);
@@ -1588,6 +1594,37 @@ void fn_80041168(void) {
     OSRestoreInterrupts(enabled);
 }
 
+u32 fn_800411EC(void* destAddr, void* srcAddr, u32 nBytes) {
+    u32 numBlocks = (nBytes + 31) / 32;
+    u32 numTransactions = (numBlocks + 128 - 1) / 128;
+
+    while (numBlocks > 0) {
+        if (numBlocks < 128) {
+            fn_800411C8(destAddr, srcAddr, numBlocks);
+            numBlocks = 0;
+        } else {
+            fn_800411C8(destAddr, srcAddr, 0);
+            numBlocks -= 128;
+            destAddr = (u8*)destAddr + 0x1000;
+            srcAddr = (u8*)srcAddr + 0x1000;
+        }
+    }
+    return numTransactions;
+}
+
+void L2GlobalInvalidate(void) {
+    __sync();
+    PPCMtl2cr(PPCMfl2cr() & ~0x80000000);
+    __sync();
+    PPCMtl2cr(PPCMfl2cr() | 0x00200000);
+    while (PPCMfl2cr() & 0x00000001) {
+    }
+    PPCMtl2cr(PPCMfl2cr() & ~0x00200000);
+    while (PPCMfl2cr() & 0x00000001) {
+        DBPrintf(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
+    }
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -1948,6 +1985,16 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
         }
     }
     __PIRegs[0] = 2;
+}
+
+u16 fn_80044DCC(s32 chan) {
+    OSSramEx* sram;
+    u16 id;
+
+    sram = LockSram(sizeof(OSSram));
+    id = sram->wirelessPadID[chan];
+    fn_80044800(FALSE, sizeof(OSSram));
+    return id;
 }
 
 #pragma auto_inline off

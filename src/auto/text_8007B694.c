@@ -667,12 +667,14 @@ s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
 }
 
 JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
+    JSUPtrList* volumeList;
     JSUPtrLink* link;
 
     if (heap == NULL) {
         heap = lbl_8053A8AC;
     }
-    for (link = lbl_8052E844.mHead; link != NULL; link = link->mNext) {
+    volumeList = &lbl_8052E844;
+    for (link = volumeList->mHead; link != NULL; link = link->mNext) {
         JKRArchive* archive = (JKRArchive*)link->mObject;
 
         if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == heap) {

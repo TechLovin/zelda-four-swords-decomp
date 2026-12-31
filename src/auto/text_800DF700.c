@@ -457,6 +457,11 @@ void fn_800E1354(J3DShapeMtx* self, s32 slot, u16 index) {
     J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
 }
 
+void fn_800E1398(J3DShapeMtx* self, s32 slot, u16 index) {
+    fn_800D3168(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
+    fn_800BA67C(&lbl_80536C50, slot, index);
+}
+
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800E2784(JSUIosBase* self, s16 shouldDelete) {
     if (self != NULL) {

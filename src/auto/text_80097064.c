@@ -2589,6 +2589,18 @@ s32 fn_800A6588(void) {
     return 0;
 }
 
+void fn_800A65E0(J2DDataManage* self);
+/* J2DDataManage::~J2DDataManage */
+J2DDataManage* fn_800A6590(J2DDataManage* self, s16 shouldDelete) {
+    if (self != NULL) {
+        fn_800A65E0(self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800A65E0(J2DDataManage* self) {
     J2DDataManageNode* node = self->mList;
     J2DDataManageNode* next;

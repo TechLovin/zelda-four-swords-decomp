@@ -6,3 +6,11 @@
 
 typedef void (*Destructor)(void* self, s16 shouldDelete);
 
+void fn_80066F84(void* array, void* dtor, u32 size, u32 count) {
+    u8* p;
+
+    for (p = (u8*)array + size * count; count > 0; count--) {
+        p -= size;
+        ((Destructor)dtor)(p, -1);
+    }
+}

@@ -78,11 +78,25 @@ static inline f32 getCenterY(s32 index) {
     return lbl_8053AD78->unk_0x124[index].y;
 }
 
-static inline void checkBox2(s32 index, f32 halfWidth, f32 halfHeight) {
-    fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x - halfWidth, lbl_8053AD78->unk_0x124[index].y - halfHeight);
-    fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x + halfWidth, lbl_8053AD78->unk_0x124[index].y - halfHeight);
-    fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x - halfWidth, lbl_8053AD78->unk_0x124[index].y + halfHeight);
-    fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x + halfWidth, lbl_8053AD78->unk_0x124[index].y + halfHeight);
+static inline void getCenter(s32 index, f32& x, f32& y) {
+    x = lbl_8053AD78->unk_0x124[index].x;
+    y = lbl_8053AD78->unk_0x124[index].y;
+}
+
+static inline void checkBox2(s32 index, f32 width, f32 height) {
+    f32 x;
+    f32 y;
+    f32 halfWidth = lbl_805430BC * width;
+    f32 halfHeight = lbl_805430BC * height;
+
+    getCenter(index, x, y);
+    fn_8043DF8C(lbl_8053AED0, x - halfWidth, y - halfHeight);
+    getCenter(index, x, y);
+    fn_8043DF8C(lbl_8053AED0, x + halfWidth, y - halfHeight);
+    getCenter(index, x, y);
+    fn_8043DF8C(lbl_8053AED0, x - halfWidth, y + halfHeight);
+    getCenter(index, x, y);
+    fn_8043DF8C(lbl_8053AED0, x + halfWidth, y + halfHeight);
 }
 
 static inline void checkBox(s32 index, f32 width, f32 height) {
@@ -133,7 +147,7 @@ extern "C" void fn_8037EB4C(void) {
 
         getSize(i, width, height);
         if (getEntry(i)->mState != 0) {
-            checkBox2(i, width, height);
+            checkBox2(i, lbl_805430BC * width, lbl_805430BC * height);
         }
     }
 }

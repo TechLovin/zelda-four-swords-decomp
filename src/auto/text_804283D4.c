@@ -134,6 +134,15 @@ THPAudioBuffer* fn_8042E5D8(void);                           // PopFreeAudioBuff
 void* fn_8042E5FC(void* param); // VideoDecoder
 void* fn_8042E624(void* param); // VideoDecoderForOnMemory
 
+void* fn_8042AAA8(THPVideoDecode* self, void* param);
+void* fn_8042A970(THPVideoDecode* self, void* param);
+
+/* State of the THP video decoder (the Dolphin SDK's THPDec.c) */
+extern u8* lbl_8053AE38;     // __THPHuffmanBits
+extern u8* lbl_8053AE3C;     // __THPHuffmanSizeTab
+extern u8* lbl_8053AE70;     // __THPWorkArea
+extern s16* lbl_8052AAB8[6]; // __THPMCUBuffer
+
 #define MOVIE_OPEN_STACK_SIZE 0x1000
 
 /* Opens the movie file on its own thread (name inferred); lbl_8053AE7C is its only instance. */

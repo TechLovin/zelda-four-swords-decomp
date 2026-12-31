@@ -229,24 +229,17 @@ typedef struct JPADynamicsBlock {
     /* 0x04 */ JPACalcVolumeFunc mCalcVolumeFunc;
 } JPADynamicsBlock; // size 0x8
 
-typedef struct JPAKeyFrame {
-    /* 0x0 */ f32 mTime;
-    /* 0x4 */ f32 mValue;
-    /* 0x8 */ f32 mTangentIn;
-    /* 0xC */ f32 mTangentOut;
-} JPAKeyFrame; // size 0x10
-
 typedef struct JPAKeyBlockData {
     /* 0x0 */ u8 unk_0x0[0x9];
     /* 0x9 */ u8 mKeyNum;
     /* 0xA */ u8 unk_0xA;
     /* 0xB */ u8 mLoopEnable;
-    /* 0xC */ JPAKeyFrame mKeyFrames[1]; // mKeyNum entries
+    /* 0xC */ f32 mKeyFrames[4]; // mKeyNum times { time, value, tangent in, tangent out }
 } JPAKeyBlockData;
 
 typedef struct JPAKeyBlock {
     /* 0x0 */ const JPAKeyBlockData* mData;
-    /* 0x4 */ const JPAKeyFrame* mKeyFrames;
+    /* 0x4 */ const f32* mKeyFrames;
 } JPAKeyBlock; // size 0x8
 
 static inline s32 JPAKeyBlock_isLoopEnable(const JPAKeyBlock* self) {

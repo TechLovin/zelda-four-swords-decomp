@@ -18,6 +18,10 @@ typedef struct UnkStruct_8050EC80 {
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
+static inline UnkEntry_8050EC80* getEntry(s32 entry) {
+    return &lbl_8050EC80.mEntries[entry];
+}
+
 static inline u8 isLastBitSet(const UnkEntry_8050EC80* entry) {
     if (entry->unk_0x14 & 0x80000000) {
         return TRUE;
@@ -37,7 +41,7 @@ BOOL fn_803B90E4(s32 entry, s32 arg1) {
     if (arg1 < 3) {
         return TRUE;
     }
-    if (isEntryBitSet(entry, 7, 3)) {
+    if (isLastBitSet(&lbl_8050EC80.mEntries[entry])) {
         return TRUE;
     }
     return FALSE;
@@ -46,10 +50,10 @@ BOOL fn_803B90E4(s32 entry, s32 arg1) {
 BOOL fn_803B9120(s32 arg0) {
     if (arg0 < 3) {
         return TRUE;
-    }
-    if (isIndexBitSet(7, 3)) {
+    } else if (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & 0x80000000) {
         return TRUE;
+    } else {
+        return FALSE;
     }
-    return FALSE;
 }
 

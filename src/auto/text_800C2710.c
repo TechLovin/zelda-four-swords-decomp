@@ -1843,6 +1843,46 @@ typedef struct J3DModelLoader {
     /* 0x10 */ void* mpMaterialBlock;
     /* 0x14 */ void* mpModelHierarchy;
 } J3DModelLoader; /* the virtuals are known up to 0x38 */
+
+extern u8 lbl_8049AC88[]; /* J3DModelLoader_v21's vtable */
+extern u8 lbl_8049ACCC[]; /* J3DModelLoader_v26's vtable */
+extern "C" J3DModelData* fn_800CC2E8(void* self, const void* data, u32 flags); /* J3DModelLoader::load */
+
+/* The model loaders as they are built on the stack */
+struct J3DModelLoaderObj {
+    J3DModelLoaderObj() {
+        vtable = lbl_8049ADCC;
+        mpModelData = 0;
+        mpMaterialTable = 0;
+        mpShapeBlock = 0;
+        mpMaterialBlock = 0;
+        mpModelHierarchy = 0;
+        unk_0x18 = 0;
+        mEnvelopeSize = 0;
+    }
+    ~J3DModelLoaderObj() { vtable = lbl_8049ADCC; }
+
+    J3DModelData* load(const void* data, u32 flags) { return fn_800CC2E8(this, data, flags); }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DModelData* mpModelData;
+    /* 0x08 */ J3DMaterialTable* mpMaterialTable;
+    /* 0x0C */ J3DShapeBlock* mpShapeBlock;
+    /* 0x10 */ void* mpMaterialBlock;
+    /* 0x14 */ void* mpModelHierarchy;
+    /* 0x18 */ u8 unk_0x18;
+    /* 0x1A */ u16 mEnvelopeSize;
+}; /* size = 0x1C */
+
+struct J3DModelLoader_v21 : J3DModelLoaderObj {
+    J3DModelLoader_v21() { vtable = lbl_8049AC88; }
+    ~J3DModelLoader_v21() { vtable = lbl_8049AC88; }
+};
+
+struct J3DModelLoader_v26 : J3DModelLoaderObj {
+    J3DModelLoader_v26() { vtable = lbl_8049ACCC; }
+    ~J3DModelLoader_v26() { vtable = lbl_8049ACCC; }
+};
 #pragma cplusplus reset
 
 typedef struct J3DJointBlock {
@@ -4055,8 +4095,7 @@ void fn_800CC5A8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const void* data) {
-    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
+extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFileHeader* file) {
     J3DMaterialTable* table = (J3DMaterialTable*)fn_80084370(sizeof(J3DMaterialTable));
     if (table != 0) {
         table = fn_800DFA04(table);
@@ -4064,9 +4103,8 @@ extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const void* data)
     self->mpMaterialTable = table;
     fn_800DF9DC(self->mpMaterialTable);
 
-    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    for (u32 i = 0; i < blockNum; i++) {
+    for (u32 i = 0; i < file->mBlockNum; i++) {
         switch (block->mType) {
             case 'MAT3':
                 self->readMaterialTable((const J3DMaterialBlock*)block, 0x51100000);

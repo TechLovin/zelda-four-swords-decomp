@@ -393,16 +393,82 @@ typedef struct J3DJointTree {
     /* 0x40 */ u8 unk_0x40[0x8];
 } J3DJointTree; /* size = 0x48 */
 
+typedef struct GDLObj {
+    /* 0x0 */ u8* start;
+    /* 0x4 */ u32 length;
+    /* 0x8 */ u8* ptr;
+    /* 0xC */ u8* top;
+} GDLObj; /* size = 0x10 */
+
+typedef struct J3DDisplayListObj {
+    /* 0x0 */ void* mpDisplayList[2];
+    /* 0x8 */ u32 mSize;
+    /* 0xC */ u32 mMaxSize;
+} J3DDisplayListObj; /* size = 0x10 */
+
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DTevBlock {
+public:
+    /* 0x08 */ virtual void reset(J3DTevBlock* block);
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void patchTexNo();
+    /* 0x30 */ virtual void patchTevReg();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void indexToPtr();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual s32 countDLSize();
+};
+
+typedef struct J3DMaterial {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x2C */ J3DTevBlock* mTevBlock;
+    /* 0x30 */ u8 unk_0x30[0x18];
+    /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
+} J3DMaterial; /* size = 0x4C */
+#pragma cplusplus reset
+
+extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+s32 OSDisableScheduler(void);
+s32 OSEnableScheduler(void);
+void fn_80071098(GDLObj* dl, void* start, u32 length); /* GDInitGDLObj */
+
 typedef struct J3DMaterialTable {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x1C];
+    /* 0x04 */ u16 mMaterialNum;
+    /* 0x06 */ u16 unk_0x06;
+    /* 0x08 */ J3DMaterial** mMaterialNodePointer;
+    /* 0x0C */ void* unk_0x0C;
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ void* mTexture;
+    /* 0x18 */ void* mTextureName;
+    /* 0x1C */ u16 unk_0x1C;
 } J3DMaterialTable; /* size = 0x20 */
 
 typedef struct J3DShapeTable {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mShapeNum;
     /* 0x8 */ struct J3DShape** mShapeNodePointer;
-} J3DShapeTable; /* the rest isn't known yet */
+    /* 0xC */ void* mShapeName;
+} J3DShapeTable; /* size = 0x10 */
+
+typedef struct J3DVertexData {
+    /* 0x00 */ u8 unk_0x00[0x5C]; /* the fields are in text_800BB618.c */
+} J3DVertexData; /* size = 0x5C */
+
+void fn_800BB618(J3DVertexData* self);         /* J3DVertexData::J3DVertexData */
+J3DJointTree* fn_800E34CC(J3DJointTree* self); /* J3DJointTree::J3DJointTree */
 
 typedef struct J3DModelData {
     /* 0x00 */ void* vtable;
@@ -621,8 +687,7 @@ extern "C" J3DTevOrder fn_800E0D3C(J3DMaterialFactory_v21* factory, s32 idx, s32
 
 #pragma cplusplus on
 extern "C" J3DGXColorS10 fn_800E0D88(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    J3DGXColorS10 defaultColor;
-    defaultColor = (GXColorS10){0, 0, 0, 0};
+    GXColorS10 defaultColor = {0, 0, 0, 0};
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevColorIdx[no] != 0xFFFF) {

@@ -1,3 +1,126 @@
 /* Functions from 0x8007FB14 to 0x800813BC, found by decomp-toolkit. */
 #include "common.h"
 
+/* JSystem's JKRDvdArchive (JKRDvdArchive.cpp): the class layouts below are its (and its bases') members. */
+#pragma use_lmw_stmw on
+
+/* The original is C++: virtual calls only match as such. The functions keep C linkage for their fn_ names. */
+#pragma cplusplus on
+#undef NULL
+#define NULL 0
+
+typedef struct JKRHeap JKRHeap;
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct SDIDirEntry {
+    /* 0x00 */ u32 type;
+    /* 0x04 */ u32 nameOffset;
+    /* 0x08 */ u16 unk_0x8;
+    /* 0x0A */ u16 numEntries;
+    /* 0x0C */ u32 firstFileIndex;
+} SDIDirEntry; // size 0x10
+
+typedef struct SDIFileEntry {
+    /* 0x00 */ u16 fileID;
+    /* 0x02 */ u16 hash;
+    /* 0x04 */ u32 typeFlagsAndNameOffset;
+    /* 0x08 */ u32 dataOffset;
+    /* 0x0C */ u32 dataSize;
+    /* 0x10 */ void* data;
+} SDIFileEntry; // size 0x14
+
+typedef struct SArcDataInfo {
+    /* 0x00 */ u32 numNodes;
+    /* 0x04 */ u32 nodeOffset;
+    /* 0x08 */ u32 numFileEntries;
+    /* 0x0C */ u32 fileEntryOffset;
+    /* 0x10 */ u32 stringTableLength;
+    /* 0x14 */ u32 stringTableOffset;
+} SArcDataInfo; // size 0x18
+
+/* JKRArchive's virtual functions, for calls through the vtable. */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void* fetchResource(SDIFileEntry* fileEntry, u32* resourceSize);
+    /* 0x44 */ virtual void* fetchResource(void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
+    /* 0x48 */ virtual void setExpandSize(SDIFileEntry* fileEntry, u32 expandSize);
+    /* 0x4C */ virtual u32 getExpandSize(SDIFileEntry* fileEntry) const;
+};
+
+typedef struct JKRDvdArchive {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x14];
+    /* 0x18 */ JSUPtrLink mFileLoaderLink;
+    /* 0x28 */ const char* mVolumeName;
+    /* 0x2C */ u32 mVolumeType;
+    /* 0x30 */ u8 mIsMounted;
+    /* 0x34 */ s32 mMountCount;
+    /* 0x38 */ JKRHeap* mHeap;
+    /* 0x3C */ u8 mMountMode;
+    /* 0x40 */ s32 mEntryNum;
+    /* 0x44 */ SArcDataInfo* mArcInfoBlock;
+    /* 0x48 */ SDIDirEntry* mNodes;
+    /* 0x4C */ SDIFileEntry* mFiles;
+    /* 0x50 */ s32* mExpandedSize;
+    /* 0x54 */ const char* mStringTable;
+    /* 0x58 */ u32 unk_0x58;
+    /* 0x5C */ s32 mCompression;
+    /* 0x60 */ s32 mMountDirection;
+    /* 0x64 */ s32 mDataOffset; /* where the files' data starts in the archive */
+    /* 0x68 */ void* mDvdFile;
+} JKRDvdArchive;
+
+extern "C" {
+extern u8 lbl_80498D88[];       /* JKRDvdArchive's vtable */
+extern JSUPtrList lbl_8052E844; /* sVolumeList */
+
+void* fn_8007BC7C(JKRDvdArchive* self, s32 entryNum, s32 mountMode); /* JKRArchive::JKRArchive */
+void fn_800842AC(void* dst, void* src, u32 size);                    /* JKRHeap::copyMemory */
+u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrList::append */
+
+JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection);
+u8 fn_8007FD44(JKRDvdArchive* self, s32 entryNum); /* JKRDvdArchive::open */
+void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
+u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s32 fileCompression,
+                s32 archiveCompression); /* JKRDvdArchive::fetchResource_subroutine */
+}
+
+inline s32 JKRConvertAttrToCompressionType(u32 attr) {
+    s32 compression;
+
+    if (!(attr & 0x04)) {
+        compression = 0;
+    } else if (attr & 0x80) {
+        compression = 2;
+    } else {
+        compression = 1;
+    }
+    return compression;
+}
+

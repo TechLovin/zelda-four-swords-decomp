@@ -28,8 +28,12 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return square(x) + square(y);
+}
+
 static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
-    return square(a->x - b->x) + square(a->y - b->y);
+    return lengthSquared(a->x - b->x, a->y - b->y);
 }
 
 #pragma cplusplus on
@@ -42,4 +46,34 @@ public:
     /* 0x0008 */ UnkObject* mObjects[0x400];
     /* 0x1008 */ s32 mCount;
 };
+#pragma cplusplus reset
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" s32 fn_801F732C(UnkObjectManager* self, s32 arg1, const Vec2f* center, const Vec2f* pos, s32 excludeId,
+                           f32 radius) {
+    f32 minDistance = lbl_80539D40[0];
+    f32 radiusSquared = square(radius);
+    s32 id = -1;
+
+    for (s32 i = 0, count = self->getCount(); i < count; i++) {
+        UnkObject* object = self->get(i);
+
+        if (object != 0 && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && excludeId != object->unk_0x198 &&
+            object->unk_0x14 <= lbl_8053F820 && fn_801CC9B0(object)) {
+            f32 y = self->get(i)->mPosition.y;
+            f32 x = self->get(i)->mPosition.x;
+
+            if (square(x - center->x) + square(y - center->y) <= radiusSquared) {
+                f32 distance = square(x - pos->x) + square(y - pos->y);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    id = self->get(i)->unk_0x198;
+                }
+            }
+        }
+    }
+    return id;
+}
 #pragma cplusplus reset

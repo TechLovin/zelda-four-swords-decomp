@@ -38,14 +38,11 @@ public:
 template <typename T>
 class TDestructedDeallocate {
 public:
-    TDestructedDeallocate(TAllocator<T>& allocator, T* ptr) {
-        mAllocator = &allocator;
-        mPtr = ptr;
-    }
-    ~TDestructedDeallocate() { mAllocator->deallocate(mPtr); }
+    TDestructedDeallocate(TAllocator<T>& allocator, T* ptr) : mAllocator(allocator), mPtr(ptr) {}
+    ~TDestructedDeallocate() { mAllocator.deallocate(mPtr); }
     void set(T* ptr) { mPtr = ptr; }
 
-    /* 0x00 */ TAllocator<T>* mAllocator;
+    /* 0x00 */ TAllocator<T>& mAllocator;
     /* 0x04 */ T* mPtr;
 };
 

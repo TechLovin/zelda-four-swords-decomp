@@ -22,3 +22,7 @@ void fn_8018A5A8(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x94) = arg1;
 }
 
+u8 fn_8018A5B0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x11C);
+}
+

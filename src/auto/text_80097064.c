@@ -613,7 +613,8 @@ public:
     /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
     /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
 
-    /* 0x0DC */ u8 unk_0x0DC[0x110 - 0x0DC];
+    /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
+    /* 0x100 */ JUTTexture* mFrameTexture[4];
     /* 0x110 */ JUTTexture* mContentsTexture;
     /* 0x114 */ TBox2 mContentsBounds;
     /* 0x124 */ u8 unk_0x124[0x138 - 0x124];

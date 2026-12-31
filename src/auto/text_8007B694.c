@@ -842,6 +842,8 @@ extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
 }
 #pragma dont_inline reset
 
+/* The original has the find functions in their own file, so they aren't inlined here:
+ * drop dont_inline once this file is split. */
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" u32 fn_8007CE4C(JKRArchive* self, void* buffer, u32 bufferSize, u32 type, const char* name) {

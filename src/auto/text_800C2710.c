@@ -809,6 +809,8 @@ typedef struct J3DNBTScaleInfo {
     /* 0x4 */ f32 mScale[3];
 } J3DNBTScaleInfo; /* size = 0x10 */
 
+extern "C" void fn_800E49BC(J3DNBTScaleInfo* dst, const J3DNBTScaleInfo* src); /* J3DNBTScaleInfo::operator= */
+
 typedef struct J3DNBTScale : public J3DNBTScaleInfo {
     J3DNBTScale() {}
     J3DNBTScale(const J3DNBTScaleInfo& info) {
@@ -3879,7 +3881,7 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 #pragma cplusplus on
 extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* __restrict block, u32 flags) {
     J3DShapeFactory factory;
-    J3DShapeTable* shapeTable;
+    J3DShapeTable* __restrict shapeTable;
     JUTNameTab* nameTab;
     const J3DModelHierarchy* hierarchy;
     void* vtxDescList;

@@ -28,6 +28,18 @@ typedef struct JASDspTChannel {
     /* 0x10C */ u8 unk_0x10C[0x180 - 0x10C];
 } JASDspTChannel; // size 0x180
 
+typedef void (*DSPCallback)(void);
+
+extern JASDSPChannel* lbl_8053A328;  // JASDSPChannel::sDspChannels
+extern JASDspTChannel* lbl_8053A330; // JASDsp::CH_BUF
+extern f32 lbl_8053A338;             // DSP mixer level
+extern u8 lbl_8053A33C;              // first boot flag
+extern s8 lbl_8053A33D;              // init guard of lbl_8053A33C
+extern const f32 lbl_8053B120;       // 4.0f
+
+void fn_80039C80(f32 level);
+void fn_80039D60(DSPCallback requestCallback);
+
 void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;

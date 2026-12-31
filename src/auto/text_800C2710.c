@@ -34,13 +34,8 @@ typedef struct GXColorS10 {
     /* 0x6 */ s16 a;
 } GXColorS10;
 
-struct J3DGXColorS10 {
+struct J3DGXColorS10 : public GXColorS10 {
     J3DGXColorS10() {}
-
-    /* 0x0 */ s16 r;
-    /* 0x2 */ s16 g;
-    /* 0x4 */ s16 b;
-    /* 0x6 */ s16 a;
 };
 #pragma cplusplus reset
 
@@ -524,6 +519,23 @@ void dtor_80084580(void* ptr);
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
+
+UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
+    self->base.vtable = lbl_8049AA08;
+    self->base.mAttribute = 0;
+    self->base.unk_0x5 = 0;
+    self->base.mFrameMax = 0;
+    self->base.mFrame = 0.0f;
+    self->base.vtable = lbl_8049A96C;
+    self->unk_0xC = 0;
+    self->unk_0xE = 0;
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+    self->base.vtable = lbl_8049A958;
+    self->unk_0x18 = NULL;
+    self->unk_0x1C = NULL;
+    return self;
+}
 
 s32 fn_800C6A4C(void) {
     return 2;

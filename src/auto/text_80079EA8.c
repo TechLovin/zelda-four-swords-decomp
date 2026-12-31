@@ -447,21 +447,21 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
 u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** outBuffer) {
     u32 resourceSize;
     u32 alignedSize = (size + 0x1F) & ~0x1F;
+    u8* buffer;
 
     switch (compression) {
-        case 0: {
-            void* buffer = JKRAllocFromHeap(heap, alignedSize, 0x20);
+        case 0:
+            buffer = (u8*)JKRAllocFromHeap(heap, alignedSize, 0x20);
             fn_800795F0(address, buffer, alignedSize, 0, alignedSize, NULL, -1, NULL);
             *outBuffer = buffer;
             return size;
-        }
         case 1:
         case 2: {
             u8 headerBuffer[0x40];
-            u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
-            fn_800795F0(address, header, 0x20, 0, 0, NULL, -1, NULL);
-            u32 expandSize = (JKRDecompExpandSize(header) + 0x1F) & ~0x1F;
-            void* buffer = JKRAllocFromHeap(heap, expandSize, 0x20);
+            buffer = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+            fn_800795F0(address, buffer, 0x20, 0, 0, NULL, -1, NULL);
+            u32 expandSize = (JKRDecompExpandSize(buffer) + 0x1F) & ~0x1F;
+            buffer = (u8*)JKRAllocFromHeap(heap, expandSize, 0x20);
             fn_800795F0(address, buffer, alignedSize, 1, expandSize, heap, -1, &resourceSize);
             *outBuffer = buffer;
             return resourceSize;

@@ -20,6 +20,8 @@ typedef struct DBInterface {
 #define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + 0x80000000))
 
 extern DBInterface* __DBInterface;
+extern BOOL DBVerbose;
+extern void __DBExceptionDestination(void);
 extern void OSDumpContext(OSContext* context);
 extern void PPCHalt(void);
 
@@ -626,6 +628,24 @@ u32 PPCMffpscr(void) {
     return m.u.fpscr;
 }
 
+void PPCMtfpscr(u32 newFPSCR) {
+    union {
+        f64 f;
+        struct {
+            u32 pad;
+            u32 fpscr;
+        } u;
+    } m;
+
+    m.u.pad = 0;
+    m.u.fpscr = newFPSCR;
+    __setflm(m.f);
+}
+
+void PPCDisableSpeculation(void) {
+    fn_8003F628(PPCMfhid0() | 0x200);
+}
+
 void fn_8003F74C(void) {
     u32* contextAddr = (u32*)OS_CURRENT_CONTEXT_PADDR;
     OSContext* context = OSPhysicalToCached(*contextAddr);
@@ -642,6 +662,18 @@ BOOL __DBIsExceptionMarked(__OSException exception) {
 }
 
 void DBPrintf(char* str, ...) {
+}
+
+extern BOOL DBVerbose;
+extern void __DBExceptionDestination(void);
+extern OSBootInfo* BootInfo_8053A3D0;
+u32 fn_8003F938(void) {
+    u32 consoleType;
+
+    if (BootInfo_8053A3D0 == NULL || (consoleType = BootInfo_8053A3D0->consoleType) == 0) {
+        consoleType = 0x10000002;
+    }
+    return consoleType;
 }
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {

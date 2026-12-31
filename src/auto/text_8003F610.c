@@ -897,6 +897,7 @@ typedef union PPCWGPipe {
     u8 u8;
     u16 u16;
     u32 u32;
+    f32 f32;
 } PPCWGPipe;
 
 #define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)

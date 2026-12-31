@@ -61,9 +61,10 @@ void fn_80196020(UnkActor* self, s32 player) {
     if (player >= 0) {
         if (self->unk_0x268 < 0) {
             for (i = 0; i < 5; i++) {
-                if (self->unk_0x328[i] != NULL) {
-                    self->unk_0x328[i]->unk_0xF4 |= 1;
-                    self->unk_0x328[i]->unk_0x24 = 1;
+                UnkEffect* effect = self->unk_0x328[i];
+                if (effect != NULL) {
+                    effect->unk_0xF4 |= 1;
+                    effect->unk_0x24 = 1;
                     self->unk_0x328[i] = NULL;
                 }
             }

@@ -949,6 +949,36 @@ extern JUTConsoleManager* lbl_8053A8E0; /* JUTConsoleManager::sManager */
 void* fn_8007E75C(void* self, s16 shouldDelete);                  /* JKRDisposer::~JKRDisposer */
 void fn_80088C54(JUTConsoleManager* self, JUTConsole* console);   /* JUTConsoleManager::removeConsole */
 
+/* JUTConsole::setFontSize */
+static inline void setFontSize(JUTConsole* self, f32 x, f32 y) {
+    self->mFontSizeX = x;
+    self->mFontSizeY = y;
+}
+
+/* JUTConsole::setPosition */
+static inline void setPosition(JUTConsole* self, s32 x, s32 y) {
+    self->mPositionX = x;
+    self->mPositionY = y;
+}
+
+/* JUTConsole::setHeight */
+static inline void setHeight(JUTConsole* self, u32 height) {
+    self->mHeight = height;
+    if (self->mHeight > self->mMaxLines) {
+        self->mHeight = self->mMaxLines;
+    }
+}
+
+/* JUTConsole::setVisible */
+static inline void setVisible(JUTConsole* self, u8 visible) {
+    self->mVisible = visible;
+}
+
+/* JUTConsole::setOutput */
+static inline void setOutput(JUTConsole* self, u32 output) {
+    self->mOutput = output;
+}
+
 /* Each line of the buffer is an attribute byte, then mColumns characters and a terminator. */
 /* JUTConsole::setLineAttr */
 static inline void setLineAttr(JUTConsole* self, s32 line, u8 attr) {
@@ -1510,14 +1540,11 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }
 
-void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
-    u8 r = color.channels.r;
-    u8 g = color.channels.g;
-    u8 b = color.channels.b;
-
-    fn_80089E74(self, r, g, b);
+#pragma cplusplus on
+extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
+    fn_80089E74(self, color.channels.r, color.channels.g, color.channels.b);
 }
-
+#pragma cplusplus reset
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {
     u32 i;

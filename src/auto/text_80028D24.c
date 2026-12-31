@@ -376,6 +376,29 @@ JASThread* fn_8002917C(JASThread* self, s32 priority, s32 messageCount, u32 stac
     return self;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_80491898;
+        while (true) {
+            BOOL received;
+            OSMessage message = JASThread_waitMessage(self, &received);
+            if (!received) {
+                break;
+            }
+            fn_80028C14()->free(message);
+        }
+        fn_80085674(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 extern s32 lbl_8053A300;
 extern s32 lbl_8053A2FC;
 extern s32 lbl_80539BC4;

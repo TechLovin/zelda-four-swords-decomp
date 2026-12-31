@@ -72,6 +72,23 @@ typedef struct J3DTevOrder {
     /* 0x3 */ u8 unk_0x3;
 } J3DTevOrder;
 
+typedef struct J3DTevSwapModeInfo {
+    /* 0x0 */ u8 mRasSel;
+    /* 0x1 */ u8 mTexSel;
+    /* 0x2 */ u8 unk_0x2[2];
+} J3DTevSwapModeInfo; /* size = 0x4 */
+
+typedef struct J3DTevStage {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x1 */ u8 mTevColorOp;
+    /* 0x2 */ u8 mTevColorAB;
+    /* 0x3 */ u8 mTevColorCD;
+    /* 0x4 */ u8 unk_0x4;
+    /* 0x5 */ u8 mTevAlphaOp;
+    /* 0x6 */ u8 mTevAlphaAB;
+    /* 0x7 */ u8 mTevSwapModeInfo;
+} J3DTevStage; /* size = 0x8 */
+
 /* fn_800DDC10 returns its type, 'TV16' */
 typedef struct J3DTevBlock16 {
     /* 0x000 */ void* vtable;

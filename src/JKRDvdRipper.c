@@ -109,6 +109,57 @@ extern "C" void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLen
     return fn_800808DC(&file.mFile, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression,
                        returnSize);
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80080DA8(JKRDvdFile* file, u8* dst, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset,
+                           u32* returnSize) {
+    BOOL level = OSDisableInterrupts();
+    u32 bufferSize;
+    u8* src;
+    s32 result;
+
+    if (!lbl_8053A878) {
+        fn_80043530(&lbl_804BA02C);
+        lbl_8053A878 = TRUE;
+    }
+    OSRestoreInterrupts(level);
+    fn_80043568(&lbl_804BA02C);
+
+    bufferSize = lbl_80539D74;
+    lbl_8053A848 = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, -0x20);
+    lbl_8053A84C = lbl_8053A848 + bufferSize;
+    if (fileOffset != 0) {
+        lbl_8053A850 = (u8*)fn_800838C8(lbl_8053A8A8, 0x1120, -4);
+        lbl_8053A854 = lbl_8053A850 + 0x1120;
+        lbl_8053A858 = lbl_8053A850;
+    } else {
+        lbl_8053A850 = 0;
+    }
+    lbl_8053A868 = file;
+    lbl_8053A85C = srcOffset;
+    lbl_8053A860 = fileSize - srcOffset;
+    lbl_8053A86C = fileOffset;
+    lbl_8053A870 = 0;
+    lbl_8053A874 = maxDest;
+    lbl_8053A87C = returnSize != 0 ? returnSize : &lbl_8053A880;
+    *lbl_8053A87C = 0;
+
+    src = fn_800811D4();
+    if (src != 0) {
+        result = fn_80080F1C(src, dst);
+    } else {
+        result = -1;
+    }
+    fn_800838F4(lbl_8053A848, 0);
+    if (lbl_8053A850 != 0) {
+        fn_800838F4(lbl_8053A850, 0);
+    }
+    fn_80040FEC(dst, *lbl_8053A87C);
+    fn_80043644(&lbl_804BA02C);
+    return result;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

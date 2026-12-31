@@ -108,3 +108,10 @@ void fn_80241454(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xC80) = arg1;
 }
 
+void* fn_8024145C(UnkActor_80241284* self) {
+    if (self->unk_0xD64 == 1) {
+        return self->unk_0x2F4;
+    }
+    return self->unk_0x8;
+}
+

@@ -168,6 +168,10 @@ extern "C" void fn_80083E7C(JSUHeapTreeIterator* self, JSUHeapTree* tree) {
     self->mTree = tree;
 }
 
+extern "C" u32 fn_80083E84(JSUPtrList* self) {
+    return self->mLength;
+}
+
 /* JSUTree<JKRHeap>::getFirstChild */
 extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();

@@ -19,3 +19,12 @@ static inline s32 getRupeeType(const UnkObject* object) {
     }
     return type;
 }
+
+u8 fn_801CC8E4(UnkObject* object) {
+    u8 result = FALSE;
+
+    if (object->unk_0x1A0 == 'BMTY' && object->unk_0x230 != 3) {
+        result = TRUE;
+    }
+    return result;
+}

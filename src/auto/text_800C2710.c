@@ -3986,6 +3986,20 @@ void fn_800DF1A4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
 }
 
+extern u8 lbl_8049B660[];
+HandlerTable* fn_800DF1AC(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B660;
+        if (self != NULL) {
+            self->vtable = lbl_8049A650;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 u32 fn_800DF208(void) {
     return 'CLAB';
 }

@@ -4518,6 +4518,10 @@ extern "C" void fn_800DE5F0(J3DTevBlock2* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
 
+extern "C" u8 fn_800DE600(J3DTevBlock2* block, u32 idx) {
+    return block->mTevKColorSel[idx];
+}
+
 extern "C" void fn_800DE618(J3DTevBlock2* block, u32 idx, const u8* sel) {
     block->mTevKAlphaSel[idx] = *sel;
 }

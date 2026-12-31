@@ -386,7 +386,7 @@ u16 fn_800AE98C(J2DTevBlock2* self) {
 }
 
 #pragma cplusplus on
-void fn_800AE994(J2DTevBlock2* __restrict self, u32 index, const J2DTevOrder* __restrict order) {
+extern "C" void fn_800AE994(J2DTevBlock2* __restrict self, u32 index, const J2DTevOrder* __restrict order) {
     self->mTevOrder[index].mTexCoordID = order->mTexCoordID;
     self->mTevOrder[index].mTexMapID = order->mTexMapID;
     self->mTevOrder[index].mColorChannelID = order->mColorChannelID;
@@ -398,8 +398,11 @@ J2DTevOrder* fn_800AE9B8(J2DTevBlock2* self, u32 index) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800AE9CC(J2DTevBlock2* self, u32 index, J2DGXColorS10 color) {
-    self->mTevColor[index] = color;
+void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DGXColorS10* __restrict color) {
+    self->mTevColor[index].r = color->r;
+    self->mTevColor[index].g = color->g;
+    self->mTevColor[index].b = color->b;
+    self->mTevColor[index].a = color->a;
 }
 #pragma cplusplus reset
 
@@ -527,22 +530,18 @@ void fn_800B56A8(J2DPictureEx* self, void* arg1) {
     self->unk_0x19C = arg1;
 }
 
-void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
-    u8 i;
-    u16 j;
-    u16 k;
-
+#pragma cplusplus on
+extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     self->mAnmVtxColor = anm;
     self->mAnmVtxColorFlag = 0;
-    if (anm != NULL) {
-        u32 tableNum = anm->mAnmTableNum[0];
-        for (i = 0; i < 4; i++) {
+    if (anm != 0) {
+        u16 tableNum = anm->mAnmTableNum[0];
+        for (u8 i = 0; i < 4; i++) {
             if (self->mVtxColorIndex[i] != 0xFFFF) {
-                for (j = 0; j < tableNum; j++) {
+                for (u16 j = 0; j < tableNum; j++) {
                     J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
                     u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
-                    u32 num = data->mNum;
-                    for (k = 0; k < num; k++) {
+                    for (u16 k = 0; k < data->mNum; k++) {
                         if (self->mVtxColorIndex[i] == indices[k]) {
                             self->mAnmVtxColor = anm;
                             self->mAnmVtxColorFlag |= 1 << i;
@@ -555,10 +554,10 @@ void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
         }
     }
     if (self->mAnmVtxColorFlag == 0) {
-        self->mAnmVtxColor = NULL;
+        self->mAnmVtxColor = 0;
     }
 }
-
+#pragma cplusplus reset
 void fn_800B7720(J2DTextBoxEx* self) {
     if (self->mMaterial != NULL) {
         self->mAlpha = self->mMaterial->mMatColor.a;

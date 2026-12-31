@@ -100,31 +100,24 @@ typedef f32 Mtx[3][4];
 struct JPABaseEmitter;
 struct JPABaseParticle;
 
-typedef struct JPAEmitterCallBack JPAEmitterCallBack;
-typedef struct JPAEmitterCallBackVtbl {
-    /* 0x00 */ u8 unk_0x0[0x8];
-    /* 0x08 */ void* dtor;
-    /* 0x0C */ void (*execute)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
-    /* 0x10 */ void (*executeAfter)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
-    /* 0x14 */ void (*draw)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
-    /* 0x18 */ void (*drawAfter)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
-} JPAEmitterCallBackVtbl;
-
+#pragma cplusplus on
 struct JPAEmitterCallBack {
-    /* 0x00 */ const JPAEmitterCallBackVtbl* vtable;
+    /* 0x08 */ virtual ~JPAEmitterCallBack();
+    /* 0x0C */ virtual void execute(JPABaseEmitter* emitter);
+    /* 0x10 */ virtual void executeAfter(JPABaseEmitter* emitter);
+    /* 0x14 */ virtual void draw(JPABaseEmitter* emitter);
+    /* 0x18 */ virtual void drawAfter(JPABaseEmitter* emitter);
 };
-
-typedef struct JPAParticleCallBack JPAParticleCallBack;
-typedef struct JPAParticleCallBackVtbl {
-    /* 0x00 */ u8 unk_0x0[0x8];
-    /* 0x08 */ void* dtor;
-    /* 0x0C */ void (*execute)(JPAParticleCallBack* self, struct JPABaseEmitter* emitter, struct JPABaseParticle* ptcl);
-    /* 0x10 */ void (*draw)(JPAParticleCallBack* self, struct JPABaseEmitter* emitter, struct JPABaseParticle* ptcl);
-} JPAParticleCallBackVtbl;
 
 struct JPAParticleCallBack {
-    /* 0x00 */ const JPAParticleCallBackVtbl* vtable;
+    /* 0x08 */ virtual ~JPAParticleCallBack();
+    /* 0x0C */ virtual void execute(JPABaseEmitter* emitter, JPABaseParticle* ptcl);
+    /* 0x10 */ virtual void draw(JPABaseEmitter* emitter, JPABaseParticle* ptcl);
 };
+#pragma cplusplus reset
+
+typedef struct JPAEmitterCallBack JPAEmitterCallBack;
+typedef struct JPAParticleCallBack JPAParticleCallBack;
 
 typedef struct JPABaseEmitter {
     /* 0x000 */ u8 unk_0x0[0xC];

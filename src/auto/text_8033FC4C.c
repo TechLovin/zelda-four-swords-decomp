@@ -13,49 +13,41 @@ static inline f32 sinf(f32 x) {
     return (f32)fn_8007023C(x);
 }
 
-// Sets a 3x4 matrix from its columns.
-static inline void setMtxColumns(f32 (*mtx)[4], f32 xx, f32 xy, f32 xz, f32 yx, f32 yy, f32 yz,
-                                 f32 zx, f32 zy, f32 zz, f32 tx, f32 ty, f32 tz) {
-    mtx[0][0] = xx;
-    mtx[1][0] = xy;
-    mtx[2][0] = xz;
-    mtx[0][1] = yx;
-    mtx[1][1] = yy;
-    mtx[2][1] = yz;
-    mtx[0][2] = zx;
-    mtx[1][2] = zy;
-    mtx[2][2] = zz;
-    mtx[0][3] = tx;
-    mtx[1][3] = ty;
-    mtx[2][3] = tz;
-}
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+typedef struct {
+    f32 m[3][4];
+} Mtx34f;
 
 void fn_8033FC4C(f32 (*mtx)[4], const f32* scale, const f32* rotation, const f32* translation) {
-    f32 sinX = sinf(rotation[0]);
-    f32 sinY = sinf(rotation[1]);
-    f32 sinZ = sinf(rotation[2]);
-    f32 cosX = cosf(rotation[0]);
-    f32 cosY = cosf(rotation[1]);
-    f32 cosZ = cosf(rotation[2]);
-    f32 cosXsinZ = cosX * sinZ;
-    f32 cosXcosZ = cosX * cosZ;
-    f32 scaleX = scale[0];
-    f32 scaleY = scale[1];
-    f32 scaleZ = scale[2];
-    f32 transX = translation[0];
-    f32 transY = translation[1];
-    f32 transZ = translation[2];
+    f32 sinXsinY, cosXsinZ, cosXcosZ;
+    f32 sinX, sinY, sinZ;
+    f32 cosX, cosY, cosZ;
 
-    mtx[0][0] = scaleX * (cosY * cosZ);
-    mtx[1][0] = scaleX * (cosY * sinZ);
-    mtx[2][0] = scaleX * -sinY;
-    mtx[0][1] = scaleY * (sinX * sinY * cosZ - cosXsinZ);
-    mtx[1][1] = scaleY * (sinX * sinY * sinZ + cosXcosZ);
-    mtx[2][1] = scaleY * (sinX * cosY);
-    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scaleZ * (cosX * cosY);
-    mtx[0][3] = transX;
-    mtx[1][3] = transY;
-    mtx[2][3] = transZ;
+    sinX = (f32)fn_8007023C(rotation[0]);
+    sinY = (f32)fn_8007023C(rotation[1]);
+    sinZ = (f32)fn_8007023C(rotation[2]);
+    cosX = (f32)fn_8006FCD4(rotation[0]);
+    cosY = (f32)fn_8006FCD4(rotation[1]);
+    cosZ = (f32)fn_8006FCD4(rotation[2]);
+    sinXsinY = sinX * sinY;
+    cosXsinZ = cosX * sinZ;
+    cosXcosZ = cosX * cosZ;
+
+    mtx[0][0] = scale[0] * (cosY * cosZ);
+    mtx[1][0] = scale[0] * (cosY * sinZ);
+    mtx[2][0] = scale[0] * -sinY;
+    mtx[0][1] = scale[1] * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = scale[1] * (sinXsinY * sinZ + cosXcosZ);
+    mtx[2][1] = scale[1] * (sinX * cosY);
+    mtx[0][2] = scale[2] * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scale[2] * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scale[2] * (cosX * cosY);
+    mtx[0][3] = translation[0];
+    mtx[1][3] = translation[1];
+    mtx[2][3] = translation[2];
 }

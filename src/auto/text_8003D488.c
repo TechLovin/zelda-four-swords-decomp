@@ -225,9 +225,23 @@ struct JASBankList {
     /* 0x0 */ void* vtbl;
 }; // size 0x4
 
+extern "C" {
+extern u8 lbl_80491994[]; /* JASBank's vtable */
+extern u8 lbl_80493670[]; /* JASVoiceBank's vtable */
+}
+
 struct JASBank {
+    JASBank() {
+        vtbl = lbl_80491994;
+        mWaveBank = 0;
+    }
+
     /* 0x0 */ void* vtbl;
     /* 0x4 */ JASWaveBank* mWaveBank;
+}; // size 0x8
+
+struct JASVoiceBank : public JASBank {
+    JASVoiceBank() { vtbl = lbl_80493670; }
 }; // size 0x8
 
 struct JASBNKHeader {
@@ -511,6 +525,42 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
     }
     return self->mSectionHeap->mSeqCollection;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    JAUSeqDataBlock* block = (JAUSeqDataBlock*)fn_80084370(sizeof(JAUSeqDataBlock));
+    if (block != NULL) {
+        block = fn_8003BA20(block);
+    }
+    if (block == NULL) {
+        return 0;
+    }
+    JSUPtrLink* link = (JSUPtrLink*)fn_80084370(sizeof(JSUPtrLink));
+    if (link != NULL) {
+        fn_80086E2C(link, block);
+    }
+    if (link == NULL) {
+        return 0;
+    }
+    void* data = fn_800844C4(size, 0x20);
+    if (data == NULL) {
+        return 0;
+    }
+    block->mRegion.set(data, size);
+    block->mSoundID = id.mId;
+    {
+        JASCriticalSection criticalSection;
+        if (fn_8003BC0C(&self->mSeqDataMgr, block)) {
+            fn_80086F58(&self->unk_0x60, link);
+            return data;
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus on
 extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
     JAISoundID soundID = id;

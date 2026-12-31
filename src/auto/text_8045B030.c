@@ -68,3 +68,30 @@ void fn_80458880(UnkSoundPlayer* self, u32 id, s8 index);
 void fn_80458F04(UnkSoundPlayer* self, u32 id);
 void fn_80458FF0(UnkSoundPlayer* self, u32 id, u8 arg2, u8 arg3);
 }
+
+extern "C" void fn_8045B030(UnkSoundObject* self, u8 index, s8 value) {
+    JAISoundHandle* handle = 0;
+    JAISoundID id = lbl_8052DEE0[index];
+    u8 groupID = id.mId.mInfo.mGroupID;
+
+    if (id.mId.mInfo.mSectionID == 1) {
+        if (id == 0x01000002 || id == 0x01000023) {
+            fn_80458F04(lbl_8053AF80, id);
+        } else {
+            fn_80458FF0(lbl_8053AF80, id, 1, 0);
+        }
+        return;
+    }
+
+    if (groupID == 2 || groupID == 1) {
+        handle = self->startSound(id);
+    } else if (groupID == 0) {
+        fn_80458880(lbl_8053AF80, id, -1);
+    } else {
+        handle = fn_80456334(self, id, 0);
+    }
+
+    if (value != 0 && handle != 0 && handle->isSoundAttached()) {
+        fn_800380C4((*handle)->getTrack(), 9, value);
+    }
+}

@@ -23,3 +23,17 @@ static inline u8 isUnk0xD64Set(UnkPlayer_8025F484* player) {
     return player->unk_0xD64 == 1;
 }
 
+s32 fn_8025F484(UnkPlayer_8025F484* player) {
+    if (isUnk0xD64Set(player) == 1) {
+        s32 id = player->unk_0xD68;
+        if (id >= 0) {
+            UnkTarget_8025F484* target = fn_801F666C(fn_801F856C(), id);
+            if (target != NULL && target->unk_0x1A4 > 0) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset

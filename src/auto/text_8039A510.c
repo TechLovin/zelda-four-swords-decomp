@@ -34,3 +34,53 @@ void fn_8039A510(UnkStruct_8039A510* self) {
     self->unk_0x202[self->unk_0x281] = self->unk_0x22C;
     self->unk_0x257[self->unk_0x281] = 0;
 }
+
+void fn_8039A540(UnkStruct_8039A510* self) {
+    self->unk_0x03C = -1;
+    self->unk_0x040 = -1;
+    self->unk_0x201 = 0;
+    self->unk_0x04C[self->unk_0x201] = lbl_805431DC;
+    self->unk_0x0F4[self->unk_0x201] = lbl_805431DC;
+    self->unk_0x22D[self->unk_0x201] = 0;
+    self->unk_0x22C = 0;
+    self->unk_0x281 = 0;
+    self->unk_0x282 = 0;
+    self->unk_0x19C[0] = lbl_805431DC;
+    self->unk_0x1EE[0] = 0;
+    self->unk_0x1FE[0] = 0;
+    self->unk_0x19C[1] = lbl_805431DC;
+    self->unk_0x1EE[1] = 0;
+    self->unk_0x1FE[1] = 0;
+    self->unk_0x19C[2] = lbl_805431DC;
+    self->unk_0x1EE[2] = 0;
+    self->unk_0x1FE[2] = 0;
+    self->unk_0x1FD = 0;
+    self->unk_0x19C[3] = lbl_805431DC;
+    self->unk_0x1EE[3] = 0;
+    self->unk_0x19C[4] = lbl_805431DC;
+    self->unk_0x1EE[4] = 0;
+    self->unk_0x19C[5] = lbl_805431DC;
+    self->unk_0x1EE[5] = 0;
+    self->unk_0x19C[6] = lbl_805431DC;
+    self->unk_0x1EE[6] = 0;
+    self->unk_0x19C[7] = lbl_805431DC;
+    self->unk_0x1EE[7] = 0;
+    self->unk_0x19C[8] = lbl_805431DC;
+    self->unk_0x1EE[8] = 0;
+    self->unk_0x19C[9] = lbl_805431DC;
+    self->unk_0x1EE[9] = 0;
+    self->unk_0x19C[10] = lbl_805431DC;
+    self->unk_0x1EE[10] = 0;
+    self->unk_0x19C[11] = lbl_805431DC;
+    self->unk_0x1EE[11] = 0;
+    self->unk_0x19C[12] = lbl_805431DC;
+    self->unk_0x1EE[12] = 0;
+    self->unk_0x19C[13] = lbl_805431DC;
+    self->unk_0x1EE[13] = 0;
+    self->unk_0x19C[14] = lbl_805431DC;
+    self->unk_0x1EE[14] = 0;
+    self->unk_0x202[self->unk_0x281] = -1;
+    self->unk_0x257[self->unk_0x281] = 0;
+    self->unk_0x1E8 = 0;
+}
+

@@ -36,6 +36,15 @@ extern const f32 lbl_8053FD88; /* 255.0f */
 void fn_801CE0A4(UnkActor_8021DB24* self, s32 arg1);
 void fn_8013CB44(void* self, void* arg1, s32 arg2, s32 arg3, s32 arg4);
 
+static inline f32 clamp01(f32 value) {
+    if (value > lbl_8053FD5C) {
+        value = lbl_8053FD5C;
+    } else if (value < lbl_8053FD58) {
+        value = lbl_8053FD58;
+    }
+    return value;
+}
+
 static inline s32 isState9(UnkActor_8021DB24* self) {
     s32 result = FALSE;
     switch (self->state) {
@@ -49,7 +58,8 @@ static inline s32 isState9(UnkActor_8021DB24* self) {
 void fn_8021DB24(UnkActor_8021DB24* self, s32 arg1) {
     fn_801CE0A4(self, arg1);
     if (self->state == 9) {
-        f32 ratio = (self->mPos.y - lbl_8053FD80) * lbl_8053FD84;
+        f32 ratio = self->mPos.z - lbl_8053FD80;
+        ratio *= lbl_8053FD84;
         if (ratio > lbl_8053FD5C) {
             ratio = lbl_8053FD5C;
         } else if (ratio < lbl_8053FD58) {

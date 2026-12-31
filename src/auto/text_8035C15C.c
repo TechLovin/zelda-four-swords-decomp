@@ -1,2 +1,19 @@
 /* Functions from 0x8035C15C to 0x8035C230, found by decomp-toolkit. */
 #include "common.h"
+
+// One step of a sequence; a negative value ends it.
+typedef struct SequenceStep {
+    /* 0x0 */ s32 value;
+    /* 0x4 */ s32 timer;
+} SequenceStep; // size 0x8
+
+typedef struct UnkClass_8035E394 {
+    /* 0x000 */ u8 unk_0x0[0x244];
+    /* 0x244 */ s32 mStepTimer;
+    /* 0x248 */ s32 mStepValue;
+    /* 0x24C */ s32 mStepIndex;
+    /* 0x250 */ s32 unk_0x250;
+} UnkClass_8035E394;
+
+extern const SequenceStep* lbl_804AD460[11];
+

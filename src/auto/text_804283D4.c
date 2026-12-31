@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct UnkStruct_8030ABFC {
+    void* vtable;
+} UnkStruct_8030ABFC;
+
 extern void* lbl_8053AE80;
 
 extern void* lbl_8053AE80;
@@ -305,6 +309,18 @@ OSMessage fn_8042A778(THPAudioDecode* self) {
 
     fn_80042FE4(&self->mFreeAudioBufferQueue, &audioBuffer, 1);
     return audioBuffer;
+}
+
+void dtor_80084580(void* ptr);
+UnkStruct_8030ABFC* fn_8042A7AC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B15DC;
+        lbl_8053AE84 = NULL;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 /* Constructor */

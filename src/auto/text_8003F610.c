@@ -890,11 +890,16 @@ typedef struct GXTlutObj {
 } GXTlutObj; // size 0xC
 
 typedef struct GXTexRegion {
-    /* 0x00 */ u32 dummy[4];
+    /* 0x00 */ u32 image1;
+    /* 0x04 */ u32 image2;
+    /* 0x08 */ u32 unk_0x08;
+    /* 0x0C */ u8 is32bMipmap;
+    /* 0x0D */ u8 isCached;
 } GXTexRegion; // size 0x10
 
 typedef struct GXTlutRegion {
-    /* 0x00 */ u32 dummy[4];
+    /* 0x00 */ u32 loadTlut1;
+    /* 0x04 */ GXTlutObj tlutObj;
 } GXTlutRegion; // size 0x10
 
 typedef GXTexRegion* (*GXTexRegionCallback)(GXTexObj* obj, s32 id);
@@ -4889,6 +4894,35 @@ u16 fn_800531D4(void) {
     return lbl_8053A698;
 }
 
+void fn_800531DC(DVDDiskID* id) {
+    lbl_804B5BA0[0].diskID = id != NULL ? id : &lbl_804B5DC0;
+    lbl_804B5BA0[1].diskID = id != NULL ? id : &lbl_804B5DC0;
+}
+
+s32 fn_80053214(s32 chan, CARDControl** pcard) {
+    BOOL enabled;
+    s32 result;
+    CARDControl* card = &lbl_804B5BA0[chan];
+
+    if (chan < 0 || chan >= 2 || card->diskID == NULL) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    enabled = OSDisableInterrupts();
+    if (!card->attached) {
+        result = CARD_RESULT_NOCARD;
+    } else if (card->result == CARD_RESULT_BUSY) {
+        result = CARD_RESULT_BUSY;
+    } else {
+        card->result = CARD_RESULT_BUSY;
+        result = CARD_RESULT_READY;
+        card->apiCallback = NULL;
+        *pcard = card;
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 #pragma dont_inline on
 s32 fn_80053818(void) {
     s32 length;
@@ -7200,6 +7234,7 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+#pragma dont_inline on
 void InitializeProgramEndTrap(void) {
     static const u32 EndofProgramInstruction = 0x00454E44; // "\0END"
     u8* ppcHalt = (u8*)PPCHalt;
@@ -7208,7 +7243,7 @@ void InitializeProgramEndTrap(void) {
     ICInvalidateRange(ppcHalt + 4, 4);
     DCFlushRange(ppcHalt + 4, 4);
 }
-
+#pragma dont_inline reset
 void TRK_board_display(char* str) {
     OSReport(lbl_8045D9D4, str);
 }

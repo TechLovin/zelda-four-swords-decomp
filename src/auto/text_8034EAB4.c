@@ -54,3 +54,33 @@ public:
     /* 0x254 */ UnkVec unk_0x254[4];
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8034EAB4(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x080 = lbl_805425D0;
+    self->unk_0x084 = lbl_805425D0;
+    self->unk_0x088 = lbl_805425D4;
+    self->unk_0x08C = lbl_805425D4;
+    self->unk_0x060 = lbl_805425D0;
+    self->unk_0x064 = lbl_805425D0;
+    self->unk_0x068 = lbl_805425D4;
+    self->unk_0x06C = lbl_805425D4;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = self->unk_0x238;
+    self->unk_0x244 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x234 = self->unk_0x090 & 0xF;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x24C[i] = 0;
+        self->unk_0x250[i] = 0;
+        self->unk_0x254[i].x = self->unk_0x254[i].y = self->unk_0x254[i].z = lbl_805425CC;
+    }
+    self->unk_0x230 = 0;
+    if (self->unk_0x234 == 1 && self->unkVirtual_0x34() == 1) {
+        self->unk_0x238 = 2;
+        self->unk_0x230 = 4;
+    }
+}
+#pragma cplusplus reset

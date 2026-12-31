@@ -14,3 +14,17 @@ typedef struct AnimPlayer {
     /* 0x14 */ s32 minFrame; /* lowest frame used by any of the animations */
     /* 0x18 */ s32 maxFrame; /* highest one */
 } AnimPlayer;
+
+void fn_801D2608(AnimPlayer* self, const AnimFrame** anims, s32 count) {
+    s32 i;
+    const AnimFrame* frame;
+
+    self->anims = anims;
+    self->count = count;
+    for (i = 0; i < self->count; i++) {
+        for (frame = self->anims[i]; frame->frame >= 0; frame++) {
+            self->minFrame = self->minFrame >= frame->frame ? frame->frame : self->minFrame;
+            self->maxFrame = self->maxFrame >= frame->frame ? self->maxFrame : frame->frame;
+        }
+    }
+}

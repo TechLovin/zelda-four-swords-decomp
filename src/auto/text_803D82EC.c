@@ -92,3 +92,8 @@ extern const f32 lbl_8054356C;
 void fn_8013B490(UnkStruct_8053AB10*);
 }
 
+extern "C" void fn_803D82EC(UnkStruct_803D82EC* self) {
+    fn_8013B490(lbl_8053AB10);
+    self->mPicture->setAlpha(self->mAlpha);
+    self->mPicture->draw(lbl_80543534, lbl_80543534, lbl_80543568, lbl_8054356C, false, false, false);
+}

@@ -9,52 +9,67 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-typedef struct JAISoundID {
-    /* 0x0 */ u32 mId;
-} JAISoundID; // size 0x4
+/* The original is C++; class names follow JSystem and text_8003EE14.c. */
+#pragma cplusplus on
+class JAISoundID {
+public:
+    JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+    operator u32() const { return mId; }
 
-typedef struct JAIAudible {
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAIAudible {
     /* 0x0 */ void* vtable;
     /* 0x4 */ Vec3f mPos;
-} JAIAudible;
+};
 
-typedef struct JAISound {
+struct JAISound {
+    JAISoundID getID() const { return mSoundID; }
+
     /* 0x00 */ u8 pad_0x0[0x8];
     /* 0x08 */ JAIAudible* mAudible;
     /* 0x0C */ u8 pad_0xC[0xC];
     /* 0x18 */ JAISoundID mSoundID;
-} JAISound;
+};
 
-typedef struct JAISoundHandle {
+struct JAISoundHandle {
+    bool isSoundAttached() const { return mSound != 0; }
+    JAISound* operator->() const { return mSound; }
+
     /* 0x0 */ JAISound* mSound;
-} JAISoundHandle; // size 0x4
+}; // size 0x4
 
-typedef struct JAISoundHandles {
+struct JAISoundHandles {
     /* 0x0 */ JAISoundHandle* mHandles;
     /* 0x4 */ s32 mNumHandles;
-} JAISoundHandles; // size 0x8
+}; // size 0x8
 
-JAISoundHandle* fn_80026060(JAISoundHandles* self, const JAISoundID* __restrict id) {
-    s32 i;
+extern "C" {
+JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id);
+JAISoundHandle* fn_800260B8(JAISoundHandles* self);
+void fn_80026100(JAISoundHandles* self, const Vec3f* pos);
+}
 
-    for (i = 0; i < self->mNumHandles; i++) {
-        JAISound* sound = self->mHandles[i].mSound;
-        if (sound != NULL && sound->mSoundID.mId == id->mId) {
+JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
+    for (s32 i = 0; i < self->mNumHandles; i++) {
+        if (self->mHandles[i].isSoundAttached() && self->mHandles[i]->getID() == id) {
             return &self->mHandles[i];
         }
     }
-    return NULL;
+    return 0;
 }
 
 JAISoundHandle* fn_800260B8(JAISoundHandles* self) {
     s32 i;
 
     for (i = 0; i < self->mNumHandles; i++) {
-        if (self->mHandles[i].mSound == NULL) {
+        if (self->mHandles[i].mSound == 0) {
             return &self->mHandles[i];
         }
     }
-    return NULL;
+    return 0;
 }
 
 void fn_80026100(JAISoundHandles* self, const Vec3f* pos) {

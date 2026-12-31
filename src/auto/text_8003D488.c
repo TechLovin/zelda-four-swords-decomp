@@ -110,6 +110,7 @@ struct JAISoundIDInfo {
 }; // size 0x4
 
 struct JAISoundID {
+    JAISoundID(u32 id) { mId = id; }
     JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
     union {

@@ -96,9 +96,35 @@ static inline u8 canPlaceBlock(UnkStruct_8026F1C4* self) {
     return FALSE;
 }
 
+static inline void* getActor(s32 id) {
+    return fn_801F666C(fn_801F856C(), id);
+}
+
 static inline s32 createBlock(UnkPlayer* player, const Vec3f* pos) {
     s32 direction = player->mDirection;
     void* manager = fn_801F856C();
 
     return fn_801F9484(manager, 'BLCK', player->mLayer, pos, (direction & 3) << 2, -1, -1);
+}
+
+void fn_8026F1C4(UnkStruct_8026F1C4* self) {
+    s32 id;
+
+    if (self->mPlayer->mDirection == 0) {
+        self->unk_0xAC = 1;
+        if (canPlaceBlock(self)) {
+            Vec3f pos;
+
+            Vec3f_copy(&pos, &self->mPos);
+            pos.z = lbl_80540228;
+            id = createBlock(self->mPlayer, &pos);
+            if (fn_8022461C(&pos, self->mPlayer->mLayer) != 0x50 && fn_801F666C(fn_801F856C(), id) != NULL) {
+                self->mPlayer->unk_0xD94 = id;
+            }
+        } else {
+            self->unk_0x38[self->mDirection] = 1;
+        }
+    } else {
+        self->unk_0x38[self->mDirection] = 1;
+    }
 }

@@ -683,7 +683,9 @@ void fn_800AF5F4(J2DMaterial* self, J3DAnmColor* anm);                 /* J2DMat
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                    /* PSMTXConcat */
 void fn_8005FDF4(const Mtx mtx, u32 id);                               /* GXLoadPosMtxImm */
 void fn_8009614C(J2DPane* self, const TBox2& bounds);                  /* J2DPane::clip */
-void* fn_800A0420(void* self, s16 flag);                               /* J2DWindow::~J2DWindow */
+void dtor_80092364(JUTTexture* self, s16 flag);                        /* JUTTexture::~JUTTexture */
+void* fn_800953D4(J2DPane* self, s16 flag);                            /* J2DPane::~J2DPane */
+J2DWindow* fn_800A0420(J2DWindow* self, s16 flag);                     /* J2DWindow::~J2DWindow */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
 void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */
 extern void* lbl_80499948[]; /* J2DWindow vtable */

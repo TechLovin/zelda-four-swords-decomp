@@ -15,3 +15,29 @@ typedef struct UnkActor {
     /* 0x3FE */ u8 unk_0x3FE[0xCF4 - 0x3FE];
     /* 0xCF4 */ s32 unk_0xCF4;
 } UnkActor;
+
+void fn_80267A54(UnkActor* self) {
+    if (self->unk_0x3FB == 0) {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 8;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x10;
+        } else {
+            self->unk_0x3C4 = 0x18;
+        }
+        self->unk_0x3C4 += self->unk_0x3F9;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0xC5;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0xC9;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0xCD;
+        } else {
+            self->unk_0x3C4 = 0xD4;
+        }
+        self->unk_0x3C4 += self->unk_0x3F9;
+    }
+}

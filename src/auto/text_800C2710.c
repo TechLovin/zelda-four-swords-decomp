@@ -684,6 +684,19 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
     self->mFrame = 0.0f;
 }
 
+/* J3DAnmColor::J3DAnmColor */
+static inline void J3DAnmColor_ct(J3DAnmColor* self) {
+    J3DAnmBase_ct(&self->base);
+    self->base.vtable = lbl_8049A930;
+    self->unk_0x0C = 0;
+    self->unk_0x0E = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x12 = 0;
+    self->mUpdateMaterialNum = 0;
+    self->mUpdateMaterialID = NULL;
+    fn_8008E93C(&self->mUpdateMaterialName);
+}
+
 /* The constructor of UnkStruct_800C54B4's base class */
 static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     J3DAnmBase_ct(&self->base);

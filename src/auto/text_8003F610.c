@@ -10723,7 +10723,7 @@ s32 fn_80062EFC(u32 handle, s32* ioResult) {
 }
 
 #pragma dont_inline on
-s32 fn_80062FE4(const char* path, u8 mode, u32* handle, u32* ioResult) {
+s32 fn_80062FE4(const char* path, u8 mode, u32* handle, s32* ioResult) {
     CommandOpenFileRequest request;
     s32 error;
     s32 replyBufferId;

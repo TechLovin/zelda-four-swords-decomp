@@ -863,8 +863,25 @@ void fn_80049350(DVDCommandBlock* block) {
     fn_80047ED0(IDShouldBe_8053A50C->streaming, 10, fn_8004965C);
 }
 
-s32 fn_8004AE90(void) {
-    return 0x80000000;
+void fn_800493B8(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234568);
+        DVDReset();
+        cbForStateError(0);
+        return;
+    }
+
+    if (intType & 1) {
+        lbl_8053A53C = 0;
+        fn_8004942C(executing_8053A508);
+    } else {
+        fn_80047C84(fn_80048D5C);
+    }
+}
+
+void fn_8004942C(DVDCommandBlock* block) {
+    fn_800477FC(&BB2_804B58E0, sizeof(DVDBB2), 0x420, fn_80049578);
 }
 
 typedef struct DVDQueue DVDQueue;
@@ -893,6 +910,10 @@ static inline DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
     tmp->next = NULL;
     tmp->prev = NULL;
     return tmp;
+}
+
+s32 fn_8004AE90(void) {
+    return 0x80000000;
 }
 
 BOOL fn_8004B27C(DVDCommandBlock* block) {

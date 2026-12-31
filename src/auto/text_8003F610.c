@@ -299,6 +299,7 @@ extern u32 CurrCommand_8053A524;
 extern void* memcpy(void* dst, const void* src, u32 n);
 extern int fn_8006AEE4(const void* s1, const void* s2, u32 n); // memcmp
 extern void DCInvalidateRange(void* addr, u32 length);
+extern void DCFlushRange(void* addr, u32 length);
 extern BOOL fn_8004B474(const DVDDiskID* id1, const DVDDiskID* id2); // DVDCompareDiskID
 extern BOOL DVDLowStopMotor(DVDLowCallback callback);
 extern BOOL fn_80047ED0(BOOL enable, u32 size, DVDLowCallback callback); // DVDLowAudioBufferConfig

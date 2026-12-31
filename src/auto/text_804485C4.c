@@ -34,7 +34,6 @@ extern const u64 lbl_804906A8[4][2][7]; /* pane tags: player, side */
 extern const char lbl_80490930[];       /* "mg_shooting.blo" */
 
 void* fn_80084370(u32 size);                                                         /* operator new */
-J2DScreen* fn_8009C4EC(J2DScreen* self);                                             /* J2DScreen constructor */
 bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive); /* J2DScreen::setPriority */
 void fn_80402F04(UnkPane* self, J2DPane* pane);
 }

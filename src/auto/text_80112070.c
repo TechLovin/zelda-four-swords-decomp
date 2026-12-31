@@ -55,3 +55,43 @@ void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
+
+UnkActor_80112070* fn_80112070(UnkActor_80112070* self) {
+    s32 i;
+
+    fn_8010E074(self);
+    self->vtable = lbl_8049D208;
+    self->unk_0x230 = 0;
+    self->unk_0x231 = 0;
+    self->unk_0x234 = 4;
+    self->unk_0x238 = 1;
+    self->unk_0x23C = -1;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = -1;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x268 = lbl_8053C55C;
+    self->unk_0x26C = lbl_8053C55C;
+    self->unk_0x270 = lbl_8053C5FC;
+    self->unk_0x274 = lbl_8053C598;
+    self->unk_0x278 = lbl_8053C55C;
+    fn_80066FFC(self->unk_0x288, fn_8003B2CC, NULL, sizeof(Vec3_80112070), 7);
+    fn_801D267C(self->unk_0x2F4);
+    fn_801D267C(self->unk_0x32C);
+    self->unk_0x364 = NULL;
+    self->unk_0x368 = NULL;
+    self->unk_0x36C = NULL;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x370[i] = NULL;
+        if (i < 2) {
+            self->unk_0x380[i] = NULL;
+        }
+    }
+    return self;
+}

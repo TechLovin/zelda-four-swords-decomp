@@ -590,6 +590,17 @@ void* fn_800DF798(void* self, s16 flag) {
     return self;
 }
 
+J3DJointTree* fn_800DF7E0(J3DJointTree* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BDE4;
+        fn_800BB7AC(&self->mDrawMtxData, -1);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800DF844(J3DModelData* self) {

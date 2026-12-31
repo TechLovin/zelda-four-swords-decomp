@@ -39,6 +39,18 @@ typedef struct UnkPaletteMap {
     /* 0x00 */ u8 mEntries[16];
     /* 0x10 */ s32 unk_0x10;
     /* 0x14 */ s32 unk_0x14;
+
+#ifdef __cplusplus
+    UnkPaletteMap() {
+        u8 i;
+
+        unk_0x10 = -1;
+        unk_0x14 = -1;
+        for (i = 0; i < 16; i++) {
+            mEntries[i] = i;
+        }
+    }
+#endif
 } UnkPaletteMap;
 
 // Optional draw parameters of fn_801F06F0.

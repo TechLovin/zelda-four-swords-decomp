@@ -101,3 +101,7 @@ u32 fn_800E2968(void) {
     return 'SMML';
 }
 
+u16 fn_800E2974(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 8);
+}
+

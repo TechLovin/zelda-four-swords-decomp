@@ -63,3 +63,13 @@ static inline void reset(UnkStruct_802160F4* self) {
     fn_8021C078(&self->unk_0x94);
     self->unk_0xA0 = 0;
 }
+
+#pragma use_lmw_stmw on
+UnkStruct_802160F4* fn_80216178(UnkStruct_802160F4* self) {
+    self->mCount = fn_80138A30(lbl_8053AAF8);
+    fn_80066FFC(self->mEntries, fn_80216238, NULL, sizeof(UnkStruct_80216238), 4);
+    fn_8021C078(&self->unk_0x94);
+    reset(self);
+    return self;
+}
+#pragma use_lmw_stmw reset

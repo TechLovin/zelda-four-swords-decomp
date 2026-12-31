@@ -123,5 +123,5 @@ void fn_800F3C70(UnkActor_800F3C70* self) {
         Mtx_setScale(mtx, 1.2f, 1.2f, 1.2f);
         params.mMtx = &mtx;
     }
-    fn_801F06F0(self, lbl_80463660, UnkActor_800F3C70_getIndex(self) + 0xA1, 1.0f, 1.0f, &params, 0);
+    fn_801F06F0(self, lbl_80463660, self->unk_0x240 + 0xA1 + self->unk_0x234 * 2 + lbl_80539E68[self->unk_0x235] * 4, 1.0f, 1.0f, &params, 0);
 }

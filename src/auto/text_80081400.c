@@ -4,6 +4,8 @@
 typedef struct HeapState {
     /* 0x0 */ u32 mUsedSize;
     /* 0x4 */ u32 mCheckCode;
+    /* 0x8 */ u8 unk_0x8[0xC];
+    /* 0x14 */ u32 mId;
 } HeapState;
 
 typedef struct StreamBuffer StreamBuffer;

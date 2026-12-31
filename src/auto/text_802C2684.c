@@ -11,6 +11,11 @@ typedef struct UnkRect {
     /* 0xC */ f32 y2;
 } UnkRect;
 
+typedef struct UnkVec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} UnkVec2f;
+
 typedef struct UnkVec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -107,17 +112,11 @@ u8 fn_802C2684(void* self, UnkActor_802C2684* other, const UnkRect* area) {
         (other->mName == 'OBLF' && other->unk_0x230.oblf == 0) ||
         (other->mName == 'SSLF' && (other->unk_0x230.sslf & 0x7FFF) == 0)) {
         UnkRect rect;
-        const UnkRect* sceneRect;
         s32 layer;
-        f32 offsetY;
-        f32 offsetX;
 
         UnkActor_getRect(other, &rect);
         layer = other->mLayer;
-        sceneRect = UnkScene_getRect(fn_802D6A9C(), layer);
-        offsetX = -sceneRect->x1;
-        offsetY = -sceneRect->y1;
-        UnkRect_move(&rect, offsetX, offsetY);
+        UnkRect_toScreen(&rect, UnkScene_getRect(fn_802D6A9C(), layer));
         if (UnkRect_intersects(&rect, area)) {
             return TRUE;
         }

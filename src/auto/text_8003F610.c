@@ -878,7 +878,8 @@ typedef struct GXData {
     /* 0x01C */ u32 vatA[8];
     /* 0x03C */ u32 vatB[8];
     /* 0x05C */ u32 vatC[8];
-    /* 0x07C */ u8 unk_0x07C[0x88 - 0x7C];
+    /* 0x07C */ u32 lpSize;
+    /* 0x080 */ u8 unk_0x080[0x88 - 0x80];
     /* 0x088 */ u32 indexBase[4];
     /* 0x098 */ u32 indexStride[4];
     /* 0x0A8 */ u32 ambColor[2];

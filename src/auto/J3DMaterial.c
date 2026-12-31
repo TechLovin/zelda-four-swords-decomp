@@ -497,8 +497,12 @@ public:
 
 class J3DMatPacket : public J3DPacket {
 public:
-    /* 0x10 */ u8 unk_0x10[0x1C];
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ J3DDisplayListObj* mpDisplayListObj;
+    /* 0x24 */ u8 unk_0x24[8];
     /* 0x2C */ J3DPacket* mpShapePacket;
+    /* 0x30 */ u8 unk_0x30[4];
+    /* 0x34 */ u32 mDiffFlag;
 };
 
 class J3DDrawBuffer {

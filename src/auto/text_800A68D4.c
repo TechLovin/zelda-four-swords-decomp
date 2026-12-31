@@ -421,6 +421,28 @@ J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" J2DTevBlock1* fn_800A73A4(J2DTevBlock1* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_80499ED0;
+        if (self->mUndeleteFlag & 1) {
+            dtor_80092364(self->mTexture[0], 1);
+        }
+        dtor_80084580(self->mPalette[0]);
+        if (self->mUndeleteFlag & 0x80) {
+            delete self->mFont;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_80499F8C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 u32 fn_800ADF0C(void) {
     return 'IBLF';
 }

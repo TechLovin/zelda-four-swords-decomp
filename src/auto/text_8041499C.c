@@ -22,3 +22,10 @@ typedef struct UnkStruct_8050EC80 {
 } UnkStruct_8050EC80;
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
+
+void fn_8041499C(GXColor* __restrict dst, const GXColor* __restrict src) {
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
+}

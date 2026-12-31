@@ -395,6 +395,22 @@ void fn_8007552C(s32 chan);          /* ShortCommandProc */
 void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
 s32 fn_80076C94(s32 chan);           /* __GBASync */
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
+void fn_8007689C(s32 chan);          /* ReadProc */
+void fn_800769FC(s32 chan);          /* WriteProc */
+
+/* body of fn_800768FC (GBAReadAsync), which isn't written yet */
+static inline s32 GBAReadAsync(s32 chan, u8* dst, u8* status, GBACallback callback) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->callback != NULL) {
+        return 2;
+    }
+    gba->output[0] = 0x14;
+    gba->ptr = dst;
+    gba->status = status;
+    gba->callback = callback;
+    return fn_80076E24(chan, 1, 5, fn_8007689C);
+}
 
 /* SI sampling rate (names after the Dolphin SDK's SISamplingRate.c) */
 typedef struct XY {
@@ -1480,6 +1496,33 @@ void fn_80076F98(void* task) {
     s32 chan = GBATaskToChan(task);
 
     fn_80075D94(chan, 0);
+}
+
+void fn_80077040(s32 chan, u8* readbuf) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBASecParam* param = gba->param;
+    DSPTaskInfo* task;
+
+    memcpy(param->readbuf, readbuf, sizeof(param->readbuf));
+    param->paletteColor = bootInfo->paletteColor;
+    param->paletteSpeed = bootInfo->paletteSpeed;
+    param->length = bootInfo->length;
+    param->out = &param->keyA;
+    DCInvalidateRange(&param->keyA, 0x20);
+    DCFlushRange(param, 0x20);
+
+    task = (DSPTaskInfo*)gba->task;
+    task->priority = 0xFF;
+    task->iram_mmem_addr = (u16*)((u32)lbl_804985D0 + 0x80000000); /* OSCachedToPhysical */
+    task->iram_length = 0x380;
+    task->iram_addr = 0;
+    task->dsp_init_vector = 0x10;
+    task->init_cb = fn_80076EBC;
+    task->res_cb = NULL;
+    task->done_cb = fn_80076F98;
+    task->req_cb = NULL;
+    fn_8003A040(task);
 }
 
 void fn_80077124(void) {

@@ -48,3 +48,27 @@ void fn_8013A884(const GXColor* color);
 static inline u32 packColor(s32 r, s32 g, s32 b, s32 a) {
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
+
+void fn_802B5284(UnkActor_802B5284* self) {
+    if (self->unk_0x288 == 4) {
+        GXColor color;
+
+        fn_802D6BF8(fn_802D6A9C(), 0);
+        self->unk_0x288 = 0;
+        self->unk_0x2E0.r = self->unk_0x300.r;
+        self->unk_0x2E0.g = self->unk_0x300.g;
+        self->unk_0x2E0.b = self->unk_0x300.b;
+        if (self->unk_0x234 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x234);
+            self->unk_0x234 = NULL;
+        }
+        if (self->unk_0x238 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x238);
+            self->unk_0x238 = NULL;
+        }
+        *(u32*)&color = packColor(self->unk_0x2E0.r, self->unk_0x2E0.g, self->unk_0x2E0.b, self->unk_0x2E0.a);
+        fn_8013A884(&color);
+    }
+}

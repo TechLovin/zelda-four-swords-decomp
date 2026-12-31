@@ -7,7 +7,7 @@
 typedef struct UnkPlayer {
     /* 0x0000 */ u8 pad_0x0[0x118C];
     /* 0x118C */ s32 unk_0x118C[4];   /* input timers, newest first */
-    /* 0x119C */ u8 unk_0x119C[4][4]; /* stick direction history, newest first: right, left, down, up */
+    /* 0x119C */ u8 unk_0x119C[4][4]; /* stick direction history, newest first: x > 0, x < 0, y < 0, y > 0 */
 } UnkPlayer;
 
 extern const f32 lbl_8054028C; /* 0.0f */

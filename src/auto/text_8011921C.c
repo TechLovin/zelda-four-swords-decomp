@@ -41,3 +41,31 @@ extern DestructorChain lbl_804BC534;
 extern UnkStruct_801192AC lbl_804BC540;
 extern UnkAllocator lbl_8053AA90;
 extern s8 lbl_8053AA92;
+
+static inline void UnkVector_init(UnkVector* self, UnkAllocator allocator) {
+    self->allocator = allocator;
+    self->begin = NULL;
+    self->end = NULL;
+    self->capacity = NULL;
+}
+
+UnkStruct_801192AC* fn_8011921C(void) {
+    if (!lbl_8053AA92) {
+        UnkAllocator allocator;
+
+        lbl_804BC540.unk_0x0 = 0;
+        lbl_804BC540.unk_0x1 = 0;
+        lbl_804BC540.unk_0x2 = 0;
+        lbl_804BC540.unk_0x4 = 0x13;
+        lbl_804BC540.unk_0x8 = 0;
+        allocator = lbl_8053AA90;
+        lbl_804BC540.unk_0xC.allocator = allocator;
+        lbl_804BC540.unk_0xC.begin = NULL;
+        lbl_804BC540.unk_0xC.end = NULL;
+        lbl_804BC540.unk_0xC.capacity = NULL;
+        lbl_804BC540.unk_0x1C = fn_80087AB4;
+        __register_global_object(&lbl_804BC540, fn_801192AC, &lbl_804BC534);
+        lbl_8053AA92 = 1;
+    }
+    return &lbl_804BC540;
+}

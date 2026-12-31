@@ -28,6 +28,11 @@ typedef struct {
     s32 unk_0x114;
 } UnkStruct_80154510;
 
+typedef struct {
+    u8 unk_0x0[0x9C];
+    s32 unk_0x9C;
+} UnkStruct_801545E0;
+
 extern SinCosEntry lbl_8052EBC0[];
 
 f32 fn_801544FC(u16 angle) {
@@ -42,6 +47,14 @@ void fn_80154518(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
+}
+
+void fn_80154528(Rect2f* rect, Vec2f* center) {
+    f32 x = 0.5f * (rect->start.x - rect->end.x) + rect->end.x;
+    f32 y = 0.5f * (rect->start.y - rect->end.y) + rect->end.y;
+
+    center->x = x;
+    center->y = y;
 }
 
 void fn_801546E4(void) {

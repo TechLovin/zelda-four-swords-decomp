@@ -5595,6 +5595,10 @@ void fn_800DF114(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* color
     block->mColorChan[idx].mColorChanID = colorChan->mColorChanID;
 }
 
+void fn_800DF128(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* colorChan) {
+    block->mColorChan[idx].mColorChanID = colorChan->mColorChanID;
+}
+
 J3DColorChan* fn_800DF13C(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mColorChan[idx];
 }

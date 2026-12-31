@@ -35,15 +35,16 @@ extern UnkStruct_8053ADA0* lbl_8053ADA0;
 extern UnkStruct_8053ADA8* lbl_8053ADA8;
 extern UnkStruct_8053ADC0* lbl_8053ADC0;
 
-static inline u8 getState(void) {
-    return lbl_8053ADA0->unk_0x4C0;
+static inline BOOL isState7To9(u8 state) {
+    return state == 8 || state == 7 || state == 9;
 }
 
 BOOL fn_80379F84(UnkStruct_8053AD68* self) {
-    if (lbl_8053AAF8->unk_0x7F == 1 && lbl_8053AAF8->unk_0x7E == 1 && lbl_8053AD68 != NULL && self->unk_0x04 != NULL &&
-        lbl_8053ADA0->unk_0x4C0 != 5 && lbl_8053ADA0->unk_0x4C0 != 8 && lbl_8053ADA0->unk_0x4C0 != 7 &&
-        lbl_8053ADA0->unk_0x4C0 != 9) {
-        return TRUE;
+    if (lbl_8053AAF8->unk_0x7F == 1 && lbl_8053AAF8->unk_0x7E == 1 && lbl_8053AD68 != NULL && self->unk_0x04 != NULL) {
+        u32 state = lbl_8053ADA0->unk_0x4C0;
+        if (state != 5 && (u8)state != 8 && (u8)state != 7 && (u8)state != 9) {
+            return TRUE;
+        }
     }
     return FALSE;
 }

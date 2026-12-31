@@ -225,6 +225,10 @@ u16 fn_800E2974(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 8);
 }
 
+u16 fn_800E297C(J3DShapeMtxMulti* self, u16 idx) {
+    return self->mUseMtxIndexTable[idx];
+}
+
 s32 fn_800E298C(void) {
     return 0x534D4356;
 }

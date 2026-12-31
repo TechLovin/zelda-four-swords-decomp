@@ -22,3 +22,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_801D1C18(UnkAnim* anim);
+
+void fn_801CE4BC(UnkActor* self) {
+    fn_801D1C18(&self->mAnim);
+}

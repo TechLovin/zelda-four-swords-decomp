@@ -42,22 +42,12 @@ u8 fn_801ED7B0(UnkStatus* status);
 void* fn_802D6A9C(void);
 void fn_802D7844(void* self, u8 value, s32 index);
 
-static inline u8 getStatusUnk8(UnkStruct_80215BCC* self, s32 index) {
-    return self->entries[index].status.unk_0x8;
-}
-
-static inline u8 getStatusUnk9(UnkStruct_80215BCC* self, s32 index) {
-    return self->entries[index].status.unk_0x9;
-}
-
-static inline void setStatusBytes(UnkStruct_8050EC80* self, u8 arg0, u8 arg1) {
-    self->mEntries[self->mIndex].unk_0x65 = arg0;
-    self->mEntries[self->mIndex].unk_0x64 = arg1;
-}
-
 void fn_80215BCC(UnkStruct_80215BCC* self, s32 index) {
     if (self->entries[index].status.unk_0x0 && !fn_801ED7B0(&self->entries[index].status)) {
-        setStatusBytes(&lbl_8050EC80, self->entries[index].status.unk_0x8, self->entries[index].status.unk_0x9);
+        u8 value8 = self->entries[index].status.unk_0x8;
+        u8 value9 = self->entries[index].status.unk_0x9;
+        lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65 = value8;
+        lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64 = value9;
         fn_802D7844(fn_802D6A9C(), 1, self->entries[index].unk_0x0);
     }
 }

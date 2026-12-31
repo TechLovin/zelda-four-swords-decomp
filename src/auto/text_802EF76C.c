@@ -1,6 +1,24 @@
 /* Functions from 0x802EF76C to 0x802EF80C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkActor_802EF76C {
+    /* 0x000 */ u8 unk_0x0[0x230];
+    /* 0x230 */ s32 unk_0x230;
+    /* 0x234 */ u8 unk_0x234[0x24C - 0x234];
+    /* 0x24C */ s32 unk_0x24C;
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ s32 unk_0x254;
+    /* 0x258 */ s32 unk_0x258;
+    /* 0x25C */ s32 unk_0x25C;
+    /* 0x260 */ s32 unk_0x260;
+    /* 0x264 */ s32 unk_0x264;
+    /* 0x268 */ s32 unk_0x268;
+    /* 0x26C */ s32 unk_0x26C;
+    /* 0x270 */ s32 unk_0x270;
+    /* 0x274 */ s32 unk_0x274;
+    /* 0x278 */ s32 unk_0x278;
+} UnkActor_802EF76C;
+
 void fn_802EF808(void) {
 
 }

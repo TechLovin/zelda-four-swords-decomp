@@ -1540,6 +1540,35 @@ extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
     return self->mMaterial;
 }
 
+/* J2DPane::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
+/* J2DPane::setAnimation(J2DAnmBase*) */
+extern "C" void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
+
+/* J2DPane::setCullBack(bool) */
+extern "C" void fn_800B5C30(J2DPictureEx* self, u8 cullBack) {
+    GXCullMode mode = GX_CULL_NONE;
+    if (cullBack) {
+        mode = GX_CULL_BACK;
+    }
+    self->setCullBack(mode);
+}
+
+/* J2DPictureEx::isUsed(const ResFONT*) */
+extern "C" bool fn_800B5C6C(J2DPictureEx* self, const ResFONT* font) {
+    return fn_800963B0((J2DTextBoxEx*)self, font);
+}
+
+/* J2DPictureEx::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_800B5C8C(J2DPictureEx* self, struct J2DAnmTransform* anm) {
+    fn_80096B7C((J2DPane*)self, anm);
+}
+
+/* J2DPictureEx::setAnimation(J2DAnmBase*) */
+extern "C" void fn_800B5CAC(J2DPictureEx* self, J2DAnmBase* anm) {
+    fn_80096A94((J2DPane*)self, anm);
+}
+
 extern "C" void fn_800B5CCC(J2DTexMtx* self, u32 index) {
     fn_8005FEC8(self->mTexMtx, index * 3 + 0x1E, self->mTexMtxType);
 }

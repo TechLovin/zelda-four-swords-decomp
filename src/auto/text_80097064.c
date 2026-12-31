@@ -1785,9 +1785,9 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
 }
 
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
+    anm->mFrame = 0.0f;
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;
-    anm->mFrame = 0.0f;
     anm->mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->mAnmTableNum[1] = data->mAnmTableNum[1];
     anm->mAnmTable[0] = fn_800A649C(data, data->mTableOffsets[0]);

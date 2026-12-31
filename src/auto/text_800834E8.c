@@ -401,6 +401,43 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     return self;
 }
 
+JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
+    JKRSolidHeap* heap;
+    u32 alignedSize;
+    u8* memory;
+    u8* data;
+
+    if (parent == 0) {
+        parent = lbl_8053A8B0;
+    }
+    if (size == 0xFFFFFFFF) {
+        size = fn_80083AD0(parent, 0x10);
+    }
+    alignedSize = size & ~0xF;
+    if (alignedSize < JKR_SOLID_HEAP_SIZE) {
+        return 0;
+    }
+    memory = (u8*)fn_80083868(alignedSize, 0x10, parent);
+    data = memory + JKR_SOLID_HEAP_SIZE;
+    if (memory == 0) {
+        return 0;
+    }
+    heap = (JKRSolidHeap*)memory;
+    if (heap != 0) {
+        heap = fn_80084CC0(heap, data, alignedSize - JKR_SOLID_HEAP_SIZE, parent, errorFlag);
+    }
+    return heap;
+}
+
+void fn_80084C60(JKRSolidHeap* self) {
+    JKRHeap* parent = ((JKRHeap*)self)->mChildTree.getParent()->getObject();
+
+    if (parent != 0) {
+        ((JKRHeap*)self)->~JKRHeap();
+        fn_800838F4(self, parent);
+    }
+}
+
 void fn_800850CC(JKRSolidHeap* self) {
     fn_80043568(&self->mMutex);
     fn_80083968(self);

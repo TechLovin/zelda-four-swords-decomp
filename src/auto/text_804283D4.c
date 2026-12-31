@@ -209,7 +209,6 @@ OSMessage fn_80429850(void);            // PopUsedTextureSet
 void fn_8042E2EC(OSMessage textureSet); // PushFreeTextureSet
 
 extern OSMessage lbl_8053AE8C;       // PrepareReadyMessage
-extern OSMessage lbl_8052AD20[3];    // UsedTextureSetMessage
 extern THPAudioBuffer* lbl_8053AE98; // LastAudioBuffer
 extern THPAudioBuffer* lbl_8053AE9C; // CurAudioBuffer
 extern s32 lbl_8053AEA0;             // AudioSystem

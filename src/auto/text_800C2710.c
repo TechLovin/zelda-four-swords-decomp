@@ -2561,6 +2561,16 @@ extern "C" J3DGXColorS10 fn_800CB360(J3DMaterialFactory* factory, s32 idx, s32 n
     return defaultColor;
 }
 
+#pragma cplusplus on
+extern "C" J3DTevSwapModeTable fn_800CB520(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevSwapModeTableIdx[no] != 0xFFFF) {
+        return J3DTevSwapModeTable(factory->mpTevSwapModeTableInfo[initData->mTevSwapModeTableIdx[no]]);
+    }
+    return J3DTevSwapModeTable(lbl_8053BBD0);
+}
+
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexMtx defaultMtx;
 

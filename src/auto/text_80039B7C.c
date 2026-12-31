@@ -128,6 +128,33 @@ void fn_80039C80(f32 level) {
     lbl_80539BE0 = lbl_8053B290 * level;
 }
 
+void fn_80039D20(void* task) {
+    while (fn_80051CC4() == 0) {
+    }
+    fn_80051CD4();
+    fn_80051CC4();
+    fn_8003A500();
+}
+
+void fn_80039D60(DSPCallback requestCallback) {
+    fn_80039F20();
+    lbl_804B29A0.priority = 0xF0;
+    lbl_804B29A0.iram_mmem_addr = (u16*)(lbl_804936A0 + 0x80000000);
+    lbl_804B29A0.iram_length = 0x1D20;
+    lbl_804B29A0.iram_addr = 0;
+    lbl_804B29A0.dram_mmem_addr = (u16*)(lbl_804B2A00 + 0x80000000);
+    lbl_804B29A0.dram_length = 0x2000;
+    lbl_804B29A0.dram_addr = 0;
+    lbl_804B29A0.dsp_init_vector = 0;
+    lbl_804B29A0.dsp_resume_vector = 0x10;
+    lbl_804B29A0.init_cb = fn_80039D20;
+    lbl_804B29A0.res_cb = NULL;
+    lbl_804B29A0.done_cb = NULL;
+    lbl_804B29A0.req_cb = requestCallback;
+    fn_80051D40();
+    fn_8003A0A0(&lbl_804B29A0);
+}
+
 s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback) {
     u32 i;
     s32 result;

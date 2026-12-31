@@ -1157,6 +1157,7 @@ typedef struct J3DModel {
     /* 0xBC */ u8 unk_0xBC[0x8];
     /* 0xC4 */ J3DShapePacket* mShapePacket;
 } J3DModel; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
 /* J3DShape::calcNBTScale */
@@ -1267,6 +1268,53 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     self->unk_0x10 = NULL;
     self->unk_0x14 = NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C33C4(J3DModel* self) {
+    if (self->mModelData->mbHasBumpArray == 1) {
+        u16 materialNum = self->mModelData->mMaterialTable.mMaterialNum;
+        u32 bumpMtxIdx = 0;
+
+        for (u16 i = 0; i < materialNum; i++) {
+            J3DMaterial* material = self->mModelData->mMaterialTable.mMaterialNodePointer[i];
+
+            if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
+                J3DMtxBuffer* buffer = self->mMtxBuffer;
+
+                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale,
+                            buffer->mpNrmMtxArr[1][buffer->mCurrentViewNo],
+                            buffer->mpBumpMtxArr[1][bumpMtxIdx][buffer->mCurrentViewNo]);
+                fn_80040F90(self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo],
+                            self->mModelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));
+                bumpMtxIdx++;
+            }
+        }
+    }
+}
+
+void fn_800C34C4(J3DModel* self) {
+    if (self->mModelData->mbHasBillboard == 1) {
+        fn_800E4570(self->mMtxBuffer);
+    }
+}
+
+void fn_800C34F8(J3DModel* self) {
+    u16 shapeNum = self->mModelData->mShapeTable.mShapeNum;
+    u16 i;
+
+    for (i = 0; i < shapeNum; i++) {
+        J3DShapePacket* packet = &self->mShapePacket[i];
+
+        packet->mpMtxBuffer = self->mMtxBuffer;
+        if ((self->mFlags & 3) == 2) {
+            packet->mpBaseMtxPtr = &self->mInternalView;
+        } else {
+            packet->mpBaseMtxPtr = &lbl_80536C50.mViewMtx;
+        }
+    }
+}
+
+#pragma cplusplus reset
 
 J3DModel* fn_800C355C(J3DModel* self, s16 flag) {
     if (self != NULL) {
@@ -2065,11 +2113,7 @@ extern "C" void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) 
     void* res = fn_800CE1BC(block, block->mTextureResOffset);
 
     if (block->mNameTabOffset != 0) {
-        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
-        if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
-        }
-        self->mpMaterialTable->mTextureName = nameTab;
+        self->mpMaterialTable->mTextureName = J3DTextureBlock_newNameTab(block);
     } else {
         self->mpMaterialTable->mTextureName = 0;
     }
@@ -2130,21 +2174,21 @@ extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlo
     return self;
 }
 
-extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock& block) {
-    self->mpShapeInitData = fn_800CE234(&block, block.mShapeInitDataOffset);
-    self->mpIndexTable = fn_800CE24C(&block, block.mIndexTableOffset);
-    self->mpVtxDescList = fn_800CECB4(&block, block.mVtxDescListOffset);
-    self->mpMtxTable = fn_800CE24C(&block, block.mMtxTableOffset);
-    self->mpDisplayListData = fn_800CEC9C(&block, block.mDisplayListDataOffset);
-    self->mpMtxInitData = fn_800CEC84(&block, block.mMtxInitDataOffset);
-    self->mpDrawInitData = fn_800CEC6C(&block, block.mDrawInitDataOffset);
+extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* block) {
+    self->mpShapeInitData = fn_800CE234(block, block->mShapeInitDataOffset);
+    self->mpIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
+    self->mpVtxDescList = fn_800CECB4(block, block->mVtxDescListOffset);
+    self->mpMtxTable = fn_800CE24C(block, block->mMtxTableOffset);
+    self->mpDisplayListData = fn_800CEC9C(block, block->mDisplayListDataOffset);
+    self->mpMtxInitData = fn_800CEC84(block, block->mMtxInitDataOffset);
+    self->mpDrawInitData = fn_800CEC6C(block, block->mDrawInitDataOffset);
     self->mpVcdVatCmdBuffer = 0;
     return self;
 }
 
-extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* __restrict self, s32 shapeNo, s32 mtxGroupNo) {
-    const J3DShapeDrawInitData* drawInitData =
-        &self->mpDrawInitData[self->mpShapeInitData[self->mpIndexTable[shapeNo]].mDrawInitDataIndex] + mtxGroupNo;
+extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s32 mtxGroupNo) {
+    const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
+    const J3DShapeDrawInitData* drawInitData = &self->mpDrawInitData[initData.mDrawInitDataIndex] + mtxGroupNo;
     J3DShapeDraw* shapeDraw = (J3DShapeDraw*)fn_80084370(sizeof(J3DShapeDraw));
 
     if (shapeDraw != 0) {

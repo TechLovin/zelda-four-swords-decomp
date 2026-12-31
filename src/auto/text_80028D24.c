@@ -40,3 +40,7 @@ f32 fn_8002A1F0(void) {
     return lbl_80539BC8;
 }
 
+s32 fn_8002A1F8(void) {
+    return lbl_80539BCC;
+}
+

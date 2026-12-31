@@ -121,7 +121,59 @@ typedef struct UnkAnimTables {
 #define FP_SUBNORMAL 5
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern UnkAnimTables lbl_804A1FF8;
+extern u8 lbl_80539FEC[], lbl_80539FF4[], lbl_80539FFC[], lbl_8053A000[], lbl_8053A004[], lbl_8053A00C[];
+extern u8 lbl_8053A010[], lbl_8053A014[], lbl_8053A01C[], lbl_8053A024[], lbl_8053A02C[], lbl_8053A030[];
+extern u8 lbl_8053A038[], lbl_8053A040[], lbl_8053A044[], lbl_8053A04C[], lbl_8053A054[], lbl_8053A05C[];
+extern u8 lbl_8053A064[], lbl_8053A06C[], lbl_8053A074[], lbl_8053A07C[], lbl_8053A080[], lbl_8053A088[];
+extern u8 lbl_8053A090[], lbl_8053A094[], lbl_8053A09C[], lbl_8053A0A4[], lbl_8053A0AC[], lbl_8053A0B0[];
+extern u8 lbl_8053A0B8[], lbl_8053A0C0[], lbl_8053A0C4[], lbl_8053A0CC[], lbl_8053A0D4[], lbl_8053A0DC[];
+
+/* Base frame of each animation. */
+static s16 lbl_804A1FF8[16] = { 48, 0, 5, 5, 5, 12, 16, 16, 16, 30, 30, 30, 41, 53, 53, 53 };
+
+/* Frame and duration lists of the first part; 0xFF ends a list. */
+static u8 lbl_804A2018[] = { 0, 1, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 0xFF };
+static u8 lbl_804A2038[] = { 8, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 0xFF };
+static u8 lbl_804A2058[] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0xFF };
+static u8 lbl_804A206C[] = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0xFF };
+static u8 lbl_804A2080[] = { 0, 1, 2, 3, 4, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 4, 11, 12, 13, 0xFF };
+static u8 lbl_804A209C[] = { 8, 11, 7, 8, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 9, 40, 0xFF };
+static u8 lbl_804A20B8[] = { 5, 9, 10, 6, 4, 11, 12, 13, 0xFF };
+static u8 lbl_804A20C4[] = { 6, 6, 6, 6, 8, 8, 9, 9, 0xFF };
+static u8 lbl_804A20D0[] = { 0, 1, 2, 3, 1, 2, 3, 1, 2, 3, 4, 5, 6, 4, 5, 6, 4, 5, 6, 4, 5, 6, 0xFF };
+static u8 lbl_804A20E8[] = { 8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0xFF };
+static u8 lbl_804A2100[] = { 0, 1, 2, 3, 4, 3, 4, 3, 4, 5, 0xFF };
+static u8 lbl_804A210C[] = { 6, 6, 7, 7, 7, 7, 7, 7, 7, 6, 0xFF };
+static u8* lbl_804A2118[16] = {
+    lbl_804A2018, lbl_80539FEC, lbl_80539FFC, lbl_8053A000, lbl_8053A004, lbl_804A2058, lbl_8053A01C, lbl_804A2080,
+    lbl_804A20B8, lbl_8053A02C, lbl_8053A030, lbl_8053A038, lbl_804A20D0, lbl_8053A054, lbl_804A2100, lbl_8053A054,
+};
+static u8* lbl_804A2158[16] = {
+    lbl_804A2038, lbl_80539FF4, lbl_8053A00C, lbl_8053A010, lbl_8053A014, lbl_804A206C, lbl_8053A024, lbl_804A209C,
+    lbl_804A20C4, lbl_8053A040, lbl_8053A044, lbl_8053A04C, lbl_804A20E8, lbl_8053A05C, lbl_804A210C, lbl_8053A05C,
+};
+
+/* The same for the second part. */
+static u8 lbl_804A2198[] = { 0, 1, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 2, 3, 4, 0xFF };
+static u8 lbl_804A21B8[] = { 8, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 0xFF };
+static u8 lbl_804A21D8[] = { 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0xFF };
+static u8 lbl_804A21EC[] = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0xFF };
+static u8 lbl_804A2200[] = { 0, 1, 2, 3, 4, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 9, 10, 5, 4, 11, 12, 13, 0xFF };
+static u8 lbl_804A221C[] = { 8, 11, 7, 8, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 8, 8, 9, 40, 0xFF };
+static u8 lbl_804A2238[] = { 5, 9, 10, 6, 4, 11, 12, 13, 0xFF };
+static u8 lbl_804A2244[] = { 6, 6, 6, 6, 8, 8, 9, 9, 0xFF };
+static u8 lbl_804A2250[] = { 0, 1, 2, 3, 1, 2, 3, 1, 2, 3, 4, 5, 6, 4, 5, 6, 4, 5, 6, 4, 5, 6, 0xFF };
+static u8 lbl_804A2268[] = { 8, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0xFF };
+static u8 lbl_804A2280[] = { 0, 1, 2, 3, 4, 3, 4, 3, 4, 5, 0xFF };
+static u8 lbl_804A228C[] = { 6, 6, 7, 7, 7, 7, 7, 7, 7, 6, 0xFF };
+static u8* lbl_804A2298[16] = {
+    lbl_804A2198, lbl_8053A064, lbl_8053A074, lbl_8053A07C, lbl_8053A080, lbl_804A21D8, lbl_8053A09C, lbl_804A2200,
+    lbl_804A2238, lbl_8053A0AC, lbl_8053A0B0, lbl_8053A0B8, lbl_804A2250, lbl_8053A0D4, lbl_804A2280, lbl_8053A0D4,
+};
+static u8* lbl_804A22D8[16] = {
+    lbl_804A21B8, lbl_8053A06C, lbl_8053A088, lbl_8053A090, lbl_8053A094, lbl_804A21EC, lbl_8053A0A4, lbl_804A221C,
+    lbl_804A2244, lbl_8053A0C0, lbl_8053A0C4, lbl_8053A0CC, lbl_804A2268, lbl_8053A0DC, lbl_804A228C, lbl_8053A0DC,
+};
 extern u8 lbl_804A25F0[];
 static s32 lbl_804C1BC0[4];
 static Vec3f lbl_804C1BD0[4];

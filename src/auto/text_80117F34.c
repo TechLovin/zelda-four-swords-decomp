@@ -50,8 +50,12 @@ void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 
-static inline f32 lerp(f32 start, f32 end, f32 ratio) {
-    return ratio * (end - start) + start;
+static inline f32 UnkBox_getCenterX(const UnkBox* box) {
+    return lbl_8053C750 * (box->left - box->right) + box->right;
+}
+
+static inline f32 UnkBox_getCenterY(const UnkBox* box) {
+    return lbl_8053C750 * (box->top - box->bottom) + box->bottom;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -63,16 +67,12 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 void fn_80117F34(Actor* self) {
     Vec3f pos;
     UnkBox box;
-    f32 centerX;
-    f32 centerY;
 
     fn_8010DF98(self);
     fn_801D2608((AnimPlayer*)self->anim, lbl_8049DA00, 3);
     fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
     fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C75C);
     box = fn_802D6A9C()->unk_0xCC;
-    centerY = lbl_8053C750 * (box.top - box.bottom) + box.bottom;
-    centerX = lbl_8053C750 * (box.left - box.right) + box.right;
-    Vec3f_set(&pos, centerX, centerY, lbl_8053C75C);
+    Vec3f_set(&pos, lerp(box.right, box.left, lbl_8053C750), lerp(box.bottom, box.top, lbl_8053C750), lbl_8053C75C);
     self->unk_0x2A8 = fn_8013CC50(self->mLayer, &pos, 0x33E, 0, 0, 0, 0, 1, lbl_8053C754);
 }

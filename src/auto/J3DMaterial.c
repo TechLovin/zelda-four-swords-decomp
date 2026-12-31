@@ -894,11 +894,6 @@ void fn_800BF628(void) {
 
 #pragma cplusplus on
 extern "C" void fn_800BF62C(J3DMaterial* self) {
-    if (lbl_80536C50.mFlags & 0x40000000) {
-        self->mTexGenBlock->unkVirtual_0x14();
-    } else {
-        self->mTexGenBlock->unkVirtual_0x0C();
-    }
     fn_800BF718(self);
     fn_800BF700(self);
 }

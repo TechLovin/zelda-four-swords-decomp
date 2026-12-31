@@ -1234,6 +1234,10 @@ extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
     return self->mMaterial;
 }
 
+extern "C" void fn_800B5CCC(J2DTexMtx* self, u32 index) {
+    fn_8005FEC8(self->mTexMtx, index * 3 + 0x1E, self->mTexMtxType);
+}
+
 extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage) {
     fn_8005E4A4(tevStage, self->getIndStage(), self->getIndFormat(), self->getBiasSel(), self->getMtxSel(),
                 self->getWrapS(), self->getWrapT(), self->getPrev(), self->getLod(), self->getAlphaSel());

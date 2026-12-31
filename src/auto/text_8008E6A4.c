@@ -763,6 +763,15 @@ void fn_800926F0(JUTTexture* self, JUTPalette* palette) {
     }
 }
 
+void fn_80092748(JUTTexture* self) {
+    if (self->mTexInfo->numColors == 0) {
+        fn_80092798(self);
+    } else if (self->mEmbPalette != NULL) {
+        self->mAttachedPalette = self->mEmbPalette;
+        fn_80092888(self, self->mAttachedPalette->mTlutName);
+    }
+}
+
 JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80499510;

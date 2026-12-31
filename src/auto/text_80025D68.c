@@ -40,28 +40,28 @@ static inline f32 updateChannel(UnkChannel_80025D68* channel, f32 value) {
 
 void fn_80025D68(UnkStruct_80025D68* self) {
     self->current.unk_0x00 = lbl_8053B000;
-    self->current.unk_0x04 = lbl_8053B004;
     self->current.unk_0x08 = lbl_8053B000;
+    self->current.unk_0x04 = lbl_8053B004;
     self->current.unk_0x0C = lbl_8053B008;
     self->current.unk_0x10 = lbl_8053B004;
     self->channels[0].step = lbl_8053B004;
-    self->channels[0].target = lbl_8053B004;
     self->channels[0].frames = 0;
+    self->channels[0].target = lbl_8053B004;
     self->channels[1].step = lbl_8053B004;
-    self->channels[1].target = lbl_8053B004;
     self->channels[1].frames = 0;
+    self->channels[1].target = lbl_8053B004;
     self->channels[2].step = lbl_8053B004;
-    self->channels[2].target = lbl_8053B004;
     self->channels[2].frames = 0;
+    self->channels[2].target = lbl_8053B004;
     self->channels[3].step = lbl_8053B004;
-    self->channels[3].target = lbl_8053B004;
     self->channels[3].frames = 0;
+    self->channels[3].target = lbl_8053B004;
     self->channels[4].step = lbl_8053B004;
-    self->channels[4].target = lbl_8053B004;
     self->channels[4].frames = 0;
+    self->channels[4].target = lbl_8053B004;
     self->unk_0x50.unk_0x00 = lbl_8053B000;
-    self->unk_0x50.unk_0x04 = lbl_8053B004;
     self->unk_0x50.unk_0x08 = lbl_8053B000;
+    self->unk_0x50.unk_0x04 = lbl_8053B004;
     self->unk_0x50.unk_0x0C = lbl_8053B008;
     self->unk_0x50.unk_0x10 = lbl_8053B004;
 }

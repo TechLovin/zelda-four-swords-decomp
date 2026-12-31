@@ -27,8 +27,8 @@ typedef struct UnkActor_8021DB24 {
     /* 0x2D4 */ JPABaseEmitter* unk_0x2D4;
 } UnkActor_8021DB24;
 
-extern const f32 lbl_8053FD58; /* 0.0f */
-extern const f32 lbl_8053FD5C; /* 1.0f */
+extern f32 lbl_8053FD58; /* 0.0f */
+extern f32 lbl_8053FD5C; /* 1.0f */
 extern const f32 lbl_8053FD80; /* 268.0f */
 extern const f32 lbl_8053FD84; /* -1.0f / 204.0f */
 extern const f32 lbl_8053FD88; /* 255.0f */

@@ -91,22 +91,8 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderMode->efbHeight;
 }
 
-static inline void UnkScissor_set(UnkScissor_802FF3F0* scissor, u32 left, u32 top, u32 width, u32 height) {
-    scissor->left = left;
-    scissor->top = top;
-    scissor->width = width;
-    scissor->height = height;
-}
-
-static inline void setScissor(UnkView_802FF3F0* view, const UnkScissor_802FF3F0* scissor) {
+static inline void setScissor(UnkView_802FF3F0* view, const UnkScissorBase_802FF3F0* scissor) {
     view->scissor = *scissor;
-}
-
-static inline void setScissorBox(UnkView_802FF3F0* view, u32 left, u32 top, u32 width, u32 height) {
-    UnkScissor_802FF3F0 scissor;
-
-    UnkScissor_set(&scissor, left, top, width, height);
-    setScissor(view, &scissor);
 }
 
 static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {

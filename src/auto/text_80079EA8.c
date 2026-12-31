@@ -132,7 +132,7 @@ u8 fn_8007A398(JKRAramArchive* self, s32 entryNum);
 extern u8 lbl_80498B90[];        /* JKRFile's vtable */
 extern const char lbl_8045E0F8[]; /* "JKRAramArchive.cpp" */
 extern const char lbl_8045E10C[]; /* "??? bad sequence\n" */
-extern const char lbl_8053B6D0[]; /* "%s" */
+extern const char lbl_8053B6D0[3]; /* "%s" */
 
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                    /* JSUPtrList::~JSUPtrList */
 void* fn_8007E75C(void* self, s16 flag);                                /* JKRDisposer::~JKRDisposer */

@@ -251,7 +251,7 @@ void* fn_8042A534(THPAudioDecode* self, void* ptr) {
     }
 }
 
-void* fn_8042A5E0(void* param) {
+void* fn_8042A5E0(THPAudioDecode* self, void* param) {
     THPReadBuffer* readBuffer;
 
     while (TRUE) {

@@ -31,7 +31,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 static inline BOOL UnkActor_isAirborne(UnkActor* self) {
-    return (self->unk_0x230 & 7) != 0;
+    return (self->unk_0x230 & 7) ? TRUE : FALSE;
 }
 
 extern const f32 lbl_8053EE08; /* 0.0f */
@@ -58,13 +58,10 @@ void fn_801C2A84(UnkActor* self) {
             self->mVelocity.y = lbl_8053EE08;
             self->mVelocity.z = lbl_8053EE08;
             break;
-        default: {
-            u32 flags = self->unk_0x230;
-            u8 isAirborne = (flags & 7) != 0;
-
-            if (!isAirborne) {
+        default:
+            if (!UnkActor_isAirborne(self)) {
                 fn_801CE32C(self);
-            } else if (!(flags & 2)) {
+            } else if (!(self->unk_0x230 & 2)) {
                 fn_801CE5D4(self);
             }
             fn_80214CE4(&self->unk_0x4EC);
@@ -101,6 +98,5 @@ void fn_801C2A84(UnkActor* self) {
                 }
             }
             break;
-        }
     }
 }

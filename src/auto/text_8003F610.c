@@ -1449,9 +1449,26 @@ typedef struct CommandFileRequest {
     /* 0x11 */ u8 unk_0x11[0x2F];
 } CommandFileRequest; // size 0x40
 
+#define DSMSG_OpenFile 0xD2
+
+// Open request sent to the debugger, followed by the file's path (names inferred)
+typedef struct CommandOpenFileRequest {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ u8 commandID;
+    /* 0x05 */ u8 unk_0x5[3];
+    /* 0x08 */ u8 mode;
+    /* 0x09 */ u8 unk_0x9[3];
+    /* 0x0C */ u16 pathLength;
+    /* 0x0E */ u8 unk_0xE[0x32];
+} CommandOpenFileRequest; // size 0x40
+
+u32 strlen(const char* str);
+
 // Debugger's answer to a file request, in TRKBuffer.data
 typedef struct FileRequestReply {
-    /* 0x00 */ u8 unk_0x0[0x10];
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 handle;
+    /* 0x0C */ u32 unk_0xC;
     /* 0x10 */ u32 ioResult;
     /* 0x14 */ u32 unk_0x14;
     /* 0x18 */ u32 position;
@@ -6686,6 +6703,39 @@ s32 fn_80057494(CARDControl* card, CARDDir* ent) {
     return result;
 }
 
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+s32 fn_80057588(s32 chan, const char* fileName, CARDFileInfo* fileInfo) {
+    CARDControl* card;
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 result;
+    s32 fileNo;
+
+    fileInfo->chan = -1;
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    result = CARDGetFileNo(card, fileName, &fileNo);
+    if (result >= 0) {
+        dir = fn_80054DB0(card);
+        ent = &dir[fileNo];
+        if (!CARDIsValidBlockNo(card, ent->startBlock)) {
+            result = CARD_RESULT_BROKEN;
+        } else {
+            fileInfo->chan = chan;
+            fileInfo->fileNo = fileNo;
+            fileInfo->offset = 0;
+            fileInfo->iBlock = ent->startBlock;
+        }
+    }
+    return fn_800532CC(card, result);
+}
+#pragma use_lmw_stmw reset
+#pragma auto_inline reset
+
 s32 fn_800576A4(CARDFileInfo* fileInfo) {
     CARDControl* card;
     s32 result;
@@ -7105,6 +7155,49 @@ void fn_8005A958(void) {
     GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
     GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
     GXXfVtxSpecs();
+}
+
+extern u8 lbl_80539CD8[4];
+extern u8 lbl_80539CDC[4];
+extern u8 lbl_80539CE0[4];
+void fn_8005AA14(void) {
+    s32 nc;
+    u32 vlim;
+    u32 vl;
+    u32 vh;
+    s32 b;
+
+    if (__GXData->vNum != 0) {
+        vl = __GXData->vcdLo;
+        vh = __GXData->vcdHi;
+        nc = GET_REG_FIELD(__GXData->vatA[0], 1, 9);
+
+        vlim = GET_REG_FIELD(vl, 1, 0);
+        vlim += GET_REG_FIELD(vl, 1, 1);
+        vlim += GET_REG_FIELD(vl, 1, 2);
+        vlim += GET_REG_FIELD(vl, 1, 3);
+        vlim += GET_REG_FIELD(vl, 1, 4);
+        vlim += GET_REG_FIELD(vl, 1, 5);
+        vlim += GET_REG_FIELD(vl, 1, 6);
+        vlim += GET_REG_FIELD(vl, 1, 7);
+        vlim += GET_REG_FIELD(vl, 1, 8);
+        vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 9)];
+
+        b = (nc == 1) ? 3 : 1;
+        vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 11)] * b;
+        vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 13)];
+        vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 15)];
+
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 0)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 2)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 4)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 6)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 8)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 10)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 12)];
+        vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 14)];
+        __GXData->vLim = vlim;
+    }
 }
 
 void fn_8005ACEC(GXVtxDescList* attrPtr) {

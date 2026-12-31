@@ -13,3 +13,10 @@ typedef struct UnkStruct_803F32E8 {
     /* 0x240 */ s16 unk_0x240;
 } UnkStruct_803F32E8;
 
+void fn_803F32E8(UnkStruct_803F32E8* self) {
+    self->unk_0x210 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x1D0 = 5;
+    self->unk_0x1C8 = self->unk_0x1C4;
+    self->unk_0x1C4 = 2;
+}

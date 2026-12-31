@@ -90,7 +90,10 @@ void fn_802D7584(UnkStruct_802D7544* self, s32 index, u8 value) {
 }
 
 BOOL fn_802D75BC(UnkStruct_802D7544* self, s32 index) {
-    return (self->unk_0x6768[self->unk_0x18][self->unk_0x14][index / 32] & (1 << (index % 32))) != 0;
+    if (self->unk_0x6768[self->unk_0x18][self->unk_0x14][index / 32] & (1 << (index % 32))) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {

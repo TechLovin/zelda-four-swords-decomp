@@ -4,3 +4,8 @@
 s32 fn_801FF654(s32 arg0) {
     return arg0 + 0x60;
 }
+
+void fn_801FF664(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x110) = arg1;
+}
+

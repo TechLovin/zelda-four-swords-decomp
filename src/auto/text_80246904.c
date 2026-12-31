@@ -94,10 +94,7 @@ public:
         if (!isControllable()) {
             return false;
         }
-        if (getMode() == 4 && getTurn() != getOrder()) {
-            return false;
-        }
-        if (!unk_0x11EA) {
+        if ((getMode() == 4 && getTurn() != getOrder()) || !unk_0x11EA) {
             return false;
         }
         return true;
@@ -125,4 +122,15 @@ public:
     /* 0x1216 */ u8 unk_0x1216[0x1224 - 0x1216];
     /* 0x1224 */ s32 mTurn;
 };
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" u32 fn_80246904(UnkPlayer* self, u32 mask) {
+    if (!self->isInputEnabled()) {
+        return 0;
+    }
+    return fn_80309A78(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), mask);
+}
 #pragma cplusplus reset

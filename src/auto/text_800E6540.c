@@ -358,7 +358,8 @@ typedef struct JPAEmitterWorkData {
     /* 0x028 */ TVec3f mVelAxis;
     /* 0x034 */ u8 unk_0x34[0xC];
     /* 0x040 */ s32 mCreateNumber;
-    /* 0x044 */ u8 unk_0x44[0x64];
+    /* 0x044 */ u8 unk_0x44[0x34];
+    /* 0x078 */ Mtx mGlobalSR;
     /* 0x0A8 */ Mtx mGlobalRot;
     /* 0x0D8 */ u8 unk_0xD8[0x48];
     /* 0x120 */ TVec3f mGlobalEmtrDir;

@@ -111,7 +111,6 @@ public:
     /* 0x5C */ virtual void do_begin_sequence(const void* entry, const char* text);
 
     void setJump(const char* (*jump)(TSequenceProcessor* self), u32 target) {
-        mStatus = 3;
         mJump = jump;
         mJumpTarget = target;
     }

@@ -2,6 +2,7 @@
 #include "common.h"
 
 /* JSystem's JAudio2: JAISeqMgr (names inferred from JAudio2). */
+#pragma cplusplus on
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
     /* 0x04 */ struct JSUPtrList* mList;
@@ -36,9 +37,7 @@ typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x0[0x250];
 } JASTrack; // size 0x250
 
-typedef struct JAISeq {
-    /* 0x000 */ JAISound mSound;
-    /* 0x098 */ JSUPtrLink mLink;
+typedef struct JAISeq : public JAISound, public JSUPtrLink {
     /* 0x0A8 */ JASTrack mTrack;
     /* 0x2F8 */ void* mChildren[32];
     /* 0x378 */ u8 unk_0x378[0x24];
@@ -48,6 +47,7 @@ typedef struct JAISeq {
     /* 0x3AC */ void* mStrategyMgr;
     /* 0x3B0 */ void* mStrategy;
 } JAISeq; // size 0x3B4
+#pragma cplusplus reset
 
 typedef struct JAISoundActivity {
     /* 0x0 */ u8 mFlags;

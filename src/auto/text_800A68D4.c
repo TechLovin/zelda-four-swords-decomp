@@ -4948,6 +4948,39 @@ void fn_800BB158(J3DSys* self); /* reinitTevStages */
 void fn_800BB460(J3DSys* self); /* reinitIndStages */
 void fn_800BB558(J3DSys* self); /* reinitPixelProc */
 
+/* J3DSys::J3DSys() */
+J3DSys* fn_800BA544(J3DSys* self) {
+    u32 i;
+
+    fn_800C19AC();
+    fn_800C1D74();
+    fn_800C1B0C();
+    fn_800C1C3C();
+    self->mFlags = 0;
+    fn_80046898(self->mViewMtx);
+    self->mDrawMode = 1;
+    self->mMaterialMode = 0;
+    self->mModel = NULL;
+    self->mShape = NULL;
+    self->mDrawBuffer[0] = NULL;
+    self->mDrawBuffer[1] = NULL;
+    self->mTexture = NULL;
+    self->mMatPacket = NULL;
+    self->mShapePacket = NULL;
+    self->mModelDrawMtx = NULL;
+    self->mModelNrmMtx = NULL;
+    self->mVtxPos = NULL;
+    self->mVtxNrm = NULL;
+    self->mVtxCol = NULL;
+    for (i = 0; i < 8; i++) {
+        lbl_80536E3C[i].mScaleS = 1;
+        lbl_80536E3C[i].mScaleT = 1;
+        lbl_80536E3C[i].mWrapS = 0;
+        lbl_80536E3C[i].mWrapT = 0;
+    }
+    return self;
+}
+
 /* Loads a position matrix from the matrix array */
 void fn_800BA658(void* self, s32 slot, u16 index) {
     J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));

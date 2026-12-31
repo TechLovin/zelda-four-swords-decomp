@@ -1176,3 +1176,17 @@ JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
     return NULL;
 }
 
+const ResTIMG* fn_800F37E8(JPAResourceManager* self, const ResTIMG* img, const char* name) {
+    const ResTIMG* oldImg = NULL;
+    s32 i;
+    for (i = 0; i < self->mTexRegNum; i++) {
+        if (fn_8006D828(name, self->mTextures[i]->mData->mName) == 0) {
+            JUTTexture* texture = &self->mTextures[i]->mTexture;
+            oldImg = texture->mTexInfo;
+            fn_800923D8(texture, img, 0);
+            break;
+        }
+    }
+    return oldImg;
+}
+

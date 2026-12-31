@@ -5315,6 +5315,46 @@ void fn_80060AC4(u32* xfWaitIn, u32* xfWaitOut, u32* rasBusy, u32* clocks) {
     *xfWaitOut = __GXReadCPCounterU32(38, 39);
 }
 
+void TRKNubMainLoop(void) {
+    TRKEvent event;
+    BOOL isShutdownRequested = FALSE;
+    BOOL isNewInput = FALSE;
+
+    while (!isShutdownRequested) {
+        if (TRKGetNextEvent(&event)) {
+            isNewInput = FALSE;
+
+            switch (event.eventType) {
+            case NUBEVENT_Null:
+                break;
+            case NUBEVENT_Request:
+                TRKDispatchMessage(TRKGetBuffer(event.msgBufID));
+                break;
+            case NUBEVENT_Shutdown:
+                isShutdownRequested = TRUE;
+                break;
+            case NUBEVENT_Breakpoint:
+            case NUBEVENT_Exception:
+                TRKTargetInterrupt(&event);
+                break;
+            case NUBEVENT_Support:
+                TRKTargetSupportRequest();
+                break;
+            }
+
+            TRKDestructEvent(&event);
+        } else if (!isNewInput || *gTRKInputPendingPtr[0] != 0) {
+            isNewInput = TRUE;
+            TRKGetInput();
+        } else {
+            if (!TRKTargetStopped()) {
+                TRKTargetContinue();
+            }
+            isNewInput = FALSE;
+        }
+    }
+}
+
 BOOL TRKGetNextEvent(TRKEvent* event) {
     BOOL ret = FALSE;
 

@@ -60,6 +60,10 @@ static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
     return result;
 }
 
+static inline Vec2f* UnkScene_getEntryPos(UnkScene* self, s32 index) {
+    return &self->unk_0x13148[index];
+}
+
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->x = x;
     v->y = y;
@@ -109,7 +113,9 @@ void fn_802D6C10(UnkScene* self, const Vec2f* pos, u32 id) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (id == fn_802D6A9C()->unk_0x13188[i] && Vec2f_equals(&fn_802D6A9C()->unk_0x13148[i], pos)) {
+        UnkScene* scene = fn_802D6A9C();
+
+        if (id == scene->unk_0x13188[i] && Vec2f_equals(&fn_802D6A9C()->unk_0x13148[i], pos)) {
             Vec2f_set(&fn_802D6A9C()->unk_0x130E8[i], 0.0f, 0.0f);
             fn_802D6A9C()->unk_0x13128[i] = -1;
             Vec2f_set(&fn_802D6A9C()->unk_0x13148[i], 0.0f, 0.0f);

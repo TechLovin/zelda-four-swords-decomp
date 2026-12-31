@@ -38,6 +38,16 @@ void fn_80025784(void* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
+static inline u8 UnkRange_isOverlapped(u32 start, u32 end, UnkRange* other) {
+    if (end < other->mStart) {
+        return FALSE;
+    }
+    if (other->mStart + other->mSize < start) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 static inline u8 UnkRange_overlaps(UnkRange* self, u32 start, u32 end) {
     if (end < self->mStart) {
         return FALSE;
@@ -53,16 +63,12 @@ s32 fn_800228B4(void* self) {
 }
 
 s32 fn_800228F4(UnkSoundMgr* self, UnkRange* range) {
-    u32 end;
-    UnkSound* sound;
-    u32 start;
+    u32 size = range->mSize;
+    u32 start = range->mStart;
     JSUPtrLink* link;
 
-    start = range->mStart;
-    end = start + range->mSize;
     for (link = self->mList.mHead; link != NULL; link = link->mNext) {
-        sound = link->mObject;
-        if (UnkRange_overlaps(&sound->unk_0x318, start, end)) {
+        if (UnkRange_overlaps(&((UnkSound*)link->mObject)->unk_0x318, start, start + size)) {
             return 1;
         }
     }
@@ -70,17 +76,15 @@ s32 fn_800228F4(UnkSoundMgr* self, UnkRange* range) {
 }
 
 s32 fn_80022960(UnkSoundMgr* self, UnkRange* range) {
-    u32 end;
-    u32 start;
+    u32 size = range->mSize;
+    u32 start = range->mStart;
     JSUPtrLink* link;
     u8 found = FALSE;
     s32 result;
 
-    start = range->mStart;
-    end = start + range->mSize;
     for (link = self->mList.mHead; link != NULL; link = link->mNext) {
         UnkSound* sound = link->mObject;
-        if (UnkRange_overlaps(&sound->unk_0x318, start, end)) {
+        if (UnkRange_overlaps(&sound->unk_0x318, start, start + size)) {
             fn_80025784(sound->unk_0x10);
             found = TRUE;
         }

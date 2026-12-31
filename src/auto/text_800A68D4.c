@@ -1454,12 +1454,12 @@ void fn_800B6128(J2DIndTexOrder* self, u8 indStage);         /* J2DIndTexOrder::
 /* J2DTevBlock16::shiftDeleteFlag(u8, bool) */
 extern "C" void fn_800AD8B8(J2DTevBlock16* self, u8 index, bool insert) {
     if (insert) {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
+        int high = self->mUndeleteFlag & ~((1 << index) - 1);
         self->mUndeleteFlag = low | (high << 1);
     } else {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
+        int high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
         self->mUndeleteFlag = low | (high >> 1);
     }
 }

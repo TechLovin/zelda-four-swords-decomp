@@ -4697,6 +4697,10 @@ u8 fn_800DEB4C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xD0);
 }
 
+void fn_800DEB54(J3DTevBlock16* block, u32 idx, u16 texNo) {
+    block->mTexNo[idx] = texNo;
+}
+
 void fn_800DEBC4(J3DTevBlockPatched* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
     block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
     block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;

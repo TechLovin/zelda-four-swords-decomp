@@ -421,6 +421,18 @@ struct OSAlarm {
     /* 0x20 */ s64 start;
 }; // size 0x28
 
+// Dolphin SDK OSAlarm.c
+typedef struct OSAlarmQueue {
+    /* 0x00 */ OSAlarm* head;
+    /* 0x04 */ OSAlarm* tail;
+} OSAlarmQueue; // size 0x8
+
+#define OS_EXCEPTION_DECREMENTER 8
+
+extern OSAlarmQueue AlarmQueue_8053A410;
+extern OSResetFunctionInfo ResetFunctionInfo_804957F0;
+extern void DecrementerExceptionHandler(__OSException exception, OSContext* context);
+
 extern volatile u32 lbl_8053A56C;        // retraceCount (vi.c)
 extern OSThreadQueue lbl_8053A574;       // retraceQueue (vi.c)
 extern OSAlarm lbl_804B5950;             // dvd.c alarm, checked by fn_8004B0AC
@@ -1013,6 +1025,37 @@ void fn_80043CA8(s32 arg0, s32 arg1) {
     lbl_8053A44C = arg1;
 }
 
+void OSRegisterResetFunction(OSResetFunctionInfo* info) {
+    OSResetFunctionInfo* prev;
+    OSResetFunctionInfo* next;
+
+    for (next = ResetFunctionQueue_8053A458.head; next != NULL && next->priority <= info->priority; next = next->next) {
+    }
+
+    if (next == NULL) {
+        prev = ResetFunctionQueue_8053A458.tail;
+        if (prev == NULL) {
+            ResetFunctionQueue_8053A458.head = info;
+        } else {
+            prev->next = info;
+        }
+        info->prev = prev;
+        info->next = NULL;
+        ResetFunctionQueue_8053A458.tail = info;
+        return;
+    }
+
+    info->next = next;
+    prev = next->prev;
+    next->prev = info;
+    info->prev = prev;
+    if (prev == NULL) {
+        ResetFunctionQueue_8053A458.head = info;
+        return;
+    }
+    prev->next = info;
+}
+
 void fn_800450A8(void) {
 
 }
@@ -1542,6 +1585,40 @@ BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVD
     return idle;
 }
 
+s32 fn_8004A9EC(const DVDCommandBlock* block) {
+    BOOL enabled;
+    s32 retVal;
+
+    enabled = OSDisableInterrupts();
+    if (block->state == 3) {
+        retVal = 1;
+    } else {
+        retVal = block->state;
+    }
+    OSRestoreInterrupts(enabled);
+    return retVal;
+}
+
+s32 DVDGetDriveStatus(void) {
+    BOOL enabled;
+    s32 retVal;
+
+    enabled = OSDisableInterrupts();
+    if (FatalErrorFlag_8053A520) {
+        retVal = -1;
+    } else if (PausingFlag_8053A518) {
+        retVal = 8;
+    } else if (executing_8053A508 == NULL) {
+        retVal = 0;
+    } else if (executing_8053A508 == &DummyCommandBlock_804B5920) {
+        retVal = 0;
+    } else {
+        retVal = fn_8004A9EC(executing_8053A508);
+    }
+    OSRestoreInterrupts(enabled);
+    return retVal;
+}
+
 void fn_8004AAF4(void) {
     BOOL enabled;
 
@@ -1827,6 +1904,8 @@ void cb(s32 result, DVDCommandBlock* block) {
     }
 }
 
+extern void DVDLowReset(void);
+extern volatile BOOL ResetRequired_8053A540;
 VIRetraceCallback fn_8004BA50(VIRetraceCallback callback) {
     BOOL enabled;
     VIRetraceCallback prev = lbl_8053A57C;

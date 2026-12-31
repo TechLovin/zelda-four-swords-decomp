@@ -251,6 +251,9 @@ public:
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual s32 countDLSize();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual u16 getTexNo(u32 index);
 };
 
 /* J3DIndBlock itself is a C struct, for the constructors below */
@@ -1496,6 +1499,43 @@ void fn_800C1978(J3DNBTScale* scale) {
     }
 }
 
+extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
+void fn_800C1B0C(void) {
+    u32 i;
+    s32 j;
+    u32 k;
+
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 4; j++) {
+            for (k = 0; k < 8; k++) {
+                u32 idx = i * 32 + j * 8 + k;
+                lbl_805397B4[idx * 3 + 0] = i;
+                lbl_805397B4[idx * 3 + 1] = j;
+                lbl_805397B4[idx * 3 + 2] = k;
+            }
+        }
+    }
+}
+
+extern u8 lbl_80539AB4[]; /* j3dZModeTable */
+void fn_800C1C3C(void) {
+    int i;
+    int j;
+    int k;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 8; j++) {
+            for (k = 0; k < 2; k++) {
+                int index = i * 16 + j * 2 + k;
+
+                lbl_80539AB4[index * 3 + 0] = i;
+                lbl_80539AB4[index * 3 + 1] = j;
+                lbl_80539AB4[index * 3 + 2] = k;
+            }
+        }
+    }
+}
+
 void fn_800C1D74(void) {
     u8* table = lbl_805393B4;
     s32 i = 0;
@@ -1546,6 +1586,36 @@ extern "C" void fn_800C1EA4(J3DDrawBuffer* self) {
 s32 fn_800C20E8(void) {
     return 0xFFFF;
 }
+
+#pragma cplusplus on
+extern "C" int fn_800C22DC(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+
+    Vec pos;
+    pos.x = self->mpZMtx[0][3];
+    pos.y = self->mpZMtx[1][3];
+    pos.z = self->mpZMtx[2][3];
+
+    f32 z = -J3DCalcZValue(lbl_80536C50.mViewMtx, pos);
+
+    u32 index;
+    if (self->mZNear + self->mZRatio < z) {
+        if (self->mZFar - self->mZRatio > z) {
+            index = fn_80067334(z / self->mZRatio);
+        } else {
+            index = self->mEntryTableSize - 1;
+        }
+    } else {
+        index = 0;
+    }
+
+    index = (self->mEntryTableSize - 1) - index;
+    packet->mpNextPacket = self->mpBuffer[index];
+    self->mpBuffer[index] = packet;
+    return 1;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma cplusplus on

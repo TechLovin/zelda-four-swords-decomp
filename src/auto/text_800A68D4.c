@@ -3708,6 +3708,16 @@ void fn_800B931C(UnkStruct_8002C54C* self) {
     self->unk_0x4 = 0;
 }
 
+J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 flag) {
+    if (self != NULL) {
+        dtor_80084580(self->mPalette);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* J2DAnmTevRegKey::~J2DAnmTevRegKey() */
 J2DAnmTevRegKey* fn_800B9D0C(J2DAnmTevRegKey* self, s16 flag) {
     if (self != NULL) {

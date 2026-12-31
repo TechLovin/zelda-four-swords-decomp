@@ -955,7 +955,8 @@ extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     return 0xFF;
 }
 
-extern "C" void fn_800B1240(J2DTevStage* stage, const J2DMaterialFactory* __restrict factory, s32 idx, s32 no) {
+/* J2DMaterialFactory::newTevStage */
+extern "C" void fn_800B1240(J2DTevStage* stage, J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevStageIdx[no] != 0xFFFF) {

@@ -6,3 +6,6 @@ typedef struct UnkStruct_801162B8 {
     /* 0x230 */ s32 unk_0x230;
 } UnkStruct_801162B8;
 
+s32 fn_801162D8(UnkStruct_801162B8* arg0) {
+    return arg0->unk_0x230;
+}

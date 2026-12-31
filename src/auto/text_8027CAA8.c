@@ -30,3 +30,16 @@ extern const f32 lbl_8054028C; /* 0.0f */
 
 UnkScene* fn_802D6A9C(void);
 void fn_8024F0E8(UnkActor* actor, s32 arg1);
+
+void fn_8027CAA8(UnkActor* self) {
+    s32 layer;
+
+    self->unk_0x458 = 0;
+    self->unk_0x436 = 1;
+    layer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+        self->unk_0x348 = lbl_8054028C;
+    }
+    self->unk_0xBF4 = 8;
+    fn_8024F0E8(self, 0x1000B);
+}

@@ -14,3 +14,14 @@ typedef struct UnkActor {
 void* fn_802D6A9C(void);
 void fn_802D7704(void* self, s32 index, u8 arg2, s32 arg3);
 
+#pragma exceptions on
+void fn_801F35AC(UnkActor* self) {
+    s32 index;
+
+    self->unk_0x11C = 0;
+    index = self->unk_0x16C;
+    if (index != -1) {
+        fn_802D7704(fn_802D6A9C(), index, 0, self->unk_0x004);
+    }
+}
+#pragma exceptions reset

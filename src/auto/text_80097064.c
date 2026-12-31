@@ -617,7 +617,8 @@ public:
     /* 0x160 */ J2DMaterial* mContentsMaterial;
     /* 0x164 */ u8 unk_0x164[0x4];
     /* 0x168 */ u16 mVtxColorIndex[4];
-    /* 0x170 */ u8 unk_0x170[0x4];
+    /* 0x170 */ u8 unk_0x170; // bit per material allocated by the window itself, 0x10 for the contents
+    /* 0x171 */ u8 unk_0x171[0x3];
     /* 0x174 */ void* unk_0x174;
     /* 0x178 */ const J3DAnmVtxColorKey* mAnmVtxColor;
     /* 0x17C */ u8 mAnmVtxColorFlag;

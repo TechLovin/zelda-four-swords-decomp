@@ -851,6 +851,36 @@ void _ExitProcess(void);
 #define SIGABRT 1
 int fn_8006D6F8(int sig); /* raise */
 
+/* signal.c (MSL) */
+typedef void (*__signal_func_ptr)(int sig);
+
+#define SIG_DFL ((__signal_func_ptr)0)
+#define SIG_IGN ((__signal_func_ptr)1)
+#define __signal_max 6
+
+extern __signal_func_ptr lbl_804B97C0[__signal_max]; /* signal_funcs */
+
+/* uart_console_io (MSL) */
+#define OS_CONSOLE_DEVELOPMENT 0x20000000
+
+extern u32 fn_8003F938(void);                                                /* OSGetConsoleType */
+extern s32 fn_80073938(u32 baudRate);                                        /* InitializeUART */
+extern s32 fn_800739A8(void* buffer, u32 count);                             /* WriteUARTN */
+extern s32 fn_80066280(u32 handle, u8* buffer, u32* count, void* ref_con); /* __TRK_write_console */
+extern int lbl_8053A740;                                                     /* initialized */
+
+static inline int __init_uart_console(void) {
+    int err = 0;
+
+    if (lbl_8053A740 == 0) {
+        err = fn_80073938(57600);
+        if (err == 0) {
+            lbl_8053A740 = 1;
+        }
+    }
+    return err;
+}
+
 /* alloc.c (MSL; names after MSL's) */
 typedef struct Block Block;
 

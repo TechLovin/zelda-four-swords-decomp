@@ -133,8 +133,9 @@ void fn_80086F44(JSUPtrList* self) {
     self->mLength = 0;
 }
 
-u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
-    u8 result = link->mList == NULL;
+#pragma cplusplus on
+extern "C" bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
+    bool result = link->mList == 0;
 
     if (!result) {
         result = fn_80087298(link->mList, link);
@@ -142,15 +143,15 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     if (result) {
         if (self->mLength == 0) {
             link->mList = self;
-            link->mPrev = NULL;
-            link->mNext = NULL;
+            link->mPrev = 0;
+            link->mNext = 0;
             self->mTail = link;
             self->mHead = link;
             self->mLength = 1;
         } else {
             link->mList = self;
             link->mPrev = self->mTail;
-            link->mNext = NULL;
+            link->mNext = 0;
             self->mTail->mNext = link;
             self->mTail = link;
             self->mLength++;
@@ -158,7 +159,7 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     }
     return result;
 }
-
+#pragma cplusplus reset
 void fn_80087ABC(void) {
 
 }

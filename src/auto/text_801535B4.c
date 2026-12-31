@@ -264,6 +264,11 @@ void fn_801545A4(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->z = src->z;
 }
 
+void fn_801F2618(void);
+void fn_801545C0(void) {
+    fn_801F2618();
+}
+
 s32 fn_801545E0(UnkStruct_801545E0* self) {
     return self->unk_0x9C;
 }

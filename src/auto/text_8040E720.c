@@ -81,7 +81,6 @@ static inline void checkEmitter(JPABaseEmitter** emitter, s32& count) {
 
 // Returns how many of the emitters are gone
 static inline s32 updateEmitters(UnkStruct_8040E720* self) {
-    s32 i;
     s32 count = 0;
 
     self->unk_0x35C++;

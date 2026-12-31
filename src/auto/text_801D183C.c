@@ -37,3 +37,32 @@ u8 fn_801F329C(UnkActor* self, s32 player);
 void fn_8022E114(s32 player, Vec3f* pos); /* gets the player's position */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_801D183C(UnkActor* self, f32 radius) {
+    s32 player;
+    BOOL result = FALSE;
+    if (self->mPlayer >= 0 && self->mPlayer < 4 && fn_801F320C(self, self->mPlayer)) {
+        Vec3f target;
+        Vec3f shared;
+        Vec3f pos;
+        player = self->mPlayer;
+        fn_8022E114(player, &pos);
+        if (fn_801F329C(self, player)) {
+            fn_801CD150(&pos, &shared);
+            target.set(shared);
+        } else {
+            target.set(pos);
+        }
+        if (lbl_8053F028 == radius ||
+            (target.x - self->mPos.x) * (target.x - self->mPos.x) +
+                    (target.y - self->mPos.y) * (target.y - self->mPos.y) <=
+                radius * radius) {
+            if (!fn_801CF888(self, &self->mPos, &target, self->mLayer)) {
+                result = TRUE;
+            }
+        }
+    }
+    return result;
+}
+#pragma cplusplus reset

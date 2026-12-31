@@ -342,3 +342,61 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
     }
 }
 
+JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode) {
+    JKRAramBlock* block;
+
+    fn_80043568(self->mMutex);
+    if (allocMode == 0) {
+        block = fn_8007B0B0(self, size);
+    } else {
+        block = fn_8007B138(self, size);
+    }
+    fn_80043644(self->mMutex);
+    return block;
+}
+
+JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size) {
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    u32 bestFreeSize = 0xFFFFFFFF;
+    JKRAramBlock* bestBlock = NULL;
+
+    for (JSUPtrLink* link = lbl_8052E7D8.mHead; link != NULL; link = link->mNext) {
+        JKRAramBlock* block = (JKRAramBlock*)link->mObject;
+        u32 freeSize = block->mFreeSize;
+        if (freeSize < alignedSize) {
+            continue;
+        }
+        if (bestFreeSize <= freeSize) {
+            continue;
+        }
+        bestFreeSize = freeSize;
+        bestBlock = block;
+        if (freeSize == alignedSize) {
+            break;
+        }
+    }
+
+    if (bestBlock != NULL) {
+        return fn_8007AD54(bestBlock, alignedSize, self->mGroupID, self);
+    }
+    return NULL;
+}
+
+JKRAramBlock* fn_8007B138(JKRAramHeap* self, u32 size) {
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    JKRAramBlock* tailBlock = NULL;
+
+    for (JSUPtrLink* link = lbl_8052E7D8.mTail; link != NULL; link = link->mPrev) {
+        JKRAramBlock* block = (JKRAramBlock*)link->mObject;
+        if (block->mFreeSize >= alignedSize) {
+            tailBlock = block;
+            break;
+        }
+    }
+
+    if (tailBlock != NULL) {
+        return fn_8007ADFC(tailBlock, alignedSize, self->mGroupID, self);
+    }
+    return NULL;
+}
+

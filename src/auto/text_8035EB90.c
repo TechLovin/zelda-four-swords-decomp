@@ -47,9 +47,7 @@ void fn_8035EB90(UnkActor* self) {
         for (i = 0; i < 3; i++) {
             Vec3f pos;
 
-            pos.x = self->unk_0x254[i];
-            pos.y = self->unk_0x260;
-            pos.z = lbl_805429BC;
+            Vec3f_set(&pos, self->unk_0x254[i], self->unk_0x260, lbl_805429BC);
             fn_80230498(i + 1, &pos, self->unk_0x264 + self->unk_0x268, 0xFF, -0x80, -0x80, 1);
         }
         self->unk_0x264 = -1;

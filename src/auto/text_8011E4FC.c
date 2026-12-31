@@ -70,3 +70,46 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->y = y;
     v->z = z;
 }
+
+void fn_8011E4FC(Actor* self) {
+    fn_801F5938(self);
+    self->unk_0x230 = self->mParams & 0xF;
+    self->unk_0x238 = (self->mParams >> 4) & 0xF;
+    self->unk_0x23C = (self->mParams >> 8) & 0xFF;
+    switch (self->unk_0x230) {
+        case 1:
+            self->unk_0x240 = lbl_8053C8C0;
+            Vec3f_set(&self->mScale, self->unk_0x240, self->unk_0x240, self->unk_0x240);
+            self->unk_0x060 = lbl_8053C8DC;
+            self->unk_0x064 = lbl_8053C8DC;
+            self->unk_0x068 = lbl_8053C8E0;
+            self->unk_0x06C = lbl_8053C8E0;
+            self->unk_0x080 = lbl_8053C8E4;
+            self->unk_0x084 = lbl_8053C8E4;
+            self->unk_0x088 = lbl_8053C8E8;
+            self->unk_0x08C = lbl_8053C8E8;
+            break;
+        case 0:
+        default:
+            self->unk_0x060 = lbl_8053C8EC;
+            self->unk_0x064 = lbl_8053C8EC;
+            self->unk_0x068 = lbl_8053C8F0;
+            self->unk_0x06C = lbl_8053C8F0;
+            self->unk_0x080 = lbl_8053C8DC;
+            self->unk_0x084 = lbl_8053C8DC;
+            self->unk_0x088 = lbl_8053C8E0;
+            self->unk_0x08C = lbl_8053C8E0;
+            break;
+    }
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x0B8 = 1;
+    self->unk_0x0B0 = 0x06040304;
+    self->unk_0x118 = 0;
+    self->unk_0x0BC = 3;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_80539F28, 1);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C8B8);
+}

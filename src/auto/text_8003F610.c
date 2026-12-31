@@ -810,6 +810,14 @@ typedef struct CARDControl {
 #define CARD_FILENAME_MAX 32
 #define CARD_MAX_FILE 127
 #define CARD_SYSTEM_BLOCK_SIZE 0x2000
+#define CARD_NUM_SYSTEM_BLOCK 5
+
+// Indices into the file allocation table
+#define CARD_FAT_AVAIL 0x0000
+#define CARD_FAT_FREEBLOCKS 3
+#define CARD_FAT_LASTSLOT 4
+
+#define CARDIsValidBlockNo(card, iBlock) (CARD_NUM_SYSTEM_BLOCK <= (iBlock) && (iBlock) < (card)->cBlock)
 
 typedef struct CARDDirCheck {
     /* 0x00 */ u8 padding0[0x3A];
@@ -4630,10 +4638,11 @@ BOOL fn_8004B27C(DVDCommandBlock* block) {
 
 extern u32 lbl_80496330[18]; /* ErrorTable */
 u8 ErrorCode2Num(u32 errorCode) {
-    s32 i;
+    u32* entry = lbl_80496330;
+    u32 i;
 
-    for (i = 0; i < 18; i++) {
-        if (errorCode == lbl_80496330[i]) {
+    for (i = 0; i < 18; i++, entry++) {
+        if (*entry == errorCode) {
             return i;
         }
     }

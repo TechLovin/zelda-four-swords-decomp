@@ -419,6 +419,13 @@ static inline void J3DFifoWriteF32(f32 value) {
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
 extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */
+extern u8 lbl_80539DFC[8]; /* J3DTexImage1Ids */
+extern u8 lbl_80539E04[8]; /* J3DTexImage2Ids */
+
+static inline void J3DFifoWriteBPCmd(u32 regval) {
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = regval;
+}
 
 typedef struct J3DAlphaCompInfo {
     /* 0x0 */ u8 mComp0;
@@ -2579,11 +2586,12 @@ extern "C" u8 fn_800CB5BC(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
-extern "C" J3DIndTexOrder fn_800CB5E4(J3DMaterialFactory* factory, s32 idx, s32 no) {
+#pragma cplusplus on
+extern "C" J3DIndTexOrder fn_800CB5E4(const J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexOrder defaultOrder;
 
     if (factory->mpIndInitData[idx].mEnabled == 1) {
-        return factory->mpIndInitData[idx].mIndTexOrderInfo[no];
+        return J3DIndTexOrder(factory->mpIndInitData[idx].mIndTexOrderInfo[no]);
     }
     return defaultOrder;
 }

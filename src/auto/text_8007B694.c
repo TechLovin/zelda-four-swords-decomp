@@ -52,3 +52,12 @@ JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+
+JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

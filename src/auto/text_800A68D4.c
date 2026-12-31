@@ -1199,7 +1199,9 @@ extern "C" void fn_800A7E10(J2DTevBlock1* self) {
 /* J2DPEBlock::setGX */
 #pragma cplusplus on
 extern "C" void fn_800ADEAC(J2DPEBlock* self) {
-    J2DAlphaComp_setGX(&self->mAlphaComp);
+    fn_8005EEB0(J2DAlphaComp_getComp0(&self->mAlphaComp), J2DAlphaComp_getRef0(&self->mAlphaComp),
+                J2DAlphaComp_getOp(&self->mAlphaComp), J2DAlphaComp_getComp1(&self->mAlphaComp),
+                self->mAlphaComp.mRef1);
     J2DBlend_setGX(&self->mBlend);
     fn_8005F674(self->mDither);
 }

@@ -528,6 +528,32 @@ JPAPlaneFunc lbl_8049BF34[3] = {
     fn_800E8088,
 };
 
+/* GX values the settings in JPABaseShapeData are indices into. Blend mode: GX_BM_* */
+s32 lbl_8049BF40[3] = { 0, 1, 2 };
+
+/* Blend factors: GX_BL_* */
+s32 lbl_8049BF4C[10] = { 0, 1, 2, 3, 2, 3, 4, 5, 6, 7 };
+
+/* Logic operations: GX_LO_* */
+s32 lbl_8049BF74[16] = { 0, 15, 3, 12, 5, 10, 1, 14, 7, 8, 6, 9, 2, 4, 11, 13 };
+
+/* Depth and alpha comparisons: GX_NEVER, GX_LESS, GX_LEQUAL, ... */
+s32 lbl_8049BFB4[8] = { 0, 1, 3, 2, 5, 6, 4, 7 };
+
+/* Alpha compare operations: GX_AOP_* */
+s32 lbl_8049BFD4[4] = { 0, 1, 2, 3 };
+
+/* TEV color inputs a, b, c, d: GX_CC_* */
+s32 lbl_8049BFE4[6][4] = {
+    { 15, 8, 12, 15 }, { 15, 2, 8, 15 }, { 2, 12, 8, 15 }, { 4, 2, 8, 15 }, { 15, 8, 2, 4 }, { 15, 15, 15, 2 },
+};
+
+/* TEV alpha inputs a, b, c, d: GX_CA_* */
+s32 lbl_8049C044[2][4] = {
+    { 7, 4, 1, 7 },
+    { 7, 7, 7, 1 },
+};
+
 /* Display lists, by mDLType */
 u8* lbl_80539E60[2] = { lbl_8049BEC0, lbl_8049BEE0 };
 
@@ -1396,8 +1422,6 @@ void fn_800E70C0(void) {
 void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     f32 transX;
     f32 transY;
-    f32 scaleX;
-    f32 scaleY;
     f32 sin;
     f32 cos;
     s16 angle;
@@ -1405,12 +1429,12 @@ void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     f32 frame = ptcl->mAge;
     f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
     f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
+    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
     Mtx mtx;
 
     transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
     transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
-    scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
-    scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
     angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
     sin = JMASSin(angle);
     cos = JMASCos(angle);

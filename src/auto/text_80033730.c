@@ -82,6 +82,21 @@ extern const s16 lbl_8045C6B8[128][4];
 extern void fn_80037050(JASTrack* track, u32 index, u32 value);
 extern void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release);
 
+extern void fn_80037214(JASTrack* track, u32 note, u32 velocity, f32 gate, u32 flags);
+extern BOOL fn_8003709C(JASTrack* track, u32 index, u32 note, u32 velocity);
+extern BOOL fn_8003744C(JASTrack* track, u32 index, u16 release);
+
+/* flag byte of a gated note */
+typedef struct JASNoteFlags {
+    u8 unk_0x00_0 : 1; /* 0x80 */
+    u8 unk_0x00_1 : 1; /* 0x40 */
+    u8 unk_0x00_2 : 6;
+} JASNoteFlags;
+
+#pragma cplusplus on
+typedef s32 (JASSeqParser::*JASSeqCommand)(JASTrack* track, u32* args);
+#pragma cplusplus reset
+
 extern u8 lbl_80493624[];
 void dtor_80084580(void* ptr);
 void* fn_80033730(void* self, s16 flag) {

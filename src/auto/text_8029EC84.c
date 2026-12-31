@@ -28,6 +28,34 @@ static inline void setTilePair(s32 layer, s32 index, s32 upperTile, s32 lowerTil
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, upperTile);
 }
 
+static inline void setSceneTileAttribute(void* scene, s32 layer, u16 index, u16 tile) {
+    s32 slot = lbl_8046C4C8[(u32)fn_802D4C10(scene, layer, index) >> 2];
+
+    switch (tile) {
+        case 0:
+        default:
+            fn_802D7BE8(fn_802D6A9C(), layer, slot, 1);
+            break;
+        case 0x18:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+        case 0x1D:
+        case 0x1E:
+        case 0x1F:
+            fn_802D7BE8(fn_802D6A9C(), layer, slot, tile - 0x16);
+            break;
+        case 0xA0:
+        case 0xA1:
+        case 0xA2:
+        case 0xA3:
+        case 0xFFF:
+            fn_802D7BE8(fn_802D6A9C(), layer, slot, tile - 0x96);
+            break;
+    }
+}
+
 static inline void setTileAttribute(s32 layer, s32 index, u16 tile) {
     s32 slot = lbl_8046C4C8[(u32)fn_802D4C10(fn_802D6A9C(), layer, index) >> 2];
 
@@ -56,16 +84,7 @@ static inline void setTileAttribute(s32 layer, s32 index, u16 tile) {
     }
 }
 
-void fn_8029EC84(void* unused, s32 index, s32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
-    s32 tileLayer = layer + layerOffset;
-    s32 above = index;
-
-    fn_802F9974(lbl_8053AB10->unk_0x20, tileLayer, above, lowerTile);
-    if ((above & 0x100) != ((above - 0x10) & 0x100)) {
-        above -= 0x110;
-    } else {
-        above -= 0x10;
-    }
-    fn_802F9974(lbl_8053AB10->unk_0x20, tileLayer, above, upperTile);
+void fn_8029EC84(void* unused, u32 index, u32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
+    setTilePair(layer + layerOffset, index, upperTile, lowerTile);
     setTileAttribute(layer, index, upperTile);
 }

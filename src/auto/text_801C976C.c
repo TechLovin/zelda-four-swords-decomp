@@ -3,6 +3,9 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
+
+extern "C" u8 fn_801C976C(struct UnkActor* self);
 
 /* An index that steps through [0, count) and wraps at both ends. */
 typedef struct RingIndex {

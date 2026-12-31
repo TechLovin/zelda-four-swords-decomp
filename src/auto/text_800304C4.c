@@ -33,7 +33,13 @@ typedef struct JASDrumSet {
 extern u8 lbl_80491A50[]; /* JASDrumSet vtable */
 extern u8 lbl_804919BC[]; /* JASInst vtable */
 
+extern const f32 lbl_8053B1B0; /* 1.0f */
+extern const f32 lbl_8053B1B8; /* 0.5f */
+
+void fn_80027B18(void* ptr, u32 size); /* JASCalc::bzero */
 void dtor_80084580(void* ptr); /* operator delete */
+void fn_800845A4(void* ptr); /* operator delete[] */
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */
 
 void fn_80027B18(void* ptr, u32 size); /* JASCalc::bzero */
 JASDrumSet* fn_800304C4(JASDrumSet* self) {

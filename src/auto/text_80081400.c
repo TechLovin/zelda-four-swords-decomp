@@ -150,6 +150,23 @@ static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
     return size;
 }
 
+/* JKRExpHeap::removeUsedBlock */
+static inline void JKRExpHeap_removeUsedBlock(JKRExpHeap* self, CMemBlock* block) {
+    CMemBlock* prev = block->mPrev;
+    CMemBlock* next = block->mNext;
+
+    if (prev == NULL) {
+        self->mHeadUsedList = next;
+    } else {
+        prev->mNext = next;
+    }
+    if (next == NULL) {
+        self->mTailUsedList = prev;
+    } else {
+        next->mPrev = prev;
+    }
+}
+
 static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }

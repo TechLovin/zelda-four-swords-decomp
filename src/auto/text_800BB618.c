@@ -281,3 +281,7 @@ void fn_800BFF00(void) {
 
 }
 
+void fn_800BFF0C(void) {
+
+}
+

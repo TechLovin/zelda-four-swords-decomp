@@ -104,15 +104,12 @@ extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
     }
 
     if (getDirection(self) < 2) {
-        self->unk_0x238 = 0.0f;
-        self->unk_0x23C = 16.0f * getLength(self);
+        setVec2(&self->unk_0x238, 0.0f, 16.0f * getLength(self));
     } else {
-        self->unk_0x238 = 16.0f * getLength(self);
-        self->unk_0x23C = 0.0f;
+        setVec2(&self->unk_0x238, 16.0f * getLength(self), 0.0f);
     }
 
-    self->unk_0x230 = self->unk_0x238 / self->unk_0x240->width;
-    self->unk_0x234 = self->unk_0x23C / self->unk_0x240->height;
+    setVec2(&self->unk_0x230, self->unk_0x238 / self->unk_0x240->width, self->unk_0x23C / self->unk_0x240->height);
     self->unk_0x244 = 0;
 }
 #pragma cplusplus reset

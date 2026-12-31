@@ -3113,6 +3113,21 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
     buffer->mCurrentVtxNrm = buffer->mVtxNrmArray[0];
 }
 
+void fn_800C845C(J3DDeformer* self, int keyNum, f32* weightList) {
+    f32 totalWeight = 0.0f;
+    f32 scale;
+    u16 i;
+
+    for (i = 0; i < keyNum; i++) {
+        totalWeight += weightList[i];
+    }
+
+    scale = 1.0f / totalWeight;
+    for (i = 0; i < keyNum; i++) {
+        weightList[i] *= scale;
+    }
+}
+
 /* fn_800CDFD0 calls fn_800C8650, it doesn't inline it */
 #pragma cplusplus on
 #pragma auto_inline off
@@ -3350,8 +3365,15 @@ extern "C" s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx,
         return fn_800CAEC8(factory, material, idx, flags);
     }
     stageNum = J3DMaterialFactory_countStages(factory, idx);
-    tevStageNum = stageNum > ((flags & 0x001F0000) >> 16) ? stageNum : ((flags & 0x001F0000) >> 16);
-    texGenFlag = J3DMaterialFactory_newTexGenNum(factory, idx) > 4 ? 0 : flags & 0x0C000000;
+    tevStageNum = (flags & 0x001F0000) >> 16;
+    if (stageNum > tevStageNum) {
+        tevStageNum = stageNum;
+    }
+    if (J3DMaterialFactory_newTexGenNum(factory, idx) > 4) {
+        texGenFlag = 0;
+    } else {
+        texGenFlag = flags & 0x0C000000;
+    }
     colorFlag = flags & 0xC0000000;
     peFlag = flags & 0x30000000;
     indFlag = (flags & 0x01000000) ? 1 : 0;
@@ -4334,6 +4356,36 @@ extern "C" void fn_800CD828(J3DModelLoader* self, const J3DMaterialBlock* block,
             (u32)self->mpMaterialTable->mMaterialNodePointer + factory.mpMaterialID[i];
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    J3DMaterialFactory factory;
+    JUTNameTab* nameTab;
+    u16 i;
+
+    fn_800C8F54(&factory, block);
+    self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialTable->mUniqueMatNum = fn_800C9224(&factory);
+    if (block->mpNameTable != 0) {
+        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != 0) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
+        }
+        self->mpMaterialTable->mMaterialName = nameTab;
+    } else {
+        self->mpMaterialTable->mMaterialName = 0;
+    }
+    self->mpMaterialTable->mMaterialNodePointer =
+        (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
+    self->mpMaterialTable->unk_0x10 = 0;
+    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+        self->mpMaterialTable->mMaterialNodePointer[i] = fn_800C926C(&factory, 0, 2, i, flags);
+        self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
+            ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + J3DMaterialFactory_getMaterialID(&factory, i);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

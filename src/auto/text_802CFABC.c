@@ -43,3 +43,25 @@ extern const f32 lbl_80540E68;
 extern const f32 lbl_80540E6C;
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+void fn_802CFABC(UnkActor_802CFABC* self) {
+    self->unk_0x230 = self->unk_0x090 & 0xF;
+    self->unk_0x234 = (self->unk_0x090 >> 16) & 0xF;
+    self->unk_0x238 = (self->unk_0x090 >> 20) & 0xF;
+    self->unk_0x244 = 0xFF;
+    self->unk_0x060 = lbl_80540E68;
+    self->unk_0x064 = lbl_80540E68;
+    self->unk_0x068 = lbl_80540E6C;
+    self->unk_0x06C = lbl_80540E6C;
+    self->unk_0x080 = lbl_80540E68;
+    self->unk_0x084 = lbl_80540E68;
+    self->unk_0x088 = lbl_80540E6C;
+    self->unk_0x08C = lbl_80540E6C;
+    self->unk_0x23C = 0;
+    self->unk_0x245 = 0;
+    if (self->unk_0x238 == 2) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x3D1, 0, 0, NULL, NULL, 1, lbl_80540E58);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x3D2, 0, 0, NULL, NULL, 1, lbl_80540E58);
+        self->unk_0x240 = 30;
+    }
+}

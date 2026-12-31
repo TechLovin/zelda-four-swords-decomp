@@ -642,6 +642,16 @@ extern "C" f32 fn_8009611C(const J2DPane* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+/* J2DPane::clip */
+extern "C" void fn_8009614C(J2DPane* self, const TBox2& bounds) {
+    TBox2 box(bounds);
+
+    box.addPos(self->mGlobalBounds.i);
+    self->mClipRect.intersect(box);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {
     self->mCullMode = cullMode;
     for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {

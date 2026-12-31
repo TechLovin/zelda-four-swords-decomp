@@ -772,6 +772,17 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
+J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
+    J3DAnmColor_ct((J3DAnmColor*)self);
+    self->base.vtable = lbl_8049A91C;
+    self->mColorR = NULL;
+    self->mColorG = NULL;
+    self->mColorB = NULL;
+    self->mColorA = NULL;
+    self->mAnmTable = NULL;
+    return self;
+}
+
 J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A930;
@@ -785,6 +796,34 @@ J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
             dtor_80084580(self);
         }
     }
+    return self;
+}
+
+J3DAnmTevRegKey* fn_800C6024(J3DAnmTevRegKey* self) {
+    J3DAnmBase_ct(&self->base);
+    self->base.vtable = lbl_8049A8F8;
+    fn_8008E93C(&self->mCRegUpdateMaterialName);
+    fn_8008E93C(&self->mKRegUpdateMaterialName);
+    self->mKRegUpdateMaterialNum = 0;
+    self->mCRegUpdateMaterialNum = 0;
+    self->mCRegDataCountA = 0;
+    self->mCRegDataCountB = 0;
+    self->mCRegDataCountG = 0;
+    self->mCRegDataCountR = 0;
+    self->mKRegDataCountA = 0;
+    self->mKRegDataCountB = 0;
+    self->mKRegDataCountG = 0;
+    self->mKRegDataCountR = 0;
+    self->mKRegUpdateMaterialID = NULL;
+    self->mCRegUpdateMaterialID = NULL;
+    self->mAnmCRegDataA = NULL;
+    self->mAnmCRegDataB = NULL;
+    self->mAnmCRegDataG = NULL;
+    self->mAnmCRegDataR = NULL;
+    self->mAnmKRegDataA = NULL;
+    self->mAnmKRegDataB = NULL;
+    self->mAnmKRegDataG = NULL;
+    self->mAnmKRegDataR = NULL;
     return self;
 }
 

@@ -236,6 +236,22 @@ void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
 s32 fn_80076C94(s32 chan);           /* __GBASync */
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
 
+/* SI sampling rate (names after the Dolphin SDK's SISamplingRate.c) */
+typedef struct XY {
+    /* 0x0 */ u16 line;
+    /* 0x2 */ u8 count;
+} XY;
+
+extern XY XYNTSC_804984F8[12];
+extern u32 SamplingRate_8053A790;
+
+void OSReport(const char* msg, ...);
+u32 VIGetTvFormat(void);
+u32 SIGetType(s32 chan);
+u32 fn_800752B4(u32 type); /* SIDecodeType */
+u32 SISetXY(u32 x, u32 y);
+void SISetSamplingRate(u32 msec);
+
 /* EXI driver (names after the Dolphin SDK's EXIBios.c) */
 typedef struct OSContext OSContext;
 typedef void (*EXICallback)(s32 chan, OSContext* context);
@@ -343,51 +359,51 @@ s32 fn_8006A36C(s32 c) {
 }
 
 void fn_8006B268(void* dst, const void* src, u32 n) {
+    const u8* cps = (const u8*)src - 1;
+    u8* cpd = (u8*)dst - 1;
+    const u32* __restrict lps;
+    u32* __restrict lpd;
     u32 i;
 
     i = (-(u32)dst) & 3;
-
-    src = (u8*)src - 1;
-    dst = (u8*)dst - 1;
-
     if (i) {
         n -= i;
         do {
-            *++((u8*)dst) = *++((u8*)src);
+            *++cpd = *++cps;
         } while (--i);
     }
 
-    src = (u32*)((u8*)src + 1) - 1;
-    dst = (u32*)((u8*)dst + 1) - 1;
+    lps = (const u32*)(cps + 1) - 1;
+    lpd = (u32*)(cpd + 1) - 1;
 
     i = n >> 5;
     if (i) {
         do {
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
-            *++((u32*)dst) = *++((u32*)src);
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
         } while (--i);
     }
 
     i = (n & 31) >> 2;
     if (i) {
         do {
-            *++((u32*)dst) = *++((u32*)src);
+            *++lpd = *++lps;
         } while (--i);
     }
 
-    src = (u8*)((u32*)src + 1) - 1;
-    dst = (u8*)((u32*)dst + 1) - 1;
+    cps = (const u8*)(lps + 1) - 1;
+    cpd = (u8*)(lpd + 1) - 1;
 
     n &= 3;
     if (n) {
         do {
-            *++((u8*)dst) = *++((u8*)src);
+            *++cpd = *++cps;
         } while (--n);
     }
 }

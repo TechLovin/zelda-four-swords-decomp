@@ -31,7 +31,7 @@ typedef struct UnkObject_80115590 {
     /* 0x2C4 */ s32 unk_0x2C4[3];
     /* 0x2D0 */ s32 unk_0x2D0[5];
     /* 0x2E4 */ s32 unk_0x2E4;
-    /* 0x2E8 */ s32 unk_0x2E8[2];
+    /* 0x2E8 */ void* unk_0x2E8[2];
 } UnkObject_80115590;
 
 extern u8 lbl_8049D83C[]; /* vtable */

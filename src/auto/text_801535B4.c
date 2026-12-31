@@ -59,13 +59,6 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); // atan2, in radians
 
-static inline f32 atan2Radian(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x);
-}
-
-static inline s32 radianToShort(f32 radian) {
-    return radian * (32768.0f / 3.1415927f);
-}
 
 UnkStruct_802D6A9C* fn_802D6A9C(void);
 void fn_802DCD0C(UnkStruct_802D6A9C* self);
@@ -163,10 +156,11 @@ u8 fn_80154624(s32 index) {
     return self->unk_0x131DF[index];
 }
 
-s32 fn_8015465C(f32 y, f32 x) {
+#pragma cplusplus on
+extern "C" s32 fn_8015465C(f32 y, f32 x) {
     return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
 }
-
+#pragma cplusplus reset
 void fn_80154698(void) {
     fn_802DCD0C(fn_802D6A9C());
 }

@@ -315,14 +315,13 @@ extern "C" void fn_8008CC6C(JUTFont* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color) {
+extern "C" void fn_8008CCB8(JUTFont* __restrict self, JUTColor color) {
     self->mColor1 = color;
     self->mColor2 = color;
     self->mColor3 = color;
     self->mColor4 = color;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_8008CD0C(JUTFont* __restrict self, const JUTColor* __restrict color1, const JUTColor* __restrict color2) {
     self->mColor1 = *color1;
     self->mColor2 = *color1;

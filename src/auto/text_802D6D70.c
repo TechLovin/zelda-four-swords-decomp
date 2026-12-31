@@ -100,10 +100,18 @@ typedef struct UnkStruct_802D9FBC {
 } UnkStruct_802D9FBC;
 
 typedef struct UnkStruct_802D7544 {
-    /* 0x0000 */ u8 pad_0x0000[0x14];
+    /* 0x0000 */ u8 pad_0x0000[0x4];
+    /* 0x0004 */ s32 unk_0x04;
+    /* 0x0008 */ s32 unk_0x08;
+    /* 0x000C */ u8 pad_0x000C[0x8];
     /* 0x0014 */ s32 unk_0x14;
     /* 0x0018 */ s32 unk_0x18;
-    /* 0x001C */ u8 pad_0x001C[0x352C];
+    /* 0x001C */ u8 pad_0x001C[0x44];
+    /* 0x0060 */ u8 unk_0x60[10][10]; /* map numbers, 0xFF when unset */
+    /* 0x00C4 */ u8 pad_0x00C4[0x5];
+    /* 0x00C9 */ u8 unk_0xC9;
+    /* 0x00CA */ u8 pad_0x00CA[0x2];
+    /* 0x00CC */ u8 unk_0xCC[0x347C]; /* contents unknown */
     /* 0x3548 */ u32 unk_0x3548[10][10][32]; /* bit flags */
     /* 0x6748 */ s32 unk_0x6748[8]; /* counters */
     /* 0x6768 */ u32 unk_0x6768[10][10][32]; /* bit flags */
@@ -155,7 +163,7 @@ void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     if (set) {
         self->unk_0x12FE8[word] |= 1 << bit;
     } else {
-        self->unk_0x12FE8[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
+        self->unk_0x12FE8[word] &= (u32)((1 << bit) ^ 0xFFFFFFFFLL);
     }
 }
 
@@ -173,7 +181,7 @@ void fn_802D73CC(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     if (set) {
         self->unk_0x12F68[word] |= 1 << bit;
     } else {
-        self->unk_0x12F68[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
+        self->unk_0x12F68[word] &= (1 << bit) ^ 0xFFFFFFFFULL;
     }
 }
 
@@ -282,7 +290,8 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1u << index) ^ 0xFFFFFFFFLL;
+        UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+        obj->unk_0x174 = obj->unk_0x174 & ((1 << index) ^ 0xFFFFFFFFLL);
     }
 }
 
@@ -354,8 +363,8 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
 }
 
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
-    s32 index = arg1 < 8 ? 0 : arg1 - 7;
     s32 shift = 60 - arg2 * 4;
+    s32 index = arg1 < 8 ? 0 : arg1 - 7;
 
     return (((u64)0xF << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
 }
@@ -410,7 +419,7 @@ void fn_802D8050(UnkStruct_802D7544* self, s32 index, u8 set, u8 value) {
         fn_802D7E34(self, index);
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = value;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1 << index) ^ -1;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1 << index) ^ 0xFFFFFFFF;
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = 0xFF;
     }
 }

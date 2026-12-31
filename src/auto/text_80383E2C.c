@@ -24,3 +24,31 @@ typedef struct UnkStruct_8053AD78 {
 
 extern UnkStruct_8053AD78* lbl_8053AD78;
 
+char* fn_80383E2C(s32 index, char* code) {
+    BmgInfoBlock* info = (BmgInfoBlock*)(lbl_8053AD78->unk_0x08 + 0x20);
+    char* data = (char*)info + info->size; // "DAT1" block
+    char* text = data + info->entries[index].offset + 8;
+
+    *code = 0;
+
+    if (text[0] == 0x1A && text[2] == 2) {
+        switch (text[4]) {
+        case 7:
+        case 16:
+        case 23:
+        case 24:
+        case 29:
+        case 32:
+        case 33:
+        case 35:
+        case 42:
+        case 44:
+        case 48:
+        case 51:
+            *code = text[4];
+            return text;
+        }
+    }
+
+    return NULL;
+}

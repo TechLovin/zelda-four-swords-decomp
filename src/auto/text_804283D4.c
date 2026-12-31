@@ -584,6 +584,25 @@ BOOL fn_804290B4(void) {
     return FALSE;
 }
 
+void fn_80429120(void) {
+    s32 i;
+
+    if (!lbl_8052AAD0.mOnMemory) {
+        for (i = 0; i < 10; i++) {
+            fn_8042E4C4(&lbl_8052AAD0.mReadBuffer[i]);
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        fn_8042E2EC(&lbl_8052AAD0.mTextureSet[i]);
+    }
+    if (lbl_8052AAD0.mAudioExist) {
+        for (i = 0; i < 3; i++) {
+            fn_8042E33C(&lbl_8052AAD0.mAudioBuffer[i]);
+        }
+    }
+    fn_80042EBC(&lbl_8052ACE0, &lbl_8053AE8C, 1);
+}
+
 BOOL fn_80429400(void) {
     if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 0) {
         lbl_8052AAD0.mOpen = FALSE;

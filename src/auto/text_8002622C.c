@@ -47,3 +47,17 @@ JAISoundInfo* fn_8002622C(JAISoundInfo* self, u8 setInstance) {
     self->vtable = lbl_80491808;
     return self;
 }
+
+JAISoundInfo* fn_80026248(JAISoundInfo* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491808;
+        if (self != NULL && lbl_8053A294 == self) {
+            lbl_8053A294 = NULL;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

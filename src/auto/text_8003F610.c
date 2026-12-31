@@ -2453,7 +2453,9 @@ void DCEnable(void) {
     __mtspr(1008, __mfspr(1008) | 0x4000);
 }
 
+#pragma auto_inline off /* OSCache.c: other SDK files call this */
 void DCInvalidateRange(void* addr, u32 length) {
+#pragma auto_inline reset
     if (length > 0) {
         u32 lines = (length + ((u32)addr & 0x1F) + 0x1F) >> 5;
 

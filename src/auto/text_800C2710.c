@@ -1901,6 +1901,19 @@ void* fn_800CE1BC(const void* base, u32 offset);                                
 J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */
 J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx);                                 /* J3DJointFactory::create */
 
+/* The factory of the older 'MAT2' material blocks */
+typedef struct J3DMaterialFactory_v21 {
+    /* 0x00 */ u16 mMaterialNum;
+    /* 0x04 */ void* mpMaterialInitData;
+    /* 0x08 */ u16* mpMaterialID;
+    /* 0x0C */ u8 unk_0x0C[0x6C];
+} J3DMaterialFactory_v21; /* size = 0x78 */
+
+/* J3DMaterialFactory_v21::J3DMaterialFactory_v21 */
+J3DMaterialFactory_v21* fn_800DFEFC(J3DMaterialFactory_v21* self, const J3DMaterialBlock* block);
+/* J3DMaterialFactory_v21::create */
+J3DMaterial* fn_800E0128(J3DMaterialFactory_v21* self, J3DMaterial* material, s32 idx, u32 flags);
+
 J3DMaterialTable* fn_800DFA04(J3DMaterialTable* self);                                 /* J3DMaterialTable::J3DMaterialTable */
 void fn_800DF9DC(J3DMaterialTable* self);                                              /* J3DMaterialTable::clear */
 void fn_800CDAC0(J3DModelLoader* self, const J3DTextureBlock* block);                  /* J3DModelLoader::readTextureTable */

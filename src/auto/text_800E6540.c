@@ -153,7 +153,8 @@ typedef struct JPABaseEmitter {
     /* 0x0EC */ JPAEmitterCallBack* mEmitterCallBack;
     /* 0x0F0 */ JPAParticleCallBack* mParticleCallBack;
     /* 0x0F4 */ u32 mStatus;
-    /* 0x0F8 */ u8 unk_0xF8[0x8];
+    /* 0x0F8 */ u8 unk_0xF8[0x4];
+    /* 0x0FC */ f32 mScaleOut;
     /* 0x100 */ u32 mTick;
     /* 0x104 */ s16 mWaitTime;
     /* 0x106 */ u8 unk_0x106[0x2];

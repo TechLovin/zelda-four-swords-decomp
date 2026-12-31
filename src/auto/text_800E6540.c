@@ -545,6 +545,15 @@ void fn_800E7DD0(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVe
     dir->z = ptcl->mLocalPosition.z;
 }
 
+void fn_800E7DEC(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir) {
+    dir->x = ptcl->mLocalPosition.x;
+    dir->y = ptcl->mLocalPosition.y;
+    dir->z = ptcl->mLocalPosition.z;
+    dir->x = -dir->x;
+    dir->y = -dir->y;
+    dir->z = -dir->z;
+}
+
 void fn_800E7E20(JPAEmitterWorkData* __restrict work, JPABaseParticle* ptcl, TVec3f* __restrict dir) {
     dir->x = work->mGlobalEmtrDir.x;
     dir->y = work->mGlobalEmtrDir.y;
@@ -968,8 +977,8 @@ JPAKeyBlock* fn_800EEDBC(JPAKeyBlock* self, const JPAKeyBlockData* data) {
 
 f32 fn_800EEDCC(const JPAKeyBlock* self, f32 time) {
     if (JPAKeyBlock_isLoopEnable(self)) {
-        s32 loopTime = (s32)self->mKeyFrames[self->mData->mKeyNum - 1].mTime + 1;
-        time -= (s32)time / loopTime * loopTime;
+        s32 loopTime = (s32)((const f32*)self->mKeyFrames)[(self->mData->mKeyNum - 1) * 4] + 1;
+        time -= loopTime * ((s32)time / loopTime);
     }
     return fn_800EF258(time, self->mData->mKeyNum, self->mKeyFrames);
 }

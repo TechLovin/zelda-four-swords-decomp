@@ -63,6 +63,10 @@ static inline void JASDisposer_ct(JASWaveArc* self) {
     self->vtable = lbl_80491B28;
 }
 
+static inline void JASWaveArc_initHeap(JASWaveArc* self) {
+    fn_80028374(&self->mHeap, self);
+}
+
 static inline void JASDisposer_dt(JASWaveArc* self) {
     if (self != NULL) {
         self->vtable = lbl_80491B28;

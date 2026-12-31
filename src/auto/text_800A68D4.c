@@ -1192,6 +1192,45 @@ extern "C" void fn_800A6B98(J2DColorBlock* self) {
     self->mCullMode = GX_CULL_NONE;
 }
 
+extern "C" {
+void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
+void fn_8005B93C(u8 numTexGens);                                                  /* GXSetNumTexGens */
+void fn_8005C46C(GXCullMode mode);                                                /* GXSetCullMode */
+void fn_8005D2D8(s32 chan, J2DGXColor color);                                     /* GXSetChanMatColor */
+void fn_8005D3C8(u8 numChans);                                                    /* GXSetNumChans */
+/* GXSetChanCtrl */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn);
+void fn_800B5CCC(J2DTexMtx* self, u32 index); /* J2DTexMtx::load(u32) */
+}
+
+/* J2DColorBlock::setGX() */
+extern "C" void fn_800A6C44(J2DColorBlock* self) {
+    for (int i = 0; i < 2; i++) {
+        fn_8005D2D8(i + 4, self->mMatColor[i]); /* GX_COLOR0A0 */
+    }
+    fn_8005D3C8(self->mColorChanNum);
+
+    s32 channels[4] = {0, 2, 1, 3}; /* GX_COLOR0, GX_ALPHA0, GX_COLOR1, GX_ALPHA1 */
+    for (int i = 0; i < self->mColorChanNum * 2; i++) {
+        fn_8005D404(channels[i], 0, 0, self->mColorChan[i].getMatSrc(), 0, 0, 2); /* GX_DF_NONE, GX_AF_NONE */
+    }
+    fn_8005C46C((GXCullMode)self->mCullMode);
+}
+
+/* J2DTexGenBlock::setGX() */
+extern "C" void fn_800A6E28(J2DTexGenBlock* self) {
+    fn_8005B93C(self->mTexGenNum);
+    for (u32 i = 0; i < self->mTexGenNum; i++) {
+        J2DTexCoord* texCoord = &self->mTexCoord[i];
+        fn_8005B6BC(i, texCoord->unk_0x0[0], texCoord->unk_0x0[1], texCoord->unk_0x0[2], 0, 0x7D); /* GX_PTIDENTITY */
+    }
+    for (u8 i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            fn_800B5CCC(self->mTexMtx[i], i);
+        }
+    }
+}
+
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::~J2DTexGenBlock() */
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
@@ -3034,6 +3073,22 @@ extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
     }
     return self;
 }
+
+#pragma auto_inline off /* J2DPictureEx and J2DTextBoxEx, separate files, call it */
+extern "C" void fn_800AF174(J2DMaterial* self) {
+    if (self->mVisible) {
+        fn_800A6C44((J2DColorBlock*)&self->mMatColor);
+        fn_800A6E28((J2DTexGenBlock*)&self->mTexGenNum);
+        if (self->mTevBlock != NULL) {
+            self->mTevBlock->unk_0x0C();
+        }
+        if (self->mIndBlock != NULL) {
+            self->mIndBlock->unk_0x0C();
+        }
+        fn_800ADEAC((J2DPEBlock*)&self->unk_0x78);
+    }
+}
+#pragma auto_inline reset
 
 extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self) {
     *self = lbl_8053BB08;

@@ -260,9 +260,7 @@ JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
 
 extern "C" void fn_80025158(JAISeqMgr* self) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
-        JAISoundActivity activity;
-        activity.mFlags = self->mActivity;
-        fn_800246A8((JAISeq*)link->mObject, self->mParams, activity);
+        fn_800246A8((JAISeq*)link->mObject, self->mParams, *(JAISoundActivity*)&self->mActivity);
     }
 }
 

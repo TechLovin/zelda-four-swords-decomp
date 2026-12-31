@@ -332,6 +332,19 @@ public:
         do_branchQuery(code);
     }
 
+    void queryBranch(u16 code, const char* (*branch)(TSequenceProcessor* self, u32 index), const void* targets, u32 num) {
+        setBranch(branch, targets, num);
+        branchQuery(code);
+    }
+
+    /* data: number of targets, then the targets */
+    void queryBranch_data(u16 code, const char* (*branch)(TSequenceProcessor* self, u32 index), const void* data) {
+        const void* targets = (const u16*)data + 1;
+        u16 num = *(const u16*)data;
+        setBranch(branch, targets, num);
+        branchQuery(code);
+    }
+
     /* 0x38 */ void* mControl;
     /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping, 4: branching */
     union {

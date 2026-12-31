@@ -1,6 +1,13 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
 
+/* JSystem's J2D code, written in C: the class layouts below are its members. */
+typedef struct J2DTevBlock16 {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u16 mTexNo[8];
+    /* 0x14 */ u16 mFontNo;
+} J2DTevBlock16;
+
 s32 fn_800A717C(void) {
     return 0;
 }

@@ -1305,6 +1305,52 @@ typedef struct TRKState {
 
 extern TRKState gTRKState;
 
+#define DSMSG_NotifyException 0x91
+#define DS_UnsupportedError 0x703
+#define DSSTEP_IntoCount 0x00
+#define DSSTEP_IntoRange 0x01
+#define DSSTEP_OverCount 0x10
+#define MSR_SE 0x400 // single-step trace enable
+
+// Debugged program's registers (field names inferred)
+typedef struct TRKCPUState {
+    /* 0x000 */ u32 gpr[32];
+    /* 0x080 */ u32 pc;
+    /* 0x084 */ u8 unk_0x84[0x1F8 - 0x84];
+    /* 0x1F8 */ u32 msr;
+} TRKCPUState;
+
+typedef struct TRKStepStatus {
+    /* 0x00 */ BOOL active;
+    /* 0x04 */ s32 type;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ u32 rangeStart;
+    /* 0x10 */ u32 rangeEnd;
+} TRKStepStatus; // size 0x14
+
+typedef struct TRKExceptionStatus {
+    /* 0x0 */ u32 pc;
+    /* 0x4 */ u32 unk_0x4;
+    /* 0x8 */ u16 exceptionID;
+    /* 0xA */ u8 unk_0xA[0x6];
+} TRKExceptionStatus; // size 0x10
+
+// Exception notification sent to the debugger (names inferred)
+typedef struct ExceptionNotify {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ u8 commandID;
+    /* 0x05 */ u8 unk_0x5[3];
+    /* 0x08 */ u32 pc;
+    /* 0x0C */ u32 instruction;
+    /* 0x10 */ u32 exceptionID;
+    /* 0x14 */ u8 unk_0x14[0x2C];
+} ExceptionNotify; // size 0x40
+
+extern TRKCPUState gTRKCPUState;
+extern TRKStepStatus lbl_80497A0C; // gTRKStepStatus
+extern TRKExceptionStatus gTRKExceptionStatus_804979FC;
+extern s32 fn_80064DF0(u32* instruction, u32 address); // TRKTargetReadInstruction
+
 extern BOOL TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);
 extern void TRKTargetSetStopped(BOOL stopped);
@@ -5449,6 +5495,46 @@ void fn_8005D16C(GXLightObj* obj, u32 light) {
 
 s32 fn_8005DAD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
+void fn_8005DEC4(void) {
+    __GXFlushTextureState();
+    GX_WRITE_BP_REG(0x66001000);
+    GX_WRITE_BP_REG(0x66001100);
+    __GXFlushTextureState();
+}
+
+GXTexRegionCallback fn_8005DF0C(GXTexRegionCallback callback) {
+    GXTexRegionCallback previous = __GXData->texRegionCallback;
+
+    __GXData->texRegionCallback = callback;
+    return previous;
+}
+
+GXTlutRegionCallback fn_8005DF20(GXTlutRegionCallback callback) {
+    GXTlutRegionCallback previous = __GXData->tlutRegionCallback;
+
+    __GXData->tlutRegionCallback = callback;
+    return previous;
+}
+
+void fn_8005DF34(u32 tmap, u32 tcoord) {
+    u32 w;
+    u32 h;
+    u8 s_bias;
+    u8 t_bias;
+
+    w = __GXData->tImage0[tmap] & 0x3FF;
+    h = (__GXData->tImage0[tmap] >> 10) & 0x3FF;
+    SET_REG_FIELD(__GXData->suTs0[tcoord], 16, 0, w);
+    SET_REG_FIELD(__GXData->suTs1[tcoord], 16, 0, h);
+    s_bias = (__GXData->tMode0[tmap] & 3) == 1;
+    t_bias = ((__GXData->tMode0[tmap] >> 2) & 3) == 1;
+    SET_REG_FIELD(__GXData->suTs0[tcoord], 1, 16, s_bias);
+    SET_REG_FIELD(__GXData->suTs1[tcoord], 1, 16, t_bias);
+    GX_WRITE_BP_REG(__GXData->suTs0[tcoord]);
+    GX_WRITE_BP_REG(__GXData->suTs1[tcoord]);
+    __GXData->bpSent = 0;
 }
 
 void fn_8005E988(void) {

@@ -782,6 +782,12 @@ void fn_800AEF18(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
+    *self = lbl_8053BB08;
+}
+#pragma cplusplus reset
+
 void fn_800B00DC(void) {
 
 }

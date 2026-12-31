@@ -23,3 +23,10 @@ struct UnkStruct_802E73B4 {
 };
 #pragma cplusplus reset
 
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_802E73B4(UnkStruct_802E73B4* self) {
+    self->unk_0x234 = 60;
+    self->unk_0x230 = new UnkClass_804578F4(0, 0, 8);
+}
+#pragma cplusplus reset

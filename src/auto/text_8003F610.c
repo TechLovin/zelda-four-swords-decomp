@@ -2053,6 +2053,7 @@ void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSCont
     InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
     OSRestoreInterrupts(enabled);
 }
+#pragma auto_inline reset
 
 BOOL fn_800409B8(BOOL final) {
     OSAlarm* alarm;

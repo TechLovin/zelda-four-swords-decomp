@@ -48,22 +48,24 @@ static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
 }
 
-static inline void Vec2f_Set(f32* v, f32 x, f32 y) {
-    v[0] = x;
-    v[1] = y;
-}
-
 static inline void Rect_Move(Rect* rect, f32 x, f32 y) {
-    Vec2f_Set(&rect->left, rect->left + x, rect->top + x);
-    Vec2f_Set(&rect->right, rect->right + y, rect->bottom + y);
+    rect->left += x;
+    rect->top += x;
+    rect->right += y;
+    rect->bottom += y;
 }
 
 static inline u8 Rect_Intersects(const Rect* a, const Rect* b) {
-    f32 left = a->left;
-    f32 top = a->top;
-    f32 right = a->right;
-    f32 bottom = a->bottom;
     u8 result;
+    f32 bottom;
+    f32 right;
+    f32 top;
+    f32 left;
+
+    left = a->left;
+    top = a->top;
+    right = a->right;
+    bottom = a->bottom;
 
     if (left <= b->left) {
         left = b->left;
@@ -132,12 +134,9 @@ s32 fn_80109AE0(UnkActor* self, Vec3f* dir) {
     }
     fn_801F31C4(self, &rect);
     fn_801F31C4(other, &otherRect);
-    otherRect.left += lbl_8053C410;
-    otherRect.top += lbl_8053C410;
-    otherRect.right += lbl_8053C3EC;
-    otherRect.bottom += lbl_8053C3EC;
+    Rect_Move(&otherRect, lbl_8053C410, lbl_8053C3EC);
     if (Rect_Intersects(&rect, &otherRect)) {
-        pos = other->mPos;
+        Vec3f_Copy(&pos, &other->mPos);
         dir->x = self->mPos.x - pos.x;
         dir->y = self->mPos.y - pos.y;
         dir->z = lbl_8053C3E0;

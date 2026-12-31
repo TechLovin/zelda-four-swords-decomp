@@ -937,11 +937,13 @@ struct J3DTexGenBlock {
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual J3DNBTScale* getNBTScale();
 };
-#pragma cplusplus reset
 
 struct J3DShape;
 
 typedef struct J3DMaterial {
+    J3DShape* getShape() { return mShape; }
+    J3DNBTScale* getNBTScale() { return mTexGenBlock->getNBTScale(); }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x4];
     /* 0x08 */ struct J3DShape* mShape;
@@ -951,6 +953,7 @@ typedef struct J3DMaterial {
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
     /* 0x48 */ void* mSharedDLObj;
 } J3DMaterial; /* size = 0x4C */
+#pragma cplusplus reset
 
 extern void* lbl_8049A4A0[];     /* J3DMaterial vtable */
 
@@ -1287,9 +1290,11 @@ extern "C" void fn_800C33C4(J3DModel* self) {
             J3DMaterial* material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
 
             if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
-                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale, self->getNrmMtxPtr(),
-                            self->getBumpMtxPtr(bumpMtxIdx));
-                fn_80040F90(self->getBumpMtxPtr(bumpMtxIdx),
+                Mtx33* bumpMtx = self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo];
+                Mtx33* nrmMtx = self->getNrmMtxPtr();
+
+                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale, nrmMtx, bumpMtx);
+                fn_80040F90(self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo],
                             self->getModelData()->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));
                 bumpMtxIdx++;
             }

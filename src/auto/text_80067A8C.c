@@ -297,52 +297,52 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
-void fn_8006B268(u8* dst, const u8* src, u32 n) {
+void fn_8006B268(void* dst, const void* src, u32 n) {
     u32 i;
-    const u32* lps;
-    u32* lpd;
 
     i = (-(u32)dst) & 3;
-    src--;
-    dst--;
+
+    src = (u8*)src - 1;
+    dst = (u8*)dst - 1;
+
     if (i) {
         n -= i;
         do {
-            *++dst = *++src;
+            *++((u8*)dst) = *++((u8*)src);
         } while (--i);
     }
 
-    lps = (const u32*)(src + 1) - 1;
-    lpd = (u32*)(dst + 1) - 1;
+    src = (u32*)((u8*)src + 1) - 1;
+    dst = (u32*)((u8*)dst + 1) - 1;
 
     i = n >> 5;
     if (i) {
         do {
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
-            *++lpd = *++lps;
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
+            *++((u32*)dst) = *++((u32*)src);
         } while (--i);
     }
 
     i = (n & 31) >> 2;
     if (i) {
         do {
-            *++lpd = *++lps;
+            *++((u32*)dst) = *++((u32*)src);
         } while (--i);
     }
 
-    src = (const u8*)(lps + 1) - 1;
-    dst = (u8*)(lpd + 1) - 1;
+    src = (u8*)((u32*)src + 1) - 1;
+    dst = (u8*)((u32*)dst + 1) - 1;
 
     n &= 3;
     if (n) {
         do {
-            *++dst = *++src;
+            *++((u8*)dst) = *++((u8*)src);
         } while (--n);
     }
 }
@@ -571,7 +571,18 @@ typedef struct SIControl {
     /* 0x10 */ void (*callback)(s32 chan, u32 error, void* context);
 } SIControl;
 
+typedef struct SIPacket {
+    /* 0x00 */ s32 chan;
+    /* 0x04 */ void* output;
+    /* 0x08 */ u32 outputBytes;
+    /* 0x0C */ void* input;
+    /* 0x10 */ u32 inputBytes;
+    /* 0x14 */ void (*callback)(s32 chan, u32 error, void* context);
+    /* 0x18 */ s64 fire;
+} SIPacket;
+
 extern SIControl Si_80498424;
+extern SIPacket Packet_804B9898[4];
 volatile u32 __SIRegs[64] : 0xCC006400;
 
 /* sinf */

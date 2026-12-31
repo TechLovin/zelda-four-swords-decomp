@@ -128,6 +128,25 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track);
 extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */
 
 void fn_80033394(void);
+void fn_80036750(JASTrack* track) {
+    s32 i;
+
+    track->mMoveParams[0].mCurrent = 1.0f;
+    track->mMoveParams[1].mCurrent = 0.0f;
+    track->mMoveParams[3].mCurrent = 0.5f;
+    track->mMoveParams[2].mCurrent = 0.0f;
+    track->mMoveParams[4].mCurrent = 0.0f;
+    track->mMoveParams[5].mCurrent = 0.0f;
+    for (i = 0; i < TRACK_MOVE_PARAM_MAX; i++) {
+        track->mMoveParams[i].mTarget = track->mMoveParams[i].mCurrent;
+        track->mMoveParams[i].mTime = 0;
+    }
+}
+
+void fn_800367C4(JASTrack* track, u32 index, s32 value) {
+    track->mChannelMgrs[index]->unk_0x48 = value;
+}
+
 void fn_800367D8(void) {
     fn_80033394();
 }

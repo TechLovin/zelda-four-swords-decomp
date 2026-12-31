@@ -99,6 +99,22 @@ struct JSUPtrLink {
     /* 0xC */ JSUPtrLink* mNext;
 }; // size 0x10
 
+struct JAISoundID {
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAISeqStrategy {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void calc(JAISeq* seq);
+    /* 0x10 */ virtual void mixOut(JAISeq* seq, JASSoundParams& params);
+};
+
+struct JAISeqStrategyMgr {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JAISeqStrategy* getStrategy(JAISoundID id);
+    /* 0x10 */ virtual void freeStrategy(JAISeqStrategy* strategy);
+};
+
 struct JAISeq : public JAISound, public JSUPtrLink {
     /* 0x0A8 */ JASTrack mTrack;
     /* 0x2F8 */ JAISoundChild* mChildren[32];

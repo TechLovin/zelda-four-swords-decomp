@@ -975,6 +975,28 @@ extern "C" J2DPane* fn_80096668(J2DPane* self) {
     return self->mPaneTree.getParent()->getObject();
 }
 
+/* J2DCast_F32_TO_S16: to fixed point with fracBits fractional bits, clamped */
+extern "C" s16 fn_80096890(f32 value, u8 fracBits) {
+    if (fracBits >= 15) {
+        return 0;
+    }
+    f32 magnitude = value;
+    if (value < 0.0f) {
+        magnitude = -value;
+    }
+    s32 fixed = magnitude * (1 << fracBits);
+    if (fixed >= 0x8000) {
+        if (value < 0.0f) {
+            return -0x8000;
+        }
+        return 0x7FFF;
+    }
+    if (value < 0.0f) {
+        return ~fixed + 1;
+    }
+    return fixed;
+}
+
 #pragma cplusplus on
 extern "C" void fn_80096A94(J2DPane* self, J2DAnmBase* anm) {
     if (anm != 0) {

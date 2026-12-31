@@ -1979,6 +1979,43 @@ extern "C" bool fn_800A9A00(J2DTevBlock4* self, u8 num) {
     return true;
 }
 
+extern "C" bool fn_800A9E8C(J2DTevBlock4* self, u32 index, JUTTexture* texture) {
+    if (index >= 4 || texture == NULL) {
+        return false;
+    }
+
+    u8 textureNum;
+    for (textureNum = 0; textureNum < 4; textureNum++) {
+        if (self->mTexture[textureNum] == NULL || self->mTexture[textureNum]->mTexInfo == NULL) {
+            break;
+        }
+    }
+    if (textureNum < index) {
+        return false;
+    }
+    if (textureNum == 4) {
+        return false;
+    }
+
+    if (self->mTexture[3] != NULL && self->mTexture[3]->mTexInfo == NULL) {
+        if (self->mUndeleteFlag & 0x08) {
+            dtor_80092364(self->mTexture[3], 1);
+        }
+        self->mUndeleteFlag &= ~0x08;
+    }
+    for (u8 i = 3; i > index; i--) {
+        self->mTexture[i] = self->mTexture[i - 1];
+        self->mPalette[i] = self->mPalette[i - 1];
+        self->mTexNo[i] = self->mTexNo[i - 1];
+    }
+    self->mTexture[index] = texture;
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    self->shiftDeleteFlag(index, true);
+    self->mUndeleteFlag &= ~(1 << index);
+    return true;
+}
+
 extern "C" bool fn_800AA308(J2DTevBlock4* self, u32 index, JUTTexture* texture) {
     if (index >= 4) {
         return false;

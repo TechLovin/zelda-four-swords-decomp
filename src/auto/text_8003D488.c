@@ -176,11 +176,12 @@ extern "C" JAUSoundTable* fn_8003D65C(JAUSection* self, const void* bst, u32 siz
 extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u32 size, bool setInstance) {
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        JAUSoundNameTable* table;
         const void* data = bstn;
         if (size != 0) {
             data = fn_8003DD3C(self, bstn, size, 4);
         }
-        JAUSoundNameTable* table = (JAUSoundNameTable*)fn_80084370(sizeof(JAUSoundNameTable));
+        table = (JAUSoundNameTable*)fn_80084370(sizeof(JAUSoundNameTable));
         if (table != NULL) {
             if (setInstance) {
                 lbl_8053A284 = table;

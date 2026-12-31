@@ -5,6 +5,10 @@ void fn_80028D9C(void) {
 
 }
 
+s32 fn_80028DA0(s32 *arg0) {
+    return *arg0;
+}
+
 extern s32 lbl_8053A300;
 extern s32 lbl_8053A2FC;
 extern s32 lbl_80539BC4;

@@ -108,12 +108,12 @@ UnkActor* fn_80196834(UnkActor* self, s16 flag) {
     return self;
 }
 
-void fn_80196CF4(UnkActor* __restrict self, const Vec3f* __restrict pos) {
-    self->unk_0x098.x = pos->x;
-    self->unk_0x098.y = pos->y;
-    self->unk_0x098.z = pos->z;
-    self->unk_0x0B0.x = pos->x;
-    self->unk_0x0B0.y = pos->y;
+void fn_80196CF4(UnkStruct_80196CF4* __restrict self, const Vec3f* __restrict pos) {
+    self->unk_0x98.x = pos->x;
+    self->unk_0x98.y = pos->y;
+    self->unk_0x98.z = pos->z;
+    self->unk_0xB0.x = pos->x;
+    self->unk_0xB0.y = pos->y;
 }
 
 void fn_80196D18(UnkActor* self, f32 x, f32 y) {

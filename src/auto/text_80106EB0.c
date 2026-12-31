@@ -10,3 +10,7 @@ typedef struct SoundID {
 } SoundID;
 
 void* fn_80456334(void* self, SoundID soundID, u32 fadeTime);
+
+void* fn_80106EB0(void* self, SoundID soundID) {
+    return fn_80456334(self, soundID, 0);
+}

@@ -66,11 +66,11 @@ void fn_802F745C(void* arg0, Vec3f_802FF3F0* pos, void* timg, void* params); /* 
 void fn_802F86CC(void* arg0, Vec3f_802FF3F0* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, void* params);
 void fn_802FC80C(UnkSpriteDrawer_802FF3F0* self);
 
-static inline u16 getFbWidth(JUTVideo* video) {
+static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderMode->fbWidth;
 }
 
-static inline u16 getEfbHeight(JUTVideo* video) {
+static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderMode->efbHeight;
 }
 
@@ -105,15 +105,12 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
 
 void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
     if (self->useScissor && self->scissor.width != 0) {
-        setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
+        lbl_8053AB10->unk_0x24->scissor = self->scissor;
     } else {
         UnkScissor_802FF3F0 scissor;
 
-        scissor.left = 0;
-        scissor.top = 0;
-        scissor.width = getFbWidth(lbl_8053A980);
-        scissor.height = getEfbHeight(lbl_8053A980);
-        setScissor(lbl_8053AB10->unk_0x24, &scissor);
+        UnkScissor_set(&scissor, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
+        lbl_8053AB10->unk_0x24->scissor = scissor;
     }
 
     fn_802FC80C(self);

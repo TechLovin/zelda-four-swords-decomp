@@ -451,12 +451,31 @@ typedef struct GXTexRegion {
     /* 0x00 */ u32 dummy[4];
 } GXTexRegion; // size 0x10
 
+typedef struct GXTlutRegion {
+    /* 0x00 */ u32 dummy[4];
+} GXTlutRegion; // size 0x10
+
 typedef struct GXData {
     /* 0x000 */ u8 unk_0x000[0x208];
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
     /* 0x308 */ GXTexRegion TexRegions2[8];
+    /* 0x388 */ GXTlutRegion TlutRegions[20];
 } GXData;
+
+// Dolphin SDK GXFifo.c
+typedef struct GXFifoObj {
+    /* 0x00 */ u8* base;
+    /* 0x04 */ u8* top;
+    /* 0x08 */ u32 size;
+    /* 0x0C */ u32 hiWatermark;
+    /* 0x10 */ u32 loWatermark;
+    /* 0x14 */ void* rdPtr;
+    /* 0x18 */ void* wrPtr;
+    /* 0x1C */ s32 count;
+} GXFifoObj;
+
+extern void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr); // GXInitFifoPtrs
 
 #define GX_TF_RGBA8 6
 #define GX_TF_C4 8
@@ -1315,6 +1334,30 @@ void AlarmHandler(OSAlarm* alarm, OSContext* context) {
     fn_80049868(executing_8053A508);
 }
 
+void fn_8004979C(void) {
+    DVDCommandBlock* finished;
+
+    switch ((s32)CurrCommand_8053A524) {
+        case 4:
+        case 5:
+        case 13:
+        case 15:
+            __DVDClearWaitingQueue();
+            finished = executing_8053A508;
+            executing_8053A508 = &DummyCommandBlock_804B5920;
+            if (finished->callback) {
+                (finished->callback)(-4, finished);
+            }
+            stateReady();
+            break;
+        default:
+            DVDReset();
+            OSCreateAlarm(&lbl_804B5950);
+            OSSetAlarm(&lbl_804B5950, OSMillisecondsToTicks(1150), AlarmHandler);
+            break;
+    }
+}
+
 void fn_80049898(u32 intType) {
     if (intType == 16) {
         executing_8053A508->state = -1;
@@ -1327,6 +1370,33 @@ void fn_80049898(u32 intType) {
         fn_80049270();
     } else {
         fn_80048C80();
+    }
+}
+
+void cbForStateMotorStopped(u32 intType) {
+    DVDCommandBlock* finished;
+
+    ((volatile u32*)0xCC006000)[1] = 0;
+    executing_8053A508->state = 3;
+
+    switch ((s32)CurrCommand_8053A524) {
+        case 4:
+        case 5:
+        case 13:
+        case 15:
+            __DVDClearWaitingQueue();
+            finished = executing_8053A508;
+            executing_8053A508 = &DummyCommandBlock_804B5920;
+            if (finished->callback) {
+                (finished->callback)(-4, finished);
+            }
+            stateReady();
+            break;
+        default:
+            DVDReset();
+            OSCreateAlarm(&lbl_804B5950);
+            OSSetAlarm(&lbl_804B5950, OSMillisecondsToTicks(1150), AlarmHandler);
+            break;
     }
 }
 
@@ -1360,6 +1430,61 @@ static inline DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
 
 s32 fn_8004AE90(void) {
     return 0x80000000;
+}
+
+BOOL fn_8004AE98(void) {
+    BOOL enabled;
+    s32 retVal;
+    s32 state;
+    u32 coverReg;
+
+    enabled = OSDisableInterrupts();
+
+    if (FatalErrorFlag_8053A520) {
+        state = -1;
+    } else if (PausingFlag_8053A518) {
+        state = 8;
+    } else {
+        if (executing_8053A508 == NULL) {
+            state = 0;
+        } else if (executing_8053A508 == &DummyCommandBlock_804B5920) {
+            state = 0;
+        } else {
+            state = executing_8053A508->state;
+        }
+    }
+
+    switch (state) {
+        case 1:
+        case 2:
+        case 9:
+        case 10:
+            retVal = TRUE;
+            break;
+        case -1:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 11:
+            retVal = FALSE;
+            break;
+        case 0:
+        case 8:
+            coverReg = ((volatile u32*)0xCC006000)[1];
+            if (((coverReg >> 2) & 1) || (coverReg & 1)) {
+                retVal = FALSE;
+            } else if (ResumeFromHere_8053A530) {
+                retVal = FALSE;
+            } else {
+                retVal = TRUE;
+            }
+            break;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return retVal;
 }
 
 BOOL fn_8004B0AC(OSAlarm* alarm) {
@@ -1612,6 +1737,16 @@ s32 fn_80054A48(void *arg0) {
 
 s32 fn_80054DB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x84);
+}
+
+s32 fn_80055F28(s32 chan) {
+    s32 xferBytes;
+    s32 result = fn_80055998(chan, &xferBytes, fn_800522B8);
+
+    if (result < 0 || &xferBytes == NULL) {
+        return result;
+    }
+    return fn_80053480(chan);
 }
 
 BOOL fn_80055F7C(u32 id) {

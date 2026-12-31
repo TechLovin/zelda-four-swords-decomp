@@ -534,6 +534,10 @@ void fn_80066D88(void* section) {
     OSRestoreInterrupts(*(BOOL*)section);
 }
 
+void fn_80066DAC(void* section) {
+    *(BOOL*)section = OSDisableInterrupts();
+}
+
 // MWInitializeCriticalSection
 void fn_80066DDC(void* section) {
 }

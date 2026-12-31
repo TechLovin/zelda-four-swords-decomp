@@ -588,39 +588,29 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
 }
 
 void fn_800BBADC(const J3DTransformInfo* __restrict info, f32 (*__restrict dst)[4]) {
-    s16 rotX = info->mRotationX;
-    s16 rotY = info->mRotationY;
-    s16 rotZ = info->mRotationZ;
-    f32 sinX = lbl_8052EBC0[(u16)rotX >> 5].sin;
-    f32 cosX = lbl_8052EBC0[(u16)rotX >> 5].cos;
-    f32 sinY = lbl_8052EBC0[(u16)rotY >> 5].sin;
-    f32 cosY = lbl_8052EBC0[(u16)rotY >> 5].cos;
-    f32 sinZ = lbl_8052EBC0[(u16)rotZ >> 5].sin;
-    f32 cosZ = lbl_8052EBC0[(u16)rotZ >> 5].cos;
-    f32 x = info->mTranslate.x;
-    f32 y = info->mTranslate.y;
-    f32 z = info->mTranslate.z;
-    f32 cosXsinZ;
-    f32 sinXcosZ;
-    f32 sinXsinZ;
-    f32 cosXcosZ;
+    f32 cosX = lbl_8052EBC0[(u16)info->mRotationX >> 5].cos;
+    f32 cosY = lbl_8052EBC0[(u16)info->mRotationY >> 5].cos;
+    f32 cosZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].cos;
+    f32 sinX = lbl_8052EBC0[(u16)info->mRotationX >> 5].sin;
+    f32 sinY = lbl_8052EBC0[(u16)info->mRotationY >> 5].sin;
+    f32 sinZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].sin;
+    f32 cosXsinZ = cosX * sinZ;
+    f32 sinXcosZ = sinX * cosZ;
+    f32 sinXsinZ = sinX * sinZ;
+    f32 cosXcosZ = cosX * cosZ;
 
     dst[2][0] = -sinY;
     dst[0][0] = cosZ * cosY;
     dst[1][0] = sinZ * cosY;
     dst[2][1] = cosY * sinX;
     dst[2][2] = cosY * cosX;
-    cosXsinZ = cosX * sinZ;
-    sinXcosZ = sinX * cosZ;
     dst[0][1] = sinXcosZ * sinY - cosXsinZ;
     dst[1][2] = cosXsinZ * sinY - sinXcosZ;
-    sinXsinZ = sinX * sinZ;
-    cosXcosZ = cosX * cosZ;
     dst[0][2] = cosXcosZ * sinY + sinXsinZ;
     dst[1][1] = sinXsinZ * sinY + cosXcosZ;
-    dst[0][3] = x;
-    dst[1][3] = y;
-    dst[2][3] = z;
+    dst[0][3] = info->mTranslate.x;
+    dst[1][3] = info->mTranslate.y;
+    dst[2][3] = info->mTranslate.z;
 }
 
 void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]) {
@@ -676,10 +666,12 @@ void fn_800BBC3C(const J3DTextureSRTInfo* __restrict srt, const Vec3f* __restric
 void fn_800BBCE8(const J3DTextureSRTInfo* __restrict srt, const Vec3f* __restrict center, f32 (*__restrict dst)[4]) {
     f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
     f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
-    f32 cosX = srt->mScaleX * cos;
-    f32 sinX = srt->mScaleX * sin;
-    f32 sinY = srt->mScaleY * sin;
-    f32 cosY = srt->mScaleY * cos;
+    f32 scaleX = srt->mScaleX;
+    f32 scaleY = srt->mScaleY;
+    f32 cosX = scaleX * cos;
+    f32 sinX = scaleX * sin;
+    f32 sinY = scaleY * sin;
+    f32 cosY = scaleY * cos;
 
     dst[0][0] = cosX;
     dst[0][1] = -sinX;

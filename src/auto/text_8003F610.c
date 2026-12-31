@@ -774,7 +774,8 @@ typedef struct CARDControl {
     /* 0x008 */ u16 size;
     /* 0x00A */ u16 pageSize;
     /* 0x00C */ s32 sectorSize;
-    /* 0x010 */ u8 unk_0x10[0x14];
+    /* 0x010 */ u16 cBlock;
+    /* 0x012 */ u8 unk_0x12[0x12];
     /* 0x024 */ s32 mountStep;
     /* 0x028 */ u8 unk_0x28[0x8];
     /* 0x030 */ u8 task[0x50]; // DSPTaskInfo

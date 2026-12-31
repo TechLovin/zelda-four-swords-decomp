@@ -5061,6 +5061,24 @@ J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
     return &block->mNBTScale;
 }
 
+extern u8 lbl_8049B51C[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_8049B5F4[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800DEE5C(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049B51C;
+        if (self != NULL) {
+            self->vtbl = lbl_8049B5F4;
+            if (self != NULL) {
+                self->vtbl = lbl_8049A5E4;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DEEC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }

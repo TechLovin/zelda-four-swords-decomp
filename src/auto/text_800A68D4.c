@@ -780,7 +780,8 @@ typedef struct J2DMaterialInitData {
     /* 0x08 */ u16 mMatColorIdx[2];
     /* 0x0C */ u16 mColorChanIdx[4];
     /* 0x14 */ u16 mTexCoordIdx[8];
-    /* 0x24 */ u8 unk_0x24[0x38 - 0x24];
+    /* 0x24 */ u16 mTexMtxIdx[8];
+    /* 0x34 */ u8 unk_0x34[0x38 - 0x34];
     /* 0x38 */ u16 mTexNoIdx[8];
     /* 0x48 */ u16 mFontNoIdx;
     /* 0x4A */ u16 mTevKColorIdx[4];

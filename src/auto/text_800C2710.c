@@ -910,6 +910,52 @@ typedef struct J3DMaterialAnm {
     /* 0xD4 */ J3DMaterialValueAnm mTevKColorAnm[4];
 } J3DMaterialAnm; /* size = 0xF4 */
 
+typedef struct J3DVertexData {
+    /* 0x0 */ u32 mVtxNum;
+    /* 0x4 */ u32 mNrmNum;
+} J3DVertexData; /* the rest isn't known yet */
+
+typedef struct J3DVertexBuffer {
+    /* 0x00 */ J3DVertexData* mVtxData;
+    /* 0x04 */ void* mVtxPosArray[2];
+    /* 0x0C */ void* mVtxNrmArray[2];
+    /* 0x14 */ u8 unk_0x14[0x18];
+    /* 0x2C */ void* mCurrentVtxPos;
+    /* 0x30 */ void* mCurrentVtxNrm;
+} J3DVertexBuffer; /* the rest isn't known yet */
+
+typedef struct J3DModel {
+    /* 0x00 */ u8 unk_0x00[0x88];
+    /* 0x88 */ J3DVertexBuffer mVertexBuffer;
+} J3DModel; /* the rest isn't known yet */
+
+typedef struct J3DDeformer J3DDeformer;
+
+typedef struct J3DCluster {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ u16 mKeyNum;
+    /* 0x12 */ u8 unk_0x12[0xE];
+    /* 0x20 */ J3DDeformer* mDeformer;
+} J3DCluster; /* size = 0x24 */
+
+typedef struct J3DDeformData {
+    /* 0x0 */ u16 mClusterNum;
+    /* 0x4 */ void* unk_0x4;
+    /* 0x8 */ J3DCluster* mClusterPointer;
+} J3DDeformData; /* the rest isn't known yet */
+
+static inline void J3DVertexBuffer_swapVtxPosArrayPointer(J3DVertexBuffer* self) {
+    void* tmp = self->mVtxPosArray[0];
+    self->mVtxPosArray[0] = self->mVtxPosArray[1];
+    self->mVtxPosArray[1] = tmp;
+}
+
+static inline void J3DVertexBuffer_swapVtxNrmArrayPointer(J3DVertexBuffer* self) {
+    void* tmp = self->mVtxNrmArray[0];
+    self->mVtxNrmArray[0] = self->mVtxNrmArray[1];
+    self->mVtxNrmArray[1] = tmp;
+}
+
 extern void* lbl_8049A908[]; /* J3DAnmColorKey vtable */
 extern void* lbl_8049A9CC[]; /* vtable of a class derived from J3DAnmTransformFull or J3DAnmTransformKey */
 extern void* lbl_8049A9E0[]; /* its base class's vtable, derived from J3DAnmTransform */

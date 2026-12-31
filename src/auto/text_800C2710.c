@@ -1868,6 +1868,14 @@ typedef struct J3DDrawBlock {
 
 Mtx* fn_800CE1D4(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
 
+typedef struct J3DMaterialBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mMaterialNum;
+    /* 0x0C */ void* mpMaterialInitData; /* the pointers are offsets from the block */
+    /* 0x10 */ void* mpMaterialID;
+    /* 0x14 */ void* mpNameTable;
+} J3DMaterialBlock; /* the rest isn't known yet */
+
 typedef struct J3DTextureBlock {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u16 mTextureNum;
@@ -2225,6 +2233,7 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 #pragma cplusplus on
 extern "C" void fn_800C2CF0(J3DModel* self) {
     u16 i;
+    u16 j;
 
     lbl_80536C50.setModel(self);
 
@@ -2237,16 +2246,16 @@ extern "C" void fn_800C2CF0(J3DModel* self) {
     }
 
     u16 shapeNum = self->getModelData()->getShapeNum();
-    for (i = 0; i < shapeNum; i++) {
-        J3DShapePacket* shapePacket = self->getShapePacket(i);
-        J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
+    for (j = 0; j < shapeNum; j++) {
+        J3DShapePacket* shapePacket = self->getShapePacket(j);
+        J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(j)->getMaterial()->getTexGenBlock();
 
-        for (u16 j = 0; (int)j < 8; j++) {
-            J3DTexMtx* texMtx = texGenBlock->getTexMtx(j);
+        for (i = 0; (int)i < 8; i++) {
+            J3DTexMtx* texMtx = texGenBlock->getTexMtx(i);
             J3DTexMtxObj* texMtxObj = shapePacket->getTexMtxObj();
 
             if (texMtx != NULL && texMtxObj != NULL) {
-                fn_800468C4(texMtx->mMtx, texMtxObj->getMtx(j));
+                fn_800468C4(texMtx->mMtx, texMtxObj->getMtx(i));
             }
         }
     }
@@ -3267,12 +3276,11 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
+s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
+    void* displayListInit = factory->mpDisplayListInit;
     s32 size = 0;
     u32 stageNum;
-    u32 minStageNum;
     u32 tevStageNum;
-    u32 texGenNum;
     u32 texGenFlag;
     u32 colorFlag;
     u32 peFlag;
@@ -3280,14 +3288,15 @@ extern "C" s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx,
     J3DMaterialInitData* initData;
     s32 i;
 
-    if (factory->mpDisplayListInit != NULL) {
+    if (displayListInit != NULL) {
         return fn_800CAEC8(factory, material, idx, flags);
     }
     stageNum = J3DMaterialFactory_countStages(factory, idx);
-    minStageNum = (flags & 0x001F0000) >> 16;
-    tevStageNum = stageNum > minStageNum ? stageNum : minStageNum;
-    texGenNum = J3DMaterialFactory_newTexGenNum(factory, idx);
-    texGenFlag = texGenNum > 4 ? 0 : flags & 0x0C000000;
+    tevStageNum = (flags & 0x001F0000) >> 16;
+    if (stageNum > tevStageNum) {
+        tevStageNum = stageNum;
+    }
+    texGenFlag = J3DMaterialFactory_newTexGenNum(factory, idx) > 4 ? 0 : flags & 0x0C000000;
     colorFlag = flags & 0xC0000000;
     peFlag = flags & 0x30000000;
     indFlag = (flags & 0x01000000) ? 1 : 0;
@@ -4029,6 +4038,39 @@ void fn_800CC5A4(void) {
 void fn_800CC5A8(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFileHeader* file) {
+    J3DMaterialTable* table = (J3DMaterialTable*)fn_80084370(sizeof(J3DMaterialTable));
+    if (table != 0) {
+        table = fn_800DFA04(table);
+    }
+    self->mpMaterialTable = table;
+    fn_800DF9DC(self->mpMaterialTable);
+
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    for (u32 i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'MAT3':
+                self->readMaterialTable((const J3DMaterialBlock*)block, 0x51100000);
+                break;
+            case 'MAT2':
+                self->readMaterialTable_v21((const J3DMaterialBlock*)block, 0x51100000);
+                break;
+            case 'TEX1':
+                fn_800CDAC0(self, (const J3DTextureBlock*)block);
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+
+    if (self->mpMaterialTable->mTexture == 0) {
+        self->mpMaterialTable->mTexture = new J3DTexture(0, 0);
+    }
+    return self->mpMaterialTable;
+}
+#pragma cplusplus reset
 
 void fn_800CC6F4(void) {
 

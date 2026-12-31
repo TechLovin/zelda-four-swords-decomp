@@ -36,12 +36,72 @@ typedef struct UnkStruct_8053AB10_24 {
     /* 0x7FC */ Vec3f unk_0x7FC;
 } UnkStruct_8053AB10_24;
 
+typedef struct UnkStruct_8053AB10_2C {
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ u8 r;
+    /* 0x5 */ u8 g;
+    /* 0x6 */ u8 b;
+    /* 0x7 */ u8 a;
+} UnkStruct_8053AB10_2C;
+
 typedef struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x24];
     /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
-    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x28 */ u8 unk_0x28[0x4];
+    /* 0x2C */ UnkStruct_8053AB10_2C* unk_0x2C;
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
 } UnkStruct_8053AB10;
+
+typedef struct UnkActor_8017E640 {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ void* unk_0x04;
+    /* 0x008 */ u8 unk_0x08[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x18[0x48];
+    /* 0x060 */ f32 unk_0x60;
+    /* 0x064 */ f32 unk_0x64;
+    /* 0x068 */ f32 unk_0x68;
+    /* 0x06C */ f32 unk_0x6C;
+    /* 0x070 */ u8 unk_0x70[0x10];
+    /* 0x080 */ f32 unk_0x80;
+    /* 0x084 */ f32 unk_0x84;
+    /* 0x088 */ f32 unk_0x88;
+    /* 0x08C */ f32 unk_0x8C;
+    /* 0x090 */ u32 unk_0x90;
+    /* 0x094 */ s16 unk_0x94;
+    /* 0x096 */ u8 unk_0x96[0x72];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ u8 unk_0x10C[0x8];
+    /* 0x114 */ s32 unk_0x114;
+    /* 0x118 */ s32 unk_0x118;
+    /* 0x11C */ u8 unk_0x11C;
+    /* 0x11D */ u8 unk_0x11D[0x79];
+    /* 0x196 */ u8 unk_0x196;
+    /* 0x197 */ u8 unk_0x197[0x99];
+    /* 0x230 */ s32 unk_0x230;
+    /* 0x234 */ s32 unk_0x234[6];
+    /* 0x24C */ s32 unk_0x24C[7];
+    /* 0x268 */ s32 unk_0x268;
+    /* 0x26C */ s32 unk_0x26C;
+    /* 0x270 */ s32 unk_0x270;
+    /* 0x274 */ s32 unk_0x274;
+    /* 0x278 */ s32 unk_0x278;
+    /* 0x27C */ s32 unk_0x27C;
+    /* 0x280 */ f32 unk_0x280;
+    /* 0x284 */ f32 unk_0x284;
+    /* 0x288 */ f32 unk_0x288;
+    /* 0x28C */ f32 unk_0x28C;
+    /* 0x290 */ f32 unk_0x290;
+    /* 0x294 */ Vec3f unk_0x294;
+    /* 0x2A0 */ Vec3f unk_0x2A0;
+    /* 0x2AC */ Vec3f unk_0x2AC;
+    /* 0x2B8 */ s16 unk_0x2B8;
+    /* 0x2BA */ u8 unk_0x2BA;
+    /* 0x2BB */ u8 unk_0x2BB;
+    /* 0x2BC */ UnkStruct_8017EAB4* unk_0x2BC[4];
+    /* 0x2CC */ UnkStruct_8017EAB4* unk_0x2CC[4];
+    /* 0x2DC */ UnkStruct_8017EAB4* unk_0x2DC;
+} UnkActor_8017E640;
 
 typedef struct UnkRect_8017EB94 {
     /* 0x0 */ f32 x0;
@@ -102,12 +162,12 @@ BOOL fn_8017EB44(const Vec3f* __restrict pos) {
     UnkStruct_8053AB10_24* obj = lbl_8053AB10->unk_0x24;
 
     if (obj->unk_0x7F5 == 0) {
-        u8 started;
+        u8 start = TRUE;
         f32 x;
         f32 y;
         f32 z;
 
-        obj->unk_0x7F4 = started = TRUE;
+        obj->unk_0x7F4 = start;
         x = pos->x;
         obj->unk_0x7F8 = 4;
         y = pos->y;
@@ -116,13 +176,13 @@ BOOL fn_8017EB44(const Vec3f* __restrict pos) {
         obj->unk_0x7FC.y = y;
         obj->unk_0x7FC.z = z;
         obj->unk_0x7F6 = result;
-        result = started;
+        result = start;
     }
     return result;
 }
 
 #pragma exceptions on
-BOOL fn_8017EB94(const UnkRect_8017EB94* rect) {
+BOOL fn_8017EB94(const UnkRect_8017EB94* __restrict rect) {
     UnkStruct_8053AB10_24* obj = lbl_8053AB10->unk_0x24;
     BOOL result = FALSE;
     Vec3f end;

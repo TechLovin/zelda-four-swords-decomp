@@ -107,7 +107,21 @@ JKRADCommand* fn_8007EF58(JKRADCommand* command);                // JKRDvdAramRi
 BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking);     // JKRDvdAramRipper::syncAram
 JKRADCommand* fn_8007F404(JKRADCommand* self);                   // JKRADCommand::JKRADCommand
 JKRADCommand* fn_8007F444(JKRADCommand* self, s16 shouldDelete); // JKRADCommand::~JKRADCommand
+JKRDvdFile* fn_8007E7E0(JKRDvdFile* self);                       // JKRDvdFile::JKRDvdFile
+JKRDvdFile* fn_8007E904(JKRDvdFile* self, s16 shouldDelete);     // JKRDvdFile::~JKRDvdFile
+u8 fn_8007EA84(JKRDvdFile* self, s32 entryNum);                  // JKRDvdFile::open
+void* fn_8007EE08(JKRDvdFile* file, u32 address, s32 expandSwitch, u32 offset, u32 maxSize,
+                  u32* returnSize); // JKRDvdAramRipper::loadToAram
 }
+
+/* A JKRDvdFile on the stack. */
+class JKRLocalDvdFile {
+public:
+    JKRLocalDvdFile() { fn_8007E7E0(&mFile); }
+    ~JKRLocalDvdFile() { fn_8007E904(&mFile, -1); }
+
+    /* 0x00 */ JKRDvdFile mFile;
+};
 #pragma cplusplus reset
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);

@@ -1007,7 +1007,9 @@ typedef struct GXData {
     /* 0x510 */ f32 zScale;
     /* 0x514 */ u32 tImage0[8];
     /* 0x534 */ u32 tMode0[8];
-    /* 0x554 */ u8 unk_0x554[0x5AB - 0x554];
+    /* 0x554 */ u8 unk_0x554[0x5A9 - 0x554];
+    /* 0x5A9 */ u8 dlSaveContext;
+    /* 0x5AA */ u8 abtWaitPECopy;
     /* 0x5AB */ u8 dirtyVAT;
     /* 0x5AC */ u32 dirtyState;
 } GXData;

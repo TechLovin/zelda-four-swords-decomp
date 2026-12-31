@@ -65,3 +65,11 @@ void fn_8003B400(JAU_JASInitializer* self) {
     self->unk_0x20 = 0;
     self->unk_0x30 = 0;
 }
+
+void fn_8003B5FC(JAU_JAIInitializer* self) {
+    self->unk_0x0 = 100;
+    self->unk_0x4 = 4;
+    self->unk_0x8 = 2;
+    self->unk_0xC = 16;
+}
+

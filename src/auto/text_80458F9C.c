@@ -18,3 +18,14 @@ typedef struct UnkStruct_80458F9C {
 } UnkStruct_80458F9C;
 
 void fn_800256C8(JAISound* self, u32 fadeCount); /* JAISound::stop */
+
+void fn_80458F9C(UnkStruct_80458F9C* self, u32 fadeCount) {
+    if (self->mSound != NULL) {
+        fn_800256C8(self->mSound, fadeCount);
+    }
+    self->unk_0x68 = 0;
+    self->unk_0x64 = -1;
+    self->unk_0x58 = 0;
+    self->unk_0x5C = 0;
+    self->unk_0x60 = 0;
+}

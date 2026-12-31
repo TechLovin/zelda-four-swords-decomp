@@ -79,3 +79,12 @@ void fn_80026304(JAISoundParamsMove* self, f32 value, u32 count) {
     }
 }
 
+void fn_8002635C(JAISoundParamsMove* self, f32 value, u32 count) {
+    if (count == 0) {
+        self->mParams.mFxMix = value;
+        self->mFxMix.mCount = 0;
+    } else {
+        JAISoundParamTransition_set(&self->mFxMix, value, self->mParams.mFxMix, count);
+    }
+}
+

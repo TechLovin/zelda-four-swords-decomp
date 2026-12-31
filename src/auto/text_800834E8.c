@@ -383,7 +383,7 @@ s32 fn_8008521C(JKRSolidHeap* self) {
 
     fn_80043568(&self->mMutex);
     result = TRUE;
-    totalSize = self->mFreeSize + (((u32)self->mSolidHead - (u32)self->mStart) + ((u32)self->mEnd - (u32)self->mSolidTail));
+    totalSize = ((u32)self->mSolidHead - (u32)self->mStart) + ((u32)self->mEnd - (u32)self->mSolidTail) + self->mFreeSize;
     if (totalSize != self->mSize) {
         result = FALSE;
         fn_800890B0(lbl_8045E7A0, self->mSize, totalSize);

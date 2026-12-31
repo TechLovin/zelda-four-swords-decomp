@@ -1,7 +1,8 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
 
-/* JSystem's J2D code, written in C: the class layouts below are its members. */
+/* JSystem's J2D code. The original is C++: its virtual calls and classes don't match as plain C. */
+#pragma cplusplus on
 typedef struct ResTIMG ResTIMG;
 typedef struct JUTPalette JUTPalette;
 typedef struct JUTTexture JUTTexture;

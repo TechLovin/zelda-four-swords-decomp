@@ -242,45 +242,73 @@ void fn_80085CB8(JKRUnitHeap* self) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
-    u32 wordCount;
-    u32 used;
-    u32* word;
-    s32 i;
-    s32 bit;
+s32 fn_80085F0C(void *arg0, s32 arg1) {
+    s32 var_ctr;
+    s32 var_ctr_2;
+    s32 var_r6;
+    s32 var_r8;
+    s32 var_r9;
+    u32 *var_r7;
+    u32 *var_r7_2;
+    u32 temp_r5;
+    u32 temp_r5_2;
+    u32 temp_r6;
+    u32 var_r8_2;
 
-    if (direction >= 0) {
-        word = (u32*)self->mBitmap;
-        wordCount = (self->mUnitCount + 31) / 32;
-        for (i = 0; i < wordCount; i++, word++) {
-            used = *word;
-            /* only skips the word when its first 16 units are free: 0xFFFFFFFF was probably meant */
-            if (used != 0xFFFF) {
-                for (bit = 0; bit < 32; bit++) {
-                    if ((used & (0x80000000 >> bit)) == 0) {
-                        return bit + i * 32;
-                    }
-                }
-            }
+    if (arg1 >= 0) {
+        var_r8_2 = 0;
+        var_r7 = M2C_FIELD(arg0, u32 **, 0x78);
+loop_8:
+        if (var_r8_2 >= (u32) ((u32) (M2C_FIELD(arg0, s32 *, 0x70) + 0x1F) >> 5U)) {
+            /* Duplicate return node #18. Try simplifying control flow for better match */
+            return -1;
         }
-    } else {
-        word = (u32*)self->mBitmap;
-        i = (self->mUnitCount + 31) / 32;
-        word += i;
-        word--;
-        i--;
-        for (; i >= 0; i--, word--) {
-            used = *word;
-            if (used != 0xFFFF) {
-                for (bit = 31; bit >= 0; bit--) {
-                    if ((used & (0x80000000 >> bit)) == 0) {
-                        return bit + i * 32;
-                    }
-                }
+        temp_r6 = *var_r7;
+        if (temp_r6 != -1U) {
+            var_r9 = 0;
+            var_ctr = 0x20;
+loop_4:
+            if (!(temp_r6 & (0x80000000U >> var_r9))) {
+                return var_r9 + (var_r8_2 << 5);
             }
+            var_r9 += 1;
+            var_ctr -= 1;
+            if (var_ctr == 0) {
+                goto block_7;
+            }
+            goto loop_4;
         }
+block_7:
+        var_r8_2 += 1;
+        var_r7 += 4;
+        goto loop_8;
     }
-    return -1;
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x70) + 0x1F;
+    var_r7_2 = M2C_FIELD(arg0, u32 **, 0x78) + (((temp_r5 >> 3U) & 0x1FFFFFFC) - 4);
+    var_r6 = (temp_r5 >> 5U) - 1;
+loop_17:
+    if (var_r6 < 0) {
+        return -1;
+    }
+    temp_r5_2 = *var_r7_2;
+    if (temp_r5_2 != -1U) {
+        var_r8 = 0x1F;
+        var_ctr_2 = 0x20;
+loop_13:
+        if (!(temp_r5_2 & (0x80000000U >> var_r8))) {
+            return var_r8 + (var_r6 << 5);
+        }
+        var_r8 -= 1;
+        var_ctr_2 -= 1;
+        if (var_ctr_2 == 0) {
+            goto block_16;
+        }
+        goto loop_13;
+    }
+block_16:
+    var_r6 -= 1;
+    var_r7_2 -= 4;
+    goto loop_17;
 }
 #pragma cplusplus reset
 s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {

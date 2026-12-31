@@ -49,6 +49,19 @@ HandlerTable* fn_8002E218(HandlerTable* self) {
     return self;
 }
 
+s32 fn_8002E270(HandlerTable* self, s32 index, s32 arg2, s32 arg3, s32 arg4) {
+    Handler* handler = fn_8002E2F0(self, index);
+
+    if (handler == NULL) {
+        return 0;
+    }
+    return handler->vtable->unk_0x0C(handler, arg2, arg3, arg4);
+}
+
+void fn_8002E2E0(HandlerTable* self, s32 index, Handler* handler) {
+    self->handlers[index] = handler;
+}
+
 void dtor_80084580(void* ptr);
 UnkStruct_8002E200* fn_8002E200(s32 arg0);
 void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);

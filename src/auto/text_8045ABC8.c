@@ -7,6 +7,8 @@
 #pragma exceptions on
 
 struct JAISoundID {
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
     union {
         /* 0x0 */ u32 mId;
         struct {
@@ -50,3 +52,38 @@ public:
     /* 0x4 */ u8 unk_0x4[0x8];
     /* 0xC */ JAUSoundTable* mSoundTable;
 };
+
+extern "C" u16 fn_8045ABC8(const UnkSoundInfo_8045ABC8* self, JAISoundID id) {
+    JAUSoundTableItem* item = fn_8003C484(self->mSoundTable, id);
+    u8 typeID = fn_8003C358(self->mSoundTable, id);
+
+    if (item != NULL) {
+        switch (typeID) {
+        case 0x10: {
+            u16 flags = 0xF0;
+            u32 swBit = self->getSwBit(id);
+
+            if (!(swBit & 0x1)) {
+                flags = 0x8F0;
+            }
+            if (!(swBit & 0x2)) {
+                flags += 0x400;
+            }
+            if (!(swBit & 0x4)) {
+                flags += 0x200;
+            }
+            if (swBit & 0x20) {
+                flags += 0x100;
+            }
+            if (swBit & 0x800000) {
+                flags += 0x1;
+            }
+            if (id.mBytes.mGroup == 6) {
+                flags &= 0xFF7F;
+            }
+            return flags;
+        }
+        }
+    }
+    return 0xFFFF;
+}

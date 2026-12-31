@@ -1114,6 +1114,23 @@ extern "C" bool fn_8009AA20(J2DPicture* __restrict self, const JUTColor* __restr
     self->mBlack = *black;
     return true;
 }
+
+/* J2DPicture::setBlackWhite */
+extern "C" bool fn_8009AA70(J2DPicture* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
+    self->mBlack = *black;
+    self->mWhite = *white;
+    return true;
+}
+
+/* J2DPicture::getBlack */
+extern "C" JUTColor fn_8009AAB8(const J2DPicture* self) {
+    return self->mBlack;
+}
+
+/* J2DPicture::getWhite */
+extern "C" JUTColor fn_8009AAC4(const J2DPicture* self) {
+    return self->mWhite;
+}
 #pragma cplusplus reset
 
 s32 fn_8009AAD0(void) {

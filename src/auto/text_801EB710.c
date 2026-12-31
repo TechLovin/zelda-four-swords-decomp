@@ -72,63 +72,10 @@ static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
     *outY = rotatedY;
 }
 
-static inline void startEffect(UnkEffect** effect, s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, u8 alpha, f32 scale) {
-    if (*effect == NULL) {
-        *effect = fn_8013CC50(layer, pos, id, arg3, arg4, NULL, NULL, 1, scale);
-        if (*effect != NULL) {
-            (*effect)->mAlpha = alpha;
-        }
-    }
-}
-
-static inline void createEffectAt(UnkStruct_801EB950* self, s32 i, s32 layer, f32 x, f32 y, f32 z, u8 alpha) {
-    Vec3f effectPos;
-    f32 offsetX;
-    f32 offsetY;
-
-    rotate(&offsetX, &offsetY, lbl_8053F678, lbl_8053F698, -getAngle(self, i));
-    effectPos.z = z;
-    effectPos.y = y + offsetY;
-    effectPos.x = x + offsetX;
-
-    startEffect(&self->mEffects[i], layer, &effectPos, i + 0x233, self->unk_0x0C, self->unk_0x10, alpha, lbl_8053F67C);
-    if (i == 0) {
-        startEffect(&self->mCenterEffect, layer, &effectPos, 0x23A, self->unk_0x0C, self->unk_0x10, alpha, lbl_8053F67C);
-    }
-}
-
-static inline void createEffects(UnkStruct_801EB950* self, s32 layer, f32 x, f32 y, f32 z, u8 alpha) {
-    f32 offsetX = lbl_8053F678;
-    f32 offsetY = lbl_8053F698;
-    s32 i;
-
-    for (i = 0; i < 7; i++) {
-        s16 angle = -getAngle(self, i);
-        f32 sin = sinShort(angle);
-        f32 cos = cosShort(angle);
-        f32 rotatedY;
-        f32 rotatedX;
-        Vec3f effectPos;
-
-        rotatedX = offsetX * cos - offsetY * sin;
-        rotatedY = offsetX * sin + offsetY * cos;
-        effectPos.x = x + rotatedX;
-        effectPos.y = y + rotatedY;
-        effectPos.z = z;
-
-        if (self->mEffects[i] == NULL) {
-            self->mEffects[i] = createEffect(layer, &effectPos, i + 0x233, self->unk_0x0C, self->unk_0x10);
-            if (self->mEffects[i] != NULL) {
-                self->mEffects[i]->mAlpha = alpha;
-            }
-        }
-        if (i == 0 && self->mCenterEffect == NULL) {
-            self->mCenterEffect = createEffect(layer, &effectPos, 0x23A, self->unk_0x0C, self->unk_0x10);
-            if (self->mCenterEffect != NULL) {
-                self->mCenterEffect->mAlpha = alpha;
-            }
-        }
-    }
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
 }
 
 static inline UnkEffect* spawnEffect(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, f32 scale) {
@@ -171,11 +118,14 @@ extern "C" const f32 lbl_8053F678; /* 0.0f */
 extern "C" const f32 lbl_8053F67C; /* 1.0f */
 extern "C" const f32 lbl_8053F698; /* 14.0f */
 extern "C" UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
-extern "C" void fn_801EB710(UnkStruct_801EB950* __restrict self, s32 layer, const Vec3f* pos) {
-    f32 x = pos->x;
-    f32 y = pos->y;
-    f32 z = pos->z;
+extern "C" void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos) {
+    f32 z;
+    f32 y;
+    f32 x;
 
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
     self->mPos.x = x;
     self->mPos.y = y;
     self->mPos.z = z;

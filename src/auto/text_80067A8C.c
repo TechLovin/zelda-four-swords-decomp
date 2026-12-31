@@ -3488,7 +3488,7 @@ extern "C" const char* fn_80078744(TSequenceProcessor* self) {
 
 #pragma cplusplus on
 extern "C" const char* fn_800787A8(const TSequenceProcessor* self, u32 index) {
-    const TResource* resource = (const TResource*)self->unk_0x04[1];
+    const TResource* resource = self->getResourceCache();
 
     return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,
                                        ((const u16*)self->mJumpTarget)[index]);

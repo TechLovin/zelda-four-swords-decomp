@@ -21,3 +21,17 @@ extern void* lbl_8053AF80;
 
 u32 fn_80044B94(void);
 void fn_804594E4(void* arg0, s32 arg1);
+
+UnkStruct_804429B4* fn_804429B4(UnkStruct_804429B4* self) {
+    self->vtable = lbl_804B1A38;
+    lbl_8053ADD8 = self;
+    self->unk_0x04 = 0;
+    if (fn_80044B94() == 0) {
+        fn_804594E4(lbl_8053AF80, 0);
+        lbl_80529DEC.unk_0x245 = 0;
+    } else {
+        fn_804594E4(lbl_8053AF80, 1);
+        lbl_80529DEC.unk_0x245 = 1;
+    }
+    return self;
+}

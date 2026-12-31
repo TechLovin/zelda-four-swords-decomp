@@ -122,3 +122,11 @@ public:
     /* 0x1224 */ s32 mTurn;
 };
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" u32 fn_80246B10(UnkPlayer* self, u32 mask) {
+    return !self->isInputEnabled() ? 0 : fn_80309D24(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), mask);
+}
+#pragma cplusplus reset

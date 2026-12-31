@@ -634,7 +634,7 @@ extern u8 fn_8004F8F8(void);         // AIGetStreamVolRight
 extern void fn_8004FBF4(void);       // __AI_SRC_INIT
 
 // ARAM library (names after the Dolphin SDK's ar.c)
-struct OSContext;
+extern void fn_8005007C(s16 interrupt, OSContext* context); // __ARHandler
 extern const char* lbl_80539CA0;     // __ARVersion
 extern void (*lbl_8053A638)(void);   // __AR_Callback
 extern u32 lbl_8053A648;             // __AR_StackPointer

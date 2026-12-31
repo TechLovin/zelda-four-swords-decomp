@@ -39,12 +39,6 @@ typedef struct UnkActor {
     /* 0x270 */ UnkAnim mAnim;
 } UnkActor;
 
-extern const f32 lbl_8053FB48; /* 1.0f */
-extern const f32 lbl_8053FB54; /* 0.0f */
-extern const f32 lbl_8053FB58; /* -1.0f */
-extern const f32 lbl_8053FB5C; /* 8.0f */
-extern const f32 lbl_8053FB60; /* -8.0f */
-
 void fn_801CE4BC(UnkActor* self);
 u8 fn_801D217C(UnkAnim* anim);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);

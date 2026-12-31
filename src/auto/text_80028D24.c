@@ -106,6 +106,19 @@ s32 fn_80028DA0(s32 *arg0) {
     return *arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80028DA8(s32 index, const char* name) {
+    if (index < 16) {
+        JASProbe* probe = lbl_8052E1A8[index];
+        if (probe != NULL) {
+            JASCriticalSection cs;
+            probe->mName = name;
+            probe->mStartTime = OSGetTime();
+        }
+    }
+}
+#pragma cplusplus reset
+
 JASThread* fn_8002917C(JASThread* self, s32 priority, s32 messageCount, u32 stackSize) {
     fn_8008552C(self, lbl_8053A2C0, stackSize, messageCount, priority);
     self->vtable = lbl_80491898;
@@ -160,5 +173,22 @@ s32 fn_8002A200(void) {
 
 s32 fn_8002A20C(void) {
     return lbl_80539BCC * 0x50;
+}
+
+void fn_8002A218(s16* buffer, u32 count, JASMixCallback callback) {
+    s16* src;
+    u32 i;
+
+    fn_80028DA8(5, lbl_8045CB0C);
+    src = callback(count);
+    if (src != NULL) {
+        fn_80028E14(5);
+        for (i = count; i != 0; i--) {
+            buffer[0] = fn_80027E9C(buffer[0] + src[0]);
+            buffer[1] = fn_80027E9C(buffer[1] + src[0]);
+            buffer += 2;
+            src++;
+        }
+    }
 }
 

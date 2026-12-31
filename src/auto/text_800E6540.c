@@ -576,6 +576,15 @@ void fn_800E6D8C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mClrKeyFrame = frame % maxFrm;
 }
 
+void fn_800E6DC8(JPAEmitterWorkData* work) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    s32 div = work->mEmitter->mTick / maxFrm;
+    s32 mod = work->mEmitter->mTick % maxFrm;
+
+    work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
@@ -1268,8 +1277,9 @@ void fn_800F059C(void) {
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
     u16 i;
     for (i = 0; i < self->mResRegNum; i++) {
-        if (userIndex == self->mResources[i]->mUsrIdx) {
-            return self->mResources[i];
+        JPAResource* resource = self->mResources[i];
+        if (userIndex == resource->mUsrIdx) {
+            return resource;
         }
     }
     return NULL;

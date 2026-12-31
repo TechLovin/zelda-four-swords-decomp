@@ -1848,6 +1848,65 @@ void fn_8006C628(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
+void fn_8006D4FC(void* table_base, u32 num_members, u32 member_size, int (*compare_members)(const void*, const void*)) {
+    u32 l, r, j;
+    char* lp;
+    char* rp;
+    char* ip;
+    char* jp;
+    char* kp;
+
+    if (num_members < 2) {
+        return;
+    }
+
+    r = num_members;
+    l = (r / 2) + 1;
+
+    lp = table_ptr(l);
+    rp = table_ptr(r);
+
+    for (;;) {
+        if (l > 1) {
+            l--;
+            lp -= member_size;
+        } else {
+            swap(lp, rp, member_size);
+
+            if (--r == 1) {
+                return;
+            }
+
+            rp -= member_size;
+        }
+
+        j = l;
+        jp = table_ptr(j);
+
+        while (j * 2 <= r) {
+            j *= 2;
+
+            ip = jp;
+            jp = table_ptr(j);
+
+            if (j < r) {
+                kp = jp + member_size;
+
+                if (compare_members(jp, kp) < 0) {
+                    j++;
+                    jp = kp;
+                }
+            }
+
+            if (compare_members(ip, jp) < 0) {
+                swap(ip, jp, member_size);
+            } else {
+                break;
+            }
+        }
+    }
+}
+
 int fn_8006D668(void* ctrl, int ch, int action) {
     __InStrCtrl* isc = ctrl;
     char ret;
@@ -3012,6 +3071,50 @@ EXICallback fn_80072384(s32 chan, EXICallback exiCallback) {
     OSRestoreInterrupts(enabled);
     return prev;
 }
+
+#pragma use_lmw_stmw on
+BOOL __EXIProbe(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL rc;
+    BOOL enabled;
+    u32 cpr;
+    s32 t;
+
+    if (chan == 2) {
+        return TRUE;
+    }
+
+    rc = TRUE;
+    enabled = OSDisableInterrupts();
+    cpr = __EXIRegs[chan * 5];
+    if (!(exi->state & EXI_STATE_ATTACHED)) {
+        if (cpr & 0x800) {
+            EXIClearInterrupts(chan, FALSE, FALSE, TRUE);
+            exi->idTime = 0;
+            ((s32*)0x800030C0)[chan] = 0;
+        }
+        if (cpr & 0x1000) {
+            t = (s32)(OSTicksToMilliseconds(OSGetTime()) / 100) + 1;
+            if (((s32*)0x800030C0)[chan] == 0) {
+                ((s32*)0x800030C0)[chan] = t;
+            }
+            if (t - ((s32*)0x800030C0)[chan] < 3) {
+                rc = FALSE;
+            }
+        } else {
+            exi->idTime = 0;
+            ((s32*)0x800030C0)[chan] = 0;
+            rc = FALSE;
+        }
+    } else if (!(cpr & 0x1000) || (cpr & 0x800)) {
+        exi->idTime = 0;
+        ((s32*)0x800030C0)[chan] = 0;
+        rc = FALSE;
+    }
+    OSRestoreInterrupts(enabled);
+    return rc;
+}
+#pragma use_lmw_stmw reset
 
 BOOL fn_80072574(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];

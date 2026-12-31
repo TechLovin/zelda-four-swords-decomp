@@ -21,3 +21,8 @@ typedef struct UnkObject {
 
 void fn_80221210(UnkObject* self);
 void fn_800F802C(UnkHitCircle* self);
+
+void fn_80221C18(UnkObject* self) {
+    fn_80221210(self);
+    fn_800F802C(&self->unk_0x2BC);
+}

@@ -962,6 +962,25 @@ void fn_800DD9B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
 }
 
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DPEBlock {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+};
+
+extern "C" void fn_800DDA1C(J3DPEBlock* self, u32 flags) {
+    if (flags & 0x20000000) {
+        self->unkVirtual_0x1C();
+    }
+}
+#pragma cplusplus reset
+
 u32 fn_800DDA50(void) {
     return 'PEFG';
 }

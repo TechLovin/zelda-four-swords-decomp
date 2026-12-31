@@ -269,7 +269,10 @@ typedef struct JAUSection {
     /* 0x30 */ JAUSectionHeap* mSectionHeap;
     /* 0x34 */ JAUBankTableLink* mBuildingBankTable;
     /* 0x38 */ JAUDynamicSeqDataMgr mSeqDataMgr;
-    /* 0x60 */ u8 unk_0x60[0xB8 - 0x60];
+    /* 0x60 */ u8 unk_0x60[0xC];
+    /* 0x6C */ BitSet256 mRegisteredWaveBanks;
+    /* 0x8C */ u8 unk_0x8C[0x20];
+    /* 0xAC */ JSUPtrList mBankTables; /* JAUBankTableDictionary */
     /* 0xB8 */ struct JAUSeqDataMgr_SeqCollection* mSeqCollection;
     /* 0xBC */ const void* mBst;
     /* 0xC0 */ const void* mBstn;

@@ -807,7 +807,7 @@ extern "C" bool fn_800954B4(J2DPane* self, J2DPane* child) {
         return false;
     }
     J2DPane* parent = fn_80096668(child);
-    bool result = fn_80086F58(&self->mPaneTree, &child->mPaneTree);
+    bool result = self->mPaneTree.appendChild(&child->mPaneTree);
     if (result && parent == 0) {
         child->add(self->mBounds.i.x, self->mBounds.i.y);
         child->calcMtx();

@@ -25,15 +25,18 @@ void* fn_801F5AE0(void* self); /* base constructor */
 void* fn_80084370(u32 size);   /* operator new */
 void fn_8031709C(UnkStruct_8031709C* self);
 
-UnkClass_8037CE00* fn_8037CE00(UnkClass_8037CE00* self) {
-    UnkStruct_8031709C* obj;
+static inline UnkStruct_8031709C* UnkStruct_8031709C_new(void) {
+    UnkStruct_8031709C* obj = fn_80084370(sizeof(UnkStruct_8031709C));
 
-    fn_801F5AE0(self);
-    self->vtable = lbl_804AEED0;
-    obj = fn_80084370(sizeof(UnkStruct_8031709C));
     if (obj != NULL) {
         fn_8031709C(obj);
     }
-    self->unk_0x274 = obj;
+    return obj;
+}
+
+UnkClass_8037CE00* fn_8037CE00(UnkClass_8037CE00* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804AEED0;
+    self->unk_0x274 = UnkStruct_8031709C_new();
     return self;
 }

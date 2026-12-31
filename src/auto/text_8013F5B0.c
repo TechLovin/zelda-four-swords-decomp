@@ -87,8 +87,7 @@ static inline void Vec3f_copy(const Vec3f* src, Vec3f* dst) {
 }
 
 static inline void Vec3f_scale(Vec3f* v, f32 scale) {
-    v->x *= scale;
-    v->y *= scale;
+    *(__vec2x32float__*)&v->x = *(__vec2x32float__*)&v->x * scale;
     v->z *= scale;
 }
 
@@ -112,7 +111,7 @@ void fn_8013F5B0(void* unused, UnkStruct_8013F5B0* arg1) {
     Mtx_copy(model->unk_0x184, mtx);
     fn_80046D7C(tmp, lbl_8053CE04, lbl_8053CE20, lbl_8053CE20);
     fn_800468F8(mtx, tmp, mtx);
-    pos = arg1->unk_0xA4;
+    Vec3f_copy(&arg1->unk_0xA4, &pos);
     Vec3f_scale(&pos, lbl_8053CE24);
     pos.x = lbl_8053CE00;
     fn_80046CFC(tmp, pos.x, pos.y, pos.z);

@@ -30,3 +30,10 @@ UnkStruct_802D6A9C* fn_802D6A9C(void);
 void fn_801F3668(UnkActor* self);
 }
 
+extern "C" void fn_802BA0AC(UnkActor* self) {
+    if (fn_802D6A9C()->unk_0x131DE != 0) {
+        self->unkVirtual_0x30(0xFF, 1);
+        fn_801F3668(self);
+    }
+}
+#pragma cplusplus reset

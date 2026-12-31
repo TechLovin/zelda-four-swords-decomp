@@ -64,17 +64,21 @@ u8 fn_80390BA8(UnkStruct_80390B64* self) {
 }
 
 u32 fn_80390BDC(UnkStruct_80390B64* self) {
+    UnkSubStruct_80390B64* sub;
+
     if (self->mState == 5) {
-        if (self->unk_0x4C->unk_0x150 != 0) {
-            self->unk_0x4C->unk_0x150--;
+        sub = self->unk_0x4C;
+        if (sub->unk_0x150 != 0) {
+            sub->unk_0x150--;
         }
-        return self->unk_0x4C->unk_0x150;
+        return sub->unk_0x150;
     }
     if (self->mState == 8) {
-        if (self->unk_0x48->unk_0x150 != 0) {
-            self->unk_0x48->unk_0x150--;
+        sub = self->unk_0x48;
+        if (sub->unk_0x150 != 0) {
+            sub->unk_0x150--;
         }
-        return self->unk_0x48->unk_0x150;
+        return sub->unk_0x150;
     }
     return 0;
 }

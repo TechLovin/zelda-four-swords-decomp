@@ -15,3 +15,10 @@ typedef struct UnkActor {
 extern const f32 lbl_805405B4;
 extern const f32 lbl_8054061C;
 
+void fn_80291B64(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x458 = 0;
+    actor->unk_0x344 = lbl_805405B4;
+    actor->unk_0x348 = lbl_805405B4;
+    actor->unk_0x34C = lbl_8054061C;
+}

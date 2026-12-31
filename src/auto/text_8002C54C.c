@@ -307,6 +307,20 @@ void fn_8002D434(JASDspTChannel* self) {
     self->mIirFilterParams[4] = 0;
 }
 
+void fn_8002D48C(JASDspTChannel* self, u16 mode) {
+    u8 type = mode & 0x20;
+    u8 value = mode & 0x1F;
+
+    if (type) {
+        if (value > 0x14) {
+            value = 0x14;
+        }
+    } else if (value > 0x18) {
+        value = 0x18;
+    }
+    self->mFilterMode = type + value;
+}
+
 void fn_8002D4C4(JASDspTChannel* self, s16* params) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -355,13 +369,16 @@ void fn_8002D604(JASLfo* self) {
 }
 
 f32 fn_8002D634(JASLfo* self) {
+    f32 value;
+
     if (self->mDelayCounter != 0) {
         return lbl_8053B138;
     }
     if (lbl_8053B138 == self->mDepth) {
         return lbl_8053B138;
     }
-    return self->mDepth * JASLfo_sin(self->mPhase);
+    value = JASLfo_sin(self->mPhase);
+    return self->mDepth * value;
 }
 
 void fn_8002D6C8(JASLfo* self, f32 delta) {
@@ -369,9 +386,9 @@ void fn_8002D6C8(JASLfo* self, f32 delta) {
         self->mDelayCounter--;
         return;
     }
-    self->mPhase += delta * (lbl_8053B148 * self->mPitch);
+    self->mPhase = self->mPhase + delta * (lbl_8053B148 * self->mPitch);
     if (self->mPhase >= lbl_8053B13C) {
-        self->mPhase -= lbl_8053B13C;
+        self->mPhase = self->mPhase - lbl_8053B13C;
     }
 }
 

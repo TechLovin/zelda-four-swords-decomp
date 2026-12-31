@@ -42,32 +42,31 @@ static inline void deleteEmitter(JPABaseEmitter** emitter) {
 
 UnkActor_80366D44* fn_80366D44(UnkActor_80366D44* self, s16 shouldDelete) {
     s32 i;
-    JPAEmitterManager* manager;
 
     if (self != NULL) {
         self->vtable = lbl_804ADF28;
         if (self->unk_0x234 == 3) {
             if (self->unk_0x300 != NULL) {
-                manager = fn_8013C824()->mEmitterManager;
-                fn_800EC240(manager, self->unk_0x300);
+                UnkStruct_8013C824* particle = fn_8013C824();
+                fn_800EC240(particle->mEmitterManager, self->unk_0x300);
                 self->unk_0x300 = NULL;
             }
         }
         if (self->unk_0x234 == 0x10) {
             if (self->unk_0x304 != NULL) {
-                manager = fn_8013C824()->mEmitterManager;
-                fn_800EC240(manager, self->unk_0x304);
+                UnkStruct_8013C824* particle = fn_8013C824();
+                fn_800EC240(particle->mEmitterManager, self->unk_0x304);
                 self->unk_0x304 = NULL;
             }
             if (self->unk_0x308 != NULL) {
-                manager = fn_8013C824()->mEmitterManager;
-                fn_800EC240(manager, self->unk_0x308);
+                UnkStruct_8013C824* particle = fn_8013C824();
+                fn_800EC240(particle->mEmitterManager, self->unk_0x308);
                 self->unk_0x308 = NULL;
             }
             for (i = 0; i < 4; i++) {
                 if (self->unk_0x30C[i] != NULL) {
-                    manager = fn_8013C824()->mEmitterManager;
-                    fn_800EC240(manager, self->unk_0x30C[i]);
+                    UnkStruct_8013C824* particle = fn_8013C824();
+                    fn_800EC240(particle->mEmitterManager, self->unk_0x30C[i]);
                     self->unk_0x30C[i] = NULL;
                 }
             }

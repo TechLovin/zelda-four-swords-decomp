@@ -220,6 +220,56 @@ extern u8 lbl_80497DF0[]; /* __lower_map */
 /* GBA (Dolphin SDK; names after the SDK's) */
 typedef void (*GBACallback)(s32 chan, s32 ret);
 
+typedef void (*DSPCallback)(void* task);
+
+typedef struct DSPTaskInfo {
+    /* 0x00 */ volatile u32 state;
+    /* 0x04 */ volatile u32 priority;
+    /* 0x08 */ volatile u32 flags;
+    /* 0x0C */ u16* iram_mmem_addr;
+    /* 0x10 */ u32 iram_length;
+    /* 0x14 */ u32 iram_addr;
+    /* 0x18 */ u16* dram_mmem_addr;
+    /* 0x1C */ u32 dram_length;
+    /* 0x20 */ u32 dram_addr;
+    /* 0x24 */ u16 dsp_init_vector;
+    /* 0x26 */ u16 dsp_resume_vector;
+    /* 0x28 */ DSPCallback init_cb;
+    /* 0x2C */ DSPCallback res_cb;
+    /* 0x30 */ DSPCallback done_cb;
+    /* 0x34 */ DSPCallback req_cb;
+    /* 0x38 */ struct DSPTaskInfo* next;
+    /* 0x3C */ struct DSPTaskInfo* prev;
+} DSPTaskInfo;
+
+typedef struct GBABootInfo {
+    /* 0x00 */ s32 paletteColor;
+    /* 0x04 */ s32 paletteSpeed;
+    /* 0x08 */ u8* programp;
+    /* 0x0C */ s32 length;
+} GBABootInfo; /* first members only */
+
+/* parameters of the DSP key task */
+typedef struct GBASecParam {
+    /* 0x00 */ u8 readbuf[4];
+    /* 0x04 */ s32 paletteColor;
+    /* 0x08 */ s32 paletteSpeed;
+    /* 0x0C */ s32 length;
+    /* 0x10 */ u32* out;
+    /* 0x14 */ u8 padding0[0xC];
+    /* 0x20 */ u32 keyA;
+    /* 0x24 */ s32 keyB;
+    /* 0x28 */ u8 padding1[0x18];
+} GBASecParam; /* size 0x40 */
+
+extern u16 lbl_804985D0[]; /* DSP program of the key task */
+void* memcpy(void* dst, const void* src, u32 n);
+void DCInvalidateRange(void* addr, u32 length);
+void DCFlushRange(void* addr, u32 length);
+DSPTaskInfo* fn_8003A040(DSPTaskInfo* task); /* DSPAddTask */
+void fn_80076EBC(void* task);                /* DSPInitCallback */
+void fn_80076F98(void* task);                /* DSPDoneCallback */
+
 typedef struct GBAControlBlock {
     /* 0x00 */ u8 output[5];
     /* 0x05 */ u8 input[5];

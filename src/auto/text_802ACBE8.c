@@ -31,9 +31,6 @@ extern UnkClass_802ACBE8* lbl_8053ACA0;
 void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archive */
 }
 
-static inline const ResTIMG* getTexture(const char* name) {
-    return (const ResTIMG*)fn_804030C4('TIMG', name);
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

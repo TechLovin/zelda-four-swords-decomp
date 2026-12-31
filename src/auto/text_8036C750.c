@@ -10,59 +10,6 @@ typedef struct UnkVec_8036C750 {
     /* 0x8 */ f32 z;
 } UnkVec_8036C750;
 
-/* Larger relative of UnkObject_80115590 (text_80115590.c) */
-typedef struct UnkObject_8036C750 {
-    /* 0x000 */ void* vtable;
-    /* 0x004 */ u8 unk_0x004[0x22C]; /* base class, built by fn_8010E074 */
-    /* 0x230 */ s32 unk_0x230;
-    /* 0x234 */ u8 unk_0x234;
-    /* 0x235 */ u8 unk_0x235;
-    /* 0x236 */ u8 unk_0x236;
-    /* 0x237 */ u8 unk_0x237;
-    /* 0x238 */ u8 unk_0x238;
-    /* 0x23C */ s32 unk_0x23C;
-    /* 0x240 */ s32 unk_0x240;
-    /* 0x244 */ s32 unk_0x244;
-    /* 0x248 */ s32 unk_0x248;
-    /* 0x24C */ s32 unk_0x24C;
-    /* 0x250 */ f32 unk_0x250;
-    /* 0x254 */ s32 unk_0x254;
-    /* 0x258 */ s32 unk_0x258;
-    /* 0x25C */ s32 unk_0x25C;
-    /* 0x260 */ u8 unk_0x260[0xC];
-    /* 0x26C */ s32 unk_0x26C;
-    /* 0x270 */ u8 unk_0x270;
-    /* 0x274 */ s32 unk_0x274;
-    /* 0x278 */ f32 unk_0x278;
-    /* 0x27C */ f32 unk_0x27C;
-    /* 0x280 */ f32 unk_0x280;
-    /* 0x284 */ f32 unk_0x284;
-    /* 0x288 */ f32 unk_0x288;
-    /* 0x28C */ s32 unk_0x28C;
-    /* 0x290 */ f32 unk_0x290;
-    /* 0x294 */ void* unk_0x294[5];
-    /* 0x2A8 */ UnkVec_8036C750 unk_0x2A8[6];
-    /* 0x2F0 */ s32 unk_0x2F0;
-    /* 0x2F4 */ s32 unk_0x2F4;
-    /* 0x2F8 */ void* unk_0x2F8[6];
-    /* 0x310 */ s32 unk_0x310;
-    /* 0x314 */ s32 unk_0x314;
-    /* 0x318 */ u8 unk_0x318[0x38]; /* AnimPlayer, constructed by fn_801D267C */
-    /* 0x350 */ s32 unk_0x350;
-    /* 0x354 */ s32 unk_0x354;
-    /* 0x358 */ s32 unk_0x358;
-    /* 0x35C */ void* unk_0x35C[7];
-    /* 0x378 */ void* unk_0x378[3];
-    /* 0x384 */ void* unk_0x384[5];
-    /* 0x398 */ void* unk_0x398;
-    /* 0x39C */ void* unk_0x39C[6];
-    /* 0x3B4 */ void* unk_0x3B4[2];
-    /* 0x3BC */ void* unk_0x3BC[6];
-    /* 0x3D4 */ void* unk_0x3D4[6];
-    /* 0x3EC */ void* unk_0x3EC[5];
-    /* 0x400 */ void* unk_0x400[5];
-} UnkObject_8036C750;
-
 extern u8 lbl_804AE088[]; /* vtable */
 extern void* lbl_8053AF80;
 extern const f32 lbl_80542C6C; /* 0.0f */

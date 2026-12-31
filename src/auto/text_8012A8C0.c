@@ -33,11 +33,15 @@ typedef struct UnkStruct_8012A8C0 {
 
 void fn_80239914(UnkRect* rect, s32 arg1, s32 arg2);
 
+static inline void UnkRect_set(UnkRect* rect, const UnkVec2f* min, UnkVec2f max) {
+    rect->min = *min;
+    rect->max = max;
+}
+
 #pragma use_lmw_stmw on
 void fn_8012A8C0(UnkStruct_8012A8C0* self) {
     UnkRect rect;
     UnkRect base;
-    UnkVec2f max;
     s32 i;
 
     rect.min.x = base.min.x = self->unk_0x060.min.x;
@@ -50,8 +54,6 @@ void fn_8012A8C0(UnkStruct_8012A8C0* self) {
         rect.max.x += self->unk_0x25C[i].x;
         rect.max.y += self->unk_0x25C[i].y;
         fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
-        max = base.max;
-        rect.min = base.min;
-        rect.max = max;
+        UnkRect_set(&rect, &base.min, base.max);
     }
 }

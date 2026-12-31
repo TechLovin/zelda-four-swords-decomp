@@ -745,7 +745,7 @@ static inline __mem_pool_obj* get_malloc_pool(void) {
 static inline u32 __msize_inline(void* ptr) {
     u32 size;
 
-    if (!(Block_tag(ptr) & 1)) {
+    if ((Block_tag(ptr) & 1) == 0) {
         size = ((FixBlock*)Block_tag(ptr))->client_size_;
     } else {
         size = Block_size(ptr) - 8;

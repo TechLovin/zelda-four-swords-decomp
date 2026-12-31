@@ -6,6 +6,10 @@ typedef struct UnkStruct_8011AAB0 {
     /* 0x234 */ s32 unk_0x234;
 } UnkStruct_8011AAB0;
 
+BOOL fn_8011AAB0(UnkStruct_8011AAB0* self) {
+    return self->unk_0x234 != 3;
+}
+
 s32 fn_8011AAC8(UnkStruct_8011AAB0* self) {
     return self->unk_0x234;
 }

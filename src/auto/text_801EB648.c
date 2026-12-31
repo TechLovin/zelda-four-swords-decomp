@@ -19,13 +19,26 @@ static inline BOOL UnkHandle_isValid(const UnkHandle_801EB648* handle) {
     return handle->mPtr != NULL;
 }
 
+static inline BOOL UnkStruct_hasValidHandle(const UnkStruct_801EB648* self) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        if (UnkHandle_isValid(&self->unk_0x34[i])) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 BOOL fn_801EB648(UnkStruct_801EB648* self) {
     BOOL result = FALSE;
+    UnkHandle_801EB648* handle;
     s32 i;
 
     if ((u8)self->unk_0x54) {
-        for (i = 0; i < 7; i++) {
-            if (self->unk_0x34[i].mPtr != NULL) {
+        handle = self->unk_0x34;
+        for (i = 0; i < 7; i++, handle++) {
+            if (UnkHandle_isValid(handle)) {
                 result = TRUE;
                 break;
             }

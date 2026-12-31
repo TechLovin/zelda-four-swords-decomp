@@ -732,9 +732,10 @@ u8 fn_80082F3C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x6D);
 }
 
-void* fn_80082F44(StreamBuffer* self, s16 flag) {
+/* JKRFileFinder::~JKRFileFinder */
+void* fn_80082F44(JKRArcFinder* self, s16 flag) {
     if (self != NULL) {
-        self->vtbl = &lbl_80498E38;
+        self->vtable = &lbl_80498E38;
         if (flag > 0) {
             dtor_80084580(self);
         }
@@ -742,18 +743,19 @@ void* fn_80082F44(StreamBuffer* self, s16 flag) {
     return self;
 }
 
+/* JKRArcFinder::JKRArcFinder */
 #pragma cplusplus on
-extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
-    self->vtbl = &lbl_80498E38;
-    self->unk_0x10 = 0;
-    self->unk_0x11 = 0;
-    self->vtbl = &lbl_80498E48;
-    self->unk_0x14 = arg1;
-    self->unk_0x10 = size > 0;
-    self->mStart = start;
-    self->mEnd = (u8*)((u32)start + (size - 1));
-    self->mCurrent = self->mStart;
-    ((StreamBufferBase*)self)->init();
+extern "C" JKRArcFinder* fn_80082F8C(JKRArcFinder* self, JKRArchive* archive, s32 startIndex, s32 numEntries) {
+    self->vtable = &lbl_80498E38;
+    self->mIsAvailable = false;
+    self->mIsFileOrDirectory = false;
+    self->vtable = &lbl_80498E48;
+    self->mArchive = archive;
+    self->mIsAvailable = numEntries > 0;
+    self->mStartIndex = startIndex;
+    self->mEndIndex = startIndex + (numEntries - 1);
+    self->mNextIndex = self->mStartIndex;
+    ((JKRFileFinderBase*)self)->findNextFile();
     return self;
 }
 #pragma cplusplus reset

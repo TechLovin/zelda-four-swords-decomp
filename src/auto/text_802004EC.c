@@ -20,3 +20,9 @@ void* fn_801F5AE0(void* self); /* base constructor */
 void fn_80200544(void);
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 
+UnkActor_802004EC* fn_802004EC(UnkActor_802004EC* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804AA350;
+    fn_80066FFC(self->unk_0x27C, fn_80200544, NULL, sizeof(UnkStruct_80200544), 4);
+    return self;
+}

@@ -41,6 +41,18 @@ typedef struct UnkStruct_80390B64 {
     /* 0x4C */ UnkSubStruct_80390B64* unk_0x4C; /* used in states 3-5 */
 } UnkStruct_80390B64;
 
+void fn_80390B64(UnkStruct_80390B64* self) {
+    if (self->mState == 5) {
+        UnkSubStruct_80390B64* sub = self->unk_0x4C;
+        sub->unk_0x19E = 0xFF;
+        sub->unk_0x19F = 1;
+    } else if (self->mState == 8) {
+        UnkSubStruct_80390B64* sub = self->unk_0x48;
+        sub->unk_0x19E = 0xFF;
+        sub->unk_0x19F = 1;
+    }
+}
+
 u8 fn_80390BA8(UnkStruct_80390B64* self) {
     if (self->mState == 5) {
         return self->unk_0x4C->unk_0x19E;

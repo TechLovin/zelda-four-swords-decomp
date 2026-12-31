@@ -46,6 +46,15 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 extern UnkStruct_80529DEC lbl_80529DEC;
 
+void fn_8019CDC4(s32 arg0) {
+    UnkStruct_8053AAF8* obj = lbl_8053AAF8;
+
+    obj->unk_0x85 = 1;
+    obj->unk_0x74 = 0;
+    obj->unk_0x78 = 0;
+    obj->unk_0x54 = arg0;
+}
+
 void fn_8019CDE4(s32 index, s32 bit) {
     if (index < 0 || index > 7) {
         return;

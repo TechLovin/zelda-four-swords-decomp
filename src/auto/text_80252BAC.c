@@ -13,6 +13,10 @@ void fn_80252F50(void *arg0, s32 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xBEC), s32 *, 0x29C) = arg1;
 }
 
+void fn_80252F5C(void *arg0, s32 arg1) {
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xBEC), s32 *, 0x298) = arg1;
+}
+
 void fn_80252FBC(void) {
 
 }

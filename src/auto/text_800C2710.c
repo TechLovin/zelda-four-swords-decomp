@@ -6425,6 +6425,67 @@ extern "C" void fn_800DD230(J3DPEBlockFull* self, J3DPEBlock* block) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800DD354(J3DTexGenBlockBasic* self, const Mtx modelMtx) {
+    Mtx mtx;
+
+    for (s32 i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            u32 mode = ((J3DTexMtx*)self->mTexMtx[i])->mInfo & 0x3F;
+            self->mTexCoord[i].mTexMtxReg = self->mTexCoord[i].mTexGenMtx;
+            switch (mode) {
+            case 1:
+            case 6:
+            case 7:
+                if (!(lbl_80536C50.mFlags & 8)) {
+                    fn_800468F8(lbl_80536C50.mViewMtx, modelMtx, mtx);
+                } else {
+                    fn_800468C4(lbl_80536C50.mViewMtx, mtx);
+                }
+                mtx[0][3] = 0.0f;
+                mtx[1][3] = 0.0f;
+                mtx[2][3] = 0.0f;
+                fn_800C1108((J3DTexMtx*)self->mTexMtx[i], mtx);
+                break;
+            case 2:
+            case 8:
+                if (!(lbl_80536C50.mFlags & 4)) {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], modelMtx);
+                } else {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                }
+                break;
+            case 3:
+            case 9:
+                if (!(lbl_80536C50.mFlags & 4)) {
+                    fn_800468F8(lbl_80536C50.mViewMtx, modelMtx, mtx);
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], mtx);
+                } else {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80536C50.mViewMtx);
+                }
+                break;
+            case 5:
+            case 10:
+            case 11:
+                if (!(lbl_80536C50.mFlags & 8)) {
+                    fn_800468C4(modelMtx, mtx);
+                    mtx[0][3] = 0.0f;
+                    mtx[1][3] = 0.0f;
+                    mtx[2][3] = 0.0f;
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], mtx);
+                } else {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                }
+                break;
+            default:
+                fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800DD504(J3DTexGenBlockBasic* self, const Mtx modelMtx) {
     Mtx mtx;
 

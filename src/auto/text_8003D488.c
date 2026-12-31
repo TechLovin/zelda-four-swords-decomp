@@ -354,6 +354,16 @@ static inline void JAUDynamicSeqDataMgr_dt(JAUDynamicSeqDataMgr* self) {
     }
 }
 
+/* JAUSection::TSectionData::~TSectionData */
+static inline void JAUSectionData_dt(JAUSectionData* self) {
+    if (self != NULL) {
+        JSUList_dt(&self->unk_0xC4);
+        JSUListHolder_dt(&self->mBankTables);
+        JSUList_dt(&self->unk_0x60);
+        JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
+    }
+}
+
 extern "C" {
 extern JKRHeap* lbl_8053A2C0; /* JASDram */
 

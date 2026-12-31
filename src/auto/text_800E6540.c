@@ -1418,6 +1418,13 @@ void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst) {
     dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
 }
 
+void fn_800EF0A4(const Mtx src, Mtx dst) {
+    TVec3f scale;
+    TVec3f trans;
+
+    fn_800EF0CC(src, dst, &scale, &trans);
+}
+
 extern u8 lbl_8049C178[];
 void* fn_800EF320(void* self, s16 flag) {
     if (self != NULL) {

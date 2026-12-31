@@ -1770,10 +1770,14 @@ void fn_80043DA8(s32 resetCode) {
 }
 
 u32 OSGetResetCode(void) {
+    u32 resetCode;
+
     if (*(u8*)0x800030E2 != 0) {
-        return OS_RESETCODE_RESTART;
+        resetCode = OS_RESETCODE_RESTART;
+    } else {
+        resetCode = (__PIRegs[9] & ~7) / 8;
     }
-    return (__PIRegs[9] & ~7) >> 3;
+    return resetCode;
 }
 
 void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
@@ -1794,6 +1798,17 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+extern void __OSSystemCallVectorStart(void);
+extern void __OSSystemCallVectorEnd(void);
+void __OSInitSystemCall(void) {
+    void* addr = OSPhysicalToCached(0x0C00);
+
+    memcpy(addr, __OSSystemCallVectorStart, (u32)__OSSystemCallVectorEnd - (u32)__OSSystemCallVectorStart);
+    DCFlushRangeNoSync(addr, 0x100);
+    __sync();
+    ICInvalidateRange(addr, 0x100);
+}
+
 void fn_800450A8(void) {
 
 }
@@ -1804,6 +1819,16 @@ OSThread* fn_80045214(void) {
 
 BOOL fn_80045220(OSThread* thread) {
     return (thread->state == OS_THREAD_STATE_MORIBUND || thread->state == 0) ? TRUE : FALSE;
+}
+
+s32 OSDisableScheduler(void) {
+    BOOL enabled;
+    s32 count;
+
+    enabled = OSDisableInterrupts();
+    count = Reschedule_8053A490++;
+    OSRestoreInterrupts(enabled);
+    return count;
 }
 
 extern s32 Reschedule_8053A490;

@@ -347,6 +347,23 @@ void fn_8002D0C8(JASDspTChannel* self) {
     fn_8002D434(self);
 }
 
+void fn_8002D104(JASDspTChannel* self) {
+    s32 i;
+
+    self->unk_0x10C = 0;
+    self->unk_0x60 = 0;
+    self->unk_0x8 = 1;
+    self->unk_0x66 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x78[i] = 0;
+        self->unk_0xA8[i] = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        self->unk_0x80[i] = 0;
+    }
+    self->mIsActive = 1;
+}
+
 void fn_8002D1A4(JASDspTChannel* self) {
     self->mIsActive = 0;
 }

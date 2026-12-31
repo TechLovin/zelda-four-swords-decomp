@@ -1435,6 +1435,14 @@ extern BOOL fn_80070D54(u32* mail);
 extern u32 lbl_8053A750;
 extern s32 lbl_8053A754;
 extern u8 lbl_8053A75C;
+extern void (*lbl_8053A748)(s32 param);                         /* MTRCallback */
+extern void (*lbl_8053A74C)(s16 interrupt, OSContext* context); /* DBGCallback */
+extern u8* volatile lbl_8053A758;                               /* pEXIInputFlag */
+extern u32 __OSMaskInterrupts(u32 mask);
+extern u32 __OSUnmaskInterrupts(u32 mask);
+extern void (*__OSSetInterruptHandler(s16 interrupt, void (*handler)(s16, OSContext*)))(s16, OSContext*);
+void fn_80070A74(s16 interrupt, OSContext* context);
+void fn_80070AB4(void);
 
 volatile u32 __EXIRegs[16] : 0xCC006800;
 

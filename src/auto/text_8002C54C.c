@@ -130,6 +130,18 @@ void fn_8002C874(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
 }
 
+void fn_8002CB9C(void) {
+    u32 i;
+
+    for (i = 0; i < 64; i++) {
+        if ((i & 0xF) == 0 && i != 0) {
+            fn_8002CDCC((i - 1) >> 4);
+        }
+        fn_8002C95C(&lbl_8053A328[i]);
+    }
+    fn_8002CDCC(3);
+}
+
 JASDSPChannel* fn_8002CD70(u32 index) {
     return &lbl_8053A328[index];
 }

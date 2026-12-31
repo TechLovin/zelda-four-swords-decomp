@@ -98,6 +98,10 @@ struct TVec3f {
 
 #pragma cplusplus reset
 
+s32 fn_801544C0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x288);
+}
+
 void fn_801544D0(UnkStruct_801544D0* self, s32 arg1) {
     self->unk_0xD8 = arg1;
     self->unk_0xDC = arg1;

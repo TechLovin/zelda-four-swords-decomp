@@ -207,7 +207,10 @@ typedef struct JKRAramStreamCommand {
     /* 0x28 */ u8 mAllocatedTransferBuffer;
     /* 0x2C */ u32 unk_0x2C;
     /* 0x30 */ OSMessageQueue mMessageQueue;
-} JKRAramStreamCommand;
+    /* 0x50 */ OSMessage mMessage;
+    /* 0x54 */ u32 unk_0x54;
+    /* 0x58 */ u32 unk_0x58;
+} JKRAramStreamCommand; // size 0x5C
 
 extern u8* lbl_8053A7E4;      // JKRAramStream::sTransBuffer
 extern u32 lbl_8053A7E8;      // JKRAramStream::sTransSize

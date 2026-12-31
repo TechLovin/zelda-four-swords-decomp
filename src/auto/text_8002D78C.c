@@ -179,6 +179,16 @@ Handler* fn_8002E2F0(HandlerTable* self, s32 index) {
     return self->handlers[index];
 }
 
+HandlerTable* fn_8002E320(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491994;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void dtor_80084580(void* ptr);
 
 HandlerTable* fn_8002E368(HandlerTable* self, s16 shouldDelete) {

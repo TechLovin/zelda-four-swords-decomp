@@ -409,7 +409,9 @@ public:
     /* 0xD8 */ f32 mTranslateY;
 };
 
-/* The panes that are drawn into a box; draw is the only slot known. */
+class J2DAnmTransform;
+
+/* The panes that are drawn into a box; animationTransform and draw are the only slots known. */
 class J2DDrawPane : public J2DPane {
 public:
     /* 0x48 */ virtual void unkVirtual_0x48();

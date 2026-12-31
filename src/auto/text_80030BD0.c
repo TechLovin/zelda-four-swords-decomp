@@ -232,16 +232,16 @@ BOOL fn_8004853C(DVDFileInfo* fileInfo);              /* DVDClose */
 static inline bool eraseSetup(JASWaveArc* self) {
     JASCriticalSection lock(self->mMutex);
 
-    if (self->unk_0x4C == 0) {
+    if (!self->unk_0x4C) {
         return false;
-    }
-    if (self->unk_0x4C == 1) {
+    } else if (self->unk_0x4C == 1) {
         self->unk_0x4C = 0;
         return false;
+    } else {
+        self->unk_0x48 = 0;
+        self->unk_0x4C = 0;
+        return true;
     }
-    self->unk_0x48 = 0;
-    self->unk_0x4C = 0;
-    return true;
 }
 
 /* JSystem's interrupt lock. */
@@ -512,6 +512,36 @@ extern "C" bool fn_80031158(JASWaveArc* self, JASHeap* heap) {
     }
     return sendLoadCmd(self);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800312B0(JASWaveArc* self) {
+    if (eraseSetup(self)) {
+        ((JASWaveArcVirtual*)self)->onEraseDone();
+    }
+}
+
+void fn_80031358(JASWaveArc* self, const char* fileName) {
+    u32 len;
+    char* path;
+    s32 entryNum;
+
+    len = strlen(lbl_80491AD0);
+    len += strlen(fileName);
+    path = (char*)fn_80084514(len + 1, fn_80028C0C(), -4);
+    fn_8006D9C0(path, lbl_80491AD0);
+    fn_8006D950(path, fileName);
+    path[len] = '\0';
+    entryNum = fn_8004810C(path);
+    fn_800845A4(path);
+    if (entryNum < 0) {
+        return;
+    }
+    setEntryNum(self, entryNum);
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

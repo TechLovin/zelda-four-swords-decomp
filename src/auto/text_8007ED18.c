@@ -136,6 +136,17 @@ void* fn_8007ED18(GlobalObject* object, s16 flag) {
     return object;
 }
 
+#pragma cplusplus on
+extern "C" void* fn_8007ED6C(s32 entryNum, u32 address, s32 expandSwitch, u32 offset, u32 maxSize, u32* returnSize) {
+    JKRLocalDvdFile file;
+
+    if (!fn_8007EA84(&file.mFile, entryNum)) {
+        return NULL;
+    }
+    return fn_8007EE08(&file.mFile, address, expandSwitch, offset, maxSize, returnSize);
+}
+#pragma cplusplus reset
+
 void* fn_8007EE08(JKRDvdFile* file, u32 address, s32 expandSwitch, u32 offset, u32 maxSize, u32* returnSize) {
     JKRADCommand* command = fn_8007EEAC(file, address, expandSwitch, NULL, offset, maxSize, returnSize);
     void* block;

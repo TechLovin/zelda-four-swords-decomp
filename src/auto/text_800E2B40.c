@@ -127,9 +127,11 @@ typedef struct J3DMaterial {
     struct J3DShape* getShape() { return mShape; }
     struct J3DNBTScaleInfo* getNBTScale() { return mTexGenBlock->getNBTScale(); }
 
-    /* 0x00 */ u8 unk_0x00[8];
+    /* 0x00 */ u8 unk_0x00[4];
+    /* 0x04 */ struct J3DMaterial* mNext;
     /* 0x08 */ struct J3DShape* mShape;
-    /* 0x0C */ u8 unk_0x0C[0x1C];
+    /* 0x0C */ struct J3DJoint* mJoint;
+    /* 0x10 */ u8 unk_0x10[0x18];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ u8 unk_0x2C[0x20];
 } J3DMaterial; /* size = 0x4C */

@@ -51,3 +51,29 @@ static inline u8 isTargetLost(s32 id) {
     }
     return FALSE;
 }
+
+void fn_80129598(UnkActor_80129598* self) {
+    s32 limit;
+
+
+    switch (self->mState) {
+        case 0:
+            if (isTargetLost(self->mTargetId)) {
+                fn_8012952C(self, 1);
+            }
+            break;
+        case 1:
+            limit = 600;
+            self->mTimer++;
+            if (self->unk_0x234 == 2) {
+                limit = 300;
+            }
+            if (self->mTimer >= limit) {
+                fn_8012952C(self, 2);
+            }
+            break;
+        case 2:
+            fn_8012952C(self, 0);
+            break;
+    }
+}

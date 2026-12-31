@@ -232,6 +232,8 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mTexAnmRndmMask;
 }
 
+void fn_8005C3E4(u8 size, s32 texOffsets);   // GXSetPointSize
+void fn_8005EBC4(s32 reg, GXColor color);    // GXSetTevColor
 void dtor_80084580(void* ptr);
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
@@ -341,15 +343,9 @@ void fn_800EA584(s32 *arg0, s32 arg1) {
 }
 
 void fn_800EA58C(JPAEmitterWorkData* work) {
-    f32 x;
-    f32 y;
-    f32 z;
-
     work->mVolumePos.x = work->mVolumePos.y = work->mVolumePos.z = 0.0f;
-    z = JPABaseEmitter_getRandomZH(work->mEmitter);
-    y = JPABaseEmitter_getRandomZH(work->mEmitter);
-    x = JPABaseEmitter_getRandomZH(work->mEmitter);
-    TVec3f_set(&work->mVelOmni, x, y, z);
+    TVec3f_set(&work->mVelOmni, JPABaseEmitter_getRandomZH(work->mEmitter), JPABaseEmitter_getRandomZH(work->mEmitter),
+               JPABaseEmitter_getRandomZH(work->mEmitter));
     TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
 }
 

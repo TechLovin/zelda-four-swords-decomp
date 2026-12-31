@@ -460,7 +460,10 @@ typedef struct JPAEmitterWorkData {
     /* 0x1E8 */ JPANode* mCurNode;
     /* 0x1EC */ u8 unk_0x1EC[0x10];
     /* 0x1FC */ f32 mScaleAnm;
-    /* 0x200 */ u8 unk_0x200[0x10];
+    /* 0x200 */ u32 mDirType;
+    /* 0x204 */ u32 mRotType;
+    /* 0x208 */ u32 mPlaneType;
+    /* 0x20C */ u32 mDLType;
     /* 0x210 */ u32 mPrjType;
     /* 0x214 */ s16 mClrKeyFrame;
     /* 0x216 */ u8 mDrawCount;

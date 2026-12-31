@@ -38,8 +38,11 @@ void fn_8013B438(UnkStruct_8053AB10* self);
 void fn_800EBF88(UnkClass_800EBF88* self, UnkMtxPair* mtx, u8 arg2);
 
 void fn_8013D908(UnkStruct_8013DB2C* self) {
-    UnkMtxPair mtx = lbl_8053AB10->unk_0x24->unk_0xE4;
+    UnkCamera* camera = lbl_8053AB10->unk_0x24;
+    UnkMtxPair mtx;
 
+    mtx.mViewMtx = camera->unk_0xE4.mViewMtx;
+    mtx.mProjMtx = camera->unk_0xE4.mProjMtx;
     fn_8013B438(lbl_8053AB10);
     fn_800EBF88(self->unk_0x0C, &mtx, 7);
 }

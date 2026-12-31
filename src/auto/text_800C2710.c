@@ -813,13 +813,56 @@ void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransfor
 
 typedef struct J3DShapeInitData {
     /* 0x00 */ u8 mShapeMtxType;
-    /* 0x01 */ u8 unk_0x01[0x27];
+    /* 0x01 */ u8 unk_0x01[0x7];
+    /* 0x08 */ u16 mDrawInitDataIndex;
+    /* 0x0A */ u8 unk_0x0A[0x1E];
 } J3DShapeInitData; /* size = 0x28 */
+
+typedef struct J3DShapeDrawInitData {
+    /* 0x0 */ u32 mDisplayListSize;
+    /* 0x4 */ u32 mDisplayListIndex;
+} J3DShapeDrawInitData; /* size = 0x8 */
+
+typedef struct J3DShapeDraw {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u32 mDisplayListSize;
+    /* 0x8 */ const u8* mDisplayList;
+} J3DShapeDraw; /* size = 0xC */
+
+typedef struct J3DShapeBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mShapeNum;
+    /* 0x0C */ u32 mShapeInitDataOffset;
+    /* 0x10 */ u32 mIndexTableOffset;
+    /* 0x14 */ u32 mNameTabOffset;
+    /* 0x18 */ u32 mVtxDescListOffset;
+    /* 0x1C */ u32 mMtxTableOffset;
+    /* 0x20 */ u32 mDisplayListDataOffset;
+    /* 0x24 */ u32 mMtxInitDataOffset;
+    /* 0x28 */ u32 mDrawInitDataOffset;
+} J3DShapeBlock;
 
 typedef struct J3DShapeFactory {
     /* 0x00 */ J3DShapeInitData* mpShapeInitData;
     /* 0x04 */ u16* mpIndexTable;
-} J3DShapeFactory; /* the rest isn't known yet */
+    /* 0x08 */ void* mpVtxDescList;
+    /* 0x0C */ u16* mpMtxTable;
+    /* 0x10 */ u8* mpDisplayListData;
+    /* 0x14 */ void* mpMtxInitData;
+    /* 0x18 */ J3DShapeDrawInitData* mpDrawInitData;
+    /* 0x1C */ u8* mpVcdVatCmdBuffer;
+} J3DShapeFactory; /* size = 0x20 */
+
+/* JSUConvertOffsetToPtr instances */
+J3DShapeInitData* fn_800CE234(const void* base, u32 offset);
+u16* fn_800CE24C(const void* base, u32 offset);
+void* fn_800CE424(const void* base, u32 offset);
+J3DShapeDrawInitData* fn_800CEC6C(const void* base, u32 offset);
+void* fn_800CEC84(const void* base, u32 offset);
+u8* fn_800CEC9C(const void* base, u32 offset);
+void* fn_800CECB4(const void* base, u32 offset);
+
+J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize); /* J3DShapeDraw::J3DShapeDraw */
 
 typedef struct UnkStruct_800D06E8 {
     /* 0x0 */ u8 unk_0x0[0x4];

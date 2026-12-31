@@ -85,6 +85,13 @@ static inline void setScissor(UnkView_802FF3F0* view, const UnkScissor_802FF3F0*
     view->scissor = *scissor;
 }
 
+static inline void setScissorBox(UnkView_802FF3F0* view, u32 left, u32 top, u32 width, u32 height) {
+    UnkScissor_802FF3F0 scissor;
+
+    UnkScissor_set(&scissor, left, top, width, height);
+    setScissor(view, &scissor);
+}
+
 static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
     s32 i;
 
@@ -105,12 +112,12 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
 
 void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
     if (self->useScissor && self->scissor.width != 0) {
-        lbl_8053AB10->unk_0x24->scissor = self->scissor;
+        setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
         UnkScissor_802FF3F0 scissor;
 
         UnkScissor_set(&scissor, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
-        lbl_8053AB10->unk_0x24->scissor = scissor;
+        setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }
 
     fn_802FC80C(self);

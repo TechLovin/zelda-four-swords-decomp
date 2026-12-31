@@ -293,6 +293,16 @@ extern "C" u8 fn_800E11E8(J3DMaterialFactory_v21* factory, s32 idx) {
     return 0;
 }
 
+extern "C" u8 fn_800E1220(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mDitherIdx != 0xFF) {
+        return factory->mpDither[initData->mDitherIdx];
+    }
+    return 1;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

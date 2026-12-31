@@ -400,9 +400,8 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
 
 #pragma cplusplus on
 extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void* bsc, u32 size) {
-    const void* data = bsc;
     if (size != 0) {
-        data = fn_8003DD3C(self, bsc, size, 4);
+        bsc = fn_8003DD3C(self, bsc, size, 4);
     }
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
@@ -411,14 +410,13 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
         if (collection != NULL) {
             collection = fn_8003B8AC(collection);
         }
-        fn_8003B85C(&collection->mCollection, data);
+        fn_8003B85C(&collection->mCollection, bsc);
         self->mSectionHeap->mSeqCollection = collection;
         self->mSeqCollection = collection;
     }
     return self->mSectionHeap->mSeqCollection;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
     void* block = fn_8003DA30(self, id, size);
     if (block != NULL) {

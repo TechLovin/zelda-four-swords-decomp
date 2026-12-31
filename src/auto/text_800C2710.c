@@ -229,6 +229,15 @@ typedef struct J3DTevStageInfo {
 
 J3DTevStage* fn_800BE3F0(J3DTevStage* self);                              /* J3DTevStage::J3DTevStage() */
 J3DTevStage* fn_800CB4C0(J3DTevStage* self, const J3DTevStageInfo* info); /* J3DTevStage::J3DTevStage(info) */
+void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info);         /* J3DTevStage::setTevStageInfo */
+
+extern J3DTevSwapModeInfo lbl_8053BBCC; /* j3dDefaultTevSwapMode */
+
+/* J3DTevStage::setTevSwapModeInfo */
+static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
+}
 
 #pragma cplusplus on
 typedef struct J3DTevSwapModeTableInfo {
@@ -2601,6 +2610,19 @@ extern "C" J3DGXColorS10 fn_800CB360(J3DMaterialFactory* factory, s32 idx, s32 n
     return defaultColor;
 }
 
+#pragma cplusplus on
+extern "C" J3DGXColor fn_800CB3D0(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DGXColor defaultColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevKColorIdx[no] != 0xFFFF) {
+        return factory->mpTevKColor[initData->mTevKColorIdx[no]];
+    }
+    return defaultColor;
+}
+#pragma cplusplus reset
+
 extern "C" u8 fn_800CB428(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
@@ -2610,6 +2632,18 @@ extern "C" u8 fn_800CB428(J3DMaterialFactory* factory, s32 idx) {
     }
     return 0xFF;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CB460(J3DTevStage* stage, J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevStageIdx[no] != 0xFFFF) {
+        fn_800CB4C0(stage, &factory->mpTevStageInfo[initData->mTevStageIdx[no]]);
+    } else {
+        fn_800BE3F0(stage);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" J3DTevSwapModeTable fn_800CB520(J3DMaterialFactory* factory, s32 idx, s32 no) {

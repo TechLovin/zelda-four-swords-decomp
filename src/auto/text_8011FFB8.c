@@ -5,6 +5,10 @@ s32 fn_8011FFB8(void) {
     return 0;
 }
 
+s32 fn_8011FFC0(void) {
+    return 0;
+}
+
 void fn_8011FFC8(void) {
 
 }

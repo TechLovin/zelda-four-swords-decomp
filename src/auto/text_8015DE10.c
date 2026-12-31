@@ -62,12 +62,23 @@ static inline void drawShadow(s32 arg0, UnkVec* arg1, JUTColor arg2, f32 arg3) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
 }
 
+static inline void drawStateShadow(UnkStruct_8015DE10* arg0) {
+    if (arg0->unk_0x094 == 4 || arg0->unk_0x094 == 5) {
+        f32 size = lbl_8053D594;
+
+        if (arg0->unk_0x094 == 5) {
+            size = lbl_8053D598;
+        }
+        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), size);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8015DE10(UnkStruct_8015DE10* arg0) {
     if (arg0->unk_0x254 == 0 && arg0->unk_0x094 != 4 && arg0->unk_0x094 != 5) {
-        fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), lbl_8053D590);
+        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), lbl_8053D590);
     }
 
     if (arg0->unk_0x240 != 0 && (arg0->unk_0x094 == 4 || arg0->unk_0x094 == 5)) {
@@ -76,7 +87,7 @@ extern "C" void fn_8015DE10(UnkStruct_8015DE10* arg0) {
         if (arg0->unk_0x094 == 5) {
             size = lbl_8053D598;
         }
-        fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), size);
+        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), size);
     }
 }
 #pragma cplusplus reset

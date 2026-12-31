@@ -307,6 +307,9 @@ typedef struct J3DBlend : public J3DBlendInfo {
 extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
 
 #pragma cplusplus on
+struct J3DFogInfo;
+extern "C" void fn_800E4910(J3DFogInfo* dst, const J3DFogInfo* src); /* J3DFogInfo::operator= */
+
 typedef struct J3DFogInfo {
     /* 0x00 */ u8 mType;
     /* 0x01 */ u8 mAdjEnable;
@@ -317,17 +320,18 @@ typedef struct J3DFogInfo {
     /* 0x10 */ f32 mFarZ;
     /* 0x14 */ GXColor mColor;
     /* 0x18 */ u16 mFogAdjTable[10];
+
+    void operator=(const J3DFogInfo& info) { fn_800E4910(this, &info); }
 } J3DFogInfo; /* size = 0x2C */
 #pragma cplusplus reset
 
-extern const J3DFogInfo lbl_80463510;                     /* j3dDefaultFogInfo */
-void fn_800E4910(J3DFogInfo* dst, const J3DFogInfo* src); /* J3DFogInfo::operator= */
+extern const J3DFogInfo lbl_80463510; /* j3dDefaultFogInfo */
 
 #pragma cplusplus on
 typedef struct J3DFog : public J3DFogInfo {
-    J3DFog() { fn_800E4910(this, &lbl_80463510); }
+    J3DFog() { J3DFogInfo::operator=(lbl_80463510); }
 
-    void setFogInfo(J3DFogInfo info) { fn_800E4910(this, &info); }
+    void setFogInfo(J3DFogInfo info) { J3DFogInfo::operator=(info); }
 } J3DFog; /* size = 0x2C */
 #pragma cplusplus reset
 
@@ -845,6 +849,49 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
     self->unk_0x4 = 0;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_800DFD94(J3DMaterialTable* self, J3DAnmTevRegKey* anm) {
+    s32 result = 0;
+    u16 cRegNum = anm->mCRegUpdateMaterialNum;
+    u16 kRegNum = anm->mKRegUpdateMaterialNum;
+
+    if (self->unk_0x1C == 1) {
+        return 2;
+    }
+
+    for (u16 i = 0; i < cRegNum; i++) {
+        u16 materialID = anm->mCRegUpdateMaterialID[i];
+        if (materialID != 0xFFFF) {
+            J3DMaterialAnm* materialAnm = self->mMaterialNodePointer[materialID]->getMaterialAnm();
+            u8 colorId = anm->mAnmCRegKeyTable[i].mColorId;
+            if (materialAnm == 0) {
+                result = 1;
+            } else {
+                J3DMaterialValueAnm colorAnm(i, anm);
+                fn_800C76CC(materialAnm, colorId, &colorAnm);
+            }
+        }
+    }
+
+    for (u16 i = 0; i < kRegNum; i++) {
+        u16 materialID = anm->mKRegUpdateMaterialID[i];
+        if (materialID != 0xFFFF) {
+            J3DMaterialAnm* materialAnm = self->mMaterialNodePointer[materialID]->getMaterialAnm();
+            u8 colorId = anm->mAnmKRegKeyTable[i].mColorId;
+            if (materialAnm == 0) {
+                result = 1;
+            } else {
+                J3DMaterialValueAnm colorAnm(i, anm);
+                fn_800C770C(materialAnm, colorId, &colorAnm);
+            }
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 u16 fn_800E00DC(const J3DMaterialFactory_v21* self) {
     u16 i;
 
@@ -1332,9 +1379,10 @@ extern "C" void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale); /* J3DScaleNrmMtx 
 extern "C" void fn_800E2648(const J3DShapeMtx* self) {
     f32 mtx[3][4];
     f32 nrmMtx[3][3];
-    u16 drawMtxIndex = J3DModelData_getDrawMtxIndex(lbl_80536C50.mModel->mModelData, self->mUseMtxIndex);
+    u16 useMtxIndex = self->mUseMtxIndex;
+    u16 drawMtxIndex = J3DModelData_getDrawMtxIndex(lbl_80536C50.mModel->mModelData, useMtxIndex);
 
-    if (J3DModelData_getDrawMtxFlag(lbl_80536C50.mModel->mModelData, self->mUseMtxIndex) == 0) {
+    if (J3DModelData_getDrawMtxFlag(lbl_80536C50.mModel->mModelData, useMtxIndex) == 0) {
         fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
     } else {
         fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);

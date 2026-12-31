@@ -2003,12 +2003,6 @@ typedef struct J3DJointFactory {
     /* 0x4 */ u16* mIndexTable;
 } J3DJointFactory; /* size = 0x8 */
 
-typedef struct SVec {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} SVec;
-
 /* J3DTransformInfo::operator=, with x and y of the vectors as paired singles */
 static inline void J3DTransformInfo_copy(J3DTransformInfo& __restrict dst, const J3DTransformInfo& __restrict src) {
     *(__vec2x32float__*)&dst.mScale.x = *(const __vec2x32float__*)&src.mScale.x;

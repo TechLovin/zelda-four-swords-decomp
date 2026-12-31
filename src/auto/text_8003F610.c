@@ -1387,6 +1387,17 @@ extern void fn_80061B7C(const char* msg);            // usr_puts_serial
 #define DSERR_NoMessageBufferAvailable 0x300
 #define DSERR_MessageBufferReadError 0x302
 
+// TRKAppendBuffer1_ui8
+static inline s32 TRKAppendBuffer1_ui8(TRKBuffer* buffer, u8 data) {
+    if (buffer->position >= sizeof(buffer->data)) {
+        return 0x301;
+    }
+
+    buffer->data[buffer->position++] = data;
+    buffer->length++;
+    return 0;
+}
+
 // TRKReadBuffer
 static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
@@ -7567,6 +7578,20 @@ s32 TRKInitializeMessageBuffers(void) {
 #pragma use_lmw_stmw reset
 
 s32 fn_800618C0(void) {
+    return 0;
+}
+
+s32 TRKInitializeSerialHandler(void) {
+    lbl_804B8078.msgBufID = -1;
+    lbl_804B8078.receiveState = 0;
+    lbl_804B8078.isEscape = FALSE;
+
+    MWTRACE(1, "TRK_Packet_Header \t    %ld bytes\n", 0x40);
+    MWTRACE(1, "TRK_CMD_ReadMemory     %ld bytes\n", 0x40);
+    MWTRACE(1, "TRK_CMD_WriteMemory    %ld bytes\n", 0x40);
+    MWTRACE(1, "TRK_CMD_Connect \t    %ld bytes\n", 0x40);
+    MWTRACE(1, "TRK_CMD_ReplyAck\t    %ld bytes\n", 0x40);
+    MWTRACE(1, "TRK_CMD_ReadRegisters\t%ld bytes\n", 0x40);
     return 0;
 }
 

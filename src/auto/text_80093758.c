@@ -203,7 +203,11 @@ public:
     /* 0x8C */ virtual void setVtxColorAnimation(J2DAnmVtxColor* anm);
     /* 0x90 */ virtual const J2DAnmTransform* animationPane(const J2DAnmTransform* transform);
 
-    /* 0x04 */ u8 unk_0x04[0xB1 - 0x04];
+    /* 0x04 */ u8 unk_0x04[0x20 - 0x04];
+    /* 0x20 */ TBox2 mBounds;
+    /* 0x30 */ TBox2 mGlobalBounds;
+    /* 0x40 */ TBox2 mClipRect;
+    /* 0x50 */ u8 unk_0x50[0xB1 - 0x50];
     /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 mAlpha;
     /* 0xB3 */ u8 mColorAlpha;

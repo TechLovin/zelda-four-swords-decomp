@@ -226,6 +226,18 @@ u8 fn_800374C8(JASTrack* track, u32 index) {
     return TRUE;
 }
 
+void fn_80037C8C(JASTrack* track, u16 release);
+extern const JASOscillatorData lbl_8045D368;
+void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release) {
+    track->mOscData[0] = lbl_8045D368;
+    track->mOscData[0].mTable = track->mAdsrTable;
+    track->mAdsrTable[0].mTime = attack;
+    track->mAdsrTable[1].mTime = decay;
+    track->mAdsrTable[2].mTime = decay2;
+    track->mAdsrTable[2].mValue = sustain;
+    track->mDirectRelease = release;
+}
+
 void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 
@@ -391,6 +403,25 @@ void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     mgr->unk_0x34 = 0.0f;
     mgr->unk_0x48 = 0;
     mgr->mTrack = track;
+
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        mgr->mChannels[i] = NULL;
+    }
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        mgr->unk_0x38[i] = 0;
+    }
+}
+
+void fn_80039368(TChannelMgr* mgr) {
+    s32 i;
+
+    mgr->unk_0x48 = 0;
+    mgr->mVolume = 1.0f;
+    mgr->mPitch = 1.0f;
+    mgr->mFxMix = 0.0f;
+    mgr->mPan = 0.5f;
+    mgr->mDolby = 0.0f;
+    mgr->unk_0x34 = 0.0f;
 
     for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
         mgr->mChannels[i] = NULL;

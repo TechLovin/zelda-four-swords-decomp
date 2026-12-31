@@ -114,6 +114,15 @@ BOOL OSRestoreInterrupts(BOOL level);
 void fn_80043530(OSMutex* mutex);                          // OSInitMutex
 void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); // JKRHeap::alloc
 void fn_800838F4(void* ptr, JKRHeap* heap);                // JKRHeap::free
+
+static inline void* JKRAllocFromSysHeap(u32 size, int alignment) {
+    return fn_800838C8(lbl_8053A8A8, size, alignment);
+}
+
+static inline void JKRFree(void* ptr) {
+    fn_800838F4(ptr, 0);
+}
+
 u8* fn_8007F8C8(void);                                     // firstSrcData
 s32 fn_8007F648(u8* src, u32 address);                     // decompSZS_subroutine
 
@@ -271,6 +280,52 @@ extern "C" JKRADCommand* fn_8007F444(JKRADCommand* self, s16 shouldDelete) {
     }
     return self;
 }
+
+extern "C" s32 fn_8007F4D0(JKRDvdFile* file, u32 address, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset,
+                           u32* returnSize) {
+    BOOL level = OSDisableInterrupts();
+    u32 bufferSize;
+    u8* src;
+    s32 result;
+
+    if (!lbl_8053A83C) {
+        fn_80043530(&lbl_804BA004);
+        lbl_8053A83C = TRUE;
+    }
+    OSRestoreInterrupts(level);
+    fn_80043568(&lbl_804BA004);
+
+    bufferSize = lbl_80539D6C;
+    lbl_8053A800 = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, 0x20);
+    lbl_8053A804 = lbl_8053A800 + bufferSize;
+    lbl_8053A808 = (u8*)fn_800838C8(lbl_8053A8A8, 0x1120, 0);
+    lbl_8053A80C = lbl_8053A808 + 0x1120;
+    lbl_8053A810 = lbl_8053A808;
+    lbl_8053A814 = (u8*)fn_800838C8(lbl_8053A8A8, 0x100, 0x20);
+    lbl_8053A818 = lbl_8053A814 + 0x100;
+    lbl_8053A81C = lbl_8053A814;
+    lbl_8053A82C = file;
+    lbl_8053A820 = srcOffset;
+    lbl_8053A824 = fileSize - srcOffset;
+    lbl_8053A830 = fileOffset;
+    lbl_8053A834 = 0;
+    lbl_8053A838 = maxDest;
+    lbl_8053A840 = returnSize != NULL ? returnSize : &lbl_8053A844;
+    *lbl_8053A840 = 0;
+
+    src = fn_8007F8C8();
+    if (src != NULL) {
+        result = fn_8007F648(src, address);
+    } else {
+        result = -1;
+    }
+    fn_800838F4(lbl_8053A800, 0);
+    fn_800838F4(lbl_8053A808, 0);
+    fn_800838F4(lbl_8053A814, 0);
+    fn_80043644(&lbl_804BA004);
+    return result;
+}
+
 #pragma cplusplus reset
 
 u8* fn_8007F8C8(void) {

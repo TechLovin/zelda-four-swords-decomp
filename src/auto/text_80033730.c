@@ -64,7 +64,8 @@ s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
     JASTrack* child = track->mChildren[port >> 4];
 
     if (child != NULL) {
-        fn_80033778(unused, track, args[1], fn_80038128(child, port & 0xF));
+        u16 value = fn_80038128(child, port & 0xF);
+        fn_80033778(unused, track, args[1], value);
     }
     return 0;
 }

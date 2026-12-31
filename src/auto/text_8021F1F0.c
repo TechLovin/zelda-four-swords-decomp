@@ -12,6 +12,7 @@ typedef struct UnkStruct_8021F1F0 {
 } UnkStruct_8021F1F0;
 
 static inline void removeEntry(UnkList* list, s32 value) {
+    s32 count;
     s32* entry = list->mEntries;
     u8 found = FALSE;
     s32 i;
@@ -19,7 +20,7 @@ static inline void removeEntry(UnkList* list, s32 value) {
     if (list->mCount <= 0) {
         return;
     }
-    for (i = 0; i < list->mCount; i++, entry++) {
+    for (i = 0; count = list->mCount, i < count; i++, entry++) {
         if (!found) {
             if (value == *entry) {
                 found = TRUE;

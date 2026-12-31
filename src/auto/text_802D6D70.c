@@ -8,6 +8,11 @@ typedef struct UnkStruct_8053AAF8_04_0C_348 {
     /* 0x088 */ u8 pad_0x088[0x298];
 } UnkStruct_8053AAF8_04_0C_348; /* size = 0x320; where an entry starts is a guess */
 
+typedef struct UnkStruct_8053AAF8_04_0C_3C8 {
+    /* 0x000 */ u64 unk_0x00; /* bit flags */
+    /* 0x008 */ u8 pad_0x008[0x318];
+} UnkStruct_8053AAF8_04_0C_3C8; /* size = 0x320; where an entry starts is a guess */
+
 typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x000 */ u8 pad_0x000[0x4];
     /* 0x004 */ s32 unk_0x04;
@@ -259,7 +264,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (u32)((1 << index) ^ 0xFFFFFFFFFFFFFFFFULL);
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFFFFFFFFFFLL;
     }
 }
 
@@ -452,6 +457,17 @@ BOOL fn_802DEB58(void) {
         return FALSE;
     }
     if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 3 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 1) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_802DEBA0(void) {
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    if ((lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 9 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 3) ||
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 >= 13) {
         return TRUE;
     }
     return FALSE;

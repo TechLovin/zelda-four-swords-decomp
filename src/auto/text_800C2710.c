@@ -1287,18 +1287,14 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 #pragma cplusplus on
 extern "C" void fn_800C33C4(J3DModel* self) {
     if (self->getModelData()->mbHasBumpArray == 1) {
-        J3DMaterial* material;
         int bumpMtxIdx = 0;
-        u16 materialNum = self->getModelData()->mMaterialTable.mMaterialNum;
+        u32 materialNum = self->getModelData()->getMaterialNum();
 
         for (u16 i = 0; i < materialNum; i++) {
-            material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
-            J3DNBTScale* nbtScale = material->getNBTScale();
+            J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
 
-            if (nbtScale->mbHasScale == 1) {
-                J3DShape* shape = material->getShape();
-
-                fn_800BCDEC(shape, material->getNBTScale()->mScale, self->getNrmMtxPtr(),
+            if (material->getNBTScale()->mbHasScale == 1) {
+                fn_800BCDEC(material->getShape(), material->getNBTScale()->mScale, self->getNrmMtxPtr(),
                             self->getBumpMtxPtr(bumpMtxIdx));
                 fn_80040F90(self->getBumpMtxPtr(bumpMtxIdx),
                             self->getModelData()->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));

@@ -13,6 +13,10 @@ typedef struct UnkPlayer {
     /* 0x1244 */ s32 unk_0x1244;
 } UnkPlayer;
 
+BOOL fn_80240808(UnkPlayer* player) {
+    return player->unk_0xD60 >= 0;
+}
+
 u8 fn_80240860(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x436);
 }

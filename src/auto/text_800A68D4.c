@@ -3771,14 +3771,12 @@ extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no
     return defaultMtx;
 }
 
-extern "C" J2DIndTevStage fn_800B1520(J2DMaterialFactory* factory, s32 idx, s32 no) {
+extern "C" J2DIndTevStage fn_800B1520(const J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DIndTevStage defaultStage;
 
-    if (factory->mpIndInitData != 0) {
-        J2DIndInitData* indInitData = &factory->mpIndInitData[idx];
-        if (indInitData->mEnabled == 1) {
-            return J2DIndTevStage(indInitData->mIndTevStage[no]);
-        }
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        J2DIndTevStage stage(factory->mpIndInitData[idx].mIndTevStage[no]);
+        return stage;
     }
     return defaultStage;
 }
@@ -4657,17 +4655,17 @@ extern "C" f64 fn_8007023C(f64 x); /* sin */
 extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]) {
     f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
 
-    mtx[0][0] = info->mScaleX * (f32)fn_8006FCD4(angle);
-    mtx[0][1] = info->mScaleY * (f32)fn_8007023C(angle);
+    mtx[0][0] = info->mScaleX * cosf(angle);
+    mtx[0][1] = info->mScaleY * sinf(angle);
     mtx[0][2] = 0.0f;
-    mtx[0][3] = (info->mTranslationX - 0.5f) * (f32)fn_8006FCD4(angle) -
-                (info->mTranslationY - 0.5f + info->mScaleY) * (f32)fn_8007023C(angle) + 0.5f;
+    mtx[0][3] = (info->mTranslationX - 0.5f) * cosf(angle) -
+                (info->mTranslationY - 0.5f + info->mScaleY) * sinf(angle) + 0.5f;
 
-    mtx[1][0] = -info->mScaleX * (f32)fn_8007023C(angle);
-    mtx[1][1] = info->mScaleY * (f32)fn_8006FCD4(angle);
+    mtx[1][0] = -info->mScaleX * sinf(angle);
+    mtx[1][1] = info->mScaleY * cosf(angle);
     mtx[1][2] = 0.0f;
-    mtx[1][3] = -(info->mTranslationX - 0.5f) * (f32)fn_8007023C(angle) -
-                (info->mTranslationY - 0.5f + info->mScaleY) * (f32)fn_8006FCD4(angle) + 0.5f;
+    mtx[1][3] = -(info->mTranslationX - 0.5f) * sinf(angle) -
+                (info->mTranslationY - 0.5f + info->mScaleY) * cosf(angle) + 0.5f;
 
     mtx[2][0] = 0.0f;
     mtx[2][1] = 0.0f;

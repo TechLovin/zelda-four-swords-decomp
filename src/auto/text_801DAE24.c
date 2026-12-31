@@ -16,6 +16,8 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void unkVirtual_0x24();
 
+    void setUnk10C(s32 value) { unk_0x10C = value; }
+
     /* 0x004 */ u8 unk_0x004[0x108];
     /* 0x10C */ s32 unk_0x10C;
 };
@@ -33,10 +35,10 @@ extern "C" void* fn_801F856C(void); /* actor manager */
 extern "C" void* fn_801F666C(void* manager, s32 id);
 
 extern "C" void fn_801DAE24(UnkActorList* self) {
-    s32 count = self->mCount;
+    s32 count = self->getCount();
 
     for (s32 i = 0; i < count; i++) {
-        UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->mIds[i]);
+        UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->getId(i));
 
         if (actor != 0) {
             actor->unk_0x10C = -1;

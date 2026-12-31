@@ -1175,6 +1175,11 @@ void fn_80088FA8(const char* format, ...);
 typedef struct OSContext OSContext;
 typedef void (*JUTErrorHandler)(u16 error, OSContext* context, u32 dsisr, u32 dar);
 
+extern u32 lbl_80539C10; /* __OSFpscrEnableBits */
+
+JUTErrorHandler OSSetErrorHandler(u16 error, JUTErrorHandler handler);
+void fn_8008A220(u16 error, OSContext* context, u32 dsisr, u32 dar); /* JUTException::errorHandler */
+
 typedef struct GXRenderModeObj {
     /* 0x00 */ u32 viTVmode;
     /* 0x04 */ u16 fbWidth;

@@ -24,8 +24,7 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 extern void* lbl_8053AF80;
 
 static inline BOOL isFlagSet(UnkStruct_8043D67C* self, u8 mask) {
-    BOOL isSet = (self->unk_0xDE & mask) != 0;
-    return isSet;
+    return (self->unk_0xDE & mask) ? TRUE : FALSE;
 }
 
 static inline void setFlag(UnkStruct_8043D67C* self, u8 mask) {

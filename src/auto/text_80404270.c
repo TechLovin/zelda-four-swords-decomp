@@ -22,3 +22,9 @@ typedef struct UnkStruct_8050EC80 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
+BOOL fn_804045F8(void* self, s32 arg1) {
+    if (lbl_8053AAF8->unk_0x7E != 0) {
+        return ((u8)(1 << arg1) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66) != 0;
+    }
+    return FALSE;
+}

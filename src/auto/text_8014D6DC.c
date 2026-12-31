@@ -52,9 +52,14 @@ static inline void UnkBox_move(UnkBox* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
+// point between the two corners: 0 = right/bottom, 1 = left/top
+static inline void UnkBox_getPoint(const UnkBox* self, Vec2f* point, f32 ratio) {
+    point->x = ratio * (self->left - self->right) + self->right;
+    point->y = ratio * (self->top - self->bottom) + self->bottom;
+}
+
 static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
-    center->x = lbl_8053D12C * (self->left - self->right) + self->right;
-    center->y = lbl_8053D12C * (self->top - self->bottom) + self->bottom;
+    UnkBox_getPoint(self, center, lbl_8053D12C);
 }
 
 static inline void UnkActor_stop(UnkActor* self) {
@@ -65,32 +70,20 @@ static inline void UnkActor_stop(UnkActor* self) {
 }
 
 BOOL fn_8014D6DC(UnkActor* self) {
+    UnkBox box;
     Vec2f center;
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    f32 x;
-    f32 y;
     u16 tile;
 
     if (self->mPos.z > lbl_8053D160) {
         return FALSE;
     }
 
-    // 6x6 box around the actor
-    left = lbl_8053D198;
-    top = left;
-    right = lbl_8053D178;
-    bottom = right;
-    y = self->mPos.y;
-    x = self->mPos.x;
-    left += x;
-    right += x;
-    top += y;
-    bottom += y;
-    center.x = lbl_8053D12C * (left - right) + right;
-    center.y = lbl_8053D12C * (top - bottom) + bottom;
+    box.left = lbl_8053D198;
+    box.top = box.left;
+    box.right = lbl_8053D178;
+    box.bottom = box.right;
+    UnkBox_move(&box, self->mPos.x, self->mPos.y);
+    UnkBox_getCenter(&box, &center);
 
     tile = fn_802265FC(&center, self->mLayer);
     if (tile == 3) {

@@ -5166,6 +5166,20 @@ void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset) {
     fn_80040F90(start, lbl_8053A760->ptr - start);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DBCCC(J3DColorBlockLightOff* self, J3DColorBlock* block) {
+    u32 i;
+
+    self->mColorChanNum = block->getColorChanNum();
+    for (i = 0; i < 2; i++) {
+        self->mMatColor[i] = *block->getMatColor(i);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mColorChan[i] = *block->getColorChan(i);
+    }
+}
+#pragma cplusplus reset
+
 u32 fn_800DD89C(void) {
     return 'PEFL';
 }

@@ -341,6 +341,16 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     return self;
 }
 
+void fn_800850CC(JKRSolidHeap* self) {
+    fn_80043568(&self->mMutex);
+    fn_80083968(self);
+    self->mFreeSize = self->mSize;
+    self->mSolidHead = self->mStart;
+    self->mSolidTail = self->mEnd;
+    self->mStates = 0;
+    fn_80043644(&self->mMutex);
+}
+
 void fn_8008512C(JKRSolidHeap* self) {
     JKRSolidHeapState* state;
 
@@ -368,11 +378,12 @@ s32 fn_800851BC(JKRSolidHeap* self, void* ptr, u32 size) {
 }
 
 s32 fn_8008521C(JKRSolidHeap* self) {
-    s32 result = TRUE;
+    s32 result;
     u32 totalSize;
 
     fn_80043568(&self->mMutex);
-    totalSize = self->mFreeSize + ((self->mSolidHead - self->mStart) + (self->mEnd - self->mSolidTail));
+    result = TRUE;
+    totalSize = self->mFreeSize + (((u32)self->mSolidHead - (u32)self->mStart) + ((u32)self->mEnd - (u32)self->mSolidTail));
     if (totalSize != self->mSize) {
         result = FALSE;
         fn_800890B0(lbl_8045E7A0, self->mSize, totalSize);

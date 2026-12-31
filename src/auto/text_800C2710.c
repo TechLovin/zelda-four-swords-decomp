@@ -3485,8 +3485,8 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClus
 
 #pragma cplusplus on
 extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
-    anm->base.base.mFrameMax = data->mFrameMax;
     anm->base.base.mAttribute = data->mAttribute;
+    anm->base.base.mFrameMax = data->mFrameMax;
     anm->base.base.mFrame = 0.0f;
     anm->base.mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->base.mAnmTableNum[1] = data->mAnmTableNum[1];
@@ -3770,6 +3770,14 @@ void fn_800D3DC0(J3DPEBlockFogOff* self) {
     self->mZMode.mZModeID = 0xFFFF;
     self->mZCompLoc = 0xFF;
     self->mDither = 1;
+}
+
+void fn_800D3DE4(J3DPEBlockFull* self) {
+    self->mAlphaComp.mID = 0xFFFF;
+    self->mZMode.mZModeID = 0xFFFF;
+    self->mZCompLoc = 0xFF;
+    self->mDither = 1;
+    self->mFogOffset = 0;
 }
 
 s32 fn_800D3E10(void) {

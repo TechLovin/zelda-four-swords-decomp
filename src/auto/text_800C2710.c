@@ -2839,6 +2839,10 @@ s32 fn_800D3E38(void) {
     return 0x1F2;
 }
 
+s32 fn_800D3E40(void) {
+    return 0x230;
+}
+
 s32 fn_800D3E48(void) {
     return 0x69;
 }

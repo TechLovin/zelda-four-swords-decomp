@@ -1364,6 +1364,8 @@ s32 fn_8006ACE8(FILE* file) {
 }
 
 char* fn_8006D97C(char* dst, const char* src, u32 n);
+#pragma push
+#pragma use_lmw_stmw on
 u32 wcstombs(char* s, const u16* pwcs, u32 n) {
     int chars_written = 0;
     int result;
@@ -3449,6 +3451,54 @@ BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
 }
+
+s32 fn_8007581C(s32 chan, u8* percent); /* GBAGetProcessStatus */
+void fn_80075ACC(s32 chan, s32 ret);
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80075990(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 length, u8* status,
+                GBACallback callback) {
+    GBABootInfo* bootInfo = &lbl_804B9BA0[chan].bootInfo;
+    u8 percent[4];
+    s32 ret;
+
+    if (chan & ~3) {
+        return 4;
+    }
+    if (length == 0 || length > 0x40000) {
+        return 4;
+    }
+    if (paletteSpeed < -4 || paletteSpeed > 4) {
+        return 4;
+    }
+    if (paletteColor < 0 || paletteColor > 6) {
+        return 4;
+    }
+    if (programp[0xAC] * programp[0xAD] * programp[0xAE] * programp[0xAF] == 0) {
+        return 4;
+    }
+
+    ret = fn_8007581C(chan, percent);
+    if (ret != 0) {
+        return ret;
+    }
+
+    bootInfo->paletteColor = paletteColor;
+    bootInfo->paletteSpeed = paletteSpeed;
+    bootInfo->programp = programp;
+    bootInfo->length = length;
+    bootInfo->status = status;
+    bootInfo->callback = callback;
+    bootInfo->unk_0x34 = lbl_804985A0[8];
+
+    ret = fn_80075624(chan, bootInfo->status, fn_80075ACC);
+    if (ret != 0) {
+        bootInfo->callback = NULL;
+    }
+    return ret;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 /* fn_80075718 and fn_80075624 are called, not inlined: other files in the original library */
 #pragma dont_inline on

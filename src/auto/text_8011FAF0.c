@@ -114,6 +114,8 @@ extern "C" void fn_8011FAF0(Actor* self) {
     self->unk_0x0BC = 3;
     self->unk_0x0B0 = 0x0A040304;
     fn_8011F314(self);
-    fn_8011F5C0(self, 1);
+    if (self->unkVirtual_0x34()) {
+        fn_8011F5C0(self, 1);
+    }
 }
 #pragma cplusplus reset

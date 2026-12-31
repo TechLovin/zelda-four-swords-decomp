@@ -179,6 +179,9 @@ struct JUTFont {
     /* 0x3C */ virtual ResFONT* getResFont();
 };
 
+/* JUTResFont::JUTResFont(const ResFONT*, JKRHeap*); a JUTResFont is 0x70 bytes */
+extern "C" JUTFont* fn_80090DF0(JUTFont* self, const ResFONT* resFont, void* heap);
+
 typedef enum GXCullMode {
     GX_CULL_NONE,
     GX_CULL_FRONT,

@@ -53,13 +53,6 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline BOOL isPositionUsed(const UnkClass_8053AED0* self, s32 bit) {
-    if (((self->unk_0xDC >> bit) & 1) == 1) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 static inline s32 getFlag(const UnkClass_8053AED0* self, s32 bit) {
     return (self->unk_0xDC >> bit) & 1;
 }

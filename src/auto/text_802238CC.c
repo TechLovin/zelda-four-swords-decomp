@@ -33,6 +33,15 @@ extern const f32 lbl_8053FF20; /* -16.0f */
 
 void fn_802A20F0(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 arg4, s32 arg5);
 
+static inline void hitTileAt(f32 x, f32 y, s32 layer) {
+    Vec3f pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = lbl_8053FF1C;
+    fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
+}
+
 static inline void hitTile(UnkActor* self, f32 x, f32 y) {
     Vec3f pos;
 
@@ -40,4 +49,71 @@ static inline void hitTile(UnkActor* self, f32 x, f32 y) {
     pos.y = y;
     pos.z = lbl_8053FF1C;
     fn_802A20F0(lbl_8053AC98, &pos, -1, self->mLayer, 0, 0);
+}
+
+void fn_802238CC(UnkActor* self) {
+    f32 x0 = lbl_8053FF08;
+    f32 y0 = x0;
+    f32 x1 = lbl_8053FF0C;
+    f32 y1 = x1;
+
+    if (self->mState == 5) {
+        x0 = lbl_8053FF10;
+        y0 = x0;
+        x1 = lbl_8053FF14;
+        y1 = x1;
+        switch (self->mDirection) {
+            case 0: {
+                f32 y, x;
+                x = lbl_8053FF18;
+                y = lbl_8053FF1C;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            }
+            case 1: {
+                f32 y, x;
+                x = lbl_8053FF20;
+                y = lbl_8053FF1C;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            }
+            case 2: {
+                f32 y, x;
+                x = lbl_8053FF1C;
+                y = lbl_8053FF18;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            }
+            case 3: {
+                f32 y, x;
+                x = lbl_8053FF1C;
+                y = lbl_8053FF20;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            }
+        }
+    }
+
+    if (x1 - x0 > lbl_8053FF1C && y1 - y0 > lbl_8053FF1C) {
+        x0 += self->mPos.x;
+        y0 += self->mPos.y;
+        x1 += self->mPos.x;
+        y1 += self->mPos.y;
+        hitTile(self, x0, y0);
+        hitTile(self, x1, y0);
+        hitTile(self, x1, y1);
+        hitTile(self, x0, y1);
+    }
 }

@@ -337,7 +337,10 @@ typedef struct JKRSolidHeap {
     /* 0x70 */ u8* mSolidHead;
     /* 0x74 */ u8* mSolidTail;
     /* 0x78 */ JKRSolidHeapState* mStates;
-} JKRSolidHeap;
+} JKRSolidHeap; // size 0x7C
+
+/* The heap's data starts at the next 0x10 boundary after the JKRSolidHeap itself */
+#define JKR_SOLID_HEAP_SIZE ((sizeof(JKRSolidHeap) + 0xF) & ~0xF)
 
 extern "C" {
 extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */

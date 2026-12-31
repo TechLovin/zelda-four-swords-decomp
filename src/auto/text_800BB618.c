@@ -461,21 +461,22 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
 
 void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
 
-s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize) {
+/* J3DDisplayListObj::newDisplayList */
+J3DError fn_800BC19C(J3DDisplayListObj* self, u32 maxSize) {
     self->mMaxSize = (maxSize + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = fn_800844C4(self->mMaxSize, 0x20);
     self->mpDisplayList[1] = fn_800844C4(self->mMaxSize, 0x20);
     self->mSize = 0;
-    return 0;
+    return kJ3DError_Success;
 }
 
 /* J3DDisplayListObj::newSingleDisplayList */
-s32 fn_800BC1FC(J3DDisplayListObj* self, u32 maxSize) {
+J3DError fn_800BC1FC(J3DDisplayListObj* self, u32 maxSize) {
     self->mMaxSize = (maxSize + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = fn_800844C4(self->mMaxSize, 0x20);
     self->mpDisplayList[1] = self->mpDisplayList[0];
     self->mSize = 0;
-    return 0;
+    return kJ3DError_Success;
 }
 
 /* J3DDisplayListObj::J3DDisplayListObj */

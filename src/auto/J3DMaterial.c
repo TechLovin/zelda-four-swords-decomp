@@ -525,6 +525,65 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
+typedef struct J3DTexGenBlockPatched {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u32 mTexGenNum;
+    /* 0x08 */ J3DTexCoord mTexCoord[8];
+    /* 0x38 */ J3DTexMtx* mTexMtx[8];
+    /* 0x58 */ u32 unk_0x58;
+} J3DTexGenBlockPatched; // size 0x5C
+
+typedef struct J3DTexGenBlockBasic {
+    /* 0x00 */ J3DTexGenBlockPatched base;
+    /* 0x5C */ J3DNBTScale mNBTScale;
+} J3DTexGenBlockBasic; // size 0x6C, also J3DTexGenBlock4
+
+extern J3DNBTScale lbl_8046353C; /* j3dDefaultNBTScaleInfo */
+extern u8 lbl_8049B51C[];        /* J3DTexGenBlockBasic's vtable */
+extern u8 lbl_8049B588[];        /* J3DTexGenBlock4's vtable */
+extern u8 lbl_8049B5F4[];        /* J3DTexGenBlockPatched's vtable */
+
+J3DTexCoord* fn_800BDF28(J3DTexCoord* self);
+void fn_800D3660(J3DTexGenBlockPatched* self); /* J3DTexGenBlockPatched::initialize */
+void fn_800D3690(J3DTexGenBlockBasic* self);   /* J3DTexGenBlock4::initialize */
+void fn_800D36B0(J3DTexGenBlockBasic* self);   /* J3DTexGenBlockBasic::initialize */
+
+static inline void J3DNBTScale_ct(J3DNBTScale* self, J3DNBTScale* info) {
+    self->mbHasScale = info->mbHasScale;
+    self->mScale[0] = info->mScale[0];
+    self->mScale[1] = info->mScale[1];
+    self->mScale[2] = info->mScale[2];
+}
+
+static inline void* J3DTexGenBlock_ct(void* self) {
+    *(void**)self = lbl_8049A5E4;
+    return self;
+}
+
+static inline J3DTexGenBlockPatched* J3DTexGenBlockPatched_ct(J3DTexGenBlockPatched* self) {
+    J3DTexGenBlock_ct(self);
+    self->vtbl = lbl_8049B5F4;
+    fn_80066FFC(self->mTexCoord, fn_800BDF28, NULL, sizeof(J3DTexCoord), 8);
+    fn_800D3660(self);
+    return self;
+}
+
+static inline J3DTexGenBlockBasic* J3DTexGenBlock4_ct(J3DTexGenBlockBasic* self) {
+    J3DTexGenBlockPatched_ct(&self->base);
+    self->base.vtbl = lbl_8049B588;
+    J3DNBTScale_ct(&self->mNBTScale, &lbl_8046353C);
+    fn_800D3690(self);
+    return self;
+}
+
+static inline J3DTexGenBlockBasic* J3DTexGenBlockBasic_ct(J3DTexGenBlockBasic* self) {
+    J3DTexGenBlockPatched_ct(&self->base);
+    self->base.vtbl = lbl_8049B51C;
+    J3DNBTScale_ct(&self->mNBTScale, &lbl_8046353C);
+    fn_800D36B0(self);
+    return self;
+}
+
 /* J3DDrawBuffer and the packets it sorts */
 #pragma cplusplus on
 class J3DDrawBuffer;

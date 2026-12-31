@@ -242,6 +242,47 @@ typedef struct J3DDrawMtxData {
     /* 0x08 */ u16* mDrawMtxIndex;
 } J3DDrawMtxData; // size 0xC
 
+#pragma cplusplus on
+class J3DShapeMtx {
+public:
+    /* 0x00 vtable */
+    /* 0x08 */ virtual ~J3DShapeMtx();
+    /* 0x0C */ virtual u32 getType() const;
+    /* 0x10 */ virtual u32 getUseMtxNum() const;
+    /* 0x14 */ virtual u16 getUseMtxIndex(u16 idx) const;
+    /* 0x18 */ virtual void load() const;
+    /* 0x1C */ virtual void calcNBTScale(const f32* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]);
+};
+
+typedef struct J3DShape {
+    /* 0x00 */ void* unk_0x00;
+    /* 0x04 */ J3DMaterial* mMaterial;
+    /* 0x08 */ u16 mIndex;
+    /* 0x0A */ u16 mMtxGroupNum;
+    /* 0x0C */ u32 mFlags;
+    /* 0x10 */ f32 mRadius;
+    /* 0x14 */ f32 mMin[3];
+    /* 0x20 */ f32 mMax[3];
+    /* 0x2C */ u8* mVcdVatCmd;
+    /* 0x30 */ void* mVtxDesc;
+    /* 0x34 */ u8 mHasNBT;
+    /* 0x38 */ J3DShapeMtx** mShapeMtx;
+    /* 0x3C */ void** mShapeDraw;
+    /* 0x40 */ u32 mCurrentMtx[2];
+    /* 0x48 */ u8 mHasPNMTXIdx;
+    /* 0x4C */ J3DVertexData* mVertexData;
+    /* 0x50 */ J3DDrawMtxData* mDrawMtxData;
+    /* 0x54 */ u8* mScaleFlagArray;
+    /* 0x58 */ void** mDrawMtx;
+    /* 0x5C */ void** mNrmMtx;
+    /* 0x60 */ u32* mCurrentViewNo;
+    /* 0x64 */ u32 mBumpMtxOffset;
+} J3DShape; // size 0x68
+#pragma cplusplus reset
+
+extern u32 lbl_8053A9C0;       /* the default view number */
+extern const f32 lbl_8053BB90; /* 0.0f */
+
 /* J3DPacket's fields, then J3DDrawPacket's */
 typedef struct J3DDrawPacket {
     /* 0x00 */ void* vtbl;

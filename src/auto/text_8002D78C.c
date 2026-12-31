@@ -1,15 +1,8 @@
 /* Functions from 0x8002D78C to 0x8002E3D0, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct HandlerVtable {
-    /* 0x00 */ void* unk_0x00;
-    /* 0x04 */ void* unk_0x04;
-    /* 0x08 */ void* unk_0x08;
-    /* 0x0C */ s32 (*unk_0x0C)(void* self, s32 arg1, s32 arg2, s32 arg3);
-} HandlerVtable;
-
 typedef struct Handler {
-    /* 0x00 */ HandlerVtable* vtable;
+    /* 0x00 */ void* vtable;
 } Handler;
 
 typedef struct HandlerTable {
@@ -36,6 +29,14 @@ void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
 void fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
 UnkStruct_8002E200* fn_8002E200(s32 arg0);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
+
+void fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
+    if (fn_8002E200(self->unk_0x14)->unk_0x08 == 1) {
+        fn_8002DF5C(self, arg1);
+    } else {
+        fn_8002DD34(self, arg1);
+    }
+}
 
 u8* fn_8002E170(u8* base, u32 offset) {
     if (offset == 0) {

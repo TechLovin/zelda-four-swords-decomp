@@ -24,7 +24,7 @@ typedef struct UnkActor_80362B74 {
 } UnkActor_80362B74;
 
 extern const char lbl_80474BFC[];
-extern const f32 lbl_80542B10;
+extern f32 lbl_80542B10;
 
 void fn_801F06F0(UnkActor_80362B74* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 
@@ -34,4 +34,17 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_80362B74(UnkActor_80362B74* self) {
+    Vec3f pos;
+    s32 i;
+
+    fn_801F06F0(self, lbl_80474BFC, self->unk_0x26C + self->unk_0x264, lbl_80542B10, lbl_80542B10, NULL, 7);
+    Vec3f_copy(&pos, &self->mPos);
+    for (i = 0; i < 3; i++) {
+        Vec3f_copy(&self->mPos, &self->unk_0x27C[i]);
+        fn_801F06F0(self, lbl_80474BFC, self->unk_0x2E8[i] + self->unk_0x264, lbl_80542B10, lbl_80542B10, NULL, 7);
+    }
+    Vec3f_copy(&self->mPos, &pos);
 }

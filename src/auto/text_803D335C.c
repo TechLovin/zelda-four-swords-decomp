@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct SaveSlot {
     /* 0x00 */ u8 mData[0xC0];
@@ -36,3 +37,21 @@ void* memcpy(void* dst, const void* src, u32 size);
 s32 fn_803B93E8(void* self, SaveSlot* slots, UnkBuffer_803B93E8* buffers, s32 index); // resets a slot
 void fn_803B9D54(void* self, const void* src1, u32 size1, const void* src2, u32 size2, s32 offset);
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
+
+void fn_803D335C(UnkStruct_803D335C* self) {
+    s32 i;
+
+    fn_803B93E8(&lbl_8050EC80, self->mSlots, self->mBuffers, 0);
+    fn_803BACF8(self->mSlots, 0);
+    fn_803B93E8(&lbl_8050EC80, self->mSlots, self->mBuffers, 1);
+    fn_803BACF8(self->mSlots, 1);
+    fn_803B93E8(&lbl_8050EC80, self->mSlots, self->mBuffers, 2);
+    fn_803BACF8(self->mSlots, 2);
+    fn_803B9D54(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), self->mBuffers, sizeof(self->mBuffers), 0);
+    for (i = 0; i < 3; i++) {
+        if (i != lbl_8050EC80.mIndex) {
+            memcpy(&lbl_8050EC80.mSlots[i], &self->mSlots[i], sizeof(SaveSlot));
+        }
+    }
+    self->unk_0x216C = 0x10;
+}

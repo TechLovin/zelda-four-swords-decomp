@@ -936,6 +936,22 @@ extern void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark); // G
 extern GXFifoObj* fn_8005A454(void); // GXGetCPUFifo
 extern GXFifoObj* fn_8005A45C(void); // GXGetGPFifo
 
+#define GX_WRITE_BP_REG(val)  \
+    do {                      \
+        GXWGFifo.u8 = 0x61;   \
+        GXWGFifo.u32 = (val); \
+    } while (0)
+
+// Dolphin SDK GXLight.c
+typedef struct GXLightObj {
+    /* 0x00 */ u32 reserved[3];
+    /* 0x0C */ u32 color;
+    /* 0x10 */ f32 a[3];
+    /* 0x1C */ f32 k[3];
+    /* 0x28 */ f32 lpos[3];
+    /* 0x34 */ f32 ldir[3];
+} GXLightObj; // size 0x40
+
 #define GX_TF_RGBA8 6
 #define GX_TF_C4 8
 #define GX_TF_C8 9

@@ -28,3 +28,9 @@ typedef struct UnkStruct_8039A510 {
 } UnkStruct_8039A510;
 
 extern const f32 lbl_805431DC; /* 0.0f */
+
+void fn_8039A510(UnkStruct_8039A510* self) {
+    self->unk_0x281++;
+    self->unk_0x202[self->unk_0x281] = self->unk_0x22C;
+    self->unk_0x257[self->unk_0x281] = 0;
+}

@@ -1785,6 +1785,14 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
 
+#pragma cplusplus on
+extern "C" void* fn_8009DB08(const char* name);
+extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
+extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 index, JUTPalette* palette) {
+    return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
+}
+#pragma cplusplus reset
+
 /* J2DPictureEx::getBlackWhite */
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
 

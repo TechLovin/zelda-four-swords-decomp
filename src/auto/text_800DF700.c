@@ -305,6 +305,31 @@ typedef struct J3DBlend : public J3DBlendInfo {
 
 extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
 
+#pragma cplusplus on
+typedef struct J3DFogInfo {
+    /* 0x00 */ u8 mType;
+    /* 0x01 */ u8 mAdjEnable;
+    /* 0x02 */ u16 mCenter;
+    /* 0x04 */ f32 mStartZ;
+    /* 0x08 */ f32 mEndZ;
+    /* 0x0C */ f32 mNearZ;
+    /* 0x10 */ f32 mFarZ;
+    /* 0x14 */ GXColor mColor;
+    /* 0x18 */ u16 mFogAdjTable[10];
+} J3DFogInfo; /* size = 0x2C */
+#pragma cplusplus reset
+
+extern const J3DFogInfo lbl_80463510;                     /* j3dDefaultFogInfo */
+void fn_800E4910(J3DFogInfo* dst, const J3DFogInfo* src); /* J3DFogInfo::operator= */
+
+#pragma cplusplus on
+typedef struct J3DFog : public J3DFogInfo {
+    J3DFog() { fn_800E4910(this, &lbl_80463510); }
+
+    void setFogInfo(J3DFogInfo info) { fn_800E4910(this, &info); }
+} J3DFog; /* size = 0x2C */
+#pragma cplusplus reset
+
 typedef struct J3DMaterialFactory_v21 {
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData_v21* mpMaterialInitData;
@@ -1129,6 +1154,34 @@ extern "C" void fn_800E1EC8(const J3DShapeMtxConcatView* self) {
     (self->*func)(0, lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex]);
 }
 
+extern "C" void fn_800E1F9C(const J3DShapeMtxConcatView* self, s32 slot, u16 index, f32 (*mtx)[4]) {
+    if (lbl_8053AA0C[index] == 1) {
+        if (lbl_8053AA14 == 0x2000) {
+            fn_800D32C0(mtx, GX_TEXMTX0);
+        }
+        if (lbl_8053AA10 == 0) {
+            fn_800D31E8(mtx, 0);
+        } else {
+            f32 nrmMtx[3][3];
+            Mtx34_copyTo33(mtx, nrmMtx);
+            fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);
+            fn_800D3254(nrmMtx, 0);
+        }
+    } else {
+        f32 nrmMtx[3][3];
+        fn_800BBA14(mtx, nrmMtx);
+        if (lbl_8053AA14 == 0x2000) {
+            fn_800D3358(nrmMtx, GX_TEXMTX0);
+        }
+        if (lbl_8053AA10 == 0) {
+            fn_800D3254(nrmMtx, 0);
+        } else {
+            fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);
+            fn_800D3254(nrmMtx, 0);
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800E20C0(const J3DShapeMtxMulti* self) {
     J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
@@ -1191,24 +1244,24 @@ void fn_800BB8D8(f32 (*mtx)[4]);                          /* J3DCalcYBBoardMtx *
 void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]);     /* J3DPSCalcInverseTranspose */
 void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale);        /* J3DScaleNrmMtx */
 void fn_800D3254(f32 (*mtx)[3], u32 id);                  /* J3DFifoLoadNrmMtxImm3x3 */
-void fn_800E2648(const J3DShapeMtx* self) {
+extern "C" void fn_800BB8D8(f32 (*mtx)[4]);                   /* J3DCalcYBBoardMtx */
+extern "C" void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale); /* J3DScaleNrmMtx */
+extern "C" void fn_800E2648(const J3DShapeMtx* self) {
     f32 mtx[3][4];
     f32 nrmMtx[3][3];
-    J3DModel* model = lbl_80536C50.mModel;
-    J3DModelData* modelData = model->mModelData;
-    u16 drawMtxIndex = modelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex];
+    u16 drawMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex];
 
-    if (modelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex] == 0) {
-        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
+    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex] == 0) {
+        fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
     } else {
-        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
+        fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
     }
 
     fn_800BB8D8(mtx);
     fn_800D3168(mtx, 0);
 
     if (lbl_8053AA0C[self->mUseMtxIndex] == 1) {
-        if (!lbl_8053AA10) {
+        if (lbl_8053AA10 == 0) {
             fn_800D31E8(mtx, 0);
         } else {
             fn_800BBEE4(mtx, lbl_80536C50.mNBTScale);
@@ -1216,7 +1269,7 @@ void fn_800E2648(const J3DShapeMtx* self) {
         }
     } else {
         fn_800BBA14(mtx, nrmMtx);
-        if (!lbl_8053AA10) {
+        if (lbl_8053AA10 == 0) {
             fn_800D3254(nrmMtx, 0);
         } else {
             fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);

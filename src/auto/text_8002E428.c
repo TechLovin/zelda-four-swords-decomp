@@ -37,6 +37,31 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
 
+void fn_8002E65C(JASBasicInst* self, u32 count, JKRHeap* heap) {
+    void* block;
+
+    fn_80066F08(self->mKeymap, (void*)fn_8002E74C);
+    /* new (heap, 0) UnkTable_8002E800[count] */
+    block = fn_80084514(count * sizeof(UnkTable_8002E800) + 0x10, heap, 0);
+    self->mKeymap = (UnkTable_8002E800*)fn_800671B0(block, (void*)fn_8002E890, (void*)fn_8002E74C,
+                                                    sizeof(UnkTable_8002E800), count);
+    self->mKeymapCount = count;
+}
+
+void fn_8002E6E8(JASBasicInst* self, JASInstEffect* effect) {
+    JASInstEffect* node;
+
+    if (self->mEffects == NULL) {
+        self->mEffects = effect;
+        return;
+    }
+    node = self->mEffects;
+    while (node->mNext != NULL) {
+        node = node->mNext;
+    }
+    node->mNext = effect;
+}
+
 void fn_8002E718(JASBasicInst* self, s32 index, void* osc) {
     self->mOscs[index] = osc;
 }

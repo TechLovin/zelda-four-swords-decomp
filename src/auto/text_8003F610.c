@@ -435,6 +435,10 @@ void fn_800489B0(void) {
 
 }
 
+s32 fn_8004AE90(void) {
+    return 0x80000000;
+}
+
 BOOL fn_8004B27C(DVDCommandBlock* block) {
     BOOL enabled;
     DVDCommandBlock* prev;
@@ -455,7 +459,7 @@ BOOL fn_8004B27C(DVDCommandBlock* block) {
 
 void __DVDStoreErrorCode(u32 error) {
     OSSramEx* sram;
-    u8 num;
+    u32 num;
 
     if (error == 0x1234567) {
         num = 255;

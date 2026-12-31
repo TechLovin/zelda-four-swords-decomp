@@ -189,3 +189,7 @@ void fn_800CC5A8(void) {
 
 }
 
+void fn_800CC6F4(void) {
+
+}
+

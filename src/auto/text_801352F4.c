@@ -65,16 +65,11 @@ static inline BOOL isPlayerBitSet(s32 index) {
 
 void fn_80021840(void);
 BOOL fn_80136320(UnkStruct_8053AAF8* self) {
-    if (lbl_8053AAF8 != NULL) {
-        s32 state = self->unk_0x4C;
-
-        if (state == 0) {
-            return TRUE;
-        }
-        if (state == 1 || state == 2 || state == 3 || state == 4 || state == 5 || state == 6 || state == 9 ||
-            state == 12) {
-            return TRUE;
-        }
+    if (lbl_8053AAF8 != NULL &&
+        (self->unk_0x4C == 0 || self->unk_0x4C == 1 || self->unk_0x4C == 2 || self->unk_0x4C == 3 ||
+         self->unk_0x4C == 4 || self->unk_0x4C == 5 || self->unk_0x4C == 6 || self->unk_0x4C == 9 ||
+         self->unk_0x4C == 12)) {
+        return TRUE;
     }
     return FALSE;
 }

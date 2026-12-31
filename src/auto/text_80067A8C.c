@@ -108,7 +108,6 @@ extern void* lbl_804989BC[]; /* TParseResource vtable */
 struct TNodeLinkList {
     struct iterator {
         explicit iterator(TLinkListNode* node) { mNode = node; }
-        iterator(const iterator& other) { mNode = other.mNode; }
 
         iterator& operator++() {
             mNode = mNode->mNext;

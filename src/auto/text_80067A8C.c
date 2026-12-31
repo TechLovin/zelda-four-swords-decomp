@@ -150,7 +150,8 @@ struct TResourceEnumerator {
     TResourceEnumerator(TResourceLinkList::iterator current, TResourceLinkList::iterator end)
         : mCurrent(current), mEnd(end) {}
 
-    operator bool() const { return mCurrent != mEnd; }
+    bool isEnd() const { return mCurrent != mEnd; }
+    operator bool() const { return isEnd(); }
     TResource& operator*() {
         TResource& resource = *mCurrent;
         ++mCurrent;
@@ -1457,6 +1458,15 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+s32 fn_80076968(s32 chan, u8* dst, u8* status) {
+    s32 ret = GBAReadAsync(chan, dst, status, fn_80076C60);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return fn_80076C94(chan);
 }
 
 void fn_800769FC(s32 chan) {

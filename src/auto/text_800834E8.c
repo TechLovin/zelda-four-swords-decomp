@@ -214,7 +214,7 @@ void fn_800845C8(void) {
 
 }
 
-u8 fn_800845CC(JKRHeap* self, const JKRHeapState* a, const JKRHeapState* b) {
+extern "C" bool fn_800845CC(JKRHeap* self, const JKRHeapState* a, const JKRHeapState* b) {
     return a->mCheckCode == b->mCheckCode;
 }
 

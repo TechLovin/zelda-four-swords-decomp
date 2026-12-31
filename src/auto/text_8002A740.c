@@ -55,10 +55,24 @@ struct JKRThread {
     /* 0x50 */ u8 unk_0x50[0x24];
     /* 0x74 */ JKRHeap* mCurrentHeap;
     /* 0x78 */ u32 unk_0x78;
+
+    inline JKRThread(JKRHeap* heap, u32 stackSize, s32 messageCount, s32 priority);
 }; // size 0x7C
+
+extern "C" void* lbl_8053A2A8;   // JASGlobalInstance<JASAudioThread>::sInstance
+extern "C" JKRHeap* lbl_8053A2C0; // JASDram
+extern "C" void* lbl_804918D0[]; // JASAudioThread's vtable
+extern "C" void OSInitThreadQueue(OSThreadQueue* queue);
+extern "C" JKRThread* fn_8008552C(JKRThread* self, JKRHeap* heap, u32 stackSize, s32 messageCount,
+                                  s32 priority); // JKRThread's constructor
+
+inline JKRThread::JKRThread(JKRHeap* heap, u32 stackSize, s32 messageCount, s32 priority) {
+    fn_8008552C(this, heap, stackSize, messageCount, priority);
+}
 
 template <typename T>
 struct JASGlobalInstance {
+    JASGlobalInstance() { lbl_8053A2A8 = getInstance(); }
     T* getInstance() { return (T*)this; }
 };
 
@@ -66,7 +80,11 @@ struct JASAudioThread : public JKRThread, public JASGlobalInstance<JASAudioThrea
     /* 0x7C */ OSThreadQueue mThreadQueue;
     /* 0x84 */ u8 unk_0x84;
 
-    inline JASAudioThread(s32 priority);
+    JASAudioThread(s32 priority) : JKRThread(lbl_8053A2C0, 0x1000, 0x10, priority) {
+        vtable = lbl_804918D0;
+        unk_0x84 = FALSE;
+        OSInitThreadQueue(&mThreadQueue);
+    }
 }; // size 0x88
 #pragma cplusplus reset
 

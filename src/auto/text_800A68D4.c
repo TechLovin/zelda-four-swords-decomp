@@ -370,6 +370,10 @@ u32 fn_800AE16C(void) {
     return 'TV16';
 }
 
+s32 fn_800AE178(void) {
+    return 0x10;
+}
+
 void fn_800AE180(J2DTevBlock16* self, u32 index, u16 texNo) {
     self->mTexNo[index] = texNo;
 }

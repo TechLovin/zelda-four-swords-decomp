@@ -29,6 +29,10 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053EFC4) {
         f32 guess = __frsqrte(x);
@@ -67,48 +71,50 @@ s32 fn_801D0020(UnkActor_801D0020* self, const Vec2f* pos, s32 player, u8 useSho
 
 void fn_801D00B4(UnkActor_801D0020* self, s32 player, f32 maxSpeed, Vec2f* out) {
     const Vec3f* target = &self->mPlayerPos[player];
-    f32 y = target->y - self->mPos.y;
     f32 x = target->x - self->mPos.x;
+    f32 y = target->y - self->mPos.y;
     f32 length = x * x + y * y;
     f32 dx;
     f32 dy;
+    f32 distance;
 
     if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
-        length = invSqrt(length);
-        x *= length;
-        y *= length;
+        f32 scale = invSqrt(length);
+        x *= scale;
+        y *= scale;
     }
     dx = target->x - self->mPos.x;
     dy = target->y - self->mPos.y;
     out->x = x;
     out->y = y;
-    length = fastSqrt(square(dx) + square(dy));
-    if (length < maxSpeed) {
-        maxSpeed = length;
+    distance = fastSqrt(square(dx) + square(dy));
+    if (distance < maxSpeed) {
+        maxSpeed = distance;
     }
     out->x *= maxSpeed;
     out->y *= maxSpeed;
 }
 
 void fn_801D01A0(UnkActor_801D0020* self, const Vec2f* target, Vec2f* out, f32 maxSpeed) {
-    f32 y = target->y - self->mPos.y;
     f32 x = target->x - self->mPos.x;
+    f32 y = target->y - self->mPos.y;
     f32 length = x * x + y * y;
-    f32 dx;
-    f32 dy;
+    f32 distance;
 
     if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
-        length = invSqrt(length);
+        if (!(length <= lbl_8053EFC4)) {
+            f32 guess = __frsqrte(length);
+            length = lbl_8053EFE4 * guess * (lbl_8053EFE8 - length * (guess * guess));
+        }
         x *= length;
         y *= length;
     }
-    dx = target->x - self->mPos.x;
-    dy = target->y - self->mPos.y;
+    distance = square(target->x - self->mPos.x) + square(target->y - self->mPos.y);
     out->x = x;
     out->y = y;
-    length = fastSqrt(square(dx) + square(dy));
-    if (length < maxSpeed) {
-        maxSpeed = length;
+    distance = fastSqrt(distance);
+    if (distance < maxSpeed) {
+        maxSpeed = distance;
     }
     out->x *= maxSpeed;
     out->y *= maxSpeed;

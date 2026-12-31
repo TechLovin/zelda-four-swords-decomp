@@ -40,3 +40,14 @@ static inline u8 checkList(s32 layer, UnkPos* pos, s32 id) {
 
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
 }
+
+u8 fn_802C18BC(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
+    if (self->mTimer == 0) {
+        if (checkList(layer, pos, self->unk_0x198)) {
+            return TRUE;
+        }
+        return fn_802C1970(self, layer, pos);
+    }
+    self->mTimer--;
+    return FALSE;
+}

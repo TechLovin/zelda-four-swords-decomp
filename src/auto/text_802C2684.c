@@ -58,10 +58,11 @@ static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
 }
 
 static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
-    f32 x = sceneRect->x1;
-    f32 y = sceneRect->y1;
+    UnkVec2f offset;
 
-    UnkRect_move(rect, -x, -y);
+    offset.x = -sceneRect->x1;
+    offset.y = -sceneRect->y1;
+    UnkRect_move(rect, offset.x, offset.y);
 }
 
 static inline void UnkActor_getRect(const UnkActor_802C2684* self, UnkRect* rect) {

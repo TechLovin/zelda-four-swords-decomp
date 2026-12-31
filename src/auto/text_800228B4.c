@@ -25,8 +25,13 @@ typedef struct JAISeqDataRegion {
     /* 0x04 */ u32 mSize;
 } JAISeqDataRegion; // size 0x8
 
+typedef struct JAISoundID {
+    /* 0x0 */ u32 mId;
+} JAISoundID; // size 0x4
+
 typedef struct JAISound {
-    /* 0x00 */ u8 unk_0x0[0x1C];
+    /* 0x00 */ u8 unk_0x0[0x18];
+    /* 0x18 */ JAISoundID mSoundID;
     /* 0x1C */ u8 mStatus_0x80 : 1;
     /* 0x1C */ u8 mPaused : 1;
     /* 0x1D */ u8 unk_0x1D[0x83];

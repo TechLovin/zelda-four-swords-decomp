@@ -33,8 +33,10 @@ extern const f32 lbl_8053FF20; /* -16.0f */
 
 void fn_802A20F0(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 arg4, s32 arg5);
 
-static inline void hitTileAt(s32 layer, f32 x, f32 y, f32 z) {
+static inline void hitTileAt(UnkActor* self, f32 x, f32 y) {
     Vec3f pos;
+    f32 z = lbl_8053FF1C;
+    s32 layer = self->mLayer;
 
     pos.x = x;
     pos.y = y;
@@ -112,9 +114,9 @@ void fn_802238CC(UnkActor* self) {
         y0 += self->mPos.y;
         x1 += self->mPos.x;
         y1 += self->mPos.y;
-        hitTileAt(self->mLayer, x0, y0, lbl_8053FF1C);
-        hitTileAt(self->mLayer, x1, y0, lbl_8053FF1C);
-        hitTileAt(self->mLayer, x1, y1, lbl_8053FF1C);
-        hitTileAt(self->mLayer, x0, y1, lbl_8053FF1C);
+        hitTile(self, x0, y0, lbl_8053FF1C);
+        hitTile(self, x1, y0, lbl_8053FF1C);
+        hitTile(self, x1, y1, lbl_8053FF1C);
+        hitTile(self, x0, y1, lbl_8053FF1C);
     }
 }

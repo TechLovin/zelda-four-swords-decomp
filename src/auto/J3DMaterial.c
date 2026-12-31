@@ -1247,6 +1247,14 @@ void fn_800C1108(void) {
     fn_800C1128();
 }
 
+u8 fn_800C176C(void* reg) {
+    u8 cmd = ((u8*)reg)[1];
+    if (cmd >= 0x80 && cmd <= 0xBB) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u16 fn_800C1790(void *arg0) {
     return (u16) M2C_FIELD(arg0, s32 *, 1);
 }

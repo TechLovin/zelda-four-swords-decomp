@@ -8,3 +8,8 @@ typedef struct UnkActor UnkActor;
 
 void fn_8025F698(UnkActor* self, u8 arg1);
 BOOL fn_80251AEC(UnkActor* self, s32 arg1);
+
+void fn_8026000C(UnkActor* self) {
+    fn_8025F698(self, 0);
+    fn_80251AEC(self, 0);
+}

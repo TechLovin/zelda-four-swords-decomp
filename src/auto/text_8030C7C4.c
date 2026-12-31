@@ -62,6 +62,22 @@ static inline void setViewRect(UnkStruct_8053AB10_24* view, f32 left, f32 top, f
     view->unk_0x17E = 1;
 }
 
+static inline void copyViewRect(UnkStruct_8053AB10_24* view, const UnkRect_8030C7C4* rect) {
+    view->unk_0x180.left = rect->left;
+    view->unk_0x180.top = rect->top;
+    view->unk_0x180.right = rect->right;
+    view->unk_0x180.bottom = rect->bottom;
+    view->unk_0x17E = 1;
+}
+
+static inline void setViewCenter(UnkStruct_8053AB10_24* view, const Vec2f* center, f32 width, f32 height) {
+    view->unk_0x180.left = center->x - 0.5f * width;
+    view->unk_0x180.top = center->y - 0.5f * height;
+    view->unk_0x180.right = center->x + 0.5f * width;
+    view->unk_0x180.bottom = center->y + 0.5f * height;
+    view->unk_0x17E = 1;
+}
+
 static inline void setRect(UnkRect_8030C7C4* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;
@@ -72,11 +88,11 @@ static inline void setRect(UnkRect_8030C7C4* rect, f32 left, f32 top, f32 right,
 void fn_8030C7C4(void* arg0, const Vec2f* center, f32 width) {
     f32 height = width * getEfbHeight(lbl_8053A980) / getFbWidth(lbl_8053A980);
     UnkRect_8030C7C4 rect;
-    UnkStruct_8053AB10_24* view;
 
-    setRect(&rect, center->x - width / 2.0f, center->y - height / 2.0f, center->x + width / 2.0f,
-            center->y + height / 2.0f);
-    view = lbl_8053AB10->unk_0x24;
-    setRect(&view->unk_0x180, rect.left, rect.top, rect.right, rect.bottom);
-    view->unk_0x17E = 1;
+    rect.left = center->x - 0.5f * width;
+    rect.right = center->x + 0.5f * width;
+    rect.top = center->y - 0.5f * height;
+    rect.bottom = center->y + 0.5f * height;
+    getView()->unk_0x180 = rect;
+    getView()->unk_0x17E = 1;
 }

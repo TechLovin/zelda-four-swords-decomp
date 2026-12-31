@@ -27,26 +27,7 @@ typedef struct UnkStruct_801D7830 {
 
 extern const f32 lbl_8053F150; /* 0.0f */
 
-static inline void resetIds(UnkStruct_801D77B4* self, s32 id) {
-    self->unk_0x00[0] = id;
-    self->unk_0x00[1] = id;
-    self->unk_0x00[2] = id;
-    self->unk_0x00[3] = id;
-    self->unk_0x00[4] = id;
-    self->unk_0x00[5] = id;
-    self->unk_0x00[6] = id;
-    self->unk_0x00[7] = id;
-    self->unk_0x00[8] = id;
-    self->unk_0x00[9] = id;
-    self->unk_0x00[10] = id;
-    self->unk_0x00[11] = id;
-    self->unk_0x00[12] = id;
-    self->unk_0x00[13] = id;
-    self->unk_0x00[14] = id;
-    self->unk_0x00[15] = id;
-}
-
-UnkStruct_801D77B4* fn_801D77B4(UnkStruct_801D77B4* self) {
+void fn_801D77B4(UnkStruct_801D77B4* self) {
     self->unk_0x00[0] = -1;
     self->unk_0x00[1] = -1;
     self->unk_0x00[2] = -1;
@@ -74,7 +55,6 @@ UnkStruct_801D77B4* fn_801D77B4(UnkStruct_801D77B4* self) {
     self->unk_0x5C = lbl_8053F150;
     self->unk_0x60 = lbl_8053F150;
     self->unk_0x64 = 0;
-    return self;
 }
 
 void fn_801D7830(UnkStruct_801D7830* self) {

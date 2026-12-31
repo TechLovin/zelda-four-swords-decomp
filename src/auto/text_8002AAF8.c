@@ -104,6 +104,21 @@ extern "C" s32 fn_8002AC14(JASChannel* self) {
     self->mStatus = 1;
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8002ACD8(JASChannel* self) {
+    JASDSPChannel* dspChannel = fn_8002C790(self->mPriority, fn_8002B18C, self);
+    if (!dspChannel) {
+        delete self;
+        return 0;
+    }
+    self->mDspChannel = dspChannel;
+    fn_8002C598(dspChannel);
+    self->mStatus = 1;
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

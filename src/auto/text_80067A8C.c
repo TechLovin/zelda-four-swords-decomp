@@ -404,7 +404,7 @@ typedef struct GBAControlBlock {
     /* 0x18 */ u8* ptr;
     /* 0x1C */ GBACallback callback;
     /* 0x20 */ s32 ret;
-    /* 0x24 */ u8 unk_0x24[0xC];
+    /* 0x24 */ OSThreadQueue threadQueue;
     /* 0x30 */ s64 delay;
     /* 0x38 */ void (*proc)(s32 chan);
     /* 0x3C */ u8 unk_0x3C[0x4];
@@ -1198,6 +1198,36 @@ s32 fn_8007090C(void) {
         OSRestoreInterrupts(level);
     }
     return lbl_8053A754;
+}
+
+extern u32 __OSMaskInterrupts(u32 mask);
+extern void (*lbl_8053A748)(s32 param);                    /* MTRCallback */
+extern void (*lbl_8053A74C)(s16 interrupt, OSContext* context); /* DBGCallback */
+extern u8* volatile lbl_8053A758;                          /* pEXIInputFlag */
+volatile u32 __PIRegs[12] : 0xCC003000;
+void fn_800709FC(u8** inputPendingPtr, void (*callback)(s32 param)) {
+    BOOL level = OSDisableInterrupts();
+
+    lbl_8053A758 = &lbl_8053A75C;
+    *inputPendingPtr = lbl_8053A758;
+    lbl_8053A748 = callback;
+    __OSMaskInterrupts(0x18000);
+    __EXIRegs[10] = 0;
+    OSRestoreInterrupts(level);
+}
+
+void fn_80070A74(s16 interrupt, OSContext* context) {
+    __PIRegs[0] = 0x1000;
+    if (lbl_8053A74C != NULL) {
+        lbl_8053A74C(interrupt, context);
+    }
+}
+
+void fn_80070AB4(void) {
+    lbl_8053A75C = 1;
+    if (lbl_8053A748 != NULL) {
+        lbl_8053A748(0);
+    }
 }
 
 BOOL fn_80070D54(u32* mail) {

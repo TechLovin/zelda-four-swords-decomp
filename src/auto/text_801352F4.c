@@ -20,3 +20,7 @@ void fn_802B1610(void* arg0, s32 arg1, void* arg2);
 u8 fn_8030A308(void* arg0, s32 arg1);
 s32 fn_8030AAF4(s32 arg0);
 void fn_8037A708(void* arg0);
+
+void fn_80139958(void) {
+    fn_8037A708(lbl_8053AD68);
+}

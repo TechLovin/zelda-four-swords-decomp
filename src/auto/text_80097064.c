@@ -227,3 +227,7 @@ void fn_800A6568(void) {
 
 }
 
+s32 fn_800A656C(void) {
+    return 0;
+}
+

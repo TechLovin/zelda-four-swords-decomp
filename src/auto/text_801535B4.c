@@ -35,6 +35,10 @@ typedef struct {
 
 extern SinCosEntry lbl_8052EBC0[];
 
+static inline f32 Lerp(f32 from, f32 to, f32 t) {
+    return t * (to - from) + from;
+}
+
 static inline void Vec2f_Set(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;

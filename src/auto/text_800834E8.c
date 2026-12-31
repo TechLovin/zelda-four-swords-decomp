@@ -1,6 +1,9 @@
 /* Functions from 0x800834E8 to 0x800858F8, found by decomp-toolkit. */
 #include "common.h"
 
+/* JKernel calls its own small functions (operator delete -> JKRHeap::free): built without auto-inlining. */
+#pragma auto_inline off
+
 #pragma cplusplus on
 
 class JKRHeap {
@@ -232,6 +235,24 @@ JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection
     self->mVolumeName = self->mStringTable + self->mNodes->nameOffset;
     fn_80087010(&lbl_8052E844, &self->mFileLoaderLink);
     self->mIsMounted = TRUE;
+    return self;
+}
+
+JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
+    if (self != 0) {
+        self->vtbl = lbl_80498EF8;
+        if (self->mIsMounted == TRUE) {
+            if (self->mIsOpen && self->mArcHeader != 0) {
+                fn_800838F4(self->mArcHeader, self->mHeap);
+            }
+            fn_80087298(&lbl_8052E844, &self->mFileLoaderLink);
+            self->mIsMounted = FALSE;
+        }
+        fn_8007BD24(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
     return self;
 }
 

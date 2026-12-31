@@ -11,7 +11,7 @@ f32* fn_8023E724(s32 player); /* the player's position */
 s32 fn_8023B6CC(s32 player);
 
 /* fn_801F2FAC, inlined */
-static inline BOOL checkPlayerHits(UnkActor* self) {
+static inline u8 checkPlayerHits(UnkActor* self) {
     s32 type;
     u8 result = FALSE;
     s32 i;
@@ -24,11 +24,11 @@ static inline BOOL checkPlayerHits(UnkActor* self) {
     return result;
 }
 
-u8 fn_801F305C(UnkActor* self) {
-    u8 result = checkPlayerHits(self);
+BOOL fn_801F305C(UnkActor* self) {
+    BOOL result = checkPlayerHits(self);
 
     if (!result) {
-        result = fn_801F2DB4(self, 'NULL', 'NULL', NULL);
+        return fn_801F2DB4(self, 'NULL', 'NULL', NULL);
     }
     return result;
 }

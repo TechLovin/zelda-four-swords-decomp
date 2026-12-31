@@ -46,9 +46,6 @@ static inline f32 getPaneWidth(const UnkPane* pane) {
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY);
 
-static inline void scalePane(UnkPane* pane, f32 scale) {
-    fn_80402CE0(pane, scale, scale);
-}
 
 s32 fn_804432DC(UnkStruct_804434B8* self, u8 index, s16 timer, s16 arg3) {
     if (index < 8 && self->mState == 3) {

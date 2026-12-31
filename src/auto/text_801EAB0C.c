@@ -16,3 +16,16 @@ BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
     }
     return result;
 }
+
+void fn_801EAD68(UnkStruct_801EAB0C* arg0) {
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        arg0->unk_0x00[i] = 0;
+    }
+    for (i = 0; i < 16; i++) {
+        arg0->unk_0x04[i] = 0;
+        arg0->unk_0x14[i] = -1;
+    }
+}
+

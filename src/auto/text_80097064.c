@@ -1022,6 +1022,31 @@ s32 fn_800977F8(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DPicture* fn_80097800(J2DPicture* self, const ResTIMG* img) {
+    fn_800948E0(self);
+    *(void**)self = lbl_80499628;
+    fn_80066FFC(self->mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    fn_80066FFC(self->mCornerColor, (void*)fn_8009711C, 0, sizeof(JUTColor), 4);
+    self->mBlendKonstColor.set(0xFFFFFFFF);
+    self->mBlendKonstAlpha.set(0xFFFFFFFF);
+    self->mTexture[0] = 0;
+    self->mTexture[1] = 0;
+    self->mTexture[2] = 0;
+    self->mTexture[3] = 0;
+    self->unk_0x111 = 0;
+    self->mTextureNum = 0;
+    if (img != 0) {
+        self->append(img, lbl_8053B9D8);
+    }
+    self->mPalette = 0;
+    fn_80098120(self);
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_800978E8(J2DPicture* self, const ResTIMG* img, f32 blend) {
     return self->insert(img, self->mTextureNum, blend);
 }
@@ -1238,6 +1263,32 @@ extern "C" bool fn_8009A568(J2DPicture* self, const ResTIMG* img) {
     }
     return fn_80096328(self, img);
 }
+
+#pragma cplusplus on
+extern "C" u8 fn_8009A5CC(J2DPicture* self, u8 index) {
+    u8 usedTluts = 0;
+
+    for (u8 i = 0; i < self->mTextureNum; i++) {
+        if (i != index && self->mTexture[i] != 0) {
+            const ResTIMG* img = self->mTexture[i]->getTexInfo();
+            if (img != 0 && img->indexTexture != 0) {
+                u8 tlutName = self->mTexture[i]->mTlutName;
+                u8 tlut = tlutName - (tlutName >= 0x10 ? 0x10 : 0);
+                if (tlut < 4) {
+                    usedTluts |= 1 << tlut;
+                }
+            }
+        }
+    }
+    for (u8 i = 0; i < 4; i++) {
+        if ((usedTluts & (1 << i)) == 0) {
+            return i;
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

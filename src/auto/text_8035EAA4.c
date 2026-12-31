@@ -15,3 +15,17 @@ typedef struct UnkActor_8035EAA4 {
 void fn_801F0E34(void* actor, u32 soundId, s32 arg2);
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_8035EAA4(UnkActor_8035EAA4* self) {
+    if (self->unk_0x234 == 0) {
+        UnkActor_8035EAA4* target;
+
+        fn_801F0E34(self, 0x30085, 0);
+        target = fn_801F666C(fn_801F856C(), self->unk_0x23C);
+        if (target != NULL) {
+            target->unk_0x238 = 1;
+        }
+        self->unk_0x234 = 0x78;
+        self->unk_0x230++;
+    }
+}

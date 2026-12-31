@@ -171,6 +171,11 @@ void fn_8003EF58(JAUSoundObject* self) {
 }
 
 #pragma cplusplus on
+extern "C" bool fn_8003F004(JAUSoundObject* self, JAISoundHandle* handle) {
+    return true;
+}
+
+#pragma cplusplus on
 extern "C" void fn_8003F00C(JAUSoundObject* self) {
     if (self->unk_0x0C) {
         fn_80026100(self, self->mPosition);

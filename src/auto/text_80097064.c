@@ -204,6 +204,10 @@ void fn_8009AAF8(void) {
 
 }
 
+s32 fn_8009DEFC(void) {
+    return 8;
+}
+
 void fn_8009DF98(void) {
 
 }
@@ -343,7 +347,12 @@ public:
 };
 
 extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
-    self->draw(TBox2(TVec2(x, y), width, height));
+    TBox2 box;
+    TVec2 pos(x, y);
+
+    box.i = pos;
+    box.f.set(x + width, y + height);
+    self->draw(box);
 }
 #pragma cplusplus reset
 

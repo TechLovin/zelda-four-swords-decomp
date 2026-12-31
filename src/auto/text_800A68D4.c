@@ -182,6 +182,9 @@ extern "C" bool fn_800963B0(J2DTextBoxEx* self, const ResFONT* font);
 /* J2DMaterial::setAnimation(J2DAnmColor*) */
 extern "C" void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm);
 
+/* J2DPane::isUsed(const ResTIMG*) */
+extern "C" bool fn_80096328(struct J2DPictureEx* self, const ResTIMG* img);
+
 typedef struct J2DAnmVtxColorIndexData {
     /* 0x0 */ u16 mNum;
     /* 0x4 */ u32 mOffset;

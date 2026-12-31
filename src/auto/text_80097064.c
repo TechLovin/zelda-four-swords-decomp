@@ -394,7 +394,7 @@ struct TBox2 {
         f.set(x1, y1);
     }
     TBox2(const TVec2& pos, f32 x1, f32 y1) {
-        i = pos;
+        i.set(pos);
         f.set(x1, y1);
     }
     TBox2(const TBox2& other) : i(other.i), f(other.f) {}

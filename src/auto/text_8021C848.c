@@ -77,6 +77,24 @@ static inline s32 getFrameValue(const UnkStruct_8021CBA0* self) {
     return value;
 }
 
+u8 fn_8021C848(UnkStruct_8021CBA0* self) {
+    if (self->unk_0x14 == 0) {
+        s32 count = getFrameCount(self);
+
+        self->unk_0x0C++;
+        if (self->unk_0x0C >= getFrameDurations(self)[self->unk_0x08]) {
+            self->unk_0x0C = 0;
+            self->unk_0x08++;
+            if (self->unk_0x08 >= count) {
+                self->unk_0x08--;
+                self->unk_0x14 = 1;
+            }
+        }
+    }
+    self->unk_0x04 = getFrameValue(self);
+    return self->unk_0x14;
+}
+
 void fn_8021C9C4(UnkStruct_8021CBA0* self, s32 variant) {
     self->unk_0x10 = variant;
     self->unk_0x00 = 0;

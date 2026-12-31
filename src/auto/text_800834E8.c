@@ -421,7 +421,7 @@ JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
     if (alignedSize < JKR_SOLID_HEAP_SIZE) {
         return 0;
     }
-    memory = (u8*)fn_80083868(alignedSize, 0x10, parent);
+    memory = (u8*)JKRAllocFromHeap(parent, alignedSize, 0x10);
     data = memory + JKR_SOLID_HEAP_SIZE;
     if (memory == 0) {
         return 0;
@@ -450,6 +450,27 @@ JKRSolidHeap* fn_80084CC0(JKRSolidHeap* self, void* data, u32 size, JKRHeap* par
     self->mSolidTail = self->mEnd;
     self->mStates = 0;
     return self;
+}
+
+s32 fn_80084D84(JKRSolidHeap* self) {
+    JKRHeap* parent = ((JKRHeap*)self)->mChildTree.getParent()->getObject();
+
+    if (parent != 0) {
+        fn_80043568(&self->mMutex);
+        u32 headerSize = self->mStart - (u8*)self;
+        u32 newSize = ((self->mSolidHead - self->mStart) + 0x1F) & ~0x1F;
+        u32 totalSize = headerSize + newSize;
+        if (fn_800839E4(parent, self, totalSize) != -1) {
+            self->mFreeSize = 0;
+            self->mSize = newSize;
+            self->mEnd = self->mStart + self->mSize;
+            self->mSolidHead = self->mEnd;
+            self->mSolidTail = self->mEnd;
+        }
+        fn_80043644(&self->mMutex);
+        return totalSize;
+    }
+    return -1;
 }
 
 void fn_800850CC(JKRSolidHeap* self) {

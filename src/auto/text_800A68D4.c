@@ -658,6 +658,10 @@ s32 fn_800AE3E8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1AC);
 }
 
+void fn_800AE400(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x1B1) = 0;
+}
+
 s32 fn_800AE418(void) {
     return 8;
 }

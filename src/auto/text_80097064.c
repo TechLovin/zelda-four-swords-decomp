@@ -472,6 +472,27 @@ public:
     /* 0x3C */ u8 unk_0x3C[0x4];
 }; // size 0x40
 
+struct ResFONT;
+
+/* Slot names follow JSystem where the use is clear */
+class JUTFont {
+public:
+    /* 0x08 */ virtual ~JUTFont();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual ResFONT* getResFont();
+};
+
 /* Slot and member names follow JSystem where the use is clear */
 class J2DPicture : public J2DDrawPane {
 public:

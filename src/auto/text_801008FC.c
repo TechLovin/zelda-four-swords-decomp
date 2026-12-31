@@ -45,6 +45,51 @@ u8 fn_8022F514(s32 player);
 u8 fn_80238548(s32 index, s32 arg1, Vec2f* pos, s32 arg3);
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+static inline void UnkOwner_addCounts(UnkOwner_801008FC* owner, s32 player, s32 count, s32 bonus) {
+    owner->unk_0x260[player] += count;
+    owner->unk_0x268[player] += bonus;
+}
+
+void fn_801008FC(UnkActor_801008FC* self) {
+    s32 player = self->mPlayer;
+
+    if (player >= 0) {
+        fn_801F0E34(self, 0x40099, 0);
+        if (fn_8022F514(player)) {
+            player = fn_8022F3DC(player);
+        }
+
+        if (self->mKind == 1) {
+            Vec3f pos;
+            Vec2f center;
+
+            Vec3f_copy(&pos, &self->mPos);
+            pos.x += lbl_8053C144;
+            fn_8013CC50(self->mLayer, &pos, 0x59, 1, 1, NULL, NULL, 1, lbl_8053C140);
+            fn_8013CC50(self->mLayer, &pos, 0x5A, 1, 1, NULL, NULL, 1, lbl_8053C140);
+            fn_8013CC50(self->mLayer, &pos, 0x5B, 1, 1, NULL, NULL, 1, lbl_8053C140);
+            fn_801F0E34(self, 0x30001, 0);
+            center.x = pos.x;
+            center.y = pos.y;
+            fn_80238548(player, 0, &center, 11);
+        } else {
+            s32 count = 1;
+            s32 bonus = 0;
+
+            if (player == self->mKind - 2) {
+                count = 3;
+            } else if (self->mKind != 0) {
+                bonus = 1;
+            }
+            self->mOwner->unk_0x260[player] += count;
+            self->mOwner->unk_0x268[player] += bonus;
+        }
+    }
 }

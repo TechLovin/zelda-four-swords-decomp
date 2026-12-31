@@ -156,6 +156,9 @@ extern void* lbl_804954B8[]; /* JAISoundMgr's vtable */
 
 #pragma cplusplus on
 struct JAISoundID {
+    JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
     bool isAnonymous() const { return mId == 0xFFFFFFFF; }
 
     /* 0x00 */ u32 mId;

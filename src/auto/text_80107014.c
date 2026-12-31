@@ -39,3 +39,21 @@ void fn_801EE434(void* arg0);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkActor_80107014* fn_80107014(UnkActor_80107014* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049CC98;
+        fn_801EE434(self->unk_0x240);
+        self->unk_0x240 = 0;
+        if (self->unk_0x244 != 0) {
+            delete self->unk_0x244;
+            self->unk_0x244 = 0;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

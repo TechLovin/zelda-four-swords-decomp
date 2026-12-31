@@ -1652,6 +1652,12 @@ void fn_800ED060(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* b
     fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
 }
 
+void fn_800ED2CC(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    TVec3f_subTo(&self->mCenter, &block->mPos, &work->mEmitterPos);
+    fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
+    self->mSqDist = block->mData->mVal1 * block->mData->mVal1;
+}
+
 void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 4)) {
         f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
@@ -1930,6 +1936,36 @@ void* fn_800EF320(void* self, s16 flag) {
 
 void fn_800F059C(void) {
 
+}
+
+JPAResource* fn_800F087C(JPAResource* self) {
+    self->mDrawEmitterChildFuncs = NULL;
+    self->mDrawEmitterFuncs = NULL;
+    self->mCalcEmitterFuncs = NULL;
+    self->mDrawParticleChildFuncs = NULL;
+    self->mCalcParticleChildFuncs = NULL;
+    self->mDrawParticleFuncs = NULL;
+    self->mCalcParticleFuncs = NULL;
+    self->mBaseShape = NULL;
+    self->mExtraShape = NULL;
+    self->mChildShape = NULL;
+    self->mExTexShape = NULL;
+    self->mDynamicsBlock = NULL;
+    self->mFieldBlocks = NULL;
+    self->mKeyBlocks = NULL;
+    self->mTexIdxTbl = NULL;
+    self->mDrawParticleChildFuncNum = 0;
+    self->mCalcParticleChildFuncNum = 0;
+    self->mDrawParticleFuncNum = 0;
+    self->mCalcParticleFuncNum = 0;
+    self->mDrawEmitterChildFuncNum = 0;
+    self->mDrawEmitterFuncNum = 0;
+    self->mCalcEmitterFuncNum = 0;
+    self->mTexNum = 0;
+    self->mKeyNum = 0;
+    self->mFieldNum = 0;
+    self->mUsrIdx = 0;
+    return self;
 }
 
 void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

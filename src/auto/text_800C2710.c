@@ -154,6 +154,17 @@ typedef struct J3DTevBlock2 {
     /* 0x68 */ u32 mTevRegOffset;
 } J3DTevBlock2;
 
+typedef struct J3DTevBlockPatched {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 mTexNoOffset;
+    /* 0x08 */ u16 mTexNo[8];
+    /* 0x18 */ J3DTevOrder mTevOrder[8];
+    /* 0x38 */ J3DTevStage mTevStage[8];
+    /* 0x78 */ J3DIndTevStage mIndTevStage[8];
+    /* 0x98 */ struct J3DGXColorS10 mTevColor[4];
+    /* 0xB8 */ struct J3DGXColor mTevKColor[4];
+} J3DTevBlockPatched; /* the rest isn't known yet */
+
 /* The base class, for its virtual functions */
 #pragma cplusplus on
 class J3DTevBlock {

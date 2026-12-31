@@ -462,6 +462,13 @@ void fn_800AED20(void) {
 
 }
 
+JUTPalette* fn_800AEE4C(J2DTevBlock1* self, u32 index) {
+    if (index >= 1) {
+        return NULL;
+    }
+    return self->mPalette[index];
+}
+
 void fn_800AEE94(void) {
 
 }

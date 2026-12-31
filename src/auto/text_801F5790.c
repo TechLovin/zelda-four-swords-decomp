@@ -135,13 +135,11 @@ static inline u8 UnkRect_touchesPlayer(const UnkRect* a, const Vec3f* pos) {
     f32 left;
     f32 bottom;
     f32 right;
-    f32 z;
     f32 top;
     u8 result;
 
-    z = pos->z;
-    UnkRect_set(&other, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - z, lbl_8053F7E8 + pos->x,
-                lbl_8053F7E8 + pos->y - z);
+    UnkRect_set(&other, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
+                lbl_8053F7E8 + pos->y - pos->z);
     UnkRect_copy(&rect, a);
     left = rect.left;
     top = rect.top;
@@ -180,14 +178,9 @@ void fn_801F5790(UnkActor* self) {
         for (i = 0; i < 4; i++) {
             if (fn_8023F264(i)) {
                 layer = self->mLayer;
-                if (layer == fn_8023DE58(i)) {
-                    Vec3f* pos = fn_8023E724(i);
-
-                    if (UnkRect_intersectsEdges(&rect, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z,
-                                                lbl_8053F7E8 + pos->x, lbl_8053F7E8 + pos->y - pos->z)) {
-                        fn_802397B4(&rect, self->mLayer, self->mId);
-                        break;
-                    }
+                if (layer == fn_8023DE58(i) && UnkRect_touchesPlayer(&rect, fn_8023E724(i))) {
+                    fn_802397B4(&rect, self->mLayer, self->mId);
+                    break;
                 }
             }
         }

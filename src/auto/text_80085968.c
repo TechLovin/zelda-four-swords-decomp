@@ -325,6 +325,23 @@ void* fn_8008665C(JKRUnitHeap* self, s32 index) {
     return self->mUnits + self->mUnitSize * index;
 }
 
+s32 fn_8008668C(JKRUnitHeap* self, void* ptr) {
+    s32 offset = (u8*)ptr - self->mUnits;
+    u32 index;
+
+    if (offset < 0) {
+        return -1;
+    }
+    index = offset / self->mUnitSize;
+    if (offset != index * self->mUnitSize) {
+        return -1;
+    }
+    if (index >= self->mUnitCount) {
+        return -1;
+    }
+    return index;
+}
+
 BOOL fn_80086A18(void* self, HeapState* a, HeapState* b) {
     BOOL result = TRUE;
     if (a->mCheckCode != b->mCheckCode) {

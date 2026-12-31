@@ -19,3 +19,15 @@ void fn_801EA108(UnkStruct_804CA358* self, f32* pos, s16 angle, f32 z);
 extern f32 lbl_8053AC48;
 extern s8 lbl_8053AC4C;
 extern const f32 lbl_8053F5F8; /* -256.0f */
+
+#pragma exceptions on
+void fn_801E801C(UnkStruct_801E801C* self) {
+    if (!lbl_8053AC4C) {
+        lbl_8053AC4C = 1;
+        lbl_8053AC48 = lbl_8053F5F8;
+    }
+    if (self->unk_0x248 == 0) {
+        fn_801EA108(fn_801E9AFC(), self->unk_0xC, self->unk_0x3BC, lbl_8053AC48);
+    }
+}
+#pragma exceptions reset

@@ -637,6 +637,10 @@ void fn_800DEA88(void) {
 
 }
 
+u32 fn_800DEE00(void) {
+    return 'TGBC';
+}
+
 void fn_800DF004(void) {
 
 }

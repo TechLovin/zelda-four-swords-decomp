@@ -86,9 +86,11 @@ struct J3DGXColorS10 : public GXColorS10 {
 };
 #pragma cplusplus reset
 
-/* GXColorS10 assignment as C: a block copy, where C++ copies each member */
-static inline void GXColorS10_copy(GXColorS10* dst, const GXColorS10* src) {
-    *dst = *src;
+extern const GXColorS10 lbl_8053BBBC; /* j3dDefaultTevColor */
+
+/* Assigned in C, which copies the struct by words; C++ copies each member */
+static inline void GXColorS10_setDefaultTevColor(GXColorS10* color) {
+    *color = lbl_8053BBBC;
 }
 
 typedef struct J3DMaterialInitData {

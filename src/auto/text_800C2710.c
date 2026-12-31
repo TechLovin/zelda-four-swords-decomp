@@ -101,15 +101,17 @@ typedef struct J3DTevBlock16 {
     /* 0x0FA */ struct J3DGXColor mTevKColor[4];
     /* 0x10A */ u8 mTevKColorSel[16];
     /* 0x11A */ u8 mTevKAlphaSel[16];
+    /* 0x12A */ struct J3DTevSwapModeTable {
+        /* 0x0 */ u8 mIdx;
+    } mTevSwapModeTable[4];
+    /* 0x130 */ struct J3DIndTevStage {
+        /* 0x0 */ u32 mInfo;
+    } mIndTevStage[16];
+    /* 0x170 */ u32 mTevRegOffset;
 } J3DTevBlock16;
 
-typedef struct J3DTevSwapModeTable {
-    /* 0x0 */ u8 mIdx;
-} J3DTevSwapModeTable;
-
-typedef struct J3DIndTevStage {
-    /* 0x0 */ u32 mInfo;
-} J3DIndTevStage;
+typedef struct J3DTevSwapModeTable J3DTevSwapModeTable;
+typedef struct J3DIndTevStage J3DIndTevStage;
 
 typedef struct J3DTevBlock4 {
     /* 0x00 */ void* vtable;

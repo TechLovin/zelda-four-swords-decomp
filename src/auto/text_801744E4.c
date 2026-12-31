@@ -39,3 +39,36 @@ void* fn_801F666C(void* manager, s32 id);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 
 #pragma exceptions on
+
+void fn_801744E4(UnkActor_801744E4* self) {
+    s32 state;
+
+    if (self->mState == 2 || self->mState == 3) {
+        self->mState += 2;
+        self->unk_0x240 = 0;
+        self->unk_0x264 = 0;
+        self->unk_0x250 = 20;
+        if (self->unk_0x23C == 0 && lbl_8053AAF8->unk_0x7F == 1) {
+            fn_80458FF0(lbl_8053AF80, 0x01000021, 0, 0);
+        }
+        self->unk_0x288 = 2;
+        if (self->unk_0x2A5 == 1) {
+            fn_801F0E34(self, 0x5001F, 0);
+        }
+        self->unk_0x230 = 2;
+    }
+
+    state = (u8)self->mState;
+    if (state != 7 && state != 8 && self->unk_0x108 <= 0) {
+        s32 id = self->unk_0x238;
+
+        if (id >= 0) {
+            UnkActor_801744E4* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                actor->unk_0x11C = 0;
+            }
+        }
+        self->unk_0x238 = -1;
+    }
+}

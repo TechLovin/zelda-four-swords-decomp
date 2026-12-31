@@ -21,10 +21,6 @@ static inline u64 calcChecksum(const void* data, u32 size) {
     return ((u64)high << 32) | low;
 }
 
-static inline BOOL isChecksumValid(const void* data, u32 size, u64 checksum) {
-    return calcChecksum(data, size) == checksum;
-}
-
 void fn_803BACF8(UnkSaveBlock_803BACF8* blocks, u8 index) {
     UnkSaveBlock_803BACF8* block = &blocks[index];
 

@@ -38,3 +38,44 @@ extern const f32 lbl_80542B10;
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 
+void fn_8036509C(UnkActor* self) {
+    s32 timer = self->unk_0x248;
+
+    if (timer != 0) {
+        if (timer <= 14) {
+            if (timer == 14) {
+                JPABaseEmitter* emitter = self->mEmitter;
+
+                if (emitter != NULL) {
+                    emitter->mStatus |= 1;
+                    emitter->unk_0x24 = 1;
+                    self->mEmitter = NULL;
+                }
+                self->unk_0x258 = 0;
+                self->unk_0x264 = 11;
+                fn_8013CC50(self->mLayer, &self->mPos, 0x15B, 0, 1, NULL, NULL, 1, lbl_80542B10);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x15C, -1, 0, NULL, NULL, 1, lbl_80542B10);
+            } else if (timer == 10) {
+                self->unk_0x264 = 10;
+            } else if (timer == 8) {
+                self->unk_0x264 = 9;
+            } else if (timer == 6) {
+                self->unk_0x264 = 8;
+            } else if (timer == 4) {
+                self->unk_0x264 = 2;
+            } else if (timer == 2) {
+                self->unk_0x264 = 1;
+            }
+        }
+        if (self->unk_0x248 == 1) {
+            self->unk_0x25C = fn_801CD664(9);
+            self->unk_0x264 = 0;
+        }
+    } else if (self->unk_0x25C == 0) {
+        self->unk_0x25C = 8;
+        self->unk_0x264++;
+        if (self->unk_0x264 >= 4) {
+            self->unk_0x264 = 0;
+        }
+    }
+}

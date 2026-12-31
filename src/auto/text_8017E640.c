@@ -192,10 +192,9 @@ UnkActor_8017E640* fn_8017E640(UnkActor_8017E640* self, s16 flag) {
     return self;
 }
 
-#pragma cplusplus on
 #pragma exceptions on
 #pragma use_lmw_stmw on
-extern "C" void fn_8017E770(UnkActor_8017E640* self) {
+void fn_8017E770(UnkActor_8017E640* self) {
     s32 i;
 
     self->unk_0x94 = (self->unk_0x90 >> 4) & 0xF;
@@ -213,10 +212,10 @@ extern "C" void fn_8017E770(UnkActor_8017E640* self) {
     self->unk_0x280 = lbl_8053DD74;
     self->unk_0x28C = lbl_8053DD28;
     for (i = 0; i < 4; i++) {
-        self->unk_0x2BC[i] = 0;
-        self->unk_0x2CC[i] = 0;
+        self->unk_0x2BC[i] = NULL;
+        self->unk_0x2CC[i] = NULL;
     }
-    self->unk_0x2DC = 0;
+    self->unk_0x2DC = NULL;
     self->unk_0x2BB = lbl_80539F88[0];
     self->unk_0x274 = -1;
     self->unk_0x27C = 2;
@@ -257,13 +256,13 @@ extern "C" void fn_8017E770(UnkActor_8017E640* self) {
             break;
         case 10:
             for (i = 0; i < 4; i++) {
-                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[0][i].unk_0x0, 1, 2, 0, 0, 1, lbl_8053DD38);
-                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[0][i].unk_0x2, 1, 2, 0, 0, 1, lbl_8053DD38);
+                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
                 if (i != 0) {
-                    if (self->unk_0x2BC[i] != 0) {
+                    if (self->unk_0x2BC[i] != NULL) {
                         self->unk_0x2BC[i]->unk_0xF4 |= 4;
                     }
-                    if (self->unk_0x2CC[i] != 0) {
+                    if (self->unk_0x2CC[i] != NULL) {
                         self->unk_0x2CC[i]->unk_0xF4 |= 4;
                     }
                 }
@@ -301,7 +300,6 @@ extern "C" void fn_8017E770(UnkActor_8017E640* self) {
 }
 #pragma use_lmw_stmw reset
 #pragma exceptions reset
-#pragma cplusplus reset
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0xF4 |= 1;

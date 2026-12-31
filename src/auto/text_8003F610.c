@@ -397,6 +397,42 @@ typedef struct CARDDir {
 extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
 extern u32 lbl_80496C60[8];         // SectorSizeTable
 extern u16 lbl_80539CC8;            // __CARDVendorID
+extern u8 lbl_80539CCA;             // __CARDPermMask
+extern DVDDiskID lbl_804B5DC0;      // __CARDDiskNone
+
+#define CARD_RESULT_NOPERM -10
+#define CARD_RESULT_FATAL_ERROR -128
+
+#define CARD_ATTR_PUBLIC 0x04
+#define CARD_ATTR_COMPANY 0x40
+#define CARD_ATTR_GLOBAL 0x20
+
+typedef struct CARDID {
+    /* 0x00 */ u8 serial[32];
+} CARDID;
+
+extern s32 fn_800572CC(CARDControl* card, CARDDir* ent); // __CARDAccess
+
+// Dolphin SDK GXInit.c
+typedef struct GXTexObj GXTexObj;
+
+typedef struct GXTexRegion {
+    /* 0x00 */ u32 dummy[4];
+} GXTexRegion; // size 0x10
+
+typedef struct GXData {
+    /* 0x000 */ u8 unk_0x000[0x208];
+    /* 0x208 */ GXTexRegion TexRegions0[8];
+    /* 0x288 */ GXTexRegion TexRegions1[8];
+    /* 0x308 */ GXTexRegion TexRegions2[8];
+} GXData;
+
+#define GX_TF_RGBA8 6
+#define GX_TF_C4 8
+#define GX_TF_C8 9
+#define GX_TF_C14X2 10
+
+extern GXData* __GXData;
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback

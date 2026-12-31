@@ -342,6 +342,24 @@ static inline const char* ResNTAB_getName(const ResNTAB* self, u16 index) {
     return (const char*)self + self->mEntries[index].mOffs;
 }
 
+/* JUTGraphFifo (names from JSystem, inferred) */
+typedef struct JUTGraphFifo {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ void* mFifo; /* GXFifoObj* */
+    /* 0x08 */ void* mBase;
+} JUTGraphFifo; /* only the start is known */
+
+extern u8 lbl_804994A0[];          /* JUTGraphFifo vtable */
+extern u8 lbl_804994B0[];          /* JUTNameTab vtable */
+extern void* lbl_8053A8A8;         /* JKRHeap::sSystemHeap */
+extern JUTGraphFifo* lbl_8053A95C; /* JUTGraphFifo::sCurrentFifo */
+extern u8 lbl_8053A960[5];         /* JUTGraphFifo::mGpStatus */
+
+void fn_8005A048(void* fifo);                                                    /* GXSaveCPUFifo */
+void fn_8005A144(u8* overhi, u8* underlow, u8* readIdle, u8* cmdIdle, u8* brkpt); /* GXGetGPStatus */
+void fn_8008393C(void* heap, void* ptr);                                         /* JKRHeap::free */
+void fn_8008E9B8(JUTNameTab* self, const ResNTAB* nameTable);                    /* JUTNameTab::setResource */
+
 typedef struct ResTLUT {
     /* 0x00 */ u8 mFormat;
     /* 0x01 */ u8 mTransparency;

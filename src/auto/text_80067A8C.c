@@ -1030,7 +1030,6 @@ u32 fn_80075400(s32 chan) {
     return fn_800752B4(SIGetType(chan));
 }
 
-extern XY lbl_80498528[12]; /* XYPAL */
 volatile u16 __VIRegs[59] : 0xCC002000;
 void SISetSamplingRate(u32 msec) {
     XY* xy;
@@ -1436,12 +1435,7 @@ static inline TProcessor* TProcessor_construct(TProcessor* self, void* reference
 
 /* TSequenceProcessor's constructor */
 extern "C" TSequenceProcessor* fn_8007800C(TSequenceProcessor* self, void* reference, void* control) {
-    *(void**)self = lbl_80498AB8;
-    self->unk_0x04[0] = reference;
-    self->unk_0x04[1] = NULL;
-    self->mCurrent = 0;
-    self->mStackSize = 0;
-    self->mOnEnd = fn_80077E68;
+    TProcessor_construct(self, reference);
     *(void**)self = lbl_80498A58;
     self->mControl = control;
     self->mStatus = 0;

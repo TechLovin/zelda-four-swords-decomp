@@ -1088,6 +1088,25 @@ void fn_800E77A4(JPAEmitterWorkData* work, const Mtx mtx) {
     fn_8005FEC8(prjMtx, 0x1E, 0); /* GX_TEXMTX0, GX_MTX3x4 */
 }
 
+void fn_800E7988(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    TVec3f pos;
+    Mtx mtx;
+
+    if (!(ptcl->mStatus & 8)) {
+        fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
+        mtx[0][0] = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        mtx[0][3] = pos.x;
+        mtx[1][1] = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        mtx[1][3] = pos.y;
+        mtx[2][2] = 1.0f;
+        mtx[2][3] = pos.z;
+        mtx[0][1] = mtx[0][2] = mtx[1][0] = mtx[1][2] = mtx[2][0] = mtx[2][1] = 0.0f;
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_8049BEC0, sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800E7B88(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     TVec3f pos;
     Mtx mtx;

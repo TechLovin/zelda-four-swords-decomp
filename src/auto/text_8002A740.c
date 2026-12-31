@@ -38,13 +38,59 @@ typedef struct OSMessageQueue {
 
 #define OS_MESSAGE_BLOCK 1
 
-typedef struct JASAudioThread {
-    /* 0x00 */ u8 unk_0x0[0x30];
+typedef struct JKRHeap JKRHeap;
+typedef struct OSThread OSThread;
+
+typedef struct OSThreadQueue {
+    /* 0x0 */ OSThread* head;
+    /* 0x4 */ OSThread* tail;
+} OSThreadQueue; // size 0x8
+
+#pragma cplusplus on
+struct JKRThread {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x4[0x28];
+    /* 0x2C */ OSThread* mThreadRecord;
     /* 0x30 */ OSMessageQueue mMessageQueue;
-} JASAudioThread;
+    /* 0x50 */ u8 unk_0x50[0x24];
+    /* 0x74 */ JKRHeap* mCurrentHeap;
+    /* 0x78 */ u32 unk_0x78;
+}; // size 0x7C
+
+template <typename T>
+struct JASGlobalInstance {
+    T* getInstance() { return (T*)this; }
+};
+
+struct JASAudioThread : public JKRThread, public JASGlobalInstance<JASAudioThread> {
+    /* 0x7C */ OSThreadQueue mThreadQueue;
+    /* 0x84 */ u8 unk_0x84;
+}; // size 0x88
+#pragma cplusplus reset
+
+typedef struct JKRThread JKRThread;
+typedef struct JASAudioThread JASAudioThread;
+
+extern void OSInitThreadQueue(OSThreadQueue* queue);
+extern s32 fn_80045D44(OSThread* thread);                                     // OSResumeThread
+extern u32 fn_80051CC4(void);                                                 // DSPCheckMailFromDSP
+extern u32 fn_80051CD4(void);                                                 // DSPReadMailFromDSP
+extern void fn_8002CDEC(u16 mail);                                            // JASDsp::finishWork
+
+extern void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);             // operator new
+extern void dtor_80084580(void* ptr);                                         // operator delete
+extern JKRThread* fn_8008552C(JKRThread* self, JKRHeap* heap, u32 stackSize, s32 messageCount,
+                              s32 priority);                                  // JKRThread's constructor
+extern JKRThread* fn_80085674(JKRThread* self, s16 shouldDelete);             // JKRThread's destructor
+
+extern JKRHeap* lbl_8053A2C0; // JASDram
+extern JKRHeap* lbl_8053A8A8; // JKRHeap::sSystemHeap
+extern JKRHeap* lbl_8053A8AC; // JKRHeap::sCurrentHeap
+extern void* lbl_804918D0[];  // JASAudioThread's vtable
 
 /* Messages the audio thread's loop handles */
 #define AUDIOMSG_DMA 0
+#define AUDIOMSG_DSP 1
 #define AUDIOMSG_STOP 2
 
 #define OS_MESSAGE_NOBLOCK 0

@@ -143,21 +143,41 @@ public:
 };
 #pragma cplusplus reset
 
-/* JASWaveInfo's memberwise assignment. */
-static inline void JASWaveInfo_copy(JASWaveInfo* __restrict dst, const JASWaveInfo* __restrict src) {
-    dst->unk_0x00 = src->unk_0x00;
-    dst->mBaseKey = src->mBaseKey;
-    dst->unk_0x04 = src->unk_0x04;
-    dst->mOffsetStart = src->mOffsetStart;
-    dst->unk_0x0C = src->unk_0x0C;
-    dst->unk_0x10 = src->unk_0x10;
-    dst->unk_0x14 = src->unk_0x14;
-    dst->unk_0x18 = src->unk_0x18;
-    dst->unk_0x1C = src->unk_0x1C;
-    dst->unk_0x20 = src->unk_0x20;
-    dst->unk_0x22 = src->unk_0x22;
-    dst->unk_0x24 = src->unk_0x24;
+extern JASHeap* lbl_8053A360; /* JASWaveArcLoader's ARAM heap */
+
+void* fn_800282C0(void);                                                  /* JASDvd::getThreadPointer */
+JASHeap* fn_80028C98(void);                                               /* JASKernel::getAramHeap */
+u8 fn_800283E8(JASHeap* self, JASHeap* parent, u32 size);                 /* JASHeap::alloc */
+u32 fn_800285B8(JASHeap* self);                                           /* JASHeap::free */
+s32 fn_80029300(void* thread, void* callback, const void* msg, u32 size); /* JASTaskThread::sendCmdMsg */
+void fn_80031074(JASWaveArcLoadParams* params);
+
+/* JASWaveArcLoader::getRootHeap */
+static inline JASHeap* getRootHeap(void) {
+    return lbl_8053A360 != NULL ? lbl_8053A360 : fn_80028C98();
 }
+
+#pragma cplusplus on
+/* JASWaveArc::sendLoadCmd */
+static inline bool sendLoadCmd(JASWaveArc* self) {
+    JASCriticalSection lock(self->mMutex);
+
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 1;
+
+    JASWaveArcLoadParams params;
+    params.mWaveArc = self;
+    params.mEntryNum = self->mEntryNum;
+    params.mBase = self->mHeap.mBase;
+    params.unk_0x0C = ++self->unk_0x58;
+    self->unk_0x5A++;
+    if (fn_80029300(fn_800282C0(), (void*)fn_80031074, &params, sizeof(params)) == 0) {
+        fn_800285B8(&self->mHeap);
+        return false;
+    }
+    return true;
+}
+#pragma cplusplus reset
 
 extern u8 lbl_80491B10[]; /* JASWaveArc vtable */
 extern u8 lbl_80491B28[]; /* JASDisposer vtable */
@@ -195,25 +215,13 @@ JASWaveHandle* fn_80030DA8(JASSimpleWaveBank* self, u32 index) {
     return &self->mWaveTable[index];
 }
 
-void fn_80030DCC(JASSimpleWaveBank* self, s32 index, const JASWaveInfo* __restrict info) {
-    JASWaveInfo* __restrict waveInfo = &self->mWaveTable[index].mWaveInfo;
-
-    waveInfo->unk_0x00 = info->unk_0x00;
-    waveInfo->mBaseKey = info->mBaseKey;
-    waveInfo->unk_0x04 = info->unk_0x04;
-    waveInfo->mOffsetStart = info->mOffsetStart;
-    waveInfo->unk_0x0C = info->unk_0x0C;
-    waveInfo->unk_0x10 = info->unk_0x10;
-    waveInfo->unk_0x14 = info->unk_0x14;
-    waveInfo->unk_0x18 = info->unk_0x18;
-    waveInfo->unk_0x1C = info->unk_0x1C;
-    waveInfo->unk_0x20 = info->unk_0x20;
-    waveInfo->unk_0x22 = info->unk_0x22;
-    waveInfo->unk_0x24 = info->unk_0x24;
+#pragma cplusplus on
+extern "C" void fn_80030DCC(JASSimpleWaveBank* __restrict self, s32 index, const JASWaveInfo* __restrict info) {
+    self->mWaveTable[index].mWaveInfo = *info;
     self->mWaveTable[index].mWaveInfo.unk_0x24 = &self->mWaveArc.unk_0x48;
     self->mWaveTable[index].mHeap = &self->mWaveArc.mHeap;
 }
-
+#pragma cplusplus reset
 u8* fn_80030E60(u8* self, u32 index) {
     if (index != 0) {
         return NULL;

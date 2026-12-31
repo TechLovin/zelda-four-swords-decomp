@@ -904,6 +904,14 @@ s32 fn_800DD8F0(s32 arg0) {
     return arg0 + 4;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DD8F8(J3DPEBlockFull* __restrict block, const J3DAlphaComp* __restrict alphaComp) {
+    block->mAlphaComp.mID = alphaComp->mID;
+    block->mAlphaComp.mRef0 = alphaComp->mRef0;
+    block->mAlphaComp.mRef1 = alphaComp->mRef1;
+}
+#pragma cplusplus reset
+
 J3DAlphaComp* fn_800DD930(J3DPEBlockFull* block) {
     return &block->mAlphaComp;
 }

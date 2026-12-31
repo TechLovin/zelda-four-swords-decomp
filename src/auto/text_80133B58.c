@@ -45,18 +45,15 @@ static inline void UnkActor_setState(UnkActor_80133B58* self, s32 state) {
     }
 }
 
-#pragma cplusplus on
-
 /* Moves the actor to state 2 unless it is in state 1. */
-static inline bool UnkActor_start(UnkActor_80133B58* self) {
+static inline u8 UnkActor_start(UnkActor_80133B58* self) {
     if (self->mState == 1) {
-        return false;
+        return FALSE;
     }
     UnkActor_setState(self, 2);
-    return true;
+    return TRUE;
 }
-
-extern "C" bool fn_80133B58(void);
+#pragma cplusplus on
 
 /* Starts every 'CRNV' actor; returns whether all of them could be. */
 bool fn_80133B58(void) {

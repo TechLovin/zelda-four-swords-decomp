@@ -28,7 +28,7 @@ typedef struct UnkActor_80212F5C {
 } UnkActor_80212F5C;
 
 extern const f32 lbl_8053FB48; /* 1.0f */
-extern const f32 lbl_8053FB4C;
+extern const f32 lbl_8053FB4C; /* 1.4f */
 
 void fn_80212F5C(UnkActor_80212F5C* self) {
     self->unk_0xC.y -= lbl_8053FB48;

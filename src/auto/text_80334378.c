@@ -36,14 +36,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-/* center of the tile at (x, y) in the box that starts at (left, top) */
-static inline void getTileCenter(Vec3f* pos, u32 x, u32 y, f32 left, f32 top) {
-    f32 offsetX = x;
-    f32 offsetY = y;
-
-    Vec3f_set(pos, lbl_80541F74 + (offsetX + left), lbl_80541F74 + (offsetY + top), lbl_80541F70);
-}
-
 s32 fn_80334378(void* self) {
     s32 id = -1;
 

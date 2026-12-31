@@ -386,10 +386,24 @@ typedef struct J3DTexCoord {
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; /* size = 0x6 */
 
-typedef struct J3DNBTScale {
+#pragma cplusplus on
+typedef struct J3DNBTScaleInfo {
     /* 0x0 */ u8 mbHasScale;
     /* 0x4 */ f32 mScale[3];
+} J3DNBTScaleInfo; /* size = 0x10 */
+
+typedef struct J3DNBTScale : public J3DNBTScaleInfo {
+    J3DNBTScale() {}
+    J3DNBTScale(const J3DNBTScaleInfo& info) {
+        mbHasScale = info.mbHasScale;
+        mScale[0] = info.mScale[0];
+        mScale[1] = info.mScale[1];
+        mScale[2] = info.mScale[2];
+    }
 } J3DNBTScale; /* size = 0x10 */
+#pragma cplusplus reset
+
+extern const J3DNBTScaleInfo lbl_8046353C; /* j3dDefaultNBTScaleInfo */
 
 /* fn_800DEE00 returns its type, 'TGBC' */
 typedef struct J3DTexGenBlockBasic {

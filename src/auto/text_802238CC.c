@@ -44,14 +44,17 @@ static inline void hitTileAt(UnkActor* self, f32 x, f32 y) {
     fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
 }
 
-static inline void hitTile(UnkActor* self, f32 x, f32 y, f32 z) {
-    Vec3f pos;
-    s32 layer = self->mLayer;
+static inline void Vec3f_set(Vec3f* __restrict v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
 
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
-    fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
+static inline void hitTile(UnkActor* self, f32 x, f32 y) {
+    Vec3f pos;
+
+    Vec3f_set(&pos, x, y, lbl_8053FF1C);
+    fn_802A20F0(lbl_8053AC98, &pos, -1, self->mLayer, 0, 0);
 }
 
 void fn_802238CC(UnkActor* self) {
@@ -114,9 +117,9 @@ void fn_802238CC(UnkActor* self) {
         y0 += self->mPos.y;
         x1 += self->mPos.x;
         y1 += self->mPos.y;
-        hitTile(self, x0, y0, lbl_8053FF1C);
-        hitTile(self, x1, y0, lbl_8053FF1C);
-        hitTile(self, x1, y1, lbl_8053FF1C);
-        hitTile(self, x0, y1, lbl_8053FF1C);
+        hitTileAt(self, x0, y0);
+        hitTileAt(self, x1, y0);
+        hitTileAt(self, x1, y1);
+        hitTileAt(self, x0, y1);
     }
 }

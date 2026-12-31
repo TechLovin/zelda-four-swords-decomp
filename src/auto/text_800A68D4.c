@@ -1398,18 +1398,17 @@ extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
     u8 fontFlag = self->mUndeleteFlag & 0x80;
     self->mUndeleteFlag &= 0x7F;
     if (insert) {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        int high = self->mUndeleteFlag & ~((1 << index) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
         self->mUndeleteFlag = low | (high << 1);
     } else {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        int high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
         self->mUndeleteFlag = low | (high >> 1);
     }
     self->mUndeleteFlag |= fontFlag;
 }
-
-#pragma pop
+#pragma use_lmw_stmw on
 
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
 extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {

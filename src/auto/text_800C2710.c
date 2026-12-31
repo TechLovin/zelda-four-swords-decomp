@@ -440,12 +440,6 @@ typedef struct J3DAnmBase {
     /* 0x8 */ f32 mFrame;
 } J3DAnmBase; /* size = 0xC */
 
-static inline void J3DAnmBase_init(J3DAnmBase* self, u8 attribute, s16 frameMax) {
-    self->mFrameMax = frameMax;
-    self->mAttribute = attribute;
-    self->mFrame = 0.0f;
-}
-
 /* fn_800C6ED8 returns its kind, 4 */
 typedef struct J3DAnmTextureSRTKey {
     /* 0x00 */ void* vtable;
@@ -2046,6 +2040,24 @@ void fn_800CDFF8(J3DMtxCalc* self) {
 extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const Mtx mtx) {
     lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
+}
+
+extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* __restrict block) {
+    self->mJointInitData = fn_800CE424(block, block->mJointInitDataOffset);
+    self->mIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
+    return self;
+}
+
+extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* __restrict block) {
+    self->mpShapeInitData = fn_800CE234(block, block->mShapeInitDataOffset);
+    self->mpIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
+    self->mpVtxDescList = fn_800CECB4(block, block->mVtxDescListOffset);
+    self->mpMtxTable = fn_800CE24C(block, block->mMtxTableOffset);
+    self->mpDisplayListData = fn_800CEC9C(block, block->mDisplayListDataOffset);
+    self->mpMtxInitData = fn_800CEC84(block, block->mMtxInitDataOffset);
+    self->mpDrawInitData = fn_800CEC6C(block, block->mDrawInitDataOffset);
+    self->mpVcdVatCmdBuffer = 0;
+    return self;
 }
 
 #pragma cplusplus on

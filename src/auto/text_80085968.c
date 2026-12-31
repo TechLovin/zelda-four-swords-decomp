@@ -454,6 +454,43 @@ void* fn_80084370(u32 size);                                               /* op
 void fn_80088710(JUTConsole* self, const char* string);                    /* JUTConsole::print */
 void fn_80088FA8(const char* format, ...);
 
+static inline JUTColor JUTColor_make(u8 r, u8 g, u8 b, u8 a) {
+    JUTColor color;
+
+    color.channels.r = r;
+    color.channels.g = g;
+    color.channels.b = b;
+    color.channels.a = a;
+    return color;
+}
+
+/* JUTAssertion::flush_subroutine */
+static inline u32 flush_subroutine(void) {
+    if (lbl_8053A8D8 == 0) {
+        return 0;
+    }
+    if (lbl_8053A8D8 != 0xFFFFFFFF) {
+        lbl_8053A8D8--;
+    }
+    if (lbl_8053A8D8 < 5) {
+        return 0;
+    }
+    return lbl_8053A8D8;
+}
+
+/* JUTAssertion::flushMessage_dbPrint */
+void fn_80087AC0(void) {
+    if (flush_subroutine() != 0 && lbl_80539D88 == TRUE) {
+        JUTDirectPrint* print = lbl_8053A8F8;
+        JUTColor color = print->mCharColor;
+
+        fn_80089E44(print, JUTColor_make(255, 200, 200, 255));
+        fn_80089CA4(print, 16, 16, lbl_804BA070);
+        fn_80089CA4(print, 16, 24, lbl_804BA0B0);
+        fn_80089E44(print, color);
+    }
+}
+
 /* JUTSetReportConsole */
 void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;

@@ -25,3 +25,25 @@ void fn_801EE434(void* arg0);
 void fn_80138B7C(UnkStruct_8053AAF8* arg0);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
+
+UnkActor_801AC324* fn_801AC324(UnkActor_801AC324* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A307C;
+        for (i = 0; i < 2; i++) {
+            fn_801EE434(self->unk_0x27C[i]);
+        }
+        if (self->unk_0x254 == 2 || self->unk_0x254 == 3) {
+            lbl_8053ABD8--;
+            if (lbl_8053ABD8 == 0 && lbl_8053AAF8->unk_0x4C != 9) {
+                fn_80138B7C(lbl_8053AAF8);
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -42,6 +42,7 @@ public:
     }
 };
 
+#pragma optimization_level 2
 extern "C" void fn_80066FFC(void* array, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     PartialArrayDestructor destructor(array, size, count, dtor);
     char* element;

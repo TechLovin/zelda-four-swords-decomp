@@ -3579,6 +3579,23 @@ extern "C" void fn_800D3470(J3DColorBlockLightOff* self) {
     self->mMatColorOffset = 0;
     self->mColorChanOffset = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D34D8(J3DColorBlockAmbientOn* self) {
+    s32 i;
+
+    self->mColorChanNum = 0;
+    for (i = 0; i < 2; i++) {
+        self->mMatColor[i] = lbl_8053BBA8;
+    }
+    for (i = 0; i < 2; i++) {
+        self->mAmbColor[i] = lbl_8053BBAC;
+    }
+    self->mMatColorOffset = 0;
+    self->mColorChanOffset = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

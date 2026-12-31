@@ -504,6 +504,12 @@ void fn_800B7720(J2DTextBoxEx* self) {
     }
 }
 
+void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
+    if (self->mMaterial != NULL) {
+        fn_800AF5F4(self->mMaterial, anm);
+    }
+}
+
 void fn_800B7960(void) {
 
 }

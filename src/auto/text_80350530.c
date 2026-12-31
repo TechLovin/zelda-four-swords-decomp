@@ -34,3 +34,49 @@ s32 fn_8022CAF8(s32 player);
 s32 fn_8022F3DC(s32 player); /* leader of a player, -1 if none */
 u8 fn_8022F514(s32 player);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
+
+static inline f32 square(f32 x) {
+    return x * x;
+}
+
+s32 fn_80350530(UnkActor* self) {
+    s32 wasInRange = self->unk_0x270;
+    s32 i;
+
+    self->unk_0x270 = 0;
+    for (i = 0; i < 4; i++) {
+        if (fn_8022F514(i) != 1 || fn_8022CAF8(i) != 5) {
+            f32 x = self->mPos.x;
+            f32 y = self->mPos.y;
+            f32 rangeSq = lbl_80542618;
+            f32 dx;
+            f32 dy;
+
+            if (wasInRange) {
+                f32 range = lbl_8054261C + self->unk_0x260;
+                rangeSq = range * range;
+            }
+            dx = x - fn_8023E724(i)->x;
+            dy = y - fn_8023E724(i)->y;
+            if (dx * dx + dy * dy < rangeSq && lbl_805425D8 == fn_8023E724(i)->z) {
+                if (!wasInRange) {
+                    fn_801F0E34(self, 0x30009, 0);
+                    self->unk_0x27C = 0;
+                    self->mPlayer = i;
+                    if (fn_8022F514(i) == 1) {
+                        self->mPlayer = fn_8022F3DC(i);
+                    }
+                }
+                self->unk_0x270 = 1;
+                if (self->unk_0x244 <= 0) {
+                    return self->unk_0x268;
+                }
+                return -1;
+            }
+        }
+    }
+    self->unk_0x27C = 0;
+    self->mPlayer = -1;
+    self->unk_0x244 = 0;
+    return -1;
+}

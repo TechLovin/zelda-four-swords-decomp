@@ -465,6 +465,15 @@ extern "C" HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+extern "C" s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length) {
+    s32 readLength = self->readData(buffer, length);
+
+    if (readLength != length) {
+        self->setState(1);
+    }
+    return readLength;
+}
+
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
     s32 result = self->seekPos(offset, whence);

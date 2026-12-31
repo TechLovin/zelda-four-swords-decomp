@@ -4,6 +4,12 @@
 
 #pragma exceptions on
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
 typedef struct UnkObject_801756E4 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ f32 unk_0x00C[3]; /* position */
@@ -28,16 +34,16 @@ static inline f32 getPosX(UnkObject_801756E4* self) {
 
 void fn_801756E4(UnkObject_801756E4* self) {
     s32 flag = 0;
-    f32 x = self->unk_0x00C[0];
+    f32 x = getPosX(self);
     f32 y = self->unk_0x00C[1];
     f32 z = self->unk_0x00C[2];
 
     /* shake sideways */
     if (self->unk_0x248 > 30 && self->unk_0x248 < 130) {
         if (!(self->unk_0x248 & 2)) {
-            addPosX(self, lbl_8053DB50);
+            self->unk_0x00C[0] += lbl_8053DB50;
         } else {
-            subPosX(self, lbl_8053DB50);
+            self->unk_0x00C[0] -= lbl_8053DB50;
         }
     }
     if (self->unk_0x264 != 0) {

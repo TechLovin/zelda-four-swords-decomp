@@ -72,12 +72,6 @@ static inline f32 Random_getFloatRange(Random* self, f32 max) {
     return value - max * limit;
 }
 
-/* (-1, 1) */
-static inline f32 Random_getFloat(Random* self) {
-    f32 value = 2.0f * Random_getUnsignedFloat(self);
-    return value - 1.0f * (1.0f - lbl_80539D44[0]);
-}
-
 #pragma cplusplus on
 extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {
     if (!lbl_8053A358) {

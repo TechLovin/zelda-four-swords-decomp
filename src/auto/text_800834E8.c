@@ -523,6 +523,10 @@ s32 fn_8008521C(JKRSolidHeap* self) {
     return result;
 }
 
+s32 fn_80085438(void) {
+    return 0x534C4944;
+}
+
 s32 fn_80085444(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }

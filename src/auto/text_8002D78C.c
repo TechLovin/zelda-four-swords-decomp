@@ -18,7 +18,7 @@ typedef struct UnkStruct_8002E200 {
 
 typedef struct UnkStruct_8002DCD0 {
     /* 0x00 */ u8 unk_0x00[0x14];
-    /* 0x14 */ s32 unk_0x14;
+    /* 0x14 */ u32 unk_0x14; /* offset of an UnkStruct_8002E200 */
 } UnkStruct_8002DCD0;
 
 extern u8 lbl_80491980[];

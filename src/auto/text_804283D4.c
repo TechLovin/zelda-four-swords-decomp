@@ -46,3 +46,10 @@ void fn_8042A74C(UnkThread_8042A7FC* self, OSMessage message) {
     fn_80042F1C(&self->mQueue1, message, 0);
 }
 
+OSMessage fn_8042A778(UnkThread_8042A7FC* self) {
+    OSMessage message;
+
+    fn_80042FE4(&self->mQueue1, &message, 1);
+    return message;
+}
+

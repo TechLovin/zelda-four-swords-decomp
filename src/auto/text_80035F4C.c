@@ -62,7 +62,7 @@ extern const u32 lbl_8053B288;
 u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
 void fn_800334D0(void* intrMgr, u32 index);
-void fn_80037FC8(JASTrack* track, s16* values) {
+void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
@@ -73,11 +73,7 @@ void fn_80037FC8(JASTrack* track, s16* values) {
 }
 
 void fn_80038028(JASTrack* track, s16* values) {
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        track->unk_0x204[i] = values[i];
-    }
+    *(JASTrackTable*)track->unk_0x204 = *(JASTrackTable*)values;
     track->unk_0x214 |= lbl_8053B288;
 }
 
@@ -88,7 +84,14 @@ u16 fn_8003807C(JASTrack* track, u32 index) {
 void fn_800380C4(JASTrack* track, u32 index, u16 value) {
     fn_800399FC(&track->mPort, index, value);
     if (index == 0 || index == 1) {
-        fn_800334D0(track, index == 0 ? 2 : 3);
+        u32 interrupt;
+
+        if (index == 0) {
+            interrupt = 2;
+        } else {
+            interrupt = 3;
+        }
+        fn_800334D0(track, interrupt);
     }
 }
 

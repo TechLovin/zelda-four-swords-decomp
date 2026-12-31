@@ -31,13 +31,18 @@ typedef struct UnkStruct_8032D578 {
     /* 0x283 */ u8 unk_0x283;
 } UnkStruct_8032D578;
 
+#pragma cplusplus on
+
+extern "C" {
 extern const u32 lbl_80541D80; /* 'TOMI' */
 extern const u32 lbl_80541D84; /* 'NULL' */
 
 UnkStruct_804CB8B0* fn_8020D58C(void);
-u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes);
+bool fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, const u32* ignoredTypes);
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
-u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+bool fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+u8 fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos);
+}
 
 static inline u8 checkList(s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes) {
     UnkStruct_804CB8B0* manager = fn_8020D58C();

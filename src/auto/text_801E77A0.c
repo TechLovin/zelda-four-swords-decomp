@@ -45,14 +45,6 @@ void fn_801D0ED0(UnkActor_801E77A0* self);
 u16 fn_801F6874(s32 direction); /* direction to angle */
 void fn_80210990(UnkActor_801E77A0* self, s32 direction, UnkBox* box);
 
-static inline void UnkActor_801E77A0_resetState(UnkActor_801E77A0* self) {
-    self->unk_0x248 = 0;
-    self->unk_0x24C = 0;
-    self->unk_0x250 = -1;
-    self->unk_0x254 = lbl_8053F5C4;
-    self->unk_0x258 = lbl_8053F5C4;
-}
-
 static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;

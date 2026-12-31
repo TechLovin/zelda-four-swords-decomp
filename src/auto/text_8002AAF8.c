@@ -209,15 +209,17 @@ extern "C" void fn_8002C1AC(void) {
     lbl_8053A320 = 0;
 }
 
+#pragma cplusplus on
 extern "C" void fn_8002C1E8(void) {
     OSMessage message;
 
     lbl_8053A320 = 0;
     while (fn_80042FE4(&lbl_8052E1E8, &message, OS_MESSAGE_NOBLOCK)) {
-        lbl_8052E2D8[lbl_8053A320++] = message;
+        lbl_8052E2D8[lbl_8053A320] = message;
+        lbl_8053A320++;
     }
 }
-
+#pragma cplusplus reset
 extern "C" BOOL fn_8002C260(JASChannel* self) {
     if (!self->mBankDisposeID) {
         return FALSE;

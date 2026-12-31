@@ -43,8 +43,7 @@ static inline f32 Vec3f_LengthSq(const Vec3f* v) {
 }
 
 static inline void Vec3f_SetScaled(Vec3f* dst, const Vec3f* src, f32 scale) {
-    dst->x = src->x * scale;
-    dst->y = src->y * scale;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x * scale;
     dst->z = src->z * scale;
 }
 
@@ -56,4 +55,39 @@ static inline void Vec3f_Normalize(Vec3f* dst, const Vec3f* src) {
     } else {
         Vec3f_SetScaled(dst, src, invSqrt(lengthSq));
     }
+}
+
+void fn_8010F668(f32 (*mtx)[4], const Vec3f* axis, f32 angle) {
+    Vec3f n;
+    f32 s;
+    f32 c;
+    f32 t;
+    f32 xy;
+    f32 xz;
+    f32 yz;
+    f32 sx;
+    f32 sy;
+    f32 sz;
+
+    Vec3f_Normalize(&n, axis);
+    s = sinf(angle);
+    c = cosf(angle);
+    t = lbl_8053C550 - c;
+
+    xy = t * n.x * n.y;
+    xz = t * n.x * n.z;
+    yz = t * n.y * n.z;
+    sx = s * n.x;
+    sy = s * n.y;
+    sz = s * n.z;
+
+    mtx[0][0] = t * (n.x * n.x) + c;
+    mtx[0][1] = xy - sz;
+    mtx[0][2] = xz + sy;
+    mtx[1][0] = xy + sz;
+    mtx[1][1] = t * (n.y * n.y) + c;
+    mtx[1][2] = yz - sx;
+    mtx[2][0] = xz - sy;
+    mtx[2][1] = yz + sx;
+    mtx[2][2] = t * (n.z * n.z) + c;
 }

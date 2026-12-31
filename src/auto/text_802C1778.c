@@ -40,12 +40,16 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
 
 #pragma exceptions on
 
-static inline BOOL isState(s32 index, s32 state) {
-    return fn_8023EF50(index) == state;
+static inline s32 getState(const UnkStruct_802C1778* self) {
+    return self->unk_0x198;
 }
 
-static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, s32 arg3, u8 layer) {
-    return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | ((arg3 & 0xFFFF) << 8) | layer;
+static inline u16 getEntryId(const UnkStruct_802C1778* self) {
+    return self->unk_0x2A8;
+}
+
+static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
+    return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
 }
 
 static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
@@ -60,9 +64,7 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
 void fn_802C1778(UnkStruct_802C1778* self) {
     if (self->mLayer >= 8 && self->unk_0x2A8 != 0xFFFF) {
         if (fn_8022F478(self->unk_0x23C) == TRUE) {
-            s32 state = self->unk_0x198;
-
-            if (state != fn_8023EF50(self->unk_0x23C)) {
+            if (!isState(self->unk_0x23C, self->unk_0x198)) {
                 return;
             }
         } else if (fn_8022F478(self->unk_0xD0) == TRUE && self->unk_0x240 == 10) {
@@ -76,7 +78,7 @@ void fn_802C1778(UnkStruct_802C1778* self) {
         {
             Vec2f pos;
             Vec2f key;
-            u32 params = makeParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
+            u32 params = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
             u32 id = self->unk_0x238;
 
             key.x = self->unk_0x230;

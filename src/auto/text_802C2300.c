@@ -34,19 +34,7 @@ u8 fn_802D46D8(void* scene, s32 player, u32 index, u8 set);
 void* fn_802D6A9C(void);
 u8 fn_802DE7CC(void);
 
-/* player whose bit is set in a hit mask */
-static inline u8 getHitPlayer(u8 flags) {
-    u8 player = 0;
 
-    if (flags & 2) {
-        player = 1;
-    } else if (flags & 4) {
-        player = 2;
-    } else if (flags & 8) {
-        player = 3;
-    }
-    return player;
-}
 
 s32 fn_802C2300(UnkActor_802C2300* self, u8 flags) {
     u8 player;

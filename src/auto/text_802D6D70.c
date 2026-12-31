@@ -198,6 +198,13 @@ s32 fn_802D7948(void* self) {
     return obj->unk_0x5C - 1;
 }
 
+void fn_802D7970(void* self, s32 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x34 = value;
+    if (value < 0x11) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1328C = 0;
+    }
+}
+
 u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }

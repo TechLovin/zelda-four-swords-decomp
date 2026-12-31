@@ -491,6 +491,12 @@ extern "C" bool fn_8007BD84(JKRArchive* self, JKRArcName* name, u32 nameOffset, 
     }
     return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
 }
+
+JKRArcName* fn_8007C0EC(JKRArcName* self, const char** name, char endChar) {
+    *name = fn_8007C78C(self, *name, endChar);
+    return self;
+}
+
 #pragma cplusplus reset
 
 /* JKRArchive::findResType */
@@ -553,6 +559,23 @@ SDIFileEntry* fn_8007C674(JKRArchive* self, u16 id) {
         }
     }
     return NULL;
+}
+
+void fn_8007C6F4(JKRArcName* self, const char* name) {
+    s32 length = 0;
+
+    self->mHash = 0;
+    while (*name != '\0') {
+        s32 c = fn_8006A36C(*name);
+
+        self->mHash = c + self->mHash * 3;
+        if (length < 0x100) {
+            self->mString[length++] = c;
+        }
+        name++;
+    }
+    self->mLength = length;
+    self->mString[length] = '\0';
 }
 
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {

@@ -5229,6 +5229,10 @@ void fn_800DEB88(J3DTevBlock16* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }
 
+void fn_800DEB9C(J3DTevBlock16* block, u32 idx, const J3DTevOrder* order) {
+    *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
+}
+
 void fn_800DEBC4(J3DTevBlockPatched* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
     block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
     block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;

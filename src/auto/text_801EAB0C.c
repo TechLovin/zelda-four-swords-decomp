@@ -7,6 +7,24 @@ typedef struct UnkStruct_801EAB0C {
     /* 0x14 */ s32 unk_0x14[16];
 } UnkStruct_801EAB0C;
 
+void fn_801EAB0C(UnkStruct_801EAB0C* arg0) {
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (arg0->unk_0x00[i] != 0) {
+            arg0->unk_0x00[i]--;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        if (arg0->unk_0x04[i] != 0) {
+            arg0->unk_0x04[i]--;
+            if (arg0->unk_0x04[i] == 0) {
+                arg0->unk_0x14[i] = -1;
+            }
+        }
+    }
+}
+
 BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
     BOOL result = FALSE;
 

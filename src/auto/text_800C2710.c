@@ -1828,8 +1828,14 @@ typedef f32 Mtx33[3][3];
 typedef struct J3DMtxBuffer {
     Mtx33* getNrmMtxPtr() const { return mpNrmMtxArr[1][mCurrentViewNo]; }
     Mtx33* getBumpMtxPtr(int idx) const { return mpBumpMtxArr[1][idx][mCurrentViewNo]; }
+    f32 (*getAnmMtx(int idx) const)[4] { return mpAnmMtx[idx]; }
+    void setScaleFlag(int idx, u8 flag) { mpScaleFlagArr[idx] = flag; }
 
-    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x00 */ void* mJointTree;
+    /* 0x04 */ u8* mpScaleFlagArr;
+    /* 0x08 */ u8* mpEvlpScaleFlagArr;
+    /* 0x0C */ Mtx* mpAnmMtx;
+    /* 0x10 */ Mtx* mpWeightEvlpMtx;
     /* 0x14 */ Mtx** mpDrawMtxArr[2];
     /* 0x1C */ Mtx33** mpNrmMtxArr[2];
     /* 0x24 */ Mtx33*** mpBumpMtxArr[2];

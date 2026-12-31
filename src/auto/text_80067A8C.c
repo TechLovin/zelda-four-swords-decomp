@@ -2658,6 +2658,8 @@ void OSInitThreadQueue(OSThreadQueue* queue);
 void OSInitAlarm(void);
 void fn_80051D40(void); /* DSPInit */
 
+s64 OSGetTime(void);
+
 #define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
@@ -3595,8 +3597,9 @@ u32 fn_800752B4(u32 type) {
 
     if ((code & SI_GC_CONTROLLER) == SI_GC_CONTROLLER) {
         return SI_GC_CONTROLLER;
+    } else {
+        return SI_ERROR_UNKNOWN;
     }
-    return SI_ERROR_UNKNOWN;
 }
 
 u32 fn_80075400(s32 chan) {

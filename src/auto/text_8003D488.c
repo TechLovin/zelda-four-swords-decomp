@@ -150,16 +150,24 @@ extern "C" void fn_8003D5D8(JAUSection* self) {
 
 /* JAUSection::newSoundTable */
 extern "C" JAUSoundTable* fn_8003D65C(JAUSection* self, const void* bst, u32 size, bool setInstance) {
-    JAUSoundTable* table;
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        JAUSoundTable* table;
+        const void* data = bst;
         if (size != 0) {
-            bst = fn_8003DD3C(self, bst, size, 4);
+            data = fn_8003DD3C(self, bst, size, 4);
         }
-        table = new JAUSoundTable(setInstance);
-        fn_8003C30C(table, bst);
+        table = (JAUSoundTable*)fn_80084370(sizeof(JAUSoundTable));
+        if (table != NULL) {
+            if (setInstance) {
+                lbl_8053A288 = table;
+            }
+            table->mHeader = 0;
+            table->mRoot = 0;
+        }
+        fn_8003C30C(table, data);
         self->mSectionHeap->mSoundTable = table;
-        self->mBst = bst;
+        self->mBst = data;
     }
     return self->mSectionHeap->mSoundTable;
 }
@@ -172,7 +180,14 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
         if (size != 0) {
             data = fn_8003DD3C(self, bstn, size, 4);
         }
-        JAUSoundNameTable* table = new JAUSoundNameTable(setInstance);
+        JAUSoundNameTable* table = (JAUSoundNameTable*)fn_80084370(sizeof(JAUSoundNameTable));
+        if (table != NULL) {
+            if (setInstance) {
+                lbl_8053A284 = table;
+            }
+            table->mHeader = 0;
+            table->mRoot = 0;
+        }
         fn_8003C5CC(table, data);
         self->mSectionHeap->mSoundNameTable = table;
         self->mBstn = data;

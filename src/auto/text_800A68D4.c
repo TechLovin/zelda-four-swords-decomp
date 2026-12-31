@@ -1247,8 +1247,14 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
     f32 t2 = t * t;
     f32 doubleT = t + t;
     f32 t2MinusT = t2 - t;
-    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
-    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
+    f32 value;
+    f32 slope;
+
+    value = doubleT * t2MinusT - t2;
+    value = value * (value0 - value1) + value0;
+    slope = tangent0 * t2MinusT + tangent0;
+    slope = tangent1 * t2MinusT + slope;
+    slope = t * tangent0 - slope;
 
     return value - elapsed * slope;
 }
@@ -1293,7 +1299,7 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
                 count = half;
             }
         }
-        return J3DHermiteInterpolation(frame, &data[0], &data[1], &data[2], &data[3], &data[4], &data[5]);
+        return J3DHermiteInterpolation(frame, data[0], data[1], data[2], data[3], data[4], data[5]);
     } else {
         count = table->mMaxFrame;
         if (data[(count - 1) * 4] <= frame) {
@@ -1309,7 +1315,7 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
                 count = half;
             }
         }
-        return J3DHermiteInterpolation(frame, &data[0], &data[1], &data[3], &data[4], &data[5], &data[6]);
+        return J3DHermiteInterpolation(frame, data[0], data[1], data[3], data[4], data[5], data[6]);
     }
 }
 

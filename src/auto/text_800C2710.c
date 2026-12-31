@@ -3645,7 +3645,7 @@ static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u8 mtx0, u8 m
 }
 
 /* J3DMaterialFactory::newTexGenNum */
-static inline u8 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
+static inline u32 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTexGenNumIdx != 0xFF) {

@@ -4653,6 +4653,7 @@ BOOL fn_80062D34(void) {
     return lbl_804B8090[0];
 }
 
+#pragma use_lmw_stmw on
 void fn_80062D44(const u8* data, s32 length) {
     s32 i;
 
@@ -4664,7 +4665,7 @@ void fn_80062D44(const u8* data, s32 length) {
     }
     MWTRACE(8, lbl_8045D87C);
 }
-
+#pragma use_lmw_stmw reset
 s32 fn_80062EFC(u32 handle, u32* ioResult) {
     CommandFileRequest request;
     s32 error;

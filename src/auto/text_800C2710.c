@@ -5102,6 +5102,10 @@ void fn_800DE8DC(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }
 
+void fn_800DE8EC(J3DTevBlock16* block, u32 idx, const u16* texNo) {
+    block->mTexNo[idx] = *texNo;
+}
+
 void fn_800DE910(J3DTevBlock1* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }

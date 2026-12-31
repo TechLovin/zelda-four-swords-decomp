@@ -86,8 +86,9 @@ u32 fn_800E3284(J3DModelLoader* self, const J3DTextureBlock* block) {
 
 u32 fn_800E32A0(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     s32 size = 0;
-    u32 count = block->mMaterialNum;
     J3DMaterialFactory factory;
+    u32 count = block->mMaterialNum;
+    u32 idx;
     u16 i;
 
     fn_800C8F54(&factory, block);
@@ -95,16 +96,17 @@ u32 fn_800E32A0(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
         size = 0x10;
     }
     size += count * sizeof(void*);
-    for (i = 0; i < count; i++) {
-        size += fn_800CAAB4(&factory, NULL, 0, i, flags);
+    for (i = 0; (idx = i) < count; i++) {
+        size += fn_800CAAB4(&factory, NULL, 0, idx, flags);
     }
     return size;
 }
-#pragma cplusplus on
+
 u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    u32 count = block->mMaterialNum;
     s32 size = 0;
-    u16 count = block->mMaterialNum;
     J3DMaterialFactory factory;
+    u32 idx;
     u16 i;
 
     fn_800C8F54(&factory, block);
@@ -112,8 +114,8 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
         size = 0x10;
     }
     size += count * sizeof(void*);
-    for (i = 0; i < count; i++) {
-        size += fn_800CAAB4(&factory, NULL, 2, i, flags);
+    for (i = 0; (idx = i) < count; i++) {
+        size += fn_800CAAB4(&factory, NULL, 2, idx, flags);
     }
     return size;
 }

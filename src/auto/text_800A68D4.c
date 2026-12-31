@@ -391,7 +391,7 @@ typedef struct J2DMaterialFactory {
 } J2DMaterialFactory;
 
 extern "C" {
-extern const J2DTevSwapModeInfo lbl_8053BB10;      /* j2dDefaultTevSwapMode */
+extern J2DTevSwapModeInfo lbl_8053BB10;            /* j2dDefaultTevSwapMode */
 extern const J2DTevSwapModeTableInfo lbl_8053BB14; /* default swap table: r, g, b, a */
 
 J2DTevStage* fn_800A6650(J2DTevStage* self);                              /* J2DTevStage::J2DTevStage() */
@@ -945,6 +945,42 @@ extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
     }
     return defaultColor;
 }
+
+extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
+    u8 tevStageNumIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevStageNumIdx;
+
+    if (tevStageNumIdx != 0xFF) {
+        return factory->mpTevStageNum[tevStageNumIdx];
+    }
+    return 0xFF;
+}
+
+extern "C" void fn_800B1240(J2DTevStage* stage, J2DMaterialFactory* factory, s32 idx, s32 no) {
+    u16 tevStageIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevStageIdx[no];
+
+    if (tevStageIdx != 0xFFFF) {
+        fn_800B12A0(stage, &factory->mpTevStageInfo[tevStageIdx]);
+    } else {
+        fn_800A6650(stage);
+    }
+}
+
+extern "C" J2DTevStage* fn_800B12A0(J2DTevStage* self, const J2DTevStageInfo* info) {
+    fn_800A66B8(self, info);
+    J2DTevStage_setTevSwapModeInfo(self, &lbl_8053BB10);
+    return self;
+}
+
+extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* factory, s32 idx, s32 no) {
+    u16 tableIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevSwapModeTableIdx[no];
+
+    if (tableIdx != 0xFFFF) {
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &factory->mpTevSwapModeTableInfo[tableIdx]);
+    } else {
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &lbl_8053BB14);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

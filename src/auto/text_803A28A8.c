@@ -96,6 +96,15 @@ static inline void UnkActor_set150(UnkActor* actor, u8 arg1, s32 arg2) {
     actor->unk_0x19E = arg1;
 }
 
+void fn_803A2BC4(UnkActorState* self) {
+    self->mActor->unk_0x3AF = 0;
+    if (self->mActor->unk_0x1AA == 0) {
+        self->mActor->unk_0x3AE = 8;
+    } else {
+        self->mActor->unk_0x3AE = 3;
+    }
+}
+
 void fn_803A2BF8(UnkActorState* self) {
     self->unk_0x5C = 1;
 }

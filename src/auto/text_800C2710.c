@@ -199,6 +199,26 @@ typedef struct J3DTevStage {
     /* 0x7 */ u8 mTevSwapModeInfo;
 } J3DTevStage; /* size = 0x8 */
 
+#pragma cplusplus on
+typedef struct J3DTevSwapModeTableInfo {
+    /* 0x0 */ u8 mR;
+    /* 0x1 */ u8 mG;
+    /* 0x2 */ u8 mB;
+    /* 0x3 */ u8 mA;
+} J3DTevSwapModeTableInfo; /* size = 0x4 */
+
+typedef struct J3DTevSwapModeTable {
+    J3DTevSwapModeTable() {}
+    J3DTevSwapModeTable(const J3DTevSwapModeTableInfo& info) {
+        mIdx = (info.mR << 6) + (info.mG << 4) + (info.mB << 2) + info.mA;
+    }
+
+    /* 0x0 */ u8 mIdx;
+} J3DTevSwapModeTable; /* size = 0x1 */
+#pragma cplusplus reset
+
+extern const J3DTevSwapModeTableInfo lbl_8053BBD0; /* j3dDefaultTevSwapModeTable */
+
 /* fn_800DDC10 returns its type, 'TV16' */
 typedef struct J3DTevBlock16 {
     /* 0x000 */ void* vtable;
@@ -211,16 +231,13 @@ typedef struct J3DTevBlock16 {
     /* 0x0FA */ struct J3DGXColor mTevKColor[4];
     /* 0x10A */ u8 mTevKColorSel[16];
     /* 0x11A */ u8 mTevKAlphaSel[16];
-    /* 0x12A */ struct J3DTevSwapModeTable {
-        /* 0x0 */ u8 mIdx;
-    } mTevSwapModeTable[4];
+    /* 0x12A */ J3DTevSwapModeTable mTevSwapModeTable[4];
     /* 0x130 */ struct J3DIndTevStage {
         /* 0x0 */ u32 mInfo;
     } mIndTevStage[16];
     /* 0x170 */ u32 mTevRegOffset;
 } J3DTevBlock16;
 
-typedef struct J3DTevSwapModeTable J3DTevSwapModeTable;
 typedef struct J3DIndTevStage J3DIndTevStage;
 
 typedef struct J3DTevBlock4 {

@@ -271,7 +271,7 @@ typedef struct J3DMaterial {
     /* 0x34 */ J3DPEBlock* mPEBlock;
     /* 0x38 */ struct J3DMaterial* mpOrigMaterial;
     /* 0x3C */ void* mpMaterialAnm;
-    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x40 */ J3DCurrentMtx mCurrentMtx;
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 

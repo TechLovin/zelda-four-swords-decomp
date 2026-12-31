@@ -126,3 +126,15 @@ void fn_8013B490(UnkStruct_8053AB10*);
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802ACA64(UnkStruct_802ACA64* self) {
+    fn_8013B490(lbl_8053AB10);
+    if (self->unk_0x18 == 0) {
+        self->mPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
+    } else {
+        self->mPicture->setBlackWhite(JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFF00));
+    }
+    self->mPicture->setAlpha(self->mAlpha);
+    self->mPicture->draw(lbl_805408B8, lbl_805408B8, lbl_805408BC, lbl_805408C0, false, false, false);
+}
+#pragma cplusplus reset

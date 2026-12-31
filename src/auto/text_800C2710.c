@@ -1452,7 +1452,8 @@ void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransfor
 typedef struct J3DShapeInitData {
     /* 0x00 */ u8 mShapeMtxType;
     /* 0x02 */ u16 mMtxGroupNum;
-    /* 0x04 */ u8 unk_0x04[0x4];
+    /* 0x04 */ u16 mVtxDescListIndex; /* byte offset */
+    /* 0x06 */ u8 unk_0x06[0x2];
     /* 0x08 */ u16 mDrawInitDataIndex;
     /* 0x0A */ u8 unk_0x0A[0x1E];
 } J3DShapeInitData; /* size = 0x28 */

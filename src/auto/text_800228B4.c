@@ -242,6 +242,20 @@ JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance) {
     return self;
 }
 
+JAISeCategoryMgr* fn_80022D44(JAISeCategoryMgr* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049172C;
+        if (&self->mSeList != NULL) {
+            fn_80086EDC(&self->mSeList, 0);
+        }
+        fn_80024B50(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800232F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }

@@ -1307,6 +1307,17 @@ extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't ad
 extern TRKBuffer lbl_804B66C8[TRK_NUM_BUFFERS]; // gTRKMsgBufs
 extern const char lbl_8045D4A8[];               // "ERROR : No buffer available\n"
 
+// Serial input state (names inferred from the SDK)
+typedef struct TRKFramingState {
+    /* 0x0 */ s32 msgBufID;
+    /* 0x4 */ TRKBuffer* buffer;
+    /* 0x8 */ s32 receiveState;
+    /* 0xC */ BOOL isEscape;
+} TRKFramingState; // size 0x10
+
+extern TRKFramingState lbl_804B8078; // gTRKFramingState
+extern s32 fn_80061A3C(void);        // TRKTestForPacket
+
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
 extern void fn_80061B7C(const char* msg);            // usr_puts_serial
 
@@ -5960,6 +5971,21 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
     }
     fn_80046228(&lbl_8053A6F4);
 }
+
+void fn_8005C3A4(u8 width, s32 texOffsets) {
+    SET_REG_FIELD(__GXData->lpSize, 8, 0, width);
+    SET_REG_FIELD(__GXData->lpSize, 3, 16, texOffsets);
+    GX_WRITE_BP_REG(__GXData->lpSize);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005C3E4(u8 pointSize, s32 texOffsets) {
+    SET_REG_FIELD(__GXData->lpSize, 8, 8, pointSize);
+    SET_REG_FIELD(__GXData->lpSize, 3, 19, texOffsets);
+    GX_WRITE_BP_REG(__GXData->lpSize);
+    __GXData->bpSent = 0;
+}
+
 #pragma dont_inline reset
 
 void fn_8005C46C(s32 mode) {
@@ -6170,6 +6196,77 @@ void fn_8005D1E8(s32 chan, GXColor color) {
     GX_WRITE_XF_REG(colIdx + 10, reg);
     __GXData->bpSent = 1;
     __GXData->ambColor[colIdx] = reg;
+}
+
+void fn_8005D2D8(s32 chan, GXColor color) {
+    u32 reg;
+    u32 colIdx;
+
+    switch (chan) {
+    case GX_COLOR0:
+        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[0] & 0xFF);
+        colIdx = 0;
+        break;
+    case GX_COLOR1:
+        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[1] & 0xFF);
+        colIdx = 1;
+        break;
+    case GX_ALPHA0:
+        reg = (__GXData->matColor[0] & ~0xFF) | color.a;
+        colIdx = 0;
+        break;
+    case GX_ALPHA1:
+        reg = (__GXData->matColor[1] & ~0xFF) | color.a;
+        colIdx = 1;
+        break;
+    case GX_COLOR0A0:
+        reg = GXCOLOR_AS_U32(color);
+        colIdx = 0;
+        break;
+    case GX_COLOR1A1:
+        reg = GXCOLOR_AS_U32(color);
+        colIdx = 1;
+        break;
+    default:
+        return;
+    }
+
+    GX_WRITE_XF_REG(colIdx + 12, reg);
+    __GXData->bpSent = 1;
+    __GXData->matColor[colIdx] = reg;
+}
+
+void fn_8005D3C8(u8 nChans) {
+    SET_REG_FIELD(__GXData->genMode, 3, 4, nChans);
+    GX_WRITE_XF_REG(9, nChans);
+    __GXData->dirtyState |= 4;
+}
+
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn) {
+    u32 reg;
+    u32 idx;
+
+    idx = chan & 3;
+    reg = 0;
+    SET_REG_FIELD(reg, 1, 1, enable);
+    SET_REG_FIELD(reg, 1, 0, matSrc);
+    SET_REG_FIELD(reg, 1, 6, ambSrc);
+    if (attnFn == 0) {
+        diffFn = 0;
+    }
+    SET_REG_FIELD(reg, 2, 7, diffFn);
+    SET_REG_FIELD(reg, 1, 9, attnFn != 2);
+    SET_REG_FIELD(reg, 1, 10, attnFn != 0);
+    reg = (reg & ~0x3C) | ((lightMask & 0xF) << 2);
+    reg = (reg & ~0x7800) | (((lightMask >> 4) & 0xF) << 11);
+
+    GX_WRITE_XF_REG(idx + 14, reg);
+    if (chan == GX_COLOR0A0) {
+        GX_WRITE_XF_REG(16, reg);
+    } else if (chan == GX_COLOR1A1) {
+        GX_WRITE_XF_REG(17, reg);
+    }
+    __GXData->bpSent = 1;
 }
 
 void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,

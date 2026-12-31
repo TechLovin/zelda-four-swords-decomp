@@ -474,6 +474,16 @@ static inline JUTColor JUTColor_make(u8 r, u8 g, u8 b, u8 a) {
     return color;
 }
 
+/* JUTDirectPrint::getManager */
+static inline JUTDirectPrint* getManager(void) {
+    return lbl_8053A8F8;
+}
+
+/* JUTDirectPrint::getCharColor */
+static inline JUTColor getCharColor(const JUTDirectPrint* self) {
+    return self->mCharColor;
+}
+
 /* JUTAssertion::flush_subroutine */
 static inline u32 flush_subroutine(void) {
     if (lbl_8053A8D8 == 0) {
@@ -489,18 +499,19 @@ static inline u32 flush_subroutine(void) {
 }
 
 /* JUTAssertion::flushMessage_dbPrint */
-void fn_80087AC0(void) {
+#pragma cplusplus on
+extern "C" void fn_80087AC0(void) {
     if (flush_subroutine() != 0 && lbl_80539D88 == TRUE) {
         JUTDirectPrint* print = lbl_8053A8F8;
         JUTColor color = print->mCharColor;
 
-        fn_80089E44(print, JUTColor_make(255, 200, 200, 255));
+        fn_80089E44(print, JUTColor(255, 200, 200, 255));
         fn_80089CA4(print, 16, 16, lbl_804BA070);
         fn_80089CA4(print, 16, 24, lbl_804BA0B0);
         fn_80089E44(print, color);
     }
 }
-
+#pragma cplusplus reset
 /* JUTSetReportConsole */
 void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;

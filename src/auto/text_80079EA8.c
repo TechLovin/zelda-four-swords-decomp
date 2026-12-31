@@ -342,6 +342,23 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
     }
 }
 
+JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_80498C10;
+        JSUPtrLink* link = lbl_8052E7D8.mHead;
+        while (link != NULL) {
+            JSUPtrLink* current = link;
+            link = link->mNext;
+            delete (JKRAramBlock*)current->mObject;
+        }
+        fn_8007E75C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode) {
     JKRAramBlock* block;
 

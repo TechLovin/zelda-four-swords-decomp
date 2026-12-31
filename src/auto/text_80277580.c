@@ -35,3 +35,21 @@ void fn_80277580(UnkActor_80277580* self) {
     }
     self->unk_0x458 = 0;
 }
+
+void fn_802775C8(UnkActor_80277580* self) {
+    UnkChild_80277580* child;
+
+    child = self->unk_0x137C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x137C = NULL;
+    }
+    child = self->unk_0x1380;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x1380 = NULL;
+    }
+}
+

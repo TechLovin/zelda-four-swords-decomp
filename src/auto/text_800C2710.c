@@ -647,6 +647,10 @@ void fn_800CDFD0(J3DMtxCalc* self, const struct Vec* scale, const Mtx mtx) {
     fn_800C8650(scale, mtx);
 }
 
+void fn_800CDFF8(J3DMtxCalc* self) {
+    fn_800C8968(&lbl_8053A9EC->mTransformInfo);
+}
+
 s32 fn_800D3E50(void) {
     return 0x14F;
 }

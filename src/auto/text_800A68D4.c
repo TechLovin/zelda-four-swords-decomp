@@ -1299,6 +1299,13 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
     return self;
 }
 
+extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
+extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {
+    if (index < 4 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2530,12 +2537,13 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
     }
 }
 
-extern "C" JUTColor fn_800B116C(J2DMaterialFactory* factory, s32 idx, s32 no) {
+extern "C" JUTColor fn_800B116C(const J2DMaterialFactory* factory, int idx, int no) {
     JUTColor defaultColor((J2DGXColor){0xFF, 0xFF, 0xFF, 0xFF});
-    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    const J2DMaterialInitData& initData = factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u16 colorIdx = initData.mTevKColorIdx[no];
 
-    if (initData->mTevKColorIdx[no] != 0xFFFF) {
-        return JUTColor(factory->mpTevKColor[initData->mTevKColorIdx[no]]);
+    if (colorIdx != 0xFFFF) {
+        return JUTColor(factory->mpTevKColor[colorIdx]);
     }
     return defaultColor;
 }

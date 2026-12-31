@@ -51,6 +51,14 @@ typedef struct UnkStruct_802D9FBC {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {
+    return (self->unk_0x131B8[index] & mask) != 0;
+}
+
+void fn_802D782C(void* self, u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131DE = value;
+}
+
 void fn_802D790C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x171 = value;
 }

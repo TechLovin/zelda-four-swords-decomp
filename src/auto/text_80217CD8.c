@@ -57,3 +57,18 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
     Vec3f_set(&emitter->mGlobalScl, scale);
     Vec2f_set(&emitter->mGlobalPScl, scale->x, scale->y);
 }
+
+void fn_80217CD8(UnkStruct_80217CD8* self) {
+    if (self->mEmitter1 == NULL) {
+        self->mEmitter1 = fn_8013CC50(self->mActor->mLayer, UnkActor_getPos(self->mActor), 0x228, 1, 1, NULL, NULL, 1, lbl_8053FC38);
+        if (self->mEmitter1 != NULL) {
+            JPABaseEmitter_setGlobalScale(self->mEmitter1, &lbl_804CD838);
+        }
+    }
+    if (self->mEmitter2 == NULL) {
+        self->mEmitter2 = fn_8013CC50(self->mActor->mLayer, UnkActor_getPos(self->mActor), 0x229, 1, 1, NULL, NULL, 1, lbl_8053FC38);
+        if (self->mEmitter2 != NULL) {
+            JPABaseEmitter_setGlobalScale(self->mEmitter2, &lbl_804CD838);
+        }
+    }
+}

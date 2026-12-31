@@ -1061,17 +1061,24 @@ u8 fn_800AE7E0(void *arg0) {
 extern "C" void fn_800AE890(J2DTevBlock4* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;
 }
+#pragma cplusplus reset
 
 J2DIndTevStage* fn_800AE8A4(J2DTevBlock4* self, u32 index) {
     return &self->mIndTevStage[index];
 }
 
+#pragma cplusplus on
 extern "C" bool fn_800AE8B8(J2DTevBlock4* self, u32 index, const ResTIMG* img) {
     return self->insertTexture(index, img, 0);
 }
 #pragma cplusplus reset
 
-#pragma cplusplus reset
+JUTTexture* fn_800AE8E8(J2DTevBlock4* self, u32 index) {
+    if (index >= 4) {
+        return NULL;
+    }
+    return self->mTexture[index];
+}
 
 s32 fn_800AE928(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xAC);

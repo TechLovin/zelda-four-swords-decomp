@@ -1578,6 +1578,12 @@ u32 fn_800DF208(void) {
     return 'CLAB';
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DF214(J3DColorBlockAmbientOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mAmbColor[idx] = *color;
+}
+#pragma cplusplus reset
+
 struct J3DGXColor* fn_800DF26C(J3DColorBlockAmbientOn* block, u32 idx) {
     return &block->mAmbColor[idx];
 }

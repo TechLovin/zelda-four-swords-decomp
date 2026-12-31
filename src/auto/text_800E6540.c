@@ -962,6 +962,26 @@ void fn_800E7F54(Mtx dst, f32 sin, f32 cos) {
     dst[2][3] = 0.0f;
 }
 
+void fn_800E7F94(Mtx dst, f32 sin, f32 cos) {
+    f32 a = 0.333333f * (1.0f - cos);
+    f32 b = a + 0.57735f * sin;
+    f32 c = a - 0.57735f * sin;
+
+    a += cos;
+    dst[0][0] = a;
+    dst[0][1] = c;
+    dst[0][2] = b;
+    dst[0][3] = 0.0f;
+    dst[1][0] = b;
+    dst[1][1] = a;
+    dst[1][2] = c;
+    dst[1][3] = 0.0f;
+    dst[2][0] = c;
+    dst[2][1] = b;
+    dst[2][2] = a;
+    dst[2][3] = 0.0f;
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -1060,6 +1080,27 @@ BOOL fn_800EB92C(JPABaseEmitter* self) {
     }
     if (!(self->mStatus & 2)) {
         self->mWaitTime++;
+    }
+    return FALSE;
+}
+
+BOOL fn_800EB96C(JPABaseEmitter* self) {
+    if (self->mStatus & 0x100) {
+        return TRUE;
+    }
+    if (self->mMaxFrame == 0) {
+        return FALSE;
+    }
+    if (self->mMaxFrame < 0) {
+        self->mStatus |= 8;
+        return self->mAlivePtclBase.mNum + self->mAlivePtclChild.mNum == 0;
+    }
+    if (self->mTick >= self->mMaxFrame) {
+        self->mStatus |= 8;
+        if (self->mStatus & 0x40) {
+            return FALSE;
+        }
+        return self->mAlivePtclBase.mNum + self->mAlivePtclChild.mNum == 0;
     }
     return FALSE;
 }

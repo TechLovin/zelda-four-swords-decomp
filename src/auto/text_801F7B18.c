@@ -35,6 +35,14 @@ s32 fn_8023EF50(s32 index);
 SlotTable* fn_80204638(void);
 void fn_802048F4(SlotTable* self);
 
+static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
+    return self->mActors[index];
+}
+
+static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
+    return self->mCount;
+}
+
 /* deactivates every actor but the players' ones and a few types */
 static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
     s32 count = self->mCount;
@@ -64,41 +72,18 @@ static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
 }
 
 void fn_801F7B18(UnkActorManager* self) {
-    s32 player;
-    s32 playerId;
     s32 i;
-    s32 count;
 
     fn_802D6A9C();
-    for (player = 0; player < 4; player++) {
-        fn_802D39B8(fn_802D6A9C(), player, -1);
-        if (fn_8023EBB8(player)) {
-            playerId = fn_8023EF50(player);
-            fn_802D39B8(fn_802D6A9C(), player, playerId);
+    for (i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            s32 id = fn_8023EF50(i);
+
+            fn_802D39B8(fn_802D6A9C(), i, id);
         }
     }
 
-    count = self->mCount;
-    for (i = 0; i < count; i++) {
-        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mType != 'TZOK') {
-            s32 id = self->mActors[i]->mId;
-
-            if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
-                id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
-                UnkActor* actor = self->mActors[i];
-
-                if (actor->mType != 'RANK' && actor->mType != 'GBAO' && actor->mType != 'ENDM' &&
-                    actor->mType != 'DMGA') {
-                    if (actor->mType == 'RASN') {
-                        if (actor->unk_0x230 == 0) {
-                            actor->unk_0x11C = FALSE;
-                        }
-                    } else {
-                        actor->unk_0x11C = FALSE;
-                    }
-                }
-            }
-        }
-    }
+    UnkActorManager_deactivateActors(self);
     fn_802048F4(fn_80204638());
 }

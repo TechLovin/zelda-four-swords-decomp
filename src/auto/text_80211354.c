@@ -65,3 +65,13 @@ static inline void UnkStruct_801902C0_addEntry(UnkStruct_801902C0* self, const V
         self->mEntryCount++;
     }
 }
+
+void fn_80211354(UnkActor* self, s32 arg1) {
+    fn_801CE0A4(self, arg1);
+    if (UnkActor_isPulling(self)) {
+        UnkStruct_801902C0_addEntry(fn_801902C0(), &self->mPos, self->mScaleX, self->unk_0x398, self->unk_0x3A8);
+    }
+    if (UnkActor_isPulling(self)) {
+        fn_801F0E34(self, 0x30073, 0);
+    }
+}

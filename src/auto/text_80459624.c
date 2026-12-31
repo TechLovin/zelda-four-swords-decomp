@@ -28,3 +28,9 @@ typedef struct UnkStruct_80459624 {
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 
+void fn_80459624(UnkStruct_80459624* self, Vec3f* pos, Mtx mtx, s32 index) {
+    self->unk_0x08 = pos->x;
+    self->unk_0x0C = pos->z;
+    self->unk_0x10 = pos->y;
+    fn_800468C4(mtx, self->unk_0x3C->unk_0x54[index]);
+}

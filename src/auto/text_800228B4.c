@@ -134,6 +134,14 @@ void fn_80025784(void* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
+static inline void JAISeCategoryMgr_stop(JAISeCategoryMgr* self) {
+    JSUPtrLink* link;
+
+    for (link = self->mSeList.mHead; link != NULL; link = link->mNext) {
+        fn_80025784(&((JAISe*)link->mObject)->mSound);
+    }
+}
+
 s32 fn_800228B4(void* self) {
     return fn_800224B8((JAISeq*)((u8*)self - 0x10));
 }
@@ -292,6 +300,35 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
     self->unk_0x64 = 0;
     self->unk_0x4 = 0;
     return self;
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
+    JAISeqDataRegion range = region;
+    u8 found = false;
+
+    for (s32 i = 0; i < 16; i++) {
+        switch (releaseCategorySeqData(&self->mCategories[i], range)) {
+            case 0:
+                return 0;
+            case 1:
+                found = true;
+                break;
+        }
+    }
+    return found != 0;
+}
+#pragma cplusplus reset
+
+void fn_8002318C(JAISeMgr* self) {
+    JSUPtrLink* link;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        for (link = self->mCategories[i].mSeList.mHead; link != NULL; link = link->mNext) {
+            fn_80025784(&((JAISe*)link->mObject)->mSound);
+        }
+    }
 }
 
 void fn_800232F0(void *arg0, s32 arg1) {

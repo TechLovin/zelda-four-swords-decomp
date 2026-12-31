@@ -1810,10 +1810,11 @@ extern const GXColor lbl_8053BC70;
 
 void dtor_80084580(void* ptr);
 void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
-void dtor_800C781C(void);                                          /* J3DMatColorAnm::~J3DMatColorAnm */
-void dtor_800C7858(void);                                          /* J3DTexMtxAnm::~J3DTexMtxAnm */
-void dtor_800C7894(void);                                          /* J3DTexNoAnm::~J3DTexNoAnm */
-void dtor_800C78DC(void);                                          /* J3DTevColorAnm::~J3DTevColorAnm */
+J3DMaterialValueAnm* dtor_800C781C(J3DMaterialValueAnm* self, s16 flag); /* J3DMatColorAnm::~J3DMatColorAnm */
+J3DMaterialValueAnm* dtor_800C7858(J3DMaterialValueAnm* self, s16 flag); /* J3DTexMtxAnm::~J3DTexMtxAnm */
+J3DTexNoAnm* dtor_800C7894(J3DTexNoAnm* self, s16 flag);                 /* J3DTexNoAnm::~J3DTexNoAnm */
+J3DMaterialValueAnm* dtor_800C78DC(J3DMaterialValueAnm* self, s16 flag); /* J3DTevColorAnm::~J3DTevColorAnm */
+extern void* lbl_8049AA28[];                                       /* J3DTexNoAnm vtable */
 void dtor_800C7918(void);                                          /* J3DTevKColorAnm::~J3DTevKColorAnm */
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);

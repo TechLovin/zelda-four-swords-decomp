@@ -63,3 +63,15 @@ static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
 static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap) {
     self->mCurrentHeap = heap ? heap : lbl_8053A8AC;
 }
+
+void* fn_80028268(void* self, s16 flag) {
+    if (self != NULL) {
+        if (self != NULL) {
+            fn_80086EDC(self, 0);
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

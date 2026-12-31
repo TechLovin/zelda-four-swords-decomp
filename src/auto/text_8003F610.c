@@ -569,6 +569,11 @@ typedef struct DVDLowCommand {
 extern DVDLowCommand CommandList_804B5810[3];
 extern volatile u32 NextCommandNumber_8053A4E4;
 extern BOOL fn_80047A94(u32 offset, DVDLowCallback callback); // DVDLowSeek
+extern void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback); // Read
+extern void __DVDLowSetWAType(u32 type, u32 location);
+extern void OSInitAlarm(void);
+extern void OSClearContext(OSContext* context);
+extern void OSSetCurrentContext(OSContext* context);
 extern void fn_800490F0(void);           // stateGoToRetry
 extern void fn_80049058(u32 intType);    // cbForUnrecoveredErrorRetry
 
@@ -1136,6 +1141,14 @@ void DCInvalidateRange(void* addr, u32 length) {
 
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
+}
+
+void OSClearContext(OSContext* context) {
+    context->mode = 0;
+    context->state = 0;
+    if (context == __OSFPUContext) {
+        __OSFPUContext = NULL;
+    }
 }
 
 void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control) {

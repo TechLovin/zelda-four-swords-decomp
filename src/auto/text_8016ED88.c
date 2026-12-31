@@ -70,3 +70,48 @@ void fn_8016ED88(UnkStruct_8016ED88* self) {
     self->entries[3].unk_0x00 = 0;
     self->entries[3].unk_0x14 = 0;
 }
+
+void fn_8016EDB0(UnkStruct_8016EDB0* self) {
+    self->unk_0x1EC = 0;
+    self->unk_0x1ED = 0;
+    self->unk_0x1EE = 0;
+    self->unk_0x1EF = 0;
+    self->unk_0x1F0 = 0;
+    self->unk_0x1F1 = 0;
+    self->unk_0x1F2 = 0;
+    self->unk_0x1F3 = 0;
+    self->unk_0x1F4 = 0;
+    self->unk_0x1F5 = 0;
+    self->unk_0x1C4 = 0;
+    self->unk_0x1C5 = 0;
+    self->unk_0x1C6 = 0;
+    self->unk_0x1C7 = 0;
+    self->unk_0x1C8 = 0;
+    self->unk_0x1C9 = 0;
+    self->unk_0x1CA = 0;
+    self->unk_0x1CB = 0;
+    self->unk_0x1CC = 0;
+    self->unk_0x1CD = 0;
+    self->unk_0x1CE = 0;
+    self->unk_0x1CF = 0;
+    self->unk_0x1D1 = 0;
+    self->unk_0x1D2 = 0;
+    self->unk_0x1D3 = 0;
+    self->unk_0x1D8 = -1;
+    self->unk_0x1DC = 0;
+    self->unk_0x1DD = 0;
+    self->unk_0x130 = 0;
+    self->unk_0x134 = 0;
+    self->unk_0x124 = 0;
+    self->unk_0x128 = 0;
+    self->unk_0x12C = 0;
+    self->unk_0x13C = 0;
+    self->unk_0x138 = 0;
+    self->unk_0x1B0 = 120;
+    self->unk_0x1B8 = 60;
+    self->unk_0x1B4 = 0;
+    fn_8016ED88(&self->unk_0x140);
+    self->unk_0x1BC = 0;
+    self->unk_0x1C0 = 0;
+}
+

@@ -293,6 +293,36 @@ extern VIData lbl_804963E8;
 extern VIRetraceCallback lbl_8053A57C;
 extern void (*lbl_8053A550)(void);
 
+// MetroTRK debugger, DDH (EXI2) communication
+typedef struct CircleBuffer {
+    /* 0x00 */ u8* readPtr;
+    /* 0x04 */ u8* writePtr;
+    /* 0x08 */ u8* start;
+    /* 0x0C */ u32 size;
+    /* 0x10 */ s32 bytesToRead;
+    /* 0x14 */ u32 bytesToWrite;
+    /* 0x18 */ u32 unk_0x18;
+    /* 0x1C */ u32 unk_0x1C;
+} CircleBuffer; // size 0x20
+
+#define DDH_ERR_NOT_INITIALIZED -0x2711
+#define DDH_ERR_ALREADY_INITIALIZED -0x2715
+#define DDH_BUFFER_SIZE 0x800
+
+extern BOOL lbl_8053A708;                    // gIsInitialized
+extern u8 lbl_804B8638[DDH_BUFFER_SIZE];     // gRecvBuf
+extern CircleBuffer lbl_804B8E38;            // gRecvCB
+
+extern void MWTRACE(u8 level, const char* format, ...);
+extern s32 fn_80066784(CircleBuffer* cb, void* data, u32 size);       // CircleBufferReadBytes
+extern s32 fn_8006688C(CircleBuffer* cb, void* data, u32 size);       // CircleBufferWriteBytes
+extern void fn_80066994(CircleBuffer* cb, void* buffer, u32 size);    // CircleBufferInitialize
+extern s32 fn_800669E4(void* cb);                                     // CBGetBytesAvailableForRead
+extern void fn_800705E0(void* inputPendingPtr, void* callback);       // EXI2_Init
+extern s32 fn_800705E8(void);                                         // EXI2_Poll
+extern s32 fn_800705F0(void* data, u32 size);                         // EXI2_ReadN
+extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_WriteN
+
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);
 
@@ -549,6 +579,35 @@ void fn_800450A8(void) {
 
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+BOOL fn_800486C0(char* path, u32 maxlen) {
+    return DVDConvertEntrynumToPath(lbl_8053A4F8, path, maxlen);
+}
+
+BOOL fn_80048784(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCallback callback, s32 prio) {
+    if (!((0 <= offset) && (offset <= fileInfo->length))) {
+        fn_80041FB4("dvdfs.c", 750, "DVDReadAsync(): specified area is out of the file  ");
+    }
+    if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
+        fn_80041FB4("dvdfs.c", 756, "DVDReadAsync(): specified area is out of the file  ");
+    }
+
+    fileInfo->callback = callback;
+    fn_8004A59C(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset), fn_80048844, prio);
+    return TRUE;
+}
+
+void fn_80048844(s32 result, DVDCommandBlock* block) {
+    DVDFileInfo* fileInfo = (DVDFileInfo*)block;
+
+    if (fileInfo->callback) {
+        fileInfo->callback(result, fileInfo);
+    }
+}
+
+void fn_8004898C(s32 result, DVDCommandBlock* block) {
+    fn_80046228(&__DVDThreadQueue);
 }
 
 void fn_800489B0(void) {

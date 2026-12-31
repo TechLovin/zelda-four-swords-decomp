@@ -68,6 +68,11 @@ static inline s32 getDirection(const UnkStruct_80289F6C* self) {
     return (self->unk_0x090.raw >> 12) & 0x1F;
 }
 
+static inline void setVec2(f32* vec, f32 x, f32 y) {
+    vec[0] = x;
+    vec[1] = y;
+}
+
 static inline s32 getParam17(const UnkStruct_80289F6C* self) {
     return (self->unk_0x090.raw >> 17) & 0x1F;
 }
@@ -75,17 +80,17 @@ static inline s32 getParam17(const UnkStruct_80289F6C* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
-    if (self->unk_0x090.bits.length == 0) {
+    if (getLength(self) == 0) {
         self->unk_0x090.raw |= 1 << 7;
     }
-    if (self->unk_0x090.bits.unk_10 == 0) {
+    if (getParam17(self) == 0) {
         self->unk_0x090.raw |= 1 << 17;
     }
 
     self->unk_0x240 = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8053A198);
     self->unk_0x108 = 0;
 
-    switch (self->unk_0x090.bits.direction) {
+    switch (getDirection(self)) {
     case 0:
         break;
     case 1:
@@ -98,11 +103,11 @@ extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
         break;
     }
 
-    if (self->unk_0x090.bits.direction < 2) {
+    if (getDirection(self) < 2) {
         self->unk_0x238 = 0.0f;
-        self->unk_0x23C = 16.0f * self->unk_0x090.bits.length;
+        self->unk_0x23C = 16.0f * getLength(self);
     } else {
-        self->unk_0x238 = 16.0f * self->unk_0x090.bits.length;
+        self->unk_0x238 = 16.0f * getLength(self);
         self->unk_0x23C = 0.0f;
     }
 

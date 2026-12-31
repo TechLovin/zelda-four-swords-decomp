@@ -320,6 +320,10 @@ s32 fn_80086584(void) {
     return -1;
 }
 
+u32 fn_800865DC(JKRUnitHeap* self) {
+    return self->mUnitSize * fn_8008603C(self, 0);
+}
+
 void* fn_8008665C(JKRUnitHeap* self, s32 index);
 void* fn_80086614(JKRUnitHeap* self) {
     s32 index = fn_8008603C(self, 0);

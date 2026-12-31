@@ -465,4 +465,5 @@ JKRAramBlock* fn_8007B138(JKRAramHeap* self, u32 size) {
     }
     return NULL;
 }
+#pragma dont_inline reset
 

@@ -184,3 +184,8 @@ void fn_801546F4(Rect2f* __restrict dst, const Rect2f* __restrict src) {
     dst->end.x = src->end.x;
     dst->end.y = src->end.y;
 }
+
+void fn_80154718(s32 arg0) {
+    fn_8030C210(lbl_8053AB10->unk_0x24, arg0);
+}
+

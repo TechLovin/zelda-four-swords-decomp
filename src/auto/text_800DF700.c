@@ -260,6 +260,19 @@ extern "C" u8 fn_800E09B8(J3DMaterialFactory_v21* factory, s32 idx) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" u8 fn_800E0B84(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexGenNumIdx != 0xFF) {
+        return factory->mpTexGenNum[initData->mTexGenNumIdx];
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

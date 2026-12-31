@@ -11,7 +11,7 @@ typedef struct UnkClass_8012A364 {
     /* 0x230 */ s32 unk_0x230;
     /* 0x234 */ s32 unk_0x234;
     /* 0x238 */ s32 unk_0x238;
-    /* 0x23C */ void* unk_0x23C[5];
+    /* 0x23C */ s32 unk_0x23C[5]; /* objects released by fn_801EE434 */
 } UnkClass_8012A364;
 
 #ifdef __cplusplus

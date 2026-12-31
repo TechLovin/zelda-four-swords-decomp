@@ -284,7 +284,11 @@ public:
 }; /* the names are inferred from J3D */
 #pragma cplusplus reset
 
+#pragma cplusplus on
 typedef struct J3DJointTree {
+    u32 getModelDataType() const { return mModelDataType; }
+    u16 getDrawMtxNum() const { return mDrawMtxData.mEntryNum; }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelHierarchy* mHierarchy;
     /* 0x08 */ u32 mFlags;
@@ -303,6 +307,7 @@ typedef struct J3DJointTree {
     /* 0x40 */ u32 unk_0x40;
     /* 0x44 */ void* mJointName;
 } J3DJointTree; /* size = 0x48 */
+#pragma cplusplus reset
 
 static inline u16 J3DJointTree_getWEvlpMtxNum(const J3DJointTree* self) {
     return self->mWEvlpMtxNum;

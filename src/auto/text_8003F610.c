@@ -29,6 +29,10 @@ void usr_put_initialize(void) {
 
 }
 
+s32 fn_80062B8C(void) {
+    return 0;
+}
+
 void TRKUARTInterruptHandler(void) {
 
 }

@@ -43,6 +43,9 @@ static inline u8 UnkRect_contains(const UnkRect* rect, f32 x, f32 y) {
 }
 
 u8 fn_80272768(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 arg3) {
+    f32 x;
+    f32 y;
+
     if (!fn_802413F0(player)) {
         return 0;
     }
@@ -55,8 +58,11 @@ u8 fn_80272768(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 arg3) {
     if (!fn_80250D30(player)) {
         return 0;
     }
-    if (!UnkRect_contains(rect, player->mPos.x + lbl_8046BD68[player->mDirection].x,
-                          player->mPos.y + lbl_8046BD68[player->mDirection].y)) {
+    x = player->mPos.x;
+    y = player->mPos.y;
+    x += lbl_8046BD68[player->mDirection].x;
+    y += lbl_8046BD68[player->mDirection].y;
+    if (!UnkRect_contains(rect, x, y)) {
         return 0;
     }
     if (player->unk_0xD94 < 0) {

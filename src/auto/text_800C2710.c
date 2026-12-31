@@ -3231,6 +3231,20 @@ void fn_800DD9B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
 }
 
+extern u8 lbl_8049AFD8[];
+HandlerTable* fn_800DD9C0(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AFD8;
+        if (self != NULL) {
+            self->vtable = lbl_8049A4D0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* The base class, for its virtual functions */
 #pragma cplusplus on
 class J3DPEBlock {

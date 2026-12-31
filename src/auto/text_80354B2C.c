@@ -9,3 +9,8 @@ typedef struct UnkStruct_80354B2C {
 } UnkStruct_80354B2C;
 
 extern const f32 lbl_80542788; /* 0.0f */
+
+void fn_80354B2C(UnkStruct_80354B2C* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x14 = lbl_80542788;
+}

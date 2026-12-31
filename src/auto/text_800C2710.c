@@ -2610,6 +2610,15 @@ J3DMaterialValueAnm* dtor_800C78DC(J3DMaterialValueAnm* self, s16 flag) {
     return self;
 }
 
+J3DMaterialValueAnm* dtor_800C7918(J3DMaterialValueAnm* self, s16 flag) {
+    if (self != NULL) {
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
 void fn_8003F648(void); /* PPCSync */
 void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */

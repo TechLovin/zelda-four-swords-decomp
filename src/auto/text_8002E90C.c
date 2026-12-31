@@ -106,6 +106,15 @@ void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);  /* operator new */
 void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment);  /* operator new[] */
 void dtor_80084580(void* ptr);                              /* operator delete */
 void fn_800845A4(void* ptr);                                /* operator delete[] */
+
+/* The original is C++: deleting a wave group needs a real class with a virtual destructor. */
+#pragma cplusplus on
+class JASWaveArc {
+public:
+    /* 0x08 */ virtual ~JASWaveArc();
+};
+#pragma cplusplus reset
+
 JASWaveGroup* fn_8002EBDC(JASWaveGroup* self, JASBasicWaveBank* bank);
 
 static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
@@ -141,11 +150,58 @@ JASWaveGroup* fn_8002EA3C(JASBasicWaveBank* self, u32 index) {
     return self->mGroupArray[index];
 }
 
-void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
+#pragma cplusplus on
+extern "C" void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
+    for (u32 i = 0; i < self->mGroupCount; i++) {
+        delete self->mGroupArray[i];
+    }
+    fn_800845A4(self->mGroupArray);
+    self->mGroupCount = count;
+    self->mGroupArray = (JASWaveGroup**)fn_80084514(count * sizeof(JASWaveGroup*), heap, 0);
+    for (u32 i = 0; i < self->mGroupCount; i++) {
+        JASWaveGroup* group = (JASWaveGroup*)fn_8008440C(sizeof(JASWaveGroup), heap, 0);
+        if (group != 0) {
+            group = fn_8002EBDC(group, self);
+        }
+        self->mGroupArray[i] = group;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
     fn_800845A4(self->mWaveTable);
-    self->mWaveTable = fn_80084514(count * sizeof(JASWaveHandle*), heap, 0);
-    fn_80027B18(self->mWaveTable, count * sizeof(JASWaveHandle*));
+    self->mWaveTable = (JASWaveHandle**)fn_80084514(count * sizeof(JASWaveHandle*), heap, 0);
+    fn_80027B18(self->mWaveTable, count * 4);
     self->mWaveTableSize = count;
+}
+#pragma cplusplus reset
+void fn_8002EFF4(JASWaveGroup* self) {
+    JASBasicWaveBank* bank = self->mBank;
+    JASMutexLock lock;
+    u32 i;
+
+    JASMutexLock_ct(&lock, &bank->mMutex);
+    for (i = 0; i < self->unk_0x7C; i++) {
+        u32 waveID = fn_8002F0DC(self, i);
+        JASWaveHandle** table = bank->mWaveTable;
+        JASWaveHandle* handle;
+
+        for (handle = table[waveID]; handle != NULL; handle = handle->mNext) {
+            if (handle == &self->unk_0x78[i]) {
+                if (handle->mPrev == NULL) {
+                    table[waveID] = handle->mNext;
+                } else {
+                    handle->mPrev->mNext = handle->mNext;
+                }
+                if (handle->mNext != NULL) {
+                    handle->mNext->mPrev = handle->mPrev;
+                }
+                break;
+            }
+        }
+    }
+    JASMutexLock_dt(&lock);
 }
 
 u32 fn_8002F0DC(JASWaveGroup* self, s32 index) {

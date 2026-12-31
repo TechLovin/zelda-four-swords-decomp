@@ -882,6 +882,27 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
 }
 #pragma cplusplus reset
 
+u8 fn_800AEA70(J2DTevBlock2* self, u32 index) {
+    return self->mTevKAlphaSel[index];
+}
+
+void fn_800AEA7C(J2DTevBlock2* self, u8 num) {
+    self->mTevStageNum = num;
+}
+
+u8 fn_800AEA84(J2DTevBlock2* self) {
+    return self->mTevStageNum;
+}
+
+void fn_800AEA8C(J2DTevBlock2* __restrict self, u32 index, const J2DTevStage* __restrict stage) {
+    self->mTevStage[index].mData[1] = stage->mData[1];
+    self->mTevStage[index].mData[2] = stage->mData[2];
+    self->mTevStage[index].mData[3] = stage->mData[3];
+    self->mTevStage[index].mData[5] = stage->mData[5];
+    self->mTevStage[index].mData[6] = stage->mData[6];
+    self->mTevStage[index].mData[7] = stage->mData[7];
+}
+
 JUTFont* fn_800AEBCC(J2DTevBlock2* self) {
     return self->mFont;
 }

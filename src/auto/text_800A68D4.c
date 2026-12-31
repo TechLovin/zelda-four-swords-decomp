@@ -1463,6 +1463,11 @@ J2DTevStage* fn_800AE824(J2DTevBlock4* self, u32 index) {
     return &self->mTevStage[index];
 }
 
+void fn_800AE838(J2DTevBlock4* __restrict self, u32 index, const J2DTevSwapModeInfo* __restrict info) {
+    self->mTevStage[index].mData[7] = (self->mTevStage[index].mData[7] & ~0x0C) | (info->mTexSel << 2);
+    self->mTevStage[index].mData[7] = (self->mTevStage[index].mData[7] & ~0x03) | info->mRasSel;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE890(J2DTevBlock4* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

@@ -228,36 +228,6 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
-#ifndef TBOX2_MOVED
-struct TVec2 {
-    TVec2() {}
-
-    void set(f32 x_, f32 y_) {
-        x = x_;
-        y = y_;
-    }
-
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-};
-
-struct TBox2 {
-    TBox2() {}
-    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
-        i.set(x0, y0);
-        f.set(x1, y1);
-    }
-
-    void set(f32 x0, f32 y0, f32 x1, f32 y1) {
-        i.set(x0, y0);
-        f.set(x1, y1);
-    }
-
-    /* 0x00 */ TVec2 i;
-    /* 0x08 */ TVec2 f;
-};
-#endif
-
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
 

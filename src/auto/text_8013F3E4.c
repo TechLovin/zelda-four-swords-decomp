@@ -57,7 +57,20 @@ extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern void* lbl_8049F178[];      /* vtable */
-extern const char lbl_80465980[]; /* string pool; this function uses the strings at 0xB8, 0xC8 and 0xE8 */
+
+extern const char lbl_80465980[] = "jen_blue_tsume.bti";
+extern const char lbl_80465994[] = "AK_dummyGenB00";
+extern const char lbl_804659A4[] = "jen_green_tsume.bti";
+extern const char lbl_804659B8[] = "AK_dummyGenG00";
+extern const char lbl_804659C8[] = "jen_red_tsume.bti";
+extern const char lbl_804659DC[] = "AK_dummyGenR00";
+extern const char lbl_804659EC[] = "jen_purple_tsume.bti";
+extern const char lbl_80465A04[] = "AK_dummyGenP00";
+extern const char lbl_80465A14[] = "jen_8_3_tsume.bti";
+extern const char lbl_80465A28[] = "AK_dummyGenS00";
+extern const char lbl_80465A38[] = "particle.jpc";
+extern const char lbl_80465A48[] = "***** particle.jpc load *****\n";
+extern const char lbl_80465A68[] = "AK_kagerouSwap00";
 
 void OSReport(const char* format, ...);
 void fn_8013F584(void);                                                      /* empty entry constructor */
@@ -69,5 +82,46 @@ JPAEmitterManager* fn_800EBA98(void* self, u32 ptclMax, u32 emtrMax, JKRHeap* he
 void fn_800EC2AC(JPAEmitterManager* self, JPAResourceManager* resMgr, u8 resMgrID);
 JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, JKRHeap* heap);
 const ResTIMG* fn_800F37E8(JPAResourceManager* self, const ResTIMG* img, const char* name); /* swapTexture */
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkObject_8013F378* fn_8013F3E4(UnkObject_8013F378* self, JKRHeap* parent) {
+    JPAResourceManager* resMgr;
+    JPAEmitterManager* emitterMgr;
+
+    self->vtable = lbl_8049F178;
+    fn_80066FFC(self->unk_0x0010, (void*)fn_8013F584, NULL, sizeof(UnkEntry_8013F584), 0x400);
+    self->mHeap = fn_80084BAC(-1, parent, false);
+
+    resMgr = (JPAResourceManager*)fn_8008440C(sizeof(JPAResourceManager), self->mHeap, 0);
+    if (resMgr != NULL) {
+        resMgr = fn_800F3750(resMgr, lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80465980 + 0xB8), self->mHeap);
+    }
+    self->mResourceManager = resMgr;
+    OSReport(lbl_80465980 + 0xC8);
+
+    emitterMgr = (JPAEmitterManager*)fn_8008440C(0x30, self->mHeap, 0);
+    if (emitterMgr != NULL) {
+        emitterMgr = fn_800EBA98(emitterMgr, 0x1C00, 0x200, self->mHeap, 11, 8);
+    }
+    self->mEmitterManager = emitterMgr;
+    fn_800EC2AC(self->mEmitterManager, self->mResourceManager, 0);
+    fn_800F37E8(self->mResourceManager, lbl_8053AB10->unk_0x34->unk_0x20, lbl_80465980 + 0xE8);
+    fn_80084D84(self->mHeap);
+
+    self->unk_0x4110[0] = 200;
+    self->unk_0x4110[1] = 250;
+    self->unk_0x4110[2] = 172;
+    self->unk_0x4110[3] = 250;
+    self->unk_0x4110[4] = 174;
+    self->unk_0x4110[5] = 172;
+    self->unk_0x4110[6] = 180;
+    self->unk_0x4110[7] = 210;
+    self->unk_0x4110[8] = 230;
+    self->unk_0x4110[9] = 240;
+    self->unk_0x4110[10] = 180;
+    self->unk_0x4110[11] = 240;
+    return self;
 }
 #pragma cplusplus reset

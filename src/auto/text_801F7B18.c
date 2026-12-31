@@ -45,8 +45,8 @@ static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
 
 /* deactivates every actor but the players' ones and a few types */
 static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
-    s32 count = self->mCount;
     s32 i;
+    s32 count = self->mCount;
 
     for (i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mType != 'TZOK') {
@@ -54,7 +54,44 @@ static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
 
             if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
                 id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
-                UnkActor* actor = self->mActors[i];
+                if (self->mActors[i]->mType != 'RANK' && self->mActors[i]->mType != 'GBAO' &&
+                    self->mActors[i]->mType != 'ENDM' && self->mActors[i]->mType != 'DMGA') {
+                    if (self->mActors[i]->mType == 'RASN') {
+                        if (self->mActors[i]->unk_0x230 == 0) {
+                            self->mActors[i]->unk_0x11C = FALSE;
+                        }
+                    } else {
+                        self->mActors[i]->unk_0x11C = FALSE;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void fn_801F7B18(UnkActorManager* self) {
+    s32 i;
+    s32 count;
+
+    fn_802D6A9C();
+    for (i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            s32 id = fn_8023EF50(i);
+
+            fn_802D39B8(fn_802D6A9C(), i, id);
+        }
+    }
+
+    count = UnkActorManager_getCount(self);
+    for (i = 0; i < count; i++) {
+        if (UnkActorManager_getActor(self, i) != NULL && UnkActorManager_getActor(self, i)->unk_0x11C &&
+            UnkActorManager_getActor(self, i)->mType != 'TZOK') {
+            s32 id = UnkActorManager_getActor(self, i)->mId;
+
+            if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
+                id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
+                UnkActor* actor = UnkActorManager_getActor(self, i);
 
                 if (actor->mType != 'RANK' && actor->mType != 'GBAO' && actor->mType != 'ENDM' &&
                     actor->mType != 'DMGA') {
@@ -69,21 +106,5 @@ static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
             }
         }
     }
-}
-
-void fn_801F7B18(UnkActorManager* self) {
-    s32 i;
-
-    fn_802D6A9C();
-    for (i = 0; i < 4; i++) {
-        fn_802D39B8(fn_802D6A9C(), i, -1);
-        if (fn_8023EBB8(i)) {
-            s32 id = fn_8023EF50(i);
-
-            fn_802D39B8(fn_802D6A9C(), i, id);
-        }
-    }
-
-    UnkActorManager_deactivateActors(self);
     fn_802048F4(fn_80204638());
 }

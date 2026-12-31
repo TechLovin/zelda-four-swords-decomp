@@ -24,6 +24,20 @@ typedef struct UnkStruct_80529DEC {
 
 extern UnkStruct_80529DEC lbl_80529DEC;
 
+void fn_8027023C(UnkStruct_8027023C* self) {
+    int i;
+    int j;
+
+    for (i = 0; i < 8; i++) {
+        self->unk_0x117C[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            self->unk_0x119C[j][i] = 0;
+        }
+    }
+}
+
 void fn_802702A4(UnkStruct_8027023C* self) {
     if (self->unk_0x0C7C < COUNTER_MAX) {
         self->unk_0x0C7C++;

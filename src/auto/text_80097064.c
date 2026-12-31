@@ -394,6 +394,12 @@ void fn_800A4870(void) {
 struct TVec2 {
     TVec2() {}
     TVec2(f32 x_, f32 y_) { set(x_, y_); }
+    TVec2(const TVec2& other) { set(other); }
+
+    TVec2& operator=(const TVec2& other) {
+        set(other);
+        return *this;
+    }
 
     void set(f32 x_, f32 y_) {
         x = x_;

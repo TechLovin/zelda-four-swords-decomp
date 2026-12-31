@@ -64,6 +64,11 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline void UnkStruct_804CA358_add(UnkStruct_804CA358* self, u32 id, u8 arg2, u8 arg3, s32 layer,
+                                          const Vec3f* pos) {
+    fn_801EA75C(&self->mEntries[self->mCurrent], id, arg2, arg3, layer, pos);
+}
+
 static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
@@ -72,10 +77,9 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
 }
 
 void fn_801E7C88(UnkActor_801E7C88* self) {
-    u32 params;
-    u32 id;
     u8 arg3;
-    u8 arg2;
+    u32 id;
+    s32 arg2;
     s32 layer;
     UnkStruct_804CA358* table;
 
@@ -97,10 +101,13 @@ void fn_801E7C88(UnkActor_801E7C88* self) {
     self->unk_0xB0 = 0;
     self->unk_0x230 |= 0x100;
 
-    params = self->unk_0x90;
-    arg3 = params;
-    id = params >> 24;
-    arg2 = arg3 == 0 ? (params >> 16) & 0x1F : 0;
+    arg3 = self->unk_0x90;
+    id = self->unk_0x90 >> 24;
+    if (arg3 == 0) {
+        arg2 = (self->unk_0x90 >> 16) & 0x1F;
+    } else {
+        arg2 = 0;
+    }
     layer = self->mLayer;
     table = fn_801E9AFC();
     fn_801EA75C(&table->mEntries[table->mCurrent], id, arg2, arg3, layer, &self->mPos);

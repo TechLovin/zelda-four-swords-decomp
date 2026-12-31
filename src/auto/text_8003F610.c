@@ -5529,6 +5529,10 @@ void fn_800635E8(void* dst, int val, u32 n) {
     }
 }
 
+void TRKTargetSetInputPendingPtr(void* ptr) {
+    gTRKState.inputPendingPtr = ptr;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

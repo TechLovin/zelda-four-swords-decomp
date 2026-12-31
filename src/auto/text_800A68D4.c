@@ -1795,13 +1795,50 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
 
-#pragma cplusplus on
 extern "C" void* fn_8009DB08(const char* name);
 extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
+
+/* J2DPictureEx::setBlendColorRatio */
+extern "C" void fn_800B4798(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                            f32 ratio6, f32 ratio7) {
+    if (self->mMaterial != 0) {
+        self->mBlendColorRatio[0] = ratio0;
+        self->mBlendColorRatio[1] = ratio1;
+        self->mBlendColorRatio[2] = ratio2;
+        self->mBlendColorRatio[3] = ratio3;
+        self->mBlendColorRatioEx[0] = ratio4;
+        self->mBlendColorRatioEx[1] = ratio5;
+        self->mBlendColorRatioEx[2] = ratio6;
+        self->mBlendColorRatioEx[3] = ratio7;
+        fn_800B407C(self, self->mMaterial->mTexGenNum);
+    }
+}
+
+/* J2DPictureEx::setBlendAlphaRatio */
+extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                            f32 ratio6, f32 ratio7) {
+    if (self->mMaterial != 0) {
+        self->mBlendAlphaRatio[0] = ratio0;
+        self->mBlendAlphaRatio[1] = ratio1;
+        self->mBlendAlphaRatio[2] = ratio2;
+        self->mBlendAlphaRatio[3] = ratio3;
+        self->mBlendAlphaRatioEx[0] = ratio4;
+        self->mBlendAlphaRatioEx[1] = ratio5;
+        self->mBlendAlphaRatioEx[2] = ratio6;
+        self->mBlendAlphaRatioEx[3] = ratio7;
+        fn_800B407C(self, self->mMaterial->mTexGenNum);
+    }
+}
+
+/* J2DPictureEx::changeTexture(const char*, u8) */
+extern "C" const ResTIMG* fn_800B4988(J2DPictureEx* self, const char* name, u8 index) {
+    return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
+}
+
+/* J2DPictureEx::changeTexture(const char*, u8, JUTPalette*) */
 extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 index, JUTPalette* palette) {
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
 }
-#pragma cplusplus reset
 
 /* J2DPictureEx::getBlackWhite */
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);

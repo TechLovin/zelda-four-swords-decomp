@@ -1241,8 +1241,8 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
-TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
-    TParse_header_block_ct(self);
+TParseColor* fn_800776B4(TParseColor* __restrict self, TResourceContainer* container) {
+    self->vtable = lbl_804989D0;
     self->vtable = lbl_804989A8;
     self->mContainer = container;
     return self;
@@ -1405,9 +1405,10 @@ extern "C" BOOL fn_80077EE8(TProcessor* self) {
 
 /* next choice, 16-bit offsets */
 extern "C" const char* fn_80077FD4(TProcessor* self) {
+    u32 value;
     const u16* offset = (const u16*)self->mSelectOffset;
-    u32 value = *offset;
 
+    value = *offset;
     self->mSelectOffset = offset + 1;
     return self->mSelectBase + value;
 }

@@ -8,3 +8,9 @@ typedef struct UnkStruct_8031709C {
     /* 0x9 */ u8 unk_0x9;
 } UnkStruct_8031709C;
 
+void fn_8031709C(UnkStruct_8031709C* self) {
+    self->unk_0x0 = -1;
+    self->unk_0x4 = -1;
+    self->unk_0x8 = 0;
+    self->unk_0x9 = 0;
+}

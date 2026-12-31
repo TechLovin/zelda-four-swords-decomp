@@ -61,3 +61,64 @@ extern const f32 lbl_8053D7F4;
 
 u8 fn_8022B160(void);
 s32 fn_8022F340(s32 index);
+
+void fn_80166814(UnkActor* self) {
+    self->mDirection = (self->mParams >> 4) & 3;
+    self->unk_0x094 = (self->mParams >> 8) & 0xF;
+    self->mParams &= 3;
+    if (fn_8022B160()) {
+        lbl_804C6330[fn_8022F340(self->mParams)]++;
+    }
+    self->unk_0x278 = 0;
+    self->unk_0x27C = 0;
+    self->unk_0x060 = lbl_8053D7EC;
+    self->unk_0x064 = lbl_8053D7EC;
+    self->unk_0x068 = lbl_8053D7F0;
+    self->unk_0x06C = lbl_8053D7F0;
+    self->unk_0x080 = lbl_8053D7EC;
+    self->unk_0x084 = lbl_8053D7EC;
+    self->unk_0x088 = lbl_8053D7F0;
+    self->unk_0x08C = lbl_8053D7F0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    switch (self->mDirection) {
+        case 0:
+            self->mVelocity.x = lbl_8053D7D8;
+            self->mVelocity.y = lbl_8053D7C8;
+            self->mVelocity.z = lbl_8053D7C8;
+            break;
+        case 1:
+            self->mVelocity.x = lbl_8053D7DC;
+            self->mVelocity.y = lbl_8053D7C8;
+            self->mVelocity.z = lbl_8053D7C8;
+            break;
+        case 2:
+            self->mVelocity.x = lbl_8053D7C8;
+            self->mVelocity.y = lbl_8053D7D8;
+            self->mVelocity.z = lbl_8053D7C8;
+            break;
+        case 3:
+            self->mVelocity.x = lbl_8053D7C8;
+            self->mVelocity.y = lbl_8053D7DC;
+            self->mVelocity.z = lbl_8053D7C8;
+            break;
+    }
+    self->unk_0x234 = lbl_8053D7F4;
+    self->unk_0x24C = 500;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x268 = self->mDirection;
+    self->mState = 0;
+    self->unk_0x274 = 0;
+}

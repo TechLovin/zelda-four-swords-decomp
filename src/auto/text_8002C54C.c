@@ -535,7 +535,7 @@ void fn_8002D718(JASLfo* self) {
         self->mPhase = lbl_8052E318.mPhase;
         break;
     case 1:
-        self->mPhase = lbl_8053B138;
+        self->mPhase = 0.0f;
         break;
     }
 }

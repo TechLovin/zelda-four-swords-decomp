@@ -212,6 +212,21 @@ void fn_80026E88(void);
 s32 fn_80026E8C(void);
 }
 
+/* JAIStream::die_JAIStream_ */
+static inline void JAIStream_die(JAIStream* self) {
+    fn_800257D4(&self->mSound);
+    for (s32 i = 0; i < 6; i++) {
+        if (self->mChildren[i] != 0) {
+            fn_80028AD8(&lbl_804B220C, self->mChildren[i], sizeof(JAISoundChild));
+            self->mChildren[i] = 0;
+        }
+    }
+    if (self->mStrategy != 0) {
+        self->mStrategyMgr->freeStrategy(self->mStrategy);
+        self->mStrategy = 0;
+    }
+}
+
 /* JAIStream's JASAramStream callback */
 void fn_80026560(s32 type, JASAramStream* aramStream, void* arg) {
     JAIStream* stream = (JAIStream*)arg;

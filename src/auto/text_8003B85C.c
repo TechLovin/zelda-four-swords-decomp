@@ -202,8 +202,8 @@ s32 fn_80029120(void* archive, u16 id, void* buffer, u32 bufferSize, LoadResCall
 /* A block that holds no sequence and has room for one of the given size. */
 static inline JSUPtrLink* getFreeBlock(JSUPtrList* blocks, u32 size) {
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
-        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
-        if (block->mSoundID == 0xFFFFFFFF && block->mRegion.mSize >= size) {
+        if (((JAUSeqDataBlock*)link->mObject)->mSoundID == 0xFFFFFFFF &&
+            ((JAUSeqDataBlock*)link->mObject)->mRegion.mSize >= size) {
             return link;
         }
     }
@@ -369,6 +369,40 @@ void fn_8003BC74(u32 size, JAUSeqDataBlock** arg) {
         block->mLoadStatus = 0;
     }
 }
+
+#pragma cplusplus on
+extern "C" JAUSeqDataBlock* fn_8003BDF4(JAUDynamicSeqDataBlocks* self, JAISeqDataUser* user, u32 size);
+extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user) {
+    if (self->unk_0x24 == 0) {
+        return false;
+    }
+    JAUSoundInfo* soundInfo = lbl_8053A28C;
+    if (soundInfo == 0) {
+        return false;
+    }
+    u16 resourceId = soundInfo->getBgmSeqResourceID(id);
+    u32 size = fn_80029050(self->unk_0x24, resourceId);
+    JSUPtrLink* link = getFreeBlock(&self->mBlocks.mFreeBlocks, size);
+    if (link == 0) {
+        if (releaseIdle) {
+            link = (JSUPtrLink*)fn_8003BDF4(&self->mBlocks, user, size);
+            if (link == 0) {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    fn_80087298(&self->mBlocks.mFreeBlocks, link);
+    ((JAUSeqDataBlock*)link->mObject)->mSoundID = id;
+    ((JAUSeqDataBlock*)link->mObject)->mLoadStatus = 1;
+    fn_80086F58(&self->mBlocks.mLoadingBlocks, link);
+    JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+    fn_80029120(self->unk_0x24, resourceId, (void*)block->mRegion.mAddr, block->mRegion.mSize,
+                (LoadResCallback)fn_8003BC74, link);
+    return true;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" JAUSeqDataBlock* fn_8003BDF4(JAUDynamicSeqDataBlocks* self, JAISeqDataUser* user, u32 size) {

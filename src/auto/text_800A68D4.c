@@ -177,6 +177,9 @@ typedef struct J2DMaterial {
     /* 0x28 */ u32 mTexGenNum; // the start of the material's J2DTexGenBlock
     /* 0x2C */ u8 unk_0x2C[0x70 - 0x2C];
     /* 0x70 */ J2DTevBlock* mTevBlock;
+    /* 0x74 */ J2DIndBlock* mIndBlock;
+    /* 0x78 */ u8 unk_0x78[0x84 - 0x78];
+    /* 0x84 */ void* mAnmPointer;
 } J2DMaterial;
 
 typedef struct ResFONT ResFONT;

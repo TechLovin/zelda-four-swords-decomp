@@ -1270,6 +1270,16 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
+    self->mCursorX = x;
+    self->mCursorY = y;
+    self->unk_0x2C = x;
+    self->unk_0x30 = y;
+    self->unk_0x34 = 0.0f;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009C230(J2DPrint* self) {
     self->unk_0x08 = self->mCharColor;
     self->unk_0x0C = self->mGradColor;

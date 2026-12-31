@@ -1,2 +1,6 @@
 /* Functions from 0x80191E00 to 0x80191E14, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_80191E00(void) {
+
+}

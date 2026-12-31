@@ -298,6 +298,7 @@ struct TPRIsEqual_pointer {
 struct TNodeLinkList {
     struct iterator {
         explicit iterator(TLinkListNode* node) { mNode = node; }
+        iterator(const iterator& other) { mNode = other.mNode; }
 
         iterator& operator++() {
             mNode = mNode->getNext();

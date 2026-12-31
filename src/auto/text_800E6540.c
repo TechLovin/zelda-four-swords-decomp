@@ -498,6 +498,20 @@ static inline void JPAList_push_front(JPAList* self, JPANode* node) {
     self->mNum++;
 }
 
+void fn_800EC1E0(JPAEmitterManager* self, u8 groupID); // JPAEmitterManager::forceDeleteGroupEmitter
+
+static inline void JPABaseEmitter_setStatus(JPABaseEmitter* self, u32 status) {
+    self->mStatus |= status;
+}
+
+static inline u32 JPABaseEmitter_checkStatus(const JPABaseEmitter* self, u32 status) {
+    return self->mStatus & status;
+}
+
+static inline s32 JPABaseEmitter_getParticleNumber(const JPABaseEmitter* self) {
+    return self->mAlivePtclBase.mNum + self->mAlivePtclChild.mNum;
+}
+
 static inline u32 JPABaseEmitter_getRandom(JPABaseEmitter* self) {
     return self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
 }

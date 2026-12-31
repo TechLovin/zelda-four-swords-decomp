@@ -5,6 +5,40 @@ typedef struct {
     f32 y;
 } Vec2f;
 
+typedef struct UnkStruct_8053AB10_20 {
+    /* 0x000 */ u8 pad_0x000[0x216];
+    /* 0x216 */ u8 unk_0x216;
+} UnkStruct_8053AB10_20;
+
+typedef struct UnkStruct_8053AB10_24 {
+    /* 0x000 */ u8 pad_0x000[0x178];
+    /* 0x178 */ u8 unk_0x178;
+    /* 0x179 */ u8 unk_0x179;
+    /* 0x17A */ u8 pad_0x17A[0x5A];
+    /* 0x1D4 */ f32 unk_0x1D4;
+    /* 0x1D8 */ f32 unk_0x1D8;
+    /* 0x1DC */ u8 pad_0x1DC[0x664];
+    /* 0x840 */ u8 unk_0x840;
+    /* 0x844 */ Vec2f unk_0x844;
+    /* 0x84C */ Vec2f unk_0x84C;
+    /* 0x854 */ f32 unk_0x854;
+} UnkStruct_8053AB10_24;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 pad_0x00[0x20];
+    /* 0x20 */ UnkStruct_8053AB10_20* unk_0x20;
+    /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
+} UnkStruct_8053AB10;
+
+typedef struct UnkColor_8017ECF4 {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} UnkColor_8017ECF4;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_8053DDC8; /* -1.0f */
 
 void fn_8017ECE8(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;

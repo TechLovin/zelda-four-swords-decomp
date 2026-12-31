@@ -502,8 +502,8 @@ static inline u32 flush_subroutine(void) {
 #pragma cplusplus on
 extern "C" void fn_80087AC0(void) {
     if (flush_subroutine() != 0 && lbl_80539D88 == TRUE) {
-        JUTDirectPrint* print = lbl_8053A8F8;
-        JUTColor color = print->mCharColor;
+        JUTDirectPrint* print = getManager();
+        JUTColor color = getCharColor(print);
 
         fn_80089E44(print, JUTColor(255, 200, 200, 255));
         fn_80089CA4(print, 16, 16, lbl_804BA070);

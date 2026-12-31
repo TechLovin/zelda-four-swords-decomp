@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -28,3 +29,20 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 u8 fn_8030C210(void* self, Vec3f* pos);
+
+void fn_802A4654(UnkActor* self) {
+    f32 x = self->mPos.x;
+    f32 y = self->mPos.y;
+    f32 z = self->mPos.z;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        self->mPos.x = x + lbl_8046C658[self->unk_0x234][i];
+        self->mPos.y = y + lbl_8046C6C8[self->unk_0x234][i];
+        fn_801F0E34(self, 0x30084, 0);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+    }
+    self->mPos.x = x;
+    self->mPos.y = y;
+    self->mPos.z = z;
+}

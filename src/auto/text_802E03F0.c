@@ -25,21 +25,7 @@ bool fn_802D800C(void* self, s32 bit);
 void fn_802E03F0(UnkActor* self);
 }
 
-static inline s32 UnkActor_getLayer(UnkActor* self) {
-    return self->mLayer;
-}
-
-static inline void UnkActor_updateLayerFlags(UnkActor* self, s32 bit, s32 mask) {
-    if (bit != 0) {
-        if (fn_802D800C(fn_802D6A9C(), bit)) {
-            fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & mask);
-        } else {
-            fn_802D7790(fn_802D6A9C(), self->mLayer, mask);
-        }
-    }
-}
-
-static inline void UnkActor_updateLayer(UnkActor* self) {
+void fn_802E03F0(UnkActor* self) {
     if (self->unk_0x90 & 2) {
         bool found = false;
 
@@ -56,13 +42,25 @@ static inline void UnkActor_updateLayer(UnkActor* self) {
         }
     }
     if (self->unk_0x90 & 0xC) {
-        UnkActor_updateLayerFlags(self, self->unk_0x230, 0xC);
+        s32 bit = self->unk_0x230;
+
+        if (bit != 0) {
+            if (fn_802D800C(fn_802D6A9C(), bit)) {
+                fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & 0xC);
+            } else {
+                fn_802D7790(fn_802D6A9C(), self->mLayer, 0xC);
+            }
+        }
     }
     if (self->unk_0x90 & 0x3000) {
-        UnkActor_updateLayerFlags(self, self->unk_0x230, 0x3000);
-    }
-}
+        s32 bit = self->unk_0x230;
 
-void fn_802E03F0(UnkActor* self) {
-    UnkActor_updateLayer(self);
+        if (bit != 0) {
+            if (fn_802D800C(fn_802D6A9C(), bit)) {
+                fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & 0x3000);
+            } else {
+                fn_802D7790(fn_802D6A9C(), self->mLayer, 0x3000);
+            }
+        }
+    }
 }

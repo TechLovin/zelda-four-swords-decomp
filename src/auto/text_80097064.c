@@ -1,6 +1,8 @@
 /* Functions from 0x80097064 to 0x800A6898, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
 /* J3D key frame animations and the resource blocks they are loaded from */
 typedef struct J3DAnmTransformKey {
     /* 0x00 */ void* vtable;

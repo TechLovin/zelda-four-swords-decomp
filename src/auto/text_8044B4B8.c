@@ -83,16 +83,10 @@ extern "C" UnkVolleyballScreen* lbl_8053AF28;
 
 #pragma cplusplus on
 extern "C" UnkVolleyballScreen* fn_8044B4B8(UnkVolleyballScreen* self) {
-    J2DScreen* screen;
-
     self->mVtable = lbl_804B1D00;
     lbl_8053AF28 = self;
 
-    screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
-    if (screen != NULL) {
-        fn_8009C4EC(screen);
-    }
-    self->mScreen = screen;
+    self->mScreen = new J2DScreen();
     fn_8009C69C(self->mScreen, lbl_80490F30, 0x1100000, lbl_80529DEC.mArchive);
 
     self->mPanes[0] = new UnkPane();

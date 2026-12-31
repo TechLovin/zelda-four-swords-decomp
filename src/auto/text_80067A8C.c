@@ -446,7 +446,9 @@ void fn_800747F4(s32 chan, u32 command) {
 }
 
 void fn_80074808(void) {
-    __SIRegs[14] = 0x80000000;
+    volatile u32* regs = (volatile u32*)0xCC006400;
+
+    regs[14] = 0x80000000;
 }
 
 u32 SISetXY(u32 x, u32 y) {
@@ -731,6 +733,21 @@ s32 fn_800784EC(void) {
 void fn_800784F4(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_800784F8(TSequenceProcessor* self, const void* target) {
+    self->mStatus = 0;
+    if (target != NULL) {
+        self->mStatus = 2;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_80078514(TSequenceProcessor* self) {
+    return self->mStatus == 0;
+}
+#pragma cplusplus reset
 
 void fn_80078524(void) {
 

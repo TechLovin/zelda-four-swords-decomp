@@ -25,3 +25,6 @@ typedef struct UnkStruct_8053AAF8 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
+UnkScene* fn_802D6A9C(void) {
+    return lbl_8053AAF8->unk_0x04->unk_0x0C;
+}

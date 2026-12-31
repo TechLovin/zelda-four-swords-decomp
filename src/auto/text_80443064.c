@@ -15,3 +15,11 @@ typedef struct UnkStruct_80443064 {
 } UnkStruct_80443064;
 
 extern u8 fn_802308E0(u32 arg0);
+
+void fn_80443064(UnkStruct_80443064* self) {
+    if (!fn_802308E0(self->unk_0x90 >> 28)) {
+        self->unk_0x11C = 0;
+    }
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 1;
+}

@@ -76,12 +76,22 @@ typedef struct J3DIndBlockVtbl {
     /* 0x14 */ s32 (*countDLSize)(J3DIndBlock* self);
 } J3DIndBlockVtbl;
 
+typedef struct J3DCurrentMtx {
+    /* 0x00 */ u32 mMtxIdxRegA;
+    /* 0x04 */ u32 mMtxIdxRegB;
+} J3DCurrentMtx; // size 0x8
+
+typedef struct J3DShape {
+    /* 0x00 */ u8 unk_0x00[0x40];
+    /* 0x40 */ J3DCurrentMtx mCurrentMtx;
+} J3DShape;
+
 /* The blocks' base classes, for their virtual functions */
 #pragma cplusplus on
 class J3DColorBlock {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();
-    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x0C */ virtual void reset(J3DColorBlock* block);
     /* 0x10 */ virtual void unkVirtual_0x10();
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void unkVirtual_0x18();
@@ -93,7 +103,7 @@ public:
 
 class J3DTexGenBlock {
 public:
-    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x08 */ virtual void reset(J3DTexGenBlock* block);
     /* 0x0C */ virtual void unkVirtual_0x0C();
     /* 0x10 */ virtual void unkVirtual_0x10();
     /* 0x14 */ virtual void unkVirtual_0x14();

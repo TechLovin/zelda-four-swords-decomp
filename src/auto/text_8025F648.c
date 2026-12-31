@@ -7,3 +7,10 @@ typedef struct UnkPlayer_8025F648 {
     /* 0xD68 */ s32 unk_0xD68; /* actor id, -1 = none */
     /* 0xD6C */ u32 unk_0xD6C; /* four-character code, 'NULL' = none */
 } UnkPlayer_8025F648;
+
+u32 fn_8025F648(UnkPlayer_8025F648* self) {
+    if (self->unk_0xD64 == 1) {
+        return self->unk_0xD6C;
+    }
+    return 'NULL';
+}

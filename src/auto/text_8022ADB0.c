@@ -30,3 +30,10 @@ void fn_8022AF44(void) {
     }
 }
 
+u8 fn_8022AF5C(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x71;
+}
+

@@ -32,16 +32,18 @@ static inline s32 getTimer(UnkStruct_801C1374* self) {
     return self->mTimer;
 }
 
+static inline bool isValidId(s32 id) {
+    return id >= 0;
+}
+
 static inline u8 hasActor(UnkStruct_801C1374* self) {
-    return self->mActorId >= 0 ? TRUE : FALSE;
+    return isValidId(self->mActorId) ? TRUE : FALSE;
 }
 
 extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
-    s32 timer;
     bool active = self->mActorId >= 0;
 
     self->mTimer++;
-    timer = self->mTimer;
 
     if (self->mTimer == self->mDuration && (!active || arg1)) {
         if (arg1) {
@@ -55,7 +57,7 @@ extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
         if (!hasActor(self)) {
             fn_8022ADCC();
         }
-    } else if (active && timer == 3) {
+    } else if (active && getTimer(self) == 3) {
         self->mFlags |= 0x100;
     }
 }

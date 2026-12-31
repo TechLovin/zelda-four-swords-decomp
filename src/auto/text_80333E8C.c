@@ -55,9 +55,34 @@ static inline f32 fabsf(f32 x) {
     return (f32)__fabs(x);
 }
 
+static inline s32 roundToInt(f32 x) {
+    return (s32)(lbl_80541F50 + x);
+}
+
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
     self->z += other->z;
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80333E8C(UnkActor* self) {
+    fn_801F2B7C(self, -100, -1, 1);
+    if (!self->unkVirtual_0x34()) {
+        Vec3f_add(&self->mPos, &self->mVelocity);
+        if (self->unkVirtual_0x4C(self->mLayer, &self->mPos) || self->unk_0x244 > 600) {
+            self->unk_0x11C = 0;
+        }
+        self->unk_0x234 -= (s32)(0.5f + (fabsf(self->mVelocity.x) + fabsf(self->mVelocity.y)));
+        if (self->unk_0x234 <= 15) {
+            self->unk_0x238 = 1;
+            if (self->unk_0x234 <= 0) {
+                self->unk_0x234 = 30;
+                self->unk_0x238 = 0;
+                fn_801F0E34(self, 0x30010, 0);
+            }
+        }
+        self->unk_0x244++;
+    }
+}
+#pragma cplusplus reset

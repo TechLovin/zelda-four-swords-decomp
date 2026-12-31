@@ -7,15 +7,19 @@ typedef struct UnkList {
     /* 0x8 */ s32 mEntries[1]; /* real capacity unknown */
 } UnkList;
 
+static inline s32 getCount(UnkList* self) {
+    return self->mCount;
+}
+
 static inline void removeEntry(UnkList* self, s32 value) {
     s32* entry = self->mEntries;
     u8 found = FALSE;
     s32 i;
 
-    if (self->mCount <= 0) {
+    if (getCount(self) <= 0) {
         return;
     }
-    for (i = 0; i < self->mCount; i++, entry++) {
+    for (i = 0; i < getCount(self); i++, entry++) {
         if (!found) {
             if (value == *entry) {
                 found = TRUE;

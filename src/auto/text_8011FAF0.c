@@ -51,6 +51,7 @@ public:
     /* 0x240 */ u8 unk_0x240;
     /* 0x241 */ u8 unk_0x241;
 };
+#pragma cplusplus reset
 
 extern const f32 lbl_8053C8FC;
 extern const f32 lbl_8053C91C;

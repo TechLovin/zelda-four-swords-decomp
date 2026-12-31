@@ -582,7 +582,8 @@ f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
     return self->mWeight[self->mAnmTable[idx].mOffset + frame];
 }
 
-f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
+#pragma cplusplus on
+extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
     switch (self->mAnmTable[idx].mMaxFrame) {
     case 0:
         return 1.0f;
@@ -592,7 +593,7 @@ f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
         return fn_800C7270(&self->mAnmTable[idx], &self->mWeight[self->mAnmTable[idx].mOffset], self->base.mFrame);
     }
 }
-
+#pragma cplusplus reset
 UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     self->base.vtable = lbl_8049AA08;
     self->base.mAttribute = 0;
@@ -1094,12 +1095,13 @@ s32 fn_800D3E90(void) {
 }
 
 #pragma cplusplus on
+/* J3DColorBlock::patch */
 extern "C" void fn_800D5120(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
 }
 
-#pragma cplusplus on
+/* J3DColorBlock::diff */
 extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
     if (flags & 1) {
         self->diffMatColor();
@@ -1108,9 +1110,8 @@ extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
         self->diffLight();
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
+/* J3DColorBlock::diff, also when any of the light flags is set */
 extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
     if (flags & 1) {
         self->diffMatColor();
@@ -1119,11 +1120,7 @@ extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
         self->diffLight();
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_800D8248(J3DTevBlock* self) {
     self->patchTexNo();
     self->patchTevReg();

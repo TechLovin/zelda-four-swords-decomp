@@ -76,16 +76,17 @@ void fn_8003C794(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_8003C7A0(UnkStreamFileTable* self, UnkStreamFileTableData* data) {
-    if (data == NULL) {
-        self->data = NULL;
+#pragma cplusplus on
+extern "C" void fn_8003C7A0(UnkStreamFileTable* self, UnkStreamFileTableData* data) {
+    if (data == 0) {
+        self->data = 0;
         return;
     }
     if (data->magic[0] == 'b' && data->magic[1] == 's' && data->magic[2] == 'f' && data->magic[3] == 't') {
         self->data = data;
     }
 }
-
+#pragma cplusplus reset
 s32 fn_8003C7EC(void **arg0) {
     return M2C_FIELD(*arg0, s32 *, 4);
 }

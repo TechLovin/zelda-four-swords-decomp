@@ -116,11 +116,54 @@ typedef struct MoveParam_ {
     /* 0x8 */ u32 mCount;
 } MoveParam_; /* size: 0xC */
 
+/* JAudio2's JASLfo */
+typedef struct JASLfo {
+    /* 0x00 */ u32 unk_0x0;
+    /* 0x04 */ s32 unk_0x4;
+    /* 0x08 */ f32 mPhase;
+    /* 0x0C */ f32 mDepth;
+    /* 0x10 */ f32 mPitch;
+    /* 0x14 */ u16 mDelay;
+    /* 0x16 */ u16 mDelayCounter;
+} JASLfo; /* size: 0x18 */
+
+typedef struct JASChannelParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mPitch;
+    /* 0x08 */ f32 mFxMix;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+    /* 0x14 */ f32 unk_0x14;
+} JASChannelParams; /* size: 0x18 */
+
 /* JSystem's JASChannel, only the start */
 typedef struct JASChannel {
-    /* 0x0 */ s32 mStatus;
-    /* 0x4 */ u8 unk_0x4;
+    /* 0x00 */ s32 mStatus;
+    /* 0x04 */ u8 unk_0x4;
+    /* 0x08 */ u8 unk_0x08[0x54];
+    /* 0x5C */ JASLfo mVibrate;
+    /* 0x74 */ JASLfo mTremolo;
+    /* 0x8C */ u8 unk_0x8C[0x10];
+    /* 0x9C */ JASChannelParams mParams;
 } JASChannel;
+
+static inline void JASChannel_setVibrate(JASChannel* channel, f32 depth, f32 pitch) {
+    channel->mVibrate.mDepth = depth;
+    channel->mVibrate.mPitch = pitch;
+}
+
+static inline void JASChannel_setTremolo(JASChannel* channel, f32 depth, f32 pitch) {
+    channel->mTremolo.mDepth = depth;
+    channel->mTremolo.mPitch = pitch;
+}
+
+/* JAudio2's JASDsp::TChannel */
+typedef struct JASDspTChannel JASDspTChannel;
+
+void fn_8002D48C(JASDspTChannel* channel, u16 mode);   /* JASDsp::TChannel::setFilterMode */
+void fn_8002D4C4(JASDspTChannel* channel, s16* params); /* JASDsp::TChannel::setIIRFilterParam */
+void fn_8002D508(JASDspTChannel* channel, s16* params); /* JASDsp::TChannel::setFIR8FilterParam */
+void fn_8002D54C(JASDspTChannel* channel, s16 value);   /* JASDsp::TChannel::setDistFilter */
 
 void fn_8002AD9C(JASChannel* channel, u16 directRelease); /* JASChannel::release */
 void fn_8002C19C(JASChannel* channel);

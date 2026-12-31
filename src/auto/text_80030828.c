@@ -43,7 +43,7 @@ static inline f32 Random_getUnsignedFloat(Random* self) {
     } bits;
 
     bits.u = (Random_next(self) >> 9) | 0x3F800000;
-    return bits.f - lbl_8053B1C4;
+    return bits.f - 1.0f;
 }
 
 /* (-1, 1) */

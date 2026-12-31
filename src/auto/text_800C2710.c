@@ -4566,6 +4566,10 @@ extern "C" void fn_800DDA78(J3DPEBlockFogOff* __restrict block, const J3DAlphaCo
     block->mAlphaComp.mRef1 = alphaComp->mRef1;
 }
 
+extern "C" J3DAlphaComp* fn_800DDA94(J3DPEBlockFogOff* block) {
+    return &block->mAlphaComp;
+}
+
 #pragma cplusplus reset
 
 void fn_800DDA9C(J3DPEBlockFogOff* block, const J3DBlendInfo* blend) {

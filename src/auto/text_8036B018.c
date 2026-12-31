@@ -6,3 +6,9 @@ typedef struct UnkActor {
     /* 0x240 */ s32 unk_0x240;
 } UnkActor;
 
+BOOL fn_8036B018(UnkActor* self) {
+    if (self->unk_0x240 == 0x11 || self->unk_0x240 == 0x26) {
+        return TRUE;
+    }
+    return FALSE;
+}

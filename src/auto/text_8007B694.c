@@ -189,6 +189,7 @@ void* fn_80083178(JKRArchive* self, s16 shouldDelete); // JKRFileLoader's destru
 
 void fn_800838F4(void* ptr, JKRHeap* heap);                                   // JKRHeap::free
 SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findDirectory
+void fn_8007C6F4(JKRArcName* self, const char* name);                         // JKRArchive::CArcName::store
 SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource);                  // JKRArchive::findPtrResource
 
 typedef struct JKRThread {

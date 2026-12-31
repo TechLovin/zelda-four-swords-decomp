@@ -4903,10 +4903,35 @@ extern "C" void fn_800D9020(J3DTevBlockPatched* self) {
         fn_800D2930(i, self->mTevKColor[i]);
     }
 }
+
+void fn_800D90B8(J3DTevBlockPatched* self) {
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i += 2) {
+        u32 next;
+
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        next = i + 1;
+        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
+    }
+}
+
+void fn_800D91A4(J3DTevBlock1* self) {
+    if (self->mTexNo[0] != 0xFFFF) {
+        fn_800C179C(0, &self->mTexNo[0]);
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_800D91D8(void) {
 
+}
+
+void fn_800D91DC(J3DTevBlock1* self) {
+    GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x0);
+    GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x4);
 }
 
 void fn_800D9AAC(J3DTevBlockPatched* self) {

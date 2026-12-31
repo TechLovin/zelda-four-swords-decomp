@@ -23,3 +23,10 @@ s32 fn_8021BFA8(UnkAnim_8021BFA8* self) {
     self->mFrame = lbl_8053FCE4[self->mIndex];
     return self->mFrame;
 }
+
+void fn_8021C00C(UnkAnim_8021BFA8* self) {
+    self->mFrame = 3;
+    self->mIndex = 0;
+    self->mTimer = 0;
+}
+

@@ -861,6 +861,42 @@ extern DSPTaskInfo* lbl_8053A68C; // __DSP_last_task
 extern DSPTaskInfo* lbl_8053A690; // __DSP_first_task
 extern DSPTaskInfo* lbl_8053A694; // __DSP_curr_task
 
+// Dolphin SDK dsp.c
+extern const char* lbl_80539CB0;                            // __DSPVersion
+extern BOOL lbl_8053A680;                                   // __DSP_init_flag
+extern DSPTaskInfo* lbl_8053A688;                           // __DSP_tmp_task
+extern void fn_8003A120(s16 interrupt, OSContext* context); // __DSPHandler
+extern void fn_80051E04(char* str, ...);                    // __DSP_debug_printf
+
+// Dolphin SDK arq.c
+typedef void (*ARQCallback)(u32 pointerToARQRequest);
+
+typedef struct ARQRequest {
+    /* 0x00 */ struct ARQRequest* next;
+    /* 0x04 */ u32 owner;
+    /* 0x08 */ u32 type;
+    /* 0x0C */ u32 priority;
+    /* 0x10 */ u32 source;
+    /* 0x14 */ u32 dest;
+    /* 0x18 */ u32 length;
+    /* 0x1C */ ARQCallback callback;
+} ARQRequest; // size 0x20
+
+#define ARQ_TYPE_MRAM_TO_ARAM 0
+#define ARQ_CHUNK_SIZE_DEFAULT 4096
+
+extern const char* lbl_80539CA8; // __ARQVersion
+extern ARQRequest* lbl_8053A658; // __ARQRequestQueueHi
+extern ARQRequest* lbl_8053A660; // __ARQRequestQueueLo
+extern ARQRequest* lbl_8053A668; // __ARQRequestPendingHi
+extern ARQRequest* lbl_8053A66C; // __ARQRequestPendingLo
+extern ARQCallback lbl_8053A670; // __ARQCallbackHi
+extern ARQCallback lbl_8053A674; // __ARQCallbackLo
+extern u32 lbl_8053A678;         // __ARQChunkSize
+extern BOOL lbl_8053A67C;        // __ARQ_init_flag
+extern void fn_80051918(void);   // __ARQServiceQueueLo
+extern void fn_80051A1C(void);   // __ARQInterruptServiceRoutine
+
 // Dolphin SDK GXInit.c
 typedef struct GXTexObj {
     /* 0x00 */ u32 mode0;
@@ -6267,6 +6303,63 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
         GX_WRITE_XF_REG(17, reg);
     }
     __GXData->bpSent = 1;
+}
+
+void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles, u32* cmpTiles) {
+    u32 texRowShift;
+    u32 texColShift;
+
+    switch (format) {
+    case 0x0:
+    case 0x8:
+    case 0xE:
+    case 0x20:
+    case 0x30:
+        texRowShift = 3;
+        texColShift = 3;
+        break;
+    case 0x1:
+    case 0x2:
+    case 0x9:
+    case 0x11:
+    case 0x22:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+    case 0x2A:
+    case 0x39:
+    case 0x3A:
+        texRowShift = 3;
+        texColShift = 2;
+        break;
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case 0x6:
+    case 0xA:
+    case 0x13:
+    case 0x16:
+    case 0x23:
+    case 0x2B:
+    case 0x2C:
+    case 0x3C:
+        texRowShift = 2;
+        texColShift = 2;
+        break;
+    default:
+        texRowShift = texColShift = 0;
+        break;
+    }
+
+    if (width == 0) {
+        width = 1;
+    }
+    if (height == 0) {
+        height = 1;
+    }
+    *rowTiles = (width + (1 << texRowShift) - 1) >> texRowShift;
+    *colTiles = (height + (1 << texColShift) - 1) >> texColShift;
+    *cmpTiles = (format == 0x6 || format == 0x16) ? 2 : 1;
 }
 
 void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,

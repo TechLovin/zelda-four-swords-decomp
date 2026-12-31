@@ -80,6 +80,11 @@ s32 fn_8003A5DC(void) {
     return 0;
 }
 
+void fn_8003A570(void);
+void fn_8003AA54(void) {
+    fn_8003A570();
+}
+
 void* fn_8003AB38(UnkNodeOwner* self, u32 index, void* arg2) {
     return fn_8003E074(self->unk_0x0C, arg2, index);
 }

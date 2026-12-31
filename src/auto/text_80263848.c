@@ -1,2 +1,8 @@
 /* Functions from 0x80263848 to 0x80263860, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkStruct_80263848 {
+    /* 0x000 */ u8 unk_0x0[0x458];
+    /* 0x458 */ u8 unk_0x458;
+    /* 0x459 */ u8 unk_0x459;
+} UnkStruct_80263848;

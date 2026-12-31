@@ -62,48 +62,26 @@ void fn_8003C30C(JAUSoundTable* self, const void* data);     /* JAUSoundTable::i
 void fn_8003C5CC(JAUSoundNameTable* self, const void* data); /* JAUSoundNameTable::init */
 }
 
-/* JASGlobalInstance<JAUSoundTable> */
-struct JAUSoundTableInstance {
-    JAUSoundTableInstance(bool setInstance) {
-        if (setInstance) {
-            lbl_8053A288 = (JAUSoundTable*)this;
-        }
-    }
-};
-
-struct JAUSoundTable : public JAUSoundTableInstance {
+struct JAUSoundTable {
     /* 0x0 */ const void* mHeader;
     /* 0x4 */ const void* mRoot;
 
-    JAUSoundTable(bool setInstance) : JAUSoundTableInstance(setInstance) {
-        mHeader = 0;
-        mRoot = 0;
-    }
     ~JAUSoundTable() {
         if (lbl_8053A288 == this) {
             lbl_8053A288 = 0;
         }
     }
-    void* operator new(u32 size) { return fn_80084370(size); }
 }; // size 0x8
 
 struct JAUSoundNameTable {
     /* 0x0 */ const void* mHeader;
     /* 0x4 */ const void* mRoot;
 
-    JAUSoundNameTable(bool setInstance) {
-        if (setInstance) {
-            lbl_8053A284 = this;
-        }
-        mHeader = 0;
-        mRoot = 0;
-    }
     ~JAUSoundNameTable() {
         if (lbl_8053A284 == this) {
             lbl_8053A284 = 0;
         }
     }
-    void* operator new(u32 size) { return fn_80084370(size); }
 }; // size 0x8
 
 typedef struct JAUSectionHeap {

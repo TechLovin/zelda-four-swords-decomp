@@ -50,6 +50,7 @@ struct UnkStruct_80401FA0 {
 struct UnkJobIterator {
     /* 0x0 */ UnkStruct_80401FA0* mJob;
 
+    UnkJobIterator() {}
     UnkJobIterator(UnkStruct_80401FA0* job) { mJob = job; }
     bool isValid() const { return mJob != 0; }
     UnkStruct_80401FA0* get() const { return mJob; }

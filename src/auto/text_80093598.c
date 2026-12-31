@@ -57,3 +57,4 @@ void fn_80093598(void) {
     TAtanTable_init(lbl_80534C00);
     TAsinAcosTable_init(lbl_80535C20);
 }
+__declspec(section ".ctors") extern void (*const fn_80093598_reference)(void) = fn_80093598;

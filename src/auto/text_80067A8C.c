@@ -2669,6 +2669,8 @@ BOOL fn_8007580C(BOOL final) {
     return TRUE;
 }
 
+/* fn_80075718 and fn_80075624 are called, not inlined: other files in the original library */
+#pragma dont_inline on
 void fn_80075ACC(s32 chan, s32 ret) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     GBABootInfo* bootInfo = &gba->bootInfo;
@@ -3627,13 +3629,17 @@ extern "C" bool fn_80078C0C(TControl* self) {
 
 /* TControl::setMessageCode_inSequence_ */
 extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index) {
-    self->unk_0x14 = (void*)TProcessor_getMessageEntry(processor, groupID, index);
+    const TResource* resource = fn_80077944(processor, groupID);
+    const TResource* cache;
+
+    self->unk_0x14 = (void*)(resource == 0 ? 0 : TResource_getMessageEntry(resource, index));
     if (self->unk_0x14 == 0) {
         return false;
     }
+    cache = processor->getResourceCache();
     self->mMessageCode = groupID;
     self->mMessageIndex = index;
-    self->unk_0x10 = processor->getResourceCache();
+    self->unk_0x10 = (void*)cache;
     self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
     self->unk_0x20 = self->unk_0x18;
     self->unk_0x24 = 0;

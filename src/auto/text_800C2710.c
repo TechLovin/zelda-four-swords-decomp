@@ -745,6 +745,10 @@ void fn_800DDFAC(void) {
 
 }
 
+J3DIndTevStage* fn_800DE364(J3DTevBlock4* block, u32 idx) {
+    return &block->mIndTevStage[idx];
+}
+
 void fn_800DE388(J3DTevBlock4* block, u32 offset) {
     block->mTevRegOffset = offset;
 }

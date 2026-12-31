@@ -530,15 +530,15 @@ BOOL fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other) {
 extern "C" void fn_800BC86C(J3DMatPacket* self) {
     self->mpMaterial->load();
     fn_800BC2DC(self->base.mpDisplayListObj);
-    J3DShapePacket* packet = self->mpShapePacket;
-    void* shape = packet->mpShape;
-    fn_800BD36C(shape);
+    J3DShapePacket* shapePacket = self->mpShapePacket;
+    J3DDrawPacket* packet = &shapePacket->base;
+    fn_800BD36C(shapePacket->mpShape);
     while (packet != NULL) {
-        if (packet->base.mpDisplayListObj != NULL) {
-            fn_800BC2DC(packet->base.mpDisplayListObj);
+        if (packet->mpDisplayListObj != NULL) {
+            fn_800BC2DC(packet->mpDisplayListObj);
         }
-        fn_800BCB84(packet);
-        packet = (J3DShapePacket*)packet->base.mpNextPacket;
+        fn_800BCB84((J3DShapePacket*)packet);
+        packet = packet->mpNextPacket;
     }
     lbl_8053A9D8 = NULL;
 }

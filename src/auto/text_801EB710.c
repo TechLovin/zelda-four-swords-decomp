@@ -50,9 +50,54 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+static inline u8 getAlpha(const UnkStruct_801EB950* self) {
+    return (s32)self->mAlpha;
+}
+
+static inline s16 getAngle(const UnkStruct_801EB950* self, s32 index) {
+    return self->mAngle + index * 0x1F70;
+}
+
 static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
 }
 
+void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos) {
+    s32 i;
+    f32 offsetY = lbl_8053F698;
+    f32 z = pos->z;
+    f32 y = pos->y;
+    f32 x = pos->x;
+    f32 offsetX = lbl_8053F678;
+    u8 alpha;
+
+    self->mPos.x = x;
+    self->mPos.y = y;
+    self->mPos.z = z;
+    self->unk_0x5C = 0;
+    alpha = (s32)self->mAlpha;
+
+    for (i = 0; i < 7; i++) {
+        s16 angle = -(s16)(self->mAngle + i * 0x1F70);
+        f32 sin = sinShort(angle);
+        f32 cos = cosShort(angle);
+        Vec3f effectPos;
+
+        Vec3f_set(&effectPos, x + (offsetX * cos - offsetY * sin), y + (offsetX * sin + offsetY * cos), z);
+
+        if (self->mEffects[i] == NULL) {
+            self->mEffects[i] = fn_8013CC50(layer, &effectPos, i + 0x233, self->unk_0x0C, self->unk_0x10, NULL, NULL, 1, lbl_8053F67C);
+            if (self->mEffects[i] != NULL) {
+                self->mEffects[i]->mAlpha = alpha;
+            }
+        }
+        if (i == 0 && self->mCenterEffect == NULL) {
+            self->mCenterEffect = fn_8013CC50(layer, &effectPos, 0x23A, self->unk_0x0C, self->unk_0x10, NULL, NULL, 1, lbl_8053F67C);
+            if (self->mCenterEffect != NULL) {
+                self->mCenterEffect->mAlpha = alpha;
+            }
+        }
+    }
+}

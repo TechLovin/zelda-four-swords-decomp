@@ -322,7 +322,7 @@ typedef struct J3DZModeInfo {
 
 extern const u16 lbl_8053BBE4; /* j3dDefaultZModeID */
 
-static inline u16 calcZModeID(u8 compareEnable, u8 func, u8 updateEnable) {
+static inline u16 calcZModeID(s32 compareEnable, s32 func, s32 updateEnable) {
     return func * 2 + (compareEnable * 0x10 + updateEnable);
 }
 

@@ -31,3 +31,4 @@ void fn_800281FC(void) {
     fn_80086F44(&lbl_8052E19C);
     __register_global_object(&lbl_8052E19C, fn_80028268, &lbl_804B24A4);
 }
+__declspec(section ".ctors") extern void (*const fn_800281FC_reference)(void) = fn_800281FC;

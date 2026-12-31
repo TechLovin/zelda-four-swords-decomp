@@ -1083,6 +1083,10 @@ void fn_800DE1F4(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x20) = arg1;
 }
 
+u8 fn_800DE208(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x20);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800DE210(J3DTevBlock4* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
     block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;

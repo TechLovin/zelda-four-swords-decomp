@@ -40,3 +40,16 @@ extern u8 lbl_804B1E28[]; /* the class's vtable; JKRDisposer's part is at 0x24 *
 JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete); // JKRDisposer's destructor
 JAUSoundObject* dtor_8003EEE0(JAUSoundObject* self, s16 shouldDelete);
 void dtor_80084580(void* ptr); /* operator delete */
+
+UnkSoundObject_8045787C* fn_8045787C(UnkSoundObject_8045787C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mSoundObject.vtable = lbl_804B1E28;
+        self->mDisposer.vtbl = lbl_804B1E28 + 0x24;
+        fn_8007E75C(&self->mDisposer, 0);
+        dtor_8003EEE0(&self->mSoundObject, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

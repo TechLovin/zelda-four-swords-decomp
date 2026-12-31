@@ -761,10 +761,23 @@ class J2DScreen : public J2DDrawPane {
 public:
     /* 0x98 */ virtual J2DPane* createPane(const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent, JKRArchive* archive);
 
-    /* 0x0DC */ u8 unk_0x0DC[0x102 - 0x0DC];
+    /* 0x0DC */ u8 unk_0x0DC[0xF8 - 0x0DC];
+    /* 0x0F8 */ const J2DAnmTransform* mTransform;
+    /* 0x0FC */ u8 unk_0x0FC[0x102 - 0x0FC];
     /* 0x102 */ u16 mMaterialNum;
     /* 0x104 */ J2DMaterial* mMaterials;
+    /* 0x108 */ u8 unk_0x108[0x114 - 0x108];
+    /* 0x114 */ JUTColor mColor;
 };
+
+/* The 'INF1' block of a screen resource */
+struct J2DScrnInfoHeader {
+    /* 0x00 */ u32 mTag;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u16 mWidth;
+    /* 0x0A */ u16 mHeight;
+    /* 0x0C */ u32 mColor;
+}; // size 0x10
 
 /* The J2D animations a screen hands to its materials; names follow JSystem (inferred) */
 class J2DAnmBase {

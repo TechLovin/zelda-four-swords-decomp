@@ -1007,15 +1007,18 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 
 /* J3DAnmColor::J3DAnmColor */
 static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
+    JUTNameTab* nameTab;
+
     J3DAnmBase_ct(&self->base);
     self->base.vtable = lbl_8049A930;
+    nameTab = &self->mUpdateMaterialName;
     self->unk_0x0C = 0;
     self->unk_0x0E = 0;
     self->unk_0x10 = 0;
     self->unk_0x12 = 0;
     self->mUpdateMaterialNum = 0;
     self->mUpdateMaterialID = NULL;
-    fn_8008E93C(&self->mUpdateMaterialName);
+    fn_8008E93C(nameTab);
     return self;
 }
 

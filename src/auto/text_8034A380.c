@@ -15,3 +15,27 @@ typedef struct UnkStruct_8034A380 {
     /* 0x280 */ s16 unk_0x280;
     /* 0x282 */ u8 unk_0x282;
 } UnkStruct_8034A380;
+
+void fn_8034A380(UnkStruct_8034A380* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = -1;
+    self->unk_0x23C = -1;
+    self->unk_0x278 = self->unk_0x90 & 0xF;
+    self->unk_0x280 = 0;
+    self->unk_0x282 = 0;
+    self->unk_0x240[0] = -1;
+    self->unk_0x240[1] = -1;
+    self->unk_0x240[2] = -1;
+    self->unk_0x240[3] = -1;
+    self->unk_0x240[4] = -1;
+    self->unk_0x240[5] = -1;
+    self->unk_0x240[6] = -1;
+    self->unk_0x240[7] = -1;
+    self->unk_0x240[8] = -1;
+    self->unk_0x240[9] = -1;
+    self->unk_0x240[10] = -1;
+    self->unk_0x240[11] = -1;
+    self->unk_0x240[12] = -1;
+    self->unk_0x240[13] = -1;
+}

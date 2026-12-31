@@ -5323,24 +5323,20 @@ s32 fn_800526C8(s32 chan, u8* status) {
     return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
 }
 
-s32 fn_800527B8(s32 arg0) {
-    s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 EXISelect(M2C_UNK, M2C_UNK);
-    s32 EXISync(s32);
-    s32 spC;
-    s32 temp_r31;
-    s32 temp_r31_2;
+s32 fn_800527B8(s32 chan) {
+    BOOL err;
+    u32 cmd;
 
-    if (EXISelect(0, 4) == 0) {
-        return -3;
+    if (!EXISelect(chan, 0, 4)) {
+        return CARD_RESULT_NOCARD;
     }
-    spC = 0x89000000;
-    temp_r31 = EXIImm(arg0, &spC, 1, 1, 0) == 0;
-    temp_r31_2 = temp_r31 | (EXISync(arg0) == 0);
-    if ((temp_r31_2 | (EXIDeselect(arg0) == 0)) != 0) {
-        return -3;
-    }
-    return 0;
+
+    cmd = 0x89000000;
+    err = FALSE;
+    err |= !EXIImm(chan, &cmd, 1, 1, NULL);
+    err |= !EXISync(chan);
+    err |= !EXIDeselect(chan);
+    return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
 }
 
 #pragma dont_inline on
@@ -7129,7 +7125,7 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
     __GXData->bpSent = 0;
 }
 
-void fn_8005E7CC(s32 indStage, u32 texCoord, u32 texMap) {
+void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap) {
     if (texMap == 0xFF) {
         texMap = 0;
     }
@@ -7604,25 +7600,21 @@ void fn_8005FCC4(f32 mtx[4][4], s32 type) {
     __GXData->bpSent = 1;
 }
 
-void fn_8005FD68(const f32* ptr) {
-    __GXData->projType = ptr[0] == 0.0f ? 0 : 1;
-    __GXData->projMtx[0] = ptr[1];
-    __GXData->projMtx[1] = ptr[2];
-    __GXData->projMtx[2] = ptr[3];
-    __GXData->projMtx[3] = ptr[4];
-    __GXData->projMtx[4] = ptr[5];
-    __GXData->projMtx[5] = ptr[6];
+f32 fn_8005FD68(f32 *arg0) {
+    extern f32 lbl_8053B400;
+    s32 var_r0;
 
-    GXWGFifo.u8 = 0x10;
-    GXWGFifo.u32 = 0x61020;
-    GXWGFifo.f32 = __GXData->projMtx[0];
-    GXWGFifo.f32 = __GXData->projMtx[1];
-    GXWGFifo.f32 = __GXData->projMtx[2];
-    GXWGFifo.f32 = __GXData->projMtx[3];
-    GXWGFifo.f32 = __GXData->projMtx[4];
-    GXWGFifo.f32 = __GXData->projMtx[5];
-    GXWGFifo.u32 = __GXData->projType;
-    __GXData->bpSent = 1;
+    if (lbl_8053B400 == *arg0) {
+        var_r0 = 0;
+    } else {
+        var_r0 = 1;
+    }
+    M2C_FIELD(__GXData, s32 *, 0x4D8) = var_r0;
+    *(s8 *)0xCC008000 = 0x10;
+    *(s8 *)0xCC008000 = 0x61020;
+    *(s8 *)0xCC008000 = (s32) M2C_FIELD(__GXData, s32 *, 0x4D8);
+    M2C_FIELD(__GXData, s16 *, 2) = 1;
+    return M2C_ERROR(/* psq_l unimplemented */);
 }
 
 void fn_8005FDF4(const f32* mtx, u32 id) {

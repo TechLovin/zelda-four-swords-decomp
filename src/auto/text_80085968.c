@@ -1414,6 +1414,14 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80089428(JUTDbPrint* self, int x, int y, int length, const char* string) {
+    JUTFont* font = self->mFont;
+
+    fn_8008CD70(font, x, y, font->getWidth(), font->getHeight(), string, length, true);
+}
+#pragma cplusplus reset
+
 JUTDirectFile* fn_80089510(JUTDirectFile* self) {
     self->mSectorStart = (u8*)(((u32)self->mSectorBuffer + 31) & ~31);
     self->mLength = 0;

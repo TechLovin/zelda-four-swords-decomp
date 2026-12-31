@@ -322,6 +322,22 @@ void fn_800393D8(TChannelMgr* mgr) {
     }
 }
 
+u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 directRelease) {
+    JASChannel* channel = mgr->mChannels[index];
+
+    if (channel == NULL) {
+        return FALSE;
+    }
+    if (directRelease == 0) {
+        fn_8002AD9C(channel, 0);
+    } else {
+        fn_8002AD9C(channel, directRelease);
+    }
+    fn_8002C19C(channel);
+    mgr->mChannels[index] = NULL;
+    return TRUE;
+}
+
 void fn_800394DC(TChannelMgr* mgr, u8 value) {
     s32 i;
 

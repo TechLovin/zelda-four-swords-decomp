@@ -560,6 +560,20 @@ void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
     self->mExpandedSize[index] = expandSize;
 }
 
+void fn_8007D018(JKRArchive* self) {
+    if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
+        SDIFileEntry* fileEntry = self->mFiles;
+        u32 i;
+
+        for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+            if (fileEntry->data != NULL) {
+                fn_800838F4(fileEntry->data, self->mHeap);
+                fileEntry->data = NULL;
+            }
+        }
+    }
+}
+
 BOOL fn_8007D0B0(JKRArchive* self, void* resource) {
     SDIFileEntry* fileEntry = fn_8007C640(self, resource);
 
@@ -606,6 +620,29 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
         return dirEntry->numEntries;
     }
     return 0;
+}
+
+JKRArcFinder* fn_8007D1E0(JKRArchive* self, const char* path) {
+    SDIDirEntry* dirEntry;
+
+    if (*path == '/') {
+        path++;
+        if (*path == '\0') {
+            path = NULL;
+        }
+        dirEntry = fn_8007BDD0(self, path, 0);
+    } else {
+        dirEntry = fn_8007BDD0(self, path, lbl_8053A7F0);
+    }
+    if (dirEntry != NULL) {
+        JKRArcFinder* finder = (JKRArcFinder*)fn_8008440C(sizeof(JKRArcFinder), lbl_8053A8A8, 0);
+
+        if (finder != NULL) {
+            finder = fn_80082F8C(finder, self, dirEntry->firstFileIndex, dirEntry->numEntries);
+        }
+        return finder;
+    }
+    return NULL;
 }
 
 JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {

@@ -989,7 +989,7 @@ THPAudioDecode* fn_8042B12C(THPAudioDecode* self) {
     return self;
 }
 
-BOOL fn_8042B148(void) {
+u8 fn_8042B148(void) {
     u8* base;
 
     base = (u8*)(0xE000 << 16);

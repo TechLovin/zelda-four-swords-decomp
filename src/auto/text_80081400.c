@@ -39,6 +39,32 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct JKRArchive JKRArchive;
+
+/* JKRArchive::SDirEntry */
+typedef struct SDirEntry {
+    /* 0x0 */ u8 mFlags;
+    /* 0x2 */ u16 mId;
+    /* 0x4 */ const char* mName;
+} SDirEntry;
+
+/* JKRArcFinder; the first 0x14 bytes are its base class, JKRFileFinder */
+typedef struct JKRArcFinder {
+    /* 0x00 */ const char* mEntryName;
+    /* 0x04 */ s32 mEntryFileIndex;
+    /* 0x08 */ u16 mEntryId;
+    /* 0x0A */ u16 mEntryTypeFlags;
+    /* 0x0C */ void* vtable;
+    /* 0x10 */ u8 mIsAvailable;
+    /* 0x11 */ u8 mIsFileOrDirectory;
+    /* 0x14 */ JKRArchive* mArchive;
+    /* 0x18 */ s32 mStartIndex;
+    /* 0x1C */ s32 mEndIndex;
+    /* 0x20 */ s32 mNextIndex;
+} JKRArcFinder;
+
+u8 fn_8007CC20(JKRArchive* self, SDirEntry* entry, u32 index); /* JKRArchive::getDirEntry */
+
 extern StreamBufferVtbl lbl_80498E38;
 extern StreamBufferVtbl lbl_80498E48;
 

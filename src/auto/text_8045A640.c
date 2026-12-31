@@ -22,3 +22,25 @@ extern GlobalInstanceBase* lbl_8053A28C;
 void* fn_80026FD8(void* self, s16 flag);
 void* fn_80026248(void* self, s16 flag);
 void dtor_80084580(void* ptr);
+
+UnkObj_8045A640* fn_8045A640(UnkObj_8045A640* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804B2098;
+        self->instance.vtable = lbl_804B2098 + 0x24;
+        self->vtable2 = lbl_804B2098 + 0x34;
+        fn_80026FD8(&self->vtable2, 0);
+        if (&self->instance != NULL) {
+            self->instance.vtable = lbl_80495470;
+            if (&self->instance != NULL) {
+                if (lbl_8053A28C == &self->instance) {
+                    lbl_8053A28C = NULL;
+                }
+            }
+        }
+        fn_80026248(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -1,2 +1,41 @@
 /* Functions from 0x8002622C to 0x8002648C, found by decomp-toolkit. */
 #include "common.h"
+
+/* JAISoundInfo: abstract, one global instance */
+typedef struct JAISoundInfo {
+    /* 0x0 */ void* vtable;
+} JAISoundInfo;
+
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; /* size: 0x14 */
+
+typedef struct JAISoundParamTransition {
+    /* 0x0 */ f32 mStep;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mCount;
+} JAISoundParamTransition; /* size: 0xC */
+
+typedef struct JAISoundParamsMove {
+    /* 0x00 */ JASSoundParams mParams;
+    /* 0x14 */ JAISoundParamTransition mVolume;
+    /* 0x20 */ JAISoundParamTransition mPitch;
+    /* 0x2C */ JAISoundParamTransition mFxMix;
+    /* 0x38 */ JAISoundParamTransition mPan;
+    /* 0x44 */ JAISoundParamTransition mDolby;
+} JAISoundParamsMove; /* size: 0x50 */
+
+extern u8 lbl_80491808[];           /* JAISoundInfo vtable */
+extern JAISoundInfo* lbl_8053A294;  /* JAISoundInfo global instance */
+
+void dtor_80084580(void* ptr); /* operator delete */
+
+static inline void JAISoundParamTransition_set(JAISoundParamTransition* self, f32 target, f32 start, u32 count) {
+    self->mCount = count;
+    self->mStep = (target - start) / self->mCount;
+    self->mTarget = target;
+}

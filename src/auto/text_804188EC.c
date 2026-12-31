@@ -125,3 +125,4 @@ void fn_804188EC(void) {
         lbl_8053A2B4 = 1;
     }
 }
+__declspec(section ".ctors") extern void (*const fn_804188EC_reference)(void) = fn_804188EC;

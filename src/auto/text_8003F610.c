@@ -817,6 +817,9 @@ typedef struct GXData {
     /* 0x4C8 */ u8 unk_0x4C8[0xC];
     /* 0x4D4 */ u8 hasNrms;
     /* 0x4D5 */ u8 hasBiNrms;
+    /* 0x4D6 */ u8 unk_0x4D6[0x5AB - 0x4D6];
+    /* 0x5AB */ u8 dirtyVAT;
+    /* 0x5AC */ u32 dirtyState;
 } GXData;
 
 // Dolphin SDK GXAttr.c

@@ -849,22 +849,6 @@ static inline u32 JPABaseShape_getLogicOpIdx(const JPABaseShape* self) {
     return (self->mData->mBlendModeCfg >> 10) & 0xF;
 }
 
-static inline u32 JPABaseShape_getZCmpIdx(const JPABaseShape* self) {
-    return (self->mData->mZModeCfg >> 1) & 7;
-}
-
-static inline u32 JPABaseShape_getAlphaCmp0Idx(const JPABaseShape* self) {
-    return self->mData->mAlphaCompareCfg & 7;
-}
-
-static inline u32 JPABaseShape_getAlphaOpIdx(const JPABaseShape* self) {
-    return (self->mData->mAlphaCompareCfg >> 3) & 3;
-}
-
-static inline u32 JPABaseShape_getAlphaCmp1Idx(const JPABaseShape* self) {
-    return (self->mData->mAlphaCompareCfg >> 5) & 7;
-}
-
 static inline u32 JPABaseShape_getTevColorArgIdx(const JPABaseShape* self) {
     return (self->mData->mFlags >> 15) & 7;
 }

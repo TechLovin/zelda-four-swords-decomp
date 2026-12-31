@@ -254,6 +254,14 @@ BOOL fn_80428810(THPAudioInfo* audioInfo) {
     return FALSE;
 }
 
+BOOL fn_80428858(THPVideoInfo* videoInfo) {
+    if (lbl_8052AAD0.mOpen) {
+        memcpy(videoInfo, &lbl_8052AAD0.mVideoInfo, sizeof(THPVideoInfo));
+        return TRUE;
+    }
+    return FALSE;
+}
+
 OSMessage fn_80429850(void) {
     OSMessage textureSet;
 

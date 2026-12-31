@@ -486,7 +486,6 @@ u32 SISetXY(u32 x, u32 y);
 void SISetSamplingRate(u32 msec);
 
 /* EXI driver (names after the Dolphin SDK's EXIBios.c) */
-typedef struct OSContext OSContext;
 typedef void (*EXICallback)(s32 chan, OSContext* context);
 
 typedef struct EXIControl {

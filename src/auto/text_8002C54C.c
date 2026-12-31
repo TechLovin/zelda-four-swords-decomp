@@ -136,6 +136,20 @@ void fn_8002C598(JASDSPChannel* self) {
     self->mFlags |= 1;
 }
 
+void fn_8002C5A8(JASDSPChannel* self) {
+    if (self->mCallback != NULL) {
+        self->mCallback(3, NULL, self->mCallbackData);
+    }
+    self->mCallback = NULL;
+    self->mCallbackData = NULL;
+    self->mPriority = -1;
+    self->mFlags &= ~1;
+    if (self->mStatus == 0) {
+        self->mFlags |= 2;
+        self->mStatus = 2;
+    }
+}
+
 void fn_8002C630(void) {
     s32 i;
 
@@ -345,5 +359,16 @@ f32 fn_8002D634(JASLfo* self) {
         return lbl_8053B138;
     }
     return self->mDepth * JASLfo_sin(self->mPhase);
+}
+
+void fn_8002D6C8(JASLfo* self, f32 delta) {
+    if (self->mDelayCounter != 0) {
+        self->mDelayCounter--;
+        return;
+    }
+    self->mPhase += delta * (lbl_8053B148 * self->mPitch);
+    if (self->mPhase >= lbl_8053B13C) {
+        self->mPhase -= lbl_8053B13C;
+    }
 }
 

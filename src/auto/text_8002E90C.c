@@ -213,6 +213,15 @@ extern "C" JASWaveHandle* fn_8002EBAC(JASBasicWaveBank* self, u32 index) {
     return handle;
 }
 
+extern "C" JASWaveGroup* fn_8002EBDC(JASWaveGroup* self, JASBasicWaveBank* bank) {
+    fn_80030F58(self);
+    self->vtable = (JASWaveGroupVtable*)lbl_804919F8;
+    self->mBank = bank;
+    self->unk_0x78 = 0;
+    self->unk_0x7C = 0;
+    return self;
+}
+
 extern "C" JASWaveGroup* fn_8002EC34(JASWaveGroup* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = (JASWaveGroupVtable*)lbl_804919F8;

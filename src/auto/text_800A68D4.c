@@ -445,7 +445,7 @@ typedef struct J2DPictureEx {
     /* 0x170 */ u16 mVtxColorIndex[4];
     /* 0x178 */ f32 mBlendColorRatioEx[4]; // textures 4-7
     /* 0x188 */ f32 mBlendAlphaRatioEx[4]; // textures 4-7
-    /* 0x198 */ u8 unk_0x198[4];
+    /* 0x198 */ u8 unk_0x198; // set when the destructor has to delete mMaterial
     /* 0x19C */ void* unk_0x19C;
     /* 0x1A0 */ const J2DAnmVtxColor* mAnmVtxColor;
     /* 0x1A4 */ u8 mAnmVtxColorFlag;

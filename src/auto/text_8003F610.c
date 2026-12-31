@@ -1447,6 +1447,8 @@ typedef struct TRKCPUState {
     /* 0x080 */ u32 pc;
     /* 0x084 */ u8 unk_0x84[0x1F8 - 0x84];
     /* 0x1F8 */ u32 msr;
+    /* 0x1FC */ u8 unk_0x1FC[0x2F8 - 0x1FC];
+    /* 0x2F8 */ u32 exceptionID;
 } TRKCPUState;
 
 typedef struct TRKStepStatus {

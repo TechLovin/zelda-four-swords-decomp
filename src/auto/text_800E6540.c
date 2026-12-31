@@ -735,6 +735,10 @@ void fn_800EC68C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mParticleScaleY = ptcl->mParticleScaleX;
 }
 
+void fn_800EC698(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    work->mScaleAnm = ptcl->mTime;
+}
+
 JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
     self->mData = data;
     fn_800ECA1C(self);

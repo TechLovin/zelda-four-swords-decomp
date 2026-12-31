@@ -61,7 +61,29 @@ void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z);           /* PSMTXTrans */
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);           /* PSMTXScale */
 
 static inline void Mtx_copy(const Mtx src, Mtx dst) {
-    *(MtxPairs*)dst = *(const MtxPairs*)src;
+    __vec2x32float__ row0xy = *(const __vec2x32float__*)&src[0][0];
+    __vec2x32float__ row0zw = *(const __vec2x32float__*)&src[0][2];
+    __vec2x32float__ row1xy = *(const __vec2x32float__*)&src[1][0];
+    __vec2x32float__ row1zw = *(const __vec2x32float__*)&src[1][2];
+    __vec2x32float__ row2xy = *(const __vec2x32float__*)&src[2][0];
+    __vec2x32float__ row2zw = *(const __vec2x32float__*)&src[2][2];
+
+    *(__vec2x32float__*)&dst[0][0] = row0xy;
+    *(__vec2x32float__*)&dst[0][2] = row0zw;
+    *(__vec2x32float__*)&dst[1][0] = row1xy;
+    *(__vec2x32float__*)&dst[1][2] = row1zw;
+    *(__vec2x32float__*)&dst[2][0] = row2xy;
+    *(__vec2x32float__*)&dst[2][2] = row2zw;
+}
+
+static inline void Vec3f_copy(const Vec3f* src, Vec3f* dst) {
+    f32 x = src->x;
+    f32 y = src->y;
+    f32 z = src->z;
+
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
 }
 
 static inline void Vec3f_scale(Vec3f* v, f32 scale) {
@@ -81,6 +103,23 @@ static inline UnkStruct_8053AB10_0x24* getView(void) {
 extern void* lbl_8049F184[];
 void* fn_800EB208(void* self, s16 flag);
 void dtor_80084580(void* ptr);
+void fn_8013F5B0(void* unused, UnkStruct_8013F5B0* arg1) {
+    UnkStruct_8013F5B0_0x20* model = getModel();
+    Mtx mtx;
+    Mtx tmp;
+    Vec3f pos;
+
+    Mtx_copy(model->unk_0x184, mtx);
+    fn_80046D7C(tmp, lbl_8053CE04, lbl_8053CE20, lbl_8053CE20);
+    fn_800468F8(mtx, tmp, mtx);
+    pos = arg1->unk_0xA4;
+    Vec3f_scale(&pos, lbl_8053CE24);
+    pos.x = lbl_8053CE00;
+    fn_80046CFC(tmp, pos.x, pos.y, pos.z);
+    fn_800468F8(mtx, tmp, mtx);
+    fn_800468C4(mtx, model->unk_0x184);
+}
+
 void fn_8013F6BC(void) {
     UnkStruct_8013F5B0_0x20* model = getModel();
 

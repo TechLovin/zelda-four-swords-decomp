@@ -109,6 +109,10 @@ s32 fn_8008668C(JKRUnitHeap* self, void* ptr);
 
 void* memcpy(void* dst, const void* src, u32 n);
 void dtor_80084580(void* ptr);
+void fn_80043568(void* mutex); /* OSLockMutex */
+void fn_80043644(void* mutex); /* OSUnlockMutex */
+void fn_80088FA8(const char* format, ...); /* JUTReportConsole_f */
+extern const char lbl_8045E854[]; /* "%d / %d bytes (%6.2f%%) used\n" */
 void fn_80086F44(JSUPtrList* self);
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete); /* JSUPtrList::~JSUPtrList */
 #pragma cplusplus on

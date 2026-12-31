@@ -552,6 +552,21 @@ BOOL fn_80428C6C(void) {
     return -1;
 }
 
+BOOL fn_804290B4(void) {
+    if (lbl_8052AAD0.mVideoInfo.mVideoType & 1) {
+        if (fn_8004D1EC() == 0) {
+            return TRUE;
+        }
+    } else if (lbl_8052AAD0.mVideoInfo.mVideoType & 2) {
+        if (fn_8004D1EC() == 1) {
+            return TRUE;
+        }
+    } else {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 #pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {

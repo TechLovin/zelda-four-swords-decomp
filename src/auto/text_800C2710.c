@@ -675,6 +675,13 @@ s32 fn_800D3E90(void) {
     return 0x55;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D8248(J3DTevBlock* self) {
+    self->patchTexNo();
+    self->patchTevReg();
+}
+#pragma cplusplus reset
+
 void fn_800D8294(J3DTevBlock1* self) {
     u8* start;
 
@@ -797,10 +804,11 @@ J3DTevSwapModeTable* fn_800DE32C(J3DTevBlock4* block, u32 idx) {
     return &block->mTevSwapModeTable[idx];
 }
 
-void fn_800DE33C(J3DTevBlock4* block, u32 idx, const J3DIndTevStage* stage) {
-    block->mIndTevStage[idx] = *stage;
+#pragma cplusplus on
+extern "C" void fn_800DE33C(J3DTevBlock4* block, u32 idx, J3DIndTevStage stage) {
+    block->mIndTevStage[idx] = stage;
 }
-
+#pragma cplusplus reset
 J3DIndTevStage* fn_800DE364(J3DTevBlock4* block, u32 idx) {
     return &block->mIndTevStage[idx];
 }
@@ -881,6 +889,10 @@ u32 fn_800DF3D4(J3DColorBlockLightOff* block) {
 
 void fn_800DF3DC(J3DColorBlockLightOff* block, u32 offset) {
     block->mMatColorOffset = offset;
+}
+
+void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
+    block->mColorChanOffset = offset;
 }
 
 #pragma cplusplus reset

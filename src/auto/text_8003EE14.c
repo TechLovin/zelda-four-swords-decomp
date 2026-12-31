@@ -148,6 +148,19 @@ extern "C" JAISoundHandle* fn_8003F03C(JAUSoundObject* self, JAISoundID id) {
     }
     return handle;
 }
+
+#pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F110(JAUSoundObject* self, JAISoundID id, u8 index) {
+    if (!self->unk_0x0C) {
+        return 0;
+    }
+
+    JAISoundHandle* handle = &self->mHandles[index];
+    lbl_8053A2A0->startSound(id, handle, self->mPosition);
+    return handle;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

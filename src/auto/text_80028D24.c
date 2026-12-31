@@ -175,8 +175,11 @@ s32 fn_8002A20C(void) {
     return lbl_80539BCC * 0x50;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8002A218(s16* buffer, u32 count, JASMixCallback callback) {
     s16* src;
+    s16* dst = buffer;
     u32 i;
 
     fn_80028DA8(5, lbl_8045CB0C);
@@ -184,11 +187,11 @@ void fn_8002A218(s16* buffer, u32 count, JASMixCallback callback) {
     if (src != NULL) {
         fn_80028E14(5);
         for (i = count; i != 0; i--) {
-            buffer[0] = fn_80027E9C(buffer[0] + src[0]);
-            buffer[1] = fn_80027E9C(buffer[1] + src[0]);
-            buffer += 2;
+            dst[0] = fn_80027E9C(dst[0] + src[0]);
+            dst[1] = fn_80027E9C(dst[1] + src[0]);
+            dst += 2;
             src++;
         }
     }
 }
-
+#pragma pop

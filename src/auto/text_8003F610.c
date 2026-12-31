@@ -4994,6 +4994,17 @@ VITiming* fn_8004BAD8(VITVMode mode) {
     return NULL;
 }
 
+static inline s32 cntlzd(u64 bit) {
+    u32 hi = (u32)(bit >> 32);
+    u32 lo = (u32)(bit & 0xFFFFFFFF);
+    s32 value = __cntlzw(hi);
+
+    if (value < 32) {
+        return value;
+    }
+    return 32 + __cntlzw(lo);
+}
+
 void fn_8004C228(void) {
     BOOL enabled;
     u32 count;

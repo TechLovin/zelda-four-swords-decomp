@@ -598,7 +598,8 @@ void fn_800845C8(void);
 void fn_800845E4(void);
 JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
 JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag);
-u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
+typedef u8 OpenResult;
+OpenResult fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
 void* memcpy(void* dst, const void* src, u32 n);
 u32 fn_80084A44(u8* src, u32 srcLength, u8* dst, u32 dstLength, int compression); /* JKRMemArchive::fetchResource_subroutine */
 }
@@ -819,7 +820,7 @@ extern "C" u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection)
         self->mNodes = (SDIDirEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->nodeOffset);
         self->mFiles = (SDIFileEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->fileEntryOffset);
         self->mStringTable = (const char*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->stringTableOffset);
-        self->mArchiveData = (u8*)self->mArcHeader + (self->mArcHeader->headerLength + self->mArcHeader->fileDataOffset);
+        self->mArchiveData = (u8*)((u32)self->mArcHeader + self->mArcHeader->headerLength + self->mArcHeader->fileDataOffset);
         self->mIsOpen = TRUE;
     }
     return self->mMountMode != 0;

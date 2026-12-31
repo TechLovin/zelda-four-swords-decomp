@@ -55,3 +55,16 @@ u8 fn_802DA000(void) {
 void fn_802DD548(void) {
 
 }
+
+extern u8 lbl_804A9950[];
+void dtor_80084580(void* ptr);
+void* fn_802DE604(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_804A9950;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

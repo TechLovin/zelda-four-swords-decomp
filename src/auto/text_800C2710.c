@@ -683,6 +683,33 @@ void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 void fn_800C8650(const struct Vec* scale, const Mtx mtx);
 void fn_800C8968(const J3DTransformInfo* info);
 
+/* An animation of one of a material's values: matColor, texMtx, tevColor, tevKColor */
+typedef struct J3DMaterialValueAnm {
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ void* mAnmData;
+} J3DMaterialValueAnm; /* size = 0x8 */
+
+typedef struct J3DTexNoAnm {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u16 mAnmIndex;
+    /* 0x6 */ u16 mAnmFlag;
+    /* 0x8 */ J3DAnmTexPatternFull* mAnmTexPattern;
+} J3DTexNoAnm; /* size = 0xC */
+
+typedef struct J3DMaterialAnm {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DMaterialValueAnm mMatColorAnm[2];
+    /* 0x14 */ J3DMaterialValueAnm mTexMtxAnm[8];
+    /* 0x54 */ J3DTexNoAnm mTexNoAnm[8];
+    /* 0xB4 */ J3DMaterialValueAnm mTevColorAnm[4];
+    /* 0xD4 */ J3DMaterialValueAnm mTevKColorAnm[4];
+} J3DMaterialAnm; /* size = 0xF4 */
+
+extern void* lbl_8049A908[]; /* J3DAnmColorKey vtable */
+extern void* lbl_8049A9CC[]; /* vtable of a class derived from J3DAnmTransformFull or J3DAnmTransformKey */
+extern void* lbl_8049A9E0[]; /* its base class's vtable, derived from J3DAnmTransform */
+
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_8049A9BC[]; /* J3DAnmTextureSRTKey vtable */
 extern void* lbl_8049AA08[]; /* J3DAnmBase vtable */

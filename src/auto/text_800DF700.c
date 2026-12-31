@@ -98,8 +98,50 @@ typedef struct J3DMaterialInitData_v21 {
     /* 0x008 */ u16 mMatColorIdx[2];
     /* 0x00C */ u16 mColorChanIdx[4];
     /* 0x014 */ u16 mTexCoordIdx[8];
-    /* 0x024 */ u8 unk_0x24[0x114];
+    /* 0x024 */ u8 unk_0x24[0x112];
+    /* 0x136 */ u16 mNBTScaleIdx;
 } J3DMaterialInitData_v21; /* size = 0x138 */
+
+typedef struct J3DZModeInfo {
+    /* 0x0 */ u8 mCompareEnable;
+    /* 0x1 */ u8 mFunc;
+    /* 0x2 */ u8 mUpdateEnable;
+    /* 0x3 */ u8 unk_0x3;
+} J3DZModeInfo; /* size = 0x4 */
+
+extern const u16 lbl_8053BBE4; /* j3dDefaultZModeID */
+
+static inline u16 calcZModeID(s32 compareEnable, s32 func, s32 updateEnable) {
+    return func * 2 + compareEnable * 0x10 + updateEnable;
+}
+
+#pragma cplusplus on
+typedef struct J3DZMode {
+    J3DZMode() : mZModeID(lbl_8053BBE4) {}
+    J3DZMode(const J3DZModeInfo& info) {
+        mZModeID = calcZModeID(info.mCompareEnable, info.mFunc, info.mUpdateEnable);
+    }
+
+    /* 0x0 */ u16 mZModeID;
+} J3DZMode;
+
+typedef struct J3DNBTScaleInfo {
+    /* 0x0 */ u8 mbHasScale;
+    /* 0x4 */ f32 mScale[3];
+} J3DNBTScaleInfo; /* size = 0x10 */
+
+typedef struct J3DNBTScale : public J3DNBTScaleInfo {
+    J3DNBTScale() {}
+    J3DNBTScale(const J3DNBTScaleInfo& info) {
+        mbHasScale = info.mbHasScale;
+        mScale[0] = info.mScale[0];
+        mScale[1] = info.mScale[1];
+        mScale[2] = info.mScale[2];
+    }
+} J3DNBTScale; /* size = 0x10 */
+#pragma cplusplus reset
+
+extern const J3DNBTScaleInfo lbl_8046353C; /* j3dDefaultNBTScaleInfo */
 
 typedef struct J3DMaterialFactory_v21 {
     /* 0x00 */ u16 mMaterialNum;

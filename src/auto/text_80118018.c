@@ -31,18 +31,7 @@ void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_8010E004(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
 
-static inline void UnkObject_801180D0_release(UnkObject_801180D0* self) {
-    s32 i;
 
-    for (i = 0; i < 4; i++) {
-        fn_801EE434(self->unk_0x288[i]);
-        self->unk_0x288[i] = NULL;
-        fn_801EE434(self->unk_0x298[i]);
-        self->unk_0x298[i] = NULL;
-        fn_801EE434(self->unk_0x2A8);
-        self->unk_0x2A8 = NULL;
-    }
-}
 
 UnkObject_801180D0* fn_80118018(UnkObject_801180D0* self, s16 shouldDelete) {
     s32 i;

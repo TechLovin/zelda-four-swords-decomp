@@ -1979,6 +1979,26 @@ JPAResource* fn_800F087C(JPAResource* self) {
     return self;
 }
 
+void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter) {
+    s32 i;
+
+    work->mEmitter = emitter;
+    work->mResource = self;
+    work->mDrawCount = 0;
+    fn_800F32D8(self, work);
+    fn_800EA2C0(self->mBaseShape, work);
+    for (i = 1; i <= emitter->mDrawTimes; i++) {
+        work->mDrawCount++;
+        if (JPABaseShape_isDrawParentAhead(self->mBaseShape) && self->mChildShape != NULL) {
+            fn_800F27AC(self, work);
+        }
+        fn_800F2478(self, work);
+        if (!JPABaseShape_isDrawParentAhead(self->mBaseShape) && self->mChildShape != NULL) {
+            fn_800F27AC(self, work);
+        }
+    }
+}
+
 void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     s32 i;
 

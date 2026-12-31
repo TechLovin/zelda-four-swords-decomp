@@ -99,9 +99,18 @@ void fn_8002CE0C(void) {
     fn_8003A440();
 }
 
+void fn_8002CE2C(f32 level) {
+    lbl_8053A338 = level;
+    fn_80039C80(level * lbl_8053B120);
+}
+
 f32 fn_8002CE58(void) {
     extern f32 lbl_8053A338;
     return lbl_8053A338;
+}
+
+JASDspTChannel* fn_8002CE60(s32 index) {
+    return &lbl_8053A330[index];
 }
 
 void fn_8002D1A4(JASDspTChannel* self) {

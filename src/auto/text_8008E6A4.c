@@ -39,19 +39,19 @@ s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
 s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
-    s32 lo = (u8)chr;
-    s32 hi = (u8)((u32)chr >> 8);
+    u8 hi = JSUHiByte(chr);
+    u8 lo = JSULoByte(chr);
+    s32 index = lo - 0x40;
     u16 lead;
 
-    lo -= 0x40;
-    if (lo >= 0x40) {
-        lo--;
+    if (index >= 0x40) {
+        index--;
     }
     lead = 0x31C;
     if (leadPtr != NULL) {
         lead = *leadPtr;
     }
-    return lo + (hi - 0x88) * 0xBC - 0x5E + lead;
+    return index + (hi - 0x88) * 0xBC - 0x5E + lead;
 }
 
 void* fn_80092088(JUTResFont* self) {
@@ -75,3 +75,8 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
 void fn_80093048(void) {
 
 }
+
+void fn_80093338(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+}
+

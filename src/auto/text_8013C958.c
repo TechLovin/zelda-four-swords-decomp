@@ -54,3 +54,43 @@ static inline void JPABaseEmitter_setStatus(JPABaseEmitter* self, u32 status) {
 static inline void JPABaseEmitter_clearStatus(JPABaseEmitter* self, u32 status) {
     self->mStatus &= ~status;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8013C958(UnkEmitterManager_8013C8CC* self, JPABaseEmitter* emitter) {
+    s32 createNumber = fn_800EBA88(emitter);
+    s32 unk;
+    u16 emitterId;
+
+    for (int i = 0; i < self->mEmitterCount; i++) {
+        if (emitter == self->mEmitters[i]) {
+            emitterId = self->mEmitterIds[i];
+            unk = self->unk_0x40A8[i];
+            break;
+        }
+    }
+
+    if (createNumber > 0 || unk != 0 || emitterId == 0x54D) {
+        JPABaseEmitter_clearStatus(emitter, 1);
+        for (int i = 0; i < 0x400; i++) {
+            UnkEmitterRequest* request = &self->mRequests[i];
+            if (request->mEmitterId == emitterId && request->mCount != 0) {
+                if (createNumber > 0) {
+                    emitter->mGlobalTrans.x = request->mPos.x;
+                    emitter->mGlobalTrans.y = request->mPos.y;
+                    emitter->mGlobalTrans.z = request->mPos.z;
+                    for (int j = 0; j < createNumber; j++) {
+                        JPABaseParticle* particle = fn_800EB5A0(emitter);
+                        if (particle != NULL) {
+                            particle->unk_0x18.x = request->mPos.x;
+                            particle->unk_0x18.y = request->mPos.y;
+                            particle->unk_0x18.z = request->mPos.z;
+                        }
+                    }
+                }
+                request->mCount--;
+            }
+        }
+        JPABaseEmitter_setStatus(emitter, 1);
+    }
+}
+#pragma cplusplus reset

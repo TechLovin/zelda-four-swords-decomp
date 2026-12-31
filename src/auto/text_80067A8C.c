@@ -3707,5 +3707,23 @@ JKRAram* fn_800790A8(u32 audioSize, u32 graphSize, s32 streamPriority, s32 decom
     fn_80045D44(lbl_8053A7A0->mThread.mThreadRecord);
     return lbl_8053A7A0;
 }
+
+#pragma cplusplus on
+extern "C" JKRAram* fn_80079258(JKRAram* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mThread.vtable = lbl_80498B80;
+        lbl_8053A7A0 = 0;
+        if (self->mAramHeap) {
+            delete self->mAramHeap;
+        }
+        fn_80085674(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 

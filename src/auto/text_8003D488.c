@@ -49,3 +49,17 @@ s32 fn_8003E80C(void *arg0, s32 arg1) {
 s32 fn_8003E9FC(void) {
     return 0;
 }
+
+extern void* lbl_80495594[];
+void* fn_80026FD8(void* self, s16 flag);
+void* fn_8003EBD4(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80495594;
+        fn_80026FD8(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

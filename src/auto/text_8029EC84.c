@@ -34,14 +34,14 @@ static inline int getAttributeSlot(void* scene, int layer, u16 index) {
     return lbl_8046C4C8[slot / 4];
 }
 
-static inline void updateTileAttribute(void* scene, int layer, u16 index, u16 tile) {
+static inline void updateTileAttribute(void* scene, u32 layer, u16 index, u16 tile) {
     int slot = getAttributeSlot(scene, layer, index);
 
     switch (tile) {
         case 0:
         default:
             fn_802D7BE8(fn_802D6A9C(), layer, slot, 1);
-            return;
+            break;
         case 0x18:
         case 0x19:
         case 0x1A:
@@ -51,14 +51,14 @@ static inline void updateTileAttribute(void* scene, int layer, u16 index, u16 ti
         case 0x1E:
         case 0x1F:
             fn_802D7BE8(fn_802D6A9C(), layer, slot, tile - 0x16);
-            return;
+            break;
         case 0xA0:
         case 0xA1:
         case 0xA2:
         case 0xA3:
         case 0xFFF:
             fn_802D7BE8(fn_802D6A9C(), layer, slot, tile - 0x96);
-            return;
+            break;
     }
 }
 #pragma cplusplus reset

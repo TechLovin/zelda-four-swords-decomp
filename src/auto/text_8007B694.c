@@ -164,7 +164,46 @@ void fn_800838F4(void* ptr, JKRHeap* heap);                                   //
 SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findDirectory
 SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource);                  // JKRArchive::findPtrResource
 
-s32 fn_8007B824(void) {
+typedef struct JKRThread {
+    /* 0x00 */ JKRDisposer mDisposer;
+    /* 0x18 */ u8 unk_0x18[0x14];
+    /* 0x2C */ OSThread* mThreadRecord;
+    /* 0x30 */ u8 unk_0x30[0x4C];
+} JKRThread; // size 0x7C
+
+typedef struct JKRAramStream {
+    /* 0x00 */ JKRThread mThread;
+} JKRAramStream; // size 0x7C
+
+typedef struct JKRAramStreamCommand {
+    /* 0x00 */ s32 mType; /* 1: read, 2: write */
+} JKRAramStreamCommand;
+
+typedef struct JSURandomInputStream JSURandomInputStream;
+
+typedef struct JSURandomInputStreamVtbl {
+    /* 0x00 */ u8 unk_0x0[0x18];
+    /* 0x18 */ s32 (*getLength)(JSURandomInputStream* self);
+    /* 0x1C */ s32 (*getPosition)(JSURandomInputStream* self);
+} JSURandomInputStreamVtbl;
+
+struct JSURandomInputStream {
+    /* 0x00 */ JSURandomInputStreamVtbl* vtbl;
+};
+
+extern OSMessage lbl_80498C20[4];     // JKRAramStream::sMessageBuffer
+extern OSMessageQueue lbl_80498C30;   // JKRAramStream::sMessageQueue
+extern u8 lbl_80498C50[];             // JKRAramStream's vtable
+extern JKRAramStream* lbl_8053A7E0;   // JKRAramStream::sAramStreamObject
+
+s32 fn_80045D44(OSThread* thread);                                                 // OSResumeThread
+JKRThread* fn_80085474(JKRThread* self, u32 stackSize, s32 messageCount, s32 priority); // JKRThread's constructor
+JKRAramStream* fn_8007B704(JKRAramStream* self, s32 priority);
+s32 fn_8007B824(JKRAramStreamCommand* command);                                    // JKRAramStream::readFromAram
+s32 fn_8007B82C(JKRAramStreamCommand* command);                                    // JKRAramStream::writeToAram
+void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                             // JKRAramStream::setTransBuffer
+
+s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }
 

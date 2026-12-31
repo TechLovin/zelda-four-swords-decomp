@@ -170,6 +170,16 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
+BOOL fn_8007D110(JKRArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == NULL) {
+        return FALSE;
+    }
+    fileEntry->data = NULL;
+    return TRUE;
+}
+
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

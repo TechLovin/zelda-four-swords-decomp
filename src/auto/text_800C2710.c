@@ -1259,12 +1259,10 @@ void fn_800C7658(void) {
 
 }
 
-#pragma push
-#pragma dont_inline on
 void fn_800C765C(const J3DTexNoAnm* self, u16* texNo) {
     fn_800C615C(self->mAnmTexPattern, self->mAnmIndex, texNo);
 }
-#pragma pop
+
 void fn_800C9CF4(void) {
 
 }

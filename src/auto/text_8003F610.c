@@ -828,11 +828,20 @@ typedef struct GXVtxDescList {
     /* 0x4 */ s32 type;
 } GXVtxDescList; // size 0x8
 
+typedef struct GXVtxAttrFmtList {
+    /* 0x0 */ s32 attr;
+    /* 0x4 */ s32 cnt;
+    /* 0x8 */ s32 type;
+    /* 0xC */ u8 frac;
+} GXVtxAttrFmtList; // size 0x10
+
+#define GX_VA_POS 9
 #define GX_VA_TEX7 20
 #define GX_VA_NBT 25
 #define GX_VA_NULL 0xFF
 
 extern void fn_8005AB38(s32 attr, s32* type); // GXGetVtxDesc
+extern void fn_8005B32C(s32 fmt, s32 attr, s32* cnt, s32* type, u8* frac); // GXGetVtxAttrFmt
 
 typedef union PPCWGPipe {
     u8 u8;

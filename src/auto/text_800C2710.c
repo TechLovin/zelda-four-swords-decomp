@@ -4559,6 +4559,169 @@ void fn_800D2A98(s32 arg0, void *arg1) {
     *temp_r3_4 = temp_r30;
 }
 
+void fn_800D2CCC(s32 arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    s32 fn_80067334(u8 *, void *, u8, u8, M2C_UNK, u8, f32);
+    extern f32 lbl_8053BC94;
+    extern f32 lbl_8053BC98;
+    extern f64 lbl_8053BCA0;
+    extern f32 lbl_8053BCA8;
+    extern f64 lbl_8053BCB0;
+    extern f32 lbl_8053BCB8;
+    f32 spC;
+    f32 sp8;
+    f32 temp_f0;
+    f32 temp_f5;
+    f32 var_f3;
+    f32 var_f4;
+    s32 var_r31;
+    u32 temp_r8_2;
+    u8 *temp_r10;
+    u8 *temp_r10_2;
+    u8 *temp_r10_3;
+    u8 *temp_r3;
+    u8 *temp_r3_10;
+    u8 *temp_r3_11;
+    u8 *temp_r3_2;
+    u8 *temp_r3_3;
+    u8 *temp_r3_4;
+    u8 *temp_r3_5;
+    u8 *temp_r3_6;
+    u8 *temp_r3_8;
+    u8 *temp_r3_9;
+    u8 *temp_r4_2;
+    u8 *temp_r4_3;
+    u8 *temp_r4_4;
+    u8 *temp_r4_5;
+    u8 *temp_r4_6;
+    u8 *temp_r6_2;
+    u8 *temp_r6_3;
+    u8 *temp_r6_4;
+    u8 *temp_r6_5;
+    u8 *temp_r6_6;
+    u8 *temp_r6_7;
+    u8 *temp_r8_3;
+    u8 temp_r27;
+    u8 temp_r31;
+    u8 temp_r3_7;
+    u8 temp_r4;
+    u8 temp_r5;
+    u8 temp_r5_2;
+    u8 temp_r6;
+    u8 temp_r8;
+    u8 temp_r9;
+
+    if ((farg3 == farg2) || (farg1 == farg0)) {
+        var_f3 = lbl_8053BC94;
+        var_f4 = lbl_8053BC98;
+        spC = var_f3;
+    } else {
+        temp_f0 = farg3 - farg2;
+        temp_f5 = farg1 - farg0;
+        var_f4 = farg3 / temp_f0;
+        var_f3 = (farg3 * farg2) / (temp_f0 * temp_f5);
+        spC = farg0 / temp_f5;
+    }
+    var_r31 = 1;
+loop_6:
+    if (var_f4 > (f32) lbl_8053BCA0) {
+        var_f4 *= lbl_8053BC98;
+        var_r31 += 1;
+        goto loop_6;
+    }
+loop_9:
+    if ((var_f4 > lbl_8053BC94) && (var_f4 < (f32) lbl_8053BCB0)) {
+        var_f4 *= lbl_8053BCA8;
+        var_r31 -= 1;
+        goto loop_9;
+    }
+    temp_r3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3 + 1);
+    *temp_r3 = 0x61;
+    temp_r3_2 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_2 + 1);
+    sp8 = var_f3 / (f32) (1 << var_r31);
+    temp_r8 = (M2C_BITWISE(u32, sp8) >> 0xCU) | 0xEE000000;
+    *temp_r3_2 = (u8) (temp_r8 >> 0x18U);
+    temp_r6 = (u8) (temp_r8 >> 0x10U);
+    temp_r5 = (u8) (temp_r8 >> 8U);
+    temp_r3_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_3 + 1);
+    *temp_r3_3 = temp_r6;
+    temp_r3_4 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_4 + 1);
+    *temp_r3_4 = temp_r5;
+    temp_r3_5 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_5 + 1);
+    *temp_r3_5 = temp_r8;
+    temp_r3_6 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_6 + 1);
+    *temp_r3_6 = 0x61;
+    temp_r3_7 = fn_80067334(temp_r3_6, lbl_8053A760, temp_r5, temp_r6, 0x61, temp_r8, lbl_8053BCB8 * var_f4) | 0xEF000000;
+    temp_r4 = var_r31 | 0xF0000000;
+    temp_r6_2 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    temp_r8_2 = temp_r3_7 >> 0x18U;
+    temp_r27 = (u8) (temp_r3_7 >> 0x10U);
+    temp_r31 = (u8) (temp_r3_7 >> 8U);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_2 + 1);
+    temp_r5_2 = ((arg0 << 0x15) & ~0xFFFFF) | (M2C_BITWISE(u32, spC) >> 0xCU) | 0xF1000000;
+    *temp_r6_2 = (u8) temp_r8_2;
+    temp_r10 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r10 + 1);
+    *temp_r10 = temp_r27;
+    temp_r10_2 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r10_2 + 1);
+    *temp_r10_2 = temp_r31;
+    temp_r10_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r10_3 + 1);
+    *temp_r10_3 = temp_r3_7;
+    temp_r6_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_3 + 1);
+    *temp_r6_3 = 0x61;
+    temp_r6_4 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_4 + 1);
+    *temp_r6_4 = (u8) (temp_r4 >> 0x18U);
+    temp_r6_5 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_5 + 1);
+    *temp_r6_5 = (u8) (temp_r4 >> 0x10U);
+    temp_r6_6 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_6 + 1);
+    *temp_r6_6 = (u8) (temp_r4 >> 8U);
+    temp_r6_7 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r6_7 + 1);
+    *temp_r6_7 = temp_r4;
+    temp_r4_2 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r4_2 + 1);
+    *temp_r4_2 = 0x61;
+    temp_r4_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r4_3 + 1);
+    *temp_r4_3 = (u8) (temp_r5_2 >> 0x18U);
+    temp_r4_4 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r4_4 + 1);
+    *temp_r4_4 = (u8) (temp_r5_2 >> 0x10U);
+    temp_r4_5 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r4_5 + 1);
+    *temp_r4_5 = (u8) (temp_r5_2 >> 8U);
+    temp_r8_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r8_3 + 1);
+    *temp_r8_3 = temp_r5_2;
+    temp_r9 = (((M2C_FIELD(arg1, u8 *, 2) & ~0xFF00) | ((M2C_FIELD(arg1, u8 *, 1) << 8) & 0xFF00)) & ~0xFF0000) | ((M2C_FIELD(arg1, u8 *, 0) << 0x10) & 0xFF0000) | 0xF2000000;
+    temp_r4_6 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r4_6 + 1);
+    *temp_r4_6 = 0x61;
+    temp_r3_8 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_8 + 1);
+    *temp_r3_8 = (u8) (temp_r9 >> 0x18U);
+    temp_r3_9 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_9 + 1);
+    *temp_r3_9 = (u8) (temp_r9 >> 0x10U);
+    temp_r3_10 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_10 + 1);
+    *temp_r3_10 = (u8) (temp_r9 >> 8U);
+    temp_r3_11 = M2C_FIELD(lbl_8053A760, u8 **, 8);
+    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_11 + 1);
+    *temp_r3_11 = temp_r9;
+}
+
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {
     J3DFifoWriteXFCmdHdr(id * 4, 12);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];

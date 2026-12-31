@@ -1,6 +1,13 @@
 /* Functions from 0x80249068 to 0x802490A8, found by decomp-toolkit. */
 #include "common.h"
 
-u8 fn_80249068(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x121F);
+typedef struct UnkActor {
+    /* 0x0000 */ u8 unk_0x0[0x11F0];
+    /* 0x11F0 */ s32 unk_0x11F0;
+    /* 0x11F4 */ u8 unk_0x11F4[0x121F - 0x11F4];
+    /* 0x121F */ u8 unk_0x121F;
+} UnkActor;
+
+u8 fn_80249068(UnkActor* self) {
+    return self->unk_0x121F;
 }

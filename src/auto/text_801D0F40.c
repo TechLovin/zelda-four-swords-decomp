@@ -33,3 +33,26 @@ extern const f32 lbl_8053F014;
 
 void* fn_801F5AE0(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
+
+UnkActor_801D0F40* fn_801D0F40(UnkActor_801D0F40* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804A4808;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = lbl_8053EFC4;
+    self->unk_0x238 = lbl_8053EFC4;
+    self->unk_0x23C = lbl_8053EFC4;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 8;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = lbl_8053EFC4;
+    self->unk_0x258 = lbl_8053EFC4;
+    self->unk_0x25C = lbl_8053EFD0;
+    self->unk_0x260 = lbl_8053F014;
+    self->unk_0x264 = lbl_8053EFC4;
+    self->unk_0x268 = lbl_8053EFC4;
+    self->unk_0x26C = lbl_8053EFC4;
+    fn_801D267C(self->unk_0x270);
+    return self;
+}

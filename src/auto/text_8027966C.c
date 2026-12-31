@@ -16,3 +16,10 @@ typedef struct UnkActor {
 extern const f32 lbl_8054028C;
 
 void fn_8024F0E8(UnkActor* actor, s32 arg1);
+
+void fn_8027966C(UnkActor* actor) {
+    actor->unk_0x464 = 60;
+    actor->unk_0x458 = 0;
+    fn_8024F0E8(actor, 0x10004);
+    actor->unk_0x358 = lbl_8054028C;
+}

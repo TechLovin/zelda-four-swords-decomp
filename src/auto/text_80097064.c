@@ -640,7 +640,8 @@ public:
     /* 0x10 */ J2DColorBlock mColorBlock;
     /* 0x24 */ u8 unk_0x24[0x70 - 0x24];
     /* 0x70 */ J2DTevBlock* mTevBlock;
-};
+    /* 0x74 */ u8 unk_0x74[0x88 - 0x74];
+}; // size 0x88
 
 /* Member names follow JSystem where the use is clear */
 class J2DWindow : public J2DDrawPane {

@@ -26,6 +26,9 @@ typedef struct UnkActor_80319870 {
     /* 0x270 */ u8 unk_0x270;
 } UnkActor_80319870;
 
+const char lbl_80471638[] = "enemy_both_sob.bin";
+const char lbl_8047164C[] = "enemy_both2_sob.bin";
+const char lbl_80471660[] = "enemy_gc_sob.bin";
 extern const f32 lbl_80541900;
 
 void fn_801F06F0(UnkActor_80319870* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);

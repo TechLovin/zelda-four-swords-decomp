@@ -6154,7 +6154,7 @@ void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable) {
     gx->bpSent = 0;
 }
 
-void fn_8005F674(u32 dither) {
+void fn_8005F674(u8 dither) {
     u32 reg = __GXData->cmode0;
 
     SET_REG_FIELD(reg, 1, 2, dither);
@@ -6403,6 +6403,25 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
         byteData[6] = bigEndianData[1];
         byteData[7] = bigEndianData[0];
     }
+    return error;
+}
+
+s32 fn_80061554(TRKBuffer* buffer, void* data, u32 length) {
+    s32 error = 0;
+    u32 bytesLeft;
+
+    if (length == 0) {
+        return 0;
+    }
+
+    bytesLeft = buffer->length - buffer->position;
+    if (length > bytesLeft) {
+        error = DSERR_MessageBufferReadError;
+        length = bytesLeft;
+    }
+
+    fn_80003488(data, &buffer->data[buffer->position], length);
+    buffer->position += length;
     return error;
 }
 

@@ -67,3 +67,7 @@ void fn_8002C47C(void) {
     fn_80028070(&lbl_804B2550);
 }
 
+void fn_8002C4A4(void) {
+    fn_80028070(&lbl_804B2750);
+}
+

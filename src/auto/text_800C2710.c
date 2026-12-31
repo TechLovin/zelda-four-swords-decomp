@@ -3778,6 +3778,19 @@ extern "C" void* fn_800CECB4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AE10;
+        if (self != NULL) {
+            self->vtable = lbl_8049AE38;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus reset
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;

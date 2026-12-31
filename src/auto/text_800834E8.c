@@ -8,6 +8,7 @@ typedef struct HeapState {
 
 /* JKernel calls its own small functions (operator delete -> JKRHeap::free): built without auto-inlining. */
 #pragma auto_inline off
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 

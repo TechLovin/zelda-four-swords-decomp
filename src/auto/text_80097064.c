@@ -1226,6 +1226,27 @@ extern "C" const ResTIMG* fn_80098C20(J2DPicture* self, const char* name, u8 ind
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
 }
 
+extern "C" void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName); /* JUTTexture::storeTIMG */
+extern "C" s32 fn_8009A69C(J2DPicture* self, const ResTIMG* img, u8 index);
+extern "C" const ResTIMG* fn_80098C78(J2DPicture* self, const ResTIMG* img, u8 index, JUTPalette* palette) {
+    if (index > self->mTextureNum || index >= 4 || img == 0) {
+        return 0;
+    }
+    if (index < self->mTextureNum) {
+        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
+        s32 tlutName = 0;
+
+        if (img->indexTexture != 0) {
+            u8 tlutID = self->getUsableTlut(index);
+            tlutName = fn_8009A69C(self, img, tlutID);
+        }
+        fn_800925B8(self->getTexture(index), img, palette, tlutName);
+        return oldImg;
+    }
+    self->append(img, palette, lbl_8053B9D8);
+    return 0;
+}
+
 extern "C" bool fn_80098D80(J2DPicture* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {
     return self->insert(img, palette, self->mTextureNum, blend);
 }
@@ -2730,6 +2751,34 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'ANK1':
+                fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);
+                break;
+            case 'PAK1':
+                fn_800A5894(self, (const J3DAnmColorKeyData*)block);
+                break;
+            case 'TTK1':
+                fn_800A5680(self, (const J3DAnmTransformKeyData*)block);
+                break;
+            case 'VCK1':
+                fn_800A59A8(self, (const J3DAnmVtxColorKeyData*)block);
+                break;
+            case 'TRK1':
+                fn_800A6018(self, (const J3DAnmTransformKeyData*)block);
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+    return self->mAnm;
+}
+
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }
@@ -2797,6 +2846,39 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
     anm->mColorG = fn_800A6514(data, data->mGOffset);
     anm->mColorB = fn_800A6514(data, data->mBOffset);
     anm->mColorA = fn_800A6514(data, data->mAOffset);
+}
+
+void fn_800A5D9C(J3DAnmKeyLoader* self, const J3DAnmTransformFullData* data);
+void fn_800A5E58(J3DAnmKeyLoader* self, const J3DAnmColorFullData* data);
+void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
+void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
+void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
+void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 blockNum = file->mBlockNum;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+        case 'ANF1':
+            fn_800A5D9C(self, (const J3DAnmTransformFullData*)block);
+            break;
+        case 'PAF1':
+            fn_800A5E58(self, (const J3DAnmColorFullData*)block);
+            break;
+        case 'TPT1':
+            fn_800A5F4C(self, (const J3DAnmTexPatternFullData*)block);
+            break;
+        case 'VAF1':
+            fn_800A61CC(self, (const J3DAnmVisibilityFullData*)block);
+            break;
+        case 'VCF1':
+            fn_800A6270(self, (const J3DAnmVtxColorFullData*)block);
+            break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+    return self->mAnm;
 }
 
 extern u8 lbl_80499AE8[];

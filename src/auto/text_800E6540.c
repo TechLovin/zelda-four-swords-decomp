@@ -697,6 +697,11 @@ static inline f32 JPABaseEmitter_getRandomZH(JPABaseEmitter* self) {
     return JPABaseEmitter_getRandomF(self) - 0.5f;
 }
 
+/* Any s16, used as an angle */
+static inline s16 JPABaseEmitter_getRandomSS(JPABaseEmitter* self) {
+    return JPABaseEmitter_getRandom(self) >> 16;
+}
+
 static inline s32 JPABaseShape_getClrAnmMaxFrm(const JPABaseShape* self) {
     return self->mData->mClrAnmMaxFrm;
 }

@@ -3563,13 +3563,15 @@ extern "C" void fn_800D3358(f32 (*mtx)[3], u32 id) {
 
 #pragma cplusplus on
 extern "C" void fn_800D33F0(s32 texMap, u32 tmemEven, s32 sizeEven, u32 tmemOdd, s32 sizeOdd) {
-    J3DFifoWriteBPCmd(tmemEven >> 5 | (sizeEven + 3) << 15 | (sizeEven + 3) << 18 | lbl_80539DFC[texMap] << 24);
+    s32 size = sizeEven + 3;
+
+    J3DFifoWriteBPCmd(tmemEven >> 5 | size << 15 | size << 18 | lbl_80539DFC[texMap] << 24);
     if (sizeOdd != 3 && tmemOdd < 0x100000) {
-        J3DFifoWriteBPCmd(tmemOdd >> 5 | (sizeOdd + 3) << 15 | (sizeOdd + 3) << 18 | lbl_80539E04[texMap] << 24);
+        size = sizeOdd + 3;
+        J3DFifoWriteBPCmd(tmemOdd >> 5 | size << 15 | size << 18 | lbl_80539E04[texMap] << 24);
     }
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_800D3470(J3DColorBlockLightOff* self) {
     s32 i;
 

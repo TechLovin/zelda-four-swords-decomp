@@ -33,12 +33,13 @@ void fn_80209CF4(UnkStruct_80209CF4* __restrict self, const Vec2f* __restrict ve
     self->unk_0x2C8.y = vec->y;
 }
 
-void fn_80209D20(UnkStruct_80209CF4* __restrict self, s32 arg1, u8 arg2) {
-    if (!(self->mFlags & 0x2000)) {
-        self->mFlags |= 0x4000;
-        self->unk_0x2AC = arg1;
-        self->unk_0x2B0 = arg2;
+void fn_80209D20(UnkStruct_80209CF4* self, s32 arg1, u8 arg2) {
+    if (checkFlag(self, 0x2000)) {
+        return;
     }
+    setFlag(self, 0x4000);
+    self->unk_0x2AC = arg1;
+    self->unk_0x2B0 = arg2;
 }
 
 void fn_80209D44(UnkStruct_80209CF4* self) {

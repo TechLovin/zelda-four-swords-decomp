@@ -99,6 +99,15 @@ typedef struct JAISeMgr {
     /* 0x6D4 */ JAISoundParamsMove mParams;
 } JAISeMgr; // size 0x724
 
+typedef struct JAISeCategoryArrangementItem {
+    /* 0x0 */ u8 mMaxActiveSe;
+    /* 0x1 */ u8 mMaxInactiveSe;
+} JAISeCategoryArrangementItem; // size 0x2
+
+typedef struct JAISeCategoryArrangement {
+    /* 0x00 */ JAISeCategoryArrangementItem mItems[16];
+} JAISeCategoryArrangement; // size 0x20
+
 extern u8 lbl_80491718[];       /* JAISeMgr's vtable */
 extern u8 lbl_8049172C[];       /* JAISeCategoryMgr's vtable */
 extern u8 lbl_804917A8[];       /* their base's vtable */

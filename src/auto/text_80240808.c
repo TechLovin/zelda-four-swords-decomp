@@ -21,6 +21,14 @@ BOOL fn_80240818(UnkPlayer* player) {
     return player->unk_0x1240 == 0x49 || player->unk_0x1244 == 0x49;
 }
 
+BOOL fn_80240840(UnkPlayer* player, s32 arg1) {
+    if (player->unk_0x11F4 <= 0) {
+        player->unk_0x11F4 = arg1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 fn_80240860(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x436);
 }

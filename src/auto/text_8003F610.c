@@ -1661,6 +1661,71 @@ void fn_800450A8(void) {
 
 }
 
+void fn_80045CA4(OSThread* thread) {
+    BOOL enabled = OSDisableInterrupts();
+
+    thread->attr |= OS_THREAD_ATTR_DETACH;
+    if (thread->state == OS_THREAD_STATE_MORIBUND) {
+        OSThread* next = thread->linkActiveNext;
+        OSThread* prev = thread->linkActivePrev;
+
+        if (next == NULL) {
+            __OSActiveThreadQueue.tail = prev;
+        } else {
+            next->linkActivePrev = prev;
+        }
+        if (prev == NULL) {
+            __OSActiveThreadQueue.head = next;
+        } else {
+            prev->linkActiveNext = next;
+        }
+        thread->state = 0;
+    }
+    fn_80046228(&thread->queueJoin);
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8004613C(OSThreadQueue* queue) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = __OSCurrentThread;
+    OSThread* next;
+    OSThread* prev;
+
+    currentThread->state = OS_THREAD_STATE_WAITING;
+    currentThread->queue = queue;
+
+    for (next = queue->head; next != NULL && next->priority <= currentThread->priority; next = next->link.next) {
+    }
+
+    if (next == NULL) {
+        prev = queue->tail;
+        if (prev == NULL) {
+            queue->head = currentThread;
+        } else {
+            prev->link.next = currentThread;
+        }
+        currentThread->link.prev = prev;
+        currentThread->link.next = NULL;
+        queue->tail = currentThread;
+    } else {
+        currentThread->link.next = next;
+        prev = next->link.prev;
+        next->link.prev = currentThread;
+        currentThread->link.prev = prev;
+        if (prev == NULL) {
+            queue->head = currentThread;
+        } else {
+            prev->link.next = currentThread;
+        }
+    }
+
+    RunQueueHint_8053A48C = TRUE;
+    if (RunQueueHint_8053A48C) {
+        SelectThread(FALSE);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
@@ -1781,6 +1846,7 @@ void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][2] = lbl_8053B310;
     m[3][3] = lbl_8053B308;
 }
+
 
 void fn_80047130(const Vec* src, const Vec* normal, Vec* dst) {
     f32 cosA;
@@ -3064,6 +3130,34 @@ void fn_8004D5E0(s16* x, s16* y) {
 
     fn_8004D148(&hcount, &vcount);
     fn_8004D3C4(hcount, vcount, x, y);
+}
+
+void fn_8004DCDC(s32 chan, u32 error, OSContext* context) {
+    if (!(error & 0xF)) {
+        fn_8004DB38(lbl_80539C7C);
+        PADEnable(lbl_80539C7C);
+    }
+    DoReset();
+}
+
+void fn_8004DDA0(s32 chan, u32 error, OSContext* context) {
+    if (!(lbl_8053A5CC & (PAD_CHAN0_BIT >> chan))) {
+        return;
+    }
+    if (!(error & 0xF)) {
+        fn_8004DB38(chan);
+    }
+    if (error & 8) {
+        PADDisable(chan);
+    }
+}
+
+void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
+    if (!(error & 0xF)) {
+        PADEnable(lbl_80539C7C);
+        lbl_8053A5D8 |= PAD_CHAN0_BIT >> lbl_80539C7C;
+    }
+    DoReset();
 }
 
 s32 fn_80050074(void) {

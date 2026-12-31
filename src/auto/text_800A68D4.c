@@ -3523,11 +3523,12 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
             self->mAnmPointer->mTextureSRTIndex[i] = 0xFFFF;
         }
         if (anm != NULL) {
-            u16 materialNum = anm->mTrackNum / 3;
+            u16 materialNum = anm->getUpdateMaterialNum();
             u16 index = self->mIndex;
             for (u16 i = 0; i < materialNum; i++) {
-                if (index == anm->mUpdateMaterialID[i]) {
-                    self->mAnmPointer->mTextureSRTIndex[anm->mUpdateTexMtxID[i]] = i;
+                if (index == anm->getUpdateMaterialID(i)) {
+                    u8 texMtxID = anm->getUpdateTexMtxID(i);
+                    self->mAnmPointer->mTextureSRTIndex[texMtxID] = i;
                 }
             }
         }
@@ -4208,7 +4209,11 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
 
 /* A picture uses 8 textures at most, whatever its TEV block allows */
 static inline u8 J2DPictureEx_clampTextureNum(u8 stageNum) {
-    return stageNum <= 8 ? stageNum : 8;
+    u8 textureMax = 8;
+    if (stageNum <= 8) {
+        textureMax = stageNum;
+    }
+    return textureMax;
 }
 
 extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {
@@ -4258,7 +4263,7 @@ extern "C" const ResTIMG* fn_800B49E0(J2DPictureEx* self, const ResTIMG* img, u8
     }
 
     u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
-    if (index >= (u8)(stageNum <= 8 ? stageNum : 8)) {
+    if (index >= J2DPictureEx_clampTextureNum(stageNum)) {
         return 0;
     }
 

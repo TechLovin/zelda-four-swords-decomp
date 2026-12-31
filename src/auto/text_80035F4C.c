@@ -294,3 +294,9 @@ void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     }
 }
 
+void fn_80039560(MoveParam_* param) {
+    param->mValue = 0.0f;
+    param->mTarget = 0.0f;
+    param->mCount = 0;
+}
+

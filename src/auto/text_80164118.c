@@ -20,3 +20,19 @@ void fn_801EE434(void* arg0);
 void fn_8022ADCC(void);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
+
+UnkStruct_80164118* fn_80164118(UnkStruct_80164118* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A0440;
+        fn_801EE434(self->unk_0x2E8);
+        if (self->unk_0x268 == 2) {
+            fn_802D7440(fn_802D6A9C(), 1);
+            fn_8022ADCC();
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

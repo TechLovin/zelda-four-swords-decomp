@@ -839,6 +839,39 @@ typedef struct CARDDir {
     /* 0x3C */ u32 commentAddr;
 } CARDDir; // size 0x40
 
+#define CARD_ICON_MAX 8
+
+#define CARD_STAT_BANNER_NONE 0
+#define CARD_STAT_BANNER_C8 1
+#define CARD_STAT_BANNER_RGB5A3 2
+#define CARD_STAT_BANNER_MASK 3
+
+#define CARD_STAT_ICON_NONE 0
+#define CARD_STAT_ICON_C8 1
+#define CARD_STAT_ICON_RGB5A3 2
+#define CARD_STAT_ICON_MASK 3
+
+typedef struct CARDStat {
+    /* 0x00 */ char fileName[CARD_FILENAME_MAX];
+    /* 0x20 */ u32 length;
+    /* 0x24 */ u32 time;
+    /* 0x28 */ u8 gameName[4];
+    /* 0x2C */ u8 company[2];
+    /* 0x2E */ u8 bannerFormat;
+    /* 0x30 */ u32 iconAddr;
+    /* 0x34 */ u16 iconFormat;
+    /* 0x36 */ u16 iconSpeed;
+    /* 0x38 */ u32 commentAddr;
+    /* 0x3C */ u32 offsetBanner;
+    /* 0x40 */ u32 offsetBannerTlut;
+    /* 0x44 */ u32 offsetIcon[CARD_ICON_MAX];
+    /* 0x64 */ u32 offsetIconTlut;
+    /* 0x68 */ u32 offsetData;
+} CARDStat; // size 0x6C
+
+#define CARDGetBannerFormat(stat) ((stat)->bannerFormat & CARD_STAT_BANNER_MASK)
+#define CARDGetIconFormat(stat, n) (((stat)->iconFormat >> (2 * (n))) & CARD_STAT_ICON_MASK)
+
 extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
 extern u32 lbl_80496C60[8];         // SectorSizeTable
 extern u16 lbl_80539CC8;            // __CARDVendorID

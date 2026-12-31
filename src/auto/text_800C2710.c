@@ -1120,6 +1120,27 @@ extern "C" void fn_800DDCF8(J3DTevBlock16* __restrict block, u32 idx, const J3DG
 }
 #pragma cplusplus reset
 
+void fn_800DDDB4(J3DTevBlock16* block, u8 stageNum) {
+    block->mTevStageNum = stageNum;
+}
+
+void fn_800DDDBC(J3DTevBlock16* block, const u8* stageNum) {
+    block->mTevStageNum = *stageNum;
+}
+
+u8 fn_800DDDC8(J3DTevBlock16* block) {
+    return block->mTevStageNum;
+}
+
+void fn_800DDDD0(J3DTevBlock16* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+
 void fn_800DDE5C(J3DTevBlock16* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;

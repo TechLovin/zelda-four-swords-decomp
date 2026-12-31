@@ -497,19 +497,38 @@ typedef struct CARDControl {
     /* 0x024 */ s32 mountStep;
     /* 0x028 */ u8 unk_0x28[0x58];
     /* 0x080 */ void* workArea;
-    /* 0x084 */ u8 unk_0x84[0x30];
+    /* 0x084 */ struct CARDDir* currentDir;
+    /* 0x088 */ u16* currentFat;
+    /* 0x08C */ u8 unk_0x8C[0x28];
     /* 0x0B4 */ void* buffer;
     /* 0x0B8 */ u8 unk_0xB8[0x8];
     /* 0x0C0 */ CARDFileInfo* fileInfo;
     /* 0x0C4 */ u8 unk_0xC4[0xC];
     /* 0x0D0 */ CARDCallback apiCallback;
-    /* 0x0D4 */ u8 unk_0xD4[0xC];
+    /* 0x0D4 */ CARDCallback xferCallback;
+    /* 0x0D8 */ CARDCallback eraseCallback;
+    /* 0x0DC */ CARDCallback unlockCallback;
     /* 0x0E0 */ OSAlarm alarm;
     /* 0x108 */ u32 unk_0x108;
     /* 0x10C */ DVDDiskID* diskID;
 } CARDControl; // size 0x110
 
 #define CARD_FILENAME_MAX 32
+#define CARD_MAX_FILE 127
+#define CARD_SYSTEM_BLOCK_SIZE 0x2000
+
+typedef struct CARDDirCheck {
+    /* 0x00 */ u8 padding0[0x3A];
+    /* 0x3A */ s16 checkCode;
+    /* 0x3C */ u16 checkSum;
+    /* 0x3E */ u16 checkSumInv;
+} CARDDirCheck; // size 0x40
+
+#define CARDGetDirCheck(dir) ((CARDDirCheck*)&(dir)[CARD_MAX_FILE])
+
+extern void fn_80040F90(void* addr, u32 size);                                    // DCStoreRange
+extern s32 fn_80053048(s32 chan, u32 addr, CARDCallback callback);                // __CARDEraseSector
+extern void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv); // __CARDCheckSum
 
 typedef struct CARDDir {
     /* 0x00 */ u8 gameName[4];
@@ -1193,6 +1212,20 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][3] = 1.0f;
 }
 
+BOOL fn_80047DAC(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xE1000000 | subcmd;
+    regs[3] = offset >> 2;
+    regs[4] = length;
+    regs[7] = 1;
+    OSCreateAlarm(&AlarmForTimeout_804B5878);
+    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    return TRUE;
+}
+
 BOOL fn_80047E44(u32 subcmd, DVDLowCallback callback) {
     volatile u32* regs = (volatile u32*)0xCC006000;
 
@@ -1243,8 +1276,8 @@ DVDLowCallback fn_8004803C(void) {
     DVDLowCallback old;
 
     ((volatile u32*)0xCC006000)[1] = 0;
-    WaitingCoverClose_8053A4BC = FALSE;
     old = Callback_8053A4A8;
+    WaitingCoverClose_8053A4BC = FALSE;
     Callback_8053A4A8 = NULL;
     return old;
 }

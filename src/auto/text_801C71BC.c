@@ -53,7 +53,12 @@ s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801C71BC(UnkActor* self);
 }
 
-static inline u8 RingIndex_getIndex(RingIndex* self) {
+/* random integer in [-range, range] */
+static inline s32 getRandomAround(s32 range) {
+    return fn_801CD664(range * 2 + 1) - range;
+}
+
+static inline s32 RingIndex_getIndex(RingIndex* self) {
     return self->index;
 }
 

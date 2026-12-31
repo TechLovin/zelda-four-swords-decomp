@@ -1490,6 +1490,18 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AA67C(J2DTevBlock4* self, JUTFont* font) {
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag &= 0x7F;
+    return true;
+}
+
 extern "C" bool fn_800AA6FC(J2DTevBlock4* self, u32 index, const ResTLUT* tlut) {
     if (index >= 4) {
         return false;

@@ -859,6 +859,24 @@ void fn_8042CFF0(u8 tabIndex) {
     h->maxCode[17] = 0xFFFFF;
 }
 
+void fn_8042D0E0(void) {
+    u8 si;
+    u16 p;
+    u16 code;
+
+    p = 0;
+    code = 0;
+    si = lbl_8053AE3C[0];
+    while (lbl_8053AE3C[p]) {
+        while (lbl_8053AE3C[p] == si) {
+            lbl_8053AE40[p++] = code;
+            code++;
+        }
+        code <<= 1;
+        si++;
+    }
+}
+
 void fn_8042D144(void) {
     s32 p;
     s32 l;

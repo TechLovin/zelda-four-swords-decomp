@@ -24,3 +24,15 @@ typedef struct UnkScene {
 } UnkScene;
 
 UnkScene* fn_802D6A9C(void);
+
+void fn_801CD150(const Vec3f* src, Vec3f* dst) {
+    UnkScene* from = fn_802D6A9C();
+    UnkScene* to = fn_802D6A9C();
+    f32 x = to->unk_0xDC.left + (src->x - from->unk_0xCC.left);
+    f32 y = to->unk_0xDC.top + (src->y - from->unk_0xCC.top);
+    f32 z = src->z;
+
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}

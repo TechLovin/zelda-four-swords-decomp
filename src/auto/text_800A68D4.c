@@ -367,6 +367,13 @@ extern const J2DIndTevStageInfo lbl_80463264;  /* j2dDefaultIndTevStageInfo */
 extern const J2DTevOrder lbl_8053BAF8;         /* j2dDefaultTevOrderInfo */
 extern const J2DTevSwapModeTable lbl_8053BB24; /* j2dDefaultTevSwapModeTable */
 
+/* J2DTevOrder::setTevOrderInfo(const J2DTevOrderInfo&) */
+static inline void J2DTevOrder_setTevOrderInfo(J2DTevOrder* self, const J2DTevOrder* info) {
+    self->mTexCoordID = info->mTexCoordID;
+    self->mTexMapID = info->mTexMapID;
+    self->mColorChannelID = info->mColorChannelID;
+}
+
 extern void* lbl_80499ED0[]; /* J2DTevBlock1's vtable */
 extern void* lbl_80499F8C[]; /* J2DTevBlock's vtable */
 

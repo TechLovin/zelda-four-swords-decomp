@@ -24,3 +24,8 @@ void fn_8037A708(void* arg0);
 void fn_80139958(void) {
     fn_8037A708(lbl_8053AD68);
 }
+
+s32 fn_8013997C(s32 arg0) {
+    return (lbl_8053AAF8->unk_0x83 >> (arg0 * 2)) & 3;
+}
+

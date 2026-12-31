@@ -4,16 +4,35 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor_802E4D20 UnkActor_802E4D20;
-
-typedef struct UnkVtable_802E4D20 {
-    /* 0x00 */ u8 pad_0x0[0x54];
-    /* 0x54 */ void (*unk_0x54)(UnkActor_802E4D20* self);
-} UnkVtable_802E4D20;
-
-struct UnkActor_802E4D20 {
-    /* 0x00 */ UnkVtable_802E4D20* vtable;
+#pragma cplusplus on
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
 };
 
-extern void fn_801F35AC(UnkActor_802E4D20* self);
+extern "C" void fn_801F35AC(UnkActor* self);
 
+extern "C" void fn_802E4D20(UnkActor* self) {
+    self->unkVirtual_0x54();
+    fn_801F35AC(self);
+}
+#pragma cplusplus reset

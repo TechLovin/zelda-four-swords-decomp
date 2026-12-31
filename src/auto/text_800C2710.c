@@ -788,13 +788,38 @@ typedef struct J3DMaterial {
 extern void* lbl_8049A4A0[];     /* J3DMaterial vtable */
 
 /* Shared by the joints, the shapes and the materials' and textures' tables */
+typedef struct J3DDrawMtxData {
+    /* 0x0 */ u16 mEntryNum;
+    /* 0x2 */ u16 mDrawFullWgtMtxNum;
+    /* 0x4 */ u8* mDrawMtxFlag;
+    /* 0x8 */ u16* mDrawMtxIndex;
+} J3DDrawMtxData; /* size = 0xC */
+
+typedef struct J3DJointTree {
+    /* 0x00 */ u8 unk_0x00[0x18];
+    /* 0x18 */ J3DJoint** mJointNodePointer;
+    /* 0x1C */ u16 mJointNum;
+    /* 0x1E */ u16 mWEvlpMtxNum;
+    /* 0x20 */ u8* mWEvlpMixMtxNum;
+    /* 0x24 */ u16* mWEvlpMixMtxIndex;
+    /* 0x28 */ f32* mWEvlpMixWeight;
+    /* 0x2C */ Mtx* mInvJointMtx;
+    /* 0x30 */ u16* mWEvlpImportantMtxIdx;
+    /* 0x34 */ J3DDrawMtxData mDrawMtxData;
+    /* 0x40 */ u8 unk_0x40[0x4];
+    /* 0x44 */ JUTNameTab* mJointName;
+} J3DJointTree; /* size = 0x48 */
+
+#pragma cplusplus on
 typedef struct J3DModelData {
-    /* 0x00 */ u8 unk_0x00[0x28];
-    /* 0x28 */ J3DJoint** mJointNodePointer;
-    /* 0x2C */ u16 mJointNum;
-    /* 0x30 */ u8 unk_0x30[0x24];
-    /* 0x54 */ JUTNameTab* mJointName;
+    J3DJointTree& getJointTree() { return mJointTree; }
+    J3DDrawMtxData* getDrawMtxData() { return &mJointTree.mDrawMtxData; }
+    u16 getJointNum() const { return mJointTree.mJointNum; }
+
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ J3DJointTree mJointTree;
 } J3DModelData; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 typedef struct J3DMaterialTable {
     /* 0x00 */ u8 unk_0x00[0x4];

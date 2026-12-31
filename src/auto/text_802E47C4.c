@@ -18,10 +18,6 @@ public:
     /* 0x28 */ virtual void unk_vfunc_0x28();
     /* 0x2C */ virtual void unk_vfunc_0x2C();
     /* 0x30 */ virtual ~UnkClass_802E47C4_230();
-
-    /* 0x00 */ u32 unk_0x00;
-    /* 0x04 */ u32 unk_0x04;
-    /* 0x08 vtable */
 };
 
 struct UnkStruct_802E47C4 {

@@ -85,6 +85,23 @@ struct J2DTevBlock16 {
 };
 #pragma cplusplus reset
 
+typedef struct J2DTevBlock4 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u16 mTexNo[4];
+    /* 0x0C */ u16 mFontNo;
+    /* 0x0E */ u8 unk_0x0E[0x8C - 0x0E];
+    /* 0x8C */ JUTTexture* mTexture[4];
+    /* 0x9C */ JUTFont* mFont;
+    /* 0xA0 */ JUTPalette* mPalette[4];
+    /* 0xB0 */ u8 mUndeleteFlag;
+} J2DTevBlock4;
+
+typedef struct J2DTevBlock2 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u16 mTexNo[2];
+    /* 0x08 */ u16 mFontNo;
+} J2DTevBlock2;
+
 s32 fn_800A717C(void) {
     return 0;
 }

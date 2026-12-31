@@ -69,17 +69,14 @@ void fn_8005DCC8(void* tlutObj, const void* lut, GXTlutFmt format, u16 numEntrie
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj);
 
-static inline void* getTimg(const char* name) {
-    return lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+static inline ResTIMG* getTimg(const char* name) {
+    return (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
 }
 }
 
-extern "C" const f32 lbl_8053EF58; /* 0.125f */
-extern "C" const f32 lbl_8053EF5C; /* 0.01f */
-extern "C" const f32 lbl_8053EF60; /* 1.0f */
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
-    ResTIMG* timg = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
-    bool mipmap = timg->mipmapEnabled > 0;
+    struct ResTIMG* timg = getTimg(name);
+    u8 mipmap = timg->mipmapEnabled != 0;
     u8* image = (u8*)timg;
 
     image += timg->imageOffset ? timg->imageOffset : 0x20;

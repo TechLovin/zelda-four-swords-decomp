@@ -4242,6 +4242,9 @@ BOOL fn_8004853C(DVDFileInfo* fileInfo) {
     return TRUE;
 }
 
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(1)
 u32 fn_80048560(u32 entry, char* path, u32 maxlen) {
     char* name;
     u32 loc;
@@ -4262,7 +4265,7 @@ u32 fn_80048560(u32 entry, char* path, u32 maxlen) {
 
     return loc;
 }
-
+#pragma pop
 BOOL fn_800486C0(char* path, u32 maxlen) {
     return DVDConvertEntrynumToPath(lbl_8053A4F8, path, maxlen);
 }
@@ -5246,6 +5249,45 @@ void cb(s32 result, DVDCommandBlock* block) {
         DVDReset();
         DVDReadDiskID(block, idTmp_8053A560, cb);
     }
+}
+
+s32 DVDGetDriveStatus(void);
+extern u8 bb2Buf_804B5998[ROUND_UP_32(sizeof(DVDBB2)) + 31];
+void __fstLoad(void) {
+    OSBootInfo* bootInfo;
+    DVDDiskID* id;
+    u8 idTmpBuf[sizeof(DVDDiskID) + 31];
+    s32 state;
+    void* arenaHi;
+    static DVDCommandBlock block;
+
+    arenaHi = (void*)OSGetArenaHi();
+    bootInfo = (OSBootInfo*)0x80000000;
+    idTmp_8053A560 = (DVDDiskID*)ROUND_UP_32(idTmpBuf);
+    bb2_8053A55C = (DVDBB2*)ROUND_UP_32(bb2Buf_804B5998);
+
+    DVDReset();
+    DVDReadDiskID(&block, idTmp_8053A560, cb);
+    while (TRUE) {
+        state = DVDGetDriveStatus();
+        if (state == 0) {
+            break;
+        }
+    }
+
+    bootInfo->FSTLocation = bb2_8053A55C->FSTAddress;
+    bootInfo->FSTMaxLength = bb2_8053A55C->FSTMaxLength;
+    id = &bootInfo->DVDDiskID;
+    memcpy(id, idTmp_8053A560, sizeof(DVDDiskID));
+
+    OSReport("\n");
+    OSReport("  Game Name ... %c%c%c%c\n", id->gameName[0], id->gameName[1], id->gameName[2], id->gameName[3]);
+    OSReport("  Company ..... %c%c\n", id->company[0], id->company[1]);
+    OSReport("  Disk # ...... %d\n", id->diskNumber);
+    OSReport("  Game ver .... %d\n", id->gameVersion);
+    OSReport("  Streaming ... %s\n", (bootInfo->DVDDiskID.streaming == 0) ? "OFF" : "ON");
+    OSReport("\n");
+    OSSetArenaHi((s32)bb2_8053A55C->FSTAddress);
 }
 
 extern void DVDLowReset(void);
@@ -6830,6 +6872,29 @@ BOOL fn_80053518(BOOL final) {
         }
     }
     return TRUE;
+}
+
+u32 fn_80053568(u32 data) {
+    u32 wk;
+    u32 i;
+    u32 k = 0;
+    u32 j = 1;
+
+    wk = 0;
+    for (i = 0; i < 32; i++) {
+        if (i > 15) {
+            if (i == 31) {
+                wk |= (data & (1 << 31)) >> 31;
+            } else {
+                wk |= (data & (1 << i)) >> j;
+                j += 2;
+            }
+        } else {
+            wk |= (data & (1 << i)) << (31 - i - k);
+            k++;
+        }
+    }
+    return wk;
 }
 
 #pragma dont_inline on
@@ -10877,7 +10942,7 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
 #pragma dont_inline on
 s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply, BOOL read) {
     CommandAccessFileRequest request;
-    u32 length;
+    s32 length;
     u32 position;
     BOOL done;
     TRKBuffer* replyBuffer;
@@ -10902,16 +10967,8 @@ s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply,
 
         length = *count - position > TRK_FILE_CHUNK_SIZE ? TRK_FILE_CHUNK_SIZE : *count - position;
 
-        if (read) {
-            request.commandID = DSMSG_ReadFile;
-        } else {
-            request.commandID = DSMSG_WriteFile;
-        }
-        if (read) {
-            request.length = sizeof(CommandAccessFileRequest);
-        } else {
-            request.length = length + sizeof(CommandAccessFileRequest);
-        }
+        request.commandID = read ? (u8)DSMSG_ReadFile : (u8)DSMSG_WriteFile;
+        request.length = read ? sizeof(CommandAccessFileRequest) : length + sizeof(CommandAccessFileRequest);
         request.handle = handle;
         request.dataLength = length;
 
@@ -11107,6 +11164,61 @@ void TRKTargetSetStopped(BOOL stopped) {
 BOOL TRKTargetStopped(void) {
     return gTRKState.stopped;
 }
+
+#pragma dont_inline on
+s32 TRKTargetSupportRequest(void) {
+    TRKEvent event;
+    s32 ioResult;
+    u32 position;
+    u32* length;
+    s32 error;
+    s32 commandID;
+
+    commandID = gTRKCPUState.gpr[3];
+    if (commandID != DSMSG_ReadFile && commandID != DSMSG_WriteFile && commandID != DSMSG_OpenFile &&
+        commandID != DSMSG_CloseFile && commandID != DSMSG_PositionFile) {
+        fn_80060CA4(&event, NUBEVENT_Exception);
+        fn_80060CBC(&event);
+        return 0;
+    }
+
+    if (commandID == DSMSG_OpenFile) {
+        error = fn_80062FE4((const char*)gTRKCPUState.gpr[4], gTRKCPUState.gpr[5], (u32*)gTRKCPUState.gpr[6], &ioResult);
+        if (ioResult == 0 && error != 0) {
+            ioResult = 1;
+        }
+        gTRKCPUState.gpr[3] = ioResult;
+    } else if (commandID == DSMSG_CloseFile) {
+        error = fn_80062EFC(gTRKCPUState.gpr[4], &ioResult);
+        if (ioResult == 0 && error != 0) {
+            ioResult = 1;
+        }
+        gTRKCPUState.gpr[3] = ioResult;
+    } else if (commandID == DSMSG_PositionFile) {
+        position = *(u32*)gTRKCPUState.gpr[5];
+        error = fn_80062DEC(gTRKCPUState.gpr[4], &position, gTRKCPUState.gpr[6], &ioResult);
+        if (ioResult == 0 && error != 0) {
+            ioResult = 1;
+        }
+        gTRKCPUState.gpr[3] = ioResult;
+        *(u32*)gTRKCPUState.gpr[5] = position;
+    } else {
+        length = (u32*)gTRKCPUState.gpr[5];
+        error = fn_800632E0(gTRKCPUState.gpr[4], (void*)gTRKCPUState.gpr[6], length, (void*)&ioResult, TRUE,
+                            commandID == DSMSG_ReadFile);
+        if (ioResult == 0 && error != 0) {
+            ioResult = 1;
+        }
+        gTRKCPUState.gpr[3] = ioResult;
+        if (commandID == DSMSG_ReadFile) {
+            fn_800635B0((void*)gTRKCPUState.gpr[6], *length);
+        }
+    }
+
+    gTRKCPUState.pc += 4;
+    return error;
+}
+#pragma dont_inline reset
 
 u32 fn_80063D88(void) {
     return gTRKCPUState.pc;

@@ -202,6 +202,15 @@ void* fn_804285F4(MovieOpenThread* self, void* param) {
     return NULL;
 }
 
+OSMessage fn_80429850(void) {
+    OSMessage textureSet;
+
+    if (fn_80042FE4(&lbl_8052AD00, &textureSet, 0) == TRUE) {
+        return textureSet;
+    }
+    return NULL;
+}
+
 void fn_80429DE0(void) {
 
 }

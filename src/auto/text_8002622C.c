@@ -32,6 +32,14 @@ typedef struct JAISoundParamsMove {
 extern u8 lbl_80491808[];           /* JAISoundInfo vtable */
 extern JAISoundInfo* lbl_8053A294;  /* JAISoundInfo global instance */
 
+/* JAISoundStarter (name inferred from JAudio2's file order): abstract, one global instance */
+typedef struct JAISoundStarter {
+    /* 0x0 */ void* vtable;
+} JAISoundStarter;
+
+extern u8 lbl_80491830[];             /* JAISoundStarter vtable */
+extern JAISoundStarter* lbl_8053A2A0; /* JAISoundStarter global instance */
+
 void dtor_80084580(void* ptr); /* operator delete */
 
 static inline void JAISoundParamTransition_set(JAISoundParamTransition* self, f32 target, f32 start, u32 count) {

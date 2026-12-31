@@ -36,3 +36,33 @@ static inline u8 UnkPlayer_isState33Or34(UnkPlayer* player) {
     }
     return FALSE;
 }
+
+void fn_80270DDC(UnkPlayer* player, s32 amount, u8 arg2) {
+    s32 old;
+
+    if (player->unk_0xD35 != 0) {
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x7F == 0 && (lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4))) {
+        if (player->unk_0xBFC <= 0 || UnkPlayer_isState33Or34(player)) {
+            return;
+        }
+    }
+    /* hangs if the value can't be changed */
+    old = player->unk_0xBFC;
+    player->unk_0xBFC = old + 1;
+    if (player->unk_0xBFC == old) {
+        while (TRUE) {
+        }
+    }
+    player->unk_0xBFC = old;
+    if (fn_80240808(player)) {
+        player->unk_0xBFC = fn_802376D8(fn_80240644(player));
+    } else {
+        player->unk_0xBFC += amount;
+    }
+    if (player->unk_0xBFC > player->unk_0xBF8) {
+        player->unk_0xBFC = player->unk_0xBF8;
+    }
+    player->unk_0xD35 = arg2;
+}

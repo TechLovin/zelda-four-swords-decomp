@@ -427,8 +427,8 @@ struct J2DTevBlock16 : public J2DTevBlock {
     /* 0x128 */ J2DTevSwapModeTable mTevSwapModeTable[4];
     /* 0x12C */ J2DIndTevStage mIndTevStage[16];
     /* 0x16C */ JUTTexture* mTexture[8];
-    /* 0x18C */ JUTFont* mFont;
-    /* 0x190 */ JUTPalette* mPalette[8];
+    /* 0x18C */ JUTPalette* mPalette[8];
+    /* 0x1AC */ JUTFont* mFont;
     /* 0x1B0 */ u8 mUndeleteFlag;
 };
 

@@ -240,6 +240,16 @@ static inline void JAISeqInner_init(JAISeqInner& inner) {
     inner.mSeqData.mOffset = 0;
 }
 
+/* JAISeqInner::JAISeqInner */
+static inline JAISeqInner* JAISeqInner_construct(JAISeqInner* inner) {
+    fn_80036188(&inner->mTrack);
+    inner->mTempoMgr.init();
+    inner->mParams.init();
+    inner->mSeqData.mBase = 0;
+    inner->mSeqData.mOffset = 0;
+    return inner;
+}
+
 /* JAISeq::releaseChildTracks_ (name inferred) */
 static inline void JAISeq_releaseChildTracks(JAISeq* self) {
     JASTrack* track;

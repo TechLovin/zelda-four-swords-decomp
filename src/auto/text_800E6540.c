@@ -310,6 +310,10 @@ void fn_800E6E60(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mClrKeyFrame = frame % maxFrm;
 }
 
+void fn_800E6ED0(void *arg0) {
+    M2C_FIELD(arg0, s16 *, 0x214) = 0;
+}
+
 void fn_800E6EDC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);

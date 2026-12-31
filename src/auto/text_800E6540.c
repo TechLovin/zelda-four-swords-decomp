@@ -220,7 +220,9 @@ typedef struct JPAExtraShape {
 } JPAExtraShape; // size 0x1C
 
 typedef struct JPAChildShapeData {
-    /* 0x00 */ u8 unk_0x0[0x3C];
+    /* 0x00 */ u8 unk_0x0[0x34];
+    /* 0x34 */ GXColor mPrmClr;
+    /* 0x38 */ GXColor mEnvClr;
     /* 0x3C */ f32 mTiming; // part of the parent's life after which it creates children
     /* 0x40 */ u8 unk_0x40[0x4];
     /* 0x44 */ u8 mStep;

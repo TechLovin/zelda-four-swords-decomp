@@ -48,7 +48,7 @@ extern s32 lbl_80506DD8[4];
 s32 fn_8022EA0C(s32 player);
 void fn_803068D0(UnkPacket_802F53F4* packet);
 
-static inline void setPlayerEntry(u32 player, s32 index, u8 arg2, u8 arg3, u8 arg4) {
+static inline void setPlayerEntry(u32 player, s32 index, s32 arg2, s32 arg3, s32 arg4) {
     lbl_80506DA8[player][index] = arg2;
     lbl_80506DB8[player][index] = arg3;
     lbl_80506DC8[player][index] = arg4;
@@ -72,9 +72,10 @@ void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packe
             }
             if (packet->unk_0x2.mFlags.mBuffer) {
                 for (i = 0; i < 4; i++) {
-                    s32 value1 = (((packet->unk_0x7 >> 4) & 0xF) >> i) & 1;
-                    s32 value2 = ((packet->unk_0x7 & 0xF) >> i) & 1;
-                    setPlayerEntry(player, i, (packet->unk_0x6 >> (i * 2)) & 3, value1, value2);
+                    u8 pairs = packet->unk_0x6;
+                    u8 high = packet->unk_0x7 >> 4;
+                    u8 low = packet->unk_0x7 & 0xF;
+                    setPlayerEntry(player, i, (pairs >> (i * 2)) & 3, (high >> i) & 1, (low >> i) & 1);
                 }
             }
         }

@@ -76,3 +76,9 @@ void fn_800838F4(void* ptr, JKRHeap* heap);
 void fn_80087010(void* list, void* link);
 void fn_80087298(void* list, void* link);
 u8 fn_8007A398(JKRAramArchive* self, s32 entryNum);
+
+JKRAramArchive* fn_80079EFC(JKRAramArchive* self) {
+    fn_8007BC30(self);
+    self->vtbl = lbl_80498BB0;
+    return self;
+}

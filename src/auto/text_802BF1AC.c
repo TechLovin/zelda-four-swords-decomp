@@ -19,3 +19,11 @@ public:
     /* 0x234 */ s32 unk_0x234;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802BF1AC(UnkActor* self) {
+    self->unk_0x234 = self->unk_0x90 & 0x1F;
+    self->unk_0x230 = 0;
+    self->unkVirtual_0x14();
+}
+#pragma cplusplus reset

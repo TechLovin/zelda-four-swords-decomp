@@ -166,6 +166,25 @@ struct OSThread {
 
 extern volatile u32 RunQueueBits_8053A488;
 extern volatile BOOL RunQueueHint_8053A48C;
+extern OSThreadQueue RunQueue_804B4E18[32];
+
+static inline void SetRun(OSThread* thread) {
+    OSThread* prev;
+
+    thread->queue = &RunQueue_804B4E18[thread->priority];
+    prev = thread->queue->tail;
+    if (prev == NULL) {
+        thread->queue->head = thread;
+    } else {
+        prev->link.next = thread;
+    }
+    thread->link.prev = prev;
+    thread->link.next = NULL;
+    thread->queue->tail = thread;
+    RunQueueBits_8053A488 |= 1 << (31 - thread->priority);
+    RunQueueHint_8053A48C = TRUE;
+}
+
 extern OSThread* fn_80045378(OSThread* thread, s32 priority); // SetEffectivePriority
 extern OSThread* SelectThread(BOOL yield);
 

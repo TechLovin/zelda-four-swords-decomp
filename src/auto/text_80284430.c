@@ -24,3 +24,11 @@ extern const f32 lbl_80540384;
 
 void fn_8024F0E8(UnkActor* actor, s32 arg1);
 
+void fn_80284430(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x458 = 0;
+    actor->unk_0x344.x = lbl_80540360;
+    actor->unk_0x344.y = lbl_80540360;
+    actor->unk_0x344.z = lbl_80540384;
+    fn_8024F0E8(actor, 0x2002F);
+}

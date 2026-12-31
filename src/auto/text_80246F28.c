@@ -62,11 +62,8 @@ static inline BOOL isFollowing(s32 index, s32 leader) {
     return leader == fn_8022F3DC(index);
 }
 
-static inline BOOL isInGroup(UnkPlayer* player, s32 index) {
-    if (player->unk_0xD60 >= 0) {
-        return isFollowing(index, player->unk_0xD60);
-    }
-    return isFollowing(index, player->unk_0x4);
+static inline BOOL hasSameLeader(UnkPlayer* player, s32 index) {
+    return isFollowing(index, player->unk_0xD60);
 }
 
 static inline s32 getGroupSize(UnkPlayer* player) {

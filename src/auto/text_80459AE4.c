@@ -81,3 +81,8 @@ void fn_8045A080(UnkStruct_8053AF80* self) {
     self->unk_0x0C = lbl_80543EB0;
     self->unk_0x10 = lbl_80543EB0;
 }
+
+u8 fn_8045A0D8(void) {
+    return lbl_8053AAF8->unk_0x96;
+}
+

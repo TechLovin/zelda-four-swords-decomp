@@ -1974,10 +1974,43 @@ typedef struct J3DTextureBlock {
     /* 0x10 */ u32 mNameTabOffset;
 } J3DTextureBlock;
 
+#pragma cplusplus on
+typedef struct J3DJointInitData {
+    /* 0x00 */ u16 mKind;
+    /* 0x02 */ u8 mScaleCompensate;
+    /* 0x04 */ J3DTransformInfo mTransformInfo;
+    /* 0x24 */ f32 mBoundingSphereRadius;
+    /* 0x28 */ Vec3f mMin;
+    /* 0x34 */ Vec3f mMax;
+} J3DJointInitData; /* size = 0x40 */
+
 typedef struct J3DJointFactory {
-    /* 0x0 */ void* mJointInitData;
+    u16 getKind(int idx) const { return mJointInitData[mIndexTable[idx]].mKind; }
+    u8 getScaleCompensate(int idx) const { return mJointInitData[mIndexTable[idx]].mScaleCompensate; }
+    const J3DTransformInfo& getTransformInfo(int idx) const { return mJointInitData[mIndexTable[idx]].mTransformInfo; }
+    f32 getRadius(int idx) const { return mJointInitData[mIndexTable[idx]].mBoundingSphereRadius; }
+    const Vec3f& getMin(int idx) const { return mJointInitData[mIndexTable[idx]].mMin; }
+    const Vec3f& getMax(int idx) const { return mJointInitData[mIndexTable[idx]].mMax; }
+
+    /* 0x0 */ J3DJointInitData* mJointInitData;
     /* 0x4 */ u16* mIndexTable;
 } J3DJointFactory; /* size = 0x8 */
+
+typedef struct SVec {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+    /* 0x4 */ s16 z;
+} SVec;
+
+/* J3DTransformInfo::operator=, with x and y of the vectors as paired singles */
+static inline void J3DTransformInfo_copy(J3DTransformInfo& __restrict dst, const J3DTransformInfo& __restrict src) {
+    *(__vec2x32float__*)&dst.mScale.x = *(const __vec2x32float__*)&src.mScale.x;
+    dst.mScale.z = src.mScale.z;
+    *(SVec*)dst.mRotation = *(const SVec*)src.mRotation;
+    *(__vec2x32float__*)&dst.mTranslate.x = *(const __vec2x32float__*)&src.mTranslate.x;
+    dst.mTranslate.z = src.mTranslate.z;
+}
+#pragma cplusplus reset
 
 void* fn_80084370(u32 size);                                                           /* operator new */
 void* fn_80084478(u32 size);                                                           /* operator new[] */

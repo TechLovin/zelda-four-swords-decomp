@@ -248,14 +248,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
-    return self->mActors[index];
-}
-
-static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
-    return self->mCount;
-}
-
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
         return TRUE;
@@ -679,28 +671,24 @@ u8 fn_802DA000(void) {
 }
 
 u8 fn_802DA630(UnkStruct_802D9FBC* self) {
-    s32 i;
-    s32 count;
-    f32 offset;
-    Vec3f pos;
-    u8 busy = lbl_8053AB10->unk_0x24->unk_0x1E8;
+    u8 busy = fn_802DA000();
 
-    if (busy == 0) {
-        if (self->unk_0x2C > 0) {
-            offset = lbl_80541160;
-        } else {
-            offset = lbl_80541164;
-        }
+    if (!busy) {
+        f32 offset = self->unk_0x2C > 0 ? lbl_80541160 : lbl_80541164;
+        Vec3f pos;
+        s32 count;
+        s32 i;
+
         for (i = 0; i < 4; i++) {
             Vec3f_copy(&pos, fn_8023E724(i));
             pos.x += offset;
             fn_80230498(i, &pos, fn_8023CBC0(i), 0xFF, -0x80, -0x80, 1);
         }
-        count = ((UnkActorManager*)fn_801F856C())->mCount;
+        count = getCount(fn_801F856C());
         for (i = 0; i < count; i++) {
-            UnkActor* actor = ((UnkActorManager*)fn_801F856C())->mActors[i];
+            UnkActor_802D6D70* actor = fn_801F856C()->mActors[i];
 
-            if (actor != NULL && actor->mId == 'OSIN' && actor->unk_0x230 == 2) {
+            if (actor != NULL && actor->mType == 'OSIN' && actor->unk_0x230 == 2) {
                 Vec3f_copy(&pos, &actor->mPos);
                 pos.x += offset;
                 Vec3f_copy(&actor->mPos, &pos);
@@ -719,8 +707,6 @@ void fn_8037AE30(void* self);
 void fn_8038D454(void);
 u8 fn_802DEDFC(s32* direction);
 void fn_802DA788(UnkStruct_802D9FBC* arg0) {
-    s32 i;
-
     if (arg0->unk_0x14 < arg0->unk_0x1C) {
         arg0->unk_0x2C = 1;
         arg0->unk_0x30 = 0;
@@ -729,14 +715,17 @@ void fn_802DA788(UnkStruct_802D9FBC* arg0) {
         arg0->unk_0x30 = 0;
     }
     if (fn_802DEDFC(&arg0->unk_0x2C)) {
+        s32 i;
+
         fn_8038D454();
         fn_801F7CAC(fn_801F856C());
         fn_801F6204(fn_801F856C(), 0);
         fn_80308D0C();
         fn_802D782C(arg0, 0);
         fn_8013C8CC(fn_8013C824());
-        arg0->unk_0xC9 = 0;
-        for (i = 0; i < 4; i++) {
+        i = 0;
+        arg0->unk_0xC9 = i;
+        for (; i < 4; i++) {
             Vec3f pos;
 
             pos.x = lbl_8046E148[i].x;

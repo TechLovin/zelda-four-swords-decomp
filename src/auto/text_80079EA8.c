@@ -419,6 +419,8 @@ JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap*
     return block;
 }
 
+/* fn_8007AC2C (JKRAramBlock) is in another file in the original, so it isn't inlined here. Remove once this file is
+   split at this function. */
 #pragma dont_inline on
 JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size) {
     JKRAramBlock* block;

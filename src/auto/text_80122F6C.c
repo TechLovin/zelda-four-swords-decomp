@@ -67,9 +67,6 @@ public:
     /* 0xC4 */ virtual u8 unkVirtual_0xC4();
 };
 
-static inline f32 getHalfSpread(f32 count) {
-    return lbl_8053C9C4 * count - lbl_8053C9C4;
-}
 
 #pragma cplusplus reset
 
@@ -81,9 +78,8 @@ extern "C" void fn_80122F6C(UnkObject* self, f32* outX, f32* outY, s32* directio
         offset = lbl_8053C9BC;
     }
 
-    f32 last = fn_8022E970(*direction) - 1;
-    f32 half = lbl_8053C9C4;
-    f32 spread = half * last - half;
+    s32 count = fn_8022E970(*direction);
+    f32 spread = (count - 1) / 2.0f - 0.5f;
 
     switch (fn_80230CFC(*direction)) {
         case 0:

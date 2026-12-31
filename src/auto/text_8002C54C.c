@@ -164,6 +164,24 @@ void fn_80039C00(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);  // DsetupTa
 BOOL fn_8002CF5C(u8 index, s16* buffer, JASDspFxlineConfig* config); // JASDsp::setFXLine
 void fn_8002D434(JASDspTChannel* self);                              // JASDsp::TChannel::initFilter
 
+extern const u16 lbl_80491958[]; // JASDsp::SEND_TABLE
+
+#pragma cplusplus on
+extern "C" {
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+}
+
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+#pragma cplusplus reset
+
 void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;
@@ -425,6 +443,48 @@ void fn_8002D1C0(JASDspTChannel* self) {
 
 BOOL fn_8002D1CC(JASDspTChannel* self) {
     return self->mIsFinished != 0;
+}
+
+void fn_8002D1E0(JASDspTChannel* self, const JASWaveInfo* info, u32 address, u32 startSample) {
+    s32 i;
+
+    self->unk_0x118 = address;
+    self->unk_0x64 = lbl_8053B124[info->unk_0x00];
+    self->unk_0x100 = lbl_8053B12C[info->unk_0x00];
+    self->unk_0x68 = 0;
+    if (self->unk_0x100 >= 4) {
+        self->unk_0x11C = info->unk_0x1C;
+        self->unk_0x102 = info->unk_0x10;
+        if (self->unk_0x102 != 0) {
+            if (startSample == 1) {
+                startSample = info->unk_0x14;
+            }
+            self->unk_0x110 = info->unk_0x14;
+            self->unk_0x114 = info->unk_0x18;
+            self->unk_0x104 = info->unk_0x20;
+            self->unk_0x106 = info->unk_0x22;
+        } else {
+            self->unk_0x114 = self->unk_0x11C;
+        }
+        if (startSample != 0 && self->unk_0x114 > startSample) {
+            switch (info->unk_0x00) {
+            case 0:
+            case 1:
+                self->unk_0x68 = startSample;
+                self->unk_0x118 += startSample * self->unk_0x100 >> 4;
+                self->unk_0x110 -= startSample;
+                self->unk_0x114 -= startSample;
+                break;
+            case 2:
+            case 3:
+                self->unk_0x68 = startSample;
+                break;
+            }
+        }
+        for (i = 0; i < 16; i++) {
+            self->unk_0xB0[i] = 0;
+        }
+    }
 }
 
 void fn_8002D330(JASDspTChannel* self, u16 param) {

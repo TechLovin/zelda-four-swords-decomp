@@ -1843,6 +1843,57 @@ extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 i
 /* J2DPictureEx::getBlackWhite */
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
 
+/* J2DPictureEx::setBlack */
+extern "C" bool fn_800B4C20(J2DPictureEx* self, JUTColor black) {
+    JUTColor oldBlack;
+    JUTColor white;
+
+    if (!fn_800B5184(self, &oldBlack, &white)) {
+        return false;
+    }
+    return self->setBlackWhite(black, white);
+}
+
+/* J2DPictureEx::setWhite */
+extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
+    JUTColor black;
+    JUTColor oldWhite;
+
+    if (!fn_800B5184(self, &black, &oldWhite)) {
+        return false;
+    }
+    return self->setBlackWhite(black, white);
+}
+
+/* J2DPictureEx::isSetBlackWhite */
+extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white) {
+    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
+        return true;
+    }
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    self->mMaterial->mTevBlock->getTevStageNum();
+    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
+    if (maxStage == 16) {
+        return true;
+    }
+    if (maxStage == 1) {
+        return false;
+    }
+    u8 stageNum = texGenNum == 1 ? 2 : texGenNum + 2;
+    return maxStage >= stageNum;
+}
+
+/* J2DPictureEx::getBlack */
+extern "C" JUTColor fn_800B5424(const J2DPictureEx* self) {
+    JUTColor black;
+    JUTColor white;
+
+    if (!fn_800B5184(self, &black, &white)) {
+        return JUTColor(0);
+    }
+    return black;
+}
+
 /* J2DPictureEx::getWhite */
 extern "C" JUTColor fn_800B5484(const J2DPictureEx* self) {
     JUTColor black;

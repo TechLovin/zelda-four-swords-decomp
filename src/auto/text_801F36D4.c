@@ -41,12 +41,14 @@ u8 fn_801F36D4(UnkStruct_801F36D4* self, s32 arg1) {
     return result;
 }
 
-u8 fn_801F3708(UnkStruct_801F36D4* self, const UnkVec_801F36D4* pos) {
+u8 fn_801F3708(UnkStruct_801F36D4* __restrict self, const UnkVec_801F36D4* __restrict pos) {
     BOOL result = FALSE;
 
     if (self->unk_0xC4 != 0) {
         self->unk_0xC4 = 0;
-        self->unk_0x3C = *pos;
+        self->unk_0x3C.x = pos->x;
+        self->unk_0x3C.y = pos->y;
+        self->unk_0x3C.z = pos->z;
         result = TRUE;
     }
     return result;

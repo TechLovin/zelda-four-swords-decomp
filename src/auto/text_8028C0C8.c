@@ -24,3 +24,11 @@ extern void* lbl_8053AC98;
 
 void fn_8029E928(void* self, const UnkVec2_80226AE0* pos, s32 layer, s32 tile);
 
+void fn_8028C0C8(UnkStruct_8028C0C8* self) {
+    self->mPos.x = ((s32)self->mPos.x + 4) / 8 * 8;
+    self->mPos.y = ((s32)self->mPos.y + 4) / 8 * 8;
+    if ((self->unk_0x90 & 3) == 0) {
+        fn_8029E928(lbl_8053AC98, &self->mPos, self->mLayer, 0x20);
+    }
+    self->unk_0x11C = 0;
+}

@@ -94,17 +94,6 @@ struct UnkStruct_80529CA0 {
         fn_80043644(&mMutex);
         fn_80042F1C(&mMessageQueue, 0, OS_MESSAGE_NOBLOCK);
     }
-
-    /* Takes the first job out of the queue */
-    bool pop(void** job) {
-        UnkStruct_80401FA0* first = mHead;
-        *job = first;
-        if (first != 0) {
-            remove(first);
-            return true;
-        }
-        return false;
-    }
 }; // size 0x44
 
 extern "C" void* fn_80402054(void* param) {

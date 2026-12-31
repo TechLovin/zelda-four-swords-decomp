@@ -26,3 +26,35 @@ extern const f32 lbl_8053EF7C; /* 0.0f */
 s32 fn_8023B2B0(s32 playerIndex);
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+BOOL fn_801CC730(s32 playerIndex, s32* outId, Vec3_801CC730* pos) {
+    s32 id;
+    BOOL result = FALSE;
+
+    if (outId != NULL) {
+        *outId = -1;
+    }
+    if (pos != NULL) {
+        pos->x = lbl_8053EF7C;
+        pos->y = lbl_8053EF7C;
+        pos->z = lbl_8053EF7C;
+    }
+    id = fn_8023B2B0(playerIndex);
+    if (id >= 0) {
+        UnkActor_801CC730* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL && actor->unk_0x11C != 0 && actor->mType == 'ARRW' && actor->unk_0x108 > 0) {
+            result = TRUE;
+            if (outId != NULL) {
+                *outId = id;
+            }
+            if (pos != NULL) {
+                pos->x = actor->mPos.x;
+                pos->y = actor->mPos.y;
+                pos->z = actor->mPos.z;
+            }
+            actor->unk_0x108 = 0;
+        }
+    }
+    return result;
+}

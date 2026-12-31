@@ -38,6 +38,11 @@ extern SinCosEntry lbl_8052EBC0[];
 #pragma cplusplus on
 struct TVec2f {
     TVec2f() {}
+    TVec2f& operator=(const TVec2f& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
 
     f32 x;
     f32 y;

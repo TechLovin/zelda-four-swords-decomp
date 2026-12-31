@@ -78,6 +78,10 @@ static inline UnkTarget_80209014* getChild(UnkActor_80209014* self, s32 index) {
     return (UnkTarget_80209014*)fn_801F666C(fn_801F856C(), self->mChildren[index].mId);
 }
 
+static inline BOOL isReady(UnkActor_80209014* self) {
+    return self->unkVirtual_0x34();
+}
+
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
 
@@ -91,14 +95,16 @@ static inline const UnkBox* getLayerBox(s32 layer) {
 
 #pragma cplusplus on
 extern "C" void fn_80209014(UnkActor_80209014* self) {
+    s32 i;
+
     fn_80207A60(self);
     switch (self->mState) {
     case 2:
         break;
     case 0:
         if ((self->unk_0x348 == 0 && self->mTimer >= self->unk_0x250) || self->unkVirtual_0x34()) {
-            for (s32 i = 0; i < 4; i++) {
-                UnkTarget_80209014* child = getChild(self, i);
+            for (i = 0; i < 4; i++) {
+                UnkTarget_80209014* child = (UnkTarget_80209014*)fn_801F666C(fn_801F856C(), self->mChildren[i].mId);
                 if (child != NULL) {
                     fn_8020B500(child);
                 }
@@ -108,19 +114,12 @@ extern "C" void fn_80209014(UnkActor_80209014* self) {
         }
         break;
     case 1: {
-        s32 layer = self->mLayer;
-        UnkScene* scene = fn_802D6A9C();
-        const UnkBox* box;
+        const UnkBox* box = getLayerBox(self->mLayer);
 
-        if (layer < 8) {
-            box = &scene->unk_0xCC;
-        } else {
-            box = &scene->unk_0xDC;
-        }
         if (self->mPos.x < box->left - lbl_8053F924 || self->mPos.x > lbl_8053F924 + box->right) {
             self->unk_0x11C = false;
-            for (s32 i = 0; i < 4; i++) {
-                UnkTarget_80209014* child = getChild(self, i);
+            for (i = 0; i < 4; i++) {
+                UnkTarget_80209014* child = (UnkTarget_80209014*)fn_801F666C(fn_801F856C(), self->mChildren[i].mId);
                 if (child != NULL) {
                     child->unk_0x11C = false;
                 }

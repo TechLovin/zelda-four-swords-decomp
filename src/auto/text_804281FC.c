@@ -24,3 +24,10 @@ u8 fn_804286A0(void);                                // is the movie ready to dr
 s32 fn_804288A0(const GXRenderModeObj* rmode, u32 x, u32 y, u32 polygonWidth, u32 polygonHeight);
 void fn_80428A88(void); // THPPlayerDrawDone
 
+void fn_804281FC(s32 x, s32 y, s32 width, s32 height) {
+    if (fn_804286A0()) {
+        fn_804288A0(fn_8042828C(fn_80428294()), lbl_8053AEA4 + x, lbl_8053AEA8 + y, lbl_8052BEC0.mXSize + width,
+                    lbl_8052BEC0.mYSize + height);
+        fn_80428A88();
+    }
+}

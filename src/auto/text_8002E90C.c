@@ -61,3 +61,24 @@ u32 fn_8002F26C(UnkStruct_8002F248* self) {
     return self->unk_0x28;
 }
 
+void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap) {
+    s32 freeSize;
+    void* bank;
+
+    if (heap == NULL) {
+        heap = lbl_8053A2C0;
+    }
+    freeSize = fn_80083A3C(heap);
+    bank = NULL;
+    switch (header->mVersion) {
+        case 0:
+            bank = fn_8002FB90(header, heap);
+            break;
+        case 1:
+            bank = fn_8002F34C(header, heap);
+            break;
+    }
+    lbl_8053A348 += freeSize - fn_80083A3C(heap);
+    return bank;
+}
+

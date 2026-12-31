@@ -1317,7 +1317,7 @@ void fn_800DE618(J3DTevBlock2* block, u32 idx, const u8* sel) {
     block->mTevKAlphaSel[idx] = *sel;
 }
 
-u8 fn_800DE628(J3DTevBlock2* block, u32 idx) {
+extern "C" u8 fn_800DE628(J3DTevBlock2* block, u32 idx) {
     return block->mTevKAlphaSel[idx];
 }
 

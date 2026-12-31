@@ -1,6 +1,34 @@
 /* Functions from 0x800DF700 to 0x800E2998, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkStruct_800DF9DC {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ s16 unk_0x4;
+    /* 0x06 */ s16 unk_0x6;
+    /* 0x08 */ s32 unk_0x8;
+    /* 0x0C */ s32 unk_0xC;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s16 unk_0x1C;
+} UnkStruct_800DF9DC;
+
+typedef struct UnkStruct_800DFA80 {
+    /* 0x0 */ s16 unk_0x0;
+    /* 0x2 */ s16 unk_0x2;
+    /* 0x4 */ s32 unk_0x4;
+} UnkStruct_800DFA80;
+
+typedef struct UnkStruct_800DFA98 {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ s16 unk_0x4;
+    /* 0x6 */ s16 unk_0x6;
+    /* 0x8 */ s32 unk_0x8;
+} UnkStruct_800DFA98;
+
+extern u8 lbl_8049AA28[];
+extern u8 lbl_8049BAB0[];
+
 void fn_800E27FC(void) {
 
 }

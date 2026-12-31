@@ -59,7 +59,7 @@ static inline s32 getRandomAround(s32 range) {
     return fn_801CD664(range * 2 + 1) - range;
 }
 
-static inline s32 RingIndex_getIndex(RingIndex* self) {
+static inline u8 RingIndex_getIndex(RingIndex* self) {
     return self->index;
 }
 
@@ -121,7 +121,7 @@ void fn_801C71BC(UnkActor* self) {
     self->flags &= ~0x100000;
     if ((self->flags & 0x2000000) || !UnkActor_checkRoute(self)) {
         fn_801C8B50(self);
-        self->unk_0x33C += fn_801CD664(0x4001) - 0x2000;
+        self->unk_0x33C += getRandomAround(0x2000);
         if (!(self->unk_0x524 & 0x40)) {
             fn_801C3B7C(self, 0x1C);
         }

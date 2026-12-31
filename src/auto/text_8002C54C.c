@@ -23,3 +23,15 @@ void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;
 }
+
+JASDSPChannel* fn_8002C55C(JASDSPChannel* self) {
+    self->mStatus = 1;
+    self->mPriority = -1;
+    self->mFlags = 0;
+    self->unk_0xC = 0;
+    self->mCallback = NULL;
+    self->mCallbackData = NULL;
+    self->mChannel = NULL;
+    return self;
+}
+

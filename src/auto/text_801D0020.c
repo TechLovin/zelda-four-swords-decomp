@@ -31,7 +31,8 @@ static inline f32 square(f32 x) {
 
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053EFC4) {
-        x = (f32)__frsqrte(x) * x;
+        f32 guess = __frsqrte(x);
+        x = guess * x;
     }
     return x;
 }
@@ -46,3 +47,70 @@ static inline f32 invSqrt(f32 x) {
     x = lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
     return x;
 }
+
+s32 fn_801D0020(UnkActor_801D0020* self, const Vec2f* pos, s32 player, u8 preferX) {
+    const Vec3f* target = &self->mPlayerPos[player];
+    f32 dx = __fabsf(target->x - pos->x);
+    f32 dy = __fabsf(target->y - pos->y);
+
+    if ((dx > dy && preferX == 0) || (dx >= dy && preferX == 1)) {
+        if (pos->x < target->x) {
+            return 0;
+        }
+        return 1;
+    }
+    if (pos->y < target->y) {
+        return 2;
+    }
+    return 3;
+}
+
+void fn_801D00B4(UnkActor_801D0020* self, s32 player, f32 maxSpeed, Vec2f* out) {
+    const Vec3f* target = &self->mPlayerPos[player];
+    f32 y = target->y - self->mPos.y;
+    f32 x = target->x - self->mPos.x;
+    f32 length = x * x + y * y;
+    f32 dx;
+    f32 dy;
+
+    if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
+        length = invSqrt(length);
+        x *= length;
+        y *= length;
+    }
+    dx = target->x - self->mPos.x;
+    dy = target->y - self->mPos.y;
+    out->x = x;
+    out->y = y;
+    length = fastSqrt(square(dx) + square(dy));
+    if (length < maxSpeed) {
+        maxSpeed = length;
+    }
+    out->x *= maxSpeed;
+    out->y *= maxSpeed;
+}
+
+void fn_801D01A0(UnkActor_801D0020* self, const Vec2f* target, Vec2f* out, f32 maxSpeed) {
+    f32 y = target->y - self->mPos.y;
+    f32 x = target->x - self->mPos.x;
+    f32 length = x * x + y * y;
+    f32 dx;
+    f32 dy;
+
+    if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
+        length = invSqrt(length);
+        x *= length;
+        y *= length;
+    }
+    dx = target->x - self->mPos.x;
+    dy = target->y - self->mPos.y;
+    out->x = x;
+    out->y = y;
+    length = fastSqrt(square(dx) + square(dy));
+    if (length < maxSpeed) {
+        maxSpeed = length;
+    }
+    out->x *= maxSpeed;
+    out->y *= maxSpeed;
+}
+

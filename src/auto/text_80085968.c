@@ -381,7 +381,7 @@ extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index) {
     return used != 0;
 }
 
-#pragma cplusplus on
+/* marks the unit as used */
 extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     if (index < 0 || index >= self->mUnitCount) {
         return;
@@ -392,8 +392,8 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
 
     bitmap[byte] = used | lbl_8053B770[index & 7];
 }
-#pragma cplusplus reset
 
+/* JKRUnitHeap::dump */
 extern "C" bool fn_80086890(JKRUnitHeap* self) {
     JKRHeap* heap = (JKRHeap*)self;
     bool result = heap->check();
@@ -1450,6 +1450,25 @@ extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
         self->mActiveConsole = console;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80088D1C(const JUTConsoleManager* self) {
+    const JUTConsole* activeConsole = self->mActiveConsole;
+    TConsoleLinkList::const_iterator iter = self->mConsoleList.begin();
+    TConsoleLinkList::const_iterator end = self->mConsoleList.end();
+
+    for (; iter != end; ++iter) {
+        const JUTConsole* console = &*iter;
+
+        if (console != activeConsole) {
+            fn_800880CC(console, JUTConsoleType_INACTIVE);
+        }
+    }
+    if (self->mActiveConsole != NULL) {
+        fn_800880CC(self->mActiveConsole, JUTConsoleType_ACTIVE);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {

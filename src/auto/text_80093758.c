@@ -479,6 +479,36 @@ static inline void JSUPaneTree_construct(void* memory, J2DPane* owner) {
     ((JSUPaneTree*)memory)->JSUPtrLink::init(owner);
 }
 
+/* J2DPane's layout with the vtable by address, for its inline constructor */
+struct J2DPaneLayout {
+    J2DPaneLayout(J2DPane* parent, JSURandomInputStream* stream, bool isEx)
+        : mVtable(lbl_80499590), mPaneTree((J2DPane*)this), mTransform(0) {
+        J2DPane* self = (J2DPane*)this;
+        if (!isEx) {
+            s32 position = stream->getPosition();
+            J2DScrnBlockHeader header;
+            fn_80086AF8(stream, &header, sizeof(header));
+            self->mKind = header.mTag;
+            position += header.mSize;
+            fn_80094ED8(self, parent, stream);
+            fn_80086D7C(stream, position, 0);
+        } else {
+            s32 position = stream->getPosition();
+            J2DScrnBlockHeader header;
+            fn_80086CC0(stream, &header, sizeof(header));
+            self->mKind = header.mTag;
+            position += header.mSize;
+            fn_80096684(self, parent, stream);
+            fn_80086D7C(stream, position, 0);
+        }
+    }
+
+    /* 0x00 */ void* mVtable;
+    /* 0x04 */ u8 unk_0x04[0xD8];
+    /* 0xDC */ JSUPaneTree mPaneTree;
+    /* 0xF8 */ const J2DAnmTransform* mTransform;
+};
+
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {
@@ -933,7 +963,7 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
 #pragma use_lmw_stmw on
 extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream, bool isEx) {
     *(void**)self = lbl_80499590;
-    self->mPaneTree.__ct(self);
+    JSUPaneTree_construct(&self->mPaneTree, self);
     self->mTransform = 0;
     if (!isEx) {
         s32 position = stream->getPosition();

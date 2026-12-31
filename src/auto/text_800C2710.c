@@ -7166,8 +7166,6 @@ u32 fn_800DEE00(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800E49BC(J3DNBTScaleInfo* dst, const J3DNBTScaleInfo* src); /* J3DNBTScaleInfo::operator= */
-
 extern "C" void fn_800DEE0C(J3DTexGenBlockBasic* block, const J3DNBTScale* scale) {
     fn_800E49BC(&block->mNBTScale, scale);
 }

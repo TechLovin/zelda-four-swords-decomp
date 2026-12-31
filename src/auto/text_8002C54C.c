@@ -46,6 +46,30 @@ typedef struct JASDspTChannel {
     /* 0x158 */ u8 unk_0x158[0x180 - 0x158];
 } JASDspTChannel; // size 0x180
 
+/* JAudio2's JASLfo */
+typedef struct JASLfo {
+    /* 0x00 */ u32 unk_0x0;
+    /* 0x04 */ s32 unk_0x4;
+    /* 0x08 */ f32 mPhase;
+    /* 0x0C */ f32 mDepth;
+    /* 0x10 */ f32 mPitch;
+    /* 0x14 */ u16 mDelay;
+    /* 0x16 */ u16 mDelayCounter;
+} JASLfo; // size 0x18
+
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+} SinCosEntry;
+
+extern JASLfo lbl_8052E318;        // JASLfo::sFreeRunLfo
+extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
+extern const f32 lbl_8053B138;     // 0.0f
+extern const f32 lbl_8053B13C;     // 1.0f
+extern const f32 lbl_8053B140;
+extern const f32 lbl_8053B144;
+extern const f32 lbl_8053B148;
+
 typedef void (*DSPCallback)(void);
 
 extern JASDSPChannel* lbl_8053A328;  // JASDSPChannel::sDspChannels

@@ -64,11 +64,13 @@ void fn_801EA75C(UnkList_801EA75C* self, u8 type, u8 arg2, s32 arg3, s32 layer, 
     } else {
         Vec3f_801EA75C actorPos;
         s32 id;
+        f32 x;
+        f32 y;
 
+        y = pos->y;
+        x = pos->x;
         self->entries[self->count].type = type;
-        actorPos.x = pos->x;
-        actorPos.y = pos->y;
-        actorPos.z = lbl_8053F660;
+        Vec3f_set(&actorPos, x, y, lbl_8053F660);
         id = fn_801F9484(fn_801F856C(), 'FSOB', layer, &actorPos, type, -1, -1);
         if (id >= 0) {
             self->entries[self->count].actor = fn_801F666C(fn_801F856C(), id);

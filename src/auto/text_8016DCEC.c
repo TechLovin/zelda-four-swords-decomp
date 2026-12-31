@@ -65,8 +65,8 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053D968; /* 6.0f */
 
 #pragma cplusplus on
-extern "C" void fn_8016D398(f32 (*viewMtx)[4], s32 arg1, bool arg2, bool arg3, UnkStruct_8016ED88* arg4, s32* arg5,
-                            s32* arg6, u8* arg7, void** arg8, void** arg9, f32 scale);
+extern "C" void fn_8016D398(f32 (*viewMtx)[4], f32 scale, s32 arg2, bool arg3, bool arg4, UnkStruct_8016ED88* arg5,
+                            s32* arg6, s32* arg7, u8* arg8, void** arg9, void** arg10);
 
 static inline bool isRemapMode7F(UnkStruct_8053AAF8* self) {
     return (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||

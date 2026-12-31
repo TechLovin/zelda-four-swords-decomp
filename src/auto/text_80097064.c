@@ -1522,6 +1522,15 @@ char* fn_8009AE50(u32 size) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8009AEBC(J2DPrint* self) {
+    if (self->mFont != 0) {
+        self->mFontSizeX = self->mFont->getCellWidth();
+        self->mFontSizeY = self->mFont->getCellHeight();
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
     self->mCursorX = x;
     self->mCursorY = y;

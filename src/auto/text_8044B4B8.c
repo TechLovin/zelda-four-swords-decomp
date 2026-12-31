@@ -32,7 +32,6 @@ extern void* lbl_804B1D00[];      /* UnkVolleyballScreen vtable */
 extern const char lbl_80490F30[]; /* "mg_volleyball.blo" */
 
 void* fn_80084370(u32 size);                                                         /* operator new */
-J2DScreen* fn_8009C4EC(J2DScreen* self);                                             /* J2DScreen::J2DScreen */
 bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive); /* J2DScreen::setPriority */
 void fn_80402F04(UnkPane* self, J2DPane* pane);
 }

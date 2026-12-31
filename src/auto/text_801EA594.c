@@ -1,3 +1,55 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct SortChild {
+    u8 unk_0x0[0x11C];
+    u8 unk_0x11C;
+    u8 unk_0x11D;
+} SortChild;
+
+typedef struct SortEntry {
+    SortChild* unk_0x0;
+    u8 unk_0x4;
+    s32 unk_0x8;
+} SortEntry;
+
+typedef struct SortList {
+    SortEntry entries[8];
+    s32 count;
+} SortList;
+
+void fn_801E8C74(SortChild* child, s32 arg1);
+s32 fn_801EA8C0(const SortEntry* a, const SortEntry* b);
+void fn_8006D4FC(void* base, u32 count, u32 size, s32 (*compare)(const SortEntry* a, const SortEntry* b)); // qsort
+
+static inline void copyEntry(SortEntry* dst, const SortEntry* src) {
+    dst->unk_0x0 = src->unk_0x0;
+    dst->unk_0x4 = src->unk_0x4;
+    dst->unk_0x8 = src->unk_0x8;
+}
+
+static inline void removeEntry(SortList* self, s32 i) {
+    if (self->entries[i].unk_0x0 != NULL) {
+        self->entries[i].unk_0x0->unk_0x11C = 0;
+        self->entries[i].unk_0x0->unk_0x11D = 0;
+    }
+    for (; i < self->count - 1; i++) {
+        copyEntry(&self->entries[i], &self->entries[i + 1]);
+    }
+    self->count--;
+}
+
+static inline u8 removeFinished(SortList* self) {
+    s32 i;
+
+    for (i = 0; i < self->count; i++) {
+        if (self->entries[i].unk_0x8 == -1) {
+            removeEntry(self, i);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

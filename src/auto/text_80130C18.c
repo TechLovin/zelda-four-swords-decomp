@@ -40,3 +40,26 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
+
+#pragma push
+#pragma optimization_level 1
+void fn_80130C18(UnkActor_80130C18* self) {
+    UnkActor_80130C18* target;
+    s32 id = fn_801F7884(fn_801F856C(), 'OPGA', self->mLayer);
+
+    while (id != -1) {
+        UnkActor_80130C18* actor = getActor(id);
+        if (actor != NULL) {
+            if (actor->unk_0x238 == 1) {
+                self->unk_0x238 = actor->mId;
+            } else {
+                self->unk_0x234 = actor->mId;
+            }
+            id = fn_801F78F4(fn_801F856C(), 'OPGA', id);
+        }
+    }
+
+    target = getActor(self->unk_0x238);
+    Vec3f_copy(&self->mPos, &target->mPos);
+    self->mPos.y += lbl_8053CC90;
+}

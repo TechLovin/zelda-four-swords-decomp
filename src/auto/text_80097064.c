@@ -589,6 +589,34 @@ extern "C" bool fn_8009797C(J2DPicture* self, const char* name, u8 index, f32 bl
     return self->insert(name, 0, index, blend);
 }
 
+/* J2DPicture::drawSelf */
+extern "C" void fn_80098E80(J2DPicture* self, f32 x, f32 y, Mtx* mtx) {
+    if (self->mTexture[0] != 0 && self->mTextureNum != 0) {
+        self->drawFullSet(self->mGlobalBounds.i.x + x, self->mGlobalBounds.i.y + y, self->mBounds.getWidth(),
+                          self->mBounds.getHeight(), mtx);
+    }
+}
+
+extern "C" void fn_80098EEC(J2DPicture* self, Mtx* mtx) {
+    if (self->mTexture[0] != 0 && self->mTextureNum != 0) {
+        self->drawTexCoord(self->mBounds.i.x, self->mBounds.i.y, self->mTexCoord[0].x, self->mTexCoord[0].y,
+                           self->mTexCoord[1].x, self->mTexCoord[1].y, self->mTexCoord[2].x, self->mTexCoord[2].y,
+                           self->mTexCoord[3].x, self->mTexCoord[3].y, mtx);
+    }
+}
+
+/* J2DPicture::load(index) */
+extern "C" void fn_80099254(J2DPicture* self, u8 index) {
+    self->load(index, index);
+}
+
+/* J2DPicture::load(texMapID, index) */
+extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
+    if (index < self->mTextureNum && index < 4 && self->mTexture[index] != 0) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009A6D0(void) {

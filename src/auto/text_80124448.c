@@ -123,14 +123,16 @@ static inline UnkActor_80124448* getActor(s32 id) {
 static inline void createActors(UnkStruct_80124448* self) {
     self->unkVirtual_0x7C();
     if (self->unk_0x332 != 0) {
+        s32 id;
+        s32 i;
         Vec3f pos;
 
         Vec3f_copy(&pos, &self->mPos);
         pos.x -= lbl_8053C9BC;
-        for (s32 i = 0; i < self->count; i++) {
+        for (i = 0; i < self->count; i++) {
             pos.x += lbl_8053C9B0;
             self->ids[i] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &pos, 0, -1, -1);
-            s32 id = self->ids[i];
+            id = self->ids[i];
             if (id < 0) {
                 break;
             }
@@ -208,6 +210,6 @@ void fn_80124448(UnkStruct_80124448* self) {
     self->unkVirtual_0x74();
     fn_802D7440(fn_802D6A9C(), 0);
     if (self->unk_0x332 != 0) {
-        createActors(self);
+        createActors3(self);
     }
 }

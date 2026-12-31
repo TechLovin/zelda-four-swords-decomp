@@ -2277,6 +2277,16 @@ extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
     }
 }
 
+extern "C" void fn_800B45D0(J2DPictureEx* self, u8 stageNum) {
+    for (u8 i = 0; i < stageNum; i++) {
+        if (i < 4) {
+            self->mMaterial->mTevBlock->setTevKAlphaSel(i, 0x1D - i * 4);
+        } else {
+            self->mMaterial->mTevBlock->setTevKAlphaSel(i, 0x1C - (i - 4) * 4);
+        }
+    }
+}
+
 /* J2DPictureEx::setBlendColorRatio */
 extern "C" void fn_800B4798(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                             f32 ratio6, f32 ratio7) {

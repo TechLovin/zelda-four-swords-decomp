@@ -1692,8 +1692,7 @@ BOOL fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, 
     return FALSE;
 }
 
-/* JUTException::createConsole. fn_80088060 is in another file in the original: drop dont_inline after a split. */
-#pragma dont_inline on
+/* JUTException::createConsole */
 void fn_8008C944(void* buffer, u32 bufferSize) {
     if (buffer == NULL || bufferSize == 0) {
         return;
@@ -1703,19 +1702,13 @@ void fn_8008C944(void* buffer, u32 bufferSize) {
         lbl_8053A910 = bufferSize;
         lbl_8053A914 = fn_80087E48(50, buffer, bufferSize);
         fn_80088E64(lbl_8053A8E0, lbl_8053A914);
-        lbl_8053A914->mFontSizeX = 10.0f;
-        lbl_8053A914->mFontSizeY = 6.0f;
-        lbl_8053A914->mPositionX = 15;
-        lbl_8053A914->mPositionY = 26;
-        lbl_8053A914->mHeight = 23;
-        if (lbl_8053A914->mHeight > lbl_8053A914->mMaxLines) {
-            lbl_8053A914->mHeight = lbl_8053A914->mMaxLines;
-        }
-        lbl_8053A914->mVisible = TRUE;
-        lbl_8053A914->mOutput = 3;
+        setFontSize(lbl_8053A914, 10.0f, 6.0f);
+        setPosition(lbl_8053A914, 15, 26);
+        setHeight(lbl_8053A914, 23);
+        setVisible(lbl_8053A914, TRUE);
+        setOutput(lbl_8053A914, 3);
     }
 }
-#pragma dont_inline reset
 
 /* JUTExternalFB's constructor */
 JUTExternalFB* fn_8008CA24(JUTExternalFB* self, GXRenderModeObj* mode, u16 gamma, void* buffer, u32 size) {

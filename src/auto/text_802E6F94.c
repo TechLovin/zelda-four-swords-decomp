@@ -13,3 +13,26 @@ typedef struct UnkActor {
     /* 0x23C */ s32 unk_0x23C;
     /* 0x240 */ s32 unk_0x240;
 } UnkActor;
+
+void fn_802E6F94(UnkActor* self) {
+    self->unk_0x240--;
+    if (self->unk_0x240 == 0) {
+        self->unk_0x240 = 2;
+        if (self->unk_0x230 == 0) {
+            self->unk_0x238++;
+            self->unk_0x23C++;
+            if (self->unk_0x238 > 6) {
+                self->unk_0x238 = 5;
+            }
+            if (self->unk_0x23C == 8) {
+                self->unk_0x11C = 0;
+            }
+        } else if (self->unk_0x238 == 0) {
+            self->unk_0x238 = 2;
+        } else if (self->unk_0x238 == 2) {
+            self->unk_0x238 = 6;
+        } else {
+            self->unk_0x11C = 0;
+        }
+    }
+}

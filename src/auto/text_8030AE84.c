@@ -17,3 +17,10 @@ typedef struct UnkClass_804AA8D8 {
     /* 0x290 */ s32 unk_0x290;
     /* 0x294 */ s32 unk_0x294;
 } UnkClass_804AA8D8;
+
+void fn_8030AE84(UnkClass_804AA8D8* self, Rectf* rect) {
+    rect->left = self->unk_0x290;
+    rect->top = self->unk_0x294;
+    rect->right = self->unk_0x290 + 240;
+    rect->bottom = self->unk_0x294 + 160;
+}

@@ -10,8 +10,6 @@ class UnkClass_80454DEC;
 extern "C" {
 extern void* lbl_804AE9B0[]; /* UnkClass_8037B0B8 vtable */
 
-void* fn_80084370(u32 size);   /* operator new */
-void dtor_80084580(void* ptr); /* operator delete */
 void fn_80452A80(UnkClass_80452A80* self);
 void fn_80454DEC(UnkClass_80454DEC* self);
 }

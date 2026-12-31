@@ -764,3 +764,7 @@ u16 fn_800C1790(void *arg0) {
     return (u16) M2C_FIELD(arg0, s32 *, 1);
 }
 
+s32 fn_800C20E8(void) {
+    return 0xFFFF;
+}
+

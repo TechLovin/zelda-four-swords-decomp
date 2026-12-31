@@ -2518,7 +2518,7 @@ J3DTexture* fn_800CDF1C(J3DTexture* self, s16 flag) {
     return self;
 }
 
-void fn_800CDFD0(J3DMtxCalc* self, const struct Vec* scale, const Mtx mtx) {
+void fn_800CDFD0(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) {
     fn_800C8650(scale, mtx);
 }
 

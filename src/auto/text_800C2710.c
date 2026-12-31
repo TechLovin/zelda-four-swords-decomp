@@ -1778,7 +1778,10 @@ typedef struct J3DJointTree {
 } J3DJointTree; /* size = 0x48 */
 #pragma cplusplus reset
 
+#pragma cplusplus on
 typedef struct J3DMaterialTable {
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialNodePointer[idx]; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ u16 mMaterialNum;
     /* 0x06 */ u16 mUniqueMatNum;
@@ -1791,11 +1794,14 @@ typedef struct J3DMaterialTable {
 } J3DMaterialTable; /* size = 0x20 */
 
 typedef struct J3DShapeTable {
+    J3DShape* getShapeNodePointer(u16 idx) const { return mShapeNodePointer[idx]; }
+
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mShapeNum;
-    /* 0x8 */ struct J3DShape** mShapeNodePointer;
+    /* 0x8 */ J3DShape** mShapeNodePointer;
     /* 0xC */ JUTNameTab* mShapeName;
 } J3DShapeTable; /* size = 0x10 */
+#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef struct J3DModelData {
@@ -5757,6 +5763,32 @@ void fn_800D36B0(J3DTexGenBlockBasic* self) {
 void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;
 }
+
+#pragma cplusplus on
+extern "C" const GXColor lbl_8053BBC8; /* j3dDefaultTevKColor */
+extern "C" void fn_800D36EC(J3DTevBlockPatched* self) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    for (i = 0; i < 8; i++) {
+        J3DTevStage_setStageNo(&self->mTevStage[i], i);
+    }
+    for (i = 0; i < 3; i++) {
+        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKColor[i] = lbl_8053BBC8;
+    }
+    for (i = 0; i < 8; i++) {
+        self->mTevKColorSel[i] = 0xC;
+    }
+    self->mTevStageNum = 1;
+    self->mTexNoOffset = 0;
+    self->mTevRegOffset = 0;
+}
+#pragma cplusplus reset
 
 void fn_800D3898(J3DTevBlock1* self) {
     self->mTexNo[0] = 0xFFFF;

@@ -983,6 +983,28 @@ void fn_80087ABC(void) {
 typedef struct JKRHeap JKRHeap;
 #pragma cplusplus on
 typedef struct JUTFont JUTFont;
+
+#define JUTCOLOR_MOVED
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+/* JUtility::TColor */
+typedef struct JUTColor : public GXColor {
+    JUTColor() {}
+    JUTColor(u8 r, u8 g, u8 b, u8 a) { set(r, g, b, a); }
+
+    void set(u32 color) { *(u32*)&r = color; }
+    void set(u8 red, u8 green, u8 blue, u8 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+} JUTColor; // size 0x4
 #pragma cplusplus reset
 
 typedef struct JUTConsole {

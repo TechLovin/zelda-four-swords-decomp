@@ -32,3 +32,33 @@ extern JKRHeap* lbl_8053ADF4; // the DVD thread's default heap
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                       // operator new
 JKRAramArchive* fn_80079EFC(JKRAramArchive* self);                               // JKRAramArchive::JKRAramArchive
 u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection);          // JKRAramArchive::open
+
+BOOL fn_80401AC8(mDoDvdThd_mountAramArchive_c* self) {
+    JKRHeap* heap;
+    JKRAramArchive* archive;
+    BOOL result;
+
+    heap = self->mHeap != NULL ? self->mHeap : lbl_8053ADF4;
+    result = FALSE;
+    if (self->mArchive == NULL) {
+        if (self->mMountDirection == 1) {
+            archive = fn_8008440C(sizeof(JKRAramArchive), heap, 0x20);
+            if (archive != NULL) {
+                archive = fn_80079EFC(archive);
+            }
+            self->mArchive = archive;
+        } else {
+            archive = fn_8008440C(sizeof(JKRAramArchive), heap, -0x20);
+            if (archive != NULL) {
+                archive = fn_80079EFC(archive);
+            }
+            self->mArchive = archive;
+        }
+    }
+    if (self->mArchive != NULL) {
+        result = fn_8007A198(self->mArchive, self->mEntryNumber,
+                             self->mMountDirection == 1 ? MOUNT_DIRECTION_HEAD : MOUNT_DIRECTION_TAIL);
+    }
+    self->mIsDone = TRUE;
+    return result;
+}

@@ -42,3 +42,31 @@ static inline BOOL isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) ? TRUE : FALSE;
 }
 
+void fn_8041E58C(UnkStruct_8041E58C* self) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerBitSet(i)) {
+            lbl_80529DEC.unk_0xD8[i] = fn_80237774(i);
+            for (j = 0; j < 4; j++) {
+                if (j != i && fn_8022F514(j) && i == fn_8022F3DC(j)) {
+                    lbl_80529DEC.unk_0xD8[j] = lbl_80529DEC.unk_0xD8[i];
+                }
+            }
+            self->unk_0x28A |= (u8)(1 << i);
+            self->unk_0x198[i] = 0;
+            lbl_80529DEC.unk_0xE8[i] = fn_80236100(i);
+            self->unk_0x28B |= (u8)(1 << i);
+            self->unk_0x1A8[i] = 0;
+            lbl_80529DEC.unk_0x108[i] = fn_802375B0(i);
+            for (j = 0; j < 4; j++) {
+                if (j != i && fn_8022F514(j) && i == fn_8022F3DC(j)) {
+                    lbl_80529DEC.unk_0x108[j] = lbl_80529DEC.unk_0x108[i];
+                }
+            }
+            self->unk_0x289 |= (u8)(1 << i);
+            self->unk_0x1B8[i] = 0;
+        }
+    }
+}

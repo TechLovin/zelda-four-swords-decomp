@@ -2260,6 +2260,16 @@ extern "C" u8 fn_800B0E00(J2DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" void fn_800B0E38(J2DTexCoord* texCoord, J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTexCoordIdx[no] != 0xFFFF) {
+        J2DTexCoord_setTexCoordInfo(texCoord, &factory->mpTexCoordInfo[initData->mTexCoordIdx[no]]);
+    } else {
+        J2DTexCoord_setTexCoordInfo(texCoord, &lbl_804631F0[0]);
+    }
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

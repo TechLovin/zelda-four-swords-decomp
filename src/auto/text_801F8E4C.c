@@ -48,6 +48,24 @@ struct UnkGlobal_801F8E4C {
 extern "C" UnkGlobal_801F8E4C* lbl_8053AAF8;
 extern "C" void fn_80456120(UnkObject_801F8E4C* self);
 
+static inline void deleteActor(UnkStruct_801F8E4C* self, s32 index) {
+    if (self->mActors[index] != 0) {
+        fn_80456120(self->unk_0x100C[index]);
+        delete self->mActors[index];
+        self->mActors[index] = 0;
+
+        if (index + 1 == self->mCount) {
+            s32 last;
+            for (last = self->mCount - 2; last >= 0; last--) {
+                if (self->mActors[last] != 0) {
+                    break;
+                }
+            }
+            self->mCount = last + 1;
+        }
+    }
+}
+
 /* Same code as fn_801F857C, inlined here. */
 static inline void deleteActors(UnkStruct_801F8E4C* self) {
     for (u32 i = 0; i < 0x400; i++) {
@@ -71,24 +89,7 @@ static inline void deleteActors(UnkStruct_801F8E4C* self) {
 }
 
 extern "C" void fn_801F8E4C(UnkStruct_801F8E4C* self) {
-    for (u32 i = 0; i < 0x400; i++) {
-        if (self->mActors[i] != 0) {
-            fn_80456120(self->unk_0x100C[i]);
-            delete self->mActors[i];
-            self->mActors[i] = 0;
-
-            if ((s32)(i + 1) == self->mCount) {
-                s32 last;
-                for (last = self->mCount - 2; last >= 0; last--) {
-                    if (self->mActors[last] != 0) {
-                        break;
-                    }
-                }
-                self->mCount = last + 1;
-            }
-        }
-    }
-    fn_80456120(self->unk_0x200C);
+    deleteActors(self);
     self->unk_0x200C->unk_0x31 = 1;
     self->unk_0x2010 = 0;
     self->unk_0x2014 = -1;

@@ -1062,6 +1062,45 @@ JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" JKRCompArchive* fn_8007D368(JKRCompArchive* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mArchive.mDisposer.vtbl = lbl_80498CB0;
+        if (self->mArchive.mArcInfoBlock != NULL) {
+            SDIFileEntry* fileEntry = self->mArchive.mFiles;
+
+            for (u32 i = 0; i < self->mArchive.mArcInfoBlock->numFileEntries; i++) {
+                u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+
+                if (!(flags & 0x10) && fileEntry->data != NULL) {
+                    fn_800838F4(fileEntry->data, self->mArchive.mHeap);
+                }
+                fileEntry++;
+            }
+            fn_800838F4(self->mArchive.mArcInfoBlock, self->mArchive.mHeap);
+            self->mArchive.mArcInfoBlock = 0;
+        }
+        if (self->mAramPart != NULL) {
+            delete self->mAramPart;
+        }
+        if (self->mArchive.mExpandedSize != NULL) {
+            fn_800838F4(self->mArchive.mExpandedSize, 0);
+            self->mArchive.mExpandedSize = 0;
+        }
+        if (self->mDvdFile != NULL) {
+            delete self->mDvdFile;
+        }
+        fn_80087298(&lbl_8052E844, &self->mArchive.mFileLoaderLink);
+        self->mArchive.mIsMounted = FALSE;
+        fn_8007BD24(&self->mArchive, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 void fn_8007DD58(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
         SDIFileEntry* fileEntry = self->mFiles;

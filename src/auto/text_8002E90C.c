@@ -323,3 +323,10 @@ void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap) {
     return bank;
 }
 
+u8* fn_80030394(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+

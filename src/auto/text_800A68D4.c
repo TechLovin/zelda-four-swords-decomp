@@ -99,7 +99,7 @@ struct J2DTevBlock {
     /* 0x74 */ virtual void unk_0x74();
     /* 0x78 */ virtual void unk_0x78();
     /* 0x7C */ virtual bool insertTexture(u32 index, const ResTIMG* img, JUTPalette* palette);
-    /* 0x80 */ virtual void unk_0x80();
+    /* 0x80 */ virtual bool insertTexture(u32 index, JUTTexture* texture);
     /* 0x84 */ virtual void unk_0x84();
     /* 0x88 */ virtual void unk_0x88();
     /* 0x8C */ virtual void unk_0x8C();
@@ -2171,8 +2171,8 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
 }
 
 /* J2DTextBoxEx::isSetBlackWhite */
-extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
-    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
+extern "C" bool fn_800B7578(const J2DTextBoxEx* self, const JUTColor black, const JUTColor white) {
+    if (*(const u32*)&black == 0 && *(const u32*)&white == 0xFFFFFFFF) {
         return true;
     }
     u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();

@@ -216,7 +216,11 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x14 */ void* mpColorChanInfo;
     /* 0x18 */ u8* mpTexGenNum;
     /* 0x1C */ J3DTexCoordInfo* mpTexCoordInfo;
-    /* 0x20 */ u8 unk_0x20[0x1C];
+    /* 0x20 */ u8 unk_0x20[0xC];
+    /* 0x2C */ u16* mpTexNo;
+    /* 0x30 */ u32* mpCullMode;
+    /* 0x34 */ J3DTevOrderInfo* mpTevOrderInfo;
+    /* 0x38 */ GXColorS10* mpTevColor;
     /* 0x3C */ GXColor* mpTevKColor;
     /* 0x40 */ u8* mpTevStageNum;
     /* 0x44 */ struct J3DTevStageInfo* mpTevStageInfo;

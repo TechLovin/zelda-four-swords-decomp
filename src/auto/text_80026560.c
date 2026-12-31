@@ -225,6 +225,23 @@ void fn_80026560(s32 type, JASAramStream* aramStream, void* arg) {
     }
 }
 
+JAIStream* fn_80026590(JAIStream* self, JAIStreamMgr* mgr, JAIStreamStrategyMgr* strategyMgr) {
+    fn_80025574(&self->mSound);
+    fn_80086E2C(self->mLink, self);
+    self->mSound.vtbl = lbl_80491840;
+    fn_8003192C(&self->mAramStream);
+    self->mPhase = 0;
+    self->mStrategyMgr = strategyMgr;
+    self->mStreamMgr = mgr;
+    self->mAram = 0;
+    self->mPrepared = FALSE;
+    self->mFinished = FALSE;
+    for (s32 i = 0; i < 6; i++) {
+        self->mChildren[i] = 0;
+    }
+    return self;
+}
+
 void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JAIAudience* audience, s32 category) {
     self->mCategory = category;
     self->mEntry = entry;

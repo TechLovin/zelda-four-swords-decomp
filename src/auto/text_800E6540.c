@@ -1820,6 +1820,16 @@ void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* p
     }
 }
 
+void fn_800F2EEC(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    s32 i;
+
+    if (self->mCalcParticleChildFuncs != NULL) {
+        for (i = self->mCalcParticleChildFuncNum - 1; i >= 0; i--) {
+            self->mCalcParticleChildFuncs[i](work, ptcl);
+        }
+    }
+}
+
 void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     s32 i;
 

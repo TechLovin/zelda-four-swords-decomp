@@ -40,3 +40,16 @@ u8 fn_80134CC8(UnkStruct_8053AAF8* self);
 void fn_8013B438(UnkStruct_8053AB10* self);
 void fn_8005F50C(u8 updateEnable); /* GXSetAlphaUpdate */
 void fn_800EBF88(UnkClass_800EBF88* self, UnkMtxPair* mtx, u8 arg2);
+
+void fn_8013DA10(UnkStruct_8013DB2C* self) {
+    if (!fn_80134CC8(lbl_8053AAF8)) {
+        UnkCamera* camera = lbl_8053AB10->unk_0x24;
+        UnkMtxPair mtx;
+
+        mtx.mViewMtx = camera->unk_0xE4.mViewMtx;
+        mtx.mProjMtx = camera->unk_0xE4.mProjMtx;
+        fn_8013B438(lbl_8053AB10);
+        fn_8005F50C(0);
+        fn_800EBF88(self->unk_0x0C, &mtx, 9);
+    }
+}

@@ -117,6 +117,7 @@ typedef struct J3DPEBlockFogOff {
 typedef struct J3DColorBlockLightOn {
     /* 0x0 */ void* vtable;
     /* 0x4 */ J3DGXColor mMatColor[2];
+    /* 0xC */ J3DGXColor mAmbColor[2];
 } J3DColorBlockLightOn;
 #pragma cplusplus reset
 

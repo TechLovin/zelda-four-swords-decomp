@@ -479,6 +479,15 @@ public:
     /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
     /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
 
+    static void setMaterialAlpha(J2DMaterial* material, u8 alpha) {
+        if (material != NULL) {
+            J2DColorBlock* colorBlock = material->getColorBlock();
+            if (colorBlock != NULL) {
+                colorBlock->getMatColor(0)->a = alpha;
+            }
+        }
+    }
+
     /* 0x0DC */ u8 unk_0x0DC[0x148 - 0x0DC];
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
     /* 0x158 */ u8 unk_0x158[0x8];

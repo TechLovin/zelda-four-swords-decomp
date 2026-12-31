@@ -2155,6 +2155,29 @@ extern "C" void fn_800A4874(const J2DWindowEx* __restrict self, J2DWindowExMater
 extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
     self->draw(TBox2(TVec2(x, y), x + width, y + height));
 }
+
+extern "C" void fn_800A48F8(J2DPane* self, u8 cullBack) {
+    GXCullMode mode = GX_CULL_NONE;
+    if (cullBack) {
+        mode = GX_CULL_BACK;
+    }
+    self->setCullBack(mode);
+}
+
+/* J2DWindowEx::isUsed(const ResFONT*) */
+extern "C" bool fn_800A4934(J2DWindowEx* self, const ResFONT* font) {
+    return fn_800963B0(self, font);
+}
+
+/* J2DWindowEx::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_800A4954(J2DWindowEx* self, J2DAnmTransform* anm) {
+    fn_80096B7C(self, anm);
+}
+
+/* J2DWindowEx::setAnimation(J2DAnmBase*) */
+extern "C" void fn_800A4974(J2DWindowEx* self, J2DAnmBase* anm) {
+    fn_80096A94(self, anm);
+}
 #pragma cplusplus reset
 
 /* destructor, with those of the name table and the base class inlined */

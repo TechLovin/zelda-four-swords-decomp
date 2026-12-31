@@ -382,6 +382,10 @@ BOOL fn_8042E22C(void) {
     return fn_8042852C(lbl_8053AE7C);
 }
 
+void fn_8042E29C(s32 arg0) {
+    fn_8042858C(lbl_8053AE7C, arg0);
+}
+
 extern void* lbl_8053AE80;
 void fn_8042A818(void* arg0);
 void fn_8042E388(void) {

@@ -26,7 +26,11 @@ extern void* fn_80021B14(GlobalObject* object, s16 flag);
 extern void* fn_80021AC0(GlobalObject* object, s16 flag);
 extern void* fn_80021A6C(GlobalObject* object, s16 flag);
 
+// Nothing in this file uses it, but the original .bss has it before the destructor chains.
+#pragma push
+#pragma force_active on
 static u8 lbl_804BFB60[0x40];
+#pragma pop
 static DestructorChain lbl_804BFBA0;
 static DestructorChain lbl_804BFBAC;
 static DestructorChain lbl_804BFBB8;

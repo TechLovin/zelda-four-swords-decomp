@@ -92,6 +92,11 @@ private:
     /* 0x00 */ BOOL mLevel;
 };
 
+/* JKRThreadSwitch::getManager */
+static inline JKRThreadSwitch* JKRThreadSwitch_getManager() {
+    return lbl_8053A8D0;
+}
+
 /* JASMemPool_MultiThreaded<T>::newMemPool */
 static inline void JASMemPool_newMemPool(JASGenericMemPool* self, u32 size, s32 count) {
     JASCriticalSection lock;
@@ -115,6 +120,50 @@ void fn_8003B400(JAU_JASInitializer* self) {
     self->unk_0x30 = 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8003B458(JAU_JASInitializer* self, JKRHeap* heap) {
+    if (lbl_8053A2A8 == NULL && fn_800282C0() == NULL) {
+        fn_80028AFC(heap, self->unk_0x8);
+        if (self->unk_0x0 == 0) {
+            self->unk_0x0 = lbl_8053A7A0->mAudioMemoryPtr;
+        }
+        if (self->unk_0x4 == 0) {
+            self->unk_0x4 = lbl_8053A7A0->mAudioMemorySize;
+        }
+        fn_80028C1C(self->unk_0x0, self->unk_0x4);
+        JASMemPool_newMemPool(&lbl_804B21BC, 0x250, self->unk_0x1C);
+        if (self->unk_0x20 > 0) {
+            JASMemPool_newMemPool(&lbl_804B21AC, 0x50, self->unk_0x20);
+        }
+        fn_800282C8(self->mAudioThreadPriority, 0x80, 0x1000);
+        fn_8002A740(self->unk_0x10);
+
+        JKRThreadSwitch* threadSwitch = lbl_8053A8D0;
+        if (threadSwitch != NULL) {
+            s32 threadId = self->unk_0x14;
+            if (threadId >= 0) {
+                fn_80085880(threadSwitch, fn_800282C0(), threadId);
+            }
+            if (self->unk_0x18 >= 0) {
+                fn_80085880(threadSwitch, lbl_8053A2A8, self->unk_0x18);
+            }
+        }
+        fn_8002C308(self->unk_0x2C);
+        fn_8003189C(self->unk_0x24, self->unk_0x28);
+    }
+    if (self->unk_0x30 != 0) {
+        fn_80030EF8(self->unk_0x30);
+    }
+    switch (fn_80044B94()) {
+    case 0:
+        fn_8002C350(0);
+        break;
+    case 1:
+        fn_8002C350(1);
+        break;
+    }
+}
+#pragma cplusplus reset
 void fn_8003B5FC(JAU_JAIInitializer* self) {
     self->unk_0x0 = 100;
     self->unk_0x4 = 4;

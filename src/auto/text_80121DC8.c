@@ -27,12 +27,24 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-static inline f32 sqrtf(f32 x) {
-    f32 guess;
+static inline f32 square(f32 x) {
+    return x * x;
+}
 
-    if (x <= lbl_8053C9B4) {
-        return x;
+static inline f32 sqrtf(f32 x) {
+    if (x > lbl_8053C9B4) {
+        x *= __frsqrte(x);
     }
-    guess = __frsqrte(x);
-    return guess * x;
+    return x;
+}
+
+f32 fn_80121DC8(UnkActor* self, s32 player) {
+    Vec3f pos;
+    f32 dx;
+    f32 dy;
+
+    Vec3f_copy(&pos, fn_8023E724(player));
+    dx = pos.x - self->mPos.x;
+    dy = pos.y - self->mPos.y;
+    return sqrtf(dx * dx + dy * dy);
 }

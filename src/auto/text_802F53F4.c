@@ -5,11 +5,6 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-typedef struct UnkNibbles_802F53F4 {
-    u8 mHigh : 4;
-    u8 mLow : 4;
-} UnkNibbles_802F53F4;
-
 typedef struct UnkPacket_802F53F4 {
     /* 0x00 */ u8 unk_0x0[2];
     /* 0x02 */ union {
@@ -77,10 +72,9 @@ void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packe
             }
             if (packet->unk_0x2.mFlags.mBuffer) {
                 for (i = 0; i < 4; i++) {
-                    u8 pairs = packet->unk_0x6;
-                    u8 high = packet->unk_0x7 >> 4;
-                    u8 low = packet->unk_0x7 & 0xF;
-                    setPlayerEntry(player, i, (pairs >> (i * 2)) & 3, (high >> i) & 1, (low >> i) & 1);
+                    s32 high = (packet->unk_0x7 >> 4) & 0xF;
+                    s32 low = packet->unk_0x7 & 0xF;
+                    setPlayerEntry(player, i, (packet->unk_0x6 >> (i * 2)) & 3, (high >> i) & 1, (low >> i) & 1);
                 }
             }
         }

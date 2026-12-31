@@ -21,3 +21,7 @@ void fn_800C9CF8(void) {
 
 }
 
+void fn_800C9CFC(void) {
+
+}
+

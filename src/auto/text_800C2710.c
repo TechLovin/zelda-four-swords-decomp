@@ -3316,10 +3316,10 @@ extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx)
 
     if (self->mAnmCluster != 0) {
         for (u16 i = 0; i < idx; i++) {
-            weightIdx += J3DDeformData_getClusterKeyNum(self->mDeformData, i);
+            weightIdx += J3DDeformData_getClusterPointer(self->mDeformData, i)->mKeyNum;
         }
 
-        u16 keyNum = J3DDeformData_getClusterKeyNum(self->mDeformData, idx);
+        u16 keyNum = J3DDeformData_getClusterPointer(self->mDeformData, idx)->mKeyNum;
         for (u16 i = 0; i < keyNum; i++) {
             self->mWeightList[i] = self->mAnmCluster->getWeight(weightIdx++);
         }
@@ -6048,7 +6048,7 @@ void fn_800D36E0(J3DTevBlockNull* self) {
 #pragma cplusplus on
 extern "C" const GXColor lbl_8053BBC8; /* j3dDefaultTevKColor */
 extern "C" void fn_800D36EC(J3DTevBlockPatched* self) {
-    u32 i;
+    s32 i;
 
     for (i = 0; i < 8; i++) {
         self->mTexNo[i] = 0xFFFF;
@@ -6057,7 +6057,7 @@ extern "C" void fn_800D36EC(J3DTevBlockPatched* self) {
         J3DTevStage_setStageNo(&self->mTevStage[i], i);
     }
     for (i = 0; i < 3; i++) {
-        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
+        self->mTevColor[i] = lbl_8053BBBC;
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

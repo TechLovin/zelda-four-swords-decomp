@@ -124,6 +124,10 @@ void fn_803A2F74(UnkActorState* self) {
     self->mActor->unk_0x3AE = 2;
 }
 
+s32 fn_803A2FE0(void) {
+    return lbl_8053AD78->unk_0x10C;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

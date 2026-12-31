@@ -14,3 +14,9 @@ extern void* lbl_804A6C38[]; /* vtable */
 
 void* fn_802218C8(void* self); /* base class constructor */
 
+UnkClass_8022313C* fn_8022313C(UnkClass_8022313C* self) {
+    fn_802218C8(self);
+    self->vtable = lbl_804A6C38;
+    self->unk_0x2B8 = -1;
+    return self;
+}

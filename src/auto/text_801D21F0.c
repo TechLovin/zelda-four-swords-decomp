@@ -23,5 +23,32 @@ typedef struct AnimPlayer {
     /* 0x24 */ J3DFrameCtrl mFrameCtrl;
 } AnimPlayer;
 
+static inline BOOL J3DFrameCtrl_checkState(const J3DFrameCtrl* self, u8 state) {
+    return self->mState & state;
+}
+
+static inline u8 J3DFrameCtrl_getAttribute(const J3DFrameCtrl* self) {
+    return self->mAttribute;
+}
+
+static inline f32 J3DFrameCtrl_getRate(const J3DFrameCtrl* self) {
+    return self->mRate;
+}
+
+static inline f32 J3DFrameCtrl_getFrame(const J3DFrameCtrl* self) {
+    return self->mFrame;
+}
+
 extern const f32 lbl_8053F040;
 extern const f32 lbl_8053F048;
+
+BOOL fn_801D21F0(AnimPlayer* anim) {
+    BOOL result = FALSE;
+
+    if ((anim->mFrameCtrl.mState & 1) ||
+        (anim->mFrameCtrl.mAttribute == 0 && lbl_8053F040 == anim->mFrameCtrl.mRate &&
+         anim->mFrameCtrl.mFrame > (f32)anim->unk_0x0C - lbl_8053F048)) {
+        result = TRUE;
+    }
+    return result;
+}

@@ -78,6 +78,12 @@ void fn_8002AD9C(struct JASChannel* channel, u16 directRelease);  /* JASChannel:
 bool fn_8002C420(s32 (*callback)(void*), void* arg);              /* registers a JASDriver callback */
 void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment); /* operator new[] */
 s32 fn_800323C0(void* arg);                                       /* JASAramStream::dvdErrorCheck */
+int fn_8002C360(s32 (*callback)(void*), void* arg);               /* removes a JASDriver callback */
+s32 fn_800323A0(void* arg);                                       /* JASAramStream::channelProcCallback */
+s32 DVDGetDriveStatus(void);
+
+/* JASAramStream::updateChannel */
+void fn_80032458(JASAramStream* self, u32 type, struct JASChannel* channel, void* dspChannel);
 
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

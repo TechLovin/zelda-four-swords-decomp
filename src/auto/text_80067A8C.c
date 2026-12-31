@@ -706,6 +706,27 @@ s32 fn_8006DA94(const char* str, char** end, int base) {
     return svalue;
 }
 
+u32 fn_8006DB84(const char* str, char** end, int base) {
+    u32 uvalue;
+    int count, negative, overflow;
+    __InStrCtrl isc;
+
+    isc.NextChar = (char*)str;
+    isc.NullCharDetected = 0;
+
+    uvalue = fn_8006DC30(base, LONG_MAX, fn_8006D668, &isc, &count, &negative, &overflow);
+    if (end) {
+        *end = (char*)str + count;
+    }
+    if (overflow) {
+        uvalue = 0xFFFFFFFF;
+        lbl_8053A738 = ERANGE;
+    } else if (negative) {
+        uvalue = -uvalue;
+    }
+    return uvalue;
+}
+
 /* the math functions were separate files: their callers don't inline them */
 #pragma auto_inline off
 /* __kernel_sin */

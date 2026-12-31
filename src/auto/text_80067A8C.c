@@ -29,3 +29,7 @@ void fn_80070604(void) {
 
 }
 
+void fn_80070618(void) {
+
+}
+

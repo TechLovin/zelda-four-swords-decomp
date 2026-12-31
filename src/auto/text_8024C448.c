@@ -1,6 +1,20 @@
 /* Functions from 0x8024C448 to 0x8024C4C4, found by decomp-toolkit. */
 #include "common.h"
 
-u8 fn_8024C458(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xD4C);
+typedef struct UnkStruct_8024C448 {
+    /* 0x000 */ u8 pad_0x0[0xD3C];
+    /* 0xD3C */ s32 unk_0xD3C;
+    /* 0xD40 */ s32 unk_0xD40;
+    /* 0xD44 */ s32 unk_0xD44;
+    /* 0xD48 */ u8 pad_0xD48[4];
+    /* 0xD4C */ u8 unk_0xD4C;
+    /* 0xD4D */ u8 unk_0xD4D;
+    /* 0xD4E */ u8 pad_0xD4E[2];
+    /* 0xD50 */ s32 unk_0xD50;
+    /* 0xD54 */ u8 pad_0xD54[0x20];
+    /* 0xD74 */ s32 unk_0xD74;
+} UnkStruct_8024C448;
+
+u8 fn_8024C458(UnkStruct_8024C448* self) {
+    return self->unk_0xD4C;
 }

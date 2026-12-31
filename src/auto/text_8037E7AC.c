@@ -63,3 +63,7 @@ static inline s32 remapIndex(s32 index) {
     }
     return index;
 }
+
+extern "C" bool fn_8037E7AC(s32 index) {
+    return (lbl_8053AD78->unk_0xE8 & (u8)(1 << remapIndex(index))) != 0;
+}

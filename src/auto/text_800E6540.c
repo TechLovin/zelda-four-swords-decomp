@@ -1662,6 +1662,7 @@ void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
 }
 
+#pragma gecko_float_typecasts on
 void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;
@@ -1673,7 +1674,7 @@ void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     } else {
         alpha = 255.0f * shape->mData->mAlphaBaseValue;
     }
-    ptcl->mPrmColorAlphaAnm = alpha;
+    ptcl->mPrmColorAlphaAnm = (u8)alpha;
 }
 #pragma gecko_float_typecasts reset
 
@@ -2106,14 +2107,17 @@ void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     fn_800468F8(work->mEmitter->mGlobalRot, mtx, work->mGlobalRot);
     fn_80046ED8(work->mGlobalRot, &work->mEmitter->mLocalDir, &work->mGlobalEmtrDir);
 }
-#pragma cplusplus on
-extern "C" JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr) {
-    if (data->mVersion == '2-10') {
+#pragma dont_inline reset
+
+JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr) {
+    if (*(const u32*)((const u8*)data + 4) == '2-10') {
         fn_800F3398(self, data, resMgr);
     }
     return self;
 }
-#pragma cplusplus reset
+
+/* fn_800F3358 is in another file in the original (JPAResourceLoader): drop dont_inline once this file is split. */
+#pragma dont_inline on
 JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, void* heap) {
     JPAResourceLoader loader;
 

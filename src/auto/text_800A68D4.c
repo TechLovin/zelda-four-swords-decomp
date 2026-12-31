@@ -1,6 +1,10 @@
 /* Functions from 0x800A68D4 to 0x800BB5F0, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_800A717C(void) {
+    return 0;
+}
+
 void fn_800A7338(void) {
 
 }

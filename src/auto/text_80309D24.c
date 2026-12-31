@@ -42,6 +42,13 @@ extern const f32 lbl_8054167C; /* 0.707107f, scales diagonals */
 extern u8 lbl_8053AD34[4];
 extern u8 lbl_8053AD38[4];
 
+u32 fn_80309D24(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
+    if (port == PORT_NONE) {
+        return 0;
+    }
+    return self->unk_0x4[port] & mask;
+}
+
 u32 fn_80309D48(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
     if (port == PORT_NONE) {
         return 0;

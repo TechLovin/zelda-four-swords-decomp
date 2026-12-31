@@ -2298,6 +2298,8 @@ extern "C" void fn_800ADD9C(J2DIndBlockFull* self) {
 }
 
 /* J2DPEBlock::initialize */
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
+/* J2DPEBlock::initialize() */
 extern "C" void fn_800ADE68(J2DPEBlock* self) {
     self->mAlphaComp.mAlphaCmp = lbl_8053BB26;
     self->mAlphaComp.mRef0 = 0;
@@ -2305,6 +2307,7 @@ extern "C" void fn_800ADE68(J2DPEBlock* self) {
     self->mBlend.setBlendInfo(lbl_8053BB18);
     self->mDither = lbl_8053BB1C;
 }
+#pragma auto_inline reset
 
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DPEBlock::setGX */

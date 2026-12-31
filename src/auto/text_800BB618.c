@@ -269,7 +269,9 @@ typedef struct J3DMatPacket {
     /* 0x2C */ J3DShapePacket* mpShapePacket;
     /* 0x30 */ J3DMaterial* mpMaterial;
     /* 0x34 */ u32 mDiffFlag;
-} J3DMatPacket;
+    /* 0x38 */ void* mpTexture;
+    /* 0x3C */ void* mpMaterialAnm;
+} J3DMatPacket; // size 0x40
 
 extern u8 lbl_8049A3D8[];   /* J3DShapePacket's vtable */
 extern u8 lbl_8049A400[];   /* J3DDrawPacket's vtable */
@@ -573,27 +575,37 @@ HandlerTable* fn_800BC4D4(HandlerTable* self, s16 shouldDelete) {
 }
 
 s32 fn_800BC530(J3DDrawPacket* self, u32 size) {
+    s32 error;
     J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
     if (dlObj != NULL) {
         J3DDisplayListObj_ct(dlObj);
     }
     self->mpDisplayListObj = dlObj;
     if (self->mpDisplayListObj == NULL) {
-        return 4;
+        return kJ3DError_Alloc;
     }
-    return fn_800BC19C(self->mpDisplayListObj, size);
+    error = fn_800BC19C(self->mpDisplayListObj, size);
+    if (error != kJ3DError_Success) {
+        return error;
+    }
+    return kJ3DError_Success;
 }
 
 s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
+    J3DError error;
     J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
     if (dlObj != NULL) {
         J3DDisplayListObj_ct(dlObj);
     }
     self->mpDisplayListObj = dlObj;
     if (self->mpDisplayListObj == NULL) {
-        return 4;
+        return kJ3DError_Alloc;
     }
-    return fn_800BC1FC(self->mpDisplayListObj, size);
+    error = (J3DError)fn_800BC1FC(self->mpDisplayListObj, size);
+    if (error != kJ3DError_Success) {
+        return error;
+    }
+    return kJ3DError_Success;
 }
 
 extern u8 lbl_8049A3EC[]; /* JSURandomInputStream's vtable */

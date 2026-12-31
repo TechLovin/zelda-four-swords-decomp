@@ -681,6 +681,16 @@ extern "C" void fn_8009A8C8(J2DPicture* self, f32 x, f32 y, bool mirrorX, bool m
 extern "C" void fn_8009A908(J2DPicture* self, f32 x, f32 y, f32 width, f32 height, f32 texX, f32 texY, f32 texWidth, f32 texHeight) {
     self->drawOut(TBox2(x, y, x + width, y + height), TBox2(texX, texY, texX + texWidth, texY + texHeight));
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009A96C(J2DPicture* self, f32 x, f32 y, f32 width, f32 height, f32 texX, f32 texY) {
+    if (self->mTexture[0] != 0) {
+        self->drawOut(TBox2(x, y, x + width, y + height),
+                      TBox2(texX, texY, texX + self->mTexture[0]->getWidth(), texY + self->mTexture[0]->getHeight()));
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

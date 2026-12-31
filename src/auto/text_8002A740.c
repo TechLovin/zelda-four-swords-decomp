@@ -30,7 +30,25 @@ private:
 };
 #pragma cplusplus reset
 
-extern void fn_8002A7F0(void* thread);                          // JASAudioThread::stop
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+} OSMessageQueue; // size 0x20
+
+#define OS_MESSAGE_BLOCK 1
+
+typedef struct JASAudioThread {
+    /* 0x00 */ u8 unk_0x0[0x30];
+    /* 0x30 */ OSMessageQueue mMessageQueue;
+} JASAudioThread;
+
+/* Messages the audio thread's loop handles */
+#define AUDIOMSG_STOP 2
+
+extern BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags); // OSJamMessage
+
+void fn_8002A7F0(JASAudioThread* self);                         // JASAudioThread::stop
 extern void fn_8002C308(f32 level);                             // JASDriver::setDSPLevel
 extern f32 fn_8002C330(void);                                   // JASDriver::getDSPLevel
 extern u8 fn_8002C3EC(JASDriverCallback callback, void* data);  // JASDriver::registerSubFrameCallback

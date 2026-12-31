@@ -383,6 +383,15 @@ void fn_80081F48(void) {
 
 }
 
+void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {
+    self->mMagic = 'HM';
+    self->mFlags = flags;
+    self->mGroupId = groupId;
+    self->mSize = size;
+    self->mPrev = prev;
+    self->mNext = next;
+}
+
 CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2) {
     CMemBlock* newBlock = NULL;
 

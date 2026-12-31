@@ -50,20 +50,16 @@ u8 fn_80332378(UnkActor* self);
 u8 fn_80332378(UnkActor* self) {
     Vec3f normal;
     u8 result;
+    s32 layer;
 
-    normal.x = normal.y = normal.z = lbl_80541E9C;
-    result = fn_801F2618(self, &normal, 0);
-    if (result == 1) {
-        s32 layer;
-
+    normal.x = normal.y = normal.z = 0.0f;
+    if ((result = fn_801F2618(self, &normal, 0)) == 1) {
         fn_801F11B4(self);
         layer = self->mLayer;
-        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 1 && normal.y < lbl_80541E9C) {
-            self->unk_0x2BC = lbl_80541E9C;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 1 && normal.y < 0.0f) {
+            self->unk_0x2BC = 0.0f;
         }
     } else {
-        s32 layer;
-
         if (self->unk_0x270 > 0) {
             if (self->unk_0x270 != self->unk_0x274) {
                 self->unk_0x274 = self->unk_0x270;
@@ -77,10 +73,9 @@ u8 fn_80332378(UnkActor* self) {
             }
         }
         layer = self->mLayer;
-        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 1 && self->unk_0x2A9 == 1 &&
-            lbl_80541E9C == self->unk_0x2B4) {
-            self->unk_0x40 = lbl_80541E9C;
-            self->unk_0x2BC = lbl_80541E9C;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 1 && self->unk_0x2A9 == 1 && 0.0f == self->unk_0x2B4) {
+            self->unk_0x40 = 0.0f;
+            self->unk_0x2BC = 0.0f;
         }
     }
     return result;

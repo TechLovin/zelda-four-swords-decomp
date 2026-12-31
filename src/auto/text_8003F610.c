@@ -247,7 +247,12 @@ typedef struct FSTEntry {
 #define entryIsDir(i) (((FstStart_8053A4EC[i].isDirAndStringOff & 0xFF000000) == 0) ? FALSE : TRUE)
 
 extern FSTEntry* FstStart_8053A4EC;
+extern u32 MaxEntryNum_8053A4F4;
 extern u32 lbl_8053A4F8; // currentDirectory
+
+extern s32 fn_8004810C(const char* path);          // DVDConvertPathToEntrynum
+extern BOOL fn_800486C0(char* path, u32 maxlen);   // DVDGetCurrentDir
+extern s32 fn_8004ADC0(DVDCommandBlock* block);    // DVDCancel
 
 extern u32 fn_80048560(u32 entry, char* path, u32 maxlen); // entryToPath
 extern BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio); // DVDReadAbsAsyncPrio

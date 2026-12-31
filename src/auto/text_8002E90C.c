@@ -1,2 +1,42 @@
 /* Functions from 0x8002E90C to 0x8003046C, found by decomp-toolkit. */
 #include "common.h"
+
+/* JSystem's JAudio code, written in C: wave banks and the BNK parser. */
+typedef struct JKRHeap JKRHeap;
+
+typedef struct JASWaveInfo {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x02 */ u8 unk_0x02[0x22];
+    /* 0x24 */ s32* unk_0x24;
+} JASWaveInfo; // size 0x28
+
+typedef struct JASWaveHandle {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JASWaveInfo mWaveInfo;
+    /* 0x2C */ void* unk_0x2C;
+    /* 0x30 */ u32 unk_0x30;
+    /* 0x34 */ struct JASWaveHandle* mNext;
+    /* 0x38 */ struct JASWaveHandle* mPrev;
+} JASWaveHandle; // size 0x3C
+
+typedef struct UnkStruct_8002F248 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ void** unk_0x24;
+    /* 0x28 */ u32 unk_0x28;
+} UnkStruct_8002F248;
+
+typedef struct JASBNKHeader {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ s32 mVersion;
+} JASBNKHeader;
+
+extern u8 lbl_804919D0[];
+extern u8 lbl_804919E4[];
+extern s32 lbl_80539BD8[2];
+extern JKRHeap* lbl_8053A2C0; /* JASDram */
+extern u32 lbl_8053A348;      /* sUsedHeapSize */
+
+void* fn_8002F34C(JASBNKHeader* header, JKRHeap* heap);
+void* fn_8002FB90(JASBNKHeader* header, JKRHeap* heap);
+s32 fn_80083A3C(JKRHeap* heap);

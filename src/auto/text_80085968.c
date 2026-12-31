@@ -714,6 +714,13 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+JUTErrorHandler fn_8008C484(JUTErrorHandler callback) {
+    JUTErrorHandler previous = lbl_8053A904;
+
+    lbl_8053A904 = callback;
+    return previous;
+}
+
 extern void* lbl_80499414[];
 void* fn_80085674(void* self, s16 flag);
 void* fn_8008CA44(void** self, s16 flag) {

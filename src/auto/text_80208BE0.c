@@ -18,3 +18,15 @@ typedef struct UnkActor_80208BE0 {
 extern u8 lbl_804A5BD8[]; /* vtable */
 
 void* fn_80207AC0(void* self); /* base constructor */
+
+UnkActor_80208BE0* fn_80208BE0(UnkActor_80208BE0* self) {
+    fn_80207AC0(self);
+    self->vtable = lbl_804A5BD8;
+    self->unk_0x340 = 0;
+    self->unk_0x344 = 0;
+    self->unk_0x345 = 0;
+    self->unk_0x346 = 0;
+    self->unk_0x348 = 0;
+    self->unk_0x34A = 0;
+    return self;
+}

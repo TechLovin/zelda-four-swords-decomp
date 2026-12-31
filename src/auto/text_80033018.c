@@ -65,3 +65,17 @@ JASSeqCtrl* fn_800332D0(JASSeqCtrl* ctrl) {
     return ctrl;
 }
 
+void fn_80033338(JASSeqCtrl* ctrl) {
+    fn_80035F4C(&ctrl->mReader);
+    ctrl->mParser = &lbl_8053A380;
+    ctrl->mWaitTimer = 0;
+    ctrl->unk_0x44 = 0;
+    ctrl->unk_0x48 = 0;
+    ctrl->unk_0x4C = 0;
+    ctrl->unk_0x4E = 0;
+    ctrl->unk_0x50 = 0;
+    ctrl->unk_0x54 = 0;
+    ctrl->unk_0x58 = 0;
+    ctrl->unk_0x51 = 0;
+}
+

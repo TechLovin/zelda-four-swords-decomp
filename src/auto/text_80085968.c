@@ -1429,6 +1429,28 @@ JUTDirectFile* fn_80089534(JUTDirectFile* self, s16 shouldDelete) {
     return self;
 }
 
+BOOL fn_80089578(JUTDirectFile* self, const char* path) {
+    BOOL interrupts;
+    BOOL opened;
+
+    if (path == NULL) {
+        return FALSE;
+    }
+    interrupts = OSEnableInterrupts();
+    opened = fn_80048474(path, &self->mFileInfo);
+    OSRestoreInterrupts(interrupts);
+    if (!opened) {
+        self->mIsOpen = FALSE;
+        return FALSE;
+    }
+    interrupts = OSEnableInterrupts();
+    self->mLength = self->mFileInfo.length;
+    OSRestoreInterrupts(interrupts);
+    self->mPos = 0;
+    self->mIsOpen = TRUE;
+    return TRUE;
+}
+
 void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     u16* pixel;
     s32 i;

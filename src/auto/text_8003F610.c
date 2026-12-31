@@ -677,7 +677,8 @@ typedef struct GXTlutRegion {
 } GXTlutRegion; // size 0x10
 
 typedef struct GXData {
-    /* 0x000 */ u8 unk_0x000[0xC];
+    /* 0x000 */ u8 unk_0x000[0x8];
+    /* 0x008 */ u32 cpEnable;
     /* 0x00C */ u32 cpStatus;
     /* 0x010 */ u8 unk_0x010[0x1F8];
     /* 0x208 */ GXTexRegion TexRegions0[8];
@@ -1494,6 +1495,43 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][1] = 0.0f;
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
+}
+
+void __DVDInitWA(void) {
+    NextCommandNumber_8053A4E4 = 0;
+    CommandList_804B5810[0].cmd = -1;
+    __DVDLowSetWAType(0, 0);
+    OSInitAlarm();
+}
+
+void fn_80047578(void) {
+    s32 n = NextCommandNumber_8053A4E4;
+
+    if (CommandList_804B5810[n].cmd == 1) {
+        ++NextCommandNumber_8053A4E4;
+        fn_8004766C(CommandList_804B5810[n].addr, CommandList_804B5810[n].length, CommandList_804B5810[n].offset, CommandList_804B5810[n].callback);
+    } else if (CommandList_804B5810[n].cmd == 2) {
+        ++NextCommandNumber_8053A4E4;
+        fn_80047A94(CommandList_804B5810[n].offset, CommandList_804B5810[n].callback);
+    }
+}
+
+void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context) {
+    OSContext exceptionContext;
+    DVDLowCallback callback;
+
+    __OSMaskInterrupts(0x400);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    callback = Callback_8053A4A8;
+    Callback_8053A4A8 = NULL;
+    if (callback != NULL) {
+        callback(0x10);
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
@@ -2700,6 +2738,79 @@ u16 fn_800531D4(void) {
 
 s32 fn_80054A48(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x88);
+}
+
+void fn_80054A50(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    u16* fat0;
+    u16* fat1;
+
+    card = &lbl_804B5BA0[chan];
+    if (result >= 0) {
+        fat0 = (u16*)((u8*)card->workArea + 3 * CARD_SYSTEM_BLOCK_SIZE);
+        fat1 = (u16*)((u8*)card->workArea + 4 * CARD_SYSTEM_BLOCK_SIZE);
+        if (card->currentFat == fat0) {
+            card->currentFat = fat1;
+            memcpy(fat1, fat0, CARD_SYSTEM_BLOCK_SIZE);
+        } else {
+            card->currentFat = fat0;
+            memcpy(fat0, fat1, CARD_SYSTEM_BLOCK_SIZE);
+        }
+    }
+
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->eraseCallback;
+    if (callback != NULL) {
+        card->eraseCallback = NULL;
+        callback(chan, result);
+    }
+}
+
+void fn_80054B24(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    u16* fat;
+    u32 addr;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    fat = card->currentFat;
+    addr = ((u32)fat - (u32)card->workArea) / CARD_SYSTEM_BLOCK_SIZE * card->sectorSize;
+    result = fn_800549E4(chan, addr, CARD_SYSTEM_BLOCK_SIZE, fat, fn_80054A50);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->eraseCallback;
+    if (callback != NULL) {
+        card->eraseCallback = NULL;
+        callback(chan, result);
+    }
+}
+
+s32 fn_80054D04(s32 chan, u16* fat, CARDCallback callback) {
+    CARDControl* card;
+    u32 addr;
+
+    card = &lbl_804B5BA0[chan];
+    ++fat[2];
+    fn_80055014(fat + 2, CARD_SYSTEM_BLOCK_SIZE - sizeof(u32), &fat[0], &fat[1]);
+    fn_80040F90(fat, CARD_SYSTEM_BLOCK_SIZE);
+
+    card->eraseCallback = callback;
+    addr = ((u32)fat - (u32)card->workArea) / CARD_SYSTEM_BLOCK_SIZE * card->sectorSize;
+    return fn_80053048(chan, addr, fn_80054B24);
 }
 
 s32 fn_80054DB0(void *arg0) {

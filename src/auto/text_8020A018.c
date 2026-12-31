@@ -29,3 +29,20 @@ s32 fn_8023B6CC(s32 player);
 void fn_80207830(void* self, u16 index, s32 player, s32 arg3, void* pos, s32 arg5);
 
 #pragma exceptions on
+
+s32 fn_8020A018(UnkActor* self) {
+    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053F964 &&
+        self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053F964) {
+        s32 sp8;
+        s32 player = fn_801F285C(self, NULL, &sp8, 1, -1);
+
+        if (player >= 0) {
+            void* obj = fn_801F666C(fn_801F856C(), self->unk_0x2A8);
+
+            if (obj != NULL) {
+                fn_80207830(obj, self->unk_0x094, player, fn_8023B6CC(player), fn_8023E724(player), sp8);
+            }
+        }
+    }
+    return 0;
+}

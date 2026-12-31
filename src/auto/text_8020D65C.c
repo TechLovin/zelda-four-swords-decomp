@@ -16,6 +16,10 @@ typedef struct UnkStruct_804CB8B0 {
     /* 0x004 */ UnkList_8020D60C mLists[2];
 } UnkStruct_804CB8B0; /* size 0xF0C */
 
+static inline void UnkList_8020D60C_clear(UnkList_8020D60C* self) {
+    self->mCount = 0;
+}
+
 void fn_8020D65C(void) {
 
 }

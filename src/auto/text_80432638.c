@@ -53,3 +53,20 @@ UnkBox2f* fn_80095FB4(J2DPane* pane);
 void fn_8009D340(J2DScreen* screen, f32 x, f32 y, const J2DGrafContext* grafContext); /* J2DScreen::draw (inferred) */
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
+
+void fn_80432638(UnkStruct_80432638* self) {
+    if (self->unk_0xAC) {
+        f32 x1 = fn_80095FB4(self->unk_0x18->mPane)->x1;
+        f32 x = self->unk_0x18->mX;
+        f32 y1 = fn_80095FB4(self->unk_0x18->mPane)->y1;
+        f32 y = self->unk_0x18->mY;
+        f32 dx;
+        f32 dy;
+
+        fn_8013B490(lbl_8053AB10);
+        dx = x1 - x;
+        dy = y1 - y;
+        fn_80402E08(self->unk_0x3C, dx + lbl_8050DB0C.unk_0x23E, dy + lbl_8050DB0C.unk_0x240);
+        fn_8009D340(self->mScreen, lbl_80543BA8, lbl_80543BA8, lbl_8053AB10->mGrafContext);
+    }
+}

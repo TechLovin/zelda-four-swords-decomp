@@ -67,12 +67,11 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
 }
 
 void fn_80217ED4(UnkStruct_80217ED4* self) {
-    const u16* id;
     UnkActor* actor = self->mActor;
     s32 i;
 
-    for (i = 0, id = lbl_8046A5A0; i < 6; i++, id++) {
-        JPABaseEmitter* emitter = fn_8013CC50(actor->mLayer, UnkActor_getPos(actor), *id, 1, 1, NULL, NULL, 1, lbl_8053FC38);
+    for (i = 0; i < 6; i++) {
+        JPABaseEmitter* emitter = fn_8013CC50(actor->mLayer, UnkActor_getPos(actor), lbl_8046A5A0[i], 1, 1, NULL, NULL, 1, lbl_8053FC38);
         if (emitter != NULL) {
             JPABaseEmitter_setGlobalScale(emitter, &lbl_804CD838);
         }

@@ -13,3 +13,23 @@ typedef struct UnkActor {
 
 extern const f32 lbl_8053EFFC; /* 6.0f */
 u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance);
+
+u8 fn_801CFCF0(UnkActor* self, s32 direction) {
+    f32 distance = lbl_8053EFFC;
+
+    switch (direction) {
+        case 0:
+            distance += self->unk_0x88;
+            break;
+        case 1:
+            distance -= self->unk_0x80;
+            break;
+        case 2:
+            distance += self->unk_0x8C;
+            break;
+        case 3:
+            distance -= self->unk_0x84;
+            break;
+    }
+    return fn_801CFD68(self, direction, distance);
+}

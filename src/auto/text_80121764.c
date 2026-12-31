@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkActor_80121764 {
     /* 0x000 */ u8 pad_0x0[0x11C];
@@ -21,3 +22,18 @@ typedef struct UnkStruct_80121764 {
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_80121764(UnkStruct_80121764* self) {
+    s32 i;
+
+    if (self->unk_0x332 != 0) {
+        for (i = 0; i < self->count; i++) {
+            UnkActor_80121764* actor = fn_801F666C(fn_801F856C(), self->ids[i]);
+
+            if (actor != NULL && actor->unk_0x1A0 == 'LIMT') {
+                actor->unk_0x11C = 0;
+                self->ids[i] = -1;
+            }
+        }
+    }
+}

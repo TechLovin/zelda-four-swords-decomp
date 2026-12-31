@@ -13,3 +13,20 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
+#pragma exceptions on
+BOOL fn_802E948C(UnkStruct_802E948C* self, f32 target, s32 frames) {
+    f32 step;
+
+    if (self->unk_0x270 == target) {
+        return FALSE;
+    }
+
+    step = fabsf(self->unk_0x270 - target) / frames;
+    if (self->unk_0x270 < target) {
+        self->unk_0x278 = step;
+    } else {
+        self->unk_0x278 = -step;
+    }
+    self->unk_0x274 = target;
+    return TRUE;
+}

@@ -1487,6 +1487,8 @@ extern TRKCPUState gTRKCPUState;
 extern TRKStepStatus lbl_80497A0C; // gTRKStepStatus
 extern TRKExceptionStatus gTRKExceptionStatus_804979FC;
 extern s32 fn_80064DF0(u32* instruction, u32 address); // TRKTargetReadInstruction
+extern void fn_800656EC(u32 data, u32 start, u32* length); // TRK__write_aram
+extern void fn_800658D8(u32 data, u32 start, u32* length); // TRK__read_aram
 
 extern BOOL TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);

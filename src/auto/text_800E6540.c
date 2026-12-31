@@ -2159,6 +2159,18 @@ void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPA
     }
 }
 
+void fn_800EE37C(JPAFieldSpin* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    Mtx mtx;
+    TVec3f axis;
+
+    fn_80046ED8(work->mGlobalRot, &block->mDir, &axis);
+    TVec3f_normalize(&axis);
+    fn_80046C8C(mtx, &axis, block->mMag);
+    TVec3f_set(&self->mAxisX, mtx[0][0], mtx[1][0], mtx[2][0]);
+    TVec3f_set(&self->mAxisY, mtx[0][1], mtx[1][1], mtx[2][1]);
+    TVec3f_set(&self->mAxisZ, mtx[0][2], mtx[1][2], mtx[2][2]);
+}
+
 JPAFieldBlock* fn_800EE710(JPAFieldBlock* self, const JPAFieldBlockData* data, struct JKRHeap* heap) {
     self->mData = data;
     fn_800EE748(self, heap);
@@ -2536,8 +2548,48 @@ extern "C" void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABase
 }
 #pragma cplusplus reset
 
-/* fn_800EF008 is in another file in the original (JPAMath): drop dont_inline once this file is split. */
+/* fn_800EEDCC (JPAKeyBlock) and fn_800EF008 (JPAMath) are in other files in the original: drop dont_inline once this
+ * file is split. */
 #pragma dont_inline on
+/* JPAResource::calcKey */
+void fn_800F2FD4(JPAResource* self, JPAEmitterWorkData* work) {
+    s32 i;
+
+    for (i = self->mKeyNum - 1; i >= 0; i--) {
+        f32 value = fn_800EEDCC(self->mKeyBlocks[i], work->mEmitter->mTick);
+
+        switch (self->mKeyBlocks[i]->mData->mID) {
+        case 0:
+            work->mEmitter->mRate = value;
+            break;
+        case 1:
+            work->mEmitter->mVolumeSize = value;
+            break;
+        case 3:
+            work->mEmitter->mVolumeMinRad = value;
+            break;
+        case 4:
+            work->mEmitter->mLifeTime = value;
+            break;
+        case 6:
+            work->mEmitter->mAwayFromCenterSpeed = value;
+            break;
+        case 7:
+            work->mEmitter->mAwayFromAxisSpeed = value;
+            break;
+        case 8:
+            work->mEmitter->mDirSpeed = value;
+            break;
+        case 9:
+            work->mEmitter->mSpread = value;
+            break;
+        case 10:
+            work->mEmitter->mScaleOut = value;
+            break;
+        }
+    }
+}
+
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx mtx;
 

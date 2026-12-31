@@ -45,6 +45,16 @@ void fn_8019CDE4(s32 index, s32 bit) {
     lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 |= 1 << (index * 4 + bit);
 }
 
+BOOL fn_8019CE40(s32 index, s32 bit) {
+    if (index < 0 || index > 7) {
+        return FALSE;
+    }
+    if (bit < 0 || bit > 3) {
+        return FALSE;
+    }
+    return (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & (1 << (index * 4 + bit))) != 0;
+}
+
 void fn_8019CEAC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xB0) = arg1;
 }
@@ -65,5 +75,9 @@ void fn_8019CECC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
+}
+
+void fn_8019CEE8(u8 arg0) {
+    lbl_80529DEC.unk_0x24D = arg0;
 }
 

@@ -23,3 +23,10 @@ typedef struct UnkPlayer {
 Vec3f* fn_8024E018(UnkPlayer* player) {
     return &player->unk_0x2B8;
 }
+
+void fn_8024E020(UnkPlayer* __restrict player, const Vec3f* __restrict src) {
+    player->unk_0x2B8.x = src->x;
+    player->unk_0x2B8.y = src->y;
+    player->unk_0x2B8.z = src->z;
+}
+

@@ -16,3 +16,8 @@ void fn_800225D8(void) {
 void fn_8002279C(void) {
 
 }
+
+s32 fn_800227A0(s32 arg0) {
+    return arg0 + 0x330;
+}
+

@@ -79,6 +79,10 @@ void fn_800C6CF8(void) {
 
 }
 
+s32 fn_800C7034(void) {
+    return 0;
+}
+
 void fn_800C7658(void) {
 
 }
@@ -156,11 +160,11 @@ s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 
 #pragma cplusplus on
 extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) {
-    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
     J3DGXColor defaultColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    u16 colorIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mMatColorIdx[no];
 
-    if (initData->mMatColorIdx[no] != 0xFFFF) {
-        return factory->mpMatColor[initData->mMatColorIdx[no]];
+    if (colorIdx != 0xFFFF) {
+        return factory->mpMatColor[colorIdx];
     }
     return defaultColor;
 }

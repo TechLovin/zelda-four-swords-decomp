@@ -1074,9 +1074,8 @@ J3DTevStage* fn_800DE288(J3DTevBlock4* block, u32 idx) {
 }
 
 void fn_800DE29C(J3DTevBlock4* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
-    J3DTevStage* stage = &block->mTevStage[idx];
-    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
-    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x03) | info->mRasSel;
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
 void fn_800DE30C(J3DTevBlock4* block, u32 idx, const J3DTevSwapModeTable* table) {

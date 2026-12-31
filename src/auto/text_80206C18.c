@@ -28,3 +28,12 @@ extern const f32 lbl_8053F8AC;
 u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);
 u8 fn_8020609C(UnkActor* self);
 
+u8 fn_80206C18(UnkActor* self) {
+    u8 result = 0;
+
+    if (!fn_8020609C(self) && !(self->unk_0x230 & 0x1000) && self->unk_0x88 - self->unk_0x80 > lbl_8053F8AC &&
+        self->unk_0x8C - self->unk_0x84 > lbl_8053F8AC) {
+        result = fn_801F2618(self, &self->unk_0x264, lbl_8053EFC0);
+    }
+    return result;
+}

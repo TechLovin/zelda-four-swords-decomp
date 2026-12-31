@@ -515,3 +515,9 @@ void fn_80035128(void* unused, JASTrack* track, u32 index) {
     fn_8003744C(track, index, 0);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80035158(JASSeqParser* self, JASTrack* track, JASSeqCommand command, u32 unused, u32* args) {
+    return (self->*command)(track, args);
+}
+#pragma cplusplus reset
+

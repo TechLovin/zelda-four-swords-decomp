@@ -1253,6 +1253,7 @@ extern "C" void fn_800A6D38(J2DTexGenBlock* self) {
     }
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::setGX() */
 extern "C" void fn_800A6E28(J2DTexGenBlock* self) {
     fn_8005B93C(self->mTexGenNum);

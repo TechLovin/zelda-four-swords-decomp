@@ -363,6 +363,18 @@ UnkStruct_8030ABFC* fn_8042AD70(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     return self;
 }
 
+extern u8 lbl_804B15F4[0x10];             /* vtable */
+UnkStruct_8030ABFC* fn_8042B0DC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B15F4;
+        lbl_8053AE7C = NULL;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offset = 2;

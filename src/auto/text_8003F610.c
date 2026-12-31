@@ -4967,6 +4967,7 @@ void fn_80051D00(void) {
     OSRestoreInterrupts(enabled);
 }
 
+#pragma dont_inline on
 void fn_80051D40(void) {
     BOOL enabled;
     u16 reg;
@@ -4994,7 +4995,7 @@ void fn_80051D40(void) {
         OSRestoreInterrupts(enabled);
     }
 }
-
+#pragma dont_inline reset
 void fn_80051E04(char* str, ...) {
 }
 
@@ -5088,6 +5089,33 @@ void fn_800522EC(s32 chan, OSContext* context) {
             callback(chan, CARD_RESULT_NOCARD);
         }
     }
+}
+
+s32 fn_80053048(s32 chan, u32 addr, CARDCallback callback) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    s32 result;
+
+    card->cmd[0] = 0xF1;
+    card->cmd[1] = (addr >> 17) & 0x7F;
+    card->cmd[2] = (addr >> 9) & 0xFF;
+    card->cmdlen = 3;
+    card->mode = -1;
+    card->retry = 3;
+
+    result = fn_80052C44(chan, NULL, callback);
+    if (result == CARD_RESULT_BUSY) {
+        result = CARD_RESULT_READY;
+    } else if (result >= 0) {
+        if (!fn_80071F64(chan, card->cmd, card->cmdlen, 1)) {
+            card->exiCallback = NULL;
+            result = CARD_RESULT_NOCARD;
+        } else {
+            result = CARD_RESULT_READY;
+        }
+        EXIDeselect(chan);
+        EXIUnlock(chan);
+    }
+    return result;
 }
 
 #pragma dont_inline on
@@ -6786,8 +6814,10 @@ void fn_8005ECBC(s32 id, GXColor* color) {
 }
 
 void fn_8005ED30(s32 stage, s32 sel) {
-    u32* Kreg = &__GXData->tevKsel[stage >> 1];
+    u32* Kreg;
 
+    Kreg = __GXData->tevKsel;
+    Kreg += stage >> 1;
     if (stage & 1) {
         SET_REG_FIELD(*Kreg, 5, 14, sel);
     } else {
@@ -7137,6 +7167,26 @@ void fn_80060054(f32 scale, f32 offset) {
     GXWGFifo.u32 = 0x101F;
     GXWGFifo.f32 = oz;
     __GXData->bpSent = 1;
+}
+
+void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht) {
+    u32 tp;
+    u32 lf;
+    u32 bm;
+    u32 rt;
+
+    tp = top + 342;
+    lf = left + 342;
+    bm = tp + (ht - 1);
+    rt = lf + (wd - 1);
+
+    SET_REG_FIELD(__GXData->suScis0, 11, 0, tp);
+    SET_REG_FIELD(__GXData->suScis0, 11, 12, lf);
+    SET_REG_FIELD(__GXData->suScis1, 11, 0, bm);
+    SET_REG_FIELD(__GXData->suScis1, 11, 12, rt);
+    GX_WRITE_BP_REG(__GXData->suScis0);
+    GX_WRITE_BP_REG(__GXData->suScis1);
+    __GXData->bpSent = 0;
 }
 
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
@@ -7860,6 +7910,38 @@ void fn_80063F80(TRKBuffer* buffer) {
     notify.instruction = instruction;
     notify.exceptionID = (u16)gTRKCPUState.exceptionID;
     fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
+}
+
+s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {
+    s32 error;
+    u32 count;
+    u32* data;
+    TRKExceptionStatus savedStatus;
+
+    if (lastRegister > 0x24) {
+        return DS_InvalidRegister;
+    }
+
+    savedStatus = gTRKExceptionStatus_804979FC;
+    gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
+
+    data = &gTRKCPUState.gpr[firstRegister];
+    count = lastRegister - firstRegister + 1;
+    *length = count * sizeof(u32);
+
+    if (read) {
+        error = fn_800612F4(buffer, data, count);
+    } else {
+        error = fn_80061084(buffer, data, count);
+    }
+
+    if (gTRKExceptionStatus_804979FC.exceptionDetected) {
+        *length = 0;
+        error = DS_CWDSException;
+    }
+
+    gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
 }
 
 s32 fn_80064DF0(u32* instruction, u32 address) {

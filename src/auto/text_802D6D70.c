@@ -393,10 +393,9 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
 }
 
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
-    s32 index = arg1 < 8 ? 0 : arg1 - 7;
-    u64 mask = 0xFULL << (60 - arg2 * 4);
-
-    return (mask & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> (60 - arg2 * 4);
+    arg1 = arg1 < 8 ? 0 : arg1 - 7;
+    arg2 = 60 - arg2 * 4;
+    return ((0xFULL << arg2) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][arg1]) >> arg2;
 }
 
 u8 fn_802D7E04(void* self, s32 index) {
@@ -716,7 +715,8 @@ BOOL fn_802DEBA0(void) {
         return FALSE;
     }
     obj = lbl_8053AAF8->unk_0x04;
-    if ((obj->unk_0x0C->unk_0x04 == 9 && obj->unk_0x0C->unk_0x08 == 3) || obj->unk_0x0C->unk_0x04 >= 13) {
+    if ((obj->unk_0x0C->unk_0x04 == 9 && obj->unk_0x0C->unk_0x08 == 3) ||
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 >= 13) {
         return TRUE;
     }
     return FALSE;

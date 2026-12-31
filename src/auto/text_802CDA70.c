@@ -25,3 +25,26 @@ extern const f32 lbl_80540E14; // -5.0f
 extern const f32 lbl_80540E18;
 extern const f32 lbl_80540E1C;
 
+void fn_802CDA70(UnkActor_802CDA70* self) {
+    self->mBoxMin.x = lbl_80540E14;
+    self->mBoxMin.y = lbl_80540E14;
+    self->mBoxMax.x = lbl_80540E18;
+    self->mBoxMax.y = lbl_80540E18;
+    self->unk_0x23C = 0;
+    self->mType = self->mParams & 0x3F;
+
+    if (self->mType != 2) {
+        self->mPos.x += lbl_80540E1C;
+        self->mPos.y += lbl_80540E1C;
+    } else {
+        self->mPos.x += lbl_80540E1C;
+    }
+
+    if (self->mType == 0 || self->mType == 3) {
+        self->unk_0x230 = 0;
+    } else if (self->mType == 1) {
+        self->unk_0x230 = 5;
+    } else {
+        self->unk_0x230 = 8;
+    }
+}

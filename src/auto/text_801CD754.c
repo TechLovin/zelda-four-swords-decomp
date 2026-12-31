@@ -37,19 +37,6 @@ static inline f32 sqrtf(f32 x) {
     return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
-/* Same as fn_801CD8E4 (text_801CD8E4.c) */
-static inline BOOL approachValue(f32* value, f32 target, f32 ratio, f32 threshold) {
-    if (ratio > 1.0f) {
-        ratio = 1.0f;
-    }
-    threshold = __fabsf(threshold);
-    *value += ratio * (target - *value);
-    if (__fabsf(*value - target) <= threshold) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
 #pragma cplusplus on
 
 struct Vec2 {
@@ -78,22 +65,22 @@ static inline void approach(f32* value, f32 target, f32 ratio) {
 }
 
 #pragma cplusplus on
-extern "C" bool fn_801CD754(Vec2* __restrict pos, const Vec2* target, f32 ratio, f32 minStep, f32 maxStep) {
+extern "C" bool fn_801CD754(Vec2* pos, const Vec2 target, f32 ratio, f32 minStep, f32 maxStep) {
     f32 distance;
     u8 reached;
 
     ratio = clamp(ratio, 0.0f, 1.0f);
-    distance = (*target - *pos).length();
+    distance = (target - *pos).length();
     if (distance > 0.0f) {
         if (distance * ratio < minStep) {
             ratio = clamp(minStep * (1.0f / distance), ratio, 1.0f);
         } else if (distance * ratio > maxStep) {
             ratio = clamp(maxStep * (1.0f / distance), 0.0f, ratio);
         }
-        approachValue(&pos->x, target->x, ratio, 0.0f);
-        approachValue(&pos->y, target->y, ratio, 0.0f);
+        approach(&pos->x, target.x, ratio);
+        approach(&pos->y, target.y, ratio);
     }
-    reached = *pos == *target;
+    reached = *pos == target;
     return !reached;
 }
 #pragma cplusplus reset

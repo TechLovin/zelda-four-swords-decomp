@@ -44,7 +44,7 @@ BOOL fn_802189AC(UnkStruct_802189AC* self) {
             f32 dx = actor->mPosX - self->mActor->mPosX;
             f32 dy = actor->mPosY - self->mActor->mPosY;
 
-            if (square(dx) + square(dy) <= lbl_8053FC54) {
+            if (square(dx) + square(dy) <= 1024.0f) {
                 found = TRUE;
                 break;
             }

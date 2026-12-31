@@ -1,5 +1,14 @@
 /* Functions from 0x80039704 to 0x80039B24, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 #define TRACK_PORT_MAX 16
 
@@ -119,6 +128,21 @@ u16 fn_800399D8(JASTrackPort* port, u32 index) {
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value) {
     port->unk_0x00 |= 1 << index;
     port->mValues[index] = value;
+}
+
+extern u8 lbl_80493670[];
+extern u8 lbl_80491994[];
+HandlerTable* fn_80039ABC(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80493670;
+        if (self != NULL) {
+            self->vtable = lbl_80491994;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 s32 fn_80039B18(void) {

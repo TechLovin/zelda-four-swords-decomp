@@ -4795,6 +4795,34 @@ BOOL fn_8004E3B0(u32 mask) {
     return TRUE;
 }
 
+BOOL fn_8004E4C0(u32 mask) {
+    BOOL enabled;
+    u32 disableBits;
+
+    enabled = OSDisableInterrupts();
+
+    mask |= lbl_8053A5E0;
+    lbl_8053A5E0 = 0;
+    mask &= ~(lbl_8053A5D8 | lbl_8053A5DC);
+    lbl_8053A5D0 |= mask;
+    disableBits = lbl_8053A5D0 & lbl_8053A5CC;
+    lbl_8053A5CC &= ~mask;
+    lbl_8053A5E4 &= ~mask;
+
+    if (!(*(u8*)0x800030E3 & 0x40)) {
+        lbl_8053A5D4 |= mask;
+    }
+
+    fn_80074920(disableBits);
+
+    if (lbl_80539C7C == 32) {
+        DoReset();
+    }
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
 void fn_8004EA24(s32 chan, u32 command) {
     BOOL enabled;
     u32 chanBit;
@@ -5940,8 +5968,8 @@ s32 fn_80054D04(s32 chan, u16* fat, CARDCallback callback) {
     return fn_80053048(chan, addr, fn_80054B24);
 }
 
-s32 fn_80054DB0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x84);
+CARDDir* fn_80054DB0(CARDControl* card) {
+    return card->currentDir;
 }
 
 void fn_80054DB8(s32 chan, s32 result) {

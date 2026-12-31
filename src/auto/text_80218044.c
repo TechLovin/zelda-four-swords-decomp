@@ -1,3 +1,71 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct DestructorChain {
+    struct DestructorChain* next;
+    void* destructor;
+    void* object;
+} DestructorChain;
+
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+extern void* __register_global_object(void* object, void* destructor, void* registration);
+extern void fn_80028974(GlobalObject* object);
+extern void* fn_80021D0C(GlobalObject* object, s16 flag);
+extern void* fn_80021CB8(GlobalObject* object, s16 flag);
+extern void* fn_80021C64(GlobalObject* object, s16 flag);
+extern void* fn_80021C10(GlobalObject* object, s16 flag);
+extern void* fn_80021BBC(GlobalObject* object, s16 flag);
+extern void* fn_80021B68(GlobalObject* object, s16 flag);
+extern void* fn_80021B14(GlobalObject* object, s16 flag);
+extern void* fn_80021AC0(GlobalObject* object, s16 flag);
+extern void* fn_80021A6C(GlobalObject* object, s16 flag);
+
+static Vec3f lbl_804CD838;
+static DestructorChain lbl_804CD844;
+static DestructorChain lbl_804CD850;
+static DestructorChain lbl_804CD85C;
+static DestructorChain lbl_804CD868;
+static DestructorChain lbl_804CD874;
+static DestructorChain lbl_804CD880;
+static DestructorChain lbl_804CD88C;
+static DestructorChain lbl_804CD898;
+static DestructorChain lbl_804CD8A4;
+
+extern GlobalObject lbl_804B21AC;
+extern GlobalObject lbl_804B21BC;
+extern GlobalObject lbl_804B21CC;
+extern GlobalObject lbl_804B21DC;
+extern GlobalObject lbl_804B21EC;
+extern GlobalObject lbl_804B21FC;
+extern GlobalObject lbl_804B220C;
+extern GlobalObject lbl_804B221C;
+extern GlobalObject lbl_804B222C;
+extern s8 lbl_8053A2AC;
+extern s8 lbl_8053A2AD;
+extern s8 lbl_8053A2AE;
+extern s8 lbl_8053A2AF;
+extern s8 lbl_8053A2B0;
+extern s8 lbl_8053A2B1;
+extern s8 lbl_8053A2B2;
+extern s8 lbl_8053A2B3;
+extern s8 lbl_8053A2B4;
+extern const f32 lbl_8053F0BC; // 1.7f
+
+static inline void Vec3f_Set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+

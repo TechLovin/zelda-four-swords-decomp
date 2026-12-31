@@ -515,8 +515,6 @@ s32 fn_8008735C(JSUMemoryInputStream* self, void* buffer, s32 length) {
     return length;
 }
 
-#pragma cplusplus reset
-
 /* JSUMemoryInputStream::seekPos */
 s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
     s32 oldPosition = self->mPosition;

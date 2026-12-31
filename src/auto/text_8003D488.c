@@ -179,6 +179,19 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
     }
     return self->mSectionHeap->mSoundNameTable;
 }
+
+#pragma cplusplus on
+extern "C" void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */
+extern "C" void* memcpy(void* dst, const void* src, u32 n);
+extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 alignment) {
+    void* copy = fn_80084514(size, self->mSectionHeap->mHeap, alignment);
+    if (copy != NULL) {
+        memcpy(copy, data, size);
+    }
+    return copy;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_8003E804(void *arg0) {

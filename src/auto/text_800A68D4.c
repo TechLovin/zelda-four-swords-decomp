@@ -23,8 +23,11 @@ typedef struct J2DTevOrder {
     }
 } J2DTevOrder;
 
-typedef struct J2DGXColorS10 {
+typedef struct GXColorS10 {
     /* 0x0 */ s16 r, g, b, a;
+} GXColorS10;
+
+typedef struct J2DGXColorS10 : public GXColorS10 {
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {
@@ -502,6 +505,38 @@ void fn_800B00E0(void) {
 
 void fn_800B56A8(J2DPictureEx* self, void* arg1) {
     self->unk_0x19C = arg1;
+}
+
+void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
+    u8 i;
+    u16 j;
+    u16 k;
+
+    self->mAnmVtxColor = anm;
+    self->mAnmVtxColorFlag = 0;
+    if (anm != NULL) {
+        u16 tableNum = anm->mAnmTableNum[0];
+        for (i = 0; i < 4; i++) {
+            if (self->mVtxColorIndex[i] != 0xFFFF) {
+                for (j = 0; j < tableNum; j++) {
+                    J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
+                    u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
+                    u16 num = data->mNum;
+                    for (k = 0; k < num; k++) {
+                        if (self->mVtxColorIndex[i] == indices[k]) {
+                            self->mAnmVtxColor = anm;
+                            self->mAnmVtxColorFlag |= 1 << i;
+                            goto next;
+                        }
+                    }
+                }
+            }
+        next:;
+        }
+    }
+    if (self->mAnmVtxColorFlag == 0) {
+        self->mAnmVtxColor = NULL;
+    }
 }
 
 void fn_800B7720(J2DTextBoxEx* self) {

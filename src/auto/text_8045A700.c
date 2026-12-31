@@ -45,7 +45,7 @@ static inline JAUSoundTableItem* getData(const UnkSoundInfo_8045A700* self, JAIS
     return fn_8003C484(self->mSoundTable, id);
 }
 
-static inline u8 getTypeID(const UnkSoundInfo_8045A700* self, u32 id) {
+static inline u8 getTypeID(const UnkSoundInfo_8045A700* self, JAISoundID id) {
     return fn_8003C358(self->mSoundTable, id);
 }
 

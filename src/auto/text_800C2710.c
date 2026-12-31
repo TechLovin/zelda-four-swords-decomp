@@ -298,6 +298,10 @@ s32 fn_800CBDBC(void) {
     return 0;
 }
 
+s32 fn_800CBDC4(void) {
+    return 0;
+}
+
 void fn_800CBDCC(void) {
 
 }

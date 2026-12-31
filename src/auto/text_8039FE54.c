@@ -4,3 +4,8 @@
 void fn_8039FE6C(void) {
 
 }
+
+s32 fn_8039FE70(void) {
+    return 1;
+}
+

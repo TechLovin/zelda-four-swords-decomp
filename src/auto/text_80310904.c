@@ -55,15 +55,13 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 }
 
 void fn_80310904(UnkActor* self) {
-    s32 temp;
+    const s32 actorCount = UnkActorManager_getActorCount(fn_801F856C());
+    s32 count = 0;
     s32 i;
-    s32 count;
-    s32 actorCount;
+    s32 temp;
 
-    actorCount = fn_801F856C()->mActorCount;
-    count = 0;
     for (i = 0; i < actorCount; i++) {
-        UnkActor* actor = fn_801F856C()->mActors[i];
+        UnkActor* actor = UnkActorManager_getActor(fn_801F856C(), i);
 
         if (actor != NULL && actor->mType == 'GMTB') {
             self->unk_0x250[count] = i;

@@ -20,3 +20,21 @@ extern const f32 lbl_805404CC;
 u8 fn_8028B850(UnkActor_8028BA5C* self);
 u8 fn_80303750(s32 player);
 
+void fn_8028BA5C(UnkActor_8028BA5C* self) {
+    s32 i;
+
+    self->unk_0x250 = TRUE;
+    for (i = 0; i < 4; i++) {
+        if (fn_80303750(i)) {
+            self->unk_0x250 = FALSE;
+            break;
+        }
+    }
+
+    if (self->unk_0x250 == TRUE) {
+        self->unk_0x234 = fn_8028B850(self);
+    }
+
+    self->unk_0x240 = self->unk_0x234 == 1 ? lbl_805404CC : lbl_805404C0;
+    self->unk_0x244 = self->unk_0x234 == 1 ? 110 : 0;
+}

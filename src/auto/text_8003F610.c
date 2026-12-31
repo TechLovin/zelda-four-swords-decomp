@@ -891,7 +891,9 @@ typedef struct GXData {
     /* 0x130 */ u32 tevc[16];
     /* 0x170 */ u32 teva[16];
     /* 0x1B0 */ u32 tevKsel[8];
-    /* 0x1D0 */ u8 unk_0x1D0[0x1DC - 0x1D0];
+    /* 0x1D0 */ u32 cmode0;
+    /* 0x1D4 */ u32 cmode1;
+    /* 0x1D8 */ u32 zmode;
     /* 0x1DC */ u32 bpMask;
     /* 0x1E0 */ u32 cpDispSrc;
     /* 0x1E4 */ u32 cpDispSize;

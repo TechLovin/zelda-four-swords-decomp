@@ -913,6 +913,8 @@ typedef struct J2DTexMtxInfo {
 typedef struct J2DTexMtx : public J2DTexMtxInfo {
     /* 0x24 */ f32 mTexMtx[3][4];
 
+    J2DTexMtx(const J2DTexMtxInfo& info) { J2DTexMtxInfo::operator=(info); }
+
     void setTexMtxInfo(J2DTexMtxInfo info) { *(J2DTexMtxInfo*)this = info; }
 } J2DTexMtx; // size 0x54
 
@@ -3811,15 +3813,11 @@ extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
     }
 }
 
-extern "C" JUTFont* fn_800B6D10(J2DTextBoxEx* self) {
-    JUTFont* font;
-
-    if (self->mMaterial && self->mMaterial->mTevBlock) {
-        font = self->mMaterial->mTevBlock->getFont();
-    } else {
-        font = 0;
+extern "C" JUTFont* fn_800B6D10(const J2DTextBoxEx* self) {
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        return self->mMaterial->mTevBlock->getFont();
     }
-    return font;
+    return 0;
 }
 
 extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {

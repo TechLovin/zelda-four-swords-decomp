@@ -2672,6 +2672,8 @@ void fn_80075B74(s32 chan, s32 ret) {
     gba->ret = ret;
 }
 
+#pragma dont_inline reset
+
 void fn_80075C44(s32 chan, s32 ret) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     GBABootInfo* bootInfo = &gba->bootInfo;

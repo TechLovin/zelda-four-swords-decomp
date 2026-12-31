@@ -38,3 +38,16 @@ u32 fn_80309C4C(void* self, u32 mask, s32 count);
 void fn_803C24BC(UnkStruct_803CC3DC* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+void fn_803CC3DC(UnkStruct_803CC3DC* self) {
+    if (self->unk_0xB0 > 0) {
+        self->unk_0xB0--;
+    }
+    if (fn_80309C4C(lbl_8053AD30, 0x1300, 1) != 0 || self->unk_0xB0 == 0) {
+        self->unk_0xB0 = -1;
+        self->unk_0x80 = 0;
+        lbl_8053AAF8->unk_0xFF = 1;
+        fn_803C24BC(self);
+        fn_80458880(lbl_8053AF80, 11, -1);
+        lbl_8050EC80.unk_0x08 = lbl_8051C1A0.unk_0x1FF8;
+    }
+}

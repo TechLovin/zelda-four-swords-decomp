@@ -1140,6 +1140,45 @@ typedef struct J2DAnmTevRegKey {
     /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;
 } J2DAnmTevRegKey;
 
+#pragma cplusplus on
+/* The animations attached to a J2DMaterial, and the material's index in each (0xFFFF: none) */
+struct J2DMaterialAnmPointer {
+    J2DMaterialAnmPointer() {
+        s32 i;
+
+        mAnmColor = 0;
+        mColorIndex = 0xFFFF;
+        mAnmTextureSRTKey = 0;
+        for (i = 0; i < 8; i++) {
+            mTextureSRTIndex[i] = 0xFFFF;
+        }
+        mAnmTexPattern = 0;
+        for (i = 0; i < 8; i++) {
+            mTexPatternIndex[i] = 0xFFFF;
+        }
+        mAnmTevRegKey = 0;
+        for (i = 0; i < 4; i++) {
+            mCRegIndex[i] = 0xFFFF;
+        }
+        for (i = 0; i < 4; i++) {
+            mKRegIndex[i] = 0xFFFF;
+        }
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x00 */ J2DAnmColor* mAnmColor;
+    /* 0x04 */ J2DAnmTextureSRTKey* mAnmTextureSRTKey;
+    /* 0x08 */ J2DAnmTexPattern* mAnmTexPattern;
+    /* 0x0C */ J2DAnmTevRegKey* mAnmTevRegKey;
+    /* 0x10 */ u16 mColorIndex;
+    /* 0x12 */ u16 mTextureSRTIndex[8];
+    /* 0x22 */ u16 mTexPatternIndex[8];
+    /* 0x32 */ u16 mCRegIndex[4];
+    /* 0x3A */ u16 mKRegIndex[4];
+}; // size 0x44
+#pragma cplusplus reset
+
 extern void* lbl_804994B0[]; /* JUTNameTab's vtable */
 extern void* lbl_80499B5C[]; /* J2DAnmBase's vtable */
 extern void* lbl_8049A2B8[]; /* J2DAnmTevRegKey's vtable */

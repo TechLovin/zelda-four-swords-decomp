@@ -10,6 +10,10 @@ typedef struct UnkStruct_8024BB88 {
     /* 0xCF4 */ s32 unk_0xCF4;
 } UnkStruct_8024BB88;
 
+void fn_8024BB88(UnkStruct_8024BB88* self) {
+    self->unk_0xCED = 1;
+}
+
 u8 fn_8024BBB0(UnkStruct_8024BB88* self) {
     return self->unk_0xCE8;
 }

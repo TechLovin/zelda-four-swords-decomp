@@ -119,6 +119,10 @@ void fn_8037A708(UnkStruct_8053AD68* self) {
     self->unk_0x1C = 0;
 }
 
+u8 fn_8037AA28(void) {
+    return lbl_8053ADB8->unk_0x216C;
+}
+
 void fn_8037AA34(void) {
     fn_803D5090(lbl_8053ADB8);
 }

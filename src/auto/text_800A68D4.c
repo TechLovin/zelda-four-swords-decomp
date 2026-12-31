@@ -1038,8 +1038,7 @@ extern const J2DGXColor lbl_8053BAF4;                            /* j2dDefaultCo
 extern J2DColorChanInfo lbl_8053BB20;                            /* j2dDefaultColorChanInfo */
 }
 
-#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
-/* J2DTexGenBlock::~J2DTexGenBlock() */
+/* J2DDataManage::get(const char*) */
 extern "C" void* fn_800A68D4(J2DDataManage* self, const char* name) {
     for (J2DDataManageNode* node = self->mList; node != NULL; node = node->mNext) {
         if (fn_8006D828(node->mName, name) == 0) {

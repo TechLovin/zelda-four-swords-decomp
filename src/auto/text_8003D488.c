@@ -225,3 +225,12 @@ BOOL fn_8003ECBC(const BitSet256* self, u32 index) {
     return (self->mWords[index / 32] & (1 << (index % 32))) != 0;
 }
 
+BitSet256* fn_8003ECE4(BitSet256* self) {
+    u32* word;
+    for (word = self->mWords; word != self->mWords + 8; word++) {
+        u32 value = lbl_80539BE8;
+        *word = value;
+    }
+    return self;
+}
+

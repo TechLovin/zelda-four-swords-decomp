@@ -1113,6 +1113,7 @@ static inline u8* getLinePtr(const JUTConsole* self, s32 line) {
 }
 
 #pragma cplusplus on
+#ifndef JUTCOLOR_MOVED
 struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;
@@ -1133,6 +1134,7 @@ typedef struct JUTColor : public GXColor {
         a = alpha;
     }
 } JUTColor; // size 0x4
+#endif
 
 struct JUTFont {
     /* 0x08 */ virtual ~JUTFont();
@@ -1515,14 +1517,36 @@ extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80088C54(JUTConsoleManager* self, JUTConsole* console) {
+    if (self->mActiveConsole == console) {
+        if (self->mConsoleList.mCount <= 1) {
+            self->mActiveConsole = 0;
+        } else {
+            self->mActiveConsole =
+                console != &self->mConsoleList.back()
+                    ? const_cast<JUTConsole*>(TConsoleLinkList::Element_toValue(console->mListNode.getNext()))
+                    : &self->mConsoleList.front();
+        }
+    }
+    if (fn_80088FA0() == console) {
+        fn_80088F98(0);
+    }
+    if (fn_80088F90() == console) {
+        fn_80088F88(0);
+    }
+    fn_800879A0(&self->mConsoleList, TConsoleLinkList::Element_toNode(console));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80088D1C(const JUTConsoleManager* self) {
+    const JUTConsole* console;
     const JUTConsole* activeConsole = self->mActiveConsole;
     TConsoleLinkList::const_iterator iter = self->mConsoleList.begin();
     TConsoleLinkList::const_iterator end = self->mConsoleList.end();
 
     for (; iter != end; ++iter) {
-        const JUTConsole* console = &*iter;
-
+        console = &*iter;
         if (console != activeConsole) {
             fn_800880CC(console, JUTConsoleType_INACTIVE);
         }

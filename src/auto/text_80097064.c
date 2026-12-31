@@ -1270,6 +1270,21 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8009C5FC(J2DScreen* self);
+extern "C" J2DScreen* fn_8009C594(J2DScreen* self, s16 flag) {
+    if (self != 0) {
+        *(void**)self = lbl_804997E8;
+        fn_8009C5FC(self);
+        fn_800953D4(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80066F08(void* array, void* dtor);                   /* __destroy_new_array */
 extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag);       /* J2DMaterial::~J2DMaterial */
 

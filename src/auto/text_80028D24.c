@@ -228,6 +228,16 @@ struct JASMemChunkPool {
     /* 0x18 */ MemoryChunk* mChunk;
 }; // size 0x1C
 
+/* JASTaskThread's queued command */
+struct JASThreadCallStack {
+    /* 0x0 */ void (*mCallback)(void*);
+    /* 0x4 */ u32 mHasBuffer; /* the argument is stored in the command itself */
+    /* 0x8 */ union {
+        void* mArg;
+        u8 mBuffer[4];
+    };
+};
+
 /* JKRThread::waitMessage */
 static inline OSMessage JASThread_waitMessage(JASThread* self, BOOL* received) {
     OSMessage message;

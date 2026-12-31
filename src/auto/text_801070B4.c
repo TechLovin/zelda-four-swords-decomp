@@ -13,8 +13,6 @@ typedef struct UnkCallBack_804578F4 {
         fn_804578F4(this, scale, param_2, param_3);
     }
 
-    void* operator new(u32 size) { return fn_80084370(size); }
-
     /* 0x00 */ u8 unk_0x00[0x5C];
 } UnkCallBack_804578F4; /* size = 0x5C */
 #pragma cplusplus reset
@@ -35,9 +33,8 @@ extern u8 lbl_8049CC98[]; /* vtable */
 void* fn_801F5AE0(void* self); /* base constructor */
 
 
-UnkActor_801070B4* fn_801070B4(UnkActor_801070B4* self) {
-    UnkCallBack_804578F4* callBack;
-
+#pragma cplusplus on
+extern "C" UnkActor_801070B4* fn_801070B4(UnkActor_801070B4* self) {
     fn_801F5AE0(self);
     self->vtable = lbl_8049CC98;
     self->unk_0x230 = 0;
@@ -45,11 +42,8 @@ UnkActor_801070B4* fn_801070B4(UnkActor_801070B4* self) {
     self->unk_0x238 = 0;
     self->unk_0x23C = 0;
     self->unk_0x240 = 0;
-    self->unk_0x244 = NULL;
-    callBack = fn_80084370(sizeof(UnkCallBack_804578F4));
-    if (callBack != NULL) {
-        fn_804578F4(callBack, NULL, 0, 8);
-    }
-    self->unk_0x244 = callBack;
+    self->unk_0x244 = 0;
+    self->unk_0x244 = new UnkCallBack_804578F4(0, 0, 8);
     return self;
 }
+#pragma cplusplus reset

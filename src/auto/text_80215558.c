@@ -16,3 +16,12 @@ void fn_80215558(UnkStruct_80215558* self, u8 value) {
     self->unk_0x3 = 0;
     self->unk_0x4 = 0;
 }
+
+void fn_80215578(UnkStruct_80215558* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x1 = 0;
+    self->unk_0x2 = 0;
+    self->unk_0x3 = 0;
+    self->unk_0x4 = 0;
+}
+

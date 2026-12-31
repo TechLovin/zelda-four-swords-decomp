@@ -718,10 +718,14 @@ static inline __mem_pool_obj* get_malloc_pool(void) {
 }
 
 static inline u32 __msize_inline(void* ptr) {
+    u32 size;
+
     if (!(Block_tag(ptr) & 1)) {
-        return ((FixBlock*)Block_tag(ptr))->client_size_;
+        size = ((FixBlock*)Block_tag(ptr))->client_size_;
+    } else {
+        size = Block_size(ptr) - 8;
     }
-    return Block_size(ptr) - 8;
+    return size;
 }
 
 extern FILE __files[];

@@ -91,7 +91,7 @@ UnkClass_801E2180* fn_801E2180(UnkClass_801E2180* self, s16 shouldDelete) {
 
             if (self->unk_0x2C0 > 0) {
                 if (!(self->mFlags & 0x80000)) {
-                    addToCurrentEntry(&lbl_8050EC80, self->unk_0x2C0);
+                    addValue(self->unk_0x2C0);
                 }
                 self->unk_0x2C0 = 0;
             }

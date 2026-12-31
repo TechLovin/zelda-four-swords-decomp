@@ -1729,6 +1729,10 @@ void fn_800DDABC(J3DPEBlockFogOff* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
 }
 
+void fn_800DDAC8(void *arg0, u16 *arg1) {
+    M2C_FIELD(arg0, u16 *, 0xC) = (u16) *arg1;
+}
+
 J3DZMode* fn_800DDAD4(J3DPEBlockFogOff* block) {
     return &block->mZMode;
 }

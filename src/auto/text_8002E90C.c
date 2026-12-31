@@ -200,6 +200,19 @@ extern "C" void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap) {
     self->mWaveTableSize = count;
 }
 
+extern "C" void fn_80043530(OSMutex* mutex);              /* OSInitMutex */
+extern "C" JASWaveGroup* fn_80030F58(JASWaveGroup* self); /* JASWaveArc::JASWaveArc */
+extern "C" JASWaveHandle* fn_8002EBAC(JASBasicWaveBank* self, u32 index) {
+    if (index >= self->mWaveTableSize) {
+        return 0;
+    }
+    JASWaveHandle* handle = self->mWaveTable[index];
+    if (handle == 0) {
+        return 0;
+    }
+    return handle;
+}
+
 extern "C" JASWaveGroup* fn_8002EC34(JASWaveGroup* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = (JASWaveGroupVtable*)lbl_804919F8;

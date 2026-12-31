@@ -284,6 +284,14 @@ extern "C" void fn_800938EC(J2DOrthoGraph* __restrict self, const TBox2* __restr
     self->mNear = -near;
     self->mFar = -far;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80093920(J2DOrthoGraph* self) {
+    fn_80046898(self->mPosMtx);
+    fn_8005FDF4(self->mPosMtx, 0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_80093E14(void) {

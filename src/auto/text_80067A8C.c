@@ -1398,6 +1398,18 @@ EXICallback fn_80072384(s32 chan, EXICallback exiCallback) {
     return prev;
 }
 
+BOOL fn_80072574(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL rc;
+    u32 id;
+
+    rc = __EXIProbe(chan);
+    if (rc && exi->idTime == 0) {
+        rc = EXIGetID(chan, 0, &id) ? TRUE : FALSE;
+    }
+    return rc;
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -1665,6 +1677,10 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback) {
+    return GBAReadAsync(chan, dst, status, callback);
 }
 
 s32 fn_80076968(s32 chan, u8* dst, u8* status) {
@@ -2028,6 +2044,7 @@ void* fn_80077894(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off /* TControl, a separate file, calls it */
 extern "C" void fn_800778DC(TProcessor* self) {
     self->mCurrent = 0;
     self->mStackSize = 0;
@@ -2035,6 +2052,7 @@ extern "C" void fn_800778DC(TProcessor* self) {
     self->do_reset(0);
     self->unkVirtual_0x0C();
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 void fn_800779C4(void) {

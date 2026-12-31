@@ -30,6 +30,12 @@ void fn_802702A4(UnkStruct_8027023C* self) {
     }
 }
 
+void fn_802702C4(UnkStruct_8027023C* self) {
+    if (self->unk_0x0C78 < COUNTER_MAX) {
+        self->unk_0x0C78++;
+    }
+}
+
 s32 fn_802702E4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC74);
 }

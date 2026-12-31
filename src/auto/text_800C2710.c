@@ -119,6 +119,10 @@ void fn_800C9D08(void) {
 
 }
 
+s32 fn_800C9D0C(void) {
+    return 0;
+}
+
 void fn_800C9D14(void) {
 
 }

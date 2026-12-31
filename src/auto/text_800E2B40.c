@@ -75,6 +75,41 @@ typedef struct J3DMaterialFactory {
     /* 0x04 */ void* unk_0x4[0x21];
 } J3DMaterialFactory; /* size = 0x88 */
 
+typedef struct J3DShapeDraw {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 mDisplayListSize;
+    /* 0x08 */ const u8* mpDisplayList;
+} J3DShapeDraw; /* size = 0xC */
+
+typedef struct UnkStruct_800E3920 UnkStruct_800E3920;
+
+typedef struct UnkVtable_800E3920 {
+    /* 0x00 */ void* unk_0x00[2];
+    /* 0x08 */ void (*unk_0x08)(UnkStruct_800E3920* self, void* arg1);
+} UnkVtable_800E3920;
+
+struct UnkStruct_800E3920 {
+    /* 0x00 */ UnkVtable_800E3920* vtable;
+}; /* only the start is known */
+
+typedef struct UnkStruct_800E39DC {
+    /* 0x00 */ void* unk_0x00;
+    /* 0x04 */ void* unk_0x04;
+    /* 0x08 */ void* unk_0x08;
+    /* 0x0C */ void* unk_0x0C;
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ void* unk_0x14;
+    /* 0x18 */ void* unk_0x18;
+    /* 0x1C */ void* unk_0x1C;
+    /* 0x20 */ void* unk_0x20;
+    /* 0x24 */ void* unk_0x24;
+    /* 0x28 */ void* unk_0x28;
+    /* 0x2C */ s32 unk_0x2C;
+    /* 0x30 */ void* unk_0x30;
+    /* 0x34 */ void* unk_0x34;
+} UnkStruct_800E39DC; /* size = 0x38 */
+
+void fn_8005FC54(const void* list, u32 size); /* GXCallDisplayList */
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);

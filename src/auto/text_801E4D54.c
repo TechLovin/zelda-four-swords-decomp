@@ -13,3 +13,8 @@ typedef struct UnkStruct_801E4D54 {
 extern const f32 lbl_8053F578;
 extern const f32 lbl_8053F57C;
 
+void fn_801E4D54(UnkStruct_801E4D54* self) {
+    self->unk_0x230 &= ~0x4000;
+    self->unk_0x5CE = 0;
+    self->unk_0x4BC = lbl_8053F578;
+}

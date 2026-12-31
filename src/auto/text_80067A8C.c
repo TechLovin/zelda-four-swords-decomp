@@ -422,6 +422,22 @@ void* __memrchr(const void* src, int val, u32 n) {
     return NULL;
 }
 
+void fn_8006B054(void* dst, const void* src, u32 n); /* __copy_longs_rev_unaligned */
+void fn_8006B100(void* dst, const void* src, u32 n); /* __copy_longs_unaligned */
+void fn_8006B1C0(void* dst, const void* src, u32 n); /* __copy_longs_rev_aligned */
+void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n); /* __copy_longs_aligned */
+void* memchr(const void* src, int val, u32 n) {
+    const u8* p;
+    u32 v = (u8)val;
+
+    for (p = (const u8*)src - 1, n++; --n;) {
+        if (*++p == v) {
+            return (void*)p;
+        }
+    }
+    return NULL;
+}
+
 void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n) {
     u32 i;
 

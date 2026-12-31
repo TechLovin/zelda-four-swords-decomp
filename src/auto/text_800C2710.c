@@ -5166,6 +5166,12 @@ void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset) {
     fn_80040F90(start, lbl_8053A760->ptr - start);
 }
 
+void fn_800DB8F4(J3DPEBlockFull* self) {
+    GDOverflowCheck(0x37);
+    fn_800D2CCC(self->mFog.mType, self->mFog.mStartZ, self->mFog.mEndZ, self->mFog.mNearZ, self->mFog.mFarZ, self->mFog.mColor);
+    fn_800D302C(self->mFog.mAdjEnable, self->mFog.mCenter, self->mFog.mFogAdjTable);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800DBCCC(J3DColorBlockLightOff* self, J3DColorBlock* block) {
     u32 i;

@@ -103,7 +103,10 @@ extern JSUPtrList lbl_8052E844; /* sVolumeList */
 void* fn_8007BC7C(JKRDvdArchive* self, s32 entryNum, s32 mountMode); /* JKRArchive::JKRArchive */
 void fn_800842AC(void* dst, void* src, u32 size);                    /* JKRHeap::copyMemory */
 u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrList::append */
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                 /* JSUPtrList::~JSUPtrList */
+void dtor_80084580(void* ptr);                                       /* operator delete */
 
+JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag); /* JSUList<JKRArchive>::~JSUList */
 JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection);
 u8 fn_8007FD44(JKRDvdArchive* self, s32 entryNum); /* JKRDvdArchive::open */
 void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
@@ -122,6 +125,19 @@ inline s32 JKRConvertAttrToCompressionType(u32 attr) {
         compression = 1;
     }
     return compression;
+}
+
+JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag);
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag); /* JSUPtrList::~JSUPtrList */
+void dtor_80084580(void* ptr);                       /* operator delete */
+JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection) {

@@ -1229,6 +1229,12 @@ extern "C" void fn_800A7E10(J2DTevBlock1* self) {
     self->mUndeleteFlag &= 0x80;
 }
 
+extern "C" void fn_800A806C(J2DTevBlock1* self, s32 texMapID, u32 index) {
+    if (index == 0 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
 #pragma cplusplus reset
 
 /* J2DPEBlock::setGX */

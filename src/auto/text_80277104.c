@@ -15,3 +15,25 @@ typedef struct UnkActor {
 u8 fn_80251AEC(UnkActor* self, s32 state); /* requests a state change */
 void fn_80268B3C(UnkActor* self);
 
+void fn_80277104(UnkActor* self) {
+    if (self->unk_0x3FA < 2) {
+        self->unk_0x3FB = 0;
+    } else if (self->unk_0x3FA < 6) {
+        self->unk_0x3FB = 1;
+    } else if (self->unk_0x3FA < 10) {
+        self->unk_0x3FB = 2;
+    } else {
+        self->unk_0x3FB = 3;
+    }
+
+    if (self->unk_0x3FA >= 14) {
+        if (self->unk_0xCAD != 0) {
+            fn_80251AEC(self, 8);
+        } else {
+            fn_80251AEC(self, 0);
+        }
+    } else {
+        self->unk_0x3FA++;
+    }
+    fn_80268B3C(self);
+}

@@ -905,6 +905,7 @@ struct JSUStackRandomInputStream : public JSUStackInputStream {
 };
 
 struct JSUMemoryInputStream : public JSUStackRandomInputStream {
+    JSUMemoryInputStream() { vtable = lbl_80499068; }
     JSUMemoryInputStream(const void* buffer, s32 length) {
         vtable = lbl_80499068;
         setBuffer(buffer, length);
@@ -2598,6 +2599,26 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
     fn_800A2510(self, box, self->mContentsBounds);
     fn_8009614C(self, self->mContentsBounds);
 }
+
+extern "C" void fn_800A354C(J2DWindowEx* self, bool useBlackWhite) {
+    for (int i = 0; i < 4; i++) {
+        J3DTevStage* stage = self->mFrameMaterial[i]->getTevBlock()->getTevStage(0);
+        JUTTexture* texture = (JUTTexture*)self->mFrameMaterial[i]->getTevBlock()->getTexture(0);
+        bool isOpaqueIntensity = false;
+        if (texture != NULL && (texture->getFormat() == 0 || texture->getFormat() == 1) &&
+            texture->getTransparency() == 0) {
+            isOpaqueIntensity = true;
+        }
+
+        if (!useBlackWhite) {
+            fn_800A3670(self, stage, isOpaqueIntensity ? 1 : 0);
+        } else {
+            fn_800A3670(self, stage, isOpaqueIntensity ? 4 : 3);
+            fn_800A3670(self, self->mFrameMaterial[i]->getTevBlock()->getTevStage(1), 2);
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2991,10 +3012,11 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
 }
 
 void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
 
-    for (i = 0; i < file->mBlockNum; i++) {
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);

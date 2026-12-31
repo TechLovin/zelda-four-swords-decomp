@@ -35,3 +35,19 @@ void fn_801D1D60(AnimPlayer* anim);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 
+void fn_801B7D34(UnkActor* self) {
+    fn_801D0ED0(self);
+    if (self->unk_0x14 > lbl_8053EB18) {
+        self->unk_0x248 = 3;
+        self->unk_0x250 = -1;
+    } else {
+        self->unk_0x248 = 0;
+        self->unk_0x250 = fn_801CD664(61) + 40;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x254 = lbl_8053EAFC;
+    self->unk_0x258 = lbl_8053EAFC;
+    fn_801D2608(&self->mAnim, lbl_804A3A58, 4);
+    fn_801D22DC(&self->mAnim, self->unk_0x98, 2, 0);
+    fn_801D1D60(&self->mAnim);
+}

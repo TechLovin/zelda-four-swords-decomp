@@ -36,3 +36,16 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802AB9DC(UnkActor* self) {
+    self->unk_0x234 = self->unk_0x090 & 0x1F;
+    self->unk_0x060 = lbl_805408B0;
+    self->unk_0x064 = lbl_805408B0;
+    self->unk_0x068 = lbl_80540898;
+    self->unk_0x06C = lbl_80540898;
+    self->unk_0x230 = 0;
+    if (self->unkVirtual_0x34()) {
+        self->unk_0x230 = 4;
+    }
+}
+#pragma cplusplus reset

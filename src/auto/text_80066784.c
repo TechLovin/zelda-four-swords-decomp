@@ -530,6 +530,10 @@ s32 gdev_cc_shutdown(void) {
 void MWTRACE(u8 level, const char* format, ...) {
 }
 
+void fn_80066D88(void* section) {
+    OSRestoreInterrupts(*(BOOL*)section);
+}
+
 // MWInitializeCriticalSection
 void fn_80066DDC(void* section) {
 }

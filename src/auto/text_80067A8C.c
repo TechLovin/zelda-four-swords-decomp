@@ -2559,7 +2559,29 @@ void SIInterruptHandler(s16 interrupt, OSContext* context);
 typedef void (*SIPollingHandler)(s16 interrupt, OSContext* context);
 extern SIPollingHandler lbl_804B9A38[4]; /* RDSTHandler */
 
+#define SI_ERROR_NO_RESPONSE 0x08
+#define SI_ERROR_UNKNOWN 0x40
 #define SI_ERROR_BUSY 0x80
+
+#define SI_TYPE_MASK 0x18000000
+#define SI_TYPE_N64 0x00000000
+#define SI_TYPE_GC 0x08000000
+
+#define SI_N64_CONTROLLER 0x05000000
+#define SI_N64_MIC 0x00010000
+#define SI_N64_KEYBOARD 0x00020000
+#define SI_N64_MOUSE 0x02000000
+#define SI_GBA 0x00040000
+
+#define SI_GC_WIRELESS 0x80000000
+#define SI_GC_STANDARD 0x01000000
+#define SI_WIRELESS_IR 0x04000000
+#define SI_WIRELESS_STATE 0x02000000
+#define SI_GC_STEERING 0x08000000
+#define SI_GC_KEYBOARD 0x08200000
+#define SI_GC_WAVEBIRD 0x8B100000
+#define SI_GC_CONTROLLER (SI_TYPE_GC | SI_GC_STANDARD)
+#define SI_GC_RECEIVER (SI_TYPE_GC | SI_GC_WIRELESS)
 
 typedef void (*SITypeAndStatusCallback)(s32 chan, u32 type);
 extern SITypeAndStatusCallback lbl_804B99F8[4][4]; /* TypeCallback */

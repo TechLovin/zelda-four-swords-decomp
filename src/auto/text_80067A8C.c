@@ -1018,6 +1018,21 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+int fn_8006B5F4(FILE* file, const char* format, ...) {
+    int ret;
+    va_list args;
+
+    if (fwide(file, -1) >= 0) {
+        return -1;
+    }
+
+    __begin_critical_region(2);
+    va_start(args, format);
+    ret = __pformatter(__FileWrite, file, format, args);
+    __end_critical_region(2);
+    return ret;
+}
+
 void* fn_8006B6D4(void* ctrl, const char* buffer, u32 count) {
     __OutStrCtrl* osc = ctrl;
     u32 chars;
@@ -1986,6 +2001,32 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+void fn_800766D8(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        if ((u8)((bootInfo->readbuf[3] ^ (bootInfo->initialCode >> 24)) |
+                 (bootInfo->readbuf[2] ^ (bootInfo->initialCode >> 16)) |
+                 (bootInfo->readbuf[1] ^ (bootInfo->initialCode >> 8)) |
+                 (bootInfo->readbuf[0] ^ bootInfo->initialCode)) != 0) {
+            ret = 3;
+        } else {
+            ret = fn_80076A2C(chan, bootInfo->readbuf, bootInfo->status, fn_800767D4);
+        }
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
 }
 
 s32 fn_80076854(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 length, u8* status) {

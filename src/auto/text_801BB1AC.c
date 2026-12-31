@@ -102,12 +102,14 @@ extern const f32 lbl_8053EBC8;
 extern const f32 lbl_8053EBE4;
 extern const f32 lbl_8053EBE8;
 
+extern "C" {
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801D0E58(UnkActor_801BB1AC* self);
 void fn_801D0ED0(UnkActor_801BB1AC* self);
 void fn_801D1D60(AnimPlayer* anim);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
+}
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;

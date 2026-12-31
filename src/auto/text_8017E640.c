@@ -55,6 +55,15 @@ extern const f32 lbl_8053DD28;
 
 extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
+static inline u8 isInCamera(UnkStruct_8053AB10_24* camera, f32 x, f32 y) {
+    Vec3f pos;
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = lbl_8053DD28;
+    return fn_8030C2A8(camera, &pos);
+}
+
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0xF4 |= 1;
@@ -96,4 +105,46 @@ BOOL fn_8017EB1C(f32 arg0) {
     }
     return FALSE;
 }
+
+BOOL fn_8017EB44(const Vec3f* pos) {
+    UnkStruct_8053AB10_24* obj = lbl_8053AB10->unk_0x24;
+    u8 result = FALSE;
+
+    if (obj->unk_0x7F5 == 0) {
+        f32 x;
+        f32 y;
+        f32 z;
+
+        obj->unk_0x7F4 = TRUE;
+        obj->unk_0x7F8 = 4;
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+        obj->unk_0x7FC.x = x;
+        obj->unk_0x7FC.y = y;
+        obj->unk_0x7FC.z = z;
+        obj->unk_0x7F6 = result;
+        result = obj->unk_0x7F4;
+    }
+    return result;
+}
+
+BOOL fn_8017EB94(const UnkRect_8017EB94* rect) {
+    UnkStruct_8053AB10_24* obj;
+    BOOL result;
+    Vec3f end;
+    Vec3f start;
+
+    fn_8017EB0C(&start, rect->x0, rect->y0, lbl_8053DD28);
+    obj = lbl_8053AB10->unk_0x24;
+    result = FALSE;
+    if (fn_8030C2A8(obj, &start)) {
+        fn_8017EB0C(&end, rect->x1, rect->y1, lbl_8053DD28);
+        if (fn_8030C2A8(obj, &end)) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+#pragma exceptions reset
 

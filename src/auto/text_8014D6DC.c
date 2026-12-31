@@ -38,13 +38,53 @@ u16 fn_802265FC(const Vec2f* pos, s32 layer);
 u8 fn_802DE9A0(void);
 u8 fn_802DEB58(void);
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
+static inline void UnkActor_stop(UnkActor* self) {
+    self->unk_0x284.x = self->mPos.x;
+    self->unk_0x284.y = self->mPos.y;
+    self->unk_0x284.z = self->mPos.z;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D128;
 }
 
-static inline void UnkActor_stop(UnkActor* self) {
-    Vec3f_set(&self->unk_0x284, self->mPos.x, self->mPos.y, self->mPos.z);
-    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D128;
+BOOL fn_8014D6DC(UnkActor* self) {
+    Vec2f center;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+    u16 tile;
+
+    if (self->mPos.z > lbl_8053D160) {
+        return FALSE;
+    }
+
+    left = lbl_8053D198;
+    top = left;
+    right = lbl_8053D178;
+    bottom = right;
+    left += self->mPos.x;
+    top += self->mPos.y;
+    right += self->mPos.x;
+    bottom += self->mPos.y;
+    center.x = lbl_8053D12C * (left - right) + right;
+    center.y = lbl_8053D12C * (top - bottom) + bottom;
+
+    tile = fn_802265FC(&center, self->mLayer);
+    if (tile == 3) {
+        UnkActor_stop(self);
+        self->mState = 6;
+        return TRUE;
+    } else if (tile == 14) {
+        UnkActor_stop(self);
+        if (fn_802DE9A0() == TRUE || fn_802DEB58() == TRUE) {
+            self->mState = 8;
+        } else {
+            self->mState = 6;
+        }
+        return TRUE;
+    } else if (tile == 13 || tile == 59) {
+        UnkActor_stop(self);
+        self->mState = 7;
+        return TRUE;
+    }
+    return FALSE;
 }

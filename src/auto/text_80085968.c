@@ -243,6 +243,10 @@ extern "C" s32 fn_800874C0(const JSUMemoryInputStream* self) {
     return self->mLength;
 }
 
+extern "C" s32 fn_800874C8(const JSUMemoryInputStream* self) {
+    return self->mPosition;
+}
+
 /* JSUFileInputStream's constructor */
 extern "C" JSUFileInputStream* fn_800874D0(JSUFileInputStream* self, JKRFile* file) {
     self->base.vtbl = lbl_80499018;

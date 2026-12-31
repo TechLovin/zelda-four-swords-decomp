@@ -3911,10 +3911,6 @@ void fn_800D6B04(J3DTexGenBlockBasic* self) {
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 void fn_800D7F78(J3DTevBlockPatched* self) {
     u8* start;
     u32 i;

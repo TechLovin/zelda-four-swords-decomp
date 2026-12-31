@@ -514,6 +514,10 @@ void fn_8009F5B8(void) {
 
 }
 
+s32 fn_800A1D44(void) {
+    return 0x11;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
     self->draw(TBox2(x, y, x + width, y + height));

@@ -119,7 +119,8 @@ typedef struct UnkStruct_802D7544 {
     /* 0x0018 */ s32 unk_0x18;
     /* 0x001C */ u8 pad_0x001C[0x44];
     /* 0x0060 */ u8 unk_0x60[10][10]; /* map numbers, 0xFF when unset */
-    /* 0x00C4 */ u8 pad_0x00C4[0x5];
+    /* 0x00C4 */ u8 pad_0x00C4[0x4];
+    /* 0x00C8 */ u8 unk_0xC8; /* direction bit: 1 = +x, 2 = -x, 4 = +y, 8 = -y */
     /* 0x00C9 */ u8 unk_0xC9;
     /* 0x00CA */ u8 pad_0x00CA[0x2];
     /* 0x00CC */ u8 unk_0xCC[0x347C]; /* contents unknown */

@@ -2027,6 +2027,39 @@ static inline void TRKCopyVector(u32 offset) {
 
 extern s32 fn_80063B50(void);         // TRKTargetStop
 extern s32 TRKInitializeNub(void);
+extern s32 TRKInitializeEventQueue(void);
+extern s32 TRKInitializeMessageBuffers(void);
+extern s32 TRKInitializeDispatcher(void);
+extern s32 TRKInitializeSerialHandler(void);
+extern s32 TRKInitializeTarget(void);
+extern s32 TRKInitializeIntDrivenUART(u32 baudRate, u32 unk1, u32 unk2, void* inputPendingPtr);
+extern void TRKTargetSetInputPendingPtr(void* ptr);
+extern void InitializeProgramEndTrap(void);
+extern void usr_put_initialize(void);
+
+static inline s32 TRKInitializeEndian(void) {
+    s32 result = 0;
+    u8 bendian[4];
+    u32 load;
+
+    gTRKBigEndian[0] = TRUE;
+
+    bendian[0] = 0x12;
+    bendian[1] = 0x34;
+    bendian[2] = 0x56;
+    bendian[3] = 0x78;
+
+    load = *(u32*)bendian;
+
+    if (load == 0x12345678) {
+        gTRKBigEndian[0] = TRUE;
+    } else if (load == 0x78563412) {
+        gTRKBigEndian[0] = FALSE;
+    } else {
+        result = 1;
+    }
+    return result;
+}
 extern s32 TRK_mainError_804B8620[]; // one s32 in .bss; unsized so it isn't addressed as small data
 #define PPC_EXCEPTION_PROGRAM 0x700
 #define PPC_EXCEPTION_TRACE 0xD00
@@ -8779,6 +8812,36 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
     SET_REG_FIELD(reg, 1, 20, addPrev);
     SET_REG_FIELD(reg, 8, 24, tevStage + 0x10);
     GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT) {
+    switch (indStage) {
+    case 0:
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 0, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 4, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
+        GX_WRITE_BP_REG(__GXData->IndTexScale0);
+        break;
+    case 1:
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 8, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 12, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
+        GX_WRITE_BP_REG(__GXData->IndTexScale0);
+        break;
+    case 2:
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 0, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 4, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
+        GX_WRITE_BP_REG(__GXData->IndTexScale1);
+        break;
+    case 3:
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 8, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 12, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
+        GX_WRITE_BP_REG(__GXData->IndTexScale1);
+        break;
+    }
     __GXData->bpSent = 0;
 }
 

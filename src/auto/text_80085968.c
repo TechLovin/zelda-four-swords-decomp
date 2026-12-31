@@ -1172,6 +1172,15 @@ s32 fn_80088B58(const JUTConsole* self) {
     return diffIndex(self, self->mFirstLine, self->mViewLine);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80088B7C(JKRHeap* heap) {
+    if (heap == NULL) {
+        heap = lbl_8053A8AC;
+    }
+    lbl_8053A8E0 = new (heap, 0) JUTConsoleManager();
+}
+#pragma cplusplus reset
+
 /* JUTSetReportConsole */
 void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;

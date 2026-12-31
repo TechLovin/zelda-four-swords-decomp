@@ -24,3 +24,31 @@ extern const f32 lbl_805400D4;
 
 u8 fn_80270A8C(UnkPlayer* player);
 s32 fn_802416C4(UnkPlayer* player);
+
+void fn_802580E0(UnkPlayer* player) {
+    f32 target;
+
+    if (fn_80270A8C(player)) {
+        target = lbl_805400C4;
+    } else if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (fn_802416C4(player) == 2) {
+            target = lbl_805400CC;
+        } else {
+            target = lbl_805400C4;
+        }
+    } else {
+        target = lbl_805400D0;
+    }
+
+    if (player->unk_0xB90 > target) {
+        player->unk_0xB90 -= lbl_805400D4;
+        if (player->unk_0xB90 < target) {
+            player->unk_0xB90 = target;
+        }
+    } else if (player->unk_0xB90 < target) {
+        player->unk_0xB90 += lbl_805400D4;
+        if (player->unk_0xB90 > target) {
+            player->unk_0xB90 = target;
+        }
+    }
+}

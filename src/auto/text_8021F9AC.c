@@ -37,3 +37,19 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_8021F9AC(UnkStruct_8021F924* __restrict self, const Vec3f* __restrict pos) {
+    s32 i;
+
+    self->unk_0x08.x = pos->x;
+    self->unk_0x08.y = pos->y;
+    self->unk_0x08.z = pos->z;
+    Vec3f_set(&self->unk_0x14, self->unk_0x08.x, self->unk_0x08.y, lbl_8053FDE8 + self->unk_0x08.z);
+    Vec3f_set(&self->unk_0x20, self->unk_0x08.x, lbl_8053FDF0 + self->unk_0x08.y, lbl_8053FDEC + self->unk_0x08.z);
+    self->unk_0x2C = lbl_8053FDF4 + self->unk_0x08.z;
+    self->unk_0x04 = 0;
+    self->unk_0x00 = 1;
+    for (i = 0; i < 3; i++) {
+        self->unk_0x34[i] = fn_8013CC50(0, &self->unk_0x08, lbl_8053FDD0[i], 0, 0, NULL, NULL, 1, self->unk_0x30);
+    }
+}

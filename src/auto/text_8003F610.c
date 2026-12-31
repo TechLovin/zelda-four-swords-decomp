@@ -4924,6 +4924,7 @@ void fn_80051A1C(void) {
     }
 }
 
+#pragma dont_inline on
 void fn_80051AE8(void) {
     if (lbl_8053A67C != TRUE) {
         OSRegisterVersion(lbl_80539CA8);
@@ -4938,6 +4939,7 @@ void fn_80051AE8(void) {
         lbl_8053A67C = TRUE;
     }
 }
+#pragma dont_inline reset
 
 u32 fn_80051CB4(void) {
     return (__DSPRegs[0] >> 15) & 1;
@@ -5156,6 +5158,15 @@ s32 fn_800532CC(CARDControl* card, s32 result) {
     }
     OSRestoreInterrupts(enabled);
     return result;
+}
+
+BOOL fn_80053518(BOOL final) {
+    if (!final) {
+        if (fn_800569C8(0) == CARD_RESULT_BUSY || fn_800569C8(1) == CARD_RESULT_BUSY) {
+            return FALSE;
+        }
+    }
+    return TRUE;
 }
 
 #pragma dont_inline on
@@ -6409,7 +6420,7 @@ void fn_8005D2D8(s32 chan, GXColor color) {
 }
 
 void fn_8005D3C8(u8 nChans) {
-    SET_REG_FIELD(__GXData->genMode, 3, 4, nChans);
+    __GXData->genMode = (__GXData->genMode & ~0x70) | ((nChans << 4) & 0x70);
     GX_WRITE_XF_REG(9, nChans);
     __GXData->dirtyState |= 4;
 }
@@ -6423,14 +6434,11 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
     SET_REG_FIELD(reg, 1, 1, enable);
     SET_REG_FIELD(reg, 1, 0, matSrc);
     SET_REG_FIELD(reg, 1, 6, ambSrc);
-    if (attnFn == 0) {
-        diffFn = 0;
-    }
-    SET_REG_FIELD(reg, 2, 7, diffFn);
-    SET_REG_FIELD(reg, 1, 9, attnFn != 2);
-    SET_REG_FIELD(reg, 1, 10, attnFn != 0);
-    reg = (reg & ~0x3C) | ((lightMask & 0xF) << 2);
-    reg = (reg & ~0x7800) | (((lightMask >> 4) & 0xF) << 11);
+    SET_REG_FIELD(reg, 2, 7, attnFn == 0 ? 0 : diffFn);
+    SET_REG_FIELD(reg, 1, 9, (u8)(attnFn != 2));
+    SET_REG_FIELD(reg, 1, 10, (u8)(attnFn != 0));
+    reg = (reg & ~0x3C) | ((lightMask << 2) & 0x3C);
+    reg = (reg & ~0x7800) | ((lightMask << 7) & 0x7800);
 
     GX_WRITE_XF_REG(idx + 14, reg);
     if (chan == GX_COLOR0A0) {
@@ -7046,6 +7054,39 @@ void fn_8005FEC8(const f32* mtx, u32 id, s32 type) {
     } else {
         WriteMTXPS4x2(mtx);
     }
+}
+
+void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
+    __GXData->vpLeft = left;
+    __GXData->vpTop = top;
+    __GXData->vpWd = wd;
+    __GXData->vpHt = ht;
+    __GXData->vpNearz = nearz;
+    __GXData->vpFarz = farz;
+    fn_8005FF7C();
+    __GXData->bpSent = 1;
+}
+
+void fn_80060054(f32 scale, f32 offset) {
+    f32 sz;
+    f32 oz;
+    f32 zmin;
+    f32 zmax;
+
+    __GXData->zOffset = 16777215.0f * offset;
+    __GXData->zScale = 1.0f + 16777215.0f * scale;
+    zmin = __GXData->vpNearz * __GXData->zScale;
+    zmax = __GXData->vpFarz * __GXData->zScale;
+    sz = zmax - zmin;
+    oz = zmax + __GXData->zOffset;
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x101C;
+    GXWGFifo.f32 = sz;
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x101F;
+    GXWGFifo.f32 = oz;
+    __GXData->bpSent = 1;
 }
 
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {

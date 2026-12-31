@@ -53,13 +53,13 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* [0, max) */
 static inline f32 Random_getFloatMax(Random* self, f32 max) {
-    return max * (bitsToFloat((Random_next(self) >> 9) | 0x3F800000) - lbl_8053B1C4);
+    return max * (bitsToFloat((Random_next(self) >> 9) | 0x3F800000) - 1.0f);
 }
 
 /* (-max, max) */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    f32 value = Random_getFloatMax(self, lbl_8053B1C0);
-    return value - max * (lbl_8053B1C4 - FLT_EPSILON);
+    f32 value = Random_getFloatMax(self, 2.0f * max);
+    return value - max * (1.0f - FLT_EPSILON);
 }
 
 /* (-1, 1) */
@@ -69,7 +69,7 @@ static inline f32 Random_getFloat(Random* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80030828(JASInstRand* __restrict self, s32 key, s32 velocity, JASSoundParams* params) {
+extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {
     if (!lbl_8053A358) {
         fn_80093338(&lbl_8053A35C, 0);
         lbl_8053A358 = 1;

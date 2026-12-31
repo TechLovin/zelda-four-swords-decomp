@@ -37,6 +37,10 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
 
+void fn_8002E718(JASBasicInst* self, s32 index, void* osc) {
+    self->mOscs[index] = osc;
+}
+
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete) {
     if (self != NULL) {
         fn_800845A4(self->mEntries);

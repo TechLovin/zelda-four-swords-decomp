@@ -70,7 +70,8 @@ s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
 }
 
 s32 fn_80034390(void* unused, JASTrack* track, u32* args) {
-    fn_80033098(track->mRegisters, 3, fn_80039A44(&track->mPort, args[0]));
+    u8 value = fn_80039A44(&track->mPort, args[0]);
+    fn_80033098(track->mRegisters, 3, value);
     return 0;
 }
 

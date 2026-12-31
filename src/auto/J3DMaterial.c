@@ -86,7 +86,7 @@ typedef struct J3DColorChan {
 } J3DColorChan; // size 0x2
 
 extern const J3DTevStageInfo lbl_804634F0;    /* j3dDefaultTevStageInfo */
-extern const J3DTevSwapModeInfo lbl_8053BBCC; /* j3dDefaultTevSwapMode */
+extern J3DTevSwapModeInfo lbl_8053BBCC;       /* j3dDefaultTevSwapMode */
 extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
 extern const J3DColorChanInfo lbl_8053BBD8;   /* j3dDefaultColorChanInfo */
 
@@ -442,6 +442,12 @@ void fn_800BE308(void) {
 J3DIndTevStage* fn_800BE30C(J3DIndTevStage* self) {
     self->mInfo = 0;
     J3DIndTevStage_setInfo(self, &lbl_80463504);
+    return self;
+}
+
+J3DTevStage* fn_800BE3F0(J3DTevStage* self) {
+    fn_800BE458(self, &lbl_804634F0);
+    J3DTevStage_setTevSwapModeInfo(self, &lbl_8053BBCC);
     return self;
 }
 

@@ -114,6 +114,12 @@ void fn_800DFA98(UnkStruct_800DFA98* self) {
     self->unk_0x8 = 0;
 }
 
+void fn_800DFABC(UnkStruct_800DFA80* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x2 = 1;
+    self->unk_0x4 = 0;
+}
+
 u8* fn_800E1300(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;

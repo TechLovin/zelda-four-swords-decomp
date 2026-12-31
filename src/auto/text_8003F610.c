@@ -6171,7 +6171,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     }
     return error;
 }
-#pragma use_lmw_stmw reset
+
 s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     s32 error;
     u8* bigEndianData;

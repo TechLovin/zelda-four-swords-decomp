@@ -38,3 +38,23 @@ static inline void setPlayerMode(UnkStruct_8053AAF8* self, s32 player, s32 mode)
     clearPlayerMode(self, player);
     self->unk_0x83 |= (u8)(mode << (player * 2));
 }
+
+void fn_803F2580(UnkStruct_803F2580* self) {
+    s32 i;
+
+    self->unk_0x240 = 0;
+    self->unk_0x1D0 = 5;
+    if (self->unk_0x1A8 == 0) {
+        for (i = 0; i < 4; i++) {
+            if (i < self->unk_0x1AC + 2) {
+                setPlayerBit(lbl_8053AAF8, i);
+                setPlayerMode(lbl_8053AAF8, i, 1);
+            } else {
+                clearPlayerBit(lbl_8053AAF8, i);
+                clearPlayerMode(lbl_8053AAF8, i);
+            }
+        }
+    }
+    self->unk_0x1C8 = self->unk_0x1C4;
+    self->unk_0x1C4 = 9;
+}

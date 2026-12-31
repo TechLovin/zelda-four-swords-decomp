@@ -2334,6 +2334,10 @@ HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_800A5D9C(J3DAnmKeyLoader* self, const J3DAnmTransformFullData* data) {
+    fn_800A5DC4(self, (J3DAnmTransformFull*)self->mAnm, data);
+}
+
 void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->mTrackNum = data->mTrackNum;
     anm->mFrameMax = data->mFrameMax;

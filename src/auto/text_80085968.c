@@ -84,6 +84,14 @@ struct JSUFileInputStream {
     /* 0x08 */ JKRFile* mFile;
     /* 0x0C */ s32 mPosition;
 }; // size 0x10
+
+/* JSystem's JGadget::binary::TParse_header_block */
+class TParse_header_block {
+public:
+    /* 0x08 */ virtual ~TParse_header_block();
+    /* 0x0C */ virtual bool parseHeader_next(const void** data, u32* blockCount, u32 flags) = 0;
+    /* 0x10 */ virtual bool parseBlock_next(const void** data, u32* blockSize, u32 flags) = 0;
+};
 #pragma cplusplus reset
 
 /* JSystem's JKRUnitHeap: a heap of equally sized blocks, with a bitmap of the used ones. */

@@ -4288,6 +4288,10 @@ void fn_80051A18(void) {
 
 }
 
+u32 fn_80051CB4(void) {
+    return (__DSPRegs[0] >> 15) & 1;
+}
+
 void fn_80051E04(char* str, ...) {
 }
 

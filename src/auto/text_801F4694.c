@@ -15,12 +15,6 @@ extern const u32 lbl_80469F38[16];
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
-static inline void playTableSound(UnkActor* self, s32 index) {
-    if (index > 0) {
-        fn_801F0E34(self, lbl_80469F38[index - 1], 0);
-    }
-}
-
 void fn_801F4694(UnkActor* self) {
     if (self->unk_0x190 > 0) {
         fn_801F0E34(self, lbl_80469F38[self->unk_0x190 - 1], 0);

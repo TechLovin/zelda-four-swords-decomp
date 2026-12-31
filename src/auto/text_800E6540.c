@@ -387,12 +387,10 @@ static inline f32 JMAHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
     f32 elapsed = frame - time0;
     f32 t = elapsed / (time1 - time0);
     f32 t2 = t * t;
-    f32 doubleT = t + t;
     f32 t2MinusT = t2 - t;
-    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
-    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
 
-    return value - elapsed * slope;
+    return ((t + t) * t2MinusT - t2) * (value0 - value1) + value0 -
+           elapsed * (t * tangent0 - (tangent1 * t2MinusT + (tangent0 * t2MinusT + tangent0)));
 }
 
 typedef struct JPAKeyBlockData {

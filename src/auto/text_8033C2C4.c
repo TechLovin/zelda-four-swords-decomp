@@ -30,3 +30,18 @@ extern const f32 lbl_80542170; /* 4.0f */
 
 u8 fn_80230188(s32 player);
 
+void fn_8033C2C4(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x230 = 0;
+    for (i = 0; i < 4; i++) {
+        if (!fn_80230188(i)) {
+            self->unk_0x11C = 0;
+        } else {
+            self->unk_0x044 = lbl_80542170;
+        }
+    }
+    if (!(self->unk_0x090 & 1)) {
+        lbl_8053AB10->unk_0x2C->unk_0x0C = 0xFF;
+    }
+}

@@ -992,22 +992,19 @@ extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
 }
 
 extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
-    J2DColorBlock* colorBlock;
-    int i;
-
     self->mAlpha = alpha;
-    for (i = 0; i < 4; i++) {
+    for (u32 i = 0; i < 4; i++) {
         if (self->mFrameMaterial[i] != NULL) {
-            colorBlock = self->mFrameMaterial[i]->getColorBlock();
-            if (colorBlock != NULL) {
-                colorBlock->getMatColor(0)->a = alpha;
+            JUTColor* color = self->mFrameMaterial[i]->getColorBlock()->getMatColor(0);
+            if (color != NULL) {
+                color->a = alpha;
             }
         }
     }
     if (self->mContentsMaterial != NULL) {
-        colorBlock = self->mContentsMaterial->getColorBlock();
-        if (colorBlock != NULL) {
-            colorBlock->getMatColor(0)->a = alpha;
+        JUTColor* color = self->mContentsMaterial->getColorBlock()->getMatColor(0);
+        if (color != NULL) {
+            color->a = alpha;
         }
     }
 }
@@ -1025,6 +1022,15 @@ extern "C" void fn_800A409C(J2DWindowEx* self, s32 cullMode) {
     }
     fn_80096578(self, cullMode);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A4114(J2DWindowEx* self) {
+    if (self->mContentsMaterial != NULL) {
+        self->mAlpha = self->mContentsMaterial->getColorBlock()->getMatColor(0)->a;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -45,3 +45,29 @@ UnkStruct_804CB8B0* fn_8020D58C(void);
 void fn_8020D7D0(UnkList_8020D60C* self, s32 id);
 void fn_80239914(UnkRect* rect, s32 arg1, s32 arg2);
 
+static inline void moveRect(UnkRect* rect, f32 x, f32 y) {
+    rect->left += x;
+    rect->top += y;
+    rect->right += x;
+    rect->bottom += y;
+}
+
+void fn_802F4510(UnkActor_802F4510* self) {
+    UnkRect rect;
+    UnkStruct_804CB8B0* manager;
+    s32 id;
+
+    self->unk_0x080.left = lbl_805414DC;
+    self->unk_0x080.top = lbl_805414DC;
+    self->unk_0x080.right = lbl_805414E0;
+    self->unk_0x080.bottom = lbl_805414E0;
+    rect = self->unk_0x080;
+    rect.left += self->mPosX;
+    rect.top += self->mPosY;
+    rect.right += self->mPosX;
+    rect.bottom += self->mPosY;
+    fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
+    id = self->unk_0x198;
+    manager = fn_8020D58C();
+    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
+}

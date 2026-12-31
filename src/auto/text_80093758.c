@@ -897,6 +897,19 @@ extern "C" void fn_80095E68(J2DPane* self, f32 x, f32 y) {
     self->calcMtx();
 }
 
+extern "C" void fn_80095BCC(J2DPane* self, const TBox2& bounds); /* J2DPane::place */
+extern "C" void fn_80095EAC(J2DPane* self, f32 width, f32 height) {
+    TBox2 box(self->mBounds);
+    box.addPos(self->mTranslateX, self->mTranslateY);
+    J2DPane* parent = fn_80096668(self);
+    if (parent != 0) {
+        box.addPos(-parent->mBounds.i.x, -parent->mBounds.i.y);
+    }
+    box.f.x = box.i.x + width;
+    box.f.y = box.i.y + height;
+    fn_80095BCC(self, box);
+}
+
 /* J2DPane::getBounds */
 extern "C" TBox2* fn_80095FB4(J2DPane* self) {
     lbl_80536C40 = self->mBounds;

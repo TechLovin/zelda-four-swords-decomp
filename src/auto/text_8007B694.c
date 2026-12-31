@@ -743,7 +743,8 @@ extern "C" void* fn_8007CD50(JKRArchive* self, const char* path) {
     SDIFileEntry* fileEntry;
 
     if (*path == '/') {
-        fileEntry = fn_8007C234(self, path + 1, 0);
+        path++;
+        fileEntry = fn_8007C234(self, path, 0);
     } else {
         fileEntry = fn_8007C234(self, path, lbl_8053A7F0);
     }
@@ -752,8 +753,7 @@ extern "C" void* fn_8007CD50(JKRArchive* self, const char* path) {
     }
     return 0;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
     SDIFileEntry* fileEntry;
 
@@ -1077,12 +1077,13 @@ void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
 }
 
 void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
+    s32 copyCount;
+    s32 numBytes;
     u8* decompEnd;
     u8* copySource;
-    u8* curSrc;
     s32 validBitCount = 0;
     u32 currCodeByte;
-    s32 numBytes;
+    u8* curSrc;
 
     decompEnd = dst + *(u32*)(src + 4) - skipCount;
     if (srcLength == 0) {
@@ -1115,10 +1116,10 @@ void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
             numBytes = curSrc[0] >> 4;
             curSrc += 2;
             if (numBytes == 0) {
-                numBytes = *curSrc + 0x12;
+                copyCount = *curSrc + 0x12;
                 curSrc++;
             } else {
-                numBytes += 2;
+                copyCount = numBytes + 2;
             }
             do {
                 if (skipCount == 0) {
@@ -1131,9 +1132,9 @@ void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
                 } else {
                     skipCount--;
                 }
-                numBytes--;
+                copyCount--;
                 copySource++;
-            } while (numBytes != 0);
+            } while (copyCount != 0);
         }
         currCodeByte <<= 1;
         validBitCount--;

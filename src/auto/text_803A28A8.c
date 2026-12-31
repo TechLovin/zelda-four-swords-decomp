@@ -245,6 +245,77 @@ void fn_803A2C04(UnkActorState* self) {
     }
 }
 
+void fn_803A2CB0(UnkActorState* self, u8 arg1, s32 arg2) {
+    switch (arg1) {
+        case 1:
+            if (arg2 == 1) {
+                self->unk_0x50 += 10;
+            } else {
+                self->unk_0x50 += 11;
+            }
+            break;
+        case 2:
+            if (arg2 == 1) {
+                self->unk_0x50 += 6;
+            } else {
+                self->unk_0x50 += 7;
+            }
+            break;
+        case 3:
+            if (arg2 == 1) {
+                self->unk_0x50 += 6;
+            } else {
+                self->unk_0x50 += 8;
+            }
+            break;
+        case 4:
+            if (arg2 == 1) {
+                self->unk_0x50 += 5;
+            } else {
+                self->unk_0x50 += 6;
+            }
+            break;
+        case 5:
+            if (arg2 == 1) {
+                self->unk_0x50 += 7;
+            } else {
+                self->unk_0x50 += 8;
+            }
+            break;
+        case 6:
+            if (arg2 == 1) {
+                self->unk_0x50 += 6;
+            } else {
+                self->unk_0x50 += 8;
+            }
+            break;
+        case 7:
+            if (arg2 == 1) {
+                self->unk_0x50 += 5;
+            } else {
+                self->unk_0x50 += 6;
+            }
+            break;
+        case 8:
+            if (arg2 == 1) {
+                self->unk_0x50 += 7;
+            } else {
+                self->unk_0x50 += 8;
+            }
+            break;
+        case 9:
+            if (arg2 == 1) {
+                self->unk_0x50 += 12;
+            } else {
+                self->unk_0x50 += 14;
+            }
+            break;
+        case 0:
+            break;
+    }
+    self->unk_0x50++;
+}
+
 void fn_803A2F74(UnkActorState* self) {
     self->unk_0x4C = 0;
     self->unk_0x54 = 0;

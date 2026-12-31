@@ -1137,6 +1137,18 @@ void fn_800A21B0(void) {
 }
 
 #pragma cplusplus on
+extern "C" bool fn_800A392C(J2DWindowEx* self, JUTColor black) {
+    JUTColor oldBlack;
+    JUTColor white;
+
+    if (!fn_800A3D2C(self, &oldBlack, &white)) {
+        return false;
+    }
+    return self->setBlackWhite(black, white);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_800A39B4(J2DWindowEx* self, JUTColor white) {
     JUTColor black;
     JUTColor oldWhite;

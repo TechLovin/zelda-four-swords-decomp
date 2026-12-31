@@ -382,6 +382,23 @@ BOOL fn_80036BA8(JASTrack* track, u32 index, JASTrack* child) {
     return TRUE;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80036BD4(JASTrack* track, u32 index) {
+    JASTrack* child = track->mChildren[index];
+
+    if (child != NULL) {
+        fn_800378A0(fn_800388EC(track), 0, 1.0f);
+        fn_80036898(child);
+        if (child->mAutoDelete) {
+            fn_8003626C(child, 1);
+            track->mChildren[index] = 0;
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void fn_80037050(JASTrack* track, u32 index, u32 value) {
     track->unk_0x234[index] = value;
 }
@@ -437,6 +454,18 @@ void fn_80037578(JASTrack* track) {
             param->mCurrent += (param->mTarget - param->mCurrent) / param->mTime;
             param->mTime--;
         }
+    }
+}
+
+void fn_80037804(JASTrack* track) {
+    if (track->mParent == NULL) {
+        f32 dacRate = fn_8002A1F0();
+
+        track->unk_0x1DC = track->mTempoRate * (1.3333334f * (track->mTimebase * track->mTempo) / dacRate);
+    } else {
+        track->mTempo = track->mParent->mTempo;
+        track->mTimebase = track->mParent->mTimebase;
+        track->unk_0x1DC = track->mParent->unk_0x1DC;
     }
 }
 

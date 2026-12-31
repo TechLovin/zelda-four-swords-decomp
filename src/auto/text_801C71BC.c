@@ -4,6 +4,7 @@
 
 #pragma exceptions on
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;

@@ -737,6 +737,13 @@ u8 fn_8009AA18(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x110);
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8009AA20(J2DPicture* __restrict self, const JUTColor* __restrict black) {
+    self->mBlack = *black;
+    return true;
+}
+#pragma cplusplus reset
+
 s32 fn_8009AAD0(void) {
     return 0;
 }
@@ -907,6 +914,20 @@ void fn_800A21B0(void) {
 void fn_800A3D28(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor white) {
+    if (black == 0 && white == 0xFFFFFFFF) {
+        return true;
+    }
+    for (int i = 0; i < 4; i++) {
+        if (self->mFrameMaterial[i]->getTevBlock()->getTevStageNum() == 1) {
+            return false;
+        }
+    }
+    return true;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void* fn_800A412C(J2DWindowEx* self, u8 frame, u8 index) {

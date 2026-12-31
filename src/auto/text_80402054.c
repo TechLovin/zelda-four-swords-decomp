@@ -46,6 +46,16 @@ struct UnkStruct_80401FA0 {
     virtual void execute();
 };
 
+/* Points at a job in the queue */
+struct UnkJobIterator {
+    /* 0x0 */ UnkStruct_80401FA0* mJob;
+
+    UnkJobIterator(UnkStruct_80401FA0* job) { mJob = job; }
+    bool isValid() const { return mJob != 0; }
+    UnkStruct_80401FA0* get() const { return mJob; }
+    UnkStruct_80401FA0* operator->() const { return mJob; }
+}; // size 0x4
+
 /* The thread's job queue (lbl_80529CA0) */
 struct UnkStruct_80529CA0 {
     /* 0x00 */ OSMessageQueue mMessageQueue;
@@ -85,3 +95,17 @@ struct UnkStruct_80529CA0 {
     }
 }; // size 0x44
 
+extern "C" void* fn_80402054(void* param) {
+    UnkStruct_80529CA0* queue = (UnkStruct_80529CA0*)param;
+    UnkStruct_80401FA0* job;
+
+    JKRThread(fn_80045214(), 0);
+
+    while (queue->waitMessage()) {
+        while (queue->getFirst(&job)) {
+            queue->remove(job);
+            job->execute();
+        }
+    }
+    return 0;
+}

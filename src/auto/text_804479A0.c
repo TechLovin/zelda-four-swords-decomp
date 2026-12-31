@@ -108,3 +108,25 @@ extern const char* lbl_804B1BF8[10];    /* texture names */
 void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archive */
 }
 #pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_804479A0(UnkKokkoScreen* self) {
+    const ResTIMG* timg;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C &= ~(u8)(1 << i);
+
+        timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1BF8[0]);
+        ((J2DPicture*)self->mScreen->search(lbl_80490410[i][1][2]))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search(lbl_80490410[i][1][3]))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search(lbl_80490410[i][1][4]))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search(lbl_80490410[i][1][5]))->changeTexture(timg, 0);
+
+        self->mScreen->search(lbl_80490410[i][0][6])->hide();
+        self->mScreen->search(lbl_80490410[i][1][6])->hide();
+    }
+}
+#pragma cplusplus reset

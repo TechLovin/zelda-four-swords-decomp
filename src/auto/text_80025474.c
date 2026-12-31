@@ -244,6 +244,17 @@ void fn_80025474(JAISoundHandle* self) {
     }
 }
 
+void fn_80025490(JAISound* self, JAISoundHandle* handle) {
+    if (handle->isSoundAttached()) {
+        fn_80025784(handle->mSound);
+    }
+    if (self->mHandle != 0) {
+        self->releaseHandle();
+    }
+    self->mHandle = handle;
+    self->mHandle->mSound = self;
+}
+
 s32 fn_800257BC(void) {
     return 0;
 }

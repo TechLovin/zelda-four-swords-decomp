@@ -446,9 +446,21 @@ public:
     /* 0xA0 */ virtual void* getTexture(u32 index);
 };
 
+class J2DColorBlock {
+public:
+    JUTColor* getMatColor(u32 index) { return &mMatColor[index]; }
+
+    /* 0x00 */ JUTColor mMatColor[2];
+};
+
 class J2DMaterial {
 public:
-    /* 0x00 */ u8 unk_0x00[0x70];
+    J2DColorBlock* getColorBlock() { return &mColorBlock; }
+    J2DTevBlock* getTevBlock() { return mTevBlock; }
+
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ J2DColorBlock mColorBlock;
+    /* 0x18 */ u8 unk_0x18[0x70 - 0x18];
     /* 0x70 */ J2DTevBlock* mTevBlock;
 };
 

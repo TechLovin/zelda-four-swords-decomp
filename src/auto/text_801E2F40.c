@@ -7,8 +7,7 @@
 typedef struct UnkPos {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} UnkPos; /* size = 0xC */
+} UnkPos;
 
 typedef struct UnkActor_801E2F40 {
     /* 0x00 */ u8 unk_0x0[0x4];

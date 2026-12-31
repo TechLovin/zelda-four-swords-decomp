@@ -139,6 +139,29 @@ extern const char lbl_8045CB18[];  // "MONO(W)-MIX"
 extern const char lbl_8053B0A0[7]; // "DSPMIX"
 extern const char lbl_8053B0A8[7]; // "MIXING"
 
+typedef struct JASLfo JASLfo;
+
+extern u32 lbl_804918A8[10];      // updateDSP's history
+extern u32 lbl_8053A304;          // sSubFrameCounter
+extern u32 lbl_8053A310;          // updateDSP's old_time
+extern s8 lbl_8053A314;           // guard of old_time
+extern volatile s32 lbl_8053A318; // DSP mails left in this frame
+extern JASLfo lbl_8052E318;       // JASLfo::sFreeRunLfo
+extern const char lbl_8045CAE0[]; // "SFR-UPDATE"
+extern const char lbl_8045CAEC[]; // "kill DSP channel"
+
+u32 OSGetTick(void);
+void fn_800280E8(void);
+void fn_8002C1E8(void);
+void fn_8002C454(void);
+void fn_8002C47C(void);
+void fn_8002CB9C(void);
+BOOL fn_8002CC10(void);
+void fn_8002CE70(void);
+void fn_8002D6C8(JASLfo* self, f32 delta); // JASLfo::incCounter
+f32 fn_8002A1F0(void);
+u32 fn_8002A1F8(void);
+
 #pragma cplusplus on
 class JASCriticalSection {
 public:

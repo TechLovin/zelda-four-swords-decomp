@@ -226,6 +226,15 @@ s32 fn_80034730(s32 unused, void* obj, s32* args) {
     return 0;
 }
 
+s32 fn_8003477C(void* unused, JASTrack* track, u32* args) {
+    u32 index = args[0];
+
+    if (index < 128) {
+        fn_80038028(track, lbl_8045C6B8[index]);
+    }
+    return 0;
+}
+
 s32 fn_800347C0(void* unused, JASTrack* track, u32* args) {
     u32 value = args[0];
 

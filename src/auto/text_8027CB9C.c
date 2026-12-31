@@ -8,3 +8,7 @@ typedef struct UnkActor {
     /* 0x458 */ u8 unk_0x458;
 } UnkActor;
 
+void fn_8027CB9C(UnkActor* self) {
+    self->unk_0x458 = 0;
+    self->unk_0x436 = 1;
+}

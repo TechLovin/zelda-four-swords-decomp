@@ -69,13 +69,74 @@ typedef struct J3DAnmColorKeyData {
     /* 0x30 */ u32 mAOffset;
 } J3DAnmColorKeyData;
 
+typedef struct JUTNameTab {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xC];
+} JUTNameTab; // size 0x10
+
+typedef struct J3DAnmColor {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x1C];
+    /* 0x20 */ JUTNameTab mUpdateMaterialName;
+} J3DAnmColor;
+
+typedef struct J3DAnmVtxColorKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ void* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+    /* 0x24 */ void* mAnmTable[2];
+    /* 0x2C */ s16* mColorR;
+    /* 0x30 */ s16* mColorG;
+    /* 0x34 */ s16* mColorB;
+    /* 0x38 */ s16* mColorA;
+} J3DAnmVtxColorKey;
+
+typedef struct J3DAnmVtxColorKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mAnmTableNum[2];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u32 mTableOffsets[2];
+    /* 0x20 */ u32 mVtxColorIndexDataOffsets[2];
+    /* 0x28 */ u32 mVtxColorIndexPointerOffsets[2];
+    /* 0x30 */ u32 mROffset;
+    /* 0x34 */ u32 mGOffset;
+    /* 0x38 */ u32 mBOffset;
+    /* 0x3C */ u32 mAOffset;
+} J3DAnmVtxColorKeyData;
+
 typedef struct J3DAnmKeyLoader {
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DAnmTransformKey* mAnm;
 } J3DAnmKeyLoader;
 
+/* JGeometry's TVec2<f32> and TBox2<f32> */
+typedef struct TVec2f {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+} TVec2f;
+
+typedef struct TBox2f {
+    /* 0x00 */ TVec2f i;
+    /* 0x08 */ TVec2f f;
+} TBox2f;
+
+typedef void (*PlaceBoxFunc)(void* self, const TBox2f* box);
+
+extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];
+extern void* lbl_80499B5C[]; /* J3DAnmBase vtable */
+extern void* lbl_8049A338[]; /* J3DAnmColor vtable */
+
+void dtor_80084580(void* ptr);
+void* fn_800A6484(const void* base, u32 offset);
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void* fn_800A649C(const void* base, u32 offset);

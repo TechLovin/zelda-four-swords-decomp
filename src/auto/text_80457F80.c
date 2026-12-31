@@ -19,3 +19,28 @@ typedef struct UnkSoundObjects_80457F80 {
 
 JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id);
 
+BOOL fn_80457F80(UnkSoundObjects_80457F80* self, JAISoundID* id, s8 index) {
+    s32 i;
+
+    if (index == -2) {
+        if (fn_80026060(self->unk_0x14, *id) != NULL) {
+            return FALSE;
+        }
+        for (i = 0; i < 4; i++) {
+            if (fn_80026060(self->unk_0x18[i], *id) != NULL) {
+                return FALSE;
+            }
+        }
+    } else if (index == -1) {
+        if (fn_80026060(self->unk_0x14, *id) != NULL) {
+            return FALSE;
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (fn_80026060(self->unk_0x18[i], *id) != NULL) {
+                return FALSE;
+            }
+        }
+    }
+    return TRUE;
+}

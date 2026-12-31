@@ -24,6 +24,32 @@ typedef struct UnkActor {
     /* 0xCF4 */ s32 unk_0xCF4;
 } UnkActor;
 
+void fn_80267684(UnkActor* self) {
+    if (self->unk_0x458 == 1) {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x262;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x268;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x26E;
+        } else {
+            self->unk_0x3C4 = 0x274;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0xF1;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0xF9;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x101;
+        } else {
+            self->unk_0x3C4 = 0x109;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    }
+}
+
 void fn_80267748(UnkActor* self) {
     if (self->unk_0xB84 != 0 && self->unk_0x3FB >= 5) {
         if (self->unk_0x3DC == 0) {

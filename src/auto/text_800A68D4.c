@@ -898,6 +898,13 @@ extern void* lbl_80499E14[]; /* J2DTevBlock2's vtable */
 void fn_80092984(JUTTexture* self, s32 texMapID); /* JUTTexture::load(GXTexMapID) */
 extern void* lbl_80499F8C[]; /* J2DTevBlock's vtable */
 
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void fn_8009711C(s32* color);                                                /* JUtility::TColor::TColor() */
+J2DIndTevStage* fn_800A7298(J2DIndTevStage* self);                           /* J2DIndTevStage::J2DIndTevStage() */
+J2DTevSwapModeTable* fn_800A732C(J2DTevSwapModeTable* self);                 /* J2DTevSwapModeTable::J2DTevSwapModeTable() */
+void fn_800A7338(void);                                                      /* J2DGXColorS10::J2DGXColorS10() */
+J2DTevOrder* fn_800A733C(J2DTevOrder* self);                                 /* J2DTevOrder::J2DTevOrder() */
+
 #pragma cplusplus on
 extern "C" void dtor_80084580(void* ptr);                     /* operator delete */
 extern "C" void dtor_80092364(JUTTexture* self, s16 destroy); /* JUTTexture::~JUTTexture() */

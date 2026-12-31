@@ -1755,18 +1755,19 @@ __OSInterruptHandler fn_800426A0(s16 interrupt) {
     return InterruptHandlerTable_8053A430[interrupt];
 }
 
+#pragma dont_inline on
 void __OSInterruptInit(void) {
     InterruptHandlerTable_8053A430 = OSPhysicalToCached(0x3040);
     memset(InterruptHandlerTable_8053A430, 0, 32 * sizeof(__OSInterruptHandler));
 
     *(u32*)OSPhysicalToCached(0x00C4) = 0;
     *(u32*)OSPhysicalToCached(0x00C8) = 0;
-    ((volatile u32*)0xCC003000)[1] = 0xF0;
+    __PIRegs[1] = 0xF0;
 
     __OSMaskInterrupts(0xFFFFFFE0);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
-
+#pragma dont_inline reset
 u32 __OSMaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;
@@ -5236,15 +5237,15 @@ s32 fn_80062EFC(u32 handle, u32* ioResult) {
     return error;
 }
 
-s32 fn_80063500(void) {
+s32 fn_80063500(void* mutex) {
     return 0;
 }
 
-s32 fn_80063508(void) {
+s32 fn_80063508(void* mutex) {
     return 0;
 }
 
-s32 fn_80063510(void) {
+s32 fn_80063510(void* mutex) {
     return 0;
 }
 

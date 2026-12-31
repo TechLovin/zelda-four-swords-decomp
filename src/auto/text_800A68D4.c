@@ -1650,6 +1650,13 @@ JUTTexture* fn_800AEB8C(J2DTevBlock2* self, u32 index) {
     return self->mTexture[index];
 }
 
+JUTPalette* fn_800AEBAC(J2DTevBlock2* self, u32 index) {
+    if (index >= 2) {
+        return NULL;
+    }
+    return self->mPalette[index];
+}
+
 JUTFont* fn_800AEBCC(J2DTevBlock2* self) {
     return self->mFont;
 }

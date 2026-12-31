@@ -876,6 +876,30 @@ extern "C" void* fn_80087714(void* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8008775C(TParse_header_block* self, const void** data, u32 flags) {
+    u32 blockCount;
+    u32 blockSize;
+
+    if (data == NULL || *data == NULL) {
+        return false;
+    }
+    bool result = true;
+    result = self->parseHeader_next(data, &blockCount, flags) && result;
+    if (!(flags & 1) && !result) {
+        return result;
+    }
+    while (blockCount != 0) {
+        result = self->parseBlock_next(data, &blockSize, flags) && result;
+        if (!(flags & 2) && !result) {
+            return result;
+        }
+        blockCount--;
+    }
+    return result;
+}
+#pragma cplusplus reset
+
 /* JSystem's JGadget::TLinkListNode */
 struct TLinkListNode {
     TLinkListNode() : mNext(0), mPrev(0) {}

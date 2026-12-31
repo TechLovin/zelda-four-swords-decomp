@@ -46,8 +46,8 @@ static inline const ResTIMG* getTexture(const char* name) {
 #pragma cplusplus on
 extern "C" void fn_80119D48(UnkStruct_80119D48* self) {
     if (self->mPicture == 0) {
-        self->mPicture = new J2DPicture(
-            (const ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80539F10));
+        const ResTIMG* img = getTexture(lbl_80539F10);
+        self->mPicture = new J2DPicture(img);
     }
 }
 #pragma cplusplus reset

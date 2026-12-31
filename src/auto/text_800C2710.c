@@ -3693,6 +3693,19 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+extern "C" J3DAnmVisibilityFull* fn_800D05BC(J3DAnmVisibilityFull* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049AE4C;
+        if (self != NULL) {
+            self->base.vtable = lbl_8049AA08;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* J3DAnmVisibilityFull::getKind */
 extern "C" s32 fn_800D0618(void) {
     return 6;

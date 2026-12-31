@@ -267,7 +267,7 @@ extern "C" void fn_80025118(JAISeqMgr* self) {
 
 extern "C" void fn_80025158(JAISeqMgr* self) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
-        fn_800246A8((JAISeq*)link->mObject, self->mParams, *(JAISoundActivity*)&self->mActivity);
+        fn_800246A8((JAISeq*)link->mObject, self->mParams, self->mActivity);
     }
 }
 

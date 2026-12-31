@@ -3874,6 +3874,10 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClus
     anm->mWeight = fn_800A652C(data, data->mWeightOffset);
 }
 
+extern "C" void fn_800CFA04(J3DAnmFullLoader* self, const J3DAnmVtxColorData* data) {
+    fn_800CFA2C(self, (J3DAnmVtxColorFull*)self->mAnm, data);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;

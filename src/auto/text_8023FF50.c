@@ -13,3 +13,9 @@ typedef struct UnkPlayer {
 
 u8 fn_8023BD70(s32 index);
 
+u8 fn_8023FF50(UnkPlayer* player) {
+    if (player->unk_0xD60 >= 0) {
+        return fn_8023BD70(player->unk_0xD60);
+    }
+    return player->unk_0x1202;
+}

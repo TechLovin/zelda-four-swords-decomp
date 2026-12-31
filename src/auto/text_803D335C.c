@@ -68,7 +68,7 @@ void fn_803D335C(UnkStruct_803D335C* self) {
     fn_803B9D54(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), self->mBuffers, sizeof(self->mBuffers), 0);
     for (i = 0; i < 3; i++) {
         if (i != lbl_8050EC80.mIndex) {
-            memcpy(&lbl_8050EC80.mSlots[i], &((u8*)self->mSlots)[i * sizeof(SaveSlot)], sizeof(SaveSlot));
+            memcpy(&lbl_8050EC80.mSlots[i], &self->mSlotBuffer[i * sizeof(SaveSlot)], sizeof(SaveSlot));
         }
     }
     self->unk_0x216C = 0x10;

@@ -32,3 +32,13 @@ extern const s32 lbl_8046C890[4];
 
 UnkScene* fn_802D6A9C(void);
 void fn_8023F1D4(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, u8 arg4);
+
+void fn_802AC5F4(UnkStruct_802AC5F4* self) {
+    self->unk_0x234 = (self->params >> 8) & 0xF;
+    if (fn_802D6A9C()->unk_0x131F6 == 0 || fn_802D6A9C()->unk_0x131F9 == 2) {
+        self->unk_0x234 = 0;
+    }
+    fn_8023F1D4(self->params & 0xF, &self->pos, lbl_8046C890[(self->params >> 4) & 3], self->unk_0x234,
+                (self->params >> 12) & 1);
+    self->unk_0x11C = 0;
+}

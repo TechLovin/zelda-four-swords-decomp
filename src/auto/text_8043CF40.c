@@ -22,7 +22,7 @@ typedef struct UnkStruct_8043CF40 {
 
 extern const f32 lbl_80543C88; /* 0.0f */
 extern const f32 lbl_80543CC4; /* 100.0f */
-extern const f32 lbl_80543CC8;
+extern const f32 lbl_80543CC8; /* 13.0f */
 
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);

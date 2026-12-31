@@ -27,3 +27,28 @@ extern Manager80431C38* lbl_8053AEC0; /* the only instance */
 void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" Manager80431C38* fn_80431C38(Manager80431C38* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B1634;
+        delete self->unk_0x4;
+        self->unk_0x4 = 0;
+        delete self->unk_0x8;
+        self->unk_0x8 = 0;
+        delete self->unk_0xC;
+        self->unk_0xC = 0;
+        for (s32 i = 0; i < 5; i++) {
+            delete self->unk_0x10[i];
+            self->unk_0x10[i] = 0;
+            delete self->unk_0x24[i];
+            self->unk_0x24[i] = 0;
+        }
+        lbl_8053AEC0 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

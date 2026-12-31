@@ -2239,6 +2239,23 @@ typedef struct J3DDeformData {
     /* 0x8 */ J3DCluster* mClusterPointer;
 } J3DDeformData; /* the rest isn't known yet */
 
+/* The base class of J3DAnmClusterFull / J3DAnmClusterKey, for its virtual functions */
+#pragma cplusplus on
+struct J3DAnmCluster {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 getKind() const;
+    /* 0x10 */ virtual f32 getWeight(u16 idx) const;
+};
+#pragma cplusplus reset
+
+struct J3DDeformer {
+    /* 0x00 */ J3DDeformData* mDeformData;
+    /* 0x04 */ struct J3DAnmCluster* mAnmCluster;
+    /* 0x08 */ f32* mWeightList;
+    /* 0x0C */ void* unk_0x0C;
+    /* 0x10 */ u32 mFlags;
+}; /* the rest isn't known yet */
+
 static inline void J3DVertexBuffer_swapVtxPosArrayPointer(J3DVertexBuffer* self) {
     void* tmp = self->mVtxPosArray[0];
     self->mVtxPosArray[0] = self->mVtxPosArray[1];
@@ -2368,8 +2385,8 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {
-    u16 i;
     u16 materialNum;
+    u16 i;
 
     lbl_80536C50.setModel(self);
 
@@ -4520,7 +4537,7 @@ extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMate
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CDCD4(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags) {
+extern "C" void fn_800CDCD4(J3DModelLoader* __restrict self, const J3DMaterialDLBlock* __restrict block, u32 flags) {
     J3DMaterialFactory factory;
 
     fn_800C919C(&factory, block);

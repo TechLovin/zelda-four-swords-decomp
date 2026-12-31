@@ -294,6 +294,20 @@ void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     }
 }
 
+void fn_800393D8(TChannelMgr* mgr) {
+    s32 i;
+
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        JASChannel* channel = mgr->mChannels[i];
+
+        if (channel != NULL) {
+            fn_8002AD9C(channel, 0);
+            fn_8002C19C(channel);
+            mgr->mChannels[i] = NULL;
+        }
+    }
+}
+
 void fn_800394DC(TChannelMgr* mgr, u8 value) {
     s32 i;
 

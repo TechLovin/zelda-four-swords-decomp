@@ -150,6 +150,15 @@ void fn_8002D330(JASDspTChannel* self, u16 param) {
     self->unk_0x100 = param;
 }
 
+void fn_8002D348(JASDspTChannel* self) {
+    if (self->unk_0x58 != 0) {
+        self->unk_0x54 = self->unk_0x56;
+    } else {
+        self->unk_0x54 = 0;
+        self->unk_0x58 = 1;
+    }
+}
+
 void fn_8002D404(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = (s16) arg1;
 }

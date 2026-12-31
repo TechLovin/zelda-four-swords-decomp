@@ -21,3 +21,17 @@ extern void* lbl_8053AF80;
 BOOL fn_804366B8(void* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+void fn_803E6A2C(UnkStruct_803E6A2C* self) {
+    if (fn_804366B8(self->unk_0x05C)) {
+        if (self->unk_0x26E == 0) {
+            self->unk_0x1DC = 9;
+            self->unk_0x26E = 1;
+        }
+        if (self->unk_0x1BC == 0) {
+            self->unk_0x1B8 = 1;
+        } else {
+            self->unk_0x1B8 = 0;
+        }
+        fn_80458880(lbl_8053AF80, 11, -1);
+    }
+}

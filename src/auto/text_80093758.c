@@ -140,6 +140,7 @@ private:
 /* JGeometry::TVec2<f32> */
 struct TVec2 {
     TVec2() {}
+    TVec2(f32 x_, f32 y_) { set(x_, y_); }
 
     void set(const TVec2& other) {
         x = other.x;

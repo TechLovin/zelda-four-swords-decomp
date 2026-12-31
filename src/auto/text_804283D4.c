@@ -325,6 +325,14 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
+    info->encodeData = ptr;
+    info->offset = 2;
+    info->predictor = (*info->encodeData & 0x70) >> 4;
+    info->scale = *info->encodeData & 0xF;
+    info->encodeData++;
+}
+
 s32 fn_8042DCC4(THPAudioDecodeInfo* info) {
     s32 sample;
 

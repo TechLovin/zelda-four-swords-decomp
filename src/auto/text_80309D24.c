@@ -26,6 +26,19 @@ typedef struct UnkStruct_8030ABFC {
     /* 0xE6 */ u8 unk_0xE6[4];
 } UnkStruct_8030ABFC;
 
+/* one entry per port */
+typedef struct UnkStruct_804DB798 {
+    /* 0x00 */ u8 unk_0x0[0xDC];
+    /* 0xDC */ u8 unk_0xDC;
+    /* 0xDD */ u8 unk_0xDD[3];
+} UnkStruct_804DB798; /* size 0xE0 */
+
+extern UnkStruct_804DB798 lbl_804DB798[];
+extern u8 lbl_8053ACE4[4];
+extern const f32 lbl_80541670; /* 0.0f */
+extern const f32 lbl_80541674; /* -1.0f */
+extern const f32 lbl_80541678; /* 1.0f */
+extern const f32 lbl_8054167C; /* 0.707107f, scales diagonals */
 extern u8 lbl_8053AD34[4];
 extern u8 lbl_8053AD38[4];
 

@@ -27,6 +27,17 @@ extern u32 lbl_8053A85C;         // srcOffset
 extern u32 lbl_8053A860;         // transLeft
 extern u8* lbl_8053A864;         // srcLimit
 extern JKRDvdFile* lbl_8053A868; // srcFile
+extern u32 lbl_80539D74;         // JKRDvdRipper::sSZSBufferSize
+extern u8* lbl_8053A850;         // refBuf
+extern u8* lbl_8053A854;         // refEnd
+extern u8* lbl_8053A858;         // refCurrent
+extern u32 lbl_8053A86C;         // fileOffset
+extern u32 lbl_8053A870;         // readCount
+extern u32 lbl_8053A874;         // maxDest
+extern u8 lbl_8053A878;          // whether decompMutex is initialised
+extern u32* lbl_8053A87C;        // tsPtr
+extern u32 lbl_8053A880;         // tsArea
+extern JKRHeap* lbl_8053A8A8;    // JKRHeap::sSystemHeap
 
 void DCInvalidateRange(void* addr, u32 length);
 s32 fn_80048874(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio); // DVDReadPrio

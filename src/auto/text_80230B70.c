@@ -33,3 +33,21 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+s32 fn_80230B70(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 2;
+    }
+    if (!isPlayerActive(index)) {
+        return 2;
+    }
+    return lbl_8053AC90->unk_0x4[index]->unk_0x3E8;
+}
+
+void fn_80230BF4(s32 index, s32 value) {
+    if (lbl_8053AC90 != NULL && isPlayerActive(index)) {
+        UnkPlayer* player = lbl_8053AC90->unk_0x4[index];
+        player->unk_0x3E8 = value;
+        player->unk_0x3DC = value;
+    }
+}
+

@@ -59,6 +59,13 @@ s32 fn_8003CBC0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
+    if (self->unk_0x18[index] == NULL) {
+        return NULL;
+    }
+    return self->unk_0x18[index];
+}
+
 extern void* lbl_80495518[];
 void* fn_80027654(void* self, s16 flag);
 void dtor_80084580(void* ptr);

@@ -849,7 +849,8 @@ extern "C" void fn_80091AF0(JUTFont* self, int chr, s32 texMapID, JUTFontWidth* 
     if (width != 0) {
         self->getWidthEntry(chr, width);
     }
-    self->loadImage(fn_80091D0C((const JUTResFont*)self, chr), texMapID);
+    int code = fn_80091D0C((const JUTResFont*)self, chr);
+    self->loadImage(code, texMapID);
 }
 #pragma cplusplus reset
 

@@ -3431,6 +3431,13 @@ static inline u32 J3DMaterialFactory_countStages(const J3DMaterialFactory* facto
     return tevStageNum;
 }
 
+/* J3DCurrentMtx::setCurrentTexMtx */
+static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4, u8 mtx5,
+                                                  u8 mtx6, u8 mtx7) {
+    currentMtx[0] = mtx0 << 6 | mtx1 << 12 | mtx2 << 18 | mtx3 << 24;
+    currentMtx[1] = mtx4 | mtx5 << 6 | mtx6 << 12 | mtx7 << 18;
+}
+
 /* J3DMaterialFactory::newTexGenNum */
 static inline u32 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];

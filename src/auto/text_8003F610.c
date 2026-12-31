@@ -11002,7 +11002,7 @@ s32 fn_80061E24(TRKBuffer* buffer) {
     return 0;
 }
 
-s32 fn_800620EC(void) {
+s32 fn_800620EC(TRKBuffer* buffer) {
     MWTRACE(1, "DoContinue\n");
 
     if (!TRKTargetStopped()) {

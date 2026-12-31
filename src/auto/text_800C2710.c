@@ -492,6 +492,23 @@ static inline void GDWriteXFCmdHdr(u16 addr, u8 len) {
     GDWrite_u16(addr);
 }
 
+static inline void GDWriteXFCmd(u16 addr, u32 val) {
+    GDWrite_u8(0x10);
+    GDWrite_u16(0);
+    GDWrite_u16(addr);
+    GDWrite_u32(val);
+}
+
+static inline u16 __GDLightID2Index(s32 id) {
+    u16 idx;
+
+    idx = 31 - __cntlzw(id);
+    if (idx > 7) {
+        idx = 0;
+    }
+    return idx;
+}
+
 extern u32 lbl_80539E10; /* the size of the two material colors' display list, 0xD */
 
 static inline void GDWriteBPCmd(u32 regval) {

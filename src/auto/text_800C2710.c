@@ -3324,6 +3324,20 @@ u8 fn_800DDB0C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xF);
 }
 
+extern u8 lbl_8049B054[];
+HandlerTable* fn_800DDB14(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B054;
+        if (self != NULL) {
+            self->vtable = lbl_8049A4D0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DDB70(J3DTevBlock16* self) {
     u32 i = 0;
     u8* start;

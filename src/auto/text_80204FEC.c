@@ -130,3 +130,42 @@ static inline bool isOutsideLayerBox(const UnkActor* self) {
     }
     return isOutside;
 }
+
+void fn_80204FEC(UnkActor* self) {
+    Vec2f velocity;
+
+    self->unkVirtual_0x84();
+    if (isOutsideLayerBox(self)) {
+        self->mVelocity.x = lbl_8053F860;
+        self->mVelocity.y = lbl_8053F860;
+        return;
+    }
+
+    switch (self->mState) {
+        case 4:
+            break;
+        case 3:
+        case 7:
+            self->mVelocity.x = lbl_8053F860;
+            self->mVelocity.y = lbl_8053F860;
+            break;
+        case 5:
+            velocity.x = self->unk_0x360.x;
+            velocity.y = self->unk_0x360.y;
+            self->mVelocity.x = velocity.x;
+            self->mVelocity.y = velocity.y;
+            break;
+        case 6:
+        case 8:
+        case 9:
+            velocity.set(sinShort(self->mAngle), cosShort(self->mAngle));
+            self->mVelocity.x = velocity.x * self->mSpeed;
+            self->mVelocity.y = velocity.y * self->mSpeed;
+            break;
+        default:
+            fn_801D01A0(self, &self->mTargetPos, &velocity, self->mSpeed);
+            self->mVelocity.x = velocity.x;
+            self->mVelocity.y = velocity.y;
+            break;
+    }
+}

@@ -42,3 +42,28 @@ extern const f32 lbl_80543EB4; /* 1.0f */
 
 void fn_8002A640(JASAudioReseter* self);
 void fn_8003C150(JAISoundMgr* self);
+
+void fn_80459508(UnkStruct_8053AF80* self) {
+    fn_8003C150(self->mSoundMgr);
+    self->unk_0x4C = lbl_80543EB4;
+    self->unk_0x50 = lbl_80543EB4;
+    self->unk_0x54 = lbl_80543EB4;
+    self->unk_0x58 = 0;
+    self->unk_0x5C = 0;
+    self->unk_0x60 = 0;
+    self->unk_0x64 = -1;
+    self->unk_0x68 = 0;
+    self->unk_0x89 = 0;
+    self->unk_0x69 = 0;
+    self->unk_0x7C = 0;
+    self->unk_0x6A = 0;
+    self->unk_0x88 = 0;
+    self->unk_0x8A = 0;
+    self->unk_0x8B = 0;
+    self->unk_0x8C = 0;
+    self->unk_0x8D = 0;
+    self->unk_0x8E = 0;
+    self->unk_0x75 = 0;
+    self->unk_0x78 = 0;
+    fn_8002A640(self->mReseter);
+}

@@ -1247,6 +1247,51 @@ f64 fn_8006FEF0(f64 x, s32* eptr) {
     return x;
 }
 
+f64 fn_80070140(f64 x, f64* iptr) {
+    s32 i0, i1, j0;
+    u32 i;
+
+    i0 = *(s32*)&x;
+    i1 = *(1 + (s32*)&x);
+    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
+    if (j0 < 20) {
+        if (j0 < 0) {
+            *(s32*)iptr = i0 & 0x80000000;
+            *(1 + (s32*)iptr) = 0;
+            return x;
+        } else {
+            i = 0x000fffff >> j0;
+            if (((i0 & i) | i1) == 0) {
+                *iptr = x;
+                *(s32*)&x &= 0x80000000;
+                *(1 + (s32*)&x) = 0;
+                return x;
+            } else {
+                *(s32*)iptr = i0 & ~i;
+                *(1 + (s32*)iptr) = 0;
+                return x - *iptr;
+            }
+        }
+    } else if (j0 > 51) {
+        *iptr = x;
+        *(s32*)&x &= 0x80000000;
+        *(1 + (s32*)&x) = 0;
+        return x;
+    } else {
+        i = (u32)0xffffffff >> (j0 - 20);
+        if ((i1 & i) == 0) {
+            *iptr = x;
+            *(s32*)&x &= 0x80000000;
+            *(1 + (s32*)&x) = 0;
+            return x;
+        } else {
+            *(s32*)iptr = i0;
+            *(1 + (s32*)iptr) = i1 & ~i;
+            return x - *iptr;
+        }
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma auto_inline off

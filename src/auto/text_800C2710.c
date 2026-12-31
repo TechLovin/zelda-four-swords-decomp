@@ -1422,6 +1422,10 @@ void fn_800DEB38(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xD0) = arg1;
 }
 
+void fn_800DEB40(J3DTevBlockPatched* block, const u8* stageNum) {
+    block->mTevStageNum = *stageNum;
+}
+
 u8 fn_800DEB4C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xD0);
 }

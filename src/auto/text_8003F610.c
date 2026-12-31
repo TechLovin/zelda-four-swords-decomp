@@ -1703,6 +1703,7 @@ void __OSContextInit(void) {
     __OSFPUContext = NULL;
     DBPrintf("FPU-unavailable handler installed\n");
 }
+#pragma dont_inline reset
 
 void OSReport(const char* msg, ...) {
     va_list args;
@@ -1711,8 +1712,6 @@ void OSReport(const char* msg, ...) {
     vprintf(msg, args);
     va_end(args);
 }
-
-#pragma dont_inline reset
 
 void __OSModuleInit(void) {
     __OSModuleInfoList.tail = NULL;

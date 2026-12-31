@@ -623,6 +623,11 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
     self->mTevColor[index].b = color->b;
     self->mTevColor[index].a = color->a;
 }
+#pragma cplusplus reset
+
+JUTFont* fn_800AEBCC(J2DTevBlock2* self) {
+    return self->mFont;
+}
 
 void fn_800AEBD4(J2DTevBlock2* self, u8 flag) {
     self->mUndeleteFlag &= flag;
@@ -635,8 +640,6 @@ void fn_800AEBE4(J2DTevBlock2* self) {
 u32 fn_800AEBF4(void) {
     return 'TVB1';
 }
-
-#pragma cplusplus reset
 
 void fn_800AED20(void) {
 

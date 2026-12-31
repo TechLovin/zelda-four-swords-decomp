@@ -34,6 +34,10 @@ f32 fn_801544FC(u16 angle) {
     return lbl_8052EBC0[angle >> 5].sin;
 }
 
+s32 fn_80154510(UnkStruct_80154510* self) {
+    return self->unk_0x114;
+}
+
 void fn_801546E4(void) {
 
 }

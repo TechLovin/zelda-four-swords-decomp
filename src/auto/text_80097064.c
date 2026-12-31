@@ -353,12 +353,7 @@ typedef struct J2DTextBox {
 
 #pragma cplusplus on
 /* JGeometry::TVec2<f32> */
-struct Vec2 {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-};
-
-struct TVec2 : public Vec2 {
+struct TVec2 {
     TVec2() {}
     TVec2(f32 x_, f32 y_) { set(x_, y_); }
     TVec2(const TVec2& other) {
@@ -371,7 +366,7 @@ struct TVec2 : public Vec2 {
         y = y_;
     }
 
-    void set(const Vec2& other) {
+    void set(const TVec2& other) {
         x = other.x;
         y = other.y;
     }
@@ -380,6 +375,9 @@ struct TVec2 : public Vec2 {
         x += x_;
         y += y_;
     }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
 };
 
 /* JGeometry::TVec2<s16> */

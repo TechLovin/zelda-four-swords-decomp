@@ -1048,8 +1048,8 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexOrder[index];
 }
 
-extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, J2DIndTexMtx mtx) {
-    self->mIndTexMtx[index] = mtx;
+extern "C" void fn_800ADF58(J2DIndBlockFull* self, u32 index, const J2DIndTexMtx* __restrict mtx) {
+    self->mIndTexMtx[index] = *mtx;
 }
 
 extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {
@@ -2262,6 +2262,16 @@ extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index) {
         return false;
     }
     return true;
+}
+
+extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
+    for (u8 i = 0; i < stageNum; i++) {
+        if (i < 4) {
+            self->mMaterial->mTevBlock->setTevKColorSel(i, 0x1F - i * 4);
+        } else {
+            self->mMaterial->mTevBlock->setTevKColorSel(i, 0x1E - (i - 4) * 4);
+        }
+    }
 }
 
 /* J2DPictureEx::setBlendColorRatio */

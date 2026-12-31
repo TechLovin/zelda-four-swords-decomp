@@ -47,6 +47,28 @@ UnkScene* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 
 
+UnkActor* fn_80181FFC(UnkActor* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A1630;
+        if (self->unk_0x090 == 0) {
+            fn_802D7440(fn_802D6A9C(), 1);
+            fn_8022ADCC();
+        }
+        for (i = 0; i < 2; i++) {
+            if (self->unk_0x318[i] != NULL) {
+                fn_801EE434(self->unk_0x318[i]);
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80182640(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;

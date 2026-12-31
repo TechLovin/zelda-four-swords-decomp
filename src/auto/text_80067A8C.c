@@ -488,6 +488,40 @@ void* memchr(const void* src, int val, u32 n) {
     return NULL;
 }
 
+void* memmove(void* dst, const void* src, u32 n) {
+    const u8* p;
+    u8* q;
+    int rev = (u32)src < (u32)dst;
+
+    if (n >= 32) {
+        if (((u32)dst ^ (u32)src) & 3) {
+            if (!rev) {
+                fn_8006B100(dst, src, n);
+            } else {
+                fn_8006B054(dst, src, n);
+            }
+        } else {
+            if (!rev) {
+                fn_8006B268(dst, src, n);
+            } else {
+                fn_8006B1C0(dst, src, n);
+            }
+        }
+        return dst;
+    }
+
+    if (!rev) {
+        for (p = (const u8*)src - 1, q = (u8*)dst - 1, n++; --n;) {
+            *++q = *++p;
+        }
+    } else {
+        for (p = (const u8*)src + n, q = (u8*)dst + n, n++; --n;) {
+            *--q = *--p;
+        }
+    }
+    return dst;
+}
+
 void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n) {
     u32 i;
 

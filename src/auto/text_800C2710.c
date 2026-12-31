@@ -807,9 +807,21 @@ f32 fn_800C7270(const J3DAnmKeyTableBase* table, const f32* data, f32 frame);
 
 typedef f32 Mtx[3][4];
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
 #pragma cplusplus on
 struct Vec {
     Vec() {}
+    Vec& operator=(const Vec3f& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
 
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -1887,6 +1899,31 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
     buffer->mCurrentVtxPos = buffer->mVtxPosArray[0];
     buffer->mCurrentVtxNrm = buffer->mVtxNrmArray[0];
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C85B8(const Vec* scale, const Mtx mtx) {
+    Vec init = lbl_80463558;
+
+    lbl_80536E24 = *scale;
+    lbl_80536E30 = init;
+    fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
+}
+
+void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
+    J3DJoint* joint;
+
+    if (self->mChild == NULL) {
+        self->mChild = child;
+        return;
+    }
+    joint = self->mChild;
+    while (joint->mYounger != NULL) {
+        joint = joint->mYounger;
+    }
+    joint->mYounger = child;
+}
+
+#pragma cplusplus reset
 
 void fn_800C9CF4(void) {
 

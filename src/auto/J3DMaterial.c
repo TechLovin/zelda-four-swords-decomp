@@ -369,6 +369,23 @@ void* fn_800BEA24(void* self, s16 flag) {
     return self;
 }
 
+s32 fn_800BEA6C(s32 flags) {
+    s32 size = 0;
+
+    switch (flags) {
+        case 0:
+            size = 0x20;
+            break;
+        case 0x40000000:
+            size = 0x4C;
+            break;
+        case 0x80000000:
+            size = 0x28;
+            break;
+    }
+    return size;
+}
+
 s32 fn_800BEB30(s32 flags) {
     if (flags != 0) {
         return 0x7C;

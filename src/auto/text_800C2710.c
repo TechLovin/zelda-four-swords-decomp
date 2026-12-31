@@ -1,5 +1,14 @@
 /* Functions from 0x800C2710 to 0x800DF6DC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 #pragma use_lmw_stmw on
 
@@ -1573,6 +1582,19 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
+HandlerTable* fn_800C550C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A96C;
+        if (self != NULL) {
+            self->vtable = lbl_8049AA08;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
     J3DAnmColor_ct(self);
@@ -1912,13 +1934,26 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 
 #pragma cplusplus on
 extern "C" void fn_800C85B8(const Vec* scale, const Mtx mtx) {
-    Vec3f init = *(const Vec3f*)&lbl_80463558;
+    Vec3f init = lbl_80463558;
 
     lbl_80536E24 = *scale;
     lbl_80536E30 = init;
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
 
+#pragma cplusplus on
+#pragma auto_inline off
+extern "C" void fn_800C8650(const Vec* scale, const Mtx mtx) {
+    Vec3f init = lbl_80463564;
+
+    lbl_80536E30 = init;
+    lbl_80536E24 = *scale;
+    fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
 void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     J3DJoint* joint;
 

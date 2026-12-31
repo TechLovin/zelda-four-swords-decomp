@@ -5097,6 +5097,16 @@ void fn_8005E988(void) {
 
 }
 
+s32 TRKInitializeEventQueue(void) {
+    fn_80063510(&lbl_804B6698);
+    fn_80063508(&lbl_804B6698);
+    lbl_804B6698.count = 0;
+    lbl_804B6698.first = 0;
+    lbl_804B6698.eventID = 0x100;
+    fn_80063500(&lbl_804B6698);
+    return 0;
+}
+
 static Queue lbl_804B2650;
 void TRK_board_display(Queue* queue);
 void TRKNubWelcome(void) {

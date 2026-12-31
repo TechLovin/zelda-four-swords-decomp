@@ -29,8 +29,8 @@ void fn_80134FBC(void* arg0, s8 arg1);
 void fn_80458658(void* self, u8 arg1);
 
 void fn_802ED140(UnkStruct_802ED140* self) {
+    s32 count = getCount(fn_801F856C());
     s32 i;
-    s32 count = fn_801F856C()->mCount;
 
     for (i = 0; i < count; i++) {
         UnkActor_802ED140* actor = fn_801F856C()->mActors[i];

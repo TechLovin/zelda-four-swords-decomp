@@ -304,6 +304,9 @@ extern J3DIndBlockVtbl lbl_8049B8E4;          /* J3DIndBlockFull's vtable */
 
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 void* fn_80084370(u32 size);                                                /* operator new */
+void dtor_80084580(void* ptr);                                              /* operator delete */
+extern u8 lbl_8049A650[];
+extern u8 lbl_8049BA0C[];
 s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
 void fn_800BC2DC(J3DDisplayListObj* self);             /* J3DDisplayListObj::callDL */
 void fn_800D3DB4(J3DIndBlockFull* self);
@@ -386,8 +389,8 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
 extern u8 lbl_8049BA0C[];
 J3DColorChan* fn_800BDC68(J3DColorChan* self) {
     const J3DColorChanInfo* info = &lbl_8053BBD8;
-    u32 ambSrc = info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc;
-    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
+    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask,
+                                         info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc, info->mDiffuseFn, info->mAttnFn);
     return self;
 }
 

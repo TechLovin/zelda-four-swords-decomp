@@ -399,6 +399,22 @@ static inline u32 JPAFieldBlock_getStatus(const JPAFieldBlock* self) {
     return self->mData->mFlags >> 16;
 }
 
+static inline f32 JPAFieldBlock_getEnTime(const JPAFieldBlock* self) {
+    return self->mData->mEnTime;
+}
+
+static inline f32 JPAFieldBlock_getDisTime(const JPAFieldBlock* self) {
+    return self->mData->mDisTime;
+}
+
+static inline f32 JPAFieldBlock_getFadeInRate(const JPAFieldBlock* self) {
+    return self->mFadeInRate;
+}
+
+static inline f32 JPAFieldBlock_getFadeOutRate(const JPAFieldBlock* self) {
+    return self->mFadeOutRate;
+}
+
 /* JPAFieldBase::calcFadeAffect */
 static inline f32 JPAFieldBlock_calcFadeAffect(const JPAFieldBlock* self, f32 time) {
     u32 status = JPAFieldBlock_getStatus(self);
@@ -1823,7 +1839,7 @@ u32 fn_800F38C4(JPAResourceManager* self, u16 userIndex) {
     u32 userWork = 0;
     JPAResource* resource = fn_800F37A8(self, userIndex);
     if (resource != NULL) {
-        userWork = resource->mDynamicsBlock->mData->mResUserWork;
+        userWork = JPADynamicsBlock_getResUserWork(JPAResource_getDyn(resource));
     }
     return userWork;
 }

@@ -1,5 +1,7 @@
 /* Functions from 0x8007B694 to 0x8007ECD4, found by decomp-toolkit. */
 #include "common.h"
+extern void* lbl_80498D40[];
+
 
 #pragma use_lmw_stmw on
 
@@ -422,6 +424,14 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
         return dirEntry->numEntries;
     }
     return 0;
+}
+
+JKRAramStream* fn_8007E094(JKRAramStream* self, s32 priority);
+JKRAramStream* fn_8007E094(JKRAramStream* self, s32 priority) {
+    fn_80085474(&self->mThread, 0x4000, 0x10, priority);
+    self->mThread.mDisposer.vtbl = lbl_80498D40;
+    fn_80045D44(self->mThread.mThreadRecord);
+    return self;
 }
 
 extern void* lbl_80498D40[];

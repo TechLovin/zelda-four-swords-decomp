@@ -66,6 +66,26 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
     return self->unk_0x18[index];
 }
 
+void fn_8003CF84(void* self, UnkVirtual_8003CF84* obj) {
+    if (obj != NULL) {
+        obj->vtbl->dtor(obj, 1);
+    }
+}
+
+void* fn_8003CFC0(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_8049552C;
+        if (self != NULL) {
+            *self = lbl_80495518;
+            fn_80027654(self, 0);
+        }
+        if (shouldDelete > 0) {
+            fn_80028AD8(&lbl_804B21DC, self, 0x40);
+        }
+    }
+    return self;
+}
+
 extern void* lbl_80495518[];
 void* fn_80027654(void* self, s16 flag);
 void dtor_80084580(void* ptr);

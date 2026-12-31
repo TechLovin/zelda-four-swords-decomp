@@ -12,3 +12,6 @@ typedef struct UnkEntryList {
     /* 0x8 */ UnkEntry mEntries[1]; // mCount entries
 } UnkEntryList;
 
+s32 fn_80215E48(UnkEntryList* self, s32 index) {
+    return self->mEntries[index].mId;
+}

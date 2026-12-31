@@ -1253,8 +1253,7 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
     return value - elapsed * slope;
 }
 
-/* The same cubic for s16 keys, converted through the fast cast GQRs */
-#pragma gecko_float_typecasts on
+/* The same cubic for s16 keys */
 static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s16* value0, const s16* tangent0,
                                            const s16* time1, const s16* value1, const s16* tangent1) {
     f32 start = *time0;
@@ -1276,6 +1275,7 @@ extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransf
     self->calcTransform(self->mFrame, index, info);
 }
 
+#pragma gecko_float_typecasts on
 extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32 frame) {
     u32 count;
     u32 half;
@@ -1318,7 +1318,7 @@ extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32
         return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[3], &data[4], &data[5], &data[6]);
     }
 }
-
+#pragma gecko_float_typecasts reset
 /* J3DGetKeyFrameInterpolation<f32> */
 extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame) {
     u32 count;

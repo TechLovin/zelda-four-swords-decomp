@@ -2518,6 +2518,28 @@ extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A0BB8(J2DWindow* self, f32 width, f32 height) {
+    f32 oldWidth = self->mBounds.getWidth();
+    f32 oldHeight = self->mBounds.getHeight();
+    fn_80095EAC(self, width, height);
+
+    f32 dx = width - oldWidth;
+    f32 dy = height - oldHeight;
+    self->mContentsBounds.f.add(dx, dy);
+
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        if (iter->getTypeID() == 0x13) {
+            J2DPane* child = iter.getObject();
+            if (((J2DTextBox*)child)->mConnected) {
+                fn_80095EAC(child, dx + child->mBounds.getWidth(), dy + child->mBounds.getHeight());
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 
@@ -2716,6 +2738,28 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
     fn_800A2510(self, box, self->mContentsBounds);
     fn_8009614C(self, self->mContentsBounds);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A3424(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox) {
+    Mtx mtx;
+
+    self->rewriteAlpha();
+    self->mColorAlpha = self->mAlpha;
+    self->makeMatrix(box.i.x, box.i.y, lbl_8053BA98, lbl_8053BA98);
+    fn_8005FDF4(self->mPositionMtx, 0);
+    fn_8005FE94(0);
+    fn_800A2510(self, TBox2(lbl_8053BA98, lbl_8053BA98, box.getWidth(), box.getHeight()), contentsBox);
+    for (int i = 0; i < 4; i++) {
+        fn_8005EE30(i, 0, 1, 2, 3);
+    }
+    fn_8005E8B8(0);
+    for (int i = 0; i < 16; i++) {
+        fn_8005E8DC(i);
+    }
+    fn_80046898(mtx);
+    fn_8005FDF4(mtx, 0);
+}
+#pragma cplusplus reset
 
 extern "C" void fn_800A354C(J2DWindowEx* self, bool useBlackWhite) {
     for (int i = 0; i < 4; i++) {

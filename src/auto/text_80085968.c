@@ -320,6 +320,17 @@ s32 fn_80086584(void) {
     return -1;
 }
 
+#pragma cplusplus on
+extern "C" u32 fn_8008658C(JKRUnitHeap* self, void* ptr) {
+    s32 index = fn_8008668C(self, ptr);
+
+    if (fn_800866D4(self, index)) {
+        return self->mUnitSize;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 u32 fn_800865DC(JKRUnitHeap* self) {
     return self->mUnitSize * fn_8008603C(self, 0);
 }

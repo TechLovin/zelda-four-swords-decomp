@@ -51,18 +51,6 @@ static inline void setBox(UnkBox* box, f32 left, f32 top, f32 right, f32 bottom)
     box->bottom = bottom;
 }
 
-static inline void getOffsetBox(const UnkActor* self, UnkBox* box) {
-    setBox(box, self->mPos.x, self->mPos.y, self->mPos.x, self->mPos.y);
-    if (self->unk_0x060.right - self->unk_0x060.left > 0.0f) {
-        box->left += self->unk_0x060.left;
-        box->right += self->unk_0x060.right;
-    }
-    if (self->unk_0x060.bottom - self->unk_0x060.top > 0.0f) {
-        box->top += self->unk_0x060.top;
-        box->bottom += self->unk_0x060.bottom;
-    }
-}
-
 // Same as fn_8017EB94: both corners are in view
 static inline u8 isBoxInView(const UnkBox* box) {
     u8 result = FALSE;
@@ -70,9 +58,9 @@ static inline u8 isBoxInView(const UnkBox* box) {
     Vec3f start;
     Vec3f end;
 
-    setVec(&start, box->left, box->top, lbl_8053FC40);
+    setVec(&start, box->left, box->top, 0.0f);
     if (fn_8030C2A8(obj, &start)) {
-        setVec(&end, box->right, box->bottom, lbl_8053FC40);
+        setVec(&end, box->right, box->bottom, 0.0f);
         if (fn_8030C2A8(obj, &end)) {
             result = TRUE;
         }
@@ -80,7 +68,7 @@ static inline u8 isBoxInView(const UnkBox* box) {
     return result;
 }
 
-u8 fn_80218538(UnkActor* __restrict self) {
+u8 fn_80218538(UnkActor* self) {
     u8 result = FALSE;
     UnkBox box;
 

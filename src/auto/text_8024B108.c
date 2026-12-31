@@ -76,7 +76,22 @@ static inline void releaseActor(UnkPlayer* player) {
 
 static inline void deleteEmitter(UnkPlayer* player) {
     if (player->unk_0x1388 != NULL) {
-        fn_800EC240(fn_8013C824()->unk_0x0C, player->unk_0x1388);
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1388);
         player->unk_0x1388 = NULL;
     }
+}
+
+u8 fn_8024B108(UnkPlayer* player, s32 arg1) {
+    if (fn_80270C88(player)) {
+        return FALSE;
+    }
+    if (setNextState(player, 0x49)) {
+        player->unk_0x1178 = arg1;
+        releaseActor(player);
+        fn_80248004(player, 4, 0);
+        deleteEmitter(player);
+        return TRUE;
+    }
+    return FALSE;
 }

@@ -34,12 +34,7 @@ UnkStruct_802D6A9C* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
 
 static inline u8 isInRect(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
-    u8 result = FALSE;
-
-    if (pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom) {
-        result = TRUE;
-    }
-    return result;
+    return pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom;
 }
 
 static inline UnkRect_80226AE0* getLayerRect(UnkStruct_802D6A9C* self, s32 layer) {

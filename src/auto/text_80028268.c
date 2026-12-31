@@ -183,6 +183,15 @@ s32 fn_80028C14(void) {
     return lbl_8053A2CC;
 }
 
+#pragma cplusplus on
+/* JASKernel::setupAramHeap */
+extern "C" void fn_80028C1C(u8* base, u32 size) {
+    lbl_8053A2C4 = base;
+    initRootHeap(&lbl_804B24BC, base, size);
+}
+#pragma cplusplus reset
+
+/* JASKernel::getAramHeap */
 JASHeap* fn_80028C98(void) {
     return &lbl_804B24BC;
 }

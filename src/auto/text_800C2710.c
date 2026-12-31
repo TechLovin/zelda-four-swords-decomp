@@ -5149,6 +5149,26 @@ void fn_800DEA88(void) {
 
 }
 
+void fn_800DEA8C(J3DTevBlock16* self) {
+    u32 i = 0;
+    u8* start;
+    u8* reg;
+    u16 texNo;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = lbl_8053A760->ptr;
+    while (TRUE) {
+        reg = lbl_8053A760->ptr;
+        if (!fn_800C176C(reg)) {
+            break;
+        }
+        texNo = fn_800C1790(reg);
+        fn_800C179C(i, &texNo);
+        i++;
+    }
+    fn_80040F90(start, lbl_8053A760->ptr - start);
+}
+
 u32 fn_800DEB2C(void) {
     return 'TVPT';
 }

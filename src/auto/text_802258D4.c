@@ -112,7 +112,7 @@ static inline int getCurrentRoom() {
 static inline u16 getTileAttribute(UnkVec2_80226AE0* pos, int layer) {
     u16 attribute = lbl_8046CB88[getTile(fn_802D6A9C(), *pos, layer)];
 
-    if (fn_802D6A9C()->unk_0x131DF[layer] != 0) {
+    if (isLayerRemapped(layer)) {
         return remapAttribute(attribute);
     } else if (attribute == 0xE && lbl_8053AAF8->unk_0x7F != 0 &&
                ((fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) ||

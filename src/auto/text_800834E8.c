@@ -1,5 +1,10 @@
 /* Functions from 0x800834E8 to 0x800858F8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct HeapState {
+    /* 0x0 */ u32 mUsedSize;
+    /* 0x4 */ u32 mCheckCode;
+} HeapState;
+
 
 /* JKernel calls its own small functions (operator delete -> JKRHeap::free): built without auto-inlining. */
 #pragma auto_inline off
@@ -520,6 +525,17 @@ s32 fn_8008521C(JKRSolidHeap* self) {
         fn_800890B0(lbl_8045E7A0, self->mSize, totalSize);
     }
     fn_80043644(&self->mMutex);
+    return result;
+}
+
+BOOL fn_80085408(void* self, HeapState* a, HeapState* b) {
+    BOOL result = TRUE;
+    if (a->mCheckCode != b->mCheckCode) {
+        result = FALSE;
+    }
+    if (a->mUsedSize != b->mUsedSize) {
+        result = FALSE;
+    }
     return result;
 }
 

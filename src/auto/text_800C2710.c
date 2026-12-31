@@ -494,6 +494,26 @@ typedef struct J3DAnmVisibilityFullData {
     /* 0x14 */ u32 mValuesOffset;
 } J3DAnmVisibilityFullData;
 
+/* The base of the joint animations: fn_800C4094 is its constructor */
+typedef struct J3DAnmTransform {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ f32* mScaleData;
+    /* 0x10 */ s16* mRotData;
+    /* 0x14 */ f32* mTransData;
+    /* 0x18 */ u16 unk_0x18;
+    /* 0x1A */ u16 unk_0x1A;
+    /* 0x1C */ u16 unk_0x1C;
+    /* 0x1E */ u16 unk_0x1E;
+} J3DAnmTransform; /* size = 0x20 */
+
+extern void* lbl_8049A9F4[]; /* J3DAnmTransform vtable */
+
+typedef struct J3DAnmTexPatternFullTable {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+    /* 0x4 */ u8 unk_0x4[0x4];
+} J3DAnmTexPatternFullTable; /* size = 0x8 */
+
 typedef struct J3DAnmTexPatternFull {
     /* 0x00 */ J3DAnmBase base;
     /* 0x0C */ u16* mTextureIndex;

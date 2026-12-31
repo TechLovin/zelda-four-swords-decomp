@@ -218,6 +218,15 @@ inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     return compression;
 }
 
+/* Size of the data once expanded, from the header of a SZP / SZS file */
+inline u32 JKRDecompExpandSize(const u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
+inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
 JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag) {
     if (self != NULL) {
         fn_80086EDC(self, 0);

@@ -16,6 +16,11 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[16];
 } JASTrackPort; /* size: 0x24 */
 
+/* one oscillator's envelope, set by the sequence */
+typedef struct JASTrackEnvelope {
+    /* 0x0 */ s16 mValues[8];
+} JASTrackEnvelope; /* size: 0x10 */
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];
@@ -78,6 +83,13 @@ void fn_80038028(JASTrack* track, s16* values) {
 
 u16 fn_8003807C(JASTrack* track, u32 index) {
     return fn_800399B4(&track->mPort, index);
+}
+
+void fn_800380C4(JASTrack* track, u32 index, u16 value) {
+    fn_800399FC(&track->mPort, index, value);
+    if (index == 0 || index == 1) {
+        fn_800334D0(track, index == 0 ? 2 : 3);
+    }
 }
 
 s32 fn_80039060(JASTrack* track) {

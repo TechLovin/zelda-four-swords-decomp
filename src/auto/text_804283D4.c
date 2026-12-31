@@ -213,6 +213,22 @@ void fn_8005BDDC(void);                 // GXDrawDone
 OSMessage fn_80429850(void);            // PopUsedTextureSet
 void fn_8042E2EC(OSMessage textureSet); // PushFreeTextureSet
 
+extern OSMessage lbl_8053AE8C;       // PrepareReadyMessage
+extern OSMessage lbl_8052AD20[3];    // UsedTextureSetMessage
+extern THPAudioBuffer* lbl_8053AE98; // LastAudioBuffer
+extern THPAudioBuffer* lbl_8053AE9C; // CurAudioBuffer
+extern s32 lbl_8053AEA0;             // AudioSystem
+
+void* memset(void* dst, int value, u32 size);
+void LCDisable(void);
+void fn_80040F90(void* addr, u32 size);   // DCStoreRange
+void fn_80041168(void);                   // LCEnable
+BOOL fn_8004853C(DVDFileInfo* fileInfo);  // DVDClose
+u8 fn_8042B148(void);                     // THPInit
+void fn_804298C4(void);                   // removes the audio mix callback
+void fn_804298EC(void);                   // registers the audio mix callback
+void fn_8042E33C(OSMessage audioBuffer);  // PushFreeAudioBuffer
+
 typedef s16* (*MixCallback)(s32 numSamples);
 
 void* memcpy(void* dst, const void* src, u32 size);

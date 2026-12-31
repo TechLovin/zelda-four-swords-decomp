@@ -41,14 +41,7 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
-    J2DScreen();
-
-    static J2DScreen* construct(void* screen) {
-        if (screen != 0) {
-            fn_8009C4EC((J2DScreen*)screen);
-        }
-        return (J2DScreen*)screen;
-    }
+    J2DScreen(); /* fn_8009C4EC */
 
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
 

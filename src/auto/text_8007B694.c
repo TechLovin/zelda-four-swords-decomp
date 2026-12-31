@@ -318,6 +318,56 @@ s32 fn_8007B824(JKRAramStreamCommand* command) {
 extern "C" s32 fn_8007BA18(const JSURandomInputStream* self) {
     return self->getLength() - self->getPosition();
 }
+
+#pragma cplusplus reset
+
+void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap) {
+    lbl_8053A7E4 = NULL;
+    lbl_8053A7E8 = 0x8000;
+    lbl_8053A7EC = NULL;
+    if (buffer != NULL) {
+        lbl_8053A7E4 = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
+    }
+    if (size != 0) {
+        lbl_8053A7E8 = size & ~0x1F;
+    }
+    if (heap != NULL && buffer == NULL) {
+        lbl_8053A7EC = heap;
+    }
+}
+
+JKRAramStreamCommand* fn_8007BC24(JKRAramStreamCommand* self) {
+    self->mAllocatedTransferBuffer = FALSE;
+    return self;
+}
+
+JKRArchive* fn_8007BC30(JKRArchive* self) {
+    fn_80083120(self);
+    self->mDisposer.vtbl = lbl_80498C60;
+    self->mIsMounted = FALSE;
+    self->mMountDirection = 1;
+    return self;
+}
+
+JKRArchive* fn_8007BC7C(JKRArchive* self, s32 entryNum, s32 mountMode) {
+    fn_80083120(self);
+    self->mDisposer.vtbl = lbl_80498C60;
+    self->mIsMounted = FALSE;
+    self->mMountMode = mountMode;
+    self->mMountCount = 1;
+    self->unk_0x58 = 1;
+    self->mHeap = fn_80083B50(self);
+    if (self->mHeap == NULL) {
+        self->mHeap = lbl_8053A8AC;
+    }
+    self->mEntryNum = entryNum;
+    if (lbl_8053A8A0 == NULL) {
+        lbl_8053A8A0 = self;
+        lbl_8053A7F0 = 0;
+    }
+    return self;
+}
+
 #pragma cplusplus reset
 
 s32 fn_8007C130(s32 arg0) {

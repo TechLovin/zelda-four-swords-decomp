@@ -93,8 +93,8 @@ BOOL fn_802D75BC(UnkStruct_802D7544* self, s32 index) {
     return (self->unk_0x6768[self->unk_0x18][self->unk_0x14][index / 32] & (1 << (index % 32))) != 0;
 }
 
-BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u32 mask) {
-    return (self->unk_0x131B8[index] & (u16)mask) != 0;
+BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {
+    return (self->unk_0x131B8[index] & mask) != 0;
 }
 
 void fn_802D782C(void* self, u8 value) {
@@ -146,6 +146,10 @@ void fn_802D7E34(void* self, s32 index) {
     if (obj->unk_0x308[index] < 0xFF) {
         obj->unk_0x308[index]++;
     }
+}
+
+u8 fn_802D7E5C(void* self, u8 index, s32 bit) {
+    return (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80 & (1 << bit)) != 0;
 }
 
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {

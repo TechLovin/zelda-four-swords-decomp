@@ -22,3 +22,7 @@ typedef struct UnkStruct_80213E90 {
 } UnkStruct_80213E90;
 
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_80213E90(UnkStruct_80213E90* self) {
+    fn_803075AC(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x280 + 0x1C3, 0, 1, -1, 1, 0, 0);
+}

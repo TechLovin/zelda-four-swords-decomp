@@ -1175,11 +1175,15 @@ extern "C" bool fn_800963B0(J2DPane* self, const ResFONT* font) {
 }
 
 #pragma cplusplus on
+extern "C" {
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);             /* PSMTXConcat */
 void fn_80046ABC(Mtx m, char axis, f32 rad);                    /* PSMTXRotRad */
 void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z);                   /* PSMTXTrans */
 void fn_80046D30(const Mtx src, Mtx dst, f32 x, f32 y, f32 z);  /* PSMTXTransApply */
 void fn_80046DA4(const Mtx src, Mtx dst, f32 x, f32 y, f32 z);  /* PSMTXScaleApply */
+}
+
+/* J2DPane::makeMatrix(f32, f32, f32, f32) */
 extern "C" void fn_80096438(J2DPane* self, f32 x, f32 y, f32 offsetX, f32 offsetY) {
     f32 rotateX = self->mRotateOffsetX - offsetX;
     f32 rotateY = self->mRotateOffsetY - offsetY;

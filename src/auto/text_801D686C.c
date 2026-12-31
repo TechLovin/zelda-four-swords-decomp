@@ -253,69 +253,19 @@ inline UnkActor::UnkActor() : UnkBase_801D0F40(lbl_804A4958) {
     unk_0x610 = lbl_8053F0C8;
     unk_0x614 = lbl_8053F0C8;
 
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         fn_801D789C(&unk_0x2A8.mEntries[i]);
     }
-    for (i = 0; i < 16; i++) {
+    for (s32 i = 0; i < 16; i++) {
         fn_801D7874(&unk_0x308.mEntries[i]);
     }
     unk_0x448.mData.mOwner = this;
 }
 #pragma cplusplus reset
 
-UnkActor_801D686C* fn_801D686C(UnkActor_801D686C* self) {
-    int i;
-
-    fn_801D0F40(self);
-    self->vtable = lbl_804A4958;
-    fn_80066FFC(self->unk_0x2A8, fn_801D6A88, NULL, sizeof(UnkStruct_801D789C), 4);
-    fn_80066FFC(self->unk_0x308, fn_801D6A58, NULL, sizeof(UnkStruct_801D7830), 16);
-    fn_80218020(&self->unk_0x448);
-    fn_801EB950(self->unk_0x464);
-    fn_801D77B4(self->unk_0x4C4);
-    fn_801E4B0C(&self->unk_0x52C);
-    fn_801E4B0C(&self->unk_0x540);
-    fn_801E4B0C(&self->unk_0x554);
-    fn_801E6AB8(self->unk_0x568);
-    self->unk_0x5B0 = -1;
-    self->unk_0x5B4 = 0;
-    self->unk_0x5B8 = 0;
-    self->unk_0x5BC = lbl_8053F0C8;
-    self->unk_0x5C0 = lbl_8053F0C8;
-    self->unk_0x5C4 = lbl_8053F0C8;
-    self->unk_0x5C8 = lbl_8053F0C8;
-    self->unk_0x5CC = 0;
-    self->unk_0x5CD = 0;
-    self->unk_0x5CE = 0;
-    self->unk_0x5CF = 0;
-    self->unk_0x5D0 = 0;
-    self->unk_0x5D1 = 0;
-    self->unk_0x5D2 = 0;
-    self->unk_0x5D4 = 0;
-    self->unk_0x5D8 = 0;
-    self->unk_0x5DC = 0;
-    self->unk_0x5E0 = lbl_8053F0C8;
-    self->unk_0x5E4 = lbl_8053F0C8;
-    self->unk_0x5E8 = 0;
-    self->unk_0x5E9 = 0;
-    self->unk_0x5EC = lbl_8053F0C8;
-    self->unk_0x5F0 = lbl_8053F0C8;
-    self->unk_0x5F4 = lbl_8053F0C8;
-    self->unk_0x5F8 = lbl_8053F0C8;
-    self->unk_0x5FC = 0;
-    self->unk_0x600 = lbl_8053F0C8;
-    self->unk_0x604 = lbl_8053F0C8;
-    self->unk_0x608 = lbl_8053F0C8;
-    self->unk_0x60C = lbl_8053F0C8;
-    self->unk_0x610 = lbl_8053F0C8;
-    self->unk_0x614 = lbl_8053F0C8;
-
-    for (i = 0; i < 4; i++) {
-        fn_801D789C(getUnk2A8(self, i));
-    }
-    for (i = 0; i < 16; i++) {
-        fn_801D7874(getUnk308(self, i));
-    }
-    self->unk_0x448.mOwner = self;
+#pragma cplusplus on
+extern "C" UnkActor* fn_801D686C(UnkActor* self) {
+    self->__ct();
     return self;
 }
+#pragma cplusplus reset

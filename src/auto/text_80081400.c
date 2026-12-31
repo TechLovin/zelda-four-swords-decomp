@@ -160,6 +160,11 @@ void fn_80043644(void* mutex);                            /* OSUnlockMutex */
 s32 fn_80083A68(JKRHeap* heap);                           /* JKRHeap::getTotalFreeSize */
 void fn_80082448(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::recycleFreeBlock */
 
+extern const char lbl_8045E328[]; /* "JKRExpHeap.cpp" */
+extern const char lbl_8045E338[];
+extern const char lbl_8053B708[3];                                     /* "%s" */
+void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
+
 /* JKRExpHeap::getUsedSize */
 static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
     CMemBlock* block;

@@ -1559,6 +1559,21 @@ extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AD400(J2DTevBlock16* self, u32 index, JUTTexture* texture) {
+    if (index >= 8) {
+        return false;
+    }
+    if (self->mUndeleteFlag & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    self->mTexture[index] = texture;
+    self->mUndeleteFlag &= ~(1 << index);
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+
 extern "C" bool fn_800AD6B8(J2DTevBlock16* self, ResFONT* resFont) {
     if (resFont == NULL) {
         return false;

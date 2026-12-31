@@ -34,7 +34,8 @@ static inline f32 square(f32 x) {
 
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053C6D0) {
-        x = __frsqrte(x) * x;
+        f32 guess = __frsqrte(x);
+        x = guess * x;
     }
     return x;
 }
@@ -108,7 +109,11 @@ void fn_80115BC4(UnkActor* self, const Vec3f* pos, Vec3f* offset) {
 
         if (distance <= lbl_8053C6DC) {
             /* stronger the closer it is */
-            f32 strength = clamp01((distance - lbl_8053C6DC) * lbl_8053C6E8) * lbl_8053C6F0 + lbl_8053C6EC;
+            f32 t = distance - lbl_8053C6DC;
+            f32 strength;
+
+            t *= lbl_8053C6E8;
+            strength = clamp01(t) * lbl_8053C6F0 + lbl_8053C6EC;
 
             Vec3f_Sub(&pull, &self->mPos, pos);
             pull.z = lbl_8053C6D0;

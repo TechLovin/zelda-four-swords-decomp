@@ -273,6 +273,114 @@ extern "C" s32 fn_80087514(JSUFileInputStream* self, void* buffer, s32 length) {
     }
     return read;
 }
+
+/* JSystem's JGadget::TLinkListNode */
+struct TLinkListNode {
+    TLinkListNode() {
+        mNext = 0;
+        mPrev = 0;
+    }
+
+    /* 0x0 */ TLinkListNode* mNext;
+    /* 0x4 */ TLinkListNode* mPrev;
+};
+
+/* JSystem's JGadget::TPRIsEqual_pointer_<TLinkListNode> */
+struct TPRIsEqual_pointer {
+    TPRIsEqual_pointer(const TLinkListNode* node) { mNode = node; }
+
+    bool operator()(const TLinkListNode& node) const { return &node == mNode; }
+
+    /* 0x0 */ const TLinkListNode* mNode;
+};
+
+/* JSystem's JGadget::TNodeLinkList */
+struct TNodeLinkList {
+    struct iterator {
+        explicit iterator(TLinkListNode* node) { mNode = node; }
+
+        iterator& operator++() {
+            mNode = mNode->mNext;
+            return *this;
+        }
+        TLinkListNode& operator*() const { return *mNode; }
+        friend bool operator==(iterator a, iterator b) { return a.mNode == b.mNode; }
+
+        /* 0x0 */ TLinkListNode* mNode;
+    };
+
+    struct const_iterator {
+        const_iterator(iterator iter) { mNode = iter.mNode; }
+
+        /* 0x0 */ const TLinkListNode* mNode;
+    };
+
+    TNodeLinkList() { Initialize_(); }
+
+    void Initialize_() {
+        mCount = 0;
+        mEnd.mNext = &mEnd;
+        mEnd.mPrev = &mEnd;
+    }
+
+    iterator begin() { return iterator(mEnd.mNext); }
+    iterator end() { return iterator(&mEnd); }
+    bool Iterator_isEnd_(const_iterator iter) const { return iter.mNode == &mEnd; }
+
+    iterator Insert(iterator pos, TLinkListNode* node) {
+        TLinkListNode* next = pos.mNode;
+        TLinkListNode* prev = next->mPrev;
+
+        node->mNext = next;
+        node->mPrev = prev;
+        next->mPrev = node;
+        prev->mNext = node;
+        mCount++;
+        return iterator(node);
+    }
+
+    iterator Erase(TLinkListNode* node) {
+        TLinkListNode* next = node->mNext;
+        TLinkListNode* prev = node->mPrev;
+
+        next->mPrev = prev;
+        prev->mNext = next;
+        mCount--;
+        return iterator(next);
+    }
+
+    void splice(iterator pos, TNodeLinkList& other, iterator iter) {
+        iterator next(iter);
+
+        ++next;
+        if (pos == iter || pos == next) {
+            return;
+        }
+        TLinkListNode* node = &*iter;
+        other.Erase(node);
+        Insert(pos, node);
+    }
+
+    void Remove_if(const TPRIsEqual_pointer& predicate, TNodeLinkList& removed) {
+        iterator iter = begin();
+
+        while (!Iterator_isEnd_(iter)) {
+            if (predicate(*iter)) {
+                iterator prev = iter;
+
+                ++iter;
+                removed.splice(removed.end(), *this, prev);
+            } else {
+                ++iter;
+            }
+        }
+    }
+
+    /* 0x0 */ u32 mCount;
+    /* 0x4 */ TLinkListNode mEnd;
+};
+
+extern "C" void fn_800879CC(TNodeLinkList* self, TPRIsEqual_pointer predicate);
 #pragma cplusplus reset
 
 void fn_80087ABC(void) {

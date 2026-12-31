@@ -1,5 +1,10 @@
 /* Functions from 0x8037B488 to 0x8037B7F8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UnkStruct_802AC09C {
+    /* 0x000 */ u8 unk_0x000[0x238];
+    /* 0x238 */ s32 unk_0x238;
+} UnkStruct_802AC09C;
+
 
 typedef struct UnkStruct_8037B488 {
     /* 0x000 */ u8 unk_0x000[0x234];
@@ -62,5 +67,9 @@ void fn_8037B5B4(UnkStruct_8037B488* arg0) {
         arg0->unk_0x234 = lbl_8053A1F8[arg0->unk_0x23C];
         arg0->unk_0x238 = lbl_8053A1FC[arg0->unk_0x23C];
     }
+}
+
+void fn_8037B7EC(UnkStruct_802AC09C* arg0) {
+    arg0->unk_0x238 = 0;
 }
 

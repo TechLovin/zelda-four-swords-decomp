@@ -17,6 +17,16 @@ void* fn_8003D488(GlobalObject* object, s16 flag) {
     return object;
 }
 
+void* fn_8003D4DC(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_8002898C(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
+
 void* fn_8003D530(GlobalObject* object, s16 flag) {
     if (object != NULL) {
         fn_8002898C(object, 0);

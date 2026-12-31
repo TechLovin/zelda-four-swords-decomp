@@ -119,4 +119,4 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
     }
     return size;
 }
-#pragma cplusplus reset
+

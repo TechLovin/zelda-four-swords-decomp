@@ -36,35 +36,7 @@ extern void* lbl_804916A0[];
 extern void* lbl_80495450[];
 
 #pragma cplusplus on
-inline void* operator new(u32 size, void* ptr) { return ptr; }
-
-/* the vtables belong to other files, so the constructors store them by hand */
-struct UnkAudienceBase {
-    UnkAudienceBase() { vtable = lbl_804916A0; }
-
-    /* 0x00 */ void* vtable;
-};
-
-struct UnkAudienceParam : public UnkAudienceBase {
-    UnkAudienceParam() {
-        vtable = lbl_80495450;
-        unk_0x4 = 7000.0f;
-        unk_0x8 = 800.0f;
-        unk_0xC = 0.005f;
-        unk_0x14 = 8000.0f;
-        unk_0x10 = -4000.0f;
-        unk_0x28 = 0.1f;
-        unk_0x24 = 0.0f;
-        unk_0x18 = 1.0f;
-        unk_0x1C = 0.8f;
-        unk_0x20 = 0.0f;
-        unk_0x2C = 0.5f;
-        unk_0x38 = 0xFF;
-        unk_0x30 = 3000.0f;
-        unk_0x34 = 1.5f;
-        calc();
-    }
-
+struct UnkAudienceParam {
     void calc() {
         unk_0x3C = (unk_0x20 - unk_0x1C) / unk_0x10;
         unk_0x40 = (unk_0x18 - unk_0x1C) / unk_0x14;
@@ -73,6 +45,7 @@ struct UnkAudienceParam : public UnkAudienceBase {
         unk_0x4C = (unk_0x28 - unk_0x24) / (unk_0x4 - unk_0x8);
     }
 
+    /* 0x00 */ void* vtable;
     /* 0x04 */ f32 unk_0x4;
     /* 0x08 */ f32 unk_0x8;
     /* 0x0C */ f32 unk_0xC;
@@ -308,15 +281,15 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
 
 #pragma use_lmw_stmw on
 /* JAIAudience::calcPriority */
-u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
+u32 fn_8003CE20(UnkAudience* self, JAIAudible* base) {
+    UnkStruct_8003CE04* audible = (UnkStruct_8003CE04*)base;
     u32 priorities[1];
-    AudibleChannel* channel;
     u32 minPriority;
     s32 i;
 
     if (!audible->mCalcPriority) {
         for (i = 0; i < self->mNumPlayers; i++) {
-            channel = audible->unk_0x18[i];
+            AudibleChannel* channel = UnkAudible_getChannel(audible, i);
             if (channel != NULL) {
                 fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
                 channel->mDistance = fn_80047090(&channel->mRelPos);
@@ -327,7 +300,7 @@ u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
 
     minPriority = -1;
     for (i = 0; i < self->mNumPlayers; i++) {
-        channel = audible->unk_0x18[i];
+        AudibleChannel* channel = UnkAudible_getChannel(audible, i);
         if (channel != NULL) {
             fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
             channel->mDistance = fn_80047090(&channel->mRelPos);

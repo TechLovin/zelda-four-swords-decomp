@@ -43,12 +43,12 @@ typedef struct UnkStruct_800DFA98 {
     /* 0x8 */ s32 unk_0x8;
 } UnkStruct_800DFA98;
 
+#pragma cplusplus on
 typedef struct J3DShapeMtx {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mUseMtxIndex;
 } J3DShapeMtx; /* size = 0x8 */
 
-#pragma cplusplus on
 /* J3DShapeMtx with its virtual functions, names inferred from J3D */
 class J3DShapeMtxConcatView {
 public:
@@ -537,6 +537,31 @@ void* fn_800DF798(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800DF844(J3DModelData* self) {
+    lbl_80536C50.mTexture = self->mMaterialTable.mTexture;
+
+    static BOOL sInterruptFlag = OSDisableInterrupts();
+    OSDisableScheduler();
+
+    GDLObj dl;
+    u16 materialNum = self->mMaterialTable.mMaterialNum;
+    for (u16 i = 0; i < materialNum; i++) {
+        J3DMaterial* material = self->mMaterialTable.mMaterialNodePointer[i];
+        J3DDisplayListObj* dlObj = material->mSharedDLObj;
+        fn_80071098(&dl, dlObj->mpDisplayList[0], dlObj->mSize);
+        lbl_8053A760 = &dl;
+        material->mTevBlock->indexToPtr();
+    }
+    lbl_8053A760 = 0;
+
+    OSEnableScheduler();
+    OSRestoreInterrupts(sInterruptFlag);
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_800DF908(J3DModelData* self) {
     if (self->mFlags & 0x20) {

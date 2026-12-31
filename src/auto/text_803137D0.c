@@ -52,3 +52,48 @@ static inline s32 UnkActorManager_getActorCount(const UnkActorManager* self) {
 static inline UnkActor* UnkActorManager_getActor(const UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
+
+void fn_803137D0(UnkActor* self) {
+    const s32 actorCount = UnkActorManager_getActorCount(fn_801F856C());
+    s32 i;
+    s8 offsetX;
+    s8 offsetY;
+
+    for (i = 0; i < actorCount; i++) {
+        UnkActor* actor = UnkActorManager_getActor(fn_801F856C(), i);
+
+        if (actor != NULL && actor->mType == 'GNEF') {
+            self->unk_0x278 = i;
+            self->mPosX = actor->mPosX;
+            self->mPosY = actor->mPosY;
+        }
+    }
+
+    self->mAreaStartX = lbl_8054185C;
+    self->mAreaStartY = lbl_80541860;
+    self->mAreaEndX = lbl_80541864;
+    self->mAreaEndY = lbl_80541868;
+    self->mAreaStartX += self->mPosX;
+    self->mAreaStartY += self->mPosY;
+    self->mAreaEndX += self->mPosX;
+    self->mAreaEndY += self->mPosY;
+
+    offsetX = (u8)(self->mParams >> 12);
+    if (offsetX == 0) {
+        self->unk_0x25C = self->mPosX - lbl_80541800;
+    } else {
+        self->unk_0x25C = self->mPosX + offsetX;
+    }
+
+    offsetY = (u8)(self->mParams >> 4);
+    if (offsetY == 0) {
+        self->unk_0x260 = lbl_80541804 + (lbl_8054186C + self->mPosY);
+    } else {
+        self->unk_0x260 = self->mPosY + offsetY;
+    }
+
+    self->unk_0x264 = lbl_80541810;
+    self->unk_0x268 = self->mPosX;
+    self->unk_0x26C = self->mPosY;
+    self->unk_0x270 = lbl_80541810;
+}

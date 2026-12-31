@@ -243,7 +243,7 @@ static inline void setCameraTarget(UnkStruct_8053AB10_0x24* camera, f32 x, f32 y
 static inline void startFade(UnkStruct_8053AB10_0x30* fade) {
     if (fade->unk_0x284 == 0) {
         fade->unk_0x284 = 1;
-        fade->unk_0x28C = lbl_8053E9F8;
+        fade->unk_0x28C = 0.05f;
     }
 }
 

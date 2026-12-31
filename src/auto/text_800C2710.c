@@ -981,7 +981,11 @@ typedef struct J3DDrawMtxData {
     /* 0x8 */ u16* mDrawMtxIndex;
 } J3DDrawMtxData; /* size = 0xC */
 
+#pragma cplusplus on
 typedef struct J3DJointTree {
+    u16 getJointNum() const { return mJointNum; }
+    J3DJoint* getJointNodePointer(u16 idx) const { return mJointNodePointer[idx]; }
+
     /* 0x00 */ u8 unk_0x00[0x18];
     /* 0x18 */ J3DJoint** mJointNodePointer;
     /* 0x1C */ u16 mJointNum;
@@ -995,6 +999,7 @@ typedef struct J3DJointTree {
     /* 0x40 */ u8 unk_0x40[0x4];
     /* 0x44 */ JUTNameTab* mJointName;
 } J3DJointTree; /* size = 0x48 */
+#pragma cplusplus reset
 
 typedef struct J3DMaterialTable {
     /* 0x00 */ u8 unk_0x00[0x4];

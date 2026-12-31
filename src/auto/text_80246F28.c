@@ -70,13 +70,15 @@ static inline s32 getGroupSize(UnkPlayer* player) {
         if (i == player->unk_0x4) {
             count++;
         } else if (fn_8022F514(i)) {
-            s32 leader = player->unk_0xD60;
-            if (leader >= 0) {
-                if (leader == fn_8022F3DC(i)) {
+            if (player->unk_0xD60 >= 0) {
+                if (isFollowing(i, player->unk_0xD60)) {
                     count++;
                 }
-            } else if (isFollowing(i, player->unk_0x4)) {
-                count++;
+            } else {
+                s32 index = player->unk_0x4;
+                if (index == fn_8022F3DC(i)) {
+                    count++;
+                }
             }
         } else if (i == player->unk_0xD60) {
             count++;

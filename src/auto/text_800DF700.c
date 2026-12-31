@@ -328,10 +328,12 @@ typedef struct J3DFogInfo {
 extern const J3DFogInfo lbl_80463510; /* j3dDefaultFogInfo */
 
 #pragma cplusplus on
-typedef struct J3DFog : public J3DFogInfo {
-    J3DFog() { J3DFogInfo::operator=(lbl_80463510); }
+typedef struct J3DFog {
+    J3DFog() { mInfo = lbl_80463510; }
 
-    void setFogInfo(J3DFogInfo info) { J3DFogInfo::operator=(info); }
+    void setFogInfo(J3DFogInfo info) { mInfo = info; }
+
+    /* 0x00 */ J3DFogInfo mInfo;
 } J3DFog; /* size = 0x2C */
 #pragma cplusplus reset
 

@@ -1791,7 +1791,9 @@ typedef struct J3DJointTree {
 
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ const J3DModelHierarchy* mHierarchy;
-    /* 0x08 */ u8 unk_0x08[0x10];
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u8 unk_0x0C[0x8];
+    /* 0x14 */ void* mBasicMtxCalc; /* J3DMtxCalc */
     /* 0x18 */ J3DJoint** mJointNodePointer;
     /* 0x1C */ u16 mJointNum;
     /* 0x1E */ u16 mWEvlpMtxNum;
@@ -3291,14 +3293,14 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 
 #pragma cplusplus on
 extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx) {
-    int weightIdx = 0;
+    u16 weightIdx = 0;
 
     if (self->mAnmCluster != 0) {
         for (u16 i = 0; i < idx; i++) {
             weightIdx += self->mDeformData->mClusterPointer[i].mKeyNum;
         }
 
-        u16 keyNum = self->mDeformData->mClusterPointer[idx].mKeyNum;
+        int keyNum = self->mDeformData->mClusterPointer[idx].mKeyNum;
         for (u16 i = 0; i < keyNum; i++) {
             self->mWeightList[i] = self->mAnmCluster->getWeight(weightIdx++);
         }

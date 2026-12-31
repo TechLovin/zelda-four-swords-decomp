@@ -36,21 +36,6 @@ static inline u32 Random_next(Random* self) {
     return self->mSeed = self->mSeed * 0x19660D + 0x3C6EF35F;
 }
 
-/* [0, 1) */
-static inline f32 Random_getUnsignedFloat(Random* self) {
-    union {
-        u32 u;
-        f32 f;
-    } bits;
-
-    bits.u = (Random_next(self) >> 9) | 0x3F800000;
-    return bits.f - 1.0f;
-}
-
-static inline f32 bitsToFloat(u32 bits) {
-    return *(f32*)&bits;
-}
-
 /* [0, max) */
 static inline f32 Random_getFloatMax(Random* self, f32 max) {
     union {

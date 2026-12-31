@@ -1592,11 +1592,11 @@ struct J3DTexGenBlock {
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
     /* 0x3C */ virtual void unkVirtual_0x3C();
-    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x40 */ virtual u32 getTexGenNum();
     /* 0x44 */ virtual void unkVirtual_0x44();
-    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x48 */ virtual J3DTexCoord* getTexCoord(u32 idx);
     /* 0x4C */ virtual void unkVirtual_0x4C();
-    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x50 */ virtual J3DTexMtx* getTexMtx(u32 idx);
     /* 0x54 */ virtual void unkVirtual_0x54();
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual J3DNBTScale* getNBTScale();

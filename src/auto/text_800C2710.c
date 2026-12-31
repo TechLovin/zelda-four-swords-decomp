@@ -745,6 +745,10 @@ void fn_800DDFAC(void) {
 
 }
 
+void fn_800DE33C(J3DTevBlock4* block, u32 idx, const J3DIndTevStage* stage) {
+    block->mIndTevStage[idx] = *stage;
+}
+
 J3DIndTevStage* fn_800DE364(J3DTevBlock4* block, u32 idx) {
     return &block->mIndTevStage[idx];
 }
@@ -783,6 +787,10 @@ J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
 
 void fn_800DEED0(J3DTexGenBlockBasic* block, const u32* texGenNum) {
     block->mTexGenNum = *texGenNum;
+}
+
+void fn_800DEEE4(J3DTexGenBlockBasic* block, u32 idx, const J3DTexCoord* texCoord) {
+    *(u32*)&block->mTexCoord[idx] = *(const u32*)texCoord;
 }
 
 void fn_800DF004(void) {

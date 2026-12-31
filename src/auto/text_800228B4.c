@@ -90,13 +90,14 @@ bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
 }
 
 /* JAISeqMgr::releaseSeqData */
-s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& __restrict region) {
+s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    JAISeqDataRegion range = region;
     bool found = false;
     s32 result;
 
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
-        if (intersects(region, seq->mSeqData)) {
+        if (intersects(range, seq->mSeqData)) {
             fn_80025784(seq->mSound);
             found = true;
         }
@@ -131,5 +132,9 @@ void fn_80022B7C(JAISeqMgr* self) {
         fn_80087298(&self->mSeqList, lowest);
         fn_80086F58(&self->mSeqList, lowest);
     }
+}
+
+void fn_800232F0(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
 }
 

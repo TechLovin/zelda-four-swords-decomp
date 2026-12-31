@@ -70,3 +70,17 @@ u32 fn_800FD548(UnkStruct_800FD498* self, u8 idx) {
     return (self->mEntries[idx]->mFlags >> 4) & 1;
 }
 
+BOOL fn_800FD594(UnkStruct_800FD498* self, u8 idx) {
+    u32 flag;
+
+    if (idx == 0xFF) {
+        flag = self->mEntries[self->unk_0x03]->mFlags & 0x4;
+    } else {
+        flag = self->mEntries[idx]->mFlags & 0x4;
+    }
+    if (flag != 0) {
+        return FALSE;
+    }
+    return TRUE;
+}
+

@@ -26,6 +26,12 @@ u8 fn_8023FC08(UnkPlayer* player) {
     return player->unk_0x42C;
 }
 
+void fn_8023FC10(UnkPlayer* player, s32 arg1) {
+    if (player->unk_0xCA8 < arg1) {
+        player->unk_0xCA8 = arg1;
+    }
+}
+
 s32 fn_8023FC24(UnkPlayer* player) {
     return player->unk_0xBEC;
 }

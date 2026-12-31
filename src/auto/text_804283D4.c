@@ -279,6 +279,23 @@ void fn_8042B1A8(void);     // OSInitFastCast
 
 extern s16 lbl_8052AD40[2][AUDIO_BUFFER_SAMPLES]; // SoundBuffer
 extern s32 lbl_8053AE94;                          // SoundBufferIndex
+
+// The file's .bss. C++ mode keeps it in declaration order; names from the Dolphin SDK (inferred).
+#pragma cplusplus on
+u8 lbl_8052A540[0x460] __attribute__((aligned(32))); // not known yet
+f32 lbl_8052A9A0[64] __attribute__((aligned(32)));   // __THPIDCTWorkspace
+u8* lbl_8052AAA0[3];                                 // __THPLCWork512
+u8* lbl_8052AAAC[3];                                 // __THPLCWork640
+s16* lbl_8052AAB8[6];                                // __THPMCUBuffer
+THPPlayer lbl_8052AAD0;                              // ActivePlayer
+u8 lbl_8052ACA0[0x40] __attribute__((aligned(32)));  // WorkBuffer
+OSMessageQueue lbl_8052ACE0;                         // PrepareReadyQueue
+OSMessageQueue lbl_8052AD00;                         // UsedTextureSetQueue
+OSMessage lbl_8052AD20[3];                           // UsedTextureSetMessage
+s16 lbl_8052AD40[2][AUDIO_BUFFER_SAMPLES] __attribute__((aligned(32))); // SoundBuffer
+THPVideoInfo lbl_8052BEC0;                           // info of the open movie
+THPAudioInfo lbl_8052BECC;                           // info of the open movie
+#pragma cplusplus reset
 void fn_804299C0(s16* destination, s16* source, u32 sample); // MixAudio
 
 /* GXSetTexCoordGen2 */

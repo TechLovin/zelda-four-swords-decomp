@@ -219,6 +219,19 @@ s32 fn_80026D88(void) {
     return 6;
 }
 
+JAISoundChild* fn_80026D90(JAIStream* self, s32 index) {
+    if (self->mChildren[index] == 0) {
+        JAISoundChild* child = (JAISoundChild*)fn_80028A8C(&lbl_804B220C, sizeof(JAISoundChild));
+        if (child != 0) {
+            child->mMove.mParams.init();
+            child->mParams.init();
+            fn_80025D68(child);
+        }
+        self->mChildren[index] = child;
+    }
+    return self->mChildren[index];
+}
+
 void fn_80026E28(JAIStream* self, s32 index) {
     if (self->mChildren[index] != 0) {
         fn_80028AD8(&lbl_804B220C, self->mChildren[index], sizeof(JAISoundChild));

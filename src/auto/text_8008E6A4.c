@@ -877,6 +877,38 @@ u8 fn_80090F40(JUTResFont* self, const void* resFont, void* heap) {
     return TRUE;
 }
 
+void fn_80089084(const char* message); /* JUTReportConsole */
+extern const char lbl_8045EDEC[];      /* "JUTResFont: Unknown data block\n" */
+void fn_800910F8(JUTResFont* self) {
+    ResFontBlock* block;
+    u32 i;
+
+    self->mWid1BlockNum = 0;
+    self->mGly1BlockNum = 0;
+    self->mMap1BlockNum = 0;
+
+    block = (ResFontBlock*)(self->mResFont + 1);
+    for (i = 0; i < self->mResFont->numBlocks; i++) {
+        switch (block->magic) {
+            case 'WID1':
+                self->mWid1BlockNum++;
+                break;
+            case 'GLY1':
+                self->mGly1BlockNum++;
+                break;
+            case 'MAP1':
+                self->mMap1BlockNum++;
+                break;
+            case 'INF1':
+                break;
+            default:
+                fn_80089084(lbl_8045EDEC);
+                break;
+        }
+        block = (ResFontBlock*)((u8*)block + block->size);
+    }
+}
+
 void fn_80091340(void) {
     fn_8005D3C8(1);
     fn_8005F11C(1);

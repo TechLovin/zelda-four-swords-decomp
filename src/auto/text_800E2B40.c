@@ -276,7 +276,39 @@ typedef struct JFWDisplay {
     /* 0x00 */ void* vtable;
     /* 0x04 */ void* unk_0x04;
     /* 0x08 */ GXColor mClearColor;
+    /* 0x0C */ u8 unk_0x0C[4];
+    /* 0x10 */ void* mXfbManager;
+    /* 0x14 */ u8 unk_0x14[8];
+    /* 0x1C */ u16 mFrameRate;
+    /* 0x20 */ u32 mTickRate;
 } JFWDisplay; /* only the start is known */
+
+extern u8 lbl_8049BEA0[];   /* JFWDisplay vtable */
+extern void* lbl_8053A980;  /* JUTVideo::sManager */
+void fn_8008ED94(void);
+void fn_80093108(void);
+void fn_800E5904(JFWDisplay* self, s32 count);          /* JFWDisplay::waitBlanking */
+void fn_800E5954(u32 tickRate, u16 frameRate);          /* waitForTick */
+
+typedef struct J3DVertexData J3DVertexData;
+
+typedef struct J3DShape {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x2C */ void* mVcdVatCmd;
+    /* 0x30 */ u8 unk_0x30[0x1C];
+    /* 0x4C */ J3DVertexData* mVertexData;
+    /* 0x50 */ J3DDrawMtxData* mDrawMtxData;
+} J3DShape; /* the rest isn't known here */
+
+typedef struct J3DShapeTable {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u16 mShapeNum;
+    /* 0x8 */ J3DShape** mShapeNodePointer;
+    /* 0xC */ void* mShapeName;
+} J3DShapeTable; /* size = 0x10 */
+
+u8 fn_800BCEE4(J3DShape* self, J3DShape* other); /* J3DShape::isSameVcdVatCmd */
+void fn_800BD2CC(J3DShape* self);                /* J3DShape::makeVcdVatCmd */
 
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* factory, const J3DMaterialDLBlock* block);
@@ -300,6 +332,52 @@ u16 fn_800E2B40(J3DModelLoader* self, const J3DModelFileData* data) {
     }
     return 0;
 }
+
+u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
+    u32 blockNum = data->mBlockNum;
+    s32 size = 0x20;
+    const J3DDataBlock* block = data->mBlocks;
+    u8 hasTexture = FALSE;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mBlockType) {
+        case 'MAT3':
+            size += self->vtable->calcSizeMaterialTable(self, (const J3DMaterialBlock*)block, 0x51100000);
+            break;
+        case 'TEX1':
+            size += fn_800E3340(self, (const J3DTextureBlock*)block);
+            hasTexture = TRUE;
+            break;
+        }
+        block = (const J3DDataBlock*)((const u8*)block + block->mBlockSize);
+    }
+    if (!hasTexture) {
+        size += 0xC;
+    }
+    return size;
+}
+
+s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags) {
+    s32 size = 0;
+
+    flags |= block->mFlags;
+    switch (flags & 0xF) {
+    case 0:
+        size = 4;
+        break;
+    case 1:
+        size = 4;
+        break;
+    case 2:
+        size = 4;
+        break;
+    }
+    self->mpModelHierarchy = (J3DModelHierarchy*)fn_800CE21C(block, block->mHierarchyOffset);
+    return size;
+}
+
+#pragma use_lmw_stmw reset
 
 u32 fn_800E309C(J3DModelLoader* self, const J3DJointBlock* block) {
     u32 size = 0;
@@ -431,6 +509,36 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
     }
     return size;
 }
+
+u32 fn_800E33FC(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags) {
+    s32 size = 0;
+    J3DMaterialFactory factory;
+
+    fn_800C919C(&factory, block);
+    if (self->unk_0x18 == 0) {
+        s32 count = block->mMaterialNum;
+        u32 idx;
+        u16 i;
+
+        if (block->mpNameTable != NULL) {
+            size = 0x10;
+        }
+        size += count * sizeof(void*);
+        for (i = 0; (idx = i) < count; i++) {
+            size += fn_800CAAB4(&factory, NULL, 1, idx, flags);
+        }
+    } else {
+        u32 count = block->mMaterialNum;
+        u32 idx;
+        u16 i;
+
+        for (i = 0; (idx = i) < count; i++) {
+            size += fn_800CAAB4(&factory, self, 1, idx, flags);
+        }
+    }
+    return size;
+}
+#pragma use_lmw_stmw reset
 
 extern u32 lbl_8053A9E8;
 void fn_800E3890(u32 arg0) {

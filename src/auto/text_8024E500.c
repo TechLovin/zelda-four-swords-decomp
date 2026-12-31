@@ -45,10 +45,6 @@ s32 fn_802373EC(s32 index);
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 
-static inline s32 getPlayerIndex(UnkPlayer* player) {
-    return player->unk_0x4;
-}
-
 /* Same code as fn_802416C4, inlined here. */
 static inline s32 getUnkC10(UnkPlayer* player) {
     if (player->unk_0xD60 >= 0) {

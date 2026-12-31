@@ -300,7 +300,39 @@ typedef struct JAUSection {
     /* 0xB8 */ struct JAUSeqDataMgr_SeqCollection* mSeqCollection;
     /* 0xBC */ const void* mBst;
     /* 0xC0 */ const void* mBstn;
+    /* 0xC4 */ JSUPtrList unk_0xC4;
 } JAUSection;
+
+extern "C" {
+extern void* lbl_804955A4[]; /* JAUSection's vtable */
+
+void* fn_8007E75C(void* self, s16 flag);             /* JKRDisposer::~JKRDisposer */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag); /* JSUPtrLink::~JSUPtrLink */
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag); /* JSUPtrList::~JSUPtrList */
+}
+
+/* JSUList<T>::~JSUList */
+static inline void JSUList_dt(JSUPtrList* self) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+    }
+}
+
+/* Destructor of the classes that only hold a JSUList (JAUBankTableDictionary, JAUDynamicSeqDataBlocks) */
+static inline void JSUListHolder_dt(JSUPtrList* self) {
+    if (self != NULL) {
+        JSUList_dt(self);
+    }
+}
+
+/* JAUDynamicSeqDataMgr::~JAUDynamicSeqDataMgr */
+static inline void JAUDynamicSeqDataMgr_dt(JAUDynamicSeqDataMgr* self) {
+    if (self != NULL) {
+        JSUListHolder_dt(&self->mLoadedBlocks);
+        JSUListHolder_dt(&self->mLoadingBlocks);
+        JSUListHolder_dt(&self->mFreeBlocks);
+    }
+}
 
 extern "C" {
 extern JKRHeap* lbl_8053A2C0; /* JASDram */

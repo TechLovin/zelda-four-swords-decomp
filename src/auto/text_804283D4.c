@@ -541,7 +541,7 @@ void fn_8042E364(void) {
 }
 
 extern void* lbl_8053AE80;
-void fn_8042A818(void* arg0);
+void fn_8042A818(THPVideoDecode* self);
 void fn_8042E388(void) {
     fn_8042A818(lbl_8053AE80);
 }

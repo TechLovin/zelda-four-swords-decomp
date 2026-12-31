@@ -137,7 +137,6 @@ struct UnkStruct_801194C4 {
 extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
-extern const f32 lbl_8053C798;
 
 void fn_8013B490(UnkStruct_8053AB10*);
 }

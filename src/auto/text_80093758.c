@@ -548,14 +548,14 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 }
 
 extern "C" void fn_8009395C(J2DOrthoGraph* self, TBox2* dst, const TBox2* src) {
-    f32 widthPower = self->mBounds.getWidth() / self->mOrtho.getWidth();
-    f32 heightPower = self->mBounds.getHeight() / self->mOrtho.getHeight();
+    f32 widthPower = self->getWidthPower();
+    f32 heightPower = self->getHeightPower();
     f32 ix = self->mBounds.i.x >= 0.0f ? self->mBounds.i.x : 0.0f;
     f32 iy = self->mBounds.i.y >= 0.0f ? self->mBounds.i.y : 0.0f;
-    f32 x0 = ix + widthPower * (src->i.x - self->mOrtho.i.x);
-    f32 y0 = iy + heightPower * (src->i.y - self->mOrtho.i.y);
-    f32 x1 = ix + widthPower * (src->f.x - self->mOrtho.i.x);
-    f32 y1 = iy + heightPower * (src->f.y - self->mOrtho.i.y);
+    f32 x0 = widthPower * (src->i.x - self->mOrtho.i.x) + ix;
+    f32 y0 = heightPower * (src->i.y - self->mOrtho.i.y) + iy;
+    f32 x1 = widthPower * (src->f.x - self->mOrtho.i.x) + ix;
+    f32 y1 = heightPower * (src->f.y - self->mOrtho.i.y) + iy;
 
     dst->set(x0, y0, x1, y1);
     dst->intersect(self->mScissorBounds);
@@ -698,9 +698,10 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-extern "C" void fn_800947D0(J2DGrafContext* self, const TVec2& pos) {
-    self->line(self->mPrevPos, pos);
-    self->mPrevPos.set(pos);
+extern "C" void fn_800947D0(J2DGrafContext* __restrict self, const TVec2* __restrict pos) {
+    self->line(self->mPrevPos, *pos);
+    self->mPrevPos.x = pos->x;
+    self->mPrevPos.y = pos->y;
 }
 
 #pragma cplusplus reset

@@ -271,6 +271,13 @@ void fn_8002D434(JASDspTChannel* self) {
     self->mIirFilterParams[4] = 0;
 }
 
+void fn_8002D508(JASDspTChannel* self, s16* params) {
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        self->mFirFilterParams[i] = params[i];
+    }
+}
+
 void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
 }

@@ -1158,10 +1158,10 @@ extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
 #pragma cplusplus on
 extern "C" void fn_800A0CE4(J2DWindow* __restrict self, const JUTColor* __restrict color0, const JUTColor* __restrict color1,
                             const JUTColor* __restrict color2, const JUTColor* __restrict color3) {
-    self->mContentsColor[0] = JUTColor(*color0);
-    self->mContentsColor[1] = JUTColor(*color1);
-    self->mContentsColor[2] = JUTColor(*color2);
-    self->mContentsColor[3] = JUTColor(*color3);
+    self->mContentsColor[0] = color0->toUInt32();
+    self->mContentsColor[1] = color1->toUInt32();
+    self->mContentsColor[2] = color2->toUInt32();
+    self->mContentsColor[3] = color3->toUInt32();
 }
 extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
     Mtx drawMtx;
@@ -1760,6 +1760,13 @@ u8* fn_800A640C(u8* base, u32 offset) {
 }
 
 u8* fn_800A6424(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
+u8* fn_800A64B4(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }

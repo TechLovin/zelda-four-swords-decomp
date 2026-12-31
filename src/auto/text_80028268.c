@@ -355,6 +355,14 @@ void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80028AFC(JKRHeap* heap, u32 size) {
+    lbl_8053A2C8 = fn_800814D4(size, heap, false);
+    lbl_8053A2CC = new (heap, 0) JASMemChunkPool();
+    lbl_8053A2C0 = heap;
+}
+#pragma cplusplus reset
+
 /* JASKernel::getSystemHeap */
 JKRHeap* fn_80028C0C(void) {
     return lbl_8053A2C8;

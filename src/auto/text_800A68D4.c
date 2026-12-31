@@ -1690,6 +1690,29 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+/* J2DTextBoxEx::setAlpha(u8) */
+void fn_800B76CC(J2DTextBoxEx* self, u8 alpha) {
+    self->mAlpha = alpha;
+    if (self->mMaterial != NULL) {
+        J2DGXColor* color = &self->mMaterial->mMatColor;
+        if (color != NULL) {
+            color->a = alpha;
+        }
+    }
+}
+
+/* J2DPane::setCullMode(GXCullMode) */
+void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
+
+/* J2DTextBoxEx::setCullMode(GXCullMode) */
+void fn_800B76EC(J2DTextBoxEx* self, GXCullMode cullMode) {
+    self->mCullMode = cullMode;
+    if (self->mMaterial != NULL) {
+        self->mMaterial->mCullMode = cullMode;
+    }
+    fn_80096578((struct J2DPane*)self, cullMode);
+}
+
 void fn_800B7720(J2DTextBoxEx* self) {
     if (self->mMaterial != NULL) {
         self->mAlpha = self->mMaterial->mMatColor.a;

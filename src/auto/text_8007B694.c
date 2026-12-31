@@ -446,26 +446,6 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
-#pragma cplusplus on
-extern "C" JKRDvdFile* fn_8007E904(JKRDvdFile* self, s16 shouldDelete) {
-    if (self != NULL) {
-        self->mDisposer.vtbl = lbl_80498D60;
-        ((JKRFile*)self)->close();
-        if (&self->mDvdLink != NULL) {
-            fn_80086E44(&self->mDvdLink, 0);
-        }
-        if (self != NULL) {
-            self->mDisposer.vtbl = lbl_80498B90;
-            fn_8007E75C(&self->mDisposer, 0);
-        }
-        if (shouldDelete > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-#pragma cplusplus reset
-
 void fn_8007E9A0(JKRDvdFile* self) {
     self->mThis = self;
     fn_80043530(&self->mMutex);

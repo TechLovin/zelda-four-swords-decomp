@@ -518,7 +518,10 @@ s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURan
 void* fn_80084478(u32 size);                                           /* operator new[] */
 void* fn_800844C4(u32 size, s32 alignment);                            /* operator new[] */
 J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPane::search */
+void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
+bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* J2DWindowEx::isSetAnimation (frame material used first) */
+void fn_800AF5F4(J2DMaterial* self, J3DAnmColor* anm);                 /* J2DMaterial::setAnimation */
 }
 
 class JSURandomInputStream {
@@ -934,12 +937,12 @@ void fn_800A3D28(void) {
 }
 
 #pragma cplusplus on
-extern "C" bool fn_800A3EC0(const J2DWindowEx* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
-    if (*black == 0 && *white == 0xFFFFFFFF) {
+extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor white) {
+    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
         return true;
     }
     for (int i = 0; i < 4; i++) {
-        if (self->mFrameMaterial[i]->getTevBlock()->getTevStageNum() == 1) {
+        if (self->mFrameMaterial[i]->mTevBlock->getTevStageNum() == 1) {
             return false;
         }
     }

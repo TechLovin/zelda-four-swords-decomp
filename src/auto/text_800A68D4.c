@@ -1131,6 +1131,7 @@ typedef struct J2DColorChan {
     /* 0x0 */ u16 mColorChan;
 
     void setColorChanInfo(const J2DColorChanInfo& info) { mColorChan = info.mColorChan; }
+    u8 getMatSrc() const { return mColorChan & 1; }
 } J2DColorChan; // size 0x2
 
 typedef struct J2DColorBlock {
@@ -4191,6 +4192,22 @@ extern "C" void fn_800B7964(J2DTextBoxEx* self, J2DAnmTransform* anm) {
 extern "C" void fn_800B7984(J2DTextBoxEx* self, J2DAnmBase* anm) {
     fn_80096A94((J2DPane*)self, anm);
 }
+
+void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
+    if (screen != NULL && screen->mNameTable != NULL) {
+        u16 i;
+
+        for (i = 0; i < self->mUpdateMaterialNum; i++) {
+            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
+            if (index != -1) {
+                self->mUpdateMaterialID[i] = index;
+            } else {
+                self->mUpdateMaterialID[i] = 0xFFFF;
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_800B931C(UnkStruct_8002C54C* self) {

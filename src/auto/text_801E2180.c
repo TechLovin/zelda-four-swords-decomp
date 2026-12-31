@@ -12,8 +12,6 @@ typedef struct UnkEntry_8050EC80 {
     /* 0xC4 */ u32 mInverseChecksum;
 } UnkEntry_8050EC80; // size 0xC8
 
-#define unk_0x18 mValue
-
 typedef struct UnkStruct_8050EC80 {
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ s32 mIndex;

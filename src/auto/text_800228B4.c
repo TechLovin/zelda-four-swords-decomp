@@ -147,6 +147,48 @@ static inline void JAISeCategoryMgr_stop(JAISeCategoryMgr* self) {
     }
 }
 
+void fn_800256C8(JAISound* self, u32 fadeCount); /* JAISound::stop */
+
+static inline void JAISeCategoryMgr_stopFade(JAISeCategoryMgr* self, u32 fadeCount) {
+    JSUPtrLink* link;
+
+    for (link = self->mSeList.mHead; link != NULL; link = link->mNext) {
+        fn_800256C8(&((JAISe*)link->mObject)->mSound, fadeCount);
+    }
+}
+
+static inline void JAISeCategoryMgr_stopSoundID(JAISeCategoryMgr* self, u32 id) {
+    if (id != 0xFFFFFFFF) {
+        JSUPtrLink* link;
+
+        for (link = self->mSeList.mHead; link != NULL; link = link->mNext) {
+            JAISe* se = link->mObject;
+
+            if (se->mSound.mSoundID.mId == id) {
+                fn_80025784(&se->mSound);
+            }
+        }
+    }
+}
+
+struct UnkStruct_800232F8;
+
+#pragma cplusplus on
+struct UnkClass_800232F8 {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14(UnkStruct_800232F8* owner);
+};
+#pragma cplusplus reset
+
+typedef struct UnkStruct_800232F8 {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ struct UnkClass_800232F8* unk_0xC;
+} UnkStruct_800232F8;
+
+void fn_8002334C(UnkStruct_800232F8* self);
+
 s32 fn_800228B4(void* self) {
     return fn_800224B8((JAISeq*)((u8*)self - 0x10));
 }

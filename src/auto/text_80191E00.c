@@ -17,3 +17,7 @@ void fn_80191E0C(void) {
 
 }
 
+void fn_80191E10(void) {
+
+}
+

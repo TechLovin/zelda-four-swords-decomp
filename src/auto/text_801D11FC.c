@@ -28,8 +28,22 @@ static inline s16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_8053F018;
 }
 
-// How far apart two angles are, in half turns.
-static inline f32 angleDistance(s16 from, s16 to) {
-    s16 diff = to - from;
-    return lbl_8053F01C * fabsf(diff);
+// Size of an angle, in half turns.
+static inline f32 angleSize(s16 angle) {
+    return lbl_8053F01C * fabsf(angle);
+}
+
+void fn_801D11FC(UnkActor* self) {
+    s16 angle = self->mAngle;
+    s16 right = angle - 0x5B0;
+    s16 left = angle + 0x5B0;
+    s16 target = atan2Angle(self->mVelX, self->mVelY);
+    f32 leftDistance = fabsf((s16)(target - left));
+    f32 rightDistance = fabsf((s16)(target - right));
+
+    if (lbl_8053F01C * leftDistance < lbl_8053F01C * rightDistance) {
+        self->mAngle = left;
+    } else {
+        self->mAngle = right;
+    }
 }

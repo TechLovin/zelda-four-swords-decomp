@@ -128,6 +128,23 @@ void* fn_8003A528(void* self, s16 flag) {
     return self;
 }
 
+BOOL fn_8003A570(AudioArcInterpreter* self, const void* data) {
+    const u32* command;
+    u32 magic;
+
+    self->mBase = data;
+    self->mParsePointer = (const u32*)self->mBase;
+    command = self->mParsePointer;
+    magic = *command++;
+    self->mParsePointer = command;
+    if (magic != 'AA_<') {
+        return FALSE;
+    }
+    while (fn_8003A5E4(self)) {
+    }
+    return TRUE;
+}
+
 BOOL fn_8003A570(AudioArcInterpreter* self, const void* data);
 
 s32 fn_8003A5DC(void) {

@@ -89,3 +89,7 @@ void fn_800784E4(void) {
 
 }
 
+void fn_800784E8(void) {
+
+}
+

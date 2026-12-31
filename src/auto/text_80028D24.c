@@ -511,7 +511,7 @@ void fn_80029BF0(void) {
 #pragma pop
 /* JASDriver::registerMixCallback */
 void fn_8002A1E4(JASMixCallback callback, s32 mixMode) {
-    *(JASMixCallback*)&lbl_8053A2FC = callback;
+    lbl_8053A2FC = callback;
     lbl_80539BC4 = mixMode;
 }
 

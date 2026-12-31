@@ -211,7 +211,7 @@ typedef struct JPATexCrdMtxAnmData {
 
 typedef struct JPABaseShape {
     /* 0x00 */ const JPABaseShapeData* mData;
-    /* 0x04 */ union { const void* unk_0x4; const JPATexCrdMtxAnmData* mTexCrdMtxAnm; };
+    /* 0x04 */ const JPATexCrdMtxAnmData* mTexCrdMtxAnm;
     /* 0x08 */ const u8* mTexIdxAnimTbl;
     /* 0x0C */ GXColor* mPrmClrAnmTbl;
     /* 0x10 */ GXColor* mEnvClrAnmTbl;

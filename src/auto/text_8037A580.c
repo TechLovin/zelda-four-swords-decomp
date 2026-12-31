@@ -55,11 +55,8 @@ void fn_803D5554(UnkStruct_8053ADB8* arg0);
 
 void fn_8037AA7C(void);
 
-static inline u8 isState7Or8(u8 state) {
-    if (state == 8 || state == 7) {
-        return TRUE;
-    }
-    return FALSE;
+static inline BOOL isState(u8 state, u8 value) {
+    return state == value;
 }
 
 void fn_8037A580(UnkStruct_8053AD68* self) {

@@ -1,6 +1,8 @@
 /* Functions from 0x800C2710 to 0x800DF6DC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
 typedef struct UnkStruct_800DDF24 {
     /* 0x000 */ s32 unk_0x0;
     /* 0x004 */ s32 unk_0x4;

@@ -21,6 +21,10 @@ void fn_8005E988(void) {
 
 }
 
+s32 fn_800618C0(void) {
+    return 0;
+}
+
 void usr_put_initialize(void) {
 
 }

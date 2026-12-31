@@ -458,7 +458,7 @@ typedef struct VIBss {
 } VIBss;
 
 #define __DSPRegs ((volatile u16*)0xCC005000)
-#define __VIRegs ((volatile u16*)0xCC002000)
+volatile u16 __VIRegs[59] : 0xCC002000;
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
 

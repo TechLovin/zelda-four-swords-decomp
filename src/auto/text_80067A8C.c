@@ -347,22 +347,6 @@ public:
         do_branchQuery(code);
     }
 
-    void queryBranch(u16 code, const char* (*branch)(TSequenceProcessor* self, u32 index), const void* targets, u32 num) {
-        setBranch(branch, targets, num);
-        branchQuery(code);
-    }
-
-    /* value in a tag's data, as JGadget::binary::TParseValue reads it */
-    static u16 parseValue_u16(const void* data) { return *(const u16*)data; }
-
-    /* data: number of targets, then the targets */
-    void queryBranch_data(u16 code, const char* (*branch)(TSequenceProcessor* self, u32 index), const void* data) {
-        const void* targets = (const u16*)data + 1;
-        u16 num = *(const u16*)data;
-        setBranch(branch, targets, num);
-        branchQuery(code);
-    }
-
     /* 0x38 */ void* mControl;
     /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping, 4: branching */
     union {
@@ -4073,6 +4057,41 @@ void fn_80075D14(s32 chan, s32 ret) {
     gba->ret = ret;
 }
 
+#pragma dont_inline on
+void fn_80076408(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        for (bootInfo->i = 0x21; bootInfo->i < 0x24; bootInfo->i++) {
+            ret = ((bootInfo->readbuf[3] ^ (bootInfo->dummyWord[lbl_804985A0[bootInfo->i]] >> 24)) |
+                   (bootInfo->readbuf[2] ^ (bootInfo->dummyWord[lbl_804985A0[bootInfo->i]] >> 16)) |
+                   (bootInfo->readbuf[1] ^ (bootInfo->dummyWord[lbl_804985A0[bootInfo->i]] >> 8)) |
+                   (bootInfo->readbuf[0] ^ bootInfo->dummyWord[lbl_804985A0[bootInfo->i]])) << 24;
+            if (ret == 0) {
+                break;
+            }
+        }
+        if (ret != 0) {
+            ret = 3;
+        } else {
+            bootInfo->start = OSGetTick();
+            ret = fn_80075624(chan, bootInfo->status, fn_8007657C);
+        }
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
+}
+#pragma dont_inline reset
+
 u32 OSGetTick(void);
 s64 fn_80076E98(s32 chan, s64 delay);
 void fn_800766D8(s32 chan, s32 ret);
@@ -4504,16 +4523,19 @@ extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, 
             self->mResource->mInfo = block;
             break;
         case 'DAT1': {
+            TResource* resource;
+            u32 groupID;
+
             self->mResource->mData = block + 1;
-            u32 groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
+            groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
             if (flags & 0x80) {
                 /* the new resource replaces the older ones of its group */
-                TResourceLinkList::iterator it = resources.begin();
-                while (&*it != self->mResource) {
-                    if (groupID != ((const TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
-                        ++it;
+                resource = &*resources.begin();
+                while (resource != self->mResource) {
+                    if (groupID != ((const TResourceInfoBlock*)resource->mInfo)->mGroupID) {
+                        resource = (TResource*)resource->mNode.mNext;
                     } else {
-                        it = resources.Erase_destroy(&*it);
+                        resource = &*resources.Erase_destroy(resource);
                     }
                 }
             }

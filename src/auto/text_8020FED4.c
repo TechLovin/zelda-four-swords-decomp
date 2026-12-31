@@ -31,3 +31,14 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_80210A30(UnkActor* self, UnkRect* rect);
 u8 fn_8030C058(void* self, const UnkRect* rect);
+
+void fn_8020FED4(UnkActor* self) {
+    UnkRect rect;
+
+    fn_80210A30(self, &rect);
+    rect.left += self->mPos.x;
+    rect.top += self->mPos.y;
+    rect.right += self->mPos.x;
+    rect.bottom += self->mPos.y;
+    fn_8030C058(lbl_8053AB10->unk_0x24, &rect);
+}

@@ -89,6 +89,12 @@ void fn_8008393C(JKRHeap* heap, void* ptr);
 JKRHeap* fn_80083B50(void* ptr); /* JKRHeap::findFromRoot */
 }
 
+/* start of the OS globals in low memory */
+struct OSBootInfo {
+    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x28 */ u32 memorySize;
+};
+
 /* JKRHeap::alloc(size, alignment, heap) */
 extern "C" void* fn_80083868(u32 size, int alignment, JKRHeap* heap) {
     if (heap != 0) {

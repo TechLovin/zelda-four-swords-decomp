@@ -3520,6 +3520,13 @@ extern "C" J3DShapeInitData* fn_800CE234(const void* base, u32 offset) {
     return (J3DShapeInitData*)((u8*)base + offset);
 }
 
+extern "C" u16* fn_800CE24C(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u16*)((u8*)base + offset);
+}
+
 extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block) {
     self->mJointInitData = fn_800CE424(block, block->mJointInitDataOffset);
     self->mIndexTable = fn_800CE24C(block, block->mIndexTableOffset);

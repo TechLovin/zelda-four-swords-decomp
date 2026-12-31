@@ -990,6 +990,7 @@ extern const GXColor lbl_8053BBAC; /* j3dDefaultAmbInfo */
 extern const GXColor lbl_8053BC70;
 
 void dtor_80084580(void* ptr);
+void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
@@ -1712,6 +1713,16 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
+    self->mpModelData->getJointTree().mWEvlpMtxNum = block->mWEvlpMtxNum;
+    self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, block->mWEvlpMixMtxNumOffset);
+    self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, block->mWEvlpMixMtxIndexOffset);
+    self->mpModelData->getJointTree().mWEvlpMixWeight = fn_800A652C(block, block->mWEvlpMixWeightOffset);
+    self->mpModelData->getJointTree().mInvJointMtx = fn_800CE1D4(block, block->mInvJointMtxOffset);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
     J3DDrawMtxData* drawMtxData = self->mpModelData->getDrawMtxData();
     u16 i;
@@ -2227,15 +2238,16 @@ void fn_800D9CA8(J3DTevBlock16* self) {
 }
 
 void fn_800D9D50(J3DTevBlock16* self) {
-    J3DTexCoordScaleInfo* scale;
     u8 stageNum = self->mTevStageNum;
     u32 i;
 
     for (i = 0; i < stageNum; i += 2) {
-        scale = &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7];
-        fn_800D18D4(self->mTevOrder[i].mTexCoord & 7, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
-        scale = &lbl_80536E3C[self->mTevOrder[i + 1].mTexMap & 7];
-        fn_800D18D4(self->mTevOrder[i + 1].mTexCoord & 7, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
+        J3DTevOrder* order = &self->mTevOrder[i];
+        J3DTevOrder* nextOrder;
+
+        loadTexCoordScale(order->mTexCoord & 7, &lbl_80536E3C[order->mTexMap & 7]);
+        nextOrder = &self->mTevOrder[i + 1];
+        loadTexCoordScale(nextOrder->mTexCoord & 7, &lbl_80536E3C[nextOrder->mTexMap & 7]);
     }
 }
 

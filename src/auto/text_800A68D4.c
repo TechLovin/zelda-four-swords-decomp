@@ -764,8 +764,17 @@ typedef struct J2DAnmTexPattern {
     /* 0x30 */ J2DAnmTexPatternTIMGPointer* mTIMGPtrArray;
 } J2DAnmTexPattern;
 
+typedef struct J2DAnmTevRegKey {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u8 unk_0x10[0x18];
+    /* 0x28 */ JUTNameTab mCRegUpdateMaterialName;
+    /* 0x38 */ u16* mKRegUpdateMaterialID;
+    /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;
+} J2DAnmTevRegKey;
+
 extern void* lbl_804994B0[]; /* JUTNameTab's vtable */
 extern void* lbl_80499B5C[]; /* J2DAnmBase's vtable */
+extern void* lbl_8049A2B8[]; /* J2DAnmTevRegKey's vtable */
 extern void* lbl_8049A2C8[]; /* J2DAnmTexPattern's vtable */
 extern void* lbl_8049A2D8[]; /* J2DAnmTextureSRTKey's vtable */
 extern void* lbl_8049A310[]; /* J2DAnmColorKey's vtable */

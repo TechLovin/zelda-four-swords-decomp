@@ -73,6 +73,10 @@ void fn_800AEEA4(void) {
 
 }
 
+s32 fn_800AEEA8(void) {
+    return 0;
+}
+
 void fn_800AEEB8(void) {
 
 }

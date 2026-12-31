@@ -51,6 +51,11 @@ extern void* lbl_80498E48[4]; /* JKRArcFinder vtable */
 #pragma cplusplus on
 struct JKRHeap {
     /* 0x08 */ virtual ~JKRHeap();
+    /* 0x0C */ virtual void callAllDisposer();
+    /* 0x10 */ virtual u32 getHeapType();
+    /* 0x14 */ virtual bool check();
+    /* 0x18 */ virtual bool dump_sort();
+    /* 0x1C */ virtual bool dump();
 };
 
 #pragma cplusplus reset

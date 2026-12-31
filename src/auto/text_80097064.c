@@ -49,3 +49,7 @@ void fn_800A21B0(void) {
 
 }
 
+void fn_800A3D28(void) {
+
+}
+

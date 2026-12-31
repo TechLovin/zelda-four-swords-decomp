@@ -24,3 +24,25 @@ void fn_8037AE30(void* arg0);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
 
+UnkActor_8019DEB4* fn_8019DEB4(UnkActor_8019DEB4* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A2AB0;
+        for (i = 0; i < 2; i++) {
+            fn_801EE434(self->unk_0x260[i]);
+        }
+        if (self->unk_0x248 == 1) {
+            fn_8022ADCC();
+            self->unk_0x248 = 0;
+            fn_80134FC4(lbl_8053AAF8, 0);
+            lbl_8053ABB0 = 0;
+            fn_8037AE30(lbl_8053AD70);
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

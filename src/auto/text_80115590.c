@@ -69,16 +69,6 @@ UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     self->unk_0x2A4 = 0;
     self->unk_0x2E4 = 0;
     for (i = 0; i < 7; i++) {
-        self->unk_0x2A8[i] = 0;
-        if (i < 2) {
-            self->unk_0x2E8[i] = NULL;
-        }
-        if (i < 3) {
-            self->unk_0x2C4[i] = 0;
-        }
-        if (i < 5) {
-            *(s32*)((u32)self + (i * 4 + 0x2D0)) = 0;
-        }
     }
     fn_80458F9C(lbl_8053AF80, 60);
     return self;

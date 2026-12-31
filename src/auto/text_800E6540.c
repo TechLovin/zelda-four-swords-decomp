@@ -143,9 +143,12 @@ typedef struct JPABaseParticle {
     /* 0x64 */ u8 unk_0x64[0x1C];
     /* 0x80 */ s16 mAge;
     /* 0x84 */ f32 mTime;
-    /* 0x88 */ u8 unk_0x88[0xC];
+    /* 0x88 */ u8 unk_0x88[0x4];
+    /* 0x8C */ GXColor mPrmClr;
+    /* 0x90 */ GXColor mEnvClr;
     /* 0x94 */ u8 mTexAnmIdx;
     /* 0x95 */ u8 mAnmRandom;
+    /* 0x96 */ u8 mPrmColorAlphaAnm;
 } JPABaseParticle;
 
 struct JPANode {

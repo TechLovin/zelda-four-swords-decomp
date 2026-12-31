@@ -12,8 +12,12 @@
 
 extern f32 lbl_80539D38[]; // __float_nan
 
+static inline f64 fabs(f64 x) {
+    return __fabs(x);
+}
+
 static inline f32 fabsf(f32 x) {
-    return (f32)__fabs((f64)x);
+    return (f32)fabs((f64)x);
 }
 
 static inline int fpclassifyf(f32 x) {

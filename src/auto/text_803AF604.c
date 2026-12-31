@@ -16,3 +16,39 @@ extern void* lbl_8053AF80;
 void fn_803B35F8(UnkStruct_803AF604* self, u8 selection);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+void fn_803AF604(UnkStruct_803AF604* self) {
+    self->mTimer--;
+    if (self->mTimer > 10) {
+        if (self->mTimer > 180) {
+            if (self->mTimer % 2 == 0) {
+                self->mSelection++;
+                fn_80458880(lbl_8053AF80, 0x20, -1);
+            }
+        } else if (self->mTimer > 120) {
+            if (self->mTimer % 3 == 0) {
+                self->mSelection++;
+                fn_80458880(lbl_8053AF80, 0x20, -1);
+            }
+        } else if (self->mTimer > 60) {
+            if (self->mTimer % 4 == 0) {
+                self->mSelection++;
+                fn_80458880(lbl_8053AF80, 0x20, -1);
+            }
+        } else if (self->mTimer % 5 == 0) {
+            self->mSelection++;
+            fn_80458880(lbl_8053AF80, 0x20, -1);
+        }
+    } else if (self->mTimer == 10) {
+        fn_80458880(lbl_8053AF80, 0x21, -1);
+    }
+
+    if (self->mSelection >= 9) {
+        self->mSelection = 0;
+    }
+
+    if (self->mTimer == 0) {
+        fn_803B35F8(self, self->mSelection);
+        self->mTimer = 150;
+        self->mState = 13;
+    }
+}

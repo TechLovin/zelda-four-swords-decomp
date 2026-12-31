@@ -18,7 +18,8 @@ typedef struct UnkNode {
 } UnkNode;
 
 typedef struct UnkNodeOwner {
-    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x00 */ void** vtable;
+    /* 0x04 */ u8 unk_0x04[0x8];
     /* 0x0C */ UnkNode* unk_0x0C;
 } UnkNodeOwner;
 

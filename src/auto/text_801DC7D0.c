@@ -31,3 +31,26 @@ void fn_801F0E34(UnkActor_801DC6B4* actor, u32 soundId, s32 arg2);
 void fn_801F3668(UnkActor_801DC6B4* self);
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 index, f32 arg2, f32 arg3, u8 arg4);
+
+void fn_801DC7D0(UnkActor_801DC6B4* self) {
+    switch (self->mState) {
+    case 0:
+        break;
+    case 1:
+        fn_802D79E8(fn_802D6A9C(), self->unk_0x4, lbl_8053F360, lbl_8053F364, 0);
+        fn_80134DE4(lbl_8053AAF8, 1, 0);
+        if (self->mTimer >= 60) {
+            fn_801F0E34(self, 0x40055, 0);
+            fn_801DAC6C()->unk_0x84 &= ~1;
+            fn_801DAD88(&fn_801DAC6C()->unk_0x0);
+            self->mTimer = 0;
+            self->mState = 2;
+        }
+        break;
+    case 2:
+        if (self->mTimer >= 120) {
+            fn_801F3668(self);
+        }
+        break;
+    }
+}

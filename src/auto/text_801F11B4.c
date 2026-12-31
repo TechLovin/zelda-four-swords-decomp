@@ -75,7 +75,7 @@ public:
 extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 extern const f32 lbl_8053F740;     // 0.0f
-extern const f32 lbl_8053F7A4;     // 8.0f
+extern f32 lbl_8053F7A4;           // 8.0f
 
 u16 fn_801F6874(s32 direction); // direction to angle
 UnkScene* fn_802D6A9C(void);
@@ -109,18 +109,11 @@ extern "C" BOOL fn_801F11B4(UnkActor* self) {
     if (self->unk_0x80.x1 - self->unk_0x80.x0 > lbl_8053F740 && self->unk_0x80.y1 - self->unk_0x80.y0 > lbl_8053F740 &&
         self->unkVirtual_0x4C(self->mLayer, &self->mPos)) {
         s16 angle;
-        f32 offsetX;
-        f32 offsetY;
 
         self->mPos.x = self->mPrevPos.x;
         self->mPos.y = self->mPrevPos.y;
         angle = fn_801F6874(self->mDirection);
-        offsetX = sinShort(angle - 0x8000);
-        offsetY = cosShort(angle - 0x8000);
-        offsetX *= lbl_8053F7A4;
-        offsetY *= lbl_8053F7A4;
-        self->mPos.x += offsetX;
-        self->mPos.y += offsetY;
+        addPolar(self->mPos, lbl_8053F7A4, angle - 0x8000);
         if (!getLayerBox(self->mLayer).isInside(self->mPos)) {
             self->mLayer = self->mInitialLayer;
             self->mPos.copy(self->mInitialPos);

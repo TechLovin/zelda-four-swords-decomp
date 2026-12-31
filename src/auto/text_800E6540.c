@@ -100,6 +100,18 @@ JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete) {
     return self;
 }
 
+JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self) {
+    fn_80086E2C(&self->mLink, self);
+    self->mRandomSeed = 0;
+    self->mAlivePtclBase.mFirst = NULL;
+    self->mAlivePtclBase.mLast = NULL;
+    self->mAlivePtclBase.mNum = 0;
+    self->mAlivePtclChild.mFirst = NULL;
+    self->mAlivePtclChild.mLast = NULL;
+    self->mAlivePtclChild.mNum = 0;
+    return self;
+}
+
 void fn_800EEA7C(void) {
 
 }

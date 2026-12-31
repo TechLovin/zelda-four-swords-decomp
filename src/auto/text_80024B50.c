@@ -286,6 +286,33 @@ extern "C" JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
     return self;
 }
 
+#pragma use_lmw_stmw on
+extern "C" bool fn_80024DEC(JAISeqMgr* self, JAISoundID id, JAISoundHandle* handle, const Vec3f* pos) {
+    if (handle != 0 && handle->mSound != 0) {
+        fn_80025784(handle->mSound);
+    }
+    JAISoundInfo* soundInfo = JAISoundInfo::getInstance();
+    s32 category = soundInfo != 0 ? soundInfo->getCategory(id) : -1;
+    JAISeqData seqData;
+    seqData.mAddr = 0;
+    seqData.mSize = 0;
+    if (self->unk_0xC->getSeqData(id, &seqData) == 0) {
+        return false;
+    }
+    JAISeq* seq = fn_800251B4(self);
+    if (seq != 0) {
+        fn_80023CD4(seq, id, pos, self->unk_0x8, category, self->unk_0x70);
+        if (fn_80025208(self, seq, handle)) {
+            if (soundInfo != 0) {
+                soundInfo->getSeqInfo(id, seq);
+            }
+            return true;
+        }
+    }
+    return false;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus on
 extern "C" void fn_80025118(JAISeqMgr* self) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {

@@ -43,3 +43,58 @@ void fn_80221408(UnkActor* self);
 void fn_8022149C(UnkActor* self, s32 state);
 void fn_802216E8(UnkActor* self, s32 duration);
 void fn_80222668(UnkActor* self, s32 state);
+
+void fn_802224D0(UnkActor* self) {
+    switch (self->mState) {
+        case 0:
+            fn_80221408(self);
+            break;
+        case 1:
+            fn_80221334(self);
+            break;
+        case 2:
+            fn_802212AC(self);
+            break;
+        case 3:
+            if (self->mTimer >= self->unk_0x250) {
+                fn_80222668(self, 5);
+            }
+            break;
+        case 4:
+            fn_802216E8(self, 120);
+            if (self->mPos.z <= lbl_8053FEC0) {
+                if (self->mFlags & 0x2000) {
+                    fn_80222668(self, 5);
+                } else {
+                    self->unk_0x3C.z = lbl_8053FE70;
+                }
+            }
+            break;
+        case 5:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                fn_80222668(self, 6);
+            } else if (self->mTimer == 25) {
+                fn_801F0E34(self, 0x400C6, 0);
+            }
+            break;
+        case 6:
+            if (self->mTimer >= 10) {
+                if (self->unk_0x2BC % 10 == 0) {
+                    self->unk_0x2B8++;
+                    if (self->unk_0x2B8 >= 3) {
+                        fn_80222668(self, 7);
+                    } else {
+                        fn_80222668(self, 3);
+                    }
+                } else {
+                    fn_80222668(self, 6);
+                }
+            }
+            break;
+        case 7:
+            if (self->mTimer >= 120) {
+                fn_8022149C(self, 1);
+            }
+            break;
+    }
+}

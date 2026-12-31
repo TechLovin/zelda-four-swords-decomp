@@ -22,3 +22,7 @@ void fn_803A3070(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x174) = arg1;
 }
 
+s32 fn_803A3094(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x14C);
+}
+

@@ -36,6 +36,12 @@ struct JASSoundParams {
 }; // size 0x14
 
 struct JAITransition {
+    void zero() {
+        mIncrement = 0.0f;
+        mRemainingSteps = 0;
+        mTarget = 0.0f;
+    }
+
     f32 apply(f32 value) {
         if (mRemainingSteps > 1) {
             mRemainingSteps--;

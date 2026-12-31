@@ -557,6 +557,23 @@ void fn_8008DF30(s32 port, u8 stopHard) {
     }
 }
 
+void fn_8008E1FC(CRumble* self, u8* data, ERumble rumble, u32 length) {
+    self->mFrameCount = (data[0] << 8) + data[1];
+    self->mData = data + 2;
+
+    switch (rumble) {
+        case RUMBLE_ONCE:
+            triggerPatternedRumble(self, self->mFrameCount);
+            break;
+        case RUMBLE_FOREVER:
+            triggerPatternedRumble(self, -1);
+            break;
+        case RUMBLE_LENGTH:
+            triggerPatternedRumble(self, length);
+            break;
+    }
+}
+
 void fn_8008E2B8(CRumble* self, s16 port) {
     self->mLength = 0;
     if (CRumble_isEnabled(lbl_80499470[port])) {

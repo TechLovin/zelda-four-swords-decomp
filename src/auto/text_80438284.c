@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct JPAEmitterManager JPAEmitterManager;
 typedef struct JPABaseEmitter JPABaseEmitter;
@@ -25,3 +26,22 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void* dtor_801F593C(void* self, s16 shouldDelete);
 void dtor_80084580(void* ptr);
 
+UnkStruct_80438284* fn_80438284(UnkStruct_80438284* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804B16E0;
+        for (i = 0; i < 4; i++) {
+            if (self->mEmitters[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
+                fn_800EC240(manager, self->mEmitters[i]);
+                self->mEmitters[i] = NULL;
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

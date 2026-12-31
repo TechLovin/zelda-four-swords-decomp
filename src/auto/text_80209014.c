@@ -46,9 +46,7 @@ public:
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();
     /* 0x30 */ virtual void unkVirtual_0x30();
-    /* 0x34 */ virtual u8 unkVirtual_0x34();
-
-    void setActive(u8 active) { unk_0x11C = active; }
+    /* 0x34 */ virtual bool unkVirtual_0x34();
 
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];

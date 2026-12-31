@@ -121,6 +121,29 @@ typedef struct J3DColorBlockLightOn {
 } J3DColorBlockLightOn;
 #pragma cplusplus reset
 
+typedef struct J3DTexCoord {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+    /* 0x3 */ u8 unk_0x3;
+    /* 0x4 */ u16 mTexMtxReg;
+} J3DTexCoord; /* size = 0x6 */
+
+typedef struct J3DNBTScale {
+    /* 0x0 */ u8 mbHasScale;
+    /* 0x4 */ f32 mScale[3];
+} J3DNBTScale; /* size = 0x10 */
+
+/* fn_800DEE00 returns its type, 'TGBC' */
+typedef struct J3DTexGenBlockBasic {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 mTexGenNum;
+    /* 0x08 */ J3DTexCoord mTexCoord[8];
+    /* 0x38 */ void* mTexMtx[8];
+    /* 0x58 */ u32 unk_0x58;
+    /* 0x5C */ J3DNBTScale mNBTScale;
+} J3DTexGenBlockBasic; /* size = 0x6C */
+
 typedef struct JUTNameTab {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xC];

@@ -85,7 +85,7 @@ extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASS
         lbl_8053A358 = 1;
     }
 
-    f32 value = Random_getFloatRange(&lbl_8053A35C, 1.0f);
+    f32 value = Random_getFloatRange(&lbl_8053A35C, lbl_8053B1C4);
     value *= self->mRange;
     value += self->mBase;
 
@@ -97,7 +97,7 @@ extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASS
             params->mPitch *= value;
             break;
         case 2:
-            params->mPan += value - 0.5;
+            params->mPan += value - lbl_8053B1C8;
             break;
         case 3:
             params->unk_0x04 += value;

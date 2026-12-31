@@ -55,3 +55,16 @@ s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32
 void fn_80108494(UnkActor_80108494* self);
 }
 
+void fn_80108494(UnkActor_80108494* self) {
+    fn_801F5778();
+
+    s32 index = self->unk_0x248 + 0x1AB;
+    Vec3f* pos = &self->mPos;
+
+    if (self->mLayer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80464014);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053C318, lbl_8053C318, NULL);
+    }
+
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x248 + 0x1AB, 0, 1, -1, 0, 0, 0);
+}

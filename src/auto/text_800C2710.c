@@ -928,6 +928,10 @@ void fn_800DD978(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x3A) = arg1;
 }
 
+void fn_800DD980(J3DPEBlockFull* block, const u8* zCompLoc) {
+    block->mZCompLoc = *zCompLoc;
+}
+
 u8 fn_800DD98C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x3A);
 }

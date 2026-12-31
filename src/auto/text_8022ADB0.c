@@ -19,6 +19,13 @@ typedef struct UnkPlayerManager {
 
 extern UnkPlayerManager* lbl_8053AC90;
 
+u8 fn_8022ADB0(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x73;
+}
+
 u8 fn_8022AF10(void) {
     if (lbl_8053AC90 == NULL) {
         return 0;

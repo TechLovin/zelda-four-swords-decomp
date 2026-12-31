@@ -386,10 +386,9 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     if (index < 0 || index >= self->mUnitCount) {
         return;
     }
-    u8* bitmap = (u8*)self->mBitmap;
-    s32 byte = index / 8;
+    u8* used = (u8*)self->mBitmap + index / 8;
 
-    bitmap[byte] = bitmap[byte] | lbl_8053B770[index & 7];
+    *used |= lbl_8053B770[index & 7];
 }
 #pragma cplusplus reset
 
@@ -1494,29 +1493,28 @@ void fn_8008918C(const char* message) {
     fn_80088FA8(lbl_8053B7D0, message);
 }
 
-JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
+#pragma cplusplus on
+extern "C" JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
     if (lbl_8053A8F0 == NULL) {
         JUTDbPrint* debugPrint;
 
         if (heap == NULL) {
             heap = lbl_8053A8AC;
         }
-        debugPrint = fn_80084370(sizeof(JUTDbPrint));
+        debugPrint = (JUTDbPrint*)fn_80084370(sizeof(JUTDbPrint));
         if (debugPrint != NULL) {
-            debugPrint->mColor.rgba = 0xFFFFFFFF;
+            debugPrint->mColor.set(0xFFFFFFFF);
             debugPrint->mFont = font;
             debugPrint->mFirst = NULL;
             debugPrint->mHeap = heap != NULL ? heap : lbl_8053A8AC;
-            debugPrint->mColor.channels.r = 255;
-            debugPrint->mColor.channels.g = 255;
-            debugPrint->mColor.channels.b = 255;
-            debugPrint->mColor.channels.a = 255;
+            debugPrint->mColor.set(255, 255, 255, 255);
             debugPrint->mVisible = TRUE;
         }
         lbl_8053A8F0 = debugPrint;
     }
     return lbl_8053A8F0;
 }
+#pragma cplusplus reset
 
 JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     JUTFont* oldFont = self->mFont;

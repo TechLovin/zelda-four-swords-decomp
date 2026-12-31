@@ -33,3 +33,27 @@ typedef struct JAISoundHandles {
     /* 0x0 */ JAISoundHandle* mHandles;
     /* 0x4 */ s32 mNumHandles;
 } JAISoundHandles; // size 0x8
+
+JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
+    s32 i;
+
+    for (i = 0; i < self->mNumHandles; i++) {
+        JAISound* sound = self->mHandles[i].mSound;
+        if (sound != NULL && sound->mSoundID.mId == id.mId) {
+            return &self->mHandles[i];
+        }
+    }
+    return NULL;
+}
+
+JAISoundHandle* fn_800260B8(JAISoundHandles* self) {
+    s32 i;
+
+    for (i = 0; i < self->mNumHandles; i++) {
+        if (self->mHandles[i].mSound == NULL) {
+            return &self->mHandles[i];
+        }
+    }
+    return NULL;
+}
+

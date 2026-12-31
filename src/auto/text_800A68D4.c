@@ -716,7 +716,8 @@ typedef struct J2DMaterialFactory {
     /* 0x44 */ J2DTevStageInfo* mpTevStageInfo;
     /* 0x48 */ J2DTevSwapModeInfo* mpTevSwapModeInfo;
     /* 0x4C */ J2DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
-    /* 0x50 */ u8 unk_0x50[0x58 - 0x50];
+    /* 0x50 */ J2DAlphaCompInfo* mpAlphaCompInfo;
+    /* 0x54 */ J2DBlendInfo* mpBlendInfo;
     /* 0x58 */ u8* mpDither;
 } J2DMaterialFactory;
 

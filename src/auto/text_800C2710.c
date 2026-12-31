@@ -5360,6 +5360,15 @@ void fn_800DEBC4(J3DTevBlockPatched* __restrict block, u32 idx, const J3DTevStag
     block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
 }
 
+void fn_800DEC00(J3DTevBlockPatched* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+
 J3DTevStage* fn_800DEC3C(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevStage[idx];
 }

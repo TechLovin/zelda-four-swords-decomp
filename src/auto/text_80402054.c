@@ -34,7 +34,6 @@ struct JKRThread {
     /* 0x04 */ u8 unk_0x4[0x78];
 
     JKRThread(OSThread* threadRecord, s32 messageCount) { fn_800855CC(this, threadRecord, messageCount); }
-    ~JKRThread() { fn_80085674(this, -1); }
 }; // size 0x7C
 
 /* A job for the thread; fn_80401F40 and fn_80401FA0 are destructors of its classes. */

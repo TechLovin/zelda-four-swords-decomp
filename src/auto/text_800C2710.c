@@ -570,6 +570,16 @@ s32 fn_800CDF14(void) {
     return 0;
 }
 
+J3DMtxCalc* fn_800CDF1C(J3DMtxCalc* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049ADC0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800D3E50(void) {
     return 0x14F;
 }

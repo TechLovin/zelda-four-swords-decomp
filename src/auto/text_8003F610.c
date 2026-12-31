@@ -1137,7 +1137,10 @@ typedef struct GXData {
     /* 0x510 */ f32 zScale;
     /* 0x514 */ u32 tImage0[8];
     /* 0x534 */ u32 tMode0[8];
-    /* 0x554 */ u8 unk_0x554[0x5A9 - 0x554];
+    /* 0x554 */ u32 texmapId[16];
+    /* 0x594 */ u32 tcsManEnab;
+    /* 0x598 */ u32 tevTcEnab;
+    /* 0x59C */ u8 unk_0x59C[0x5A9 - 0x59C];
     /* 0x5A9 */ u8 dlSaveContext;
     /* 0x5AA */ u8 abtWaitPECopy;
     /* 0x5AB */ u8 dirtyVAT;
@@ -12035,7 +12038,7 @@ s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* len
     *length = 0;
 
     if (firstRegister <= lastRegister) {
-        data = gTRKCPUState.sr + firstRegister;
+        data = &gTRKCPUState.sr[firstRegister];
         count = lastRegister - firstRegister + 1;
         *length += count * sizeof(u32);
 

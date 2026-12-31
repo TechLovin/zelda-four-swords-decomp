@@ -539,6 +539,25 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+/* J3DAnmBase::J3DAnmBase */
+static inline void J3DAnmBase_ct(J3DAnmBase* self) {
+    self->vtable = lbl_8049AA08;
+    self->mAttribute = 0;
+    self->unk_0x5 = 0;
+    self->mFrameMax = 0;
+    self->mFrame = 0.0f;
+}
+
+/* The constructor of UnkStruct_800C54B4's base class */
+static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
+    J3DAnmBase_ct(&self->base);
+    self->base.vtable = lbl_8049A96C;
+    self->unk_0xC = 0;
+    self->unk_0xE = 0;
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+}
+
 J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
     self->vtable = lbl_8049AA08;
     self->mAttribute = 0;
@@ -570,8 +589,8 @@ J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
 }
 
 f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
-    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
     s32 frame = (s32)(0.5f + self->base.mFrame);
+    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
 
     if (self->base.mFrame < 0.0f) {
         return self->mWeight[self->mAnmTable[idx].mOffset];

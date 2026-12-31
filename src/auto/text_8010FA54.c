@@ -6,3 +6,13 @@ typedef struct UnkStruct_8010FA54 {
     /* 0x238 */ s32 unk_0x238;
 } UnkStruct_8010FA54;
 
+BOOL fn_8010FA54(UnkStruct_8010FA54* arg0) {
+    switch (arg0->unk_0x238) {
+        case 0x2F:
+        case 0x3D:
+        case 0x3E:
+            return TRUE;
+        default:
+            return FALSE;
+    }
+}

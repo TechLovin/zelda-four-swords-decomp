@@ -280,6 +280,11 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mTexAnmRndmMask;
 }
 
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                // PSMTXConcat
+void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
+void fn_80046E84(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVec
+u8 fn_800F1E2C(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter); // JPAResource::calc
+void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 void fn_8005C3A4(u8 width, s32 texOffsets);  // GXSetLineWidth
 void fn_8005C3E4(u8 size, s32 texOffsets);   // GXSetPointSize
 void fn_8005EBC4(s32 reg, GXColor color);    // GXSetTevColor

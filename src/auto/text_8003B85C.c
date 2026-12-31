@@ -396,10 +396,11 @@ extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool rele
         }
     }
     fn_80087298(&self->mBlocks.mFreeBlocks, link);
-    *(JAISoundID*)&((JAUSeqDataBlock*)link->mObject)->mSoundID = id;
+    JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+    block->mSoundID = id.mId;
     ((JAUSeqDataBlock*)link->mObject)->mLoadStatus = 1;
     fn_80086F58(&self->mBlocks.mLoadingBlocks, link);
-    JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+    block = (JAUSeqDataBlock*)link->mObject;
     fn_80029120(self->unk_0x24, resourceId, (void*)block->mRegion.mAddr, block->mRegion.mSize,
                 (LoadResCallback)fn_8003BC74, link);
     return true;

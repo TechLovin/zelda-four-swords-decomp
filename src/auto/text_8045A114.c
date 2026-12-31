@@ -73,10 +73,10 @@ typedef struct Audience {
     /* 0x50 */ s32 mNumPlayers;
 } Audience;
 
-extern const f32 lbl_80543EB0; /* 0.0f */
-extern const f32 lbl_80543EB4; /* 1.0f */
-extern const f32 lbl_80543EC4; /* 0.5f */
-extern const f32 lbl_80543ED0; /* 32.0f */
+#define lbl_80543EB0 0.0f
+#define lbl_80543EB4 1.0f
+#define lbl_80543EC4 0.5f
+#define lbl_80543ED0 32.0f
 extern f32 lbl_80539D44[];     // __float_epsilon
 
 static inline void JASSoundParams_init(JASSoundParams* params) {
@@ -256,5 +256,44 @@ void** fn_8045A338(void** self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+extern void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b);
+void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audible, int channelIndex) {
+    JASSoundParams params;
+    AudibleChannel* channel = audible->mChannels[channelIndex];
+
+    if (channel != NULL) {
+        JASSoundParams_init(&params);
+        if (audible->mCalcVolume) {
+            params.mVolume = Audience_calcVolume(self, channel->mDistance);
+        } else {
+            params.mVolume = lbl_80543EB4;
+        }
+        if (audible->mCalcDolby) {
+            params.mDolby = Audience_calcDolby(self, channel->mPosZ);
+        } else {
+            params.mDolby = self->mDolbyCenter;
+        }
+        if (audible->mCalcPan) {
+            if (!(audible->mPanFlags & 1) || ((audible->mPanFlags & 1) && (audible->mPanFlags & 2))) {
+                if (self->mNumPlayers > 2) {
+                    params.mPan = (channelIndex & 1) ? lbl_80543EB4 : lbl_80543EB0;
+                } else {
+                    params.mPan = Audience_calcPan(self, channel);
+                }
+                audible->mPanFlags |= 2;
+            } else {
+                params.mPan = lbl_80543EC4;
+            }
+        }
+        params.mPitch = lbl_80543EB4;
+        if (audible->mCalcFxMix) {
+            params.mFxMix = Audience_calcFxMix(self, channel->mDistance);
+        } else {
+            params.mFxMix = lbl_80543EB0;
+        }
+        fn_8002DC74(audible->vtable->getOuterParams(audible, channelIndex), inParams, &params);
+    }
 }
 

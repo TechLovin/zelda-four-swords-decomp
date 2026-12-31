@@ -34,18 +34,26 @@ extern const f32 lbl_805438BC;
 
 char* fn_8006D9C0(char* dst, const char* src); /* strcpy */
 char* fn_8009F0D0(J2DPane* textBox);
-/* Writes the message to dst, padding its lines to width. */
-void fn_803837A4(char* dst, s32 messageId, s32 player, s32 number, f32 width, f32 charWidth);
+/* Writes the message to dst, padding its lines to width; returns the line count. */
+s32 fn_803837A4(char* dst, s32 messageId, s32 player, s32 number, f32 width, f32 charWidth);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 
 void fn_80403F50(UnkStruct_80403F50* self) {
     s32 i;
-    s32 j;
 
     if (self->unk_0x65A) {
-        for (j = 0; j < 12; j++) {
-            self->mPanes[j]->unk_0x22 = 0;
-        }
+        self->mPanes[0]->unk_0x22 = 0;
+        self->mPanes[1]->unk_0x22 = 0;
+        self->mPanes[2]->unk_0x22 = 0;
+        self->mPanes[3]->unk_0x22 = 0;
+        self->mPanes[4]->unk_0x22 = 0;
+        self->mPanes[5]->unk_0x22 = 0;
+        self->mPanes[6]->unk_0x22 = 0;
+        self->mPanes[7]->unk_0x22 = 0;
+        self->mPanes[8]->unk_0x22 = 0;
+        self->mPanes[9]->unk_0x22 = 0;
+        self->mPanes[10]->unk_0x22 = 0;
+        self->mPanes[11]->unk_0x22 = 0;
 
         fn_803837A4(self->mText, self->mMessageId, 0, 0, self->mTextPanes[0]->mWidth, lbl_805438BC);
 

@@ -37,7 +37,8 @@ static inline void removeEntry(SortList* self, s32 i) {
         self->entries[i].unk_0x0->unk_0x11D = 0;
     }
     for (; i < self->count - 1; i++) {
-        copyEntry(&self->entries[i], &self->entries[i + 1]);
+        s32 next = i + 1;
+        copyEntry(&self->entries[i], &self->entries[next]);
     }
     self->count--;
 }
@@ -52,4 +53,21 @@ static inline u8 removeFinished(SortList* self) {
         }
     }
     return FALSE;
+}
+
+void fn_801EA594(SortList* self) {
+    s32 i;
+
+    if (self->count > 0) {
+        while (removeFinished(self)) {
+        }
+        if (self->count > 1) {
+            fn_8006D4FC(self->entries, self->count, sizeof(self->entries[0]), fn_801EA8C0);
+        }
+        for (i = 0; i < self->count; i++) {
+            if (self->entries[i].unk_0x0 != NULL) {
+                fn_801E8C74(self->entries[i].unk_0x0, self->entries[i].unk_0x8);
+            }
+        }
+    }
 }

@@ -1244,6 +1244,56 @@ void fn_80077D5C(void) {
 }
 
 extern u8 lbl_80498A58[];
+
+#pragma cplusplus on
+/* process_onSelect_: a choice's text has ended */
+extern "C" BOOL fn_80077EE8(TProcessor* self) {
+    self->mSelectRest--;
+    if (self->mSelectRest != 0) {
+        self->popCurrent();
+        self->pushCurrent(self->mSelectNext(self));
+        self->unkVirtual_0x2C();
+        return TRUE;
+    }
+    self->mOnEnd = fn_80077E68;
+    self->popCurrent();
+    self->unkVirtual_0x28();
+    return TRUE;
+}
+
+/* next choice, 16-bit offsets */
+extern "C" const char* fn_80077FD4(TProcessor* self) {
+    const u16* offset = (const u16*)self->mSelectOffset;
+    u32 value = *offset;
+
+    self->mSelectOffset = offset + 1;
+    return self->mSelectBase + value;
+}
+
+/* next choice, 32-bit offsets */
+extern "C" const char* fn_80077FF0(TProcessor* self) {
+    const u32* offset = (const u32*)self->mSelectOffset;
+    u32 value = *offset;
+
+    self->mSelectOffset = offset + 1;
+    return self->mSelectBase + value;
+}
+
+/* TSequenceProcessor's constructor */
+extern "C" TSequenceProcessor* fn_8007800C(TSequenceProcessor* self, void* reference, void* control) {
+    *(void**)self = lbl_80498AB8;
+    self->unk_0x04[0] = reference;
+    self->unk_0x04[1] = NULL;
+    self->mCurrent = 0;
+    self->mStackSize = 0;
+    self->mOnEnd = fn_80077E68;
+    *(void**)self = lbl_80498A58;
+    self->mControl = control;
+    self->mStatus = 0;
+    return self;
+}
+#pragma cplusplus reset
+
 HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80498A58;

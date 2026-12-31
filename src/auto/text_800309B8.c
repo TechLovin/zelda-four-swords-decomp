@@ -23,3 +23,10 @@ typedef struct JASInstSense {
 extern const f32 lbl_8053B1D0; /* 127.0f */
 extern const f32 lbl_8053B1D4; /* 1.0f */
 extern const f64 lbl_8053B1D8; /* 0.5 */
+
+void fn_80030B64(JASInstSense* self, s32 source, s32 center, f32 low, f32 high) {
+    self->mSource = source;
+    self->mCenter = center;
+    self->mLow = low;
+    self->mHigh = high;
+}

@@ -17,3 +17,74 @@ typedef struct UnkActor_801B2138 {
 } UnkActor_801B2138;
 
 extern s32 lbl_804A35A0[3];
+
+void fn_801B2138(UnkActor_801B2138* self, s32 anim) {
+    s32 baseFrame;
+
+    if (self->mPrevAnim != anim) {
+        self->mPrevAnim = anim;
+        self->unk_0x259 = 0;
+        self->mAnimTimer = 0;
+        self->mAnimStep = 0;
+    }
+
+    if (self->mAnimTimer != 0) {
+        return;
+    }
+
+    switch (self->mAnim) {
+        case 0:
+            baseFrame = self->mDirection * 8;
+            self->mAnimFrame = baseFrame;
+            break;
+        case 1:
+            baseFrame = self->mDirection * 8;
+            self->mAnimFrame = baseFrame + self->mAnimStep;
+            self->mAnimTimer = 5;
+            self->mAnimStep++;
+            self->mAnimStep &= 7;
+            break;
+        case 2:
+            self->mAnimFrame = 2;
+            break;
+        case 3:
+            self->mAnimFrame = lbl_804A35A0[self->mAnimStep];
+            self->mAnimTimer = 8;
+            if (self->mAnimStep == 0) {
+                self->mAnimTimer = 40;
+            }
+            self->mAnimStep++;
+            if (self->mAnimStep > 2) {
+                self->mAnimStep = 0;
+                self->mAnim = 4;
+                self->mPrevAnim = self->mAnim;
+            }
+            break;
+        case 4:
+            switch (self->mDirection) {
+                case 0:
+                    self->mDirection = 2;
+                    break;
+                case 1:
+                    self->mDirection = 3;
+                    break;
+                case 2:
+                    self->mDirection = 1;
+                    break;
+                case 3:
+                    self->mDirection = 0;
+                    break;
+            }
+            self->mAnimStep++;
+            self->mAnimTimer = 5;
+            if (self->mAnimStep >= 2) {
+                self->mAnimStep = 0;
+                self->unk_0x259 = 1;
+                self->mAnim = 0;
+                self->mPrevAnim = self->mAnim;
+            }
+            baseFrame = self->mDirection * 8;
+            self->mAnimFrame = baseFrame;
+            break;
+    }
+}

@@ -102,10 +102,52 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete) {
     return self;
 }
 
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete) {
+    if (self != NULL) {
+        JSUPtrLink* link = self->mHead;
+        u32 i;
+
+        for (i = 0; i < self->mLength; i++) {
+            link->mList = NULL;
+            link = link->mNext;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80086F44(JSUPtrList* self) {
     self->mHead = NULL;
     self->mTail = NULL;
     self->mLength = 0;
+}
+
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
+    u8 result = link->mList == NULL;
+
+    if (!result) {
+        result = fn_80087298(link->mList, link);
+    }
+    if (result) {
+        if (self->mLength == 0) {
+            link->mList = self;
+            link->mPrev = NULL;
+            link->mNext = NULL;
+            self->mTail = link;
+            self->mHead = link;
+            self->mLength = 1;
+        } else {
+            link->mList = self;
+            link->mPrev = self->mTail;
+            link->mNext = NULL;
+            self->mTail->mNext = link;
+            self->mTail = link;
+            self->mLength++;
+        }
+    }
+    return result;
 }
 
 void fn_80087ABC(void) {

@@ -36,3 +36,29 @@ static inline void setDirection(UnkPlayer* player, s32 direction) {
     player->unk_0x3DC = direction;
     player->unk_0x3E8 = direction;
 }
+
+void fn_80281D50(UnkPlayer* player) {
+    const Vec3f* velocity;
+
+    player->unk_0x458 = 0;
+    if (fn_80240670(player)) {
+        setDirection(player, fn_80230CFC(fn_80240644(player)));
+    } else if (fn_80246B10(player, 2)) {
+        setDirection(player, 0);
+    } else if (fn_80246B10(player, 1)) {
+        setDirection(player, 1);
+    } else if (fn_80246B10(player, 8)) {
+        setDirection(player, 3);
+    } else if (fn_80246B10(player, 4)) {
+        setDirection(player, 2);
+    }
+    velocity = &lbl_8046BE78[player->unk_0x3DC];
+    player->unk_0x344.x = velocity->x;
+    player->unk_0x344.y = velocity->y;
+    player->unk_0x344.z = velocity->z;
+    fn_8024F0E8(player, 0x1000C);
+    player->unk_0x368.x = lbl_80540360;
+    player->unk_0x368.y = lbl_80540360;
+    player->unk_0x368.z = lbl_80540360;
+    player->unk_0x11D8 = 0;
+}

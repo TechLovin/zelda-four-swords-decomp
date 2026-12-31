@@ -1065,6 +1065,19 @@ BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stac
                  u16 attribute);                                       /* OSCreateThread */
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);                    /* JSUPtrList::append */
 void* fn_8008584C(void* param);
+
+extern u8 lbl_80498FA8[]; /* JKRThread's vtable */
+
+BOOL fn_80045220(OSThread* thread);                     /* OSIsThreadTerminated */
+void fn_80045CA4(OSThread* thread);                     /* OSDetachThread */
+void OSCancelThread(OSThread* thread);
+void* fn_8007E6F4(void* self);                          /* JKRDisposer::JKRDisposer */
+void* fn_8007E75C(void* self, s16 flag);                /* JKRDisposer::~JKRDisposer */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
+void* fn_80086E44(JSUPtrLink* self, s16 flag);          /* JSUPtrLink::~JSUPtrLink */
+
+void fn_8008574C(JKRThread* self, JKRHeap* heap, s32 messageCount);
+void fn_800857BC(JKRThread* self, JKRHeap* heap, u32 stackSize, s32 priority);
 }
 
 /* JSUListIterator<JKRThread> */

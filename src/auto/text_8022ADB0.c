@@ -26,6 +26,12 @@ u8 fn_8022ADB0(void) {
     return lbl_8053AC90->unk_0x73;
 }
 
+void fn_8022ADCC(void) {
+    if (lbl_8053AC90 != NULL) {
+        lbl_8053AC90->unk_0x73 = 0;
+    }
+}
+
 u8 fn_8022AF10(void) {
     if (lbl_8053AC90 == NULL) {
         return 0;

@@ -944,11 +944,11 @@ extern "C" void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelH
 #pragma cplusplus reset
 
 void fn_800E36AC(J3DJointTree* self) {
-    s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
+    const s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
+    const u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
     u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
     f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
     u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
-    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
     s32 mixIdx;
     u16 i;
     s32 j;
@@ -1149,6 +1149,40 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+static inline void createBumpMtxPointers(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
+    for (s32 i = 0; i < 2; i++) {
+        u16 materialNum = modelData->getMaterialNum();
+        u32 offset = 0;
+
+        for (u16 j = 0; j < materialNum; j++) {
+            J3DMaterial* material = modelData->getMaterialNodePointer(j);
+            if (material->getNBTScale()->mbHasScale == 1) {
+                self->mpBumpMtxArr[i][offset] = (Mtx33**)fn_80084478(viewNum * sizeof(Mtx33*));
+                material->getShape()->mBumpMtxOffset = offset;
+                offset++;
+            }
+        }
+    }
+}
+
+static inline void createBumpMtxBuffers(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
+    for (s32 i = 0; i < 2; i++) {
+        u16 materialNum = modelData->getMaterialNum();
+        u32 offset = 0;
+
+        for (u16 j = 0; j < materialNum; j++) {
+            J3DMaterial* material = modelData->getMaterialNodePointer(j);
+            if (material->getNBTScale()->mbHasScale == 1) {
+                for (u32 k = 0; k < viewNum; k++) {
+                    self->mpBumpMtxArr[i][offset][k] =
+                        (Mtx33*)fn_800844C4(modelData->getDrawMtxNum() * sizeof(Mtx33), 0x20);
+                }
+                offset++;
+            }
+        }
+    }
+}
+
 extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     if (modelData->getModelDataType() == 0) {
         u32 bumpMtxNum = 0;
@@ -1208,15 +1242,19 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800E4570(J3DMtxBuffer* self) {
-    for (u16 i = 0, drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree); i < drawMtxNum; i++) {
-        if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {
-            J3DJoint* joint = self->mJointTree->mJointNodePointer[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)];
+    u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
+
+    for (u16 i = 0; i < drawMtxNum; i++) {
+        J3DJointTree* jointTree = self->mJointTree;
+
+        if (jointTree->mDrawMtxData.mDrawMtxFlag[i] == 0) {
+            J3DJoint* joint = jointTree->mJointNodePointer[jointTree->mDrawMtxData.mDrawMtxIndex[i]];
 
             if (J3DJoint_getMtxType(joint) == 1) {
-                Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
+                Mtx* drawMtx = J3DMtxBuffer_getDrawMtx(self, i);
                 fn_800BB7E8(*drawMtx);
 
-                Mtx33* nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
+                Mtx33* nrmMtx = J3DMtxBuffer_getNrmMtx(self, i);
                 (*nrmMtx)[0][0] = 1.0f / (*drawMtx)[0][0];
                 (*nrmMtx)[0][1] = 0.0f;
                 (*nrmMtx)[0][2] = 0.0f;
@@ -1227,10 +1265,10 @@ extern "C" void fn_800E4570(J3DMtxBuffer* self) {
                 (*nrmMtx)[2][1] = 0.0f;
                 (*nrmMtx)[2][2] = 1.0f / (*drawMtx)[2][2];
             } else if (J3DJoint_getMtxType(joint) == 2) {
-                Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
+                Mtx* drawMtx = J3DMtxBuffer_getDrawMtx(self, i);
 
                 fn_800BB8D8(*drawMtx);
-                fn_800BBA14(*drawMtx, self->mpNrmMtxArr[1][self->mCurrentViewNo][i]);
+                fn_800BBA14(*drawMtx, *J3DMtxBuffer_getNrmMtx(self, i));
             }
         }
     }

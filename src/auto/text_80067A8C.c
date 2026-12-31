@@ -1284,10 +1284,10 @@ void fn_8006B100(void* dst, const void* src, u32 n) {
     left_shift = src_offset << 3;
     right_shift = 32 - left_shift;
 
-    src = (u8*)src - src_offset;
+    ((u8*)src) -= src_offset;
 
-    src = (u32*)((u8*)src + 1) - 1;
-    dst = (u32*)((u8*)dst + 1) - 1;
+    ((u32*)src) = (u32*)((u8*)src + 1) - 1;
+    ((u32*)dst) = (u32*)((u8*)dst + 1) - 1;
 
     i = n >> 3;
     v1 = *++((u32*)src);
@@ -1303,12 +1303,12 @@ void fn_8006B100(void* dst, const void* src, u32 n) {
         *++((u32*)dst) = (v1 << left_shift) | (v2 >> right_shift);
     }
 
-    src = (u8*)((u32*)src + 1) - 1;
-    dst = (u8*)((u32*)dst + 1) - 1;
+    ((u8*)src) = (u8*)((u32*)src + 1) - 1;
+    ((u8*)dst) = (u8*)((u32*)dst + 1) - 1;
 
     n &= 3;
     if (n) {
-        src = (u8*)src - (4 - src_offset);
+        ((u8*)src) -= 4 - src_offset;
         do {
             *++((u8*)dst) = *++((u8*)src);
         } while (--n);
@@ -3047,13 +3047,12 @@ extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageTex
 
 /* text of a message in the cached resource */
 extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
-    const TResource* resource = self->getResourceCache();
-    const u32* entry = TResource_getMessageEntry(resource, index);
+    const u32* entry = TResource_getMessageEntry(self->getResourceCache(), index);
 
     if (entry == 0) {
         return 0;
     }
-    return TResource_getMessageText(resource, entry);
+    return TResource_getMessageText(self->getResourceCache(), entry);
 }
 
 #pragma auto_inline off

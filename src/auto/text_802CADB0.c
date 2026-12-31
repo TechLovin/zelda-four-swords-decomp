@@ -31,3 +31,33 @@ s32 fn_80237774(s32 player);
 u8 fn_802DE814(void);
 u8 fn_802DEBA0(void);
 u8 fn_802DEBF8(void);
+
+#pragma use_lmw_stmw on
+void fn_802CADB0(UnkActor* self) {
+    s32 i;
+
+    if (lbl_8053AAF8->unk_0x7E == 1 && !fn_802DEBF8() && !fn_802DEBA0() && !fn_802DE814()) {
+        self->unk_0x278 = 1;
+    } else {
+        self->unk_0x278 = 0;
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x234[i] = 0;
+        self->unk_0x244[i] = 0;
+        self->unk_0x254[i] = 0;
+        self->unk_0x274[i] = 0xFF;
+        if (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) {
+            self->unk_0x264[i] = fn_80237774(i);
+        } else {
+            self->unk_0x264[i] = 0;
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x27C[i] = 0;
+        self->unk_0x28C[i] = 0;
+    }
+    self->unk_0x11F = 1;
+}
+#pragma use_lmw_stmw reset

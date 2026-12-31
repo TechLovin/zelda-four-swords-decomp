@@ -2833,6 +2833,10 @@ s32 fn_800DF3EC(void) {
     return 0x5045584C;
 }
 
+s32 fn_800DF454(void) {
+    return 0x50454544;
+}
+
 u32 fn_800DF4BC(void) {
     return 'PEOP';
 }

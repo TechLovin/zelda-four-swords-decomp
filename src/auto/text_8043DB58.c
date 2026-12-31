@@ -73,6 +73,41 @@ void fn_8043EDE8(UnkClass_8053AED0* self, s32 arg1) {
     self->unk_0xE4 = 30;
 }
 
+void fn_8043EDF8(UnkClass_8053AED0* self) {
+    self->unk_0xDD = 0;
+    self->unk_0xDC = 0;
+    self->unk_0x255 = 0;
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        fn_8041FC2C(self->unk_0x290);
+        if (self->unk_0x2B0 != NULL) {
+            fn_8044A06C(self->unk_0x2B0);
+        }
+        if (self->unk_0x29C != NULL) {
+            fn_80445D24(self->unk_0x29C);
+        }
+        if (self->unk_0x2A8 != NULL) {
+            fn_80448334(self->unk_0x2A8);
+        }
+        if (self->unk_0x2B4 != NULL) {
+            fn_8044AFD8(self->unk_0x2B4);
+        }
+        if (self->unk_0x2AC != NULL) {
+            fn_804490B8(self->unk_0x2AC);
+        }
+        if (self->unk_0x2A4 != NULL) {
+            fn_804479A0(self->unk_0x2A4);
+        }
+        if (self->unk_0x2A0 != NULL) {
+            fn_80446DB0(self->unk_0x2A0);
+        }
+    } else {
+        fn_804263A8(self->unk_0x294);
+    }
+    if (self->unk_0x298 != NULL) {
+        fn_80443688(lbl_8053AEF0);
+    }
+}
+
 void fn_804408F0(const Vec3f* pos) {
     Vec3f copy;
 

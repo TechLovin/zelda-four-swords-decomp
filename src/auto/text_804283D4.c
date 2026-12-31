@@ -382,6 +382,13 @@ UnkStruct_8030ABFC* fn_8042B0DC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     return self;
 }
 
+THPAudioDecode* fn_8042B12C(THPAudioDecode* self) {
+    self->vtable = lbl_804B15F4;
+    lbl_8053AE7C = self;
+    self->mThreadCreated = FALSE;
+    return self;
+}
+
 void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offset = 2;

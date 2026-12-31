@@ -114,6 +114,23 @@ void fn_8002D7BC(JASOscillator* self, const JASOscillatorData* data) {
     self->unk_0x1C = 1;
 }
 
+void fn_8002D860(JASOscillator* self, f32 time) {
+    switch (self->unk_0x1C) {
+        case 0:
+            return;
+        case 2:
+            return;
+        case 1:
+            break;
+    }
+    self->unk_0x4 += time * self->mData->unk_0x04;
+    fn_8002D9D4(self);
+}
+
+f32 fn_8002D8BC(JASOscillator* self) {
+    return self->unk_0x8 * self->mData->mScale + self->mData->unk_0x14;
+}
+
 void fn_8002D8D4(JASOscillator* self) {
     if (self->mData->mReleaseTable == NULL && self->mDirectRelease == 0) {
         self->mDirectRelease = 0x10;

@@ -128,9 +128,6 @@ public:
 #pragma exceptions on
 #pragma cplusplus on
 extern "C" u32 fn_80246904(UnkPlayer* self, u32 mask) {
-    if (!self->isInputEnabled()) {
-        return 0;
-    }
-    return fn_80309A78(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), mask);
+    return !self->isInputEnabled() ? 0 : fn_80309A78(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), mask);
 }
 #pragma cplusplus reset

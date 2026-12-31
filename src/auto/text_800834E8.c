@@ -39,9 +39,12 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::append *
 /* JSUTree<JKRHeap> */
 struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
     /* the constructor */
-    void construct(JKRHeap* owner) {
-        fn_80086F44(this);
-        fn_80086E2C(&static_cast<JSUPtrLink&>(*this), owner);
+    JSUHeapTree* construct(JKRHeap* owner) {
+        JSUHeapTree* self = this;
+
+        fn_80086F44(self);
+        fn_80086E2C(&static_cast<JSUPtrLink&>(*self), owner);
+        return self;
     }
     u8 appendChild(JSUHeapTree* child) { return fn_80086F58(this, child); }
     JKRHeap* getObject() const { return (JKRHeap*)mObject; }
@@ -145,6 +148,42 @@ extern "C" JSUPtrList* fn_800834E8(JSUPtrList* self, s16 flag) {
         }
     }
     return self;
+}
+
+extern "C" void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
+    JKRHeap* heap = (JKRHeap*)self;
+
+    fn_8007E6F4(heap);
+    *(void**)heap = lbl_80498E98;
+    heap->mChildTree.construct(heap);
+    fn_80086F44(&heap->mDisposerList);
+    fn_80043530(heap->mMutex);
+    heap->mSize = size;
+    heap->mStart = (u8*)data;
+    heap->mEnd = (u8*)data + size;
+
+    if (parent == 0) {
+        fn_8008381C(heap);
+        fn_8008382C(heap);
+    } else {
+        parent->mChildTree.appendChild(&heap->mChildTree);
+        if (lbl_8053A8A8 == lbl_8053A8B0) {
+            fn_8008381C(heap);
+        }
+        if (lbl_8053A8AC == lbl_8053A8B0) {
+            fn_8008382C(heap);
+        }
+    }
+
+    heap->mErrorFlag = errorFlag;
+    if (heap->mErrorFlag == TRUE && lbl_8053A8B4 == 0) {
+        lbl_8053A8B4 = fn_80084338;
+    }
+
+    heap->mDebugFill = lbl_80539D80;
+    heap->mCheckMemoryFilled = lbl_8053A8B8;
+    heap->mInitFlag = FALSE;
+    return heap;
 }
 
 extern "C" {

@@ -260,12 +260,7 @@ inline UnkActor::UnkActor() : UnkBase_801D0F40(lbl_804A4958) {
     unk_0x610 = lbl_8053F0C8;
     unk_0x614 = lbl_8053F0C8;
 
-    for (s32 i = 0; i < 4; i++) {
-        fn_801D789C(&unk_0x2A8.mEntries[i]);
-    }
-    for (s32 i = 0; i < 16; i++) {
-        fn_801D7874(&unk_0x308.mEntries[i]);
-    }
+    resetEntries();
     unk_0x448.mData.mOwner = this;
 }
 #pragma cplusplus reset

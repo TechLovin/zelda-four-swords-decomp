@@ -1397,7 +1397,7 @@ extern TRKFramingState lbl_804B8078; // gTRKFramingState
 extern s32 fn_80061A3C(void);        // TRKTestForPacket
 
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
-typedef void UARTError;
+typedef s32 UARTError;
 extern UARTError fn_80061B7C(const char* msg);       // usr_puts_serial
 extern BOOL fn_80062D34(void);                       // GetTRKConnected
 extern void fn_80062D28(BOOL isConnected);           // SetTRKConnected
@@ -6458,6 +6458,17 @@ void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht) {
     SET_REG_FIELD(__GXData->cpDispSize, 10, 0, wd - 1);
     SET_REG_FIELD(__GXData->cpDispSize, 10, 10, ht - 1);
     SET_REG_FIELD(__GXData->cpDispSize, 8, 24, 0x4A);
+}
+
+void fn_8005C584(u16 left, u16 top, u16 width, u16 height) {
+    __GXData->cpTexSrc = 0;
+    SET_REG_FIELD(__GXData->cpTexSrc, 10, 0, left);
+    SET_REG_FIELD(__GXData->cpTexSrc, 10, 10, top);
+    SET_REG_FIELD(__GXData->cpTexSrc, 8, 24, 0x49);
+    __GXData->cpTexSize = 0;
+    SET_REG_FIELD(__GXData->cpTexSize, 10, 0, width - 1);
+    SET_REG_FIELD(__GXData->cpTexSize, 10, 10, height - 1);
+    SET_REG_FIELD(__GXData->cpTexSize, 8, 24, 0x4A);
 }
 
 void fn_8005C600(u16 width, u16 height) {

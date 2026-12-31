@@ -130,13 +130,33 @@ typedef struct OSCond {
     OSThreadQueue queue;
 } OSCond;
 
+typedef struct OSThreadLink {
+    OSThread* next;
+    OSThread* prev;
+} OSThreadLink;
+
+enum {
+    OS_THREAD_STATE_READY = 1,
+    OS_THREAD_STATE_RUNNING = 2,
+    OS_THREAD_STATE_WAITING = 4,
+    OS_THREAD_STATE_MORIBUND = 8
+};
+
+#define OS_THREAD_ATTR_DETACH 1
+
 struct OSThread {
-    u8 unk_0x0[0x2D0];
-    s32 priority;
-    s32 base;
-    u8 unk_0x2D8[0x18];
-    OSMutex* mutex;
-    OSMutexQueue queueMutex;
+    /* 0x000 */ OSContext context;
+    /* 0x2C8 */ u16 state;
+    /* 0x2CA */ u16 attr;
+    /* 0x2CC */ s32 suspend;
+    /* 0x2D0 */ s32 priority;
+    /* 0x2D4 */ s32 base;
+    /* 0x2D8 */ void* val;
+    /* 0x2DC */ OSThreadQueue* queue;
+    /* 0x2E0 */ OSThreadLink link;
+    /* 0x2E8 */ OSThreadQueue queueJoin;
+    /* 0x2F0 */ OSMutex* mutex;
+    /* 0x2F4 */ OSMutexQueue queueMutex;
     /* 0x2FC */ OSThread* linkActiveNext;
     /* 0x300 */ OSThread* linkActivePrev;
     /* 0x304 */ u8* stackBase;
@@ -1680,6 +1700,27 @@ void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][1] = lbl_8053B310;
     m[3][2] = lbl_8053B310;
     m[3][3] = lbl_8053B308;
+}
+
+void fn_80047130(const Vec* src, const Vec* normal, Vec* dst) {
+    f32 cosA;
+    Vec uI;
+    Vec uN;
+
+    uI.x = -src->x;
+    uI.y = -src->y;
+    uI.z = -src->z;
+
+    fn_8004704C(&uI, &uI);
+    fn_8004704C(normal, &uN);
+
+    cosA = fn_800470D4(&uI, &uN);
+
+    dst->x = 2.0f * uN.x * cosA - uI.x;
+    dst->y = 2.0f * uN.y * cosA - uI.y;
+    dst->z = 2.0f * uN.z * cosA - uI.z;
+
+    fn_8004704C(dst, dst);
 }
 
 void __DVDInitWA(void) {

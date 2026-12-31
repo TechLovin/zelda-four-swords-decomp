@@ -9,6 +9,8 @@ typedef struct UnkBF0 {
 typedef struct Player {
     /* 0x000 */ u8 unk_0x0[0xBF0];
     /* 0xBF0 */ UnkBF0* unk_0xBF0;
+    /* 0xBF4 */ u8 unk_0xBF4[0x1240 - 0xBF4];
+    /* 0x1240 */ s32 unk_0x1240; // state
 } Player;
 
 BOOL fn_802518AC(Player* player, u8 arg1) {

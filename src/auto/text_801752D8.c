@@ -69,52 +69,52 @@ static inline UnkChild_801752D8* getChild(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+static inline UnkChild_801752D8* getChildIfValid(s32 id) {
+    if (id >= 0) {
+        return fn_801F666C(fn_801F856C(), id);
+    }
+    return NULL;
+}
+
 void fn_801752D8(UnkActor_801752D8* self) {
-    s32 created;
     s32 i;
     s32 count;
-    s32 id;
-    s32 layer;
+    s32 created;
 
     if (self->mLayer >= 8 && self->unk_0x23C == 1 && lbl_80529DEC.unk_0x118 == 6) {
-        count = 0;
-        for (i = 0; i < 4; i++) {
-            id = self->mChildIds[i];
-            if (id < 0) {
+        for (i = 0, count = 0; i < 4; i++) {
+            UnkChild_801752D8* child;
+
+            if (self->mChildIds[i] < 0) {
+                count++;
+                continue;
+            }
+            child = getChild(self->mChildIds[i]);
+            if (child == NULL) {
+                self->mChildIds[i] = -1;
                 count++;
             } else {
-                UnkChild_801752D8* child = getChild(id);
+                Vec3f pos;
 
-                if (child == NULL) {
-                    self->mChildIds[i] = -1;
-                    count++;
-                } else {
-                    Vec3f pos;
-
-                    Vec3f_copy(&pos, &self->mPos);
-                    Vec3f_set(&child->unk_0x280, pos.x, pos.y, pos.z);
-                    self->mTimer = 900;
-                }
+                Vec3f_copy(&pos, &self->mPos);
+                Vec3f_set(&child->unk_0x280, pos.x, pos.y, pos.z);
+                self->mTimer = 900;
             }
         }
 
-        if (self->mTimer == 0 && count == 4) {
-            layer = self->mLayer;
-            if (layer == fn_8023DE58(0)) {
-                created = 0;
-                for (i = 0; i < 4; i++) {
-                    self->mChildIds[i] = fn_801F9484(fn_801F856C(), 'KETH', self->mLayer, &self->mPos, 4, -1, -1);
-                    id = self->mChildIds[i];
-                    if (id >= 0) {
-                        UnkChild_801752D8* child = getChild(id);
+        if (self->mTimer == 0 && count == 4 && isPlayerLayer(self->mLayer, 0)) {
+            created = 0;
+            for (i = 0; i < 4; i++) {
+                self->mChildIds[i] = fn_801F9484(fn_801F856C(), 'KETH', self->mLayer, &self->mPos, 4, -1, -1);
+                if (self->mChildIds[i] >= 0) {
+                    UnkChild_801752D8* child = getChild(self->mChildIds[i]);
 
-                        if (child != NULL) {
-                            created++;
-                            child->mAngle = i * 0x4000;
-                            child->unk_0x270 = lbl_8053DB4C;
-                            if (created >= 4) {
-                                self->mTimer = 900;
-                            }
+                    if (child != NULL) {
+                        created++;
+                        child->mAngle = i * 0x4000;
+                        child->unk_0x270 = lbl_8053DB4C;
+                        if (created >= 4) {
+                            self->mTimer = 900;
                         }
                     }
                 }

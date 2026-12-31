@@ -400,7 +400,7 @@ void* fn_804285F4(MovieOpenThread* self, void* param) {
     return NULL;
 }
 
-BOOL fn_80428630(void) {
+u8 fn_80428630(void) {
     fn_80429784(0);
     lbl_8053AEAC = fn_800838C8(fn_8042E758(), 0x1C0000, 0x20);
     if (lbl_8053AEAC == NULL) {

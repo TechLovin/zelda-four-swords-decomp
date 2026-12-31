@@ -221,6 +221,10 @@ void fn_800BFDD8(void) {
 
 }
 
+s32 fn_800BFDDC(void) {
+    return 0;
+}
+
 void fn_800BFDEC(void) {
 
 }

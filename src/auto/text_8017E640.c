@@ -135,8 +135,10 @@ static inline void createEffects(UnkActor_8017E640* self) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
-        self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+        UnkEffectIds_804A1210* ids = getEffectIds(0, i);
+
+        self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+        self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
         if (i != 0) {
             if (self->unk_0x2BC[i] != NULL) {
                 self->unk_0x2BC[i]->unk_0xF4 |= 4;

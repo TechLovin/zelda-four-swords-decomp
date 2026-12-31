@@ -12,6 +12,13 @@ typedef struct UnkActor_80240AD4 {
     /* 0x1240 */ s32 unk_0x1240; // state
 } UnkActor_80240AD4;
 
+u8 fn_80240AD4(UnkActor_80240AD4* self) {
+    if (self->unk_0xCE8 != 0) {
+        return 0;
+    }
+    return self->unk_0x1216;
+}
+
 u8 fn_80240AF0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1215);
 }

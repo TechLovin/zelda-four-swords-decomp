@@ -19,3 +19,19 @@ extern const f32 lbl_8053CA70;
 
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
+
+void fn_80125C58(Actor* self, u8 arg1) {
+    self->unk_0x231 = arg1;
+    if (self->unk_0x231) {
+        switch (self->unk_0x238) {
+            case 1:
+                fn_801D22DC((AnimPlayer*)self->anim, 0, 0, 0);
+                break;
+            case 0:
+            default:
+                fn_801D22DC((AnimPlayer*)self->anim, 1, 0, 0);
+                break;
+        }
+        fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CA70);
+    }
+}

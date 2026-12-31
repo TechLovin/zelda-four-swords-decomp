@@ -1145,6 +1145,22 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+/* J2DScreen::getScreenInformation */
+extern "C" bool fn_8009C980(J2DScreen* self, JSURandomInputStream* stream) {
+    J2DScrnInfoHeader info;
+
+    fn_80086AF8(stream, &info, sizeof(info));
+    if (info.mTag != 'INF1') {
+        return false;
+    }
+    fn_80095BCC(self, TBox2(0.0f, 0.0f, info.mWidth, info.mHeight));
+    self->mColor = JUTColor(info.mColor);
+    if (info.mSize > sizeof(info)) {
+        stream->skip(info.mSize - sizeof(info));
+    }
+    return true;
+}
+
 extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent) {
     return self->createPane(header, stream, flags, parent, 0);
 }

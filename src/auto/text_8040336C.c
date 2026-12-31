@@ -36,6 +36,10 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
+static inline UnkEntry_8050EC80* getCurrentEntry(void) {
+    return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
+}
+
 static inline BOOL isIndexBitSet(s32 index, s32 bit) {
     u32 mask;
 
@@ -94,6 +98,29 @@ void fn_804034D4(s32 index, s32 value) {
         lbl_80529DEC.unk_0x068[index] = value;
     } else {
         lbl_80529DEC.unk_0x098[index] = value;
+    }
+}
+
+void fn_80403514(UnkStruct_80529DEC* self) {
+    s32 i;
+    s32 j;
+
+    self->unk_0x118 = 0;
+    self->unk_0x11C = 0;
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 4; j++) {
+            if (!isIndexBitSet(i, j)) {
+                self->unk_0x118 = i;
+                self->unk_0x11C = j;
+                if ((self->unk_0x118 == 0 && self->unk_0x11C == 2) || (self->unk_0x118 == 1 && self->unk_0x11C == 2) ||
+                    (self->unk_0x118 == 2 && self->unk_0x11C == 2) || (self->unk_0x118 == 3 && self->unk_0x11C == 2) ||
+                    (self->unk_0x118 == 4 && self->unk_0x11C == 2) || (self->unk_0x118 == 5 && self->unk_0x11C == 2) ||
+                    (self->unk_0x118 == 6 && self->unk_0x11C == 2) || (self->unk_0x118 == 7 && self->unk_0x11C == 1)) {
+                    self->unk_0x11C++;
+                }
+                return;
+            }
+        }
     }
 }
 

@@ -11,3 +11,14 @@ typedef struct UnkActor_803676CC {
     /* 0x270 */ UnkChild_803676CC* unk_0x270;
     /* 0x274 */ UnkChild_803676CC* unk_0x274;
 } UnkActor_803676CC;
+
+void fn_803676CC(UnkActor_803676CC* self) {
+    if (self->unk_0x270 != NULL) {
+        self->unk_0x270->unk_0xF4 |= 0x100;
+        self->unk_0x270 = NULL;
+    }
+    if (self->unk_0x274 != NULL) {
+        self->unk_0x274->unk_0xF4 |= 0x100;
+        self->unk_0x274 = NULL;
+    }
+}

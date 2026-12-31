@@ -324,5 +324,27 @@ extern "C" void fn_80031074(JASWaveArcLoadParams* params) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" bool fn_80031158(JASWaveArc* self, JASHeap* heap) {
+    if (self->mEntryNum < 0) {
+        return false;
+    }
+
+    JASCriticalSection lock(self->mMutex);
+
+    if (self->unk_0x4C != 0) {
+        return false;
+    }
+    if (heap == NULL) {
+        heap = getRootHeap();
+    }
+    if (!fn_800283E8(&self->mHeap, heap, self->mFileLength)) {
+        return false;
+    }
+    return sendLoadCmd(self);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 

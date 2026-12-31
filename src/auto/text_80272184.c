@@ -11,3 +11,11 @@ typedef struct UnkStruct_8027218C {
 s32 fn_80272184(void) {
     return 4;
 }
+
+s32 fn_8027218C(UnkStruct_8027218C* self) {
+    if (self->unk_0x1240 != 4) {
+        return 0;
+    }
+    return self->unk_0x45C;
+}
+

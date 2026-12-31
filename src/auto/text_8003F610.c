@@ -1092,7 +1092,7 @@ typedef struct GXData {
     /* 0x0D8 */ u32 suTs1[8];
     /* 0x0F8 */ u32 suScis0;
     /* 0x0FC */ u32 suScis1;
-    /* 0x100 */ u8 unk_0x100[0x120 - 0x100];
+    /* 0x100 */ u32 tref[8];
     /* 0x120 */ u32 indTexOrder;
     /* 0x124 */ u32 iref;
     /* 0x128 */ u32 IndTexScale0;
@@ -9954,8 +9954,8 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
             break;
     }
 
-    mtx[0] = (s32)(1024.0f * offset[0][0]) & 0x7FF;
-    mtx[1] = (s32)(1024.0f * offset[1][0]) & 0x7FF;
+    mtx[0] = 1024.0f * offset[0][0];
+    mtx[1] = 1024.0f * offset[1][0];
     scaleExp += 17;
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[0]);
@@ -9964,8 +9964,8 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
     SET_REG_FIELD(reg, 8, 24, id * 3 + 6);
     GX_WRITE_BP_REG(reg);
 
-    mtx[2] = (s32)(1024.0f * offset[0][1]) & 0x7FF;
-    mtx[3] = (s32)(1024.0f * offset[1][1]) & 0x7FF;
+    mtx[2] = 1024.0f * offset[0][1];
+    mtx[3] = 1024.0f * offset[1][1];
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[2]);
     SET_REG_FIELD(reg, 11, 11, mtx[3]);
@@ -9973,8 +9973,8 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
     SET_REG_FIELD(reg, 8, 24, id * 3 + 7);
     GX_WRITE_BP_REG(reg);
 
-    mtx[4] = (s32)(1024.0f * offset[0][2]) & 0x7FF;
-    mtx[5] = (s32)(1024.0f * offset[1][2]) & 0x7FF;
+    mtx[4] = 1024.0f * offset[0][2];
+    mtx[5] = 1024.0f * offset[1][2];
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[4]);
     SET_REG_FIELD(reg, 11, 11, mtx[5]);

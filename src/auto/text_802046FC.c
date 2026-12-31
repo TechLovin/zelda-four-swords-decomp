@@ -38,6 +38,8 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+static inline s32 getCount(const SlotTable* table) { return table->unk_0x54; }
+
 static inline s32 findNearest(const Vec3f* positions, s32 count, const Vec3f* pos) {
     s32 nearest = 0;
 

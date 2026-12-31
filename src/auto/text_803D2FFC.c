@@ -19,3 +19,20 @@ typedef struct UnkStruct_803D2FFC {
 } UnkStruct_803D2FFC;
 
 extern UnkStruct_80529DEC lbl_80529DEC;
+
+void fn_803D2FFC(UnkStruct_803D2FFC* self) {
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+
+    if (self->mTimer == 0) {
+        if (lbl_80529DEC.unk_0x24D != 0) {
+            self->unk_0x216D = 0x19;
+            self->unk_0x216C = 4;
+        } else {
+            self->unk_0x54 = 0x82;
+            self->unk_0x2177 = 0;
+            self->unk_0x216D = 3;
+        }
+    }
+}

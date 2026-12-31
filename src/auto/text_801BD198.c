@@ -42,21 +42,37 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline s16 getAngleSpeed(UnkActor_801BD198* self) {
-    s16 speed;
-    s32 bit;
+    s32 bit = self->mSwitch;
+    s16 speed = self->mAngleSpeed;
 
-    bit = self->mSwitch;
-    speed = self->mAngleSpeed;
     if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
         speed = -speed;
     }
     return speed;
 }
 
+static inline BOOL isReversed(UnkActor_801BD198* self) {
+    return getAngleSpeed(self) < 0;
+}
+
+static inline f32 getSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 getCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
+    self->x += x;
+    self->y += y;
+}
+
 void fn_801BD198(UnkActor_801BD198* self) {
     Vec3f pos;
     f32 stepX;
     f32 stepY;
+    s16 angle;
     s32 i;
 
     self->mAngle += getAngleSpeed(self);
@@ -66,9 +82,10 @@ void fn_801BD198(UnkActor_801BD198* self) {
         self->mPartAngle = self->mAngle + 0x4000;
     }
 
+    angle = self->mAngle;
     Vec3f_copy(&pos, &self->mPos);
-    stepX = lbl_8052EBC0[(u16)self->mAngle >> 5].sin * 16.0f;
-    stepY = lbl_8052EBC0[(u16)self->mAngle >> 5].cos * 16.0f;
+    stepX = lbl_8052EBC0[(u16)angle >> 5].sin * 16.0f;
+    stepY = lbl_8052EBC0[(u16)angle >> 5].cos * 16.0f;
     pos.x += self->mFirstPart * stepX;
     pos.y += self->mFirstPart * stepY;
 

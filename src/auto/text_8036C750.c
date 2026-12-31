@@ -180,36 +180,7 @@ public:
     /* 0x400 */ void* unk_0x400[5];
 }; // size 0x414
 
-inline UnkActor::UnkActor()
-    : UnkBase_8010E074(lbl_804AE088),
-      unk_0x230(0),
-      unk_0x234(1),
-      unk_0x235(1),
-      unk_0x236(0),
-      unk_0x237(0),
-      unk_0x238(1),
-      unk_0x23C(0),
-      unk_0x240(0),
-      unk_0x244(0),
-      unk_0x248(0),
-      unk_0x24C(0),
-      unk_0x250(lbl_80542C6C),
-      unk_0x254(0),
-      unk_0x258(0),
-      unk_0x25C(-1),
-      unk_0x26C(0),
-      unk_0x270(0),
-      unk_0x274(0),
-      unk_0x278(lbl_80542C6C),
-      unk_0x27C(lbl_80542C6C),
-      unk_0x280(lbl_80542C6C),
-      unk_0x284(lbl_80542C6C),
-      unk_0x288(lbl_80542C6C),
-      unk_0x28C(-1),
-      unk_0x290(lbl_80542C6C),
-      unk_0x2F0(0),
-      unk_0x310(0),
-      unk_0x314(0) {
+inline UnkActor::UnkActor() : UnkBase_8010E074(lbl_804AE088) {
     unk_0x350 = 0;
     unk_0x354 = 0;
     unk_0x358 = 0;

@@ -94,12 +94,101 @@ typedef struct JPABaseParticle {
     /* 0x95 */ u8 mAnmRandom;
 } JPABaseParticle;
 
+struct JPANode {
+    /* 0x00 */ JPANode* mPrev;
+    /* 0x04 */ JPANode* mNext;
+    /* 0x08 */ JPABaseParticle mObject;
+};
+
 typedef struct JPAEmitterWorkData {
     /* 0x000 */ JPABaseEmitter* mEmitter;
     /* 0x004 */ JPAResource* mResource;
-    /* 0x008 */ u8 unk_0x8[0x20C];
+    /* 0x008 */ u8 unk_0x8[0x8];
+    /* 0x010 */ TVec3f mVolumePos;
+    /* 0x01C */ TVec3f mVelOmni;
+    /* 0x028 */ TVec3f mVelAxis;
+    /* 0x034 */ u8 unk_0x34[0x1E0];
     /* 0x214 */ s16 mClrKeyFrame;
 } JPAEmitterWorkData;
+
+typedef void (*JPACalcVolumeFunc)(JPAEmitterWorkData* work);
+
+typedef struct JPADynamicsBlockData {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags;
+} JPADynamicsBlockData;
+
+typedef struct JPADynamicsBlock {
+    /* 0x00 */ const JPADynamicsBlockData* mData;
+    /* 0x04 */ JPACalcVolumeFunc mCalcVolumeFunc;
+} JPADynamicsBlock; // size 0x8
+
+enum JPAVolumeType {
+    VOL_Cube,
+    VOL_Sphere,
+    VOL_Cylinder,
+    VOL_Torus,
+    VOL_Point,
+    VOL_Circle,
+    VOL_Line
+};
+
+static inline u32 JPADynamicsBlock_getVolumeType(const JPADynamicsBlock* self) {
+    return (self->mData->mFlags >> 8) & 7;
+}
+
+static inline JPANode* JPAList_pop_front(JPAList* self) {
+    JPANode* node = NULL;
+
+    if (self->mNum == 1) {
+        node = self->mFirst;
+        self->mLast = NULL;
+        self->mFirst = NULL;
+        self->mNum--;
+    } else if (self->mNum != 0) {
+        node = self->mFirst;
+        node->mNext->mPrev = NULL;
+        self->mFirst = node->mNext;
+        self->mNum--;
+    }
+    return node;
+}
+
+static inline void JPAList_push_front(JPAList* self, JPANode* node) {
+    if (self->mFirst != NULL) {
+        node->mPrev = NULL;
+        node->mNext = self->mFirst;
+        self->mFirst->mPrev = node;
+        self->mFirst = node;
+    } else {
+        self->mLast = node;
+        self->mFirst = node;
+        node->mPrev = NULL;
+        node->mNext = NULL;
+    }
+    self->mNum++;
+}
+
+static inline u32 JPABaseEmitter_getRandom(JPABaseEmitter* self) {
+    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+    return self->mRandomSeed;
+}
+
+/* 0.0f to 1.0f */
+static inline f32 JPABaseEmitter_getRandomF(JPABaseEmitter* self) {
+    union {
+        u32 u;
+        f32 f;
+    } value;
+
+    value.u = (JPABaseEmitter_getRandom(self) >> 9) | 0x3F800000;
+    return value.f - 1.0f;
+}
+
+/* -0.5f to 0.5f */
+static inline f32 JPABaseEmitter_getRandomZH(JPABaseEmitter* self) {
+    return JPABaseEmitter_getRandomF(self) - 0.5f;
+}
 
 static inline s32 JPABaseShape_getClrAnmMaxFrm(const JPABaseShape* self) {
     return self->mData->mClrAnmMaxFrm;
@@ -198,9 +287,10 @@ void fn_800E768C(JPAEmitterWorkData* work) {
 
 void fn_800E76A8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 frame = (s32)(JPABaseShape_getTexAnmKeyNum(shape) * ptcl->mTime) + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape);
+    s32 frame = (s32)(maxFrm * ptcl->mTime) + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
 
-    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % JPABaseShape_getTexAnmKeyNum(shape));
+    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % maxFrm);
 }
 
 void fn_800E77A0(void) {

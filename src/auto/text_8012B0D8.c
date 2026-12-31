@@ -70,12 +70,10 @@ struct TVec3f {
         copy(&other.x, &x);
     }
     static inline void copy(const f32* src, f32* dst) {
-        const register f32* s = src;
-        register f32* d = dst;
-        register __vec2x32float__ xy = *(const __vec2x32float__*)s;
-        register f32 z = s[2];
-        *(__vec2x32float__*)d = xy;
-        d[2] = z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)src;
+        f32 z = src[2];
+        dst[2] = z;
+        *(__vec2x32float__*)dst = xy;
     }
 
     f32 x;
@@ -92,7 +90,7 @@ extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
         TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f, lbl_8053CB8C);
         pos.y += lbl_8053CBB4;
         fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
-        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, TVec3f(pos), 0x22)) {
+        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, pos, 0x22)) {
             self->unk_0x254++;
             fn_80118454(fn_8011921C());
             self->unk_0x230++;

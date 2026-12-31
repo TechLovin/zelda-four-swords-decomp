@@ -24,3 +24,10 @@ extern u8 lbl_804ADAC8[];
 
 void* fn_801F5AE0(void* self);
 void fn_8021ACE0(UnkStruct_8021ACE0* self);
+
+UnkClass_80200A88* fn_80200A88(UnkClass_80200A88* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804ADAC8;
+    fn_8021ACE0(&self->unk_0x2A0);
+    return self;
+}

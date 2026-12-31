@@ -256,6 +256,9 @@ extern DVDDiskID* idTmp_8053A560;
 extern BOOL fn_8004A678(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback); // DVDReadAbsAsyncForBS
 extern BOOL DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback);
 extern void DVDReset(void);
+extern void DVDLowReset(void);
+extern volatile BOOL ResetRequired_8053A540;
+extern volatile u32 ResumeFromHere_8053A530;
 
 // Dolphin SDK dvd.c (DVDInit, disc change states)
 typedef void (*__OSInterruptHandler)(s16 interrupt, OSContext* context);
@@ -784,6 +787,10 @@ __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
     return table[exception];
 }
 
+u32 fn_800402BC(void) {
+    return ((volatile u32*)0xCC006000)[9] & 0xFF;
+}
+
 void fn_80040B04(s32 heap, void* ptr) {
     Cell* cell = (Cell*)((u8*)ptr - HEADERSIZE);
     HeapDesc* hd = &lbl_8053A418[heap];
@@ -1028,12 +1035,14 @@ void fn_80043CA8(s32 arg0, s32 arg1) {
 void OSRegisterResetFunction(OSResetFunctionInfo* info) {
     OSResetFunctionInfo* prev;
     OSResetFunctionInfo* next;
+    OSResetFunctionInfo** tail;
 
     for (next = ResetFunctionQueue_8053A458.head; next != NULL && next->priority <= info->priority; next = next->next) {
     }
 
     if (next == NULL) {
-        prev = ResetFunctionQueue_8053A458.tail;
+        tail = &ResetFunctionQueue_8053A458.tail;
+        prev = *tail;
         if (prev == NULL) {
             ResetFunctionQueue_8053A458.head = info;
         } else {
@@ -1041,19 +1050,18 @@ void OSRegisterResetFunction(OSResetFunctionInfo* info) {
         }
         info->prev = prev;
         info->next = NULL;
-        ResetFunctionQueue_8053A458.tail = info;
-        return;
+        *tail = info;
+    } else {
+        info->next = next;
+        prev = next->prev;
+        next->prev = info;
+        info->prev = prev;
+        if (prev == NULL) {
+            ResetFunctionQueue_8053A458.head = info;
+        } else {
+            prev->next = info;
+        }
     }
-
-    info->next = next;
-    prev = next->prev;
-    next->prev = info;
-    info->prev = prev;
-    if (prev == NULL) {
-        ResetFunctionQueue_8053A458.head = info;
-        return;
-    }
-    prev->next = info;
 }
 
 void fn_800450A8(void) {

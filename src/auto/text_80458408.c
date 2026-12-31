@@ -50,3 +50,39 @@ typedef struct UnkSoundOwner {
     /* 0x00 */ u8 unk_0x0[0x80];
     /* 0x80 */ JAISound* mSound;
 } UnkSoundOwner;
+
+#pragma cplusplus on
+extern "C" void fn_80458408(UnkSoundOwner* self, s32 soundId, u8 enabled) {
+    JAISound* sound = self->mSound;
+
+    if (sound) {
+        switch (soundId) {
+        case 0x100001A: {
+            JAISeq* seq = sound->asSeq();
+            if (seq) {
+                JASCriticalSection cs;
+                for (s32 i = 0; i < 16; i++) {
+                    JASTrack* track = seq->getChildTrack(i);
+                    if (track) {
+                        if (enabled) {
+                            if (i == 2) {
+                                fn_80037F1C(track, TRUE);
+                            } else {
+                                fn_80037F1C(track, FALSE);
+                            }
+                        } else {
+                            if (i == 2 || i == 7) {
+                                fn_80037F1C(track, FALSE);
+                            } else {
+                                fn_80037F1C(track, TRUE);
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        }
+    }
+}
+#pragma cplusplus reset

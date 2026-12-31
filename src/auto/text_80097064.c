@@ -620,7 +620,10 @@ public:
     /* 0x144 */ JUTPalette* mPalette;
     /* 0x148 */ JUTColor mWhite;
     /* 0x14C */ JUTColor mBlack;
-};
+    /* 0x150 */ JUTColor mCornerColor[4];
+    /* 0x160 */ JUTColor mBlendKonstColor;
+    /* 0x164 */ JUTColor mBlendKonstAlpha;
+}; // size 0x168
 
 struct ResTLUT;
 

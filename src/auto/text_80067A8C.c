@@ -1409,8 +1409,8 @@ void* dtor_8007734C(void** self, s16 flag) {
 }
 
 TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
-    TParse_setVtable(self, lbl_804989D0);
-    TParse_setVtable(self, lbl_804989A8);
+    self->vtable = lbl_804989D0;
+    self->vtable = lbl_804989A8;
     self->mContainer = container;
     return self;
 }

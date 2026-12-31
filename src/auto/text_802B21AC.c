@@ -15,3 +15,12 @@ typedef struct UnkStruct_802B21AC {
 } UnkStruct_802B21AC;
 
 u8 fn_801F15BC(void* self, s32 layer, UnkPos* pos);
+
+BOOL fn_802B21AC(UnkStruct_802B21AC* self, s32 layer, UnkPos* pos) {
+    u8 result = fn_801F15BC(self, layer, pos);
+
+    if (!result) {
+        self->unk_0x27C = 0;
+    }
+    return result;
+}

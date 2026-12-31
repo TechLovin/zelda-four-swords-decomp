@@ -439,6 +439,39 @@ void fn_8005FC54(void* list, u32 size);                    /* GXCallDisplayList 
 void fn_80071098(GDLObj* dl, void* start, u32 length);     /* GDInitGDLObj */
 void fn_800710B0(void);                                    /* GDFlushCurrToMem */
 void fn_800710DC(void);                                    /* GDPadCurr32 */
+void fn_80071204(void* attrPtr);                           /* GDSetVtxDescv */
+void fn_800D11BC(s32 vtxfmt, void* list, u8 hasNBT);       /* J3DGDSetVtxAttrFmtv */
+s32 OSDisableScheduler(void);
+s32 OSEnableScheduler(void);
+
+extern BOOL lbl_8053A9D0; /* J3DShape::makeVcdVatCmd's sInterruptFlag */
+extern s8 lbl_8053A9D4;   /* its init guard */
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void J3DLoadCPCmd(u8 addr, u32 val) {
+    GXWGFifo.u8 = 0x08; /* GX_CMD_LOAD_CP_REG */
+    GXWGFifo.u8 = addr;
+    GXWGFifo.u32 = val;
+}
+
+/* J3DShape::loadCurrentMtx */
+static inline void J3DShape_loadCurrentMtx(const J3DShape* self) {
+    J3DLoadCPCmd(0x30, self->mCurrentMtx[0]);
+    J3DLoadCPCmd(0x40, self->mCurrentMtx[1]);
+    GXWGFifo.u8 = 0x10; /* GX_CMD_LOAD_XF_REG */
+    GXWGFifo.u16 = 1;
+    GXWGFifo.u16 = 0x1018;
+    GXWGFifo.u32 = self->mCurrentMtx[0];
+    GXWGFifo.u32 = self->mCurrentMtx[1];
+}
 
 void fn_800BB618(J3DVertexData* self) {
     self->mVtxNum = 0;

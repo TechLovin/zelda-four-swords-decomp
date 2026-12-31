@@ -342,6 +342,16 @@ s32 fn_8008668C(JKRUnitHeap* self, void* ptr) {
     return index;
 }
 
+BOOL fn_800866D4(JKRUnitHeap* self, s32 index) {
+    u8 used;
+
+    if (index < 0 || index >= self->mUnitCount) {
+        return FALSE;
+    }
+    used = ((u8*)self->mBitmap)[index / 8] & lbl_8053B770[index & 7];
+    return used != 0;
+}
+
 BOOL fn_80086A18(void* self, HeapState* a, HeapState* b) {
     BOOL result = TRUE;
     if (a->mCheckCode != b->mCheckCode) {

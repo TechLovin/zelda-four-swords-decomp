@@ -25,3 +25,48 @@ s32 fn_801D2264(AnimPlayer* anim, s32 index, s32 mode);
 BOOL fn_801D22A0(AnimPlayer* anim, s32 index, s32 mode);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801CE4BC(UnkActor* self);
+
+void fn_80205478(UnkActor* self) {
+    s32 state = self->mState;
+
+    switch (state) {
+    case 5:
+    case 7:
+        break;
+    case 6:
+    default:
+        if (self->unk_0x350 == 2) {
+            fn_801D22A0(&self->mAnim, self->unk_0x98, 2);
+        } else if (state == 0) {
+            switch (self->mAnim.index) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                fn_801D2264(&self->mAnim, self->unk_0x98, 2);
+                break;
+            default:
+                fn_801D22DC(&self->mAnim, self->unk_0x98, 2, 0);
+                break;
+            }
+        } else {
+            switch (self->mAnim.index) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                fn_801D22DC(&self->mAnim, self->unk_0x98 + 4, 2, 0);
+                break;
+            default:
+                if (self->unk_0x350 == 0) {
+                    fn_801D22A0(&self->mAnim, self->unk_0x98 + 4, 2);
+                } else {
+                    fn_801D2264(&self->mAnim, self->unk_0x98 + 4, 2);
+                }
+                break;
+            }
+        }
+        fn_801CE4BC(self);
+        break;
+    }
+}

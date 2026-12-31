@@ -326,8 +326,7 @@ void fn_80196020(UnkActor* self, s32 player) {
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void fn_80196208(UnkActor* self, s32 mode) {
+void fn_80196208(UnkActor* self, s32 mode) {
     s32 best = -1;
     s32 i;
 

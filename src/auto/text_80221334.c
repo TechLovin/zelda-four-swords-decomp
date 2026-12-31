@@ -36,3 +36,18 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 s32 fn_801CD30C(s32 direction); // next direction when turning
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_8022149C(UnkActor* self, s32 state);
+
+void fn_80221334(UnkActor* self) {
+    if (self->mTimer >= 115) {
+        fn_8022149C(self, 2);
+    } else {
+        if (self->mTimer == 70) {
+            fn_8013CC50(self->mLayer, &self->mPos, 0x416, 0, 0, NULL, NULL, 1, lbl_8053FE74);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x417, 0, 0, NULL, NULL, 1, lbl_8053FE74);
+        }
+        if (self->mTimer % 4 == 0) {
+            self->mDirection = fn_801CD30C(self->mDirection);
+            fn_801D22DC(&self->mAnim, self->mDirection, 0, 0);
+        }
+    }
+}

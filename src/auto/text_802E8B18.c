@@ -28,3 +28,27 @@ typedef struct UnkActor {
 
 void* fn_802D6A9C(void);
 u8 fn_802D75BC(void* self, s32 index);
+
+void fn_802E8B18(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x248 = self->unk_0x090 & 7;
+    self->unk_0x24C = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x264[i] = 0;
+        self->unk_0x254[i] = 0;
+    }
+    self->unk_0x230 = NULL;
+    self->unk_0x234 = NULL;
+    self->unk_0x238 = NULL;
+    self->unk_0x23C = NULL;
+    self->unk_0x240 = NULL;
+    if (!fn_802D75BC(fn_802D6A9C(), self->unk_0x16C)) {
+        self->unk_0x244 = 0;
+    } else if (self->unk_0x248 == 0 || self->unk_0x248 == 3) {
+        self->unk_0x244 = 1;
+        self->unk_0x24C = 20;
+    } else {
+        self->unk_0x11C = 0;
+    }
+}

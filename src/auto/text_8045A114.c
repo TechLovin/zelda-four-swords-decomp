@@ -289,3 +289,4 @@ extern "C" void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, JAIA
     }
 }
 #pragma cplusplus reset
+__declspec(section ".ctors") extern void (*const fn_8045A114_reference)(void) = fn_8045A114;

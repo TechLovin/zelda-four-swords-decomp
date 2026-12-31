@@ -18,16 +18,15 @@ typedef struct JASSeqReader {
 } JASSeqReader; /* size: 0x3C */
 
 typedef struct JASTrack JASTrack;
-typedef struct JASSeqParser JASSeqParser;
 
-typedef struct JASSeqParserVtbl {
-    /* 0x00 */ void* unk_0x00[3];
-    /* 0x0C */ s32 (*parse)(JASSeqParser* parser, JASTrack* track);
-} JASSeqParserVtbl;
-
+/* JSystem's JASSeqParser */
+#pragma cplusplus on
 struct JASSeqParser {
-    /* 0x00 */ JASSeqParserVtbl* vtable;
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 parse(JASTrack* track);
 };
+#pragma cplusplus reset
+typedef struct JASSeqParser JASSeqParser;
 
 /* JSystem's JASSeqCtrl */
 typedef struct JASSeqCtrl {

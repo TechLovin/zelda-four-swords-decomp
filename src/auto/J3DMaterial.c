@@ -569,6 +569,8 @@ public:
 extern "C" {
 extern J3DDrawBuffer::DrawFunc lbl_8049A8A0[2];       /* J3DDrawBuffer::drawFuncTable */
 void fn_800BC468(J3DPacket* self, J3DPacket* packet); /* J3DPacket::addChildPacket */
+void fn_800BC764(J3DMatPacket* self, J3DPacket* packet);           /* J3DMatPacket::addShapePacket */
+bool fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other); /* J3DMatPacket::isSame */
 void* fn_800844C4(u32 size, s32 alignment);           /* operator new[] */
 void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameInit */
 u32 fn_80067334(f64 value);                           /* __cvt_fp2unsigned */
@@ -1543,10 +1545,9 @@ extern "C" void fn_800C1B0C(void) {
     for (u32 i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
             for (u32 k = 0; k < 8; k++) {
-                u32 idx = i * 32 + j * 8 + k;
-                lbl_805397B4[idx * 3 + 0] = i;
-                lbl_805397B4[idx * 3 + 1] = j;
-                lbl_805397B4[idx * 3 + 2] = k;
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 0] = i;
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 1] = j;
+                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 2] = k;
             }
         }
     }
@@ -1556,7 +1557,7 @@ extern "C" void fn_800C1B0C(void) {
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
 void fn_800C1C3C(void) {
     int i;
-    int j;
+    u32 j;
     int k;
 
     for (i = 0; i < 2; i++) {

@@ -43,3 +43,29 @@ extern const f32 lbl_8053C1F8; /* 0.0f */
 UnkScene* fn_802D6A9C(void);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80104934(UnkActor* self) {
+    self->unk_0x238 = self->unk_0x090 & 0xF;
+    self->unk_0x234 = (self->unk_0x090 >> 8) & 0xF;
+    self->unk_0x240 = lbl_8053C1F8;
+    self->unk_0x23C = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x245 = 0;
+    self->unk_0x246 = 0;
+    if (self->unk_0x234 == 2) {
+        self->unk_0x244 = 1;
+    }
+    if (fn_802D6A9C()->unk_0x131F9 != 0) {
+        self->unkVirtual_0x30(0xFF, 1);
+    }
+    if (self->unk_0x234 == 2) {
+        if (self->unkVirtual_0x34()) {
+            self->unk_0x245 = 2;
+            self->unk_0x246 = 1;
+        } else {
+            self->unk_0x246 = 2;
+        }
+    }
+}
+#pragma cplusplus reset

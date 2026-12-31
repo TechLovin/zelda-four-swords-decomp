@@ -618,10 +618,9 @@ extern "C" J3DError fn_800BC530(J3DDrawPacket* self, u32 size) {
     }
     return kJ3DError_Success;
 }
-#pragma cplusplus reset
-s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
-    s32 error;
-    J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
+
+extern "C" J3DError fn_800BC5D4(J3DDrawPacket* self, u32 size) {
+    J3DDisplayListObj* dlObj = (J3DDisplayListObj*)fn_80084370(sizeof(J3DDisplayListObj));
     if (dlObj != NULL) {
         J3DDisplayListObj_ct(dlObj);
     }
@@ -629,12 +628,13 @@ s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
     if (self->mpDisplayListObj == NULL) {
         return kJ3DError_Alloc;
     }
-    error = fn_800BC1FC(self->mpDisplayListObj, size);
-    if (error == kJ3DError_Success) {
-        return kJ3DError_Success;
+    J3DError error = fn_800BC1FC(self->mpDisplayListObj, size);
+    if (error != kJ3DError_Success) {
+        return error;
     }
-    return error;
+    return kJ3DError_Success;
 }
+#pragma cplusplus reset
 
 void fn_800BC670(J3DDrawPacket* self) {
     fn_800BC2DC(self->mpDisplayListObj);

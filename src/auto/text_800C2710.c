@@ -1054,6 +1054,14 @@ void* fn_800CE1BC(const void* base, u32 offset);                                
 J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */
 J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx);                                 /* J3DJointFactory::create */
 
+static inline JUTNameTab* J3DTextureBlock_newNameTab(const J3DTextureBlock* block) {
+    JUTNameTab* nameTab = fn_80084370(sizeof(JUTNameTab));
+    if (nameTab != NULL) {
+        nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+    }
+    return nameTab;
+}
+
 static inline J3DTexture* J3DTexture_ct(J3DTexture* self, u16 num, void* res) {
     self->vtable = lbl_8049ADC0;
     self->mNum = num;

@@ -95,7 +95,6 @@ private:
     /* 0x00 */ JSUPaneTree* mTree;
 };
 
-#define TBOX2_MOVED
 /* JGeometry::TVec2<f32> */
 struct TVec2 {
     TVec2() {}

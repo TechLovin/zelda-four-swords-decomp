@@ -507,9 +507,11 @@ void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;
 }
 
-void fn_80088F98(s32 arg0) {
-    extern s32 lbl_8053A8E8;
-    lbl_8053A8E8 = arg0;
+/* JUTSetWarningConsole */
+extern JUTConsole* lbl_8053A8E8; /* the warning console */
+
+void fn_80088F98(JUTConsole* console) {
+    lbl_8053A8E8 = console;
 }
 
 void fn_80088FA8(const char* format, ...) {

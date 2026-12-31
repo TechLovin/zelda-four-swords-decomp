@@ -5160,6 +5160,18 @@ s32 fn_800532CC(CARDControl* card, s32 result) {
     return result;
 }
 
+s32 fn_80053480(s32 chan) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    s32 result;
+    BOOL enabled = OSDisableInterrupts();
+
+    while ((result = CARDGetResultCode(chan)) == CARD_RESULT_BUSY) {
+        fn_8004613C(&card->threadQueue);
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 BOOL fn_80053518(BOOL final) {
     if (!final) {
         if (fn_800569C8(0) == CARD_RESULT_BUSY || fn_800569C8(1) == CARD_RESULT_BUSY) {
@@ -6136,9 +6148,10 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
 }
 
 void fn_8005C31C(void) {
-    u16 vNum = __GXData->vNum;
-    u32 numD = vNum * __GXData->vLim;
     u32 i;
+    u32 vNum = __GXData->vNum;
+    u32 vLim = __GXData->vLim;
+    u32 numD = vNum * vLim;
 
     GXWGFifo.u8 = 0x98;
     GXWGFifo.u16 = vNum;
@@ -6387,19 +6400,19 @@ void fn_8005D2D8(s32 chan, GXColor color) {
 
     switch (chan) {
     case GX_COLOR0:
-        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[0] & 0xFF);
+        reg = __rlwimi(GXCOLOR_AS_U32(color) & ~0xFF, __GXData->matColor[0], 0, 24, 31);
         colIdx = 0;
         break;
     case GX_COLOR1:
-        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[1] & 0xFF);
+        reg = __rlwimi(GXCOLOR_AS_U32(color) & ~0xFF, __GXData->matColor[1], 0, 24, 31);
         colIdx = 1;
         break;
     case GX_ALPHA0:
-        reg = (__GXData->matColor[0] & ~0xFF) | color.a;
+        reg = __rlwimi(__GXData->matColor[0], color.a, 0, 24, 31);
         colIdx = 0;
         break;
     case GX_ALPHA1:
-        reg = (__GXData->matColor[1] & ~0xFF) | color.a;
+        reg = __rlwimi(__GXData->matColor[1], color.a, 0, 24, 31);
         colIdx = 1;
         break;
     case GX_COLOR0A0:
@@ -6450,8 +6463,9 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
 }
 
 void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles, u32* cmpTiles) {
-    u32 texRowShift;
-    u32 texColShift;
+    s32 texRowShift;
+    s32 texColShift;
+    BOOL isTwoCmp;
 
     switch (format) {
     case 0x0:
@@ -6501,9 +6515,14 @@ void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles
     if (height == 0) {
         height = 1;
     }
-    *rowTiles = (width + (1 << texRowShift) - 1) >> texRowShift;
-    *colTiles = (height + (1 << texColShift) - 1) >> texColShift;
-    *cmpTiles = (format == 0x6 || format == 0x16) ? 2 : 1;
+    *rowTiles = (width + ((1 << texRowShift) - 1)) >> texRowShift;
+    *colTiles = (height + ((1 << texColShift) - 1)) >> texColShift;
+    isTwoCmp = format == 0x6 || format == 0x16;
+    if (isTwoCmp) {
+        *cmpTiles = 2;
+    } else {
+        *cmpTiles = 1;
+    }
 }
 
 void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,
@@ -6779,7 +6798,7 @@ void fn_8005ED30(s32 stage, s32 sel) {
 }
 
 void fn_8005ED8C(s32 stage, s32 sel) {
-    u32* Kreg = &__GXData->tevKsel[stage >> 1];
+    u32* Kreg = (u32*)((u8*)__GXData + ((stage >> 1) * 4 + 0x1B0));
 
     if (stage & 1) {
         SET_REG_FIELD(*Kreg, 5, 19, sel);
@@ -6791,8 +6810,10 @@ void fn_8005ED8C(s32 stage, s32 sel) {
 }
 
 void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel) {
-    u32* pTevReg = &__GXData->teva[stage];
+    u32* pTevReg;
 
+    pTevReg = __GXData->teva;
+    pTevReg += stage;
     SET_REG_FIELD(*pTevReg, 2, 0, rasSel);
     SET_REG_FIELD(*pTevReg, 2, 2, texSel);
     GX_WRITE_BP_REG(*pTevReg);
@@ -7054,6 +7075,35 @@ void fn_8005FEC8(const f32* mtx, u32 id, s32 type) {
     } else {
         WriteMTXPS4x2(mtx);
     }
+}
+
+void fn_8005FF7C(void) {
+    f32 sx;
+    f32 sy;
+    f32 sz;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+    f32 zmin;
+    f32 zmax;
+
+    sx = __GXData->vpWd * 0.5f;
+    sy = -__GXData->vpHt * 0.5f;
+    ox = 342.0f + (__GXData->vpLeft + __GXData->vpWd * 0.5f);
+    oy = 342.0f + (__GXData->vpTop + __GXData->vpHt * 0.5f);
+    zmin = __GXData->vpNearz * __GXData->zScale;
+    zmax = __GXData->vpFarz * __GXData->zScale;
+    sz = zmax - zmin;
+    oz = zmax + __GXData->zOffset;
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x5101A;
+    GXWGFifo.f32 = sx;
+    GXWGFifo.f32 = sy;
+    GXWGFifo.f32 = sz;
+    GXWGFifo.f32 = ox;
+    GXWGFifo.f32 = oy;
+    GXWGFifo.f32 = oz;
 }
 
 void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
@@ -7810,6 +7860,18 @@ void fn_80063F80(TRKBuffer* buffer) {
     notify.instruction = instruction;
     notify.exceptionID = (u16)gTRKCPUState.exceptionID;
     fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
+}
+
+s32 fn_80064DF0(u32* instruction, u32 address) {
+    s32 error;
+    u32 length = sizeof(*instruction);
+
+    error = fn_80064E3C(instruction, address, &length, 0, TRUE);
+    if (error == 0 && length != sizeof(*instruction)) {
+        error = DS_InvalidMemory;
+    }
+
+    return error;
 }
 
 void fn_80065E70(void);

@@ -314,3 +314,11 @@ JUTGamePad* fn_8008E328(s32 port) {
     return NULL;
 }
 
+void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
+    self->mRepeatCount = 0;
+    self->mRepeatTimer = 0;
+    self->mRepeatMask = mask;
+    self->mRepeatDelay = delay;
+    self->mRepeatRate = rate;
+}
+

@@ -57,6 +57,43 @@ s64 OSGetTime(void);
 s32 fn_803B9A94(UnkStruct_8051C1A0* self, void* entries, u32 entriesSize, void* data, u32 dataSize, s32 arg5);
 void fn_803BADAC(UnkEntry_8050EC80* entry);
 
+static inline void setSaveTime(s64 time) {
+    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].mSaveTime = time;
+}
+
 static inline UnkEntry_8050EC80* getCurrentEntry(void) {
     return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
+}
+
+void fn_803D2C9C(UnkClass_803D2C9C* self) {
+    s32 result = fn_803B9A94(&lbl_8051C1A0, self->mEntries, sizeof(self->mEntries), self->unk_0x0420,
+                             sizeof(self->unk_0x0420), 0);
+
+    if (result == 0) {
+        return;
+    }
+    if (result == 1) {
+        if (lbl_8050EC80.mCardSerial == lbl_8051C1A0.mCardSerial) {
+            fn_803BADAC(&self->mEntries[lbl_8050EC80.mIndex]);
+            getCurrentEntry()->mSaveTime = OSGetTime();
+            if (!(getCurrentEntry()->mFlags & 1)) {
+                getCurrentEntry()->mFlags |= 1;
+            }
+            if (getCurrentEntry()->unk_0x08 & 1) {
+                getCurrentEntry()->mFlags |= 2;
+            }
+            self->unk_0x0054 = 0x7E;
+            self->unk_0x2177 = 0;
+            self->unk_0x216D = 0x12;
+            self->unk_0x216E = 1;
+            lbl_80529DEC.unk_0x24C = 1;
+        } else {
+            self->unk_0x0054 = 0x7C;
+            self->unk_0x2177 = 0;
+            self->unk_0x216D = 6;
+        }
+    } else if (result == 2) {
+        self->unk_0x216C = 5;
+        self->unk_0x2175 = 1;
+    }
 }

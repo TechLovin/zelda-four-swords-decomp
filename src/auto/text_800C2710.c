@@ -3755,6 +3755,12 @@ void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;
 }
 
+void fn_800D3898(J3DTevBlock1* self) {
+    self->mTexNo[0] = 0xFFFF;
+    J3DTevStage_setStageNo(&self->mTevStage[0], 0);
+    self->mTexNoOffset = 0;
+}
+
 void fn_800D3DB4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
 }

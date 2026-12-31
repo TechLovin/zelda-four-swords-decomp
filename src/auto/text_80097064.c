@@ -1175,8 +1175,8 @@ struct J2DPrint {
 extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
                             JUTColor black, JUTColor white, bool useFontLeading);
 
-static inline void J2DPrint_initiate(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, const JUTColor& charColor,
-                                     const JUTColor& gradColor, const JUTColor& black, const JUTColor& white, bool useFontLeading) {
+static inline void J2DPrint_initiate(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+                                     JUTColor gradColor, JUTColor black, JUTColor white, bool useFontLeading) {
     fn_8009AC68(self, font, charSpacing, lineSpacing, charColor, gradColor, black, white, useFontLeading);
 }
 

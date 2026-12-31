@@ -85,6 +85,59 @@ void fn_80033058(JASRegisterParam* param) {
     }
 }
 
+u32 fn_800331CC(JASRegisterParam* param, s32 index) {
+    u32 value;
+
+    if (index < REGISTER_PARAM_MAX) {
+        return param->mRegisters[index];
+    }
+
+    value = 0;
+    switch (index) {
+    case 0x20:
+        value = ((param->mRegisters[0] & 0xFF) << 8) | (param->mRegisters[1] & 0xFF);
+        break;
+    case 0x21:
+        value = param->mRegisters[4];
+        value <<= 16;
+        value |= param->mRegisters[5];
+        break;
+    case 0x22:
+        value = (u8)(param->mRegisters[4] >> 8);
+        break;
+    case 0x23:
+        value = (u8)param->mRegisters[4];
+        break;
+    case 0x24:
+        value = (u8)(param->mRegisters[5] >> 8);
+        break;
+    case 0x25:
+        value = (u8)param->mRegisters[5];
+        break;
+    case 0x26:
+        value = param->mRegisters[6];
+        value <<= 16;
+        value |= param->mRegisters[7];
+        break;
+    case 0x27:
+        value = param->mRegisters[8];
+        value <<= 16;
+        value |= param->mRegisters[9];
+        break;
+    case 0x28:
+        value = param->mRegisters[10];
+        value <<= 16;
+        value |= param->mRegisters[11];
+        break;
+    case 0x29:
+        value = param->mRegisters[10];
+        value <<= 16;
+        value |= param->mRegisters[11];
+        break;
+    }
+    return value;
+}
+
 JASSeqCtrl* fn_800332D0(JASSeqCtrl* ctrl) {
     fn_80035F4C(&ctrl->mReader);
     ctrl->mParser = &lbl_8053A380;

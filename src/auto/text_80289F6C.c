@@ -27,70 +27,56 @@ struct UnkStruct_8053AAF8 {
     /* 0xA4 */ JKRArchive* unk_0xA4;
 };
 
+struct UnkVec2 {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+
+    void set(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+    }
+};
+
 struct UnkStruct_80289F6C {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ f32 unk_0x00C;
     /* 0x010 */ f32 unk_0x010;
     /* 0x014 */ u8 unk_0x014[0x90 - 0x14];
-    /* 0x090 */ union {
-        u32 raw;
-        struct {
-            u32 unk_0 : 10;
-            u32 unk_10 : 5;
-            u32 direction : 5; /* 0, 1: along unk_0x23C; 2, 3: along unk_0x238 */
-            u32 length : 5;    /* in tiles */
-            u32 unk_25 : 7;
-        } bits;
-    } unk_0x090;
+    /* 0x090 */ u32 unk_0x090; /* placement parameters */
     /* 0x094 */ u8 unk_0x094[0x108 - 0x94];
     /* 0x108 */ s32 unk_0x108;
     /* 0x10C */ u8 unk_0x10C[0x230 - 0x10C];
-    /* 0x230 */ f32 unk_0x230;
-    /* 0x234 */ f32 unk_0x234;
-    /* 0x238 */ f32 unk_0x238;
-    /* 0x23C */ f32 unk_0x23C;
+    /* 0x230 */ UnkVec2 unk_0x230; /* unk_0x238 in texture repeats */
+    /* 0x238 */ UnkVec2 unk_0x238; /* size */
     /* 0x240 */ ResTIMG* unk_0x240;
     /* 0x244 */ u8 unk_0x244;
+
+    /* length in tiles */
+    s32 getLength() const { return (unk_0x090 >> 7) & 0x1F; }
+    /* 0, 1: along y; 2, 3: along x */
+    s32 getDirection() const { return (unk_0x090 >> 12) & 0x1F; }
+    s32 getParam17() const { return (unk_0x090 >> 17) & 0x1F; }
 };
 
 extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const char* lbl_8053A198;
 }
-
-/* length in tiles */
-static inline s32 getLength(const UnkStruct_80289F6C* self) {
-    return (self->unk_0x090.raw >> 7) & 0x1F;
-}
-
-/* 0, 1: along unk_0x23C; 2, 3: along unk_0x238 */
-static inline s32 getDirection(const UnkStruct_80289F6C* self) {
-    return (self->unk_0x090.raw >> 12) & 0x1F;
-}
-
-static inline void setVec2(f32* vec, f32 x, f32 y) {
-    vec[0] = x;
-    vec[1] = y;
-}
-
-static inline s32 getParam17(const UnkStruct_80289F6C* self) {
-    return (self->unk_0x090.raw >> 17) & 0x1F;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
-    if (getLength(self) == 0) {
-        self->unk_0x090.raw |= 1 << 7;
+    if (self->getLength() == 0) {
+        self->unk_0x090 |= 1 << 7;
     }
-    if (getParam17(self) == 0) {
-        self->unk_0x090.raw |= 1 << 17;
+    if (self->getParam17() == 0) {
+        self->unk_0x090 |= 1 << 17;
     }
 
     self->unk_0x240 = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8053A198);
     self->unk_0x108 = 0;
 
-    switch (getDirection(self)) {
+    switch (self->getDirection()) {
     case 0:
         break;
     case 1:
@@ -103,13 +89,13 @@ extern "C" void fn_80289F6C(UnkStruct_80289F6C* self) {
         break;
     }
 
-    if (getDirection(self) < 2) {
-        setVec2(&self->unk_0x238, 0.0f, 16.0f * getLength(self));
+    if (self->getDirection() < 2) {
+        self->unk_0x238.set(0.0f, 16.0f * self->getLength());
     } else {
-        setVec2(&self->unk_0x238, 16.0f * getLength(self), 0.0f);
+        self->unk_0x238.set(16.0f * self->getLength(), 0.0f);
     }
 
-    setVec2(&self->unk_0x230, self->unk_0x238 / self->unk_0x240->width, self->unk_0x23C / self->unk_0x240->height);
+    self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
     self->unk_0x244 = 0;
 }
 #pragma cplusplus reset

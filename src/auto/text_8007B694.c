@@ -708,6 +708,18 @@ BOOL fn_8007CB98(JKRArchive* self, const char* path) {
     return found;
 }
 
+BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
+    SDIFileEntry* fileEntry = fn_8007C574(self, index);
+
+    if (fileEntry == 0) {
+        return FALSE;
+    }
+    dirEntry->mFlags = fileEntry->typeFlagsAndNameOffset >> 24;
+    dirEntry->mId = fileEntry->fileID;
+    dirEntry->mName = self->mStringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF);
+    return TRUE;
+}
+
 void fn_8007D018(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
         SDIFileEntry* fileEntry = self->mFiles;
@@ -814,6 +826,20 @@ JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     self->mIsMounted = TRUE;
     return self;
 }
+
+BOOL fn_8007DDFC(JKRArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == NULL) {
+        return FALSE;
+    }
+    if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x10)) {
+        fn_800838F4(resource, self->mHeap);
+    }
+    fileEntry->data = NULL;
+    return TRUE;
+}
+
 #pragma dont_inline reset
 
 typedef struct JKRDecomp {

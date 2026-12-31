@@ -118,6 +118,16 @@ void fn_8003A50C(AudioArcInterpreter* self) {
     self->mParsePointer = NULL;
 }
 
+void* fn_8003A528(void* self, s16 flag) {
+    if (self != NULL) {
+        ((AudioArcInterpreter*)self)->vtable = &lbl_804953C0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 BOOL fn_8003A570(AudioArcInterpreter* self, const void* data);
 
 s32 fn_8003A5DC(void) {

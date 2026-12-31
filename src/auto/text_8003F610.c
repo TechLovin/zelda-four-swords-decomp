@@ -1002,6 +1002,11 @@ extern void* __piReg;
 extern void* __cpReg;
 extern void* __peReg;
 
+extern void (*lbl_8053A6E8)(u16 token); // TokenCB
+extern void (*lbl_8053A6EC)(void);      // DrawDoneCB
+extern u8 lbl_8053A6F0;                 // DrawDone
+extern OSThreadQueue lbl_8053A6F4;      // FinishQueue
+
 #define GX_GET_PE_REG(offset) (*(volatile u16*)((volatile u16*)__peReg + (offset)))
 #define GX_SET_PE_REG(offset, val) (*(volatile u16*)((volatile u16*)__peReg + (offset)) = (val))
 
@@ -2022,10 +2027,12 @@ u16 fn_800425E0(void) {
 }
 
 __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler) {
+    __OSInterruptHandler* entry;
     __OSInterruptHandler oldHandler;
 
-    oldHandler = InterruptHandlerTable_8053A430[interrupt];
-    InterruptHandlerTable_8053A430[interrupt] = handler;
+    entry = &InterruptHandlerTable_8053A430[interrupt];
+    oldHandler = *entry;
+    *entry = handler;
     return oldHandler;
 }
 
@@ -4537,7 +4544,7 @@ u8 fn_8004F8CC(void) {
 }
 
 void fn_8004F8DC(u8 volume) {
-    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
+    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | (volume << 8);
 }
 
 u8 fn_8004F8F8(void) {

@@ -951,7 +951,7 @@ extern "C" void fn_800B60C8(J2DIndTexMtx* self, u8 index) {
     fn_8005E510(index + 1, self->mMtx, self->mScaleExp);
 }
 
-void fn_800B60F8(J2DIndTexOrder* self, u8 indStage) {
+extern "C" void fn_800B60F8(J2DIndTexOrder* self, u8 indStage) {
     fn_8005E688(indStage, self->mTexCoordID, self->mTexMapID);
 }
 

@@ -612,7 +612,75 @@ extern void* lbl_8049A8F8[]; /* J3DAnmTevRegKey vtable */
 extern void* lbl_8049A91C[]; /* J3DAnmColorFull vtable */
 extern void* lbl_8049A930[]; /* J3DAnmColor vtable */
 
+typedef struct J3DAnmTransformFull {
+    /* 0x00 */ J3DAnmTransform base;
+    /* 0x20 */ void* mAnmTable;
+} J3DAnmTransformFull; /* size = 0x24 */
+
+typedef struct J3DAnmTransformFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u8 unk_0x0E[0x6];
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mScaleOffset;
+    /* 0x1C */ u32 mRotOffset;
+    /* 0x20 */ u32 mTransOffset;
+} J3DAnmTransformFullData;
+
+typedef struct J3DAnmTransformKey {
+    /* 0x00 */ J3DAnmTransform base;
+    /* 0x20 */ s32 mDecShift;
+    /* 0x24 */ void* mAnmTable;
+} J3DAnmTransformKey; /* size = 0x28 */
+
+typedef struct J3DAnmTransformKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 mDecShift;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u8 unk_0x0E[0x6];
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mScaleOffset;
+    /* 0x1C */ u32 mRotOffset;
+    /* 0x20 */ u32 mTransOffset;
+} J3DAnmTransformKeyData;
+
+typedef struct J3DAnmColorKey {
+    /* 0x00 */ J3DAnmColor base;
+    /* 0x2C */ s16* mColorR;
+    /* 0x30 */ s16* mColorG;
+    /* 0x34 */ s16* mColorB;
+    /* 0x38 */ s16* mColorA;
+    /* 0x3C */ void* mAnmTable;
+} J3DAnmColorKey; /* size = 0x40 */
+
+typedef struct J3DAnmColorKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 unk_0x09[0x3];
+    /* 0x0C */ s16 mFrameMax;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u16 unk_0x10;
+    /* 0x12 */ u16 unk_0x12;
+    /* 0x14 */ u16 unk_0x14;
+    /* 0x16 */ u16 unk_0x16;
+    /* 0x18 */ u32 mTableOffset;
+    /* 0x1C */ u32 mUpdateMaterialIDOffset;
+    /* 0x20 */ u32 mNameTabOffset;
+    /* 0x24 */ u32 mROffset;
+    /* 0x28 */ u32 mGOffset;
+    /* 0x2C */ u32 mBOffset;
+    /* 0x30 */ u32 mAOffset;
+} J3DAnmColorKeyData;
+
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
+void* fn_800A646C(const void* base, u32 offset);
+void* fn_800A649C(const void* base, u32 offset);
+s16* fn_800A6514(const void* base, u32 offset);
+void* fn_800A6544(const void* base, u32 offset);
 void* fn_800A63F4(const void* base, u32 offset);
 J3DAnmTexPatternFullTable* fn_800A643C(const void* base, u32 offset);
 void* fn_800A6454(const void* base, u32 offset);

@@ -137,7 +137,14 @@ public:
     /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 unk_0xB2[0xB5 - 0xB2];
     /* 0xB5 */ u8 mConnected;
-    /* 0xB6 */ u8 unk_0xB6[0xDC - 0xB6];
+    /* 0xB6 */ s8 mRotateAxis; /* J2DRotateAxis */
+    /* 0xB7 */ u8 unk_0xB7;
+    /* 0xB8 */ f32 mRotateX;
+    /* 0xBC */ f32 mRotateY;
+    /* 0xC0 */ f32 mRotateZ;
+    /* 0xC4 */ f32 mRotateOffsetX;
+    /* 0xC8 */ f32 mRotateOffsetY;
+    /* 0xCC */ u8 unk_0xCC[0xDC - 0xCC];
     /* 0xDC */ JSUPaneTree mPaneTree;
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
@@ -360,10 +367,10 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
-    fn_80093C18(TBox2(x, y, x + width, y + height), color);
+    TBox2 box(x, y, x + width, y + height);
+    fn_80093C18(box, color);
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {
     J2DDefaultOrthoGraph graf;
     graf.setColor(color);

@@ -24,15 +24,23 @@ typedef struct AnimFrame {
     /* 0x2 */ s16 duration;
 } AnimFrame;
 
-typedef struct UnkActor_801334CC UnkActor_801334CC;
+#pragma cplusplus on
 
-typedef struct UnkActorVtable_801334CC {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*unk_0x34)(UnkActor_801334CC* self);
-} UnkActorVtable_801334CC;
+class UnkActor_801334CC {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual u8 unkVirtual_0x34();
 
-struct UnkActor_801334CC {
-    /* 0x000 */ UnkActorVtable_801334CC* vtable;
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;

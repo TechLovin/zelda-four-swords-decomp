@@ -54,3 +54,4 @@ void fn_800E2998(void) {
     lbl_8049BBB0[2] = lbl_8049BB98;
     lbl_8049BBB0[3] = lbl_8049BBA4;
 }
+__declspec(section ".ctors") extern void (*const fn_800E2998_reference)(void) = fn_800E2998;

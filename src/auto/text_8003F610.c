@@ -159,19 +159,38 @@ struct OSThread {
     /* 0x300 */ OSThread* linkActivePrev;
     /* 0x304 */ u8* stackBase;
     /* 0x308 */ u32* stackEnd;
-};
+    /* 0x30C */ s32 error;
+    /* 0x310 */ void* specific[2];
+}; // size 0x318
 
 #define __OSCurrentThread (*(OSThread**)0x800000E4)
 #define __OSActiveThreadQueue (*(OSThreadQueue*)0x800000DC)
 
+#define OS_THREAD_STACK_MAGIC 0xDEADBABE
+#define OS_PRIORITY_MIN 0
+#define OS_PRIORITY_MAX 31
+
+typedef void (*OSSwitchThreadCallback)(OSThread* from, OSThread* to);
+
+// OSThread.c's .bss, addressed from its first symbol
+typedef struct OSThreadBss {
+    /* 0x000 */ OSThreadQueue RunQueue[32];
+    /* 0x100 */ OSThread IdleThread;
+    /* 0x418 */ OSThread DefaultThread;
+    /* 0x730 */ OSContext IdleContext;
+} OSThreadBss;
+
 extern volatile u32 RunQueueBits_8053A488;
 extern volatile BOOL RunQueueHint_8053A48C;
-extern OSThreadQueue RunQueue_804B4E18[32];
+extern OSThreadBss RunQueue_804B4E18;
+extern OSSwitchThreadCallback SwitchThreadCallback_80539C20;
+extern u8 _stack_addr[];
+extern u8 _stack_end[];
 
 static inline void SetRun(OSThread* thread) {
     OSThread* prev;
 
-    thread->queue = &RunQueue_804B4E18[thread->priority];
+    thread->queue = &RunQueue_804B4E18.RunQueue[thread->priority];
     prev = thread->queue->tail;
     if (prev == NULL) {
         thread->queue->head = thread;
@@ -6627,7 +6646,6 @@ s32 fn_80053330(s32 chan, s32* byteNotUsed, s32* filesNotUsed) {
     s32 result;
     u16* fat;
     CARDDir* dir;
-    CARDDir* ent;
     u16 fileNo;
 
     result = fn_80053214(chan, &card);
@@ -6638,7 +6656,7 @@ s32 fn_80053330(s32 chan, s32* byteNotUsed, s32* filesNotUsed) {
     fat = fn_80054A48(card);
     dir = fn_80054DB0(card);
     if (fat == NULL || dir == NULL) {
-        return fn_800532CC(card, CARD_RESULT_BROKEN);
+        return CARDPutControlBlock(card, CARD_RESULT_BROKEN);
     }
 
     if (byteNotUsed != NULL) {
@@ -6647,15 +6665,14 @@ s32 fn_80053330(s32 chan, s32* byteNotUsed, s32* filesNotUsed) {
 
     if (filesNotUsed != NULL) {
         *filesNotUsed = 0;
-        for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++) {
-            ent = &dir[fileNo];
-            if (ent->fileName[0] == 0xFF) {
+        for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++, dir++) {
+            if (dir->fileName[0] == 0xFF) {
                 ++*filesNotUsed;
             }
         }
     }
 
-    return fn_800532CC(card, CARD_RESULT_READY);
+    return CARDPutControlBlock(card, CARD_RESULT_READY);
 }
 
 s32 fn_80053480(s32 chan) {
@@ -8797,6 +8814,84 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
         GX_WRITE_XF_REG(17, reg);
     }
     __GXData->bpSent = 1;
+}
+
+u32 fn_8005D4BC(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLOD) {
+    u32 tileShiftX;
+    u32 tileShiftY;
+    u32 tileBytes;
+    u32 bufferSize;
+    u32 nx;
+    u32 ny;
+    u32 level;
+
+    switch (format) {
+    case 0x0:
+    case GX_TF_C4:
+    case 0xE:
+    case 0x20:
+    case 0x30:
+        tileShiftX = 3;
+        tileShiftY = 3;
+        break;
+    case 0x1:
+    case 0x2:
+    case GX_TF_C8:
+    case GX_TF_Z8:
+    case 0x22:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+    case 0x2A:
+    case 0x39:
+    case 0x3A:
+        tileShiftX = 3;
+        tileShiftY = 2;
+        break;
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case GX_TF_RGBA8:
+    case GX_TF_C14X2:
+    case GX_TF_Z16:
+    case GX_TF_Z24X8:
+    case 0x23:
+    case 0x2B:
+    case 0x2C:
+    case 0x3C:
+        tileShiftX = 2;
+        tileShiftY = 2;
+        break;
+    default:
+        tileShiftX = tileShiftY = 0;
+        break;
+    }
+
+    if (format == GX_TF_RGBA8 || format == GX_TF_Z24X8) {
+        tileBytes = 64;
+    } else {
+        tileBytes = 32;
+    }
+
+    if (mipmap == 1) {
+        bufferSize = 0;
+        for (level = 0; level < maxLOD; level++) {
+            nx = (width + (1 << tileShiftX) - 1) >> tileShiftX;
+            ny = (height + (1 << tileShiftY) - 1) >> tileShiftY;
+            bufferSize += tileBytes * (nx * ny);
+            if (width == 1 && height == 1) {
+                break;
+            }
+            width = (width > 1) ? width >> 1 : 1;
+            height = (height > 1) ? height >> 1 : 1;
+        }
+    } else {
+        nx = (width + (1 << tileShiftX) - 1) >> tileShiftX;
+        ny = (height + (1 << tileShiftY) - 1) >> tileShiftY;
+        bufferSize = tileBytes * (nx * ny);
+    }
+
+    return bufferSize;
 }
 
 void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles, u32* cmpTiles) {

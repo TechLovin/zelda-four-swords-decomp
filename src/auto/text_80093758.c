@@ -375,11 +375,11 @@ void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* G
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {
-        if (static_cast<JSUPtrLink*>(this) != 0) {
-            fn_80086E44(this, 0);
+        if (&mObject != 0) {
+            fn_80086E44((JSUPtrLink*)&mObject, 0);
         }
-        if (static_cast<JSUPtrList*>(this) != 0) {
-            fn_80086EDC(this, 0);
+        if (&mHead != 0) {
+            fn_80086EDC((JSUPtrList*)&mHead, 0);
         }
     }
 }

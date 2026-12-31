@@ -83,6 +83,11 @@ typedef struct GXColorS10 {
 struct J3DGXColorS10 : public GXColorS10 {
     J3DGXColorS10() {}
     J3DGXColorS10(GXColorS10 color) : GXColorS10(color) {}
+    J3DGXColorS10& operator=(const GXColorS10& color) {
+        ((u32*)this)[0] = ((const u32*)&color)[0];
+        ((u32*)this)[1] = ((const u32*)&color)[1];
+        return *this;
+    }
 };
 #pragma cplusplus reset
 
@@ -3374,16 +3379,14 @@ extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
 }
 
 extern "C" void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]); /* J3DGetTranslateRotateMtx */
-extern "C" void fn_800C8800(const J3DTransformInfo* info) {
-    f32 x = info->mTranslate.x * lbl_80536E24.x;
-    f32 y = info->mTranslate.y * lbl_80536E24.y;
-    f32 z = info->mTranslate.z * lbl_80536E24.z;
+extern "C" void fn_800C8800(const J3DTransformInfo* __restrict info) {
     J3DJoint* joint = lbl_8053A9EC;
     J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
     u16 jntNo = joint->mJntNo;
     f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
 
-    fn_800BBB8C(info->mRotation[0], info->mRotation[1], info->mRotation[2], x, y, z, anmMtx);
+    fn_800BBB8C(info->mRotation[0], info->mRotation[1], info->mRotation[2], info->mTranslate.x * lbl_80536E24.x,
+                info->mTranslate.y * lbl_80536E24.y, info->mTranslate.z * lbl_80536E24.z, anmMtx);
     fn_800468F8(lbl_80536DF4, anmMtx, lbl_80536DF4);
     lbl_80536E24.x *= info->mScale.x;
     lbl_80536E24.y *= info->mScale.y;
@@ -3549,7 +3552,7 @@ void* fn_800CA644(void* self, s16 flag) {
 extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no);
 extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
     J3DTexCoord coord[8];
-    u8 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+    u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
 
     for (u8 i = 0; i < texGenNum; i++) {
         coord[i] = fn_800CB194(self, idx, i);

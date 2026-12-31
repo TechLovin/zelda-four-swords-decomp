@@ -4428,7 +4428,7 @@ extern "C" const char* fn_80078744(TSequenceProcessor* self) {
 }
 
 #pragma cplusplus on
-extern "C" const char* fn_800787A8(const TSequenceProcessor* self, u32 index) {
+extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index) {
     const TResource* resource = self->getResourceCache();
 
     return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,

@@ -165,7 +165,23 @@ struct JAISoundID {
     /* 0x00 */ u32 mId;
 }; // size 0x4
 
-extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
+struct JAISoundHandle;
+
+struct JAISoundInfo;
+extern "C" JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+
+struct JAISoundInfo {
+    static JAISoundInfo* getInstance() { return lbl_8053A294; }
+
+    /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
+};
+
+extern "C" {
+bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
+s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos);     /* JAISeMgr::startSound */
+s32 fn_80024DEC(JAISeqMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos);    /* JAISeqMgr::startSound */
+s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos); /* JAIStreamMgr::startSound */
+}
 
 /* Whether loading the sequence failed; its block is free to use again. */
 static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {

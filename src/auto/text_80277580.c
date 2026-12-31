@@ -23,3 +23,15 @@ typedef struct UnkActor_80277580 {
     /* 0x137C */ UnkChild_80277580* unk_0x137C;
     /* 0x1380 */ UnkChild_80277580* unk_0x1380;
 } UnkActor_80277580;
+
+void fn_80277580(UnkActor_80277580* self) {
+    if (self->unk_0x1248 != 4) {
+        self->unk_0x45C = 0;
+        self->unk_0x3FA = 7;
+    } else if (self->unk_0x439 >= 7) {
+        self->unk_0x3FA = 7;
+    } else {
+        self->unk_0x3FA = self->unk_0x439;
+    }
+    self->unk_0x458 = 0;
+}

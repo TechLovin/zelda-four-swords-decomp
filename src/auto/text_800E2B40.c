@@ -95,6 +95,11 @@ u32 fn_800E309C(J3DModelLoader* self, const J3DJointBlock* block) {
     return size;
 }
 
+u32 fn_800E30C8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
+    self->mEnvelopeSize = block->mWEvlpMtxNum;
+    return 0;
+}
+
 u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
     s32 size = 0;
     J3DShapeFactory factory;

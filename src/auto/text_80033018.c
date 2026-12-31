@@ -1,2 +1,42 @@
 /* Functions from 0x80033018 to 0x8003363C, found by decomp-toolkit. */
 #include "common.h"
+
+#define REGISTER_PARAM_MAX 14
+
+/* JSystem's JASRegisterParam */
+typedef struct JASRegisterParam {
+    /* 0x00 */ u16 mRegisters[REGISTER_PARAM_MAX];
+} JASRegisterParam; /* size: 0x1C */
+
+/* JSystem's JASSeqReader */
+typedef struct JASSeqReader {
+    /* 0x00 */ u8* mBase;
+    /* 0x04 */ u8* mCurPos;
+    /* 0x08 */ u32 mStackDepth;
+    /* 0x0C */ u8* mReturnAddr[8];
+    /* 0x2C */ u16 mLoopTimer[8];
+} JASSeqReader; /* size: 0x3C */
+
+typedef struct JASSeqParser {
+    /* 0x00 */ void* vtable;
+} JASSeqParser;
+
+/* JSystem's JASSeqCtrl */
+typedef struct JASSeqCtrl {
+    /* 0x00 */ JASSeqReader mReader;
+    /* 0x3C */ JASSeqParser* mParser;
+    /* 0x40 */ s32 mWaitTimer;
+    /* 0x44 */ u32 unk_0x44;
+    /* 0x48 */ u32 unk_0x48;
+    /* 0x4C */ u16 unk_0x4C;
+    /* 0x4E */ u16 unk_0x4E;
+    /* 0x50 */ u8 unk_0x50;
+    /* 0x51 */ u8 unk_0x51;
+    /* 0x54 */ u32 unk_0x54;
+    /* 0x58 */ u32 unk_0x58;
+} JASSeqCtrl; /* size: 0x5C */
+
+extern JASSeqParser lbl_8053A380;
+
+void fn_80035F4C(JASSeqReader* reader);
+void fn_80035FA0(JASSeqReader* reader, void* base);

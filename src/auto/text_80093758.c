@@ -14,7 +14,13 @@ class J2DPane;
 struct J2DAnmTransform;
 struct J2DAnmVisibilityFull;
 struct J2DAnmVtxColor;
+struct JSUPtrLink;
 struct JSUPtrList;
+
+extern "C" {
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
+void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate */
+}
 
 struct JSUPtrLink {
     /* 0x00 */ void* mObject;

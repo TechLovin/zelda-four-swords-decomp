@@ -2244,6 +2244,15 @@ extern "C" void fn_800B0DAC(J2DColorChan* colorChan, J2DMaterialFactory* factory
     }
 }
 
+extern "C" u8 fn_800B0E00(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTexGenNumIdx != 0xFF) {
+        return factory->mpTexGenNum[initData->mTexGenNumIdx];
+    }
+    return 0;
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

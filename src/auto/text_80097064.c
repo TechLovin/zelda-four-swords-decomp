@@ -90,6 +90,10 @@ void fn_80097128(void) {
 
 }
 
+s32 fn_800977E4(void) {
+    return 0;
+}
+
 void fn_800977EC(void) {
 
 }
@@ -159,8 +163,9 @@ public:
     }
 };
 
-extern "C" void fn_800A52A4(J3DAnmKeyLoader* self) {
+extern "C" J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
     ((J3DAnmKeyLoaderBase*)self)->init();
+    return self;
 }
 #pragma cplusplus reset
 

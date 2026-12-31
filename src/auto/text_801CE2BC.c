@@ -41,31 +41,23 @@ public:
     /* 0x84 */ virtual void unkVirtual_0x84();
     /* 0x88 */ virtual void unkVirtual_0x88();
     /* 0x8C */ virtual void unkVirtual_0x8C();
-    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x90 */ virtual void unkVirtual_0x90(s32 arg0);
     /* 0x94 */ virtual void unkVirtual_0x94();
 };
 
 class UnkActor : public UnkActorBase {
 public:
-    void addCount(s32 amount) {
-        unk_0x24C += amount;
-        if (unk_0x24C < 0) {
-            unk_0x24C = 0;
-        }
-        unkVirtual_0x90();
-    }
-
     /* 0x004 */ u8 unk_0x4[0x24C - 0x4];
     /* 0x24C */ s32 unk_0x24C;
 };
 
-extern "C" void fn_801CE2BC(UnkActor* self) {
+extern "C" void fn_801CE2BC(UnkActor* self, s32 arg1) {
     self->unk_0x24C++;
     if (self->unk_0x24C < 0) {
         self->unk_0x24C = 0;
     }
 
-    self->unkVirtual_0x90();
+    self->unkVirtual_0x90(arg1);
     self->unkVirtual_0x94();
 }
 #pragma cplusplus reset

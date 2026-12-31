@@ -124,6 +124,10 @@ void fn_8008EEA4(JUTProcBar* self) {
     fn_800906EC(self);
 }
 
+u16 fn_80091A7C(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
     s32 hi = JSUHiByte(chr);

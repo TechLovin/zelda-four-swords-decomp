@@ -1675,7 +1675,6 @@ void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     }
     ptcl->mPrmColorAlphaAnm = (u8)alpha;
 }
-
 void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;

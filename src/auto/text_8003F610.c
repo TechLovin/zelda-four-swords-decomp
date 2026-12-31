@@ -54,6 +54,96 @@ s32 fn_80040B80(s32 heap) {
     return prev;
 }
 
+void* fn_80040B90(void* arenaStart, void* arenaEnd, s32 maxHeaps) {
+    u32 arraySize = maxHeaps * sizeof(HeapDesc);
+    s32 i;
+
+    lbl_8053A418 = arenaStart;
+    lbl_8053A41C = maxHeaps;
+
+    for (i = 0; i < lbl_8053A41C; i++) {
+        HeapDesc* hd = &lbl_8053A418[i];
+
+        hd->size = -1;
+        hd->free = hd->allocated = NULL;
+    }
+
+    lbl_8053A424 = (void*)ROUND_DOWN_32(arenaEnd);
+    lbl_80539C00 = -1;
+    lbl_8053A420 = (void*)ROUND_UP_32((u8*)lbl_8053A418 + arraySize);
+    return lbl_8053A420;
+}
+
+s32 fn_80040C00(void* start, void* end) {
+    s32 heap;
+    Cell* cell = (Cell*)ROUND_UP_32(start);
+
+    end = (void*)ROUND_DOWN_32(end);
+    for (heap = 0; heap < lbl_8053A41C; heap++) {
+        HeapDesc* hd = &lbl_8053A418[heap];
+
+        if (hd->size < 0) {
+            hd->size = (u8*)end - (u8*)cell;
+            cell->prev = NULL;
+            cell->next = NULL;
+            cell->size = hd->size;
+            hd->free = cell;
+            hd->allocated = NULL;
+            return heap;
+        }
+    }
+    return -1;
+}
+
+// Dolphin SDK OSMutex.c
+typedef struct OSThread OSThread;
+typedef struct OSMutex OSMutex;
+
+typedef struct OSThreadQueue {
+    OSThread* head;
+    OSThread* tail;
+} OSThreadQueue;
+
+typedef struct OSMutexLink {
+    OSMutex* next;
+    OSMutex* prev;
+} OSMutexLink;
+
+typedef struct OSMutexQueue {
+    OSMutex* head;
+    OSMutex* tail;
+} OSMutexQueue;
+
+struct OSMutex {
+    OSThreadQueue queue;
+    OSThread* thread;
+    s32 count;
+    OSMutexLink link;
+};
+
+typedef struct OSCond {
+    OSThreadQueue queue;
+} OSCond;
+
+struct OSThread {
+    u8 unk_0x0[0x2D0];
+    s32 priority;
+    s32 base;
+    u8 unk_0x2D8[0x1C];
+    OSMutexQueue queueMutex;
+};
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+extern s32 OSDisableScheduler(void);
+extern s32 OSEnableScheduler(void);
+extern void OSInitThreadQueue(OSThreadQueue* queue);
+extern void fn_80043568(OSMutex* mutex);       // OSLockMutex
+extern OSThread* fn_80045214(void);            // OSGetCurrentThread
+extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
+extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
+extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
+
 void fn_800450A8(void) {
 
 }

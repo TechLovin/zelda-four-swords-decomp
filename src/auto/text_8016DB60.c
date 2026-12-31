@@ -70,3 +70,31 @@ static inline bool isRemapped(void) {
     return isRemapMode(lbl_8053AAF8);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8016DB60(UnkStruct_8016DB60* self) {
+    if (isRemapped()) {
+        fn_8016D33C(self);
+        fn_8016D2E0(self);
+        fn_8016D284(self);
+        fn_8016CB14(self);
+        fn_8016C2FC(self);
+        fn_8016B910(self);
+        fn_8016B8AC(self);
+        fn_8016B4D4(self);
+        fn_8016B248(self);
+        fn_8016B0B0(self);
+        fn_8016ACCC(self);
+        fn_8016AD28(self);
+        fn_8016AC70(self);
+        fn_8016AC14(self);
+        fn_8016B054(self);
+        fn_8016ABB8(self);
+        fn_8016AB5C(self);
+        fn_8016AAA4(self);
+        fn_8016A9EC(self);
+        fn_8016AB00(self);
+        fn_8016AA48(self);
+    }
+}
+#pragma cplusplus reset

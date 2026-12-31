@@ -22,16 +22,16 @@ static inline s32 getLayerIndex(s32 layer) {
     return layer < 8 ? 0 : layer - 7;
 }
 
-static inline u16* getTileIndex(s32 layerIndex, s32 i) {
-    return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[0][layerIndex * 64 + i];
+static inline u16 getTileIndex(UnkStruct_8053AAF8_04_0C* self, s32 layerIndex, s32 i) {
+    return self->unk_0x2948[layerIndex][i];
 }
 
 s32 fn_802D4C10(void* self, s32 layer, u16 index) {
-    s32 layerIndex = getLayerIndex(layer);
+    s32 layerIndex = layer < 8 ? 0 : layer - 7;
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        if (index == *getTileIndex(layerIndex, i)) {
+        if (index == lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[0][layerIndex * 64 + i]) {
             return i;
         }
     }

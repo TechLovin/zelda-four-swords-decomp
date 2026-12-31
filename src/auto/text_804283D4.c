@@ -95,12 +95,30 @@ typedef struct THPFrameCompInfo {
     /* 0x4 */ u8 mFrameComp[16];
 } THPFrameCompInfo; // size 0x14
 
+typedef struct THPVideoInfo {
+    /* 0x0 */ u32 mXSize;
+    /* 0x4 */ u32 mYSize;
+    /* 0x8 */ u32 mVideoType;
+} THPVideoInfo; // size 0xC
+
+typedef struct THPAudioInfo {
+    /* 0x0 */ u32 mSndChannels;
+    /* 0x4 */ u32 mSndFrequency;
+    /* 0x8 */ u32 mSndNumSamples;
+    /* 0xC */ u32 mSndNumTracks;
+} THPAudioInfo; // size 0x10
+
 typedef struct THPPlayer {
     /* 0x00 */ u8 unk_0x00[0x50];
     /* 0x50 */ u32 mNumFrames;
     /* 0x54 */ u8 unk_0x54[0x18];
     /* 0x6C */ THPFrameCompInfo mCompInfo;
-    /* 0x80 */ u8 unk_0x80[0x23];
+    /* 0x80 */ THPVideoInfo mVideoInfo;
+    /* 0x8C */ THPAudioInfo mAudioInfo;
+    /* 0x9C */ void* mThpWork;
+    /* 0xA0 */ u8 mOpen;
+    /* 0xA1 */ u8 mState;
+    /* 0xA2 */ u8 mInternalState;
     /* 0xA3 */ u8 mPlayFlag;
     /* 0xA4 */ u8 mAudioExist;
     /* 0xA5 */ u8 unk_0xA5[0xF];

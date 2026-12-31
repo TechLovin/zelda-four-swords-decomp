@@ -15,7 +15,6 @@ typedef struct UnkPlayerManager {
 } UnkPlayerManager;
 
 extern UnkPlayerManager* lbl_8053AC90;
-s32 fn_8024B108(UnkPlayer* player);
 
 static inline u8 isPlayerActive(s32 index) {
     if (lbl_8053AC90 == NULL) {
@@ -33,3 +32,12 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+s32 fn_8022DE10(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return fn_8024B108(lbl_8053AC90->unk_0x4[index]);
+    }
+    return 0;
+}

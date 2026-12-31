@@ -1136,7 +1136,8 @@ typedef struct J2DAnmTextureSRTKey {
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u8 unk_0x10[0x4];
     /* 0x14 */ u16 mTrackNum; // three tracks per material
-    /* 0x16 */ u8 unk_0x16[0x1E];
+    /* 0x16 */ u8 unk_0x16[0x1A];
+    /* 0x30 */ u8* mUpdateTexMtxID;
     /* 0x34 */ u16* mUpdateMaterialID;
     /* 0x38 */ JUTNameTab mUpdateMaterialName;
     /* 0x48 */ u8 unk_0x48[0x28];

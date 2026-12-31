@@ -120,6 +120,10 @@ s32 fn_8003A5DC(void) {
     return 0;
 }
 
+/* From fn_8003AA08 on: the loader class derived from AudioArcInterpreter, a separate original file
+ * (it calls the interpreter's small functions). Drop the pragma once the file is split there. */
+#pragma dont_inline on
+
 BOOL fn_8003AA54(AudioArcInterpreter* self, const void* data) {
     return fn_8003A570(self, data);
 }

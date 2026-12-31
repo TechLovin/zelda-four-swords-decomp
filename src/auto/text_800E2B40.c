@@ -822,10 +822,11 @@ J3DJointTree* fn_800E34CC(J3DJointTree* self) {
 
 void fn_800E36AC(J3DJointTree* self) {
     s32 wEvlpMtxNum = self->mWEvlpMtxNum;
-    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
     u16* mixMtxIndex = self->mWEvlpMixMtxIndex;
     f32* mixWeight = self->mWEvlpMixWeight;
     u16* importantMtxIdx = self->mWEvlpImportantMtxIdx;
+    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
+    s32 mixIdx = 0;
     u16 i;
     s32 j;
 
@@ -840,12 +841,11 @@ void fn_800E36AC(J3DJointTree* self) {
         s32 k;
 
         for (k = 0; k < mixNum; k++) {
-            if (weight < *mixWeight) {
-                weight = *mixWeight;
-                idx = *mixMtxIndex;
+            if (weight < mixWeight[mixIdx]) {
+                weight = mixWeight[mixIdx];
+                idx = mixMtxIndex[mixIdx];
             }
-            mixWeight++;
-            mixMtxIndex++;
+            mixIdx++;
         }
 
         importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
@@ -1078,6 +1078,8 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
     }
     return 0;
 }
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma push
 #pragma use_lmw_stmw on

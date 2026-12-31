@@ -215,6 +215,48 @@ typedef struct J3DNBTScale : public J3DNBTScaleInfo {
 
 extern const J3DNBTScaleInfo lbl_8046353C; /* j3dDefaultNBTScaleInfo */
 
+static inline u16 calcAlphaCmpID(s32 comp0, s32 op, s32 comp1) {
+    return (comp0 << 5) + (op << 3) + comp1;
+}
+
+#pragma cplusplus on
+typedef struct J3DAlphaCompInfo {
+    /* 0x0 */ u8 mComp0;
+    /* 0x1 */ u8 mRef0;
+    /* 0x2 */ u8 mOp;
+    /* 0x3 */ u8 mComp1;
+    /* 0x4 */ u8 mRef1;
+    /* 0x5 */ u8 unk_0x5[3];
+} J3DAlphaCompInfo; /* size = 0x8 */
+
+typedef struct J3DAlphaComp {
+    J3DAlphaComp() : mID(0xFFFF), mRef0(0), mRef1(0) {}
+    J3DAlphaComp(const J3DAlphaCompInfo& info) {
+        mID = calcAlphaCmpID(info.mComp0, info.mOp, info.mComp1);
+        mRef0 = info.mRef0;
+        mRef1 = info.mRef1;
+    }
+
+    /* 0x0 */ u16 mID;
+    /* 0x2 */ u8 mRef0;
+    /* 0x3 */ u8 mRef1;
+} J3DAlphaComp; /* size = 0x4 */
+
+typedef struct J3DBlendInfo {
+    /* 0x0 */ u8 mType;
+    /* 0x1 */ u8 mSrcFactor;
+    /* 0x2 */ u8 mDstFactor;
+    /* 0x3 */ u8 mOp;
+} J3DBlendInfo; /* size = 0x4 */
+
+typedef struct J3DBlend : public J3DBlendInfo {
+    J3DBlend() {}
+    J3DBlend(const J3DBlendInfo& info) : J3DBlendInfo(info) {}
+} J3DBlend; /* size = 0x4 */
+#pragma cplusplus reset
+
+extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
+
 typedef struct J3DMaterialFactory_v21 {
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData_v21* mpMaterialInitData;

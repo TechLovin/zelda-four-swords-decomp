@@ -11,7 +11,7 @@ typedef struct UnkStruct_8053ADA0 {
 
 typedef struct UnkStruct_8053ADA8 {
     /* 0x000 */ u8 unk_0x000[0x294];
-    /* 0x294 */ u8 unk_0x294;
+    /* 0x294 */ s8 unk_0x294;
 } UnkStruct_8053ADA8;
 
 typedef struct UnkStruct_8053ADB8 {

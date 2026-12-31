@@ -921,7 +921,10 @@ typedef struct GXData {
     /* 0x4D0 */ u8 unk_0x4D0[0x4];
     /* 0x4D4 */ u8 hasNrms;
     /* 0x4D5 */ u8 hasBiNrms;
-    /* 0x4D6 */ u8 unk_0x4D6[0x514 - 0x4D6];
+    /* 0x4D6 */ u8 unk_0x4D6[0x4D8 - 0x4D6];
+    /* 0x4D8 */ s32 projType;
+    /* 0x4DC */ f32 projMtx[6];
+    /* 0x4F4 */ u8 unk_0x4F4[0x514 - 0x4F4];
     /* 0x514 */ u32 tImage0[8];
     /* 0x534 */ u32 tMode0[8];
     /* 0x554 */ u8 unk_0x554[0x5AB - 0x554];
@@ -6222,18 +6225,20 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
     u32 scis0 = __GXData->suScis0;
     u32 scis1 = __GXData->suScis1;
+    u32 lf = GET_REG_FIELD(scis0, 11, 12);
+    u32 tp = GET_REG_FIELD(scis0, 11, 0);
 
-    *left = GET_REG_FIELD(scis0, 11, 12) - 342;
-    *top = GET_REG_FIELD(scis0, 11, 0) - 342;
-    *width = GET_REG_FIELD(scis1, 11, 12) - GET_REG_FIELD(scis0, 11, 12) + 1;
-    *height = GET_REG_FIELD(scis1, 11, 0) - GET_REG_FIELD(scis0, 11, 0) + 1;
+    *left = lf - 342;
+    *top = tp - 342;
+    *width = GET_REG_FIELD(scis1, 11, 12) - lf + 1;
+    *height = GET_REG_FIELD(scis1, 11, 0) - tp + 1;
 }
 
 void fn_80060180(s32 xOffset, s32 yOffset) {
     u32 reg = 0;
 
-    SET_REG_FIELD(reg, 10, 0, (u32)(xOffset + 342) >> 1);
-    SET_REG_FIELD(reg, 10, 10, (u32)(yOffset + 342) >> 1);
+    reg = (reg & ~0x3FF) | (((u32)(xOffset + 342) >> 1) & 0x3FF);
+    reg = (reg & ~0xFFC00) | ((((u32)(yOffset + 342) >> 1) << 10) & 0xFFC00);
     SET_REG_FIELD(reg, 8, 24, 0x59);
     GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
@@ -6923,6 +6928,10 @@ void EnableMetroTRKInterrupts(void) {
 
 void TRKUARTInterruptHandler(void) {
 
+}
+
+void TRK_board_display(char* str) {
+    OSReport("%s\n", str);
 }
 
 s32 fn_80065DC8(const void* bytes, u32 length) {

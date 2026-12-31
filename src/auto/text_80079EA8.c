@@ -495,7 +495,6 @@ u32 fn_8007AAF8(JKRAramArchive* self, const void* resource) {
     ((JKRArchive*)self)->setExpandSize((SDIFileEntry*)fileEntry, expandSize);
     return expandSize;
 }
-#pragma use_lmw_stmw on
 JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSize, u8 groupID, u8 isTempMemory) {
     *(void**)self = lbl_80498C00;
     fn_80086E2C(&self->mBlockLink, self);

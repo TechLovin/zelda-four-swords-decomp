@@ -111,6 +111,16 @@ void fn_80024A00(void);
 JAITempoMgr* fn_80024A04(JAISeq* self);
 }
 
+JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
+    if (self != NULL) {
+        OSRestoreInterrupts(self->mInterruptState);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_8002488C(void) {
     return 32;
 }

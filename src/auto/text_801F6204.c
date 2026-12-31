@@ -14,3 +14,34 @@ typedef struct UnkTable {
 void fn_801F6204(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x305C) = arg1;
 }
+
+u32 fn_801F620C(UnkTable* self, u32 rowKey, u32 columnKey) {
+    u32 value = 0;
+    u32* columnKeys = self->columnKeys;
+    int column;
+    int row;
+
+    for (column = 0; column < self->columnCount; column++) {
+        if (columnKey == columnKeys[column]) {
+            break;
+        }
+    }
+
+    if (column < self->columnCount) {
+        u32* rowKeys = self->rowKeys;
+
+        for (row = 0; row < self->rowCount; row++) {
+            if (rowKey == rowKeys[row]) {
+                value = self->values[column + row * self->columnCount];
+                break;
+            }
+        }
+
+        if (row == self->rowCount) {
+            value = self->values[column];
+        }
+    }
+
+    return value;
+}
+

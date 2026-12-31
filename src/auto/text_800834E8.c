@@ -204,7 +204,6 @@ u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrLi
 
 void dtor_80084580(void* ptr);
 void fn_800845C8(void);
-u8 fn_800845CC(JKRHeap* self, const JKRHeapState* a, const JKRHeapState* b);
 void fn_800845E4(void);
 JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
 JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag);

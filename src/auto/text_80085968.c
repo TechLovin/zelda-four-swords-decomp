@@ -173,6 +173,21 @@ s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {
     return fn_800861C4(self, count);
 }
 
+void fn_800863C0(JKRUnitHeap* self, void* ptr) {
+    s32 index = fn_8008668C(self, ptr);
+
+    if (index >= 0) {
+        u8* bitmap = self->mBitmap;
+        s32 byte = index / 8;
+        u8 used = bitmap[byte];
+
+        bitmap[byte] = used & (lbl_8053B770[index & 7] ^ 0xFF);
+        if (used != bitmap[byte]) {
+            self->mFreeSize += self->mUnitSize;
+        }
+    }
+}
+
 void fn_8008657C(void) {
 
 }

@@ -103,3 +103,12 @@ public:
     /* 0x1224 */ s32 mTurn;
 };
 
+extern "C" s32 fn_8023FFC4(UnkPlayer* self) {
+    if (self->isInactive()) {
+        return fn_80236630(fn_8022EA0C(self->mIndex));
+    }
+    if (self->unk_0xBE8) {
+        return self->unk_0xBE4;
+    }
+    return 0;
+}

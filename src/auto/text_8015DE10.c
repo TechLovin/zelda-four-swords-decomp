@@ -81,13 +81,8 @@ extern "C" void fn_8015DE10(UnkStruct_8015DE10* arg0) {
         drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), lbl_8053D590);
     }
 
-    if (arg0->unk_0x240 != 0 && (arg0->unk_0x094 == 4 || arg0->unk_0x094 == 5)) {
-        f32 size = lbl_8053D594;
-
-        if (arg0->unk_0x094 == 5) {
-            size = lbl_8053D598;
-        }
-        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, JUTColor(0, 0, 0, 0x80), size);
+    if (arg0->unk_0x240 != 0) {
+        drawStateShadow(arg0);
     }
 }
 #pragma cplusplus reset

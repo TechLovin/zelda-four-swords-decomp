@@ -128,6 +128,10 @@ extern "C" bool fn_80031C30(JASAramStream* self) {
     return fn_80042F1C(&self->mCommandQueue, (OSMessage)0, 0) != FALSE;
 }
 
+extern "C" bool fn_80031C64(JASAramStream* self, u16 releaseTime) {
+    return fn_80042F1C(&self->mCommandQueue, (OSMessage)(releaseTime << 16 | 1), 0) != FALSE;
+}
+
 extern "C" bool fn_80031C9C(JASAramStream* self, bool pause) {
     OSMessage message;
 

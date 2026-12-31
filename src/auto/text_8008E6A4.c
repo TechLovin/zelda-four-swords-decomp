@@ -1,5 +1,23 @@
 /* Functions from 0x8008E6A4 to 0x80093598, found by decomp-toolkit. */
 #include "common.h"
+typedef struct CButton {
+    /* 0x00 */ u32 mButton;
+    /* 0x04 */ u32 mTrigger;
+    /* 0x08 */ u32 mRelease;
+    /* 0x0C */ u8 mAnalogA;
+    /* 0x0D */ u8 mAnalogB;
+    /* 0x0E */ u8 mTriggerLeft;
+    /* 0x0F */ u8 mTriggerRight;
+    /* 0x10 */ f32 mAnalogL;
+    /* 0x14 */ f32 mAnalogR;
+    /* 0x18 */ u32 mRepeat;
+    /* 0x1C */ u32 mRepeatTimer;
+    /* 0x20 */ u32 mRepeatCount;
+    /* 0x24 */ u32 mRepeatMask;
+    /* 0x28 */ u32 mRepeatDelay;
+    /* 0x2C */ u32 mRepeatRate;
+} CButton;
+
 typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;
@@ -109,6 +127,22 @@ void* fn_8008E6A4(GlobalObject* object, s16 flag) {
         }
     }
     return object;
+}
+
+void fn_8008E714(CButton* self) {
+    self->mButton = 0;
+    self->mTrigger = 0;
+    self->mRelease = 0;
+    self->mRepeat = 0;
+    self->mAnalogA = 0;
+    self->mAnalogB = 0;
+    self->mTriggerLeft = 0;
+    self->mTriggerRight = 0;
+    self->mRepeatTimer = 0;
+    self->mRepeatCount = 0;
+    self->mRepeatMask = 0;
+    self->mRepeatDelay = 0;
+    self->mRepeatRate = 0;
 }
 
 void* fn_8008E750(GlobalObject* object, s16 flag) {

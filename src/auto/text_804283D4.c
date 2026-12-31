@@ -492,6 +492,27 @@ s32 fn_804288A0(const GXRenderModeObj* rmode, u32 x, u32 y, u32 polygonWidth, u3
     return -1;
 }
 
+void fn_80428978(void) {
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState) {
+        lbl_8052AAD0.mInternalState = 0;
+        lbl_8052AAD0.mState = 0;
+        fn_8004BA94(lbl_8053AE90);
+        if (!lbl_8052AAD0.mOnMemory) {
+            fn_8004ADC0(&lbl_8052AAD0.mFileInfo.cb);
+            fn_8042E3AC();
+        }
+        fn_8042E388();
+        if (lbl_8052AAD0.mAudioExist) {
+            fn_8042E364();
+            fn_804298C4();
+        }
+        while (fn_80429850() != NULL) {
+        }
+        lbl_8052AAD0.mRampCount = 0;
+        lbl_8052AAD0.mCurVolume = lbl_8052AAD0.mTargetVolume;
+    }
+}
+
 BOOL fn_80428A28(void) {
     if (lbl_8052AAD0.mOpen && (lbl_8052AAD0.mState == 1 || lbl_8052AAD0.mState == 4)) {
         lbl_8052AAD0.mState = 2;

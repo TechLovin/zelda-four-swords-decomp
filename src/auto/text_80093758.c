@@ -341,6 +341,12 @@ J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 h
 void fn_80093F10(J2DGrafContext* self);                             /* J2DGrafContext::setPort */
 void fn_800960C4(J2DPane* self, f32 angle);                         /* J2DPane::rotate(f32) */
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
+extern u8 lbl_80499590[];                                           /* J2DPane vtable */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);                /* JSUPtrLink::~JSUPtrLink */
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                /* JSUPtrList::~JSUPtrList */
+void fn_80094A1C(J2DPane* self);                                    /* J2DPane::initialize() */
+void fn_80094CC4(J2DPane* self, u64 tag, const TBox2& bounds);      /* J2DPane::initialize(u64, const TBox2&) */
+void fn_80095218(J2DPane* self, const J2DPane* parent);             /* J2DPane::changeUseTrans */
 void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* GXSetViewport */
 }
 

@@ -144,6 +144,10 @@ u16 fn_803A3018(void) {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x22;
 }
 
+u16 fn_803A3034(void) {
+    return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x20;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

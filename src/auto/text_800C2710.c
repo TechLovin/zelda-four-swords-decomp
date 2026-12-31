@@ -4080,6 +4080,20 @@ s32 fn_800DF454(void) {
     return 0x50454544;
 }
 
+extern u8 lbl_8049B7EC[];
+HandlerTable* fn_800DF460(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B7EC;
+        if (self != NULL) {
+            self->vtable = lbl_8049A4D0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 u32 fn_800DF4BC(void) {
     return 'PEOP';
 }

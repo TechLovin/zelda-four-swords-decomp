@@ -151,6 +151,23 @@ u32 fn_800E286C(void) {
     return 'SMBB';
 }
 
+extern u8 lbl_8049BD04[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800E2878(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049BD04;
+        if (self != NULL) {
+            self->vtbl = lbl_8049BD4C;
+            if (self != NULL) {
+                self->vtbl = lbl_8049BD74;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 u32 fn_800E28E4(void) {
     return 'SMMC';
 }

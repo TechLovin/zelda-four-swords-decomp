@@ -115,6 +115,10 @@ void fn_801544D0(UnkStruct_801544D0* self, s32 arg1) {
     self->unk_0xDC = arg1;
 }
 
+s32 fn_801544DC(s32 arg0) {
+    return arg0 + 0xC;
+}
+
 f32 fn_801544E4(u16 angle) {
     return lbl_8052EBC0[angle >> 5].cos;
 }

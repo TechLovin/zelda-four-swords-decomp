@@ -1,49 +1,89 @@
 /* Functions from 0x80093758 to 0x80097048, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct J2DPane J2DPane;
-typedef struct J2DAnmTransform J2DAnmTransform;
+typedef enum GXCullMode {
+    GX_CULL_NONE,
+    GX_CULL_FRONT,
+    GX_CULL_BACK,
+    GX_CULL_ALL
+} GXCullMode;
 
-typedef struct JSUPtrLink {
+#pragma cplusplus on
+
+class J2DPane;
+struct J2DAnmTransform;
+struct JSUPtrList;
+
+struct JSUPtrLink {
     /* 0x00 */ void* mObject;
-    /* 0x04 */ void* mList;
-    /* 0x08 */ struct JSUPtrLink* mPrev;
-    /* 0x0C */ struct JSUPtrLink* mNext;
-} JSUPtrLink; // size 0x10
+    /* 0x04 */ JSUPtrList* mList;
+    /* 0x08 */ JSUPtrLink* mPrev;
+    /* 0x0C */ JSUPtrLink* mNext;
+}; // size 0x10
 
-typedef struct JSUPtrList {
+struct JSUPtrList {
     /* 0x00 */ JSUPtrLink* mHead;
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;
-} JSUPtrList; // size 0xC
+}; // size 0xC
 
-typedef struct JSUTree {
-    /* 0x00 */ JSUPtrList mList;
-    /* 0x0C */ JSUPtrLink mLink;
-} JSUTree; // size 0x1C
+/* JSUTree<J2DPane> */
+struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
+    J2DPane* getObject() const { return (J2DPane*)mObject; }
+    JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }
+    JSUPaneTree* getNextChild() const { return static_cast<JSUPaneTree*>(mNext); }
+}; // size 0x1C
 
-typedef struct J2DPaneVtable {
-    /* 0x00 */ u8 unk_0x00[0x20];
-    /* 0x20 */ void (*setCullBack)(J2DPane* self, s32 cullMode);
-    /* 0x24 */ u8 unk_0x24[0x90 - 0x24];
-    /* 0x90 */ const J2DAnmTransform* (*animationTransform)(J2DPane* self, const J2DAnmTransform* transform);
-} J2DPaneVtable;
+class J2DPane {
+public:
+    /* 0x08 */ virtual ~J2DPane();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void setCullBack(GXCullMode cullMode);
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform);
 
-struct J2DPane {
-    /* 0x00 */ J2DPaneVtable* vtable;
     /* 0x04 */ u8 unk_0x04[0xB5 - 0x04];
     /* 0xB5 */ u8 mConnected;
     /* 0xB6 */ u8 unk_0xB6[0xDC - 0xB6];
-    /* 0xDC */ JSUTree mPaneTree;
+    /* 0xDC */ JSUPaneTree mPaneTree;
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
+extern "C" {
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
-
-/* The tree node that holds a link */
-static inline JSUTree* JSUTree_fromLink(JSUPtrLink* link) {
-    return link != 0 ? (JSUTree*)((u8*)link - 0xC) : 0;
 }
+
+#pragma cplusplus reset
 
 s32 fn_800948D4(void) {
     return 0;

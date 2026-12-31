@@ -1055,7 +1055,8 @@ typedef struct GXData {
     /* 0x100 */ u8 unk_0x100[0x120 - 0x100];
     /* 0x120 */ u32 indTexOrder;
     /* 0x124 */ u32 iref;
-    /* 0x128 */ u8 unk_0x128[0x130 - 0x128];
+    /* 0x128 */ u32 IndTexScale0;
+    /* 0x12C */ u32 IndTexScale1;
     /* 0x130 */ u32 tevc[16];
     /* 0x170 */ u32 teva[16];
     /* 0x1B0 */ u32 tevKsel[8];
@@ -7010,6 +7011,46 @@ s32 fn_800569C8(s32 chan) {
     return CARD_RESULT_READY;
 }
 
+#pragma dont_inline on
+void fn_80056A74(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+
+    card = &lbl_804B5BA0[chan];
+
+    if (result < 0) {
+        goto error;
+    }
+
+    ++card->formatStep;
+    if (card->formatStep < CARD_NUM_SYSTEM_BLOCK) {
+        result = fn_80053048(chan, (u32)card->sectorSize * card->formatStep, fn_80056A74);
+        if (0 <= result) {
+            return;
+        }
+    } else if (card->formatStep < 2 * CARD_NUM_SYSTEM_BLOCK) {
+        s32 step = card->formatStep - CARD_NUM_SYSTEM_BLOCK;
+
+        result = fn_800549E4(chan, (u32)card->sectorSize * step, CARD_SYSTEM_BLOCK_SIZE,
+                             (u8*)card->workArea + CARD_SYSTEM_BLOCK_SIZE * step, fn_80056A74);
+        if (0 <= result) {
+            return;
+        }
+    } else {
+        card->currentDir = (CARDDir*)((u8*)card->workArea + 1 * CARD_SYSTEM_BLOCK_SIZE);
+        memcpy(card->currentDir, (u8*)card->workArea + 2 * CARD_SYSTEM_BLOCK_SIZE, CARD_SYSTEM_BLOCK_SIZE);
+        card->currentFat = (u16*)((u8*)card->workArea + 3 * CARD_SYSTEM_BLOCK_SIZE);
+        memcpy(card->currentFat, (u8*)card->workArea + 4 * CARD_SYSTEM_BLOCK_SIZE, CARD_SYSTEM_BLOCK_SIZE);
+    }
+
+error:
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    fn_800532CC(card, result);
+    callback(chan, result);
+}
+#pragma dont_inline reset
+
 s32 fn_80057210(s32 chan) {
     s32 result = fn_80056BB8(chan, fn_800531D4(), fn_800522B8);
 
@@ -7289,6 +7330,42 @@ error:
     fn_800532CC(card, result);
     callback(chan, result);
 }
+
+s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback) {
+    CARDControl* card;
+    s32 result;
+    CARDDir* dir;
+    CARDDir* ent;
+
+    if ((offset & (CARD_SEG_SIZE - 1)) != 0 || (length & (CARD_SEG_SIZE - 1)) != 0) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    result = fn_80057A90(fileInfo, length, offset, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    dir = fn_80054DB0(card);
+    ent = &dir[fileInfo->fileNo];
+    result = fn_80057494(card, ent);
+    if (result < 0) {
+        return fn_800532CC(card, result);
+    }
+
+    DCInvalidateRange(buf, length);
+    card->apiCallback = callback ? callback : fn_800522B4;
+
+    offset = fileInfo->offset & (card->sectorSize - 1);
+    length = (length < card->sectorSize - offset) ? length : card->sectorSize - offset;
+
+    result = fn_800548A4(fileInfo->chan, card->sectorSize * (u32)fileInfo->iBlock + offset, length, buf, fn_80057C48);
+    if (result < 0) {
+        fn_800532CC(card, result);
+    }
+    return result;
+}
+
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
@@ -9827,6 +9904,47 @@ void TRKGetInput(void) {
         fn_80060CBC(&event);
     }
 }
+
+s32 fn_80061A3C(void) {
+    u8 payload[0x880];
+    TRKPacketHeader header;
+    s32 bufferId;
+    TRKBuffer* buffer;
+    s32 result;
+    s32 payloadLength;
+
+    if (fn_80065E40() <= 0) {
+        return -1;
+    }
+
+    result = fn_80061784(&bufferId, &buffer);
+    MWTRACE(4, "TestForPacket : FreeBuffer is  %ld\n", result);
+    fn_80061684(buffer, 0);
+
+    if (fn_80065E04(&header, sizeof(TRKPacketHeader)) == 0) {
+        fn_800613F0(buffer, &header, sizeof(TRKPacketHeader));
+        result = bufferId;
+        payloadLength = header.length - sizeof(TRKPacketHeader);
+        if (payloadLength > 0) {
+            MWTRACE(1, "Reading payload %ld bytes\n", payloadLength);
+            if (fn_80065E04(payload, header.length - sizeof(TRKPacketHeader)) == 0) {
+                fn_800613F0(buffer, payload, header.length);
+            } else {
+                MWTRACE(8, "TestForPacket : Invalid size of packet hdr.size\n");
+                fn_800616F4(result);
+                result = -1;
+            }
+        }
+    } else {
+        MWTRACE(8, "TestForPacket : Invalid size of packet\n");
+        fn_800616F4(result);
+        result = -1;
+    }
+
+    MWTRACE(1, "TestForPacket returning %ld\n", result);
+    return result;
+}
+
 #pragma dont_inline reset
 void usr_put_initialize(void) {
 

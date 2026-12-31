@@ -762,4 +762,14 @@ JKRFileLoader* fn_80083178(JKRFileLoader* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80083204(JKRFileLoader* self) {
+    if (self->mMountCount != 0) {
+        if (--self->mMountCount == 0) {
+            delete (JKRFileLoaderBase*)self;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset

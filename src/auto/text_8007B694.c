@@ -614,7 +614,7 @@ SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
 }
 
 #pragma cplusplus on
-extern "C" SDIFileEntry* fn_8007C59C(const JKRArchive* self, const char* name) {
+extern "C" SDIFileEntry* fn_8007C59C(JKRArchive* const self, const char* name) {
     SDIFileEntry* fileEntry = self->mFiles;
     JKRArcName arcName;
 
@@ -723,13 +723,15 @@ s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
 /* JKRArchive::check_mount_already */
 #pragma cplusplus on
 extern "C" JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
-    if (heap == 0) {
-        heap = lbl_8053A8AC;
+    JKRHeap* mountHeap = heap;
+
+    if (mountHeap == 0) {
+        mountHeap = lbl_8053A8AC;
     }
     for (JSUPtrLink* link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
         JKRArchive* archive = (JKRArchive*)link->mObject;
 
-        if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == heap) {
+        if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == mountHeap) {
             archive->mMountCount++;
             return archive;
         }

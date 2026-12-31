@@ -65,3 +65,42 @@ void fn_80100A90(UnkActor_80101F20* self);
 s32 fn_80138A30(UnkStruct_8053AAF8* self);
 void fn_80101F20(UnkActor_80101F20* self);
 }
+
+void fn_80101F20(UnkActor_80101F20* self) {
+    if (self->params & 0x10000) {
+        fn_80100A90(self);
+        return;
+    }
+
+    self->unk_0x060 = lbl_8053C194;
+    self->unk_0x064 = lbl_8053C194;
+    self->unk_0x068 = lbl_8053C198;
+    self->unk_0x06C = lbl_8053C198;
+    self->unk_0x247 = 1;
+    self->unk_0x246 = 0;
+    self->unk_0x245 = 0;
+    self->unk_0x238 = -1;
+    self->posX += lbl_8053C19C;
+    self->posY += lbl_8053C1A0;
+    self->unk_0x24C = self->posX;
+    self->unk_0x250 = self->posY;
+    self->unk_0x254 = self->posZ;
+    self->unk_0x258 = lbl_8053C190;
+
+    for (int i = 0; i < 4; i++) {
+        self->unk_0x25C[i] = 0;
+        self->unk_0x260[i] = 0;
+        self->unk_0x268[i] = 0;
+    }
+
+    self->unk_0x244 = fn_80138A30(lbl_8053AAF8);
+    self->unk_0x248 = (self->params >> 22) & 0x1F;
+
+    if (self->unkVirtual_0x34()) {
+        self->unk_0x230 = 9;
+        self->unk_0x234 = 0;
+    } else {
+        self->unk_0x230 = 0;
+        self->unk_0x234 = 0;
+    }
+}

@@ -115,3 +115,7 @@ void* fn_8024145C(UnkActor_80241284* self) {
     return self->unk_0x8;
 }
 
+BOOL fn_80241478(UnkActor_80241284* self) {
+    return self->unk_0x1240 == 0xE;
+}
+

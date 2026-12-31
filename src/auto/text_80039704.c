@@ -96,6 +96,13 @@ extern "C" void fn_80039890(void* ptr, u32 size) {
     JASCriticalSection cs;
     fn_80028AD8(&lbl_804B21BC, ptr, size);
 }
+
+extern JASGenericMemPool lbl_804B21AC;
+extern "C" void fn_800398E8(void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(&lbl_804B21AC, ptr, size);
+}
+
 #pragma cplusplus reset
 
 void* fn_80039940(PointerTable* table, u32 index) {

@@ -86,6 +86,87 @@ typedef struct TResourceBlock {
     /* 0x4 */ u32 mSize;
 } TResourceBlock;
 
+/* 'INF1' block of a message resource */
+typedef struct TResourceInfoBlock {
+    /* 0x0 */ TResourceBlock mBlock;
+    /* 0x8 */ u16 mEntryNum;
+    /* 0xA */ u16 mEntrySize;
+    /* 0xC */ u16 mGroupID;
+} TResourceInfoBlock;
+
+/* JMessage's resource parser, a JGadget::binary::TParse_header_block */
+typedef struct TParseResource {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ TResourceContainer* mContainer;
+    /* 0x8 */ TResource* mResource;
+} TParseResource;
+
+extern void* lbl_804989BC[]; /* TParseResource vtable */
+
+#pragma cplusplus on
+/* JGadget::TNodeLinkList */
+struct TNodeLinkList {
+    struct iterator {
+        explicit iterator(TLinkListNode* node) { mNode = node; }
+
+        iterator& operator++() {
+            mNode = mNode->mNext;
+            return *this;
+        }
+        friend bool operator==(iterator a, iterator b) { return a.mNode == b.mNode; }
+
+        /* 0x0 */ TLinkListNode* mNode;
+    };
+
+    iterator begin() { return iterator(mEnd.mNext); }
+    iterator end() { return iterator(&mEnd); }
+
+    /* 0x0 */ u32 mCount;
+    /* 0x4 */ TLinkListNode mEnd;
+};
+
+/* JGadget::TLinkList<JMessage::TResource, 0> */
+struct TResourceLinkList : public TNodeLinkList {
+    struct iterator : public TNodeLinkList::iterator {
+        explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
+
+        iterator& operator++() {
+            TNodeLinkList::iterator::operator++();
+            return *this;
+        }
+        TResource& operator*() const { return *(TResource*)mNode; }
+        friend bool operator==(iterator a, iterator b) {
+            return (TNodeLinkList::iterator&)a == (TNodeLinkList::iterator&)b;
+        }
+        friend bool operator!=(iterator a, iterator b) { return !(a == b); }
+    };
+
+    iterator begin() { return iterator(TNodeLinkList::begin()); }
+    iterator end() { return iterator(TNodeLinkList::end()); }
+};
+
+/* JGadget::TEnumerator over a TLinkList */
+struct TResourceEnumerator {
+    TResourceEnumerator(TResourceLinkList::iterator current, TResourceLinkList::iterator end)
+        : mCurrent(current), mEnd(end) {}
+
+    operator bool() const { return mCurrent != mEnd; }
+    TResource& operator*() {
+        TResource& resource = *mCurrent;
+        ++mCurrent;
+        return resource;
+    }
+
+    /* 0x0 */ TResourceLinkList::iterator mCurrent;
+    /* 0x4 */ TResourceLinkList::iterator mEnd;
+};
+
+/* JGadget::TContainerEnumerator */
+struct TResourceContainerEnumerator : public TResourceEnumerator {
+    TResourceContainerEnumerator(TResourceLinkList& list) : TResourceEnumerator(list.begin(), list.end()) {}
+};
+#pragma cplusplus reset
+
 /* JMessage::TResourceContainer's color parser, a JGadget::binary::TParse_header_block */
 typedef struct TParseColor {
     /* 0x0 */ void* vtable;
@@ -1654,7 +1735,7 @@ static inline void TProcessor_construct(TProcessor* self, void* reference) {
 /* TSequenceProcessor's constructor */
 extern "C" TSequenceProcessor* fn_8007800C(TSequenceProcessor* self, void* reference, void* control) {
     TProcessor_construct(self, reference);
-    *(void**)self = lbl_80498A58;
+    *(u8**)self = lbl_80498A58;
     self->mControl = control;
     self->mStatus = 0;
     return self;

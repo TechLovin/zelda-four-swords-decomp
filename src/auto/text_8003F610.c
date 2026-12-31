@@ -117,6 +117,25 @@ struct DVDCommandBlock {
     /* 0x2C */ void* userData;
 }; // size 0x30
 
+// Dolphin SDK dvd.c
+typedef void (*DVDLowCallback)(u32 intType);
+
+extern DVDCommandBlock* executing_8053A508;
+extern DVDCommandBlock DummyCommandBlock_804B5920;
+extern volatile BOOL FatalErrorFlag_8053A520;
+extern volatile u32 lbl_8053A528;   // Canceling
+extern DVDCBCallback lbl_8053A52C;  // CancelCallback
+extern u32 lbl_8053A538;            // LastError
+extern volatile s32 lbl_8053A53C;   // NumInternalRetry
+
+extern BOOL fn_80047C84(DVDLowCallback callback); // DVDLowStopMotor
+extern void fn_80048C4C(void);                    // cbForStateGettingError helper: fatal error on timeout
+extern void fn_80048D5C(u32 intType);             // callback passed to DVDLowStopMotor
+extern void fn_8004B56C(void);                    // __DVDPrintFatalMessage
+extern void cbForStateError(u32 intType);
+extern void stateReady(void);
+extern void __DVDStoreErrorCode(u32 error);
+
 // Dolphin SDK dvderror.c
 typedef struct OSSramEx {
     /* 0x00 */ u8 flashID[2][12];
@@ -218,6 +237,10 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     }
     cell->prev->next = cell->next;
     return list;
+}
+
+u32 PPCMfmsr(void) {
+    return __mfmsr();
 }
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {

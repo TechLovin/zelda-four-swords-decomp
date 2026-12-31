@@ -1270,8 +1270,7 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleX;
 }
 
-#pragma cplusplus on
-extern "C" void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 8)) {
         fn_8005A464(9, 1);       /* GX_VA_POS, GX_DIRECT */
         fn_8005A464(13, 1);      /* GX_VA_TEX0, GX_DIRECT */
@@ -1282,7 +1281,7 @@ extern "C" void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
         fn_8005A464(13, 2);      /* GX_VA_TEX0, GX_INDEX8 */
     }
 }
-#pragma cplusplus reset
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -2111,7 +2110,7 @@ void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
 #pragma dont_inline reset
 
 JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr) {
-    if (*(const u32*)((const u8*)data + 4) == '2-10') {
+    if (data->mVersion == '2-10') {
         fn_800F3398(self, data, resMgr);
     }
     return self;

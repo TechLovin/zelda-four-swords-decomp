@@ -18,7 +18,7 @@ public:
     /* 0x24 */ virtual void setAlpha(u8 alpha);
 
     /* 0x04 */ u8 unk_0x04[0xB0 - 0x04];
-    /* 0xB0 */ u8 mVisible;
+    /* 0xB0 */ bool mVisible;
 };
 
 /* A layout pane and its movement (see fn_80402940). */
@@ -135,7 +135,7 @@ extern "C" void fn_803D5554(UnkClass_803D5090* self) {
     self->unk_0x24->mMoveTimer = 0;
     self->unk_0x28->mPane->mVisible = FALSE;
     for (i = 0; i < 8; i++) {
-        UnkPane_setScale(self->unk_0x2C[i], lbl_805434D0);
+        fn_80402CE0(self->unk_0x2C[i], lbl_805434D0, lbl_805434D0);
         self->unk_0x2C[i]->mScaleTimer = 0;
         self->unk_0x2C[i]->mPane->setAlpha(0);
         self->unk_0x2C[i]->mAlphaTimer = 0;

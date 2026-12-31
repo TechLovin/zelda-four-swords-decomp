@@ -47,7 +47,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline void UnkVec3f_set(UnkVec3f* self, f32 x, f32 y, f32 z) {
+static inline void UnkVec3f_set(UnkVec3f* __restrict self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
@@ -75,24 +75,24 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->y2 += y;
 }
 
-void fn_802BAA0C(UnkStruct_802BAA0C* __restrict self, UnkRect* __restrict rect) {
-    f32 x = (rect->x1 - rect->x2) * lbl_80540B54 + rect->x2;
-    f32 y = (rect->y1 - rect->y2) * lbl_80540B54 + rect->y2;
-    f32 dx;
-    f32 dy;
+void fn_802BAA0C(UnkStruct_802BAA0C* __restrict self, const UnkRect* rect) {
     f32 x1;
     f32 y1;
     f32 x2;
     f32 y2;
+    f32 dx;
+    f32 dy;
+    f32 x = UnkRect_getCenterX(rect);
+    f32 y = UnkRect_getCenterY(rect);
 
     UnkVec3f_set(&self->mPos, x, y, lbl_80540B58);
 
-    dx = -x;
-    dy = -y;
     x1 = rect->x1;
     y1 = rect->y1;
     x2 = rect->x2;
     y2 = rect->y2;
+    dx = -x;
+    dy = -y;
     UnkRect_set(&self->unk_0x60, x1, y1, x2, y2);
     UnkRect_move(&self->unk_0x60, dx, dy);
     UnkRect_set(&self->unk_0x80, x1, y1, x2, y2);

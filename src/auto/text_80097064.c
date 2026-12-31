@@ -1670,8 +1670,13 @@ void* fn_800A525C(void* self, s16 flag) {
 }
 
 /* constructor, with the base class's inlined */
-J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
+static inline J3DAnmKeyLoader* J3DAnmLoader_ct(J3DAnmKeyLoader* self) {
     self->vtable = lbl_80499B10;
+    return self;
+}
+
+J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
+    J3DAnmLoader_ct(self);
     self->vtable = lbl_80499AFC;
     return self;
 }

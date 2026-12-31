@@ -2337,6 +2337,13 @@ f32* fn_800A652C(const void* base, u32 offset) {
     return (f32*)((u8*)base + offset);
 }
 
+void* fn_800A6544(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8*)base + offset;
+}
+
 u32 fn_800A655C(void) {
     return 0xFFFF;
 }

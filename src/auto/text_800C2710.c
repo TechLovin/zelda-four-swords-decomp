@@ -2191,6 +2191,28 @@ typedef struct UnkStruct_800C35C0 {
 
 extern void* lbl_8049A8DC[]; /* UnkStruct_800C35C0 vtable */
 
+UnkStruct_800C35C0* fn_800E39DC(UnkStruct_800C35C0* self);                 /* J3DMtxBuffer::initialize */
+s32 fn_800E3A20(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum); /* J3DMtxBuffer::create */
+void fn_800BB680(J3DVertexBuffer* self, J3DVertexData* data);              /* J3DVertexBuffer::setVertexData */
+s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData);                  /* J3DModel::createShapePacket */
+s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags);       /* J3DModel::createMatPacket */
+void fn_800C34F8(J3DModel* self);                                          /* J3DModel::prepareShapePackets */
+
+/* The vertex data follows the shape table, at 0x88 */
+static inline J3DVertexData* J3DModelData_getVertexData(J3DModelData* self) {
+    return (J3DVertexData*)(self + 1);
+}
+
+/* new UnkStruct_800C35C0, a J3DMtxBuffer with a vtable */
+static inline J3DMtxBuffer* UnkStruct_800C35C0_new(void) {
+    UnkStruct_800C35C0* mtxBuffer = (UnkStruct_800C35C0*)fn_80084370(sizeof(UnkStruct_800C35C0));
+    if (mtxBuffer != NULL) {
+        mtxBuffer->vtable = lbl_8049A8DC;
+        fn_800E39DC(mtxBuffer);
+    }
+    return (J3DMtxBuffer*)mtxBuffer;
+}
+
 typedef struct J3DFrameCtrl {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 mAttribute;
@@ -2346,6 +2368,9 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {
+    u16 i;
+    u16 materialNum;
+
     lbl_80536C50.setModel(self);
 
     if (self->checkFlag(4)) {
@@ -2363,8 +2388,8 @@ extern "C" void fn_800C2B8C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    u16 materialNum = self->getModelData()->getMaterialNum();
-    for (u16 i = 0; i < materialNum; i++) {
+    materialNum = self->getModelData()->getMaterialNum();
+    for (i = 0; i < materialNum; i++) {
         lbl_80536C50.setMatPacket(self->getMatPacket(i));
 
         J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
@@ -4486,6 +4511,39 @@ extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMate
             ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + J3DMaterialFactory_getMaterialID(&factory, i);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CDCD4(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags) {
+    J3DMaterialFactory factory;
+
+    fn_800C919C(&factory, block);
+    if (self->mpMaterialTable->mMaterialNum == 0) {
+        self->mpMaterialTable->unk_0x1C = 1;
+        self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
+        self->mpMaterialTable->mUniqueMatNum = block->mMaterialNum;
+        if (block->mNameTabOffset != 0) {
+            self->mpMaterialTable->mMaterialName = J3DMaterialDLBlock_newNameTab(block);
+        } else {
+            self->mpMaterialTable->mMaterialName = 0;
+        }
+        self->mpMaterialTable->mMaterialNodePointer =
+            (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
+        self->mpMaterialTable->unk_0x10 = 0;
+        for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            self->mpMaterialTable->mMaterialNodePointer[i] = fn_800C926C(&factory, 0, 1, i, flags);
+        }
+        for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag = 0xC0000000;
+        }
+    } else {
+        for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            self->mpMaterialTable->mMaterialNodePointer[i] =
+                fn_800C926C(&factory, self->mpMaterialTable->mMaterialNodePointer[i], 1, i, flags);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -5835,19 +5893,21 @@ void fn_800D36E0(J3DTevBlockNull* self) {
 #pragma cplusplus on
 extern "C" const GXColor lbl_8053BBC8; /* j3dDefaultTevKColor */
 extern "C" void fn_800D36EC(J3DTevBlockPatched* self) {
-    for (s32 i = 0; i < 8; i++) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
         self->mTexNo[i] = 0xFFFF;
     }
-    for (s32 i = 0; i < 8; i++) {
+    for (i = 0; i < 8; i++) {
         J3DTevStage_setStageNo(&self->mTevStage[i], i);
     }
-    for (s32 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
     }
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;
     }
-    for (s32 i = 0; i < 8; i++) {
+    for (i = 0; i < 8; i++) {
         self->mTevKColorSel[i] = 0xC;
     }
     self->mTevStageNum = 1;

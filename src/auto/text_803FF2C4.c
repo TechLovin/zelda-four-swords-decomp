@@ -20,3 +20,34 @@ struct UnkStruct_803FF2C4 {
     /* 0x2C */ UnkObject_803FF2C4* unk_0x2C;
     /* 0x30 */ UnkObject_803FF2C4* unk_0x30;
 };
+
+extern "C" void fn_803FF2C4(UnkStruct_803FF2C4* self) {
+    if (self->unk_0x18 != 0) {
+        delete self->unk_0x18;
+        self->unk_0x18 = 0;
+    }
+    if (self->unk_0x1C != 0) {
+        delete self->unk_0x1C;
+        self->unk_0x1C = 0;
+    }
+    if (self->unk_0x20 != 0) {
+        delete self->unk_0x20;
+        self->unk_0x20 = 0;
+    }
+    if (self->unk_0x24 != 0) {
+        delete self->unk_0x24;
+        self->unk_0x24 = 0;
+    }
+    if (self->unk_0x28 != 0) {
+        delete self->unk_0x28;
+        self->unk_0x28 = 0;
+    }
+    if (self->unk_0x2C != 0) {
+        delete self->unk_0x2C;
+        self->unk_0x2C = 0;
+    }
+    if (self->unk_0x30 != 0) {
+        delete self->unk_0x30;
+        self->unk_0x30 = 0;
+    }
+}

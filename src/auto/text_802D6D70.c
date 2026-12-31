@@ -655,6 +655,38 @@ void* fn_802DE604(void* self, s16 flag) {
     return self;
 }
 
+void fn_801546E4(void); /* empty Vec2f constructor */
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+UnkStruct_8053AAF8_04_0C* fn_802DE64C(UnkStruct_8053AAF8_04_0C* self) {
+    self->vtable = lbl_804A9950;
+    fn_80066FFC(self->unk_0xF0, fn_801546E4, NULL, sizeof(self->unk_0xF0[0]), 16);
+    fn_80066FFC(self->unk_0x13088, fn_801546E4, NULL, sizeof(self->unk_0x13088[0]), 8);
+    fn_80066FFC(self->unk_0x130E8, fn_801546E4, NULL, sizeof(self->unk_0x130E8[0]), 8);
+    fn_80066FFC(self->unk_0x13148, fn_801546E4, NULL, sizeof(self->unk_0x13148[0]), 8);
+    self->unk_0x04 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x18 = 0;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 0;
+    self->unk_0x3C = 0;
+    self->unk_0x40 = 0;
+    self->unk_0x44 = 0;
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 0;
+    self->unk_0x50 = 0;
+    self->unk_0x54 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0xEC = 0;
+    self->unk_0xDC = 0.0f;
+    self->unk_0xE0 = 0.0f;
+    self->unk_0xE4 = 512.0f;
+    self->unk_0xE8 = 512.0f;
+    self->unk_0x131F7 = 0;
+    self->unk_0x131F8 = 0;
+    return self;
+}
+
 BOOL fn_802DE764(s32 arg0, s32 arg1, s32 arg2) {
     UnkStruct_8053AAF8_04_0C* obj;
 

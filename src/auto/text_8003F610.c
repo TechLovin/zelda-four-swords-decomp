@@ -4459,6 +4459,7 @@ s32 fn_8004AAE4(s32 heap) {
     return prev;
 }
 
+#pragma auto_inline on /* DVDCancelAllAsync inlines this */
 void fn_8004AAF4(void) {
     BOOL enabled;
 
@@ -4470,6 +4471,7 @@ void fn_8004AAF4(void) {
     }
     OSRestoreInterrupts(enabled);
 }
+#pragma auto_inline reset
 
 s32 fn_8004ADC0(DVDCommandBlock* block) {
     BOOL result;

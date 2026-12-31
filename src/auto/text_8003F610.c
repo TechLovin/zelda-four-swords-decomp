@@ -7152,6 +7152,10 @@ void UnreserveEXI2Port(void) {
     gDBCommTable.preContinue();
 }
 
+void ReserveEXI2Port(void) {
+    gDBCommTable.postStop();
+}
+
 s32 fn_80065DC8(const void* bytes, u32 length) {
     s32 result = gDBCommTable.write(bytes, length);
     return result == 0 ? 0 : -1;

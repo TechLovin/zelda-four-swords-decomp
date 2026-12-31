@@ -15,3 +15,9 @@ extern const f32 lbl_8053FAC0; /* 0.0f */
 
 void* fn_801D0F40(void* self); /* base class constructor */
 
+UnkClass_80210AB4* fn_80210AB4(UnkClass_80210AB4* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A61C8;
+    self->unk_0x2A8 = lbl_8053FAC0;
+    return self;
+}

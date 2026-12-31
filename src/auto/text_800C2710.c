@@ -520,6 +520,19 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
+    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
+    s32 frame = (s32)(0.5f + self->base.mFrame);
+
+    if (self->base.mFrame < 0.0f) {
+        return self->mWeight[self->mAnmTable[idx].mOffset];
+    }
+    if (frame >= maxFrame) {
+        return self->mWeight[self->mAnmTable[idx].mOffset + (maxFrame - 1)];
+    }
+    return self->mWeight[self->mAnmTable[idx].mOffset + frame];
+}
+
 f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
     switch (self->mAnmTable[idx].mMaxFrame) {
     case 0:
@@ -1036,6 +1049,17 @@ extern "C" void fn_800D5120(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
+    if (flags & 1) {
+        self->diffMatColor();
+    }
+    if (flags & 2) {
+        self->diffLight();
+    }
+}
+#pragma cplusplus reset
 
 extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
     if (flags & 1) {

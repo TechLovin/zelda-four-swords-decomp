@@ -5355,6 +5355,10 @@ void TRKNubMainLoop(void) {
     }
 }
 
+void TRKDestructEvent(TRKEvent* event) {
+    fn_800616F4(event->msgBufID);
+}
+
 BOOL TRKGetNextEvent(TRKEvent* event) {
     BOOL ret = FALSE;
 

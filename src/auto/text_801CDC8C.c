@@ -5,11 +5,25 @@
 #pragma exceptions on
 
 /* Type names follow JSystem and text_8003EE14.c */
-typedef struct JAUSoundObject JAUSoundObject;
+#pragma cplusplus on
+struct JAUSoundObject;
 
-typedef struct JAISoundID {
+class JAISoundID {
+public:
+    JAISoundID(u32 id) { mId = id; }
+
     /* 0x00 */ u32 mId;
-} JAISoundID; // size 0x4
+}; // size 0x4
 
-extern JAUSoundObject* fn_801F1184(void* self);
-extern void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount);
+extern "C" {
+JAUSoundObject* fn_801F1184(void* self);
+void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount);
+}
+
+extern "C" void fn_801CDC8C(void* self, u32 soundId) {
+    JAUSoundObject* soundObject = fn_801F1184(self);
+    if (soundObject != NULL) {
+        fn_8003F37C(soundObject, soundId, 0);
+    }
+}
+#pragma cplusplus reset

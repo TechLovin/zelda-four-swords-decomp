@@ -12,3 +12,9 @@ typedef struct UnkStruct_802179EC {
 
 void fn_801EE434(void* arg0);
 
+void fn_802179EC(UnkStruct_802179EC* self) {
+    fn_801EE434(self->unk_0x10);
+    fn_801EE434(self->unk_0x14);
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+}

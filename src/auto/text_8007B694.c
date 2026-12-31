@@ -512,7 +512,7 @@ extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOf
     return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
 }
 
-JKRArcName* fn_8007C0EC(JKRArcName* self, const char** name, char endChar) {
+extern "C" JKRArcName* fn_8007C0EC(JKRArcName* self, const char** name, char endChar) {
     *name = fn_8007C78C(self, *name, endChar);
     return self;
 }
@@ -707,7 +707,7 @@ extern "C" bool fn_8007CB98(JKRArchive* self, const char* path) {
     }
     return found;
 }
-#pragma cplusplus reset
+#pragma dont_inline on
 BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     SDIFileEntry* fileEntry = fn_8007C574(self, index);
 
@@ -719,8 +719,7 @@ BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     dirEntry->mName = self->mStringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF);
     return TRUE;
 }
-
-#pragma cplusplus on
+#pragma dont_inline reset
 extern "C" void* fn_8007CC98(u32 type, const char* name, JKRFileLoader* archive) {
     void* resource = 0;
     JSUPtrLink* link;
@@ -1140,15 +1139,17 @@ void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
 }
 
 s32 fn_8007E5F0(u8* src) {
-    if (src[0] == 'Y' && src[1] == 'a' && src[3] == '0') {
-        if (src[2] == 'y') {
+    const char* magic = (const char*)src;
+
+    if (magic[0] == 'Y' && magic[1] == 'a' && magic[3] == '0') {
+        if (magic[2] == 'y') {
             return 1; /* SZP */
         }
-        if (src[2] == 'z') {
+        if (magic[2] == 'z') {
             return 2; /* SZS */
         }
     }
-    if (src[0] == 'A' && src[1] == 'S' && src[2] == 'R') {
+    if (magic[0] == 'A' && magic[1] == 'S' && magic[2] == 'R') {
         return 3; /* ASR */
     }
     return 0;

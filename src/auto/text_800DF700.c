@@ -330,6 +330,7 @@ extern const J3DFogInfo lbl_80463510; /* j3dDefaultFogInfo */
 #pragma cplusplus on
 typedef struct J3DFog {
     J3DFog() { mInfo = lbl_80463510; }
+    J3DFog(const J3DFog& other) : mInfo(other.mInfo) {}
 
     void setFogInfo(J3DFogInfo info) { mInfo = info; }
 
@@ -1045,14 +1046,14 @@ extern "C" J3DTevSwapModeTable fn_800E0EE8(J3DMaterialFactory_v21* factory, s32 
 }
 
 #pragma cplusplus on
-extern "C" J3DFog fn_800E0F84(J3DMaterialFactory_v21* factory, s32 idx) {
+extern "C" void fn_800E0F84(J3DFog* result, J3DMaterialFactory_v21* factory, s32 idx) {
     J3DFog fog;
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mFogIdx != 0xFFFF) {
         fog.setFogInfo(factory->mpFogInfo[initData->mFogIdx]);
     }
-    return fog;
+    *result = fog;
 }
 #pragma cplusplus reset
 

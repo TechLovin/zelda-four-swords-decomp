@@ -1,6 +1,8 @@
 /* Functions from 0x8003B85C to 0x8003C190, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
     /* 0x04 */ struct JSUPtrList* mList;
@@ -109,12 +111,11 @@ JAUSeqDataBlock* fn_8003BDF4(JAUDynamicSeqDataBlocks* self, JAISeqDataUser* user
 }
 
 void fn_8003BEC8(JAUDynamicSeqDataBlocks* self) {
-    JSUPtrLink* link;
-    JSUPtrLink* next;
+    JSUPtrLink* link = self->mLoadingBlocks.mHead;
 
-    for (link = self->mLoadingBlocks.mHead; link != NULL; link = next) {
+    while (link != NULL) {
+        JSUPtrLink* next = link->mNext;
         s32 status = ((JAUSeqDataBlock*)link->mObject)->mLoadStatus;
-        next = link->mNext;
         if (status == 0) {
             fn_80087298(&self->mLoadingBlocks, link);
             fn_80086F58(&self->mFreeBlocks, link);
@@ -122,6 +123,7 @@ void fn_8003BEC8(JAUDynamicSeqDataBlocks* self) {
             fn_80087298(&self->mLoadingBlocks, link);
             fn_80086F58(&self->mLoadedBlocks, link);
         }
+        link = next;
     }
 }
 

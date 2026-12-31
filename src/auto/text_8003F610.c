@@ -1060,7 +1060,8 @@ typedef struct GXData {
     /* 0x1F4 */ u32 cpTexSize;
     /* 0x1F8 */ u32 cpTexStride;
     /* 0x1FC */ u32 cpTex;
-    /* 0x200 */ u8 unk_0x200[0x204 - 0x200];
+    /* 0x200 */ u8 cpTexZ;
+    /* 0x201 */ u8 unk_0x201[0x204 - 0x201];
     /* 0x204 */ u32 genMode;
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];

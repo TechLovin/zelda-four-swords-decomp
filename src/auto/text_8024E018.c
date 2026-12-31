@@ -30,3 +30,11 @@ void fn_8024E020(UnkPlayer* __restrict player, const Vec3f* __restrict src) {
     player->unk_0x2B8.z = src->z;
 }
 
+BOOL fn_8024E03C(UnkPlayer* player) {
+    if (player->unk_0x48C > 0) {
+        player->unk_0x48C = 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+

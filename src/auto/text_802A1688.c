@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkVec2_80226AE0 {
     /* 0x0 */ f32 x;
@@ -77,4 +78,28 @@ static inline void setTile(const Vec3f* pos, s32 layer, s32 tile) {
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
     }
+}
+
+void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type) {
+    UnkVec2_80226AE0 tilePos;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, layer);
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
+    if (self->mTile == 0x81) {
+        u32 soundId;
+
+        if (type != 'SBAL') {
+            setTile(pos, layer, 0x9D);
+            if (layer >= 8) {
+                fn_801F9484(fn_801F856C(), 'KMRI', layer, pos, 0, -1, -1);
+            } else {
+                fn_8013CC50(layer, pos, 0xF9, 1, 0, NULL, NULL, 1, lbl_80540790);
+                fn_8013CC50(layer, pos, 0xFA, 1, 0, NULL, NULL, 1, lbl_80540790);
+            }
+        }
+        soundId = 0x50045;
+        self->mSoundObj->vtbl->startSound(self->mSoundObj, &soundId);
+    }
+    fn_802A3164(self, pos, -1, layer);
 }

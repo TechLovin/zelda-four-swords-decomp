@@ -68,6 +68,20 @@ extern "C" void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 ds
     return fn_800808DC(&file.mFile, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression,
                        returnSize);
 }
+
+#pragma cplusplus on
+extern "C" void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
+                             s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {
+    JKRLocalDvdFile file;
+
+    if (!fn_8007EA84(&file.mFile, entryNum)) {
+        return 0;
+    }
+    return fn_800808DC(&file.mFile, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression,
+                       returnSize);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 u8* fn_800811D4(void) {
     u8* buffer;

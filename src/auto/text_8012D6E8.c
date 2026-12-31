@@ -20,9 +20,22 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
+struct Vec2f {
+    Vec2f(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+    }
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
+inline f32 lerp(f32 ratio, f32 start, f32 end) {
+    return ratio * (end - start) + start;
+}
+
 struct UnkBox {
-    f32 getCenterX() const { return 0.5f * (left - right) + right; }
-    f32 getCenterY() const { return 0.5f * (top - bottom) + bottom; }
+    Vec2f getCenter() const { return Vec2f(0.5f * (left - right) + right, 0.5f * (top - bottom) + bottom); }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
@@ -65,3 +78,24 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 a
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8012D6E8(UnkActor* self) {
+    fn_801F5938(self);
+    self->unk_0x230 = self->unk_0x090 & 1;
+    self->unk_0x231 = (self->unk_0x090 >> 1) & 1;
+    if (self->mEmitter == 0) {
+        Vec3f pos;
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+        f32 centerY;
+        f32 centerX;
+
+        centerX = 0.5f * (box.left - box.right) + box.right;
+        centerY = 0.5f * (box.top - box.bottom) + box.bottom;
+        pos.set(centerX, centerY, 0.0f);
+        self->mEmitter = fn_8013CC50(self->mLayer, &pos, 0x58, 1, 0, 0, 0, 1, 1.0f);
+    }
+    if (self->mEmitter != 0) {
+        self->mEmitter->setStatus(JPABaseEmitter::STATUS_STOP_EMIT);
+    }
+}
+#pragma cplusplus reset

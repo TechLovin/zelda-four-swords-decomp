@@ -19,8 +19,28 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_802F9974(UnkTileLayers* self, s32 layer, s32 index, u16 tile);
 
+// Index of the tile to the right, in the next screen at the edge of this one.
+static inline s32 getRightIndex(s32 index) {
+    index++;
+    if ((index & 0xF) == 0) {
+        index += 0xF0;
+    }
+    return index;
+}
+
+// Index of the tile below, in the next screen at the edge of this one.
+static inline s32 getBelowIndex(s32 index) {
+    s32 below = index + 0x10;
+
+    if ((index & 0x100) != (below & 0x100)) {
+        below = index + 0x110;
+    }
+    return below;
+}
+
 void fn_8029DF80(void* self, s32 index, s32 layer, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
     s32 pos = index;
+    s32 right;
 
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile0);
     pos++;
@@ -33,9 +53,9 @@ void fn_8029DF80(void* self, s32 index, s32 layer, s32 tile0, s32 tile1, s32 til
         pos = index + 0x110;
     }
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile2);
-    pos++;
-    if ((pos & 0xF) == 0) {
-        pos += 0xF0;
+    right = pos + 1;
+    if ((right & 0xF) == 0) {
+        right += 0xF0;
     }
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile3);
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, right, tile3);
 }

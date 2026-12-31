@@ -18,3 +18,11 @@ extern void* lbl_8053AF48;
 
 void fn_80452308(void* self);
 void fn_80454A00(void* self);
+
+void fn_8037AF80(void) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        fn_80452308(lbl_8053AF40);
+    } else {
+        fn_80454A00(lbl_8053AF48);
+    }
+}

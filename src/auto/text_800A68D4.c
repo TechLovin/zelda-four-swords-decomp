@@ -1247,6 +1247,8 @@ extern "C" const void* fn_800A6A00(const J2DResReference* self, u16 index) {
     return (const u8*)self + self->mOffsets[index];
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
+/* J2DColorBlock::initialize() */
 extern "C" void fn_800A6B98(J2DColorBlock* self) {
     for (int i = 0; i < 2; i++) {
         self->mMatColor[i] = JUTColor(lbl_8053BAF4);
@@ -1257,6 +1259,7 @@ extern "C" void fn_800A6B98(J2DColorBlock* self) {
     }
     self->mCullMode = GX_CULL_NONE;
 }
+#pragma auto_inline reset
 
 extern "C" {
 void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
@@ -3958,13 +3961,14 @@ extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8
         return 0;
     }
 
+    u8 textureMax;
     u32 texGenNum = self->mMaterial->mTexGenNum;
     if (index > texGenNum) {
         return 0;
     }
 
-    u8 textureMax = self->mMaterial->mTevBlock->getMaxStage();
-    textureMax = textureMax > 8 ? 8 : textureMax;
+    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
+    textureMax = stageNum <= 8 ? stageNum : 8;
     if (index >= textureMax) {
         return 0;
     }

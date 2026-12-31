@@ -664,6 +664,17 @@ extern "C" bool fn_80098734(J2DPicture* self, const char* name, JUTPalette* pale
     return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
 }
 
+extern "C" bool fn_80098AB4(J2DPicture* self, JUTTexture* texture) {
+    u8 i;
+
+    for (i = 0; i < self->mTextureNum; i++) {
+        if (self->mTexture[i] == texture) {
+            break;
+        }
+    }
+    return self->remove(i);
+}
+
 extern "C" const ResTIMG* fn_80098C20(J2DPicture* self, const char* name, u8 index) {
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
 }

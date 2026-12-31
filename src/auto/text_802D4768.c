@@ -32,10 +32,38 @@ typedef struct UnkStruct_802D7544 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
+#pragma cplusplus on
+struct UnkScene {
+    /* 0x0000 */ u8 pad_0x0000[0x2948];
+    /* 0x2948 */ u16 mTileIndices[8][64];
+
+    u16 getTileIndex(s32 layerIndex, s32 i) const { return mTileIndices[layerIndex][i]; }
+    void setTileIndex(s32 layerIndex, s32 i, u16 tileIndex) { mTileIndices[layerIndex][i] = tileIndex; }
+};
+
+static inline UnkScene* getScene() {
+    return (UnkScene*)lbl_8053AAF8->unk_0x04->unk_0x0C;
+}
+#pragma cplusplus reset
+
 /* fn_802D7AC4, inlined */
 static inline u64 getNibbles(UnkStruct_802D7544* self, s32 layer) {
     if (layer < 8) {
         return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][0];
     }
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][layer - 7];
+}
+
+void fn_802D4768(UnkStruct_802D7544* self, s32 layer, u16 tileIndex, s64* outSlot, u64* outNibbles) {
+    s32 i;
+    s32 layerIndex = layer < 8 ? 0 : layer - 7;
+
+    for (i = 60; i > 0; i -= 4) {
+        if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[layerIndex].mTileIndices[i] == 0) {
+            lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2948[layerIndex].mTileIndices[i] = tileIndex;
+            break;
+        }
+    }
+    *outSlot = 15 - (i >> 2);
+    *outNibbles = getNibbles(self, layer);
 }

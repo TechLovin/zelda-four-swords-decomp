@@ -4,7 +4,6 @@
 
 #pragma exceptions on
 
-void* fn_80084370(u32 size);                                                /* operator new */
 void* fn_804578F4(void* self, const void* scale, s32 param_3, s32 param_4); /* constructor */
 
 #pragma cplusplus on

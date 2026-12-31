@@ -1167,7 +1167,7 @@ extern "C" void fn_80099DAC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2
     fn_80099E0C(self);
 }
 
-extern "C" void fn_8009A1D0(J2DPicture* self, const TVec2S16* texCoord) {
+extern "C" void fn_8009A1D0(J2DPicture* __restrict self, const TVec2S16* __restrict texCoord) {
     for (s32 i = 0; i < 4; i++) {
         self->mTexCoord[i] = texCoord[i];
     }

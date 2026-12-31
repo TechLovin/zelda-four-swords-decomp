@@ -161,6 +161,7 @@ void* fn_8007E75C(void* self, s16 flag);                                /* JKRDi
 void dtor_80084580(void* ptr);                                          /* operator delete */
 void fn_800842AC(void* dst, void* src, u32 size);                       /* JKRHeap::copyMemory */
 void fn_8008A324(const char* file, int line, const char* format, ...);  /* JUTException::panic_f */
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);              /* JKRHeap::alloc */
 void* fn_800795F0(u32 address, void* buffer, u32 size, s32 expandSwitch, u32 bufferSize, JKRHeap* heap, s32 id,
                   u32* resourceSize); /* JKRAram::aramToMainRam */
 

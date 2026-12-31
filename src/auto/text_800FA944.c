@@ -85,20 +85,11 @@ static inline void UnkRect_setScaled(UnkRect* self, f32 scale) {
     self->bottom = lbl_8053BFAC;
 }
 
-static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
-    self->left = left;
-    self->top = top;
-    self->right = right;
-    self->bottom = bottom;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800FA944(UnkActor* self) {
-    if (self->unk_0x0B0 == 4 || self->unk_0x0B0 == 0x12) {
-        return;
-    }
-    if (self->mHitTimer) {
+    if (self->unk_0x0B0 == 4 || self->unk_0x0B0 == 0x12 || self->mHitTimer) {
         return;
     }
     if (self->unk_0x0D8 == 0) {
@@ -123,8 +114,7 @@ extern "C" void fn_800FA944(UnkActor* self) {
             self->mVelocity.z = lbl_8053BFF4;
             self->unk_0x268 = 0;
             self->unk_0x264 = 0;
-            UnkRect_set(&self->mRect, lbl_8053C054 * self->mScale, lbl_8053C058 * self->mScale,
-                        lbl_8053C05C * self->mScale, lbl_8053BFAC);
+            UnkRect_setScaled(&self->mRect, self->mScale);
             fn_801F0E34(self, 0x40005, 0);
             if (self->unk_0x108 <= 10) {
                 self->unkVirtual_0x24();

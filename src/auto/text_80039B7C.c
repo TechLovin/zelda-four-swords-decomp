@@ -108,6 +108,12 @@ void fn_8003A500(void) {
     lbl_8053A3B0 = 1;
 }
 
+void fn_8003A50C(AudioArcInterpreter* self) {
+    self->vtable = &lbl_804953C0;
+    self->mBase = NULL;
+    self->mParsePointer = NULL;
+}
+
 BOOL fn_8003A570(AudioArcInterpreter* self, const void* data);
 
 s32 fn_8003A5DC(void) {

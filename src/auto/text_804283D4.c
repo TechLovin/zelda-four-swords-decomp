@@ -615,6 +615,33 @@ BOOL fn_80428C6C(void) {
     return -1;
 }
 
+u32 VIGetTvFormat(void);
+BOOL fn_80428F74(void) {
+    s32 frameRate;
+
+    if (lbl_8052AAD0.mVideoInfo.mVideoType & 1) {
+        if (fn_8004D1EC() == 0) {
+            return TRUE;
+        }
+    } else if (lbl_8052AAD0.mVideoInfo.mVideoType & 2) {
+        if (fn_8004D1EC() == 1) {
+            return TRUE;
+        }
+    } else {
+        frameRate = lbl_8052AAD0.mFrameRate * 100.0f;
+        if (VIGetTvFormat() == 1) {
+            lbl_8052AAD0.mCurCount = lbl_8052AAD0.mRetraceCount * frameRate / 5000;
+        } else {
+            lbl_8052AAD0.mCurCount = lbl_8052AAD0.mRetraceCount * frameRate / 5994;
+        }
+        if (lbl_8052AAD0.mPrevCount != lbl_8052AAD0.mCurCount) {
+            lbl_8052AAD0.mPrevCount = lbl_8052AAD0.mCurCount;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 BOOL fn_804290B4(void) {
     if (lbl_8052AAD0.mVideoInfo.mVideoType & 1) {
         if (fn_8004D1EC() == 0) {

@@ -1191,3 +1191,8 @@ const ResTIMG* fn_800F37E8(JPAResourceManager* self, const ResTIMG* img, const c
     return oldImg;
 }
 
+void fn_800F3884(JPAResourceManager* self, JPAResource* resource) {
+    self->mResources[self->mResRegNum] = resource;
+    self->mResRegNum++;
+}
+

@@ -93,3 +93,36 @@ static inline const UnkBox* getLayerBox(s32 layer) {
         return &scene->unk_0xDC;
     }
 }
+
+void fn_8020BD00(UnkActor_8020BD00* self) {
+    const UnkBox* box;
+
+    fn_801D0ED0(self);
+    self->unk_0x60 = lbl_8053F9B8;
+    self->unk_0x64 = lbl_8053F9B8;
+    self->unk_0x68 = lbl_8053F9BC;
+    self->unk_0x6C = lbl_8053F9BC;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = lbl_8053F9B8;
+    self->unk_0x84 = lbl_8053F9B8;
+    self->unk_0x88 = lbl_8053F9BC;
+    self->unk_0x8C = lbl_8053F9BC;
+    self->unk_0xB0 = 0x50003;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x80;
+    self->unk_0x194 = 1;
+    self->unk_0x2A8 = self->unk_0x90;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F9C4;
+    self->unk_0x258 = lbl_8053F9C4;
+    fn_801D2608(&self->mAnim, lbl_8053A170, 1);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+
+    box = getLayerBox(self->mLayer);
+    Vec3f_set(&self->mPos, lbl_8053F9DC * (box->left + box->right), lbl_8053F9DC * (box->top + box->bottom), lbl_8053F9C4);
+}

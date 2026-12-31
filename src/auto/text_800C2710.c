@@ -1211,6 +1211,10 @@ void fn_800DE950(void) {
 
 }
 
+s32 fn_800DE954(void) {
+    return 1;
+}
+
 void fn_800DE95C(J3DTevBlock1* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
     block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
     block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;

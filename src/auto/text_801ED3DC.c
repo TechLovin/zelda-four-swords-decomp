@@ -1,2 +1,18 @@
 /* Functions from 0x801ED3DC to 0x801ED458, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkTimer {
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ u8 unk_0x8;
+    /* 0x9 */ u8 unk_0x9;
+} UnkTimer;
+
+typedef struct UnkStruct_8053AEF8 {
+    /* 0x00 */ u8 unk_0x00[0x38];
+    /* 0x38 */ u8 unk_0x38[4];
+    /* 0x3C */ u8 unk_0x3C[4];
+    /* 0x40 */ u8 unk_0x40[4];
+    /* 0x44 */ u8 unk_0x44; /* bits 0-3: unk_0x38/unk_0x3C set, bits 4-7: unk_0x40 set */
+} UnkStruct_8053AEF8;
+
+extern UnkStruct_8053AEF8* lbl_8053AEF8;

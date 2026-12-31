@@ -89,6 +89,16 @@ s32 fn_80086A48(void) {
     return 0x554E4954;
 }
 
+void* fn_80086A54(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499018;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
 #pragma cplusplus on
 class JSURandomInputStream {

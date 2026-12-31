@@ -23,3 +23,7 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
+
+BOOL fn_8025EE34(UnkStruct_8025EDD4* self, s32 arg1) {
+    return self->unk_0xD68 == arg1;
+}

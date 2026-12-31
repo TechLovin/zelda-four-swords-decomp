@@ -502,6 +502,32 @@ void fn_8008DADC(CStick* self) {
     self->mAngle = 0;
 }
 
+u32 fn_8008DDB0(CStick* self, u32 button) {
+    button &= 0xF;
+
+    if (-lbl_80539DA4 < self->mPosX && self->mPosX < lbl_80539DA4) {
+        button &= ~0x3;
+    } else if (self->mPosX <= -lbl_80539DA0) {
+        button &= ~0x2;
+        button |= 0x1;
+    } else if (self->mPosX >= lbl_80539DA0) {
+        button &= ~0x1;
+        button |= 0x2;
+    }
+
+    if (-lbl_80539DA4 < self->mPosY && self->mPosY < lbl_80539DA4) {
+        button &= ~0xC;
+    } else if (self->mPosY <= -lbl_80539DA0) {
+        button &= ~0x8;
+        button |= 0x4;
+    } else if (self->mPosY >= lbl_80539DA0) {
+        button &= ~0x4;
+        button |= 0x8;
+    }
+
+    return button;
+}
+
 JUTGamePad* fn_8008E328(s32 port) {
     JSUPtrLink* link;
 

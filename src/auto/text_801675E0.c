@@ -83,3 +83,14 @@ void fn_801675E0(UnkActor_801675E0* self) {
     self->unk_0xB0 = 0x11101;
     self->unk_0x230 = 0;
 }
+
+void fn_8016767C(UnkActor_801675E0* self) {
+    UnkLinkedActor_801675E0* linked = self->unk_0x26C;
+
+    if (linked != NULL) {
+        linked->unk_0xF4 |= 1;
+        linked->unk_0x24 = 1;
+        self->unk_0x26C = NULL;
+    }
+}
+

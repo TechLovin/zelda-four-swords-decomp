@@ -32,3 +32,28 @@ static inline s32 getEntryType(UnkStruct_800FD498* self, u8 idx) {
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
+u8 fn_800FD894(UnkStruct_800FD498* self, s32 type, u8* indices, s32 max) {
+    u8 count;
+    u8 i;
+
+    if (type == -1) {
+        if (indices != NULL) {
+            u8 j;
+            for (j = 0; j < self->unk_0x02; j++) {
+                indices[j] = j;
+            }
+        }
+        return self->unk_0x02;
+    }
+
+    count = 0;
+    for (i = 0; i < self->unk_0x02; i++) {
+        if (type == getEntryType(self, i)) {
+            if (max == count) {
+                fn_80041FB4(lbl_80463A70, 0x1A3, lbl_80463A80);
+            }
+            indices[count++] = i;
+        }
+    }
+    return count;
+}

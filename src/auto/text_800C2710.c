@@ -5678,10 +5678,17 @@ u32 fn_800DEE00(void) {
     return 'TGBC';
 }
 
-u16 fn_800E49BC(JASTrackPort* port, u32 index);
-u16 fn_800DEE0C(JASTrack* track, u32 index) {
-    return fn_800E49BC(&track->mPort, index);
+#pragma cplusplus on
+extern "C" void fn_800E49BC(J3DNBTScaleInfo* dst, const J3DNBTScaleInfo* src); /* J3DNBTScaleInfo::operator= */
+
+extern "C" void fn_800DEE0C(J3DTexGenBlockBasic* block, const J3DNBTScale* scale) {
+    fn_800E49BC(&block->mNBTScale, scale);
 }
+
+extern "C" void fn_800DEE30(J3DTexGenBlockBasic* block, const J3DNBTScale* scale) {
+    fn_800E49BC(&block->mNBTScale, scale);
+}
+#pragma cplusplus reset
 
 J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
     return &block->mNBTScale;
@@ -5745,13 +5752,15 @@ s32 fn_800DEF3C(void) {
     return 0x54474234;
 }
 
-u16 fn_800DEF48(JASTrack* track, u32 index) {
-    return fn_800E49BC(&track->mPort, index);
+#pragma cplusplus on
+extern "C" void fn_800DEF48(J3DTexGenBlockBasic* block, const J3DNBTScale* scale) {
+    fn_800E49BC(&block->mNBTScale, scale);
 }
 
-u16 fn_800DEF6C(JASTrack* track, u32 index) {
-    return fn_800E49BC(&track->mPort, index);
+extern "C" void fn_800DEF6C(J3DTexGenBlockBasic* block, const J3DNBTScale* scale) {
+    fn_800E49BC(&block->mNBTScale, scale);
 }
+#pragma cplusplus reset
 
 s32 fn_800DEF90(s32 arg0) {
     return arg0 + 0x5C;

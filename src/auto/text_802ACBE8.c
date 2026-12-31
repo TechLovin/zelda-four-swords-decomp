@@ -35,3 +35,18 @@ static inline const ResTIMG* getTexture(const char* name) {
     return (const ResTIMG*)fn_804030C4('TIMG', name);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkClass_802ACBE8* fn_802ACBE8(UnkClass_802ACBE8* self) {
+    self->mVtable = lbl_804A8390;
+    lbl_8053ACA0 = self;
+
+    ResTIMG* img = (ResTIMG*)fn_804030C4('TIMG', lbl_8046C8A0);
+    self->mPicture = new J2DPicture(img);
+    self->unk_0x0C = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x18 = 0;
+    return self;
+}
+#pragma cplusplus reset

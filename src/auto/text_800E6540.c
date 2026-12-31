@@ -598,6 +598,15 @@ static inline void JPAList_push_front(JPAList* self, JPANode* node) {
 
 void fn_800EC1E0(JPAEmitterManager* self, u8 groupID); // JPAEmitterManager::forceDeleteGroupEmitter
 
+void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work); // JPABaseShape::setGX
+void fn_800F2478(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::drawP
+void fn_800F27AC(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::drawC
+void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::calcWorkData_d
+
+static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
+    return self->mData->mFlags & 0x400000;
+}
+
 static inline void JPABaseEmitter_setStatus(JPABaseEmitter* self, u32 status) {
     self->mStatus |= status;
 }

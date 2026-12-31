@@ -75,8 +75,6 @@ static inline u8 UnkBox_intersect(UnkBox* box, const UnkBox* other) {
 }
 
 u8 fn_80256C74(UnkPlayer* player, const UnkBox* box, s32 layer) {
-    UnkBox hitBox;
-
     if (fn_80249068(player)) {
         return FALSE;
     }
@@ -95,11 +93,7 @@ u8 fn_80256C74(UnkPlayer* player, const UnkBox* box, s32 layer) {
     if (layer != player->mLayer) {
         return FALSE;
     }
-    hitBox.left = player->unk_0x5DC.left;
-    hitBox.top = player->unk_0x5DC.top;
-    hitBox.right = player->unk_0x5DC.right;
-    hitBox.bottom = player->unk_0x5DC.bottom;
-    if (UnkBox_intersect(&hitBox, box)) {
+    if (UnkBox_intersects(&player->unk_0x5DC, box)) {
         return TRUE;
     }
     return FALSE;

@@ -276,6 +276,10 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return value.f - lbl_8053E298;
 }
 
+static inline f32 getRandomF(void) {
+    return UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+}
+
 static inline s32 UnkActor_getUnk4(UnkActor* self) {
     return self->unk_0x004;
 }

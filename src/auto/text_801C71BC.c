@@ -19,8 +19,8 @@ typedef struct RingIndex {
     /* 0x2 */ u8 count;
     /* 0x3 */ u8 index;
 
-    void setIndex(int value) {
-        if ((u8)value < count) {
+    void setIndex(const u8& value) {
+        if (value < count) {
             index = value;
         }
     }

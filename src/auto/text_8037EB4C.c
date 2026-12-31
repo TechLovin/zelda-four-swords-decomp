@@ -49,8 +49,8 @@ extern "C" void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 
 static inline void checkCorners(s32 index) {
     UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[index];
-    f32 width;
     f32 height;
+    f32 width;
     f32 scale = lbl_805430C4;
 
     if ((entry->unk_0x28 >> 6) & 1) {

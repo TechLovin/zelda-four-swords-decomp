@@ -933,6 +933,7 @@ void* fn_800953D4(J2DPane* self, s16 flag);                            /* J2DPan
 void* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds); /* J2DPane::J2DPane */
 extern void* lbl_804997E8[]; /* J2DScreen vtable */
 J2DWindow* fn_800A0420(J2DWindow* self, s16 flag);                     /* J2DWindow::~J2DWindow */
+void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white); /* J2DWindow::setTevMode */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
 void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */
 void fn_8009FCC0(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DWindow::private_readStream */
@@ -3466,11 +3467,12 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     return self->mAnm;
 }
 
-void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* __restrict file) {
+void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
+    u32 blockNum = file->mBlockNum;
 
-    for (i = 0; i < file->mBlockNum; i++) {
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 if (anm->unk_0x0C == 0) {

@@ -14,19 +14,11 @@ typedef struct UnkClass_8012A364 {
     /* 0x23C */ s32 unk_0x23C[5]; /* objects released by fn_801EE434 */
 } UnkClass_8012A364;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern u8 lbl_8049E610[]; /* vtable */
 
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
-
-#ifdef __cplusplus
-}
-#endif
 
 UnkClass_8012A364* fn_8012A2E0(UnkClass_8012A364* self, s16 shouldDelete) {
     s32 i;

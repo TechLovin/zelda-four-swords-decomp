@@ -36,3 +36,55 @@ s32 fn_80236100(s32 player);
 void fn_8023619C(s32 player, s32 amount);
 s32 fn_80236228(s32 player);
 void fn_802362C4(s32 player, s32 amount);
+
+static inline int abs(int n) {
+    return __abs(n);
+}
+
+void fn_8041E708(UnkStruct_8041E58C* self, s32 player, s32 amount, u8 arg3) {
+    s32 leader;
+    s32 total;
+
+    if (fn_8022F514(player)) {
+        leader = fn_8022F3DC(player);
+    } else {
+        leader = player;
+    }
+
+    if (arg3) {
+        total = amount + fn_80236100(leader);
+        if (total > 9999) {
+            amount = 9999 - fn_80236228(leader);
+        } else if (total < -5000) {
+            amount = -5000 - fn_80236228(leader);
+        }
+    } else {
+        total = amount + fn_80236228(leader);
+        if (total > 9999) {
+            amount = 9999 - fn_80236228(leader);
+        } else if (total < 0) {
+            if (fn_80236228(leader) <= 0) {
+                amount = 0;
+            } else {
+                amount = -fn_80236228(leader);
+            }
+        }
+    }
+
+    if (amount >= 1000 || amount <= -1000) {
+        self->unk_0x224[player] = __abs(amount) / 100;
+        self->unk_0x22C[player] = 0;
+    } else {
+        fn_80230FD0(player, 0x20034);
+    }
+
+    if (arg3) {
+        fn_8023619C(leader, amount);
+    } else {
+        fn_802362C4(leader, amount);
+    }
+
+    lbl_80529DEC.unk_0xE8[leader] = fn_80236100(leader);
+    self->unk_0x1A8[leader] = 0;
+    self->unk_0x28B |= (u8)(1 << leader);
+}

@@ -1244,6 +1244,10 @@ void fn_800DF104(J3DColorBlockLightOn* block, u8 colorChanNum) {
     block->mColorChanNum = colorChanNum;
 }
 
+void fn_800DF364(J3DColorBlockLightOff* block, u8 num) {
+    block->mColorChanNum = num;
+}
+
 u8 fn_800DF36C(J3DColorBlockLightOff* block) {
     return block->mColorChanNum;
 }

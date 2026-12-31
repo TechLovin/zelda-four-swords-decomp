@@ -82,9 +82,11 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
 }
 
 static inline void requestUnk7F8At(UnkStruct_8053AB10_24* camera, s32 value, const Vec3f* pos) {
-    f32 x = pos->x;
-    f32 y = pos->y;
+    f32 y;
+    f32 x;
 
+    x = pos->x;
+    y = pos->y;
     requestUnk7F8(camera, value, x, y);
 }
 
@@ -123,7 +125,7 @@ void fn_801C283C(UnkStruct_801C283C* self) {
     case 12:
         if (self->unk_0x230 & 0x2000) {
             startFade(lbl_8053AB10->unk_0x30, lbl_8053EE04);
-            requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y);
+            requestUnk7F8At(lbl_8053AB10->unk_0x24, 4, &self->mPos);
         }
         break;
     default:

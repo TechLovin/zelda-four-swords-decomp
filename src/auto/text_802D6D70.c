@@ -190,7 +190,7 @@ void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
     if (set) {
         self->unk_0x12FE8[word] |= 1 << bit;
     } else {
-        self->unk_0x12FE8[word] &= 0xFFFFFFFF ^ (1 << bit);
+        self->unk_0x12FE8[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -456,9 +456,7 @@ void fn_802D8050(UnkStruct_802D7544* self, s32 index, u8 set, u8 value) {
         fn_802D7E34(self, index);
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = value;
     } else {
-        u32* flags = &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14];
-
-        *flags &= (1 << index) ^ 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1u << index) ^ 0xFFFFFFFFLL;
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = 0xFF;
     }
 }

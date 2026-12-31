@@ -2550,6 +2550,13 @@ u8* fn_800CBF50(u8* base, u32 offset) {
     return base + offset;
 }
 
+u8* fn_800CBF68(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 u8* fn_800CBF80(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;

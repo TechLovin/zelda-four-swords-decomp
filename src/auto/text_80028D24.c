@@ -183,6 +183,37 @@ extern "C" void fn_80028DA8(s32 index, const char* name) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80028F54(const char* format, ...) {
+    va_list args;
+
+    if (lbl_8053A2D0 == 0) {
+        return;
+    }
+    va_start(args, format);
+    JASMutexLock lock(&lbl_804B2500);
+    fn_8006B4E8(lbl_8053A2D0[lbl_8053A2DC], JASREPORT_LINE_SIZE, format, args);
+    lbl_8053A2DC++;
+    if (lbl_8053A2DC >= lbl_8053A2D4) {
+        lbl_8053A2DC = 0;
+    }
+    if (lbl_8053A2D8 < lbl_8053A2D4) {
+        lbl_8053A2D8++;
+    }
+    va_end(args);
+}
+#pragma cplusplus reset
+
+u32 fn_80029050(const JKRArchive* archive, u16 id) {
+    SDIFileEntry* fileEntry = fn_8007C674(archive, id);
+
+    if (fileEntry == NULL) {
+        return 0;
+    }
+    return fileEntry->dataSize;
+}
+
 #pragma cplusplus reset
 
 JASThread* fn_8002917C(JASThread* self, s32 priority, s32 messageCount, u32 stackSize) {

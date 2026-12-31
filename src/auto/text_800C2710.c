@@ -2281,11 +2281,20 @@ typedef struct J3DCluster {
     /* 0x20 */ J3DDeformer* mDeformer;
 } J3DCluster; /* size = 0x24 */
 
+typedef struct J3DClusterKey {
+    /* 0x0 */ u8 unk_0x0[0xC];
+} J3DClusterKey; /* size = 0xC */
+
 typedef struct J3DDeformData {
     /* 0x0 */ u16 mClusterNum;
     /* 0x4 */ void* unk_0x4;
     /* 0x8 */ J3DCluster* mClusterPointer;
+    /* 0xC */ J3DClusterKey* mClusterKeyPointer;
 } J3DDeformData; /* the rest isn't known yet */
+
+static inline J3DClusterKey* J3DDeformData_getClusterKeyPointer(J3DDeformData* self, u16 idx) {
+    return &self->mClusterKeyPointer[idx];
+}
 
 static inline J3DCluster* J3DDeformData_getClusterPointer(J3DDeformData* self, u16 idx) {
     return &self->mClusterPointer[idx];

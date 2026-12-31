@@ -433,6 +433,20 @@ void fn_8008D148(JUTGamePad* self) {
     self->unk_0xA8 = 1;
 }
 
+void fn_8008D424(JUTGamePad* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (lbl_8052EA28[i].err == 0 && lbl_8053A924[i] == 0) {
+            self->mPortNum = i;
+            lbl_8053A924[i] = 1;
+            fn_8008E488(&lbl_8052EA58[i], self->mButton.mRepeatMask, self->mButton.mRepeatDelay, self->mButton.mRepeatRate);
+            fn_8008DE64(&self->mRumble, self);
+            break;
+        }
+    }
+}
+
 void fn_8008D864(void) {
     if (!lbl_8053A951) {
         if (fn_80044474()) {

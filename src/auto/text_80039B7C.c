@@ -92,6 +92,58 @@ void fn_80039C80(f32 level) {
     lbl_80539BE0 = lbl_8053B290 * level;
 }
 
+s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback) {
+    u32 i;
+    s32 result;
+    BOOL level;
+
+    while (!fn_8003A4E0()) {
+    }
+    level = OSDisableInterrupts();
+    if (fn_80051CB4()) {
+        OSRestoreInterrupts(level);
+        return -1;
+    }
+    fn_80051CEC(count);
+    fn_80051D00();
+    while (fn_80051CB4()) {
+    }
+    if (count == 0) {
+        count = 1;
+    }
+    if (callback != NULL) {
+        result = fn_80039F60(commands[0], callback);
+    }
+    for (i = 0; i < count; i++) {
+        fn_80051CEC(commands[i]);
+        while (fn_80051CB4()) {
+        }
+    }
+    OSRestoreInterrupts(level);
+    return result;
+}
+
+void fn_80039F20(void) {
+    u32 i;
+
+    for (i = 0; i < 16; i++) {
+        lbl_804B4A00[i].callback = NULL;
+    }
+}
+
+s32 fn_80039F60(u32 command, DspTaskCallback callback) {
+    u32 index = lbl_8053A3AC;
+    u32 next = (index + 1) & 0xF;
+
+    if (next == lbl_8053A3A8) {
+        return 0;
+    }
+    lbl_804B4A00[index].command = command >> 16;
+    lbl_804B4A00[index].callback = callback;
+    lbl_8053A3AC = next;
+    return index + 1;
+}
+
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
 extern const void* lbl_804953C0[]; /* JAUAudioArcInterpreter vtable */
 extern u8 lbl_8053A3B0;

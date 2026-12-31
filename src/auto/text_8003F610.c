@@ -1741,6 +1741,54 @@ OSThread* fn_80045214(void) {
     return *(OSThread**)0x800000E4;
 }
 
+void fn_800452D4(OSThread* thread) {
+    OSThread* next;
+    OSThreadQueue* queue;
+    OSThread* prev;
+
+    next = thread->link.next;
+    queue = thread->queue;
+    prev = thread->link.prev;
+    if (next == NULL) {
+        queue->tail = prev;
+    } else {
+        next->link.prev = prev;
+    }
+    if (prev == NULL) {
+        queue->head = next;
+    } else {
+        prev->link.next = next;
+    }
+    if (queue->head == NULL) {
+        RunQueueBits_8053A488 &= ~(1 << (31 - thread->priority));
+    }
+    thread->queue = NULL;
+}
+
+s32 fn_8004533C(OSThread* thread) {
+    s32 priority;
+    OSMutex* mutex;
+    OSThread* blocked;
+
+    priority = thread->base;
+    for (mutex = thread->queueMutex.head; mutex != NULL; mutex = mutex->link.next) {
+        blocked = mutex->queue.head;
+        if (blocked != NULL && blocked->priority < priority) {
+            priority = blocked->priority;
+        }
+    }
+    return priority;
+}
+
+void fn_80045538(OSThread* thread, s32 priority) {
+    do {
+        if (thread->suspend > 0 || thread->priority <= priority) {
+            break;
+        }
+        thread = fn_80045378(thread, priority);
+    } while (thread != NULL);
+}
+
 void __OSReschedule(void) {
     if (RunQueueHint_8053A48C) {
         SelectThread(FALSE);

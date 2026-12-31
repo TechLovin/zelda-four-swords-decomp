@@ -68,7 +68,19 @@ public:
 };
 
 extern "C" {
+extern JKRHeap* lbl_8053A8A8; /* sSystemHeap */
 extern JKRHeap* lbl_8053A8AC; /* sCurrentHeap */
+extern void* lbl_8053A8BC;    /* mCodeStart */
+extern void* lbl_8053A8C0;    /* mCodeEnd */
+extern void* lbl_8053A8C4;    /* mUserRamStart */
+extern void* lbl_8053A8C8;    /* mUserRamEnd */
+extern u32 lbl_8053A8CC;      /* mMemorySize */
+
+void* OSGetArenaHi(void);
+void* OSGetArenaLo(void);
+void OSSetArenaHi(void* newHi);
+void OSSetArenaLo(void* newLo);
+void* fn_80040B90(void* arenaStart, void* arenaEnd, s32 maxHeaps); /* OSInitAlloc */
 
 void* fn_80083868(u32 size, int alignment, JKRHeap* heap);
 void* fn_800838C8(JKRHeap* heap, u32 size, int alignment);

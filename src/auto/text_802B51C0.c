@@ -47,3 +47,32 @@ UnkStruct_8016A3AC* fn_8016A3AC(void);
 void fn_801EE434(void* arg0);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_802B51C0* fn_802B51C0(UnkStruct_802B51C0* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A8638;
+
+        UnkStruct_8016A3AC* temp = fn_8016A3AC();
+        temp->unk_0x1EE = 0;
+
+        if (self->unk_0x234 != NULL) {
+            fn_801EE434(self->unk_0x234);
+        }
+        if (self->unk_0x238 != NULL) {
+            fn_801EE434(self->unk_0x238);
+        }
+        if (self->unk_0x23C != NULL) {
+            fn_801EE434(self->unk_0x23C);
+        }
+        if (self->unk_0x230 != NULL) {
+            delete self->unk_0x230;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

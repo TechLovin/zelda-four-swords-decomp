@@ -109,6 +109,55 @@ s32 fn_8007E5F0(u8* src);                                         // JKRDecomp::
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self);
 JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete);
 
+typedef struct SDIDirEntry {
+    /* 0x00 */ u32 type;
+    /* 0x04 */ u32 nameOffset;
+    /* 0x08 */ u16 unk_0x8;
+    /* 0x0A */ u16 numEntries;
+    /* 0x0C */ u32 firstFileIndex;
+} SDIDirEntry; // size 0x10
+
+typedef struct SDIFileEntry {
+    /* 0x00 */ u16 fileID;
+    /* 0x02 */ u16 hash;
+    /* 0x04 */ u32 typeFlagsAndNameOffset;
+    /* 0x08 */ u32 dataOffset;
+    /* 0x0C */ u32 dataSize;
+    /* 0x10 */ void* data;
+} SDIFileEntry; // size 0x14
+
+typedef struct SArcDataInfo {
+    /* 0x00 */ u32 numNodes;
+    /* 0x04 */ u32 nodeOffset;
+    /* 0x08 */ u32 numFileEntries;
+    /* 0x0C */ u32 fileEntryOffset;
+    /* 0x10 */ u32 stringTableLength;
+    /* 0x14 */ u32 stringTableOffset;
+} SArcDataInfo; // size 0x18
+
+typedef struct JKRArchive {
+    /* 0x00 */ JKRDisposer mDisposer;
+    /* 0x18 */ JSUPtrLink mFileLoaderLink;
+    /* 0x28 */ const char* mVolumeName;
+    /* 0x2C */ u32 mVolumeType;
+    /* 0x30 */ u8 mIsMounted;
+    /* 0x34 */ s32 mMountCount;
+    /* 0x38 */ JKRHeap* mHeap;
+    /* 0x3C */ u8 mMountMode;
+    /* 0x40 */ s32 mEntryNum;
+    /* 0x44 */ SArcDataInfo* mArcInfoBlock;
+    /* 0x48 */ SDIDirEntry* mNodes;
+    /* 0x4C */ SDIFileEntry* mFiles;
+    /* 0x50 */ s32* mExpandedSize;
+    /* 0x54 */ const char* mStringTable;
+} JKRArchive;
+
+extern u32 lbl_8053A7F0; // JKRArchive::sCurrentDirID
+
+void fn_800838F4(void* ptr, JKRHeap* heap);                                   // JKRHeap::free
+SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findDirectory
+SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource);                  // JKRArchive::findPtrResource
+
 s32 fn_8007B824(void) {
     return 1;
 }

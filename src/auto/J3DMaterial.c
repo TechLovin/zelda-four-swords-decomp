@@ -862,6 +862,18 @@ extern "C" void fn_800BF324(J3DMaterial* self) {
     fn_800BC2DC(self->mSharedDLObj);
     fn_800C1978(self->mTexGenBlock->getNBTScale());
 }
+
+#pragma cplusplus on
+extern "C" void fn_800BF388(J3DMaterial* self) {
+    lbl_80536C50.mMatPacket->mDiffFlag = self->mDiffFlag;
+    fn_800BC3C4(lbl_80536C50.mMatPacket->mpDisplayListObj);
+    self->mTevBlock->unkVirtual_0x28();
+    self->mColorBlock->unkVirtual_0x10();
+    self->mTexGenBlock->unkVirtual_0x20();
+    fn_800BC424(lbl_80536C50.mMatPacket->mpDisplayListObj);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800BF420(void) {

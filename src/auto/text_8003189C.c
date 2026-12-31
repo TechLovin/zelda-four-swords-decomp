@@ -1,10 +1,101 @@
 /* Functions from 0x8003189C to 0x80032FC0, found by decomp-toolkit. */
 #include "common.h"
 
-void fn_800320D8(void);
-void fn_80031E34(void) {
-    fn_800320D8();
+/* JSystem's JAudio2: JASAramStream (names inferred from JAudio2). */
+#pragma cplusplus on
+
+typedef void* OSMessage;
+
+struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+}; // size 0x20
+
+struct JASTaskThread;
+
+struct JASAramStream {
+    /* 0x000 */ OSMessageQueue mCommandQueue;
+    /* 0x020 */ OSMessageQueue mLoadQueue;
+    /* 0x040 */ u8 unk_0x40[0x8C];
+    /* 0x0CC */ u8 mDvdFileInfo[0x34];
+    /* 0x100 */ u32 mDvdFileLength;
+    /* 0x104 */ u8 unk_0x104[0x4];
+    /* 0x108 */ u32 unk_0x108;
+    /* 0x10C */ u32 unk_0x10C;
+    /* 0x110 */ u32 mBlock;
+    /* 0x114 */ bool mCancelled;
+    /* 0x118 */ u32 mPendingLoads;
+    /* 0x11C */ u8 unk_0x11C[0x14];
+    /* 0x130 */ s16 mLoopLast[6];
+    /* 0x13C */ s16 mLoopPenult[6];
+    /* 0x148 */ u32 mAramAddress;
+    /* 0x14C */ u32 mAramSize;
+    /* 0x150 */ void (*mCallback)(s32 type, JASAramStream* aramStream, void* arg);
+    /* 0x154 */ void* mCallbackArg;
+    /* 0x158 */ u16 mFormat;
+    /* 0x15A */ u16 mChannelNum;
+    /* 0x15C */ u32 mBufCount;
+    /* 0x160 */ u32 mAramBlocksPerChannel;
+    /* 0x164 */ u32 mSampleRate;
+    /* 0x168 */ bool mLoop;
+    /* 0x16C */ u32 mLoopStart;
+    /* 0x170 */ u32 mLoopEnd;
+    /* 0x174 */ f32 mChannelVolume;
+    /* 0x178 */ f32 mPitch;
+    /* 0x17C */ f32 mVolume[6];
+    /* 0x194 */ f32 mPan[6];
+    /* 0x1AC */ f32 mFxMix[6];
+    /* 0x1C4 */ f32 mDolby[6];
+    /* 0x1DC */ u8 unk_0x1DC[0xC];
+}; // size 0x1E8
+
+/* Argument of the header load task */
+struct JASAramStreamHeaderTask {
+    /* 0x0 */ JASAramStream* mStream;
+    /* 0x4 */ u32 mBufferSize;
+    /* 0x8 */ s32 mPrepareCount;
+}; // size 0xC
+
+/* Argument of the first load task */
+struct JASAramStreamLoadTask {
+    /* 0x0 */ JASAramStream* mStream;
+    /* 0x4 */ u32 mRemaining;
+    /* 0x8 */ s32 mPrepareCount;
+}; // size 0xC
+
+extern "C" {
+extern JASTaskThread* lbl_8053A368; /* JASAramStream::sLoadThread */
+extern bool lbl_8053A379;           /* JASAramStream::sFatalErrorFlag */
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
+
+/* JASTaskThread::sendCmdMsg */
+s32 fn_80029300(JASTaskThread* self, void (*func)(void*), const void* msg, u32 size);
+s32 fn_80029558(JASTaskThread* self, void (*func)(void*), void* arg);
+
+void fn_80031D28(void* arg);                                                      /* JASAramStream::headerLoadTask */
+void fn_80031D58(void* arg);                                                      /* JASAramStream::firstLoadTask */
+void fn_80031E54(void* arg);                                                      /* JASAramStream::finishTask */
+void fn_80031EB4(void* arg);                                                      /* JASAramStream::prepareFinishTask */
+bool fn_80031F0C(JASAramStream* self, u32 bufferSize, s32 prepareCount);          /* JASAramStream::headerLoad */
+bool fn_800320D8(JASAramStream* self);                                            /* JASAramStream::load */
 }
+
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+
+/* JASAramStream::loadToAramTask */
+extern "C" void fn_80031E34(void* arg) {
+    fn_800320D8((JASAramStream*)arg);
+}
+#pragma cplusplus reset
 
 void fn_80032BAC(void);
 void fn_800323A0(void) {

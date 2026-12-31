@@ -823,6 +823,12 @@ u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80091A88(const JUTFont* self) {
+    return self->getAscent() + self->getDescent();
+}
+#pragma cplusplus reset
+
 u16 fn_80091AE4(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xA);
 }

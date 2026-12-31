@@ -259,6 +259,10 @@ public:
 
     const TReference* getReference() const { return (const TReference*)unk_0x04[0]; }
     TResource* getResourceCache() const { return (TResource*)unk_0x04[1]; }
+    void setReference(const TReference* reference) {
+        unk_0x04[0] = (void*)reference;
+        unk_0x04[1] = 0;
+    }
 
     bool isResourceCache_groupID(u16 groupID) const {
         return getResourceCache() != 0
@@ -3625,13 +3629,21 @@ extern "C" bool fn_80078C0C(TControl* self) {
 extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(processor, groupID);
     const TResource* cache;
+    const u32* entry;
 
-    self->unk_0x14 = (void*)(resource == 0 ? 0 : TResource_getMessageEntry(resource, index));
+    if (resource == 0) {
+        entry = 0;
+    } else if (index < ((const TResourceInfoBlock*)resource->mInfo)->mEntryNum) {
+        entry = (const u32*)((const u8*)resource->mInfo + index * ((const TResourceInfoBlock*)resource->mInfo)->mEntrySize + 0x10);
+    } else {
+        entry = 0;
+    }
+    self->unk_0x14 = (void*)entry;
     if (self->unk_0x14 == 0) {
         return false;
     }
-    cache = processor->getResourceCache();
     self->mMessageCode = groupID;
+    cache = processor->getResourceCache();
     self->mMessageIndex = index;
     self->unk_0x10 = (void*)cache;
     self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);

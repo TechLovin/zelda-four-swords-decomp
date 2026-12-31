@@ -48,3 +48,27 @@ BOOL fn_80056048(s32 chan);       // CARDProbe
 void fn_80043568(OSMutex* mutex); // OSLockMutex
 void fn_80043644(OSMutex* mutex); // OSUnlockMutex
 void fn_8004392C(OSCond* cond);   // OSSignalCond
+
+void fn_803B9E2C(UnkStruct_8051C1A0* self) {
+    if (fn_802B1DCC(lbl_8053ACA8)) {
+        fn_80043568(&self->mMutex);
+        self->mCommand = 6;
+        self->unk_0x1FF5 = 3;
+        fn_80043644(&self->mMutex);
+        fn_8004392C(&self->mCond);
+    } else if (fn_803B9940(self, 0) != 14) {
+        if (fn_80056048(0) && fn_803B9940(self, 0) == 0) {
+            fn_80043568(&self->mMutex);
+            self->unk_0x1FF5 = 0;
+            self->mCommand = 5;
+            fn_80043644(&self->mMutex);
+            fn_8004392C(&self->mCond);
+        } else if (!fn_80056048(0) && fn_803B9940(self, 0) != 0) {
+            fn_80043568(&self->mMutex);
+            self->unk_0x1FF5 = 1;
+            self->mCommand = 6;
+            fn_80043644(&self->mMutex);
+            fn_8004392C(&self->mCond);
+        }
+    }
+}

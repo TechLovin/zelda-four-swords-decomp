@@ -31,3 +31,9 @@ extern void* memcpy(void* dst, const void* src, u32 n);
 void fn_803B9CCC(void* self, const void* src, s32 size, s32 offset);
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
 
+void fn_803D3108(UnkStruct_803D3108* self) {
+    memcpy(self->mSlots, lbl_8050EC80.mSlots, sizeof(self->mSlots));
+    fn_803BACF8(self->mSlots, lbl_8050EC80.mIndex);
+    fn_803B9CCC(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), 0);
+    self->unk_0x216C = 0x13;
+}

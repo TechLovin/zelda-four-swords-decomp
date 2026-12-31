@@ -1,2 +1,18 @@
 /* Functions from 0x80039704 to 0x80039B24, found by decomp-toolkit. */
 #include "common.h"
+
+#define TRACK_PORT_MAX 16
+
+typedef struct PointerTable {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ void** mEntries;
+    /* 0x8 */ u32 mCount;
+} PointerTable;
+
+/* JSystem's JASTrackPort */
+typedef struct JASTrackPort {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 unk_0x02;
+    /* 0x04 */ u16 mValues[TRACK_PORT_MAX];
+} JASTrackPort; /* size: 0x24 */
+

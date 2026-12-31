@@ -337,6 +337,16 @@ void fn_8002CE98(void) {
     DCFlushRange(lbl_8053A334, DSP_FXLINE_MAX * sizeof(JASDspFxBuf));
 }
 
+void fn_8002D0C8(JASDspTChannel* self) {
+    self->mPauseFlag = 0;
+    self->mIsFinished = 0;
+    self->mForcedStop = 0;
+    self->mIsActive = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x68 = 0;
+    fn_8002D434(self);
+}
+
 void fn_8002D1A4(JASDspTChannel* self) {
     self->mIsActive = 0;
 }

@@ -96,6 +96,10 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
+s32 fn_8007B824(void) {
+    return 1;
+}
+
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;
 }

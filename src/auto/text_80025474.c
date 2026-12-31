@@ -237,6 +237,13 @@ extern JAISoundVtbl lbl_804917D8; /* JAISound's vtable */
 
 void fn_80025784(JAISound* self); /* JAISound::stop */
 
+void fn_80025474(JAISoundHandle* self) {
+    if (self->mSound != 0) {
+        self->mSound->mHandle = 0;
+        self->mSound = 0;
+    }
+}
+
 s32 fn_800257BC(void) {
     return 0;
 }

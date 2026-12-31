@@ -34,6 +34,11 @@ typedef struct {
 } UnkStruct_801545E0;
 
 typedef struct {
+    u8 unk_0x0[0x198];
+    s32 unk_0x198;
+} UnkStruct_801545E8;
+
+typedef struct {
     __vec2x32float__ xy;
     f32 z;
 } PSVec3f;

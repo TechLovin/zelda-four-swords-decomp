@@ -587,7 +587,8 @@ static inline f32 JMAHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
 }
 
 typedef struct JPAKeyBlockData {
-    /* 0x0 */ u8 unk_0x0[0x9];
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ u8 mID; // which emitter parameter the keys animate
     /* 0x9 */ u8 mKeyNum;
     /* 0xA */ u8 unk_0xA;
     /* 0xB */ u8 mLoopEnable;

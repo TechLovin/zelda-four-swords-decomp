@@ -30,3 +30,21 @@ void* dtor_801F593C(void* self, s16 shouldDelete);
 void fn_80134FE0(UnkStruct_80134FE0* self, u8 arg1);
 void fn_8022CA6C(s32 index, s32 arg1, u8 arg2);
 void fn_8022CDD4(s32 index);
+
+UnkClass_8029CF44* fn_8029CF44(UnkClass_8029CF44* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A7BE8;
+        if (self->unk_0x244 == 0 && self->unk_0x240 != self->unk_0x23C) {
+            fn_8022CA6C(self->unk_0x090 & 3, self->unk_0x23C, 1);
+        }
+        if (lbl_8053AAF8->unk_0x7E == 0) {
+            fn_80134FE0(lbl_8053AAF8, 0);
+        }
+        fn_8022CDD4(self->unk_0x090 & 3);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

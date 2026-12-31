@@ -89,7 +89,8 @@ typedef struct JPABaseParticle {
     /* 0x00 */ u8 unk_0x0[0x80];
     /* 0x80 */ s16 mAge;
     /* 0x84 */ f32 mTime;
-    /* 0x88 */ u8 unk_0x88[0xD];
+    /* 0x88 */ u8 unk_0x88[0xC];
+    /* 0x94 */ u8 mTexAnmIdx;
     /* 0x95 */ u8 mAnmRandom;
 } JPABaseParticle;
 

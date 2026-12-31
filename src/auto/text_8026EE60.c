@@ -66,7 +66,9 @@ static inline void getDirectionOffset(Vec3f* out, s32 direction) {
 }
 
 static inline BOOL isPlayerDirection(s32 direction, UnkPlayer* player) {
-    return player->mDirection == direction;
+    s32 playerDirection = player->mDirection;
+
+    return playerDirection == direction;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
@@ -115,7 +117,7 @@ void fn_8026EE60(UnkStruct_8026EE60* self) {
 
         Vec3f_copy(&pos, &self->mPos);
         pos.z = lbl_80540228;
-        id = createBlock(self->mPlayer, &pos, self->mPlayer->mDirection);
+        id = spawnBlock(self->mPlayer, &pos);
         if (fn_8022461C(&pos, self->mPlayer->mLayer) != 0x50 && fn_801F666C(fn_801F856C(), id) != NULL) {
             self->mPlayer->unk_0xD94 = id;
         }

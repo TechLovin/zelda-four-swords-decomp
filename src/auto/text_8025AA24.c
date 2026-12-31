@@ -11,3 +11,13 @@ typedef struct UnkStruct_8025AA24 {
 
 u8 fn_80251AEC(UnkStruct_8025AA24* self, s32 arg1);
 
+BOOL fn_8025AA24(UnkStruct_8025AA24* self, s32 arg1) {
+    if (self->unk_0x11F8 >= 0) {
+        return FALSE;
+    }
+    if (fn_80251AEC(self, 0x43)) {
+        self->unk_0x11F8 = arg1;
+        return TRUE;
+    }
+    return FALSE;
+}

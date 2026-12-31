@@ -20,3 +20,7 @@ typedef struct UnkActor {
     /* 0x124C */ u8 unk_0x124C;
     /* 0x124D */ u8 unk_0x124D;
 } UnkActor;
+
+void fn_8028496C(UnkActor* self) {
+    self->unk_0xDA4 = -1;
+}

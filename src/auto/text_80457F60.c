@@ -11,3 +11,9 @@ typedef struct UnkStruct_80457F60 {
 void fn_80457F60(UnkStruct_80457F60* self) {
     self->unk_0x74 = 1;
 }
+
+void fn_80457F6C(UnkStruct_80457F60* self) {
+    self->unk_0x74 = 0;
+    self->unk_0x6D = 180;
+}
+

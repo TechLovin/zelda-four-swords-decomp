@@ -97,3 +97,7 @@ void fn_800784F4(void) {
 
 }
 
+void fn_80078524(void) {
+
+}
+

@@ -1358,6 +1358,10 @@ void fn_8004979C(void) {
     }
 }
 
+void fn_80049868(DVDCommandBlock* block) {
+    fn_80047B54(&lbl_804B5900, fn_80049898);
+}
+
 void fn_80049898(u32 intType) {
     if (intType == 16) {
         executing_8053A508->state = -1;
@@ -1398,6 +1402,53 @@ void cbForStateMotorStopped(u32 intType) {
             OSSetAlarm(&lbl_804B5950, OSMillisecondsToTicks(1150), AlarmHandler);
             break;
     }
+}
+
+BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio) {
+    BOOL idle;
+
+    block->command = 1;
+    block->addr = addr;
+    block->length = length;
+    block->offset = offset;
+    block->transferredSize = 0;
+    block->callback = callback;
+
+    idle = issueCommand(prio, block);
+    return idle;
+}
+
+s32 fn_8004ADC0(DVDCommandBlock* block) {
+    BOOL result;
+    s32 state;
+    u32 command;
+    BOOL enabled;
+
+    result = fn_8004AB44(block, fn_8004AE6C);
+    if (result == FALSE) {
+        return -1;
+    }
+
+    enabled = OSDisableInterrupts();
+
+    for (;;) {
+        state = ((volatile DVDCommandBlock*)block)->state;
+        if ((state == 0) || (state == -1) || (state == 10)) {
+            break;
+        }
+
+        if (state == 3) {
+            command = ((volatile DVDCommandBlock*)block)->command;
+            if ((command == 4) || (command == 5) || (command == 13) || (command == 15)) {
+                break;
+            }
+        }
+
+        fn_8004613C(&__DVDThreadQueue);
+    }
+
+    OSRestoreInterrupts(enabled);
+    return 0;
 }
 
 typedef struct DVDQueue DVDQueue;
@@ -1739,6 +1790,27 @@ s32 fn_80054DB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x84);
 }
 
+s32 fn_8005590C(CARDControl* card) {
+    s32 result;
+    s32 errors;
+
+    result = fn_800551C4(card);
+    if (result < 0) {
+        return result;
+    }
+
+    errors = fn_80055448(card, NULL);
+    errors += fn_80055688(card, NULL);
+    switch (errors) {
+        case 0:
+            return CARD_RESULT_READY;
+        case 1:
+            return CARD_RESULT_BROKEN;
+        default:
+            return CARD_RESULT_BROKEN;
+    }
+}
+
 s32 fn_80055F28(s32 chan) {
     s32 xferBytes;
     s32 result = fn_80055998(chan, &xferBytes, fn_800522B8);
@@ -1856,6 +1928,22 @@ BOOL fn_80057264(CARDDir* ent, const char* fileName) {
         return TRUE;
     }
     return FALSE;
+}
+
+s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
+    DVDDiskID* diskID = card->diskID;
+
+    if (ent->gameName[0] == 0xFF) {
+        return CARD_RESULT_NOFILE;
+    }
+
+    if (diskID == &lbl_804B5DC0 ||
+        (fn_8006AEE4(ent->gameName, diskID->gameName, sizeof(ent->gameName)) == 0 &&
+         fn_8006AEE4(ent->company, diskID->company, sizeof(ent->company)) == 0)) {
+        return CARD_RESULT_READY;
+    }
+
+    return CARD_RESULT_NOPERM;
 }
 
 s32 fn_80057494(CARDControl* card, CARDDir* ent) {
@@ -1989,9 +2077,9 @@ GXTexRegion* fn_8005880C(GXTexObj* obj, s32 id) {
     }
 }
 
-void fn_80059D9C(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
+    fifo->hiWatermark = hiWatermark;
+    fifo->loWatermark = loWatermark;
 }
 
 s32 fn_8005A44C(void) {

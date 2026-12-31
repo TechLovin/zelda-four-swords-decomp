@@ -74,6 +74,13 @@ static inline u16 getEfbHeight(JUTVideo* video) {
     return video->mRenderMode->efbHeight;
 }
 
+static inline void UnkScissor_set(UnkScissor_802FF3F0* scissor, u32 left, u32 top, u32 width, u32 height) {
+    scissor->left = left;
+    scissor->top = top;
+    scissor->width = width;
+    scissor->height = height;
+}
+
 static inline void setScissor(UnkView_802FF3F0* view, const UnkScissor_802FF3F0* scissor) {
     view->scissor = *scissor;
 }
@@ -94,4 +101,21 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
     }
 
     self->spriteCount = 0;
+}
+
+void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
+    if (self->useScissor && self->scissor.width != 0) {
+        setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
+    } else {
+        UnkScissor_802FF3F0 scissor;
+
+        scissor.left = 0;
+        scissor.top = 0;
+        scissor.width = getFbWidth(lbl_8053A980);
+        scissor.height = getEfbHeight(lbl_8053A980);
+        setScissor(lbl_8053AB10->unk_0x24, &scissor);
+    }
+
+    fn_802FC80C(self);
+    drawSprites(self);
 }

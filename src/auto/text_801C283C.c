@@ -81,6 +81,13 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
     }
 }
 
+static inline void requestUnk7F8At(UnkStruct_8053AB10_24* camera, s32 value, const Vec3f* pos) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+
+    requestUnk7F8(camera, value, x, y);
+}
+
 static inline void requestUnk178(UnkStruct_8053AB10_24* camera) {
     if (camera->unk_0x179 == 0) {
         camera->unk_0x178 = 1;

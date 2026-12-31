@@ -2289,10 +2289,6 @@ static inline J3DCluster* J3DDeformData_getClusterPointer(J3DDeformData* self, u
     return &self->mClusterPointer[idx];
 }
 
-static inline u16 J3DDeformData_getClusterKeyNum(const J3DDeformData* self, u16 idx) {
-    return self->mClusterPointer[idx].mKeyNum;
-}
-
 /* The base class of J3DAnmClusterFull / J3DAnmClusterKey, for its virtual functions */
 #pragma cplusplus on
 struct J3DAnmCluster {

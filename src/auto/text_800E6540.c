@@ -1605,9 +1605,9 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
     self->mData = (const JPABaseShapeData*)data;
 
     if (self->mData->mFlags & 0x1000000) {
-        self->unk_0x4 = data + sizeof(JPABaseShapeData);
+        self->mTexCrdMtxAnm = (const JPATexCrdMtxAnmData*)(data + sizeof(JPABaseShapeData));
     } else {
-        self->unk_0x4 = NULL;
+        self->mTexCrdMtxAnm = NULL;
     }
 
     if (self->mData->mTexFlags & 0x1) {

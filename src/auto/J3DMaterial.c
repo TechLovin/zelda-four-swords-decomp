@@ -1,5 +1,15 @@
 /* Functions from 0x800BDA0C to 0x800C262C: J3DMaterial, and what follows it (not divided yet). */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+extern u8 lbl_8049A5E4[];
+
 
 /* J3D's material blocks. */
 typedef struct J3DTevOrder {
@@ -223,6 +233,20 @@ void* fn_800BDD20(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049A650;
         if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+extern u8 lbl_8049B5F4[];
+HandlerTable* fn_800BDECC(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B5F4;
+        if (self != NULL) {
+            self->vtable = lbl_8049A5E4;
+        }
+        if (shouldDelete > 0) {
             dtor_80084580(self);
         }
     }

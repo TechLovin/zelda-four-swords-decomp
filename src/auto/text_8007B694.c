@@ -140,6 +140,16 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
+s32 fn_8007EC48(JKRDvdFile* self) {
+    OSMessage message;
+
+    fn_80043568(&self->mMutex);
+    fn_80042FE4(&self->mMessageQueue, &message, 1);
+    self->mThread = NULL;
+    fn_80043644(&self->mMutex);
+    return (s32)message;
+}
+
 void fn_8007EC9C(s32 result, DVDFileInfo* fileInfo) {
     fn_80042F1C(&((JKRDvdFileInfo*)fileInfo)->mFile->mMessageQueue, (OSMessage)result, 0);
 }

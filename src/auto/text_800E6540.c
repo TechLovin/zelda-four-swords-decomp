@@ -874,19 +874,23 @@ static inline u32 JPABaseShape_getTevAlphaArgIdx(const JPABaseShape* self) {
 }
 
 static inline s32 JPABaseShape_getBlendMode(const JPABaseShape* self) {
-    return lbl_8049BF40[self->mData->mBlendModeCfg & 3];
+    u32 idx = JPABaseShape_getBlendModeIdx(self);
+    return lbl_8049BF40[idx];
 }
 
 static inline s32 JPABaseShape_getBlendSrc(const JPABaseShape* self) {
-    return lbl_8049BF4C[(self->mData->mBlendModeCfg >> 2) & 0xF];
+    u32 idx = JPABaseShape_getBlendSrcIdx(self);
+    return lbl_8049BF4C[idx];
 }
 
 static inline s32 JPABaseShape_getBlendDst(const JPABaseShape* self) {
-    return lbl_8049BF4C[(self->mData->mBlendModeCfg >> 6) & 0xF];
+    u32 idx = JPABaseShape_getBlendDstIdx(self);
+    return lbl_8049BF4C[idx];
 }
 
 static inline s32 JPABaseShape_getLogicOp(const JPABaseShape* self) {
-    return lbl_8049BF74[(self->mData->mBlendModeCfg >> 10) & 0xF];
+    u32 idx = JPABaseShape_getLogicOpIdx(self);
+    return lbl_8049BF74[idx];
 }
 
 static inline u8 JPABaseShape_getZEnable(const JPABaseShape* self) {
@@ -1993,23 +1997,22 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
 }
 
 #pragma auto_inline off
-#pragma cplusplus on
-extern "C" void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
-    const s32* colorArg = JPABaseShape_getTevColorArg(self);
-    const s32* alphaArg = JPABaseShape_getTevAlphaArg(self);
+void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
+    const s32* colorArg = lbl_8049BFE4[JPABaseShape_getTevColorArgIdx(self)];
+    const s32* alphaArg = lbl_8049C044[JPABaseShape_getTevAlphaArgIdx(self)];
 
-    fn_8005F48C(JPABaseShape_getBlendMode(self), JPABaseShape_getBlendSrc(self), JPABaseShape_getBlendDst(self),
-                JPABaseShape_getLogicOp(self));
-    fn_8005F538(JPABaseShape_getZEnable(self), JPABaseShape_getZCmp(self), JPABaseShape_getZUpd(self));
-    fn_8005EEB0(JPABaseShape_getAlphaCmp0(self), JPABaseShape_getAlphaRef0(self), JPABaseShape_getAlphaOp(self),
-                JPABaseShape_getAlphaCmp1(self), JPABaseShape_getAlphaRef1(self));
+    fn_8005F48C(lbl_8049BF40[JPABaseShape_getBlendModeIdx(self)], lbl_8049BF4C[JPABaseShape_getBlendSrcIdx(self)],
+                lbl_8049BF4C[JPABaseShape_getBlendDstIdx(self)], lbl_8049BF74[JPABaseShape_getLogicOpIdx(self)]);
+    fn_8005F538(JPABaseShape_getZEnable(self), lbl_8049BFB4[JPABaseShape_getZCmpIdx(self)], JPABaseShape_getZUpd(self));
+    fn_8005EEB0(lbl_8049BFB4[JPABaseShape_getAlphaCmp0Idx(self)], JPABaseShape_getAlphaRef0(self),
+                lbl_8049BFD4[JPABaseShape_getAlphaOpIdx(self)], lbl_8049BFB4[JPABaseShape_getAlphaCmp1Idx(self)],
+                JPABaseShape_getAlphaRef1(self));
     fn_8005EA6C(0, colorArg[0], colorArg[1], colorArg[2], colorArg[3]);
     fn_8005EAB0(0, alphaArg[0], alphaArg[1], alphaArg[2], alphaArg[3]);
     fn_8005E8DC(0);
     fn_8005E8DC(1);
     fn_8005F56C(JPABaseShape_getZCompLoc(self));
 }
-#pragma cplusplus reset
 #pragma auto_inline reset
 
 void fn_800EA400(JPAEmitterWorkData* work) {

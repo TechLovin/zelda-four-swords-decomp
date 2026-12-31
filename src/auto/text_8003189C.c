@@ -171,9 +171,10 @@ extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }
 
-extern "C" void fn_80032BAC(void);
-extern "C" void fn_800323A0(void) {
-    fn_80032BAC();
+extern "C" s32 fn_80032BAC(JASAramStream* self); /* JASAramStream::channelProc */
+/* JASAramStream::channelProcCallback */
+extern "C" s32 fn_800323A0(void* arg) {
+    return fn_80032BAC((JASAramStream*)arg);
 }
 
 extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease) {

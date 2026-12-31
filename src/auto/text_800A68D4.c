@@ -513,6 +513,20 @@ void fn_800B00E0(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800B5550(J2DPictureEx* self, const ResTIMG* img) {
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        for (u32 i = 0; i < 8; i++) {
+            JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(i);
+            if (texture != 0 && texture->mTexInfo == img) {
+                return true;
+            }
+        }
+    }
+    return fn_80096328(self, img);
+}
+#pragma cplusplus reset
+
 void fn_800B56A8(J2DPictureEx* self, void* arg1) {
     self->unk_0x19C = arg1;
 }
@@ -525,13 +539,13 @@ void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     self->mAnmVtxColor = anm;
     self->mAnmVtxColorFlag = 0;
     if (anm != NULL) {
-        u16 tableNum = anm->mAnmTableNum[0];
+        u32 tableNum = anm->mAnmTableNum[0];
         for (i = 0; i < 4; i++) {
             if (self->mVtxColorIndex[i] != 0xFFFF) {
                 for (j = 0; j < tableNum; j++) {
                     J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
                     u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
-                    u16 num = data->mNum;
+                    u32 num = data->mNum;
                     for (k = 0; k < num; k++) {
                         if (self->mVtxColorIndex[i] == indices[k]) {
                             self->mAnmVtxColor = anm;

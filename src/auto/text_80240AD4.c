@@ -15,3 +15,8 @@ u8 fn_80240AF0(void *arg0) {
 u8 fn_80240AF8(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1214);
 }
+
+BOOL fn_80240B00(UnkActor_80240AD4* self) {
+    return self->unk_0x1240 == 0xF || self->unk_0x1240 == 0x10;
+}
+

@@ -1290,6 +1290,14 @@ void fn_800C76CC(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) 
     }
 }
 
+void fn_800C770C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) {
+    if (anm == NULL) {
+        self->mTevKColorAnm[idx].mAnmFlag = 0;
+    } else {
+        J3DMaterialValueAnm_copy(&self->mTevKColorAnm[idx], anm);
+    }
+}
+
 void fn_800C9CF4(void) {
 
 }
@@ -1569,7 +1577,7 @@ void fn_800CC6F8(void) {
 
 }
 
-void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
+void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* __restrict block) {
     J3DJointFactory factory;
     JUTNameTab* nameTab;
     u16 i;
@@ -1585,9 +1593,9 @@ void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     } else {
         self->mpModelData->mJointName = NULL;
     }
-    self->mpModelData->mJointNodePointer = fn_80084478(self->mpModelData->mJointNum * sizeof(J3DJoint*));
+    J3DModelData_setJointNodePointer(self->mpModelData, fn_80084478(self->mpModelData->mJointNum * sizeof(J3DJoint*)));
     for (i = 0; i < self->mpModelData->mJointNum; i++) {
-        self->mpModelData->mJointNodePointer[i] = fn_800CE2BC(&factory, i);
+        J3DModelData_setJoint(self->mpModelData, i, fn_800CE2BC(&factory, i));
     }
 }
 

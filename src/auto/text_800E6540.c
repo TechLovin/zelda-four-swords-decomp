@@ -364,7 +364,8 @@ typedef struct JPABaseParticle {
     /* 0x80 */ s16 mAge;
     /* 0x82 */ s16 mLifeTime;
     /* 0x84 */ f32 mTime;
-    /* 0x88 */ u8 unk_0x88[0x4];
+    /* 0x88 */ u16 mRotateAngle;
+    /* 0x8A */ u8 unk_0x8A[0x2];
     /* 0x8C */ GXColor mPrmClr;
     /* 0x90 */ GXColor mEnvClr;
     /* 0x94 */ u8 mTexAnmIdx;
@@ -1404,6 +1405,14 @@ void fn_800EA58C(JPAEmitterWorkData* work) {
     x = JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f;
     TVec3f_set(&work->mVelOmni, x, y, z);
     TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
+}
+
+void fn_800EA928(JPAEmitterWorkData* work) {
+    TVec3f_set(&work->mVolumePos, work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter),
+               work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter),
+               work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter));
+    TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
+    TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
 }
 
 JPADynamicsBlock* fn_800EAF38(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {

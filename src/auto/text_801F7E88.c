@@ -55,8 +55,7 @@ extern "C" void fn_801F7E88(UnkActorManager* self) {
         UnkActor* actor = self->mActors[i];
 
         if (actor != NULL && actor->unk_0x11C) {
-            if (actor->mLayer != 0 ||
-                (actor->unk_0x194 && !scene->unk_0xCC.isInside(actor->mPos.x, actor->mPos.y))) {
+            if (actor->mLayer != 0 || (actor->unk_0x194 && !scene->unk_0xCC.isInside(actor->mPos))) {
                 actor->unk_0x11C = false;
             }
         }

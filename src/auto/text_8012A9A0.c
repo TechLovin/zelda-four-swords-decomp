@@ -43,3 +43,26 @@ void fn_802D9FF4(void* self, s32 arg1, s32 arg2);
 void fn_80136798(void* self, s32 arg1, s32 arg2);
 void* fn_80119DD0(void);
 void fn_80119468(void* self, s32 arg1, s32 arg2);
+
+void fn_8012A9A0(UnkStruct_8012B0D8* self) {
+    fn_8012A5EC(self);
+    if (!self->unk_0x404) {
+        fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+        if (fn_803865B8(0)) {
+            fn_80388EEC(0);
+            self->unk_0x250 = 40;
+            self->unk_0x404 = TRUE;
+        }
+    } else if (self->unk_0x250 == 0) {
+        UnkStruct_8053AB10_24* camera;
+
+        fn_801183BC(fn_8011921C());
+        camera = lbl_8053AB10->unk_0x24;
+        camera->unk_0x17A = TRUE;
+        camera->unk_0x179 = FALSE;
+        fn_802D9FF4(fn_802D6A9C(), 0, 0);
+        fn_80136798(lbl_8053AAF8, 0xD, 0);
+        fn_80119468(fn_80119DD0(), 0, 1);
+        self->unk_0x230++;
+    }
+}

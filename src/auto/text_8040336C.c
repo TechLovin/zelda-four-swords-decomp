@@ -36,11 +36,7 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
-static inline UnkEntry_8050EC80* getCurrentEntry(void) {
-    return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
-}
-
-static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+static inline BOOL isEntryBitSet(s32 entry, s32 index, s32 bit) {
     u32 mask;
 
     if (index < 0 || index > 7) {
@@ -50,7 +46,11 @@ static inline BOOL isIndexBitSet(s32 index, s32 bit) {
         return FALSE;
     }
     mask = 1 << (index * 4 + bit);
-    return (mask & getCurrentEntry()->unk_0x14) != 0;
+    return (mask & lbl_8050EC80.mEntries[entry].unk_0x14) != 0;
+}
+
+static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+    return isEntryBitSet(lbl_8050EC80.mIndex, index, bit);
 }
 
 s32 fn_8040336C(s32 index) {

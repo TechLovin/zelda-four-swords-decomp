@@ -112,6 +112,18 @@ void fn_80086F44(JSUPtrList* self);
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 #pragma cplusplus reset
 
+JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80498FB8;
+        fn_8008425C(self);
+        fn_80083660(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8008657C(void) {
 
 }

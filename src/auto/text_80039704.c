@@ -167,6 +167,10 @@ BOOL fn_80039A44(const u16* flags, s32 bit) {
     return (*flags & (1 << bit)) != 0;
 }
 
+BOOL fn_80039A64(const JASTrackPort* port, u32 index) {
+    return (port->unk_0x02 & (1 << index)) != 0;
+}
+
 extern u8 lbl_80493670[];
 extern u8 lbl_80491994[];
 HandlerTable* fn_80039ABC(HandlerTable* self, s16 shouldDelete) {

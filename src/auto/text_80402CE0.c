@@ -48,7 +48,6 @@ public:
 
 extern "C" {
 extern const f32 lbl_80543868; /* 0.5f */
-UnkBox2f* fn_80095FB4(J2DPane* pane);
 }
 #pragma cplusplus reset
 

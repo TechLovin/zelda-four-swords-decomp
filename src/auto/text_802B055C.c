@@ -53,10 +53,14 @@ static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
 void fn_802B055C(UnkStruct_802B055C* arg0) {
     UnkVec pos;
     GXColor color;
+    f32 size;
+    f32 x;
+    f32 y;
 
     if (arg0->unk_0x254 == 0) {
-        if (arg0->unk_0x258 > lbl_80540990) {
-            arg0->unk_0x258 -= lbl_80540994;
+        size = arg0->unk_0x258;
+        if (size > lbl_80540990) {
+            arg0->unk_0x258 = size - lbl_80540994;
             if (arg0->unk_0x258 <= lbl_80540990) {
                 arg0->unk_0x258 = lbl_80540990;
             }
@@ -71,12 +75,15 @@ void fn_802B055C(UnkStruct_802B055C* arg0) {
         }
     }
 
-    pos.x = arg0->unk_0x00C.x + lbl_8054099C;
-    pos.y = arg0->unk_0x00C.y + lbl_8054099C;
+    size = arg0->unk_0x258;
+    y = lbl_8054099C + arg0->unk_0x00C.y;
+    x = lbl_8054099C + arg0->unk_0x00C.x;
+    pos.x = x;
+    pos.y = y;
     pos.z = lbl_80540990;
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 0x80;
-    drawShadow(arg0->unk_0x004, &pos, color, arg0->unk_0x258);
+    drawShadow(arg0->unk_0x004, &pos, color, size);
 }

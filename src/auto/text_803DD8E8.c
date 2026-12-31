@@ -27,9 +27,9 @@ void fn_803DD8E8(UnkActor_803DD8E8* self) {
 }
 
 void fn_803DD93C(UnkActor_803DD8E8* self) {
-    self->unk_0x7C += 0.1f;
-    if (self->unk_0x7C >= 1.0f) {
-        self->unk_0x7C = 1.0f;
+    self->unk_0x7C += 10.0f;
+    if (self->unk_0x7C >= 255.0f) {
+        self->unk_0x7C = 255.0f;
         self->mState = 6;
     }
 }

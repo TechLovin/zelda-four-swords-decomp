@@ -125,3 +125,23 @@ u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection) {
     return TRUE;
 }
 
+void fn_8007A298(JKRAramArchive* self) {
+    if (lbl_8053A8A0 == self) {
+        lbl_8053A8A0 = NULL;
+    }
+    if (self->mArcInfoBlock != NULL) {
+        SDIFileEntry* fileEntry = self->mFiles;
+        u32 i;
+        for (i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
+            if (fileEntry->data != NULL) {
+                fn_800838F4(fileEntry->data, self->mHeap);
+            }
+            fileEntry++;
+        }
+        fn_800838F4(self->mArcInfoBlock, self->mHeap);
+        self->mArcInfoBlock = NULL;
+    }
+    fn_80087298(lbl_8052E844, self->mFileLoaderLink);
+    self->mIsMounted = FALSE;
+}
+

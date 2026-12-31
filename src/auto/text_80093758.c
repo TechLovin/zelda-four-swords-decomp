@@ -163,11 +163,6 @@ struct TBox2 {
         f.add(x, y);
     }
 
-    void addPos(const TVec2& pos) {
-        i.add(pos);
-        f.add(pos);
-    }
-
     void intersect(const TBox2& other) {
         i.setMax(other.i);
         f.setMin(other.f);

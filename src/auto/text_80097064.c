@@ -134,6 +134,10 @@ void fn_8009F5B8(void) {
 
 }
 
+s32 fn_800A1E78(void) {
+    return 0;
+}
+
 void fn_800A1EA8(void) {
 
 }

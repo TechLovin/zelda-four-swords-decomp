@@ -4,18 +4,46 @@
 /* JSystem's JAudio code, written in C: wave banks and the BNK parser. */
 typedef struct JKRHeap JKRHeap;
 
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x00[0x18];
+} OSMutex; // size 0x18
+
+void fn_80043568(OSMutex* mutex); /* OSLockMutex */
+void fn_80043644(OSMutex* mutex); /* OSUnlockMutex */
+
+/* JSystem's scoped lock: the constructor locks, the destructor unlocks. */
+typedef struct JASMutexLock {
+    /* 0x00 */ OSMutex* mMutex;
+} JASMutexLock;
+
+static inline void JASMutexLock_ct(JASMutexLock* self, OSMutex* mutex) {
+    self->mMutex = mutex;
+    fn_80043568(self->mMutex);
+}
+
+static inline void JASMutexLock_dt(JASMutexLock* self) {
+    fn_80043644(self->mMutex);
+}
+
+typedef struct JASHeap {
+    /* 0x00 */ u8 unk_0x00[0x38];
+    /* 0x38 */ u8* mBase;
+} JASHeap;
+
 typedef struct JASWaveInfo {
     /* 0x00 */ u8 unk_0x00;
     /* 0x01 */ u8 mBaseKey;
-    /* 0x02 */ u8 unk_0x02[0x22];
+    /* 0x02 */ u8 unk_0x02[6];
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ u8 unk_0x0C[0x18];
     /* 0x24 */ s32* unk_0x24;
 } JASWaveInfo; // size 0x28
 
 typedef struct JASWaveHandle {
     /* 0x00 */ void* vtable;
     /* 0x04 */ JASWaveInfo mWaveInfo;
-    /* 0x2C */ void* unk_0x2C;
-    /* 0x30 */ u32 unk_0x30;
+    /* 0x2C */ JASHeap* unk_0x2C;
+    /* 0x30 */ u32 unk_0x30; /* wave ID */
     /* 0x34 */ struct JASWaveHandle* mNext;
     /* 0x38 */ struct JASWaveHandle* mPrev;
 } JASWaveHandle; // size 0x3C

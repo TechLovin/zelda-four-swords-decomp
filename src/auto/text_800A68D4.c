@@ -1240,6 +1240,17 @@ extern "C" void fn_800A6C44(J2DColorBlock* self) {
     fn_8005C46C((GXCullMode)self->mCullMode);
 }
 
+/* J2DTexGenBlock::initialize() */
+extern "C" void fn_800A6D38(J2DTexGenBlock* self) {
+    self->mTexGenNum = 0;
+    for (int i = 0; i < 8; i++) {
+        J2DTexCoord_setTexCoordInfo(&self->mTexCoord[i], &lbl_804631F0[0]);
+    }
+    for (int i = 0; i < 8; i++) {
+        self->mTexMtx[i] = 0;
+    }
+}
+
 /* J2DTexGenBlock::setGX() */
 extern "C" void fn_800A6E28(J2DTexGenBlock* self) {
     fn_8005B93C(self->mTexGenNum);

@@ -221,6 +221,15 @@ s32 fn_80034460(void* unused, JASTrack* track, s32* args) {
     return 0;
 }
 
+s32 fn_80034470(void* unused, JASTrack* track, u32* args) {
+    u32 value = args[0];
+
+    if (value < 0x100) {
+        fn_80037060(track, value);
+    }
+    return 0;
+}
+
 s32 fn_800344E0(void* unused, JASTrack* track, u32* args) {
     fn_80037F70(track, args[0], args[1], args[2], args[3], args[4]);
     return 0;

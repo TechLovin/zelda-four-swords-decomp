@@ -146,10 +146,15 @@ JAISoundMgr* fn_8003AF6C(JAISoundMgr* self, s16 shouldDelete) {
 }
 
 void fn_8003B0B0(JASSoundParams* self) {
-    self->mVolume = 1.0f;
-    self->mPitch = 1.0f;
-    self->mFxMix = 0.0f;
-    self->mPan = 0.5f;
-    self->mDolby = 0.0f;
+    /* 1.0f, 0.0f and 0.5f: this file's .sdata2 is still in a shared data unit. */
+    extern const f32 lbl_8053B298;
+    extern const f32 lbl_8053B29C;
+    extern const f32 lbl_8053B2A0;
+
+    self->mVolume = lbl_8053B298;
+    self->mPitch = lbl_8053B298;
+    self->mFxMix = lbl_8053B29C;
+    self->mPan = lbl_8053B2A0;
+    self->mDolby = lbl_8053B29C;
 }
 

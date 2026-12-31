@@ -14,3 +14,17 @@ typedef struct UnkStruct_8035E93C {
 extern const f32 lbl_805429A8; /* 1966.0f */
 extern const f32 lbl_805429AC;
 
+void fn_8035E93C(UnkStruct_8035E93C* self) {
+    if (self->unk_0x010 < lbl_805429A8) {
+        if (self->unk_0x244 == 0) {
+            self->unk_0x244 = 6;
+            self->unk_0x248++;
+            if (self->unk_0x248 >= 8) {
+                self->unk_0x248 = 0;
+            }
+        }
+        self->unk_0x010 += lbl_805429AC;
+    } else {
+        self->unk_0x11C = 0;
+    }
+}

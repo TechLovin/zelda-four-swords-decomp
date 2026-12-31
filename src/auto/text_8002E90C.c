@@ -227,7 +227,7 @@ extern "C" JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     return self;
 }
 
-extern "C" void fn_8002EEC4(JASWaveGroup* __restrict self, s32 index, u32 waveId, const JASWaveInfo* __restrict info) {
+extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
     self->unk_0x78[index].unk_0x30 = waveId;
     self->unk_0x78[index].mWaveInfo = *info;
     self->unk_0x78[index].mWaveInfo.unk_0x24 = (s32*)&self->unk_0x04[0x44];
@@ -400,6 +400,16 @@ void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap) {
     }
     lbl_8053A348 += freeSize - fn_80083A3C(heap);
     return bank;
+}
+
+s16* fn_80030380(s16* table) {
+    s16 mode;
+
+    do {
+        mode = table[0];
+        table += 3;
+    } while (mode <= 10);
+    return table;
 }
 
 u8* fn_80030394(u8* base, u32 offset) {

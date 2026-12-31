@@ -149,3 +149,7 @@ void fn_8007908C(void) {
 
 }
 
+s32 fn_80079090(void) {
+    return 0;
+}
+

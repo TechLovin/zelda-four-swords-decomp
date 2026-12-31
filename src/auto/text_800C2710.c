@@ -949,6 +949,10 @@ J3DTevOrder* fn_800DE0B8(J3DTevBlock4* block, u32 idx) {
     return &block->mTevOrder[idx];
 }
 
+void fn_800DE30C(J3DTevBlock4* block, u32 idx, const J3DTevSwapModeTable* table) {
+    block->mTevSwapModeTable[idx] = *table;
+}
+
 J3DTevSwapModeTable* fn_800DE32C(J3DTevBlock4* block, u32 idx) {
     return &block->mTevSwapModeTable[idx];
 }

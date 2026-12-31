@@ -368,8 +368,6 @@ JKRArchive* fn_8007BC7C(JKRArchive* self, s32 entryNum, s32 mountMode) {
     return self;
 }
 
-#pragma cplusplus reset
-
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;
 }

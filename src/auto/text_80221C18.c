@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 // Growing circle that hits each player once (see fn_800F802C).
 typedef struct UnkHitCircle {
     /* 0x00 */ f32 x;

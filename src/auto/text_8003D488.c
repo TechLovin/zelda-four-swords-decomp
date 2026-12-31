@@ -286,7 +286,10 @@ typedef struct JAUSectionHeap {
 } JAUSectionHeap; // size 0x52C
 
 typedef struct JAUSection {
-    /* 0x00 */ u8 unk_0x00[0x30];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x14]; /* rest of JKRDisposer */
+    /* 0x18 */ JSUPtrLink mLink;
+    /* 0x28 */ u8 unk_0x28[0x8];
     /* 0x30 */ JAUSectionHeap* mSectionHeap;
     /* 0x34 */ JAUBankTableLink* mBuildingBankTable;
     /* 0x38 */ JAUDynamicSeqDataMgr mSeqDataMgr;

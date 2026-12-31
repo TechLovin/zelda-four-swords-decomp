@@ -299,6 +299,30 @@ typedef struct J3DJointTree {
     /* 0x44 */ void* mJointName;
 } J3DJointTree; /* size = 0x48 */
 
+static inline u16 J3DJointTree_getWEvlpMtxNum(const J3DJointTree* self) {
+    return self->mWEvlpMtxNum;
+}
+
+static inline u8 J3DJointTree_getWEvlpMixMtxNum(const J3DJointTree* self, u16 idx) {
+    return self->mWEvlpMixMtxNum[idx];
+}
+
+static inline u16* J3DJointTree_getWEvlpMixMtxIndex(const J3DJointTree* self) {
+    return self->mWEvlpMixMtxIndex;
+}
+
+static inline f32* J3DJointTree_getWEvlpMixWeight(const J3DJointTree* self) {
+    return self->mWEvlpMixWeight;
+}
+
+static inline u16* J3DJointTree_getWEvlpImportantMtxIdx(const J3DJointTree* self) {
+    return self->mWEvlpImportantMtxIdx;
+}
+
+static inline u16 J3DJointTree_getDrawFullWgtMtxNum(const J3DJointTree* self) {
+    return self->mDrawMtxData.mDrawFullWgtMtxNum;
+}
+
 static inline u16 J3DJointTree_getDrawMtxNum(const J3DJointTree* self) {
     return self->mDrawMtxData.mEntryNum;
 }
@@ -865,32 +889,28 @@ void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** 
     J3DJoint* curJoint = joint;
 
     while (TRUE) {
-        const J3DModelHierarchy* entry = *hierarchy;
         J3DJoint* newJoint = NULL;
         J3DMaterial* newMaterial = NULL;
         J3DShape* newShape = NULL;
 
-        switch (entry->mType) {
+        switch ((*hierarchy)->mType) {
         case 1:
-            *hierarchy = entry + 1;
+            (*hierarchy)++;
             fn_800E3550(self, curJoint, hierarchy, materialTable, shapeTable);
             break;
         case 2:
-            *hierarchy = entry + 1;
+            (*hierarchy)++;
             return;
         case 0:
             return;
         case 0x10:
-            *hierarchy = entry + 1;
-            newJoint = self->mJointNodePointer[entry->mValue];
+            newJoint = self->mJointNodePointer[(*hierarchy)++->mValue];
             break;
         case 0x11:
-            *hierarchy = entry + 1;
-            newMaterial = J3DMaterialTable_getMaterialNodePointer(materialTable, entry->mValue);
+            newMaterial = J3DMaterialTable_getMaterialNodePointer(materialTable, (*hierarchy)++->mValue);
             break;
         case 0x12:
-            *hierarchy = entry + 1;
-            newShape = J3DShapeTable_getShapeNodePointer(shapeTable, entry->mValue);
+            newShape = J3DShapeTable_getShapeNodePointer(shapeTable, (*hierarchy)++->mValue);
             break;
         }
 

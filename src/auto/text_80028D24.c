@@ -260,6 +260,13 @@ struct JASThreadCallStack {
     };
 };
 
+/* JKRThread::waitMessageBlock */
+static inline OSMessage JASThread_waitMessageBlock(JASThread* self) {
+    OSMessage message;
+    fn_80042FE4(&self->mMessageQueue, &message, OS_MESSAGE_BLOCK);
+    return message;
+}
+
 /* JKRThread::waitMessage */
 static inline OSMessage JASThread_waitMessage(JASThread* self, BOOL* received) {
     OSMessage message;
@@ -449,6 +456,36 @@ extern "C" void* fn_80029784(JASThread* self) {
         heap->free(command);
     }
 }
+
+void fn_800298C8(AIDCallback callback) {
+    u32 dacSize;
+    u32 size;
+    s32 i;
+
+    fn_80029A50(0);
+    dacSize = fn_8002A200();
+    size = dacSize * sizeof(s16);
+    for (i = 0; i < 3; i++) {
+        lbl_804B2518[i] = (s16*)fn_80084514(dacSize * sizeof(s16), lbl_8053A2C0, 0x20);
+        fn_80027B18(lbl_804B2518[i], size);
+        fn_80040F90(lbl_804B2518[i], size);
+    }
+    lbl_8053A2E0 = (s16**)fn_80084514(lbl_80539BC0 * sizeof(s16*), lbl_8053A2C0, 0);
+    for (i = 0; i < lbl_80539BC0; i++) {
+        lbl_8053A2E0[i] = (s16*)fn_80084514(fn_8002A200() * sizeof(s16), lbl_8053A2C0, 0x20);
+        fn_80027B18(lbl_8053A2E0[i], size);
+        fn_80040F90(lbl_8053A2E0[i], size);
+    }
+    lbl_8053A2E4 = lbl_80539BC0 - 1;
+    lbl_8053A2E8 = 0;
+    lbl_8053A2EC = 0;
+    fn_8002C1AC();
+    fn_8004F908(0);
+    fn_8004F538((u32)lbl_804B2518[2], size);
+    fn_8004F6D8(lbl_8053A300 != 0);
+    fn_8004F4F4(callback);
+}
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset

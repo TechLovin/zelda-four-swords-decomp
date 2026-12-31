@@ -1313,12 +1313,13 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 }
 
 #pragma cplusplus on
-void fn_800C2E30(J3DModel* self) {
+/* J3DModel::update */
+extern "C" void fn_800C2E30(J3DModel* self) {
     self->vtable->calc(self);
     self->vtable->entry(self);
 }
 
-#pragma cplusplus on
+/* J3DModel::entry */
 extern "C" void fn_800C305C(J3DModel* self) {
     lbl_80536C50.setModel(self);
 
@@ -1337,7 +1338,7 @@ extern "C" void fn_800C305C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    for (u16 i = 0; i < self->getModelData()->getJointTree().mJointNum; i++) {
+    for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
         J3DJoint* joint = self->getModelData()->getJointNodePointer(i);
 
         if (joint->getMesh() != NULL) {
@@ -1345,13 +1346,13 @@ extern "C" void fn_800C305C(J3DModel* self) {
         }
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
+/* J3DModel::calcNrmMtx */
 extern "C" void fn_800C33A0(J3DModel* self) {
     fn_800E43B4(self->mMtxBuffer);
 }
-#pragma cplusplus reset
+
+/* J3DModel::calcBumpMtx */
 extern "C" void fn_800C33C4(J3DModel* self) {
     if (self->getModelData()->mbHasBumpArray == 1) {
         int bumpMtxIdx = 0;

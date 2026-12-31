@@ -473,21 +473,18 @@ extern "C" bool fn_80086764(JKRUnitHeap* self) {
     u32 freeSize = 0;
     u8* bitmap = (u8*)self->mBitmap;
 
-    for (s32 i = 0; i < ((s32)self->mUnitCount + 7) / 8; i++) {
-        u8 used = *bitmap;
-
-        if (used != 0xFF) {
-            if (used == 0) {
+    for (s32 i = 0; i < ((s32)self->mUnitCount + 7) / 8; i++, bitmap++) {
+        if (*bitmap != 0xFF) {
+            if (*bitmap == 0) {
                 freeSize += self->mUnitSize * 8;
             } else {
                 for (s32 bit = 0; bit < 8; bit++) {
-                    if ((used & lbl_8053B770[bit]) == 0) {
+                    if ((*bitmap & lbl_8053B770[bit]) == 0) {
                         freeSize += self->mUnitSize;
                     }
                 }
             }
         }
-        bitmap++;
     }
     if (freeSize != self->mFreeSize) {
         fn_800890B0(lbl_8045E820, self->mFreeSize, freeSize);

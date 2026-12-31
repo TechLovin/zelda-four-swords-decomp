@@ -30,6 +30,23 @@ typedef struct MoveParam {
     /* 0x8 */ u32 mTime;
 } MoveParam; /* size: 0xC */
 
+/* JSystem's JASOscillator::Point */
+typedef struct JASOscillatorPoint {
+    /* 0x0 */ s16 mMode;
+    /* 0x2 */ s16 mTime;
+    /* 0x4 */ s16 mValue;
+} JASOscillatorPoint; /* size: 0x6 */
+
+/* JSystem's JASOscillator::Data */
+typedef struct JASOscillatorData {
+    /* 0x00 */ u32 mTarget;
+    /* 0x04 */ f32 mRate;
+    /* 0x08 */ const JASOscillatorPoint* mTable;
+    /* 0x0C */ const JASOscillatorPoint* mReleaseTable;
+    /* 0x10 */ f32 mScale;
+    /* 0x14 */ f32 mVertex;
+} JASOscillatorData; /* size: 0x18 */
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];

@@ -17,7 +17,7 @@ public:
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
     /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void setAlpha(int alpha);
+    /* 0x24 */ virtual void setAlpha(u8 alpha);
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();
     /* 0x30 */ virtual void unkVirtual_0x30();

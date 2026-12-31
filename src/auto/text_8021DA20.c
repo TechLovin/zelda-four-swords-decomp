@@ -30,3 +30,39 @@ extern const f32 lbl_8053FD78;
 extern const f32 lbl_8053FD7C;
 
 void fn_801D01A0(UnkActor_8021DA20* actor, UnkVec2* target, UnkVec2* out, f32 maxSpeed);
+
+void fn_8021DA20(UnkActor_8021DA20* self) {
+    UnkVec2 velocity;
+
+    self->velocityX = lbl_8053FD58;
+    self->velocityY = lbl_8053FD58;
+    self->velocityZ = lbl_8053FD58;
+    switch (self->state) {
+        case 4:
+            self->velocityZ = lbl_8053FD68;
+            break;
+        case 7:
+            self->velocityZ = lbl_8053FD6C;
+            break;
+        case 9:
+            self->velocityZ = lbl_8053FD70;
+            break;
+    }
+    switch (self->state) {
+        case 4:
+        case 7:
+            fn_801D01A0(self, &self->targetPos, &velocity, lbl_80539D40[0]);
+            self->velocityX = velocity.x;
+            self->velocityY = velocity.y;
+            break;
+        case 10:
+            self->velocityX = lbl_8053FD74;
+            self->velocityY = lbl_8053FD78;
+            break;
+        case 9:
+            self->velocityY = lbl_8053FD7C;
+            break;
+        case 8:
+            break;
+    }
+}

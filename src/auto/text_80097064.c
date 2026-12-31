@@ -498,6 +498,10 @@ s32 fn_8009E5B4(void) {
     return 0;
 }
 
+s32 fn_8009F4D0(void) {
+    return 0x13;
+}
+
 s32 fn_8009F590(void) {
     return 0;
 }

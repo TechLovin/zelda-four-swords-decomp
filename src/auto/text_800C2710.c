@@ -1279,21 +1279,18 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800C33C4(J3DModel* self) {
-    if (self->mModelData->mbHasBumpArray == 1) {
-        u16 materialNum = self->mModelData->mMaterialTable.mMaterialNum;
+    if (self->getModelData()->mbHasBumpArray == 1) {
         u32 bumpMtxIdx = 0;
+        u16 materialNum = self->getModelData()->mMaterialTable.mMaterialNum;
 
         for (u16 i = 0; i < materialNum; i++) {
-            J3DMaterial* material = self->mModelData->mMaterialTable.mMaterialNodePointer[i];
+            J3DMaterial* material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
 
             if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
-                J3DMtxBuffer* buffer = self->mMtxBuffer;
-
-                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale,
-                            buffer->mpNrmMtxArr[1][buffer->mCurrentViewNo],
-                            buffer->mpBumpMtxArr[1][bumpMtxIdx][buffer->mCurrentViewNo]);
-                fn_80040F90(self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo],
-                            self->mModelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));
+                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale, self->getNrmMtxPtr(),
+                            self->getBumpMtxPtr(bumpMtxIdx));
+                fn_80040F90(self->getBumpMtxPtr(bumpMtxIdx),
+                            self->getModelData()->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));
                 bumpMtxIdx++;
             }
         }

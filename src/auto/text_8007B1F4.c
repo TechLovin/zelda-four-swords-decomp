@@ -61,11 +61,6 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 
 void fn_8007B490(u32 request); // JKRAramPiece::doneDMA
 
-static inline JSUPtrLink* JSULink_ct(JSUPtrLink* self, void* object) {
-    fn_80086E2C(self, object);
-    return self;
-}
-
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 extern void dtor_80084580(void* ptr);

@@ -280,7 +280,7 @@ void fn_80025574(JAISound* self) {
 
 void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, JAIAudience* audience) {
     self->mHandle = 0;
-    self->mSoundID.mId.mFull = id.mId.mFull;
+    self->mSoundID = id;
     self->mStatus.init();
     self->mUserData = 0;
     self->mParams.init();

@@ -1058,30 +1058,25 @@ static inline u8* getLinePtr(const JUTConsole* self, s32 line) {
 }
 
 #pragma cplusplus on
-typedef union JUTColor {
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+/* JUtility::TColor */
+typedef struct JUTColor : public GXColor {
     JUTColor() {}
-    JUTColor(u8 r, u8 g, u8 b, u8 a) {
-        channels.r = r;
-        channels.g = g;
-        channels.b = b;
-        channels.a = a;
-    }
+    JUTColor(u8 r, u8 g, u8 b, u8 a) { set(r, g, b, a); }
 
-    void set(u32 color) { rgba = color; }
-    void set(u8 r, u8 g, u8 b, u8 a) {
-        channels.r = r;
-        channels.g = g;
-        channels.b = b;
-        channels.a = a;
+    void set(u32 color) { *(u32*)&r = color; }
+    void set(u8 red, u8 green, u8 blue, u8 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
     }
-
-    struct {
-        /* 0x00 */ u8 r;
-        /* 0x01 */ u8 g;
-        /* 0x02 */ u8 b;
-        /* 0x03 */ u8 a;
-    } channels;
-    u32 rgba;
 } JUTColor; // size 0x4
 
 struct JUTFont {
@@ -1458,6 +1453,23 @@ extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
         self->mActiveConsole = console;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
+    if (self->mDirectConsole != NULL) {
+        if (waitRetrace) {
+            BOOL interrupts = OSEnableInterrupts();
+            u32 retraceCount = fn_8004D140();
+
+            while (retraceCount == fn_8004D140()) {
+            }
+            OSRestoreInterrupts(interrupts);
+        }
+        fn_800880CC(self->mDirectConsole, JUTConsoleType_DIRECT);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

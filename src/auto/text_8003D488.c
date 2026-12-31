@@ -4,6 +4,12 @@ typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;
 
+/* A set of 256 bits, stored in words */
+typedef struct BitSet256 {
+    /* 0x00 */ u32 mWords[8];
+} BitSet256; // size 0x20
+
+extern u32 lbl_80539BE8;
 
 extern void* fn_8002898C(GlobalObject* object, s16 flag);
 extern void dtor_80084580(void* ptr);

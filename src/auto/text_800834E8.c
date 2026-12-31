@@ -149,6 +149,10 @@ extern "C" s32 fn_80083AC8(void) {
     return 0;
 }
 
+extern "C" BOOL fn_80083E34(JSUHeapTreeIterator* self, const JSUHeapTree* tree) {
+    return self->mTree != tree;
+}
+
 extern "C" s32 fn_80083E4C(void) {
     return 0;
 }

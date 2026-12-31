@@ -86,6 +86,18 @@ void fn_8037B5B4(UnkStruct_8037B488* arg0) {
     }
 }
 
+extern const u8 lbl_8053A1F4[2];
+extern u8 lbl_8053A1EC[4];
+extern u8 lbl_8053A1F0[4];
+void fn_8037B634(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x23C++;
+        arg0->unk_0x23C &= 3;
+        arg0->unk_0x234 = lbl_8053A1EC[arg0->unk_0x23C];
+        arg0->unk_0x238 = lbl_8053A1F0[arg0->unk_0x23C];
+    }
+}
+
 extern u8 lbl_8053A1E4[4];
 extern u8 lbl_8053A1E8[4];
 void fn_8037B67C(UnkStruct_8037B488* arg0) {

@@ -32,8 +32,6 @@ extern const char lbl_80477898[]; // "/DOL/framework.dol"
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern void* lbl_8053ACA8;
 extern void* lbl_8053AF80;
-extern const f32 lbl_8054360C; // 10.0f
-extern const f32 lbl_80543610; // 255.0f
 
 void OSResetSystem(int reset, u32 resetCode, BOOL forceMenu);
 BOOL __PADDisableRecalibration(BOOL disable);

@@ -14,3 +14,13 @@ typedef struct UnkActor {
 extern const f32 lbl_8053EB34; // 0.5f
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801B88A4(UnkActor* self) {
+    if (__fabsf(self->unk_0x44) >= lbl_8053EB34) {
+        if (self->unk_0x230 & 0x2000) {
+            fn_801F0E34(self, 0x50014, 0);
+        } else {
+            fn_801F0E34(self, 0x50015, 0);
+        }
+    }
+}

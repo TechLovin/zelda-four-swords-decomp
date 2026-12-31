@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct JKRHeap JKRHeap;
 typedef struct OSThread OSThread;
@@ -91,4 +92,21 @@ static inline UnkCommand_80401BA4* UnkCommand_ct(UnkCommand_80401BA4* self, s32 
         }
     }
     return self;
+}
+
+UnkCommand_80401BA4* fn_80401BA4(const char* path, s32 param_1, u8 mountDirection, s32 param_3) {
+    UnkCommand_80401BA4* command;
+    s32 entryNum = fn_8004810C(path);
+
+    if (entryNum == -1) {
+        command = NULL;
+    } else {
+        command = UnkCommand_ct(fn_80083868(sizeof(UnkCommand_80401BA4), -4, lbl_8053ADF0), param_1, mountDirection);
+        if (command != NULL) {
+            command->mEntryNum = entryNum;
+            command->unk_0x18 = param_3;
+            UnkThreadParam_add(&lbl_80529CA0, command);
+        }
+    }
+    return command;
 }

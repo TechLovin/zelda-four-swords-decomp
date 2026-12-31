@@ -26,10 +26,14 @@ typedef struct UnkStruct_800DFA98 {
     /* 0x8 */ s32 unk_0x8;
 } UnkStruct_800DFA98;
 
-/* fn_800E2968 returns its type, 'SMML' */
-typedef struct J3DShapeMtxMulti {
+typedef struct J3DShapeMtx {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mUseMtxIndex;
+} J3DShapeMtx; /* size = 0x8 */
+
+/* fn_800E2968 returns its type, 'SMML' */
+typedef struct J3DShapeMtxMulti {
+    /* 0x0 */ J3DShapeMtx base;
     /* 0x8 */ u16 mUseMtxNum;
     /* 0xC */ u16* mUseMtxIndexTable;
 } J3DShapeMtxMulti;

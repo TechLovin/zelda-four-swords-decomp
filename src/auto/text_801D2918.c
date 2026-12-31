@@ -40,8 +40,22 @@ static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
     v->y *= scale;
 }
 
+static inline void Vec2f_Sub(Vec2f* dst, const Vec2f* a, const Vec2f* b) {
+    f32 y;
+    f32 x;
+
+    x = a->x - b->x;
+    y = a->y - b->y;
+    dst->x = x;
+    dst->y = y;
+}
+
+static inline f32 Vec2f_LengthSq(const Vec2f* v) {
+    return v->x * v->x + v->y * v->y;
+}
+
 static inline void Vec2f_Normalize(Vec2f* v) {
-    f32 lengthSq = v->x * v->x + v->y * v->y;
+    f32 lengthSq = Vec2f_LengthSq(v);
 
     if (!(lengthSq <= lbl_8053F058 * lbl_80539D44[0])) {
         Vec2f_Scale(v, invSqrt(lengthSq));
@@ -62,3 +76,11 @@ BOOL fn_801D2918(UnkKnockback* self) {
     }
     return finished;
 }
+
+void fn_801D2978(UnkKnockback* self, const Vec2f* to, const Vec2f* from, s32 timer, f32 speed) {
+    Vec2f_Set(&self->mVelocity, to->x - from->x, to->y - from->y);
+    Vec2f_Normalize(&self->mVelocity);
+    Vec2f_Scale(&self->mVelocity, lbl_8053F064 * speed);
+    self->mTimer = timer;
+}
+

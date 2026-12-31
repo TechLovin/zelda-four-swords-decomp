@@ -1,5 +1,6 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 typedef struct QueueEntry {
     /* 0x0 */ u32 unk_0x0;
     /* 0x4 */ u32 unk_0x4;
@@ -1229,8 +1230,12 @@ s32 PPCMfmsr(void) {
     return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
 }
 
-s32 PPCMtmsr(void) {
-    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
+extern OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler);
+extern void DMAErrorHandler(OSError error, OSContext* context, ...);
+extern void OSSwitchFPUContext(__OSException exception, OSContext* context);
+extern int vprintf(const char* format, va_list args);
+void PPCMtmsr(u32 newMSR) {
+    M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
 s32 PPCMfhid0(void) {
@@ -1650,6 +1655,36 @@ void L2GlobalInvalidate(void) {
     }
 }
 
+#pragma dont_inline on
+void __OSCacheInit(void) {
+    u32 oldMSR;
+
+    if (!(PPCMfhid0() & 0x8000)) {
+        ICEnable();
+        DBPrintf("L1 i-caches initialized\n");
+    }
+    if (!(PPCMfhid0() & 0x4000)) {
+        DCEnable();
+        DBPrintf("L1 d-caches initialized\n");
+    }
+    if (!(PPCMfl2cr() & 0x80000000)) {
+        oldMSR = PPCMfmsr();
+        __sync();
+        PPCMtmsr(0x30);
+        __sync();
+        __sync();
+        PPCMtl2cr(PPCMfl2cr() & ~0x80000000);
+        __sync();
+        L2GlobalInvalidate();
+        PPCMtmsr(oldMSR);
+        PPCMtl2cr((PPCMfl2cr() | 0x80000000) & ~0x00200000);
+        DBPrintf("L2 cache initialized\n");
+    }
+    OSSetErrorHandler(1, DMAErrorHandler);
+    DBPrintf("Locked cache machine check handler installed\n");
+}
+#pragma dont_inline reset
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -1661,6 +1696,23 @@ void OSClearContext(OSContext* context) {
         __OSFPUContext = NULL;
     }
 }
+
+#pragma dont_inline on
+void __OSContextInit(void) {
+    __OSSetExceptionHandler(7, OSSwitchFPUContext);
+    __OSFPUContext = NULL;
+    DBPrintf("FPU-unavailable handler installed\n");
+}
+
+void OSReport(const char* msg, ...) {
+    va_list args;
+
+    va_start(args, msg);
+    vprintf(msg, args);
+    va_end(args);
+}
+
+#pragma dont_inline reset
 
 void __OSModuleInit(void) {
     __OSModuleInfoList.tail = NULL;

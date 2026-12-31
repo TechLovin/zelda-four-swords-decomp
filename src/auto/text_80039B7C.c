@@ -155,8 +155,10 @@ extern "C" s32 fn_8003A5DC(void) {
 
 /* Reads and runs one command; FALSE at the end of the list. */
 extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
-    s32 command = self->readU32();
+    const u32* ptr = self->mParsePointer;
+    s32 command = *ptr++;
 
+    self->mParsePointer = ptr;
     switch (command) {
         case '>_AA':
             return FALSE;

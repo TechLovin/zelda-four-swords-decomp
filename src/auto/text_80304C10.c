@@ -53,3 +53,39 @@ s32 fn_8030AAF4(s32 arg0);
 u32 fn_80403284(const char* name); /* resource size */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_80304C10(s32 index, const char* fileName, u32 gbaAddress, u8 arg3, s32 id) {
+    UnkTransfer* transfer;
+    s32 size;
+
+    if (fileName == NULL) {
+        return FALSE;
+    }
+    if (!fn_8030A308(lbl_8053AD30, fn_8030AAF4(index))) {
+        return FALSE;
+    }
+
+    transfer = &lbl_804FBC18[index][lbl_80504A28[index]];
+    transfer->unk_0x104 = 0;
+    if (gbaAddress == 0x0600C000 || gbaAddress == 0x0600E000) {
+        size = fn_80403284(fileName);
+    } else {
+        size = lbl_8053AAF8->unk_0xA4->getResSize(lbl_8053AAF8->unk_0xA4->getResource('????', fileName));
+    }
+    transfer->sizeInWords = (size + 3) / 4;
+    transfer->gbaAddress = gbaAddress;
+    transfer->unk_0x119 = 0;
+    transfer->unk_0x11A = arg3;
+    transfer->id = id;
+    transfer->unk_0x118 = 1;
+    transfer->unk_0x10C = 0;
+    fn_8006D9C0(transfer->fileName, fileName);
+
+    lbl_80504A28[index]++;
+    if (lbl_80504A28[index] >= 32) {
+        lbl_80504A28[index] = 0;
+    }
+    return TRUE;
+}
+#pragma cplusplus reset

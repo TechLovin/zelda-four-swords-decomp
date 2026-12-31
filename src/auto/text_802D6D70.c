@@ -395,11 +395,23 @@ static inline s32 getNibbleIndex(s32 arg0) {
     return arg0 < 8 ? 0 : arg0 - 7;
 }
 
+static inline s32 getNibbleShift(s32 arg0) {
+    return 60 - arg0 * 4;
+}
+
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
     s32 index = arg1 < 8 ? 0 : arg1 - 7;
     s32 shift = 60 - arg2 * 4;
 
     return (((u64)0xF << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
+}
+
+void fn_802D7BE8(UnkStruct_802D7544* self, s32 arg1, s32 arg2, u32 value) {
+    s32 index = getNibbleIndex(arg1);
+    s32 shift = 60 - arg2 * 4;
+
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] &= ((u64)0xF << shift) ^ 0xFFFFFFFFFFFFFFFFLL;
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] |= (u64)value << shift;
 }
 
 void fn_802D7D00(UnkStruct_802D7544* self, s32 arg1, s32 bit, u8 set) {

@@ -36,3 +36,20 @@ void fn_801F3668(UnkActor* self);
 void fn_8021D2FC(UnkActor* self);
 }
 
+void fn_8021D2FC(UnkActor* self) {
+    if (self->unkVirtual_0x34()) {
+        fn_801F3668(self);
+        return;
+    }
+
+    switch (self->unk_0x248) {
+    case 0:
+        if (self->mTimer > 1) {
+            self->mTimer--;
+        } else if (fn_801CECF4(self, 'FBAL', lbl_8053FD38, lbl_8053FD3C)) {
+            fn_801F0E34(self, 0x50030, 0);
+            self->mTimer = 120;
+        }
+        break;
+    }
+}

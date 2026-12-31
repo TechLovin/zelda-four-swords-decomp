@@ -957,23 +957,6 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_800391E0(void* arg) {
-    TTrackList& list = *(TTrackList*)arg;
-    TTrackLinkList::iterator it = list.begin();
-    while (it != list.end()) {
-        JASTrackObject* track;
-        TTrackLinkList::iterator next = it;
-        ++next;
-        track = (JASTrackObject*)&*it;
-        if (fn_80039060(track) < 0) {
-            list.Remove(track);
-            if (track->mAutoDelete) {
-                delete track;
-            }
-        }
-        it = next;
-    }
-}
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

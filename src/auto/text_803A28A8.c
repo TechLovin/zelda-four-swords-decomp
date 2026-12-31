@@ -96,6 +96,10 @@ static inline void UnkActor_set150(UnkActor* actor, u8 arg1, s32 arg2) {
     actor->unk_0x19E = arg1;
 }
 
+void fn_803A2BF8(UnkActorState* self) {
+    self->unk_0x5C = 1;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

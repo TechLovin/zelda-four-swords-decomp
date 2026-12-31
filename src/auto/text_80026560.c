@@ -8,3 +8,8 @@ s32 fn_80026E78(void) {
 void fn_80026E88(void) {
 
 }
+
+s32 fn_80026E8C(void) {
+    return 0;
+}
+

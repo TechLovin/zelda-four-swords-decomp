@@ -523,6 +523,15 @@ s32 fn_800BC460(void) {
     return 1;
 }
 
+void fn_800BC468(J3DDrawPacket* self, J3DDrawPacket* packet) {
+    if (self->mpFirstChild == NULL) {
+        self->mpFirstChild = packet;
+    } else {
+        packet->mpNextPacket = self->mpFirstChild;
+        self->mpFirstChild = packet;
+    }
+}
+
 void fn_800BC488(void) {
 
 }

@@ -6,3 +6,6 @@ typedef struct {
     /* 0x11C */ u8 unk_0x11C;
 } UnkStruct_8037691C;
 
+void fn_8037691C(UnkStruct_8037691C* self) {
+    self->unk_0x11C = 0;
+}

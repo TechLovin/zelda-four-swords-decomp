@@ -49,9 +49,8 @@ static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
 
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->vtable = lbl_804919E4;
+    JASWaveInfo_ct(&self->mWaveInfo);
     self->vtable = lbl_804919D0;
-    self->mWaveInfo.mBaseKey = 60;
-    self->mWaveInfo.unk_0x24 = lbl_80539BD8;
     self->unk_0x2C = NULL;
     self->unk_0x30 = 0;
     self->mNext = NULL;

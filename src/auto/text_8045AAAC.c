@@ -25,7 +25,7 @@ struct UnkSoundInfo_8045AAAC {
 extern "C" {
 u8 fn_8003C358(const JAUSoundTable* self, JAISoundID id);                 /* JAUSoundTable::getTypeID */
 JAUSoundTableItem* fn_8003C484(const JAUSoundTable* self, JAISoundID id); /* JAUSoundTable::getData */
-s32 fn_8045AAAC(UnkSoundInfo_8045AAAC* self, JAISoundID id);
+s32 fn_8045AAAC(const UnkSoundInfo_8045AAAC* self, JAISoundID id);
 }
 
 s32 fn_8045AAAC(UnkSoundInfo_8045AAAC* self, JAISoundID id) {

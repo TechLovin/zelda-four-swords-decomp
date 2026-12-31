@@ -32,7 +32,7 @@ typedef struct JASInstParam {
 /* This only declares the virtual function, to call it. */
 class JASInstEffectVirtual {
 public:
-    /* 0x08 */ virtual void effect(int key, int velocity, JASInstParam* param);
+    /* 0x08 */ virtual void effect(u32 key, s32 velocity, JASInstParam* param);
 };
 #pragma cplusplus reset
 
@@ -104,12 +104,12 @@ JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" BOOL fn_80030570(JASDrumSet* self, u32 key, s32 velocity, JASInstParam* param) {
+extern "C" BOOL fn_80030570(JASDrumSet* self, s32 key, s32 velocity, JASInstParam* param) {
     JASPerc* perc;
     JASInstEffect* effect;
     u32 i;
 
-    if (key >= 128) {
+    if ((u32)key >= 128) {
         return FALSE;
     }
     perc = self->mPercs[key];

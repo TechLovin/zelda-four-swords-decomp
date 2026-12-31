@@ -35,3 +35,24 @@ extern DestructorChain lbl_804BC4F8;
 extern UnkStruct_80119E5C lbl_804BC504;
 extern s8 lbl_8053AA91;
 extern const f32 lbl_8053C798;
+
+UnkStruct_80119E5C* fn_80119DD0(void) {
+    if (!lbl_8053AA91) {
+        lbl_804BC504.unk_0x0 = 0;
+        lbl_804BC504.unk_0x1 = 0;
+        lbl_804BC504.unk_0x2 = 0;
+        lbl_804BC504.unk_0x8 = 0;
+        lbl_804BC504.unk_0xC = 0;
+        lbl_804BC504.unk_0x10 = 0;
+        lbl_804BC504.unk_0x14 = lbl_8053C798;
+        lbl_804BC504.unk_0x18 = lbl_8053C798;
+        lbl_804BC504.unk_0x1C = 0;
+        lbl_804BC504.unk_0x20 = 0;
+        lbl_804BC504.unk_0x24 = 0;
+        lbl_804BC504.unk_0x28 = 0;
+        lbl_804BC504.unk_0x2C = 0;
+        __register_global_object(&lbl_804BC504, fn_80119E5C, &lbl_804BC4F8);
+        lbl_8053AA91 = 1;
+    }
+    return &lbl_804BC504;
+}

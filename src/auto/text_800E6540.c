@@ -374,6 +374,14 @@ static inline u32 JPABaseShape_getClrLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mClrAnmRndmMask;
 }
 
+static inline void JPABaseShape_getPrmClr(const JPABaseShape* self, s16 idx, GXColor* dst) {
+    *dst = self->mPrmClrAnmTbl[idx];
+}
+
+static inline void JPABaseShape_getEnvClr(const JPABaseShape* self, s16 idx, GXColor* dst) {
+    *dst = self->mEnvClrAnmTbl[idx];
+}
+
 static inline u8 JPABaseShape_getTexIdx(const JPABaseShape* self) {
     return self->mData->mTexIdx;
 }

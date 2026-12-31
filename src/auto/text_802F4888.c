@@ -13,3 +13,8 @@ typedef struct UnkStruct_802F4888 {
 
 void* fn_802D6A9C(void);
 void fn_802D7934(void* self, s32 arg1);
+
+void fn_802F4888(UnkStruct_802F4888* self) {
+    fn_802D7934(fn_802D6A9C(), self->unk_0x090 & 0xF);
+    self->unk_0x11C = 0;
+}

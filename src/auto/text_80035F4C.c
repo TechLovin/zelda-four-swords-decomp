@@ -708,7 +708,8 @@ void fn_8003875C(JASTrack* track, u16 timebase) {
     track->mTempoChanged = TRUE;
 }
 
-void fn_80038774(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, TChannelMgr* mgr) {
+void fn_80038774(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, void* data) {
+    TChannelMgr* mgr = (TChannelMgr*)data;
     JASTrack* track = mgr->mTrack;
     s32 i;
 

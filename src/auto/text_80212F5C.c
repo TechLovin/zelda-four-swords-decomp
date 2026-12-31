@@ -30,3 +30,19 @@ typedef struct UnkActor_80212F5C {
 extern const f32 lbl_8053FB48; /* 1.0f */
 extern const f32 lbl_8053FB4C;
 
+void fn_80212F5C(UnkActor_80212F5C* self) {
+    self->unk_0xC.y -= lbl_8053FB48;
+    self->unk_0x24.x = self->unk_0xC.x;
+    self->unk_0x24.y = self->unk_0xC.y;
+    self->unk_0x24.z = self->unk_0xC.z;
+    self->unk_0x230 |= 0x2200;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x54.x = lbl_8053FB4C;
+    self->unk_0x54.y = lbl_8053FB4C;
+    self->unk_0x54.z = lbl_8053FB4C;
+    self->unk_0x70 *= self->unk_0x54.x;
+    self->unk_0x78 *= self->unk_0x54.x;
+    self->unk_0x74 *= self->unk_0x54.y;
+    self->unk_0x7C *= self->unk_0x54.y;
+}

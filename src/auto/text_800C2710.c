@@ -922,14 +922,26 @@ typedef struct ResTIMG {
     /* 0x09 */ u8 unk_0x09[0x17];
 } ResTIMG; /* size = 0x20 */
 
+extern void* lbl_8049ADC0[];  /* J3DTexture vtable */
+void* fn_80084370(u32 size); /* operator new */
+
+#pragma cplusplus on
 typedef struct J3DTexture {
+    J3DTexture(u16 num, ResTIMG* res) {
+        vtable = lbl_8049ADC0;
+        mNum = num;
+        unk_0x2 = 0;
+        mpRes = res;
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     /* 0x0 */ u16 mNum;
     /* 0x2 */ u16 unk_0x2;
     /* 0x4 */ ResTIMG* mpRes;
     /* 0x8 */ void* vtable;
 } J3DTexture; /* size = 0xC */
 
-#pragma cplusplus on
 typedef struct J3DSys {
     void setModel(struct J3DModel* model) { mModel = model; }
     void setTexture(J3DTexture* texture) { mTexture = texture; }
@@ -1977,9 +1989,8 @@ extern "C" u8 fn_800CBB64(J3DMaterialFactory* factory, s32 idx) {
     return 1;
 }
 extern "C" J3DNBTScale fn_800CBB9C(J3DMaterialFactory* factory, s32 idx) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
     J3DNBTScale defaultScale = lbl_8046353C;
-    u16 materialID = factory->mpMaterialID[idx];
-    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
 
     if (initData->mNBTScaleIdx != 0xFFFF) {
         return factory->mpNBTScaleInfo[initData->mNBTScaleIdx];

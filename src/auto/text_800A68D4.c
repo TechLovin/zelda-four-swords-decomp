@@ -133,6 +133,10 @@ s32 fn_800AEF08(void) {
     return 0;
 }
 
+s32 fn_800AEF10(void) {
+    return 0;
+}
+
 void fn_800AEF18(void) {
 
 }

@@ -524,6 +524,11 @@ extern J3DShapeMtxLoadFunc lbl_8049BAF0[4];           /* J3DShapeMtx::sMtxLoadPi
 extern J3DShapeMtxConcatViewLoadFunc lbl_8049BB50[4]; /* J3DShapeMtxConcatView::sMtxLoadPipeline */
 extern u32 lbl_8053AA08;                              /* J3DShapeMtx::sCurrentPipeline */
 extern f32 (*lbl_8053AA18[2])[3][4];                  /* J3DShapeMtxConcatView::sMtxPtrTbl */
+extern u32 lbl_8053AA14;                              /* J3DShapeMtx::sTexMtxLoadType */
+
+#define GX_TEXMTX0 30
+
+void fn_800D32C0(f32 (*mtx)[4], u32 id);
 
 void fn_800BBF48(f32 (*mtx)[3], const Vec* scale); /* J3DScaleNrmMtx33 */
 

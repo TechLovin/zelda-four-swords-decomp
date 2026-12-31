@@ -1022,7 +1022,46 @@ extern "C" void fn_80087AC0(void) {
         fn_80089E44(print, color);
     }
 }
+
 #pragma cplusplus reset
+
+/* JUTConsole::~JUTConsole */
+JUTConsole* fn_80087FE0(JUTConsole* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804990B8;
+        fn_80088C54(lbl_8053A8E0, self);
+        fn_8007E75C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* JUTConsole::getObjectSizeFromBufferSize */
+u32 fn_80088050(u32 columns, u32 maxLines) {
+    return (columns + 2) * maxLines + sizeof(JUTConsole);
+}
+
+/* JUTConsole::getLineFromObjectSize */
+u32 fn_80088060(u32 objectSize, u32 columns) {
+    return (objectSize - sizeof(JUTConsole)) / (columns + 2);
+}
+
+/* JUTConsole::clear */
+void fn_80088070(JUTConsole* self) {
+    u32 i;
+
+    self->mViewLine = 0;
+    self->mFirstLine = 0;
+    self->mCurrentLine = 0;
+    self->mCurrentColumn = 0;
+    for (i = 0; i < self->mMaxLines; i++) {
+        setLineAttr(self, i, 0);
+    }
+    setLineAttr(self, 0, 0xFF);
+    *getLinePtr(self, 0) = 0;
+}
 
 extern u8 lbl_80499520[];
 extern u8 lbl_80499548[];

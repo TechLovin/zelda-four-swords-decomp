@@ -228,7 +228,7 @@ typedef struct JUTVideoVtable {
 } JUTVideoVtable;
 
 typedef struct JUTVideo {
-    /* 0x00 */ void* vtable;
+    /* 0x00 */ JUTVideoVtable* vtable;
     /* 0x04 */ const GXRenderModeObj* mRenderObj;
     /* 0x08 */ u32 unk_0x08;
     /* 0x0C */ u32 mRetraceCount;
@@ -899,6 +899,20 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
     fn_80086AF8(stream, &self->mType, 1);
     fn_80086AF8(stream, &self->mNameLength, 1);
     fn_80086AF8(stream, self->mName, self->mNameLength);
+    if (self->mType == 2 || self->mType == 3 || self->mType == 4) {
+        self->mName[self->mNameLength] = '\0';
+    }
+    return fn_800921F8(self, resType, archive);
+}
+
+void* fn_80092154(JUTResReference* self, const void* data, u32 resType, void* archive) {
+    const JUTResReference* src = data;
+
+    self->mType = src->mType;
+    self->mNameLength = src->mNameLength;
+    if (self->mNameLength != 0) {
+        memcpy(self->mName, src->mName, self->mNameLength);
+    }
     if (self->mType == 2 || self->mType == 3 || self->mType == 4) {
         self->mName[self->mNameLength] = '\0';
     }

@@ -1337,6 +1337,10 @@ extern void fn_80058074(s32 chan, s32 result);                // EraseCallback (
 extern s32 fn_80053214(s32 chan, CARDControl** pcard);        // __CARDGetControlBlock
 extern s32 fn_800532CC(CARDControl* card, s32 result);        // __CARDPutControlBlock
 extern s32 fn_80053480(s32 chan);                             // __CARDSync
+extern BOOL EXILock(s32 chan, u32 dev, void (*unlockedCallback)(s32 chan, OSContext* context));
+extern s32 fn_800526C8(s32 chan, u8* status);                 // __CARDReadStatus
+extern s32 fn_800527B8(s32 chan);                             // __CARDClearStatus
+extern s32 fn_80052908(s32 chan);                             // Retry (CARDBios.c)
 extern s32 fn_80052DF8(s32 chan, CARDCallback callback);      // __CARDReadSegment
 extern s32 fn_80052F2C(s32 chan, CARDCallback callback);      // __CARDWritePage
 extern void fn_800547C8(s32 chan, s32 result);                // BlockReadCallback

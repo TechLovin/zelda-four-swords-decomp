@@ -1108,6 +1108,21 @@ extern "C" void fn_800929D4(JUTTexture* self, s32 left, s32 top, s32 format, boo
         fn_8005BE5C();
     }
 }
+
+#pragma cplusplus on
+extern "C" JUTVideo* fn_80092A98(const GXRenderModeObj* mode) {
+    if (lbl_8053A980 == NULL) {
+        JUTVideo* video = (JUTVideo*)fn_80084370(sizeof(JUTVideo));
+
+        if (video != NULL) {
+            video = fn_80092B38(video, mode);
+        }
+        lbl_8053A980 = video;
+    }
+    return lbl_8053A980;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

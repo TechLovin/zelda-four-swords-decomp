@@ -141,6 +141,10 @@ void fn_800784E8(void) {
 
 }
 
+s32 fn_800784EC(void) {
+    return -2;
+}
+
 void fn_800784F4(void) {
 
 }

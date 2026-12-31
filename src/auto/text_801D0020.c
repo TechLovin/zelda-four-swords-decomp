@@ -48,12 +48,12 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
-s32 fn_801D0020(UnkActor_801D0020* self, const Vec2f* pos, s32 player, u8 preferX) {
+s32 fn_801D0020(UnkActor_801D0020* self, const Vec2f* pos, s32 player, u8 useShortAxis) {
     const Vec3f* target = &self->mPlayerPos[player];
     f32 dx = __fabsf(target->x - pos->x);
     f32 dy = __fabsf(target->y - pos->y);
 
-    if ((dx > dy && preferX == 0) || (dx >= dy && preferX == 1)) {
+    if ((dx > dy && useShortAxis == 0) || (dx <= dy && useShortAxis == 1)) {
         if (pos->x < target->x) {
             return 0;
         }

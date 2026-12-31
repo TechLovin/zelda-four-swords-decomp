@@ -84,7 +84,7 @@ static inline u8 isFreeTile(const Vec3f* pos, s32 layer) {
 }
 
 static inline u8 canPlaceBlock(UnkStruct_8026EE60* self) {
-    if (fn_80250D30(self->mPlayer) && isPlayerDirection(self->mDirection, self->mPlayer) &&
+    if (fn_80250D30(self->mPlayer) && isSameDirection(self->mDirection, self->mPlayer->mDirection) &&
         fn_8024FF84(self->mPlayer) < 0) {
         Vec3f pos;
         Vec3f offset;

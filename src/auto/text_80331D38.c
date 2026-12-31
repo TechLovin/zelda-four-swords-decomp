@@ -53,3 +53,37 @@ extern const f32 lbl_80541EFC; /* 8.0f */
 u8 fn_8022F9E4(s32 player, s32 arg1, u8 arg2, u8 arg3);
 u8 fn_80239C00(s32 player, const UnkRect* rect, s32 layer);
 u8 fn_8023F264(s32 player);
+
+void fn_80331D38(UnkActor_80331D38* self) {
+    UnkRect rect;
+    s32 i;
+
+    if (self->mPos.z < lbl_80541EFC && self->unk_0x268 > 0) {
+        rect.left = self->mRect.left;
+        rect.top = self->mRect.top;
+        rect.right = self->mRect.right;
+        rect.bottom = self->mRect.bottom;
+        rect.left += self->mPos.x;
+        rect.top += self->mPos.y;
+        rect.right += self->mPos.x;
+        rect.bottom += self->mPos.y;
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && fn_80239C00(i, &rect, self->unk_0x004) && fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
+                self->mPos.z = lbl_80541E9C;
+                self->unk_0x258 = 0;
+                self->unk_0x238 = 0;
+                self->unk_0x240 = 0;
+                self->unk_0x2B8.x = lbl_80541E9C;
+                self->unk_0x2B8.y = lbl_80541E9C;
+                self->unk_0x2B8.z = lbl_80541E9C;
+                self->unk_0x03C.x = lbl_80541E9C;
+                self->unk_0x03C.y = lbl_80541E9C;
+                self->unk_0x03C.z = lbl_80541E9C;
+                self->unk_0x25C = self->unk_0x0C8;
+                self->unk_0x0B8 = 2;
+                self->mState = 3;
+                break;
+            }
+        }
+    }
+}

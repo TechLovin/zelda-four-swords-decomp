@@ -35,7 +35,6 @@ typedef struct UnkView_8030C380 {
 } UnkView_8030C380;
 
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
-extern const f32 lbl_805416C8; /* 0.0f */
 
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderObj->fbWidth;

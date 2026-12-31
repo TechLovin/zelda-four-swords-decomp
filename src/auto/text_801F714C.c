@@ -27,3 +27,17 @@ void fn_801F714C(u16* angle, s32 target, u16 divisor, u16 maxStep) {
         *angle += (u16)step;
     }
 }
+
+void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep) {
+    if (*value != target) {
+        f32 step = scale * (target - *value);
+
+        if (step > maxStep) {
+            step = maxStep;
+        } else if (step < -maxStep) {
+            step = -maxStep;
+        }
+        *value += step;
+    }
+}
+

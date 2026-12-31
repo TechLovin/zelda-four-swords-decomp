@@ -2349,6 +2349,10 @@ void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, con
     anm->mTransData = fn_800A652C(data, data->mTransOffset);
 }
 
+void fn_800A5E58(J3DAnmKeyLoader* self, const J3DAnmColorFullData* data) {
+    fn_800A5E80(self, (J3DAnmColorFull*)self->mAnm, data);
+}
+
 void fn_800A5E80(J3DAnmKeyLoader* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

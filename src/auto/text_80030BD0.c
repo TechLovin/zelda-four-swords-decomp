@@ -73,22 +73,14 @@ static inline void JASDisposer_dt(JASWaveArc* self) {
     }
 }
 
-static inline void JSULink_dt(JSUPtrLink* self) {
-    if (self != NULL) {
-        fn_80086E44(self, 0);
-    }
-}
-
-static inline void JSUList_dt(JSUPtrList* self) {
-    if (self != NULL) {
-        fn_80086EDC(self, 0);
-    }
-}
-
 static inline void JSUTree_dt(JSUTree* self) {
     if (self != NULL) {
-        JSULink_dt(&self->mLink);
-        JSUList_dt(&self->mList);
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        if (&self->mList != NULL) {
+            fn_80086EDC(&self->mList, 0);
+        }
     }
 }
 
@@ -160,7 +152,7 @@ void fn_80030EF8(const char* path) {
 JASWaveArc* fn_80030F58(JASWaveArc* self) {
     JASDisposer_ct(self);
     self->vtable = lbl_80491B10;
-    fn_80028374(&self->mHeap, self);
+    JASWaveArc_initHeap(self);
     self->unk_0x48 = 0;
     self->unk_0x4C = 0;
     self->mEntryNum = -1;

@@ -1143,6 +1143,16 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     self->unk_0x14 = NULL;
 }
 
+UnkStruct_800C35C0* fn_800C35C0(UnkStruct_800C35C0* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A8DC;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800C3608(J3DFrameCtrl* self, s16 endFrame) {
     self->mAttribute = 2;
     self->mState = 0;

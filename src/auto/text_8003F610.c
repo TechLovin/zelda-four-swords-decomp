@@ -5944,9 +5944,19 @@ void fn_8005E8DC(s32 tevStage) {
 }
 
 void fn_8005E924(s32 tevStage, s32 indStage, u8 signedOffset, u8 replaceMode, s32 mtxSel) {
-    s32 wrap = replaceMode ? 6 : 0;       // GX_ITW_0 : GX_ITW_OFF
-    s32 biasSel = signedOffset ? 7 : 0;   // GX_ITB_STU : GX_ITB_NONE
+    s32 wrap;
+    s32 biasSel;
 
+    if (replaceMode) {
+        wrap = 6; // GX_ITW_0
+    } else {
+        wrap = 0; // GX_ITW_OFF
+    }
+    if (signedOffset) {
+        biasSel = 7; // GX_ITB_STU
+    } else {
+        biasSel = 0; // GX_ITB_NONE
+    }
     fn_8005E4A4(tevStage, indStage, 0, biasSel, mtxSel, wrap, wrap, 0, 0, 0);
 }
 
@@ -6534,6 +6544,20 @@ void fn_80063EFC(TRKBuffer* buffer) {
     fn_80064DF0(&instruction, gTRKExceptionStatus_804979FC.pc);
     notify.instruction = instruction;
     notify.exceptionID = gTRKExceptionStatus_804979FC.exceptionID;
+    fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
+}
+
+void fn_80063F80(TRKBuffer* buffer) {
+    ExceptionNotify notify;
+    u32 instruction;
+
+    memset(&notify, 0, sizeof(ExceptionNotify));
+    notify.length = sizeof(ExceptionNotify);
+    notify.commandID = DSMSG_NotifyStopped;
+    notify.pc = gTRKCPUState.pc;
+    fn_80064DF0(&instruction, gTRKCPUState.pc);
+    notify.instruction = instruction;
+    notify.exceptionID = (u16)gTRKCPUState.exceptionID;
     fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
 }
 

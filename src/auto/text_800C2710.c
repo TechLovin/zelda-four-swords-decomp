@@ -34,9 +34,13 @@ typedef struct GXColorS10 {
     /* 0x6 */ s16 a;
 } GXColorS10;
 
-struct J3DGXColorS10 : public GXColorS10 {
+struct J3DGXColorS10 {
     J3DGXColorS10() {}
-    J3DGXColorS10(GXColorS10 color) : GXColorS10(color) {}
+
+    /* 0x0 */ s16 r;
+    /* 0x2 */ s16 g;
+    /* 0x4 */ s16 b;
+    /* 0x6 */ s16 a;
 };
 #pragma cplusplus reset
 

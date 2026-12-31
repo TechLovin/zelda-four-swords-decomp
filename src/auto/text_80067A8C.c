@@ -1421,6 +1421,17 @@ extern "C" const char* fn_80077FF0(TProcessor* self) {
     return self->mSelectBase + value;
 }
 
+/* TProcessor's constructor */
+static inline TProcessor* TProcessor_construct(TProcessor* self, void* reference) {
+    *(void**)self = lbl_80498AB8;
+    self->unk_0x04[0] = reference;
+    self->unk_0x04[1] = NULL;
+    self->mCurrent = 0;
+    self->mStackSize = 0;
+    self->mOnEnd = fn_80077E68;
+    return self;
+}
+
 /* TSequenceProcessor's constructor */
 extern "C" TSequenceProcessor* fn_8007800C(TSequenceProcessor* self, void* reference, void* control) {
     *(void**)self = lbl_80498AB8;

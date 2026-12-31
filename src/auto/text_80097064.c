@@ -3755,7 +3755,6 @@ extern "C" void fn_800A5BD0(J3DAnmKeyLoader* self, J2DAnmBase* anm, const JUTDat
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern u8 lbl_80499AE8[];
 HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80499AE8;

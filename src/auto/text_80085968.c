@@ -802,14 +802,20 @@ static inline s32 diffIndex(const JUTConsole* self, s32 from, s32 to) {
 /* JUTConsole::scroll */
 void fn_80088A58(JUTConsole* self, s32 amount) {
     if (amount < 0) {
-        if (amount < -diffIndex(self, self->mFirstLine, self->mViewLine)) {
-            amount = -diffIndex(self, self->mFirstLine, self->mViewLine);
+        s32 limit = -diffIndex(self, self->mFirstLine, self->mViewLine);
+
+        if (amount < limit) {
+            amount = limit;
         }
     } else if (amount > 0) {
         if (diffIndex(self, self->mFirstLine, self->mCurrentLine) + 1U <= self->mHeight) {
             amount = 0;
-        } else if (amount > (s32)(diffIndex(self, self->mViewLine, self->mCurrentLine) - self->mHeight + 1)) {
-            amount = diffIndex(self, self->mViewLine, self->mCurrentLine) - self->mHeight + 1;
+        } else {
+            s32 limit = diffIndex(self, self->mViewLine, self->mCurrentLine) - self->mHeight + 1;
+
+            if (amount > limit) {
+                amount = limit;
+            }
         }
     }
     self->mViewLine += amount;

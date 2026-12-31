@@ -53,3 +53,27 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->right = right;
     rect->bottom = bottom;
 }
+
+void fn_801BE2D0(UnkActor* self, s32 arg1) {
+    UnkRect hitRect;
+    UnkRect rect;
+    UnkStruct_804CB8B0* manager;
+    s32 id;
+    s32 layer;
+
+    fn_801CE2BC(self, arg1);
+    if (self->mTimer != 0) {
+        self->mTimer--;
+    }
+    UnkRect_set(&rect, self->mPosX - lbl_8053ECB4, self->mPosY - lbl_8053ECB4, self->mPosX + lbl_8053ECB4,
+                self->mPosY + lbl_8053ECB4);
+    fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
+    if (self->mTimer == 0) {
+        UnkRect_set(&hitRect, self->mPosX - lbl_8053ECB4, self->mPosY - lbl_8053ECB4, self->mPosX + lbl_8053ECB4,
+                    self->mPosY + lbl_8053ECB4);
+        id = self->unk_0x198;
+        layer = self->unk_0x004;
+        manager = fn_8020D58C();
+        fn_8020D8C0(&manager->mLists[manager->unk_0x0], &hitRect, layer, id);
+    }
+}

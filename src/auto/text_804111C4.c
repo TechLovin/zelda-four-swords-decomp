@@ -34,3 +34,13 @@ void fn_8037AA7C(void);
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(UnkStruct_8009D340*, s32, f32, f32);
 void fn_80440EE8(UnkStruct_80440EE8*);
+
+void fn_804111C4(UnkStruct_804111C4* self) {
+    if (self->unk_0x350 == 0x15) {
+        fn_8037AA7C();
+    }
+    fn_8013B490(lbl_8053AB10);
+    self->unk_0x018->unk_0x100 = 1;
+    fn_8009D340(self->unk_0x018, lbl_8053AB10->unk_0x10, lbl_80543898, lbl_80543898);
+    fn_80440EE8(lbl_8053AED8);
+}

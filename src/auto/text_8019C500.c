@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -38,6 +39,28 @@ s32 fn_8023DE58(s32 index);
 u8 fn_8023F264(s32 index);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
+
+void fn_8019C500(UnkStruct_8019C500* self, s32 arg1) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i)) {
+            s32 id = self->unk_0x004;
+
+            if (id == fn_8023DE58(i)) {
+                Vec3f pos;
+
+                pos.x = self->unk_0x2A4[i].x;
+                pos.y = self->unk_0x2A4[i].y;
+                pos.z = self->unk_0x2A4[i].z;
+                if (arg1 == 0) {
+                    pos.y = lbl_8053E3EC + self->unk_0x010;
+                }
+                fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
+            }
+        }
+    }
+}
 
 UnkStruct_8019C500* fn_8019C7EC(UnkStruct_8019C500* self, s16 shouldDelete) {
     s32 i;

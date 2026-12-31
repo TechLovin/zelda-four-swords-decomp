@@ -491,6 +491,13 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
+SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
+    if (index < self->mArcInfoBlock->numFileEntries) {
+        return &self->mFiles[index];
+    }
+    return NULL;
+}
+
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
     int index = fileEntry - self->mFiles;
 

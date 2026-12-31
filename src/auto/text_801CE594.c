@@ -10,8 +10,6 @@ typedef struct UnkStruct_801CE594 {
     /* 0xF8 */ s32 unk_0xF8;
 } UnkStruct_801CE594;
 
-
-
 void fn_801CE594(UnkStruct_801CE594* arg0) {
     if (arg0->unk_0xD8 > 0 && arg0->unk_0xF8 == 2) {
         return;

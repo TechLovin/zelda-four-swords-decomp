@@ -1407,6 +1407,14 @@ typedef struct JUTDataFileHeader {
     /* 0x20 */ JUTDataBlockHeader mFirstBlock;
 } JUTDataFileHeader;
 
+static inline u32 JUTDataFileHeader_getBlockNum(const JUTDataFileHeader* file) {
+    return file->mBlockNum;
+}
+
+static inline const JUTDataBlockHeader* JUTDataBlockHeader_getNext(const JUTDataBlockHeader* block) {
+    return (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+}
+
 void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data);
 void fn_800CF70C(J3DAnmFullLoader* self, const J3DAnmColorFullData* data);
 void fn_800CF800(J3DAnmFullLoader* self, const J3DAnmTexPatternFullData* data);

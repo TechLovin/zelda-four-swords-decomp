@@ -1381,6 +1381,7 @@ typedef struct TRKBuffer {
 } TRKBuffer; // size 0x890
 
 #define DSMSG_CloseFile 0xD3
+#define DSMSG_PositionFile 0xD4
 #define DSREPLY_NotStopped 0x16
 
 // File request sent to the debugger (names inferred)
@@ -3423,6 +3424,33 @@ void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context) {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
+
+#pragma dont_inline on
+void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    StopAtNextInt_8053A4A0 = FALSE;
+    Callback_8053A4A8 = callback;
+    lbl_8053A4E0 = TRUE;
+    lbl_8053A4D8 = __OSGetSystemTime();
+
+    regs[2] = 0xA8000000;
+    regs[3] = offset >> 2;
+    regs[4] = length;
+    regs[5] = (u32)addr;
+    regs[6] = length;
+    lbl_8053A4A4 = length;
+    regs[7] = 3;
+
+    if (length > 0xA00000) {
+        OSCreateAlarm(&AlarmForTimeout_804B5878);
+        OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(20), AlarmHandlerForTimeout);
+    } else {
+        OSCreateAlarm(&AlarmForTimeout_804B5878);
+        OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    }
+}
+#pragma dont_inline reset
 
 void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset;

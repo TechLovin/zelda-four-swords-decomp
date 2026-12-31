@@ -163,15 +163,20 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_802B2728(UnkActor_802B2728* self) {
     if (self->unk_0x25C != 0) {
         UnkDrawParams params;
+        UnkDrawParams* drawParams = 0;
+        u8 palette = 0;
         GXColor color;
 
-        params.unk_0x1D = 0;
-        fn_801F06F0(self, lbl_8046CA80, self->unk_0x258 + 0x78, lbl_805409D8, lbl_805409D8, 0, 1);
+        params.unk_0x1D = palette;
+        if (palette != 0) {
+            drawParams = &params;
+        }
+        fn_801F06F0(self, lbl_8046CA80, self->unk_0x258 + 0x78, lbl_805409D8, lbl_805409D8, drawParams, 1);
         color.r = 0;
         color.g = 0;
         color.b = 0;
         color.a = 0x80;
         drawShadow(self->mLayer, &self->mPos, color, lbl_805409E8);
-        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x258 + 0x78, 0, 2, -1, 0, 0, 0);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x258 + 0x78, 0, 2, -1, palette, 0, 0);
     }
 }

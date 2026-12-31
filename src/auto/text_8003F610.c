@@ -3976,10 +3976,13 @@ static inline void GXXfVtxSpecs(void) {
         nNrm = 0;
     }
 
-    nCols = (u32)(33 - __cntlzw((__GXData->vcdLo >> 13) & 0xF)) / 2;
-    nTex = (u32)(33 - __cntlzw((u16)__GXData->vcdHi)) / 2;
+    nCols = 33 - __cntlzw((__GXData->vcdLo >> 13) & 0xF);
+    nCols /= 2;
+    nTex = 33 - __cntlzw((u16)__GXData->vcdHi);
+    nTex /= 2;
 
-    GX_WRITE_XF_REG(8, nCols | (nNrm << 2) | (nTex << 4));
+    reg = nCols | (nNrm << 2) | (nTex << 4);
+    GX_WRITE_XF_REG(8, reg);
     __GXData->bpSent = 1;
 }
 

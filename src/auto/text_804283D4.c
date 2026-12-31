@@ -201,6 +201,49 @@ extern u8* lbl_8053AE3C;     // __THPHuffmanSizeTab
 extern u8* lbl_8053AE70;     // __THPWorkArea
 extern s16* lbl_8052AAB8[6]; // __THPMCUBuffer
 
+typedef struct THPHuffmanTab {
+    /* 0x00 */ u8 quick[32];
+    /* 0x20 */ u8 increment[32];
+    /* 0x40 */ u8* Vij;
+    /* 0x44 */ s32 maxCode[18];
+    /* 0x8C */ s32 valPtr[17];
+    /* 0xD0 */ u8 unk_0xD0[0x10];
+} THPHuffmanTab; // size 0xE0
+
+typedef struct THPComponent {
+    /* 0x0 */ u8 quantizationTableSelector;
+    /* 0x1 */ u8 DCTableSelector;
+    /* 0x2 */ u8 ACTableSelector;
+    /* 0x4 */ s16 predDC;
+} THPComponent; // size 0x6
+
+typedef struct THPFileInfo {
+    /* 0x000 */ f32 quantTabs[3][64];
+    /* 0x300 */ THPHuffmanTab huffmanTabs[4];
+    /* 0x680 */ THPComponent components[3];
+    /* 0x692 */ u16 xPixelSize;
+    /* 0x694 */ u16 yPixelSize;
+    /* 0x696 */ u16 unk_0x696;
+    /* 0x698 */ u16 currentY; // first line to decode (name inferred)
+    /* 0x69C */ u8* file;
+    /* 0x6A0 */ u32 currByte;
+    /* 0x6A4 */ u32 cnt;
+    /* 0x6A8 */ u8 validHuffmanTabs;
+    /* 0x6A9 */ u8 RST;
+    /* 0x6AA */ u16 nMCU;
+    /* 0x6AC */ u16 currMCU;
+    /* 0x6B0 */ u8* dLC[3];
+} THPFileInfo; // the original may be larger
+
+extern THPFileInfo* lbl_8053AE74; // __THPInfo
+
+void fn_8042B1DC(void); // __THPDecompressiMCURowNxN
+void fn_8042C79C(void); // __THPDecompressiMCURow640x480
+void fn_8042C9F8(void); // __THPDecompressiMCURow512x448
+void fn_8042CD24(void); // __THPGQRRestore
+void fn_8042CD38(void); // __THPGQRSetup
+void fn_8042CD64(void); // __THPPrepBitStream
+
 #define MOVIE_OPEN_STACK_SIZE 0x1000
 
 /* Opens the movie file on its own thread (name inferred); lbl_8053AE7C is its only instance. */

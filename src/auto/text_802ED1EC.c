@@ -4,3 +4,8 @@
 void fn_802ED1EC(void) {
 
 }
+
+void fn_802ED1F0(void) {
+
+}
+

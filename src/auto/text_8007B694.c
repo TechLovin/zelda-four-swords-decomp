@@ -95,6 +95,19 @@ JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); // operator new
+
+extern OSMessage lbl_80498D00[8];     // JKRDecomp::sMessageBuffer
+extern OSMessageQueue lbl_80498D20;   // JKRDecomp::sMessageQueue
+extern JKRHeap* lbl_8053A8A8;         // sSystemHeap
+
+void fn_8007B248(void* command); // JKRAramPiece::sendCommand
+void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength);
+void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 dstLength); // JKRDecomp::decodeSZP
+void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 dstLength); // JKRDecomp::decodeSZS
+s32 fn_8007E5F0(u8* src);                                         // JKRDecomp::checkCompressed
+JKRDecompCommand* fn_8007E668(JKRDecompCommand* self);
+JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete);
 
 s32 fn_8007B824(void) {
     return 1;

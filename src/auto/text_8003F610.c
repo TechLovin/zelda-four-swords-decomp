@@ -213,8 +213,8 @@ typedef struct OSModuleQueue {
     /* 0x4 */ OSModuleInfo* tail;
 } OSModuleQueue; // size 0x8
 
-#define __OSModuleInfoList (*(OSModuleQueue*)0x800030C8)
-#define __OSStringTable (*(const void**)0x800030D0)
+OSModuleQueue __OSModuleInfoList : 0x800030C8;
+const void* __OSStringTable : 0x800030D0;
 
 // Dolphin SDK OSMemory.c
 typedef u16 OSError;

@@ -520,6 +520,17 @@ void fn_800A3D28(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800A4580(const J2DWindowEx* self, u8 index) {
+    for (u8 i = 0; i < index; i++) {
+        if (self->mFrameMaterial[i] == self->mFrameMaterial[index]) {
+            return false;
+        }
+    }
+    return self->mFrameMaterial[index] != NULL;
+}
+#pragma cplusplus reset
+
 void fn_800A4870(void) {
 
 }

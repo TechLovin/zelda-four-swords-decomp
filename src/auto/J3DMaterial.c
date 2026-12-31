@@ -595,18 +595,18 @@ struct J3DNBTScaleData : public J3DNBTScale {
 };
 
 struct TexGenBlock {
-    TexGenBlock() { vtbl = lbl_8049A5E4; }
+    TexGenBlock() {}
     void* operator new(u32 size) { return fn_80084370(size); }
 
-    /* 0x00 */ void* vtbl;
+    /* 0x08 */ virtual void reset(TexGenBlock* block);
 };
 
 struct TexGenBlockPatched : public TexGenBlock {
     TexGenBlockPatched() {
-        vtbl = lbl_8049B5F4;
         fn_80066FFC(mTexCoord, (void*)fn_800BDF28, 0, sizeof(J3DTexCoord), 8);
         fn_800D3660((J3DTexGenBlockPatched*)this);
     }
+    virtual void reset(TexGenBlock* block);
 
     /* 0x04 */ u32 mTexGenNum;
     /* 0x08 */ J3DTexCoord mTexCoord[8];
@@ -615,13 +615,15 @@ struct TexGenBlockPatched : public TexGenBlock {
 };
 
 struct TexGenBlock4 : public TexGenBlockPatched {
-    TexGenBlock4() : mNBTScale((vtbl = lbl_8049B588, lbl_8046353C)) { fn_800D3690((J3DTexGenBlockBasic*)this); }
+    TexGenBlock4() : mNBTScale(lbl_8046353C) { fn_800D3690((J3DTexGenBlockBasic*)this); }
+    virtual void reset(TexGenBlock* block);
 
     /* 0x5C */ J3DNBTScaleData mNBTScale;
 };
 
 struct TexGenBlockBasic : public TexGenBlockPatched {
-    TexGenBlockBasic() : mNBTScale((vtbl = lbl_8049B51C, lbl_8046353C)) { fn_800D36B0((J3DTexGenBlockBasic*)this); }
+    TexGenBlockBasic() : mNBTScale(lbl_8046353C) { fn_800D36B0((J3DTexGenBlockBasic*)this); }
+    virtual void reset(TexGenBlock* block);
 
     /* 0x5C */ J3DNBTScaleData mNBTScale;
 };
@@ -1710,13 +1712,13 @@ static inline u32 calcZModeID(u32 compareEnable, u32 func, u32 updateEnable) {
 
 void fn_800C1C3C(void) {
     int i;
-    u32 j;
-    u32 k;
+    int j;
+    int k;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                u32 index = i * 16 + (int)(j * 2) + k;
+                u32 index = calcZModeID(i, j, k);
 
                 lbl_80539AB4[index * 3 + 0] = i;
                 lbl_80539AB4[index * 3 + 1] = j;

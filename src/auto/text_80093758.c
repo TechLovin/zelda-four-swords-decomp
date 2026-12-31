@@ -615,6 +615,28 @@ extern "C" void fn_800949A0(J2DPane* self) {
 extern "C" void fn_800949E0(J2DPane* self, f32 x, f32 y) {
     self->makeMatrix(x, y, -self->mBounds.i.x, -self->mBounds.i.y);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80094A1C(J2DPane* self) {
+    self->unk_0x04 = 0xFFFF;
+    self->mRotateX = 0.0f;
+    self->mRotateY = 0.0f;
+    self->mRotateZ = 0.0f;
+    self->mRotateOffsetX = 0.0f;
+    self->mRotateOffsetY = 0.0f;
+    self->mBasePosition = 0;
+    self->mRotateAxis = ROTATE_Z;
+    self->mScaleX = 1.0f;
+    self->mScaleY = 1.0f;
+    self->mCullMode = GX_CULL_NONE;
+    self->mAlpha = 255;
+    self->mIsInfluencedAlpha = TRUE;
+    self->mColorAlpha = 255;
+    self->mConnected = FALSE;
+    self->calcMtx();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

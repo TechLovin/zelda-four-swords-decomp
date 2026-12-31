@@ -151,6 +151,13 @@ void fn_800367D8(void) {
     fn_80033394();
 }
 
+#pragma cplusplus on
+extern "C" void fn_80036848(JASTrack* track) {
+    JASCriticalSection cs;
+    track->unk_0x244_6 = 1;
+}
+#pragma cplusplus reset
+
 void fn_8003688C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x240) = 1;
 }

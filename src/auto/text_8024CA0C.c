@@ -6,3 +6,6 @@ typedef struct UnkStruct_8024CA0C {
     /* 0xD44 */ s32 unk_0xD44;
 } UnkStruct_8024CA0C;
 
+BOOL fn_8024CA0C(UnkStruct_8024CA0C* self, s32 arg1) {
+    return self->unk_0xD44 == arg1;
+}

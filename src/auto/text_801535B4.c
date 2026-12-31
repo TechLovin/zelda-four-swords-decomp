@@ -154,10 +154,6 @@ u8 fn_80154624(s32 index) {
     return self->unk_0x131DF[index];
 }
 
-s32 fn_8015465C(void) {
-    return fn_80093340(lbl_80534C00) * 10430.378f;
-}
-
 void fn_80154698(void) {
     fn_802DCD0C(fn_802D6A9C());
 }

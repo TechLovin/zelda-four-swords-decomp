@@ -302,16 +302,19 @@ static inline void J3DMaterial_copy(J3DMaterial* self, J3DMaterial* other) {
     self->mPEBlock->reset(other->mPEBlock);
 }
 
-#pragma cplusplus reset
+class J3DMatPacket;
 
 typedef struct J3DSys {
     /* 0x00 */ u8 unk_0x00[0x34];
     /* 0x34 */ u32 mFlags;
-    /* 0x38 */ u8 unk_0x38[0x1C];
+    /* 0x38 */ u8 unk_0x38[4];
+    /* 0x3C */ J3DMatPacket* mMatPacket;
+    /* 0x40 */ u8 unk_0x40[0x14];
     /* 0x54 */ u32 mMaterialMode;
     /* 0x58 */ u8 unk_0x58[0xC0];
     /* 0x118 */ f32* mNBTScale;
 } J3DSys;
+#pragma cplusplus reset
 
 static inline void J3DSys_setNBTScale(J3DSys* self, f32* scale) {
     self->mNBTScale = scale;
@@ -1539,14 +1542,14 @@ extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C24D0(const J3DDrawBuffer& self) {
-    J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self.mDrawMode];
-    (self.*func)();
+extern "C" void fn_800C24D0(const J3DDrawBuffer* __restrict self) {
+    J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
+    (self->*func)();
 }
 #pragma cplusplus on
-extern "C" void fn_800C2524(const J3DDrawBuffer& self) {
-    u32 size = self.mEntryTableSize;
-    J3DPacket** buffer = self.mpBuffer;
+extern "C" void fn_800C2524(const J3DDrawBuffer* __restrict self) {
+    u32 size = self->mEntryTableSize;
+    J3DPacket** buffer = self->mpBuffer;
     for (u32 i = 0; i < size; i++) {
         for (J3DPacket* packet = buffer[i]; packet != NULL; packet = packet->mpNextPacket) {
             packet->draw();
@@ -1554,9 +1557,13 @@ extern "C" void fn_800C2524(const J3DDrawBuffer& self) {
     }
 }
 #pragma cplusplus reset
-extern "C" void fn_800C25A8(const J3DDrawBuffer* self) {
-    for (int i = self->mEntryTableSize - 1; i >= 0; i--) {
-        for (J3DPacket* packet = self->mpBuffer[i]; packet != NULL; packet = packet->mpNextPacket) {
+extern "C" void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
+extern "C" void fn_800C1EA4(J3DDrawBuffer* self);
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" void fn_800C25A8(const J3DDrawBuffer& self) {
+    for (int i = self.mEntryTableSize - 1; i >= 0; i--) {
+        for (J3DPacket* packet = self.mpBuffer[i]; packet != NULL; packet = packet->mpNextPacket) {
             packet->draw();
         }
     }

@@ -1066,6 +1066,14 @@ typedef union JUTColor {
         channels.a = a;
     }
 
+    void set(u32 color) { rgba = color; }
+    void set(u8 r, u8 g, u8 b, u8 a) {
+        channels.r = r;
+        channels.g = g;
+        channels.b = b;
+        channels.a = a;
+    }
+
     struct {
         /* 0x00 */ u8 r;
         /* 0x01 */ u8 g;

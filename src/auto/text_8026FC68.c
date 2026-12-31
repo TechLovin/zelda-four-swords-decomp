@@ -26,3 +26,12 @@ extern const f32 lbl_80540288; /* 1.0f */
 u8 fn_8026FC84(UnkPlayer* player) {
     return player->unk_0xB9B;
 }
+
+void fn_8026FC8C(UnkPlayer* player) {
+    player->unk_0xC9C = 0;
+    player->unk_0xC84 = lbl_80540288;
+    player->unk_0xC88 = lbl_80540288;
+    player->unk_0xC8C = lbl_80540288;
+    player->unk_0x468 = 10;
+}
+

@@ -14,3 +14,24 @@ extern const f32 lbl_8053C9B4;
 extern const f32 lbl_8053C9C8;
 extern const f32 lbl_8053C9E8;
 extern const f32 lbl_8053C9EC;
+
+void fn_80121F34(UnkStruct_80121F34* self) {
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_8053C9B4;
+
+    switch (self->unk_0x98) {
+        case 0:
+            self->unk_0x3C = lbl_8053C9E8;
+            break;
+        case 1:
+            self->unk_0x3C = lbl_8053C9EC;
+            break;
+        case 2:
+            self->unk_0x40 = lbl_8053C9E8;
+            break;
+        case 3:
+            self->unk_0x40 = lbl_8053C9EC;
+            break;
+    }
+
+    self->unk_0x44 = lbl_8053C9C8;
+}

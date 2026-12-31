@@ -2157,6 +2157,45 @@ extern "C" void fn_800C8B14(J3DJoint* self) {
     self->mMax = max;
 }
 
+extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* self, const J3DMaterialDLBlock* block) {
+    self->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialInitData = 0;
+    self->mpDisplayListInit = fn_800CBEF0((u8*)block, block->mDisplayListInitOffset);
+    self->mpPatchingInfo = fn_800CBED8((u8*)block, block->mPatchingInfoOffset);
+    self->mpCurrentMtxInfo = fn_800CBEC0((u8*)block, block->mCurrentMtxInfoOffset);
+    self->mpMaterialMode = fn_800A64CC(block, block->mMaterialModeOffset);
+    return self;
+}
+
+extern "C" s32 fn_800C9224(const J3DMaterialFactory* self) {
+    s32 count = 0;
+    s32 maxID = -1;
+    u16 i;
+
+    for (i = 0; i < self->mMaterialNum; i++) {
+        if (maxID < self->mpMaterialID[i]) {
+            maxID = self->mpMaterialID[i];
+            count++;
+        }
+    }
+    return count;
+}
+
+J3DMaterial* fn_800C926C(J3DMaterialFactory* self, J3DMaterial* material, s32 type, s32 idx, u32 flags) {
+    switch (type) {
+    case 0:
+        material = fn_800C92E8(self, material, idx, flags);
+        break;
+    case 1:
+        material = fn_800CA7F0(self, material, idx, flags);
+        break;
+    case 2:
+        material = fn_800C9D20(self, material, idx, flags);
+        break;
+    }
+    return material;
+}
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

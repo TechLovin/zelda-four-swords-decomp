@@ -12,6 +12,9 @@ typedef struct JAISoundHandle {
 } JAISoundHandle; // size 0x4
 
 typedef struct JAUSoundObject {
+    s32 getNumHandles() const { return mNumHandles; }
+    JAISoundHandle* getHandle(s32 index) { return &mHandles[index]; }
+
     /* 0x00 */ JAISoundHandle* mHandles;
     /* 0x04 */ u32 mNumHandles;
     /* 0x08 */ void* vtable;

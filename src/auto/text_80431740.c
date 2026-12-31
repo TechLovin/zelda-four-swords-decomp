@@ -27,3 +27,13 @@ extern const f32 lbl_80543B98; /* 480.0f */
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 
+BOOL fn_80431740(UnkSelectWindow* self) {
+    if (self->unk_0xEC != 0) {
+        if (!fn_80402940(self->unk_0x0C, 10, 0, lbl_80543AF8, lbl_80543B98)) {
+            return FALSE;
+        }
+        self->unk_0xE8 = 0;
+        self->unk_0xEC = 0;
+    }
+    return TRUE;
+}

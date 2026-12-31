@@ -451,6 +451,10 @@ typedef struct J2DPictureEx {
     /* 0x1A4 */ u8 mAnmVtxColorFlag;
 } J2DPictureEx;
 
+extern "C" void fn_800AF174(J2DMaterial* self);  /* J2DMaterial::setGX */
+extern "C" void fn_8005AD7C(void);               /* GXClearVtxDesc */
+extern "C" void fn_8005A464(s32 attr, s32 type); /* GXSetVtxDesc */
+
 typedef struct J2DTevBlock8 : public J2DTevBlock {
     /* 0x004 */ u16 mTexNo[8];
     /* 0x014 */ u16 mFontNo;

@@ -330,7 +330,6 @@ extern const J3DFogInfo lbl_80463510; /* j3dDefaultFogInfo */
 #pragma cplusplus on
 typedef struct J3DFog {
     J3DFog() { mInfo = lbl_80463510; }
-    J3DFog(const J3DFog& other) : mInfo(other.mInfo) {}
 
     void setFogInfo(J3DFogInfo info) { mInfo = info; }
 
@@ -1046,14 +1045,14 @@ extern "C" J3DTevSwapModeTable fn_800E0EE8(J3DMaterialFactory_v21* factory, s32 
 }
 
 #pragma cplusplus on
-extern "C" void fn_800E0F84(J3DFog* result, J3DMaterialFactory_v21* factory, s32 idx) {
+extern "C" J3DFog fn_800E0F84(J3DMaterialFactory_v21* factory, s32 idx) {
     J3DFog fog;
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mFogIdx != 0xFFFF) {
         fog.setFogInfo(factory->mpFogInfo[initData->mFogIdx]);
     }
-    *result = fog;
+    return fog;
 }
 #pragma cplusplus reset
 
@@ -1382,13 +1381,15 @@ extern "C" void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale); /* J3DScaleNrmMtx 
 extern "C" void fn_800E2648(const J3DShapeMtx* self) {
     f32 mtx[3][4];
     f32 nrmMtx[3][3];
-    u16 useMtxIndex = self->mUseMtxIndex;
-    u16 drawMtxIndex = J3DModelData_getDrawMtxIndex(lbl_80536C50.mModel->mModelData, useMtxIndex);
+    s32 useMtxIndex = self->mUseMtxIndex;
+    J3DModel* model = lbl_80536C50.mModel;
+    J3DDrawMtxData* drawMtxData = &model->mModelData->mJointTree.mDrawMtxData;
+    u16 drawMtxIndex = drawMtxData->mDrawMtxIndex[useMtxIndex];
 
-    if (J3DModelData_getDrawMtxFlag(lbl_80536C50.mModel->mModelData, useMtxIndex) == 0) {
-        fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
+    if (drawMtxData->mDrawMtxFlag[useMtxIndex] == 0) {
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
     } else {
-        fn_800468F8(lbl_80536C50.mViewMtx, lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
     }
 
     fn_800BB8D8(mtx);

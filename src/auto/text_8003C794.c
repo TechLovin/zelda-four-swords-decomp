@@ -55,6 +55,23 @@ void* fn_8003C878(void** self, s16 flag) {
     return self;
 }
 
+void* fn_8003CB40(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_804954F8;
+        if (self != NULL) {
+            *self = lbl_80495480;
+            if (self != NULL) {
+                *self = lbl_80495450;
+                fn_80021D60(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_8003CBC0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }

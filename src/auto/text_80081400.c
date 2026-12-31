@@ -770,6 +770,17 @@ extern "C" void fn_80083204(JKRFileLoader* self) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void* fn_80083254(const char* path) {
+    JKRFileLoaderBase* volume = (JKRFileLoaderBase*)fn_80083338(&path);
+    if (volume == 0) {
+        return 0;
+    }
+    return volume->getResource(path);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

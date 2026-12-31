@@ -22,11 +22,16 @@ void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 arg2, f32* pos, s32 params, s32 arg5, s32 arg6);
 void fn_801C26D8(void* arg0);
 
-static inline void spawnActors(UnkStruct_801C186C* self, s32 min, s32 max) {
-    s32 range = max - min;
-    s32 id;
-    s32 i;
 
+void fn_801C186C(UnkStruct_801C186C* self) {
+    s32 range;
+    s32 id;
+    s32 min;
+    s32 i;
+    s32 max = self->mMax;
+
+    min = self->mMin;
+    range = max - min;
     for (i = 0; i < 4; i++) {
         s32 value = min + fn_801CD664(range + 1);
         u32 params = fn_801C5660(8, 0, value, 0, 0);
@@ -40,8 +45,4 @@ static inline void spawnActors(UnkStruct_801C186C* self, s32 min, s32 max) {
             }
         }
     }
-}
-
-void fn_801C186C(UnkStruct_801C186C* self) {
-    spawnActors(self, self->mMin, self->mMax);
 }

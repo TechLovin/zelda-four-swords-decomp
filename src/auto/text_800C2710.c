@@ -2273,7 +2273,9 @@ typedef struct J3DFrameCtrl {
 typedef struct J3DDeformer J3DDeformer;
 
 typedef struct J3DCluster {
-    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ u8 mFlags;
+    /* 0x0D */ u8 unk_0x0D[0x3];
     /* 0x10 */ u16 mKeyNum;
     /* 0x12 */ u8 unk_0x12[0xE];
     /* 0x20 */ J3DDeformer* mDeformer;

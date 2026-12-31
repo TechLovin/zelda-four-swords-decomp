@@ -1498,6 +1498,22 @@ void fn_80077130(void) {
 
 }
 
+TCResource* fn_80077134(TCResource* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804989E4;
+        if (self != NULL) {
+            self->vtable = lbl_804989F8;
+            if (self != NULL) {
+                fn_80087868(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 TResource* fn_8007722C(TCResource* self) {
     TResource* resource = fn_80084370(sizeof(TResource));
 

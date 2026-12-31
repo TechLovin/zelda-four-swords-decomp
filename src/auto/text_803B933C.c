@@ -40,6 +40,8 @@ s32 fn_803B933C(void* self, UnkStruct_803B933C* entry, s32 index) {
 
     entry += index;
     memset(&data, 0, sizeof(data));
+    data.unk_0x5C = 1;
+    data.unk_0x59 = 50;
     data.mFlags |= 0x4;
     data.mFlags |= 0x40;
     data.mFlags |= 0x400;
@@ -47,8 +49,6 @@ s32 fn_803B933C(void* self, UnkStruct_803B933C* entry, s32 index) {
     data.mFlags |= 0x40000;
     data.mFlags |= 0x400000;
     data.mFlags |= 0x4000000;
-    data.unk_0x5C = 1;
-    data.unk_0x59 = 50;
     data.mFlags |= 0x20000000;
     data.unk_0x68 = 1;
     data.unk_0x69 = 1;

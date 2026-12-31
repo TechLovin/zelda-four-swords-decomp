@@ -51,3 +51,12 @@ static inline bool isRemapped(void) {
     return isRemapMode(lbl_8053AAF8);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8016DA6C(UnkStruct_8016AD84* self) {
+    if (isRemapped()) {
+        fn_8016ADE0(self);
+        fn_8016AD84(self);
+    }
+}
+#pragma cplusplus reset

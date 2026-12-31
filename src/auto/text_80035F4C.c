@@ -668,9 +668,19 @@ struct TNodeLinkList {
     struct iterator {
         iterator(TLinkListNode* node) { mNode = node; }
 
+        iterator& operator++() {
+            mNode = mNode->mNext;
+            return *this;
+        }
+        friend bool operator==(iterator a, iterator b) { return a.mNode == b.mNode; }
+
         /* 0x0 */ TLinkListNode* mNode;
     };
 
+    iterator begin() {
+        iterator iter(mEnd.mNext);
+        return iter;
+    }
     iterator end() {
         iterator iter(&mEnd);
         return iter;

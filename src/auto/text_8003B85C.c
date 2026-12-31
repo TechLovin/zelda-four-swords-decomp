@@ -168,8 +168,11 @@ extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool rele
 
 /* Whether loading the sequence failed; its block is free to use again. */
 static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
-    for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
-        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+    JAUSeqDataBlock* block;
+    JSUPtrLink* link;
+
+    for (link = blocks->mHead; link != 0; link = link->mNext) {
+        block = (JAUSeqDataBlock*)link->mObject;
         if (block->mSoundID == id.mId) {
             block->mSoundID = 0xFFFFFFFF;
             return true;

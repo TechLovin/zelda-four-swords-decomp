@@ -86,6 +86,8 @@ public:
     /* 0x30 */ virtual void unkVirtual_0x30(s32 arg0, s32 arg1);
     /* 0x34 */ virtual u8 unkVirtual_0x34();
 
+    s32 getUnk4() const { return unk_0x4; }
+
     /* 0x004 */ s32 unk_0x4;
     /* 0x008 */ u8 unk_0x8[0xC - 0x8];
     /* 0x00C */ TVec3f mPos;

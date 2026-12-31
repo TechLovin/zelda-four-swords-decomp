@@ -1102,6 +1102,15 @@ extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
     }
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8009A69C(J2DPicture* self, const ResTIMG* img, u8 index) {
+    if (img->numColors > 0x100) {
+        return index % 4 + 0x10;
+    }
+    return index;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_8009A6D0(void) {

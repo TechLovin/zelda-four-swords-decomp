@@ -13,3 +13,13 @@ extern void* lbl_8053AD70;
 
 s32 fn_80230224(s32 index, u8 arg1);
 void fn_8037AE30(void* self);
+
+void fn_801F6884(UnkStruct_801F6884* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_80230224(i, 0);
+    }
+    self->unk_0x3041 = 0;
+    fn_8037AE30(lbl_8053AD70);
+}

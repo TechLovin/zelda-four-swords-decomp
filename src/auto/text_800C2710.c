@@ -520,6 +520,17 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
+    switch (self->mAnmTable[idx].mMaxFrame) {
+    case 0:
+        return 1.0f;
+    case 1:
+        return self->mWeight[self->mAnmTable[idx].mOffset];
+    default:
+        return fn_800C7270(&self->mAnmTable[idx], &self->mWeight[self->mAnmTable[idx].mOffset], self->base.mFrame);
+    }
+}
+
 UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     self->base.vtable = lbl_8049AA08;
     self->base.mAttribute = 0;
@@ -1019,6 +1030,13 @@ s32 fn_800D3E88(void) {
 s32 fn_800D3E90(void) {
     return 0x55;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D5120(J3DColorBlock* self) {
+    self->patchMatColor();
+    self->patchLight();
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800D8248(J3DTevBlock* self) {

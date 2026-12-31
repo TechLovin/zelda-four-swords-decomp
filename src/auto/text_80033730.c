@@ -33,6 +33,18 @@ extern u16 fn_80038128(JASTrack* track, u32 index);
 extern void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value);
 extern s32 fn_8003611C(JASTrack* track);
 
+extern u8 lbl_80493624[];
+void dtor_80084580(void* ptr);
+void* fn_80033730(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80493624;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_80033BAC(s32 unused, u32* obj, u32* args) {
     u32 offset = args[1];
     void* child = fn_80036CA8(obj, args[0]);

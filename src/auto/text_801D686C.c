@@ -174,6 +174,15 @@ class UnkActor : public UnkBase_801D0F40 {
 public:
     inline UnkActor();
 
+    void resetEntries() {
+        for (s32 i = 0; i < 4; i++) {
+            fn_801D789C(&unk_0x2A8.mEntries[i]);
+        }
+        for (s32 i = 0; i < 16; i++) {
+            fn_801D7874(&unk_0x308.mEntries[i]);
+        }
+    }
+
     /* 0x2A8 */ UnkArray_801D789C unk_0x2A8;
     /* 0x308 */ UnkArray_801D7830 unk_0x308;
     /* 0x448 */ UnkMember_80218020 unk_0x448;

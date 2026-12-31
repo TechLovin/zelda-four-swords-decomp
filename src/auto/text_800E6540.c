@@ -315,6 +315,8 @@ JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHea
 void fn_800F3398(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr); // load_jpc
 
 s32 fn_8006D828(const char* a, const char* b);                       // strcmp
+extern u8 lbl_8049C3A8[]; // JPATexture's vtable
+void dtor_80092364(JUTTexture* self, s16 shouldDelete);              // JUTTexture::~JUTTexture
 void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName); // JUTTexture::storeTIMG
 void fn_80092984(JUTTexture* self, s32 mapID);                       // JUTTexture::load
 

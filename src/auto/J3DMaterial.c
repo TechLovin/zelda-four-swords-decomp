@@ -1516,6 +1516,16 @@ extern "C" void fn_800C1DB8(J3DDrawBuffer* self) {
 }
 
 #pragma cplusplus on
+extern "C" int fn_800C1E20(J3DDrawBuffer* self, u32 size) {
+    self->mpBuffer = (J3DPacket**)fn_800844C4(size * sizeof(J3DPacket*), 0x20);
+    self->mEntryTableSize = size;
+    fn_800C1EA4(self);
+    self->calcZRatio();
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800C1EA4(J3DDrawBuffer* self) {
     u32 size = self->mEntryTableSize;
     for (u32 i = 0; i < size; i++) {

@@ -49,17 +49,6 @@ typedef struct JASGenericMemPool {
     /* 0x00 */ u8 unk_0x0[0x10];
 } JASGenericMemPool; // size 0x10
 
-typedef struct UnkVirtual_8003CF84 UnkVirtual_8003CF84;
-
-typedef struct UnkVirtual_8003CF84_VTable {
-    /* 0x00 */ void* unk_0x0[2];
-    /* 0x08 */ void* (*dtor)(UnkVirtual_8003CF84* self, s16 shouldDelete);
-} UnkVirtual_8003CF84_VTable;
-
-struct UnkVirtual_8003CF84 {
-    /* 0x00 */ UnkVirtual_8003CF84_VTable* vtbl;
-};
-
 #pragma cplusplus on
 class UnkClass_8003CF84 {
 public:
@@ -87,8 +76,36 @@ void fn_8003C794(s32 *arg0) {
     *arg0 = 0;
 }
 
+void fn_8003C7A0(UnkStreamFileTable* self, UnkStreamFileTableData* data) {
+    if (data == NULL) {
+        self->data = NULL;
+        return;
+    }
+    if (data->magic[0] == 'b' && data->magic[1] == 's' && data->magic[2] == 'f' && data->magic[3] == 't') {
+        self->data = data;
+    }
+}
+
 s32 fn_8003C7EC(void **arg0) {
     return M2C_FIELD(*arg0, s32 *, 4);
+}
+
+extern f32 lbl_8053B2CC;
+s32 fn_8004810C(const char* path); /* DVDConvertPathToEntrynum */
+const char* fn_8003C7F8(UnkStreamFileTable* self, int index) {
+    UnkStreamFileTableData* data = self->data;
+    if (data == NULL) {
+        return NULL;
+    }
+    return (const char*)data + data->offsets[index];
+}
+
+s32 fn_8003C820(UnkStreamFileMgr* self, UnkSoundID* id) {
+    const char* path = fn_8003C7F8(&self->table, id->index);
+    if (path == NULL) {
+        return -1;
+    }
+    return fn_8004810C(path);
 }
 
 extern void* lbl_804954C8[];
@@ -103,6 +120,14 @@ void* fn_8003C878(void** self, s16 flag) {
         }
     }
     return self;
+}
+
+void fn_8003C8D8(UnkAudienceParam* self) {
+    self->unk_0x3C = (self->unk_0x20 - self->unk_0x1C) / self->unk_0x10;
+    self->unk_0x40 = (self->unk_0x18 - self->unk_0x1C) / self->unk_0x14;
+    self->unk_0x44 = (self->unk_0xC - lbl_8053B2CC) / (self->unk_0x4 - self->unk_0x8);
+    self->unk_0x48 = self->unk_0x38 / (self->unk_0x4 - self->unk_0x8);
+    self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
 }
 
 void* fn_8003CB40(void** self, s16 shouldDelete) {

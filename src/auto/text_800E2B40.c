@@ -1,10 +1,14 @@
 /* Functions from 0x800E2B40 to 0x800E64F8, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma cplusplus on
 typedef struct J3DModelHierarchy {
+    u16 getValue() const { return mValue; }
+
     /* 0x0 */ u16 mType;
     /* 0x2 */ u16 mValue;
 } J3DModelHierarchy;
+#pragma cplusplus reset
 
 typedef struct J3DDataBlock {
     /* 0x0 */ u32 mBlockType;
@@ -887,15 +891,16 @@ J3DJointTree* fn_800E34CC(J3DJointTree* self) {
     return self;
 }
 
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** hierarchy,
-                 J3DMaterialTable* materialTable, J3DShapeTable* shapeTable) {
+extern "C" void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** hierarchy,
+                            J3DMaterialTable* materialTable, J3DShapeTable* shapeTable) {
     J3DJoint* curJoint = joint;
 
-    while (TRUE) {
-        J3DJoint* newJoint = NULL;
-        J3DMaterial* newMaterial = NULL;
-        J3DShape* newShape = NULL;
+    while (true) {
+        J3DJoint* newJoint = 0;
+        J3DMaterial* newMaterial = 0;
+        J3DShape* newShape = 0;
 
         switch ((*hierarchy)->mType) {
         case 1:
@@ -911,24 +916,24 @@ void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** 
             newJoint = self->mJointNodePointer[(*hierarchy)++->mValue];
             break;
         case 0x11:
-            newMaterial = J3DMaterialTable_getMaterialNodePointer(materialTable, (*hierarchy)++->mValue);
+            newMaterial = materialTable->getMaterialNodePointer((*hierarchy)++->mValue);
             break;
         case 0x12:
-            newShape = J3DShapeTable_getShapeNodePointer(shapeTable, (*hierarchy)++->mValue);
+            newShape = shapeTable->getShapeNodePointer((*hierarchy)++->mValue);
             break;
         }
 
-        if (newJoint != NULL) {
+        if (newJoint != 0) {
             curJoint = newJoint;
-            if (joint == NULL) {
+            if (joint == 0) {
                 self->mRootNode = newJoint;
             } else {
                 fn_800C8AE0(joint, newJoint);
             }
-        } else if (newMaterial != NULL) {
+        } else if (newMaterial != 0) {
             J3DJoint_addMesh(joint, newMaterial);
             newMaterial->mJoint = joint;
-        } else if (newShape != NULL) {
+        } else if (newShape != 0) {
             J3DMaterial* mesh = joint->mMesh;
             J3DMaterial_addShape(mesh, newShape);
             newShape->mMaterial = mesh;
@@ -936,10 +941,11 @@ void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** 
     }
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_800E36AC(J3DJointTree* self) {
     s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
-    u32 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
+    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
     u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
     f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
     u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
@@ -952,22 +958,24 @@ void fn_800E36AC(J3DJointTree* self) {
 
     for (j = 0; j < wEvlpMtxNum; j++) {
         s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, j);
-        f32* weights = mixWeight;
-        u16* indices = mixMtxIndex;
         u16 idx = 0;
         f32 weight = -0.1f;
+        f32* weights = mixWeight;
+        u16* indices = mixMtxIndex;
         s32 k;
 
         for (k = 0; k < mixNum; k++) {
-            if (weight < weights[k]) {
-                weight = weights[k];
-                idx = indices[k];
+            if (weight < *weights) {
+                weight = *weights;
+                idx = *indices;
             }
+            weights++;
+            indices++;
             mixWeight++;
             mixMtxIndex++;
         }
 
-        importantMtxIdx[j + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
+        importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
     }
 }
 
@@ -1164,8 +1172,8 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
             }
         }
         for (s32 i = 0; i < 2; i++) {
-            u16 materialNum = modelData->getMaterialNum();
             u32 offset = 0;
+            u16 materialNum = modelData->getMaterialNum();
 
             for (u16 j = 0; j < materialNum; j++) {
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);
@@ -1177,8 +1185,8 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
             }
         }
         for (s32 i = 0; i < 2; i++) {
-            u16 materialNum = modelData->getMaterialNum();
             u32 offset = 0;
+            u16 materialNum = modelData->getMaterialNum();
 
             for (u16 j = 0; j < materialNum; j++) {
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);
@@ -1201,24 +1209,18 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma cplusplus reset
 
 #pragma push
-#pragma cplusplus off
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-void fn_800E4570(J3DMtxBuffer* self) {
-    u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
-    u16 i;
+extern "C" void fn_800E4570(J3DMtxBuffer* self) {
+    for (u16 i = 0, drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree); i < drawMtxNum; i++) {
+        if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {
+            J3DJoint* joint = self->mJointTree->mJointNodePointer[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)];
 
-    for (i = 0; i < drawMtxNum; i++) {
-        J3DJointTree* jointTree = self->mJointTree;
-
-        if (jointTree->mDrawMtxData.mDrawMtxFlag[i] == 0) {
-            u8 mtxType = J3DJoint_getMtxType(jointTree->mJointNodePointer[jointTree->mDrawMtxData.mDrawMtxIndex[i]]);
-
-            if (mtxType == 1) {
+            if (J3DJoint_getMtxType(joint) == 1) {
                 Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
-                Mtx33* nrmMtx;
-
                 fn_800BB7E8(*drawMtx);
-                nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
+
+                Mtx33* nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
                 (*nrmMtx)[0][0] = 1.0f / (*drawMtx)[0][0];
                 (*nrmMtx)[0][1] = 0.0f;
                 (*nrmMtx)[0][2] = 0.0f;
@@ -1228,7 +1230,7 @@ void fn_800E4570(J3DMtxBuffer* self) {
                 (*nrmMtx)[2][0] = 0.0f;
                 (*nrmMtx)[2][1] = 0.0f;
                 (*nrmMtx)[2][2] = 1.0f / (*drawMtx)[2][2];
-            } else if (mtxType == 2) {
+            } else if (J3DJoint_getMtxType(joint) == 2) {
                 Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
 
                 fn_800BB8D8(*drawMtx);

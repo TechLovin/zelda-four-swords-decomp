@@ -323,9 +323,13 @@ void fn_800BEBAC(J3DMaterial* self) {
     self->mSharedDLObj = NULL;
 }
 
-u32 fn_800BEBFC(J3DMaterial* self) {
-    return J3DMaterial_countDLSize(self);
+/* J3DMaterial::countDLSize */
+#pragma cplusplus on
+extern "C" u32 fn_800BEBFC(J3DMaterial* self) {
+    return (self->mColorBlock->countDLSize() + self->mTexGenBlock->countDLSize() + self->mTevBlock->countDLSize()
+            + self->mIndBlock->countDLSize() + self->mPEBlock->countDLSize() + 0x1F) & ~0x1F;
 }
+#pragma cplusplus reset
 
 s32 fn_800BECB8(void) {
     return 0;

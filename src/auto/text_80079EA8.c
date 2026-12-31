@@ -2,6 +2,8 @@
 #include "common.h"
 
 /* JSystem's JKRAramArchive, written in C: the class layouts below are its (and its bases') members. */
+#pragma use_lmw_stmw on
+
 typedef struct JKRHeap JKRHeap;
 
 typedef struct SDIDirEntry {
@@ -253,5 +255,55 @@ void fn_8007A298(JKRAramArchive* self) {
     }
     fn_80087298(lbl_8052E844, self->mFileLoaderLink);
     self->mIsMounted = FALSE;
+}
+
+void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 size = fileEntry->dataSize;
+    if (size > bufferSize) {
+        size = bufferSize;
+    }
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+
+    if (fileEntry->data == NULL) {
+        size = fn_8007A8E8(fileEntry->dataOffset + self->mBlock->getAddress(), size, buffer, bufferSize & ~0x1F,
+                           compression);
+    } else {
+        if (compression == 2) {
+            u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+            if (expandSize != 0) {
+                size = expandSize;
+            }
+        }
+        if (size > bufferSize) {
+            size = bufferSize;
+        }
+        fn_800842AC(buffer, fileEntry->data, size);
+    }
+    if (resourceSize != NULL) {
+        *resourceSize = size;
+    }
+    return buffer;
+}
+
+u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compression) {
+    u32 resourceSize;
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    u32 alignedBufferSize = bufferSize & ~0x1F;
+
+    switch (compression) {
+        case 0:
+            if (alignedSize > alignedBufferSize) {
+                alignedSize = alignedBufferSize;
+            }
+            fn_800795F0(address, buffer, alignedSize, 0, alignedBufferSize, NULL, -1, &resourceSize);
+            return resourceSize;
+        case 1:
+        case 2:
+            fn_800795F0(address, buffer, alignedSize, 1, alignedBufferSize, NULL, -1, &resourceSize);
+            return resourceSize;
+        default:
+            fn_8008A324(lbl_8045E0F8, 655, lbl_8053B6D0, lbl_8045E10C);
+            return 0;
+    }
 }
 

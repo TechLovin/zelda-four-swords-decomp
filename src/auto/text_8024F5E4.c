@@ -10,3 +10,10 @@ typedef struct UnkActor {
 } UnkActor;
 
 u8 fn_8025F448(UnkActor* self);
+
+BOOL fn_8024F5E4(UnkActor* self) {
+    if (!fn_8025F448(self) && self->unk_0x1240 == 0x19) {
+        return TRUE;
+    }
+    return FALSE;
+}

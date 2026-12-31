@@ -34,7 +34,7 @@ UnkClass_8012A364* fn_8012A2E0(UnkClass_8012A364* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049E610;
         for (i = 0; i < 5; i++) {
-            fn_801EE434(self->unk_0x23C[i]);
+            fn_801EE434((void*)self->unk_0x23C[i]);
             self->unk_0x23C[i] = 0;
         }
         dtor_801F593C(self, 0);

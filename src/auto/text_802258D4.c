@@ -96,8 +96,9 @@ static inline int remapAttribute(u16 attribute) {
         return 2;
     } else if (attribute == 0x61) {
         return 0;
+    } else {
+        return attribute;
     }
-    return attribute;
 }
 
 static inline u8 isLayerRemapped(int layer) {

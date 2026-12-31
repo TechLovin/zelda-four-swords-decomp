@@ -4,10 +4,6 @@
 
 #pragma exceptions on
 
-typedef struct UnkHandle_80115590 {
-    /* 0x0 */ void* mPtr;
-} UnkHandle_80115590;
-
 typedef struct UnkObject_80115590 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ u8 unk_0x004[0x22C]; /* base class, built by fn_8010E074 */

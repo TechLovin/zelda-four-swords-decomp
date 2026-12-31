@@ -1533,6 +1533,28 @@ void fn_800CC6F8(void) {
 
 }
 
+void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
+    J3DJointFactory factory;
+    JUTNameTab* nameTab;
+    u16 i;
+
+    fn_800CE264(&factory, block);
+    self->mpModelData->mJointNum = block->mJointNum;
+    if (block->mNameTabOffset != 0) {
+        nameTab = fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != NULL) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+        }
+        self->mpModelData->mJointName = nameTab;
+    } else {
+        self->mpModelData->mJointName = NULL;
+    }
+    self->mpModelData->mJointNodePointer = fn_80084478(self->mpModelData->mJointNum * sizeof(J3DJoint*));
+    for (i = 0; i < self->mpModelData->mJointNum; i++) {
+        self->mpModelData->mJointNodePointer[i] = fn_800CE2BC(&factory, i);
+    }
+}
+
 s32 fn_800CDF0C(void) {
     return 0;
 }

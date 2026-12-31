@@ -3585,6 +3585,19 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
+    JUTColor oldBlack;
+    JUTColor white;
+
+    if (!fn_800B73E4(self, &oldBlack, &white)) {
+        return false;
+    }
+    return self->setBlackWhite(black, white);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -475,6 +475,11 @@ extern volatile BOOL ResetOccurred_8053A4B8;
 extern s64 __OSGetSystemTime(void);
 extern void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context);
 #define OSSecondsToTicks(sec) ((sec) * OS_TIMER_CLOCK)
+
+static inline void SetTimeoutAlarm(s64 timeout) {
+    OSCreateAlarm(&AlarmForTimeout_804B5878);
+    OSSetAlarm(&AlarmForTimeout_804B5878, timeout, AlarmHandlerForTimeout);
+}
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
 extern void fn_800490F0(void);           // stateGoToRetry
 extern void fn_80049058(u32 intType);    // cbForUnrecoveredErrorRetry
@@ -1210,6 +1215,21 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][1] = 0.0f;
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
+}
+
+BOOL fn_80047D10(DVDDriveInfo* info, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0x12000000;
+    regs[4] = sizeof(DVDDriveInfo);
+    regs[5] = (u32)info;
+    regs[6] = sizeof(DVDDriveInfo);
+    regs[7] = 3;
+    OSCreateAlarm(&AlarmForTimeout_804B5878);
+    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    return TRUE;
 }
 
 BOOL fn_80047DAC(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback) {

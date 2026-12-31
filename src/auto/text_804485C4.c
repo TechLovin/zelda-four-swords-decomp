@@ -84,3 +84,27 @@ extern "C" UnkShootingScreen* lbl_8053AF10;
 
 #pragma exceptions on
 
+#pragma cplusplus on
+extern "C" UnkShootingScreen* fn_804485C4(UnkShootingScreen* self) {
+    self->mVtable = lbl_804B1C58;
+    lbl_8053AF10 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490930, 0x1100000, lbl_80529DEC.mArchive);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x08[i] = new UnkPane();
+        fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_804906A8[i][0][6]));
+
+        self->unk_0x18[i] = new UnkPane();
+        fn_80402F04(self->unk_0x18[i], self->mScreen->search(lbl_804906A8[i][1][6]));
+    }
+
+    self->unk_0x28 = 0;
+    self->unk_0x29 = 0;
+    self->unk_0x2A = 0;
+    self->unk_0x2B = 0;
+    self->unk_0x2C = 0;
+    return self;
+}
+#pragma cplusplus reset

@@ -1619,6 +1619,23 @@ extern "C" bool fn_800AB21C(J2DTevBlock8* self, u8 num) {
     return true;
 }
 
+#pragma use_lmw_stmw on
+extern "C" bool fn_800ABB40(J2DTevBlock8* self, u32 index, JUTTexture* texture) {
+    if (index >= 8) {
+        return false;
+    }
+    if (self->mUndeleteFlag & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    self->mTexture[index] = texture;
+    self->mUndeleteFlag &= ~(1 << index);
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma use_lmw_stmw reset
+
 extern "C" bool fn_800ABDF8(J2DTevBlock8* self, ResFONT* resFont) {
     if (resFont == NULL) {
         return false;
@@ -3791,11 +3808,15 @@ extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
     }
 }
 
-extern "C" JUTFont* fn_800B6D10(const J2DTextBoxEx* self) {
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        return self->mMaterial->mTevBlock->getFont();
+extern "C" JUTFont* fn_800B6D10(J2DTextBoxEx* self) {
+    JUTFont* font;
+
+    if (self->mMaterial && self->mMaterial->mTevBlock) {
+        font = self->mMaterial->mTevBlock->getFont();
+    } else {
+        font = 0;
     }
-    return 0;
+    return font;
 }
 
 extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {

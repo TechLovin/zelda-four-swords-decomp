@@ -8,3 +8,9 @@ typedef struct UnkStatus {
     /* 0x9 */ u8 unk_0x9;
 } UnkStatus;
 
+void fn_801ED798(UnkStatus* status) {
+    status->unk_0x0 = 0;
+    status->unk_0x4 = 0;
+    status->unk_0x8 = 0;
+    status->unk_0x9 = 0;
+}

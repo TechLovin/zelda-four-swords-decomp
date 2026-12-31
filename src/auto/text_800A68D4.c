@@ -159,11 +159,21 @@ struct J2DIndBlock {
 
 extern "C" void* fn_80084370(u32 size); /* operator new */
 
+/* JUTTexture::storeTIMG(const ResTIMG*, u8) */
+extern "C" void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName);
+/* JUTTexture::storeTIMG(const ResTIMG*, JUTPalette*) */
+extern "C" void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette);
+
 struct JUTTexture {
     JUTTexture() {
         mFlags &= 2;
         mEmbPalette = 0;
         mTexInfo = 0;
+    }
+    JUTTexture(const ResTIMG* img, u8 tlutName) {
+        mEmbPalette = 0;
+        fn_800923D8(this, img, tlutName);
+        mFlags &= 2;
     }
 
     void* operator new(u32 size) { return fn_80084370(size); }

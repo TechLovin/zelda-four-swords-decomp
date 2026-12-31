@@ -552,34 +552,40 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
+/* J3DGetTextureMtxMaya */
 void fn_800BBD94(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
-    f32 sin = sinShort(srt->mRotation);
-    f32 cos = cosShort(srt->mRotation);
-    f32 x = srt->mTranslationX - lbl_8053BB88;
-    f32 y = srt->mTranslationY - lbl_8053BB88;
+    f32 scaleX = srt->mScaleX;
+    f32 scaleY = srt->mScaleY;
+    f32 transY = srt->mTranslationY;
+    f32 center = lbl_8053BB88;
+    f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
+    f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
+    f32 x = srt->mTranslationX - center;
 
-    dst[0][0] = srt->mScaleX * cos;
-    dst[0][1] = srt->mScaleY * sin;
-    dst[0][2] = x * cos - sin * (y + srt->mScaleY) + lbl_8053BB88;
-    dst[1][0] = -srt->mScaleX * sin;
-    dst[1][1] = srt->mScaleY * cos;
-    dst[1][2] = -x * sin - cos * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[0][0] = scaleX * cos;
+    dst[0][1] = scaleY * sin;
+    dst[0][2] = x * cos - sin * (transY - center + scaleY) + center;
+    dst[1][0] = -scaleX * sin;
+    dst[1][1] = scaleY * cos;
+    dst[1][2] = -x * sin - cos * (transY - center + scaleY) + center;
     dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
     dst[2][2] = lbl_8053BB84;
 }
-
+#pragma cplusplus reset
 void fn_800BBE3C(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
-    f32 sin = sinShort(srt->mRotation);
-    f32 cos = cosShort(srt->mRotation);
+    f32 scaleX = srt->mScaleX;
+    f32 scaleY = srt->mScaleY;
+    f32 transY = srt->mTranslationY;
+    f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
+    f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
     f32 x = srt->mTranslationX - lbl_8053BB88;
-    f32 y = srt->mTranslationY - lbl_8053BB88;
 
-    dst[0][0] = srt->mScaleX * cos;
-    dst[0][1] = srt->mScaleY * sin;
-    dst[0][3] = x * cos - sin * (y + srt->mScaleY) + lbl_8053BB88;
-    dst[1][0] = -srt->mScaleX * sin;
-    dst[1][1] = srt->mScaleY * cos;
-    dst[1][3] = -x * sin - cos * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[0][0] = scaleX * cos;
+    dst[0][1] = scaleY * sin;
+    dst[0][3] = x * cos - sin * (transY - lbl_8053BB88 + scaleY) + lbl_8053BB88;
+    dst[1][0] = -scaleX * sin;
+    dst[1][1] = scaleY * cos;
+    dst[1][3] = -x * sin - cos * (transY - lbl_8053BB88 + scaleY) + lbl_8053BB88;
     dst[0][2] = dst[1][2] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
     dst[2][2] = lbl_8053BB84;
 }

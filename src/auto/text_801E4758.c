@@ -24,3 +24,9 @@ extern const f32 lbl_8053F558; // -26.0f
 extern const f32 lbl_8053F55C; // 4.0f
 extern const f32 lbl_8053F560; // 1.0f
 
+void fn_801E4758(UnkStruct_801E4758* self) {
+    self->unk_0x80 = lbl_8053F554 * lbl_8053F0BC;
+    self->unk_0x84 = lbl_8053F558 * lbl_8053F0BC;
+    self->unk_0x88 = lbl_8053F510 * lbl_8053F0BC;
+    self->unk_0x8C = lbl_8053F55C * lbl_8053F0BC;
+}

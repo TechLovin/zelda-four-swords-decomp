@@ -154,6 +154,10 @@ void fn_8042A428(THPAudioDecode* self) {
     }
 }
 
+void fn_8042A6DC(THPAudioDecode* self, OSMessage audioBuffer) {
+    fn_80042F1C(&self->mDecodedAudioBufferQueue, audioBuffer, 1);
+}
+
 /* PushFreeTextureSet */
 void fn_8042A74C(THPVideoDecode* self, OSMessage textureSet) {
     fn_80042F1C(&self->mFreeTextureSetQueue, textureSet, 0);

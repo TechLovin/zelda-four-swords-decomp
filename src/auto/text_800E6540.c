@@ -1059,6 +1059,16 @@ s32 fn_800E8E60(s32 *arg0) {
     return *arg0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800E9EA4(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+
+    if (emitter->mEmitterCallBack != NULL) {
+        emitter->mEmitterCallBack->draw(emitter);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800E9F24(void) {
 
 }

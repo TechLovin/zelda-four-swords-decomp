@@ -16,3 +16,7 @@ public:
 extern "C" {
 extern UnkClass_80365AB8::StateFunc lbl_804ADDE8[26];
 }
+
+extern "C" void fn_80365AB8(UnkClass_80365AB8* self) {
+    (self->*lbl_804ADDE8[self->mState])();
+}

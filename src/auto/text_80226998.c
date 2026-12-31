@@ -37,8 +37,11 @@ struct UnkBox {
     }
 
     int getTileIndex(const UnkVec2_80226AE0& pos) const {
-        int x = pos.x - min.x;
-        int y = pos.y - min.y;
+        int y;
+        int x;
+
+        x = pos.x - min.x;
+        y = pos.y - min.y;
 
         if (x < 0) {
             x = 0;
@@ -69,4 +72,8 @@ static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer
         return 0xF;
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
+}
+
+u16 fn_80226998(UnkVec2_80226AE0* pos, s32 layer) {
+    return getTile(fn_802D6A9C(), *pos, layer);
 }

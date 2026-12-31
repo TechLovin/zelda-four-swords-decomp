@@ -117,6 +117,43 @@ void fn_8002C95C(JASDSPChannel* self);     // JASDSPChannel::updateProc
 void fn_8002CDCC(u32 index);               // JASDsp::syncFrame
 JASDspTChannel* fn_8002CE60(s32 index);    // JASDsp::getDSPHandle
 
+/* JAudio2's JASDsp::FxBuf */
+typedef struct JASDspFxBuf {
+    /* 0x00 */ u16 mEnabled;
+    /* 0x02 */ u16 unk_0x2;
+    /* 0x04 */ s16* mBuffer;
+    /* 0x08 */ u16 unk_0x8;
+    /* 0x0A */ s16 unk_0xA;
+    /* 0x0C */ u16 unk_0xC;
+    /* 0x0E */ s16 unk_0xE;
+    /* 0x10 */ s16 unk_0x10[8];
+} JASDspFxBuf; // size 0x20
+
+/* JAudio2's JASDsp::FxlineConfig_ */
+typedef struct JASDspFxlineConfig {
+    /* 0x00 */ u8 mEnabled;
+    /* 0x02 */ u16 unk_0x2;
+    /* 0x04 */ s16 unk_0x4;
+    /* 0x06 */ u16 unk_0x6;
+    /* 0x08 */ s16 unk_0x8;
+    /* 0x0C */ u32 unk_0xC;
+    /* 0x10 */ s16 unk_0x10[8];
+} JASDspFxlineConfig; // size 0x20
+
+#define DSP_CHANNEL_MAX 64
+#define DSP_FXLINE_MAX 4
+
+extern JASDspFxBuf* lbl_8053A334; // JASDsp::FX_BUF
+extern const s16 lbl_8045CB40[];  // JASDsp::DSPADPCM_FILTER
+extern const s16 lbl_8045CB80[];  // JASDsp::DSPRES_FILTER
+
+void DCInvalidateRange(void* addr, u32 length);
+void DCFlushRange(void* addr, u32 length);
+void fn_80027B18(void* ptr, u32 size);                               // JASCalc::bzero
+void fn_80039C00(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);  // DsetupTable
+BOOL fn_8002CF5C(u8 index, s16* buffer, JASDspFxlineConfig* config); // JASDsp::setFXLine
+void fn_8002D434(JASDspTChannel* self);                              // JASDsp::TChannel::initFilter
+
 void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;

@@ -747,6 +747,37 @@ THPAudioDecode* fn_8042B12C(THPAudioDecode* self) {
     return self;
 }
 
+void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
+    u16 currentY;
+    u16 targetY;
+
+    lbl_8053AE74->dLC[0] = tileY;
+    lbl_8053AE74->dLC[1] = tileU;
+    lbl_8053AE74->dLC[2] = tileV;
+
+    currentY = lbl_8053AE74->currentY;
+    targetY = lbl_8053AE74->yPixelSize;
+
+    fn_8042CD38();
+    fn_8042CD64();
+
+    if (lbl_8053AE74->xPixelSize == 512 && targetY == 448) {
+        for (; currentY < targetY; currentY += 16) {
+            fn_8042C9F8();
+        }
+    } else if (lbl_8053AE74->xPixelSize == 640 && targetY == 480) {
+        for (; currentY < targetY; currentY += 16) {
+            fn_8042C79C();
+        }
+    } else {
+        for (; currentY < targetY; currentY += 16) {
+            fn_8042B1DC();
+        }
+    }
+
+    fn_8042CD24();
+}
+
 void fn_8042D144(void) {
     s32 p;
     s32 l;

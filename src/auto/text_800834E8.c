@@ -122,7 +122,87 @@ extern "C" void fn_80083E7C(JSUHeapTreeIterator* self, JSUHeapTree* tree) {
 extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
-#pragma cplusplus reset
+
+/* JKRHeap::TState */
+struct JKRHeapState {
+    /* 0x00 */ u32 mUsedSize;
+    /* 0x04 */ u32 mCheckCode;
+};
+
+struct SDIDirEntry {
+    /* 0x00 */ u32 type;
+    /* 0x04 */ u32 nameOffset;
+    /* 0x08 */ u16 unk_0x8;
+    /* 0x0A */ u16 numEntries;
+    /* 0x0C */ u32 firstFileIndex;
+};
+
+struct SDIFileEntry {
+    /* 0x00 */ u16 fileID;
+    /* 0x02 */ u16 hash;
+    /* 0x04 */ u32 typeFlagsAndNameOffset;
+    /* 0x08 */ u32 dataOffset;
+    /* 0x0C */ u32 dataSize;
+    /* 0x10 */ void* data;
+};
+
+struct SArcHeader {
+    /* 0x00 */ u32 signature;
+    /* 0x04 */ u32 fileLength;
+    /* 0x08 */ u32 headerLength;
+    /* 0x0C */ u32 fileDataOffset;
+};
+
+struct SArcDataInfo {
+    /* 0x00 */ u32 numNodes;
+    /* 0x04 */ u32 nodeOffset;
+    /* 0x08 */ u32 numFileEntries;
+    /* 0x0C */ u32 fileEntryOffset;
+    /* 0x10 */ u32 stringTableLength;
+    /* 0x14 */ u32 stringTableOffset;
+};
+
+struct JKRMemArchive {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x14];
+    /* 0x18 */ JSUPtrLink mFileLoaderLink;
+    /* 0x28 */ const char* mVolumeName;
+    /* 0x2C */ u32 mVolumeType;
+    /* 0x30 */ u8 mIsMounted;
+    /* 0x34 */ s32 mMountCount;
+    /* 0x38 */ JKRHeap* mHeap;
+    /* 0x3C */ u8 mMountMode;
+    /* 0x40 */ s32 mEntryNum;
+    /* 0x44 */ SArcDataInfo* mArcInfoBlock;
+    /* 0x48 */ SDIDirEntry* mNodes;
+    /* 0x4C */ SDIFileEntry* mFiles;
+    /* 0x50 */ s32* mExpandedSize;
+    /* 0x54 */ const char* mStringTable;
+    /* 0x58 */ u32 unk_0x58;
+    /* 0x5C */ s32 mCompression;
+    /* 0x60 */ s32 mMountDirection;
+    /* 0x64 */ SArcHeader* mArcHeader;
+    /* 0x68 */ u8* mArchiveData;
+    /* 0x6C */ u8 mIsOpen;
+}; // size 0x70
+
+extern "C" {
+extern u8 lbl_80498EF8[];       /* JKRMemArchive's vtable */
+extern JSUPtrList lbl_8052E844; /* sVolumeList */
+
+void* fn_8007BC7C(JKRMemArchive* self, s32 entryNum, s32 mountMode); /* JKRArchive::JKRArchive */
+void* fn_8007BD24(JKRMemArchive* self, s16 flag);                    /* JKRArchive::~JKRArchive */
+u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrList::append */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                  /* JSUPtrList::remove */
+
+void dtor_80084580(void* ptr);
+void fn_800845C8(void);
+u8 fn_800845CC(JKRHeap* self, const JKRHeapState* a, const JKRHeapState* b);
+void fn_800845E4(void);
+JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
+JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag);
+u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
+}
 
 void fn_800845C8(void) {
 
@@ -131,6 +211,7 @@ void fn_800845C8(void) {
 void fn_800845E4(void) {
 
 }
+#pragma cplusplus reset
 
 void fn_800851B8(void) {
 

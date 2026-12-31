@@ -1,5 +1,14 @@
 /* Functions from 0x800E6540 to 0x800F39EC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;
@@ -533,6 +542,20 @@ void* fn_800EEA34(void* self, s16 flag) {
 
 void fn_800EEA7C(void) {
 
+}
+
+extern u8 lbl_8049C0C0[];
+HandlerTable* fn_800EEA80(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049C0C0;
+        if (self != NULL) {
+            self->vtable = lbl_8049C0AC;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 extern u8 lbl_8049C178[];

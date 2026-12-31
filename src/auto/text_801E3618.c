@@ -54,8 +54,8 @@ static inline u8 isInsideArea(const UnkActor* self, const Vec3f* pos, u8 useOwnA
 
     if (useOwnArea) {
         left = self->unk_0x5E0;
-        right = left + self->unk_0x5E8 * 16.0f;
         top = self->unk_0x5E4;
+        right = left + self->unk_0x5E8 * 16.0f;
         bottom = top + self->unk_0x5E9 * 16.0f;
     } else {
         const UnkBox* box = getLayerBox(self->unk_0x5D8);

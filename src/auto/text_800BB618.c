@@ -313,6 +313,10 @@ void fn_800BFEB4(void) {
 
 }
 
+s32 fn_800BFEB8(void) {
+    return 0;
+}
+
 void fn_800BFEC0(void) {
 
 }

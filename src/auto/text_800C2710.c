@@ -71,6 +71,8 @@ typedef struct J3DMaterialInitData {
 
 #pragma cplusplus on
 struct J3DNBTScaleInfo;
+struct J3DBlendInfo;
+struct J3DZModeInfo;
 #pragma cplusplus reset
 
 typedef struct J3DMaterialFactory {

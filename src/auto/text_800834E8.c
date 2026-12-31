@@ -741,10 +741,11 @@ extern "C" s32 fn_80084B1C(const JKRMemArchive* self, const void* resource) {
     if (fileEntry == 0) {
         return -1;
     }
-    if (!((fileEntry->typeFlagsAndNameOffset >> 24) & JKRARCHIVE_ATTR_COMPRESSION)) {
+    if (((fileEntry->typeFlagsAndNameOffset >> 24) & JKRARCHIVE_ATTR_COMPRESSION) == 0) {
         return ((const JKRFileLoader*)self)->getResSize(resource);
+    } else {
+        return JKRDecompExpandSize((const u8*)resource);
     }
-    return JKRDecompExpandSize((const u8*)resource);
 }
 
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {

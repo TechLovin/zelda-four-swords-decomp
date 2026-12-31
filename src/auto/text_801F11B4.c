@@ -10,22 +10,16 @@ typedef struct SinCosEntry {
     /* 0x4 */ f32 cos;
 } SinCosEntry;
 
-/* Vec3f with x and y as a paired single */
-struct Vec3fPair {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-};
-
 struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
 
     void copy(const Vec3f& other) {
-        __vec2x32float__ xy = ((const Vec3fPair*)&other)->xy;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
 
-        ((Vec3fPair*)this)->xy = xy;
+        *(__vec2x32float__*)&x = xy;
         z = otherZ;
     }
 }; // size 0xC
@@ -107,16 +101,16 @@ extern "C" BOOL fn_801F11B4(UnkActor* self) {
     if (self->unk_0x80.x1 - self->unk_0x80.x0 > lbl_8053F740 && self->unk_0x80.y1 - self->unk_0x80.y0 > lbl_8053F740 &&
         self->unkVirtual_0x4C(self->mLayer, &self->mPos)) {
         s16 angle;
-        f32 offsetX;
-        f32 offsetY;
+        f32 sin;
+        f32 cos;
 
         self->mPos.x = self->mPrevPos.x;
         self->mPos.y = self->mPrevPos.y;
         angle = fn_801F6874(self->mDirection);
-        offsetX = sinShort(angle - 0x8000) * lbl_8053F7A4;
-        offsetY = cosShort(angle - 0x8000) * lbl_8053F7A4;
-        self->mPos.x += offsetX;
-        self->mPos.y += offsetY;
+        sin = sinShort(angle - 0x8000);
+        cos = cosShort(angle - 0x8000);
+        self->mPos.x += sin * lbl_8053F7A4;
+        self->mPos.y += cos * lbl_8053F7A4;
         if (!getLayerBox(self->mLayer).isInside(self->mPos)) {
             self->mLayer = self->mInitialLayer;
             self->mPos.copy(self->mInitialPos);

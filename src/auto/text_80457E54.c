@@ -73,5 +73,23 @@ extern "C" void fn_80458744(UnkSoundOwner* self, s32 state);
 
 #pragma cplusplus on
 extern "C" void fn_80457E54(UnkSoundOwner* self, u8 arg1) {
+    self->unk_0x8C = arg1;
+    if (arg1) {
+        fn_80458744(self, 2);
+        if (self->mSound) {
+            JAITempoMgr* tempoMgr = self->mSound->getTempoMgr();
+            if (tempoMgr) {
+                tempoMgr->moveTempo(lbl_8053A268, lbl_8053A26C);
+            }
+        }
+    } else {
+        fn_80458744(self, 0);
+        if (self->mSound) {
+            JAITempoMgr* tempoMgr = self->mSound->getTempoMgr();
+            if (tempoMgr) {
+                tempoMgr->setTempo(lbl_80543EB4);
+            }
+        }
+    }
 }
 #pragma cplusplus reset

@@ -363,6 +363,21 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
     return object;
 }
 
+s32 fn_8008E9F4(const JUTNameTab* self, const char* name) {
+    const ResNTABEntry* entry = self->mNameTable->mEntries;
+    u16 keyCode = fn_8008EABC(self, name);
+    const ResNTAB* nameTable = self->mNameTable;
+    u16 nameNum = self->mNameNum;
+    u16 i;
+
+    for (i = 0; i < nameNum; entry++, i++) {
+        if (entry->mKeyCode == keyCode && fn_8006D828(ResNTAB_getName(nameTable, i), name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index) {
     if (index < self->mNameNum) {
         return ResNTAB_getName(self->mNameTable, index);
@@ -388,6 +403,18 @@ void* fn_8008EAEC(void* self, s16 flag) {
         }
     }
     return self;
+}
+
+void fn_8008EB34(JUTPalette* self, u8 tlutName, ResTLUT* tlut) {
+    if (tlut == NULL) {
+        fn_80041FB4("JUTPalette.cpp", 35, "JUTTexture: TLUT is NULL\n");
+    }
+    self->mTlutName = tlutName;
+    self->mFormat = tlut->mFormat;
+    self->mTransparency = tlut->mTransparency;
+    self->mNumColors = tlut->mNumColors;
+    self->mColorTable = tlut + 1;
+    fn_8005DCC8(self->mTlutObj, self->mColorTable, self->mFormat, self->mNumColors);
 }
 
 void fn_8008EC50(JUTProcBarTime* self) {
@@ -579,31 +606,16 @@ void fn_8009304C(JUTXfb* self) {
     self->mDisplayingXfbIndex = -1;
 }
 
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
+extern "C" JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
     if (lbl_8053A998 == NULL) {
-        JUTXfb* xfb = fn_80084370(sizeof(JUTXfb));
-
-        if (xfb != NULL) {
-            const GXRenderModeObj* mode;
-            u16 width;
-            u16 efbHeight;
-            f32 yScale;
-
-            xfb->mBufferNum = bufferNum;
-            JUTXfb_clearIndex(xfb);
-            xfb->mSDrawingFlag = 99;
-            mode = lbl_8053A980->mRenderObj;
-            width = mode->fbWidth;
-            efbHeight = mode->efbHeight;
-            yScale = fn_8005C870(efbHeight, mode->xfbHeight);
-            fn_80093198(xfb, width, fn_8005C7E0(efbHeight, yScale), heap, bufferNum);
-        }
-        lbl_8053A998 = xfb;
+        lbl_8053A998 = new JUTXfb(heap, bufferNum);
     }
     return lbl_8053A998;
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_80093108(void) {
     JUTXfb_delete(lbl_8053A998);

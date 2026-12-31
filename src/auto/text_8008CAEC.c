@@ -92,7 +92,7 @@ extern u8 lbl_8053A920;         /* JUTGamePad::mListInitialized */
 extern u8 lbl_8053A924[4];      /* JUTGamePad::mPadAssign */
 extern u32 lbl_8053A92C;        /* JUTGamePad::sAnalogMode */
 
-extern u32 lbl_80499480[4]; /* channel_mask */
+extern s32 lbl_80499480[4]; /* channel_mask */
 extern u32 lbl_8053A928;    /* JUTGamePad::sSuppressPadReset */
 
 typedef void (*LongPressCallback)(s32 port, struct JUTGamePadLongPress* longPress, void* arg);
@@ -327,7 +327,7 @@ BOOL fn_8008E4A4(u32 mask) {
 
     for (i = 0; i < 4; i++) {
         if (lbl_8053A928 & lbl_80499480[i]) {
-            mask &= lbl_80499480[i] ^ 0xFFFFFFFF;
+            mask &= lbl_80499480[i] ^ -1;
         }
     }
     return fn_8004E4C0(mask) != 0;

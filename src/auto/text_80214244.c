@@ -10,6 +10,10 @@ typedef struct UnkStruct_80214244 {
     /* 0x190 */ u8 unk_0x190; // index into unk_0x000
 } UnkStruct_80214244;
 
+UnkStruct_80214244_Entry* fn_80214244(UnkStruct_80214244* arg0) {
+    return &arg0->unk_0x000[arg0->unk_0x190];
+}
+
 void fn_80214254(UnkStruct_80214244* arg0, u8 arg1) {
     arg0->unk_0x190 = arg1;
 }

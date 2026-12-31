@@ -25,3 +25,54 @@ typedef struct UnkStruct_8028C364 {
 s32 fn_80238CB4(s32 index);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+static inline s32 UnkStruct_8028C364_GetUnk198(UnkStruct_8028C364* self) {
+    return self->unk_0x198;
+}
+
+BOOL fn_8028C364(UnkStruct_8028C364* self, u8 direction) {
+    f32 min;
+    f32 max;
+    f32 base;
+    s32 i;
+
+    if (direction <= 1) {
+        min = self->unk_0x06C + self->mPos.y;
+        max = self->unk_0x064 + self->mPos.y;
+        base = self->mPos.x;
+    } else {
+        min = self->unk_0x068 + self->mPos.x;
+        max = self->unk_0x060 + self->mPos.x;
+        base = self->mPos.y;
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x198 == fn_80238CB4(i)) {
+            if (direction <= 1) {
+                f32 y = fn_8023E724(i)->y;
+                if (y < max && min < y) {
+                    return FALSE;
+                }
+                if (direction == 0) {
+                    if (fn_8023E724(i)->x > base) {
+                        return FALSE;
+                    }
+                } else if (fn_8023E724(i)->x < base) {
+                    return FALSE;
+                }
+            } else {
+                f32 x = fn_8023E724(i)->x;
+                if (x < max && min < x) {
+                    return FALSE;
+                }
+                if (direction == 2) {
+                    if (fn_8023E724(i)->y > base) {
+                        return FALSE;
+                    }
+                } else if (fn_8023E724(i)->y < base) {
+                    return FALSE;
+                }
+            }
+        }
+    }
+    return TRUE;
+}

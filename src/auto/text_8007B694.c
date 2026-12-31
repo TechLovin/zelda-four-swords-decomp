@@ -223,6 +223,23 @@ JKRAramStream* fn_8007B704(JKRAramStream* self, s32 priority) {
     return self;
 }
 
+void* fn_8007B7B4(void* self) {
+    JKRAramStreamCommand* command;
+
+    fn_80042EBC(&lbl_80498C30, lbl_80498C20, 4);
+    for (;;) {
+        fn_80042FE4(&lbl_80498C30, (OSMessage*)&command, 1);
+        switch (command->mType) {
+        case 1:
+            fn_8007B824(command);
+            break;
+        case 2:
+            fn_8007B82C(command);
+            break;
+        }
+    }
+}
+
 s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }

@@ -30,3 +30,31 @@ typedef struct UnkStruct_80328AC8 {
     /* 0x23C */ s32 unk_0x23C;
 } UnkStruct_80328AC8;
 
+extern const f32 lbl_80541CC4;
+extern const f32 lbl_80541CC8;
+extern const f32 lbl_80541CCC;
+extern const f32 lbl_80541CD0;
+extern const f32 lbl_80541CD4;
+extern const f32 lbl_80541CD8;
+void fn_80328AC8(UnkStruct_80328AC8* self) {
+    self->unk_0x108 = 10000;
+    self->unk_0x234 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x114 = 2;
+    self->unk_0x0B8 = 2;
+    self->unk_0x0B0 = 0x1042304;
+    self->unk_0x080 = lbl_80541CC4;
+    self->unk_0x084 = lbl_80541CC4;
+    self->unk_0x088 = lbl_80541CC8;
+    self->unk_0x08C = lbl_80541CC8;
+    self->unk_0x060 = lbl_80541CCC;
+    self->unk_0x064 = lbl_80541CCC;
+    self->unk_0x068 = lbl_80541CD0;
+    self->unk_0x06C = lbl_80541CD0;
+    self->unk_0x070 = lbl_80541CD4;
+    self->unk_0x074 = lbl_80541CD4;
+    self->unk_0x078 = lbl_80541CD8;
+    self->unk_0x07C = lbl_80541CD8;
+}

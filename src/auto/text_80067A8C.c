@@ -1011,6 +1011,7 @@ void fn_80078528(void *arg0) {
 extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data, u32 size) {
     switch (code) {
         case 6:
+            self->mStatus = 3;
             self->setJump(fn_80078744, *(const u32*)data);
             break;
         case 0:

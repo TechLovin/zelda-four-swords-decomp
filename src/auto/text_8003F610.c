@@ -681,6 +681,9 @@ extern void (*lbl_8053A550)(void);
 // Dolphin SDK card library
 typedef void (*CARDCallback)(s32 chan, s32 result);
 
+#define CARD_MAX_MOUNT_STEP 7
+
+#define CARD_RESULT_UNLOCKED 1
 #define CARD_RESULT_READY 0
 #define CARD_RESULT_BUSY -1
 #define CARD_RESULT_NOCARD -3
@@ -3233,6 +3236,17 @@ BOOL fn_800444F4(void* buffer, u32 offset, u32 size) {
 
     return !err;
 }
+
+extern u16 OSGetGbsMode(void);
+extern void OSSetGbsMode(u16 mode);
+#pragma auto_inline off
+void __OSInitSram(void) {
+    Scb_804B4DC0.locked = Scb_804B4DC0.enabled = FALSE;
+    Scb_804B4DC0.sync = ReadSram(Scb_804B4DC0.sram);
+    Scb_804B4DC0.offset = 0x40;
+    OSSetGbsMode(OSGetGbsMode());
+}
+#pragma auto_inline reset
 
 OSSram* __OSLockSram(void) {
     return LockSram(0);

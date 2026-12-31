@@ -185,6 +185,31 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
+extern "C" s32 fn_80084110(JKRHeap* self, void* ptr, u32 size) {
+    u8* begin = (u8*)ptr;
+    u8* end = begin + size;
+    JSUPtrLink* last = 0;
+    JSUPtrLink* next;
+    JSUPtrLink* link;
+
+    for (link = self->mDisposerList.getFirstLink(); link != 0; link = next) {
+        JKRDisposer* disposer = (JKRDisposer*)link->mObject;
+
+        if (begin <= (u8*)disposer && (u8*)disposer < end) {
+            disposer->~JKRDisposer();
+            if (last == 0) {
+                next = self->mDisposerList.getFirstLink();
+            } else {
+                next = last->mNext;
+            }
+        } else {
+            last = link;
+            next = link->mNext;
+        }
+    }
+    return 0;
+}
+
 extern "C" void fn_8008425C(void* self) {
     JKRHeap* heap = (JKRHeap*)self;
 
@@ -353,7 +378,23 @@ void fn_800845E4(void);
 JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
 JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag);
 u8 fn_80084754(JKRMemArchive* self, s32 entryNum, s32 mountDirection);
+u32 fn_80084A44(u8* src, u32 srcLength, u8* dst, u32 dstLength, int compression); /* JKRMemArchive::fetchResource_subroutine */
 }
+
+/* SDIFileEntry attributes (top byte of typeFlagsAndNameOffset) */
+#define JKRARCHIVE_ATTR_COMPRESSION 0x04
+#define JKRARCHIVE_ATTR_YAZ0 0x80
+
+enum JKRCompression {
+    JKRCOMPRESSION_NONE = 0,
+    JKRCOMPRESSION_YAY0 = 1,
+    JKRCOMPRESSION_YAZ0 = 2
+};
+
+#define JKRConvertAttrToCompressionType(attr)                          \
+    (!((attr) & JKRARCHIVE_ATTR_COMPRESSION) ? JKRCOMPRESSION_NONE     \
+     : ((attr) & JKRARCHIVE_ATTR_YAZ0)       ? JKRCOMPRESSION_YAZ0     \
+                                             : JKRCOMPRESSION_YAY0)
 
 void fn_800845C8(void) {
 

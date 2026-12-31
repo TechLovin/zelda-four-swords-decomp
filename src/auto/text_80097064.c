@@ -2862,7 +2862,7 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A3424(J2DWindowEx* self, const TBox2& __restrict box, const TBox2& contentsBox) {
+extern "C" void fn_800A3424(J2DWindowEx* __restrict self, const TBox2& __restrict box, const TBox2& contentsBox) {
     Mtx mtx;
 
     self->rewriteAlpha();

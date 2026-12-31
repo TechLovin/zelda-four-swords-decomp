@@ -40,3 +40,9 @@ UnkEntry_8002E800* fn_8002E800(UnkTable_8002E800* self, u32 index) {
     return &self->mEntries[index];
 }
 
+void fn_8002E890(UnkTable_8002E800* self) {
+    self->unk_0x0 = -1;
+    self->mCount = 0;
+    self->mEntries = NULL;
+}
+

@@ -911,6 +911,10 @@ void fn_800DD958(J3DPEBlockFull* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
 }
 
+void fn_800DD978(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0x3A) = arg1;
+}
+
 u32 fn_800DDA50(void) {
     return 'PEFG';
 }

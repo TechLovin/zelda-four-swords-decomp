@@ -151,6 +151,29 @@ extern void fn_80045538(OSThread* thread, s32 priority); // __OSPromoteThread
 extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
 extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
 
+// Dolphin SDK OSMessage.c
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ OSThreadQueue queueSend;
+    /* 0x08 */ OSThreadQueue queueReceive;
+    /* 0x10 */ OSMessage* msgArray;
+    /* 0x14 */ s32 msgCount;
+    /* 0x18 */ s32 firstIndex;
+    /* 0x1C */ s32 usedCount;
+} OSMessageQueue; // size 0x20
+
+#define OS_MESSAGE_BLOCK 1
+
+// Dolphin SDK OSMemory.c
+typedef u16 OSError;
+typedef void (*OSErrorHandler)(OSError error, OSContext* context, ...);
+
+#define OS_ERROR_PROTECTION 15
+
+extern OSErrorHandler __OSErrorTable[];
+extern void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar);
+
 // Dolphin SDK OSReboot.c
 extern BOOL lbl_8053A450; // Prepared
 
@@ -1156,6 +1179,24 @@ void DCInvalidateRange(void* addr, u32 length) {
     }
 }
 
+void DCFlushRangeNoSync(void* addr, u32 length) {
+    u8* ptr = addr;
+    u32 offset;
+
+    if (length <= 0) {
+        return;
+    }
+    offset = (u32)ptr & 0x1F;
+    length += offset;
+    length += 0x1F;
+    length >>= 5;
+    do {
+        __dcbf(ptr, 0);
+        ptr += 0x20;
+        length--;
+    } while (length > 0);
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -1511,6 +1552,38 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][1] = 0.0f;
     m[2][2] = 0.0f;
     m[2][3] = 1.0f;
+}
+
+typedef f32 Mtx44[4][4];
+extern const f32 lbl_8053B308; /* 1.0f */
+extern const f32 lbl_8053B30C; /* 2.0f */
+extern const f32 lbl_8053B310; /* 0.0f */
+extern const f32 lbl_8053B314; /* -1.0f */
+void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
+    f32 tmp;
+
+    tmp = lbl_8053B308 / (r - l);
+    m[0][0] = lbl_8053B30C * tmp;
+    m[0][1] = lbl_8053B310;
+    m[0][2] = lbl_8053B310;
+    m[0][3] = tmp * -(r + l);
+
+    tmp = lbl_8053B308 / (t - b);
+    m[1][0] = lbl_8053B310;
+    m[1][1] = lbl_8053B30C * tmp;
+    m[1][2] = lbl_8053B310;
+    m[1][3] = tmp * -(t + b);
+
+    tmp = lbl_8053B308 / (f - n);
+    m[2][0] = lbl_8053B310;
+    m[2][1] = lbl_8053B310;
+    m[2][2] = lbl_8053B314 * tmp;
+    m[2][3] = -f * tmp;
+
+    m[3][0] = lbl_8053B310;
+    m[3][1] = lbl_8053B310;
+    m[3][2] = lbl_8053B310;
+    m[3][3] = lbl_8053B308;
 }
 
 void __DVDInitWA(void) {
@@ -2732,6 +2805,48 @@ u32 fn_8004D288(void) {
         halfLine -= timing->nhlines;
     }
     return halfLine >> 1;
+}
+
+u32 VIGetTvFormat(void) {
+    extern u32 CurrTvMode_8053A5B4;
+    u32 format;
+    BOOL enabled = OSDisableInterrupts();
+
+    switch (CurrTvMode_8053A5B4) {
+        case 0: // VI_NTSC
+        case 3: // VI_DEBUG
+        case 6: // VI_GCA
+            format = 0;
+            break;
+        case 1: // VI_PAL
+        case 4: // VI_DEBUG_PAL
+            format = 1;
+            break;
+        case 2: // VI_MPAL
+        case 5: // VI_EURGB60
+            format = CurrTvMode_8053A5B4;
+            break;
+    }
+    OSRestoreInterrupts(enabled);
+    return format;
+}
+
+u32 fn_8004D388(void) {
+    u32 dtvStatus;
+    BOOL enabled = OSDisableInterrupts();
+
+    dtvStatus = __VIRegs[55] & 3;
+    OSRestoreInterrupts(enabled);
+    return dtvStatus & 1;
+}
+
+extern void fn_8004D3C4(u32 hct, u32 vct, s16* x, s16* y);
+void fn_8004D5E0(s16* x, s16* y) {
+    u32 hcount;
+    u32 vcount;
+
+    fn_8004D148(&hcount, &vcount);
+    fn_8004D3C4(hcount, vcount, x, y);
 }
 
 s32 fn_80050074(void) {

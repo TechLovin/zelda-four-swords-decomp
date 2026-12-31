@@ -2403,6 +2403,27 @@ s32 fn_800725F4(s32 chan) {
     }
 }
 
+/* EXIDetach */
+BOOL fn_800727B4(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    if (!(exi->state & EXI_STATE_ATTACHED)) {
+        OSRestoreInterrupts(enabled);
+        return TRUE;
+    }
+    if ((exi->state & EXI_STATE_LOCKED) && exi->dev == 0) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->state &= ~EXI_STATE_ATTACHED;
+    __OSMaskInterrupts(0x500000u >> (3 * chan));
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;

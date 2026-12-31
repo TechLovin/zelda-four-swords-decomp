@@ -5,6 +5,10 @@ void fn_800BC488(void) {
 
 }
 
+s32 fn_800BC9CC(void) {
+    return 0;
+}
+
 void fn_800BDD1C(void) {
 
 }

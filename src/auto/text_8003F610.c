@@ -6149,10 +6149,10 @@ void GXSetMisc(s32 token, u32 val) {
         }
         break;
     case GX_MT_DL_SAVE_CONTEXT:
-        __GXData->dlSaveContext = val ? 1 : 0;
+        __GXData->dlSaveContext = (val != 0);
         break;
     case GX_MT_ABORT_WAIT_COPYOUT:
-        __GXData->abtWaitPECopy = (val > 0);
+        __GXData->abtWaitPECopy = (val != 0);
         break;
     case GX_MT_NULL:
         break;
@@ -6348,6 +6348,40 @@ void fn_8005C1CC(void) {
     }
     __GXData->dirtyState = 0;
 }
+
+#pragma dont_inline on
+void fn_8005C24C(s32 type, s32 fmt, u16 count) {
+    u32 dirtyState = __GXData->dirtyState;
+
+    if (dirtyState != 0) {
+        if (dirtyState & 1) {
+            fn_8005DFD4();
+        }
+        if (dirtyState & 2) {
+            fn_8005E988();
+        }
+        if (dirtyState & 4) {
+            fn_8005C4E4();
+        }
+        if (dirtyState & 8) {
+            fn_8005A958();
+        }
+        if (dirtyState & 0x10) {
+            fn_8005B290();
+        }
+        if (dirtyState & 0x18) {
+            fn_8005AA14();
+        }
+        __GXData->dirtyState = 0;
+    }
+    if (*(u32*)__GXData == 0) {
+        fn_8005C31C();
+    }
+    GXWGFifo.u8 = fmt | type;
+    GXWGFifo.u16 = count;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -7848,7 +7882,7 @@ void usr_put_initialize(void) {
 
 }
 
-void fn_80061B7C(const char* msg) {
+UARTError fn_80061B7C(const char* msg) {
     BOOL error = FALSE;
     char c;
 

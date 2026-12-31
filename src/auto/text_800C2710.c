@@ -856,6 +856,8 @@ void* fn_800CEC84(const void* base, u32 offset);
 u8* fn_800CEC9C(const void* base, u32 offset);
 void* fn_800CECB4(const void* base, u32 offset);
 
+/* J3DShapeFactory::calcSizeShapeMtx */
+s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo);
 J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize); /* J3DShapeDraw::J3DShapeDraw */
 
 typedef struct UnkStruct_800D06E8 {

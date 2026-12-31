@@ -6635,6 +6635,32 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
     return CARD_RESULT_NOPERM;
 }
 
+// __CARDGetFileNo
+static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pfileNo) {
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 fileNo;
+    s32 result;
+
+    if (!card->attached) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    dir = fn_80054DB0(card);
+    for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++) {
+        ent = &dir[fileNo];
+        result = fn_800572CC(card, ent);
+        if (result < 0) {
+            continue;
+        }
+        if (fn_80057264(ent, fileName)) {
+            *pfileNo = fileNo;
+            return CARD_RESULT_READY;
+        }
+    }
+    return CARD_RESULT_NOFILE;
+}
+
 s32 fn_80057494(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
     s32 result;

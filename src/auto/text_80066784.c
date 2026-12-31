@@ -400,6 +400,36 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
+extern void* memcpy(void* dst, const void* src, u32 n);
+s32 fn_80066784(CircleBuffer* cb, void* data, u32 size) {
+    u32 bytesToEnd;
+
+    if (size > cb->bytesToRead) {
+        return -1;
+    }
+
+    fn_80066DAC(&cb->unk_0x18);
+    bytesToEnd = cb->size - (cb->readPtr - cb->start);
+
+    if (size < bytesToEnd) {
+        memcpy(data, cb->readPtr, size);
+        cb->readPtr += size;
+    } else {
+        memcpy(data, cb->readPtr, bytesToEnd);
+        memcpy((u8*)data + bytesToEnd, cb->start, size - bytesToEnd);
+        cb->readPtr = cb->start + size - bytesToEnd;
+    }
+
+    if (cb->size == cb->readPtr - cb->start) {
+        cb->readPtr = cb->start;
+    }
+
+    cb->bytesToWrite += size;
+    cb->bytesToRead -= size;
+    fn_80066D88(&cb->unk_0x18);
+    return 0;
+}
+
 void fn_80066994(CircleBuffer* cb, void* buffer, u32 size) {
     cb->start = buffer;
     cb->size = size;

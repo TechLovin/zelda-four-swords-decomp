@@ -1313,3 +1313,7 @@ void fn_800DF5F8(J3DIndBlockFull* __restrict block, u32 idx, const J3DIndTexCoor
     block->mIndTexCoordScale[idx] = *scale;
 }
 
+J3DIndTexCoordScale* fn_800DF620(J3DIndBlockFull* block, u32 idx) {
+    return &block->mIndTexCoordScale[idx];
+}
+

@@ -154,16 +154,17 @@ s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
     return size;
 }
 
-GXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) {
-    GXColor defaultColor = lbl_8053BC70;
+#pragma cplusplus on
+extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    J3DGXColor defaultColor = lbl_8053BC70;
 
     if (initData->mMatColorIdx[no] != 0xFFFF) {
         return factory->mpMatColor[initData->mMatColorIdx[no]];
     }
     return defaultColor;
 }
-
+#pragma cplusplus reset
 void fn_800CBC44(void) {
 
 }
@@ -326,6 +327,10 @@ void fn_800DDC2C(J3DTevBlock16* block, u32 idx, const u16* texNo) {
 
 u16 fn_800DDC40(J3DTevBlock16* block, u32 idx) {
     return block->mTexNo[idx];
+}
+
+void fn_800DDC50(J3DTevBlock16* block, u32 idx, const J3DTevOrder* order) {
+    *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }
 
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {

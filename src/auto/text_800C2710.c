@@ -954,6 +954,15 @@ extern "C" void fn_800DDCF8(J3DTevBlock16* __restrict block, u32 idx, const J3DG
     block->mTevKColor[idx] = *color;
 }
 
+void fn_800DDE5C(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeInfo* info) {
+    J3DTevStage* stage = &block->mTevStage[idx];
+    u8 texSel = info->mTexSel;
+    u8 rasSel = info->mRasSel;
+
+    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0xC) | (texSel << 2);
+    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x3) | rasSel;
+}
+
 void fn_800DDECC(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeTable* table) {
     block->mTevSwapModeTable[idx].mIdx = table->mIdx;
 }
@@ -1019,6 +1028,12 @@ extern "C" void fn_800DE210(J3DTevBlock4* __restrict block, u32 idx, const J3DTe
 
 J3DTevStage* fn_800DE288(J3DTevBlock4* block, u32 idx) {
     return &block->mTevStage[idx];
+}
+
+void fn_800DE29C(J3DTevBlock4* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
+    J3DTevStage* stage = &block->mTevStage[idx];
+    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
+    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
 void fn_800DE30C(J3DTevBlock4* block, u32 idx, const J3DTevSwapModeTable* table) {
@@ -1151,13 +1166,15 @@ extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mMatColor[idx];
 }
 
-#pragma cplusplus on
 extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mAmbColor[idx] = *color;
 }
 #pragma cplusplus reset
 
-#pragma cplusplus reset
+void fn_800DF0F8(J3DColorBlockLightOn* block, const u8* colorChanNum) {
+    block->mColorChanNum = *colorChanNum;
+}
+
 
 u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
     return block->mMatColorOffset;

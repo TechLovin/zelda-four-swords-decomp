@@ -44,3 +44,20 @@ JUTGamePad* fn_8008E328(s32 port);           /* JUTGamePad::getGamePad */
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_804593D4(void* self);
 
+void fn_8037ADA4(void* self);
+void fn_80134D20(UnkStruct_80134D20* self, u8 arg1) {
+    JUTGamePad* pad;
+
+    self->unk_0x04C = 9;
+    fn_8037ADA4(lbl_8053AD70);
+    lbl_8053AD70->unk_0xC = 1;
+    fn_80458880(self->unk_0x0A0, 1, -1);
+    if (arg1) {
+        fn_804593D4(self->unk_0x0A0);
+    }
+    pad = fn_8008E328(0);
+    self->unk_0x10C = 0;
+    self->unk_0x108 = 0;
+    fn_8008DF30(pad->mPortNum, FALSE);
+    fn_8008E2B8(&pad->mRumble, pad->mPortNum);
+}

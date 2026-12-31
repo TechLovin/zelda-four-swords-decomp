@@ -148,7 +148,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
@@ -314,6 +314,14 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
     fn_80093C18(TBox2(x, y, x + width, y + height), color);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80093C18(const TBox2& box, TColor color) {
+    J2DDefaultOrthoGraph graf;
+    graf.setColor(color);
+    fn_800945C4(graf.getGraf(), box);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u8 lineWidth) {

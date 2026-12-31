@@ -900,7 +900,8 @@ typedef struct J3DTexture {
 } J3DTexture; /* size = 0xC */
 
 typedef struct J3DSys {
-    /* 0x00 */ u8 unk_0x00[0x58];
+    /* 0x00 */ Mtx mViewMtx;
+    /* 0x30 */ u8 unk_0x30[0x28];
     /* 0x58 */ J3DTexture* mTexture;
 } J3DSys; /* the rest isn't known yet */
 
@@ -2048,16 +2049,28 @@ extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlo
     return self;
 }
 
-extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* __restrict block) {
-    self->mpShapeInitData = fn_800CE234(block, block->mShapeInitDataOffset);
-    self->mpIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
-    self->mpVtxDescList = fn_800CECB4(block, block->mVtxDescListOffset);
-    self->mpMtxTable = fn_800CE24C(block, block->mMtxTableOffset);
-    self->mpDisplayListData = fn_800CEC9C(block, block->mDisplayListDataOffset);
-    self->mpMtxInitData = fn_800CEC84(block, block->mMtxInitDataOffset);
-    self->mpDrawInitData = fn_800CEC6C(block, block->mDrawInitDataOffset);
+extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock& block) {
+    self->mpShapeInitData = fn_800CE234(&block, block.mShapeInitDataOffset);
+    self->mpIndexTable = fn_800CE24C(&block, block.mIndexTableOffset);
+    self->mpVtxDescList = fn_800CECB4(&block, block.mVtxDescListOffset);
+    self->mpMtxTable = fn_800CE24C(&block, block.mMtxTableOffset);
+    self->mpDisplayListData = fn_800CEC9C(&block, block.mDisplayListDataOffset);
+    self->mpMtxInitData = fn_800CEC84(&block, block.mMtxInitDataOffset);
+    self->mpDrawInitData = fn_800CEC6C(&block, block.mDrawInitDataOffset);
     self->mpVcdVatCmdBuffer = 0;
     return self;
+}
+
+extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* __restrict self, s32 shapeNo, s32 mtxGroupNo) {
+    const J3DShapeDrawInitData* drawInitData =
+        &self->mpDrawInitData[self->mpShapeInitData[self->mpIndexTable[shapeNo]].mDrawInitDataIndex] + mtxGroupNo;
+    J3DShapeDraw* shapeDraw = (J3DShapeDraw*)fn_80084370(sizeof(J3DShapeDraw));
+
+    if (shapeDraw != 0) {
+        shapeDraw = fn_800E3950(shapeDraw, &self->mpDisplayListData[drawInitData->mDisplayListIndex],
+                                drawInitData->mDisplayListSize);
+    }
+    return shapeDraw;
 }
 
 #pragma cplusplus on

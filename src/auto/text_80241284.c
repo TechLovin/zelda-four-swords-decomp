@@ -119,3 +119,7 @@ BOOL fn_80241478(UnkActor_80241284* self) {
     return self->unk_0x1240 == 0xE;
 }
 
+void fn_8024148C(UnkActor_80241284* self) {
+    self->unk_0xB7B = 1;
+}
+

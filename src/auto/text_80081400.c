@@ -63,6 +63,17 @@ typedef struct JKRArcFinder {
     /* 0x20 */ s32 mNextIndex;
 } JKRArcFinder;
 
+/* The original is C++: findNextFile is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
+class JKRFileFinderBase {
+public:
+    /* 0x00 */ u8 unk_0x0[0xC];
+
+    /* 0x08 */ virtual ~JKRFileFinderBase();
+    /* 0x0C */ virtual bool findNextFile();
+};
+#pragma cplusplus reset
+
 u8 fn_8007CC20(JKRArchive* self, SDirEntry* entry, u32 index); /* JKRArchive::getDirEntry */
 
 extern StreamBufferVtbl lbl_80498E38;

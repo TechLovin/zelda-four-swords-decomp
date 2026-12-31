@@ -343,6 +343,11 @@ J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
     return self;
 }
 
+J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self) {
+    *self = lbl_8053BBB8;
+    return self;
+}
+
 extern u8 lbl_8049A4D0[];
 void* fn_800BEA24(void* self, s16 flag) {
     if (self != NULL) {

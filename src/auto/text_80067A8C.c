@@ -1154,8 +1154,8 @@ void fn_8006B054(void* dst, const void* src, u32 n) {
     u32 left_shift;
     u32 right_shift;
 
-    src = (u8*)src + n;
-    dst = (u8*)dst + n;
+    ((u8*)src) += n;
+    ((u8*)dst) += n;
 
     i = (u32)dst & 3;
     if (i) {
@@ -1169,7 +1169,7 @@ void fn_8006B054(void* dst, const void* src, u32 n) {
     left_shift = src_offset << 3;
     right_shift = 32 - left_shift;
 
-    src = (u8*)src + (4 - src_offset);
+    ((u8*)src) += 4 - src_offset;
 
     i = n >> 3;
     v1 = *--((u32*)src);
@@ -1187,7 +1187,7 @@ void fn_8006B054(void* dst, const void* src, u32 n) {
 
     n &= 3;
     if (n) {
-        src = (u8*)src + src_offset;
+        ((u8*)src) += src_offset;
         do {
             *--((u8*)dst) = *--((u8*)src);
         } while (--n);

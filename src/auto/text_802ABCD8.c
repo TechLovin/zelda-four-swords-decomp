@@ -62,8 +62,7 @@ extern "C" void fn_802ABCD8(UnkActor* self) {
             count += fn_802D6A9C()->unk_0x6748[i];
         }
     } else {
-        s32 layer = self->unk_0x004;
-        count = fn_802D6A9C()->getUnk6748(layer);
+        count = fn_802D6A9C()->getUnk6748(self->unk_0x004);
     }
 
     if (count >= self->unk_0x238) {

@@ -77,6 +77,7 @@ typedef struct GXColorS10 {
 
 struct J3DGXColorS10 : public GXColorS10 {
     J3DGXColorS10() {}
+    J3DGXColorS10(GXColorS10 color) : GXColorS10(color) {}
 };
 #pragma cplusplus reset
 

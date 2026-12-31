@@ -12,3 +12,16 @@ typedef struct UnkActor_80258070 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 u8 fn_8030EA0C(void* actor);
+
+void fn_80258070(UnkActor_80258070* self) {
+    s32 id = self->mTargetId;
+
+    if (id >= 0) {
+        void* target = fn_801F666C(fn_801F856C(), id);
+        if (target == NULL) {
+            self->mTargetId = -1;
+        } else if (!fn_8030EA0C(target)) {
+            self->mTargetId = -1;
+        }
+    }
+}

@@ -405,6 +405,24 @@ void fn_80081E3C(JKRExpHeap* self) {
     fn_80043644(self->mMutex);
 }
 
+void fn_80081EB8(JKRExpHeap* self) {
+    CMemBlock* block;
+    CMemBlock* next;
+
+    fn_80043568(self->mMutex);
+    for (block = self->mHeadUsedList; block != NULL;) {
+        if (block->mFlags & 0x80) {
+            fn_80084110(self, block + 1, block->mSize);
+            next = block->mNext;
+            fn_80082D90(block, self);
+            block = next;
+        } else {
+            block = block->mNext;
+        }
+    }
+    fn_80043644(self->mMutex);
+}
+
 void fn_80081F48(void) {
 
 }

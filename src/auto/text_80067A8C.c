@@ -69,6 +69,10 @@ void fn_80077130(void) {
 
 }
 
+s32 fn_800772E4(void) {
+    return 0;
+}
+
 void fn_800779C4(void) {
 
 }

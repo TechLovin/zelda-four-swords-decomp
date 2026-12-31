@@ -680,7 +680,7 @@ typedef struct J2DIndInitData {
 struct JUTColor : public J2DGXColor {
     JUTColor() { set(0xFFFFFFFF); }
     JUTColor(u32 color) { set(color); }
-    JUTColor(J2DGXColor color) { set(color.r, color.g, color.b, color.a); }
+    JUTColor(J2DGXColor color) { *(J2DGXColor*)this = color; }
 
     JUTColor& operator=(const JUTColor& other) {
         r = other.r;

@@ -950,7 +950,6 @@ typedef struct J2DTexMtx : public J2DTexMtxInfo {
 
 extern "C" void fn_800B5CFC(J2DTexMtx* self); /* J2DTexMtx::calc */
 
-#define J2DTEXCOORDINFO_MOVED
 struct J2DTexCoordInfo {
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;

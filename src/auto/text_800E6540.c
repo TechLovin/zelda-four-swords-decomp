@@ -974,15 +974,12 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 maxFrm;
-    s32 frame;
-    s32 div;
-    s32 mod;
+    u8 random = ptcl->mAnmRandom;
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, random);
+    s32 div = frame / maxFrm;
+    s32 mod = frame % maxFrm;
 
-    frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
-    maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    div = frame / maxFrm;
-    mod = frame % maxFrm;
     work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }
 
@@ -1197,8 +1194,8 @@ void fn_800E7A70(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
     if (!(ptcl->mStatus & 8)) {
         fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
-        sinRot = lbl_8052EBC0[(u16)ptcl->mRotateAngle >> 5].sin;
-        cosRot = lbl_8052EBC0[(u16)ptcl->mRotateAngle >> 5].cos;
+        sinRot = JMASSin(ptcl->mRotateAngle);
+        cosRot = JMASCos(ptcl->mRotateAngle);
         scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
         scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
         mtx[0][0] = cosRot * scaleX;

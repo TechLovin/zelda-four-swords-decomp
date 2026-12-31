@@ -254,8 +254,8 @@ extern "C" void fn_80093894(J2DOrthoGraph* self) {
 }
 
 /* J2DOrthoGraph::setOrtho */
-extern "C" void fn_800938EC(J2DOrthoGraph* self, const TBox2& bounds, f32 far, f32 near) {
-    self->mOrtho = bounds;
+extern "C" void fn_800938EC(J2DOrthoGraph* __restrict self, const TBox2* __restrict bounds, f32 far, f32 near) {
+    self->mOrtho = *bounds;
     self->mNear = -near;
     self->mFar = -far;
 }

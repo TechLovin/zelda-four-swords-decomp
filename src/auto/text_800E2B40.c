@@ -432,6 +432,15 @@ UnkStruct_800E39DC* fn_800E39DC(UnkStruct_800E39DC* self) {
     return self;
 }
 
+s32 fn_800E3B3C(J3DMtxBuffer* self, J3DModelData* modelData) {
+    if (modelData->mJointTree.mJointNum != 0) {
+        self->mpScaleFlagArr = fn_80084478(modelData->mJointTree.mJointNum);
+        self->mpAnmMtx = fn_80084478(modelData->mJointTree.mJointNum * sizeof(Mtx));
+        self->mpUserAnmMtx = self->mpAnmMtx;
+    }
+    return 0;
+}
+
 s32 fn_800E3BA0(J3DMtxBuffer* self, J3DModelData* modelData) {
     if (modelData->mJointTree.mWEvlpMtxNum != 0) {
         self->mpEvlpScaleFlagArr = fn_80084478(modelData->mJointTree.mWEvlpMtxNum);

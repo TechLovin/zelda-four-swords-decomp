@@ -90,6 +90,8 @@ static inline f32 JASLfo_sin(f32 phase) {
 
 typedef void (*DSPCallback)(void);
 
+JASDSPChannel* fn_8002C880(s32 priority); // JASDSPChannel::getLowestActive
+
 extern const u16 lbl_8045D080[12]; // mixer bus connect table
 
 extern JASDSPChannel* lbl_8053A328;  // JASDSPChannel::sDspChannels

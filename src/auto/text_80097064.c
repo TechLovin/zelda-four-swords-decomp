@@ -617,7 +617,7 @@ public:
     /* 0x112 */ TVec2S16 mTexCoord[4];
     /* 0x122 */ u8 unk_0x122[0x124 - 0x122];
     /* 0x124 */ f32 mBlendColorRatio[4];
-    /* 0x134 */ u8 unk_0x134[0x144 - 0x134];
+    /* 0x134 */ f32 mBlendAlphaRatio[4];
     /* 0x144 */ JUTPalette* mPalette;
     /* 0x148 */ JUTColor mWhite;
     /* 0x14C */ JUTColor mBlack;
@@ -1370,8 +1370,9 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
 }
 
 #pragma cplusplus on
-extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
-                                 JUTColor gradColor, JUTColor black, JUTColor white) {
+extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing,
+                                 const JUTColor* __restrict charColor, const JUTColor* __restrict gradColor,
+                                 const JUTColor* __restrict black, const JUTColor* __restrict white) {
     self->vtable = lbl_804997D8;
     self->unk_0x08.set(0xFFFFFFFF);
     self->unk_0x0C.set(0xFFFFFFFF);
@@ -1379,7 +1380,7 @@ extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 c
     self->mWhite.set(0xFFFFFFFF);
     self->mCharColor.set(0xFFFFFFFF);
     self->mGradColor.set(0xFFFFFFFF);
-    fn_8009AC68(self, font, charSpacing, lineSpacing, charColor, gradColor, black, white, false);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, *charColor, *gradColor, *black, *white, false);
     return self;
 }
 #pragma cplusplus reset

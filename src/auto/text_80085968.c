@@ -1455,7 +1455,7 @@ extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
+void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
     if (self->mDirectConsole != NULL) {
         if (waitRetrace) {
             BOOL interrupts = OSEnableInterrupts();
@@ -1565,6 +1565,10 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+void fn_8008927C(JUTDbPrint* self) {
+    fn_800892B4(self, 0, 0, JUTVideo_getFbWidth(lbl_8053A980), JUTVideo_getEfbHeight(lbl_8053A980));
+}
+
 #pragma cplusplus on
 extern "C" void fn_80089428(JUTDbPrint* self, int x, int y, int length, const char* string) {
     JUTFont* font = self->mFont;
@@ -1651,6 +1655,12 @@ void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height)
 void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
+    fn_80089E74(self, color.r, color.g, color.b);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 

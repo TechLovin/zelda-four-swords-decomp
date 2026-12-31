@@ -1790,8 +1790,79 @@ u32 fn_8006DB84(const char* str, char** end, int base) {
     return uvalue;
 }
 
+int fwide(FILE* file, int mode) {
+    int orientation;
+    int result;
+
+    if (file == NULL || file->file_mode.file_kind == 0) {
+        return 0;
+    }
+
+    orientation = file->file_mode.file_orientation;
+    switch (orientation) {
+    case 0: /* __unoriented */
+        if (mode > 0) {
+            file->file_mode.file_orientation = 2;
+        } else if (mode < 0) {
+            file->file_mode.file_orientation = 1;
+        }
+        result = mode;
+        break;
+    case 2: /* __wide_oriented */
+        result = 1;
+        break;
+    case 1: /* __char_oriented */
+        result = -1;
+        break;
+    }
+    return result;
+}
+
+/* __write_console */
+s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
+    if ((fn_8003F938() & OS_CONSOLE_DEVELOPMENT) == 0) {
+        if (__init_uart_console() != 0) {
+            return 1;
+        }
+        if (fn_800739A8(buffer, *count) != 0) {
+            *count = 0;
+            return 1;
+        }
+    }
+    fn_80066280((u32)handle, buffer, count, ref_con);
+    return 0;
+}
+
 /* the math functions were separate files: their callers don't inline them */
 #pragma auto_inline off
+/* __kernel_cos */
+f64 fn_8006E968(f64 x, f64 y) {
+    f64 a, hz, z, r, qx;
+    s32 ix;
+
+    ix = *(s32*)&x & 0x7fffffff;
+    if (ix < 0x3e400000) {
+        if ((s32)x == 0) {
+            return lbl_8053B568;
+        }
+    }
+    z = x * x;
+    r = z * (lbl_8053B570 + z * (lbl_8053B578 + z * (lbl_8053B580 + z * (lbl_8053B588 + z * (lbl_8053B590 + lbl_8053B598 * z)))));
+    if (ix < 0x3fd33333) {
+        return lbl_8053B568 - (lbl_8053B5A0 * z - (z * r - x * y));
+    } else {
+        if (ix > 0x3fe90000) {
+            qx = lbl_8053B5A8;
+        } else {
+            *(s32*)&qx = ix - 0x00200000;
+            *(1 + (s32*)&qx) = 0;
+        }
+        hz = lbl_8053B5A0 * z - qx;
+        a = lbl_8053B568 - qx;
+        return a - (hz - (z * r - x * y));
+    }
+}
+
 /* __kernel_sin */
 f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
     f64 z, r, v;

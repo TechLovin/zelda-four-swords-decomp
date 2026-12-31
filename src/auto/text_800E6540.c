@@ -1573,6 +1573,31 @@ JPAExtraShape* fn_800EC9E8(JPAExtraShape* self, const JPAExtraShapeData* data) {
     return self;
 }
 
+void fn_800ECA1C(JPAExtraShape* self) {
+    if (self->mData->mAlphaInTiming != 0.0f) {
+        self->mAlphaIncRate = (self->mData->mAlphaBaseValue - self->mData->mAlphaInValue) / self->mData->mAlphaInTiming;
+    } else {
+        self->mAlphaIncRate = 1.0f;
+    }
+    if (self->mData->mAlphaOutTiming != 1.0f) {
+        self->mAlphaDecRate = (self->mData->mAlphaOutValue - self->mData->mAlphaBaseValue) / (1.0f - self->mData->mAlphaOutTiming);
+    } else {
+        self->mAlphaDecRate = 1.0f;
+    }
+    if (self->mData->mScaleInTiming != 0.0f) {
+        self->mScaleIncRateX = (1.0f - self->mData->mScaleInValueX) / self->mData->mScaleInTiming;
+        self->mScaleIncRateY = (1.0f - self->mData->mScaleInValueY) / self->mData->mScaleInTiming;
+    } else {
+        self->mScaleIncRateX = self->mScaleIncRateY = 1.0f;
+    }
+    if (self->mData->mScaleOutTiming != 1.0f) {
+        self->mScaleDecRateX = (self->mData->mScaleOutValueX - 1.0f) / (1.0f - self->mData->mScaleOutTiming);
+        self->mScaleDecRateY = (self->mData->mScaleOutValueY - 1.0f) / (1.0f - self->mData->mScaleOutTiming);
+    } else {
+        self->mScaleDecRateX = self->mScaleDecRateY = 1.0f;
+    }
+}
+
 void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 4)) {
         f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
@@ -1860,7 +1885,6 @@ void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* p
     s32 i;
 
     for (i = self->mFieldNum - 1; i >= 0; i--) {
-        self->mFieldBlocks[i]->mField->vtable->calc(self->mFieldBlocks[i]->mField, work, self->mFieldBlocks[i], ptcl);
     }
 }
 

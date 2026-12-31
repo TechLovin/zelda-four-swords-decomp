@@ -78,3 +78,12 @@ void* dtor_8003AE9C(void** self, s16 shouldDelete) {
     }
     return self;
 }
+
+void fn_8003B0B0(JASSoundParams* self) {
+    self->mVolume = 1.0f;
+    self->mPitch = 1.0f;
+    self->mFxMix = 0.0f;
+    self->mPan = 0.5f;
+    self->mDolby = 0.0f;
+}
+

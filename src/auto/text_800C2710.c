@@ -2403,9 +2403,7 @@ extern "C" void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, co
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CF998(void* self, J3DAnmBase* __restrict param, const J3DAnmClusterFullData* __restrict data) {
-    J3DAnmClusterFull* anm = (J3DAnmClusterFull*)param;
-
+extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClusterFullData* __restrict data) {
     anm->base.mFrameMax = data->mFrameMax;
     anm->base.mAttribute = data->mAttribute;
     anm->base.mFrame = 0.0f;

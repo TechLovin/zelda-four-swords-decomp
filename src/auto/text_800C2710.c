@@ -65,6 +65,32 @@ typedef struct J3DTevBlock16 {
     /* 0x58 */ u8 mTevStageNum;
 } J3DTevBlock16;
 
+typedef struct J3DAlphaComp {
+    /* 0x0 */ u16 mID;
+    /* 0x2 */ u8 mRef0;
+    /* 0x3 */ u8 mRef1;
+} J3DAlphaComp;
+
+typedef struct J3DBlendInfo {
+    /* 0x0 */ u8 mType;
+    /* 0x1 */ u8 mSrcFactor;
+    /* 0x2 */ u8 mDstFactor;
+    /* 0x3 */ u8 mOp;
+} J3DBlendInfo;
+
+typedef struct J3DZMode {
+    /* 0x0 */ u16 mZModeID;
+} J3DZMode;
+
+typedef struct J3DPEBlockFogOff {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ J3DAlphaComp mAlphaComp;
+    /* 0x8 */ J3DBlendInfo mBlend;
+    /* 0xC */ J3DZMode mZMode;
+    /* 0xE */ u8 mZCompLoc;
+    /* 0xF */ u8 mDither;
+} J3DPEBlockFogOff;
+
 extern const GXColor lbl_8053BC70;
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);

@@ -5641,6 +5641,27 @@ void TRKDestructEvent(TRKEvent* event) {
     fn_800616F4(event->msgBufID);
 }
 
+s32 fn_80060CBC(TRKEvent* event) {
+    s32 ret = 0;
+    s32 nextEventID;
+
+    fn_80063508(&lbl_804B6698);
+    if (lbl_804B6698.count == 2) {
+        ret = 0x100;
+    } else {
+        nextEventID = (lbl_804B6698.first + lbl_804B6698.count) % 2;
+        fn_80003488(&lbl_804B6698.events[nextEventID], event, sizeof(TRKEvent));
+        lbl_804B6698.events[nextEventID].eventID = lbl_804B6698.eventID;
+        lbl_804B6698.eventID++;
+        if (lbl_804B6698.eventID < 0x100) {
+            lbl_804B6698.eventID = 0x100;
+        }
+        lbl_804B6698.count++;
+    }
+    fn_80063500(&lbl_804B6698);
+    return ret;
+}
+
 BOOL TRKGetNextEvent(TRKEvent* event) {
     BOOL ret = FALSE;
 
@@ -5988,6 +6009,20 @@ s32 fn_80063E50(s32 count, BOOL stepOver) {
     }
 
     return error;
+}
+
+void fn_80063EFC(TRKBuffer* buffer) {
+    ExceptionNotify notify;
+    u32 instruction;
+
+    memset(&notify, 0, sizeof(ExceptionNotify));
+    notify.length = sizeof(ExceptionNotify);
+    notify.commandID = DSMSG_NotifyException;
+    notify.pc = gTRKExceptionStatus_804979FC.pc;
+    fn_80064DF0(&instruction, gTRKExceptionStatus_804979FC.pc);
+    notify.instruction = instruction;
+    notify.exceptionID = gTRKExceptionStatus_804979FC.exceptionID;
+    fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
 }
 
 void fn_80065E70(void);

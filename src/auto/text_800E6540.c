@@ -520,6 +520,17 @@ void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+extern u8 lbl_8049C0AC[];
+void* fn_800EEA34(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049C0AC;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800EEA7C(void) {
 
 }

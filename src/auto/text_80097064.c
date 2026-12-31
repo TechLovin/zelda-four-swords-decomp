@@ -176,6 +176,9 @@ s16* fn_800A6514(const void* base, u32 offset);
 f32* fn_800A652C(const void* base, u32 offset);
 void* fn_800A6544(const void* base, u32 offset);
 void fn_8008E9B8(void* nameTab, const void* resource);
+void* fn_800948E0(void* pane);
+void* fn_8009DB08(const char* name);
+void fn_8009E6DC(J2DTextBox* self, const void* font, const char* string, s16 length, s32 hBinding, s32 vBinding);
 
 void fn_80097128(void) {
 

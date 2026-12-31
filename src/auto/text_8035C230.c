@@ -29,7 +29,7 @@ typedef struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ s32 unk_0x18;
     /* 0x1C */ u8 unk_0x1C;
-    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1D */ s8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
     /* 0x20 */ u8 unk_0x20;
@@ -96,3 +96,16 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+void fn_8035C230(UnkActor_8035C230* self) {
+    if (self->unk_0x238 != 0) {
+        Vec3f pos;
+        UnkDrawParams params;
+
+        Vec3f_copy(&pos, &self->mPos);
+        self->mPos.y += lbl_805428EC;
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = -1;
+        fn_801F06F0(self, lbl_80472700, 0x179, lbl_805428EC, lbl_805428EC, &params, -1);
+        Vec3f_copy(&self->mPos, &pos);
+    }
+}

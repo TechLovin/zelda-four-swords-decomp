@@ -149,17 +149,21 @@ extern "C" JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     return heap;
 }
 #pragma cplusplus reset
-void fn_800815B8(JKRExpHeap* self) {
+
+/* JKRExpHeap::do_destroy() */
+#pragma cplusplus on
+extern "C" void fn_800815B8(JKRExpHeap* self) {
     if (!self->unk_0x6E) {
         JKRHeap* parent = self->mChildTree.mList->mObject;
-        if (parent != NULL) {
-            self->vtable->dtor(self, -1);
+        if (parent != 0) {
+            ((JKRHeap*)self)->~JKRHeap();
             fn_800838F4(self, parent);
         }
     } else {
-        self->vtable->dtor(self, -1);
+        ((JKRHeap*)self)->~JKRHeap();
     }
 }
+#pragma cplusplus reset
 
 JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
     fn_8008353C(self, data, size, parent, errorFlag);

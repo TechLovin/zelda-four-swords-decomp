@@ -1180,6 +1180,13 @@ typedef struct GXColor {
     /* 0x3 */ u8 a;
 } GXColor; // size 0x4
 
+typedef struct GXColorS10 {
+    /* 0x0 */ s16 r;
+    /* 0x2 */ s16 g;
+    /* 0x4 */ s16 b;
+    /* 0x6 */ s16 a;
+} GXColorS10; // size 0x8
+
 #define GXCOLOR_AS_U32(color) (*(u32*)&(color))
 
 #define GX_COLOR0 0
@@ -6130,6 +6137,63 @@ void fn_8005B93C(u8 nTexGens) {
     __GXData->dirtyState |= 4;
 }
 
+void GXSetMisc(s32 token, u32 val) {
+    switch (token) {
+    case GX_MT_XF_FLUSH:
+        __GXData->vNum = val;
+        __GXData->unk_0x000 = !__GXData->vNum;
+        __GXData->bpSent = 1;
+        if (__GXData->vNum) {
+            __GXData->dirtyState |= 8;
+        }
+        break;
+    case GX_MT_DL_SAVE_CONTEXT:
+        __GXData->dlSaveContext = (val != 0);
+        break;
+    case GX_MT_ABORT_WAIT_COPYOUT:
+        __GXData->abtWaitPECopy = (val != 0);
+        break;
+    case GX_MT_NULL:
+        break;
+    }
+}
+
+void fn_8005BA0C(void) {
+    if (__GXData->dirtyState) {
+        fn_8005C1CC();
+    }
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    fn_8003F648();
+}
+
+void fn_8005BD44(void) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    GX_WRITE_BP_REG(0x45000002);
+    fn_8005BA0C();
+    lbl_8053A6F0 = 0;
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8005BDDC(void) {
+    BOOL enabled;
+
+    fn_8005BD44();
+    enabled = OSDisableInterrupts();
+    while (!lbl_8053A6F0) {
+        fn_8004613C(&lbl_8053A6F4);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_8005BE5C(void) {
     GX_WRITE_BP_REG(__GXData->bpMask);
     __GXData->bpSent = 0;
@@ -6857,17 +6921,15 @@ void fn_8005ECBC(s32 id, GXColor color) {
     u32 regBG;
 
     regRA = 0;
+    regBG = 0;
     SET_REG_FIELD(regRA, 8, 0, color.r);
     SET_REG_FIELD(regRA, 8, 12, color.a);
-    SET_REG_FIELD(regRA, 4, 20, 8);
-    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
-
-    regBG = 0;
     SET_REG_FIELD(regBG, 8, 0, color.b);
     SET_REG_FIELD(regBG, 8, 12, color.g);
+    SET_REG_FIELD(regRA, 4, 20, 8);
     SET_REG_FIELD(regBG, 4, 20, 8);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
     SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
-
     GX_WRITE_BP_REG(regRA);
     GX_WRITE_BP_REG(regBG);
     __GXData->bpSent = 0;
@@ -6886,7 +6948,7 @@ void fn_8005ED30(s32 stage, s32 sel) {
 }
 
 void fn_8005ED8C(s32 stage, s32 sel) {
-    u32* Kreg = &__GXData->tevKsel[stage >> 1];
+    u32* Kreg = (u32*)((u8*)__GXData + ((stage >> 1) * 4 + 0x1B0));
 
     if (stage & 1) {
         SET_REG_FIELD(*Kreg, 5, 19, sel);
@@ -7655,7 +7717,47 @@ void usr_put_initialize(void) {
 
 }
 
+void fn_80061B7C(const char* msg) {
+    BOOL error = FALSE;
+    char c;
+
+    while (!error && (c = *msg++) != '\0') {
+        BOOL isConnected = fn_80062D34();
+        char buffer[2];
+
+        buffer[0] = c;
+        buffer[1] = '\0';
+        fn_80062D28(FALSE);
+        OSReport(buffer);
+        fn_80062D28(isConnected);
+        error = FALSE;
+    }
+}
+
 s32 TRKInitializeDispatcher(void) {
+    return 0;
+}
+
+s32 fn_80061D7C(TRKBuffer* buffer) {
+    CommandReply reply;
+    u8 option = buffer->data[0x8];
+    u8 isEnabled = buffer->data[0xC];
+
+    if (option == 1) {
+        fn_80061B7C("\nMetroTRK Option : SerialIO - ");
+        if (isEnabled) {
+            fn_80061B7C("Enable\n");
+        } else {
+            fn_80061B7C("Disable\n");
+        }
+        fn_800661F0(isEnabled);
+    }
+
+    memset(&reply, 0, sizeof(CommandReply));
+    reply.commandID = DSMSG_ReplyACK;
+    reply.length = sizeof(CommandReply);
+    reply.replyError = 0;
+    fn_80065DC8(&reply, sizeof(CommandReply));
     return 0;
 }
 

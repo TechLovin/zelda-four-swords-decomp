@@ -541,6 +541,27 @@ s32 fn_8007090C(void) {
     return lbl_8053A754;
 }
 
+BOOL fn_80070D54(u32* mail) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = 0x60000000;
+    total |= !fn_80070E00(&v, 2, 1);
+    total |= !DBGEXISync();
+    total |= !fn_80070E00(mail, 4, 0);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
+}
+
+void fn_80071098(GDLObj* dl, void* start, u32 length) {
+    dl->start = start;
+    dl->ptr = start;
+    dl->top = (u8*)start + length;
+    dl->length = length;
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -595,7 +616,9 @@ BOOL EXIUnlock(s32 chan) {
 }
 
 u32 fn_80073200(s32 chan) {
-    return Ecb_804B97D8[chan].state;
+    EXIControl* exi = &Ecb_804B97D8[chan];
+
+    return exi->state;
 }
 
 void UnlockedHandler(s32 chan, OSContext* context) {

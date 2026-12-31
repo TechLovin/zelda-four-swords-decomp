@@ -8,3 +8,6 @@ typedef struct {
     u8 unk_0xC4;
 } UnkStruct_80204D44;
 
+BOOL fn_80204D44(UnkStruct_80204D44* self) {
+    return self->unk_0x94 == 1 || self->unk_0xC4 != 0;
+}

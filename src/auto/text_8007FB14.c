@@ -199,6 +199,36 @@ JKRDvdArchive* fn_8007FC18(JKRDvdArchive* self, s16 flag) {
     return self;
 }
 
+void* fn_8007FFF0(JKRDvdArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 localSize;
+    void* buffer;
+
+    if (resourceSize == NULL) {
+        resourceSize = &localSize;
+    }
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+
+    if (fileEntry->data == NULL) {
+        u32 size = fn_80080414(self->mEntryNum, self->mDataOffset + fileEntry->dataOffset, fileEntry->dataSize,
+                               self->mHeap, compression, self->mCompression, &buffer);
+        *resourceSize = size;
+        if (size == 0) {
+            return NULL;
+        }
+        fileEntry->data = buffer;
+        if (compression == 2) {
+            ((JKRArchive*)self)->setExpandSize(fileEntry, *resourceSize);
+        }
+    } else {
+        if (compression == 2) {
+            *resourceSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+        } else {
+            *resourceSize = fileEntry->dataSize;
+        }
+    }
+    return fileEntry->data;
+}
+
 void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
     u32 fileSize = fileEntry->dataSize;
     u32 size = fileSize;

@@ -481,6 +481,18 @@ u16 fn_80038128(JASTrack* track, u32 index) {
     return fn_800399D8(&track->mPort, index);
 }
 
+f32 fn_8002A1F0(void);     /* JASDriver::getDacRate */
+u32 fn_8002A1F8(void);     /* JASDriver::getSubFrames, inferred */
+u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
+void fn_8003814C(JASTrack* track, u8 value);
+void fn_800383D4(JASTrack* track, u8 value) {
+    if (track->unk_0x244_0 != value) {
+        track->unk_0x244_0 = value;
+        fn_8003814C(track, value);
+        fn_800334D0(track, value == 0);
+    }
+}
+
 void fn_8003872C(JASTrack* track, u16 tempo) {
     track->mTempo = tempo;
     track->mTempoChanged = TRUE;

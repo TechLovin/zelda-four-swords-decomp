@@ -38,3 +38,16 @@ static inline u32 getPlayerFlags(UnkStruct_80309B74* self, s32 player, u32 mask)
     }
     return self->unk_0x04[index] & mask;
 }
+
+u32 fn_80309B74(UnkStruct_80309B74* self, u32 mask, s32 count) {
+    s32 i;
+    s32 num = count == -1 ? fn_80138A30(lbl_8053AAF8) : count;
+
+    for (i = 0; i < num; i++) {
+        u32 flags = getPlayerFlags(self, i, mask);
+        if (flags != 0) {
+            return flags;
+        }
+    }
+    return 0;
+}

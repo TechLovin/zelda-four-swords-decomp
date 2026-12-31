@@ -63,13 +63,17 @@ static inline u8 UnkRect_contains(f32 x, f32 y, f32 left, f32 top, f32 right, f3
 static inline u8 isInside(const Vec2f* pos, f32 left, f32 top, f32 right, f32 bottom) {
     u8 result = FALSE;
 
-    if (pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom) {
-        result = TRUE;
+    if (pos->x >= left) {
+        f32 y = pos->y;
+
+        if (y >= top && pos->x < right && y < bottom) {
+            result = TRUE;
+        }
     }
     return result;
 }
 
-u8 fn_80272C20(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 id) {
+u8 fn_80272C20(UnkPlayer* __restrict player, const UnkRect* rect, s32 layer, s32 id) {
     f32 left;
     f32 top;
     f32 right;
@@ -99,16 +103,9 @@ u8 fn_80272C20(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 id) {
     i = 0;
     while (TRUE) {
         Vec2f pos;
-        f32 x;
-        u8 inside;
 
         fn_8024B298(player, i, &pos);
-        x = pos.x;
-        inside = FALSE;
-        if (x >= left && pos.y >= top && x < right && pos.y < bottom) {
-            inside = TRUE;
-        }
-        if (!inside) {
+        if (!isInside(&pos, left, top, right, bottom)) {
             break;
         }
         i++;
@@ -119,17 +116,12 @@ u8 fn_80272C20(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 id) {
 
     for (i = 0; i < 80; i++) {
         if (player->mRectIds[i] < 0) {
-            f32 l = rect->left;
-            f32 t = rect->top;
-            f32 r = rect->right;
-            f32 b = rect->bottom;
-
             player->mRectIds[i] = id;
             player->mRectLayers[i] = layer;
-            player->mRects[i].left = l;
-            player->mRects[i].top = t;
-            player->mRects[i].right = r;
-            player->mRects[i].bottom = b;
+            player->mRects[i].left = rect->left;
+            player->mRects[i].top = rect->top;
+            player->mRects[i].right = rect->right;
+            player->mRects[i].bottom = rect->bottom;
             return 1;
         }
     }

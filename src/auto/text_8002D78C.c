@@ -30,31 +30,14 @@ void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
 
-#pragma cplusplus on
-extern "C" u8* fn_8002E200(u8* base, u32 offset);
-extern "C" void* fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
-extern "C" void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
+void* fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
+    UnkStruct_8002E200* header = (UnkStruct_8002E200*)fn_8002E200((u8*)self, self->unk_0x14);
 
-class ResourceRef {
-public:
-    ResourceRef(UnkStruct_8002DCD0* base) : mBase(base) {}
-    UnkStruct_8002E200* getUnk14() const {
-        return (UnkStruct_8002E200*)fn_8002E200((u8*)mBase, mBase->unk_0x14);
-    }
-
-private:
-    /* 0x00 */ UnkStruct_8002DCD0* mBase;
-};
-
-extern "C" void* fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
-    ResourceRef ref(self);
-
-    if (ref.getUnk14()->unk_0x08 == 1) {
+    if (header->unk_0x08 == 1) {
         return fn_8002DF5C(self, arg1);
     }
     return fn_8002DD34(self, arg1);
 }
-#pragma cplusplus reset
 
 u8* fn_8002E170(u8* base, u32 offset) {
     if (offset == 0) {

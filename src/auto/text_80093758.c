@@ -401,7 +401,8 @@ void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* G
 
 /* JSUTree<J2DPane>::JSUTree(J2DPane*) */
 static inline JSUPaneTree* JSUPaneTree_ct(JSUPaneTree* self, J2DPane* owner) {
-    self->init(owner);
+    self->JSUPtrList::init();
+    self->JSUPtrLink::init(owner);
     return self;
 }
 

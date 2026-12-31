@@ -14,3 +14,11 @@ u32 fn_8025F648(UnkPlayer_8025F648* self) {
     }
     return 'NULL';
 }
+
+s32 fn_8025F668(UnkPlayer_8025F648* self) {
+    if (self->unk_0xD64 == 1) {
+        return self->unk_0xD68;
+    }
+    return -1;
+}
+

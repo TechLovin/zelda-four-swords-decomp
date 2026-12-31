@@ -412,6 +412,24 @@ s32 fn_800821E8(JKRExpHeap* self) {
     return size;
 }
 
+void fn_800823C8(JKRExpHeap* self, CMemBlock* block, CMemBlock* prev, CMemBlock* next) {
+    if (prev == NULL) {
+        self->mHead = block;
+        block->mPrev = NULL;
+    } else {
+        prev->mNext = block;
+        block->mPrev = prev;
+    }
+    if (next == NULL) {
+        self->mTail = block;
+        block->mNext = NULL;
+    } else {
+        next->mPrev = block;
+        block->mNext = next;
+    }
+    block->mMagic = 0;
+}
+
 extern const char lbl_8045E328[]; /* "JKRExpHeap.cpp" */
 extern const char lbl_8045E338[];
 extern const char lbl_8053B708[3];                                    /* "%s" */

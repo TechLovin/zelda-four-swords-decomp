@@ -190,6 +190,14 @@ static inline void freeTrack(JASTrack* track) {
 extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */
 
 void fn_80033394(void);
+u8 fn_800360E8(JASSeqReader* reader) {
+    if (reader->mStackDepth == 0) {
+        return FALSE;
+    }
+    reader->mCurPos = reader->mReturnAddr[--reader->mStackDepth];
+    return TRUE;
+}
+
 void fn_80036750(JASTrack* track) {
     s32 i;
 
@@ -284,9 +292,19 @@ void fn_80037F1C(JASTrack* track, u8 paused) {
     }
 }
 
+void fn_80037F54(JASTrack* track, u32 index, const JASOscillatorPoint* table) {
+    JASOscillatorData* osc = &track->mOscData[index];
+
+    osc->mTable = table;
+    if (index != 0) {
+        osc->mReleaseTable = table;
+    }
+}
+
 void fn_80037C8C(JASTrack* track, u16 release);
 extern const JASOscillatorData lbl_8045D368;
-void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release) {
+#pragma cplusplus on
+extern "C" void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release) {
     track->mOscData[0] = lbl_8045D368;
     track->mOscData[0].mTable = track->mAdsrTable;
     track->mAdsrTable[0].mTime = attack;
@@ -295,7 +313,7 @@ void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain
     track->mAdsrTable[2].mValue = sustain;
     track->mDirectRelease = release;
 }
-
+#pragma cplusplus reset
 void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 

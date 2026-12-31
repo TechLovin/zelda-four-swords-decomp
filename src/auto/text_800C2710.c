@@ -1945,8 +1945,10 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
     buffer->mCurrentVtxNrm = buffer->mVtxNrmArray[0];
 }
 
+/* Not inlined in its caller fn_800CDFD0 */
 #pragma cplusplus on
-extern "C" void fn_800C85B8(const Vec* scale, const Mtx mtx) {
+#pragma auto_inline off
+extern "C" void fn_800C85B8(const Vec* __restrict scale, const Mtx mtx) {
     Vec3f init = lbl_80463558;
 
     lbl_80536E24 = *scale;
@@ -1954,33 +1956,28 @@ extern "C" void fn_800C85B8(const Vec* scale, const Mtx mtx) {
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
 
-#pragma cplusplus on
-#pragma auto_inline off
-extern "C" void fn_800C8650(const Vec* scale, const Mtx mtx) {
+extern "C" void fn_800C8650(const Vec* __restrict scale, const Mtx mtx) {
     Vec3f init = lbl_80463564;
 
     lbl_80536E30 = init;
     lbl_80536E24 = *scale;
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
-#pragma auto_inline reset
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
+extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     J3DJoint* joint;
 
-    if (self->mChild == NULL) {
+    if (self->mChild == 0) {
         self->mChild = child;
         return;
     }
     joint = self->mChild;
-    while (joint->mYounger != NULL) {
+    while (joint->mYounger != 0) {
         joint = joint->mYounger;
     }
     joint->mYounger = child;
 }
-
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 void fn_800C9CF4(void) {

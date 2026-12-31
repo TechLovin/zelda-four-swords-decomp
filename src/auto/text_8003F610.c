@@ -117,6 +117,60 @@ extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
 // Dolphin SDK OSReboot.c
 extern BOOL lbl_8053A450; // Prepared
 
+// Dolphin SDK OSReset.c
+typedef BOOL (*OSResetFunction)(BOOL final);
+typedef struct OSResetFunctionInfo OSResetFunctionInfo;
+
+struct OSResetFunctionInfo {
+    /* 0x00 */ OSResetFunction func;
+    /* 0x04 */ u32 priority;
+    /* 0x08 */ OSResetFunctionInfo* next;
+    /* 0x0C */ OSResetFunctionInfo* prev;
+}; // size 0x10
+
+typedef struct OSResetFunctionQueue {
+    /* 0x00 */ OSResetFunctionInfo* head;
+    /* 0x04 */ OSResetFunctionInfo* tail;
+} OSResetFunctionQueue; // size 0x08
+
+extern OSResetFunctionQueue ResetFunctionQueue_8053A458;
+
+#define ENQUEUE_INFO(info, queue)                      \
+    do {                                               \
+        OSResetFunctionInfo* __prev = (queue)->tail;   \
+        if (__prev == NULL) {                          \
+            (queue)->head = (info);                    \
+        } else {                                       \
+            __prev->next = (info);                     \
+        }                                              \
+        (info)->prev = __prev;                         \
+        (info)->next = NULL;                           \
+        (queue)->tail = (info);                        \
+    } while (0)
+
+#define ENQUEUE_INFO_PRIO(info, queue)                               \
+    do {                                                             \
+        OSResetFunctionInfo* __prev;                                 \
+        OSResetFunctionInfo* __next;                                 \
+        for (__next = (queue)->head;                                 \
+             __next != NULL && __next->priority <= (info)->priority; \
+             __next = __next->next) {                                \
+        }                                                            \
+        if (__next == NULL) {                                        \
+            ENQUEUE_INFO(info, queue);                               \
+        } else {                                                     \
+            (info)->next = __next;                                   \
+            __prev = __next->prev;                                   \
+            __next->prev = (info);                                   \
+            (info)->prev = __prev;                                   \
+            if (__prev == NULL) {                                    \
+                (queue)->head = (info);                              \
+            } else {                                                 \
+                __prev->next = (info);                               \
+            }                                                        \
+        }                                                            \
+    } while (0)
+
 // Dolphin SDK fstload.c
 typedef struct DVDCommandBlock DVDCommandBlock;
 typedef struct DVDDiskID DVDDiskID;
@@ -659,7 +713,7 @@ void PPCDisableSpeculation(void) {
 
 void DBInit(void) {
     __DBInterface = (DBInterface*)OSPhysicalToCached(0x40);
-    __DBInterface->ExceptionDestination = (void (*)(void))OSPhysicalToCached(__DBExceptionDestination);
+    *(u32*)OSPhysicalToCached(0x48) = (u32)OSPhysicalToCached(__DBExceptionDestination);
     DBVerbose = TRUE;
 }
 
@@ -691,6 +745,17 @@ u32 fn_8003F938(void) {
         consoleType = 0x10000002;
     }
     return consoleType;
+}
+
+void InquiryCallback(s32 result, DVDCommandBlock* block) {
+    switch (block->state) {
+    case 0:
+        __OSDeviceCode = DriveInfo_804B4D00.deviceCode | 0x8000;
+        break;
+    default:
+        __OSDeviceCode = 1;
+        break;
+    }
 }
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {

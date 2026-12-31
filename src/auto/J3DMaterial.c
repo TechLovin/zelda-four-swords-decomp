@@ -398,8 +398,6 @@ void fn_800BDD1C(void) {
 
 }
 
-extern u8 lbl_8049A650[];
-void dtor_80084580(void* ptr);
 void* fn_800BDD20(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049A650;

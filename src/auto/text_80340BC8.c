@@ -14,3 +14,13 @@ typedef struct UnkActor {
     /* 0x2B0 */ u8 unk_0x2B0;
     /* 0x2B2 */ s16 unk_0x2B2;
 } UnkActor;
+
+void fn_80340BC8(UnkActor* actor) {
+    actor->unk_0x2AC = 0;
+    actor->unk_0x2AD = 0;
+    actor->unk_0x2AE = 0;
+    actor->unk_0x2AF = 0;
+    actor->unk_0x2B2 = 0;
+    actor->unk_0x2B0 = 0;
+    actor->unk_0x10 = actor->unk_0x28;
+}

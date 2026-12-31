@@ -60,3 +60,12 @@ BOOL fn_801E1D7C(UnkActor_801E1CF8* self) {
     return result;
 }
 
+BOOL fn_801E1D9C(UnkActor_801E1CF8* self) {
+    BOOL result = FALSE;
+
+    if (self->unk_0x278 == 2) {
+        result = TRUE;
+    }
+    return result;
+}
+

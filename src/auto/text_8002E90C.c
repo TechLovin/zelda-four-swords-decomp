@@ -105,6 +105,12 @@ typedef struct JASBasicWaveBank {
 typedef struct JASBNKHeader {
     /* 0x00 */ u8 unk_0x00[0xC];
     /* 0x0C */ s32 mVersion;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* version 0's bank chunk; offsets are relative to the header */
+    struct {
+        /* 0x20 */ u32 unk_0x20;
+        /* 0x24 */ u32 mInstOffsets[128];
+    } mBank;
 } JASBNKHeader;
 
 extern u8 lbl_804919D0[];
@@ -494,13 +500,13 @@ extern "C" u8* fn_80030454(u8* base, u32 offset);
 
 /* Finds the oscillator data an instrument of the bank already built from the same part of the file. */
 extern "C" const void* fn_8003026C(HandlerTable* bank, JASBNKHeader* header, const u8* osc) {
-    JASBNKBankChunk* chunk = (JASBNKBankChunk*)((u8*)header + 0x20);
-
     for (int i = 0; i < 128; i++) {
+        JASBNKBankChunk* chunk = (JASBNKBankChunk*)((u8*)header + 0x20);
         JASBNKInst* instData = (JASBNKInst*)fn_80030454((u8*)header, chunk->mInstOffsets[i]);
         if (instData != 0) {
             for (int j = 0; j < 2; j++) {
-                if (fn_8003043C((u8*)header, instData->mOscOffsets[j]) == osc) {
+                u8* oscData = fn_8003043C((u8*)header, instData->mOscOffsets[j]);
+                if (oscData == osc) {
                     JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
                     if (inst != 0) {
                         JASInstParam param;

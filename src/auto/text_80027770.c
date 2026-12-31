@@ -37,6 +37,11 @@ u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern JSUPtrList lbl_8052E184;
 extern JSUPtrList lbl_8052E19C;
 
+/* x * (c[0] + c[1] * x + ... + c[5] * x^5) */
+static inline f32 evaluatePolynomial(f32 x, const f32* c) {
+    return x * (c[0] + x * (c[1] + x * (c[2] + x * (c[3] + x * (c[4] + x * c[5])))));
+}
+
 #pragma cplusplus on
 extern "C" {
 extern BOOL OSDisableInterrupts(void);
@@ -69,18 +74,25 @@ extern const f32 lbl_8053B04C[2];   /* { 0.0f, 0.5f } */
 extern const f32 lbl_8053B054[2];   /* { 1.0f, 0.70710677f } */
 extern const f32 lbl_8053B05C;      /* 0.75f */
 extern const f32 lbl_8053B060;      /* 0.25f */
-f32 fn_80027D8C(f32 x) {
-    s32 index = 0;
+extern "C" f32 fn_80027D8C(f32 x) {
+    static const f32 coefficients[6] = {
+        0.6931472f, 0.24022651f, 0.05550290f, 0.009625022f, 0.0013131053f, 0.00018300806f,
+    };
+    static const f32 offsets[2] = { 0.0f, 0.5f };
+    static const f32 roots[2] = { 1.0f, 0.70710677f };
     s32 whole;
+    s32 index = 0;
+    f32 frac;
+    f32 poly;
     union {
         s32 i;
         f32 f;
     } scale;
 
-    if (x >= lbl_8053B048) {
-        whole = (s32)(x - lbl_8053B038);
+    if (x >= 0.0f) {
+        whole = (s32)(x - 0.5f);
     } else {
-        whole = (s32)(lbl_8053B038 + x);
+        whole = (s32)(0.5f + x);
     }
     scale.i = whole;
     x -= scale.i;
@@ -89,12 +101,17 @@ f32 fn_80027D8C(f32 x) {
     }
     scale.i += 127;
     scale.i <<= 23;
-    if (x < lbl_8053B048) {
+    if (x < 0.0f) {
         index = 1;
     }
-    x += lbl_8053B04C[index];
-    x *= lbl_8045CAB8[0] + x * (lbl_8045CAB8[1] + x * (lbl_8045CAB8[2] + x * (lbl_8045CAB8[3] + x * (lbl_8045CAB8[4] + x * lbl_8045CAB8[5]))));
-    return scale.f * (lbl_8053B05C * lbl_8053B054[index] + (lbl_8053B060 + x) * lbl_8053B054[index]);
+    frac = x + offsets[index];
+    poly = coefficients[4] + frac * coefficients[5];
+    poly = coefficients[3] + frac * poly;
+    poly = coefficients[2] + frac * poly;
+    poly = coefficients[1] + frac * poly;
+    poly = coefficients[0] + frac * poly;
+    frac *= poly;
+    return scale.f * (0.75f * roots[index] + (0.25f + frac) * roots[index]);
 }
 
 #pragma cplusplus reset

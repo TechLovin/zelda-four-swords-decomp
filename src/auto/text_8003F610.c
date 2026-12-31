@@ -414,7 +414,56 @@ typedef enum VITVMode {
     VI_TVMODE_GCA_PROG = 26
 } VITVMode;
 
+typedef struct VIPositionInfo {
+    /* 0x00 */ u16 DispPosX;
+    /* 0x02 */ u16 DispPosY;
+    /* 0x04 */ u16 DispSizeX;
+    /* 0x06 */ u16 DispSizeY;
+    /* 0x08 */ u16 AdjustedDispPosX;
+    /* 0x0A */ u16 AdjustedDispPosY;
+    /* 0x0C */ u16 AdjustedDispSizeY;
+    /* 0x0E */ u16 AdjustedPanPosY;
+    /* 0x10 */ u16 AdjustedPanSizeY;
+    /* 0x12 */ u16 FBSizeX;
+    /* 0x14 */ u16 FBSizeY;
+    /* 0x16 */ u16 PanPosX;
+    /* 0x18 */ u16 PanPosY;
+    /* 0x1A */ u16 PanSizeX;
+    /* 0x1C */ u16 PanSizeY;
+    /* 0x20 */ u32 FBMode;
+    /* 0x24 */ u32 nonInter;
+    /* 0x28 */ u32 tv;
+    /* 0x2C */ u8 wordPerLine;
+    /* 0x2D */ u8 std;
+    /* 0x2E */ u8 wpl;
+    /* 0x30 */ u32 bufAddr;
+    /* 0x34 */ u32 tfbb;
+    /* 0x38 */ u32 bfbb;
+    /* 0x3C */ u8 xof;
+    /* 0x40 */ BOOL black;
+    /* 0x44 */ BOOL threeD;
+    /* 0x48 */ u32 rbufAddr;
+    /* 0x4C */ u32 rtfbb;
+    /* 0x50 */ u32 rbfbb;
+    /* 0x54 */ VITiming* timing;
+} VIPositionInfo; // size 0x58
+
+// vi.c's .bss
+typedef struct VIBss {
+    /* 0x00 */ volatile u16 regs[59];
+    /* 0x78 */ volatile u16 shdwRegs[59];
+    /* 0xF0 */ VIPositionInfo HorVer __attribute__((aligned(8)));
+} VIBss;
+
+#define __VIRegs ((volatile u16*)0xCC002000)
+#define VI_VERT_COUNT 22
+#define VI_HORIZ_COUNT 23
+
 extern VIData lbl_804963E8;
+extern VIBss lbl_804B5A08;
+extern u32 lbl_8053A5C0; // FBSet
+extern void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb); // setFbbRegs
+extern void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black); // setVerticalRegs
 extern VIRetraceCallback lbl_8053A57C;
 extern void (*lbl_8053A550)(void);
 
@@ -867,6 +916,68 @@ void OSInitAlarm(void) {
     }
 }
 
+extern void InsertAlarm(OSAlarm* alarm, s64 fire, void (*handler)(OSAlarm* alarm, OSContext* context));
+extern BOOL fn_8004B0AC(OSAlarm* alarm);
+extern void fn_8004061C(OSAlarm* alarm);
+void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSContext* context)) {
+    BOOL enabled = OSDisableInterrupts();
+
+    alarm->period = 0;
+    InsertAlarm(alarm, __OSGetSystemTime() + tick, handler);
+    OSRestoreInterrupts(enabled);
+}
+
+BOOL fn_800409B8(BOOL final) {
+    OSAlarm* alarm;
+    OSAlarm* next;
+
+    if (final != FALSE) {
+        for (alarm = AlarmQueue_8053A410.head, next = alarm != NULL ? alarm->next : NULL; alarm != NULL;
+             alarm = next, next = alarm != NULL ? alarm->next : NULL) {
+            if (!fn_8004B0AC(alarm)) {
+                fn_8004061C(alarm);
+            }
+        }
+    }
+    return TRUE;
+}
+
+Cell* fn_80040A58(Cell* list, Cell* cell) {
+    Cell* prev;
+    Cell* next;
+
+    for (next = list, prev = NULL; next != NULL; prev = next, next = next->next) {
+        if (cell <= next) {
+            break;
+        }
+    }
+
+    cell->next = next;
+    cell->prev = prev;
+    if (next != NULL) {
+        next->prev = cell;
+        if ((u8*)cell + cell->size == (u8*)next) {
+            cell->size += next->size;
+            cell->next = next = next->next;
+            if (next != NULL) {
+                next->prev = cell;
+            }
+        }
+    }
+    if (prev != NULL) {
+        prev->next = cell;
+        if ((u8*)prev + prev->size == (u8*)cell) {
+            prev->size += cell->size;
+            prev->next = next;
+            if (next != NULL) {
+                next->prev = prev;
+            }
+        }
+        return list;
+    }
+    return cell;
+}
+
 void fn_80040B04(s32 heap, void* ptr) {
     Cell* cell = (Cell*)((u8*)ptr - HEADERSIZE);
     HeapDesc* hd = &lbl_8053A418[heap];
@@ -1138,6 +1249,17 @@ void OSRegisterResetFunction(OSResetFunctionInfo* info) {
             prev->next = info;
         }
     }
+}
+
+extern void ICFlashInvalidate(void);
+extern void Reset(u32 resetCode);
+extern void DCFlushRange(void* addr, u32 length);
+extern u32 __OSMaskInterrupts(u32 mask);
+void fn_80043DA8(s32 resetCode) {
+    OSDisableInterrupts();
+    ((volatile u16*)0xCC002000)[1] = 0;
+    ICFlashInvalidate();
+    Reset(resetCode * 8);
 }
 
 void fn_800450A8(void) {

@@ -62,3 +62,16 @@ public:
     /* 0x0C */ TVector<UnkActor*> mActors;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" UnkClass_801192AC* fn_801192AC(UnkClass_801192AC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mActors.clear();
+        self->mActors.~TVector();
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

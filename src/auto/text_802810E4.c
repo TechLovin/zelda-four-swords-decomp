@@ -34,3 +34,21 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 u8 fn_80240808(UnkPlayer* player); // has a leader
 void fn_8024E3D8(UnkPlayer* player);
 void fn_8024F0E8(UnkPlayer* player, s32 arg1);
+
+void fn_802810E4(UnkPlayer* player) {
+    player->unk_0x0458 = 0;
+    fn_8013CC50(player->mLayer, &player->mPos, 0x289, 0, 1, NULL, NULL, 1, lbl_8054036C);
+    if (player->mEffect == NULL) {
+        player->mEffect = fn_8013CC50(player->mLayer, &player->mPos, 0x28A, 0, 1, NULL, NULL, 1, lbl_8054036C);
+    }
+    if (!fn_80240808(player)) {
+        fn_8024E3D8(player);
+    }
+    player->unk_0x046C = 300;
+    player->unk_0x0484 = 0;
+    player->unk_0x0470 = 0;
+    player->unk_0x0474.x = lbl_80540360;
+    player->unk_0x0474.y = lbl_80540360;
+    player->unk_0x0474.z = lbl_80540360;
+    fn_8024F0E8(player, 0x2003B);
+}

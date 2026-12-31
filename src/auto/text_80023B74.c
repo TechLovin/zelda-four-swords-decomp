@@ -127,7 +127,14 @@ extern JASGenericMemPool lbl_804B220C; /* JAISoundChild's pool */
 
 s32 OSRestoreInterrupts(s32 level);
 void dtor_80084580(void* ptr);                                            /* operator delete */
+void fn_800255A4(JAISound* self, JAISoundID id, const struct Vec3f* pos, void* audience); /* JAISound::start_JAISound_ */
+void fn_800257D4(JAISound* self);                                         /* JAISound::die_JAISound_ */
+bool fn_800258A8(JAISound* self);                                         /* JAISound::calc_JAISound_ */
 void fn_80025D68(JAISoundChild* self);                                    /* JAISoundChild::init */
+void fn_80025E38(JAISoundChild* self);                                    /* JAISoundChild::calc */
+JASTrack* fn_8003626C(JASTrack* self, s16 shouldDelete);                  /* JASTrack::~JASTrack */
+void fn_80023D84(JAISeq* self, s32 trackCount);                           /* JAISeq::reserveChildTracks_ */
+void fn_80024244(JAISeq* self);                                           /* JAISeq::die_JAISeq_ */
 void* fn_80028A8C(JASGenericMemPool* self, u32 size);                     /* JASGenericMemPool::alloc */
 void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size);           /* JASGenericMemPool::free */
 void fn_800367C4(JASTrack* self, s32 index, JASSoundParams* params);      /* JASTrack::assignExtBuffer */

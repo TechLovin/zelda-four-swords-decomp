@@ -28,3 +28,27 @@ extern const f32 lbl_805429C8;
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+static inline u16 getEffectId(s32 index) {
+    return lbl_80472820[index];
+}
+
+void fn_8035EC98(UnkActor* self) {
+    if (self->unk_0x234 == 0) {
+        s32 i;
+        const u16* ids = lbl_80472820;
+        Vec3f pos;
+
+        pos.x = lbl_805429C0;
+        pos.y = lbl_805429C4;
+        pos.z = lbl_805429BC;
+
+        for (i = 0; i < 17; i++) {
+            fn_8013CC50(self->mLayer, &pos, ids[i], 1, 1, NULL, NULL, 1, lbl_805429C8);
+        }
+
+        fn_801F0E34(self, 0x30087, 0);
+        self->unk_0x234 = 20;
+        self->unk_0x230++;
+    }
+}

@@ -504,6 +504,8 @@ struct JASBNKOscOffset {
 
 /* The bank chunk of a version 0 BNK file. */
 struct JASBNKBankChunk {
+    JASBNKInst* getInst(const void* base, int index) const { return mInstOffsets[index].ptr(base); }
+
     /* 0x000 */ u32 unk_0x000;
     /* 0x004 */ JASBNKInstOffset mInstOffsets[128];
 };
@@ -519,18 +521,22 @@ extern "C" const void* fn_8003026C(HandlerTable* bank, JASBNKHeader* header, con
 
     for (int i = 0; i < 128; i++) {
         JASBNKInst* instData = chunk->mInstOffsets[i].ptr(header);
-        if (instData != 0) {
-            for (int j = 0; j < 2; j++) {
-                if (instData->mOscOffsets[j].ptr(header) == osc) {
-                    JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
-                    if (inst != 0) {
-                        JASInstParam param;
-                        inst->getParam(60, 127, &param);
-                        if (j < param.mOscCount) {
-                            return param.mOscData[j];
-                        }
-                    }
-                }
+        if (instData == 0) {
+            continue;
+        }
+        for (int j = 0; j < 2; j++) {
+            JASBNKOscOffset* offset = &instData->mOscOffsets[j];
+            if (offset->ptr(header) != osc) {
+                continue;
+            }
+            JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
+            if (inst == 0) {
+                continue;
+            }
+            JASInstParam param;
+            inst->getParam(60, 127, &param);
+            if (j < param.mOscCount) {
+                return param.mOscData[j];
             }
         }
     }

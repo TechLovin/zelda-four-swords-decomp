@@ -1414,6 +1414,27 @@ void fn_800C0558(const J3DTexMtx* self, u32 idx) {
     fn_800C05BC(self->mMtx, idx * 3 + 30, self->mTexMtxInfo.mProjection);
 }
 
+void fn_800C05BC(const f32 (*mtx)[4], u32 id, s32 type) {
+    u16 addr = id * 4;
+    u8 count = type == 1 ? 8 : 12;
+
+    GDWriteXFCmdHdr(addr, count);
+    GDWrite_f32(mtx[0][0]);
+    GDWrite_f32(mtx[0][1]);
+    GDWrite_f32(mtx[0][2]);
+    GDWrite_f32(mtx[0][3]);
+    GDWrite_f32(mtx[1][0]);
+    GDWrite_f32(mtx[1][1]);
+    GDWrite_f32(mtx[1][2]);
+    GDWrite_f32(mtx[1][3]);
+    if (type == 0) {
+        GDWrite_f32(mtx[2][0]);
+        GDWrite_f32(mtx[2][1]);
+        GDWrite_f32(mtx[2][2]);
+        GDWrite_f32(mtx[2][3]);
+    }
+}
+
 void fn_800C0B3C(const J3DTexMtx* self, u32 idx) {
     GDOverflowCheck(0x35);
     fn_800C0B9C(self->mMtx, idx * 3 + 0x40);

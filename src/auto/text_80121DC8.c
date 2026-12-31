@@ -33,7 +33,7 @@ static inline f32 square(f32 x) {
 
 static inline f32 sqrtf(f32 x) {
     if (x > lbl_8053C9B4) {
-        x *= __frsqrte(x);
+        x = (f32)__frsqrte(x) * x;
     }
     return x;
 }
@@ -46,5 +46,5 @@ f32 fn_80121DC8(UnkActor* self, s32 player) {
     Vec3f_copy(&pos, fn_8023E724(player));
     dx = pos.x - self->mPos.x;
     dy = pos.y - self->mPos.y;
-    return sqrtf(dx * dx + dy * dy);
+    return sqrtf(square(dx) + square(dy));
 }

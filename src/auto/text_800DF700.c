@@ -1308,6 +1308,7 @@ extern "C" void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmM
         }
     }
 }
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void fn_800E2408(const J3DShapeMtxMulti* self, s32 slot, u16 index, f32 (*mtx)[4]) {
@@ -1378,15 +1379,13 @@ void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale);        /* J3DScaleNrmMtx */
 void fn_800D3254(f32 (*mtx)[3], u32 id);                  /* J3DFifoLoadNrmMtxImm3x3 */
 extern "C" void fn_800BB8D8(f32 (*mtx)[4]);                   /* J3DCalcYBBoardMtx */
 extern "C" void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale); /* J3DScaleNrmMtx */
-extern "C" void fn_800E2648(const J3DShapeMtx* self) {
+extern "C" void fn_800E2648(const J3DShapeMtxConcatView* self) {
     f32 mtx[3][4];
-    f32 nrmMtx[3][3];
-    s32 useMtxIndex = self->mUseMtxIndex;
     J3DModel* model = lbl_80536C50.mModel;
-    J3DDrawMtxData* drawMtxData = &model->mModelData->mJointTree.mDrawMtxData;
-    u16 drawMtxIndex = drawMtxData->mDrawMtxIndex[useMtxIndex];
+    J3DModelData* modelData = model->mModelData;
+    u16 drawMtxIndex = modelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex];
 
-    if (drawMtxData->mDrawMtxFlag[useMtxIndex] == 0) {
+    if (modelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex] == 0) {
         fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
     } else {
         fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
@@ -1395,16 +1394,18 @@ extern "C" void fn_800E2648(const J3DShapeMtx* self) {
     fn_800BB8D8(mtx);
     fn_800D3168(mtx, 0);
 
-    if (lbl_8053AA0C[self->mUseMtxIndex] == 1) {
-        if (lbl_8053AA10 == 0) {
+    u16 useMtxIndex = self->mUseMtxIndex;
+    if (lbl_8053AA0C[useMtxIndex] == 1) {
+        if (!lbl_8053AA10) {
             fn_800D31E8(mtx, 0);
         } else {
             fn_800BBEE4(mtx, lbl_80536C50.mNBTScale);
             fn_800D31E8(mtx, 0);
         }
     } else {
+        f32 nrmMtx[3][3];
         fn_800BBA14(mtx, nrmMtx);
-        if (lbl_8053AA10 == 0) {
+        if (!lbl_8053AA10) {
             fn_800D3254(nrmMtx, 0);
         } else {
             fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);

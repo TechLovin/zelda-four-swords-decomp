@@ -628,6 +628,13 @@ int __register_fragment(void* info, void* TOC) {
     return -1;
 }
 
+void fn_80067AF4(void* ptr) {
+    if (lbl_80539C00 == -1) {
+        InitDefaultHeap();
+    }
+    fn_80040B04(lbl_80539C00, ptr);
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 

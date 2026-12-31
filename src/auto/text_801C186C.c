@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma use_lmw_stmw on
+#pragma exceptions on
 
 typedef struct UnkStruct_801C186C {
     /* 0x000 */ u8 pad_0x000[0x4];
@@ -25,13 +26,17 @@ void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 arg2, f32* pos, s32 params, s32 arg5, s32 arg6);
 void fn_801C26D8(void* arg0);
 void fn_801C186C(UnkStruct_801C186C* self) {
+    s32 range;
     s32 id;
-    u8 max = self->mMax;
-    u8 min = self->mMin;
+    s32 min;
     s32 i;
+    s32 max = self->mMax;
 
+    min = self->mMin;
+    range = max - min;
     for (i = 0; i < 4; i++) {
-        u32 params = fn_801C5660(8, 0, getRandomInRange(min, max), 0, 0);
+        s32 value = min + fn_801CD664(range + 1);
+        u32 params = fn_801C5660(8, 0, value, 0, 0);
 
         id = fn_801F9484(fn_801F856C(), 'SLK2', self->unk_0x004, self->pos, params, -1, -1);
         if (id >= 0) {

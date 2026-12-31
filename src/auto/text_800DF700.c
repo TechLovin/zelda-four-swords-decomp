@@ -357,12 +357,11 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
 
 #pragma cplusplus on
 extern "C" J3DGXColor fn_800E0960(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    J3DGXColor defaultColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
-    u16 materialID = factory->mpMaterialID[idx];
-    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+    J3DGXColor defaultColor((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mMatColorIdx[no] != 0xFFFF) {
-        return factory->mpMatColor[initData->mMatColorIdx[no]];
+        return ((J3DGXColor*)factory->mpMatColor)[initData->mMatColorIdx[no]];
     }
     return defaultColor;
 }
@@ -398,6 +397,37 @@ extern "C" J3DTexCoord fn_800E0BBC(J3DMaterialFactory_v21* factory, s32 idx, s32
         return J3DTexCoord(factory->mpTexCoordInfo[initData->mTexCoordIdx[no]]);
     }
     return J3DTexCoord(lbl_80463450[0]);
+}
+
+u8 fn_800E0CB4(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mCullModeIdx != 0xFF) {
+        return factory->mpCullMode[initData->mCullModeIdx];
+    }
+    return 0xFF;
+}
+
+u16 fn_800E0CF4(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexNoIdx[no] != 0xFFFF) {
+        return factory->mpTexNo[initData->mTexNoIdx[no]];
+    }
+    return 0xFFFF;
+}
+
+#pragma cplusplus on
+extern "C" J3DTevOrder fn_800E0D3C(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevOrderIdx[no] != 0xFFFF) {
+        return factory->mpTevOrderInfo[initData->mTevOrderIdx[no]];
+    }
+    return lbl_8053BBB4;
 }
 
 #pragma cplusplus on

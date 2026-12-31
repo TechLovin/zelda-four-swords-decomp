@@ -256,7 +256,7 @@ OSMessage fn_8042A778(THPVideoDecode* self) {
 /* Constructor */
 THPVideoDecode* fn_8042A7FC(THPVideoDecode* self) {
     self->vtable = lbl_804B15DC;
-    lbl_8053AE84 = self;
+    lbl_8053AE84 = (void*)self;
     self->mThreadCreated = FALSE;
     return self;
 }

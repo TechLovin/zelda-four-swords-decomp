@@ -904,7 +904,11 @@ extern void fn_80051D40(void);           // DSPInit
 extern void fn_800531DC(DVDDiskID* id);  // __CARDSetDiskID
 
 #define CARD_RESULT_NOPERM -10
+#define CARD_RESULT_CANCELED -14
 #define CARD_RESULT_FATAL_ERROR -128
+
+// Round down to a multiple of align (a power of two)
+#define TRUNC(n, align) (((u32)(n)) & ~((align) - 1))
 
 #define CARD_ATTR_PUBLIC 0x04
 #define CARD_ATTR_COMPANY 0x40

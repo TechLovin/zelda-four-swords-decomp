@@ -77,6 +77,10 @@ void fn_800DFA98(UnkStruct_800DFA98* self) {
     self->unk_0x8 = 0;
 }
 
+s32 fn_800E27F0(void) {
+    return 0x534D5942;
+}
+
 void fn_800E27FC(void) {
 
 }

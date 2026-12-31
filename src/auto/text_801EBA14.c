@@ -20,3 +20,16 @@ extern const f32 lbl_8053F6A4;
 extern const f32 lbl_8053F6A8;
 extern const f32 lbl_8053F6AC;
 extern const f32 lbl_8053F6B0;
+
+void fn_801EBA14(UnkStruct_801EBA14* self) {
+    self->unk_0x00 = 1;
+    self->unk_0x04 = 1;
+    self->unk_0x08 = lbl_8053F69C;
+    self->unk_0x0C = lbl_8053F6A0;
+    self->unk_0x10 = lbl_8053F6A4;
+    self->unk_0x14 = lbl_8053F6A8;
+    self->unk_0x18 = lbl_8053F6AC;
+    self->unk_0x1C = lbl_8053F6B0;
+    self->unk_0x20 = lbl_8053F6AC;
+    self->unk_0x24 = 0x600;
+}

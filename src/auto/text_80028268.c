@@ -284,6 +284,66 @@ void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
     return chunk;
 }
 
+JKRHeap* fn_80028C0C(void);
+
+#pragma cplusplus on
+extern "C" JKRHeap* fn_800814D4(u32 size, JKRHeap* parent, bool errorFlag); /* JKRExpHeap::create */
+
+inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
+    return fn_8008440C(size, heap, alignment);
+}
+
+/* JASMemChunkPool<1024, JASThreadingModel::ObjectLevelLockable> */
+struct JASMemChunkPool {
+    struct MemoryChunk {
+        MemoryChunk(MemoryChunk* next) {
+            mNextChunk = next;
+            mUsedSize = 0;
+            mChunks = 0;
+        }
+        bool isEmpty() { return mChunks == 0; }
+        void revive() { mUsedSize = 0; }
+
+        /* 0x00 */ MemoryChunk* mNextChunk;
+        /* 0x04 */ u32 mUsedSize;
+        /* 0x08 */ u32 mChunks;
+        /* 0x0C */ u8 mBuffer[0x400];
+    }; // size 0x40C
+
+    JASMemChunkPool() {
+        fn_80043530(mMutex);
+        mChunk = 0;
+        createNewChunk();
+    }
+
+    bool createNewChunk() {
+        if (mChunk != 0 && mChunk->isEmpty()) {
+            mChunk->revive();
+            return true;
+        }
+        MemoryChunk* chunk = mChunk;
+        mChunk = new (fn_80028C0C(), 0) MemoryChunk(chunk);
+        if (mChunk != 0) {
+            return true;
+        }
+        mChunk = new (lbl_8053A8A8, 0) MemoryChunk(chunk);
+        if (mChunk != 0) {
+            return true;
+        }
+        mChunk = chunk;
+        return false;
+    }
+
+    /* 0x00 */ u8 mMutex[0x18];
+    /* 0x18 */ MemoryChunk* mChunk;
+}; // size 0x1C
+#pragma cplusplus reset
+
+typedef struct JASMemChunkPool JASMemChunkPool;
+
+extern JKRHeap* lbl_8053A2C8;         /* JASKernel's system heap */
+extern JASMemChunkPool* lbl_8053A2CC; /* JASKernel's command heap */
+
 /* JASGenericMemPool::free */
 void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size) {
     JASMemChunk* chunk = (JASMemChunk*)ptr;
@@ -295,13 +355,13 @@ void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size) {
     }
 }
 
-s32 fn_80028C0C(void) {
-    extern s32 lbl_8053A2C8;
+/* JASKernel::getSystemHeap */
+JKRHeap* fn_80028C0C(void) {
     return lbl_8053A2C8;
 }
 
-s32 fn_80028C14(void) {
-    extern s32 lbl_8053A2CC;
+/* JASKernel::getCommandHeap */
+JASMemChunkPool* fn_80028C14(void) {
     return lbl_8053A2CC;
 }
 

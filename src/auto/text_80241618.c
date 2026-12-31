@@ -34,3 +34,18 @@ static inline BOOL setUnkC14(UnkPlayer* player, s32 arg1) {
     return TRUE;
 }
 
+BOOL fn_80241618(UnkPlayer* player, s32 arg1, s32 arg2) {
+    player->unk_0xC10 = arg1;
+    if (player->unk_0xC10 == 0) {
+        player->unk_0xC14 = 0;
+    } else {
+        setUnkC14(player, arg2);
+    }
+    if (player->unk_0xC10 != 0) {
+        lbl_8053AED0->unk_0x255 |= (u8)(1 << player->unk_0x4);
+        if (lbl_8053AAF8->unk_0x7F == 0 && player->unk_0x464 < 60) {
+            player->unk_0x464 = 60;
+        }
+    }
+    return TRUE;
+}

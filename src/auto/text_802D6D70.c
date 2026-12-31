@@ -125,6 +125,13 @@ extern const char lbl_8054106C[2];
 extern const char lbl_805410DC[2];
 extern const char lbl_80541128[4];
 
+BOOL fn_802D7384(UnkStruct_8053AAF8_04_0C* self, s32 index) {
+    if (self->unk_0x12F68[index / 32] & (1 << (index % 32))) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_802D752C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131EF = value;
 }

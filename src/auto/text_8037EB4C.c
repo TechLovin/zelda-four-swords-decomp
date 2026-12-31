@@ -61,33 +61,9 @@ static inline void getSize(s32 index, f32& width, f32& height) {
     height = scale * getEntry(index)->unk_0x48->mHeight;
 }
 
-static inline f32 getCenterX(s32 index) {
-    return lbl_8053AD78->unk_0x124[index].x;
-}
-
-static inline f32 getCenterY(s32 index) {
-    return lbl_8053AD78->unk_0x124[index].y;
-}
-
-static inline void getCenter(s32 index, f32& x, f32& y) {
-    x = lbl_8053AD78->unk_0x124[index].x;
-    y = lbl_8053AD78->unk_0x124[index].y;
-}
-
-static inline void checkBox2(s32 index, f32 width, f32 height) {
-    f32 x;
-    f32 y;
-    f32 halfWidth = lbl_805430BC * width;
-    f32 halfHeight = lbl_805430BC * height;
-
-    getCenter(index, x, y);
-    fn_8043DF8C(lbl_8053AED0, x - halfWidth, y - halfHeight);
-    getCenter(index, x, y);
-    fn_8043DF8C(lbl_8053AED0, x + halfWidth, y - halfHeight);
-    getCenter(index, x, y);
-    fn_8043DF8C(lbl_8053AED0, x - halfWidth, y + halfHeight);
-    getCenter(index, x, y);
-    fn_8043DF8C(lbl_8053AED0, x + halfWidth, y + halfHeight);
+static inline void getHalfSize(f32 width, f32 height, f32& halfWidth, f32& halfHeight) {
+    halfWidth = lbl_805430BC * width;
+    halfHeight = lbl_805430BC * height;
 }
 
 static inline void checkBox(s32 index, f32 width, f32 height) {

@@ -85,26 +85,28 @@ static inline void Vec3f_normalize(Vec3f* self) {
     }
 }
 
-static inline void getEntryPos(Vec3f* dst, const UnkStruct_800FD498* self, u8 idx) {
-    if (idx == 0xFF) {
-        Vec3f_copy(dst, &self->mEntries[self->mNearest]->mPos);
-    } else {
-        Vec3f_copy(dst, &self->mEntries[idx]->mPos);
-    }
+static inline void Vec3f_sub(Vec3f* self, const Vec3f& a, const Vec3f& b) {
+    Vec3f_copy(self, &a);
+    Vec3f_subFrom(self, &b);
 }
 
-Vec3f fn_800FDC70(const UnkStruct_800FD498* self, const Vec3f* pos, s32 frames, u8 idx) {
+static inline Vec3f getEntryPos(const UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        return self->mEntries[self->mNearest]->mPos;
+    }
+    return self->mEntries[idx]->mPos;
+}
+
+extern "C" Vec3f fn_800FDC70(const UnkStruct_800FD498* self, const Vec3f* pos, s32 frames, u8 idx) {
     Vec3f step;
-    Vec3f entryPos;
     f32 distance;
 
-    getEntryPos(&entryPos, self, idx);
-    Vec3f_copy(&step, &entryPos);
-    Vec3f_subFrom(&step, pos);
+    Vec3f_sub(&step, getEntryPos(self, idx), *pos);
     distance = fn_80047090(&step);
-    if (frames != 0) {
-        Vec3f_normalize(&step);
-        Vec3f_scale(&step, distance / frames);
+    if (frames == 0) {
+        return step;
     }
+    Vec3f_normalize(&step);
+    Vec3f_scale(&step, distance / frames);
     return step;
 }

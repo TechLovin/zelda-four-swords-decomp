@@ -399,11 +399,12 @@ extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
     TBox2 box(x, y, x + width, y + height);
     fn_80093C18(box, color);
 }
-#pragma cplusplus reset
+#pragma cplusplus on
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {
-    J2DDefaultOrthoGraph graf;
-    graf.setColor(color);
-    fn_800945C4(graf.getGraf(), box);
+    J2DStackOrthoGraph ortho;
+    J2DGrafContext* graf = ortho.getGraf();
+    graf->setColor(color);
+    fn_800945C4(graf, box);
 }
 #pragma cplusplus reset
 
@@ -526,6 +527,39 @@ void fn_80095BC4(void) {
 void fn_80095BC8(void) {
 
 }
+
+#pragma cplusplus on
+/* J2DPane::rotate */
+extern "C" void fn_80096094(J2DPane* self, f32 offsetX, f32 offsetY, J2DRotateAxis axis, f32 angle) {
+    self->mRotateOffsetX = offsetX;
+    self->mRotateOffsetY = offsetY;
+    self->mRotateAxis = axis;
+    fn_800960C4(self, angle);
+}
+
+/* J2DPane::rotate */
+extern "C" void fn_800960C4(J2DPane* self, f32 angle) {
+    if (self->mRotateAxis == ROTATE_X) {
+        self->mRotateX = angle;
+    } else if (self->mRotateAxis == ROTATE_Y) {
+        self->mRotateY = angle;
+    } else {
+        self->mRotateZ = angle;
+    }
+    self->calcMtx();
+}
+
+/* J2DPane::getRotate */
+extern "C" f32 fn_8009611C(const J2DPane* self) {
+    if (self->mRotateAxis == ROTATE_X) {
+        return self->mRotateX;
+    } else if (self->mRotateAxis == ROTATE_Y) {
+        return self->mRotateY;
+    } else {
+        return self->mRotateZ;
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {

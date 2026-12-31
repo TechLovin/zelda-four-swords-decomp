@@ -4872,11 +4872,11 @@ extern "C" u8* fn_800CE204(u8* base, u32 offset) {
     return base + offset;
 }
 
-extern "C" u8* fn_800CE21C(u8* base, u32 offset) {
+extern "C" J3DModelHierarchy* fn_800CE21C(const void* base, u32 offset) {
     if (offset == 0) {
         return 0;
     }
-    return base + offset;
+    return (J3DModelHierarchy*)((u8*)base + offset);
 }
 
 extern "C" J3DShapeInitData* fn_800CE234(const void* base, u32 offset) {

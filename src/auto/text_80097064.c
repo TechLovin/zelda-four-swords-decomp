@@ -521,6 +521,17 @@ void fn_800A3D28(void) {
 }
 
 #pragma cplusplus on
+extern "C" void* fn_800A412C(J2DWindowEx* self, u8 frame, u8 index) {
+    J2DMaterial* material = self->getFrameMaterial(frame);
+
+    if (material != NULL && material->mTevBlock != NULL) {
+        return material->mTevBlock->getTexture(index);
+    }
+    return NULL;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_800A4580(const J2DWindowEx* self, u8 index) {
     for (u8 i = 0; i < index; i++) {
         if (self->mFrameMaterial[i] == self->mFrameMaterial[index]) {

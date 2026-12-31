@@ -149,6 +149,12 @@ void fn_8007A298(JKRAramArchive* self) {
         fn_800838F4(self->mArcInfoBlock, self->mHeap);
         self->mArcInfoBlock = NULL;
     }
+    if (self->mDvdFile != NULL) {
+        delete self->mDvdFile;
+    }
+    if (self->mBlock != NULL) {
+        delete self->mBlock;
+    }
     fn_80087298(lbl_8052E844, self->mFileLoaderLink);
     self->mIsMounted = FALSE;
 }

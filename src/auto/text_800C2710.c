@@ -4741,6 +4741,10 @@ void fn_800DDECC(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeTable* table
     block->mTevSwapModeTable[idx].mIdx = table->mIdx;
 }
 
+void fn_800DDEDC(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeTable* table) {
+    block->mTevSwapModeTable[idx].mIdx = table->mIdx;
+}
+
 J3DTevSwapModeTable* fn_800DDEEC(J3DTevBlock16* block, u32 idx) {
     return &block->mTevSwapModeTable[idx];
 }

@@ -217,25 +217,22 @@ static inline u8 JSUTree_insertChild(JSUTree* self, JSUTree* next, JSUTree* chil
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* JASHeap::insertChild */
-extern "C" void fn_800286DC(JASHeap* self, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate) {
+extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate) {
+    JASHeap* self = (JASHeap*)tree;
     JASCriticalSection lock(self->mMutex);
 
     if (!noTailUpdate) {
-        JSUTree* prev;
+        JSUTreeBase* prev = next == 0 ? ((JSUTreeBase*)&self->mTree)->getLastChild()
+                                      : ((JSUTreeBase*)&next->mTree)->getPrevChild();
 
-        if (next == 0) {
-            prev = JSUTree_getLastChild(&self->mTree);
-        } else {
-            prev = JSUTree_getPrevChild(&next->mTree);
-        }
-        if (self->unk_0x40 == (prev != 0 ? (JASHeap*)prev->mLink.mObject : 0)) {
+        if (self->unk_0x40 == (prev != 0 ? (JASHeap*)prev->getObject() : 0)) {
             self->unk_0x40 = heap;
         }
     }
     heap->mBase = base;
     heap->mSize = size;
     heap->unk_0x40 = 0;
-    JSUTree_insertChild(&self->mTree, &next->mTree, &heap->mTree);
+    ((JSUTreeBase*)&self->mTree)->insertChild((JSUTreeBase*)&next->mTree, (JSUTreeBase*)&heap->mTree);
 }
 #pragma use_lmw_stmw reset
 

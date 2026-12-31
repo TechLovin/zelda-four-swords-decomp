@@ -81,6 +81,7 @@ extern "C" void fn_80458508(UnkSoundOwner* self, u8 arg1) {
                 case 2:
                     tempoMgr->moveTempo(lbl_8053A268, lbl_8053A26C);
                     break;
+                case 0:
                 default:
                     tempoMgr->setTempo(lbl_80543EB4);
                     break;

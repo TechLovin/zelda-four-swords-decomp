@@ -5128,6 +5128,61 @@ void fn_8004D5E0(s16* x, s16* y) {
     fn_8004D3C4(hcount, vcount, x, y);
 }
 
+void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
+    int x = *px;
+    int y = *py;
+    int signX;
+    int signY;
+    int d;
+
+    if (0 <= x) {
+        signX = 1;
+    } else {
+        signX = -1;
+        x = -x;
+    }
+
+    if (0 <= y) {
+        signY = 1;
+    } else {
+        signY = -1;
+        y = -y;
+    }
+
+    if (x <= min) {
+        x = 0;
+    } else {
+        x -= min;
+    }
+    if (y <= min) {
+        y = 0;
+    } else {
+        y -= min;
+    }
+
+    if (x == 0 && y == 0) {
+        *px = *py = 0;
+        return;
+    }
+
+    if (xy * y <= xy * x) {
+        d = xy * x + (max - xy) * y;
+        if (xy * max < d) {
+            x = (s8)(xy * max * x / d);
+            y = (s8)(xy * max * y / d);
+        }
+    } else {
+        d = xy * y + (max - xy) * x;
+        if (xy * max < d) {
+            x = (s8)(xy * max * x / d);
+            y = (s8)(xy * max * y / d);
+        }
+    }
+
+    *px = (s8)(signX * x);
+    *py = (s8)(signY * y);
+}
+
 extern void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min);
 void fn_8004D918(PADStatus* status) {
     s32 i;
@@ -7115,6 +7170,41 @@ void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr) {
 void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
     fifo->hiWatermark = hiWatermark;
     fifo->loWatermark = loWatermark;
+}
+
+void GXSetCPUFifo(GXFifoObj* fifo) {
+    BOOL enabled = OSDisableInterrupts();
+
+    lbl_8053A6C8 = fifo;
+    if (fifo == lbl_8053A6CC) {
+        u32 reg = 0;
+
+        GX_GET_PI_REG(3) = (u32)fifo->base & 0x3FFFFFFF;
+        GX_GET_PI_REG(4) = (u32)fifo->top & 0x3FFFFFFF;
+        reg = __rlwimi(reg, (u32)fifo->wrPtr, 0, 6, 26);
+        SET_REG_FIELD(reg, 1, 26, 0);
+        GX_GET_PI_REG(5) = reg;
+        lbl_8053A6D4 = TRUE;
+        fn_8005A2D0(1, 1);
+        fn_8005A2A0(1, 0);
+        fn_8005A26C(1);
+    } else {
+        u32 reg;
+
+        if (lbl_8053A6D4) {
+            fn_8005A26C(0);
+            lbl_8053A6D4 = FALSE;
+        }
+        fn_8005A2A0(0, 0);
+        reg = 0;
+        GX_GET_PI_REG(3) = (u32)fifo->base & 0x3FFFFFFF;
+        GX_GET_PI_REG(4) = (u32)fifo->top & 0x3FFFFFFF;
+        reg = __rlwimi(reg, (u32)fifo->wrPtr, 0, 6, 26);
+        SET_REG_FIELD(reg, 1, 26, 0);
+        GX_GET_PI_REG(5) = reg;
+    }
+    fn_8003F648();
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_8005A068(GXFifoObj* fifo) {
@@ -9957,15 +10047,7 @@ void fn_80065A58(void) {
 }
 
 u32 fn_80065B84(u32 address) {
-    if (address >= lbl_804B8618[0] && address < lbl_804B8618[0] + 0x4000 && (gTRKCPUState.dbat3u & 3) != 0) {
-        return address;
-    }
-
-    if (address >= 0x7E000000 && address <= 0x80000000) {
-        return address;
-    }
-
-    return (address & 0x3FFFFFFF) | 0x80000000;
+    return TRKTranslateAddress(address);
 }
 
 void fn_80065E70(void);

@@ -457,7 +457,7 @@ typedef struct VIBss {
     /* 0xF0 */ VIPositionInfo HorVer __attribute__((aligned(8)));
 } VIBss;
 
-#define __DSPRegs ((volatile u16*)0xCC005000)
+volatile u16 __DSPRegs[32] : 0xCC005000;
 volatile u16 __VIRegs[59] : 0xCC002000;
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
@@ -1047,8 +1047,87 @@ s32 OSGetArenaLo(void) {
     return __OSArenaLo_80539C08;
 }
 
+extern s32 OSGetTick(void);
+void __OSStopAudioSystem(void) {
+    u16 reg;
+    u32 start;
+
+    __DSPRegs[5] = 0x804;
+    reg = __DSPRegs[27];
+    __DSPRegs[27] = reg & ~0x8000;
+
+    reg = __DSPRegs[5];
+    while (reg & 0x400) {
+        reg = __DSPRegs[5];
+    }
+    reg = __DSPRegs[5];
+    while (reg & 0x200) {
+        reg = __DSPRegs[5];
+    }
+
+    __DSPRegs[5] = 0x8AC;
+    __DSPRegs[0] = 0;
+    while (((__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000) {
+    }
+
+    start = OSGetTick();
+    while ((s32)(OSGetTick() - start) < 44) {
+    }
+
+    reg = __DSPRegs[5];
+    __DSPRegs[5] = reg | 1;
+    reg = __DSPRegs[5];
+    while (reg & 1) {
+        reg = __DSPRegs[5];
+    }
+}
+
+void DCInvalidateRange(void* addr, u32 length) {
+    if (length > 0) {
+        u32 lines = (length + ((u32)addr & 0x1F) + 0x1F) >> 5;
+
+        do {
+            __dcbi(addr, 0);
+            addr = (u8*)addr + 0x20;
+        } while (--lines != 0);
+    }
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
+}
+
+void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control) {
+    volatile u16* regs = (volatile u16*)0xCC004000;
+    u32 access;
+    u32 mask;
+    u32 end;
+    BOOL enabled;
+    u32 start;
+
+    if (chan >= 4) {
+        return;
+    }
+
+    start = (u32)addr & ~0x3FF;
+    end = ((u32)addr + nBytes + 0x3FF) & ~0x3FF;
+    access = control & 3;
+
+    DCFlushRange((void*)start, end - start);
+
+    mask = 0x80000000 >> chan;
+    enabled = OSDisableInterrupts();
+    __OSMaskInterrupts(mask);
+
+    regs[chan * 2] = start >> 10;
+    regs[chan * 2 + 1] = end >> 10;
+    regs[8] = (regs[8] & ~(3 << (chan * 2))) | (access << (chan * 2));
+
+    if (access != 3) {
+        __OSUnmaskInterrupts(mask);
+    }
+
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80043530(OSMutex* mutex) {

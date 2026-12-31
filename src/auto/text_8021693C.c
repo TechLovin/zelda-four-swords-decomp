@@ -61,12 +61,11 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
-static inline BOOL UnkRect_isValid(const UnkRect* self) {
-    if (self->right - self->left > lbl_8053FC00 && self->bottom - self->top > lbl_8053FC00) {
-        return TRUE;
-    }
-    return FALSE;
+#pragma cplusplus on
+static inline bool UnkRect_isValid(const UnkRect* self) {
+    return self->right - self->left > lbl_8053FC00 && self->bottom - self->top > lbl_8053FC00;
 }
+#pragma cplusplus reset
 
 static inline u8 isLayerUnk131DF(s32 layer) {
     return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
@@ -77,18 +76,17 @@ static inline BOOL isAwayFromPlayerHeight(UnkActor* actor, s32 player) {
 }
 
 u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
-    const UnkRect* bounds;
     UnkActor* actor;
+    u8 targets = players;
     u8 mask;
     s32 i;
     UnkRect rect;
 
-    if (players == 0) {
+    if (targets == 0) {
         return 0;
     }
     mask = 0;
-    bounds = &self->mRect;
-    if (bounds->right - bounds->left > lbl_8053FC00 && bounds->bottom - bounds->top > lbl_8053FC00) {
+    if (UnkRect_isValid(&self->mRect)) {
         f32 x;
         f32 y;
 
@@ -105,7 +103,7 @@ u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
         rect.bottom += y;
         for (i = 0; i < 4; i++) {
             if (isLayerUnk131DF(actor->mLayer) || !isAwayFromPlayerHeight(self->mActor, i)) {
-                if ((players & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
+                if ((targets & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
                     mask |= 1 << i;
                 }
             }

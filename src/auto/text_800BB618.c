@@ -455,7 +455,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 static inline void J3DLoadCPCmd(u8 addr, u32 val) {
     GXWGFifo.u8 = 0x08; /* GX_CMD_LOAD_CP_REG */
@@ -587,16 +587,13 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
-void fn_800BBADC(const J3DTransformInfo* info, f32 (*dst)[4]) {
+void fn_800BBADC(const J3DTransformInfo* __restrict info, f32 (*dst)[4]) {
     f32 sinX = lbl_8052EBC0[(u16)info->mRotationX >> 5].sin;
     f32 cosX = lbl_8052EBC0[(u16)info->mRotationX >> 5].cos;
     f32 sinY = lbl_8052EBC0[(u16)info->mRotationY >> 5].sin;
     f32 cosY = lbl_8052EBC0[(u16)info->mRotationY >> 5].cos;
     f32 sinZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].sin;
     f32 cosZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].cos;
-    f32 x = info->mTranslate.x;
-    f32 y = info->mTranslate.y;
-    f32 z = info->mTranslate.z;
     f32 cosXsinZ;
     f32 sinXcosZ;
     f32 sinXsinZ;
@@ -615,9 +612,9 @@ void fn_800BBADC(const J3DTransformInfo* info, f32 (*dst)[4]) {
     cosXcosZ = cosX * cosZ;
     dst[0][2] = cosXcosZ * sinY + sinXsinZ;
     dst[1][1] = sinXsinZ * sinY + cosXcosZ;
-    dst[0][3] = x;
-    dst[1][3] = y;
-    dst[2][3] = z;
+    dst[0][3] = info->mTranslate.x;
+    dst[1][3] = info->mTranslate.y;
+    dst[2][3] = info->mTranslate.z;
 }
 
 void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]) {
@@ -650,27 +647,43 @@ void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4
     dst[2][3] = z;
 }
 
-void fn_800BBC3C(const J3DTextureSRTInfo* srt, const Vec3f* center, f32 (*dst)[4]) {
-    f32 scaleX = srt->mScaleX;
-    f32 scaleY = srt->mScaleY;
+void fn_800BBC3C(const J3DTextureSRTInfo* __restrict srt, const Vec3f* __restrict center, f32 (*dst)[4]) {
     f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
     f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
-    f32 sinX = scaleX * sin;
-    f32 cosX = scaleX * cos;
-    f32 sinY = scaleY * sin;
-    f32 cosY = scaleY * cos;
-    f32 centerX = center->x;
+    f32 sinX = srt->mScaleX * sin;
+    f32 cosX = srt->mScaleX * cos;
+    f32 sinY = srt->mScaleY * sin;
+    f32 cosY = srt->mScaleY * cos;
+
+    dst[0][0] = cosX;
+    dst[0][1] = -sinX;
+    dst[0][2] = srt->mTranslationX + (center->x + (-cosX * center->x + sinX * center->y));
+    dst[1][0] = sinY;
+    dst[1][1] = cosY;
+    dst[1][2] = srt->mTranslationY + (center->y + (-sinY * center->x - cosY * center->y));
+    dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
+    dst[2][2] = lbl_8053BB84;
+}
+
+void fn_800BBCE8(const J3DTextureSRTInfo* srt, const Vec3f* center, f32 (*dst)[4]) {
+    f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
+    f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
+    f32 cosX = srt->mScaleX * cos;
+    f32 sinX = srt->mScaleX * sin;
     f32 centerY = center->y;
     f32 x = srt->mTranslationX;
+    f32 centerX = center->x;
+    f32 sinY = srt->mScaleY * sin;
+    f32 cosY = srt->mScaleY * cos;
     f32 y = srt->mTranslationY;
 
     dst[0][0] = cosX;
     dst[0][1] = -sinX;
-    dst[0][2] = x + (centerX + (-cosX * centerX + sinX * centerY));
+    dst[0][3] = -cosX * centerX + sinX * centerY + centerX + x;
     dst[1][0] = sinY;
     dst[1][1] = cosY;
-    dst[1][2] = y + (centerY + (-sinY * centerX - cosY * centerY));
-    dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
+    dst[1][3] = -sinY * centerX - cosY * centerY + centerY + y;
+    dst[0][2] = dst[1][2] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
     dst[2][2] = lbl_8053BB84;
 }
 
@@ -1060,6 +1073,15 @@ extern "C" BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
     }
     return TRUE;
 }
+
+void fn_800BD36C(const J3DShape* self) {
+    if (lbl_8053A9D8 != self->mVcdVatCmd) {
+        fn_8005FC54(self->mVcdVatCmd, 0xC0);
+        lbl_8053A9D8 = self->mVcdVatCmd;
+    }
+    J3DShape_loadCurrentMtx(self);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

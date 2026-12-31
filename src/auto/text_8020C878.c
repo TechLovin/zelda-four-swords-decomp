@@ -75,7 +75,7 @@ public:
     /* 0x09C */ u8 unk_0x09C[0xB0 - 0x9C];
     /* 0x0B0 */ s32 unk_0x0B0;
     /* 0x0B4 */ u8 unk_0x0B4[0x194 - 0xB4];
-    /* 0x194 */ u8 unk_0x194;
+    /* 0x194 */ bool unk_0x194;
     /* 0x195 */ u8 unk_0x195[0x230 - 0x195];
     /* 0x230 */ u32 unk_0x230; // flags
     /* 0x234 */ u8 unk_0x234[0x248 - 0x234];
@@ -127,7 +127,7 @@ extern "C" void fn_8020C878(UnkActor* self) {
     self->unk_0x194 = 1;
     self->mState = 0;
     self->unk_0x24C = 0;
-    self->unk_0x250 = fn_801CD664(61) + 40;
+    self->unk_0x250 = randomRange(40, 100);
     self->unk_0x254 = lbl_8053F9F4;
     self->unk_0x258 = lbl_8053F9F4;
     fn_801D2608(&self->mAnim, lbl_8053A178, 1);

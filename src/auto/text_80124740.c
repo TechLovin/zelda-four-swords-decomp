@@ -28,3 +28,17 @@ extern s32 lbl_80539F30;  /* set to -1 when the actor is destroyed */
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 
+UnkActor_80124740* fn_80124740(UnkActor_80124740* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049E0C8;
+        lbl_80539F30 = -1;
+        if (&self->mAnimPlayer != NULL && &self->mAnimPlayer.mFrameCtrl != NULL) {
+            self->mAnimPlayer.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

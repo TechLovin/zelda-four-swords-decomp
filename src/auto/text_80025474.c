@@ -13,7 +13,17 @@ typedef struct Vec3f {
 struct JAISound;
 
 struct JAISoundID {
-    /* 0x0 */ u32 mId;
+    JAISoundID() {}
+    JAISoundID(const JAISoundID& other) { mId.mFull = other.mId.mFull; }
+
+    /* 0x0 */ union {
+        u32 mFull;
+        struct {
+            u8 mSection;
+            u8 mGroup;
+            u16 mWave;
+        } mInfo;
+    } mId;
 }; // size 0x4
 
 struct JAISoundHandle {
@@ -266,6 +276,25 @@ void fn_800254FC(JAISoundParams* self, const JASSoundParams* __restrict in, JASS
 void fn_80025574(JAISound* self) {
     self->vtbl = &lbl_804917D8;
     self->mParams.mMove.mParams.init();
+}
+
+void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, JAIAudience* audience) {
+    self->mHandle = 0;
+    self->mSoundID = id;
+    self->mStatus.init();
+    self->mUserData = 0;
+    self->mParams.init();
+    self->mFader.forceIn();
+    self->mAudience = audience;
+    self->mPrepareCount = 0;
+    self->mCount = 0;
+
+    if (pos != 0 && self->mAudience != 0) {
+        self->mAudible = self->mAudience->newAudible(pos, self->mSoundID, 0, 0);
+    } else {
+        self->mAudible = 0;
+    }
+    self->mPriority = 0;
 }
 
 s32 fn_800257BC(void) {

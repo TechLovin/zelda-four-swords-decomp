@@ -256,6 +256,7 @@ extern "C" const char* fn_80078744(TSequenceProcessor* self);
 extern void* lbl_804989E4[]; /* TCResource vtable */
 extern void* lbl_804989F8[]; /* TLinkList_factory vtable */
 
+void* fn_80087868(void* self, s16 shouldDelete); /* ~TNodeLinkList */
 void* fn_80084370(u32 size);    /* operator new */
 void dtor_80084580(void* ptr);  /* operator delete */
 

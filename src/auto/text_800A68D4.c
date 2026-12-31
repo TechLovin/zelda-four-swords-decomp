@@ -281,15 +281,66 @@ typedef struct J2DIndTexOrder {
     /* 0x1 */ u8 mTexMapID;
 } J2DIndTexOrder;
 
+#pragma cplusplus on
 typedef struct J2DIndTexMtx {
     /* 0x00 */ f32 mMtx[2][3];
     /* 0x18 */ s8 mScaleExp;
+
+    J2DIndTexMtx& operator=(const J2DIndTexMtx& other) {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 3; j++) {
+                mMtx[i][j] = other.mMtx[i][j];
+            }
+        }
+        mScaleExp = other.mScaleExp;
+        return *this;
+    }
 } J2DIndTexMtx;
 
 typedef struct J2DIndTexCoordScale {
     /* 0x0 */ u8 mScaleS;
     /* 0x1 */ u8 mScaleT;
+
+    J2DIndTexCoordScale& operator=(const J2DIndTexCoordScale& other) {
+        mScaleS = other.mScaleS;
+        mScaleT = other.mScaleT;
+        return *this;
+    }
 } J2DIndTexCoordScale;
+
+/* JUtility::TColor */
+struct JUTColor : public J2DGXColor {
+    JUTColor(J2DGXColor color) { set(color.r, color.g, color.b, color.a); }
+
+    void set(u8 cR, u8 cG, u8 cB, u8 cA) {
+        r = cR;
+        g = cG;
+        b = cB;
+        a = cA;
+    }
+};
+
+typedef struct J2DMaterialInitData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mMatColorIdx[2];
+    /* 0x0C */ u8 unk_0x0C[0x4A - 0x0C];
+    /* 0x4A */ u16 mTevKColorIdx[4];
+    /* 0x52 */ u8 unk_0x52[0xE8 - 0x52];
+} J2DMaterialInitData; // size 0xE8
+
+typedef struct J2DMaterialFactory {
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ J2DMaterialInitData* mpMaterialInitData;
+    /* 0x08 */ u16* mpMaterialID;
+    /* 0x0C */ u8 unk_0x0C[0x4];
+    /* 0x10 */ J2DGXColor* mpMatColor;
+    /* 0x14 */ u8 unk_0x14[0x3C - 0x14];
+    /* 0x3C */ J2DGXColor* mpTevKColor;
+} J2DMaterialFactory;
+
+extern "C" const J2DIndTexMtx lbl_80463234;        /* j2dDefaultIndTexMtxInfo */
+extern "C" const J2DIndTexCoordScale lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
+#pragma cplusplus reset
 
 typedef struct J2DIndBlockFull {
     /* 0x00 */ void* vtable;

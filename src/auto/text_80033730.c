@@ -9,6 +9,30 @@ extern void fn_800367D8(void* track, u32 base, u32 offset);
 extern void fn_8003688C(void* track);
 extern void fn_80036BD4(void* track, u32 index);
 extern u8 fn_800360E8(void* obj);
+
+/* JSystem's JASTrackPort */
+typedef struct JASTrackPort {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 unk_0x02;
+    /* 0x04 */ u16 mValues[16];
+} JASTrackPort; /* size: 0x24 */
+
+/* JSystem's JASTrack */
+typedef struct JASTrack {
+    /* 0x000 */ u8 unk_0x000[0x40];
+    /* 0x040 */ s32 unk_0x040;
+    /* 0x044 */ u8 unk_0x044[0x18];
+    /* 0x05C */ JASTrackPort mPort;
+    /* 0x080 */ u16 mRegisters[0x58]; /* register block written by fn_80033098; real length unknown */
+    /* 0x130 */ struct JASTrack* mChildren[16];
+} JASTrack; /* incomplete: the full size is 0x250 */
+
+extern u8 fn_80039A44(JASTrackPort* port, u32 index);
+extern void fn_80033098(u16* registers, s32 index, u32 value);
+extern u16 fn_80038128(JASTrack* track, u32 index);
+extern void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value);
+extern s32 fn_8003611C(JASTrack* track);
+
 s32 fn_80033BAC(s32 unused, u32* obj, u32* args) {
     u32 offset = args[1];
     void* child = fn_80036CA8(obj, args[0]);

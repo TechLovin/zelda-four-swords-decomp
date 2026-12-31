@@ -1237,6 +1237,23 @@ extern void fn_80063F80(TRKBuffer* buffer);              // TRKTargetAddStopInfo
 extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
 extern s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length); // TRKAppendBuffer_ui8
 extern TRKBuffer* TRKGetBuffer(s32 bufferId);
+
+// Debugger's state (field names inferred)
+typedef struct TRKState {
+    /* 0x00 */ u32 gpr[32];
+    /* 0x80 */ u32 lr;
+    /* 0x84 */ u32 ctr;
+    /* 0x88 */ u32 xer;
+    /* 0x8C */ u32 msr;
+    /* 0x90 */ u32 dar;
+    /* 0x94 */ u32 dsisr;
+    /* 0x98 */ BOOL stopped;
+    /* 0x9C */ BOOL inputActivated;
+    /* 0xA0 */ void* inputPendingPtr;
+} TRKState; // size 0xA4
+
+extern TRKState gTRKState;
+
 extern BOOL TRKTargetStopped(void);
 extern s32 TRKTargetContinue(void);
 extern void TRKTargetSetStopped(BOOL stopped);

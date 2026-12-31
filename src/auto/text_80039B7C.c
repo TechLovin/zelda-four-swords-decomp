@@ -1,2 +1,32 @@
 /* Functions from 0x80039B7C to 0x8003AD90, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct Unk8053A29CEntry {
+    /* 0x00 */ u8 unk_0x00[0x64];
+    /* 0x64 */ s32 unk_0x64;
+    /* 0x68 */ s32 unk_0x68;
+} Unk8053A29CEntry; // size 0x6C
+
+typedef struct Unk8053A29C {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ Unk8053A29CEntry unk_0x14[1];
+} Unk8053A29C;
+
+typedef struct UnkNode {
+    /* 0x00 */ u8 unk_0x00[0x30];
+    /* 0x30 */ struct UnkNode* unk_0x30;
+} UnkNode;
+
+typedef struct UnkNodeOwner {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ UnkNode* unk_0x0C;
+} UnkNodeOwner;
+
+extern void* lbl_80495408[];
+extern Unk8053A29C* lbl_8053A29C;
+
+void* fn_8003A528(void* self, s16 flag);
+void dtor_80084580(void* ptr);
+void fn_8003D7F4(UnkNode* node, s32 arg1, s32 arg2);
+void fn_8003E818(UnkNode* node, s32 arg1);
+

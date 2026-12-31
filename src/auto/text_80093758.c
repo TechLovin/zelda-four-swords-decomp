@@ -395,6 +395,13 @@ static inline JSUPaneTree* JSUPaneTree_ct(JSUPaneTree* self, J2DPane* owner) {
     return self;
 }
 
+/* Constructs the pane's tree node, with the pane as its object */
+static inline void J2DPane_initTree(J2DPane* self) {
+    JSUPaneTree* tree = &self->mPaneTree;
+    tree->JSUPtrList::init();
+    tree->JSUPtrLink::init(self);
+}
+
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {

@@ -752,6 +752,7 @@ JUTErrorHandler fn_8008C484(JUTErrorHandler callback) {
     return previous;
 }
 
+#pragma dont_inline on
 void fn_8008C494(const char* path) {
     JSUPtrLink* link;
     JUTMapFile* mapFile;
@@ -771,7 +772,7 @@ void fn_8008C494(const char* path) {
     }
     fn_80086F58(&lbl_8052E894, &mapFile->mLink);
 }
-
+#pragma dont_inline reset
 BOOL fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
                  u32 lineLength, u8 print, u8 beginWithNewline) {
     if (mapPath != NULL) {

@@ -13,3 +13,29 @@ typedef struct UnkEntry_80504A38 {
 
 extern UnkEntry_80504A38 lbl_80504A38[4][16];
 extern UnkEntry_80504A38 lbl_80505438[4][40];
+
+void fn_80308D0C(void) {
+    s32 i;
+    u32 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 16; j++) {
+            lbl_80504A38[i][j].unk_0x24 = 0;
+            lbl_80504A38[i][j].unk_0x25 = 0;
+            lbl_80504A38[i][j].unk_0x00 = 0;
+            lbl_80504A38[i][j].unk_0x04 = -1;
+        }
+        for (j = 0; j < 40; j++) {
+            lbl_80505438[i][j].unk_0x24 = 0;
+            lbl_80505438[i][j].unk_0x25 = 0;
+            lbl_80505438[i][j].unk_0x00 = 0;
+            lbl_80505438[i][j].unk_0x04 = -1;
+            lbl_80505438[i][j].unk_0x0C = -1;
+        }
+    }
+}
+
+void fn_80308E90(void) {
+    fn_80308D0C();
+}
+

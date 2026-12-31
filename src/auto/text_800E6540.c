@@ -403,12 +403,20 @@ static inline u32 JPABaseShape_getClrLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mClrAnmRndmMask;
 }
 
+/* GXColor's member by member copy */
+static inline void GXColor_copy(GXColor* dst, const GXColor* src) {
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
+}
+
 static inline void JPABaseShape_getPrmClr(const JPABaseShape* self, s16 idx, GXColor* dst) {
-    *dst = self->mPrmClrAnmTbl[idx];
+    GXColor_copy(dst, &self->mPrmClrAnmTbl[idx]);
 }
 
 static inline void JPABaseShape_getEnvClr(const JPABaseShape* self, s16 idx, GXColor* dst) {
-    *dst = self->mEnvClrAnmTbl[idx];
+    GXColor_copy(dst, &self->mEnvClrAnmTbl[idx]);
 }
 
 static inline u8 JPABaseShape_getTexIdx(const JPABaseShape* self) {

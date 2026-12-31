@@ -83,6 +83,55 @@ BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stac
 void* fn_8042E5FC(void* param); // VideoDecoder
 void* fn_8042E624(void* param); // VideoDecoderForOnMemory
 
+#define MOVIE_OPEN_STACK_SIZE 0x1000
+
+/* Opens the movie file on its own thread (name inferred); lbl_8053AE7C is its only instance. */
+typedef struct MovieOpenThread {
+    /* 0x0000 */ void* vtable;
+    /* 0x0004 */ BOOL mThreadCreated;
+    /* 0x0008 */ u8 unk_0x0008[0xD8];
+    /* 0x00E0 */ OSThread mThread;
+    /* 0x03F8 */ u8 mStack[MOVIE_OPEN_STACK_SIZE];
+} MovieOpenThread; // the original may be larger
+
+extern const char* lbl_8053AEB4; // path of the movie to open
+extern u8 lbl_8053AEBC;          // set when the movie couldn't be opened
+
+BOOL fn_80045220(OSThread* thread);                      // OSIsThreadTerminated
+s32 fn_80045D44(OSThread* thread);                       // OSResumeThread
+u8 fn_80429454(const char* fileName, u8 onMemory);       // THPPlayerOpen
+void* fn_8042E250(void* param);                          // calls fn_804285F4 on lbl_8053AE7C
+
+/* Has the thread finished? */
+BOOL fn_8042852C(MovieOpenThread* self) {
+    return fn_80045220(&self->mThread) != FALSE;
+}
+
+/* Start the thread */
+void fn_8042855C(MovieOpenThread* self) {
+    if (self->mThreadCreated) {
+        fn_80045D44(&self->mThread);
+    }
+}
+
+/* Create the thread */
+BOOL fn_8042858C(MovieOpenThread* self, s32 priority) {
+    if (!fn_8004581C(&self->mThread, fn_8042E250, NULL, self->mStack + sizeof(self->mStack), sizeof(self->mStack),
+                     priority, 1)) {
+        return FALSE;
+    }
+    self->mThreadCreated = TRUE;
+    return TRUE;
+}
+
+/* Thread body */
+void* fn_804285F4(MovieOpenThread* self, void* param) {
+    if (!fn_80429454(lbl_8053AEB4, FALSE)) {
+        lbl_8053AEBC = TRUE;
+    }
+    return NULL;
+}
+
 void fn_80429DE0(void) {
 
 }

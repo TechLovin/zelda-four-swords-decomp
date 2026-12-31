@@ -162,6 +162,23 @@ private:
 
 struct TTrackList;
 extern "C" void fn_80039154(TTrackList* list, JASTrack* track);
+
+struct JASGenericMemPool;
+extern "C" JASGenericMemPool lbl_804B21AC;                                 /* TChannelMgr's memory pool */
+extern "C" JASGenericMemPool lbl_804B21BC;                                 /* JASTrack's memory pool */
+extern "C" void fn_80028AD8(JASGenericMemPool* pool, void* ptr, u32 size); /* JASGenericMemPool::free */
+
+/* TChannelMgr::operator delete */
+static inline void freeChannelMgr(TChannelMgr* mgr) {
+    JASCriticalSection cs;
+    fn_80028AD8(&lbl_804B21AC, mgr, sizeof(TChannelMgr));
+}
+
+/* JASTrack::operator delete */
+static inline void freeTrack(JASTrack* track) {
+    JASCriticalSection cs;
+    fn_80028AD8(&lbl_804B21BC, track, sizeof(JASTrack));
+}
 #pragma cplusplus reset
 
 extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */

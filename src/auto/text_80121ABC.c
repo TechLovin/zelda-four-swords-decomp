@@ -84,7 +84,14 @@ static inline UnkActor_80121ABC* getActor(s32 id) {
     return (UnkActor_80121ABC*)fn_801F666C(fn_801F856C(), id);
 }
 
+static inline s32 createActor(UnkStruct_80121ABC* self, s32 index, Vec3f* pos) {
+    self->ids[index] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, pos, 0, -1, -1);
+    return self->ids[index];
+}
+
 void fn_80121ABC(UnkStruct_80121ABC* self) {
+    s32 i;
+
     lbl_8053AAA0 = 0;
     self->unkVirtual_0x7C();
     if (self->unk_0x332 != 0) {
@@ -92,13 +99,14 @@ void fn_80121ABC(UnkStruct_80121ABC* self) {
 
         Vec3f_copy(&pos, &self->mPos);
         pos.x -= lbl_8053C9BC;
-        for (s32 i = 0; i < self->count; i++) {
+        for (i = 0; i < self->count; i++) {
             pos.x += lbl_8053C9B0;
             self->ids[i] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &pos, 0, -1, -1);
-            if (self->ids[i] < 0) {
+            s32 id = self->ids[i];
+            if (id < 0) {
                 break;
             }
-            UnkActor_80121ABC* actor = getActor(self->ids[i]);
+            UnkActor_80121ABC* actor = getActor(id);
             if (actor != NULL) {
                 actor->unk_0x11D = 0;
             }

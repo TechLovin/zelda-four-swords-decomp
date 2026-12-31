@@ -334,11 +334,17 @@ static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
     return NULL;
 }
 
+#pragma cplusplus on
+/* JUTVideo's virtual destructor */
+class JUTVideoInterface {
+public:
+    /* 0x08 */ virtual ~JUTVideoInterface();
+};
+
 static inline void JUTVideo_delete(JUTVideo* self) {
-    if (self != NULL) {
-        self->vtable->dtor(self, 1);
-    }
+    delete (JUTVideoInterface*)self;
 }
+#pragma cplusplus reset
 
 static inline u16 JUTVideo_getFbWidth(const JUTVideo* self) {
     return self->mRenderObj->fbWidth;

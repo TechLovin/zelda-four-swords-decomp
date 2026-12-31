@@ -38,8 +38,10 @@ struct J3DModel : public J3DModelVirtual {
     /* 0x24 */ Mtx mBaseTransformMtx;
 }; /* the rest isn't needed here */
 
-extern "C" void fn_8013ABCC(J3DModel* model, const Vec& scale, const Mtx mtx) {
-    model->setBaseScale(scale);
+extern "C" void fn_8013ABCC(J3DModel* __restrict model, const Vec* __restrict scale, const Mtx mtx) {
+    model->mBaseScale.x = scale->x;
+    model->mBaseScale.y = scale->y;
+    model->mBaseScale.z = scale->z;
     model->setBaseTRMtx(mtx);
     model->calc();
     model->entry();

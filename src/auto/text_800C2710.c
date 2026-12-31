@@ -109,7 +109,12 @@ typedef struct J3DMaterialFactory {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ void* unk_0xC;
     /* 0x10 */ GXColor* mpMatColor;
-    /* 0x14 */ void* unk_0x14[0x14];
+    /* 0x14 */ u8* mpColorChanNum;
+    /* 0x18 */ void* mpColorChanInfo;
+    /* 0x1C */ GXColor* mpAmbColor;
+    /* 0x20 */ void* mpLightInfo;
+    /* 0x24 */ u8* mpTexGenNum;
+    /* 0x28 */ void* unk_0x28[0xF];
     /* 0x64 */ struct J3DBlendInfo* mpBlendInfo;
     /* 0x68 */ struct J3DZModeInfo* mpZModeInfo;
     /* 0x6C */ u8* mpZCompLoc;

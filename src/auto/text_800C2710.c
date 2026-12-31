@@ -241,6 +241,27 @@ static inline void GDWrite_u32(u32 data) {
     GDWrite_u8(data & 0xFF);
 }
 
+static inline void GDWrite_u16(u16 data) {
+    GDWrite_u8((data >> 8) & 0xFF);
+    GDWrite_u8(data & 0xFF);
+}
+
+void fn_800711D4(void); /* GDOverflowed */
+
+static inline void GDOverflowCheck(u32 size) {
+    if (lbl_8053A760->ptr + size > lbl_8053A760->top) {
+        fn_800711D4();
+    }
+}
+
+static inline void GDWriteXFCmdHdr(u16 addr, u8 len) {
+    GDWrite_u8(0x10);
+    GDWrite_u16(len - 1);
+    GDWrite_u16(addr);
+}
+
+extern u32 lbl_80539E10; /* the size of the two material colors' display list, 0xD */
+
 static inline void GDWriteBPCmd(u32 regval) {
     GDWrite_u8(0x61);
     GDWrite_u32(regval);

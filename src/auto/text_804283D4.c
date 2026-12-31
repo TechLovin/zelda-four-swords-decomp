@@ -868,14 +868,16 @@ void* fn_8042E6E4(void* param) {
     return fn_8042AE74(lbl_8053AE7C, param);
 }
 
-void fn_8042B084(void* self, s32 arg1);
-void fn_8042E70C(s32 arg0) {
-    fn_8042B084(lbl_8053AE7C, arg0);
+void fn_8042B084(MovieOpenThread* self, OSMessage readBuffer);
+/* PushReadedBuffer */
+void fn_8042E70C(THPReadBuffer* readBuffer) {
+    fn_8042B084(lbl_8053AE7C, readBuffer);
 }
 
-void fn_8042B054(void* arg0);
-void fn_8042E734(void) {
-    fn_8042B054(lbl_8053AE7C);
+OSMessage fn_8042B054(MovieOpenThread* self);
+/* PopFreeReadBuffer */
+THPReadBuffer* fn_8042E734(void) {
+    return fn_8042B054(lbl_8053AE7C);
 }
 
 static Queue lbl_80529DEC;

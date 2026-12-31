@@ -80,7 +80,6 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
-    JSUPaneTree(J2DPane* owner) : JSUPtrList(), JSUPtrLink(owner) {}
     void init(J2DPane* owner) {
         JSUPtrList::init();
         JSUPtrLink::init(owner);
@@ -688,8 +687,11 @@ extern "C" void fn_80094A1C(J2DPane* self) {
 #pragma use_lmw_stmw on
 /* J2DPane::J2DPane(J2DPane*, bool, u64, const TBox2&) */
 extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
+    JSUPaneTree* tree = &self->mPaneTree;
+
     *(void**)self = lbl_80499590;
-    self->mPaneTree.init(self);
+    fn_80086F44(tree);
+    tree->JSUPtrLink::init(self);
     self->mTransform = 0;
     fn_80094B2C(self, parent, visible, tag, bounds);
     return self;
@@ -698,22 +700,22 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
     *(void**)self = lbl_80499590;
-    JSUPaneTree* tree = &self->mPaneTree;
-    fn_80086F44(tree);
-    tree->JSUPtrLink::init(self);
+    JSUPaneTree_ct(&self->mPaneTree, self);
     self->mTransform = 0;
     fn_80094CC4(self, tag, bounds);
     return self;
 }
 #pragma cplusplus on
-extern "C" void fn_80094CC4(J2DPane* self, u64 tag, const TBox2& bounds) {
+extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __restrict bounds) {
     self->mKind = 'PAN1';
     self->mVisible = true;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    self->mBounds.set(bounds.i.x, bounds.i.y, bounds.f.x, bounds.f.y);
+    self->mBounds.i.set(bounds.i.x, bounds.i.y);
+    self->mBounds.f.set(bounds.f.x, bounds.f.y);
     self->unk_0x04 = 0xFFFF;
     self->mRotateX = 0.0f;
     self->mRotateY = 0.0f;

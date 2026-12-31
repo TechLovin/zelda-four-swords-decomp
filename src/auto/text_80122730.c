@@ -23,3 +23,29 @@ extern const f32 lbl_8053C9B4;
 
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
+
+void fn_80122730(UnkActor* self, s32 direction, u8 useAltAnim, u8 delayed) {
+    if (direction < 0) {
+        return;
+    }
+
+    if (delayed) {
+        self->unk_0x374++;
+        if (self->unk_0x374 >= 10) {
+            self->unk_0x374 = 10;
+        }
+        if (self->unk_0x374 < 10) {
+            return;
+        }
+        self->unk_0x374 = 0;
+    }
+
+    self->unk_0x98 = direction;
+    if (useAltAnim) {
+        direction += 5;
+    }
+    if (direction != self->mAnim.unk_0x8) {
+        fn_801D22DC(&self->mAnim, direction, 2, 0);
+        fn_801D1F14(&self->mAnim, lbl_8053C9B4);
+    }
+}

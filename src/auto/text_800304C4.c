@@ -67,10 +67,6 @@ typedef struct JASDrumSet {
 extern u8 lbl_80491A50[]; /* JASDrumSet vtable */
 extern u8 lbl_804919BC[]; /* JASInst vtable */
 
-extern const f32 lbl_8053B1B0; /* 1.0f */
-extern const f32 lbl_8053B1B4; /* 0.0f */
-extern const f32 lbl_8053B1B8; /* 0.5f */
-
 /* fn_80030570's static locals */
 extern JASOscillatorData lbl_804B2880;
 extern JASOscillatorData* lbl_8053A350; /* &lbl_804B2880 */

@@ -12,3 +12,11 @@ typedef struct UnkClass_8035E394 {
 } UnkClass_8035E394;
 
 void fn_8035C1C4(UnkClass_8035E394* self, s32 arg1, s32 arg2);
+
+void fn_8035E394(UnkClass_8035E394* self) {
+    if (self->unk_0x238 != 0) {
+        self->unk_0x230 = 1;
+        fn_8035C1C4(self, 0, 0x274);
+        self->unk_0x238 = 0;
+    }
+}

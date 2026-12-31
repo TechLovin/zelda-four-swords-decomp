@@ -76,6 +76,10 @@ void fn_80086580(void) {
 
 }
 
+s32 fn_80086654(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x80);
+}
+
 /* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
 #pragma cplusplus on
 class JSURandomInputStream {

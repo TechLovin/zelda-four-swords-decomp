@@ -13,3 +13,10 @@ extern UnkStruct_8053AD78* lbl_8053AD78;
 
 void fn_80391678(void* self);
 
+void fn_8038D454(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_80391678(lbl_8053AD78->unk_0x114[i]);
+    }
+}

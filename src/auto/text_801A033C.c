@@ -85,3 +85,66 @@ extern const f32 lbl_8053E4E8;
 
 void fn_801A033C(UnkActor* self);
 }
+
+void fn_801A033C(UnkActor* self) {
+    self->unk_0x60 = lbl_8053E4E0;
+    self->unk_0x64 = lbl_8053E4E0;
+    self->unk_0x68 = lbl_8053E4B4;
+    self->unk_0x6C = lbl_8053E4B4;
+    self->unk_0x80 = lbl_8053E4E0;
+    self->unk_0x84 = lbl_8053E4E0;
+    self->unk_0x88 = lbl_8053E4B4;
+    self->unk_0x8C = lbl_8053E4B4;
+    self->unk_0x70 = lbl_8053E4E4;
+    self->unk_0x74 = lbl_8053E4E4;
+    self->unk_0x78 = lbl_8053E47C;
+    self->unk_0x7C = lbl_8053E47C;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->mDirection = 2;
+    self->unk_0x264 = 0;
+    self->unk_0x290 = lbl_8053E460;
+    self->unk_0x294 = lbl_8053E464;
+    self->unk_0x298 = lbl_8053E4E8;
+    self->unk_0x28C = 0;
+    self->unk_0x2A0 = self->unk_0x2A4 = self->unk_0x2A8 = lbl_8053E464;
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_8053E464;
+    self->unk_0x29C = self->unk_0x10;
+    self->unk_0x268 = self->mParams & 0xF;
+
+    switch (self->unk_0x268) {
+        case 0:
+            for (s32 i = 0; i < 4; i++) {
+                lbl_8053ABB8[i] = 0;
+                lbl_804C6330[i] = 0;
+            }
+            self->unk_0xB0 = 0x0A040004;
+            if (self->unkVirtual_0x34()) {
+                self->mState = 6;
+            } else {
+                self->mState = 0;
+            }
+            break;
+        case 1:
+        case 2:
+            self->mState = 9;
+            break;
+        case 3:
+            self->unk_0x108 = 10000;
+            self->unk_0xB0 = 15;
+            self->mState = 14;
+            break;
+        case 4:
+            self->mState = 11;
+            break;
+    }
+}

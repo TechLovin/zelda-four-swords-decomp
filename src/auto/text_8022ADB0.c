@@ -19,6 +19,55 @@ typedef struct UnkPlayerManager {
 
 extern UnkPlayerManager* lbl_8053AC90;
 
+static inline u8 getUnk6C(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x6C;
+}
+
+static inline u8 getUnk6D(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x6D;
+}
+
+static inline u8 getUnk6E(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x6E;
+}
+
+static inline u8 getUnk6F(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x6F;
+}
+
+static inline u8 getUnk70(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x70;
+}
+
+static inline u8 getUnk71(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x71;
+}
+
+static inline u8 getUnk72(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x72;
+}
+
 u8 fn_8022ADB0(void) {
     if (lbl_8053AC90 == NULL) {
         return 0;

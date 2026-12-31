@@ -1794,9 +1794,6 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {
     u32 i;

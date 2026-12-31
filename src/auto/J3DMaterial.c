@@ -117,6 +117,13 @@ static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc
     return reg;
 }
 
+#pragma cplusplus on
+static inline void setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo& info) {
+    u32 ambSrc = info.mAmbSrc == 0xFFFF ? 0 : info.mAmbSrc;
+    self->mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, ambSrc, info.mDiffuseFn, info.mAttnFn);
+}
+#pragma cplusplus reset
+
 /* J3DColorChan::setColorChanInfo */
 static inline void J3DColorChan_setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo* info) {
     u32 ambSrc = info->mAmbSrc;
@@ -408,10 +415,7 @@ HandlerTable* fn_800BDC0C(HandlerTable* self, s16 shouldDelete) {
 }
 
 J3DColorChan* fn_800BDC68(J3DColorChan* self) {
-    const J3DColorChanInfo* info = &lbl_8053BBD8;
-    u32 ambSrc = info->mAmbSrc;
-    ambSrc = ambSrc == 0xFFFF ? 0 : ambSrc;
-    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
+    J3DColorChan_setColorChanInfo(self, &lbl_8053BBD8);
     return self;
 }
 

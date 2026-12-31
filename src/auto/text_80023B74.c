@@ -170,10 +170,15 @@ JASTrack* fn_80036188(JASTrack* self);                     /* JASTrack::JASTrack
 BOOL fn_80036BA8(JASTrack* self, s32 index, JASTrack* child); /* JASTrack::connectChild */
 }
 
+/* JASMemPool::alloc, with interrupts disabled */
+static inline void* JASMemPool_alloc(JASGenericMemPool* pool, u32 size) {
+    JASCriticalSection cs;
+    return fn_80028A8C(pool, size);
+}
+
 /* JASTrack::operator new */
 static inline void* JASTrack_alloc() {
-    JASCriticalSection cs;
-    return fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
+    return JASMemPool_alloc(&lbl_804B21BC, sizeof(JASTrack));
 }
 
 /* the constructor call of new JASTrack */

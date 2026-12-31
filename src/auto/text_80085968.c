@@ -873,7 +873,9 @@ void fn_80087ABC(void) {
 
 /* JSystem's JUtility. */
 typedef struct JKRHeap JKRHeap;
+#pragma cplusplus on
 typedef struct JUTFont JUTFont;
+#pragma cplusplus reset
 
 typedef struct JUTConsole {
     /* 0x00 */ void* vtable;

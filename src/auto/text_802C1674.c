@@ -52,9 +52,11 @@ static inline u32 getParams(const UnkStruct_802C1674* self) {
 }
 
 static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
-    Vec2f entryKey = *key;
-    Vec2f entryPos = *pos;
+    Vec2f entryPos;
+    Vec2f entryKey;
 
+    entryKey = *key;
+    entryPos = *pos;
     fn_802D6D70(fn_802D6A9C(), &entryPos, &entryKey, params, id);
 }
 
@@ -81,25 +83,17 @@ static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
 }
 
 void fn_802C1674(UnkStruct_802C1674* self) {
-    if (self->unk_0x240 == 4 && self->unk_0xC4 == 0) {
-        if (self->unk_0x2AF == 0) {
-            return;
-        }
-    } else {
-        return;
-    }
-
-    if (self->unk_0x2A8 != 0xFFFF) {
+    if (canAddEntry(self) && self->unk_0x2A8 != 0xFFFF) {
         Vec2f pos;
         Vec2f key;
-        u32 params = packParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
+        u32 params = getParams(self);
         u32 id = self->unk_0x238;
 
         key.x = self->unk_0x230;
         key.y = self->unk_0x234;
         pos.x = self->mPosX;
         pos.y = self->mPosY;
-        addEntryKey(key, pos, params, id);
+        addEntryCopy(&pos, &key, params, id);
         self->unk_0x2A8 = 0xFFFF;
         self->unk_0x2AF = 0;
     }

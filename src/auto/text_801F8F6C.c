@@ -58,3 +58,30 @@ void fn_800845A4(void* ptr);   /* operator delete[] */
 void fn_8008383C(JKRHeap* heap); /* virtual call, probably JKRHeap::freeAll */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_801F8F6C* fn_801F8F6C(UnkStruct_801F8F6C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A5800;
+        delete self->unk_0x200C;
+        for (s32 i = 0x3FF; i >= 0; i--) {
+            delete self->unk_0x100C[i];
+        }
+        for (s32 i = 0x3FF; i >= 0; i--) {
+            if (self->mActors[i] != 0) {
+                delete self->mActors[i];
+                self->mActors[i] = 0;
+            }
+        }
+        fn_800845A4(self->rowKeys);
+        fn_800845A4(self->unk_0x3050);
+        fn_800845A4(self->columnKeys);
+        fn_800845A4(self->values);
+        fn_8008383C(self->mHeap);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

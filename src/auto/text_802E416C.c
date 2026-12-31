@@ -21,3 +21,11 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802E416C(UnkActor* self) {
+    self->unk_0x234 = self->unk_0x90 & 0xFFF;
+    self->unk_0x238 = (self->unk_0x90 >> 24) & 7;
+    self->unk_0x23C = (self->unk_0x90 >> 23) & 1;
+    self->unkVirtual_0x14();
+}
+#pragma cplusplus reset

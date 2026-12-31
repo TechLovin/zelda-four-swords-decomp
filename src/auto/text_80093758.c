@@ -593,6 +593,14 @@ void fn_80096B7C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80096B84(J2DPane* self) {
+    if (self->mTransform != 0) {
+        self->animationTransform(self->mTransform);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80096CD8(J2DPane* self, J2DAnmVisibilityFull* anm) {
     self->setVisibileAnimation(anm);
     for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {

@@ -129,6 +129,26 @@ CMemBlock* fn_80082CF4(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 gro
 /* JKRExpHeap::CMemBlock::allocBack */
 CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2);
 
+void fn_80043568(void* mutex);                            /* OSLockMutex */
+void fn_80043644(void* mutex);                            /* OSUnlockMutex */
+s32 fn_80083A68(JKRHeap* heap);                           /* JKRHeap::getTotalFreeSize */
+void fn_80082448(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::recycleFreeBlock */
+
+/* JKRExpHeap::getUsedSize */
+static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
+    CMemBlock* block;
+    u32 size = 0;
+
+    fn_80043568(self->mMutex);
+    for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
+        if (block->mGroupId == groupId) {
+            size += block->mSize + sizeof(CMemBlock);
+        }
+    }
+    fn_80043644(self->mMutex);
+    return size;
+}
+
 static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }

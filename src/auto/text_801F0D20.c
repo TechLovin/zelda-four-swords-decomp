@@ -29,3 +29,30 @@ void fn_803037D4(s32 index, u32 value);
 u8 fn_8030381C(s32 index);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+void fn_801F0D20(UnkActor* self, u32 soundId) {
+    if (soundId == 3 || soundId == 0x42) {
+        u8 played;
+        s32 i;
+
+        if (self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos)) {
+            return;
+        }
+
+        played = FALSE;
+        for (i = 0; i < 4; i++) {
+            if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) != 0 && self->mLayer >= 8 &&
+                fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i)) {
+                if (soundId == 3) {
+                    fn_803037D4(i, 0xF);
+                } else {
+                    fn_803037D4(i, 0xE);
+                }
+                played = TRUE;
+            }
+        }
+        if (played == TRUE) {
+            return;
+        }
+    }
+    fn_80458880(lbl_8053AF80, soundId, -1);
+}

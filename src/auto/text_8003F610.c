@@ -5240,8 +5240,12 @@ void fn_8005B93C(u8 nTexGens) {
 }
 
 void fn_8005D0FC(void) {
-    GX_WRITE_BP_REG(0x550003FF);
-    GX_WRITE_BP_REG(0x560003FF);
+    u32 reg;
+
+    reg = 0x550003FF;
+    GX_WRITE_BP_REG(reg);
+    reg = 0x560003FF;
+    GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
 }
 
@@ -5264,12 +5268,43 @@ void fn_8005D160(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }
 
+void fn_8005D16C(GXLightObj* obj, u32 light) {
+    u32 addr;
+    u32 idx;
+
+    idx = (31 - __cntlzw(light)) & 7;
+    addr = idx * 0x10 + 0x600;
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = addr | 0xF0000;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = 0;
+    GXWGFifo.u32 = obj->color;
+    GXWGFifo.f32 = obj->a[0];
+    GXWGFifo.f32 = obj->a[1];
+    GXWGFifo.f32 = obj->a[2];
+    GXWGFifo.f32 = obj->k[0];
+    GXWGFifo.f32 = obj->k[1];
+    GXWGFifo.f32 = obj->k[2];
+    GXWGFifo.f32 = obj->lpos[0];
+    GXWGFifo.f32 = obj->lpos[1];
+    GXWGFifo.f32 = obj->lpos[2];
+    GXWGFifo.f32 = obj->ldir[0];
+    GXWGFifo.f32 = obj->ldir[1];
+    GXWGFifo.f32 = obj->ldir[2];
+    __GXData->bpSent = 1;
+}
+
 s32 fn_8005DAD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
 void fn_8005E988(void) {
 
+}
+
+void fn_80060AB4(void) {
+    GX_SET_CP_REG(2, 4);
 }
 
 BOOL TRKGetNextEvent(TRKEvent* event) {

@@ -262,6 +262,10 @@ extern "C" void dtor_80084580(void* ptr) {
     fn_800838F4(ptr, 0);
 }
 
+extern "C" void fn_800845A4(void* ptr) {
+    fn_800838F4(ptr, 0);
+}
+
 /* JKRHeap::TState */
 struct JKRHeapState {
     /* 0x00 */ u32 mUsedSize;

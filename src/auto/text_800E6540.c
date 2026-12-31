@@ -346,6 +346,7 @@ typedef struct JPABaseParticle {
     /* 0x78 */ u8 unk_0x78[0x4];
     /* 0x7C */ u32 mStatus;
     /* 0x80 */ s16 mAge;
+    /* 0x82 */ s16 mLifeTime;
     /* 0x84 */ f32 mTime;
     /* 0x88 */ u8 unk_0x88[0x4];
     /* 0x8C */ GXColor mPrmClr;

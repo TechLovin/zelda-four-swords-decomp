@@ -1499,10 +1499,11 @@ extern "C" JUTConsole* fn_80087DC0(u32 columns, u32 maxLines, JKRHeap* heap) {
 
 /* JUTConsole::create, in a given buffer */
 extern "C" JUTConsole* fn_80087E48(u32 columns, void* buffer, u32 bufferSize) {
+    JUTConsole* console;
     JUTConsoleManager* manager = lbl_8053A8E0;
     u32 maxLines = fn_80088060(bufferSize, columns);
-    JUTConsole* console = (JUTConsole*)buffer;
 
+    console = (JUTConsole*)buffer;
     if (console != 0) {
         console = fn_80087EE0(console, columns, maxLines, false);
     }

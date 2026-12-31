@@ -800,6 +800,9 @@ void fn_800A0CE4(J2DWindow* __restrict self, const JUTColor& __restrict color0, 
 void* fn_80094C4C(void* self, u64 tag, const TBox2* bounds);           /* J2DPane::J2DPane(u64, const TBox2&) */
 void fn_8009E904(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DTextBox::private_readStream */
 void fn_80097FE4(J2DPicture* self, const ResTIMG* img, const ResTLUT* tlut); /* J2DPicture::private_initiate */
+void fn_80097B5C(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DPicture::private_readStream */
+void fn_80098120(J2DPicture* self);                                    /* J2DPicture::initinfo */
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 void dtor_80084580(void* ptr);                                         /* operator delete */
 extern void* lbl_80499628[]; /* J2DPicture vtable */
 extern void* lbl_80499948[]; /* J2DWindow vtable */

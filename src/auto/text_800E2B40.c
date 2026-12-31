@@ -590,3 +590,9 @@ void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);
 }
 
+void fn_800E6314(OSAlarm* alarm, OSContext* context) {
+    fn_800E633C();
+    fn_8005BBD4();
+    fn_8005BD44();
+}
+

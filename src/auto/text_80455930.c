@@ -24,12 +24,6 @@ struct UnkEntry_80455A74 {
 
 // Owns 11 pictures (destructor: fn_8045589C).
 struct UnkClass_8045589C {
-    void clearEntries() {
-        for (s32 i = 0; i < 128; i++) {
-            mEntries[i].unk_0x11 = 0;
-        }
-    }
-
     /* 0x000 */ void* vtable;
     /* 0x004 */ J2DPicture* mPictures[11];
     /* 0x030 */ UnkEntry_80455A74 mEntries[128];

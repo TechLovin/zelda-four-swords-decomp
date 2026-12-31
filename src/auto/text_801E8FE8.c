@@ -48,3 +48,20 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 s32 fn_801E9B58(UnkActor* self);
+
+s32 fn_801E8FE8(UnkActor* self) {
+    if (self->unk_0x248 == 0 &&
+        self->unk_0x060.right - self->unk_0x060.left > lbl_8053F5FC &&
+        self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053F5FC &&
+        fn_801E9B58(self) >= 0) {
+        self->unk_0x230 |= 0x2000;
+        if (self->unk_0x3C0 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
+            fn_800EC240(manager, self->unk_0x3C0);
+        }
+        self->unk_0x3C0 = fn_8013CC50(self->mLayer, &self->mPos, 0x260, 0, -2, NULL, NULL, 1, lbl_8053F600);
+        self->unk_0x24C = 0;
+        self->unk_0x248 = 1;
+    }
+    return 0;
+}

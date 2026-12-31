@@ -1673,6 +1673,31 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
 
+/* J2DPictureEx::getBlackWhite */
+extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
+
+/* J2DPictureEx::getWhite */
+extern "C" JUTColor fn_800B5484(const J2DPictureEx* self) {
+    JUTColor black;
+    JUTColor white;
+
+    if (!fn_800B5184(self, &black, &white)) {
+        return JUTColor(0xFFFFFFFF);
+    }
+    return white;
+}
+
+/* J2DPictureEx::setAlpha */
+extern "C" void fn_800B54E4(J2DPictureEx* self, u8 alpha) {
+    self->mAlpha = alpha;
+    if (self->mMaterial != 0) {
+        J2DGXColor* color = &self->mMaterial->mMatColor;
+        if (color != 0) {
+            color->a = alpha;
+        }
+    }
+}
+
 /* J2DPane::setCullBack(GXCullMode) */
 extern "C" void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
 

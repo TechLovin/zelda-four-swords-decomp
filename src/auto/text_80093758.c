@@ -368,6 +368,18 @@ void fn_80095218(J2DPane* self, const J2DPane* parent);             /* J2DPane::
 void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* GXSetViewport */
 }
 
+/* JSUTree<J2DPane>::~JSUTree */
+inline void JSUPaneTree::destroy() {
+    if (this != 0) {
+        if (static_cast<JSUPtrLink*>(this) != 0) {
+            fn_80086E44(this, 0);
+        }
+        if (static_cast<JSUPtrList*>(this) != 0) {
+            fn_80086EDC(this, 0);
+        }
+    }
+}
+
 inline void J2DGrafContext::setColor(TColor color) {
     fn_8009447C(this, color, color, color, color);
 }
@@ -467,7 +479,7 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
-    fn_80093C18(TBox2(x, y, x + width, y + height), TColor(color.toUInt32()));
+    fn_80093C18(TBox2(x, y, x + width, y + height), color);
 }
 #pragma cplusplus reset
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {

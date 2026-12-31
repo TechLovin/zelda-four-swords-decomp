@@ -1295,6 +1295,24 @@ extern "C" bool fn_800A76D4(J2DTevBlock1* self, u8 count) {
     return count <= 1;
 }
 
+/* J2DTevBlock1::insertTexture(u32, JUTTexture*) */
+extern "C" bool fn_800A78C4(J2DTevBlock1* self, u32 index, JUTTexture* texture) {
+    if (self->mTexture[0] != NULL && self->mTexture[0]->mTexInfo != NULL) {
+        return false;
+    }
+    if (index != 0 || texture == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 1) {
+        dtor_80092364(self->mTexture[0], 1);
+    }
+    self->mTexture[0] = texture;
+    self->mUndeleteFlag &= 0x80;
+    self->mPalette[0] = 0;
+    self->mTexNo[0] = 0xFFFF;
+    return true;
+}
+
 extern "C" bool fn_800A7B04(J2DTevBlock1* self, u32 index, JUTTexture* texture) {
     if (index != 0) {
         return false;
@@ -4208,6 +4226,20 @@ void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     }
 }
 
+void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
+    if (screen != NULL && screen->mNameTable != NULL) {
+        u16 i;
+        for (i = 0; i < (u16)(self->mTrackNum / 3); i++) {
+            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
+            if (index != -1) {
+                self->mUpdateMaterialID[i] = index;
+            } else {
+                self->mUpdateMaterialID[i] = 0xFFFF;
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_800B931C(UnkStruct_8002C54C* self) {
@@ -4255,6 +4287,18 @@ JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx) {
     }
     fn_800B9380(self, idx, &texNo);
     return self->mTIMGPtrArray[texNo].mPalette;
+}
+
+void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible) {
+    u16 maxFrame = self->mAnmTable[index].mMaxFrame;
+
+    if (self->base.mFrame < 0.0f) {
+        *visible = self->mValues[self->mAnmTable[index].mOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        *visible = self->mValues[self->mAnmTable[index].mOffset + (maxFrame - 1)];
+    } else {
+        *visible = self->mValues[self->mAnmTable[index].mOffset + (s32)self->base.mFrame];
+    }
 }
 
 /* J2DAnmTevRegKey::~J2DAnmTevRegKey() */

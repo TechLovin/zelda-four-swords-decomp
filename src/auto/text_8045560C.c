@@ -18,7 +18,7 @@ typedef struct UnkClass_8045560C {
 } UnkClass_8045560C;
 
 void fn_8045560C(UnkClass_8045560C* self) {
-    s32 i;
+    int i;
 
     for (i = 0; i < 128; i++) {
         self->mEntries[i].mActive = 0;

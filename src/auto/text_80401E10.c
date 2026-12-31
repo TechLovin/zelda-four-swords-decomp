@@ -92,3 +92,20 @@ static inline UnkCommand_80401E10* UnkCommand_ct(UnkCommand_80401E10* self, u8 m
     }
     return self;
 }
+
+UnkCommand_80401E10* fn_80401E10(const char* path, u8 mountDirection, s32 param_2) {
+    UnkCommand_80401E10* command;
+    s32 entryNum = fn_8004810C(path);
+
+    if (entryNum == -1) {
+        command = NULL;
+    } else {
+        command = UnkCommand_ct(fn_80083868(sizeof(UnkCommand_80401E10), -4, lbl_8053ADF0), mountDirection);
+        if (command != NULL) {
+            command->mEntryNum = entryNum;
+            command->unk_0x18 = param_2;
+            UnkThreadParam_add(&lbl_80529CA0, command);
+        }
+    }
+    return command;
+}

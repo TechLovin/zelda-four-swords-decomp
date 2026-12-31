@@ -747,7 +747,7 @@ static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTab
     self->mIndex = (info->mR << 6) + (info->mG << 4) + (info->mB << 2) + info->mA;
 }
 
-extern "C" const J2DIndTexMtx lbl_80463234;        /* j2dDefaultIndTexMtxInfo */
+extern "C" const J2DIndTexMtxInfo lbl_80463234;    /* j2dDefaultIndTexMtxInfo */
 extern "C" const J2DIndTexCoordScale lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
 #pragma cplusplus reset
 

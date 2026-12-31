@@ -772,7 +772,7 @@ typedef struct J2DMaterialInitData {
     /* 0x4A */ u16 mTevKColorIdx[4];
     /* 0x52 */ u8 unk_0x52[0x72 - 0x52];
     /* 0x72 */ u16 mTevOrderIdx[16];
-    /* 0x92 */ u8 unk_0x92[0x9A - 0x92];
+    /* 0x92 */ u16 mTevColorIdx[4];
     /* 0x9A */ u16 mTevStageIdx[16];
     /* 0xBA */ u8 unk_0xBA[0xDA - 0xBA];
     /* 0xDA */ u16 mTevSwapModeTableIdx[4];

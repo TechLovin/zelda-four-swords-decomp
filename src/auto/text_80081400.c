@@ -339,6 +339,24 @@ void fn_80081F48(void) {
 
 }
 
+CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2) {
+    CMemBlock* newBlock = NULL;
+
+    if (self->mSize >= size + sizeof(CMemBlock)) {
+        newBlock = (CMemBlock*)((u8*)self + self->mSize - size);
+        newBlock->mGroupId = groupId2;
+        newBlock->mFlags = flags2 | 0x80;
+        newBlock->mSize = size;
+        self->mGroupId = groupId1;
+        self->mFlags = flags1;
+        self->mSize -= size + sizeof(CMemBlock);
+    } else {
+        self->mGroupId = groupId2;
+        self->mFlags = 0x80;
+    }
+    return newBlock;
+}
+
 BOOL fn_80082F00(void* self, HeapState* a, HeapState* b) {
     BOOL result = TRUE;
     if (a->mCheckCode != b->mCheckCode) {

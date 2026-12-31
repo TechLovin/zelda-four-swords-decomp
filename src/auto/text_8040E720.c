@@ -78,11 +78,12 @@ static inline s32 updateEmitters(UnkStruct_8040E720* self) {
             self->unk_0x2C8->unkVirtual_0x14(&id);
         }
         for (i = 0; i < 3; i++) {
-            if (self->unk_0x2EC[i] != NULL) {
-                if (isEnableDeleteEmitter(self->unk_0x2EC[i])) {
+            JPABaseEmitter** emitter = &self->unk_0x2EC[i];
+            if (*emitter != NULL) {
+                if (isEnableDeleteEmitter(*emitter)) {
                     JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                    fn_800EC240(manager, self->unk_0x2EC[i]);
-                    self->unk_0x2EC[i] = 0;
+                    fn_800EC240(manager, *emitter);
+                    *emitter = 0;
                     count++;
                 }
             } else {

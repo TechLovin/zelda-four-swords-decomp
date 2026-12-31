@@ -1255,6 +1255,16 @@ extern "C" J2DPane* fn_8009D50C(J2DScreen* self, u64 tag) {
     return fn_800961C8(self, tag);
 }
 
+extern "C" J2DPane* fn_80096278(J2DPane* self, u64 tag); /* J2DPane::searchUserInfo */
+
+/* J2DScreen::searchUserInfo */
+extern "C" J2DPane* fn_8009D54C(J2DScreen* self, u64 tag) {
+    if (tag == 0) {
+        return 0;
+    }
+    return fn_80096278(self, tag);
+}
+
 extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* stream, u32 flags) {
     s32 position = stream->getPosition();
     stream->skip(4);

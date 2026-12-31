@@ -18,3 +18,15 @@ extern void* lbl_8049E500[]; /* vtable */
 
 void* dtor_8010E004(void* self, s16 flag); /* base class destructor */
 void dtor_80084580(void* ptr);
+
+UnkClass_80201384* fn_801286C0(UnkClass_80201384* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049E500;
+        self->unk_0x23C = 0;
+        dtor_8010E004(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -1067,6 +1067,17 @@ extern "C" void fn_800E9EA4(JPAEmitterWorkData* work) {
         emitter->mEmitterCallBack->draw(emitter);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E9EE0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+
+    if (emitter->mParticleCallBack != NULL) {
+        emitter->mParticleCallBack->draw(emitter, ptcl);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800E9F24(void) {

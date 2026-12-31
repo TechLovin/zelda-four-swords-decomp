@@ -381,6 +381,15 @@ extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index) {
     return used != 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
+    if (index < 0 || index >= self->mUnitCount) {
+        return;
+    }
+    ((u8*)self->mBitmap)[index / 8] |= lbl_8053B770[index & 7];
+}
+#pragma cplusplus reset
+
 extern "C" bool fn_80086890(JKRUnitHeap* self) {
     JKRHeap* heap = (JKRHeap*)self;
     bool result = heap->check();
@@ -763,6 +772,13 @@ struct TNodeLinkList {
 
     struct const_iterator {
         const_iterator(iterator iter) { mNode = iter.mNode; }
+
+        const_iterator& operator++() {
+            mNode = mNode->getNext();
+            return *this;
+        }
+        friend bool operator==(const_iterator a, const_iterator b) { return a.mNode == b.mNode; }
+        friend bool operator!=(const_iterator a, const_iterator b) { return !(a == b); }
 
         /* 0x0 */ const TLinkListNode* mNode;
     };

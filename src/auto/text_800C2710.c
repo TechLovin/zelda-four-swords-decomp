@@ -1346,10 +1346,11 @@ extern "C" void fn_800C305C(J3DModel* self) {
 }
 #pragma cplusplus reset
 
-void fn_800C33A0(J3DModel* self) {
+#pragma cplusplus on
+extern "C" void fn_800C33A0(J3DModel* self) {
     fn_800E43B4(self->mMtxBuffer);
 }
-
+#pragma cplusplus reset
 extern "C" void fn_800C33C4(J3DModel* self) {
     if (self->getModelData()->mbHasBumpArray == 1) {
         int bumpMtxIdx = 0;

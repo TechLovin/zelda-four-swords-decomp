@@ -15,3 +15,11 @@ void fn_803E45FC(UnkStruct_803E45FC* self) {
     self->unk_0x1D8 = self->unk_0x1D4;
     self->unk_0x1D4 = 1;
 }
+
+void fn_803E4610(UnkStruct_803E45FC* self) {
+    self->unk_0x1E0 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 0;
+}
+

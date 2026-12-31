@@ -109,6 +109,28 @@ typedef struct {
     void* unk_0x24;
 } UnkStruct_8053AB10;
 
+typedef struct UnkStruct_8053AAF8 {
+    u8 unk_0x00[0xB4];
+    u32 mRandomSeed;
+} UnkStruct_8053AAF8;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern const f32 lbl_8053D25C; /* 1.0f */
+
+static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
+    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+    return self->mRandomSeed;
+}
+
+static inline f32 bitsToFloat(u32 bits) {
+    return *(f32*)&bits;
+}
+
+/* random number in [0, 1) */
+static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053D25C;
+}
+
 extern SinCosEntry lbl_8052EBC0[];
 extern f32 lbl_80534C00[]; // atan table
 extern UnkStruct_8053AB10* lbl_8053AB10;

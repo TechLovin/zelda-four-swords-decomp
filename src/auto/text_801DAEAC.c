@@ -9,21 +9,48 @@ typedef struct UnkList_801DAEAC {
     /* 0x84 */ s16 unk_0x84;
 } UnkList_801DAEAC; // size 0x88
 
-void fn_801DAEAC(UnkList_801DAEAC* self, s32 value) {
+static inline void removeEntry(s32* entry, s32* count, s32 value) {
     u8 found = FALSE;
     s32 i;
 
-    for (i = 0; i < self->mCount; i++) {
+    if (*count <= 0) {
+        return;
+    }
+    for (i = 0; i < *count; i++, entry++) {
         if (!found) {
-            if (value == self->mEntries[i]) {
+            if (value == *entry) {
                 found = TRUE;
             }
         } else {
-            self->mEntries[i - 1] = self->mEntries[i];
+            entry[-1] = *entry;
         }
     }
     if (found) {
-        self->mCount--;
+        (*count)--;
+    }
+}
+
+void fn_801DAEAC(UnkList_801DAEAC* self, s32 value) {
+    s32 i;
+    u8 found = FALSE;
+    s32* entry = self->mEntries;
+    s32 count;
+
+    if (self->mCount <= 0) {
+        return;
+    }
+
+    for (i = 0; i < (count = self->mCount); i++, entry++) {
+        if (!found) {
+            if (value == *entry) {
+                found = TRUE;
+            }
+        } else {
+            entry[-1] = *entry;
+        }
+    }
+    if (found) {
+        self->mCount = count - 1;
     }
 }
 

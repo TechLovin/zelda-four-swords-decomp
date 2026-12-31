@@ -731,6 +731,71 @@ extern "C" void fn_80087AC0(void) {
     }
 }
 #pragma cplusplus reset
+
+extern u8 lbl_80499520[];
+extern u8 lbl_80499548[];
+
+void* dtor_80088628(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_80499520;
+        if (self != NULL) {
+            *self = lbl_80499548;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+void fn_80088A10(JUTConsole* self, const char* format, va_list args);
+
+/* JUTConsole::print_f */
+void fn_80088684(JUTConsole* self, const char* format, ...) {
+    va_list args;
+
+    va_start(args, format);
+    fn_80088A10(self, format, args);
+    va_end(args);
+}
+
+/* JUTConsole::print_f_va */
+void fn_80088A10(JUTConsole* self, const char* format, va_list args) {
+    char buffer[1024];
+
+    fn_8006B4E8(buffer, sizeof(buffer), format, args);
+    fn_80088710(self, buffer);
+}
+
+/* JUTConsole::diffIndex */
+static inline s32 diffIndex(const JUTConsole* self, s32 from, s32 to) {
+    s32 diff = to - from;
+
+    return diff >= 0 ? diff : diff + self->mMaxLines;
+}
+
+/* JUTConsole::scroll */
+void fn_80088A58(JUTConsole* self, s32 amount) {
+    if (amount < 0) {
+        if (amount < -diffIndex(self, self->mFirstLine, self->mViewLine)) {
+            amount = -diffIndex(self, self->mFirstLine, self->mViewLine);
+        }
+    } else if (amount > 0) {
+        if (diffIndex(self, self->mFirstLine, self->mCurrentLine) + 1U <= self->mHeight) {
+            amount = 0;
+        } else if (amount > (s32)(diffIndex(self, self->mViewLine, self->mCurrentLine) - self->mHeight + 1)) {
+            amount = diffIndex(self, self->mViewLine, self->mCurrentLine) - self->mHeight + 1;
+        }
+    }
+    self->mViewLine += amount;
+    if (self->mViewLine < 0) {
+        self->mViewLine += self->mMaxLines;
+    }
+    if (self->mViewLine >= self->mMaxLines) {
+        self->mViewLine -= self->mMaxLines;
+    }
+}
+
 /* JUTSetReportConsole */
 void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;

@@ -17,3 +17,24 @@ typedef struct UnkPlayer {
 
 s32 fn_8023DE58(s32 player);
 u8 fn_8025F448(UnkPlayer* player);
+
+void fn_80265DB0(UnkPlayer* player) {
+    if (player->unk_0x3C4 == 0x122 || (player->unk_0x3C4 >= 0xB7 && player->unk_0x3C4 < 0xBD) ||
+        player->unk_0x3B4 > 8) {
+        player->mAlpha = 0;
+    } else if (player->unk_0x3B4 == 8) {
+        player->mAlpha = 255;
+    } else if (fn_8025F448(player) && (player->unk_0xD70 < 0 || fn_8023DE58(player->unk_0xD70) != 8)) {
+        if (player->mAlpha >= 8) {
+            player->mAlpha -= 8;
+        } else {
+            player->mAlpha = 0;
+        }
+    } else {
+        if (player->mAlpha <= 255 - 8) {
+            player->mAlpha += 8;
+        } else {
+            player->mAlpha = 255;
+        }
+    }
+}

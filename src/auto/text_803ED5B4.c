@@ -16,3 +16,12 @@ typedef struct UnkStruct_803ED5B4 {
 extern void* lbl_8053AF80;
 
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+void fn_803ED5B4(UnkStruct_803ED5B4* self) {
+    if (self->unk_0x26E == 0) {
+        self->unk_0x1DC = 9;
+        self->unk_0x26E = 1;
+    }
+    self->unk_0x1B8 = 1;
+    fn_80458880(lbl_8053AF80, 11, -1);
+}

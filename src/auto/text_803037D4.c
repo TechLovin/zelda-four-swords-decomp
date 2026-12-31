@@ -8,3 +8,10 @@ extern u32 lbl_80506D38[];
 
 s32 fn_8022F340(s32 index);
 
+void fn_803037D4(s32 index, u32 value) {
+    s32 remapped = fn_8022F340(index);
+
+    if (value > lbl_80506D38[remapped]) {
+        lbl_80506D38[remapped] = value;
+    }
+}

@@ -182,6 +182,22 @@ static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 
+static inline u32 alignNext(u32 value, u32 alignment) {
+    u32 mask = ~(alignment - 1);
+    u32 end = alignment + value;
+    return mask & (end - 1);
+}
+
+/* new (memory) JKRUnitHeap(...) */
+static inline JKRUnitHeap* constructUnitHeap(void* memory, void* bitmap, void* units, u32 unitSize, u32 unitCount,
+                                             u32 size, u32 alignment, JKRHeap* parent, bool errorFlag) {
+    JKRUnitHeap* heap = (JKRUnitHeap*)memory;
+    if (heap != 0) {
+        heap = fn_80085BBC(heap, bitmap, units, unitSize, unitCount, size, alignment, parent, errorFlag);
+    }
+    return heap;
+}
+
 /* marks a run of units as used */
 static inline void markUnits(JKRUnitHeap* self, s32 index, u32 count) {
     u8* bitmap = (u8*)self->mBitmap + index / 8;
@@ -2347,13 +2363,14 @@ void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
     self->mCharColor.a = 0xFF;
 
     y = 0.257 * (s32)r + 0.504 * (s32)g + 0.098 * (s32)b + 16.0;
-    cb = -0.148 * (s32)r - 0.291 * (s32)g + 0.439 * (s32)b + 128.0;
-    cr = 0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b + 128.0;
-
     self->mCharColorY = (y & 0xFF) << 8;
+
+    cb = -0.148 * (s32)r - 0.291 * (s32)g + 0.439 * (s32)b + 128.0;
     self->mCharColorCb = cb;
     self->mCharColorCb2 = (cb >> 1) & 0x7FFF;
     self->mCharColorCb4 = (cb >> 2) & 0x3FFF;
+
+    cr = 0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b + 128.0;
     self->mCharColorCr = cr;
     self->mCharColorCr2 = (cr >> 1) & 0x7FFF;
     self->mCharColorCr4 = (cr >> 2) & 0x3FFF;

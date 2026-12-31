@@ -1156,9 +1156,6 @@ extern "C" void fn_800E4570(J3DMtxBuffer* self) {
 }
 #pragma pop
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
 void fn_800E46C0(const Mtx a, const Vec* __restrict scale, const f32 (*__restrict b)[4], Mtx ab) {
     Mtx mtx;
 

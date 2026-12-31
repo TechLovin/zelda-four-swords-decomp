@@ -3768,6 +3768,61 @@ u16 fn_800531D4(void) {
     return lbl_8053A698;
 }
 
+void fn_80054434(void* task) {
+    s32 chan;
+    CARDControl* card;
+    void* param;
+
+    for (chan = 0; chan < 2; chan++) {
+        card = &lbl_804B5BA0[chan];
+        if ((void*)card->task == task) {
+            break;
+        }
+    }
+    param = card->workArea;
+
+    fn_80051CEC(0xFF000000);
+    while (fn_80051CB4()) {
+    }
+
+    fn_80051CEC((u32)param);
+    while (fn_80051CB4()) {
+    }
+}
+
+void fn_800547C8(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    card->xferred += 512;
+    card->addr += 512;
+    card->buffer = (u8*)card->buffer + 512;
+    if (--card->repeat <= 0) {
+        goto error;
+    }
+
+    result = fn_80052DF8(chan, fn_800547C8);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->xferCallback;
+    if (callback != NULL) {
+        card->xferCallback = NULL;
+        callback(chan, result);
+    }
+}
+
 s32 fn_800548A4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback) {
     CARDControl* card;
 
@@ -4612,11 +4667,11 @@ void fn_80062D44(const u8* data, s32 length) {
 
 s32 fn_80062EFC(u32 handle, u32* ioResult) {
     CommandFileRequest request;
+    s32 error;
     s32 replyBufferId;
     s32 bufferId;
     TRKBuffer* buffer;
     TRKBuffer* replyBuffer;
-    s32 error;
 
     memset(&request, 0, sizeof(CommandFileRequest));
     request.commandID = DSMSG_CloseFile;

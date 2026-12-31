@@ -401,6 +401,10 @@ void* fn_800948E0(void* pane);
 void* fn_8009DB08(const char* name);
 void fn_8009E6DC(J2DTextBox* self, const void* font, const char* string, s16 length, s32 hBinding, s32 vBinding);
 
+static inline u16 J3DAnmVtxColorKey_getAnmTableNum(const J3DAnmVtxColorKey* self, u8 index) {
+    return self->mAnmTableNum[index];
+}
+
 static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;

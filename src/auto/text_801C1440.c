@@ -30,4 +30,4 @@ void fn_801C1440(UnkStruct_801C1440* self, s32 value) {
         }
     }
 }
-#pragma cplusplus reset
+

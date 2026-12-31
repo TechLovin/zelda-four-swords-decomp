@@ -894,6 +894,60 @@ void fn_80067DA8(__mem_pool_obj* pool, void* ptr) {
     }
 }
 
+extern const u32 lbl_8045DD38[6]; /* fix_pool_sizes */
+void fn_80067E00(__mem_pool_obj* pool, void* ptr, u32 size) {
+    u32 i = 0;
+    FixSubBlock* p;
+    FixBlock* b;
+    FixStart* fs;
+
+    while (size > lbl_8045DD38[i]) {
+        ++i;
+    }
+
+    p = (FixSubBlock*)((char*)ptr - 4);
+    b = p->block_;
+    fs = &pool->fix_start[i];
+
+    /* a full block gets room again: make it the head */
+    if (b->start_ == NULL && fs->head_ != b) {
+        if (fs->tail_ == b) {
+            fs->head_ = fs->head_->prev_;
+            fs->tail_ = fs->tail_->prev_;
+        } else {
+            b->prev_->next_ = b->next_;
+            b->next_->prev_ = b->prev_;
+            b->next_ = fs->head_;
+            b->prev_ = b->next_->prev_;
+            b->prev_->next_ = b;
+            b->next_->prev_ = b;
+            fs->head_ = b;
+        }
+    }
+
+    p->next_ = b->start_;
+    b->start_ = p;
+
+    /* nothing left in use: give the block back */
+    if (--b->n_allocated_ == 0) {
+        if (fs->head_ == b) {
+            fs->head_ = b->next_;
+        }
+        if (fs->tail_ == b) {
+            fs->tail_ = b->prev_;
+        }
+        b->prev_->next_ = b->next_;
+        b->next_->prev_ = b->prev_;
+        if (fs->head_ == b) {
+            fs->head_ = NULL;
+        }
+        if (fs->tail_ == b) {
+            fs->tail_ = NULL;
+        }
+        fn_80067F58(pool, b);
+    }
+}
+
 int fn_800681EC(void) {
     int result = 0;
     FILE* file = &__files[0];
@@ -2061,6 +2115,27 @@ BOOL fn_80074260(BOOL enable) {
     return rc;
 }
 
+extern u32 Type_80498438[4];
+extern BOOL lbl_804B9A48[4];   /* InputBufferValid */
+extern u32 lbl_804B9A58[4][2]; /* InputBuffer */
+u32 fn_80074778(s32 chan) {
+    BOOL enabled;
+    u32 sr;
+    int chanShift;
+
+    enabled = OSDisableInterrupts();
+    sr = __SIRegs[14];
+    chanShift = 8 * (3 - chan);
+    sr >>= chanShift;
+    if (sr & 8) {
+        if (!(Type_80498438[chan] & 0x80)) {
+            Type_80498438[chan] = 8;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return sr;
+}
+
 void fn_800747F4(s32 chan, u32 command) {
     __SIRegs[3 * chan] = command;
 }
@@ -2105,6 +2180,52 @@ u32 fn_80074884(u32 poll) {
     __SIRegs[12] = poll;
     OSRestoreInterrupts(enabled);
     return poll;
+}
+
+u32 fn_80074920(u32 poll) {
+    BOOL enabled;
+
+    if (poll == 0) {
+        return Si_80498424.poll;
+    }
+
+    enabled = OSDisableInterrupts();
+    poll >>= 24;
+    poll &= 0xF0;
+    poll = Si_80498424.poll & ~poll;
+    __SIRegs[12] = poll;
+    Si_80498424.poll = poll;
+    OSRestoreInterrupts(enabled);
+    return poll;
+}
+
+BOOL fn_8007498C(s32 chan) {
+    u32 sr;
+
+    sr = fn_80074778(chan);
+    if (sr & 0x20) {
+        lbl_804B9A58[chan][0] = __SIRegs[3 * chan + 1];
+        lbl_804B9A58[chan][1] = __SIRegs[3 * chan + 2];
+        lbl_804B9A48[chan] = TRUE;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_80074A60(s32 chan, void* data) {
+    BOOL rc;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    fn_8007498C(chan);
+    rc = lbl_804B9A48[chan];
+    lbl_804B9A48[chan] = FALSE;
+    if (rc) {
+        ((u32*)data)[0] = lbl_804B9A58[chan][0];
+        ((u32*)data)[1] = lbl_804B9A58[chan][1];
+    }
+    OSRestoreInterrupts(enabled);
+    return rc;
 }
 
 u32 fn_80075400(s32 chan) {

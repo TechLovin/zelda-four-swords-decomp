@@ -19,3 +19,13 @@ typedef struct UnkStruct_8053AAF8 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const u32 lbl_8046E1CC[32]; /* single-bit masks, highest bit first */
 
+BOOL fn_802D46D8(void* self, s32 arg1, u32 index, u8 set) {
+    u32 word = index / 32;
+
+    if (!set) {
+        u32 mask = lbl_8046E1CC[index % 32];
+        return (mask & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2D48[arg1][word]) != 0;
+    }
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x2D48[arg1][word] |= lbl_8046E1CC[index % 32];
+    return TRUE;
+}

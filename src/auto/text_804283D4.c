@@ -562,6 +562,10 @@ THPAudioBuffer* fn_8042E5D8(void) {
     return fn_8042A778(lbl_8053AE84);
 }
 
+void* fn_8042E5FC(void* param) {
+    return fn_8042AAA8(lbl_8053AE80, param);
+}
+
 void fn_8042AB70(void* self, s32 arg1);
 void fn_8042E64C(s32 arg0) {
     fn_8042AB70(lbl_8053AE80, arg0);

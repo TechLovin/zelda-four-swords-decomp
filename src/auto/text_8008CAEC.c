@@ -63,6 +63,11 @@ extern u32 lbl_8053A938;    /* JUTGamePad::CRumble::mEnabled */
 void fn_8004EA24(s32 chan, u32 command);  /* PADControlMotor */
 void fn_8008DF30(s32 port, u8 stopHard);  /* JUTGamePad::CRumble::stopMotor */
 
+/* JUTGamePad::CRumble::isEnabled */
+static inline BOOL CRumble_isEnabled(u32 mask) {
+    return (lbl_8053A938 & mask) != 0;
+}
+
 /* JUTGamePad::CRumble::triggerPatternedRumble */
 static inline void triggerPatternedRumble(CRumble* self, u32 length) {
     if (self->mData != NULL && self->mFrameCount != 0) {

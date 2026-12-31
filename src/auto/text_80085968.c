@@ -1423,10 +1423,10 @@ extern "C" void fn_80089428(JUTDbPrint* self, int x, int y, int length, const ch
 #pragma cplusplus reset
 
 JUTDirectFile* fn_80089510(JUTDirectFile* self) {
-    self->mSectorStart = (u8*)(((u32)self->mSectorBuffer + 31) & ~31);
     self->mLength = 0;
     self->mPos = 0;
     self->mToRead = 0;
+    self->mSectorStart = (u8*)(((u32)self->mSectorBuffer + 31) & ~31);
     self->mIsOpen = FALSE;
     return self;
 }

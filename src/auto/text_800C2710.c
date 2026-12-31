@@ -51,8 +51,13 @@ typedef struct J3DMaterialInitData {
     /* 0x006 */ u8 mZModeIdx;
     /* 0x007 */ u8 mDitherIdx;
     /* 0x008 */ u16 mMatColorIdx[2];
-    /* 0x00C */ u8 unk_0xC[0x140];
+    /* 0x00C */ u8 unk_0xC[0x13E];
+    /* 0x14A */ u16 mNBTScaleIdx;
 } J3DMaterialInitData; /* size = 0x14C */
+
+#pragma cplusplus on
+struct J3DNBTScaleInfo;
+#pragma cplusplus reset
 
 typedef struct J3DMaterialFactory {
     /* 0x00 */ u16 mMaterialNum;
@@ -60,7 +65,10 @@ typedef struct J3DMaterialFactory {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ void* unk_0xC;
     /* 0x10 */ GXColor* mpMatColor;
-    /* 0x14 */ void* unk_0x14[0x1D];
+    /* 0x14 */ void* unk_0x14[0x17];
+    /* 0x70 */ u8* mpDither;
+    /* 0x74 */ struct J3DNBTScaleInfo* mpNBTScaleInfo;
+    /* 0x78 */ void* unk_0x78[4];
 } J3DMaterialFactory; /* size = 0x88 */
 
 typedef struct J3DTevOrder {

@@ -1541,6 +1541,18 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
 
+/* J2DPane::setCullBack(GXCullMode) */
+extern "C" void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
+
+/* J2DPictureEx::setCullBack(GXCullMode) */
+extern "C" void fn_800B5504(J2DPictureEx* self, GXCullMode cullMode) {
+    self->mCullMode = cullMode;
+    if (self->mMaterial != 0) {
+        self->mMaterial->mCullMode = cullMode;
+    }
+    fn_80096578((J2DPane*)self, cullMode);
+}
+
 extern "C" void fn_800B5538(J2DPictureEx* self) {
     if (self->mMaterial != 0) {
         self->mAlpha = self->mMaterial->mMatColor.a;

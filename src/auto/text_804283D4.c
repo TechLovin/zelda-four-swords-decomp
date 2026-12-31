@@ -235,6 +235,10 @@ void* fn_804285F4(MovieOpenThread* self, void* param) {
     return NULL;
 }
 
+u8 fn_804287DC(void) {
+    return lbl_8052AAD0.mState;
+}
+
 OSMessage fn_80429850(void) {
     OSMessage textureSet;
 

@@ -186,8 +186,8 @@ extern "C" BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking) {
     fn_80043568(&dvdFile->unk_0x34);
     if (command->mStreamCommand != NULL) {
         JKRAramStreamCommand* result = fn_8007BB3C(command->mStreamCommand, isNonBlocking);
-        command->unk_0x48 = result != NULL ? 0 : -1;
-        if (isNonBlocking && result == NULL) {
+        command->unk_0x48 = result ? 0 : -1;
+        if (isNonBlocking && !result) {
             fn_80043644(&dvdFile->unk_0x34);
             return FALSE;
         }

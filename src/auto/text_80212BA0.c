@@ -6,3 +6,20 @@ typedef struct UnkList {
     /* 0x80 */ s32 mCount;
 } UnkList; /* size = 0x84 */
 
+void fn_80212BA0(UnkList* self, s32 value) {
+    u8 found = FALSE;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        if (!found) {
+            if (value == self->mEntries[i]) {
+                found = TRUE;
+            }
+        } else {
+            self->mEntries[i - 1] = self->mEntries[i];
+        }
+    }
+    if (found) {
+        self->mCount--;
+    }
+}

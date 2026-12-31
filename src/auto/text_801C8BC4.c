@@ -22,7 +22,7 @@ typedef struct UnkActor {
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x8[0x358 - 0x8];
     /* 0x358 */ UnkRoute route;
-    /* 0x4EC */ u8 unk_0x4EC[0x524 - 0x4E9];
+    /* 0x4E9 */ u8 unk_0x4E9[0x524 - 0x4E9];
     /* 0x524 */ u32 unk_0x524;
     /* 0x528 */ u8 unk_0x528[0x55D - 0x528];
     /* 0x55D */ u8 unk_0x55D;
@@ -32,3 +32,25 @@ RingIndex* fn_80214244(UnkRoute* route);
 /* Collects the indices of the entries on a layer; returns how many there are. */
 u8 fn_800FD894(RingIndex* index, s32 layer, u8* out, s32 max);
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
+
+void fn_801C8BC4(UnkActor* self, u8 arg1) {
+    if (arg1) {
+        u8 indices[0x30];
+        u8 count = fn_800FD894(fn_80214244(&self->route), self->mLayer, indices, 0x30);
+
+        if (count <= 3) {
+            self->unk_0x55D = 1;
+        } else {
+            u8 max;
+
+            self->unk_0x55D = fn_801CD664(4) + 1;
+            if (self->unk_0x524 & 0x100) {
+                self->unk_0x55D++;
+            }
+            max = count - 2;
+            self->unk_0x55D = max < self->unk_0x55D ? max : self->unk_0x55D;
+        }
+    } else {
+        self->unk_0x55D = fn_801CD664(12) + 1;
+    }
+}

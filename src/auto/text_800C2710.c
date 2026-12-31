@@ -616,16 +616,7 @@ extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
 }
 #pragma cplusplus reset
 UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
-    self->base.vtable = lbl_8049AA08;
-    self->base.mAttribute = 0;
-    self->base.unk_0x5 = 0;
-    self->base.mFrameMax = 0;
-    self->base.mFrame = 0.0f;
-    self->base.vtable = lbl_8049A96C;
-    self->unk_0xC = 0;
-    self->unk_0xE = 0;
-    self->unk_0x10 = NULL;
-    self->unk_0x14 = NULL;
+    UnkStruct_800C54B4_baseCt(self);
     self->base.vtable = lbl_8049A958;
     self->unk_0x18 = NULL;
     self->unk_0x1C = NULL;
@@ -1211,6 +1202,25 @@ extern "C" void fn_800D8D58(J3DTevBlock* self, u32 flags) {
     }
 }
 #pragma cplusplus reset
+
+void fn_800D8E14(J3DTevBlockPatched* self) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+}
+
+void fn_800D8F78(J3DTevBlockPatched* self) {
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i++) {
+        GDWriteBPCmd(self->mIndTevStage[i].mInfo | (i + 0x10) << 24);
+    }
+}
 
 #pragma cplusplus on
 extern "C" void fn_800D9020(J3DTevBlockPatched* self) {

@@ -4076,6 +4076,17 @@ void fn_800D6C40(J3DTexGenBlockBasic* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D6CEC(J3DTexGenBlock* self, u32 flags) {
+    if ((flags >> 8) & 0xF) {
+        self->diffTexMtx();
+        if (flags & 0x1000) {
+            self->diffTexGen();
+        }
+    }
+}
+#pragma cplusplus reset
+
 void fn_800D7F78(J3DTevBlockPatched* self) {
     u8* start;
     u32 i;

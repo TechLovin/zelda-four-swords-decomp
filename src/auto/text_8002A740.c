@@ -59,3 +59,6 @@ extern void* lbl_8053A2A8;
 
 s32 fn_8002A66C(void* data);
 
+void fn_8002A7F0(JASAudioThread* self) {
+    fn_800430C0(&self->mMessageQueue, (OSMessage)AUDIOMSG_STOP, OS_MESSAGE_BLOCK);
+}

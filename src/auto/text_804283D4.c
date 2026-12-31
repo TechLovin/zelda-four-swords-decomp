@@ -518,6 +518,10 @@ void fn_80428A88(void) {
     }
 }
 
+void fn_80428C38(u8 prepared) {
+    fn_80042F1C(&lbl_8052ACE0, (OSMessage)prepared, 1);
+}
+
 BOOL fn_80428C6C(void) {
     OSMessage isReady;
 

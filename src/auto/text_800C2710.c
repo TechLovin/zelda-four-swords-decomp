@@ -5415,6 +5415,29 @@ extern "C" void fn_800DBCCC(J3DColorBlockLightOff* self, J3DColorBlock* block) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+/* J3DTevBlock1::reset */
+extern "C" void fn_800DC574(J3DTevBlock1* self, J3DTevBlock* block) {
+    self->mTexNo[0] = block->getTexNo(0);
+    self->mTevOrder[0] = *block->getTevOrder(0);
+    J3DTevStage_copy(&self->mTevStage[0], block->getTevStage(0));
+    self->mIndTevStage[0] = *block->getIndTevStage(0);
+}
+
+/* J3DPEBlockFogOff::reset */
+extern "C" void fn_800DD148(J3DPEBlockFogOff* self, J3DPEBlock* block) {
+    switch (block->getType()) {
+    case 'PEFG':
+    case 'PEFL':
+        self->mAlphaComp = *block->getAlphaComp();
+        self->mBlend = *block->getBlend();
+        self->mZMode = *block->getZMode();
+        self->mZCompLoc = block->getZCompLoc();
+        break;
+    }
+}
+#pragma cplusplus reset
+
 u32 fn_800DD89C(void) {
     return 'PEFL';
 }

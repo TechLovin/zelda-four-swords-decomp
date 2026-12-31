@@ -42,7 +42,7 @@ typedef struct UnkSprite_802FF3F0 {
 typedef struct UnkSpriteDrawer_802FF3F0 {
     /* 0x0000 */ u8 pad_0x0000[0x248];
     /* 0x0248 */ u8 useScissor;
-    /* 0x024C */ UnkScissor_802FF3F0 scissor;
+    /* 0x024C */ UnkScissorBase_802FF3F0 scissor;
     /* 0x025C */ u8 pad_0x025C[0xC220 - 0x25C];
     /* 0xC220 */ UnkSprite_802FF3F0 sprites[32];
     /* 0xD320 */ s32 spriteCount;

@@ -68,3 +68,30 @@ void fn_801F5938(UnkActor* self);
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80106EE0(UnkActor* self) {
+    fn_801F5938(self);
+    self->unk_0x234 = self->unk_0x090 & 0xF;
+    self->unk_0x238 = (self->unk_0x090 >> 4) & 0xF;
+
+    s32 type = self->unk_0x234;
+    Vec3f pos;
+    UnkBox box = fn_802D6A9C()->unk_0xCC;
+    Vec2f center;
+
+    box.getCenter(&center);
+    pos.set(center.x, center.y, 0.0f);
+    switch (type) {
+    case 0:
+        self->mEmitter = fn_8013CC50(self->mLayer, &pos, 0x505, 0, 0, 0, 0, 1, 1.0f);
+        break;
+    case 1:
+        self->mEmitter = fn_8013CC50(self->mLayer, &pos, 0x504, 0, 0, 0, 0, 1, 1.0f);
+        break;
+    }
+    if (self->mEmitter != 0) {
+        self->mEmitter->setStatus(JPABaseEmitter::STATUS_STOP_EMIT);
+    }
+}
+#pragma cplusplus reset

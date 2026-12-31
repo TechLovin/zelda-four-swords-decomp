@@ -14,13 +14,6 @@ typedef struct J2DTevOrder {
     /* 0x1 */ u8 mTexMapID;
     /* 0x2 */ u8 mColorChannelID;
     /* 0x3 */ u8 field_0x3;
-
-    J2DTevOrder& operator=(const J2DTevOrder& other) {
-        mTexCoordID = other.mTexCoordID;
-        mTexMapID = other.mTexMapID;
-        mColorChannelID = other.mColorChannelID;
-        return *this;
-    }
 } J2DTevOrder;
 
 typedef struct J2DGXColorS10 {

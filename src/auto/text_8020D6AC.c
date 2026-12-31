@@ -34,6 +34,9 @@ struct UnkBoxEntry {
 }; // size 0x18
 
 struct UnkBoxList {
+    s32 getCount() const { return mCount; }
+    const UnkBoxEntry& get(s32 index) const { return mEntries[index]; }
+
     /* 0x0 */ s32 mCount;
     /* 0x4 */ UnkBoxEntry mEntries[1]; // mCount entries
 };
@@ -85,40 +88,6 @@ static inline bool isInsideAnyBox(const UnkBoxList* self, s32 count, s32 layer, 
 
 #pragma cplusplus on
 extern "C" bool fn_8020D6AC(UnkBoxList* self, s32 layer, const Vec3f* pos, s32 excludeActorId, const u32* excludeIds) {
-    s32 count = self->mCount;
-    bool result = false;
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        const UnkBoxEntry& entry = self->mEntries[i];
-
-        if (entry.mLayer == layer) {
-            s32 id = entry.mActorId;
-
-            if (id != excludeActorId && entry.mBox.isInside(*pos)) {
-                result = true;
-                if (excludeIds != NULL) {
-                    UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
-
-                    if (actor == NULL) {
-                        result = false;
-                    } else {
-                        const u32* excludeId;
-
-                        for (excludeId = excludeIds; *excludeId != 'NULL'; excludeId++) {
-                            if (*excludeId == actor->unk_0x1A0) {
-                                result = false;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (result) {
-                    break;
-                }
-            }
-        }
-    }
-    return result;
+    return isInsideAnyBox(self, self->mCount, layer, *pos, excludeActorId, excludeIds);
 }
 #pragma cplusplus reset

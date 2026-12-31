@@ -4487,12 +4487,12 @@ extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
 
 #pragma cplusplus reset
 extern "C" void fn_800D0CD4(s32 light, GXColor color) {
-    u16 idx;
+    u16 offset;
     u32 reg;
 
     reg = color.r << 24 | color.g << 16 | color.b << 8 | color.a;
-    idx = __GDLightID2Index(light);
-    GDWriteXFCmd(idx * 0x10 + 0x603, reg);
+    offset = __GDLightID2Offset(light);
+    GDWriteXFCmd(offset + 0x603, reg);
 }
 extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
     GDWriteBPCmd((width - 1) | (height - 1) << 10 | format << 20 | lbl_80539DDC[texMap] << 24);

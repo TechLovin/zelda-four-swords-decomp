@@ -85,21 +85,6 @@ void fn_80096B78(void) {
 
 }
 
-const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransform* transform) {
-    const J2DAnmTransform* anm = transform;
-    JSUTree* child;
-
-    if (self->mTransform != 0) {
-        anm = self->mTransform;
-    }
-    for (child = JSUTree_fromLink(self->mPaneTree.mList.mHead); child != 0; child = JSUTree_fromLink(child->mLink.mNext)) {
-        J2DPane* pane = child->mLink.mObject;
-        pane->vtable->animationTransform(pane, anm);
-    }
-    fn_80096EE0(self, anm);
-    return anm;
-}
-
 void fn_80096FE8(void) {
 
 }

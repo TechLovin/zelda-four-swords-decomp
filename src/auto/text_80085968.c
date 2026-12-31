@@ -828,7 +828,10 @@ extern "C" TNodeLinkList::iterator fn_800878F0(TNodeLinkList* self, TNodeLinkLis
     return last;
 }
 
-/* JGadget::TNodeLinkList::Insert */
+/* JGadget::TNodeLinkList::Insert
+ * JUTConsole's fn_80088BE4 calls it out of line, probably from another original file:
+ * drop auto_inline once this file is split after the TNodeLinkList functions. */
+#pragma auto_inline off
 extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkList::iterator pos, TLinkListNode* node) {
     TLinkListNode* next = pos.mNode;
     TLinkListNode* prev = next->mPrev;
@@ -840,6 +843,7 @@ extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkLis
     self->mCount++;
     return TNodeLinkList::iterator(node);
 }
+#pragma auto_inline reset
 
 /* JGadget::TNodeLinkList::Erase */
 extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node) {

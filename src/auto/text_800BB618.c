@@ -202,6 +202,18 @@ typedef struct J3DVertexData {
     /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
 } J3DVertexData; // size 0x5C
 
+static inline void J3DSys_setVtxPos(J3DSys* self, void* vtxPos) {
+    self->mVtxPos = vtxPos;
+}
+
+static inline void J3DSys_setVtxNrm(J3DSys* self, void* vtxNrm) {
+    self->mVtxNrm = vtxNrm;
+}
+
+static inline void J3DSys_setVtxCol(J3DSys* self, void* vtxCol) {
+    self->mVtxCol = vtxCol;
+}
+
 typedef struct J3DVertexBuffer {
     /* 0x00 */ J3DVertexData* mVtxData;
     /* 0x04 */ void* mVtxPosArray[2];
@@ -278,7 +290,13 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
 }
 
 void fn_800BB774(J3DVertexBuffer* self) {
-    J3DSys_setVtxArrays(&lbl_80536C50, self->mCurrentVtxPos, self->mCurrentVtxNrm, self->mCurrentVtxCol);
+    void* pos = self->mCurrentVtxPos;
+    void* nrm = self->mCurrentVtxNrm;
+    void* col = self->mCurrentVtxCol;
+
+    lbl_80536C50.mVtxPos = pos;
+    lbl_80536C50.mVtxNrm = nrm;
+    lbl_80536C50.mVtxCol = col;
 }
 
 void fn_800BB798(J3DDrawMtxData* self) {

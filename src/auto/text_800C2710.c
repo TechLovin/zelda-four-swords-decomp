@@ -2110,6 +2110,10 @@ typedef struct J3DVertexData {
     /* 0x4 */ u32 mNrmNum;
     /* 0x8 */ u8 unk_0x08[0x8];
     /* 0x10 */ u32 mPacketNum;
+    /* 0x14 */ u8 unk_0x14[0x3C];
+    /* 0x50 */ s32 mVtxPosType; /* GXCompType */
+    /* 0x54 */ u8 unk_0x54[0x4];
+    /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
 } J3DVertexData; /* the rest isn't known yet */
 
 typedef struct J3DVertexBuffer {
@@ -3414,7 +3418,7 @@ extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
 }
 
 extern "C" void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]); /* J3DGetTranslateRotateMtx */
-extern "C" void fn_800C8800(const J3DTransformInfo* __restrict info) {
+extern "C" void fn_800C8800(J3DTransformInfo* __restrict info) {
     J3DJoint* joint = lbl_8053A9EC;
     J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
     u16 jntNo = joint->mJntNo;

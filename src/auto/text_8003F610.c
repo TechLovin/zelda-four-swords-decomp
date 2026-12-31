@@ -128,9 +128,9 @@ extern DVDCBCallback lbl_8053A52C;  // CancelCallback
 extern u32 lbl_8053A538;            // LastError
 extern volatile s32 lbl_8053A53C;   // NumInternalRetry
 
-extern BOOL fn_80047C84(DVDLowCallback callback); // DVDLowStopMotor
-extern void fn_80048C4C(void);                    // cbForStateGettingError helper: fatal error on timeout
-extern void fn_80048D5C(u32 intType);             // callback passed to DVDLowStopMotor
+extern BOOL fn_80047C84(DVDLowCallback callback); // DVDLowRequestError
+extern void fn_80048C4C(void);                    // StateTimeout
+extern void fn_80048D5C(u32 intType);             // cbForStateGettingError
 extern void fn_8004B56C(void);                    // __DVDPrintFatalMessage
 extern void cbForStateError(u32 intType);
 extern void stateReady(void);
@@ -241,6 +241,14 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
 
 u32 PPCMfmsr(void) {
     return __mfmsr();
+}
+
+void PPCMtmsr(u32 newMsr) {
+    __mtmsr(newMsr);
+}
+
+u32 PPCMfhid0(void) {
+    return __mfspr(1008);
 }
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {

@@ -1021,6 +1021,10 @@ typedef struct J2DTexGenBlock {
 } J2DTexGenBlock; // size 0x48
 
 extern "C" void* lbl_8049A048[]; /* J2DTexGenBlock's vtable */
+extern "C" void* lbl_8049A090[]; /* J2DMaterial's vtable */
+extern "C" void* lbl_8049A09C[]; /* J2DColorBlock's vtable */
+extern "C" J2DTexCoord* fn_800AF03C(J2DTexCoord* self);          /* J2DTexCoord::J2DTexCoord() */
+extern "C" struct J2DColorChan* fn_800AF0A4(struct J2DColorChan* self); /* J2DColorChan::J2DColorChan() */
 extern "C" const J2DTexMtxInfo lbl_80463210; /* j2dDefaultTexMtxInfo */
 
 /* J2DTexGenBlock::setTexMtx(u32, const J2DTexMtx&) */
@@ -2219,6 +2223,19 @@ extern "C" void fn_800AD8B8(J2DTevBlock16* self, u8 index, bool insert) {
 extern "C" void fn_800ADC0C(J2DTevBlock16* self, s32 texMapID, u32 index) {
     if (index < 8 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
         fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
+extern "C" void fn_800ADC54(J2DIndBlockFull* self) {
+    self->mIndTexStageNum = 0;
+    for (int i = 0; i < 4; i++) {
+        self->mIndTexOrder[i] = J2DIndTexOrder(lbl_8053BAFC);
+    }
+    for (int i = 0; i < 3; i++) {
+        self->mIndTexMtx[i] = J2DIndTexMtx(lbl_80463234);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mIndTexCoordScale[i] = J2DIndTexCoordScale(lbl_8053BB08);
     }
 }
 
@@ -3949,16 +3966,17 @@ extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8
         return 0;
     }
 
-    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
-    u8 textureMax = stageNum > 8 ? 8 : stageNum;
+    u8 textureMax = self->mMaterial->mTevBlock->getMaxStage();
+    textureMax = textureMax > 8 ? 8 : textureMax;
     if (index >= textureMax) {
         return 0;
     }
 
     if (index < texGenNum) {
+        u8 tlutName;
         const ResTIMG* oldImg = self->getTexture(index)->mTexInfo;
-        u8 tlutName = 0;
 
+        tlutName = 0;
         if (img->indexTexture != 0) {
             tlutName = self->getUsableTlut(index);
         }

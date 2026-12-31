@@ -45,9 +45,6 @@ struct JKRHeap {
     /* 0x08 */ virtual ~JKRHeap();
 };
 
-inline void* operator new(unsigned long size, void* ptr) {
-    return ptr;
-}
 #pragma cplusplus reset
 
 typedef struct JKRHeap JKRHeap;

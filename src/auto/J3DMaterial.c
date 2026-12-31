@@ -157,12 +157,6 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
-extern "C" {
-static inline u32 J3DMaterial_countDLSize(J3DMaterial* self) {
-    return (self->mColorBlock->countDLSize() + self->mTexGenBlock->countDLSize() + self->mTevBlock->countDLSize()
-            + self->mIndBlock->countDLSize() + self->mPEBlock->countDLSize() + 0x1F) & ~0x1F;
-}
-}
 #pragma cplusplus reset
 
 typedef struct J3DSys {

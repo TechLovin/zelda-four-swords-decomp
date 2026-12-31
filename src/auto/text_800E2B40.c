@@ -76,6 +76,7 @@ typedef struct J3DMaterialFactory {
 } J3DMaterialFactory; /* size = 0x88 */
 
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
+s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);
 J3DShapeFactory* fn_800CE43C(J3DShapeFactory* factory, const J3DShapeBlock* block);
 s32 fn_800CEB28(J3DShapeFactory* factory, s32 idx, u32 flags);

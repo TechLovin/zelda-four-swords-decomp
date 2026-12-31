@@ -199,7 +199,7 @@ void fn_800E768C(JPAEmitterWorkData* work) {
 void fn_800E76A8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape);
-    s32 frame = ptcl->mTime * maxFrm;
+    s32 frame = maxFrm * ptcl->mTime;
 
     frame += JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
     ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % maxFrm);
@@ -211,6 +211,10 @@ void fn_800E77A0(void) {
 
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
+}
+
+s32 fn_800E8E60(s32 *arg0) {
+    return *arg0;
 }
 
 void fn_800E9F24(void) {

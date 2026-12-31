@@ -927,6 +927,24 @@ void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005EBC4(1, prm);
 }
 
+void fn_800E6B60(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = emitter->mPrmClr;
+    GXColor env = ptcl->mEnvClr;
+    u8 alpha;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = alpha = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.a = COLOR_MULTI(alpha, ptcl->mPrmColorAlphaAnm);
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(1, prm);
+    fn_8005EBC4(2, env);
+}
+
 void fn_800E6C84(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor env = ptcl->mEnvClr;
@@ -986,15 +1004,11 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 frame = ptcl->mAge;
-    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
     s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 div;
-    s32 mod;
+    s32 div = frame / maxFrm;
+    s32 mod = frame % maxFrm;
 
-    frame += offset;
-    div = frame / maxFrm;
-    mod = frame % maxFrm;
     work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }
 
@@ -1452,11 +1466,11 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
-            GXColor_copy(&colors[i], &keys[key].mColor);
             r = keys[key].mColor.r;
             g = keys[key].mColor.g;
             b = keys[key].mColor.b;
             a = keys[key].mColor.a;
+            GXColor_set(&colors[i], keys[key].mColor.r, keys[key].mColor.g, keys[key].mColor.b, keys[key].mColor.a);
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
@@ -1618,6 +1632,19 @@ void* fn_800EB208(void* self, s16 flag) {
         }
     }
     return self;
+}
+
+void fn_800EF368(JPABaseParticle* self, JPAEmitterWorkData* work);
+JPABaseParticle* fn_800EB5A0(JPABaseEmitter* self) {
+    if (self->mPtclFreeList->mNum != 0) {
+        JPANode* node = JPAList_pop_front(self->mPtclFreeList);
+
+        JPAList_push_front(&self->mAlivePtclBase, node);
+        self->mResource->mDynamicsBlock->mCalcVolumeFunc(self->mManager->mWorkData);
+        fn_800EF368(&node->mObject, self->mManager->mWorkData);
+        return &node->mObject;
+    }
+    return NULL;
 }
 
 JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {

@@ -1,3 +1,58 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f;
+
+extern const f32 lbl_8053EF60; /* 1.0f */
+extern const f32 lbl_8053EF7C; /* 0.0f */
+extern const f32 lbl_8053EF8C; /* 0.5f */
+extern const f32 lbl_8053EF90; /* 3.0f */
+
+static inline f32 square(f32 x) {
+    return x * x;
+}
+
+static inline f32 clamp(f32 value, f32 min, f32 max) {
+    if (value > max) {
+        value = max;
+    } else if (value < min) {
+        value = min;
+    }
+    return value;
+}
+
+static inline f32 sqrtf(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_8053EF7C) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return x * (lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess)));
+}
+
+static inline f32 Vec2f_length(const Vec2f* vec) {
+    return sqrtf(square(vec->x) + square(vec->y));
+}
+
+static inline void Vec2f_sub(Vec2f* out, const Vec2f* a, const Vec2f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+}
+
+static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
+    return a->x == b->x && a->y == b->y;
+}
+
+static inline void approach(f32* value, f32 target, f32 ratio) {
+    if (ratio > lbl_8053EF60) {
+        ratio = lbl_8053EF60;
+    }
+    *value += ratio * (target - *value);
+}

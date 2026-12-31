@@ -129,6 +129,11 @@ typedef struct J3DTevBlock4 {
     /* 0x90 */ u32 mTevRegOffset;
 } J3DTevBlock4;
 
+typedef struct J3DTevBlockNull {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u32 mTexNoOffset;
+} J3DTevBlockNull;
+
 typedef struct J3DTevBlock1 {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u32 mTexNoOffset;
@@ -1405,6 +1410,10 @@ extern "C" void fn_800DECF8(J3DTevBlockPatched* __restrict block, u32 idx, const
 
 struct J3DGXColor* fn_800DED50(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevKColor[idx];
+}
+
+void fn_800DED64(J3DTevBlockPatched* block, u32 idx, u8 sel) {
+    block->mTevKColorSel[idx] = sel;
 }
 
 #pragma cplusplus reset

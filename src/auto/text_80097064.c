@@ -449,12 +449,7 @@ public:
 
 class J2DColorBlock {
 public:
-    JUTColor* getMatColor(u32 index) {
-        if (index >= 2) {
-            return 0;
-        }
-        return &mMatColor[index];
-    }
+    JUTColor* getMatColor(u32 index) { return &mMatColor[index]; }
 
     void setCullMode(u8 cullMode) { mCullMode = cullMode; }
 

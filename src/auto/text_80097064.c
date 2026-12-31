@@ -116,19 +116,6 @@ typedef struct J3DAnmKeyLoader {
     /* 0x04 */ J3DAnmTransformKey* mAnm;
 } J3DAnmKeyLoader;
 
-/* JGeometry's TVec2<f32> and TBox2<f32> */
-typedef struct TVec2f {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-} TVec2f;
-
-typedef struct TBox2f {
-    /* 0x00 */ TVec2f i;
-    /* 0x08 */ TVec2f f;
-} TBox2f;
-
-typedef void (*PlaceBoxFunc)(void* self, const TBox2f* box);
-
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];

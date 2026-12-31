@@ -212,6 +212,10 @@ void fn_803A30E4(UnkActor* actor) {
     actor->unk_0x1A1 = 0;
 }
 
+void fn_803A30F0(UnkActor* actor) {
+    actor->unk_0x1A0 = 2;
+}
+
 s32 fn_803A310C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x16C);
 }

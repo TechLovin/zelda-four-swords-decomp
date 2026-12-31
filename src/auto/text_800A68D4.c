@@ -1268,7 +1268,6 @@ static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s1
 
     return excess * t2 + ((length * slope + cubic) * t + from) - cubic;
 }
-#pragma gecko_float_typecasts reset
 
 #pragma cplusplus on
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {

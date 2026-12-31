@@ -24,6 +24,14 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+void fn_8025EE0C(UnkStruct_8025EDD4* __restrict self, s32 arg1, const Vec3f* __restrict pos) {
+    if (self->unk_0xD68 == arg1) {
+        self->unk_0x300.x = pos->x;
+        self->unk_0x300.y = pos->y;
+        self->unk_0x300.z = pos->z;
+    }
+}
+
 BOOL fn_8025EE34(UnkStruct_8025EDD4* self, s32 arg1) {
     return self->unk_0xD68 == arg1;
 }

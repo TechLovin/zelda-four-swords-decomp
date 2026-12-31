@@ -53,8 +53,9 @@ void fn_8020C6E8(UnkActor_8020C6E8* self) {
         for (i = 0; i < 4; i++) {
             if (fn_8023F264(i) && !fn_8022D75C(i) && !fn_8022F478(i)) {
                 s32 layer = self->mLayer;
+                s32 playerLayer = fn_8023DE58(i);
 
-                if (layer == fn_8023DE58(i)) {
+                if (playerLayer == layer) {
                     f32 distance = fn_801D0DA0(self, i, &self->mPos);
 
                     if (distance < minDistance) {

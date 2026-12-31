@@ -4,6 +4,17 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
+
+struct UnkActor_8021D7A8;
+struct UnkDrawParams;
+
+extern "C" {
+void fn_801F02BC(UnkActor_8021D7A8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
+                 s32 arg7, s32 arg8);
+void fn_8021D7A8(UnkActor_8021D7A8* self);
+}
+
 typedef struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;
@@ -99,4 +110,26 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8021D7A8(UnkActor_8021D7A8* self) {
+    if (self->unk_0x248 != 3 && self->unk_0x2B8 > lbl_8053FD58) {
+        UnkDrawParams params;
+        s32 baseIndex;
+        u8 flag;
+
+        UnkDrawParams_init(&params);
+        params.mPaletteMap.unk_0x10.rgba.a = self->unk_0x2B8;
+        switch (self->unk_0x248) {
+        case 9:
+            flag = 1;
+            break;
+        default:
+            flag = 0;
+            break;
+        }
+        params.unk_0x20 = flag;
+        baseIndex = lbl_8046A7C0[self->unk_0x2AC];
+        fn_801F02BC(self, lbl_8046A7D8, baseIndex + self->unk_0x280, lbl_8053FD5C, lbl_8053FD5C, &params, 0x407, 0, 0);
+    }
 }

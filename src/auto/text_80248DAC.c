@@ -20,3 +20,7 @@ void fn_80248DB8(UnkPlayer* player) {
     player->unk_0x1218 = 3;
 }
 
+void fn_80248DCC(UnkPlayer* player) {
+    player->unk_0x1238 = 180;
+}
+

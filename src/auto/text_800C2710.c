@@ -4676,6 +4676,11 @@ J3DTevOrder* fn_800DDC78(J3DTevBlock16* block, u32 idx) {
 extern "C" void fn_800DDC8C(J3DTevBlock16* __restrict block, u32 idx, const J3DGXColorS10* __restrict color) {
     block->mTevColor[idx] = *color;
 }
+
+extern "C" void fn_800DDCB8(J3DTevBlock16* __restrict block, u32 idx, const J3DGXColorS10* __restrict color) {
+    block->mTevColor[idx] = *color;
+}
+
 #pragma cplusplus reset
 struct J3DGXColorS10* fn_800DDCE4(J3DTevBlock16* block, u32 idx) {
     return &block->mTevColor[idx];

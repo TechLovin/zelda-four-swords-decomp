@@ -157,6 +157,10 @@ struct TResourceLinkList : public TNodeLinkList {
     iterator end() { return iterator(TNodeLinkList::end()); }
 };
 
+static inline u16 TResource_getGroupID(const TResource* self) {
+    return ((TResourceInfoBlock*)self->mInfo)->mGroupID;
+}
+
 extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node); /* TNodeLinkList::Erase */
 
 /* JGadget::TLinkList_factory<JMessage::TResource, 0>, the C++ view of TCResource */
@@ -4523,19 +4527,16 @@ extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, 
             self->mResource->mInfo = block;
             break;
         case 'DAT1': {
-            TResource* resource;
-            u32 groupID;
-
             self->mResource->mData = block + 1;
-            groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
+            u16 groupID = ((TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
             if (flags & 0x80) {
                 /* the new resource replaces the older ones of its group */
-                resource = &*resources.begin();
-                while (resource != self->mResource) {
-                    if (groupID != ((const TResourceInfoBlock*)resource->mInfo)->mGroupID) {
-                        resource = (TResource*)resource->mNode.mNext;
+                TResourceLinkList::iterator it = resources.begin();
+                while (&*it != self->mResource) {
+                    if (groupID != ((TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
+                        ++it;
                     } else {
-                        resource = &*resources.Erase_destroy(resource);
+                        it = resources.Erase_destroy(&*it);
                     }
                 }
             }

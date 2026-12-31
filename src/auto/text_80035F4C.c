@@ -692,7 +692,7 @@ s32 fn_8003843C(JASTrack* track) {
 }
 
 #pragma cplusplus on
-u8 fn_800385AC(JASTrack* track) {
+extern "C" bool fn_800385AC(JASTrack* track) {
     if (track->mParent != NULL) {
         return track->mPaused || fn_800385AC(track->mParent);
     }
@@ -765,6 +765,7 @@ JASTrack* fn_800388EC(JASTrack* track) {
     return track;
 }
 
+#pragma dont_inline on /* fn_800391E0 calls it */
 s32 fn_80039060(JASTrack* track) {
     if (track->unk_0x244_6) {
         fn_800378A0(track, 1, 1.0f);
@@ -785,6 +786,7 @@ s32 fn_80039060(JASTrack* track) {
     fn_800378A0(track, 0, 1.0f);
     return 0;
 }
+#pragma dont_inline reset
 
 s32 fn_80039130(void* list) {
     fn_800391E0(list);

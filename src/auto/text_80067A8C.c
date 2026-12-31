@@ -1,5 +1,14 @@
 /* Functions from 0x80067A8C to 0x80079E64, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 /* JGadget::TLinkListNode */
 typedef struct TLinkListNode {
@@ -342,6 +351,20 @@ void fn_800779F0(void) {
 
 s32 fn_800779F4(void) {
     return 1;
+}
+
+extern u8 lbl_80498A58[];
+HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80498A58;
+        if (self != NULL) {
+            self->vtable = lbl_80498AB8;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 #pragma cplusplus on

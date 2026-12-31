@@ -263,15 +263,13 @@ extern "C" s32 fn_80083AD0(JKRHeap* heap, int alignment) {
 }
 
 extern "C" JKRHeap* fn_80083B50(void* ptr) {
-    JKRHeap* root = lbl_8053A8B0;
-
-    if (root == 0) {
+    if (lbl_8053A8B0 == 0) {
         return 0;
     }
-    if (root->mStart <= (u8*)ptr && (u8*)ptr < root->mEnd) {
-        return fn_80083BB0(root, ptr);
+    if (lbl_8053A8B0->mStart <= (u8*)ptr && (u8*)ptr < lbl_8053A8B0->mEnd) {
+        return fn_80083BB0(lbl_8053A8B0, ptr);
     }
-    return fn_80083EA0(root, ptr);
+    return fn_80083EA0(lbl_8053A8B0, ptr);
 }
 
 extern "C" JSUHeapTree* fn_80083E20(JSUHeapTree* self) {

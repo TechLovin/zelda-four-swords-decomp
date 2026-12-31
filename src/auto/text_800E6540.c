@@ -568,6 +568,12 @@ void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
+    self->mData = data;
+    fn_800ECA1C(self);
+    return self;
+}
+
 extern u8 lbl_8049C0AC[];
 void* fn_800EEA34(void* self, s16 flag) {
     if (self != NULL) {

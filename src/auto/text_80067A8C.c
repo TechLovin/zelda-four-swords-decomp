@@ -561,6 +561,21 @@ void fn_80071098(GDLObj* dl, void* start, u32 length) {
     dl->length = length;
 }
 
+void fn_800710B0(void) {
+    DCFlushRange(lbl_8053A760->start, lbl_8053A760->length);
+}
+
+void fn_800710DC(void) {
+    u32 n;
+
+    n = (u32)lbl_8053A760->ptr & 31;
+    if (n) {
+        for (; n < 32; n++) {
+            __GDWrite(0);
+        }
+    }
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;

@@ -764,7 +764,11 @@ typedef struct GXFifoObj {
     /* 0x14 */ void* rdPtr;
     /* 0x18 */ void* wrPtr;
     /* 0x1C */ s32 count;
-} GXFifoObj;
+    /* 0x20 */ u8 pad_0x20[0x60];
+} GXFifoObj; // size 0x80
+
+extern void GXSetCPUFifo(GXFifoObj* fifo);
+extern void GXSetGPFifo(GXFifoObj* fifo);
 
 extern void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr); // GXInitFifoPtrs
 extern void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark); // GXInitFifoLimits

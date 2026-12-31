@@ -878,6 +878,9 @@ extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
 extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mAmbColor[idx] = *color;
 }
+#pragma cplusplus reset
+
+#pragma cplusplus reset
 
 u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
     return block->mMatColorOffset;
@@ -894,8 +897,4 @@ void fn_800DF3DC(J3DColorBlockLightOff* block, u32 offset) {
 void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
     block->mColorChanOffset = offset;
 }
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 

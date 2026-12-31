@@ -77,6 +77,10 @@ s32 fn_800772E4(void) {
     return 0;
 }
 
+s32 fn_800772EC(void) {
+    return 1;
+}
+
 s32 fn_8007788C(void) {
     return 0;
 }

@@ -1813,6 +1813,10 @@ void fn_800450A8(void) {
 
 }
 
+void OSInitThreadQueue(OSThreadQueue* queue) {
+    queue->head = queue->tail = NULL;
+}
+
 OSThread* fn_80045214(void) {
     return *(OSThread**)0x800000E4;
 }

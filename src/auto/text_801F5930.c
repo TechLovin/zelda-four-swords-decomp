@@ -4,3 +4,8 @@
 void fn_801F5930(void) {
 
 }
+
+void fn_801F5934(void) {
+
+}
+

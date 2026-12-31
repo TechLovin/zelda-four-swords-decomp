@@ -94,6 +94,7 @@ void fn_804310CC(UnkSelectWindow* self);
 
 extern "C" void fn_803D5554(UnkClass_803D5090* self) {
     s32 i;
+    s32 j;
 
     fn_804310CC(lbl_8053AEC0);
     self->unk_0x54 = 0;
@@ -129,12 +130,12 @@ extern "C" void fn_803D5554(UnkClass_803D5090* self) {
     }
     fn_80402E08(self->unk_0x24, lbl_805434C0, lbl_805434E8);
     self->unk_0x24->mMoveTimer = 0;
-    self->unk_0x28->mPane->mVisible = FALSE;
-    for (i = 0; i < 8; i++) {
-        fn_80402CE0(self->unk_0x2C[i], lbl_805434D0, lbl_805434D0);
-        self->unk_0x2C[i]->mScaleTimer = 0;
-        self->unk_0x2C[i]->mPane->setAlpha(0);
-        self->unk_0x2C[i]->mAlphaTimer = 0;
+    self->unk_0x28->mPane->mVisible = false;
+    for (j = 0; j < 8; j++) {
+        fn_80402CE0(self->unk_0x2C[j], lbl_805434D0, lbl_805434D0);
+        self->unk_0x2C[j]->mScaleTimer = 0;
+        self->unk_0x2C[j]->mPane->setAlpha(0);
+        self->unk_0x2C[j]->mAlphaTimer = 0;
     }
     fn_803D49A4(self);
     lbl_80529DEC.unk_0x243 = 0;

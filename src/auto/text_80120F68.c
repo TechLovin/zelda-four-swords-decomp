@@ -39,7 +39,13 @@ extern "C" s32 fn_80120F68(UnkObject* self) {
     if (self->unk_0x33C == 0 || self->unk_0x33C == 0xF) {
         return 3;
     }
-    return self->unkVirtual_0x58() ? 2 : 1;
+
+    bool flag = self->unkVirtual_0x58();
+    s32 result = 1;
+    if (flag) {
+        result = 2;
+    }
+    return result;
 }
 
 #pragma cplusplus reset

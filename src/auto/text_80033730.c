@@ -59,6 +59,26 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
     return 0;
 }
 
+s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
+    u8 port = args[0];
+    JASTrack* child = track->mChildren[port >> 4];
+
+    if (child != NULL) {
+        fn_80033778(unused, track, args[1], fn_80038128(child, port & 0xF));
+    }
+    return 0;
+}
+
+s32 fn_80034390(void* unused, JASTrack* track, u32* args) {
+    fn_80033098(track->mRegisters, 3, fn_80039A44(&track->mPort, args[0]));
+    return 0;
+}
+
+s32 fn_80034428(void* unused, JASTrack* track) {
+    track->unk_0x040 = fn_8003611C(track);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

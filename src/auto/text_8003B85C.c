@@ -112,6 +112,16 @@ void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }
 
+void fn_8003BC74(u32 size, JAUSeqDataBlock** arg) {
+    JAUSeqDataBlock* block = *arg;
+
+    if (size != 0) {
+        block->mLoadStatus = 2;
+    } else {
+        block->mLoadStatus = 0;
+    }
+}
+
 #pragma cplusplus on
 extern "C" JAUSeqDataBlock* fn_8003BDF4(JAUDynamicSeqDataBlocks* self, JAISeqDataUser* user, u32 size) {
     JSUPtrLink* next;

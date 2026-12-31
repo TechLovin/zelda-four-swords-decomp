@@ -21,3 +21,22 @@ extern "C" UnkPlayerManager* lbl_8053AC90; /* the instance */
 extern "C" void* lbl_8053AF80;
 extern "C" void dtor_80084580(void* ptr); /* operator delete */
 extern "C" void fn_8045815C(void* arg0, s32 arg1);
+
+extern "C" UnkPlayerManager* fn_8023F7F8(UnkPlayerManager* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != 0) {
+        self->vtable = lbl_804A6F28;
+        fn_8045815C(lbl_8053AF80, 0);
+        for (i = 0; i < 4; i++) {
+            if (self->unk_0x4[i] != 0) {
+                delete self->unk_0x4[i];
+            }
+        }
+        lbl_8053AC90 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

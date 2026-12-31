@@ -17,3 +17,6 @@ extern "C" {
 extern UnkClass_8043D644::StateFunc lbl_804B18D0[4];
 }
 
+extern "C" void fn_8043D644(UnkClass_8043D644* self) {
+    (self->*lbl_804B18D0[self->mState])();
+}

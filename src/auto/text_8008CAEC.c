@@ -38,8 +38,30 @@ typedef struct CStick {
 
 /* JUTGamePad::CRumble */
 typedef struct CRumble {
-    /* 0x00 */ u32 unk_0x0[5];
+    /* 0x00 */ u32 mFrame;
+    /* 0x04 */ u32 mLength;
+    /* 0x08 */ u8* mData;
+    /* 0x0C */ u32 mFrameCount;
+    /* 0x10 */ u32 unk_0x10;
 } CRumble; // size 0x14
+
+/* JUTGamePad::CRumble::ERumble */
+typedef enum ERumble {
+    RUMBLE_ONCE,    /* play the pattern once */
+    RUMBLE_FOREVER, /* repeat it until stopped */
+    RUMBLE_LENGTH   /* play it for a given number of frames */
+} ERumble;
+
+#define PAD_MOTOR_STOP 0
+#define PAD_MOTOR_RUMBLE 1
+#define PAD_MOTOR_STOP_HARD 2
+
+extern u32 lbl_80499470[4]; /* channel_mask */
+extern u8 lbl_8053A934[4];  /* JUTGamePad::CRumble::mStatus */
+extern u32 lbl_8053A938;    /* JUTGamePad::CRumble::mEnabled */
+
+void fn_8004EA24(s32 chan, u32 command);  /* PADControlMotor */
+void fn_8008DF30(s32 port, u8 stopHard);  /* JUTGamePad::CRumble::stopMotor */
 
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
@@ -266,6 +288,16 @@ extern "C" JUTFont* fn_8008CC40(JUTFont* self) {
     self->mValid = false;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color) {
+    self->mColor1 = color;
+    self->mColor2 = color;
+    self->mColor3 = color;
+    self->mColor4 = color;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -438,8 +470,9 @@ BOOL fn_8008E4A4(u32 mask) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (lbl_8053A928 & lbl_80499480[i]) {
-            mask &= (u32)(lbl_80499480[i] ^ 0xFFFFFFFFLL);
+        u32 channelMask = lbl_80499480[i];
+        if (lbl_8053A928 & channelMask) {
+            mask &= channelMask ^ 0xFFFFFFFFLL;
         }
     }
     return fn_8004E4C0(mask) != 0;

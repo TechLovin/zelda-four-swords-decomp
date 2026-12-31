@@ -53,3 +53,17 @@ static inline void resetTrail(UnkPlayer* player) {
         }
     }
 }
+
+s32 fn_8024D058(UnkPlayer* player, u8 arg1) {
+    if (arg1) {
+        player->unk_0x454 = 0;
+        resetTrail(player);
+    } else {
+        fn_8024B2E0(player);
+        player->unk_0x454 = 0;
+    }
+    player->unk_0xD74 = 10;
+    player->unk_0x11F0 = 10;
+    fn_8024D134(player);
+    return 1;
+}

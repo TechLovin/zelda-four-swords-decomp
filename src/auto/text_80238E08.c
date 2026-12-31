@@ -35,3 +35,12 @@ static inline u8 isPlayerActive(s32 index) {
 void fn_8024FFB4(UnkPlayer* player, s32 arg1);
 u8 fn_80250030(UnkPlayer* player, s32 arg1);
 
+void fn_80238E08(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_80250030(lbl_8053AC90->unk_0x4[i], arg0)) {
+            fn_8024FFB4(lbl_8053AC90->unk_0x4[i], arg0);
+        }
+    }
+}

@@ -686,6 +686,21 @@ void fn_800D8300(void) {
 
 }
 
+void fn_800D8304(J3DTevBlock1* self) {
+    u8* start;
+    J3DTexCoordScaleInfo* scale;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    if (self->mTexNo[0] != 0xFFFF) {
+        fn_800C179C(0, &self->mTexNo[0]);
+    }
+    fn_800D27A8(0, self->mTevOrder[0].mTexCoord, self->mTevOrder[0].mTexMap, self->mTevOrder[0].mColorChan, 0xFF, 0xFF, 0xFF);
+    scale = &lbl_80536E3C[self->mTevOrder[0].mTexMap & 7];
+    fn_800D18D4(self->mTevOrder[0].mTexCoord, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
 void fn_800D91D8(void) {
 
 }
@@ -840,6 +855,10 @@ u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
 
 u32 fn_800DF3D4(J3DColorBlockLightOff* block) {
     return block->mColorChanOffset;
+}
+
+void fn_800DF3DC(J3DColorBlockLightOff* block, u32 offset) {
+    block->mMatColorOffset = offset;
 }
 
 #pragma cplusplus reset

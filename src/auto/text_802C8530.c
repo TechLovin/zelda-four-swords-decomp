@@ -9,13 +9,6 @@
 
 extern const f32 lbl_80540D58; /* 8.0f */
 
-#pragma pack(4)
-struct Vec3fPair {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-}; // size 0xC
-#pragma pack()
-
 struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;

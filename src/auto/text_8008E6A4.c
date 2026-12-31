@@ -334,6 +334,12 @@ static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
     return NULL;
 }
 
+static inline void JUTVideo_delete(JUTVideo* self) {
+    if (self != NULL) {
+        self->vtable->dtor(self, 1);
+    }
+}
+
 static inline u16 JUTVideo_getFbWidth(const JUTVideo* self) {
     return self->mRenderObj->fbWidth;
 }
@@ -832,6 +838,15 @@ extern "C" s32 fn_80091A88(const JUTFont* self) {
 u16 fn_80091AE4(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xA);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80091AF0(JUTFont* self, int chr, s32 texMapID, JUTFontWidth* width) {
+    if (width != 0) {
+        self->getWidthEntry(chr, width);
+    }
+    self->loadImage(fn_80091D0C((const JUTResFont*)self, chr), texMapID);
+}
+#pragma cplusplus reset
 
 void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
     s32 code = fn_80091D0C(self, chr);

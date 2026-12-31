@@ -9,6 +9,45 @@ typedef struct UnkStruct_800DDF24 {
     /* 0x170 */ s32 unk_0x170;
 } UnkStruct_800DDF24;
 
+typedef struct UnkStruct_800CAAAC {
+    /* 0x0 */ s32 unk_0x0;
+    /* 0x4 */ s32 unk_0x4;
+} UnkStruct_800CAAAC;
+
+typedef struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} GXColor;
+
+typedef struct J3DMaterialInitData {
+    /* 0x000 */ u8 mMaterialMode;
+    /* 0x001 */ u8 mCullModeIdx;
+    /* 0x002 */ u8 mColorChanNumIdx;
+    /* 0x003 */ u8 mTexGenNumIdx;
+    /* 0x004 */ u8 mTevStageNumIdx;
+    /* 0x005 */ u8 mZCompLocIdx;
+    /* 0x006 */ u8 mZModeIdx;
+    /* 0x007 */ u8 mDitherIdx;
+    /* 0x008 */ u16 mMatColorIdx[2];
+    /* 0x00C */ u8 unk_0xC[0x140];
+} J3DMaterialInitData; /* size = 0x14C */
+
+typedef struct J3DMaterialFactory {
+    /* 0x00 */ u16 mMaterialNum;
+    /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
+    /* 0x08 */ u16* mpMaterialID;
+    /* 0x0C */ void* unk_0xC;
+    /* 0x10 */ GXColor* mpMatColor;
+} J3DMaterialFactory;
+
+extern const GXColor lbl_8053BC70;
+
+s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
+s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
+s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
+
 void fn_800C6C04(void) {
 
 }

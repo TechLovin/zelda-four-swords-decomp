@@ -45,3 +45,42 @@ static inline f32 getPaneWidth(const UnkPane* pane) {
 
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY);
+
+static inline void scalePane(UnkPane* pane, f32 scale) {
+    fn_80402CE0(pane, scale, scale);
+}
+
+s32 fn_804432DC(UnkStruct_804434B8* self, u8 index, s16 timer, s16 arg3) {
+    if (index < 8 && self->mState == 3) {
+        self->mIndex = index;
+        self->mTimer = timer;
+        self->unk_0x12 = arg3;
+        if (index == 0) {
+            self->mPane->unk_0x20 = 0;
+            self->mPane->unk_0x22 = 0;
+            self->mPane->unk_0x24 = 0;
+            fn_80402E08(self->mPane, lbl_80543D60, lbl_80543D60);
+            fn_80402CE0(self->mPane, lbl_80543D64, lbl_80543D64);
+            self->mPane->mPane->mVisible = TRUE;
+            self->unk_0xC->mPane->mVisible = FALSE;
+            self->mState = 0;
+        } else if (index == 7) {
+            self->mPane->mPane->mVisible = FALSE;
+            self->unk_0xC->mPane->mVisible = TRUE;
+            self->mState = 2;
+        } else {
+            f32 scale;
+
+            self->mPane->unk_0x20 = 0;
+            self->mPane->unk_0x22 = 0;
+            self->mPane->unk_0x24 = 0;
+            fn_80402E08(self->mPane, sOffsetsX[self->mIndex], sOffsetsY[self->mIndex]);
+            scale = sWidths[self->mIndex] / self->mPane->mWidth;
+            fn_80402CE0(self->mPane, scale, scale);
+            self->mPane->mPane->mVisible = TRUE;
+            self->unk_0xC->mPane->mVisible = FALSE;
+            self->mState = 2;
+        }
+    }
+    return 0;
+}

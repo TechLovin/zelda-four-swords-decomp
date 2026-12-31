@@ -25,10 +25,7 @@ typedef struct UnkActor_80241284 {
 } UnkActor_80241284;
 
 BOOL fn_80241284(UnkActor_80241284* self) {
-    if (self->unk_0x1240 == 9 || self->unk_0x1240 == 0xA) {
-        return TRUE;
-    }
-    return FALSE;
+    return self->unk_0x1240 == 9 || self->unk_0x1240 == 0xA;
 }
 
 BOOL fn_802412A4(UnkActor_80241284* self) {

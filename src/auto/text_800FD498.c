@@ -93,12 +93,68 @@ BOOL fn_800FD594(UnkStruct_800FD498* self, u8 idx) {
     return TRUE;
 }
 
+BOOL fn_800FD5E8(UnkStruct_800FD498* self, u8 idx) {
+    u8 count = self->unk_0x02;
+    u32 mode = self->mEntries[count - 1]->mFlags & 0x3;
+
+    if (idx == 0xFF) {
+        s16 next = self->unk_0x03;
+
+        if (self->unk_0x01 != 0) {
+            next--;
+        } else {
+            next++;
+        }
+        if (next < 0) {
+            if (mode == 1) {
+                next = count - 1;
+            } else {
+                return FALSE;
+            }
+        } else if (next == count) {
+            if (mode == 1) {
+                next = 0;
+            } else {
+                return FALSE;
+            }
+        }
+        if (getEntryType(self, self->unk_0x03) != getEntryType(self, next)) {
+            return TRUE;
+        }
+    } else {
+        s32 next = idx + 1;
+        s32 prev = idx - 1;
+
+        if (next == count) {
+            if (mode == 1) {
+                next = 0;
+            } else {
+                next--;
+            }
+        } else if (prev < 0) {
+            if (mode == 1) {
+                prev = (s16)(count - 1);
+            } else {
+                prev = 0;
+            }
+        }
+        if (getEntryType(self, idx) != getEntryType(self, next)) {
+            return TRUE;
+        }
+        if (getEntryType(self, idx) != getEntryType(self, prev)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 void fn_800FD818(UnkStruct_800FD498* self, s8 delta) {
+    s16 step = delta;
     u8 count = self->unk_0x02;
     s16 idx = self->unk_0x03;
     u32 mode = self->mEntries[count - 1]->mFlags & 0x3;
 
-    idx += delta;
+    idx += step;
     if (idx < 0) {
         if (mode == 1) {
             self->unk_0x03 = count + idx;

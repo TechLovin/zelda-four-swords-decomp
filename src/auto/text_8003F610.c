@@ -7428,6 +7428,13 @@ void fn_80065E70(void) {
     }
 }
 
+extern void TRKEXICallBack(s16 interrupt, OSContext* context);
+s32 TRKInitializeIntDrivenUART(u32 baudRate, u32 unk1, u32 unk2, void* inputPendingPtr) {
+    gDBCommTable.initialize(inputPendingPtr, TRKEXICallBack);
+    gDBCommTable.open();
+    return 0;
+}
+
 void TRKEXICallBack(s16 interrupt, OSContext* context) {
     OSEnableScheduler();
     TRKLoadContext(context, 0x500);

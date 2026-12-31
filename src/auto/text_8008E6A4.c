@@ -217,6 +217,13 @@ static inline void JUTXfb_clearIndex(JUTXfb* self) {
     self->mDisplayingXfbIndex = -1;
 }
 
+static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
+    if (self->mDrawnXfbIndex >= 0) {
+        return self->mBuffer[self->mDrawnXfbIndex];
+    }
+    return NULL;
+}
+
 static inline JUTXfb* JUTXfb_construct(JUTXfb* self, void* heap, s32 bufferNum) {
     if (self != NULL) {
         const GXRenderModeObj* mode;

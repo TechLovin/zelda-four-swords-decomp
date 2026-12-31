@@ -219,10 +219,7 @@ void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
 s32 fn_8003843C(JASTrack* track);
 s32 fn_80038904(JASTrack* track);
 u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 release);
-#pragma cplusplus on
-struct TTrackList;
-extern "C" void fn_800391E0(TTrackList* list); /* JASTrack::TList::seqMain */
-#pragma cplusplus reset
+void fn_800391E0(void* arg); /* JASTrack::TList::seqMain */
 JASTrack* fn_800388EC(JASTrack* track); /* JASTrack::getRootTrack */
 
 void fn_80037C8C(JASTrack* track, u16 release);

@@ -311,6 +311,10 @@ void fn_800A7338(void) {
 
 }
 
+u32 fn_800ADF0C(void) {
+    return 'IBLF';
+}
+
 void fn_800ADF18(J2DIndBlockFull* self, u8 num) {
     self->mIndTexStageNum = num;
 }

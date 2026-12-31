@@ -366,16 +366,6 @@ struct OSThread {
     /* 0x000 */ u8 unk_0x000[0x318];
 }; // size 0x318
 
-#ifndef JKRDISPOSER_DEFINED
-class JKRDisposer {
-public:
-    /* 0x08 */ virtual ~JKRDisposer();
-
-    /* 0x04 */ JKRHeap* mDisposerHeap;
-    /* 0x08 */ JSUPtrLink mDisposerLink;
-}; // size 0x18
-#endif
-
 class JKRThread : public JKRDisposer {
 public:
     /* JKRThread::TLoad */

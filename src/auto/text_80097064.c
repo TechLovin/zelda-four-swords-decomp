@@ -337,14 +337,30 @@ struct JUTColor {
 
 class JUTPalette;
 
+extern "C" void* fn_80084370(u32 size); /* operator new */
+
 class JUTTexture {
 public:
+    JUTTexture() {
+        mFlags &= 2;
+        mEmbPalette = 0;
+        mTexInfo = 0;
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     s32 getWidth() const { return mTexInfo->width; }
     s32 getHeight() const { return mTexInfo->height; }
+    const ResTIMG* getTexInfo() const { return mTexInfo; }
 
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
-};
+    /* 0x24 */ void* mTexData;
+    /* 0x28 */ JUTPalette* mEmbPalette;
+    /* 0x2C */ u8 unk_0x2C[0x3B - 0x2C];
+    /* 0x3B */ u8 mFlags;
+    /* 0x3C */ u8 unk_0x3C[0x4];
+}; // size 0x40
 
 /* Slot and member names follow JSystem where the use is clear */
 class J2DPicture : public J2DDrawPane {

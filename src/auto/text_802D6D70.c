@@ -127,7 +127,10 @@ typedef struct UnkStruct_8050EC80 {
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
 typedef struct UnkStruct_80529DEC {
-    /* 0x000 */ u8 pad_0x000[0x128];
+    /* 0x000 */ u8 pad_0x000[0x118];
+    /* 0x118 */ s32 unk_0x118;
+    /* 0x11C */ s32 unk_0x11C;
+    /* 0x120 */ u8 pad_0x120[0x8];
     /* 0x128 */ s32 unk_0x128;
     /* 0x12C */ s32 unk_0x12C;
 } UnkStruct_80529DEC; /* the rest isn't known yet */

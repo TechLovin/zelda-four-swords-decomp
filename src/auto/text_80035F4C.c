@@ -157,6 +157,10 @@ u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
 void fn_800334D0(void* intrMgr, u32 index);
 
+f32 fn_8002A1F0(void);      /* JASDriver::getDacRate */
+u32 fn_8002A1F8(void);      /* JASDriver::getSubFrames, inferred */
+u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
+
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 

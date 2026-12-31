@@ -9,3 +9,7 @@ void fn_800845E4(void) {
 
 }
 
+void fn_800851B8(void) {
+
+}
+

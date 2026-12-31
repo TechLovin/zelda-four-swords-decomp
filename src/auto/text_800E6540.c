@@ -1662,7 +1662,6 @@ void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
 }
 
-#pragma gecko_float_typecasts on
 void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;

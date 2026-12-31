@@ -223,6 +223,15 @@ BOOL fn_80035FF8(JASSeqReader* reader, u32 offset) {
     return TRUE;
 }
 
+BOOL fn_80036038(JASSeqReader* reader, u16 count) {
+    if (reader->mStackDepth >= 8) {
+        return FALSE;
+    }
+    reader->mReturnAddr[reader->mStackDepth] = reader->mCurPos;
+    reader->mLoopTimer[reader->mStackDepth++] = count;
+    return TRUE;
+}
+
 u8 fn_8003607C(JASSeqReader* reader) {
     u16 count;
 

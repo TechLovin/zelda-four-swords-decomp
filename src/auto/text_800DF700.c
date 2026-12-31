@@ -1,5 +1,14 @@
 /* Functions from 0x800DF700 to 0x800E2998, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 typedef struct UnkStruct_800DF9DC {
     /* 0x00 */ void* vtable;
@@ -125,6 +134,21 @@ u16 fn_800E28F8(J3DShapeMtxMulti* self, u16 idx) {
 
 void fn_800E2908(void) {
 
+}
+
+extern u8 lbl_8049BD2C[];
+extern u8 lbl_8049BD74[];
+HandlerTable* fn_800E290C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BD2C;
+        if (self != NULL) {
+            self->vtable = lbl_8049BD74;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 u32 fn_800E2968(void) {

@@ -247,7 +247,7 @@ struct JPAResource {
     /* 0x18 */ JPAParticleFunc* mDrawParticleChildFuncs;
     /* 0x1C */ JPABaseShape* mBaseShape;
     /* 0x20 */ JPAExtraShape* mExtraShape;
-    /* 0x24 */ void* unk_0x24;
+    /* 0x24 */ JPAChildShape* mChildShape;
     /* 0x28 */ JPAExTexShape* mExTexShape;
     /* 0x2C */ struct JPADynamicsBlock* mDynamicsBlock;
     /* 0x30 */ struct JPAFieldBlock** mFieldBlocks;

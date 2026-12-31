@@ -122,5 +122,17 @@ extern "C" void fn_8002811C(JSUPtrList* list) {
         fn_80087298(list, link);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002819C(JSUPtrList* list) {
+    JASCriticalSection cs;
+
+    for (JSUPtrLink* link = list->mHead; link != NULL; link = link->mNext) {
+        UnkCallbackLink_8002811C* callback = (UnkCallbackLink_8002811C*)link->mObject;
+        callback->mFunc(callback->mArg);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 

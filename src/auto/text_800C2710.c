@@ -1247,14 +1247,15 @@ extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
         return fn_800C7270(&table[idx], &self->mWeight[table[idx].mOffset], self->base.mFrame);
     }
 }
-#pragma cplusplus reset
-UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
+
+extern "C" UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     UnkStruct_800C54B4_baseCt(self);
     self->base.vtable = lbl_8049A958;
     self->unk_0x18 = NULL;
     self->unk_0x1C = NULL;
     return self;
 }
+#pragma cplusplus reset
 
 J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
     J3DAnmColor* color = J3DAnmColor_ct((J3DAnmColor*)self);

@@ -36,7 +36,8 @@ typedef struct UnkStruct_8053AAF8 {
 } UnkStruct_8053AAF8;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern f32 lbl_80539D44[]; // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern const f32 lbl_8054111C;
 extern const f32 lbl_80541120;
 
@@ -93,5 +94,20 @@ void fn_802D6BE0(UnkScene* self, u8 value) {
 
 void fn_802D6BF8(UnkScene* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F2 = value;
+}
+
+void fn_802D6C10(UnkScene* self, const Vec2f* pos, u32 id) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (id == lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i] &&
+            Vec2f_equals(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[i], pos)) {
+            Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x130E8[i], lbl_8054111C, lbl_8054111C);
+            lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13128[i] = -1;
+            Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[i], lbl_8054111C, lbl_8054111C);
+            lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i] = -1;
+            return;
+        }
+    }
 }
 

@@ -48,6 +48,27 @@ extern JASSeqParser lbl_8053A380;
 
 void fn_80035F4C(JASSeqReader* reader);
 void fn_80035FA0(JASSeqReader* reader, void* base);
+u8 fn_800374C8(JASTrack* track, u32 noteId);
+void fn_800334D0(JASSeqCtrl* ctrl, u32 index);
+void fn_8003353C(JASSeqCtrl* ctrl);
+void fn_800335CC(JASSeqCtrl* ctrl);
+
+static inline u32 JASSeqReader_get24(JASSeqReader* reader, u32 offset) {
+    return *(u32*)(reader->mBase + (offset - 1)) & 0xFFFFFF;
+}
+
+static inline s32 JASSeqCtrl_findIntr(JASSeqCtrl* ctrl) {
+    s32 i = 0;
+    u32 pending = ctrl->unk_0x4E & ctrl->unk_0x4C;
+
+    for (; pending != 0; pending >>= 1, i++) {
+        if (pending & 1) {
+            ctrl->unk_0x4C &= ~(1 << i);
+            return i;
+        }
+    }
+    return -1;
+}
 
 void fn_80033018(JASRegisterParam* param) {
     u32 i;

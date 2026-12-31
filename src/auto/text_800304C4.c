@@ -104,12 +104,12 @@ JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" BOOL fn_80030570(JASDrumSet* self, s32 key, s32 velocity, JASInstParam* param) {
+extern "C" BOOL fn_80030570(JASDrumSet* self, u32 key, s32 velocity, JASInstParam* param) {
     JASPerc* perc;
     JASInstEffect* effect;
     u32 i;
 
-    if ((u32)key >= 128) {
+    if (key >= 128) {
         return FALSE;
     }
     perc = self->mPercs[key];
@@ -125,11 +125,11 @@ extern "C" BOOL fn_80030570(JASDrumSet* self, s32 key, s32 velocity, JASInstPara
     param->mDirectRelease = perc->unk_0xC;
 
     lbl_804B2880.mTarget = 0;
-    lbl_804B2880.unk_0x04 = lbl_8053B1B0;
+    lbl_804B2880.unk_0x04 = 1.0f;
     lbl_804B2880.unk_0x08 = NULL;
     lbl_804B2880.unk_0x0C = NULL;
-    lbl_804B2880.mScale = lbl_8053B1B0;
-    lbl_804B2880.unk_0x14 = lbl_8053B1B4;
+    lbl_804B2880.mScale = 1.0f;
+    lbl_804B2880.unk_0x14 = 0.0f;
     if (!lbl_8053A354) {
         lbl_8053A350 = &lbl_804B2880;
         lbl_8053A354 = TRUE;

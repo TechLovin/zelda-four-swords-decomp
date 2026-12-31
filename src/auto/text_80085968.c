@@ -847,7 +847,27 @@ typedef struct JUTConsole {
     /* 0x4C */ JUTFont* mFont;
     /* 0x50 */ u8 unk_0x50[0x8];
     /* 0x58 */ u32 mOutput;
-} JUTConsole;
+    /* 0x5C */ u8 unk_0x5C[0x10];
+} JUTConsole; // size 0x6C
+
+typedef struct JUTConsoleManager JUTConsoleManager;
+
+extern u8 lbl_804990B8[];               /* JUTConsole's vtable */
+extern JUTConsoleManager* lbl_8053A8E0; /* JUTConsoleManager::sManager */
+
+void* fn_8007E75C(void* self, s16 shouldDelete);                  /* JKRDisposer::~JKRDisposer */
+void fn_80088C54(JUTConsoleManager* self, JUTConsole* console);   /* JUTConsoleManager::removeConsole */
+
+/* Each line of the buffer is an attribute byte, then mColumns characters and a terminator. */
+/* JUTConsole::setLineAttr */
+static inline void setLineAttr(JUTConsole* self, s32 line, u8 attr) {
+    self->mBuffer[(self->mColumns + 2) * line] = attr;
+}
+
+/* JUTConsole::getLinePtr */
+static inline u8* getLinePtr(const JUTConsole* self, s32 line) {
+    return &self->mBuffer[(self->mColumns + 2) * line] + 1;
+}
 
 #pragma cplusplus on
 typedef union JUTColor {

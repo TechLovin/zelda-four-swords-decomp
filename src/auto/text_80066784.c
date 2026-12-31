@@ -430,6 +430,35 @@ s32 fn_80066784(CircleBuffer* cb, void* data, u32 size) {
     return 0;
 }
 
+s32 fn_8006688C(CircleBuffer* cb, void* data, u32 size) {
+    u32 bytesToEnd;
+
+    if (size > cb->bytesToWrite) {
+        return -1;
+    }
+
+    fn_80066DAC(&cb->unk_0x18);
+    bytesToEnd = cb->size - (cb->writePtr - cb->start);
+
+    if (bytesToEnd >= size) {
+        memcpy(cb->writePtr, data, size);
+        cb->writePtr += size;
+    } else {
+        memcpy(cb->writePtr, data, bytesToEnd);
+        memcpy(cb->start, (u8*)data + bytesToEnd, size - bytesToEnd);
+        cb->writePtr = cb->start + size - bytesToEnd;
+    }
+
+    if (cb->size == cb->writePtr - cb->start) {
+        cb->writePtr = cb->start;
+    }
+
+    cb->bytesToWrite -= size;
+    cb->bytesToRead += size;
+    fn_80066D88(&cb->unk_0x18);
+    return 0;
+}
+
 void fn_80066994(CircleBuffer* cb, void* buffer, u32 size) {
     cb->start = buffer;
     cb->size = size;

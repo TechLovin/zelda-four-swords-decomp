@@ -160,9 +160,9 @@ void fn_800306DC(JASDrumSet* self, s32 index, JASPerc* perc) {
 }
 
 void fn_800306EC(JASPerc* self) {
-    self->unk_0x0 = lbl_8053B1B0;
-    self->unk_0x4 = lbl_8053B1B0;
-    self->unk_0x8 = lbl_8053B1B8;
+    self->unk_0x0 = 1.0f;
+    self->unk_0x4 = 1.0f;
+    self->unk_0x8 = 0.5f;
     self->unk_0xC = 1000;
     self->mEffects = NULL;
     self->mVeloRegionCount = 0;

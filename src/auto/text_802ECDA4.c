@@ -63,3 +63,29 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802ECDA4(UnkClass_802ECDA4* self) {
+    self->unk_0x23C = self->mParams & 0xF;
+    self->unk_0x254 = (self->mParams >> 4) & 0xF;
+
+    UnkCamera* camera = lbl_8053AB10->unk_0x24;
+    self->mEffectPos.x = -camera->unk_0x10;
+    self->mEffectPos.y = -camera->unk_0x20;
+    self->mEffectPos.z = lbl_805413F8;
+
+    if (self->unk_0x23C & 1) {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mEffectPos, 0x3E6, 1, 1, 0, 0, 1, lbl_805413FC);
+    } else if (self->unk_0x23C & 2) {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mEffectPos, 0x3E5, 1, 1, 0, 0, 1, lbl_805413FC);
+    } else if (self->unk_0x23C & 4) {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mEffectPos, 0x3E4, 1, 1, 0, 0, 1, lbl_805413FC);
+    } else {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mEffectPos, 0x3EB, 1, 1, 0, 0, 1, lbl_805413FC);
+    }
+
+    self->unk_0x240 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x230 = new UnkClass_804578F4(0, 0, 8);
+}
+#pragma cplusplus reset

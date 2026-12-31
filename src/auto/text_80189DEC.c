@@ -71,6 +71,10 @@ void fn_8018A5C8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xBB) = arg1;
 }
 
+void fn_8018A5D0(JPABaseEmitter* self) {
+    self->mStatus &= ~4;
+}
+
 UnkStruct_802D6A9C* fn_801F856C(void);
 void fn_801F68E0(UnkStruct_802D6A9C* self);
 void fn_8018A660(void) {

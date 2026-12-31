@@ -99,3 +99,22 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80220F54(UnkActor_80220F54* self) {
+    UnkDrawParams params;
+    s32 layer;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x30 = 0xE;
+    params.unk_0x2E = 0x40;
+    layer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+        params.unk_0x1F = 0;
+    }
+    if (self->unk_0x248 == 2) {
+        fn_801EF574(lbl_8046AAA0, self->unk_0x280, self->unk_0x00C, &params);
+    } else {
+        fn_801F06F0(self, lbl_8046AAA0, self->unk_0x280, lbl_8053FE74, lbl_8053FE74, &params, 7);
+        fn_80307830(self->unk_0x198, self->mLayer, self->unk_0x00C, self->unk_0x280, 0, 1, 0, 4);
+    }
+}

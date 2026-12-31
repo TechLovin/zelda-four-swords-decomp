@@ -69,3 +69,14 @@ struct UnkStruct_80160278 {
     /* 0x294 */ JUTTexture* unk_0x294;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_80160278* fn_801602E8(UnkStruct_80160278* self, JKRHeap* heap) {
+    self->vtable = lbl_804A03A8;
+    fn_80066FFC(self->unk_0x084, (void*)fn_8003B2CC, NULL, sizeof(UnkVec_801602E8), 32);
+    fn_80083A68(heap);
+    self->unk_0x290 = new (heap, 0) JUTTexture((const ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_804661B0));
+    self->unk_0x294 = new (heap, 0) JUTTexture((const ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_804661BC));
+    return self;
+}
+#pragma cplusplus reset

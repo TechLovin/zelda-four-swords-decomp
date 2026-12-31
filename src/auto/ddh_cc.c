@@ -374,6 +374,11 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
+s32 ddh_cc_initinterrupts(void) {
+    fn_800705E4();
+    return 0;
+}
+
 s32 ddh_cc_peek(void) {
     u8 buffer[DDH_BUFFER_SIZE];
     s32 poll = fn_800705E8();

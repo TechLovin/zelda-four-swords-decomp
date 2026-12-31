@@ -53,9 +53,13 @@ static inline int getEfbHeight(JUTVideo* video) {
 }
 
 #pragma cplusplus on
-struct TVec3Base {
-    TVec3Base() {}
-    TVec3Base(const TVec3Base& other) {
+struct TVec3f {
+    TVec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    TVec3f(const TVec3f& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other;
         z = other.z;
         *(__vec2x32float__*)this = xy;
@@ -64,14 +68,6 @@ struct TVec3Base {
     f32 x;
     f32 y;
     f32 z;
-};
-
-struct TVec3f : public TVec3Base {
-    TVec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
 };
 
 extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);

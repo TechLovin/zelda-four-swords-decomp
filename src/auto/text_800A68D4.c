@@ -1343,6 +1343,29 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AA6FC(J2DTevBlock4* self, u32 index, const ResTLUT* tlut) {
+    if (index >= 4) {
+        return false;
+    }
+    if (tlut != NULL) {
+        if (self->mPalette[index] == NULL) {
+            self->mPalette[index] = new JUTPalette(index, tlut);
+            if (self->mPalette[index] == NULL) {
+                return false;
+            }
+        } else {
+            fn_8008EB34(self->mPalette[index], 0, tlut);
+        }
+        if (self->mTexture[index] != NULL) {
+            fn_800926F0(self->mTexture[index], self->mPalette[index]);
+        }
+    } else {
+        dtor_80084580(self->mPalette[index]);
+        self->mPalette[index] = 0;
+    }
+    return true;
+}
+
 extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
     u8 fontFlag = self->mUndeleteFlag & 0x80;
     self->mUndeleteFlag &= 0x7F;

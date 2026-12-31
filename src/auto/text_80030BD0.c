@@ -10,6 +10,78 @@ typedef struct UnkStruct_80030EA4 {
     /* 0x2C */ s32 unk_0x2C;
 } UnkStruct_80030EA4;
 
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JSUTree {
+    /* 0x00 */ JSUPtrList mList;
+    /* 0x0C */ JSUPtrLink mLink;
+} JSUTree; // size 0x1C
+
+typedef struct JASHeap {
+    /* 0x00 */ JSUTree mTree;
+    /* 0x1C */ u8 mMutex[0x18];
+    /* 0x34 */ void* mDisposer;
+    /* 0x38 */ u8* mBase;
+    /* 0x3C */ u32 mSize;
+    /* 0x40 */ u32 unk_0x40;
+} JASHeap; // size 0x44
+
+/* Probably JASWaveArc: a JASDisposer that owns a heap. */
+typedef struct JASWaveArc {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JASHeap mHeap;
+    /* 0x48 */ s32 unk_0x48;
+    /* 0x4C */ s32 unk_0x4C;
+    /* 0x50 */ s32 mEntryNum;
+    /* 0x54 */ u32 mFileLength;
+    /* 0x58 */ u16 unk_0x58;
+    /* 0x5A */ u16 unk_0x5A;
+    /* 0x5C */ u8 mMutex[0x18];
+} JASWaveArc;
+
+extern u8 lbl_80491B10[]; /* JASWaveArc vtable */
+extern u8 lbl_80491B28[]; /* JASDisposer vtable */
+
+JASHeap* fn_80028374(JASHeap* self, void* disposer);
+void fn_80043530(void* mutex);
+void dtor_80084580(void* ptr);
+void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete);
+
+static inline void JASDisposer_ct(JASWaveArc* self) {
+    self->vtable = lbl_80491B28;
+}
+
+static inline void JASDisposer_dt(JASWaveArc* self) {
+    if (self != NULL) {
+        self->vtable = lbl_80491B28;
+    }
+}
+
+static inline void JSUTree_dt(JSUTree* self) {
+    if (self != NULL) {
+        fn_80086E44(&self->mLink, 0);
+        fn_80086EDC(&self->mList, 0);
+    }
+}
+
+static inline void JASHeap_dt(JASHeap* self) {
+    if (self != NULL) {
+        JSUTree_dt(&self->mTree);
+    }
+}
+
 extern u8 lbl_804919E4[];
 extern u8 lbl_80491A88[];
 extern s32 lbl_80539BD8[2];

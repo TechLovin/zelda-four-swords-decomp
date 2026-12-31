@@ -133,26 +133,6 @@ u8 fn_80236B50(s32 player);
 s32 fn_8023DE58(s32 player);
 u8 fn_8023F264(s32 player);
 #pragma use_lmw_stmw on
-/* picks another player on the actor's layer, starting from a random one */
-static inline BOOL UnkActor_selectOtherPlayer(UnkActor_80189F74* self, s32 current) {
-    s32 player = lbl_8053E050 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (player != current && fn_8023F264(player) && UnkActor_getLayer(self) == fn_8023DE58(player) &&
-            player == fn_8022EA0C(player) && !fn_80230188(player) && !fn_80236B50(player) && !fn_8022DCD8(player)) {
-            self->unk_0x94 = player;
-            if (lbl_8053AB78 == 1) {
-                self->unk_0x27C = self->unk_0x94;
-            }
-            return TRUE;
-        }
-        player++;
-        player &= 3;
-    }
-    return FALSE;
-}
-
 u16 fn_80189DEC(UnkActor_80189F74* self) {
     s32 current = fn_8022EA0C(self->unk_0x94);
 

@@ -4576,6 +4576,15 @@ void fn_8005ACEC(GXVtxDescList* attrPtr) {
     attrPtr[attr].attr = GX_VA_NULL;
 }
 
+void fn_8005AD7C(void) {
+    __GXData->vcdLo = 0;
+    SET_REG_FIELD(__GXData->vcdLo, 2, 9, 1);
+    __GXData->vcdHi = 0;
+    __GXData->hasNrms = 0;
+    __GXData->hasBiNrms = 0;
+    __GXData->dirtyState |= 8;
+}
+
 void fn_8005D160(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }

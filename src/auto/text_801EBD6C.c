@@ -69,3 +69,22 @@ static inline void addRect(const UnkRect* rect, s32 arg1, s32 arg2) {
     UnkStruct_804CB8B0* manager = fn_8020D58C();
     fn_8020D8C0(&manager->mLists[manager->unk_0x0], rect, arg1, arg2);
 }
+
+void fn_801EBD6C(UnkActor* self, s32 arg1) {
+    UnkRect rect;
+    UnkStruct_804CB8B0* manager;
+    s32 id;
+    s32 layer;
+
+    fn_801ED8F0(&self->unk_0x2B6);
+    fn_80215F30(&self->unk_0x2B8);
+    fn_801CE0A4(self, arg1);
+    UnkRect_set(&rect, self->mPosX - lbl_8053F6BC, self->mPosY - lbl_8053F6BC, lbl_8053F6BC + self->mPosX,
+                lbl_8053F6BC + self->mPosY);
+    fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
+    id = self->unk_0x198;
+    layer = self->unk_0x004;
+    manager = fn_8020D58C();
+    fn_8020D8C0(&manager->mLists[manager->unk_0x0], &rect, layer, id);
+    lbl_8053A160 = fn_80215A94(&self->unk_0x2B8);
+}

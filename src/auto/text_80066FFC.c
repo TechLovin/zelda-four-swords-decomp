@@ -4,6 +4,7 @@
 
 #pragma exceptions on
 #pragma cplusplus on
+#pragma defer_codegen on
 
 typedef void* ConstructorDestructor;
 

@@ -139,6 +139,9 @@ s32 fn_80038904(JASTrack* track);
 u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 release);
 void fn_800391E0(void* list);
 
+void fn_80037C8C(JASTrack* track, u16 release);
+
+extern const JASOscillatorData lbl_8045D368;
 extern const u32 lbl_8053B288;
 u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);

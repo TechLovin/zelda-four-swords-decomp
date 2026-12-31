@@ -43,26 +43,30 @@ static inline UnkActor_80319A58* getActor(const UnkActorManager_80319A58* self, 
 }
 
 void fn_80319A58(UnkActor_80319A58* self) {
-    UnkActor_80319A58* actor;
+    u32 params;
+    s32 id;
     s32 count;
     s32 i;
 
     if (self->unk_0x238 != 0) {
         return;
     }
-    count = fn_801F856C()->mCount;
+    count = getCount(fn_801F856C());
     for (i = 0; i < count; i++) {
-        actor = fn_801F856C()->mActors[i];
-        if (actor != NULL && actor->mType == 'JIJI' && actor->unk_0x004 == self->unk_0x004 &&
-            ((actor->params >> 16) & 0xFF) == 0x2A) {
-            self->unk_0x258 = fn_801F9484(fn_801F856C(), 'SNPC', self->unk_0x004, actor->pos,
-                                          (actor->params & 0xFFF) | 0x90000, -1, -1);
-            if (self->unk_0x258 >= 0) {
-                UnkActor_80319A58* npc = fn_801F666C(fn_801F856C(), self->unk_0x258);
-                npc->unk_0x258 = self->mId;
-                actor->unk_0x11C = 0;
+        UnkActor_80319A58* actor = getActor(fn_801F856C(), i);
+        if (actor != NULL && actor->mType == 'JIJI' && actor->unk_0x004 == self->unk_0x004) {
+            params = actor->params;
+            if (((params >> 16) & 0xFF) == 0x2A) {
+                self->unk_0x258 = fn_801F9484(fn_801F856C(), 'SNPC', self->unk_0x004, actor->pos,
+                                              (params & 0xFFF) | 0x90000, -1, -1);
+                id = self->unk_0x258;
+                if (id >= 0) {
+                    UnkActor_80319A58* npc = fn_801F666C(fn_801F856C(), id);
+                    npc->unk_0x258 = self->mId;
+                    actor->unk_0x11C = 0;
+                }
+                return;
             }
-            return;
         }
     }
 }

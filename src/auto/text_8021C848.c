@@ -11,29 +11,33 @@ typedef struct UnkStruct_8021CBA0 {
     /* 0x14 */ u8 unk_0x14;  /* finished */
 } UnkStruct_8021CBA0;
 
-typedef struct UnkStruct_8046A688 {
-    /* 0x00 */ s32 unk_0x00[7];    /* frame durations of type 1 */
-    /* 0x1C */ s32 unk_0x1C[4][1]; /* type 0 */
-    /* 0x2C */ s32 unk_0x2C[4][7]; /* type 1 */
-    /* 0x9C */ s32 unk_0x9C[4][2]; /* type 2 */
-} UnkStruct_8046A688;
+/* frame durations of types 0, 1 and 2 */
+static const s32 lbl_8053FD20[1] = { 3 };
+static const s32 lbl_8046A688[7] = { 5, 4, 4, 4, 4, 4, 5 };
+static const s32 lbl_8053FD24[2] = { 3, 4 };
 
-extern const UnkStruct_8046A688 lbl_8046A688;
-extern const s32 lbl_8053FD20[1]; /* frame durations of type 0 */
-extern const s32 lbl_8053FD24[2]; /* frame durations of type 2 */
+/* frame values of types 0, 1 and 2, by variant */
+static const s32 lbl_8046A6A4[4][1] = { { 0xF1 }, { 0xF9 }, { 0x101 }, { 0x109 } };
+static const s32 lbl_8046A6B4[4][7] = {
+    { 0xF2, 0xF7, 0xF6, 0xF5, 0xF4, 0xF3, 0xF2 },
+    { 0xFA, 0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA },
+    { 0x102, 0x107, 0x106, 0x105, 0x104, 0x103, 0x102 },
+    { 0x10A, 0x10F, 0x10E, 0x10D, 0x10C, 0x10B, 0x10A },
+};
+static const s32 lbl_8046A724[4][2] = { { 0xF1, 0x3C }, { 0xF9, 0x3D }, { 0x101, 0x3E }, { 0x109, 0x3F } };
 
 static inline s32 getFrameValue(const UnkStruct_8021CBA0* self) {
     s32 value = 0;
 
     switch (self->unk_0x00) {
     case 0:
-        value = lbl_8046A688.unk_0x1C[self->unk_0x10][self->unk_0x08];
+        value = lbl_8046A6A4[self->unk_0x10][self->unk_0x08];
         break;
     case 1:
-        value = lbl_8046A688.unk_0x2C[self->unk_0x10][self->unk_0x08];
+        value = lbl_8046A6B4[self->unk_0x10][self->unk_0x08];
         break;
     case 2:
-        value = lbl_8046A688.unk_0x9C[self->unk_0x10][self->unk_0x08];
+        value = lbl_8046A724[self->unk_0x10][self->unk_0x08];
         break;
     }
     return value;
@@ -58,18 +62,23 @@ void fn_8021CA70(UnkStruct_8021CBA0* self, s32 type) {
 
 s32 fn_8021CB18(const UnkStruct_8021CBA0* self) {
     s32 total = 0;
+    int i;
 
     switch (self->unk_0x00) {
     case 0:
-        total = lbl_8053FD20[0];
+        for (i = 0; i < 1; i++) {
+            total += lbl_8053FD20[i];
+        }
         break;
     case 1:
-        total = lbl_8046A688.unk_0x00[0] + lbl_8046A688.unk_0x00[1] + lbl_8046A688.unk_0x00[2] +
-                lbl_8046A688.unk_0x00[3] + lbl_8046A688.unk_0x00[4] + lbl_8046A688.unk_0x00[5] +
-                lbl_8046A688.unk_0x00[6];
+        for (i = 0; i < 7; i++) {
+            total += lbl_8046A688[i];
+        }
         break;
     case 2:
-        total = lbl_8053FD24[0] + lbl_8053FD24[1];
+        for (i = 0; i < 2; i++) {
+            total += lbl_8053FD24[i];
+        }
         break;
     }
     return total;

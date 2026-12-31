@@ -1337,6 +1337,9 @@ extern BOOL lbl_8053A6D8;       // GXOverflowSuspendInProgress
 extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
 extern void fn_8003F648(void);                              // PPCSync
 extern void fn_8005BA0C(void);                              // GXFlush
+extern void fn_8005A26C(u8 link);                           // __GXFifoLink
+extern void fn_8005A2A0(u32 hiWatermarkInt, u8 loWatermarkInt); // __GXWriteFifoIntEnable
+extern void fn_8005A2D0(u32 hiWatermarkClr, u8 loWatermarkClr); // __GXWriteFifoIntReset
 
 #define GX_MT_NULL 0
 #define GX_MT_XF_FLUSH 1
@@ -2582,6 +2585,27 @@ void OSReport(const char* msg, ...) {
     vprintf(msg, args);
     va_end(args);
 }
+
+#pragma dont_inline on
+void fn_80041FB4(const char* file, int line, const char* msg, ...) {
+    va_list args;
+    u32 i;
+    u32* p;
+
+    OSDisableInterrupts();
+    va_start(args, msg);
+    vprintf(msg, args);
+    va_end(args);
+    OSReport(" in \"%s\" on line %d.\n", file, line);
+
+    OSReport("\nAddress:      Back Chain    LR Save\n");
+    for (i = 0, p = (u32*)fn_800419AC(); p != NULL && (u32)p != 0xFFFFFFFF && i++ < 16; p = (u32*)*p) {
+        OSReport("0x%08x:   0x%08x    0x%08x\n", p, p[0], p[1]);
+    }
+
+    PPCHalt();
+}
+#pragma dont_inline reset
 
 u16 fn_800425E0(void) {
     if (lbl_80539C18 <= 1) {
@@ -9855,6 +9879,39 @@ s32 fn_80064E3C(void* data, u32 start, u32* length, s32 accessOptions, BOOL read
     }
 
     gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
+}
+
+s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
+    s32 error = DS_InvalidMemory;
+    u32 start;
+    u32 end;
+    s32 i;
+
+    start = address;
+    end = address + (length - 1);
+
+    if (end < start) {
+        return DS_InvalidMemory;
+    }
+
+    for (i = 0; i < (s32)(sizeof(lbl_8045D928) / sizeof(lbl_8045D928[0])); i++) {
+        if (start <= lbl_8045D928[i].end && end >= lbl_8045D928[i].start) {
+            if ((accessType == VALIDMEM_Readable && !lbl_8045D928[i].readable) ||
+                (accessType == VALIDMEM_Writeable && !lbl_8045D928[i].writeable)) {
+                error = DS_InvalidMemory;
+            } else {
+                error = DSREPLY_NoError;
+                if (start < lbl_8045D928[i].start) {
+                    error = fn_80064F88(start, lbl_8045D928[i].start - start, accessType);
+                }
+                if (error == DSREPLY_NoError && end > lbl_8045D928[i].end) {
+                    error = fn_80064F88(lbl_8045D928[i].end, end - lbl_8045D928[i].end, accessType);
+                }
+            }
+            break;
+        }
+    }
     return error;
 }
 

@@ -253,7 +253,7 @@ static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, u32 addr, u
 
 static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, u32 addr, u32 size) {
     for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
-        if (intersectsLink(addr, size, link)) {
+        if (intersectsRange(addr, size, ((JAISe*)link->mObject)->mSeqData)) {
             return true;
         }
     }
@@ -367,6 +367,20 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
     self->unk_0x4 = 0;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80022E94(JAISeMgr* self, const JAISeqDataRegion& region) {
+    u32 addr = region.mAddr;
+    u32 size = region.mSize;
+
+    for (s32 i = 0; i < 16; i++) {
+        if (isUsingCategorySeqData(&self->mCategories[i], addr, size)) {
+            return true;
+        }
+    }
+    return false;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

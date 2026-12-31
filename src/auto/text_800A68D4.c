@@ -401,9 +401,9 @@ s32 fn_800A7184(void) {
 
 J2DIndTevStage* fn_800A7298(J2DIndTevStage* self) {
     J2DIndTevStageInfo info = lbl_80463264;
-    self->mFlags = (info.mIndStage << 0) | (info.mIndFormat << 2) | (info.mBiasSel << 4) | (info.mWrapS << 8) |
-                   (info.mWrapT << 11) | (info.mMtxSel << 16) | (info.mPrev << 20) | (info.mLod << 21) |
-                   (info.mAlphaSel << 22);
+    self->mFlags = (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
+                   (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
+                   (info.mIndStage << 0);
     return self;
 }
 

@@ -454,18 +454,3 @@ s32 ddh_cc_initialize(void* inputPendingPtr, void* callback) {
     return 0;
 }
 
-s32 fn_800669E4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
-}
-
-s32 gdev_cc_close(void) {
-    return 0;
-}
-
-s32 gdev_cc_shutdown(void) {
-    return 0;
-}
-
-void fn_80066DDC(void) {
-
-}

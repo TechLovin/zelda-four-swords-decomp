@@ -24,3 +24,8 @@ extern void* lbl_8053AC98;
 
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 arg3, u16 arg4);
 
+void fn_80310E48(UnkStruct_80310E48* self) {
+    fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->unk_0x4, 0x10);
+    self->unk_0x234 = -1;
+    self->unk_0x230 = 0;
+}

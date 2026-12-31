@@ -41,13 +41,27 @@ extern const f32 lbl_80542708; /* 0.4f */
 extern const f32 lbl_8054270C;
 
 UnkScene* fn_802D6A9C(void);
-void fn_8018330C(u32* color);
 
-static inline void UnkActor_initColor(UnkActor* self) {
-    u32 color;
+#pragma cplusplus on
+struct TColor {
+    u32 toUInt32() const { return *(u32*)&r; }
 
-    fn_8018330C(&color);
-    self->mStartColor = color;
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+}; // size 0x4
+
+extern "C" TColor fn_8018330C();
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8035335C(UnkActor* self) {
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x26C = fn_802D6A9C()->unk_0xCC;
+    self->unk_0x230 = 0;
+    self->mStartColor = fn_8018330C().toUInt32();
     self->mColor = self->mStartColor;
     self->mRed = (self->mStartColor >> 24) & 0xFF;
     self->mGreen = (self->mStartColor >> 16) & 0xFF;
@@ -59,26 +73,5 @@ static inline void UnkActor_initColor(UnkActor* self) {
     self->unk_0x264 = lbl_805426B8;
     self->unk_0x268 = lbl_805426B8;
     self->unk_0x260 = lbl_805426B8;
-}
-
-#pragma cplusplus on
-extern "C" void fn_8035335C(UnkActor* self) {
-    u32 color;
-
-    self->unk_0x234 = 0;
-    self->unk_0x238 = 0;
-    self->unk_0x26C = fn_802D6A9C()->unk_0xCC;
-    self->unk_0x230 = 0;
-    fn_8018330C(&color);
-    self->mStartColor = color;
-    self->mColor = self->mStartColor;
-    self->mRed = (self->mStartColor >> 24) & 0xFF;
-    self->mGreen = (self->mStartColor >> 16) & 0xFF;
-    self->mBlue = (self->mStartColor >> 8) & 0xFF;
-    self->mAlpha = self->mStartColor & 0xFF;
-    self->mRedStep = -(lbl_80542708 * self->mRed) / lbl_8054270C;
-    self->mGreenStep = -(lbl_80542708 * self->mGreen) / lbl_8054270C;
-    self->mBlueStep = -(lbl_80542708 * self->mBlue) / lbl_8054270C;
-    self->unk_0x260 = self->unk_0x268 = self->unk_0x264 = lbl_805426B8;
 }
 #pragma cplusplus reset

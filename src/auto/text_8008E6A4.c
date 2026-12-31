@@ -1132,7 +1132,6 @@ void fn_80092AF0(void) {
         lbl_8053A980 = NULL;
     }
 }
-
 JUTVideo* fn_80092B38(JUTVideo* self, const GXRenderModeObj* mode) {
     self->vtable = lbl_80499510;
     self->mRenderObj = NULL;

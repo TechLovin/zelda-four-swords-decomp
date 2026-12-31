@@ -19,6 +19,11 @@ extern u32 lbl_80539BD4;
 BOOL fn_80027EC4(Queue* queue, u32 arg1, u32 arg2);
 int fn_80027F60(Queue* queue, u32 arg1, u32 arg2);
 
+void fn_8002CE2C(void);
+void fn_8002C308(void) {
+    fn_8002CE2C();
+}
+
 u16 fn_8002C328(void) {
     return lbl_80539BD0;
 }

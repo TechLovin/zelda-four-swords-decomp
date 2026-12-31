@@ -850,6 +850,37 @@ typedef struct JUTConsole {
     /* 0x5C */ u8 unk_0x5C[0x10];
 } JUTConsole; // size 0x6C
 
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); /* operator new */
+
+#pragma cplusplus on
+/* JSystem's JGadget::TLinkList<JUTConsole, -0x18>; not a template, those are instantiated after the cplusplus reset */
+struct TConsoleLinkList : public TNodeLinkList {
+    struct iterator : public TNodeLinkList::iterator {
+        explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
+    };
+
+    static TLinkListNode* Element_toNode(JUTConsole* element) { return &element->mListNode; }
+
+    iterator end() { return iterator(TNodeLinkList::end()); }
+
+    iterator Insert(iterator pos, JUTConsole* element) {
+        return iterator(fn_80087950(this, pos, Element_toNode(element)));
+    }
+
+    void Push_back(JUTConsole* element) { Insert(end(), element); }
+};
+
+struct JUTConsoleManager {
+    JUTConsoleManager() : mActiveConsole(0), mDirectConsole(0) {}
+
+    void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
+
+    /* 0x00 */ TConsoleLinkList mConsoleList;
+    /* 0x0C */ JUTConsole* mActiveConsole;
+    /* 0x10 */ JUTConsole* mDirectConsole;
+}; // size 0x14
+#pragma cplusplus reset
+
 typedef struct JUTConsoleManager JUTConsoleManager;
 
 extern u8 lbl_804990B8[];               /* JUTConsole's vtable */

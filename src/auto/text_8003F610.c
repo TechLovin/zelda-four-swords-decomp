@@ -990,12 +990,14 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
     u32 ctrH0;
     u32 ctrH1;
     u32 ctrL;
+    volatile u16* regL = &GX_GET_CP_REG(regAddrL);
+    volatile u16* regH = &GX_GET_CP_REG(regAddrH);
 
-    ctrH0 = GX_GET_CP_REG(regAddrH);
+    ctrH0 = *regH;
     do {
         ctrH1 = ctrH0;
-        ctrL = GX_GET_CP_REG(regAddrL);
-        ctrH0 = GX_GET_CP_REG(regAddrH);
+        ctrL = *regL;
+        ctrH0 = *regH;
     } while (ctrH0 != ctrH1);
 
     return (ctrH0 << 16) | ctrL;

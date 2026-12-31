@@ -938,6 +938,30 @@ void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);
 }
 
+void fn_800E5C10(JFWDisplay* self, GXColor color) {
+    u16 width = lbl_8053A980->mRenderMode->fbWidth;
+    u16 height = lbl_8053A980->mRenderMode->efbHeight;
+    fn_800E5C54(self, 0, 0, width, height, color);
+}
+
+void fn_800E6198(JFWDisplay* self) {
+    s32 interval = lbl_8053A988;
+    s32 frameTime = self->unk_0x30 * 2;
+    s32 i = interval;
+    s32 rest;
+
+    for (; i < frameTime; i += interval) {
+    }
+    rest = (i - frameTime) - self->unk_0x34;
+    if (rest < 0) {
+        rest += interval;
+    }
+    self->mCombinationRatio = (f32)rest / (f32)self->unk_0x30;
+    if (self->mCombinationRatio > 1.0f) {
+        self->mCombinationRatio = 1.0f;
+    }
+}
+
 void fn_800E6314(OSAlarm* alarm, OSContext* context) {
     fn_800E633C();
     fn_8005BBD4();

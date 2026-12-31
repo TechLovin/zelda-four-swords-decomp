@@ -292,6 +292,14 @@ void fn_800E3890(u32 arg0) {
     lbl_8053A9E8 = arg0;
 }
 
+void fn_800E3920(UnkStruct_800E3920* self, u8* arg1) {
+    self->vtable->unk_0x08(self, arg1 + 0x88);
+}
+
+void fn_800E3968(const J3DShapeDraw* self) {
+    fn_8005FC54(self->mpDisplayList, self->mDisplayListSize);
+}
+
 extern u8 lbl_8049BDF8[];
 void dtor_80084580(void* ptr);
 void* fn_800E3994(void* self, s16 flag) {
@@ -301,6 +309,24 @@ void* fn_800E3994(void* self, s16 flag) {
             dtor_80084580(self);
         }
     }
+    return self;
+}
+
+UnkStruct_800E39DC* fn_800E39DC(UnkStruct_800E39DC* self) {
+    self->unk_0x00 = NULL;
+    self->unk_0x04 = NULL;
+    self->unk_0x08 = NULL;
+    self->unk_0x0C = NULL;
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+    self->unk_0x18 = NULL;
+    self->unk_0x1C = NULL;
+    self->unk_0x20 = NULL;
+    self->unk_0x24 = NULL;
+    self->unk_0x28 = NULL;
+    self->unk_0x2C = 1;
+    self->unk_0x30 = NULL;
+    self->unk_0x34 = NULL;
     return self;
 }
 

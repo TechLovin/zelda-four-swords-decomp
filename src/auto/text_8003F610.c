@@ -800,6 +800,11 @@ extern void* memset(void* dst, int val, u32 n);
 extern void fn_80060CA4(TRKEvent* event, s32 eventType); // TRKConstructEvent
 extern s32 fn_80060CBC(TRKEvent* event);                 // TRKPostEvent
 extern void fn_80065A58(void);                           // __TRK_copy_vectors
+extern s32 fn_80061784(s32* bufferId, TRKBuffer** buffer); // TRKGetFreeBuffer
+extern void fn_800616F4(s32 bufferId);                   // TRKReleaseBuffer
+extern s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries, BOOL readErr); // TRKRequestSend
+extern void fn_80063EFC(TRKBuffer* buffer);              // TRKTargetAddExceptionInfo
+extern void fn_80063F80(TRKBuffer* buffer);              // TRKTargetAddStopInfo
 extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
 
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {

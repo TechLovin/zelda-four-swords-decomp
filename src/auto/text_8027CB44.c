@@ -12,3 +12,13 @@ typedef struct UnkActor {
 
 BOOL fn_80251AEC(UnkActor* self, s32 arg1);
 void fn_802685D4(UnkActor* self);
+
+void fn_8027CB44(UnkActor* self) {
+    if (self->unk_0x3FA < 15) {
+        self->unk_0x3FA++;
+    } else {
+        fn_80251AEC(self, 0);
+    }
+    self->unk_0x3FB = 2;
+    fn_802685D4(self);
+}

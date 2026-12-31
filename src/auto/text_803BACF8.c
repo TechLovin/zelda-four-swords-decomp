@@ -32,6 +32,8 @@ void fn_803BACF8(UnkSaveBlock_803BACF8* blocks, u8 index) {
 }
 
 BOOL fn_803BADAC(UnkSaveBlock_803BACF8* block) {
-    return calcChecksum2(block->data, sizeof(block->data)) == block->checksum;
+    u64 checksum = calcChecksum(block->data, sizeof(block->data));
+
+    return checksum == block->checksum;
 }
 

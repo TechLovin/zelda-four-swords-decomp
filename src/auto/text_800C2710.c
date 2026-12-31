@@ -2684,7 +2684,7 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClus
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, J3DAnmVtxColorData* __restrict data) {
+extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;
     anm->base.base.mAttribute = data->mAttribute;
     anm->base.base.mFrame = 0.0f;

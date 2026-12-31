@@ -36,11 +36,11 @@ typedef struct UnkActor {
     /* 0x264 */ s32 unk_0x264;
 } UnkActor;
 
-static inline void UnkRect_setHalfSize(UnkRect* rect, f32 halfWidth, f32 halfHeight) {
-    rect->left = -halfWidth;
-    rect->top = -halfHeight;
-    rect->right = halfWidth;
-    rect->bottom = halfHeight;
+static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
 }
 
 extern const f32 lbl_80540804; /* 8.0f */
@@ -49,9 +49,6 @@ extern const f32 lbl_8054080C;
 extern const f32 lbl_80540810;
 
 void fn_802A7978(UnkActor* self) {
-    f32 halfWidth;
-    f32 halfHeight;
-
     self->mWidth = ((self->mParams >> 22) & 0x1F) + 1;
     self->mHeight = ((self->mParams >> 17) & 0x1F) + 1;
     self->unk_0x240 = self->mParams & 0x3E0;
@@ -73,12 +70,7 @@ void fn_802A7978(UnkActor* self) {
         self->mRect.right = lbl_8054080C;
         self->mRect.bottom = lbl_8054080C;
     } else if (self->mType == 7) {
-        halfWidth = lbl_80540810 * self->mWidth;
-        halfHeight = lbl_80540810 * self->mHeight;
-        self->mRect.left = -halfWidth;
-        self->mRect.top = -halfHeight;
-        self->mRect.right = halfWidth;
-        self->mRect.bottom = halfHeight;
+        UnkRect_setHalfSize(&self->mRect, lbl_80540810 * self->mWidth, lbl_80540810 * self->mHeight);
     } else {
         self->mRect.left = lbl_80540808;
         self->mRect.top = lbl_80540808;

@@ -40,6 +40,26 @@ struct J2DAnmBase {
     /* 0x08 */ f32 mFrame;
     /* 0x0C */ J2DAnmKind mKind;
 }; // size 0x10
+
+struct J3DTransformInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ f32 mScaleZ;
+    /* 0x0C */ s16 mRotationX;
+    /* 0x0E */ s16 mRotationY;
+    /* 0x10 */ s16 mRotationZ;
+    /* 0x14 */ f32 mTranslateX;
+    /* 0x18 */ f32 mTranslateY;
+    /* 0x1C */ f32 mTranslateZ;
+}; // size 0x20
+
+/* only the virtual functions; the data starts like J2DAnmBase */
+struct J2DAnmTransform {
+    /* 0x08 */ virtual ~J2DAnmTransform();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void getTransform(u16 index, J3DTransformInfo* info) const;
+};
+
 struct JSUPtrList;
 
 extern "C" {
@@ -677,7 +697,7 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
 
 extern "C" void fn_800947D0(J2DGrafContext* self, const TVec2& pos) {
     self->line(self->mPrevPos, pos);
-    self->mPrevPos.set(pos.x, pos.y);
+    self->mPrevPos.set(pos);
 }
 
 #pragma cplusplus reset

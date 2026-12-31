@@ -26,3 +26,21 @@ typedef struct UnkStruct_802B0A4C {
 extern const f32 lbl_80540990;
 extern const f32 lbl_805409A0;
 extern const f32 lbl_805409A4;
+
+void fn_802B0A4C(UnkStruct_802B0A4C* self) {
+    self->unk_0x248 = (self->unk_0x90 >> 22) & 0x1F;
+    self->unk_0x24C = (self->unk_0x90 >> 17) & 0x1F;
+    self->unk_0x250 = (self->unk_0x90 >> 12) & 0x1F;
+    self->unk_0x60 = lbl_805409A0;
+    self->unk_0x64 = lbl_805409A0;
+    self->unk_0x68 = lbl_805409A4;
+    self->unk_0x6C = lbl_805409A4;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = lbl_80540990;
+}

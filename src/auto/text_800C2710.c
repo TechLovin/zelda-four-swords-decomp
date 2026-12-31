@@ -5353,7 +5353,7 @@ extern "C" void fn_800DDD8C(J3DTevBlock16* block, u32 idx, u8 sel) {
     block->mTevKAlphaSel[idx] = sel;
 }
 
-void fn_800DDD98(J3DTevBlock16* block, u32 idx, const u8* sel) {
+extern "C" void fn_800DDD98(J3DTevBlock16* block, u32 idx, const u8* sel) {
     block->mTevKAlphaSel[idx] = *sel;
 }
 

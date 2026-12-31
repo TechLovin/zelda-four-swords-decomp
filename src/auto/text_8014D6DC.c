@@ -52,14 +52,16 @@ static inline void UnkBox_move(UnkBox* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
-// point between the two corners: 0 = right/bottom, 1 = left/top
-static inline void UnkBox_getPoint(const UnkBox* self, Vec2f* point, f32 ratio) {
-    point->x = ratio * (self->left - self->right) + self->right;
-    point->y = ratio * (self->top - self->bottom) + self->bottom;
+static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
 }
 
 static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
-    UnkBox_getPoint(self, center, lbl_8053D12C);
+    center->x = lbl_8053D12C * (self->left - self->right) + self->right;
+    center->y = lbl_8053D12C * (self->top - self->bottom) + self->bottom;
 }
 
 static inline void UnkActor_stop(UnkActor* self) {

@@ -46,6 +46,13 @@ u8* fn_8002E170(u8* base, u32 offset) {
     return base + offset;
 }
 
+u8* fn_8002E188(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 HandlerTable* fn_8002E218(HandlerTable* self) {
     self->vtable = lbl_80491994;
     self->unk_0x04 = 0;

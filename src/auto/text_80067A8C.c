@@ -4354,9 +4354,9 @@ void* fn_80078B64(void* self, s16 flag) {
 /* TControl::reset */
 extern "C" void fn_80078BAC(TControl* self) {
     self->unk_0x14 = NULL;
-    self->unk_0x18 = NULL;
+    self->unk_0x18 = 0;
     self->unk_0x1C = NULL;
-    self->unk_0x20 = NULL;
+    self->unk_0x20 = 0;
     self->unk_0x24 = NULL;
     if (self->mSequenceProcessor != NULL) {
         fn_800778DC(self->mSequenceProcessor);

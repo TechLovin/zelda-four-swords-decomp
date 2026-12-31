@@ -1037,6 +1037,28 @@ extern "C" void* fn_800A68D4(J2DDataManage* self, const char* name) {
     return NULL;
 }
 
+extern "C" void* fn_800A6938(J2DDataManage* self, JSUInputStream* stream) {
+    u8 length;
+    char name[257];
+
+    stream->skip(1);
+    fn_80086AF8(stream, &length, 1);
+    u8 nameLength = length;
+    if (nameLength == 0) {
+        return NULL;
+    }
+    fn_80086AF8(stream, name, nameLength);
+    name[nameLength] = '\0';
+    return fn_800A68D4(self, name);
+}
+
+extern "C" const void* fn_800A6A00(const J2DResReference* self, u16 index) {
+    if (self->mCount <= index || index == 0xFFFF) {
+        return NULL;
+    }
+    return (const u8*)self + self->mOffsets[index];
+}
+
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A048;

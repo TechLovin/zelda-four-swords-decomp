@@ -21,3 +21,13 @@ BOOL fn_8021CFF8(UnkStruct_8021CFF8* self) {
     }
     return result;
 }
+
+BOOL fn_8021D020(UnkStruct_8021CFF8* self) {
+    BOOL result = FALSE;
+
+    if (self->unk_0x108 <= self->unk_0x244 - self->unk_0x568) {
+        result = TRUE;
+    }
+    return result;
+}
+

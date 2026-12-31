@@ -60,8 +60,19 @@ struct UnkActor {
         }
         return result;
     }
+    bool isState49OrReady() const {
+        bool result = true;
+        if (!isState(0x49) && !isReady()) {
+            result = false;
+        }
+        return result;
+    }
 };
 
 bool fn_80240DCC(UnkActor* self) {
-    return self->isState(0x49) || self->isReady();
+    bool result = true;
+    if (!self->isState(0x49) && !self->isReady()) {
+        result = false;
+    }
+    return result;
 }

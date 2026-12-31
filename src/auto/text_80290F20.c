@@ -23,3 +23,23 @@ typedef struct UnkPlayer {
 s32 fn_802486A0(UnkPlayer* player);
 u8 fn_80240808(UnkPlayer* player); // has a leader
 void fn_80238244(s32 index);
+
+void fn_80290F20(UnkPlayer* player) {
+    UnkChild_80290F20* child;
+
+    child = player->unk_0x132C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x132C = NULL;
+    }
+    child = player->unk_0x135C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x135C = NULL;
+    }
+    if (fn_802486A0(player) != 4 && fn_80240808(player)) {
+        fn_80238244(player->index);
+    }
+}

@@ -44,3 +44,15 @@ public:
     /* 0x44 */ JAUSectionHeap* mSectionHeap;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_804580DC(UnkStruct_80458090* self, u8 index) {
+    if (self->mSectionHeap != 0) {
+        JASWaveBank* waveBank = self->mSectionHeap->mWaveBankTable.getWaveBank(index);
+        if (waveBank != 0 && waveBank->getWaveArc(0)->mStatus == 2) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

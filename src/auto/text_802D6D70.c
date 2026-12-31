@@ -17,7 +17,10 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x000 */ u8 pad_0x000[0x4];
     /* 0x004 */ s32 unk_0x04;
     /* 0x008 */ s32 unk_0x08;
-    /* 0x00C */ u8 pad_0x00C[0x28];
+    /* 0x00C */ u8 pad_0x00C[0x8];
+    /* 0x014 */ s32 unk_0x14;
+    /* 0x018 */ s32 unk_0x18;
+    /* 0x01C */ u8 pad_0x01C[0x18];
     /* 0x034 */ s32 unk_0x34;
     /* 0x038 */ u8 pad_0x038[0x20];
     /* 0x058 */ s32 unk_0x58;
@@ -279,7 +282,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1u << index) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -350,6 +353,13 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][arg1 - 7];
 }
 
+u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
+    s32 index = arg1 < 8 ? 0 : arg1 - 7;
+    s32 shift = 60 - arg2 * 4;
+
+    return (((u64)0xF << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
+}
+
 u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }
@@ -392,6 +402,17 @@ void fn_802D7F84(UnkStruct_8053AAF8_04_0C* self, s32 bit, u8 set) {
 
 BOOL fn_802D800C(UnkStruct_802D7544* self, s32 bit) {
     return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14]) != 0;
+}
+
+void fn_802D8050(UnkStruct_802D7544* self, s32 index, u8 set, u8 value) {
+    if (set) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] |= 1 << index;
+        fn_802D7E34(self, index);
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = value;
+    } else {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1 << index) ^ -1;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = 0xFF;
+    }
 }
 
 const char* fn_802D9C1C(UnkStruct_802D9FBC* arg0) {

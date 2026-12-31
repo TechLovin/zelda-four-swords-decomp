@@ -31,3 +31,11 @@ s32 fn_8040336C(s32 index) {
     }
     return lbl_80529DEC.unk_0x0B8[index];
 }
+
+s32 fn_804033D4(s32 index) {
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        return lbl_80529DEC.unk_0x078[index];
+    }
+    return lbl_80529DEC.unk_0x0A8[index];
+}
+

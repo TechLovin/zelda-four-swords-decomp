@@ -874,6 +874,8 @@ extern "C" {
 void fn_80099E0C(J2DPicture* self);                                    /* J2DPicture::setBlendKonstColor */
 void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
                  bool rotate90);                                       /* J2DPicture::setTexCoord */
+void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 binding, s32 mirror,
+                 bool rotate90);                                       /* J2DPicture::setTexCoord */
 void fn_80095BCC(J2DPane* self, const TBox2& bounds);                  /* J2DPane::place */
 void fn_800AFC6C(J2DMaterial* self);                                   /* J2DMaterial::animation */
 void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */
@@ -3401,6 +3403,43 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
         block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
     return self->mAnm;
+}
+
+void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* __restrict file) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'ANK1':
+                if (anm->unk_0x0C == 0) {
+                    fn_800A55E4(self, anm, (const J3DAnmTransformKeyData*)block);
+                }
+                break;
+            case 'PAK1':
+                if (anm->unk_0x0C == 1) {
+                    fn_800A58BC(self, (J3DAnmColorKey*)anm, (const J3DAnmColorKeyData*)block);
+                }
+                break;
+            case 'TTK1':
+                if (anm->unk_0x0C == 4) {
+                    fn_800A56A8(self, anm, (const J3DAnmTransformKeyData*)block);
+                }
+                break;
+            case 'VCK1':
+                if (anm->unk_0x0C == 7) {
+                    fn_800A59D0(self, (J3DAnmVtxColorKey*)anm, (const J3DAnmVtxColorKeyData*)block);
+                }
+                break;
+            case 'TRK1':
+                if (anm->unk_0x0C == 5) {
+                    fn_800A6040(self, anm, (const J3DAnmTransformKeyData*)block);
+                }
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
 }
 
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {

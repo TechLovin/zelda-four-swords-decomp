@@ -415,6 +415,9 @@ JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode) {
     return block;
 }
 
+/* JKRAramBlock's functions are in another file in the original (JKRAramHeap starts at fn_8007AEB0), so they aren't
+   inlined here. Remove once this file is split there. */
+#pragma dont_inline on
 JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size) {
     JKRAramBlock* block;
     JSUPtrLink* link;

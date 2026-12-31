@@ -19,3 +19,11 @@ typedef struct Camera_8030C2A8 {
 } Camera_8030C2A8;
 
 extern void fn_8030C5F0(Camera_8030C2A8* self, const Vec3f* pos, u8 arg2, u8 arg3, Vec3f* out);
+
+BOOL fn_8030C2A8(Camera_8030C2A8* self, const Vec3f* pos) {
+    Vec3f screenPos;
+
+    fn_8030C5F0(self, pos, 1, 0, &screenPos);
+    return screenPos.x >= self->mLeft + 14 && screenPos.x < self->mRight - 14 &&
+           screenPos.y >= self->mTop + 14 && screenPos.y < self->mBottom - 14;
+}

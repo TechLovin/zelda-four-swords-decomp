@@ -777,6 +777,24 @@ void fn_800E5A74(OSAlarm* alarm, OSContext* context) {
     fn_80045D44(self->mThread);
 }
 
+void fn_800E5AB4(JFWDisplay* self, s64 time) {
+    JFWAlarm alarm;
+    JSUPtrLink* link = &alarm.mLink;
+    BOOL level;
+
+    fn_80086E2C(link, &alarm);
+    OSCreateAlarm(&alarm.mAlarm);
+    alarm.mThread = fn_80045214();
+    level = OSDisableInterrupts();
+    fn_80086F58(&lbl_80539BA0, link);
+    OSSetAlarm(&alarm.mAlarm, time, fn_800E5A74);
+    fn_80045FCC(alarm.mThread);
+    OSRestoreInterrupts(level);
+    if (link != NULL) {
+        fn_80086E44(link, 0);
+    }
+}
+
 /* JFWDisplay::clearEfb */
 void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);

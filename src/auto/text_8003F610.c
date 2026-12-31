@@ -1389,7 +1389,9 @@ typedef struct CommandFileRequest {
     /* 0x04 */ u8 commandID;
     /* 0x05 */ u8 unk_0x5[3];
     /* 0x08 */ u32 handle;
-    /* 0x0C */ u8 unk_0xC[0x34];
+    /* 0x0C */ u32 position;
+    /* 0x10 */ u8 origin;
+    /* 0x11 */ u8 unk_0x11[0x2F];
 } CommandFileRequest; // size 0x40
 
 // Debugger's answer to a file request, in TRKBuffer.data

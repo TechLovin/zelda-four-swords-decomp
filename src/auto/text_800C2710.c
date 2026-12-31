@@ -1,6 +1,14 @@
 /* Functions from 0x800C2710 to 0x800DF6DC, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkStruct_800DDF24 {
+    /* 0x000 */ s32 unk_0x0;
+    /* 0x004 */ s32 unk_0x4;
+    /* 0x008 */ u8 unk_0x8[0x128];
+    /* 0x130 */ s32 unk_0x130[16];
+    /* 0x170 */ s32 unk_0x170;
+} UnkStruct_800DDF24;
+
 void fn_800C6C04(void) {
 
 }

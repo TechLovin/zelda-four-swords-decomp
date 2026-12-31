@@ -67,28 +67,13 @@ static inline u8 UnkActor_isLanded(UnkActor* self, Vec2f* pos) {
     return result;
 }
 
-#pragma cplusplus on
-extern "C" void fn_801CE800(UnkActor* self) {
-    if (UnkActor_isBoxValid(*self)) {
+void fn_801CE800(UnkActor* self) {
+    if (self->unk_0x88 - self->unk_0x80 > lbl_8053EFC4 && self->unk_0x8C - self->unk_0x84 > lbl_8053EFC4) {
         Vec2f pos;
         Vec2f center;
-        bool landed = false;
 
         Vec2f_set(&pos, self->mPos.x, self->unk_0x8C + (self->mPos.y - self->mPos.z));
-        switch (fn_802265FC(&pos, self->mLayer)) {
-            case 0:
-                if (self->mPos.z <= lbl_8053EFC4) {
-                    landed = true;
-                }
-                break;
-            case 2:
-                break;
-            case 1:
-            default:
-                landed = true;
-                break;
-        }
-        if (landed) {
+        if (UnkActor_isLanded(self, &pos)) {
             fn_801CCD34(&pos, &center);
             self->mPos.y = center.y - lbl_8053EFDC - self->unk_0x8C;
             self->mPos.z = lbl_8053EFC4;

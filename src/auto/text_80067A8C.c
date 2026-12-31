@@ -27,6 +27,18 @@ static inline int __vsnprintf(char* str, u32 size, const char* format, va_list a
     return end;
 }
 
+/* decimal floating point (MSL) */
+typedef struct decimal {
+    /* 0x00 */ char sign;
+    /* 0x01 */ char unk1;
+    /* 0x02 */ s16 exponent;
+    struct {
+        /* 0x04 */ u8 length;
+        /* 0x05 */ u8 text[36];
+        /* 0x29 */ u8 unk41;
+    } sig;
+} decimal;
+
 extern void (*__stdio_exit)(void);
 void __close_all(void);
 

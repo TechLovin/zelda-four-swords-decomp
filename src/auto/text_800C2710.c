@@ -1328,9 +1328,9 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 
 #pragma cplusplus on
 /* J3DModel::update */
-extern "C" void fn_800C2E30(J3DModel* self) {
-    self->vtable->calc(self);
-    self->vtable->entry(self);
+extern "C" void fn_800C2E30(J3DModelVirtual* self) {
+    self->calc();
+    self->entry();
 }
 
 /* J3DModel::entry */

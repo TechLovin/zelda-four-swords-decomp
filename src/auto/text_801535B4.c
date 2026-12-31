@@ -111,6 +111,10 @@ void* fn_8015445C(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+void fn_80154490(UnkStruct_80154490* self) {
+    self->unk_0x2A5 = 1;
+}
+
 s32 fn_801544AC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28C);
 }

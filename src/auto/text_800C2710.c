@@ -5243,8 +5243,7 @@ void fn_800D3898(J3DTevBlock1* self) {
     self->mTexNoOffset = 0;
 }
 
-extern const GXColorS10 lbl_8053BBBC; /* j3dDefaultTevColor */
-extern const GXColor lbl_8053BBC8;    /* j3dDefaultTevKColor */
+extern const GXColor lbl_8053BBC8; /* j3dDefaultTevKColor */
 #pragma cplusplus on
 extern "C" void fn_800D38C0(J3DTevBlock2* self) {
     s32 i;

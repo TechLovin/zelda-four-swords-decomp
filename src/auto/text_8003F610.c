@@ -92,6 +92,49 @@ typedef struct DVDCommandBlock DVDCommandBlock;
 typedef struct DVDDiskID DVDDiskID;
 typedef void (*DVDCBCallback)(s32 result, DVDCommandBlock* block);
 
+struct DVDDiskID {
+    /* 0x00 */ char gameName[4];
+    /* 0x04 */ char company[2];
+    /* 0x06 */ u8 diskNumber;
+    /* 0x07 */ u8 gameVersion;
+    /* 0x08 */ u8 streaming;
+    /* 0x09 */ u8 streamingBufSize;
+    /* 0x0A */ u8 padding[22];
+}; // size 0x20
+
+struct DVDCommandBlock {
+    /* 0x00 */ DVDCommandBlock* next;
+    /* 0x04 */ DVDCommandBlock* prev;
+    /* 0x08 */ u32 command;
+    /* 0x0C */ s32 state;
+    /* 0x10 */ u32 offset;
+    /* 0x14 */ u32 length;
+    /* 0x18 */ void* addr;
+    /* 0x1C */ u32 currTransferSize;
+    /* 0x20 */ u32 transferredSize;
+    /* 0x24 */ DVDDiskID* id;
+    /* 0x28 */ DVDCBCallback callback;
+    /* 0x2C */ void* userData;
+}; // size 0x30
+
+// Dolphin SDK dvderror.c
+typedef struct OSSramEx {
+    /* 0x00 */ u8 flashID[2][12];
+    /* 0x18 */ u32 wirelessKeyboardID;
+    /* 0x1C */ u16 wirelessPadID[4];
+    /* 0x24 */ u8 dvdErrorCode;
+    /* 0x25 */ u8 padding0;
+    /* 0x26 */ u16 flashIDCheckSum[2];
+    /* 0x2A */ u8 padding1[2];
+} OSSramEx; // size 0x2C
+
+extern OSSramEx* __OSLockSramEx(void);
+extern BOOL __OSUnlockSramEx(BOOL commit);
+extern u8 ErrorCode2Num(u32 errorCode);
+
+// Dolphin SDK dvdidutils.c
+extern int fn_8006D7E8(const char* str1, const char* str2, u32 n); // strncmp
+
 typedef struct DVDBB2 {
     /* 0x00 */ u32 bootFilePosition;
     /* 0x04 */ u32 FSTPosition;

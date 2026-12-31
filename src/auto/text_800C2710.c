@@ -90,7 +90,9 @@ typedef struct J3DMaterialInitData {
     /* 0x006 */ u8 mZModeIdx;
     /* 0x007 */ u8 mDitherIdx;
     /* 0x008 */ u16 mMatColorIdx[2];
-    /* 0x00C */ u8 unk_0xC[0x13C];
+    /* 0x00C */ u16 mColorChanIdx[4];
+    /* 0x014 */ u16 mAmbColorIdx[2];
+    /* 0x018 */ u8 unk_0x18[0x130];
     /* 0x148 */ u16 mBlendIdx;
     /* 0x14A */ u16 mNBTScaleIdx;
 } J3DMaterialInitData; /* size = 0x14C */

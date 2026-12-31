@@ -33,3 +33,35 @@ void (*fn_8005C094(void (*callback)(void)))(void); // GXSetDrawDoneCallback
 void fn_8008D8E4(void);
 void fn_80092AF0(void);
 void fn_8009304C(JUTXfb* self);
+
+void fn_802B1558(void) {
+    OSThread* gxThread;
+    BOOL level;
+
+    fn_8009304C(lbl_8053A998);
+    fn_8008D8E4();
+    fn_8004C228();
+    fn_8004C228();
+
+    gxThread = fn_8005A44C();
+    level = OSDisableInterrupts();
+    if (gxThread != fn_80045214()) {
+        OSCancelThread(gxThread);
+        fn_8005A400();
+    }
+    fn_8005BA0C();
+    fn_8005BBD4();
+    fn_8005BDDC();
+    OSRestoreInterrupts(level);
+
+    fn_80092AF0();
+    fn_8005C094(NULL);
+    fn_8004D0C4(TRUE);
+    fn_8004CF18();
+    fn_8004C228();
+
+    while (lbl_8051C1A0.mCommand != 0) {
+        fn_8004C228();
+    }
+    LCDisable();
+}

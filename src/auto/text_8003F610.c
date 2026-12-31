@@ -457,6 +457,7 @@ typedef struct VIBss {
     /* 0xF0 */ VIPositionInfo HorVer __attribute__((aligned(8)));
 } VIBss;
 
+#define __DSPRegs ((volatile u16*)0xCC005000)
 #define __VIRegs ((volatile u16*)0xCC002000)
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23

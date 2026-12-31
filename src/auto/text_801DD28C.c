@@ -43,3 +43,44 @@ extern const f32 lbl_8053F3A0; /* 12.0f */
 
 u8 fn_801DA904(UnkAnim_801DA7C0* self);
 u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3); /* returns a mask of players */
+
+u8 fn_801DD28C(UnkActor* self) {
+    u8 result = 0;
+    f32 x0 = lbl_8053F388;
+    f32 y0 = x0;
+    f32 x1 = lbl_8053F390;
+    f32 y1 = x1;
+
+    switch (self->mState) {
+        case 9:
+            x0 = lbl_8053F394;
+            y0 = lbl_8053F398;
+            x1 = lbl_8053F39C;
+            y1 = lbl_8053F3A0;
+            break;
+    }
+
+    if (x1 - x0 > lbl_8053F38C && (self->mFlags & 0x2000) && fn_801DA904(&self->mAnim)) {
+        f32 oldX0 = x0;
+        x0 = -x1;
+        x1 = -oldX0;
+    }
+
+    if (x1 - x0 > lbl_8053F38C && y1 - y0 > lbl_8053F38C) {
+        f32 savedX0 = self->mHitBox.x0;
+        f32 savedY0 = self->mHitBox.y0;
+        f32 savedX1 = self->mHitBox.x1;
+        f32 savedY1 = self->mHitBox.y1;
+
+        self->mHitBox.x0 = x0;
+        self->mHitBox.y0 = y0;
+        self->mHitBox.x1 = x1;
+        self->mHitBox.y1 = y1;
+        result = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+        self->mHitBox.x0 = savedX0;
+        self->mHitBox.y0 = savedY0;
+        self->mHitBox.x1 = savedX1;
+        self->mHitBox.y1 = savedY1;
+    }
+    return result;
+}

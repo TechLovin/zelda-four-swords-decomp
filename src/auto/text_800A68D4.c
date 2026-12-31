@@ -318,6 +318,11 @@ typedef struct J2DPictureEx {
     /* 0xE0 */ virtual void unkVirtual_0xE0();
     /* 0xE4 */ virtual void unkVirtual_0xE4();
     /* 0xE8 */ virtual void draw(f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90);
+    /* 0xEC */ virtual void draw(f32 x, f32 y, f32 width, f32 height, bool mirrorX, bool mirrorY, bool rotate90);
+    /* 0xF0 */ virtual void unkVirtual_0xF0();
+    /* 0xF4 */ virtual void unkVirtual_0xF4();
+    /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
+    /* 0xFC */ virtual void load(s32 texMapID, u8 index);
 
     /* 0x004 */ u8 unk_0x004[0xB1 - 0x4];
     /* 0x0B1 */ u8 mCullMode;

@@ -4598,7 +4598,7 @@ extern "C" void fn_800CC9A0(J3DModelLoader* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCAEC(J3DModelLoader* self, const J3DModelInfoBlock* __restrict block, u32 flags) {
+extern "C" void fn_800CCAEC(J3DModelLoader* __restrict const self, const J3DModelInfoBlock* __restrict const block, u32 flags) {
     J3DMtxCalcObj* mtxCalc = 0;
 
     self->mpModelData->mFlags = flags | block->mFlags;
@@ -5629,6 +5629,13 @@ extern "C" J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset) {
 #pragma cplusplus reset
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
+}
+
+#pragma cplusplus on
+extern "C" void fn_800D06F0(u8 texGenNum, u8 colorChanNum, u8 tevStageNum, u8 indTexStageNum, s32 cullMode) {
+    GDOverflowCheck(10);
+    GDWriteBPCmd(0xFE07FC3F);
+    GDWriteBPCmd(texGenNum | colorChanNum << 4 | (tevStageNum - 1) << 10 | lbl_80539DC8[cullMode] << 14 | indTexStageNum << 16);
 }
 
 #pragma cplusplus on

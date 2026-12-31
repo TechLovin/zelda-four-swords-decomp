@@ -418,6 +418,16 @@ BOOL fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
     return fn_8003A570(self, data);
 }
 
+void* fn_8003DC90(UnkNode* node, u32 id, s32 arg2, s32 arg3);
+void fn_8003DDA4(UnkNode* node, u32 id, const void* data);
+void fn_8003DE70(UnkNode* node, u32 id, u32 flag);
+void fn_8003AAD8(UnkNodeOwner* self, u32 id, const void* data, u32 flag) {
+    fn_8003DDA4(self->unk_0x0C, id, data);
+    if (flag != 0) {
+        fn_8003DE70(self->unk_0x0C, id, flag);
+    }
+}
+
 void* fn_8003AB38(UnkNodeOwner* self, u32 index, void* arg2) {
     return fn_8003E074(self->unk_0x0C, arg2, index);
 }

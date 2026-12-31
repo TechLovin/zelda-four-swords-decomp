@@ -11,3 +11,16 @@ typedef struct UnkStruct_80365220 {
 } UnkStruct_80365220;
 
 extern const f32 lbl_80542BD4; /* 0.03f */
+
+void fn_80365220(UnkStruct_80365220* self) {
+    if (self->unk_0x248 == 0) {
+        self->unk_0x248 = 0x40;
+        self->unk_0x238++;
+    }
+
+    if (!(self->unk_0x238 & 1)) {
+        self->unk_0x010 += lbl_80542BD4;
+    } else {
+        self->unk_0x010 -= lbl_80542BD4;
+    }
+}

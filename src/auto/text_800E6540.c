@@ -169,7 +169,8 @@ struct JPAResource {
     /* 0x20 */ JPAExtraShape* mExtraShape;
     /* 0x24 */ u8 unk_0x24[0x8];
     /* 0x2C */ struct JPADynamicsBlock* mDynamicsBlock;
-    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x30 */ u8 unk_0x30[0x8];
+    /* 0x38 */ const u16* mTexIdxTbl; // texture index in the resource -> in the manager
     /* 0x3C */ u16 mUsrIdx;
 };
 

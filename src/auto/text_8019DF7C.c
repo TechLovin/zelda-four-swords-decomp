@@ -42,7 +42,7 @@ extern const f32 lbl_8053E440; /* 0.0f */
 void fn_8037AE00(void* self);
 
 void fn_8019DF7C(UnkActor_8019DF7C* self) {
-    s32 i;
+    int i;
 
     for (i = 0; i < 1024; i++) {
         lbl_804C1E30[i].x = lbl_804C1E30[i].y = lbl_804C1E30[i].z = lbl_8053E440;
@@ -58,11 +58,12 @@ void fn_8019DF7C(UnkActor_8019DF7C* self) {
     self->unk_0x254 = 0;
     self->unk_0x258 = 0;
     self->unk_0x25C = 0;
-    self->mTimers[0] = 0;
-    self->mTimers[1] = 0;
-    self->mTimers[2] = 0;
-    self->unk_0x260[0] = NULL;
-    self->unk_0x260[1] = NULL;
+    for (i = 0; i < 3; i++) {
+        self->mTimers[i] = 0;
+    }
+    for (i = 0; i < 2; i++) {
+        self->unk_0x260[i] = NULL;
+    }
 
     if (lbl_8053ABB0 == 1) {
         self->unk_0x11C = 0;

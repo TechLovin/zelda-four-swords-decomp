@@ -16,6 +16,9 @@ typedef struct UnkObjectManager {
     /* 0x1008 */ s32 mCount;
 } UnkObjectManager;
 
+static inline s32 getCount(const UnkObjectManager* self) { return self->mCount; }
+static inline UnkObject* getObject(const UnkObjectManager* self, s32 index) { return self->mObjects[index]; }
+
 void fn_801F714C(u16* angle, s32 target, u16 divisor, u16 maxStep) {
     s16 step = (s16)(target - *angle) / divisor;
 
@@ -39,5 +42,24 @@ void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep) {
         }
         *value += step;
     }
+}
+
+BOOL fn_801F71E8(UnkObjectManager* self, u32 id, UnkObject** out, s32* outCount, s32 maxCount) {
+    s32 i;
+    s32 count;
+
+    *outCount = 0;
+    for (i = 0, count = self->mCount; i < count; i++) {
+        UnkObject* object = self->mObjects[i];
+
+        if (object != NULL && object->unk_0x11C != 0 && object->mTag == 'RAIL' && id == ((object->mParams >> 8) & 0xFF)) {
+            out[*outCount] = object;
+            (*outCount)++;
+            if (*outCount == maxCount) {
+                return FALSE;
+            }
+        }
+    }
+    return TRUE;
 }
 

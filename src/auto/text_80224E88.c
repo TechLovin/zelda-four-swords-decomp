@@ -121,16 +121,18 @@ struct UnkBox {
     }
 };
 
+struct UnkLayerBox : public UnkBox {};
+
 struct UnkScene {
     u8 unk_0x0[0xCC];
-    UnkBox unk_0xCC;
-    UnkBox unk_0xDC;
+    UnkLayerBox unk_0xCC;
+    UnkLayerBox unk_0xDC;
 
-    const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
+    const UnkLayerBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
 };
 
 static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
-    UnkBox rect = self->getLayerBox(layer);
+    UnkLayerBox rect = self->getLayerBox(layer);
 
     if (!rect.contains(pos)) {
         return 0xF;

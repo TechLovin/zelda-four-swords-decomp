@@ -77,13 +77,9 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80542358;
 }
 
-typedef struct Vec3fPair {
-    __vec2x32float__ xy;
-    f32 z;
-} Vec3fPair;
-
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;
+    dst->x = src->x;
+    dst->y = src->y;
     dst->z = src->z;
 }
 
@@ -94,3 +90,33 @@ static inline void Rect_set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom
     rect->bottom = bottom;
 }
 
+void fn_803450AC(UnkActor_803450AC* self) {
+    s32 i;
+
+    self->unk_0x270 = self->mParams & 1;
+    self->unk_0x108 = 1;
+    for (i = 0; i < 7; i++) {
+        self->unk_0x2A4[i].x = self->unk_0x2A4[i].y = self->unk_0x2A4[i].z = lbl_80542350;
+        self->unk_0x2F8[i].x = self->unk_0x2F8[i].y = self->unk_0x2F8[i].z = lbl_80542350;
+        self->unk_0x34C[i].x = self->unk_0x34C[i].y = self->unk_0x34C[i].z = lbl_80542350;
+        self->unk_0x278[i] = lbl_80542364 + UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x254[i] = 0;
+        self->unk_0x294[i] = 0;
+    }
+    self->unk_0x278[0] = lbl_80542390 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8054238C;
+    self->unk_0x2A4[0].x = self->mPos.x;
+    self->unk_0x2A4[0].z = self->mPos.z;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = -1;
+    self->unk_0x24C = -1;
+    self->unk_0x250 = 0;
+    self->unk_0x2A2 = 0;
+    self->unk_0x248 = -1;
+    self->unk_0x274 = 0;
+    self->unk_0x234 = 0;
+    Rect_set(&self->unk_0x060, lbl_80542394, lbl_80542394, lbl_80542398, lbl_80542398);
+    self->unk_0x230 = 0;
+    self->unk_0x194 = 1;
+}

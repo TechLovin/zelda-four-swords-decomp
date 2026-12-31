@@ -20,11 +20,9 @@ typedef struct JAUSoundObject {
     /* 0x14 */ void* mPosition;
 } JAUSoundObject; // size 0x18
 
+extern "C" {
 extern u8 lbl_804955B8[]; /* JAUSoundObject's vtable */
 
-/* The original is C++: virtual calls need a real class, C function pointers don't reproduce them. */
-#pragma cplusplus on
-extern "C" {
 void fn_80025474(JAISoundHandle* self);
 void fn_80025784(JAISound* self);
 void* fn_8003B2D0(JAISoundHandle* self, s16 shouldDelete);

@@ -77,8 +77,6 @@ typedef struct JUTVideo {
     /* 0x4 */ GXRenderModeObj* mRenderMode;
 } JUTVideo;
 
-#pragma cplusplus on
-
 extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */

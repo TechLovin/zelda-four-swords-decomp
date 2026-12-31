@@ -689,6 +689,9 @@ void* fn_800953D4(J2DPane* self, s16 flag);                            /* J2DPan
 J2DWindow* fn_800A0420(J2DWindow* self, s16 flag);                     /* J2DWindow::~J2DWindow */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
 void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */
+void fn_8009FCC0(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DWindow::private_readStream */
+void fn_800A0CE4(J2DWindow* __restrict self, const JUTColor& __restrict color0, const JUTColor& __restrict color1,
+                 const JUTColor& __restrict color2, const JUTColor& __restrict color3); /* J2DWindow::setContentsColor */
 extern void* lbl_80499948[]; /* J2DWindow vtable */
 extern void* lbl_80499A18[]; /* J2DWindowEx vtable */
 }

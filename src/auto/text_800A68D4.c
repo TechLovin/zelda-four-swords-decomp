@@ -3067,6 +3067,17 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
+extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
+    if (self->mMaterial != 0) {
+        fn_800AF174(self->mMaterial);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+        self->drawFullSet(x, y, self->mBounds.getWidth(), self->mBounds.getHeight(), mtx);
+    }
+}
+
 extern "C" void fn_800B1F50(J2DPictureEx* self, Mtx* mtx) {
     self->drawTexCoord(self->mBounds.i.x, self->mBounds.i.y, self->mTexCoord[0].x, self->mTexCoord[0].y,
                        self->mTexCoord[1].x, self->mTexCoord[1].y, self->mTexCoord[2].x, self->mTexCoord[2].y,

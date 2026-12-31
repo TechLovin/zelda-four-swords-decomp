@@ -8,3 +8,9 @@ typedef struct UnkStruct_8053AD98 {
 
 extern UnkStruct_8053AD98* lbl_8053AD98;
 
+s32 fn_803A85E4(void) {
+    if (lbl_8053AD98 != NULL) {
+        return lbl_8053AD98->unk_0xC;
+    }
+    return 4;
+}

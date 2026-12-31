@@ -114,6 +114,12 @@ typedef struct THPPlayer {
 extern void* lbl_804B15DC[3]; // vtable
 extern THPAudioDecode* lbl_8053AE84;
 extern THPPlayer lbl_8052AAD0; // ActivePlayer
+extern OSMessageQueue lbl_8052AD00; // UsedTextureSetQueue
+
+typedef s16* (*MixCallback)(s32 numSamples);
+
+void fn_8002A1E4(MixCallback callback, s32 mixMode); // registerMixCallback
+s16* fn_80429918(s32 numSamples);                    // audio mix callback
 
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);     // OSInitMessageQueue
 s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);      // OSSendMessage

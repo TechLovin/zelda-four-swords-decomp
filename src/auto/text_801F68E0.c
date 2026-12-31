@@ -37,20 +37,18 @@ void fn_8037AE00(void* self);
 }
 #pragma cplusplus reset
 
-BOOL fn_801F68E0(UnkStruct_801F6884* self) {
+#pragma cplusplus on
+extern "C" BOOL fn_801F68E0(UnkStruct_801F6884* self) {
     UnkStruct_8053AB10_30* obj = lbl_8053AB10->unk_0x30;
-    s32 i;
-    u8 players;
-    s32 count;
 
     if (obj->unk_0x284 == 0) {
         obj->unk_0x284 = 1;
         obj->unk_0x28C = lbl_8053F808;
     }
 
-    count = 0;
-    players = 0;
-    for (i = 0; i < 4; i++) {
+    s32 count = 0;
+    u8 players = 0;
+    for (s32 i = 0; i < 4; i++) {
         if (fn_8023F264(i) && fn_8023ED8C(i)) {
             fn_80230C6C(i);
             count++;
@@ -60,13 +58,13 @@ BOOL fn_801F68E0(UnkStruct_801F6884* self) {
         return FALSE;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (fn_8023F264(i)) {
             players |= 1 << i;
         }
     }
 
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (fn_8023F264(i) && fn_802300EC(i) == TRUE && !fn_8023E854(i)) {
             fn_80230AD4(i);
             self->unk_0x3041 |= 1 << i;
@@ -79,3 +77,4 @@ BOOL fn_801F68E0(UnkStruct_801F6884* self) {
     }
     return FALSE;
 }
+#pragma cplusplus reset

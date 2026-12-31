@@ -59,6 +59,17 @@ void* fn_8008CAEC(GlobalObject* object, s16 flag) {
     return object;
 }
 
+extern u8 lbl_80499428[];
+void* fn_8008CE88(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499428;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8008D864(void) {
     if (!lbl_8053A951) {
         if (fn_80044474()) {

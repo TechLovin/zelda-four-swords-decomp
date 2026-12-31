@@ -66,3 +66,18 @@ static inline void initMtxPair(UnkMtxPair* pair) {
     fn_80046898(pair->mViewMtx);
     fn_80046898(pair->mProjMtx);
 }
+
+void fn_8013DB2C(UnkStruct_8013DB2C* self) {
+    UnkMtxPair mtx;
+    UnkMtxPair unused;
+
+    if (!fn_80134CC8(lbl_8053AAF8)) {
+        initMtxPair(&mtx);
+        fn_8013B490(lbl_8053AB10);
+        initMtxPair(&unused);
+        fn_800468C4(lbl_8053AB10->unk_0x10->unk_0x80, mtx.mViewMtx);
+        fn_80046DFC(mtx.mProjMtx, lbl_8053CE00, getEfbHeight(lbl_8053A980), lbl_8053CE00, getFbWidth(lbl_8053A980),
+                    lbl_8053CE10, lbl_8053CE10, lbl_8053CE10, lbl_8053CE10);
+        fn_800EBF88(self->unk_0x0C, &mtx, 4);
+    }
+}

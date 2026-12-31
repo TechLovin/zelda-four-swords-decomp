@@ -10,3 +10,16 @@ typedef struct UnkStruct_80204834 {
     /* 0x00 */ u8 unk_0x0[0x4];
     /* 0x04 */ UnkActor_80204834* unk_0x4[10][2];
 } UnkStruct_80204834;
+
+void fn_80204834(UnkStruct_80204834* self) {
+    int i;
+    int j;
+
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 2; j++) {
+            if (self->unk_0x4[i][j] != NULL) {
+                self->unk_0x4[i][j]->unk_0x11C = 0;
+            }
+        }
+    }
+}

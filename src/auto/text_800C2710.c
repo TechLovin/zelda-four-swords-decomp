@@ -940,6 +940,13 @@ static inline void J3DFog_setFogInfo(J3DFog* fog, J3DFog info) {
     fn_800E4910(fog, &info);
 }
 
+#pragma cplusplus on
+typedef struct J3DFogObj : public J3DFog {
+    J3DFogObj() { fn_800E4910(this, &lbl_80463510); }
+    ~J3DFogObj() {}
+} J3DFogObj;
+#pragma cplusplus reset
+
 typedef struct JUTNameTab {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xC];

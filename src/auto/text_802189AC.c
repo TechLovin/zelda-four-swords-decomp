@@ -25,7 +25,7 @@ typedef struct UnkStruct_802189AC {
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F7818(void* manager, s32 type, s32 layer, UnkActor_802189AC** actors, s32 arg4);
 
-extern const f32 lbl_8053FC54;
+extern f32 lbl_8053FC54;
 
 static inline f32 square(f32 x) {
     return x * x;
@@ -44,7 +44,7 @@ BOOL fn_802189AC(UnkStruct_802189AC* self) {
             f32 dx = actor->mPosX - self->mActor->mPosX;
             f32 dy = actor->mPosY - self->mActor->mPosY;
 
-            if (dx * dx + dy * dy <= lbl_8053FC54) {
+            if (square(dx) + square(dy) <= lbl_8053FC54) {
                 found = TRUE;
                 break;
             }

@@ -5637,7 +5637,7 @@ void fn_8005C00C(s16 interrupt, OSContext* context) {
     SET_REG_FIELD(reg, 1, 2, 1);
     GX_SET_PE_REG(5, reg);
 }
-#pragma dont_inline reset
+
 void fn_8005C0D8(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
     u32 reg;
@@ -5655,6 +5655,7 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
     }
     fn_80046228(&lbl_8053A6F4);
 }
+#pragma dont_inline reset
 
 void fn_8005C46C(s32 mode) {
     switch (mode) {

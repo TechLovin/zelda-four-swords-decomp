@@ -46,10 +46,26 @@ static inline u8 checkList(s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes) {
 }
 
 static inline u8 checkTile(UnkPos* pos, s32 layer) {
-    switch (fn_8022461C(pos, layer)) {
-        case 0x23:
-        case 0x3B:
-            return FALSE;
+    u16 tile = fn_8022461C(pos, layer);
+
+    if (tile == 0x3B || tile == 0x23) {
+        return FALSE;
     }
     return fn_802265DC(pos, layer, 0);
+}
+
+u8 fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
+    u32 ignoredTypes[2];
+    u8 result;
+
+    ignoredTypes[0] = lbl_80541D80;
+    ignoredTypes[1] = lbl_80541D84;
+    if (checkList(layer, pos, self->unk_0x198, ignoredTypes) == TRUE) {
+        return TRUE;
+    }
+    result = checkTile(pos, layer);
+    if (!result) {
+        self->unk_0x283 = 0;
+    }
+    return result;
 }

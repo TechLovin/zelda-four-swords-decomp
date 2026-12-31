@@ -732,17 +732,18 @@ extern "C" void fn_800946C0(J2DGrafContext* self, const TBox2& box) {
     fn_8005C24C(0xB0, 0, 5);    /* GX_LINESTRIP */
     f32 x0 = box.i.x;
     f32 y0 = box.i.y;
+    f32 z = 0.0f;
     f32 x1 = box.f.x;
     f32 y1 = box.f.y;
-    GXPosition3f32(x0, y0, 0.0f);
+    GXPosition3f32(x0, y0, z);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(x1, y0, 0.0f);
+    GXPosition3f32(x1, y0, z);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(x1, y1, 0.0f);
+    GXPosition3f32(x1, y1, z);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(x0, y1, 0.0f);
+    GXPosition3f32(x0, y1, z);
     GXColor1u32(self->mColorBR);
-    GXPosition3f32(x0, y0, 0.0f);
+    GXPosition3f32(x0, y0, z);
     GXColor1u32(self->mColorTL);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
@@ -828,7 +829,7 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 }
 
 #pragma cplusplus on
-extern "C" void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
+extern "C" void fn_80094B2C(J2DPane* __restrict self, J2DPane* parent, bool visible, u64 tag, const TBox2& __restrict bounds) {
     f32 x0 = bounds.i.x;
     f32 y0 = bounds.i.y;
     f32 x1 = bounds.f.x;
@@ -888,6 +889,34 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
     fn_80095218(self, 0);
     self->calcMtx();
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream, bool isEx) {
+    *(void**)self = lbl_80499590;
+    J2DPane_initTree(self);
+    self->mTransform = 0;
+    if (!isEx) {
+        s32 position = stream->getPosition();
+        J2DScrnBlockHeader header;
+        fn_80086AF8(stream, &header, sizeof(header));
+        self->mKind = header.mTag;
+        position += header.mSize;
+        fn_80094ED8(self, parent, stream);
+        fn_80086D7C(stream, position, 0);
+    } else {
+        s32 position = stream->getPosition();
+        J2DScrnBlockHeader header;
+        fn_80086CC0(stream, &header, sizeof(header));
+        self->mKind = header.mTag;
+        position += header.mSize;
+        fn_80096684(self, parent, stream);
+        fn_80086D7C(stream, position, 0);
+    }
+    return self;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_80095218(void *arg0, void *arg1) {
     extern f32 lbl_8053B9B0;
@@ -1143,6 +1172,34 @@ extern "C" bool fn_800963B0(J2DPane* self, const ResFONT* font) {
     }
     return false;
 }
+
+#pragma cplusplus on
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);             /* PSMTXConcat */
+void fn_80046ABC(Mtx m, char axis, f32 rad);                    /* PSMTXRotRad */
+void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z);                   /* PSMTXTrans */
+void fn_80046D30(const Mtx src, Mtx dst, f32 x, f32 y, f32 z);  /* PSMTXTransApply */
+void fn_80046DA4(const Mtx src, Mtx dst, f32 x, f32 y, f32 z);  /* PSMTXScaleApply */
+extern "C" void fn_80096438(J2DPane* self, f32 x, f32 y, f32 offsetX, f32 offsetY) {
+    f32 rotateX = self->mRotateOffsetX - offsetX;
+    f32 rotateY = self->mRotateOffsetY - offsetY;
+    Mtx rotMtxX;
+    Mtx rotMtxY;
+    Mtx rotMtxZ;
+    Mtx rotMtx;
+    Mtx transMtx;
+    Mtx mtx;
+
+    fn_80046CFC(transMtx, -rotateX, -rotateY, 0.0f);
+    fn_80046ABC(rotMtxX, 'x', MTXDegToRad(self->mRotateX));
+    fn_80046ABC(rotMtxY, 'y', MTXDegToRad(self->mRotateY));
+    fn_80046ABC(rotMtxZ, 'z', MTXDegToRad(-self->mRotateZ));
+    fn_800468F8(rotMtxZ, rotMtxX, mtx);
+    fn_800468F8(rotMtxY, mtx, rotMtx);
+    fn_80046DA4(transMtx, self->mPositionMtx, self->mScaleX, self->mScaleY, 1.0f);
+    fn_800468F8(rotMtx, self->mPositionMtx, mtx);
+    fn_80046D30(mtx, self->mPositionMtx, x + rotateX, y + rotateY, 0.0f);
+}
+#pragma cplusplus reset
 
 extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {
     self->mCullMode = cullMode;

@@ -2344,7 +2344,8 @@ void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
     u16 i;
 
     for (i = 0; i < self->mCRegUpdateMaterialNum; i++) {
-        s32 index = fn_8008E9F4(modelData->mMaterialTable.mMaterialName, fn_8008EA8C(&self->mCRegUpdateMaterialName, i));
+        JUTNameTab* materialName = modelData->mMaterialTable.mMaterialName;
+        s32 index = fn_8008E9F4(materialName, fn_8008EA8C(&self->mCRegUpdateMaterialName, i));
         if (index != -1) {
             self->mCRegUpdateMaterialID[i] = index;
         } else {
@@ -2352,7 +2353,8 @@ void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
         }
     }
     for (i = 0; i < self->mKRegUpdateMaterialNum; i++) {
-        s32 index = fn_8008E9F4(modelData->mMaterialTable.mMaterialName, fn_8008EA8C(&self->mKRegUpdateMaterialName, i));
+        JUTNameTab* materialName = modelData->mMaterialTable.mMaterialName;
+        s32 index = fn_8008E9F4(materialName, fn_8008EA8C(&self->mKRegUpdateMaterialName, i));
         if (index != -1) {
             self->mKRegUpdateMaterialID[i] = index;
         } else {

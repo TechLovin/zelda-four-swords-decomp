@@ -283,11 +283,9 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
 /* JAIAudience::calcPriority */
 u32 fn_8003CE20(UnkAudience* self, JAIAudible* base) {
     UnkStruct_8003CE04* audible = (UnkStruct_8003CE04*)base;
-    u32 priorities[1];
-    u32 minPriority;
-    s32 i;
 
     if (!audible->mCalcPriority) {
+        s32 i;
         for (i = 0; i < self->mNumPlayers; i++) {
             AudibleChannel* channel = UnkAudible_getChannel(audible, i);
             if (channel != NULL) {
@@ -296,21 +294,24 @@ u32 fn_8003CE20(UnkAudience* self, JAIAudible* base) {
             }
         }
         return 0;
-    }
-
-    minPriority = -1;
-    for (i = 0; i < self->mNumPlayers; i++) {
-        AudibleChannel* channel = UnkAudible_getChannel(audible, i);
-        if (channel != NULL) {
-            fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
-            channel->mDistance = fn_80047090(&channel->mRelPos);
-            priorities[i] = UnkAudienceParam_calcPriority(&self->mParam, channel->mDistance, audible->unk_0x10_7 != 0);
-            if (priorities[i] < minPriority) {
-                minPriority = priorities[i];
+    } else {
+        u32 priorities[1];
+        u32 minPriority = -1;
+        s32 i;
+        for (i = 0; i < self->mNumPlayers; i++) {
+            AudibleChannel* channel = UnkAudible_getChannel(audible, i);
+            if (channel != NULL) {
+                fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
+                channel->mDistance = fn_80047090(&channel->mRelPos);
+                priorities[i] =
+                    UnkAudienceParam_calcPriority(&self->mParam, channel->mDistance, audible->unk_0x10_7 != 0);
+                if (priorities[i] < minPriority) {
+                    minPriority = priorities[i];
+                }
             }
         }
+        return minPriority;
     }
-    return minPriority;
 }
 #pragma use_lmw_stmw reset
 

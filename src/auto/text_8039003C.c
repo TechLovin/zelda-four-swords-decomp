@@ -14,3 +14,13 @@ extern void* lbl_8053AD80;
 
 s32 fn_8040F474(void);
 s32 fn_80414F6C(void);
+
+s32 fn_8039003C(void) {
+    if (lbl_8053AD80 != NULL) {
+        if (lbl_8053AAF8->unk_0x7F) {
+            return fn_8040F474();
+        }
+        return fn_80414F6C();
+    }
+    return 6;
+}

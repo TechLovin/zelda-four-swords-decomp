@@ -114,11 +114,7 @@ static inline BOOL setUnkC10(UnkPlayer* player, s32 arg1, s32 arg2) {
 
 void fn_8024E500(UnkPlayer* player) {
     if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4)) && getUnkC10(player) != 0) {
-        s32 index = getPlayerIndex(player);
-        s32 type = getUnkC10(player);
-        s32 level = getUnkC14(player);
-
-        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, makeLstiParams(index, type, level), -1, -1);
+        dropLsti(player);
         setUnkC10(player, 0, 1);
     }
 }

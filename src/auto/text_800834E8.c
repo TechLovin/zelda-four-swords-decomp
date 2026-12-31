@@ -519,7 +519,6 @@ s32 fn_80085878(void) {
 #pragma cplusplus on
 
 /* JKRThreadSwitch::enter */
-#pragma cplusplus on
 extern "C" JKRThread* fn_80085880(void* self, JKRThread* thread, s32 threadId) {
     if (thread == 0) {
         return 0;

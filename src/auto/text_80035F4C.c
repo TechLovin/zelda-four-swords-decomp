@@ -273,16 +273,20 @@ static inline TChannelMgr* newChannelMgr(JASTrack* track) {
     return mgr;
 }
 
+/* JASMemPool<T>::free */
+static inline void JASMemPool_free(JASGenericMemPool* pool, void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(pool, ptr, size);
+}
+
 /* TChannelMgr::operator delete */
 static inline void freeChannelMgr(TChannelMgr* mgr) {
-    JASCriticalSection cs;
-    fn_80028AD8(&lbl_804B21AC, mgr, sizeof(TChannelMgr));
+    JASMemPool_free(&lbl_804B21AC, mgr, sizeof(TChannelMgr));
 }
 
 /* JASTrack::operator delete */
 static inline void freeTrack(JASTrack* track) {
-    JASCriticalSection cs;
-    fn_80028AD8(&lbl_804B21BC, track, sizeof(JASTrack));
+    JASMemPool_free(&lbl_804B21BC, track, sizeof(JASTrack));
 }
 #pragma cplusplus reset
 
@@ -698,10 +702,10 @@ s32 fn_8003843C(JASTrack* track) {
 
 #pragma cplusplus on
 extern "C" bool fn_800385AC(JASTrack* track) {
-    if (track->mParent == NULL) {
-        return track->mPaused;
+    if (track->mParent != NULL) {
+        return track->mPaused || fn_800385AC(track->mParent);
     }
-    return track->mPaused || fn_800385AC(track->mParent);
+    return track->mPaused;
 }
 #pragma cplusplus reset
 
@@ -886,7 +890,7 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 extern "C" void fn_800391E0(TTrackList* list) {
     TTrackLinkList::iterator it = list->begin();
     TTrackLinkList::iterator end = list->end();
-    while (!(it == end)) {
+    while (it != end) {
         TTrackLinkList::iterator next = it;
         ++next;
         JASTrack* track = &*it;

@@ -198,6 +198,65 @@ extern "C" JAISoundHandle* fn_8003F110(JAUSoundObject* self, JAISoundID id, u8 i
     lbl_8053A2A0->startSound(id, handle, self->mPosition);
     return handle;
 }
+
+#pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F290(JAUSoundObject* self, JAISoundID id, u8 index) {
+    if (!self->unk_0x0C) {
+        return 0;
+    }
+
+    JAISeMgr* seMgr = lbl_8053A29C;
+    JAISoundHandle* playing = fn_80026060(self, id);
+    if (playing != 0) {
+        playing->mSound->updateLifeTime(1);
+        return playing;
+    }
+
+    JAISoundHandle* handle = &self->mHandles[index];
+    fn_80023750(seMgr, id, handle, self->mPosition);
+    if (handle->mSound != 0) {
+        handle->mSound->setLifeTime(1);
+    }
+    return handle;
+}
+#pragma cplusplus reset
+extern "C" void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount) {
+    JAISoundHandle* handle = fn_80026060(self, id);
+    if (handle != 0) {
+        fn_800256C8(handle->mSound, fadeCount);
+    }
+}
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
+    JAISoundInfo* soundInfo = lbl_8053A294;
+    JAISoundHandle* lowestHandle = 0;
+    u32 lowestPriority = 0xFFFF;
+
+    for (s32 i = 0; i < (s32)self->mNumHandles; i++) {
+        if (!(self->unk_0x10 & (1 << i))) {
+            JAISoundHandle* handle = &self->mHandles[i];
+            u32 priority = soundInfo->getPriority(handle->mSound->mSoundID);
+            if (priority < lowestPriority) {
+                lowestPriority = priority;
+                lowestHandle = handle;
+            }
+        }
+    }
+
+    if (soundInfo->getPriority(id) >= lowestPriority) {
+        return lowestHandle;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

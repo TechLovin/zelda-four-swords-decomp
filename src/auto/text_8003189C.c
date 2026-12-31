@@ -156,3 +156,11 @@ extern "C" void fn_800323A0(void) {
     fn_80032BAC();
 }
 
+extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease) {
+    for (int i = 0; i < self->mChannelNum; i++) {
+        if (self->mChannels[i] != 0) {
+            fn_8002AD9C(self->mChannels[i], directRelease);
+        }
+    }
+}
+

@@ -345,6 +345,10 @@ void fn_800BFED8(void) {
 
 }
 
+s32 fn_800BFEDC(void) {
+    return 0;
+}
+
 void fn_800BFEE4(void) {
 
 }

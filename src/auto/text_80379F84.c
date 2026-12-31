@@ -74,6 +74,31 @@ BOOL fn_80379F84(UnkStruct_8053AD68* self) {
     return FALSE;
 }
 
+void fn_80379FF4(void) {
+    s32 index = lbl_80529DEC.unk_0x118;
+    s32 bit = lbl_80529DEC.unk_0x11C;
+
+    if (index < 8 && bit < 4) {
+        setIndexBit(index, bit);
+    }
+    if (index < 8) {
+        s32 nextBit = bit + 1;
+        if (nextBit > 3) {
+            s32 nextIndex = index + 1;
+            nextBit = 0;
+            if (nextIndex >= 8) {
+                nextIndex = 0;
+            }
+            lbl_80529DEC.unk_0x118 = nextIndex;
+        } else if ((index == 0 && nextBit == 2) || (index == 1 && nextBit == 2) || (index == 2 && nextBit == 2) ||
+                   (index == 3 && nextBit == 2) || (index == 4 && nextBit == 2) || (index == 5 && nextBit == 2) ||
+                   (index == 6 && nextBit == 2) || (index == 7 && nextBit == 1)) {
+            nextBit++;
+        }
+        lbl_80529DEC.unk_0x11C = nextBit;
+    }
+}
+
 u8 fn_8037A120(void) {
     if (lbl_8053AD68->unk_0x04 != NULL) {
         return lbl_8053ADA0->unk_0x4C0;

@@ -171,6 +171,14 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
+extern const char lbl_8045E678[];  /* "JKRHeap.cpp" */
+extern const char lbl_8053B740[3]; /* "%s" */
+extern const char lbl_8053B744[7]; /* "abort\n" */
+void fn_8008A324(const char* file, int line, const char* fmt, ...); /* JUTAssertion::showAssert_f */
+extern "C" void fn_80084338(void* heap, u32 size, int alignment) {
+    fn_8008A324(lbl_8045E678, 831, lbl_8053B740, lbl_8053B744);
+}
+
 extern "C" void* fn_80084370(u32 size) {
     JKRHeap* heap = lbl_8053A8AC;
 

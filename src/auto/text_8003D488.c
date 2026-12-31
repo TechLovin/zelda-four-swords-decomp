@@ -489,15 +489,16 @@ extern "C" bool fn_8003DF84(JAUSection* self, u32 bankNo) {
     return false;
 }
 
-extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
+extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, s32 count) {
     JAUBankTableLink* bankTable = 0;
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         JASBank** banks = (JASBank**)fn_80084478(count * sizeof(JASBank*));
         if (banks != NULL) {
-            bankTable = new JAUBankTableLink(id, banks, count);
-            if (bankTable != NULL) {
-                self->mBuildingBankTable = bankTable;
+            JAUBankTableLink* link = new JAUBankTableLink(id, banks, count);
+            bankTable = link;
+            if (link != NULL) {
+                self->mBuildingBankTable = link;
             }
         }
     }
@@ -505,12 +506,13 @@ extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
 }
 
 extern "C" JAUBankTable* fn_8003E3A4(JAUSection* self) {
-    if (self->mBuildingBankTable == NULL) {
-        return 0;
+    JAUBankTable* bankTable = 0;
+    if (self->mBuildingBankTable != NULL) {
+        fn_8003B288(&self->mBankTables, self->mBuildingBankTable);
+        self->mBuildingBankTable = 0;
+        bankTable = self->mBuildingBankTable;
     }
-    fn_8003B288(&self->mBankTables, self->mBuildingBankTable);
-    self->mBuildingBankTable = 0;
-    return self->mBuildingBankTable;
+    return bankTable;
 }
 
 extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
@@ -521,7 +523,8 @@ extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
 }
 
 extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
-    JKRHeap* heap = fn_80084BAC(fn_80083A3C(lbl_8053A2C0), lbl_8053A2C0, true);
+    s32 heapSize = fn_80083A3C(lbl_8053A2C0);
+    JKRHeap* heap = fn_80084BAC(heapSize, lbl_8053A2C0, true);
     TPushCurrentHeap push(heap);
     s32 freeSize = fn_80083A3C(heap);
     JAUSectionHeap* sectionHeap = (JAUSectionHeap*)fn_80084370(sizeof(JAUSectionHeap));

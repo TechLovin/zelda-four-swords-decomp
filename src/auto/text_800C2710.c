@@ -977,17 +977,6 @@ typedef struct J3DJointTree {
     /* 0x44 */ JUTNameTab* mJointName;
 } J3DJointTree; /* size = 0x48 */
 
-#pragma cplusplus on
-typedef struct J3DModelData {
-    J3DJointTree& getJointTree() { return mJointTree; }
-    J3DDrawMtxData* getDrawMtxData() { return &mJointTree.mDrawMtxData; }
-    u16 getJointNum() const { return mJointTree.mJointNum; }
-
-    /* 0x00 */ u8 unk_0x00[0x10];
-    /* 0x10 */ J3DJointTree mJointTree;
-} J3DModelData; /* the rest isn't known yet */
-#pragma cplusplus reset
-
 typedef struct J3DMaterialTable {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ u16 mMaterialNum;
@@ -995,7 +984,29 @@ typedef struct J3DMaterialTable {
     /* 0x0C */ u8 unk_0x0C[0x8];
     /* 0x14 */ J3DTexture* mTexture;
     /* 0x18 */ JUTNameTab* mTextureName;
-} J3DMaterialTable; /* the rest isn't known yet */
+    /* 0x1C */ u8 unk_0x1C[0x4];
+} J3DMaterialTable; /* size = 0x20 */
+
+typedef struct J3DShapeTable {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u16 mShapeNum;
+    /* 0x8 */ struct J3DShape** mShapeNodePointer;
+} J3DShapeTable; /* the rest isn't known yet */
+
+#pragma cplusplus on
+typedef struct J3DModelData {
+    J3DJointTree& getJointTree() { return mJointTree; }
+    J3DDrawMtxData* getDrawMtxData() { return &mJointTree.mDrawMtxData; }
+    u16 getJointNum() const { return mJointTree.mJointNum; }
+
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ u16 mbHasBumpArray;
+    /* 0x0E */ u16 mbHasBillboard;
+    /* 0x10 */ J3DJointTree mJointTree;
+    /* 0x58 */ J3DMaterialTable mMaterialTable;
+    /* 0x78 */ J3DShapeTable mShapeTable;
+} J3DModelData; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 typedef struct J3DModelLoader {
     /* 0x00 */ void* vtable;

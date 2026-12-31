@@ -87,5 +87,9 @@ void fn_801E77A0(UnkActor_801E77A0* self) {
     self->unk_0x108 = 1000;
     self->unk_0x244 = self->unk_0x108;
     self->mAngle = fn_801F6874(self->mDirection);
-    UnkActor_801E77A0_resetState(self);
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F5C4;
+    self->unk_0x258 = lbl_8053F5C4;
 }

@@ -73,3 +73,12 @@ void fn_8003B5FC(JAU_JAIInitializer* self) {
     self->unk_0xC = 16;
 }
 
+void fn_8003B620(JAU_JAIInitializer* self) {
+    fn_80083A3C(lbl_8053A2C0);
+    fn_800289FC(&lbl_804B21FC, 0x2C8, self->unk_0x8);
+    fn_800289FC(&lbl_804B221C, 0x3B4, self->unk_0x4);
+    fn_800289FC(&lbl_804B222C, 0x340, self->unk_0x0);
+    fn_800289FC(&lbl_804B220C, 0x64, self->unk_0xC);
+    fn_80083A3C(lbl_8053A2C0);
+}
+

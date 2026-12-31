@@ -1020,6 +1020,10 @@ struct TConsoleLinkList : public TNodeLinkList {
         explicit const_iterator(iterator iter) : TNodeLinkList::const_iterator(iter) {}
 
         const JUTConsole& operator*() const { return *Element_toValue(mNode); }
+        friend bool operator==(const_iterator a, const_iterator b) {
+            return (TNodeLinkList::const_iterator&)a == (TNodeLinkList::const_iterator&)b;
+        }
+        friend bool operator!=(const_iterator a, const_iterator b) { return !(a == b); }
     };
 
     static TLinkListNode* Element_toNode(JUTConsole* element) { return &element->mListNode; }

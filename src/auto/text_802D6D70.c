@@ -402,6 +402,19 @@ u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
     return (((u64)0xF << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
 }
 
+void fn_802D7D00(UnkStruct_802D7544* self, s32 arg1, s32 bit, u8 set) {
+    s32 index = arg1 < 8 ? 0 : arg1 - 7;
+    u64 mask;
+
+    if (set) {
+        mask = 1ULL << bit;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] |= mask;
+    } else {
+        mask = (1ULL << bit) ^ 0xFFFFFFFFFFFFFFFFULL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] &= mask;
+    }
+}
+
 u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }

@@ -69,9 +69,7 @@ struct UnkSoundOwner {
 };
 
 extern "C" void fn_80458744(UnkSoundOwner* self, s32 state);
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void fn_80457E54(UnkSoundOwner* self, u8 arg1) {
     self->unk_0x8C = arg1;
     if (arg1) {

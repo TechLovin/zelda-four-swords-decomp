@@ -26,3 +26,7 @@ u8 fn_8018A5B0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x11C);
 }
 
+void fn_8018A5C8(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xBB) = arg1;
+}
+

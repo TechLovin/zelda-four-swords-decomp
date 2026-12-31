@@ -1,8 +1,130 @@
 /* Functions from 0x80024B50 to 0x80025368, found by decomp-toolkit. */
 #include "common.h"
 
-extern u8 lbl_804917A8[];
-void dtor_80084580(void* ptr);
+/* JSystem's JAudio2: JAISeqMgr (names inferred from JAudio2). */
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JAISeqData {
+    /* 0x00 */ u32 mAddr;
+    /* 0x04 */ u32 mSize;
+} JAISeqData; // size 0x8
+
+typedef struct JAISeqDataRegion {
+    /* 0x00 */ u32 mAddr;
+    /* 0x04 */ u32 mSize;
+} JAISeqDataRegion; // size 0x8
+
+typedef struct JAISound {
+    /* 0x00 */ u8 unk_0x0[0x98];
+} JAISound; // size 0x98
+
+typedef struct JAISeq {
+    /* 0x000 */ JAISound mSound;
+    /* 0x098 */ u8 unk_0x98[0x304];
+    /* 0x39C */ JAISeqData mSeqData;
+} JAISeq;
+
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; // size 0x14
+
+typedef struct JAITransition {
+    /* 0x00 */ f32 mIncrement;
+    /* 0x04 */ f32 mTarget;
+    /* 0x08 */ u32 mRemainingSteps;
+} JAITransition; // size 0xC
+
+typedef struct JAISoundParamsMove {
+    /* 0x00 */ JASSoundParams mParams;
+    /* 0x14 */ JAITransition mVolume;
+    /* 0x20 */ JAITransition mFxMix;
+    /* 0x2C */ JAITransition mPitch;
+    /* 0x38 */ JAITransition mPan;
+    /* 0x44 */ JAITransition mDolby;
+} JAISoundParamsMove; // size 0x50
+
+typedef struct JAISeqMgr {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 mActivity;
+    /* 0x08 */ void* unk_0x8;
+    /* 0x0C */ void* unk_0xC;
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ JAISoundParamsMove mParams;
+    /* 0x64 */ JSUPtrList mSeqList;
+    /* 0x70 */ s32 unk_0x70;
+} JAISeqMgr; // size 0x74
+
+extern u8 lbl_804917A8[];      /* the base's vtable */
+extern u8 lbl_804917C0[];      /* JAISeqMgr's vtable */
+extern JAISeqMgr* lbl_8053A298; /* JASGlobalInstance<JAISeqMgr>::sInstance */
+
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag); /* JSUPtrList::~JSUPtrList */
+void fn_80086F44(JSUPtrList* self);                  /* JSUPtrList::initiate */
+void dtor_80084580(void* ptr);                       /* operator delete */
+
+static inline void JASSoundParams_init(JASSoundParams* params) {
+    params->mVolume = 1.0f;
+    params->mPitch = 1.0f;
+    params->mFxMix = 0.0f;
+    params->mPan = 0.5f;
+    params->mDolby = 0.0f;
+}
+
+static inline void JAITransition_init(JAITransition* transition) {
+    transition->mIncrement = 0.0f;
+    transition->mRemainingSteps = 0;
+    transition->mTarget = 0.0f;
+}
+
+static inline void JAISoundParamsMove_init(JAISoundParamsMove* move) {
+    JASSoundParams_init(&move->mParams);
+    JAITransition_init(&move->mVolume);
+    JAITransition_init(&move->mFxMix);
+    JAITransition_init(&move->mPitch);
+    JAITransition_init(&move->mPan);
+    JAITransition_init(&move->mDolby);
+}
+
+#pragma cplusplus on
+extern "C" void fn_80025784(JAISound* self); /* JAISound::stop */
+
+/* JAISeqDataRegion::intersects */
+static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& seqData) {
+    if (region.mAddr + region.mSize < seqData.mAddr) {
+        return false;
+    }
+    if (seqData.mAddr + seqData.mSize < region.mAddr) {
+        return false;
+    }
+    return true;
+}
+
+static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
+    if (addr + size < ((JAISeq*)link->mObject)->mSeqData.mAddr) {
+        return false;
+    }
+    if (((JAISeq*)link->mObject)->mSeqData.mAddr + ((JAISeq*)link->mObject)->mSeqData.mSize < addr) {
+        return false;
+    }
+    return true;
+}
+#pragma cplusplus reset
+
 void* fn_80024B50(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_804917A8;

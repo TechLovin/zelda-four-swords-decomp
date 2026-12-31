@@ -79,7 +79,32 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline s32 getPlayerMode(s32 player) {
+static inline u32 getPlayerMode(s32 player) {
     return (lbl_8053AAF8->unk_0x83 >> (player * 2)) & 3;
 }
 
+extern "C" void fn_80370A7C(UnkStruct_80370A7C* self) {
+    fn_803703C8(self);
+    if (self->unk_0x240 != 0) {
+        if (self->unk_0x240 == 1) {
+            TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f, lbl_80542DC4);
+            fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+            if (fn_8038BD08(0, lbl_80474F10[self->unk_0x394], self->unk_0x4, pos, 0x22)) {
+                return;
+            }
+        }
+    } else {
+        fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+        if (fn_80388EEC(0)) {
+            fn_80230534(0);
+            fn_8022CA6C(0, 5, 0);
+            self->unk_0x230 = 7;
+            fn_80371D50(self, lbl_80474F20[self->unk_0x394]);
+            if (getPlayerMode(0) == 2) {
+                fn_8043D67C(lbl_8053AED0, 0x50B, 0, 0);
+            } else {
+                fn_8043D67C(lbl_8053AED0, 0x50C, 0, 0);
+            }
+        }
+    }
+}

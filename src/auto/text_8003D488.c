@@ -538,6 +538,24 @@ extern "C" bool fn_8003DF84(JAUSection* self, u32 bankNo) {
     return false;
 }
 
+extern "C" JASBank* fn_8003E074(JAUSection* self, const JASBNKHeader* data, u32 waveBankNo) {
+    JASWaveBank* waveBank = self->mSectionHeap->mWaveBanks.get(waveBankNo);
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    u32 bankNo = data->mBankNo;
+    JASBank* bank = fn_8002F274(data, self->mSectionHeap->mHeap);
+    if (bank != NULL) {
+        if (self->mBuildingBankTable != NULL) {
+            self->mBuildingBankTable->mBanks.mTable[bankNo] = bank;
+        } else {
+            lbl_8053A2A4->mBanks.mTable[bankNo] = bank;
+            setBit(&self->mRegisteredBanks, bankNo, true);
+        }
+        bank->mWaveBank = waveBank;
+        return bank;
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
     JAUBankTableLink* bankTable = 0;

@@ -493,6 +493,58 @@ typedef struct J3DModelData {
     /* 0x88 */ J3DVertexData mVertexData;
 } J3DModelData; /* size = 0xE4 */
 
+typedef struct J3DMtxBuffer {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ f32 (*mpWeightEvlpMtx)[3][4];
+    /* 0x14 */ u8 unk_0x14[0x20];
+    /* 0x34 */ f32 (*mpUserAnmMtx)[3][4];
+} J3DMtxBuffer; /* the rest isn't known yet */
+
+typedef struct J3DModel {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DModelData* mModelData;
+    /* 0x08 */ u8 unk_0x08[0x7C];
+    /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
+} J3DModel; /* the rest isn't known yet */
+
+#define GX_POS_MTX_ARRAY 0x15
+
+void fn_8005B620(s32 attr, const void* base, u8 stride); /* GXSetArray */
+
+static inline void J3DSys_setModelDrawMtx(J3DSys* self, f32 (*mtx)[3][4]) {
+    self->mModelDrawMtx = mtx;
+    fn_8005B620(GX_POS_MTX_ARRAY, self->mModelDrawMtx, sizeof(*mtx));
+}
+
+#pragma cplusplus on
+typedef void (J3DShapeMtx::*J3DShapeMtxLoadFunc)(s32 slot, u16 index) const;
+typedef void (J3DShapeMtxConcatView::*J3DShapeMtxConcatViewLoadFunc)(s32 slot, u16 index) const;
+#pragma cplusplus reset
+
+extern J3DShapeMtxLoadFunc lbl_8049BAF0[4];           /* J3DShapeMtx::sMtxLoadPipeline */
+extern J3DShapeMtxConcatViewLoadFunc lbl_8049BB50[4]; /* J3DShapeMtxConcatView::sMtxLoadPipeline */
+extern u32 lbl_8053AA08;                              /* J3DShapeMtx::sCurrentPipeline */
+extern f32 (*lbl_8053AA18[2])[3][4];                  /* J3DShapeMtxConcatView::sMtxPtrTbl */
+
+void fn_800BBF48(f32 (*mtx)[3], const Vec* scale); /* J3DScaleNrmMtx33 */
+
+/* J3DPSMtx33Copy */
+static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
+    const __vec2x32float__* from = (const __vec2x32float__*)src;
+    __vec2x32float__* to = (__vec2x32float__*)dst;
+    __vec2x32float__ a = from[0];
+    __vec2x32float__ b = from[1];
+    __vec2x32float__ c = from[2];
+    __vec2x32float__ d = from[3];
+    f32 last = src[2][2];
+
+    to[0] = a;
+    to[1] = b;
+    to[2] = c;
+    to[3] = d;
+    dst[2][2] = last;
+}
+
 extern u8 lbl_8049BAA4[]; /* J3DModelData's vtable */
 extern u8 lbl_8049BDE4[]; /* J3DJointTree's vtable */
 
@@ -547,9 +599,10 @@ extern "C" void fn_800DF844(J3DModelData* self) {
     OSDisableScheduler();
 
     GDLObj dl;
+    J3DMaterial* material;
     u16 materialNum = self->mMaterialTable.mMaterialNum;
     for (u16 i = 0; i < materialNum; i++) {
-        J3DMaterial* material = self->mMaterialTable.mMaterialNodePointer[i];
+        material = self->mMaterialTable.mMaterialNodePointer[i];
         J3DDisplayListObj* dlObj = material->mSharedDLObj;
         fn_80071098(&dl, dlObj->mpDisplayList[0], dlObj->mSize);
         lbl_8053A760 = &dl;

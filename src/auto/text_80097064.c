@@ -697,6 +697,14 @@ public:
                                           Mtx* mtx);
     /* 0x148 */ virtual u8 getUsableTlut(u8 index);
 
+    void setCornerColor(JUTColor color0, JUTColor color1, JUTColor color2, JUTColor color3) {
+        mCornerColor[0] = color0;
+        mCornerColor[1] = color1;
+        mCornerColor[2] = color2;
+        mCornerColor[3] = color3;
+    }
+    void setCornerColor(JUTColor color) { setCornerColor(color, color, color, color); }
+
     /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
     /* 0x100 */ JUTTexture* mTexture[4];
     /* 0x110 */ u8 mTextureNum;

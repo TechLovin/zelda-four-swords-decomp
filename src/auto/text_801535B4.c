@@ -143,6 +143,29 @@ void* fn_80154248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_801F8544(fn_801F856C(), arg0, arg1, arg2, arg3);
 }
 
+void* fn_80154310(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    return fn_801F9484(fn_801F856C(), arg0, arg1, arg2, arg3, arg4, arg5);
+}
+
+f32 fn_8015436C(f32 x) {
+    return (f32)__fabs(x);
+}
+
+f32 fn_80154378(f32 x) {
+    if (x > 0.0f) {
+        f64 guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x < 0.0) {
+        return lbl_80539D38[0];
+    } else if (fpclassifyf(x) == FP_NAN) {
+        return lbl_80539D38[0];
+    }
+    return x;
+}
+
 void* fn_8015445C(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }

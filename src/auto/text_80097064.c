@@ -710,10 +710,7 @@ public:
     /* 0x164 */ JUTColor mBlendKonstAlpha;
 }; // size 0x168
 
-struct ResTLUT;
-
 extern "C" void fn_80092984(JUTTexture* self, s32 texMapID); /* JUTTexture::load */
-extern "C" void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutID); /* JUTTexture::storeTIMG */
 
 extern "C" const f32 lbl_8053B9D8; /* 1.0f */
 

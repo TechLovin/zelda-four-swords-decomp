@@ -208,7 +208,20 @@ extern OSBootInfo* bootInfo_8053A510;
 extern DVDDiskID* IDShouldBe_8053A50C;
 extern BOOL FirstTimeInBootrom_8053A544;
 extern BOOL DVDInitialized_8053A548;
-extern void (*lbl_8053A54C)(void); // LastState
+extern void (*lbl_8053A54C)(); // LastState (some states take the command block, some nothing)
+extern u32 CurrCommand_8053A524;
+extern void* memcpy(void* dst, const void* src, u32 n);
+extern int fn_8006AEE4(const void* s1, const void* s2, u32 n); // memcmp
+extern void DCInvalidateRange(void* addr, u32 length);
+extern BOOL fn_8004B474(const DVDDiskID* id1, const DVDDiskID* id2); // DVDCompareDiskID
+extern BOOL DVDLowStopMotor(DVDLowCallback callback);
+extern BOOL fn_80047ED0(BOOL enable, u32 size, DVDLowCallback callback); // DVDLowAudioBufferConfig
+extern void fn_80049350(DVDCommandBlock* block); // stateCheckID3
+extern void fn_80049384(DVDCommandBlock* block); // stateCheckID2a
+extern void fn_8004942C(DVDCommandBlock* block); // stateCheckID2
+extern void fn_80049464(u32 intType);            // cbForStateCheckID1
+extern void fn_80049578(u32 intType);            // cbForStateCheckID2
+extern void fn_8004965C(u32 intType);            // cbForStateCheckID3
 extern OSThreadQueue __DVDThreadQueue;
 extern DVDBB2 BB2_804B58E0;
 
@@ -617,6 +630,40 @@ void fn_800450A8(void) {
 
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+BOOL fn_80048400(s32 entrynum, DVDFileInfo* fileInfo) {
+    if (entrynum < 0 || entrynum >= MaxEntryNum_8053A4F4 || entryIsDir(entrynum)) {
+        return FALSE;
+    }
+
+    fileInfo->startAddr = FstStart_8053A4EC[entrynum].parentOrPosition;
+    fileInfo->length = FstStart_8053A4EC[entrynum].nextEntryOrLength;
+    fileInfo->callback = NULL;
+    fileInfo->cb.state = 0;
+    return TRUE;
+}
+
+BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo) {
+    s32 entry;
+    char currentDir[128];
+
+    entry = fn_8004810C(fileName);
+    if (entry < 0) {
+        fn_800486C0(currentDir, sizeof(currentDir));
+        OSReport("Warning: DVDOpen(): file '%s' was not found under %s.\n", fileName, currentDir);
+        return FALSE;
+    }
+
+    if (entryIsDir(entry)) {
+        return FALSE;
+    }
+
+    fileInfo->startAddr = FstStart_8053A4EC[entry].parentOrPosition;
+    fileInfo->length = FstStart_8053A4EC[entry].nextEntryOrLength;
+    fileInfo->callback = NULL;
+    fileInfo->cb.state = 0;
+    return TRUE;
 }
 
 BOOL fn_8004853C(DVDFileInfo* fileInfo) {

@@ -103,6 +103,10 @@ void fn_800BC488(void) {
 
 }
 
+s32 fn_800BC9C4(void) {
+    return 1;
+}
+
 s32 fn_800BC9CC(void) {
     return 0;
 }

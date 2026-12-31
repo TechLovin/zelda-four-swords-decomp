@@ -1727,7 +1727,9 @@ typedef struct J3DMaterial {
     /* 0x04 */ u8 unk_0x04[0x4];
     /* 0x08 */ J3DShape* mShape;
     /* 0x0C */ J3DJoint* mJoint;
-    /* 0x10 */ u8 unk_0x10[0x18];
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ u32 mDiffFlag;
+    /* 0x24 */ u8 unk_0x24[0x4];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ u8 unk_0x2C[0x14];
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */

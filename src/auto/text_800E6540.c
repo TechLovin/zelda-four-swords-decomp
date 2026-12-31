@@ -351,9 +351,23 @@ typedef struct JPAFieldBlockData {
     /* 0x3C */ f32 mDisTime;
 } JPAFieldBlockData;
 
+struct JPAFieldBlock;
+
+typedef struct JPAFieldBase JPAFieldBase;
+typedef struct JPAFieldBaseVtbl {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ void* dtor;
+    /* 0x0C */ void (*prepare)(JPAFieldBase* self, JPAEmitterWorkData* work, struct JPAFieldBlock* block);
+    /* 0x10 */ void (*calc)(JPAFieldBase* self, JPAEmitterWorkData* work, struct JPAFieldBlock* block, JPABaseParticle* ptcl);
+} JPAFieldBaseVtbl;
+
+struct JPAFieldBase {
+    /* 0x00 */ const JPAFieldBaseVtbl* vtable;
+};
+
 typedef struct JPAFieldBlock {
     /* 0x00 */ const JPAFieldBlockData* mData;
-    /* 0x04 */ void* mField;
+    /* 0x04 */ JPAFieldBase* mField;
     /* 0x08 */ f32 mFadeInRate;
     /* 0x0C */ f32 mFadeOutRate;
     /* 0x10 */ TVec3f mPos;

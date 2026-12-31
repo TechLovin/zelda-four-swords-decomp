@@ -106,6 +106,25 @@ u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
 void fn_800334D0(void* intrMgr, u32 index);
 
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+
+#pragma cplusplus on
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    /* 0x0 */ BOOL mLevel;
+};
+
+struct TTrackList;
+extern "C" void fn_80039154(TTrackList* list, JASTrack* track);
+#pragma cplusplus reset
+
+extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */
+
 void fn_80033394(void);
 void fn_800367D8(void) {
     fn_80033394();

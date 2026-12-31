@@ -148,7 +148,11 @@ typedef struct JASChannelParams {
 typedef struct JASChannel {
     /* 0x00 */ s32 mStatus;
     /* 0x04 */ u8 unk_0x4;
-    /* 0x08 */ u8 unk_0x08[0x54];
+    /* 0x08 */ u8 unk_0x08[0xC];
+    /* 0x14 */ s32 mUpdateTimer;
+    /* 0x18 */ u8 unk_0x18[0x1A];
+    /* 0x32 */ u16 mDirectRelease; /* of the first oscillator */
+    /* 0x34 */ u8 unk_0x34[0x28];
     /* 0x5C */ JASLfo mVibrate;
     /* 0x74 */ JASLfo mTremolo;
     /* 0x8C */ u8 unk_0x8C[0x10];

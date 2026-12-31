@@ -61,3 +61,12 @@ JAISoundInfo* fn_80026248(JAISoundInfo* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count) {
+    if (count == 0) {
+        self->mParams.mVolume = value;
+        self->mVolume.mCount = 0;
+    } else {
+        JAISoundParamTransition_set(&self->mVolume, value, self->mParams.mVolume, count);
+    }
+}
+

@@ -26,11 +26,30 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     return self->mRandomSeed;
 }
 
-static inline f32 bitsToFloat(u32 bits) {
-    return *(f32*)&bits;
-}
-
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80542518;
+    u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
+    return *(f32*)&bits - lbl_80542518;
+}
+
+void fn_8034C358(void) {
+    s32 ids[30];
+    s32 id = -1;
+    s32 count = 0;
+    UnkActor_8034C358* actor;
+
+    while (TRUE) {
+        id = fn_801F78F4(fn_801F856C(), 'NIWA', id);
+        if (id < 0) {
+            break;
+        }
+        if (count < 30) {
+            ids[count] = id;
+            count++;
+        }
+    }
+    actor = fn_801F666C(fn_801F856C(), ids[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))]);
+    if (actor != NULL) {
+        actor->unk_0x2A3 = 1;
+    }
 }

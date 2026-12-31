@@ -309,8 +309,20 @@ s32 fn_80086584(void) {
     return -1;
 }
 
+void* fn_8008665C(JKRUnitHeap* self, s32 index);
+void* fn_80086614(JKRUnitHeap* self) {
+    return fn_8008665C(self, fn_8008603C(self, 0));
+}
+
 s32 fn_80086654(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80);
+}
+
+void* fn_8008665C(JKRUnitHeap* self, s32 index) {
+    if (index < 0 || index >= self->mUnitCount) {
+        return NULL;
+    }
+    return self->mUnits + self->mUnitSize * index;
 }
 
 BOOL fn_80086A18(void* self, HeapState* a, HeapState* b) {

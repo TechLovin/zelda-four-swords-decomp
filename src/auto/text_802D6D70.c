@@ -28,7 +28,7 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x171 */ u8 unk_0x171;
     /* 0x172 */ u8 pad_0x172[0x2];
     /* 0x174 */ u32 unk_0x174; /* bit flags */
-    /* 0x178 */ u8 pad_0x178[0x190];
+    /* 0x178 */ u32 unk_0x178[10][10]; /* bit flags */
     /* 0x308 */ u8 unk_0x308[0x20]; /* counters, stop at 0xFF */
     /* 0x328 */ u8 unk_0x328[0x20];
     /* 0x348 */ UnkStruct_8053AAF8_04_0C_348 unk_0x348[1]; /* more than one, count unknown */
@@ -131,13 +131,13 @@ extern const char lbl_805410DC[2];
 extern const char lbl_80541128[4];
 
 void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
-    s32 word = index / 32;
     s32 bit = index % 32;
+    s32 word = index / 32;
 
     if (set) {
         self->unk_0x12FE8[word] |= 1 << bit;
     } else {
-        self->unk_0x12FE8[word] &= (1 << bit) ^ 0xFFFFFFFF;
+        self->unk_0x12FE8[word] &= (1 << bit) ^ -1;
     }
 }
 
@@ -149,13 +149,13 @@ BOOL fn_802D7384(UnkStruct_8053AAF8_04_0C* self, s32 index) {
 }
 
 void fn_802D73CC(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
-    s32 word = index / 32;
     s32 bit = index % 32;
+    s32 word = index / 32;
 
     if (set) {
         self->unk_0x12F68[word] |= 1 << bit;
     } else {
-        self->unk_0x12F68[word] &= (1 << bit) ^ 0xFFFFFFFF;
+        self->unk_0x12F68[word] &= (1 << bit) ^ -1;
     }
 }
 

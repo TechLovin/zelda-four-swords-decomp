@@ -8,3 +8,17 @@ typedef struct RingIndex {
     /* 0x2 */ u8 count;
     /* 0x3 */ u8 index;
 } RingIndex;
+
+void fn_800FDE38(RingIndex* self) {
+    self->reversed ^= 1;
+    if (self->reversed == 0) {
+        self->index++;
+    } else {
+        self->index--;
+    }
+    if (self->index == 0xFF) {
+        self->index = self->count - 1;
+    } else if (self->index == self->count) {
+        self->index = 0;
+    }
+}

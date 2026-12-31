@@ -947,6 +947,10 @@ typedef struct J2DTexGenBlock {
 } J2DTexGenBlock; // size 0x48
 
 extern "C" void* lbl_8049A048[]; /* J2DTexGenBlock's vtable */
+extern "C" const J2DTexMtxInfo lbl_80463210; /* j2dDefaultTexMtxInfo */
+
+/* J2DTexGenBlock::setTexMtx(u32, const J2DTexMtx&) */
+extern "C" void fn_800A6F6C(J2DTexGenBlock* self, u32 index, const J2DTexMtx& texMtx);
 
 /* GXLoadTexMtxImm */
 extern "C" void fn_8005FEC8(const f32 mtx[3][4], u32 id, s32 type);

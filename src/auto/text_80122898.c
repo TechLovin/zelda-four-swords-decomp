@@ -11,8 +11,8 @@ struct TVec3f {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 z_ = other.z;
 
-        z = z_;
         *(__vec2x32float__*)&x = xy;
+        z = z_;
     }
 
     f32 x;
@@ -63,4 +63,30 @@ u8 fn_802300EC(s32 player);
 u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_80122898(UnkActor* self, u16 message) {
+    Rect rect(self->unk_0x060);
+    rect.move(self->mPos.x, self->mPos.y);
+    TVec3f pos(self->mPos);
+    pos.y -= lbl_8053C9C0;
+    fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
+
+    s32 player = fn_8022FD8C(self->mId);
+    if (player < 0 || player >= 4) {
+        self->mPlayerIndex = -1;
+        return -1;
+    }
+    if (!fn_802300EC(player)) {
+        self->mPlayerIndex = -1;
+        return -1;
+    }
+    if (fn_8038AD24(player, message, self->mId, self->mLayer, pos, 0x28)) {
+        self->mPlayerIndex = player;
+        return player;
+    }
+    self->mPlayerIndex = -1;
+    return -1;
+}
 #pragma cplusplus reset

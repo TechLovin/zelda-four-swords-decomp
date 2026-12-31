@@ -1128,6 +1128,10 @@ s32 fn_800DE378(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+s32 fn_800DE380(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x90);
+}
+
 void fn_800DE388(J3DTevBlock4* block, u32 offset) {
     block->mTevRegOffset = offset;
 }

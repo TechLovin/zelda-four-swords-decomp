@@ -41,3 +41,8 @@ void* fn_8042E624(void* param);
 void fn_80429DE0(void) {
 
 }
+
+void fn_8042A74C(UnkThread_8042A7FC* self, OSMessage message) {
+    fn_80042F1C(&self->mQueue1, message, 0);
+}
+

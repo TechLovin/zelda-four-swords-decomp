@@ -94,11 +94,6 @@ static inline void GXColorS10_copy(GXColorS10* dst, const GXColorS10* src) {
     ((u32*)dst)[1] = ((const u32*)src)[1];
 }
 
-/* Assigned in C, which copies the struct by words; C++ copies each member */
-static inline void GXColorS10_setDefaultTevColor(GXColorS10* color) {
-    *color = lbl_8053BBBC;
-}
-
 typedef struct J3DMaterialInitData {
     /* 0x000 */ u8 mMaterialMode;
     /* 0x001 */ u8 mCullModeIdx;

@@ -2302,6 +2302,13 @@ void* fn_800A64E4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+u16* fn_800A64FC(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u16*)((u8*)base + offset);
+}
+
 u32 fn_800A655C(void) {
     return 0xFFFF;
 }

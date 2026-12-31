@@ -1089,6 +1089,21 @@ void fn_80092984(JUTTexture* self, s32 mapID) {
     fn_8005DC74(self->mTexObj, mapID);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800929D4(JUTTexture* self, s32 left, s32 top, s32 format, bool mipmap, u8 clear) {
+    if (self->mFlags & JUTTEXTURE_OWNS_TEXINFO) {
+        if (mipmap) {
+            fn_8005C584(left, top, self->mTexInfo->width << 1, self->mTexInfo->height << 1);
+        } else {
+            fn_8005C584(left, top, self->mTexInfo->width, self->mTexInfo->height);
+        }
+        fn_8005C634(self->mTexInfo->width, self->mTexInfo->height, format, mipmap);
+        fn_8005CF70(self->mTexData, clear);
+        fn_8005BE5C();
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 void fn_80092AF0(void) {
     if (lbl_8053A980 != NULL) {

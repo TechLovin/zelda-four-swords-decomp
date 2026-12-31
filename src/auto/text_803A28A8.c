@@ -132,6 +132,10 @@ void fn_803A2FEC(void) {
     lbl_8053AD78->unk_0x44 = 0;
 }
 
+void fn_803A2FFC(void) {
+    lbl_8053AD78->unk_0xE9 = 0;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

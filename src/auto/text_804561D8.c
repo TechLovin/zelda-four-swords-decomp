@@ -68,10 +68,10 @@ extern const f32 lbl_80543E84;
 
 void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count); /* JAISoundParamsMove::moveVolume */
 void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count);
-JAISoundHandle* fn_80456334(JAUSoundObject* self, JAISoundID id, u32 fadeTime);
+JAISoundHandle* fn_80456334(JAUSoundObject* self, const JAISoundID& id, u32 fadeTime);
 }
 
-extern "C" void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 position, u32 fadeTime, u8 arg4) {
+extern "C" void fn_804561D8(JAUSoundObject* self, const JAISoundID id, u8 position, u32 fadeTime, u8 arg4) {
     f32 pan;
     f32 volume;
 
@@ -93,6 +93,7 @@ extern "C" void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 position, u3
             pan = lbl_80543E68;
             volume = lbl_80543E6C;
             break;
+        case 4:
         default:
             pan = lbl_80543E84;
             volume = lbl_80543E68;

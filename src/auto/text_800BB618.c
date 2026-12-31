@@ -394,6 +394,16 @@ typedef struct J3DTransformInfo {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 
+/* JMASSin */
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+/* JMASCos */
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
 extern const f32 lbl_8053BB80; /* 0.0f */
 extern const f32 lbl_8053BB84; /* 1.0f */
 extern const f32 lbl_8053BB88; /* 0.5f */
@@ -588,24 +598,29 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
 }
 
 void fn_800BBADC(const J3DTransformInfo* __restrict info, f32 (*__restrict dst)[4]) {
-    f32 cosX = lbl_8052EBC0[(u16)info->mRotationX >> 5].cos;
-    f32 cosY = lbl_8052EBC0[(u16)info->mRotationY >> 5].cos;
-    f32 cosZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].cos;
-    f32 sinX = lbl_8052EBC0[(u16)info->mRotationX >> 5].sin;
-    f32 sinY = lbl_8052EBC0[(u16)info->mRotationY >> 5].sin;
-    f32 sinZ = lbl_8052EBC0[(u16)info->mRotationZ >> 5].sin;
-    f32 cosXsinZ = cosX * sinZ;
-    f32 sinXcosZ = sinX * cosZ;
-    f32 sinXsinZ = sinX * sinZ;
-    f32 cosXcosZ = cosX * cosZ;
+    const SinCosEntry* table = lbl_8052EBC0;
+    f32 sinX = table[(u16)info->mRotationX >> 5].sin;
+    f32 cosX = table[(u16)info->mRotationX >> 5].cos;
+    f32 sinY = table[(u16)info->mRotationY >> 5].sin;
+    f32 cosY = table[(u16)info->mRotationY >> 5].cos;
+    f32 sinZ = table[(u16)info->mRotationZ >> 5].sin;
+    f32 cosZ = table[(u16)info->mRotationZ >> 5].cos;
+    f32 cosXsinZ;
+    f32 sinXcosZ;
+    f32 sinXsinZ;
+    f32 cosXcosZ;
 
     dst[2][0] = -sinY;
     dst[0][0] = cosZ * cosY;
     dst[1][0] = sinZ * cosY;
     dst[2][1] = cosY * sinX;
     dst[2][2] = cosY * cosX;
+    cosXsinZ = cosX * sinZ;
+    sinXcosZ = sinX * cosZ;
     dst[0][1] = sinXcosZ * sinY - cosXsinZ;
     dst[1][2] = cosXsinZ * sinY - sinXcosZ;
+    sinXsinZ = sinX * sinZ;
+    cosXcosZ = cosX * cosZ;
     dst[0][2] = cosXcosZ * sinY + sinXsinZ;
     dst[1][1] = sinXsinZ * sinY + cosXcosZ;
     dst[0][3] = info->mTranslate.x;
@@ -1090,8 +1105,8 @@ extern "C" void fn_800BD2CC(J3DShape* self) {
     OSRestoreInterrupts(lbl_8053A9D0);
 }
 
-extern "C" void fn_800BD36C(const J3DShape* __restrict self) {
-    if (self->mVcdVatCmd != lbl_8053A9D8) {
+extern "C" void fn_800BD36C(const J3DShape* self) {
+    if (lbl_8053A9D8 != self->mVcdVatCmd) {
         fn_8005FC54(self->mVcdVatCmd, 0xC0);
         lbl_8053A9D8 = self->mVcdVatCmd;
     }

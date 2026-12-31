@@ -2578,7 +2578,7 @@ typedef struct SIControl {
     /* 0x04 */ u32 poll;
     /* 0x08 */ u32 inputBytes;
     /* 0x0C */ void* input;
-    /* 0x10 */ void (*callback)(s32 chan, u32 error, void* context);
+    /* 0x10 */ void (*callback)(s32 chan, u32 sr, OSContext* context);
 } SIControl;
 
 typedef struct SIPacket {

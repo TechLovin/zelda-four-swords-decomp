@@ -204,9 +204,6 @@ void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 tex
 
 extern void* lbl_804B15DC[3]; // vtable
 extern THPAudioDecode* lbl_8053AE84;
-extern THPPlayer lbl_8052AAD0; // ActivePlayer
-extern OSMessageQueue lbl_8052ACE0; // PrepareReadyQueue
-extern OSMessageQueue lbl_8052AD00; // UsedTextureSetQueue
 extern u8 lbl_8053AE88;             // Initialized
 
 void fn_8005BDDC(void);                 // GXDrawDone

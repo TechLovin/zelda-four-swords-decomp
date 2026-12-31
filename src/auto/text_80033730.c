@@ -172,6 +172,12 @@ s32 fn_800345CC(void* unused, JASTrack* track) {
     return 0;
 }
 
+s32 fn_800345FC(void* unused, JASTrack* track) {
+    fn_80033514(track);
+    fn_8003353C(track);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

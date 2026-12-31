@@ -69,18 +69,21 @@ public:
     /* 0x288 */ UnkEffect* mEffect;
 };
 
+extern "C" {
 extern const AnimFrame* lbl_8049EB80[3];
 extern const f32 lbl_8053CCF0;
 extern const f32 lbl_8053CD00;
 extern const f32 lbl_8053CD08;
 extern const f32 lbl_8053CD28;
 
+void fn_801334CC(UnkActor_801334CC* self);
 void fn_8010DF98(UnkActor_801334CC* self);
 void fn_80132454(UnkActor_801334CC* self, s32 state);
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+}
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;

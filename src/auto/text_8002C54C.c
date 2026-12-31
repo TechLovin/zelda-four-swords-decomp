@@ -53,6 +53,10 @@ void fn_8002C598(JASDSPChannel* self) {
     self->mFlags |= 1;
 }
 
+void fn_8002C874(void *arg0, u8 arg1) {
+    M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
+}
+
 f32 fn_8002CE58(void) {
     extern f32 lbl_8053A338;
     return lbl_8053A338;

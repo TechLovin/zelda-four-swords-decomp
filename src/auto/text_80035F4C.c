@@ -125,6 +125,7 @@ typedef struct JASTrack {
     /* 0x244 */ u8 unk_0x244_7 : 1;
     /* 0x248 */ TLinkListNode mNode;
 } JASTrack; /* size: 0x250 */
+#pragma cplusplus reset
 
 /* JSystem's JASTrack::MoveParam_ */
 typedef struct MoveParam_ {
@@ -942,6 +943,27 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
     }
     list->Push_back(track);
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800391E0(void* arg) {
+    TTrackList* list = (TTrackList*)arg;
+    TTrackLinkList::iterator it = list->begin();
+    while (it != list->end()) {
+        TTrackLinkList::iterator next = it;
+        ++next;
+        JASTrack* track = &*it;
+        if (fn_80039060(track) < 0) {
+            list->Remove(track);
+            if (track->mAutoDelete) {
+                fn_8003626C(track, 1);
+            }
+        }
+        it = next;
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

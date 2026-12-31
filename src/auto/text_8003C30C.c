@@ -53,7 +53,7 @@ static inline const SoundTableSection* SoundTable_getSection(const SoundTable* s
     if (index >= ((const SoundTableRoot*)self->root)->sectionCount) {
         return NULL;
     }
-    offset = ((const SoundTableRoot*)self->root)->sectionOffsets[index];
+    offset = SoundTableRoot_getSectionOffset(self->root, index);
     if (offset == 0) {
         return NULL;
     }

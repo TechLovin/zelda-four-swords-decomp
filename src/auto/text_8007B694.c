@@ -164,9 +164,17 @@ typedef struct JKRArchive {
     /* 0x4C */ SDIFileEntry* mFiles;
     /* 0x50 */ s32* mExpandedSize;
     /* 0x54 */ const char* mStringTable;
+    /* 0x58 */ u32 unk_0x58;
+    /* 0x5C */ s32 mCompression;
+    /* 0x60 */ s32 mMountDirection;
 } JKRArchive;
 
-extern u32 lbl_8053A7F0; // JKRArchive::sCurrentDirID
+extern u8 lbl_80498C60[];        // JKRArchive's vtable
+extern u32 lbl_8053A7F0;         // JKRArchive::sCurrentDirID
+extern JKRArchive* lbl_8053A8A0; // JKRFileLoader::sCurrentVolume
+extern JKRHeap* lbl_8053A8AC;    // JKRHeap::sCurrentHeap
+
+void* fn_80083120(JKRArchive* self); // JKRFileLoader's constructor
 
 void fn_800838F4(void* ptr, JKRHeap* heap);                                   // JKRHeap::free
 SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findDirectory

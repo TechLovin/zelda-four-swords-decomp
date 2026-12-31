@@ -414,7 +414,7 @@ BOOL fn_80428858(THPVideoInfo* videoInfo) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_804288A0(const GXRenderModeObj* rmode, s16 x, s16 y, s16 polygonWidth, s16 polygonHeight) {
+s32 fn_804288A0(const GXRenderModeObj* rmode, u32 x, u32 y, u32 polygonWidth, u32 polygonHeight) {
     if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState && lbl_8052AAD0.mDispTextureSet != NULL) {
         fn_80429E08(rmode);
         fn_80429BE4(lbl_8052AAD0.mDispTextureSet->mYTexture, lbl_8052AAD0.mDispTextureSet->mUTexture,

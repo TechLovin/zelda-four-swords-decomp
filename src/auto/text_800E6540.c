@@ -202,7 +202,9 @@ typedef struct JPAEmitterWorkData {
     /* 0x040 */ s32 mCreateNumber;
     /* 0x044 */ u8 unk_0x44[0x100];
     /* 0x144 */ f32 mGlobalPtclSclX;
-    /* 0x148 */ u8 unk_0x148[0xCC];
+    /* 0x148 */ u8 unk_0x148[0xB4];
+    /* 0x1FC */ f32 mScaleAnm;
+    /* 0x200 */ u8 unk_0x200[0x14];
     /* 0x214 */ s16 mClrKeyFrame;
 } JPAEmitterWorkData;
 

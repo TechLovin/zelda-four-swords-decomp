@@ -43,3 +43,30 @@ JKRHeap* fn_8008382C(JKRHeap* self); /* JKRHeap::becomeCurrentHeap */
 void fn_800839B8(JKRHeap* heap);     /* JKRHeap::freeAll */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_8044B80C(UnkClass_8053AF30* self, u8 arg1) {
+    JKRHeap* prevHeap;
+
+    if (arg1 >= 8) {
+        return 0;
+    }
+    if (self->unk_0x16 == 3) {
+        if (self->unk_0x15 == arg1) {
+            return 1;
+        }
+        self->unk_0x15 = arg1;
+        self->unk_0x16 = 1;
+        prevHeap = lbl_8053A8AC;
+        fn_8008382C(lbl_8053AAF8->unk_0x04->unk_0x30);
+        delete self->unk_0x8;
+        self->unk_0x8 = 0;
+        fn_800839B8(lbl_8053AAF8->unk_0x04->unk_0x30);
+        fn_8008382C(prevHeap);
+    } else if (self->unk_0x16 == 0) {
+        self->unk_0x15 = arg1;
+        self->unk_0x16 = 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset

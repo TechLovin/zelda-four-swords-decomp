@@ -124,8 +124,12 @@ extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 extern u8 lbl_804A1318[];
 extern UnkEffectIds_804A1210 lbl_804A1210[2][4];
 
-static inline UnkEffectIds_804A1210* getEffectIds(s32 set, int index) {
+static inline UnkEffectIds_804A1210* getEffectIds(s32 set, u32 index) {
     return &lbl_804A1210[set][index];
+}
+
+static inline void setEffect(UnkStruct_8017EAB4** slot, UnkStruct_8017EAB4* effect) {
+    *slot = effect;
 }
 
 extern u8 lbl_80539F88[8];

@@ -369,6 +369,11 @@ s32 fn_800779F4(void) {
     return 1;
 }
 
+void fn_80077D7C(void);
+void fn_80077D5C(void) {
+    fn_80077D7C();
+}
+
 extern u8 lbl_80498A58[];
 HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

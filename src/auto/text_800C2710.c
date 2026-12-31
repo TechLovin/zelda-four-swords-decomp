@@ -297,6 +297,20 @@ typedef struct J3DColorBlockLightOff {
     /* 0x1C */ u32 mColorChanOffset;
 } J3DColorBlockLightOff;
 
+/* J3DColorBlockLightOff with ambient colors; fn_800DF208 returns its type, 'CLAB' */
+#pragma cplusplus on
+typedef struct J3DColorBlockAmbientOn {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DGXColor mMatColor[2];
+    /* 0x0C */ u8 mColorChanNum;
+    /* 0x0E */ J3DColorChan mColorChan[4];
+    /* 0x16 */ u8 mCullMode;
+    /* 0x18 */ u32 mMatColorOffset;
+    /* 0x1C */ u32 mColorChanOffset;
+    /* 0x20 */ J3DGXColor mAmbColor[2];
+} J3DColorBlockAmbientOn;
+#pragma cplusplus reset
+
 typedef struct J3DTexCoord {
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;

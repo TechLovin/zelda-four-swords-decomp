@@ -15,3 +15,13 @@ extern u8 lbl_8053A1FC[4];
 extern u8 lbl_8053A200[4];
 extern u8 lbl_8053A204[8];
 
+void fn_8037B488(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 == 25) {
+        arg0->unk_0x238 = 1;
+    } else if (arg0->unk_0x234 == 10) {
+        arg0->unk_0x238 = 2;
+    } else if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x234 = 30;
+        arg0->unk_0x238 = 0;
+    }
+}

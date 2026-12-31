@@ -65,3 +65,7 @@ void fn_800BFC48(void) {
 
 }
 
+void fn_800BFCA8(void) {
+
+}
+

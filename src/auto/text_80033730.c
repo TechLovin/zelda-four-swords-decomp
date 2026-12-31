@@ -196,6 +196,16 @@ s32 fn_80034218(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_80034254(void* unused, JASTrack* track, u32* args) {
+    u8 port = args[0];
+    JASTrack* child = track->mChildren[port >> 4];
+
+    if (child != NULL) {
+        fn_800380C4(child, port & 0xF, args[1]);
+    }
+    return 0;
+}
+
 s32 fn_800342A0(void* unused, JASTrack* track, u32* args) {
     JASTrack* parent = track->mParent;
 

@@ -182,6 +182,13 @@ u8 fn_802D7E5C(void* self, u8 index, s32 bit) {
     return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80) != 0;
 }
 
+const char* fn_802D9C7C(void* self, s32 arg1, s32 arg2) {
+    if (lbl_8053AAF8->unk_0x7F == 1) {
+        return lbl_804A9530[arg1][arg2];
+    }
+    return lbl_80541128;
+}
+
 extern const char* lbl_804A96D0[16];
 extern const char lbl_805410DC[2];
 extern const char* lbl_804A9660[28];

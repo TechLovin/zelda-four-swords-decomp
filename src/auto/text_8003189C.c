@@ -183,6 +183,10 @@ extern "C" s32 fn_800323A0(void* arg) {
     return fn_80032BAC((JASAramStream*)arg);
 }
 
+extern "C" void fn_8003241C(u32 type, struct JASChannel* channel, void* dspChannel, void* arg) {
+    fn_80032458((JASAramStream*)arg, type, channel, dspChannel);
+}
+
 extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease) {
     for (int i = 0; i < self->mChannelNum; i++) {
         if (self->mChannels[i] != 0) {

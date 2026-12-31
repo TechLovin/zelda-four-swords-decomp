@@ -29,6 +29,7 @@ struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
     JKRHeap* getObject() const { return (JKRHeap*)mObject; }
     JSUHeapTree* getFirstChild() const { return static_cast<JSUHeapTree*>(mHead); }
     JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }
+    JSUHeapTree* getParent() const { return static_cast<JSUHeapTree*>(mList); }
 }; // size 0x1C
 
 class JKRDisposer {

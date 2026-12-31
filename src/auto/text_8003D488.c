@@ -523,10 +523,10 @@ extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
 }
 
 extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
-    s32 heapSize = fn_80083A3C(lbl_8053A2C0);
-    JKRHeap* heap = fn_80084BAC(heapSize, lbl_8053A2C0, true);
+    s32 freeSize = fn_80083A3C(lbl_8053A2C0);
+    JKRHeap* heap = fn_80084BAC(freeSize, lbl_8053A2C0, true);
     TPushCurrentHeap push(heap);
-    s32 freeSize = fn_80083A3C(heap);
+    freeSize = fn_80083A3C(heap);
     JAUSectionHeap* sectionHeap = (JAUSectionHeap*)fn_80084370(sizeof(JAUSectionHeap));
     if (sectionHeap != 0) {
         sectionHeap = fn_8003E4F8(sectionHeap, heap, setInstance, freeSize);

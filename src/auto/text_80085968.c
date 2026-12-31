@@ -1,6 +1,32 @@
 /* Functions from 0x80085968 to 0x8008CAA4, found by decomp-toolkit. */
 #include "common.h"
 
+/* JSystem's JSupport. */
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JSUIosBase {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 mState;
+} JSUIosBase;
+
+extern u8 lbl_80499018[]; /* JSUIosBase's vtable */
+extern u8 lbl_80499028[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */
+
+void dtor_80084580(void* ptr);
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+
 void fn_8008657C(void) {
 
 }
@@ -8,6 +34,33 @@ void fn_8008657C(void) {
 void fn_80086580(void) {
 
 }
+
+/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
+class JSURandomInputStream {
+public:
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 amount);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
+    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
+
+    void clrState(u8 state) { mState &= ~state; }
+
+private:
+    /* 0x04 */ u8 mState;
+};
+
+/* JSURandomInputStream::seek */
+extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
+    s32 result = self->seekPos(offset, whence);
+
+    self->clrState(1);
+    return result;
+}
+#pragma cplusplus reset
 
 void fn_80087ABC(void) {
 

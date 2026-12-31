@@ -35,3 +35,72 @@ extern u8 lbl_8049D83C[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_8010E004(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
+
+static inline void releaseResources(UnkObject_80115430* self) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        fn_801EE434(self->unk_0x2A8[i]);
+        self->unk_0x2A8[i] = NULL;
+        if (i < 2) {
+            fn_801EE434(self->unk_0x2E8[i]);
+            self->unk_0x2E8[i] = NULL;
+        }
+        if (i < 3) {
+            fn_801EE434(self->unk_0x2C4[i]);
+            self->unk_0x2C4[i] = NULL;
+        }
+        if (i < 5) {
+            fn_801EE434(self->unk_0x2D0[i]);
+            self->unk_0x2D0[i] = NULL;
+        }
+    }
+}
+
+UnkObject_80115430* fn_80115430(UnkObject_80115430* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_8049D83C;
+        if (self->unk_0x2A0 != NULL) {
+            fn_801EE434(self->unk_0x2A0);
+            self->unk_0x2A0 = NULL;
+        }
+        if (self->unk_0x29C != NULL) {
+            fn_801EE434(self->unk_0x29C);
+            self->unk_0x29C = NULL;
+        }
+        for (i = 0; i < 7; i++) {
+            fn_801EE434(self->unk_0x2A8[i]);
+            self->unk_0x2A8[i] = NULL;
+            if (i < 2) {
+                fn_801EE434(self->unk_0x2E8[i]);
+                self->unk_0x2E8[i] = NULL;
+            }
+            if (i < 3) {
+                fn_801EE434(self->unk_0x2C4[i]);
+                self->unk_0x2C4[i] = NULL;
+            }
+            if (i < 5) {
+                fn_801EE434(self->unk_0x2D0[i]);
+                self->unk_0x2D0[i] = NULL;
+            }
+        }
+        if (self->unk_0x2A4 != NULL) {
+            fn_801EE434(self->unk_0x2A4);
+            self->unk_0x2A4 = NULL;
+        }
+        if (self->unk_0x2E4 != NULL) {
+            fn_801EE434(self->unk_0x2E4);
+            self->unk_0x2E4 = NULL;
+        }
+        if (&self->unk_0x264 != NULL && &self->unk_0x264.mFrameCtrl != NULL) {
+            self->unk_0x264.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_8010E004(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

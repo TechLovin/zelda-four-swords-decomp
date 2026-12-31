@@ -94,4 +94,3 @@ u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
     }
     return mask;
 }
-#pragma cplusplus reset

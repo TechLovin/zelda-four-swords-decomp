@@ -60,16 +60,46 @@ static inline BOOL isPositionUsed(const UnkClass_8053AED0* self, s32 bit) {
     return FALSE;
 }
 
-static inline BOOL isFlagSet(u8 flags, s32 bit) {
-    if (((flags >> bit) & 1) == 1) {
-        return TRUE;
+static inline s32 getFlag(const UnkClass_8053AED0* self, s32 bit) {
+    return (self->unk_0xDC >> bit) & 1;
+}
+
+/* the first free position, starting at the top of the screen */
+static inline s32 getFreePositionFromTop(const UnkClass_8053AED0* self) {
+    if (getFlag(self, 0) == 1) {
+        if (getFlag(self, 1) == 1) {
+            if (getFlag(self, 2) == 1) {
+                if (getFlag(self, 3) == 1) {
+                    return 4;
+                }
+                return 3;
+            }
+            return 1;
+        }
+        return 2;
     }
-    return FALSE;
+    return 0;
+}
+
+/* the first free position, starting at the bottom of the screen */
+static inline s32 getFreePositionFromBottom(const UnkClass_8053AED0* self) {
+    if (getFlag(self, 2) == 1) {
+        if (getFlag(self, 3) == 1) {
+            if (getFlag(self, 0) == 1) {
+                if (getFlag(self, 1) == 1) {
+                    return 4;
+                }
+                return 2;
+            }
+            return 0;
+        }
+        return 3;
+    }
+    return 1;
 }
 
 s32 fn_80418B64(UnkStruct_80418B64* self) {
     Vec3f screenPos;
-    u8 flags;
 
     fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(0)), 0, 0, &screenPos);
 
@@ -82,11 +112,10 @@ s32 fn_80418B64(UnkStruct_80418B64* self) {
     }
 
     if (self->unk_0x218) {
-        flags = lbl_8053AED0->unk_0xDC;
-        if (isFlagSet(flags, 0)) {
-            if (isFlagSet(flags, 1)) {
-                if (isFlagSet(flags, 2)) {
-                    if (isFlagSet(flags, 3)) {
+        if (isPositionUsed(lbl_8053AED0, 0)) {
+            if (isPositionUsed(lbl_8053AED0, 1)) {
+                if (isPositionUsed(lbl_8053AED0, 2)) {
+                    if (isPositionUsed(lbl_8053AED0, 3)) {
                         return 4;
                     }
                     return 3;
@@ -98,11 +127,10 @@ s32 fn_80418B64(UnkStruct_80418B64* self) {
         return 0;
     }
 
-    flags = lbl_8053AED0->unk_0xDC;
-    if (isFlagSet(flags, 2)) {
-        if (isFlagSet(flags, 3)) {
-            if (isFlagSet(flags, 0)) {
-                if (isFlagSet(flags, 1)) {
+    if (isPositionUsed(lbl_8053AED0, 2)) {
+        if (isPositionUsed(lbl_8053AED0, 3)) {
+            if (isPositionUsed(lbl_8053AED0, 0)) {
+                if (isPositionUsed(lbl_8053AED0, 1)) {
                     return 4;
                 }
                 return 2;

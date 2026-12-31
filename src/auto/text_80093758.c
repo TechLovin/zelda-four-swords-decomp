@@ -604,6 +604,14 @@ void fn_800948DC(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800949A0(J2DPane* self) {
+    if (self->mPaneTree.getParent() != 0) {
+        self->makeMatrix(self->mTranslateX, self->mTranslateY);
+    }
+}
+#pragma cplusplus reset
+
 void fn_80095BC4(void) {
 
 }

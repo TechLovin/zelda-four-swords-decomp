@@ -19,3 +19,14 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
+
+static inline void GXColor_copy(GXColor* __restrict dst, const GXColor* __restrict src) {
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
+}
+
+void fn_8013A884(GXColor* color) {
+    lbl_8053AB10->unk_0x2C->unk_0x04 = *color;
+}

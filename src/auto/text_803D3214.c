@@ -59,3 +59,37 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 s64 OSGetTime(void);
 s32 fn_80058748(s32 chan, u64* serialNo); // CARDGetSerialNo
 s32 fn_803B9BDC(UnkStruct_8051C1A0* self);
+
+static inline SaveSlot* getCurrentSlot(void) {
+    return &lbl_8050EC80.mSlots[lbl_8050EC80.mIndex];
+}
+
+void fn_803D3214(UnkStruct_803D3214* self) {
+    u64 serialNo;
+    s32 result = fn_803B9BDC(&lbl_8051C1A0);
+
+    if (result == 1) {
+        self->unk_0x54 = 0x7A;
+        self->unk_0x2177 = 0;
+        lbl_8053AAF8->unk_0xFF = 1;
+        lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].mSaveTime = OSGetTime();
+        if (!(lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 & 1)) {
+            lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 |= 1;
+        }
+        if (lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x08 & 1) {
+            lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 |= 2;
+        }
+        fn_80058748(lbl_8051C1A0.mChannel, &serialNo);
+        lbl_8050EC80.mSerialNo = serialNo;
+        self->unk_0x216D = 0x11;
+        self->unk_0x216E = 0;
+        lbl_80529DEC.unk_0x24C = 0;
+        self->mTimer = 90;
+    } else if (result == 2) {
+        self->unk_0x54 = 0x79;
+        self->unk_0x2177 = 0;
+        self->unk_0x216D = 0x17;
+        self->unk_0x216E = 0;
+        lbl_80529DEC.unk_0x24C = 0;
+    }
+}

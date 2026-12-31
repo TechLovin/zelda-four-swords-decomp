@@ -777,6 +777,36 @@ extern "C" s32 fn_8003E80C(JAUSectionHeap* self, JAISeqDataUser* user) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8003E818(JAUSection* self, u32 size) {
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    JAUSeqDataBlock* block = (JAUSeqDataBlock*)fn_80084370(sizeof(JAUSeqDataBlock));
+    if (block != NULL) {
+        block = fn_8003BA20(block);
+    }
+    if (block == NULL) {
+        return false;
+    }
+    JAUSeqDataBlockLink* link = new JAUSeqDataBlockLink(block);
+    if (link == NULL) {
+        return false;
+    }
+    void* data = fn_800844C4(size, 0x20);
+    if (data == NULL) {
+        return false;
+    }
+    block->mRegion.set(data, size);
+    block->mSoundID = 0xFFFFFFFF;
+    {
+        JASCriticalSection criticalSection;
+        if (fn_8003BC0C(&self->mSectionHeap->mSeqDataMgr, block)) {
+            return true;
+        }
+    }
+    return false;
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_8003E94C(JAUSectionHeap* self, JAISoundID id, JAISeqData* seqData) {
     for (JSUPtrLink* link = self->mSectionList.mHead; link != 0; link = link->mNext) {
         if (fn_8003BAA4(&((JAUSection*)link->mObject)->mSeqDataMgr, id, self->mSeqDataUser, seqData, false) == 2) {

@@ -44,7 +44,7 @@ typedef struct J3DIndTexCoordScale {
 } J3DIndTexCoordScale; // size 0x4
 
 typedef struct J3DIndBlock {
-    /* 0x00 */ void* vtbl;
+    /* 0x00 */ struct J3DIndBlockVtbl* vtbl;
 } J3DIndBlock; // size 0x4, also J3DIndBlockNull
 
 typedef struct J3DIndBlockFull {

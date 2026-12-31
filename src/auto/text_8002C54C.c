@@ -62,6 +62,11 @@ void fn_8002CDCC(void) {
     fn_80039B80();
 }
 
+void fn_8003A440(void);
+void fn_8002CE0C(void) {
+    fn_8003A440();
+}
+
 f32 fn_8002CE58(void) {
     extern f32 lbl_8053A338;
     return lbl_8053A338;

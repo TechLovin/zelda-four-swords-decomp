@@ -26,3 +26,23 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" Manager804484C8* fn_804484C8(Manager804484C8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B1C58;
+        delete self->unk_0x4;
+        self->unk_0x4 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x8[i];
+            self->unk_0x8[i] = 0;
+            delete self->unk_0x18[i];
+            self->unk_0x18[i] = 0;
+        }
+        lbl_8053AF10 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

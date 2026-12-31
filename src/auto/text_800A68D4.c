@@ -1243,20 +1243,20 @@ typedef struct J3DAnmKeyTableBase {
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
                                           f32 tangent1) {
     f32 elapsed = frame - time0;
-    f32 t = elapsed / (time1 - time0);
+    f32 diff = time1 - time0;
+    f32 t = elapsed / diff;
     f32 t2 = t * t;
-    f32 doubleT = t + t;
+    f32 slope = t + t;
     f32 t2MinusT = t2 - t;
-    f32 value;
-    f32 slope;
 
-    value = doubleT * t2MinusT - t2;
-    value = value * (value0 - value1) + value0;
+    diff = value0 - value1;
+    t2 = slope * t2MinusT - t2;
     slope = tangent0 * t2MinusT + tangent0;
+    t2 = t2 * diff + value0;
     slope = tangent1 * t2MinusT + slope;
     slope = t * tangent0 - slope;
-
-    return value - elapsed * slope;
+    t2 -= elapsed * slope;
+    return t2;
 }
 
 #pragma cplusplus on

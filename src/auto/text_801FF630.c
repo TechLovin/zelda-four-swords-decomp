@@ -14,6 +14,10 @@ typedef struct UnkActor {
     /* 0x70 */ UnkRect unk_0x70;
 } UnkActor;
 
+void fn_801FF630(UnkActor* __restrict self, const UnkRect* __restrict rect) {
+    self->unk_0x70 = *rect;
+}
+
 s32 fn_801FF654(s32 arg0) {
     return arg0 + 0x60;
 }

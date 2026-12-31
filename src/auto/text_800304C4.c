@@ -35,6 +35,10 @@ JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_800306DC(JASDrumSet* self, s32 index, JASPerc* perc) {
+    self->mPercs[index] = perc;
+}
+
 void fn_800307BC(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = arg1;
 }

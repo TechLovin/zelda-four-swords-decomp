@@ -10,7 +10,7 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f;
 
-extern const f32 lbl_8053EF38; /* 7.0f */
+extern f32 lbl_8053EF38; /* 7.0f */
 
 u8 fn_801F15BC(void* self, s32 layer, const Vec3f* pos);
 

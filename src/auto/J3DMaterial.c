@@ -342,6 +342,11 @@ extern u8 lbl_8049A650[];
 extern u8 lbl_8049BA0C[];
 s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
 void fn_800BC2DC(J3DDisplayListObj* self);             /* J3DDisplayListObj::callDL */
+void fn_800BC3C4(J3DDisplayListObj* self);             /* J3DDisplayListObj::beginPatch */
+u32 fn_800BC424(J3DDisplayListObj* self);              /* J3DDisplayListObj::endPatch */
+void fn_800BF700(J3DMaterial* self);
+void fn_800BF718(J3DMaterial* self);                   /* J3DMaterial::setCurrentMtx */
+void fn_800C1978(J3DNBTScale* scale);                  /* loadNBTScale */
 void fn_800D3DB4(J3DIndBlockFull* self);
 void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src);
 J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete);

@@ -815,6 +815,10 @@ struct TNodeLinkList {
             mNode = mNode->getNext();
             return *this;
         }
+        iterator& operator--() {
+            mNode = mNode->getPrev();
+            return *this;
+        }
         TLinkListNode& operator*() const { return *mNode; }
         friend bool operator==(iterator a, iterator b) { return a.mNode == b.mNode; }
 

@@ -872,7 +872,10 @@ extern void fn_8003A120(s16 interrupt, OSContext* context); // __DSPHandler
 extern void fn_80051E04(char* str, ...);                    // __DSP_debug_printf
 
 // Dolphin SDK arq.c
+typedef void (*ARCallback)(void);
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
+
+extern ARCallback fn_8004FDD8(ARCallback callback); // ARRegisterDMACallback
 
 typedef struct ARQRequest {
     /* 0x00 */ struct ARQRequest* next;

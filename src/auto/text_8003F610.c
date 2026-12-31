@@ -1005,6 +1005,50 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
 
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
+#define GET_REG_FIELD(reg, size, shift) ((u32)((reg) >> (shift)) & ((1 << (size)) - 1))
+
+typedef struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} GXColor; // size 0x4
+
+#define GXCOLOR_AS_U32(color) (*(u32*)&(color))
+
+#define GX_COLOR0 0
+#define GX_COLOR1 1
+#define GX_ALPHA0 2
+#define GX_ALPHA1 3
+#define GX_COLOR0A0 4
+#define GX_COLOR1A1 5
+
+extern u32 fn_80067334(f64 value); // __cvt_fp2unsigned
+
+// Dolphin SDK GXFrameBuf.c, __GXGetNumXfbLines
+static inline u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale) {
+    u32 count;
+    u32 realHt;
+    u32 iScaleD;
+
+    count = (efbHt - 1) * 0x100;
+    realHt = (count / iScale) + 1;
+    iScaleD = iScale;
+
+    if (iScaleD > 0x80 && iScaleD < 0x100) {
+        while (iScaleD % 2 == 0) {
+            iScaleD /= 2;
+        }
+        if (efbHt % iScaleD == 0) {
+            realHt++;
+        }
+    }
+
+    if (realHt > 0x400) {
+        realHt = 0x400;
+    }
+    return realHt;
+}
 
 extern GXFifoObj* lbl_8053A6C8; // CPUFifo
 extern GXFifoObj* lbl_8053A6CC; // GPFifo

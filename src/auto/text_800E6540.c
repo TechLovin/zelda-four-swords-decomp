@@ -13,3 +13,7 @@ void fn_800EEA7C(void) {
 
 }
 
+void fn_800F059C(void) {
+
+}
+

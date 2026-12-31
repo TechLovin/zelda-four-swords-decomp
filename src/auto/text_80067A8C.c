@@ -2035,6 +2035,9 @@ extern SIControl Si_80498424;
 extern SIPacket Packet_804B9898[4];
 extern const char* __SIVersion;
 void SIInterruptHandler(s16 interrupt, OSContext* context);
+
+typedef void (*SIPollingHandler)(s16 interrupt, OSContext* context);
+extern SIPollingHandler lbl_804B9A38[4]; /* RDSTHandler */
 BOOL fn_8007456C(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
                  void (*callback)(s32 chan, u32 error, void* context)); /* __SITransfer */
 

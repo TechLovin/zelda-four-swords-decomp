@@ -196,6 +196,7 @@ static inline u8 JSUTree_insertChild(JSUTree* self, JSUTree* next, JSUTree* chil
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 /* JASHeap::insertChild */
 extern "C" void fn_800286DC(JASHeap* self, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate) {
     JASCriticalSection lock(self->mMutex);

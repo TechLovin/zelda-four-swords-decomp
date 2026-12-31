@@ -49,9 +49,6 @@ typedef struct UnkDrawParams {
 
 extern const char lbl_80463660[];
 extern u8 lbl_80539E68[4];
-extern const f32 lbl_8053BE58; /* 0.0f */
-extern const f32 lbl_8053BE5C;
-extern const f32 lbl_8053BE60;
 
 void fn_801F06F0(UnkActor_800F3C70* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 

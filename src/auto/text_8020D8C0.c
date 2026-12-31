@@ -21,7 +21,7 @@ typedef struct RectList {
     /* 0x4 */ RectEntry entries[80];
 } RectList;
 
-static inline void copyRect(Rect* dst, const Rect* src) {
+static inline void copyRect(Rect* __restrict dst, const Rect* __restrict src) {
     dst->left = src->left;
     dst->top = src->top;
     dst->right = src->right;
@@ -33,7 +33,7 @@ void fn_8020D8C0(RectList* list, const Rect* rect, s32 arg2, s32 arg3) {
         return;
     }
     if (rect->right - rect->left > lbl_8053FA18 && rect->bottom - rect->top > lbl_8053FA18) {
-        setRect(&list->entries[list->count].rect, rect->left, rect->top, rect->right, rect->bottom);
+        copyRect(&list->entries[list->count].rect, rect);
         list->entries[list->count].unk_0x10 = arg2;
         list->entries[list->count].unk_0x14 = arg3;
         list->count++;

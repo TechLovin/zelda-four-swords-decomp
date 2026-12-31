@@ -344,7 +344,10 @@ typedef struct J3DShapePacket {
 } J3DShapePacket; /* only the start is known */
 
 typedef struct J3DSys {
-    /* 0x00 */ u8 unk_0x00[0x40];
+    /* 0x00 */ f32 mViewMtx[3][4];
+    /* 0x30 */ u8 unk_0x30[0x4];
+    /* 0x34 */ u32 mFlags;
+    /* 0x38 */ u8 unk_0x38[0x8];
     /* 0x40 */ J3DShapePacket* mShapePacket;
     /* 0x44 */ u8 unk_0x44[0xC0];
     /* 0x104 */ f32 (*mModelDrawMtx)[3][4];
@@ -552,14 +555,16 @@ extern "C" J3DTevOrder fn_800E0D3C(J3DMaterialFactory_v21* factory, s32 idx, s32
     return lbl_8053BBB4;
 }
 
-extern "C" J3DGXColorS10 fn_800E0D88(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    GXColorS10 defaultColor = {0, 0, 0, 0};
+#pragma cplusplus on
+extern "C" J3DGXColorS10 fn_800E0D88(const J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DGXColorS10 defaultColor = (GXColorS10){0, 0, 0, 0};
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevColorIdx[no] != 0xFFFF) {
         return factory->mpTevColor[initData->mTevColorIdx[no]];
+    } else {
+        return defaultColor;
     }
-    return defaultColor;
 }
 #pragma cplusplus reset
 

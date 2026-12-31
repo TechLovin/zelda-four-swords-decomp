@@ -3938,10 +3938,10 @@ BOOL __PADDisableRecalibration(BOOL disable) {
     BOOL prev;
 
     enabled = OSDisableInterrupts();
-    prev = (*(volatile u8*)0x800030E3 & 0x40) ? TRUE : FALSE;
-    *(volatile u8*)0x800030E3 &= ~0x40;
+    prev = (*(u8*)0x800030E3 & 0x40) ? TRUE : FALSE;
+    *(u8*)0x800030E3 &= ~0x40;
     if (disable) {
-        *(volatile u8*)0x800030E3 |= 0x40;
+        *(u8*)0x800030E3 |= 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -3961,6 +3961,45 @@ void fn_8004F5C0(void) {
     volatile u16* regs = (volatile u16*)0xCC005000;
 
     regs[27] |= 0x8000;
+}
+
+void fn_8004F5D8(void) {
+    volatile u16* regs = __DSPRegs;
+
+    regs[27] = regs[27] & ~0x8000;
+}
+
+void fn_8004F5F0(u32 state) {
+    BOOL enabled;
+    u8 volRight;
+    u8 volLeft;
+
+    if (state == fn_8004F6C8()) {
+        return;
+    }
+
+    if (fn_8004F8A0() == 0 && state == AI_STREAM_START) {
+        volRight = fn_8004F8F8();
+        volLeft = fn_8004F8CC();
+        fn_8004F8DC(0);
+        fn_8004F8B0(0);
+
+        enabled = OSDisableInterrupts();
+        fn_8004FBF4();
+        __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
+        __AIRegs[0] = (__AIRegs[0] & ~1) | 1;
+        OSRestoreInterrupts(enabled);
+
+        // The original restores the volumes swapped
+        fn_8004F8B0(volRight);
+        fn_8004F8DC(volLeft);
+    } else {
+        __AIRegs[0] = (__AIRegs[0] & ~1) | state;
+    }
+}
+
+u32 fn_8004F6C8(void) {
+    return __AIRegs[0] & 1;
 }
 
 s32 fn_80050074(void) {

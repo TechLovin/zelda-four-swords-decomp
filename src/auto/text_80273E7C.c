@@ -66,12 +66,6 @@ static inline void UnkBox_move(UnkBox* box, f32 x, f32 y) {
 }
 
 s32 fn_80273E7C(UnkPlayer* player, UnkBox* box, s32 layer, Vec2f* pos, s32 arg4) {
-    UnkBox local;
-    UnkBox* layerBox;
-    f32 x;
-    f32 y;
-    u8 result;
-
     if (!fn_802413F0(player)) {
         return FALSE;
     }
@@ -79,13 +73,13 @@ s32 fn_80273E7C(UnkPlayer* player, UnkBox* box, s32 layer, Vec2f* pos, s32 arg4)
         return FALSE;
     }
 
-    UnkBox_copy(&local, box);
-    layerBox = getLayerBox(layer);
-    x = -layerBox->left;
-    y = -layerBox->top;
+    UnkBox local = *box;
+    UnkBox* layerBox = getLayerBox(layer);
+    f32 x = -layerBox->left;
+    f32 y = -layerBox->top;
     UnkBox_move(&local, x, y);
 
-    result = fn_802738F0(player, &local, pos, arg4, 0);
+    u8 result = fn_802738F0(player, &local, pos, arg4, 0);
     if (result == TRUE) {
         layerBox = getLayerBox(layer);
         pos->x += layerBox->left;

@@ -3757,10 +3757,11 @@ extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no
 }
 
 extern "C" J2DIndTevStage fn_800B1520(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DIndInitData* indInitData = factory->mpIndInitData;
     J2DIndTevStage defaultStage;
 
-    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
-        return J2DIndTevStage(factory->mpIndInitData[idx].mIndTevStage[no]);
+    if (indInitData != 0 && indInitData[idx].mEnabled == 1) {
+        return J2DIndTevStage(indInitData[idx].mIndTevStage[no]);
     }
     return defaultStage;
 }
@@ -4203,6 +4204,11 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
         self->mBlendAlphaRatioEx[3] = ratio7;
         fn_800B407C(self, self->mMaterial->mTexGenNum);
     }
+}
+
+/* A picture uses 8 textures at most, whatever its TEV block allows */
+static inline u8 J2DPictureEx_clampTextureNum(u8 stageNum) {
+    return stageNum <= 8 ? stageNum : 8;
 }
 
 extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {

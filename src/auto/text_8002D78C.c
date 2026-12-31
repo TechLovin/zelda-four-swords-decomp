@@ -53,6 +53,13 @@ u8* fn_8002E188(u8* base, u32 offset) {
     return base + offset;
 }
 
+u8* fn_8002E1A0(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 u8* fn_8002E1B8(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;

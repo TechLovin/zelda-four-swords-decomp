@@ -981,6 +981,7 @@ void fn_80067AF4(void* ptr) {
     fn_80040B04(lbl_80539C00, ptr);
 }
 
+#pragma auto_inline off /* raise, a separate file, calls it */
 void exit(int status) {
     void (**dtor)(void);
 

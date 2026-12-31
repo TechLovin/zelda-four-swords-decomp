@@ -489,10 +489,11 @@ extern "C" s32 fn_80086B50(JSURandomInputStream* self, s32 amount) {
 
 extern "C" s32 fn_80086BD8(JSURandomInputStream* self, s32 alignment) {
     s32 position = self->getPosition();
-    s32 amount = ((position + alignment - 1) & ~(alignment - 1)) - position;
+    s32 aligned = (alignment + position - 1) & ~(alignment - 1);
+    s32 amount = aligned - position;
 
     if (amount != 0) {
-        s32 skipped = self->seekPos(amount, 0);
+        s32 skipped = self->seekPos(aligned, JSUStreamSeekFrom_SET);
 
         if (skipped != amount) {
             self->setState(1);
@@ -1705,6 +1706,22 @@ void fn_80089620(JUTDirectFile* self) {
         self->mIsOpen = FALSE;
     }
 }
+
+#pragma cplusplus on
+extern "C" JUTDirectPrint* fn_800898B0(void) {
+    if (lbl_8053A8F8 == 0) {
+        JUTDirectPrint* print = (JUTDirectPrint*)fn_80084370(sizeof(JUTDirectPrint));
+
+        if (print != 0) {
+            print->mCharColor.set(0xFFFFFFFF);
+            fn_80089C70(print, 0, 0, 0);
+            fn_80089E74(print, 255, 255, 255);
+        }
+        lbl_8053A8F8 = print;
+    }
+    return lbl_8053A8F8;
+}
+#pragma cplusplus reset
 
 void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     u16* pixel;

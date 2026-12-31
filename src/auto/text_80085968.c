@@ -1536,6 +1536,8 @@ void fn_8008C308(s32 timeout) {
     }
 }
 
+/* fn_80089C70 (JUTDirectPrint) shares this merged file; the pragma can go after a split */
+#pragma dont_inline on
 void fn_8008C390(JUTException* self) {
     GXRenderModeObj* renderMode = &lbl_80497194;
     void* end = OSGetArenaHi();

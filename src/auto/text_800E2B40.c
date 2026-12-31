@@ -544,6 +544,7 @@ static inline void destroyLink(JSUPtrLink* link) {
     }
 }
 
+void fn_800E5B70(JFWDisplay* self); /* JFWDisplay::clearEfb_init */
 void fn_8008ED94(void);
 void fn_80093108(void);
 void fn_800E5904(JFWDisplay* self, s32 count);          /* JFWDisplay::waitBlanking */
@@ -859,14 +860,17 @@ J3DJointTree* fn_800E34CC(J3DJointTree* self) {
 }
 
 void fn_800E36AC(J3DJointTree* self) {
-    s32 wEvlpMtxNum = self->mWEvlpMtxNum;
-    u16* mixMtxIndex = self->mWEvlpMixMtxIndex;
-    f32* mixWeight = self->mWEvlpMixWeight;
-    u16* importantMtxIdx = self->mWEvlpImportantMtxIdx;
-    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
-    s32 mixIdx = 0;
-    u16 i;
     s32 j;
+    u16 i;
+    s32 wEvlpMtxNum = self->mWEvlpMtxNum;
+    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
+    u16* importantMtxIdx;
+    f32* mixWeight;
+    u16* mixMtxIndex;
+
+    mixMtxIndex = self->mWEvlpMixMtxIndex;
+    mixWeight = self->mWEvlpMixWeight;
+    importantMtxIdx = self->mWEvlpImportantMtxIdx;
 
     for (i = 0; i < drawFullWgtMtxNum; i++) {
         importantMtxIdx[i] = self->mDrawMtxData.mDrawMtxIndex[i];
@@ -874,16 +878,19 @@ void fn_800E36AC(J3DJointTree* self) {
 
     for (j = 0; j < wEvlpMtxNum; j++) {
         s32 mixNum = self->mWEvlpMixMtxNum[(u16)j];
+        f32* weights = mixWeight;
+        u16* indices = mixMtxIndex;
         u16 idx = 0;
         f32 weight = -0.1f;
         s32 k;
 
         for (k = 0; k < mixNum; k++) {
-            if (weight < mixWeight[mixIdx]) {
-                weight = mixWeight[mixIdx];
-                idx = mixMtxIndex[mixIdx];
+            if (weight < weights[k]) {
+                weight = weights[k];
+                idx = indices[k];
             }
-            mixIdx++;
+            mixWeight++;
+            mixMtxIndex++;
         }
 
         importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;

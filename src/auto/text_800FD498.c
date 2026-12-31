@@ -2,7 +2,9 @@
 #include "common.h"
 
 typedef struct UnkEntry_800FD498 {
-    /* 0x00 */ u8 unk_0x00[0x90];
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ s32 mType;
+    /* 0x08 */ u8 unk_0x08[0x88];
     /* 0x90 */ u32 mFlags;
 } UnkEntry_800FD498;
 
@@ -82,5 +84,29 @@ BOOL fn_800FD594(UnkStruct_800FD498* self, u8 idx) {
         return FALSE;
     }
     return TRUE;
+}
+
+void fn_800FD818(UnkStruct_800FD498* self, s8 delta) {
+    u8 count = self->unk_0x02;
+    s16 idx = self->unk_0x03;
+    u32 mode = self->mEntries[count - 1]->mFlags & 0x3;
+
+    idx += delta;
+    if (idx < 0) {
+        if (mode == 1) {
+            self->unk_0x03 = count + idx;
+        } else {
+            self->unk_0x03 = 0;
+        }
+    } else if (idx >= count) {
+        idx -= count;
+        if (mode == 1) {
+            self->unk_0x03 = idx;
+        } else {
+            self->unk_0x03 = count - 1;
+        }
+    } else {
+        self->unk_0x03 = idx;
+    }
 }
 

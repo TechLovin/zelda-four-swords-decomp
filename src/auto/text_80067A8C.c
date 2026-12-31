@@ -203,7 +203,8 @@ static inline const u32* TResource_getMessageEntry(const TResource* self, u16 in
     const TResourceInfoBlock* info = (const TResourceInfoBlock*)self->mInfo;
 
     if (index < info->mEntryNum) {
-        return (const u32*)((const u8*)info + index * info->mEntrySize + 0x10);
+        const u8* entry = (const u8*)info + index * info->mEntrySize;
+        return (const u32*)(entry + 0x10);
     }
     return 0;
 }

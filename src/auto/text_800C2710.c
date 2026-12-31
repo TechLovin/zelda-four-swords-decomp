@@ -321,6 +321,10 @@ s32 fn_800D3E60(void) {
     return 1000;
 }
 
+s32 fn_800D3E68(void) {
+    return 0x8C;
+}
+
 void fn_800D8300(void) {
 
 }

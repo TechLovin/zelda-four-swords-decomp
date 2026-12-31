@@ -311,7 +311,9 @@ s32 fn_80086584(void) {
 
 void* fn_8008665C(JKRUnitHeap* self, s32 index);
 void* fn_80086614(JKRUnitHeap* self) {
-    return fn_8008665C(self, fn_8008603C(self, 0));
+    s32 index = fn_8008603C(self, 0);
+
+    return fn_8008665C(self, index);
 }
 
 s32 fn_80086654(void *arg0) {

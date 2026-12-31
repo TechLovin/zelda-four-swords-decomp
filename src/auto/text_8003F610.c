@@ -5135,6 +5135,68 @@ void fn_800522EC(s32 chan, OSContext* context) {
     }
 }
 
+void fn_800524DC(s32 chan, OSContext* context) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    CARDCallback callback;
+    BOOL err;
+
+    err = !EXIDeselect(chan);
+    EXIUnlock(chan);
+    callback = card->txCallback;
+    if (callback != NULL) {
+        card->txCallback = NULL;
+        callback(chan, (!err && fn_80072574(chan)) ? CARD_RESULT_READY : CARD_RESULT_NOCARD);
+    }
+}
+
+extern BOOL EXISelect(s32 chan, u32 dev, u32 freq);
+extern BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, void* callback);
+extern BOOL EXISync(s32 chan);
+void fn_80052584(s32 chan, OSContext* context) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    CARDCallback callback;
+
+    callback = card->unlockCallback;
+    if (callback != NULL) {
+        card->unlockCallback = NULL;
+        callback(chan, fn_80072574(chan) ? 1 : CARD_RESULT_NOCARD);
+    }
+}
+
+s32 fn_80052608(s32 chan, BOOL enable) {
+    BOOL err;
+    u32 cmd;
+
+    if (!EXISelect(chan, 0, 4)) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    cmd = enable ? 0x81010000 : 0x81000000;
+    err = FALSE;
+    err |= !EXIImm(chan, &cmd, 2, 1, NULL);
+    err |= !EXISync(chan);
+    err |= !EXIDeselect(chan);
+    return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
+}
+
+s32 fn_800526C8(s32 chan, u8* status) {
+    BOOL err;
+    u32 cmd;
+
+    if (!EXISelect(chan, 0, 4)) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    cmd = 0x83000000;
+    err = FALSE;
+    err |= !EXIImm(chan, &cmd, 2, 1, NULL);
+    err |= !EXISync(chan);
+    err |= !EXIImm(chan, status, 1, 0, NULL);
+    err |= !EXISync(chan);
+    err |= !EXIDeselect(chan);
+    return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
+}
+
 #pragma dont_inline on
 void fn_80052864(OSAlarm* alarm, OSContext* context) {
     s32 chan;

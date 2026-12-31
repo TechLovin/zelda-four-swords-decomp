@@ -334,7 +334,7 @@ extern "C" void* fn_8003A528(void* self, s16 flag) {
     return self;
 }
 
-extern "C" BOOL fn_8003A570(JAUAudioArcInterpreter* self, const void* data) {
+extern "C" u8 fn_8003A570(JAUAudioArcInterpreter* self, const void* data) {
     self->mBase = (const u8*)data;
     self->mParsePointer = (const u32*)self->mBase;
     if (self->readU32() != 'AA_<') {

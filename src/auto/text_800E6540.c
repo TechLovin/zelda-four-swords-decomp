@@ -269,6 +269,7 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mTexAnmRndmMask;
 }
 
+void fn_8005C3A4(u8 width, s32 texOffsets);  // GXSetLineWidth
 void fn_8005C3E4(u8 size, s32 texOffsets);   // GXSetPointSize
 void fn_8005EBC4(s32 reg, GXColor color);    // GXSetTevColor
 void dtor_80084580(void* ptr);

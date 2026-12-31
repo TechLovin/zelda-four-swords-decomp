@@ -81,7 +81,33 @@ typedef struct J3DTexCoord : public J3DTexCoordInfo {
 
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; /* size = 0x6 */
+
+typedef struct GXColorS10 {
+    /* 0x0 */ s16 r;
+    /* 0x2 */ s16 g;
+    /* 0x4 */ s16 b;
+    /* 0x6 */ s16 a;
+} GXColorS10;
+
+struct J3DGXColorS10 : public GXColorS10 {
+    J3DGXColorS10() {}
+    J3DGXColorS10(GXColorS10 color) : GXColorS10(color) {}
+};
+
+typedef struct J3DTevOrderInfo {
+    /* 0x0 */ u8 mTexCoord;
+    /* 0x1 */ u8 mTexMap;
+    /* 0x2 */ u8 mColorChan;
+    /* 0x3 */ u8 unk_0x3;
+} J3DTevOrderInfo; /* size = 0x4 */
+
+typedef struct J3DTevOrder : public J3DTevOrderInfo {
+    J3DTevOrder() {}
+    J3DTevOrder(const J3DTevOrderInfo& info) : J3DTevOrderInfo(info) {}
+} J3DTevOrder; /* size = 0x4 */
 #pragma cplusplus reset
+
+extern const J3DTevOrderInfo lbl_8053BBB4; /* j3dDefaultTevOrderInfo */
 
 extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
 

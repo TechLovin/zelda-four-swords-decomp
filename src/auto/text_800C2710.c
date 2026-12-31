@@ -1982,6 +1982,11 @@ void fn_800CBCB4(void) {
 
 }
 
+void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset);
+void fn_800CBCB8(J3DTevBlockNull* self) {
+    fn_800D9FE4((J3DTevBlock16*)self, self->mTexNoOffset);
+}
+
 s32 fn_800CBCDC(void) {
     return 0x54564E4C;
 }

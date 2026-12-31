@@ -59,3 +59,7 @@ BOOL fn_801DA994(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {
     return changed;
 }
 
+void fn_801DA9E8(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {
+    UnkAnim_start(self, pattern, mode);
+}
+

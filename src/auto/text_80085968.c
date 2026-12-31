@@ -296,7 +296,7 @@ extern "C" void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
         self->mFreeSize -= self->mUnitSize;
         return fn_8008665C(self, index);
     }
-    u32 count = getUnitCountOf(size, self->mUnitSize);
+    u32 count = (size + self->mUnitSize - 1) / self->mUnitSize;
     s32 index = fn_80085FF4(self, direction, count);
     if (index < 0) {
         return NULL;

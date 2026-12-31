@@ -18,9 +18,15 @@ struct UnkBox {
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
     /* 0xC */ f32 bottom;
+
+    bool isOutside(const Vec3f& pos) const {
+        return pos.x < left || pos.y < top || pos.x >= right || pos.y >= bottom;
+    }
 }; // size 0x10
 
 struct UnkScene {
+    const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
+
     /* 0x00 */ u8 unk_0x00[0xCC];
     /* 0xCC */ UnkBox unk_0xCC; // layers 0-7
     /* 0xDC */ UnkBox unk_0xDC; // layers 8 and up

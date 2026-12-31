@@ -19,5 +19,33 @@ typedef struct UnkStruct_801C1374 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 static inline u8 hasActor(UnkStruct_801C1374* self) {
-    return self->mActorId >= 0;
+    return self->mActorId >= 0 ? TRUE : FALSE;
+}
+
+void fn_80138B7C(UnkStruct_8053AAF8* arg0);
+void fn_8022ADCC(void);
+void* fn_802D6A9C(void);
+void fn_802D6BC8(void* self, u8 value);
+void fn_802D7440(void* self, s32 arg1);
+void fn_801C1374(UnkStruct_801C1374* self, u8 arg1) {
+    u8 active;
+
+    self->mTimer++;
+    active = hasActor(self);
+
+    if (self->mTimer == self->mDuration && (!active || arg1)) {
+        if (arg1) {
+            self->mFlags |= 0x200;
+        }
+
+        fn_802D7440(fn_802D6A9C(), 1);
+        fn_80138B7C(lbl_8053AAF8);
+        fn_802D6BC8(fn_802D6A9C(), 0);
+
+        if (!hasActor(self)) {
+            fn_8022ADCC();
+        }
+    } else if (active && self->mTimer == 3) {
+        self->mFlags |= 0x100;
+    }
 }

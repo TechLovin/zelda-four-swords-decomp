@@ -88,13 +88,13 @@ public:
     /* 0x68 */ virtual void unkVirtual_0x68();
     /* 0x6C */ virtual void unkVirtual_0x6C();
     /* 0x70 */ virtual void unkVirtual_0x70();
-    /* 0x74 */ virtual void unkVirtual_0x74();
-    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x74 */ virtual void setAnimation(J2DAnmVisibilityFull* anm);
+    /* 0x78 */ virtual void setAnimation(J2DAnmVtxColor* anm);
     /* 0x7C */ virtual void unkVirtual_0x7C();
-    /* 0x80 */ virtual void unkVirtual_0x80();
-    /* 0x84 */ virtual void unkVirtual_0x84();
-    /* 0x88 */ virtual void unkVirtual_0x88();
-    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x80 */ virtual void setAnimationVF(J2DAnmVisibilityFull* anm);
+    /* 0x84 */ virtual void setVisibileAnimation(J2DAnmVisibilityFull* anm);
+    /* 0x88 */ virtual void setAnimationVC(J2DAnmVtxColor* anm);
+    /* 0x8C */ virtual void setVtxColorAnimation(J2DAnmVtxColor* anm);
     /* 0x90 */ virtual const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform);
 
     /* 0x04 */ u8 unk_0x04[0xB1 - 0x04];

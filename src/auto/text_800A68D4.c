@@ -1287,6 +1287,21 @@ extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
 }
 
 #pragma auto_inline reset
+#pragma auto_inline off /* J2DPictureEx, a separate file, calls it */
+/* J2DTexGenBlock::setTexMtx(u32, const J2DTexMtx&) */
+extern "C" void fn_800A6F6C(J2DTexGenBlock* self, u32 index, const J2DTexMtx& texMtx) {
+    if (self->mTexMtx[index] == 0) {
+        self->mTexMtx[index] = new J2DTexMtx(texMtx);
+        if (self->mTexMtx[index] == 0) {
+            return;
+        }
+    } else {
+        self->mTexMtx[index]->setTexMtxInfo(texMtx);
+    }
+    fn_800B5CFC(self->mTexMtx[index]);
+}
+#pragma auto_inline reset
+
 /* J2DTexGenBlock::getTexMtx(u32, J2DTexMtx&) */
 extern "C" void fn_800A70C4(J2DTexGenBlock* self, u32 index, J2DTexMtx* texMtx) {
     if (self->mTexMtx[index] != NULL) {

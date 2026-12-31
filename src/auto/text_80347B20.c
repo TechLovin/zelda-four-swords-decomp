@@ -41,7 +41,10 @@ typedef struct UnkActor {
     /* 0x070 */ u8 pad_0x70[0x80 - 0x70];
     /* 0x080 */ Vec2f unk_0x80;
     /* 0x088 */ Vec2f unk_0x88;
-    /* 0x090 */ UnkActorParams mParams;
+    /* 0x090 */ union {
+        UnkActorParams mParams;
+        u32 mParam;
+    };
     /* 0x094 */ u8 pad_0x94[0xB0 - 0x94];
     /* 0x0B0 */ s32 unk_0xB0;
     /* 0x0B4 */ u8 pad_0xB4[0x108 - 0xB4];
@@ -70,3 +73,42 @@ extern const f32 lbl_80542468; /* -4.0f */
 extern const f32 lbl_8054246C; /* 4.0f */
 
 s32 fn_80226850(Vec3f* pos, s32 layer); /* the tile at a position */
+
+void fn_80347B20(UnkActor* self) {
+    self->unk_0x60.x = lbl_80542468;
+    self->unk_0x60.y = lbl_80542468;
+    self->unk_0x68.x = lbl_8054246C;
+    self->unk_0x68.y = lbl_8054246C;
+    self->unk_0x80.x = lbl_80542468;
+    self->unk_0x80.y = lbl_80542468;
+    self->unk_0x88.x = lbl_8054246C;
+    self->unk_0x88.y = lbl_8054246C;
+    self->unk_0x108 = 8;
+    self->mTile = 0;
+    self->unk_0x26C = lbl_8054243C;
+    self->unk_0x268 = lbl_80542438;
+    self->unk_0x234.x = self->unk_0x234.y = self->unk_0x234.z = lbl_80542438;
+    self->unk_0x270 = self->mParams.unk_b23;
+    self->unk_0x24C = 0x400;
+    if (self->mParams.unk_b27 == 1) {
+        self->mState = 1;
+        self->mTile = fn_80226850(&self->mPos, self->mLayer);
+        self->unk_0xB0 = 0;
+    } else {
+        self->mState = 0;
+        self->unk_0xB0 = 0x20000;
+    }
+    self->mSpeed = self->mParams.mSpeed;
+    if (self->mSpeed != 0) {
+        const Vec3f* velocity;
+
+        self->mDirection = self->mParams.mDirection;
+        velocity = &lbl_80472010[self->mDirection | ((self->mSpeed - 1) << 2)];
+        self->mVelocity.x = velocity->x;
+        self->mVelocity.y = velocity->y;
+        self->mVelocity.z = velocity->z;
+    }
+    self->unk_0x250 = -1;
+    self->unk_0x271 = self->mParams.unk_b31;
+    self->unk_0x25C = 0;
+}

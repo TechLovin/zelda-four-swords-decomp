@@ -35,3 +35,28 @@ void fn_800FD4A0(UnkPos_800FD4A0* self) {
     self->unk_0x10 += lbl_8053C0B0;
 }
 
+BOOL fn_800FD4C0(UnkStruct_800FD498* self, u8 idx0, u8 idx1) {
+    u8 found0 = FALSE;
+    u8 found1 = FALSE;
+    u32 flags;
+
+    flags = self->mEntries[idx0]->mFlags;
+    if (flags & 0x8) {
+        found0 = TRUE;
+    } else if (flags & 0x10) {
+        found1 = TRUE;
+    }
+
+    flags = self->mEntries[idx1]->mFlags;
+    if (flags & 0x8) {
+        found0 = TRUE;
+    } else if (flags & 0x10) {
+        found1 = TRUE;
+    }
+
+    if (found0 == TRUE && found1 == TRUE) {
+        return TRUE;
+    }
+    return FALSE;
+}
+

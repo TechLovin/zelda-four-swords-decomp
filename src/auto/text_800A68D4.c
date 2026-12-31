@@ -1214,6 +1214,25 @@ J2DAnmTextureSRTKey* fn_800B9E24(J2DAnmTextureSRTKey* self, s16 flag) {
     return self;
 }
 
+J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.base.vtable = lbl_8049A310;
+        if (self != NULL) {
+            self->base.base.vtable = lbl_8049A338;
+            if (&self->base.mUpdateMaterialName != NULL) {
+                self->base.mUpdateMaterialName.vtable = lbl_804994B0;
+            }
+            if (self != NULL) {
+                self->base.base.vtable = lbl_80499B5C;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BB5EC(void) {
 
 }

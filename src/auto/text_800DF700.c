@@ -1305,12 +1305,12 @@ extern "C" void fn_800E2540(const J3DShapeMtx* self) {
     fn_800BB7E8(mtx);
     fn_800D3168(mtx, 0);
 
-    mtx[0][3] = 0.0f;
-    mtx[1][3] = 0.0f;
-    mtx[2][3] = 0.0f;
     mtx[0][0] = 1.0f / mtx[0][0];
     mtx[1][1] = 1.0f / mtx[1][1];
     mtx[2][2] = 1.0f / mtx[2][2];
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 
     if (!lbl_8053AA10) {
         fn_800D31E8(mtx, 0);

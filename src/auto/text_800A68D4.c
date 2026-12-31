@@ -386,10 +386,10 @@ u16 fn_800AE98C(J2DTevBlock2* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800AE994(J2DTevBlock2* self, u32 index, J2DTevOrder order) {
-    self->mTevOrder[index].mTexCoordID = order.mTexCoordID;
-    self->mTevOrder[index].mTexMapID = order.mTexMapID;
-    self->mTevOrder[index].mColorChannelID = order.mColorChannelID;
+void fn_800AE994(J2DTevBlock2* __restrict self, u32 index, const J2DTevOrder* __restrict order) {
+    self->mTevOrder[index].mTexCoordID = order->mTexCoordID;
+    self->mTevOrder[index].mTexMapID = order->mTexMapID;
+    self->mTevOrder[index].mColorChannelID = order->mColorChannelID;
 }
 #pragma cplusplus reset
 
@@ -516,6 +516,12 @@ extern "C" bool fn_800B5550(J2DPictureEx* self, const ResTIMG* img) {
     return fn_80096328(self, img);
 }
 #pragma cplusplus reset
+
+void fn_800B55F8(J2DPictureEx* self, J2DAnmColor* anm) {
+    if (self->mMaterial != NULL) {
+        fn_800AF5F4(self->mMaterial, anm);
+    }
+}
 
 void fn_800B56A8(J2DPictureEx* self, void* arg1) {
     self->unk_0x19C = arg1;

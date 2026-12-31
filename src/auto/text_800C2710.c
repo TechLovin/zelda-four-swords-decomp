@@ -425,6 +425,8 @@ void fn_800C8968(const J3DTransformInfo* info);
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_8049A9BC[]; /* J3DAnmTextureSRTKey vtable */
 extern void* lbl_8049AA08[]; /* J3DAnmBase vtable */
+extern const GXColor lbl_8053BBA8; /* j3dDefaultColInfo */
+extern const GXColor lbl_8053BBAC; /* j3dDefaultAmbInfo */
 extern const GXColor lbl_8053BC70;
 
 void dtor_80084580(void* ptr);

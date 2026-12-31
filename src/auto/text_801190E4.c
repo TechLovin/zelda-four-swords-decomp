@@ -9,16 +9,11 @@ extern "C" void dtor_80084580(void* ptr); /* operator delete */
 struct UnkActor;
 
 template <typename Iterator, typename Output>
-inline Output __copy(Iterator first, Iterator last, Output result) {
+inline Output copy(Iterator first, Iterator last, Output result) {
     for (; first < last; ++first, ++result) {
         *result = *first;
     }
     return result;
-}
-
-template <typename Iterator, typename Output>
-inline Output copy(Iterator first, Iterator last, Output result) {
-    return __copy(first, last, result);
 }
 
 template <typename Iterator, typename Output>

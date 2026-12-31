@@ -262,6 +262,43 @@ JKRAramArchive* fn_80079F38(JKRAramArchive* self, s32 entryNum, s32 mountDirecti
     return self;
 }
 
+JKRAramArchive* fn_80079FE8(JKRAramArchive* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_80498BB0;
+        if (self->mIsMounted == TRUE) {
+            if (self->mArcInfoBlock != NULL) {
+                SDIFileEntry* fileEntry = self->mFiles;
+                u32 i;
+                for (i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
+                    if (fileEntry->data != NULL) {
+                        fn_800838F4(fileEntry->data, self->mHeap);
+                    }
+                    fileEntry++;
+                }
+                fn_800838F4(self->mArcInfoBlock, self->mHeap);
+                self->mArcInfoBlock = NULL;
+            }
+            if (self->mExpandedSize != NULL) {
+                fn_800838F4(self->mExpandedSize, NULL);
+                self->mExpandedSize = NULL;
+            }
+            if (self->mDvdFile != NULL) {
+                delete self->mDvdFile;
+            }
+            if (self->mBlock != NULL) {
+                delete self->mBlock;
+            }
+            fn_80087298(lbl_8052E844, self->mFileLoaderLink);
+            self->mIsMounted = FALSE;
+        }
+        fn_8007BD24(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRFile* fn_8007A138(JKRFile* self, s16 flag) {
     if (self != NULL) {
         self->vtbl = lbl_80498B90;

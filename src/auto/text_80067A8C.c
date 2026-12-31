@@ -646,6 +646,66 @@ void __kill_critical_regions(void);
 void __destroy_global_chain(void);
 void _ExitProcess(void);
 
+#define SIGABRT 1
+int fn_8006D6F8(int sig); /* raise */
+
+/* alloc.c (MSL; names after MSL's) */
+typedef struct Block Block;
+
+typedef struct FixSubBlock {
+    /* 0x0 */ struct FixBlock* block_;
+    /* 0x4 */ struct FixSubBlock* next_;
+} FixSubBlock;
+
+typedef struct FixBlock {
+    /* 0x00 */ struct FixBlock* prev_;
+    /* 0x04 */ struct FixBlock* next_;
+    /* 0x08 */ u32 client_size_;
+    /* 0x0C */ FixSubBlock* start_;
+    /* 0x10 */ u32 n_allocated_;
+} FixBlock;
+
+typedef struct FixStart {
+    /* 0x0 */ FixBlock* tail_;
+    /* 0x4 */ FixBlock* head_;
+} FixStart;
+
+typedef struct __mem_pool_obj {
+    /* 0x00 */ Block* start_;
+    /* 0x04 */ FixStart fix_start[6];
+} __mem_pool_obj; /* size 0x34 */
+
+#define max_fix_size 0x44
+/* the word before the client's memory: its FixBlock, or a Block with bit 0 set */
+#define Block_tag(ptr) (*(u32*)((char*)(ptr) - 4))
+#define Block_size(ptr) (*(u32*)((char*)(ptr) - 8) & ~7)
+
+extern __mem_pool_obj lbl_804B9488; /* get_malloc_pool's protopool */
+extern u8 lbl_8053A730;             /* get_malloc_pool's init */
+
+void* memset(void* dst, int val, u32 n);
+void fn_80067DA8(__mem_pool_obj* pool, void* ptr);           /* __pool_free */
+void fn_80067E00(__mem_pool_obj* pool, void* ptr, u32 size); /* deallocate_from_fixed_pools */
+void fn_80067F58(__mem_pool_obj* pool, void* ptr);           /* deallocate_from_var_pools */
+
+static inline __mem_pool_obj* get_malloc_pool(void) {
+    if (!lbl_8053A730) {
+        memset(&lbl_804B9488, 0, sizeof(__mem_pool_obj));
+        lbl_8053A730 = 1;
+    }
+    return &lbl_804B9488;
+}
+
+static inline u32 __msize_inline(void* ptr) {
+    if (!(Block_tag(ptr) & 1)) {
+        return ((FixBlock*)Block_tag(ptr))->client_size_;
+    }
+    return Block_size(ptr) - 8;
+}
+
+extern FILE __files[];
+int fn_8006A718(FILE* file); /* fflush */
+
 void __unregister_fragment(int fragmentID) {
     FragmentInfo* f;
 

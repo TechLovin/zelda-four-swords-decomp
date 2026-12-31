@@ -15,10 +15,23 @@ static inline s32 UnkStruct_801F320C_getUnk4(UnkStruct_801F320C* self) {
     return self->unk_0x04;
 }
 
+static inline BOOL isPlayerUnk4(s32 player, s32 value) {
+    return fn_8023DE58(player) == value;
+}
+
 /* same check as fn_801F329C */
 static inline u8 UnkStruct_801F320C_isShared(UnkStruct_801F320C* self, s32 player) {
     u8 result = FALSE;
     if (fn_8023DE58(player) < 8 && self->unk_0x04 == 8) {
+        result = TRUE;
+    }
+    return result;
+}
+
+BOOL fn_801F320C(UnkStruct_801F320C* self, s32 player) {
+    s32 current = self->unk_0x04;
+    BOOL result = FALSE;
+    if (fn_8023DE58(player) == current || UnkStruct_801F320C_isShared(self, player)) {
         result = TRUE;
     }
     return result;

@@ -310,3 +310,9 @@ u16 fn_8042E1FC(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x1C);
 }
 
+extern void* lbl_8053AE80;
+void fn_8042A818(void* arg0);
+void fn_8042E388(void) {
+    fn_8042A818(lbl_8053AE80);
+}
+

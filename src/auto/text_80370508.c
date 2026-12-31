@@ -37,3 +37,21 @@ void fn_803703C8(UnkActor_80370508* self);
 u8 fn_80230534(s32 index);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80370508(UnkActor_80370508* self) {
+    fn_803703C8(self);
+
+    if (self->unk_0x240 != 0) {
+        if (self->unk_0x240 == 1) {
+            self->unk_0x368 = 0x104;
+        }
+    } else if (self->unk_0x328 < lbl_80542E00) {
+        self->unk_0x328 += lbl_80542E04;
+    } else {
+        fn_80230534(0);
+        self->mState = 11;
+        self->unkVirtual_0x30(0xFF, 1);
+    }
+}
+#pragma cplusplus reset

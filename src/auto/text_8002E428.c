@@ -42,6 +42,18 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
 
+JASBasicInst* fn_8002E428(JASBasicInst* self) {
+    self->vtable = lbl_804919BC;
+    self->vtable = lbl_804919A8;
+    self->unk_0x4 = lbl_8053B180;
+    self->unk_0x8 = lbl_8053B180;
+    self->mEffects = NULL;
+    self->mKeymapCount = 0;
+    self->mKeymap = NULL;
+    fn_80027B18(self->mOscs, sizeof(self->mOscs));
+    return self;
+}
+
 void fn_8002E65C(JASBasicInst* self, u32 count, JKRHeap* heap) {
     void* block;
 

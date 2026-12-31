@@ -752,9 +752,9 @@ void fn_802DEC40(s32 arg0, s32 arg1, u32 value) {
 }
 #pragma use_lmw_stmw reset
 u32 fn_802DED40(s32 arg0, s32 arg1) {
-    UnkStruct_8053AAF8_04_0C* self = lbl_8053AAF8->unk_0x04->unk_0x0C;
     UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
     s32 index = getNibbleIndex(arg0);
+    UnkStruct_8053AAF8_04_0C* self = getScene();
     s32 shift = 60 - arg1 * 4;
 
     return (((u64)0xF << shift) & obj->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;

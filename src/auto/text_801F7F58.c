@@ -53,6 +53,11 @@ static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
     return self->mCount;
 }
 
+static inline s32 getActorCount(UnkActorManager* manager) {
+    s32 count = UnkActorManager_getCount(manager);
+    return count;
+}
+
 static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
@@ -135,18 +140,16 @@ static inline s32 UnkActorManager_findOverlap(UnkActorManager* manager, UnkActor
     return foundId;
 }
 
-s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f32 range) {
+extern "C" s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f32 range) {
     UnkBox box;
     UnkBox otherBox;
     s32 foundId = -1;
-    s32 i;
-    UnkActor* actor;
-    u32* type;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);
-    s32 count = UnkActorManager_getCount(manager);
+    s32 count = manager->mCount;
 
-    for (i = 0; i < count; i++) {
-        actor = UnkActorManager_getActor(manager, i);
+    for (s32 i = 0; i < count; i++) {
+        UnkActor* actor = manager->mActors[i];
+
         if (actor == NULL) {
             continue;
         }
@@ -162,7 +165,7 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
         if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
             continue;
         }
-        for (type = types; *type != 'NULL'; type++) {
+        for (u32* type = types; *type != 'NULL'; type++) {
             if (*type == actor->mType) {
                 fn_801F31C4(self, &box);
                 fn_801F31C4(actor, &otherBox);

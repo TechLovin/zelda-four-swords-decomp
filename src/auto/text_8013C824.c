@@ -33,3 +33,11 @@ static inline void UnkColor_set(UnkColor* self, u8 r, u8 g, u8 b) {
 UnkStruct_8053AB10_0x28* fn_8013C824(void) {
     return lbl_8053AB10->unk_0x28;
 }
+
+void fn_8013C830(UnkStruct_8053AB10_0x28* self, s32 index, UnkStruct_8013C830* arg2) {
+    if (arg2 != NULL && index >= 0 && index < 4) {
+        UnkColor_set(&arg2->unk_0xB8, self->unk_0x4110[index].r, self->unk_0x4110[index].g,
+                     self->unk_0x4110[index].b);
+    }
+}
+

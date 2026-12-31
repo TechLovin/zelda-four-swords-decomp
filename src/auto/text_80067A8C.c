@@ -21,6 +21,10 @@ void fn_800705E4(void) {
 
 }
 
+s32 fn_800705E8(void) {
+    return 0;
+}
+
 void fn_80070600(void) {
 
 }

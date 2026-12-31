@@ -10,3 +10,12 @@ typedef struct UnkStruct {
     u8 unk_0x0[0x8];
     UnkPair unk_0x8[3];
 } UnkStruct;
+
+void fn_802A3D80(UnkStruct* self) {
+    self->unk_0x8[0].unk_0x0 = 10;
+    self->unk_0x8[0].unk_0x4 = 0;
+    self->unk_0x8[1].unk_0x0 = 10;
+    self->unk_0x8[1].unk_0x4 = 0;
+    self->unk_0x8[2].unk_0x0 = 10;
+    self->unk_0x8[2].unk_0x4 = 0;
+}

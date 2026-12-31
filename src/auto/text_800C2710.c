@@ -543,3 +543,7 @@ void fn_800DF020(J3DColorBlockLightOn* block, u32 idx, const GXColor* color) {
     block->mMatColor[idx] = *color;
 }
 
+GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
+    return &block->mMatColor[idx];
+}
+

@@ -53,7 +53,13 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* [0, max) */
 static inline f32 Random_getFloatMax(Random* self, f32 max) {
-    return max * (bitsToFloat((Random_next(self) >> 9) | 0x3F800000) - 1.0f);
+    union {
+        u32 u;
+        f32 f;
+    } value;
+
+    value.u = (Random_next(self) >> 9) | 0x3F800000;
+    return max * (value.f - 1.0f);
 }
 
 /* (-max, max) */
@@ -75,7 +81,8 @@ extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASS
         lbl_8053A358 = 1;
     }
 
-    f32 value = Random_getFloatRange(&lbl_8053A35C, lbl_8053B1C4) * self->mRange;
+    f32 value = Random_getFloatRange(&lbl_8053A35C, 1.0f);
+    value *= self->mRange;
     value += self->mBase;
 
     switch (self->mTarget) {
@@ -86,7 +93,7 @@ extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASS
             params->mPitch *= value;
             break;
         case 2:
-            params->mPan += value - lbl_8053B1C8;
+            params->mPan += value - 0.5;
             break;
         case 3:
             params->unk_0x04 += value;

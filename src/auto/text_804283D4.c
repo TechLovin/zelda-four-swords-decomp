@@ -102,12 +102,15 @@ typedef struct THPPlayer {
     /* 0x6C */ THPFrameCompInfo mCompInfo;
     /* 0x80 */ u8 unk_0x80[0x23];
     /* 0xA3 */ u8 mPlayFlag;
-    /* 0xA4 */ u8 unk_0xA4[0x10];
+    /* 0xA4 */ u8 mAudioExist;
+    /* 0xA5 */ u8 unk_0xA5[0xF];
     /* 0xB4 */ u8* mMovieData;
     /* 0xB8 */ s32 mInitOffset;
     /* 0xBC */ s32 mInitReadSize;
     /* 0xC0 */ s32 mInitReadFrame;
-    /* 0xC4 */ u8 unk_0xC4[0x28];
+    /* 0xC4 */ u8 unk_0xC4[0x14];
+    /* 0xD8 */ s32 mVideoDecodeCount;
+    /* 0xDC */ u8 unk_0xDC[0x10];
     /* 0xEC */ s32 mCurAudioTrack;
 } THPPlayer; // the original is larger
 

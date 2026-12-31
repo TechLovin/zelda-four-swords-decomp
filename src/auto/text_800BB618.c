@@ -701,21 +701,18 @@ void fn_800BBD94(const J3DTextureSRTInfo* __restrict srt, f32 (*__restrict dst)[
 }
 
 /* J3DGetTextureMtxMayaOld */
-void fn_800BBE3C(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
-    f32 scaleX = srt->mScaleX;
-    f32 scaleY = srt->mScaleY;
-    f32 center = lbl_8053BB88;
+void fn_800BBE3C(const J3DTextureSRTInfo* __restrict srt, f32 (*__restrict dst)[4]) {
     f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
     f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
-    f32 x = srt->mTranslationX - center;
-    f32 y = srt->mTranslationY - center;
+    f32 x = srt->mTranslationX - lbl_8053BB88;
+    f32 y = srt->mTranslationY - lbl_8053BB88;
 
-    dst[0][0] = scaleX * cos;
-    dst[0][1] = scaleY * sin;
-    dst[0][3] = x * cos - sin * (y + scaleY) + center;
-    dst[1][0] = -scaleX * sin;
-    dst[1][1] = scaleY * cos;
-    dst[1][3] = -x * sin - cos * (y + scaleY) + center;
+    dst[0][0] = srt->mScaleX * cos;
+    dst[0][1] = srt->mScaleY * sin;
+    dst[0][3] = x * cos - sin * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[1][0] = -srt->mScaleX * sin;
+    dst[1][1] = srt->mScaleY * cos;
+    dst[1][3] = -x * sin - cos * (y + srt->mScaleY) + lbl_8053BB88;
     dst[0][2] = dst[1][2] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
     dst[2][2] = lbl_8053BB84;
 }

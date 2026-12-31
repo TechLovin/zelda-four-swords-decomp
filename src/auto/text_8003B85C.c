@@ -108,6 +108,11 @@ void* fn_8003B9C0(void** self, s16 flag) {
     return self;
 }
 
+JAUSeqDataBlock* fn_8003BA20(JAUSeqDataBlock* self) {
+    fn_80086E2C(&self->mLink, self);
+    return self;
+}
+
 JAUDynamicSeqDataMgr* fn_8003BA54(JAUDynamicSeqDataMgr* self) {
     fn_80086F44(&self->mBlocks.mFreeBlocks);
     fn_80086F44(&self->mBlocks.mLoadingBlocks);

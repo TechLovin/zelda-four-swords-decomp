@@ -202,6 +202,18 @@ void fn_80035F4C(JASSeqReader* reader) {
     }
 }
 
+void fn_80035FA0(JASSeqReader* reader, void* base) {
+    s32 i;
+
+    reader->mBase = base;
+    reader->mCurPos = reader->mBase;
+    reader->mStackDepth = 0;
+    for (i = 0; i < 8; i++) {
+        reader->mReturnAddr[i] = NULL;
+        reader->mLoopTimer[i] = 0;
+    }
+}
+
 u8 fn_8003607C(JASSeqReader* reader) {
     u16 count;
 

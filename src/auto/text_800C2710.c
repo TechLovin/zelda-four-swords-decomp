@@ -119,7 +119,8 @@ typedef struct J3DMaterialInitData {
     /* 0x0E4 */ u16 mTevStageIdx[16];
     /* 0x104 */ u8 unk_0x104[0x20];
     /* 0x124 */ u16 mTevSwapModeTableIdx[4];
-    /* 0x12C */ u8 unk_0x12C[0x1A];
+    /* 0x12C */ u8 unk_0x12C[0x18];
+    /* 0x144 */ u16 mFogIdx;
     /* 0x146 */ u16 mAlphaCompIdx;
     /* 0x148 */ u16 mBlendIdx;
     /* 0x14A */ u16 mNBTScaleIdx;
@@ -4407,9 +4408,9 @@ extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* fi
 }
 
 extern "C" void fn_800CF510(J3DAnmFullLoader* self, J3DAnmBase* anm, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
-    u32 blockNum = file->mBlockNum;
 
     for (i = 0; i < blockNum; i++) {
         switch (block->mType) {

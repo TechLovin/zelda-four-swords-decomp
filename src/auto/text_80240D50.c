@@ -19,3 +19,7 @@ BOOL fn_80240D8C(UnkActor_80240D50* self) {
     return self->unk_0x1244 == 0x38 || self->unk_0x1244 == 0x13;
 }
 
+BOOL fn_80240DAC(UnkActor_80240D50* self) {
+    return self->unk_0x1240 == 0x38 || self->unk_0x1240 == 0x13;
+}
+

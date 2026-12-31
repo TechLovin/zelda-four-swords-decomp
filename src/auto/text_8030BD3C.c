@@ -29,3 +29,15 @@ typedef struct UnkClass_804AA8D8 {
 s32 fn_8023DE58(s32 player);
 void fn_8030B97C(UnkClass_804AA8D8* self);
 s32 fn_8030B570(UnkClass_804AA8D8* self, s32* x, s32* y);
+
+void fn_8030BD3C(UnkClass_804AA8D8* self, s32 player) {
+    self->unk_0x288 = player;
+    if (self->unk_0x2B0 < 0) {
+        self->unk_0x2B0 = self->unk_0x288;
+    }
+    self->unk_0x28C = fn_8023DE58(player);
+    fn_8030B97C(self);
+    self->unk_0x2B4 = fn_8030B570(self, &self->unk_0x290, &self->unk_0x294);
+    self->unk_0x298 = 0;
+    self->unk_0x29C = 0;
+}

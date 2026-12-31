@@ -1,5 +1,11 @@
 /* Functions from 0x800DF700 to 0x800E2998, found by decomp-toolkit. */
 #include "common.h"
+typedef struct JSUIosBase {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 mState;
+} JSUIosBase;
+extern u8 lbl_8049BD74[];
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -121,6 +127,24 @@ s32 fn_800E27F0(void) {
 
 void fn_800E27FC(void) {
 
+}
+
+extern u8 lbl_8049BCDC[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_8049BD4C[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800E2800(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049BCDC;
+        if (self != NULL) {
+            self->vtbl = lbl_8049BD4C;
+            if (self != NULL) {
+                self->vtbl = lbl_8049BD74;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 u32 fn_800E286C(void) {

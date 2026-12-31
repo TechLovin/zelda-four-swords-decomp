@@ -43,3 +43,13 @@ extern const f32 lbl_805433C8; /* 0.0f */
 void fn_8013B490(UnkStruct_8053AB10* self);
 void fn_8009D340(J2DScreen* self, f32 x, f32 y, const J2DGrafContext* grafContext);
 }
+
+extern "C" void fn_803A97A0(UnkStruct_803A97A0* self) {
+    fn_8013B490(lbl_8053AB10);
+    if (self->unk_0x4C0 >= 2) {
+        self->unk_0x16C->setAlpha(255 - self->unk_0x4C2);
+    } else {
+        self->unk_0x16C->setAlpha(0);
+    }
+    fn_8009D340(self->mScreen, lbl_805433C8, lbl_805433C8, lbl_8053AB10->unk_0x10);
+}

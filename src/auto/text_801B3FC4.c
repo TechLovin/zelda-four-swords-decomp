@@ -52,14 +52,6 @@ struct Rect {
         bottom = other.bottom;
     }
 
-    void moveX(f32 x) {
-        left += x;
-        right += x;
-    }
-    void moveY(f32 y) {
-        top += y;
-        bottom += y;
-    }
     void move(const f32& x, const f32& y) {
         left += x;
         top += y;
@@ -265,27 +257,6 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
 
     switch (self->mState) {
     case 0:
-        if (self->unk_0x25C != 0) {
-            if (self->unkVirtual_0x34()) {
-                if (self->unk_0x254 != 0) {
-                    setFlag(self->unk_0x254, 1);
-                }
-                self->unk_0x94 = 1;
-            } else {
-                self->unk_0x94 = 0;
-                Rect rect(self->unk_0x70);
-                rect.move(self->unk_0x26C, self->unk_0x270);
-                fn_8022FEB8(&rect, self->unk_0x4, self->unk_0x198, 0, 0);
-                self->mPlayerIndex = fn_8022FD8C(self->unk_0x198);
-                if (self->mPlayerIndex >= 0 && fn_802300EC(self->mPlayerIndex)) {
-                    TVec3f messagePos(self->mPos);
-                    messagePos.y -= 50.0f;
-                    if (fn_8038AD24(self->mPlayerIndex, lbl_804A3740[self->unk_0x258], self->unk_0x198, self->unk_0x4, messagePos, 0)) {
-                        self->mState = 3;
-                    }
-                }
-            }
-        }
         break;
     case 1:
         if (self->unk_0x25C != 0) {
@@ -296,9 +267,7 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
     case 2:
         if (self->unk_0x25C != 0) {
             if (!self->unkVirtual_0x34()) {
-                if (self->unk_0x254 != 0) {
-                    setFlag(self->unk_0x254, 1);
-                }
+                setFlag(self->unk_0x254, 1);
                 self->unk_0x94 = 1;
             } else {
                 self->unk_0x94 = 0;
@@ -340,9 +309,7 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
             }
         }
         if (self->unk_0x258 == 0) {
-            if (self->unk_0x254 != 0) {
-                setFlag(self->unk_0x254, 1);
-            }
+            setFlag(self->unk_0x254, 1);
             self->unk_0x11C = 0;
             break;
         }
@@ -386,9 +353,7 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
         if (fn_80388CAC(self->mPlayerIndex, self->unk_0x198)) {
             if (self->unk_0x250 == 3) {
                 fn_801F6884(fn_801F856C());
-                if (self->unk_0x254 != 0) {
-                    setFlag(self->unk_0x254, 1);
-                }
+                setFlag(self->unk_0x254, 1);
                 self->unk_0x11C = 0;
             } else {
                 self->mTimer = 90;

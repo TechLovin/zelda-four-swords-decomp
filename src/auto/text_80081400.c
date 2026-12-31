@@ -703,17 +703,17 @@ extern JKRHeap* lbl_8053A8AC;           /* sCurrentHeap */
 void fn_800890B0(const char* fmt, ...); /* JUTWarningConsole_f */
 #pragma cplusplus on
 extern "C" void fn_8008262C(JKRExpHeap* self, CMemBlock* block) {
+    u32 endAddr = (u32)(block + 1) + block->mSize;
     CMemBlock* next = block->mNext;
-    u32 endAddr = (u32)block + block->mSize + sizeof(CMemBlock);
     u32 nextAddr = (u32)next - (next->mFlags & 0x7F);
 
     if (endAddr > nextAddr) {
-        fn_800890B0(lbl_8045E300 + 0x4C);
+        fn_800890B0(lbl_8045E34C, block);
         lbl_8053A8AC->dump();
-        fn_8008A324(lbl_8045E300 + 0x28, 1820, lbl_8053B708, lbl_8045E300 + 0x70);
+        fn_8008A324(lbl_8045E328, 1820, lbl_8053B708, lbl_8045E370);
     }
     if (endAddr == nextAddr) {
-        block->mSize = next->mSize + (next->mFlags & 0x7F) + block->mSize + sizeof(CMemBlock);
+        block->mSize = next->mSize + sizeof(CMemBlock) + (next->mFlags & 0x7F) + block->mSize;
         fn_800823C8(self, block, block->mPrev, next->mNext);
     }
 }

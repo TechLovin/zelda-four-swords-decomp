@@ -29,3 +29,8 @@ void fn_8041499C(GXColor* __restrict dst, const GXColor* __restrict src) {
     dst->b = src->b;
     dst->a = src->a;
 }
+
+s32 fn_804149C0(void) {
+    return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73 & 1;
+}
+

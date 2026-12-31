@@ -217,6 +217,19 @@ extern "C" void fn_8008425C(void* self) {
     }
 }
 
+extern "C" void fn_800842AC(void* dst, void* src, u32 size) {
+    u32 count = (size + 3) / 4;
+    u32* dst32 = (u32*)dst;
+    u32* src32 = (u32*)src;
+
+    while (count > 0) {
+        *dst32 = *src32;
+        dst32++;
+        src32++;
+        count--;
+    }
+}
+
 extern "C" {
 extern const char lbl_8045E678[];  /* "JKRHeap.cpp" */
 extern const char lbl_8053B740[3]; /* "%s" */
@@ -513,6 +526,24 @@ extern "C" void* fn_800848BC(JKRMemArchive* self, SDIFileEntry* fileEntry, u32* 
         *resourceSize = fileEntry->dataSize;
     }
     return fileEntry->data;
+}
+
+extern "C" void* fn_800848F0(JKRMemArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 srcLength = fileEntry->dataSize;
+
+    if (srcLength > bufferSize) {
+        srcLength = bufferSize;
+    }
+    if (fileEntry->data != 0) {
+        memcpy(buffer, fileEntry->data, srcLength);
+    } else {
+        int compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+        srcLength = fn_80084A44(self->mArchiveData + fileEntry->dataOffset, srcLength, (u8*)buffer, bufferSize, compression);
+    }
+    if (resourceSize != 0) {
+        *resourceSize = srcLength;
+    }
+    return buffer;
 }
 
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {

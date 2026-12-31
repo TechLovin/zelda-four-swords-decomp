@@ -952,9 +952,9 @@ extern "C" void fn_800391E0(TTrackList* list) {
     TTrackLinkList::iterator it = list->begin();
     TTrackLinkList::iterator end = list->end();
     while (it != end) {
-        JASTrack* track = &*it;
         TTrackLinkList::iterator next = it;
         ++next;
+        JASTrack* track = &*it;
         if (fn_80039060(track) < 0) {
             list->Remove(track);
             if (track->mAutoDelete) {

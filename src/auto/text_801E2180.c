@@ -48,10 +48,48 @@ void* dtor_801F593C(void* self, s16 shouldDelete);
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+static inline UnkEntry_8050EC80* getCurrentEntry(void) {
+    return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
+}
+
 static inline void addToSaveData(s32 amount) {
-    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x18 += amount;
-    if (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x18 < 0) {
-        lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x18 = 0;
+    UnkEntry_8050EC80* entry;
+
+    getCurrentEntry()->unk_0x18 += amount;
+    entry = getCurrentEntry();
+    if (entry->unk_0x18 < 0) {
+        entry->unk_0x18 = 0;
     }
 }
 
+UnkClass_801E2180* fn_801E2180(UnkClass_801E2180* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A51E4;
+        if (self->mActorId >= 0) {
+            UnkActor_801E2180* actor;
+
+            if (self->unk_0x2C0 > 0) {
+                if (!(self->mFlags & 0x80000)) {
+                    addToSaveData(self->unk_0x2C0);
+                }
+                self->unk_0x2C0 = 0;
+            }
+            actor = fn_801F666C(fn_801F856C(), self->mActorId);
+            if (actor != NULL) {
+                actor->unk_0x11C = 0;
+            }
+            self->mActorId = -1;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

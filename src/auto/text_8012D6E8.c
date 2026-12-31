@@ -91,8 +91,9 @@ extern "C" void fn_8012D6E8(UnkActor* self) {
     if (self->mEmitter == 0) {
         Vec3f pos;
         UnkBox box = fn_802D6A9C()->unk_0xCC;
-        Vec2f center = box.getCenter();
+        Vec2f center;
 
+        box.getCenter(&center);
         pos.set(center.x, center.y, 0.0f);
         self->mEmitter = fn_8013CC50(self->mLayer, &pos, 0x58, 1, 0, 0, 0, 1, 1.0f);
     }

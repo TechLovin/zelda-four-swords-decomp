@@ -1443,6 +1443,34 @@ extern "C" bool fn_800A76D4(J2DTevBlock1* self, u8 count) {
     return count <= 1;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800A7790(J2DTevBlock1* self, u32 index, const ResTIMG* img, JUTPalette* palette) {
+    if (index != 0 || img == NULL) {
+        return false;
+    }
+    if (self->mTexture[0] != NULL && self->mTexture[0]->mTexInfo != NULL) {
+        return false;
+    }
+    if (self->mTexture[0] == NULL) {
+        self->mTexture[0] = new JUTTexture(img, 0);
+        if (self->mTexture[0] == NULL) {
+            return false;
+        }
+        if (palette != NULL) {
+            fn_80092584(self->mTexture[0], img, palette);
+        }
+    } else if (palette == NULL) {
+        fn_800923D8(self->mTexture[0], img, 0);
+    } else {
+        fn_80092584(self->mTexture[0], img, palette);
+    }
+    self->mUndeleteFlag = (self->mUndeleteFlag & 0x80) | 1;
+    self->mPalette[0] = 0;
+    self->mTexNo[0] = 0xFFFF;
+    return true;
+}
+#pragma cplusplus reset
+
 /* J2DTevBlock1::insertTexture(u32, JUTTexture*) */
 extern "C" bool fn_800A78C4(J2DTevBlock1* self, u32 index, JUTTexture* texture) {
     if (self->mTexture[0] != NULL && self->mTexture[0]->mTexInfo != NULL) {
@@ -3909,6 +3937,36 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
         self->mBlendAlphaRatioEx[3] = ratio7;
         fn_800B407C(self, self->mMaterial->mTexGenNum);
     }
+}
+
+extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {
+    if (self->mMaterial == 0 || img == 0) {
+        return 0;
+    }
+
+    u32 texGenNum = self->mMaterial->mTexGenNum;
+    if (index > texGenNum) {
+        return 0;
+    }
+
+    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
+    u8 textureMax = stageNum > 8 ? 8 : stageNum;
+    if (index >= textureMax) {
+        return 0;
+    }
+
+    if (index < texGenNum) {
+        const ResTIMG* oldImg = self->getTexture(index)->mTexInfo;
+        u8 tlutName = 0;
+
+        if (img->indexTexture != 0) {
+            tlutName = self->getUsableTlut(index);
+        }
+        fn_800923D8(self->getTexture(index), img, tlutName);
+        return oldImg;
+    }
+    self->append(img, 1.0f);
+    return 0;
 }
 
 /* J2DPictureEx::changeTexture(const char*, u8) */

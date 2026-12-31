@@ -45,3 +45,7 @@ void fn_80097040(void) {
 
 }
 
+void fn_80097044(void) {
+
+}
+

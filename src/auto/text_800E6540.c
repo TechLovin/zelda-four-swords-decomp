@@ -892,6 +892,21 @@ void fn_800E7F14(Mtx dst, f32 sin, f32 cos) {
     dst[2][3] = 0.0f;
 }
 
+void fn_800E7F54(Mtx dst, f32 sin, f32 cos) {
+    dst[0][0] = cos;
+    dst[0][1] = -sin;
+    dst[0][2] = 0.0f;
+    dst[0][3] = 0.0f;
+    dst[1][0] = sin;
+    dst[1][1] = cos;
+    dst[1][2] = 0.0f;
+    dst[1][3] = 0.0f;
+    dst[2][0] = 0.0f;
+    dst[2][1] = 0.0f;
+    dst[2][2] = 1.0f;
+    dst[2][3] = 0.0f;
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }

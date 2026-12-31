@@ -25,7 +25,8 @@ typedef struct {
     /* 0x18 */ UnkActor* mActor;
 } UnkStruct_8021775C;
 
-extern f32 lbl_80539D44[]; // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern const f32 lbl_8053FC38; // 1.0f
 
 u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
@@ -59,9 +60,9 @@ void fn_8021775C(UnkStruct_8021775C* self, f32 steps) {
 
     Vec3f_copy(&pos, &self->mActor->unk_0x60C);
     Vec3f_copy(&target, &self->mActor->unk_0x600);
-    pos.x = approach(pos.x, target.x, steps);
-    pos.y = approach(pos.y, target.y, steps);
-    pos.z = approach(pos.z, target.z, steps);
+    stepToward(&pos.x, target.x, steps);
+    stepToward(&pos.y, target.y, steps);
+    stepToward(&pos.z, target.z, steps);
     fn_8013CB44(self->mEmitter1, &pos, 1, 1, 1);
     fn_8013CB44(self->mEmitter2, &pos, 1, 1, 1);
 }

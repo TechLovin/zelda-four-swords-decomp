@@ -80,7 +80,9 @@ typedef struct JASTrack {
     /* 0x240 */ s32 unk_0x240;
     /* 0x244 */ u8 unk_0x244_0 : 1;
     /* 0x244 */ u8 mPaused : 1;
-    /* 0x244 */ u8 unk_0x244_2 : 3;
+    /* 0x244 */ u8 unk_0x244_2 : 1;
+    /* 0x244 */ u8 mAutoDelete : 1; /* the parent deletes it when it's closed */
+    /* 0x244 */ u8 unk_0x244_4 : 1;
     /* 0x244 */ u8 mTempoChanged : 1;
     /* 0x244 */ u8 unk_0x244_6 : 1;
     /* 0x244 */ u8 unk_0x244_7 : 1;

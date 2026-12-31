@@ -140,3 +140,7 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
+u32 fn_8007ECCC(JKRDvdFile* self) {
+    return self->mFileInfo.length;
+}
+

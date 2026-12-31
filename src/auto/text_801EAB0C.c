@@ -6,3 +6,13 @@ typedef struct UnkStruct_801EAB0C {
     /* 0x04 */ u8 unk_0x04[16];
     /* 0x14 */ s32 unk_0x14[16];
 } UnkStruct_801EAB0C;
+
+BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
+    BOOL result = FALSE;
+
+    if (index >= 0 && index < 4 && arg0->unk_0x00[index] == 0) {
+        arg0->unk_0x00[index] = 24;
+        result = TRUE;
+    }
+    return result;
+}

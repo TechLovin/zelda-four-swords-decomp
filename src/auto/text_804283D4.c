@@ -438,6 +438,10 @@ THPAudioDecode* fn_8042ADC0(THPAudioDecode* self) {
     return self;
 }
 
+s32 fn_8042AF54(s32** arg0) {
+    return **arg0;
+}
+
 void fn_8042AF60(MovieOpenThread* self) {
     if (self->mThreadCreated) {
         OSCancelThread(&self->mThread);

@@ -166,6 +166,10 @@ s32 fn_8007EB7C(JKRDvdFile* self, void* addr, s32 length, s32 offset) {
     return result;
 }
 
+s32 fn_8007EC40(void) {
+    return -1;
+}
+
 s32 fn_8007EC48(JKRDvdFile* self) {
     OSMessage message;
 

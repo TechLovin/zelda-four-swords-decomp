@@ -36,8 +36,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-#pragma push
-#pragma optimization_level 2
 void fn_80362B74(UnkActor_80362B74* self) {
     Vec3f pos;
     s32 i;

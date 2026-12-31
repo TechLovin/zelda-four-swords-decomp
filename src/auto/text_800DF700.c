@@ -213,7 +213,13 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x14 */ void* mpColorChanInfo;
     /* 0x18 */ u8* mpTexGenNum;
     /* 0x1C */ J3DTexCoordInfo* mpTexCoordInfo;
-    /* 0x20 */ u8 unk_0x20[0x3C];
+    /* 0x20 */ u8 unk_0x20[0x1C];
+    /* 0x3C */ GXColor* mpTevKColor;
+    /* 0x40 */ u8* mpTevStageNum;
+    /* 0x44 */ struct J3DTevStageInfo* mpTevStageInfo;
+    /* 0x48 */ void* unk_0x48;
+    /* 0x4C */ struct J3DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
+    /* 0x50 */ u8 unk_0x50[0xC];
     /* 0x5C */ J3DZModeInfo* mpZModeInfo;
     /* 0x60 */ u8* mpZCompLoc;
     /* 0x64 */ u8* mpDither;
@@ -376,8 +382,10 @@ extern "C" u8 fn_800E1220(J3DMaterialFactory_v21* factory, s32 idx) {
     return 1;
 }
 
+#pragma cplusplus on
 extern "C" J3DNBTScale fn_800E1258(J3DMaterialFactory_v21* factory, s32 idx) {
-    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
     J3DNBTScale defaultScale = lbl_8046353C;
 
     if (initData->mNBTScaleIdx != 0xFFFF) {

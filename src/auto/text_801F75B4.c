@@ -31,6 +31,15 @@ typedef struct UnkManager_801F75B4 {
     /* 0x1008 */ s32 mCount;
 } UnkManager_801F75B4;
 
+typedef struct UnkRect_801F75B4 {
+    /* 0x0 */ Vec2f mMin;
+    /* 0x8 */ Vec2f mMax;
+
+    bool isInside(const Vec2f& pos) const {
+        return pos.x >= mMin.x && pos.y >= mMin.y && pos.x < mMax.x && pos.y < mMax.y;
+    }
+} UnkRect_801F75B4;
+
 static inline s32 getCount(const UnkManager_801F75B4* self) { return self->mCount; }
 static inline UnkActor_801F75B4* getActor(const UnkManager_801F75B4* self, s32 index) { return self->mActors[index]; }
 static inline void setActive(UnkActor_801F75B4* actor, bool active) { actor->unk_0x11C = active; }

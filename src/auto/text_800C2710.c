@@ -109,10 +109,12 @@ typedef struct J3DPEBlockFogOff {
 } J3DPEBlockFogOff;
 
 /* fn_800DF014 returns its type, 'CLON' */
+#pragma cplusplus on
 typedef struct J3DColorBlockLightOn {
     /* 0x0 */ void* vtable;
-    /* 0x4 */ GXColor mMatColor[2];
+    /* 0x4 */ J3DGXColor mMatColor[2];
 } J3DColorBlockLightOn;
+#pragma cplusplus reset
 
 extern const GXColor lbl_8053BC70;
 

@@ -505,6 +505,16 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     return self;
 }
 
+extern "C" void* fn_800848BC(JKRMemArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
+    if (fileEntry->data == 0) {
+        fileEntry->data = self->mArchiveData + fileEntry->dataOffset;
+    }
+    if (resourceSize != 0) {
+        *resourceSize = fileEntry->dataSize;
+    }
+    return fileEntry->data;
+}
+
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRSolidHeap* heap;
     u32 alignedSize;

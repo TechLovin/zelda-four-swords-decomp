@@ -11,3 +11,10 @@ typedef struct UnkStruct_8027CB24 {
 } UnkStruct_8027CB24;
 
 extern const f32 lbl_8054028C;
+
+void fn_8027CB24(UnkStruct_8027CB24* self) {
+    if (self->unk_0x1244 != 0xF) {
+        self->unk_0x10 = lbl_8054028C;
+    }
+    self->unk_0x436 = 0;
+}

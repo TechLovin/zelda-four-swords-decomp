@@ -182,13 +182,6 @@ static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 
-/* the number of units that hold size bytes */
-static inline u32 getUnitCountOf(u32 size, u32 unitSize) {
-    u32 roundUp = unitSize - 1;
-
-    return (size + roundUp) / unitSize;
-}
-
 /* marks a run of units as used */
 static inline void markUnits(JKRUnitHeap* self, s32 index, u32 count) {
     u8* bitmap = (u8*)self->mBitmap + index / 8;
@@ -2033,7 +2026,7 @@ extern "C" void fn_80088E64(JUTConsoleManager* self, JUTConsole* console) {
         fn_80088BE4(self, self->mDirectConsole);
     }
     if (console != 0) {
-        self->removeConsole(console);
+        fn_80088C54(self, console);
     }
     self->mDirectConsole = console;
 }
@@ -2161,6 +2154,36 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
 void fn_8008927C(JUTDbPrint* self) {
     fn_800892B4(self, 0, 0, JUTVideo_getFbWidth(lbl_8053A980), JUTVideo_getEfbHeight(lbl_8053A980));
 }
+
+#pragma cplusplus on
+extern "C" void fn_800892B4(JUTDbPrint* self, int x, int y, int width, int height) {
+    JUTDbPrintEntry* entry = self->mFirst;
+    JUTDbPrintEntry** prev = &self->mFirst;
+
+    if (self->mFont != 0 && entry != 0) {
+        J2DStackOrthoGraph graph(x, y, width, height, -1.0f, 1.0f);
+
+        graph.setPort();
+        self->mFont->setGX();
+        fn_8008CCB8(self->mFont, self->mColor);
+        while (entry != 0) {
+            if (self->mVisible) {
+                fn_80089428(self, entry->mX, entry->mY, entry->mLength, entry->mString);
+            }
+            if (--entry->mDuration <= 0) {
+                JUTDbPrintEntry* next = entry->mNext;
+
+                fn_800838F4(entry, self->mHeap);
+                *prev = next;
+                entry = next;
+            } else {
+                prev = &entry->mNext;
+                entry = entry->mNext;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80089428(JUTDbPrint* self, int x, int y, int length, const char* string) {

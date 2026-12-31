@@ -3082,6 +3082,16 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
     }
 }
 
+extern "C" J2DGXColorS10 fn_800B10D4(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    GXColorS10 defaultColor = {0, 0, 0, 0};
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevColorIdx[no] != 0xFFFF) {
+        return J2DGXColorS10(factory->mpTevColor[initData->mTevColorIdx[no]]);
+    }
+    return J2DGXColorS10(defaultColor);
+}
+
 extern "C" JUTColor fn_800B116C(J2DMaterialFactory* factory, s32 idx, s32 no) {
     JUTColor defaultColor((J2DGXColor){0xFF, 0xFF, 0xFF, 0xFF});
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
@@ -4479,6 +4489,15 @@ void fn_800BAEB8(J3DSys* self) {
     fn_8005E8B8(0);
     fn_8005C46C(GX_CULL_BACK);
     fn_8005C4B0(0);
+}
+
+void fn_800BAF04(J3DSys* self) {
+    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    fn_8005D404(5, 0, 0, 1, 0, 0, 2); /* GX_COLOR1A1 */
+    fn_8005D1E8(4, lbl_80539DB8);
+    fn_8005D1E8(5, lbl_80539DB8);
+    fn_8005D2D8(4, lbl_80539DBC);
+    fn_8005D2D8(5, lbl_80539DBC);
 }
 
 void fn_800BB5EC(void) {

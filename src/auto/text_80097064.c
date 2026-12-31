@@ -492,6 +492,10 @@ extern "C" bool fn_8009794C(J2DPicture* self, const char* name, f32 blend) {
     return self->insert(name, self->mTextureNum, blend);
 }
 
+extern "C" bool fn_8009797C(J2DPicture* self, const char* name, u8 index, f32 blend) {
+    return self->insert(name, 0, index, blend);
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009A6D0(void) {

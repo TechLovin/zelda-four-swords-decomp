@@ -17,3 +17,11 @@ typedef struct UnkActor {
 
 void fn_8024F0E8(UnkActor* actor, s32 arg1);
 
+void fn_802938B8(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x458 = 0;
+    actor->unk_0x3FD = 1;
+    if (actor->unk_0xCF4 != 0x1D) {
+        fn_8024F0E8(actor, 0x2000C);
+    }
+}

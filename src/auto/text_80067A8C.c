@@ -421,6 +421,20 @@ void fn_80078528(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 1;
 }
 
+extern u8 lbl_80498A10[];
+HandlerTable* dtor_800788C0(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80498A10;
+        if (self != NULL) {
+            self->vtable = lbl_80498AB8;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80078AA4(void) {
 
 }

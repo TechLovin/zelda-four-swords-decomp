@@ -13,20 +13,6 @@ typedef struct OSMutex {
 void fn_80043568(OSMutex* mutex); /* OSLockMutex */
 void fn_80043644(OSMutex* mutex); /* OSUnlockMutex */
 
-/* JSystem's scoped lock: the constructor locks, the destructor unlocks. */
-typedef struct JASMutexLock {
-    /* 0x00 */ OSMutex* mMutex;
-} JASMutexLock;
-
-static inline void JASMutexLock_ct(JASMutexLock* self, OSMutex* mutex) {
-    self->mMutex = mutex;
-    fn_80043568(self->mMutex);
-}
-
-static inline void JASMutexLock_dt(JASMutexLock* self) {
-    fn_80043644(self->mMutex);
-}
-
 typedef struct JASHeap {
     /* 0x00 */ u8 unk_0x00[0x38];
     /* 0x38 */ u8* mBase;

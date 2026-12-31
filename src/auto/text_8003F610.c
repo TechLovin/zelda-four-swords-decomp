@@ -1,6 +1,13 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
 
+// Dolphin SDK OS.c
+typedef u8 __OSException;
+typedef struct OSContext OSContext;
+typedef void (*__OSExceptionHandler)(__OSException exception, OSContext* context);
+
+extern __OSExceptionHandler* OSExceptionTable_8053A3F4;
+
 // Dolphin SDK OSAlloc.c (0x80040A58-0x80040C6C)
 #define ALIGNMENT 32
 #define HEADERSIZE 32
@@ -255,6 +262,44 @@ BOOL fn_8004377C(OSMutex* mutex) {
 
 void fn_80043838(OSCond* cond) {
     OSInitThreadQueue(&cond->queue);
+}
+
+void fn_80043858(OSCond* cond, OSMutex* mutex) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = fn_80045214();
+    s32 count;
+
+    if (mutex->thread == currentThread) {
+        OSMutex* next;
+        OSMutex* prev;
+
+        count = mutex->count;
+        mutex->count = 0;
+        next = mutex->link.next;
+        prev = mutex->link.prev;
+        if (next == NULL) {
+            currentThread->queueMutex.tail = prev;
+        } else {
+            next->link.prev = prev;
+        }
+        if (prev == NULL) {
+            currentThread->queueMutex.head = next;
+        } else {
+            prev->link.next = next;
+        }
+        mutex->thread = NULL;
+        if (currentThread->priority < currentThread->base) {
+            currentThread->priority = fn_8004533C(currentThread);
+        }
+
+        OSDisableScheduler();
+        fn_80046228(&mutex->queue);
+        OSEnableScheduler();
+        fn_8004613C(&cond->queue);
+        fn_80043568(mutex);
+        mutex->count = count;
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_800450A8(void) {

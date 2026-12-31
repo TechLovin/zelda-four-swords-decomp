@@ -2,6 +2,8 @@
 #include "common.h"
 #include "stdarg.h"
 
+#pragma readonly_strings on
+
 // Dolphin SDK OS.c
 typedef u8 __OSException;
 typedef struct OSContext OSContext;

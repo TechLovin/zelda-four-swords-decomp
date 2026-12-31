@@ -1242,15 +1242,28 @@ typedef struct J3DAnmKeyTableBase {
 /* Cubic between two keys: (time, value, tangent) */
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
                                           f32 tangent1) {
-    f32 elapsed = frame - time0;
-    f32 t = elapsed / (time1 - time0);
-    f32 t2 = t * t;
-    f32 doubleT = t + t;
-    f32 t2MinusT = t2 - t;
-    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
-    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
+    f32 slope;
+    f32 value;
+    f32 t2MinusT;
+    f32 t2;
+    f32 t;
+    f32 delta;
+    f32 elapsed;
 
-    return value - elapsed * slope;
+    elapsed = frame - time0;
+    delta = time1 - time0;
+    t = elapsed / delta;
+    t2 = t * t;
+    slope = t + t;
+    t2MinusT = t2 - t;
+    delta = value0 - value1;
+    value = slope * t2MinusT - t2;
+    slope = tangent0 * t2MinusT + tangent0;
+    value = value * delta + value0;
+    slope = tangent1 * t2MinusT + slope;
+    slope = t * tangent0 - slope;
+    slope = value - elapsed * slope;
+    return slope;
 }
 
 /* The same cubic for s16 keys */
@@ -1272,6 +1285,49 @@ static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s1
 #pragma cplusplus on
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
     self->calcTransform(self->mFrame, index, info);
+}
+
+extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32 frame) {
+    u32 count;
+    u32 half;
+    u32 index;
+
+    if (frame < data[0]) {
+        return data[1];
+    }
+    if (table->mType == 0) {
+        count = table->mMaxFrame;
+        if (data[(count - 1) * 3] <= frame) {
+            return data[(count - 1) * 3 + 1];
+        }
+        while (count > 1) {
+            half = count >> 1;
+            index = half * 3;
+            if (frame >= data[index]) {
+                data += index;
+                count -= half;
+            } else {
+                count = half;
+            }
+        }
+        return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[2], &data[3], &data[4], &data[5]);
+    } else {
+        count = table->mMaxFrame;
+        if (data[(count - 1) * 4] <= frame) {
+            return data[(count - 1) * 4 + 1];
+        }
+        while (count > 1) {
+            half = count >> 1;
+            index = half * 4;
+            if (frame >= data[index]) {
+                data += index;
+                count -= half;
+            } else {
+                count = half;
+            }
+        }
+        return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[3], &data[4], &data[5], &data[6]);
+    }
 }
 
 /* J3DGetKeyFrameInterpolation<f32> */

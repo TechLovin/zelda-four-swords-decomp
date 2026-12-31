@@ -150,6 +150,13 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
+void fn_80028974(JASGenericMemPool* self) {
+    self->mFreeList = NULL;
+    self->mFreeCount = 0;
+    self->mTotalCount = 0;
+    self->mUsedMax = 0;
+}
+
 void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
     JASMemChunk* chunk = self->mFreeList;
 

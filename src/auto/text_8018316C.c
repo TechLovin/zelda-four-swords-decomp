@@ -25,3 +25,7 @@ UnkActorList* fn_80212AC0(void);
 void fn_80212AF0(UnkActorList* self, Vec3f* position);
 void fn_801F5790(UnkActor* self);
 
+void fn_8018316C(UnkActor* self) {
+    fn_80212AF0(fn_80212AC0(), &self->mPosition);
+    fn_801F5790(self);
+}

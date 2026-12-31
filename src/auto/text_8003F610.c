@@ -2601,6 +2601,16 @@ BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags) {
     return TRUE;
 }
 
+// Dolphin SDK OSMemory.c
+#define OSGetPhysicalMemSize() (*(u32*)OSPhysicalToCached(0x0028))
+#define OSGetConsoleSimulatedMemSize() (*(u32*)OSPhysicalToCached(0x00F0))
+
+extern OSResetFunctionInfo ResetFunctionInfo_80495FD8;
+extern void OSRegisterResetFunction(OSResetFunctionInfo* info);
+extern void Config24MB(void);
+extern void Config48MB(void);
+extern void RealMode(void (*config)(void));
+
 BOOL fn_80043194(BOOL final) {
     volatile u16* regs = (volatile u16*)0xCC004000;
 
@@ -2924,6 +2934,31 @@ void fn_80044494(s32 chan, OSContext* context) {
     if (Scb_804B4DC0.sync) {
         Scb_804B4DC0.offset = 0x40;
     }
+}
+
+extern void fn_80044494(s32 chan, OSContext* context);
+BOOL fn_800444F4(void* buffer, u32 offset, u32 size) {
+    BOOL err;
+    u32 cmd;
+
+    if (!EXILock(0, 1, fn_80044494)) {
+        return FALSE;
+    }
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return FALSE;
+    }
+
+    offset <<= 6;
+    cmd = 0xA0000000 | (offset + 0x100);
+    err = FALSE;
+    err |= !EXIImm(0, &cmd, 4, 1, NULL);
+    err |= !EXISync(0);
+    err |= !fn_80071F64(0, buffer, size, 1);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+
+    return !err;
 }
 
 OSSram* __OSLockSram(void) {
@@ -6325,6 +6360,82 @@ error:
     fn_800532CC(card, result);
     callback(chan, result);
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80058124(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback) {
+    CARDControl* card;
+    s32 result;
+    CARDDir* dir;
+    CARDDir* ent;
+
+    result = fn_80057A90(fileInfo, length, offset, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    if ((offset & (card->sectorSize - 1)) != 0 || (length & (card->sectorSize - 1)) != 0) {
+        return fn_800532CC(card, CARD_RESULT_FATAL_ERROR);
+    }
+
+    dir = fn_80054DB0(card);
+    ent = &dir[fileInfo->fileNo];
+    result = fn_80057360(card, ent);
+    if (result < 0) {
+        return fn_800532CC(card, result);
+    }
+
+    fn_80040F90(buf, length);
+    card->apiCallback = callback ? callback : fn_800522B4;
+    card->buffer = buf;
+    result = fn_80053048(fileInfo->chan, card->sectorSize * (u32)fileInfo->iBlock, fn_80058074);
+    if (result < 0) {
+        fn_800532CC(card, result);
+    }
+    return result;
+}
+
+extern void fn_80058280(CARDDir* ent, CARDStat* stat);
+#pragma dont_inline on
+s32 fn_80058478(s32 chan, s32 fileNo, CARDStat* stat) {
+    CARDControl* card;
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 result;
+
+    if (fileNo < 0 || CARD_MAX_FILE <= fileNo) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    dir = (CARDDir*)fn_80054DB0(card);
+    ent = &dir[fileNo];
+    result = fn_80057494(card, ent);
+    if (result >= 0) {
+        memcpy(stat->gameName, ent->gameName, sizeof(stat->gameName));
+        memcpy(stat->company, ent->company, sizeof(stat->company));
+        stat->length = (u32)ent->length * card->sectorSize;
+        memcpy(stat->fileName, ent->fileName, CARD_FILENAME_MAX);
+        stat->time = ent->time;
+
+        stat->bannerFormat = ent->bannerFormat;
+        stat->iconAddr = ent->iconAddr;
+        stat->iconFormat = ent->iconFormat;
+        stat->iconSpeed = ent->iconSpeed;
+        stat->commentAddr = ent->commentAddr;
+
+        fn_80058280(ent, stat);
+    }
+    return fn_800532CC(card, result);
+}
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 s32 fn_80058748(s32 chan, u64* serialNo) {
     CARDControl* card;

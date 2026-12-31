@@ -50,6 +50,8 @@ public:
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual u8 unkVirtual_0x34();
 
+    void setActive(u8 active) { unk_0x11C = active; }
+
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;

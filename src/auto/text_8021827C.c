@@ -57,5 +57,32 @@ static inline const UnkBox* getLayerBox(s32 layer) {
 }
 
 static inline u8 isInsideX(const UnkBox* box, f32 left, f32 right) {
-    return box->left < left && right < box->right;
+    u8 isInside = FALSE;
+
+    if (box->left < left && right < box->right) {
+        isInside = TRUE;
+    }
+    return isInside;
+}
+
+void fn_8021827C(UnkActor* self) {
+    if (self->unk_0x248 != 0) {
+        const UnkBox* box = getLayerBox(self->mLayer);
+
+        if (box->top < self->mPos.y && self->mPos.y < box->bottom) {
+            f32 right = self->mPos.x;
+            f32 left = right;
+
+            if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
+                left += self->unk_0x060.left;
+                right += self->unk_0x060.right;
+            }
+            if (isInsideX(box, left, right)) {
+                Vec3f pos;
+
+                fn_801CE010(self, &pos);
+                fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+            }
+        }
+    }
 }

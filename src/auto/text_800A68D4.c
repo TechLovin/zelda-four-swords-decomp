@@ -1317,6 +1317,10 @@ void fn_800AE7C0(J2DTevBlock4* self, u32 index, u8 sel) {
     self->mTevKAlphaSel[index] = sel;
 }
 
+u8 fn_800AE7CC(J2DTevBlock4* self, u32 index) {
+    return self->mTevKAlphaSel[index];
+}
+
 void fn_800AE7D8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x3E) = arg1;
 }

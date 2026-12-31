@@ -361,7 +361,7 @@ struct TNodeLinkList {
         Insert(pos, node);
     }
 
-    void Remove_if(const TPRIsEqual_pointer& predicate, TNodeLinkList& removed) {
+    void Remove_if(TPRIsEqual_pointer predicate, TNodeLinkList& removed) {
         iterator iter = begin();
 
         while (!Iterator_isEnd_(iter)) {

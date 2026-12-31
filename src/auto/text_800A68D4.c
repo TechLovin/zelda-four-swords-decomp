@@ -782,7 +782,9 @@ extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A048;
         for (s32 i = 0; i < 8; i++) {
-            delete self->mTexMtx[i];
+            if (self->mTexMtx[i] != NULL) {
+                dtor_80084580(self->mTexMtx[i]);
+            }
         }
         if (flag > 0) {
             dtor_80084580(self);

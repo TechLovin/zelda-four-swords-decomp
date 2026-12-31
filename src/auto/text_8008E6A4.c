@@ -363,6 +363,13 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
     return object;
 }
 
+const char* fn_8008EA8C(const JUTNameTab* self, u16 index) {
+    if (index < self->mNameNum) {
+        return ResNTAB_getName(self->mNameTable, index);
+    }
+    return NULL;
+}
+
 extern u8 lbl_804994B0[];
 void* fn_8008EAEC(void* self, s16 flag) {
     if (self != NULL) {

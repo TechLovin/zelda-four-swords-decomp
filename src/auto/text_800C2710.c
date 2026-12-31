@@ -3778,6 +3778,19 @@ extern "C" void* fn_800CECB4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" J3DAnmFullLoader* fn_800CF314(J3DAnmFullLoader* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AE24;
+        if (self != NULL) {
+            self->vtable = lbl_8049AE38;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049AE10;

@@ -483,6 +483,14 @@ s32 fn_8009A6D0(void) {
     return 0x12;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8009A830(J2DPicture* self, f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90) {
+    if (index < self->mTextureNum && self->mTexture[index] != 0) {
+        self->draw(x, y, self->mTexture[index]->getWidth(), self->mTexture[index]->getHeight(), mirrorX, mirrorY, rotate90);
+    }
+}
+#pragma cplusplus reset
+
 u8 fn_8009AA18(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x110);
 }

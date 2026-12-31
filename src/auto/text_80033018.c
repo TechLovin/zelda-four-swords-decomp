@@ -104,3 +104,7 @@ void fn_800334F4(JASSeqCtrl* ctrl, u32 mask) {
     ctrl->unk_0x4E |= mask;
 }
 
+void fn_80033504(JASSeqCtrl* ctrl, u32 mask) {
+    ctrl->unk_0x4E &= ~mask;
+}
+

@@ -290,6 +290,42 @@ s32 fn_80093E14(void) {
     return 1;
 }
 
+#pragma cplusplus on
+/* J2DGrafContext::scissor */
+extern "C" void fn_80094424(J2DGrafContext* __restrict self, const TBox2* __restrict bounds) {
+    self->mScissorBounds = *bounds;
+}
+
+/* J2DGrafContext::place */
+extern "C" void fn_80094448(J2DGrafContext* __restrict self, const TBox2* __restrict bounds) {
+    self->mBounds = *bounds;
+    self->mScissorBounds = *bounds;
+}
+
+/* J2DGrafContext::setLineWidth */
+extern "C" void fn_80094598(J2DGrafContext* self, u8 width) {
+    self->mLineWidth = width;
+    fn_8005C3A4(self->mLineWidth, 0);
+}
+
+/* J2DGrafContext::fillBox */
+extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
+    fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
+    fn_8005FDF4(self->mPosMtx, 0);
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+    GXPosition3f32(box.i.x, box.i.y, 0.0f);
+    GXColor1u32(self->mColorTL);
+    GXPosition3f32(box.f.x, box.i.y, 0.0f);
+    GXColor1u32(self->mColorTR);
+    GXPosition3f32(box.f.x, box.f.y, 0.0f);
+    GXColor1u32(self->mColorBL);
+    GXPosition3f32(box.i.x, box.f.y, 0.0f);
+    GXColor1u32(self->mColorBR);
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+#pragma cplusplus reset
+
 s32 fn_800948D4(void) {
     return 0;
 }

@@ -1386,6 +1386,22 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800A85EC(J2DTevBlock2* self, u8 num) {
+    for (u8 i = 0; i < num; i++) {
+        if (i >= 2) {
+            return false;
+        }
+        if (self->mTexture[i] == NULL) {
+            self->mTexture[i] = new JUTTexture();
+            if (self->mTexture[i] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << i;
+        }
+    }
+    return true;
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" bool fn_800A8D1C(J2DTevBlock2* self, u32 index, JUTTexture* texture) {

@@ -685,6 +685,8 @@ void fn_8005FDF4(const Mtx mtx, u32 id);                               /* GXLoad
 void fn_8009614C(J2DPane* self, const TBox2& bounds);                  /* J2DPane::clip */
 void* fn_800A0420(void* self, s16 flag);                               /* J2DWindow::~J2DWindow */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
+void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */
+extern void* lbl_80499948[]; /* J2DWindow vtable */
 extern void* lbl_80499A18[]; /* J2DWindowEx vtable */
 }
 

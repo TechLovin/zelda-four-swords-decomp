@@ -306,6 +306,48 @@ J3DIndTexMtx* fn_800BE7B4(J3DIndTexMtx* self, s16 shouldDelete);
 J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self);
 J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self);
 
+typedef struct GXColor {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+} GXColor; // size 0x4
+
+typedef struct Vec {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+} Vec; // size 0xC
+
+typedef struct J3DLightInfo {
+    /* 0x00 */ Vec mLightPosition;
+    /* 0x0C */ Vec mLightDirection;
+    /* 0x18 */ GXColor mColor;
+    /* 0x1C */ Vec mCosAtten;
+    /* 0x28 */ Vec mDistAtten;
+} J3DLightInfo; // size 0x34
+
+typedef struct GDLObj {
+    /* 0x0 */ u8* start;
+    /* 0x4 */ u32 length;
+    /* 0x8 */ u8* ptr;
+    /* 0xC */ u8* top;
+} GDLObj;
+
+extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
+
+void fn_800711D4(void);                                                          /* GDOverflowed */
+void fn_800D09BC(u32 light, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2);     /* J3DGDSetLightAttn */
+void fn_800D0CD4(u32 light, GXColor color);                                      /* J3DGDSetLightColor */
+void fn_800D0DE4(u32 light, f32 x, f32 y, f32 z);                                /* J3DGDSetLightPos */
+void fn_800D0FD0(u32 light, f32 x, f32 y, f32 z);                                /* J3DGDSetLightDir */
+
+static inline void GDOverflowCheck(u32 size) {
+    if (lbl_8053A760->ptr + size > lbl_8053A760->top) {
+        fn_800711D4();
+    }
+}
+
 static inline void J3DIndTevStage_setInfo(J3DIndTevStage* self, const J3DIndTevStageInfo* info) {
     self->mInfo = (self->mInfo & ~0x3) | info->mIndStage;
     self->mInfo = (self->mInfo & ~0xC) | (info->mIndFormat << 2);

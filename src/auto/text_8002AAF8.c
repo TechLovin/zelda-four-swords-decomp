@@ -109,6 +109,13 @@ extern "C" void fn_8002AD9C(JASChannel* self, u16 directRelease) {
     fn_8002C874(self->mDspChannel, self->mPriority >> 8);
     self->mStatus = 2;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002AE34(JASChannel* self, u32 index, const void* data) {
+    fn_8002D7BC(&self->mOscillators[index], data);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -333,6 +333,15 @@ struct TBox2 {
         i = pos;
         f.set(x1, y1);
     }
+    TBox2(const TBox2& other) {
+        i.set(other.i.x, other.i.y);
+        f.set(other.f.x, other.f.y);
+    }
+
+    void addPos(f32 x, f32 y) {
+        i.add(x, y);
+        f.add(x, y);
+    }
 
     f32 getWidth() const { return f.x - i.x; }
     f32 getHeight() const { return f.y - i.y; }

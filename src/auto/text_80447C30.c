@@ -63,16 +63,6 @@ public:
 
 class UnkKokkoScreen {
 public:
-    void createPanes() {
-        for (s32 i = 0; i < 4; i++) {
-            unk_0x08[i] = new UnkPane();
-            fn_80402F04(unk_0x08[i], mScreen->search(lbl_80490410[i][0][6]));
-
-            unk_0x18[i] = new UnkPane();
-            fn_80402F04(unk_0x18[i], mScreen->search(lbl_80490410[i][1][6]));
-        }
-    }
-
     /* 0x00 */ void** mVtable;
     /* 0x04 */ J2DScreen* mScreen;
     /* 0x08 */ UnkPane* unk_0x08[4];

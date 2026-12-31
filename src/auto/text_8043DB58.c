@@ -68,6 +68,18 @@ void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 void fn_80440928(f32 x, f32 y);
 
+u8 fn_8043DF24(f32 centerX, f32 centerY, f32 x, f32 y, f32 margin) {
+    f32 left = centerX - 94.0f - margin;
+    f32 top = centerY - 61.5f - margin;
+    f32 right = margin + (94.0f + centerX);
+    f32 bottom = margin + (61.5f + centerY);
+
+    if (x >= left && x <= right && y >= top && y <= bottom) {
+        return 0;
+    }
+    return 1;
+}
+
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos) {
     Vec3f screenPos;
 

@@ -164,6 +164,13 @@ void* fn_80030C30(void* self, s16 flag);
 char* fn_8006D9C0(char* dst, const char* src);
 u32 strlen(const char* str);
 
+JASWaveHandle* fn_80030DA8(JASSimpleWaveBank* self, u32 index) {
+    if (index >= self->mWaveTableSize) {
+        return NULL;
+    }
+    return &self->mWaveTable[index];
+}
+
 u8* fn_80030E60(u8* self, u32 index) {
     if (index != 0) {
         return NULL;

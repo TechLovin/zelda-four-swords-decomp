@@ -3449,7 +3449,6 @@ void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
         SetTimeoutAlarm(OSSecondsToTicks(10));
     }
 }
-#pragma dont_inline reset
 
 void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     u32 newOffset;

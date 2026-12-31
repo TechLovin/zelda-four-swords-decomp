@@ -37,11 +37,6 @@ u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern JSUPtrList lbl_8052E184;
 extern JSUPtrList lbl_8052E19C;
 
-/* x * (c[0] + c[1] * x + ... + c[5] * x^5) */
-static inline f32 evaluatePolynomial(f32 x, const f32* c) {
-    return x * (c[0] + x * (c[1] + x * (c[2] + x * (c[3] + x * (c[4] + x * c[5])))));
-}
-
 #pragma cplusplus on
 extern "C" {
 extern BOOL OSDisableInterrupts(void);
@@ -83,7 +78,6 @@ extern "C" f32 fn_80027D8C(f32 x) {
     s32 whole;
     s32 index = 0;
     f32 frac;
-    f32 poly;
     union {
         s32 i;
         f32 f;
@@ -105,13 +99,10 @@ extern "C" f32 fn_80027D8C(f32 x) {
         index = 1;
     }
     frac = x + offsets[index];
-    poly = coefficients[4] + frac * coefficients[5];
-    poly = coefficients[3] + frac * poly;
-    poly = coefficients[2] + frac * poly;
-    poly = coefficients[1] + frac * poly;
-    poly = coefficients[0] + frac * poly;
-    frac *= poly;
-    return scale.f * (0.75f * roots[index] + (0.25f + frac) * roots[index]);
+    frac *= coefficients[0] + frac * (coefficients[1] + frac * (coefficients[2] + frac * (coefficients[3] + frac * (coefficients[4] + frac * coefficients[5]))));
+    frac = (0.25f + frac) * roots[index];
+    frac += 0.75f * roots[index];
+    return scale.f * frac;
 }
 
 #pragma cplusplus reset

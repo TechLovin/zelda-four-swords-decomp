@@ -728,6 +728,9 @@ extern volatile BOOL StopAtNextInt_8053A4A0;
 extern DVDLowCallback Callback_8053A4A8;
 extern volatile s64 LastResetEnd_8053A4B0;
 extern volatile BOOL ResetOccurred_8053A4B8;
+extern volatile u32 lbl_8053A4A4;  // LastLength
+extern volatile s64 lbl_8053A4D8;  // LastReadIssued
+extern volatile BOOL lbl_8053A4E0; // LastCommandWasRead
 extern s64 __OSGetSystemTime(void);
 extern void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context);
 #define OSSecondsToTicks(sec) ((sec) * OS_TIMER_CLOCK)
@@ -4650,6 +4653,21 @@ void fn_8004D5E0(s16* x, s16* y) {
     fn_8004D3C4(hcount, vcount, x, y);
 }
 
+void fn_8004DA2C(PADStatus* status) {
+    int i;
+
+    for (i = 0; i < PAD_MAX_CONTROLLERS; i++, status++) {
+        if (status->err != PAD_ERR_NONE) {
+            continue;
+        }
+
+        fn_8004D770(&status->stickX, &status->stickY, lbl_8045D440.radStick, lbl_8045D440.minStick);
+        fn_8004D770(&status->substickX, &status->substickY, lbl_8045D440.radSubstick, lbl_8045D440.minSubstick);
+        ClampTrigger(&status->triggerLeft);
+        ClampTrigger(&status->triggerRight);
+    }
+}
+
 void fn_8004DCDC(s32 chan, u32 error, OSContext* context) {
     if (!(error & 0xF)) {
         fn_8004DB38(lbl_80539C7C);
@@ -4676,6 +4694,35 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
         lbl_8053A5D8 |= PAD_CHAN0_BIT >> lbl_80539C7C;
     }
     DoReset();
+}
+
+extern u32 lbl_8053A5D4; /* RecalibrateBits */
+BOOL fn_8004E3B0(u32 mask) {
+    BOOL enabled;
+    u32 disableBits;
+
+    enabled = OSDisableInterrupts();
+
+    mask |= lbl_8053A5E0;
+    lbl_8053A5E0 = 0;
+    mask &= ~(lbl_8053A5D8 | lbl_8053A5DC);
+    lbl_8053A5D0 |= mask;
+    disableBits = lbl_8053A5D0 & lbl_8053A5CC;
+    lbl_8053A5CC &= ~mask;
+    lbl_8053A5E4 &= ~mask;
+
+    if (lbl_80539C88 == PAD_SPEC_4) {
+        lbl_8053A5D4 |= mask;
+    }
+
+    fn_80074920(disableBits);
+
+    if (lbl_80539C7C == 32) {
+        DoReset();
+    }
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
 }
 
 void fn_8004EA24(s32 chan, u32 command) {

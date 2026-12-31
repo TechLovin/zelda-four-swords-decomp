@@ -73,3 +73,7 @@ void fn_800BFCAC(void) {
 
 }
 
+void fn_800BFD00(void) {
+
+}
+

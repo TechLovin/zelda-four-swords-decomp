@@ -58,6 +58,11 @@ u8 fn_8030A308(void* arg0, s32 arg1);
 s32 fn_8030AAF4(s32 arg0);
 void fn_8037A708(void* arg0);
 
+/* Same test as fn_80189DEC's file has out of line. */
+static inline BOOL isPlayerBitSet(s32 index) {
+    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
+}
+
 void fn_80021840(void);
 BOOL fn_80136320(UnkStruct_8053AAF8* self) {
     if (lbl_8053AAF8 != NULL) {

@@ -119,19 +119,6 @@ inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
     return fn_8008440C(size, heap, alignment);
 }
 
-inline JASAudioThread::JASAudioThread(s32 priority) {
-    fn_8008552C(this, lbl_8053A2C0, 0x1000, 0x10, priority);
-    JASGlobalInstance<JASAudioThread>& instance = *this;
-    lbl_8053A2A8 = instance.getInstance();
-    vtable = lbl_804918D0;
-    unk_0x84 = FALSE;
-    OSInitThreadQueue(&mThreadQueue);
-}
-
-static inline JASAudioThread* JASAudioThread_ct(JASAudioThread* self, s32 priority) {
-    return self;
-}
-
 static inline void JKRThread_setCurrentHeap(JKRThread* self, JKRHeap* heap) {
     self->mCurrentHeap = heap ? heap : lbl_8053A8AC;
 }
@@ -141,11 +128,8 @@ s32 fn_8002A66C(void* data);
 
 #pragma cplusplus on
 extern "C" void fn_8002A740(s32 priority) {
-    JASAudioThread* thread = (JASAudioThread*)fn_8008440C(sizeof(JASAudioThread), lbl_8053A2C0, 0);
+    JASAudioThread* thread = new (lbl_8053A2C0, 0) JASAudioThread(priority);
 
-    if (thread != NULL) {
-        thread = JASAudioThread_ct(thread, priority);
-    }
     JKRThread_setCurrentHeap(thread, lbl_8053A8A8);
     fn_80045D44(thread->mThreadRecord);
 }

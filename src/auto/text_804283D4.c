@@ -322,6 +322,10 @@ void fn_80429DF4(s16 x, s16 y, s16 z) {
     GXWGFifo.s16 = z;
 }
 
+void fn_8042A2A4(s32 dstCoord, s32 func, s32 srcParam, u32 mtx) {
+    fn_8005B6BC(dstCoord, func, srcParam, mtx, FALSE, GX_PTIDENTITY);
+}
+
 void fn_8042A3E4(THPAudioDecode* self) {
     if (self->mThreadCreated) {
         OSCancelThread(&self->mThread);

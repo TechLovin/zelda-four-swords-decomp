@@ -44,9 +44,51 @@ static inline const UnkBox* getLayerBox(s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
+}
+
+extern const f32 lbl_8053F73C; /* 200.0f */
+BOOL fn_801EE24C(UnkActor* self) {
+    s32 id = -1;
+
+    while (TRUE) {
+        UnkActor* warp;
+
+        id = fn_801F78F4(fn_801F856C(), 'WARP', id);
+        if (id < 0) {
+            break;
+        }
+        warp = fn_801F666C(fn_801F856C(), id);
+        if (warp != NULL && self->mLayer == warp->mLayer) {
+            u32 params = warp->mParams;
+
+            if ((params & 0xFF) == 8) {
+                Vec3f pos;
+                const UnkBox* box;
+                s32 layer = (params >> 24) & 7;
+
+                Vec3f_copy(&pos, &self->mPos);
+                if (layer != 0) {
+                    layer += 7;
+                }
+                box = getLayerBox(self->mLayer);
+                pos.x -= box->left;
+                box = getLayerBox(self->mLayer);
+                pos.y -= box->top;
+                box = getLayerBox(layer);
+                pos.x += box->left;
+                box = getLayerBox(layer);
+                pos.y += box->top;
+                pos.z = lbl_8053F73C;
+                Vec3f_copy(&self->mPos, &pos);
+                self->mLayer = layer;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
 }

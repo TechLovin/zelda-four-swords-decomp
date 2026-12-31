@@ -49,7 +49,9 @@ JASAudioThread* fn_8002917C(JASAudioThread* self, s32 priority, s32 msgCount, u3
 void fn_80043530(void* mutex);
 s32 fn_80045D44(void* thread);
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment);
 void dtor_80084580(void* ptr);
+void fn_800845A4(void* ptr);
 void fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086EDC(void* self, s16 flag);
 void fn_80086F44(JSUPtrList* self);

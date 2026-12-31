@@ -201,6 +201,8 @@ public:
     /* 0x20 */ virtual s32 getGrafType() const;
     /* 0x24 */ virtual void setLookat();
 
+    void setColor(struct TColor color);
+
     /* 0x04 */ TBox2 mBounds;
     /* 0x14 */ TBox2 mScissorBounds;
     /* 0x24 */ u32 mColorTL;

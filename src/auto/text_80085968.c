@@ -1856,6 +1856,37 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
 
+void fn_8008A220(u16 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK OSEnableScheduler();
+    s32 PPCMfmsr();
+    M2C_UNK fn_80041E08(void *);
+    M2C_UNK fn_80042F1C(M2C_UNK *, M2C_UNK *, M2C_UNK);
+    M2C_UNK fn_8004323C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_800457E0();
+    extern M2C_UNK lbl_80499390;
+    extern M2C_UNK lbl_804BA1B0;
+    extern s32 lbl_8053A918;
+    extern s32 lbl_8053A91C;
+    lbl_8053A918 = PPCMfmsr();
+    lbl_8053A91C = M2C_FIELD(arg1, s32 *, 0x194);
+    fn_80041E08(arg1);
+    OSSetErrorHandler(arg0, 0);
+    if (arg0 == 0xF) {
+        fn_8004323C(0, 0, 0, 3);
+        fn_8004323C(1, 0, 0, 3);
+        fn_8004323C(2, 0, 0, 3);
+        fn_8004323C(3, 0, 0, 3);
+    }
+    M2C_FIELD(&lbl_804BA1B0, s32 *, 0) = (s32) lbl_8053A904;
+    M2C_FIELD(&lbl_804BA1B0, u16 *, 4) = arg0;
+    M2C_FIELD(&lbl_804BA1B0, void **, 8) = arg1;
+    M2C_FIELD(&lbl_804BA1B0, s32 *, 0xC) = arg2;
+    M2C_FIELD(&lbl_804BA1B0, s32 *, 0x10) = arg3;
+    fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, 1);
+    OSEnableScheduler();
+    fn_800457E0();
+}
+
 #pragma cplusplus on
 extern "C" void fn_8008A4C4(u32 enableBits) {
     lbl_80539C10 = enableBits;

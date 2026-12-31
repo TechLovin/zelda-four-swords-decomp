@@ -36,3 +36,11 @@ void fn_8037AE00(void) {
     }
 }
 
+void fn_8037AE30(void* self) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        lbl_8053AF40->unk_0x13F = 1;
+    } else {
+        lbl_8053AF48->unk_0x54 = 1;
+    }
+}
+

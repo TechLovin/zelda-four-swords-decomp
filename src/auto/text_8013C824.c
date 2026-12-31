@@ -29,3 +29,7 @@ static inline void UnkColor_set(UnkColor* self, u8 r, u8 g, u8 b) {
     self->g = g;
     self->b = b;
 }
+
+UnkStruct_8053AB10_0x28* fn_8013C824(void) {
+    return lbl_8053AB10->unk_0x28;
+}

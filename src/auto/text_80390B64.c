@@ -41,6 +41,10 @@ typedef struct UnkStruct_80390B64 {
     /* 0x4C */ UnkSubStruct_80390B64* unk_0x4C; /* used in states 3-5 */
 } UnkStruct_80390B64;
 
+static inline u16 makeU16(u8 high, u8 low) {
+    return (high << 8) | low;
+}
+
 void fn_80390B64(UnkStruct_80390B64* self) {
     if (self->mState == 5) {
         UnkSubStruct_80390B64* sub = self->unk_0x4C;
@@ -91,6 +95,61 @@ s32 fn_80390C38(UnkStruct_80390B64* self) {
         return self->unk_0x48->unk_0x148;
     }
     return -1;
+}
+
+u16 fn_80390C6C(UnkStruct_80390B64* self) {
+    if (self->mState == 3) {
+        switch (self->unk_0x41) {
+            case 0:
+                self->unk_0x26 = self->unk_0x0C[1] | (self->unk_0x0C[0] << 8);
+                self->unk_0x41 = 1;
+                self->unk_0x10 = 2;
+                self->unk_0x14 = 0;
+                self->unk_0x43++;
+                self->unk_0x0C++;
+                self->unk_0x0C++;
+                break;
+            case 1:
+                if (self->unk_0x28 & 1) {
+                    self->unk_0x26 = 0xFFFC;
+                    self->unk_0x41 = 2;
+                    self->unk_0x43++;
+                    break;
+                }
+                self->unk_0x41 = 2;
+                /* fallthrough */
+            case 2:
+                self->unk_0x26 = self->unk_0x0C[1] | (self->unk_0x0C[0] << 8);
+                if (self->unk_0x26 == 0xFFF0) {
+                    self->unk_0x10 += 2;
+                    self->unk_0x14++;
+                    self->unk_0x0C++;
+                    self->unk_0x0C++;
+                } else if (self->unk_0x26 == 0xFFFE) {
+                    self->unk_0x41 = 3;
+                    self->unk_0x40 = self->unk_0x4C->unk_0x3AF;
+                } else {
+                    self->unk_0x10 += 2;
+                    self->unk_0x0C++;
+                    self->unk_0x0C++;
+                }
+                if (self->unk_0x10 >= self->unk_0x4C->unk_0x14->unk_0x2D0) {
+                    self->unk_0x41 = 3;
+                    self->unk_0x40 = self->unk_0x4C->unk_0x3AF;
+                }
+                self->unk_0x43++;
+                break;
+            case 3:
+                self->mState = 4;
+                self->unk_0x26 = 0xFFFE;
+                self->unk_0x41 = 0;
+                self->unk_0x43++;
+                break;
+        }
+    } else {
+        self->unk_0x26 = 0;
+    }
+    return self->unk_0x26;
 }
 
 s32 fn_80390E40(UnkStruct_80390B64* self, s32 arg1, u8 arg2) {

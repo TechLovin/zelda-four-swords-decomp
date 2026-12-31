@@ -371,6 +371,23 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
+s32 ddh_cc_peek(void) {
+    u8 buffer[DDH_BUFFER_SIZE];
+    s32 poll = fn_800705E8();
+
+    if (poll <= 0) {
+        return 0;
+    }
+
+    if (fn_800705F0(buffer, poll) == 0) {
+        fn_8006688C(&lbl_804B8E38, buffer, poll);
+    } else {
+        return -0x2719;
+    }
+
+    return poll;
+}
+
 s32 ddh_cc_write(const u8* data, s32 size) {
     s32 written;
     s32 remaining = size;
@@ -396,20 +413,19 @@ s32 ddh_cc_write(const u8* data, s32 size) {
     return 0;
 }
 
-s32 ddh_cc_read(void* data, s32 size) {
+s32 ddh_cc_read(void* data, u32 size) {
     u8 buffer[DDH_BUFFER_SIZE];
-    u32 expectedSize;
-    u32 result;
     s32 poll;
+    u32 result;
+    u32 expectedSize;
 
     result = 0;
-    expectedSize = size;
-
     if (!lbl_8053A708) {
         return DDH_ERR_NOT_INITIALIZED;
     }
 
-    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", expectedSize, expectedSize);
+    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", size, size);
+    expectedSize = size;
 
     while (fn_800669E4(&lbl_804B8E38) < expectedSize) {
         result = 0;

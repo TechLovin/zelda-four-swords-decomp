@@ -225,7 +225,7 @@ typedef struct J2DMaterial {
     /* 0x70 */ J2DTevBlock* mTevBlock;
     /* 0x74 */ J2DIndBlock* mIndBlock;
     /* 0x78 */ u8 unk_0x78[0x84 - 0x78];
-    /* 0x84 */ void* mAnmPointer;
+    /* 0x84 */ struct J2DMaterialAnmPointer* mAnmPointer;
 } J2DMaterial;
 
 typedef struct ResFONT ResFONT;

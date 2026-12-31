@@ -32,6 +32,13 @@ extern const f32 lbl_8053FF20; /* -16.0f */
 
 u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3); /* returns a mask of players */
 
+static inline void setBox(TBox2f* box, f32 x0, f32 y0, f32 x1, f32 y1) {
+    box->x0 = x0;
+    box->y0 = y0;
+    box->x1 = x1;
+    box->y1 = y1;
+}
+
 static inline void moveBox(TBox2f* box, f32 x, f32 y) {
     box->x0 += x;
     box->y0 += y;
@@ -46,39 +53,48 @@ u8 fn_802233A4(UnkActor* self) {
     f32 x1 = lbl_8053FF0C;
     f32 y1 = x1;
 
-    switch (self->mState) {
-        case 5:
-            x0 = lbl_8053FF10;
-            y0 = x0;
-            x1 = lbl_8053FF14;
-            y1 = x1;
-            switch (self->mDirection) {
-                case 0:
-                    x0 += lbl_8053FF18;
-                    y0 += lbl_8053FF1C;
-                    x1 += lbl_8053FF18;
-                    y1 += lbl_8053FF1C;
-                    break;
-                case 1:
-                    x0 += lbl_8053FF20;
-                    y0 += lbl_8053FF1C;
-                    x1 += lbl_8053FF20;
-                    y1 += lbl_8053FF1C;
-                    break;
-                case 2:
-                    x0 += lbl_8053FF1C;
-                    y0 += lbl_8053FF18;
-                    x1 += lbl_8053FF1C;
-                    y1 += lbl_8053FF18;
-                    break;
-                case 3:
-                    x0 += lbl_8053FF1C;
-                    y0 += lbl_8053FF20;
-                    x1 += lbl_8053FF1C;
-                    y1 += lbl_8053FF20;
-                    break;
-            }
-            break;
+    if (self->mState == 5) {
+        f32 x;
+        f32 y;
+
+        x0 = lbl_8053FF10;
+        y0 = x0;
+        x1 = lbl_8053FF14;
+        y1 = x1;
+        switch (self->mDirection) {
+            case 0:
+                x = lbl_8053FF18;
+                y = lbl_8053FF1C;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            case 1:
+                x = lbl_8053FF20;
+                y = lbl_8053FF1C;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            case 2:
+                x = lbl_8053FF1C;
+                y = lbl_8053FF18;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+            case 3:
+                x = lbl_8053FF1C;
+                y = lbl_8053FF20;
+                x0 += x;
+                y0 += y;
+                x1 += x;
+                y1 += y;
+                break;
+        }
     }
 
     if (x1 - x0 > lbl_8053FF1C && y1 - y0 > lbl_8053FF1C) {

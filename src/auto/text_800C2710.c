@@ -1650,11 +1650,19 @@ typedef struct J3DDrawMtxData {
 } J3DDrawMtxData; /* size = 0xC */
 
 #pragma cplusplus on
+typedef struct J3DModelHierarchy {
+    /* 0x0 */ u16 mType; /* 0: end, 0x12: shape */
+    /* 0x2 */ u16 mValue;
+} J3DModelHierarchy; /* size = 0x4 */
+
 typedef struct J3DJointTree {
     u16 getJointNum() const { return mJointNum; }
     J3DJoint* getJointNodePointer(u16 idx) const { return mJointNodePointer[idx]; }
+    const J3DModelHierarchy* getHierarchy() const { return mHierarchy; }
 
-    /* 0x00 */ u8 unk_0x00[0x18];
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ const J3DModelHierarchy* mHierarchy;
+    /* 0x08 */ u8 unk_0x08[0x10];
     /* 0x18 */ J3DJoint** mJointNodePointer;
     /* 0x1C */ u16 mJointNum;
     /* 0x1E */ u16 mWEvlpMtxNum;

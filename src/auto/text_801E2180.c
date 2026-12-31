@@ -6,11 +6,13 @@
 
 typedef struct UnkEntry_8050EC80 {
     /* 0x00 */ u8 unk_0x00[0xC];
-    /* 0x0C */ s32 unk_0x18; // never below 0
+    /* 0x0C */ s32 mValue; // never below 0
     /* 0x10 */ u8 unk_0x10[0xB0];
     /* 0xC0 */ u32 mChecksum;
     /* 0xC4 */ u32 mInverseChecksum;
 } UnkEntry_8050EC80; // size 0xC8
+
+#define unk_0x18 mValue
 
 typedef struct UnkStruct_8050EC80 {
     /* 0x00 */ u8 unk_0x00[0x10];

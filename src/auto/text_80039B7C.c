@@ -255,8 +255,6 @@ extern u32 lbl_804B4A80[3];       // arguments of the waiting command
 extern const char lbl_8045D3B0[]; // "Already inited prior DSP task\n"
 
 void OSReport(const char* msg, ...);
-void fn_80051FF4(DSPTaskInfo* task); // __DSP_boot_task
-
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
 extern const void* lbl_804953C0[]; /* JAUAudioArcInterpreter vtable */
 

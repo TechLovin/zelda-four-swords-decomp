@@ -49,12 +49,9 @@ s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_802ED140(UnkObject_80159AA0* self);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 static inline void JPABaseEmitter_stopCreateParticle(JPABaseEmitter* emitter) {
@@ -64,4 +61,45 @@ static inline void JPABaseEmitter_stopCreateParticle(JPABaseEmitter* emitter) {
 static inline void JPABaseEmitter_becomeInvalidEmitter(JPABaseEmitter* emitter) {
     emitter->mFlags |= 1;
     emitter->mMaxFrame = 1;
+}
+
+void fn_80159AA0(UnkActor_80159AA0* self) {
+    UnkObject_80159AA0* obj;
+    s32 id;
+
+    if (self->unk_0x2A8 != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x2A8);
+        JPABaseEmitter_stopCreateParticle(self->unk_0x2A8);
+        self->unk_0x2A8 = NULL;
+    }
+    if (self->unk_0x2AC != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x2AC);
+        JPABaseEmitter_stopCreateParticle(self->unk_0x2AC);
+        self->unk_0x2AC = NULL;
+    }
+    if (self->unk_0x2B0 != NULL) {
+        JPABaseEmitter_becomeInvalidEmitter(self->unk_0x2B0);
+        JPABaseEmitter_stopCreateParticle(self->unk_0x2B0);
+        self->unk_0x2B0 = NULL;
+    }
+    id = self->unk_0x260;
+    if (id != 0) {
+        obj = fn_801F666C(fn_801F856C(), id);
+        if (obj != NULL) {
+            fn_802ED140(obj);
+        }
+    }
+    self->unk_0x11C = 0;
+    id = self->unk_0x278;
+    if (id >= 0) {
+        obj = fn_801F666C(fn_801F856C(), id);
+        if (obj != NULL) {
+            obj->unk_0x11C = 0;
+        }
+        self->unk_0x278 = -1;
+    }
+    if (self->unk_0x294 >= 0) {
+        Vec3f_copy(&self->unk_0x27C, fn_8023E724(self->mPlayer));
+        fn_801F9484(fn_801F856C(), 'LSTI', self->mLayer, &self->unk_0x27C, self->unk_0x294 | (self->unk_0x298 << 22), -1, -1);
+    }
 }

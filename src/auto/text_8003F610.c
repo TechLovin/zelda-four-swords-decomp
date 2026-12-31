@@ -4252,6 +4252,7 @@ s32 fn_80050074(void) {
     return lbl_8053A63C;
 }
 
+#pragma dont_inline on
 void fn_8005007C(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
     u16 tmp;
@@ -4270,7 +4271,7 @@ void fn_8005007C(s16 interrupt, OSContext* context) {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
-
+#pragma dont_inline reset
 void fn_800500F4(void) {
     u16 tmp;
 
@@ -4293,6 +4294,16 @@ u32 fn_80051CB4(void) {
 
 u32 fn_80051CC4(void) {
     return (__DSPRegs[2] >> 15) & 1;
+}
+
+u32 fn_80051CD4(void) {
+    return (__DSPRegs[2] << 16) | __DSPRegs[3];
+}
+
+/* DSPSendMailToDSP */
+void fn_80051CEC(u32 mail) {
+    __DSPRegs[0] = mail >> 16;
+    __DSPRegs[1] = mail;
 }
 
 void fn_80051E04(char* str, ...) {

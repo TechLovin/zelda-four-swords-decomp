@@ -27,3 +27,12 @@ extern const f32 lbl_8053ED00;
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801BEDBC(UnkActor* self) {
+    if (self->unk_0x11C != 0 && !(self->mFlags & 0x2000)) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x1E, 0, -1, NULL, NULL, 1, lbl_8053ED00);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x1F, 0, 0, NULL, NULL, 1, lbl_8053ED00);
+        fn_801F0E34(self, 0x30061, 0);
+        self->mFlags |= 0x2000;
+    }
+}

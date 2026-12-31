@@ -1448,6 +1448,23 @@ JSUIosBase* fn_800B9EAC(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+extern u8 lbl_8049A2FC[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800B9F18(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049A2FC;
+        if (self != NULL) {
+            self->vtbl = lbl_80499B34;
+            if (self != NULL) {
+                self->vtbl = lbl_80499B5C;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
     if (self != NULL) {
         self->base.base.vtable = lbl_8049A310;

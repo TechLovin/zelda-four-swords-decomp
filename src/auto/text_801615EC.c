@@ -17,3 +17,20 @@ typedef struct UnkStruct_801615EC {
     UnkChild_801615EC* unk_0x290;
     UnkChild_801615EC* unk_0x294;
 } UnkStruct_801615EC;
+
+void fn_801615EC(UnkStruct_801615EC* self) {
+    UnkChild_801615EC* child;
+
+    child = self->unk_0x290;
+    if (child != NULL) {
+        child->unk_0xA4 = self->unk_0xC;
+        child->unk_0xA8 = self->unk_0x10;
+        child->unk_0xAC = self->unk_0x14;
+    }
+    child = self->unk_0x294;
+    if (child != NULL) {
+        child->unk_0xA4 = self->unk_0xC;
+        child->unk_0xA8 = self->unk_0x10;
+        child->unk_0xAC = self->unk_0x14;
+    }
+}

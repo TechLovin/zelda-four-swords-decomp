@@ -1421,6 +1421,51 @@ static inline s32 TRKAppendBuffer1_ui8(TRKBuffer* buffer, u8 data) {
     return 0;
 }
 
+// TRKAppendBuffer
+static inline s32 TRKAppendBuffer(TRKBuffer* buffer, const void* data, u32 length) {
+    s32 error = 0;
+    u32 bytesLeft;
+
+    if (length == 0) {
+        return 0;
+    }
+
+    bytesLeft = sizeof(buffer->data) - buffer->position;
+    if (bytesLeft < length) {
+        error = 0x301;
+        length = bytesLeft;
+    }
+
+    if (length == 1) {
+        buffer->data[buffer->position] = *(const u8*)data;
+    } else {
+        fn_80003488(&buffer->data[buffer->position], data, length);
+    }
+
+    buffer->position += length;
+    buffer->length = buffer->position;
+    return error;
+}
+
+static inline s32 TRKAppendBuffer1_ui32(TRKBuffer* buffer, const u32 data) {
+    u8* bigEndianData;
+    u8* byteData;
+    u8 swapBuffer[sizeof(data)];
+
+    if (gTRKBigEndian[0]) {
+        bigEndianData = (u8*)&data;
+    } else {
+        byteData = (u8*)&data;
+        bigEndianData = swapBuffer;
+        bigEndianData[0] = byteData[3];
+        bigEndianData[1] = byteData[2];
+        bigEndianData[2] = byteData[1];
+        bigEndianData[3] = byteData[0];
+    }
+
+    return TRKAppendBuffer(buffer, bigEndianData, sizeof(data));
+}
+
 // TRKReadBuffer
 static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;

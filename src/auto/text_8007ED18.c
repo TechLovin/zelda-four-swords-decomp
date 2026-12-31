@@ -5,6 +5,83 @@ typedef struct GlobalObject {
 } GlobalObject;
 
 
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x0[0x18];
+} OSMutex; // size 0x18
+
+typedef struct DVDFileInfo {
+    /* 0x00 */ u8 unk_0x0[0x34];
+    /* 0x34 */ u32 length;
+    /* 0x38 */ void* callback;
+} DVDFileInfo; // size 0x3C
+
+typedef struct JKRAramStreamCommand JKRAramStreamCommand;
+
+#pragma cplusplus on
+/* For deleting an object through its vtable. */
+class JKRVirtualObject {
+public:
+    /* 0x08 */ virtual ~JKRVirtualObject();
+};
+#pragma cplusplus reset
+
+typedef struct JKRDvdFile {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x18];
+    /* 0x1C */ OSMutex mMutex;
+    /* 0x34 */ OSMutex unk_0x34;
+    /* 0x4C */ u32 unk_0x4C;
+    /* 0x50 */ u32 unk_0x50;
+    /* 0x54 */ void* unk_0x54; /* deleted through its vtable */
+    /* 0x58 */ u32 unk_0x58;
+    /* 0x5C */ DVDFileInfo mFileInfo;
+    /* 0x98 */ u8 unk_0x98[0x60];
+} JKRDvdFile; // size 0xF8
+
+/* JKRDvdAramRipper's command */
+typedef struct JKRADCommand {
+    /* 0x00 */ JSUPtrLink mLink;
+    /* 0x10 */ u8 unk_0x10[0x18];
+    /* 0x28 */ JKRDvdFile* mDvdFile;
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ void* mBlock;
+    /* 0x34 */ u8 unk_0x34[0x14];
+    /* 0x48 */ s32 unk_0x48;
+    /* 0x4C */ u8 unk_0x4C; /* 1: the command owns mDvdFile */
+    /* 0x50 */ JKRAramStreamCommand* mStreamCommand;
+} JKRADCommand;
+
+extern u8 lbl_80539D68;          // JKRDvdAramRipper::errorRetry
+extern u8* lbl_8053A800;         // szpBuf
+extern u8* lbl_8053A804;         // szpEnd
+extern u32 lbl_8053A820;         // srcOffset
+extern u32 lbl_8053A824;         // transLeft
+extern u8* lbl_8053A828;         // srcLimit
+extern JKRDvdFile* lbl_8053A82C; // srcFile
+extern JSUPtrList lbl_8052E82C;  // JKRDvdAramRipper::sDvdAramAsyncList
+
+void fn_80043568(OSMutex* mutex);                                                     // OSLockMutex
+void fn_80043644(OSMutex* mutex);                                                     // OSUnlockMutex
+s32 fn_80048874(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio); // DVDReadPrio
+void fn_8004C228(void);                                                               // VIWaitForRetrace
+JKRAramStreamCommand* fn_8007BB3C(JKRAramStreamCommand* command, BOOL isNonBlocking); // JKRAramStream::sync
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);                              // JSUPtrLink::JSUPtrLink
+void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);                                // JSUPtrLink::~JSUPtrLink
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                                   // JSUPtrList::remove
+
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 extern void dtor_80084580(void* ptr);
 void* fn_8007ED18(GlobalObject* object, s16 flag) {

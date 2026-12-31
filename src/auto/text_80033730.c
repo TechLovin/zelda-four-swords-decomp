@@ -323,3 +323,19 @@ s32 fn_80034B2C(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_80034B5C(void* unused, JASTrack* track, u32* args) {
+    s32 op = args[0];
+    u32 index = args[1];
+    s32 value;
+
+    switch (op) {
+    case 11:
+        value = -fn_80033984(unused, track, index);
+        break;
+    default:
+        return 0;
+    }
+    fn_80033778(unused, track, index, value);
+    return 0;
+}
+

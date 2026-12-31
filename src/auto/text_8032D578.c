@@ -62,11 +62,11 @@ static inline bool checkTile(UnkPos* pos, s32 layer) {
     return fn_802265DC(pos, layer, 0);
 }
 
-bool fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
-    UnkIdList ignoredTypes = lbl_80541D80;
+extern "C" u8 fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
+    u32 ignoredTypes[2] = { 'TOMI', 'NULL' };
     bool result;
 
-    if (checkList(layer, pos, self->unk_0x198, ignoredTypes.mIds) == true) {
+    if (checkList(layer, pos, self->unk_0x198, ignoredTypes) == true) {
         return true;
     }
     result = checkTile(pos, layer);

@@ -49,16 +49,12 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
-static inline void setMax(f32* value, f32 other) {
-    if (*value <= other) {
-        *value = other;
-    }
+static inline f32 maxf(f32 a, f32 b) {
+    return a <= b ? b : a;
 }
 
-static inline void setMin(f32* value, f32 other) {
-    if (*value >= other) {
-        *value = other;
-    }
+static inline f32 minf(f32 a, f32 b) {
+    return a >= b ? b : a;
 }
 
 static inline f32 invSqrt(f32 x) {
@@ -100,18 +96,11 @@ BOOL fn_80233C9C(const Rect* a, const Rect* b) {
     f32 bottom = a->bottom;
     BOOL result;
 
-    if (left <= b->left) {
-        left = b->left;
-    }
-    if (top <= b->top) {
-        top = b->top;
-    }
-    if (right >= b->right) {
-        right = b->right;
-    }
-    if (bottom >= b->bottom) {
-        bottom = b->bottom;
-    }
+    setMax(&left, b->left);
+    setMax(&top, b->top);
+    setMin(&right, b->right);
+    setMin(&bottom, b->bottom);
+
     result = FALSE;
     if (right >= left && bottom >= top) {
         result = TRUE;

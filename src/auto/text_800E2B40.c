@@ -748,6 +748,22 @@ void fn_800E49BC(J3DNBTScaleInfo* __restrict dst, const J3DNBTScaleInfo* __restr
     dst->mScale[2] = src->mScale[2];
 }
 
+JFWDisplay* fn_800E4D30(JFWDisplay* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BEA0;
+        if (lbl_8053A980 != NULL) {
+            fn_800E5904(self, 2);
+        }
+        fn_8008ED94();
+        fn_80093108();
+        self->mXfbManager = NULL;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern JSUPtrList lbl_80539BA0; /* JFWAlarm::sList */
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

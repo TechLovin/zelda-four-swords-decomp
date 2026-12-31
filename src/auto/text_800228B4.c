@@ -66,8 +66,18 @@ static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& 
     return true;
 }
 
+static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
+    if (addr + size < ((JAISeq*)link->mObject)->mSeqData.mAddr) {
+        return false;
+    }
+    if (((JAISeq*)link->mObject)->mSeqData.mAddr + ((JAISeq*)link->mObject)->mSeqData.mSize < addr) {
+        return false;
+    }
+    return true;
+}
+
 /* JAISeqMgr::isUsingSeqData */
-bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
+bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& __restrict region) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         if (intersects(region, ((JAISeq*)link->mObject)->mSeqData)) {
             return true;
@@ -77,8 +87,9 @@ bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
 }
 
 /* JAISeqMgr::releaseSeqData */
-s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
+s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& __restrict region) {
     bool found = false;
+    s32 result;
 
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
@@ -87,7 +98,11 @@ s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
             found = true;
         }
     }
-    return found ? 1 : 2;
+    result = 2;
+    if (found) {
+        result = 1;
+    }
+    return result;
 }
 
 #pragma cplusplus reset

@@ -1349,6 +1349,8 @@ f32* fn_800A652C(const void* base, u32 offset);
 J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset);
 
 void fn_8008E9B8(JUTNameTab* self, const void* resource); /* JUTNameTab::setResource */
+s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
+const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */
 
 /* A color animation: 0xC-0x14 belong to its base class (vtable lbl_8049A96C) */
 typedef struct UnkStruct_800C54B4 {

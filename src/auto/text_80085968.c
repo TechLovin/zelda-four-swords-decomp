@@ -353,12 +353,12 @@ struct TNodeLinkList {
         iterator next(iter);
 
         ++next;
-        if (pos == iter || pos == next) {
-            return;
+        if (!(pos == iter) && !(pos == next)) {
+            TLinkListNode* node = &*iter;
+
+            other.Erase(node);
+            Insert(pos, node);
         }
-        TLinkListNode* node = &*iter;
-        other.Erase(node);
-        Insert(pos, node);
     }
 
     void Remove_if(TPRIsEqual_pointer predicate, TNodeLinkList& removed) {

@@ -1468,6 +1468,10 @@ void fn_800AE838(J2DTevBlock4* __restrict self, u32 index, const J2DTevSwapModeI
     self->mTevStage[index].mData[7] = (self->mTevStage[index].mData[7] & ~0x03) | info->mRasSel;
 }
 
+void fn_800AE870(J2DTevBlock4* self, u32 index, const J2DTevSwapModeTable* table) {
+    self->mTevSwapModeTable[index].mIndex = table->mIndex;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE890(J2DTevBlock4* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

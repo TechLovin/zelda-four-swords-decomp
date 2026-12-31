@@ -4,17 +4,19 @@
 
 #pragma exceptions on
 
-/* where the 0xC8-byte entries start is a guess */
 typedef struct UnkEntry_8050EC80 {
-    /* 0x00 */ u8 unk_0x00[0x18];
-    /* 0x18 */ s32 unk_0x18; // never below 0
-    /* 0x1C */ u8 unk_0x1C[0xAC];
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ s32 unk_0x18; // never below 0
+    /* 0x10 */ u8 unk_0x10[0xB0];
+    /* 0xC0 */ u32 mChecksum;
+    /* 0xC4 */ u32 mInverseChecksum;
 } UnkEntry_8050EC80; // size 0xC8
 
 typedef struct UnkStruct_8050EC80 {
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ s32 mIndex;
-    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+    /* 0x14 */ u8 unk_0x14[0x20 - 0x14];
+    /* 0x20 */ UnkEntry_8050EC80 mEntries[3];
 } UnkStruct_8050EC80;
 
 typedef struct UnkActor_801E2180 {
@@ -74,7 +76,7 @@ UnkClass_801E2180* fn_801E2180(UnkClass_801E2180* self, s16 shouldDelete) {
 
             if (self->unk_0x2C0 > 0) {
                 if (!(self->mFlags & 0x80000)) {
-                    addToSaveData(self->unk_0x2C0);
+                    addToCurrentEntry(&lbl_8050EC80, self->unk_0x2C0);
                 }
                 self->unk_0x2C0 = 0;
             }

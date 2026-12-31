@@ -6,3 +6,12 @@ typedef struct UnkActor {
     /* 0x23C */ s32 unk_0x23C;
 } UnkActor;
 
+BOOL fn_80113E98(UnkActor* self) {
+    switch (self->unk_0x23C) {
+        case 0xA:
+        case 0x11:
+            return TRUE;
+        default:
+            return FALSE;
+    }
+}

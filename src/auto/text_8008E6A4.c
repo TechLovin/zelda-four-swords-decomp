@@ -48,9 +48,50 @@ typedef struct ResFontInf1 {
     /* 0x12 */ u16 defaultCode;
 } ResFontInf1;
 
+/* JUTFont::TWidth */
+typedef struct JUTFontWidth {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x1 */ u8 unk_0x1;
+} JUTFontWidth;
+
+/* WID1 block of a BFN font resource */
+typedef struct ResFontWid1 {
+    /* 0x00 */ u32 magic;
+    /* 0x04 */ u32 size;
+    /* 0x08 */ u16 startCode;
+    /* 0x0A */ u16 endCode;
+    /* 0x0C */ JUTFontWidth widths[1]; /* endCode - startCode + 1 entries */
+} ResFontWid1;
+
+/* GLY1 block of a BFN font resource */
+typedef struct ResFontGly1 {
+    /* 0x00 */ u32 magic;
+    /* 0x04 */ u32 size;
+    /* 0x08 */ u16 startCode;
+    /* 0x0A */ u16 endCode;
+    /* 0x0C */ u16 cellWidth;
+    /* 0x0E */ u16 cellHeight;
+} ResFontGly1; /* only the start is declared */
+
+typedef struct JUTResFont JUTResFont;
+typedef BOOL (*IsLeadByteFunc)(s32 chr);
+
+/* virtual functions of JUTFont */
+typedef struct JUTFontVtable {
+    /* 0x00 */ void* unk_0x00[9];
+    /* 0x24 */ s32 (*getHeight)(const JUTResFont* self);
+    /* 0x28 */ s32 (*getWidth)(const JUTResFont* self);
+    /* 0x2C */ void (*getWidthEntry)(const JUTResFont* self, s32 chr, JUTFontWidth* width);
+    /* 0x30 */ s32 (*getCellWidth)(const JUTResFont* self);
+    /* 0x34 */ s32 (*getCellHeight)(const JUTResFont* self);
+    /* 0x38 */ s32 (*getFontType)(const JUTResFont* self);
+    /* 0x3C */ void* (*getResFont)(const JUTResFont* self);
+    /* 0x40 */ BOOL (*isLeadByte)(const JUTResFont* self, s32 chr);
+} JUTFontVtable;
+
 /* JUTResFont */
-typedef struct JUTResFont {
-    /* 0x00 */ void* vtable;
+struct JUTResFont {
+    /* 0x00 */ const JUTFontVtable* vtable;
     /* 0x04 */ u8 mValid;
     /* 0x05 */ u8 unk_0x05[0x17];
     /* 0x1C */ s32 mWidth;
@@ -60,13 +101,21 @@ typedef struct JUTResFont {
     /* 0x48 */ void* mResFont;
     /* 0x4C */ ResFontInf1* mInf1Ptr;
     /* 0x50 */ void** mpMemBlocks;
-    /* 0x54 */ void** mpWidthBlocks;
-    /* 0x58 */ void** mpGlyphBlocks;
+    /* 0x54 */ ResFontWid1** mpWidthBlocks;
+    /* 0x58 */ ResFontGly1** mpGlyphBlocks;
     /* 0x5C */ void** mpMapBlocks;
-} JUTResFont; /* the rest isn't known yet */
+    /* 0x60 */ u16 mWid1BlockNum;
+    /* 0x62 */ u16 mGly1BlockNum;
+    /* 0x64 */ u16 mMap1BlockNum;
+    /* 0x66 */ u16 unk_0x66;
+    /* 0x68 */ u16 mMaxCode;
+    /* 0x6C */ const IsLeadByteFunc* mIsLeadByte;
+}; /* size = 0x70 */
 
-extern u8 lbl_80499428[]; /* JUTFont's vtable */
-extern u8 lbl_804994C0[]; /* JUTResFont's vtable */
+extern const JUTFontVtable lbl_80499428[]; /* JUTFont's vtable */
+extern const JUTFontVtable lbl_804994C0[]; /* JUTResFont's vtable */
+
+s32 fn_80091D0C(const JUTResFont* self, s32 chr); /* JUTResFont::getFontCode */
 
 void fn_800845A4(void* ptr);                                       /* operator delete[] */
 void fn_8008CC6C(JUTResFont* self);                                /* JUTFont::initialize_state */

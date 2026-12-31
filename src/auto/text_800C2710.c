@@ -201,6 +201,8 @@ extern GDLObj* lbl_8053A760;                 /* __GDCurrentDL */
 extern J3DTexCoordScaleInfo lbl_80536E3C[8]; /* J3DSys::sTexCoordScaleTable */
 
 void fn_80040F90(void* addr, u32 size);        /* DCStoreRange */
+u8 fn_800C176C(void* reg);                      /* isTexNoReg */
+u16 fn_800C1790(void* reg);                     /* getTexNoReg */
 void fn_800C179C(u32 texMap, const u16* texNo); /* loadTexNo */
 /* J3DGDSetTexCoordScale2 */
 void fn_800D18D4(u32 texCoord, u16 scaleS, u8 biasS, u8 wrapS, u16 scaleT, u8 biasT, u8 wrapT);

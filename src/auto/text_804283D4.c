@@ -880,19 +880,19 @@ BOOL fn_8042ADDC(MovieOpenThread* self, s32 priority) {
     return TRUE;
 }
 
+#pragma use_lmw_stmw on
 void* fn_8042AE74(MovieOpenThread* self, void* param) {
     THPReadBuffer* readBuffer;
-    s32 readFrame;
     s32 offset;
     s32 readSize;
     s32 result;
+    s32 readFrame;
     u32 frame;
 
-    readFrame = 0;
     offset = lbl_8052AAD0.mInitOffset;
     readSize = lbl_8052AAD0.mInitReadSize;
 
-    while (TRUE) {
+    for (readFrame = 0;; readFrame++) {
         readBuffer = fn_8042E734();
         result = fn_80048874(&lbl_8052AAD0, readBuffer->mPtr, readSize, offset, 2);
         if (result != readSize) {
@@ -916,10 +916,9 @@ void* fn_8042AE74(MovieOpenThread* self, void* param) {
                 fn_80045FCC(&self->mThread);
             }
         }
-        readFrame++;
     }
 }
-
+#pragma use_lmw_stmw reset
 s32 fn_8042AF54(s32** arg0) {
     return **arg0;
 }

@@ -149,12 +149,12 @@ BOOL fn_800FD5E8(UnkStruct_800FD498* self, u8 idx) {
 }
 
 void fn_800FD818(UnkStruct_800FD498* self, s8 delta) {
-    s16 step = delta;
     u8 count = self->unk_0x02;
     s16 idx = self->unk_0x03;
-    u32 mode = self->mEntries[count - 1]->mFlags & 0x3;
+    u32 mode;
 
-    idx += step;
+    idx += delta;
+    mode = self->mEntries[count - 1]->mFlags & 0x3;
     if (idx < 0) {
         if (mode == 1) {
             self->unk_0x03 = count + idx;

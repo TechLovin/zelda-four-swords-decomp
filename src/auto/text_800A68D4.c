@@ -1286,6 +1286,45 @@ extern "C" const void* fn_800A6A00(const J2DResReference* self, u16 index) {
     return (const u8*)self + self->mOffsets[index];
 }
 
+extern "C" char lbl_804BA4C0[257]; /* J2DResReference::getName's buffer */
+extern "C" const char* fn_800A6A34(const J2DResReference* self, u16 index) {
+    const char* resource = (const char*)fn_800A6A00(self, index);
+    if (resource == NULL) {
+        lbl_804BA4C0[0] = '\0';
+        return lbl_804BA4C0;
+    }
+
+    switch (resource[0]) {
+        case 2:
+        case 3: {
+            for (int i = 0; i < resource[1]; i++) {
+                lbl_804BA4C0[i] = resource[i + 2];
+            }
+            lbl_804BA4C0[resource[1]] = '\0';
+            break;
+        }
+        case 4: {
+            int i;
+            int length;
+            for (i = resource[1] + 1; i >= 2; i--) {
+                if (resource[i] == '\\' || resource[i] == '/') {
+                    break;
+                }
+            }
+            i++;
+            for (length = 0; i < resource[1] + 2; length++, i++) {
+                lbl_804BA4C0[length] = resource[i];
+            }
+            lbl_804BA4C0[length] = '\0';
+            break;
+        }
+        default:
+            lbl_804BA4C0[0] = '\0';
+            break;
+    }
+    return lbl_804BA4C0;
+}
+
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DColorBlock::initialize() */
 extern "C" void fn_800A6B98(J2DColorBlock* self) {
@@ -3283,6 +3322,37 @@ void fn_800AEF18(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DMaterial* fn_800AEF1C(J2DMaterial* self) {
+    *(void**)self = lbl_8049A090;
+
+    ((J2DColorBlock*)&self->mMatColor)->vtable = lbl_8049A09C;
+    fn_80066FFC(((J2DColorBlock*)&self->mMatColor)->mMatColor, (void*)fn_8009711C, 0, sizeof(JUTColor), 2);
+    fn_80066FFC(((J2DColorBlock*)&self->mMatColor)->mColorChan, (void*)fn_800AF0A4, 0, sizeof(J2DColorChan), 4);
+    fn_800A6B98((J2DColorBlock*)&self->mMatColor);
+
+    ((J2DTexGenBlock*)&self->mTexGenNum)->vtable = lbl_8049A048;
+    fn_80066FFC(((J2DTexGenBlock*)&self->mTexGenNum)->mTexCoord, (void*)fn_800AF03C, 0, sizeof(J2DTexCoord), 8);
+    fn_800A6D38((J2DTexGenBlock*)&self->mTexGenNum);
+
+    J2DPEBlock* peBlock = (J2DPEBlock*)&self->unk_0x78;
+    peBlock->mAlphaComp.mAlphaCmp = lbl_8053BB26;
+    peBlock->mAlphaComp.mRef0 = 0;
+    peBlock->mAlphaComp.mRef1 = 0;
+    peBlock->mBlend.setBlendInfo(lbl_8053BB18);
+    fn_800ADE68(peBlock);
+
+    self->mTevBlock = 0;
+    self->mIndBlock = 0;
+    self->unk_0x04 = 0;
+    self->mMaterialMode = 1;
+    self->mIndex = 0xFFFF;
+    self->mVisible = true;
+    self->mAnmPointer = 0;
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 /* J2DTexCoord::J2DTexCoord() */
 extern "C" J2DTexCoord* fn_800AF03C(J2DTexCoord* self) {
     J2DTexCoord_setTexCoordInfo(self, &lbl_804631F0[0]);
@@ -3353,6 +3423,29 @@ extern "C" const J2DIndTexOrderInfo lbl_8053BAFC; /* j2dDefaultIndTexOrderInfo *
 extern "C" void fn_800AF5DC(J2DIndTexOrderInfo* self) {
     *self = lbl_8053BAFC;
 }
+
+#pragma cplusplus on
+#pragma auto_inline off /* J2DPictureEx and J2DTextBoxEx, separate files, call it */
+extern "C" void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm) {
+    if (anm != NULL || self->mAnmPointer != NULL) {
+        if (self->mAnmPointer == NULL) {
+            self->mAnmPointer = new J2DMaterialAnmPointer();
+        }
+        self->mAnmPointer->mAnmColor = anm;
+        self->mAnmPointer->mColorIndex = 0xFFFF;
+        if (anm != NULL) {
+            u16 materialNum = anm->mUpdateMaterialNum;
+            for (u16 i = 0; i < materialNum; i++) {
+                if (self->mIndex == anm->mUpdateMaterialID[i]) {
+                    self->mAnmPointer->mColorIndex = i;
+                    return;
+                }
+            }
+        }
+    }
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -4005,15 +4098,13 @@ extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8
         return 0;
     }
 
-    u8 textureMax;
     u32 texGenNum = self->mMaterial->mTexGenNum;
     if (index > texGenNum) {
         return 0;
     }
 
     u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
-    textureMax = stageNum <= 8 ? stageNum : 8;
-    if (index >= textureMax) {
+    if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
         return 0;
     }
 
@@ -4035,6 +4126,42 @@ extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8
 /* J2DPictureEx::changeTexture(const char*, u8) */
 extern "C" const ResTIMG* fn_800B4988(J2DPictureEx* self, const char* name, u8 index) {
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
+}
+
+extern "C" void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName); /* JUTTexture::storeTIMG */
+extern "C" s32 fn_8009A69C(J2DPictureEx* self, const ResTIMG* img, u8 index);
+extern "C" const ResTIMG* fn_800B49E0(J2DPictureEx* self, const ResTIMG* img, u8 index, JUTPalette* palette) {
+    if (self->mMaterial == 0 || img == 0) {
+        return 0;
+    }
+
+    u32 texGenNum = self->mMaterial->mTexGenNum;
+    if (index > texGenNum) {
+        return 0;
+    }
+
+    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
+    u8 textureMax = 8;
+    if (stageNum <= 8) {
+        textureMax = stageNum;
+    }
+    if (index >= textureMax) {
+        return 0;
+    }
+
+    if (index < texGenNum) {
+        const ResTIMG* oldImg = self->getTexture(index)->mTexInfo;
+        s32 tlutName = 0;
+
+        if (img->indexTexture != 0) {
+            u8 tlutID = self->getUsableTlut(index);
+            tlutName = fn_8009A69C(self, img, tlutID);
+        }
+        fn_800925B8(self->getTexture(index), img, palette, tlutName);
+        return oldImg;
+    }
+    self->append(img, palette, 1.0f);
+    return 0;
 }
 
 /* J2DPictureEx::changeTexture(const char*, u8, JUTPalette*) */

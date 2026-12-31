@@ -118,7 +118,7 @@ extern "C" BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking) {
     fn_80043568(&dvdFile->unk_0x34);
     if (command->mStreamCommand != NULL) {
         JKRAramStreamCommand* result = fn_8007BB3C(command->mStreamCommand, isNonBlocking);
-        command->unk_0x48 = result == NULL ? -1 : 0;
+        command->unk_0x48 = -(result == NULL);
         if (isNonBlocking && result == NULL) {
             fn_80043644(&dvdFile->unk_0x34);
             return FALSE;
@@ -180,6 +180,39 @@ u8* fn_8007F8C8(void) {
     }
     lbl_8053A820 += size;
     lbl_8053A824 -= size;
+    return buffer;
+}
+
+u8* fn_8007F97C(u8* src) {
+    u8* buffer;
+    u32 limit = lbl_8053A804 - src;
+    u32 size;
+
+    if (limit & 0x1F) {
+        buffer = lbl_8053A800 + 0x20 - (limit & 0x1F);
+    } else {
+        buffer = lbl_8053A800;
+    }
+    memcpy(buffer, src, limit);
+    size = lbl_8053A804 - (buffer + limit);
+    if (size > lbl_8053A824) {
+        size = lbl_8053A824;
+    }
+    while (TRUE) {
+        s32 result = fn_80048874(&lbl_8053A82C->mFileInfo, buffer + limit, size, lbl_8053A820, 2);
+        if (result >= 0) {
+            break;
+        }
+        if (!lbl_80539D68) {
+            return NULL;
+        }
+        fn_8004C228();
+    }
+    lbl_8053A820 += size;
+    lbl_8053A824 -= size;
+    if (lbl_8053A824 == 0) {
+        lbl_8053A828 = buffer + limit + size;
+    }
     return buffer;
 }
 

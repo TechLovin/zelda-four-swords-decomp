@@ -36,13 +36,6 @@ static inline void Rect_Set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom
     rect->bottom = bottom;
 }
 
-static inline void Rect_Copy(Rect* dst, const Rect* src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
-
 static inline void Rect_GetCenter(const Rect* rect, Vec2f* center) {
     center->x = lbl_8053F74C * (rect->left - rect->right) + rect->right;
     center->y = lbl_8053F74C * (rect->top - rect->bottom) + rect->bottom;
@@ -57,20 +50,12 @@ void fn_801F3128(UnkActor* actor, Vec2f* center) {
 }
 
 void fn_801F317C(UnkActor* actor, Rect* rect) {
-    Rect moved;
-
-    moved.left = actor->unk_0x70.left + actor->mPos.x;
-    moved.top = actor->unk_0x70.top + actor->mPos.y - actor->mPos.z;
-    moved.right = actor->unk_0x70.right + actor->mPos.x;
-    moved.bottom = actor->unk_0x70.bottom + actor->mPos.y - actor->mPos.z;
-    *rect = moved;
+    Rect_Set(rect, actor->unk_0x70.left + actor->mPos.x, actor->unk_0x70.top + actor->mPos.y - actor->mPos.z,
+             actor->unk_0x70.right + actor->mPos.x, actor->unk_0x70.bottom + actor->mPos.y - actor->mPos.z);
 }
 
 void fn_801F31C4(UnkActor* actor, Rect* rect) {
-    Rect moved;
-
-    Rect_Set(&moved, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
+    Rect_Set(rect, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
              actor->unk_0x60.right + actor->mPos.x, actor->unk_0x60.bottom + actor->mPos.y - actor->mPos.z);
-    *rect = moved;
 }
 

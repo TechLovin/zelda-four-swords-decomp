@@ -270,6 +270,50 @@ static inline u8 JSULoByte(u16 value) {
     return value;
 }
 
+/* names from JSystem, inferred */
+typedef struct ResNTABEntry {
+    /* 0x0 */ u16 mKeyCode;
+    /* 0x2 */ u16 mOffs;
+} ResNTABEntry;
+
+typedef struct ResNTAB {
+    /* 0x0 */ u16 mEntryNum;
+    /* 0x2 */ u16 mPad;
+    /* 0x4 */ ResNTABEntry mEntries[1];
+} ResNTAB;
+
+typedef struct JUTNameTab {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ const ResNTAB* mNameTable;
+    /* 0x8 */ u32 unk_0x08;
+    /* 0xC */ u16 mNameNum;
+} JUTNameTab; /* size = 0x10 */
+
+static inline const char* ResNTAB_getName(const ResNTAB* self, u16 index) {
+    return (const char*)self + self->mEntries[index].mOffs;
+}
+
+typedef struct ResTLUT {
+    /* 0x00 */ u8 mFormat;
+    /* 0x01 */ u8 mTransparency;
+    /* 0x02 */ u16 mNumColors;
+    /* 0x04 */ u8 unk_0x04[0x1C];
+} ResTLUT; /* size = 0x20, followed by the colors */
+
+typedef struct JUTPalette {
+    /* 0x00 */ u8 mTlutObj[0xC]; /* GXTlutObj */
+    /* 0x0C */ u8 mTlutName;
+    /* 0x0D */ u8 mFormat;
+    /* 0x10 */ void* mColorTable;
+    /* 0x14 */ u16 mNumColors;
+    /* 0x16 */ u8 mTransparency;
+} JUTPalette; /* size = 0x18 */
+
+s32 fn_8006D828(const char* a, const char* b);                              /* strcmp */
+void fn_80041FB4(const char* file, int line, const char* msg, ...);         /* OSPanic */
+void fn_8005DCC8(void* tlutObj, void* lut, s32 format, u16 numEntries);     /* GXInitTlutObj */
+u16 fn_8008EABC(const JUTNameTab* self, const char* name);                  /* JUTNameTab::calcKeyCode */
+
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 

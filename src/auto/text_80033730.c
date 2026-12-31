@@ -9,6 +9,10 @@ s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     return 0;
 }
 
+s32 fn_800346EC(void) {
+    return -1;
+}
+
 s32 fn_800346F4(void) {
     return 0;
 }

@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct {
     f32 x;
@@ -51,3 +52,28 @@ static inline UnkActor* getActor(const UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
 
+void fn_80375E38(UnkActor* self) {
+    s32 count = getCount(fn_801F856C());
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < count; i++) {
+        UnkActor* actor = getActor(fn_801F856C(), i);
+
+        if (actor != NULL && (actor->mType == 'SWT4' || actor->mType == 'LOSW') &&
+            self->unk_0x170 == actor->unk_0x170) {
+            u32 params = actor->mParams;
+
+            for (j = 0; j < 4; j++) {
+                if (self->unk_0x248 == ((params >> lbl_80475138[j]) & 0x1F)) {
+                    self->unk_0x254 = params >> 27;
+                    if (fn_802D800C(fn_802D6A9C(), self->unk_0x254)) {
+                        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);
+                        self->unk_0x234 = 2;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}

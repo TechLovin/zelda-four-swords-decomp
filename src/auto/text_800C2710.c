@@ -1014,9 +1014,32 @@ typedef struct J3DVertexBuffer {
 } J3DVertexBuffer; /* the rest isn't known yet */
 
 typedef struct J3DModel {
-    /* 0x00 */ u8 unk_0x00[0x88];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x84];
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
 } J3DModel; /* the rest isn't known yet */
+
+extern void* lbl_8049A8B8[]; /* J3DModel vtable */
+
+J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 flag); /* J3DVertexBuffer::~J3DVertexBuffer */
+
+typedef struct UnkStruct_800C35C0 {
+    /* 0x00 */ u8 unk_0x00[0x38];
+    /* 0x38 */ void* vtable;
+} UnkStruct_800C35C0; /* size = 0x3C */
+
+extern void* lbl_8049A8DC[]; /* UnkStruct_800C35C0 vtable */
+
+typedef struct J3DFrameCtrl {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x05 */ u8 mState;
+    /* 0x06 */ s16 mStart;
+    /* 0x08 */ s16 mEnd;
+    /* 0x0A */ s16 mLoop;
+    /* 0x0C */ f32 mRate;
+    /* 0x10 */ f32 mFrame;
+} J3DFrameCtrl; /* size = 0x14 */
 
 typedef struct J3DDeformer J3DDeformer;
 
@@ -1185,8 +1208,9 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
 }
 
 J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
-    J3DAnmColor_ct((J3DAnmColor*)self);
-    self->base.vtable = lbl_8049A91C;
+    J3DAnmColor* color = J3DAnmColor_ct((J3DAnmColor*)self);
+
+    color->base.vtable = lbl_8049A91C;
     self->mColorR = NULL;
     self->mColorG = NULL;
     self->mColorB = NULL;

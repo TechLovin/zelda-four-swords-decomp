@@ -463,7 +463,8 @@ public:
     /* 0xB0 */ u8 unk_0xB0;
     /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 mAlpha;
-    /* 0xB3 */ u8 unk_0xB3[0xD4 - 0xB3];
+    /* 0xB3 */ u8 mColorAlpha;
+    /* 0xB4 */ u8 unk_0xB4[0xD4 - 0xB4];
     /* 0xD4 */ f32 mTranslateX;
     /* 0xD8 */ f32 mTranslateY;
 };
@@ -1785,6 +1786,21 @@ extern "C" void fn_8009C5FC(J2DScreen* self) {
     }
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
+extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive) {
+    if (archive == NULL) {
+        return false;
+    }
+    void* resource = fn_800832A0(name, archive);
+    if (resource != NULL) {
+        JSUMemoryInputStream stream(resource, archive->getExpandedResSize(resource));
+        return fn_8009C7B0(self, stream.getStream(), flags, archive);
+    }
+    return false;
+}
+#pragma cplusplus reset
+
 /* J2DScreen::private_set */
 extern "C" bool fn_8009C7E0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
 
@@ -2885,13 +2901,12 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
+#pragma cplusplus on
+extern "C" void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
     const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    s32 blockNum = file->mBlockNum;
-    u32 i;
 
-    for (i = 0; i < (u32)blockNum; i++) {
+    for (u32 i = 0, blockNum = file->mBlockNum; i < blockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);
@@ -2913,7 +2928,7 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
     }
     return self->mAnm;
 }
-
+#pragma cplusplus reset
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }
@@ -2989,12 +3004,12 @@ void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
 #pragma cplusplus on
-extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 i;
+extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const void* data) {
+    const JUTDataFileHeader* header = (const JUTDataFileHeader*)data;
+    const JUTDataBlockHeader* block = &header->mFirstBlock;
+    u32 blockNum = header->mBlockNum;
 
-    for (i = 0; i < blockNum; i++) {
+    for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':
             fn_800A5D9C(self, (const J3DAnmTransformFullData*)block);

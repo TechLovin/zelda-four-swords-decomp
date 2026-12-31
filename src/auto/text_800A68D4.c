@@ -145,6 +145,13 @@ struct JUTFont {
     /* 0x3C */ virtual ResFONT* getResFont();
 };
 
+typedef enum GXCullMode {
+    GX_CULL_NONE,
+    GX_CULL_FRONT,
+    GX_CULL_BACK,
+    GX_CULL_ALL
+} GXCullMode;
+
 typedef struct J2DTextBoxEx {
     /* 0x08 */ virtual void unk_0x08();
     /* 0x0C */ virtual void unk_0x0C();
@@ -152,7 +159,7 @@ typedef struct J2DTextBoxEx {
     /* 0x14 */ virtual void unk_0x14();
     /* 0x18 */ virtual void unk_0x18();
     /* 0x1C */ virtual void unk_0x1C();
-    /* 0x20 */ virtual void unk_0x20();
+    /* 0x20 */ virtual void setCullBack(GXCullMode cullMode);
     /* 0x24 */ virtual void unk_0x24();
     /* 0x28 */ virtual void unk_0x28();
     /* 0x2C */ virtual void unk_0x2C();

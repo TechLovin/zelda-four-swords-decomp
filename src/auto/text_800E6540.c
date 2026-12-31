@@ -756,6 +756,7 @@ void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                // PSMTXConca
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
 void fn_80046E84(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVec
 void fn_80046ED8(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVecSR
+f32 fn_80047090(const TVec3f* vec);                                // PSVECMag
 void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst);                    // JPAGetXYZRotateMtx
 u8 fn_800F1E2C(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter); // JPAResource::calc
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
@@ -1526,14 +1527,15 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
-            u8 keyR = keys[key].mColor.r;
-            u8 keyG = keys[key].mColor.g;
-            u8 keyB = keys[key].mColor.b;
             u8 keyA = keys[key].mColor.a;
-            r = colors[i].r = keyR;
-            g = colors[i].g = keyG;
-            b = colors[i].b = keyB;
-            a = colors[i].a = keyA;
+            u8 keyB = keys[key].mColor.b;
+            u8 keyG = keys[key].mColor.g;
+            u8 keyR = keys[key].mColor.r;
+            GXColor_set(&colors[i], keyR, keyG, keyB, keyA);
+            r = keyR;
+            g = keyG;
+            b = keyB;
+            a = keyA;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
@@ -2093,6 +2095,23 @@ void fn_800ECB1C(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* bl
         TVec3f_scale(&self->mAccel, &block->mDir, block->mMag);
     } else {
         fn_80046ED8(work->mGlobalSR, &block->mDir, &self->mAccel);
+        TVec3f_scale(&self->mAccel, &self->mAccel, block->mMag);
+    }
+}
+
+void fn_800ECD34(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    TVec3f dir;
+    f32 squared = TVec3f_squared(&block->mDir);
+
+    if (squared <= 32.0f * lbl_80539D44[0]) {
+        dir.x = dir.y = dir.z = 0.0f;
+    } else {
+        TVec3f_scale(&dir, &block->mDir, TUtil_invSqrt(squared));
+    }
+    if (JPAFieldBlock_getStatus(block) & 2) {
+        TVec3f_scale(&self->mAccel, &dir, block->mMag);
+    } else {
+        fn_80046ED8(work->mGlobalSR, &dir, &self->mAccel);
         TVec3f_scale(&self->mAccel, &self->mAccel, block->mMag);
     }
 }

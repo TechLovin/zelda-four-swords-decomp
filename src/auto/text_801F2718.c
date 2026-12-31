@@ -11,4 +11,8 @@ typedef struct UnkStruct_801F2718 {
 
 extern const f32 lbl_8053F748;
 
-s32 fn_801F8108(UnkStruct_801F2718* self, u32 arg1, s32 arg2, f32 arg3);
+s32 fn_801F8108(UnkStruct_801F2718* self, f32 arg1, u32 arg2, s32 arg3);
+
+s32 fn_801F2718(UnkStruct_801F2718* self, u32 arg1) {
+    return fn_801F8108(self, arg1, self->unk_0x198, lbl_8053F748);
+}

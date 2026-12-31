@@ -6380,8 +6380,6 @@ extern "C" void fn_800DD230(J3DPEBlockFull* self, J3DPEBlock* block) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C1414(J3DTexMtx* self, const f32 mtx[3][4]); /* J3DTexMtx::calc */
-extern "C" const f32 lbl_80463414[3][4];                           /* j3dDefaultMtx */
 extern "C" void fn_800DD784(J3DTexGenBlockBasic* self) {
     for (s32 i = 0; i < 8; i++) {
         if (self->mTexMtx[i] != NULL) {

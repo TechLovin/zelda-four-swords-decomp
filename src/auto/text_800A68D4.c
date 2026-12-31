@@ -4787,6 +4787,19 @@ void fn_800BAF04(J3DSys* self) {
     fn_8005D2D8(5, lbl_80539DBC);
 }
 
+void fn_8005FE94(u32 id); /* GXSetCurrentMtx */
+void fn_800BAFB0(J3DSys* self) {
+    fn_8005FE94(0); /* GX_PNMTX0 */
+    fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D);
+    fn_8005B6BC(1, 1, 5, 0x3C, 0, 0x7D);
+    fn_8005B6BC(2, 1, 6, 0x3C, 0, 0x7D);
+    fn_8005B6BC(3, 1, 7, 0x3C, 0, 0x7D);
+    fn_8005B6BC(4, 1, 8, 0x3C, 0, 0x7D);
+    fn_8005B6BC(5, 1, 9, 0x3C, 0, 0x7D);
+    fn_8005B6BC(6, 1, 10, 0x3C, 0, 0x7D);
+    fn_8005B6BC(7, 1, 11, 0x3C, 0, 0x7D);
+}
+
 void fn_800BB0B4(J3DSys* self) {
     GXTexObj texObj;
 

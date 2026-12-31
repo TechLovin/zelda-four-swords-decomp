@@ -810,7 +810,7 @@ typedef struct CARDDir {
     /* 0x3C */ u32 commentAddr;
 } CARDDir; // size 0x40
 
-extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
+CARDControl lbl_804B5BA0[2];        // __CARDBlock
 extern u32 lbl_80496C60[8];         // SectorSizeTable
 extern u16 lbl_80539CC8;            // __CARDVendorID
 extern u8 lbl_80539CCA;             // __CARDPermMask

@@ -86,10 +86,10 @@ void fn_803D3214(UnkStruct_803D3214* self) {
         lbl_8053AAF8->unk_0xFF = 1;
         lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].mSaveTime = OSGetTime();
         if (!(getSlotFlags() & 1)) {
-            setSlotFlags(getSlotFlags() | 1);
+            getCurrentSlot()->unk_0x65 |= 1;
         }
-        if (getSlotUnk08() & 1) {
-            setSlotFlags(getSlotFlags() | 2);
+        if (getCurrentSlot()->unk_0x08 & 1) {
+            getCurrentSlot()->unk_0x65 |= 2;
         }
         fn_80058748(lbl_8051C1A0.mChannel, &serialNo);
         lbl_8050EC80.mSerialNo = serialNo;

@@ -890,7 +890,8 @@ typedef struct GXData {
     /* 0x128 */ u8 unk_0x128[0x130 - 0x128];
     /* 0x130 */ u32 tevc[16];
     /* 0x170 */ u32 teva[16];
-    /* 0x1B0 */ u8 unk_0x1B0[0x1DC - 0x1B0];
+    /* 0x1B0 */ u32 tevKsel[8];
+    /* 0x1D0 */ u8 unk_0x1D0[0x1DC - 0x1D0];
     /* 0x1DC */ u32 bpMask;
     /* 0x1E0 */ u32 cpDispSrc;
     /* 0x1E4 */ u32 cpDispSize;
@@ -5569,18 +5570,15 @@ void fn_8005BEB4(u8 updateEnable) {
 
 void fn_8005BECC(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
     u32 reg = GX_GET_PE_REG(1);
-    s32 blendEnable = TRUE;
 
-    if (type != 1 && type != 3) {
-        blendEnable = FALSE;
-    }
-    SET_REG_FIELD(reg, 1, 0, blendEnable);
+    SET_REG_FIELD(reg, 1, 0, (type == 1 || type == 3) ? 1 : 0);
     SET_REG_FIELD(reg, 1, 11, type == 3);
     SET_REG_FIELD(reg, 1, 1, type == 2);
     SET_REG_FIELD(reg, 4, 12, op);
     SET_REG_FIELD(reg, 3, 8, srcFactor);
     SET_REG_FIELD(reg, 3, 5, dstFactor);
-    GX_SET_PE_REG(1, SET_REG_FIELD(reg, 8, 24, 0x41));
+    SET_REG_FIELD(reg, 8, 24, 0x41);
+    GX_SET_PE_REG(1, reg);
 }
 
 void fn_8005BF30(u8 updateEnable) {
@@ -5611,11 +5609,11 @@ void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
 }
 
 void fn_8005BFA4(u16 x, u16 y, u32* color) {
-    u32 addr = 0xC8000000;
+    u32 addr = 0xC8000000 | (x << 2);
 
-    SET_REG_FIELD(addr, 10, 2, (u32)x);
-    SET_REG_FIELD(addr, 10, 12, (u32)y);
-    *color = *(u32*)SET_REG_FIELD(addr, 2, 22, 0);
+    SET_REG_FIELD(addr, 10, 12, y);
+    SET_REG_FIELD(addr, 2, 22, 0);
+    *color = *(u32*)addr;
 }
 
 #pragma dont_inline on
@@ -5965,7 +5963,7 @@ void fn_8005E988(void) {
 }
 
 void __GXSetIndirectMask(u32 mask) {
-    SET_REG_FIELD(__GXData->iref, 8, 0, mask);
+    __GXData->iref = (__GXData->iref & ~0xFF) | (mask & 0xFF);
     GX_WRITE_BP_REG(__GXData->iref);
     __GXData->bpSent = 0;
 }

@@ -13,3 +13,11 @@ typedef struct UnkStruct_8027774C {
     /* 0xD34 */ u8 pad_0xD34;
     /* 0xD35 */ u8 unk_0xD35;
 } UnkStruct_8027774C;
+
+void fn_8027774C(UnkStruct_8027774C* self) {
+    self->unk_0x464 = 180;
+    self->unk_0xD2D = 0;
+    self->unk_0xD30 = 0;
+    self->unk_0xD35 = 0;
+    self->unk_0xC00 = 0;
+}

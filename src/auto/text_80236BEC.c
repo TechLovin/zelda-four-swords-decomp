@@ -33,3 +33,12 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+u8 fn_80236BEC(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return TRUE;
+    }
+    if (isPlayerActive(index)) {
+        return fn_80270C88(lbl_8053AC90->unk_0x4[index]);
+    }
+    return TRUE;
+}

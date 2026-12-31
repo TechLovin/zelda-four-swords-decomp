@@ -29,3 +29,20 @@ void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
 
+UnkObject_80127AAC* fn_80127AAC(UnkObject_80127AAC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049E424;
+        fn_801EE434(self->unk_0x37C);
+        fn_801EE434(self->unk_0x380);
+        self->unk_0x37C = NULL;
+        self->unk_0x380 = NULL;
+        if (&self->mAnimPlayer != NULL && &self->mAnimPlayer.mFrameCtrl != NULL) {
+            self->mAnimPlayer.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

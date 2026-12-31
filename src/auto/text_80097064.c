@@ -3752,9 +3752,18 @@ extern "C" void fn_800A5BD0(J3DAnmKeyLoader* self, J2DAnmBase* anm, const JUTDat
         block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
 }
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+
+/* constructor, with the base class's inlined */
+J3DAnmKeyLoader* fn_800A5D24(J3DAnmKeyLoader* self) {
+    self->vtable = lbl_80499B10;
+    self->vtable = lbl_80499AE8;
+    return self;
+}
+
 HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80499AE8;

@@ -27,17 +27,6 @@ typedef struct UnkStruct_8053AAF8 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
-static inline u32 getBitMask(s32 bit) {
-    return 1 << bit;
-}
-
-static inline u32 invertBits(u32 bits, u32 mask) {
-    return bits ^ mask;
-}
-
-static inline u32* getFlagWord(UnkScene* self, s32 index) {
-    return &self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index];
-}
 
 UnkScene* fn_802D6A9C(void) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C;
@@ -48,7 +37,11 @@ void fn_802D6AAC(UnkScene* self, u8 value) {
 }
 
 BOOL fn_802D6AC4(UnkScene* self, s32 id) {
-    return (self->unk_0xFD68[self->unk_0x18][self->unk_0x14][id / 32] & (1LL << (id % 32))) != 0;
+    s32 index = id / 32;
+    s32 bit = id % 32;
+    u32 mask = getBitMask(bit);
+
+    return (self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] & mask) != 0;
 }
 
 void fn_802D6B24(UnkScene* self, s32 id, u8 value) {
@@ -58,7 +51,9 @@ void fn_802D6B24(UnkScene* self, s32 id, u8 value) {
     if (value) {
         self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] |= 1 << bit;
     } else {
-        self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] &= (u32)(1 << bit) ^ 0xFFFFFFFFLL;
+        u32 mask = -1;
+        mask = getBitMask(bit) ^ mask;
+        self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] &= mask;
     }
 }
 

@@ -37,9 +37,11 @@ u8 fn_8023077C(void);
 void fn_8023EE28(s32 index);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 static inline void Vec3f_assign(Vec3f* dst, f32 x, f32 y, f32 z) {

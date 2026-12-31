@@ -180,6 +180,9 @@ struct TPushCurrentHeap {
 /* JAUSection::newCopy */
 extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 alignment);
 
+/* JAUSection::newStaticSeqDataBlock_ */
+extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size);
+
 extern "C" void fn_8003D5D8(JAUSection* self) {
     if (self->mBst != NULL) {
         if (self->mSectionHeap->mSoundTable != NULL) {

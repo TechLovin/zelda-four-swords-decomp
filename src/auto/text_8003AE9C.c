@@ -120,6 +120,17 @@ void* dtor_8003AE9C(void** self, s16 shouldDelete) {
     return self;
 }
 
+void* fn_8003AF0C(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_80495450;
+        fn_80021D60(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JAISoundMgr* fn_8003AF6C(JAISoundMgr* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtbl = lbl_804954B8;

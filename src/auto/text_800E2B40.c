@@ -595,12 +595,16 @@ s32 fn_800E3BFC(J3DMtxBuffer* self);                                       /* se
 s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum); /* createDoubleDrawMtx */
 s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum); /* createBumpMtxArray */
 
+#pragma cplusplus on
 typedef struct J3DShapeTable {
+    J3DShape* getShapeNodePointer(u16 idx) const { return mShapeNodePointer[idx]; }
+
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mShapeNum;
     /* 0x8 */ J3DShape** mShapeNodePointer;
     /* 0xC */ void* mShapeName;
 } J3DShapeTable; /* size = 0x10 */
+#pragma cplusplus reset
 
 static inline J3DMaterial* J3DMaterialTable_getMaterialNodePointer(const J3DMaterialTable* self, u16 idx) {
     return self->mMaterialNodePointer[idx];
@@ -934,24 +938,20 @@ void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** 
 #pragma use_lmw_stmw reset
 
 void fn_800E36AC(J3DJointTree* self) {
-    s32 j;
+    s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
+    u16 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
+    u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
+    f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
+    u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
     u16 i;
-    s32 wEvlpMtxNum = self->mWEvlpMtxNum;
-    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
-    u16* importantMtxIdx;
-    f32* mixWeight;
-    u16* mixMtxIndex;
-
-    mixMtxIndex = self->mWEvlpMixMtxIndex;
-    mixWeight = self->mWEvlpMixWeight;
-    importantMtxIdx = self->mWEvlpImportantMtxIdx;
+    s32 j;
 
     for (i = 0; i < drawFullWgtMtxNum; i++) {
         importantMtxIdx[i] = self->mDrawMtxData.mDrawMtxIndex[i];
     }
 
     for (j = 0; j < wEvlpMtxNum; j++) {
-        s32 mixNum = self->mWEvlpMixMtxNum[(u16)j];
+        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, j);
         f32* weights = mixWeight;
         u16* indices = mixMtxIndex;
         u16 idx = 0;
@@ -967,7 +967,7 @@ void fn_800E36AC(J3DJointTree* self) {
             mixMtxIndex++;
         }
 
-        importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
+        importantMtxIdx[j + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
     }
 }
 
@@ -1204,7 +1204,7 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800E4570(J3DMtxBuffer* self) {
-    u16 drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree);
+    u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
 
     for (u16 i = 0; i < drawMtxNum; i++) {
         if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {

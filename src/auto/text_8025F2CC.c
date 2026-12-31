@@ -37,3 +37,38 @@ static inline u8 UnkPlayer_isUnk0xD68Set(UnkPlayer* player) {
     }
     return FALSE;
 }
+
+u8 fn_8025F2CC(UnkPlayer* player) {
+    u8 isSet;
+
+    if (fn_80270A8C(player)) {
+        return FALSE;
+    }
+    isSet = UnkPlayer_isUnk0xD64Set(player);
+    if (isSet) {
+        return FALSE;
+    }
+    isSet = UnkPlayer_isUnk0xD68Set(player);
+    if (isSet) {
+        return FALSE;
+    }
+    if (fn_8024BBB0(player)) {
+        return FALSE;
+    }
+    if (fn_80241230(player)) {
+        return FALSE;
+    }
+    if (fn_802412A4(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+    if (player->unk_0x10 > lbl_80540150) {
+        return FALSE;
+    }
+    if (player->unk_0xD88 < 0 && fn_80240808(player) && fn_802486A0(player) == 5) {
+        return FALSE;
+    }
+    return TRUE;
+}

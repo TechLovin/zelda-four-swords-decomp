@@ -276,7 +276,8 @@ public:
     /* 0x04 */ u8 unk_0x04[0x20 - 0x04];
     /* 0x20 */ TBox2 mBounds;
     /* 0x30 */ TBox2 mGlobalBounds;
-    /* 0x40 */ u8 unk_0x40[0xB2 - 0x40];
+    /* 0x40 */ u8 unk_0x40[0xB1 - 0x40];
+    /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 mAlpha;
     /* 0xB3 */ u8 unk_0xB3[0xD4 - 0xB3];
     /* 0xD4 */ f32 mTranslateX;
@@ -963,6 +964,14 @@ extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
         return JUTColor(0xFFFFFFFF);
     }
     return white;
+}
+
+extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
+    self->mAlpha = alpha;
+    for (u8 i = 0; i < 4; i++) {
+        J2DWindowEx::setMaterialAlpha(self->mFrameMaterial[i], alpha);
+    }
+    J2DWindowEx::setMaterialAlpha(self->mContentsMaterial, alpha);
 }
 
 #pragma cplusplus reset

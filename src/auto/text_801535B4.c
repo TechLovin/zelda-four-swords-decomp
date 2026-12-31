@@ -30,6 +30,10 @@ typedef struct {
 
 extern SinCosEntry lbl_8052EBC0[];
 
+f32 fn_801544FC(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
 void fn_801546E4(void) {
 
 }

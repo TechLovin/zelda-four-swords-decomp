@@ -64,7 +64,7 @@ struct Vec2 {
     f32 lengthSquared() const { return square(x) + square(y); }
     bool operator==(const Vec2& other) const { return x == other.x && y == other.y; }
     f32 length() const {
-        return sqrtf(square(x) + square(y));
+        return sqrtf(lengthSquared());
     }
 };
 

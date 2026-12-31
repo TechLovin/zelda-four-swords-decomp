@@ -522,6 +522,12 @@ JUTNameTab* fn_8008E93C(JUTNameTab* self) {
     return self;
 }
 
+JUTNameTab* fn_8008E97C(JUTNameTab* self, const ResNTAB* nameTable) {
+    self->vtable = lbl_804994B0;
+    fn_8008E9B8(self, nameTable);
+    return self;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on

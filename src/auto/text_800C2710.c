@@ -5255,6 +5255,19 @@ void fn_800D9AAC(J3DTevBlockPatched* self) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D9B08(J3DTevBlock16* self) {
+    u32 i;
+
+    for (i = 0; i < 3; i++) {
+        fn_800D2A98(i + 1, self->mTevColor[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        fn_800D2930(i, self->mTevKColor[i]);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800D9CA8(J3DTevBlock16* self) {
     u8 stageNum = self->mTevStageNum;
     u32 i;

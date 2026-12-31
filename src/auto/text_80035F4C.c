@@ -66,3 +66,23 @@ s32 fn_80039130(void* list) {
     return 0;
 }
 
+void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
+    s32 i;
+
+    mgr->mVolume = 1.0f;
+    mgr->mPitch = 1.0f;
+    mgr->mFxMix = 0.0f;
+    mgr->mPan = 0.5f;
+    mgr->mDolby = 0.0f;
+    mgr->unk_0x34 = 0.0f;
+    mgr->unk_0x48 = 0;
+    mgr->mTrack = track;
+
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        mgr->mChannels[i] = NULL;
+    }
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        mgr->unk_0x38[i] = 0;
+    }
+}
+

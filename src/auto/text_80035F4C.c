@@ -60,3 +60,9 @@ s32 fn_80039060(JASTrack* track) {
     fn_800378A0(track, 0, 1.0f);
     return 0;
 }
+
+s32 fn_80039130(void* list) {
+    fn_800391E0(list);
+    return 0;
+}
+

@@ -18,3 +18,14 @@ static inline u8 isValueChanged(s32 index) {
     return TRUE;
 }
 
+u8 fn_80303750(s32 player) {
+    s32 remapped = fn_8022F340(player);
+    u8 result = fn_8030A308(lbl_8053AD30, fn_8030AAF4(remapped));
+    if (result) {
+        result = isValueChanged(remapped);
+        if (!result) {
+            result = lbl_8053ACD4[remapped];
+        }
+    }
+    return result;
+}

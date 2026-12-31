@@ -102,14 +102,6 @@ void* fn_801E6AB8(void* self);
 void* fn_801EB950(void* self);
 void fn_80218020(UnkStruct_80218020* self);
 
-static inline UnkStruct_801D789C* getUnk2A8(UnkActor_801D686C* self, u32 index) {
-    return &self->unk_0x2A8[index];
-}
-
-static inline UnkStruct_801D7830* getUnk308(UnkActor_801D686C* self, u32 index) {
-    return &self->unk_0x308[index];
-}
-
 /* The original is a C++ constructor: its exception table destroys the members and the base class. */
 #pragma cplusplus on
 class UnkBase_801D0F40 {

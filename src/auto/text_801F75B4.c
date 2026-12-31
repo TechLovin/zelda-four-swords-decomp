@@ -22,6 +22,91 @@ typedef struct UnkManager_801F75B4 {
     /* 0x1008 */ s32 mCount;
 } UnkManager_801F75B4;
 
+static inline s32 getCount(const UnkManager_801F75B4* self) { return self->mCount; }
+
+extern f32 lbl_80539D40[]; /* __float_max */
+s32 fn_801F7664(UnkManager_801F75B4* self, f32* pos, f32* outDistance) {
+    s32 id = -1;
+    f32 minDistance = 1000000.0f;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801F75B4* actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C && actor->unk_0x1A8 == 1) {
+            f32 dx = pos[0] - *(f32*)&actor->unk_0x008[0x4];
+            f32 dy = pos[1] - *(f32*)&actor->unk_0x008[0x8];
+            f32 distance = dx * dx + dy * dy;
+            if (distance < minDistance) {
+                id = actor->unk_0x198;
+                minDistance = distance;
+            }
+        }
+    }
+    if (outDistance != NULL) {
+        *outDistance = minDistance;
+    }
+    return id;
+}
+
+s32 fn_801F76F0(UnkManager_801F75B4* self, u32 type, s32 arg2, f32* pos, s32 excludeId) {
+    f32 minDistance = lbl_80539D40[0];
+    s32 id = -1;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801F75B4* actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && arg2 == actor->unk_0x004 &&
+            excludeId != actor->unk_0x198) {
+            f32 dy = *(f32*)&actor->unk_0x008[0x8] - pos[1];
+            f32 dx = *(f32*)&actor->unk_0x008[0x4] - pos[0];
+            f32 distance = dx * dx + dy * dy;
+            if (distance < minDistance) {
+                minDistance = distance;
+                id = actor->unk_0x198;
+            }
+        }
+    }
+    return id;
+}
+
+s32 fn_801F778C(UnkManager_801F75B4* self, u32 type, f32* pos, f32* outDistance) {
+    s32 id = -1;
+    f32 minDistance = 1000000.0f;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801F75B4* actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
+            f32 dx = pos[0] - *(f32*)&actor->unk_0x008[0x4];
+            f32 dy = pos[1] - *(f32*)&actor->unk_0x008[0x8];
+            f32 distance = dx * dx + dy * dy;
+            if (distance < minDistance) {
+                id = actor->unk_0x198;
+                minDistance = distance;
+            }
+        }
+    }
+    if (outDistance != NULL) {
+        *outDistance = minDistance;
+    }
+    return id;
+}
+
+s32 fn_801F7818(UnkManager_801F75B4* self, u32 type, s32 arg2, UnkActor_801F75B4** out, s32 excludeId) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801F75B4* actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C && arg2 == actor->unk_0x004 && type == actor->unk_0x1A0 &&
+            excludeId != actor->unk_0x198) {
+            *out++ = actor;
+            count++;
+        }
+    }
+    return count;
+}
+
 extern "C" s32 fn_801F7884(UnkManager_801F75B4* self, u32 type, s32 arg2) {
     UnkActor_801F75B4* actor;
     s32 i;
@@ -66,8 +151,9 @@ extern "C" s32 fn_801F7AB8(UnkManager_801F75B4* self, u32 type, s32 id) {
     UnkActor_801F75B4* actor;
     s32 i;
     s32 count = 0;
+    s32 actorCount = self->mCount;
 
-    for (i = 0; i < self->mCount; i++) {
+    for (i = 0; i < actorCount; i++) {
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && id != actor->unk_0x198) {
             actor->unk_0x11C = false;

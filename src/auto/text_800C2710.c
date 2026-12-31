@@ -2340,6 +2340,27 @@ void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
     }
 }
 
+void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
+    u16 i;
+
+    for (i = 0; i < self->mCRegUpdateMaterialNum; i++) {
+        s32 index = fn_8008E9F4(modelData->mMaterialTable.mMaterialName, fn_8008EA8C(&self->mCRegUpdateMaterialName, i));
+        if (index != -1) {
+            self->mCRegUpdateMaterialID[i] = index;
+        } else {
+            self->mCRegUpdateMaterialID[i] = 0xFFFF;
+        }
+    }
+    for (i = 0; i < self->mKRegUpdateMaterialNum; i++) {
+        s32 index = fn_8008E9F4(modelData->mMaterialTable.mMaterialName, fn_8008EA8C(&self->mKRegUpdateMaterialName, i));
+        if (index != -1) {
+            self->mKRegUpdateMaterialID[i] = index;
+        } else {
+            self->mKRegUpdateMaterialID[i] = 0xFFFF;
+        }
+    }
+}
+
 J3DAnmColor* fn_800C69D8(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A8E8;
@@ -5742,6 +5763,22 @@ extern "C" void fn_800DC574(J3DTevBlock1* self, J3DTevBlock* block) {
     *(u32*)&self->mTevOrder[0] = *(const u32*)block->getTevOrder(0);
     J3DTevStage_copy(&self->mTevStage[0], block->getTevStage(0));
     self->mIndTevStage[0] = *block->getIndTevStage(0);
+}
+
+/* J3DIndBlockFull::reset */
+extern "C" void fn_800DD040(J3DIndBlockFull* self, J3DIndBlock* block) {
+    u32 i;
+
+    self->mIndTexStageNum = block->getIndTexStageNum();
+    for (i = 0; i < 4; i++) {
+        *(u32*)&self->mIndTexOrder[i] = *(const u32*)block->getIndTexOrder(i);
+    }
+    for (i = 0; i < 3; i++) {
+        fn_800E48EC(&self->mIndTexMtx[i], block->getIndTexMtx(i));
+    }
+    for (i = 0; i < 4; i++) {
+        *(u32*)&self->mIndTexCoordScale[i] = *(const u32*)block->getIndTexCoordScale(i);
+    }
 }
 
 /* J3DPEBlockFogOff::reset */

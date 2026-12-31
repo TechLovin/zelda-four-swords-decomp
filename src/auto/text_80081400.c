@@ -137,9 +137,10 @@ void fn_80082448(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::recycle
 /* JKRExpHeap::getUsedSize */
 static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
     CMemBlock* block;
-    u32 size = 0;
+    u32 size;
 
     fn_80043568(self->mMutex);
+    size = 0;
     for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
         if (block->mGroupId == groupId) {
             size += block->mSize + sizeof(CMemBlock);
@@ -383,6 +384,29 @@ CMemBlock* fn_80082DF0(void* ptr) {
         }
     }
     return NULL;
+}
+
+void fn_80082E0C(JKRExpHeap* self, HeapState* state, u32 id) {
+    CMemBlock* block;
+    u32 checkCode;
+
+    state->mId = id;
+    if (id <= 0xFF) {
+        state->mUsedSize = JKRExpHeap_getUsedSize(self, id);
+    } else {
+        state->mUsedSize = self->mSize - fn_80083A68((JKRHeap*)self);
+    }
+    checkCode = 0;
+    for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
+        if (id <= 0xFF) {
+            if (block->mGroupId == id) {
+                checkCode += (u32)block * 3;
+            }
+        } else {
+            checkCode += (u32)block * 3;
+        }
+    }
+    state->mCheckCode = checkCode;
 }
 
 BOOL fn_80082F00(void* self, HeapState* a, HeapState* b) {

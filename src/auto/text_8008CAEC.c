@@ -528,6 +528,27 @@ u32 fn_8008DDB0(CStick* self, u32 button) {
     return button;
 }
 
+void fn_8008DE64(CRumble* self, JUTGamePad* pad) {
+    if (pad->mPortNum >= 0 && pad->mPortNum < 4) {
+        lbl_8053A934[pad->mPortNum] = FALSE;
+        fn_8008DF30(pad->mPortNum, TRUE);
+    }
+    self->mFrame = 0;
+    self->mLength = 0;
+    self->mData = NULL;
+    self->mFrameCount = 0;
+    self->unk_0x10 = 0;
+    lbl_8053A938 = 0xF0000000;
+}
+
+void fn_8008E2B8(CRumble* self, s16 port) {
+    self->mLength = 0;
+    if (CRumble_isEnabled(lbl_80499470[port])) {
+        fn_8004EA24(port, PAD_MOTOR_STOP_HARD);
+        lbl_8053A934[port] = FALSE;
+    }
+}
+
 JUTGamePad* fn_8008E328(s32 port) {
     JSUPtrLink* link;
 

@@ -104,7 +104,76 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2() {}
+    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+
+    /* 0x00 */ TVec2 i;
+    /* 0x08 */ TVec2 f;
+};
+
+typedef f32 Mtx[3][4];
+typedef f32 Mtx44[4][4];
+
+typedef enum GXProjectionType {
+    GX_PERSPECTIVE,
+    GX_ORTHOGRAPHIC
+} GXProjectionType;
+
+class J2DGrafContext {
+public:
+    /* 0x08 */ virtual ~J2DGrafContext();
+    /* 0x0C */ virtual void place(const TBox2& bounds);
+    /* 0x10 */ virtual void place(f32 x, f32 y, f32 width, f32 height);
+    /* 0x14 */ virtual void setPort();
+    /* 0x18 */ virtual void setup2D();
+    /* 0x1C */ virtual void setScissor();
+    /* 0x20 */ virtual s32 getGrafType() const;
+    /* 0x24 */ virtual void setLookat();
+
+    /* 0x04 */ TBox2 mBounds;
+    /* 0x14 */ TBox2 mScissorBounds;
+    /* 0x24 */ u32 mColorTL;
+    /* 0x28 */ u32 mColorTR;
+    /* 0x2C */ u32 mColorBR;
+    /* 0x30 */ u32 mColorBL;
+    /* 0x34 */ u8 unk_0x34[0x40 - 0x34];
+    /* 0x40 */ Mtx44 mMtx44;
+    /* 0x80 */ Mtx mPosMtx;
+    /* 0xB0 */ u8 unk_0xB0[0xBC - 0xB0];
+}; // size 0xBC
+
+class J2DOrthoGraph : public J2DGrafContext {
+public:
+    /* 0xBC */ TBox2 mOrtho;
+    /* 0xCC */ f32 mNear;
+    /* 0xD0 */ f32 mFar;
+}; // size 0xD4
+
 extern "C" {
+extern u8 lbl_80499520[]; /* J2DOrthoGraph vtable */
+
+void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f); /* C_MTXOrtho */
+void fn_8005FCC4(const Mtx44 mtx, GXProjectionType type);          /* GXSetProjection */
+J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 height); /* J2DGrafContext::J2DGrafContext */
+void fn_80093F10(J2DGrafContext* self);                             /* J2DGrafContext::setPort */
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 }
 

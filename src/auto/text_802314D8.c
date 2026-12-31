@@ -48,23 +48,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
 s32 fn_80242624(UnkPlayer* player, const Vec3f* pos);
 
-#pragma cplusplus on
-class TVec3f {
-public:
-    f32 x;
-    f32 y;
-    f32 z;
-
-    inline TVec3f(const TVec3f& other) {
-        __vec2x32float__ xy = reinterpret_cast<const __vec2x32float__&>(other);
-        f32 vz = other.z;
-
-        reinterpret_cast<__vec2x32float__&>(*this) = xy;
-        z = vz;
-    }
-};
-#pragma cplusplus reset
-
 s32 fn_802314D8(s32 index, const Vec3f* pos) {
     Vec3f copy;
 

@@ -376,7 +376,7 @@ void fn_801964AC(UnkActor* self) {
             }
         }
         if (lbl_804A2118[self->unk_0x28C][self->mWork[0]] == 0xFF) {
-            if ((self->unk_0x28C >= 0 && self->unk_0x28C <= 1) || self->unk_0x28C == 5 || self->unk_0x28C == 3 ||
+            if (self->unk_0x28C == 1 || self->unk_0x28C == 0 || self->unk_0x28C == 5 || self->unk_0x28C == 3 ||
                 self->unk_0x28C == 10 || self->unk_0x28C == 12) {
                 self->mWork[0] = 0;
                 if (self->unk_0x28C == 10 && (self->mTimers[2] != 0 || self->unk_0x230 != 11)) {

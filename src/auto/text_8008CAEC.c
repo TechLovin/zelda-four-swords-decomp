@@ -86,6 +86,7 @@ void fn_8008D910(CButton* self);                           /* JUTGamePad::CButto
 void fn_8008DADC(CStick* self);                            /* JUTGamePad::CStick::clear */
 void fn_8008DE64(CRumble* self, JUTGamePad* pad);          /* JUTGamePad::CRumble::clear */
 
+extern u8 lbl_80499428[];       /* JUTFont's vtable */
 extern u8 lbl_80499490[];       /* JUTGamePad's vtable */
 extern JSUPtrList lbl_8052E8A0; /* JUTGamePad::mPadList */
 extern u8 lbl_8053A920;         /* JUTGamePad::mListInitialized */
@@ -369,13 +370,10 @@ void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
 }
 
 #pragma cplusplus on
-BOOL fn_8008E4A4(u32 mask) {
-    u32 allBits = 0xFFFFFFFF;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
+extern "C" BOOL fn_8008E4A4(u32 mask) {
+    for (int i = 0; i < 4; i++) {
         if (lbl_8053A928 & lbl_80499480[i]) {
-            mask &= lbl_80499480[i] ^ allBits;
+            mask &= lbl_80499480[i] ^ 0xFFFFFFFFLL;
         }
     }
     return fn_8004E4C0(mask) != 0;

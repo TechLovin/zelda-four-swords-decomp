@@ -69,3 +69,51 @@ static inline void Vec3f_Scale(Vec3f* v, f32 scale) {
     v->z *= scale;
 }
 
+f32 fn_80233C08(Vec3f* v) {
+    f32 lengthSq = Vec3f_LengthSq(v);
+    f32 invLength;
+
+    if (lengthSq <= lbl_8054000C * lbl_80539D44[0]) {
+        return lbl_80540008;
+    }
+    invLength = invSqrt(lengthSq);
+    Vec3f_Scale(v, invLength);
+    return invLength * lengthSq;
+}
+
+BOOL fn_80233C9C(const Rect* a, const Rect* b) {
+    f32 left = a->left;
+    f32 top = a->top;
+    f32 right = a->right;
+    f32 bottom = a->bottom;
+    BOOL result;
+
+    if (left <= b->left) {
+        left = b->left;
+    }
+    if (top <= b->top) {
+        top = b->top;
+    }
+    if (right >= b->right) {
+        right = b->right;
+    }
+    if (bottom >= b->bottom) {
+        bottom = b->bottom;
+    }
+    result = FALSE;
+    if (right >= left && bottom >= top) {
+        result = TRUE;
+    }
+    return result;
+}
+
+u8 fn_80233D20(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return lbl_8053AC90->unk_0x4[index]->unk_0x43F;
+    }
+    return 0;
+}
+

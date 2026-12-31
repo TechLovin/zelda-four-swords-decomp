@@ -1418,6 +1418,10 @@ void fn_800DEA88(void) {
 
 }
 
+u32 fn_800DEB2C(void) {
+    return 'TVPT';
+}
+
 void fn_800DEB38(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xD0) = arg1;
 }

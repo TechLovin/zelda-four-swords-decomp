@@ -36,16 +36,23 @@ static inline void Rect_Set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom
     rect->bottom = bottom;
 }
 
-static inline f32 toScreenX(const UnkActor* actor, f32 x) {
-    return x + actor->mPos.x;
+static inline void Vec2f_Set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
 }
 
-static inline f32 toScreenY(const UnkActor* actor, f32 y) {
-    return y + actor->mPos.y - actor->mPos.z;
+static inline void Rect_SetPoints(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    Vec2f_Set((Vec2f*)&rect->left, left, top);
+    Vec2f_Set((Vec2f*)&rect->right, right, bottom);
+}
+
+static inline void Rect_GetCenter(const Rect* rect, Vec2f* center) {
+    center->x = lbl_8053F74C * (rect->left - rect->right) + rect->right;
+    center->y = lbl_8053F74C * (rect->top - rect->bottom) + rect->bottom;
 }
 
 static inline f32 lerp(f32 a, f32 b, f32 t) {
-    return t * (b - a) + a;
+    return t * (a - b) + b;
 }
 
 void fn_801F3128(UnkActor* actor, Vec2f* center) {
@@ -53,60 +60,22 @@ void fn_801F3128(UnkActor* actor, Vec2f* center) {
     f32 top;
     f32 right;
     f32 bottom;
-    f32 z;
-    f32 x;
 
-    z = actor->mPos.z;
-    bottom = actor->unk_0x60.bottom + actor->mPos.y - z;
-    x = actor->mPos.x;
-    right = actor->unk_0x60.right + x;
-    top = actor->unk_0x60.top + actor->mPos.y - z;
-    left = actor->unk_0x60.left + x;
-    center->x = lbl_8053F74C * (left - right) + right;
-    center->y = lbl_8053F74C * (top - bottom) + bottom;
+    bottom = toScreenY(actor, actor->unk_0x60.bottom);
+    right = toScreenX(actor, actor->unk_0x60.right);
+    top = toScreenY(actor, actor->unk_0x60.top);
+    left = toScreenX(actor, actor->unk_0x60.left);
+    center->x = lerp(right, left, lbl_8053F74C);
+    center->y = lerp(bottom, top, lbl_8053F74C);
 }
 
 void fn_801F317C(UnkActor* actor, Rect* rect) {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    f32 y;
-    f32 z;
-    f32 x;
-
-    y = actor->mPos.y;
-    z = actor->mPos.z;
-    x = actor->mPos.x;
-    top = actor->unk_0x70.top + y - z;
-    left = actor->unk_0x70.left + x;
-    bottom = actor->unk_0x70.bottom + y - z;
-    right = actor->unk_0x70.right + x;
-    rect->left = left;
-    rect->top = top;
-    rect->right = right;
-    rect->bottom = bottom;
+    Rect_Set(rect, toScreenX(actor, actor->unk_0x70.left), toScreenY(actor, actor->unk_0x70.top),
+             toScreenX(actor, actor->unk_0x70.right), toScreenY(actor, actor->unk_0x70.bottom));
 }
 
 void fn_801F31C4(UnkActor* actor, Rect* rect) {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    f32 y;
-    f32 z;
-    f32 x;
-
-    y = actor->mPos.y;
-    z = actor->mPos.z;
-    x = actor->mPos.x;
-    left = actor->unk_0x60.left + x;
-    top = actor->unk_0x60.top + y - z;
-    bottom = actor->unk_0x60.bottom + y - z;
-    right = actor->unk_0x60.right + x;
-    rect->left = left;
-    rect->top = top;
-    rect->right = right;
-    rect->bottom = bottom;
+    Rect_Set(rect, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
+             actor->unk_0x60.right + actor->mPos.x, actor->unk_0x60.bottom + actor->mPos.y - actor->mPos.z);
 }
 

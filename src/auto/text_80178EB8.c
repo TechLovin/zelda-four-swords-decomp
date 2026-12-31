@@ -28,6 +28,12 @@ void fn_80178EB8(UnkStruct_80178EB8* __restrict self, const Vec3f* __restrict sr
     self->unk_0xA4.z = src->z;
 }
 
+void fn_80178ED4(Vec3s* vec, s16 x, s16 y, s16 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
 void fn_80178F00(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;

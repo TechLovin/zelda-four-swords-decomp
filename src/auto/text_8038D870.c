@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkStruct_80391678 {
     /* 0x00 */ u8 unk_0x00[0x4];
@@ -26,3 +27,15 @@ extern UnkStruct_8053AD78* lbl_8053AD78;
 
 void fn_80391678(UnkStruct_80391678* self);
 
+void fn_8038D870(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_80391678(lbl_8053AD78->unk_0x114[i]);
+        lbl_8053AD78->unk_0x114[i]->unk_0x04 = lbl_8053AD78->unk_0x08;
+        lbl_8053AD78->unk_0xFC[i] = -1;
+        lbl_8053AD78->unk_0xF0[i] = 0;
+    }
+    lbl_8053AD78->unk_0xF8 = 0;
+    lbl_8053AD78->unk_0xE4 = 0;
+}

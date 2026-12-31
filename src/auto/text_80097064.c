@@ -1513,6 +1513,24 @@ extern "C" void fn_80099DDC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2
     fn_80099F5C(self);
 }
 
+extern "C" void fn_80099E0C(J2DPicture* self) {
+    u32 konstColor = 0;
+
+    for (u8 i = 1; i < self->mTextureNum; i++) {
+        f32 sum = 0.0f;
+        for (u8 j = 0; j < i; j++) {
+            sum += self->mBlendColorRatio[j];
+        }
+
+        f32 total = sum + self->mBlendColorRatio[i];
+        if (total != 0.0f) {
+            konstColor |= (u8)(255.0f * (1.0f - sum / total)) << ((i - 1) * 8);
+        }
+    }
+
+    self->mBlendKonstColor = konstColor;
+}
+
 extern "C" void fn_8009A0AC(J2DPicture* self, JUTColor* color) {
     color[0] = self->mCornerColor[0];
     color[1] = self->mCornerColor[1];
@@ -2844,7 +2862,7 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A3424(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox) {
+extern "C" void fn_800A3424(J2DWindowEx* self, const TBox2& __restrict box, const TBox2& contentsBox) {
     Mtx mtx;
 
     self->rewriteAlpha();

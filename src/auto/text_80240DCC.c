@@ -35,9 +35,27 @@ struct UnkActor {
         }
         return result;
     }
-    bool hasId() const { return unk_0xCE8 != 0 && unk_0x3B4 != 8; }
-    bool isIdUnset() const { return hasId() && !fn_802D7804(fn_802D6A9C(), unk_0x3B4, 1); }
-    bool isReady() const { return isIdUnset() && isIdSetOrNone(unk_0xCE4); }
+    bool hasId() const {
+        bool result = false;
+        if (unk_0xCE8 != 0 && unk_0x3B4 != 8) {
+            result = true;
+        }
+        return result;
+    }
+    bool isIdUnset() const {
+        bool result = false;
+        if (hasId() && !fn_802D7804(fn_802D6A9C(), unk_0x3B4, 1)) {
+            result = true;
+        }
+        return result;
+    }
+    bool isReady() const {
+        bool result = false;
+        if (isIdUnset() && isIdSetOrNone(unk_0xCE4)) {
+            result = true;
+        }
+        return result;
+    }
 };
 
 bool fn_80240DCC(UnkActor* self) {

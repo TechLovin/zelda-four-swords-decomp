@@ -12,3 +12,10 @@ typedef struct UnkActor {
 void fn_80221250(UnkActor* self);
 void fn_801CE4E8(UnkActor* self);
 
+void fn_80221BE4(UnkActor* self) {
+    if (self->unk_0x248 == 2) {
+        fn_80221250(self);
+    } else {
+        fn_801CE4E8(self);
+    }
+}

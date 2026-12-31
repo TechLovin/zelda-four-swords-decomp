@@ -190,6 +190,17 @@ JKRAramArchive* fn_80079F38(JKRAramArchive* self, s32 entryNum, s32 mountDirecti
     return self;
 }
 
+JKRFile* fn_8007A138(JKRFile* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = lbl_80498B90;
+        fn_8007E75C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection) {
     if (entryNum < 0) {
         return FALSE;

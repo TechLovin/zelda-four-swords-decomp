@@ -299,6 +299,19 @@ BOOL fn_800772F4(int c) {
     return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
 }
 
+extern void* lbl_804989BC[];
+void* fn_80087714(void* self, s16 flag);
+void* dtor_8007734C(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_804989BC;
+        fn_80087714(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_80498B00[];
 void* fn_80077844(void* self, s16 flag) {
     if (self != NULL) {

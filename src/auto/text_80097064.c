@@ -320,6 +320,21 @@ typedef struct J3DAnmKeyLoader {
     /* 0x04 */ J3DAnmTransformKey* mAnm;
 } J3DAnmKeyLoader;
 
+/* Every block of a J3D/J2D data file starts with this */
+typedef struct JUTDataBlockHeader {
+    /* 0x0 */ s32 mType;
+    /* 0x4 */ u32 mSize;
+} JUTDataBlockHeader; // size 0x8
+
+typedef struct JUTDataFileHeader {
+    /* 0x00 */ u32 mMagic;
+    /* 0x04 */ u32 mType;
+    /* 0x08 */ u32 mFileSize;
+    /* 0x0C */ u32 mBlockNum;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ JUTDataBlockHeader mFirstBlock;
+} JUTDataFileHeader;
+
 /* JSUTree<J2DPane>: the list of child panes, then this pane's link in its parent's list */
 typedef struct J2DPaneTree {
     /* 0x00 */ void* mHead;

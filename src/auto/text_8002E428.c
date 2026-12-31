@@ -3,18 +3,47 @@
 
 typedef struct JKRHeap JKRHeap;
 
+/* velocity region */
 typedef struct UnkEntry_8002E800 {
-    /* 0x0 */ u8 unk_0x0[0x10];
+    /* 0x0 */ s32 mMaxVelocity;
+    /* 0x4 */ u32 mWaveId;
+    /* 0x8 */ f32 unk_0x8;
+    /* 0xC */ f32 unk_0xC;
 } UnkEntry_8002E800; /* size 0x10 */
 
+/* key region */
 typedef struct UnkTable_8002E800 {
-    /* 0x0 */ s32 unk_0x0;
+    /* 0x0 */ s32 unk_0x0; /* highest key */
     /* 0x4 */ u32 mCount;
     /* 0x8 */ UnkEntry_8002E800* mEntries;
 } UnkTable_8002E800; /* size 0xC */
 
+/* JSystem's JASInstParam */
+typedef struct JASInstParam {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ u32 mWaveId;
+    /* 0x1C */ void** mOscData;
+    /* 0x20 */ u32 mOscCount;
+    /* 0x24 */ u8 mIsPercussion;
+    /* 0x26 */ u16 mDirectRelease;
+} JASInstParam; /* size 0x28 */
+
+#pragma cplusplus on
+/* This only declares the virtual function, to call it. */
+class JASInstEffectVirtual {
+public:
+    /* 0x08 */ virtual void effect(s32 key, s32 velocity, JASInstParam* param);
+};
+#pragma cplusplus reset
+
 typedef struct JASInstEffect {
     /* 0x0 */ struct JASInstEffect* mNext;
+    /* 0x4 */ struct JASInstEffectVirtual* mObject;
 } JASInstEffect;
 
 /* names inferred from JAudio ('BSIC' type id, key map of 0xC byte entries) */

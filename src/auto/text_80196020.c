@@ -108,3 +108,8 @@ void fn_80196CF4(UnkActor* __restrict self, const Vec3f* __restrict pos) {
     self->unk_0x0B0.y = pos->y;
 }
 
+void fn_80196D18(UnkActor* self, f32 x, f32 y) {
+    self->unk_0x0B0.x = x;
+    self->unk_0x0B0.y = y;
+}
+

@@ -11,3 +11,8 @@ typedef f32 Mtx[3][4];
 
 extern const f32 lbl_8053F150; /* 0.0f */
 
+void fn_801D6CEC(const Mtx mtx, Vec3f* __restrict scale) {
+    scale->x = mtx[0][0];
+    scale->y = mtx[1][1];
+    scale->z = lbl_8053F150;
+}

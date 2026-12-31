@@ -66,7 +66,7 @@ void fn_8008DF30(s32 port, u8 stopHard);  /* JUTGamePad::CRumble::stopMotor */
 /* JUTGamePad::CRumble::isEnabled */
 #pragma cplusplus on
 static inline bool CRumble_isEnabled(u32 mask) {
-    return (lbl_8053A938 & mask) != 0;
+    return (lbl_8053A938 & mask) ? TRUE : FALSE;
 }
 #pragma cplusplus reset
 
@@ -575,14 +575,15 @@ void fn_8008E1FC(CRumble* self, u8* data, ERumble rumble, u32 length) {
     }
 }
 
-void fn_8008E2B8(CRumble* self, s16 port) {
+#pragma cplusplus on
+extern "C" void fn_8008E2B8(CRumble* self, s16 port) {
     self->mLength = 0;
     if (CRumble_isEnabled(lbl_80499470[port])) {
         fn_8004EA24(port, PAD_MOTOR_STOP_HARD);
         lbl_8053A934[port] = FALSE;
     }
 }
-
+#pragma cplusplus reset
 JUTGamePad* fn_8008E328(s32 port) {
     JSUPtrLink* link;
 

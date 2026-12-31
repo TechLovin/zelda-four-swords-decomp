@@ -6011,6 +6011,25 @@ extern "C" void fn_800DC058(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DC290(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
+    u32 i;
+
+    self->mTexGenNum = block->getTexGenNum();
+    for (i = 0; i < 8; i++) {
+        *(u32*)&self->mTexCoord[i] = *(const u32*)block->getTexCoord(i);
+    }
+    for (i = 0; i < 8; i++) {
+        if (block->getTexMtx(i) != NULL && self->mTexMtx[i] != NULL) {
+            memcpy(self->mTexMtx[i], block->getTexMtx(i), sizeof(J3DTexMtx));
+            fn_80040F90(self->mTexMtx[i], sizeof(J3DTexMtx));
+        }
+    }
+    fn_800E49BC(&self->mNBTScale, block->getNBTScale());
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

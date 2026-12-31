@@ -3292,6 +3292,25 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
     buffer->mCurrentVtxNrm = buffer->mVtxNrmArray[0];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx) {
+    int weightIdx = 0;
+
+    if (self->mAnmCluster != 0) {
+        for (u16 i = 0; i < idx; i++) {
+            weightIdx += self->mDeformData->mClusterPointer[i].mKeyNum;
+        }
+
+        u16 keyNum = self->mDeformData->mClusterPointer[idx].mKeyNum;
+        for (u16 i = 0; i < keyNum; i++) {
+            self->mWeightList[i] = self->mAnmCluster->getWeight(weightIdx++);
+        }
+
+        fn_800C8290(self, buffer, idx, self->mWeightList);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800C845C(J3DDeformer* self, int keyNum, f32* weightList) {
     f32 totalWeight = 0.0f;
     f32 scale;
@@ -4567,7 +4586,7 @@ extern "C" void fn_800CD974(J3DModelLoader* self, const J3DMaterialBlock* block,
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
+extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory factory;
     u16 i;
 

@@ -4016,6 +4016,10 @@ u32 fn_8004F8A0(void) {
     return (__AIRegs[0] >> 1) & 1;
 }
 
+u8 fn_8004F8CC(void) {
+    return __AIRegs[1] & 0xFF;
+}
+
 s32 fn_80050074(void) {
     extern s32 lbl_8053A63C;
     return lbl_8053A63C;

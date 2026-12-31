@@ -15,7 +15,17 @@ typedef struct OSThread {
 #define VIDEO_DECODE_STACK_SIZE 0x64000
 #define VIDEO_DECODE_BUFFER_COUNT 3
 
-/* The Dolphin SDK's THPVideoDecode.c as a class; lbl_8053AE84 is its only instance. */
+/* The Dolphin SDK's THPAudioDecode.c as a class; lbl_8053AE84 is its only instance. */
+typedef struct THPAudioDecode {
+    /* 0x00000 */ void* vtable;
+    /* 0x00004 */ BOOL mThreadCreated;
+    /* 0x00008 */ OSThread mThread;
+    /* 0x00320 */ u8 mStack[0x64000];
+    /* 0x64320 */ OSMessageQueue mFreeAudioBufferQueue;
+    /* 0x64340 */ OSMessageQueue mDecodedAudioBufferQueue;
+} THPAudioDecode; // the original is larger
+
+/* The Dolphin SDK's THPVideoDecode.c as a class; its threads use lbl_8053AE80. */
 typedef struct THPVideoDecode {
     /* 0x00000 */ void* vtable;
     /* 0x00004 */ BOOL mThreadCreated;

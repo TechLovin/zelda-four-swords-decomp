@@ -236,6 +236,14 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
+    return self->mActors[index];
+}
+
+static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
+    return self->mCount;
+}
+
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
         return TRUE;

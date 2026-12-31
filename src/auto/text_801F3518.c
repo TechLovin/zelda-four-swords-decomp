@@ -9,3 +9,15 @@ typedef struct UnkActor {
     /* 0x16C */ s32 unk_0x16C; // flag index, -1 if none
 } UnkActor;
 
+void* fn_802D6A9C(void);
+void fn_802D7618(void* self, s32 index);
+#pragma exceptions on
+void fn_801F3518(UnkActor* self) {
+    s32 index;
+
+    self->unk_0x11C = 0;
+    index = self->unk_0x16C;
+    if (index != -1) {
+        fn_802D7618(fn_802D6A9C(), index);
+    }
+}

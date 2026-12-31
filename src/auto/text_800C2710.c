@@ -289,6 +289,8 @@ static inline void GDWriteBPCmd(u32 regval) {
 }
 
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
+extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
+extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */
 
 typedef struct J3DAlphaComp {
     /* 0x0 */ u16 mID;

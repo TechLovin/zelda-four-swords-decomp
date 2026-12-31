@@ -1640,10 +1640,6 @@ BOOL fn_80070AF0(u32* status) {
     return !total;
 }
 
-extern void fn_80070A74(s16 interrupt, OSContext* context);
-extern void fn_80070AB4(void);
-extern u32 __OSUnmaskInterrupts(u32 mask);
-extern void (*__OSSetInterruptHandler(s16 interrupt, void (*handler)(s16, OSContext*)))(s16, OSContext*);
 BOOL fn_80070B9C(u32 addr, void* buffer, s32 count) {
     BOOL total = FALSE;
     u32* p = buffer;

@@ -795,6 +795,25 @@ extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
     }
     return self;
 }
+
+extern "C" {
+bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
+J2DPane* fn_80096668(J2DPane* self);                  /* J2DPane::getParentPane */
+}
+
+/* J2DPane::appendChild */
+extern "C" bool fn_800954B4(J2DPane* self, J2DPane* child) {
+    if (child == 0) {
+        return false;
+    }
+    J2DPane* parent = fn_80096668(child);
+    bool result = fn_80086F58(&self->mPaneTree, &child->mPaneTree);
+    if (result && parent == 0) {
+        child->add(self->mBounds.i.x, self->mBounds.i.y);
+        child->calcMtx();
+    }
+    return result;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus reset

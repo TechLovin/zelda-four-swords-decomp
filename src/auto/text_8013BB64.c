@@ -30,3 +30,9 @@ extern J3DSys lbl_80536C50; /* j3dSys */
 void fn_8030DFE8(UnkCamera* self, u8 arg1);
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 
+void fn_8013BB64(UnkCameraOwner* self) {
+    fn_8030DFE8(self->unk_0x24, 0);
+    lbl_80536C50.mDrawBuffer[0] = self->unk_0x08;
+    lbl_80536C50.mDrawBuffer[1] = self->unk_0x0C;
+    fn_800468C4(self->unk_0x24->mViewMtx, lbl_80536C50.mViewMtx);
+}

@@ -24,7 +24,8 @@ typedef struct Random {
 
 extern void fn_80093338(Random* self, u32 seed);
 
-extern f32 lbl_80539D44[]; // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern s8 lbl_8053A358;    // lbl_8053A35C is initialised
 extern Random lbl_8053A35C;
 extern const f32 lbl_8053B1C0; // 2.0f
@@ -67,17 +68,14 @@ static inline f32 Random_getFloat(Random* self) {
     return value - 1.0f * (1.0f - lbl_80539D44[0]);
 }
 
-void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {
-    static s8 initialised;
-    static Random random;
-    f32 value;
-
-    if (!initialised) {
-        fn_80093338(&random, 0);
-        initialised = 1;
+#pragma cplusplus on
+extern "C" void fn_80030828(JASInstRand* __restrict self, s32 key, s32 velocity, JASSoundParams* params) {
+    if (!lbl_8053A358) {
+        fn_80093338(&lbl_8053A35C, 0);
+        lbl_8053A358 = 1;
     }
 
-    value = Random_getFloat(&random) * self->mRange;
+    f32 value = Random_getFloatRange(&lbl_8053A35C, lbl_8053B1C4) * self->mRange;
     value += self->mBase;
 
     switch (self->mTarget) {
@@ -88,7 +86,7 @@ void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* param
             params->mPitch *= value;
             break;
         case 2:
-            params->mPan += value - 0.5;
+            params->mPan += value - lbl_8053B1C8;
             break;
         case 3:
             params->unk_0x04 += value;

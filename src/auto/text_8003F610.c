@@ -386,6 +386,7 @@ typedef struct SramControlBlock {
 
 extern SramControlBlock Scb_804B4DC0;
 extern BOOL fn_80044800(BOOL commit, u32 offset); // UnlockSram
+extern BOOL fn_800444F4(void* buffer, u32 offset, u32 size); // WriteSram
 
 static inline void* LockSram(u32 offset) {
     BOOL enabled = OSDisableInterrupts();

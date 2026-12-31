@@ -1202,6 +1202,17 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+/* J2DScreen::private_set */
+extern "C" bool fn_8009C7E0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
+
+/* J2DScreen::setPriority(JSURandomInputStream*, u32, JKRArchive*) */
+extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
+    if (archive == NULL) {
+        return false;
+    }
+    return fn_8009C7E0(self, stream, flags, archive);
+}
+
 /* J2DScreen::getScreenInformation */
 extern "C" bool fn_8009C980(J2DScreen* self, JSURandomInputStream* stream) {
     J2DScrnInfoHeader info;

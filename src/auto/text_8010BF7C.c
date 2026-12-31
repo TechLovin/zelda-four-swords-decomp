@@ -24,3 +24,18 @@ void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
 
+UnkObject_8010BF7C* fn_8010BF7C(UnkObject_8010BF7C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049CFC8;
+        fn_801EE434(self->unk_0x27C);
+        self->unk_0x27C = NULL;
+        if (&self->unk_0x244 != NULL && &self->unk_0x244.vtable != NULL) {
+            self->unk_0x244.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

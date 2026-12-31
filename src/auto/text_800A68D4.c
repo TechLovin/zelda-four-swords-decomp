@@ -1529,6 +1529,7 @@ extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32
 }
 
 /* J3DGetKeyFrameInterpolation<f32> */
+#pragma scheduling off
 extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame) {
     u32 count;
     u32 half;

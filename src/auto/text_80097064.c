@@ -2596,15 +2596,31 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
     TBox2 contentsBox;
     if (self->mFrameTexture[0] != 0 && self->mFrameTexture[1] != 0 && self->mFrameTexture[2] != 0 &&
         self->mFrameTexture[3] != 0) {
-        contentsBox.i.set(self->mFrameTexture[0]->getWidth(), self->mFrameTexture[0]->getHeight());
-        contentsBox.f.set(box.getWidth() - self->mFrameTexture[1]->getWidth(),
-                          box.getHeight() - self->mFrameTexture[2]->getHeight());
+        contentsBox.set(self->mFrameTexture[0]->getWidth(), self->mFrameTexture[0]->getHeight(),
+                        box.getWidth() - self->mFrameTexture[1]->getWidth(),
+                        box.getHeight() - self->mFrameTexture[2]->getHeight());
     } else {
-        contentsBox.i.set(0.0f, 0.0f);
-        contentsBox.f.set(box.getWidth(), box.getHeight());
+        contentsBox.set(0.0f, 0.0f, box.getWidth(), box.getHeight());
     }
     self->draw_private(box, contentsBox);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
+    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
+        self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
+        fn_8005FDF4(self->mPositionMtx, 0);
+        fn_8005FE94(0);
+        self->mColorAlpha = self->mAlpha;
+        fn_800A05FC(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
+
+        Mtx mtx;
+        fn_80046898(mtx);
+        fn_8005FDF4(mtx, 0);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

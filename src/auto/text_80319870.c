@@ -39,15 +39,15 @@ void fn_80319870(UnkActor_80319870* self) {
     if (self->unk_0x270) {
         switch (self->unk_0x23C & 3) {
         case 1:
-            fn_801F06F0(self, "enemy_both_sob.bin", self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
+            fn_801F06F0(self, lbl_80471638, self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
             fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x26C + self->unk_0x25C, 0, 0, -1);
             break;
         case 2:
-            fn_801F06F0(self, "enemy_both2_sob.bin", self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
+            fn_801F06F0(self, lbl_8047164C, self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
             fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x26C + self->unk_0x25C, 0, 2, -1, 0, 0, 0);
             break;
         case 3:
-            fn_801F06F0(self, "enemy_gc_sob.bin", self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
+            fn_801F06F0(self, lbl_80471660, self->unk_0x26C + self->unk_0x25C, lbl_80541900, lbl_80541900, NULL, 7);
             break;
         }
     }

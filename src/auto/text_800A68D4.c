@@ -213,7 +213,9 @@ typedef struct J2DAnmVtxColor {
 } J2DAnmVtxColor;
 
 typedef struct J2DPictureEx {
-    /* 0x000 */ u8 unk_0x000[0x168];
+    /* 0x000 */ u8 unk_0x000[0xB2];
+    /* 0x0B2 */ u8 mAlpha;
+    /* 0x0B3 */ u8 unk_0x0B3[0x168 - 0xB3];
     /* 0x168 */ J2DMaterial* mMaterial;
     /* 0x16C */ u8 unk_0x16C[4];
     /* 0x170 */ u16 mVtxColorIndex[4];

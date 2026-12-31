@@ -943,8 +943,12 @@ typedef struct J2DTexMtx : public J2DTexMtxInfo {
 
     J2DTexMtx(const J2DTexMtxInfo& info) { J2DTexMtxInfo::operator=(info); }
 
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     void setTexMtxInfo(J2DTexMtxInfo info) { *(J2DTexMtxInfo*)this = info; }
 } J2DTexMtx; // size 0x54
+
+extern "C" void fn_800B5CFC(J2DTexMtx* self); /* J2DTexMtx::calc */
 
 typedef struct J2DTexCoord {
     /* 0x0 */ u8 unk_0x0[0x4];

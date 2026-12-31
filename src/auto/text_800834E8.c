@@ -123,6 +123,10 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
+void dtor_80084580(void* ptr) {
+    fn_800838F4(ptr, 0);
+}
+
 /* JKRHeap::TState */
 struct JKRHeapState {
     /* 0x00 */ u32 mUsedSize;
@@ -208,9 +212,29 @@ void fn_800845C8(void) {
 
 }
 
+u8 fn_800845CC(JKRHeap* self, const JKRHeapState* a, const JKRHeapState* b) {
+    return a->mCheckCode == b->mCheckCode;
+}
+
 void fn_800845E4(void) {
 
 }
+
+JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection) {
+    fn_8007BC7C(self, entryNum, 1);
+    self->vtbl = lbl_80498EF8;
+    self->mIsMounted = FALSE;
+    self->mMountDirection = mountDirection;
+    if (!fn_80084754(self, entryNum, self->mMountDirection)) {
+        return self;
+    }
+    self->mVolumeType = 'RARC';
+    self->mVolumeName = self->mStringTable + self->mNodes->nameOffset;
+    fn_80087010(&lbl_8052E844, &self->mFileLoaderLink);
+    self->mIsMounted = TRUE;
+    return self;
+}
+
 #pragma cplusplus reset
 
 void fn_800851B8(void) {

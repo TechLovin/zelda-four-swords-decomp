@@ -120,3 +120,24 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_804385A0(UnkActor_804385A0* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    void* texture;
+
+    UnkDrawParams_init(&params);
+    if (self->unk_0x24C > 4 || self->unk_0x24C < 0) {
+        return;
+    }
+
+    Mtx_clearTranslation(mtx);
+    params.unk_0x1C = 1;
+    params.unk_0x1D = 7;
+    Mtx_setScale(mtx, self->mScaleX, self->mScaleY, self->mScaleY);
+    params.mMtx = &mtx;
+    texture = fn_804030C4('TIMG', lbl_804B1738[self->unk_0x24C]);
+    if (self->mLayer < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+    }
+}

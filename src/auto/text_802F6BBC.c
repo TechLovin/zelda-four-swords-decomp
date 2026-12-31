@@ -13,18 +13,24 @@ typedef struct UnkStruct_802F6BBC {
 } UnkStruct_802F6BBC;
 
 static inline UnkBuffer* getBuffer(UnkStruct_802F6BBC* self, s32 index) {
+    UnkBuffer* buffer;
+
     if (index >= 0 && index < 4) {
-        return self->unk_0x28[index];
+        buffer = self->unk_0x28[index];
+    } else if (index >= 4 && index < 8) {
+        buffer = self->unk_0x38[index - 4];
+    } else {
+        buffer = self->unk_0x48[index - 8];
     }
-    if (index >= 4 && index < 8) {
-        return self->unk_0x38[index - 4];
-    }
-    return self->unk_0x48[index - 8];
+    return buffer;
 }
 
 void fn_802F6BBC(UnkStruct_802F6BBC* self, s32 srcIndex, s32 dstIndex) {
     UnkBuffer* src = getBuffer(self, srcIndex);
     UnkBuffer* dst = getBuffer(self, dstIndex);
+    int i;
 
-    *dst = *src;
+    for (i = 0; i < 0x1000; i++) {
+        dst->unk_0x0000[i] = src->unk_0x0000[i];
+    }
 }

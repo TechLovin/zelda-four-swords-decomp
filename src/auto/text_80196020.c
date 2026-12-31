@@ -118,3 +118,7 @@ void fn_80196D24(Vec2f* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
+void fn_80196D30(void* arg0, void* arg1) {
+    fn_80134DE4(lbl_8053AAF8, arg0, arg1);
+}
+

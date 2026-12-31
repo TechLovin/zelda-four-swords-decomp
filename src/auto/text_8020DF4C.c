@@ -36,3 +36,18 @@ static inline u8 isState3Or5Or6Or8(UnkActor* self) {
     }
     return result;
 }
+
+u8 fn_8020DF4C(UnkActor* self) {
+    u8 result = FALSE;
+
+    if (self->unk_0x68 - self->unk_0x60 > lbl_8053FA2C && self->unk_0x6C - self->unk_0x64 > lbl_8053FA2C) {
+        result = fn_801F2DB4(self, self->unk_0x1A0, 'NULL', NULL);
+        if (result) {
+            fn_801F0E34(self, 0x5007D, 0);
+            if (isState3Or5Or6Or8(self)) {
+                fn_8020ED5C(self, 4);
+            }
+        }
+    }
+    return result;
+}

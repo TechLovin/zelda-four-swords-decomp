@@ -973,6 +973,34 @@ void fn_800EEF94(s16 y, s16 z, Mtx dst) {
     dst[0][3] = dst[1][3] = dst[2][1] = dst[2][3] = 0.0f;
 }
 
+void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst) {
+    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
+    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
+    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
+    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
+    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+    f32 cosXsinZ;
+    f32 sinXcosZ;
+    f32 sinXsinZ;
+    f32 cosXcosZ;
+
+    dst[0][0] = cosY * cosZ;
+    dst[1][0] = cosY * sinZ;
+    dst[2][0] = -sinY;
+    dst[2][1] = sinX * cosY;
+    dst[2][2] = cosX * cosY;
+    cosXsinZ = cosX * sinZ;
+    sinXcosZ = sinX * cosZ;
+    dst[0][1] = sinXcosZ * sinY - cosXsinZ;
+    dst[1][2] = cosXsinZ * sinY - sinXcosZ;
+    sinXsinZ = sinX * sinZ;
+    cosXcosZ = cosX * cosZ;
+    dst[0][2] = cosXcosZ * sinY + sinXsinZ;
+    dst[1][1] = sinXsinZ * sinY + cosXcosZ;
+    dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
+}
+
 extern u8 lbl_8049C178[];
 void* fn_800EF320(void* self, s16 flag) {
     if (self != NULL) {

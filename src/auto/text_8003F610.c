@@ -976,11 +976,15 @@ typedef struct ARQRequest {
 } ARQRequest; // size 0x20
 
 #define ARQ_TYPE_MRAM_TO_ARAM 0
+#define ARQ_PRIORITY_LOW 0
+#define ARQ_PRIORITY_HIGH 1
 #define ARQ_CHUNK_SIZE_DEFAULT 4096
 
 extern const char* lbl_80539CA8; // __ARQVersion
 extern ARQRequest* lbl_8053A658; // __ARQRequestQueueHi
+extern ARQRequest* lbl_8053A65C; // __ARQRequestTailHi
 extern ARQRequest* lbl_8053A660; // __ARQRequestQueueLo
+extern ARQRequest* lbl_8053A664; // __ARQRequestTailLo
 extern ARQRequest* lbl_8053A668; // __ARQRequestPendingHi
 extern ARQRequest* lbl_8053A66C; // __ARQRequestPendingLo
 extern ARQCallback lbl_8053A670; // __ARQCallbackHi
@@ -5483,6 +5487,43 @@ BOOL fn_8004E4C0(u32 mask) {
     return TRUE;
 }
 
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+BOOL fn_8004E5D4(void) {
+    s32 chan;
+
+    if (lbl_8053A5C8) {
+        return TRUE;
+    }
+
+    OSRegisterVersion(lbl_80539C78);
+
+    if (__PADSpec) {
+        fn_8004EADC(__PADSpec);
+    }
+
+    lbl_8053A5C8 = TRUE;
+
+    if (lbl_8053A788 != 0) {
+        s64 time = OSGetTime();
+
+        __OSWirelessPadFixMode = (u16)(((time & 0xFFFF) + ((time >> 16) & 0xFFFF) + ((time >> 32) & 0xFFFF) +
+                                        ((time >> 48) & 0xFFFF)) &
+                                       0x3FFF);
+        lbl_8053A5D4 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
+    }
+
+    for (chan = 0; chan < PAD_MAX_CONTROLLERS; ++chan) {
+        lbl_804B5B50.cmdProbeDevice[chan] = (0x4D << 24) | (chan << 22) | ((__OSWirelessPadFixMode & 0x3FFF) << 8);
+    }
+
+    fn_80075508();
+    OSRegisterResetFunction(&lbl_80496800);
+    return fn_8004E3B0(PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT);
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 void fn_8004EA24(s32 chan, u32 command) {
     BOOL enabled;
     u32 chanBit;
@@ -6483,6 +6524,43 @@ s32 fn_800532CC(CARDControl* card, s32 result) {
     }
     OSRestoreInterrupts(enabled);
     return result;
+}
+
+extern u16* fn_80054A48(CARDControl* card);
+s32 fn_80053330(s32 chan, s32* byteNotUsed, s32* filesNotUsed) {
+    CARDControl* card;
+    s32 result;
+    u16* fat;
+    CARDDir* dir;
+    CARDDir* ent;
+    u16 fileNo;
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    fat = fn_80054A48(card);
+    dir = fn_80054DB0(card);
+    if (fat == NULL || dir == NULL) {
+        return fn_800532CC(card, CARD_RESULT_BROKEN);
+    }
+
+    if (byteNotUsed != NULL) {
+        *byteNotUsed = card->sectorSize * fat[CARD_FAT_FREEBLOCKS];
+    }
+
+    if (filesNotUsed != NULL) {
+        *filesNotUsed = 0;
+        for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++) {
+            ent = &dir[fileNo];
+            if (ent->fileName[0] == 0xFF) {
+                ++*filesNotUsed;
+            }
+        }
+    }
+
+    return fn_800532CC(card, CARD_RESULT_READY);
 }
 
 s32 fn_80053480(s32 chan) {

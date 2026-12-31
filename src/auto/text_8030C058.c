@@ -19,6 +19,7 @@ struct Vec3f {
 // JGeometry::TBox2<f32>
 struct TBox2 {
     bool isInside(f32 x, f32 y) const { return x >= x0 && y >= y0 && x < x1 && y < y1; }
+    bool isInside(const Vec3f& pos) const { return isInside(pos.x, pos.y); }
 
     /* 0x0 */ f32 x0;
     /* 0x4 */ f32 y0;
@@ -35,14 +36,17 @@ struct UnkStruct_8030E718 {
     /* 0x7F0 */ s32 unk_0x7F0; // number of positions in unk_0x1F0
 };
 
-extern "C" bool fn_8030C210(UnkStruct_8030E718* self, const Vec3f* pos) {
-    bool added = false;
+extern "C" u8 fn_8030C210(UnkStruct_8030E718* self, const Vec3f* pos) {
+    s32 count = self->unk_0x7F0;
+    BOOL added = FALSE;
 
-    if (self->unk_0x7F0 < 128) {
+    if (count < 128) {
         if (self->unk_0x154.isInside(pos->x, pos->y)) {
-            self->unk_0x1F0[self->unk_0x7F0].set(*pos);
+            Vec3f* dest = &self->unk_0x1F0[count];
+
+            dest->set(pos->x, pos->y, pos->z);
             self->unk_0x7F0++;
-            added = true;
+            added = TRUE;
         }
     }
     return added;

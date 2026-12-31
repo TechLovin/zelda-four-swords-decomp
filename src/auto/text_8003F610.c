@@ -394,6 +394,12 @@ void fn_8003F74C(void) {
     PPCHalt();
 }
 
+BOOL __DBIsExceptionMarked(__OSException exception) {
+    u32 mask = 1 << exception;
+
+    return __DBInterface->exceptionMask & mask;
+}
+
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
     __OSExceptionHandler oldHandler = *entry;
@@ -1034,6 +1040,37 @@ s32 udp_cc_shutdown(void) {
 
 s32 udp_cc_initialize(void) {
     return -1;
+}
+
+s32 ddh_cc_read(void* data, u32 size) {
+    u8 buffer[DDH_BUFFER_SIZE];
+    s32 poll;
+    u32 result = 0;
+
+    if (!lbl_8053A708) {
+        return DDH_ERR_NOT_INITIALIZED;
+    }
+
+    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", size, size);
+
+    while (fn_800669E4(&lbl_804B8E38) < size) {
+        result = 0;
+        poll = fn_800705E8();
+        if (poll != 0) {
+            result = fn_800705F0(buffer, poll);
+            if (result == 0) {
+                fn_8006688C(&lbl_804B8E38, buffer, poll);
+            }
+        }
+    }
+
+    if (result == 0) {
+        fn_80066784(&lbl_804B8E38, data, size);
+    } else {
+        MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
+    }
+
+    return result;
 }
 
 s32 ddh_cc_close(void) {

@@ -113,3 +113,7 @@ void fn_8007903C(void) {
 
 }
 
+void fn_80079040(void) {
+
+}
+

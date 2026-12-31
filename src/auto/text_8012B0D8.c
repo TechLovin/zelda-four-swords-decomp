@@ -83,7 +83,7 @@ struct TVec3f {
     f32 z;
 };
 
-extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);
+extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, const TVec3f& pos, s32 arg4);
 
 extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
     u8 done = fn_8012A5EC(self);

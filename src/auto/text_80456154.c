@@ -19,3 +19,29 @@ typedef struct UnkSoundObject {
     /* 0x51 */ u8 unk_0x51;
 } UnkSoundObject;
 
+void fn_80456154(UnkSoundObject* self) {
+    Vec* position = self->unk_0x34;
+    f32 y;
+
+    if (position != NULL) {
+        self->unk_0x38.x = position->x;
+        self->unk_0x38.y = position->y;
+        self->unk_0x38.z = position->z;
+        self->mPosition = &self->unk_0x38;
+    } else {
+        self->mPosition = NULL;
+    }
+
+    if (self->mPosition != NULL) {
+        y = self->mPosition->y;
+        self->mPosition->y = self->mPosition->z;
+        self->mPosition->z = y;
+    }
+
+    if (self->unk_0x50 != 0) {
+        self->unk_0x50--;
+    }
+    if (self->unk_0x51 != 0) {
+        self->unk_0x51--;
+    }
+}

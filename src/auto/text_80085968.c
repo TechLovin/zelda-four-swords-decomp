@@ -177,6 +177,24 @@ extern "C" void fn_80085B5C(JKRUnitHeap* self) {
         fn_800838F4(self, parent);
     }
 }
+
+#pragma cplusplus on
+extern "C" JKRUnitHeap* fn_80085BBC(JKRUnitHeap* self, void* bitmap, void* units, u32 unitSize, u32 unitCount, u32 size,
+                                    u32 alignment, JKRHeap* parent, bool errorFlag) {
+    fn_8008353C(self, units, unitSize * unitCount, parent, errorFlag);
+    self->vtable = lbl_80498FB8;
+    self->mUnitSize = unitSize;
+    self->mUnitCount = unitCount;
+    self->unk_0x74 = alignment;
+    self->mBitmap = bitmap;
+    self->mUnits = (u8*)units;
+    self->mAllocMode = 1;
+    fn_80085CB8(self);
+    self->mFreeSize = self->mUnitSize * self->mUnitCount;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {

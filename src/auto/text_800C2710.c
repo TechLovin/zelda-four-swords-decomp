@@ -4006,6 +4006,10 @@ extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, cons
     anm->base.mTransData = fn_800A652C(data, data->mTransOffset);
 }
 
+extern "C" void fn_800CFEC8(J3DAnmTextureSRTKeyLoader* self, const J3DAnmTextureSRTKeyData* data) {
+    fn_800CFEF0(self, self->mAnm, data);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3DAnmColorKeyData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;

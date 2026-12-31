@@ -783,9 +783,19 @@ typedef struct J3DTexCoordInfo {
     /* 0x3 */ u8 unk_0x3;
 } J3DTexCoordInfo; /* size = 0x4 */
 
+extern "C" const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
+
 typedef struct J3DTexCoord : public J3DTexCoordInfo {
-    J3DTexCoord() {}
+    J3DTexCoord() : J3DTexCoordInfo(lbl_80463450[0]) { mTexMtxReg = mTexGenMtx; }
     J3DTexCoord(const J3DTexCoordInfo& info) : J3DTexCoordInfo(info) { mTexMtxReg = mTexGenMtx; }
+
+    /* mTexMtxReg stays */
+    J3DTexCoord& operator=(const J3DTexCoord& other) {
+        *(J3DTexCoordInfo*)this = other;
+        return *this;
+    }
+
+    u8 getTexGenMtx() const { return mTexGenMtx; }
 
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; /* size = 0x6 */
@@ -2333,6 +2343,38 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C2B8C(J3DModel* self) {
+    lbl_80536C50.setModel(self);
+
+    if (self->checkFlag(4)) {
+        lbl_80536C50.onFlag(4);
+    } else {
+        lbl_80536C50.offFlag(4);
+    }
+
+    if (self->checkFlag(8)) {
+        lbl_80536C50.onFlag(8);
+    } else {
+        lbl_80536C50.offFlag(8);
+    }
+
+    fn_800DF908(self->getModelData());
+    lbl_80536C50.setTexture(self->getModelData()->getTexture());
+
+    u16 materialNum = self->getModelData()->getMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        lbl_80536C50.setMatPacket(self->getMatPacket(i));
+
+        J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
+        if (material->getMaterialAnm() != 0) {
+            material->getMaterialAnm()->calc(material);
+        }
+        material->calc(self->getAnmMtx(material->getJoint()->mJntNo));
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800C2CF0(J3DModel* self) {
@@ -5793,21 +5835,19 @@ void fn_800D36E0(J3DTevBlockNull* self) {
 #pragma cplusplus on
 extern "C" const GXColor lbl_8053BBC8; /* j3dDefaultTevKColor */
 extern "C" void fn_800D36EC(J3DTevBlockPatched* self) {
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
+    for (s32 i = 0; i < 8; i++) {
         self->mTexNo[i] = 0xFFFF;
     }
-    for (i = 0; i < 8; i++) {
+    for (s32 i = 0; i < 8; i++) {
         J3DTevStage_setStageNo(&self->mTevStage[i], i);
     }
-    for (i = 0; i < 3; i++) {
+    for (s32 i = 0; i < 3; i++) {
         GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
     }
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;
     }
-    for (i = 0; i < 8; i++) {
+    for (s32 i = 0; i < 8; i++) {
         self->mTevKColorSel[i] = 0xC;
     }
     self->mTevStageNum = 1;

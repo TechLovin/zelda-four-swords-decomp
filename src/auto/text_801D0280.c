@@ -28,6 +28,10 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_8053EFEC;
 }
 
-static inline s32 angleTo(const UnkActor* __restrict self, const UnkVec3* __restrict target) {
-    return atan2Angle(target->x - self->pos.x, target->y - self->pos.y);
+
+s32 fn_801D0280(UnkActor* self, s32 idx) {
+    f32 x = self->pos.x;
+    f32 y = self->pos.y;
+    const UnkVec3* target = &self->unk_0x1AC[idx];
+    return atan2Angle(target->x - x, target->y - y);
 }

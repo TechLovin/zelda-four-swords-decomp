@@ -56,5 +56,10 @@ static inline void screenToView(UnkView_8030C380* self, f32 x, f32 y, Vec3f* out
     UnkRect_8030C380* rect = &self->unk_0x164;
 
     Vec3f_set(out, rect->left + x * (rect->right - rect->left) / getFbWidth(lbl_8053A980),
-              rect->top + y * (rect->bottom - rect->top) / getEfbHeight(lbl_8053A980), lbl_805416C8);
+              rect->top + y * (rect->bottom - rect->top) / getEfbHeight(lbl_8053A980), 0.0f);
+}
+
+void fn_8030C380(UnkView_8030C380* self, Vec3f* corners) {
+    screenToView(self, lbl_805416C8, lbl_805416C8, &corners[0]);
+    screenToView(self, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980), &corners[1]);
 }

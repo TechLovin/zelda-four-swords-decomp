@@ -20,5 +20,5 @@ typedef struct UnkActor {
 extern const f32 lbl_8053FA08;
 void* fn_8013CC50(void* self, Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8020CF7C(UnkActor* actor) {
-    fn_8013CC50(actor->unk_0x04, &actor->mPos, 0x48D, 0, 0, NULL, NULL, 1, 1.0f);
+    fn_8013CC50(actor->unk_0x04, &actor->mPos, 0x48D, 0, 0, NULL, NULL, 1, lbl_8053FA08);
 }

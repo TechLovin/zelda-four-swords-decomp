@@ -1985,7 +1985,7 @@ typedef struct J3DModel {
     /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
     /* 0xBC */ u8 unk_0xBC[0x4];
-    /* 0xC0 */ void* mMatPacket;
+    /* 0xC0 */ J3DMatPacket* mMatPacket;
     /* 0xC4 */ J3DShapePacket* mShapePacket;
     /* 0xC8 */ void* mDeformData;
     /* 0xCC */ void* mSkinDeform;

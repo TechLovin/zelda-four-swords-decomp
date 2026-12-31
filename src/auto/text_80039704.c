@@ -20,7 +20,9 @@ typedef struct JASTrackPort {
 typedef struct JASGenericMemPool {
     /* 0x0 */ void* mFreeList;
     /* 0x4 */ s32 mFreeCount;
-} JASGenericMemPool; /* the rest isn't known yet */
+    /* 0x8 */ s32 unk_0x8;
+    /* 0xC */ s32 unk_0xC;
+} JASGenericMemPool; /* size: 0x10 */
 
 #define BANK_TABLE_SIZE 256
 
@@ -67,6 +69,14 @@ extern "C" void fn_800397D0(JASGenericMemPool* pool, void* ptr, u32 size) {
     JASCriticalSection cs;
     fn_80028AD8(pool, ptr, size);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80039890(void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(&lbl_804B21BC, ptr, size);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void* fn_80039940(PointerTable* table, u32 index) {

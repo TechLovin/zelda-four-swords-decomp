@@ -32,3 +32,10 @@ void fn_802D7F84(void* self, s32 arg1, s32 arg2);
 u8 fn_802D800C(void* self, s32 arg1);
 }
 
+extern "C" void fn_802E9170(UnkActor* self) {
+    if (fn_802D800C(fn_802D6A9C(), (self->unk_0x90 >> 22) & 0x1F)) {
+        s32 value = self->unkVirtual_0x3C();
+        fn_802D7F84(fn_802D6A9C(), value, 1);
+    }
+}
+#pragma cplusplus reset

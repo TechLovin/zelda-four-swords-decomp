@@ -33,6 +33,11 @@ typedef struct {
     s32 unk_0x9C;
 } UnkStruct_801545E0;
 
+typedef struct {
+    __vec2x32float__ xy;
+    f32 z;
+} PSVec3f;
+
 extern SinCosEntry lbl_8052EBC0[];
 
 #pragma cplusplus on

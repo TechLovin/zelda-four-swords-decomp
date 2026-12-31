@@ -2013,7 +2013,8 @@ typedef struct SVec {
 static inline void J3DTransformInfo_copy(J3DTransformInfo& __restrict dst, const J3DTransformInfo& __restrict src) {
     *(__vec2x32float__*)&dst.mScale.x = *(const __vec2x32float__*)&src.mScale.x;
     dst.mScale.z = src.mScale.z;
-    *(SVec*)dst.mRotation = *(const SVec*)src.mRotation;
+    *(u32*)&dst.mRotation[0] = *(const u32*)&src.mRotation[0];
+    dst.mRotation[2] = src.mRotation[2];
     *(__vec2x32float__*)&dst.mTranslate.x = *(const __vec2x32float__*)&src.mTranslate.x;
     dst.mTranslate.z = src.mTranslate.z;
 }

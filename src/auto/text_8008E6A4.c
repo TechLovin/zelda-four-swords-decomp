@@ -1,5 +1,12 @@
 /* Functions from 0x8008E6A4 to 0x80093598, found by decomp-toolkit. */
 #include "common.h"
+typedef struct CStick {
+    /* 0x0 */ f32 mPosX;
+    /* 0x4 */ f32 mPosY;
+    /* 0x8 */ f32 mValue;
+    /* 0xC */ s16 mAngle;
+} CStick;
+
 typedef struct CButton {
     /* 0x00 */ u32 mButton;
     /* 0x04 */ u32 mTrigger;
@@ -127,6 +134,14 @@ void* fn_8008E6A4(GlobalObject* object, s16 flag) {
         }
     }
     return object;
+}
+
+extern const f32 lbl_8053B8A0;     /* 0.0f */
+void fn_8008E6F8(CStick* self) {
+    self->mPosX = lbl_8053B8A0;
+    self->mPosY = lbl_8053B8A0;
+    self->mValue = lbl_8053B8A0;
+    self->mAngle = 0;
 }
 
 void fn_8008E714(CButton* self) {

@@ -128,8 +128,24 @@ static inline UnkEffectIds_804A1210* getEffectIds(s32 set, u32 index) {
     return &lbl_804A1210[set][index];
 }
 
-static inline void setEffect(UnkStruct_8017EAB4** slot, UnkStruct_8017EAB4* effect) {
-    *slot = effect;
+extern const f32 lbl_8053DD38;
+UnkStruct_8017EAB4* fn_8013CC50(void* layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+static inline void createEffects(UnkActor_8017E640* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+        self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+        if (i != 0) {
+            if (self->unk_0x2BC[i] != NULL) {
+                self->unk_0x2BC[i]->unk_0xF4 |= 4;
+            }
+            if (self->unk_0x2CC[i] != NULL) {
+                self->unk_0x2CC[i]->unk_0xF4 |= 4;
+            }
+        }
+    }
 }
 
 extern u8 lbl_80539F88[8];

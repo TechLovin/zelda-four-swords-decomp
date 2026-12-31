@@ -18,3 +18,5 @@ void __destroy_global_chain(void) {
         chain->destructor(chain->object, -1);
     }
 }
+
+__declspec(section ".dtors") extern void (*const __destroy_global_chain_reference)(void) = __destroy_global_chain;

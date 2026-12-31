@@ -10,3 +10,7 @@ typedef struct UnkPlayer {
     u8 unk_0x0[0xBF0];
     UnkBF0* unk_0xBF0;
 } UnkPlayer;
+
+u8 fn_8024F630(UnkPlayer* player) {
+    return player->unk_0xBF0->unk_0xB4;
+}

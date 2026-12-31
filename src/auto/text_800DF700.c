@@ -989,6 +989,18 @@ extern "C" void fn_800E1A7C(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
     fn_800D3168(mtx, slot * 3);
     self->loadNrmMtx(slot, index, mtx);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E1EC8(const J3DShapeMtxConcatView* self) {
+    lbl_8053AA18[0] = lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx;
+    lbl_8053AA18[1] = lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx;
+    J3DShapeMtxConcatViewLoadFunc func = lbl_8049BB50[lbl_8053AA08];
+    J3DSys_setModelDrawMtx(&lbl_80536C50,
+        lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex]]);
+    (self->*func)(0, lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex]);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */

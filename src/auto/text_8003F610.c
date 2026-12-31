@@ -293,6 +293,26 @@ extern VIData lbl_804963E8;
 extern VIRetraceCallback lbl_8053A57C;
 extern void (*lbl_8053A550)(void);
 
+static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
+    u32 loc = fn_80048560(entrynum, path, maxlen);
+
+    if (loc == maxlen) {
+        path[maxlen - 1] = '\0';
+        return FALSE;
+    }
+
+    if (entryIsDir(entrynum)) {
+        if (loc == maxlen - 1) {
+            path[loc] = '\0';
+            return FALSE;
+        }
+        path[loc++] = '/';
+    }
+
+    path[loc] = '\0';
+    return TRUE;
+}
+
 static inline Cell* DLExtract(Cell* list, Cell* cell) {
     if (cell->next != NULL) {
         cell->next->prev = cell->prev;

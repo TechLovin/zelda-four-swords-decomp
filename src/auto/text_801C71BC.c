@@ -69,6 +69,16 @@ static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
     }
 }
 
+/* Index delta steps away from the current one, which is restored afterwards. */
+static inline u8 UnkRoute_peekIndex(UnkRoute* self, u8 current, s8 delta) {
+    u8 index;
+
+    fn_800FD818(fn_80214244(self), delta);
+    index = RingIndex_getIndex(fn_80214244(self));
+    RingIndex_setIndex(fn_80214244(self), current);
+    return index;
+}
+
 /* Indices of the entries before and after the current one, and the current one itself. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
     u8 index = RingIndex_getIndex(fn_80214244(self));

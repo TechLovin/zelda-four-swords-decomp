@@ -315,6 +315,15 @@ J3DIndBlock* fn_800BE684(s32 flags) {
     return block;
 }
 
+J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J3DIndTexCoordScale* fn_800BE7A8(J3DIndTexCoordScale* self) {
     *self = lbl_8053BBC4;
     return self;

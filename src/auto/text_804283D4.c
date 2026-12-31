@@ -254,6 +254,7 @@ void fn_8042E4C4(THPReadBuffer* readBuffer); // PushFreeReadBuffer
 void fn_8042E64C(THPReadBuffer* readBuffer); // VideoDecode
 THPReadBuffer* fn_8042E674(void);            // PopReadedBuffer2
 void* fn_8042E6E4(void* param);              // Reader
+u32 fn_8004F7B8(void);                      // AIGetDSPSampleRate
 BOOL OSDisableInterrupts(void);
 BOOL OSEnableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
@@ -1211,6 +1212,42 @@ void fn_8042D144(void) {
         }
     }
     lbl_8053AE3C[p] = 0;
+}
+
+u8 fn_8042D7B8(void) {
+    u8 i;
+    u8 utmp8;
+    u8 dcTab;
+    u8 acTab;
+
+    lbl_8053AE74->file += 2;
+    utmp8 = *(lbl_8053AE74->file)++;
+    if (utmp8 != 3) {
+        return 12;
+    }
+
+    for (i = 0; i < 3; i++) {
+        lbl_8053AE74->file++;
+        utmp8 = *(lbl_8053AE74->file)++;
+        dcTab = (u8)(utmp8 >> 4);
+        acTab = (u8)(utmp8 & 15);
+        lbl_8053AE74->components[i].DCTableSelector = dcTab;
+        lbl_8053AE74->components[i].ACTableSelector = acTab;
+
+        if ((lbl_8053AE74->validHuffmanTabs & (1 << dcTab)) == 0) {
+            return 15;
+        }
+        if ((lbl_8053AE74->validHuffmanTabs & (1 << (acTab + 1))) == 0) {
+            return 15;
+        }
+    }
+
+    lbl_8053AE74->file += 3;
+    lbl_8053AE74->unk_0x696 = (u16)((lbl_8053AE74->xPixelSize + 16 - 1) / 16);
+    lbl_8053AE74->components[0].predDC = 0;
+    lbl_8053AE74->components[1].predDC = 0;
+    lbl_8053AE74->components[2].predDC = 0;
+    return 0;
 }
 
 void fn_8042DA10(void) {

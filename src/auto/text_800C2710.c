@@ -1253,3 +1253,12 @@ void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
     block->mColorChanOffset = offset;
 }
 
+extern void* lbl_8049B8E4[]; /* J3DIndBlockFull vtable */
+extern void* lbl_8049A598[]; /* J3DIndBlock vtable */
+void fn_800BE76C(void);                                            /* J3DIndTexCoordScale::~J3DIndTexCoordScale */
+void fn_800BE7B4(void);                                            /* J3DIndTexMtx::~J3DIndTexMtx */
+void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
+void fn_800DF5F8(J3DIndBlockFull* __restrict block, u32 idx, const J3DIndTexCoordScale* __restrict scale) {
+    block->mIndTexCoordScale[idx] = *scale;
+}
+

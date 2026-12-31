@@ -14,3 +14,16 @@ typedef struct UnkActor_801E6F28 {
 } UnkActor_801E6F28;
 
 void fn_80210630(UnkActor_801E6F28* self, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+
+void fn_801E6F28(UnkActor_801E6F28* self) {
+    s32 value;
+
+    if (self->unk_0x230 & 0x8000) {
+        return;
+    }
+    value = 0;
+    if (self->unk_0x248 == 2) {
+        value = self->unk_0x2A8;
+    }
+    fn_80210630(self, (self->unk_0x230 >> 13) & 1, 0, 0, value);
+}

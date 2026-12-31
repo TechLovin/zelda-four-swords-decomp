@@ -83,17 +83,15 @@ extern "C" bool fn_801CD754(Vec2* __restrict pos, const Vec2* target, f32 ratio,
 
     ratio = clamp(ratio, lbl_8053EF7C, lbl_8053EF60);
     Vec2 diff = *target - *pos;
-    distance = sqrtf(square(diff.x) + square(diff.y));
+    distance = diff.length();
     if (distance > lbl_8053EF7C) {
         if (distance * ratio < minStep) {
             ratio = clamp(minStep * (lbl_8053EF60 / distance), ratio, lbl_8053EF60);
         } else if (distance * ratio > maxStep) {
             ratio = clamp(maxStep * (lbl_8053EF60 / distance), lbl_8053EF7C, ratio);
         }
-        f32 targetX = target->x;
-        approach(&pos->x, targetX, ratio);
-        f32 targetY = target->y;
-        approach(&pos->y, targetY, ratio);
+        approach(&pos->x, target->x, ratio);
+        approach(&pos->y, target->y, ratio);
     }
     reached = *pos == *target;
     return !reached;

@@ -1025,6 +1025,51 @@ void* fn_8042AAA8(THPVideoDecode* self, void* param) {
     }
 }
 
+s32 fn_8042DA54(void* file, void* tileY, void* tileU, void* tileV, void* work);
+void fn_8042E698(OSMessage textureSet);
+OSMessage fn_8042E6C0(void);
+#pragma use_lmw_stmw on
+void fn_8042AB70(THPVideoDecode* self, THPReadBuffer* readBuffer) {
+    THPTextureSet* textureSet;
+    u32 i;
+    u32* offsets;
+    u8* file;
+    BOOL enabled;
+
+    offsets = (u32*)(readBuffer->mPtr + 8);
+    file = readBuffer->mPtr + lbl_8052AAD0.mCompInfo.mNumComponents * 4 + 8;
+    textureSet = fn_8042E6C0();
+
+    for (i = 0; i < lbl_8052AAD0.mCompInfo.mNumComponents; i++) {
+        switch (lbl_8052AAD0.mCompInfo.mFrameComp[i]) {
+        case 0:
+            lbl_8052AAD0.mVideoError = fn_8042DA54(file, textureSet->mYTexture, textureSet->mUTexture,
+                                                   textureSet->mVTexture, lbl_8052AAD0.mThpWork);
+            if (lbl_8052AAD0.mVideoError != 0) {
+                if (self->mFirst) {
+                    fn_80428C38(FALSE);
+                    self->mFirst = FALSE;
+                }
+                fn_80045FCC(&self->mThread);
+            }
+            textureSet->mFrameNumber = readBuffer->mFrameNumber;
+            fn_8042E698(textureSet);
+            enabled = OSDisableInterrupts();
+            lbl_8052AAD0.mVideoDecodeCount++;
+            OSRestoreInterrupts(enabled);
+            break;
+        }
+        file += *offsets;
+        offsets++;
+    }
+
+    if (self->mFirst) {
+        fn_80428C38(TRUE);
+        self->mFirst = FALSE;
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet) {
     fn_80042F1C(&self->mDecodedTextureSetQueue, textureSet, 1);
 }

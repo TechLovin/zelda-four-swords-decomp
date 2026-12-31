@@ -394,6 +394,10 @@ void fn_800AE298(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x76) = arg1;
 }
 
+u8 fn_800AE2A0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x76);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE350(J2DTevBlock16* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

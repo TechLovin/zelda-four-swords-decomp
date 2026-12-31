@@ -219,6 +219,10 @@ void fn_804298C4(void) {
     fn_8002A1E4(NULL, 0);
 }
 
+void fn_804298EC(void) {
+    fn_8002A1E4(fn_80429918, 3);
+}
+
 void fn_80429DE0(void) {
 
 }

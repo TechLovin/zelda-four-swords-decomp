@@ -45,7 +45,7 @@ static inline u8 setNextState(UnkPlayer* player, s32 state) {
     return TRUE;
 }
 
-s32 fn_80242624(UnkPlayer* player, const Vec3f* __restrict pos) {
+s32 fn_80242624(UnkPlayer* __restrict player, const Vec3f* __restrict pos) {
     if (setNextState(player, 0x4D)) {
         player->unk_0x374.x = pos->x;
         player->unk_0x374.y = pos->y;

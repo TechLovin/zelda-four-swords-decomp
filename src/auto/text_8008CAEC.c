@@ -181,6 +181,20 @@ JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
     return self;
 }
 
+JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 flag);   /* JKRDisposer::~JKRDisposer */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);     /* JSUPtrLink::~JSUPtrLink */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::remove */
+void fn_80086F44(JSUPtrList* self); /* JSUPtrList::initiate */
+extern u8 lbl_8053A920;             /* JUTGamePad::mListInitialized */
+void fn_8004EADC(u32 spec);  /* PADSetSpec */
+void fn_8004F294(u32 mode);  /* PADSetAnalogMode */
+BOOL fn_8004E5D4(void);      /* PADInit */
+extern u32 lbl_8053A92C;     /* JUTGamePad::sAnalogMode */
+void fn_8008D148(JUTGamePad* self) {
+    self->mResetHeld = FALSE;
+    self->unk_0xA8 = 1;
+}
+
 void fn_8008D864(void) {
     if (!lbl_8053A951) {
         if (fn_80044474()) {

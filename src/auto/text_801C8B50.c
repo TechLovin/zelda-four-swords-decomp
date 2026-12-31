@@ -40,3 +40,21 @@ RingIndex* fn_80214244(UnkRoute* route);
 void fn_800FDE38(RingIndex* index);
 void fn_801C8C84(UnkActor* self, u8 arg1, u8 arg2);
 s32 fn_801D02E0(UnkActor* self, const UnkVec2* target);
+
+static inline void clearFlags(UnkActor* self, u32 mask) {
+    self->flags &= ~mask;
+}
+
+static inline void updateTargetAngle(UnkActor* self) {
+    self->targetAngle = fn_801D02E0(self, &self->target);
+    self->flags &= ~0x20000;
+}
+
+void fn_801C8B50(UnkActor* self) {
+    self->waypointCount = 0;
+    self->flags &= ~0x1000;
+    fn_800FDE38(fn_80214244(&self->route));
+    fn_801C8C84(self, 0, 0);
+    self->targetAngle = fn_801D02E0(self, &self->target);
+    self->flags &= ~0x20000;
+}

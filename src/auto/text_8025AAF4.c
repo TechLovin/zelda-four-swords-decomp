@@ -6,3 +6,6 @@ typedef struct UnkStruct_8025AAF4 {
     /* 0x11F8 */ s32 unk_0x11F8;
 } UnkStruct_8025AAF4;
 
+void fn_8025AAF4(UnkStruct_8025AAF4* self) {
+    self->unk_0x11F8 = -1;
+}

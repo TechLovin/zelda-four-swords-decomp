@@ -79,3 +79,8 @@ void fn_80033338(JASSeqCtrl* ctrl) {
     ctrl->unk_0x51 = 0;
 }
 
+void fn_80033394(JASSeqCtrl* ctrl, void* base, u32 offset) {
+    fn_80035FA0(&ctrl->mReader, base);
+    ctrl->mReader.mCurPos = ctrl->mReader.mBase + offset;
+}
+

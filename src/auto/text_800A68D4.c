@@ -1748,6 +1748,43 @@ extern "C" bool fn_800A85EC(J2DTevBlock2* self, u8 num) {
     return true;
 }
 
+extern "C" bool fn_800A8998(J2DTevBlock2* self, u32 index, JUTTexture* texture) {
+    if (index >= 2 || texture == NULL) {
+        return false;
+    }
+
+    u8 textureNum;
+    for (textureNum = 0; textureNum < 2; textureNum++) {
+        if (self->mTexture[textureNum] == NULL || self->mTexture[textureNum]->mTexInfo == NULL) {
+            break;
+        }
+    }
+    if (textureNum < index) {
+        return false;
+    }
+    if (textureNum == 2) {
+        return false;
+    }
+
+    if (self->mTexture[1] != NULL && self->mTexture[1]->mTexInfo == NULL) {
+        if (self->mUndeleteFlag & 2) {
+            dtor_80092364(self->mTexture[1], 1);
+        }
+        self->mUndeleteFlag &= ~2;
+    }
+    if (index == 0) {
+        self->mTexture[1] = self->mTexture[0];
+        self->mPalette[1] = self->mPalette[0];
+        self->mTexNo[1] = self->mTexNo[0];
+    }
+    self->mTexture[index] = texture;
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    self->shiftDeleteFlag(index, true);
+    self->mUndeleteFlag &= ~(1 << index);
+    return true;
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" bool fn_800A8D1C(J2DTevBlock2* self, u32 index, JUTTexture* texture) {

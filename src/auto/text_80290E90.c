@@ -24,3 +24,17 @@ extern void* lbl_8053AF80;
 u8 fn_80240670(UnkActor* actor);
 void fn_80301D54(void* arg0);
 void fn_8045815C(void* arg0, s32 arg1);
+
+void fn_80290E90(UnkActor* actor) {
+    if (!fn_80240670(actor)) {
+        fn_80301D54(actor->unk_0x004);
+    }
+    actor->unk_0x400 = 0;
+    if (lbl_8053AAF8->unk_0x7E == 0 && !fn_80240670(actor)) {
+        if (actor->unk_0xCE4 < 8) {
+            fn_8045815C(lbl_8053AF80, 0);
+        } else if (actor->unk_0xCE4 == 8) {
+            fn_8045815C(lbl_8053AF80, 1);
+        }
+    }
+}

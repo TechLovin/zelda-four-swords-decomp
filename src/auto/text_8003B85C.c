@@ -165,12 +165,34 @@ extern "C" void fn_8003B85C(JAUSeqCollection* self, const void* data) {
     self->mSize = self->mData->mSize;
     self->mGroupOffsets = self->mData->mGroupOffsets;
 }
+
+#pragma cplusplus on
+extern "C" JAUSeqDataMgr_SeqCollection* fn_8003B8AC(JAUSeqDataMgr_SeqCollection* self) {
+    self->vtbl = lbl_80491790;
+    self->mCollection.mData = 0;
+    self->vtbl = lbl_804954A0;
+    self->mUser = 0;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_8003B8D4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8003B8E0(JAUSeqDataMgr_SeqCollection* self) {
+    if (self->mUser != 0) {
+        JAISeqDataRegion region;
+        self->mCollection.getSeqDataRegion(&region);
+        return self->mUser->releaseSeqData(region);
+    }
+    return 2;
+}
+#pragma cplusplus reset
 
 extern void* lbl_804954A0[];
 void* fn_80024B98(void* self, s16 flag);

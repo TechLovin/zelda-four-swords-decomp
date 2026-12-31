@@ -58,3 +58,10 @@ void fn_803F2580(UnkStruct_803F2580* self) {
     self->unk_0x1C8 = self->unk_0x1C4;
     self->unk_0x1C4 = 9;
 }
+
+void fn_803F2660(UnkStruct_803F2580* self) {
+    self->unk_0x240 = 0;
+    self->unk_0x1C8 = self->unk_0x1C4;
+    self->unk_0x1C4 = 8;
+}
+

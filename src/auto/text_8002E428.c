@@ -1,2 +1,18 @@
 /* Functions from 0x8002E428 to 0x8002E8B4, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct JKRHeap JKRHeap;
+
+typedef struct UnkEntry_8002E800 {
+    /* 0x0 */ u8 unk_0x0[0x10];
+} UnkEntry_8002E800; /* size 0x10 */
+
+typedef struct UnkTable_8002E800 {
+    /* 0x0 */ s32 unk_0x0;
+    /* 0x4 */ u32 mCount;
+    /* 0x8 */ UnkEntry_8002E800* mEntries;
+} UnkTable_8002E800; /* size 0xC */
+
+void dtor_80084580(void* ptr); /* operator delete */
+void fn_800845A4(void* ptr); /* operator delete[] */
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */

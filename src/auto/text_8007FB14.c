@@ -278,3 +278,45 @@ void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntr
     return buffer;
 }
 
+u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
+                void** outBuffer) {
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    u8* buffer;
+
+    switch (archiveCompression) {
+        case 0:
+            switch (fileCompression) {
+                case 0:
+                    buffer = (u8*)JKRAllocFromHeap(heap, alignedSize, 0x20);
+                    fn_80080828(entryNum, buffer, 0, alignedSize, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(buffer, alignedSize);
+                    *outBuffer = buffer;
+                    return alignedSize;
+                case 1:
+                case 2: {
+                    u8 headerBuffer[0x40];
+                    u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+                    fn_80080828(entryNum, header, 2, 0x20, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(header, 0x20);
+                    u32 expandSize = JKRDecompExpandSize(header);
+                    buffer = (u8*)JKRAllocFromHeap(heap, expandSize, 0x20);
+                    fn_80080828(entryNum, buffer, 1, expandSize, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(buffer, expandSize);
+                    *outBuffer = buffer;
+                    return expandSize;
+                }
+            }
+        case 2:
+            buffer = (u8*)JKRAllocFromHeap(heap, alignedSize, 0x20);
+            fn_80080828(entryNum, buffer, 1, size, NULL, 1, offset, NULL, NULL);
+            DCInvalidateRange(buffer, size);
+            *outBuffer = buffer;
+            return alignedSize;
+        case 1:
+            fn_8008A324(lbl_8045E228, 754, lbl_8053B6F8, lbl_8045E278);
+        default:
+            fn_8008A324(lbl_8045E228, 758, lbl_8053B6F8, lbl_8045E264);
+            return 0;
+    }
+}
+

@@ -29,3 +29,7 @@ s32 fn_8013997C(s32 arg0) {
     return (lbl_8053AAF8->unk_0x83 >> (arg0 * 2)) & 3;
 }
 
+void fn_80139994(s32 arg0, void* arg1) {
+    fn_802B1610(lbl_8053ACA8, arg0, arg1);
+}
+

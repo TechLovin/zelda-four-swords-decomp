@@ -1671,15 +1671,22 @@ void fn_800B7960(void) {
 
 }
 
-void fn_80096B7C(void);
-void fn_800B7964(void) {
-    fn_80096B7C();
+#pragma cplusplus on
+/* J2DPane::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
+/* J2DPane::setAnimation(J2DAnmBase*) */
+extern "C" void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
+
+/* J2DTextBoxEx::setAnimation(J2DAnmTransform*) */
+extern "C" void fn_800B7964(J2DTextBoxEx* self, J2DAnmTransform* anm) {
+    fn_80096B7C((J2DPane*)self, anm);
 }
 
-void fn_80096A94(void);
-void fn_800B7984(void) {
-    fn_80096A94();
+/* J2DTextBoxEx::setAnimation(J2DAnmBase*) */
+extern "C" void fn_800B7984(J2DTextBoxEx* self, J2DAnmBase* anm) {
+    fn_80096A94((J2DPane*)self, anm);
 }
+#pragma cplusplus reset
 
 void fn_800B931C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;

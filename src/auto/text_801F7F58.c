@@ -47,6 +47,14 @@ static inline u8 isHeightIgnored(s32 layer) {
     return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
 }
 
+static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
+    return self->mCount;
+}
+
+static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
+    return self->mActors[index];
+}
+
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     f32 left;
     f32 bottom;
@@ -131,39 +139,43 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
     s32 foundId = -1;
     s32 i;
     UnkActor* actor;
-    u32* type;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);
-    s32 count = manager->mCount;
 
-    for (i = 0; i < count; i++) {
-        actor = manager->mActors[i];
-        if (actor == NULL) {
-            continue;
-        }
-        if (actor->unk_0x11C == 0) {
-            continue;
-        }
-        if (actor->mLayer != self->mLayer) {
-            continue;
-        }
-        if (id == actor->mId) {
-            continue;
-        }
-        if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
-            continue;
-        }
-        for (type = types; *type != 'NULL'; type++) {
-            if (*type == actor->mType) {
-                fn_801F31C4(self, &box);
-                fn_801F31C4(actor, &otherBox);
-                if (UnkBox_intersects(&box, &otherBox)) {
-                    foundId = actor->mId;
-                    break;
+    {
+        s32 count = manager->mCount;
+
+        for (i = 0; i < count; i++) {
+            u32* type;
+
+            actor = manager->mActors[i];
+            if (actor == NULL) {
+                continue;
+            }
+            if (actor->unk_0x11C == 0) {
+                continue;
+            }
+            if (actor->mLayer != self->mLayer) {
+                continue;
+            }
+            if (id == actor->mId) {
+                continue;
+            }
+            if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
+                continue;
+            }
+            for (type = types; *type != 'NULL'; type++) {
+                if (*type == actor->mType) {
+                    fn_801F31C4(self, &box);
+                    fn_801F31C4(actor, &otherBox);
+                    if (UnkBox_intersects(&box, &otherBox)) {
+                        foundId = actor->mId;
+                        break;
+                    }
                 }
             }
-        }
-        if (foundId >= 0) {
-            break;
+            if (foundId >= 0) {
+                break;
+            }
         }
     }
     return foundId;

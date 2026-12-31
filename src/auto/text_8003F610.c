@@ -1892,6 +1892,15 @@ extern s32 fn_80064E3C(void* data, u32 start, u32* length, s32 accessOptions, BO
 extern s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count);       // TRKReadBuffer_ui32
 extern s32 fn_800612F4(TRKBuffer* buffer, const u32* data, s32 count); // TRKAppendBuffer_ui32
 extern u32 fn_800636A0(void);                                          // __TRK_get_MSR
+extern u32 fn_80065B84(u32 address);                                   // TRKTargetTranslate
+extern s32 fn_80064F88(u32 address, u32 length, s32 accessType);       // TRKValidMemory32
+extern void fn_800635B0(void* address, u32 length);                    // TRK_flush_cache
+extern void fn_800636B0(void* dst, const void* src, u32 n, u32 dstMSR, u32 srcMSR); // TRK_ppc_memcpy
+
+#define VALIDMEM_Readable 0
+#define VALIDMEM_Writeable 1
+#define MSR_DR 0x10 // data address translation
+
 extern u32 lbl_804B8618[]; // one u32 in .bss; unsized so it isn't addressed as small data
 
 #define DS_InvalidMemory 0x700
@@ -4619,6 +4628,25 @@ BOOL fn_8004AE98(void) {
 
     OSRestoreInterrupts(enabled);
     return retVal;
+}
+
+void fn_8004AF90(DVDCBCallback callback) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    __DVDClearWaitingQueue();
+
+    if (lbl_8053A528) {
+        lbl_8053A52C = callback;
+    } else {
+        if (executing_8053A508) {
+            executing_8053A508->callback = NULL;
+        }
+        DVDCancelAllAsync(callback);
+    }
+
+    OSRestoreInterrupts(enabled);
 }
 
 BOOL fn_8004B0AC(OSAlarm* alarm) {

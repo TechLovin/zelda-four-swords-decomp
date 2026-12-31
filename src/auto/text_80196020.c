@@ -179,6 +179,70 @@ s32 fn_8022F3DC(s32 player);    /* leader of a player, -1 if none */
 void fn_8022CA6C(s32 player, s32 arg1, s32 arg2);
 u8 fn_802317F0(s32 player, s32 arg1, Vec3f* pos, Vec3f* arg3, s32 arg4);
 
+static inline int fpclassifyf(f32 x) {
+    switch (*(s32*)&x & 0x7F800000) {
+    case 0x7F800000:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_NAN;
+        } else {
+            return FP_INFINITE;
+        }
+        break;
+    case 0:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_SUBNORMAL;
+        } else {
+            return FP_ZERO;
+        }
+        break;
+    }
+    return FP_NORMAL;
+}
+
+static inline f32 sqrtf(f32 x) {
+    if (x > lbl_8053E278) {
+        f64 guess = __frsqrte(x);
+        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
+        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
+        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
+        return x * guess;
+    } else if (x < lbl_8053E358) {
+        return lbl_80539D38[0];
+    } else if (fpclassifyf(x) == FP_NAN) {
+        return lbl_80539D38[0];
+    }
+    return x;
+}
+
+static inline s16 atan2s(f32 y, f32 x) {
+    return fn_80093340(lbl_80534C00, y, x) * lbl_8053E360;
+}
+
+static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
+    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+    return self->mRandomSeed;
+}
+
+/* random number in [0, 1) */
+static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
+    union {
+        u32 u;
+        f32 f;
+    } value;
+    value.u = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
+    return value.f - lbl_8053E298;
+}
+
+static inline s32 UnkActor_getUnk4(UnkActor* self) {
+    return self->unk_0x004;
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 void fn_80196020(UnkActor* self, s32 player) {
     s32 i;
 

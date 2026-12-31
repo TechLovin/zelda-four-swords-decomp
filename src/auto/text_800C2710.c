@@ -951,6 +951,10 @@ J3DTevOrder* fn_800DE0B8(J3DTevBlock4* block, u32 idx) {
     return &block->mTevOrder[idx];
 }
 
+struct J3DGXColorS10* fn_800DE124(J3DTevBlock4* block, u32 idx) {
+    return &block->mTevColor[idx];
+}
+
 void fn_800DE30C(J3DTevBlock4* block, u32 idx, const J3DTevSwapModeTable* table) {
     block->mTevSwapModeTable[idx] = *table;
 }

@@ -93,6 +93,15 @@ s32 fn_80096FEC(void) {
     return 0x10;
 }
 
+void fn_80096FF4(J2DPane* self, u8 cullBack) {
+    self->vtable->setCullBack(self, cullBack ? 2 : 0);
+}
+
+s32 fn_80097030(J2DPane* self) {
+    self->mConnected = 0;
+    return 0;
+}
+
 void fn_80097040(void) {
 
 }

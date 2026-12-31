@@ -1677,6 +1677,7 @@ void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 }
 #pragma gecko_float_typecasts reset
 
+#pragma gecko_float_typecasts on
 void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;
@@ -1692,9 +1693,9 @@ void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     }
     theta = 16384.0f * (ptcl->unk_0x6C * ptcl->mAge) * (1.0f - shape->mData->mAlphaWaveParam1);
     flick = 0.5f * ((lbl_8052EBC0[(u16)(s32)theta >> 5].sin - 1.0f) * shape->mData->mAlphaWaveParam3) + 1.0f;
-    ptcl->mPrmColorAlphaAnm = alpha * (255.0f * flick);
+    ptcl->mPrmColorAlphaAnm = (u8)(alpha * (255.0f * flick));
 }
-
+#pragma gecko_float_typecasts reset
 void fn_800ECA1C(JPAExtraShape* self); // JPAExtraShape::init
 
 JPAExtraShape* fn_800EC9E8(JPAExtraShape* self, const JPAExtraShapeData* data) {
@@ -1971,15 +1972,6 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
     s32 count;
     s32 half;
-    f32 elapsed;
-    f32 value0;
-    f32 delta;
-    f32 tangent0;
-    f32 t;
-    f32 t2;
-    f32 t2MinusT;
-    f32 value;
-    f32 slope;
 
     if (time < keyFrames[0]) {
         return keyFrames[1];
@@ -1997,16 +1989,8 @@ f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
             count = half;
         }
     }
-    elapsed = time - keyFrames[0];
-    t = elapsed / (keyFrames[4] - keyFrames[0]);
-    value0 = keyFrames[1];
-    delta = value0 - keyFrames[5];
-    tangent0 = keyFrames[3];
-    t2 = t * t;
-    t2MinusT = t2 - t;
-    value = ((t + t) * t2MinusT - t2) * delta + value0;
-    slope = t * tangent0 - (keyFrames[6] * t2MinusT + (tangent0 * t2MinusT + tangent0));
-    return value - elapsed * slope;
+    return JMAHermiteInterpolation(time, keyFrames[0], keyFrames[1], keyFrames[3], keyFrames[4], keyFrames[5],
+                                   keyFrames[6]);
 }
 
 extern u8 lbl_8049C178[];
@@ -2105,13 +2089,15 @@ void fn_800F2EEC(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* p
     }
 }
 
-void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
-    s32 i;
-
-    for (i = self->mFieldNum - 1; i >= 0; i--) {
+#pragma cplusplus on
+extern "C" void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    for (s32 i = self->mFieldNum - 1; i >= 0; i--) {
+        self->mFieldBlocks[i]->mField->calc(work, self->mFieldBlocks[i], ptcl);
     }
 }
+#pragma cplusplus reset
 
+/* fn_800EF008 is in another file in the original (JPAMath): drop dont_inline once this file is split. */
 #pragma dont_inline on
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx mtx;

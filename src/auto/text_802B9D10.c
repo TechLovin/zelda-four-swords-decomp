@@ -72,9 +72,11 @@ extern "C" void fn_802B9D10(UnkActor* self) {
         }
 
         const Vec3f* playerPos = fn_8023A478(i);
-        const Vec3f* pos = &self->mPos;
+        f32 dx = playerPos->x - self->mPos.x;
+        f32 dy = playerPos->y - self->mPos.y;
+        const Vec3f* pos = &self->getPos();
 
-        if (distanceSquared(playerPos, pos) > lbl_80540B48) {
+        if (square(dx) + square(dy) > lbl_80540B48) {
             continue;
         }
         if (self->getUnk4() != 0) {

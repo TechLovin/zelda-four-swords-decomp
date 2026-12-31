@@ -139,6 +139,7 @@ extern OSMessageQueue lbl_8052AD00; // UsedTextureSetQueue
 
 typedef s16* (*MixCallback)(s32 numSamples);
 
+void* memcpy(void* dst, const void* src, u32 size);
 void fn_8002A1E4(MixCallback callback, s32 mixMode); // registerMixCallback
 s16* fn_80429918(s32 numSamples);                    // audio mix callback
 

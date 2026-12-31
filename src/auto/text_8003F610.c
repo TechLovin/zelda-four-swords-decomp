@@ -1411,6 +1411,15 @@ void ICInvalidateRange(u8* addr, u32 nBytes) {
     __isync();
 }
 
+void ICFlashInvalidate(void) {
+    __mtspr(1008, __mfspr(1008) | 0x800);
+}
+
+void ICEnable(void) {
+    __isync();
+    __mtspr(1008, __mfspr(1008) | 0x8000);
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -3892,7 +3901,14 @@ void fn_8005A248(void) {
 }
 
 void fn_8005A26C(u8 link) {
-    SET_REG_FIELD(__GXData->cpEnable, 1, 4, link ? 1 : 0);
+    u8 enable;
+
+    if (link) {
+        enable = 1;
+    } else {
+        enable = 0;
+    }
+    SET_REG_FIELD(__GXData->cpEnable, 1, 4, enable);
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
@@ -3948,8 +3964,9 @@ OSThread* fn_8005A400(void) {
 // __GXXfVtxSpecs
 static inline void GXXfVtxSpecs(void) {
     u32 nCols;
-    u32 nNrm;
     u32 nTex;
+    u32 nNrm;
+    u32 reg;
 
     if (__GXData->hasBiNrms) {
         nNrm = 2;

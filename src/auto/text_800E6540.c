@@ -732,6 +732,11 @@ static inline f32 JPABaseEmitter_getRandomF(JPABaseEmitter* self) {
     return value.f - 1.0f;
 }
 
+/* -1.0f to 1.0f */
+static inline f32 JPABaseEmitter_getRandomRF(JPABaseEmitter* self) {
+    return 2.0f * JPABaseEmitter_getRandomF(self) - 1.0f;
+}
+
 /* -0.5f to 0.5f */
 static inline f32 JPABaseEmitter_getRandomZH(JPABaseEmitter* self) {
     return JPABaseEmitter_getRandomF(self) - 0.5f;

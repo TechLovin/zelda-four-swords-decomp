@@ -88,7 +88,17 @@ void fn_8008DE64(CRumble* self, JUTGamePad* pad);          /* JUTGamePad::CRumbl
 
 extern u8 lbl_80499490[];       /* JUTGamePad's vtable */
 extern JSUPtrList lbl_8052E8A0; /* JUTGamePad::mPadList */
+extern u8 lbl_8053A920;         /* JUTGamePad::mListInitialized */
 extern u8 lbl_8053A924[4];      /* JUTGamePad::mPadAssign */
+extern u32 lbl_8053A92C;        /* JUTGamePad::sAnalogMode */
+
+JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 flag); /* JKRDisposer::~JKRDisposer */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);   /* JSUPtrLink::~JSUPtrLink */
+void fn_80086F44(JSUPtrList* self);                    /* JSUPtrList::initiate */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);    /* JSUPtrList::remove */
+void fn_8004EADC(u32 spec);                            /* PADSetSpec */
+void fn_8004F294(u32 mode);                            /* PADSetAnalogMode */
+BOOL fn_8004E5D4(void);                                /* PADInit */
 
 #pragma cplusplus on
 class JUTFont {

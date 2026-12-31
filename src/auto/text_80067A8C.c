@@ -602,6 +602,17 @@ void __kill_critical_regions(void);
 void __destroy_global_chain(void);
 void _ExitProcess(void);
 
+void __unregister_fragment(int fragmentID) {
+    FragmentInfo* f;
+
+    if (fragmentID >= 0 && fragmentID < MAXFRAGMENTS) {
+        f = &fragmentinfo_804B9378[fragmentID];
+        f->exception_info = 0;
+        f->TOC = 0;
+        f->active = 0;
+    }
+}
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -1335,6 +1346,26 @@ void fn_800710DC(void) {
     }
 }
 
+BOOL __EXIProbe(s32 chan);
+u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {
+    u32 cpr;
+    u32 prev;
+
+    cpr = prev = __EXIRegs[chan * 5];
+    cpr &= 0x7F5;
+    if (exi) {
+        cpr |= 2;
+    }
+    if (tc) {
+        cpr |= 8;
+    }
+    if (ext) {
+        cpr |= 0x800;
+    }
+    __EXIRegs[chan * 5] = cpr;
+    return prev;
+}
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -1645,6 +1676,26 @@ s32 fn_80076AC0(s32 chan, u8* src, u8* status) {
         return ret;
     }
     return fn_80076C94(chan);
+}
+
+void fn_80076C60(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    fn_80046228(&gba->threadQueue);
+}
+
+s32 fn_80076C94(s32 chan) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    BOOL enabled;
+    s32 ret;
+
+    enabled = OSDisableInterrupts();
+    while (gba->callback != NULL) {
+        fn_8004613C(&gba->threadQueue);
+    }
+    ret = gba->ret;
+    OSRestoreInterrupts(enabled);
+    return ret;
 }
 
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)) {

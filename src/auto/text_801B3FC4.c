@@ -234,9 +234,9 @@ static inline void setCameraTarget(UnkStruct_8053AB10_0x24* camera, f32 x, f32 y
         camera->unk_0x840 = 1;
         camera->unk_0x844 = camera->unk_0x84C = x;
         camera->unk_0x848 = camera->unk_0x850 = y;
-        camera->unk_0x854 = lbl_8053E9F0;
-        camera->unk_0x1D4 = lbl_8053E9F4;
-        camera->unk_0x1D8 = lbl_8053E9F4;
+        camera->unk_0x854 = 1.0f;
+        camera->unk_0x1D4 = -1.0f;
+        camera->unk_0x1D8 = -1.0f;
     }
 }
 

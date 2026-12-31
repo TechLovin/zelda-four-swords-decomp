@@ -72,18 +72,13 @@ static inline void J3DModel_setBaseTRMtx(J3DModel* model, const Mtx mtx) {
     fn_800468C4(mtx, model->mBaseTransformMtx);
 }
 
-void fn_8016B0B0(UnkStruct_8016B0B0* self) {
+#pragma cplusplus on
+extern "C" void fn_8016B0B0(UnkStruct_8016B0B0* self) {
     if (self->unk_0x1CF) {
         UnkCamera* camera = lbl_8053AB10->unk_0x24;
         f32 scale = lbl_8053D968 / camera->unk_0x858;
-        s32 i;
 
-        for (i = 0; i < 6; i++) {
-            Mtx mtx;
-            f32 x;
-            f32 y;
-            f32 z;
-
+        for (int i = 0; i < 6; i++) {
             if (self->mModels[i] == NULL) {
                 continue;
             }
@@ -94,9 +89,10 @@ void fn_8016B0B0(UnkStruct_8016B0B0* self) {
                 continue;
             }
 
-            x = -camera->mViewMtx[0][3];
-            z = lbl_8053D96C - lbl_8053D970 * i;
-            y = lbl_8053D974 + (z - camera->mViewMtx[1][3]);
+            f32 x = -camera->mViewMtx[0][3];
+            f32 z = lbl_8053D96C - lbl_8053D970 * i;
+            f32 y = lbl_8053D974 + (z - camera->mViewMtx[1][3]);
+            Mtx mtx;
 
             mtx[0][0] = lbl_8053D93C;
             mtx[0][1] = lbl_8053D944;
@@ -113,6 +109,10 @@ void fn_8016B0B0(UnkStruct_8016B0B0* self) {
 
             J3DModel_setBaseScale(self->mModels[i], scale, scale, scale);
             J3DModel_setBaseTRMtx(self->mModels[i], mtx);
+            self->mModels[i]->calc();
+            self->mModels[i]->entry();
+            self->mModels[i]->viewCalc();
         }
     }
 }
+#pragma cplusplus reset

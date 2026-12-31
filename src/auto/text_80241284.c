@@ -63,10 +63,7 @@ BOOL fn_80241380(UnkActor_80241284* self) {
 }
 
 BOOL fn_802413C8(UnkActor_80241284* self) {
-    if (self->unk_0x1240 == 8 || self->unk_0x1240 == 0x37) {
-        return TRUE;
-    }
-    return FALSE;
+    return self->unk_0x1240 == 8 || self->unk_0x1240 == 0x37;
 }
 
 u8 fn_802413E8(void *arg0) {

@@ -19,3 +19,11 @@ typedef struct UnkStruct_8053AF48 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AF40* lbl_8053AF40;
 extern UnkStruct_8053AF48* lbl_8053AF48;
+
+u8 fn_8037ADD8(void) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        return lbl_8053AF40->unk_0x13F;
+    } else {
+        return lbl_8053AF48->unk_0x54;
+    }
+}

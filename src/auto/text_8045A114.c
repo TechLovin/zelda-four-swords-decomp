@@ -10,6 +10,134 @@ typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;
 
+/* JAudio2's JASSoundParams */
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; // size 0x14
+
+typedef struct AudibleChannel {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ f32 mPosX;
+    /* 0x18 */ f32 mPosY;
+    /* 0x1C */ f32 mPosZ;
+    /* 0x20 */ f32 mDistance;
+} AudibleChannel;
+
+struct Audible;
+
+typedef struct AudibleVtable {
+    /* 0x00 */ void* unk_0x00[3];
+    /* 0x0C */ JASSoundParams* (*getOuterParams)(struct Audible* self, int channelIndex);
+} AudibleVtable;
+
+typedef struct Audible {
+    /* 0x00 */ AudibleVtable* vtable;
+    /* 0x04 */ u8 unk_0x04[0xC];
+    /* 0x10 */ u8 unk_0x10_0 : 5;
+    u8 mCalcVolume : 1;
+    u8 mCalcFxMix : 1;
+    u8 unk_0x10_7 : 1;
+    /* 0x11 */ u8 mCalcPan : 1;
+    u8 mCalcDolby : 1;
+    u8 mPanFlags : 6;
+    /* 0x12 */ u8 unk_0x12[6];
+    /* 0x18 */ AudibleChannel* mChannels[1];
+} Audible;
+
+typedef struct Audience {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ f32 mMaxDistance;
+    /* 0x08 */ f32 mMinDistance;
+    /* 0x0C */ f32 mMinVolume;
+    /* 0x10 */ f32 mDolbyFrontDistance;
+    /* 0x14 */ f32 mDolbyBehindDistance;
+    /* 0x18 */ f32 mDolbyBehindMax;
+    /* 0x1C */ f32 mDolbyCenter;
+    /* 0x20 */ f32 mDolbyFrontMax;
+    /* 0x24 */ f32 mFxMixMin;
+    /* 0x28 */ f32 mFxMixMax;
+    /* 0x2C */ f32 mPanPower;
+    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x3C */ f32 mDolbyFrontScale;
+    /* 0x40 */ f32 mDolbyBehindScale;
+    /* 0x44 */ f32 mVolumeScale;
+    /* 0x48 */ u8 unk_0x48[4];
+    /* 0x4C */ f32 mFxMixScale;
+    /* 0x50 */ s32 mNumPlayers;
+} Audience;
+
+extern const f32 lbl_80543EB0; /* 0.0f */
+extern const f32 lbl_80543EB4; /* 1.0f */
+extern const f32 lbl_80543EC4; /* 0.5f */
+extern const f32 lbl_80543ED0; /* 32.0f */
+extern f32 lbl_80539D44[];     // __float_epsilon
+
+static inline void JASSoundParams_init(JASSoundParams* params) {
+    params->mVolume = lbl_80543EB4;
+    params->mPitch = lbl_80543EB4;
+    params->mFxMix = lbl_80543EB0;
+    params->mPan = lbl_80543EC4;
+    params->mDolby = lbl_80543EB0;
+}
+
+static inline f32 clamp01(f32 value) {
+    if (value < lbl_80543EB0) {
+        return lbl_80543EB0;
+    }
+    if (value > lbl_80543EB4) {
+        return lbl_80543EB4;
+    }
+    return value;
+}
+
+static inline f32 Audience_calcVolume(const Audience* self, f32 distance) {
+    if (distance > self->mMaxDistance) {
+        return self->mMinVolume;
+    }
+    if (distance < self->mMinDistance) {
+        return lbl_80543EB4;
+    }
+    return clamp01(lbl_80543EB4 + self->mVolumeScale * (distance - self->mMinDistance));
+}
+
+static inline f32 Audience_calcDolby(const Audience* self, f32 z) {
+    if (z > self->mDolbyBehindDistance) {
+        return self->mDolbyBehindMax;
+    }
+    if (z < self->mDolbyFrontDistance) {
+        return self->mDolbyFrontMax;
+    }
+    if (z < lbl_80543EB0) {
+        return self->mDolbyCenter + self->mDolbyFrontScale * z;
+    }
+    return self->mDolbyCenter + self->mDolbyBehindScale * z;
+}
+
+static inline f32 Audience_calcPan(const Audience* self, const AudibleChannel* channel) {
+    f32 distance = channel->mDistance;
+    f32 ratio;
+
+    if (distance <= lbl_80543ED0 * lbl_80539D44[0]) {
+        ratio = lbl_80543EB0;
+    } else {
+        ratio = channel->mPosX / distance;
+    }
+    return lbl_80543EC4 + ratio * self->mPanPower;
+}
+
+static inline f32 Audience_calcFxMix(const Audience* self, f32 distance) {
+    if (distance > self->mMaxDistance) {
+        return self->mFxMixMax;
+    }
+    if (distance < self->mMinDistance) {
+        return self->mFxMixMin;
+    }
+    return self->mFxMixMin + self->mFxMixScale * (distance - self->mMinDistance);
+}
 
 extern void* __register_global_object(void* object, void* destructor, void* registration);
 extern void fn_80028974(GlobalObject* object);

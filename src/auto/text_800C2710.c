@@ -884,9 +884,9 @@ void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
     if (self->base.mFrame < 0.0f) {
         *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset];
     } else if (self->base.mFrame >= maxFrame) {
-        *texNo = self->mTextureIndex[maxFrame + self->mAnmTable[idx].mOffset - 1];
+        *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset + (maxFrame - 1)];
     } else {
-        *texNo = self->mTextureIndex[(s32)self->base.mFrame + self->mAnmTable[idx].mOffset];
+        *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset + (s32)self->base.mFrame];
     }
 }
 
@@ -1715,6 +1715,10 @@ extern "C" void fn_800DDA5C(J3DPEBlockFogOff* __restrict block, const J3DAlphaCo
 
 void fn_800DDA9C(J3DPEBlockFogOff* block, const J3DBlendInfo* blend) {
     *(u32*)&block->mBlend = *(const u32*)blend;
+}
+
+void fn_800DDAA8(void *arg0, s32 *arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = (s32) *arg1;
 }
 
 J3DBlendInfo* fn_800DDAB4(J3DPEBlockFogOff* block) {

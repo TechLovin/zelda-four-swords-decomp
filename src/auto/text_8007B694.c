@@ -180,6 +180,10 @@ BOOL fn_8007D110(JKRArchive* self, void* resource) {
     return TRUE;
 }
 
+void fn_8007E20C(JKRDecompCommand* command) {
+    fn_80042F1C(&lbl_80498D20, command, 0);
+}
+
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

@@ -57,7 +57,8 @@ typedef struct JASTrack {
     /* 0x22C */ u8 unk_0x22C[8];
     /* 0x234 */ u16 unk_0x234[6];
     /* 0x240 */ s32 unk_0x240;
-    /* 0x244 */ u8 unk_0x244_0 : 6;
+    /* 0x244 */ u8 unk_0x244_0 : 5;
+    /* 0x244 */ u8 mTempoChanged : 1;
     /* 0x244 */ u8 unk_0x244_6 : 1;
     /* 0x244 */ u8 unk_0x244_7 : 1;
     /* 0x248 */ TLinkListNode mNode;

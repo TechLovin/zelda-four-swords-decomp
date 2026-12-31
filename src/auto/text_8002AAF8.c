@@ -180,6 +180,33 @@ u32 fn_8002C358(void); // JASDriver::getOutputMode
 void fn_8002D374(JASDspTChannel* dspChannel, u16 volume, u8 pan, u8 dolby, u8 fxmix, u8 unused);
 }
 
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+} SinCosEntry; // size 0x8
+
+extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
+
+#define JAS_PI 3.1415927f
+
+/* JMASinRadian; 325.94932f is 2048 / (2 * pi) */
+static inline f32 JMASinRadian(f32 radian) {
+    if (radian < 0.0f) {
+        return -lbl_8052EBC0[(s32)(radian * -325.94932f) & 0x7FF].sin;
+    }
+    return lbl_8052EBC0[(s32)(radian * 325.94932f) & 0x7FF].sin;
+}
+
+/* JAudio2's JASChannel::MixConfig */
+typedef union JASMixConfig {
+    u16 whole;
+    struct {
+        u8 upper;
+        u8 lower0 : 4;
+        u8 lower1 : 4;
+    } parts;
+} JASMixConfig; // size 0x2
+
 /* JAudio2's JASCalc::clamp01 */
 static inline f32 JASCalc_clamp01(f32 value) {
     if (value <= lbl_8053B0C4) {

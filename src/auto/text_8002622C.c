@@ -70,3 +70,12 @@ void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count) {
     }
 }
 
+void fn_80026304(JAISoundParamsMove* self, f32 value, u32 count) {
+    if (count == 0) {
+        self->mParams.mPitch = value;
+        self->mPitch.mCount = 0;
+    } else {
+        JAISoundParamTransition_set(&self->mPitch, value, self->mParams.mPitch, count);
+    }
+}
+

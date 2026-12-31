@@ -23,3 +23,20 @@ typedef struct UnkClass_8011FD28 {
 extern void* lbl_8049DEE8[]; /* vtable */
 
 void* fn_801F5AE0(void* self); /* base class constructor */
+
+UnkClass_8011FD28* fn_8011FD28(UnkClass_8011FD28* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049DEE8;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x241 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    return self;
+}

@@ -72,7 +72,7 @@ void fn_8020F318(UnkActor_8020F318* self) {
     fn_801D0ED0(self);
     if (self->unk_0x90 & 1) {
         self->unk_0x230 |= 0x2000;
-        Vec2f_set((Vec2f*)&self->unk_0x2A8, lbl_8053FA40 + (f32)(((self->unk_0x90 >> 16) & 0x3F) * 8),
+        Vec2f_set(&self->unk_0x2A8, lbl_8053FA40 + (f32)(((self->unk_0x90 >> 16) & 0x3F) * 8),
                   lbl_8053FA40 + (f32)(((self->unk_0x90 >> 8) & 0x3F) * 8));
     }
     self->unk_0x60 = lbl_8053FA28;

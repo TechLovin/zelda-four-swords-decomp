@@ -492,11 +492,19 @@ u16 fn_8002D574(u32 index) {
 void fn_8002D604(JASLfo* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 1;
-    self->mPhase = lbl_8053B138;
-    self->mDepth = lbl_8053B138;
-    self->mPitch = lbl_8053B13C;
+    self->mPhase = 0.0f;
+    self->mDepth = 0.0f;
+    self->mPitch = 1.0f;
     self->mDelay = 0;
     self->mDelayCounter = 0;
+}
+
+/* sine of a phase in turns (0.0f - 1.0f) */
+static inline f32 JASLfo_sin(f32 phase) {
+    if (phase < 0.0f) {
+        return -lbl_8052EBC0[(s32)(-2048.0f * phase) & 0x7FF].sin;
+    }
+    return lbl_8052EBC0[(s32)(2048.0f * phase) & 0x7FF].sin;
 }
 
 f32 fn_8002D634(JASLfo* self) {

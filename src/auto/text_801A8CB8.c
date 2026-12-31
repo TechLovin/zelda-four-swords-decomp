@@ -64,3 +64,32 @@ static inline void Vec3f_copy(UnkVec3f_801A8CB8* dst, const UnkVec3f_801A8CB8* s
     dst->y = src->y;
     dst->z = src->z;
 }
+
+void fn_801A8CB8(UnkActor_801A8CB8* self) {
+    int i;
+
+    Rect_set(&self->unk_0x60, lbl_8053E6C4, lbl_8053E6C4, lbl_8053E6C8, lbl_8053E6C8);
+    Rect_set(&self->unk_0x80, lbl_8053E690, lbl_8053E690, lbl_8053E690, lbl_8053E690);
+    for (i = 0; i < 8; i++) {
+        self->unk_0x240[i] = 0;
+    }
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x270 = lbl_8053E6D4;
+    self->unk_0x11E = 1;
+    self->unk_0x26C = lbl_8053E6D8;
+    self->unk_0x274 = lbl_8053E6DC;
+    Vec3f_copy(&self->unk_0x27C, &self->mPos);
+    Vec3f_copy(&self->unk_0x288, &self->mPos);
+    for (i = 0; i < 40; i++) {
+        Vec3f_copy(&self->mPosHistory[i], &self->mPos);
+    }
+    self->unk_0x268 = 0;
+    self->unk_0x190 = 0;
+    self->unk_0x278 = lbl_8053E690;
+    self->unk_0x264 = self->unk_0x108;
+    self->unk_0x108 = 10000;
+    self->unk_0x260 = 0;
+    self->unk_0x230 = 0;
+}

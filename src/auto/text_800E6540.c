@@ -936,14 +936,6 @@ s32 fn_800E8E60(s32 *arg0) {
     return *arg0;
 }
 
-void fn_800E9EE0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
-    JPABaseEmitter* emitter = work->mEmitter;
-
-    if (emitter->mParticleCallBack != NULL) {
-        emitter->mParticleCallBack->vtable->draw(emitter->mParticleCallBack, emitter, ptcl);
-    }
-}
-
 void fn_800E9F24(void) {
 
 }

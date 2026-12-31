@@ -35,7 +35,7 @@ u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id);   // JK
 void* fn_800282C0(void);                                                   // JASDvd::getThreadPointer
 s32 fn_80029300(void* thread, void* callback, const void* msg, u32 size);  // JASTaskThread::sendCmdMsg
 
-typedef void (*LoadResCallback)(void* arg);
+typedef void (*LoadResCallback)(u32 readSize, void* arg);
 
 #pragma cplusplus on
 /* Scoped OSMutex lock. */

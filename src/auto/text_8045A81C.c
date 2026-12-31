@@ -67,3 +67,7 @@ static inline void initVolume(const UnkSoundInfo_8045A81C* self, JAISoundID id, 
         }
     }
 }
+
+void fn_8045A81C(const UnkSoundInfo_8045A81C* self, JAISoundID id, UnkSound_8045A81C* sound) {
+    initVolume(self, id, sound);
+}

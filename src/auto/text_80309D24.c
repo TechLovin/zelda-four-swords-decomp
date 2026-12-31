@@ -91,6 +91,25 @@ f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
     return value;
 }
 
+u8 fn_8030A258(UnkStruct_8030ABFC* self, s32 port) {
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    if (self->unk_0xC4[port] != SI_GBA) {
+        return FALSE;
+    }
+    if (self->unk_0xD4[port] != 0) {
+        return FALSE;
+    }
+    if (self->unk_0xD8[port] == 0) {
+        return FALSE;
+    }
+    if (lbl_804DB798[port].unk_0xDC != 0) {
+        return FALSE;
+    }
+    return lbl_8053ACE4[port];
+}
+
 u8 fn_8030A308(UnkStruct_8030ABFC* self, s32 port) {
     if (port == PORT_NONE) {
         return FALSE;

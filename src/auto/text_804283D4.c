@@ -215,6 +215,10 @@ void fn_80429894(OSMessage textureSet) {
     fn_80042F1C(&lbl_8052AD00, textureSet, 0);
 }
 
+void fn_804298C4(void) {
+    fn_8002A1E4(NULL, 0);
+}
+
 void fn_80429DE0(void) {
 
 }

@@ -244,6 +244,8 @@ s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }
 
+
+
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;
 }

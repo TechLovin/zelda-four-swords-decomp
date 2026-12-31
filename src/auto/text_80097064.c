@@ -483,6 +483,11 @@ s32 fn_800977F8(void) {
 extern "C" bool fn_800978E8(J2DPicture* self, const ResTIMG* img, f32 blend) {
     return self->insert(img, self->mTextureNum, blend);
 }
+
+extern "C" bool fn_80097918(J2DPicture* self, const ResTIMG* img, u8 index, f32 blend) {
+    return self->insert(img, 0, index, blend);
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009A6D0(void) {

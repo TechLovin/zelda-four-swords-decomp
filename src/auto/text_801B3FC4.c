@@ -20,9 +20,11 @@ struct TVec3f {
         z = z_;
     }
     TVec3f(const TVec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
-        z = other.z;
-        *(__vec2x32float__*)this = xy;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 z_ = other.z;
+
+        z = z_;
+        *(__vec2x32float__*)&x = xy;
     }
 
     void set(f32 x_, f32 y_, f32 z_) {
@@ -253,25 +255,150 @@ static inline void startFade(UnkStruct_8053AB10_0x30* fade) {
 
 #pragma cplusplus on
 extern "C" void fn_801B3FC4(UnkActor* self) {
-    fn_801F0D20(self, 0x50);
-    if (self->mTimer == 1) {
-        self->unkVirtual_0x30(0xFF, 1);
-    } else {
-        s32 x = self->unk_0x4;
-        s32 y = self->unk_0x198;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x; x /= y; y /= x;
-        self->unk_0x4 = x;
+    TVec3f pos;
+    s32 direction = -1;
+    f32 distance = 0.0f;
+
+    switch (self->mState) {
+    case 0:
+        if (self->unk_0x25C != 0) {
+            if (self->unkVirtual_0x34()) {
+                setFlag(self->unk_0x254, 1);
+                self->unk_0x94 = 1;
+            } else {
+                self->unk_0x94 = 0;
+                Rect rect(self->unk_0x70);
+                rect.move(self->unk_0x26C, self->unk_0x270);
+                fn_8022FEB8(&rect, self->unk_0x4, self->unk_0x198, 0, 0);
+                self->mPlayerIndex = fn_8022FD8C(self->unk_0x198);
+                if (self->mPlayerIndex >= 0 && fn_802300EC(self->mPlayerIndex)) {
+                    TVec3f messagePos(self->mPos);
+                    messagePos.y -= 50.0f;
+                    if (fn_8038AD24(self->mPlayerIndex, lbl_804A3740[self->unk_0x258], self->unk_0x198, self->unk_0x4, messagePos, 0)) {
+                        self->mState = 3;
+                    }
+                }
+            }
+        }
+        break;
+    case 1:
+        if (self->unk_0x25C != 0) {
+            self->unkVirtual_0x30(0xFF, 1);
+            self->mState = 10;
+        }
+        break;
+    case 2:
+        if (self->unk_0x25C != 0) {
+            if (!self->unkVirtual_0x34()) {
+                setFlag(self->unk_0x254, 1);
+                self->unk_0x94 = 1;
+            } else {
+                self->unk_0x94 = 0;
+            }
+        }
+        break;
+    case 3:
+        fn_8022FE80(self->mPlayerIndex, self->unk_0x4, self->unk_0x198, 1, 0);
+        if (fn_803865B8(self->mPlayerIndex) && fn_80384C58(self->mPlayerIndex, self->unk_0x198)) {
+            self->mState = 0;
+        }
+        break;
+    case 4:
+        if (self->unk_0x25C == 0) {
+            break;
+        }
+        fn_801EEC98(self, self->unk_0x198, 0, &direction, &distance, 0, 0, 0);
+        if (self->unk_0x250 == 3) {
+            if (direction < 0 || distance > 32.0f) {
+                break;
+            }
+        } else {
+            s32 i;
+            s32 count = 0;
+
+            for (i = 0; i < 4; i++) {
+                if (fn_8023F264(i) && i == fn_8022EA0C(i) && self->getUnk4() == fn_8023DE58(i) && !fn_80230188(i) &&
+                    !fn_8022DCD8(i) && !fn_80236B50(i) && !fn_8022D534(i)) {
+                    f32 dx = fn_8023E724(i)->x - self->mPos.x;
+                    f32 dy = fn_8023E724(i)->y - self->mPos.y;
+
+                    if (sqrtf(dx * dx + dy * dy) < 64.0f) {
+                        count++;
+                    }
+                }
+            }
+            if (count < fn_80138A30(lbl_8053AAF8) || direction < 0 || distance > 32.0f) {
+                break;
+            }
+        }
+        if (self->unk_0x258 == 0) {
+            setFlag(self->unk_0x254, 1);
+            self->unk_0x11C = 0;
+            break;
+        }
+        self->mState = 5;
+    case 5: {
+        s32 i;
+
+        if (fn_801F68E0(fn_801F856C()) == 0) {
+            break;
+        }
+        for (i = 0; i < 4; i++) {
+            fn_80230C6C(i);
+        }
+        self->mState = 6;
+    }
+    case 6: {
+        pos.set(self->mPos.x, self->mPos.y, self->mPos.z);
+        pos.y -= 8.0f;
+        setCameraTarget(lbl_8053AB10->unk_0x24, pos.x, pos.y);
+        startFade(lbl_8053AB10->unk_0x30);
+        Rect rect(-64.0f, -64.0f, 64.0f, 64.0f);
+        rect.move(self->unk_0x26C, self->unk_0x270);
+        pos.x = pos.y = pos.z = 0.0f;
+        pos.y = -10.0f;
+        fn_8022FEB8(&rect, self->unk_0x4, self->unk_0x198, 0, 0);
+        self->mPlayerIndex = fn_8022FD8C(self->unk_0x198);
+        if (self->mPlayerIndex < 0) {
+            self->mPlayerIndex = 0;
+        }
+        if (fn_8038AD24(self->mPlayerIndex, lbl_804A3740[self->unk_0x258], self->unk_0x198, self->unk_0x4, pos, 0x4102)) {
+            self->mState = 7;
+        }
+        break;
+    }
+    case 7:
+        pos.set(self->mPos.x, self->mPos.y, self->mPos.z);
+        pos.y -= 8.0f;
+        setCameraTarget(lbl_8053AB10->unk_0x24, pos.x, pos.y);
+        startFade(lbl_8053AB10->unk_0x30);
+        fn_8022FE80(self->mPlayerIndex, self->unk_0x4, self->unk_0x198, 0, 0);
+        if (fn_80388CAC(self->mPlayerIndex, self->unk_0x198)) {
+            if (self->unk_0x250 == 3) {
+                fn_801F6884(fn_801F856C());
+                setFlag(self->unk_0x254, 1);
+                self->unk_0x11C = 0;
+            } else {
+                self->mTimer = 90;
+                self->mState = 8;
+            }
+        }
+        break;
+    case 8:
+        if (self->mTimer != 0) {
+            fn_802D79E8(fn_802D6A9C(), self->unk_0x4, 0, 4.0f, 0.0f);
+            fn_801F0D20(self, 0x50);
+            if (self->mTimer == 1) {
+                self->unkVirtual_0x30(0xFF, 1);
+            }
+        } else if (self->unkVirtual_0x34()) {
+            self->mState = 9;
+        }
+        break;
+    case 9:
+        break;
+    case 10:
+        break;
     }
 }
 #pragma cplusplus reset

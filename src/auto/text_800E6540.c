@@ -1283,6 +1283,21 @@ void fn_800EC2BC(JPAEmitterManager* self, u8 resMgrID) {
     self->mResMgrs[resMgrID] = NULL;
 }
 
+void fn_800EC4A8(JPAEmitterWorkData* work) {
+    s32 coord = 1; /* GX_TEXCOORD1 */
+    JPAExTexShape* shape = work->mResource->mExTexShape;
+
+    if (shape->mData->mFlags & 1) {
+        fn_8005B6BC(coord, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY */
+        fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[JPAExTexShape_getIndTexIdx(shape)]]->mTexture, 2);
+        coord = 2; /* GX_TEXCOORD2 */
+    }
+    if (shape->mData->mFlags & 0x100) {
+        fn_8005B6BC(coord, 1, 4, 0x3C, 0, 0x7D);
+        fn_80092984(&work->mResMgr->mTextures[work->mResource->mTexIdxTbl[JPAExTexShape_getSecondTexIdx(shape)]]->mTexture, 3);
+    }
+}
+
 void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }

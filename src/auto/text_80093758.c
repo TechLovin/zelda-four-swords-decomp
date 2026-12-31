@@ -37,6 +37,11 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
+    void init(J2DPane* owner) {
+        fn_80086F44(this);
+        fn_80086E2C(this, owner);
+    }
+
     J2DPane* getObject() const { return (J2DPane*)mObject; }
     JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }
     JSUPaneTree* getEndChild() const { return 0; }

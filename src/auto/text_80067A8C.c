@@ -1596,10 +1596,6 @@ s32 fn_8007090C(void) {
     return lbl_8053A754;
 }
 
-extern u32 __OSMaskInterrupts(u32 mask);
-extern void (*lbl_8053A748)(s32 param);                    /* MTRCallback */
-extern void (*lbl_8053A74C)(s16 interrupt, OSContext* context); /* DBGCallback */
-extern u8* volatile lbl_8053A758;                          /* pEXIInputFlag */
 volatile u32 __PIRegs[12] : 0xCC003000;
 void fn_800709FC(u8** inputPendingPtr, void (*callback)(s32 param)) {
     BOOL level = OSDisableInterrupts();
@@ -2719,14 +2715,13 @@ extern "C" const char* fn_80078744(TSequenceProcessor* self) {
 }
 
 #pragma cplusplus on
-extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index) {
+extern "C" const char* fn_800787A8(const TSequenceProcessor* self, u32 index) {
     const TResource* resource = (const TResource*)self->unk_0x04[1];
 
     return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,
                                        ((const u16*)self->mJumpTarget)[index]);
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index) {
     return TSequenceProcessor_getEntry_code(self, ((const u32*)self->mJumpTarget)[index]);
 }

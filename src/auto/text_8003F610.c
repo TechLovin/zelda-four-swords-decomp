@@ -667,7 +667,16 @@ extern void fn_8004FBF4(void);       // __AI_SRC_INIT
 extern void (*lbl_8053A5F8)(u32 count); // __AIS_Callback
 extern void (*lbl_8053A5FC)(void);      // __AID_Callback
 extern u8* lbl_8053A600;                // __CallbackStack
+extern BOOL lbl_8053A608;               // __AI_init_flag
 extern BOOL lbl_8053A60C;               // __AID_Active
+extern s64 lbl_8053A610;                // bound_32KHz
+extern s64 lbl_8053A618;                // bound_48KHz
+extern s64 lbl_8053A620;                // min_wait
+extern s64 lbl_8053A628;                // max_wait
+extern s64 lbl_8053A630;                // buffer
+extern const char* lbl_80539C98;        // __AIVersion
+extern void fn_8004FA74(s16 interrupt, OSContext* context); // __AISHandler
+extern void fn_8004FAF0(s16 interrupt, OSContext* context); // __AIDHandler
 extern void fn_8004FB9C(void (*callback)(void)); // __AICallbackStackSwitch
 
 // ARAM library (names after the Dolphin SDK's ar.c)
@@ -4244,6 +4253,7 @@ BOOL fn_8004853C(DVDFileInfo* fileInfo) {
 
 #pragma push
 #pragma auto_inline on
+#pragma inline_bottom_up on
 #pragma inline_depth(1)
 u32 fn_80048560(u32 entry, char* path, u32 maxlen) {
     char* name;

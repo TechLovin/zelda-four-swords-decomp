@@ -135,6 +135,16 @@ void fn_8002C598(JASDSPChannel* self) {
     self->mFlags |= 1;
 }
 
+void fn_8002C630(void) {
+    s32 i;
+
+    lbl_8053A328 = (JASDSPChannel*)fn_800671B0(fn_80084514(64 * sizeof(JASDSPChannel) + 0x10, lbl_8053A2C0, 0x20),
+                                               (void*)fn_8002C55C, NULL, sizeof(JASDSPChannel), 64);
+    for (i = 0; i < 64; i++) {
+        lbl_8053A328[i].mChannel = fn_8002CE60(i);
+    }
+}
+
 void fn_8002C874(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
 }
@@ -317,5 +327,15 @@ void fn_8002D604(JASLfo* self) {
     self->mPitch = lbl_8053B13C;
     self->mDelay = 0;
     self->mDelayCounter = 0;
+}
+
+f32 fn_8002D634(JASLfo* self) {
+    if (self->mDelayCounter != 0) {
+        return lbl_8053B138;
+    }
+    if (lbl_8053B138 == self->mDepth) {
+        return lbl_8053B138;
+    }
+    return self->mDepth * JASLfo_sin(self->mPhase);
 }
 

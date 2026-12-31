@@ -20,3 +20,11 @@ typedef struct UnkStruct_8021600C {
 } UnkStruct_8021600C;
 
 void fn_801ED798(UnkStatus* status);
+
+void fn_8021600C(UnkStruct_8021600C* self) {
+    s32 i;
+
+    for (i = 0; i < self->count; i++) {
+        fn_801ED798(&self->entries[i].status);
+    }
+}

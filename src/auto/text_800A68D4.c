@@ -1082,6 +1082,8 @@ extern "C" void fn_800A6B98(J2DColorBlock* self) {
     self->mCullMode = GX_CULL_NONE;
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
+/* J2DTexGenBlock::~J2DTexGenBlock() */
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A048;

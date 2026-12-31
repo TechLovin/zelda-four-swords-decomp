@@ -27,6 +27,37 @@ typedef struct UnkStruct_8030029C {
     /* 0x54 */ s32 unk_0x54;
 } UnkStruct_8030029C; /* size: 0x58 */
 
+void fn_8030029C(UnkStruct_8030029C* self) {
+    u8 i;
+
+    self->unk_0x2C = -1;
+    self->unk_0x30 = -1;
+    for (i = 0; i < 16; i++) {
+        self->unk_0x1C[i] = i;
+    }
+    self->unk_0x2C = -1;
+    self->unk_0x30 = 0;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 0;
+    self->unk_0x39 = 0;
+    self->unk_0x3A = 0;
+    self->unk_0x3B = 1;
+    self->unk_0x3C = 1;
+    self->unk_0x3D = 0;
+    self->unk_0x3E = 0;
+    self->unk_0x3F = 0;
+    self->unk_0x40 = 0;
+    self->unk_0x41 = 0;
+    self->unk_0x42 = 1;
+    self->unk_0x44 = 3;
+    self->unk_0x48 = 1;
+    self->unk_0x49 = 0;
+    self->unk_0x4A = 0;
+    self->unk_0x4C = -1;
+    self->unk_0x50 = 0;
+    self->unk_0x54 = 2;
+}
+
 void fn_803003A8(void) {
 
 }

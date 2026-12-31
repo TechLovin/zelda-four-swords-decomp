@@ -759,6 +759,19 @@ public:
     }
 };
 
+struct ResNTAB;
+
+/* JUTNameTab with its virtual destructor; the C code of this file uses the plain struct */
+class JUTNameTabCpp {
+public:
+    /* 0x08 */ virtual ~JUTNameTabCpp();
+
+    const ResNTAB* getResNameTable() const { return mNameTable; }
+
+    /* 0x04 */ const ResNTAB* mNameTable;
+    /* 0x08 */ u8 unk_0x08[0x8];
+}; // size 0x10
+
 /* Class, slot and parameter names follow JSystem (inferred) */
 class J2DScreen : public J2DDrawPane {
 public:

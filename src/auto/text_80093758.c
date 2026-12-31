@@ -140,6 +140,11 @@ struct TBox2 {
         f.set(x1, y1);
     }
 
+    void set(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+
     /* 0x00 */ TVec2 i;
     /* 0x08 */ TVec2 f;
 };

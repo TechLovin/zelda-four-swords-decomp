@@ -49,3 +49,52 @@ void* fn_801F666C(void* manager, s32 id);
 
 extern s32 lbl_80539F30; /* actor id, -1 when there is none */
 }
+
+extern "C" s32 fn_80124600(s32 arg0) {
+    s32 count = fn_80131F0C()->mCount;
+
+    if (count == 0) {
+        s32 id = lbl_80539F30;
+        UnkActor* actor;
+
+        if (id < 0) {
+            return 3;
+        }
+
+        actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+        if (actor == NULL) {
+            return 3;
+        }
+
+        actor->unk_0x334 = 1;
+        return actor->unkVirtual_0x5C(arg0);
+    }
+
+    bool failed = false;
+    for (s32 i = 0; i < count; i++) {
+        UnkActor* actor = fn_80131E30(fn_80131F0C(), i);
+
+        if (actor != NULL && actor->mActorType == 'FAZR') {
+            actor->unk_0x334 = 1;
+
+            switch (actor->unkVirtual_0x5C(arg0)) {
+                case 1:
+                    return 1;
+                case 2:
+                    failed = false;
+                    break;
+                case 3:
+                    break;
+                default:
+                    failed = false;
+                    break;
+            }
+        }
+    }
+
+    s32 result = 2;
+    if (failed) {
+        result = 3;
+    }
+    return result;
+}

@@ -1,2 +1,38 @@
 /* Functions from 0x80027770 to 0x800281FC, found by decomp-toolkit. */
 #include "common.h"
+
+typedef s32 (*JASCallbackFunc)(void* arg);
+
+typedef struct JASCallback {
+    /* 0x0 */ JASCallbackFunc mFunc;
+    /* 0x4 */ void* mArg;
+} JASCallback; // size 0x8
+
+typedef struct JASCallbackMgr {
+    /* 0x000 */ JASCallback mCallbacks[32];
+} JASCallbackMgr; // size 0x100
+
+typedef struct JSUPtrList {
+    /* 0x0 */ struct JSUPtrLink* mHead;
+    /* 0x4 */ struct JSUPtrLink* mTail;
+    /* 0x8 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+extern JSUPtrList lbl_8052E184;
+extern JSUPtrList lbl_8052E19C;
+
+#pragma cplusplus on
+extern "C" {
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+}
+
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+#pragma cplusplus reset

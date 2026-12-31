@@ -335,6 +335,10 @@ typedef struct JUTDataFileHeader {
     /* 0x20 */ JUTDataBlockHeader mFirstBlock;
 } JUTDataFileHeader;
 
+static inline u32 JUTDataFileHeader_getBlockNum(const JUTDataFileHeader* self) {
+    return self->mBlockNum;
+}
+
 /* JSUTree<J2DPane>: the list of child panes, then this pane's link in its parent's list */
 typedef struct J2DPaneTree {
     /* 0x00 */ void* mHead;

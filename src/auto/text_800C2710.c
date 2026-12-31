@@ -3656,6 +3656,14 @@ extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, 
     }
     return size;
 }
+
+extern "C" J3DShapeDrawInitData* fn_800CEC6C(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (J3DShapeDrawInitData*)((u8*)base + offset);
+}
+
 #pragma cplusplus reset
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;

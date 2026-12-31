@@ -1110,6 +1110,85 @@ static inline JKRThread* JKRThread_searchThread(OSThread* record) {
     return 0;
 }
 
+/* JKRThread::JKRThread(stackSize, messageCount, priority) */
+extern "C" JKRThread* fn_80085474(JKRThread* self, u32 stackSize, s32 messageCount, s32 priority) {
+    JKRHeap* heap;
+
+    fn_8007E6F4(self);
+    *(void**)self = lbl_80498FA8;
+    fn_80086E2C(&self->mThreadListLink, self);
+    self->mLoadInfo.clear();
+    self->mLoadInfo.mValid = FALSE;
+    self->mLoadInfo.mThreadId = 0;
+
+    heap = fn_80083B50(self);
+    if (heap == 0) {
+        heap = lbl_8053A8A8;
+    }
+    fn_800857BC(self, heap, stackSize, priority);
+    fn_8008574C(self, self->mHeap, messageCount);
+    return self;
+}
+
+/* JKRThread::JKRThread(heap, stackSize, messageCount, priority) */
+extern "C" JKRThread* fn_8008552C(JKRThread* self, JKRHeap* heap, u32 stackSize, s32 messageCount, s32 priority) {
+    fn_8007E6F4(self);
+    *(void**)self = lbl_80498FA8;
+    fn_80086E2C(&self->mThreadListLink, self);
+    self->mLoadInfo.clear();
+    self->mLoadInfo.mValid = FALSE;
+    self->mLoadInfo.mThreadId = 0;
+
+    if (heap == 0) {
+        heap = lbl_8053A8AC;
+    }
+    fn_800857BC(self, heap, stackSize, priority);
+    fn_8008574C(self, self->mHeap, messageCount);
+    return self;
+}
+
+/* JKRThread::JKRThread(threadRecord, messageCount) */
+extern "C" JKRThread* fn_800855CC(JKRThread* self, OSThread* threadRecord, s32 messageCount) {
+    fn_8007E6F4(self);
+    *(void**)self = lbl_80498FA8;
+    fn_80086E2C(&self->mThreadListLink, self);
+    self->mLoadInfo.clear();
+    self->mLoadInfo.mValid = FALSE;
+    self->mLoadInfo.mThreadId = 0;
+
+    self->mHeap = 0;
+    self->mThreadRecord = threadRecord;
+    self->mStackSize = (u32)threadRecord->stackEnd - (u32)threadRecord->stackBase;
+    self->mStackMemory = threadRecord->stackBase;
+    fn_8008574C(self, lbl_8053A8A8, messageCount);
+    return self;
+}
+
+/* JKRThread::~JKRThread */
+extern "C" JKRThread* fn_80085674(JKRThread* self, s16 flag) {
+    if (self != 0) {
+        *(void**)self = lbl_80498FA8;
+        fn_80087298(&lbl_8052E850, &self->mThreadListLink);
+        if (self->mHeap != 0) {
+            if (!fn_80045220(self->mThreadRecord)) {
+                fn_80045CA4(self->mThreadRecord);
+                OSCancelThread(self->mThreadRecord);
+            }
+            fn_800838F4(self->mStackMemory, self->mHeap);
+            fn_800838F4(self->mThreadRecord, self->mHeap);
+        }
+        fn_800838F4(self->mMessages, 0);
+        if (&self->mThreadListLink != 0) {
+            fn_80086E44(&self->mThreadListLink, 0);
+        }
+        fn_8007E75C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* JKRThread::setCommon_mesgQueue */
 extern "C" void fn_8008574C(JKRThread* self, JKRHeap* heap, s32 messageCount) {
     self->mMessageCount = messageCount;

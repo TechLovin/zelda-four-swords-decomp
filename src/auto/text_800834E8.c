@@ -30,8 +30,20 @@ struct JSUPtrList {
     /* 0x08 */ u32 mLength;
 }; // size 0xC
 
+extern "C" {
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
+void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::append */
+}
+
 /* JSUTree<JKRHeap> */
 struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
+    /* the constructor */
+    void construct(JKRHeap* owner) {
+        fn_80086F44(this);
+        fn_80086E2C(&static_cast<JSUPtrLink&>(*this), owner);
+    }
+    u8 appendChild(JSUHeapTree* child) { return fn_80086F58(this, child); }
     JKRHeap* getObject() const { return (JKRHeap*)mObject; }
     JSUHeapTree* getFirstChild() const { return static_cast<JSUHeapTree*>(mHead); }
     JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }

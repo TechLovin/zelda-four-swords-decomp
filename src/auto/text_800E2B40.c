@@ -33,16 +33,26 @@ typedef struct J3DMaterialDLBlock {
     /* 0x20 */ void* mpNameTable;
 } J3DMaterialDLBlock;
 
-typedef struct J3DModelLoader J3DModelLoader;
 struct J3DMaterialBlock;
 
-typedef struct J3DModelLoaderVtable {
-    /* 0x00 */ void* unk_0x00[0x10];
-    /* 0x40 */ u32 (*calcSizeMaterialTable)(J3DModelLoader* self, const struct J3DMaterialBlock* block, u32 flags);
-} J3DModelLoaderVtable; /* only the start is known */
+#pragma cplusplus on
+typedef struct J3DModelLoader {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual u32 calcSizeMaterialTable(const struct J3DMaterialBlock* block, u32 flags);
 
-struct J3DModelLoader {
-    /* 0x00 */ J3DModelLoaderVtable* vtable;
     /* 0x04 */ void* mpModelData;
     /* 0x08 */ void* mpMaterialTable;
     /* 0x0C */ void* mpShapeBlock;
@@ -50,7 +60,8 @@ struct J3DModelLoader {
     /* 0x14 */ J3DModelHierarchy* mpModelHierarchy;
     /* 0x18 */ u8 unk_0x18;
     /* 0x1A */ u16 mEnvelopeSize;
-};
+} J3DModelLoader; /* the virtuals are known up to 0x40 */
+#pragma cplusplus reset
 
 typedef struct J3DEnvelopeBlock {
     /* 0x00 */ u8 unk_0x0[8];
@@ -466,6 +477,7 @@ u16 fn_800E2B40(J3DModelLoader* self, const J3DModelFileData* data) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
 u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
     u32 blockNum = data->mBlockNum;
     s32 size = 0x20;
@@ -475,12 +487,13 @@ u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
 
     for (i = 0; i < blockNum; i++) {
         switch (block->mBlockType) {
-        case 'MAT3':
-            size += self->vtable->calcSizeMaterialTable(self, (const J3DMaterialBlock*)block, 0x51100000);
-            break;
         case 'TEX1':
             size += fn_800E3340(self, (const J3DTextureBlock*)block);
             hasTexture = TRUE;
+            break;
+        case 'MAT2':
+        case 'MAT3':
+        default:
             break;
         }
         block = (const J3DDataBlock*)((const u8*)block + block->mBlockSize);
@@ -490,13 +503,11 @@ u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
     }
     return size;
 }
+#pragma use_lmw_stmw reset
+s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, s32 flags) {
+    s32 size = 0;
 
-s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags) {
-    s32 size;
-
-    flags |= block->mFlags;
-    size = 0;
-    switch (flags & 0xF) {
+    switch ((flags | block->mFlags) & 0xF) {
     case 0:
         size = 4;
         break;
@@ -827,7 +838,7 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     return 0;
 }
 
-void fn_800E46C0(const Mtx a, const Vec* scale, const Mtx b, Mtx ab) {
+void fn_800E46C0(const Mtx a, const Vec* __restrict scale, const f32 (*__restrict b)[4], Mtx ab) {
     Mtx mtx;
 
     mtx[0][0] = b[0][0] * scale->x;
@@ -986,10 +997,13 @@ void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);
 }
 
+#pragma cplusplus on
 void fn_800E5C10(JFWDisplay* self, GXColor color) {
-    fn_800E5C54(self, 0, 0, lbl_8053A980->mRenderMode->fbWidth, lbl_8053A980->mRenderMode->efbHeight, color);
+    u16 width = lbl_8053A980->mRenderMode->fbWidth;
+    u16 height = lbl_8053A980->mRenderMode->efbHeight;
+    fn_800E5C54(self, 0, 0, width, height, color);
 }
-
+#pragma cplusplus reset
 void fn_800E6198(JFWDisplay* self) {
     s32 interval = lbl_8053A988;
     s32 frameTime = self->unk_0x30 * 2;

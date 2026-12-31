@@ -32,30 +32,33 @@ BOOL fn_801CD970(s16* value, s16 target, s16 step) {
     return moving;
 }
 
-s32 fn_801CD9F0(f32* value, f32 target, f32 step) {
+BOOL fn_801CD9F0(f32* value, f32 target, f32 step) {
     f32 diff = target - *value;
+    BOOL moving;
 
-    if (step < lbl_8053EF7C) {
+    if (step < 0.0f) {
         step = -step;
     }
-    if (diff > lbl_8053EF7C) {
+    if (diff > 0.0f) {
         diff -= step;
-        if (diff > lbl_8053EF7C) {
+        if (diff > 0.0f) {
             *value = target - diff;
         } else {
             *value = target;
         }
     } else {
         diff += step;
-        if (diff < lbl_8053EF7C) {
+        if (diff < 0.0f) {
             *value = target - diff;
         } else {
             *value = target;
         }
     }
+
+    moving = TRUE;
     if (*value == target) {
-        return 0;
+        moving = FALSE;
     }
-    return 1;
+    return moving;
 }
 

@@ -230,11 +230,13 @@ typedef struct J2DTevBlock8 : public J2DTevBlock {
     /* 0x014 */ u16 mFontNo;
     /* 0x016 */ J2DTevOrder mTevOrder[8];
     /* 0x036 */ J2DGXColorS10 mTevColor[4];
-    /* 0x056 */ J2DTevStage mTevStage[8];
-    /* 0x096 */ J2DGXColor mTevKColor[4];
-    /* 0x0A6 */ u8 mTevKColorSel[8];
-    /* 0x0AE */ u8 mTevKAlphaSel[8];
-    /* 0x0B6 */ J2DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x056 */ u8 mTevStageNum;
+    /* 0x057 */ J2DTevStage mTevStage[8];
+    /* 0x097 */ u8 unk_0x097;
+    /* 0x098 */ J2DGXColor mTevKColor[4];
+    /* 0x0A8 */ u8 mTevKColorSel[8];
+    /* 0x0B0 */ u8 mTevKAlphaSel[8];
+    /* 0x0B8 */ J2DTevSwapModeTable mTevSwapModeTable[4];
     /* 0x0BC */ J2DIndTevStage mIndTevStage[8];
     /* 0x0DC */ JUTTexture* mTexture[8];
     /* 0x0FC */ JUTFont* mFont;

@@ -409,6 +409,10 @@ J3DAnmTextureSRTKey* fn_800C6E50(J3DAnmTextureSRTKey* self, s16 flag) {
     return self;
 }
 
+s32 fn_800C6ED8(void) {
+    return 4;
+}
+
 s32 fn_800C7034(void) {
     return 0;
 }

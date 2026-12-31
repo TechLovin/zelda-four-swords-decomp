@@ -929,6 +929,24 @@ void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005EBC4(1, prm);
 }
 
+void fn_800E6A2C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    u8 alpha;
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = ptcl->mPrmClr;
+    GXColor env = ptcl->mEnvClr;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = alpha = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.a = COLOR_MULTI(alpha, ptcl->mPrmColorAlphaAnm);
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(1, prm);
+    fn_8005EBC4(2, env);
+}
+
 void fn_800E6B60(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     u8 alpha;
     JPABaseEmitter* emitter = work->mEmitter;

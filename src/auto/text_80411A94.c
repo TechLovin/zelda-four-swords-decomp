@@ -32,3 +32,12 @@ public:
     /* 0x64B */ u8 mAlpha[2];
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80411A94(UnkScreen_80411A94* self, f32 rate) {
+    self->mScreen->search('Ttlv11')->setAlpha(self->mAlpha[0] * rate);
+    self->mScreen->search('Ttlv12')->setAlpha(self->mAlpha[1] * rate);
+    self->mScreen->search('Ttlv13')->setAlpha(self->mAlpha[0] * (1.0f - rate));
+    self->mScreen->search('Ttlv14')->setAlpha(self->mAlpha[1] * (1.0f - rate));
+}
+#pragma cplusplus reset

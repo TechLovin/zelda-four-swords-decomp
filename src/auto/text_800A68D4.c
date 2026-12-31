@@ -4266,7 +4266,7 @@ extern "C" void fn_800B7984(J2DTextBoxEx* self, J2DAnmBase* anm) {
     fn_80096A94((J2DPane*)self, anm);
 }
 
-void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
+extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     if (screen != NULL && screen->mNameTable != NULL) {
         u16 i;
 

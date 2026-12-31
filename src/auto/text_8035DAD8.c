@@ -58,3 +58,26 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+void fn_8035DAD8(UnkStruct_8035DAD8* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 8;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = lbl_80472718[self->unk_0x90 & 7];
+    self->unk_0x254 = lbl_80542954;
+    self->unk_0x258 = lbl_80542980;
+    self->unk_0x25C = lbl_80542940;
+    self->mAngle = lbl_80472748[self->unk_0x90 & 7];
+    self->unk_0x264 = lbl_80542984;
+    self->unk_0x268 = lbl_80542950;
+    self->unk_0x26C = lbl_80542930;
+    self->unk_0x270 = 0;
+    self->unk_0x272 = 0;
+    self->mPos.x = self->unk_0x264 + self->unk_0x258 * cosShort(self->mAngle);
+    self->mPos.y = self->unk_0x268 + self->unk_0x25C * sinShort(self->mAngle);
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 0;
+}

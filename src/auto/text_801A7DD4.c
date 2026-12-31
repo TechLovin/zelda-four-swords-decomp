@@ -77,3 +77,57 @@ static inline void UnkActor_setAnimation(UnkActor* self, s32 animation) {
     }
 }
 
+void fn_801A7DD4(UnkActor* self) {
+    self->unk_0x60 = lbl_8053E660;
+    self->unk_0x64 = lbl_8053E660;
+    self->unk_0x68 = lbl_8053E664;
+    self->unk_0x6C = lbl_8053E664;
+    self->unk_0x70 = lbl_8053E688;
+    self->unk_0x74 = lbl_8053E688;
+    self->unk_0x78 = lbl_8053E68C;
+    self->unk_0x7C = lbl_8053E68C;
+    self->unk_0x80 = lbl_8053E660;
+    self->unk_0x84 = lbl_8053E660;
+    self->unk_0x88 = lbl_8053E664;
+    self->unk_0x8C = lbl_8053E664;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x254 = 2;
+    self->unk_0x258 = -1;
+    self->unk_0x25C = 0;
+    self->unk_0x26C = -1;
+    self->unk_0x270 = -1;
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_8053E654;
+    self->unk_0x264 = -1;
+    self->unk_0x268 = -1;
+    self->unk_0x250 = 0;
+    UnkActor_setAnimation(self, 0);
+    self->unk_0x260 = self->mParams & 0xF;
+
+    if (self->unkVirtual_0x34()) {
+        fn_801F3668(self);
+        return;
+    }
+
+    switch (self->unk_0x260) {
+        case 1:
+            UnkActor_setAnimation(self, 1);
+            self->unk_0x254 = self->unk_0x240 + 12;
+            /* fallthrough */
+        case 0:
+            if (self->unkVirtual_0x34()) {
+                self->unk_0x230 = 10;
+            } else {
+                self->unk_0x230 = 0;
+            }
+            break;
+        case 2:
+            self->unk_0x230 = 13;
+            break;
+    }
+}

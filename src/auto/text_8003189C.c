@@ -105,6 +105,19 @@ private:
 };
 
 /* JASAramStream::loadToAramTask */
+extern "C" void fn_8003189C(u32 blockSize, u32 channelMax) {
+    if (fn_8002C420(fn_800323C0, 0)) {
+        if (lbl_8053A368 == 0) {
+            lbl_8053A368 = fn_800282C0();
+        }
+        lbl_8053A36C = (u8*)fn_80084514((blockSize + 0x20) * channelMax, lbl_8053A2C0, 0x20);
+        lbl_8053A370 = blockSize;
+        lbl_8053A374 = channelMax;
+        lbl_8053A378 = false;
+        lbl_8053A379 = false;
+    }
+}
+
 extern "C" bool fn_80031C9C(JASAramStream* self, bool pause) {
     if (!fn_80042F1C(&self->mCommandQueue, (OSMessage)(pause ? 2 : 3), 0)) {
         return false;

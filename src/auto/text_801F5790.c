@@ -128,6 +128,45 @@ static inline u8 UnkRect_intersectsEdges(const UnkRect* a, f32 left, f32 top, f3
     return result;
 }
 
+/* does the rect touch the player standing at pos? */
+static inline u8 UnkRect_touchesPlayer(const UnkRect* a, const Vec3f* pos) {
+    UnkRect rect;
+    UnkRect other;
+    f32 left;
+    f32 bottom;
+    f32 right;
+    f32 z;
+    f32 top;
+    u8 result;
+
+    z = pos->z;
+    UnkRect_set(&other, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - z, lbl_8053F7E8 + pos->x,
+                lbl_8053F7E8 + pos->y - z);
+    UnkRect_copy(&rect, a);
+    left = rect.left;
+    top = rect.top;
+    right = rect.right;
+    bottom = rect.bottom;
+
+    if (left <= other.left) {
+        left = other.left;
+    }
+    if (top <= other.top) {
+        top = other.top;
+    }
+    if (right >= other.right) {
+        right = other.right;
+    }
+    if (bottom >= other.bottom) {
+        bottom = other.bottom;
+    }
+    result = FALSE;
+    if (right >= left && bottom >= top) {
+        result = TRUE;
+    }
+    return result;
+}
+
 void fn_801F5790(UnkActor* self) {
     UnkRect rect;
     s32 layer;

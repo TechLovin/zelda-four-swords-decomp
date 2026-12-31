@@ -23,6 +23,29 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+static inline u8 UnkStruct_8053AAF8_IsActive(UnkStruct_8053AAF8* arg0) {
+    return arg0->unk_0x4C == 0xB ? TRUE : arg0->unk_0x88 == 2;
+}
+
 void fn_80134CC0(UnkStruct_8053AAF8* arg0, s32 arg1) {
     arg0->unk_0x108 = arg1;
 }
+
+u8 fn_80134CC8(UnkStruct_8053AAF8* arg0) {
+    u8 var_r0;
+
+    if (arg0->unk_0x4C == 0xB) {
+        var_r0 = 1;
+    } else {
+        var_r0 = arg0->unk_0x88 == 2;
+    }
+    if (var_r0) {
+        return lbl_8053AB10->unk_0x2C->unk_0x0C == 0;
+    }
+    return 0;
+}
+
+void fn_80134D14(u8 arg0) {
+    lbl_8053AAF8->unk_0x88 = arg0;
+}
+

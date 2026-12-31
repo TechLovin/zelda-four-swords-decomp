@@ -3956,6 +3956,37 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     }
 }
 
+#pragma use_lmw_stmw on
+extern "C" u8 fn_800B58F4(J2DPictureEx* self, u8 index) {
+    u32 texGenNum = self->mMaterial->mTexGenNum;
+    u8 usedTluts = 0;
+
+    for (u8 i = 0; i < texGenNum; i++) {
+        JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(i);
+        if (i != index && texture != 0) {
+            const ResTIMG* img = texture->mTexInfo;
+            if (img != 0 && img->indexTexture != 0) {
+                s32 base = 0;
+                s32 tlutName = texture->mTlutName;
+                if (tlutName >= 0x10) {
+                    base = 0x10;
+                }
+                u8 tlut = tlutName - base;
+                if (tlut < 8) {
+                    usedTluts |= 1 << tlut;
+                }
+            }
+        }
+    }
+    for (u8 i = 0; i < 8; i++) {
+        if ((usedTluts & (1 << i)) == 0) {
+            return i;
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
     return self->mMaterial;
 }

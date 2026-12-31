@@ -44,3 +44,13 @@ void fn_8043A0E8(u8 arg0) {
         }
     }
 }
+
+void fn_8043A170(s32 index, u8 arg1) {
+    if (lbl_8053AAF8->unk_0x7F == 0 || (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & 1) ||
+        lbl_80529DEC.unk_0x118 != 0 || lbl_80529DEC.unk_0x11C != 0 || arg1) {
+        if (lbl_80529DEC.unk_0x118 != 10 || lbl_80529DEC.unk_0x11C != 2) {
+            lbl_8053AED0->unk_0xDD |= (u8)(1 << index);
+        }
+    }
+}
+

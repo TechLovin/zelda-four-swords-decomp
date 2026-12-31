@@ -95,6 +95,45 @@ static inline u16 getTile(UnkStruct_802D6A9C* self, UnkVec2_80226AE0* pos, s32 l
                        ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
 }
 
+struct UnkBox {
+    UnkVec2_80226AE0 min;
+    UnkVec2_80226AE0 max;
+
+    bool contains(const UnkVec2_80226AE0& pos) const {
+        return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;
+    }
+};
+
+struct UnkScene {
+    u8 unk_0x0[0xCC];
+    UnkBox unk_0xCC;
+    UnkBox unk_0xDC;
+
+    const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
+};
+
+static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
+    UnkBox rect = self->getLayerBox(layer);
+
+    if (!rect.contains(pos)) {
+        return 0xF;
+    }
+    int x = pos.x - rect.min.x;
+    int y = pos.y - rect.min.y;
+    if (x < 0) {
+        x = 0;
+    } else if (x >= 0x200) {
+        x = 0x1FF;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y >= 0x200) {
+        y = 0x1FF;
+    }
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
+                       ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
+}
+
 static inline s32 isInTable(const u16* table, u16 tile) {
     s32 result = FALSE;
     s32 i;
@@ -109,5 +148,5 @@ static inline s32 isInTable(const u16* table, u16 tile) {
 }
 
 s32 fn_80224E88(UnkVec2_80226AE0* pos, s32 layer) {
-    return isInTable(lbl_8053FF4C, getTile(pos, layer));
+    return isInTable(lbl_8053FF4C, getTile(fn_802D6A9C(), pos, layer));
 }

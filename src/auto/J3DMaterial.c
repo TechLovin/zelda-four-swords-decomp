@@ -599,6 +599,14 @@ void fn_800BFD08(J3DMaterial* self) {
     }
 }
 
+void fn_800BFD24(J3DMaterial* self) {
+    lbl_80536C50.mMaterialMode = self->mMaterialMode;
+    if (lbl_80536C50.mFlags & 2) {
+        return;
+    }
+    fn_800BC2DC(self->mSharedDLObj);
+}
+
 void fn_800BFD64(void) {
 
 }

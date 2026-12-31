@@ -183,6 +183,33 @@ s32 fn_80024DEC(JAISeqMgr* self, JAISoundID id, JAISoundHandle* handle, const vo
 s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos); /* JAIStreamMgr::startSound */
 }
 
+class JAUSoundInfo {
+public:
+    /* 0x08 */ virtual s32 getAudibleSw(JAISoundID id) = 0;
+    /* 0x0C */ virtual u16 getBgmSeqResourceID(JAISoundID id) = 0;
+};
+
+extern "C" {
+typedef void (*LoadResCallback)(u32 size, void* arg);
+
+extern JAUSoundInfo* lbl_8053A28C; /* JASGlobalInstance<JAUSoundInfo>::sInstance */
+
+u32 fn_80029050(const void* archive, u16 id); /* JASResArcLoader::getResSize */
+/* JASResArcLoader::loadResourceAsync */
+s32 fn_80029120(void* archive, u16 id, void* buffer, u32 bufferSize, LoadResCallback callback, void* callbackArg);
+}
+
+/* A block that holds no sequence and has room for one of the given size. */
+static inline JSUPtrLink* getFreeBlock(JSUPtrList* blocks, u32 size) {
+    for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
+        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == 0xFFFFFFFF && block->mRegion.mSize >= size) {
+            return link;
+        }
+    }
+    return 0;
+}
+
 /* Whether loading the sequence failed; its block is free to use again. */
 static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {

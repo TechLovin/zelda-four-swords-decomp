@@ -1898,20 +1898,6 @@ char* strchr(const char* str, int chr) {
     return c ? NULL : (char*)p;
 }
 
-#define table_ptr(i) (((char*)table_base) + (member_size * ((i) - 1)))
-
-#define swap(dst, src, cnt)                                       \
-    do {                                                          \
-        char* p;                                                  \
-        char* q;                                                  \
-        u32 n = cnt;                                              \
-        for (p = (char*)src - 1, q = (char*)dst - 1, n++; --n;) { \
-            long tmp = *++q;                                      \
-            *q = *++p;                                            \
-            *p = tmp;                                             \
-        }                                                         \
-    } while (0)
-
 int fn_8006D7E8(const char* str1, const char* str2, u32 n) {
     const u8* p1 = (u8*)str1 - 1;
     const u8* p2 = (u8*)str2 - 1;

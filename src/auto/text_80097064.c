@@ -394,10 +394,12 @@ public:
     /* 0x140 */ virtual void drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* mtx);
     /* 0x144 */ virtual void drawTexCoord(f32 x, f32 y, s16 s0, s16 t0, s16 s1, s16 t1, s16 s2, s16 t2, s16 s3, s16 t3,
                                           Mtx* mtx);
+    /* 0x148 */ virtual s32 getTlutID(u8 index);
 
     /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
     /* 0x100 */ JUTTexture* mTexture[4];
     /* 0x110 */ u8 mTextureNum;
+    /* 0x111 */ u8 unk_0x111; // bit per texture allocated by the picture itself
     /* 0x112 */ TVec2S16 mTexCoord[4];
     /* 0x122 */ u8 unk_0x122[0x148 - 0x122];
     /* 0x148 */ JUTColor mWhite;

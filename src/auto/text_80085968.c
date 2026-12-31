@@ -7,7 +7,9 @@
 typedef struct HeapState {
     /* 0x0 */ u32 mUsedSize;
     /* 0x4 */ u32 mCheckCode;
-} HeapState;
+    /* 0x8 */ u8 unk_0x08[0xC];
+    /* 0x14 */ u32 mId;
+} HeapState; // size 0x18
 
 typedef struct Handler {
     /* 0x00 */ void* vtable;

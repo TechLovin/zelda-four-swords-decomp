@@ -51,3 +51,24 @@ void fn_801F5938(Actor* self);
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
+
+void fn_801091EC(Actor* self) {
+    fn_801F5938(self);
+    self->unk_0x60 = lbl_8053C36C;
+    self->unk_0x64 = lbl_8053C36C;
+    self->unk_0x68 = lbl_8053C370;
+    self->unk_0x6C = lbl_8053C370;
+    self->unk_0x80 = lbl_8053C36C;
+    self->unk_0x84 = lbl_8053C36C;
+    self->unk_0x88 = lbl_8053C370;
+    self->unk_0x8C = lbl_8053C370;
+    self->unk_0x108 = 0;
+    self->animIndex = (u8)self->unk_0x90;
+    self->unk_0x278.x = self->pos.x;
+    self->unk_0x278.y = self->pos.y;
+    self->unk_0x278.z = self->pos.z;
+    self->unk_0x278.y -= lbl_8053C374;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049CDA0, 8);
+    fn_801D22DC((AnimPlayer*)self->anim, self->animIndex, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C378);
+}

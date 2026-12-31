@@ -54,9 +54,15 @@ private:
 #pragma cplusplus reset
 
 void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
+    s16 left;
+    s16 right;
+
     for (; n != 0; n--) {
-        *dst++ = *s1++;
-        *dst++ = *s2++;
+        left = *s1++;
+        right = *s2++;
+        dst[0] = left;
+        dst[1] = right;
+        dst += 2;
     }
 }
 
@@ -87,6 +93,7 @@ extern "C" BOOL fn_80027EC4(JASCallbackMgr* self, JASCallbackFunc func, void* ar
     }
     return FALSE;
 }
+#pragma cplusplus reset
 
 void fn_80028070(JASCallbackMgr* self) {
     s32 i;
@@ -100,8 +107,6 @@ void fn_80028070(JASCallbackMgr* self) {
         }
     }
 }
-
-#pragma cplusplus reset
 
 void fn_8002811C(JSUPtrList* list);
 void fn_8002819C(JSUPtrList* list);

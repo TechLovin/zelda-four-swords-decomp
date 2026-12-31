@@ -18,9 +18,34 @@ typedef struct mDoDvdThd_toMainRam_c {
     /* 0x1C */ JKRHeap* mHeap;
 } mDoDvdThd_toMainRam_c; // size 0x20
 
+#pragma cplusplus on
+extern "C" {
 extern JKRHeap* lbl_8053ADF4; // the DVD thread's default heap
 
 // JKRDvdRipper::loadToMainRAM
 void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
                   u32 offset, s32* compression, u32* returnSize);
 s32 fn_80083A10(JKRHeap* heap, void* ptr); // JKRHeap::getSize
+}
+#pragma cplusplus reset
+
+BOOL fn_804018F0(mDoDvdThd_toMainRam_c* self) {
+    JKRHeap* heap;
+    s32 allocDirection;
+
+    if (self->mHeap != NULL) {
+        heap = self->mHeap;
+    } else {
+        heap = lbl_8053ADF4;
+    }
+    allocDirection = 2;
+    if (self->mMountDirection == 1) {
+        allocDirection = 1;
+    }
+    self->mData = fn_80080828(self->mEntryNumber, NULL, 1, 0, heap, allocDirection, 0, NULL, NULL);
+    if (self->mData != NULL) {
+        self->mDataSize = fn_80083A10(heap, self->mData);
+    }
+    self->mIsDone = TRUE;
+    return self->mData != NULL;
+}

@@ -618,6 +618,13 @@ void fn_8042AFD4(MovieOpenThread* self, OSMessage readBuffer) {
     fn_80042F1C(&self->mReadedBufferQueue2, readBuffer, 1);
 }
 
+OSMessage fn_8042AFFC(MovieOpenThread* self) {
+    OSMessage readBuffer;
+
+    fn_80042FE4(&self->mReadedBufferQueue2, &readBuffer, 1);
+    return readBuffer;
+}
+
 void fn_8042B02C(MovieOpenThread* self, OSMessage readBuffer) {
     fn_80042F1C(&self->mFreeReadBufferQueue, readBuffer, 1);
 }

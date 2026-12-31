@@ -68,16 +68,16 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 /* Whether the actor touches a wall; its position is left unchanged. */
-static inline bool isTouchingWall(UnkActor_80379A90* self) {
+inline bool UnkActor_80379A90::isTouchingWall() {
     Vec3f pos;
     bool result;
 
-    Vec3f_copy(&pos, &self->mPos);
+    Vec3f_copy(&pos, &mPos);
     result = false;
-    if (fn_801F2618(self, 0, 0)) {
+    if (fn_801F2618(this, 0, 0)) {
         result = true;
     }
-    Vec3f_copy(&self->mPos, &pos);
+    Vec3f_copy(&mPos, &pos);
     return result;
 }
 
@@ -92,21 +92,11 @@ void fn_80379A90(UnkActor_80379A90* self) {
                     return;
                 }
                 break;
-            case 1: {
-                Vec3f pos;
-                u8 isTouching;
-
-                Vec3f_copy(&pos, &self->mPos);
-                isTouching = FALSE;
-                if (fn_801F2618(self, 0, 0)) {
-                    isTouching = TRUE;
-                }
-                Vec3f_copy(&self->mPos, &pos);
-                if (!isTouching) {
+            case 1:
+                if (!self->isTouchingWall()) {
                     return;
                 }
                 break;
-            }
         }
 
         index = (self->mDirection & 3) + self->unk_0x230 * 4;

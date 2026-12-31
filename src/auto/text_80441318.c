@@ -61,3 +61,26 @@ static inline void setWindow(UnkStruct_8053AB10_20* self, s32 player, s32 x, s32
     self->mHeight = height;
     self->unk_0x234 = 0;
 }
+
+void fn_80441318(UnkStruct_80441318* self) {
+    s32 player = fn_80231A50();
+
+    if (player < 0) {
+        if (self->unk_0x8 < 3) {
+            self->unk_0x8++;
+        } else {
+            self->unk_0x4 = player;
+        }
+    } else {
+        self->unk_0x4 = fn_8022F340(player);
+        self->unk_0x8 = 0;
+    }
+
+    player = self->unk_0x4;
+    if (player >= 0) {
+        setWindow(lbl_8053AB10->unk_0x20, player, (getFbWidth(lbl_8053A980) - 365) / 2,
+                  (getEfbHeight(lbl_8053A980) - 261) / 2, 365, 261);
+    } else {
+        self->unk_0xE = 1;
+    }
+}

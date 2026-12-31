@@ -1493,6 +1493,18 @@ s32 fn_80062C4C(TRKBuffer* buffer) {
     return 0;
 }
 
+s32 fn_80062CC4(TRKBuffer* buffer) {
+    CommandReply reply;
+
+    lbl_804B8090[0] = TRUE;
+    memset(&reply, 0, sizeof(CommandReply));
+    reply.commandID = DSMSG_ReplyACK;
+    reply.length = sizeof(CommandReply);
+    reply.replyError = 0;
+    fn_80065DC8(&reply, sizeof(CommandReply));
+    return 0;
+}
+
 s32 fn_80063500(void) {
     return 0;
 }

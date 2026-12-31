@@ -80,6 +80,8 @@ static inline f32 JASLfo_sin(f32 phase) {
 
 typedef void (*DSPCallback)(void);
 
+extern const u16 lbl_8045D080[12]; // mixer bus connect table
+
 extern JASDSPChannel* lbl_8053A328;  // JASDSPChannel::sDspChannels
 extern JASDspTChannel* lbl_8053A330; // JASDsp::CH_BUF
 extern f32 lbl_8053A338;             // DSP mixer level

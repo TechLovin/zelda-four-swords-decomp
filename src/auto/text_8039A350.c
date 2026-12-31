@@ -64,3 +64,26 @@ typedef struct UnkStruct_8039A510 {
 
 extern const f32 lbl_805431DC; /* 0.0f */
 extern const f32 lbl_805431E8; /* 3.0f */
+
+extern "C" void fn_8039A350(UnkStruct_8039A510* self, s32 chr) {
+    if (chr == '\n') {
+        self->unk_0x201++;
+        self->unk_0x22C++;
+        self->unk_0x04C[self->unk_0x201] = lbl_805431DC;
+        self->unk_0x22D[self->unk_0x201] = 0;
+        self->unk_0x0F4[self->unk_0x201] = lbl_805431DC;
+        self->unk_0x1E8 = 0;
+        if (self->unk_0x202[self->unk_0x281] != self->unk_0x22C &&
+            self->unk_0x201 - self->unk_0x202[self->unk_0x281] >= 3) {
+            self->unk_0x281++;
+            self->unk_0x202[self->unk_0x281] = self->unk_0x22C;
+            self->unk_0x257[self->unk_0x281] = 0;
+            self->unk_0x1E8 = 1;
+        }
+    } else {
+        f32 scale = self->unk_0x048 / self->mFont->getCellWidth();
+        self->unk_0x04C[self->unk_0x201] += scale * (self->unk_0x044 * self->mFont->getWidth(chr));
+        self->unk_0x0F4[self->unk_0x201] += lbl_805431E8;
+        self->unk_0x22D[self->unk_0x201]++;
+    }
+}

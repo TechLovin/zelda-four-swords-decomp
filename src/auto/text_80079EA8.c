@@ -97,3 +97,31 @@ JKRAramArchive* fn_80079F38(JKRAramArchive* self, s32 entryNum, s32 mountDirecti
     return self;
 }
 
+u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection) {
+    if (entryNum < 0) {
+        return FALSE;
+    }
+    if (fn_8007C8F0(entryNum, lbl_8053A8AC) != NULL) {
+        return FALSE;
+    }
+    self->mIsMounted = FALSE;
+    self->mMountDirection = mountDirection;
+    self->mMountMode = 2;
+    self->mMountCount = 1;
+    self->unk_0x58 = 2;
+    self->mHeap = lbl_8053A8AC;
+    self->mEntryNum = entryNum;
+    if (lbl_8053A8A0 == NULL) {
+        lbl_8053A8A0 = self;
+        lbl_8053A7F0 = 0;
+    }
+    if (!fn_8007A398(self, entryNum)) {
+        return FALSE;
+    }
+    self->mVolumeType = 'RARC';
+    self->mVolumeName = self->mStringTable + self->mNodes->nameOffset;
+    fn_80087010(lbl_8052E844, self->mFileLoaderLink);
+    self->mIsMounted = TRUE;
+    return TRUE;
+}
+

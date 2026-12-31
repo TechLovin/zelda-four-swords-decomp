@@ -1500,6 +1500,15 @@ typedef struct J3DTransformInfo {
 /* J3DAnmTransformKey::calcTransform */
 void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransformInfo* info);
 
+#pragma cplusplus on
+typedef struct J3DShape {
+    struct J3DMaterial* getMaterial() const { return mMaterial; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ struct J3DMaterial* mMaterial;
+} J3DShape; /* the rest isn't known here */
+#pragma cplusplus reset
+
 typedef struct J3DShapeInitData {
     /* 0x00 */ u8 mShapeMtxType;
     /* 0x02 */ u16 mMtxGroupNum;
@@ -3180,7 +3189,7 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
 }
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
-    s32 size = 0;
+    u32 size = 0;
     u32 stageNum;
     u32 tevStageNum;
     u32 texGenNum;
@@ -3196,7 +3205,9 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
     }
     stageNum = J3DMaterialFactory_countStages(factory, idx);
     tevStageNum = (flags & 0x001F0000) >> 16;
-    tevStageNum = stageNum > tevStageNum ? stageNum : tevStageNum;
+    if (stageNum > tevStageNum) {
+        tevStageNum = stageNum;
+    }
     texGenNum = J3DMaterialFactory_newTexGenNum(factory, idx);
     texGenFlag = texGenNum > 4 ? 0 : flags & 0x0C000000;
     colorFlag = flags & 0xC0000000;
@@ -3444,6 +3455,19 @@ extern "C" J3DIndTexCoordScale fn_800CB884(const J3DMaterialFactory* __restrict 
     }
     return defaultScale;
 }
+
+#pragma cplusplus on
+extern "C" J3DFog fn_800CB8C8(J3DMaterialFactory* factory, s32 idx) {
+    J3DFog fog;
+    fn_800E4910(&fog, &lbl_80463510);
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mFogIdx != 0xFFFF) {
+        J3DFog_setFogInfo(&fog, factory->mpFogInfo[initData->mFogIdx]);
+    }
+    return fog;
+}
+#pragma cplusplus reset
 
 extern "C" J3DAlphaComp fn_800CBA08(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
@@ -4632,9 +4656,9 @@ extern "C" void* fn_800CFB9C(J3DAnmKeyLoader* self, const JUTDataFileHeader* fil
 }
 
 extern "C" void fn_800CFCC4(J3DAnmKeyLoader* self, J3DAnmBase* anm, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
-    u32 blockNum = file->mBlockNum;
 
     for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
@@ -5197,7 +5221,8 @@ void fn_800D302C(u8 enable, u16 center, const u16* table) {
             GDWriteBPCmd((i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2]);
         }
     }
-    GDWriteBPCmd((u32)(center + 342) | 0xE8000000 | (u32)enable << 10);
+    GDWrite_u8(0x61);
+    GDWrite_u32((center + 342) | 0xE8000000 | enable << 10);
 }
 
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {

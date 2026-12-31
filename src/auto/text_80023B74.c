@@ -176,9 +176,8 @@ static inline void* JASTrack_alloc() {
     return fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
 }
 
-/* new JASTrack */
-static inline JASTrack* JASTrack_create() {
-    JASTrack* track = (JASTrack*)JASTrack_alloc();
+/* the constructor call of new JASTrack */
+static inline JASTrack* JASTrack_construct(JASTrack* track) {
     if (track != 0) {
         track = fn_80036188(track);
     }
@@ -215,6 +214,31 @@ extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos
         self->mStrategy = 0;
     }
 }
+
+#pragma use_lmw_stmw on
+extern "C" void fn_80023D84(JAISeq* self, s32 trackCount) {
+    for (s32 group = 0; group < 2; group++) {
+        JASTrack* track = (JASTrack*)JASTrack_alloc();
+        if (track != 0) {
+            track = fn_80036188(track);
+        }
+        if (track != 0) {
+            fn_80036BA8(&self->mTrack, group, track);
+            for (s32 index = 0; index < 16; index++) {
+                if (group * 16 + index < trackCount) {
+                    JASTrack* child = (JASTrack*)JASTrack_alloc();
+                    if (child != 0) {
+                        child = fn_80036188(child);
+                    }
+                    if (child != 0) {
+                        fn_80036BA8(track, index, child);
+                    }
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 extern "C" void fn_80024150(JAISeq* self) {
     if (self->mTrack.mTrackStatus == 2 || (self->mTrack.mTrackStatus == 0 && self->mState == 2)) {

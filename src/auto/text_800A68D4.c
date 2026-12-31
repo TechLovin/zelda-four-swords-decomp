@@ -1547,6 +1547,22 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800A9A00(J2DTevBlock4* self, u8 num) {
+    for (u8 i = 0; i < num; i++) {
+        if (i >= 4) {
+            return false;
+        }
+        if (self->mTexture[i] == NULL) {
+            self->mTexture[i] = new JUTTexture();
+            if (self->mTexture[i] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << i;
+        }
+    }
+    return true;
+}
+
 extern "C" bool fn_800AA308(J2DTevBlock4* self, u32 index, JUTTexture* texture) {
     if (index >= 4) {
         return false;

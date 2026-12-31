@@ -98,6 +98,10 @@ void fn_800977EC(void) {
 
 }
 
+s32 fn_800977F0(void) {
+    return 0;
+}
+
 void fn_8009AAF8(void) {
 
 }

@@ -65,7 +65,7 @@ extern const f32 lbl_80543E84;
 
 void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count); /* JAISoundParamsMove::moveVolume */
 void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count);
-JAISoundHandle* fn_80456334(JAUSoundObject* self, const JAISoundID& id, u32 fadeTime);
+JAISoundHandle* fn_80456334(JAUSoundObject* self, JAISoundID id, u32 fadeTime);
 }
 
 extern "C" void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 position, u32 fadeTime, u8 arg4) {
@@ -73,7 +73,8 @@ extern "C" void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 position, u3
     f32 volume;
 
     self->unk_0x44 = arg4;
-    JAISoundHandle* handle = fn_80456334(self, id, fadeTime);
+    JAISoundID soundID = id;
+    JAISoundHandle* handle = fn_80456334(self, soundID, fadeTime);
 
     if (handle->isSoundAttached()) {
         switch (position) {

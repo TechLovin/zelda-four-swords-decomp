@@ -90,8 +90,10 @@ static inline f32 cosShort(u16 angle) {
 }
 
 static inline void addPolar(Vec3f& pos, f32 distance, u16 angle) {
-    f32 offsetX = sinShort(angle) * distance;
-    f32 offsetY = cosShort(angle) * distance;
+    f32 cos = cosShort(angle);
+    f32 sin = sinShort(angle);
+    f32 offsetX = sin * distance;
+    f32 offsetY = cos * distance;
 
     pos.x += offsetX;
     pos.y += offsetY;

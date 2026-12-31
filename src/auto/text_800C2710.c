@@ -1140,6 +1140,18 @@ typedef struct J3DAnmTevRegKeyLoader {
     /* 0x04 */ J3DAnmTevRegKey* mAnm;
 } J3DAnmTevRegKeyLoader;
 
+/* The full animation loaders share one layout; each casts the animation to its own type */
+typedef struct J3DAnmFullLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmBase* mAnm;
+} J3DAnmFullLoader;
+
+extern u8 lbl_8049AE10[];
+extern u8 lbl_8049AE38[];
+
+void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data);
+void fn_800CF828(void* self, J3DAnmTexPatternFull* __restrict anm, const J3DAnmTexPatternFullData* __restrict data);
+void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data);
 void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 
@@ -3888,7 +3900,7 @@ extern "C" void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyDa
     fn_800D0298(self, self->mAnm, data);
 }
 
-extern "C" void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* anm, const J3DAnmTevRegKeyData* __restrict data) {
+extern "C" void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data) {
     anm->base.mFrameMax = data->mFrameMax;
     anm->base.mAttribute = data->mAttribute;
     anm->base.mFrame = 0.0f;

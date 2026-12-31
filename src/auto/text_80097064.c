@@ -1009,6 +1009,39 @@ extern "C" bool fn_8009797C(J2DPicture* self, const char* name, u8 index, f32 bl
     return self->insert(name, 0, index, blend);
 }
 
+/* J2DPicture::setBlendRatio */
+extern "C" void fn_80097AC0(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                            f32 ratio6, f32 ratio7) {
+    self->setBlendColorRatio(ratio0, ratio1, ratio2, ratio3, ratio4, ratio5, ratio6, ratio7);
+    self->setBlendAlphaRatio(ratio0, ratio1, ratio2, ratio3, ratio4, ratio5, ratio6, ratio7);
+}
+
+/* J2DPicture::initiate */
+extern "C" void fn_80097F50(J2DPicture* self, const ResTIMG* img, const ResTLUT* tlut) {
+    fn_80097FE4(self, img, tlut);
+    if (self->mTexture[0] != 0) {
+        fn_80095BCC(self, TBox2(0.0f, 0.0f, self->mTexture[0]->getWidth(), self->mTexture[0]->getHeight()));
+    }
+}
+
+/* J2DPicture::~J2DPicture */
+extern "C" void* dtor_8009828C(J2DPicture* self, s16 flag) {
+    if (self != 0) {
+        *(void**)self = lbl_80499628;
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0x111 & (1 << i)) {
+                dtor_80092364(self->mTexture[i], 1);
+            }
+        }
+        dtor_80084580(self->mPalette);
+        fn_800953D4(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" bool fn_80098328(J2DPicture* self, u8 num) {
     for (u8 i = 0; i < num; i++) {
         if (i >= 4) {
@@ -1295,6 +1328,22 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
                 JUTColor(0xFFFFFFFF), false);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J2DPrint* fn_8009AB8C(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+                                 JUTColor gradColor, JUTColor black, JUTColor white) {
+    self->vtable = lbl_804997D8;
+    self->unk_0x08.set(0xFFFFFFFF);
+    self->unk_0x0C.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    self->mWhite.set(0xFFFFFFFF);
+    self->mCharColor.set(0xFFFFFFFF);
+    self->mGradColor.set(0xFFFFFFFF);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, charColor, gradColor, black, white, false);
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void* fn_8009AC20(void* self, s16 flag) {

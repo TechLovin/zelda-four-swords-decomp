@@ -392,7 +392,8 @@ typedef struct J2DTevSwapModeTableInfo {
 typedef struct J2DMaterialInitData {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ u8 mTevStageNumIdx;
-    /* 0x05 */ u8 unk_0x05[0x3];
+    /* 0x05 */ u8 mDitherIdx;
+    /* 0x06 */ u8 unk_0x06[0x2];
     /* 0x08 */ u16 mMatColorIdx[2];
     /* 0x0C */ u8 unk_0x0C[0x4A - 0x0C];
     /* 0x4A */ u16 mTevKColorIdx[4];

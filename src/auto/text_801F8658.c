@@ -2,15 +2,20 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-typedef struct UnkActor_801F8658 UnkActor_801F8658;
+#pragma exceptions on
+#pragma cplusplus on
 
-typedef struct UnkActorVtable_801F8658 {
-    /* 0x00 */ u8 unk_0x00[0x20];
-    /* 0x20 */ void (*unk_0x20)(UnkActor_801F8658* self);
-} UnkActorVtable_801F8658;
+class UnkActor_801F8658 {
+public:
+    /* 0x000 */ // vtable
+    virtual void unkVirtual_0x08();
+    virtual void unkVirtual_0x0C();
+    virtual void unkVirtual_0x10();
+    virtual void unkVirtual_0x14();
+    virtual void unkVirtual_0x18();
+    virtual void unkVirtual_0x1C();
+    virtual void unkVirtual_0x20();
 
-struct UnkActor_801F8658 {
-    /* 0x000 */ UnkActorVtable_801F8658* mVtable;
     /* 0x004 */ u8 unk_0x004[0x11C - 0x4];
     /* 0x11C */ u8 unk_0x11C;
     /* 0x11D */ u8 unk_0x11D;
@@ -18,16 +23,37 @@ struct UnkActor_801F8658 {
     /* 0x11F */ u8 unk_0x11F;
 };
 
-typedef struct UnkStruct_801F8658 {
+struct UnkStruct_801F8658 {
     /* 0x0000 */ u8 unk_0x0000[0x8];
     /* 0x0008 */ UnkActor_801F8658* mActors[0x400];
-} UnkStruct_801F8658;
+};
 
-typedef struct UnkStruct_8053AAF8 UnkStruct_8053AAF8;
+struct UnkStruct_8053AAF8;
 
-extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern "C" UnkStruct_8053AAF8* lbl_8053AAF8;
 
-u8 fn_80134CC8(UnkStruct_8053AAF8* arg0);
-void fn_801A3CFC(UnkActor_801F8658* actor);
-void fn_801E9AFC(void);
-void fn_801E9C74(void);
+extern "C" u8 fn_80134CC8(UnkStruct_8053AAF8* arg0);
+extern "C" void fn_801A3CFC(UnkActor_801F8658* actor);
+extern "C" void fn_801E9AFC(void);
+extern "C" void fn_801E9C74(void);
+
+extern "C" void fn_801F8658(UnkStruct_801F8658* self) {
+    u8 paused = FALSE;
+
+    if (fn_80134CC8(lbl_8053AAF8)) {
+        paused = TRUE;
+    }
+
+    for (u32 i = 0; i < 0x400; i++) {
+        UnkActor_801F8658* actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C != 0 && actor->unk_0x11D != 0 && (!paused || actor->unk_0x11F != 0)) {
+            fn_801A3CFC(actor);
+            self->mActors[i]->unkVirtual_0x20();
+        }
+    }
+
+    if (!paused) {
+        fn_801E9AFC();
+        fn_801E9C74();
+    }
+}

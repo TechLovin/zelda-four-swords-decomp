@@ -311,6 +311,10 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+s32 fn_800C6A4C(void) {
+    return 2;
+}
+
 void fn_800C6C04(void) {
 
 }
@@ -652,8 +656,8 @@ void fn_800CDFF8(J3DMtxCalc* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec& scale, const Mtx& mtx) {
-    lbl_80536E24 = scale;
+extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const Mtx mtx) {
+    lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
 #pragma cplusplus reset

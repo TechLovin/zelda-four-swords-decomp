@@ -832,6 +832,16 @@ void fn_800BECFC(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BF2CC(J3DMaterial* self) {
+    lbl_80536C50.mMaterialMode = self->mMaterialMode;
+    if (lbl_80536C50.mFlags & 2) {
+        return;
+    }
+    fn_800C1978(self->mTexGenBlock->getNBTScale());
+}
+#pragma cplusplus reset
+
 s32 fn_800BF31C(void) {
     return 0;
 }
@@ -1472,16 +1482,30 @@ extern "C" void fn_800C24D0(J3DDrawBuffer* self) {
     J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
     (self->*func)();
 }
-#pragma cplusplus reset
-extern "C" void fn_800C2524(const J3DDrawBuffer* self) {
-    u32 size = self->mEntryTableSize;
+#pragma cplusplus on
+extern "C" void fn_800C2524(J3DDrawBuffer* self) {
     J3DPacket** buffer = self->mpBuffer;
+    u32 size = self->mEntryTableSize;
     for (u32 i = 0; i < size; i++) {
         for (J3DPacket* packet = buffer[i]; packet != NULL; packet = packet->mpNextPacket) {
             packet->draw();
         }
     }
 }
+
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" void fn_800C25A8(const J3DDrawBuffer* self) {
+    for (int i = self->mEntryTableSize - 1; i >= 0; i--) {
+        for (J3DPacket* packet = self->mpBuffer[i]; packet != NULL; packet = packet->mpNextPacket) {
+            packet->draw();
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

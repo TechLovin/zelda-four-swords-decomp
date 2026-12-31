@@ -73,6 +73,23 @@ void fn_801365E8(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2, s32 arg3) {
     self->unk_0x84 = 1;
 }
 
+void fn_8013665C(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2) {
+    self->unk_0x50 = 7;
+    self->unk_0x58 = 1;
+    fn_802AC8AC(lbl_8053ACA0, 0);
+    lbl_80529DEC.unk_0x118 = arg1;
+    lbl_80529DEC.unk_0x11C = arg2;
+    self->unk_0x84 = 1;
+    if (arg1 == 10 && arg2 == 2) {
+        if (self->unk_0x4C == 9) {
+            lbl_80529DEC.unk_0x24B = 2;
+        } else {
+            lbl_80529DEC.unk_0x24B = 1;
+        }
+        lbl_80529DEC.unk_0x237 = 7;
+    }
+}
+
 s32 fn_80138AB0(void) {
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0)) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(1)) &&

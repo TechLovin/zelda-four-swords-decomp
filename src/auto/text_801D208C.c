@@ -50,3 +50,20 @@ static inline BOOL isLoopEnd(UnkAnim* self) {
     }
     return result;
 }
+
+BOOL fn_801D208C(UnkAnim* self) {
+    BOOL result = FALSE;
+    u8 playOnce = isPlayOnce(self);
+
+    if (playOnce) {
+        result = FALSE;
+        if ((self->mFrameCtrl.mState & 1) ||
+            (self->mFrameCtrl.mMode == 0 && lbl_8053F040 == self->mFrameCtrl.mRate &&
+             self->mFrameCtrl.mFrame > (f32)self->mFrameMax - lbl_8053F048)) {
+            result = TRUE;
+        }
+    } else if (self->mFrameCtrl.mMode == 2) {
+        result = isLoopEnd(self);
+    }
+    return result;
+}

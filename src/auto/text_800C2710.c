@@ -2064,6 +2064,8 @@ typedef struct J3DMaterialAnm {
 typedef struct J3DVertexData {
     /* 0x0 */ u32 mVtxNum;
     /* 0x4 */ u32 mNrmNum;
+    /* 0x8 */ u8 unk_0x08[0x8];
+    /* 0x10 */ u32 mPacketNum;
 } J3DVertexData; /* the rest isn't known yet */
 
 typedef struct J3DVertexBuffer {
@@ -3301,10 +3303,10 @@ extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx)
 
     if (self->mAnmCluster != 0) {
         for (u16 i = 0; i < idx; i++) {
-            weightIdx += self->mDeformData->mClusterPointer[i].mKeyNum;
+            weightIdx += J3DDeformData_getClusterKeyNum(self->mDeformData, i);
         }
 
-        int keyNum = self->mDeformData->mClusterPointer[idx].mKeyNum;
+        u16 keyNum = J3DDeformData_getClusterKeyNum(self->mDeformData, idx);
         for (u16 i = 0; i < keyNum; i++) {
             self->mWeightList[i] = self->mAnmCluster->getWeight(weightIdx++);
         }

@@ -273,7 +273,8 @@ typedef struct J2DPictureEx {
     /* 0xA4 */ virtual bool append(const char* name, f32 blend);
     /* 0xA8 */ virtual bool append(const char* name, struct JUTPalette* palette, f32 blend);
 
-    /* 0x004 */ u8 unk_0x004[0xB2 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0xB1 - 0x4];
+    /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 unk_0x0B3[0x168 - 0xB3];
     /* 0x168 */ J2DMaterial* mMaterial;

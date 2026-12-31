@@ -623,6 +623,14 @@ void fn_8009AAF8(void) {
 extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent) {
     return self->createPane(header, stream, flags, parent, 0);
 }
+
+extern "C" J2DPane* fn_8009D50C(J2DScreen* self, u64 tag) {
+    if (tag == 0) {
+        return 0;
+    }
+    return fn_800961C8(self, tag);
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009DEFC(void) {

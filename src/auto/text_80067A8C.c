@@ -558,6 +558,19 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+char* strchr(const char* str, int chr) {
+    const u8* p = (u8*)str - 1;
+    u32 c = chr & 0xFF;
+    u32 ch;
+
+    while (ch = *++p) {
+        if (ch == c) {
+            return (char*)p;
+        }
+    }
+    return c ? NULL : (char*)p;
+}
+
 int fn_8006D7E8(const char* str1, const char* str2, u32 n) {
     const u8* p1 = (u8*)str1 - 1;
     const u8* p2 = (u8*)str2 - 1;

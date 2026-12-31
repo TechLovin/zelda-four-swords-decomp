@@ -531,6 +531,11 @@ extern J3DDrawBuffer::DrawFunc lbl_8049A8A0[2];       /* J3DDrawBuffer::drawFunc
 void fn_800BC468(J3DPacket* self, J3DPacket* packet); /* J3DPacket::addChildPacket */
 void* fn_800844C4(u32 size, s32 alignment);           /* operator new[] */
 void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameInit */
+u32 fn_80067334(f64 value);                           /* __cvt_fp2unsigned */
+}
+
+static inline f32 J3DCalcZValue(const f32 (*mtx)[4], Vec v) {
+    return mtx[2][0] * v.x + mtx[2][1] * v.y + mtx[2][2] * v.z + mtx[2][3];
 }
 #pragma cplusplus reset
 

@@ -1330,6 +1330,10 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+int fn_8006B4E8(char* str, u32 size, const char* format, va_list args) {
+    return __vsnprintf(str, size, format, args);
+}
+
 int vprintf(const char* format, va_list args) {
     int ret;
 

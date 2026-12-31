@@ -4,3 +4,8 @@
 void fn_8010DF44(void) {
 
 }
+
+s32 fn_8010DF50(void) {
+    return 0;
+}
+

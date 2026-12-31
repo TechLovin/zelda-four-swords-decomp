@@ -429,6 +429,17 @@ JKRArchive* fn_8007BC7C(JKRArchive* self, s32 entryNum, s32 mountMode) {
     return self;
 }
 
+JKRArchive* fn_8007BD24(JKRArchive* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mDisposer.vtbl = lbl_80498C60;
+        fn_80083178(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;
 }

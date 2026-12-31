@@ -1028,6 +1028,15 @@ extern const J2DColorChanInfo lbl_8053BB20;                      /* j2dDefaultCo
 
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::~J2DTexGenBlock() */
+extern "C" void* fn_800A68D4(J2DDataManage* self, const char* name) {
+    for (J2DDataManageNode* node = self->mList; node != NULL; node = node->mNext) {
+        if (fn_8006D828(node->mName, name) == 0) {
+            return node->mData;
+        }
+    }
+    return NULL;
+}
+
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A048;

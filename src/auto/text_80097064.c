@@ -1270,6 +1270,35 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8009C230(J2DPrint* self) {
+    self->unk_0x08 = self->mCharColor;
+    self->unk_0x0C = self->mGradColor;
+    self->mCurCharSpacing = self->mCharSpacing;
+    self->mCurLineSpacing = self->mLineSpacing;
+    self->unk_0x22 = self->unk_0x5A;
+    self->mCurTabWidth = self->mTabWidth;
+    self->mCurFontSizeX = self->mFontSizeX;
+    self->mCurFontSizeY = self->mFontSizeY;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" J2DScreen* fn_8009C4EC(J2DScreen* self) {
+    fn_80094AA4(self, 0, true, 'root', TBox2(TVec2(0.0f, 0.0f), 640.0f, 480.0f));
+    *(void**)self = lbl_804997E8;
+    self->mColor.set(0xFFFFFFFF);
+    self->unk_0x04 = 0xFFFF;
+    self->mScissor = false;
+    self->mMaterialNum = 0;
+    self->mMaterials = 0;
+    self->mTexRes = 0;
+    self->mFontRes = 0;
+    self->mNameTab = 0;
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009C5FC(J2DScreen* self);
 extern "C" J2DScreen* fn_8009C594(J2DScreen* self, s16 flag) {
     if (self != 0) {

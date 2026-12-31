@@ -1050,6 +1050,7 @@ extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     return self;
 }
 
+#pragma auto_inline reset
 /* J2DTexGenBlock::getTexMtx(u32, J2DTexMtx&) */
 extern "C" void fn_800A70C4(J2DTexGenBlock* self, u32 index, J2DTexMtx* texMtx) {
     if (self->mTexMtx[index] != NULL) {

@@ -115,9 +115,53 @@ void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                      
 void fn_800838F4(void* ptr, JKRHeap* heap);                                         /* JKRHeap::free */
 s32 fn_80083AD0(JKRHeap* heap, int alignment); /* JKRHeap::getMaxAllocatableSize */
 void fn_8008425C(void* self);                  /* JKRHeap::dispose */
+BOOL fn_80083774(char** memory, u32* size, int maxHeaps); /* JKRHeap::initArena */
+void* fn_80086EDC(void* self, s16 flag);                  /* JSUPtrList::~JSUPtrList */
+
+void fn_8008232C(JKRExpHeap* self, CMemBlock* block);                                   /* JKRExpHeap::appendUsedList */
+void fn_800823C8(JKRExpHeap* self, CMemBlock* block, CMemBlock* prev, CMemBlock* next); /* JKRExpHeap::setFreeBlock */
+void fn_80082414(JKRExpHeap* self, CMemBlock* block);                                   /* JKRExpHeap::removeFreeBlock */
+/* JKRExpHeap::CMemBlock::allocFore */
+CMemBlock* fn_80082CF4(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2);
+/* JKRExpHeap::CMemBlock::allocBack */
+CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 groupId2, u8 flags2);
 
 static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
+}
+
+/* JSUList destructor */
+void* fn_80081400(void* self, s16 flag) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* JKRExpHeap::createRoot */
+JKRExpHeap* fn_80081454(int maxHeaps, u8 errorFlag) {
+    JKRExpHeap* heap = NULL;
+
+    if (lbl_8053A8B0 == NULL) {
+        char* memory;
+        u32 memorySize;
+        u8* start;
+        u32 alignedSize;
+
+        fn_80083774(&memory, &memorySize, maxHeaps);
+        start = (u8*)memory + sizeof(JKRExpHeap);
+        alignedSize = memorySize - sizeof(JKRExpHeap);
+        heap = (JKRExpHeap*)memory;
+        if (heap != NULL) {
+            heap = fn_8008163C(heap, start, alignedSize, NULL, errorFlag);
+        }
+        lbl_8053A8B0 = (JKRHeap*)heap;
+    }
+    heap->unk_0x6E = TRUE;
+    return heap;
 }
 
 #pragma cplusplus on

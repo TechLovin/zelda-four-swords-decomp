@@ -1776,6 +1776,30 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleX;
 }
 
+void fn_800E8AC4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    Mtx mtx;
+    f32 sinRot;
+    f32 cosRot;
+    f32 scaleX;
+    f32 scaleY;
+
+    if (!(ptcl->mStatus & 8)) {
+        sinRot = JMASSin(ptcl->mRotateAngle);
+        cosRot = JMASCos(ptcl->mRotateAngle);
+        scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        lbl_8049BF20[work->mRotType](mtx, sinRot, cosRot);
+        lbl_8049BF34[work->mPlaneType](mtx, scaleX, scaleY);
+        mtx[0][3] = ptcl->mPosition.x;
+        mtx[1][3] = ptcl->mPosition.y;
+        mtx[2][3] = ptcl->mPosition.z;
+        fn_800468F8(work->mPosCamMtx, mtx, mtx);
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_80539E60[work->mDLType], sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 8)) {
         fn_8005A464(9, 1);       /* GX_VA_POS, GX_DIRECT */

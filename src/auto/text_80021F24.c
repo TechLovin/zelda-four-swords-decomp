@@ -13,6 +13,10 @@ void fn_800225D8(void) {
 
 }
 
+s32 fn_80022784(s32 arg0) {
+    return arg0 + 0xC8;
+}
+
 void fn_8002279C(void) {
 
 }

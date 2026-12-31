@@ -4,6 +4,16 @@
 
 #pragma exceptions on
 
+typedef enum UnkMode {
+    UNK_MODE_7 = 0x7,
+    UNK_MODE_8 = 0x8,
+    UNK_MODE_9 = 0x9,
+    UNK_MODE_A = 0xA,
+    UNK_MODE_B = 0xB,
+    UNK_MODE_C = 0xC,
+    UNK_MODE_16 = 0x16
+} UnkMode;
+
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x4C];
     /* 0x4C */ s32 unk_0x4C;

@@ -16,3 +16,11 @@ u8 fn_8025F418(UnkPlayer* player) {
     }
     return FALSE;
 }
+
+u8 fn_8025F448(UnkPlayer* player) {
+    if (((player->unk_0xD70 >= 0 && player->unk_0xD70 < 4) || player->unk_0xD68 >= 0) && player->unk_0xD64 == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+

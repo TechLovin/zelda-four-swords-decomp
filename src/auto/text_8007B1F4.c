@@ -16,3 +16,9 @@ void* fn_8007B1F4(GlobalObject* object, s16 flag) {
     }
     return object;
 }
+
+void fn_8007B418(void);
+void fn_8007B248(void) {
+    fn_8007B418();
+}
+

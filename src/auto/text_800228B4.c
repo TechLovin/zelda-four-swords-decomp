@@ -175,25 +175,6 @@ static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
     return true;
 }
 
-/* Stops the category's sounds that use the region: 1 if there were any, 2 if not. */
-static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, const JAISeqDataRegion& region) {
-    bool found = false;
-    s32 result;
-
-    for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
-        JAISe* se = (JAISe*)link->mObject;
-        if (intersects(region, se->mSeqData)) {
-            fn_80025784(&se->mSound);
-            found = true;
-        }
-    }
-    result = 2;
-    if (found) {
-        result = 1;
-    }
-    return result;
-}
-
 static inline bool intersectsRange(u32 addr, u32 size, const JAISeqData& seqData) {
     if (addr + size < seqData.mAddr) {
         return false;
@@ -204,6 +185,7 @@ static inline bool intersectsRange(u32 addr, u32 size, const JAISeqData& seqData
     return true;
 }
 
+/* Stops the category's sounds that use the region: 1 if there were any, 2 if not. */
 static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, u32 addr, u32 size) {
     bool found = false;
     s32 result;

@@ -44,3 +44,50 @@ extern const f32 lbl_8053FB60; /* -8.0f */
 void fn_801CE4BC(UnkActor* self);
 u8 fn_801D217C(UnkAnim* anim);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+static inline void UnkActor_setBounds(UnkActor* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->mLeft = left;
+    self->mTop = top;
+    self->mRight = right;
+    self->mBottom = bottom;
+}
+
+void fn_802132FC(UnkActor* self) {
+    if (self->mState == 4 && self->mAnim.unk_0x8 == 1 && fn_801D217C(&self->mAnim)) {
+        fn_801F0E34(self, 0x50035, 0);
+    }
+    fn_801CE4BC(self);
+
+    switch (self->mState) {
+        case 3:
+        case 6:
+            switch (self->mAnim.unk_0x10) {
+                case 0:
+                    self->mLeft = lbl_8053FB48;
+                    self->mTop = lbl_8053FB48;
+                    self->mRight = lbl_8053FB58;
+                    self->mBottom = lbl_8053FB58;
+                    break;
+                default:
+                    self->mLeft = lbl_8053FB60 * self->mScaleX;
+                    self->mTop = lbl_8053FB60 * self->mScaleY;
+                    self->mRight = lbl_8053FB5C * self->mScaleX;
+                    self->mBottom = lbl_8053FB5C * self->mScaleY;
+                    break;
+            }
+            if (self->mState == 0) {
+                self->unk_0xB0 = 0;
+            } else if (self->mRight - self->mLeft > lbl_8053FB54 && self->mBottom - self->mTop > lbl_8053FB54) {
+                if (self->unk_0x230 & 0x2000) {
+                    self->unk_0xB0 = 0x40004;
+                } else {
+                    self->unk_0xB0 = 0x11101;
+                }
+            } else if (self->unk_0x230 & 0x2000) {
+                self->unk_0xB0 = 0;
+            } else {
+                self->unk_0xB0 = 0x1000;
+            }
+            break;
+    }
+}

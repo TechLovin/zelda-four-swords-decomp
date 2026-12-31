@@ -76,10 +76,6 @@ f32 fn_803832BC(char* dst, u32 messageId, s32 arg2, char* dst2, char* dst3);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 
-static inline f32 getGlbX(J2DPane* pane) {
-    return fn_80095FB4(pane)->x0;
-}
-
 extern "C" void fn_803CE370(UnkStruct_803CE370* self) {
     if (self->mTimer > 0) {
         self->mTimer--;
@@ -96,7 +92,9 @@ extern "C" void fn_803CE370(UnkStruct_803CE370* self) {
         if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
             self->mTimer = 90;
         }
-        if (fn_80095FB4(self->unk_0x020->mPane)->x0 - self->unk_0x020->unk_0x08 < 600.0f) {
+        f32 offsetX = fn_80095FB4(self->unk_0x020->mPane)->x0;
+        offsetX -= self->unk_0x020->unk_0x08;
+        if (offsetX < lbl_80543498) {
             self->unk_0x020->unk_0x20 = 0;
             self->unk_0x020->unk_0x26 = 0;
             self->unk_0x117 = 1;

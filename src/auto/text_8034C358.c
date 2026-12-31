@@ -26,10 +26,9 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     return self->mRandomSeed;
 }
 
-/* random integer in [0, max) */
-static inline s32 UnkStruct_8053AAF8_getRandomInt(UnkStruct_8053AAF8* self, s32 max) {
-    u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
-    return max * (*(f32*)&bits - lbl_80542518);
+/* bits of a random float in [1, 2) */
+static inline u32 UnkStruct_8053AAF8_getRandomFloatBits(UnkStruct_8053AAF8* self) {
+    return (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
 }
 
 void fn_8034C358(void) {
@@ -49,7 +48,7 @@ void fn_8034C358(void) {
             count++;
         }
     }
-    actor = fn_801F666C(fn_801F856C(), ids[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))]);
+    actor = fn_801F666C(fn_801F856C(), ids[UnkStruct_8053AAF8_getRandomInt(lbl_8053AAF8, count)]);
     if (actor != NULL) {
         actor->unk_0x2A3 = 1;
     }

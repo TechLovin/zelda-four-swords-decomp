@@ -104,6 +104,10 @@ extern u8 lbl_8053A3B0;
 
 u8 fn_8003A5E4(AudioArcInterpreter* self);
 
+BOOL fn_8003A4E0(void) {
+    return lbl_8053A3B0 == 1;
+}
+
 void fn_8003A500(void) {
     lbl_8053A3B0 = 1;
 }

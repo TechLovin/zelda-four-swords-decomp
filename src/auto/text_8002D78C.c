@@ -21,8 +21,59 @@ typedef struct UnkStruct_8002DCD0 {
     /* 0x14 */ u32 unk_0x14; /* offset of an UnkStruct_8002E200 */
 } UnkStruct_8002DCD0;
 
+/* JAudio2's JASSoundParams */
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; /* size = 0x14 */
+
+/* JAudio2's JASOscillator::Point */
+typedef struct JASOscillatorPoint {
+    /* 0x0 */ s16 mMode;
+    /* 0x2 */ s16 mTime;
+    /* 0x4 */ s16 mValue;
+} JASOscillatorPoint; /* size = 0x6 */
+
+/* JAudio2's JASOscillator::Data */
+typedef struct JASOscillatorData {
+    /* 0x00 */ s32 mTarget;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ const JASOscillatorPoint* mTable;
+    /* 0x0C */ const JASOscillatorPoint* mReleaseTable;
+    /* 0x10 */ f32 mScale;
+    /* 0x14 */ f32 unk_0x14;
+} JASOscillatorData; /* size = 0x18 */
+
+/* JAudio2's JASOscillator */
+typedef struct JASOscillator {
+    /* 0x00 */ const JASOscillatorData* mData;
+    /* 0x04 */ f32 unk_0x4;
+    /* 0x08 */ f32 unk_0x8;
+    /* 0x0C */ f32 unk_0xC;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ u16 unk_0x14;
+    /* 0x16 */ u16 mDirectRelease;
+    /* 0x18 */ u8 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+} JASOscillator; /* size = 0x20 */
+
+extern const f32* lbl_80491970[4]; /* curve tables, indexed by JASOscillator's unk_0x18 */
 extern u8 lbl_80491980[];
 extern u8 lbl_80491994[];
+
+extern const f32 lbl_8053B150; /* 0.0f */
+extern const f32 lbl_8053B154; /* 1.0f */
+extern const f32 lbl_8053B158; /* 32768.0f */
+extern const f32 lbl_8053B168; /* 16.0f */
+extern const f32 lbl_8053B178; /* 0.5f */
+
+u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
+void dtor_80084580(void* ptr); /* operator delete */
+void fn_8002D9D4(JASOscillator* self);
+void fn_8002DBB4(JASOscillator* self, f32 time);
 
 void fn_80027B18(void* ptr, u32 size);
 void* fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);

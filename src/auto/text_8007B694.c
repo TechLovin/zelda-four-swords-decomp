@@ -180,10 +180,13 @@ extern JKRHeap* lbl_8053A8AC;    // JKRHeap::sCurrentHeap
 typedef struct JKRArcName {
     /* 0x000 */ u16 mHash;
     /* 0x002 */ u16 mLength;
-    /* 0x004 */ char mString[0x100];
+    /* 0x004 */ char mString[0x100 + 1];
 } JKRArcName;
 
+s32 fn_8006A36C(s32 c);                              // tolower
 s32 fn_8006D828(const char* a, const char* b);       // strcmp
+void fn_8007C6F4(JKRArcName* self, const char* name); // JKRArchive::CArcName::store
+const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar); // JKRArchive::CArcName::store
 void* fn_80083120(JKRArchive* self);                 // JKRFileLoader's constructor
 void* fn_80083178(JKRArchive* self, s16 shouldDelete); // JKRFileLoader's destructor
 

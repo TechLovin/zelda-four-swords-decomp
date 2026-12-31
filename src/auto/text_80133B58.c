@@ -56,7 +56,7 @@ static inline u8 UnkActor_start(UnkActor_80133B58* self) {
 
 /* Starts every 'CRNV' actor; returns whether all of them could be. */
 BOOL fn_80133B58(void) {
-    s32 result = TRUE;
+    BOOL result = TRUE;
     s32 id = fn_801F7A08(fn_801F856C(), 'CRNV');
 
     while (id != -1) {

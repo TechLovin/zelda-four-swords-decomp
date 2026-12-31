@@ -225,8 +225,21 @@ typedef struct GBAControlBlock {
     /* 0x18 */ u8* ptr;
     /* 0x1C */ GBACallback callback;
     /* 0x20 */ s32 ret;
-    /* 0x24 */ u8 unk_0x24[0xDC];
+    /* 0x24 */ u8 unk_0x24[0xC];
+    /* 0x30 */ s64 delay;
+    /* 0x38 */ void (*proc)(s32 chan);
+    /* 0x3C */ u8 unk_0x3C[0x6C];
+    /* 0xA8 */ u8 task[0x50]; /* DSPTaskInfo */
+    /* 0xF8 */ void* param;   /* DSP parameter block */
+    /* 0xFC */ u8 unk_0xFC[0x4];
 } GBAControlBlock; /* size 0x100 */
+
+extern void fn_80041FB4(const char* file, int line, const char* msg, ...); /* OSPanic */
+extern u32 fn_80051CB4(void);                                              /* DSPCheckMailToDSP */
+extern void fn_80051CEC(u32 mail);                                         /* DSPSendMailToDSP */
+extern u32 fn_80075178(s32 chan, void (*callback)(s32 chan, u32 type));    /* SIGetTypeAsync */
+void fn_80076D00(s32 chan, u32 type);                                      /* TypeAndStatusCallback */
+void fn_80075D94(s32 chan, s32 ret);
 
 extern GBAControlBlock lbl_804B9BA0[4]; /* __GBA */
 extern BOOL lbl_8053A798;               /* __GBAReset */

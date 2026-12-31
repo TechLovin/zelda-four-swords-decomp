@@ -19,3 +19,7 @@ typedef struct JASDSPChannel {
     /* 0x18 */ void* mChannel;
 } JASDSPChannel; // size 0x1C
 
+void fn_8002C54C(UnkStruct_8002C54C* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 0;
+}

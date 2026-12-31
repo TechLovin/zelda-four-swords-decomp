@@ -74,6 +74,18 @@ void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JK
                   u32 offset, s32* compression, u32* returnSize);
 u8* fn_800811D4(void); // firstSrcData
 
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+void fn_80040FEC(u8* addr, u32 nBytes);                    // DCStoreRangeNoSync
+void fn_80043530(OSMutex* mutex);                          // OSInitMutex
+void fn_80043568(OSMutex* mutex);                          // OSLockMutex
+void fn_80043644(OSMutex* mutex);                          // OSUnlockMutex
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); // JKRHeap::alloc
+void fn_800838F4(void* ptr, JKRHeap* heap);                // JKRHeap::free
+s32 fn_80080F1C(u8* src, u8* dst);                         // decompSZS_subroutine
+// JKRDecompressFromDVD
+s32 fn_80080DA8(JKRDvdFile* file, u8* dst, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset, u32* returnSize);
+
 #pragma cplusplus on
 extern "C" void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
                              s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {

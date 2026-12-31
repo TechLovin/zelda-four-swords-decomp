@@ -981,11 +981,11 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
-    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 odd = (frame / maxFrm) & 1;
+    s16 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    s32 div = frame / maxFrm;
     s32 mod = frame % maxFrm;
 
-    work->mClrKeyFrame = mod + odd * (maxFrm - mod * 2);
+    work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }
 
 void fn_800E6E54(JPAEmitterWorkData* work) {
@@ -1442,14 +1442,11 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
+            GXColor_copy(&colors[i], &keys[key].mColor);
             r = keys[key].mColor.r;
             g = keys[key].mColor.g;
             b = keys[key].mColor.b;
             a = keys[key].mColor.a;
-            colors[i].r = keys[key].mColor.r;
-            colors[i].g = keys[key].mColor.g;
-            colors[i].b = keys[key].mColor.b;
-            colors[i].a = keys[key].mColor.a;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
@@ -1536,6 +1533,18 @@ void fn_800EA58C(JPAEmitterWorkData* work) {
     x = JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f;
     TVec3f_set(&work->mVelOmni, x, y, z);
     TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
+}
+
+void fn_800EA668(JPAEmitterWorkData* work) {
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
+        TVec3f_set(&work->mVolumePos, 0.0f, 0.0f,
+                   work->mVolumeSize * ((f32)work->mVolumeEmitIdx / ((f32)work->mCreateNumber - 1.0f) - 0.5f));
+        work->mVolumeEmitIdx++;
+    } else {
+        TVec3f_set(&work->mVolumePos, 0.0f, 0.0f, work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter));
+    }
+    TVec3f_set(&work->mVelOmni, 0.0f, 0.0f, work->mVolumePos.z * work->mPublicScale.z);
+    TVec3f_set(&work->mVelAxis, 0.0f, 0.0f, work->mVolumePos.z);
 }
 
 void fn_800EA928(JPAEmitterWorkData* work) {

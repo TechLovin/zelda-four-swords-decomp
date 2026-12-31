@@ -12,7 +12,7 @@ public:
 
 class UnkClass_80443638 {
 public:
-    BOOL isActive() const { return mState != 3; }
+    bool isActive() const { return mState != 3; }
 
     /* 0x00 */ u8 unk_0x00[0x15];
     /* 0x15 */ u8 mState;
@@ -23,3 +23,9 @@ extern Manager8044368C::StateFunc lbl_804B1AC4[3];
 extern Manager8044368C* lbl_8053AEF0; /* the only instance */
 }
 
+extern "C" void fn_80443638(UnkClass_80443638* self) {
+    BOOL active = self->mState != 3;
+    if (active) {
+        (lbl_8053AEF0->*lbl_804B1AC4[self->mState])();
+    }
+}

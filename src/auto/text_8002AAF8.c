@@ -172,6 +172,54 @@ extern "C" s32 fn_8002B6D4(JASChannel* self, JASDspTChannel* dspChannel); // JAS
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma cplusplus on
+extern "C" JASChannel* fn_8002AAF8(JASChannel* self, JASChannel::Callback callback, void* data) {
+    self->mStatus = 0;
+    self->mDspChannel = 0;
+    self->mCallback = callback;
+    self->mCallbackData = data;
+    self->unk_0x14 = 0;
+    self->mBankDisposeID = 0;
+    fn_80066FFC(self->mOscillators, (void*)fn_8002D78C, 0, sizeof(JASOscillator), 2);
+    fn_8002D604(&self->mVibrate);
+    fn_8002D604(&self->mTremolo);
+
+    self->mParams.mVolume = lbl_8053B0C0;
+    self->mParams.mPitch = lbl_8053B0C0;
+    self->mParams.unk_0x08 = lbl_8053B0C4;
+    self->mParams.mPan = lbl_8053B0C8;
+    self->mParams.unk_0x10 = lbl_8053B0C4;
+    self->mParams.unk_0x14 = lbl_8053B0C4;
+
+    self->mSoundParams.mVolume = lbl_8053B0C0;
+    self->mSoundParams.mPitch = lbl_8053B0C0;
+    self->mSoundParams.unk_0x04 = lbl_8053B0C4;
+    self->mSoundParams.mPan = lbl_8053B0C8;
+    self->mSoundParams.unk_0x10 = lbl_8053B0C4;
+
+    self->mKey = 0;
+    self->mVelocity = 0x7F;
+    self->mKeySweep = lbl_8053B0C4;
+    self->mKeySweepTarget = lbl_8053B0C4;
+    self->mKeySweepCount = 0;
+    self->mSkipSamples = 0;
+    self->mWaveInfo.mBaseKey = 60;
+    self->mWaveInfo.unk_0x24 = lbl_80539BD8;
+    self->mWaveType = 0;
+    self->mWaveAddress = 0;
+
+    self->mMixConfig[0] = 0x150;
+    self->mMixConfig[1] = 0x210;
+    self->mMixConfig[2] = 0x352;
+    self->mMixConfig[3] = 0x412;
+    self->mMixConfig[4] = 0;
+    self->mMixConfig[5] = 0;
+    self->mPriority = 0x13F;
+    self->unk_0x4 = 0;
+    return self;
+}
+#pragma cplusplus reset
+
 extern "C" s32 fn_8002AC14(JASChannel* self) {
     JASDSPChannel* dspChannel = fn_8002C6B4(self->mPriority, fn_8002B18C, self);
     if (!dspChannel) {

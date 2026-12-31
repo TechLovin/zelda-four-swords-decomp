@@ -1267,6 +1267,46 @@ void fn_800E7B88(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     }
 }
 
+void fn_800E7C84(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    TVec3f pos;
+    Mtx mtx;
+    f32 sinRot;
+    f32 cosRot;
+    f32 scaleX;
+    f32 scaleY;
+    f32 sinX;
+    f32 cosY;
+    f32 ybbCos;
+    f32 ybbSin;
+
+    if (!(ptcl->mStatus & 8)) {
+        fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
+        sinRot = JMASSin(ptcl->mRotateAngle);
+        cosRot = JMASCos(ptcl->mRotateAngle);
+        scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        sinX = sinRot * scaleX;
+        cosY = cosRot * scaleY;
+        ybbCos = work->mYBBCamMtx[1][1];
+        ybbSin = work->mYBBCamMtx[2][1];
+        mtx[0][0] = cosRot * scaleX;
+        mtx[0][1] = -sinRot * scaleY;
+        mtx[0][2] = 0.0f;
+        mtx[0][3] = pos.x;
+        mtx[1][0] = sinX * ybbCos;
+        mtx[1][1] = cosY * ybbCos;
+        mtx[1][2] = -ybbSin;
+        mtx[1][3] = pos.y;
+        mtx[2][0] = sinX * ybbSin;
+        mtx[2][1] = cosY * ybbSin;
+        mtx[2][2] = ybbCos;
+        mtx[2][3] = pos.z;
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_8049BEC0, sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800E7DB4(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir) {
     dir->x = ptcl->mVelocity.x;
     dir->y = ptcl->mVelocity.y;
@@ -1472,14 +1512,10 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
             u8 keyG = keys[key].mColor.g;
             u8 keyB = keys[key].mColor.b;
             u8 keyA = keys[key].mColor.a;
-            colors[i].r = keyR;
-            colors[i].g = keyG;
-            colors[i].b = keyB;
-            colors[i].a = keyA;
-            r = keyR;
-            g = keyG;
-            b = keyB;
-            a = keyA;
+            r = colors[i].r = keyR;
+            g = colors[i].g = keyG;
+            b = colors[i].b = keyB;
+            a = colors[i].a = keyA;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
@@ -1540,6 +1576,23 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
     }
 
     return self;
+}
+
+void fn_800EA400(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    JPAChildShape* shape = work->mResource->mChildShape;
+    GXColor prm = shape->mData->mPrmClr;
+    GXColor env = shape->mData->mEnvClr;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(1, prm);
+    fn_8005EBC4(2, env);
 }
 
 void fn_800EA528(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

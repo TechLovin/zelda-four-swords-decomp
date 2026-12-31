@@ -32,3 +32,27 @@ u8 fn_80240670(UnkPlayer* player);
 u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
 u8 fn_80303750(s32 player);
 void fn_803037D4(s32 player, s32 arg1);
+
+void fn_802924AC(UnkPlayer* player) {
+    player->unk_0x03F8++;
+    if (player->unk_0x03F8 >= 24) {
+        player->unk_0x03F8 = 0;
+    }
+    player->unk_0x03F9 = player->unk_0x03F8 / 6;
+    if (player->unk_0x03FC < 60) {
+        player->unk_0x03FC++;
+    }
+    if (player->unk_0x0CE4 == player->unk_0x0CE0 || fn_80240670(player) || !fn_80303750(player->unk_0x0004)) {
+        if (player->unk_0x03FC >= 60) {
+            if (player->unk_0x03FC >= 92) {
+                player->unk_0x124D = 0;
+                if (fn_80251AEC(player, 0x4B) && player->unk_0x0CE4 >= 8) {
+                    fn_803037D4(player->unk_0x0004, 0xD);
+                }
+            } else if (player->unk_0x03FC < 92) {
+                player->mPos.y += lbl_80540638;
+                player->unk_0x03FC++;
+            }
+        }
+    }
+}

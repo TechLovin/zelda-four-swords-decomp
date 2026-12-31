@@ -440,6 +440,18 @@ void fn_80037578(JASTrack* track) {
     }
 }
 
+u32 fn_80037BC8(JASTrack* track, f32 time) {
+    f32 count;
+
+    if (track->unk_0x244_2) {
+        count = time / track->unk_0x1DC;
+    } else {
+        count = time * (120.0f / track->mTimebase);
+        count *= fn_8002A1F8() / 10.0f;
+    }
+    return fn_80067334(count);
+}
+
 void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
     MoveParam* param = &track->mMoveParams[index];
 

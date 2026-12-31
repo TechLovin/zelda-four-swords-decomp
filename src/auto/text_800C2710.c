@@ -5808,6 +5808,10 @@ void fn_800DF540(J3DIndBlockFull* block, u32 idx, const J3DIndTexOrder* order) {
     *(u32*)&block->mIndTexOrder[idx] = *(const u32*)order;
 }
 
+void fn_800DF554(J3DIndBlockFull* block, u32 idx, const J3DIndTexOrder* order) {
+    *(u32*)&block->mIndTexOrder[idx] = *(const u32*)order;
+}
+
 J3DIndTexOrder* fn_800DF568(J3DIndBlockFull* block, u32 idx) {
     return &block->mIndTexOrder[idx];
 }

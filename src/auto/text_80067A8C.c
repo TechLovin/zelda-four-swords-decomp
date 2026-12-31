@@ -1185,6 +1185,7 @@ s32 fn_8006A258(s32 n) {
 
 #pragma push
 #pragma defer_codegen on
+#pragma auto_inline off
 s32 __flush_buffer(FILE* file, u32* bytes_flushed) {
     u32 buffer_len;
     s32 ioresult;

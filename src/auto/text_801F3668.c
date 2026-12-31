@@ -19,3 +19,14 @@ void* fn_802D6A9C(void);
 void fn_802D766C(void* self, u8 arg1, s32 arg2);
 void fn_802D7704(void* self, s32 index, u8 arg2, s32 arg3);
 
+void fn_801F3668(UnkStruct_801F3668* self) {
+    s32 index;
+
+    self->unk_0x11C = 0;
+    index = self->unk_0x16C;
+    if (index != -1) {
+        fn_802D7704(fn_802D6A9C(), index, self->unk_0x1A8, self->unk_0x4);
+    } else {
+        fn_802D766C(fn_802D6A9C(), self->unk_0x1A8, self->unk_0x4);
+    }
+}

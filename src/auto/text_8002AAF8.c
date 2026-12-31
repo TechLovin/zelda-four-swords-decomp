@@ -93,7 +93,8 @@ public:
     /* 0x008 */ JASDSPChannel* mDspChannel;
     /* 0x00C */ Callback mCallback;
     /* 0x010 */ void* mCallbackData;
-    /* 0x014 */ u8 unk_0x14[0x1C - 0x14];
+    /* 0x014 */ u8 unk_0x14[0x18 - 0x14];
+    /* 0x018 */ void* mBankDisposeID;
     /* 0x01C */ JASOscillator mOscillators[2];
     /* 0x05C */ u8 unk_0x5C[0x8C - 0x5C];
     /* 0x08C */ u16 mMixConfig[6];

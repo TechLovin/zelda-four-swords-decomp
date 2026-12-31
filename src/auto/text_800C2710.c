@@ -278,6 +278,22 @@ typedef struct J3DColorChan {
 
 struct J3DLightObj;
 
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DColorBlock {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void patch();
+    /* 0x14 */ virtual void patchMatColor();
+    /* 0x18 */ virtual void patchLight();
+    /* 0x1C */ virtual void diff(u32 flags);
+    /* 0x20 */ virtual void diffMatColor();
+    /* 0x24 */ virtual void diffLight();
+    /* 0x28 */ virtual s32 countDLSize();
+};
+#pragma cplusplus reset
+
 /* fn_800DF014 returns its type, 'CLON' */
 #pragma cplusplus on
 typedef struct J3DColorBlockLightOn {

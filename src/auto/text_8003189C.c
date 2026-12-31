@@ -98,7 +98,9 @@ void fn_80032458(JASAramStream* self, u32 type, struct JASChannel* channel, void
 
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count); /* OSInitMessageQueue */
 BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
+BOOL fn_80048400(s32 entryNum, struct DVDFileInfo* fileInfo);          /* DVDFastOpen */
 
 /* JASTaskThread::sendCmdMsg */
 s32 fn_80029300(JASTaskThread* self, void (*func)(void*), const void* msg, u32 size);

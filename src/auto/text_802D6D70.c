@@ -430,8 +430,9 @@ void fn_802D7EB0(void* self, u8 index, s32 bit, u8 set) {
     if (set) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 |= 1 << bit;
     } else {
-        UnkStruct_8053AAF8_04_0C_3C8* entry = &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index];
-        entry->unk_0x00 &= (u32)((1 << bit) ^ 0xFFFFFFFFLL);
+        u32 mask = 1 << bit;
+        mask ^= 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3C8[index].unk_0x00 &= mask;
     }
 }
 
@@ -634,10 +635,6 @@ BOOL fn_802DE7CC(void) {
         return TRUE;
     }
     return FALSE;
-}
-
-static inline BOOL isStage(UnkStruct_8053AAF8_04* arg0, s32 arg1, s32 arg2) {
-    return arg0->unk_0x0C->unk_0x04 == arg1 && arg0->unk_0x0C->unk_0x08 == arg2;
 }
 
 BOOL fn_802DE93C(void) {

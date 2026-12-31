@@ -12,3 +12,11 @@ typedef struct UnkStruct_803E4308 {
     /* 0x224 */ u8 pad_0x224[0x30];
     /* 0x254 */ s16 unk_0x254;
 } UnkStruct_803E4308;
+
+void fn_803E4308(UnkStruct_803E4308* self) {
+    self->unk_0x220 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x1E0 = 5;
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 4;
+}

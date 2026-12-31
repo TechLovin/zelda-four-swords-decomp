@@ -31,6 +31,43 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+static inline f32 sqrtf(f32 x) {
+    if (x > lbl_8053FAF8) {
+        x = (f32)__frsqrte(x) * x;
+    }
+    return x;
+}
+
+static inline f32 invSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_8053FAF8) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return lbl_8053FB0C * guess * (lbl_8053FB10 - x * (guess * guess));
+}
+
+static inline f32 minf(f32 a, f32 b) {
+    return __fsel(a - b, b, a);
+}
+
+static inline void Vec3f_Sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
+    __vec2x32float__ xy = __psq_l(&a->x, 0, 0, 0) - __psq_l(&b->x, 0, 0, 0);
+    __vec2x32float__ z = __psq_l(&a->z, 0, 1, 0) - __psq_l(&b->z, 0, 1, 0);
+
+    __psq_st(&dst->x, xy, 0, 0, 0);
+    __psq_st(&dst->z, z, 0, 1, 0);
+}
+
+static inline void Vec3f_Scale(Vec3f* v, f32 scale) {
+    __vec2x32float__ xy = __psq_l(&v->x, 0, 0, 0);
+    __vec2x32float__ z = __psq_l(&v->z, 0, 1, 0);
+
+    __psq_st(&v->x, __ps_muls0(xy, scale), 0, 0, 0);
+    __psq_st(&v->z, __ps_muls0(z, scale), 0, 1, 0);
+}
+
 BOOL fn_80211000(UnkActor* self, const Vec3f* pos) {
     BOOL result = FALSE;
 

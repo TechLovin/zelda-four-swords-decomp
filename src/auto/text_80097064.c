@@ -631,6 +631,10 @@ extern "C" bool fn_80098D80(J2DPicture* self, const ResTIMG* img, JUTPalette* pa
     return self->insert(img, palette, self->mTextureNum, blend);
 }
 
+extern "C" const ResTIMG* fn_80098DB0(J2DPicture* self, const char* name, u8 index, JUTPalette* palette) {
+    return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
+}
+
 extern "C" void fn_80098E18(J2DPicture* self, f32 x, f32 y) {
     Mtx mtx;
 

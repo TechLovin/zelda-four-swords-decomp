@@ -43,3 +43,9 @@ s32 fn_8021C024(UnkAnim_8021BFA8* self) {
     return self->mFrame;
 }
 
+void fn_8021C078(UnkAnim_8021BFA8* self) {
+    self->mFrame = 12;
+    self->mIndex = 0;
+    self->mTimer = 0;
+}
+

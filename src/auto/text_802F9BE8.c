@@ -63,8 +63,8 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
     return src;
 }
 
-static inline u16 makeU16(u8 low, u8 high) {
-    return ((high << 8) & 0xFF00) | (low & 0x00FF);
+static inline u16 makeU16(u16 low, u8 high) {
+    return (high << 8) | low;
 }
 #pragma cplusplus reset
 
@@ -83,7 +83,7 @@ extern "C" void fn_802F9BE8(UnkStruct_802F9BE8* self, u8* src, s32 offset, u32 s
         end = size;
     }
 
-    u8* data = expandData(self, src) + offset;
+    const char* data = (const char*)expandData(self, src) + offset;
     u32 index = start / 2;
     for (u32 i = start; i < end; i += 2) {
         self->unk_0x24[index++] = makeU16(data[i], data[i + 1]);

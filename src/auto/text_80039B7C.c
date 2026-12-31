@@ -243,8 +243,7 @@ void fn_80039FC0(u16 command) {
         if (lbl_804B4A00[lbl_8053A3A8].callback != NULL) {
             lbl_804B4A00[lbl_8053A3A8].callback(lbl_8053A3A8);
         }
-        lbl_8053A3A8++;
-        lbl_8053A3A8 &= 0xF;
+        lbl_8053A3A8 = (lbl_8053A3A8 + 1) & 0xF;
     }
 }
 

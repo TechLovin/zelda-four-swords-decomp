@@ -123,6 +123,11 @@ void* fn_8003ACC4(UnkNodeOwner* self, void* data, u32 size) {
     return fn_8003E2BC(self->unk_0x0C, data, size);
 }
 
+void* fn_8003E3A4(UnkNode* node, void* data, u32 size);
+void* fn_8003ACE8(UnkNodeOwner* self, void* data, u32 size) {
+    return fn_8003E3A4(self->unk_0x0C, data, size);
+}
+
 void fn_8003AD0C(void* self, s32 index, s32 arg2, s32 arg3) {
     if (lbl_8053A29C != NULL) {
         Unk8053A29CEntry* entry = &lbl_8053A29C->unk_0x14[index];

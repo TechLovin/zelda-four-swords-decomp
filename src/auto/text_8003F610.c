@@ -247,6 +247,11 @@ s32 fn_80040C00(void* start, void* end) {
     return -1;
 }
 
+s32 OSGetArenaHi(void) {
+    extern s32 __OSArenaHi_8053A428;
+    return __OSArenaHi_8053A428;
+}
+
 void fn_80043644(OSMutex* mutex) {
     BOOL enabled = OSDisableInterrupts();
     OSThread* currentThread = fn_80045214();

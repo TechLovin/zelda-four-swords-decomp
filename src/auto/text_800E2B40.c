@@ -687,6 +687,22 @@ void fn_800E3890(u32 arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800E3898(J3DSkinDeform* self, J3DModel* model) {
+    if (model->mFlags & 4) {
+        self->onFlag(2);
+    } else {
+        self->offFlag(2);
+    }
+    if (model->mFlags & 8) {
+        self->onFlag(1);
+    } else {
+        self->offFlag(1);
+    }
+    self->deform(&model->mVertexBuffer, model->mMtxBuffer);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800E3920(UnkClass_800E3920* self, u8* arg1) {
     self->unkVirtual_0x08(arg1 + 0x88);
 }

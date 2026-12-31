@@ -1,3 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkStruct_802B0998 {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x4[0x230];
+    /* 0x234 */ void* unk_0x234;
+    /* 0x238 */ void* unk_0x238;
+    /* 0x23C */ void* unk_0x23C;
+    /* 0x240 */ void* unk_0x240;
+    /* 0x244 */ void* unk_0x244;
+} UnkStruct_802B0998;
+
+extern u8 lbl_804A84C8[]; /* vtable */
+
+void dtor_80084580(void* ptr);
+void dtor_801F593C(void* self, s16 shouldDelete);
+void fn_801EE434(void* arg0);
+

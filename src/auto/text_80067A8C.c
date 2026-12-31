@@ -685,6 +685,17 @@ extern "C" void fn_80078398(TProcessor* self, const void* entry, const char* tex
 extern "C" void fn_80078420(TProcessor* self) {
     self->unkVirtual_0x58();
 }
+
+#pragma cplusplus on
+extern "C" void fn_8007844C(TSequenceProcessor* self, const void* entry, const char* text) {
+    self->mCurrent = text;
+    self->mStackSize = 0;
+    self->mOnEnd = fn_80077E68;
+    self->do_reset(text);
+    self->do_begin_sequence(entry, text);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_800784D4(void) {

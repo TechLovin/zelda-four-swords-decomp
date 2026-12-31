@@ -37,8 +37,39 @@ u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* igno
 static inline BOOL checkPos2(UnkStruct_801BEE6C* self, UnkPos* pos, int layer) {
     s32 id;
     UnkStruct_804CB8B0* manager;
-    BOOL result = TRUE;
+    BOOL result;
 
+    switch (fn_8022461C(pos, layer)) {
+        case 3:
+        case 13:
+        case 14:
+            return FALSE;
+    }
+
+    result = TRUE;
+    if (!fn_802265DC(pos, layer, 0)) {
+        id = self->unk_0x90;
+        manager = fn_8020D58C();
+        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
+            result = FALSE;
+        }
+    }
+    return result;
+}
+
+BOOL fn_801BEE6C(UnkStruct_801BEE6C* self, s32 layer, UnkPos* pos) {
+    s32 id;
+    UnkStruct_804CB8B0* manager;
+    BOOL result;
+
+    switch (fn_8022461C(pos, layer)) {
+        case 3:
+        case 13:
+        case 14:
+            return FALSE;
+    }
+
+    result = TRUE;
     if (!fn_802265DC(pos, layer, 0)) {
         id = self->unk_0x90;
         manager = fn_8020D58C();

@@ -19,6 +19,15 @@ typedef struct JASDSPChannel {
     /* 0x18 */ void* mChannel;
 } JASDSPChannel; // size 0x1C
 
+/* JAudio2's JASDsp::TChannel */
+typedef struct JASDspTChannel {
+    /* 0x000 */ u16 mIsActive;
+    /* 0x002 */ u16 mIsFinished;
+    /* 0x004 */ u8 unk_0x4[0x10A - 0x4];
+    /* 0x10A */ u16 mForcedStop;
+    /* 0x10C */ u8 unk_0x10C[0x180 - 0x10C];
+} JASDspTChannel; // size 0x180
+
 void fn_8002C54C(UnkStruct_8002C54C* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;

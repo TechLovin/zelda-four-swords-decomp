@@ -847,6 +847,24 @@ typedef struct J3DJointBlock {
     /* 0x14 */ u32 mNameTabOffset;
 } J3DJointBlock;
 
+typedef struct J3DEnvelopeBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mWEvlpMtxNum;
+    /* 0x0C */ u32 mWEvlpMixMtxNumOffset;
+    /* 0x10 */ u32 mWEvlpMixMtxIndexOffset;
+    /* 0x14 */ u32 mWEvlpMixWeightOffset;
+    /* 0x18 */ u32 mInvJointMtxOffset;
+} J3DEnvelopeBlock;
+
+typedef struct J3DDrawBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mMtxNum;
+    /* 0x0C */ u32 mDrawMtxFlagOffset;
+    /* 0x10 */ u32 mDrawMtxIndexOffset;
+} J3DDrawBlock;
+
+Mtx* fn_800CE1D4(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
+
 typedef struct J3DTextureBlock {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u16 mTextureNum;
@@ -2130,6 +2148,19 @@ void fn_800D9CA8(J3DTevBlock16* self) {
 
     for (i = 0; i < stageNum; i++) {
         GDWriteBPCmd(self->mIndTevStage[i].mInfo | (i + 0x10) << 24);
+    }
+}
+
+void fn_800D9D50(J3DTevBlock16* self) {
+    J3DTexCoordScaleInfo* scale;
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i += 2) {
+        scale = &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7];
+        fn_800D18D4(self->mTevOrder[i].mTexCoord & 7, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
+        scale = &lbl_80536E3C[self->mTevOrder[i + 1].mTexMap & 7];
+        fn_800D18D4(self->mTevOrder[i + 1].mTexCoord & 7, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
     }
 }
 

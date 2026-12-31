@@ -45,14 +45,7 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
-    /* new J2DScreen() */
-    static J2DScreen* create() {
-        J2DScreen* screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
-        if (screen != NULL) {
-            fn_8009C4EC(screen);
-        }
-        return screen;
-    }
+    J2DScreen(); /* fn_8009C4EC */
 
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
 
@@ -92,23 +85,16 @@ extern "C" UnkClass_80440C6C* lbl_8053AED8; /* the current instance */
 
 #pragma cplusplus on
 extern "C" UnkClass_80440C6C* fn_80440FDC(UnkClass_80440C6C* self) {
-    s32 i;
-    J2DScreen* screen;
-
     self->mVtable = lbl_804B1988;
     lbl_8053AED8 = self;
 
-    screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
-    if (screen != NULL) {
-        fn_8009C4EC(screen);
-    }
-    self->mScreen = screen;
+    self->mScreen = new J2DScreen();
     fn_8009C69C(self->mScreen, lbl_8048FAE0, 0x1100000, lbl_80529DEC.unk_0x20);
 
     self->unk_0x08 = new UnkPane();
     fn_80402F04(self->unk_0x08, self->mScreen->search(0x4E646174613031ULL)); /* Ndata01 */
 
-    for (i = 0; i < 7; i++) {
+    for (s32 i = 0; i < 7; i++) {
         self->mPaneAlpha[i] = self->mScreen->search(lbl_8048FAA8[i])->mAlpha;
     }
     return self;

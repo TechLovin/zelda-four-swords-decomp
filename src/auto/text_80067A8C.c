@@ -207,23 +207,23 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
-void fn_8006B268(void* dst, const void* src, u32 n) {
-    const u8* cps = (const u8*)src - 1;
-    u8* cpd = (u8*)dst - 1;
+void fn_8006B268(u8* dst, const u8* src, u32 n) {
+    u32 i;
     const u32* lps;
     u32* lpd;
-    u32 i;
 
     i = (-(u32)dst) & 3;
+    src--;
+    dst--;
     if (i) {
         n -= i;
         do {
-            *++cpd = *++cps;
+            *++dst = *++src;
         } while (--i);
     }
 
-    lps = (const u32*)(cps + 1) - 1;
-    lpd = (u32*)(cpd + 1) - 1;
+    lps = (const u32*)(src + 1) - 1;
+    lpd = (u32*)(dst + 1) - 1;
 
     i = n >> 5;
     if (i) {
@@ -246,13 +246,13 @@ void fn_8006B268(void* dst, const void* src, u32 n) {
         } while (--i);
     }
 
-    cps = (const u8*)(lps + 1) - 1;
-    cpd = (u8*)(lpd + 1) - 1;
+    src = (const u8*)(lps + 1) - 1;
+    dst = (u8*)(lpd + 1) - 1;
 
     n &= 3;
     if (n) {
         do {
-            *++cpd = *++cps;
+            *++dst = *++src;
         } while (--n);
     }
 }
@@ -261,13 +261,14 @@ void __stdio_atexit(void) {
     __stdio_exit = __close_all;
 }
 
+#pragma use_lmw_stmw on
 int fn_8006B334(char* str, const char* format, ...) {
     va_list args;
 
     va_start(args, format);
     return __vsnprintf(str, 0xFFFFFFFF, format, args);
 }
-
+#pragma use_lmw_stmw reset
 int fn_8006B414(char* str, u32 size, const char* format, ...) {
     va_list args;
 

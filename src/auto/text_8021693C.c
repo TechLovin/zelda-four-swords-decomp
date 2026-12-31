@@ -47,7 +47,7 @@ UnkScene* fn_802D6A9C(void);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_80239B64(s32 index, const UnkRect* rect, s32 layer, s32 arg3, u8 arg4, u8 arg5);
 
-static inline void UnkRect_copy(UnkRect* __restrict dst, const UnkRect* src) {
+static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->left = src->left;
     dst->top = src->top;
     dst->right = src->right;

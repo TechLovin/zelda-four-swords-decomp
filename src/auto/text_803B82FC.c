@@ -65,3 +65,29 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkStruct_8053ADA8* fn_803B82FC(UnkStruct_8053ADA8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AFAB0;
+        for (s32 i = 0; i < 50; i++) {
+            if (self->mEmitters[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->mEmitters[i]);
+                self->mEmitters[i] = 0;
+            }
+        }
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        delete self->mPicture;
+        self->mPicture = 0;
+        delete self->unk_0x1C;
+        self->unk_0x1C = 0;
+        delete self->unk_0x20;
+        self->unk_0x20 = 0;
+        lbl_8053ADA8 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

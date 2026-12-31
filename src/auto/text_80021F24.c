@@ -150,6 +150,33 @@ void fn_8002585C(JAISound* self);
 bool fn_800258A8(JAISound* self);                                                 /* JAISound::calc_JAISound_ */
 void fn_800225DC(JAISeq* self);
 
+s32 fn_800224B8(JAISeq* self) {
+    switch (self->mTrack.mTrackStatus) {
+    case 0:
+    case 2:
+        if (self->mStrategy != 0) {
+            self->mStrategyMgr->freeStrategy(self->mStrategy);
+            self->mStrategy = 0;
+        }
+        fn_800257D4(&self->mSound);
+        return 1;
+    case 1:
+        break;
+    }
+    return 0;
+}
+
+void fn_80022540(JAISeq* self, JAISoundID id, const Vec3f* pos, void* audience) {
+    fn_800255A4(&self->mSound, id, pos, audience);
+    self->mPlaying = 0;
+
+    if (self->mStrategyMgr != 0) {
+        self->mStrategy = self->mStrategyMgr->getStrategy(id);
+    } else {
+        self->mStrategy = 0;
+    }
+}
+
 s32 fn_800225C8(void) {
     return 0;
 }

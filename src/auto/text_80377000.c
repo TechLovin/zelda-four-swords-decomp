@@ -57,7 +57,7 @@ typedef struct UnkStruct_8053AB10 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_80475188[]; /* "yy_1_1_iwa1.bti" */
-extern const char lbl_80475198[];
+extern const char lbl_80475198[]; /* "yy_1_1_iwa2.bti" */
 
 void fn_802F745C(void* arg0, Vec3f* pos, void* timg, UnkDrawParams* params); /* draws a texture at pos */
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */

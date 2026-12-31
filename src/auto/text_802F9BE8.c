@@ -47,16 +47,12 @@ inline u32 JKRDecompExpandSize(const u8* src) {
     return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
 }
 
-/* Expanded size of a resource, 0x2000 if the archive doesn't know it */
+/* Expanded size of a resource, negative if the archive doesn't know it */
 static inline s32 getDataSize(u8* src) {
-    s32 size;
-
     if (fn_8007E5F0(src) != 0) {
-        size = JKRDecompExpandSize(src);
-    } else {
-        size = lbl_8053AAF8->unk_0xA4->getResSize(src);
+        return JKRDecompExpandSize(src);
     }
-    return size < 0 ? 0x2000 : size;
+    return lbl_8053AAF8->unk_0xA4->getResSize(src);
 }
 
 static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {

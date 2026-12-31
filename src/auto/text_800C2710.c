@@ -1300,12 +1300,16 @@ extern "C" void fn_800C33C4(J3DModel* self) {
     }
 }
 
+#pragma cplusplus reset
+
+/* J3DModel::calcBBoardMtx */
 void fn_800C34C4(J3DModel* self) {
     if (self->mModelData->mbHasBillboard == 1) {
         fn_800E4570(self->mMtxBuffer);
     }
 }
 
+/* J3DModel::prepareShapePackets */
 void fn_800C34F8(J3DModel* self) {
     u16 shapeNum = self->mModelData->mShapeTable.mShapeNum;
     u16 i;

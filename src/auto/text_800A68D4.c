@@ -858,6 +858,21 @@ extern "C" J2DTevBlock1* fn_800A73A4(J2DTevBlock1* self, s16 flag) {
     }
     return self;
 }
+
+/* J2DTevBlock1::prepareTexture(u8) */
+extern "C" bool fn_800A76D4(J2DTevBlock1* self, u8 count) {
+    if (count == 0) {
+        return true;
+    }
+    if (self->mTexture[0] == NULL) {
+        self->mTexture[0] = new JUTTexture();
+        if (self->mTexture[0] == NULL) {
+            return false;
+        }
+        self->mUndeleteFlag = (self->mUndeleteFlag & 0x80) | 1;
+    }
+    return count <= 1;
+}
 #pragma cplusplus reset
 
 u32 fn_800ADF0C(void) {

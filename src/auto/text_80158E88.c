@@ -28,3 +28,16 @@ extern const f32 lbl_8053D440;
 extern const f32 lbl_8053D454;
 extern const f32 lbl_8053D458;
 
+void fn_80158E88(void) {
+    fn_8005D150(&lbl_804BFB60, lbl_8053D454, lbl_8053D454, lbl_8053D458);
+    fn_8005D134(&lbl_804BFB60, lbl_8053D43C, lbl_8053D440, lbl_8053D440, lbl_8053D43C, lbl_8053D440, lbl_8053D440);
+    fn_8005D160(&lbl_804BFB60, lbl_8053D420);
+    fn_8005D16C(&lbl_804BFB60, 1);
+
+    fn_8005D150(&lbl_804BFB60, lbl_8053D458, lbl_8053D454, lbl_8053D458);
+    fn_8005D160(&lbl_804BFB60, lbl_8053D424);
+    fn_8005D16C(&lbl_804BFB60, 2);
+
+    fn_8005D1E8(4, lbl_8053D428);
+    fn_8005D2D8(4, lbl_8053D42C);
+}

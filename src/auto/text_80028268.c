@@ -238,11 +238,14 @@ extern "C" JASHeap* fn_800287BC(JASHeap* self) {
 extern "C" u32 fn_80028848(JASHeap* self) {
     JASCriticalSection lock(self->mMutex);
     JASHeap* tail = fn_800287BC(self);
+    u32 offset;
 
     if (tail == 0) {
-        return self->mSize;
+        offset = self->mSize;
+    } else {
+        offset = tail->mBase - self->mBase;
     }
-    return tail->mBase - self->mBase;
+    return offset;
 }
 
 extern "C" u32 fn_8002890C(JASHeap* self) {

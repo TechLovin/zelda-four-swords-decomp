@@ -108,6 +108,27 @@ struct J2DTevBlock {
     /* 0x98 */ virtual void unk_0x98();
     /* 0x9C */ virtual void unk_0x9C();
     /* 0xA0 */ virtual JUTTexture* getTexture(u32 index);
+    /* 0xA4 */ virtual void unk_0xA4();
+    /* 0xA8 */ virtual void unk_0xA8();
+    /* 0xAC */ virtual void unk_0xAC();
+    /* 0xB0 */ virtual void unk_0xB0();
+    /* 0xB4 */ virtual void unk_0xB4();
+    /* 0xB8 */ virtual ~J2DTevBlock();
+};
+
+struct J2DIndBlock {
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual void unk_0x0C();
+    /* 0x10 */ virtual void unk_0x10();
+    /* 0x14 */ virtual void unk_0x14();
+    /* 0x18 */ virtual void unk_0x18();
+    /* 0x1C */ virtual void unk_0x1C();
+    /* 0x20 */ virtual void unk_0x20();
+    /* 0x24 */ virtual void unk_0x24();
+    /* 0x28 */ virtual void unk_0x28();
+    /* 0x2C */ virtual void unk_0x2C();
+    /* 0x30 */ virtual void unk_0x30();
+    /* 0x34 */ virtual ~J2DIndBlock();
 };
 
 extern "C" void* fn_80084370(u32 size); /* operator new */
@@ -994,6 +1015,13 @@ extern "C" bool fn_800A7D48(J2DTevBlock1* self, u32 index, const ResTLUT* tlut) 
 
 extern "C" void fn_800A7E10(J2DTevBlock1* self) {
     self->mUndeleteFlag &= 0x80;
+}
+
+void fn_800ADEAC(J2DPEBlock* self) {
+    fn_8005EEB0((self->mAlphaComp.mAlphaCmp >> 5) & 7, self->mAlphaComp.mRef0, (self->mAlphaComp.mAlphaCmp >> 3) & 3,
+                self->mAlphaComp.mAlphaCmp & 7, self->mAlphaComp.mRef1);
+    fn_8005F48C(self->mBlend.mType, self->mBlend.mSrcFactor, self->mBlend.mDstFactor, self->mBlend.mOp);
+    fn_8005F674(self->mDither);
 }
 
 #pragma cplusplus reset

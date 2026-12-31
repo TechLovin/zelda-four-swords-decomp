@@ -300,7 +300,7 @@ struct TNodeLinkList {
         explicit iterator(TLinkListNode* node) { mNode = node; }
 
         iterator& operator++() {
-            mNode = mNode->mNext;
+            mNode = mNode->getNext();
             return *this;
         }
         TLinkListNode& operator*() const { return *mNode; }

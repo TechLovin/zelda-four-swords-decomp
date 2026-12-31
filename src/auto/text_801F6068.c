@@ -20,3 +20,52 @@ typedef struct UnkStruct_801F6068 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 s32 fn_80236228(s32 player);
+
+void fn_801F6068(UnkStruct_801F6068* self) {
+    s32 count = 0;
+    s32 i;
+    s32 j;
+    s32 bestIndex;
+    s32 rank;
+    s32 best;
+
+    for (i = 0; i < 4; i++) {
+        if (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) {
+            self->mScores[i] = fn_80236228(i);
+            self->mPlayers[i] = i;
+            count++;
+        } else {
+            self->mScores[i] = -9999;
+            self->mPlayers[i] = 3;
+        }
+    }
+
+    for (rank = 0; rank < count - 1; rank++) {
+        best = self->mScores[rank];
+        bestIndex = rank;
+
+        for (j = rank + 1; j < count; j++) {
+            if (best < self->mScores[j]) {
+                s32 player;
+
+                self->mScores[bestIndex] = self->mScores[j];
+                self->mScores[j] = best;
+                best = self->mScores[bestIndex];
+                player = self->mPlayers[j];
+                self->mPlayers[j] = self->mPlayers[bestIndex];
+                self->mPlayers[bestIndex] = player;
+                bestIndex = j;
+            }
+        }
+    }
+
+    if (count < 4) {
+        s32 score = self->mScores[count - 1];
+        s32 player = self->mPlayers[count - 1];
+
+        for (i = count; i < 4; i++) {
+            self->mScores[i] = score;
+            self->mPlayers[i] = player;
+        }
+    }
+}

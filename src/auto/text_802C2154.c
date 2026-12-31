@@ -49,10 +49,14 @@ static inline void UnkActor_getRect(const UnkActor_802C2154* self, UnkRect* rect
 
 /* the actor's rect, grown by margin on every side */
 static inline void UnkActor_getGrownRect(const UnkActor_802C2154* self, UnkRect* rect, f32 margin) {
-    rect->x1 = self->unk_0x60.x1 - margin;
-    rect->y1 = self->unk_0x60.y1 - margin;
-    rect->x2 = self->unk_0x60.x2 + margin;
-    rect->y2 = self->unk_0x60.y2 + margin;
+    rect->x1 = self->unk_0x60.x1;
+    rect->y1 = self->unk_0x60.y1;
+    rect->x2 = self->unk_0x60.x2;
+    rect->y2 = self->unk_0x60.y2;
+    rect->x1 -= margin;
+    rect->y1 -= margin;
+    rect->x2 += margin;
+    rect->y2 += margin;
     rect->x1 += self->mPos.x;
     rect->y1 += self->mPos.y;
     rect->x2 += self->mPos.x;
@@ -88,4 +92,31 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_802C2154(UnkActor_802C2154* self) {
+    UnkRect rect;
+    s32 id;
+
+    UnkActor_getGrownRect(self, &rect, lbl_80540C80);
+
+    id = -1;
+    while (TRUE) {
+        UnkActor_802C2154* other;
+
+        id = fn_801F78F4(fn_801F856C(), 'WARP', id);
+        if (id < 0) {
+            return FALSE;
+        }
+        other = fn_801F666C(fn_801F856C(), id);
+        if (other != NULL && self->mLayer == other->mLayer && (other->unk_0x90 & 0x7F) == 4) {
+            UnkRect otherRect;
+
+            UnkActor_getRect(other, &otherRect);
+            if (UnkRect_intersects(&otherRect, &rect)) {
+                self->unk_0x2B0 = TRUE;
+                return TRUE;
+            }
+        }
+    }
 }

@@ -69,7 +69,7 @@ BOOL fn_8017EC70(const Vec2f* pos, f32 arg1) {
     }
     return result;
 }
-#pragma cplusplus reset
+
 BOOL fn_8017ECC0(void) {
     UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
     u8 result = FALSE;

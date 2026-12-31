@@ -1312,6 +1312,44 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 }
 
 #pragma cplusplus on
+void fn_800C2E30(J3DModel* self) {
+    self->vtable->calc(self);
+    self->vtable->entry(self);
+}
+
+#pragma cplusplus on
+extern "C" void fn_800C305C(J3DModel* self) {
+    lbl_80536C50.setModel(self);
+
+    if (self->checkFlag(4)) {
+        lbl_80536C50.onFlag(4);
+    } else {
+        lbl_80536C50.offFlag(4);
+    }
+
+    if (self->checkFlag(8)) {
+        lbl_80536C50.onFlag(8);
+    } else {
+        lbl_80536C50.offFlag(8);
+    }
+
+    fn_800DF908(self->getModelData());
+    lbl_80536C50.setTexture(self->getModelData()->getTexture());
+
+    for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
+        J3DJoint* joint = self->getModelData()->getJointNodePointer(i);
+
+        if (joint->getMesh() != NULL) {
+            fn_800C8C10(joint);
+        }
+    }
+}
+#pragma cplusplus reset
+
+void fn_800C33A0(J3DModel* self) {
+    fn_800E43B4(self->mMtxBuffer);
+}
+
 extern "C" void fn_800C33C4(J3DModel* self) {
     if (self->getModelData()->mbHasBumpArray == 1) {
         int bumpMtxIdx = 0;
@@ -3277,6 +3315,10 @@ J3DTevSwapModeTable* fn_800DE76C(J3DTevBlock2* block, u32 idx) {
 }
 
 void fn_800DE77C(J3DTevBlock2* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
+}
+
+void fn_800DE790(J3DTevBlock2* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
     block->mIndTevStage[idx].mInfo = stage->mInfo;
 }
 

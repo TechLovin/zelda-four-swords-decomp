@@ -2259,20 +2259,22 @@ extern "C" J2DPane* fn_8009D54C(J2DScreen* self, u64 tag) {
 
 #pragma cplusplus on
 extern "C" void fn_8009D58C(J2DScreen* self, f32 x, f32 y, Mtx* mtx) {
-    JUTColor color((u32)self->mColor);
-    u8 alpha = color.a * self->mAlpha / 255;
+    JUTColor color(self->mColor);
+    u8 alpha = color.a;
+    alpha = alpha * self->mAlpha / 255;
     if (alpha != 0) {
-        color = JUTColor((color & 0xFFFFFF00) | alpha);
+        color = (color & 0xFFFFFF00) | alpha;
         fn_8005F48C(1, 4, 5, 15);   /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
         fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
         fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        f32 z = 0.0f;
+        GXPosition3f32(z, z, z);
         GXColor1u32(color);
-        GXPosition3f32(self->mBounds.getWidth(), 0.0f, 0.0f);
+        GXPosition3f32(self->mBounds.getWidth(), z, z);
         GXColor1u32(color);
-        GXPosition3f32(self->mBounds.getWidth(), self->mBounds.getHeight(), 0.0f);
+        GXPosition3f32(self->mBounds.getWidth(), self->mBounds.getHeight(), z);
         GXColor1u32(color);
-        GXPosition3f32(0.0f, self->mBounds.getHeight(), 0.0f);
+        GXPosition3f32(z, self->mBounds.getHeight(), z);
         GXColor1u32(color);
         fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
     }
@@ -2739,15 +2741,18 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& __restrict box, const TBox2& contentsBox) {
+extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
     Mtx mtx;
+    f32 width = box.getWidth();
 
-    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
+    if (width >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
         self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
         fn_8005FDF4(self->mPositionMtx, 0);
         fn_8005FE94(0);
+        f32 height = box.getHeight();
+        width = box.getWidth();
         self->mColorAlpha = self->mAlpha;
-        fn_800A05FC(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
+        fn_800A05FC(self, TBox2(0.0f, 0.0f, width, height), contentsBox);
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
     }
@@ -2808,6 +2813,37 @@ extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
     }
     fn_8009614C(self, self->mContentsBounds);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, f32 width, f32 height, u16 s1, u16 t1,
+                            u16 s0, u16 t0, bool load) {
+    f32 x1 = x + width;
+    f32 y1 = y + height;
+
+    if (load) {
+        fn_80092984(texture, 0);
+        fn_800A1938(self, texture, self->mBlack, self->mWhite);
+    }
+
+    JUTColor color(0xFFFFFF00 | self->mColorAlpha);
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+    GXPosition3f32(x, y, 0.0f);
+    GXColor1u32(color);
+    GXTexCoord2u16(s0, t0);
+    GXPosition3f32(x1, y, 0.0f);
+    GXColor1u32(color);
+    GXTexCoord2u16(s1, t0);
+    GXPosition3f32(x1, y1, 0.0f);
+    GXColor1u32(color);
+    GXTexCoord2u16(s1, t1);
+    GXPosition3f32(x, y1, 0.0f);
+    GXColor1u32(color);
+    GXTexCoord2u16(s0, t1);
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -3611,12 +3647,11 @@ extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* fil
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A5BD0(J3DAnmKeyLoader* self, J2DAnmBase* anm, const JUTDataFileHeader* __restrict file) {
-    u32 blockNum = file->mBlockNum;
+extern "C" void fn_800A5BD0(J3DAnmKeyLoader* __restrict self, J2DAnmBase* __restrict anm, const JUTDataFileHeader* __restrict file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 i;
+    u32 blockNum = file->mBlockNum;
 
-    for (i = 0; i < blockNum; i++) {
+    for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':
             if (anm->getKind() == J2DAnmKind_Transform) {

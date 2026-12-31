@@ -50,3 +50,26 @@ extern const f32 lbl_8053F384;
 
 void fn_801D0ED0(UnkActor_801DCDB4* self);
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+void fn_801DCDB4(UnkActor_801DCDB4* self) {
+    fn_801D0ED0(self);
+    self->unk_0x60 = lbl_8053F378;
+    self->unk_0x64 = lbl_8053F378;
+    self->unk_0x68 = lbl_8053F37C;
+    self->unk_0x6C = lbl_8053F37C;
+    self->unk_0x70 = lbl_8053F380;
+    self->unk_0x74 = lbl_8053F380;
+    self->unk_0x78 = lbl_8053F384;
+    self->unk_0x7C = lbl_8053F384;
+    self->unk_0x80 = lbl_8053F380;
+    self->unk_0x84 = lbl_8053F380;
+    self->unk_0x88 = lbl_8053F384;
+    self->unk_0x8C = lbl_8053F384;
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x300;
+    self->unk_0x114 = 2;
+    self->unk_0x194 = 1;
+    self->unk_0x2A8 = fn_8013CC50(self->mLayer, &self->mPos, 0x256, 0, 0, NULL, NULL, 1, lbl_8053F380);
+    self->unk_0x2AC = fn_8013CC50(self->mLayer, &self->mPos, 0x257, 0, 0, NULL, NULL, 1, lbl_8053F380);
+}

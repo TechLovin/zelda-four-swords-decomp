@@ -84,7 +84,7 @@ u32 fn_800E3284(J3DModelLoader* self, const J3DTextureBlock* block) {
     return size;
 }
 
-u32 fn_800E32A0(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+u32 fn_800E32A0(J3DModelLoader* self, J3DMaterialBlock* block, u32 flags) {
     s32 size = 0;
     J3DMaterialFactory factory;
     u32 count = block->mMaterialNum;
@@ -103,8 +103,8 @@ u32 fn_800E32A0(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
 }
 
 u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
-    u32 count = block->mMaterialNum;
     s32 size = 0;
+    s32 count = block->mMaterialNum;
     J3DMaterialFactory factory;
     u32 idx;
     u16 i;
@@ -118,5 +118,17 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
         size += fn_800CAAB4(&factory, NULL, 2, idx, flags);
     }
     return size;
+}
+
+extern u8 lbl_8049BDF8[];
+void dtor_80084580(void* ptr);
+void* fn_800E3994(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049BDF8;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 

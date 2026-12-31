@@ -26,3 +26,22 @@ extern const u32 lbl_804A5C88[]; /* vtable */
 extern const f32 lbl_8053F918;
 
 void* fn_80207AC0(void* self); /* base constructor */
+
+UnkActor_802095C4* fn_802095C4(UnkActor_802095C4* self) {
+    fn_80207AC0(self);
+    self->vtable = lbl_804A5C88;
+    self->unk_0x340 = 0;
+    self->unk_0x344 = 0;
+    self->unk_0x348 = 0;
+    self->unk_0x34C = 0;
+    self->unk_0x350 = lbl_8053F918;
+    self->unk_0x354 = lbl_8053F918;
+    self->unk_0x358 = 0;
+    self->unk_0x35C = -0x8000;
+    self->unk_0x35E = 0;
+    self->unk_0x360 = lbl_8053F918;
+    self->unk_0x364 = lbl_8053F918;
+    self->unk_0x368 = lbl_8053F918;
+    self->unk_0x36C = lbl_8053F918;
+    return self;
+}

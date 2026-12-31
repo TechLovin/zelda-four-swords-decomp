@@ -61,8 +61,12 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
-static inline BOOL UnkRect_isValid(const UnkRect* self) {
-    return self->right - self->left > lbl_8053FC00 && self->bottom - self->top > lbl_8053FC00;
+static inline f32 UnkRect_getWidth(const UnkRect* self) {
+    return self->right - self->left;
+}
+
+static inline f32 UnkRect_getHeight(const UnkRect* self) {
+    return self->bottom - self->top;
 }
 
 static inline u8 isLayerUnk131DF(s32 layer) {
@@ -74,33 +78,31 @@ static inline BOOL isAwayFromPlayerHeight(UnkActor* actor, s32 player) {
 }
 
 u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
-    s32 layer;
-    UnkActor* actor;
-    u8 targets = players;
     u8 mask;
     s32 i;
     UnkRect rect;
 
-    if (targets == 0) {
+    if (players == 0) {
         return 0;
     }
     mask = 0;
-    if (self->mRect.right - self->mRect.left > lbl_8053FC00 && self->mRect.bottom - self->mRect.top > lbl_8053FC00) {
+    if (UnkRect_isValid(&self->mRect)) {
         f32 x;
         f32 y;
 
-        UnkRect_copy(&rect, &self->mRect);
-        actor = self->mActor;
-        x = actor->mPos.x;
-        y = actor->mPos.y - actor->mPos.z;
+        rect.left = self->mRect.left;
+        rect.top = self->mRect.top;
+        rect.right = self->mRect.right;
+        rect.bottom = self->mRect.bottom;
+        x = self->mActor->mPos.x;
+        y = self->mActor->mPos.y - self->mActor->mPos.z;
         rect.left += x;
         rect.top += y;
         rect.right += x;
         rect.bottom += y;
         for (i = 0; i < 4; i++) {
-            layer = actor->mLayer;
-            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 || !isAwayFromPlayerHeight(self->mActor, i)) {
-                if ((targets & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
+            if (isLayerUnk131DF(self->mActor->mLayer) != 0 || !isAwayFromPlayerHeight(self->mActor, i)) {
+                if ((players & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
                     mask |= 1 << i;
                 }
             }

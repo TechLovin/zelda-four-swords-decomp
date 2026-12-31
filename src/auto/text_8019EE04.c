@@ -18,3 +18,14 @@ typedef struct UnkActor_8019EE04 {
 extern void* lbl_8053AF80;
 
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+extern const f32 lbl_8053E4A4; /* 1.5f */
+extern const f32 lbl_8053E4A8; /* 16.0f */
+void fn_8019EE04(UnkActor_8019EE04* self) {
+    if (self->unk_0x268 == 3 && self->unk_0x230 != 15) {
+        self->unk_0x290 = lbl_8053E4A4;
+        self->mPos[1] -= lbl_8053E4A8;
+        fn_80458880(lbl_8053AF80, 6, -1);
+        self->unk_0x230 = 15;
+    }
+}

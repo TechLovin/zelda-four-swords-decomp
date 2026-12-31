@@ -48,34 +48,6 @@ static inline BOOL checkPos2(UnkStruct_801F15BC* self, UnkPos* pos, int layer) {
     return result;
 }
 
-static inline BOOL checkPos3(UnkPos* pos, int layer, UnkStruct_801F15BC* self) {
-    BOOL result = TRUE;
-
-    if (!fn_802265DC(pos, layer, 0)) {
-        s32 id = self->unk_0x198;
-        UnkStruct_804CB8B0* manager = fn_8020D58C();
-
-        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
-            result = FALSE;
-        }
-    }
-    return result;
-}
-
-static inline BOOL checkPos(UnkStruct_801F15BC* self, UnkPos* pos, int layer) {
-    BOOL result = TRUE;
-
-    if (!fn_802265DC(pos, layer, 0)) {
-        s32 id = self->unk_0x198;
-        UnkStruct_804CB8B0* manager = fn_8020D58C();
-
-        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
-            result = FALSE;
-        }
-    }
-    return result;
-}
-
 BOOL fn_801F15BC(UnkStruct_801F15BC* self, s32 layer, UnkPos* pos) {
     return checkPos2(self, pos, layer);
 }

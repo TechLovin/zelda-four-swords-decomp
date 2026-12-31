@@ -37,3 +37,31 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->right = right;
     self->bottom = bottom;
 }
+
+static inline void UnkBox_setSize(UnkBox* self, f32 left, f32 top, f32 width, f32 height) {
+    UnkBox_set(self, left, top, left + width, top + height);
+}
+
+void fn_801E4618(UnkActor* self, UnkBox* result, u8 useOwnArea) {
+    if (useOwnArea) {
+        f32 left = self->unk_0x5E0;
+        f32 top = self->unk_0x5E4;
+        f32 right = left + 16.0f * self->unk_0x5E8;
+        f32 bottom = top + 16.0f * self->unk_0x5E9;
+
+        result->left = left;
+        result->top = top;
+        result->right = right;
+        result->bottom = bottom;
+    } else {
+        s32 index = self->unk_0x5D8;
+        UnkScene* scene = fn_802D6A9C();
+        const UnkBox* box = index < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+
+        if (self->unk_0x230 & 0x2000) {
+            UnkBox_set(result, 160.0f + box->left, 80.0f + box->top, box->right - 160.0f, box->bottom - 112.0f);
+        } else {
+            UnkBox_set(result, 80.0f + box->left, 128.0f + box->top, box->right - 80.0f, box->bottom - 96.0f);
+        }
+    }
+}

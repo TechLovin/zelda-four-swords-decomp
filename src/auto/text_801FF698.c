@@ -1,6 +1,19 @@
 /* Functions from 0x801FF698 to 0x801FF744, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkStruct_801FF6F0 {
+    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x0C */ Vec3f unk_0xC;
+    /* 0x18 */ Vec3f unk_0x18;
+    /* 0x24 */ Vec3f unk_0x24;
+} UnkStruct_801FF6F0;
+
 void fn_801FF698(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x16C) = arg1;
 }

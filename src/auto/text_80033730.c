@@ -187,6 +187,16 @@ s32 fn_80034638(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_80034654(void* unused, JASTrack* track, u32* args) {
+    u16 value = 0xFFFF;
+
+    if (lbl_8053A388 != NULL) {
+        value = lbl_8053A388(track, args[0]);
+    }
+    fn_80033098(track->mRegisters, 3, value);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

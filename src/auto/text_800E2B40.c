@@ -192,14 +192,81 @@ typedef struct J3DDrawMtxData {
     /* 0x8 */ u16* mDrawMtxIndex;
 } J3DDrawMtxData; /* size = 0xC */
 
+typedef struct Vec {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec;
+
+struct J3DMtxBuffer;
+
+#pragma cplusplus on
+class J3DMtxCalc {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void init(const Vec& scale, const Mtx& mtx);
+    /* 0x28 */ virtual void calc();
+}; /* the names are inferred from J3D */
+#pragma cplusplus reset
+
 typedef struct J3DJointTree {
-    /* 0x00 */ u8 unk_0x00[0x1C];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DModelHierarchy* mHierarchy;
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u32 mModelDataType;
+    /* 0x10 */ J3DJoint* mRootNode;
+    /* 0x14 */ struct J3DMtxCalc* mBasicMtxCalc;
+    /* 0x18 */ J3DJoint** mJointNodePointer;
     /* 0x1C */ u16 mJointNum;
     /* 0x1E */ u16 mWEvlpMtxNum;
-    /* 0x20 */ u8 unk_0x20[0x14];
+    /* 0x20 */ u8* mWEvlpMixMtxNum;
+    /* 0x24 */ u16* mWEvlpMixMtxIndex;
+    /* 0x28 */ f32* mWEvlpMixWeight;
+    /* 0x2C */ Mtx* mInvJointMtx;
+    /* 0x30 */ u16* mWEvlpImportantMtxIdx;
     /* 0x34 */ J3DDrawMtxData mDrawMtxData;
-    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x40 */ u32 unk_0x40;
+    /* 0x44 */ void* mJointName;
 } J3DJointTree; /* size = 0x48 */
+
+extern u8 lbl_8049BDE4[];                /* J3DJointTree's vtable */
+extern struct J3DMtxCalc* lbl_8053A9F0;  /* J3DJoint::mCurrentMtxCalc */
+void fn_800BB798(J3DDrawMtxData* self);  /* J3DDrawMtxData::J3DDrawMtxData */
+void fn_800C8DAC(J3DJoint* self);        /* J3DJoint::recursiveCalc */
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab); /* PSMTXConcat */
+void fn_800E3890(u32 arg0);              /* J3DMtxCalc::setMtxBuffer */
+
+typedef struct J3DVertexBuffer {
+    /* 0x00 */ void* mVtxData;
+} J3DVertexBuffer; /* only the start is known */
+
+typedef struct J3DModel {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ void* mModelData;
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u8 unk_0x0C[0x78];
+    /* 0x84 */ struct J3DMtxBuffer* mMtxBuffer;
+    /* 0x88 */ J3DVertexBuffer mVertexBuffer;
+} J3DModel; /* the rest isn't known yet */
+
+#pragma cplusplus on
+class J3DSkinDeform {
+public:
+    /* 0x08 */ virtual void deform(J3DVertexBuffer* vertexBuffer, struct J3DMtxBuffer* mtxBuffer);
+
+    void onFlag(u32 flag) { mFlags |= flag; }
+    void offFlag(u32 flag) { mFlags &= ~flag; }
+
+    /* 0x04 */ u8 unk_0x04[0x10];
+    /* 0x14 */ u32 mFlags;
+}; /* only the start is known; the names are inferred from J3D */
+#pragma cplusplus reset
 
 typedef struct J3DModelData {
     /* 0x00 */ u8 unk_0x00[0x10];

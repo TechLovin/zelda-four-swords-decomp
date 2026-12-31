@@ -217,3 +217,7 @@ void fn_800DE82C(void) {
 
 }
 
+void fn_800DE94C(void) {
+
+}
+

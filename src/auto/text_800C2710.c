@@ -4954,6 +4954,10 @@ void fn_800DE1D8(J3DTevBlock4* block, u32 idx, const u8* sel) {
     block->mTevKAlphaSel[idx] = *sel;
 }
 
+u8 fn_800DE1E8(J3DTevBlock4* block, u32 idx) {
+    return block->mTevKAlphaSel[idx];
+}
+
 void fn_800DE1F4(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x20) = arg1;
 }

@@ -52,10 +52,6 @@ extern void* lbl_8053AD68;
 
 void fn_802AC8AC(void* arg0, s32 arg1);
 void fn_802AC980(void* arg0);
-
-static inline BOOL UnkStruct_8053AAF8_IsState1To6(s32 state) {
-    return state == 1 || state == 2 || state == 3 || state == 4 || state == 5 || state == 6;
-}
 u8 fn_8037F1E4(s32 arg0);
 void fn_802B1610(void* arg0, s32 arg1, void* arg2);
 u8 fn_8030A308(void* arg0, s32 arg1);
@@ -72,8 +68,11 @@ BOOL fn_80136320(UnkStruct_8053AAF8* self) {
     if (lbl_8053AAF8 != NULL) {
         s32 state = self->unk_0x4C;
 
-        if (state == 0 || state == 2 || state == 1 || state == 3 || state == 4 || state == 5 || state == 6 ||
-            state == 9 || state == 12) {
+        if (state == 0) {
+            return TRUE;
+        }
+        if (state == 1 || state == 2 || state == 3 || state == 4 || state == 5 || state == 6 || state == 9 ||
+            state == 12) {
             return TRUE;
         }
     }

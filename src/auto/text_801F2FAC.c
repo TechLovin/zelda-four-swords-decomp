@@ -11,3 +11,15 @@ u8 fn_801F37AC(UnkActor* self, s32 damage, f32* pos, s32 arg3, s32 type, s32 att
 f32* fn_8023E724(s32 player); /* the player's position */
 s32 fn_8023B6CC(s32 player);
 
+BOOL fn_801F2FAC(UnkActor* self) {
+    s32 type;
+    u8 result = FALSE;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (i == fn_801F285C(self, NULL, &type, 1, i)) {
+            result |= fn_801F37AC(self, fn_8023B6CC(i), fn_8023E724(i), 0, type, i);
+        }
+    }
+    return result;
+}

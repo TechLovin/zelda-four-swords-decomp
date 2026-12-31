@@ -82,10 +82,10 @@ extern "C" u8 fn_802046FC(SlotTable* table, const Vec3f* prevPos, Vec3f* pos) {
 
     u8 moved = false;
     if (table->unk_0x54 >= 1) {
+        s32 nearest;
         Vec2f newPos(pos->x, pos->y);
-        s32 count = getCount(table);
-        s32 nearest = findNearest(table->unk_0x58, count, pos);
 
+        nearest = findNearest(table, pos);
         moved = fn_801CB85C(&table->unk_0x58[nearest], prevPos, &newPos, lbl_8053F838, lbl_8053F83C);
         if (moved) {
             pos->x = newPos.x;

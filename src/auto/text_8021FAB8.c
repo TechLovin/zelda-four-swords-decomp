@@ -39,3 +39,12 @@ static inline void releaseEmitters(UnkStruct_8021F924* self) {
     self->unk_0x00 = 0;
 }
 
+UnkStruct_8021F924* fn_8021FAB8(UnkStruct_8021F924* self, s16 shouldDelete) {
+    if (self != NULL) {
+        releaseEmitters(self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

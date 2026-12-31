@@ -34,3 +34,8 @@ void fn_8021F25C(UnkList* self, s32 value) {
     self->mCount++;
 }
 
+void fn_8021F27C(UnkList* self) {
+    self->unk_0x0 = 0;
+    self->mCount = 0;
+}
+

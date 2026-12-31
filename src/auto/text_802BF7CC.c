@@ -14,15 +14,14 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x20 */ void* unk_0x20;
 } UnkStruct_8053AB10;
 
-typedef struct UnkActor_802BF7CC UnkActor_802BF7CC;
+#pragma cplusplus on
+class UnkActor_802BF7CC {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
 
-typedef struct UnkActorVtable_802BF7CC {
-    /* 0x00 */ u8 unk_0x00[0x14];
-    /* 0x14 */ void (*unk_0x14)(UnkActor_802BF7CC* self);
-} UnkActorVtable_802BF7CC;
-
-struct UnkActor_802BF7CC {
-    /* 0x000 */ UnkActorVtable_802BF7CC* vtable;
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ f32 mPosX;
@@ -44,6 +43,7 @@ struct UnkActor_802BF7CC {
     /* 0x260 */ u8 unk_0x260;
 };
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 s32 fn_80226BC4(UnkVec2_80226AE0* pos, s32 layer);
@@ -52,8 +52,48 @@ void fn_802D4874(void* self, s32 layer, u16 tileIndex, u64* outMask, u64* outNib
 u8 fn_802D4ADC(void* self, s32 layer, u16 tileIndex);
 void* fn_802D6A9C(void);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
+}
 
 static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+extern "C" void fn_802BF7CC(UnkActor_802BF7CC* self) {
+    UnkVec2_80226AE0 tilePos;
+
+    self->unk_0x234 = self->unk_0x90 & 0x3F;
+    self->unk_0x238 = (self->unk_0x90 >> 6) & 0xF;
+    self->unk_0x23C = (self->unk_0x90 >> 10) & 0xF;
+    self->unk_0x240 = (self->unk_0x90 >> 14) & 0xF;
+    self->unk_0x244 = (self->unk_0x90 >> 18) & 0xF;
+    if (self->unk_0x90 & 0x4000000) {
+        self->unk_0x260 = TRUE;
+    } else {
+        self->unk_0x260 = FALSE;
+    }
+    Vec2_set(&tilePos, self->mPosX, self->mPosY);
+    self->mTileIndex = fn_80226BC4(&tilePos, self->mLayer);
+    self->unk_0x248 = 0;
+    switch (self->unk_0x234) {
+        case 0:
+            fn_802D4874(fn_802D6A9C(), self->mLayer, self->mTileIndex, &self->unk_0x250, &self->unk_0x258);
+            if (fn_802D4ADC(fn_802D6A9C(), self->mLayer, self->mTileIndex) == TRUE) {
+                fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x10);
+                self->unk_0x11C = FALSE;
+            }
+            break;
+        case 2:
+            fn_802D4768(fn_802D6A9C(), self->mLayer + 1, self->mTileIndex, &self->unk_0x250, &self->unk_0x258);
+            break;
+        case 3:
+            if (self->unk_0x244 == 0) {
+                self->unk_0x248 = 50;
+            }
+            break;
+    }
+    if (self->unk_0x11C) {
+        self->unkVirtual_0x14();
+    }
+}
+#pragma cplusplus reset

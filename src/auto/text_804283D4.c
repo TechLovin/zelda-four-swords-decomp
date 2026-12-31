@@ -622,6 +622,13 @@ void fn_8042B02C(MovieOpenThread* self, OSMessage readBuffer) {
     fn_80042F1C(&self->mFreeReadBufferQueue, readBuffer, 1);
 }
 
+OSMessage fn_8042B054(MovieOpenThread* self) {
+    OSMessage readBuffer;
+
+    fn_80042FE4(&self->mFreeReadBufferQueue, &readBuffer, 1);
+    return readBuffer;
+}
+
 extern u8 lbl_804B15F4[0x10];             /* vtable */
 UnkStruct_8030ABFC* fn_8042B0DC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     if (self != NULL) {

@@ -15,3 +15,13 @@ typedef struct UnkStruct_801BB8B4 {
 
 u8 fn_8022DCD8(s32 player);
 u8 fn_8022DD74(s32 player);
+
+void fn_801BB8B4(UnkStruct_801BB8B4* self) {
+    if (self->unk_0x2B8 >= 0 && fn_8022DCD8(self->unk_0x2B8)) {
+        if (!fn_8022DD74(self->unk_0x2B8)) {
+            self->unk_0x230 |= 0x8000;
+            self->unk_0x2C4 = self->unk_0x2B8;
+        }
+        self->unk_0x2B8 = -1;
+    }
+}

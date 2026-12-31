@@ -143,7 +143,10 @@ typedef struct J3DMaterialFactory {
     /* 0x3C */ u32* mpCullMode;
     /* 0x40 */ struct J3DTevOrderInfo* mpTevOrderInfo;
     /* 0x44 */ GXColorS10* mpTevColor;
-    /* 0x48 */ void* unk_0x48[4];
+    /* 0x48 */ GXColor* mpTevKColor;
+    /* 0x4C */ u8* mpTevStageNum;
+    /* 0x50 */ struct J3DTevStageInfo* mpTevStageInfo;
+    /* 0x54 */ void* unk_0x54;
     /* 0x58 */ struct J3DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
     /* 0x5C */ void* unk_0x5C;
     /* 0x60 */ struct J3DAlphaCompInfo* mpAlphaCompInfo;

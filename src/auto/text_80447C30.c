@@ -41,9 +41,13 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
-    J2DScreen() { fn_8009C4EC(this); }
-
-    void* operator new(u32 size) { return fn_80084370(size); }
+    static J2DScreen* create() {
+        J2DScreen* screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
+        if (screen != 0) {
+            fn_8009C4EC(screen);
+        }
+        return screen;
+    }
 
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
 
@@ -83,4 +87,34 @@ struct UnkStruct_80529DEC {
 
 extern "C" UnkStruct_80529DEC lbl_80529DEC;
 extern "C" UnkKokkoScreen* lbl_8053AF08;
+#pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkKokkoScreen* fn_80447C30(UnkKokkoScreen* self) {
+    self->mVtable = lbl_804B1C20;
+    lbl_8053AF08 = self;
+
+    J2DScreen* screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
+    if (screen != 0) {
+        fn_8009C4EC(screen);
+    }
+    self->mScreen = screen;
+    fn_8009C69C(self->mScreen, lbl_80490698, 0x1100000, lbl_80529DEC.mArchive);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x08[i] = new UnkPane();
+        fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_80490410[i][0][6]));
+
+        self->unk_0x18[i] = new UnkPane();
+        fn_80402F04(self->unk_0x18[i], self->mScreen->search(lbl_80490410[i][1][6]));
+    }
+
+    self->unk_0x28 = 0;
+    self->unk_0x29 = 0;
+    self->unk_0x2A = 0;
+    self->unk_0x2B = 0;
+    self->unk_0x2C = 0;
+    return self;
+}
 #pragma cplusplus reset

@@ -527,6 +527,15 @@ s32 gdev_cc_shutdown(void) {
     return 0;
 }
 
+#pragma dont_inline on
+s32 gdev_cc_initialize(void* inputPendingPtr, void* callback) {
+    MWTRACE(1, "CALLING EXI2_Init\n");
+    fn_800709FC(inputPendingPtr, callback);
+    MWTRACE(1, "DONE CALLING EXI2_Init\n");
+    fn_80066994(&lbl_804B9358, lbl_804B8E58, GDEV_BUFFER_SIZE);
+    return 0;
+}
+#pragma dont_inline reset
 void MWTRACE(u8 level, const char* format, ...) {
 }
 

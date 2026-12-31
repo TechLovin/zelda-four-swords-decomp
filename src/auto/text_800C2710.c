@@ -204,6 +204,32 @@ typedef struct J3DTevStage {
     /* 0x7 */ u8 mTevSwapModeInfo;
 } J3DTevStage; /* size = 0x8 */
 
+typedef struct J3DTevStageInfo {
+    /* 0x00 */ u8 mTevMode;
+    /* 0x01 */ u8 mTevColorA;
+    /* 0x02 */ u8 mTevColorB;
+    /* 0x03 */ u8 mTevColorC;
+    /* 0x04 */ u8 mTevColorD;
+    /* 0x05 */ u8 mTevColorOp;
+    /* 0x06 */ u8 mTevColorBias;
+    /* 0x07 */ u8 mTevColorScale;
+    /* 0x08 */ u8 mTevColorClamp;
+    /* 0x09 */ u8 mTevColorReg;
+    /* 0x0A */ u8 mTevAlphaA;
+    /* 0x0B */ u8 mTevAlphaB;
+    /* 0x0C */ u8 mTevAlphaC;
+    /* 0x0D */ u8 mTevAlphaD;
+    /* 0x0E */ u8 mTevAlphaOp;
+    /* 0x0F */ u8 mTevAlphaBias;
+    /* 0x10 */ u8 mTevAlphaScale;
+    /* 0x11 */ u8 mTevAlphaClamp;
+    /* 0x12 */ u8 mTevAlphaReg;
+    /* 0x13 */ u8 unk_0x13;
+} J3DTevStageInfo; /* size = 0x14 */
+
+J3DTevStage* fn_800BE3F0(J3DTevStage* self);                              /* J3DTevStage::J3DTevStage() */
+J3DTevStage* fn_800CB4C0(J3DTevStage* self, const J3DTevStageInfo* info); /* J3DTevStage::J3DTevStage(info) */
+
 #pragma cplusplus on
 typedef struct J3DTevSwapModeTableInfo {
     /* 0x0 */ u8 mR;

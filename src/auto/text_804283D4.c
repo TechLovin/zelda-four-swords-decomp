@@ -180,20 +180,19 @@ BOOL fn_8042A458(THPAudioDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
-void fn_8042A534(THPAudioDecode* self, u8* ptr) {
-    s32 readFrame = 0;
-    s32 readSize = lbl_8052AAD0.mInitReadSize;
-    s32 nextSize;
-    u32 frame;
+void* fn_8042A534(THPAudioDecode* self, void* ptr) {
     THPReadBuffer readBuffer;
+    s32 readSize;
+    s32 nextSize;
+    s32 readFrame;
 
+    readSize = lbl_8052AAD0.mInitReadSize;
     readBuffer.mPtr = ptr;
 
-    while (TRUE) {
+    for (readFrame = 0;; readFrame++) {
         readBuffer.mFrameNumber = readFrame;
         fn_8042E53C(&readBuffer);
-        frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
-        if (frame == lbl_8052AAD0.mNumFrames - 1) {
+        if ((readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames == lbl_8052AAD0.mNumFrames - 1) {
             if (lbl_8052AAD0.mPlayFlag & 1) {
                 readSize = *(s32*)readBuffer.mPtr;
                 readBuffer.mPtr = lbl_8052AAD0.mMovieData;
@@ -205,7 +204,6 @@ void fn_8042A534(THPAudioDecode* self, u8* ptr) {
             readBuffer.mPtr += readSize;
             readSize = nextSize;
         }
-        readFrame++;
     }
 }
 
@@ -256,9 +254,9 @@ OSMessage fn_8042A708(THPAudioDecode* self, s32 flags) {
     return NULL;
 }
 
-/* PushFreeTextureSet */
-void fn_8042A74C(THPVideoDecode* self, OSMessage textureSet) {
-    fn_80042F1C(&self->mFreeTextureSetQueue, textureSet, 0);
+/* PushFreeAudioBuffer */
+void fn_8042A74C(THPAudioDecode* self, OSMessage audioBuffer) {
+    fn_80042F1C(&self->mFreeAudioBufferQueue, audioBuffer, 0);
 }
 
 /* PopFreeTextureSet */

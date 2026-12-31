@@ -62,3 +62,8 @@ static inline UnkStruct_80119E5C* getInstance(void) {
     }
     return &lbl_804BC504;
 }
+
+void fn_801183BC(UnkStruct_801183BC* self) {
+    self->unk_0x1 = 0;
+    getInstance()->unk_0x1 = 0;
+}

@@ -954,6 +954,10 @@ s32 fn_800AE95C(void) {
     return 2;
 }
 
+void fn_800AE964(J2DTevBlock16* self, u32 index, u16 texNo) {
+    self->mTexNo[index] = texNo;
+}
+
 void fn_800AE984(J2DTevBlock2* self, u16 fontNo) {
     self->mFontNo = fontNo;
 }

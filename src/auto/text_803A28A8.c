@@ -123,6 +123,96 @@ static inline void UnkActorState_reset(UnkActorState* self) {
     self->unk_0x5D = 0;
 }
 
+extern void* lbl_8053AF80;
+extern void* lbl_8053AD30;
+extern UnkStruct_8050DB0C lbl_8050DB0C;
+void fn_80458880(void* self, u32 arg1, s8 arg2);
+u32 fn_80309C4C(void* self, u32 mask, s32 arg2);
+u32 fn_80309D6C(void* self, s32 port, u32 mask);
+s32 fn_8030AAF4(s32 player);
+s32 fn_8037E7AC(s32 player);
+void fn_803A28A8(UnkActorState* self, s32 character) {
+    if (self->mActor->unk_0x1AA == 0) {
+        s8 lead = (u8)(character >> 8);
+        if (character == '\n') {
+            self->unk_0x54++;
+            if (self->unk_0x58 == 1) {
+                self->unk_0x58 = 2;
+            }
+        }
+        if (lead != 0) {
+            self->unk_0x50++;
+        }
+        self->unk_0x50++;
+        if (self->unk_0x5D == 0) {
+            if (!(self->mActor->unk_0x3B8->unk_0x28 & 0x40)) {
+                self->unk_0x4C = 1;
+            } else {
+                self->unk_0x4C = lbl_8050DB0C.unk_0x4C;
+            }
+        }
+        fn_80458880(lbl_8053AF80, 8, -1);
+        if (self->unk_0x58 == 2 || self->unk_0x54 >= 3 || self->unk_0x50 >= 255) {
+            self->unk_0x4C = 99999;
+            self->mActor->unk_0x3AE = 8;
+        }
+    } else {
+        if (character == '\n') {
+            self->unk_0x54++;
+            if (self->unk_0x58 == 1) {
+                self->unk_0x58 = 2;
+            }
+        }
+        self->unk_0x50 += 2;
+        if (self->unk_0x58 == 2 || self->unk_0x54 >= 3 || self->unk_0x50 >= 255) {
+            self->unk_0x4C = 99999;
+            self->mActor->unk_0x3AE = 3;
+        }
+    }
+}
+
+s32 fn_803A2A2C(UnkActorState* self) {
+    if (self->mActor->unk_0x1AA == 0) {
+        if (self->unk_0x4C == 0) {
+            return 1;
+        }
+        if (self->unk_0x4C == 99999) {
+            if (self->mActor->unk_0x19F != 0) {
+                UnkActorState_reset(self);
+                self->mActor->unk_0x15C++;
+                self->mActor->unk_0x19F = 0;
+            }
+        } else {
+            self->unk_0x4C--;
+            if (self->unk_0x5C == 0) {
+                if (self->mActor->unk_0x19E != 0) {
+                    if (self->mActor->unk_0x3B8->unk_0x28 & 0x100) {
+                        if (fn_80309C4C(lbl_8053AD30, 0x100, -1) != 0 || self->mActor->unk_0x1A0 != 0 ||
+                            fn_8037E7AC(self->mActor->unk_0x160) != 0) {
+                            self->unk_0x5D = 1;
+                            self->unk_0x4C = 0;
+                        }
+                    } else {
+                        if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->mActor->unk_0x160), 0x100) != 0 ||
+                            self->mActor->unk_0x1A0 != 0 || fn_8037E7AC(self->mActor->unk_0x160) != 0) {
+                            self->unk_0x5D = 1;
+                            self->unk_0x4C = 0;
+                        }
+                    }
+                }
+            } else {
+                self->unk_0x5C = 0;
+            }
+        }
+    } else {
+        if (self->unk_0x4C == 0) {
+            return 1;
+        }
+        self->unk_0x4C--;
+    }
+    return 0;
+}
+
 void fn_803A2BC4(UnkActorState* self) {
     self->mActor->unk_0x3AF = 0;
     if (self->mActor->unk_0x1AA == 0) {

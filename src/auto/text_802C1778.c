@@ -44,10 +44,6 @@ static inline s32 getState(const UnkStruct_802C1778* self) {
     return self->unk_0x198;
 }
 
-static inline u16 getEntryId(const UnkStruct_802C1778* self) {
-    return self->unk_0x2A8;
-}
-
 static inline u32 makeParams(s32 arg0, u8 arg1, s32 arg2, u16 arg3, u8 layer) {
     return (arg0 << 30) | (arg1 << 29) | ((arg2 & 0x1F) << 24) | (arg3 << 8) | layer;
 }

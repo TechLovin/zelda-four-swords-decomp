@@ -376,6 +376,59 @@ typedef struct JUTPalette {
     /* 0x16 */ u8 mTransparency;
 } JUTPalette; /* size = 0x18 */
 
+/* header of a BTI texture */
+typedef struct ResTIMG {
+    /* 0x00 */ u8 format;
+    /* 0x01 */ u8 alphaEnabled;
+    /* 0x02 */ u16 width;
+    /* 0x04 */ u16 height;
+    /* 0x06 */ u8 wrapS;
+    /* 0x07 */ u8 wrapT;
+    /* 0x08 */ u8 indexTexture;
+    /* 0x09 */ u8 colorFormat;
+    /* 0x0A */ u16 numColors;
+    /* 0x0C */ u32 paletteOffset;
+    /* 0x10 */ u8 mipmapEnabled;
+    /* 0x11 */ u8 doEdgeLOD;
+    /* 0x12 */ u8 biasClamp;
+    /* 0x13 */ u8 maxAnisotropy;
+    /* 0x14 */ u8 minFilter;
+    /* 0x15 */ u8 magFilter;
+    /* 0x16 */ s8 minLOD;
+    /* 0x17 */ s8 maxLOD;
+    /* 0x18 */ u8 mipmapCount;
+    /* 0x1A */ s16 LODBias;
+    /* 0x1C */ u32 imageOffset;
+} ResTIMG; /* size = 0x20 */
+
+/* JUTTexture (names from JSystem, inferred) */
+typedef struct JUTTexture {
+    /* 0x00 */ u8 mTexObj[0x20]; /* GXTexObj */
+    /* 0x20 */ const ResTIMG* mTexInfo;
+    /* 0x24 */ void* mTexData;
+    /* 0x28 */ JUTPalette* mEmbPalette;
+    /* 0x2C */ JUTPalette* mAttachedPalette;
+    /* 0x30 */ u8 mWrapS;
+    /* 0x31 */ u8 mWrapT;
+    /* 0x32 */ u8 mMinFilter;
+    /* 0x33 */ u8 mMagFilter;
+    /* 0x34 */ u16 mMinLOD;
+    /* 0x36 */ u16 mMaxLOD;
+    /* 0x38 */ s16 mLODBias;
+    /* 0x3A */ u8 mTlutName;
+    /* 0x3B */ u8 mFlags;
+    /* 0x3C */ u8 unk_0x3C[0x4];
+} JUTTexture; /* size = 0x40 */
+
+void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, u8 tlutName); /* JUTTexture::storeTIMG */
+void fn_80092798(JUTTexture* self);              /* JUTTexture::initTexObj() */
+void fn_80092888(JUTTexture* self, u8 tlutName); /* JUTTexture::initTexObj(GXTlut) */
+/* GXInitTexObj */
+void fn_8005D6E0(void* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
+/* GXInitTexObjLOD */
+void fn_8005D974(void* obj, s32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD, f32 lodBias, u8 biasClamp,
+                 u8 doEdgeLOD, s32 maxAnisotropy);
+
 s32 fn_8006D828(const char* a, const char* b);                              /* strcmp */
 void fn_80041FB4(const char* file, int line, const char* msg, ...);         /* OSPanic */
 void fn_8005DCC8(void* tlutObj, void* lut, s32 format, u16 numEntries);     /* GXInitTlutObj */

@@ -473,7 +473,7 @@ extern "C" bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     return result;
 }
 
-#pragma cplusplus on
+/* JSUPtrList::remove */
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link) {
     bool result = link->mList == self;
 
@@ -502,6 +502,17 @@ void fn_80087348(JSUMemoryInputStream* self, const void* buffer, s32 length) {
     self->mBuffer = buffer;
     self->mLength = length;
     self->mPosition = 0;
+}
+
+s32 fn_8008735C(JSUMemoryInputStream* self, void* buffer, s32 length) {
+    if (self->mPosition + length > self->mLength) {
+        length = self->mLength - self->mPosition;
+    }
+    if (length > 0) {
+        memcpy(buffer, (const u8*)self->mBuffer + self->mPosition, length);
+        self->mPosition += length;
+    }
+    return length;
 }
 
 #pragma cplusplus reset

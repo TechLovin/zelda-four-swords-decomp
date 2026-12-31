@@ -69,3 +69,52 @@ static inline u8 isHittableState(const UnkActor_801E4348* self) {
     }
     return result;
 }
+
+BOOL fn_801E4348(UnkActor_801E4348* self) {
+    BOOL result = FALSE;
+
+    if (isHittableState(self) && isFlag(self, 0x2000)) {
+        UnkRect rect;
+        Vec3f pos;
+        UnkVec2 hitPos;
+        s32 playerIndex;
+
+        fn_801F317C(self, &rect);
+        playerIndex = fn_8023AE34(&rect, self->mLayer, &hitPos);
+        if (playerIndex >= 0) {
+            switch (self->unk_0x248) {
+                case 12:
+                case 13:
+                case 19:
+                    if (fn_801CC730(playerIndex, NULL, NULL)) {
+                        result = TRUE;
+                    }
+                    break;
+                default:
+                    if (fn_801CC820(playerIndex, NULL)) {
+                        f32 z = self->mPos.z;
+
+                        pos.x = hitPos.x;
+                        pos.y = hitPos.y + z;
+                        pos.z = z;
+                        fn_801CB688(self->mLayer, &pos, 1, 1);
+                        fn_801F0E34(self, 0x5003C, 0);
+                        switch (self->unk_0x248) {
+                            case 10:
+                            case 14:
+                            case 15:
+                            case 16:
+                            case 17:
+                            case 18:
+                            case 20:
+                                fn_801D5D84(self, 11);
+                                break;
+                        }
+                        result = TRUE;
+                    }
+                    break;
+            }
+        }
+    }
+    return result;
+}

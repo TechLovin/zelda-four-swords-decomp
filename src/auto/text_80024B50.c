@@ -82,7 +82,7 @@ typedef struct JAISoundParamsMove {
 
 typedef struct JAISeqMgr {
     /* 0x00 */ void* vtbl;
-    /* 0x04 */ u8 mActivity;
+    /* 0x04 */ JAISoundActivity mActivity;
     /* 0x08 */ void* unk_0x8;
     /* 0x0C */ void* unk_0xC;
     /* 0x10 */ void* unk_0x10;

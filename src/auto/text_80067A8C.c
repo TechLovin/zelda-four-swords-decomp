@@ -624,6 +624,13 @@ s32 fn_80076A2C(s32 chan, u8* src, u8* status, GBACallback callback); /* GBAWrit
 s32 fn_80075990(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 length, u8* status,
                 GBACallback callback); /* GBAJoyBootAsync */
 void fn_800767D4(s32 chan, s32 ret);   /* last callback of the joy boot */
+void fn_80075B74(s32 chan, s32 ret);   /* joy boot callbacks, in the order they run */
+void fn_80075C44(s32 chan, s32 ret);
+void fn_80075D14(s32 chan, s32 ret);
+s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback); /* GBAReadAsync */
+void fn_80077040(s32 chan, u8* readbuf);                              /* starts the DSP key task */
+
+extern u8 lbl_804985A0[]; /* joy boot constants; expected status bytes at 0 and 0x25 */
 
 /* body of fn_800768FC (GBAReadAsync) */
 static inline s32 GBAReadAsync(s32 chan, u8* dst, u8* status, GBACallback callback) {

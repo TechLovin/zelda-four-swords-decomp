@@ -54,8 +54,13 @@ void fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086EDC(void* self, s16 flag);
 void fn_80086F44(JSUPtrList* self);
 
+static inline JSUPtrList* JSUList_ct(JSUPtrList* self) {
+    fn_80086F44(self);
+    return self;
+}
+
 static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
-    fn_80086F44(&self->mList);
+    JSUList_ct(&self->mList);
     fn_80086E2C(&self->mLink, owner);
     return self;
 }
@@ -94,5 +99,15 @@ s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize) {
     JKRThread_setCurrentHeap(lbl_8053A2B8, lbl_8053A8A8);
     fn_80045D44(lbl_8053A2B8->mThreadRecord);
     return TRUE;
+}
+
+JASHeap* fn_80028374(JASHeap* self, void* disposer) {
+    JSUTree_ct(&self->mTree, self);
+    self->mDisposer = disposer;
+    self->mBase = NULL;
+    self->mSize = 0;
+    self->unk_0x40 = 0;
+    fn_80043530(self->mMutex);
+    return self;
 }
 

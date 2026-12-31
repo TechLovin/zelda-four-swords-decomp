@@ -181,3 +181,7 @@ void fn_800CBDEC(void) {
 
 }
 
+void fn_800CC5A4(void) {
+
+}
+

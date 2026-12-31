@@ -18,3 +18,15 @@ extern const u8 lbl_804B20F8[]; /* vtables: the second base's starts at 0x24 */
 
 void* fn_8045787C(void* self, s16 shouldDelete); /* base class destructor */
 void dtor_80084580(void* ptr);                   /* operator delete */
+
+UnkStruct_8045B46C* fn_80255AC0(UnkStruct_8045B46C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->unk_0x08 = lbl_804B20F8;
+        self->unk_0x18 = lbl_804B20F8 + 0x24;
+        fn_8045787C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

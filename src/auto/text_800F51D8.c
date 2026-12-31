@@ -16,7 +16,7 @@ u8 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
     s32 type = fn_8022461C(pos, layer);
 
     if (type == 3 || type == 14 || type == 2) {
-        return 0;
+        return FALSE;
     }
     return fn_802265DC(pos, layer, 0);
 }

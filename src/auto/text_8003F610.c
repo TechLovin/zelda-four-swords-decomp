@@ -3272,6 +3272,11 @@ void fn_8005A224(void) {
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
+void fn_8005A248(void) {
+    SET_REG_FIELD(__GXData->cpEnable, 1, 0, 0);
+    GX_SET_CP_REG(1, __GXData->cpEnable);
+}
+
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }
@@ -3448,6 +3453,11 @@ void fn_800635E8(void* dst, int val, u32 n) {
             *++((u8*)dst) = v;
         } while (--n);
     }
+}
+
+void fn_80065E70(void);
+void EnableMetroTRKInterrupts(void) {
+    fn_80065E70();
 }
 
 void TRKUARTInterruptHandler(void) {

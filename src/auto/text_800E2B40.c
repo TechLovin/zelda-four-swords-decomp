@@ -941,41 +941,36 @@ extern "C" void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelH
     }
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
-void fn_800E36AC(J3DJointTree* self) {
+/* J3DJointTree::findImportantMtxIndex */
+extern "C" void fn_800E36AC(J3DJointTree* self) {
     s32 wEvlpMtxNum = J3DJointTree_getWEvlpMtxNum(self);
-    s32 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
+    s32 mixIdx = 0;
+    u16 drawFullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self);
     u16* mixMtxIndex = J3DJointTree_getWEvlpMixMtxIndex(self);
     f32* mixWeight = J3DJointTree_getWEvlpMixWeight(self);
     u16* importantMtxIdx = J3DJointTree_getWEvlpImportantMtxIdx(self);
-    s32 mixIdx;
-    u16 i;
-    s32 j;
-    s32 k;
 
-    for (i = 0; i < drawFullWgtMtxNum; i++) {
+    for (u16 i = 0; i < drawFullWgtMtxNum; i++) {
         importantMtxIdx[i] = self->mDrawMtxData.mDrawMtxIndex[i];
     }
 
-    mixIdx = 0;
-    for (j = 0; j < wEvlpMtxNum; j++) {
-        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, j);
+    for (s32 i = 0; i < wEvlpMtxNum; i++) {
+        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self, i);
         u16 idx = 0;
         f32 weight = -0.1f;
 
-        for (k = 0; k < mixNum; k++, mixIdx++) {
+        for (s32 j = 0; j < mixNum; j++, mixIdx++) {
             if (weight < mixWeight[mixIdx]) {
                 weight = mixWeight[mixIdx];
                 idx = mixMtxIndex[mixIdx];
             }
         }
 
-        importantMtxIdx[j + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
+        importantMtxIdx[i + J3DJointTree_getDrawFullWgtMtxNum(self)] = idx;
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_800E3820(J3DJointTree* self, struct J3DMtxBuffer* mtxBuffer, const Vec& scale, const Mtx& mtx) {
     J3DJoint* root;
 

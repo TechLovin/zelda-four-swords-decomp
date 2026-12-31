@@ -47,14 +47,14 @@ static inline void UnkStruct_801D74E0_init(UnkStruct_801D74E0* __restrict self) 
     }
     self->mLayer = 0;
     self->unk_0x44 = 0;
-    self->mPos.x = lbl_8053F150;
-    self->mPos.y = lbl_8053F150;
-    self->mPos.z = lbl_8053F150;
+    self->mPos.x = 0.0f;
+    self->mPos.y = 0.0f;
+    self->mPos.z = 0.0f;
     self->unk_0x54 = 0;
     self->unk_0x56 = 0;
     self->unk_0x58 = 0;
-    self->unk_0x5C = lbl_8053F150;
-    self->unk_0x60 = lbl_8053F150;
+    self->unk_0x5C = 0.0f;
+    self->unk_0x60 = 0.0f;
     self->unk_0x64 = 0;
 }
 
@@ -64,13 +64,11 @@ static inline void UnkStruct_801D74E0_setup(UnkStruct_801D74E0* __restrict self,
     Vec3f_set(&self->mPos, x, y, z);
 }
 
-void fn_801D74E0(UnkStruct_801D74E0* __restrict self, const Vec3f* __restrict pos, s32 layer) {
+void fn_801D74E0(UnkStruct_801D74E0* self, const Vec3f* pos, s32 layer) {
     s32 count;
     s32 i;
 
-    UnkStruct_801D74E0_init(self);
-    self->mLayer = layer;
-    Vec3f_set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
+    UnkStruct_801D74E0_setup(self, layer, pos->x, lbl_8053F16C + pos->y, pos->z);
 
     if (fn_801CD2F8(self->mLayer)) {
         self->mPos.y = lbl_8053F170 + pos->y;

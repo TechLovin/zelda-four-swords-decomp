@@ -4665,11 +4665,11 @@ extern "C" void fn_800D6CEC(J3DTexGenBlock* self, u32 flags) {
     }
 }
 
-void fn_800D6D54(J3DTexGenBlockBasic* self) {
+extern "C" void fn_800D6D54(J3DTexGenBlockBasic* self) {
     u32 i;
 
     for (i = 0; i < 8; i++) {
-        if (self->mTexMtx[i] != NULL) {
+        if (self->mTexMtx[i] != 0) {
             fn_800C051C(self->mTexMtx[i], i);
         }
     }

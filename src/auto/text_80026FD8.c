@@ -184,3 +184,15 @@ void* fn_80026FD8(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" void fn_80027418(JAIStreamMgr* self) {
+    for (JSUPtrLink* link = self->mStreamList.mHead; link != NULL; link = link->mNext) {
+        fn_80025784((JAIStream*)link->mObject);
+    }
+}
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus on
+

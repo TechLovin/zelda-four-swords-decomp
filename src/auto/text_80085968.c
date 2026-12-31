@@ -254,16 +254,10 @@ void fn_80085CB8(JKRUnitHeap* self) {
     }
 }
 
-void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
-    u32 count;
-    s32 index;
-    s32 i;
-    u8* bitmap;
-    u32 end;
-    s32 bit;
-
+#pragma cplusplus on
+extern "C" void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
     if (size <= self->mUnitSize) {
-        index = fn_80085F0C(self, direction);
+        s32 index = fn_80085F0C(self, direction);
         if (index < 0) {
             return NULL;
         }
@@ -271,16 +265,15 @@ void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
         self->mFreeSize -= self->mUnitSize;
         return fn_8008665C(self, index);
     }
-    count = (self->mUnitSize - 1 + size) / self->mUnitSize;
-    index = fn_80085FF4(self, direction, count);
+    u32 count = (size + (self->mUnitSize - 1)) / self->mUnitSize;
+    s32 index = fn_80085FF4(self, direction, count);
     if (index < 0) {
         return NULL;
     }
-    i = index;
-    end = index + count;
-    bitmap = (u8*)self->mBitmap + index / 8;
-    for (; i < end; i++) {
-        bit = i & 7;
+    u32 end = index + count;
+    u8* bitmap = (u8*)self->mBitmap + index / 8;
+    for (s32 i = index; i < end; i++) {
+        s32 bit = i & 7;
         if (bit == 0) {
             bitmap = (u8*)self->mBitmap + i / 8;
         }
@@ -289,8 +282,7 @@ void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
     self->mFreeSize -= self->mUnitSize * count;
     return fn_8008665C(self, index);
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 s32 fn_80085F0C(JKRUnitHeap* arg0, s32 arg1) {
     s32 var_ctr;
     s32 var_ctr_2;
@@ -468,6 +460,34 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     u8 used = bitmap[byte];
 
     bitmap[byte] = used | lbl_8053B770[index & 7];
+}
+
+extern "C" void fn_800890B0(const char* format, ...); /* JUTWarningConsole_f */
+extern const char lbl_8045E820[]; /* "check: bad total memory block size (%08X, %08X)\n" */
+extern "C" bool fn_80086764(JKRUnitHeap* self) {
+    u32 freeSize = 0;
+    u8* bitmap = (u8*)self->mBitmap;
+
+    for (s32 i = 0; i < ((s32)self->mUnitCount + 7) / 8; i++) {
+        u8 used = *bitmap;
+
+        if (used != 0xFF) {
+            if (used == 0) {
+                freeSize += self->mUnitSize * 8;
+            } else {
+                for (s32 bit = 0; bit < 8; bit++) {
+                    if ((used & lbl_8053B770[bit]) == 0) {
+                        freeSize += self->mUnitSize;
+                    }
+                }
+            }
+        }
+        bitmap++;
+    }
+    if (freeSize != self->mFreeSize) {
+        fn_800890B0(lbl_8045E820, self->mFreeSize, freeSize);
+    }
+    return true;
 }
 
 /* JKRUnitHeap::dump */
@@ -1587,6 +1607,22 @@ JUTExternalFB* fn_8008CA24(JUTExternalFB* self, GXRenderModeObj* mode, u16 gamma
 /* JUTException::queryMapAddress_single */
 u8 fn_8008C608(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
                u32 lineLength, u8 print, u8 beginWithNewline);
+
+u32 PPCMfmsr(void);
+void PPCMtmsr(u32 msr);
+BOOL OSDisableInterrupts(void);
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);  /* OSInitMessageQueue */
+BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSReceiveMessage */
+void* fn_8004BA50(void* callback);                                      /* VISetPreRetraceCallback */
+void* fn_8004BA94(void* callback);                                      /* VISetPostRetraceCallback */
+void* fn_8004D0BC(void);                                                /* VIGetCurrentFrameBuffer */
+
+extern OSMessageQueue lbl_80499390; /* JUTException::sMessageQueue */
+extern OSMessage lbl_80539D90[1];   /* JUTException::sMessageBuffer */
+extern JUTException* lbl_8053A900;  /* JUTException::sErrorManager */
+
+void fn_8008BE24(JUTException* self, u16 error, OSContext* context, u32 dsisr, u32 dar); /* JUTException::printContext */
+void fn_8008C390(JUTException* self);                                                    /* JUTException::createFB */
 
 static inline JSUPtrLink* JSUPtrList_getFirst(const JSUPtrList* self) {
     return self->mHead;

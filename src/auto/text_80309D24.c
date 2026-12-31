@@ -154,9 +154,9 @@ u8 fn_8030A3B0(UnkStruct_8030ABFC* self, s32 port) {
         return FALSE;
     }
     result = fn_8030A308(self, port);
-    if (!result) {
-        result = lbl_8053AD38[port] != 0;
+    if (result) {
+        return result;
     }
-    return result;
+    return lbl_8053AD38[port] != 0;
 }
 

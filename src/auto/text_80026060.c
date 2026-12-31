@@ -1,2 +1,35 @@
 /* Functions from 0x80026060 to 0x80026158, found by decomp-toolkit. */
 #include "common.h"
+
+/* JAudio2's JAISoundHandles methods. */
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct JAISoundID {
+    /* 0x0 */ u32 mId;
+} JAISoundID; // size 0x4
+
+typedef struct JAIAudible {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ Vec3f mPos;
+} JAIAudible;
+
+typedef struct JAISound {
+    /* 0x00 */ u8 pad_0x0[0x8];
+    /* 0x08 */ JAIAudible* mAudible;
+    /* 0x0C */ u8 pad_0xC[0xC];
+    /* 0x18 */ JAISoundID mSoundID;
+} JAISound;
+
+typedef struct JAISoundHandle {
+    /* 0x0 */ JAISound* mSound;
+} JAISoundHandle; // size 0x4
+
+typedef struct JAISoundHandles {
+    /* 0x0 */ JAISoundHandle* mHandles;
+    /* 0x4 */ s32 mNumHandles;
+} JAISoundHandles; // size 0x8

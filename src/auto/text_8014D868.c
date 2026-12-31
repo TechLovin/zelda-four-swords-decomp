@@ -80,3 +80,28 @@ static inline s32 UnkWarp_8014D868_getDestLayer(const UnkWarp_8014D868* self) {
 
     return layer == 0 ? layer : layer + 7;
 }
+
+void fn_8014D868(UnkActor_8014D868* self, const Vec3f* pos) {
+    UnkWarp_8014D868* warps[1024];
+    s32 count = fn_801F7818(fn_801F856C(), 'WARP', self->mLayer, warps, -1);
+    UnkWarp_8014D868** it = warps;
+    s32 i;
+
+    for (i = 0; i < count; it++, i++) {
+        if (*it != NULL) {
+            UnkWarp_8014D868* warp = *it;
+
+            if (warp != NULL) {
+                f32 dx = warp->mPos.x - pos->x;
+                f32 dy = warp->mPos.y - pos->y;
+
+                if (sqrtf(dx * dx + dy * dy) < 24.0f) {
+                    const Vec3f* destPos = &warp->mDestPos;
+                    s32 layer = UnkWarp_8014D868_getDestLayer(warp);
+
+                    fn_801F9484(fn_801F856C(), 'HBMB', layer, destPos, 12, -1, -1);
+                }
+            }
+        }
+    }
+}

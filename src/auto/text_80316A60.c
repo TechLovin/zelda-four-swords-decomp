@@ -5,19 +5,16 @@
 #pragma exceptions on
 
 #pragma cplusplus on
-class UnkStruct_8031709C;
-
 extern "C" {
 extern u8 lbl_804AAD60[]; /* vtable */
 
 void* fn_80084370(u32 size);   /* operator new */
 void* fn_801F5AE0(void* self); /* base constructor */
-void fn_8031709C(UnkStruct_8031709C* self);
 }
 
-class UnkStruct_8031709C {
+class UnkClass_8031709C {
 public:
-    UnkStruct_8031709C() { fn_8031709C(this); }
+    UnkClass_8031709C(); /* fn_8031709C */
 
     void* operator new(u32 size) { return fn_80084370(size); }
 
@@ -31,13 +28,13 @@ public:
 struct UnkActor_80316A60 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ u8 unk_0x4[0x274]; /* includes the base class, built by fn_801F5AE0 */
-    /* 0x278 */ UnkStruct_8031709C* unk_0x278;
+    /* 0x278 */ UnkClass_8031709C* unk_0x278;
 };
 
 extern "C" UnkActor_80316A60* fn_80316A60(UnkActor_80316A60* self) {
     fn_801F5AE0(self);
     self->vtable = lbl_804AAD60;
-    self->unk_0x278 = new UnkStruct_8031709C();
+    self->unk_0x278 = new UnkClass_8031709C();
     return self;
 }
 #pragma cplusplus reset

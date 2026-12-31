@@ -158,7 +158,12 @@ extern s16* lbl_8052AAB8[6]; // __THPMCUBuffer
 typedef struct MovieOpenThread {
     /* 0x0000 */ void* vtable;
     /* 0x0004 */ BOOL mThreadCreated;
-    /* 0x0008 */ u8 unk_0x0008[0xD8];
+    /* 0x0008 */ OSMessageQueue mFreeReadBufferQueue;
+    /* 0x0028 */ OSMessageQueue mReadedBufferQueue;
+    /* 0x0048 */ OSMessageQueue mReadedBufferQueue2;
+    /* 0x0068 */ OSMessage mFreeReadBufferMessage[10];
+    /* 0x0090 */ OSMessage mReadedBufferMessage[10];
+    /* 0x00B8 */ OSMessage mReadedBufferMessage2[10];
     /* 0x00E0 */ OSThread mThread;
     /* 0x03F8 */ u8 mStack[MOVIE_OPEN_STACK_SIZE];
 } MovieOpenThread; // the original may be larger

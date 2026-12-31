@@ -334,6 +334,7 @@ public:
     /* 0x24 */ virtual void setLookat();
 
     void setColor(struct TColor color);
+    void line(TVec2 start, TVec2 end);
 
     /* 0x04 */ TBox2 mBounds;
     /* 0x14 */ TBox2 mScissorBounds;

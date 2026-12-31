@@ -5258,14 +5258,16 @@ loop_9:
 
 void fn_800D302C(u8 enable, u16 center, const u16* table) {
     s32 i;
+    u32 regval;
 
     if (enable) {
         for (i = 0; i < 5; i++) {
-            GDWriteBPCmd((i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2]);
+            regval = (i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2];
+            GDWriteBPCmd(regval);
         }
     }
-    GDWrite_u8(0x61);
-    GDWrite_u32((center + 342) | 0xE8000000 | enable << 10);
+    regval = (center + 342) | 0xE8000000 | enable << 10;
+    GDWriteBPCmd(regval);
 }
 
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {

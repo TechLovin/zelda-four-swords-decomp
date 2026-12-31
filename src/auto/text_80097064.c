@@ -1808,12 +1808,15 @@ extern "C" void fn_8009C5FC(J2DScreen* self) {
 #pragma cplusplus on
 extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
 extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive) {
+    void* resource;
+
     if (archive == NULL) {
         return false;
     }
-    void* resource = fn_800832A0(name, archive);
+    resource = fn_800832A0(name, archive);
     if (resource != NULL) {
-        JSUMemoryInputStream stream(resource, archive->getExpandedResSize(resource));
+        s32 size = archive->getExpandedResSize(resource);
+        JSUMemoryInputStream stream(resource, size);
         return fn_8009C7B0(self, stream.getStream(), flags, archive);
     }
     return false;
@@ -2920,12 +2923,11 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-#pragma cplusplus on
-extern "C" void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
-    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
+void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* __restrict file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
 
-    for (u32 i = 0, blockNum = file->mBlockNum; i < blockNum; i++) {
+    for (i = 0; i < file->mBlockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);
@@ -3023,12 +3025,12 @@ void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
 #pragma cplusplus on
-extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const void* data) {
-    const JUTDataFileHeader* header = (const JUTDataFileHeader*)data;
-    const JUTDataBlockHeader* block = &header->mFirstBlock;
-    u32 blockNum = header->mBlockNum;
+void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+    u32 blockNum = JUTDataFileHeader_getBlockNum(file);
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
 
-    for (u32 i = 0; i < blockNum; i++) {
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':
             fn_800A5D9C(self, (const J3DAnmTransformFullData*)block);

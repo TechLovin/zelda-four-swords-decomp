@@ -21,6 +21,9 @@ public:
 };
 
 struct UnkActorList {
+    s32 getCount() const { return mCount; }
+    s32 getId(s32 index) const { return mIds[index]; }
+
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ s32 mIds[30];
     /* 0x80 */ s32 mCount;

@@ -1001,6 +1001,10 @@ typedef struct J3DModelData {
     J3DJointTree& getJointTree() { return mJointTree; }
     J3DDrawMtxData* getDrawMtxData() { return &mJointTree.mDrawMtxData; }
     u16 getJointNum() const { return mJointTree.mJointNum; }
+    u16 getDrawMtxNum() const { return mJointTree.mDrawMtxData.mEntryNum; }
+    u16 getMaterialNum() const { return mMaterialTable.mMaterialNum; }
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.mMaterialNodePointer[idx]; }
+    bool checkBumpFlag() const { return mbHasBumpArray == 1; }
 
     /* 0x00 */ u8 unk_0x00[0xC];
     /* 0x0C */ u16 mbHasBumpArray;
@@ -1283,18 +1287,20 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 #pragma cplusplus on
 extern "C" void fn_800C33C4(J3DModel* self) {
     if (self->getModelData()->mbHasBumpArray == 1) {
-        u32 bumpMtxIdx = 0;
+        J3DMaterial* material;
+        int bumpMtxIdx = 0;
         u16 materialNum = self->getModelData()->mMaterialTable.mMaterialNum;
 
         for (u16 i = 0; i < materialNum; i++) {
-            J3DMaterial* material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
+            material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
+            J3DNBTScale* nbtScale = material->getNBTScale();
 
-            if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
-                Mtx33* bumpMtx = self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo];
-                Mtx33* nrmMtx = self->getNrmMtxPtr();
+            if (nbtScale->mbHasScale == 1) {
+                J3DShape* shape = material->getShape();
 
-                fn_800BCDEC(material->mShape, material->mTexGenBlock->getNBTScale()->mScale, nrmMtx, bumpMtx);
-                fn_80040F90(self->mMtxBuffer->mpBumpMtxArr[1][bumpMtxIdx][self->mMtxBuffer->mCurrentViewNo],
+                fn_800BCDEC(shape, material->getNBTScale()->mScale, self->getNrmMtxPtr(),
+                            self->getBumpMtxPtr(bumpMtxIdx));
+                fn_80040F90(self->getBumpMtxPtr(bumpMtxIdx),
                             self->getModelData()->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33));
                 bumpMtxIdx++;
             }

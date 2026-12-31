@@ -122,9 +122,11 @@ typedef struct JPAParticleCallBack JPAParticleCallBack;
 typedef struct JPABaseEmitter {
     /* 0x000 */ u8 unk_0x0[0xC];
     /* 0x00C */ TVec3f mLocalTrans;
-    /* 0x018 */ u8 unk_0x18[0xC];
+    /* 0x018 */ TVec3f mLocalDir;
     /* 0x024 */ s32 mMaxFrame; // 0: endless, negative: ends at once
-    /* 0x028 */ u8 unk_0x28[0x30];
+    /* 0x028 */ u8 unk_0x28[0x24];
+    /* 0x04C */ TVec3s mLocalRot; // degrees
+    /* 0x052 */ u8 unk_0x52[0x6];
     /* 0x058 */ JSUPtrLink mLink;
     /* 0x068 */ Mtx mGlobalRot;
     /* 0x098 */ TVec3f mGlobalScl;

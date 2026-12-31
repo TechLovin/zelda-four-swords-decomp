@@ -41,6 +41,8 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
+    J2DScreen();
+
     static J2DScreen* construct(void* screen) {
         if (screen != 0) {
             fn_8009C4EC((J2DScreen*)screen);
@@ -107,13 +109,7 @@ extern "C" UnkKokkoScreen* fn_80447C30(UnkKokkoScreen* self) {
     self->mScreen = J2DScreen::construct(fn_80084370(sizeof(J2DScreen)));
     fn_8009C69C(self->mScreen, lbl_80490698, 0x1100000, lbl_80529DEC.mArchive);
 
-    for (s32 i = 0; i < 4; i++) {
-        self->unk_0x08[i] = new UnkPane();
-        fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_80490410[i][0][6]));
-
-        self->unk_0x18[i] = new UnkPane();
-        fn_80402F04(self->unk_0x18[i], self->mScreen->search(lbl_80490410[i][1][6]));
-    }
+    self->createPanes();
 
     self->unk_0x28 = 0;
     self->unk_0x29 = 0;

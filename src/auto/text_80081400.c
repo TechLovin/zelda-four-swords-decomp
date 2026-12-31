@@ -76,8 +76,8 @@ public:
 
 u8 fn_8007CC20(JKRArchive* self, SDirEntry* entry, u32 index); /* JKRArchive::getDirEntry */
 
-extern StreamBufferVtbl lbl_80498E38;
-extern StreamBufferVtbl lbl_80498E48;
+extern void* lbl_80498E38[4]; /* JKRFileFinder vtable */
+extern void* lbl_80498E48[4]; /* JKRArcFinder vtable */
 
 #pragma cplusplus on
 struct JKRHeap {

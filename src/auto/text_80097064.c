@@ -595,6 +595,10 @@ static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTe
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
+void fn_8009711C(s32 *arg0) {
+    *arg0 = -1;
+}
+
 void fn_80097128(void) {
 
 }
@@ -989,18 +993,13 @@ extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
 extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
     self->mAlpha = alpha;
     for (u32 i = 0; i < 4; i++) {
-        if (self->mFrameMaterial[i] != NULL) {
-            JUTColor* color = self->mFrameMaterial[i]->getColorBlock()->getMatColor(0);
-            if (color != NULL) {
-                color->a = alpha;
-            }
+        J2DMaterial* material = self->mFrameMaterial[i];
+        if (material != NULL && material->getColorBlock() != NULL) {
+            material->getColorBlock()->getMatColor(0)->a = alpha;
         }
     }
-    if (self->mContentsMaterial != NULL) {
-        JUTColor* color = self->mContentsMaterial->getColorBlock()->getMatColor(0);
-        if (color != NULL) {
-            color->a = alpha;
-        }
+    if (self->mContentsMaterial != NULL && self->mContentsMaterial->getColorBlock() != NULL) {
+        self->mContentsMaterial->getColorBlock()->getMatColor(0)->a = alpha;
     }
 }
 

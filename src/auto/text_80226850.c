@@ -62,11 +62,20 @@ struct UnkScene {
     const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
 };
 
-static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
+static inline s32 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
     UnkBox rect(self->getLayerBox(layer));
 
     if (!rect.contains(pos)) {
         return 0xF;
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
+}
+
+s32 fn_80226850(UnkVec2_80226AE0* pos, s32 layer) {
+    UnkBox rect(fn_802D6A9C()->getLayerBox(layer));
+
+    if (!rect.contains(*pos)) {
+        return 0xF;
+    }
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(*pos)) & 0x3FF;
 }

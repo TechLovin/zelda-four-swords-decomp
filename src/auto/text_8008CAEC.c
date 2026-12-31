@@ -290,6 +290,16 @@ extern "C" JUTFont* fn_8008CC40(JUTFont* self) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color); /* JUTFont::setCharColor */
+extern "C" void fn_8008CC6C(JUTFont* self) {
+    fn_8008CCB8(self, JUTColor(0xFFFFFFFF));
+    self->mFixed = false;
+    self->mFixedWidth = 0;
+    self->mValid = false;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color) {
     self->mColor1 = color;
     self->mColor2 = color;

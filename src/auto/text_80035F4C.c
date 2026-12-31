@@ -223,6 +223,11 @@ void fn_8003872C(JASTrack* track, u16 tempo) {
     track->mTempoChanged = TRUE;
 }
 
+void fn_80038744(JASTrack* track, f32 rate) {
+    track->mTempoRate = rate;
+    track->mTempoChanged = TRUE;
+}
+
 JASTrack* fn_800388EC(JASTrack* track) {
     while (track->mParent != NULL) {
         track = track->mParent;

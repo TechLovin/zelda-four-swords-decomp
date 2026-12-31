@@ -68,6 +68,10 @@ void fn_8005D974(void* obj, GXTexFilter minFilter, GXTexFilter magFilter, f32 mi
 void fn_8005DCC8(void* tlutObj, const void* lut, GXTlutFmt format, u16 numEntries);
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj);
+
+static inline void* getTimg(const char* name) {
+    return lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+}
 }
 
 extern "C" const f32 lbl_8053EF58; /* 0.125f */
@@ -83,10 +87,7 @@ f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
         fn_8005D92C(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,
                     (GXTexWrapMode)timg->wrapT, mipmap, 0);
         if (tlutObj != NULL) {
-            u8* palette = (u8*)timg;
-
-            palette += timg->paletteOffset;
-            fn_8005DCC8(tlutObj, palette, (GXTlutFmt)timg->colorFormat, timg->numColors);
+            fn_8005DCC8(tlutObj, (u8*)timg + timg->paletteOffset, (GXTlutFmt)timg->colorFormat, timg->numColors);
         }
     } else {
         fn_8005D6E0(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,

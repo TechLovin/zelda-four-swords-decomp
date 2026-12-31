@@ -47,3 +47,20 @@ static inline s32 getPlayerUnkDA4(s32 index) {
     }
     return fn_8024FF6C(lbl_8053AC90->unk_0x4[index]);
 }
+
+s32 fn_80238A68(s32 arg0) {
+    s32 direction = -1;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && arg0 == getPlayerUnkDA4(i)) {
+            if (direction != -1 && direction != lbl_8053AC90->unk_0x4[i]->unk_0x3DC) {
+                return 0;
+            }
+            count++;
+            direction = lbl_8053AC90->unk_0x4[i]->unk_0x3DC;
+        }
+    }
+    return count;
+}

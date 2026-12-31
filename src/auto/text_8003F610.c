@@ -41,6 +41,10 @@ s32 fn_80062B94(void) {
     return 0;
 }
 
+s32 fn_80063500(void) {
+    return 0;
+}
+
 void TRKUARTInterruptHandler(void) {
 
 }

@@ -720,6 +720,26 @@ BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     return TRUE;
 }
 
+#pragma cplusplus on
+extern "C" void* fn_8007CC98(u32 type, const char* name, JKRFileLoader* archive) {
+    void* resource = 0;
+    JSUPtrLink* link;
+
+    if (archive != 0) {
+        return archive->getResource(type, name);
+    }
+    for (link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
+        if (((JKRArchive*)link->mObject)->mVolumeType == 'RARC') {
+            resource = ((JKRFileLoader*)link->mObject)->getResource(type, name);
+            if (resource != 0) {
+                break;
+            }
+        }
+    }
+    return resource;
+}
+#pragma cplusplus reset
+
 void fn_8007D018(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
         SDIFileEntry* fileEntry = self->mFiles;

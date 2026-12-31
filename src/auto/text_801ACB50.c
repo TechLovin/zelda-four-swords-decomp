@@ -12,3 +12,22 @@ typedef struct UnkActor_801ACB50 {
 
 void fn_801ACCF0(UnkActor_801ACB50* self);
 void fn_801ACFF4(UnkActor_801ACB50* self);
+
+void fn_801ACB50(UnkActor_801ACB50* self) {
+    s32 i;
+
+    switch (self->unk_0x234) {
+        case 0:
+        case 2:
+            fn_801ACFF4(self);
+            break;
+        case 1:
+            fn_801ACCF0(self);
+            break;
+    }
+    for (i = 0; i < 5; i++) {
+        if (self->unk_0x238[i] > 0) {
+            self->unk_0x238[i]--;
+        }
+    }
+}

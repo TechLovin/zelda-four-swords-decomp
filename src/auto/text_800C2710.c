@@ -4505,6 +4505,12 @@ void fn_800D8304(J3DTevBlock1* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D83E8(J3DTevBlock* self) {
+    self->patchTexNo();
+}
+#pragma cplusplus reset
+
 void fn_800D8414(J3DTevBlock2* self) {
     u8* start;
     u32 i;

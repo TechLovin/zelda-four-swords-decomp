@@ -1936,3 +1936,14 @@ JPATexture* fn_800F3920(JPATexture* self, const JPATextureData* data) {
     return self;
 }
 
+JPATexture* fn_800F3988(JPATexture* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049C3A8;
+        dtor_80092364(&self->mTexture, -1);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

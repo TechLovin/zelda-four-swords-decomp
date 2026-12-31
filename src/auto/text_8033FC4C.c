@@ -19,35 +19,41 @@ typedef struct {
     f32 z;
 } Vec3f;
 
-typedef struct {
-    f32 m[3][4];
-} Mtx34f;
+#pragma cplusplus on
 
-void fn_8033FC4C(f32 (*mtx)[4], const f32* scale, const f32* rotation, const f32* translation) {
+struct Mtx34f {
+    Mtx34f() {}
+
+    f32 m[3][4];
+};
+
+Mtx34f fn_8033FC4C(const Vec3f* scale, const Vec3f* rotation, const Vec3f* translation) {
+    Mtx34f mtx;
     f32 sinXsinY, cosXsinZ, cosXcosZ;
     f32 sinX, sinY, sinZ;
     f32 cosX, cosY, cosZ;
 
-    sinX = (f32)fn_8007023C(rotation[0]);
-    sinY = (f32)fn_8007023C(rotation[1]);
-    sinZ = (f32)fn_8007023C(rotation[2]);
-    cosX = (f32)fn_8006FCD4(rotation[0]);
-    cosY = (f32)fn_8006FCD4(rotation[1]);
-    cosZ = (f32)fn_8006FCD4(rotation[2]);
+    sinX = sinf(rotation->x);
+    sinY = sinf(rotation->y);
+    sinZ = sinf(rotation->z);
+    cosX = cosf(rotation->x);
+    cosY = cosf(rotation->y);
+    cosZ = cosf(rotation->z);
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
     cosXcosZ = cosX * cosZ;
 
-    mtx[0][0] = scale[0] * (cosY * cosZ);
-    mtx[1][0] = scale[0] * (cosY * sinZ);
-    mtx[2][0] = scale[0] * -sinY;
-    mtx[0][1] = scale[1] * (sinXsinY * cosZ - cosXsinZ);
-    mtx[1][1] = scale[1] * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scale[1] * (sinX * cosY);
-    mtx[0][2] = scale[2] * (cosXcosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scale[2] * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scale[2] * (cosX * cosY);
-    mtx[0][3] = translation[0];
-    mtx[1][3] = translation[1];
-    mtx[2][3] = translation[2];
+    mtx.m[0][0] = scale->x * (cosY * cosZ);
+    mtx.m[1][0] = scale->x * (cosY * sinZ);
+    mtx.m[2][0] = scale->x * -sinY;
+    mtx.m[0][1] = scale->y * (sinXsinY * cosZ - cosXsinZ);
+    mtx.m[1][1] = scale->y * (sinXsinY * sinZ + cosXcosZ);
+    mtx.m[2][1] = scale->y * (sinX * cosY);
+    mtx.m[0][2] = scale->z * (cosXcosZ * sinY + sinX * sinZ);
+    mtx.m[1][2] = scale->z * (cosXsinZ * sinY - sinX * cosZ);
+    mtx.m[2][2] = scale->z * (cosX * cosY);
+    mtx.m[0][3] = translation->x;
+    mtx.m[1][3] = translation->y;
+    mtx.m[2][3] = translation->z;
+    return mtx;
 }

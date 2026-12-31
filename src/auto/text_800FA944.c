@@ -78,10 +78,60 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = src->z;
 }
 
+static inline void UnkRect_setScaled(UnkRect* self, f32 scale) {
+    self->left = lbl_8053C054 * scale;
+    self->top = lbl_8053C058 * scale;
+    self->right = lbl_8053C05C * scale;
+    self->bottom = lbl_8053BFAC;
+}
+
 static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800FA944(UnkActor* self) {
+    if (self->unk_0x0B0 == 4 || self->unk_0x0B0 == 0x12) {
+        return;
+    }
+    if (self->mHitTimer) {
+        return;
+    }
+    if (self->unk_0x0D8 == 0) {
+        self->mHitCount++;
+        self->mHitTimer = 50;
+        if (self->unk_0x268 == 0) {
+            self->unk_0x268 = 1;
+        }
+        fn_801F37AC(self, 0, &self->mPos, 3, 0, -1);
+        fn_801F0E34(self, 0x40005, 0);
+        Vec3f velocity;
+        Vec3f_set(&velocity, lbl_8053BFAC, lbl_8053BFAC, lbl_8053BFAC);
+        Vec3f_copy(&self->mVelocity, &velocity);
+    }
+    if (self->unk_0x2AD) {
+        if (self->mState != 9) {
+            self->mState = 9;
+            self->mFlags |= 1;
+            self->mFlags &= ~4;
+            self->mVelocity.x = lbl_8053BFAC;
+            self->mVelocity.y = lbl_8053BFAC;
+            self->mVelocity.z = lbl_8053BFF4;
+            self->unk_0x268 = 0;
+            self->unk_0x264 = 0;
+            UnkRect_set(&self->mRect, lbl_8053C054 * self->mScale, lbl_8053C058 * self->mScale,
+                        lbl_8053C05C * self->mScale, lbl_8053BFAC);
+            fn_801F0E34(self, 0x40005, 0);
+            if (self->unk_0x108 <= 10) {
+                self->unkVirtual_0x24();
+            }
+        }
+    } else if (self->mHitCount == 3) {
+        self->unk_0x2AD = 1;
+    }
 }
 #pragma cplusplus reset

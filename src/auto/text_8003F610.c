@@ -6454,19 +6454,19 @@ void fn_8005D2D8(s32 chan, GXColor color) {
 
     switch (chan) {
     case GX_COLOR0:
-        reg = __rlwimi(GXCOLOR_AS_U32(color) & ~0xFF, __GXData->matColor[0], 0, 24, 31);
+        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[0] & 0xFF);
         colIdx = 0;
         break;
     case GX_COLOR1:
-        reg = __rlwimi(GXCOLOR_AS_U32(color) & ~0xFF, __GXData->matColor[1], 0, 24, 31);
+        reg = (GXCOLOR_AS_U32(color) & ~0xFF) | (__GXData->matColor[1] & 0xFF);
         colIdx = 1;
         break;
     case GX_ALPHA0:
-        reg = __rlwimi(__GXData->matColor[0], color.a, 0, 24, 31);
+        reg = (__GXData->matColor[0] & ~0xFF) | color.a;
         colIdx = 0;
         break;
     case GX_ALPHA1:
-        reg = __rlwimi(__GXData->matColor[1], color.a, 0, 24, 31);
+        reg = (__GXData->matColor[1] & ~0xFF) | color.a;
         colIdx = 1;
         break;
     case GX_COLOR0A0:
@@ -6501,11 +6501,14 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
     SET_REG_FIELD(reg, 1, 1, enable);
     SET_REG_FIELD(reg, 1, 0, matSrc);
     SET_REG_FIELD(reg, 1, 6, ambSrc);
-    SET_REG_FIELD(reg, 2, 7, attnFn == 0 ? 0 : diffFn);
-    SET_REG_FIELD(reg, 1, 9, (u8)(attnFn != 2));
-    SET_REG_FIELD(reg, 1, 10, (u8)(attnFn != 0));
-    reg = (reg & ~0x3C) | ((lightMask << 2) & 0x3C);
-    reg = (reg & ~0x7800) | ((lightMask << 7) & 0x7800);
+    if (attnFn == 0) {
+        diffFn = 0;
+    }
+    SET_REG_FIELD(reg, 2, 7, diffFn);
+    SET_REG_FIELD(reg, 1, 9, attnFn != 2);
+    SET_REG_FIELD(reg, 1, 10, attnFn != 0);
+    reg = (reg & ~0x3C) | ((lightMask & 0xF) << 2);
+    reg = (reg & ~0x7800) | (((lightMask >> 4) & 0xF) << 11);
 
     GX_WRITE_XF_REG(idx + 14, reg);
     if (chan == GX_COLOR0A0) {
@@ -6517,9 +6520,8 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
 }
 
 void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles, u32* cmpTiles) {
-    s32 texRowShift;
-    s32 texColShift;
-    BOOL isTwoCmp;
+    u32 texRowShift;
+    u32 texColShift;
 
     switch (format) {
     case 0x0:
@@ -6569,14 +6571,9 @@ void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles
     if (height == 0) {
         height = 1;
     }
-    *rowTiles = (width + ((1 << texRowShift) - 1)) >> texRowShift;
-    *colTiles = (height + ((1 << texColShift) - 1)) >> texColShift;
-    isTwoCmp = format == 0x6 || format == 0x16;
-    if (isTwoCmp) {
-        *cmpTiles = 2;
-    } else {
-        *cmpTiles = 1;
-    }
+    *rowTiles = (width + (1 << texRowShift) - 1) >> texRowShift;
+    *colTiles = (height + (1 << texColShift) - 1) >> texColShift;
+    *cmpTiles = (format == 0x6 || format == 0x16) ? 2 : 1;
 }
 
 void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,
@@ -7132,6 +7129,7 @@ void fn_8005FEC8(const f32* mtx, u32 id, s32 type) {
     }
 }
 
+#pragma fp_contract off
 void fn_8005FF7C(void) {
     f32 sx;
     f32 sy;
@@ -7160,7 +7158,8 @@ void fn_8005FF7C(void) {
     GXWGFifo.f32 = oy;
     GXWGFifo.f32 = oz;
 }
-
+#pragma fp_contract reset
+#pragma fp_contract off
 void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
     __GXData->vpLeft = left;
     __GXData->vpTop = top;
@@ -7172,14 +7171,16 @@ void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
     __GXData->bpSent = 1;
 }
 
+#pragma fp_contract off
+#pragma fp_contract off
 void fn_80060054(f32 scale, f32 offset) {
     f32 sz;
     f32 oz;
     f32 zmin;
     f32 zmax;
 
-    __GXData->zOffset = 16777215.0f * offset;
-    __GXData->zScale = 1.0f + 16777215.0f * scale;
+    __GXData->zOffset = offset * 16777215.0f;
+    __GXData->zScale = scale * 16777215.0f + 1.0f;
     zmin = __GXData->vpNearz * __GXData->zScale;
     zmax = __GXData->vpFarz * __GXData->zScale;
     sz = zmax - zmin;
@@ -7193,7 +7194,7 @@ void fn_80060054(f32 scale, f32 offset) {
     GXWGFifo.f32 = oz;
     __GXData->bpSent = 1;
 }
-
+#pragma fp_contract reset
 void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht) {
     u32 tp;
     u32 lf;
@@ -7567,6 +7568,15 @@ s32 TRKInitializeMessageBuffers(void) {
 
 s32 fn_800618C0(void) {
     return 0;
+}
+
+void fn_8006198C(s32 msgBufID) {
+    TRKEvent event;
+
+    fn_80060CA4(&event, NUBEVENT_Request);
+    event.msgBufID = msgBufID;
+    lbl_804B8078.msgBufID = -1;
+    fn_80060CBC(&event);
 }
 
 #pragma dont_inline on

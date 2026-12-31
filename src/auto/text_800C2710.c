@@ -895,6 +895,10 @@ void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;
 }
 
+s32 fn_800D3E48(void) {
+    return 0x69;
+}
+
 s32 fn_800D3E50(void) {
     return 0x14F;
 }

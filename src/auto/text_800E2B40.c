@@ -1280,7 +1280,8 @@ void* fn_8008EC64(void);                                            /* JUTProcBa
 void fn_8008EDD4(void);                                             /* JUTProcBar::clear */
 void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode);      /* JUTVideo::setRenderMode */
 void* fn_80093060(void* heap, s32 bufferNum);                       /* JUTXfb::createManager */
-void fn_800E5B70(void);                                             /* clearEfb_init */
+
+/* JFWDisplay::createManager */
 JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, u8 enableAlpha) {
     if (mode != NULL) {
         fn_80092FD0(lbl_8053A980, mode);

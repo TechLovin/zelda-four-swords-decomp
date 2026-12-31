@@ -92,6 +92,18 @@ private:
 };
 
 /* JASAramStream::loadToAramTask */
+extern "C" bool fn_80031C9C(JASAramStream* self, bool pause) {
+    if (!fn_80042F1C(&self->mCommandQueue, (OSMessage)(pause ? 2 : 3), 0)) {
+        return false;
+    }
+    return true;
+}
+
+extern "C" bool fn_80031CE4(JASAramStream* self) {
+    self->mCancelled = true;
+    return fn_80029558(lbl_8053A368, fn_80031E54, self) != 0;
+}
+
 extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }

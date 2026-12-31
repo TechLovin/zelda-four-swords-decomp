@@ -17,3 +17,24 @@ void fn_8026022C(UnkPlayer* player);
 u8 fn_802604CC(UnkPlayer* player);
 u8 fn_80260C08(UnkPlayer* player);
 
+void fn_80261480(UnkPlayer* player) {
+    if (player->unk_0xC9C > 0) {
+        return;
+    }
+    if (player->unk_0xD74 != 0) {
+        return;
+    }
+    if (fn_80240808(player) && fn_802486A0(player) == 5) {
+        return;
+    }
+
+    if (fn_80260C08(player)) {
+        player->unk_0xD74 = 3;
+        player->unk_0x1174 = 1;
+    } else if (fn_802604CC(player)) {
+        player->unk_0xD74 = 3;
+        player->unk_0x1174 = 1;
+    } else {
+        fn_8026022C(player);
+    }
+}

@@ -979,6 +979,17 @@ void fn_8009AAF8(void) {
 
 }
 
+extern u8 lbl_804997D8[];
+void* fn_8009AC20(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_804997D8;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent) {
     return self->createPane(header, stream, flags, parent, 0);

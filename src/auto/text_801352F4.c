@@ -5,17 +5,47 @@
 #pragma exceptions on
 
 typedef struct UnkStruct_8053AAF8 {
-    /* 0x00 */ u8 unk_0x00[0x7E];
+    /* 0x00 */ u8 unk_0x00[0x4C];
+    /* 0x4C */ s32 unk_0x4C;
+    /* 0x50 */ s32 unk_0x50;
+    /* 0x54 */ s32 unk_0x54;
+    /* 0x58 */ s32 unk_0x58;
+    /* 0x5C */ u8 unk_0x5C[0x22];
     /* 0x7E */ u8 unk_0x7E;
     /* 0x7F */ u8 unk_0x7F[4];
     /* 0x83 */ u8 unk_0x83;
+    /* 0x84 */ u8 unk_0x84;
+    /* 0x85 */ u8 unk_0x85[0xF];
+    /* 0x94 */ u8 unk_0x94;
+    /* 0x95 */ u8 unk_0x95;
+    /* 0x96 */ u8 unk_0x96;
+    /* 0x97 */ u8 unk_0x97[0x61];
+    /* 0xF8 */ s32 unk_0xF8; // seconds
+    /* 0xFC */ u8 unk_0xFC;  // frames
+    /* 0xFD */ u8 unk_0xFD;
+    /* 0xFE */ u8 unk_0xFE;  // timer running
 } UnkStruct_8053AAF8;
 
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x118];
+    /* 0x118 */ s32 unk_0x118;
+    /* 0x11C */ s32 unk_0x11C;
+    /* 0x120 */ u8 unk_0x120[0x117];
+    /* 0x237 */ u8 unk_0x237;
+    /* 0x238 */ u8 unk_0x238[0x13];
+    /* 0x24B */ u8 unk_0x24B;
+    /* 0x24C */ u8 unk_0x24C[0x108];
+} UnkStruct_80529DEC; // size 0x354
+
+extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern void* lbl_8053ACA0;
 extern void* lbl_8053ACA8;
 extern void* lbl_8053AD30;
 extern void* lbl_8053AD68;
 
+void fn_802AC8AC(void* arg0, s32 arg1);
+u8 fn_8037F1E4(s32 arg0);
 void fn_802B1610(void* arg0, s32 arg1, void* arg2);
 u8 fn_8030A308(void* arg0, s32 arg1);
 s32 fn_8030AAF4(s32 arg0);

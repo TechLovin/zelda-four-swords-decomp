@@ -26,10 +26,10 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     return self->mRandomSeed;
 }
 
-/* random number in [0, 1) */
-static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
+/* random integer in [0, max) */
+static inline s32 UnkStruct_8053AAF8_getRandomInt(UnkStruct_8053AAF8* self, s32 max) {
     u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
-    return *(f32*)&bits - lbl_80542518;
+    return max * (*(f32*)&bits - lbl_80542518);
 }
 
 void fn_8034C358(void) {
@@ -39,12 +39,13 @@ void fn_8034C358(void) {
     UnkActor_8034C358* actor;
 
     while (TRUE) {
-        id = fn_801F78F4(fn_801F856C(), 'NIWA', id);
-        if (id < 0) {
+        s32 nextId = fn_801F78F4(fn_801F856C(), 'NIWA', id);
+        id = nextId;
+        if (nextId < 0) {
             break;
         }
         if (count < 30) {
-            ids[count] = id;
+            ids[count] = nextId;
             count++;
         }
     }

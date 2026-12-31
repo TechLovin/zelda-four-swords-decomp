@@ -203,6 +203,10 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+void __stdio_atexit(void) {
+    __stdio_exit = __close_all;
+}
+
 #pragma auto_inline off
 f64 fn_8007023C(f64 x) {
     f64 y[2];

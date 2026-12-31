@@ -8,3 +8,10 @@ typedef struct UnkPlayer {
     /* 0x1240 */ s32 unk_0x1240; // state
     /* 0x1244 */ s32 unk_0x1244;
 } UnkPlayer;
+
+BOOL fn_80270A58(UnkPlayer* self) {
+    if (self->unk_0xD2D != 0 || self->unk_0x1244 == 0x34 || self->unk_0x1240 == 0x34) {
+        return TRUE;
+    }
+    return FALSE;
+}

@@ -159,6 +159,8 @@ struct JAISoundID {
     JAISoundID(u32 id) { mId = id; }
     JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
+    void operator=(const JAISoundID& other) { mId = other.mId; }
+
     operator u32() const { return mId; }
     bool isAnonymous() const { return mId == 0xFFFFFFFF; }
 
@@ -394,7 +396,7 @@ extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool rele
         }
     }
     fn_80087298(&self->mBlocks.mFreeBlocks, link);
-    ((JAUSeqDataBlock*)link->mObject)->mSoundID = id;
+    *(JAISoundID*)&((JAUSeqDataBlock*)link->mObject)->mSoundID = id;
     ((JAUSeqDataBlock*)link->mObject)->mLoadStatus = 1;
     fn_80086F58(&self->mBlocks.mLoadingBlocks, link);
     JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;

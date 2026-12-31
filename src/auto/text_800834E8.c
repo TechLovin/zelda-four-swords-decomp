@@ -783,6 +783,11 @@ s32 fn_800851BC(JKRSolidHeap* self, void* ptr, u32 size) {
     return -1;
 }
 
+s32 fn_800851EC(JKRSolidHeap* self, void* ptr) {
+    fn_800890B0(lbl_8045E770, ptr);
+    return -1;
+}
+
 s32 fn_8008521C(JKRSolidHeap* self) {
     s32 result;
     u32 totalSize;

@@ -37,3 +37,38 @@ u8 fn_802300EC(s32 index);
 s32 fn_80230AD4(s32 index);
 u8 fn_80236B50(s32 index);
 
+void fn_803D6AE8(UnkStruct_803D6AE8* self) {
+    s32 playerCount = 0;
+    s32 readyCount = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x241[i] = 0;
+        if (!fn_80236B50(i)) {
+            playerCount++;
+            if (fn_802300EC(i) == 1) {
+                self->unk_0x241[i] = 1;
+                readyCount++;
+            }
+        }
+    }
+
+    if (readyCount == playerCount) {
+        UnkStruct_8053AB10_24* camera;
+        s32 j;
+
+        for (j = 0; j < 4; j++) {
+            if (self->unk_0x241[j] != 0) {
+                fn_80230AD4(j);
+            }
+        }
+        camera = lbl_8053AB10->unk_0x24;
+        if (camera->unk_0x7F5 == 0) {
+            camera->unk_0x7F4 = 1;
+            camera->unk_0x7F8 = -1;
+            camera->unk_0x7F6 = 0;
+        }
+        lbl_8053AED0->unk_0xDC |= 0x10;
+        self->unk_0x230 = 2;
+    }
+}

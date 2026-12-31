@@ -35,6 +35,21 @@ BOOL fn_801EAC20(UnkStruct_801EAB0C* arg0, s32 index) {
     return result;
 }
 
+static inline u8 hasId(UnkStruct_801EAB0C* arg0, s32 id) {
+    u8 result = FALSE;
+    int i;
+
+    if (id >= 0) {
+        for (i = 0; i < 16; i++) {
+            if (arg0->unk_0x04[i] != 0 && arg0->unk_0x14[i] == id) {
+                result = TRUE;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
 void fn_801EAD68(UnkStruct_801EAB0C* arg0) {
     int i;
 

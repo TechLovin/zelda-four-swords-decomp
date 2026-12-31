@@ -16,7 +16,11 @@ extern const f32 lbl_8054360C;
 extern const f32 lbl_80543610;
 
 void fn_803DD8E8(UnkActor_803DD8E8* self) {
-    if (addClamped(&self->unk_0x78, lbl_8054360C, lbl_80543610)) {
+    f32 max = lbl_80543610;
+
+    self->unk_0x78 += lbl_8054360C;
+    if (self->unk_0x78 >= max) {
+        self->unk_0x78 = max;
         self->unk_0x7C = lbl_80543604;
         if (++self->unk_0x9A > 100) {
             self->mState = 7;
@@ -25,7 +29,9 @@ void fn_803DD8E8(UnkActor_803DD8E8* self) {
 }
 
 void fn_803DD93C(UnkActor_803DD8E8* self) {
-    if (addClamped(&self->unk_0x7C, lbl_8054360C, lbl_80543610)) {
+    self->unk_0x7C += 0.1f;
+    if (self->unk_0x7C >= 1.0f) {
+        self->unk_0x7C = 1.0f;
         self->mState = 6;
     }
 }

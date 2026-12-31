@@ -106,6 +106,14 @@ s32 fn_80028DA0(s32 *arg0) {
     return *arg0;
 }
 
+JASThread* fn_8002917C(JASThread* self, s32 priority, s32 messageCount, u32 stackSize) {
+    fn_8008552C(self, lbl_8053A2C0, stackSize, messageCount, priority);
+    self->vtable = lbl_80491898;
+    self->unk_0x84 = FALSE;
+    OSInitThreadQueue(&self->mThreadQueue);
+    return self;
+}
+
 extern s32 lbl_8053A300;
 extern s32 lbl_8053A2FC;
 extern s32 lbl_80539BC4;

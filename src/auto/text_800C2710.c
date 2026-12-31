@@ -1130,7 +1130,11 @@ typedef struct J3DVertexBuffer {
 
 typedef f32 Mtx33[3][3];
 
+#pragma cplusplus on
 typedef struct J3DMtxBuffer {
+    Mtx33* getNrmMtxPtr() const { return mpNrmMtxArr[1][mCurrentViewNo]; }
+    Mtx33* getBumpMtxPtr(int idx) const { return mpBumpMtxArr[1][idx][mCurrentViewNo]; }
+
     /* 0x00 */ u8 unk_0x00[0x14];
     /* 0x14 */ Mtx** mpDrawMtxArr[2];
     /* 0x1C */ Mtx33** mpNrmMtxArr[2];

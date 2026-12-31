@@ -355,6 +355,24 @@ s32 fn_80045D44(OSThread* thread);                       // OSResumeThread
 u8 fn_80429454(const char* fileName, u8 onMemory);       // THPPlayerOpen
 void* fn_8042E250(void* param);                          // calls fn_804285F4 on lbl_8053AE7C
 
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+
+extern VIRetraceCallback lbl_8053AE90; // OldVIPostCallback
+
+VIRetraceCallback fn_8004BA94(VIRetraceCallback callback); // VISetPostRetraceCallback
+u32 fn_8004D1EC(void);                                     // VIGetNextField
+s32 fn_8004ADC0(DVDCommandBlock* block);                   // DVDCancel
+void fn_804283B0(void* ptr);                               // frees the player's buffer
+u8 fn_80428630(void);                                      // sets the player up and starts opening the movie
+void fn_80428978(void);                                    // THPPlayerStop
+BOOL fn_80429400(void);                                    // THPPlayerClose
+void fn_80429748(void);                                    // THPPlayerQuit
+OSMessage fn_80429850(void);                               // PopUsedTextureSet
+void fn_804298C4(void);                                    // removes the audio mix callback
+void fn_8042E364(void);                                    // AudioDecodeThreadCancel
+void fn_8042E388(void);                                    // VideoDecodeThreadCancel
+void fn_8042E3AC(void);                                    // ReadThreadCancel
+
 /* Has the thread finished? */
 BOOL fn_80428448(void) {
     fn_80428858(&lbl_8052BEC0);

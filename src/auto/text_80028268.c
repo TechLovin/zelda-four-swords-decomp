@@ -23,23 +23,20 @@ struct JSUPtrList {
 extern "C" u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
 
 /* JSUTree<T>: a list of children and a link in the parent's list. */
-struct JSUTreeBase : public JSUPtrList, public JSUPtrLink {
-    JSUTreeBase* getFirstChild() { return static_cast<JSUTreeBase*>(mHead); }
-    JSUTreeBase* getLastChild() { return static_cast<JSUTreeBase*>(mTail); }
-    JSUTreeBase* getPrevChild() { return static_cast<JSUTreeBase*>(mPrev); }
-    JSUTreeBase* getNextChild() { return static_cast<JSUTreeBase*>(mNext); }
+struct JSUTree : public JSUPtrList, public JSUPtrLink {
+    JSUTree* getFirstChild() { return static_cast<JSUTree*>(mHead); }
+    JSUTree* getLastChild() { return static_cast<JSUTree*>(mTail); }
+    JSUTree* getPrevChild() { return static_cast<JSUTree*>(mPrev); }
+    JSUTree* getNextChild() { return static_cast<JSUTree*>(mNext); }
     void* getObject() { return mObject; }
-    u8 insertChild(JSUTreeBase* next, JSUTreeBase* child) { return fn_800870C8(this, next, child); }
+    u8 insertChild(JSUTree* next, JSUTree* child) { return fn_800870C8(this, next, child); }
 }; // size 0x1C
 #pragma cplusplus reset
 
 typedef struct JSUPtrLink JSUPtrLink;
 typedef struct JSUPtrList JSUPtrList;
-
-typedef struct JSUTree {
-    /* 0x00 */ JSUPtrList mList;
-    /* 0x0C */ JSUPtrLink mLink;
-} JSUTree; // size 0x1C
+typedef struct JSUTree JSUTree;
+typedef struct JSUTree JSUTreeBase;
 
 typedef struct JASHeap {
     /* 0x00 */ JSUTree mTree;

@@ -229,3 +229,7 @@ void fn_800BFEB4(void) {
 
 }
 
+void fn_800BFEC0(void) {
+
+}
+

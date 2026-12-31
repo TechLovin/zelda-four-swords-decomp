@@ -96,6 +96,10 @@ BOOL fn_802D75BC(UnkStruct_802D7544* self, s32 index) {
     return FALSE;
 }
 
+void fn_802D7790(void* self, s32 index, s32 flags) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131B8[index] &= flags ^ 0xFF;
+}
+
 void fn_802D77BC(void* self, s32 index, s32 flags) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131B8[index] |= flags;
 }

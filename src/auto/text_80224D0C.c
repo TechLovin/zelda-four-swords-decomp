@@ -11,7 +11,7 @@ struct UnkVec2_80226AE0 {
     f32 y;
 };
 
-struct UnkRectBase_80226AE0 {
+struct UnkRect_80226AE0 {
     f32 left;
     f32 top;
     f32 right;
@@ -38,8 +38,6 @@ struct UnkRectBase_80226AE0 {
         return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
     }
 };
-
-struct UnkRect_80226AE0 : public UnkRectBase_80226AE0 {};
 
 struct UnkStruct_802D6A9C {
     u8 unk_0x0[0xCC];

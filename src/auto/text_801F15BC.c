@@ -33,21 +33,7 @@ u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
 UnkStruct_804CB8B0* fn_8020D58C(void);
 u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes);
 
-static inline u8 UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes) {
-    return fn_8020D6AC(&self->mLists[self->unk_0x1], layer, pos, id, ignoredTypes);
-}
-
-static inline u8 checkTile(UnkPos* pos, s32 layer) {
-    return fn_802265DC(pos, layer, 0);
-}
-
-static inline u8 checkObjects(UnkPos* pos, s32 layer, s32 id) {
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
-
-    return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
-}
-
-BOOL fn_801F15BC(UnkStruct_801F15BC* self, s32 layer, UnkPos* pos) {
+static inline BOOL checkPos(UnkStruct_801F15BC* self, UnkPos* pos, int layer) {
     BOOL result = TRUE;
 
     if (!fn_802265DC(pos, layer, 0)) {
@@ -59,4 +45,8 @@ BOOL fn_801F15BC(UnkStruct_801F15BC* self, s32 layer, UnkPos* pos) {
         }
     }
     return result;
+}
+
+BOOL fn_801F15BC(UnkStruct_801F15BC* self, s32 layer, UnkPos* pos) {
+    return fn_802265DC(pos, layer, 0) || checkObjects(pos, layer, self->unk_0x198);
 }

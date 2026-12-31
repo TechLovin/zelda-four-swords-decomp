@@ -1752,6 +1752,11 @@ J2DTevStage* fn_800AED68(J2DTevBlock1* self, u32 index) {
     return &self->mTevStage[index];
 }
 
+void fn_800AED7C(J2DTevBlock1* __restrict self, u32 index, const J2DTevSwapModeInfo* __restrict info) {
+    self->mTevStage[index].mData[7] = (self->mTevStage[index].mData[7] & ~0x0C) | (info->mTexSel << 2);
+    self->mTevStage[index].mData[7] = (self->mTevStage[index].mData[7] & ~0x03) | info->mRasSel;
+}
+
 void fn_800AEDB4(J2DTevBlock1* self, u32 index, const J2DTevSwapModeTable* table) {
     self->mTevSwapModeTable[index].mIndex = table->mIndex;
 }

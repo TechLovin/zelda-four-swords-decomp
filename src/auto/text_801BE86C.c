@@ -54,10 +54,6 @@ static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) 
     return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);
 }
 
-static inline UnkActor_801BE86C* getActor(s32 id) {
-    return id >= 0 ? (UnkActor_801BE86C*)fn_801F666C(fn_801F856C(), id) : NULL;
-}
-
 static inline f32 getSin(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
@@ -124,32 +120,15 @@ void fn_801BE86C(UnkActor_801BE86C* self) {
     Vec3f_set(&pos, 10.0f * getSin(self->mAngle) + self->mPos.x, -15.0f + (6.0f * getCos(self->mAngle) + self->mPos.y), self->mPos.z);
     id = spawnActor('LNBM', self->mLayer, &pos, self->unk_0x198);
     if (id >= 0) {
-        UnkActor_801BE86C* actor = fn_801F666C(fn_801F856C(), id);
+        UnkActor_801BE86C* actor = (UnkActor_801BE86C*)fn_801F666C(fn_801F856C(), id);
 
         if (actor != NULL) {
-            Vec3f velocity;
-            Vec2f dir;
-            f32 lengthSq;
-            s16 angle;
             BOOL inFront = FALSE;
 
             if (pos.y >= -15.0f + self->mPos.y) {
                 inFront = TRUE;
             }
-            angle = self->mAngle;
-            actor->unk_0x94 = inFront;
-
-            Vec2f_set(&dir, 10.0f * getSin(angle), 6.0f * getCos(angle));
-            lengthSq = lengthSquared(dir.x, dir.y);
-            if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
-                lengthSq = invSqrt(lengthSquared(dir.x, dir.y));
-                dir.x *= lengthSq;
-                dir.y *= lengthSq;
-            }
-            dir.x *= 10.5f;
-            dir.y *= 10.5f;
-            Vec3f_set(&velocity, dir.x, dir.y, 0.0f);
-            Vec3f_copy(&actor->mVelocity, &velocity);
+            launch(actor, inFront, self->mAngle);
         }
     }
 }

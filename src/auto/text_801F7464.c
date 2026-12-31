@@ -27,18 +27,36 @@ static inline UnkObject* UnkObjectList_get(UnkObjectList* list, s32 index) {
     return list->unk_0x8[index];
 }
 
-#pragma use_lmw_stmw on
-s32 fn_801F7464(UnkObjectList* list, s32 arg1, s32 arg2) {
-    s32 count = list->unk_0x1008;
+static inline s32 UnkObjectList_findOther(UnkObjectList* list, s32 arg1, s32 arg2) {
+    s32 count = UnkObjectList_getCount(list);
     s32 result = -1;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        UnkObject* object = list->unk_0x8[i];
+        UnkObject* object = UnkObjectList_get(list, i);
 
         if (object != NULL && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && arg2 != object->unk_0x198 &&
             fn_801CC960(object)) {
-            result = list->unk_0x8[i]->unk_0x198;
+            result = UnkObjectList_get(list, i)->unk_0x198;
+            break;
+        }
+    }
+    return result;
+}
+
+#pragma exceptions on
+#pragma optimize_for_size on
+s32 fn_801F7464(UnkObjectList* list, s32 arg1, s32 arg2) {
+    s32 count = UnkObjectList_getCount(list);
+    s32 result = -1;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        UnkObject* object = UnkObjectList_get(list, i);
+
+        if (object != NULL && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && arg2 != object->unk_0x198 &&
+            fn_801CC960(object)) {
+            result = UnkObjectList_get(list, i)->unk_0x198;
             break;
         }
     }

@@ -614,10 +614,13 @@ public:
     /* 0x110 */ u8 mTextureNum;
     /* 0x111 */ u8 unk_0x111; // bit per texture allocated by the picture itself
     /* 0x112 */ TVec2S16 mTexCoord[4];
-    /* 0x122 */ u8 unk_0x122[0x148 - 0x122];
+    /* 0x122 */ u8 unk_0x122[0x144 - 0x122];
+    /* 0x144 */ JUTPalette* mPalette;
     /* 0x148 */ JUTColor mWhite;
     /* 0x14C */ JUTColor mBlack;
 };
+
+struct ResTLUT;
 
 extern "C" void fn_80092984(JUTTexture* self, s32 texMapID); /* JUTTexture::load */
 extern "C" void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutID); /* JUTTexture::storeTIMG */

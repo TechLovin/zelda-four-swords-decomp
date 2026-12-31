@@ -6487,7 +6487,7 @@ void fn_8005D2D8(s32 chan, GXColor color) {
 }
 
 void fn_8005D3C8(u8 nChans) {
-    __GXData->genMode = (__GXData->genMode & ~0x70) | ((nChans << 4) & 0x70);
+    SET_REG_FIELD(__GXData->genMode, 3, 4, nChans);
     GX_WRITE_XF_REG(9, nChans);
     __GXData->dirtyState |= 4;
 }
@@ -7935,6 +7935,35 @@ void fn_80063F80(TRKBuffer* buffer) {
     notify.instruction = instruction;
     notify.exceptionID = (u16)gTRKCPUState.exceptionID;
     fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
+}
+
+void TRKPostInterruptEvent(void) {
+    s32 eventType;
+    u32 instruction;
+    TRKEvent event;
+
+    if (gTRKState.inputActivated) {
+        gTRKState.inputActivated = FALSE;
+        return;
+    }
+
+    switch ((u16)gTRKCPUState.exceptionID) {
+    case PPC_EXCEPTION_PROGRAM:
+    case PPC_EXCEPTION_TRACE:
+        fn_80064DF0(&instruction, gTRKCPUState.pc);
+        if (instruction == TRK_SUPPORT_TRAP) {
+            eventType = NUBEVENT_Support;
+        } else {
+            eventType = NUBEVENT_Breakpoint;
+        }
+        break;
+    default:
+        eventType = NUBEVENT_Exception;
+        break;
+    }
+
+    fn_80060CA4(&event, eventType);
+    fn_80060CBC(&event);
 }
 
 s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {

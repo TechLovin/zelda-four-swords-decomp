@@ -6,6 +6,12 @@
 
 typedef struct JKRHeap JKRHeap;
 
+// JKRDvdRipper::EAllocDirection
+typedef enum EAllocDirection {
+    ALLOC_DIRECTION_FORWARD = 1,
+    ALLOC_DIRECTION_BACKWARD = 2
+} EAllocDirection;
+
 // mDoDvdThd_toMainRam_c: a DVD thread command that loads a file to main RAM
 typedef struct mDoDvdThd_toMainRam_c {
     /* 0x00 */ u8 unk_0x0[0x4];
@@ -29,23 +35,20 @@ s32 fn_80083A10(JKRHeap* heap, void* ptr); // JKRHeap::getSize
 }
 #pragma cplusplus reset
 
-BOOL fn_804018F0(mDoDvdThd_toMainRam_c* self) {
+#pragma cplusplus on
+extern "C" BOOL fn_804018F0(mDoDvdThd_toMainRam_c* self) {
     JKRHeap* heap;
-    s32 allocDirection;
 
-    if (self->mHeap != NULL) {
+    if (self->mHeap != 0) {
         heap = self->mHeap;
     } else {
         heap = lbl_8053ADF4;
     }
-    allocDirection = 2;
-    if (self->mMountDirection == 1) {
-        allocDirection = 1;
-    }
-    self->mData = fn_80080828(self->mEntryNumber, NULL, 1, 0, heap, allocDirection, 0, NULL, NULL);
-    if (self->mData != NULL) {
+    self->mData = fn_80080828(self->mEntryNumber, 0, 1, 0, heap, self->mMountDirection == 1 ? 1 : 2, 0, 0, 0);
+    if (self->mData != 0) {
         self->mDataSize = fn_80083A10(heap, self->mData);
     }
     self->mIsDone = TRUE;
-    return self->mData != NULL;
+    return self->mData != 0;
 }
+#pragma cplusplus reset

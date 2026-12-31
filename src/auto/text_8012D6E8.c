@@ -21,26 +21,15 @@ struct Vec3f {
 }; // size 0xC
 
 struct Vec2f {
-    Vec2f() {}
-    Vec2f(f32 newX, f32 newY) {
-        x = newX;
-        y = newY;
-    }
-
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
 }; // size 0x8
-
-inline f32 lerp(f32 ratio, f32 start, f32 end) {
-    return ratio * (end - start) + start;
-}
 
 struct UnkBox {
     void getCenter(Vec2f* center) const {
         center->x = 0.5f * (left - right) + right;
         center->y = 0.5f * (top - bottom) + bottom;
     }
-    Vec2f getCenter() const { return Vec2f(0.5f * (left - right) + right, 0.5f * (top - bottom) + bottom); }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;

@@ -2761,6 +2761,13 @@ extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
 extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
     GDWriteBPCmd((width - 1) | (height - 1) << 10 | format << 20 | lbl_80539DDC[texMap] << 24);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D1D24(u32 texMap, void* image) {
+    GDWriteBPCmd(((u32)image - 0x80000000) >> 5 | lbl_80539DE4[texMap] << 24);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

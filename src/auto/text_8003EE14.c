@@ -209,6 +209,31 @@ extern "C" JAISoundHandle* fn_8003F110(JAUSoundObject* self, JAISoundID id, u8 i
 }
 
 #pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F184(JAUSoundObject* self, JAISoundID id) {
+    if (!self->unk_0x0C) {
+        return 0;
+    }
+
+    JAISeMgr* seMgr = lbl_8053A29C;
+    JAISoundHandle* handle = fn_80026060(self, id);
+    if (handle != 0) {
+        (*handle)->updateLifeTime(1);
+    } else {
+        handle = fn_8003F4A8(self);
+        if (handle == 0) {
+            handle = fn_8003F3C8(self, id);
+        }
+        if (handle != 0) {
+            fn_80023750(seMgr, id, handle, self->mPosition);
+            if (handle->mSound != 0) {
+                (*handle)->setLifeTime(1);
+            }
+        }
+    }
+    return handle;
+}
+
+#pragma cplusplus on
 extern "C" JAISoundHandle* fn_8003F290(JAUSoundObject* self, JAISoundID id, u8 index) {
     if (!self->unk_0x0C) {
         return 0;

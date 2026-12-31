@@ -27,3 +27,23 @@ void fn_8022FE80(s32 index, s32 arg1, s32 arg2, u8 arg3, u8 arg4);
 u8 fn_80388EEC(s32 playerIdx);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 
+void fn_803706AC(UnkStruct_803706AC* self) {
+    fn_803703C8(self);
+    fn_8023077C();
+    fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+    if (fn_80388EEC(0)) {
+        if (self->unk_0x394 >= 4) {
+            if (self->unk_0x394 == 4) {
+                self->mState = 9;
+                self->unk_0x368 = 0x106;
+            } else {
+                self->mState = 10;
+                self->unk_0x368 = 0x104;
+            }
+            fn_80458FF0(lbl_8053AF80, 0x0100000B, 0, 0);
+        } else {
+            self->mState = 6;
+            self->unk_0x240 = 30;
+        }
+    }
+}

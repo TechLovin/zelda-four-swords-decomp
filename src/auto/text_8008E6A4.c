@@ -464,6 +464,22 @@ void fn_80092EF0(void) {
     lbl_8053A98C = 0;
 }
 
+void fn_80092EFC(void) {
+    JUTXfb* xfb = lbl_8053A998;
+
+    if (xfb == NULL) {
+        return;
+    }
+    lbl_8053A98C = 0;
+    if (xfb->mBufferNum == 1 && xfb->mSDrawingFlag == 1) {
+        xfb->mSDrawingFlag = 0;
+        if (JUTXfb_getDrawnXfb(xfb) != NULL) {
+            fn_8004D048(JUTXfb_getDrawnXfb(xfb));
+            fn_8004CF18();
+        }
+    }
+}
+
 void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode) {
     if (self->mRenderObj != NULL && mode->viTVmode != self->mRenderObj->viTVmode) {
         self->mSetBlack = TRUE;

@@ -20,13 +20,20 @@ typedef struct UnkStruct_8053AB10 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+#pragma cplusplus on
 static inline void GXColor_copy(GXColor* __restrict dst, const GXColor* __restrict src) {
     dst->r = src->r;
     dst->g = src->g;
     dst->b = src->b;
     dst->a = src->a;
 }
+#pragma cplusplus reset
 
-void fn_8013A884(GXColor* color) {
-    lbl_8053AB10->unk_0x2C->unk_0x04 = *color;
+void fn_8013A884(const GXColor* __restrict color) {
+    GXColor* __restrict dst = &lbl_8053AB10->unk_0x2C->unk_0x04;
+
+    dst->r = color->r;
+    dst->g = color->g;
+    dst->b = color->b;
+    dst->a = color->a;
 }

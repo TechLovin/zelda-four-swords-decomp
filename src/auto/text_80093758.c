@@ -45,6 +45,7 @@ struct JSUPtrList;
 extern "C" {
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
 void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate */
+bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link);    /* JSUPtrList::append */
 JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);     /* JSUPtrLink::~JSUPtrLink */
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);     /* JSUPtrList::~JSUPtrList */
 }

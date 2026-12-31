@@ -17,7 +17,7 @@ typedef struct SlotTable {
 } SlotTable;
 
 void fn_802049E0(SlotTable* table, SlotActor* actor) {
-    SlotPair* pair = &table->unk_0x4[actor->unk_0x34A];
+    SlotPair* pair = &table->unk_0x4[(u8)actor->unk_0x34A];
 
     if (pair->unk_0x0 == actor) {
         pair->unk_0x0 = NULL;

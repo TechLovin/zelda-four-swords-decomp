@@ -221,3 +221,7 @@ void fn_8003EC9C(BitSet256* self, u32 index) {
     self->mWords[index / 32] &= ~(1 << (index % 32));
 }
 
+BOOL fn_8003ECBC(const BitSet256* self, u32 index) {
+    return (self->mWords[index / 32] & (1 << (index % 32))) != 0;
+}
+

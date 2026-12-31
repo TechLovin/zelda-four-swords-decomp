@@ -338,6 +338,17 @@ void fn_80083968(void* self);                         /* JKRHeap::callAllDispose
 void fn_800841B8(void* self, void* begin, void* end); /* JKRHeap::dispose(begin, end) */
 void fn_800890B0(const char* fmt, ...);               /* JUTWarningConsole_f */
 
+extern u8 lbl_80498F48[];     /* JKRSolidHeap's vtable */
+extern JKRHeap* lbl_8053A8B0; /* sRootHeap */
+
+void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
+s32 fn_800839E4(JKRHeap* heap, void* ptr, u32 size);                                /* JKRHeap::resize */
+s32 fn_80083AD0(JKRHeap* heap, int alignment);                                      /* JKRHeap::getMaxAllocatableSize */
+
+JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag);
+void fn_80084C60(JKRSolidHeap* self);
+JKRSolidHeap* fn_80084CC0(JKRSolidHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag);
+s32 fn_80084D84(JKRSolidHeap* self);
 void fn_800850CC(JKRSolidHeap* self);
 void fn_8008512C(JKRSolidHeap* self);
 }

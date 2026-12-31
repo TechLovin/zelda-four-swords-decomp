@@ -3986,6 +3986,11 @@ extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, cons
     anm->mColorB = fn_800A64CC(data, data->mBOffset);
     anm->mColorA = fn_800A64CC(data, data->mAOffset);
 }
+
+extern "C" void fn_800CFE04(J3DAnmTransformKeyLoader* self, const J3DAnmTransformKeyData* data) {
+    fn_800CFE2C(self, self->mAnm, data);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

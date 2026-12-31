@@ -2,6 +2,36 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
+extern f32 lbl_80539D38[]; // __float_nan
+
+static inline int fpclassifyf(f32 x) {
+    switch (*(s32*)&x & 0x7F800000) {
+    case 0x7F800000:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_NAN;
+        } else {
+            return FP_INFINITE;
+        }
+        break;
+    case 0:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_SUBNORMAL;
+        } else {
+            return FP_ZERO;
+        }
+        break;
+    }
+    return FP_NORMAL;
+}
+
 typedef struct {
     f32 x;
     f32 y;

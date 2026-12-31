@@ -140,6 +140,89 @@ typedef struct J3DAnmVisibilityFullData {
     /* 0x14 */ u32 mValuesOffset;
 } J3DAnmVisibilityFullData;
 
+typedef struct J3DAnmTransformFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ f32* mScaleData;
+    /* 0x14 */ s16* mRotData;
+    /* 0x18 */ f32* mTransData;
+    /* 0x1C */ u8 unk_0x1C[0x6];
+    /* 0x22 */ u16 mTrackNum;
+    /* 0x24 */ void* mAnmTable;
+} J3DAnmTransformFull;
+
+typedef struct J3DAnmTransformFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u8 unk_0x0E[0x6];
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mScaleOffset;
+    /* 0x1C */ u32 mRotOffset;
+    /* 0x20 */ u32 mTransOffset;
+} J3DAnmTransformFullData;
+
+typedef struct J3DAnmColorFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ u8 unk_0x0C[0xC];
+    /* 0x18 */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
+    /* 0x20 */ JUTNameTab mUpdateMaterialName;
+    /* 0x30 */ u8* mColorR;
+    /* 0x34 */ u8* mColorG;
+    /* 0x38 */ u8* mColorB;
+    /* 0x3C */ u8* mColorA;
+    /* 0x40 */ void* mAnmTable;
+} J3DAnmColorFull;
+
+typedef struct J3DAnmColorFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0C */ s16 mFrameMax;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u32 mTableOffset;
+    /* 0x1C */ u32 mUpdateMaterialIDOffset;
+    /* 0x20 */ u32 mNameTabOffset;
+    /* 0x24 */ u32 mROffset;
+    /* 0x28 */ u32 mGOffset;
+    /* 0x2C */ u32 mBOffset;
+    /* 0x30 */ u32 mAOffset;
+} J3DAnmColorFullData;
+
+typedef struct J3DAnmTexPattern {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16* mTextureIndex;
+    /* 0x14 */ void* mAnmTable;
+    /* 0x18 */ u16 mUpdateMaterialNum;
+    /* 0x1A */ u16 unk_0x1A;
+    /* 0x1C */ u16* mUpdateMaterialID;
+    /* 0x20 */ JUTNameTab mUpdateMaterialName;
+} J3DAnmTexPattern;
+
+typedef struct J3DAnmTexPatternFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 unk_0x0C;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mTextureIndexOffset;
+    /* 0x18 */ u32 mUpdateMaterialIDOffset;
+    /* 0x1C */ u32 mNameTabOffset;
+} J3DAnmTexPatternFullData;
+
 typedef struct J3DTevStageInfo {
     /* 0x00 */ u8 mTevMode;
     /* 0x01 */ u8 mTevColorA;

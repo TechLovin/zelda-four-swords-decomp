@@ -214,6 +214,38 @@ u32 fn_80029050(const JKRArchive* archive, u16 id) {
     return fileEntry->dataSize;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80029084(void* arg) {
+    TLoadResInfo* info = (TLoadResInfo*)arg;
+    u32 readSize = fn_8007CF9C(info->mArchive, info->mBuffer, info->mBufferSize, info->mID);
+
+    if (info->mCallback != 0) {
+        info->mCallback(info->mCallbackArg);
+    }
+    if (readSize == 0) {
+        if (info->mMessageQueue != 0) {
+            fn_80042F1C(info->mMessageQueue, (OSMessage)-1, OS_MESSAGE_BLOCK);
+        }
+    } else {
+        if (info->mMessageQueue != 0) {
+            fn_80042F1C(info->mMessageQueue, (OSMessage)0, OS_MESSAGE_BLOCK);
+        }
+    }
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_80029120(JKRArchive* archive, u16 id, void* buffer, u32 bufferSize, LoadResCallback callback,
+                           void* callbackArg) {
+    TLoadResInfo info(archive, id, buffer, bufferSize);
+
+    info.mCallback = callback;
+    info.mCallbackArg = callbackArg;
+    return fn_80029300(fn_800282C0(), (void*)fn_80029084, &info, sizeof(info));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 JASThread* fn_8002917C(JASThread* self, s32 priority, s32 messageCount, u32 stackSize) {

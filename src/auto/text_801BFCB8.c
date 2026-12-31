@@ -15,3 +15,17 @@ extern const f32 lbl_8053ED30; // 1.0f
 extern const f32 lbl_8053ED3C; // 1.5f
 
 void fn_801CE4BC(UnkActor* self);
+
+void fn_801BFCB8(UnkActor* self) {
+    f32 speed = lbl_8053ED30;
+
+    switch (self->mState) {
+        case 1:
+        case 3:
+        case 4:
+            speed = lbl_8053ED3C;
+            break;
+    }
+    self->unk_0x2A0 = speed;
+    fn_801CE4BC(self);
+}

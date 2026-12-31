@@ -101,6 +101,10 @@ s32 fn_800AEEC8(void) {
     return 0;
 }
 
+s32 fn_800AEED0(void) {
+    return 0;
+}
+
 s32 fn_800AEED8(void) {
     return 0;
 }

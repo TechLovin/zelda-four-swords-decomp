@@ -708,8 +708,31 @@ void fn_800EC2AC(JPAEmitterManager* self, JPAResourceManager* resMgr, u8 resMgrI
     self->mResMgrs[resMgrID] = resMgr;
 }
 
+void fn_800EC2BC(JPAEmitterManager* self, u8 resMgrID) {
+    u8 i;
+
+    for (i = 0; i < self->mGroupNum; i++) {
+        JSUPtrLink* link = self->mUseLists[i].mHead;
+
+        while (link != NULL) {
+            JPABaseEmitter* emitter = (JPABaseEmitter*)link->mObject;
+            JSUPtrLink* next = link->mNext;
+
+            if (resMgrID == emitter->mResMgrID) {
+                fn_800EC240(self, emitter);
+            }
+            link = next;
+        }
+    }
+    self->mResMgrs[resMgrID] = NULL;
+}
+
 void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
+}
+
+void fn_800EC68C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    ptcl->mParticleScaleY = ptcl->mParticleScaleX;
 }
 
 JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {

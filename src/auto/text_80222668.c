@@ -25,3 +25,24 @@ typedef struct UnkActor {
 
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_80222730(UnkActor* self);
+
+void fn_80222668(UnkActor* self, s32 state) {
+    switch (state) {
+        case 3:
+            self->unk_0x250 = 120;
+            fn_801D22DC(&self->mAnim, self->unk_0x98, 0, 0);
+            break;
+        case 5:
+            fn_801D22DC(&self->mAnim, 27, 0, 0);
+            break;
+        case 6:
+            fn_80222730(self);
+            self->unk_0x2BC++;
+            break;
+        case 7:
+            fn_801D22DC(&self->mAnim, self->unk_0x98, 0, 0);
+            break;
+    }
+    self->mTimer = 0;
+    self->mState = state;
+}

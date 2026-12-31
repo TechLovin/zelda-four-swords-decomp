@@ -13,3 +13,7 @@ typedef struct UnkClass_8053AED0 {
 
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
+
+u8 fn_80196DF0(void) {
+    return lbl_80529DEC.unk_0x24F;
+}

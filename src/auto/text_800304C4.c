@@ -66,6 +66,10 @@ void fn_800306DC(JASDrumSet* self, s32 index, JASPerc* perc) {
     self->mPercs[index] = perc;
 }
 
+JASVeloRegion* fn_8003077C(JASPerc* self, s32 index) {
+    return &self->mVeloRegions[index];
+}
+
 void fn_800307BC(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = arg1;
 }

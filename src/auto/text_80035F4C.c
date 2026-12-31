@@ -747,6 +747,7 @@ ChannelMgrResult fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
         mgr->unk_0x38[i] = 0;
     }
+    return mgr;
 }
 
 void fn_80039368(TChannelMgr* mgr) {

@@ -1952,25 +1952,6 @@ extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
 }
 
 #pragma cplusplus on
-inline void JUTConsoleManager::removeConsole(JUTConsole* console) {
-    if (mActiveConsole == console) {
-        if (mConsoleList.mCount <= 1) {
-            mActiveConsole = 0;
-        } else {
-            mActiveConsole = console != (JUTConsole*)((u8*)mConsoleList.mEnd.mPrev - 0x18)
-                                 ? (JUTConsole*)((u8*)console->mListNode.mNext - 0x18)
-                                 : (JUTConsole*)((u8*)mConsoleList.mEnd.mNext - 0x18);
-        }
-    }
-    if (fn_80088FA0() == console) {
-        fn_80088F98(0);
-    }
-    if (fn_80088F90() == console) {
-        fn_80088F88(0);
-    }
-    fn_800879A0(&mConsoleList, TConsoleLinkList::Element_toNode(console));
-}
-
 extern "C" void fn_80088C54(JUTConsoleManager* self, JUTConsole* console) {
     if (self->mActiveConsole == console) {
         if (self->mConsoleList.mCount <= 1) {

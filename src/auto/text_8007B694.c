@@ -446,6 +446,17 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_8007E9A0(JKRDvdFile* self) {
+    self->mThis = self;
+    fn_80043530(&self->mMutex);
+    fn_80043530(&self->unk_0x34);
+    fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+    fn_80042EBC(&self->unk_0x9C, &self->unk_0xBC, 1);
+    self->mThread = NULL;
+    self->unk_0x50 = 0;
+    self->unk_0x58 = 0;
+}
+
 s32 fn_8007EB7C(JKRDvdFile* self, void* addr, s32 length, s32 offset) {
     s32 result;
 

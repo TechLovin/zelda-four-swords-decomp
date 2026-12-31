@@ -31,3 +31,13 @@ void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
+
+void fn_8011AF9C(Actor* self) {
+    fn_8010DF98(self);
+    self->unk_0x238 = self->unk_0x090 & 0xF;
+    self->unk_0x23C = (self->unk_0x090 >> 4) & 0xF;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_80539F18, 1);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C7D0);
+    fn_802D7440(fn_802D6A9C(), 0);
+}

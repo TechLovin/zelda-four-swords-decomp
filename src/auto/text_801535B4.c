@@ -187,6 +187,10 @@ void fn_80154614(UnkStruct_80154614* self, s32 arg1) {
     self->unk_0xB8 = arg1;
 }
 
+s32 fn_8015461C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4);
+}
+
 u8 fn_80154624(s32 index) {
     UnkStruct_802D6A9C* self = fn_802D6A9C();
 

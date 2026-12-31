@@ -85,6 +85,60 @@ void fn_80033058(JASRegisterParam* param) {
     }
 }
 
+void fn_80033098(JASRegisterParam* param, s32 index, u32 value) {
+    if (index < REGISTER_PARAM_MAX) {
+        if (index <= 2) {
+            param->mRegisters[index] = (u8)value;
+        } else {
+            param->mRegisters[index] = value;
+        }
+        return;
+    }
+
+    switch (index) {
+    case 0x20:
+        param->mRegisters[0] = (u8)(value >> 8);
+        param->mRegisters[1] = (u8)value;
+        break;
+    case 0x21:
+        param->mRegisters[4] = value >> 16;
+        param->mRegisters[5] = value;
+        break;
+    case 0x22:
+        param->mRegisters[4] &= 0xFF;
+        param->mRegisters[4] |= (value & 0xFF) << 8;
+        break;
+    case 0x23:
+        param->mRegisters[4] &= 0xFF00;
+        param->mRegisters[4] |= value & 0xFF;
+        break;
+    case 0x24:
+        param->mRegisters[5] &= 0xFF;
+        param->mRegisters[5] |= (value & 0xFF) << 8;
+        break;
+    case 0x25:
+        param->mRegisters[5] &= 0xFF00;
+        param->mRegisters[5] |= value & 0xFF;
+        break;
+    case 0x26:
+        param->mRegisters[6] = value >> 16;
+        param->mRegisters[7] = value;
+        break;
+    case 0x27:
+        param->mRegisters[8] = value >> 16;
+        param->mRegisters[9] = value;
+        break;
+    case 0x28:
+        param->mRegisters[10] = value >> 16;
+        param->mRegisters[11] = value;
+        break;
+    case 0x29:
+        param->mRegisters[12] = value >> 16;
+        param->mRegisters[13] = value;
+        break;
+    }
+}
+
 u32 fn_800331CC(JASRegisterParam* param, s32 index) {
     u32 value;
 

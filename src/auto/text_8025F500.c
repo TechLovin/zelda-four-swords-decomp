@@ -13,3 +13,10 @@ typedef struct UnkPlayer_8025F500 {
 static inline u8 isUnkD64Set(UnkPlayer_8025F500* player) {
     return player->unk_0xD64 == 1;
 }
+
+u8 fn_8025F500(UnkPlayer_8025F500* player) {
+    if (isUnkD64Set(player) == TRUE && player->unk_0xD68 >= 0) {
+        return TRUE;
+    }
+    return FALSE;
+}

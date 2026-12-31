@@ -632,7 +632,8 @@ public:
     /* 0x13C */ JUTColor mBlack;
     /* 0x140 */ s16 mMinWidth;
     /* 0x142 */ s16 mMinHeight;
-    /* 0x144 */ u8 unk_0x144[0x148 - 0x144];
+    /* 0x144 */ u8 unk_0x144;
+    /* 0x145 */ u8 unk_0x145[0x148 - 0x145];
 };
 
 class J2DWindowEx : public J2DWindow {

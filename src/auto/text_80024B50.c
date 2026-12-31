@@ -279,6 +279,23 @@ extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
     return seq;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle) {
+    JAISeq* seq = (JAISeq*)newSeq->mObject;
+    if (seq != 0) {
+        if (seq->mState != 6) {
+            fn_80086F58(&self->mSeqList, newSeq);
+            if (handle != 0) {
+                fn_80025490(seq, handle);
+            }
+            return 1;
+        }
+        JAISeq_delete(seq);
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma dont_inline on

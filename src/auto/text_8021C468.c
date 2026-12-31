@@ -56,3 +56,37 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053FD18;
 }
+
+void fn_8021C468(UnkEntry_8021C468* entries) {
+    Vec3f* pos;
+    UnkEntry_8021C468* entry;
+    s32 i;
+    Vec2f target;
+
+    for (i = 0, entry = entries; i < 4; i++, entry++) {
+        if (fn_8023F264(i)) {
+            pos = fn_8023E724(i);
+            if (fn_801C0FEC(fn_801C0D70(), pos, &target)) {
+                entry->unk_0x00 = 1;
+                entry->unk_0x01 = 0;
+                entry->mPlayer = i;
+                pos = fn_8023E724(entry->mPlayer);
+                entry->unk_0x08.x = pos->x;
+                entry->unk_0x08.y = pos->y;
+                entry->unk_0x10.x = target.x;
+                entry->unk_0x10.y = target.y;
+                pos = fn_8023E724(entry->mPlayer);
+                entry->unk_0x18.x = pos->x;
+                entry->unk_0x18.y = pos->y;
+                entry->unk_0x18.z = pos->z;
+                entry->unk_0x24.x = lbl_8053FCFC;
+                entry->unk_0x24.y = lbl_8053FCFC;
+                entry->unk_0x24.z = lbl_8053FCFC;
+                fn_8021C9C4(&entry->mAnim,
+                            fn_801F681C(atan2Angle(entry->unk_0x08.x - entry->unk_0x10.x, entry->unk_0x08.y - entry->unk_0x10.y)));
+                continue;
+            }
+        }
+        entry->unk_0x01 = 1;
+    }
+}

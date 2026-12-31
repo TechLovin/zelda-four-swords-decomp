@@ -22,7 +22,17 @@ typedef struct HandlerTable {
 
 /* JSystem's J2D code. The original is C++: its virtual calls and classes don't match as plain C. */
 #pragma cplusplus on
-typedef struct ResTIMG ResTIMG;
+typedef struct ResTIMG {
+    /* 0x00 */ u8 format;
+    /* 0x01 */ u8 alphaEnabled;
+    /* 0x02 */ u16 width;
+    /* 0x04 */ u16 height;
+    /* 0x06 */ u8 wrapS;
+    /* 0x07 */ u8 wrapT;
+    /* 0x08 */ u8 indexTexture;
+    /* 0x09 */ u8 colorFormat;
+    /* 0x0A */ u16 numColors;
+} ResTIMG;
 typedef struct JUTPalette JUTPalette;
 typedef struct JUTTexture JUTTexture;
 typedef struct JUTFont JUTFont;

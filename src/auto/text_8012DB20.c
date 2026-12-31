@@ -58,6 +58,58 @@ u8 fn_802D800C(void* self, s32 bit);
 }
 
 extern "C" void fn_8012DB20(UnkActor_8012DB20* self) {
+    switch (self->mState) {
+    case 2:
+        break;
+    case 0: {
+        s32 bit;
+
+        if (self->unk_vt3C() && !self->unk_vt34()) {
+            self->mState = 1;
+            break;
+        }
+
+        bit = self->unk_0x244;
+        if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
+            self->mTimer = self->mInterval;
+        }
+
+        self->mTimer++;
+        if (self->mTimer >= self->mInterval) {
+            s32 index;
+            u16 tile;
+
+            if (lbl_8053AAF8->unk_0x7F != 0) {
+                self->mTileIndex--;
+                if (self->mTileIndex < 0) {
+                    self->mTileIndex = 3;
+                }
+                if (lbl_8053AAF8->unk_0x7E != 0) {
+                    index = lbl_804650F8[self->mTileIndex];
+                } else {
+                    index = self->mTileIndex;
+                }
+            } else {
+                self->mTileIndex++;
+                if (self->mTileIndex >= 4) {
+                    self->mTileIndex = 0;
+                }
+                index = self->mTileIndex;
+            }
+            tile = lbl_8053CC30[index];
+            fn_802A381C(lbl_8053AC98, &self->mPos, self->mLayer, tile);
+            self->mTimer = 0;
+        }
+        break;
+    }
+    case 1:
+        if (!self->unk_vt3C()) {
+            self->mState = 0;
+        } else if (self->unk_vt34()) {
+            self->mState = 0;
+        }
+        break;
+    }
 }
 
 #pragma exceptions reset

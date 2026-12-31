@@ -4,18 +4,37 @@
 /* JSystem's JAudio code, written in C: the class layouts below are its members. */
 typedef struct JKRHeap JKRHeap;
 
-typedef struct JSUPtrLink {
-    /* 0x00 */ void* mObject;
-    /* 0x04 */ struct JSUPtrList* mList;
-    /* 0x08 */ struct JSUPtrLink* mPrev;
-    /* 0x0C */ struct JSUPtrLink* mNext;
-} JSUPtrLink; // size 0x10
+#pragma cplusplus on
+struct JSUPtrList;
 
-typedef struct JSUPtrList {
+struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ JSUPtrList* mList;
+    /* 0x08 */ JSUPtrLink* mPrev;
+    /* 0x0C */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JSUPtrList {
     /* 0x00 */ JSUPtrLink* mHead;
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;
-} JSUPtrList; // size 0xC
+}; // size 0xC
+
+extern "C" u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
+
+/* JSUTree<T>: a list of children and a link in the parent's list. */
+struct JSUTreeBase : public JSUPtrList, public JSUPtrLink {
+    JSUTreeBase* getFirstChild() { return static_cast<JSUTreeBase*>(mHead); }
+    JSUTreeBase* getLastChild() { return static_cast<JSUTreeBase*>(mTail); }
+    JSUTreeBase* getPrevChild() { return static_cast<JSUTreeBase*>(mPrev); }
+    JSUTreeBase* getNextChild() { return static_cast<JSUTreeBase*>(mNext); }
+    void* getObject() { return mObject; }
+    u8 insertChild(JSUTreeBase* next, JSUTreeBase* child) { return fn_800870C8(this, next, child); }
+}; // size 0x1C
+#pragma cplusplus reset
+
+typedef struct JSUPtrLink JSUPtrLink;
+typedef struct JSUPtrList JSUPtrList;
 
 typedef struct JSUTree {
     /* 0x00 */ JSUPtrList mList;

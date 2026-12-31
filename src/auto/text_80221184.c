@@ -33,3 +33,9 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053FE7C;
 }
+
+void fn_80221184(UnkActor* self) {
+    self->unk_0x98 = fn_801F681C(atan2Angle(self->unk_0x3C, self->unk_0x40) - 0x8000);
+    fn_801D22DC(&self->mAnim, self->unk_0x98 + 12, 0, 0);
+    fn_801F0E34(self, 0x400C2, 0);
+}

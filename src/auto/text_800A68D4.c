@@ -1233,6 +1233,29 @@ s32 fn_800AED24(void) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AEDD4(J2DTevBlock1* self, u32 index, J2DIndTevStage stage) {
+    self->mIndTevStage[index] = stage;
+}
+#pragma cplusplus reset
+
+J2DIndTevStage* fn_800AEDE8(J2DTevBlock1* self, u32 index) {
+    return &self->mIndTevStage[index];
+}
+
+#pragma cplusplus on
+extern "C" bool fn_800AEDFC(J2DTevBlock1* self, u32 index, const ResTIMG* img) {
+    return ((J2DTevBlock*)self)->insertTexture(index, img, 0);
+}
+#pragma cplusplus reset
+
+JUTTexture* fn_800AEE2C(J2DTevBlock1* self, u32 index) {
+    if (index >= 1) {
+        return NULL;
+    }
+    return self->mTexture[index];
+}
+
 JUTPalette* fn_800AEE4C(J2DTevBlock1* self, u32 index) {
     if (index >= 1) {
         return NULL;

@@ -44,8 +44,11 @@ static inline BOOL isNewRecord(UnkStruct_80215BCC* self, s32 index) {
     BOOL result = FALSE;
 
     if (self->entries[index].status.unk_0x0 && !fn_801ED7B0(&self->entries[index].status)) {
-        u8 best8 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65;
-        u8 best9 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64;
+        u8 best9;
+        u8 best8;
+
+        best8 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65;
+        best9 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64;
 
         if (best8 == 0 && best9 == 0) {
             result = TRUE;

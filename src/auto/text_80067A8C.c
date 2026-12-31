@@ -272,10 +272,10 @@ struct TControl {
 extern "C" u8 lbl_80498A10[]; /* TRenderingProcessor vtable */
 
 /* setMessageCode_inSequence_ */
-extern "C" bool fn_80078F4C(TControl* self, TProcessor* processor, u16 groupID, u16 index);
+extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index);
 
 /* entry of a message, NULL when there is none */
-static inline const char* TSequenceProcessor_getEntry(TSequenceProcessor* self, u16 groupID, u16 index) {
+static inline const char* TSequenceProcessor_getEntry(const TSequenceProcessor* self, u16 groupID, u16 index) {
     TControl* control;
 
     if (index >= 0xFF00) {
@@ -289,7 +289,7 @@ static inline const char* TSequenceProcessor_getEntry(TSequenceProcessor* self, 
 }
 
 /* the same for a message code: group ID << 16 | index */
-static inline const char* TSequenceProcessor_getEntry_code(TSequenceProcessor* self, u32 code) {
+static inline const char* TSequenceProcessor_getEntry_code(const TSequenceProcessor* self, u32 code) {
     return TSequenceProcessor_getEntry(self, code >> 16, code);
 }
 #pragma cplusplus reset
@@ -2043,6 +2043,23 @@ void fn_800766D8(s32 chan, s32 ret) {
             bootInfo->callback = NULL;
             callback(chan, ret);
         }
+    }
+    gba->ret = ret;
+}
+
+void fn_800767D4(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        *bootInfo->status = 0;
+    }
+    bootInfo->begin = 0;
+    if (bootInfo->callback != NULL) {
+        callback = bootInfo->callback;
+        bootInfo->callback = NULL;
+        callback(chan, ret);
     }
     gba->ret = ret;
 }

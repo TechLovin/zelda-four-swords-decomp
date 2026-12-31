@@ -46,13 +46,16 @@ void fn_8019CDE4(s32 index, s32 bit) {
 }
 
 BOOL fn_8019CE40(s32 index, s32 bit) {
+    u32 mask;
+
     if (index < 0 || index > 7) {
         return FALSE;
     }
     if (bit < 0 || bit > 3) {
         return FALSE;
     }
-    return (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & (1 << (index * 4 + bit))) != 0;
+    mask = 1 << (index * 4 + bit);
+    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
 }
 
 void fn_8019CEAC(void *arg0, s32 arg1) {

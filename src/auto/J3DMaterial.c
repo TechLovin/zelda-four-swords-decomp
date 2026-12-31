@@ -732,6 +732,18 @@ void fn_800BF9C4(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BF9C8(J3DMaterial* self) {
+    if ((~self->mDiffFlag & 0x80000000) == 0) {
+        self->mDiffFlag &= ~0x80000000;
+        self->mMaterialMode = self->mpOrigMaterial->mMaterialMode;
+        self->mInvalid = self->mpOrigMaterial->mInvalid;
+        self->mpMaterialAnm = NULL;
+        J3DMaterial_copy(self, self->mpOrigMaterial);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800BFAAC(J3DMaterial* self) {
     if ((self->mDiffFlag & 0xC0000000) == 0) {
         self->mDiffFlag |= 0x80000000;

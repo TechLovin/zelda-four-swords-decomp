@@ -77,6 +77,12 @@ typedef struct J3DAnmKeyLoader {
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];
 
+/* base class constructor, inlined in the derived loaders' */
+static inline J3DAnmKeyLoader* J3DAnmLoader_ct(J3DAnmKeyLoader* self) {
+    self->vtable = lbl_80499B10;
+    return self;
+}
+
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void* fn_800A649C(const void* base, u32 offset);
 void* fn_800A64E4(const void* base, u32 offset);
@@ -142,8 +148,44 @@ void fn_800A4870(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800A52A4(void** self) {
+    *self = lbl_80499B10;
+    *self = lbl_80499AFC;
+}
+#pragma cplusplus reset
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
+}
+
+void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data) {
+    anm->mTrackNum = data->mTrackNum;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mDecShift = data->mDecShift;
+    anm->mFrame = 0.0f;
+    anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
+    anm->mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->mTransData = fn_800A652C(data, data->mTransOffset);
+}
+
+void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data) {
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->unk_0x10 = data->unk_0x10;
+    anm->unk_0x12 = data->unk_0x12;
+    anm->unk_0x14 = data->unk_0x14;
+    anm->unk_0x16 = data->unk_0x16;
+    anm->mAnmTable = fn_800A649C(data, data->mTableOffset);
+    anm->mColorR = fn_800A6514(data, data->mROffset);
+    anm->mColorG = fn_800A6514(data, data->mGOffset);
+    anm->mColorB = fn_800A6514(data, data->mBOffset);
+    anm->mColorA = fn_800A6514(data, data->mAOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
 void fn_800A63F0(void) {

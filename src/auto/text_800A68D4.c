@@ -87,7 +87,9 @@ struct JUTTexture {
 };
 
 typedef struct J2DMaterial {
-    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x08 */ virtual ~J2DMaterial();
+
+    /* 0x04 */ u8 unk_0x04[0x10 - 0x04];
     /* 0x10 */ J2DGXColor mMatColor;
     /* 0x14 */ u8 unk_0x14[0x70 - 0x14];
     /* 0x70 */ J2DTevBlock* mTevBlock;

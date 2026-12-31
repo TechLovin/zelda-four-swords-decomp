@@ -363,6 +363,28 @@ JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSiz
     return self;
 }
 
+JKRAramBlock* fn_8007AC98(JKRAramBlock* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80498C00;
+        JSUPtrLink* prev = self->mBlockLink.mPrev;
+        JSUPtrList* list = self->mBlockLink.mList;
+        if (prev != NULL) {
+            ((JKRAramBlock*)prev->mObject)->mFreeSize += self->mSize + self->mFreeSize;
+            fn_80087298(list, &self->mBlockLink);
+        } else {
+            self->mFreeSize += self->mSize;
+            self->mSize = 0;
+        }
+        if (&self->mBlockLink != NULL) {
+            fn_80086E44(&self->mBlockLink, 0);
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag) {
     if (self != NULL) {
         self->vtbl = lbl_80498C10;

@@ -54,16 +54,20 @@ void fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086EDC(void* self, s16 flag);
 void fn_80086F44(JSUPtrList* self);
 
-static inline JSUPtrList* JSUList_ct(JSUPtrList* self) {
+static inline JSUPtrList* JSUPtrList_ct(JSUPtrList* self) {
     fn_80086F44(self);
     return self;
 }
 
-static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
-    JSUTree* tree = (JSUTree*)JSUList_ct(&self->mList);
+static inline JSUPtrList* JSUList_ct(JSUPtrList* self) {
+    JSUPtrList_ct(self);
+    return self;
+}
 
-    fn_80086E2C(&tree->mLink, owner);
-    return tree;
+static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
+    JSUList_ct(&self->mList);
+    fn_80086E2C(&self->mLink, owner);
+    return self;
 }
 
 static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap) {

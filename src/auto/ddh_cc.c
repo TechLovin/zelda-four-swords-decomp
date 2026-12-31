@@ -391,6 +391,11 @@ s32 ddh_cc_peek(void) {
     return poll;
 }
 
+s32 ddh_cc_pre_continue(void) {
+    fn_80070604();
+    return 0;
+}
+
 s32 ddh_cc_write(const u8* data, s32 size) {
     s32 written;
     s32 remaining = size;

@@ -117,3 +117,41 @@ extern const f32 lbl_8054205C;
 
 void fn_801F06F0(UnkActor_80337C88* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_80337C88(UnkActor_80337C88* self) {
+    const char* fileName;
+    s32 index;
+    s32 arg6;
+    s32 type;
+
+    if (self->unk_0x230 == 2) {
+        return;
+    }
+
+    type = self->unk_0x250;
+    fileName = lbl_80471D4C;
+    arg6 = 0;
+    if (lbl_80471CB8[type].fileType == 2) {
+        fileName = lbl_80471D38;
+    }
+
+    if (self->unk_0x230 == 0 || self->unk_0x230 == 3 || self->unk_0x230 == 4 || self->unk_0x230 == 1) {
+        index = lbl_80471CB8[type].baseIndex + lbl_80471BB8[type].unk_0x8[self->unk_0x248][self->unk_0x238];
+    } else {
+        index = lbl_80471CB8[type].baseIndex + lbl_80471BB8[type].unk_0xC[self->unk_0x248][self->unk_0x238];
+    }
+
+    if (type == 2) {
+        arg6 = 3;
+    }
+
+    fn_801F06F0(self, fileName, index, lbl_8054205C, lbl_8054205C, NULL, arg6);
+    switch (self->unk_0x250) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index, 0, 2, -1, 0, 0, 0);
+            break;
+    }
+}

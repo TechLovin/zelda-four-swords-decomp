@@ -27,12 +27,33 @@ typedef struct UnkStruct_8053AB10_30 {
     /* 0x28C */ f32 unk_0x28C;
 } UnkStruct_8053AB10_30;
 
+typedef struct UnkStruct_8053AB10_24 {
+    /* 0x000 */ u8 unk_0x000[0x7F4];
+    /* 0x7F4 */ u8 unk_0x7F4;
+    /* 0x7F5 */ u8 unk_0x7F5;
+    /* 0x7F6 */ u8 unk_0x7F6;
+    /* 0x7F8 */ s32 unk_0x7F8;
+    /* 0x7FC */ Vec3f unk_0x7FC;
+} UnkStruct_8053AB10_24;
+
 typedef struct UnkStruct_8053AB10 {
-    /* 0x00 */ u8 unk_0x00[0x30];
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
+    /* 0x28 */ u8 unk_0x28[0x8];
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
 } UnkStruct_8053AB10;
 
+typedef struct UnkRect_8017EB94 {
+    /* 0x0 */ f32 x0;
+    /* 0x4 */ f32 y0;
+    /* 0x8 */ f32 x1;
+    /* 0xC */ f32 y1;
+} UnkRect_8017EB94;
+
 extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_8053DD28;
+
+extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {

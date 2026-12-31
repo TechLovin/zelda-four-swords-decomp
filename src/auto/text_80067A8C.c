@@ -732,9 +732,19 @@ typedef struct EXIControl {
     } queue[3];
 } EXIControl;
 
+#define EXI_STATE_DMA 0x01
+#define EXI_STATE_IMM 0x02
+#define EXI_STATE_BUSY (EXI_STATE_DMA | EXI_STATE_IMM)
+#define EXI_STATE_SELECTED 0x04
+#define EXI_STATE_ATTACHED 0x08
 #define EXI_STATE_LOCKED 0x10
 
 extern EXIControl Ecb_804B97D8[3];
+
+BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback);
+BOOL EXISync(s32 chan);
+u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext);
+extern void* fn_800426A0(s16 interrupt); /* __OSGetInterruptHandler */
 
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);

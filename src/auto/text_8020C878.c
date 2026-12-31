@@ -60,12 +60,8 @@ public:
 
     // Whether the actor's box lies within the given box
     bool isInside(const TBox2& box) const {
-        f32 x0 = unk_0x080.x0 + mPos.x;
-        f32 y0 = unk_0x080.y0 + mPos.y;
-        f32 x1 = unk_0x080.x1 + mPos.x;
-        f32 y1 = unk_0x080.y1 + mPos.y;
-
-        return x0 >= box.x0 && y0 >= box.y0 && x1 < box.x1 && y1 < box.y1;
+        return box.contains(unk_0x080.x0 + mPos.x, unk_0x080.y0 + mPos.y, unk_0x080.x1 + mPos.x,
+                            unk_0x080.y1 + mPos.y);
     }
 
     /* 0x004 */ s32 mLayer;

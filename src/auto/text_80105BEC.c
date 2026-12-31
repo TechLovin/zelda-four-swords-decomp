@@ -95,3 +95,17 @@ static inline void UnkActor_80105BEC_reset(UnkActor_80105BEC* self) {
     self->unk_0x36C = 0;
     self->unk_0x370 = 0;
 }
+
+UnkActor_80105BEC* fn_80105BEC(UnkActor_80105BEC* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049CBE0;
+    self->unk_0x318 = -1;
+    self->unk_0x31C = -1;
+    UnkActor_80105BEC_reset(self);
+    fn_801D267C(self->unk_0x374);
+    self->unk_0x2F8 = 0;
+    self->unk_0x2FC = 0;
+    self->unk_0x300 = 0;
+    self->unk_0x304 = 0;
+    return self;
+}

@@ -38,7 +38,7 @@ u8 fn_80134CC8(UnkStruct_8053AAF8* arg0) {
     return 0;
 }
 
-void fn_80134D14(u8 arg0) {
-    lbl_8053AAF8->unk_0x88 = arg0;
+void fn_80134D14(void* arg0, u8 arg1) {
+    lbl_8053AAF8->unk_0x88 = arg1;
 }
 

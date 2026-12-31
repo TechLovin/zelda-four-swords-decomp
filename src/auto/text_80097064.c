@@ -2949,7 +2949,7 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* __restrict fil
     }
     return self->mAnm;
 }
-#pragma cplusplus reset
+
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }

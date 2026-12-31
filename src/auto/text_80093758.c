@@ -352,6 +352,16 @@ extern "C" void fn_80093C18(const TBox2& box, TColor color) {
 extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u8 lineWidth) {
     fn_80093D30(TBox2(x, y, x + width, y + height), color, lineWidth);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80093D30(const TBox2& box, TColor color, u8 lineWidth) {
+    J2DDefaultOrthoGraph graf;
+    graf.setColor(color);
+    fn_80094598(graf.getGraf(), lineWidth);
+    fn_800946C0(graf.getGraf(), box);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -363,6 +373,12 @@ extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u
 s32 fn_80093E14(void) {
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80093E1C(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 height) {
+    self->place(TBox2(x, y, x + width, y + height));
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 /* J2DGrafContext::scissor */
@@ -388,13 +404,17 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-    GXPosition3f32(box.i.x, box.i.y, 0.0f);
+    f32 x0 = box.i.x;
+    f32 y0 = box.i.y;
+    f32 x1 = box.f.x;
+    f32 y1 = box.f.y;
+    GXPosition3f32(x0, y0, 0.0f);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(box.f.x, box.i.y, 0.0f);
+    GXPosition3f32(x1, y0, 0.0f);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(box.f.x, box.f.y, 0.0f);
+    GXPosition3f32(x1, y1, 0.0f);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(box.i.x, box.f.y, 0.0f);
+    GXPosition3f32(x0, y1, 0.0f);
     GXColor1u32(self->mColorBR);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }

@@ -23,3 +23,18 @@ UnkList_8020D60C* fn_8020D60C(UnkList_8020D60C* self);
 extern UnkStruct_804CB8B0 lbl_804CB8B0;
 extern s8 lbl_8053AC68;
 
+#pragma exceptions on
+UnkStruct_804CB8B0* fn_8020D58C(void) {
+    if (!lbl_8053AC68) {
+        UnkList_8020D60C* lists = lbl_804CB8B0.mLists;
+
+        fn_80066FFC(lists, fn_8020D60C, NULL, sizeof(UnkList_8020D60C), 2);
+        lbl_804CB8B0.unk_0x0 = 0;
+        lbl_804CB8B0.unk_0x1 = 1;
+        lists[0].mCount = 0;
+        lbl_804CB8B0.mLists[1].mCount = 0;
+        lbl_8053AC68 = 1;
+    }
+    return &lbl_804CB8B0;
+}
+#pragma exceptions reset

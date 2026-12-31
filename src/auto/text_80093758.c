@@ -302,6 +302,12 @@ static inline void GXColor1u32(const u32 color) {
 }
 
 struct J2DBlend {
+    void set(u8 type, u8 srcFactor, u8 dstFactor) {
+        mType = type;
+        mSrcFactor = srcFactor;
+        mDstFactor = dstFactor;
+    }
+
     /* 0x00 */ u8 mType;
     /* 0x01 */ u8 mSrcFactor;
     /* 0x02 */ u8 mDstFactor;

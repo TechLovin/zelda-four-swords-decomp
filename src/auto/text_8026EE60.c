@@ -76,8 +76,7 @@ static inline u8 canPlaceBlock(UnkStruct_8026EE60* self) {
         Vec3f offset;
 
         Vec3f_copy(&pos, &self->mPos);
-        Vec3f_set(&offset, lbl_8046B998[self->mPlayer->mDirection].x, lbl_8046B998[self->mPlayer->mDirection].y,
-                  lbl_8046B998[self->mPlayer->mDirection].z);
+        getDirectionOffset(&offset, self->mPlayer->mDirection);
         Vec3f_add(&pos, &offset);
         return isFreeTile(&pos, self->mPlayer->mLayer);
     }
@@ -86,4 +85,21 @@ static inline u8 canPlaceBlock(UnkStruct_8026EE60* self) {
 
 static inline s32 createBlock(UnkPlayer* player, const Vec3f* pos, s32 direction) {
     return fn_801F9484(fn_801F856C(), 'BLCK', player->mLayer, pos, (direction & 3) << 2, -1, -1);
+}
+
+void fn_8026EE60(UnkStruct_8026EE60* self) {
+    self->unk_0xAC = 1;
+    if (canPlaceBlock(self)) {
+        Vec3f pos;
+        s32 id;
+
+        Vec3f_copy(&pos, &self->mPos);
+        pos.z = lbl_80540228;
+        id = createBlock(self->mPlayer, &pos, self->mPlayer->mDirection);
+        if (fn_8022461C(&pos, self->mPlayer->mLayer) != 0x50 && fn_801F666C(fn_801F856C(), id) != NULL) {
+            self->mPlayer->unk_0xD94 = id;
+        }
+    } else {
+        self->unk_0x38[self->mDirection] = 1;
+    }
 }

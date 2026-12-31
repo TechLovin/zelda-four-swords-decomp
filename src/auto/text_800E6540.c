@@ -589,6 +589,16 @@ JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self) {
     return self;
 }
 
+void* fn_800EBDC8(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_80086EDC(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
+
 JPABaseEmitter* fn_800EBE1C(JPAEmitterManager* self, const TVec3f* pos, u16 resID, u8 groupID, u8 resMgrID,
                             void* emitterCallBack, void* particleCallBack) {
     JPABaseEmitter* emitter;

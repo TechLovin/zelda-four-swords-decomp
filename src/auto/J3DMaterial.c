@@ -701,6 +701,13 @@ void fn_800BF628(void) {
 
 }
 
+void fn_800BF700(J3DMaterial* self) {
+    J3DShape* shape = self->mShape;
+
+    shape->mCurrentMtx.mMtxIdxRegA = self->mCurrentMtx.mMtxIdxRegA;
+    shape->mCurrentMtx.mMtxIdxRegB = self->mCurrentMtx.mMtxIdxRegB;
+}
+
 s32 fn_800BF9AC(void) {
     return 0;
 }

@@ -24,7 +24,7 @@ void* fn_80039940(PointerTable* table, u32 index) {
 }
 
 void fn_80039964(JASTrackPort* port) {
-    s32 i;
+    u32 i;
 
     for (i = 0; i < TRACK_PORT_MAX; i++) {
         port->mValues[i] = 0;

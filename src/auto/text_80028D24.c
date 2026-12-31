@@ -44,6 +44,10 @@ s32 fn_8002A1F8(void) {
     return lbl_80539BCC;
 }
 
+s32 fn_8002A200(void) {
+    return lbl_80539BCC * 0xA0;
+}
+
 s32 fn_8002A20C(void) {
     return lbl_80539BCC * 0x50;
 }

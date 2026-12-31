@@ -335,6 +335,10 @@ void fn_8008EEA4(JUTProcBar* self) {
     fn_800906EC(self);
 }
 
+void fn_80090EF0(JUTResFont* self) {
+    fn_800845A4(self->mpMemBlocks);
+}
+
 u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }

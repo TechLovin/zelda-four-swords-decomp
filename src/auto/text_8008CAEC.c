@@ -92,6 +92,25 @@ extern u8 lbl_8053A920;         /* JUTGamePad::mListInitialized */
 extern u8 lbl_8053A924[4];      /* JUTGamePad::mPadAssign */
 extern u32 lbl_8053A92C;        /* JUTGamePad::sAnalogMode */
 
+extern u32 lbl_80499480[4]; /* channel_mask */
+extern u32 lbl_8053A928;    /* JUTGamePad::sSuppressPadReset */
+
+typedef void (*LongPressCallback)(s32 port, struct JUTGamePadLongPress* longPress, void* arg);
+
+typedef struct JUTGamePadLongPress {
+    /* 0x00 */ JSUPtrLink mLink;
+    /* 0x10 */ u8 mValid;
+    /* 0x11 */ u8 unk_0x11;
+    /* 0x14 */ u32 mPattern;
+    /* 0x18 */ u32 mMaskPattern;
+    /* 0x1C */ u32 mThreshold;
+    /* 0x20 */ u8 unk_0x20[0x28];
+    /* 0x48 */ u8 unk_0x48[4];
+    /* 0x4C */ LongPressCallback mCallback;
+    /* 0x50 */ void* mCallbackArg;
+} JUTGamePadLongPress; // size 0x54
+
+BOOL fn_8004E4C0(u32 mask);                            /* PADRecalibrate */
 JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 flag); /* JKRDisposer::~JKRDisposer */
 JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);   /* JSUPtrLink::~JSUPtrLink */
 void fn_80086F44(JSUPtrList* self);                    /* JSUPtrList::initiate */

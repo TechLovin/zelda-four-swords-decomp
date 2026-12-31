@@ -8,3 +8,7 @@ typedef struct UnkStruct_804310BC {
     /* 0xEC */ u8 unk_0xEC;
 } UnkStruct_804310BC;
 
+void fn_804310BC(UnkStruct_804310BC* self) {
+    self->unk_0xE8 = 0;
+    self->unk_0xEC = 0;
+}

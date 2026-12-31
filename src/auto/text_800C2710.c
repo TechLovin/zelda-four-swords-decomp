@@ -2565,7 +2565,6 @@ J3DMaterialAnm* fn_800C774C(J3DMaterialAnm* self, s16 flag) {
 }
 
 extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
-void dtor_800C7918(void); /* J3DTevKColorAnm::~J3DTevKColorAnm */
 void fn_8003F648(void); /* PPCSync */
 void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */
 void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer);

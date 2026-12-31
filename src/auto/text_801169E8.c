@@ -67,10 +67,32 @@ void fn_801D1F14(AnimPlayer* anim, f32 value);
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801169E8(Actor* self) {
+    s32 i;
+
+    fn_8010DF98(self);
+    for (i = 0; i < 4; i++) {
+        self->unk_0x31C[i] = fn_804032E8('TIMG', lbl_8049D930[i]);
+    }
+    self->unk_0x32C = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80464A14);
+    self->mPos.z = lbl_8053C704;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053C6D0;
+    self->unk_0x11D = 0;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_80539F08, 1);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C6D0);
+    fn_801D2608((AnimPlayer*)self->anim2, lbl_80539F08, 1);
+    fn_801D22DC((AnimPlayer*)self->anim2, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim2, lbl_8053C6D0);
+    Vec3f_copy(&self->unk_0x308, &self->mPos);
 }
 #pragma cplusplus reset

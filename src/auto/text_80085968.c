@@ -1488,6 +1488,15 @@ void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
+void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height) {
+    self->mFrameBuffer = frameBuffer;
+    self->mFrameMemory = frameBuffer;
+    self->mFbWidth = width;
+    self->mFbHeight = height;
+    self->mStride = (width + 15) & ~15;
+    self->mFbSize = self->mStride * self->mFbHeight * 2;
+}
+
 void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }

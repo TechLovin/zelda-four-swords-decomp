@@ -62,21 +62,21 @@ void fn_801F06F0(UnkActor_801B6694* self, const char* fileName, s32 index, f32 s
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053EA98;
-    mtx[1][3] = lbl_8053EA98;
-    mtx[2][3] = lbl_8053EA98;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053EA98;
-    mtx[0][2] = lbl_8053EA98;
-    mtx[1][0] = lbl_8053EA98;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053EA98;
-    mtx[2][0] = lbl_8053EA98;
-    mtx[2][1] = lbl_8053EA98;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 

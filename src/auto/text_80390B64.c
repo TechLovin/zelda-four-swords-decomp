@@ -62,3 +62,30 @@ u8 fn_80390BA8(UnkStruct_80390B64* self) {
     }
     return 0xFF;
 }
+
+u32 fn_80390BDC(UnkStruct_80390B64* self) {
+    if (self->mState == 5) {
+        if (self->unk_0x4C->unk_0x150 != 0) {
+            self->unk_0x4C->unk_0x150--;
+        }
+        return self->unk_0x4C->unk_0x150;
+    }
+    if (self->mState == 8) {
+        if (self->unk_0x48->unk_0x150 != 0) {
+            self->unk_0x48->unk_0x150--;
+        }
+        return self->unk_0x48->unk_0x150;
+    }
+    return 0;
+}
+
+s32 fn_80390C38(UnkStruct_80390B64* self) {
+    if (self->mState == 5) {
+        return self->unk_0x4C->unk_0x148;
+    }
+    if (self->mState == 8) {
+        return self->unk_0x48->unk_0x148;
+    }
+    return -1;
+}
+

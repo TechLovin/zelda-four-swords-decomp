@@ -15,3 +15,10 @@ typedef struct UnkStruct_80241514 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
+s32 fn_80241514(UnkStruct_80241514* self, s32 arg1) {
+    self->unk_0xC18 = arg1;
+    if (lbl_8053AAF8->unk_0x7F == 0 && self->unk_0x464 < 60) {
+        self->unk_0x464 = 60;
+    }
+    return 1;
+}

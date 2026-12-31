@@ -6940,6 +6940,7 @@ static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pf
     return CARD_RESULT_NOFILE;
 }
 
+#pragma auto_inline off /* __CARDIsReadable and CARDOpen call __CARDAccess */
 s32 fn_80057494(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
     s32 result;
@@ -7071,10 +7072,10 @@ s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void fn_80057C48(s32 chan, s32 result) {
-    CARDFileInfo* fileInfo;
     CARDControl* card;
     CARDCallback callback;
     u16* fat;
+    CARDFileInfo* fileInfo;
     s32 length;
 
     card = &lbl_804B5BA0[chan];
@@ -7102,8 +7103,9 @@ void fn_80057C48(s32 chan, s32 result) {
         goto error;
     }
 
-    length = fileInfo->length < card->sectorSize ? fileInfo->length : card->sectorSize;
-    result = fn_800548A4(chan, card->sectorSize * (u32)fileInfo->iBlock, length, card->buffer, fn_80057C48);
+    result = fn_800548A4(chan, card->sectorSize * (u32)fileInfo->iBlock,
+                         (fileInfo->length < card->sectorSize) ? fileInfo->length : card->sectorSize, card->buffer,
+                         fn_80057C48);
     if (result < 0) {
         goto error;
     }
@@ -8047,6 +8049,44 @@ void fn_8005C600(u16 width, u16 height) {
     __GXData->cpDispStride = 0;
     SET_REG_FIELD(__GXData->cpDispStride, 10, 0, (u16)(width * 2) >> 5);
     SET_REG_FIELD(__GXData->cpDispStride, 8, 24, 0x4D);
+}
+
+extern void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles, u32* cmpTiles);
+void fn_8005C634(u16 width, u16 height, s32 format, u8 mipmap) {
+    u32 rowTiles;
+    u32 colTiles;
+    u32 cmpTiles;
+    u32 peTexFmt;
+
+    __GXData->cpTexZ = 0;
+    peTexFmt = format & 0xF;
+    if (format == GX_TF_Z16) {
+        peTexFmt = 0xB;
+    }
+
+    switch (format) {
+        case 0: // GX_TF_I4
+        case 1: // GX_TF_I8
+        case 2: // GX_TF_IA4
+        case 3: // GX_TF_IA8
+        case 0x26: // GX_CTF_YUVA8
+            SET_REG_FIELD(__GXData->cpTex, 2, 15, 3);
+            break;
+        default:
+            SET_REG_FIELD(__GXData->cpTex, 2, 15, 2);
+            break;
+    }
+
+    __GXData->cpTexZ = (format & 0x10) == 0x10;
+    __GXData->cpTex = (__GXData->cpTex & ~8) | (peTexFmt & 8);
+    peTexFmt &= 7;
+    fn_8005D618(format, width, height, &rowTiles, &colTiles, &cmpTiles);
+
+    __GXData->cpTexStride = 0;
+    SET_REG_FIELD(__GXData->cpTexStride, 10, 0, rowTiles * cmpTiles);
+    SET_REG_FIELD(__GXData->cpTexStride, 8, 24, 0x4D);
+    SET_REG_FIELD(__GXData->cpTex, 1, 9, mipmap);
+    SET_REG_FIELD(__GXData->cpTex, 3, 4, peTexFmt);
 }
 
 void fn_8005C764(s32 mode) {
@@ -10263,6 +10303,40 @@ s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
     }
     return error;
 }
+
+void fn_800658D8(u32 data, u32 start, u32* length) {
+    u16 interruptStatus;
+    u32 alignedStart;
+    u32 size;
+    u32 i;
+
+    if (start < 0x4000 || start + *length > 0x08000000) {
+        return;
+    }
+
+    alignedStart = start & ~0x1F;
+    size = *length + (start & 0x1F);
+    size = (size + 0x1F) & ~0x1F;
+
+    for (i = 0; i < size; i += 0x20) {
+        __dcbi((void*)i, data);
+    }
+
+    while (fn_8004FE1C() != 0) {
+    }
+
+    interruptStatus = fn_80050114();
+    fn_800500F4();
+    fn_8004FE58(1, data, alignedStart, size);
+
+    while (fn_80050114() == 0) {
+    }
+
+    if (interruptStatus == 0) {
+        fn_800500F4();
+    }
+}
+
 #pragma auto_inline reset
 s32 TRKInitializeTarget(void) {
     gTRKState.stopped = TRUE;

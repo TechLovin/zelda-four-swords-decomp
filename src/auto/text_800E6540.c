@@ -1599,9 +1599,11 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
 void fn_800EA400(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
     JPAChildShape* shape = work->mResource->mChildShape;
-    GXColor prm = shape->mData->mPrmClr;
-    GXColor env = shape->mData->mEnvClr;
+    GXColor prm;
+    GXColor env;
 
+    GXColor_copy(&prm, &shape->mData->mPrmClr);
+    GXColor_copy(&env, &shape->mData->mEnvClr);
     prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
     prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
     prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
@@ -1924,6 +1926,25 @@ void fn_800EC2BC(JPAEmitterManager* self, u8 resMgrID) {
         }
     }
     self->mResMgrs[resMgrID] = NULL;
+}
+
+void fn_800EC384(JPAEmitterManager* self) {
+    TVec3f dir;
+
+    TVec3f_set(&dir, 0.0f, self->mWorkData->mPosCamMtx[1][1], self->mWorkData->mPosCamMtx[2][1]);
+    TVec3f_normalize(&dir);
+    self->mWorkData->mYBBCamMtx[0][0] = 1.0f;
+    self->mWorkData->mYBBCamMtx[0][1] = 0.0f;
+    self->mWorkData->mYBBCamMtx[0][2] = 0.0f;
+    self->mWorkData->mYBBCamMtx[0][3] = self->mWorkData->mPosCamMtx[0][3];
+    self->mWorkData->mYBBCamMtx[1][0] = 0.0f;
+    self->mWorkData->mYBBCamMtx[1][1] = dir.y;
+    self->mWorkData->mYBBCamMtx[1][2] = -dir.z;
+    self->mWorkData->mYBBCamMtx[1][3] = self->mWorkData->mPosCamMtx[1][3];
+    self->mWorkData->mYBBCamMtx[2][0] = 0.0f;
+    self->mWorkData->mYBBCamMtx[2][1] = dir.z;
+    self->mWorkData->mYBBCamMtx[2][2] = dir.y;
+    self->mWorkData->mYBBCamMtx[2][3] = self->mWorkData->mPosCamMtx[2][3];
 }
 
 void fn_800EC4A8(JPAEmitterWorkData* work) {

@@ -115,6 +115,27 @@ void* fn_80033730(void* self, s16 flag) {
     return self;
 }
 
+/* JASSeqParser::conditionCheck: tests register 3 for the conditional commands */
+static inline u8 JASSeqParser_conditionCheck(void* self, JASTrack* track, s32 condition) {
+    u16 value = fn_80033984(self, track, 3);
+
+    switch (condition) {
+        case 0:
+            return TRUE;
+        case 1:
+            return value == 0;
+        case 2:
+            return value != 0;
+        case 3:
+            return value == 1;
+        case 4:
+            return value >= 0x8000;
+        case 5:
+            return value < 0x8000;
+    }
+    return FALSE;
+}
+
 s32 fn_80033BAC(s32 unused, u32* obj, u32* args) {
     u32 offset = args[1];
     void* child = fn_80036CA8(obj, args[0]);

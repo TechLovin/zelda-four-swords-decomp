@@ -5193,6 +5193,21 @@ void fn_8005B93C(u8 nTexGens) {
     __GXData->dirtyState |= 4;
 }
 
+void fn_8005D0FC(void) {
+    GX_WRITE_BP_REG(0x550003FF);
+    GX_WRITE_BP_REG(0x560003FF);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005D134(GXLightObj* obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2) {
+    obj->a[0] = a0;
+    obj->a[1] = a1;
+    obj->a[2] = a2;
+    obj->k[0] = k0;
+    obj->k[1] = k1;
+    obj->k[2] = k2;
+}
+
 void fn_8005D160(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }

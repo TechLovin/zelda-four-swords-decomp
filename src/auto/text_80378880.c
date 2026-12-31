@@ -33,15 +33,19 @@ s32 fn_801F78F4(void* manager, u32 name, s32 prevId); /* next actor id with that
 s32 fn_802BA9F0(void* actor);                         /* the 'FIRE' actor's index */
 s32 fn_802BA9F8(void* actor);                         /* the 'FIRE' actor's state */
 
+static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
+    rect->x1 += x;
+    rect->y1 += y;
+    rect->x2 += x;
+    rect->y2 += y;
+}
+
 static inline void UnkActor_getRect(const UnkActor_80378880* self, UnkRect* rect) {
     rect->x1 = self->unk_0x60.x1;
     rect->y1 = self->unk_0x60.y1;
     rect->x2 = self->unk_0x60.x2;
     rect->y2 = self->unk_0x60.y2;
-    rect->x1 += self->mPos.x;
-    rect->y1 += self->mPos.y;
-    rect->x2 += self->mPos.x;
-    rect->y2 += self->mPos.y;
+    UnkRect_move(rect, self->mPos.x, self->mPos.y);
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {

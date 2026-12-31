@@ -102,3 +102,21 @@ extern const f32 lbl_805433DC; /* 640.0f */
 void fn_8013B490(UnkStruct_8053AB10*);
 }
 
+extern "C" void fn_803B31AC(UnkStruct_803B31AC* self) {
+    if ((lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 1 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 2 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 3 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 4 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 5 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 6 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 7 && lbl_80529DEC.unk_0x11C == 1) ||
+        (lbl_80529DEC.unk_0x118 == 8 && lbl_80529DEC.unk_0x11C == 3) ||
+        (lbl_80529DEC.unk_0x118 == 10 && lbl_80529DEC.unk_0x11C == 2) ||
+        lbl_80529DEC.unk_0x237 == 8) {
+        return;
+    }
+    fn_8013B490(lbl_8053AB10);
+    self->mPicture->setAlpha(self->mAlpha);
+    self->mPicture->draw(lbl_805433C8, lbl_805433C8, lbl_805433D8, lbl_805433DC, false, false, false);
+}

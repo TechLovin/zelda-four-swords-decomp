@@ -86,6 +86,27 @@ JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);                        
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);                                // JSUPtrLink::~JSUPtrLink
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                                   // JSUPtrList::remove
 
+typedef struct JKRHeap JKRHeap;
+typedef void (*JKRADCommandCallback)(JKRADCommand* command);
+
+extern u8* lbl_8053A814;      // dmaBuf
+extern u8* lbl_8053A81C;      // dmaCurrent
+extern JKRHeap* lbl_8053A8A8; // sSystemHeap
+
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                             // operator new
+BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); // JKRAramPiece::orderSync
+
+#pragma cplusplus on
+extern "C" {
+JKRADCommand* fn_8007EEAC(JKRDvdFile* file, u32 address, s32 expandSwitch, JKRADCommandCallback callback, u32 offset,
+                          u32 maxSize, u32* returnSize);         // JKRDvdAramRipper::loadToAram_Async
+JKRADCommand* fn_8007EF58(JKRADCommand* command);                // JKRDvdAramRipper::callCommand_Async
+BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking);     // JKRDvdAramRipper::syncAram
+JKRADCommand* fn_8007F404(JKRADCommand* self);                   // JKRADCommand::JKRADCommand
+JKRADCommand* fn_8007F444(JKRADCommand* self, s16 shouldDelete); // JKRADCommand::~JKRADCommand
+}
+#pragma cplusplus reset
+
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 extern void dtor_80084580(void* ptr);
 void* fn_8007ED18(GlobalObject* object, s16 flag) {

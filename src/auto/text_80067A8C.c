@@ -4528,12 +4528,12 @@ extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, 
             break;
         case 'DAT1': {
             self->mResource->mData = block + 1;
-            u16 groupID = ((TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
+            u16 groupID = TResource_getGroupID(self->mResource);
             if (flags & 0x80) {
                 /* the new resource replaces the older ones of its group */
                 TResourceLinkList::iterator it = resources.begin();
                 while (&*it != self->mResource) {
-                    if (groupID != ((TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
+                    if (groupID != TResource_getGroupID(&*it)) {
                         ++it;
                     } else {
                         it = resources.Erase_destroy(&*it);

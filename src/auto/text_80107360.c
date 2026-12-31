@@ -62,9 +62,6 @@ static inline void setState(UnkActor_80107360* self, s32 state) {
     self->unk_0x284 = lbl_8053C2C0;
 }
 
-#pragma push
-#pragma optimization_level 1
-#pragma optimize_for_size on
 BOOL fn_80107360(UnkActor_80107360* self) {
     Vec3f pos;
 

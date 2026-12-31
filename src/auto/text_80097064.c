@@ -323,8 +323,8 @@ public:
     /* 0xC0 */ virtual void unkVirtual_0xC0();
     /* 0xC4 */ virtual bool insert(const ResTIMG* img, u8 index, f32 blend);
     /* 0xC8 */ virtual bool insert(const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend);
-    /* 0xCC */ virtual void unkVirtual_0xCC();
-    /* 0xD0 */ virtual void unkVirtual_0xD0();
+    /* 0xCC */ virtual bool insert(const char* name, u8 index, f32 blend);
+    /* 0xD0 */ virtual bool insert(const char* name, JUTPalette* palette, u8 index, f32 blend);
     /* 0xD4 */ virtual void unkVirtual_0xD4();
     /* 0xD8 */ virtual bool remove(u8 index);
     /* 0xDC */ virtual void unkVirtual_0xDC();

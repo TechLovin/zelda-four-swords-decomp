@@ -4015,6 +4015,11 @@ extern "C" void fn_800D5120(J3DColorBlock* self) {
     self->patchLight();
 }
 
+extern "C" void fn_800D5750(J3DColorBlock* self) {
+    self->patchMatColor();
+    self->patchLight();
+}
+
 /* J3DColorBlock::diff */
 extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
     if (flags & 1) {

@@ -355,6 +355,13 @@ extern "C" void fn_80096CD8(J2DPane* self, J2DAnmVisibilityFull* anm) {
         iter->setAnimationVF(anm);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096D60(J2DPane* self, J2DAnmVisibilityFull* anm) {
+    self->setAnimation(anm);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

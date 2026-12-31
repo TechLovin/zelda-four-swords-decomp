@@ -24,6 +24,24 @@ void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 void fn_802D8050(void* self, s32 arg1, u8 arg2, s8 arg3);
 
+UnkStruct_8018D9D4* fn_8018D9D4(UnkStruct_8018D9D4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A1E50;
+        fn_801EE434(self->unk_0x328);
+        fn_801EE434(self->unk_0x32C);
+        fn_801EE434(self->unk_0x330);
+        if (self->unk_0x26C == 0) {
+            fn_802D7440(fn_802D6A9C(), 1);
+            fn_8022ADCC();
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8018E890(void) {
 
 }

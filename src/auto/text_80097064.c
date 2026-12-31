@@ -216,6 +216,19 @@ void fn_8009DF9C(void) {
 
 }
 
+J2DTextBox* fn_8009DFA0(J2DTextBox* self) {
+    fn_800948E0(self);
+    self->vtable = lbl_80499888;
+    self->mFont = NULL;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = NULL;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+    fn_8009E6DC(self, NULL, NULL, 0, 2, 2);
+    return self;
+}
+
 void fn_8009E5B0(void) {
 
 }

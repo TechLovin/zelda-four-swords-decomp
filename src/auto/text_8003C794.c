@@ -1,6 +1,49 @@
 /* Functions from 0x8003C794 to 0x8003D264, found by decomp-toolkit. */
 #include "common.h"
 
+/* JAUStreamFileTable: a "bsft" block listing the stream file paths by offset */
+typedef struct UnkStreamFileTableData {
+    /* 0x0 */ u8 magic[4];
+    /* 0x4 */ s32 count;
+    /* 0x8 */ u32 offsets[1];
+} UnkStreamFileTableData;
+
+typedef struct UnkStreamFileTable {
+    /* 0x0 */ UnkStreamFileTableData* data;
+} UnkStreamFileTable;
+
+typedef struct UnkStreamFileMgr {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ UnkStreamFileTable table;
+} UnkStreamFileMgr;
+
+typedef struct UnkSoundID {
+    /* 0x0 */ u8 section;
+    /* 0x1 */ u8 group;
+    /* 0x2 */ u16 index;
+} UnkSoundID;
+
+typedef struct UnkAudienceParam {
+    /* 0x00 */ f32 unk_0x0;
+    /* 0x04 */ f32 unk_0x4;
+    /* 0x08 */ f32 unk_0x8;
+    /* 0x0C */ f32 unk_0xC;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ f32 unk_0x14;
+    /* 0x18 */ f32 unk_0x18;
+    /* 0x1C */ f32 unk_0x1C;
+    /* 0x20 */ f32 unk_0x20;
+    /* 0x24 */ f32 unk_0x24;
+    /* 0x28 */ f32 unk_0x28;
+    /* 0x2C */ u8 unk_0x2C[0xC];
+    /* 0x38 */ u32 unk_0x38;
+    /* 0x3C */ f32 unk_0x3C;
+    /* 0x40 */ f32 unk_0x40;
+    /* 0x44 */ f32 unk_0x44;
+    /* 0x48 */ f32 unk_0x48;
+    /* 0x4C */ f32 unk_0x4C;
+} UnkAudienceParam;
+
 /* JSystem's JAudio2. */
 typedef struct JASGenericMemPool {
     /* 0x00 */ u8 unk_0x0[0x10];

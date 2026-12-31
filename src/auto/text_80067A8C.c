@@ -2590,6 +2590,7 @@ TCResource* fn_80077134(TCResource* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off /* TProcessor, a separate file, calls it */
 extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID) {
     TResourceContainerEnumerator enumerator(*self);
 
@@ -2602,6 +2603,7 @@ extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID) {
     }
     return 0;
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 TResource* fn_8007722C(TCResource* self) {

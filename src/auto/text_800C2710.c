@@ -2004,7 +2004,8 @@ static inline void J3DTransformInfo_copy(J3DTransformInfo& __restrict dst, const
     dst.mScale.z = src.mScale.z;
     *(u32*)&dst.mRotation[0] = *(const u32*)&src.mRotation[0];
     dst.mRotation[2] = src.mRotation[2];
-    *(__vec2x32float__*)&dst.mTranslate.x = *(const __vec2x32float__*)&src.mTranslate.x;
+    dst.mTranslate.x = src.mTranslate.x;
+    dst.mTranslate.y = src.mTranslate.y;
     dst.mTranslate.z = src.mTranslate.z;
 }
 #pragma cplusplus reset
@@ -3602,14 +3603,15 @@ void* fn_800CA644(void* self, s16 flag) {
 extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no);
 extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
     J3DTexCoord coord[8];
-    u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+    u8 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
 
     for (u8 i = 0; i < texGenNum; i++) {
         coord[i] = fn_800CB194(self, idx, i);
     }
-    J3DCurrentMtx_setCurrentTexMtx(material->mCurrentMtx, coord[0].getTexGenMtx(), coord[1].getTexGenMtx(),
-                                   coord[2].getTexGenMtx(), coord[3].getTexGenMtx(), coord[4].getTexGenMtx(),
-                                   coord[5].getTexGenMtx(), coord[6].getTexGenMtx(), coord[7].getTexGenMtx());
+    material->mCurrentMtx[0] = coord[0].getTexGenMtx() << 6 | coord[1].getTexGenMtx() << 12 |
+                               coord[2].getTexGenMtx() << 18 | coord[3].getTexGenMtx() << 24;
+    material->mCurrentMtx[1] = coord[4].getTexGenMtx() | coord[5].getTexGenMtx() << 6 |
+                               coord[6].getTexGenMtx() << 12 | coord[7].getTexGenMtx() << 18;
 }
 #pragma cplusplus reset
 

@@ -142,6 +142,10 @@ void fn_800A4870(void) {
 
 }
 
+void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
+    fn_800A55E4(self, self->mAnm, data);
+}
+
 void fn_800A63F0(void) {
 
 }

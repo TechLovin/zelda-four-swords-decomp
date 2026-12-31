@@ -56,3 +56,65 @@ static inline int getEfbHeight(JUTVideo* video) {
 static inline s32 getFlag(u8 flags, s32 bit) {
     return (flags >> bit) & 1;
 }
+
+static inline BOOL isFlagSet(u8 flags, s32 bit) {
+    if (((flags >> bit) & 1) == 1) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 fn_80418B64(UnkStruct_80418B64* self) {
+    Vec3f screenPos;
+    u8 flags;
+
+    fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(0)), 0, 0, &screenPos);
+
+    if (fn_8023DE58(0) >= 8) {
+        self->unk_0x218 = 1;
+    } else if (screenPos.y < lbl_805439F0 * getEfbHeight(lbl_8053A980)) {
+        self->unk_0x218 = 0;
+    } else if (screenPos.y > lbl_805439F4 * getEfbHeight(lbl_8053A980)) {
+        self->unk_0x218 = 1;
+    }
+
+    if (self->unk_0x218) {
+        flags = lbl_8053AED0->unk_0xDC;
+        if (getFlag(flags, 0) == 1) {
+            if (getFlag(flags, 1) == 1) {
+                if (getFlag(flags, 2) == 1) {
+                    if (getFlag(flags, 3) == 1) {
+                        return 4;
+                    } else {
+                        return 3;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 2;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        flags = lbl_8053AED0->unk_0xDC;
+        if (getFlag(flags, 2) == 1) {
+            if (getFlag(flags, 3) == 1) {
+                if (getFlag(flags, 0) == 1) {
+                    if (getFlag(flags, 1) == 1) {
+                        return 4;
+                    } else {
+                        return 2;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 3;
+            }
+        } else {
+            return 1;
+        }
+    }
+}

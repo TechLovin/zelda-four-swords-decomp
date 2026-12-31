@@ -30,3 +30,12 @@ void fn_8027EDDC(UnkStruct_8027EDDC* self) {
     }
     self->unk_0x3FC++;
 }
+
+void fn_8027EE84(UnkStruct_8027EDDC* self) {
+    self->unk_0x3F8++;
+    if (self->unk_0x3F8 >= 16) {
+        self->unk_0x3F8 = 0;
+    }
+    self->unk_0x3F9 = self->unk_0x3F8 / 2;
+}
+

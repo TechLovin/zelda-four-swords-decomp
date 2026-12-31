@@ -283,6 +283,77 @@ public:
     /* 0x90 */ virtual void unkVirtual_0x90();
     /* 0x94 */ virtual void draw(const TBox2& box);
 };
+
+/* Slot and member names follow JSystem where the use is clear */
+class J2DTevBlock {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x94 */ virtual void unkVirtual_0x94();
+    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void* getTexture(u32 index);
+};
+
+class J2DMaterial {
+public:
+    /* 0x00 */ u8 unk_0x00[0x70];
+    /* 0x70 */ J2DTevBlock* mTevBlock;
+};
+
+class J2DWindowEx : public J2DDrawPane {
+public:
+    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+    /* 0xA8 */ virtual void unkVirtual_0xA8();
+    /* 0xAC */ virtual void unkVirtual_0xAC();
+    /* 0xB0 */ virtual void unkVirtual_0xB0();
+    /* 0xB4 */ virtual void unkVirtual_0xB4();
+    /* 0xB8 */ virtual void* getFrameTexture(u8 frame, u8 index);
+    /* 0xBC */ virtual void* getContentsTexture(u8 index);
+    /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
+    /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
+
+    /* 0x0DC */ u8 unk_0x0DC[0x148 - 0x0DC];
+    /* 0x148 */ J2DMaterial* mFrameMaterial[4];
+    /* 0x158 */ u8 unk_0x158[0x8];
+    /* 0x160 */ J2DMaterial* mContentsMaterial;
+};
 #pragma cplusplus reset
 
 extern void* lbl_80499888[]; /* J2DTextBox vtable */
@@ -536,7 +607,7 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* anm, const J3DAnmVisibilityFullData* data) {
+extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;
     anm->mFrame = 0.0f;

@@ -4423,16 +4423,6 @@ static inline void J3DFifoLoadIndx(u8 cmd, u16 index, u16 addr) {
     GXWGFifo.u16 = addr;
 }
 
-/* Loads a position matrix from the matrix array */
-void fn_800BA658(void* self, s32 slot, u16 index) {
-    J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));
-}
-
-/* Loads a 3x3 normal matrix from the matrix array */
-void fn_800BA67C(void* self, s32 slot, u16 index) {
-    J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
-}
-
 typedef struct J3DSys J3DSys;
 
 typedef struct GXTexObj {
@@ -4464,6 +4454,16 @@ void fn_800BB0B4(J3DSys* self); /* reinitTexture */
 void fn_800BB158(J3DSys* self); /* reinitTevStages */
 void fn_800BB460(J3DSys* self); /* reinitIndStages */
 void fn_800BB558(J3DSys* self); /* reinitPixelProc */
+
+/* Loads a position matrix from the matrix array */
+void fn_800BA658(void* self, s32 slot, u16 index) {
+    J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));
+}
+
+/* Loads a 3x3 normal matrix from the matrix array */
+void fn_800BA67C(void* self, s32 slot, u16 index) {
+    J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
+}
 
 void fn_800BB5EC(void) {
 

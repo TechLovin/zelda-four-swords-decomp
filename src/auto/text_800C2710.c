@@ -651,6 +651,13 @@ void fn_800CDFF8(J3DMtxCalc* self) {
     fn_800C8968(&lbl_8053A9EC->mTransformInfo);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const Mtx mtx) {
+    lbl_80536E24 = *scale;
+    fn_800468C4(mtx, lbl_80536DF4);
+}
+#pragma cplusplus reset
+
 s32 fn_800D3E50(void) {
     return 0x14F;
 }

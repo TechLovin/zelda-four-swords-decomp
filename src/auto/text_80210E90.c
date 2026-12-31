@@ -39,7 +39,7 @@ BOOL fn_80211000(UnkActor* self, const Vec3f* pos) {
         f32 dx = pos->x - self->mPos.x;
         f32 dy = pos->y - self->mPos.y;
 
-        if (dx * dx + dy * dy <= radius * radius) {
+        if (square(dx) + square(dy) <= square(radius)) {
             result = TRUE;
         }
     }

@@ -4602,6 +4602,23 @@ void fn_800D8A3C(J3DTevBlockPatched* self) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800D8AD0(J3DTevBlock16* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTevRegOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 3; i++) {
+        fn_800D2A98(i + 1, self->mTevColor[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        fn_800D2930(i, self->mTevKColor[i]);
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800D8D58(J3DTevBlock* self, u32 flags) {
     if ((flags >> 16) & 0xF) {
         self->diffTexNo();

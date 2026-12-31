@@ -479,3 +479,8 @@ BOOL fn_802DEBA0(void) {
     return FALSE;
 }
 
+u8 fn_802DCE5C(UnkStruct_8053AAF8_04_0C* self, s32* direction);
+u8 fn_802DEDFC(s32* direction) {
+    return fn_802DCE5C(lbl_8053AAF8->unk_0x04->unk_0x0C, direction);
+}
+

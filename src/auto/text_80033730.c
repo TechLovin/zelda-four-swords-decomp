@@ -178,6 +178,15 @@ s32 fn_800345FC(void* unused, JASTrack* track) {
     return 0;
 }
 
+s32 fn_80034638(void* unused, JASTrack* track, u32* args) {
+    u32 period = args[1];
+
+    track->unk_0x050 = args[0];
+    track->unk_0x054 = period;
+    track->unk_0x058 = period;
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

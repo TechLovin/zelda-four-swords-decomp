@@ -276,8 +276,9 @@ u32 fn_8003611C(JASSeqReader* reader) {
         if (i > 2) {
             return 0;
         }
+        value <<= 7;
         byte = JASSeqReader_readByte(reader);
-        value = (value << 7) | (byte & 0x7F);
+        value |= byte & 0x7F;
         if (!(byte & 0x80)) {
             break;
         }
@@ -401,6 +402,19 @@ void fn_8003750C(JASTrack* track, JASChannel* channel) {
     for (i = 0; i < 2; i++) {
         if (track->mOscData[i].mTable != NULL) {
             fn_8002AE34(channel, i, &track->mOscData[i]);
+        }
+    }
+}
+
+void fn_80037578(JASTrack* track) {
+    s32 i;
+
+    for (i = 0; i < TRACK_MOVE_PARAM_MAX; i++) {
+        MoveParam* param = &track->mMoveParams[i];
+
+        if (param->mTime != 0) {
+            param->mCurrent += (param->mTarget - param->mCurrent) / param->mTime;
+            param->mTime--;
         }
     }
 }

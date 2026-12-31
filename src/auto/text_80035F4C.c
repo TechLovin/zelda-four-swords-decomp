@@ -459,9 +459,9 @@ void fn_80037578(JASTrack* track) {
 
 void fn_80037804(JASTrack* track) {
     if (track->mParent == NULL) {
-        f32 dacRate = fn_8002A1F0();
+        f32 rate = 1.3333334f * (track->mTimebase * track->mTempo) / fn_8002A1F0();
 
-        track->unk_0x1DC = track->mTempoRate * (1.3333334f * (track->mTimebase * track->mTempo) / dacRate);
+        track->unk_0x1DC = track->mTempoRate * rate;
     } else {
         track->mTempo = track->mParent->mTempo;
         track->mTimebase = track->mParent->mTimebase;

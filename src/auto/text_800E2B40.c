@@ -348,7 +348,23 @@ typedef struct JFWDisplay {
     /* 0x14 */ u8 unk_0x14[8];
     /* 0x1C */ u16 mFrameRate;
     /* 0x20 */ u32 mTickRate;
+    /* 0x24 */ u8 mEnableAlpha;
+    /* 0x28 */ f32 mCombinationRatio;
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ u32 unk_0x30;
+    /* 0x34 */ s32 unk_0x34;
 } JFWDisplay; /* only the start is known */
+
+typedef struct GXRenderModeObj {
+    /* 0x0 */ s32 viTVmode;
+    /* 0x4 */ u16 fbWidth;
+    /* 0x6 */ u16 efbHeight;
+} GXRenderModeObj; /* only the start is known */
+
+typedef struct JUTVideo {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ GXRenderModeObj* mRenderMode;
+} JUTVideo; /* only the start is known */
 
 extern JSUPtrList lbl_80539BA0; /* JFWAlarm::sList */
 extern GXTexObj lbl_804BA5D4;   /* clear_z_tobj */

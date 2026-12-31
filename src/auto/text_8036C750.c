@@ -178,6 +178,7 @@ inline UnkActor::UnkActor() : UnkBase_8010E074(lbl_804AE088) {
     }
     fn_80458F9C(lbl_8053AF80, 60);
 }
+#pragma always_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

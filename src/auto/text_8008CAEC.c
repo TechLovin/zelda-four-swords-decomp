@@ -334,6 +334,26 @@ extern "C" void fn_8008CD0C(JUTFont* __restrict self, JUTColor color1, JUTColor 
     self->mColor3 = color2;
     self->mColor4 = color2;
 }
+
+#pragma cplusplus on
+extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, const char* string, u32 length,
+                           bool flag) {
+    f32 startX = x;
+
+    for (; length > 0; length--, string++) {
+        int chr = *(u8*)string;
+        if (self->isLeadByte(chr)) {
+            string++;
+            chr = (chr << 8) | *(u8*)string;
+            length--;
+        }
+        x += self->drawChar_scale(x, y, width, height, chr, flag);
+        flag = true;
+    }
+    return x - startX;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern u8 lbl_80499428[];
@@ -597,6 +617,7 @@ JUTGamePad* fn_8008E328(s32 port) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void fn_8008E364(u32 mask) {
     for (int i = 0; i < 4; i++) {
         if (!(lbl_8053A938 & lbl_80499480[i])) {
@@ -612,6 +633,7 @@ extern "C" void fn_8008E364(u32 mask) {
     }
     lbl_8053A938 = mask & 0xF0000000;
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {

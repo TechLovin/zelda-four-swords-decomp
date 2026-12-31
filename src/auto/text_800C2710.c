@@ -58,7 +58,8 @@ typedef struct J3DMaterialFactory {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ void* unk_0xC;
     /* 0x10 */ GXColor* mpMatColor;
-} J3DMaterialFactory;
+    /* 0x14 */ void* unk_0x14[0x1D];
+} J3DMaterialFactory; /* size = 0x88 */
 
 typedef struct J3DTevOrder {
     /* 0x0 */ u8 mTexCoord;

@@ -1110,6 +1110,12 @@ extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 heig
 }
 
 #pragma cplusplus on
+extern "C" JUTColor fn_800A1E38(const J2DWindow* self) {
+    return self->mWhite;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" JUTTexture* fn_800A1E44(const J2DWindow* self, u8 index) {
     if (index != 0) {
         return 0;

@@ -42,3 +42,7 @@ s32 fn_803A310C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x16C);
 }
 
+u8 fn_803A313C(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x1AA);
+}
+

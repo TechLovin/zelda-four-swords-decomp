@@ -735,6 +735,7 @@ struct TNodeLinkList {
 extern "C" u8 fn_8002C420(s32 (*callback)(void*), void* arg);
 extern "C" s32 fn_80039130(void* list);
 extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* list, TNodeLinkList::iterator pos, TLinkListNode* node);
+extern "C" void fn_800879A0(TNodeLinkList* list, TLinkListNode* node); /* TNodeLinkList::Remove */
 
 /* JSystem's JGadget::TLinkList<JASTrack, -0x248>; not a template, those are instantiated after the cplusplus reset */
 struct TTrackLinkList : public TNodeLinkList {

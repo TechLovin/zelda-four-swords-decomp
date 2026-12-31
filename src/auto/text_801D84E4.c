@@ -71,3 +71,20 @@ static inline void requestUnk178(UnkStruct_8053AB10_24* camera) {
         camera->unk_0x178 = 1;
     }
 }
+
+void fn_801D84E4(UnkStruct_801D84E4* self) {
+    switch (self->unk_0x248) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+    case 3:
+        startFade(lbl_8053AB10->unk_0x30, lbl_8053F1E0);
+        requestUnk7F8(lbl_8053AB10->unk_0x24, 4, &self->mPos);
+        break;
+    default:
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        requestUnk178(lbl_8053AB10->unk_0x24);
+        break;
+    }
+}

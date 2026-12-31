@@ -3,6 +3,8 @@
 
 /* JSystem's JAudio2: JAISeqMgr (names inferred from JAudio2). */
 #pragma cplusplus on
+struct JAISeqDataMgr;
+
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
     /* 0x04 */ struct JSUPtrList* mList;

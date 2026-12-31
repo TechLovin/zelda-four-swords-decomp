@@ -112,3 +112,40 @@ void fn_8007B490(u32 request) {
     }
 }
 
+JKRAMCommand* fn_8007B538(JKRAMCommand* self) {
+    fn_80086E2C(&self->mPieceLink, self);
+    fn_80086E2C(&self->unk_0x30, self);
+    fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+    self->mCallback = NULL;
+    self->unk_0x5C = NULL;
+    self->unk_0x60 = 0;
+    self->unk_0x8C = NULL;
+    self->unk_0x90 = NULL;
+    self->unk_0x94 = NULL;
+    return self;
+}
+
+JKRAMCommand* fn_8007B5A8(JKRAMCommand* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self->unk_0x8C != NULL) {
+            dtor_80084580(self->unk_0x8C);
+        }
+        if (self->unk_0x90 != NULL) {
+            dtor_80084580(self->unk_0x90);
+        }
+        if (self->unk_0x94 != NULL) {
+            fn_800838F4(self->unk_0x94, NULL);
+        }
+        if (&self->unk_0x30 != NULL) {
+            fn_80086E44(&self->unk_0x30, 0);
+        }
+        if (&self->mPieceLink != NULL) {
+            fn_80086E44(&self->mPieceLink, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

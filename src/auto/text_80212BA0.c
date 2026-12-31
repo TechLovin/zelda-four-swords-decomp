@@ -23,3 +23,9 @@ void fn_80212BA0(UnkList* self, s32 value) {
         self->mCount--;
     }
 }
+
+void fn_80212BFC(UnkList* self, s32 value) {
+    self->mEntries[self->mCount] = value;
+    self->mCount++;
+}
+

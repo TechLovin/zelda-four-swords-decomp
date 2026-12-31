@@ -1559,6 +1559,15 @@ typedef struct TRKFramingState {
 
 extern TRKFramingState lbl_804B8078; // gTRKFramingState
 extern s32 fn_80061A3C(void);        // TRKTestForPacket
+extern s32 fn_80065E40(void);        // TRKPollUART
+extern s32 fn_80065E04(void* bytes, u32 length); // TRKReadUARTN
+extern s32 fn_80061684(TRKBuffer* buffer, u32 position); // TRKSetBufferPosition
+
+// Start of every packet (name inferred)
+typedef struct TRKPacketHeader {
+    /* 0x00 */ u32 length; // of the whole packet, header included
+    /* 0x04 */ u8 unk_0x04[0x3C];
+} TRKPacketHeader; // size 0x40
 
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
 typedef s32 UARTError;
@@ -5340,6 +5349,30 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
         lbl_8053A5D8 |= PAD_CHAN0_BIT >> lbl_80539C7C;
     }
     DoReset();
+}
+
+void fn_8004E270(s32 chan, u32 type) {
+    u32 error;
+    u32 chanBit;
+
+    chanBit = PAD_CHAN0_BIT >> chan;
+    if (!(lbl_8053A5CC & chanBit)) {
+        return;
+    }
+
+    error = type & 0xFF;
+    type &= ~0xFF;
+
+    lbl_8053A5D8 &= ~chanBit;
+    lbl_8053A5DC &= ~chanBit;
+
+    if (!(error & 0xF) && (type & SI_GC_WIRELESS) && (type & SI_WIRELESS_FIX_ID) &&
+        (type & SI_WIRELESS_RECEIVED) && !(type & SI_WIRELESS_IR) &&
+        !(type & SI_WIRELESS_CONT_MASK) && !(type & SI_WIRELESS_LITE)) {
+        SITransfer(chan, &lbl_80539C90, 1, &lbl_804B5B60[chan], 10, fn_8004DDA0, 0);
+    } else {
+        PADDisable(chan);
+    }
 }
 
 extern u32 lbl_8053A5D4; /* RecalibrateBits */

@@ -76,3 +76,22 @@ BOOL fn_8025190C(Player* player, u8 arg1) {
 u8 fn_8025196C(Player* player, int index) {
     return player->unk_0xBF0->unk_0x48[index];
 }
+
+BOOL fn_8025197C(Player* player, u8 arg1) {
+    int i;
+    UnkBF0* temp = player->unk_0xBF0;
+
+    for (i = 0; i < 8; i++) {
+        if (arg1 == 0 && i >= 4) {
+            return FALSE;
+        }
+        if (temp->unk_0xB4 == 1 && (i == 2 || i == 4 || i == 5)) {
+            continue;
+        }
+        if (temp->unk_0x48[i] == 1) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+

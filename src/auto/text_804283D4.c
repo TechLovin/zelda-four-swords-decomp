@@ -1,6 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct QueueEntry {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
+} QueueEntry;
+typedef struct Queue {
+    /* 0x000 */ QueueEntry entries[32];
+} Queue;
+
 
 typedef void* OSMessage;
 
@@ -346,5 +354,11 @@ void fn_8042E6C0(void) {
 void fn_8042B054(void* arg0);
 void fn_8042E734(void) {
     fn_8042B054(lbl_8053AE7C);
+}
+
+static Queue lbl_80529DEC;
+void fn_8042E780(Queue* queue);
+void fn_8042E758(void) {
+    fn_8042E780(&lbl_80529DEC);
 }
 

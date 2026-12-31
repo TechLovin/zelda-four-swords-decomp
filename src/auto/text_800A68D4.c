@@ -2418,6 +2418,15 @@ extern "C" u8 fn_800B139C(J2DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" J2DIndTexOrder fn_800B13CC(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DIndTexOrder defaultOrder;
+
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return J2DIndTexOrder(factory->mpIndInitData[idx].mIndTexOrder[no]);
+    }
+    return defaultOrder;
+}
+
 extern "C" J2DAlphaComp fn_800B16D4(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

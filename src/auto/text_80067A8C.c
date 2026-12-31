@@ -165,6 +165,10 @@ void fn_80078AA8(void) {
 
 }
 
+s32 fn_80079034(void) {
+    return 1;
+}
+
 void fn_8007903C(void) {
 
 }

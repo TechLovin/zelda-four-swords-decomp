@@ -136,6 +136,14 @@ void fn_8037B78C(UnkStruct_8037B488* arg0) {
     }
 }
 
+void fn_8037B7BC(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x234 = arg0->unk_0x23C;
+        arg0->unk_0x238++;
+        arg0->unk_0x238 &= 1;
+    }
+}
+
 void fn_8037B7EC(UnkStruct_802AC09C* arg0) {
     arg0->unk_0x238 = 0;
 }

@@ -48,3 +48,28 @@ BOOL fn_80402628(UnkPane* self, s16 duration, u8 startAlpha, u8 endAlpha);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_8042EC7C(UnkStruct_8042EB24* self) {
+    if (self->unk_0x12 != 0) {
+        self->mTimer++;
+        if (self->mTimer < 8) {
+            s32 remaining = 8 - self->mTimer;
+
+            fn_80402E08(self->unk_0x08, 0.0f, -500.0f * (f32)(remaining * remaining) / 64.0f + 26.0f);
+            fn_80402628(self->unk_0x0C, 8, 0, self->unk_0x0C->mAlpha);
+        } else {
+            s32 remaining = 11 - self->mTimer;
+
+            fn_80402E08(self->unk_0x08, 0.0f, 26.0f * (f32)(remaining * remaining) / 9.0f);
+            self->unk_0x0C->mPane->setAlpha(self->unk_0x0C->mAlpha);
+            if (self->mTimer >= 11) {
+                self->unk_0x08->unk_0x20[1] = 0;
+                self->unk_0x0C->unk_0x20[3] = 0;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

@@ -21,3 +21,7 @@ void fn_80249070(UnkActor* self) {
     }
 }
 
+void fn_8024909C(UnkActor* self) {
+    self->unk_0x121F = 1;
+}
+

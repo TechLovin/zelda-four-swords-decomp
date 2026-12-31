@@ -21,3 +21,7 @@ void fn_800BECFC(void) {
 
 }
 
+void fn_800BF420(void) {
+
+}
+

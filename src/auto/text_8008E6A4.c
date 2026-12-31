@@ -303,8 +303,8 @@ inline JUTXfb::JUTXfb(void* heap, s32 bufferNum) {
     JUTXfb_clearIndex(this);
     mSDrawingFlag = 99;
 
-    u16 width = JUTVideo_getFbWidth(lbl_8053A980);
     u16 efbHeight = JUTVideo_getEfbHeight(lbl_8053A980);
+    u16 width = JUTVideo_getFbWidth(lbl_8053A980);
     u16 xfbHeight = JUTVideo_getXfbHeight(lbl_8053A980);
     f32 yScale = fn_8005C870(efbHeight, xfbHeight);
     u16 lines = fn_8005C7E0(efbHeight, yScale);
@@ -770,6 +770,17 @@ void fn_80092748(JUTTexture* self) {
         self->mAttachedPalette = self->mEmbPalette;
         fn_80092888(self, self->mAttachedPalette->mTlutName);
     }
+}
+
+void fn_80092798(JUTTexture* self) {
+    u8 mipmap = self->mTexInfo->mipmapEnabled != 0;
+    const u8* image = (const u8*)self->mTexInfo + (self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20);
+
+    fn_8005D6E0(self->mTexObj, image, self->mTexInfo->width, self->mTexInfo->height, self->mTexInfo->format,
+                self->mWrapS, self->mWrapT, mipmap);
+    fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD * 0.125f, self->mMaxLOD * 0.125f,
+                self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
+                self->mTexInfo->maxAnisotropy);
 }
 
 JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {

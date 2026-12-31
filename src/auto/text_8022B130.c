@@ -38,6 +38,12 @@ u8 fn_8022B160(void) {
     return lbl_8053AC90->unk_0x6F;
 }
 
+void fn_8022B17C(void) {
+    if (lbl_8053AC90 != NULL) {
+        lbl_8053AC90->unk_0x6F = 0;
+    }
+}
+
 void fn_8022B194(void) {
     if (lbl_8053AC90 != NULL) {
         lbl_8053AC90->unk_0x6F = 1;

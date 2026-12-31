@@ -51,3 +51,33 @@ extern const f32 lbl_80542494; /* 8.0f */
 extern const f32 lbl_8054249C; /* 5.0f */
 extern const f32 lbl_805424A8; /* 32.0f */
 extern const f32 lbl_805424C8; /* -8.0f */
+
+void fn_80349628(UnkActor* self) {
+    self->unk_0x108 = 8;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_80542484;
+    self->unk_0x298.x = self->unk_0x298.y = self->unk_0x298.z = lbl_80542484;
+    self->unk_0x268.x = self->unk_0x268.y = self->unk_0x268.z = lbl_80542484;
+    self->unk_0x274.x = self->unk_0x274.y = self->unk_0x274.z = lbl_80542484;
+    self->unk_0x280.x = self->unk_0x280.y = self->unk_0x280.z = lbl_80542484;
+    self->unk_0x28C.x = self->unk_0x28C.y = self->unk_0x28C.z = lbl_80542484;
+    self->unk_0x258 = lbl_8054249C;
+    self->unk_0x25C = lbl_805424A8;
+    self->unk_0x248 = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x234 = 120;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = -1;
+    self->unk_0x24C = self->unk_0x250 = -1;
+    self->unk_0x262 = 0;
+    self->unk_0x263 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x265 = 0;
+    self->unk_0x060.left = lbl_805424C8;
+    self->unk_0x060.top = lbl_805424C8;
+    self->unk_0x060.right = lbl_80542494;
+    self->unk_0x060.bottom = lbl_80542494;
+    self->unk_0x230 = 0;
+}

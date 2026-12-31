@@ -270,6 +270,8 @@ typedef struct J3DColorChan {
     /* 0x0 */ u16 mColorChanID;
 } J3DColorChan;
 
+struct J3DLightObj;
+
 /* fn_800DF014 returns its type, 'CLON' */
 #pragma cplusplus on
 typedef struct J3DColorBlockLightOn {
@@ -278,6 +280,10 @@ typedef struct J3DColorBlockLightOn {
     /* 0x0C */ J3DGXColor mAmbColor[2];
     /* 0x14 */ u8 mColorChanNum;
     /* 0x16 */ J3DColorChan mColorChan[4];
+    /* 0x20 */ struct J3DLightObj* mLight[8];
+    /* 0x40 */ u8 mCullMode;
+    /* 0x44 */ u32 mMatColorOffset;
+    /* 0x48 */ u32 mColorChanOffset;
 } J3DColorBlockLightOn;
 #pragma cplusplus reset
 
@@ -1163,6 +1169,10 @@ void fn_800DE1A4(J3DTevBlock4* block, u32 idx, u8 sel) {
     block->mTevKColorSel[idx] = sel;
 }
 
+void fn_800DE1B0(J3DTevBlock4* block, u32 idx, const u8* sel) {
+    block->mTevKColorSel[idx] = *sel;
+}
+
 #pragma cplusplus reset
 
 void fn_800DE1F4(void *arg0, s8 arg1) {
@@ -1248,6 +1258,15 @@ struct J3DGXColorS10* fn_800DE564(J3DTevBlock2* block, u32 idx) {
 extern "C" void fn_800DE578(J3DTevBlock2* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
+
+struct J3DGXColor* fn_800DE5D0(J3DTevBlock2* block, u32 idx) {
+    return &block->mTevKColor[idx];
+}
+
+void fn_800DE5E4(J3DTevBlock2* block, u32 idx, u8 sel) {
+    block->mTevKColorSel[idx] = sel;
+}
+
 #pragma cplusplus reset
 
 void fn_800DE634(void *arg0, s8 arg1) {

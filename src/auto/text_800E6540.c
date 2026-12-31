@@ -461,18 +461,17 @@ typedef struct JPAFieldBlockData {
 
 struct JPAFieldBlock;
 
-typedef struct JPAFieldBase JPAFieldBase;
-typedef struct JPAFieldBaseVtbl {
-    /* 0x00 */ u8 unk_0x0[0x8];
-    /* 0x08 */ void* dtor;
-    /* 0x0C */ void (*prepare)(JPAFieldBase* self, JPAEmitterWorkData* work, struct JPAFieldBlock* block);
-    /* 0x10 */ void (*calc)(JPAFieldBase* self, JPAEmitterWorkData* work, struct JPAFieldBlock* block, JPABaseParticle* ptcl);
-} JPAFieldBaseVtbl;
-
+#pragma cplusplus on
 struct JPAFieldBase {
-    /* 0x00 */ const JPAFieldBaseVtbl* vtable;
+    /* 0x08 */ virtual ~JPAFieldBase();
+    /* 0x0C */ virtual void prepare(JPAEmitterWorkData* work, JPAFieldBlock* block);
+    /* 0x10 */ virtual void calc(JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl);
+
     /* 0x04 */ TVec3f mAccel;
 }; // size 0x10
+#pragma cplusplus reset
+
+typedef struct JPAFieldBase JPAFieldBase;
 
 /* Fields that act around a point */
 typedef struct JPAFieldPoint {
@@ -1607,6 +1606,24 @@ void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     f32 anm = (f32)(ptcl->mAge % cycle) / cycle;
 
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
+}
+
+void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPAExtraShape* shape = work->mResource->mExtraShape;
+    f32 alpha;
+    f32 theta;
+    f32 flick;
+
+    if (ptcl->mTime < shape->mData->mAlphaInTiming) {
+        alpha = ptcl->mTime * shape->mAlphaIncRate + shape->mData->mAlphaInValue;
+    } else if (ptcl->mTime > shape->mData->mAlphaOutTiming) {
+        alpha = (ptcl->mTime - shape->mData->mAlphaOutTiming) * shape->mAlphaDecRate + shape->mData->mAlphaBaseValue;
+    } else {
+        alpha = shape->mData->mAlphaBaseValue;
+    }
+    theta = 16384.0f * (ptcl->unk_0x6C * ptcl->mAge) * (1.0f - shape->mData->mAlphaWaveParam1);
+    flick = 0.5f * ((lbl_8052EBC0[(u16)(s32)theta >> 5].sin - 1.0f) * shape->mData->mAlphaWaveParam3) + 1.0f;
+    ptcl->mPrmColorAlphaAnm = alpha * (255.0f * flick);
 }
 
 void fn_800ECA1C(JPAExtraShape* self); // JPAExtraShape::init

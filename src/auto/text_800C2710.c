@@ -1253,6 +1253,10 @@ void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
     block->mColorChanOffset = offset;
 }
 
+void fn_800DF540(J3DIndBlockFull* block, u32 idx, const J3DIndTexOrder* order) {
+    *(u32*)&block->mIndTexOrder[idx] = *(const u32*)order;
+}
+
 extern void* lbl_8049B8E4[]; /* J3DIndBlockFull vtable */
 extern void* lbl_8049A598[]; /* J3DIndBlock vtable */
 void fn_800BE76C(void);                                            /* J3DIndTexCoordScale::~J3DIndTexCoordScale */

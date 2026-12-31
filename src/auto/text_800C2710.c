@@ -2378,6 +2378,29 @@ void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
     }
 }
 
+void fn_800C6210(J3DAnmTextureSRTKey* self, J3DModelData* modelData) {
+    u16 i;
+
+    for (i = 0; i < (u16)(self->mTrackNum / 3); i++) {
+        JUTNameTab* materialName = modelData->mMaterialTable.mMaterialName;
+        s32 index = fn_8008E9F4(materialName, fn_8008EA8C(&self->mUpdateMaterialName, i));
+        if (index != -1) {
+            self->mUpdateMaterialID[i] = index;
+        } else {
+            self->mUpdateMaterialID[i] = 0xFFFF;
+        }
+    }
+    for (i = 0; i < (u16)(self->mPostTrackNum / 3); i++) {
+        JUTNameTab* materialName = modelData->mMaterialTable.mMaterialName;
+        s32 index = fn_8008E9F4(materialName, fn_8008EA8C(&self->mPostUpdateMaterialName, i));
+        if (index != -1) {
+            self->mPostUpdateMaterialID[i] = index;
+        } else {
+            self->mPostUpdateMaterialID[i] = 0xFFFF;
+        }
+    }
+}
+
 void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
     u16 i;
 
@@ -2859,6 +2882,26 @@ extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
     lbl_80536E30 = init;
     lbl_80536E24 = *scale;
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
+}
+
+extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
+    J3DJoint* joint = lbl_8053A9EC;
+    J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
+    u16 jntNo = joint->mJntNo;
+    f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
+
+    lbl_80536E24.x *= info->mScale.x;
+    lbl_80536E24.y *= info->mScale.y;
+    lbl_80536E24.z *= info->mScale.z;
+    fn_800BBADC(info, anmMtx);
+    if (!checkScaleOne(&lbl_80536E24)) {
+        mtxBuffer->setScaleFlag(jntNo, 0);
+        fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
+    } else {
+        mtxBuffer->setScaleFlag(jntNo, 1);
+    }
+    fn_800468F8(lbl_80536DF4, anmMtx, lbl_80536DF4);
+    fn_800468C4(lbl_80536DF4, anmMtx);
 }
 
 extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {

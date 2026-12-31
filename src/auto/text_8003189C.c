@@ -137,6 +137,49 @@ extern "C" void fn_8003189C(u32 blockSize, u32 channelMax) {
     }
 }
 
+extern "C" void fn_80031A80(JASAramStream* self, u32 aramAddress, u32 aramSize,
+                            void (*callback)(s32 type, JASAramStream* aramStream, void* arg), void* callbackArg) {
+    self->mAramAddress = aramAddress;
+    self->mAramSize = aramSize;
+    self->unk_0xC8 = 0.0f;
+    self->mPauseFlags = 0;
+    self->mPrepared = false;
+    self->unk_0xAD = false;
+    self->mCancelled = false;
+    self->mChannelNum = 0;
+    for (int i = 0; i < 6; i++) {
+        self->mVolume[i] = 1.0f;
+        self->mPan[i] = 0.5f;
+        self->mFxMix[i] = 0.0f;
+        self->mDolby[i] = 0.0f;
+    }
+    self->mChannelVolume = 1.0f;
+    self->mPitch = 1.0f;
+    self->mMixConfig[0] = 0xFFFF;
+    self->mCallback = callback;
+    self->mCallbackArg = callbackArg;
+    fn_80042EBC(&self->mCommandQueue, self->mCommandMessages, 16);
+    fn_80042EBC(&self->mLoadQueue, self->mLoadMessages, 4);
+}
+
+extern "C" bool fn_80031B74(JASAramStream* self, s32 entryNum, s32 prepareCount) {
+    if (!fn_80048400(entryNum, (struct DVDFileInfo*)self->mDvdFileInfo)) {
+        return false;
+    }
+    if (!fn_8002C420(fn_800323A0, self)) {
+        return false;
+    }
+    JASAramStreamHeaderTask task;
+    task.mStream = self;
+    task.mBufferSize = self->mAramSize;
+    task.mPrepareCount = prepareCount;
+    if (!fn_80029300(lbl_8053A368, fn_80031D28, &task, sizeof(task))) {
+        fn_8002C360(fn_800323A0, self);
+        return false;
+    }
+    return true;
+}
+
 extern "C" bool fn_80031C30(JASAramStream* self) {
     return fn_80042F1C(&self->mCommandQueue, (OSMessage)0, 0) != FALSE;
 }

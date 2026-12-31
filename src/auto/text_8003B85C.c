@@ -1,6 +1,79 @@
 /* Functions from 0x8003B85C to 0x8003C190, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+/* JSystem's JAudio2: the sequence data blocks of JAUSeqDataMgr. */
+typedef struct JAISeqDataRegion {
+    /* 0x00 */ u32 mAddr;
+    /* 0x04 */ u32 mSize;
+} JAISeqDataRegion; // size 0x8
+
+typedef struct JAUSeqDataBlock {
+    /* 0x00 */ JSUPtrLink mLink;
+    /* 0x10 */ s32 mSoundID;
+    /* 0x14 */ JAISeqDataRegion mRegion;
+    /* 0x1C */ s32 mLoadStatus; /* 0: failed, 1: loading, 2: loaded */
+} JAUSeqDataBlock;
+
+typedef struct JAUDynamicSeqDataBlocks {
+    /* 0x00 */ JSUPtrList mFreeBlocks;
+    /* 0x0C */ JSUPtrList mLoadingBlocks;
+    /* 0x18 */ JSUPtrList mLoadedBlocks;
+} JAUDynamicSeqDataBlocks; // size 0x24
+
+typedef struct JAISeqDataUser {
+    /* 0x00 */ struct JAISeqDataUserVtbl* vtbl;
+} JAISeqDataUser;
+
+typedef struct JAISeqDataUserVtbl {
+    /* 0x00 */ void* unk_0x0[3];
+    /* 0x0C */ u8 (*isUsingSeqData)(JAISeqDataUser* self, const JAISeqDataRegion* region);
+} JAISeqDataUserVtbl;
+
+/* The sound manager, which owns the sound effect, sequence and stream managers. */
+typedef struct JAISeMgr {
+    /* 0x000 */ u8 unk_0x0[0x724];
+} JAISeMgr; // size 0x724
+
+typedef struct JAISeqMgr {
+    /* 0x00 */ u8 unk_0x0[0x74];
+} JAISeqMgr; // size 0x74
+
+typedef struct JAIStreamMgr {
+    /* 0x00 */ u8 unk_0x0[0x64];
+} JAIStreamMgr;
+
+typedef struct JAISoundMgr {
+    /* 0x000 */ void* vtbl;
+    /* 0x004 */ JAISeMgr mSeMgr;
+    /* 0x728 */ JAISeqMgr mSeqMgr;
+    /* 0x79C */ JAIStreamMgr mStreamMgr;
+} JAISoundMgr;
+
+extern void* lbl_804954B8[]; /* JAISoundMgr's vtable */
+
+JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance);
+void fn_8002339C(JAISeMgr* self);
+JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance);
+void fn_80024F2C(JAISeqMgr* self);
+void* fn_8002640C(void* self, u8 setInstance);
+JAIStreamMgr* fn_80027020(JAIStreamMgr* self, u8 setInstance);
+void fn_80027220(JAIStreamMgr* self);
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+
 void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }

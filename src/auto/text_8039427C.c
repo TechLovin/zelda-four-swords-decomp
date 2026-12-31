@@ -13,3 +13,9 @@ typedef struct UnkActor {
     /* 0x238 */ s16 unk_0x238;
 } UnkActor;
 
+void fn_8039427C(UnkActor* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x238 = 120;
+    self->unk_0x234 = self->unk_0x198;
+    self->unk_0x11E = self->unk_0x11F = 1;
+}

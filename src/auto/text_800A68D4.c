@@ -1316,7 +1316,7 @@ extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32
         return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[3], &data[4], &data[5], &data[6]);
     }
 }
-#pragma gecko_float_typecasts reset
+
 /* J3DGetKeyFrameInterpolation<f32> */
 extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame) {
     u32 count;

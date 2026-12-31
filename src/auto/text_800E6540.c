@@ -1079,7 +1079,8 @@ JPAKeyBlock* fn_800EEDBC(JPAKeyBlock* self, const JPAKeyBlockData* data) {
 f32 fn_800EEDCC(const JPAKeyBlock* self, f32 time) {
     if (JPAKeyBlock_isLoopEnable(self)) {
         s32 loopTime = (s32)self->mKeyFrames[(self->mData->mKeyNum - 1) * 4] + 1;
-        time -= loopTime * ((s32)time / loopTime);
+        s32 loopCount = (s32)time / loopTime;
+        time -= loopCount * loopTime;
     }
     return fn_800EF258(time, self->mData->mKeyNum, self->mKeyFrames);
 }

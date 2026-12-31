@@ -170,6 +170,15 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
+extern "C" void* fn_80084370(u32 size) {
+    JKRHeap* heap = lbl_8053A8AC;
+
+    if (heap != 0) {
+        return heap->alloc(size, 4);
+    }
+    return 0;
+}
+
 extern "C" void dtor_80084580(void* ptr) {
     fn_800838F4(ptr, 0);
 }

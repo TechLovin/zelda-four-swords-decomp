@@ -348,6 +348,16 @@ J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self) {
     return self;
 }
 
+J3DIndBlock* fn_800BE834(J3DIndBlock* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = &lbl_8049A598;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_8049A4D0[];
 void* fn_800BEA24(void* self, s16 flag) {
     if (self != NULL) {

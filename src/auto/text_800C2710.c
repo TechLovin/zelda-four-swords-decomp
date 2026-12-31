@@ -3896,6 +3896,20 @@ extern "C" void fn_800D6404(J3DColorBlockLightOff* self) {
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
 }
 
+extern "C" void fn_800D69B4(J3DTexGenBlockBasic* self) {
+    u32 i;
+
+    self->unk_0x58 = GDGetCurrOffset();
+    for (i = 0; i < 4; i++) {
+        if (self->mTexMtx[i] != 0 && self->mTexCoord[i].mTexGenMtx != 0x3C) {
+            fn_800C051C(self->mTexMtx[i], i);
+        }
+    }
+    if (self->mTexGenNum != 0) {
+        fn_800BFFEC(self->mTexGenNum, self->mTexCoord);
+    }
+}
+
 #pragma cplusplus reset
 
 /* J3DTexGenBlockBasic::patch */

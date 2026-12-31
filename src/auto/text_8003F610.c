@@ -6525,6 +6525,8 @@ s32 fn_80061684(TRKBuffer* buffer, u32 position) {
     return error;
 }
 
+// auto_inline is still off here (OSSetGbsMode's region); fn_80061784 inlines this and TRKGetBuffer
+#pragma auto_inline on
 void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {
     buffer->length = 0;
     buffer->position = 0;
@@ -6533,6 +6535,7 @@ void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {
         fn_80003458(buffer->data, 0, sizeof(buffer->data));
     }
 }
+#pragma auto_inline reset
 
 void fn_800616F4(s32 bufferId) {
     TRKBuffer* buffer;
@@ -6959,6 +6962,15 @@ void EnableMetroTRKInterrupts(void) {
 
 void TRKUARTInterruptHandler(void) {
 
+}
+
+void InitializeProgramEndTrap(void) {
+    static const u32 EndofProgramInstruction = 0x00454E44; // "\0END"
+    u8* ppcHalt = (u8*)PPCHalt;
+
+    fn_80003488(ppcHalt + 4, &EndofProgramInstruction, 4);
+    ICInvalidateRange(ppcHalt + 4, 4);
+    DCFlushRange(ppcHalt + 4, 4);
 }
 
 void TRK_board_display(char* str) {

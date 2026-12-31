@@ -114,6 +114,26 @@ static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" JASBasicWaveBank* fn_8002E96C(JASBasicWaveBank* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_80491A10;
+        fn_800845A4(self->mWaveTable);
+        for (u32 i = 0; i < self->mGroupCount; i++) {
+            delete self->mGroupArray[i];
+        }
+        fn_800845A4(self->mGroupArray);
+        if (self != 0) {
+            self->vtable = lbl_80491A28;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 JASWaveGroup* fn_8002EA3C(JASBasicWaveBank* self, u32 index) {
     if (index >= self->mGroupCount) {
         return NULL;
@@ -126,6 +146,10 @@ void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
     self->mWaveTable = fn_80084514(count * sizeof(JASWaveHandle*), heap, 0);
     fn_80027B18(self->mWaveTable, count * sizeof(JASWaveHandle*));
     self->mWaveTableSize = count;
+}
+
+u32 fn_8002F0DC(JASWaveGroup* self, s32 index) {
+    return self->unk_0x78[index].unk_0x30;
 }
 
 void* fn_8002F0F0(JASWaveHandle* self) {

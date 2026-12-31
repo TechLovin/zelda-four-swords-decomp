@@ -886,7 +886,9 @@ typedef struct GXData {
     /* 0x0B0 */ u32 matColor[2];
     /* 0x0B8 */ u32 suTs0[8];
     /* 0x0D8 */ u32 suTs1[8];
-    /* 0x0F8 */ u8 unk_0x0F8[0x124 - 0xF8];
+    /* 0x0F8 */ u32 suScis0;
+    /* 0x0FC */ u32 suScis1;
+    /* 0x100 */ u8 unk_0x100[0x124 - 0x100];
     /* 0x124 */ u32 iref;
     /* 0x128 */ u8 unk_0x128[0x130 - 0x128];
     /* 0x130 */ u32 tevc[16];
@@ -6028,6 +6030,39 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SET_REG_FIELD(tevReg, 3, 4, d);
     GX_WRITE_BP_REG(tevReg);
     __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
+    u32 zenv0;
+    u32 zenv1;
+    u32 type;
+
+    zenv0 = 0;
+    SET_REG_FIELD(zenv0, 24, 0, bias);
+    SET_REG_FIELD(zenv0, 8, 24, 0xF4);
+
+    zenv1 = 0;
+    switch (fmt) {
+    case GX_TF_Z8:
+        type = 0;
+        break;
+    case GX_TF_Z16:
+        type = 1;
+        break;
+    case GX_TF_Z24X8:
+        type = 2;
+        break;
+    default:
+        type = 2;
+        break;
+    }
+    SET_REG_FIELD(zenv1, 2, 0, type);
+    SET_REG_FIELD(zenv1, 2, 2, op);
+    SET_REG_FIELD(zenv1, 8, 24, 0xF5);
+
+    GX_WRITE_BP_REG(zenv0);
+    GX_WRITE_BP_REG(zenv1);
     __GXData->bpSent = 0;
 }
 

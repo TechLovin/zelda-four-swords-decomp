@@ -273,6 +273,25 @@ typedef struct J3DMatPacket {
     /* 0x3C */ void* mpMaterialAnm;
 } J3DMatPacket; // size 0x40
 
+#pragma cplusplus on
+class J3DDrawBuffer {
+public:
+    typedef int (J3DDrawBuffer::*SortFunc)(J3DMatPacket* packet);
+
+    /* 0x00 */ J3DDrawPacket** mpBuffer;
+    /* 0x04 */ u32 mEntryTableSize;
+    /* 0x08 */ u32 mDrawMode;
+    /* 0x0C */ u32 mSortMode;
+};
+
+extern "C" {
+extern J3DDrawBuffer::SortFunc lbl_8049A840[6]; /* J3DDrawBuffer::sortFuncTable */
+}
+#pragma cplusplus reset
+
+void* memcpy(void* dst, const void* src, u32 n);
+void fn_80040F90(void* addr, u32 size); /* DCStoreRange */
+
 extern u8 lbl_8049A3D8[];   /* J3DShapePacket's vtable */
 extern u8 lbl_8049A400[];   /* J3DDrawPacket's vtable */
 extern u8 lbl_8049A414[];   /* J3DPacket's vtable */

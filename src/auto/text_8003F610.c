@@ -6441,6 +6441,43 @@ void fn_8005FCC4(f32 mtx[4][4], s32 type) {
     __GXData->bpSent = 1;
 }
 
+void fn_8005FDF4(const f32* mtx, u32 id) {
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = (id * 4) | 0xB0000;
+    WriteMTXPS4x3(mtx);
+}
+
+void fn_8005FE44(const f32* mtx, u32 id) {
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = (id * 3 + 0x400) | 0x80000;
+    WriteMTXPS3x3from3x4(mtx);
+}
+
+void fn_8005FE94(u32 id) {
+    SET_REG_FIELD(__GXData->matIdxA, 6, 0, id);
+    fn_800601E8(0);
+}
+
+void fn_8005FEC8(const f32* mtx, u32 id, s32 type) {
+    u32 addr;
+    u32 count;
+
+    if (id >= 0x40) {
+        addr = (id - 0x40) * 4 + 0x500;
+    } else {
+        addr = id * 4;
+    }
+    count = (type == 1) ? 8 : 12;
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = addr | ((count - 1) << 16);
+    if (type == 0) {
+        WriteMTXPS4x3(mtx);
+    } else {
+        WriteMTXPS4x2(mtx);
+    }
+}
+
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
     u32 scis0 = __GXData->suScis0;
     u32 scis1 = __GXData->suScis1;
@@ -6626,7 +6663,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     s32 i;
 
     for (i = 0, error = 0; error == 0 && i < count; i++) {
-        error = fn_80061554(buffer, &data[i], sizeof(u8));
+        error = TRKReadBuffer1_ui8(buffer, &data[i]);
     }
     return error;
 }
@@ -7171,7 +7208,7 @@ void InitializeProgramEndTrap(void) {
 }
 
 void TRK_board_display(char* str) {
-    OSReport("%s\n", str);
+    OSReport(lbl_8045D9D4, str);
 }
 
 void UnreserveEXI2Port(void) {

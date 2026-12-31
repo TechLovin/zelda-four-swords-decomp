@@ -2411,6 +2411,13 @@ extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* fact
     }
 }
 
+extern "C" u8 fn_800B139C(J2DMaterialFactory* factory, s32 idx) {
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return factory->mpIndInitData[idx].mIndTexStageNum;
+    }
+    return 0;
+}
+
 extern "C" J2DAlphaComp fn_800B16D4(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

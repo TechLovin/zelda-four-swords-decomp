@@ -59,7 +59,7 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
     } value;
 
     value.u = (Random_next(self) >> 9) | 0x3F800000;
-    return max * (value.f - 1.0f);
+    return max * (value.f - lbl_8053B1C4);
 }
 
 /* (-max, max) */

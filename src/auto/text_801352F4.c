@@ -160,6 +160,18 @@ void fn_801367E0(UnkStruct_8053AAF8* self, s32 arg1) {
     self->unk_0x4C = arg1;
 }
 
+s32 fn_80138A30(UnkStruct_8053AAF8* self) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerBitSet(i)) {
+            count++;
+        }
+    }
+    return count;
+}
+
 s32 fn_80138AB0(void) {
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0)) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(1)) &&

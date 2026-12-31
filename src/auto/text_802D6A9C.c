@@ -7,7 +7,9 @@ typedef struct UnkScene {
     /* 0x00018 */ s32 unk_0x18;
     /* 0x0001C */ u8 pad_0x0001C[0xFD4C];
     /* 0x0FD68 */ u32 unk_0xFD68[10][10][32]; // bit flags; the first dimension is a guess
-    /* 0x12F68 */ u8 pad_0x12F68[0x28C];
+    /* 0x12F68 */ u8 pad_0x12F68[0x28A];
+    /* 0x131F2 */ u8 unk_0x131F2;
+    /* 0x131F3 */ u8 unk_0x131F3;
     /* 0x131F4 */ u8 unk_0x131F4;
     /* 0x131F5 */ u8 pad_0x131F5[0x4];
     /* 0x131F9 */ u8 unk_0x131F9;
@@ -28,3 +30,8 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 UnkScene* fn_802D6A9C(void) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C;
 }
+
+void fn_802D6AAC(u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F9 = value;
+}
+

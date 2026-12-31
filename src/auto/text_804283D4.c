@@ -1283,6 +1283,38 @@ u8 fn_8042D7B8(void) {
     return 0;
 }
 
+u8 fn_8042D8D4(void) {
+    u8 i;
+    u8 utmp8;
+
+    lbl_8053AE74->file += 2;
+    utmp8 = *(lbl_8053AE74->file)++;
+    if (utmp8 != 8) {
+        return 10;
+    }
+
+    lbl_8053AE74->yPixelSize = (u16)(lbl_8053AE74->file[0] << 8 | lbl_8053AE74->file[1]);
+    lbl_8053AE74->file += 2;
+    lbl_8053AE74->xPixelSize = (u16)(lbl_8053AE74->file[0] << 8 | lbl_8053AE74->file[1]);
+    lbl_8053AE74->file += 2;
+
+    utmp8 = *(lbl_8053AE74->file)++;
+    if (utmp8 != 3) {
+        return 12;
+    }
+
+    for (i = 0; i < 3; i++) {
+        lbl_8053AE74->file++;
+        utmp8 = *(lbl_8053AE74->file)++;
+        if ((i == 0 && utmp8 != 0x22) || (i > 0 && utmp8 != 0x11)) {
+            return 19;
+        }
+        lbl_8053AE74->components[i].quantizationTableSelector = *(lbl_8053AE74->file)++;
+    }
+
+    return 0;
+}
+
 void fn_8042DA10(void) {
     u8 i;
     s16* buffer;

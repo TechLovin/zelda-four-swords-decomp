@@ -176,6 +176,14 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
     return self->getFirstChild();
 }
 
+extern "C" void fn_8008425C(void* self) {
+    JKRHeap* heap = (JKRHeap*)self;
+
+    while (heap->mDisposerList.mHead != 0) {
+        ((JKRDisposer*)heap->mDisposerList.mHead->mObject)->~JKRDisposer();
+    }
+}
+
 extern "C" {
 extern const char lbl_8045E678[];  /* "JKRHeap.cpp" */
 extern const char lbl_8053B740[3]; /* "%s" */

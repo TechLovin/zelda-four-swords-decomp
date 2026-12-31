@@ -1,6 +1,10 @@
 /* Functions from 0x80093758 to 0x80097048, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_800948D4(void) {
+    return 0;
+}
+
 void fn_800948DC(void) {
 
 }

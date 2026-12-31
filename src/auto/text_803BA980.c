@@ -55,3 +55,16 @@ BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stac
                  u16 attribute);   // OSCreateThread
 s32 fn_80045D44(OSThread* thread); // OSResumeThread
 void* fn_803BAA64(void* param);    // the memory card thread's entry
+
+void fn_803BA980(UnkStruct_8051C1A0* self) {
+    fn_80053128();
+    self->unk_0x1FF4 = 0;
+    self->mCommand = 0;
+    self->mStatus = 0;
+    self->unk_0x1FF5 = 2;
+    fn_80043530(&self->mMutex);
+    fn_80043838(&self->mCond);
+    fn_8004581C(&lbl_80511E60, fn_803BAA64, NULL, lbl_80510E60 + sizeof(lbl_80510E60), sizeof(lbl_80510E60),
+                fn_8004632C(fn_80045214()) + 1, 1);
+    fn_80045D44(&lbl_80511E60);
+}

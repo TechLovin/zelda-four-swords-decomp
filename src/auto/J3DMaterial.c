@@ -305,7 +305,8 @@ static inline void J3DMaterial_copy(J3DMaterial* self, J3DMaterial* other) {
 class J3DMatPacket;
 
 typedef struct J3DSys {
-    /* 0x00 */ u8 unk_0x00[0x34];
+    /* 0x00 */ f32 mViewMtx[3][4];
+    /* 0x30 */ u8 unk_0x30[4];
     /* 0x34 */ u32 mFlags;
     /* 0x38 */ u8 unk_0x38[4];
     /* 0x3C */ J3DMatPacket* mMatPacket;

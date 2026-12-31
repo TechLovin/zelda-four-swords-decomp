@@ -254,6 +254,42 @@ void fn_80085CB8(JKRUnitHeap* self) {
     }
 }
 
+void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
+    u32 count;
+    s32 index;
+    s32 i;
+    u8* bitmap;
+    u32 end;
+    s32 bit;
+
+    if (size <= self->mUnitSize) {
+        index = fn_80085F0C(self, direction);
+        if (index < 0) {
+            return NULL;
+        }
+        fn_80086724(self, index);
+        self->mFreeSize -= self->mUnitSize;
+        return fn_8008665C(self, index);
+    }
+    count = (self->mUnitSize - 1 + size) / self->mUnitSize;
+    index = fn_80085FF4(self, direction, count);
+    if (index < 0) {
+        return NULL;
+    }
+    i = index;
+    end = index + count;
+    bitmap = (u8*)self->mBitmap + index / 8;
+    for (; i < end; i++) {
+        bit = i & 7;
+        if (bit == 0) {
+            bitmap = (u8*)self->mBitmap + i / 8;
+        }
+        *bitmap |= lbl_8053B770[bit];
+    }
+    self->mFreeSize -= self->mUnitSize * count;
+    return fn_8008665C(self, index);
+}
+
 #pragma cplusplus on
 s32 fn_80085F0C(void *arg0, s32 arg1) {
     s32 var_ctr;
@@ -1824,6 +1860,17 @@ void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
         fn_800880CC(self->mDirectConsole, JUTConsoleType_DIRECT);
     }
 }
+
+extern "C" void fn_80088E64(JUTConsoleManager* self, JUTConsole* console) {
+    if (self->mDirectConsole != 0) {
+        fn_80088BE4(self, self->mDirectConsole);
+    }
+    if (console != 0) {
+        fn_80088C54(self, console);
+    }
+    self->mDirectConsole = console;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -2085,38 +2132,6 @@ void fn_80041E08(OSContext* context);                                  /* OSFill
 BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
 void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control);       /* OSProtectRange */
 void fn_800457E0(void);                                                /* OSYieldThread */
-
-extern JKRHeap* lbl_8053A8A8;        /* JKRHeap::sSystemHeap */
-extern JUTException* lbl_8053A900;   /* JUTException::sErrorManager */
-extern JUTErrorHandler lbl_8053A908; /* JUTException's post user callback */
-extern void* lbl_80499414[];         /* JUTException's vtable */
-
-s32 fn_80045D44(struct OSThread* thread);                                     /* OSResumeThread */
-void* fn_80085474(void* self, u32 stackSize, s32 messageCount, s32 priority); /* JKRThread's constructor */
-void fn_8008A4C4(u32 enableBits);                                             /* JUTException::setFPException */
-
-/* JUTException's constructor */
-static inline JUTException* JUTException_ct(JUTException* self, JUTDirectPrint* directPrint) {
-    fn_80085474(self, 0x4000, 0x10, 0);
-    self->vtable = lbl_80499414;
-    self->mDirectPrint = directPrint;
-    OSSetErrorHandler(2, fn_8008A220);
-    OSSetErrorHandler(3, fn_8008A220);
-    OSSetErrorHandler(6, fn_8008A220);
-    OSSetErrorHandler(5, fn_8008A220);
-    OSSetErrorHandler(OS_ERROR_PROTECTION, fn_8008A220);
-    fn_8008A4C4(0);
-    lbl_8053A904 = NULL;
-    lbl_8053A908 = NULL;
-    self->mGamePad = NULL;
-    self->mPadPort = -1;
-    self->mPrintWaitTime0 = 10;
-    self->mPrintWaitTime = 10;
-    self->mTraceSuppress = -1;
-    self->unk_0x98 = 0;
-    self->mPrintFlags = 0x1F;
-    return self;
-}
 
 /* JUTException::errorHandler */
 void fn_8008A220(u16 error, OSContext* context, u32 dsisr, u32 dar) {

@@ -34,5 +34,26 @@ s32 fn_80236100(s32 player);
 s32 fn_80237774(s32 player);
 
 static inline BOOL isPlayerBitSet(s32 index) {
-    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
+    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) ? TRUE : FALSE;
+}
+
+void fn_80425128(UnkStruct_80425128* self) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerBitSet(i)) {
+            lbl_80529DEC.unk_0xD8[i] = fn_80237774(i);
+            for (j = 0; j < 4; j++) {
+                if (j != i && fn_8022F514(j) && i == fn_8022F3DC(j)) {
+                    lbl_80529DEC.unk_0xD8[j] = lbl_80529DEC.unk_0xD8[i];
+                }
+            }
+            self->unk_0x256 |= (u8)(1 << i);
+            self->unk_0x168[i] = 0;
+            lbl_80529DEC.unk_0xE8[i] = fn_80236100(i);
+            self->unk_0x257 |= (u8)(1 << i);
+            self->unk_0x178[i] = 0;
+        }
+    }
 }

@@ -93,10 +93,13 @@ s32 fn_80096FEC(void) {
     return 0x10;
 }
 
-s32 fn_80097030(J2DPane* self) {
-    self->mConnected = 0;
-    return 0;
+#pragma cplusplus on
+/* J2DPane::setConnectParent */
+extern "C" s32 fn_80097030(J2DPane* self) {
+    self->mConnected = FALSE;
+    return FALSE;
 }
+#pragma cplusplus reset
 
 void fn_80097040(void) {
 

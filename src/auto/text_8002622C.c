@@ -113,3 +113,16 @@ JAISoundStarter* fn_8002640C(JAISoundStarter* self, u8 setInstance) {
     return self;
 }
 
+JAISoundStarter* fn_80026428(JAISoundStarter* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491830;
+        if (self != NULL && lbl_8053A2A0 == self) {
+            lbl_8053A2A0 = NULL;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

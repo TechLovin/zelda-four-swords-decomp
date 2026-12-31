@@ -1371,13 +1371,13 @@ u32 wcstombs(char* s, const u16* pwcs, u32 n) {
     int chars_written = 0;
     int result;
     char temp[3];
-    const u16* source;
+    u16* source;
 
     if (!s || !pwcs) {
         return 0;
     }
 
-    source = pwcs;
+    source = (u16*)pwcs;
     while (chars_written <= n) {
         if (!*source) {
             *(s + chars_written) = '\0';

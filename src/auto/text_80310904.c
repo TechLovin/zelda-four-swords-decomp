@@ -32,6 +32,10 @@ extern const f32 lbl_8054178C; /* 6.0f */
 
 UnkActorManager* fn_801F856C(void); /* actor manager */
 
+static inline void UnkActor_setIndex(UnkActor* self, s32 slot, s32 index) {
+    self->unk_0x250[slot] = index;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;

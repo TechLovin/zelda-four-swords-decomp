@@ -65,6 +65,20 @@ static inline u8 isEnableDeleteEmitter(JPABaseEmitter* emitter) {
     return result;
 }
 
+// Deletes the emitter once it is finished and counts the ones that are gone
+static inline void checkEmitter(JPABaseEmitter** emitter, s32& count) {
+    if (*emitter != NULL) {
+        if (isEnableDeleteEmitter(*emitter)) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, *emitter);
+            *emitter = 0;
+            count++;
+        }
+    } else {
+        count++;
+    }
+}
+
 // Returns how many of the emitters are gone
 static inline s32 updateEmitters(UnkStruct_8040E720* self) {
     s32 i;
@@ -97,7 +111,29 @@ static inline s32 updateEmitters(UnkStruct_8040E720* self) {
 
 #pragma cplusplus on
 extern "C" void fn_8040E720(UnkStruct_8040E720* self) {
-    if (updateEmitters(self) == 3) {
+    self->unk_0x35C++;
+
+    s32 count = 0;
+    if (self->unk_0x35C > 10) {
+        if (self->unk_0x35C == 22) {
+            JAISoundID id;
+            id.mId = 0x30039;
+            self->unk_0x2C8->unkVirtual_0x14(&id);
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (self->unk_0x2EC[i] != NULL) {
+                if (isEnableDeleteEmitter(self->unk_0x2EC[i])) {
+                    JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                    fn_800EC240(manager, self->unk_0x2EC[i]);
+                    self->unk_0x2EC[i] = 0;
+                    count++;
+                }
+            } else {
+                count++;
+            }
+        }
+    }
+    if (count == 3) {
         self->unk_0x35C = 0;
         self->unk_0x664 = 0;
         self->unk_0x350 = 8;

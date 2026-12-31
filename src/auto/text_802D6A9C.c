@@ -1,13 +1,23 @@
 /* Functions from 0x802D6A9C to 0x802D6D70, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
 typedef struct UnkScene {
     /* 0x00000 */ u8 pad_0x00000[0x14];
     /* 0x00014 */ s32 unk_0x14;
     /* 0x00018 */ s32 unk_0x18;
     /* 0x0001C */ u8 pad_0x0001C[0xFD4C];
     /* 0x0FD68 */ u32 unk_0xFD68[10][10][32]; // bit flags; the first dimension is a guess
-    /* 0x12F68 */ u8 pad_0x12F68[0x28A];
+    /* 0x12F68 */ u8 pad_0x12F68[0x180];
+    /* 0x130E8 */ Vec2f unk_0x130E8[8];
+    /* 0x13128 */ s32 unk_0x13128[8];
+    /* 0x13148 */ Vec2f unk_0x13148[8];
+    /* 0x13188 */ u32 unk_0x13188[8];
+    /* 0x131A8 */ u8 pad_0x131A8[0x4A];
     /* 0x131F2 */ u8 unk_0x131F2;
     /* 0x131F3 */ u8 unk_0x131F3;
     /* 0x131F4 */ u8 unk_0x131F4;
@@ -39,9 +49,8 @@ void fn_802D6AAC(UnkScene* self, u8 value) {
 BOOL fn_802D6AC4(UnkScene* self, s32 id) {
     s32 index = id / 32;
     s32 bit = id % 32;
-    u32 mask = getBitMask(bit);
 
-    return (self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] & mask) != 0;
+    return ((1 << bit) & self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index]) != 0;
 }
 
 void fn_802D6B24(UnkScene* self, s32 id, u8 value) {

@@ -726,21 +726,27 @@ void* fn_800BDD20(void* self, s16 flag) {
     return self;
 }
 
-#pragma cplusplus on
-extern "C" TexGenBlock* fn_800BDD68(s32 flags) {
-    TexGenBlock* block;
+/* J3DMaterial::createTexGenBlock */
+J3DTexGenBlockBasic* fn_800BDD68(s32 flags) {
+    J3DTexGenBlockBasic* block;
 
     switch (flags) {
         case 0x08000000:
-            block = new TexGenBlock4();
+            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
+            if (block != NULL) {
+                J3DTexGenBlock4_ct(block);
+            }
             return block;
         case 0:
         default:
-            block = new TexGenBlockBasic();
+            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
+            if (block != NULL) {
+                J3DTexGenBlockBasic_ct(block);
+            }
             return block;
     }
 }
-#pragma cplusplus reset
+
 extern u8 lbl_8049B5F4[];
 HandlerTable* fn_800BDECC(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
@@ -1714,13 +1720,13 @@ static inline u32 calcZModeID(s32 compareEnable, s32 func, s32 updateEnable) {
 #pragma cplusplus on
 extern "C" void fn_800C1C3C(void) {
     for (int i = 0; i < 2; i++) {
-        for (int j = 0; j < 8; j++) {
+        for (u32 j = 0; j < 8; j++) {
             for (u32 k = 0; k < 2; k++) {
-                u32 index = calcZModeID(i, j, k) * 3;
+                u32 index = calcZModeID(i, j, k);
 
-                lbl_80539AB4[index + 0] = i;
-                lbl_80539AB4[index + 1] = j;
-                lbl_80539AB4[index + 2] = k;
+                lbl_80539AB4[index * 3 + 0] = i;
+                lbl_80539AB4[index * 3 + 1] = j;
+                lbl_80539AB4[index * 3 + 2] = k;
             }
         }
     }

@@ -1269,6 +1269,28 @@ extern "C" bool fn_80098734(J2DPicture* self, const char* name, JUTPalette* pale
     return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
 }
 
+#pragma cplusplus on
+extern "C" bool fn_80098984(J2DPicture* self, u8 index) {
+    if (self->mTextureNum <= index || self->mTextureNum == 1) {
+        return false;
+    }
+    if (self->unk_0x111 & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    for (u8 i = index; i < self->mTextureNum - 1; i++) {
+        self->mTexture[i] = self->mTexture[i + 1];
+        self->mBlendColorRatio[i] = self->mBlendColorRatio[i + 1];
+        self->mBlendAlphaRatio[i] = self->mBlendAlphaRatio[i + 1];
+    }
+    self->mTexture[self->mTextureNum - 1] = 0;
+    self->unk_0x111 = (self->unk_0x111 & ((1 << index) - 1)) | ((self->unk_0x111 & ~((1 << (index + 1)) - 1)) >> 1);
+    self->mTextureNum--;
+    fn_80099E0C(self);
+    fn_80099F5C(self);
+    return true;
+}
+#pragma cplusplus reset
+
 extern "C" bool fn_80098AB4(J2DPicture* self, JUTTexture* texture) {
     u8 i;
 

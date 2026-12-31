@@ -8727,6 +8727,11 @@ void fn_8005BA68(void) {
     __GXAbortWait(5);
 }
 
+void fn_8005BBD4(void) {
+    fn_8005BA68();
+    fn_8005A300();
+}
+
 void fn_8005BD44(void) {
     BOOL enabled;
 
@@ -9186,7 +9191,7 @@ void fn_8005CE08(void* dest, u8 clear) {
     }
     __GXData->bpSent = 0;
 }
-#pragma peephole reset
+
 void fn_8005D0FC(void) {
     u32 reg;
 

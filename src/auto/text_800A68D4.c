@@ -976,7 +976,6 @@ typedef struct J2DResReference {
     /* 0x2 */ u16 mOffsets[1];
 } J2DResReference;
 
-#define J2D_COLOR_BLOCK_MOVED
 typedef struct J2DColorChanInfo {
     /* 0x0 */ u8 field_0x0;
     /* 0x1 */ u8 mColorChan;

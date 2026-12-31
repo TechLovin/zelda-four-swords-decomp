@@ -28,3 +28,10 @@ typedef struct UnkStruct_8030ABFC {
 
 extern u8 lbl_8053AD34[4];
 extern u8 lbl_8053AD38[4];
+
+u32 fn_80309D48(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
+    if (port == PORT_NONE) {
+        return 0;
+    }
+    return self->unk_0x34[port] & mask;
+}

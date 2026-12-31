@@ -241,6 +241,16 @@ extern "C" J2DPane* fn_80096630(J2DPane* self) {
     }
     return self->mPaneTree.getNextChild()->getObject();
 }
+
+#pragma cplusplus on
+extern "C" J2DPane* fn_80096668(J2DPane* self) {
+    if (self->mPaneTree.getParent() == 0) {
+        return 0;
+    }
+    return self->mPaneTree.getParent()->getObject();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -50,9 +50,9 @@ static inline bool isRemapMode(UnkStruct_8053AAF8* self) {
 
 static inline bool isRemapped(void) {
     if (lbl_8053AAF8->unk_0x7F) {
-        return isRemapMode7F(lbl_8053AAF8) != 0;
+        return isRemapMode7F(lbl_8053AAF8);
     }
-    return isRemapMode(lbl_8053AAF8) != 0;
+    return isRemapMode(lbl_8053AAF8);
 }
 
 static inline s32 remapIndex(s32 index) {
@@ -65,6 +65,6 @@ static inline s32 remapIndex(s32 index) {
     return index;
 }
 
-s32 fn_8037E9F4(s32 index) {
+extern "C" s32 fn_8037E9F4(s32 index) {
     return fn_80390850(lbl_8053AD78->unk_0x114[remapIndex(index)]);
 }

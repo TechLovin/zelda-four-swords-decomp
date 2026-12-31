@@ -41,3 +41,22 @@ static inline u8 isPlayerActive(s32 index) {
 u8 fn_8022E438(s32 index, s32 otherIndex);
 u8 fn_802408C0(void* player);
 
+BOOL fn_802341D0(s32 index) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return FALSE;
+    }
+    if (!isPlayerActive(index)) {
+        return FALSE;
+    }
+    if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << index))) {
+        return FALSE;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && index != i && fn_8022E438(index, i) && !fn_802408C0(lbl_8053AC90->unk_0x4[i])) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}

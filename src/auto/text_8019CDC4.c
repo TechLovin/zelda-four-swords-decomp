@@ -81,3 +81,9 @@ void fn_8019CEE8(u8 arg0) {
     lbl_80529DEC.unk_0x24D = arg0;
 }
 
+void fn_8019CEF8(UnkStruct_8019CEF8* self, s32 arg1, s32 arg2, f32 arg3) {
+    self->unk_0x250 = arg1;
+    self->unk_0x254 = arg3;
+    self->unk_0x24C = arg2;
+}
+

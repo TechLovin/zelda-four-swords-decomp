@@ -5839,6 +5839,10 @@ void fn_800DF5F8(J3DIndBlockFull* block, u32 idx, const J3DIndTexCoordScale* sca
     *(u32*)&block->mIndTexCoordScale[idx] = *(const u32*)scale;
 }
 
+void fn_800DF60C(J3DIndBlockFull* block, u32 idx, const J3DIndTexCoordScale* scale) {
+    *(u32*)&block->mIndTexCoordScale[idx] = *(const u32*)scale;
+}
+
 J3DIndTexCoordScale* fn_800DF620(J3DIndBlockFull* block, u32 idx) {
     return &block->mIndTexCoordScale[idx];
 }

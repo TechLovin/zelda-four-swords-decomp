@@ -1419,7 +1419,6 @@ extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
     }
     self->mUndeleteFlag |= fontFlag;
 }
-#pragma use_lmw_stmw on
 
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
 extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {

@@ -2603,6 +2603,41 @@ BOOL fn_800727B4(s32 chan) {
     return TRUE;
 }
 
+#pragma dont_inline on
+BOOL EXIDeselect(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    u32 cpr;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    if (!(exi->state & EXI_STATE_SELECTED)) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+    exi->state &= ~EXI_STATE_SELECTED;
+    cpr = __EXIRegs[chan * 5];
+    __EXIRegs[chan * 5] = cpr & 0x405;
+
+    if (exi->state & EXI_STATE_ATTACHED) {
+        switch (chan) {
+        case 0:
+            __OSUnmaskInterrupts(0x100000);
+            break;
+        case 1:
+            __OSUnmaskInterrupts(0x20000);
+            break;
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+
+    if (chan != 2 && (cpr & 0x80)) {
+        return __EXIProbe(chan) ? TRUE : FALSE;
+    }
+    return TRUE;
+}
+#pragma dont_inline reset
+
 void EXIIntrruptHandler(s16 interrupt, OSContext* context) {
     s32 chan;
     EXICallback callback;
@@ -4107,6 +4142,48 @@ JKRAram* fn_800790A8(u32 audioSize, u32 graphSize, s32 streamPriority, s32 decom
     fn_8007E034(decompPriority);
     fn_80045D44(lbl_8053A7A0->mThread.mThreadRecord);
     return lbl_8053A7A0;
+}
+
+JKRThread* fn_80085474(JKRThread* self, u32 stackSize, s32 messageCount, s32 priority); /* JKRThread's constructor */
+u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries);                                    /* ARInit */
+void fn_80051AE8(void);                                                                  /* ARQInit */
+u32 fn_80050074(void);                                                                   /* ARGetSize */
+u32 fn_8004FF48(u32 length);                                                             /* ARAlloc */
+JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size);                      /* JKRAramHeap's constructor */
+JKRAram* fn_8007913C(JKRAram* self, u32 audioSize, u32 graphSize, s32 priority) {
+    u32 aramBase;
+    u32 aramSize;
+    JKRAramHeap* heap;
+
+    fn_80085474(&self->mThread, 0x4000, 0x10, priority);
+    self->mThread.vtable = lbl_80498B80;
+    aramBase = fn_8004FFB0(self->mStackArray, 3);
+    fn_80051AE8();
+    aramSize = fn_80050074();
+
+    self->mAudioMemorySize = audioSize;
+    if (graphSize == 0xFFFFFFFF) {
+        self->mGraphMemorySize = aramSize - audioSize - aramBase;
+        self->mUserMemorySize = 0;
+    } else {
+        self->mGraphMemorySize = graphSize;
+        self->mUserMemorySize = aramSize - (audioSize + graphSize) - aramBase;
+    }
+
+    self->mAudioMemoryPtr = fn_8004FF48(self->mAudioMemorySize);
+    self->mGraphMemoryPtr = fn_8004FF48(self->mGraphMemorySize);
+    if (self->mUserMemorySize != 0) {
+        self->mUserMemoryPtr = fn_8004FF48(self->mUserMemorySize);
+    } else {
+        self->mUserMemoryPtr = 0;
+    }
+
+    heap = (JKRAramHeap*)fn_8008440C(0x44, lbl_8053A8A8, 0);
+    if (heap != NULL) {
+        heap = fn_8007AEB0(heap, self->mGraphMemoryPtr, self->mGraphMemorySize);
+    }
+    self->mAramHeap = heap;
+    return self;
 }
 
 #pragma cplusplus on

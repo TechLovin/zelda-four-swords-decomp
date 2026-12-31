@@ -607,7 +607,7 @@ s32 PPCMfhid0(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
 }
 
-void fn_8003F628(void) {
+void fn_8003F628(u32 hid0) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
 }
 
@@ -905,6 +905,15 @@ void fn_800450A8(void) {
 
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+extern void (*_ctors[])(void);
+void __init_cpp(void) {
+    void (**constructor)(void);
+
+    for (constructor = _ctors; *constructor; constructor++) {
+        (*constructor)();
+    }
 }
 
 void fn_800468C4(const f32 (*src)[4], f32 (*dst)[4]) {
@@ -2088,6 +2097,38 @@ GXTexRegion* fn_8005880C(GXTexObj* obj, s32 id) {
             }
             return &__GXData->TexRegions0[id];
     }
+}
+
+GXTlutRegion* fn_80058908(u32 idx) {
+    GXTlutRegion* region;
+
+    if (idx >= 20) {
+        region = NULL;
+    } else {
+        region = &__GXData->TlutRegions[idx];
+    }
+    return region;
+}
+
+void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size) {
+    fifo->base = base;
+    fifo->top = (u8*)base + size - 4;
+    fifo->size = size;
+    fifo->count = 0;
+    fn_80059D9C(fifo, size - 0x4000, (size >> 1) & ~0x1F);
+    fn_80059D2C(fifo, base, base);
+}
+
+void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr) {
+    BOOL enabled = OSDisableInterrupts();
+
+    fifo->rdPtr = readPtr;
+    fifo->wrPtr = writePtr;
+    fifo->count = (u8*)writePtr - (u8*)readPtr;
+    if (fifo->count < 0) {
+        fifo->count += fifo->size;
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {

@@ -3421,6 +3421,23 @@ void fn_800CDFF8(J3DMtxCalc* self) {
     fn_800C8968(&lbl_8053A9EC->mTransformInfo);
 }
 
+extern u8 lbl_8049AD3C[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800CE020(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049AD3C;
+        if (self != NULL) {
+            self->vtbl = lbl_8049AD94;
+            if (self != NULL) {
+                self->vtbl = lbl_80498B20;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const Mtx mtx) {
     lbl_80536E24 = *scale;

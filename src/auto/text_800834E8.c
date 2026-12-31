@@ -851,6 +851,18 @@ JKRSolidHeap* fn_80084CC0(JKRSolidHeap* self, void* data, u32 size, JKRHeap* par
     return self;
 }
 
+extern "C" JKRSolidHeap* fn_80084D1C(JKRSolidHeap* self, s16 flag) {
+    if (self != 0) {
+        self->vtbl = lbl_80498F48;
+        fn_8008425C(self);
+        fn_80083660(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_80084D84(JKRSolidHeap* self) {
     JKRHeap* parent = ((JKRHeap*)self)->mChildTree.getParent()->getObject();
 

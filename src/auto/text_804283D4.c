@@ -60,6 +60,22 @@ typedef struct THPAudioBuffer {
     /* 0x8 */ u32 mValidSample;
 } THPAudioBuffer; // size 0xC
 
+/* State of the THP ADPCM decoder */
+typedef struct THPAudioDecodeInfo {
+    /* 0x0 */ u8* encodeData;
+    /* 0x4 */ u32 offset; // in nibbles
+    /* 0x8 */ u8 predictor;
+    /* 0x9 */ u8 scale;
+    /* 0xA */ s16 yn1;
+    /* 0xC */ s16 yn2;
+} THPAudioDecodeInfo; // size 0x10
+
+typedef struct UnkStruct_8042E1E4 {
+    /* 0x00 */ u8 unk_0x00[0x1C];
+    /* 0x1C */ u16 unk_0x1C;
+    /* 0x20 */ s32 unk_0x20;
+} UnkStruct_8042E1E4; // the original may be larger
+
 typedef struct THPFrameCompInfo {
     /* 0x0 */ u32 mNumComponents;
     /* 0x4 */ u8 mFrameComp[16];

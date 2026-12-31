@@ -32,3 +32,15 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801ED458(UnkStatus* status, u8 arg1);
+
+void fn_80215F30(UnkStruct_80215F30* self) {
+    s32 i;
+
+    if (lbl_8053AAF8->unk_0x4C != 9 && lbl_8053AAF8->unk_0x4C != 11) {
+        self->unk_0xA0 = fn_801CD664(10);
+    }
+
+    for (i = 0; i < self->count; i++) {
+        fn_801ED458(&self->entries[i].status, self->unk_0xA0);
+    }
+}

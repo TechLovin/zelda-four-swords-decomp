@@ -28,14 +28,6 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
-    return square(a->x - b->x) + square(a->y - b->y);
-}
-
-static inline BOOL isInRange(const Vec2f* a, const Vec2f* b, f32 radius) {
-    return distanceSquared(a, b) <= square(radius);
-}
-
 #pragma cplusplus on
 class UnkObjectManager {
 public:
@@ -62,10 +54,11 @@ extern "C" s32 fn_801F732C(UnkObjectManager* self, s32 arg1, const Vec2f* center
 
         if (object != 0 && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && excludeId != object->unk_0x198 &&
             object->unk_0x14 <= lbl_8053F820 && fn_801CC9B0(object)) {
+            f32 y = self->get(i)->mPosition.y;
             f32 x = self->get(i)->mPosition.x;
 
-            if (square(x - center->x) + square(self->get(i)->mPosition.y - center->y) <= radiusSquared) {
-                f32 distance = square(x - pos->x) + square(self->get(i)->mPosition.y - pos->y);
+            if (square(x - center->x) + square(y - center->y) <= radiusSquared) {
+                f32 distance = square(x - pos->x) + square(y - pos->y);
                 if (distance < minDistance) {
                     minDistance = distance;
                     id = self->get(i)->unk_0x198;

@@ -626,10 +626,13 @@ public:
     /* 0x100 */ JUTTexture* mFrameTexture[4];
     /* 0x110 */ JUTTexture* mContentsTexture;
     /* 0x114 */ TBox2 mContentsBounds;
-    /* 0x124 */ u8 unk_0x124[0x138 - 0x124];
+    /* 0x124 */ JUTPalette* mPalette;
+    /* 0x128 */ JUTColor mContentsColor[4];
     /* 0x138 */ JUTColor mWhite;
     /* 0x13C */ JUTColor mBlack;
-    /* 0x140 */ u8 unk_0x140[0x148 - 0x140];
+    /* 0x140 */ s16 mMinWidth;
+    /* 0x142 */ s16 mMinHeight;
+    /* 0x144 */ u8 unk_0x144[0x148 - 0x144];
 };
 
 class J2DWindowEx : public J2DWindow {

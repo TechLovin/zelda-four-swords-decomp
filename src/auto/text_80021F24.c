@@ -66,6 +66,11 @@ struct JAISoundFader {
 }; // size 0x10
 
 struct JAITempoMgr {
+    void init() {
+        mTempo = 1.0f;
+        mTransition.zero();
+    }
+
     void calc() { mTempo = mTransition.apply(mTempo); }
 
     /* 0x0 */ f32 mTempo;

@@ -233,6 +233,12 @@ public:
     /* 0x8C */ virtual void setVtxColorAnimation(J2DAnmVtxColor* anm);
     /* 0x90 */ virtual const J2DAnmTransform* animationPane(const J2DAnmTransform* transform);
 
+    void initPaneTree() {
+        JSUPaneTree* tree = &mPaneTree;
+        tree->JSUPtrList::init();
+        tree->JSUPtrLink::init(this);
+    }
+
     /* 0x04 */ u16 unk_0x04;
     /* 0x08 */ u32 mKind;
     /* 0x10 */ u64 mInfoTag;

@@ -32,7 +32,12 @@ static inline u8 isMode7F(s32 mode) {
 }
 
 static inline u8 isMode(s32 mode) {
-    return mode == 7 || mode == 8 || mode == 9 || mode == 0x16 || mode == 0xA || mode == 0xB || mode == 0xC;
+    u8 result = FALSE;
+
+    if (mode == 7 || mode == 8 || mode == 9 || mode == 0x16 || mode == 0xA || mode == 0xB || mode == 0xC) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline u8 isRemapped(void) {

@@ -1492,6 +1492,10 @@ void fn_800DED64(J3DTevBlockPatched* block, u32 idx, u8 sel) {
     block->mTevKColorSel[idx] = sel;
 }
 
+void fn_800DED70(J3DTevBlockPatched* block, u32 idx, const u8* sel) {
+    block->mTevKColorSel[idx] = *sel;
+}
+
 u32 fn_800DEE00(void) {
     return 'TGBC';
 }

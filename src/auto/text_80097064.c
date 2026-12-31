@@ -926,6 +926,9 @@ public:
         fn_80086AF8(this, &value, sizeof(value));
         return value;
     }
+    bool isGood() const { return mState == 0; }
+
+    /* 0x04 */ u8 mState;
 };
 
 /* Slot names follow JSystem where the use is clear */

@@ -6,6 +6,34 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+/* where the 0xC8-byte entries start is a guess */
+typedef struct UnkEntry_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u32 unk_0x14; // 4 bits for each of 8 indices
+    /* 0x18 */ u8 unk_0x18[0xB0];
+} UnkEntry_8050EC80; // size 0xC8
+
+typedef struct UnkStruct_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ s32 mIndex;
+    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+} UnkStruct_8050EC80;
+
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x24D];
+    /* 0x24D */ u8 unk_0x24D;
+    /* 0x24E */ u8 unk_0x24E[0x106];
+} UnkStruct_80529DEC; // size 0x354
+
+typedef struct UnkStruct_8019CEF8 {
+    /* 0x000 */ u8 unk_0x000[0x24C];
+    /* 0x24C */ s32 unk_0x24C;
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ f32 unk_0x254;
+} UnkStruct_8019CEF8;
+
+extern UnkStruct_8050EC80 lbl_8050EC80;
+extern UnkStruct_80529DEC lbl_80529DEC;
 
 void fn_8019CEAC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xB0) = arg1;

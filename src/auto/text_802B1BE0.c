@@ -51,9 +51,7 @@ static inline void saveResetData(void) {
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            u8* dst = (u8*)0x80700000 + index;
-            u8* src = lbl_80529DEC.unk_0x216 + index;
-            *dst = *src;
+            setSavedByte(index, getResetByte(index));
             index++;
         }
     }
@@ -62,9 +60,6 @@ static inline void saveResetData(void) {
 void fn_802B1BE0(void* self, int reset, u32 resetCode, u8 forceMenu) {
     OSThread* gxThread;
     BOOL level;
-    int i;
-    int j;
-    int index;
 
     __PADDisableRecalibration(FALSE);
     fn_8009304C(lbl_8053A998);
@@ -95,14 +90,7 @@ void fn_802B1BE0(void* self, int reset, u32 resetCode, u8 forceMenu) {
     LCDisable();
 
     lbl_80529DEC.unk_0x216[5] = 0xA5;
-    index = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 8; j++) {
-            u8 value = lbl_80529DEC.unk_0x216[index];
-            ((u8*)0x80700000)[index] = value;
-            index++;
-        }
-    }
+    saveResetData();
 
     OSResetSystem(reset, resetCode, forceMenu);
     while (TRUE) {

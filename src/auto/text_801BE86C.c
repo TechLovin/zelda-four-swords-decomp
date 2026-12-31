@@ -73,6 +73,11 @@ static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -82,4 +87,42 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
     dst->z = src->z;
+}
+
+void fn_801BE86C(UnkActor_801BE86C* self) {
+    Vec3f pos;
+    s32 id;
+
+    pos.x = lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x;
+    pos.y = lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y);
+    pos.z = self->mPos.z;
+    id = fn_801F9484(fn_801F856C(), 'LNBM', self->mLayer, &pos, self->unk_0x198, -1, -1);
+    if (id >= 0) {
+        UnkActor_801BE86C* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            Vec3f velocity;
+            Vec2f dir;
+            f32 lengthSq;
+            s16 inFront = FALSE;
+
+            if (pos.y >= lbl_8053ECA4 + self->mPos.y) {
+                inFront = TRUE;
+            }
+            actor->unk_0x94 = inFront;
+
+            dir.x = lbl_8053ECAC * getSin(self->mAngle);
+            dir.y = lbl_8053ECA8 * getCos(self->mAngle);
+            lengthSq = lengthSquared(dir.x, dir.y);
+            if (!(lengthSq <= lbl_8053ECD8 * lbl_80539D44[0])) {
+                lengthSq = invSqrt(lengthSq);
+                dir.x *= lengthSq;
+                dir.y *= lengthSq;
+            }
+            dir.x *= lbl_8053ECE8;
+            dir.y *= lbl_8053ECE8;
+            Vec3f_set(&velocity, dir.x, dir.y, lbl_8053ECDC);
+            Vec3f_copy(&actor->mVelocity, &velocity);
+        }
+    }
 }

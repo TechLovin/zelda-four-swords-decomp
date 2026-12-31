@@ -9,6 +9,10 @@ typedef struct JASDspTChannel {
 } JASDspTChannel;
 
 
+void fn_801ED968(s16* timer) {
+    *timer = 180;
+}
+
 void fn_801ED974(JASDspTChannel* self) {
     self->mIsActive = 0;
 }

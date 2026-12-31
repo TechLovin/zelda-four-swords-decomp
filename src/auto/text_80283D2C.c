@@ -44,3 +44,42 @@ void fn_802384BC(s32 index);
 u8 fn_80240808(UnkPlayer* player); /* has a leader */
 s32 fn_802486A0(UnkPlayer* player);
 void fn_8024BAEC(UnkPlayer* player);
+
+void fn_80283D2C(UnkPlayer* player) {
+    s32 index;
+    s32 leader;
+    s32 i;
+
+    if (player->unk_0x440) {
+        player->unk_0x2C4.x = player->mPos.x;
+        player->unk_0x2C4.y = player->mPos.y;
+        player->unk_0x2C4.z = player->mPos.z;
+    }
+
+    if (player->unk_0xCF4 != 0x24) {
+        player->unk_0xCE8 = 0;
+        if (!player->unk_0x43F) {
+            if (fn_802486A0(player) != 4 && !fn_80240808(player)) {
+                for (i = 0; i < 4; i++) {
+                    index = player->unk_0x4;
+                    leader = fn_8022F3DC(i);
+                    if (leader == index) {
+                        fn_802384BC(i);
+                    }
+                }
+            }
+            if (fn_8022461C(&player->mPos, player->mLayer) == 0xD) {
+                fn_8013CC50(player->mLayer, &player->mPos, 0x3D0, 0, -1, NULL, NULL, 1, lbl_80540390);
+            }
+        } else if (player->unk_0x1244 != 0x1B) {
+            player->unk_0x43F = 0;
+            player->unk_0x440 = 0;
+            player->unk_0x444 = lbl_80540360;
+        } else {
+            player->unk_0x444 = player->unk_0x34C;
+        }
+    }
+
+    player->unk_0x441 = 0;
+    fn_8024BAEC(player);
+}

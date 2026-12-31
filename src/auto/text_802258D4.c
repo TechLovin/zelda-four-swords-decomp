@@ -98,7 +98,7 @@ static inline u8 isLayerRemapped(int layer) {
 }
 
 static inline int getCurrentRoom() {
-    return fn_802D6A9C()->getRoom(fn_802D6A9C()->unk_0x18, fn_802D6A9C()->unk_0x14);
+    return fn_802D6A9C()->getRoomInRow(fn_802D6A9C()->unk_0x14);
 }
 
 static inline int getTileAttribute(UnkVec2_80226AE0* pos, int layer) {

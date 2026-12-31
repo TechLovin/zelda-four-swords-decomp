@@ -1847,6 +1847,16 @@ extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
 /* J2DPane::setAnimation(J2DAnmBase*) */
 extern "C" void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
 
+/* J2DPicture::drawOut */
+extern "C" void fn_800B5B98(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, f32 texX, f32 texY, f32 texWidth, f32 texHeight) {
+    self->drawOut(TBox2(x, y, x + width, y + height), TBox2(texX, texY, texX + texWidth, texY + texHeight));
+}
+
+/* J2DPicture::load(index) */
+extern "C" void fn_800B5BFC(J2DPictureEx* self, u8 index) {
+    self->load(index, index);
+}
+
 /* J2DPane::setCullBack(bool) */
 extern "C" void fn_800B5C30(J2DPictureEx* self, u8 cullBack) {
     GXCullMode mode = GX_CULL_NONE;

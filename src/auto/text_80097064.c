@@ -1119,6 +1119,15 @@ s32 fn_8009F4D8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x100);
 }
 
+#pragma cplusplus on
+/* J2DTextBox::setBlackWhite */
+extern "C" bool fn_8009F530(J2DTextBox* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
+    *(JUTColor*)&self->mBlack = *black;
+    *(JUTColor*)&self->mWhite = *white;
+    return true;
+}
+#pragma cplusplus reset
+
 void fn_8009F578(s32 *arg0, void *arg1) {
     *arg0 = M2C_FIELD(arg1, s32 *, 0x12C);
 }

@@ -25,3 +25,9 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 u8 fn_8030C210(void* self, Vec3f* pos);
+
+void fn_801BA854(UnkStruct_801BA854* arg0) {
+    if (arg0->unk_0x248 != 0) {
+        fn_8030C210(lbl_8053AB10->unk_0x24, &arg0->unk_0x00C);
+    }
+}

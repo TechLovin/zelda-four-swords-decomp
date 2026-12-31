@@ -22,7 +22,7 @@ static inline void TSinCosTable_init(SinCosEntry* table) {
     s32 i;
 
     for (i = 0; i < 2048; i++) {
-        f64 angle = (f64)6.2831855f * i / 2048.0;
+        f64 angle = i * (f64)RADIAN_DEG360() / 2048;
         table[i].sin = fn_8007023C(angle);
         table[i].cos = fn_8006FCD4(angle);
     }

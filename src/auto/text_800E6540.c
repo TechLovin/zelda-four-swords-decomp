@@ -928,10 +928,10 @@ void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 }
 
 void fn_800E6B60(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    u8 alpha;
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor prm = emitter->mPrmClr;
     GXColor env = ptcl->mEnvClr;
-    u8 alpha;
 
     prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
     prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
@@ -1466,11 +1466,18 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
-            r = keys[key].mColor.r;
-            g = keys[key].mColor.g;
-            b = keys[key].mColor.b;
-            a = keys[key].mColor.a;
-            GXColor_set(&colors[i], keys[key].mColor.r, keys[key].mColor.g, keys[key].mColor.b, keys[key].mColor.a);
+            u8 keyR = keys[key].mColor.r;
+            u8 keyG = keys[key].mColor.g;
+            u8 keyB = keys[key].mColor.b;
+            u8 keyA = keys[key].mColor.a;
+            colors[i].r = keyR;
+            colors[i].g = keyG;
+            colors[i].b = keyB;
+            colors[i].a = keyA;
+            r = keyR;
+            g = keyG;
+            b = keyB;
+            a = keyA;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);

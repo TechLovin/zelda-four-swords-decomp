@@ -131,7 +131,7 @@ struct TNodeLinkList {
 
 /* JGadget::TLinkList<JMessage::TResource, 0> */
 struct TResourceLinkList : public TNodeLinkList {
-    struct iterator : public TNodeLinkList::iterator {
+    struct iterator : public std_iterator<TResource>, public TNodeLinkList::iterator {
         explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
 
         iterator& operator++() {
@@ -2365,6 +2365,13 @@ extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index) {
     return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,
                                        ((const u16*)self->mJumpTarget)[index]);
 }
+
+#pragma cplusplus on
+extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index) {
+    return TSequenceProcessor_getEntry_code(self, ((const u32*)self->mJumpTarget)[index]);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

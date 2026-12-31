@@ -711,7 +711,9 @@ extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, 
     ((StreamBufferBase*)self)->init();
     return self;
 }
+#pragma cplusplus reset
 
+/* JKRArcFinder::findNextFile */
 u8 fn_80083018(JKRArcFinder* self) {
     SDirEntry entry;
 

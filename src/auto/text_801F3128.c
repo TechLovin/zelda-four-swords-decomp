@@ -56,26 +56,23 @@ static inline f32 lerp(f32 a, f32 b, f32 t) {
 }
 
 void fn_801F3128(UnkActor* actor, Vec2f* center) {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
+    Rect moved;
 
-    bottom = toScreenY(actor, actor->unk_0x60.bottom);
-    right = toScreenX(actor, actor->unk_0x60.right);
-    top = toScreenY(actor, actor->unk_0x60.top);
-    left = toScreenX(actor, actor->unk_0x60.left);
-    center->x = lerp(right, left, lbl_8053F74C);
-    center->y = lerp(bottom, top, lbl_8053F74C);
+    Rect_Set(&moved, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
+             actor->unk_0x60.right + actor->mPos.x, actor->unk_0x60.bottom + actor->mPos.y - actor->mPos.z);
+    Rect_GetCenter(&moved, center);
 }
 
 void fn_801F317C(UnkActor* actor, Rect* rect) {
-    Rect_Set(rect, toScreenX(actor, actor->unk_0x70.left), toScreenY(actor, actor->unk_0x70.top),
-             toScreenX(actor, actor->unk_0x70.right), toScreenY(actor, actor->unk_0x70.bottom));
+    Rect_SetPoints(rect, actor->unk_0x70.left + actor->mPos.x, actor->unk_0x70.top + actor->mPos.y - actor->mPos.z,
+                   actor->unk_0x70.right + actor->mPos.x, actor->unk_0x70.bottom + actor->mPos.y - actor->mPos.z);
 }
 
 void fn_801F31C4(UnkActor* actor, Rect* rect) {
-    Rect_Set(rect, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
+    Rect moved;
+
+    Rect_Set(&moved, actor->unk_0x60.left + actor->mPos.x, actor->unk_0x60.top + actor->mPos.y - actor->mPos.z,
              actor->unk_0x60.right + actor->mPos.x, actor->unk_0x60.bottom + actor->mPos.y - actor->mPos.z);
+    Rect_Set(rect, moved.left, moved.top, moved.right, moved.bottom);
 }
 

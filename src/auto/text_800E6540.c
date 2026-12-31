@@ -203,6 +203,17 @@ typedef struct JPAExtraShape {
     /* 0x18 */ f32 mScaleDecRateY;
 } JPAExtraShape; // size 0x1C
 
+typedef struct JPAChildShapeData {
+    /* 0x00 */ u8 unk_0x0[0x3C];
+    /* 0x3C */ f32 mTiming; // part of the parent's life after which it creates children
+    /* 0x40 */ u8 unk_0x40[0x4];
+    /* 0x44 */ u8 mStep;
+} JPAChildShapeData;
+
+typedef struct JPAChildShape {
+    /* 0x00 */ const JPAChildShapeData* mData;
+} JPAChildShape;
+
 typedef struct JPAExTexShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags; // 0x1: indirect texture, 0x100: second texture

@@ -63,6 +63,14 @@ extern u32 lbl_8053A938;    /* JUTGamePad::CRumble::mEnabled */
 void fn_8004EA24(s32 chan, u32 command);  /* PADControlMotor */
 void fn_8008DF30(s32 port, u8 stopHard);  /* JUTGamePad::CRumble::stopMotor */
 
+/* JUTGamePad::CRumble::triggerPatternedRumble */
+static inline void triggerPatternedRumble(CRumble* self, u32 length) {
+    if (self->mData != NULL && self->mFrameCount != 0) {
+        self->mLength = length;
+        self->mFrame = 0;
+    }
+}
+
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
     /* 0x04 */ struct JSUPtrList* mList;
@@ -306,6 +314,16 @@ extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color) {
     self->mColor3 = color;
     self->mColor4 = color;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008CD0C(JUTFont* self, JUTColor color1, JUTColor color2) {
+    self->mColor1 = color1;
+    self->mColor2 = color1;
+    self->mColor3 = color2;
+    self->mColor4 = color2;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

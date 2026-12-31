@@ -131,6 +131,31 @@ typedef struct J3DTevSwapModeTable {
 
 extern const J3DTevSwapModeTableInfo lbl_8053BBD0; /* j3dDefaultTevSwapModeTable */
 
+#pragma cplusplus on
+typedef struct J3DTexMtxInfo {
+    /* 0x00 */ u8 mProjection;
+    /* 0x01 */ u8 mInfo;
+    /* 0x04 */ f32 mCenter[3];
+    /* 0x10 */ f32 mScale[2];
+    /* 0x18 */ s16 mRotation;
+    /* 0x1C */ f32 mTranslation[2];
+    /* 0x24 */ f32 mEffectMtx[4][4];
+} J3DTexMtxInfo; /* size = 0x64 */
+#pragma cplusplus reset
+
+void* fn_80084370(u32 size);                                    /* operator new */
+void fn_800E4870(J3DTexMtxInfo* dst, const J3DTexMtxInfo* src); /* J3DTexMtxInfo::operator= */
+
+#pragma cplusplus on
+typedef struct J3DTexMtx : public J3DTexMtxInfo {
+    J3DTexMtx(const J3DTexMtxInfo& info) { fn_800E4870(this, &info); }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x64 */ f32 mMtx[3][4];
+} J3DTexMtx; /* size = 0x94 */
+#pragma cplusplus reset
+
 typedef struct J3DTevStageInfo {
     /* 0x00 */ u8 unk_0x00[0x14]; /* the fields are in text_800C2710.c */
 } J3DTevStageInfo; /* size = 0x14 */

@@ -9,18 +9,27 @@ typedef struct Vec2f {
     f32 y;
 } Vec2f;
 
-typedef struct Vec3f {
+#pragma cplusplus on
+
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+
     f32 x;
     f32 y;
     f32 z;
-} Vec3f;
+};
 
-typedef struct SinCosEntry {
+struct SinCosEntry {
     f32 sin;
     f32 cos;
-} SinCosEntry;
+};
 
-typedef struct UnkActor_801BE86C {
+struct UnkActor_801BE86C {
     /* 0x000 */ u8 unk_0x0[0x4];
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x8[0x4];
@@ -33,22 +42,17 @@ typedef struct UnkActor_801BE86C {
     /* 0x198 */ s32 unk_0x198;
     /* 0x19C */ u8 unk_0x19C[0x10C];
     /* 0x2A8 */ s16 mAngle;
-} UnkActor_801BE86C;
+};
 
+extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         /* __float_epsilon */
-extern const f32 lbl_8053ECA4;
-extern const f32 lbl_8053ECA8;
-extern const f32 lbl_8053ECAC;
-extern const f32 lbl_8053ECD8; /* 32.0f */
-extern const f32 lbl_8053ECDC; /* 0.0f */
-extern const f32 lbl_8053ECE0; /* 0.5f */
-extern const f32 lbl_8053ECE4; /* 3.0f */
-extern const f32 lbl_8053ECE8; /* speed */
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+void fn_801BE86C(UnkActor_801BE86C* self);
+}
 
 static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
     return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);

@@ -25,3 +25,10 @@ void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 
+UnkClass_8030E718* fn_8030E718(UnkClass_8030E718* self) {
+    self->vtable = lbl_804AA9E4;
+    fn_80046898(self->unk_0xE4);
+    fn_80046898(self->unk_0x114);
+    fn_80066FFC(self->unk_0x1F0, fn_8003B2CC, NULL, sizeof(Vec3), 128);
+    return self;
+}

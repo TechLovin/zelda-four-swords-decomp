@@ -1,6 +1,91 @@
 /* Functions from 0x80097064 to 0x800A6898, found by decomp-toolkit. */
 #include "common.h"
 
+/* J3D key frame animations and the resource blocks they are loaded from */
+typedef struct J3DAnmTransformKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ f32* mScaleData;
+    /* 0x14 */ s16* mRotData;
+    /* 0x18 */ f32* mTransData;
+    /* 0x1C */ u8 unk_0x1C[0x6];
+    /* 0x22 */ u16 mTrackNum;
+    /* 0x24 */ s32 mDecShift;
+    /* 0x28 */ void* mAnmTable;
+} J3DAnmTransformKey;
+
+typedef struct J3DAnmTransformKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 mDecShift;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u8 unk_0x0E[0x6];
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mScaleOffset;
+    /* 0x1C */ u32 mRotOffset;
+    /* 0x20 */ u32 mTransOffset;
+} J3DAnmTransformKeyData;
+
+typedef struct J3DAnmColorKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16 unk_0x10;
+    /* 0x12 */ u16 unk_0x12;
+    /* 0x14 */ u16 unk_0x14;
+    /* 0x16 */ u16 unk_0x16;
+    /* 0x18 */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
+    /* 0x20 */ u8 mUpdateMaterialName[0x10]; // JUTNameTab
+    /* 0x30 */ s16* mColorR;
+    /* 0x34 */ s16* mColorG;
+    /* 0x38 */ s16* mColorB;
+    /* 0x3C */ s16* mColorA;
+    /* 0x40 */ void* mAnmTable;
+} J3DAnmColorKey;
+
+typedef struct J3DAnmColorKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 unk_0x09[0x3];
+    /* 0x0C */ s16 mFrameMax;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u16 unk_0x10;
+    /* 0x12 */ u16 unk_0x12;
+    /* 0x14 */ u16 unk_0x14;
+    /* 0x16 */ u16 unk_0x16;
+    /* 0x18 */ u32 mTableOffset;
+    /* 0x1C */ u32 mUpdateMaterialIDOffset;
+    /* 0x20 */ u32 mNameTabOffset;
+    /* 0x24 */ u32 mROffset;
+    /* 0x28 */ u32 mGOffset;
+    /* 0x2C */ u32 mBOffset;
+    /* 0x30 */ u32 mAOffset;
+} J3DAnmColorKeyData;
+
+typedef struct J3DAnmKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmTransformKey* mAnm;
+} J3DAnmKeyLoader;
+
+extern void* lbl_80499AFC[];
+extern void* lbl_80499B10[];
+
+void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
+void* fn_800A649C(const void* base, u32 offset);
+void* fn_800A64E4(const void* base, u32 offset);
+u16* fn_800A64FC(const void* base, u32 offset);
+s16* fn_800A6514(const void* base, u32 offset);
+f32* fn_800A652C(const void* base, u32 offset);
+void* fn_800A6544(const void* base, u32 offset);
+void fn_8008E9B8(void* nameTab, const void* resource);
+
 void fn_80097128(void) {
 
 }

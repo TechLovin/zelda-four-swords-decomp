@@ -50,3 +50,32 @@ static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->right = src->right;
     dst->bottom = src->bottom;
 }
+
+void fn_8020E2D8(UnkActor* self) {
+    if (self->mState != 4) {
+        fn_801CE4BC(self);
+        if (self->mRect.right - self->mRect.left > lbl_8053FA2C && self->mRect.bottom - self->mRect.top > lbl_8053FA2C) {
+            switch (self->unk_0x280) {
+                case 2:
+                    UnkRect_set(&self->mRect, lbl_8053FA34, lbl_8053FA38, lbl_8053FA3C, lbl_8053FA40);
+                    break;
+                case 3:
+                    UnkRect_set(&self->mRect, lbl_8053FA38, lbl_8053FA44, lbl_8053FA48, lbl_8053FA40);
+                    break;
+                case 4:
+                    UnkRect_set(&self->mRect, lbl_8053FA38, lbl_8053FA4C, lbl_8053FA28, lbl_8053FA40);
+                    break;
+                case 5:
+                    UnkRect_set(&self->mRect, lbl_8053FA50, lbl_8053FA54, lbl_8053FA3C, lbl_8053FA40);
+                    break;
+            }
+            if (self->mFlags & 0x8000) {
+                f32 left = self->mRect.left;
+
+                self->mRect.left = -self->mRect.right;
+                self->mRect.right = -left;
+            }
+            UnkRect_copy(&self->unk_0x070, &self->mRect);
+        }
+    }
+}

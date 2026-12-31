@@ -2644,15 +2644,15 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
+extern "C" void fn_800A0A80(J2DWindow* __restrict self, const TBox2& __restrict box, const TBox2& contentsBox) {
+    Mtx mtx;
+
     if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
         self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
         fn_8005FDF4(self->mPositionMtx, 0);
         fn_8005FE94(0);
         self->mColorAlpha = self->mAlpha;
         fn_800A05FC(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
-
-        Mtx mtx;
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
     }
@@ -2886,7 +2886,10 @@ extern "C" void fn_800A3290(J2DWindowEx* self, const TBox2& box) {
     JUTTexture* textures[4];
     bool missing = false;
     for (s32 i = 0; i < 4; i++) {
-        if (self->mFrameMaterial[i] == 0 || self->mFrameMaterial[i]->getTevBlock() == 0) {
+        if (self->mFrameMaterial[i] == 0) {
+            return;
+        }
+        if (self->mFrameMaterial[i]->getTevBlock() == 0) {
             return;
         }
         textures[i] = (JUTTexture*)self->mFrameMaterial[i]->getTevBlock()->getTexture(0);

@@ -50,3 +50,30 @@ const char lbl_8048FB10[] = "/GC4Sword_usa/AudioRes/JaiInit.baa";
 const char lbl_8048FB34[] = "/GC4Sword_usa/AudioRes/Seqs/JaiSeqs.arc";
 const char lbl_8048FB5C[] = "audio data load end!!\n";
 const char lbl_8048FB74[] = "auido init end!!\n";
+
+extern "C" void fn_80442810(UnkStruct_80442810* self) {
+    if (self->mIsInitialized) {
+        return;
+    }
+    if (lbl_8053AEE8 == NULL) {
+        lbl_8053AEE8 = fn_804019A8(lbl_8048FB10, 2, lbl_80529DEC.unk_0x04);
+        if (lbl_8053AEE8 == NULL) {
+            return;
+        }
+    }
+    if (lbl_8053AEEC == NULL) {
+        lbl_8053AEEC = fn_80401E10(lbl_8048FB34, 1, lbl_80529DEC.unk_0x04);
+        if (lbl_8053AEEC == NULL) {
+            return;
+        }
+    }
+    if (lbl_8053AEE8->mIsDone == 1 && lbl_8053AEEC->mIsDone == 1) {
+        OSReport(lbl_8048FB5C);
+        fn_80459AE4(lbl_80529DEC.unk_0x0C, lbl_80529DEC.unk_0x04, 0x800000, lbl_8053AEE8->mData, lbl_8053AEEC->mData);
+        fn_800838F4(lbl_8053AEE8->mData, NULL);
+        delete lbl_8053AEE8;
+        delete lbl_8053AEEC;
+        OSReport(lbl_8048FB74);
+        self->mIsInitialized = 1;
+    }
+}

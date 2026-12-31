@@ -16,3 +16,9 @@ s32 fn_800346EC(void) {
 s32 fn_800346F4(void) {
     return 0;
 }
+
+s32 fn_800346FC(s32 unused, s32* obj, s32* args) {
+    fn_80037FC8(obj, (s16*)(obj[0] + args[0]));
+    return 0;
+}
+

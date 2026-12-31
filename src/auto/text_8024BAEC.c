@@ -27,3 +27,25 @@ typedef struct UnkPlayer {
 extern const f32 lbl_80540034; /* 0.0f */
 
 void fn_8024B2E0(UnkPlayer* player);
+
+void fn_8024BAEC(UnkPlayer* player) {
+    int i;
+
+    if (player->unk_0x1216) {
+        return;
+    }
+    if (player->unk_0x454) {
+        fn_8024B2E0(player);
+        return;
+    }
+    for (i = 0; i < TRAIL_LENGTH; i++) {
+        player->unk_0x38[i].x = player->unk_0x8.x;
+        player->unk_0x38[i].y = player->unk_0x8.y;
+        player->unk_0x38[i].z = player->unk_0x8.z;
+        if (player->unk_0x8.z > lbl_80540034) {
+            player->unk_0x284[i] = TRUE;
+        } else {
+            player->unk_0x284[i] = FALSE;
+        }
+    }
+}

@@ -13,3 +13,6 @@ typedef struct UnkStruct_8053AB10 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+void fn_8018330C(s32* arg0) {
+    *arg0 = lbl_8053AB10->unk_0x2C->unk_0x04;
+}

@@ -3034,6 +3034,23 @@ extern "C" bool fn_800B2AE0(J2DPictureEx* self) {
     return self->remove(texGenNum - 1);
 }
 
+extern "C" bool fn_800B2B44(J2DPictureEx* self, JUTTexture* texture) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    if (self->mMaterial->mTevBlock == 0) {
+        return false;
+    }
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    u8 i;
+    for (i = 0; i < texGenNum; i++) {
+        if (self->mMaterial->mTevBlock->getTexture(i) == texture) {
+            break;
+        }
+    }
+    return self->remove(i);
+}
+
 extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
     for (u8 i = 0; i < stageNum; i++) {
         if (i < 4) {

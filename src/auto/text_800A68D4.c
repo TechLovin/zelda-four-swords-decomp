@@ -271,6 +271,17 @@ typedef struct J2DTextBoxEx {
     /* 0x144 */ J2DAnmVisibilityFull* mAnmVisibility;
 } J2DTextBoxEx;
 
+/* The preset TEV stage settings a J2DTextBoxEx can use (index into lbl_80463270's tables) */
+typedef enum J2DTextBoxExStage {
+    J2DTEXTBOXEX_STAGE_0,
+    J2DTEXTBOXEX_STAGE_1,
+    J2DTEXTBOXEX_STAGE_2
+} J2DTextBoxExStage;
+
+/* J2DTextBoxEx::setStage(J2DTevStage*, stage_enum) */
+extern "C" void fn_800B6E00(J2DTextBoxEx* self, J2DTevStage* stage, J2DTextBoxExStage type);
+extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, struct JUTColor* black, struct JUTColor* white);
+
 /* J2DPane::isUsed(const ResFONT*) */
 extern "C" bool fn_800963B0(J2DTextBoxEx* self, const ResFONT* font);
 /* J2DMaterial::setAnimation(J2DAnmColor*) */

@@ -65,10 +65,6 @@ extern const f32 lbl_80543E70; /* 1.0f */
 JAUSoundObject* fn_8003EE34(JAUSoundObject* self, void* position, u8 numHandles, JKRHeap* heap);
 JKRDisposer* fn_8007E6F4(JKRDisposer* self); // JKRDisposer's constructor
 
-static inline void setSoundIDs(UnkSoundObject_804578F4* self, JAISoundID id1, JAISoundID id2) {
-    self->unk_0x54 = id1;
-    self->unk_0x58 = id2;
-}
 
 UnkSoundObject_804578F4* fn_804578F4(UnkSoundObject_804578F4* self, const UnkVec3f* pos, JKRHeap* heap, u8 numHandles) {
     JAISoundID id1;

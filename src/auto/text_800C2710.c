@@ -1218,6 +1218,26 @@ s32 fn_800C7034(void) {
     return 0;
 }
 
+void fn_800C73EC(J3DMaterialAnm* self) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        self->mMatColorAnm[i].mAnmFlag = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        self->mTexNoAnm[i].mAnmFlag = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevColorAnm[i].mAnmFlag = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->mTevKColorAnm[i].mAnmFlag = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        self->mTexMtxAnm[i].mAnmFlag = 0;
+    }
+}
+
 s32 fn_800C7648(void) {
     return 0;
 }

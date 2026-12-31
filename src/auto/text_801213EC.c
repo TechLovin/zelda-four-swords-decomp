@@ -9,6 +9,10 @@ s32 fn_801213F4(void) {
     return 0;
 }
 
+s32 fn_801213FC(void) {
+    return 0;
+}
+
 void fn_80121404(void) {
 
 }

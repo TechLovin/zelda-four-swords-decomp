@@ -885,7 +885,9 @@ typedef struct GXData {
     /* 0x0B0 */ u32 matColor[2];
     /* 0x0B8 */ u32 suTs0[8];
     /* 0x0D8 */ u32 suTs1[8];
-    /* 0x0F8 */ u8 unk_0x0F8[0x1DC - 0xF8];
+    /* 0x0F8 */ u8 unk_0x0F8[0x124 - 0xF8];
+    /* 0x124 */ u32 iref;
+    /* 0x128 */ u8 unk_0x128[0x1DC - 0x128];
     /* 0x1DC */ u32 bpMask;
     /* 0x1E0 */ u32 cpDispSrc;
     /* 0x1E4 */ u32 cpDispSize;
@@ -5600,6 +5602,7 @@ void fn_8005BFA4(u16 x, u16 y, u32* color) {
     *color = *(u32*)addr;
 }
 
+#pragma dont_inline on
 void fn_8005C00C(s16 interrupt, OSContext* context) {
     u16 token;
     OSContext exceptionContext;
@@ -5617,7 +5620,7 @@ void fn_8005C00C(s16 interrupt, OSContext* context) {
     SET_REG_FIELD(reg, 1, 2, 1);
     GX_SET_PE_REG(5, reg);
 }
-
+#pragma dont_inline reset
 void fn_8005C0D8(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
     u32 reg;
@@ -5650,10 +5653,34 @@ void fn_8005C46C(s32 mode) {
     __GXData->dirtyState |= 4;
 }
 
+void fn_8005C4B0(u32 enable) {
+    SET_REG_FIELD(__GXData->genMode, 1, 19, enable);
+    GX_WRITE_BP_REG(0xFE080000);
+    GX_WRITE_BP_REG(__GXData->genMode);
+}
+
+void fn_8005C4E4(void) {
+    GX_WRITE_BP_REG(__GXData->genMode);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht) {
+    __GXData->cpDispSrc = 0;
+    SET_REG_FIELD(__GXData->cpDispSrc, 10, 0, left);
+    SET_REG_FIELD(__GXData->cpDispSrc, 10, 10, top);
+    SET_REG_FIELD(__GXData->cpDispSrc, 8, 24, 0x49);
+
+    __GXData->cpDispSize = 0;
+    SET_REG_FIELD(__GXData->cpDispSize, 10, 0, wd - 1);
+    SET_REG_FIELD(__GXData->cpDispSize, 10, 10, ht - 1);
+    SET_REG_FIELD(__GXData->cpDispSize, 8, 24, 0x4A);
+}
+
 void fn_8005C600(u16 width, u16 height) {
-    u16 stride = (s32)width * 2;
+    u16 stride;
 
     __GXData->cpDispStride = 0;
+    stride = (s32)width * 2;
     SET_REG_FIELD(__GXData->cpDispStride, 10, 0, stride >> 5);
     SET_REG_FIELD(__GXData->cpDispStride, 8, 24, 0x4D);
 }
@@ -5663,7 +5690,7 @@ void fn_8005C764(s32 mode) {
     SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
 }
 
-void fn_8005C788(s32 clamp) {
+void fn_8005C788(u32 clamp) {
     u8 clampTop = (clamp & 1) == 1;
     u8 clampBottom = (clamp & 2) == 2;
 

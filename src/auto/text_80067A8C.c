@@ -752,6 +752,11 @@ extern void* memmove(void* dst, const void* src, u32 n);
 s32 EXIGetID(s32 chan, u32 dev, u32* id);
 void SetExiInterruptMask(s32 chan, EXIControl* exi);
 
+/* SI polling handlers (names after the Dolphin SDK's SISamplingRate.c / SIBios.c) */
+typedef void (*OSInterruptHandler)(s16 interrupt, OSContext* context);
+extern OSInterruptHandler lbl_804B9A38[4]; /* RDSTHandler */
+BOOL fn_80074260(BOOL enable);             /* SIEnablePollingInterrupt */
+
 /* fdlibm (MSL) */
 extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */

@@ -1544,6 +1544,13 @@ BOOL fn_800772F4(int c) {
     return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
 }
 
+void fn_80077324(TParseResource* self, TResourceContainer* container) {
+    self->vtable = lbl_804989D0;
+    self->vtable = lbl_804989BC;
+    self->mContainer = container;
+    self->mResource = NULL;
+}
+
 extern void* lbl_804989BC[];
 void* fn_80087714(void* self, s16 flag);
 void* dtor_8007734C(void** self, s16 flag) {

@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct {
+    u8 unk_0x0[0x131DF];
+    u8 unk_0x131DF[1];
+} UnkStruct_802D6A9C;
+
+typedef struct {
     f32 x;
     f32 y;
     f32 z;
@@ -40,5 +45,11 @@ void fn_8018A5B8(Vec3f* vec, f32 x, f32 y, f32 z) {
 
 void fn_8018A5C8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xBB) = arg1;
+}
+
+UnkStruct_802D6A9C* fn_801F856C(void);
+void fn_801F68E0(UnkStruct_802D6A9C* self);
+void fn_8018A660(void) {
+    fn_801F68E0(fn_801F856C());
 }
 

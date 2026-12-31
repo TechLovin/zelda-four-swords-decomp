@@ -43,3 +43,13 @@ UnkBox2f* fn_80095FB4(J2DPane* pane);
 
 #pragma exceptions on
 
+#pragma cplusplus on
+extern "C" void fn_80402E70(UnkPane* self) {
+    self->mX = fn_80095FB4(self->mPane)->x1;
+    self->mY = fn_80095FB4(self->mPane)->y1;
+    self->mWidth = self->mPane->getWidth();
+    self->mHeight = self->mPane->getHeight();
+    self->mCenterX = self->mX + lbl_80543868 * self->mWidth;
+    self->mCenterY = self->mY + lbl_80543868 * self->mHeight;
+}
+#pragma cplusplus reset

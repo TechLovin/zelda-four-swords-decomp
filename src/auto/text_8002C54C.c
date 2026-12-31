@@ -64,6 +64,25 @@ typedef struct JASDspTChannel {
     /* 0x158 */ u8 unk_0x158[0x180 - 0x158];
 } JASDspTChannel; // size 0x180
 
+/* JAudio2's JASWaveInfo */
+typedef struct JASWaveInfo {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+    /* 0x24 */ s32* unk_0x24;
+} JASWaveInfo; // size 0x28
+
+extern const u8 lbl_8053B124[8]; // samples per block of each wave format
+extern const u8 lbl_8053B12C[8]; // bytes per block of each wave format
+
 /* JAudio2's JASLfo */
 typedef struct JASLfo {
     /* 0x00 */ u32 unk_0x0;

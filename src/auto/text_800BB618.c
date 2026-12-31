@@ -53,6 +53,10 @@ void fn_800BECFC(void) {
 
 }
 
+s32 fn_800BF31C(void) {
+    return 0;
+}
+
 void fn_800BF420(void) {
 
 }

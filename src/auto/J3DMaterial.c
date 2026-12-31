@@ -1482,6 +1482,19 @@ void fn_800C1D74(void) {
     } while (i < 256);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C1DB8(J3DDrawBuffer* self) {
+    self->mDrawMode = 0;
+    self->mSortMode = 0;
+    self->mZNear = 1.0f;
+    self->mZFar = 10000.0f;
+    self->mpZMtx = 0;
+    self->mpCallBackPacket = 0;
+    self->mEntryTableSize = 0x20;
+    self->calcZRatio();
+}
+#pragma cplusplus reset
+
 s32 fn_800C20E8(void) {
     return 0xFFFF;
 }

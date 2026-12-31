@@ -347,6 +347,19 @@ void* fn_804285F4(MovieOpenThread* self, void* param) {
     return NULL;
 }
 
+BOOL fn_80428630(void) {
+    fn_80429784(0);
+    lbl_8053AEAC = fn_800838C8(fn_8042E758(), 0x1C0000, 0x20);
+    if (lbl_8053AEAC == NULL) {
+        return FALSE;
+    }
+    if (!fn_8042E29C(fn_8004632C(fn_80045214()) + 1)) {
+        return FALSE;
+    }
+    fn_8042E278();
+    return TRUE;
+}
+
 BOOL fn_804286A0(void) {
     return lbl_8053AEB8 == 2;
 }

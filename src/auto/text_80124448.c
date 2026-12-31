@@ -144,60 +144,6 @@ static inline void createActors(UnkStruct_80124448* self) {
     }
 }
 
-static inline BOOL createActor(UnkStruct_80124448* self, s32 index, const Vec3f* pos) {
-    self->ids[index] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, pos, 0, -1, -1);
-    s32 id = self->ids[index];
-    if (id < 0) {
-        return FALSE;
-    }
-    UnkActor_80124448* actor = getActor(id);
-    if (actor != NULL) {
-        actor->unk_0x11D = 0;
-    }
-    return TRUE;
-}
-
-static inline void createActors2(UnkStruct_80124448* self) {
-    self->unkVirtual_0x7C();
-    if (self->unk_0x332 != 0) {
-        Vec3f pos;
-
-        Vec3f_copy(&pos, &self->mPos);
-        pos.x -= lbl_8053C9BC;
-        for (s32 i = 0; i < self->count; i++) {
-            pos.x += lbl_8053C9B0;
-            if (!createActor(self, i, &pos)) {
-                break;
-            }
-        }
-    }
-}
-
-static inline void createActors3(UnkStruct_80124448* self) {
-    s32 id;
-    s32 i;
-    UnkActor_80124448* actor;
-    Vec3f pos;
-
-    self->unkVirtual_0x7C();
-    if (self->unk_0x332 == 0) {
-        return;
-    }
-    Vec3f_copy(&pos, &self->mPos);
-    pos.x -= lbl_8053C9BC;
-    for (i = 0; i < self->count; i++) {
-        pos.x += lbl_8053C9B0;
-        id = self->ids[i] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &pos, 0, -1, -1);
-        if (id < 0) {
-            return;
-        }
-        actor = getActor(id);
-        if (actor != NULL) {
-            actor->unk_0x11D = 0;
-        }
-    }
-}
-
 void fn_80124448(UnkStruct_80124448* self) {
     fn_801F5938(self);
     lbl_80539F30 = self->mId;
@@ -210,6 +156,6 @@ void fn_80124448(UnkStruct_80124448* self) {
     self->unkVirtual_0x74();
     fn_802D7440(fn_802D6A9C(), 0);
     if (self->unk_0x332 != 0) {
-        createActors3(self);
+        createActors(self);
     }
 }

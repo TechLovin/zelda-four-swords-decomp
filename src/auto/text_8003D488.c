@@ -394,6 +394,39 @@ void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JK
                   u32 offset, s32* compression, u32* returnSize);
 }
 
+struct JAISeqDataRegion {
+    void set(void* addr, u32 size) {
+        mAddr = addr;
+        mSize = size;
+    }
+
+    /* 0x0 */ void* mAddr;
+    /* 0x4 */ u32 mSize;
+}; // size 0x8
+
+struct JAUSeqDataBlock {
+    /* 0x00 */ JSUPtrLink mLink;
+    /* 0x10 */ u32 mSoundID; /* 0xFFFFFFFF: none */
+    /* 0x14 */ JAISeqDataRegion mRegion;
+    /* 0x1C */ s32 mLoadStatus;
+}; // size 0x20
+
+extern "C" {
+BOOL OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32 level);
+void* fn_800844C4(u32 size, s32 alignment);                             /* operator new[] */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);                     /* JSUPtrList::append */
+JAUSeqDataBlock* fn_8003BA20(JAUSeqDataBlock* self);                    /* JAUSeqDataBlock::JAUSeqDataBlock */
+u8 fn_8003BC0C(JAUDynamicSeqDataMgr* self, JAUSeqDataBlock* block);     /* JAUDynamicSeqDataBlocks::appendDynamicSeqDataBlock */
+}
+
+struct JASCriticalSection {
+    JASCriticalSection() { mInterruptState = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mInterruptState); }
+
+    /* 0x0 */ s32 mInterruptState;
+}; // size 0x4
+
 /* JAUSection::newStaticSeqDataBlock_ */
 extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size);
 
@@ -631,6 +664,27 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
         sectionHeap = fn_8003E4F8(sectionHeap, heap, setInstance, freeSize);
     }
     return sectionHeap;
+}
+
+extern "C" JAUSection* fn_8003E6F8(JAUSection* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804955A4;
+        /* the section's data starts with mSeqDataMgr */
+        if (&self->mSeqDataMgr != NULL) {
+            JSUList_dt(&self->unk_0xC4);
+            JSUListHolder_dt(&self->mBankTables);
+            JSUList_dt(&self->unk_0x60);
+            JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
+        }
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        fn_8007E75C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 extern "C" {

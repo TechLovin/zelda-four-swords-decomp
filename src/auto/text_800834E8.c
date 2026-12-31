@@ -189,6 +189,17 @@ extern "C" void* fn_800843BC(u32 size, int alignment) {
     return 0;
 }
 
+extern "C" void* fn_8008440C(u32 size, JKRHeap* heap, int alignment) {
+    if (heap != 0) {
+        return heap->alloc(size, alignment);
+    }
+
+    if (lbl_8053A8AC != 0) {
+        return lbl_8053A8AC->alloc(size, alignment);
+    }
+    return 0;
+}
+
 extern "C" void dtor_80084580(void* ptr) {
     fn_800838F4(ptr, 0);
 }

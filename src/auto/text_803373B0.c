@@ -10,3 +10,14 @@ typedef struct UnkActor {
     /* 0x230 */ s32 unk_0x230; /* frames until unk_0x234 toggles */
     /* 0x234 */ s32 unk_0x234; /* 0 or 1 */
 } UnkActor;
+
+void fn_803373B0(UnkActor* self) {
+    self->unk_0x230--;
+    if (self->unk_0x230 <= 0) {
+        if ((self->unk_0x90 & 0xF) == 0) {
+            self->unk_0x234++;
+            self->unk_0x234 &= 1;
+        }
+        self->unk_0x230 = 10;
+    }
+}

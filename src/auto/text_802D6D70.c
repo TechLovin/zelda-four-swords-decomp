@@ -125,6 +125,13 @@ void fn_802D766C(UnkStruct_802D7544* self, u8 arg1, s32 arg2) {
     }
 }
 
+BOOL fn_802D76A8(UnkStruct_802D7544* self, s32 index) {
+    if (self->unk_0x3548[self->unk_0x18][self->unk_0x14][index / 32] & (1 << (index % 32))) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_802D7790(void* self, s32 index, s32 flags) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131B8[index] &= flags ^ 0xFF;
 }

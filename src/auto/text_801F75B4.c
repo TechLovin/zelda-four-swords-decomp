@@ -78,9 +78,7 @@ extern "C" s32 fn_801F76F0(UnkManager_801F75B4* self, u32 type, s32 arg2, const 
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && arg2 == actor->unk_0x004 &&
             excludeId != actor->unk_0x198) {
-            f32 dy = actor->mPosition.y - pos->y;
-            f32 dx = actor->mPosition.x - pos->x;
-            f32 distance = dx * dx + dy * dy;
+            f32 distance = distanceSquared(&actor->mPosition, pos);
             if (distance < minDistance) {
                 minDistance = distance;
                 id = actor->unk_0x198;
@@ -101,7 +99,7 @@ extern "C" s32 fn_801F778C(UnkManager_801F75B4* self, u32 type, const Vec2f* pos
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
             f32 dx = pos->x - actor->mPosition.x;
             f32 dy = pos->y - actor->mPosition.y;
-            f32 distance = dx * dx + dy * dy;
+            f32 distance = square(dx) + square(dy);
             if (distance < minDistance) {
                 id = actor->unk_0x198;
                 minDistance = distance;

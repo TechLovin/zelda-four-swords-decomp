@@ -72,6 +72,33 @@ J3DIndTexMtx* fn_800BE7B4(J3DIndTexMtx* self, s16 shouldDelete);
 J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self);
 J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self);
 
+static inline void J3DIndTevStage_setInfo(J3DIndTevStage* self, const J3DIndTevStageInfo* info) {
+    self->mInfo = (self->mInfo & ~0x3) | info->mIndStage;
+    self->mInfo = (self->mInfo & ~0xC) | (info->mIndFormat << 2);
+    self->mInfo = (self->mInfo & ~0x70) | (info->mBiasSel << 4);
+    self->mInfo = (self->mInfo & ~0x1E00) | (info->mMtxSel << 9);
+    self->mInfo = (self->mInfo & ~0xE000) | (info->mWrapS << 13);
+    self->mInfo = (self->mInfo & ~0x70000) | (info->mWrapT << 16);
+    self->mInfo = (self->mInfo & ~0x100000) | (info->mPrev << 20);
+    self->mInfo = (self->mInfo & ~0x80000) | (info->mLod << 19);
+    self->mInfo = (self->mInfo & ~0x180) | (info->mAlphaSel << 7);
+}
+
+static inline J3DIndBlock* J3DIndBlock_ct(J3DIndBlock* self) {
+    self->vtbl = lbl_8049A598;
+    return self;
+}
+
+static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
+    J3DIndBlock_ct(&self->base);
+    self->base.vtbl = lbl_8049B8E4;
+    fn_80066FFC(self->mIndTexOrder, fn_800BE828, NULL, sizeof(J3DIndTexOrder), 4);
+    fn_80066FFC(self->mIndTexMtx, fn_800BE7F0, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
+    fn_80066FFC(self->mIndTexCoordScale, fn_800BE7A8, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
+    fn_800D3DB4(self);
+    return self;
+}
+
 void fn_800BC488(void) {
 
 }
@@ -86,6 +113,20 @@ void fn_800BDD1C(void) {
 
 void fn_800BE308(void) {
 
+}
+
+J3DIndTevStage* fn_800BE30C(J3DIndTevStage* self) {
+    self->mInfo = 0;
+    self->mInfo = (self->mInfo & ~0x3) | lbl_80463504.mIndStage;
+    self->mInfo = (self->mInfo & ~0xC) | (lbl_80463504.mIndFormat << 2);
+    self->mInfo = (self->mInfo & ~0x70) | (lbl_80463504.mBiasSel << 4);
+    self->mInfo = (self->mInfo & ~0x1E00) | (lbl_80463504.mMtxSel << 9);
+    self->mInfo = (self->mInfo & ~0xE000) | (lbl_80463504.mWrapS << 13);
+    self->mInfo = (self->mInfo & ~0x70000) | (lbl_80463504.mWrapT << 16);
+    self->mInfo = (self->mInfo & ~0x100000) | (lbl_80463504.mPrev << 20);
+    self->mInfo = (self->mInfo & ~0x80000) | (lbl_80463504.mLod << 19);
+    self->mInfo = (self->mInfo & ~0x180) | (lbl_80463504.mAlphaSel << 7);
+    return self;
 }
 
 J3DTevOrder* fn_800BE630(J3DTevOrder* self) {

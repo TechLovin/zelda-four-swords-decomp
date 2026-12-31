@@ -56,10 +56,6 @@ struct UnkEntry_80455770 {
 }; // size 0x14
 
 struct UnkClass_80455770 {
-    void setColor(int i, JUTColor color) {
-        JUTColor* entryColor = &mEntries[i].mColor;
-        entryColor->set(color.r, color.g, color.b, color.a);
-    }
     void setEntry(int i, u8 type, const Vec3f& pos, f32 size, JUTColor color) {
         JUTColor* entryColor = &mEntries[i].mColor;
 

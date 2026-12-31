@@ -377,6 +377,13 @@ struct TBox2 {
 
 typedef f32 Mtx[3][4];
 
+typedef enum {
+    GX_CULL_NONE,
+    GX_CULL_FRONT,
+    GX_CULL_BACK,
+    GX_CULL_ALL
+} GXCullMode;
+
 class J2DPane {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

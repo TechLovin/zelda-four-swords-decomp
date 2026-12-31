@@ -2189,6 +2189,35 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C2CF0(J3DModel* self) {
+    lbl_80536C50.setModel(self);
+
+    u16 materialNum = self->getModelData()->getMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        lbl_80536C50.setMatPacket(self->getMatPacket(i));
+
+        J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
+        material->calcDiffTexMtx(self->getAnmMtx(material->getJoint()->mJntNo));
+    }
+
+    u16 shapeNum = self->getModelData()->getShapeNum();
+    for (u16 i = 0; i < shapeNum; i++) {
+        J3DShapePacket* shapePacket = self->getShapePacket(i);
+        J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
+
+        for (u16 j = 0; (int)j < 8; j++) {
+            J3DTexMtx* texMtx = texGenBlock->getTexMtx(j);
+            J3DTexMtxObj* texMtxObj = shapePacket->getTexMtxObj();
+
+            if (texMtx != NULL && texMtxObj != NULL) {
+                fn_800468C4(texMtx->mMtx, texMtxObj->getMtx(j));
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 /* J3DModel::update */
 extern "C" void fn_800C2E30(J3DModelVirtual* self) {
     self->calc();
@@ -6378,6 +6407,54 @@ extern "C" void fn_800DD230(J3DPEBlockFull* self, J3DPEBlock* block) {
         break;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DD504(J3DTexGenBlockBasic* self, const Mtx modelMtx) {
+    Mtx mtx;
+
+    for (s32 i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            u32 mode = ((J3DTexMtx*)self->mTexMtx[i])->mInfo & 0x3F;
+            self->mTexCoord[i].mTexMtxReg = self->mTexCoord[i].mTexGenMtx;
+            switch (mode) {
+            case 1:
+            case 6:
+            case 7:
+                fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 2:
+            case 8:
+                if (!(lbl_80536C50.mFlags & 4)) {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], modelMtx);
+                } else {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                }
+                break;
+            case 3:
+            case 9:
+                fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 5:
+            case 10:
+            case 11:
+                if (!(lbl_80536C50.mFlags & 8)) {
+                    fn_800468C4(modelMtx, mtx);
+                    mtx[0][3] = 0.0f;
+                    mtx[1][3] = 0.0f;
+                    mtx[2][3] = 0.0f;
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], mtx);
+                } else {
+                    fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                }
+                break;
+            default:
+                fn_800C1108((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800DD784(J3DTexGenBlockBasic* self) {

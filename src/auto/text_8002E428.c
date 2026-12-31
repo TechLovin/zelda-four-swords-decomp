@@ -13,9 +13,29 @@ typedef struct UnkTable_8002E800 {
     /* 0x8 */ UnkEntry_8002E800* mEntries;
 } UnkTable_8002E800; /* size 0xC */
 
+typedef struct JASInstEffect {
+    /* 0x0 */ struct JASInstEffect* mNext;
+} JASInstEffect;
+
+/* names inferred from JAudio ('BSIC' type id, key map of 0xC byte entries) */
+typedef struct JASBasicInst {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ f32 unk_0x4;
+    /* 0x08 */ f32 unk_0x8;
+    /* 0x0C */ void* mOscs[2];
+    /* 0x14 */ JASInstEffect* mEffects;
+    /* 0x18 */ u32 mKeymapCount;
+    /* 0x1C */ UnkTable_8002E800* mKeymap;
+} JASBasicInst; /* size 0x20 */
+
 void dtor_80084580(void* ptr); /* operator delete */
 void fn_800845A4(void* ptr); /* operator delete[] */
 void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */
+void fn_80066F08(void* array, void* dtor); /* __destroy_new_array */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+
+UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
+void fn_8002E890(UnkTable_8002E800* self);
 
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete) {
     if (self != NULL) {

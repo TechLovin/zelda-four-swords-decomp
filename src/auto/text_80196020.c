@@ -460,12 +460,13 @@ UnkActor* fn_80196834(UnkActor* self, s16 flag) {
 
 void fn_801968C8(UnkActor* self) {
     s32 i;
+    u32 j;
 
-    for (i = 0; i < 10; i++) {
-        self->mWork[i] = 0;
+    for (j = 0; j < 10; j++) {
+        self->mWork[j] = 0;
     }
-    for (i = 0; i < 10; i++) {
-        self->mTimers[i] = 0;
+    for (j = 0; j < 10; j++) {
+        self->mTimers[j] = 0;
     }
     for (i = 0; i < 4; i++) {
         self->unk_0x318[i] = -1;

@@ -20,3 +20,6 @@ extern UnkClass_803D6D3C::StateFunc lbl_804B032C[7];
 extern "C" void fn_803D6D3C(UnkClass_803D6D3C* self) {
     (self->*lbl_804B032C[self->mState])();
 }
+
+#pragma exceptions reset
+#pragma cplusplus reset

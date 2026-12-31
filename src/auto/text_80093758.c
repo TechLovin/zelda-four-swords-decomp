@@ -234,12 +234,6 @@ public:
     /* 0x8C */ virtual void setVtxColorAnimation(J2DAnmVtxColor* anm);
     /* 0x90 */ virtual const J2DAnmTransform* animationPane(const J2DAnmTransform* transform);
 
-    void initPaneTree() {
-        JSUPaneTree* tree = &mPaneTree;
-        tree->JSUPtrList::init();
-        tree->JSUPtrLink::init(this);
-    }
-
     /* 0x04 */ u16 unk_0x04;
     /* 0x08 */ u32 mKind;
     /* 0x10 */ u64 mInfoTag;
@@ -693,7 +687,9 @@ extern "C" void fn_80094A1C(J2DPane* self) {
 /* J2DPane::J2DPane(J2DPane*, bool, u64, const TBox2&) */
 extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
     *(void**)self = lbl_80499590;
-    self->initPaneTree();
+    JSUPaneTree& tree = self->mPaneTree;
+    tree.JSUPtrList::init();
+    tree.JSUPtrLink::init(self);
     self->mTransform = 0;
     fn_80094B2C(self, parent, visible, tag, bounds);
     return self;
@@ -710,7 +706,8 @@ extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
     fn_80094CC4(self, tag, bounds);
     return self;
 }
-#pragma cplusplus on
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __restrict bounds) {
     f32 x0 = bounds.i.x;
     f32 y0 = bounds.i.y;

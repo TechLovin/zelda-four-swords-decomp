@@ -1,6 +1,77 @@
 /* Functions from 0x800BB618 to 0x800C262C, found by decomp-toolkit. */
 #include "common.h"
 
+/* J3D's material blocks. */
+typedef struct J3DTevOrder {
+    /* 0x00 */ u8 mTexCoord;
+    /* 0x01 */ u8 mTexMap;
+    /* 0x02 */ u8 mColorChan;
+    /* 0x03 */ u8 pad;
+} J3DTevOrder; // size 0x4
+
+typedef struct J3DIndTevStageInfo {
+    /* 0x00 */ u8 mIndStage;
+    /* 0x01 */ u8 mIndFormat;
+    /* 0x02 */ u8 mBiasSel;
+    /* 0x03 */ u8 mMtxSel;
+    /* 0x04 */ u8 mWrapS;
+    /* 0x05 */ u8 mWrapT;
+    /* 0x06 */ u8 mPrev;
+    /* 0x07 */ u8 mLod;
+    /* 0x08 */ u8 mAlphaSel;
+    /* 0x09 */ u8 pad[3];
+} J3DIndTevStageInfo; // size 0xC
+
+typedef struct J3DIndTevStage {
+    /* 0x00 */ u32 mInfo;
+} J3DIndTevStage; // size 0x4
+
+typedef struct J3DIndTexOrder {
+    /* 0x00 */ u8 mCoord;
+    /* 0x01 */ u8 mMap;
+    /* 0x02 */ u8 pad[2];
+} J3DIndTexOrder; // size 0x4
+
+typedef struct J3DIndTexMtx {
+    /* 0x00 */ f32 mOffsetMtx[2][3];
+    /* 0x18 */ s8 mScaleExp;
+} J3DIndTexMtx; // size 0x1C
+
+typedef struct J3DIndTexCoordScale {
+    /* 0x00 */ u8 mScaleS;
+    /* 0x01 */ u8 mScaleT;
+    /* 0x02 */ u8 pad[2];
+} J3DIndTexCoordScale; // size 0x4
+
+typedef struct J3DIndBlock {
+    /* 0x00 */ void* vtbl;
+} J3DIndBlock; // size 0x4, also J3DIndBlockNull
+
+typedef struct J3DIndBlockFull {
+    /* 0x00 */ J3DIndBlock base;
+    /* 0x04 */ u8 mIndTexStageNum;
+    /* 0x05 */ J3DIndTexOrder mIndTexOrder[4];
+    /* 0x18 */ J3DIndTexMtx mIndTexMtx[3];
+    /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
+} J3DIndBlockFull; // size 0x7C
+
+extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */
+extern const J3DIndTevStageInfo lbl_80463504; /* j3dDefaultIndTevStageInfo */
+extern const J3DTevOrder lbl_8053BBB4;        /* j3dDefaultTevOrderInfo */
+extern u8 lbl_8049A54C[];                     /* J3DIndBlockNull's vtable */
+extern u8 lbl_8049A598[];                     /* J3DIndBlock's vtable */
+extern u8 lbl_8049B8E4[];                     /* J3DIndBlockFull's vtable */
+
+void fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void* fn_80084370(u32 size);                                               /* operator new */
+void fn_800D3DB4(J3DIndBlockFull* self);
+void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src);
+J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete);
+J3DIndTexCoordScale* fn_800BE7A8(J3DIndTexCoordScale* self);
+J3DIndTexMtx* fn_800BE7B4(J3DIndTexMtx* self, s16 shouldDelete);
+J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self);
+J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self);
+
 void fn_800BC488(void) {
 
 }

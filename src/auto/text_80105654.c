@@ -10,15 +10,11 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-#pragma pack(4)
 typedef struct UnkStruct_80105654 {
     u8 unk_0x000[0x4];
     s32 unk_0x004;
     u8 unk_0x008[0x4];
-    union {
-        Vec3f mPos; // 0x00C
-        __vec2x32float__ mPosXY;
-    };
+    Vec3f mPos; // 0x00C
     u8 unk_0x018[0x2E0];
     void* mTextures[4]; // 0x2F8, count unknown
     u8 unk_0x308[0x1D];

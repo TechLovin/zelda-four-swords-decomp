@@ -50,7 +50,7 @@ typedef struct UnkSpriteDrawer_802FF3F0 {
 
 typedef struct UnkView_802FF3F0 {
     /* 0x000 */ u8 pad_0x000[0x144];
-    /* 0x144 */ UnkScissor_802FF3F0 scissor;
+    /* 0x144 */ UnkScissorBase_802FF3F0 scissor;
 } UnkView_802FF3F0;
 
 typedef struct UnkStruct_8053AB10 {

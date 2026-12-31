@@ -653,9 +653,10 @@ OSMessage fn_8042E6C0(void) {
     return fn_8042AD3C(lbl_8053AE80);
 }
 
-void fn_8042AE74(void* self, s32 arg1);
-void fn_8042E6E4(s32 arg0) {
-    fn_8042AE74(lbl_8053AE7C, arg0);
+void* fn_8042AE74(MovieOpenThread* self, void* param);
+/* Reader */
+void* fn_8042E6E4(void* param) {
+    return fn_8042AE74(lbl_8053AE7C, param);
 }
 
 void fn_8042B084(void* self, s32 arg1);

@@ -37,6 +37,7 @@ struct JAISound {
 struct JAISoundHandle {
     bool isSoundAttached() const { return mSound != 0; }
     JAISound* operator->() const { return mSound; }
+    bool hasSoundID(u32 id) const { return mSound != 0 && mSound->getID() == id; }
 
     /* 0x0 */ JAISound* mSound;
 }; // size 0x4
@@ -56,9 +57,8 @@ JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
     u32 soundID = id;
 
     for (s32 i = 0; i < self->mNumHandles; i++) {
-        JAISound* sound = self->mHandles[i].mSound;
-        if (sound != 0) {
-            u32 handleID = sound->getID();
+        if (self->mHandles[i].isSoundAttached()) {
+            u32 handleID = self->mHandles[i]->getID();
             if (handleID == soundID) {
                 return &self->mHandles[i];
             }

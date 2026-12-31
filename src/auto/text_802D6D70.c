@@ -225,6 +225,12 @@ void fn_802D8D50(UnkStruct_802D7544* self, s32 arg1);
 void fn_80308D0C(void);
 void fn_8030C928(UnkStruct_8053AB10_24* self, void* arg1);
 
+static inline void Vec3f_set(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;

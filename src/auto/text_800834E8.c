@@ -238,6 +238,15 @@ extern "C" void* fn_80084478(u32 size) {
     return 0;
 }
 
+extern "C" void* fn_800844C4(u32 size, int alignment) {
+    JKRHeap* heap = lbl_8053A8AC;
+
+    if (heap != 0) {
+        return heap->alloc(size, alignment);
+    }
+    return 0;
+}
+
 extern "C" void* fn_80084514(u32 size, JKRHeap* heap, int alignment) {
     if (heap != 0) {
         return heap->alloc(size, alignment);

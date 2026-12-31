@@ -702,6 +702,16 @@ extern "C" void fn_800849B8(JKRMemArchive* self) {
     }
 }
 
+extern "C" BOOL fn_80084A08(JKRMemArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == 0) {
+        return FALSE;
+    }
+    fileEntry->data = 0;
+    return TRUE;
+}
+
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRSolidHeap* heap;
     u32 alignedSize;

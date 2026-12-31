@@ -1397,7 +1397,8 @@ extern TRKFramingState lbl_804B8078; // gTRKFramingState
 extern s32 fn_80061A3C(void);        // TRKTestForPacket
 
 extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
-extern void fn_80061B7C(const char* msg);            // usr_puts_serial
+typedef void UARTError;
+extern UARTError fn_80061B7C(const char* msg);       // usr_puts_serial
 extern BOOL fn_80062D34(void);                       // GetTRKConnected
 extern void fn_80062D28(BOOL isConnected);           // SetTRKConnected
 extern void fn_800661F0(u8 useSerialIO);             // SetUseSerialIO
@@ -6148,10 +6149,10 @@ void GXSetMisc(s32 token, u32 val) {
         }
         break;
     case GX_MT_DL_SAVE_CONTEXT:
-        __GXData->dlSaveContext = (val != 0);
+        __GXData->dlSaveContext = val ? 1 : 0;
         break;
     case GX_MT_ABORT_WAIT_COPYOUT:
-        __GXData->abtWaitPECopy = (val != 0);
+        __GXData->abtWaitPECopy = (val > 0);
         break;
     case GX_MT_NULL:
         break;
@@ -6300,6 +6301,56 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
     }
     fn_80046228(&lbl_8053A6F4);
 }
+
+extern void fn_8005DFD4(void);
+extern void fn_8005E988(void);
+extern void fn_8005C4E4(void);
+extern void fn_8005AA14(void);
+#pragma dont_inline on
+void __GXPEInit(void) {
+    u32 reg;
+
+    __OSSetInterruptHandler(0x12, fn_8005C00C);
+    __OSSetInterruptHandler(0x13, fn_8005C0D8);
+    OSInitThreadQueue(&lbl_8053A6F4);
+    __OSUnmaskInterrupts(0x2000);
+    __OSUnmaskInterrupts(0x1000);
+
+    reg = GX_GET_PE_REG(5);
+    SET_REG_FIELD(reg, 1, 2, 1);
+    SET_REG_FIELD(reg, 1, 3, 1);
+    SET_REG_FIELD(reg, 1, 0, 1);
+    SET_REG_FIELD(reg, 1, 1, 1);
+    GX_SET_PE_REG(5, reg);
+}
+
+#pragma dont_inline on
+void fn_8005C1CC(void) {
+    u32 dirtyState = __GXData->dirtyState;
+
+    if (dirtyState & 1) {
+        fn_8005DFD4();
+    }
+    if (dirtyState & 2) {
+        fn_8005E988();
+    }
+    if (dirtyState & 4) {
+        fn_8005C4E4();
+    }
+    if (dirtyState & 8) {
+        fn_8005A958();
+    }
+    if (dirtyState & 0x10) {
+        fn_8005B290();
+    }
+    if (dirtyState & 0x18) {
+        fn_8005AA14();
+    }
+    __GXData->dirtyState = 0;
+}
+#pragma dont_inline reset
+
+#pragma dont_inline reset
 
 void fn_8005C31C(void) {
     u32 i;
@@ -6913,6 +6964,86 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SET_REG_FIELD(tevReg, 3, 4, d);
     GX_WRITE_BP_REG(tevReg);
     __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg) {
+    u32 tevReg = __GXData->tevc[stage];
+
+    SET_REG_FIELD(tevReg, 1, 18, op);
+    if (op <= 1) {
+        SET_REG_FIELD(tevReg, 2, 20, scale);
+        SET_REG_FIELD(tevReg, 2, 16, bias);
+    } else {
+        SET_REG_FIELD(tevReg, 2, 20, op >> 1);
+        SET_REG_FIELD(tevReg, 2, 16, 3);
+    }
+    SET_REG_FIELD(tevReg, 1, 19, clamp);
+    SET_REG_FIELD(tevReg, 2, 22, outReg);
+
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->tevc[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg) {
+    u32 tevReg = __GXData->teva[stage];
+
+    SET_REG_FIELD(tevReg, 1, 18, op);
+    if (op <= 1) {
+        SET_REG_FIELD(tevReg, 2, 20, scale);
+        SET_REG_FIELD(tevReg, 2, 16, bias);
+    } else {
+        SET_REG_FIELD(tevReg, 2, 20, op >> 1);
+        SET_REG_FIELD(tevReg, 2, 16, 3);
+    }
+    SET_REG_FIELD(tevReg, 1, 19, clamp);
+    SET_REG_FIELD(tevReg, 2, 22, outReg);
+
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EBC4(s32 id, GXColor color) {
+    u32 regRA;
+    u32 regBG;
+
+    regRA = 0;
+    SET_REG_FIELD(regRA, 11, 0, color.r);
+    SET_REG_FIELD(regRA, 11, 12, color.a);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
+
+    regBG = 0;
+    SET_REG_FIELD(regBG, 11, 0, color.b);
+    SET_REG_FIELD(regBG, 11, 12, color.g);
+    SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
+
+    GX_WRITE_BP_REG(regRA);
+    GX_WRITE_BP_REG(regBG);
+    GX_WRITE_BP_REG(regBG);
+    GX_WRITE_BP_REG(regBG);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EC40(s32 id, GXColorS10 color) {
+    u32 regRA;
+    u32 regBG;
+
+    regRA = 0;
+    SET_REG_FIELD(regRA, 11, 0, color.r);
+    SET_REG_FIELD(regRA, 11, 12, color.a);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
+
+    regBG = 0;
+    SET_REG_FIELD(regBG, 11, 0, color.b);
+    SET_REG_FIELD(regBG, 11, 12, color.g);
+    SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
+
+    GX_WRITE_BP_REG(regRA);
+    GX_WRITE_BP_REG(regBG);
+    GX_WRITE_BP_REG(regBG);
+    GX_WRITE_BP_REG(regBG);
     __GXData->bpSent = 0;
 }
 

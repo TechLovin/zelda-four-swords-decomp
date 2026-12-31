@@ -33,3 +33,31 @@ u8 fn_8022F478(s32 index);
 static inline void setBit(u8* flags, s32 bit) {
     *flags |= (u8)(1 << bit);
 }
+
+void fn_8019E37C(UnkObject_8019E37C* self) {
+    s32 i;
+
+    switch (self->mState) {
+    case 0:
+        fn_801F02BC(self, lbl_80468480, self->unk_0x264 + 0x1AB, lbl_8053E460, lbl_8053E460, 0, 0, 0, 0);
+        if (self->unk_0x28C != 0) {
+            for (i = 0; i < 4; i++) {
+                if (!fn_8022F478(i)) {
+                    s32 index = fn_8022F340(i);
+
+                    setBit(&lbl_8053AF10->unk_0x2C, index);
+                    lbl_8053AF10->unk_0x28[index] = 10 - lbl_804C6330[index];
+                }
+            }
+        }
+        break;
+    case 1:
+    case 2:
+    case 4:
+        fn_8019E480(self);
+        break;
+    case 3:
+        fn_8019E7A4(self);
+        break;
+    }
+}

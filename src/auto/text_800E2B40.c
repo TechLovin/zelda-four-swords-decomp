@@ -618,14 +618,6 @@ typedef struct J3DShapeTable {
 } J3DShapeTable; /* size = 0x10 */
 #pragma cplusplus reset
 
-static inline J3DMaterial* J3DMaterialTable_getMaterialNodePointer(const J3DMaterialTable* self, u16 idx) {
-    return self->mMaterialNodePointer[idx];
-}
-
-static inline J3DShape* J3DShapeTable_getShapeNodePointer(const J3DShapeTable* self, u16 idx) {
-    return self->mShapeNodePointer[idx];
-}
-
 static inline void J3DJoint_addMesh(J3DJoint* self, J3DMaterial* mesh) {
     if (self->mMesh != NULL) {
         mesh->mNext = self->mMesh;
@@ -1159,7 +1151,7 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     if (modelData->getModelDataType() == 0) {
-        u16 bumpMtxNum = 0;
+        u32 bumpMtxNum = 0;
         u16 bumpMaterialNum = 0;
         u16 materialNum = modelData->getMaterialNum();
 
@@ -1170,14 +1162,14 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
                 bumpMaterialNum++;
             }
         }
-        if (bumpMtxNum != 0 && viewNum != 0) {
+        if ((u16)bumpMtxNum != 0 && viewNum != 0) {
             for (s32 i = 0; i < 2; i++) {
                 self->mpBumpMtxArr[i] = (Mtx33***)fn_80084478(bumpMaterialNum * sizeof(Mtx33**));
             }
         }
         for (s32 i = 0; i < 2; i++) {
-            u32 offset = 0;
             u16 materialNum = modelData->getMaterialNum();
+            u32 offset = 0;
 
             for (u16 j = 0; j < materialNum; j++) {
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);
@@ -1189,8 +1181,8 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
             }
         }
         for (s32 i = 0; i < 2; i++) {
-            u32 offset = 0;
             u16 materialNum = modelData->getMaterialNum();
+            u32 offset = 0;
 
             for (u16 j = 0; j < materialNum; j++) {
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);

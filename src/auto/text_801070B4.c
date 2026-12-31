@@ -33,8 +33,7 @@ typedef struct UnkActor_801070B4 {
 extern u8 lbl_8049CC98[]; /* vtable */
 
 void* fn_801F5AE0(void* self); /* base constructor */
-void* fn_80084370(u32 size);   /* operator new */
-void* fn_804578F4(void* self, const void* scale, s32 param_3, s32 param_4); /* constructor */
+
 
 UnkActor_801070B4* fn_801070B4(UnkActor_801070B4* self) {
     UnkCallBack_804578F4* callBack;

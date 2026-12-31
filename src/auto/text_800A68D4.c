@@ -1293,8 +1293,60 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
 
 #pragma cplusplus reset
 
-/* J2DPEBlock::setGX */
 #pragma cplusplus on
+extern "C" {
+extern const u8 lbl_8053BB1C;                                /* j2dDefaultDither */
+void fn_80092984(JUTTexture* self, s32 texMapID);            /* JUTTexture::load */
+void fn_8005E8B8(u8 num);                                    /* GXSetNumIndStages */
+void fn_800B60C8(J2DIndTexMtx* self, u8 index);              /* J2DIndTexMtx::load */
+void fn_800B60F8(J2DIndTexCoordScale* self, u8 indStage);    /* J2DIndTexCoordScale::load */
+void fn_800B6128(J2DIndTexOrder* self, u8 indStage);         /* J2DIndTexOrder::load */
+}
+
+/* J2DTevBlock16::shiftDeleteFlag(u8, bool) */
+extern "C" void fn_800AD8B8(J2DTevBlock16* self, u8 index, bool insert) {
+    if (insert) {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        self->mUndeleteFlag = low | (high << 1);
+    } else {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        self->mUndeleteFlag = low | (high >> 1);
+    }
+}
+
+/* J2DTevBlock16::loadTexture(GXTexMapID, u32) */
+extern "C" void fn_800ADC0C(J2DTevBlock16* self, s32 texMapID, u32 index) {
+    if (index < 8 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
+        fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
+/* J2DIndBlockFull::setGX */
+extern "C" void fn_800ADD9C(J2DIndBlockFull* self) {
+    fn_8005E8B8(self->mIndTexStageNum);
+    for (u8 i = 0; i < self->mIndTexStageNum; i++) {
+        fn_800B60C8(&self->mIndTexMtx[i], i);
+    }
+    for (u8 i = 0; i < self->mIndTexStageNum; i++) {
+        fn_800B60F8(&self->mIndTexCoordScale[i], i);
+    }
+    for (u8 i = 0; i < self->mIndTexStageNum; i++) {
+        fn_800B6128(&self->mIndTexOrder[i], i);
+    }
+}
+
+/* J2DPEBlock::initialize */
+extern "C" void fn_800ADE68(J2DPEBlock* self) {
+    self->mAlphaComp.mAlphaCmp = lbl_8053BB26;
+    self->mAlphaComp.mRef0 = 0;
+    self->mAlphaComp.mRef1 = 0;
+    self->mBlend.setBlendInfo(lbl_8053BB18);
+    self->mDither = lbl_8053BB1C;
+}
+
+/* J2DPEBlock::setGX */
 extern "C" void fn_800ADEAC(J2DPEBlock* self) {
     fn_8005EEB0(J2DAlphaComp_getComp0(&self->mAlphaComp), J2DAlphaComp_getRef0(&self->mAlphaComp),
                 J2DAlphaComp_getOp(&self->mAlphaComp), J2DAlphaComp_getComp1(&self->mAlphaComp),

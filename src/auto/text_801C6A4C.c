@@ -37,3 +37,38 @@ s32 fn_801D0280(UnkActor* self, s32 idx); /* angle to the target */
 u8 fn_801D0B44(UnkActor* self, s32 idx);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
+void fn_801C6A4C(UnkActor* self) {
+    s32 count;
+
+    if (self->mAnim.mAnim == 9) {
+        if (self->mAnim.mFlags & 0x20) {
+            fn_800FEB78(&self->mAnim, 6);
+            switch (self->unk_0x248) {
+                case 0x25:
+                    fn_801F0E34(self, 0x400CF, 0);
+                    fn_801F0E34(self, 0x400CD, 0);
+                    break;
+                case 0x26:
+                    self->unk_0x258 = lbl_8053EEB0;
+                    break;
+            }
+        }
+    } else {
+        if (self->mAnim.mFlags & 0x20) {
+            self->mAnim.mFlags &= ~0x20;
+            self->mAnim.mIndex = 3;
+            self->unk_0x594++;
+        }
+        count = 5;
+        if (self->unk_0x248 == 0x26) {
+            count = 20;
+            fn_801F0E34(self, 0x400D0, 0);
+            if (self->unk_0x338 >= 0 && !fn_801CAED4(self, self->unk_0x338) && fn_801D0B44(self, self->unk_0x338)) {
+                fn_801CD930(&self->unk_0x33C, fn_801D0280(self, self->unk_0x338), 0x500);
+            }
+        }
+        if (self->unk_0x594 >= count) {
+            fn_801C3B7C(self, 0x28);
+        }
+    }
+}

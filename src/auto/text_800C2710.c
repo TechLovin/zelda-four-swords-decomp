@@ -2225,6 +2225,17 @@ s32 fn_800CC088(void) {
     return 0x534D5458;
 }
 
+extern u8 lbl_8049ADCC[];
+void* fn_800CC2A0(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049ADCC;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800CC5A4(void) {
 
 }

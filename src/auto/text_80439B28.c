@@ -16,12 +16,8 @@ public:
 class JPAEmitterManager;
 class JPABaseEmitter;
 
-extern "C" void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
-
 class UnkStruct_8053AB10_0x28 {
 public:
-    void forceDeleteEmitter(JPABaseEmitter* emitter) { fn_800EC240(unk_0x0C, emitter); }
-
     /* 0x00 */ u8 unk_0x00[0xC];
     /* 0x0C */ JPAEmitterManager* unk_0x0C;
 };

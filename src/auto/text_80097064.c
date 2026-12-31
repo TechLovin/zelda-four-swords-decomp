@@ -1383,6 +1383,18 @@ extern "C" void fn_80097FE4(J2DPicture* self, const ResTIMG* img, const ResTLUT*
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80098120(J2DPicture* self) {
+    self->mKind = 'PIC1';
+    fn_8009A214(self, 0, 0xF, 0, false);
+    self->setBlendRatio(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    self->mBlack = JUTColor(0);
+    self->mWhite = JUTColor(0xFFFFFFFF);
+    self->setCornerColor(JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF));
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* J2DPicture::~J2DPicture */
@@ -2240,6 +2252,28 @@ extern "C" J2DPane* fn_8009D54C(J2DScreen* self, u64 tag) {
     return fn_80096278(self, tag);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8009D58C(J2DScreen* self, f32 x, f32 y, Mtx* mtx) {
+    JUTColor color((u32)self->mColor);
+    u8 alpha = color.a * self->mAlpha / 255;
+    if (alpha != 0) {
+        color = JUTColor((color & 0xFFFFFF00) | alpha);
+        fn_8005F48C(1, 4, 5, 15);   /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
+        fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+        fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXColor1u32(color);
+        GXPosition3f32(self->mBounds.getWidth(), 0.0f, 0.0f);
+        GXColor1u32(color);
+        GXPosition3f32(self->mBounds.getWidth(), self->mBounds.getHeight(), 0.0f);
+        GXColor1u32(color);
+        GXPosition3f32(0.0f, self->mBounds.getHeight(), 0.0f);
+        GXColor1u32(color);
+        fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    }
+}
+#pragma cplusplus reset
+
 extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* stream, u32 flags) {
     s32 position = stream->getPosition();
     stream->skip(4);
@@ -2700,17 +2734,15 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
+extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& __restrict box, const TBox2& contentsBox) {
     Mtx mtx;
-    f32 width = box.getWidth();
 
-    if (width >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
+    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
         self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
         fn_8005FDF4(self->mPositionMtx, 0);
         fn_8005FE94(0);
-        TBox2 drawBox(0.0f, 0.0f, box.getWidth(), box.getHeight());
         self->mColorAlpha = self->mAlpha;
-        fn_800A05FC(self, drawBox, contentsBox);
+        fn_800A05FC(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
     }
@@ -3430,9 +3462,9 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     return self->mAnm;
 }
 
-void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* __restrict file) {
-    u32 blockNum = file->mBlockNum;
+void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 blockNum = file->mBlockNum;
     u32 i;
 
     for (i = 0; i < blockNum; i++) {
@@ -3452,14 +3484,14 @@ void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFi
                     fn_800A56A8(self, anm, (const J3DAnmTransformKeyData*)block);
                 }
                 break;
-            case 'VCK1':
-                if (anm->unk_0x0C == 7) {
-                    fn_800A59D0(self, (J3DAnmVtxColorKey*)anm, (const J3DAnmVtxColorKeyData*)block);
-                }
-                break;
             case 'TRK1':
                 if (anm->unk_0x0C == 5) {
                     fn_800A6040(self, anm, (const J3DAnmTransformKeyData*)block);
+                }
+                break;
+            case 'VCK1':
+                if (anm->unk_0x0C == 7) {
+                    fn_800A59D0(self, (J3DAnmVtxColorKey*)anm, (const J3DAnmVtxColorKeyData*)block);
                 }
                 break;
         }
@@ -3572,6 +3604,46 @@ extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* fil
     }
     return self->mAnm;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A5BD0(J3DAnmKeyLoader* self, J2DAnmBase* anm, const JUTDataFileHeader* __restrict file) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+        case 'ANF1':
+            if (anm->getKind() == J2DAnmKind_Transform) {
+                fn_800A5DC4(self, (J3DAnmTransformFull*)anm, (const J3DAnmTransformFullData*)block);
+            }
+            break;
+        case 'PAF1':
+            if (anm->getKind() == J2DAnmKind_Color) {
+                fn_800A5E80(self, (J3DAnmColorFull*)anm, (const J3DAnmColorFullData*)block);
+            }
+            break;
+        case 'TPT1':
+            if (anm->getKind() == J2DAnmKind_TexPattern) {
+                fn_800A5F74(self, (J3DAnmTexPattern*)anm, (const J3DAnmTexPatternFullData*)block);
+            }
+            break;
+        case 'VAF1':
+            if (anm->getKind() == J2DAnmKind_Visibility) {
+                fn_800A61F4(self, (J3DAnmVisibilityFull*)anm, (const J3DAnmVisibilityFullData*)block);
+            }
+            break;
+        case 'VCF1':
+            if (anm->getKind() == J2DAnmKind_VtxColor) {
+                fn_800A6298(self, (J3DAnmVtxColorFull*)anm, (const J3DAnmVtxColorFullData*)block);
+            }
+            break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 extern u8 lbl_80499AE8[];
 HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {

@@ -422,6 +422,11 @@ s32 gdev_cc_peek(void) {
     return poll;
 }
 
+s32 gdev_cc_post_stop(void) {
+    fn_8007061C();
+    return 0;
+}
+
 s32 gdev_cc_close(void) {
     return 0;
 }

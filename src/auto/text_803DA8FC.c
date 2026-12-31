@@ -85,3 +85,25 @@ extern "C" UnkPressStartScreen* lbl_8053ADC8;
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" UnkPressStartScreen* fn_803DA8FC(UnkPressStartScreen* self) {
+    self->mVtable = lbl_804B04F8;
+    lbl_8053ADC8 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_804774B4, 0x1100000, lbl_80529DEC.unk_0x20);
+
+    self->unk_0x08 = self->mScreen->search(0x7072737374727431ULL); /* prsstrt1 */
+    self->unk_0x0C = self->mScreen->search(0x7072737374727432ULL); /* prsstrt2 */
+    self->unk_0x10 = fn_80095FB4(self->unk_0x0C)->i.x;
+    self->unk_0x14 = fn_80095FB4(self->unk_0x0C)->i.y;
+    self->unk_0x1E = self->unk_0x08->mAlpha;
+    self->unk_0x1F = self->unk_0x0C->mAlpha;
+    self->unk_0x1C = 0;
+    self->unk_0x20 = 0;
+    self->unk_0x18 = lbl_805435B0;
+    self->unk_0x21 = 0;
+    return self;
+}
+#pragma cplusplus reset

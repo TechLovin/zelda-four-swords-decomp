@@ -83,4 +83,3 @@ UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     fn_80458F9C(lbl_8053AF80, 60);
     return self;
 }
-#pragma cplusplus reset

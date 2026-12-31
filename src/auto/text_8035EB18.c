@@ -22,3 +22,14 @@ extern const f32 lbl_805429B4; /* 48.0f */
 extern const f32 lbl_805429B8;
 
 void fn_801F0E34(void* actor, u32 soundId, s32 arg2);
+
+void fn_8035EB18(UnkActor_8035EB18* self) {
+    if (self->unk_0x234 == 0) {
+        self->pos.x += lbl_805429B4;
+        self->pos.y -= lbl_805429B8;
+        self->unk_0x234 = 0x10E;
+        self->unk_0x230++;
+    } else if (self->unk_0x234 == 10) {
+        fn_801F0E34(self, 0x30088, 0);
+    }
+}

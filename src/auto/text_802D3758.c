@@ -21,3 +21,14 @@ extern const f32 lbl_80540F48;
 extern const f32 lbl_80540F4C;
 extern const f32 lbl_80540F50;
 
+void fn_802D3758(UnkStruct_802D3758* self) {
+    self->unk_0x60 = lbl_80540F44;
+    self->unk_0x64 = lbl_80540F44;
+    self->unk_0x68 = lbl_80540F48;
+    self->unk_0x6C = lbl_80540F48;
+    self->unk_0x80 = lbl_80540F4C;
+    self->unk_0x84 = lbl_80540F4C;
+    self->unk_0x88 = lbl_80540F50;
+    self->unk_0x8C = lbl_80540F50;
+    self->unk_0x230 = 0;
+}

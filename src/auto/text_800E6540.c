@@ -460,6 +460,18 @@ void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005EBC4(1, prm);
 }
 
+void fn_800E6D08(JPAEmitterWorkData* work) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s16 keyFrame;
+
+    if (work->mEmitter->mTick < JPABaseShape_getClrAnmMaxFrm(shape)) {
+        keyFrame = work->mEmitter->mTick;
+    } else {
+        keyFrame = JPABaseShape_getClrAnmMaxFrm(shape);
+    }
+    work->mClrKeyFrame = keyFrame;
+}
+
 void fn_800E6D34(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s16 keyFrame;

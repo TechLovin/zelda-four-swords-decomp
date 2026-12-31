@@ -103,8 +103,9 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
 #pragma cplusplus on
 extern "C" void fn_8019D12C(UnkActor* self) {
     TBox2 box = fn_802D6A9C()->getLayerBox(self->mLayer);
+    UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
 
-    requestUnk7F8(lbl_8053AB10->unk_0x24, 5, box.x0, box.y0, box.x1, box.y1);
+    requestUnk7F8(camera, 5, box);
 
     switch (self->mState) {
     case 0:

@@ -53,19 +53,14 @@ private:
 };
 #pragma cplusplus reset
 
-void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
-    s16 left;
-    s16 right;
-
+#pragma cplusplus on
+extern "C" void fn_80027770(const s16* __restrict s1, const s16* __restrict s2, s16* __restrict dst, u32 n) {
     for (; n != 0; n--) {
-        left = *s1++;
-        right = *s2++;
-        dst[0] = left;
-        dst[1] = right;
-        dst += 2;
+        *dst++ = *((s16*)s1)++;
+        *dst++ = *((s16*)s2)++;
     }
 }
-
+#pragma cplusplus reset
 s16 fn_80027E9C(s32 value) {
     s16 result;
 

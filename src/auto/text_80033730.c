@@ -147,6 +147,11 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
     return 0;
 }
 
+s32 fn_80033FF0(void* unused, JASTrack* track, u32* args) {
+    track->mReader.mCurPos = track->mReader.mBase + JASSeqReader_get24(&track->mReader, args[1] + args[0] * 3);
+    return 0;
+}
+
 s32 fn_80034024(void* unused, JASTrack* track, u32* args) {
     fn_80035FF8(track, JASSeqReader_get24(&track->mReader, args[1] + (args[0] + args[0] * 2)));
     return 0;
@@ -176,11 +181,27 @@ extern "C" s32 fn_80034108(JASSeqParser* self, JASTrack* track, u32* args) {
     return 0;
 }
 
+extern "C" s32 fn_80034148(JASSeqParser* self, JASTrack* track, u32* args) {
+    self->unkVirtual_0x18(track, args[0]);
+    return 0;
+}
+#pragma cplusplus reset
+
 s32 fn_80034218(void* unused, JASTrack* track, u32* args) {
     JASTrack* parent = track->mParent;
 
     if (parent != NULL) {
         fn_800380C4(parent, args[0], args[1]);
+    }
+    return 0;
+}
+
+s32 fn_800342A0(void* unused, JASTrack* track, u32* args) {
+    JASTrack* parent = track->mParent;
+
+    if (parent != NULL) {
+        u16 value = fn_80038128(parent, args[0]);
+        fn_80033778(unused, track, args[1], value);
     }
     return 0;
 }

@@ -3368,13 +3368,13 @@ extern "C" J2DMaterial* fn_800AEF1C(J2DMaterial* self) {
     peBlock->mBlend.setBlendInfo(lbl_8053BB18);
     fn_800ADE68(peBlock);
 
+    self->unk_0x04 = 0;
+    self->mIndex = 0xFFFF;
     self->mTevBlock = 0;
     self->mIndBlock = 0;
-    self->unk_0x04 = 0;
-    self->mMaterialMode = 1;
-    self->mIndex = 0xFFFF;
-    self->mVisible = true;
     self->mAnmPointer = 0;
+    self->mMaterialMode = 1;
+    self->mVisible = true;
     return self;
 }
 #pragma cplusplus reset

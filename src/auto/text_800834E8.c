@@ -885,6 +885,22 @@ s32 fn_80084D84(JKRSolidHeap* self) {
     return -1;
 }
 
+void* fn_80084E48(JKRSolidHeap* self, u32 size, int alignment) {
+    void* ptr;
+
+    fn_80043568(&self->mMutex);
+    if (size < 4) {
+        size = 4;
+    }
+    if (alignment >= 0) {
+        ptr = fn_80084EF8(self, size, alignment < 4 ? 4 : alignment);
+    } else {
+        ptr = fn_80084FD0(self, size, -alignment < 4 ? 4 : -alignment);
+    }
+    fn_80043644(&self->mMutex);
+    return ptr;
+}
+
 void* fn_80084FD0(JKRSolidHeap* self, u32 size, int alignment) {
     void* ptr;
     u32 start;

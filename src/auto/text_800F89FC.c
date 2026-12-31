@@ -15,3 +15,4 @@ void fn_800F89FC(UnkActor* self) {
     self->unk_0x234 = 2;
     fn_801F0E34(self, 0x50084, 0);
 }
+#pragma exceptions reset

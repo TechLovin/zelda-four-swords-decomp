@@ -20,3 +20,13 @@ UnkStruct_804C7E70* fn_801C0D70(void); // returns the lbl_804C7E70 singleton
 u8 fn_801C11F0(UnkStruct_804C7E70* self);
 void fn_801C3B7C(void* arg0, u32 arg1); // sets the actor's state
 
+void fn_801C272C(UnkActor* self) {
+    self->unk_0x11D = 1;
+    if (fn_801C11F0(fn_801C0D70())) {
+        fn_801C3B7C(self, 6);
+    } else if (fn_801C0D70()->unk_0x0 & 1) {
+        fn_801C3B7C(self, 7);
+    } else {
+        fn_801C3B7C(self, 9);
+    }
+}

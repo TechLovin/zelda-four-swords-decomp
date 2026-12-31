@@ -1158,6 +1158,15 @@ extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
     }
 }
 
+extern "C" void fn_80099DAC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                            f32 ratio6, f32 ratio7) {
+    self->mBlendColorRatio[0] = ratio0;
+    self->mBlendColorRatio[1] = ratio1;
+    self->mBlendColorRatio[2] = ratio2;
+    self->mBlendColorRatio[3] = ratio3;
+    fn_80099E0C(self);
+}
+
 extern "C" void fn_8009A1D0(J2DPicture* self, const TVec2S16* texCoord) {
     for (s32 i = 0; i < 4; i++) {
         self->mTexCoord[i] = texCoord[i];

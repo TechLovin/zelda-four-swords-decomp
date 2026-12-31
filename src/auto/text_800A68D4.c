@@ -516,18 +516,59 @@ typedef struct J2DTevBlock1 {
     /* 0x5C */ u8 mUndeleteFlag;
 } J2DTevBlock1;
 
+#pragma cplusplus on
+typedef struct J2DAlphaCompInfo {
+    /* 0x0 */ u8 mComp0;
+    /* 0x1 */ u8 mRef0;
+    /* 0x2 */ u8 mOp;
+    /* 0x3 */ u8 mComp1;
+    /* 0x4 */ u8 mRef1;
+    /* 0x5 */ u8 unk_0x5[3];
+} J2DAlphaCompInfo; // size 0x8
+
+typedef struct J2DBlendInfo {
+    /* 0x0 */ u8 mType;
+    /* 0x1 */ u8 mSrcFactor;
+    /* 0x2 */ u8 mDstFactor;
+    /* 0x3 */ u8 mOp;
+} J2DBlendInfo; // size 0x4
+
+extern "C" const J2DBlendInfo lbl_8053BB18; /* j2dDefaultBlendInfo */
+extern "C" const u16 lbl_8053BB26;          /* j2dDefaultAlphaCmp */
+
+static inline u16 J2DCalcAlphaCmp(u8 comp0, u8 op, u8 comp1) {
+    return (comp0 << 5) | (op << 3) | comp1;
+}
+
 typedef struct J2DAlphaComp {
+    J2DAlphaComp() {
+        mAlphaCmp = lbl_8053BB26;
+        mRef0 = 0;
+        mRef1 = 0;
+    }
+    J2DAlphaComp(const J2DAlphaCompInfo& info) {
+        mAlphaCmp = J2DCalcAlphaCmp(info.mComp0, info.mOp, info.mComp1);
+        mRef0 = info.mRef0;
+        mRef1 = info.mRef1;
+    }
+
     /* 0x0 */ u16 mAlphaCmp; /* comp0 << 5 | op << 3 | comp1 */
     /* 0x2 */ u8 mRef0;
     /* 0x3 */ u8 mRef1;
 } J2DAlphaComp;
 
-typedef struct J2DBlend {
-    /* 0x0 */ u8 mType;
-    /* 0x1 */ u8 mSrcFactor;
-    /* 0x2 */ u8 mDstFactor;
-    /* 0x3 */ u8 mOp;
+typedef struct J2DBlend : public J2DBlendInfo {
+    J2DBlend() { setBlendInfo(lbl_8053BB18); }
+    J2DBlend(const J2DBlendInfo& info) { setBlendInfo(info); }
+
+    void setBlendInfo(const J2DBlendInfo& info) {
+        mType = info.mType;
+        mSrcFactor = info.mSrcFactor;
+        mDstFactor = info.mDstFactor;
+        mOp = info.mOp;
+    }
 } J2DBlend;
+#pragma cplusplus reset
 
 typedef struct J2DPEBlock {
     /* 0x0 */ J2DAlphaComp mAlphaComp;

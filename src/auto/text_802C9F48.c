@@ -28,8 +28,6 @@ typedef struct UnkActor {
     /* 0x244 */ s32 unk_0x244;
 } UnkActor;
 
-extern const f32 lbl_80540D84;
-
 static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;

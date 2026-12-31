@@ -1272,7 +1272,7 @@ extern "C" void fn_800DE578(J3DTevBlock2* __restrict block, u32 idx, const J3DGX
     block->mTevKColor[idx] = *color;
 }
 
-struct J3DGXColor* fn_800DE5D0(J3DTevBlock2* block, u32 idx) {
+extern "C" J3DGXColor* fn_800DE5D0(J3DTevBlock2* block, u32 idx) {
     return &block->mTevKColor[idx];
 }
 

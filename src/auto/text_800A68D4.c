@@ -391,6 +391,11 @@ J2DIndTevStage* fn_800A7298(J2DIndTevStage* self) {
     return self;
 }
 
+J2DTevSwapModeTable* fn_800A732C(J2DTevSwapModeTable* self) {
+    self->mIndex = lbl_8053BB24.mIndex;
+    return self;
+}
+
 void fn_800A7338(void) {
 
 }

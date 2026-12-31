@@ -203,6 +203,13 @@ s32 fn_8007B824(JKRAramStreamCommand* command);                                 
 s32 fn_8007B82C(JKRAramStreamCommand* command);                                    // JKRAramStream::writeToAram
 void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                             // JKRAramStream::setTransBuffer
 
+JKRAramStream* fn_8007B704(JKRAramStream* self, s32 priority) {
+    fn_80085474(&self->mThread, 0x4000, 0x10, priority);
+    self->mThread.mDisposer.vtbl = lbl_80498C50;
+    fn_80045D44(self->mThread.mThreadRecord);
+    return self;
+}
+
 s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }

@@ -120,7 +120,11 @@ struct JAISound {
 
     /* 0x04 */ u8 unk_0x4[0x1A];
     /* 0x1E */ u8 mState;
-    /* 0x1F */ u8 unk_0x1F[0x79];
+    /* 0x1F */ u8 mDead : 1;
+    /* 0x1F */ u8 unk_0x1F_1 : 7;
+    /* 0x20 */ u32 mUserData;
+    /* 0x24 */ JAISoundFader mFader;
+    /* 0x34 */ u8 unk_0x34[0x64];
 }; // size 0x98
 
 struct JSUPtrLink {

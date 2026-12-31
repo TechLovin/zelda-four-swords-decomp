@@ -42,8 +42,8 @@ void fn_801D4A84(UnkActor_801D4A84* self) {
         fn_801E4D74(self);
     }
 
-    if (self->unk_0x230 & 0x8000) {
-        self->unk_0x230 &= ~0x8000;
+    if (isFlag(self, 0x8000)) {
+        offFlag(self, 0x8000);
         if (fn_801CD2F8(self->mLayer)) {
             fn_801D5D84(self, 21);
         } else {

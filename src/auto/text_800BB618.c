@@ -552,6 +552,59 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
+void fn_800BBD94(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
+    f32 sin = sinShort(srt->mRotation);
+    f32 cos = cosShort(srt->mRotation);
+    f32 x = srt->mTranslationX - lbl_8053BB88;
+    f32 y = srt->mTranslationY - lbl_8053BB88;
+
+    dst[0][0] = srt->mScaleX * cos;
+    dst[0][1] = srt->mScaleY * sin;
+    dst[0][2] = x * cos - sin * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[1][0] = -srt->mScaleX * sin;
+    dst[1][1] = srt->mScaleY * cos;
+    dst[1][2] = -x * sin - cos * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
+    dst[2][2] = lbl_8053BB84;
+}
+
+void fn_800BBE3C(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
+    f32 sin = sinShort(srt->mRotation);
+    f32 cos = cosShort(srt->mRotation);
+    f32 x = srt->mTranslationX - lbl_8053BB88;
+    f32 y = srt->mTranslationY - lbl_8053BB88;
+
+    dst[0][0] = srt->mScaleX * cos;
+    dst[0][1] = srt->mScaleY * sin;
+    dst[0][3] = x * cos - sin * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[1][0] = -srt->mScaleX * sin;
+    dst[1][1] = srt->mScaleY * cos;
+    dst[1][3] = -x * sin - cos * (y + srt->mScaleY) + lbl_8053BB88;
+    dst[0][2] = dst[1][2] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
+    dst[2][2] = lbl_8053BB84;
+}
+
+void fn_800BBEE4(f32 (*mtx)[4], const Vec3f* scale) {
+    *(__vec2x32float__*)&mtx[0][0] = *(__vec2x32float__*)&mtx[0][0] * *(const __vec2x32float__*)&scale->x;
+    mtx[0][2] = mtx[0][2] * scale->z;
+    *(__vec2x32float__*)&mtx[1][0] = *(__vec2x32float__*)&mtx[1][0] * *(const __vec2x32float__*)&scale->x;
+    mtx[1][2] = mtx[1][2] * scale->z;
+    *(__vec2x32float__*)&mtx[2][0] = *(__vec2x32float__*)&mtx[2][0] * *(const __vec2x32float__*)&scale->x;
+    mtx[2][2] = mtx[2][2] * scale->z;
+}
+
+void fn_800BBF48(f32 (*mtx)[3], const Vec3f* scale) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&scale->x;
+    f32 z = scale->z;
+
+    *(__vec2x32float__*)&mtx[0][0] = *(__vec2x32float__*)&mtx[0][0] * xy;
+    mtx[0][2] = mtx[0][2] * z;
+    *(__vec2x32float__*)&mtx[1][0] = *(__vec2x32float__*)&mtx[1][0] * xy;
+    mtx[1][2] = mtx[1][2] * z;
+    *(__vec2x32float__*)&mtx[2][0] = *(__vec2x32float__*)&mtx[2][0] * xy;
+    mtx[2][2] = mtx[2][2] * z;
+}
+
 void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
 
 /* J3DDisplayListObj::newDisplayList */
@@ -821,5 +874,64 @@ extern "C" int fn_800BCD1C(J3DMatPacket* self, J3DDrawBuffer* buffer) {
     J3DDrawBuffer::SortFunc func = lbl_8049A840[buffer->mSortMode];
     return (buffer->*func)(self);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800BCD7C(J3DShape* self) {
+    self->mMaterial = 0;
+    self->mIndex = 0xFFFF;
+    self->mMtxGroupNum = 0;
+    self->mFlags = 0;
+    self->mRadius = lbl_8053BB90;
+    self->mMin[0] = lbl_8053BB90;
+    self->mMin[1] = lbl_8053BB90;
+    self->mMin[2] = lbl_8053BB90;
+    self->mMax[0] = lbl_8053BB90;
+    self->mMax[1] = lbl_8053BB90;
+    self->mMax[2] = lbl_8053BB90;
+    self->mVtxDesc = 0;
+    self->mShapeMtx = 0;
+    self->mShapeDraw = 0;
+    self->mVertexData = 0;
+    self->mDrawMtxData = 0;
+    self->mScaleFlagArray = 0;
+    self->mDrawMtx = 0;
+    self->mNrmMtx = 0;
+    self->mCurrentViewNo = &lbl_8053A9C0;
+    self->mHasNBT = FALSE;
+    self->mHasPNMTXIdx = FALSE;
+}
+#pragma use_lmw_stmw on
+
+extern "C" void fn_800BCDEC(J3DShape* self, const f32* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
+    for (u16 i = 0; i < self->mMtxGroupNum; i++) {
+        self->mShapeMtx[i]->calcNBTScale(scale, nrmMtx, bumpMtx);
+    }
+}
+
+extern "C" u32 fn_800BCE64(const J3DShape* self) {
+    u32 num = 0;
+    u16 mtxGroupNum = self->mMtxGroupNum;
+    J3DShapeMtx** shapeMtx = self->mShapeMtx;
+    for (u16 i = 0; i < mtxGroupNum; i++) {
+        num += shapeMtx[i]->getUseMtxNum();
+    }
+    return num;
+}
+
+BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
+    u8* otherCmd = other->mVcdVatCmd;
+    u8* cmd = self->mVcdVatCmd;
+    s32 i;
+
+    for (i = 0; i < 0xC0; i++) {
+        if (otherCmd[i] != cmd[i]) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 

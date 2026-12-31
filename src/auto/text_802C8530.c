@@ -73,11 +73,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    f32 z = src->z;
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *(Vec3fPair*)dst = *(const Vec3fPair*)src;
 }
 
 #pragma cplusplus reset

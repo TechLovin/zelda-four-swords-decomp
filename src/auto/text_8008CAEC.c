@@ -120,6 +120,44 @@ void fn_8004F294(u32 mode);                            /* PADSetAnalogMode */
 BOOL fn_8004E5D4(void);                                /* PADInit */
 
 #pragma cplusplus on
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+/* JUtility::TColor */
+struct JUTColor : public GXColor {
+    JUTColor() { set(0xFFFFFFFF); }
+    JUTColor(u32 color) { set(color); }
+
+    void set(u32 color) { *(u32*)&r = color; }
+};
+
+class JUTFader {
+public:
+    enum EStatus {
+        Status_Out,
+        Status_In,
+        Status_FadeIn,
+        Status_FadeOut
+    };
+
+    /* 0x08 */ virtual ~JUTFader();
+    /* 0x0C */ virtual void control();
+    /* 0x10 */ virtual void setStatus(EStatus status, int timer);
+    /* 0x14 */ virtual void draw();
+
+    /* 0x04 */ s32 mStatus;
+    /* 0x08 */ u16 mDuration;
+    /* 0x0A */ u16 mTimer;
+    /* 0x0C */ JUTColor mColor;
+    /* 0x10 */ f32 mBox[4];
+    /* 0x20 */ s32 mStatusTimer; /* frames until mNextStatus is applied */
+    /* 0x24 */ s32 mNextStatus;
+}; // size 0x28
+
 class JUTFont {
 public:
     /* 0x08 */ virtual ~JUTFont();
@@ -131,7 +169,15 @@ public:
     /* 0x20 */ virtual int getDescent() const;
     /* 0x24 */ virtual int getHeight() const;
     /* 0x28 */ virtual int getWidth() const;
-};
+
+    /* 0x04 */ u8 mValid;
+    /* 0x05 */ u8 mFixed;
+    /* 0x08 */ s32 mFixedWidth;
+    /* 0x0C */ JUTColor mColor1;
+    /* 0x10 */ JUTColor mColor2;
+    /* 0x14 */ JUTColor mColor3;
+    /* 0x18 */ JUTColor mColor4;
+}; // size 0x1C
 #pragma cplusplus reset
 
 typedef void (*ResetCallback)(s32 port, void* arg);
@@ -322,17 +368,19 @@ void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
     self->mRepeatRate = rate;
 }
 
+#pragma cplusplus on
 BOOL fn_8008E4A4(u32 mask) {
+    u32 allBits = 0xFFFFFFFF;
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (lbl_8053A928 & lbl_80499480[i]) {
-            mask &= lbl_80499480[i] ^ -1;
+            mask &= lbl_80499480[i] ^ allBits;
         }
     }
     return fn_8004E4C0(mask) != 0;
 }
-
+#pragma cplusplus reset
 void fn_8008E530(JUTGamePadLongPress* self, s32 port, u32 holdTime) {
     if (port >= 0 && holdTime >= self->mThreshold) {
         self->unk_0x11 = TRUE;

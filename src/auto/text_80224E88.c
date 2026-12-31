@@ -71,6 +71,30 @@ static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
                        ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
 }
 
+static inline u16 getTile(UnkStruct_802D6A9C* self, UnkVec2_80226AE0* pos, s32 layer) {
+    UnkRect_80226AE0 rect = layer < 8 ? self->unk_0xCC : self->unk_0xDC;
+    s32 x;
+    s32 y;
+
+    if (!rect.contains(*pos)) {
+        return 0xF;
+    }
+    x = pos->x - rect.left;
+    y = pos->y - rect.top;
+    if (x < 0) {
+        x = 0;
+    } else if (x >= 0x200) {
+        x = 0x1FF;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y >= 0x200) {
+        y = 0x1FF;
+    }
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
+                       ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
+}
+
 static inline s32 isInTable(const u16* table, u16 tile) {
     s32 result = FALSE;
     s32 i;

@@ -927,6 +927,10 @@ void fn_800DD994(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x3B) = arg1;
 }
 
+u8 fn_800DD9A8(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x3B);
+}
+
 s32 fn_800DD9B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }

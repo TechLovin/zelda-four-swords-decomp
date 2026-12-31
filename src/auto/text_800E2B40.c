@@ -833,6 +833,24 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     return 0;
 }
 
+void fn_800E46C0(const Mtx a, const Vec* scale, const Mtx b, Mtx ab) {
+    Mtx mtx;
+
+    mtx[0][0] = b[0][0] * scale->x;
+    mtx[0][1] = b[0][1] * scale->y;
+    mtx[0][2] = b[0][2] * scale->z;
+    mtx[0][3] = b[0][3];
+    mtx[1][0] = b[1][0] * scale->x;
+    mtx[1][1] = b[1][1] * scale->y;
+    mtx[1][2] = b[1][2] * scale->z;
+    mtx[1][3] = b[1][3];
+    mtx[2][0] = b[2][0] * scale->x;
+    mtx[2][1] = b[2][1] * scale->y;
+    mtx[2][2] = b[2][2] * scale->z;
+    mtx[2][3] = b[2][3];
+    fn_800468F8(a, mtx, ab);
+}
+
 #pragma use_lmw_stmw on
 void fn_800E4778(J3DShapeTable* self, J3DDrawMtxData* drawMtxData, J3DVertexData* vertexData) {
     u16 shapeNum = self->mShapeNum;
@@ -975,9 +993,7 @@ void fn_800E5BE4(JFWDisplay* self) {
 }
 
 void fn_800E5C10(JFWDisplay* self, GXColor color) {
-    u16 width = lbl_8053A980->mRenderMode->fbWidth;
-    u16 height = lbl_8053A980->mRenderMode->efbHeight;
-    fn_800E5C54(self, 0, 0, width, height, color);
+    fn_800E5C54(self, 0, 0, lbl_8053A980->mRenderMode->fbWidth, lbl_8053A980->mRenderMode->efbHeight, color);
 }
 
 void fn_800E6198(JFWDisplay* self) {
@@ -1000,12 +1016,19 @@ void fn_800E6198(JFWDisplay* self) {
 
 void fn_800E6224(void) {
     JFWAlarm alarm;
+    BOOL level;
 
     fn_80086E2C(&alarm.mLink, &alarm);
-    createAlarm(&alarm);
+    level = OSDisableInterrupts();
+    OSCreateAlarm(&alarm.mAlarm);
+    fn_80086F58(&lbl_80539BA0, &alarm.mLink);
+    OSRestoreInterrupts(level);
     OSSetAlarm(&alarm.mAlarm, fn_80067944(0.5 * OS_TIMER_CLOCK), fn_800E6314);
     fn_8005BDDC();
-    cancelAlarm(&alarm);
+    level = OSDisableInterrupts();
+    fn_8004061C(&alarm.mAlarm);
+    fn_80087298(&lbl_80539BA0, &alarm.mLink);
+    OSRestoreInterrupts(level);
     destroyLink(&alarm.mLink);
 }
 

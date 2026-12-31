@@ -262,8 +262,8 @@ public:
     TResource* getResourceCache() const { return (TResource*)unk_0x04[1]; }
 
     bool isResourceCache_groupID(u16 groupID) const {
-        const TResource* resource = getResourceCache();
-        return resource != 0 && groupID == ((const TResourceInfoBlock*)resource->mInfo)->mGroupID;
+        return getResourceCache() != 0
+               && groupID == ((const TResourceInfoBlock*)getResourceCache()->mInfo)->mGroupID;
     }
 
     TResource* getResource_groupID(u16 groupID) {
@@ -2529,6 +2529,30 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+extern u8 lbl_804985A0[]; /* key table of the joy boot; expected status bytes at 0 and 0x25 */
+void fn_80077040(s32 chan, u8* readbuf); /* starts the DSP key task */
+void fn_80075B74(s32 chan, s32 ret);
+void fn_80075C44(s32 chan, s32 ret);
+void fn_80075D14(s32 chan, s32 ret);
+s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback);
+void fn_80075D14(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        fn_80077040(chan, bootInfo->readbuf);
+    } else {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
 }
 
 void fn_800766D8(s32 chan, s32 ret) {

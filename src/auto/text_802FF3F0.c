@@ -57,6 +57,9 @@ typedef struct JUTVideo {
     /* 0x4 */ GXRenderModeObj* mRenderMode;
 } JUTVideo;
 
+#pragma cplusplus on
+
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 extern const f32 lbl_80541518; /* 1.0f */
@@ -65,6 +68,8 @@ void fn_802F6CF4(void* arg0, Vec3f_802FF3F0* pos, void* arg2, void* params);
 void fn_802F745C(void* arg0, Vec3f_802FF3F0* pos, void* timg, void* params); /* draws a texture at pos */
 void fn_802F86CC(void* arg0, Vec3f_802FF3F0* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, void* params);
 void fn_802FC80C(UnkSpriteDrawer_802FF3F0* self);
+void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self);
+}
 
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderMode->fbWidth;
@@ -115,8 +120,11 @@ void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
         UnkScissor_802FF3F0 scissor;
+        GXRenderModeObj* mode = lbl_8053A980->mRenderMode;
+        u16 height = mode->efbHeight;
+        u16 width = mode->fbWidth;
 
-        UnkScissor_set(&scissor, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
+        UnkScissor_set(&scissor, 0, 0, width, height);
         setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }
 

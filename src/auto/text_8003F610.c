@@ -166,7 +166,9 @@ struct OSThread {
 #define __OSCurrentThread (*(OSThread**)0x800000E4)
 #define __OSActiveThreadQueue (*(OSThreadQueue*)0x800000DC)
 
+extern volatile u32 RunQueueBits_8053A488;
 extern volatile BOOL RunQueueHint_8053A48C;
+extern OSThread* fn_80045378(OSThread* thread, s32 priority); // SetEffectivePriority
 extern OSThread* SelectThread(BOOL yield);
 
 extern u32 fn_800419AC(void); // OSGetStackPointer
@@ -3901,14 +3903,7 @@ void fn_8005A248(void) {
 }
 
 void fn_8005A26C(u8 link) {
-    u8 enable;
-
-    if (link) {
-        enable = 1;
-    } else {
-        enable = 0;
-    }
-    SET_REG_FIELD(__GXData->cpEnable, 1, 4, enable);
+    SET_REG_FIELD(__GXData->cpEnable, 1, 4, (link != 0) ? 1 : 0);
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 

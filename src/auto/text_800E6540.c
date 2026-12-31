@@ -545,6 +545,12 @@ void fn_800E7DD0(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVe
     dir->z = ptcl->mLocalPosition.z;
 }
 
+void fn_800E7E20(JPAEmitterWorkData* __restrict work, JPABaseParticle* ptcl, TVec3f* __restrict dir) {
+    dir->x = work->mGlobalEmtrDir.x;
+    dir->y = work->mGlobalEmtrDir.y;
+    dir->z = work->mGlobalEmtrDir.z;
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }

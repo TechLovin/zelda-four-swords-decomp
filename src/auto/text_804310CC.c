@@ -57,3 +57,16 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 #pragma cplusplus reset
 
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_804310CC(UnkSelectWindow* self) {
+    self->mScreen->search('Pwcur01')->hide();
+    self->mScreen->search('Pwcur02')->hide();
+
+    fn_80402E08(self->unk_0x0C, lbl_80543AF8, lbl_80543AFC);
+    self->unk_0x0C->unk_0x20[1] = 0;
+    self->unk_0xE8 = 0;
+    self->unk_0xEB = 0;
+    self->unk_0xEC = 0;
+}
+#pragma cplusplus reset

@@ -140,15 +140,41 @@ typedef struct JPABaseShape {
     /* 0x08 */ const u8* mTexIdxAnimTbl;
 } JPABaseShape;
 
+typedef struct JPAExtraShapeData {
+    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x0C */ f32 mScaleInTiming;
+    /* 0x10 */ f32 mScaleOutTiming;
+    /* 0x14 */ f32 mScaleInValueX;
+    /* 0x18 */ f32 mScaleOutValueX;
+    /* 0x1C */ f32 mScaleInValueY;
+    /* 0x20 */ f32 mScaleOutValueY;
+    /* 0x24 */ f32 mScaleOutRandom;
+    /* 0x28 */ s16 mScaleAnmCycleX;
+    /* 0x2A */ s16 mScaleAnmCycleY;
+} JPAExtraShapeData;
+
+typedef struct JPAExtraShape {
+    /* 0x00 */ const JPAExtraShapeData* mData;
+    /* 0x04 */ f32 mAlphaIncRate;
+    /* 0x08 */ f32 mAlphaDecRate;
+    /* 0x0C */ f32 mScaleIncRateX;
+    /* 0x10 */ f32 mScaleIncRateY;
+    /* 0x14 */ f32 mScaleDecRateX;
+    /* 0x18 */ f32 mScaleDecRateY;
+} JPAExtraShape; // size 0x1C
+
 struct JPAResource {
     /* 0x00 */ u8 unk_0x0[0x1C];
     /* 0x1C */ JPABaseShape* mBaseShape;
+    /* 0x20 */ JPAExtraShape* mExtraShape;
 };
 
 typedef struct JPABaseParticle {
     /* 0x00 */ u8 unk_0x0[0x60];
     /* 0x60 */ f32 mParticleScaleX;
-    /* 0x64 */ u8 unk_0x64[0x1C];
+    /* 0x64 */ f32 mParticleScaleY;
+    /* 0x68 */ f32 mScaleOut;
+    /* 0x6C */ u8 unk_0x6C[0x14];
     /* 0x80 */ s16 mAge;
     /* 0x84 */ f32 mTime;
     /* 0x88 */ u8 unk_0x88[0x4];

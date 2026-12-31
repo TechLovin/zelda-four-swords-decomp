@@ -32,8 +32,12 @@ extern const f32 lbl_8054178C; /* 6.0f */
 
 UnkActorManager* fn_801F856C(void); /* actor manager */
 
-static inline void UnkActor_setIndex(UnkActor* self, s32 slot, s32 index) {
-    self->unk_0x250[slot] = index;
+static inline s32 UnkActorManager_getActorCount(const UnkActorManager* self) {
+    return self->mActorCount;
+}
+
+static inline UnkActor* UnkActorManager_getActor(const UnkActorManager* self, s32 index) {
+    return self->mActors[index];
 }
 
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
@@ -51,16 +55,19 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 }
 
 void fn_80310904(UnkActor* self) {
-    s32 actorCount = fn_801F856C()->mActorCount;
-    s32 count = 0;
-    s32 i;
     s32 temp;
+    s32 i;
+    s32 count;
+    s32 actorCount;
 
+    actorCount = fn_801F856C()->mActorCount;
+    count = 0;
     for (i = 0; i < actorCount; i++) {
         UnkActor* actor = fn_801F856C()->mActors[i];
 
         if (actor != NULL && actor->mType == 'GMTB') {
-            self->unk_0x250[count++] = i;
+            self->unk_0x250[count] = i;
+            count++;
             if (count >= 3) {
                 break;
             }

@@ -142,8 +142,6 @@ struct J3DFog;
 #pragma cplusplus on
 struct J3DTevStageInfo;
 typedef struct J3DMaterialFactory {
-    ~J3DMaterialFactory() {}
-
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;
@@ -2306,25 +2304,22 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2CF0(J3DModel* self) {
-    u16 j;
-    u16 i;
-
     lbl_80536C50.setModel(self);
 
     u16 materialNum = self->getModelData()->getMaterialNum();
-    for (j = 0; j < materialNum; j++) {
-        lbl_80536C50.mMatPacket = self->getMatPacket(j);
+    for (u16 i = 0; i < materialNum; i++) {
+        lbl_80536C50.setMatPacket(self->getMatPacket(i));
 
-        J3DMaterial* material = self->getModelData()->getMaterialNodePointer(j);
+        J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
         material->calcDiffTexMtx(self->getAnmMtx(material->getJoint()->mJntNo));
     }
 
     u16 shapeNum = self->getModelData()->getShapeNum();
-    for (i = 0; i < shapeNum; i++) {
+    for (u16 i = 0; i < shapeNum; i++) {
         J3DShapePacket* shapePacket = self->getShapePacket(i);
         J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
 
-        for (j = 0; (int)j < 8; j++) {
+        for (u16 j = 0; (int)j < 8; j++) {
             J3DTexMtx* texMtx = texGenBlock->getTexMtx(j);
             J3DTexMtxObj* texMtxObj = shapePacket->getTexMtxObj();
 

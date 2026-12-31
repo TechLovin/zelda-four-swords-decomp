@@ -520,6 +520,36 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
+    self->vtable = lbl_8049AA08;
+    self->mAttribute = 0;
+    self->unk_0x5 = 0;
+    self->mFrameMax = 0;
+    self->mFrame = 0.0f;
+    self->vtable = lbl_8049A9BC;
+    fn_8008E93C(&self->mUpdateMaterialName);
+    fn_8008E93C(&self->mPostUpdateMaterialName);
+    self->mDecShift = 0;
+    self->mTransNum = 0;
+    self->mRotNum = 0;
+    self->mScaleNum = 0;
+    self->mTrackNum = 0;
+    self->mAnmTable = NULL;
+    self->mTransData = NULL;
+    self->mScaleData = NULL;
+    self->mRotData = NULL;
+    self->mPostTransNum = 0;
+    self->mPostRotNum = 0;
+    self->mPostScaleNum = 0;
+    self->mPostTrackNum = 0;
+    self->mPostAnmTable = NULL;
+    self->mPostTransData = NULL;
+    self->mPostScaleData = NULL;
+    self->mPostRotData = NULL;
+    self->mTexMtxCalcType = 0;
+    return self;
+}
+
 f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
     u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
     s32 frame = (s32)(0.5f + self->base.mFrame);

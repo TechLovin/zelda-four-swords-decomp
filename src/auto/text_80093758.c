@@ -938,61 +938,43 @@ extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputSt
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void fn_80095218(void *arg0, void *arg1) {
-    extern f32 lbl_8053B9B0;
-    extern f32 lbl_8053B9C8;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f3;
-    f32 var_f3;
-    f32 var_f4;
-    s32 temp_r0;
-    s32 temp_r0_3;
-    u32 temp_r0_2;
-    u32 temp_r0_4;
+extern "C" void fn_80095218(J2DPane* self, const J2DPane* parent) {
+    f32 offsetX = 0.0f;
+    f32 offsetY = 0.0f;
 
-    var_f3 = lbl_8053B9B0;
-    var_f4 = var_f3;
-    temp_r0 = M2C_FIELD(arg0, u8 *, 0xB7) % 3;
-    if (temp_r0 == 1) {
-        var_f3 = (M2C_FIELD(arg0, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x20)) * lbl_8053B9C8;
-    } else if (temp_r0 == 2) {
-        var_f3 = M2C_FIELD(arg0, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x20);
+    if (self->mBasePosition % 3 == 1) {
+        offsetX = self->mBounds.getWidth() / 2;
+    } else if (self->mBasePosition % 3 == 2) {
+        offsetX = self->mBounds.getWidth();
     }
-    temp_r0_2 = M2C_FIELD(arg0, u8 *, 0xB7) / 3;
-    if ((s32) temp_r0_2 == 1) {
-        var_f4 = (M2C_FIELD(arg0, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x24)) * lbl_8053B9C8;
-    } else if ((s32) temp_r0_2 == 2) {
-        var_f4 = M2C_FIELD(arg0, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x24);
+
+    if (self->mBasePosition / 3 == 1) {
+        offsetY = self->mBounds.getHeight() / 2;
+    } else if (self->mBasePosition / 3 == 2) {
+        offsetY = self->mBounds.getHeight();
     }
-    M2C_FIELD(arg0, f32 *, 0xD4) = (f32) (M2C_FIELD(arg0, f32 *, 0x20) + var_f3);
-    M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + var_f4);
-    M2C_FIELD(arg0, f32 *, 0xC4) = var_f3;
-    M2C_FIELD(arg0, f32 *, 0xC8) = var_f4;
-    temp_f2 = -M2C_FIELD(arg0, f32 *, 0xD4);
-    temp_f1 = -M2C_FIELD(arg0, f32 *, 0xD8);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (M2C_FIELD(arg0, f32 *, 0x20) + temp_f2);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + temp_f1);
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + temp_f2);
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + temp_f1);
-    if (arg1 != NULL) {
-        temp_f2_2 = M2C_FIELD(arg1, f32 *, 0x28) - M2C_FIELD(arg1, f32 *, 0x20);
-        temp_f3 = M2C_FIELD(arg1, f32 *, 0x2C) - M2C_FIELD(arg1, f32 *, 0x24);
-        temp_r0_3 = M2C_FIELD(arg1, u8 *, 0xB7) % 3;
-        if (temp_r0_3 == 1) {
-            M2C_FIELD(arg0, f32 *, 0xD4) = (f32) -((temp_f2_2 * lbl_8053B9C8) - M2C_FIELD(arg0, f32 *, 0xD4));
-        } else if (temp_r0_3 == 2) {
-            M2C_FIELD(arg0, f32 *, 0xD4) = (f32) (M2C_FIELD(arg0, f32 *, 0xD4) - temp_f2_2);
+
+    self->mTranslateX = self->mBounds.i.x + offsetX;
+    self->mTranslateY = self->mBounds.i.y + offsetY;
+    self->mRotateOffsetX = offsetX;
+    self->mRotateOffsetY = offsetY;
+    self->mBounds.addPos(-self->mTranslateX, -self->mTranslateY);
+
+    if (parent != 0) {
+        u8 parentBasePosition = parent->mBasePosition;
+        f32 parentWidth = parent->mBounds.getWidth();
+        f32 parentHeight = parent->mBounds.getHeight();
+
+        if (parentBasePosition % 3 == 1) {
+            self->mTranslateX -= parentWidth / 2;
+        } else if (parentBasePosition % 3 == 2) {
+            self->mTranslateX -= parentWidth;
         }
-        temp_r0_4 = M2C_FIELD(arg1, u8 *, 0xB7) / 3;
-        switch ((s32) temp_r0_4) {                  /* irregular */
-        case 1:
-            M2C_FIELD(arg0, f32 *, 0xD8) = (f32) -((temp_f3 * lbl_8053B9C8) - M2C_FIELD(arg0, f32 *, 0xD8));
-            return;
-        case 2:
-            M2C_FIELD(arg0, f32 *, 0xD8) = (f32) (M2C_FIELD(arg0, f32 *, 0xD8) - temp_f3);
-            return;
+
+        if (parentBasePosition / 3 == 1) {
+            self->mTranslateY -= parentHeight / 2;
+        } else if (parentBasePosition / 3 == 2) {
+            self->mTranslateY -= parentHeight;
         }
     }
 }

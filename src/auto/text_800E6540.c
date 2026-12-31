@@ -1339,6 +1339,14 @@ void fn_800EBEF8(JPAEmitterManager* self, u8 groupID) {
     }
 }
 
+void fn_800EC188(JPAEmitterManager* self) {
+    u8 i;
+
+    for (i = 0; i < self->mGroupNum; i++) {
+        fn_800EC1E0(self, i);
+    }
+}
+
 void fn_800EC1E0(JPAEmitterManager* self, u8 groupID) {
     while (self->mUseLists[groupID].mLength != 0) {
         fn_800EC240(self, (JPABaseEmitter*)self->mUseLists[groupID].mTail->mObject);
@@ -1686,6 +1694,21 @@ void* fn_800EF320(void* self, s16 flag) {
 
 void fn_800F059C(void) {
 
+}
+
+void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
+    Mtx mtx;
+
+    fn_800EF008(work->mEmitter->mLocalRot.x * 0xB6, work->mEmitter->mLocalRot.y * 0xB6, work->mEmitter->mLocalRot.z * 0xB6, mtx);
+    fn_800468F8(work->mEmitter->mGlobalRot, mtx, work->mGlobalRot);
+    fn_80046ED8(work->mGlobalRot, &work->mEmitter->mLocalDir, &work->mGlobalEmtrDir);
+}
+
+JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr) {
+    if (data->mVersion == '2-10') {
+        fn_800F3398(self, data, resMgr);
+    }
+    return self;
 }
 
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {

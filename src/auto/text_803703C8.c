@@ -58,3 +58,38 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
         camera->unk_0x7F6 = 0;
     }
 }
+
+void fn_803703C8(UnkActor_803703C8* self) {
+    f32 bottom, top, y, x;
+    f32 cameraX = -lbl_8053AB10->unk_0x24->unk_0x010;
+    f32 cameraY = -lbl_8053AB10->unk_0x24->unk_0x020;
+
+    if (fabsf(cameraX - lbl_80542DF4) < fabsf(self->unk_0x250)) {
+        self->unk_0x250 = lbl_80542DC4;
+        self->unk_0x244 = lbl_80542DF4;
+    } else {
+        self->unk_0x244 += self->unk_0x250;
+    }
+
+    if (fabsf(cameraY - lbl_80542DF8) < fabsf(self->unk_0x254)) {
+        self->unk_0x254 = lbl_80542DC4;
+        self->unk_0x248 = lbl_80542DF8;
+    } else {
+        self->unk_0x248 += self->unk_0x254;
+    }
+
+    if (fabsf(self->unk_0x25C - lbl_80542DFC) < fabsf(self->unk_0x260)) {
+        self->unk_0x260 = lbl_80542DC4;
+        self->unk_0x260 = lbl_80542DFC;
+    } else {
+        self->unk_0x25C += self->unk_0x260;
+    }
+
+    y = self->unk_0x248;
+    bottom = y + self->unk_0x25C;
+    top = y - self->unk_0x25C;
+    x = self->unk_0x244;
+
+    lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+    requestUnk7F8(lbl_8053AB10->unk_0x24, 5, x, top, x, bottom);
+}

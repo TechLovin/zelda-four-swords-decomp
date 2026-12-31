@@ -93,12 +93,6 @@ struct J3DGXColorS10 : public GXColorS10 {
 
 extern const GXColorS10 lbl_8053BBBC; /* j3dDefaultTevColor */
 
-/* GXColorS10 copied as two words, where C++ assignment copies each member */
-static inline void GXColorS10_copy(GXColorS10* dst, const GXColorS10* src) {
-    ((u32*)dst)[0] = ((const u32*)src)[0];
-    ((u32*)dst)[1] = ((const u32*)src)[1];
-}
-
 typedef struct J3DMaterialInitData {
     /* 0x000 */ u8 mMaterialMode;
     /* 0x001 */ u8 mCullModeIdx;

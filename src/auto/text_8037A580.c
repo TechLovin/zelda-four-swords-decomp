@@ -73,8 +73,7 @@ static inline BOOL isState(u8 state, u8 value) {
 
 void fn_8037A580(UnkStruct_8053AD68* self) {
     if (self->unk_0x04 != NULL) {
-        if ((u8) * (s8*)&lbl_8053ADA0->unk_0x4C0 != 5 && (u8) * (s8*)&lbl_8053ADA0->unk_0x4C0 != 8 &&
-            (u8) * (s8*)&lbl_8053ADA0->unk_0x4C0 != 7) {
+        if (getState_8053ADA0() != 5 && getState_8053ADA0() != 8 && getState_8053ADA0() != 7) {
             fn_803A8F5C(lbl_8053ADA0);
         } else {
             fn_8037AA7C();
@@ -82,15 +81,13 @@ void fn_8037A580(UnkStruct_8053AD68* self) {
         }
     }
     if (self->unk_0x08 != NULL) {
-        u8 state = lbl_8053ADA8->unk_0x294;
-        if (isState(state, 5) || isState(state, 8) || isState(state, 7)) {
+        if (getState_8053ADA8() == 5 || getState_8053ADA8() == 8 || getState_8053ADA8() == 7) {
             fn_8037AA7C();
             fn_803B7DCC(lbl_8053ADA8);
         }
     }
     if (self->unk_0x0C != NULL) {
-        s8 state = lbl_8053ADC0->unk_0x76;
-        if ((u8)state == 2 || (u8)state == 8 || (u8)state == 7) {
+        if (getState_8053ADC0() == 2 || getState_8053ADC0() == 8 || getState_8053ADC0() == 7) {
             fn_803D8364(lbl_8053ADC0);
             fn_803D82EC(lbl_8053ADC0);
         }

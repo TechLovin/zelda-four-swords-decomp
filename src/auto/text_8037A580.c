@@ -96,14 +96,12 @@ void fn_8037A580(UnkStruct_8053AD68* self) {
 
 void fn_8037A664(UnkStruct_8053AD68* self) {
     if (self->unk_0x04 != NULL) {
-        u32 state = lbl_8053ADA0->unk_0x4C0;
-        u8 state2 = state;
-        if (state != 5 && state2 != 8 && state2 != 7) {
+        if (getState_8053ADA0() != 5 && getState_8053ADA0() != 8 && getState_8053ADA0() != 7) {
             fn_803A97A0(lbl_8053ADA0);
         }
     }
     if (self->unk_0x08 != NULL) {
-        if (!isState(lbl_8053ADA8->unk_0x294, 5) && !isState(lbl_8053ADA8->unk_0x294, 8) && !isState(lbl_8053ADA8->unk_0x294, 7)) {
+        if (getState_8053ADA8() != 5 && getState_8053ADA8() != 8 && getState_8053ADA8() != 7) {
             fn_803B7E64(lbl_8053ADA8);
         }
     }

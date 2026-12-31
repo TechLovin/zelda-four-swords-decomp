@@ -34,6 +34,11 @@ void* fn_8003D990(UnkNode* node, void* data, u32 size);
 void* fn_8003D65C(UnkNode* node, void* data, u32 size, u8 arg3);
 BOOL fn_8003DB58(UnkNode* node, u32* id, void* dst, u32 size);
 
+void fn_80039BE0(void) {
+    extern s32 lbl_8053A3A0;
+    lbl_8053A3A0 = 0;
+}
+
 void fn_8003A500(void) {
     extern s8 lbl_8053A3B0;
     lbl_8053A3B0 = 1;

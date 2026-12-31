@@ -3955,6 +3955,26 @@ extern "C" void* fn_800CECB4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" void fn_800CF2B0(J3DAnmFullLoader* self) {
+    self->vtable = lbl_8049AE38;
+    self->vtable = lbl_8049AE24;
+}
+
+class J3DAnmLoaderBase {
+public:
+    J3DAnmLoaderBase() { vtable = lbl_8049AE38; }
+
+    /* 0x00 */ void* vtable;
+};
+
+class J3DAnmFullLoader_v15 : public J3DAnmLoaderBase {
+public:
+    J3DAnmFullLoader_v15() { vtable = lbl_8049AE24; }
+    void* operator new(u32 size, void* ptr) { return ptr; }
+
+    /* 0x04 */ J3DAnmBase* mAnm;
+};
+
 extern "C" J3DAnmFullLoader* fn_800CF2CC(J3DAnmFullLoader* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049AE38;

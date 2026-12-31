@@ -6912,8 +6912,8 @@ BOOL fn_80057264(CARDDir* ent, const char* fileName) {
     return FALSE;
 }
 
-#pragma auto_inline on /* __CARDIsWritable inlines this */
-s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
+// __CARDIsWritable inlines this, the other callers call __CARDAccess
+static inline s32 CARDAccess(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
 
     if (ent->gameName[0] == 0xFF) {
@@ -6928,7 +6928,10 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
 
     return CARD_RESULT_NOPERM;
 }
-#pragma auto_inline reset
+
+s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
+    return CARDAccess(card, ent);
+}
 
 #pragma use_lmw_stmw on
 s32 fn_80057360(CARDControl* card, CARDDir* ent) {

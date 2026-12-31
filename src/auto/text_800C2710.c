@@ -805,7 +805,7 @@ typedef struct J3DTexCoord : public J3DTexCoordInfo {
         return *this;
     }
 
-    u8 getTexGenMtx() const { return mTexGenMtx; }
+    u32 getTexGenMtx() const { return mTexGenMtx; }
 
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; /* size = 0x6 */

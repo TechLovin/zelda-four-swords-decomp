@@ -330,3 +330,56 @@ UnkStruct_800E39DC* fn_800E39DC(UnkStruct_800E39DC* self) {
     return self;
 }
 
+void fn_800E4870(J3DTexMtxInfo* __restrict dst, const J3DTexMtxInfo* __restrict src) {
+    dst->mProjection = src->mProjection;
+    dst->mInfo = src->mInfo;
+    *(__vec2x32float__*)&dst->mCenter[0] = *(const __vec2x32float__*)&src->mCenter[0];
+    dst->mCenter[2] = src->mCenter[2];
+    *(__vec2x32float__*)&dst->mScale[0] = *(const __vec2x32float__*)&src->mScale[0];
+    *(s32*)&dst->mRotation = *(const s32*)&src->mRotation;
+    *(__vec2x32float__*)&dst->mTranslation[0] = *(const __vec2x32float__*)&src->mTranslation[0];
+    *(__vec2x32float__*)&dst->mEffectMtx[0][0] = *(const __vec2x32float__*)&src->mEffectMtx[0][0];
+    *(__vec2x32float__*)&dst->mEffectMtx[0][2] = *(const __vec2x32float__*)&src->mEffectMtx[0][2];
+    *(__vec2x32float__*)&dst->mEffectMtx[1][0] = *(const __vec2x32float__*)&src->mEffectMtx[1][0];
+    *(__vec2x32float__*)&dst->mEffectMtx[1][2] = *(const __vec2x32float__*)&src->mEffectMtx[1][2];
+    *(__vec2x32float__*)&dst->mEffectMtx[2][0] = *(const __vec2x32float__*)&src->mEffectMtx[2][0];
+    *(__vec2x32float__*)&dst->mEffectMtx[2][2] = *(const __vec2x32float__*)&src->mEffectMtx[2][2];
+    *(__vec2x32float__*)&dst->mEffectMtx[3][0] = *(const __vec2x32float__*)&src->mEffectMtx[3][0];
+    *(__vec2x32float__*)&dst->mEffectMtx[3][2] = *(const __vec2x32float__*)&src->mEffectMtx[3][2];
+}
+
+void fn_800E48EC(J3DIndTexMtxInfo* __restrict dst, const J3DIndTexMtxInfo* __restrict src) {
+    *(__vec2x32float__*)&dst->mOffsetMtx[0][0] = *(const __vec2x32float__*)&src->mOffsetMtx[0][0];
+    *(__vec2x32float__*)&dst->mOffsetMtx[0][2] = *(const __vec2x32float__*)&src->mOffsetMtx[0][2];
+    *(__vec2x32float__*)&dst->mOffsetMtx[1][1] = *(const __vec2x32float__*)&src->mOffsetMtx[1][1];
+    dst->mScaleExp = src->mScaleExp;
+}
+
+void fn_800E4910(J3DFogInfo* __restrict dst, const J3DFogInfo* __restrict src) {
+    dst->mType = src->mType;
+    dst->mAdjEnable = src->mAdjEnable;
+    dst->mCenter = src->mCenter;
+    dst->mStartZ = src->mStartZ;
+    dst->mEndZ = src->mEndZ;
+    dst->mNearZ = src->mNearZ;
+    dst->mFarZ = src->mFarZ;
+    dst->mColor = src->mColor;
+    dst->mFogAdjTable[0] = src->mFogAdjTable[0];
+    dst->mFogAdjTable[1] = src->mFogAdjTable[1];
+    dst->mFogAdjTable[2] = src->mFogAdjTable[2];
+    dst->mFogAdjTable[3] = src->mFogAdjTable[3];
+    dst->mFogAdjTable[4] = src->mFogAdjTable[4];
+    dst->mFogAdjTable[5] = src->mFogAdjTable[5];
+    dst->mFogAdjTable[6] = src->mFogAdjTable[6];
+    dst->mFogAdjTable[7] = src->mFogAdjTable[7];
+    dst->mFogAdjTable[8] = src->mFogAdjTable[8];
+    dst->mFogAdjTable[9] = src->mFogAdjTable[9];
+}
+
+void fn_800E49BC(J3DNBTScaleInfo* __restrict dst, const J3DNBTScaleInfo* __restrict src) {
+    dst->mbHasScale = src->mbHasScale;
+    dst->mScale[0] = src->mScale[0];
+    dst->mScale[1] = src->mScale[1];
+    dst->mScale[2] = src->mScale[2];
+}
+

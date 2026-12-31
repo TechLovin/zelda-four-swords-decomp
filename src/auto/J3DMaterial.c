@@ -528,6 +528,8 @@ public:
 extern "C" {
 extern J3DDrawBuffer::DrawFunc lbl_8049A8A0[2];       /* J3DDrawBuffer::drawFuncTable */
 void fn_800BC468(J3DPacket* self, J3DPacket* packet); /* J3DPacket::addChildPacket */
+void* fn_800844C4(u32 size, s32 alignment);           /* operator new[] */
+void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameInit */
 }
 #pragma cplusplus reset
 
@@ -1583,10 +1585,11 @@ extern "C" void fn_800C2524(const J3DDrawBuffer* __restrict self) {
 extern "C" void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
 extern "C" void fn_800C1EA4(J3DDrawBuffer* self);
 #pragma cplusplus on
-#pragma cplusplus on
 extern "C" void fn_800C25A8(const J3DDrawBuffer& self) {
-    for (int i = self.mEntryTableSize - 1; i >= 0; i--) {
-        for (J3DPacket* packet = self.mpBuffer[i]; packet != NULL; packet = packet->mpNextPacket) {
+    int i = self.mEntryTableSize - 1;
+    J3DPacket** buffer = self.mpBuffer;
+    for (; i >= 0; i--) {
+        for (J3DPacket* packet = buffer[i]; packet != NULL; packet = packet->mpNextPacket) {
             packet->draw();
         }
     }

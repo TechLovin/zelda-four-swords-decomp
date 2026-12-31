@@ -547,6 +547,61 @@ extern int lbl_8053A738; /* errno */
 #define LONG_MAX 0x7FFFFFFFL
 #define LONG_MIN (-LONG_MAX - 1)
 
+/* exception table fragments (Metrowerks runtime) */
+#define MAXFRAGMENTS 1
+
+typedef struct FragmentInfo {
+    /* 0x0 */ void* exception_info;
+    /* 0x4 */ void* TOC;
+    /* 0x8 */ int active;
+} FragmentInfo;
+
+extern FragmentInfo fragmentinfo_804B9378[MAXFRAGMENTS];
+
+/* GCN_Mem_Alloc.c (Metrowerks runtime) */
+extern volatile s32 lbl_80539C00; /* __OSCurrHeap */
+
+void* OSGetArenaHi(void);
+void* OSGetArenaLo(void);
+void OSSetArenaLo(void* newLo);
+void fn_80040B04(s32 heap, void* ptr);                             /* OSFreeToHeap */
+s32 fn_80040B80(s32 heap);                                         /* OSSetCurrentHeap */
+void* fn_80040B90(void* arenaStart, void* arenaEnd, s32 maxHeaps); /* OSInitAlloc */
+s32 fn_80040C00(void* start, void* end);                           /* OSCreateHeap */
+
+static inline void InitDefaultHeap(void) {
+    void* arenaLo;
+    void* arenaHi;
+
+    OSReport("GCN_Mem_Alloc.c : InitDefaultHeap. No Heap Available\n");
+    OSReport("Metrowerks CW runtime library initializing default heap\n");
+
+    arenaLo = OSGetArenaLo();
+    arenaHi = OSGetArenaHi();
+
+    arenaLo = fn_80040B90(arenaLo, arenaHi, 1);
+    OSSetArenaLo(arenaLo);
+
+    arenaLo = (void*)(((u32)arenaLo + 0x1F) & ~0x1F);
+    arenaHi = (void*)((u32)arenaHi & ~0x1F);
+
+    fn_80040B80(fn_80040C00(arenaLo, arenaHi));
+    OSSetArenaLo(arenaLo = arenaHi);
+}
+
+/* abort_exit.c (MSL) */
+extern int __aborting;
+extern int __atexit_curr_func;
+extern void (*__atexit_funcs[64])(void);
+extern void (*__console_exit)(void);
+extern void (*_dtors[])(void);
+
+void __begin_critical_region(int region);
+void __end_critical_region(int region);
+void __kill_critical_regions(void);
+void __destroy_global_chain(void);
+void _ExitProcess(void);
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -1228,6 +1283,20 @@ void fn_80070AB4(void) {
     if (lbl_8053A748 != NULL) {
         lbl_8053A748(0);
     }
+}
+
+BOOL fn_80070AF0(u32* status) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = 0x40000000;
+    total |= !fn_80070E00(&v, 2, 1);
+    total |= !DBGEXISync();
+    total |= !fn_80070E00(status, 4, 0);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
 }
 
 BOOL fn_80070D54(u32* mail) {

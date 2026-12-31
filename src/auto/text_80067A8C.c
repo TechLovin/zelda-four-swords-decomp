@@ -2690,16 +2690,27 @@ s32 fn_800779F4(void) {
     return 1;
 }
 
-#pragma cplusplus on
-extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageText_messageCode */
-extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
-    return fn_80077D7C(self, code);
-}
-#pragma cplusplus reset
-
 extern u8 lbl_80498A58[];
 
 #pragma cplusplus on
+extern "C" const char* fn_80077D5C(TProcessor* self, u32 code);
+extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageText_messageCode */
+
+/* text of a message in the cached resource */
+extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
+    const TResource* resource = self->getResourceCache();
+    const u32* entry = TResource_getMessageEntry(resource, index);
+
+    if (entry == 0) {
+        return 0;
+    }
+    return TResource_getMessageText(resource, entry);
+}
+
+extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
+    return fn_80077D7C(self, code);
+}
+
 /* process_onSelect_: a choice's text has ended */
 extern "C" BOOL fn_80077EE8(TProcessor* self) {
     self->mSelectRest--;

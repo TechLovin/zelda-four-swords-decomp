@@ -839,6 +839,26 @@ void fn_8042CF9C(void) {
     lbl_8053AE74->currMCU = lbl_8053AE74->nMCU;
 }
 
+void fn_8042CFF0(u8 tabIndex) {
+    s32 p;
+    s32 l;
+    THPHuffmanTab* h;
+
+    h = &lbl_8053AE74->huffmanTabs[tabIndex];
+    p = 0;
+    for (l = 1; l <= 16; l++) {
+        if (lbl_8053AE38[l - 1]) {
+            h->valPtr[l] = p - lbl_8053AE40[p];
+            p += lbl_8053AE38[l - 1];
+            h->maxCode[l] = lbl_8053AE40[p - 1];
+        } else {
+            h->maxCode[l] = -1;
+            h->valPtr[l] = -1;
+        }
+    }
+    h->maxCode[17] = 0xFFFFF;
+}
+
 void fn_8042D144(void) {
     s32 p;
     s32 l;

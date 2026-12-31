@@ -110,6 +110,12 @@ s32 fn_80034460(void* unused, JASTrack* track, s32* args) {
     return 0;
 }
 
+extern void fn_800334F4(void* track, u32 index);
+s32 fn_80034574(s32 unused, void* obj, u32* args) {
+    fn_800334F4(obj, args[0]);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

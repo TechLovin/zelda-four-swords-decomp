@@ -101,8 +101,8 @@ static inline void initRootHeap(JASHeap* self, u8* base, u32 size) {
     u8* alignedBase = (u8*)(((u32)base + 0x1F) & ~0x1F);
 
     self->mBase = alignedBase;
-    self->mSize = size - (alignedBase - base);
     self->unk_0x40 = 0;
+    self->mSize = size - (alignedBase - base);
 }
 #pragma cplusplus reset
 

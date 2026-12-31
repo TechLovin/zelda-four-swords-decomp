@@ -846,6 +846,73 @@ public:
     }
 };
 
+/* Slot names follow JSystem where the use is clear */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual s32 getExpandedResSize(const void* resource) const;
+};
+
+struct JSUMemoryInputStream;
+
+extern "C" {
+extern u8 lbl_80499018[]; /* JSUIosBase vtable */
+extern u8 lbl_80499028[]; /* JSURandomInputStream vtable */
+extern u8 lbl_8049904C[]; /* JSUInputStream vtable */
+extern u8 lbl_80499068[]; /* JSUMemoryInputStream vtable */
+void* fn_80086A9C(void* self, s16 shouldDelete);                                   /* JSUInputStream::~JSUInputStream */
+void fn_80087348(JSUMemoryInputStream* self, const void* buffer, s32 length);      /* JSUMemoryInputStream::setBuffer */
+}
+
+/* A JSUMemoryInputStream on the stack: its inline constructors and destructors, with the vtables by address */
+struct JSUStackIosBase {
+    JSUStackIosBase() {
+        vtable = lbl_80499018;
+        mState = 0;
+    }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mState;
+};
+
+struct JSUStackInputStream : public JSUStackIosBase {
+    JSUStackInputStream() { vtable = lbl_8049904C; }
+};
+
+struct JSUStackRandomInputStream : public JSUStackInputStream {
+    JSUStackRandomInputStream() { vtable = lbl_80499028; }
+    ~JSUStackRandomInputStream() {
+        vtable = lbl_80499028;
+        fn_80086A9C(this, 0);
+    }
+};
+
+struct JSUMemoryInputStream : public JSUStackRandomInputStream {
+    JSUMemoryInputStream(const void* buffer, s32 length) {
+        vtable = lbl_80499068;
+        fn_80087348(this, buffer, length);
+    }
+    ~JSUMemoryInputStream() { vtable = lbl_80499068; }
+
+    JSURandomInputStream* getStream() { return (JSURandomInputStream*)this; }
+
+    /* 0x08 */ const void* mBuffer;
+    /* 0x0C */ s32 mLength;
+    /* 0x10 */ s32 mPosition;
+}; // size 0x14
+
 struct ResNTAB;
 
 /* JUTNameTab with its virtual destructor; the C code of this file uses the plain struct */

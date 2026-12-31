@@ -251,6 +251,10 @@ u32 PPCMfhid0(void) {
     return __mfspr(1008);
 }
 
+void fn_8003F628(u32 newHid0) {
+    __mtspr(1008, newHid0);
+}
+
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
     __OSExceptionHandler oldHandler = *entry;
@@ -464,6 +468,41 @@ s32 fn_8004632C(void *arg0) {
 
 void fn_800489B0(void) {
 
+}
+
+void fn_80048C80(void) {
+    fn_80047C84(fn_80048D5C);
+}
+
+u32 fn_80048CA8(u32 error) {
+    if (error == 0x20400) {
+        lbl_8053A538 = error;
+        return 1;
+    }
+
+    error &= 0xFFFFFF;
+
+    if ((error == 0x62800) || (error == 0x23A00) || (error == 0xB5A01)) {
+        return 0;
+    }
+
+    ++lbl_8053A53C;
+    if (lbl_8053A53C == 2) {
+        if (error == lbl_8053A538) {
+            lbl_8053A538 = error;
+            return 1;
+        } else {
+            lbl_8053A538 = error;
+            return 2;
+        }
+    } else {
+        lbl_8053A538 = error;
+        if ((error == 0x31100) || (executing_8053A508->command == 5)) {
+            return 2;
+        } else {
+            return 3;
+        }
+    }
 }
 
 s32 fn_8004AE90(void) {

@@ -106,3 +106,8 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
+s32 fn_80028C0C(void) {
+    extern s32 lbl_8053A2C8;
+    return lbl_8053A2C8;
+}
+

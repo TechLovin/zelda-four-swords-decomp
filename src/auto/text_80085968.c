@@ -451,9 +451,8 @@ public:
 private:
     /* 0x04 */ u8 mState;
 };
-#pragma cplusplus reset
 
-HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
+extern "C" HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049904C;
         if (self != NULL) {
@@ -465,8 +464,6 @@ HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
     }
     return self;
 }
-
-#pragma cplusplus on
 
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {

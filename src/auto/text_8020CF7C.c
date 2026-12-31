@@ -15,9 +15,17 @@ typedef struct UnkActor {
     /* 0x0C */ Vec3f mPos;
 } UnkActor;
 
+static inline void* UnkActor_getLayer(UnkActor* actor) {
+    return actor->unk_0x04;
+}
+
+static inline Vec3f* UnkActor_getPos(UnkActor* actor) {
+    return &actor->mPos;
+}
+
 #pragma exceptions on
 extern const f32 lbl_8053FA08;
 void* fn_8013CC50(void* self, Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8020CF7C(UnkActor* actor) {
-    fn_8013CC50(actor->unk_0x04, &actor->mPos, 0x48D, 0, 0, 0, 0, 1, lbl_8053FA08);
+    fn_8013CC50(actor->unk_0x04, &actor->mPos, 0x48D, 0, 0, NULL, NULL, 1, lbl_8053FA08);
 }

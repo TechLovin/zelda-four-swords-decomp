@@ -20,3 +20,30 @@ typedef struct UnkStruct_80259784 {
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 void fn_802BAA00(void* obj);
+
+void fn_80259784(UnkStruct_80259784* self) {
+    UnkChild_80259784* child;
+    void* obj;
+    s32 id;
+
+    child = self->unk_0x12C4;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x12C4 = NULL;
+    }
+    child = self->unk_0x12C8;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x12C8 = NULL;
+    }
+    id = self->unk_0xB28;
+    if (id >= 0) {
+        obj = fn_801F666C(fn_801F856C(), id);
+        if (obj != NULL) {
+            fn_802BAA00(obj);
+        }
+        self->unk_0xB28 = -1;
+    }
+}

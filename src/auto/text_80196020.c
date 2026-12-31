@@ -271,10 +271,13 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     return self->mRandomSeed;
 }
 
+static inline f32 bitsToFloat(u32 bits) {
+    return *(f32*)&bits;
+}
+
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
-    return *(f32*)&bits - lbl_8053E298;
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053E298;
 }
 
 static inline f32 getRandomF(void) {
@@ -335,8 +338,7 @@ void fn_80196208(UnkActor* self, s32 mode) {
                 f32 dy;
 
                 if ((mode == 0 && best == fn_80237774(i)) || (mode == 1 && best == fn_80236228(i))) {
-                    f32 chance = getRandomF();
-                    if (chance < lbl_8053E284) {
+                    if (getRandomF() < lbl_8053E284) {
                         continue;
                     }
                 }
@@ -348,7 +350,7 @@ void fn_80196208(UnkActor* self, s32 mode) {
                 }
                 dx = fn_8023E724(i)->x - self->mPos.x;
                 dy = fn_8023E724(i)->y - self->mPos.y;
-                self->unk_0x2F4 = sqrtf(dx * dx + dy * dy);
+                self->unk_0x2F4 = getLength(dx, dy);
                 self->unk_0x304 = atan2s(dx, dy);
                 self->unk_0x2FC = i;
             }

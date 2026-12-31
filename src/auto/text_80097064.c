@@ -3446,6 +3446,9 @@ void fn_800A5E58(J3DAnmKeyLoader* self, const J3DAnmColorFullData* data);
 void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
+void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const J3DAnmTexPatternFullData* __restrict data);
+void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data);
+void fn_800A6298(J3DAnmKeyLoader* self, J3DAnmVtxColorFull* anm, const J3DAnmVtxColorFullData* data);
 #pragma cplusplus on
 extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     u32 blockNum = file->mBlockNum;

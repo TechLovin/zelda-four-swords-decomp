@@ -69,10 +69,22 @@ static inline void JASDisposer_dt(JASWaveArc* self) {
     }
 }
 
+static inline void JSULink_dt(JSUPtrLink* self) {
+    if (self != NULL) {
+        fn_80086E44(self, 0);
+    }
+}
+
+static inline void JSUList_dt(JSUPtrList* self) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+    }
+}
+
 static inline void JSUTree_dt(JSUTree* self) {
     if (self != NULL) {
-        fn_80086E44(&self->mLink, 0);
-        fn_80086EDC(&self->mList, 0);
+        JSULink_dt(&self->mLink);
+        JSUList_dt(&self->mList);
     }
 }
 
@@ -139,5 +151,31 @@ void fn_80030EF8(const char* path) {
         lbl_80491AD0[len] = '/';
         lbl_80491AD0[len + 1] = '\0';
     }
+}
+
+JASWaveArc* fn_80030F58(JASWaveArc* self) {
+    JASDisposer_ct(self);
+    self->vtable = lbl_80491B10;
+    fn_80028374(&self->mHeap, self);
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 0;
+    self->mEntryNum = -1;
+    self->mFileLength = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5A = 0;
+    fn_80043530(self->mMutex);
+    return self;
+}
+
+JASWaveArc* fn_80030FD0(JASWaveArc* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491B10;
+        JASHeap_dt(&self->mHeap);
+        JASDisposer_dt(self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 

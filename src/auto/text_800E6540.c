@@ -1938,6 +1938,17 @@ void fn_800F059C(void) {
 
 }
 
+BOOL fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work) {
+    JPAChildShape* shape = work->mResource->mChildShape;
+    BOOL result = FALSE;
+    s32 age = self->mAge - (s32)((self->mLifeTime - 1) * shape->mData->mTiming);
+
+    if (age >= 0 && age % (shape->mData->mStep + 1) == 0) {
+        result = TRUE;
+    }
+    return result;
+}
+
 JPAResource* fn_800F087C(JPAResource* self) {
     self->mDrawEmitterChildFuncs = NULL;
     self->mDrawEmitterFuncs = NULL;

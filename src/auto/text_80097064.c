@@ -1285,6 +1285,18 @@ void* fn_8009AC20(void* self, s16 flag) {
     return self;
 }
 
+char* fn_8009AE50(u32 size) {
+    char* prev = lbl_8053A9A0;
+
+    if (lbl_8053A9A4) {
+        dtor_80084580(lbl_8053A9A0);
+    }
+    lbl_8053A9A0 = fn_80084514(size, lbl_8053A8A8, 0);
+    lbl_8053A9A8 = size;
+    lbl_8053A9A4 = TRUE;
+    return prev;
+}
+
 #pragma cplusplus on
 extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
     self->mCursorX = x;

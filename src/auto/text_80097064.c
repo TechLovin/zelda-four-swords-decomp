@@ -2220,8 +2220,30 @@ extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restr
     anm->mValues = fn_800A64CC(data, data->mValuesOffset);
 }
 #pragma cplusplus reset
+
+extern u8 lbl_80499B24[];
+HandlerTable* fn_800A6394(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80499B24;
+        if (self != NULL) {
+            self->vtable = lbl_80499B5C;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800A63F0(void) {
 
+}
+
+void* fn_800A63F4(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8*)base + offset;
 }
 
 u8* fn_800A640C(u8* base, u32 offset) {
@@ -2236,6 +2258,20 @@ u8* fn_800A6424(u8* base, u32 offset) {
         return NULL;
     }
     return base + offset;
+}
+
+void* fn_800A643C(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8*)base + offset;
+}
+
+void* fn_800A6454(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8*)base + offset;
 }
 
 void* fn_800A646C(const void* base, u32 offset) {

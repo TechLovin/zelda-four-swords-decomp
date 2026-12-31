@@ -474,6 +474,19 @@ extern "C" s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length)
     return readLength;
 }
 
+extern "C" s32 fn_80086B50(JSURandomInputStream* self, s32 amount) {
+    u8 buffer[1];
+    s32 i;
+
+    for (i = 0; i < amount; i++) {
+        if (self->readData(buffer, sizeof(buffer)) != sizeof(buffer)) {
+            self->setState(1);
+            break;
+        }
+    }
+    return i;
+}
+
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
     s32 result = self->seekPos(offset, whence);

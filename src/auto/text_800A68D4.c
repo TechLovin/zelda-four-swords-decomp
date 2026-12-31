@@ -636,6 +636,13 @@ typedef struct J2DIndTexMtxInfo {
         mScaleExp = other.mScaleExp;
         return *this;
     }
+} J2DIndTexMtxInfo;
+
+extern "C" const J2DIndTexMtxInfo lbl_80463234; /* j2dDefaultIndTexMtxInfo */
+
+typedef struct J2DIndTexMtx : public J2DIndTexMtxInfo {
+    J2DIndTexMtx() { J2DIndTexMtxInfo::operator=(lbl_80463234); }
+    J2DIndTexMtx(const J2DIndTexMtxInfo& info) { J2DIndTexMtxInfo::operator=(info); }
 } J2DIndTexMtx;
 
 typedef struct J2DIndTexCoordScale {
@@ -648,6 +655,17 @@ typedef struct J2DIndTexCoordScale {
         return *this;
     }
 } J2DIndTexCoordScale;
+
+/* The indirect texture part of a material */
+typedef struct J2DIndInitData {
+    /* 0x000 */ u8 mEnabled;
+    /* 0x001 */ u8 mIndTexStageNum;
+    /* 0x002 */ u8 unk_0x002[0x2];
+    /* 0x004 */ J2DIndTexOrderInfo mIndTexOrder[4];
+    /* 0x00C */ J2DIndTexMtxInfo mIndTexMtx[3];
+    /* 0x060 */ J2DIndTexCoordScale mIndTexCoordScale[4];
+    /* 0x068 */ u8 unk_0x068[0x128 - 0x068];
+} J2DIndInitData; // size 0x128
 
 /* JUtility::TColor */
 struct JUTColor : public J2DGXColor {

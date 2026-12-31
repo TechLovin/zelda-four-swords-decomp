@@ -14,6 +14,24 @@ extern SinCosEntry lbl_8052EBC0[];
 /* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
 #pragma cplusplus on
 
+inline f32 sinShort(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
+inline f32 cosShort(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].cos;
+}
+
+struct TVec2f {
+    void set(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+    }
+
+    f32 x;
+    f32 y;
+};
+
 class UnkActor_8020C374 {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();
@@ -60,3 +78,14 @@ public:
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8020C374(UnkActor_8020C374* self) {
+    u16 angle = self->unk_0x2AE;
+    f32 y = self->unk_0x254 * lbl_8052EBC0[angle >> 5].cos;
+    f32 x = self->unk_0x254 * lbl_8052EBC0[angle >> 5].sin;
+
+    self->unk_0x3C = x;
+    self->unk_0x40 = y;
+    self->unkVirtual_0x84();
+}
+#pragma cplusplus reset

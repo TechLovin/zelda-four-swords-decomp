@@ -1987,6 +1987,16 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+u32 fn_80044CB8(void) {
+    OSSram* sram;
+    u32 on;
+
+    sram = LockSram(0);
+    on = (sram->flags & 0x80) >> 7;
+    fn_80044800(FALSE, 0);
+    return on;
+}
+
 void fn_80044D28(u32 on) {
     OSSram* sram;
 
@@ -4952,6 +4962,23 @@ u8 fn_800661E0(void) {
 void fn_800661F0(u8 useSerialIO) {
     lbl_804B8630[0] = useSerialIO;
 }
+
+s32 fn_800661FC(u32 handle) {
+    if (!fn_80062D34()) {
+        return 1;
+    }
+
+    switch (fn_80065240(DSMSG_CloseFile, handle)) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    case 1:
+    default:
+        return 1;
+    }
+}
+#pragma dont_inline reset
 
 s32 udp_cc_post_stop(void) {
     return -1;

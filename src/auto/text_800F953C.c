@@ -129,7 +129,8 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
         ring = 5;
         step = 0x2000;
     }
-    angle = count * step + ring * 0x1000 + owner->mAngle;
+    offset = count * step + ring * 0x1000;
+    angle = owner->mAngle + offset;
     radius = lbl_8049C634[ring];
     x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
     y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;

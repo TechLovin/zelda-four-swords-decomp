@@ -540,6 +540,16 @@ extern "C" void* fn_800A412C(J2DWindowEx* self, u8 frame, u8 index) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" J2DMaterial* fn_800A4194(J2DWindowEx* self, u8 frame) {
+    if (frame >= 4) {
+        return 0;
+    }
+    return self->mFrameMaterial[frame];
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

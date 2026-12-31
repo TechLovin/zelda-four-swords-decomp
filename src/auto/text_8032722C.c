@@ -74,3 +74,34 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541C30;
 }
+
+void fn_8032722C(UnkActor_8032722C* self) {
+    self->unk_0x060 = lbl_80541C5C;
+    self->unk_0x064 = lbl_80541C5C;
+    self->unk_0x068 = lbl_80541C60;
+    self->unk_0x06C = lbl_80541C60;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x108 = 8;
+    self->unk_0x250 = 0;
+    self->unk_0x258.x = lbl_80541C28;
+    self->unk_0x258.y = lbl_80541C28;
+    self->unk_0x258.z = lbl_80541C28;
+    self->unk_0x03C.x = lbl_80541C28;
+    self->unk_0x03C.y = lbl_80541C28;
+    self->unk_0x03C.z = lbl_80541C28;
+    self->unk_0x234 = 0x400;
+    self->unk_0x258.z = lbl_80541C64;
+    self->unk_0x23C = 10;
+    self->unk_0x240 = (s32)(lbl_80541C48 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 30;
+    self->unk_0x248 = lbl_80541C4C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x230 = 0;
+    self->unk_0x0B0 = 0x20000;
+    self->unk_0x264 = fn_8013CC50(self->mLayer, &self->mPos, 0x183, 0, 0, NULL, NULL, 1, lbl_80541C2C);
+    self->unk_0x268 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, 0, NULL, NULL, 1, lbl_80541C2C);
+}

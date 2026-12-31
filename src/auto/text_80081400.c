@@ -26,6 +26,17 @@ struct StreamBuffer {
     /* 0x20 */ u8* mCurrent;
 };
 
+/* The original is C++: init is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
+class StreamBufferBase {
+public:
+    /* 0x00 */ u8 unk_0x0[0xC];
+
+    /* 0x08 */ virtual ~StreamBufferBase();
+    /* 0x0C */ virtual void init();
+};
+#pragma cplusplus reset
+
 extern StreamBufferVtbl lbl_80498E38;
 extern StreamBufferVtbl lbl_80498E48;
 

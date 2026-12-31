@@ -166,6 +166,31 @@ void fn_8002C874(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
 }
 
+JASDSPChannel* fn_8002C880(s32 priority) {
+    s16 lowestPriority = 0xFF;
+    s32 lowestIndex = -1;
+    u32 longest = 0;
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        s16 channelPriority = lbl_8053A328[i].mPriority;
+        if (channelPriority < 0) {
+            return &lbl_8053A328[i];
+        }
+        if (channelPriority <= priority && channelPriority <= lowestPriority) {
+            if (channelPriority != lowestPriority || lbl_8053A328[i].unk_0xC > longest) {
+                longest = lbl_8053A328[i].unk_0xC;
+                lowestIndex = i;
+                lowestPriority = channelPriority;
+            }
+        }
+    }
+    if (lowestIndex < 0) {
+        return NULL;
+    }
+    return &lbl_8053A328[lowestIndex];
+}
+
 void fn_8002CB9C(void) {
     u32 i;
 

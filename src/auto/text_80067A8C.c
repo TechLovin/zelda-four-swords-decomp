@@ -3405,6 +3405,34 @@ extern "C" void fn_80078BAC(TControl* self) {
         fn_800778DC(self->mRenderingProcessor);
     }
 }
+
+/* TControl: runs the sequence processor, false at the end of the message */
+extern "C" bool fn_80078C0C(TControl* self) {
+    if (!TControl_isReady_update(self)) {
+        return false;
+    }
+    self->unk_0x1C = (void*)fn_800780AC(self->mSequenceProcessor, 0);
+    if (self->unk_0x1C == 0) {
+        self->unk_0x18 = 0;
+        return false;
+    }
+    return true;
+}
+
+/* TControl::setMessageCode_inSequence_ */
+extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index) {
+    self->unk_0x14 = (void*)TProcessor_getMessageEntry(processor, groupID, index);
+    if (self->unk_0x14 == 0) {
+        return false;
+    }
+    self->mMessageCode = groupID;
+    self->mMessageIndex = index;
+    self->unk_0x10 = processor->getResourceCache();
+    self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
+    self->unk_0x20 = self->unk_0x18;
+    self->unk_0x24 = 0;
+    return true;
+}
 #pragma cplusplus reset
 
 s32 fn_80079034(void) {

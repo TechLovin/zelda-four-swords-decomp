@@ -45,15 +45,11 @@ s32 fn_80224A04(UnkVec2_80226AE0* pos, s32 layer);
 
 static inline u16 getTile(UnkVec2_80226AE0* pos, int layer) {
     UnkStruct_802D6A9C* self = fn_802D6A9C();
-    UnkRect_80226AE0 rect = layer < 8 ? self->unk_0xCC : self->unk_0xDC;
-    bool inside = false;
+    const UnkRect_80226AE0 rect = layer < 8 ? self->unk_0xCC : self->unk_0xDC;
     s32 x;
     s32 y;
 
-    if (pos->x >= rect.left && pos->y >= rect.top && pos->x < rect.right && pos->y < rect.bottom) {
-        inside = true;
-    }
-    if (!inside) {
+    if (!rect.contains(*pos)) {
         return 0xF;
     }
     x = pos->x - rect.left;

@@ -30,7 +30,7 @@ void fn_8020C30C(UnkActor_8020C30C* self) {
     } else {
         s32 layer = self->mLayer;
 
-        if (fn_802D6A9C()->unk_0x131DF[layer] != 0) {
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
             fn_801CE5D4(self);
         }
     }

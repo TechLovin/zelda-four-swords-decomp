@@ -124,12 +124,12 @@ void fn_801A0754(UnkActor_801A0754* self) {
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
-    Mtx_setScale(mtx, lbl_8053E4F4, lbl_8053E4F4, lbl_8053E4F4);
+    Mtx_setScale(mtx, 1.2f, 1.2f, 1.2f);
     if (self->unk_0x274 == 2) {
-        Mtx_setScale(mtx, lbl_8053E4F8, lbl_8053E4F8, lbl_8053E4F8);
+        Mtx_setScale(mtx, 2.0f, 2.0f, 2.0f);
     }
     params.mMtx = &mtx;
     params.unk_0x30 = 0x11;
     params.mPaletteMap.mColor.rgba.a = self->mAlpha;
-    fn_801F06F0(self, lbl_804684E8, self->unk_0x264 + 0x2BA, lbl_8053E4FC, lbl_8053E4FC, &params, 0);
+    fn_801F06F0(self, lbl_804684E8, self->unk_0x264 + 0x2BA, 1.0f, 1.0f, &params, 0);
 }

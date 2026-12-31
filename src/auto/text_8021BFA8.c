@@ -30,3 +30,16 @@ void fn_8021C00C(UnkAnim_8021BFA8* self) {
     self->mTimer = 0;
 }
 
+s32 fn_8021C024(UnkAnim_8021BFA8* self) {
+    self->mTimer++;
+    if (self->mTimer >= 7) {
+        self->mTimer = 0;
+        self->mIndex++;
+        if (self->mIndex >= sizeof(lbl_8053FCE0) / sizeof(lbl_8053FCE0[0])) {
+            self->mIndex = 0;
+        }
+    }
+    self->mFrame = lbl_8053FCE0[self->mIndex];
+    return self->mFrame;
+}
+

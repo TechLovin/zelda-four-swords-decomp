@@ -39,21 +39,12 @@ s32 fn_803837A4(char* dst, s32 messageId, s32 player, s32 number, f32 width, f32
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 
 void fn_80403F50(UnkStruct_80403F50* self) {
-    s32 i;
+    int i;
 
     if (self->unk_0x65A) {
-        self->mPanes[0]->unk_0x22 = 0;
-        self->mPanes[1]->unk_0x22 = 0;
-        self->mPanes[2]->unk_0x22 = 0;
-        self->mPanes[3]->unk_0x22 = 0;
-        self->mPanes[4]->unk_0x22 = 0;
-        self->mPanes[5]->unk_0x22 = 0;
-        self->mPanes[6]->unk_0x22 = 0;
-        self->mPanes[7]->unk_0x22 = 0;
-        self->mPanes[8]->unk_0x22 = 0;
-        self->mPanes[9]->unk_0x22 = 0;
-        self->mPanes[10]->unk_0x22 = 0;
-        self->mPanes[11]->unk_0x22 = 0;
+        for (i = 0; i < 12; i++) {
+            self->mPanes[i]->unk_0x22 = 0;
+        }
 
         fn_803837A4(self->mText, self->mMessageId, 0, 0, self->mTextPanes[0]->mWidth, lbl_805438BC);
 

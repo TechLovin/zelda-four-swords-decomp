@@ -339,6 +339,20 @@ void fn_80092EF0(void) {
     lbl_8053A98C = 0;
 }
 
+void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode) {
+    if (self->mRenderObj != NULL && mode->viTVmode != self->mRenderObj->viTVmode) {
+        self->mSetBlack = TRUE;
+        self->mSetBlackFrameCount = 4;
+    }
+    self->mRenderObj = mode;
+    fn_8004C6F0(self->mRenderObj);
+    fn_8004CF18();
+    if (self->mSetBlack) {
+        fn_8004C228();
+        fn_8004C228();
+    }
+}
+
 void fn_80093048(void) {
 
 }

@@ -36,10 +36,62 @@ typedef struct UnkActor_8019DF7C {
     /* 0x260 */ void* unk_0x260[2];
 } UnkActor_8019DF7C;
 
-extern UnkStruct_804C1E30 lbl_804C1E30;
+/* What fn_8019DC5C remembers of the actors it replaces, by actor index.
+   Defined here, in address order: the original addresses all three from one .bss base. */
+UnkVec3f lbl_804C1E30[1024]; /* position */
+s32 lbl_804C4E30[1024];      /* type, -1 if none */
+u8 lbl_804C5E30[1024];       /* whether the entry is used */
+
 extern u8 lbl_8053ABB0;
 extern void* lbl_8053AD70;
 extern const f32 lbl_8053E440; /* 0.0f */
 
 void fn_8037AE00(void* self);
 
+void fn_8019DF7C(UnkActor_8019DF7C* self) {
+    s32 i;
+
+    for (i = 0; i < 1024; i++) {
+        lbl_804C1E30[i].x = lbl_804C1E30[i].y = lbl_804C1E30[i].z = lbl_8053E440;
+        lbl_804C4E30[i] = -1;
+        lbl_804C5E30[i] = 0;
+    }
+
+    self->mState = self->mParams & 0xF;
+    self->unk_0x234 = (self->mParams >> 4) & 3;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->mTimers[0] = 0;
+    self->mTimers[1] = 0;
+    self->mTimers[2] = 0;
+    self->unk_0x260[0] = NULL;
+    self->unk_0x260[1] = NULL;
+
+    if (lbl_8053ABB0 == 1) {
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    switch (self->mState) {
+    case 0:
+        self->unk_0x230 = 0;
+        break;
+    case 1:
+        fn_8037AE00(lbl_8053AD70);
+        lbl_8053ABB0 = 1;
+        self->unk_0x248 = 1;
+        self->unk_0x230 = 1;
+        break;
+    case 2:
+    case 3:
+        fn_8037AE00(lbl_8053AD70);
+        lbl_8053ABB0 = 1;
+        self->unk_0x248 = 1;
+        self->unk_0x230 = 3;
+        break;
+    }
+}

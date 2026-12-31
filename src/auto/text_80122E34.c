@@ -68,3 +68,34 @@ public:
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80122E34(UnkObject* self, f32* outX, f32* outY, s32* direction) {
+    f32 offset = lbl_8053C9B4;
+
+    if (self->unkVirtual_0xC4()) {
+        offset = lbl_8053C9BC;
+    }
+
+    f32 last = fn_8022E970(*direction) - 1;
+    f32 spread = 0.5f * last - 0.5f;
+
+    switch (fn_80230CFC(*direction)) {
+        case 0:
+            *outX = lbl_8053C9B8;
+            *outY = lbl_8053C9BC * spread + offset;
+            break;
+        case 1:
+            *outX = lbl_8053C9BC;
+            *outY = lbl_8053C9BC * spread + offset;
+            break;
+        case 2:
+            *outX = lbl_8053C9B8;
+            *outY = lbl_8053C9BC * spread + offset;
+            break;
+        case 3:
+            *outX = lbl_8053C9B8;
+            *outY = lbl_8053C9BC * spread + offset;
+            break;
+    }
+}
+#pragma cplusplus reset

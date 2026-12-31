@@ -5890,7 +5890,7 @@ extern "C" void fn_800DC058(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
 
     self->mTexGenNum = block->getTexGenNum();
     for (i = 0; i < 8; i++) {
-        (J3DTexCoordInfo&)self->mTexCoord[i] = *block->getTexCoord(i);
+        *(u32*)&self->mTexCoord[i] = *(const u32*)block->getTexCoord(i);
     }
     for (i = 0; i < 8; i++) {
         if (block->getTexMtx(i) != NULL && self->mTexMtx[i] != NULL) {

@@ -1137,6 +1137,40 @@ void fn_800A21B0(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DWindowEx* fn_800A2378(J2DWindowEx* self, s16 flag) {
+    if (self != NULL) {
+        *(void***)self = lbl_80499A18;
+        for (u8 i = 0; i < 4; i++) {
+            if (self->unk_0x170 & (1 << i)) {
+                delete self->mFrameMaterial[i];
+            }
+        }
+        if (self->unk_0x170 & 0x10) {
+            delete self->mContentsMaterial;
+        }
+        fn_800A0420(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
+    Mtx drawMtx;
+    TBox2 box(self->mBounds);
+
+    box.addPos(x, y);
+    fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
+    fn_8005FDF4(drawMtx, 0);
+    fn_800A2510(self, box, self->mContentsBounds);
+    fn_8009614C(self, self->mContentsBounds);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_800A392C(J2DWindowEx* self, JUTColor black) {
     JUTColor oldBlack;
     JUTColor white;

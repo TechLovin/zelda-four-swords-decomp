@@ -92,3 +92,15 @@ void fn_80033394(JASSeqCtrl* ctrl, void* base, u32 offset) {
     ctrl->mReader.mCurPos = ctrl->mReader.mBase + offset;
 }
 
+void fn_800334D0(JASSeqCtrl* ctrl, u32 index) {
+    u32 mask = 1 << index;
+
+    if (ctrl->unk_0x4E & mask) {
+        ctrl->unk_0x4C |= mask;
+    }
+}
+
+void fn_800334F4(JASSeqCtrl* ctrl, u32 mask) {
+    ctrl->unk_0x4E |= mask;
+}
+

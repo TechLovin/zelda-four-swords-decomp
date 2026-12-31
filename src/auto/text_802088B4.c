@@ -21,3 +21,18 @@ void* fn_801F666C(void* manager, s32 id);
 void fn_80208244(UnkActor_802088B4* self, s32 state);
 void fn_80209D44(void* actor);
 
+void fn_802088B4(UnkActor_802088B4* self) {
+    s32 i;
+
+    if (self->unk_0x248 != 5) {
+        fn_80208244(self, 5);
+    }
+
+    for (i = 0; i < 4; i++) {
+        void* actor = fn_801F666C(fn_801F856C(), self->unk_0x2B0[i].unk_0x0);
+
+        if (actor != NULL) {
+            fn_80209D44(actor);
+        }
+    }
+}

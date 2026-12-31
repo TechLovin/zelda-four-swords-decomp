@@ -950,9 +950,33 @@ typedef struct J2DTexMtx : public J2DTexMtxInfo {
 
 extern "C" void fn_800B5CFC(J2DTexMtx* self); /* J2DTexMtx::calc */
 
+#define J2DTEXCOORDINFO_MOVED
+struct J2DTexCoordInfo {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+    /* 0x3 */ u8 field_0x3;
+
+    J2DTexCoordInfo& operator=(const J2DTexCoordInfo& other) {
+        mTexGenType = other.mTexGenType;
+        mTexGenSrc = other.mTexGenSrc;
+        mTexGenMtx = other.mTexGenMtx;
+        return *this;
+    }
+}; // size 0x4
+
+extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
+
 typedef struct J2DTexCoord {
     /* 0x0 */ u8 unk_0x0[0x4];
 } J2DTexCoord; // size 0x4
+
+/* J2DTexCoord::setTexCoordInfo(const J2DTexCoordInfo&) */
+static inline void J2DTexCoord_setTexCoordInfo(J2DTexCoord* self, const J2DTexCoordInfo* info) {
+    self->unk_0x0[0] = info->mTexGenType;
+    self->unk_0x0[1] = info->mTexGenSrc;
+    self->unk_0x0[2] = info->mTexGenMtx;
+}
 
 typedef struct J2DTexGenBlock {
     /* 0x00 */ u32 mTexGenNum;

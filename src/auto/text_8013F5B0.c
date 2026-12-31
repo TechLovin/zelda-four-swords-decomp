@@ -99,6 +99,70 @@ static inline UnkStruct_8053AB10_0x24* getView(void) {
     return lbl_8053AB10->unk_0x24;
 }
 
+// Node of the runtime's global destructor chain.
+typedef struct DestructorChain {
+    struct DestructorChain* next;
+    void* destructor;
+    void* object;
+} DestructorChain;
+
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
+extern void* __register_global_object(void* object, void* destructor, void* registration);
+extern void fn_80028974(GlobalObject* object);
+
+extern void* fn_80021D0C(GlobalObject* object, s16 flag);
+extern void* fn_80021CB8(GlobalObject* object, s16 flag);
+extern void* fn_80021C64(GlobalObject* object, s16 flag);
+extern void* fn_80021C10(GlobalObject* object, s16 flag);
+extern void* fn_80021BBC(GlobalObject* object, s16 flag);
+extern void* fn_80021B68(GlobalObject* object, s16 flag);
+extern void* fn_80021B14(GlobalObject* object, s16 flag);
+extern void* fn_80021AC0(GlobalObject* object, s16 flag);
+extern void* fn_80021A6C(GlobalObject* object, s16 flag);
+
+extern GlobalObject lbl_804B21AC;
+extern GlobalObject lbl_804B21BC;
+extern GlobalObject lbl_804B21CC;
+extern GlobalObject lbl_804B21DC;
+extern GlobalObject lbl_804B21EC;
+extern GlobalObject lbl_804B21FC;
+extern GlobalObject lbl_804B220C;
+extern GlobalObject lbl_804B221C;
+extern GlobalObject lbl_804B222C;
+
+extern s8 lbl_8053A2AC;
+extern s8 lbl_8053A2AD;
+extern s8 lbl_8053A2AE;
+extern s8 lbl_8053A2AF;
+extern s8 lbl_8053A2B0;
+extern s8 lbl_8053A2B1;
+extern s8 lbl_8053A2B2;
+extern s8 lbl_8053A2B3;
+extern s8 lbl_8053A2B4;
+
+extern void* lbl_8053AB18;
+extern u8 lbl_80498978[];
+
+// C++ globals stay in declaration order in .bss.
+#pragma cplusplus on
+extern "C" {
+DestructorChain lbl_804BEC38;
+Vec3f lbl_804BEC44; // not used by any function of this file; type unknown, 0xC bytes
+DestructorChain lbl_804BEC50;
+DestructorChain lbl_804BEC5C;
+DestructorChain lbl_804BEC68;
+DestructorChain lbl_804BEC74;
+DestructorChain lbl_804BEC80;
+DestructorChain lbl_804BEC8C;
+DestructorChain lbl_804BEC98;
+DestructorChain lbl_804BECA4;
+DestructorChain lbl_804BECB0;
+}
+#pragma cplusplus reset
+
 extern void* lbl_8049F184[];
 void* fn_800EB208(void* self, s16 flag);
 void dtor_80084580(void* ptr);
@@ -111,7 +175,7 @@ void fn_8013F5B0(void* unused, UnkStruct_8013F5B0* arg1) {
     Mtx_copy(model->unk_0x184, mtx);
     fn_80046D7C(tmp, lbl_8053CE04, lbl_8053CE20, lbl_8053CE20);
     fn_800468F8(mtx, tmp, mtx);
-    Vec3f_copy(&arg1->unk_0xA4, &pos);
+    pos = arg1->unk_0xA4;
     Vec3f_scale(&pos, lbl_8053CE24);
     pos.x = lbl_8053CE00;
     fn_80046CFC(tmp, pos.x, pos.y, pos.z);

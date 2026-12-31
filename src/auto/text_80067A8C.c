@@ -3061,6 +3061,15 @@ extern "C" void fn_800778DC(TProcessor* self) {
     self->do_reset(0);
     self->unkVirtual_0x0C();
 }
+
+#pragma cplusplus on
+#pragma auto_inline off
+extern "C" TResource* fn_80077944(const TProcessor* self, u16 groupID) {
+    return ((TProcessor*)self)->getResource_groupID(groupID);
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

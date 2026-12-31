@@ -1872,6 +1872,20 @@ char* strchr(const char* str, int chr) {
     return c ? NULL : (char*)p;
 }
 
+#define table_ptr(i) (((char*)table_base) + (member_size * ((i) - 1)))
+
+#define swap(dst, src, cnt)                                       \
+    do {                                                          \
+        char* p;                                                  \
+        char* q;                                                  \
+        u32 n = cnt;                                              \
+        for (p = (char*)src - 1, q = (char*)dst - 1, n++; --n;) { \
+            long tmp = *++q;                                      \
+            *q = *++p;                                            \
+            *p = tmp;                                             \
+        }                                                         \
+    } while (0)
+
 int fn_8006D7E8(const char* str1, const char* str2, u32 n) {
     const u8* p1 = (u8*)str1 - 1;
     const u8* p2 = (u8*)str2 - 1;
@@ -4612,14 +4626,18 @@ extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data,
         case 0xF9:
             self->branchQuery(code);
             break;
-        case 0xF8:
-            self->setBranch(fn_800787A8, (const u16*)data + 1, *(const u16*)data);
+        case 0xF8: {
+            const u16* targets = (const u16*)data + 1;
+            self->setBranch(fn_800787A8, targets, *(const u16*)data);
             self->branchQuery(code);
             break;
-        case 0xF7:
-            self->setBranch(fn_80078818, (const u16*)data + 1, *(const u16*)data);
+        }
+        case 0xF7: {
+            const u16* targets = (const u16*)data + 1;
+            self->setBranch(fn_80078818, targets, *(const u16*)data);
             self->branchQuery(code);
             break;
+        }
         default:
             fn_800779FC(self, tag, data, size);
             break;

@@ -847,6 +847,19 @@ u32 fn_800B00E4(void) {
 }
 
 #pragma cplusplus on
+extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DGXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
+    JUTColor defaultColor(white);
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mMatColorIdx[no] != 0xFFFF) {
+        return JUTColor(factory->mpMatColor[initData->mMatColorIdx[no]]);
+    }
+    return defaultColor;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_800B5550(J2DPictureEx* self, const ResTIMG* img) {
     if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
         for (u32 i = 0; i < 8; i++) {

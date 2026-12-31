@@ -23,3 +23,16 @@ typedef struct UnkStruct_80529DEC {
 
 extern UnkStruct_80529DEC lbl_80529DEC;
 
+void fn_803D6D74(UnkStruct_803D6D74* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = -1;
+    self->unk_0x23C = 0x82;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = 0xFF;
+    self->unk_0x244 = 0;
+    self->unk_0x243 = 0;
+    self->unk_0x242 = 0;
+    self->unk_0x241 = 0;
+    self->unk_0x11F = 1;
+    lbl_80529DEC.unk_0x1A8 = -1;
+}

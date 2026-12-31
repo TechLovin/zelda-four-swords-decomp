@@ -4,3 +4,8 @@
 void fn_80030EE8(void) {
 
 }
+
+void fn_80030EEC(void) {
+
+}
+

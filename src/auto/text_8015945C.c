@@ -12,3 +12,13 @@ typedef struct UnkColorObj {
     /* 0xD */ u8 unk_0xD;
     /* 0xE */ u8 unk_0xE;
 } UnkColorObj;
+
+void fn_8015945C(UnkColorObj* obj) {
+    obj->r = 0xFF;
+    obj->g = 0xFF;
+    obj->b = 0xFF;
+    obj->a = 0;
+    obj->unk_0xC = 0xFF;
+    obj->unk_0xD = 0;
+    obj->unk_0xE = 0xFF;
+}

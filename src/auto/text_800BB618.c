@@ -190,8 +190,26 @@ static inline void J3DSys_setVtxArrays(J3DSys* sys, void* pos, void* nrm, void* 
     sys->mVtxCol = col;
 }
 
+typedef struct J3DVertexData {
+    /* 0x00 */ u32 mVtxNum;
+    /* 0x04 */ u32 mNrmNum;
+    /* 0x08 */ u32 mColNum;
+    /* 0x0C */ u32 unk_0x0C;
+    /* 0x10 */ u32 mPacketNum;
+    /* 0x14 */ void* mVtxAttrFmtList;
+    /* 0x18 */ void* mVtxPosArray;
+    /* 0x1C */ void* mVtxNrmArray;
+    /* 0x20 */ void* mVtxNBTArray;
+    /* 0x24 */ void* mVtxColorArray[2];
+    /* 0x2C */ void* mVtxTexCoordArray[8];
+    /* 0x4C */ u8 mVtxPosFrac;
+    /* 0x50 */ s32 mVtxPosType; /* GXCompType */
+    /* 0x54 */ u8 mVtxNrmFrac;
+    /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
+} J3DVertexData; // size 0x5C
+
 typedef struct J3DVertexBuffer {
-    /* 0x00 */ void* mVtxData;
+    /* 0x00 */ J3DVertexData* mVtxData;
     /* 0x04 */ void* mVtxPosArray[2];
     /* 0x0C */ void* mVtxNrmArray[2];
     /* 0x14 */ void* mVtxColArray[2];
@@ -266,9 +284,7 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
 }
 
 void fn_800BB774(J3DVertexBuffer* self) {
-    lbl_80536C50.mVtxPos = self->mCurrentVtxPos;
-    lbl_80536C50.mVtxNrm = self->mCurrentVtxNrm;
-    lbl_80536C50.mVtxCol = self->mCurrentVtxCol;
+    J3DSys_setVtxArrays(&lbl_80536C50, self->mCurrentVtxPos, self->mCurrentVtxNrm, self->mCurrentVtxCol);
 }
 
 void fn_800BB798(J3DDrawMtxData* self) {

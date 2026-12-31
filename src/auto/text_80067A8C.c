@@ -33,6 +33,31 @@ typedef struct TResourceContainer {
     /* 0x1C */ s32 unk_0x1C;
 } TResourceContainer;
 
+/* JMessage::TProcessor and its derived processors (member names after JSystem's) */
+typedef struct TProcessor TProcessor;
+
+typedef struct TProcessorVtbl {
+    /* 0x00 */ void* unk_0x00[12];
+    /* 0x30 */ void (*reset)(TProcessor* self, const char* text);
+    /* 0x34 */ void* unk_0x34[5];
+    /* 0x48 */ void (*unk_0x48)(TProcessor* self);
+    /* 0x4C */ void (*unk_0x4C)(TProcessor* self);
+    /* 0x50 */ void (*do_begin)(TProcessor* self, const void* entry, const char* text);
+    /* 0x54 */ void* unk_0x54;
+    /* 0x58 */ void (*unk_0x58)(TProcessor* self);
+} TProcessorVtbl;
+
+struct TProcessor {
+    /* 0x00 */ TProcessorVtbl* vtable;
+    /* 0x04 */ void* unk_0x04[2];
+    /* 0x0C */ const char* mCurrent;
+    /* 0x10 */ u32 mStackSize;
+    /* 0x14 */ const char* mStack[4];
+    /* 0x24 */ BOOL (*mOnEnd)(TProcessor* self);
+};
+
+BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
+
 extern void* lbl_804989E4[]; /* TCResource vtable */
 extern void* lbl_804989F8[]; /* TLinkList_factory vtable */
 

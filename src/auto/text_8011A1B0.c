@@ -9,3 +9,9 @@ typedef struct UnkActor_8011A1B0 {
     /* 0x230 */ s32 unk_0x230;
 } UnkActor_8011A1B0;
 
+void fn_801F5938(void);
+#pragma exceptions on
+void fn_8011A1B0(UnkActor_8011A1B0* self) {
+    fn_801F5938();
+    self->unk_0x230 = self->unk_0x90 & 0x1F;
+}

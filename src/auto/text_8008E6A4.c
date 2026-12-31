@@ -276,7 +276,22 @@ VIRetraceCallback fn_8004BA94(VIRetraceCallback callback); /* VISetPostRetraceCa
 BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
 void fn_8005BD44(void);                              /* GXSetDrawDone */
 extern s8 lbl_8053A98C;                              /* sDrawWaiting */
-extern u8 lbl_80499510[];                            /* JUTVideo vtable */
+extern JUTVideoVtable lbl_80499510[];                /* JUTVideo vtable */
+extern u32 lbl_8053A984;                             /* JUTVideo::sVideoLastTick */
+extern u32 lbl_8053A988;                             /* JUTVideo::sVideoInterval */
+void fn_8004BD78(void);                              /* VIInit */
+void fn_8004D0C4(BOOL black);                        /* VISetBlack */
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count); /* OSInitMessageQueue */
+void (*fn_8005C094(void (*callback)(void)))(void);   /* GXSetDrawDoneCallback */
+JUTVideo* fn_80092B38(JUTVideo* self, const GXRenderModeObj* mode);    /* JUTVideo::JUTVideo */
+void fn_80092C94(u32 retraceCount);                  /* JUTVideo::preRetraceProc */
+void fn_80092EFC(void);                              /* JUTVideo::drawDoneCallback */
+void fn_80092F84(u32 retraceCount);                  /* JUTVideo::postRetraceProc */
+void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode);         /* JUTVideo::setRenderMode */
+void fn_8005BE5C(void);                                         /* GXPixModeSync */
+void fn_8005C584(u16 left, u16 top, u16 width, u16 height);     /* GXSetTexCopySrc */
+void fn_8005C634(u16 width, u16 height, s32 format, u8 mipmap); /* GXSetTexCopyDst */
+void fn_8005CF70(void* dest, u8 clear);                         /* GXCopyTex */
 u16 fn_8005C7E0(u16 efbHeight, f32 yScale);          /* GXGetNumXfbLines */
 f32 fn_8005C870(u16 efbHeight, u16 xfbHeight);       /* GXGetYScaleFactor */
 void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum); /* JUTXfb::initiate */
@@ -796,19 +811,16 @@ u16 fn_80091AE4(void *arg0) {
 }
 
 void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
-    s32 i;
-    ResFontWid1** blocks;
     s32 code = fn_80091D0C(self, chr);
+    ResFontWid1** blocks = self->mpWidthBlocks;
+    s32 num = self->mWid1BlockNum;
+    s32 i;
 
     width->unk_0x0 = 0;
     width->unk_0x1 = self->mInf1Ptr->width;
-    blocks = self->mpWidthBlocks;
-    for (i = 0; i < self->mWid1BlockNum; i++) {
+    for (i = 0; i < num; i++) {
         if (blocks[i]->startCode <= code && code <= blocks[i]->endCode) {
-            const JUTFontWidth* entry = &blocks[i]->widths[code - blocks[i]->startCode];
-
-            width->unk_0x0 = entry->unk_0x0;
-            width->unk_0x1 = entry->unk_0x1;
+            *width = blocks[i]->widths[code - blocks[i]->startCode];
             break;
         }
     }

@@ -4667,6 +4667,25 @@ void fn_800BB0B4(J3DSys* self) {
     fn_8005DC74(&texObj, 7);
 }
 
+void fn_800BB460(J3DSys* self) {
+    u32 i;
+
+    for (i = 0; i < 16; i++) {
+        fn_8005E8DC(i);
+    }
+    fn_8005E7CC(0, 0, 0);
+    fn_8005E7CC(1, 1, 1);
+    fn_8005E7CC(2, 2, 2);
+    fn_8005E7CC(3, 3, 3);
+    fn_8005E688(0, 0, 0); /* GX_ITS_1, GX_ITS_1 */
+    fn_8005E688(1, 0, 0);
+    fn_8005E688(2, 0, 0);
+    fn_8005E688(3, 0, 0);
+    fn_8005E510(1, lbl_8049A3C0, 1); /* GX_ITM_0 */
+    fn_8005E510(2, lbl_8049A3C0, 1); /* GX_ITM_1 */
+    fn_8005E510(3, lbl_8049A3C0, 1); /* GX_ITM_2 */
+}
+
 void fn_800BB558(J3DSys* self) {
     fn_8005F48C(0, 4, 5, 0); /* GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR */
     fn_8005F4E0(1);

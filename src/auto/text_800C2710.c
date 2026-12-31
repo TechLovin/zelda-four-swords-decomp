@@ -532,6 +532,7 @@ typedef struct J3DAnmColorFull {
 typedef struct J3DAnmColorFullData {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 unk_0x09[0x3];
     /* 0x0C */ s16 mFrameMax;
     /* 0x0E */ u16 mUpdateMaterialNum;
     /* 0x10 */ u8 unk_0x10[0x8];
@@ -1106,6 +1107,59 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CF734(void* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data) {
+    anm->base.mFrameMax = data->mFrameMax;
+    anm->base.mAttribute = data->mAttribute;
+    anm->base.mFrame = 0.0f;
+    anm->mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->mAnmTable = fn_800A6454(data, data->mTableOffset);
+    anm->mColorR = fn_800A64CC(data, data->mROffset);
+    anm->mColorG = fn_800A64CC(data, data->mGOffset);
+    anm->mColorB = fn_800A64CC(data, data->mBOffset);
+    anm->mColorA = fn_800A64CC(data, data->mAOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800CF828(void* self, J3DAnmTexPatternFull* __restrict anm, const J3DAnmTexPatternFullData* __restrict data) {
+    anm->base.mFrameMax = data->mFrameMax;
+    anm->base.mAttribute = data->mAttribute;
+    anm->base.mFrame = 0.0f;
+    anm->unk_0x16 = data->unk_0x0C;
+    anm->mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->mAnmTable = fn_800A643C(data, data->mTableOffset);
+    anm->mTextureIndex = fn_800A64FC(data, data->mValuesOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800CF8F4(void* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
+    anm->base.mFrameMax = data->mFrameMax;
+    anm->base.mAttribute = data->mAttribute;
+    anm->base.mFrame = 0.0f;
+    anm->unk_0x0C = data->unk_0x0C;
+    anm->unk_0x0E = data->unk_0x0E;
+    anm->mAnmTable = fn_800A63F4(data, data->mTableOffset);
+    anm->mValues = fn_800A64CC(data, data->mValuesOffset);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const J3DAnmClusterFullData* __restrict data) {
+    anm->base.mFrameMax = data->mFrameMax;
+    anm->base.mAttribute = data->mAttribute;
+    anm->base.mFrame = 0.0f;
+    anm->mAnmTable = fn_800D06D0(data, data->mTableOffset);
+    anm->mWeight = fn_800A652C(data, data->mWeightOffset);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* J3DColorBlockLightOn::initialize */

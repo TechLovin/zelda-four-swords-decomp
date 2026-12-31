@@ -474,6 +474,24 @@ static inline void J3DShape_loadCurrentMtx(const J3DShape* self) {
     GXWGFifo.u32 = self->mCurrentMtx[1];
 }
 
+extern u32 lbl_8053AA08; /* J3DShapeMtx::sCurrentPipeline */
+
+static inline void J3DLoadArrayBasePtr(u8 attr, const void* ptr) {
+    J3DLoadCPCmd(0xA0 + attr, (u32)ptr & 0x7FFFFFFF);
+}
+
+/* J3DShape::setArrayAndBindPipeline */
+static inline void J3DShape_setArrayAndBindPipeline(const J3DShape* self) {
+    lbl_8053AA08 = (self->mFlags >> 2) & 7;
+    J3DLoadArrayBasePtr(0, lbl_80536C50.mVtxPos);
+    if (!self->mHasNBT) {
+        J3DLoadArrayBasePtr(1, lbl_80536C50.mVtxNrm);
+    }
+    J3DLoadArrayBasePtr(2, lbl_80536C50.mVtxCol);
+}
+
+void fn_800E3968(const void* self); /* J3DShapeDraw::draw */
+
 void fn_800BB618(J3DVertexData* self) {
     self->mVtxNum = 0;
     self->mNrmNum = 0;
@@ -585,6 +603,33 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][0] = lbl_8053BB80;
     mtx[2][1] = lbl_8053BB80;
     mtx[2][2] = z;
+}
+
+extern const Vec3f lbl_80463444;
+void fn_8004704C(const Vec3f* src, Vec3f* unit); /* PSVECNormalize */
+void fn_800BB8D8(f32 (*mtx)[4]) {
+    f32 x = square(mtx[0][0]) + square(mtx[1][0]) + square(mtx[2][0]);
+    f32 z = square(mtx[0][2]) + square(mtx[1][2]) + square(mtx[2][2]);
+    Vec3f axis;
+
+    if (x > lbl_8053BB80) {
+        x = fastSqrt(x);
+    }
+    if (z > lbl_8053BB80) {
+        z = fastSqrt(z);
+    }
+
+    axis = lbl_80463444;
+    axis.y = -mtx[2][1];
+    axis.z = mtx[1][1];
+    fn_8004704C(&axis, &axis);
+
+    mtx[0][0] = x;
+    mtx[0][2] = lbl_8053BB80;
+    mtx[1][0] = lbl_8053BB80;
+    mtx[1][2] = axis.y * z;
+    mtx[2][0] = lbl_8053BB80;
+    mtx[2][2] = axis.z * z;
 }
 
 void fn_800BBADC(const J3DTransformInfo* __restrict info, f32 (*__restrict dst)[4]) {
@@ -736,6 +781,18 @@ void fn_800BBF48(f32 (*mtx)[3], const Vec3f* scale) {
     mtx[1][2] = mtx[1][2] * z;
     *(__vec2x32float__*)&mtx[2][0] = *(__vec2x32float__*)&mtx[2][0] * xy;
     mtx[2][2] = mtx[2][2] * z;
+}
+
+void fn_800BBF9C(const f32 (*mtx)[4], const f32 (*proj)[4], f32 (*dst)[4]) {
+    s32 row;
+    s32 col;
+
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 4; col++) {
+            dst[row][col] = mtx[row][0] * proj[0][col] + mtx[row][1] * proj[1][col] + mtx[row][2] * proj[2][col] +
+                            mtx[row][3] * proj[3][col];
+        }
+    }
 }
 
 void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */

@@ -1027,6 +1027,20 @@ extern "C" void fn_800E1BD8(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
     }
 }
 
+extern "C" void fn_800E1C80(const J3DShapeMtxConcatView* self, s32 slot, u16 index) {
+    f32 mtx[3][4];
+
+    if (lbl_8053AA20 != NULL) {
+        fn_800468F8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, lbl_80536C50.mModelDrawMtx[index], mtx);
+        fn_800E149C(mtx);
+    }
+    fn_800D3168(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
+    fn_800D31E8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
+    if (lbl_8053AA14 == 0x2000) {
+        fn_800D32C0(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3 + GX_TEXMTX0);
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800E1D34(const J3DShapeMtxConcatView* self, s32 slot, u16 index) {
     f32 mtx[3][4];

@@ -163,6 +163,29 @@ void __prep_buffer(FILE* file);
 
 extern u8 lbl_80497DF0[]; /* __lower_map */
 
+/* GBA (Dolphin SDK; names after the SDK's) */
+typedef void (*GBACallback)(s32 chan, s32 ret);
+
+typedef struct GBAControlBlock {
+    /* 0x00 */ u8 output[5];
+    /* 0x05 */ u8 input[5];
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ u8* status;
+    /* 0x18 */ u8* ptr;
+    /* 0x1C */ GBACallback callback;
+    /* 0x20 */ s32 ret;
+    /* 0x24 */ u8 unk_0x24[0xDC];
+} GBAControlBlock; /* size 0x100 */
+
+extern GBAControlBlock lbl_804B9BA0[4]; /* __GBA */
+extern BOOL lbl_8053A798;               /* __GBAReset */
+
+void fn_8007552C(s32 chan);          /* ShortCommandProc */
+void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
+s32 fn_80076C94(s32 chan);           /* __GBASync */
+s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
+
 /* fdlibm (MSL) */
 extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */
@@ -744,6 +767,26 @@ void fn_80078524(void) {
 void fn_80078528(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data, u32 size) {
+    switch (code) {
+        case 6:
+            self->mStatus = 3;
+            self->mJump = fn_80078744;
+            self->mJumpTarget = *(const u32*)data;
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            break;
+        default:
+            fn_80077C8C(self, code, data, size);
+            break;
+    }
+}
+#pragma cplusplus reset
 
 extern u8 lbl_80498A10[];
 HandlerTable* dtor_800788C0(HandlerTable* self, s16 shouldDelete) {

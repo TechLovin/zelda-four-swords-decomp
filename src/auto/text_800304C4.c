@@ -1,15 +1,28 @@
 /* Functions from 0x800304C4 to 0x800307D0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct JKRHeap JKRHeap;
+
+typedef struct JASInstEffect {
+    /* 0x0 */ struct JASInstEffect* mNext;
+} JASInstEffect;
+
+typedef struct JASVeloRegion {
+    /* 0x0 */ s32 mMaxVelocity;
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ f32 unk_0x8;
+    /* 0xC */ f32 unk_0xC;
+} JASVeloRegion; /* size 0x10 */
+
 /* names inferred from JAudio ('PERC' type id, one entry per key) */
 typedef struct JASPerc {
     /* 0x00 */ f32 unk_0x0;
     /* 0x04 */ f32 unk_0x4;
     /* 0x08 */ f32 unk_0x8;
     /* 0x0C */ s16 unk_0xC;
-    /* 0x10 */ void* mEffects;
+    /* 0x10 */ JASInstEffect* mEffects;
     /* 0x14 */ u32 mVeloRegionCount;
-    /* 0x18 */ void* mVeloRegions; /* 0x10 byte entries */
+    /* 0x18 */ JASVeloRegion* mVeloRegions;
 } JASPerc; /* size 0x1C */
 
 typedef struct JASDrumSet {

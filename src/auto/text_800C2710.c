@@ -2,6 +2,8 @@
 #include "common.h"
 extern u8 lbl_8049ADCC[];
 
+extern u8 lbl_8049ADCC[];
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -1950,7 +1952,7 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 /* Not inlined in its caller fn_800CDFD0 */
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" void fn_800C85B8(const Vec* __restrict scale, const Mtx mtx) {
+extern "C" void fn_800C85B8(const Vec3f* scale, const Mtx mtx) {
     Vec3f init = lbl_80463558;
 
     lbl_80536E24 = *scale;
@@ -2346,6 +2348,20 @@ extern u8 lbl_8049ACCC[];
 HandlerTable* fn_800CC1E8(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049ACCC;
+        if (self != NULL) {
+            self->vtable = lbl_8049ADCC;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+extern u8 lbl_8049AC88[];
+HandlerTable* fn_800CC244(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AC88;
         if (self != NULL) {
             self->vtable = lbl_8049ADCC;
         }

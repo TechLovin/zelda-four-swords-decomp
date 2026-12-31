@@ -452,6 +452,11 @@ void fn_800E1318(void) {
         lbl_80539B14[5] = lbl_80539B14[6] = lbl_80539B14[7] = lbl_80539B14[8] = lbl_80539B14[9] = 0xFFFF;
 }
 
+void fn_800E1354(J3DShapeMtx* self, s32 slot, u16 index) {
+    J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));
+    J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
+}
+
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800E2784(JSUIosBase* self, s16 shouldDelete) {
     if (self != NULL) {

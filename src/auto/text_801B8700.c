@@ -36,15 +36,16 @@ static inline void Vec3f_set(Vec3f* dst, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 void fn_801B8700(UnkActor_801B8700* self) {
     if (self->unk_0x248 == 5) {
+        f32 negSpeedX = -lbl_8053EB28;
         s32 i;
 
         for (i = 0; i < 2; i++) {
@@ -58,7 +59,7 @@ void fn_801B8700(UnkActor_801B8700* self) {
                     f32 speedX = lbl_8053EB28;
 
                     if (i != 0) {
-                        speedX = -lbl_8053EB28;
+                        speedX = negSpeedX;
                     }
                     Vec3f_set(&vec, speedX, lbl_8053EB20, lbl_8053EB2C);
                     Vec3f_copy(&rupee->unk_0x03C, &vec);

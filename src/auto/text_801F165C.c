@@ -57,23 +57,10 @@ public:
 extern "C" UnkScene* fn_802D6A9C(void);
 
 /* TRUE if pos is outside the layer's box, or the actor's own check (0x4C) says so. */
-extern "C" BOOL fn_801F165C(UnkActor* self, s32 layer, const Vec3f* pos) {
-    UnkScene* scene = fn_802D6A9C();
-    const UnkBox* box;
-    BOOL result;
+extern "C" bool fn_801F165C(UnkActor* self, s32 layer, const Vec3f* pos) {
+    const UnkBox& box = fn_802D6A9C()->getLayerBox(layer);
 
-    if (layer < 8) {
-        box = &scene->unk_0xCC;
-    } else {
-        box = &scene->unk_0xDC;
-    }
-
-    result = FALSE;
-    if (self->unkVirtual_0x4C(layer, pos) || pos->x < box->left || pos->y < box->top || pos->x >= box->right ||
-        pos->y >= box->bottom) {
-        result = TRUE;
-    }
-    return result;
+    return self->unkVirtual_0x4C(layer, pos) || box.isOutside(*pos);
 }
 
 #pragma cplusplus reset

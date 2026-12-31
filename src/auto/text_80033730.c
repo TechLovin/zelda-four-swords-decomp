@@ -39,6 +39,7 @@ struct JASSeqParser {
     /* 0x0C */ virtual s32 parse(JASTrack* track);
     /* 0x10 */ virtual void unkVirtual_0x10(JASTrack* track, u32 arg1, u32 arg2, u32 arg3);
     /* 0x14 */ virtual void unkVirtual_0x14(JASTrack* track, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+    /* 0x18 */ virtual void unkVirtual_0x18(JASTrack* track, u32 arg1);
 };
 #pragma cplusplus reset
 typedef struct JASSeqParser JASSeqParser;
@@ -125,7 +126,9 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
 }
 
 s32 fn_80034024(void* unused, JASTrack* track, u32* args) {
-    fn_80035FF8(track, JASSeqReader_get24(&track->mReader, args[1] + args[0] * 3));
+    u32 index = args[0];
+    u32 table = args[1];
+    fn_80035FF8(track, JASSeqReader_get24(&track->mReader, table + (index + index * 2)));
     return 0;
 }
 
@@ -343,6 +346,36 @@ s32 fn_80034B5C(void* unused, JASTrack* track, u32* args) {
         return 0;
     }
     fn_80033778(unused, track, index, value);
+    return 0;
+}
+
+s32 fn_80034BD8(void* unused, JASTrack* track, u32* args) {
+    s32 type = args[0];
+    u32 reg = args[1];
+    u32 offset = args[2];
+    u32 index = args[3];
+    u32 value;
+
+    switch (type) {
+    case 12:
+        value = track->mReader.mBase[offset + index];
+        break;
+    case 13:
+        value = *(u16*)(track->mReader.mBase + (offset + index * 2));
+        break;
+    case 14:
+        value = JASSeqReader_get24(&track->mReader, offset + index * 3);
+        break;
+    case 15:
+        value = *(u32*)(track->mReader.mBase + (offset + index * 4));
+        break;
+    case 16:
+        value = *(u32*)(track->mReader.mBase + (offset + index));
+        break;
+    default:
+        return 0;
+    }
+    fn_80033778(unused, track, reg, value);
     return 0;
 }
 

@@ -1354,11 +1354,9 @@ extern "C" void fn_800C305C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    for (u16 i = 0; i < self->mModelData->mJointTree.mJointNum; i++) {
-        J3DJoint* joint = self->mModelData->mJointTree.mJointNodePointer[i];
-
-        if (joint->mMesh != NULL) {
-            fn_800C8C10(joint);
+    for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
+        if (self->getModelData()->getJointNodePointer(i)->getMesh() != NULL) {
+            fn_800C8C10(self->getModelData()->getJointNodePointer(i));
         }
     }
 }
@@ -2297,11 +2295,11 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
 }
 
 extern "C" s32 fn_800CEB28(J3DShapeFactory* self, s32 shapeNo, u32 flags) {
-    const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
-    u32 mtxGroupNum = initData.mMtxGroupNum;
-    s32 size = 0x68; /* sizeof(J3DShape) */
+    s32 size = 0;
+    u32 mtxGroupNum = self->mpShapeInitData[self->mpIndexTable[shapeNo]].mMtxGroupNum;
     u32 i;
 
+    size += 0x68; /* sizeof(J3DShape) */
     size += mtxGroupNum * 4;
     size += mtxGroupNum * 4;
     for (i = 0; i < mtxGroupNum; i++) {

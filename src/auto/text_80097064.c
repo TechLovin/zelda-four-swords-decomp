@@ -882,7 +882,7 @@ public:
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
-    /* 0x3C */ virtual s32 getExpandedResSize(const void* resource) const;
+    /* 0x3C */ virtual u32 getExpandedResSize(const void* resource) const;
 };
 
 struct JSUMemoryInputStream;

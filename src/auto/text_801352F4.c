@@ -58,6 +58,17 @@ s32 fn_8030AAF4(s32 arg0);
 void fn_8037A708(void* arg0);
 
 void fn_80021840(void);
+BOOL fn_80136320(UnkStruct_8053AAF8* self) {
+    if (lbl_8053AAF8 != NULL) {
+        s32 state = self->unk_0x4C;
+
+        if (state == 0 || (state >= 1 && state <= 6) || state == 9 || state == 12) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 void fn_80136500(UnkStruct_8053AAF8* self) {
     u8 paused = lbl_8053AAF8->unk_0x94;
 
@@ -112,6 +123,20 @@ void fn_8013665C(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2) {
         }
         lbl_80529DEC.unk_0x237 = 7;
     }
+}
+
+void fn_8013670C(UnkStruct_8053AAF8* self, s32 arg1) {
+    self->unk_0x60 = 0;
+    self->unk_0x64 = 0;
+    if (lbl_80529DEC.unk_0x118 == 10 && lbl_80529DEC.unk_0x11C == 2) {
+        lbl_80529DEC.unk_0x118 = lbl_80529DEC.unk_0x120;
+        lbl_80529DEC.unk_0x11C = lbl_80529DEC.unk_0x124;
+        lbl_80529DEC.unk_0x237 = 7;
+    }
+    self->unk_0x50 = arg1;
+    self->unk_0x58 = 1;
+    fn_802AC8AC(lbl_8053ACA0, 0);
+    self->unk_0x84 = 0;
 }
 
 s32 fn_80138AB0(void) {

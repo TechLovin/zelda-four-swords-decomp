@@ -11,3 +11,11 @@ typedef struct UnkActor {
     /* 0x3C5 */ u8 unk_0x3C5[0x3D0 - 0x3C5];
     /* 0x3D0 */ s32 unk_0x3D0;
 } UnkActor;
+
+void fn_80120F38(UnkActor* self) {
+    if (self->unk_0x90 & 1) {
+        self->unk_0x3C4 = 1;
+    }
+    self->unk_0x35C = (self->unk_0x90 >> 8) & 0xFF;
+    self->unk_0x3D0 = (self->unk_0x90 >> 16) & 0xFF;
+}

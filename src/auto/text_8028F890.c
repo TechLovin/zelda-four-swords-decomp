@@ -25,3 +25,39 @@ extern const f32 lbl_80540598; /* 40.0f */
 extern const f32 lbl_8054059C; /* -8.0f */
 extern const f32 lbl_805405A0; /* 10.0f */
 
+void fn_8028F890(UnkStruct_8028F890* self) {
+    s32 type = self->unk_0x90 & 0xF;
+
+    switch (type) {
+        case 0:
+        case 1:
+        case 4:
+            self->unk_0x60 = lbl_80540590;
+            self->unk_0x64 = lbl_80540594;
+            self->unk_0x68 = lbl_80540598;
+            self->unk_0x6C = lbl_80540584;
+            break;
+        case 5:
+            self->unk_0x60 = lbl_80540590;
+            self->unk_0x64 = lbl_8054059C;
+            self->unk_0x68 = lbl_80540598;
+            self->unk_0x6C = lbl_805405A0;
+            break;
+        case 6:
+            self->unk_0x60 = lbl_8054059C;
+            self->unk_0x64 = lbl_80540590;
+            self->unk_0x68 = lbl_805405A0;
+            self->unk_0x6C = lbl_80540598;
+            break;
+        case 7:
+            self->unk_0x60 = lbl_80540594;
+            self->unk_0x64 = lbl_80540590;
+            self->unk_0x68 = lbl_80540584;
+            self->unk_0x6C = lbl_80540598;
+            break;
+    }
+    self->unk_0x108 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x268 = 0xFF;
+}

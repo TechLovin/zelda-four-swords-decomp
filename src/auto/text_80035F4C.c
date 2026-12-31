@@ -942,22 +942,6 @@ struct JASTrackObject : public JASTrack {
 
 /* JSystem's JASTrack::TList */
 struct TTrackList : public TTrackLinkList {
-    void seqMain() {
-        iterator it = begin();
-        while (it != end()) {
-            iterator next = it;
-            ++next;
-            JASTrackObject* track = (JASTrackObject*)&*it;
-            if (fn_80039060(track) < 0) {
-                Remove(track);
-                if (track->mAutoDelete) {
-                    delete track;
-                }
-            }
-            it = next;
-        }
-    }
-
     /* 0xC */ u8 mCallbackRegistered;
 };
 
@@ -974,14 +958,15 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800391E0(void* arg) {
-    TTrackList* list = (TTrackList*)arg;
-    TTrackLinkList::iterator it = list->begin();
-    while (it != list->end()) {
+    TTrackList& list = *(TTrackList*)arg;
+    TTrackLinkList::iterator it = list.begin();
+    while (it != list.end()) {
+        JASTrackObject* track;
         TTrackLinkList::iterator next = it;
         ++next;
-        JASTrackObject* track = (JASTrackObject*)&*it;
+        track = (JASTrackObject*)&*it;
         if (fn_80039060(track) < 0) {
-            list->Remove(track);
+            list.Remove(track);
             if (track->mAutoDelete) {
                 delete track;
             }

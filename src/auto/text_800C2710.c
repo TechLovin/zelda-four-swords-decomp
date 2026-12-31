@@ -1022,13 +1022,9 @@ extern "C" void fn_800DDCF8(J3DTevBlock16* __restrict block, u32 idx, const J3DG
 }
 #pragma cplusplus reset
 
-void fn_800DDE5C(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeInfo* info) {
-    J3DTevStage* stage = &block->mTevStage[idx];
-    u8 texSel = info->mTexSel;
-    u8 rasSel = info->mRasSel;
-
-    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0xC) | (texSel << 2);
-    stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~0x3) | rasSel;
+void fn_800DDE5C(J3DTevBlock16* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
+    block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;
 }
 
 void fn_800DDECC(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeTable* table) {

@@ -4152,28 +4152,23 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
 }
 
 extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {
-    u8 tlutName;
-    const ResTIMG* oldImg;
-    u8 stageNum;
-    u32 texGenNum;
-
     if (self->mMaterial == 0 || img == 0) {
         return 0;
     }
 
-    texGenNum = self->mMaterial->mTexGenNum;
+    u32 texGenNum = self->mMaterial->getTexGenNum();
     if (index > texGenNum) {
         return 0;
     }
 
-    stageNum = self->mMaterial->mTevBlock->getMaxStage();
+    u8 stageNum = self->mMaterial->getTevBlock()->getMaxStage();
     if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
         return 0;
     }
 
     if (index < texGenNum) {
-        oldImg = self->getTexture(index)->mTexInfo;
-        tlutName = 0;
+        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
+        u8 tlutName = 0;
 
         if (img->indexTexture != 0) {
             tlutName = self->getUsableTlut(index);

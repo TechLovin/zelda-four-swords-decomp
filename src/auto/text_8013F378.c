@@ -19,3 +19,15 @@ void fn_8008383C(JKRHeap* self);                        /* virtual call, probabl
 void dtor_80084580(void* ptr);                          /* operator delete */
 
 extern void* lbl_8049F178[]; /* vtable */
+
+void* fn_8013F378(UnkObject_8013F378* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049F178;
+        fn_800EC2BC(self->mEmitterManager, 0);
+        fn_8008383C(self->mHeap);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -34,3 +34,10 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 
 void fn_8024E694(UnkPlayer* player, s32 arg1, u8 arg2);
 
+void fn_8024E344(UnkPlayer* player) {
+    if (player->unk_0x3B4 < 8) {
+        fn_8024E694(player, (s32)(lbl_80540078 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 50, 0);
+    } else {
+        fn_8024E694(player, 50, 0);
+    }
+}

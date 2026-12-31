@@ -224,6 +224,34 @@ void fn_80267C6C(UnkActor* self) {
     }
 }
 
+void fn_80267D30(UnkActor* self) {
+    if (self->unk_0x3DC == 0) {
+        if (self->unk_0x3FB < 8) {
+            self->unk_0x3C4 = (u8)((self->unk_0x3FB & 7) + 0x8F);
+        } else {
+            self->unk_0x3C4 = (u8)(self->unk_0x3FB + 0x8F);
+        }
+    } else if (self->unk_0x3DC == 1) {
+        if (self->unk_0x3FB < 8) {
+            self->unk_0x3C4 = (u8)(((self->unk_0x3FB + 4) & 7) + 0x8F);
+        } else {
+            self->unk_0x3C4 = (u8)(self->unk_0x3FB + 0x93);
+        }
+    } else if (self->unk_0x3DC == 2) {
+        if (self->unk_0x3FB < 8) {
+            self->unk_0x3C4 = (u8)(((self->unk_0x3FB + 2) & 7) + 0x8F);
+        } else {
+            self->unk_0x3C4 = (u8)(self->unk_0x3FB + 0x97);
+        }
+    } else {
+        if (self->unk_0x3FB < 8) {
+            self->unk_0x3C4 = (u8)(((self->unk_0x3FB + 6) & 7) + 0x8F);
+        } else {
+            self->unk_0x3C4 = (u8)(self->unk_0x3FB + 0x9B);
+        }
+    }
+}
+
 void fn_80267E18(UnkActor* self) {
     if (self->unk_0x403 >= 0xA8) {
         if (self->unk_0x3DC == 0) {

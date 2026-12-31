@@ -284,8 +284,8 @@ class JASInstParam {
 public:
     JASInstParam() {
         mVolume = lbl_8053B1F0;
-        mPitch = lbl_8053B1F0;
         unk_0x04 = lbl_8053B1F4;
+        mPitch = lbl_8053B1F0;
         mPan = lbl_8053B1F8;
         unk_0x10 = lbl_8053B1F4;
         unk_0x14 = 0;
@@ -608,6 +608,70 @@ extern "C" JASDisposer* fn_8003143C(JASDisposer* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JASChannel* fn_80031750(s32 oscType, u8 key, u8 velocity, u16 priority, JASChannelCallback callback, void* data);
+extern "C" JASChannel* fn_80031484(JASBank* bank, s32 program, u8 key, u8 velocity, u16 priority,
+                                   JASChannelCallback callback, void* data) {
+    if (program >= 0xF0) {
+        return fn_80031750(program - 0xF0, key, velocity, priority, callback, data);
+    }
+    if (bank == NULL) {
+        return 0;
+    }
+
+    JASInstParam param;
+    if (!bank->getParam(key, velocity, &param)) {
+        return 0;
+    }
+
+    JASWaveBankVirtual* waveBank = bank->mWaveBank;
+    if (waveBank == NULL) {
+        return 0;
+    }
+    JASWaveHandleVirtual* waveHandle = waveBank->getWaveHandle(param.mWaveId);
+    if (waveHandle == NULL) {
+        return 0;
+    }
+    const JASWaveInfo* waveInfo = waveHandle->getWaveInfo();
+    if (waveInfo == NULL) {
+        return 0;
+    }
+    u32 wavePtr = waveHandle->getWavePtr();
+    if (wavePtr == 0) {
+        return 0;
+    }
+
+    JASChannel* channel = newChannel(callback, data);
+    if (channel == NULL) {
+        return 0;
+    }
+    channel->mPriority = priority;
+    channel->mWaveInfo = *waveInfo;
+    channel->unk_0x108 = wavePtr;
+    channel->unk_0x0DC = param.unk_0x14;
+    channel->mBank = bank;
+    channel->unk_0x0BC = param.mPitch * (waveInfo->unk_0x04 / fn_8002A1F0());
+    if (!param.mIsPercussion) {
+        channel->mKey = key - waveInfo->mBaseKey;
+    }
+    channel->unk_0x0B4 = param.mVolume;
+    channel->mVelocity = velocity;
+    channel->unk_0x0C0 = param.mPan;
+    channel->unk_0x0B8 = param.unk_0x04;
+    channel->unk_0x0C4 = param.unk_0x10;
+    for (u32 i = 0; i < param.mOscCount; i++) {
+        fn_8002AE34(channel, i, param.mOscData[i]);
+    }
+    channel->mDirectRelease = param.mDirectRelease;
+    if (!fn_8002AC14(channel)) {
+        return 0;
+    }
+    return channel;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

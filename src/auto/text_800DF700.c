@@ -120,6 +120,12 @@ void fn_800DFABC(UnkStruct_800DFA80* self) {
     self->unk_0x4 = 0;
 }
 
+void fn_800DFAD4(UnkStruct_800DFA80* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x2 = 1;
+    self->unk_0x4 = 0;
+}
+
 void fn_800DFAEC(UnkStruct_800DFA80* self) {
     self->unk_0x0 = 0;
     self->unk_0x2 = 1;

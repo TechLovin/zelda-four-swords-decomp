@@ -377,6 +377,28 @@ u32 strlen(const char* str) {
     return len;
 }
 
+s32 fn_8006DA94(const char* str, char** end, int base) {
+    u32 uvalue;
+    s32 svalue;
+    int count, negative, overflow;
+    __InStrCtrl isc;
+
+    isc.NextChar = (char*)str;
+    isc.NullCharDetected = 0;
+
+    uvalue = fn_8006DC30(base, LONG_MAX, fn_8006D668, &isc, &count, &negative, &overflow);
+    if (end) {
+        *end = (char*)str + count;
+    }
+    if (overflow || (!negative && uvalue > LONG_MAX) || (negative && uvalue > -LONG_MIN)) {
+        svalue = negative ? -LONG_MIN : LONG_MAX;
+        lbl_8053A738 = ERANGE;
+    } else {
+        svalue = negative ? (s32)-uvalue : (s32)uvalue;
+    }
+    return svalue;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma auto_inline off

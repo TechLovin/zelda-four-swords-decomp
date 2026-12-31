@@ -95,6 +95,15 @@ void* fn_800838C8(JKRHeap* heap, u32 size, int alignment);
 void fn_800838F4(void* ptr, JKRHeap* heap);
 void fn_8008393C(JKRHeap* heap, void* ptr);
 JKRHeap* fn_80083B50(void* ptr); /* JKRHeap::findFromRoot */
+
+extern JKRHeap* lbl_8053A8B0; /* sRootHeap */
+
+void dtor_80084580(void* ptr);                          /* operator delete */
+void* fn_80083660(void* self, s16 flag);                /* JKRHeap::~JKRHeap */
+JKRHeap* fn_80083BB0(JKRHeap* self, void* ptr);         /* JKRHeap::find */
+JKRHeap* fn_80083EA0(JKRHeap* self, void* ptr);         /* JKRHeap::findAllHeap */
+void fn_8008425C(void* self);                           /* JKRHeap::callAllDisposer */
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);    /* JSUPtrList::~JSUPtrList */
 }
 
 /* start of the OS globals in low memory */

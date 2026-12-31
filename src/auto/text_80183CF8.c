@@ -66,3 +66,44 @@ extern const f32 lbl_8053DEFC;
 
 void fn_8018330C(GXColor* color);
 UnkScene* fn_802D6A9C(void);
+
+void fn_80183CF8(UnkActor* self) {
+    GXColor color;
+
+    self->unk_0x060.left = lbl_8053DEF8;
+    self->unk_0x060.top = lbl_8053DEF8;
+    self->unk_0x060.right = lbl_8053DEFC;
+    self->unk_0x060.bottom = lbl_8053DEFC;
+    self->unk_0x080.left = lbl_8053DEF8;
+    self->unk_0x080.top = lbl_8053DEF8;
+    self->unk_0x080.right = lbl_8053DEFC;
+    self->unk_0x080.bottom = lbl_8053DEFC;
+    self->unk_0x248[0] = 0;
+    self->unk_0x248[1] = 0;
+    self->unk_0x248[2] = 0;
+    self->unk_0x23C[0] = 0;
+    self->unk_0x23C[1] = 0;
+    self->unk_0x23C[2] = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x239 = 0;
+    self->unk_0x23A = 0;
+    if (fn_802D6A9C()->unk_0x131F2 == 1) {
+        fn_8018330C(&color);
+        self->unk_0x234.color.r = color.r;
+        self->unk_0x234.color.g = color.g;
+        self->unk_0x234.color.b = color.b;
+        self->unk_0x234.color.a = color.a;
+        self->unk_0x238 = self->unk_0x234.value >> 24;
+        self->unk_0x239 = self->unk_0x234.value >> 16;
+        self->unk_0x23A = self->unk_0x234.value >> 8;
+    }
+    self->unk_0x25C = (self->unk_0x090 >> 8) & 1;
+    self->unk_0x195 = 1;
+    self->unk_0x254 = 2;
+    self->unk_0x264.x = self->unk_0x264.y = self->unk_0x264.z = lbl_8053DEE4;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053DEE4;
+    self->unk_0x258 = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x230 = 0;
+}

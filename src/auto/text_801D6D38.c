@@ -57,16 +57,18 @@ static inline void toInvSqrt(f32* x) {
 void fn_801D6D38(UnkStruct_801D6D38* self, const Vec2f* direction) {
     f32 x = direction->x;
     f32 y = direction->y;
-    f32 lengthSq = x * x + y * y;
 
-    if (lengthSq <= lbl_8053F158 * lbl_80539D44[0]) {
+    if (x * x + y * y <= lbl_8053F158 * lbl_80539D44[0]) {
         x = lbl_8053F150;
         y = lbl_8053F15C;
-    } else if (!(lengthSq <= lbl_8053F158 * lbl_80539D44[0])) {
-        f32 scale = invSqrt(lengthSq);
+    } else {
+        f32 lengthSq = x * x + y * y;
 
-        x *= scale;
-        y *= scale;
+        if (!(lengthSq <= lbl_8053F158 * lbl_80539D44[0])) {
+            lengthSq = invSqrt(lengthSq);
+            x *= lengthSq;
+            y *= lengthSq;
+        }
     }
     x *= lbl_8053F168;
     y *= lbl_8053F168;

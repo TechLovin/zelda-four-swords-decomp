@@ -2547,6 +2547,41 @@ s32 fn_800725F4(s32 chan) {
     }
 }
 
+static BOOL __EXIAttach(s32 chan, EXICallback extCallback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    if ((exi->state & EXI_STATE_ATTACHED) || !__EXIProbe(chan)) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    EXIClearInterrupts(chan, TRUE, FALSE, FALSE);
+    exi->extCallback = extCallback;
+    __OSUnmaskInterrupts(0x100000u >> (3 * chan));
+    exi->state |= EXI_STATE_ATTACHED;
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+/* EXIAttach */
+BOOL fn_800726A8(s32 chan, EXICallback extCallback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+    BOOL rc;
+
+    fn_80072574(chan);
+    enabled = OSDisableInterrupts();
+    if (exi->idTime == 0) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+    rc = __EXIAttach(chan, extCallback);
+    OSRestoreInterrupts(enabled);
+    return rc;
+}
+
 /* EXIDetach */
 BOOL fn_800727B4(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];
@@ -2730,6 +2765,7 @@ BOOL fn_80074260(BOOL enable) {
     return rc;
 }
 
+#pragma dont_inline on
 BOOL fn_800742F8(OSInterruptHandler handler) {
     BOOL enabled;
     int i;
@@ -2752,8 +2788,7 @@ BOOL fn_800742F8(OSInterruptHandler handler) {
     OSRestoreInterrupts(enabled);
     return FALSE;
 }
-
-#pragma dont_inline on
+#pragma dont_inline reset
 BOOL fn_800743C4(SIPollingHandler handler) {
     BOOL enabled;
     s32 i;

@@ -80,3 +80,12 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801DB18C(UnkActor_801DB18C* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1C = 1;
+    params.unk_0x1D = 0;
+    fn_801F02BC(self, lbl_80469AA4, self->unk_0x280 + 0xE3, lbl_8053F2E0, lbl_8053F2E0, &params, -1, 0, 0);
+}

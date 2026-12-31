@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+extern void* lbl_8053AE80;
+
 
 // The original calls its small functions instead of inlining them.
 #pragma auto_inline off
@@ -384,6 +386,11 @@ BOOL fn_8042E22C(void) {
 
 void fn_8042E29C(s32 arg0) {
     fn_8042858C(lbl_8053AE7C, arg0);
+}
+
+void fn_8042ACCC(void* self, s32 arg1);
+void fn_8042E2C4(s32 arg0) {
+    fn_8042ACCC(lbl_8053AE80, arg0);
 }
 
 extern void* lbl_8053AE80;

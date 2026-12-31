@@ -909,6 +909,49 @@ void fn_800910F8(JUTResFont* self) {
     }
 }
 
+void fn_80089084(const char* message);        /* JUTReportConsole */
+extern const IsLeadByteFunc lbl_8045EDE0[];   /* JUTResFont::saoAboutEncoding_ */
+extern const char lbl_8045EE0C[];             /* "Unknown data block\n" */
+#pragma use_lmw_stmw on
+void fn_80091204(JUTResFont* self) {
+    s32 widthNum = 0;
+    s32 glyphNum = 0;
+    s32 mapNum = 0;
+    ResFontBlock* block;
+    u32 i;
+
+    self->mMaxCode = 0xFFFF;
+    block = (ResFontBlock*)(self->mResFont + 1);
+    for (i = 0; i < self->mResFont->numBlocks; i++) {
+        switch (block->magic) {
+            case 'INF1':
+                self->mInf1Ptr = (ResFontInf1*)block;
+                self->mIsLeadByte = &lbl_8045EDE0[self->mInf1Ptr->fontType];
+                break;
+            case 'WID1':
+                self->mpWidthBlocks[widthNum] = (ResFontWid1*)block;
+                widthNum++;
+                break;
+            case 'GLY1':
+                self->mpGlyphBlocks[glyphNum] = (ResFontGly1*)block;
+                glyphNum++;
+                break;
+            case 'MAP1':
+                self->mpMapBlocks[mapNum] = (ResFontMap1*)block;
+                if (self->mMaxCode > self->mpMapBlocks[mapNum]->startCode) {
+                    self->mMaxCode = self->mpMapBlocks[mapNum]->startCode;
+                }
+                mapNum++;
+                break;
+            default:
+                fn_80089084(lbl_8045EE0C);
+                break;
+        }
+        block = (ResFontBlock*)((u8*)block + block->size);
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_80091340(void) {
     fn_8005D3C8(1);
     fn_8005F11C(1);

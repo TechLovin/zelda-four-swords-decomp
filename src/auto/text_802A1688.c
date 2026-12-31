@@ -79,29 +79,16 @@ static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer,
     }
 }
 
-void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type) {
-    UnkClass_8029E888* controller;
-    s32 index;
-    s32 slot;
+#pragma cplusplus on
+extern "C" void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type) {
     UnkVec2_80226AE0 tilePos;
-    UnkVec2_80226AE0 targetPos;
-    u32 soundId;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer);
     self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
     if (self->mTile == 0x81) {
         if (type != 'SBAL') {
-            controller = lbl_8053AC98;
-            Vec2_set(&targetPos, pos->x, pos->y);
-            controller->mTileIndex = fn_80226BC4(&targetPos, layer & 0xFE);
-            index = controller->mTileIndex;
-            fn_802D782C(fn_802D6A9C(), 1);
-            fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, 0x9D);
-            slot = fn_802D4C10(fn_802D6A9C(), layer, controller->mTileIndex);
-            if (slot != -1) {
-                fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
-            }
+            setTile(lbl_8053AC98, pos, layer, 0x9D);
             if (layer >= 8) {
                 fn_801F9484(fn_801F856C(), 'KMRI', layer, pos, 0, -1, -1);
             } else {
@@ -109,7 +96,7 @@ void fn_802A1688(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, u32 type)
                 fn_8013CC50(layer, pos, 0xFA, 1, 0, NULL, NULL, 1, lbl_80540790);
             }
         }
-        soundId = 0x50045;
+        u32 soundId = 0x50045;
         self->mSoundObj->vtbl->startSound(self->mSoundObj, &soundId);
     }
     fn_802A3164(self, pos, -1, layer);

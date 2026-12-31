@@ -189,3 +189,73 @@ void fn_80403514(UnkStruct_80529DEC* self) {
     }
 }
 
+void fn_80403680(UnkStruct_80529DEC* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x068[i] = 0;
+        self->unk_0x078[i] = 1;
+        self->unk_0x088[i] = 2;
+        self->unk_0x098[i] = 0;
+        self->unk_0x0A8[i] = 1;
+        self->unk_0x0B8[i] = 2;
+        self->unk_0x0E8[i] = 0;
+        self->unk_0x0D8[i] = 4;
+        self->unk_0x0C8[i] = 4;
+        self->unk_0x108[i] = 0x80;
+        self->unk_0x0F8[i] = 0;
+        self->unk_0x130[i] = 0;
+        self->unk_0x140[i] = 0;
+        self->unk_0x150[i] = 0;
+        self->unk_0x160[i] = 0;
+        self->unk_0x170[i] = 0;
+        self->unk_0x180[i] = 0;
+        self->unk_0x190[i] = 0;
+        self->unk_0x1C4[i].x = lbl_80543878;
+        self->unk_0x1C4[i].y = lbl_80543878;
+        self->unk_0x1C4[i].z = lbl_80543878;
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x1B4[i] = 0;
+        self->unk_0x180[i] = 0;
+    }
+
+    self->unk_0x1B0 = 0;
+    self->unk_0x214 = 0;
+    self->unk_0x215 = 0;
+    self->unk_0x064 = -1;
+    self->unk_0x1A8 = -1;
+    self->unk_0x1A4 = -1;
+    self->unk_0x236 = 0;
+    self->unk_0x118 = 0;
+    self->unk_0x11C = 0;
+    self->unk_0x120 = 0;
+    self->unk_0x124 = 0;
+    self->unk_0x128 = 0;
+    self->unk_0x12C = 0;
+    self->unk_0x239 = 0;
+    self->unk_0x1AC = 0;
+    self->unk_0x253 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x237 = 0;
+
+    for (i = 0; i < 6; i++) {
+        self->unk_0x1FC[i].r = 0xFF;
+        self->unk_0x1FC[i].g = 0xFF;
+        self->unk_0x1FC[i].b = 0xFF;
+        self->unk_0x1FC[i].a = 0xFF;
+    }
+
+    self->unk_0x242 = 0;
+    self->unk_0x243 = 0;
+    self->unk_0x23E = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x24A = 0;
+    self->unk_0x24B = 0;
+    self->unk_0x24E = 0;
+    self->unk_0x24F = 0;
+    self->unk_0x24D = 0;
+    self->unk_0x252 = 0;
+}
+

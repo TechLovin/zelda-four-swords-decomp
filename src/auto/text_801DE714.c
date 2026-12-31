@@ -10,3 +10,9 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_801CE694(UnkActor* self);
+
+void fn_801DE714(UnkActor* self) {
+    if (self->unk_0x248 == 0xA) {
+        fn_801CE694(self);
+    }
+}

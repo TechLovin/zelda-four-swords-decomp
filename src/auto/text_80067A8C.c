@@ -68,9 +68,40 @@ typedef struct TResourceContainer {
     /* 0x00 */ u8 mEncodingType;
     /* 0x04 */ BOOL (*mIsLeadByte)(int c);
     /* 0x08 */ TCResource mResources;
-    /* 0x18 */ s32 unk_0x18;
-    /* 0x1C */ s32 unk_0x1C;
+    /* 0x18 */ const void* unk_0x18; /* color resource: header */
+    /* 0x1C */ const void* unk_0x1C; /* color resource: 'CLT1' block */
 } TResourceContainer;
+
+/* file header of the message resources ("MGCL" "bmc1": colors) */
+typedef struct TResourceHeader {
+    /* 0x00 */ char mSignature[4];
+    /* 0x04 */ u32 mType;
+    /* 0x08 */ u32 mSize;
+    /* 0x0C */ u32 mBlockNum;
+    /* 0x10 */ u8 unk_0x10[0x10];
+} TResourceHeader; // size 0x20
+
+typedef struct TResourceBlock {
+    /* 0x0 */ s32 mType;
+    /* 0x4 */ u32 mSize;
+} TResourceBlock;
+
+/* JMessage::TResourceContainer's color parser, a JGadget::binary::TParse_header_block */
+typedef struct TParseColor {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ TResourceContainer* mContainer;
+} TParseColor;
+
+static inline void TResourceContainer_setColorHeader(TResourceContainer* self, const void* header) {
+    self->unk_0x18 = NULL;
+    self->unk_0x1C = NULL;
+    self->unk_0x18 = header;
+}
+
+extern int fn_8006AEE4(const void* s1, const void* s2, u32 n); /* memcmp */
+extern const char lbl_8053B6BC[4]; /* "MGCL" */
+extern void* lbl_804989A8[]; /* TParseColor vtable */
+extern void* lbl_804989D0[]; /* TParse_header_block vtable */
 
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
 #pragma cplusplus on

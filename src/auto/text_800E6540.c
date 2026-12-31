@@ -420,7 +420,7 @@ static inline void JPABaseShape_getEnvClr(const JPABaseShape* self, s16 idx, GXC
     GXColor_copy(dst, &self->mEnvClrAnmTbl[idx]);
 }
 
-static inline u8 JPABaseShape_getTexIdx(const JPABaseShape* self) {
+static inline u32 JPABaseShape_getTexIdx(const JPABaseShape* self) {
     return self->mData->mTexIdx;
 }
 
@@ -822,6 +822,22 @@ s32 fn_800E8E58(void *arg0) {
 
 s32 fn_800E8E60(s32 *arg0) {
     return *arg0;
+}
+
+void fn_800E9EA4(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+
+    if (emitter->mEmitterCallBack != NULL) {
+        emitter->mEmitterCallBack->vtable->draw(emitter->mEmitterCallBack, emitter);
+    }
+}
+
+void fn_800E9EE0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+
+    if (emitter->mParticleCallBack != NULL) {
+        emitter->mParticleCallBack->vtable->draw(emitter->mParticleCallBack, emitter, ptcl);
+    }
 }
 
 void fn_800E9F24(void) {

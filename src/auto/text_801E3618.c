@@ -37,3 +37,79 @@ typedef struct UnkActor {
 
 u8 fn_801CD2F8(s32 index);
 UnkScene* fn_802D6A9C(void);
+
+static inline u8 isInsideArea(const UnkActor* self, const Vec3f* pos, u8 useOwnArea) {
+    u8 result = TRUE;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+
+    if (useOwnArea) {
+        left = self->unk_0x5E0;
+        right = left + self->unk_0x5E8 * 16.0f;
+        top = self->unk_0x5E4;
+        bottom = top + self->unk_0x5E9 * 16.0f;
+    } else {
+        s32 index = self->unk_0x5D8;
+        UnkScene* scene = fn_802D6A9C();
+        const UnkBox* box = index < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+
+        if (self->unk_0x230 & 0x2000) {
+            left = 160.0f + box->left;
+            right = box->right - 160.0f;
+            top = 80.0f + box->top;
+            bottom = box->bottom - 112.0f;
+        } else {
+            left = 80.0f + box->left;
+            right = box->right - 80.0f;
+            top = 128.0f + box->top;
+            bottom = box->bottom - 96.0f;
+        }
+    }
+    if (pos->x < left || pos->y < top || pos->x >= right || pos->y >= bottom) {
+        result = FALSE;
+    }
+    return result;
+}
+
+u8 fn_801E3618(UnkActor* self, s32 layer, const Vec3f* pos) {
+    u8 result = FALSE;
+    u8 isInside;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+
+    if (fn_801CD2F8(layer)) {
+        isInside = TRUE;
+        left = self->unk_0x5E0;
+        right = left + self->unk_0x5E8 * 16.0f;
+        top = self->unk_0x5E4;
+        bottom = top + self->unk_0x5E9 * 16.0f;
+    } else {
+        s32 index = self->unk_0x5D8;
+        UnkScene* scene = fn_802D6A9C();
+        const UnkBox* box = index < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+
+        isInside = TRUE;
+        if (self->unk_0x230 & 0x2000) {
+            left = 160.0f + box->left;
+            right = box->right - 160.0f;
+            top = 80.0f + box->top;
+            bottom = box->bottom - 112.0f;
+        } else {
+            left = 80.0f + box->left;
+            right = box->right - 80.0f;
+            top = 128.0f + box->top;
+            bottom = box->bottom - 96.0f;
+        }
+    }
+    if (pos->x < left || pos->y < top || pos->x >= right || pos->y >= bottom) {
+        isInside = FALSE;
+    }
+    if (!isInside) {
+        result = TRUE;
+    }
+    return result;
+}

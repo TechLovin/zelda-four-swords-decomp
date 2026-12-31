@@ -28,8 +28,25 @@ static const s16 sOffsetsY[7] = { 29, -266, 235, -137, 10, -268, -130 };
 extern const f32 lbl_80543D60; // 0.0f
 extern const f32 lbl_80543D64; // 1.0f
 
+static inline f32 getPaneWidth(const UnkPaneMove* pane) {
+    return pane->mWidth;
+}
+
 /* Move the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402B10(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 /* Scales the pane from start to end over duration frames; true once it is done. */
 u8 fn_8040271C(UnkPaneMove* self, s16 duration, f32 start, f32 end);
+
+void fn_804434B8(UnkStruct_804434B8* self) {
+    f32 width;
+
+    self->mTimer++;
+    fn_80402B10(self->mPane, 30, 0, lbl_80543D60, sOffsetsX[self->mIndex]);
+    fn_80402940(self->mPane, 30, 0, lbl_80543D60, sOffsetsY[self->mIndex]);
+    width = self->mPane->mWidth;
+    fn_8040271C(self->mPane, 30, lbl_80543D64, sWidths[self->mIndex] / width);
+    if (self->mTimer >= 30) {
+        self->mState = 2;
+    }
+}

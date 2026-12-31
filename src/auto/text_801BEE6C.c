@@ -39,6 +39,46 @@ static inline u8 UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, U
     return fn_8020D6AC(&self->mLists[self->unk_0x1], layer, pos, id, ignoredTypes);
 }
 
+static inline BOOL checkPos2(UnkStruct_801BEE6C* self, UnkPos* pos, int layer) {
+    s32 id;
+    UnkStruct_804CB8B0* manager;
+    s32 result;
+
+    switch (fn_8022461C(pos, layer)) {
+        case 3:
+        case 13:
+        case 14:
+            return FALSE;
+    }
+
+    result = TRUE;
+    if (!fn_802265DC(pos, layer, 0)) {
+        id = self->unk_0x90;
+        manager = fn_8020D58C();
+        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
+            result = FALSE;
+        }
+    }
+    return result;
+}
+
 BOOL fn_801BEE6C(UnkStruct_801BEE6C* self, s32 layer, UnkPos* pos) {
-    return checkPos2(self, pos, layer);
+    s32 id;
+    BOOL result;
+
+    switch (fn_8022461C(pos, layer)) {
+        case 3:
+        case 13:
+        case 14:
+            return FALSE;
+    }
+
+    result = TRUE;
+    if (!fn_802265DC(pos, layer, 0)) {
+        id = self->unk_0x90;
+        if (!UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, id, NULL)) {
+            result = FALSE;
+        }
+    }
+    return result;
 }

@@ -8,3 +8,8 @@ void fn_801BA65C(void) {
 void fn_801BA668(void) {
 
 }
+
+void fn_801BA66C(void) {
+
+}
+

@@ -166,6 +166,10 @@ s32 fn_80022784(s32 arg0) {
     return arg0 + 0xC8;
 }
 
+JASTrack* fn_8002278C(JAISeq* self, s32 index) {
+    return self->mTrack.mChildren[index];
+}
+
 void fn_8002279C(void) {
 
 }

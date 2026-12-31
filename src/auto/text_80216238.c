@@ -30,3 +30,20 @@ typedef struct UnkStruct_80216238 {
 void fn_8021C00C(UnkStruct_8021C00C* self);
 void fn_801ED80C(UnkStatus* status);
 void fn_801ED7F0(UnkStatus* status);
+
+UnkStruct_80216238* fn_80216238(UnkStruct_80216238* self) {
+    fn_8021C00C(&self->unk_0x0C);
+    self->unk_0x08 = 0;
+    self->unk_0x09 = 0;
+    self->unk_0x0A = 0;
+    fn_8021C00C(&self->unk_0x0C);
+    fn_801ED80C(&self->mStatus);
+    self->unk_0x00 = 0;
+    self->unk_0x04 = -1;
+    self->unk_0x08 = 0;
+    self->unk_0x09 = 0;
+    self->unk_0x0A = 0;
+    fn_8021C00C(&self->unk_0x0C);
+    fn_801ED7F0(&self->mStatus);
+    return self;
+}

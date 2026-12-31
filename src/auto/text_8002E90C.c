@@ -66,13 +66,15 @@ typedef struct JASWaveGroup {
     /* 0x00 */ JASWaveGroupVtable* vtable;
     /* 0x04 */ u8 unk_0x04[0x70];
     /* 0x74 */ struct JASBasicWaveBank* mBank;
-    /* 0x78 */ u32 unk_0x78;
-    /* 0x7C */ void* unk_0x7C;
+    /* 0x78 */ JASWaveHandle* unk_0x78; /* wave array */
+    /* 0x7C */ u32 unk_0x7C;            /* wave count */
 } JASWaveGroup; // size 0x80
+
+u32 fn_8002F0DC(JASWaveGroup* self, s32 index); /* JASWaveGroup::getWaveID */
 
 typedef struct JASBasicWaveBank {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x18];
+    /* 0x04 */ OSMutex mMutex;
     /* 0x1C */ JASWaveHandle** mWaveTable;
     /* 0x20 */ u32 mWaveTableSize;
     /* 0x24 */ JASWaveGroup** mGroupArray;

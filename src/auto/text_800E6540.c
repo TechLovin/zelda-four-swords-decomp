@@ -1427,6 +1427,12 @@ void fn_800EC6A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = (f32)(ptcl->mAge % cycle) / cycle;
 }
 
+void fn_800EC708(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    s32 cycle = work->mResource->mExtraShape->mData->mScaleAnmCycleY;
+
+    work->mScaleAnm = (f32)(ptcl->mAge % cycle) / cycle;
+}
+
 JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
     self->mData = data;
     fn_800ECA1C(self);
@@ -1719,6 +1725,20 @@ JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHea
     return self;
 }
 
+JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, void* heap) {
+    JPAResourceLoader loader;
+
+    self->mResources = NULL;
+    self->mTextures = NULL;
+    self->mResMaxNum = 0;
+    self->mResRegNum = 0;
+    self->mTexMaxNum = 0;
+    self->mTexRegNum = 0;
+    self->mHeap = heap;
+    fn_800F3358(&loader, data, self);
+    return self;
+}
+
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
     JPAResource** resources;
     u16 resNum;
@@ -1760,10 +1780,8 @@ void fn_800F38A4(JPAResourceManager* self, JPATexture* texture) {
 }
 
 u32 fn_800F38C4(JPAResourceManager* self, u16 userIndex) {
-    JPAResource* resource;
     u32 userWork = 0;
-
-    resource = fn_800F37A8(self, userIndex);
+    JPAResource* resource = fn_800F37A8(self, userIndex);
     if (resource != NULL) {
         userWork = resource->mDynamicsBlock->mData->mResUserWork;
     }

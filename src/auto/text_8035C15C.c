@@ -17,3 +17,16 @@ typedef struct UnkClass_8035E394 {
 
 extern const SequenceStep* lbl_804AD460[11];
 
+BOOL fn_8035C15C(UnkClass_8035E394* self, s32 sequence) {
+    if (self->mStepTimer == 0) {
+        const SequenceStep* steps = lbl_804AD460[sequence];
+
+        if (steps[self->mStepIndex].value < 0) {
+            return TRUE;
+        }
+        self->mStepTimer = steps[self->mStepIndex].timer;
+        self->mStepValue = steps[self->mStepIndex].value;
+        self->mStepIndex++;
+    }
+    return FALSE;
+}

@@ -1,6 +1,24 @@
 /* Functions from 0x80030BD0 to 0x80031844, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkStruct_80030EA4 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04;
+    /* 0x05 */ u8 unk_0x05;
+    /* 0x06 */ u8 unk_0x06[0x22];
+    /* 0x28 */ s32* unk_0x28;
+    /* 0x2C */ s32 unk_0x2C;
+} UnkStruct_80030EA4;
+
+extern u8 lbl_804919E4[];
+extern u8 lbl_80491A88[];
+extern s32 lbl_80539BD8[2];
+extern char lbl_80491AD0[];
+
+void* fn_80030C30(void* self, s16 flag);
+char* fn_8006D9C0(char* dst, const char* src);
+u32 strlen(const char* str);
+
 void fn_80030EE8(void) {
 
 }

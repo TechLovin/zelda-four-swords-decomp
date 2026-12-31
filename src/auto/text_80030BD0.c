@@ -281,9 +281,13 @@ extern const f32 lbl_8053B1F8; /* 0.5f */
 
 #pragma cplusplus on
 struct JASSoundParams {
-    JASSoundParams()
-        : mVolume(lbl_8053B1F0), unk_0x04(lbl_8053B1F4), mPitch(lbl_8053B1F0), mPan(lbl_8053B1F8),
-          unk_0x10(lbl_8053B1F4) {}
+    JASSoundParams() {
+        mVolume = lbl_8053B1F0;
+        mPitch = lbl_8053B1F0;
+        unk_0x04 = lbl_8053B1F4;
+        mPan = lbl_8053B1F8;
+        unk_0x10 = lbl_8053B1F4;
+    }
 
     /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 unk_0x04;

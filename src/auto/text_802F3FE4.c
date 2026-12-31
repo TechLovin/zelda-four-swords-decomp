@@ -52,12 +52,12 @@ extern "C" s32 fn_802F9908(void* arg0, s32 layer, s32 index);
 extern "C" void fn_802F9974(void* arg0, s32 layer, s32 index, s32 tile);
 extern "C" void fn_802F3FE4(UnkActor_802F3FE4* self) {
     Vec3f pos;
-    s32 flag = self->unk_0x090;
+    s32 flag = UnkActor_802F3FE4_getParams(self);
 
     self->mTileIndex = 0;
     for (s32 y = 0; y < 32; y++) {
         for (s32 x = 0; x < 32; x++) {
-            u32 tile = fn_802F9908(lbl_8053AB10->unk_0x20, 0, self->mTileIndex) & 0x3FF;
+            u32 tile = getTile(0, self->mTileIndex);
 
             if (tile == 0x41) {
                 if (!fn_802D76A8(fn_802D6A9C(), flag)) {
@@ -78,7 +78,7 @@ extern "C" void fn_802F3FE4(UnkActor_802F3FE4* self) {
         self->mTileIndex = 0;
         for (s32 y = 0; y < 32; y++) {
             for (s32 x = 0; x < 32; x++) {
-                u32 tile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex) & 0x3FF;
+                u32 tile = getTile(layer, self->mTileIndex);
 
                 if (tile == 0x41) {
                     if (!fn_802D76A8(fn_802D6A9C(), flag)) {

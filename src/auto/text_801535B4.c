@@ -12,6 +12,10 @@
 
 extern f32 lbl_80539D38[]; // __float_nan
 
+static inline f32 fabsf(f32 x) {
+    return (f32)__fabs((f64)x);
+}
+
 static inline int fpclassifyf(f32 x) {
     switch (*(s32*)&x & 0x7F800000) {
     case 0x7F800000:

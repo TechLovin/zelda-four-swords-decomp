@@ -113,7 +113,7 @@ JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     self->mCallback = NULL;
     self->unk_0x1C = NULL;
     self->mThis = self;
-    self->unk_0x20 = NULL;
+    self->unk_0x20 = 0;
     return self;
 }
 

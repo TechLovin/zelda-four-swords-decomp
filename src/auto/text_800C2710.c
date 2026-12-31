@@ -1965,6 +1965,29 @@ extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) 
     }
     return defaultColor;
 }
+
+#pragma cplusplus on
+extern "C" u8 fn_800CBB64(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mDitherIdx != 0xFF) {
+        return factory->mpDither[initData->mDitherIdx];
+    }
+    return 1;
+}
+extern "C" J3DNBTScale fn_800CBB9C(J3DMaterialFactory* factory, s32 idx) {
+    J3DNBTScale defaultScale = lbl_8046353C;
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mNBTScaleIdx != 0xFFFF) {
+        return factory->mpNBTScaleInfo[initData->mNBTScaleIdx];
+    }
+    return defaultScale;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 void fn_800CBC44(void) {
 

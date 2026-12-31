@@ -5820,6 +5820,11 @@ J3DIndTexOrder* fn_800DF568(J3DIndBlockFull* block, u32 idx) {
 extern "C" void fn_800DF57C(J3DIndBlockFull* block, u32 idx, const J3DIndTexMtx* mtx) {
     fn_800E48EC(&block->mIndTexMtx[idx], mtx);
 }
+
+extern "C" void fn_800DF5B0(J3DIndBlockFull* block, u32 idx, const J3DIndTexMtx* mtx) {
+    fn_800E48EC(&block->mIndTexMtx[idx], mtx);
+}
+
 #pragma cplusplus reset
 
 J3DIndTexMtx* fn_800DF5E4(J3DIndBlockFull* block, u32 idx) {

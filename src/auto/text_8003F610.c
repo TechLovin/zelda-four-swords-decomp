@@ -796,11 +796,21 @@ __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
 }
 
 u32 fn_800402BC(void) {
-    return ((volatile u32*)0xCC006000)[9] & 0xFF;
+    volatile u32* regs = (volatile u32*)0xCC006000;
+    return regs[9] & 0xFF;
 }
 
 void OSRegisterVersion(const char* id) {
     OSReport("%s\n", id);
+}
+
+extern void OSRegisterResetFunction(OSResetFunctionInfo* info);
+void OSInitAlarm(void) {
+    if (__OSGetExceptionHandler(OS_EXCEPTION_DECREMENTER) != DecrementerExceptionHandler) {
+        AlarmQueue_8053A410.head = AlarmQueue_8053A410.tail = NULL;
+        __OSSetExceptionHandler(OS_EXCEPTION_DECREMENTER, DecrementerExceptionHandler);
+        OSRegisterResetFunction(&ResetFunctionInfo_804957F0);
+    }
 }
 
 void fn_80040B04(s32 heap, void* ptr) {
@@ -1084,6 +1094,34 @@ s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
+void OSClearStack(u8 val) {
+    u32 sp;
+    u32* p;
+    u32 pattern;
+
+    pattern = ((u32)val << 24) | ((u32)val << 16) | ((u32)val << 8) | (u32)val;
+    sp = fn_800419AC();
+    for (p = __OSCurrentThread->stackEnd + 1; (u32)p < sp; ++p) {
+        *p = pattern;
+    }
+}
+
+u32 OSGetTick(void) {
+    return __mftb();
+}
+
+extern s64 OSGetTime(void);
+s64 __OSGetSystemTime(void) {
+    BOOL enabled;
+    s64* timeAdjustAddr = (s64*)0x800030D8;
+    s64 result;
+
+    enabled = OSDisableInterrupts();
+    result = *timeAdjustAddr + OSGetTime();
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
     void (**constructor)(void);
@@ -1124,16 +1162,16 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     f32 tmp;
 
     tmp = 1.0f / (r - l);
-    m[0][0] = 2.0f * tmp * scaleS;
+    m[0][0] = (2.0f * tmp * scaleS);
     m[0][1] = 0.0f;
     m[0][2] = 0.0f;
-    m[0][3] = (-(r + l) * tmp) * scaleS + transS;
+    m[0][3] = ((-(r + l) * tmp) * scaleS) + transS;
+    m[1][0] = 0.0f;
 
     tmp = 1.0f / (t - b);
-    m[1][0] = 0.0f;
-    m[1][1] = 2.0f * tmp * scaleT;
+    m[1][1] = (2.0f * tmp) * scaleT;
     m[1][2] = 0.0f;
-    m[1][3] = (-(t + b) * tmp) * scaleT + transT;
+    m[1][3] = ((-(t + b) * tmp) * scaleT) + transT;
 
     m[2][0] = 0.0f;
     m[2][1] = 0.0f;
@@ -2481,6 +2519,59 @@ s32 fn_80063508(void) {
 
 s32 fn_80063510(void) {
     return 0;
+}
+
+void fn_800635E8(void* dst, int val, u32 n) {
+    u8* cp = (u8*)dst - 1;
+    u32 v = (u8)val;
+    u32* lp;
+    u32 i;
+
+    if (n >= 32) {
+        i = ~(u32)cp & 3;
+        if (i) {
+            n -= i;
+            do {
+                *++cp = v;
+            } while (--i);
+        }
+
+        if (v) {
+            v |= v << 24 | v << 16 | v << 8;
+        }
+
+        lp = (u32*)(cp - 3);
+
+        i = n >> 5;
+        if (i) {
+            do {
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+                *++lp = v;
+            } while (--i);
+        }
+
+        i = (n & 31) >> 2;
+        if (i) {
+            do {
+                *++lp = v;
+            } while (--i);
+        }
+
+        cp = (u8*)lp + 3;
+        n &= 3;
+    }
+
+    if (n) {
+        do {
+            *++cp = v;
+        } while (--n);
+    }
 }
 
 void TRKUARTInterruptHandler(void) {

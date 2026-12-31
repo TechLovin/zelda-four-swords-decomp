@@ -933,6 +933,9 @@ void fn_8007D018(JKRArchive* self) {
     }
 }
 
+/* The original has fn_8007C640 in another file (JKRArchivePri), so it isn't inlined here:
+ * drop dont_inline once this file is split at fn_8007C8F0. */
+#pragma dont_inline on
 BOOL fn_8007D0B0(JKRArchive* self, void* resource) {
     SDIFileEntry* fileEntry = fn_8007C640(self, resource);
 

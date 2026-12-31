@@ -3927,6 +3927,14 @@ extern "C" s32 fn_800D068C(void) {
 extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);
 }
+
+extern "C" J3DAnmKeyTableBase* fn_800D06B8(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (J3DAnmKeyTableBase*)((u8*)base + offset);
+}
+
 #pragma cplusplus reset
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;

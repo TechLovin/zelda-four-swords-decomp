@@ -2061,6 +2061,15 @@ void fn_800D91D8(void) {
 
 }
 
+void fn_800D9CA8(J3DTevBlock16* self) {
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i++) {
+        GDWriteBPCmd(self->mIndTevStage[i].mInfo | (i + 0x10) << 24);
+    }
+}
+
 u32 fn_800DD89C(void) {
     return 'PEFL';
 }

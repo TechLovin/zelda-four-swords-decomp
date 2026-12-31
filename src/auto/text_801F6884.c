@@ -11,7 +11,7 @@ typedef struct UnkStruct_801F6884 {
 
 extern void* lbl_8053AD70;
 
-s32 fn_80230224(s32 index, u8 arg1);
+s32 fn_80230224(s32 index, s32 arg1);
 void fn_8037AE30(void* self);
 
 void fn_801F6884(UnkStruct_801F6884* self) {

@@ -1692,7 +1692,8 @@ typedef struct J3DShapeTable {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mShapeNum;
     /* 0x8 */ struct J3DShape** mShapeNodePointer;
-} J3DShapeTable; /* the rest isn't known yet */
+    /* 0xC */ JUTNameTab* mShapeName;
+} J3DShapeTable; /* size = 0x10 */
 
 #pragma cplusplus on
 typedef struct J3DModelData {

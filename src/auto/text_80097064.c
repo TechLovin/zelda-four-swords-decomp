@@ -21,3 +21,7 @@ void fn_8009DF9C(void) {
 
 }
 
+void fn_8009E5B0(void) {
+
+}
+

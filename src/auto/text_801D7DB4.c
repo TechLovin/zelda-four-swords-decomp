@@ -53,3 +53,15 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
     Vec2f_set(&emitter->mGlobalPScl, scale->x, scale->y);
 }
 
+void fn_801D7DB4(UnkActor_801D7DB4* self, f32 scale) {
+    self->mScale.x = scale;
+    self->mScale.y = scale;
+    self->mScale.z = scale;
+
+    if (self->unk_0x2A8 != NULL) {
+        JPABaseEmitter_setGlobalScale(self->unk_0x2A8, &self->mScale);
+    }
+    if (self->unk_0x2AC != NULL) {
+        JPABaseEmitter_setGlobalScale(self->unk_0x2AC, &self->mScale);
+    }
+}

@@ -5055,6 +5055,10 @@ void fn_800DE1B0(J3DTevBlock4* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
 
+u8 fn_800DE1C0(J3DTevBlock4* block, u32 idx) {
+    return block->mTevKColorSel[idx];
+}
+
 void fn_800DE1CC(J3DTevBlock4* block, u32 idx, u8 sel) {
     block->mTevKAlphaSel[idx] = sel;
 }

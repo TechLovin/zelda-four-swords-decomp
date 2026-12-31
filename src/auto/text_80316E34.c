@@ -14,3 +14,10 @@ typedef struct UnkStruct_80316E34 {
     /* 0x0C */ s32 unk_0xC;
     /* 0x10 */ Vec3f unk_0x10;
 } UnkStruct_80316E34;
+
+s32 fn_80316E34(UnkStruct_80316E34* self) {
+    if (self->unk_0x4 >= 0) {
+        return self->unk_0x0;
+    }
+    return -1;
+}

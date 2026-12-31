@@ -4448,6 +4448,10 @@ u32 fn_800DED94(J3DTevBlockPatched* block) {
     return block->mTevRegOffset;
 }
 
+void fn_800DED9C(J3DTevBlockPatched* block, u32 offset) {
+    block->mTevRegOffset = offset;
+}
+
 extern u8 lbl_8049B440[];
 HandlerTable* fn_800DEDA4(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

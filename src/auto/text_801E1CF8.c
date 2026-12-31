@@ -29,3 +29,21 @@ static inline u8 checkUnk278(UnkActor_801E1CF8* self) {
     return result;
 }
 
+BOOL fn_801E1CF8(UnkActor_801E1CF8* self) {
+    BOOL result = FALSE;
+
+    switch (self->unk_0x248) {
+        case 0:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+            break;
+        default:
+            if (!(self->unk_0x230 & 0x80000) && self->unk_0x2CC == 0 && checkUnk278(self)) {
+                result = TRUE;
+            }
+            break;
+    }
+    return result;
+}

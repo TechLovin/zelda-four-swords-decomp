@@ -56,3 +56,21 @@ static inline void addRect(RectList* list, f32 left, f32 top, f32 right, f32 bot
     }
 }
 
+#pragma exceptions on
+void fn_8020D7D0(RectList* list, s32 id) {
+    UnkActor_8020D7D0* actor = fn_801F666C(fn_801F856C(), id);
+
+    if (actor != NULL && actor->unk_0x11C != 0) {
+        f32 left = actor->unk_0x080.left;
+        f32 top = actor->unk_0x080.top;
+        f32 right = actor->unk_0x080.right;
+        f32 bottom = actor->unk_0x080.bottom;
+
+        left += actor->mPosX;
+        top += actor->mPosY;
+        right += actor->mPosX;
+        bottom += actor->mPosY;
+        addRect(list, left, top, right, bottom, actor->unk_0x004, id);
+    }
+}
+#pragma exceptions reset

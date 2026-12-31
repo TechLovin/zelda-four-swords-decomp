@@ -12,17 +12,38 @@ typedef struct UnkActor_8034AFE8 {
     /* 0x244 */ s32 unk_0x244;
 } UnkActor_8034AFE8;
 
-typedef struct UnkData_804720E8 {
-    /* 0x00 */ s32 unk_0x00[4];
-    /* 0x10 */ s32 unk_0x10[4][4];
-    /* 0x50 */ s32 unk_0x50[4][2];
-    /* 0x70 */ s32 unk_0x70[3];
-    /* 0x7C */ char unk_0x7C[0x14]; // "enemy_both2_sob.bin"
-    /* 0x90 */ char unk_0x90[0x14]; // "enemy_gc_sob.bin"
-} UnkData_804720E8;
+const s32 lbl_804720E8[4] = { 10, 7, 10, 7 };
 
-extern const UnkData_804720E8 lbl_804720E8;
+/* sprite index offsets by unk_0x23C and unk_0x238 */
+const s32 lbl_804720F8[4][4] = {
+    { 1, 0, 2, 0 },
+    { 4, 3, 5, 3 },
+    { 7, 6, 8, 6 },
+    { 10, 9, 11, 9 },
+};
+const s32 lbl_80472138[4][2] = { { 0, 1 }, { 2, 3 }, { 4, 5 }, { 6, 7 } };
+
+const s32 lbl_80472158[3] = { 10, 5, 1 };
+const char lbl_80472164[] = "enemy_both2_sob.bin";
+const char lbl_80472178[] = "enemy_gc_sob.bin";
+
 extern const f32 lbl_80542518; // 1.0f
 
 void fn_801F06F0(UnkActor_8034AFE8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 
+void fn_8034AFE8(UnkActor_8034AFE8* self) {
+    const char* fileName;
+    s32 index;
+
+    switch (self->unk_0x244) {
+        case 0:
+            fileName = lbl_80472164;
+            index = lbl_804720F8[self->unk_0x23C][self->unk_0x238] + 0x218;
+            break;
+        case 1:
+            fileName = lbl_80472178;
+            index = lbl_80472138[self->unk_0x23C][self->unk_0x238] + 0x2E6;
+            break;
+    }
+    fn_801F06F0(self, fileName, index, lbl_80542518, lbl_80542518, NULL, 0);
+}

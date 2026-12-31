@@ -293,6 +293,10 @@ void fn_800A7338(void) {
 
 }
 
+void fn_800ADF18(J2DIndBlockFull* self, u8 num) {
+    self->mIndTexStageNum = num;
+}
+
 void fn_800AE0F4(void) {
 
 }

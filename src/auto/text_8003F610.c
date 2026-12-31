@@ -247,6 +247,53 @@ s32 fn_80040C00(void* start, void* end) {
     return -1;
 }
 
+void fn_80043644(OSMutex* mutex) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = fn_80045214();
+
+    if (mutex->thread == currentThread && --mutex->count == 0) {
+        OSMutex* next = mutex->link.next;
+        OSMutex* prev = mutex->link.prev;
+
+        if (next == NULL) {
+            currentThread->queueMutex.tail = prev;
+        } else {
+            next->link.prev = prev;
+        }
+        if (prev == NULL) {
+            currentThread->queueMutex.head = next;
+        } else {
+            prev->link.next = next;
+        }
+        mutex->thread = NULL;
+        if (currentThread->priority < currentThread->base) {
+            currentThread->priority = fn_8004533C(currentThread);
+        }
+        fn_80046228(&mutex->queue);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8004370C(OSThread* thread) {
+    OSMutex* mutex;
+
+    while (thread->queueMutex.head != NULL) {
+        OSMutex* next;
+
+        mutex = thread->queueMutex.head;
+        next = mutex->link.next;
+        if (next == NULL) {
+            thread->queueMutex.tail = NULL;
+        } else {
+            next->link.prev = NULL;
+        }
+        thread->queueMutex.head = next;
+        mutex->count = 0;
+        mutex->thread = NULL;
+        fn_80046228(&mutex->queue);
+    }
+}
+
 BOOL fn_8004377C(OSMutex* mutex) {
     BOOL enabled = OSDisableInterrupts();
     OSThread* currentThread = fn_80045214();
@@ -317,6 +364,10 @@ void fn_80043858(OSCond* cond, OSMutex* mutex) {
         mutex->count = count;
     }
     OSRestoreInterrupts(enabled);
+}
+
+void fn_8004395C(void) {
+    lbl_8053A450 = TRUE;
 }
 
 void fn_800450A8(void) {

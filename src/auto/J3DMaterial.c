@@ -1573,7 +1573,8 @@ extern "C" void fn_800C24D0(const J3DDrawBuffer* self) {
     (self->*func)();
 }
 #pragma cplusplus on
-extern "C" void fn_800C2524(const J3DDrawBuffer* __restrict self) {
+/* J3DDrawBuffer::drawHead */
+extern "C" void fn_800C2524(const J3DDrawBuffer* self) {
     u32 size = self->mEntryTableSize;
     J3DPacket** buffer = self->mpBuffer;
     for (u32 i = 0; i < size; i++) {

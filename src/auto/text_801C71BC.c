@@ -18,6 +18,12 @@ typedef struct RingIndex {
     /* 0x1 */ u8 reversed;
     /* 0x2 */ u8 count;
     /* 0x3 */ u8 index;
+
+    void setIndex(int value) {
+        if ((u8)value < count) {
+            index = value;
+        }
+    }
 } RingIndex;
 
 typedef struct UnkRoute {

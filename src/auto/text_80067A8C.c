@@ -365,13 +365,25 @@ static inline bool TControl_isReady_update(const TControl* self) {
     return self->unk_0x18 != 0 && self->mSequenceProcessor != 0;
 }
 
+static inline const u32* TResourceInfoBlock_getEntry(const TResourceInfoBlock* self, u16 index) {
+    if (index < self->mEntryNum) {
+        return (const u32*)((const u8*)self + index * self->mEntrySize + 0x10);
+    }
+    return 0;
+}
+
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);
 
     if (resource == 0) {
         return 0;
     }
-    return TResource_getMessageEntry(resource, index);
+    return TResourceInfoBlock_getEntry((const TResourceInfoBlock*)resource->mInfo, index);
+}
+
+static inline void TControl_setMessageIndex(TControl* self, u16 index, const TResource* resource) {
+    self->mMessageIndex = index;
+    self->unk_0x10 = (void*)resource;
 }
 #pragma cplusplus reset
 

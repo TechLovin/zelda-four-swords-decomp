@@ -173,6 +173,11 @@ void fn_80085CB8(JKRUnitHeap* self);                                            
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 
+/* the number of units that hold size bytes */
+static inline u32 getUnitCountOf(u32 size, u32 unitSize) {
+    return (size + (unitSize - 1)) / unitSize;
+}
+
 /* marks a run of units as used */
 static inline void markUnits(JKRUnitHeap* self, s32 index, u32 count) {
     u8* bitmap = (u8*)self->mBitmap + index / 8;

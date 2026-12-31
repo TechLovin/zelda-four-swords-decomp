@@ -65,6 +65,16 @@ u8 fn_8023E45C(s32 index, s32 arg1) {
     return 0;
 }
 
+Vec3f* fn_8023E4E4(s32 index, s32 arg1) {
+    if (lbl_8053AC90 == NULL) {
+        return &lbl_804CF460;
+    }
+    if (isPlayerActive(index)) {
+        return &lbl_8053AC90->unk_0x4[index]->unk_0x38[arg1];
+    }
+    return &lbl_804CF460;
+}
+
 void fn_8023E690(s32 index, Vec3f* pos) {
     if (lbl_8053AC90 != NULL && isPlayerActive(index)) {
         UnkPlayer* player = lbl_8053AC90->unk_0x4[index];

@@ -40,6 +40,43 @@ extern const f32 lbl_80540C1C;
 
 void fn_80158B5C(void* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
 
+static inline void Vec3f_set(UnkVec* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
 static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
+}
+
+void fn_802BE8F8(UnkStruct_802BE8F8* arg0) {
+    UnkVec pos;
+    GXColor color;
+
+    if (arg0->unk_0x250 == 0) {
+        if (arg0->unk_0x254 > lbl_80540C10) {
+            arg0->unk_0x254 -= lbl_80540C14;
+            if (arg0->unk_0x254 <= lbl_80540C10) {
+                arg0->unk_0x254 = lbl_80540C10;
+            }
+        } else {
+            arg0->unk_0x254 = lbl_80540C10;
+        }
+    } else {
+        if (arg0->unk_0x254 < lbl_80540C18) {
+            arg0->unk_0x254 += lbl_80540C14;
+        } else {
+            arg0->unk_0x254 = lbl_80540C18;
+        }
+    }
+
+    pos.x = lbl_80540C1C + arg0->unk_0x00C.x;
+    pos.y = lbl_80540C1C + arg0->unk_0x00C.y;
+    pos.z = lbl_80540C10;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0x80;
+    drawShadow(arg0->unk_0x004, &pos, color, arg0->unk_0x254);
 }

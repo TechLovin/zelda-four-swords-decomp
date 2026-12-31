@@ -34,6 +34,12 @@ extern const f32 lbl_80542E9C;
 
 void fn_801F06F0(UnkActor_80373EC8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 
+static inline f32 getRemainder(f32 value, f32 divisor) {
+    f32 quotient = (s32)(value / divisor);
+
+    return value - quotient * divisor;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -56,4 +62,38 @@ static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
     Vec3f_copy(&temp, a);
     Vec3f_subFrom(&temp, b);
     Vec3f_copy(dst, &temp);
+}
+
+void fn_80373EC8(UnkActor_80373EC8* self) {
+    Vec3f pos;
+    Vec3f drawPos;
+    Vec3f offset;
+    f32 phase;
+    s32 index;
+
+    Vec3f_copy(&pos, &self->mPos);
+    phase = self->mHeight - lbl_80542E90 * (s32)(self->mHeight / lbl_80542E90);
+    if (phase < lbl_80542E94) {
+        index = 0;
+    } else if (phase < lbl_80542E98) {
+        index = 1;
+    } else if (phase < lbl_80542E9C) {
+        index = 2;
+    } else {
+        index = 3;
+    }
+
+    self->mPos.y -= self->mHeight;
+    self->mPos.y += lbl_80475060[index];
+    fn_801F06F0(self, lbl_804750AC, self->unk_0x23C + 0x469, lbl_80542E94, lbl_80542E94, NULL, -1);
+    if (index == 0) {
+        Vec3f_copy(&self->mPos, &pos);
+        return;
+    }
+
+    Vec3f_set(&offset, lbl_80542E88, self->mHeight, lbl_80542E88);
+    Vec3f_sub(&drawPos, &pos, &offset);
+    Vec3f_copy(&self->mPos, &drawPos);
+    fn_801F06F0(self, lbl_804750AC, index + 0x469, lbl_80542E94, lbl_80542E94, NULL, -1);
+    Vec3f_copy(&self->mPos, &pos);
 }

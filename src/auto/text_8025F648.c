@@ -1,2 +1,9 @@
 /* Functions from 0x8025F648 to 0x8025F698, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkPlayer_8025F648 {
+    /* 0x000 */ u8 pad_0x000[0xD64];
+    /* 0xD64 */ u8 unk_0xD64;
+    /* 0xD68 */ s32 unk_0xD68; /* actor id, -1 = none */
+    /* 0xD6C */ u32 unk_0xD6C; /* four-character code, 'NULL' = none */
+} UnkPlayer_8025F648;

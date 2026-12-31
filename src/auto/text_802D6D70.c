@@ -239,13 +239,8 @@ const char* fn_802D9C7C(void* self, s32 arg1, s32 arg2) {
     return lbl_80541128;
 }
 
-extern const char* lbl_804A96D0[16];
-extern const char lbl_805410DC[2];
-extern const char* lbl_804A9660[28];
-extern const char lbl_8054106C[2];
-extern const char* lbl_804A9530[19][4];
-extern const char lbl_80541128[4];
 void fn_8030C85C(UnkStruct_8053AB10_24* self);
+
 void fn_802D9CB0(void) {
     fn_8030C85C(lbl_8053AB10->unk_0x24);
 }

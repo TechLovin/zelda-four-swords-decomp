@@ -60,3 +60,45 @@ extern const f32 lbl_80541D7C; // -8.0f
 void fn_801F3668(UnkActor* self);
 void fn_8032A7B8(UnkActor* self);
 }
+
+void fn_8032A7B8(UnkActor* self) {
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238 = self->mParams & 0xFFFF;
+    self->unk_0x234 = 0;
+    self->unk_0x244 = lbl_80541D10;
+    self->unk_0x248 = lbl_80541D18;
+    self->unk_0x240 = 11;
+    self->unk_0x23C = (self->mParams >> 20) & 0xF;
+
+    switch ((self->mParams >> 16) & 0xF) {
+    case 0:
+    case 5:
+    case 6:
+    default:
+        self->mType = 0;
+        break;
+    case 1:
+        self->mType = 1;
+        break;
+    case 2:
+        self->unk_0x238 = 0;
+        UnkRect_set(&self->mRect, lbl_80541D7C, lbl_80541D7C, lbl_80541D14, lbl_80541D14);
+        self->mType = 3;
+        break;
+    case 3:
+        self->mType = 4;
+        break;
+    case 4:
+    case 7:
+        self->mType = 5;
+        break;
+    }
+
+    if (self->mType == 1 || self->mType == 3 || self->mType == 4) {
+        if (self->unkVirtual_0x34()) {
+            fn_801F3668(self);
+        }
+    }
+}

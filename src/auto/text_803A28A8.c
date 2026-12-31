@@ -226,6 +226,25 @@ void fn_803A2BF8(UnkActorState* self) {
     self->unk_0x5C = 1;
 }
 
+void fn_803A2C04(UnkActorState* self) {
+    UnkActorState_reset(self);
+    UnkActor_set150(self->mActor, 0xFF, 0);
+    self->mActor->unk_0x15C = 0;
+    self->mActor->unk_0x3AF = 1;
+    UnkActor_reset16C(self->mActor);
+    self->mActor->unk_0x148 = -1;
+    self->mActor->unk_0x1A9 = 0;
+    self->mActor->unk_0x174 = -1;
+    self->mActor->unk_0x13C[0] = -1;
+    self->mActor->unk_0x13C[1] = -1;
+    self->mActor->unk_0x13C[2] = -1;
+    if (self->mActor->unk_0x1AA == 0) {
+        self->mActor->unk_0x3AE = 7;
+    } else {
+        self->mActor->unk_0x3AE = 2;
+    }
+}
+
 void fn_803A2F74(UnkActorState* self) {
     self->unk_0x4C = 0;
     self->unk_0x54 = 0;

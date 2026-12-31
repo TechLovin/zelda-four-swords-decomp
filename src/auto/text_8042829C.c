@@ -37,3 +37,42 @@ void fn_80428CBC(u32 retraceCount);                        // PlayControl
 BOOL fn_80429400(void);                                    // THPPlayerClose
 void fn_8042E204(s32 arg0);
 u8 fn_8042E22C(void); // has the movie open thread finished?
+
+BOOL fn_8042829C(void) {
+    if (lbl_8053AEB8 == 0) {
+        if (fn_8042E22C()) {
+            fn_8042E204(0);
+            if (lbl_8053AEBC) {
+                return FALSE;
+            }
+            if (!fn_80428448()) {
+                return FALSE;
+            }
+            lbl_8053AEB8 = 1;
+        }
+    } else if (lbl_8053AEB8 == 1) {
+        switch (fn_80428C6C()) {
+            case 0:
+                return FALSE;
+            case 1:
+                lbl_8052AAD0.mState = 1;
+                lbl_8052AAD0.mInternalState = 0;
+                lbl_8052AAD0.mDispTextureSet = NULL;
+                lbl_8052AAD0.mPlayAudioBuffer = NULL;
+                lbl_8052AAD0.mCurVideoNumber = 0;
+                lbl_8052AAD0.mCurAudioNumber = 0;
+                lbl_8053AE90 = fn_8004BA94(fn_80428CBC);
+                fn_80428A28();
+                lbl_8053AEB8 = 2;
+                break;
+        }
+    } else if (fn_804287DC() == 5) {
+        fn_80428978();
+        fn_80429400();
+        if (lbl_8053AEAC != NULL) {
+            fn_804283B0(lbl_8053AEAC);
+        }
+        return FALSE;
+    }
+    return TRUE;
+}

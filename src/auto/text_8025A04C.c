@@ -16,3 +16,15 @@ typedef struct {
 } UnkStruct_8025A04C;
 
 s32 fn_80241794(UnkStruct_8025A04C* self);
+
+void fn_8025A04C(UnkStruct_8025A04C* self) {
+    self->unk_0x458 = 0;
+    if (fn_80241794(self) <= 0) {
+        self->unk_0xB84 = 0;
+    } else {
+        self->unk_0xB84 = 1;
+    }
+    self->unk_0xB88 = 0;
+    self->unk_0xB28 = -1;
+    self->unk_0xB8C = 0;
+}

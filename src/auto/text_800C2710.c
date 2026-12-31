@@ -163,6 +163,7 @@ typedef struct J3DTevBlockPatched {
     /* 0x78 */ J3DIndTevStage mIndTevStage[8];
     /* 0x98 */ struct J3DGXColorS10 mTevColor[4];
     /* 0xB8 */ struct J3DGXColor mTevKColor[4];
+    /* 0xC8 */ u8 mTevKColorSel[8];
 } J3DTevBlockPatched; /* the rest isn't known yet */
 
 /* The base class, for its virtual functions */
@@ -1156,6 +1157,10 @@ extern "C" void fn_800DE138(J3DTevBlock4* __restrict block, u32 idx, const J3DGX
 
 struct J3DGXColor* fn_800DE190(J3DTevBlock4* block, u32 idx) {
     return &block->mTevKColor[idx];
+}
+
+void fn_800DE1A4(J3DTevBlock4* block, u32 idx, u8 sel) {
+    block->mTevKColorSel[idx] = sel;
 }
 
 #pragma cplusplus reset

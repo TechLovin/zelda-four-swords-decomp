@@ -627,6 +627,21 @@ extern "C" SDIFileEntry* fn_8007C59C(const JKRArchive* self, const char* name) {
     return 0;
 }
 #pragma cplusplus reset
+
+/* JKRArchive::findPtrResource */
+SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = self->mFiles;
+    u32 i;
+
+    for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+        if (fileEntry->data == resource) {
+            return fileEntry;
+        }
+    }
+    return NULL;
+}
+
+/* JKRArchive::findIdResource */
 SDIFileEntry* fn_8007C674(JKRArchive* self, u16 id) {
     SDIFileEntry* fileEntry;
     u32 i;

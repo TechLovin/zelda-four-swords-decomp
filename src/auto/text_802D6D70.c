@@ -149,7 +149,7 @@ void fn_802D7E34(void* self, s32 index) {
 }
 
 u8 fn_802D7E5C(void* self, u8 index, s32 bit) {
-    return (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80 & (1 << bit)) != 0;
+    return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80) != 0;
 }
 
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {

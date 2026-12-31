@@ -70,6 +70,7 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
+UnkEntry_8002E800* fn_8002E824(UnkTable_8002E800* self, u32 index);
 
 JASBasicInst* fn_8002E428(JASBasicInst* self) {
     self->vtable = lbl_804919BC;

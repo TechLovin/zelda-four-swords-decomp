@@ -49,3 +49,35 @@ void fn_803B950C(UnkStruct_803B950C* self, void* buffer); /* resets a save file 
 void fn_803C24BC(UnkStruct_803CDEE8* self);
 void fn_80403680(UnkStruct_80529DEC* self);
 void fn_80458880(void* self, s32 id, s32 arg2);
+
+void fn_803CDEE8(UnkStruct_803CDEE8* self) {
+    s32 i;
+
+    if (fn_80309C4C(lbl_8053AD30, 1, 1) != 0) {
+        if (self->unk_0x114 != 0) {
+            self->unk_0x114--;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 2, 1) != 0) {
+        if (self->unk_0x114 < 1) {
+            self->unk_0x114++;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 0x100, 1) != 0) {
+        if (self->unk_0x114 == 0) {
+            self->unk_0x080 = 0;
+            lbl_8053AAF8->unk_0xFF = 0;
+            for (i = 0; i < 3; i++) {
+                fn_803B950C(&lbl_8050EC80.mFiles[i], &lbl_8050EC80.mBuffers[i]);
+            }
+            fn_80403680(&lbl_80529DEC);
+            fn_803C24BC(self);
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        } else {
+            self->unk_0x080 = 0;
+            self->unk_0x112 = self->unk_0x110;
+            self->unk_0x110 = 1;
+            fn_80458880(lbl_8053AF80, 0xC, -1);
+        }
+    }
+}

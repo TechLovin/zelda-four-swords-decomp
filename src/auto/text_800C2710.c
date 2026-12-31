@@ -5349,7 +5349,7 @@ extern "C" u8 fn_800DDD80(J3DTevBlock16* block, u32 idx) {
     return block->mTevKColorSel[idx];
 }
 
-void fn_800DDD8C(J3DTevBlock16* block, u32 idx, u8 sel) {
+extern "C" void fn_800DDD8C(J3DTevBlock16* block, u32 idx, u8 sel) {
     block->mTevKAlphaSel[idx] = sel;
 }
 

@@ -53,3 +53,44 @@ u8 fn_8030C2A8(void* self, const Vec3f* pos);
 extern UnkStruct_8053AB10* lbl_8053AB10;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802C9558(UnkActor* self) {
+    switch (self->mState) {
+    case 0: {
+        s32 flag = self->mFlag;
+        if (flag == 0 || fn_802D800C(fn_802D6A9C(), flag)) {
+            fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+            if (fn_8030C2A8(lbl_8053AB10->unk_0x24, &self->mPos) == 1) {
+                if (self->mParams >> 27 != 0) {
+                    self->unkVirtual_0x30(0xFF, 1);
+                }
+                self->mState = 1;
+                self->mTimer = self->mDuration;
+            }
+        }
+        break;
+    }
+    case 1:
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        if (self->mTimer == 0) {
+            self->unk_0x11C = 0;
+        } else {
+            self->mTimer--;
+        }
+        break;
+    case 2: {
+        s32 flag = self->mFlag;
+        if (flag == 0 || fn_802D800C(fn_802D6A9C(), flag)) {
+            fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+            if (fn_8030C2A8(lbl_8053AB10->unk_0x24, &self->mPos) == 1) {
+                if (self->mParams >> 27 != 0) {
+                    self->unkVirtual_0x30(0xFF, 1);
+                }
+            }
+        }
+        break;
+    }
+    }
+}
+#pragma cplusplus reset

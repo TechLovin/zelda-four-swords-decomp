@@ -1,6 +1,20 @@
 /* Functions from 0x80252BAC to 0x80252FC0, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+static inline void Vec3f_Copy(Vec3f *dst, const Vec3f *src) {
+    __vec2x32float__ xy = *(const __vec2x32float__ *)&src->x;
+    f32 z = src->z;
+
+    dst->z = z;
+    *(__vec2x32float__ *)&dst->x = xy;
+}
+
 void fn_80252F40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xD28) = arg1;
 }

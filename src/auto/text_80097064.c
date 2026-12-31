@@ -170,28 +170,12 @@ void fn_800A4870(void) {
 
 }
 
-/* The original is C++: a derived loader's constructor with its base's inlined. */
-#pragma cplusplus on
-class J3DAnmLoaderBase {
-public:
-    void init() { vtable = lbl_80499B10; }
-
-    /* 0x00 */ void* vtable;
-};
-
-class J3DAnmKeyLoaderBase : public J3DAnmLoaderBase {
-public:
-    void init() {
-        J3DAnmLoaderBase::init();
-        vtable = lbl_80499AFC;
-    }
-};
-
-extern "C" J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
-    ((J3DAnmKeyLoaderBase*)self)->init();
+/* constructor, with the base class's inlined */
+J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
+    self->vtable = lbl_80499B10;
+    self->vtable = lbl_80499AFC;
     return self;
 }
-#pragma cplusplus reset
 
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);

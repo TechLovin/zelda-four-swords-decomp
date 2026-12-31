@@ -145,7 +145,8 @@ typedef struct JPABaseEmitter {
     /* 0x0F4 */ u32 mStatus;
     /* 0x0F8 */ u8 unk_0xF8[0x8];
     /* 0x100 */ u32 mTick;
-    /* 0x104 */ u8 unk_0x104[0x4];
+    /* 0x104 */ s16 mWaitTime;
+    /* 0x106 */ u8 unk_0x106[0x2];
     /* 0x108 */ GXColor mPrmClr;
     /* 0x10C */ GXColor mEnvClr;
     /* 0x110 */ u8 unk_0x110;
@@ -758,21 +759,21 @@ void fn_800E74A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
 void fn_800E74F0(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
+    u32 frame = emitter->mTick;
     JPABaseShape* shape = work->mResource->mBaseShape;
     u32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
-    u32 frame = emitter->mTick;
 
-    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, maxFrm < frame ? maxFrm : frame);
+    if (maxFrm < frame) {
+        frame = maxFrm;
+    }
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
 }
 
 void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
-    s32 frame = ptcl->mAge;
+    s32 frame = maxFrm < ptcl->mAge ? maxFrm : ptcl->mAge;
 
-    if (maxFrm < frame) {
-        frame = maxFrm;
-    }
     ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
 }
 

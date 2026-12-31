@@ -267,6 +267,16 @@ u8 fn_800374C8(JASTrack* track, u32 index) {
     return TRUE;
 }
 
+void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
+    MoveParam* param = &track->mMoveParams[index];
+
+    param->mTarget = target;
+    if (time == 0) {
+        param->mCurrent = param->mTarget;
+    }
+    param->mTime = time;
+}
+
 void fn_80037C8C(JASTrack* track, u16 release);
 extern const JASOscillatorData lbl_8045D368;
 void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release) {

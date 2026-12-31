@@ -114,7 +114,13 @@ static inline int getTileAttribute(UnkVec2_80226AE0* pos, int layer) {
     u16 attribute = lbl_8046CB88[getTile(fn_802D6A9C(), *pos, layer)];
 
     if (isLayerRemapped(layer)) {
-        return remapAttribute(attribute);
+        if (attribute == 0) {
+            return 2;
+        }
+        if (attribute == 0x61) {
+            return 0;
+        }
+        return attribute;
     } else if (attribute == 0xE && lbl_8053AAF8->unk_0x7F != 0 &&
                ((fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) ||
                 (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 3 &&

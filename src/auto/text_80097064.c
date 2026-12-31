@@ -1495,6 +1495,16 @@ J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
     return self;
 }
 
+void* fn_800A52C0(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499B10;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }

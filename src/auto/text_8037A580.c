@@ -67,10 +67,6 @@ static inline u8 getState_8053ADC0(void) {
     return lbl_8053ADC0->unk_0x76;
 }
 
-static inline BOOL isState(u8 state, u8 value) {
-    return state == value;
-}
-
 void fn_8037A580(UnkStruct_8053AD68* self) {
     if (self->unk_0x04 != NULL) {
         if (getState_8053ADA0() != 5 && getState_8053ADA0() != 8 && getState_8053ADA0() != 7) {

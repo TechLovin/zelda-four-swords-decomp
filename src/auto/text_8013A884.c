@@ -30,12 +30,12 @@ struct UnkStruct_8053AB10_2C {
 
 struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 pad_0x00[0x2C];
-    /* 0x2C */ UnkStruct_8053AB10_2C* unk_0x2C;
+    /* 0x2C */ UnkStruct_8053AB10_2C* __restrict unk_0x2C;
 };
 
 extern "C" UnkStruct_8053AB10* lbl_8053AB10;
 
-extern "C" void fn_8013A884(const JUTColor* __restrict color) {
-    lbl_8053AB10->unk_0x2C->unk_0x04 = *color;
+extern "C" void fn_8013A884(const JUTColor* color) {
+    lbl_8053AB10->unk_0x2C->unk_0x04.set(color->r, color->g, color->b, color->a);
 }
 #pragma cplusplus reset

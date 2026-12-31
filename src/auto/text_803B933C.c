@@ -17,3 +17,44 @@ typedef struct UnkStruct_803B933C {
 
 void* memset(void* dst, int val, u32 n);
 void* memcpy(void* dst, const void* src, u32 n);
+
+static inline void initEntry(UnkStruct_803B933C* entry) {
+    UnkStruct_803B933C data;
+
+    memset(&data, 0, sizeof(data));
+    data.mFlags |= 0x4;
+    data.mFlags |= 0x40;
+    data.mFlags |= 0x400;
+    data.mFlags |= 0x4000;
+    data.mFlags |= 0x40000;
+    data.mFlags |= 0x400000;
+    data.mFlags |= 0x4000000;
+    data.unk_0x5C = 1;
+    data.unk_0x59 = 50;
+    data.mFlags |= 0x20000000;
+    data.unk_0x68 = 1;
+    data.unk_0x69 = 1;
+    memcpy(entry, &data, sizeof(data));
+}
+
+#pragma exceptions on
+s32 fn_803B933C(void* self, UnkStruct_803B933C* entries, s32 index) {
+    UnkStruct_803B933C* entry = &entries[index];
+    UnkStruct_803B933C data;
+
+    memset(&data, 0, sizeof(data));
+    data.mFlags |= 0x4;
+    data.mFlags |= 0x40;
+    data.mFlags |= 0x400;
+    data.mFlags |= 0x4000;
+    data.mFlags |= 0x40000;
+    data.mFlags |= 0x400000;
+    data.mFlags |= 0x4000000;
+    data.unk_0x5C = 1;
+    data.unk_0x59 = 50;
+    data.mFlags |= 0x20000000;
+    data.unk_0x68 = 1;
+    data.unk_0x69 = 1;
+    memcpy(entry, &data, sizeof(data));
+    return 0;
+}

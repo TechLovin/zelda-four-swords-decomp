@@ -2031,33 +2031,38 @@ void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
 }
 
-void fn_8008A220(u16 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK OSEnableScheduler();
-    s32 PPCMfmsr();
-    M2C_UNK fn_80041E08(void *);
-    M2C_UNK fn_80042F1C(M2C_UNK *, M2C_UNK *, M2C_UNK);
-    M2C_UNK fn_8004323C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_800457E0();
-    extern M2C_UNK lbl_80499390;
-    extern M2C_UNK lbl_804BA1B0;
-    extern s32 lbl_8053A918;
-    extern s32 lbl_8053A91C;
+#pragma cplusplus reset
+
+extern OSMessageQueue lbl_80499390;             /* JUTException::sMessageQueue */
+extern JUTExceptionCallbackObject lbl_804BA1B0; /* exCallbackObject */
+extern u32 lbl_8053A918;                        /* JUTException::msr */
+extern u32 lbl_8053A91C;                        /* JUTException::fpscr */
+
+u32 PPCMfmsr(void);
+s32 OSEnableScheduler(void);
+void fn_80041E08(OSContext* context);                                  /* OSFillFPUContext */
+BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
+void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control);       /* OSProtectRange */
+void fn_800457E0(void);                                                /* OSYieldThread */
+
+/* JUTException::errorHandler */
+void fn_8008A220(u16 error, OSContext* context, u32 dsisr, u32 dar) {
     lbl_8053A918 = PPCMfmsr();
-    lbl_8053A91C = M2C_FIELD(arg1, s32 *, 0x194);
-    fn_80041E08(arg1);
-    OSSetErrorHandler(arg0, 0);
-    if (arg0 == 0xF) {
-        fn_8004323C(0, 0, 0, 3);
-        fn_8004323C(1, 0, 0, 3);
-        fn_8004323C(2, 0, 0, 3);
-        fn_8004323C(3, 0, 0, 3);
+    lbl_8053A91C = context->fpscr;
+    fn_80041E08(context);
+    OSSetErrorHandler(error, NULL);
+    if (error == OS_ERROR_PROTECTION) {
+        fn_8004323C(0, NULL, 0, OS_PROTECT_CONTROL_RDWR);
+        fn_8004323C(1, NULL, 0, OS_PROTECT_CONTROL_RDWR);
+        fn_8004323C(2, NULL, 0, OS_PROTECT_CONTROL_RDWR);
+        fn_8004323C(3, NULL, 0, OS_PROTECT_CONTROL_RDWR);
     }
-    M2C_FIELD(&lbl_804BA1B0, s32 *, 0) = (s32) lbl_8053A904;
-    M2C_FIELD(&lbl_804BA1B0, u16 *, 4) = arg0;
-    M2C_FIELD(&lbl_804BA1B0, void **, 8) = arg1;
-    M2C_FIELD(&lbl_804BA1B0, s32 *, 0xC) = arg2;
-    M2C_FIELD(&lbl_804BA1B0, s32 *, 0x10) = arg3;
-    fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, 1);
+    lbl_804BA1B0.mErrorHandler = lbl_8053A904;
+    lbl_804BA1B0.mError = error;
+    lbl_804BA1B0.mContext = context;
+    lbl_804BA1B0.mDsisr = dsisr;
+    lbl_804BA1B0.mDar = dar;
+    fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, OS_MESSAGE_BLOCK);
     OSEnableScheduler();
     fn_800457E0();
 }
@@ -2071,8 +2076,6 @@ extern "C" void fn_8008A4C4(u32 enableBits) {
         OSSetErrorHandler(16, 0);
     }
 }
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 /* JUTException::showStack */

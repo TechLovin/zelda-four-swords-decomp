@@ -237,6 +237,26 @@ s32 fn_8007B824(JKRAramStreamCommand* command);                                 
 s32 fn_8007B82C(JKRAramStreamCommand* command);                                    // JKRAramStream::writeToAram
 void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                             // JKRAramStream::setTransBuffer
 
+#pragma cplusplus on
+extern "C" JKRDvdFile* fn_8007E904(JKRDvdFile* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mDisposer.vtbl = lbl_80498D60;
+        ((JKRFile*)self)->close();
+        if (&self->mDvdLink != NULL) {
+            fn_80086E44(&self->mDvdLink, 0);
+        }
+        if (self != NULL) {
+            self->mDisposer.vtbl = lbl_80498B90;
+            fn_8007E75C(&self->mDisposer, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 void fn_8007E9A0(JKRDvdFile* self) {
     self->mThis = self;
     fn_80043530(&self->mMutex);

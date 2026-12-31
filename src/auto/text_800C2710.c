@@ -947,7 +947,8 @@ typedef struct J3DAnmTextureSRTKey {
     /* 0x1C */ f32* mScaleData;
     /* 0x20 */ s16* mRotData;
     /* 0x24 */ f32* mTransData;
-    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x28 */ u8 unk_0x28[0x4];
+    /* 0x2C */ u16* mUpdateMaterialID;
     /* 0x30 */ JUTNameTab mUpdateMaterialName;
     /* 0x40 */ u8 unk_0x40[0x4];
     /* 0x44 */ u16 mPostScaleNum;

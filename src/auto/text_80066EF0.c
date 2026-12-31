@@ -9,3 +9,10 @@ typedef struct DestructorChain {
 
 extern DestructorChain* __global_destructor_chain;
 
+void* __register_global_object(void* object, void* destructor, void* registration) {
+    ((DestructorChain*)registration)->next = __global_destructor_chain;
+    ((DestructorChain*)registration)->destructor = destructor;
+    ((DestructorChain*)registration)->object = object;
+    __global_destructor_chain = (DestructorChain*)registration;
+    return object;
+}

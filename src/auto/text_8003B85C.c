@@ -108,6 +108,14 @@ void* fn_8003B9C0(void** self, s16 flag) {
     return self;
 }
 
+JAUDynamicSeqDataMgr* fn_8003BA54(JAUDynamicSeqDataMgr* self) {
+    fn_80086F44(&self->mBlocks.mFreeBlocks);
+    fn_80086F44(&self->mBlocks.mLoadingBlocks);
+    fn_80086F44(&self->mBlocks.mLoadedBlocks);
+    self->unk_0x24 = NULL;
+    return self;
+}
+
 void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }

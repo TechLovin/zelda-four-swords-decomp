@@ -16,13 +16,6 @@ struct JUTVideo {
     /* 0x04 */ GXRenderModeObj* mRenderObj;
 };
 
-static inline void setTVec3f(const f32* src, f32* dst) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)src;
-    f32 z = src[2];
-    *(__vec2x32float__*)dst = xy;
-    dst[2] = z;
-}
-
 struct TVec3f {
     TVec3f(f32 x_, f32 y_, f32 z_) {
         x = x_;

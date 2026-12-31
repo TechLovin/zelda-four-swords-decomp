@@ -10,9 +10,9 @@ typedef struct UnkPos {
 } UnkPos;
 
 u16 fn_8022461C(UnkPos* pos, s32 layer);
-s32 fn_802265DC(UnkPos* pos, s32 layer, s32 arg2);
+u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
 
-s32 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
+u8 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
     s32 type = fn_8022461C(pos, layer);
 
     if (type == 3 || type == 14 || type == 2) {

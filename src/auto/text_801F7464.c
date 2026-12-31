@@ -44,21 +44,20 @@ static inline s32 UnkObjectList_findOther(UnkObjectList* list, s32 arg1, s32 arg
     return result;
 }
 
+#pragma cplusplus on
+class UnkObjectManager {
+public:
+    s32 getCount() const { return mCount; }
+    UnkObject* get(s32 index) const { return mObjects[index]; }
+
+    /* 0x0000 */ u8 unk_0x0[0x8];
+    /* 0x0008 */ UnkObject* mObjects[0x400];
+    /* 0x1008 */ s32 mCount;
+};
+#pragma cplusplus reset
+
 #pragma exceptions on
-#pragma optimize_for_size on
+#pragma use_lmw_stmw on
 s32 fn_801F7464(UnkObjectList* list, s32 arg1, s32 arg2) {
-    s32 count = UnkObjectList_getCount(list);
-    s32 result = -1;
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        UnkObject* object = UnkObjectList_get(list, i);
-
-        if (object != NULL && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && arg2 != object->unk_0x198 &&
-            fn_801CC960(object)) {
-            result = UnkObjectList_get(list, i)->unk_0x198;
-            break;
-        }
-    }
-    return result;
+    return UnkObjectList_findOther(list, arg1, arg2);
 }

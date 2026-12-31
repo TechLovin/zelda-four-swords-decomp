@@ -410,3 +410,11 @@ void fn_800232F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800232F8(UnkStruct_800232F8* self, UnkClass_800232F8* arg1) {
+    fn_8002334C(self);
+    self->unk_0xC = arg1;
+    self->unk_0xC->unkVirtual_0x14(self);
+}
+#pragma cplusplus reset
+

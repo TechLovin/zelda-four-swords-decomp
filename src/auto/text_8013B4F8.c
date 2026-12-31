@@ -15,3 +15,8 @@ typedef struct UnkStruct_8013B4F8 {
 void fn_8013D5D4(void*);
 void fn_800C1EA4(void*);
 
+void fn_8013B4F8(UnkStruct_8013B4F8* self) {
+    fn_8013D5D4(self->unk_0x28);
+    fn_800C1EA4(self->unk_0x8);
+    fn_800C1EA4(self->unk_0xC);
+}

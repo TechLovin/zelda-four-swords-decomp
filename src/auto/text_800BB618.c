@@ -274,6 +274,25 @@ extern void* lbl_8053A9D8;  /* J3DShape::sOldVcdVatCmd */
 void fn_800BCB84(J3DShapePacket* self); /* J3DShapePacket::drawFast */
 void fn_800BD36C(void* shape);          /* J3DShape::loadPreDrawSetting */
 
+/* J3DPacket::J3DPacket */
+static inline J3DDrawPacket* J3DPacket_ct(J3DDrawPacket* self) {
+    self->vtbl = lbl_8049A414;
+    self->mpNextPacket = NULL;
+    self->mpFirstChild = NULL;
+    self->mpUserData = NULL;
+    return self;
+}
+
+/* J3DDrawPacket::J3DDrawPacket */
+static inline J3DDrawPacket* J3DDrawPacket_ct(J3DDrawPacket* self) {
+    J3DPacket_ct(self);
+    self->vtbl = lbl_8049A400;
+    self->mFlags = 0;
+    self->mpDisplayListObj = NULL;
+    self->mpTexMtxObj = NULL;
+    return self;
+}
+
 void dtor_80084580(void* ptr); /* operator delete */
 
 extern const f32 lbl_8053BB80; /* 0.0f */

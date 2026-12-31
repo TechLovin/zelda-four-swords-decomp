@@ -13,14 +13,6 @@ struct Vec2f {
 };
 
 struct UnkBox {
-    UnkBox() {}
-    UnkBox(f32 left_, f32 top_, f32 right_, f32 bottom_) {
-        left = left_;
-        top = top_;
-        right = right_;
-        bottom = bottom_;
-    }
-
     void move(f32 x, f32 y) {
         left += x;
         top += y;

@@ -183,6 +183,38 @@ struct TPushCurrentHeap {
 /* JAUSection::newCopy */
 extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 alignment);
 
+class JAISoundInfo {
+public:
+    /* 0x08 */ virtual s32 getSoundType(JAISoundID id) = 0;
+    /* 0x0C */ virtual s32 getCategory(JAISoundID id) = 0;
+};
+
+struct JAUSeqCollection {
+    /* 0x0 */ u16 mNumGroups;
+    /* 0x4 */ const u32* mGroupOffsets;
+    /* 0x8 */ const void* mData;
+    /* 0xC */ u32 mSize;
+}; // size 0x10
+
+struct JAUSeqDataMgr_SeqCollection {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ JAUSeqCollection mCollection;
+    /* 0x14 */ JAISeqDataUser* mUser;
+}; // size 0x18
+
+extern "C" {
+extern JAISoundInfo* lbl_8053A28C; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+
+void* memcpy(void* dst, const void* src, u32 n);
+u32 fn_80029050(void* archive, s32 resourceId);
+void fn_8003B85C(JAUSeqCollection* self, const void* data); /* JAUSeqCollection::init */
+JAUSeqDataMgr_SeqCollection* fn_8003B8AC(JAUSeqDataMgr_SeqCollection* self);
+bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
+/* JKRDvdRipper::loadToMainRAM */
+void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize);
+}
+
 /* JAUSection::newStaticSeqDataBlock_ */
 extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size);
 

@@ -213,6 +213,25 @@ s32 fn_800C6E48(void) {
     return 12;
 }
 
+J3DAnmTextureSRTKey* fn_800C6E50(J3DAnmTextureSRTKey* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A9BC;
+        if (&self->mPostUpdateMaterialName != NULL) {
+            self->mPostUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_8049AA08;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C7034(void) {
     return 0;
 }

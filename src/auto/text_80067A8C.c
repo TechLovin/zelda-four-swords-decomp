@@ -33,3 +33,7 @@ void fn_80070618(void) {
 
 }
 
+void fn_8007061C(void) {
+
+}
+

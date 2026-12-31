@@ -19,3 +19,11 @@ void fn_80131EE4(JSUPtrList* self) {
     self->mTail = NULL;
     self->mLength = 0;
 }
+
+void fn_80131EF8(JSUPtrList* self);
+void fn_80131EF8(JSUPtrList* self) {
+    self->mHead = NULL;
+    self->mTail = NULL;
+    self->mLength = 0;
+}
+

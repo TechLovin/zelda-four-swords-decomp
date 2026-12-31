@@ -97,6 +97,7 @@ extern void OSInitThreadQueue(OSThreadQueue* queue);
 extern void fn_80043568(OSMutex* mutex);       // OSLockMutex
 extern OSThread* fn_80045214(void);            // OSGetCurrentThread
 extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
+extern void fn_80045538(OSThread* thread, s32 priority); // __OSPromoteThread
 extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
 extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
 

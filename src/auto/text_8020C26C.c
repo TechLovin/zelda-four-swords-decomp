@@ -44,12 +44,23 @@ static inline u8 UnkStruct_804CB8B0_check(UnkStruct_804CB8B0* self, s32 layer, U
     return fn_8020D6AC(&self->mLists[self->unk_0x1], layer, pos, id, excludeIds);
 }
 
-u8 fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos) {
+static inline BOOL UnkActor_8020C26C_isBlocked(UnkActor_8020C26C* self, s32 layer, UnkPos* pos,
+                                               const u32* excludeIds) {
+    return fn_802265DC(pos, layer, 0) ||
+           UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, excludeIds);
+}
+
+BOOL fn_8020C26C(UnkActor_8020C26C* self, s32 layer, UnkPos* pos) {
     const u32* excludeIds = NULL;
+    BOOL result;
 
     if (self->unk_0x230 & 7) {
         excludeIds = lbl_8053F9E0;
     }
-    return fn_802265DC(pos, layer, 0) ||
-           UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, excludeIds);
+    result = TRUE;
+    if (!fn_802265DC(pos, layer, 0) &&
+        !UnkStruct_804CB8B0_check(fn_8020D58C(), layer, pos, self->unk_0x198, excludeIds)) {
+        result = FALSE;
+    }
+    return result;
 }

@@ -55,3 +55,16 @@ u8 fn_801CC960(UnkObject* object) {
     return result;
 }
 
+u8 fn_801CC9B0(UnkObject* object) {
+    u8 result = FALSE;
+
+    if (object->unk_0x1A0 == 'RUPY') {
+        s32 type = getRupeeType(object);
+
+        if (type >= 0) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+

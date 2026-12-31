@@ -168,6 +168,9 @@ struct JUTTexture {
 
     void* operator new(u32 size) { return fn_80084370(size); }
 
+    s32 getWidth() const { return mTexInfo->width; }
+    s32 getHeight() const { return mTexInfo->height; }
+
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
     /* 0x24 */ void* mTexData;

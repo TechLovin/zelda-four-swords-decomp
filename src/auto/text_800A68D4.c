@@ -242,6 +242,8 @@ struct JUTPalette {
 typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();
 
+    u16 getIndex() const { return mIndex; }
+
     u32 getTexGenNum() const { return mTexGenNum; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }
 
@@ -3529,12 +3531,11 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
             self->mAnmPointer->mTextureSRTIndex[i] = 0xFFFF;
         }
         if (anm != NULL) {
-            u16 index = self->mIndex;
             u16 materialNum = anm->getUpdateMaterialNum();
+            u16 index = self->mIndex;
             for (u16 i = 0; i < materialNum; i++) {
-                if (index == anm->getUpdateMaterialID(i)) {
-                    u8 texMtxID = anm->getUpdateTexMtxID(i);
-                    self->mAnmPointer->mTextureSRTIndex[texMtxID] = i;
+                if (index == anm->mUpdateMaterialID[i]) {
+                    self->mAnmPointer->mTextureSRTIndex[anm->getUpdateTexMtxID(i)] = i;
                 }
             }
         }
@@ -3766,8 +3767,11 @@ extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no
 extern "C" J2DIndTevStage fn_800B1520(J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DIndTevStage defaultStage;
 
-    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
-        return J2DIndTevStage(factory->mpIndInitData[idx].mIndTevStage[no]);
+    if (factory->mpIndInitData != 0) {
+        J2DIndInitData* indInitData = &factory->mpIndInitData[idx];
+        if (indInitData->mEnabled == 1) {
+            return J2DIndTevStage(indInitData->mIndTevStage[no]);
+        }
     }
     return defaultStage;
 }
@@ -4644,6 +4648,29 @@ extern "C" void fn_800B5CFC(J2DTexMtx* self) {
     } else if (self->mTexMtxDCC == 1) {
         fn_800B5EF4(self, &self->mTexSRT, self->mTexMtx);
     }
+}
+
+extern "C" f64 fn_8006FCD4(f64 x); /* cos */
+extern "C" f64 fn_8007023C(f64 x); /* sin */
+extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]) {
+    f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
+
+    mtx[0][0] = info->mScaleX * (f32)fn_8006FCD4(angle);
+    mtx[0][1] = info->mScaleY * (f32)fn_8007023C(angle);
+    mtx[0][2] = 0.0f;
+    mtx[0][3] = (info->mTranslationX - 0.5f) * (f32)fn_8006FCD4(angle) -
+                (info->mTranslationY - 0.5f + info->mScaleY) * (f32)fn_8007023C(angle) + 0.5f;
+
+    mtx[1][0] = -info->mScaleX * (f32)fn_8007023C(angle);
+    mtx[1][1] = info->mScaleY * (f32)fn_8006FCD4(angle);
+    mtx[1][2] = 0.0f;
+    mtx[1][3] = -(info->mTranslationX - 0.5f) * (f32)fn_8007023C(angle) -
+                (info->mTranslationY - 0.5f + info->mScaleY) * (f32)fn_8006FCD4(angle) + 0.5f;
+
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
+    mtx[2][2] = 1.0f;
+    mtx[2][3] = 0.0f;
 }
 
 extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage) {

@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 typedef struct UnkActor {
     /* 0x0000 */ u8 unk_0x0[0x3FD];
     /* 0x03FD */ u8 unk_0x3FD;

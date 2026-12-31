@@ -34,9 +34,9 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053CE00;
 
-f32 fn_802F5E9C(void* self, Vec3f* pos);
+f32 fn_802F5E9C(void* self, const Vec3f* pos);
 
-u8 fn_8013CB44(UnkEmitter* emitter, Vec3f* pos, s32 layer, s32 priority, u8 checkHeight) {
+u8 fn_8013CB44(JPABaseEmitter* emitter, Vec3f* pos, s32 layer, s32 priority, u8 checkHeight) {
     BOOL result = FALSE;
 
     if (emitter != NULL) {
@@ -55,12 +55,10 @@ u8 fn_8013CB44(UnkEmitter* emitter, Vec3f* pos, s32 layer, s32 priority, u8 chec
         x = pos->x;
         y = pos->y + offset;
         z = pos->z + offset;
-        height = fn_802F5E9C(lbl_8053AB10->unk_0x20, pos) - pos->z;
-        emitter->mPos.x = x;
-        emitter->mPos.y = y;
-        z += height;
-        emitter->mPos.z = z;
+        height = fn_802F5E9C(lbl_8053AB10->unk_0x20, pos);
         result = TRUE;
+        z += height - pos->z;
+        JPABaseEmitter_setGlobalTranslation(emitter, x, y, z);
     }
     return result;
 }

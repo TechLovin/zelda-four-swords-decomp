@@ -21,6 +21,26 @@ typedef struct UnkActor {
     /* 0x124D */ u8 unk_0x124D;
 } UnkActor;
 
+extern const f32 lbl_80540360;
+void fn_802848F0(UnkActor* self) {
+    self->unk_0x124D = 1;
+    self->unk_0xCE8 = 0;
+    self->unk_0x458 = 0;
+    if (self->unk_0x43F == 0) {
+        self->unk_0x10 = lbl_80540360;
+    }
+    if (self->unk_0x1248 == 0x4A) {
+        self->unk_0x3FD = 1;
+    } else if (self->unk_0x1248 == 0x4B) {
+        self->unk_0x3FD = 2;
+    } else if (self->unk_0x1248 == 0xB) {
+        self->unk_0x3FD = 3;
+    } else {
+        self->unk_0x3FD = 0;
+    }
+    self->unk_0x3FE = 0;
+}
+
 void fn_8028496C(UnkActor* self) {
     self->unk_0xDA4 = -1;
 }

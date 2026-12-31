@@ -400,9 +400,10 @@ JKRAramBlock* fn_8007AD54(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap*
 }
 
 JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap) {
+    JKRAramBlock* block;
     u32 address = self->mAddress + self->mSize + self->mFreeSize - size;
-    JKRAramBlock* block = (JKRAramBlock*)fn_8008440C(sizeof(JKRAramBlock), heap->mHeap, 0);
 
+    block = (JKRAramBlock*)fn_8008440C(sizeof(JKRAramBlock), heap->mHeap, 0);
     if (block != NULL) {
         block = fn_8007AC2C(block, address, size, 0, groupID, TRUE);
     }

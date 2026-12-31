@@ -38,3 +38,8 @@ u16 fn_800399B4(JASTrackPort* port, u32 index) {
     return port->mValues[index];
 }
 
+u16 fn_800399D8(JASTrackPort* port, u32 index) {
+    port->unk_0x02 &= ~(1 << index);
+    return port->mValues[index];
+}
+

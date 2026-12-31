@@ -1,6 +1,80 @@
 /* Functions from 0x800E6540 to 0x800F39EC, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
+/* JSystem's JParticle code, written in C: the class layouts below are its members. */
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct TVec3f {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+} TVec3f; // size 0xC
+
+typedef struct JPANode JPANode;
+typedef struct JPAResource JPAResource;
+typedef struct JPAResourceManager JPAResourceManager;
+
+typedef struct JPAList {
+    /* 0x00 */ JPANode* mFirst;
+    /* 0x04 */ JPANode* mLast;
+    /* 0x08 */ u32 mNum;
+} JPAList; // size 0xC
+
+typedef struct JPAEmitterManager {
+    /* 0x00 */ JSUPtrList* mUseLists; /* one per group */
+    /* 0x04 */ JSUPtrList mFreeList;
+    /* 0x10 */ JPAList mPtclFreeList;
+    /* 0x1C */ JPAResourceManager** mResMgrs;
+    /* 0x20 */ void* mWorkData;
+} JPAEmitterManager;
+
+typedef struct JPABaseEmitter {
+    /* 0x000 */ u8 unk_0x0[0x58];
+    /* 0x058 */ JSUPtrLink mLink;
+    /* 0x068 */ u8 unk_0x68[0x3C];
+    /* 0x0A4 */ TVec3f mGlobalTrans;
+    /* 0x0B0 */ u8 unk_0xB0[0x14];
+    /* 0x0C4 */ u32 mRandomSeed;
+    /* 0x0C8 */ JPAList mAlivePtclBase;
+    /* 0x0D4 */ JPAList mAlivePtclChild;
+    /* 0x0E0 */ JPAList* mPtclFreeList;
+    /* 0x0E4 */ JPAEmitterManager* mManager;
+    /* 0x0E8 */ JPAResource* mResource;
+    /* 0x0EC */ void* mEmitterCallBack;
+    /* 0x0F0 */ void* mParticleCallBack;
+    /* 0x0F4 */ u8 unk_0xF4[0x1E];
+    /* 0x112 */ u8 mGroupID;
+    /* 0x113 */ u8 mResMgrID;
+} JPABaseEmitter; // size 0x114
+
+void dtor_80084580(void* ptr);
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
+void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
+void fn_80086F44(JSUPtrList* self);
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+void fn_800EB250(JPABaseEmitter* self, JPAEmitterManager* manager, JPAResource* resource);
+JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex);
+
+static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
 void fn_800E77A0(void) {
 
 }

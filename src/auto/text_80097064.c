@@ -609,6 +609,13 @@ extern "C" void fn_8009A830(J2DPicture* self, f32 x, f32 y, u8 index, bool mirro
 extern "C" void fn_8009A8C8(J2DPicture* self, f32 x, f32 y, bool mirrorX, bool mirrorY, bool rotate90) {
     self->draw(x, y, 0, mirrorX, mirrorY, rotate90);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009A908(J2DPicture* self, f32 x, f32 y, f32 width, f32 height, f32 texX, f32 texY, f32 texWidth, f32 texHeight) {
+    self->drawOut(TBox2(x, y, x + width, y + height), TBox2(texX, texY, texX + texWidth, texY + texHeight));
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -635,6 +642,21 @@ extern "C" J2DPane* fn_8009D50C(J2DScreen* self, u64 tag) {
         return 0;
     }
     return fn_800961C8(self, tag);
+}
+
+extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* stream, u32 flags) {
+    s32 position = stream->getPosition();
+    stream->skip(4);
+    s32 end = stream->readS32();
+    stream->skip(4);
+    s32 offset = stream->readS32();
+    stream->seekPos(position + offset, 0);
+    s32 size = end - offset;
+    char* buffer = (flags & 0x1F0000) ? (char*)fn_80084478(size) : (char*)fn_800844C4(size, -4);
+    if (buffer != 0) {
+        fn_80086AF8(stream, buffer, size);
+    }
+    return (J2DResReference*)buffer;
 }
 
 #pragma cplusplus reset

@@ -325,6 +325,11 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+void fn_8042E1E4(UnkStruct_8042E1E4* self, u16 arg1) {
+    self->unk_0x1C = arg1;
+    self->unk_0x20 = 0;
+}
+
 s32 fn_8042E1F4(void) {
     extern s32 lbl_8053AA48;
     return lbl_8053AA48;

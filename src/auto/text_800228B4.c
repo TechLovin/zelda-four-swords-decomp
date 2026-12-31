@@ -380,13 +380,12 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
-    u32 end;
+    u32 size = region.mSize;
     u32 addr = region.mAddr;
     u8 found = false;
 
-    end = addr + region.mSize;
     for (s32 i = 0; i < 16; i++) {
-        switch (releaseCategorySeqDataEnd(&self->mCategories[i], addr, end)) {
+        switch (releaseCategorySeqData(&self->mCategories[i], addr, size)) {
             case 0:
                 return 0;
             case 1:

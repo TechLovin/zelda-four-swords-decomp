@@ -13,3 +13,7 @@ void fn_8019CEBC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x28C) = arg1;
 }
 
+void fn_8019CEC4(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x2F8) = arg1;
+}
+

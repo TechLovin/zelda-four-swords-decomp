@@ -291,7 +291,7 @@ void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
 }
 
 #pragma cplusplus on
-s32 fn_80085F0C(void *arg0, s32 arg1) {
+s32 fn_80085F0C(JKRUnitHeap* arg0, s32 arg1) {
     s32 var_ctr;
     s32 var_ctr_2;
     s32 var_r6;

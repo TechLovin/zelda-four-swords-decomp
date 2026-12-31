@@ -15,3 +15,10 @@ typedef struct UnkStruct_803944C8 {
 } UnkStruct_803944C8;
 
 extern UnkStruct_8053AD78* lbl_8053AD78;
+
+void fn_803944C8(UnkStruct_803944C8* self, s32 arg1, u8 arg2, u8 arg3) {
+    self->unk_0x3B1 = 1;
+    lbl_8053AD78->unk_0x48 = arg1;
+    lbl_8053AD78->unk_0xEA = arg2;
+    lbl_8053AD78->unk_0xEB = arg3;
+}

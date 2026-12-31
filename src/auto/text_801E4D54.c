@@ -18,3 +18,9 @@ void fn_801E4D54(UnkStruct_801E4D54* self) {
     self->unk_0x5CE = 0;
     self->unk_0x4BC = lbl_8053F578;
 }
+
+void fn_801E4D74(UnkStruct_801E4D54* self) {
+    self->unk_0x5CE = 50;
+    self->unk_0x4BC = lbl_8053F57C;
+}
+

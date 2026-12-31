@@ -32,3 +32,41 @@ extern const f32 lbl_80542BCC; // 2.76923f
 extern const f32 lbl_80542BD0;
 
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
+
+void fn_80364F60(UnkActor* self) {
+    s32 prevFrame;
+    s32 frame;
+
+    if (self->mState == 5) {
+        return;
+    }
+
+    prevFrame = self->mFrame;
+    if (self->mFrameTimer == 0) {
+        self->mFrameIndex++;
+        if (self->mFrameDurations[self->mFrameIndex] < 0) {
+            self->mFrameIndex = 0;
+        }
+        self->mFrameTimer = self->mFrameDurations[self->mFrameIndex];
+        self->mFrame = self->mFrames[self->mFrameIndex];
+    }
+
+    frame = self->mFrame;
+    if (prevFrame != frame && self->mState >= 4 && self->mState <= 7 && frame == 0) {
+        self->mFrameTimer += fn_801CD664(5) * 6;
+    }
+
+    if (self->mState == 0x1D || self->mState == 0x1E) {
+        if (self->mFrameIndex == 2) {
+            if (self->mFrameTimer == 12) {
+                self->mVelocity.z = lbl_80542BCC;
+            } else {
+                self->mVelocity.z -= lbl_80542BD0;
+            }
+            self->mPos.z += self->mVelocity.z;
+        } else {
+            self->mPos.z = lbl_80542B0C;
+            self->mVelocity.z = lbl_80542B0C;
+        }
+    }
+}

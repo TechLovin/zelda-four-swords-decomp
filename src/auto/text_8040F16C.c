@@ -63,13 +63,6 @@ extern const f32 lbl_80543984; /* 250.0f */
 static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
-
-/* Quadratic ease-in from start to start + change. */
-static inline f32 easeIn(f32 time, f32 start, f32 change, f32 duration) {
-    time /= duration;
-    change = change * time * time;
-    return start + change;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

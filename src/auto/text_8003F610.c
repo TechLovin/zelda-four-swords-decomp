@@ -869,7 +869,11 @@ typedef struct GXData {
     /* 0x0D8 */ u32 suTs1[8];
     /* 0x0F8 */ u8 unk_0x0F8[0x1DC - 0xF8];
     /* 0x1DC */ u32 bpMask;
-    /* 0x1E0 */ u8 unk_0x1E0[0x204 - 0x1E0];
+    /* 0x1E0 */ u32 cpDispSrc;
+    /* 0x1E4 */ u32 cpDispSize;
+    /* 0x1E8 */ u32 cpDispStride;
+    /* 0x1EC */ u32 cpDisp;
+    /* 0x1F0 */ u8 unk_0x1F0[0x204 - 0x1F0];
     /* 0x204 */ u32 genMode;
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
@@ -5433,12 +5437,7 @@ void fn_8005BE80(s32 func, u8 threshold) {
 }
 
 void fn_8005BE94(s32 mode) {
-    u32 reg;
-
-    reg = 0;
-    reg = __rlwimi(reg, mode, 0, 30, 31);
-    reg = __rlwimi(reg, 1, 2, 29, 29);
-    GX_SET_PE_REG(4, reg);
+    GX_SET_PE_REG(4, __rlwimi(__rlwimi(0, mode, 0, 30, 31), 1, 2, 29, 29));
 }
 
 void fn_8005BEB4(u8 updateEnable) {

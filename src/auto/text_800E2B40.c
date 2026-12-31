@@ -190,6 +190,59 @@ extern Mtx33* lbl_80539E24; /* J3DMtxBuffer::sNoUseNrmMtxPtr */
 
 void* fn_80084478(u32 size);                /* operator new[] */
 void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
+typedef struct OSThread OSThread;
+typedef struct OSContext OSContext;
+typedef struct OSAlarm OSAlarm;
+typedef void (*OSAlarmHandler)(OSAlarm* alarm, OSContext* context);
+
+struct OSAlarm {
+    /* 0x00 */ OSAlarmHandler handler;
+    /* 0x04 */ u32 tag;
+    /* 0x08 */ s64 fire;
+    /* 0x10 */ OSAlarm* prev;
+    /* 0x14 */ OSAlarm* next;
+    /* 0x18 */ s64 period;
+    /* 0x20 */ s64 start;
+}; // size 0x28
+
+typedef struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} GXColor; // size 0x4
+
+typedef struct GXTexObj {
+    /* 0x00 */ u32 dummy[8];
+} GXTexObj; // size 0x20
+
+typedef struct JSUPtrList JSUPtrList;
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+}; // size 0xC
+
+typedef struct JFWAlarm {
+    /* 0x00 */ OSAlarm mAlarm;
+    /* 0x28 */ OSThread* mThread;
+    /* 0x2C */ JSUPtrLink mLink;
+} JFWAlarm;
+
+typedef struct JFWDisplay {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ void* unk_0x04;
+    /* 0x08 */ GXColor mClearColor;
+} JFWDisplay; /* only the start is known */
+
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);

@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct J3DFrameCtrl {
     /* 0x00 */ void* vtable;
@@ -37,3 +38,17 @@ static inline void UnkObject_8013394C_release(UnkObject_8013394C* self) {
     }
 }
 
+UnkObject_8013394C* fn_8013394C(UnkObject_8013394C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049ED30;
+        UnkObject_8013394C_release(self);
+        if (&self->mAnimPlayer != NULL && &self->mAnimPlayer.mFrameCtrl != NULL) {
+            self->mAnimPlayer.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -24,3 +24,14 @@ static inline u8 hasTarget(UnkPlayer* player) {
     }
     return FALSE;
 }
+
+u8 fn_8025FF70(UnkPlayer* player) {
+    if (!hasTarget(player)) {
+        return FALSE;
+    }
+    fn_80251AEC(player, 0);
+    player->unk_0xD64 = 0;
+    player->unk_0xD70 = -1;
+    player->unk_0xD6C = 'NULL';
+    return TRUE;
+}

@@ -12,3 +12,6 @@ typedef struct UnkStruct_8013B3CC {
 // The matrix is only passed through: fn_8030DD20 concatenates it with its object's own (+0x74).
 extern void fn_8030DD20(void* self, f32 (*mtx)[4]);
 
+void fn_8013B3CC(UnkStruct_8013B3CC* self, f32 (*mtx)[4]) {
+    fn_8030DD20(self->unk_0x24, mtx);
+}

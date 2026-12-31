@@ -13,3 +13,25 @@ typedef struct UnkActor_801A961C {
 
 void fn_801A96B4(UnkActor_801A961C* self);
 void fn_801A9CF4(UnkActor_801A961C* self);
+
+void fn_801A961C(UnkActor_801A961C* self) {
+    s32 i;
+
+    switch (self->unk_0x258) {
+        case 0:
+        case 5:
+            fn_801A96B4(self);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            fn_801A9CF4(self);
+            break;
+    }
+    for (i = 0; i < 3; i++) {
+        if (self->unk_0x234[i] > 0) {
+            self->unk_0x234[i]--;
+        }
+    }
+}

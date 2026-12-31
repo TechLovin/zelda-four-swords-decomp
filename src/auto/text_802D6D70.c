@@ -136,6 +136,10 @@ u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }
 
+u8 fn_802D7E1C(void* self, s32 index) {
+    return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index];
+}
+
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
     if (lbl_8053AAF8->unk_0x7F == 1) {
         arg0->unk_0xC4 = 36000;

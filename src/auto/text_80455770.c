@@ -62,7 +62,8 @@ struct UnkClass_80455770 {
         mEntries[i].mSize = size;
         mEntries[i].mPosX = pos.x - mEntries[i].mSize * lbl_80543E64;
         mEntries[i].mPosY = pos.y - mEntries[i].mSize * lbl_80543E64;
-        mEntries[i].mColor.set(color.r, color.g, color.b, color.a);
+        JUTColor* entryColor = &mEntries[i].mColor;
+        entryColor->set(color.r, color.g, color.b, color.a);
     }
 
     /* 0x00 */ u8 unk_0x00[0x30];

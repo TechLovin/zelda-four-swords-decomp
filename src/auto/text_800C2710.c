@@ -781,6 +781,10 @@ J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
     return &block->mNBTScale;
 }
 
+void fn_800DEED0(J3DTexGenBlockBasic* block, const u32* texGenNum) {
+    block->mTexGenNum = *texGenNum;
+}
+
 void fn_800DF004(void) {
 
 }
@@ -806,6 +810,11 @@ extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
 extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mAmbColor[idx] = *color;
 }
+
+u32 fn_800DF3CC(J3DColorBlockLightOff* block) {
+    return block->mMatColorOffset;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

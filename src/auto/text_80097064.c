@@ -552,8 +552,8 @@ public:
     /* 0x24 */ virtual void unkVirtual_0x24();
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();
-    /* 0x30 */ virtual void unkVirtual_0x30();
-    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x30 */ virtual s32 getCellWidth() const;
+    /* 0x34 */ virtual s32 getCellHeight() const;
     /* 0x38 */ virtual void unkVirtual_0x38();
     /* 0x3C */ virtual ResFONT* getResFont();
 };

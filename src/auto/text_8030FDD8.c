@@ -20,7 +20,7 @@ typedef struct UnkActor_8030FDD8 {
     /* 0x19C */ u8 pad_0x19C[0x9C];
     /* 0x238 */ s32 unk_0x238;
     /* 0x23C */ u8 pad_0x23C[0x4];
-    /* 0x240 */ u32 unk_0x240; /* sprite index */
+    /* 0x240 */ s32 unk_0x240; /* sprite index */
     /* 0x244 */ u8 pad_0x244[0x44];
     /* 0x288 */ u8 unk_0x288;
 } UnkActor_8030FDD8;
@@ -44,7 +44,7 @@ void fn_8030FDD8(UnkActor_8030FDD8* self) {
         fn_801F06F0(self, lbl_80471420, self->unk_0x240 + 0x12C, lbl_8054177C, lbl_8054177C, NULL, 0);
         fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x240 + 0x12C, 0, 0, -1);
     } else {
-        fn_801F06F0(self, lbl_80471420, getSpriteIndex(self), lbl_8054177C, lbl_8054177C, NULL, 0);
-        fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, getSpriteIndex(self), 0, 0, -1);
+        fn_801F06F0(self, lbl_80471420, self->unk_0x238 * 2 + self->unk_0x240 + 0xEC, lbl_8054177C, lbl_8054177C, NULL, 0);
+        fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x238 * 2 + self->unk_0x240 + 0xEC, 0, 0, -1);
     }
 }

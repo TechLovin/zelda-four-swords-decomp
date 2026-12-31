@@ -26,13 +26,48 @@ typedef struct AnimPlayer {
     /* 0x00 */ u8 unk_0x00[0x38];
 } AnimPlayer; // size 0x38
 
-typedef struct UnkActorVtbl_801BB1AC {
-    /* 0x00 */ u8 unk_0x00[0xA4];
-    /* 0xA4 */ void (*unk_0xA4)(UnkActor_801BB1AC* self);
-} UnkActorVtbl_801BB1AC;
-
 struct UnkActor_801BB1AC {
-    /* 0x000 */ UnkActorVtbl_801BB1AC* vtbl;
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x94 */ virtual void unkVirtual_0x94();
+    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+
     /* 0x004 */ u8 unk_0x004[0x54 - 0x4];
     /* 0x054 */ Vec3f unk_0x54;
     /* 0x060 */ Rect unk_0x60;

@@ -13,3 +13,10 @@ void fn_803E3C80(UnkStruct_803E3C80* self) {
     self->unk_0x1D8 = self->unk_0x1D4;
     self->unk_0x1D4 = 7;
 }
+
+void fn_803E3C94(UnkStruct_803E3C80* self) {
+    self->unk_0x254 = 0;
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 6;
+}
+

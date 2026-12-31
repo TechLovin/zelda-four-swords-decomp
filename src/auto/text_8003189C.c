@@ -119,7 +119,14 @@ extern "C" void fn_8003189C(u32 blockSize, u32 channelMax) {
 }
 
 extern "C" bool fn_80031C9C(JASAramStream* self, bool pause) {
-    if (!fn_80042F1C(&self->mCommandQueue, (OSMessage)(pause ? 2 : 3), 0)) {
+    OSMessage message;
+
+    if (pause) {
+        message = (OSMessage)2;
+    } else {
+        message = (OSMessage)3;
+    }
+    if (!fn_80042F1C(&self->mCommandQueue, message, 0)) {
         return false;
     }
     return true;

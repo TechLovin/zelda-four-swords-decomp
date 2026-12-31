@@ -78,9 +78,6 @@ typedef struct SinCosEntry {
 
 extern JASLfo lbl_8052E318;        // JASLfo::sFreeRunLfo
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
-extern const f32 lbl_8053B138;     // 0.0f
-extern const f32 lbl_8053B13C;     // 1.0f
-extern const f32 lbl_8053B148;     // 1.0f / 72.0f
 
 typedef void (*DSPCallback)(void);
 

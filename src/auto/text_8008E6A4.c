@@ -399,9 +399,7 @@ JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
 #pragma use_lmw_stmw reset
 
 void fn_80093108(void) {
-    if (lbl_8053A998 != NULL) {
-        JUTXfb_delete(lbl_8053A998);
-    }
+    JUTXfb_delete(lbl_8053A998);
     lbl_8053A998 = NULL;
 }
 

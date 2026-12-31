@@ -627,6 +627,10 @@ s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
     return error;
 }
 
+void fn_800BC670(J3DDrawPacket* self) {
+    fn_800BC2DC(self->mpDisplayListObj);
+}
+
 extern u8 lbl_8049A3EC[]; /* J3DMatPacket's vtable */
 J3DMatPacket* fn_800BC69C(J3DMatPacket* self) {
     J3DDrawPacket_ct(&self->base);

@@ -65,11 +65,6 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->bottom = bottom;
 }
 
-static inline void addRect(const UnkRect* rect, s32 arg1, s32 arg2) {
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
-    fn_8020D8C0(&manager->mLists[manager->unk_0x0], rect, arg1, arg2);
-}
-
 void fn_801EBD6C(UnkActor* self, s32 arg1) {
     UnkRect rect;
     UnkStruct_804CB8B0* manager;

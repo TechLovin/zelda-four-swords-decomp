@@ -662,6 +662,16 @@ extern void* lbl_8049A2D8[]; /* J2DAnmTextureSRTKey's vtable */
 extern void* lbl_8049A310[]; /* J2DAnmColorKey's vtable */
 extern void* lbl_8049A338[]; /* J2DAnmColor's vtable */
 
+extern void* lbl_80499B70[]; /* J2DIndBlockFull's vtable */
+extern u8 lbl_80499BA8[];    /* J2DIndBlock's vtable */
+
+/* __destroy_arr */
+void fn_80066F84(void* array, void* dtor, u32 size, u32 count);
+/* J2DIndTexMtx::~J2DIndTexMtx() */
+J2DIndTexMtx* fn_800AE07C(J2DIndTexMtx* self, s16 flag);
+/* J2DIndTexCoordScale::~J2DIndTexCoordScale() */
+J2DIndTexCoordScale* fn_800AE0B8(J2DIndTexCoordScale* self, s16 flag);
+
 /* __destroy_new_array */
 void fn_80066F08(void* array, void* dtor);
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer() */

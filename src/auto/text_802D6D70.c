@@ -199,7 +199,21 @@ void fn_8013C8CC(void* self);
 void fn_801F6204(void* self, s8 arg1);
 void fn_801F7CAC(void* self);
 void fn_801F7E88(void* self);
-void* fn_801F856C(void); /* actor manager */
+
+typedef struct UnkActor_802D6D70 {
+    /* 0x000 */ u8 pad_0x000[0x90];
+    /* 0x090 */ u32 unk_0x90;
+    /* 0x094 */ u8 pad_0x094[0x10C];
+    /* 0x1A0 */ u32 mType; /* four-character code */
+} UnkActor_802D6D70; /* the rest isn't known yet */
+
+typedef struct UnkActorManager_802D6D70 {
+    /* 0x0000 */ u8 pad_0x0000[0x8];
+    /* 0x0008 */ UnkActor_802D6D70* mActors[1024];
+    /* 0x1008 */ s32 mCount;
+} UnkActorManager_802D6D70; /* the rest isn't known yet */
+
+UnkActorManager_802D6D70* fn_801F856C(void); /* actor manager */
 s32 fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void fn_80231424(void);
 u16 fn_8023CBC0(s32 index);

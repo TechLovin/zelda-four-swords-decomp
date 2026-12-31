@@ -48,8 +48,10 @@ typedef struct UnkStruct_8053AAF8 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
-void fn_801F31C4(UnkActor* actor, UnkBox* box);
-UnkScene* fn_802D6A9C(void);
+#pragma cplusplus on
+
+extern "C" void fn_801F31C4(UnkActor* actor, UnkBox* box);
+extern "C" UnkScene* fn_802D6A9C(void);
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
@@ -102,20 +104,19 @@ s32 fn_801F8108(UnkActor* self, f32 range, u32 type, s32 excludeId) {
     s32 foundId;
     UnkActorManager* manager;
     u8 ignoreHeight;
-    UnkActor* actor;
-    u32* it;
     s32 layer;
     UnkScene* scene;
 
-    manager = lbl_8053AAF8->unk_0x04->unk_0x08;
     types[0] = type;
     types[1] = 'NULL';
+    manager = lbl_8053AAF8->unk_0x04->unk_0x08;
     foundId = -1;
     layer = self->mLayer;
     scene = fn_802D6A9C();
     ignoreHeight = scene->unk_0x131DF[layer];
     for (i = 0; i < manager->mCount; i++) {
-        actor = UnkActorManager_getActor(manager, i);
+        UnkActor* actor = UnkActorManager_getActor(manager, i);
+
         if (actor == NULL) {
             continue;
         }
@@ -131,13 +132,16 @@ s32 fn_801F8108(UnkActor* self, f32 range, u32 type, s32 excludeId) {
         if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
             continue;
         }
-        for (it = types; *it != 'NULL'; it++) {
-            if (*it == actor->mType) {
-                fn_801F31C4(self, &box);
-                fn_801F31C4(actor, &otherBox);
-                if (UnkBox_intersects(&box, &otherBox)) {
-                    foundId = actor->mId;
-                    break;
+        {
+            u32* it;
+            for (it = types; *it != 'NULL'; it++) {
+                if (*it == actor->mType) {
+                    fn_801F31C4(self, &box);
+                    fn_801F31C4(actor, &otherBox);
+                    if (UnkBox_intersects(&box, &otherBox)) {
+                        foundId = actor->mId;
+                        break;
+                    }
                 }
             }
         }

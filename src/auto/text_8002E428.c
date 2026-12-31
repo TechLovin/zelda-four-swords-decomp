@@ -41,6 +41,13 @@ void fn_8002E718(JASBasicInst* self, s32 index, void* osc) {
     self->mOscs[index] = osc;
 }
 
+UnkTable_8002E800* fn_8002E728(JASBasicInst* self, u32 index) {
+    if (index >= self->mKeymapCount) {
+        return NULL;
+    }
+    return &self->mKeymap[index];
+}
+
 UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete) {
     if (self != NULL) {
         fn_800845A4(self->mEntries);

@@ -19,3 +19,12 @@ typedef struct UnkActor {
 
 u8 fn_80219E04(UnkActor* self);
 void fn_801CB71C(void** emitter, Vec3f* pos, s32 arg2, s32 arg3);
+
+void fn_8021B548(UnkActor* self) {
+    s8 arg3 = 0;
+
+    if (fn_80219E04(self)) {
+        arg3 = -6;
+    }
+    fn_801CB71C(&self->mEmitter, &self->mPos, 0, arg3);
+}

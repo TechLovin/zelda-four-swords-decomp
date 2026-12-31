@@ -352,6 +352,17 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
     }
 }
 
+JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSize, u8 groupID, u8 isTempMemory) {
+    *(void**)self = lbl_80498C00;
+    fn_80086E2C(&self->mBlockLink, self);
+    self->mAddress = address;
+    self->mSize = size;
+    self->mFreeSize = freeSize;
+    self->mGroupID = groupID;
+    self->mIsTempMemory = isTempMemory;
+    return self;
+}
+
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag) {
     if (self != NULL) {
         self->vtbl = lbl_80498C10;

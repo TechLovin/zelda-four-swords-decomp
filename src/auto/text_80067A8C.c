@@ -156,6 +156,37 @@ extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy); /* __kernel_sin */
 extern f64 fn_8007023C(f64 x);                /* sin */
 extern const f64 lbl_8053B6A8;                /* 0.0 */
 
+s32 fn_8006A258(s32 n) {
+    return __abs(n);
+}
+
+s32 __flush_buffer(FILE* file, u32* bytes_flushed) {
+    u32 buffer_len;
+    s32 ioresult;
+
+    buffer_len = file->buffer_ptr - file->buffer;
+    if (buffer_len) {
+        file->buffer_len = buffer_len;
+        ioresult = file->write_proc(file->handle, file->buffer, &file->buffer_len, file->ref_con);
+        if (bytes_flushed) {
+            *bytes_flushed = file->buffer_len;
+        }
+        if (ioresult) {
+            return ioresult;
+        }
+        file->position += file->buffer_len;
+    }
+    __prep_buffer(file);
+    return 0;
+}
+
+void __prep_buffer(FILE* file) {
+    file->buffer_ptr = file->buffer;
+    file->buffer_len = file->buffer_size;
+    file->buffer_len -= file->position & file->buffer_alignment;
+    file->buffer_pos = file->position;
+}
+
 void __end_critical_region(void) {
 
 }

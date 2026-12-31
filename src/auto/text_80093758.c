@@ -488,11 +488,10 @@ extern "C" void fn_80093C18(const TBox2& box, TColor color) {
 extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u8 lineWidth) {
     fn_80093D30(TBox2(x, y, x + width, y + height), color, lineWidth);
 }
-
 #pragma cplusplus on
 extern "C" void fn_80093D30(const TBox2& box, TColor color, u8 lineWidth) {
-    J2DDefaultOrthoGraph graf;
-    graf.setColor(color);
+    J2DStackOrthoGraph graf;
+    graf.getGraf()->setColor(color);
     fn_80094598(graf.getGraf(), lineWidth);
     fn_800946C0(graf.getGraf(), box);
 }

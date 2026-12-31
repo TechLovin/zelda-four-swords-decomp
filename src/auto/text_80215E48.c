@@ -29,3 +29,15 @@ s32 fn_80215E58(UnkEntryList* self, s32 id) {
     return result;
 }
 
+s32 fn_80215E98(UnkEntryList* self) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        if (self->mEntries[i].mId >= 0) {
+            count++;
+        }
+    }
+    return count;
+}
+

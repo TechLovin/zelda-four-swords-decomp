@@ -123,6 +123,11 @@ extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 extern u8 lbl_804A1318[];
 extern UnkEffectIds_804A1210 lbl_804A1210[2][4];
+
+static inline UnkEffectIds_804A1210* getEffectIds(s32 set, s32 index) {
+    return &lbl_804A1210[set][index];
+}
+
 extern u8 lbl_80539F88[8];
 extern const f32 lbl_8053DD20;
 extern const f32 lbl_8053DD24;
@@ -251,10 +256,8 @@ void fn_8017E770(UnkActor_8017E640* self) {
             break;
         case 10:
             for (i = 0; i < 4; i++) {
-                UnkEffectIds_804A1210* ids = (UnkEffectIds_804A1210*)lbl_804A1210 + i;
-
-                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
-                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ((u16*)lbl_804A1210)[i * 2], 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ((u16*)lbl_804A1210)[i * 2 + 1], 1, 2, NULL, NULL, 1, lbl_8053DD38);
                 if (i != 0) {
                     if (self->unk_0x2BC[i] != NULL) {
                         self->unk_0x2BC[i]->unk_0xF4 |= 4;

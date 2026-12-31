@@ -535,7 +535,9 @@ void fn_800E5954(u32 tickRate, u16 frameRate);          /* waitForTick */
 typedef struct J3DVertexData J3DVertexData;
 
 typedef struct J3DShape {
-    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x00 */ u8 unk_0x00[4];
+    /* 0x04 */ J3DMaterial* mMaterial;
+    /* 0x08 */ u8 unk_0x08[0x24];
     /* 0x2C */ void* mVcdVatCmd;
     /* 0x30 */ u8 unk_0x30[0x1C];
     /* 0x4C */ J3DVertexData* mVertexData;

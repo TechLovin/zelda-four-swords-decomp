@@ -304,6 +304,52 @@ typedef struct JPADynamicsBlock {
     /* 0x04 */ JPACalcVolumeFunc mCalcVolumeFunc;
 } JPADynamicsBlock; // size 0x8
 
+typedef struct JPAFieldBlockData {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags; // field type in the low 4 bits, status in the high half
+    /* 0x0C */ TVec3f mPos;
+    /* 0x18 */ TVec3f mDir;
+    /* 0x24 */ f32 mMag;
+    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x30 */ f32 mFadeInTime;
+    /* 0x34 */ f32 mFadeOutTime;
+    /* 0x38 */ f32 mEnTime;
+    /* 0x3C */ f32 mDisTime;
+} JPAFieldBlockData;
+
+typedef struct JPAFieldBlock {
+    /* 0x00 */ const JPAFieldBlockData* mData;
+    /* 0x04 */ void* mField;
+    /* 0x08 */ f32 mFadeInRate;
+    /* 0x0C */ f32 mFadeOutRate;
+    /* 0x10 */ TVec3f mPos;
+    /* 0x1C */ TVec3f mDir;
+    /* 0x28 */ f32 mMag;
+} JPAFieldBlock; // size 0x2C
+
+struct JKRHeap;
+void fn_800EE748(JPAFieldBlock* self, struct JKRHeap* heap);            // JPAFieldBlock::init
+void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans); // splits a matrix into rotation, scale, translation
+
+static inline u32 JPAFieldBlock_getStatus(const JPAFieldBlock* self) {
+    return self->mData->mFlags >> 16;
+}
+
+/* JPAFieldBase::calcFadeAffect */
+static inline f32 JPAFieldBlock_calcFadeAffect(const JPAFieldBlock* self, f32 time) {
+    u32 status = JPAFieldBlock_getStatus(self);
+    f32 affect = 1.0f;
+
+    if (((status & 0x08) && time < self->mData->mEnTime) || ((status & 0x10) && time >= self->mData->mDisTime)) {
+        affect = 0.0f;
+    } else if ((status & 0x40) && time >= self->mData->mFadeOutTime) {
+        affect = (self->mData->mDisTime - time) * self->mFadeOutRate;
+    } else if ((status & 0x20) && time < self->mData->mFadeInTime) {
+        affect = (time - self->mData->mEnTime) * self->mFadeInRate;
+    }
+    return affect;
+}
+
 typedef struct JPAKeyBlockData {
     /* 0x0 */ u8 unk_0x0[0x9];
     /* 0x9 */ u8 mKeyNum;

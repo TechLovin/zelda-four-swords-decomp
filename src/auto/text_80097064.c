@@ -2646,10 +2646,12 @@ extern "C" void fn_800A354C(J2DWindowEx* self, bool useBlackWhite) {
         }
 
         if (!useBlackWhite) {
-            fn_800A3670(self, stage, isOpaqueIntensity ? 1 : 0);
+            fn_800A3670(self, stage, isOpaqueIntensity ? J2DWindowEx::STAGE_INTENSITY : J2DWindowEx::STAGE_TEXTURE);
         } else {
-            fn_800A3670(self, stage, isOpaqueIntensity ? 4 : 3);
-            fn_800A3670(self, self->mFrameMaterial[i]->getTevBlock()->getTevStage(1), 2);
+            fn_800A3670(self, stage,
+                        isOpaqueIntensity ? J2DWindowEx::STAGE_BLACK_WHITE_INTENSITY
+                                          : J2DWindowEx::STAGE_BLACK_WHITE_TEXTURE);
+            fn_800A3670(self, self->mFrameMaterial[i]->getTevBlock()->getTevStage(1), J2DWindowEx::STAGE_MODULATE);
         }
     }
 }

@@ -38,7 +38,10 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::append *
 
 /* JSUTree<JKRHeap> */
 struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
-    /* the constructor */
+    JSUHeapTree(JKRHeap* owner) {
+        fn_80086F44(this);
+        fn_80086E2C(&static_cast<JSUPtrLink&>(*this), owner);
+    }
     JSUHeapTree* construct(JKRHeap* owner) {
         JSUHeapTree* self = this;
 
@@ -150,40 +153,38 @@ extern "C" JSUPtrList* fn_800834E8(JSUPtrList* self, s16 flag) {
     return self;
 }
 
-extern "C" void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
-    JKRHeap* heap = (JKRHeap*)self;
-
-    fn_8007E6F4(heap);
-    *(void**)heap = lbl_80498E98;
-    heap->mChildTree.construct(heap);
-    fn_80086F44(&heap->mDisposerList);
-    fn_80043530(heap->mMutex);
-    heap->mSize = size;
-    heap->mStart = (u8*)data;
-    heap->mEnd = (u8*)data + size;
+extern "C" JKRHeap* fn_8008353C(JKRHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
+    fn_8007E6F4(self);
+    *(void**)self = lbl_80498E98;
+    self->mChildTree.construct(self);
+    fn_80086F44(&self->mDisposerList);
+    fn_80043530(self->mMutex);
+    self->mSize = size;
+    self->mStart = (u8*)data;
+    self->mEnd = (u8*)data + size;
 
     if (parent == 0) {
-        fn_8008381C(heap);
-        fn_8008382C(heap);
+        fn_8008381C(self);
+        fn_8008382C(self);
     } else {
-        parent->mChildTree.appendChild(&heap->mChildTree);
+        parent->mChildTree.appendChild(&self->mChildTree);
         if (lbl_8053A8A8 == lbl_8053A8B0) {
-            fn_8008381C(heap);
+            fn_8008381C(self);
         }
         if (lbl_8053A8AC == lbl_8053A8B0) {
-            fn_8008382C(heap);
+            fn_8008382C(self);
         }
     }
 
-    heap->mErrorFlag = errorFlag;
-    if (heap->mErrorFlag == TRUE && lbl_8053A8B4 == 0) {
+    self->mErrorFlag = errorFlag;
+    if (self->mErrorFlag == TRUE && lbl_8053A8B4 == 0) {
         lbl_8053A8B4 = fn_80084338;
     }
 
-    heap->mDebugFill = lbl_80539D80;
-    heap->mCheckMemoryFilled = lbl_8053A8B8;
-    heap->mInitFlag = FALSE;
-    return heap;
+    self->mDebugFill = lbl_80539D80;
+    self->mCheckMemoryFilled = lbl_8053A8B8;
+    self->mInitFlag = FALSE;
+    return self;
 }
 
 extern "C" {

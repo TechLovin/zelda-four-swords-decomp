@@ -1299,6 +1299,20 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
     return self;
 }
 
+extern "C" void fn_800A90A4(J2DTevBlock2* self, u8 index, bool insert) {
+    u8 fontFlag = self->mUndeleteFlag & 0x80;
+
+    self->mUndeleteFlag &= 0x7F;
+    if (insert) {
+        self->mUndeleteFlag = (self->mUndeleteFlag & ((1 << index) - 1)) |
+                              ((self->mUndeleteFlag & ~((1 << index) - 1)) << 1);
+    } else {
+        self->mUndeleteFlag = (self->mUndeleteFlag & ((1 << index) - 1)) |
+                              ((self->mUndeleteFlag & ~((1 << (index + 1)) - 1)) >> 1);
+    }
+    self->mUndeleteFlag |= fontFlag;
+}
+
 extern "C" void fn_800A9414(J2DTevBlock2* self, s32 texMapID, u32 index) {
     if (index < 2 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
         fn_80092984(self->mTexture[index], texMapID);
@@ -1328,6 +1342,22 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     }
     return self;
 }
+
+extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
+    u8 fontFlag = self->mUndeleteFlag & 0x80;
+    self->mUndeleteFlag &= 0x7F;
+    if (insert) {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        self->mUndeleteFlag = low | (high << 1);
+    } else {
+        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
+        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        self->mUndeleteFlag = low | (high >> 1);
+    }
+    self->mUndeleteFlag |= fontFlag;
+}
+
 #pragma pop
 
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
@@ -2590,15 +2620,14 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
     }
 }
 
-extern "C" JUTColor fn_800B116C(const J2DMaterialFactory* factory, int idx, int no) {
+extern "C" JUTColor fn_800B116C(J2DMaterialFactory* __restrict factory, s32 idx, s32 no) {
     JUTColor defaultColor((J2DGXColor){0xFF, 0xFF, 0xFF, 0xFF});
-    const J2DMaterialInitData& initData = factory->mpMaterialInitData[factory->mpMaterialID[idx]];
-    u16 colorIdx = initData.mTevKColorIdx[no];
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
-    if (colorIdx != 0xFFFF) {
-        return JUTColor(factory->mpTevKColor[colorIdx]);
+    if (initData->mTevKColorIdx[no] == 0xFFFF) {
+        return defaultColor;
     }
-    return defaultColor;
+    return JUTColor(factory->mpTevKColor[initData->mTevKColorIdx[no]]);
 }
 
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {

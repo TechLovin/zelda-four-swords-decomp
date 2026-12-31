@@ -85,6 +85,8 @@ typedef struct JPAEmitterManager {
     /* 0x10 */ JPAList mPtclFreeList;
     /* 0x1C */ JPAResourceManager** mResMgrs;
     /* 0x20 */ struct JPAEmitterWorkData* mWorkData;
+    /* 0x24 */ u8 unk_0x24[0x8];
+    /* 0x2C */ u8 mGroupNum;
 } JPAEmitterManager;
 
 typedef f32 Mtx[3][4];

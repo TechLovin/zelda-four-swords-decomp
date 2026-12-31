@@ -567,16 +567,44 @@ typedef struct J3DIndTexOrder {
     /* 0x2 */ u8 unk_0x2[2];
 } J3DIndTexOrder; /* size = 0x4 */
 
-typedef struct J3DIndTexMtx {
+#pragma cplusplus on
+typedef struct J3DIndTexMtxInfo {
     /* 0x00 */ f32 mOffsetMtx[2][3];
     /* 0x18 */ s8 mScaleExp;
-} J3DIndTexMtx; /* size = 0x1C */
+} J3DIndTexMtxInfo; /* size = 0x1C */
 
-typedef struct J3DIndTexCoordScale {
+typedef struct J3DIndTexCoordScaleInfo {
     /* 0x0 */ u8 mScaleS;
     /* 0x1 */ u8 mScaleT;
     /* 0x2 */ u8 unk_0x2[2];
+} J3DIndTexCoordScaleInfo; /* size = 0x4 */
+#pragma cplusplus reset
+
+void fn_800E48EC(J3DIndTexMtxInfo* dst, const J3DIndTexMtxInfo* src); /* J3DIndTexMtxInfo::operator= */
+
+extern const J3DIndTexMtxInfo lbl_804634D4;        /* j3dDefaultIndTexMtxInfo */
+extern const J3DIndTexCoordScaleInfo lbl_8053BBC4; /* j3dDefaultIndTexCoordScaleInfo */
+
+#pragma cplusplus on
+typedef struct J3DIndTexMtx : public J3DIndTexMtxInfo {
+    J3DIndTexMtx() { fn_800E48EC(this, &lbl_804634D4); }
+    J3DIndTexMtx(const J3DIndTexMtxInfo& info) { fn_800E48EC(this, &info); }
+} J3DIndTexMtx; /* size = 0x1C */
+
+typedef struct J3DIndTexCoordScale : public J3DIndTexCoordScaleInfo {
+    J3DIndTexCoordScale() : J3DIndTexCoordScaleInfo(lbl_8053BBC4) {}
+    J3DIndTexCoordScale(const J3DIndTexCoordScaleInfo& info) : J3DIndTexCoordScaleInfo(info) {}
 } J3DIndTexCoordScale; /* size = 0x4 */
+#pragma cplusplus reset
+
+typedef struct J3DIndInitData {
+    /* 0x000 */ u8 mEnabled;
+    /* 0x001 */ u8 mIndTexStageNum;
+    /* 0x004 */ u8 unk_0x4[0x10];
+    /* 0x014 */ J3DIndTexMtxInfo mIndTexMtxInfo[3];
+    /* 0x068 */ J3DIndTexCoordScaleInfo mIndTexCoordScaleInfo[4];
+    /* 0x078 */ u8 unk_0x78[0xC0];
+} J3DIndInitData; /* size = 0x138 */
 
 typedef struct J3DIndBlockFull {
     /* 0x00 */ void* vtable;
@@ -585,8 +613,6 @@ typedef struct J3DIndBlockFull {
     /* 0x18 */ J3DIndTexMtx mIndTexMtx[3];
     /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
 } J3DIndBlockFull; /* size = 0x7C */
-
-void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src); /* J3DIndTexMtx::operator= */
 void fn_800E4910(J3DFog* dst, const J3DFog* src);             /* J3DFog::operator= */
 
 typedef struct JUTNameTab {

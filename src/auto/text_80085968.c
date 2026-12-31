@@ -330,8 +330,48 @@ extern "C" s32 fn_80087514(JSUFileInputStream* self, void* buffer, s32 length) {
     return read;
 }
 
+/* JSUFileInputStream::seekPos */
+extern "C" s32 fn_800875F4(JSUFileInputStream* self, s32 offset, s32 whence) {
+    s32 oldPosition = self->mPosition;
+
+    switch (whence) {
+        case JSUStreamSeekFrom_SET:
+            self->mPosition = offset;
+            break;
+        case JSUStreamSeekFrom_END:
+            self->mPosition = self->mFile->getFileSize() - offset;
+            break;
+        case JSUStreamSeekFrom_CUR:
+            self->mPosition = oldPosition + offset;
+            break;
+    }
+    if (self->mPosition < 0) {
+        self->mPosition = 0;
+    }
+    if (self->mPosition > self->mFile->getFileSize()) {
+        self->mPosition = self->mFile->getFileSize();
+    }
+    return self->mPosition - oldPosition;
+}
+
+/* JSUFileInputStream::getLength */
+extern "C" s32 fn_800876DC(const JSUFileInputStream* self) {
+    return self->mFile->getFileSize();
+}
+
+/* JSUFileInputStream::getPosition */
 extern "C" s32 fn_8008770C(const JSUFileInputStream* self) {
     return self->mPosition;
+}
+
+extern "C" void* fn_80087714(void* self, s16 shouldDelete) {
+    if (self != NULL) {
+        *(void**)self = lbl_804989D0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 /* JSystem's JGadget::TLinkListNode */

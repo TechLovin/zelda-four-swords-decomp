@@ -14,18 +14,22 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void dtor_80084580(void* ptr); /* operator delete */
 
-/* same body as fn_801D7638 */
+static inline void clearActorFlag(s32 id) {
+    if (id >= 0) {
+        UnkActor_801D7730* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            actor->unk_0x11C = 0;
+        }
+    }
+}
+
+/* same code as fn_801D7638 */
 static inline void clearActorFlags(s32* ids) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (ids[i] >= 0) {
-            UnkActor_801D7730* actor = fn_801F666C(fn_801F856C(), ids[i]);
-
-            if (actor != NULL) {
-                actor->unk_0x11C = 0;
-            }
-        }
+        clearActorFlag(ids[i]);
     }
 }
 

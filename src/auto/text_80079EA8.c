@@ -166,7 +166,10 @@ void* fn_800795F0(u32 address, void* buffer, u32 size, s32 expandSwitch, u32 buf
 
 JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag);
 JKRFile* fn_8007A138(JKRFile* self, s16 flag);
+void* fn_8007A6CC(JKRAramArchive* self, SDIFileEntry* fileEntry, u32* resourceSize); /* JKRAramArchive::fetchResource */
 void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
+u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression,
+                void** outBuffer); /* JKRAramArchive::fetchResource_subroutine, allocating the buffer */
 u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize,
                 s32 compression); /* JKRAramArchive::fetchResource_subroutine */
 

@@ -12,3 +12,17 @@ void fn_801A9374(UnkActor_801A908C* self);
 
 #pragma exceptions on
 
+void fn_801A908C(UnkActor_801A908C* self) {
+    switch (self->unk_0x258) {
+        case 0:
+        case 5:
+            fn_801A90D4(self);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            fn_801A9374(self);
+            break;
+    }
+}

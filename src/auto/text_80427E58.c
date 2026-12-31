@@ -24,3 +24,30 @@ void fn_8042E1E4(s32 arg0, u16 arg1);
 s32 fn_8042E1F4(void);
 u16 fn_8042E1FC(s32 arg0);
 
+BOOL fn_80427E58(UnkStruct_80427E58* arg0, s32 index) {
+    const char* path;
+
+    lbl_8053AEBE = fn_8042E1FC(fn_8042E1F4());
+    fn_8042E1E4(fn_8042E1F4(), 1);
+    lbl_8053AEBD = FALSE;
+    arg0->unk_0x10 = fn_80428134;
+    arg0->unk_0x14 = fn_804280C0;
+    arg0->unk_0x18 = fn_804287EC;
+
+    path = fn_80427F34(index);
+    if (path != NULL) {
+        lbl_8053AEB4 = path;
+        if (!(u8)fn_8042840C()) {
+            lbl_8053AEBD = TRUE;
+            return FALSE;
+        }
+        return TRUE;
+    }
+
+    lbl_8053AEB4 = fn_80427F34(0);
+    if (!(u8)fn_8042840C()) {
+        lbl_8053AEBD = TRUE;
+        return FALSE;
+    }
+    return TRUE;
+}

@@ -1525,7 +1525,9 @@ void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
 }
 
-JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
+void fn_800ECA1C(JPAExtraShape* self); // JPAExtraShape::init
+
+JPAExtraShape* fn_800EC9E8(JPAExtraShape* self, const JPAExtraShapeData* data) {
     self->mData = data;
     fn_800ECA1C(self);
     return self;

@@ -301,6 +301,14 @@ extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */
 extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy); /* __kernel_sin */
 extern f64 fn_8007023C(f64 x);                /* sin */
+extern const f64 lbl_8053B5F0;                /* __kernel_sin S2 */
+extern const f64 lbl_8053B5F8;                /* __kernel_sin S3 */
+extern const f64 lbl_8053B600;                /* __kernel_sin S4 */
+extern const f64 lbl_8053B608;                /* __kernel_sin S5 */
+extern const f64 lbl_8053B610;                /* __kernel_sin S6 */
+extern const f64 lbl_8053B618;                /* __kernel_sin S1 */
+extern const f64 lbl_8053B620;                /* 0.5 */
+extern const f64 lbl_8053B660;                /* 0.0 */
 extern const f64 lbl_8053B6A8;                /* 0.0 */
 
 /* strtoul (MSL) */
@@ -907,7 +915,13 @@ BOOL fn_80073BC4(void) {
 }
 
 BOOL fn_80073BE4(s32 chan) {
-    return Packet_804B9898[chan].chan != -1 || Si_80498424.chan == chan;
+    SIPacket* packet = &Packet_804B9898[chan];
+    BOOL busy = TRUE;
+
+    if (packet->chan == -1 && Si_80498424.chan != chan) {
+        busy = FALSE;
+    }
+    return busy;
 }
 
 BOOL fn_80074260(BOOL enable) {

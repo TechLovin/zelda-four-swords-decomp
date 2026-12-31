@@ -1,5 +1,21 @@
 /* Functions from 0x8003D488 to 0x8003ED08, found by decomp-toolkit. */
 #include "common.h"
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
+
+extern void* fn_8002898C(GlobalObject* object, s16 flag);
+extern void dtor_80084580(void* ptr);
+void* fn_8003D488(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_8002898C(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
 
 s32 fn_8003E804(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x524);

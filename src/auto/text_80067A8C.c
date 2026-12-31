@@ -4488,6 +4488,49 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, u32 flags) {
+    const TResourceBlock* block = (const TResourceBlock*)*data;
+
+    *data = (const u8*)block + block->mSize;
+    *size = block->mSize;
+    TResourceLinkList_factory& resources = *(TResourceLinkList_factory*)&self->mContainer->mResources;
+    switch (block->mType) {
+        case 'INF1':
+            self->mResource->mInfo = block;
+            break;
+        case 'DAT1': {
+            self->mResource->mData = block + 1;
+            u16 groupID = ((const TResourceInfoBlock*)self->mResource->mInfo)->mGroupID;
+            if (flags & 0x80) {
+                /* the new resource replaces the older ones of its group */
+                TResourceLinkList::iterator it = resources.begin();
+                while (&*it != self->mResource) {
+                    if (groupID == ((const TResourceInfoBlock*)(*it).mInfo)->mGroupID) {
+                        it = resources.Erase_destroy(&*it);
+                    } else {
+                        ++it;
+                    }
+                }
+            }
+            break;
+        }
+        case 'STR1':
+            self->mResource->mStringAttribute = block + 1;
+            break;
+        case 'MID1':
+            self->mResource->mMessageID = block;
+            break;
+        default:
+            if (!(flags & 0x40)) {
+                return FALSE;
+            }
+            break;
+    }
+    return TRUE;
+}
+#pragma cplusplus reset
+
 TParseColor* fn_800776B4(TParseColor* self, TResourceContainer* container) {
     self->vtable = lbl_804989D0;
     self->vtable = lbl_804989A8;
@@ -4867,10 +4910,11 @@ extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data,
             self->branchQuery(code);
             break;
         case 0xF8:
-            self->queryBranch(code, fn_800787A8, (const u8*)data + 2, *(const u16*)data);
+            self->queryBranch(code, fn_800787A8, (const u8*)data + 2, TSequenceProcessor::parseValue_u16(data));
             break;
         case 0xF7:
-            self->queryBranch_data(code, fn_80078818, data);
+            self->setBranch(fn_80078818, (const u8*)data + 2, TSequenceProcessor::parseValue_u16(data));
+            self->branchQuery(code);
             break;
         default:
             fn_800779FC(self, tag, data, size);
@@ -5257,7 +5301,8 @@ s32 fn_800798D8(u32 srcAddress, u8* dst, u32 srcLength, u32 maxDest, u32 fileOff
     return 0;
 }
 
-s32 fn_80079A40(u8* src, u8* dst) {
+#pragma cplusplus on
+extern "C" s32 fn_80079A40(u8* src, u8* dst) {
     u8* endPtr;
     u8* copySource;
     s32 validBitCount = 0;
@@ -5370,7 +5415,7 @@ s32 fn_80079A40(u8* src, u8* dst) {
     *lbl_8053A7D8 = writeCount;
     return 0;
 }
-
+#pragma cplusplus reset
 u8* fn_80079CE8(void) {
     u8* buffer;
     u32 length;

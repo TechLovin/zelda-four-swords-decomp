@@ -433,7 +433,10 @@ auto/text_8007FAD0.c:
 	.ctors      start:0x8045BDB8 end:0x8045BDBC
 
 auto/text_8007FB14.c:
-	.text       start:0x8007FB14 end:0x800813BC
+	.text       start:0x8007FB14 end:0x80080774
+
+JKRDvdRipper.c:
+	.text       start:0x80080774 end:0x800813BC
 
 auto/text_800813BC.c:
 	.text       start:0x800813BC end:0x80081400

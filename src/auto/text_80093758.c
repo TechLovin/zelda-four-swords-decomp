@@ -154,7 +154,7 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
-/* JGeometry::TVec2<f32> */
+#ifndef TBOX2_MOVED
 struct TVec2 {
     TVec2() {}
 
@@ -167,7 +167,6 @@ struct TVec2 {
     /* 0x04 */ f32 y;
 };
 
-/* JGeometry::TBox2<f32> */
 struct TBox2 {
     TBox2() {}
     TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -183,6 +182,7 @@ struct TBox2 {
     /* 0x00 */ TVec2 i;
     /* 0x08 */ TVec2 f;
 };
+#endif
 
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
@@ -502,13 +502,17 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-    GXPosition3f32(box.i.x, box.i.y, 0.0f);
+    f32 x0 = box.i.x;
+    f32 y0 = box.i.y;
+    f32 x1 = box.f.x;
+    f32 y1 = box.f.y;
+    GXPosition3f32(x0, y0, 0.0f);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(box.f.x, box.i.y, 0.0f);
+    GXPosition3f32(x1, y0, 0.0f);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(box.f.x, box.f.y, 0.0f);
+    GXPosition3f32(x1, y1, 0.0f);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(box.i.x, box.f.y, 0.0f);
+    GXPosition3f32(x0, y1, 0.0f);
     GXColor1u32(self->mColorBR);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }

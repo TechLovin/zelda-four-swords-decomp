@@ -20,8 +20,6 @@ public:
 
 extern "C" {
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
-
-extern f32 lbl_8053E278;
 }
 
 extern "C" void fn_80192038(UnkActor* self) {

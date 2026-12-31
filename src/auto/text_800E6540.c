@@ -783,14 +783,17 @@ void fn_800E74A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 }
 
 void fn_800E74F0(JPAEmitterWorkData* work) {
+    u32 maxFrm;
+    u32 frame;
     JPABaseEmitter* emitter = work->mEmitter;
-    u32 maxFrm = JPABaseShape_getTexAnmKeyNum(work->mResource->mBaseShape) - 1;
-    u32 frame = emitter->mTick;
+    JPABaseShape* shape = work->mResource->mBaseShape;
 
+    maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+    frame = emitter->mTick;
     if (maxFrm < frame) {
         frame = maxFrm;
     }
-    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(work->mResource->mBaseShape, frame);
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
 }
 
 void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

@@ -95,10 +95,9 @@ private:
 extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }
-#pragma cplusplus reset
 
-void fn_80032BAC(void);
-void fn_800323A0(void) {
+extern "C" void fn_80032BAC(void);
+extern "C" void fn_800323A0(void) {
     fn_80032BAC();
 }
 

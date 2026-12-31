@@ -1361,6 +1361,11 @@ void fn_800C0558(const J3DTexMtx* self, u32 idx) {
     fn_800C05BC(self->mMtx, idx * 3 + 30, self->mTexMtxInfo.mProjection);
 }
 
+void fn_800C0B3C(const J3DTexMtx* self, u32 idx) {
+    GDOverflowCheck(0x35);
+    fn_800C0B9C(self->mMtx, idx * 3 + 0x40);
+}
+
 void fn_800C1128(void);
 void fn_800C1108(void) {
     fn_800C1128();

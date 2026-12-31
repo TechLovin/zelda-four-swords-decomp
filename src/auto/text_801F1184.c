@@ -23,6 +23,10 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 s32 fn_801F6644(void* arg0, s32 index);
 
+static inline s32 getEntry(s32 index) {
+    return fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, index);
+}
+
 s32 fn_801F1184(UnkStruct_801F1184* self) {
-    return fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);
+    return getEntry(self->unk_0x19C);
 }

@@ -172,3 +172,7 @@ s32 fn_80028C14(void) {
     return lbl_8053A2CC;
 }
 
+JASHeap* fn_80028C98(void) {
+    return &lbl_804B24BC;
+}
+

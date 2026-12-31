@@ -322,3 +322,24 @@ void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
     self->mRepeatRate = rate;
 }
 
+BOOL fn_8008E4A4(u32 mask) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (lbl_8053A928 & lbl_80499480[i]) {
+            mask &= lbl_80499480[i] ^ 0xFFFFFFFF;
+        }
+    }
+    return fn_8004E4C0(mask) != 0;
+}
+
+void fn_8008E530(JUTGamePadLongPress* self, s32 port, u32 holdTime) {
+    if (port >= 0 && holdTime >= self->mThreshold) {
+        self->unk_0x11 = TRUE;
+        self->unk_0x48[port] = TRUE;
+        if (self->mCallback != NULL) {
+            self->mCallback(port, self, self->mCallbackArg);
+        }
+    }
+}
+

@@ -29,3 +29,23 @@ u16 fn_803846A4(s32 index) {
 
     return info->entries[index].messageId;
 }
+
+u32 fn_803846BC(u32 messageId) {
+    BmgInfoBlock* info = (BmgInfoBlock*)(lbl_8053AD78->unk_0x08 + 0x20);
+    u32 count = info->entryCount;
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        if (info->entries[i].messageId == messageId) {
+            messageId = i;
+            break;
+        }
+    }
+
+    if (i >= count) {
+        messageId = 0x12B;
+    }
+
+    return messageId;
+}
+

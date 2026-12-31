@@ -4,7 +4,21 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor {
+#pragma cplusplus on
+
+struct UnkActor;
+
+extern "C" {
+void* fn_802D6A9C(void);
+bool fn_802D7804(void* scene, s32 id, s32 arg2);
+bool fn_80240DCC(UnkActor* self);
+}
+
+static inline bool isIdSetOrNone(s32 id) {
+    return id == 8 || fn_802D7804(fn_802D6A9C(), id, 1);
+}
+
+struct UnkActor {
     /* 0x0000 */ u8 pad_0x0[0x3B4];
     /* 0x03B4 */ s32 unk_0x3B4;
     /* 0x03B8 */ u8 pad_0x3B8[0xCE4 - 0x3B8];
@@ -13,31 +27,19 @@ typedef struct UnkActor {
     /* 0x0CE9 */ u8 pad_0xCE9[0x1240 - 0xCE9];
     /* 0x1240 */ s32 unk_0x1240;
     /* 0x1244 */ s32 unk_0x1244;
-} UnkActor;
 
-void* fn_802D6A9C(void);
-u8 fn_802D7804(void* scene, s32 id, s32 arg2);
-
-static inline u8 isState(UnkActor* self, s32 state) {
-    u8 result = FALSE;
-    if (self->unk_0x1240 == state || self->unk_0x1244 == state) {
-        result = TRUE;
+    bool isState(s32 state) const {
+        bool result = false;
+        if (unk_0x1240 == state || unk_0x1244 == state) {
+            result = true;
+        }
+        return result;
     }
-    return result;
-}
+    bool hasId() const { return unk_0xCE8 != 0 && unk_0x3B4 != 8; }
+    bool isIdUnset() const { return hasId() && !fn_802D7804(fn_802D6A9C(), unk_0x3B4, 1); }
+    bool isReady() const { return isIdUnset() && isIdSetOrNone(unk_0xCE4); }
+};
 
-static inline u8 hasId(UnkActor* self) {
-    return self->unk_0xCE8 != 0 && self->unk_0x3B4 != 8;
-}
-
-static inline u8 isIdUnset(UnkActor* self) {
-    return hasId(self) && !fn_802D7804(fn_802D6A9C(), self->unk_0x3B4, 1);
-}
-
-static inline u8 isIdSetOrNone(s32 id) {
-    return id == 8 || fn_802D7804(fn_802D6A9C(), id, 1);
-}
-
-static inline u8 isReady(UnkActor* self) {
-    return isIdUnset(self) && isIdSetOrNone(self->unk_0xCE4);
+bool fn_80240DCC(UnkActor* self) {
+    return self->isState(0x49) || self->isReady();
 }

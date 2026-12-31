@@ -180,6 +180,12 @@ extern JSUPtrList lbl_8052E844;  // JKRFileLoader::sVolumeList
 s32 fn_8004810C(const char* path); // DVDConvertPathToEntrynum
 JKRArchive* fn_8007C9C0(s32 entryNum, s32 mountMode, JKRHeap* heap, s32 mountDirection); // JKRArchive::mount
 
+/* Constructors of the archive classes JKRArchive::mount creates, by mount mode (1 to 4). */
+JKRArchive* fn_800845F0(JKRArchive* self, s32 entryNum, s32 mountDirection); // size 0x70
+JKRArchive* fn_80079F38(JKRArchive* self, s32 entryNum, s32 mountDirection); // JKRAramArchive, size 0x6C
+JKRArchive* fn_8007FB68(JKRArchive* self, s32 entryNum, s32 mountDirection); // JKRDvdArchive, size 0x6C
+JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection); // size 0x80
+
 /* A path component, lower-cased and hashed. */
 typedef struct JKRArcName {
     /* 0x000 */ u16 mHash;
@@ -570,20 +576,20 @@ SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     return NULL;
 }
 
-SDIFileEntry* fn_8007C59C(const JKRArchive* self, const char* name) {
+#pragma cplusplus on
+extern "C" SDIFileEntry* fn_8007C59C(const JKRArchive* self, const char* name) {
     SDIFileEntry* fileEntry = self->mFiles;
     JKRArcName arcName;
-    u32 i;
 
     fn_8007C6F4(&arcName, name);
-    for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+    for (u32 i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
         if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
             return fileEntry;
         }
     }
-    return NULL;
+    return 0;
 }
-
+#pragma cplusplus reset
 SDIFileEntry* fn_8007C674(JKRArchive* self, u16 id) {
     SDIFileEntry* fileEntry;
     u32 i;

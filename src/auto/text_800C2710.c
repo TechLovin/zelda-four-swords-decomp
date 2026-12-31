@@ -1912,11 +1912,23 @@ typedef struct J3DMtxBuffer {
     /* 0x30 */ u32 mCurrentViewNo;
 } J3DMtxBuffer; /* size = 0x34 */
 
+typedef struct J3DTexMtxObj {
+    f32 (*getMtx(u16 idx))[4] { return mpTexMtx[0][idx]; }
+
+    /* 0x0 */ Mtx* mpTexMtx[2];
+} J3DTexMtxObj; /* the rest isn't known yet */
+
+typedef struct J3DMatPacket {
+    /* 0x00 */ u8 unk_0x00[0x40];
+} J3DMatPacket; /* size = 0x40 */
+
 typedef struct J3DShapePacket {
     void setShape(struct J3DShape* shape) { mShape = shape; }
     void setModel(struct J3DModel* model) { mModel = model; }
+    J3DTexMtxObj* getTexMtxObj() { return mpTexMtxObj; }
 
-    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ J3DTexMtxObj* mpTexMtxObj;
     /* 0x28 */ struct J3DShape* mShape;
     /* 0x2C */ J3DMtxBuffer* mpMtxBuffer;
     /* 0x30 */ Mtx* mpBaseMtxPtr;

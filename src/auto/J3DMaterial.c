@@ -213,24 +213,6 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
-typedef struct GDLObj {
-    /* 0x00 */ u8* start;
-    /* 0x04 */ u32 length;
-    /* 0x08 */ u8* ptr;
-    /* 0x0C */ u8* top;
-} GDLObj; // size 0x10
-
-extern GDLObj lbl_80536E7C;  /* J3DDisplayListObj::sGDLObj */
-extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
-extern BOOL lbl_8053A9C8;    /* J3DDisplayListObj::sInterruptFlag */
-
-BOOL OSDisableInterrupts(void);
-BOOL OSRestoreInterrupts(BOOL level);
-void fn_8005FC54(void* list, u32 size);                    /* GXCallDisplayList */
-void fn_80071098(GDLObj* dl, void* start, u32 length);     /* GDInitGDLObj */
-void fn_800710B0(void);                                    /* GDFlushCurrToMem */
-void fn_800710DC(void);                                    /* GDPadCurr32 */
-
 void fn_800BDD1C(void) {
 
 }

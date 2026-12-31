@@ -1063,12 +1063,13 @@ extern "C" void fn_800A7E10(J2DTevBlock1* self) {
 #pragma cplusplus reset
 
 /* J2DPEBlock::setGX */
-void fn_800ADEAC(J2DPEBlock* self) {
+#pragma cplusplus on
+extern "C" void fn_800ADEAC(J2DPEBlock* self) {
     J2DAlphaComp_setGX(&self->mAlphaComp);
     J2DBlend_setGX(&self->mBlend);
     fn_8005F674(self->mDither);
 }
-
+#pragma cplusplus reset
 u32 fn_800ADF0C(void) {
     return 'IBLF';
 }
@@ -2465,7 +2466,10 @@ extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
     if (self->mMaterial == 0) {
         return 0;
     }
-    return self->mMaterial->mTevBlock == 0 ? 0 : self->mMaterial->mTevBlock->getTexture(index);
+    if (self->mMaterial->mTevBlock == 0) {
+        return 0;
+    }
+    return self->mMaterial->mTevBlock->getTexture(index);
 }
 
 extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {

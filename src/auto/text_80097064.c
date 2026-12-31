@@ -111,6 +111,79 @@ typedef struct J3DAnmVtxColorKeyData {
     /* 0x3C */ u32 mAOffset;
 } J3DAnmVtxColorKeyData;
 
+typedef struct J3DAnmVisibilityFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16 unk_0x10;
+    /* 0x12 */ u16 unk_0x12;
+    /* 0x14 */ void* mAnmTable;
+    /* 0x18 */ void* mValues;
+} J3DAnmVisibilityFull;
+
+typedef struct J3DAnmVisibilityFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 unk_0x0C;
+    /* 0x0E */ u16 unk_0x0E;
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mValuesOffset;
+} J3DAnmVisibilityFullData;
+
+typedef struct J3DTevStageInfo {
+    /* 0x00 */ u8 mTevMode;
+    /* 0x01 */ u8 mTevColorA;
+    /* 0x02 */ u8 mTevColorB;
+    /* 0x03 */ u8 mTevColorC;
+    /* 0x04 */ u8 mTevColorD;
+    /* 0x05 */ u8 mTevColorOp;
+    /* 0x06 */ u8 mTevColorBias;
+    /* 0x07 */ u8 mTevColorScale;
+    /* 0x08 */ u8 mTevColorClamp;
+    /* 0x09 */ u8 mTevColorReg;
+    /* 0x0A */ u8 mTevAlphaA;
+    /* 0x0B */ u8 mTevAlphaB;
+    /* 0x0C */ u8 mTevAlphaC;
+    /* 0x0D */ u8 mTevAlphaD;
+    /* 0x0E */ u8 mTevAlphaOp;
+    /* 0x0F */ u8 mTevAlphaBias;
+    /* 0x10 */ u8 mTevAlphaScale;
+    /* 0x11 */ u8 mTevAlphaClamp;
+    /* 0x12 */ u8 mTevAlphaReg;
+    /* 0x13 */ u8 unk_0x13;
+} J3DTevStageInfo; // size 0x14
+
+typedef struct J3DTevSwapModeInfo {
+    /* 0x0 */ u8 mRasSel;
+    /* 0x1 */ u8 mTexSel;
+    /* 0x2 */ u8 unk_0x2[2];
+} J3DTevSwapModeInfo; // size 0x4
+
+typedef struct J3DTevStage {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x1 */ u8 mTevColorOp;
+    /* 0x2 */ u8 mTevColorAB;
+    /* 0x3 */ u8 mTevColorCD;
+    /* 0x4 */ u8 unk_0x4;
+    /* 0x5 */ u8 mTevAlphaOp;
+    /* 0x6 */ u8 mTevAlphaAB;
+    /* 0x7 */ u8 mTevSwapModeInfo;
+} J3DTevStage; // size 0x8
+
+/* J2DDataManage: a list of named resources */
+typedef struct J2DDataManageNode {
+    /* 0x0 */ void* mData;
+    /* 0x4 */ char* mName;
+    /* 0x8 */ struct J2DDataManageNode* mNext;
+} J2DDataManageNode;
+
+typedef struct J2DDataManage {
+    /* 0x0 */ J2DDataManageNode* mList;
+} J2DDataManage;
+
 typedef struct J3DAnmKeyLoader {
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DAnmTransformKey* mAnm;

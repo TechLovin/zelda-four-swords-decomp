@@ -168,6 +168,17 @@ JSUPtrList* fn_800859BC(JSUPtrList* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80085B5C(JKRUnitHeap* self) {
+    JKRHeap* parent = ((JKRHeap*)self)->mChildTree.getParent()->getObject();
+
+    if (parent != 0) {
+        ((JKRHeap*)self)->~JKRHeap();
+        fn_800838F4(self, parent);
+    }
+}
+#pragma cplusplus reset
+
 JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80498FB8;

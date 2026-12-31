@@ -1245,6 +1245,16 @@ extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* s
     return resReference;
 }
 
+/* J2DScreen::isUsed(const ResTIMG*) */
+extern "C" bool fn_8009DAC8(J2DScreen* self, const ResTIMG* img) {
+    return fn_80096328(self, img);
+}
+
+/* J2DScreen::isUsed(const ResFONT*) */
+extern "C" bool fn_8009DAE8(J2DScreen* self, const ResFONT* font) {
+    return fn_800963B0(self, font);
+}
+
 #pragma auto_inline off
 void* fn_8009DB08(const char* name) {
     void* resource = fn_800832A0(name, NULL);

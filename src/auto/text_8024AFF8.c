@@ -31,3 +31,31 @@ typedef struct UnkStruct_8053AAF8 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 u8 fn_80251BFC(UnkPlayer* player, s32 state);
+
+u8 fn_8024AFF8(UnkPlayer* player) {
+    if (player->unk_0xCE8 == 1) {
+        return FALSE;
+    }
+    if (player->unk_0x1240 == 0x49) {
+        player->unk_0x124D = 0;
+        if (!fn_80251BFC(player, 0)) {
+            return FALSE;
+        }
+        if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << player->index)) && player->unk_0xD60 < 0) {
+            player->unk_0x1244 = 1;
+        } else if (player->unk_0x434 != 0) {
+            if (player->unk_0x1240 == 2) {
+                return FALSE;
+            }
+            player->unk_0x1244 = 2;
+        } else {
+            player->unk_0x1244 = 0;
+        }
+        player->unk_0x124C = 1;
+        if (player->unk_0xD60 < 0 && player->unk_0xCFE == 1 && player->unk_0x1244 != 0) {
+            player->unk_0xCFE = 0;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}

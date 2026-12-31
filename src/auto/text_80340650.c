@@ -8,3 +8,8 @@ s32 fn_80340650(void) {
 s32 fn_80340658(void) {
     return 0;
 }
+
+s32 fn_80340660(void) {
+    return 0;
+}
+

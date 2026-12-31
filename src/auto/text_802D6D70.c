@@ -2,6 +2,34 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 pad_0x00[0x7F];
+    /* 0x7F */ u8 unk_0x7F;
+} UnkStruct_8053AAF8;
+
+typedef struct UnkStruct_8053AB10_24 {
+    /* 0x000 */ u8 pad_0x000[0x1E8];
+    /* 0x1E8 */ u8 unk_0x1E8;
+} UnkStruct_8053AB10_24;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 pad_0x00[0x24];
+    /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
+} UnkStruct_8053AB10;
+
+typedef struct UnkStruct_802D9FBC {
+    /* 0x00 */ u8 pad_0x00[0x1C];
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s32 unk_0x20;
+    /* 0x24 */ s32 unk_0x24;
+    /* 0x28 */ s32 unk_0x28;
+    /* 0x2C */ u8 pad_0x2C[0x98];
+    /* 0xC4 */ s32 unk_0xC4;
+} UnkStruct_802D9FBC;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
 void fn_802DD548(void) {
 
 }

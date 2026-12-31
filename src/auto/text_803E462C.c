@@ -11,3 +11,6 @@ typedef struct UnkStruct_803E462C {
 
 extern void fn_80436668(void* self);
 
+void fn_803E462C(UnkStruct_803E462C* self) {
+    fn_80436668(self->unk_0x5C);
+}

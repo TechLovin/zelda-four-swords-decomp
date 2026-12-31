@@ -4485,7 +4485,6 @@ void fn_8004942C(DVDCommandBlock* block) {
     fn_800477FC(&BB2_804B58E0, sizeof(DVDBB2), 0x420, fn_80049578);
 }
 
-extern void fn_80049908(void);
 void fn_80049464(u32 intType) {
     if (intType == 16) {
         executing_8053A508->state = -1;
@@ -6061,6 +6060,67 @@ void fn_80051AE8(void) {
         lbl_8053A67C = TRUE;
     }
 }
+
+#pragma dont_inline on
+void fn_80051B58(ARQRequest* request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length,
+                 ARQCallback callback) {
+    BOOL enabled;
+
+    request->next = NULL;
+    request->owner = owner;
+    request->type = type;
+    request->source = source;
+    request->dest = dest;
+    request->length = length;
+
+    if (callback != NULL) {
+        request->callback = callback;
+    } else {
+        request->callback = (ARQCallback)fn_80051A18;
+    }
+
+    enabled = OSDisableInterrupts();
+
+    switch (priority) {
+        case ARQ_PRIORITY_LOW:
+            if (lbl_8053A660 != NULL) {
+                lbl_8053A664->next = request;
+            } else {
+                lbl_8053A660 = request;
+            }
+            lbl_8053A664 = request;
+            break;
+        case ARQ_PRIORITY_HIGH:
+            if (lbl_8053A658 != NULL) {
+                lbl_8053A65C->next = request;
+            } else {
+                lbl_8053A658 = request;
+            }
+            lbl_8053A65C = request;
+            break;
+    }
+
+    if (lbl_8053A668 == NULL && lbl_8053A66C == NULL) {
+        if (lbl_8053A658 != NULL) {
+            if (lbl_8053A658->type == ARQ_TYPE_MRAM_TO_ARAM) {
+                fn_8004FE58(lbl_8053A658->type, lbl_8053A658->source, lbl_8053A658->dest, lbl_8053A658->length);
+            } else {
+                fn_8004FE58(lbl_8053A658->type, lbl_8053A658->dest, lbl_8053A658->source, lbl_8053A658->length);
+            }
+            lbl_8053A670 = lbl_8053A658->callback;
+            lbl_8053A668 = lbl_8053A658;
+            lbl_8053A658 = lbl_8053A658->next;
+        }
+
+        if (lbl_8053A668 == NULL) {
+            fn_80051918();
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 u32 fn_80051CB4(void) {

@@ -1016,6 +1016,15 @@ s32 ddh_cc_close(void) {
     return 0;
 }
 
+s32 ddh_cc_open(void) {
+    if (lbl_8053A708) {
+        return DDH_ERR_ALREADY_INITIALIZED;
+    }
+
+    lbl_8053A708 = TRUE;
+    return 0;
+}
+
 s32 ddh_cc_shutdown(void) {
     return 0;
 }

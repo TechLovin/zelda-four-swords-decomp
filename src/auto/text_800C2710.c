@@ -1461,11 +1461,10 @@ extern "C" void fn_800C2710(J3DModel* self) {
 
 /* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
-    if (modelData->getShapeNum() != 0) {
-        u32 shapeNum = modelData->getShapeNum();
-        self->mShapePacket =
-            (J3DShapePacket*)fn_800671B0(fn_80084478(shapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
-                                         (void*)fn_800BC958, sizeof(J3DShapePacket), shapeNum);
+    if (modelData->mShapeTable.mShapeNum != 0) {
+        self->mShapePacket = (J3DShapePacket*)fn_800671B0(
+            fn_80084478(modelData->mShapeTable.mShapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
+            (void*)fn_800BC958, sizeof(J3DShapePacket), modelData->mShapeTable.mShapeNum);
 
         for (int i = 0; i < modelData->getShapeNum(); i++) {
             self->mShapePacket[i].setShape(modelData->getShapeNodePointer(i));
@@ -1678,8 +1677,17 @@ extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
 #pragma cplusplus reset
 
 UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
-    UnkStruct_800C54B4_baseCt(self);
-    self->base.vtable = lbl_8049A958;
+    *(void**)self = lbl_8049AA08;
+    self->base.mAttribute = 0;
+    self->base.unk_0x5 = 0;
+    self->base.mFrameMax = 0;
+    self->base.mFrame = 0.0f;
+    *(void**)self = lbl_8049A96C;
+    self->unk_0xC = 0;
+    self->unk_0xE = 0;
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+    *(void**)self = lbl_8049A958;
     self->unk_0x18 = NULL;
     self->unk_0x1C = NULL;
     return self;
@@ -2200,6 +2208,27 @@ extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) 
     }
     return defaultColor;
 }
+
+extern "C" J3DZMode fn_800CBACC(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mZModeIdx != 0xFF) {
+        return J3DZMode(factory->mpZModeInfo[initData->mZModeIdx]);
+    }
+    return J3DZMode();
+}
+
+extern "C" u8 fn_800CBB2C(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mZCompLocIdx != 0xFF) {
+        return factory->mpZCompLoc[initData->mZCompLocIdx];
+    }
+    return 0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" u8 fn_800CBB64(J3DMaterialFactory* factory, s32 idx) {

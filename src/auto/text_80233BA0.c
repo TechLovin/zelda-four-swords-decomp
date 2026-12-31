@@ -11,3 +11,9 @@ typedef struct {
     Vec2f end;
 } Rect2f;
 
+void fn_80233BA0(Rect2f* __restrict dst, const Rect2f* __restrict src) {
+    dst->start.x = src->start.x;
+    dst->start.y = src->start.y;
+    dst->end.x = src->end.x;
+    dst->end.y = src->end.y;
+}

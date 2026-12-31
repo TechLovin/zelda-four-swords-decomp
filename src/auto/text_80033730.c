@@ -9,6 +9,18 @@ extern void fn_800367D8(void* track, u32 base, u32 offset);
 extern void fn_8003688C(void* track);
 extern void fn_80036BD4(void* track, u32 index);
 extern u8 fn_800360E8(void* obj);
+s32 fn_80033BAC(s32 unused, u32* obj, u32* args) {
+    u32 offset = args[1];
+    void* child = fn_80036CA8(obj, args[0]);
+
+    if (child == NULL) {
+        return 0;
+    }
+    fn_800367D8(child, obj[0], offset);
+    fn_8003688C(child);
+    return 0;
+}
+
 s32 fn_80033C1C(s32 unused, void* obj, u32* args) {
     fn_80036BD4(obj, args[0]);
     return 0;

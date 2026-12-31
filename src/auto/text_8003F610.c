@@ -543,6 +543,10 @@ s32 OSGetArenaLo(void) {
     return __OSArenaLo_80539C08;
 }
 
+s32 fn_80041848(void) {
+    return *(s32 *)0x800000D4;
+}
+
 void fn_80043644(OSMutex* mutex) {
     BOOL enabled = OSDisableInterrupts();
     OSThread* currentThread = fn_80045214();
@@ -1253,6 +1257,22 @@ s32 fn_80054A48(void *arg0) {
 
 s32 fn_80054DB0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x84);
+}
+
+BOOL fn_80056048(s32 chan) {
+    if (*(u8*)0x800030E3 & 0x80) {
+        return FALSE;
+    }
+    return fn_80072574(chan);
+}
+
+s32 fn_800568E4(s32 chan, void* workArea, CARDCallback detachCallback) {
+    s32 result = fn_80056744(chan, workArea, detachCallback, fn_800522B8);
+
+    if (result < 0) {
+        return result;
+    }
+    return fn_80053480(chan);
 }
 
 s32 fn_8005A44C(void) {

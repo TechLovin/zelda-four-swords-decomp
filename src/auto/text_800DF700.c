@@ -610,8 +610,8 @@ extern "C" void fn_800DF844(J3DModelData* self) {
     OSDisableScheduler();
 
     GDLObj dl;
-    J3DMaterial* material;
     u16 materialNum = self->mMaterialTable.mMaterialNum;
+    J3DMaterial* material;
     for (u16 i = 0; i < materialNum; i++) {
         material = self->mMaterialTable.mMaterialNodePointer[i];
         J3DDisplayListObj* dlObj = material->mSharedDLObj;

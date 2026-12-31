@@ -157,7 +157,9 @@ typedef struct JPABaseEmitter {
 } JPABaseEmitter; // size 0x114
 
 typedef struct JPABaseShapeData {
-    /* 0x00 */ u8 unk_0x0[0x1F];
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags; // 0x400000: children are drawn before their parents
+    /* 0x0C */ u8 unk_0xC[0x13];
     /* 0x1F */ u8 mTexAnmNum;
     /* 0x20 */ u8 mTexIdx;
     /* 0x21 */ u8 unk_0x21[0x3];

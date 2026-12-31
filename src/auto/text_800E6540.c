@@ -170,7 +170,11 @@ struct JPAResource {
 };
 
 typedef struct JPABaseParticle {
-    /* 0x00 */ u8 unk_0x0[0x60];
+    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x0C */ TVec3f mLocalPosition;
+    /* 0x18 */ u8 unk_0x18[0xC];
+    /* 0x24 */ TVec3f mVelocity;
+    /* 0x30 */ u8 unk_0x30[0x30];
     /* 0x60 */ f32 mParticleScaleX;
     /* 0x64 */ f32 mParticleScaleY;
     /* 0x68 */ f32 mScaleOut;

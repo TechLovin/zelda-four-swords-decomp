@@ -411,11 +411,21 @@ typedef struct J2DPictureEx {
     /* 0x128 */ virtual void unkVirtual_0x128();
     /* 0x12C */ virtual void unkVirtual_0x12C();
     /* 0x130 */ virtual bool setBlackWhite(struct JUTColor black, struct JUTColor white);
+    /* 0x134 */ virtual void unkVirtual_0x134();
+    /* 0x138 */ virtual void unkVirtual_0x138();
+    /* 0x13C */ virtual void unkVirtual_0x13C();
+    /* 0x140 */ virtual void drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* mtx);
+    /* 0x144 */ virtual void drawTexCoord(f32 x, f32 y, s16 s0, s16 t0, s16 s1, s16 t1, s16 s2, s16 t2, s16 s3, s16 t3,
+                                          Mtx* mtx);
 
-    /* 0x004 */ u8 unk_0x004[0xB1 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0x20 - 0x4];
+    /* 0x020 */ TBox2 mBounds;
+    /* 0x030 */ u8 unk_0x030[0xB1 - 0x30];
     /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
-    /* 0x0B3 */ u8 unk_0x0B3[0x124 - 0xB3];
+    /* 0x0B3 */ u8 unk_0x0B3[0x112 - 0xB3];
+    /* 0x112 */ TVec2S16 mTexCoord[4];
+    /* 0x122 */ u8 unk_0x122[0x124 - 0x122];
     /* 0x124 */ f32 mBlendColorRatio[4];
     /* 0x134 */ f32 mBlendAlphaRatio[4];
     /* 0x144 */ u8 unk_0x144[0x168 - 0x144];

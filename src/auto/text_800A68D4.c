@@ -36,7 +36,7 @@ typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
 } J2DIndTevStage;
 
-struct J2DTevBlock16 {
+struct J2DTevBlock {
     /* 0x08 */ virtual void unk_0x08();
     /* 0x0C */ virtual void unk_0x0C();
     /* 0x10 */ virtual void unk_0x10();
@@ -67,7 +67,27 @@ struct J2DTevBlock16 {
     /* 0x74 */ virtual void unk_0x74();
     /* 0x78 */ virtual void unk_0x78();
     /* 0x7C */ virtual bool insertTexture(u32 index, const ResTIMG* img, JUTPalette* palette);
+};
 
+typedef struct J2DTevBlock8 : public J2DTevBlock {
+    /* 0x004 */ u16 mTexNo[8];
+    /* 0x014 */ u16 mFontNo;
+    /* 0x016 */ J2DTevOrder mTevOrder[8];
+    /* 0x036 */ J2DGXColorS10 mTevColor[4];
+    /* 0x056 */ J2DTevStage mTevStage[8];
+    /* 0x096 */ J2DGXColor mTevKColor[4];
+    /* 0x0A6 */ u8 mTevKColorSel[8];
+    /* 0x0AE */ u8 mTevKAlphaSel[8];
+    /* 0x0B6 */ J2DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x0BC */ J2DIndTevStage mIndTevStage[8];
+    /* 0x0DC */ JUTTexture* mTexture[8];
+    /* 0x0FC */ JUTFont* mFont;
+    /* 0x100 */ JUTPalette* mPalette[8];
+    /* 0x120 */ u8 mUndeleteFlag;
+    /* 0x121 */ u8 field_0x121;
+} J2DTevBlock8;
+
+struct J2DTevBlock16 : public J2DTevBlock {
     /* 0x004 */ u16 mTexNo[8];
     /* 0x014 */ u16 mFontNo;
     /* 0x016 */ J2DTevOrder mTevOrder[16];

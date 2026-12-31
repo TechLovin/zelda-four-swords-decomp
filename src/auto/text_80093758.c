@@ -134,6 +134,16 @@ s32 fn_80096FEC(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80096FF4(J2DPane* self, u8 cullBack) {
+    GXCullMode mode = GX_CULL_NONE;
+    if (cullBack) {
+        mode = GX_CULL_BACK;
+    }
+    self->setCullBack(mode);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 /* J2DPane::setConnectParent */
 extern "C" s32 fn_80097030(J2DPane* self) {
     self->mConnected = FALSE;

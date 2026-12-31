@@ -31,3 +31,40 @@ extern const f32 lbl_8053F170;
 u8 fn_801CD2F8(s32 layer);
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
+/* same code as fn_801D76B4 */
+static inline void UnkStruct_801D74E0_init(UnkStruct_801D74E0* self) {
+    self->mIds[0] = -1;
+    self->mIds[1] = -1;
+    self->mIds[2] = -1;
+    self->mIds[3] = -1;
+    self->mIds[4] = -1;
+    self->mIds[5] = -1;
+    self->mIds[6] = -1;
+    self->mIds[7] = -1;
+    self->mIds[8] = -1;
+    self->mIds[9] = -1;
+    self->mIds[10] = -1;
+    self->mIds[11] = -1;
+    self->mIds[12] = -1;
+    self->mIds[13] = -1;
+    self->mIds[14] = -1;
+    self->mIds[15] = -1;
+    self->mLayer = 0;
+    self->unk_0x44 = 0;
+    self->mPos.x = lbl_8053F150;
+    self->mPos.y = lbl_8053F150;
+    self->mPos.z = lbl_8053F150;
+    self->unk_0x54 = 0;
+    self->unk_0x56 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5C = lbl_8053F150;
+    self->unk_0x60 = lbl_8053F150;
+    self->unk_0x64 = 0;
+}

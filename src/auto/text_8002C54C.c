@@ -226,6 +226,20 @@ void fn_8002D410(JASDspTChannel* self) {
     DCFlushRange(self, sizeof(JASDspTChannel));
 }
 
+void fn_8002D434(JASDspTChannel* self) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        self->mFirFilterParams[i] = 0;
+    }
+    self->mFirFilterParams[0] = 0x7FFF;
+    for (i = 0; i < 8; i++) {
+        self->mIirFilterParams[i] = 0;
+    }
+    self->mIirFilterParams[0] = 0x7FFF;
+    self->mIirFilterParams[4] = 0;
+}
+
 void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
 }

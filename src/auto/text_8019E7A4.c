@@ -109,7 +109,8 @@ void fn_8019E7A4(UnkActor_8019E7A4* self) {
     Mtx mtx;
 
     UnkDrawParams_init(&params);
-    makeScale(mtx, self->mScale, self->mScale, self->mScale);
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
     params.mMtx = &mtx;
     fn_801F06F0(self, lbl_80468494, self->unk_0x264 + 8, lbl_8053E460, lbl_8053E460, &params, 0);
 }

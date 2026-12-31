@@ -203,9 +203,70 @@ extern u8 lbl_804919E4[];
 extern u8 lbl_80491A88[];
 extern char lbl_80491AD0[];
 
-void* fn_80030C30(void* self, s16 flag);
+extern u8 lbl_80491A28[]; /* JASWaveBank vtable */
+extern u8 lbl_80491A9C[]; /* JASSimpleWaveBank vtable */
+
+JASSimpleWaveBank* fn_80030C30(JASSimpleWaveBank* self, s16 shouldDelete);
+JASWaveHandle* fn_80030CC0(JASWaveHandle* self, s16 shouldDelete);
+UnkStruct_80030EA4* fn_80030EA4(UnkStruct_80030EA4* self);
+JASWaveArc* fn_80030F58(JASWaveArc* self);
+JASWaveArc* fn_80030FD0(JASWaveArc* self, s16 shouldDelete);
+void fn_80066F08(void* array, void* dtor);
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count);
+void* fn_80084514(u32 size, void* heap, s32 alignment);
 char* fn_8006D9C0(char* dst, const char* src);
 u32 strlen(const char* str);
+
+JASSimpleWaveBank* fn_80030BD0(JASSimpleWaveBank* self) {
+    self->vtable = lbl_80491A28;
+    fn_80030F58(&self->mWaveArc);
+    self->vtable = lbl_80491A9C;
+    self->mWaveArc.mDisposer.vtable = lbl_80491A9C + 0x18;
+    self->mWaveTable = NULL;
+    self->mWaveTableSize = 0;
+    return self;
+}
+
+JASSimpleWaveBank* fn_80030C30(JASSimpleWaveBank* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491A9C;
+        self->mWaveArc.mDisposer.vtable = lbl_80491A9C + 0x18;
+        fn_80066F08(self->mWaveTable, (void*)fn_80030CC0);
+        fn_80030FD0(&self->mWaveArc, 0);
+        if (self != NULL) {
+            self->vtable = lbl_80491A28;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+JASWaveHandle* fn_80030CC0(JASWaveHandle* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80491A88;
+        if (self != NULL) {
+            self->vtable = lbl_804919E4;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* JASSimpleWaveBank::setWaveTableSize */
+void fn_80030D1C(JASSimpleWaveBank* self, u32 size, void* heap) {
+    void* block;
+
+    fn_80066F08(self->mWaveTable, (void*)fn_80030CC0);
+    /* new (heap, 0) JASWaveHandle[size] */
+    block = fn_80084514(size * sizeof(JASWaveHandle) + 0x10, heap, 0);
+    self->mWaveTable =
+        (JASWaveHandle*)fn_800671B0(block, (void*)fn_80030EA4, (void*)fn_80030CC0, sizeof(JASWaveHandle), size);
+    self->mWaveTableSize = size;
+}
 
 JASWaveHandle* fn_80030DA8(JASSimpleWaveBank* self, u32 index) {
     if (index >= self->mWaveTableSize) {

@@ -117,6 +117,13 @@ static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc
     return reg;
 }
 
+/* J3DColorChan::setColorChanInfo */
+static inline void J3DColorChan_setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo* info) {
+    u32 ambSrc = info->mAmbSrc;
+    ambSrc = ambSrc == 0xFFFF ? 0 : ambSrc;
+    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
+}
+
 typedef struct J3DIndTevStageInfo {
     /* 0x00 */ u8 mIndStage;
     /* 0x01 */ u8 mIndFormat;
@@ -402,8 +409,9 @@ HandlerTable* fn_800BDC0C(HandlerTable* self, s16 shouldDelete) {
 
 J3DColorChan* fn_800BDC68(J3DColorChan* self) {
     const J3DColorChanInfo* info = &lbl_8053BBD8;
-    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask,
-                                         info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc, info->mDiffuseFn, info->mAttnFn);
+    u32 ambSrc = info->mAmbSrc;
+    ambSrc = ambSrc == 0xFFFF ? 0 : ambSrc;
+    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
     return self;
 }
 

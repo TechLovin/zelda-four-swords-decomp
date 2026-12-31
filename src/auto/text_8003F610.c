@@ -6086,8 +6086,17 @@ u32 fn_8004F8A0(void) {
     return (__AIRegs[0] >> 1) & 1;
 }
 
-void fn_8004F8B0(u8 volume) {
+// AIInit inlines the two volume setters
+static inline void AISetStreamVolLeft(u8 volume) {
     __AIRegs[1] = (__AIRegs[1] & ~0xFF) | (volume & 0xFF);
+}
+
+static inline void AISetStreamVolRight(u8 volume) {
+    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
+}
+
+void fn_8004F8B0(u8 volume) {
+    AISetStreamVolLeft(volume);
 }
 
 u8 fn_8004F8CC(void) {
@@ -8589,6 +8598,17 @@ void fn_8005BA0C(void) {
     GXWGFifo.u32 = 0;
     GXWGFifo.u32 = 0;
     fn_8003F648();
+}
+
+void fn_8005BA68(void) {
+    if (__GXData->abtWaitPECopy && fn_8005A45C() != NULL) {
+        __GXAbortWaitPECopyDone();
+    }
+
+    __PIRegs[6] = 1;
+    __GXAbortWait(50);
+    __PIRegs[6] = 0;
+    __GXAbortWait(5);
 }
 
 void fn_8005BD44(void) {

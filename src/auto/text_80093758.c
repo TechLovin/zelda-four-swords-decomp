@@ -126,7 +126,7 @@ public:
     /* 0x70 */ virtual void setAnimation(J2DAnmTevRegKey* anm);
     /* 0x74 */ virtual void setAnimation(J2DAnmVisibilityFull* anm);
     /* 0x78 */ virtual void setAnimation(J2DAnmVtxColor* anm);
-    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x7C */ virtual const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform);
     /* 0x80 */ virtual void setAnimationVF(J2DAnmVisibilityFull* anm);
     /* 0x84 */ virtual void setVisibileAnimation(J2DAnmVisibilityFull* anm);
     /* 0x88 */ virtual void setAnimationVC(J2DAnmVtxColor* anm);

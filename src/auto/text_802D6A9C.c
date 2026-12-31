@@ -67,6 +67,10 @@ static inline Vec2f* UnkScene_getEntryPos(UnkScene* self, s32 index) {
     return &self->unk_0x13148[index];
 }
 
+static inline u8 UnkScene_isEntryAt(UnkScene* self, s32 index, const Vec2f* pos) {
+    return Vec2f_equals(&self->unk_0x13148[index], pos);
+}
+
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->x = x;
     v->y = y;

@@ -2154,7 +2154,7 @@ extern "C" void fn_800C2710(J3DModel* self) {
     fn_80046898(self->mBaseTransformMtx);
     fn_80046898(self->mInternalView);
     self->mMtxBuffer = 0;
-    self->mMatPacket = NULL;
+    self->mMatPacket = 0;
     self->mShapePacket = 0;
     self->mDeformData = NULL;
     self->mSkinDeform = NULL;

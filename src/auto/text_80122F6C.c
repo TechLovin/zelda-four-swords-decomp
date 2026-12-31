@@ -67,4 +67,41 @@ public:
     /* 0xC4 */ virtual u8 unkVirtual_0xC4();
 };
 
+static inline f32 getHalfSpread(f32 count) {
+    return lbl_8053C9C4 * count - lbl_8053C9C4;
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80122F6C(UnkObject* self, f32* outX, f32* outY, s32* direction) {
+    f32 offset = lbl_8053C9B4;
+
+    if (self->unkVirtual_0xC4()) {
+        offset = lbl_8053C9BC;
+    }
+
+    f32 last = fn_8022E970(*direction) - 1;
+    f32 half = lbl_8053C9C4;
+    f32 spread = half * last - half;
+
+    switch (fn_80230CFC(*direction)) {
+        case 0:
+            *outX = lbl_8053C9BC * spread + offset;
+            *outY = lbl_8053C9BC;
+            break;
+        case 1:
+            *outX = lbl_8053C9BC * spread + offset;
+            *outY = lbl_8053C9BC;
+            break;
+        case 2:
+            *outX = lbl_8053C9BC * spread + offset;
+            *outY = lbl_8053C9B8;
+            break;
+        case 3:
+            *outX = lbl_8053C9BC * spread + offset;
+            *outY = lbl_8053C9BC;
+            break;
+    }
+}
 #pragma cplusplus reset

@@ -88,9 +88,9 @@ void fn_80347B20(UnkActor* self) {
     self->unk_0x26C = lbl_8054243C;
     self->unk_0x268 = lbl_80542438;
     self->unk_0x234.x = self->unk_0x234.y = self->unk_0x234.z = lbl_80542438;
-    self->unk_0x270 = self->mParams.unk_b23;
+    self->unk_0x270 = (self->mParam >> 8) & 1;
     self->unk_0x24C = 0x400;
-    if (self->mParams.unk_b27 == 1) {
+    if (((self->mParam >> 4) & 1) == 1) {
         self->mState = 1;
         self->mTile = fn_80226850(&self->mPos, self->mLayer);
         self->unk_0xB0 = 0;
@@ -98,17 +98,17 @@ void fn_80347B20(UnkActor* self) {
         self->mState = 0;
         self->unk_0xB0 = 0x20000;
     }
-    self->mSpeed = self->mParams.mSpeed;
+    self->mSpeed = (self->mParam >> 27) & 3; /* 0: not moving */
     if (self->mSpeed != 0) {
         const Vec3f* velocity;
 
-        self->mDirection = self->mParams.mDirection;
+        self->mDirection = (self->mParam >> 22) & 3;
         velocity = &lbl_80472010[self->mDirection | ((self->mSpeed - 1) << 2)];
         self->mVelocity.x = velocity->x;
         self->mVelocity.y = velocity->y;
         self->mVelocity.z = velocity->z;
     }
     self->unk_0x250 = -1;
-    self->unk_0x271 = self->mParams.unk_b31;
+    self->unk_0x271 = self->mParam & 1;
     self->unk_0x25C = 0;
 }

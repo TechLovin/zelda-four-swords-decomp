@@ -4904,6 +4904,7 @@ extern "C" void fn_800D9020(J3DTevBlockPatched* self) {
     }
 }
 
+#pragma cplusplus reset
 void fn_800D90B8(J3DTevBlockPatched* self) {
     u8 stageNum = self->mTevStageNum;
     u32 i;
@@ -4916,7 +4917,6 @@ void fn_800D90B8(J3DTevBlockPatched* self) {
         loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
     }
 }
-
 void fn_800D91A4(J3DTevBlock1* self) {
     if (self->mTexNo[0] != 0xFFFF) {
         fn_800C179C(0, &self->mTexNo[0]);

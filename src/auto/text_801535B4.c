@@ -158,7 +158,7 @@ void* fn_80154310(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 #pragma pop
 f32 fn_8015436C(f32 x) {
-    return (f32)__fabs(x);
+    return fabsf(x);
 }
 
 f32 fn_80154378(f32 x) {

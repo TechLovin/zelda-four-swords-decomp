@@ -11026,11 +11026,11 @@ s32 fn_800620EC(void) {
     }
 }
 
-s32 fn_80062B8C(void) {
+s32 fn_80062B8C(TRKBuffer* buffer) {
     return 0;
 }
 
-s32 fn_80062B94(void) {
+s32 fn_80062B94(TRKBuffer* buffer) {
     return 0;
 }
 

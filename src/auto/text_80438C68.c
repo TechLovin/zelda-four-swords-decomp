@@ -67,6 +67,10 @@ void fn_80458F9C(void* self, u32 fadeCount);
 
 static inline s32 getCount(const UnkActorManager* self) { return self->mCount; }
 
+static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
+    return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);
+}
+
 static inline UnkActor* getDeth(s32 index) {
     UnkActor* actor = fn_801F856C()->mActors[index];
 
@@ -74,4 +78,50 @@ static inline UnkActor* getDeth(s32 index) {
         return actor;
     }
     return NULL;
+}
+
+void fn_80438C68(UnkStruct_80438E10* self) {
+    switch (self->unk_0x58) {
+        case 0:
+            if (self->unk_0x44 == -1) {
+                self->unk_0x44 = fn_801F9484(fn_801F856C(), 'TNGL', fn_8023DE58(0), fn_8023E724(fn_8022EA0C(0)),
+                                             self->unk_0x48, -1, -1);
+                self->unk_0x5F = fn_8022ADB0();
+                if (self->unk_0x5F == 0) {
+                    fn_8022ADE4();
+                }
+            }
+            if (self->unk_0x44 > 0) {
+                self->unk_0x58 = 1;
+                self->unk_0x59 = 0xFF;
+            }
+            break;
+        case 1:
+            switch (self->unk_0x59) {
+                case 0:
+                    self->unk_0x58 = 2;
+                    break;
+                case 1:
+                case 2: {
+                    s32 count;
+                    s32 i;
+
+                    fn_8043D67C(lbl_8053AED0, 0x33A, 0, lbl_80529DEC.unk_0x24F);
+                    self->unk_0x38++;
+                    self->unk_0x58 = 3;
+                    self->unk_0x40 = 5;
+                    fn_80458F9C(lbl_8053AF80, 20);
+                    count = getCount(fn_801F856C());
+                    for (i = 0; i < count; i++) {
+                        UnkActor* actor = getDeth(i);
+
+                        if (actor != NULL) {
+                            fn_802B7CD8(actor);
+                        }
+                    }
+                    break;
+                }
+            }
+            break;
+    }
 }

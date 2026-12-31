@@ -12,15 +12,6 @@ typedef struct UnkPos {
 u16 fn_8022461C(UnkPos* pos, s32 layer);
 s32 fn_802265DC(UnkPos* pos, s32 layer, s32 arg2);
 
-static inline s32 checkTile(UnkPos* pos, s32 layer) {
-    s32 type = fn_8022461C(pos, layer);
-
-    if (type == 3 || type == 14 || type == 2) {
-        return 0;
-    }
-    return fn_802265DC(pos, layer, 0);
-}
-
 s32 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
     return checkTile(pos, layer);
 }

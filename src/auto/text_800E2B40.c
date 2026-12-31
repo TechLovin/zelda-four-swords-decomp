@@ -764,6 +764,12 @@ JFWDisplay* fn_800E4D30(JFWDisplay* self, s16 flag) {
     return self;
 }
 
+void fn_800E5904(JFWDisplay* self, s32 count) {
+    while (count-- > 0) {
+        fn_800E5954(self->mTickRate, self->mFrameRate);
+    }
+}
+
 extern JSUPtrList lbl_80539BA0; /* JFWAlarm::sList */
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

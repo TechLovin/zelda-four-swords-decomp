@@ -60,6 +60,10 @@ u32 fn_800AE16C(void) {
     return 'TV16';
 }
 
+void fn_800AE180(J2DTevBlock16* self, u32 index, u16 texNo) {
+    self->mTexNo[index] = texNo;
+}
+
 void fn_800AED20(void) {
 
 }

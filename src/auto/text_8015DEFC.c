@@ -13,3 +13,16 @@ typedef struct UnkActor_8015DEFC {
 void fn_8015EA2C(UnkActor_8015DEFC* self);
 void fn_8015DF7C(UnkActor_8015DEFC* self);
 
+void fn_8015DEFC(UnkActor_8015DEFC* self) {
+    s32 i;
+
+    fn_8015EA2C(self);
+    if (self->unk_0x230 != 5) {
+        fn_8015DF7C(self);
+    }
+    for (i = 0; i < 3; i++) {
+        if (self->unk_0x234[i] > 0) {
+            self->unk_0x234[i]--;
+        }
+    }
+}

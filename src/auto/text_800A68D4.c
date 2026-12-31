@@ -4279,6 +4279,38 @@ void fn_800BA67C(void* self, s32 slot, u16 index) {
     J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
 }
 
+typedef struct J3DSys J3DSys;
+
+typedef struct GXTexObj {
+    u32 dummy[8];
+} GXTexObj; // size 0x20
+
+void fn_8005B93C(u8 numTexGens);              /* GXSetNumTexGens */
+void fn_8005C46C(GXCullMode mode);            /* GXSetCullMode */
+void fn_8005C4B0(u8 enable);                  /* GXSetCoPlanar */
+void fn_8005D1E8(s32 chan, J2DGXColor color); /* GXSetChanAmbColor */
+void fn_8005D2D8(s32 chan, J2DGXColor color); /* GXSetChanMatColor */
+void fn_8005D3C8(u8 numChans);                /* GXSetNumChans */
+/* GXSetChanCtrl */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn);
+/* GXInitTexObj */
+void fn_8005D6E0(GXTexObj* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
+void fn_8005DC74(GXTexObj* obj, s32 mapID);   /* GXLoadTexObj */
+void fn_8005F11C(u8 numStages);               /* GXSetNumTevStages */
+
+extern J2DGXColor lbl_80539DB8; /* ColorBlack (inferred) */
+extern J2DGXColor lbl_80539DBC; /* ColorWhite (inferred) */
+extern u8 lbl_8049A380[0x10];   /* NullTexData (inferred) */
+
+/* J3DSys, names inferred from J3DGraphBase */
+void fn_800BAEB8(J3DSys* self); /* reinitGenMode */
+void fn_800BAF04(J3DSys* self); /* reinitLighting */
+void fn_800BAFB0(J3DSys* self); /* reinitTransform */
+void fn_800BB0B4(J3DSys* self); /* reinitTexture */
+void fn_800BB158(J3DSys* self); /* reinitTevStages */
+void fn_800BB460(J3DSys* self); /* reinitIndStages */
+void fn_800BB558(J3DSys* self); /* reinitPixelProc */
+
 void fn_800BB5EC(void) {
 
 }

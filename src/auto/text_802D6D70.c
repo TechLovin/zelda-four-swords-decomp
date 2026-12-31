@@ -343,6 +343,13 @@ void fn_802D79E8(UnkStruct_8053AAF8_04_0C* self, s32 index, f32 arg2, f32 arg3, 
     }
 }
 
+u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
+    if (arg1 < 8) {
+        return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][0];
+    }
+    return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][arg1 - 7];
+}
+
 u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }

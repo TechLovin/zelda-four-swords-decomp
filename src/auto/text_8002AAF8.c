@@ -96,8 +96,8 @@ typedef struct JASWaveInfo {
 } JASWaveInfo; // size 0x28
 
 typedef struct JASChannelParams {
-    /* 0x00 */ f32 mPitch;
-    /* 0x04 */ f32 mVolume;
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mPitch;
     /* 0x08 */ f32 unk_0x08;
     /* 0x0C */ f32 mPan;
     /* 0x10 */ f32 unk_0x10;
@@ -105,12 +105,23 @@ typedef struct JASChannelParams {
 } JASChannelParams; // size 0x18
 
 typedef struct JASSoundParams {
-    /* 0x00 */ f32 mPitch;
+    /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 unk_0x04;
-    /* 0x08 */ f32 mVolume;
+    /* 0x08 */ f32 mPitch;
     /* 0x0C */ f32 mPan;
     /* 0x10 */ f32 unk_0x10;
 } JASSoundParams; // size 0x14
+
+extern const f32 lbl_8053B0C0; // 1.0f
+extern const f32 lbl_8053B0C4; // 0.0f
+extern const f32 lbl_8053B0C8; // 0.5f
+extern s32 lbl_80539BD8[2];
+
+extern "C" {
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); // __construct_array
+void fn_8002D604(JASLfo* self);                                              // JASLfo::JASLfo
+void fn_8002D78C(JASOscillator* self);                                       // JASOscillator::JASOscillator
+}
 
 /* JAudio2's JASChannel */
 class JASChannel {

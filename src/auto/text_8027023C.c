@@ -6,7 +6,8 @@
 typedef struct UnkStruct_8027023C {
     /* 0x0000 */ u8 unk_0x0000[4];
     /* 0x0004 */ s32 unk_0x0004; // index into lbl_80529DEC.unk_0x1F4
-    /* 0x0008 */ u8 unk_0x0008[0xC6C];
+    /* 0x0008 */ u8 unk_0x0008[0xC68];
+    /* 0x0C70 */ s32 unk_0x0C70; // highest unk_0x0C74 so far
     /* 0x0C74 */ s32 unk_0x0C74;
     /* 0x0C78 */ s32 unk_0x0C78;
     /* 0x0C7C */ s32 unk_0x0C7C;

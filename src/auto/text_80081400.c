@@ -98,6 +98,39 @@ void fn_800838F4(void* ptr, JKRHeap* heap);                                     
 s32 fn_80083AD0(JKRHeap* heap, int alignment); /* JKRHeap::getMaxAllocatableSize */
 void fn_8008425C(void* self);                  /* JKRHeap::dispose */
 
+JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
+    JKRExpHeap* heap;
+    u32 alignedSize;
+    u8* memory;
+    u8* data;
+
+    if (parent == NULL) {
+        parent = lbl_8053A8B0;
+    }
+    if (size == 0xFFFFFFFF) {
+        size = fn_80083AD0(parent, 0x10);
+    }
+    alignedSize = size & ~0xF;
+    if (alignedSize < sizeof(JKRExpHeap) + sizeof(CMemBlock)) {
+        return NULL;
+    }
+    memory = (u8*)fn_80083868(alignedSize, 0x10, parent);
+    data = memory + sizeof(JKRExpHeap);
+    if (memory == NULL) {
+        return NULL;
+    }
+    heap = (JKRExpHeap*)memory;
+    if (heap != NULL) {
+        heap = fn_8008163C(heap, data, alignedSize - sizeof(JKRExpHeap), parent, errorFlag);
+    }
+    if (heap == NULL) {
+        fn_800838F4(memory, NULL);
+        return NULL;
+    }
+    heap->unk_0x6E = FALSE;
+    return heap;
+}
+
 void fn_80081F48(void) {
 
 }
@@ -111,6 +144,10 @@ BOOL fn_80082F00(void* self, HeapState* a, HeapState* b) {
         result = FALSE;
     }
     return result;
+}
+
+u32 fn_80082F30(void) {
+    return 'EXPH';
 }
 
 u8 fn_80082F3C(void *arg0) {

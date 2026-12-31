@@ -1238,6 +1238,14 @@ extern "C" void fn_800B5CCC(J2DTexMtx* self, u32 index) {
     fn_8005FEC8(self->mTexMtx, index * 3 + 0x1E, self->mTexMtxType);
 }
 
+extern "C" void fn_800B5CFC(J2DTexMtx* self) {
+    if (self->mTexMtxDCC == 0) {
+        fn_800B5D64(self, &self->mTexSRT, self->mCenter, self->mTexMtx);
+    } else if (self->mTexMtxDCC == 1) {
+        fn_800B5EF4(self, &self->mTexSRT, self->mTexMtx);
+    }
+}
+
 extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage) {
     fn_8005E4A4(tevStage, self->getIndStage(), self->getIndFormat(), self->getBiasSel(), self->getMtxSel(),
                 self->getWrapS(), self->getWrapT(), self->getPrev(), self->getLod(), self->getAlphaSel());

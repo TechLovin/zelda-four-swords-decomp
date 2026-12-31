@@ -258,6 +258,21 @@ extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F4A8(JAUSoundObject* self) {
+    for (s32 i = 0; i < self->getNumHandles(); i++) {
+        if (!(self->unk_0x10 & (1 << i))) {
+            JAISoundHandle* handle = self->getHandle(i);
+            if (handle->mSound == 0) {
+                return handle;
+            }
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 

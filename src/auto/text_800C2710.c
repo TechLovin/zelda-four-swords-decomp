@@ -5066,6 +5066,26 @@ void fn_800DE82C(void) {
 
 }
 
+void fn_800DE830(J3DTevBlock16* self) {
+    u32 i = 0;
+    u8* start;
+    u8* reg;
+    u16 texNo;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = lbl_8053A760->ptr;
+    while (TRUE) {
+        reg = lbl_8053A760->ptr;
+        if (!fn_800C176C(reg)) {
+            break;
+        }
+        texNo = fn_800C1790(reg);
+        fn_800C179C(i, &texNo);
+        i++;
+    }
+    fn_80040F90(start, lbl_8053A760->ptr - start);
+}
+
 s32 fn_800DE8D0(void) {
     return 0x54564231;
 }

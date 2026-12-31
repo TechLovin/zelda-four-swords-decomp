@@ -101,6 +101,16 @@ s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
+void* fn_8008E6A4(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_80086EDC(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
+
 void* fn_8008E750(GlobalObject* object, s16 flag) {
     if (object != NULL) {
         fn_80086EDC(object, 0);

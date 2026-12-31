@@ -52,3 +52,30 @@ public:
     /* 0x24C */ s32 unk_0x24C;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8028A894(UnkActor* self) {
+    self->unk_0x060 = lbl_805404B8;
+    self->unk_0x064 = lbl_805404B8;
+    self->unk_0x068 = lbl_80540498;
+    self->unk_0x06C = lbl_80540498;
+    self->unk_0x080 = lbl_80540494;
+    self->unk_0x084 = lbl_80540494;
+    self->unk_0x088 = lbl_80540494;
+    self->unk_0x08C = lbl_80540494;
+    self->unk_0x108 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = self->unkVirtual_0x34();
+    if (self->unk_0x240 != 0) {
+        self->unk_0x244 = lbl_80540498;
+        self->unk_0x010 = self->unk_0x028 + self->unk_0x244;
+    } else {
+        self->unk_0x244 = lbl_80540494;
+    }
+    self->unk_0x03C = lbl_80540494;
+    self->unk_0x040 = lbl_80540494;
+    self->unk_0x044 = lbl_80540494;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = -1;
+}
+#pragma cplusplus reset

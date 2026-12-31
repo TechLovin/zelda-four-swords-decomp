@@ -48,3 +48,8 @@ u8 fn_80215D38(UnkStruct_80215DB8* self) {
     }
     return result;
 }
+
+void fn_80215D8C(UnkStruct_80215DB8* self, s32 index) {
+    start(&self->mEntries[index].unk_0x8);
+}
+

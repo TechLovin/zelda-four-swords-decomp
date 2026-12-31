@@ -39,8 +39,8 @@ static inline f32 sqrtf(f32 x) {
 
 /* Same as fn_801CD8E4 (text_801CD8E4.c) */
 static inline BOOL approachValue(f32* value, f32 target, f32 ratio, f32 threshold) {
-    if (ratio > lbl_8053EF60) {
-        ratio = lbl_8053EF60;
+    if (ratio > 1.0f) {
+        ratio = 1.0f;
     }
     threshold = __fabsf(threshold);
     *value += ratio * (target - *value);
@@ -87,8 +87,8 @@ extern "C" bool fn_801CD754(Vec2* __restrict pos, const Vec2* target, f32 ratio,
         } else if (distance * ratio > maxStep) {
             ratio = clamp(maxStep * (1.0f / distance), 0.0f, ratio);
         }
-        approach(&pos->x, target->x, ratio);
-        approach(&pos->y, target->y, ratio);
+        approachValue(&pos->x, target->x, ratio, 0.0f);
+        approachValue(&pos->y, target->y, ratio, 0.0f);
     }
     reached = *pos == *target;
     return !reached;

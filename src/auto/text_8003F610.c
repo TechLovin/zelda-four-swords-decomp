@@ -1134,6 +1134,10 @@ extern s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 r
 extern void fn_80063EFC(TRKBuffer* buffer);              // TRKTargetAddExceptionInfo
 extern void fn_80063F80(TRKBuffer* buffer);              // TRKTargetAddStopInfo
 extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
+extern s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length); // TRKAppendBuffer_ui8
+extern TRKBuffer* TRKGetBuffer(s32 bufferId);
+extern BOOL TRKTargetStopped(void);
+extern s32 TRKTargetContinue(void);
 
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);

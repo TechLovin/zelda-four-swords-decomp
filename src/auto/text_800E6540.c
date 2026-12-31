@@ -199,9 +199,8 @@ void fn_800E768C(JPAEmitterWorkData* work) {
 void fn_800E76A8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape);
-    s32 frame = maxFrm * ptcl->mTime;
+    s32 frame = (s32)(maxFrm * ptcl->mTime) + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
 
-    frame += JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
     ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % maxFrm);
 }
 
@@ -282,6 +281,10 @@ JPABaseEmitter* fn_800EBE1C(JPAEmitterManager* self, const TVec3f* pos, u16 resI
         return emitter;
     }
     return NULL;
+}
+
+void fn_800EC5A4(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
 }
 
 void fn_800EEA7C(void) {

@@ -1399,6 +1399,7 @@ extern s32 fn_80055998(s32 chan, s32* xferBytes, CARDCallback callback); // CARD
 extern s32 fn_80056BB8(s32 chan, u16 encode, CARDCallback callback); // __CARDFormatRegionAsync
 extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
 extern BOOL fn_80071F64(s32 chan, void* buf, s32 len, u32 type); // EXIImmEx
+extern BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, void (*callback)(s32 chan, OSContext* context));
 extern BOOL EXIDeselect(s32 chan);
 extern BOOL EXIUnlock(s32 chan);
 extern s32 fn_80052C44(s32 chan, CARDCallback txCallback, CARDCallback exiCallback); // __CARDStart
@@ -6848,6 +6849,30 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
 
     return CARD_RESULT_NOPERM;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80057360(CARDControl* card, CARDDir* ent) {
+    DVDDiskID* diskID = card->diskID;
+    s32 result;
+    u8 perm;
+
+    result = fn_800572CC(card, ent);
+    if (result == CARD_RESULT_NOPERM) {
+        perm = ent->permission & lbl_80539CCA;
+        if ((perm & CARD_ATTR_GLOBAL) && fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
+            fn_8006AEE4(ent->company, lbl_804B5DC0.company, sizeof(ent->company)) == 0) {
+            return CARD_RESULT_READY;
+        }
+        if ((perm & CARD_ATTR_COMPANY) &&
+            fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
+            fn_8006AEE4(ent->company, diskID->company, sizeof(ent->company)) == 0) {
+            return CARD_RESULT_READY;
+        }
+    }
+
+    return result;
+}
+#pragma use_lmw_stmw reset
 
 // __CARDGetFileNo
 static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pfileNo) {

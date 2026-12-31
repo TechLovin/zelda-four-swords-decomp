@@ -4,3 +4,8 @@
 void fn_80200A80(void) {
 
 }
+
+void fn_80200A84(void) {
+
+}
+

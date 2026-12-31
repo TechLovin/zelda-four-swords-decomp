@@ -4357,56 +4357,6 @@ extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1,
 }
 #pragma auto_inline reset
 
-void fn_800D27A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    extern M2C_UNK lbl_8049AF08;
-    s32 var_r30;
-    s32 var_r31;
-    s32 var_r5;
-    s32 var_r6;
-    u8 *temp_r3;
-    u8 *temp_r3_2;
-    u8 *temp_r3_3;
-    u8 *temp_r3_4;
-    u8 *temp_r5;
-    u8 temp_r8;
-
-    var_r30 = arg1;
-    if (arg1 >= 8) {
-        var_r30 = 0;
-    }
-    var_r31 = arg4;
-    if (arg4 >= 8) {
-        var_r31 = 0;
-    }
-    if ((u32) (M2C_FIELD(lbl_8053A760, u8 **, 8) + 5) > (u32) M2C_FIELD(lbl_8053A760, u32 *, 0xC)) {
-        fn_800711D4();
-    }
-    var_r6 = 0;
-    if ((arg5 != 0xFF) && !(arg5 & 0x100)) {
-        var_r6 = 1;
-    }
-    var_r5 = 0;
-    if ((arg2 != 0xFF) && !(arg2 & 0x100)) {
-        var_r5 = 1;
-    }
-    temp_r5 = M2C_FIELD(lbl_8053A760, u8 **, 8);
-    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r5 + 1);
-    *temp_r5 = 0x61;
-    temp_r8 = ((((s32) ((arg0 >> 0x1FU) + arg0) >> 1) + 0x28) << 0x18) | ((*(&lbl_8049AF08 + (arg6 & 0xF)) << 0x13) | (((var_r6 << 0x12) & 0x03FC0000) | ((var_r31 << 0xF) | (((arg5 << 0xC) & 0x7000) | ((*(&lbl_8049AF08 + (arg3 & 0xF)) << 7) | (((var_r30 * 8) & ~7) | (arg2 & 7) | ((var_r5 << 6) & 0x3FC0)))))));
-    temp_r3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
-    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3 + 1);
-    *temp_r3 = (u8) (temp_r8 >> 0x18U);
-    temp_r3_2 = M2C_FIELD(lbl_8053A760, u8 **, 8);
-    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_2 + 1);
-    *temp_r3_2 = (u8) (temp_r8 >> 0x10U);
-    temp_r3_3 = M2C_FIELD(lbl_8053A760, u8 **, 8);
-    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_3 + 1);
-    *temp_r3_3 = (u8) (temp_r8 >> 8U);
-    temp_r3_4 = M2C_FIELD(lbl_8053A760, u8 **, 8);
-    M2C_FIELD(lbl_8053A760, u8 **, 8) = (u8 *) (temp_r3_4 + 1);
-    *temp_r3_4 = temp_r8;
-}
-
 #pragma auto_inline off /* the tev blocks, a separate file, call it */
 void fn_800D2930(s32 arg0, void *arg1) {
     s32 temp_r5;

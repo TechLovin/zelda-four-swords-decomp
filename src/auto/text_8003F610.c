@@ -6940,6 +6940,12 @@ s32 fn_80065E40(void) {
     return gDBCommTable.peek();
 }
 
+void fn_80065E70(void) {
+    if (TRK_Use_BBA[0] == 0 && gDBCommTable.initInterrupts != NULL) {
+        gDBCommTable.initInterrupts();
+    }
+}
+
 s32 TRKTargetContinue(void) {
     TRKTargetSetStopped(FALSE);
     UnreserveEXI2Port();

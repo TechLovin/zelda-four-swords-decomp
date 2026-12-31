@@ -259,6 +259,18 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_800BB774(J3DVertexBuffer* self) {
+    lbl_80536C50.mVtxPos = self->mCurrentVtxPos;
+    lbl_80536C50.mVtxNrm = self->mCurrentVtxNrm;
+    lbl_80536C50.mVtxCol = self->mCurrentVtxCol;
+}
+
+void fn_800BB798(J3DDrawMtxData* self) {
+    self->mEntryNum = 0;
+    self->mDrawMtxFlag = NULL;
+    self->mDrawMtxIndex = NULL;
+}
+
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mMaxSize = (size + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = displayList;

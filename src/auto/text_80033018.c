@@ -138,7 +138,7 @@ s32 fn_800333D8(JASSeqCtrl* ctrl, JASTrack* track) {
     }
     fn_8003353C(ctrl);
     while ((ctrl->mWaitTimer == 0 || ctrl->unk_0x44 != 0) && ctrl->unk_0x51 == 0) {
-        if (ctrl->mParser->vtable->parse(ctrl->mParser, track) < 0) {
+        if (ctrl->mParser == NULL) {
             return -1;
         }
     }

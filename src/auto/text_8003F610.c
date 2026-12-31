@@ -7653,6 +7653,36 @@ s32 TRKInitializeDispatcher(void) {
     return 0;
 }
 
+s32 fn_80061E24(TRKBuffer* buffer) {
+    CommandReply reply;
+    s32 replyError;
+
+    switch (fn_80063B50()) {
+    case 0:
+        replyError = DSREPLY_NoError;
+        break;
+    case DS_InvalidProcessID:
+        replyError = DSREPLY_InvalidProcessID;
+        break;
+    case DS_InvalidThreadID:
+        replyError = DSREPLY_InvalidThreadID;
+        break;
+    case DS_OsError:
+        replyError = DSREPLY_OsError;
+        break;
+    default:
+        replyError = DSREPLY_Error;
+        break;
+    }
+
+    memset(&reply, 0, sizeof(CommandReply));
+    reply.commandID = DSMSG_ReplyACK;
+    reply.length = sizeof(CommandReply);
+    reply.replyError = replyError;
+    fn_80065DC8(&reply, sizeof(CommandReply));
+    return 0;
+}
+
 s32 fn_800620EC(void) {
     MWTRACE(1, "DoContinue\n");
 

@@ -813,6 +813,15 @@ J2DIndTexMtx* fn_800AE07C(J2DIndTexMtx* self, s16 flag) {
     return self;
 }
 
+J2DIndTexCoordScale* fn_800AE0B8(J2DIndTexCoordScale* self, s16 flag) {
+    if (self != NULL) {
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus reset
 
 void fn_800AE0F4(void) {

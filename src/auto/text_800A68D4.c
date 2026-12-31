@@ -2216,7 +2216,7 @@ extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800AF59C(J2DIndTexMtx* self) {
+extern "C" void fn_800AF59C(J2DIndTexMtxInfo* self) {
     *self = lbl_80463234;
 }
 

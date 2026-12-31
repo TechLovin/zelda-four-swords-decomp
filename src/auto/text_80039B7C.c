@@ -66,6 +66,10 @@ void fn_80039C00(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     }
 }
 
+void fn_80039C80(f32 level) {
+    lbl_80539BE0 = lbl_8053B290 * level;
+}
+
 void fn_8003A500(void) {
     extern s8 lbl_8053A3B0;
     lbl_8053A3B0 = 1;

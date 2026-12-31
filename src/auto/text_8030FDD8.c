@@ -31,20 +31,24 @@ extern const f32 lbl_8054177C;
 void fn_801F06F0(UnkActor_8030FDD8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 void fn_80307AC8(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-static inline s32 getSpriteIndex(UnkActor_8030FDD8* self) {
-    s32 index = self->unk_0x238 * 2;
-
-    index += self->unk_0x240;
-    index += 0xEC;
+static inline s32 getSpriteIndex(s32 index, s32 offset) {
+    index = offset + index;
     return index;
 }
 
 void fn_8030FDD8(UnkActor_8030FDD8* self) {
+    s32 index;
+    s32 offset;
+
     if (self->unk_0x288) {
         fn_801F06F0(self, lbl_80471420, self->unk_0x240 + 0x12C, lbl_8054177C, lbl_8054177C, NULL, 0);
         fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x240 + 0x12C, 0, 0, -1);
     } else {
-        fn_801F06F0(self, lbl_80471420, self->unk_0x238 * 2 + self->unk_0x240 + 0xEC, lbl_8054177C, lbl_8054177C, NULL, 0);
-        fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x238 * 2 + self->unk_0x240 + 0xEC, 0, 0, -1);
+        offset = self->unk_0x238 * 2;
+        index = offset + self->unk_0x240;
+        fn_801F06F0(self, lbl_80471420, index + 0xEC, lbl_8054177C, lbl_8054177C, NULL, 0);
+        offset = self->unk_0x238 * 2;
+        index = offset + self->unk_0x240;
+        fn_80307AC8(self->unk_0x198, self->unk_0x4, &self->mPos, index + 0xEC, 0, 0, -1);
     }
 }

@@ -193,6 +193,9 @@ typedef struct JPAExtraShapeData {
     /* 0x34 */ f32 mAlphaInValue;
     /* 0x38 */ f32 mAlphaBaseValue;
     /* 0x3C */ f32 mAlphaOutValue;
+    /* 0x40 */ f32 mAlphaWaveParam1;
+    /* 0x44 */ f32 mAlphaWaveParam2;
+    /* 0x48 */ f32 mAlphaWaveParam3;
 } JPAExtraShapeData;
 
 typedef struct JPAExtraShape {

@@ -54,15 +54,13 @@ static inline void JAISoundHandles_ct(JAUSoundObject* self, JAISoundHandle* hand
     self->mNumHandles = numHandles;
 }
 
-/* new (heap, 0) JAISoundHandle[count] */
-static inline JAISoundHandle* JAISoundHandle_newArray(u32 count, JKRHeap* heap) {
-    return (JAISoundHandle*)fn_800671B0(
-        fn_80084514(count * sizeof(JAISoundHandle) + 0x10, heap, 0), (void*)fn_8003B320,
-        (void*)fn_8003B2D0, sizeof(JAISoundHandle), count);
-}
-
 JAUSoundObject* fn_8003EE34(JAUSoundObject* self, void* position, u8 numHandles, JKRHeap* heap) {
-    JAISoundHandles_ct(self, JAISoundHandle_newArray(numHandles, heap), numHandles);
+    /* new (heap, 0) JAISoundHandle[numHandles] */
+    JAISoundHandles_ct(self,
+                       (JAISoundHandle*)fn_800671B0(
+                           fn_80084514(numHandles * sizeof(JAISoundHandle) + 0x10, heap, 0),
+                           (void*)fn_8003B320, (void*)fn_8003B2D0, sizeof(JAISoundHandle), numHandles),
+                       numHandles);
     self->vtable = lbl_804955B8;
     self->unk_0x10 = 0;
     self->mPosition = position;

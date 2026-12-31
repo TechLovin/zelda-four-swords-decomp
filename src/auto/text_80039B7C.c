@@ -43,8 +43,9 @@ s32 fn_80039E20(u32* commands, u32 count, void (*callback)(void));
 extern const f32 lbl_8053B290;
 void fn_80039B80(u32 index) {
     u32 commands[2];
+    u16 mask = fn_8002D574(index);
 
-    commands[0] = (index << 16) | fn_8002D574(index);
+    commands[0] = (index << 16) | mask;
     fn_80039E20(commands, 0, NULL);
 }
 

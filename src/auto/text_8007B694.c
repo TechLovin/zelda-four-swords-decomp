@@ -175,6 +175,10 @@ extern u8 lbl_80498C60[];        // JKRArchive's vtable
 extern u32 lbl_8053A7F0;         // JKRArchive::sCurrentDirID
 extern JKRArchive* lbl_8053A8A0; // JKRFileLoader::sCurrentVolume
 extern JKRHeap* lbl_8053A8AC;    // JKRHeap::sCurrentHeap
+extern JSUPtrList lbl_8052E844;  // JKRFileLoader::sVolumeList
+
+s32 fn_8004810C(const char* path); // DVDConvertPathToEntrynum
+JKRArchive* fn_8007C9C0(s32 entryNum, s32 mountMode, JKRHeap* heap, s32 mountDirection); // JKRArchive::mount
 
 /* A path component, lower-cased and hashed. */
 typedef struct JKRArcName {

@@ -1478,6 +1478,21 @@ s32 fn_80062B9C(TRKBuffer* buffer) {
     return 0;
 }
 
+s32 fn_80062C4C(TRKBuffer* buffer) {
+    CommandReply reply;
+    TRKEvent event;
+
+    lbl_804B8090[0] = FALSE;
+    memset(&reply, 0, sizeof(CommandReply));
+    reply.commandID = DSMSG_ReplyACK;
+    reply.length = sizeof(CommandReply);
+    reply.replyError = 0;
+    fn_80065DC8(&reply, sizeof(CommandReply));
+    fn_80060CA4(&event, NUBEVENT_Shutdown);
+    fn_80060CBC(&event);
+    return 0;
+}
+
 s32 fn_80063500(void) {
     return 0;
 }

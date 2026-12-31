@@ -6127,9 +6127,12 @@ void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005F4E0(u8 updateEnable) {
-    SET_REG_FIELD(__GXData->cmode0, 1, 3, updateEnable);
-    GX_WRITE_BP_REG(__GXData->cmode0);
+void fn_8005F4E0(u32 updateEnable) {
+    u32 reg = __GXData->cmode0;
+
+    SET_REG_FIELD(reg, 1, 3, updateEnable);
+    GX_WRITE_BP_REG(reg);
+    __GXData->cmode0 = reg;
     __GXData->bpSent = 0;
 }
 
@@ -6166,8 +6169,8 @@ void fn_8005F674(u8 dither) {
 void fn_8005F6A0(u8 enable, u8 alpha) {
     u32 reg = __GXData->cmode1;
 
-    reg = (reg & ~0xFF) | alpha;
-    reg = (reg & ~0x100) | ((u32)enable << 8);
+    SET_REG_FIELD(reg, 8, 0, alpha);
+    SET_REG_FIELD(reg, 1, 8, enable);
     GX_WRITE_BP_REG(reg);
     __GXData->cmode1 = reg;
     __GXData->bpSent = 0;
@@ -6520,6 +6523,19 @@ s32 fn_80061784(s32* bufferId, TRKBuffer** outBuffer) {
     }
     return error;
 }
+
+s32 TRKInitializeMessageBuffers(void) {
+    s32 i;
+
+    for (i = 0; i < TRK_NUM_BUFFERS; i++) {
+        fn_80063510(&lbl_804B66C8[i]);
+        fn_80063508(&lbl_804B66C8[i]);
+        lbl_804B66C8[i].isInUse = FALSE;
+        fn_80063500(&lbl_804B66C8[i]);
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset

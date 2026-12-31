@@ -8,6 +8,17 @@ typedef void (*__OSExceptionHandler)(__OSException exception, OSContext* context
 
 extern __OSExceptionHandler* OSExceptionTable_8053A3F4;
 
+typedef struct DVDDriveInfo {
+    /* 0x00 */ u16 revisionLevel;
+    /* 0x02 */ u16 deviceCode;
+    /* 0x04 */ u32 releaseDate;
+    /* 0x08 */ u8 padding[24];
+} DVDDriveInfo; // size 0x20
+
+#define __OSDeviceCode (*(u16*)0x800030E6)
+
+extern DVDDriveInfo DriveInfo_804B4D00;
+
 // Dolphin SDK db.c
 typedef struct DBInterface {
     /* 0x00 */ u32 bPresent;
@@ -644,6 +655,12 @@ void PPCMtfpscr(u32 newFPSCR) {
 
 void PPCDisableSpeculation(void) {
     fn_8003F628(PPCMfhid0() | 0x200);
+}
+
+void DBInit(void) {
+    __DBInterface = (DBInterface*)OSPhysicalToCached(0x40);
+    __DBInterface->ExceptionDestination = (void (*)(void))OSPhysicalToCached(__DBExceptionDestination);
+    DBVerbose = TRUE;
 }
 
 void fn_8003F74C(void) {

@@ -406,7 +406,8 @@ static inline f32 square(f32 x) {
 /* JMAFastSqrt */
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053BB80) {
-        return __frsqrtes(x) * x;
+        f32 guess = __frsqrte(x);
+        return guess * x;
     }
     return x;
 }

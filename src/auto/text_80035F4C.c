@@ -218,6 +218,11 @@ u16 fn_80038128(JASTrack* track, u32 index) {
     return fn_800399D8(&track->mPort, index);
 }
 
+void fn_8003872C(JASTrack* track, u16 tempo) {
+    track->mTempo = tempo;
+    track->mTempoChanged = TRUE;
+}
+
 JASTrack* fn_800388EC(JASTrack* track) {
     while (track->mParent != NULL) {
         track = track->mParent;

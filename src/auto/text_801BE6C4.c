@@ -60,3 +60,38 @@ static inline f32 getSin(s16 angle) {
 static inline f32 getCos(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
+
+void fn_801BE6C4(UnkActor_801BE6C4* self, s32 state) {
+    switch (state) {
+    case 0:
+        self->mTimer = fn_801CD664(1) + 90;
+        break;
+    case 2: {
+        Vec3f pos(lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x,
+                  lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y), self->mPos.z);
+        BOOL inFront = FALSE;
+
+        if (pos.y >= lbl_8053ECA4 + self->mPos.y) {
+            inFront = TRUE;
+        }
+        fn_8013CC50(self->mLayer, &pos, 0x1C, 0, inFront, NULL, NULL, 1, lbl_8053ECA0);
+        fn_8013CC50(self->mLayer, &pos, 0x1D, 0, inFront, NULL, NULL, 1, lbl_8053ECA0);
+        fn_801F0E34(self, 0x30062, 0);
+        self->unk_0x2AA = 60;
+        break;
+    }
+    case 3:
+        self->mTimer = fn_801CD664(1) + 90;
+        fn_801BE86C(self);
+        fn_801F0E34(self, 0x30063, 0);
+        break;
+    }
+
+    self->unk_0x24C = 0;
+    self->mState = state;
+    if (self->unk_0x2AA != 0) {
+        self->unk_0xB0 = 0x40002;
+    } else {
+        self->unk_0xB0 = 0x40004;
+    }
+}

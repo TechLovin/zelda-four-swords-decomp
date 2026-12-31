@@ -1266,17 +1266,6 @@ static inline s32 _ftell(FILE* file) {
     return position;
 }
 
-/* ftell */
-s32 fn_8006ACE8(FILE* file) {
-    s32 ret;
-
-    __begin_critical_region(2);
-    ret = _ftell(file);
-    __end_critical_region(2);
-    return ret;
-}
-
-#pragma auto_inline off
 static int unicode_to_UTF8(char* s, u16 wchar) {
     int number_of_bytes;
     char* target_ptr;
@@ -1310,6 +1299,17 @@ static int unicode_to_UTF8(char* s, u16 wchar) {
     return number_of_bytes;
 }
 
+/* ftell */
+s32 fn_8006ACE8(FILE* file) {
+    s32 ret;
+
+    __begin_critical_region(2);
+    ret = _ftell(file);
+    __end_critical_region(2);
+    return ret;
+}
+
+#pragma auto_inline off
 int fn_8006AEE4(const void* s1, const void* s2, u32 n) {
     const u8* p1;
     const u8* p2;
@@ -4241,6 +4241,17 @@ extern "C" bool fn_80078C0C(TControl* self) {
     if (self->unk_0x1C == 0) {
         self->unk_0x18 = 0;
         return false;
+    }
+    return true;
+}
+
+extern "C" bool fn_80078E30(TControl* self, u16 groupID, u16 index) {
+    if (!fn_80078F4C(self, TControl_getProcessor(self), groupID, index)) {
+        return false;
+    }
+    if (TControl_isReady_update(self)) {
+        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14,
+                            (const char*)self->unk_0x18);
     }
     return true;
 }

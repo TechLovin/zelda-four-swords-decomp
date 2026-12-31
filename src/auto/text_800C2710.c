@@ -1466,6 +1466,21 @@ void fn_800C770C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) 
     }
 }
 
+J3DMaterialAnm* fn_800C774C(J3DMaterialAnm* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AA18;
+        fn_80066F84(self->mTevKColorAnm, dtor_800C7918, sizeof(J3DMaterialValueAnm), 4);
+        fn_80066F84(self->mTevColorAnm, dtor_800C78DC, sizeof(J3DMaterialValueAnm), 4);
+        fn_80066F84(self->mTexNoAnm, dtor_800C7894, sizeof(J3DTexNoAnm), 8);
+        fn_80066F84(self->mTexMtxAnm, dtor_800C7858, sizeof(J3DMaterialValueAnm), 8);
+        fn_80066F84(self->mMatColorAnm, dtor_800C781C, sizeof(J3DMaterialValueAnm), 2);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
 void dtor_800C781C(void); /* J3DMatColorAnm::~J3DMatColorAnm */
 void dtor_800C7858(void); /* J3DTexMtxAnm::~J3DTexMtxAnm */

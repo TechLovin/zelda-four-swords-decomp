@@ -207,8 +207,31 @@ public:
     /* 0xD0 */ f32 mFar;
 }; // size 0xD4
 
+/* JUtility::TColor */
+struct TColor {
+    TColor(const TColor& other) { set(other.toUInt32()); }
+
+    void set(u32 color) { *(u32*)&r = color; }
+    u32 toUInt32() const { return *(u32*)&r; }
+
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+}; // size 0x4
+
 extern "C" {
 extern u8 lbl_80499520[]; /* J2DOrthoGraph vtable */
+extern u8 lbl_80499548[]; /* J2DGrafContext vtable */
+
+void fn_80046898(Mtx mtx);                                         /* PSMTXIdentity */
+void fn_8005FDF4(const Mtx mtx, u32 id);                           /* GXLoadPosMtxImm */
+void fn_8009447C(J2DGrafContext* self, TColor colorTL, TColor colorTR, TColor colorBR, TColor colorBL); /* J2DGrafContext::setColor */
+void fn_80094598(J2DGrafContext* self, u8 lineWidth);              /* J2DGrafContext::setLineWidth */
+void fn_800945C4(J2DGrafContext* self, const TBox2& box);          /* J2DGrafContext::fillBox */
+void fn_800946C0(J2DGrafContext* self, const TBox2& box);          /* J2DGrafContext::drawFrame */
+void fn_80093C18(const TBox2& box, TColor color);                  /* J2DFillBox */
+void fn_80093D30(const TBox2& box, TColor color, u8 lineWidth);    /* J2DDrawFrame */
 
 void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f); /* C_MTXOrtho */
 void fn_8005FCC4(const Mtx44 mtx, GXProjectionType type);          /* GXSetProjection */

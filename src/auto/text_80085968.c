@@ -102,6 +102,12 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_80086F44(JSUPtrList* self) {
+    self->mHead = NULL;
+    self->mTail = NULL;
+    self->mLength = 0;
+}
+
 void fn_80087ABC(void) {
 
 }

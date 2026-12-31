@@ -251,6 +251,16 @@ void* fn_8002F114(void* self, s16 flag) {
     return self;
 }
 
+void* fn_8002F15C(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_804919E4;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->vtable = lbl_804919E4;
     self->vtable = lbl_804919D0;

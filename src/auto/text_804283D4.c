@@ -264,8 +264,6 @@ void fn_8042E70C(THPReadBuffer* readBuffer); // PushReadedBuffer
 THPReadBuffer* fn_8042E734(void);           // PopFreeReadBuffer
 s32 fn_8042AF54(s32** readBuffer);          // size of the next frame
 
-extern u8* lbl_8052AAA0[3]; // __THPLCWork512
-extern u8* lbl_8052AAAC[3]; // __THPLCWork640
 extern u8 lbl_8053AE78;     // __THPInitFlag
 void fn_8042B1A8(void);     // OSInitFastCast
 

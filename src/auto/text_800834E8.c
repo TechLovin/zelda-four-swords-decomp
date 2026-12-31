@@ -341,6 +341,11 @@ void fn_800851B8(void) {
 
 }
 
+s32 fn_800851BC(JKRSolidHeap* self, void* ptr, u32 size) {
+    fn_800890B0(lbl_8045E740, ptr, size);
+    return -1;
+}
+
 s32 fn_80085444(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }

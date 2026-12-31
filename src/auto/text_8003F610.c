@@ -6364,10 +6364,10 @@ s32 TRKInitializeEventQueue(void) {
     return 0;
 }
 
-static Queue lbl_804B2650;
-void TRK_board_display(Queue* queue);
+static char lbl_804B2650[0x100];
+void TRK_board_display(char* str);
 void TRKNubWelcome(void) {
-    TRK_board_display(&lbl_804B2650);
+    TRK_board_display(lbl_804B2650);
 }
 
 s32 TRKTerminateNub(void) {

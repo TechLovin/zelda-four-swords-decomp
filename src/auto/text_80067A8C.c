@@ -1716,6 +1716,89 @@ int fn_8006D7E8(const char* str1, const char* str2, u32 n) {
     return 0;
 }
 
+int fn_8006D828(const char* str1, const char* str2) {
+    u8* left = (u8*)str1;
+    u8* right = (u8*)str2;
+    u32 align;
+    u32 l1;
+    u32 r1;
+    u32 x;
+
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
+    }
+
+    if ((align = ((int)left & 3)) != ((int)right & 3)) {
+        goto bytecopy;
+    }
+
+    if (align) {
+        if (l1 == 0) {
+            return 0;
+        }
+        for (align = 3 - align; align; align--) {
+            l1 = *(++left);
+            r1 = *(++right);
+            if (l1 - r1) {
+                return l1 - r1;
+            }
+            if (l1 == 0) {
+                return 0;
+            }
+        }
+        left++;
+        right++;
+    }
+
+    l1 = *(u32*)left;
+    r1 = *(u32*)right;
+    x = l1 + 0xFEFEFEFF;
+    if (x & 0x80808080) {
+        goto adjust;
+    }
+
+    while (l1 == r1) {
+        left += 4;
+        l1 = *(u32*)left;
+        right += 4;
+        r1 = *(u32*)right;
+        x = l1 + 0xFEFEFEFF;
+        if (x & 0x80808080) {
+            goto adjust;
+        }
+    }
+
+    if (l1 > r1) {
+        return 1;
+    }
+    return -1;
+
+adjust:
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
+    }
+
+bytecopy:
+    if (l1 == 0) {
+        return 0;
+    }
+
+    do {
+        l1 = *(++left);
+        r1 = *(++right);
+        if (l1 - r1) {
+            return l1 - r1;
+        }
+        if (l1 == 0) {
+            return 0;
+        }
+    } while (1);
+}
+
 char* fn_8006D950(char* dst, const char* src) {
     const u8* p = (u8*)src - 1;
     u8* q = (u8*)dst - 1;

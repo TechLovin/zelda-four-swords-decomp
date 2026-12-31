@@ -1054,9 +1054,8 @@ extern "C" void fn_800A7E10(J2DTevBlock1* self) {
 
 /* J2DPEBlock::setGX */
 void fn_800ADEAC(J2DPEBlock* self) {
-    fn_8005EEB0((self->mAlphaComp.mAlphaCmp >> 5) & 7, self->mAlphaComp.mRef0, (self->mAlphaComp.mAlphaCmp >> 3) & 3,
-                self->mAlphaComp.mAlphaCmp & 7, self->mAlphaComp.mRef1);
-    fn_8005F48C(self->mBlend.mType, self->mBlend.mSrcFactor, self->mBlend.mDstFactor, self->mBlend.mOp);
+    J2DAlphaComp_setGX(&self->mAlphaComp);
+    J2DBlend_setGX(&self->mBlend);
     fn_8005F674(self->mDither);
 }
 
@@ -2056,7 +2055,7 @@ extern "C" void* lbl_8049A090[];                  /* J2DMaterial's vtable */
 extern "C" void* lbl_8049A09C[];                  /* J2DColorBlock's vtable */
 
 /* J2DTexCoord::setTexCoordInfo(const J2DTexCoordInfo&) */
-static inline void J2DTexCoord_setTexCoordInfo(J2DTexCoord* __restrict self, const J2DTexCoordInfo* __restrict info) {
+static inline void J2DTexCoord_setTexCoordInfo(J2DTexCoord* self, const J2DTexCoordInfo* info) {
     self->unk_0x0[0] = info->mTexGenType;
     self->unk_0x0[1] = info->mTexGenSrc;
     self->unk_0x0[2] = info->mTexGenMtx;

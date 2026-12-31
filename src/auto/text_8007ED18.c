@@ -16,3 +16,21 @@ void* fn_8007ED18(GlobalObject* object, s16 flag) {
     }
     return object;
 }
+
+extern void* lbl_80499028[];
+extern void* lbl_80499090[];
+void* fn_80086A9C(void* self, s16 shouldDelete);
+void* fn_8007F2B4(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_80499090;
+        if (self != NULL) {
+            *self = lbl_80499028;
+            fn_80086A9C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

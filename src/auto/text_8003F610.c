@@ -5697,12 +5697,33 @@ void fn_8005D1E8(s32 chan, GXColor color) {
     __GXData->ambColor[colIdx] = reg;
 }
 
+void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,
+                 u32 tlutName) {
+    fn_8005D6E0(obj, image, width, height, format, wrapS, wrapT, mipmap);
+    obj->flags &= ~2;
+    obj->tlutName = tlutName;
+}
+
 s32 fn_8005DAD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
 u8 fn_8005DAE0(GXTexObj* obj) {
     return (obj->flags & 1) == 1;
+}
+
+void fn_8005DC74(GXTexObj* obj, s32 id) {
+    GXTexRegion* region = __GXData->texRegionCallback(obj, id);
+
+    fn_8005DAF8(obj, region, id);
+}
+
+void fn_8005DCC8(GXTlutObj* obj, void* lut, s32 format, u16 numEntries) {
+    obj->tlut = 0;
+    SET_REG_FIELD(obj->tlut, 2, 10, format);
+    SET_REG_FIELD(obj->loadTlut0, 21, 0, (u32)lut >> 5);
+    SET_REG_FIELD(obj->loadTlut0, 8, 24, 0x64);
+    obj->numEntries = numEntries;
 }
 
 void fn_8005DEC4(void) {
@@ -5898,6 +5919,37 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     }
     return error;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
+    s32 error;
+    u8* bigEndianData;
+    u8* byteData;
+    u8 swapBuffer[sizeof(u64)];
+
+    if (gTRKBigEndian[0]) {
+        bigEndianData = (u8*)data;
+    } else {
+        bigEndianData = swapBuffer;
+    }
+
+    error = TRKReadBuffer(buffer, bigEndianData, sizeof(u64));
+
+    if (!gTRKBigEndian[0] && error == 0) {
+        byteData = (u8*)data;
+        byteData[0] = bigEndianData[7];
+        byteData[1] = bigEndianData[6];
+        byteData[2] = bigEndianData[5];
+        byteData[3] = bigEndianData[4];
+        byteData[4] = bigEndianData[3];
+        byteData[5] = bigEndianData[2];
+        byteData[6] = bigEndianData[1];
+        byteData[7] = bigEndianData[0];
+    }
+    return error;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset

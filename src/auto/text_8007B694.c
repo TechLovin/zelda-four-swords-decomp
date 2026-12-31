@@ -208,6 +208,16 @@ void fn_8007E20C(JKRDecompCommand* command) {
     fn_80042F1C(&lbl_80498D20, command, 0);
 }
 
+void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
+    s32 compression = fn_8007E5F0(src);
+
+    if (compression == 1) {
+        fn_8007E368(src, dst, srcLength, dstLength);
+    } else if (compression == 2) {
+        fn_8007E50C(src, dst, srcLength, dstLength);
+    }
+}
+
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

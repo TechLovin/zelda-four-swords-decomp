@@ -172,6 +172,21 @@ void fn_80085CB8(JKRUnitHeap* self);                                            
 }
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
+
+/* marks a run of units as used */
+static inline void markUnits(JKRUnitHeap* self, s32 index, u32 count) {
+    u32 end = index + count;
+    u8* bitmap = (u8*)self->mBitmap + index / 8;
+
+    for (; index < end; index++) {
+        s32 bit = index & 7;
+
+        if (bit == 0) {
+            bitmap = (u8*)self->mBitmap + index / 8;
+        }
+        *bitmap |= lbl_8053B770[bit];
+    }
+}
 #pragma cplusplus reset
 
 JSUPtrList* fn_80085968(JSUPtrList* self, s16 shouldDelete) {

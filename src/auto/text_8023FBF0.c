@@ -16,6 +16,12 @@ typedef struct UnkPlayer {
     /* 0xD2D */ u8 unk_0xD2D;
 } UnkPlayer;
 
+void fn_8023FBF0(UnkPlayer* player) {
+    if (player->unk_0x42C != 0) {
+        player->unk_0x42D = 1;
+    }
+}
+
 u8 fn_8023FC08(UnkPlayer* player) {
     return player->unk_0x42C;
 }

@@ -52,18 +52,22 @@ public:
     u32 capacity() const { return mCapacity; }
 
     void reserve(u32 count) {
-        if (capacity() < count) {
-            T* newBegin = mAllocator.allocate(count);
-            if (newBegin != NULL) {
-                TDestructedDeallocate<T> deallocator(mAllocator, newBegin);
-                uninitialized_copy(mBegin, mEnd, newBegin);
-                destroyElements(mBegin, mEnd);
-                deallocator.set(mBegin);
-                mEnd = newBegin + (mEnd - mBegin);
-                mBegin = newBegin;
-                mCapacity = count;
-            }
+        if (capacity() >= count) {
+            return;
         }
+
+        T* newBegin = mAllocator.allocate(count);
+        if (newBegin == NULL) {
+            return;
+        }
+
+        TDestructedDeallocate<T> deallocator(mAllocator, newBegin);
+        uninitialized_copy(mBegin, mEnd, newBegin);
+        destroyElements(mBegin, mEnd);
+        deallocator.set(mBegin);
+        mEnd = newBegin + (mEnd - mBegin);
+        mBegin = newBegin;
+        mCapacity = count;
     }
 
     void destroyElements(T* first, T* last) {

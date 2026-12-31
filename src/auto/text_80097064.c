@@ -2281,6 +2281,13 @@ void* fn_800A646C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+J3DAnmVtxColorIndexData* fn_800A6484(const void* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (J3DAnmVtxColorIndexData*)((u8*)base + offset);
+}
+
 u8* fn_800A64B4(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;

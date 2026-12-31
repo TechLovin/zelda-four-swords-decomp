@@ -421,7 +421,7 @@ static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = z;
 }
 
-static inline void GXTexCoord2f32(f32 s, f32 t) {
+static inline void GXTexCoord2f32(const f32 s, const f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
 }

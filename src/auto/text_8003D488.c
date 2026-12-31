@@ -225,6 +225,26 @@ struct JASBankList {
     /* 0x0 */ void* vtbl;
 }; // size 0x4
 
+struct JASBank {
+    /* 0x0 */ void* vtbl;
+    /* 0x4 */ JASWaveBank* mWaveBank;
+}; // size 0x8
+
+struct JASBNKHeader {
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ u32 mBankNo;
+};
+
+struct JASDefaultBankTable : public JASBankList {
+    /* 0x4 */ JASBankPtrTable mBanks;
+};
+
+extern "C" {
+extern JASDefaultBankTable* lbl_8053A2A4; /* JASGlobalInstance<JASDefaultBankTable>::sInstance */
+
+JASBank* fn_8002F274(const JASBNKHeader* header, JKRHeap* heap); /* JASBNKParser::createBank */
+}
+
 /* Sets JAUBankTable's vtable before its members are constructed */
 struct JAUBankTableBase : public JASBankList {
     JAUBankTableBase() { vtbl = lbl_80495588; }

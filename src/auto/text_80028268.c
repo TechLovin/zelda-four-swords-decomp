@@ -36,7 +36,6 @@ struct JSUTree : public JSUPtrList, public JSUPtrLink {
 typedef struct JSUPtrLink JSUPtrLink;
 typedef struct JSUPtrList JSUPtrList;
 typedef struct JSUTree JSUTree;
-typedef struct JSUTree JSUTreeBase;
 
 typedef struct JASHeap {
     /* 0x00 */ JSUTree mTree;

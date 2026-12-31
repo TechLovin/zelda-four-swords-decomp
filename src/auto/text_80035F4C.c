@@ -79,7 +79,11 @@ typedef struct JASTrack {
     /* 0x1D4 */ u8 unk_0x1D4[4];
     /* 0x1D8 */ f32 unk_0x1D8;
     /* 0x1DC */ f32 unk_0x1DC;
-    /* 0x1E0 */ u8 unk_0x1E0[0x14];
+    /* 0x1E0 */ f32 mVibDepth;
+    /* 0x1E4 */ f32 mVibPitch;
+    /* 0x1E8 */ f32 mTremDepth;
+    /* 0x1EC */ f32 mTremPitch;
+    /* 0x1F0 */ u8 unk_0x1F0[4];
     /* 0x1F4 */ s16 unk_0x1F4[8];
     /* 0x204 */ s16 unk_0x204[8];
     /* 0x214 */ u8 unk_0x214;
@@ -598,6 +602,16 @@ void fn_800383D4(JASTrack* track, u8 value) {
 s32 fn_8003843C(JASTrack* track) {
     return track->mParent != NULL ? track->unk_0x22A + fn_8003843C(track->mParent) : track->unk_0x22A;
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800385AC(JASTrack* track) {
+    if (track->mParent != NULL) {
+        return track->mPaused || fn_800385AC(track->mParent);
+    }
+    return track->mPaused;
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 void fn_8003872C(JASTrack* track, u16 tempo) {

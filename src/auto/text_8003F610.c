@@ -462,7 +462,7 @@ extern DVDDiskID* IDShouldBe_8053A50C;
 extern BOOL FirstTimeInBootrom_8053A544;
 extern BOOL DVDInitialized_8053A548;
 extern void (*lbl_8053A54C)(); // LastState (some states take the command block, some nothing)
-extern u32 CurrCommand_8053A524;
+extern volatile u32 CurrCommand_8053A524;
 extern void* memcpy(void* dst, const void* src, u32 n);
 extern int fn_8006AEE4(const void* s1, const void* s2, u32 n); // memcmp
 extern void DCInvalidateRange(void* addr, u32 length);
@@ -10341,6 +10341,83 @@ s32 fn_80062FE4(const char* path, u8 mode, u32* handle, u32* ioResult) {
     fn_800616F4(bufferId);
     return error;
 }
+
+#pragma dont_inline on
+s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries, BOOL readErr) {
+    s32 error = 0;
+    TRKBuffer* replyBuffer;
+    u32 counter;
+    s32 count;
+    u8 msgCommand;
+    u8 msgError;
+    BOOL badReply = TRUE;
+
+    *replyBufferId = -1;
+
+    for (count = retries + 1; count != 0 && *replyBufferId == -1 && error == 0; count--) {
+        MWTRACE(1, "Calling MessageSend\n");
+        error = fn_80061040(buffer);
+        if (error == 0) {
+            if (readErr) {
+                counter = 0;
+            }
+
+            while (TRUE) {
+                do {
+                    *replyBufferId = fn_80061A3C();
+                    if (*replyBufferId != -1) {
+                        break;
+                    }
+                } while (!readErr || ++counter < 79999980);
+
+                if (*replyBufferId == -1) {
+                    break;
+                }
+
+                badReply = FALSE;
+                replyBuffer = TRKGetBuffer(*replyBufferId);
+                fn_80061684(replyBuffer, 0);
+                fn_80062D44(replyBuffer->data, replyBuffer->length);
+                msgCommand = replyBuffer->data[4];
+                MWTRACE(1, "msg_command : 0x%02x hdr->cmdID 0x%02x\n", msgCommand, msgCommand);
+
+                if (msgCommand >= DSMSG_ReplyACK) {
+                    break;
+                }
+                fn_8006198C(*replyBufferId);
+                *replyBufferId = -1;
+            }
+
+            if (*replyBufferId != -1) {
+                if (replyBuffer->length < sizeof(CommandReply)) {
+                    badReply = TRUE;
+                }
+                if (error == 0 && !badReply) {
+                    msgError = replyBuffer->data[8];
+                    MWTRACE(1, "msg_error : 0x%02x\n", msgError);
+                }
+                if (error == 0 && !badReply) {
+                    if (msgCommand != DSMSG_ReplyACK || msgError != 0) {
+                        MWTRACE(8, "RequestSend : Bad ack or non ack received msg_command : 0x%02x msg_error 0x%02x\n",
+                                msgCommand, msgError);
+                        badReply = TRUE;
+                    }
+                }
+                if (error != 0 || badReply) {
+                    fn_800616F4(*replyBufferId);
+                    *replyBufferId = -1;
+                }
+            }
+        }
+    }
+
+    if (*replyBufferId == -1) {
+        error = 0x800;
+    }
+    return error;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset

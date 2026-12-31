@@ -326,7 +326,8 @@ void fn_8002D54C(void *arg0, s16 arg1) {
 }
 
 void fn_8002D554(JASDspTChannel* self, u8 index, u8 bus) {
-    self->mMixer[index][0] = lbl_8045D080[bus];
+    u16* mixer = self->mMixer[index];
+    mixer[0] = lbl_8045D080[bus];
 }
 
 u16 fn_8002D574(u32 index) {

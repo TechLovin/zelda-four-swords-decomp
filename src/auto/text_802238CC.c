@@ -42,13 +42,13 @@ static inline void hitTileAt(f32 x, f32 y, s32 layer) {
     fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
 }
 
-static inline void hitTile(UnkActor* self, f32 x, f32 y) {
+static inline void hitTile(f32 x, f32 y, f32 z, s32 layer) {
     Vec3f pos;
 
     pos.x = x;
     pos.y = y;
-    pos.z = lbl_8053FF1C;
-    fn_802A20F0(lbl_8053AC98, &pos, -1, self->mLayer, 0, 0);
+    pos.z = z;
+    fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
 }
 
 void fn_802238CC(UnkActor* self) {
@@ -111,9 +111,9 @@ void fn_802238CC(UnkActor* self) {
         y0 += self->mPos.y;
         x1 += self->mPos.x;
         y1 += self->mPos.y;
-        hitTile(self, x0, y0);
-        hitTile(self, x1, y0);
-        hitTile(self, x1, y1);
-        hitTile(self, x0, y1);
+        hitTileAt(x0, y0, self->mLayer);
+        hitTileAt(x1, y0, self->mLayer);
+        hitTileAt(x1, y1, self->mLayer);
+        hitTileAt(x0, y1, self->mLayer);
     }
 }

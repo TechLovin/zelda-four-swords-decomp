@@ -27,3 +27,8 @@ void fn_80029A50(s32 outputRate) {
     lbl_80539BC8 *= 1.0008897f;
 }
 
+void fn_8002A1E4(s32 arg0, s32 arg1) {
+    lbl_8053A2FC = arg0;
+    lbl_80539BC4 = arg1;
+}
+

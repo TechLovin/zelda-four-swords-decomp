@@ -147,10 +147,10 @@ void fn_80039C80(f32 level) {
     lbl_80539BE0 = lbl_8053B290 * level;
 }
 
-void fn_80039CC0(u8 arg0, u32 arg1, u32 arg2) {
+void fn_80039CC0(u32 arg0, u32 arg1, u32 arg2) {
     u32 commands[3];
 
-    commands[0] = (arg0 << 16) | 0x82000000 | lbl_80539BE0;
+    commands[0] = ((arg0 & 0xFF) << 16) | 0x82000000 | lbl_80539BE0;
     commands[1] = arg1;
     commands[2] = arg2;
     fn_80039E20(commands, 3, NULL);
@@ -272,6 +272,18 @@ void fn_8003A0A0(DSPTaskInfo* task) {
     task->flags = 1;
     fn_80051FF4(task);
     OSRestoreInterrupts(enabled);
+}
+
+void fn_8003A440(u32 arg0, u32 arg1, u32 arg2) {
+    if (lbl_8053A3B0 != 1) {
+        lbl_804B4A80[0] = arg0;
+        lbl_804B4A80[1] = arg1;
+        lbl_804B4A80[2] = arg2;
+        lbl_8053A3B4 = TRUE;
+    } else {
+        fn_80039CC0(arg0, arg1, arg2);
+        lbl_8053A3B4 = FALSE;
+    }
 }
 
 void fn_8003A4A0(void) {

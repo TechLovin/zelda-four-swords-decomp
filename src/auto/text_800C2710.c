@@ -440,6 +440,12 @@ typedef struct J3DAnmBase {
     /* 0x8 */ f32 mFrame;
 } J3DAnmBase; /* size = 0xC */
 
+static inline void J3DAnmBase_init(J3DAnmBase* self, u8 attribute, s16 frameMax) {
+    self->mFrameMax = frameMax;
+    self->mAttribute = attribute;
+    self->mFrame = 0.0f;
+}
+
 /* fn_800C6ED8 returns its kind, 4 */
 typedef struct J3DAnmTextureSRTKey {
     /* 0x00 */ void* vtable;

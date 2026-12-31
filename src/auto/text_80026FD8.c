@@ -120,7 +120,12 @@ struct JAIStreamAramMgr {
     /* 0x0C */ virtual void deleteStreamAram(void* aram);
 };
 
+struct JAISoundInfo;
+extern "C" JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+
 struct JAISoundInfo {
+    static JAISoundInfo* getInstance() { return lbl_8053A294; }
+
     /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
     /* 0x0C */ virtual s32 getCategory(JAISoundID id);
     /* 0x10 */ virtual u32 getPriority(JAISoundID id);
@@ -200,6 +205,40 @@ extern "C" JAIStreamMgr* fn_80027020(JAIStreamMgr* self, u8 setInstance) {
     self->mActivity.mFlags = 0;
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
+    JAISoundInfo* soundInfo;
+
+    if (handle != 0 && handle->mSound != 0) {
+        fn_80025784(handle->mSound);
+    }
+    s32 entry = self->mStreamDataMgr->getStreamFileEntry(id);
+    if (entry < 0) {
+        return 0;
+    }
+    JAIStream* stream = fn_800274B4(self);
+    soundInfo = lbl_8053A294;
+    s32 category = -1;
+    if (soundInfo != 0) {
+        category = soundInfo->getCategory(id);
+    }
+    if (stream == 0) {
+        return 0;
+    }
+    fn_8002662C(stream, id, entry, pos, self->mAudience, category);
+    if (soundInfo != 0) {
+        soundInfo->getStreamInfo(id, stream);
+    }
+    if (handle != 0) {
+        fn_80025490(stream, handle);
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma cplusplus on
 

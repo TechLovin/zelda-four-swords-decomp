@@ -123,34 +123,9 @@ void* dtor_8003AE9C(void** self, s16 shouldDelete) {
 JAISoundMgr* fn_8003AF6C(JAISoundMgr* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtbl = lbl_804954B8;
-        if (&self->mStreamMgr != NULL) {
-            JSUList_dtor(&self->mStreamMgr.mStreamList);
-            if (&self->mStreamMgr != NULL) {
-                if (lbl_8053A290 == &self->mStreamMgr) {
-                    lbl_8053A290 = NULL;
-                }
-            }
-        }
-        if (&self->mSeqMgr != NULL) {
-            self->mSeqMgr.vtbl = lbl_804917C0;
-            JSUList_dtor(&self->mSeqMgr.mSeqList);
-            fn_80024B50(&self->mSeqMgr, 0);
-            if (&self->mSeqMgr != NULL) {
-                if (lbl_8053A298 == &self->mSeqMgr) {
-                    lbl_8053A298 = NULL;
-                }
-            }
-        }
-        if (&self->mSeMgr != NULL) {
-            self->mSeMgr.vtbl = lbl_80491718;
-            fn_80066F84(self->mSeMgr.mCategories, fn_80022D44, sizeof(JAISeCategoryMgr), 16);
-            fn_80024B50(&self->mSeMgr, 0);
-            if (&self->mSeMgr != NULL) {
-                if (lbl_8053A29C == &self->mSeMgr) {
-                    lbl_8053A29C = NULL;
-                }
-            }
-        }
+        JAIStreamMgr_dtor(&self->mStreamMgr);
+        JAISeqMgr_dtor(&self->mSeqMgr);
+        JAISeMgr_dtor(&self->mSeMgr);
         fn_80026428(self, 0);
         if (shouldDelete > 0) {
             dtor_80084580(self);

@@ -47,16 +47,56 @@ u8 fn_80233E40(s32 player);
 void fn_8023DFF4(s32 player, const Vec3f* pos);
 Vec3f* fn_8023E724(s32 player); // the player's position
 
-static inline f32 square(f32 x) {
-    return x * x;
+static inline u16 atan2Angle(f32 y, f32 x) {
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8054228C;
 }
 
-static inline u16 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_8054228C;
+static inline f32 sinTable(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
+static inline f32 cosTable(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].cos;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+u8 fn_80340734(UnkActor* self) {
+    u8 found = FALSE;
+
+    if (self->unk_0x090 & 1) {
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            if (fn_80233E40(i)) {
+                f32 dx = self->mPos.x - fn_8023E724(i)->x;
+                f32 dy = self->mPos.y - fn_8023E724(i)->y;
+
+                if (square(dx) + square(dy) < lbl_805422B0) {
+                    Vec3f offset;
+                    u16 angle = atan2Angle(dx, dy) + 0x3000;
+
+                    Vec3f_set(&offset, lbl_8052EBC0[angle >> 5].sin, lbl_8052EBC0[angle >> 5].cos, lbl_80542268);
+                    fn_8023DFF4(i, &offset);
+                    found = TRUE;
+                }
+            }
+        }
+
+        if (found) {
+            if (self->mEffect == NULL) {
+                self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x553, -1, -2, NULL, NULL, 1, lbl_805422B4);
+            }
+        } else if (self->mEffect != NULL) {
+            self->mEffect->unk_0xF4 |= 1;
+            self->mEffect->unk_0x24 = 1;
+            self->mEffect = NULL;
+        }
+    }
+    return found;
 }

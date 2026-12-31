@@ -841,6 +841,22 @@ extern "C" void* fn_800832A0(const char* name, JKRFileLoaderBase* loader) {
     return resource;
 }
 
+JKRFileLoader* fn_80083338(const char** path) {
+    char volumeName[0x101];
+    JSUPtrLink* link;
+
+    if (**path != '/') {
+        return lbl_8053A8A0;
+    }
+    *path = fn_800833C4(volumeName, sizeof(volumeName), *path);
+    for (link = lbl_8052E844.mHead; link != NULL; link = link->mNext) {
+        if (fn_8006D828(volumeName, ((JKRFileLoader*)link->mObject)->mVolumeName) == 0) {
+            return (JKRFileLoader*)link->mObject;
+        }
+    }
+    return 0;
+}
+
 const char* fn_800833C4(char* buffer, s32 bufferSize, const char* path) {
     if (fn_8006D828(path, lbl_8053B738) == 0) {
         fn_8006D9C0(buffer, lbl_80539D78);

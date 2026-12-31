@@ -33,3 +33,13 @@ public:
     /* 0x242 */ s16 unk_0x242;
 };
 
+extern "C" void fn_802EEDF0(UnkActor* self) {
+    self->unk_0x238 = self->unk_0x090 & 0x1FFFF;
+    self->unk_0x23C = (self->unk_0x090 >> 17) & 1;
+    self->unk_0x23D = (self->unk_0x090 >> 18) & 3;
+    self->unk_0x23E = (self->unk_0x090 >> 20) & 3;
+    self->unk_0x240 = (self->unk_0x090 >> 22) & 0x1F;
+    self->unk_0x242 = (self->unk_0x090 >> 27) & 0x1F;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = self->unkVirtual_0x34();
+}

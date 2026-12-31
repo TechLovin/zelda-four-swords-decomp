@@ -116,6 +116,49 @@ typedef struct J3DAnmKeyLoader {
     /* 0x04 */ J3DAnmTransformKey* mAnm;
 } J3DAnmKeyLoader;
 
+/* J2DTextBox ('TBX1'), a J2DPane; member names follow JSystem where the use is clear */
+typedef struct J2DTextBox {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x004[0x100 - 0x004]; // rest of J2DPane
+    /* 0x100 */ void* mFont;
+    /* 0x104 */ u32 mCharColor;     // JUtility::TColor
+    /* 0x108 */ u32 mGradientColor; // JUtility::TColor
+    /* 0x10C */ f32 unk_0x10C[6];
+    /* 0x124 */ char* mStringPtr;
+    /* 0x128 */ u32 mWhite; // JUtility::TColor
+    /* 0x12C */ u32 mBlack; // JUtility::TColor
+    /* 0x130 */ u8 mBinding;
+    /* 0x131 */ u8 unk_0x131;
+    /* 0x132 */ s16 mStringLength;
+} J2DTextBox; // size 0x134
+
+#pragma cplusplus on
+class J2DPane {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
+
+    /* 0x04 */ u8 unk_0x04[0xD4 - 0x04];
+    /* 0xD4 */ f32 mTranslateX;
+    /* 0xD8 */ f32 mTranslateY;
+};
+#pragma cplusplus reset
+
+extern void* lbl_80499888[]; /* J2DTextBox vtable */
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];
@@ -358,8 +401,8 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
 }
 
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
-    anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;
+    anm->mFrameMax = data->mFrameMax;
     anm->mFrame = 0.0f;
     anm->mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->mAnmTableNum[1] = data->mAnmTableNum[1];

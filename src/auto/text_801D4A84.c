@@ -28,3 +28,47 @@ u8 fn_801CD2F8(s32 index);
 void fn_801D5D84(UnkActor_801D4A84* self, s32 state);
 void fn_801E4D74(UnkActor_801D4A84* self);
 void fn_80217CD8(UnkStruct_80217CD8* self);
+
+static inline BOOL isFlag(const UnkActor_801D4A84* self, u32 flag) {
+    return (self->unk_0x230 & flag) != 0;
+}
+
+static inline void offFlag(UnkActor_801D4A84* self, u32 flag) {
+    self->unk_0x230 &= ~flag;
+}
+
+void fn_801D4A84(UnkActor_801D4A84* self) {
+    if (self->unk_0x248 == 5) {
+        fn_801E4D74(self);
+    }
+
+    if (self->unk_0x230 & 0x8000) {
+        self->unk_0x230 &= ~0x8000;
+        if (fn_801CD2F8(self->mLayer)) {
+            fn_801D5D84(self, 21);
+        } else {
+            fn_801D5D84(self, 23);
+        }
+    } else if (self->unk_0x248 == 11) {
+        if (fn_801CD2F8(self->mLayer)) {
+            fn_801D5D84(self, 15);
+        } else {
+            fn_80217CD8(&self->unk_0x448);
+            fn_801D5D84(self, 12);
+        }
+    } else if (fn_801CD2F8(self->mLayer)) {
+        switch (self->unk_0x248) {
+            case 15:
+            case 16:
+            case 18:
+            case 19:
+            case 20:
+                fn_801D5D84(self, 10);
+                break;
+            case 17:
+                break;
+        }
+    } else if (self->unk_0x108 > 0 && self->unk_0x248 != 23) {
+        fn_80217CD8(&self->unk_0x448);
+    }
+}

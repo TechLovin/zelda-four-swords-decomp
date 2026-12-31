@@ -31,3 +31,14 @@ extern u8 lbl_804A5B28[]; /* vtable */
 void* fn_801D0F40(void* self); /* base class constructor */
 void fn_80207B2C(UnkStruct_80207B2C* arg0);
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+UnkActor_80207AC0* fn_80207AC0(UnkActor_80207AC0* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A5B28;
+    self->unk_0x2A8 = 0;
+    self->unk_0x2A9 = 0;
+    self->unk_0x2AA = 0;
+    self->unk_0x2AC = 0;
+    fn_80066FFC(self->unk_0x2B0, fn_80207B2C, NULL, sizeof(UnkStruct_80207B2C), 4);
+    return self;
+}

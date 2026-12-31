@@ -35,3 +35,17 @@ extern UnkClass_80316754::StateFunc lbl_804AACDC[11];
 void fn_80239914(UnkRect* rect, s32 arg1, s32 arg2);
 }
 
+extern "C" void fn_80316754(UnkClass_80316754* self) {
+    UnkRect rect;
+
+    rect.left = self->unk_0x060.left;
+    rect.top = self->unk_0x060.top;
+    rect.right = self->unk_0x060.right;
+    rect.bottom = self->unk_0x060.bottom;
+    rect.left += self->mPosX;
+    rect.top += self->mPosY;
+    rect.right += self->mPosX;
+    rect.bottom += self->mPosY;
+    fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
+    (self->*lbl_804AACDC[self->mState])();
+}

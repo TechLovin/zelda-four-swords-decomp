@@ -545,6 +545,8 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                // PSMTXConcat
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
 void fn_80046E84(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVec
+void fn_80046ED8(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVecSR
+void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst);                    // JPAGetXYZRotateMtx
 u8 fn_800F1E2C(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter); // JPAResource::calc
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); // GXSetTexCoordGen2
@@ -1676,8 +1678,10 @@ void fn_800F38A4(JPAResourceManager* self, JPATexture* texture) {
 }
 
 u32 fn_800F38C4(JPAResourceManager* self, u16 userIndex) {
+    JPAResource* resource;
     u32 userWork = 0;
-    JPAResource* resource = fn_800F37A8(self, userIndex);
+
+    resource = fn_800F37A8(self, userIndex);
     if (resource != NULL) {
         userWork = resource->mDynamicsBlock->mData->mResUserWork;
     }

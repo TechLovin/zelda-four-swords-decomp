@@ -4442,6 +4442,29 @@ void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible) {
     }
 }
 
+void fn_800B9C00(J2DAnmTevRegKey* self, J2DScreen* screen) {
+    if (screen != NULL && screen->mNameTable != NULL) {
+        u16 i;
+
+        for (i = 0; i < self->mCRegUpdateMaterialNum; i++) {
+            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mCRegUpdateMaterialName, i));
+            if (index != -1) {
+                self->mCRegUpdateMaterialID[i] = index;
+            } else {
+                self->mCRegUpdateMaterialID[i] = 0xFFFF;
+            }
+        }
+        for (i = 0; i < self->mKRegUpdateMaterialNum; i++) {
+            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mKRegUpdateMaterialName, i));
+            if (index != -1) {
+                self->mKRegUpdateMaterialID[i] = index;
+            } else {
+                self->mKRegUpdateMaterialID[i] = 0xFFFF;
+            }
+        }
+    }
+}
+
 /* J2DAnmTevRegKey::~J2DAnmTevRegKey() */
 J2DAnmTevRegKey* fn_800B9D0C(J2DAnmTevRegKey* self, s16 flag) {
     if (self != NULL) {

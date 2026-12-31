@@ -252,6 +252,22 @@ public:
 extern "C" BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
 extern "C" void fn_80077C8C(TProcessor* self, u16 code, const void* data, u32 size); /* do_systemTagCode */
 extern "C" const char* fn_80078744(TSequenceProcessor* self);
+extern "C" void fn_800779FC(TProcessor* self, u32 tag, const void* data, u32 size); /* do_tag */
+
+/* JMessage::TControl */
+struct TControl {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ TProcessor* mSequenceProcessor;
+    /* 0x08 */ TProcessor* mRenderingProcessor;
+    /* 0x0C */ u16 mMessageCode;
+    /* 0x0E */ u16 mMessageIndex;
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ void* unk_0x14;
+    /* 0x18 */ void* unk_0x18;
+    /* 0x1C */ void* unk_0x1C;
+    /* 0x20 */ void* unk_0x20;
+    /* 0x24 */ void* unk_0x24;
+}; // size 0x28
 #pragma cplusplus reset
 
 extern void* lbl_804989E4[]; /* TCResource vtable */
@@ -1476,6 +1492,31 @@ void fn_800769FC(s32 chan) {
         return;
     }
     gba->status[0] = gba->input[0] & 0x3A;
+}
+
+#pragma use_lmw_stmw on
+s32 fn_80076A2C(s32 chan, u8* src, u8* status, GBACallback callback) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->callback != NULL) {
+        return 2;
+    }
+    gba->output[0] = 0x15;
+    memcpy(&gba->output[1], src, 4);
+    gba->ptr = src;
+    gba->status = status;
+    gba->callback = callback;
+    return fn_80076E24(chan, 5, 1, fn_800769FC);
+}
+#pragma use_lmw_stmw reset
+
+s32 fn_80076AC0(s32 chan, u8* src, u8* status) {
+    s32 ret = fn_80076A2C(chan, src, status, fn_80076C60);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return fn_80076C94(chan);
 }
 
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)) {

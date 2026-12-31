@@ -195,6 +195,35 @@ s32 fn_80138AB0(void) {
     return 0;
 }
 
+UnkScene* fn_802D6A9C(void);
+void fn_80458F04(void* self, u32 soundId);
+void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
+void fn_80138B7C(UnkStruct_8053AAF8* self) {
+    s32 count = fn_802D6A9C()->unk_0x1328C;
+    s32 index = fn_802D6A9C()->unk_0x34;
+
+    if (index != 0x11) {
+        if (lbl_8053AAF8->unk_0x7F == 1) {
+            if (index == 0x14 || index == 0x1E) {
+                fn_80458F04(self->unk_0xA0, lbl_804652F0[index]);
+            } else {
+                UnkScene* scene;
+                fn_80458FF0(self->unk_0xA0, lbl_804652F0[index], 0, count);
+                scene = fn_802D6A9C();
+                scene->unk_0x1328C = count + 1;
+            }
+        } else if (index != 0x19) {
+            if (self->unk_0x86 == 0) {
+                fn_80458FF0(self->unk_0xA0, 0x01000004, 0, 0);
+            } else {
+                fn_80458FF0(self->unk_0xA0, 0x0100000D, 0, 0);
+            }
+        } else {
+            fn_80458FF0(self->unk_0xA0, 0x01000019, 0, 0);
+        }
+    }
+}
+
 void fn_80139958(void) {
     fn_8037A708(lbl_8053AD68);
 }

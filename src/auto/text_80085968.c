@@ -169,6 +169,15 @@ extern "C" {
 JKRHeap* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, bool errorFlag); /* JKRHeap::JKRHeap */
 void fn_800838F4(void* ptr, JKRHeap* heap);                                             /* JKRHeap::free */
 void fn_80085CB8(JKRUnitHeap* self);                                                    /* clears the bitmap */
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                              /* JKRHeap::alloc */
+s32 fn_80083AD0(JKRHeap* heap, int alignment);                                          /* JKRHeap::getMaxAllocatableSize */
+JKRUnitHeap* fn_80085BBC(JKRUnitHeap* self, void* bitmap, void* units, u32 unitSize, u32 unitCount, u32 size,
+                         u32 alignment, JKRHeap* parent, bool errorFlag);               /* JKRUnitHeap::JKRUnitHeap */
+extern JKRHeap* lbl_8053A8B0;                                                           /* sRootHeap */
+}
+
+static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
 }
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */

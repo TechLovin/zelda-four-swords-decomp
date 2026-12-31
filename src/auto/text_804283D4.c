@@ -176,8 +176,6 @@ typedef struct GXRenderModeObj {
 
 typedef struct JUTVideo JUTVideo;
 
-extern THPVideoInfo lbl_8052BEC0; // info of the open movie
-extern THPAudioInfo lbl_8052BECC; // info of the open movie
 extern u32 lbl_8053AEA4;          // x of the centered movie
 extern u32 lbl_8053AEA8;          // y of the centered movie
 extern u8* lbl_8053AEAC;          // buffer of the player

@@ -56,6 +56,10 @@ s32 fn_800AE11C(void) {
     return 0;
 }
 
+u32 fn_800AE16C(void) {
+    return 'TV16';
+}
+
 void fn_800AED20(void) {
 
 }

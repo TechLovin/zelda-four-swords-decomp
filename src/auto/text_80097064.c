@@ -1193,6 +1193,17 @@ extern "C" void fn_80099DAC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2
     fn_80099E0C(self);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80099DDC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                            f32 ratio6, f32 ratio7) {
+    self->mBlendAlphaRatio[0] = ratio0;
+    self->mBlendAlphaRatio[1] = ratio1;
+    self->mBlendAlphaRatio[2] = ratio2;
+    self->mBlendAlphaRatio[3] = ratio3;
+    fn_80099F5C(self);
+}
+#pragma cplusplus reset
+
 extern "C" void fn_8009A1D0(J2DPicture* __restrict self, const TVec2S16* __restrict texCoord) {
     for (s32 i = 0; i < 4; i++) {
         self->mTexCoord[i] = texCoord[i];

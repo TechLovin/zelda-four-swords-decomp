@@ -13,8 +13,6 @@ typedef struct UnkActor {
     /* 0x248 */ s32 unk_0x248; // state, set by fn_8021DFAC
 } UnkActor;
 
-extern const f32 lbl_8053FD64; /* 350.0f */
-
 void fn_801CE120(UnkActor* self);
 
 void fn_8021D9D4(UnkActor* self) {

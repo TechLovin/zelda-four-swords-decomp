@@ -35,6 +35,11 @@ typedef struct {
 
 extern SinCosEntry lbl_8052EBC0[];
 
+static inline void Vec2f_Set(Vec2f* vec, f32 x, f32 y) {
+    vec->x = x;
+    vec->y = y;
+}
+
 f32 fn_801544FC(u16 angle) {
     return lbl_8052EBC0[angle >> 5].sin;
 }
@@ -50,11 +55,23 @@ void fn_80154518(Vec3f* vec, f32 x, f32 y, f32 z) {
 }
 
 void fn_80154528(Rect2f* rect, Vec2f* center) {
-    f32 x = 0.5f * (rect->start.x - rect->end.x) + rect->end.x;
-    f32 y = 0.5f * (rect->start.y - rect->end.y) + rect->end.y;
+    f32 y;
+    f32 x;
 
+    x = 0.5f * (rect->start.x - rect->end.x) + rect->end.x;
+    y = 0.5f * (rect->start.y - rect->end.y) + rect->end.y;
     center->x = x;
     center->y = y;
+}
+
+void fn_801545A4(Vec3f* dst, Vec3f* src) {
+    f32 x = src->x;
+    f32 y = src->y;
+    f32 z = src->z;
+
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
 }
 
 void fn_801546E4(void) {

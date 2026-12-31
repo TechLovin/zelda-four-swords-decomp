@@ -438,7 +438,7 @@ typedef struct TRKEvent {
     /* 0x08 */ s32 msgBufID;
 } TRKEvent; // size 0xC
 
-extern BOOL lbl_804B8090; // IsTRKConnected
+extern BOOL lbl_804B8090[]; // IsTRKConnected (one BOOL in .bss; unsized so it isn't addressed as small data)
 
 extern void* memset(void* dst, int val, u32 n);
 extern void fn_80060CA4(TRKEvent* event, s32 eventType); // TRKConstructEvent

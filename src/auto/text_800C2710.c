@@ -1409,9 +1409,7 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 }
 
 #pragma cplusplus on
-/* J3DModel::update */
-#pragma cplusplus on
-#pragma cplusplus on
+/* J3DModel::initialize */
 extern "C" void fn_800C2710(J3DModel* self) {
     self->mModelData = 0;
     self->mFlags = 0;
@@ -1432,26 +1430,24 @@ extern "C" void fn_800C2710(J3DModel* self) {
     self->unk_0xD4 = NULL;
     self->unk_0xD8 = NULL;
 }
-#pragma cplusplus reset
 
+/* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
-    u16 shapeNum = modelData->mShapeTable.mShapeNum;
+    if (modelData->getShapeNum() != 0) {
+        self->mShapePacket = (J3DShapePacket*)fn_800671B0(
+            fn_80084478(modelData->getShapeNum() * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
+            (void*)fn_800BC958, sizeof(J3DShapePacket), modelData->getShapeNum());
 
-    if (shapeNum != 0) {
-        self->mShapePacket =
-            (J3DShapePacket*)fn_800671B0(fn_80084478(shapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
-                                         (void*)fn_800BC958, sizeof(J3DShapePacket), shapeNum);
-
-        for (int i = 0; i < modelData->mShapeTable.mShapeNum; i++) {
-            self->mShapePacket[i].setShape(modelData->mShapeTable.mShapeNodePointer[(u16)i]);
+        for (int i = 0; i < modelData->getShapeNum(); i++) {
+            self->mShapePacket[i].setShape(modelData->getShapeNodePointer(i));
             self->mShapePacket[i].setModel(self);
         }
     }
 
     return 0;
 }
-#pragma cplusplus reset
 
+/* J3DModel::update */
 extern "C" void fn_800C2E30(J3DModelVirtual* self) {
     self->calc();
     self->entry();

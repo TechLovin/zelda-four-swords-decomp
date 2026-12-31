@@ -113,6 +113,9 @@ extern const u8 lbl_8053B770[8]; /* the bit of each unit in a byte of the bitmap
 void* fn_80083660(void* self, s16 shouldDelete); /* JKRHeap::~JKRHeap */
 void fn_8008425C(void* self);                    /* JKRHeap::dispose */
 s32 fn_80085F0C(JKRUnitHeap* self, s32 direction);
+s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count);
+void* fn_8008665C(JKRUnitHeap* self, s32 index);
+void fn_80086724(JKRUnitHeap* self, s32 index); /* marks the unit as used */
 s32 fn_8008603C(JKRUnitHeap* self, u32 count);
 s32 fn_800861C4(JKRUnitHeap* self, u32 count);
 s32 fn_8008668C(JKRUnitHeap* self, void* ptr);

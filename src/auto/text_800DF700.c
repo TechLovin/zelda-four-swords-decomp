@@ -346,7 +346,14 @@ typedef struct J3DShapePacket {
 typedef struct J3DSys {
     /* 0x00 */ u8 unk_0x00[0x40];
     /* 0x40 */ J3DShapePacket* mShapePacket;
-} J3DSys; /* only the start is known */
+    /* 0x44 */ u8 unk_0x44[0xC0];
+    /* 0x104 */ f32 (*mModelDrawMtx)[3][4];
+} J3DSys; /* the rest isn't known yet */
+
+extern struct J3DTexGenBlock* lbl_8053AA20; /* J3DDifferedTexMtx::sTexGenBlock */
+
+void fn_800468F8(const f32 (*a)[4], const f32 (*b)[4], f32 (*ab)[4]); /* PSMTXConcat */
+void fn_800E149C(const f32 (*mtx)[4]);                               /* J3DDifferedTexMtx::loadExecute */
 
 extern J3DSys lbl_80536C50;  /* j3dSys */
 extern u16 lbl_80539B14[10]; /* J3DShapeMtx::sMtxLoadCache */

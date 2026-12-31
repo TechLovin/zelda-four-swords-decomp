@@ -201,7 +201,9 @@ struct JUTPalette {
 typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();
 
-    /* 0x04 */ u8 unk_0x04[0x0E - 0x04];
+    /* 0x04 */ u32 unk_0x04;
+    /* 0x08 */ u32 mMaterialMode;
+    /* 0x0C */ u16 mIndex;
     /* 0x0E */ u8 mVisible;
     /* 0x0F */ u8 unk_0x0F;
     /* 0x10 */ J2DGXColor mMatColor; // the start of the material's J2DColorBlock

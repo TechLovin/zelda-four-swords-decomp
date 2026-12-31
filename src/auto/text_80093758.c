@@ -630,6 +630,50 @@ extern "C" void fn_80094A1C(J2DPane* self) {
     self->mConnected = FALSE;
     self->calcMtx();
 }
+
+#pragma cplusplus on
+extern u8 lbl_80499590[]; /* J2DPane vtable */
+void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds); /* J2DPane::initialize */
+extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
+    *(void**)self = lbl_80499590;
+    self->mPaneTree.init(self);
+    self->mTransform = 0;
+    fn_80094B2C(self, parent, visible, tag, bounds);
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
+    *(void**)self = lbl_80499590;
+    self->mPaneTree.init(self);
+    self->mTransform = 0;
+    fn_80094CC4(self, tag, bounds);
+    return self;
+}
+
+#pragma cplusplus on
+extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
+    if (self != 0) {
+        *(void**)self = lbl_80499590;
+        JSUPaneTree* tree = self->mPaneTree.getFirstChild();
+        while (tree != self->mPaneTree.getEndChild()) {
+            JSUPaneTree* next = tree->getNextChild();
+            J2DPane* child = tree->getObject();
+            tree = next;
+            delete child;
+        }
+        self->mPaneTree.destroy();
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -654,7 +698,9 @@ J2DPane* fn_80096668(J2DPane* self);                  /* J2DPane::getParentPane 
 
 /* J2DPane::move */
 extern "C" void fn_80095E14(J2DPane* self, f32 x, f32 y) {
-    fn_80095BCC(self, TBox2(x, y, x + self->mBounds.getWidth(), y + self->mBounds.getHeight()));
+    f32 width = self->mBounds.getWidth();
+    f32 height = self->mBounds.getHeight();
+    fn_80095BCC(self, TBox2(x, y, x + width, y + height));
 }
 
 /* J2DPane::add */

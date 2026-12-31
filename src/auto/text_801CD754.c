@@ -66,7 +66,11 @@ struct Vec2 {
         return Vec2(dx, dy);
     }
     bool operator==(const Vec2& other) const { return x == other.x && y == other.y; }
-    f32 length() const { return sqrtf(square(x) + square(y)); }
+    f32 length() const {
+        f32 squareX = square(x);
+        f32 squareY = square(y);
+        return sqrtf(squareX + squareY);
+    }
 };
 
 #pragma cplusplus reset

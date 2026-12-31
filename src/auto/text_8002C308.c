@@ -27,6 +27,10 @@ void fn_8002C350(u32 arg0) {
     lbl_80539BD4 = arg0;
 }
 
+s32 fn_8002C358(void) {
+    return lbl_80539BD4;
+}
+
 int fn_8002C360(u32 arg0, u32 arg1) {
     int count;
 

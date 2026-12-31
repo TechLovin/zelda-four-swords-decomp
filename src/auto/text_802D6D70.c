@@ -9,7 +9,9 @@ typedef struct UnkStruct_8053AAF8_04_0C_348 {
 } UnkStruct_8053AAF8_04_0C_348; /* size = 0x320; where an entry starts is a guess */
 
 typedef struct UnkStruct_8053AAF8_04_0C {
-    /* 0x000 */ u8 pad_0x000[0x58];
+    /* 0x000 */ u8 pad_0x000[0x34];
+    /* 0x034 */ s32 unk_0x34;
+    /* 0x038 */ u8 pad_0x038[0x20];
     /* 0x058 */ s32 unk_0x58;
     /* 0x05C */ s32 unk_0x5C; /* 0 when unset, else a value + 1 that overrides unk_0x58 */
     /* 0x060 */ u8 pad_0x060[0x110];

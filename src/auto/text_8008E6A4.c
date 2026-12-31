@@ -73,6 +73,31 @@ typedef struct ResFontGly1 {
     /* 0x0E */ u16 cellHeight;
 } ResFontGly1; /* only the start is declared */
 
+/* MAP1 block of a BFN font resource */
+typedef struct ResFontMap1 {
+    /* 0x00 */ u32 magic;
+    /* 0x04 */ u32 size;
+    /* 0x08 */ u16 mappingMethod;
+    /* 0x0A */ u16 startCode;
+    /* 0x0C */ u16 endCode;
+    /* 0x0E */ u16 numEntries;
+} ResFontMap1; /* only the start is declared */
+
+/* start of every block of a BFN font resource */
+typedef struct ResFontBlock {
+    /* 0x00 */ s32 magic;
+    /* 0x04 */ u32 size;
+} ResFontBlock;
+
+/* header of a BFN font resource, followed by its blocks */
+typedef struct ResFont {
+    /* 0x00 */ u32 magic;
+    /* 0x04 */ u32 version;
+    /* 0x08 */ u32 fileSize;
+    /* 0x0C */ u32 numBlocks;
+    /* 0x10 */ u8 unk_0x10[0x10];
+} ResFont; /* size = 0x20 */
+
 typedef struct JUTResFont JUTResFont;
 typedef BOOL (*IsLeadByteFunc)(s32 chr);
 

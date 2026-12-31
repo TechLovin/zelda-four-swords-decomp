@@ -860,17 +860,16 @@ extern "C" void fn_80091AF0(JUTFont* self, int chr, s32 texMapID, JUTFontWidth* 
 }
 #pragma cplusplus reset
 
-void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
+#pragma cplusplus on
+/* JUTResFont::getWidthEntry */
+extern "C" void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
     s32 code = fn_80091D0C(self, chr);
-    ResFontWid1** blocks = self->mpWidthBlocks;
-    s32 i;
 
     width->unk_0x0 = 0;
     width->unk_0x1 = self->mInf1Ptr->width;
-    for (i = 0; i < self->mWid1BlockNum; i++) {
-        const ResFontWid1* block = blocks[i];
-
-        if (block->startCode <= code && code <= block->endCode) {
+    ResFontWid1** blocks = self->mpWidthBlocks;
+    for (int i = 0; i < self->mWid1BlockNum; i++) {
+        if (blocks[i]->startCode <= code && code <= blocks[i]->endCode) {
             const JUTFontWidth* entry = &blocks[i]->widths[code - blocks[i]->startCode];
 
             width->unk_0x0 = entry->unk_0x0;
@@ -880,7 +879,7 @@ void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width
     }
 }
 
-#pragma cplusplus on
+/* JUTResFont::getCellWidth */
 extern "C" int fn_80091C38(const JUTResFont* self) {
     if (self->mpGlyphBlocks != NULL && self->mpGlyphBlocks[0] != NULL) {
         return self->mpGlyphBlocks[0]->cellWidth;
@@ -942,12 +941,11 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
     return fn_800921F8(self, resType, archive);
 }
 
-void* fn_80092154(JUTResReference* self, const void* data, u32 resType, void* archive) {
+void* fn_80092154(JUTResReference* __restrict self, const void* data, u32 resType, void* archive) {
     const JUTResReference* src = data;
-    u8 nameLength = src->mNameLength;
 
     self->mType = src->mType;
-    self->mNameLength = nameLength;
+    self->mNameLength = src->mNameLength;
     if (self->mNameLength != 0) {
         memcpy(self->mName, src->mName, self->mNameLength);
     }

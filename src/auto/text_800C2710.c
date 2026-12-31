@@ -2337,6 +2337,22 @@ s32 fn_800C6C74(void) {
     return 0xF;
 }
 
+UnkStruct_800C54B4* fn_800C6C7C(UnkStruct_800C54B4* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A958;
+        if (self != NULL) {
+            self->base.vtable = lbl_8049A96C;
+            if (self != NULL) {
+                self->base.vtable = lbl_8049AA08;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6CE8(void) {
     return 0xE;
 }

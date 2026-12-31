@@ -6,16 +6,51 @@ typedef struct J3DModelHierarchy {
     /* 0x2 */ u16 mValue;
 } J3DModelHierarchy;
 
-typedef struct J3DModelLoader {
-    /* 0x00 */ void* vtable;
+typedef struct J3DDataBlock {
+    /* 0x0 */ u32 mBlockType;
+    /* 0x4 */ u32 mBlockSize;
+} J3DDataBlock;
+
+typedef struct J3DModelFileData {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ u32 mBlockNum;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ J3DDataBlock mBlocks[1];
+} J3DModelFileData; /* blocks have variable sizes */
+
+typedef struct J3DModelInfoBlock {
+    /* 0x00 */ J3DDataBlock mHeader;
+    /* 0x08 */ u16 mFlags;
+    /* 0x0C */ u32 mPacketNum;
+    /* 0x10 */ u32 mVtxNum;
+    /* 0x14 */ u32 mHierarchyOffset;
+} J3DModelInfoBlock;
+
+typedef struct J3DMaterialDLBlock {
+    /* 0x00 */ J3DDataBlock mHeader;
+    /* 0x08 */ u16 mMaterialNum;
+    /* 0x0C */ u8 unk_0x0C[0x14];
+    /* 0x20 */ void* mpNameTable;
+} J3DMaterialDLBlock;
+
+typedef struct J3DModelLoader J3DModelLoader;
+struct J3DMaterialBlock;
+
+typedef struct J3DModelLoaderVtable {
+    /* 0x00 */ void* unk_0x00[0x10];
+    /* 0x40 */ u32 (*calcSizeMaterialTable)(J3DModelLoader* self, const struct J3DMaterialBlock* block, u32 flags);
+} J3DModelLoaderVtable; /* only the start is known */
+
+struct J3DModelLoader {
+    /* 0x00 */ J3DModelLoaderVtable* vtable;
     /* 0x04 */ void* mpModelData;
     /* 0x08 */ void* mpMaterialTable;
     /* 0x0C */ void* mpShapeBlock;
     /* 0x10 */ void* mpMaterialBlock;
     /* 0x14 */ J3DModelHierarchy* mpModelHierarchy;
-    /* 0x18 */ u16 unk_0x18;
+    /* 0x18 */ u8 unk_0x18;
     /* 0x1A */ u16 mEnvelopeSize;
-} J3DModelLoader;
+};
 
 typedef struct J3DEnvelopeBlock {
     /* 0x00 */ u8 unk_0x0[8];
@@ -458,8 +493,8 @@ s32 fn_800E3BFC(J3DMtxBuffer* self) {
 
 #pragma use_lmw_stmw on
 s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
-    s32 i;
     u32 j;
+    s32 i;
 
     if (viewNum != 0) {
         for (i = 0; i < 2; i++) {

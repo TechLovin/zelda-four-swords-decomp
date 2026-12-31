@@ -36,3 +36,15 @@ static inline void start(UnkStruct_802162B8* self) {
     }
 }
 
+u8 fn_80215D38(UnkStruct_80215DB8* self) {
+    s32 i;
+    u8 result = TRUE;
+
+    for (i = 0; i < self->mCount; i++) {
+        if (!isFinished(&self->mEntries[i].unk_0x8)) {
+            result = FALSE;
+            break;
+        }
+    }
+    return result;
+}

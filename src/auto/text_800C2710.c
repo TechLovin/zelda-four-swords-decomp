@@ -337,6 +337,7 @@ typedef struct J3DIndBlockFull {
 } J3DIndBlockFull; /* size = 0x7C */
 
 void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src); /* J3DIndTexMtx::operator= */
+void fn_800E4910(J3DFog* dst, const J3DFog* src);             /* J3DFog::operator= */
 
 typedef struct JUTNameTab {
     /* 0x00 */ void* vtable;

@@ -28,3 +28,18 @@ void fn_80138B7C(UnkStruct_8053AAF8* arg0);
 void* dtor_801F593C(void* self, s16 flag); /* base destructor */
 void dtor_80084580(void* ptr);             /* operator delete */
 
+UnkActor* fn_80104894(UnkActor* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049CB04;
+        if (self->unk_0x234 == 2 && lbl_8053AAF8->unk_0x4C != 9 && lbl_8053AAF8->unk_0x4C != 11) {
+            UnkScene* scene = fn_802D6A9C();
+            scene->unk_0x1328C = 0;
+            fn_80138B7C(lbl_8053AAF8);
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

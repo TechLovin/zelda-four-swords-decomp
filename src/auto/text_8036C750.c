@@ -227,25 +227,7 @@ inline UnkActor::UnkActor() : UnkBase_8010E074(lbl_804AE088) {
     unk_0x358 = 0;
     unk_0x398 = 0;
     for (i = 0; i < 7; i++) {
-        unk_0x35C[i] = 0;
-        if (i < 2) {
-            unk_0x3B4[i] = 0;
-        }
-        if (i < 3) {
-            unk_0x378[i] = 0;
-        }
-        if (i < 5) {
-            unk_0x384[i] = 0;
-            unk_0x3EC[i] = 0;
-            unk_0x400[i] = 0;
-            unk_0x294[i] = 0;
-        }
-        if (i < 6) {
-            unk_0x3BC[i] = 0;
-            unk_0x3D4[i] = 0;
-            unk_0x39C[i] = 0;
-            unk_0x2F0.unk_0x08[i] = 0;
-        }
+        clearEmitters(i);
     }
     fn_80458F9C(lbl_8053AF80, 60);
 }

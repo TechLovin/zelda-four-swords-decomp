@@ -38,8 +38,6 @@ typedef struct UnkStruct_8053AAF8 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern s32 lbl_80539D44[]; // __float_epsilon
 #define FLT_EPSILON (*(f32*)lbl_80539D44)
-extern const f32 lbl_8054111C;
-extern const f32 lbl_80541120;
 
 static inline u8 isNearZero(f32 value, f32 range) {
     u8 result = FALSE;

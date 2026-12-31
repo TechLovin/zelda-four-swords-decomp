@@ -187,6 +187,7 @@ extern s16** lbl_8053A2E0;   // sDspDacBuffer
 extern s32 lbl_8053A2E4;     // sDspDacWriteBuffer
 extern s32 lbl_8053A2E8;     // sDspDacReadBuffer
 extern s32 lbl_8053A2EC;     // sDspStatus
+extern s32 lbl_8053A300;     // sOutputRate
 
 void fn_80027B18(void* ptr, u32 size);                     // JASCalc::bzero
 void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); // operator new[]
@@ -427,6 +428,29 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void* fn_80029784(JASThread* self) {
+    OSMessage message;
+    JASThreadCallStack* command;
+
+    while (true) {
+        fn_80042FE4(&self->mMessageQueue, &message, OS_MESSAGE_BLOCK);
+        command = (JASThreadCallStack*)message;
+        if (self->unk_0x84) {
+            fn_8004613C(&self->mThreadQueue);
+        }
+        if (command->mHasBuffer) {
+            command->mCallback(command->mBuffer);
+        } else {
+            command->mCallback(command->mArg);
+        }
+        JASMemChunkPool* heap = fn_80028C14();
+        heap->free(command);
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -474,6 +498,39 @@ void fn_80029A50(s32 outputRate) {
     }
     lbl_80539BC8 *= 1.0008897f;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80029A94(void) {
+    if (!lbl_8053A30C) {
+        lbl_8053A308 = 0;
+        lbl_8053A30C = 1;
+    }
+    s16* playing = lbl_8053A2F4;
+    lbl_8053A2F4 = 0;
+    if (playing != 0) {
+        fn_8004F538((u32)playing, fn_8002A200() * 2);
+    }
+    u32 frameSamples = fn_8002A20C();
+    fn_80029D08(lbl_804B2518[lbl_8053A308], frameSamples);
+    if (lbl_8053A2EC == 0) {
+        fn_8002A018();
+    }
+    if (lbl_8053A2FC != 0) {
+        lbl_8045CAD0[lbl_80539BC4](lbl_804B2518[lbl_8053A308], frameSamples, lbl_8053A2FC);
+    }
+    {
+        JASCriticalSection cs;
+        fn_80040F90(lbl_804B2518[lbl_8053A308], fn_8002A200() * 2);
+    }
+    lbl_8053A2F4 = lbl_804B2518[lbl_8053A308++];
+    if (lbl_8053A308 >= 3) {
+        lbl_8053A308 = 0;
+    }
+    if (lbl_8053A2F8 != 0) {
+        lbl_8053A2F8(lbl_8053A2F4, fn_8002A20C());
+    }
+}
+#pragma cplusplus reset
 
 #pragma push
 #pragma dont_inline on

@@ -13,3 +13,10 @@ typedef struct UnkActor {
     /* 0x23C */ u8 unk_0x23C;
 } UnkActor;
 
+void fn_8033F748(UnkActor* self) {
+    self->unk_0x230 = 300;
+    self->unk_0x234 = (self->unk_0x90 >> 4) & 0xF;
+    self->unk_0x238 = (self->unk_0x90 >> 8) & 0xF;
+    self->unk_0x114 = 1;
+    self->unk_0x23C = 0;
+}

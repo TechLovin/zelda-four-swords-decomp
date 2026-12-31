@@ -4472,6 +4472,15 @@ void fn_800BA67C(void* self, s32 slot, u16 index) {
     J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
 }
 
+void fn_800BAEB8(J3DSys* self) {
+    fn_8005D3C8(0);
+    fn_8005B93C(1);
+    fn_8005F11C(1);
+    fn_8005E8B8(0);
+    fn_8005C46C(GX_CULL_BACK);
+    fn_8005C4B0(0);
+}
+
 void fn_800BB5EC(void) {
 
 }

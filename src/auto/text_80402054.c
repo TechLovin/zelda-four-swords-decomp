@@ -111,6 +111,7 @@ struct UnkStruct_80529CA0 {
 
 extern "C" void* fn_80402054(void* param) {
     UnkStruct_80529CA0* queue = (UnkStruct_80529CA0*)param;
+    UnkStruct_80401FA0* first;
     UnkStruct_80401FA0* job;
 
     {
@@ -119,7 +120,8 @@ extern "C" void* fn_80402054(void* param) {
     }
 
     while (queue->waitMessage()) {
-        while (queue->pop((void**)&job)) {
+        while ((first = queue->getFirst((void**)&job)) != 0) {
+            queue->remove(first);
             job->execute();
         }
     }

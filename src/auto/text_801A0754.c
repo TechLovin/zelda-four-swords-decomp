@@ -73,13 +73,13 @@ static inline void Mtx_clearTranslation(Mtx mtx) {
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053E4F0;
-    mtx[0][2] = lbl_8053E4F0;
-    mtx[1][0] = lbl_8053E4F0;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053E4F0;
-    mtx[2][0] = lbl_8053E4F0;
-    mtx[2][1] = lbl_8053E4F0;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 

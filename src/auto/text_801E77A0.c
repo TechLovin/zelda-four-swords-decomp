@@ -45,9 +45,51 @@ void fn_801D0ED0(UnkActor_801E77A0* self);
 u16 fn_801F6874(s32 direction); /* direction to angle */
 void fn_80210990(UnkActor_801E77A0* self, s32 direction, UnkBox* box);
 
+static inline void UnkActor_801E77A0_resetState(UnkActor_801E77A0* self) {
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F5C4;
+    self->unk_0x258 = lbl_8053F5C4;
+}
+
 static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_801E77A0(UnkActor_801E77A0* self) {
+    fn_801D0ED0(self);
+    self->mDirection = self->unk_0x90 & 3;
+    self->unk_0x2B4 = (self->unk_0x90 >> 2) & 0x1F;
+    if ((self->unk_0x90 >> 21) & 1) {
+        self->unk_0x230 |= 0x8000;
+    } else if ((self->unk_0x90 >> 23) & 1) {
+        self->unk_0x230 |= 0x2000;
+    } else if ((self->unk_0x90 >> 22) & 1) {
+        self->unk_0x230 |= 0x4000;
+    }
+    UnkBox_set(&self->unk_0x80, lbl_8053F5DC, lbl_8053F5DC, lbl_8053F5E8, lbl_8053F5E8);
+    if (self->unk_0x230 & 0x8000) {
+        UnkBox_set(&self->unk_0x60, lbl_8053F5DC, lbl_8053F5DC, lbl_8053F5E8, lbl_8053F5E8);
+        self->unk_0x70.left = self->unk_0x60.left;
+        self->unk_0x70.top = self->unk_0x60.top;
+        self->unk_0x70.right = self->unk_0x60.right;
+        self->unk_0x70.bottom = self->unk_0x60.bottom;
+        self->unk_0xB0 = 0;
+    } else {
+        fn_80210990(self, self->mDirection, &self->unk_0x60);
+        self->unk_0xB0 = 0x40004;
+    }
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->mAngle = fn_801F6874(self->mDirection);
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F5C4;
+    self->unk_0x258 = lbl_8053F5C4;
 }

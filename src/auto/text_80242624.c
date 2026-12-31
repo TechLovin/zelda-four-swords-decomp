@@ -26,10 +26,10 @@ typedef struct UnkPlayer {
 
 u8 fn_80251BFC(UnkPlayer* player, s32 state);
 
-static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 static inline u8 setNextState(UnkPlayer* player, s32 state) {
@@ -43,4 +43,14 @@ static inline u8 setNextState(UnkPlayer* player, s32 state) {
         player->unk_0xCFE = 0;
     }
     return TRUE;
+}
+
+s32 fn_80242624(UnkPlayer* player, const Vec3f* __restrict pos) {
+    if (setNextState(player, 0x4D)) {
+        player->unk_0x374.x = pos->x;
+        player->unk_0x374.y = pos->y;
+        player->unk_0x374.z = pos->z;
+        return TRUE;
+    }
+    return FALSE;
 }

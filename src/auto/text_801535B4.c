@@ -93,11 +93,14 @@ void fn_80154528(Rect2f* rect, Vec2f* center) {
     center->y = 0.5f * (y0 - y1) + y1;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8015457C(TVec2f* dst, const TVec2f* src) {
-    *dst = *src;
+void fn_8015457C(Vec2f* dst, Vec2f* src) {
+    f32 x = src->x;
+    f32 y = src->y;
+
+    dst->x = x;
+    dst->y = y;
 }
-#pragma cplusplus reset
+
 void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
     rect->start.x = startX;
     rect->start.y = startY;
@@ -119,12 +122,9 @@ void fn_801546BC(Vec3f* vec) {
     vec->x = vec->y = vec->z = 0.0f;
 }
 
-void fn_801546D0(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)src;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)dst = xy;
-    dst->z = z;
+void fn_801546D0(PSVec3f* __restrict dst, const PSVec3f* __restrict src) {
+    dst->xy = src->xy;
+    dst->z = src->z;
 }
 
 void fn_801546E4(void) {

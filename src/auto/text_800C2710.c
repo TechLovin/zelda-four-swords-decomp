@@ -1415,6 +1415,10 @@ u32 fn_800DF4BC(void) {
     return 'PEOP';
 }
 
+u8 fn_800DF538(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 4);
+}
+
 void fn_800DF540(J3DIndBlockFull* block, u32 idx, const J3DIndTexOrder* order) {
     *(u32*)&block->mIndTexOrder[idx] = *(const u32*)order;
 }

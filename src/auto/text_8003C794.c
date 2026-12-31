@@ -137,7 +137,7 @@ static inline u32 UnkAudienceParam_calcPriority(const UnkAudienceParam* self, f3
     if (distance < self->unk_0x8) {
         return 0;
     }
-    return self->unk_0x48 * (distance - self->unk_0x8);
+    return fn_80067334(self->unk_0x48 * (distance - self->unk_0x8));
 }
 
 extern void* lbl_80495450[];

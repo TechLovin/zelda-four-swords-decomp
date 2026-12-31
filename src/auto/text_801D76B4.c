@@ -32,3 +32,33 @@ typedef struct UnkStruct_801D76B4 {
 } UnkStruct_801D76B4;
 
 extern const f32 lbl_8053F150; /* 0.0f */
+
+void fn_801D76B4(UnkStruct_801D76B4* self) {
+    self->unk_0x00 = -1;
+    self->unk_0x04 = -1;
+    self->unk_0x08 = -1;
+    self->unk_0x0C = -1;
+    self->unk_0x10 = -1;
+    self->unk_0x14 = -1;
+    self->unk_0x18 = -1;
+    self->unk_0x1C = -1;
+    self->unk_0x20 = -1;
+    self->unk_0x24 = -1;
+    self->unk_0x28 = -1;
+    self->unk_0x2C = -1;
+    self->unk_0x30 = -1;
+    self->unk_0x34 = -1;
+    self->unk_0x38 = -1;
+    self->unk_0x3C = -1;
+    self->unk_0x40 = 0;
+    self->unk_0x44 = 0;
+    self->unk_0x48 = lbl_8053F150;
+    self->unk_0x4C = lbl_8053F150;
+    self->unk_0x50 = lbl_8053F150;
+    self->unk_0x54 = 0;
+    self->unk_0x56 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5C = lbl_8053F150;
+    self->unk_0x60 = lbl_8053F150;
+    self->unk_0x64 = 0;
+}

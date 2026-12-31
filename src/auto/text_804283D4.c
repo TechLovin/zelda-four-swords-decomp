@@ -194,6 +194,16 @@ void fn_8042A534(THPAudioDecode* self, u8* ptr) {
     }
 }
 
+void* fn_8042A5E0(void* param) {
+    THPReadBuffer* readBuffer;
+
+    while (TRUE) {
+        readBuffer = fn_8042E58C();
+        fn_8042E53C(readBuffer);
+        fn_8042E564(readBuffer);
+    }
+}
+
 void fn_8042A608(THPAudioDecode* self, THPReadBuffer* readBuffer) {
     THPAudioBuffer* audioBuffer;
     u32* offsets;

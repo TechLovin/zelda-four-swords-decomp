@@ -56,12 +56,6 @@ struct UnkClass_802ECDA4 {
     /* 0x250 */ s32 unk_0x250;
     /* 0x254 */ s32 unk_0x254;
 };
-
-static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

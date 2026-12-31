@@ -1352,7 +1352,7 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 }
 
 /* J3DAnmColor::J3DAnmColor */
-static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
+static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* __restrict self) {
     J3DAnmBase_ct(&self->base);
     self->base.vtable = lbl_8049A930;
     self->unk_0x0C = 0;
@@ -1952,14 +1952,13 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 #pragma cplusplus on
 #pragma auto_inline off
 extern "C" void fn_800C85B8(Vec* __restrict scale, const Mtx mtx) {
-    Vec3f init = lbl_80463558;
-
     lbl_80536E24 = *scale;
+    Vec3f init = lbl_80463558;
     lbl_80536E30 = init;
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
 
-extern "C" void fn_800C8650(const Vec* __restrict scale, const Mtx mtx) {
+extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
     Vec3f init = lbl_80463564;
 
     lbl_80536E30 = init;

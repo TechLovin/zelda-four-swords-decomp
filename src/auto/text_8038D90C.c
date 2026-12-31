@@ -28,3 +28,28 @@ extern UnkStruct_8053AD78* lbl_8053AD78; /* the only instance */
 void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AD78* fn_8038D90C(UnkStruct_8053AD78* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF070;
+        if (lbl_8053AD78 != NULL) {
+            for (s32 i = 0; i < 4; i++) {
+                if (self->unk_0x114[i] != NULL) {
+                    delete self->unk_0x114[i];
+                    self->unk_0x114[i] = 0;
+                }
+            }
+            delete self->unk_0x154;
+            self->unk_0x154 = 0;
+            delete self->unk_0x04;
+            self->unk_0x04 = 0;
+            lbl_8053AD78 = 0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

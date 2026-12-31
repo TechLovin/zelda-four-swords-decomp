@@ -16,3 +16,19 @@ typedef struct UnkPlayer {
 void fn_802870C8(UnkPlayer* player);
 void fn_80265E88(UnkPlayer* player);
 void fn_8024CA20(UnkPlayer* player);
+
+void fn_80285E58(UnkPlayer* player) {
+    if (player->unk_0x11F4 > 0) {
+        int i;
+
+        player->unk_0x11F4--;
+        for (i = 0; i < 80; i++) {
+            player->unk_0xDB0[i] = -1;
+            player->unk_0x1030[i] = -1;
+        }
+    } else {
+        fn_802870C8(player);
+    }
+    fn_80265E88(player);
+    fn_8024CA20(player);
+}

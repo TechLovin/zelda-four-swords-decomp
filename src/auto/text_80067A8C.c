@@ -1596,6 +1596,31 @@ int fn_8006D668(void* ctrl, int ch, int action) {
     return 0;
 }
 
+/* raise */
+int fn_8006D6F8(int sig) {
+    __signal_func_ptr signal_func;
+
+    if (sig < 1 || sig > __signal_max) {
+        return -1;
+    }
+
+    __begin_critical_region(4);
+    signal_func = lbl_804B97C0[sig - 1];
+    if (signal_func != SIG_IGN) {
+        lbl_804B97C0[sig - 1] = SIG_DFL;
+    }
+    __end_critical_region(4);
+
+    if (signal_func == SIG_IGN || (signal_func == SIG_DFL && sig == 1)) {
+        return 0;
+    }
+    if (signal_func == SIG_DFL) {
+        exit(0);
+    }
+    (*signal_func)(sig);
+    return 0;
+}
+
 char* strchr(const char* str, int chr) {
     const u8* p = (u8*)str - 1;
     u32 c = chr & 0xFF;

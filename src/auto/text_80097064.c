@@ -563,6 +563,12 @@ s32 fn_8009A6D0(void) {
 }
 
 #pragma cplusplus on
+extern "C" bool fn_8009A708(J2DPicture* self, JUTTexture* texture, f32 blend) {
+    return self->insert(texture, 0, blend);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" bool fn_8009A738(J2DPicture* self, const char* name, JUTPalette* palette, f32 blend) {
     return self->insert(name, palette, 0, blend);
 }

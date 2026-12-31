@@ -62,10 +62,10 @@ void fn_8005D6E0(void* obj, const void* image, u16 width, u16 height, GXTexFmt f
 void fn_8005D92C(void* obj, const void* image, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrapS,
                  GXTexWrapMode wrapT, u8 mipmap, u32 tlutName);
 /* GXInitTexObjLOD */
-void fn_8005D974(void* obj, GXTexFilter minFilter, GXTexFilter magFilter, f32 minLOD, f32 maxLOD, f32 lodBias,
-                 u8 biasClamp, u8 doEdgeLOD, GXAnisotropy maxAnisotropy);
+void fn_8005D974(void* obj, u32 minFilter, u32 magFilter, f32 minLOD, f32 maxLOD, f32 lodBias, u8 biasClamp,
+                 u8 doEdgeLOD, u32 maxAnisotropy);
 /* GXInitTlutObj */
-void fn_8005DCC8(void* tlutObj, const void* lut, GXTlutFmt format, u16 numEntries);
+void fn_8005DCC8(void* tlutObj, const void* lut, u32 format, u16 numEntries);
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj);
 
@@ -75,8 +75,8 @@ static inline ResTIMG* getTimg(const char* name) {
 }
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
-    struct ResTIMG* timg = getTimg(name);
-    u8 mipmap = timg->mipmapEnabled != 0;
+    ResTIMG* timg = getTimg(name);
+    bool mipmap = timg->mipmapEnabled > 0;
     u8* image = (u8*)timg;
 
     image += timg->imageOffset ? timg->imageOffset : 0x20;
@@ -84,14 +84,19 @@ f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
         fn_8005D92C(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,
                     (GXTexWrapMode)timg->wrapT, mipmap, 0);
         if (tlutObj != NULL) {
-            fn_8005DCC8(tlutObj, (u8*)timg + timg->paletteOffset, (GXTlutFmt)timg->colorFormat, timg->numColors);
+            u16 numColors = timg->numColors;
+
+            fn_8005DCC8(tlutObj, (u8*)timg + timg->paletteOffset, (GXTlutFmt)timg->colorFormat, numColors);
         }
     } else {
         fn_8005D6E0(texObj, image, timg->width, timg->height, (GXTexFmt)timg->format, (GXTexWrapMode)timg->wrapS,
                     (GXTexWrapMode)timg->wrapT, mipmap);
     }
+
+    u8 biasClamp = timg->biasClamp;
+    u8 doEdgeLOD = timg->doEdgeLOD;
     fn_8005D974(texObj, (GXTexFilter)timg->minFilter, (GXTexFilter)timg->magFilter, 0.125f * (s8)timg->minLOD,
-                0.125f * (s8)timg->maxLOD, 0.01f * timg->LODBias, timg->biasClamp, timg->doEdgeLOD,
+                0.125f * (s8)timg->maxLOD, 0.01f * timg->LODBias, biasClamp, doEdgeLOD,
                 (GXAnisotropy)timg->maxAnisotropy);
     return timg->height * (1.0f / timg->width);
 }

@@ -272,6 +272,8 @@ struct TControl {
     /* 0x24 */ void* unk_0x24;
 }; // size 0x28
 
+extern "C" u8 lbl_80498A10[]; /* TRenderingProcessor vtable */
+
 /* setMessageCode_inSequence_ */
 extern "C" bool fn_80078F4C(TControl* self, TProcessor* processor, u16 groupID, u16 index);
 

@@ -22,7 +22,9 @@ extern const f32 lbl_8053F068; /* 0.0f */
 
 s32 fn_801CF0F4(UnkActor* self);
 
-void fn_801D2CF0(UnkActor* self, UnkVec2* vec) {
-    setVec(self, vec->x, vec->y, lbl_8053F068);
+void fn_801D2CF0(UnkActor* __restrict self, const UnkVec2* __restrict vec) {
+    self->unk_0x3C = vec->x;
+    self->unk_0x40 = vec->y;
+    self->unk_0x44 = lbl_8053F068;
     self->unk_0x98 = fn_801CF0F4(self);
 }

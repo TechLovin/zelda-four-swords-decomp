@@ -160,6 +160,26 @@ extern "C" void fn_8002AE78(JASChannel* self, s32 keySweep, u32 count) {
     }
     self->mKeySweepCount = count;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data) {
+    JASChannel* self = (JASChannel*)data;
+    switch (type) {
+    case 0:
+        return fn_8002B6D4(self, dspChannel);
+    case 1:
+        return fn_8002B26C(self, dspChannel);
+    case 2:
+    case 3:
+        fn_8002C588(self->mDspChannel);
+        self->mDspChannel = 0;
+        delete self;
+        return -1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

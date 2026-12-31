@@ -166,6 +166,13 @@ void fn_8002D374(JASDspTChannel* self, u16 volume, u8 pan, u8 dolby, u8 fxmix) {
     self->unk_0x58 = 1;
 }
 
+void fn_8002D3B8(JASDspTChannel* self, u8 index, s16 volume) {
+    u16* mixer = self->mMixer[index];
+    mixer[2] = volume;
+    mixer[1] = volume;
+    mixer[3] = 0;
+}
+
 void fn_8002D404(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = (s16) arg1;
 }

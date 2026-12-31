@@ -13,7 +13,6 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
-    bool isInside(f32 x, f32 y) const { return x >= x0 && y >= y0 && x < x1 && y < y1; }
     bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
 
     /* 0x0 */ f32 x0;

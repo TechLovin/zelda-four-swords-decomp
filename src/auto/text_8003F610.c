@@ -2028,6 +2028,7 @@ void OSRegisterVersion(const char* id) {
 }
 
 extern void OSRegisterResetFunction(OSResetFunctionInfo* info);
+#pragma auto_inline off /* OSAlarm.c: dvdlow.c, a separate file, calls these */
 void OSInitAlarm(void) {
     if (__OSGetExceptionHandler(OS_EXCEPTION_DECREMENTER) != DecrementerExceptionHandler) {
         AlarmQueue_8053A410.head = AlarmQueue_8053A410.tail = NULL;
@@ -5517,6 +5518,45 @@ void fn_80052864(OSAlarm* alarm, OSContext* context) {
         callback(chan, CARD_RESULT_IOERROR);
     }
 }
+
+extern BOOL EXILock(s32 chan, u32 dev, void (*unlockedCallback)(s32 chan, OSContext* context));
+extern s32 fn_80052908(s32 chan);
+void fn_80052B34(s32 chan, s32 result) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    CARDCallback callback;
+
+    if (result >= 0) {
+        card->unlockCallback = fn_80052B34;
+        if (!EXILock(chan, 0, fn_80052584)) {
+            result = CARD_RESULT_READY;
+        } else {
+            card->unlockCallback = NULL;
+            result = fn_80052908(chan);
+        }
+    }
+
+    if (result < 0) {
+        switch (card->cmd[0]) {
+        case 0x52:
+            callback = card->txCallback;
+            if (callback != NULL) {
+                card->txCallback = NULL;
+                callback(chan, result);
+            }
+            break;
+        case 0xF1:
+        case 0xF2:
+        case 0xF4:
+            callback = card->exiCallback;
+            if (callback != NULL) {
+                card->exiCallback = NULL;
+                callback(chan, result);
+            }
+            break;
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 s32 fn_80053048(s32 chan, u32 addr, CARDCallback callback) {
@@ -8512,6 +8552,45 @@ void fn_80062D44(const u8* data, s32 length) {
     }
     MWTRACE(8, lbl_8045D87C);
 }
+
+s32 fn_80062DEC(u32 handle, u32* position, u8 origin, u32* ioResult) {
+    CommandFileRequest request;
+    s32 error;
+    s32 replyBufferId;
+    s32 bufferId;
+    TRKBuffer* buffer;
+    TRKBuffer* replyBuffer;
+
+    memset(&request, 0, sizeof(CommandFileRequest));
+    request.commandID = DSMSG_PositionFile;
+    request.length = sizeof(CommandFileRequest);
+    request.handle = handle;
+    request.position = *position;
+    request.origin = origin;
+
+    error = fn_80061784(&bufferId, &buffer);
+    if (error == 0) {
+        error = fn_800613F0(buffer, &request, sizeof(CommandFileRequest));
+    }
+
+    if (error == 0) {
+        *ioResult = 0;
+        *position = -1;
+        error = fn_80063100(buffer, &replyBufferId, 3, 3, FALSE);
+        if (error == 0) {
+            replyBuffer = TRKGetBuffer(replyBufferId);
+            if (replyBuffer != NULL) {
+                *ioResult = ((FileRequestReply*)replyBuffer->data)->ioResult;
+                *position = ((FileRequestReply*)replyBuffer->data)->position;
+            }
+        }
+        fn_800616F4(replyBufferId);
+    }
+
+    fn_800616F4(bufferId);
+    return error;
+}
+
 #pragma use_lmw_stmw reset
 
 // TRKGetBuffer is in another original file: keep the call

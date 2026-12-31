@@ -5,3 +5,8 @@
 void fn_8018E890(void) {
 
 }
+
+void fn_8018E894(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x234) = arg1;
+}
+

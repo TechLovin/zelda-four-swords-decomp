@@ -501,6 +501,16 @@ void* fn_800DFA38(void* self, s16 flag);
 
 extern u8 lbl_8049BA98[]; /* J3DShapeTable's vtable */
 void dtor_80084580(void* ptr);
+void fn_800DFA04(J3DMaterialTable* self);
+
+/* J3DShapeTable::J3DShapeTable */
+static inline void J3DShapeTable_ct(J3DShapeTable* self) {
+    self->vtable = lbl_8049BA98;
+    self->mShapeNum = 0;
+    self->mShapeNodePointer = NULL;
+    self->mShapeName = NULL;
+}
+
 void* fn_800DF798(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049BA98;

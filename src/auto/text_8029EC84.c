@@ -28,7 +28,7 @@ static inline void setTilePair(s32 layer, s32 index, s32 upperTile, s32 lowerTil
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, upperTile);
 }
 
-static inline void setSceneTileAttribute(void* scene, s32 layer, u16 index, u16 tile) {
+static inline void setSceneTileAttribute(void* scene, u32 layer, u16 index, u16 tile) {
     s32 slot = lbl_8046C4C8[(u32)fn_802D4C10(scene, layer, index) >> 2];
 
     switch (tile) {
@@ -86,5 +86,5 @@ static inline void setTileAttribute(s32 layer, s32 index, u16 tile) {
 
 void fn_8029EC84(void* unused, u32 index, u32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
     setTilePair(layer + layerOffset, index, upperTile, lowerTile);
-    setTileAttribute(layer, index, upperTile);
+    setSceneTileAttribute(fn_802D6A9C(), layer, index, upperTile);
 }

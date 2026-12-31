@@ -40,12 +40,6 @@ extern const f32 lbl_8054099C;
 
 void fn_80158B5C(void* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
 
-static inline void setVec(UnkVec* vec, f32 x, f32 y, f32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
 }

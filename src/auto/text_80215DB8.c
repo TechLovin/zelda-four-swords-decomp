@@ -24,3 +24,11 @@ typedef struct UnkStruct_80215DB8 {
 } UnkStruct_80215DB8;
 
 void fn_80215E18(UnkStruct_80215E18* self);
+
+void fn_80215DB8(UnkStruct_80215DB8* self) {
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        fn_80215E18(&self->mEntries[i]);
+    }
+}

@@ -547,8 +547,6 @@ void fn_8005D92C(void* obj, const void* image, u16 width, u16 height, s32 format
                  u32 tlutName);
 void fn_8005DC74(void* obj, s32 mapID);                                    /* GXLoadTexObj */
 void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName);       /* JUTTexture::storeTIMG */
-
-void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, u8 tlutName); /* JUTTexture::storeTIMG */
 void fn_80092798(JUTTexture* self);              /* JUTTexture::initTexObj() */
 void fn_80092888(JUTTexture* self, u32 tlutName); /* JUTTexture::initTexObj(GXTlut) */
 typedef enum GXTexFmt { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8 } GXTexFmt; /* the rest isn't declared */

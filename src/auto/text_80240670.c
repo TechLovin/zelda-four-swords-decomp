@@ -20,71 +20,7 @@ bool fn_8022F514(s32 player);
 s32 fn_80234004(s32 player);
 }
 
-static inline bool isPlayerActive(s32 index) {
-    u8 bit = 1 << index;
-    return (lbl_8053AAF8->unk_0x82 & bit) != 0;
-}
-
-class UnkPlayer {
-public:
-    s32 getIndex() const { return mIndex; }
-    s32 getLeader() const { return mLeader; }
-
-    /* number of players in this player's group */
-    s32 getGroupNum() const {
-        s32 num = 0;
-        s32 index = mIndex;
-        for (s32 i = 0; i < 4; i++) {
-            if (i == index) {
-                num++;
-            } else if (fn_8022F514(i)) {
-                if (getLeader() >= 0) {
-                    if (getLeader() == fn_8022F3DC(i)) {
-                        num++;
-                    }
-                } else if (getIndex() == fn_8022F3DC(i)) {
-                    num++;
-                }
-            } else if (i == getLeader()) {
-                num++;
-            }
-        }
-        return num;
-    }
-
-    s32 getMode() const {
-        if (getGroupNum() <= 1) {
-            return 5;
-        }
-        if (mLeader >= 0) {
-            return fn_8022CAF8(mLeader);
-        }
-        return mMode;
-    }
-
-    s32 getTurn() const {
-        if (mLeader >= 0) {
-            return fn_80234004(mLeader);
-        }
-        return mTurn;
-    }
-
-    /* position of this player behind the leader, 0 for the leader */
-    s32 getOrder() const {
-        s32 leader = mLeader;
-        if (leader < 0) {
-            return 0;
-        }
-        s32 num = 0;
-        s32 index = mIndex;
-        for (s32 i = 0; i < index; i++) {
-            if (leader == fn_8022F3DC(i)) {
-                num++;
-            }
-        }
-        return num + 1;
-    }
-
+struct UnkPlayer {
     /* 0x0000 */ u8 unk_0x0[0x4];
     /* 0x0004 */ s32 mIndex;
     /* 0x0008 */ u8 unk_0x8[0xD60 - 0x8];
@@ -178,7 +114,9 @@ static inline bool isOutOfTurn(const UnkPlayer* player) {
 }
 
 extern "C" bool fn_80240670(UnkPlayer* self) {
-    if (!isPlayerActive(self->mIndex) && self->mLeader < 0) {
+    u8 bit = 1 << self->mIndex;
+
+    if (!(lbl_8053AAF8->unk_0x82 & bit) && self->mLeader < 0) {
         return true;
     }
     if (getMode(self) == 4) {

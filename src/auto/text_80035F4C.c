@@ -214,6 +214,15 @@ void fn_80035FA0(JASSeqReader* reader, void* base) {
     }
 }
 
+BOOL fn_80035FF8(JASSeqReader* reader, u32 offset) {
+    if (reader->mStackDepth >= 8) {
+        return FALSE;
+    }
+    reader->mReturnAddr[reader->mStackDepth++] = reader->mCurPos;
+    reader->mCurPos = reader->mBase + offset;
+    return TRUE;
+}
+
 u8 fn_8003607C(JASSeqReader* reader) {
     u16 count;
 

@@ -16,3 +16,13 @@ void fn_8012562C(UnkActor* self) {
     self->unk_0x35C = self->unk_0x90 & 0xFF;
     self->unk_0x3CC = (self->unk_0x90 >> 22) & 0x1F;
 }
+
+BOOL fn_80125648(UnkActor* self) {
+    switch (self->unk_0x33C) {
+        case 11:
+            return TRUE;
+        default:
+            return FALSE;
+    }
+}
+

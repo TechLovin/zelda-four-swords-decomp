@@ -207,7 +207,7 @@ public:
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
     /* 0x3C */ virtual J2DPane* search(u64 tag);
-    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x40 */ virtual J2DPane* searchUserInfo(u64 tag);
     /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
     /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
     /* 0x4C */ virtual void unkVirtual_0x4C();

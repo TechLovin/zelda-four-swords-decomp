@@ -676,9 +676,23 @@ typedef struct GXTlutRegion {
     /* 0x00 */ u32 dummy[4];
 } GXTlutRegion; // size 0x10
 
+// CP control register
+typedef struct GXCpEnableBits {
+    u32 pad : 26;
+    u32 bpEnable : 1;
+    u32 link : 1;
+    u32 underflowInt : 1;
+    u32 overflowInt : 1;
+    u32 bpInt : 1;
+    u32 readEnable : 1;
+} GXCpEnableBits;
+
 typedef struct GXData {
     /* 0x000 */ u8 unk_0x000[0x8];
-    /* 0x008 */ u32 cpEnable;
+    /* 0x008 */ union {
+        u32 cpEnable;
+        GXCpEnableBits cpEnableBits;
+    };
     /* 0x00C */ u32 cpStatus;
     /* 0x010 */ u8 unk_0x010[0x1F8];
     /* 0x208 */ GXTexRegion TexRegions0[8];
@@ -3274,6 +3288,11 @@ void fn_8005A224(void) {
 
 void fn_8005A248(void) {
     SET_REG_FIELD(__GXData->cpEnable, 1, 0, 0);
+    GX_SET_CP_REG(1, __GXData->cpEnable);
+}
+
+void fn_8005A26C(u8 link) {
+    SET_REG_FIELD(__GXData->cpEnable, 1, 4, link ? 1 : 0);
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 

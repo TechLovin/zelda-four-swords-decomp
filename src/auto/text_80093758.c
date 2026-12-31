@@ -217,7 +217,7 @@ public:
     /* 0xB4 */ u8 mIsInfluencedAlpha;
     /* 0xB5 */ u8 mConnected;
     /* 0xB6 */ s8 mRotateAxis; /* J2DRotateAxis */
-    /* 0xB7 */ u8 unk_0xB7;
+    /* 0xB7 */ u8 mBasePosition;
     /* 0xB8 */ f32 mRotateX;
     /* 0xBC */ f32 mRotateY;
     /* 0xC0 */ f32 mRotateZ;

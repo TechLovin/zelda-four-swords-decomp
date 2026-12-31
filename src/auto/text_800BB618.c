@@ -575,6 +575,19 @@ HandlerTable* fn_800BC4D4(HandlerTable* self, s16 shouldDelete) {
 }
 
 s32 fn_800BC530(J3DDrawPacket* self, u32 size) {
+    J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
+    if (dlObj != NULL) {
+        J3DDisplayListObj_ct(dlObj);
+    }
+    self->mpDisplayListObj = dlObj;
+    if (self->mpDisplayListObj == NULL) {
+        return kJ3DError_Alloc;
+    }
+    fn_800BC19C(self->mpDisplayListObj, size);
+    return kJ3DError_Success;
+}
+
+s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
     s32 error;
     J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
     if (dlObj != NULL) {
@@ -584,28 +597,23 @@ s32 fn_800BC530(J3DDrawPacket* self, u32 size) {
     if (self->mpDisplayListObj == NULL) {
         return kJ3DError_Alloc;
     }
-    error = fn_800BC19C(self->mpDisplayListObj, size);
-    if (error != kJ3DError_Success) {
-        return error;
+    error = fn_800BC1FC(self->mpDisplayListObj, size);
+    if (error == kJ3DError_Success) {
+        return kJ3DError_Success;
     }
-    return kJ3DError_Success;
+    return error;
 }
 
-s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
-    J3DError error;
-    J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
-    if (dlObj != NULL) {
-        J3DDisplayListObj_ct(dlObj);
-    }
-    self->mpDisplayListObj = dlObj;
-    if (self->mpDisplayListObj == NULL) {
-        return kJ3DError_Alloc;
-    }
-    error = (J3DError)fn_800BC1FC(self->mpDisplayListObj, size);
-    if (error != kJ3DError_Success) {
-        return error;
-    }
-    return kJ3DError_Success;
+extern u8 lbl_8049A3EC[]; /* J3DMatPacket's vtable */
+J3DMatPacket* fn_800BC69C(J3DMatPacket* self) {
+    J3DDrawPacket_ct(&self->base);
+    self->base.vtbl = lbl_8049A3EC;
+    self->mpInitShapePacket = NULL;
+    self->mpMaterial = NULL;
+    self->mDiffFlag = 0xFFFFFFFF;
+    self->mpTexture = NULL;
+    self->mpMaterialAnm = NULL;
+    return self;
 }
 
 extern u8 lbl_8049A3EC[]; /* JSURandomInputStream's vtable */
@@ -623,6 +631,15 @@ JSUIosBase* fn_800BC6F8(JSUIosBase* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+void fn_800BC764(J3DMatPacket* self, J3DShapePacket* packet) {
+    if (self->mpShapePacket == NULL) {
+        self->mpShapePacket = packet;
+    } else {
+        packet->base.mpNextPacket = &self->mpShapePacket->base;
+        self->mpShapePacket = packet;
+    }
 }
 
 BOOL fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other) {

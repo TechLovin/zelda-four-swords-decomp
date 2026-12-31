@@ -40,3 +40,20 @@ extern u32 lbl_8053A348;      /* sUsedHeapSize */
 void* fn_8002F34C(JASBNKHeader* header, JKRHeap* heap);
 void* fn_8002FB90(JASBNKHeader* header, JKRHeap* heap);
 s32 fn_80083A3C(JKRHeap* heap);
+
+JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
+    self->vtable = lbl_804919E4;
+    self->vtable = lbl_804919D0;
+    self->mWaveInfo.mBaseKey = 60;
+    self->mWaveInfo.unk_0x24 = lbl_80539BD8;
+    self->unk_0x2C = NULL;
+    self->unk_0x30 = 0;
+    self->mNext = NULL;
+    self->mPrev = NULL;
+    return self;
+}
+
+JASWaveInfo* fn_8002F240(JASWaveHandle* self) {
+    return &self->mWaveInfo;
+}
+

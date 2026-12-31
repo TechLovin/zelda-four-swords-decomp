@@ -29,3 +29,29 @@ extern const f32 lbl_80543BF0;
 extern const f32 lbl_80543BF4;
 
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
+
+void fn_8043651C(UnkStruct_8043651C* self) {
+    u8 isDone1 = FALSE;
+    u8 isDone2 = FALSE;
+    u8 isDone3 = FALSE;
+    s32 i;
+
+    self->unk_0x58++;
+    if (self->unk_0x58 > 0) {
+        isDone1 = fn_80402940(self->unk_0x08, 16, 0, lbl_80543BF0, lbl_80543BD8);
+        for (i = 0; i < 2; i++) {
+            fn_80402940(self->unk_0x0C[i], 16, 0, lbl_80543BF0 + self->unk_0x44, self->unk_0x44);
+        }
+        fn_80402940(self->unk_0x14, 16, 0, lbl_80543BF0, lbl_80543BD8);
+        fn_80402940(self->unk_0x18, 16, 0, lbl_80543BF0, lbl_80543BD8);
+    }
+    if (self->unk_0x58 > 0) {
+        isDone2 = fn_80402940(self->unk_0x34, 20, 0, lbl_80543BF4, lbl_80543BD8);
+    }
+    if (self->unk_0x58 > 10) {
+        isDone3 = fn_80402940(self->unk_0x38, 22, 0, lbl_80543BF4, lbl_80543BD8);
+    }
+    if (isDone1 && isDone2 && isDone3) {
+        self->unk_0x6B = 1;
+    }
+}

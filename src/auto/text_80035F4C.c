@@ -139,7 +139,7 @@ void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* 
 void* fn_800332D0(void* seqCtrl); /* JASSeqCtrl's constructor */
 void fn_80033018(void* registerParam); /* JASRegisterParam's constructor */
 void fn_80036420(JASTrack* track); /* JASTrack::init */
-typedef void ChannelMgrResult;
+typedef TChannelMgr* ChannelMgrResult;
 ChannelMgrResult fn_800392F4(TChannelMgr* mgr, JASTrack* track); /* TChannelMgr's constructor */
 void fn_80039560(MoveParam_* param);
 void fn_80036898(JASTrack* track);

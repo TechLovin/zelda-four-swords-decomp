@@ -429,7 +429,7 @@ void* fn_80081CE8(JKRExpHeap* self, u32 size) {
 }
 
 void fn_80083968(void* self);                       /* JKRHeap::callAllDisposer */
-void fn_80084110(void* self, void* ptr, u32 size); /* JKRHeap::dispose(ptr, size) */
+s32 fn_80084110(JKRExpHeap* self, void* ptr, u32 size); /* JKRHeap::dispose(ptr, size) */
 int fn_80082D90(CMemBlock* self, JKRExpHeap* heap); /* JKRExpHeap::CMemBlock::free */
 CMemBlock* fn_80082DF0(void* ptr);                  /* JKRExpHeap::CMemBlock::getHeapBlock */
 void fn_80081DC8(JKRExpHeap* self, void* ptr) {

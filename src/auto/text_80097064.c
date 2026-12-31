@@ -1183,6 +1183,26 @@ void* fn_8009DB08(const char* name) {
 }
 #pragma auto_inline reset
 
+/* J2DScreen::animation */
+extern "C" void fn_8009DB58(J2DScreen* self) {
+    self->animationTransform(self->mTransform);
+    for (u16 i = 0; i < self->mMaterialNum; i++) {
+        fn_800AFC6C(&self->mMaterials[i]);
+    }
+}
+
+/* J2DScreen::setAnimation(J2DAnmColor*) */
+extern "C" void fn_8009DBCC(J2DScreen* self, J2DAnmColor* anm) {
+    anm->searchUpdateMaterialID(self);
+    u16 materialNum = anm->getUpdateMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        u16 materialID = anm->getUpdateMaterialID(i);
+        if (materialID < self->mMaterialNum) {
+            fn_800AF5F4(&self->mMaterials[materialID], anm);
+        }
+    }
+}
+
 /* J2DScreen::setAnimation(J2DAnmTextureSRTKey*) */
 extern "C" void fn_8009DC70(J2DScreen* self, J2DAnmTextureSRTKey* anm) {
     anm->searchUpdateMaterialID(self);

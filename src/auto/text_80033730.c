@@ -495,6 +495,55 @@ s32 fn_80034938(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_800349B4(void* unused, JASTrack* track, u32* args) {
+    u32 op = args[0];
+    u32 index = args[1];
+    u32 value = args[2];
+
+    switch (op) {
+    case 1:
+        value += fn_80033984(unused, track, index);
+        break;
+    case 2:
+        value = fn_80033984(unused, track, index) - value;
+        break;
+    case 3:
+        value = fn_80033984(unused, track, index) - value;
+        index = 3;
+        break;
+    case 4:
+        value *= fn_80033984(unused, track, index);
+        index = 33;
+        break;
+    case 5:
+        value &= fn_80033984(unused, track, index);
+        break;
+    case 6:
+        value |= fn_80033984(unused, track, index);
+        break;
+    case 7:
+        value ^= fn_80033984(unused, track, index);
+        break;
+    case 8:
+        if (!lbl_8053A38C) {
+            fn_80093338(&lbl_8053A390, 0);
+            lbl_8053A38C = 1;
+        }
+        value = (Random_next(&lbl_8053A390) >> 9) % value;
+        break;
+    case 9:
+        value = fn_80033984(unused, track, index) << value;
+        break;
+    case 10:
+        value = (u32)fn_80033984(unused, track, index) >> value;
+        break;
+    default:
+        return 0;
+    }
+    fn_80033778(unused, track, index, value);
+    return 0;
+}
+
 s32 fn_80034B2C(void* unused, JASTrack* track, u32* args) {
     fn_80033778(unused, track, args[0], args[1]);
     return 0;

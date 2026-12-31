@@ -1198,10 +1198,13 @@ extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNod
     return self->Erase(node);
 }
 
-/* JGadget::TNodeLinkList::remove */
+/* JGadget::TNodeLinkList::remove
+ * JUTConsole's fn_80088C54 calls it out of line, like fn_80087950: drop auto_inline after the same split. */
+#pragma auto_inline off
 extern "C" void fn_800879A0(TNodeLinkList* self, TLinkListNode* node) {
     fn_800879CC(self, TPRIsEqual_pointer(node));
 }
+#pragma auto_inline reset
 
 /* JGadget::TNodeLinkList::remove_if */
 extern "C" void fn_800879CC(TNodeLinkList* self, TPRIsEqual_pointer predicate) {

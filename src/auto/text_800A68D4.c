@@ -655,11 +655,11 @@ typedef struct J2DTexMtxInfo {
     /* 0x10 */ J2DTextureSRTInfo mTexSRT;
 
     J2DTexMtxInfo& operator=(const J2DTexMtxInfo& other) {
-        mTexMtxType = other.mTexMtxType;
-        mTexMtxDCC = other.mTexMtxDCC;
         mCenter.x = other.mCenter.x;
         mCenter.y = other.mCenter.y;
         mCenter.z = other.mCenter.z;
+        mTexMtxType = other.mTexMtxType;
+        mTexMtxDCC = other.mTexMtxDCC;
         mTexSRT.mScaleX = other.mTexSRT.mScaleX;
         mTexSRT.mScaleY = other.mTexSRT.mScaleY;
         mTexSRT.mRotationDeg = other.mTexSRT.mRotationDeg;

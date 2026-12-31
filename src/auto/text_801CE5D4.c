@@ -69,3 +69,25 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801CE5D4(UnkActor* self) {
+    if (self->unk_0x230 & 7) {
+        self->mPosZ = self->unk_0x20;
+        self->mVelocityZ = self->unk_0x23C;
+        self->unkVirtual_0x84();
+
+        self->mPosZ += self->mVelocityZ;
+        if (self->mPosZ <= lbl_8053EFC4) {
+            s32 layer = self->mLayer;
+
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+                self->unkVirtual_0x80();
+            } else {
+                self->mPosZ = lbl_8053EFC4;
+                self->mVelocityZ = lbl_8053EFC4;
+            }
+        }
+    }
+}
+#pragma cplusplus reset

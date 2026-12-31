@@ -1607,7 +1607,11 @@ extern void TRKTargetSetStopped(BOOL stopped);
 extern void UnreserveEXI2Port(void);
 extern void ReserveEXI2Port(void);
 extern void TRKSwapAndGo(void);
+#define DSMSG_WriteFile 0xD0
+#define DSMSG_ReadFile 0xD1
+extern u8 fn_80065230(s32 command, u32 handle, u32* length, void* buffer); // TRKAccessFile
 extern u8 fn_80065240(s32 command, u32 handle);          // TRKCloseFile
+extern void TRKLoadContext(OSContext* context, u32 exception);
 extern u8 lbl_804B8630[];
 
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
@@ -6253,8 +6257,7 @@ void GXInitTexCacheRegion(GXTexRegion* region, u8 is32bMipmap, u32 tmemEven, s32
 
 void GXInitTlutRegion(GXTlutRegion* region, u32 tmemAddr, u32 tlutSize) {
     region->loadTlut1 = 0;
-    tmemAddr -= 0x80000;
-    SET_REG_FIELD(region->loadTlut1, 10, 0, tmemAddr >> 9);
+    region->loadTlut1 = (region->loadTlut1 & ~0x3FF) | (((tmemAddr - 0x80000) >> 9) & 0x3FF);
     SET_REG_FIELD(region->loadTlut1, 11, 10, tlutSize);
     SET_REG_FIELD(region->loadTlut1, 8, 24, 0x65);
 }

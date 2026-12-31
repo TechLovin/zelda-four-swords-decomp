@@ -21,3 +21,19 @@ typedef struct UnkActor_8036E544 {
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter);
 
+void fn_8036E544(UnkActor_8036E544* self) {
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        if (self->unk_0x258[i] != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x258[i]);
+            self->unk_0x258[i] = NULL;
+        }
+    }
+    if (self->unk_0x2A8 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x2A8);
+        self->unk_0x2A8 = NULL;
+    }
+}

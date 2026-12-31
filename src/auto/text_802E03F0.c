@@ -13,20 +13,24 @@ typedef struct UnkActor {
     /* 0x230 */ s32 unk_0x230; /* switch bit */
 } UnkActor;
 
+#pragma cplusplus on
+
+extern "C" {
 s32 fn_802373EC(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 void* fn_802D6A9C(void);
 void fn_802D7790(void* self, s32 index, s32 flags);
 void fn_802D77BC(void* self, s32 index, s32 flags);
-u8 fn_802D800C(void* self, s32 bit);
+bool fn_802D800C(void* self, s32 bit);
+void fn_802E03F0(UnkActor* self);
+}
 
-static inline u8 UnkActor_isPlayerOnLayer(UnkActor* self) {
-    u8 found = FALSE;
-    s32 i;
+static inline bool UnkActor_isPlayerOnLayer(UnkActor* self) {
+    bool found = false;
 
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (self->mLayer == fn_8023DE58(i) && fn_802373EC(i) == 2) {
-            found = TRUE;
+            found = true;
             break;
         }
     }
@@ -35,15 +39,8 @@ static inline u8 UnkActor_isPlayerOnLayer(UnkActor* self) {
 
 void fn_802E03F0(UnkActor* self) {
     if (self->unk_0x90 & 2) {
-        u8 found = FALSE;
-        s32 i;
+        u8 found = UnkActor_isPlayerOnLayer(self);
 
-        for (i = 0; i < 4; i++) {
-            if (self->mLayer == fn_8023DE58(i) && fn_802373EC(i) == 2) {
-                found = TRUE;
-                break;
-            }
-        }
         if (fn_802D800C(fn_802D6A9C(), self->unk_0x230) || found) {
             fn_802D7790(fn_802D6A9C(), self->mLayer, 2);
         } else {

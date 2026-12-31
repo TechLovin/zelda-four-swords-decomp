@@ -23,3 +23,26 @@ void fn_801EE434(void* arg0);
 void* fn_802D6A9C(void);
 void fn_802D73CC(void* self, s32 index, u8 value);
 
+UnkStruct_802BD1A8* fn_802BD1A8(UnkStruct_802BD1A8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A8A50;
+        if (self->unk_0x230 != NULL) {
+            fn_801EE434(self->unk_0x230);
+        }
+        if (self->unk_0x234 != NULL) {
+            fn_801EE434(self->unk_0x234);
+        }
+        if (self->unk_0x238 != NULL) {
+            fn_801EE434(self->unk_0x238);
+        }
+        if (self->unk_0x23C != NULL) {
+            fn_801EE434(self->unk_0x23C);
+        }
+        fn_802D73CC(fn_802D6A9C(), self->unk_0x26C, 0);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

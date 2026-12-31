@@ -190,7 +190,7 @@ extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* bas
     heap->mBase = base;
     heap->mSize = size;
     heap->unk_0x40 = 0;
-    ((JSUTreeBase*)&self->mTree)->insertChild((JSUTreeBase*)&next->mTree, (JSUTreeBase*)&heap->mTree);
+    self->mTree.insertChild(&next->mTree, &heap->mTree);
 }
 #pragma use_lmw_stmw reset
 

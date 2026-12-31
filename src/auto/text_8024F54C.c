@@ -22,3 +22,11 @@ extern void fn_80458F04(void* arg0, u32 arg1);
 static inline s32 getPlayerIndex(Player_8024F54C* player) {
     return player->unk_0xD60 >= 0 ? player->unk_0xD60 : player->mIndex;
 }
+
+void fn_8024F54C(Player_8024F54C* player, u32 arg1) {
+    if (player->unk_0x3B4 >= 8 && fn_8030381C(getPlayerIndex(player)) && arg1 == 0x01000002) {
+        fn_803037D4(getPlayerIndex(player), 0x10);
+    } else {
+        fn_80458F04(lbl_8053AF80, arg1);
+    }
+}

@@ -63,8 +63,11 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
     return src;
 }
 
-static inline u16 makeU16(u16 low, u16 high) {
-    return low | (high << 8);
+static inline u16 makeU16(u8 low, u8 high) {
+    s32 value = low;
+
+    value |= high << 8;
+    return value;
 }
 #pragma cplusplus reset
 
@@ -86,11 +89,7 @@ extern "C" void fn_802F9BE8(UnkStruct_802F9BE8* self, u8* src, s32 offset, u32 s
     u8* data = expandData(self, src) + offset;
     u32 index = start / 2;
     for (u32 i = start; i < end; i += 2) {
-        u8 low = data[i];
-        u8 high = data[i + 1];
-        u16 tile = low;
-        tile |= high << 8;
-        self->unk_0x24[index++] = tile;
+        self->unk_0x24[index++] = makeU16(data[i], data[i + 1]);
     }
 }
 #pragma cplusplus reset

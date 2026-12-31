@@ -1013,9 +1013,32 @@ typedef struct J2DAnmColorKey {
     /* 0x00 */ J2DAnmColor base;
 } J2DAnmColorKey;
 
+typedef struct J2DAnmVisibilityFullTable {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+} J2DAnmVisibilityFullTable; // size 0x4
+
+struct J2DAnmVisibilityFull {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u8 unk_0x10[0x4];
+    /* 0x14 */ J2DAnmVisibilityFullTable* mAnmTable;
+    /* 0x18 */ u8* mValues;
+};
+
+typedef struct J2DScreen {
+    /* 0x000 */ u8 unk_0x000[0x110];
+    /* 0x110 */ JUTNameTab* mNameTable;
+} J2DScreen;
+
+s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
+const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */
+
 typedef struct J2DAnmTextureSRTKey {
     /* 0x00 */ J2DAnmBase base;
-    /* 0x10 */ u8 unk_0x10[0x28];
+    /* 0x10 */ u8 unk_0x10[0x4];
+    /* 0x14 */ u16 mTrackNum; // three tracks per material
+    /* 0x16 */ u8 unk_0x16[0x1E];
+    /* 0x34 */ u16* mUpdateMaterialID;
     /* 0x38 */ JUTNameTab mUpdateMaterialName;
     /* 0x48 */ u8 unk_0x48[0x28];
     /* 0x70 */ JUTNameTab mPostUpdateMaterialName;

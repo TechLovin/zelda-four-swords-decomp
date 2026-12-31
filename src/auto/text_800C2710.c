@@ -1358,6 +1358,10 @@ s32 fn_800DF18C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x44);
 }
 
+s32 fn_800DF194(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x48);
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

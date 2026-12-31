@@ -2247,7 +2247,7 @@ extern "C" void fn_800C2CF0(J3DModel* self) {
 
     u16 shapeNum = self->getModelData()->getShapeNum();
     for (u16 i = 0; i < shapeNum; i++) {
-        J3DShapePacket* shapePacket = &self->mShapePacket[i];
+        J3DShapePacket* shapePacket = self->getShapePacket(i);
         J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
 
         for (u16 j = 0; (int)j < 8; j++) {
@@ -4040,21 +4040,18 @@ void fn_800CC5A8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFileHeader* file) {
-    u32 blockNum;
-    const JUTDataBlockHeader* block;
-    u32 i;
+extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const void* data) {
+    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
     J3DMaterialTable* table = (J3DMaterialTable*)fn_80084370(sizeof(J3DMaterialTable));
-
     if (table != 0) {
         table = fn_800DFA04(table);
     }
     self->mpMaterialTable = table;
     fn_800DF9DC(self->mpMaterialTable);
 
-    blockNum = file->mBlockNum;
-    block = &file->mFirstBlock;
-    for (i = 0; i < blockNum; i++) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'MAT3':
                 self->readMaterialTable((const J3DMaterialBlock*)block, 0x51100000);
@@ -6424,6 +6421,26 @@ extern "C" void fn_800DBDB0(J3DColorBlockAmbientOn* self, J3DColorBlock* block) 
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DBF04(J3DColorBlockLightOn* self, J3DColorBlock* block) {
+    u32 i;
+
+    self->mColorChanNum = block->getColorChanNum();
+    for (i = 0; i < 2; i++) {
+        self->mMatColor[i] = *block->getMatColor(i);
+    }
+    for (i = 0; i < 4; i++) {
+        self->mColorChan[i] = *block->getColorChan(i);
+    }
+    for (i = 0; i < 2; i++) {
+        if (block->getAmbColor(i) != NULL) {
+            self->mAmbColor[i] = *block->getAmbColor(i);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

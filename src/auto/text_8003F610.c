@@ -352,6 +352,10 @@ extern volatile u32 lbl_8053A56C;        // retraceCount (vi.c)
 extern OSThreadQueue lbl_8053A574;       // retraceQueue (vi.c)
 extern OSAlarm lbl_804B5950;             // dvd.c alarm, checked by fn_8004B0AC
 extern BOOL fn_8004809C(OSAlarm* alarm); // __DVDLowTestAlarm
+extern OSAlarm AlarmForTimeout_804B5878; // dvdlow.c
+extern OSAlarm lbl_804B58A0;             // AlarmForWA (dvdlow.c)
+extern void fn_800490F0(void);           // stateGoToRetry
+extern void fn_80049058(u32 intType);    // cbForUnrecoveredErrorRetry
 
 typedef struct CARDFileInfo {
     /* 0x00 */ s32 chan;

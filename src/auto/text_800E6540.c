@@ -101,7 +101,9 @@ struct JPAResource {
 };
 
 typedef struct JPABaseParticle {
-    /* 0x00 */ u8 unk_0x0[0x80];
+    /* 0x00 */ u8 unk_0x0[0x60];
+    /* 0x60 */ f32 mParticleScaleX;
+    /* 0x64 */ u8 unk_0x64[0x1C];
     /* 0x80 */ s16 mAge;
     /* 0x84 */ f32 mTime;
     /* 0x88 */ u8 unk_0x88[0xC];

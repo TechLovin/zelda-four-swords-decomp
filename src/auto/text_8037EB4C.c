@@ -44,4 +44,31 @@ extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
 extern const f32 lbl_805430BC; /* 0.5f */
 extern const f32 lbl_805430C4;
 
-void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
+#pragma cplusplus on
+extern "C" void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
+
+void fn_8037EB4C(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[i];
+        f32 scale = lbl_805430C4;
+        f32 width;
+        f32 height;
+
+        if ((entry->unk_0x28 >> 6) & 1) {
+            scale = lbl_8050DB0C.unk_0x38;
+        }
+        width = scale * entry->unk_0x48->mWidth;
+        height = scale * entry->unk_0x48->mHeight;
+        if (entry->mState != 0) {
+            f32 halfWidth = lbl_805430BC * width;
+            f32 halfHeight = lbl_805430BC * height;
+
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
+        }
+    }
+}

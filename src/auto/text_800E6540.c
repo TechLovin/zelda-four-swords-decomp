@@ -249,17 +249,36 @@ typedef struct JPAExtraShape {
 } JPAExtraShape; // size 0x1C
 
 typedef struct JPAChildShapeData {
-    /* 0x00 */ u8 unk_0x0[0x34];
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags; // shape type in the low 4 bits, 0x400: base plane, 0x100000: clipping
+    /* 0x0C */ u8 unk_0xC[0x28];
     /* 0x34 */ GXColor mPrmClr;
     /* 0x38 */ GXColor mEnvClr;
     /* 0x3C */ f32 mTiming; // part of the parent's life after which it creates children
     /* 0x40 */ u8 unk_0x40[0x4];
     /* 0x44 */ u8 mStep;
+    /* 0x45 */ u8 mTexIdx;
 } JPAChildShapeData;
 
 typedef struct JPAChildShape {
     /* 0x00 */ const JPAChildShapeData* mData;
 } JPAChildShape;
+
+static inline u32 JPAChildShape_getType(const JPAChildShape* self) {
+    return self->mData->mFlags & 0xF;
+}
+
+static inline u32 JPAChildShape_getBasePlaneType(const JPAChildShape* self) {
+    return (self->mData->mFlags >> 10) & 1;
+}
+
+static inline BOOL JPAChildShape_isClipOn(const JPAChildShape* self) {
+    return self->mData->mFlags & 0x100000;
+}
+
+static inline u32 JPAChildShape_getTexIdx(const JPAChildShape* self) {
+    return self->mData->mTexIdx;
+}
 
 typedef struct JPAExTexShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];

@@ -38,6 +38,7 @@ typedef struct JSUIosBase {
     /* 0x04 */ u8 mState;
 } JSUIosBase;
 
+extern u8 lbl_804989D0[];
 extern u8 lbl_80499018[]; /* JSUIosBase's vtable */
 extern u8 lbl_80499028[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */

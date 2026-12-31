@@ -51,7 +51,9 @@ static inline bool isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 
 }
 
 static inline bool isPlayerLayer(s32 layer, s32 player) {
-    return fn_8023DE58(player) == layer;
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 static inline bool isPlayerDirection(s32 direction, s32 player) {
@@ -80,12 +82,9 @@ extern "C" void fn_8029B7C0(UnkActor* self) {
     right += self->mPos.x;
     bottom += self->mPos.y;
     for (i = 0; i < 4; i++) {
-        s32 layer = self->mLayer;
-        if (fn_8023DE58(i) == layer && fn_8022DB04(i)) {
-            s32 direction = (self->mParams >> 17) & 0x3;
-            if (direction == fn_80230CFC(i) && isInside(fn_8023E724(i), left, top, right, bottom)) {
-                count++;
-            }
+        if (isPlayerLayer(self->mLayer, i) && fn_8022DB04(i) && isPlayerDirection((self->mParams >> 17) & 0x3, i) &&
+            isInside(fn_8023E724(i), left, top, right, bottom)) {
+            count++;
         }
     }
     if (count >= UnkActor_getPlayerCount(self)) {

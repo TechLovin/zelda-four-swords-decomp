@@ -74,3 +74,16 @@ static inline f32 clampF(f32 value, f32 min, f32 max) {
     }
     return value;
 }
+
+void fn_801D1F14(AnimPlayer* anim, f32 frame) {
+    frame = clampF(frame, lbl_8053F040, anim->duration);
+    if (frame == anim->duration) {
+        if (anim->frameCtrl.attribute == 2) {
+            frame = lbl_8053F040;
+        } else {
+            frame -= lbl_8053F044;
+        }
+    }
+    anim->frameCtrl.frame = frame;
+    updateValue(anim);
+}

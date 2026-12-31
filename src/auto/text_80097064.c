@@ -817,7 +817,8 @@ public:
 
     /* 0x0DC */ u8 unk_0x0DC[0xF8 - 0x0DC];
     /* 0x0F8 */ const J2DAnmTransform* mTransform;
-    /* 0x0FC */ u8 unk_0x0FC[0x102 - 0x0FC];
+    /* 0x0FC */ u8 unk_0x0FC[0x100 - 0x0FC];
+    /* 0x100 */ bool mScissor;
     /* 0x102 */ u16 mMaterialNum;
     /* 0x104 */ J2DMaterial* mMaterials;
     /* 0x108 */ J2DResReference* mTexRes;

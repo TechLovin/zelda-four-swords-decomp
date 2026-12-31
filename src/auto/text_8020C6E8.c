@@ -38,3 +38,57 @@ u8 fn_8022D75C(s32 player);
 u8 fn_8022F478(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 u8 fn_8023F264(s32 player);
+
+static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
+}
+
+void fn_8020C6E8(UnkActor_8020C6E8* self) {
+    s32 i;
+    s32 nearest = -1;
+
+    if (self->unk_0x230 & 0x2000) {
+        f32 minDistance = lbl_80539D40[0];
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && !fn_8022D75C(i) && !fn_8022F478(i)) {
+                s32 layer = self->mLayer;
+
+                if (layer == fn_8023DE58(i)) {
+                    f32 distance = fn_801D0DA0(self, i, &self->mPos);
+
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        nearest = i;
+                    }
+                }
+            }
+        }
+    }
+
+    if (self->mState == 2) {
+        if (nearest < 0) {
+            self->unk_0x250 = fn_801CD664(61) + 40;
+            self->unk_0x258 = lbl_8053F9F4;
+            self->mTargetPlayer = -1;
+            self->mTargetTimer = 0;
+            self->unk_0x24C = 0;
+            self->mState = 0;
+        } else if (self->mTargetTimer == 0) {
+            if (self->mTargetPlayer != nearest) {
+                self->mTargetPlayer = nearest;
+                self->mTargetTimer = 90;
+            }
+        } else {
+            self->mTargetTimer--;
+        }
+    } else if (nearest >= 0) {
+        self->mTargetPlayer = nearest;
+        self->mTargetTimer = 90;
+        self->unk_0x258 = lbl_8053F9F8;
+        self->unk_0x24C = 0;
+        self->mState = 2;
+    } else {
+        self->mTargetTimer = 0;
+    }
+}

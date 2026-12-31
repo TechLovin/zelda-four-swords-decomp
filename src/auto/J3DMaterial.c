@@ -210,9 +210,9 @@ public:
 class J3DTexGenBlock {
 public:
     /* 0x08 */ virtual void reset(J3DTexGenBlock* block);
-    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x0C */ virtual void unkVirtual_0x0C(const f32 (*mtx)[4]);
     /* 0x10 */ virtual void calc(const f32 (*mtx)[4]);
-    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x14 */ virtual void unkVirtual_0x14(const f32 (*mtx)[4]);
     /* 0x18 */ virtual void calcPostTexMtx(const f32 (*mtx)[4]);
     /* 0x1C */ virtual void unkVirtual_0x1C();
     /* 0x20 */ virtual void unkVirtual_0x20();

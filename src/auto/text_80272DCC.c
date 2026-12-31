@@ -20,4 +20,28 @@ typedef struct UnkPlayer {
     /* 0x1030 */ s32 unk_0x1030[80];
 } UnkPlayer;
 
+static inline void setRect(UnkRect* rect, f32 x, f32 y, f32 w, f32 h) {
+    rect->x = x;
+    rect->y = y;
+    rect->w = w;
+    rect->h = h;
+}
+
 u8 fn_80249068(UnkPlayer* player);
+
+u8 fn_80272DCC(UnkPlayer* player, UnkRect* rect, s32 arg2, s32 arg3) {
+    s32 i;
+
+    if (fn_80249068(player)) {
+        return 0;
+    }
+    for (i = 0; i < 80; i++) {
+        if (player->unk_0xDB0[i] < 0) {
+            player->unk_0xDB0[i] = arg3;
+            player->unk_0x1030[i] = arg2;
+            player->unk_0x5FC[i] = *rect;
+            return 1;
+        }
+    }
+    return 0;
+}

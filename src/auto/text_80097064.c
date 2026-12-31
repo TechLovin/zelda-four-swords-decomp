@@ -2204,6 +2204,11 @@ void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const 
     fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+void fn_800A6040(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
+void fn_800A6018(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
+    fn_800A6040(self, self->mAnm, data);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;

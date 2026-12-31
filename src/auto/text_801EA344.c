@@ -22,3 +22,7 @@ typedef struct UnkStruct_801EA344 {
 extern void fn_8005DC74(GXTexObj* obj, s32 id);     // GXLoadTexObj
 extern void fn_8005DD00(GXTlutObj* obj, u32 index); // GXLoadTlut
 
+void fn_801EA344(UnkStruct_801EA344* self) {
+    fn_8005DD00(&self->mTlutObj, 0);
+    fn_8005DC74(&self->mTexObj, 0);
+}

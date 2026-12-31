@@ -1036,6 +1036,19 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     return __vsnprintf(str, size, format, args);
 }
 
+int vprintf(const char* format, va_list args) {
+    int ret;
+
+    if (fwide(stdout, -1) >= 0) {
+        return -1;
+    }
+
+    __begin_critical_region(2);
+    ret = __pformatter(__FileWrite, stdout, format, args);
+    __end_critical_region(2);
+    return ret;
+}
+
 int fn_8006B5F4(FILE* file, const char* format, ...) {
     int ret;
     va_list args;

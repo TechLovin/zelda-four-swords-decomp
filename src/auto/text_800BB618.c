@@ -151,7 +151,12 @@ public:
 };
 
 typedef struct J3DMaterial {
-    /* 0x00 */ void* vtbl;
+    /* 0x00 vtable */
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void load();
     /* 0x04 */ struct J3DMaterial* mNext;
     /* 0x08 */ void* mShape;
     /* 0x0C */ void* mJoint;
@@ -365,6 +370,31 @@ void* fn_800BB7AC(void* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+void fn_800BB7E8(f32 (*mtx)[4]) {
+    f32 x = square(mtx[0][0]) + square(mtx[1][0]) + square(mtx[2][0]);
+    f32 y = square(mtx[0][1]) + square(mtx[1][1]) + square(mtx[2][1]);
+    f32 z = square(mtx[0][2]) + square(mtx[1][2]) + square(mtx[2][2]);
+
+    if (x > lbl_8053BB80) {
+        x = fastSqrt(x);
+    }
+    if (y > lbl_8053BB80) {
+        y = fastSqrt(y);
+    }
+    if (z > lbl_8053BB80) {
+        z = fastSqrt(z);
+    }
+    mtx[0][0] = x;
+    mtx[0][1] = lbl_8053BB80;
+    mtx[0][2] = lbl_8053BB80;
+    mtx[1][0] = lbl_8053BB80;
+    mtx[1][1] = y;
+    mtx[1][2] = lbl_8053BB80;
+    mtx[2][0] = lbl_8053BB80;
+    mtx[2][1] = lbl_8053BB80;
+    mtx[2][2] = z;
 }
 
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {

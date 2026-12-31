@@ -258,6 +258,29 @@ typedef struct J2DTevBlock2 {
     /* 0x78 */ u8 mUndeleteFlag;
 } J2DTevBlock2;
 
+typedef struct J2DIndTexOrder {
+    /* 0x0 */ u8 mTexCoordID;
+    /* 0x1 */ u8 mTexMapID;
+} J2DIndTexOrder;
+
+typedef struct J2DIndTexMtx {
+    /* 0x00 */ f32 mMtx[2][3];
+    /* 0x18 */ s8 mScaleExp;
+} J2DIndTexMtx;
+
+typedef struct J2DIndTexCoordScale {
+    /* 0x0 */ u8 mScaleS;
+    /* 0x1 */ u8 mScaleT;
+} J2DIndTexCoordScale;
+
+typedef struct J2DIndBlockFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mIndTexStageNum;
+    /* 0x05 */ J2DIndTexOrder mIndTexOrder[4];
+    /* 0x10 */ J2DIndTexMtx mIndTexMtx[3];
+    /* 0x64 */ J2DIndTexCoordScale mIndTexCoordScale[4];
+} J2DIndBlockFull;
+
 s32 fn_800A717C(void) {
     return 0;
 }

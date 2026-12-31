@@ -4,3 +4,8 @@
 void fn_8011FFC8(void) {
 
 }
+
+void fn_8011FFCC(void) {
+
+}
+

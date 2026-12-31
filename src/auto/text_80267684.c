@@ -41,3 +41,23 @@ void fn_80267A54(UnkActor* self) {
         self->unk_0x3C4 += self->unk_0x3F9;
     }
 }
+
+void fn_80267B18(UnkActor* self) {
+    if (self->unk_0xCF4 == 0xD) {
+        self->unk_0x3C4 = 0x121;
+    } else if (self->unk_0x3FB == 0) {
+        self->unk_0x3C4 = self->unk_0x3FD + 0xB7;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0xA7;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0xAB;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0xAF;
+        } else {
+            self->unk_0x3C4 = 0xB3;
+        }
+        self->unk_0x3C4 += self->unk_0x3FD;
+    }
+}
+

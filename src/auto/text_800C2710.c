@@ -467,6 +467,95 @@ typedef struct J3DAnmClusterKey {
     /* 0x10 */ J3DAnmKeyTableBase* mAnmTable;
 } J3DAnmClusterKey;
 
+typedef struct J3DAnmClusterFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u8 unk_0x0C[0x4];
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mWeightOffset;
+} J3DAnmClusterFullData;
+
+typedef struct J3DAnmVisibilityFull {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ u16 unk_0x0C;
+    /* 0x0E */ u16 unk_0x0E;
+    /* 0x10 */ void* mAnmTable;
+    /* 0x14 */ u8* mValues;
+} J3DAnmVisibilityFull;
+
+typedef struct J3DAnmVisibilityFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 unk_0x0C;
+    /* 0x0E */ u16 unk_0x0E;
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mValuesOffset;
+} J3DAnmVisibilityFullData;
+
+typedef struct J3DAnmTexPatternFull {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ u16* mTextureIndex;
+    /* 0x10 */ void* mAnmTable;
+    /* 0x14 */ u16 mUpdateMaterialNum;
+    /* 0x16 */ u16 unk_0x16;
+    /* 0x18 */ u16* mUpdateMaterialID;
+    /* 0x1C */ JUTNameTab mUpdateMaterialName;
+} J3DAnmTexPatternFull;
+
+typedef struct J3DAnmTexPatternFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 unk_0x0C;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mValuesOffset;
+    /* 0x18 */ u32 mUpdateMaterialIDOffset;
+    /* 0x1C */ u32 mNameTabOffset;
+} J3DAnmTexPatternFullData;
+
+typedef struct J3DAnmColorFull {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ u8 unk_0x0C[0x8];
+    /* 0x14 */ u16 mUpdateMaterialNum;
+    /* 0x18 */ u16* mUpdateMaterialID;
+    /* 0x1C */ JUTNameTab mUpdateMaterialName;
+    /* 0x2C */ u8* mColorR;
+    /* 0x30 */ u8* mColorG;
+    /* 0x34 */ u8* mColorB;
+    /* 0x38 */ u8* mColorA;
+    /* 0x3C */ void* mAnmTable;
+} J3DAnmColorFull;
+
+typedef struct J3DAnmColorFullData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0C */ s16 mFrameMax;
+    /* 0x0E */ u16 mUpdateMaterialNum;
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u32 mTableOffset;
+    /* 0x1C */ u32 mUpdateMaterialIDOffset;
+    /* 0x20 */ u32 mNameTabOffset;
+    /* 0x24 */ u32 mROffset;
+    /* 0x28 */ u32 mGOffset;
+    /* 0x2C */ u32 mBOffset;
+    /* 0x30 */ u32 mAOffset;
+} J3DAnmColorFullData;
+
+/* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
+void* fn_800A63F4(const void* base, u32 offset);
+void* fn_800A643C(const void* base, u32 offset);
+void* fn_800A6454(const void* base, u32 offset);
+u8* fn_800A64CC(const void* base, u32 offset);
+void* fn_800A64E4(const void* base, u32 offset);
+u16* fn_800A64FC(const void* base, u32 offset);
+f32* fn_800A652C(const void* base, u32 offset);
+J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset);
+
+void fn_8008E9B8(JUTNameTab* self, const void* resource); /* JUTNameTab::setResource */
+
 /* A color animation: 0xC-0x14 belong to its base class (vtable lbl_8049A96C) */
 typedef struct UnkStruct_800C54B4 {
     /* 0x00 */ J3DAnmBase base;

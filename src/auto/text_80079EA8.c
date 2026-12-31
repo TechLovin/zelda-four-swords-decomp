@@ -43,15 +43,37 @@ public:
     virtual ~JKRDisposer();
 };
 
+typedef struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ struct JSUPtrList* mList;
+    /* 0x8 */ struct JSUPtrLink* mPrev;
+    /* 0xC */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
 class JKRAramBlock {
 public:
     /* 0x00 */ virtual ~JKRAramBlock();
 
     u32 getAddress() const { return mAddress; }
 
-    /* 0x04 */ u8 mBlockLink[0x10];
+    /* 0x04 */ JSUPtrLink mBlockLink;
     /* 0x14 */ u32 mAddress;
-};
+    /* 0x18 */ u32 mSize;
+    /* 0x1C */ u32 mFreeSize;
+    /* 0x20 */ u8 mGroupID;
+    /* 0x21 */ u8 mIsTempMemory;
+}; // size 0x24
+
+typedef struct JKRAramHeap {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x14];
+    /* 0x18 */ u8 mMutex[0x18];
+    /* 0x30 */ JKRHeap* mHeap;
+    /* 0x34 */ u32 mHeadAddress;
+    /* 0x38 */ u32 mTailAddress;
+    /* 0x3C */ u32 mSize;
+    /* 0x40 */ u8 mGroupID;
+} JKRAramHeap; // size 0x44
 
 /* JKRArchive's virtual functions, for calls through the vtable. */
 class JKRArchive {

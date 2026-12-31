@@ -50,6 +50,22 @@ extern const f32 lbl_8053E464; /* 0.0f */
 
 void fn_801F06F0(UnkActor_8019E7A4* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
+/* scale matrix, without translation */
+static inline void makeScale(Mtx mtx, f32 x, f32 y, f32 z) {
+    mtx[0][3] = lbl_8053E464;
+    mtx[1][3] = lbl_8053E464;
+    mtx[2][3] = lbl_8053E464;
+    mtx[0][0] = x;
+    mtx[0][1] = lbl_8053E464;
+    mtx[0][2] = lbl_8053E464;
+    mtx[1][0] = lbl_8053E464;
+    mtx[1][1] = y;
+    mtx[1][2] = lbl_8053E464;
+    mtx[2][0] = lbl_8053E464;
+    mtx[2][1] = lbl_8053E464;
+    mtx[2][2] = z;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 

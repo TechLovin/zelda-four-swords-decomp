@@ -40,3 +40,33 @@ s32 fn_80083A68(JKRHeap* heap); /* JKRHeap::getTotalFreeSize */
 void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AD90* fn_803A7708(UnkStruct_8053AD90* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF860;
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        for (s32 i = 0; i < 6; i++) {
+            delete self->unk_0x0C[i];
+            self->unk_0x0C[i] = 0;
+        }
+        delete self->unk_0x24;
+        self->unk_0x24 = 0;
+        delete self->unk_0x28;
+        self->unk_0x28 = 0;
+        delete self->unk_0x2C;
+        self->unk_0x2C = 0;
+        delete self->unk_0x30;
+        self->unk_0x30 = 0;
+        lbl_8053AD90 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

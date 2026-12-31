@@ -1044,6 +1044,38 @@ void fn_800E5904(JFWDisplay* self, s32 count) {
     }
 }
 
+void fn_800E5954(u32 tickRate, u16 frameRate) {
+    if (tickRate != 0) {
+        s64 time;
+
+        if (!lbl_8053AA60) {
+            lbl_8053AA58 = OSGetTime();
+            lbl_8053AA60 = 1;
+        }
+        time = OSGetTime();
+        while (time < lbl_8053AA58) {
+            fn_800E5AB4(lbl_8053AA48, lbl_8053AA58 - time);
+            time = OSGetTime();
+        }
+        lbl_8053AA58 = time + tickRate;
+    } else {
+        u32 interval;
+        OSMessage message;
+
+        if (!lbl_8053AA68) {
+            lbl_8053AA64 = fn_8004D140();
+            lbl_8053AA68 = 1;
+        }
+        interval = frameRate != 0 ? frameRate : 1;
+        do {
+            if (!fn_80042FE4(&lbl_8053A980->mMessageQueue, &message, 1)) {
+                message = NULL;
+            }
+        } while ((s32)message - (s32)lbl_8053AA64 < 0);
+        lbl_8053AA64 = (s32)message + interval;
+    }
+}
+
 void fn_800E5A74(OSAlarm* alarm, OSContext* context) {
     JFWAlarm* self = (JFWAlarm*)alarm;
 

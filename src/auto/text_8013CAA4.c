@@ -17,10 +17,7 @@ typedef struct UnkStruct_8013CAA4 {
     /* 0x68 */ Mtx unk_0x68;
 } UnkStruct_8013CAA4;
 
-extern const f32 lbl_8053CE00; /* 0.0f */
-extern const f32 lbl_8053CE04; /* 1.0f */
 extern const f32 lbl_8053CE08; /* pi */
-extern const f32 lbl_8053CE0C; /* -1.0f */
 
 void fn_8010F668(Mtx dst, const Vec3f* axis, f32 angle); /* rotation around an axis */
 void fn_800EF0A4(const Mtx src, Mtx dst);

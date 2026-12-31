@@ -20,3 +20,16 @@ typedef struct UnkActor {
     /* 0x459 */ u8 unk_0x459[0xCEA - 0x459];
     /* 0xCEA */ u8 unk_0xCEA;
 } UnkActor;
+
+extern const f32 lbl_80540360;
+void fn_8028286C(UnkActor* self) {
+    self->unk_0x344.x = self->unk_0x374.x;
+    self->unk_0x344.y = self->unk_0x374.y;
+    self->unk_0x344.z = self->unk_0x374.z;
+    self->unk_0x380.x = lbl_80540360;
+    self->unk_0x380.y = lbl_80540360;
+    self->unk_0x380.z = lbl_80540360;
+    self->unk_0x458 = 0;
+    self->unk_0x394 = 0;
+    self->unk_0xCEA = 0;
+}

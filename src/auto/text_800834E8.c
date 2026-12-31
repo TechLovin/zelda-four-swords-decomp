@@ -712,6 +712,29 @@ extern "C" BOOL fn_80084A08(JKRMemArchive* self, void* resource) {
     return TRUE;
 }
 
+u32 fn_80084A44(u8* src, u32 srcLength, u8* dst, u32 dstLength, int compression) {
+    switch (compression) {
+    case JKRCOMPRESSION_NONE:
+        if (srcLength > dstLength) {
+            srcLength = dstLength;
+        }
+        memcpy(dst, src, srcLength);
+        return srcLength;
+    case JKRCOMPRESSION_YAY0:
+    case JKRCOMPRESSION_YAZ0: {
+        u32 expandSize = JKRDecompExpandSize(src);
+        if (expandSize > dstLength) {
+            expandSize = dstLength;
+        }
+        fn_8007E23C(src, dst, expandSize, 0);
+        return expandSize;
+    }
+    default:
+        fn_8008A324(lbl_8045E688, 723, lbl_8053B750, lbl_8045E69C);
+        return 0;
+    }
+}
+
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRSolidHeap* heap;
     u32 alignedSize;

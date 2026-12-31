@@ -33,3 +33,15 @@ s32 fn_8025F534(UnkPlayer_8025F500* player) {
     return -1;
 }
 
+s32 fn_8025F55C(UnkPlayer_8025F500* player) {
+    s32 index;
+
+    if (isUnkD64Set(player) == TRUE) {
+        index = player->unk_0xD70;
+        if (index >= 0 && index < 4) {
+            return index;
+        }
+    }
+    return -1;
+}
+

@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
 typedef struct UnkTileLayers UnkTileLayers;
 
 typedef struct UnkStruct_8053AB10 {
@@ -29,4 +32,24 @@ static inline s32 getNextRow(s32 index) {
         next += 0x100;
     }
     return next;
+}
+
+void fn_8029DD50(void* self, s32 layer, s32 index, s32 vertical, u16 tile0, u16 tile1, u16 tile2, u16 tile3) {
+    if (vertical == 0) {
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
+        index = getNextColumn(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile1);
+        index = getNextColumn(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
+        index = getNextColumn(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
+    } else {
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
+        index = getNextRow(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile1);
+        index = getNextRow(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
+        index = getNextRow(index);
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
+    }
 }

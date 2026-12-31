@@ -3427,7 +3427,6 @@ void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context) {
     OSSetCurrentContext(context);
 }
 
-#pragma dont_inline on
 void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     volatile u32* regs = (volatile u32*)0xCC006000;
 
@@ -3445,11 +3444,9 @@ void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     regs[7] = 3;
 
     if (length > 0xA00000) {
-        OSCreateAlarm(&AlarmForTimeout_804B5878);
-        OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(20), AlarmHandlerForTimeout);
+        SetTimeoutAlarm(OSSecondsToTicks(20));
     } else {
-        OSCreateAlarm(&AlarmForTimeout_804B5878);
-        OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+        SetTimeoutAlarm(OSSecondsToTicks(10));
     }
 }
 #pragma dont_inline reset
@@ -4709,6 +4706,22 @@ void fn_8004D5E0(s16* x, s16* y) {
 
     fn_8004D148(&hcount, &vcount);
     fn_8004D3C4(hcount, vcount, x, y);
+}
+
+extern void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min);
+void fn_8004D918(PADStatus* status) {
+    s32 i;
+
+    for (i = 0; i < PAD_MAX_CONTROLLERS; i++, status++) {
+        if (status->err != PAD_ERR_NONE) {
+            continue;
+        }
+
+        fn_8004D640(&status->stickX, &status->stickY, lbl_8045D440.maxStick, lbl_8045D440.xyStick, lbl_8045D440.minStick);
+        fn_8004D640(&status->substickX, &status->substickY, lbl_8045D440.maxSubstick, lbl_8045D440.xySubstick, lbl_8045D440.minSubstick);
+        ClampTrigger(&status->triggerLeft);
+        ClampTrigger(&status->triggerRight);
+    }
 }
 
 void fn_8004DA2C(PADStatus* status) {

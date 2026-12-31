@@ -72,8 +72,8 @@ struct TVec3f {
     static inline void copy(const f32* src, f32* dst) {
         const f32* s = src;
         f32* d = dst;
-        __vec2x32float__ xy = *(const __vec2x32float__*)s;
         f32 z = s[2];
+        __vec2x32float__ xy = *(const __vec2x32float__*)s;
         d[2] = z;
         *(__vec2x32float__*)d = xy;
     }

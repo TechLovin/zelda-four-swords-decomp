@@ -76,6 +76,16 @@ void fn_800DFA04(UnkStruct_800DF9DC* self) {
     self->unk_0x1C = 0;
 }
 
+void* fn_800DFA38(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049BAB0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DFA80(UnkStruct_800DFA80* self) {
     self->unk_0x0 = 0;
     self->unk_0x2 = 1;

@@ -2087,6 +2087,20 @@ void OSCreateAlarm(OSAlarm* alarm) {
     alarm->tag = 0;
 }
 
+extern void PPCMtdec(u32 newDec);
+
+static inline void SetTimer(OSAlarm* alarm) {
+    s64 delta = alarm->fire - __OSGetSystemTime();
+
+    if (delta < 0) {
+        PPCMtdec(0);
+    } else if (delta < 0x80000000) {
+        PPCMtdec((u32)delta);
+    } else {
+        PPCMtdec(0x7FFFFFFF);
+    }
+}
+
 extern void InsertAlarm(OSAlarm* alarm, s64 fire, void (*handler)(OSAlarm* alarm, OSContext* context));
 extern BOOL fn_8004B0AC(OSAlarm* alarm);
 extern void fn_8004061C(OSAlarm* alarm);

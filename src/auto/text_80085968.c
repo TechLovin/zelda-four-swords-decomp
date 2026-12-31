@@ -1318,8 +1318,54 @@ void fn_80088710(JUTConsole* self, const char* string);                    /* JU
 void fn_80088FA8(const char* format, ...);
 
 /* JUTException. */
-typedef struct OSContext OSContext;
+typedef struct OSContext {
+    /* 0x000 */ u32 gpr[32];
+    /* 0x080 */ u32 cr;
+    /* 0x084 */ u32 lr;
+    /* 0x088 */ u32 ctr;
+    /* 0x08C */ u32 xer;
+    /* 0x090 */ f64 fpr[32];
+    /* 0x190 */ u32 fpscr_pad;
+    /* 0x194 */ u32 fpscr;
+    /* 0x198 */ u32 srr0;
+    /* 0x19C */ u32 srr1;
+    /* 0x1A0 */ u16 mode;
+    /* 0x1A2 */ u16 state;
+    /* 0x1A4 */ u32 gqr[8];
+    /* 0x1C4 */ u32 psf_pad;
+    /* 0x1C8 */ f64 psf[32];
+} OSContext; // size 0x2C8
+
 typedef void (*JUTErrorHandler)(u16 error, OSContext* context, u32 dsisr, u32 dar);
+
+typedef void* OSMessage;
+
+typedef struct OSThreadQueue {
+    /* 0x0 */ void* head;
+    /* 0x4 */ void* tail;
+} OSThreadQueue; // size 0x8
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ OSThreadQueue queueSend;
+    /* 0x08 */ OSThreadQueue queueReceive;
+    /* 0x10 */ OSMessage* msgArray;
+    /* 0x14 */ s32 msgCount;
+    /* 0x18 */ s32 firstIndex;
+    /* 0x1C */ s32 usedCount;
+} OSMessageQueue; // size 0x20
+
+#define OS_MESSAGE_BLOCK 1
+#define OS_ERROR_PROTECTION 15
+#define OS_PROTECT_CONTROL_RDWR 3
+
+/* What JUTException::errorHandler sends to the exception thread */
+typedef struct JUTExceptionCallbackObject {
+    /* 0x00 */ JUTErrorHandler mErrorHandler;
+    /* 0x04 */ u16 mError;
+    /* 0x08 */ OSContext* mContext;
+    /* 0x0C */ u32 mDsisr;
+    /* 0x10 */ u32 mDar;
+} JUTExceptionCallbackObject; // size 0x14
 
 extern u32 lbl_80539C10; /* __OSFpscrEnableBits */
 

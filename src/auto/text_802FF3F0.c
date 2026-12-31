@@ -12,22 +12,35 @@ typedef struct Vec3f_802FF3F0 {
 
 #pragma cplusplus on
 
-struct UnkScissorBase_802FF3F0 {
-    /* 0x0 */ u32 left;
-    /* 0x4 */ u32 top;
-    /* 0x8 */ u32 width;
-    /* 0xC */ u32 height;
+/* JGeometry::TVec2<u32> */
+struct TVec2 {
+    TVec2() {}
+
+    void set(u32 x_, u32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    void operator=(const TVec2& other) { set(other.x, other.y); }
+
+    /* 0x0 */ u32 x;
+    /* 0x4 */ u32 y;
+}; // size = 0x8
+
+/* JGeometry::TBox2<u32> */
+struct TBox2 {
+    TBox2() {}
+    TBox2(u32 x0, u32 y0, u32 x1, u32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+
+    /* 0x0 */ TVec2 i;
+    /* 0x8 */ TVec2 f;
 }; // size = 0x10
 
-struct UnkScissor_802FF3F0 : public UnkScissorBase_802FF3F0 {
-    UnkScissor_802FF3F0() {}
-    UnkScissor_802FF3F0(u32 l, u32 t, u32 w, u32 h) {
-        left = l;
-        top = t;
-        width = w;
-        height = h;
-    }
-}; // size = 0x10
+typedef TBox2 UnkScissorBase_802FF3F0;
+typedef TBox2 UnkScissor_802FF3F0;
 
 /* a queued sprite: drawn from an SOB, a texture or a third resource, whichever is set */
 typedef struct UnkSprite_802FF3F0 {

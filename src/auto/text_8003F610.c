@@ -4757,6 +4757,39 @@ void fn_80051CEC(u32 mail) {
 void fn_80051E04(char* str, ...) {
 }
 
+void fn_80052180(DSPTaskInfo* task) {
+    DSPTaskInfo* t;
+
+    if (lbl_8053A690 == NULL) {
+        lbl_8053A690 = lbl_8053A68C = lbl_8053A694 = task;
+        task->next = task->prev = NULL;
+        return;
+    }
+
+    t = lbl_8053A690;
+    while (t != NULL) {
+        if (task->priority < t->priority) {
+            task->prev = t->prev;
+            t->prev = task;
+            task->next = t;
+            if (task->prev == NULL) {
+                lbl_8053A690 = task;
+            } else {
+                task->prev->next = task;
+            }
+            break;
+        }
+        t = t->next;
+    }
+
+    if (t == NULL) {
+        lbl_8053A68C->next = task;
+        task->next = NULL;
+        task->prev = lbl_8053A68C;
+        lbl_8053A68C = task;
+    }
+}
+
 void fn_80052220(DSPTaskInfo* task) {
     task->flags = 0;
     task->state = 3;

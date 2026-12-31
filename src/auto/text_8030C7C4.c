@@ -50,9 +50,33 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
+static inline UnkStruct_8053AB10_24* getView(void) {
+    return lbl_8053AB10->unk_0x24;
+}
+
+static inline void setViewRect(UnkStruct_8053AB10_24* view, f32 left, f32 top, f32 right, f32 bottom) {
+    view->unk_0x180.left = left;
+    view->unk_0x180.top = top;
+    view->unk_0x180.right = right;
+    view->unk_0x180.bottom = bottom;
+    view->unk_0x17E = 1;
+}
+
 static inline void setRect(UnkRect_8030C7C4* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;
     rect->right = right;
     rect->bottom = bottom;
+}
+
+void fn_8030C7C4(void* arg0, const Vec2f* center, f32 width) {
+    f32 height = width * getEfbHeight(lbl_8053A980) / getFbWidth(lbl_8053A980);
+    UnkRect_8030C7C4 rect;
+    UnkStruct_8053AB10_24* view;
+
+    setRect(&rect, center->x - width / 2.0f, center->y - height / 2.0f, center->x + width / 2.0f,
+            center->y + height / 2.0f);
+    view = lbl_8053AB10->unk_0x24;
+    setRect(&view->unk_0x180, rect.left, rect.top, rect.right, rect.bottom);
+    view->unk_0x17E = 1;
 }

@@ -387,6 +387,14 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][arg1 - 7];
 }
 
+static inline UnkStruct_8053AAF8_04_0C* getScene(void) {
+    return lbl_8053AAF8->unk_0x04->unk_0x0C;
+}
+
+static inline s32 getNibbleIndex(s32 arg0) {
+    return arg0 < 8 ? 0 : arg0 - 7;
+}
+
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
     s32 index = arg1 < 8 ? 0 : arg1 - 7;
     s32 shift = 60 - arg2 * 4;

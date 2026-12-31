@@ -10,11 +10,6 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-typedef struct PSVec3f {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-} PSVec3f;
-
 typedef struct UnkStruct_800FE3EC {
     /* 0x00 */ u8 unk_0x00[0xC8];
 } UnkStruct_800FE3EC;

@@ -56,6 +56,14 @@ void fn_801365A8(void) {
     fn_80021840();
 }
 
+void fn_801365C8(UnkStruct_8053AAF8* self, u8 arg1) {
+    self->unk_0xFE = arg1;
+    if (arg1 == 1) {
+        self->unk_0xFC = 0;
+        self->unk_0xF8 = 0;
+    }
+}
+
 s32 fn_80138AB0(void) {
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0)) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(1)) &&

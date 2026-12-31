@@ -247,7 +247,8 @@ typedef struct JPABaseParticle {
     /* 0x60 */ f32 mParticleScaleX;
     /* 0x64 */ f32 mParticleScaleY;
     /* 0x68 */ f32 mScaleOut;
-    /* 0x6C */ u8 unk_0x6C[0x8];
+    /* 0x6C */ f32 unk_0x6C;
+    /* 0x70 */ u8 unk_0x70[0x4];
     /* 0x74 */ f32 mDrag;
     /* 0x78 */ u8 unk_0x78[0x4];
     /* 0x7C */ u32 mStatus;

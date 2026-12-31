@@ -186,8 +186,8 @@ void fn_80039D60(DSPCallback requestCallback) {
 
 s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback) {
     u32 i;
-    s32 result;
     BOOL level;
+    s32 result;
 
     while (!fn_8003A4E0()) {
     }

@@ -16,19 +16,23 @@ typedef struct UnkStruct_80209CF4 {
     /* 0x2C8 */ Vec2f unk_0x2C8;
 } UnkStruct_80209CF4;
 
-static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
-    self->x = x;
-    self->y = y;
+static inline BOOL checkFlag(const UnkStruct_80209CF4* self, u32 flag) {
+    return (self->mFlags & flag) != 0;
 }
 
-void fn_80209CF4(UnkStruct_80209CF4* self, const Vec2f* vec) {
+static inline void setFlag(UnkStruct_80209CF4* self, u32 flag) {
+    self->mFlags |= flag;
+}
+
+void fn_80209CF4(UnkStruct_80209CF4* __restrict self, const Vec2f* __restrict vec) {
     if (!(self->mFlags & 0x2000)) {
         self->mFlags |= 0x8000;
-        Vec2f_set(&self->unk_0x2C8, vec->x, vec->y);
+        self->unk_0x2C8.x = vec->x;
+        self->unk_0x2C8.y = vec->y;
     }
 }
 
-void fn_80209D20(UnkStruct_80209CF4* self, s32 arg1, u8 arg2) {
+void fn_80209D20(UnkStruct_80209CF4* __restrict self, s32 arg1, u8 arg2) {
     if (!(self->mFlags & 0x2000)) {
         self->mFlags |= 0x4000;
         self->unk_0x2AC = arg1;

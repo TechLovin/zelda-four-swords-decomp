@@ -1433,6 +1433,21 @@ s32 fn_800C20E8(void) {
 }
 
 #pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" int fn_800C23F8(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+    if (self->mpCallBackPacket != NULL) {
+        fn_800BC468(self->mpCallBackPacket, packet);
+        return 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+#pragma cplusplus on
+
+#pragma cplusplus on
 extern "C" int fn_800C2448(J3DDrawBuffer* self, J3DMatPacket* packet) {
     packet->drawClear();
     packet->mpShapePacket->drawClear();
@@ -1453,12 +1468,11 @@ extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C24D0(const J3DDrawBuffer* self) {
+extern "C" void fn_800C24D0(J3DDrawBuffer* self) {
     J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
     (self->*func)();
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_800C2524(const J3DDrawBuffer* self) {
     u32 size = self->mEntryTableSize;
     J3DPacket** buffer = self->mpBuffer;

@@ -1481,12 +1481,12 @@ extern "C" bool fn_800ABF28(J2DTevBlock8* self, u32 index, const ResTLUT* tlut) 
 /* J2DTevBlock8::shiftDeleteFlag(u8, bool) */
 extern "C" void fn_800ABFF8(J2DTevBlock8* self, u8 index, bool insert) {
     if (insert) {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << index) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
+        int high = self->mUndeleteFlag & ~((1 << index) - 1);
         self->mUndeleteFlag = low | (high << 1);
     } else {
-        u8 low = self->mUndeleteFlag & ((1 << index) - 1);
-        u8 high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
+        int low = self->mUndeleteFlag & ((1 << index) - 1);
+        int high = self->mUndeleteFlag & ~((1 << (index + 1)) - 1);
         self->mUndeleteFlag = low | (high >> 1);
     }
 }

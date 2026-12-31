@@ -132,15 +132,9 @@ extern "C" void* fn_8003A528(void* self, s16 flag) {
 }
 
 extern "C" BOOL fn_8003A570(JAUAudioArcInterpreter* self, const void* data) {
-    const u32* command;
-    u32 magic;
-
     self->mBase = (const u8*)data;
     self->mParsePointer = (const u32*)self->mBase;
-    command = self->mParsePointer;
-    magic = *command++;
-    self->mParsePointer = command;
-    if (magic != 'AA_<') {
+    if (self->readU32() != 'AA_<') {
         return FALSE;
     }
     while (fn_8003A5E4(self)) {

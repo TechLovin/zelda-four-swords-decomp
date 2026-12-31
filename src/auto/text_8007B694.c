@@ -191,6 +191,32 @@ public:
 };
 #pragma cplusplus reset
 
+/* JKRFile's virtual functions, for calls through the vtable. */
+#pragma cplusplus on
+class JKRFile {
+public:
+    /* 0x08 */ virtual ~JKRFile();
+    /* 0x0C */ virtual u8 open(const char* path);
+    /* 0x10 */ virtual void close();
+    /* 0x14 */ virtual s32 readData(void* addr, s32 length, s32 offset);
+    /* 0x18 */ virtual s32 writeData(const void* addr, s32 length, s32 offset);
+    /* 0x1C */ virtual s32 getFileSize() const;
+};
+#pragma cplusplus reset
+
+extern u8 lbl_80498B90[];             // JKRFile's vtable
+extern u8 lbl_80498D60[];             // JKRDvdFile's vtable
+extern JSUPtrList lbl_8052E820;       // JKRDvdFile::sDvdList
+extern const char lbl_8045E200[];     // "JKRDvdFile.cpp"
+extern const char lbl_8045E210[];
+extern const char lbl_8053B6F0[3];    // "%s"
+
+void fn_80043530(OSMutex* mutex);                                       // OSInitMutex
+BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo);          // DVDOpen
+BOOL fn_8004853C(DVDFileInfo* fileInfo);                                // DVDClose
+s32 fn_8004A9EC(DVDFileInfo* fileInfo);                                 // DVDGetCommandBlockStatus
+void fn_8008A324(const char* file, int line, const char* format, ...);  // JUTException::panic_f
+
 extern OSMessage lbl_80498C20[4];     // JKRAramStream::sMessageBuffer
 extern OSMessageQueue lbl_80498C30;   // JKRAramStream::sMessageQueue
 extern u8 lbl_80498C50[];             // JKRAramStream's vtable

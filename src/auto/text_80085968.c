@@ -232,7 +232,44 @@ s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
     return self->mPosition - oldPosition;
 }
 
+#pragma cplusplus on
+/* JSUFileInputStream::getPosition */
+extern "C" s32 fn_800874C0(const JSUFileInputStream* self) {
+    return self->mPosition;
+}
+
+/* JSUFileInputStream's constructor */
+extern "C" JSUFileInputStream* fn_800874D0(JSUFileInputStream* self, JKRFile* file) {
+    self->base.vtbl = lbl_80499018;
+    self->base.mState = 0;
+    self->base.vtbl = lbl_8049904C;
+    self->base.vtbl = lbl_80499028;
+    self->base.vtbl = lbl_80499090;
+    self->mFile = file;
+    self->mPosition = 0;
+    return self;
+}
+
+/* JSUFileInputStream::readData */
+extern "C" s32 fn_80087514(JSUFileInputStream* self, void* buffer, s32 length) {
+    s32 read = 0;
+
+    if (self->mFile->isAvailable()) {
+        if ((u32)(self->mPosition + length) > (u32)self->mFile->getFileSize()) {
+            length = self->mFile->getFileSize() - self->mPosition;
+        }
+        if (length > 0) {
+            read = self->mFile->readData(buffer, length, self->mPosition);
+            if (read < 0) {
+                return 0;
+            }
+            self->mPosition += read;
+        }
+    }
+    return read;
+}
 #pragma cplusplus reset
+
 void fn_80087ABC(void) {
 
 }

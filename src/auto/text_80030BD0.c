@@ -19,6 +19,10 @@ void* fn_80030C30(void* self, s16 flag);
 char* fn_8006D9C0(char* dst, const char* src);
 u32 strlen(const char* str);
 
+s32 fn_80030EE0(void) {
+    return 1;
+}
+
 void fn_80030EE8(void) {
 
 }

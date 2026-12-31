@@ -1701,6 +1701,8 @@ typedef struct J3DShapeTable {
 typedef struct J3DModelData {
     J3DJointTree& getJointTree() { return mJointTree; }
     J3DDrawMtxData* getDrawMtxData() { return &mJointTree.mDrawMtxData; }
+    J3DShapeTable* getShapeTable() { return &mShapeTable; }
+    const J3DModelHierarchy* getHierarchy() const { return mJointTree.getHierarchy(); }
     u16 getJointNum() const { return mJointTree.getJointNum(); }
     J3DJoint* getJointNodePointer(u16 idx) const { return mJointTree.getJointNodePointer(idx); }
     J3DTexture* getTexture() const { return mMaterialTable.mTexture; }

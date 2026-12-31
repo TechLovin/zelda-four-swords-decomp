@@ -714,7 +714,7 @@ typedef struct J2DMaterialFactory {
     /* 0x28 */ u16* mpTexNo;
     /* 0x2C */ u16* mpFontNo;
     /* 0x30 */ u32* mpCullMode;
-    /* 0x34 */ J2DTevOrderInfo* mpTevOrderInfo;
+    /* 0x34 */ J2DTevOrder* mpTevOrderInfo;
     /* 0x38 */ u8 unk_0x38[0x4];
     /* 0x3C */ J2DGXColor* mpTevKColor;
     /* 0x40 */ u8* mpTevStageNum;
@@ -2356,6 +2356,15 @@ extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* fact
     } else {
         J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &lbl_8053BB14);
     }
+}
+
+extern "C" J2DAlphaComp fn_800B16D4(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mAlphaCompIdx != 0xFFFF) {
+        return J2DAlphaComp(factory->mpAlphaCompInfo[initData->mAlphaCompIdx]);
+    }
+    return J2DAlphaComp();
 }
 
 extern "C" J2DBlend fn_800B1750(J2DMaterialFactory* factory, s32 idx) {

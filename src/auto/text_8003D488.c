@@ -207,3 +207,13 @@ void* fn_8003EBD4(void** self, s16 flag) {
     return self;
 }
 
+void fn_8003EC5C(BitSet256* self, u32 index, u8 value) {
+    u32 word = index / 32;
+    u32 mask = 1 << (index % 32);
+    if (value) {
+        self->mWords[word] |= mask;
+    } else {
+        self->mWords[word] &= ~mask;
+    }
+}
+

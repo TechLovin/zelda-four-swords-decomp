@@ -189,10 +189,13 @@ public:
     /* 0x28 */ u32 mColorTR;
     /* 0x2C */ u32 mColorBR;
     /* 0x30 */ u32 mColorBL;
-    /* 0x34 */ u8 unk_0x34[0x40 - 0x34];
+    /* 0x34 */ u8 mLineWidth;
+    /* 0x38 */ TVec2 mPrevPos;
     /* 0x40 */ Mtx44 mMtx44;
     /* 0x80 */ Mtx mPosMtx;
-    /* 0xB0 */ u8 unk_0xB0[0xBC - 0xB0];
+    /* 0xB0 */ J2DBlend unk_0xB0;
+    /* 0xB3 */ J2DBlend mLinePart;
+    /* 0xB6 */ J2DBlend mBoxPart;
 }; // size 0xBC
 
 class J2DOrthoGraph : public J2DGrafContext {

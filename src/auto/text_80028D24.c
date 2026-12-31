@@ -430,8 +430,26 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
 #pragma cplusplus reset
 
 extern s32 lbl_8053A300;
-extern s32 lbl_8053A2FC;
-extern s32 lbl_80539BC4;
+typedef void (*JASMixFunc)(s16* buffer, u32 count, JASMixCallback callback);
+typedef void (*JASDacCallback)(s16* buffer, u32 count);
+
+extern const JASMixFunc lbl_8045CAD0[4]; // sMixFuncs
+extern s16* lbl_804B2518[3];             // sDmaDacBuffer
+extern s32 lbl_8053A2EC;                 // sDspStatus
+extern s16* lbl_8053A2F4;                // the buffer the next DMA plays
+extern JASDacCallback lbl_8053A2F8;      // sDacCallbackFunc
+extern u32 lbl_8053A308;                 // updateDac's dacp
+extern s8 lbl_8053A30C;                  // guard of dacp
+
+void fn_80029D08(s16* buffer, u32 count);    // JASDriver::readDspBuffer
+void fn_8002A018(void);                      // JASDriver::finishDSPFrame
+s32 fn_8002A200(void);                       // JASDriver::getDacSize
+s32 fn_8002A20C(void);                       // JASDriver::getFrameSamples
+void fn_80040F90(void* addr, u32 size);      // DCStoreRange
+void fn_8004F538(u32 startAddr, u32 length); // AIInitDMA
+
+extern JASMixCallback lbl_8053A2FC; // sMixCallback
+extern s32 lbl_80539BC4;            // sMixMode
 extern f32 lbl_80539BC8;
 extern s32 lbl_80539BCC;
 void fn_8004F5C0(void);

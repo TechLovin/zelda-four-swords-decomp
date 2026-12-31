@@ -2290,6 +2290,13 @@ extern "C" bool fn_800B1984(J2DPictureEx* self, const char* name, f32 blend) {
     return self->append(name, 0, blend);
 }
 
+extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette) {
+    if (self->mMaterial->mTexGenNum == 0 && self->append(img, 1.0f) && palette != 0 &&
+        self->mMaterial->mTevBlock->getPalette(0) == 0) {
+        self->mMaterial->mTevBlock->setPalette(0, palette);
+    }
+}
+
 extern "C" void* fn_8009DB08(const char* name);
 extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
 /* J2DPictureEx::insertCommon */

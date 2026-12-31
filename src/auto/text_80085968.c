@@ -386,9 +386,9 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     if (index < 0 || index >= self->mUnitCount) {
         return;
     }
-    u8* used = (u8*)self->mBitmap + index / 8;
+    const u8* mask = &lbl_8053B770[index & 7];
 
-    *used |= lbl_8053B770[index & 7];
+    ((u8*)self->mBitmap)[index / 8] |= *mask;
 }
 #pragma cplusplus reset
 
@@ -1215,7 +1215,6 @@ typedef s64 OSTime;
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
-extern const char lbl_8045E878[]; /* JUTException's strings */
 extern void* lbl_8053A90C;        /* JUTException::sConsoleBuffer */
 extern u32 lbl_8053A910;          /* JUTException::sConsoleBufferSize */
 extern JUTConsole* lbl_8053A914;  /* JUTException::sConsole */

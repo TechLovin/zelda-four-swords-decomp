@@ -15,3 +15,9 @@ typedef struct UnkStruct_8045959C {
 
 s32 fn_8002A664(JASAudioReseter* self);
 
+s32 fn_8045959C(UnkStruct_8045959C* self) {
+    if (self->mIsResetting == 0) {
+        return 0;
+    }
+    return fn_8002A664(self->mReseter) ? 2 : 1;
+}

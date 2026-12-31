@@ -96,6 +96,27 @@ extern u8* lbl_8053A814;      // dmaBuf
 extern u8* lbl_8053A81C;      // dmaCurrent
 extern JKRHeap* lbl_8053A8A8; // sSystemHeap
 
+extern u32 lbl_80539D6C;      // JKRDvdAramRipper::sSZSBufferSize
+extern u8* lbl_8053A808;      // refBuf
+extern u8* lbl_8053A80C;      // refEnd
+extern u8* lbl_8053A810;      // refCurrent
+extern u8* lbl_8053A818;      // dmaEnd
+extern u32 lbl_8053A830;      // fileOffset
+extern u32 lbl_8053A834;      // readCount
+extern u32 lbl_8053A838;      // maxDest
+extern u8 lbl_8053A83C;       // whether decompMutex is initialized
+extern u32* lbl_8053A840;     // tsPtr
+extern u32 lbl_8053A844;      // tsArea
+extern OSMutex lbl_804BA004;  // decompMutex
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+void fn_80043530(OSMutex* mutex);                          // OSInitMutex
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); // JKRHeap::alloc
+void fn_800838F4(void* ptr, JKRHeap* heap);                // JKRHeap::free
+u8* fn_8007F8C8(void);                                     // firstSrcData
+s32 fn_8007F648(u8* src, u32 address);                     // decompSZS_subroutine
+
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                             // operator new
 BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); // JKRAramPiece::orderSync
 

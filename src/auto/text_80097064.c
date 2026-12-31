@@ -1018,10 +1018,14 @@ s32 fn_8009AAD0(void) {
     return 0;
 }
 
-void fn_800963B0();
-void fn_8009AAD8(void) {
-    fn_800963B0();
+#pragma cplusplus on
+extern "C" bool fn_800963B0(J2DPane* self, const ResFONT* font); /* J2DPane::isUsed */
+
+/* J2DPicture::isUsed(const ResFONT*) */
+extern "C" bool fn_8009AAD8(J2DPicture* self, const ResFONT* font) {
+    return fn_800963B0(self, font);
 }
+#pragma cplusplus reset
 
 void fn_8009AAF8(void) {
 

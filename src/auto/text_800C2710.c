@@ -3884,6 +3884,10 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+extern "C" void fn_800D0424(J3DAnmVtxColorKeyLoader* self, const J3DAnmVtxColorData* data) {
+    fn_800D044C(self, self->mAnm, data);
+}
+
 extern "C" J3DAnmVisibilityFull* fn_800D05BC(J3DAnmVisibilityFull* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049AE4C;

@@ -128,7 +128,8 @@ typedef struct THPTextureSet {
 
 typedef struct THPPlayer {
     /* 0x000 */ DVDFileInfo mFileInfo;
-    /* 0x03C */ u8 unk_0x3C[0x14];
+    /* 0x03C */ u8 unk_0x3C[0x10];
+    /* 0x04C */ f32 mFrameRate;
     /* 0x050 */ u32 mNumFrames;
     /* 0x054 */ u8 unk_0x54[0x10];
     /* 0x064 */ s32 mMovieDataOffset;

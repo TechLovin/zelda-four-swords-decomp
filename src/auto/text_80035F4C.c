@@ -190,6 +190,18 @@ static inline void freeTrack(JASTrack* track) {
 extern struct TTrackList lbl_8052E77C; /* JASTrack::sTrackList */
 
 void fn_80033394(void);
+void fn_80035F4C(JASSeqReader* reader) {
+    s32 i;
+
+    reader->mBase = NULL;
+    reader->mCurPos = NULL;
+    reader->mStackDepth = 0;
+    for (i = 0; i < 8; i++) {
+        reader->mReturnAddr[i] = NULL;
+        reader->mLoopTimer[i] = 0;
+    }
+}
+
 u8 fn_8003607C(JASSeqReader* reader) {
     u16 count;
 

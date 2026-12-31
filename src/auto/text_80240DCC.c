@@ -15,7 +15,11 @@ bool fn_80240DCC(UnkActor* self);
 }
 
 static inline bool isIdSetOrNone(s32 id) {
-    return id == 8 || fn_802D7804(fn_802D6A9C(), id, 1);
+    bool result = true;
+    if (id != 8 && !fn_802D7804(fn_802D6A9C(), id, 1)) {
+        result = false;
+    }
+    return result;
 }
 
 struct UnkActor {

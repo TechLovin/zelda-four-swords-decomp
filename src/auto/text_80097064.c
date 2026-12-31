@@ -2437,6 +2437,11 @@ extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restr
 }
 #pragma cplusplus reset
 
+void fn_800A6298(J3DAnmKeyLoader* self, J3DAnmVtxColorFull* anm, const J3DAnmVtxColorFullData* data);
+void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data) {
+    fn_800A6298(self, (J3DAnmVtxColorFull*)self->mAnm, data);
+}
+
 extern u8 lbl_80499B24[];
 HandlerTable* fn_800A6394(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

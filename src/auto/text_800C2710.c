@@ -1270,8 +1270,10 @@ void fn_800C7658(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C765C(const J3DTexNoAnm* self, u16* texNo) {
-    fn_800C615C(self->mAnmTexPattern, self->mAnmIndex, texNo);
+void fn_800C765C(J3DTexNoAnm* self, u16* texNo) {
+    J3DAnmTexPatternFull* anmTexPattern = self->mAnmTexPattern;
+
+    fn_800C615C(anmTexPattern, self->mAnmIndex, texNo);
 }
 #pragma cplusplus reset
 void fn_800C768C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) {
@@ -2911,5 +2913,9 @@ J3DIndBlockFull* fn_800DF634(J3DIndBlockFull* self, s16 flag) {
         }
     }
     return self;
+}
+
+s32 fn_800DF6D0(void) {
+    return 0x434C4F46;
 }
 

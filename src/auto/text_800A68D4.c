@@ -1518,6 +1518,10 @@ void fn_800AECF0(J2DTevBlock1* self, u32 index, u8 sel) {
     self->mTevKColorSel[index] = sel;
 }
 
+u8 fn_800AECFC(J2DTevBlock1* self, u32 index) {
+    return self->mTevKColorSel[index];
+}
+
 void fn_800AED20(void) {
 
 }

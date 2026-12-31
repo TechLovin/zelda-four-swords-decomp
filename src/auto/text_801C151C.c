@@ -11,3 +11,13 @@ typedef struct UnkStruct_801C151C {
     /* 0x10 */ u8 unk_0x10[0x40];
     /* 0x50 */ s32 unk_0x50;
 } UnkStruct_801C151C;
+
+void fn_801C151C(UnkStruct_801C151C* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x02 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x06 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = 0;
+    self->unk_0x50 = -1;
+}

@@ -10,3 +10,7 @@ typedef struct UnkPos {
 } UnkPos;
 
 u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+
+u8 fn_8015C888(void* unused, s32 layer, UnkPos* pos) {
+    return fn_802265DC(pos, layer, 0);
+}

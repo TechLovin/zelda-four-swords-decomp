@@ -30,3 +30,20 @@ static inline void UnkTimer_updateDigits(UnkTimer* timer) {
         timer->hundredths = minU8(roundToU8(lbl_8053F6F0 * (timer->frames % 60 * 100)), 99);
     }
 }
+
+void fn_801ED458(UnkTimer* timer, u8 arg1) {
+    if (timer->unk_0x0 == 0) {
+        timer->frames++;
+        if (timer->frames >= 7200) {
+            timer->unk_0x0 = 1;
+            timer->frames = 7200;
+            timer->seconds = 119;
+            timer->hundredths = 99;
+        } else if (timer->unk_0x0 == 0) {
+            UnkTimer_updateDigits(timer);
+            if (timer->hundredths % 10 != 9) {
+                timer->hundredths += arg1 % 2;
+            }
+        }
+    }
+}

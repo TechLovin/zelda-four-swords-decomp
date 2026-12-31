@@ -782,7 +782,9 @@ public:
     /* 0x0FC */ u8 unk_0x0FC[0x102 - 0x0FC];
     /* 0x102 */ u16 mMaterialNum;
     /* 0x104 */ J2DMaterial* mMaterials;
-    /* 0x108 */ u8 unk_0x108[0x114 - 0x108];
+    /* 0x108 */ J2DResReference* mTexRes;
+    /* 0x10C */ J2DResReference* mFontRes;
+    /* 0x110 */ JUTNameTabCpp* mNameTab;
     /* 0x114 */ JUTColor mColor;
 };
 

@@ -5272,19 +5272,9 @@ HandlerTable* fn_800DD9C0(HandlerTable* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
-class J3DPEBlockOld {
-public:
-    /* 0x08 */ virtual void unkVirtual_0x08();
-    /* 0x0C */ virtual void unkVirtual_0x0C();
-    /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void unkVirtual_0x14();
-    /* 0x18 */ virtual void unkVirtual_0x18();
-    /* 0x1C */ virtual void unkVirtual_0x1C();
-};
-
-extern "C" void fn_800DDA1C(J3DPEBlockOld* self, u32 flags) {
+extern "C" void fn_800DDA1C(J3DPEBlock* self, u32 flags) {
     if (flags & 0x20000000) {
-        self->unkVirtual_0x1C();
+        self->diffBlend();
     }
 }
 #pragma cplusplus reset

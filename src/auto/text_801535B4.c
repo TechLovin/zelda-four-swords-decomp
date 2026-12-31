@@ -64,6 +64,13 @@ void fn_80154528(Rect2f* rect, Vec2f* center) {
     center->y = y;
 }
 
+void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
+    rect->start.x = startX;
+    rect->start.y = startY;
+    rect->end.x = endX;
+    rect->end.y = endY;
+}
+
 void fn_801545A4(Vec3f* dst, Vec3f* src) {
     f32 x = src->x;
     f32 y = src->y;

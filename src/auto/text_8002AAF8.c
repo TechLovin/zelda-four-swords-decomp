@@ -178,6 +178,14 @@ extern "C" s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002C19C(JASChannel* self) {
+    self->mCallback = 0;
+    self->mCallbackData = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

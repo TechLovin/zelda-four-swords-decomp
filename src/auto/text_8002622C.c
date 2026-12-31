@@ -105,3 +105,11 @@ void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count) {
     }
 }
 
+JAISoundStarter* fn_8002640C(JAISoundStarter* self, u8 setInstance) {
+    if (setInstance) {
+        lbl_8053A2A0 = self;
+    }
+    self->vtable = lbl_80491830;
+    return self;
+}
+

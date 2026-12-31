@@ -30,3 +30,11 @@ BOOL fn_8035C15C(UnkClass_8035E394* self, s32 sequence) {
     }
     return FALSE;
 }
+
+void fn_8035C1C4(UnkClass_8035E394* self, s32 sequence, s32 arg2) {
+    self->unk_0x250 = arg2;
+    self->mStepTimer = 0;
+    self->mStepIndex = 0;
+    fn_8035C15C(self, sequence);
+}
+

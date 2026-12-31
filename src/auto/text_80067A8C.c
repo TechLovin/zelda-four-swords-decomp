@@ -1280,6 +1280,16 @@ void* fn_80077894(void* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800778DC(TProcessor* self) {
+    self->mCurrent = 0;
+    self->mStackSize = 0;
+    self->mOnEnd = fn_80077E68;
+    self->do_reset(0);
+    self->unkVirtual_0x0C();
+}
+#pragma cplusplus reset
+
 void fn_800779C4(void) {
 
 }

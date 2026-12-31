@@ -1561,6 +1561,13 @@ s32 fn_8009F590(void) {
     return 0;
 }
 
+#pragma cplusplus on
+/* J2DTextBox::isUsed(const ResTIMG*) */
+extern "C" bool fn_8009F598(J2DTextBox* self, const ResTIMG* img) {
+    return fn_80096328((J2DPane*)self, img);
+}
+#pragma cplusplus reset
+
 void fn_8009F5B8(void) {
 
 }

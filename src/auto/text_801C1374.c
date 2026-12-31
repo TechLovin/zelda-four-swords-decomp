@@ -16,22 +16,28 @@ typedef struct UnkStruct_801C1374 {
     /* 0x50 */ s32 mActorId; // -1: none
 } UnkStruct_801C1374;
 
-extern UnkStruct_8053AAF8* lbl_8053AAF8;
+#pragma cplusplus on
 
-static inline u8 hasActor(UnkStruct_801C1374* self) {
-    return self->mActorId >= 0 ? TRUE : FALSE;
-}
+extern "C" {
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_80138B7C(UnkStruct_8053AAF8* arg0);
 void fn_8022ADCC(void);
 void* fn_802D6A9C(void);
 void fn_802D6BC8(void* self, u8 value);
 void fn_802D7440(void* self, s32 arg1);
-void fn_801C1374(UnkStruct_801C1374* self, u8 arg1) {
-    u8 active;
+}
+
+static inline bool hasActor(UnkStruct_801C1374* self) {
+    return self->mActorId >= 0;
+}
+
+extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
+    bool active = hasActor(self);
+    s32 timer;
 
     self->mTimer++;
-    active = hasActor(self);
+    timer = self->mTimer;
 
     if (self->mTimer == self->mDuration && (!active || arg1)) {
         if (arg1) {
@@ -45,7 +51,7 @@ void fn_801C1374(UnkStruct_801C1374* self, u8 arg1) {
         if (!hasActor(self)) {
             fn_8022ADCC();
         }
-    } else if (active && self->mTimer == 3) {
+    } else if (active && timer == 3) {
         self->mFlags |= 0x100;
     }
 }

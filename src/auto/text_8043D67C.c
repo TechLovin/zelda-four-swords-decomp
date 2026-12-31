@@ -51,13 +51,11 @@ BOOL fn_8043D67C(UnkStruct_8043D67C* self, u32 messageIndex, s32 player, s32 arg
     }
 
     fn_80383E2C(messageIndex, &code);
-    switch (code) {
-    case 42:
+    if (code == 42) {
         if (fn_802D46D8(fn_802D6A9C(), 0, messageIndex, 0) == 1) {
             return FALSE;
         }
         fn_802D46D8(fn_802D6A9C(), 0, messageIndex, 1);
-        break;
     }
 
     self->unk_0x10A = 1;

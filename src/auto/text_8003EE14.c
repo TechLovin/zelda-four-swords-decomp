@@ -128,6 +128,28 @@ extern "C" void fn_8003F00C(JAUSoundObject* self) {
         fn_80026100(self, self->mPosition);
     }
 }
+
+#pragma cplusplus on
+extern "C" JAISoundHandle* fn_8003F03C(JAUSoundObject* self, JAISoundID id) {
+    if (!self->unk_0x0C) {
+        return 0;
+    }
+
+    JAISoundStarter* starter = lbl_8053A2A0;
+    JAISoundHandle* handle = fn_80026060(self, id);
+    if (handle == 0) {
+        handle = fn_8003F4A8(self);
+    }
+    if (handle == 0) {
+        handle = fn_8003F3C8(self, id);
+    }
+    if (handle != 0) {
+        starter->startSound(id, handle, self->mPosition);
+    }
+    return handle;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

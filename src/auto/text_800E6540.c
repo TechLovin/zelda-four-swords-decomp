@@ -1201,3 +1201,8 @@ void fn_800F3884(JPAResourceManager* self, JPAResource* resource) {
     self->mResRegNum++;
 }
 
+void fn_800F38A4(JPAResourceManager* self, JPATexture* texture) {
+    self->mTextures[self->mTexRegNum] = texture;
+    self->mTexRegNum++;
+}
+

@@ -808,6 +808,9 @@ typedef struct J3DTexMtx : public J3DTexMtxInfo {
     /* 0x64 */ f32 mMtx[3][4];
 } J3DTexMtx; /* size = 0x94 */
 
+extern "C" void fn_800C1108(J3DTexMtx* self, const f32 mtx[3][4]); /* J3DTexMtx::calcTexMtx */
+extern "C" const f32 lbl_80463414[3][4];                           /* j3dDefaultMtx */
+
 typedef struct J3DNBTScaleInfo {
     /* 0x0 */ u8 mbHasScale;
     /* 0x4 */ f32 mScale[3];
@@ -3199,12 +3202,12 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
     return size;
 }
 
-s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
-    u32 size = 0;
+s32 fn_800CAB34(J3DMaterialFactory* __restrict factory, void* material, s32 idx, u32 flags) {
+    s32 size = 0;
     u32 stageNum;
-    u32 tevStageNum;
     u32 texGenNum;
     u32 texGenFlag;
+    u32 tevStageNum;
     u32 colorFlag;
     u32 peFlag;
     u32 indFlag;

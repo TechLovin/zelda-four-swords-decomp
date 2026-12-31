@@ -295,6 +295,11 @@ s32 OSGetArenaHi(void) {
     return __OSArenaHi_8053A428;
 }
 
+s32 OSGetArenaLo(void) {
+    extern s32 __OSArenaLo_80539C08;
+    return __OSArenaLo_80539C08;
+}
+
 void fn_80043644(OSMutex* mutex) {
     BOOL enabled = OSDisableInterrupts();
     OSThread* currentThread = fn_80045214();
@@ -424,6 +429,22 @@ void fn_800450A8(void) {
 
 void fn_800489B0(void) {
 
+}
+
+BOOL fn_8004B474(const DVDDiskID* id1, const DVDDiskID* id2) {
+    if (id1->gameName[0] && id2->gameName[0] && fn_8006D7E8(id1->gameName, id2->gameName, 4)) {
+        return FALSE;
+    }
+    if (!id1->company[0] || !id2->company[0] || fn_8006D7E8(id1->company, id2->company, 2)) {
+        return FALSE;
+    }
+    if (id1->diskNumber != 0xFF && id2->diskNumber != 0xFF && id1->diskNumber != id2->diskNumber) {
+        return FALSE;
+    }
+    if (id1->gameVersion != 0xFF && id2->gameVersion != 0xFF && id1->gameVersion != id2->gameVersion) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
 void fn_8004B56C(void) {

@@ -30,6 +30,14 @@ typedef struct UnkStruct_802D9FBC {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
+    if (lbl_8053AAF8->unk_0x7F == 1) {
+        arg0->unk_0xC4 = 36000;
+    } else {
+        arg0->unk_0xC4 = 10800;
+    }
+}
+
 void fn_802D9FE8(UnkStruct_802D9FBC* arg0, s32 arg1, s32 arg2) {
     arg0->unk_0x1C = arg1;
     arg0->unk_0x20 = arg2;

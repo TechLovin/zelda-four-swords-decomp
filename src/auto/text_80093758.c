@@ -378,6 +378,42 @@ s32 fn_80093E14(void) {
 extern "C" void fn_80093E1C(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 height) {
     self->place(TBox2(x, y, x + width, y + height));
 }
+
+#pragma cplusplus on
+extern "C" J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 height) {
+    *(void**)self = lbl_80499548;
+    self->mBounds.set(x, y, x + width, y + height);
+    self->mScissorBounds.set(x, y, x + width, y + height);
+    self->mColorTL = 0xFFFFFFFF;
+    self->mColorTR = 0xFFFFFFFF;
+    self->mColorBR = 0xFFFFFFFF;
+    self->mColorBL = 0xFFFFFFFF;
+    self->setColor(TColor(0xFFFFFFFF));
+    fn_80094598(self, 6);
+    return self;
+}
+
+#pragma cplusplus on
+extern "C" void fn_80093F10(J2DGrafContext* self) {
+    self->setScissor();
+    self->setup2D();
+
+    f32 x0 = self->mBounds.i.x;
+    f32 y0 = self->mBounds.i.y;
+    f32 x1 = self->mBounds.f.x;
+    f32 y1 = self->mBounds.f.y;
+    if (x0 < 0.0f) {
+        x0 = 0.0f;
+    }
+    if (y0 < 0.0f) {
+        y0 = 0.0f;
+    }
+    fn_8006000C(x0, y0, x1 - x0, y1 - y0, 0.0f, 1.0f);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

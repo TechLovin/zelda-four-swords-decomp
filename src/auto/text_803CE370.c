@@ -30,7 +30,10 @@ struct TBox2 {
     /* 0x0C */ f32 y1;
 };
 
+extern "C" TBox2* fn_80095FB4(J2DPane* self); /* J2DPane::getGlbBounds */
+
 struct UnkPaneAnm {
+    f32 getGlobalPosX() { return fn_80095FB4(mPane)->x0; }
     f32 getInitPosX() { return unk_0x08; }
 
     /* 0x00 */ u8 unk_0x00[0x4];
@@ -94,9 +97,7 @@ extern "C" void fn_803CE370(UnkStruct_803CE370* self) {
         if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
             self->mTimer = 90;
         }
-        f32 offsetX = fn_80095FB4(self->unk_0x020->mPane)->x0;
-        offsetX -= self->unk_0x020->unk_0x08;
-        if (offsetX < lbl_80543498) {
+        if (fn_80095FB4(self->unk_0x020->mPane)->x0 - self->unk_0x020->getInitPosX() < lbl_80543498) {
             self->unk_0x020->unk_0x20 = 0;
             self->unk_0x020->unk_0x26 = 0;
             self->unk_0x117 = 1;

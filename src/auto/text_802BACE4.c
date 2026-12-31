@@ -40,10 +40,14 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
 }
 
 static inline void UnkActor_getRect(const UnkActor_802BACE4* self, UnkRect* rect) {
-    rect->x1 = self->unk_0x60.x1 + self->mPos.x;
-    rect->y1 = self->unk_0x60.y1 + self->mPos.y;
-    rect->x2 = self->unk_0x60.x2 + self->mPos.x;
-    rect->y2 = self->unk_0x60.y2 + self->mPos.y;
+    rect->x1 = self->unk_0x60.x1;
+    rect->y1 = self->unk_0x60.y1;
+    rect->x2 = self->unk_0x60.x2;
+    rect->y2 = self->unk_0x60.y2;
+    rect->x1 += self->mPos.x;
+    rect->y1 += self->mPos.y;
+    rect->x2 += self->mPos.x;
+    rect->y2 += self->mPos.y;
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
@@ -84,11 +88,7 @@ u8 fn_802BACE4(UnkActor_802BACE4* self) {
     if (self->unk_0x264 != 0) {
         return FALSE;
     }
-    rect.x1 = self->unk_0x60.x1;
-    rect.y1 = self->unk_0x60.y1;
-    rect.x2 = self->unk_0x60.x2;
-    rect.y2 = self->unk_0x60.y2;
-    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    UnkActor_getRect(self, &rect);
 
     id = -1;
     while (TRUE) {
@@ -102,11 +102,7 @@ u8 fn_802BACE4(UnkActor_802BACE4* self) {
         if (other != NULL && self->mLayer == other->mLayer) {
             UnkRect otherRect;
 
-            otherRect.x1 = other->unk_0x60.x1;
-            otherRect.y1 = other->unk_0x60.y1;
-            otherRect.x2 = other->unk_0x60.x2;
-            otherRect.y2 = other->unk_0x60.y2;
-            UnkRect_move(&otherRect, other->mPos.x, other->mPos.y);
+            UnkActor_getRect(other, &otherRect);
             if (UnkRect_intersects(&otherRect, &rect)) {
                 return TRUE;
             }

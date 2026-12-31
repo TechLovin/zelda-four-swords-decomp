@@ -815,7 +815,7 @@ typedef struct J3DTexCoord : public J3DTexCoordInfo {
 
     /* mTexMtxReg stays */
     J3DTexCoord& operator=(const J3DTexCoord& other) {
-        *(J3DTexCoordInfo*)this = other;
+        __memcpy(this, &other, sizeof(J3DTexCoordInfo));
         return *this;
     }
 
@@ -2853,7 +2853,7 @@ HandlerTable* fn_800C550C(HandlerTable* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C5568(const J3DAnmVtxColorFull* self, u8 tableNo, u16 idx, GXColor* color) {
+extern "C" void fn_800C5568(const J3DAnmVtxColorFull* self, u8 tableNo, u16 idx, GXColor* __restrict color) {
     const J3DAnmColorFullTable* table = &((const J3DAnmColorFullTable*)self->mAnmTable[tableNo])[idx];
     s32 frame;
 
@@ -2918,38 +2918,37 @@ J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800C5B44(const J3DAnmColorFull* self, u16 idx, GXColor* __restrict color) {
+extern "C" void fn_800C5B44(const J3DAnmColorFull* __restrict self, u16 idx, GXColor* __restrict color) {
     const J3DAnmColorFullTable* table = &((const J3DAnmColorFullTable*)self->mAnmTable)[idx];
-    s32 frame;
 
     if (self->base.mFrame < 0.0f) {
         color->r = self->mColorR[table->mROffset];
         color->g = self->mColorG[table->mGOffset];
         color->b = self->mColorB[table->mBOffset];
         color->a = self->mColorA[table->mAOffset];
-        return;
-    }
+    } else {
+        s32 frame = (s32)(0.5f + self->base.mFrame);
 
-    frame = (s32)(0.5f + self->base.mFrame);
-    if (frame >= table->mRMaxFrame) {
-        color->r = self->mColorR[table->mROffset + (table->mRMaxFrame - 1)];
-    } else {
-        color->r = self->mColorR[table->mROffset + frame];
-    }
-    if (frame >= table->mGMaxFrame) {
-        color->g = self->mColorG[table->mGOffset + (table->mGMaxFrame - 1)];
-    } else {
-        color->g = self->mColorG[table->mGOffset + frame];
-    }
-    if (frame >= table->mBMaxFrame) {
-        color->b = self->mColorB[table->mBOffset + (table->mBMaxFrame - 1)];
-    } else {
-        color->b = self->mColorB[table->mBOffset + frame];
-    }
-    if (frame >= table->mAMaxFrame) {
-        color->a = self->mColorA[table->mAOffset + (table->mAMaxFrame - 1)];
-    } else {
-        color->a = self->mColorA[table->mAOffset + frame];
+        if (frame >= table->mRMaxFrame) {
+            color->r = self->mColorR[table->mROffset + (table->mRMaxFrame - 1)];
+        } else {
+            color->r = self->mColorR[table->mROffset + frame];
+        }
+        if (frame >= table->mGMaxFrame) {
+            color->g = self->mColorG[table->mGOffset + (table->mGMaxFrame - 1)];
+        } else {
+            color->g = self->mColorG[table->mGOffset + frame];
+        }
+        if (frame >= table->mBMaxFrame) {
+            color->b = self->mColorB[table->mBOffset + (table->mBMaxFrame - 1)];
+        } else {
+            color->b = self->mColorB[table->mBOffset + frame];
+        }
+        if (frame >= table->mAMaxFrame) {
+            color->a = self->mColorA[table->mAOffset + (table->mAMaxFrame - 1)];
+        } else {
+            color->a = self->mColorA[table->mAOffset + frame];
+        }
     }
 }
 #pragma cplusplus reset
@@ -6679,12 +6678,9 @@ extern "C" void fn_800D80DC(J3DTevBlockPatched* self) {
         }
     }
     for (u32 i = 0; i < stageNum; i += 2) {
-        u32 next = i + 1;
-        const J3DTevOrder& order0 = self->mTevOrder[i];
-        const J3DTevOrder& order1 = self->mTevOrder[next];
-        fn_800D27A8(i, order0.mTexCoord, order0.mTexMap, order0.mColorChan, order1.mTexCoord, order1.mTexMap, order1.mColorChan);
-        loadTexCoordScale(order0.mTexCoord & 7, &lbl_80536E3C[order0.mTexMap & 7]);
-        loadTexCoordScale(order1.mTexCoord & 7, &lbl_80536E3C[order1.mTexMap & 7]);
+        fn_800D27A8(i, self->mTevOrder[i].getTevOrderInfo().mTexCoord, self->mTevOrder[i].getTevOrderInfo().mTexMap, self->mTevOrder[i].getTevOrderInfo().mColorChan, self->mTevOrder[i + 1].getTevOrderInfo().mTexCoord, self->mTevOrder[i + 1].getTevOrderInfo().mTexMap, self->mTevOrder[i + 1].getTevOrderInfo().mColorChan);
+        loadTexCoordScale(self->mTevOrder[i].getTevOrderInfo().mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].getTevOrderInfo().mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[i + 1].getTevOrderInfo().mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i + 1].getTevOrderInfo().mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
@@ -6816,9 +6812,10 @@ extern "C" void fn_800D87B4(J3DTevBlock4* self) {
 }
 
 extern "C" void fn_800D8884(J3DTevBlock4* self) {
+    u32 i;
+    u32 next;
     u8* start;
     u8 tevStageNum;
-    u32 i;
 
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
@@ -6829,9 +6826,10 @@ extern "C" void fn_800D8884(J3DTevBlock4* self) {
         }
     }
     for (i = 0; i < tevStageNum; i += 2) {
-        loadTevOrder(i, &self->mTevOrder[i], &self->mTevOrder[i + 1]);
+        next = i + 1;
+        loadTevOrder(i, &self->mTevOrder[i], &self->mTevOrder[next]);
         loadTevOrderTexCoordScale(&self->mTevOrder[i]);
-        loadTevOrderTexCoordScale(&self->mTevOrder[i + 1]);
+        loadTevOrderTexCoordScale(&self->mTevOrder[next]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
@@ -6876,24 +6874,22 @@ extern "C" void fn_800D8AD0(J3DTevBlock16* self) {
 }
 
 extern "C" void fn_800D8BA0(J3DTevBlock16* self) {
-    u8* start;
-    u8 stageNum;
-    u32 i;
-    u32 next;
-
     GDSetCurrOffset(self->mTexNoOffset);
-    start = GDGetCurrPointer();
-    stageNum = self->mTevStageNum;
-    for (i = 0; i < 8; i++) {
-        if (self->mTexNo[i] != 0xFFFF) {
-            fn_800C179C(i, &self->mTexNo[i]);
+    u8* start = GDGetCurrPointer();
+    u32 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (u32 texNo = 0; texNo < 8; texNo++) {
+        if (self->mTexNo[texNo] != 0xFFFF) {
+            fn_800C179C(texNo, &self->mTexNo[texNo]);
         }
     }
     for (i = 0; i < stageNum; i += 2) {
-        next = i + 1;
-        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
-        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
-        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
+        const J3DTevOrder* order = self->mTevOrder;
+        u32 next = i + 1;
+        fn_800D27A8(i, order[i].mTexCoord, order[i].mTexMap, order[i].mColorChan, order[next].mTexCoord, order[next].mTexMap, order[next].mColorChan);
+        loadTexCoordScale(order[i].mTexCoord & 7, &lbl_80536E3C[order[i].mTexMap & 7]);
+        loadTexCoordScale(order[next].mTexCoord & 7, &lbl_80536E3C[order[next].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

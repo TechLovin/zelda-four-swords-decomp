@@ -730,26 +730,17 @@ void* fn_800BDD20(void* self, s16 flag) {
     return self;
 }
 
-J3DTexGenBlockBasic* fn_800BDD68(s32 flags) {
-    J3DTexGenBlockBasic* block;
-
+#pragma cplusplus on
+extern "C" TexGenBlock* fn_800BDD68(s32 flags) {
     switch (flags) {
         case 0x08000000:
-            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
-            if (block != NULL) {
-                J3DTexGenBlock4_ct(block);
-            }
-            return block;
+            return new TexGenBlock4();
         case 0:
         default:
-            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
-            if (block != NULL) {
-                J3DTexGenBlockBasic_ct(block);
-            }
-            return block;
+            return new TexGenBlockBasic();
     }
 }
-
+#pragma cplusplus reset
 extern u8 lbl_8049B5F4[];
 HandlerTable* fn_800BDECC(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
@@ -1674,17 +1665,15 @@ void fn_800C1978(J3DNBTScale* scale) {
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-void fn_800C19AC(void) {
+extern "C" void fn_800C19AC(void) {
     u8 texMtx[] = { 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60 };
-    u32 i;
-    u32 j;
-    int k;
 
-    for (i = 0; i < 11; i++) {
-        for (j = 0; j < 21; j++) {
-            for (k = 0; k < 11; k++) {
-                u32 idx = i * 21 * 11 + (int)(j * 11) + k;
+    for (u32 i = 0; i < 11; i++) {
+        for (u32 j = 0; j < 21; j++) {
+            for (int k = 0; k < 11; k++) {
+                u32 idx = i * 231 + (int)(j * 11) + k;
                 lbl_80536E8C[idx].mTexGenType = i;
                 lbl_80536E8C[idx].mTexGenSrc = j;
                 lbl_80536E8C[idx].mTexGenMtx = texMtx[k];
@@ -1699,9 +1688,11 @@ extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
 #pragma use_lmw_stmw on
 extern "C" void fn_800C1B0C(void) {
     for (u32 i = 0; i < 8; i++) {
+        u32 comp0 = i * 32;
         for (int j = 0; j < 4; j++) {
+            u32 op = j * 8;
             for (u32 k = 0; k < 8; k++) {
-                u32 idx = calcAlphaCmpID(i, j, k);
+                u32 idx = comp0 + op + k;
                 lbl_805397B4[idx * 3 + 0] = i;
                 lbl_805397B4[idx * 3 + 1] = j;
                 lbl_805397B4[idx * 3 + 2] = k;
@@ -1712,19 +1703,24 @@ extern "C" void fn_800C1B0C(void) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
+
+static inline u32 calcZModeID(u32 compareEnable, u32 func, u32 updateEnable) {
+    return func * 2 + compareEnable * 0x10 + updateEnable;
+}
+
 void fn_800C1C3C(void) {
     int i;
-    int j;
+    u32 j;
     u32 k;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                u8* entry = &lbl_80539AB4[(j * 2 + i * 16 + k) * 3];
+                u32 index = i * 16 + (int)(j * 2) + k;
 
-                entry[0] = i;
-                entry[1] = j;
-                entry[2] = k;
+                lbl_80539AB4[index * 3 + 0] = i;
+                lbl_80539AB4[index * 3 + 1] = j;
+                lbl_80539AB4[index * 3 + 2] = k;
             }
         }
     }

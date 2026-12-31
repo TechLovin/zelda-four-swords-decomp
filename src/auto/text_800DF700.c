@@ -81,6 +81,10 @@ u32 fn_800E286C(void) {
     return 'SMBB';
 }
 
+u32 fn_800E28E4(void) {
+    return 'SMMC';
+}
+
 void fn_800E2908(void) {
 
 }

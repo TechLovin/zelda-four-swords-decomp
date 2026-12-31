@@ -3,6 +3,8 @@
 #include "common.h"
 extern void* lbl_8053AE80;
 
+extern void* lbl_8053AE80;
+
 
 // The original calls its small functions instead of inlining them.
 #pragma auto_inline off
@@ -391,6 +393,11 @@ void fn_8042E29C(s32 arg0) {
 void fn_8042ACCC(void* self, s32 arg1);
 void fn_8042E2C4(s32 arg0) {
     fn_8042ACCC(lbl_8053AE80, arg0);
+}
+
+void fn_8042AD10(void* self, s32 arg1);
+void fn_8042E2EC(s32 arg0) {
+    fn_8042AD10(lbl_8053AE80, arg0);
 }
 
 extern void* lbl_8053AE80;

@@ -75,6 +75,18 @@ void fn_8019D958(UnkActor* self);
 void fn_8019DC5C(UnkActor* self);
 }
 
+static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, const TBox2& box) {
+    if (camera->unk_0x7F5 == 0) {
+        camera->unk_0x7F4 = 1;
+        camera->unk_0x7F8 = value;
+        camera->unk_0x808 = box.x0;
+        camera->unk_0x80C = box.y0;
+        camera->unk_0x810 = box.x1;
+        camera->unk_0x814 = box.y1;
+        camera->unk_0x7F6 = 0;
+    }
+}
+
 static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x0, f32 y0, f32 x1, f32 y1) {
     if (camera->unk_0x7F5 == 0) {
         camera->unk_0x7F4 = 1;
@@ -84,6 +96,41 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
         camera->unk_0x810 = x1;
         camera->unk_0x814 = y1;
         camera->unk_0x7F6 = 0;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8019D12C(UnkActor* self) {
+    TBox2 box = fn_802D6A9C()->getLayerBox(self->mLayer);
+
+    requestUnk7F8(lbl_8053AB10->unk_0x24, 5, box.x0, box.y0, box.x1, box.y1);
+
+    switch (self->mState) {
+    case 0:
+        switch (self->unk_0x230) {
+        case 0:
+            if (self->unkVirtual_0x34()) {
+                fn_801F0D20(self, 0x42);
+                fn_8019DC5C(self);
+                self->unk_0x11C = 0;
+            }
+            break;
+        }
+        break;
+    case 1:
+        fn_8019D958(self);
+        break;
+    case 2:
+    case 3:
+        fn_8019D2AC(self);
+        break;
+    }
+
+    for (s32 i = 0; i < 3; i++) {
+        if (self->mTimers[i] > 0) {
+            self->mTimers[i]--;
+        }
     }
 }
 #pragma cplusplus reset

@@ -15,9 +15,9 @@ typedef struct UnkStruct_801B9900 {
     /* 0x248 */ s32 unk_0x248;
 } UnkStruct_801B9900;
 
-void fn_801CE2BC(UnkStruct_801B9900* self);
+void fn_801CE2BC(UnkStruct_801B9900* self, s32 arg1);
 
-void fn_801B9900(UnkStruct_801B9900* self) {
+void fn_801B9900(UnkStruct_801B9900* self, s32 arg1) {
     u8 result = FALSE;
 
     if (self->unk_0x248 == 3 ||
@@ -25,6 +25,6 @@ void fn_801B9900(UnkStruct_801B9900* self) {
         result = TRUE;
     }
     if (result) {
-        fn_801CE2BC(self);
+        fn_801CE2BC(self, arg1);
     }
 }

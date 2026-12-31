@@ -1762,6 +1762,10 @@ u16 fn_800425E0(void) {
     return lbl_80539C18;
 }
 
+__OSInterruptHandler fn_800426A0(s16 interrupt) {
+    return InterruptHandlerTable_8053A430[interrupt];
+}
+
 u32 __OSMaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;

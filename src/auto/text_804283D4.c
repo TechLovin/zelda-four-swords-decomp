@@ -487,6 +487,18 @@ THPAudioDecode* fn_8042ADC0(THPAudioDecode* self) {
     return self;
 }
 
+BOOL fn_8042ADDC(MovieOpenThread* self, s32 priority) {
+    if (!fn_8004581C(&self->mThread, fn_8042E6E4, NULL, self->mStack + sizeof(self->mStack), sizeof(self->mStack),
+                     priority, 1)) {
+        return FALSE;
+    }
+    fn_80042EBC(&self->mFreeReadBufferQueue, self->mFreeReadBufferMessage, 10);
+    fn_80042EBC(&self->mReadedBufferQueue, self->mReadedBufferMessage, 10);
+    fn_80042EBC(&self->mReadedBufferQueue2, self->mReadedBufferMessage2, 10);
+    self->mThreadCreated = TRUE;
+    return TRUE;
+}
+
 s32 fn_8042AF54(s32** arg0) {
     return **arg0;
 }

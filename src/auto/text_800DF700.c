@@ -1059,7 +1059,7 @@ extern "C" void fn_800E1E08(J3DShapeMtx* self) {
     (self->*func)(0, self->mUseMtxIndex);
 }
 #pragma cplusplus reset
-void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
+extern "C" void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
     Mtx33_copy(nrmMtx[self->mUseMtxIndex], bumpMtx[self->mUseMtxIndex]);
     fn_800BBF48(bumpMtx[self->mUseMtxIndex], scale);
 }
@@ -1078,7 +1078,23 @@ extern "C" void fn_800E1EC8(const J3DShapeMtxConcatView* self) {
     (self->*func)(0, lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex]);
 }
 
-void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
+#pragma cplusplus on
+extern "C" void fn_800E20C0(const J3DShapeMtxMulti* self) {
+    const u16* indexTable = self->mUseMtxIndexTable;
+    J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
+    s32 useMtxNum = self->mUseMtxNum;
+
+    for (s32 i = 0; i < useMtxNum; i++) {
+        if (indexTable[i] != 0xFFFF) {
+            (self->base.*func)(i, indexTable[i]);
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
     s32 i;
     u16 num = self->mUseMtxNum;
 
@@ -1089,8 +1105,7 @@ void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmMtx)[3][3], 
         }
     }
 }
-
-#pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus reset
 

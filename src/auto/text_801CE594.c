@@ -10,15 +10,7 @@ typedef struct UnkStruct_801CE594 {
     /* 0xF8 */ s32 unk_0xF8;
 } UnkStruct_801CE594;
 
-extern const f32 lbl_8053EFD4; /* -0.2f */
-extern const f32 lbl_8053EFD8; /* -4.0f */
 
-static inline void addSpeedY(UnkStruct_801CE594* self, f32 accel, f32 minSpeed) {
-    self->unk_0x44 += accel;
-    if (self->unk_0x44 < minSpeed) {
-        self->unk_0x44 = minSpeed;
-    }
-}
 
 void fn_801CE594(UnkStruct_801CE594* arg0) {
     if (arg0->unk_0xD8 > 0 && arg0->unk_0xF8 == 2) {

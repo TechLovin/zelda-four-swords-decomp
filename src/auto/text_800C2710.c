@@ -3331,6 +3331,11 @@ void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */
 void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer);
 void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx); /* J3DDeformer::deform */
 void fn_800C8290(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx, f32* weightList); /* J3DDeformer::deform */
+void fn_800C845C(J3DDeformer* self, int keyNum, f32* weightList); /* J3DDeformer::normalizeWeight */
+/* J3DDeformer::deform_VtxPosF32 */
+void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList);
+/* J3DDeformer::deform_VtxNrmF32 */
+void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList);
 void fn_800C7954(J3DDeformData* self, J3DModel* model) {
     fn_800C7978(self, &model->mVertexBuffer);
 }

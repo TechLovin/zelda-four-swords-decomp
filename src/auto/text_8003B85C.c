@@ -169,9 +169,13 @@ extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool rele
 
 /* Whether loading the sequence failed; its block is free to use again. */
 static inline bool hasFailedBlock(JSUPtrList* blocks, u32 id) {
-    for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
-        if (((JAUSeqDataBlock*)link->mObject)->mSoundID == id) {
-            ((JAUSeqDataBlock*)link->mObject)->mSoundID = 0xFFFFFFFF;
+    JAUSeqDataBlock* block;
+    JSUPtrLink* link;
+
+    for (link = blocks->mHead; link != 0; link = link->mNext) {
+        block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == id) {
+            block->mSoundID = 0xFFFFFFFF;
             return true;
         }
     }

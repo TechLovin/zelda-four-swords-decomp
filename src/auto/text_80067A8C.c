@@ -125,6 +125,10 @@ void fn_800779F0(void) {
 
 }
 
+s32 fn_800784D4(void) {
+    return 1;
+}
+
 void fn_800784E4(void) {
 
 }

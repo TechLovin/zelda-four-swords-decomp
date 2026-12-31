@@ -222,6 +222,36 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
     return 0;
 }
 
+void* fn_8007E144(void* self) {
+    OSMessage message;
+    JKRDecompCommand* command;
+
+    fn_80042EBC(&lbl_80498D20, lbl_80498D00, 8);
+    for (;;) {
+        fn_80042FE4(&lbl_80498D20, &message, 1);
+        command = (JKRDecompCommand*)message;
+        fn_8007E2DC(command->mSrcBuffer, command->mDstBuffer, command->mSrcLength, command->mDstLength);
+
+        if (command->unk_0x20 != 0) {
+            if (command->unk_0x20 == 1) {
+                fn_8007B248(command->mAMCommand);
+            }
+            continue;
+        }
+
+        if (command->mCallback != NULL) {
+            command->mCallback((u32)command);
+            continue;
+        }
+
+        if (command->unk_0x1C != NULL) {
+            fn_80042F1C(command->unk_0x1C, (OSMessage)1, 0);
+        } else {
+            fn_80042F1C(&command->mMessageQueue, (OSMessage)1, 0);
+        }
+    }
+}
+
 void fn_8007E20C(JKRDecompCommand* command) {
     fn_80042F1C(&lbl_80498D20, command, 0);
 }

@@ -266,7 +266,7 @@ void fn_80030EEC(void) {
 }
 
 void* fn_80030EF0(u8* self, s16 flag) {
-    return fn_80030C30(self - 4, flag);
+    return fn_80030C30((JASSimpleWaveBank*)(self - 4), flag);
 }
 
 void fn_80030EF8(const char* path) {

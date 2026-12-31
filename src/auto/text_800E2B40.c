@@ -82,8 +82,14 @@ typedef struct J3DJointBlock {
 } J3DJointBlock;
 
 typedef struct J3DJoint {
-    /* 0x00 */ u8 unk_0x00[0x5C];
+    /* 0x00 */ u8 unk_0x00[0x16];
+    /* 0x16 */ u8 mKind;
+    /* 0x17 */ u8 unk_0x17[0x45];
 } J3DJoint; /* size = 0x5C */
+
+static inline u8 J3DJoint_getMtxType(const J3DJoint* self) {
+    return (self->mKind >> 4) & 0xF;
+}
 
 struct J3DShape;
 struct J3DNBTScaleInfo;

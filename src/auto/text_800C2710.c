@@ -802,6 +802,24 @@ typedef struct J3DTransformInfo {
     /* 0x14 */ struct Vec mTranslate;
 } J3DTransformInfo; /* size = 0x20 */
 
+/* J3DAnmTransformKey::calcTransform */
+void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransformInfo* info);
+
+typedef struct J3DShapeInitData {
+    /* 0x00 */ u8 mShapeMtxType;
+    /* 0x01 */ u8 unk_0x01[0x27];
+} J3DShapeInitData; /* size = 0x28 */
+
+typedef struct J3DShapeFactory {
+    /* 0x00 */ J3DShapeInitData* mpShapeInitData;
+    /* 0x04 */ u16* mpIndexTable;
+} J3DShapeFactory; /* the rest isn't known yet */
+
+typedef struct UnkStruct_800D06E8 {
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ u16 unk_0x4;
+} UnkStruct_800D06E8;
+
 typedef struct J3DJoint {
     /* 0x00 */ u8 unk_0x00[0x14];
     /* 0x14 */ u16 mJntNo;

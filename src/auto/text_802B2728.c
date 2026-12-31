@@ -4,6 +4,8 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
+
 typedef struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

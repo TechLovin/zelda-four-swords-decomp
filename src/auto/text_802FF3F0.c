@@ -35,9 +35,6 @@ struct TBox2 {
     /* 0x8 */ TVec2 f;
 }; // size = 0x10
 
-typedef TBox2 UnkScissorBase_802FF3F0;
-typedef TBox2 UnkScissor_802FF3F0;
-
 /* a queued sprite: drawn from an SOB, a texture or a third resource, whichever is set */
 typedef struct UnkSprite_802FF3F0 {
     /* 0x00 */ Vec3f_802FF3F0 pos;

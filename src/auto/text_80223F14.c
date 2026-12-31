@@ -27,3 +27,15 @@ extern const f32 lbl_8053FF1C;
 
 void fn_802217C8(UnkActor80223F14* self);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
+
+void fn_80223F14(UnkActor80223F14* self) {
+    fn_802217C8(self);
+    self->unk_0x98 = self->unk_0x90 & 3;
+    self->unk_0x230 &= ~0x100;
+    self->unk_0x248 = 4;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053FF1C;
+    self->unk_0x258 = lbl_8053FF1C;
+    fn_801D22DC((AnimPlayer*)self->anim, 2, 0, 0);
+}

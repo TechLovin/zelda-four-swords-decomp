@@ -942,6 +942,12 @@ HandlerTable* fn_800EED60(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+JPAKeyBlock* fn_800EEDBC(JPAKeyBlock* self, const JPAKeyBlockData* data) {
+    self->mData = data;
+    self->mKeyFrames = data->mKeyFrames;
+    return self;
+}
+
 extern u8 lbl_8049C178[];
 void* fn_800EF320(void* self, s16 flag) {
     if (self != NULL) {

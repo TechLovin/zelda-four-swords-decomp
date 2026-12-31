@@ -42,3 +42,41 @@ extern const f32 lbl_805409B0; /* 0.0f */
 extern const f32 lbl_805409BC; /* 1.0f */
 extern const f32 lbl_805409C0; /* 70.0f */
 extern const f32 lbl_805409C4; /* 20.0f */
+
+static inline BOOL isFlagSet(s32 flag) {
+    return flag == 0 || fn_802D800C(fn_802D6A9C(), flag);
+}
+
+#pragma exceptions on
+void fn_802B11D0(UnkStruct_802B11D0* self) {
+    self->mType = self->mParams & 0x7F;
+    self->mFlag = self->mParams >> 27;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = lbl_805409B0;
+    if (self->mType == 0 || self->mType == 2) {
+        self->unk_0x254 = lbl_805409C0;
+    } else {
+        self->unk_0x254 = lbl_805409C4;
+    }
+    self->unk_0x94 = 0;
+    self->unk_0x230 = NULL;
+    self->unk_0x234 = NULL;
+
+    if (self->mFlag == 0 || fn_802D800C(fn_802D6A9C(), self->mFlag)) {
+        self->unk_0x248 = 1;
+        if (self->mType == 0 || self->mType == 2 || self->mType == 4) {
+            self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0xBD, 0, 0, NULL, NULL, 1, lbl_805409BC);
+            if (self->mType != 4) {
+                self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0x54A, 0, 0, NULL, NULL, 1, lbl_805409BC);
+            }
+        }
+        self->unk_0xB0 = 0xC;
+        self->unk_0x238 = 1;
+        self->unk_0x24C = 1;
+    } else {
+        self->unk_0xB0 = 0xD;
+        self->unk_0x238 = 0;
+        self->unk_0x248 = 0;
+    }
+}
+#pragma exceptions reset

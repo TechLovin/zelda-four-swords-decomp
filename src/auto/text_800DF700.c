@@ -441,6 +441,24 @@ void fn_800DF908(J3DModelData* self) {
     }
 }
 
+J3DModelData* fn_800DF944(J3DModelData* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BAA4;
+        if (&self->mShapeTable != NULL) {
+            self->mShapeTable.vtable = lbl_8049BA98;
+        }
+        fn_800DFA38(&self->mMaterialTable, -1);
+        if (&self->mJointTree != NULL) {
+            self->mJointTree.vtable = lbl_8049BDE4;
+            fn_800BB7AC(self->mJointTree.mDrawMtxData, -1);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DF9DC(UnkStruct_800DF9DC* self) {
     self->unk_0x4 = 0;
     self->unk_0x6 = 0;

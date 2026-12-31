@@ -198,6 +198,33 @@ void* fn_80093768(void* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+/* J2DOrthoGraph::J2DOrthoGraph(f32, f32, f32, f32, f32, f32) */
+extern "C" J2DOrthoGraph* fn_800937B0(J2DOrthoGraph* self, f32 x, f32 y, f32 width, f32 height, f32 far, f32 near) {
+    fn_80093E64(self, x, y, width, height);
+    *(void**)self = lbl_80499520;
+    self->mOrtho = TBox2(0.0f, 0.0f, width, height);
+    self->mNear = -near;
+    self->mFar = -far;
+    self->setLookat();
+    return self;
+}
+
+/* J2DOrthoGraph::setPort */
+extern "C" void fn_80093894(J2DOrthoGraph* self) {
+    fn_80093F10(self);
+    fn_80046FB4(self->mMtx44, self->mOrtho.i.y, self->mOrtho.f.y, self->mOrtho.i.x, self->mOrtho.f.x, self->mNear, self->mFar);
+    fn_8005FCC4(self->mMtx44, GX_ORTHOGRAPHIC);
+}
+
+/* J2DOrthoGraph::setOrtho */
+extern "C" void fn_800938EC(J2DOrthoGraph* self, const TBox2& bounds, f32 far, f32 near) {
+    self->mOrtho = bounds;
+    self->mNear = -near;
+    self->mFar = -far;
+}
+#pragma cplusplus reset
+
 s32 fn_80093E14(void) {
     return 1;
 }

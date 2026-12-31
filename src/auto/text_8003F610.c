@@ -1886,6 +1886,48 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+#pragma auto_inline off
+void fn_80044E50(s32 chan, u16 id) {
+    OSSramEx* sram = LockSram(sizeof(OSSram));
+
+    if (sram->wirelessPadID[chan] != id) {
+        sram->wirelessPadID[chan] = id;
+        fn_80044800(TRUE, sizeof(OSSram));
+        return;
+    }
+
+    fn_80044800(FALSE, sizeof(OSSram));
+}
+
+#pragma auto_inline off
+u16 OSGetGbsMode(void) {
+    OSSramEx* sram = LockSram(sizeof(OSSram));
+    u16 mode = sram->gbs;
+
+    fn_80044800(FALSE, sizeof(OSSram));
+    return mode;
+}
+
+#pragma auto_inline off
+void OSSetGbsMode(u16 mode) {
+    OSSramEx* sram;
+
+    if ((mode & 0x7C00) == 0x5000 || (mode & 0xC0) == 0xC0) {
+        mode = 0;
+    }
+
+    sram = LockSram(sizeof(OSSram));
+    if (mode == sram->gbs) {
+        fn_80044800(FALSE, sizeof(OSSram));
+        return;
+    }
+
+    sram->gbs = mode;
+    fn_80044800(TRUE, sizeof(OSSram));
+}
+
+#pragma auto_inline reset
+
 extern void __OSSystemCallVectorStart(void);
 extern void __OSSystemCallVectorEnd(void);
 #pragma push
@@ -3566,6 +3608,33 @@ void fn_8004EADC(u32 spec) {
     lbl_80539C88 = spec;
 }
 
+void fn_8004EB3C(s32 chan, PADStatus* status, u32 data[2]) {
+    status->button = 0;
+    status->button |= ((data[0] >> 16) & 0x0008) ? PAD_BUTTON_A : 0;
+    status->button |= ((data[0] >> 16) & 0x0020) ? PAD_BUTTON_B : 0;
+    status->button |= ((data[0] >> 16) & 0x0100) ? PAD_BUTTON_X : 0;
+    status->button |= ((data[0] >> 16) & 0x0001) ? PAD_BUTTON_Y : 0;
+    status->button |= ((data[0] >> 16) & 0x0010) ? PAD_BUTTON_START : 0;
+    status->stickX = (s8)(data[1] >> 16);
+    status->stickY = (s8)(data[1] >> 24);
+    status->substickX = (s8)(data[1]);
+    status->substickY = (s8)(data[1] >> 8);
+    status->triggerLeft = (u8)(data[0] >> 8);
+    status->triggerRight = (u8)data[0];
+    status->analogA = 0;
+    status->analogB = 0;
+    if (170 <= status->triggerLeft) {
+        status->button |= PAD_TRIGGER_L;
+    }
+    if (170 <= status->triggerRight) {
+        status->button |= PAD_TRIGGER_R;
+    }
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->substickX -= 128;
+    status->substickY -= 128;
+}
+
 void fn_8004F294(u32 mode) {
     BOOL enabled;
     u32 mask;
@@ -3600,6 +3669,8 @@ BOOL fn_8004F308(BOOL final) {
     return TRUE;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8004F3C4(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
 
@@ -3611,7 +3682,7 @@ void fn_8004F3C4(s16 interrupt, OSContext* context) {
         OSSetCurrentContext(context);
     }
 }
-
+#pragma pop
 PADSamplingCallback fn_8004F424(PADSamplingCallback callback) {
     PADSamplingCallback prev;
 
@@ -3632,6 +3703,9 @@ s32 fn_80050074(void) {
 
 void fn_80051A18(void) {
 
+}
+
+void fn_80051E04(char* str, ...) {
 }
 
 void fn_800522B4(void) {

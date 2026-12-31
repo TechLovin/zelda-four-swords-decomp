@@ -896,11 +896,21 @@ typedef struct J3DTexture {
     /* 0x8 */ void* vtable;
 } J3DTexture; /* size = 0xC */
 
+#pragma cplusplus on
 typedef struct J3DSys {
+    void setModel(struct J3DModel* model) { mModel = model; }
+    void setTexture(J3DTexture* texture) { mTexture = texture; }
+    void onFlag(u32 flag) { mFlags |= flag; }
+    void offFlag(u32 flag) { mFlags &= ~flag; }
+
     /* 0x00 */ Mtx mViewMtx;
-    /* 0x30 */ u8 unk_0x30[0x28];
+    /* 0x30 */ u8 unk_0x30[0x4];
+    /* 0x34 */ u32 mFlags;
+    /* 0x38 */ struct J3DModel* mModel;
+    /* 0x3C */ u8 unk_0x3C[0x1C];
     /* 0x58 */ J3DTexture* mTexture;
 } J3DSys; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 extern J3DSys lbl_80536C50; /* j3dSys */
 

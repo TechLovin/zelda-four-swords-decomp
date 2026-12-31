@@ -2329,6 +2329,23 @@ extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 i
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
 }
 
+extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
+    if (self->mMaterial == 0) {
+        return 0;
+    }
+    if (self->mMaterial->mTevBlock == 0) {
+        return 0;
+    }
+    return self->mMaterial->mTevBlock->getTexture(index);
+}
+
+extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {
+    if (self->mMaterial == 0) {
+        return 0;
+    }
+    return self->mMaterial->mTexGenNum;
+}
+
 /* J2DPictureEx::getBlackWhite */
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
 

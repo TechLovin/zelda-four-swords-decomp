@@ -307,6 +307,11 @@ struct TVec2 {
         y = y_;
     }
 
+    void add(f32 x_, f32 y_) {
+        x += x_;
+        y += y_;
+    }
+
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
 };

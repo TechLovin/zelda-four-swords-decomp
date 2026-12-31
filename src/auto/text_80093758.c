@@ -155,6 +155,14 @@ struct TBox2 {
         f.set(x1, y1);
     }
 
+    f32 getWidth() const { return f.x - i.x; }
+    f32 getHeight() const { return f.y - i.y; }
+
+    void addPos(f32 x, f32 y) {
+        i.add(x, y);
+        f.add(x, y);
+    }
+
     void addPos(const TVec2& pos) {
         i.add(pos);
         f.add(pos);

@@ -31,5 +31,25 @@ static inline u8 isUnkD64Set(UnkPlayer_80263BA0* player) {
 }
 
 static inline u8 isHoldingPlayer(UnkPlayer_80263BA0* player) {
-    return isUnkD64Set(player) == TRUE && player->unk_0xD70 >= 0 && player->unk_0xD70 < 4;
+    if (isUnkD64Set(player) == TRUE && player->unk_0xD70 >= 0 && player->unk_0xD70 < 4) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void fn_80263BA0(UnkPlayer_80263BA0* player) {
+    player->unk_0x458 = 0;
+    player->unk_0x459 = 0;
+    if (isHoldingPlayer(player)) {
+        fn_8027221C(player, 4);
+    } else {
+        UnkActor_80263BA0* actor = fn_801F666C(fn_801F856C(), player->unk_0xD68);
+
+        if (actor != NULL) {
+            fn_8027221C(player, actor->unk_0x118);
+        } else {
+            fn_8027221C(player, 0);
+        }
+    }
+    fn_8024F0E8(player, 0x1000E);
 }

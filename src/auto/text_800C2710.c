@@ -3394,6 +3394,19 @@ extern "C" void fn_800D31E8(f32 (*mtx)[4], u32 id) {
     GXWGFifo.u32 = *(u32*)&mtx[2][2];
 }
 
+extern "C" void fn_800D3254(f32 (*mtx)[3], u32 id) {
+    J3DFifoWriteXFCmdHdr(id * 3 + 0x400, 9);
+    GXWGFifo.u32 = *(u32*)&mtx[0][0];
+    GXWGFifo.u32 = *(u32*)&mtx[0][1];
+    GXWGFifo.u32 = *(u32*)&mtx[0][2];
+    GXWGFifo.u32 = *(u32*)&mtx[1][0];
+    GXWGFifo.u32 = *(u32*)&mtx[1][1];
+    GXWGFifo.u32 = *(u32*)&mtx[1][2];
+    GXWGFifo.u32 = *(u32*)&mtx[2][0];
+    GXWGFifo.u32 = *(u32*)&mtx[2][1];
+    GXWGFifo.u32 = *(u32*)&mtx[2][2];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

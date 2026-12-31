@@ -29,8 +29,13 @@ public:
     /* 0x20 */ UnkBox2f mBounds;
 };
 
+extern "C" UnkBox2f* fn_80095FB4(J2DPane* pane);
+
 class UnkPane {
 public:
+    f32 getPosX() { return fn_80095FB4(mPane)->x1; }
+    f32 getPosY() { return fn_80095FB4(mPane)->y1; }
+
     /* 0x00 */ u8 unk_0x00[0x04];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ f32 mX;
@@ -48,3 +53,21 @@ UnkBox2f* fn_80095FB4(J2DPane* pane);
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY) {
+    f32 y;
+    f32 height;
+    f32 x;
+    f32 width;
+
+    width = self->mPane->getWidth();
+    x = fn_80095FB4(self->mPane)->x1;
+    height = self->mPane->getHeight();
+    y = fn_80095FB4(self->mPane)->y1;
+
+    self->mPane->resize(self->mWidth * scaleX, self->mHeight * scaleY);
+    self->mPane->move(x + lbl_80543868 * width - lbl_80543868 * self->mPane->getWidth(),
+                      y + lbl_80543868 * height - lbl_80543868 * self->mPane->getHeight());
+}
+#pragma cplusplus reset

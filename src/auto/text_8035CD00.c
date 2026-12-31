@@ -39,28 +39,6 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-#pragma cplusplus on
-class TVec3f {
-public:
-    inline TVec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-    inline TVec3f(const TVec3f& other) {
-        f32 otherZ = other.z;
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
-
-        *(__vec2x32float__*)this = xy;
-        z = otherZ;
-    }
-
-    f32 x;
-    f32 y;
-    f32 z;
-};
-#pragma cplusplus reset
-
 static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;
@@ -75,6 +53,7 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
 }
 
+#pragma cplusplus on
 void fn_8035CD00(Vec3f* out, UnkStruct_8035CD00* self) {
     Vec3f pos;
     Vec3f temp;
@@ -94,3 +73,4 @@ void fn_8035CD00(Vec3f* out, UnkStruct_8035CD00* self) {
     }
     Vec3f_copy(out, &pos);
 }
+#pragma cplusplus reset

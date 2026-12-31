@@ -24,3 +24,19 @@ typedef struct UnkStruct_8030ABFC {
 
 extern u8 lbl_8053AD34[4];
 extern u8 lbl_8053AD38[4];
+
+s32 fn_8030AAF4(s32 player) {
+    if (player == 0) {
+        return 0;
+    }
+    if (player == 1) {
+        return 1;
+    }
+    if (player == 2) {
+        return 2;
+    }
+    if (player == 3) {
+        return 3;
+    }
+    return -999;
+}

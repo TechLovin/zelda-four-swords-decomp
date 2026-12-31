@@ -881,6 +881,9 @@ extern "C" void dtor_80084580(void* ptr);                     /* operator delete
 extern "C" void dtor_80092364(JUTTexture* self, s16 destroy); /* JUTTexture::~JUTTexture() */
 extern "C" void dtor_8009EC54(void* self, s16 destroy);       /* J2DTextBox::~J2DTextBox() */
 
+extern "C" void dtor_8009828C(void* self, s16 destroy);       /* J2DPicture::~J2DPicture() */
+
+extern "C" void* lbl_8049A0A8[]; /* J2DPictureEx's vtable */
 extern "C" void* lbl_8049A1F8[]; /* J2DTextBoxEx's vtable */
 
 /* GXSetTevIndirect */

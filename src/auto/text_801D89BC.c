@@ -58,3 +58,19 @@ public:
 extern "C" void fn_801CE2BC(UnkActor* self, s32 arg1);
 extern "C" void fn_801E61C4(UnkActor* self);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801D89BC(UnkActor* self, s32 arg1) {
+    if ((self->unk_0x230 & 7) == 0) {
+        fn_801CE2BC(self, arg1);
+    } else if (self->unk_0x248 == 0xF) {
+        self->unkVirtual_0x94();
+    }
+
+    if (self->unk_0x336 != 0) {
+        self->unk_0x336--;
+    }
+
+    fn_801E61C4(self);
+}
+#pragma cplusplus reset

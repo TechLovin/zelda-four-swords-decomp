@@ -9137,7 +9137,6 @@ void fn_8005CDF4(s32 gamma) {
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
 }
 
-#pragma peephole off
 void fn_8005CE08(void* dest, u8 clear) {
     u32 reg;
     u32 tempPeCtrl;

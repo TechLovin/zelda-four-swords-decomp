@@ -32,3 +32,13 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+s32 fn_8025EFFC(UnkPlayer* player, s32 arg1, u8 arg2, u8 arg3);
+s32 fn_8022F9E4(s32 index, s32 arg1, u8 arg2, u8 arg3) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return fn_8025EFFC(lbl_8053AC90->unk_0x4[index], arg1, arg2, arg3);
+    }
+    return 0;
+}

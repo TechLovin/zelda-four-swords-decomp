@@ -313,6 +313,10 @@ u16 fn_800AE98C(J2DTevBlock2* self) {
     return self->mFontNo;
 }
 
+J2DTevOrder* fn_800AE9B8(J2DTevBlock2* self, u32 index) {
+    return &self->mTevOrder[index];
+}
+
 void fn_800AED20(void) {
 
 }

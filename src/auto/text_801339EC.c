@@ -61,7 +61,7 @@ struct UnkActor_801339EC {
 };
 
 extern "C" {
-extern GXColor lbl_804BE720[6];
+extern JUTColor lbl_804BE720[6];
 extern s8 lbl_8053AAE8; /* init guard of lbl_804BE720 */
 
 u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
@@ -69,20 +69,23 @@ void fn_801339EC(UnkActor_801339EC* self);
 }
 
 void fn_801339EC(UnkActor_801339EC* self) {
-    static JUTColor colors[6] = {
-        JUTColor(0x2D, 0x78, 0xFF, 0xFF),
-        JUTColor(0xC8, 0xA0, 0x28, 0xFF),
-        JUTColor(0x4B, 0xFF, 0x2D, 0xFF),
-        JUTColor(0x1E, 0xA0, 0xBE, 0xFF),
-        JUTColor(0xFF, 0x41, 0x37, 0xFF),
-        JUTColor(0xDC, 0x1E, 0xDC, 0xFF),
-    };
+    s32 i;
 
-    for (s32 i = 0; i < 2; i++) {
+    if (!lbl_8053AAE8) {
+        lbl_804BE720[0] = JUTColor(0x2D, 0x78, 0xFF, 0xFF);
+        lbl_804BE720[1] = JUTColor(0xC8, 0xA0, 0x28, 0xFF);
+        lbl_804BE720[2] = JUTColor(0x4B, 0xFF, 0x2D, 0xFF);
+        lbl_804BE720[3] = JUTColor(0x1E, 0xA0, 0xBE, 0xFF);
+        lbl_804BE720[4] = JUTColor(0xFF, 0x41, 0x37, 0xFF);
+        lbl_804BE720[5] = JUTColor(0xDC, 0x1E, 0xDC, 0xFF);
+        lbl_8053AAE8 = 1;
+    }
+
+    for (i = 0; i < 2; i++) {
         if (self->mEmitters[i] != NULL) {
             fn_8013CB44(self->mEmitters[i], &self->mPos, 0, 0, 1);
 
-            const JUTColor& color = colors[self->mColorIndex];
+            const GXColor& color = lbl_804BE720[self->mColorIndex];
             self->mEmitters[i]->setColor(color.r, color.g, color.b);
         }
     }

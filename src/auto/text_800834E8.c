@@ -203,6 +203,21 @@ extern "C" s32 fn_80083A10(JKRHeap* heap, void* ptr) {
     return heap->getSize(ptr);
 }
 
+/* JKRHeap::getFreeSize() */
+extern "C" s32 fn_80083A3C(JKRHeap* heap) {
+    return heap->getFreeSize();
+}
+
+/* JKRHeap::getMaxFreeBlock() is only called through the vtable; this is getTotalFreeSize() */
+extern "C" s32 fn_80083A68(JKRHeap* heap) {
+    return heap->getTotalFreeSize();
+}
+
+/* JKRHeap::changeGroupID(groupID) */
+extern "C" s32 fn_80083A94(JKRHeap* heap, u8 groupID) {
+    return heap->changeGroupID(groupID);
+}
+
 /* JSUTreeIterator<JKRHeap> */
 struct JSUHeapTreeIterator {
     /* 0x00 */ JSUHeapTree* mTree;
@@ -214,6 +229,14 @@ extern "C" s32 fn_80083AC0(void) {
 
 extern "C" s32 fn_80083AC8(void) {
     return 0;
+}
+
+/* JKRHeap::getMaxAllocatableSize(alignment) */
+extern "C" s32 fn_80083AD0(JKRHeap* heap, int alignment) {
+    u32 maxFreeBlock = (u32)heap->getMaxFreeBlock();
+    s32 ptrOffset = (alignment - 1) & (alignment - (maxFreeBlock & 0xF));
+
+    return ~(alignment - 1) & (heap->getFreeSize() - ptrOffset);
 }
 
 extern "C" JSUHeapTree* fn_80083E20(JSUHeapTree* self) {

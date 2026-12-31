@@ -48,7 +48,13 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x2948 */ u8 pad_0x2948[0x10620];
     /* 0x12F68 */ u32 unk_0x12F68[32]; /* bit flags */
     /* 0x12FE8 */ u32 unk_0x12FE8[32]; /* bit flags, count unknown */
-    /* 0x13068 */ u8 pad_0x13068[0x150];
+    /* 0x13068 */ u8 pad_0x13068[0x20];
+    /* 0x13088 */ f32 unk_0x13088[8][2];
+    /* 0x130C8 */ u8 pad_0x130C8[0x20];
+    /* 0x130E8 */ f32 unk_0x130E8[8][2];
+    /* 0x13128 */ u8 pad_0x13128[0x20];
+    /* 0x13148 */ f32 unk_0x13148[8][2];
+    /* 0x13188 */ u8 pad_0x13188[0x30];
     /* 0x131B8 */ u16 unk_0x131B8[16]; /* bit flags */
     /* 0x131D8 */ u8 unk_0x131D8[4];
     /* 0x131DC */ u16 unk_0x131DC;

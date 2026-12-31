@@ -908,30 +908,28 @@ extern "C" void fn_800BCDEC(J3DShape* self, const f32* scale, f32 (*nrmMtx)[3][3
         self->mShapeMtx[i]->calcNBTScale(scale, nrmMtx, bumpMtx);
     }
 }
-#pragma use_lmw_stmw reset
+#pragma cplusplus on
 extern "C" u32 fn_800BCE64(const J3DShape* self) {
-    u32 num = 0;
     u16 mtxGroupNum = self->mMtxGroupNum;
     J3DShapeMtx** shapeMtx = self->mShapeMtx;
+    u32 num = 0;
     for (u16 i = 0; i < mtxGroupNum; i++) {
         num += shapeMtx[i]->getUseMtxNum();
     }
     return num;
 }
-
-BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
+#pragma cplusplus on
+extern "C" BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
     u8* otherCmd = other->mVcdVatCmd;
     u8* cmd = self->mVcdVatCmd;
-    s32 i;
 
-    for (i = 0; i < 0xC0; i++) {
+    for (s32 i = 0; i < 0xC0; i++) {
         if (otherCmd[i] != cmd[i]) {
             return FALSE;
         }
     }
     return TRUE;
 }
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset

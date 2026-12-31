@@ -145,6 +145,12 @@ void* fn_8042E624(void* param); // VideoDecoderForOnMemory
 
 void* fn_8042AAA8(THPVideoDecode* self, void* param);
 void* fn_8042A970(THPVideoDecode* self, void* param);
+void fn_8042E4C4(THPReadBuffer* readBuffer); // PushFreeReadBuffer
+void fn_8042E64C(THPReadBuffer* readBuffer); // VideoDecode
+THPReadBuffer* fn_8042E674(void);            // PopReadedBuffer2
+void* fn_8042E6E4(void* param);              // Reader
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
 
 /* State of the THP video decoder (the Dolphin SDK's THPDec.c) */
 extern u8* lbl_8053AE38;     // __THPHuffmanBits

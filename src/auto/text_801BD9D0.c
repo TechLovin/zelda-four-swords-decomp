@@ -27,3 +27,10 @@ extern const f32 lbl_8053EC90;
 
 u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3);
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+void fn_801BD9D0(UnkActor* self) {
+    self->unk_0x240 = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+    if (self->unk_0x090 == 0) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x54D, 1, 1, NULL, NULL, 1, lbl_8053EC90);
+    }
+}

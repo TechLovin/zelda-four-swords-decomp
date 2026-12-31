@@ -196,6 +196,8 @@ s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback) {
     return result;
 }
 
+#pragma push
+#pragma optimize_for_size on
 void fn_80039F20(void) {
     u32 i;
 
@@ -203,7 +205,7 @@ void fn_80039F20(void) {
         lbl_804B4A00[i].callback = NULL;
     }
 }
-
+#pragma pop
 s32 fn_80039F60(u32 command, DspTaskCallback callback) {
     u32 index = lbl_8053A3AC;
     u32 next = (index + 1) & 0xF;

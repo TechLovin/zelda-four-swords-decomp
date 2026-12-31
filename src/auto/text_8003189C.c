@@ -58,7 +58,7 @@ struct JASAramStream {
     /* 0x194 */ f32 mPan[6];
     /* 0x1AC */ f32 mFxMix[6];
     /* 0x1C4 */ f32 mDolby[6];
-    /* 0x1DC */ u8 unk_0x1DC[0xC];
+    /* 0x1DC */ u16 mMixConfig[6];
 }; // size 0x1E8
 
 /* Argument of the header load task */

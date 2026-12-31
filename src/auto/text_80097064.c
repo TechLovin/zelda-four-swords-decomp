@@ -754,6 +754,15 @@ public:
 
 class J2DWindowEx : public J2DWindow {
 public:
+    /* The preset a TEV stage is set to */
+    enum stage_enum {
+        STAGE_TEXTURE,
+        STAGE_INTENSITY,
+        STAGE_MODULATE,
+        STAGE_BLACK_WHITE_TEXTURE,
+        STAGE_BLACK_WHITE_INTENSITY
+    };
+
     static void setMaterialAlpha(J2DMaterial* material, u8 alpha) {
         if (material != NULL) {
             J2DColorBlock* colorBlock = material->getColorBlock();
@@ -1884,7 +1893,8 @@ extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArc
     void* resource = fn_800832A0(name, archive);
     if (resource != NULL) {
         s32 size = archive->getExpandedResSize(resource);
-        JSUMemoryInputStream stream(resource, size);
+        JSUMemoryInputStream stream;
+        stream.setBuffer(resource, size);
         return fn_8009C7B0(self, stream.getStream(), flags, archive);
     }
     return false;

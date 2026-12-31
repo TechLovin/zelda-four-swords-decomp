@@ -63,13 +63,15 @@ static inline s32 getTileIndex(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
     return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
 }
 
-static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
-    UnkRect_80226AE0 rect = *getLayerRect(fn_802D6A9C(), layer);
-
+static inline u16 getTileInRect(UnkVec2_80226AE0* pos, s32 layer, UnkRect_80226AE0 rect) {
     if (!isInRect(&rect, pos)) {
         return 0xF;
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, getTileIndex(&rect, pos)) & 0x3FF;
+}
+
+static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
+    return getTileInRect(pos, layer, *getLayerRect(fn_802D6A9C(), layer));
 }
 
 static inline s32 isInTable(const u16* table, u16 tile) {
@@ -86,15 +88,5 @@ static inline s32 isInTable(const u16* table, u16 tile) {
 }
 
 s32 fn_80224E88(UnkVec2_80226AE0* pos, s32 layer) {
-    u16 tile = getTile(pos, layer);
-    s32 result = FALSE;
-    s32 i;
-
-    for (i = 0; i < 2; i++) {
-        if (tile == lbl_8053FF4C[i]) {
-            result = TRUE;
-            break;
-        }
-    }
-    return result;
+    return isInTable(lbl_8053FF4C, getTile(pos, layer));
 }

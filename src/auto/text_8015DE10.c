@@ -42,6 +42,42 @@ extern const f32 lbl_8053D598;
 
 void fn_80158B5C(void* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
 
+static inline void drawBlackShadow(s32 arg0, UnkVec* arg1, f32 arg2) {
+    GXColor color;
+
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0x80;
+    fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, color, arg2);
+}
+
 static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
+}
+
+void fn_8015DE10(UnkStruct_8015DE10* arg0) {
+    if (arg0->unk_0x254 == 0 && arg0->unk_0x094 != 4 && arg0->unk_0x094 != 5) {
+        GXColor color;
+
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, color, lbl_8053D590);
+    }
+
+    if (arg0->unk_0x240 != 0 && (arg0->unk_0x094 == 4 || arg0->unk_0x094 == 5)) {
+        GXColor color;
+        f32 size = lbl_8053D594;
+
+        if (arg0->unk_0x094 == 5) {
+            size = lbl_8053D598;
+        }
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(arg0->unk_0x004, &arg0->unk_0x00C, color, size);
+    }
 }

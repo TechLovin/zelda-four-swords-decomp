@@ -31,3 +31,10 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
+
+u32 fn_800FE21C(UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        return self->mEntries[self->unk_0x03]->mFlags >> 24;
+    }
+    return self->mEntries[idx]->mFlags >> 24;
+}

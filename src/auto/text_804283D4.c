@@ -74,7 +74,7 @@ typedef struct THPPlayer {
 } THPPlayer; // the original is larger
 
 extern void* lbl_804B15DC[3]; // vtable
-extern THPVideoDecode* lbl_8053AE84;
+extern THPAudioDecode* lbl_8053AE84;
 extern THPPlayer lbl_8052AAD0; // ActivePlayer
 
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);     // OSInitMessageQueue
@@ -181,14 +181,12 @@ BOOL fn_8042A458(THPAudioDecode* self, s32 priority, void* param) {
 }
 
 void fn_8042A534(THPAudioDecode* self, u8* ptr) {
-    THPReadBuffer readBuffer;
-    s32 readFrame;
-    s32 readSize;
+    s32 readFrame = 0;
+    s32 readSize = lbl_8052AAD0.mInitReadSize;
     s32 nextSize;
     u32 frame;
+    THPReadBuffer readBuffer;
 
-    readSize = lbl_8052AAD0.mInitReadSize;
-    readFrame = 0;
     readBuffer.mPtr = ptr;
 
     while (TRUE) {

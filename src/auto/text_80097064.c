@@ -260,6 +260,11 @@ void* fn_800948E0(void* pane);
 void* fn_8009DB08(const char* name);
 void fn_8009E6DC(J2DTextBox* self, const void* font, const char* string, s16 length, s32 hBinding, s32 vBinding);
 
+static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
+}
+
 void fn_80097128(void) {
 
 }
@@ -530,10 +535,8 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
 }
 
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
-    u8 attribute = data->mAttribute;
-
     anm->mFrameMax = data->mFrameMax;
-    anm->mAttribute = attribute;
+    anm->mAttribute = data->mAttribute;
     anm->mFrame = 0.0f;
     anm->mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->mAnmTableNum[1] = data->mAnmTableNum[1];
@@ -596,5 +599,12 @@ void fn_800A65E0(J2DDataManage* self) {
         node = next;
     }
     self->mList = NULL;
+}
+
+J3DTevStage* fn_800A6650(J3DTevStage* self) {
+    fn_800A66B8(self, &lbl_80463250);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (lbl_8053BB10.mTexSel << 2);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | lbl_8053BB10.mRasSel;
+    return self;
 }
 

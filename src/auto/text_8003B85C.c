@@ -159,6 +159,7 @@ struct JAISoundID {
     JAISoundID(u32 id) { mId = id; }
     JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
+    operator u32() const { return mId; }
     bool isAnonymous() const { return mId == 0xFFFFFFFF; }
 
     /* 0x00 */ u32 mId;
@@ -169,21 +170,22 @@ extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool rele
 /* Whether loading the sequence failed; its block is free to use again. */
 static inline bool hasFailedBlock(JSUPtrList* blocks, JAISoundID id) {
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
-        if (((JAUSeqDataBlock*)link->mObject)->mSoundID == id.mId) {
-            ((JAUSeqDataBlock*)link->mObject)->mSoundID = 0xFFFFFFFF;
+        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == id) {
+            block->mSoundID = 0xFFFFFFFF;
             return true;
         }
     }
     return false;
 }
 
-static inline u32 getBlockSeqData(JSUPtrList* blocks, const JAISoundID& id) {
+static inline u32 getBlockSeqData(JSUPtrList* blocks, JAISoundID id) {
     if (id.isAnonymous()) {
         return 0;
     }
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
         JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
-        if (block->mSoundID == id.mId) {
+        if (block->mSoundID == id) {
             return block->mRegion.mAddr;
         }
     }

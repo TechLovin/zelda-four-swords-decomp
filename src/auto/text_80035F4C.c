@@ -91,6 +91,31 @@ void fn_80037060(JASTrack* track, u8 value) {
     track->unk_0x22B += fn_8003843C(track);
 }
 
+BOOL fn_8003744C(JASTrack* track, u32 index, u16 release) {
+    BOOL result = TRUE;
+    u32 i;
+
+    for (i = 0; i < track->mChannelMgrCount; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr != NULL && !fn_80039454(mgr, index, release)) {
+            result = FALSE;
+        }
+    }
+    return result;
+}
+
+u8 fn_800374C8(JASTrack* track, u32 index) {
+    u32 i;
+
+    for (i = 0; i < track->mChannelMgrCount; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr != NULL && mgr->mChannels[index] != NULL) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
 void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 

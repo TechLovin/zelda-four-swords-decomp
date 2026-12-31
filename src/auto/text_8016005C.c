@@ -11,8 +11,6 @@ typedef struct UnkStruct_8016005C {
 } UnkStruct_8016005C;
 
 extern void* lbl_8053AF80;
-extern const f32 lbl_8053D628; // 0.0f
-extern const f32 lbl_8053D63C; // 1.0f
 
 void fn_80457E04(void*, s32);
 

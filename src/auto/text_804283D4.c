@@ -400,6 +400,10 @@ void fn_8042E2EC(s32 arg0) {
     fn_8042AD10(lbl_8053AE80, arg0);
 }
 
+void fn_8042E314(s32 arg0) {
+    fn_8042A708(lbl_8053AE84, arg0);
+}
+
 extern void* lbl_8053AE80;
 void fn_8042A818(void* arg0);
 void fn_8042E388(void) {

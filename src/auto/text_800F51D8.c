@@ -12,15 +12,14 @@ typedef struct UnkPos {
 u16 fn_8022461C(UnkPos* pos, s32 layer);
 u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
 
-static inline u8 checkLayerPos(s32 layer, UnkPos* pos) {
+u8 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
+    u8 result;
     s32 type = fn_8022461C(pos, layer);
 
     if (type == 3 || type == 14 || type == 2) {
-        return FALSE;
+        result = FALSE;
+    } else {
+        result = fn_802265DC(pos, layer, 0);
     }
-    return fn_802265DC(pos, layer, 0);
-}
-
-u8 fn_800F51D8(void* unused, s32 layer, UnkPos* pos) {
-    return checkLayerPos(layer, pos);
+    return result;
 }

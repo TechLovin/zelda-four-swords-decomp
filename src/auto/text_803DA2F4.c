@@ -61,3 +61,50 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->y = src->y;
     dst->z = src->z;
 }
+
+void fn_803DA2F4(UnkActor* self) {
+    s32 player;
+    s32 i;
+
+    self->unk_0x60.left = lbl_80543598;
+    self->unk_0x60.top = lbl_80543598;
+    self->unk_0x60.right = lbl_8054359C;
+    self->unk_0x60.bottom = lbl_8054359C;
+    self->unk_0x80.left = lbl_805435A0;
+    self->unk_0x80.top = lbl_805435A0;
+    self->unk_0x80.right = lbl_805435A4;
+    self->unk_0x80.bottom = lbl_805435A4;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 1;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x290[i] = 0;
+    }
+    self->unk_0x251 = 0;
+    self->unk_0x11F = 1;
+    if (self->mParams == 0) {
+        player = fn_8022EA0C(0);
+        if (player >= 0) {
+            fn_8023DE58(player);
+            Vec3f_copy(&self->mPos, fn_8023E724(player));
+            self->mPos.y += lbl_805435A8;
+            self->mLayer = fn_8023DE58(player);
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        Vec3f_copy(&self->mPlayerPos[i], fn_8023E724(i));
+        self->mPlayerPos[i].y += lbl_805435A8;
+    }
+    Vec3f_copy(&self->mStartPos, &self->mPos);
+    if (self->mParams == 0) {
+        self->unk_0x248 = 1;
+        self->mState = 0;
+    } else {
+        self->mState = 5;
+    }
+}

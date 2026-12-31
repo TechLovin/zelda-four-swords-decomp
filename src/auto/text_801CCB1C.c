@@ -35,16 +35,13 @@ UnkScene* fn_802D6A9C(void);
 u16 fn_802265FC(UnkVec2* pos, s32 layer);
 
 BOOL fn_801CCB1C(const UnkVec3* pos, s32 layer) {
-    f32 y = pos->y - pos->z;
-    BOOL result = FALSE;
     UnkVec2 checkPos;
     UnkVec2 belowPos;
+    BOOL result = FALSE;
 
-    checkPos.x = pos->x;
-    checkPos.y = y;
+    UnkVec2_set(&checkPos, pos->x, pos->y - pos->z);
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 && fn_802265FC(&checkPos, layer) == 2) {
-        belowPos.x = checkPos.x;
-        belowPos.y = lbl_8053EFA0 + checkPos.y;
+        UnkVec2_set(&belowPos, checkPos.x, lbl_8053EFA0 + checkPos.y);
         if (fn_802265FC(&belowPos, layer) == 2) {
             result = TRUE;
         }

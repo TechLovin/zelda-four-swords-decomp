@@ -38,12 +38,6 @@ public:
 };
 
 extern "C" {
-extern const f32 lbl_80543AF8; /* 0.0f */
-extern const f32 lbl_80543B00; /* 26.0f */
-extern const f32 lbl_80543B04;
-extern const f32 lbl_80543B08;
-extern const f32 lbl_80543B0C;
-
 BOOL fn_80402628(UnkPane* self, s16 duration, u8 startAlpha, u8 endAlpha);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }

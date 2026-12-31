@@ -142,6 +142,10 @@ void fn_800399FC(JASTrackPort* port, u32 index, u16 value) {
     port->mValues[index] = value;
 }
 
+BOOL fn_80039A44(const u16* flags, s32 bit) {
+    return (*flags & (1 << bit)) != 0;
+}
+
 extern u8 lbl_80493670[];
 extern u8 lbl_80491994[];
 HandlerTable* fn_80039ABC(HandlerTable* self, s16 shouldDelete) {

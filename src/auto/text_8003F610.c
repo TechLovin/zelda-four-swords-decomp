@@ -5444,8 +5444,7 @@ void fn_80052220(DSPTaskInfo* task) {
     }
 }
 
-void fn_800522B4(void) {
-
+void fn_800522B4(s32 chan, s32 result) {
 }
 
 void fn_800522B8(s32 chan, s32 result) {

@@ -11,6 +11,11 @@ typedef struct JAISoundHandle {
 void fn_80025474(JAISoundHandle* self);
 void dtor_80084580(void* ptr);
 
+void fn_80086F58(void);
+void fn_8003B288(void) {
+    fn_80086F58();
+}
+
 void fn_8003B2CC(void) {
 
 }

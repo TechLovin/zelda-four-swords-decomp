@@ -1627,7 +1627,8 @@ typedef struct J3DMaterialTable {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ u16 mMaterialNum;
     /* 0x08 */ J3DMaterial** mMaterialNodePointer;
-    /* 0x0C */ u8 unk_0x0C[0x8];
+    /* 0x0C */ JUTNameTab* mMaterialName;
+    /* 0x10 */ u8 unk_0x10[0x4];
     /* 0x14 */ J3DTexture* mTexture;
     /* 0x18 */ JUTNameTab* mTextureName;
     /* 0x1C */ u8 unk_0x1C[0x4];

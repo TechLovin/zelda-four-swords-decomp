@@ -22,3 +22,11 @@ public:
 
 extern "C" u8 fn_80388EEC(s32 playerIdx);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F3BD8(UnkActor* self) {
+    if (fn_80388EEC(self->unk_0x238)) {
+        self->unkVirtual_0x24();
+    }
+}
+#pragma cplusplus reset

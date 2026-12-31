@@ -15,3 +15,13 @@ typedef struct UnkTimer {
 
 extern const f32 lbl_8053F568; /* 0.0f */
 extern const f32 lbl_8053F56C; /* 1.0f */
+
+void fn_801E4AB0(UnkTimer* timer, u16 arg1, s16 arg2, f32 arg3) {
+    if (arg1 != 0) {
+        timer->unk_0x00 = lbl_8053F568;
+        timer->unk_0x04 = timer->unk_0x06 = arg1;
+        timer->unk_0x08 = arg2;
+        timer->unk_0x0C = arg3;
+        timer->unk_0x10 = timer->unk_0x0C * (lbl_8053F56C / timer->unk_0x06);
+    }
+}

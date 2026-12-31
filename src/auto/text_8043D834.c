@@ -19,3 +19,11 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_8041E58C(void* self);
 void fn_80425128(void* self);
+
+void fn_8043D834(UnkStruct_8043D834* self) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        fn_8041E58C(self->unk_0x290);
+    } else {
+        fn_80425128(self->unk_0x294);
+    }
+}

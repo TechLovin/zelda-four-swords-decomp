@@ -1132,6 +1132,7 @@ extern "C" JUTTexture* fn_800A1C10(const J2DWindow* self, u8 frame, u8 index) {
     }
     return textures[frame];
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" bool fn_800A1C8C(J2DWindow* self, const ResTIMG* img) {

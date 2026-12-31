@@ -171,6 +171,12 @@ JASWaveHandle* fn_80030DA8(JASSimpleWaveBank* self, u32 index) {
     return &self->mWaveTable[index];
 }
 
+void fn_80030DCC(JASSimpleWaveBank* self, s32 index, const JASWaveInfo* info) {
+    JASWaveInfo_copy(&self->mWaveTable[index].mWaveInfo, info);
+    self->mWaveTable[index].mWaveInfo.unk_0x24 = &self->mWaveArc.unk_0x48;
+    self->mWaveTable[index].mHeap = &self->mWaveArc.mHeap;
+}
+
 u8* fn_80030E60(u8* self, u32 index) {
     if (index != 0) {
         return NULL;
@@ -179,6 +185,15 @@ u8* fn_80030E60(u8* self, u32 index) {
         self += 4;
     }
     return self;
+}
+
+void* fn_80030E80(JASWaveHandle* self) {
+    u8* base = self->mHeap->mBase;
+
+    if (base == NULL) {
+        return NULL;
+    }
+    return base + self->mWaveInfo.mOffsetStart;
 }
 
 UnkStruct_80030EA4* fn_80030EA4(UnkStruct_80030EA4* self) {

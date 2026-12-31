@@ -56,3 +56,27 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_80204DAC(UnkActor_80204DAC* self) {
+    s32 player;
+
+    if (self->unk_0x248 == 3) {
+        if (self->unk_0x0C4) {
+            self->mDirection = fn_80230CFC(self->mPlayer);
+            self->unk_0x33C = fn_801F6874(self->mDirection);
+            Vec3f_copy(&self->mPos, fn_8023E7B0(self->mPlayer));
+            Vec3f_set(&self->unk_0x03C, lbl_8053F860, lbl_8053F860, lbl_8053F860);
+            if (self->unk_0x004 != fn_8023DE58(self->mPlayer)) {
+                self->unk_0x004 = fn_8023DE58(self->mPlayer);
+                self->unk_0x2A8 = 0;
+                player = self->mPlayer;
+                if (fn_8022F514(player)) {
+                    player = fn_8022F3DC(player);
+                }
+                Vec3f_copy(&self->unk_0x32C, fn_8023E724(player));
+            }
+        }
+    } else if (!(self->unk_0x230 & 7)) {
+        fn_801CE32C(self);
+    }
+}

@@ -335,6 +335,22 @@ void fn_8008EEA4(JUTProcBar* self) {
     fn_800906EC(self);
 }
 
+JUTResFont* dtor_80090E64(JUTResFont* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804994C0;
+        if (self->mValid) {
+            fn_80090EF0(self);
+            fn_80090F14(self);
+            fn_8008CC6C(self);
+        }
+        JUTFont_destroy(self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80090EF0(JUTResFont* self) {
     fn_800845A4(self->mpMemBlocks);
 }

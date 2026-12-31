@@ -310,6 +310,22 @@ JASTrack* fn_80036188(JASTrack* track) {
     return track;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JASTrack* fn_8003626C(JASTrack* track, s16 shouldDelete) {
+    if (track != NULL) {
+        for (int i = 1; i < 4; i++) {
+            freeChannelMgr(track->mChannelMgrs[i]);
+        }
+        if (shouldDelete > 0) {
+            freeTrack(track);
+        }
+    }
+    return track;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void fn_80036750(JASTrack* track) {
     s32 i;
 

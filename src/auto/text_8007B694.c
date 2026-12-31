@@ -101,6 +101,7 @@ s32 fn_80048784(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCa
 s32 fn_8007EC48(JKRDvdFile* self);
 void fn_8007EC9C(s32 result, DVDFileInfo* fileInfo);
 
+JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete); // JKRDisposer's destructor
 void dtor_80084580(void* ptr);
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);
 JKRHeap* fn_80083B50(void* ptr);

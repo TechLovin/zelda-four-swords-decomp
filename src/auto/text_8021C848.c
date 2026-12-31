@@ -26,6 +26,40 @@ static const s32 lbl_8046A6B4[4][7] = {
 };
 static const s32 lbl_8046A724[4][2] = { { 0xF1, 0x3C }, { 0xF9, 0x3D }, { 0x101, 0x3E }, { 0x109, 0x3F } };
 
+static inline s32 getFrameCount(const UnkStruct_8021CBA0* self) {
+    s32 count = 0;
+
+    switch (self->unk_0x00) {
+    case 0:
+        count = 1;
+        break;
+    case 1:
+        count = 7;
+        break;
+    case 2:
+        count = 2;
+        break;
+    }
+    return count;
+}
+
+static inline const s32* getFrameDurations(const UnkStruct_8021CBA0* self) {
+    const s32* durations = NULL;
+
+    switch (self->unk_0x00) {
+    case 0:
+        durations = lbl_8053FD20;
+        break;
+    case 1:
+        durations = lbl_8046A688;
+        break;
+    case 2:
+        durations = lbl_8053FD24;
+        break;
+    }
+    return durations;
+}
+
 static inline s32 getFrameValue(const UnkStruct_8021CBA0* self) {
     s32 value = 0;
 

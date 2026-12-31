@@ -27,3 +27,11 @@ extern const char lbl_80474C10[]; /* "fune.bti" */
 
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 void fn_802F745C(void* arg0, UnkVec3_80362B14* pos, void* timg, void* arg3); /* draws a texture at pos */
+
+void fn_80362B14(UnkStruct_80362B14* self) {
+    void* timg = fn_804032E8('TIMG', lbl_80474C10);
+
+    if (self->unk_0x04 < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, timg, NULL);
+    }
+}

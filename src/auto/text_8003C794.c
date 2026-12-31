@@ -27,6 +27,20 @@ s32 fn_8003CBC0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+extern void* lbl_80495518[];
+void* fn_80027654(void* self, s16 flag);
+void dtor_80084580(void* ptr);
+void* fn_8003D200(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80495518;
+        fn_80027654(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8003D260(void) {
 
 }

@@ -162,6 +162,8 @@ s32 fn_8006A258(s32 n) {
     return (sign ^ n) - sign;
 }
 
+#pragma push
+#pragma defer_codegen on
 s32 __flush_buffer(FILE* file, u32* bytes_flushed) {
     u32 buffer_len;
     s32 ioresult;
@@ -181,7 +183,7 @@ s32 __flush_buffer(FILE* file, u32* bytes_flushed) {
     __prep_buffer(file);
     return 0;
 }
-
+#pragma pop
 void __prep_buffer(FILE* file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
@@ -430,6 +432,44 @@ void fn_800747F4(s32 chan, u32 command) {
 
 void fn_80074808(void) {
     __SIRegs[14] = 0x80000000;
+}
+
+u32 SISetXY(u32 x, u32 y) {
+    u32 poll;
+    BOOL enabled;
+
+    poll = x << 16;
+    poll |= y << 8;
+
+    enabled = OSDisableInterrupts();
+    Si_80498424.poll &= ~0x03FFFF00;
+    Si_80498424.poll |= poll;
+    poll = Si_80498424.poll;
+    __SIRegs[12] = poll;
+    OSRestoreInterrupts(enabled);
+    return poll;
+}
+
+u32 fn_80074884(u32 poll) {
+    BOOL enabled;
+    u32 en;
+
+    if (poll == 0) {
+        return Si_80498424.poll;
+    }
+
+    enabled = OSDisableInterrupts();
+    poll >>= 24;
+    en = (poll >> 4) & 0xF;
+    Si_80498424.poll &= ~en;
+    poll &= en | 0x03FFFFF0;
+    poll &= ~0x03FFFF00;
+    Si_80498424.poll |= poll;
+    poll = Si_80498424.poll;
+    fn_80074808();
+    __SIRegs[12] = poll;
+    OSRestoreInterrupts(enabled);
+    return poll;
 }
 
 void fn_80077124(void) {

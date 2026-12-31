@@ -215,6 +215,7 @@ extern s32 OSDisableScheduler(void);
 extern s32 OSEnableScheduler(void);
 extern s32 Reschedule_8053A490;
 extern void OSInitThreadQueue(OSThreadQueue* queue);
+extern void OSClearStack(u8 val);
 extern void fn_80043568(OSMutex* mutex);       // OSLockMutex
 extern OSThread* fn_80045214(void);            // OSGetCurrentThread
 extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
@@ -10652,22 +10653,21 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
                     *replyBufferId = fn_80061A3C();
                 } while (*replyBufferId == -1 && (!readErr || ++counter < 79999980));
 
-                if (*replyBufferId == -1) {
-                    break;
-                }
+                if (*replyBufferId != -1) {
+                    badReply = FALSE;
+                    replyBuffer = TRKGetBuffer(*replyBufferId);
+                    fn_80061684(replyBuffer, 0);
+                    fn_80062D44(replyBuffer->data, replyBuffer->length);
+                    msgCommand = replyBuffer->data[4];
+                    MWTRACE(1, "msg_command : 0x%02x hdr->cmdID 0x%02x\n", msgCommand, msgCommand);
 
-                badReply = FALSE;
-                replyBuffer = TRKGetBuffer(*replyBufferId);
-                fn_80061684(replyBuffer, 0);
-                fn_80062D44(replyBuffer->data, replyBuffer->length);
-                msgCommand = replyBuffer->data[4];
-                MWTRACE(1, "msg_command : 0x%02x hdr->cmdID 0x%02x\n", msgCommand, msgCommand);
-
-                if (msgCommand >= DSMSG_ReplyACK) {
-                    break;
+                    if (msgCommand < DSMSG_ReplyACK) {
+                        fn_8006198C(*replyBufferId);
+                        *replyBufferId = -1;
+                        continue;
+                    }
                 }
-                fn_8006198C(*replyBufferId);
-                *replyBufferId = -1;
+                break;
             }
 
             if (*replyBufferId != -1) {

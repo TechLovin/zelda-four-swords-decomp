@@ -1,6 +1,41 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkStruct_804316EC UnkStruct_804316EC;
+
+/* JUtility::TColor */
+typedef struct JUTColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} JUTColor;
+
+typedef struct J2DWindow J2DWindow;
+
+typedef struct UnkStruct_804522C8 {
+    /* 0x00 */ u8 unk_0x00[0xFA];
+    /* 0xFA */ s16 unk_0xFA;
+} UnkStruct_804522C8;
+
+typedef struct UnkStruct_80453848 {
+    /* 0x00 */ u8 unk_0x00[0xD0];
+    /* 0xD0 */ s32 unk_0xD0;
+    /* 0xD4 */ u8 unk_0xD4[0xDC - 0xD4];
+    /* 0xDC */ s32 unk_0xDC;
+    /* 0xE0 */ u8 unk_0xE0[0xF4 - 0xE0];
+    /* 0xF4 */ u32 unk_0xF4;
+} UnkStruct_80453848;
+
+extern UnkStruct_804316EC* lbl_8053AEC0;
+
+void fn_804316EC(UnkStruct_804316EC*);
+/* J2DWindow::setContentsColor */
+void fn_800A0CE4(J2DWindow* self, JUTColor color0, JUTColor color1, JUTColor color2, JUTColor color3);
+
 typedef struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ s32 unk_0x10;

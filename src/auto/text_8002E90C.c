@@ -182,6 +182,18 @@ extern "C" void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap) {
     self->mWaveTableSize = count;
 }
 
+extern "C" JASWaveGroup* fn_8002EC34(JASWaveGroup* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = (JASWaveGroupVtable*)lbl_804919F8;
+        fn_80066F08(self->unk_0x78, (void*)fn_8002ECA8);
+        fn_80030FD0(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     if (self != NULL) {
         if (self != NULL) {

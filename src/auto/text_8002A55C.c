@@ -65,3 +65,30 @@ void fn_8002A640(JASAudioReseter* self) {
 s32 fn_8002A664(JASAudioReseter* self) {
     return self->mIsDone;
 }
+
+s32 fn_8002A66C(void* data) {
+    JASAudioReseter* self = (JASAudioReseter*)data;
+    JASDSPChannel* channel;
+    u32 fadeCount;
+    u32 i;
+
+    if (self->mFadeCount == 0) {
+        for (i = 0; i < 64; i++) {
+            channel = fn_8002CD70(i);
+            if ((u8)channel->mStatus == 0) {
+                fn_8002C5A8(channel);
+            }
+        }
+        if (self->mStopThread) {
+            fn_8002A7F0(lbl_8053A2A8);
+        }
+        self->mIsDone = 1;
+        return -1;
+    }
+
+    self->mFadeCount--;
+    fadeCount = self->mFadeCount;
+    fn_8002C308(fn_8002C330() * fadeCount / (fadeCount + 1));
+    return 0;
+}
+

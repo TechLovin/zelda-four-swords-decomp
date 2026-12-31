@@ -843,6 +843,11 @@ typedef struct GXTlutRegion {
     /* 0x00 */ u32 dummy[4];
 } GXTlutRegion; // size 0x10
 
+typedef GXTexRegion* (*GXTexRegionCallback)(GXTexObj* obj, s32 id);
+typedef GXTlutRegion* (*GXTlutRegionCallback)(u32 idx);
+
+extern void __GXFlushTextureState(void);
+
 typedef struct GXData {
     /* 0x000 */ u16 unk_0x000;
     /* 0x002 */ u16 bpSent;
@@ -4275,6 +4280,39 @@ u32 fn_8004F6C8(void) {
     return __AIRegs[0] & 1;
 }
 
+void fn_8004F6D8(u32 rate) {
+    u32 state;
+    u32 sampleRate;
+    u8 volLeft;
+    u8 volRight;
+    BOOL enabled;
+
+    if (rate == fn_8004F7B8()) {
+        return;
+    }
+
+    __AIRegs[0] &= ~0x40;
+    if (rate == 0) {
+        volLeft = fn_8004F8CC();
+        volRight = fn_8004F8F8();
+        state = __AIRegs[0] & 1;
+        sampleRate = fn_8004F8A0();
+        fn_8004F8B0(0);
+        fn_8004F8DC(0);
+
+        enabled = OSDisableInterrupts();
+        fn_8004FBF4();
+        __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
+        __AIRegs[0] = (__AIRegs[0] & ~2) | (sampleRate << 1);
+        __AIRegs[0] = (__AIRegs[0] & ~1) | state;
+        __AIRegs[0] |= 0x40;
+        OSRestoreInterrupts(enabled);
+
+        fn_8004F8B0(volLeft);
+        fn_8004F8DC(volRight);
+    }
+}
+
 u32 fn_8004F7B8(void) {
     return ((__AIRegs[0] >> 6) & 1) ^ 1;
 }
@@ -4313,6 +4351,10 @@ void fn_8004F7CC(u32 rate) {
 
 u32 fn_8004F8A0(void) {
     return (__AIRegs[0] >> 1) & 1;
+}
+
+void fn_8004F8B0(u8 volume) {
+    __AIRegs[1] = (__AIRegs[1] & ~0xFF) | (volume & 0xFF);
 }
 
 u8 fn_8004F8CC(void) {
@@ -5292,6 +5334,45 @@ void fn_8005BE5C(void) {
 
 void fn_8005BE80(s32 func, u8 threshold) {
     GX_SET_PE_REG(3, (func << 8) | threshold);
+}
+
+void fn_8005BE94(s32 mode) {
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 2, 0, mode);
+    SET_REG_FIELD(reg, 1, 2, 1);
+    GX_SET_PE_REG(4, reg);
+}
+
+void fn_8005BEB4(u8 updateEnable) {
+    u32 reg = GX_GET_PE_REG(1);
+
+    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    GX_SET_PE_REG(1, reg);
+}
+
+void fn_8005BF30(u8 updateEnable) {
+    u32 reg;
+
+    reg = GX_GET_PE_REG(1);
+    SET_REG_FIELD(reg, 1, 3, updateEnable);
+    GX_SET_PE_REG(1, reg);
+}
+
+void fn_8005BF48(u8 enable, u8 alpha) {
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 8, 0, alpha);
+    SET_REG_FIELD(reg, 1, 8, enable);
+    GX_SET_PE_REG(2, reg);
+}
+
+void fn_8005BF6C(u8 dither) {
+    u32 reg;
+
+    reg = GX_GET_PE_REG(1);
+    SET_REG_FIELD(reg, 1, 2, dither);
+    GX_SET_PE_REG(1, reg);
 }
 
 void fn_8005D0FC(void) {

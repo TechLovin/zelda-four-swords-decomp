@@ -109,7 +109,8 @@ typedef struct JPABaseEmitter {
     /* 0x0E8 */ JPAResource* mResource;
     /* 0x0EC */ void* mEmitterCallBack;
     /* 0x0F0 */ void* mParticleCallBack;
-    /* 0x0F4 */ u8 unk_0xF4[0xC];
+    /* 0x0F4 */ u32 mStatus;
+    /* 0x0F8 */ u8 unk_0xF8[0x8];
     /* 0x100 */ u32 mTick;
     /* 0x104 */ u8 unk_0x104[0x4];
     /* 0x108 */ GXColor mPrmClr;

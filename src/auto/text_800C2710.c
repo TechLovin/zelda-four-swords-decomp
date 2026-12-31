@@ -708,6 +708,9 @@ typedef struct J3DTexGenBlockBasic {
     /* 0x5C */ J3DNBTScale mNBTScale;
 } J3DTexGenBlockBasic; /* size = 0x6C */
 
+void fn_800BFFEC(u32 texGenNum, const J3DTexCoord* texCoords); /* loadTexGen */
+void fn_800C051C(void* texMtx, u32 idx);                       /* J3DTexMtx::load */
+
 #pragma cplusplus on
 typedef struct J3DIndTexOrderInfo {
     /* 0x0 */ u8 mCoord;

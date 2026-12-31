@@ -79,7 +79,7 @@ typedef struct JUTGamePad {
 JKRDisposer* fn_8007E6F4(JKRDisposer* self);               /* JKRDisposer::JKRDisposer */
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);   /* JSUPtrLink::JSUPtrLink */
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);        /* JSUPtrList::append */
-void fn_8008D0D4(void);                                    /* JUTGamePad::initList */
+void fn_8008D0D4();                                        /* JUTGamePad::initList */
 void fn_8008D148(JUTGamePad* self);                        /* JUTGamePad::clearForReset */
 void fn_8008D538(JUTGamePad* self);                        /* JUTGamePad::update */
 void fn_8008D910(CButton* self);                           /* JUTGamePad::CButton::clear */
@@ -159,7 +159,7 @@ extern "C" int fn_8008CF28(const JUTFont* self) {
 #pragma cplusplus reset
 
 /* JUTGamePad::JUTGamePad */
-JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
+JUTGamePad* fn_8008CF54(JUTGamePad* self, s16 port) {
     fn_8007E6F4(&self->mDisposer);
     self->mDisposer.vtbl = lbl_80499490;
     fn_8008D910(&self->mButton);

@@ -26,4 +26,12 @@ extern void* lbl_8053ADF4;
 
 static OSThread sThread;                                    // lbl_80528980
 static u8 sStack[0x1000] __attribute__((aligned(32)));      // lbl_80528980 + 0x320
-static UnkThreadParam_80401FEC sParam;                      // lbl_80529CA0
+static UnkThreadParam_80401FEC sParam;
+UnkThreadParam_80401FEC lbl_80529CA0;
+
+void fn_80401FEC(s32 priority, void* arg1, void* arg2) {
+    lbl_8053ADF0 = arg1;
+    lbl_8053ADF4 = arg2;
+    fn_8004581C(&sThread, fn_80402054, &sParam, sStack + sizeof(sStack), sizeof(sStack), priority, 1);
+    fn_80045D44(&sThread);
+}

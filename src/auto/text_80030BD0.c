@@ -54,7 +54,15 @@ typedef struct JASWaveArc {
     /* 0x5C */ u8 mMutex[0x18];
 } JASWaveArc;
 
+extern s32 lbl_80539BD8[2];
+
+#pragma cplusplus on
 typedef struct JASWaveInfo {
+    JASWaveInfo() {
+        mBaseKey = 60;
+        unk_0x24 = lbl_80539BD8;
+    }
+
     /* 0x00 */ u8 unk_0x00;
     /* 0x01 */ u8 mBaseKey;
     /* 0x04 */ f32 unk_0x04;
@@ -68,6 +76,7 @@ typedef struct JASWaveInfo {
     /* 0x22 */ s16 unk_0x22;
     /* 0x24 */ s32* unk_0x24;
 } JASWaveInfo; // size 0x28
+#pragma cplusplus reset
 
 typedef struct JASWaveHandle {
     /* 0x00 */ void* vtable;

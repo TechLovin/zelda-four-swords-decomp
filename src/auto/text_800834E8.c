@@ -113,7 +113,16 @@ void fn_8008393C(JKRHeap* heap, void* ptr);
 JKRHeap* fn_80083B50(void* ptr); /* JKRHeap::findFromRoot */
 
 extern JKRHeap* lbl_8053A8B0; /* sRootHeap */
+extern void (*lbl_8053A8B4)(void* heap, u32 size, int alignment); /* mErrorHandler */
+extern u8 lbl_80539D80;       /* sDefaultFillFlag */
+extern u8 lbl_8053A8B8;       /* sDefaultFillCheckFlag */
+extern u8 lbl_80498E98[];     /* JKRHeap's vtable */
 
+void* fn_8007E6F4(void* self);                         /* JKRDisposer::JKRDisposer */
+void fn_80043530(void* mutex);                         /* OSInitMutex */
+JKRHeap* fn_8008381C(JKRHeap* self);                   /* JKRHeap::becomeSystemHeap */
+JKRHeap* fn_8008382C(JKRHeap* self);                   /* JKRHeap::becomeCurrentHeap */
+void fn_80084338(void* heap, u32 size, int alignment); /* JKRDefaultMemoryErrorRoutine */
 void dtor_80084580(void* ptr);                          /* operator delete */
 JKRHeap* fn_80083BB0(JKRHeap* self, void* ptr);         /* JKRHeap::find */
 JKRHeap* fn_80083EA0(JKRHeap* self, void* ptr);         /* JKRHeap::findAllHeap */

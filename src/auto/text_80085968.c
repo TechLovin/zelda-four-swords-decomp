@@ -613,6 +613,10 @@ void fn_800890B0(const char* format, ...) {
     va_end(args);
 }
 
+void fn_8008918C(const char* message) {
+    fn_80088FA8(lbl_8053B7D0, message);
+}
+
 JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
     if (lbl_8053A8F0 == NULL) {
         JUTDbPrint* debugPrint;

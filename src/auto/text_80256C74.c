@@ -24,6 +24,34 @@ u8 fn_802413F0(UnkPlayer* player);
 u8 fn_80249068(UnkPlayer* player);
 u8 fn_80270A8C(UnkPlayer* player);
 
+static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
+    UnkBox box;
+    u8 result;
+
+    box.left = a->left;
+    box.top = a->top;
+    box.right = a->right;
+    box.bottom = a->bottom;
+
+    if (box.left <= b->left) {
+        box.left = b->left;
+    }
+    if (box.top <= b->top) {
+        box.top = b->top;
+    }
+    if (box.right >= b->right) {
+        box.right = b->right;
+    }
+    if (box.bottom >= b->bottom) {
+        box.bottom = b->bottom;
+    }
+    result = FALSE;
+    if (box.right >= box.left && box.bottom >= box.top) {
+        result = TRUE;
+    }
+    return result;
+}
+
 /* JGeometry::TBox2<f32>::isValid */
 static inline u8 UnkBox_isValid(const UnkBox* box) {
     return box->right >= box->left && box->bottom >= box->top;
@@ -44,4 +72,35 @@ static inline u8 UnkBox_intersect(UnkBox* box, const UnkBox* other) {
         box->bottom = other->bottom;
     }
     return UnkBox_isValid(box);
+}
+
+u8 fn_80256C74(UnkPlayer* player, const UnkBox* box, s32 layer) {
+    UnkBox hitBox;
+
+    if (fn_80249068(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+    if (!fn_80270A8C(player)) {
+        return FALSE;
+    }
+    if (player->unk_0xBA4 == 0) {
+        return FALSE;
+    }
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    hitBox.left = player->unk_0x5DC.left;
+    hitBox.top = player->unk_0x5DC.top;
+    hitBox.right = player->unk_0x5DC.right;
+    hitBox.bottom = player->unk_0x5DC.bottom;
+    if (UnkBox_intersect(&hitBox, box)) {
+        return TRUE;
+    }
+    return FALSE;
 }

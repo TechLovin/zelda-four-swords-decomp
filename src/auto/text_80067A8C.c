@@ -49,3 +49,7 @@ void fn_8007712C(void) {
 
 }
 
+void fn_80077130(void) {
+
+}
+

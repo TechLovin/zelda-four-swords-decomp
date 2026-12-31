@@ -39,8 +39,7 @@ void fn_803B9D54(void* self, const void* src1, u32 size1, const void* src2, u32 
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
 
 static inline void setSlot(UnkStruct_8050EC80* save, const SaveSlot* slots, s32 index) {
-    slots += index;
-    memcpy(&save->mSlots[index], slots, sizeof(SaveSlot));
+    memcpy(&save->mSlots[index], &slots[index], sizeof(SaveSlot));
 }
 
 void fn_803D335C(UnkStruct_803D335C* self) {
@@ -55,7 +54,7 @@ void fn_803D335C(UnkStruct_803D335C* self) {
     fn_803B9D54(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), self->mBuffers, sizeof(self->mBuffers), 0);
     for (i = 0; i < 3; i++) {
         if (i != lbl_8050EC80.mIndex) {
-            memcpy(lbl_8050EC80.mSlots[i].mData, self->mSlots[i].mData, sizeof(SaveSlot));
+            setSlot(&lbl_8050EC80, self->mSlots, i);
         }
     }
     self->unk_0x216C = 0x10;

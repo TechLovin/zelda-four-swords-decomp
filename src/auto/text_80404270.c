@@ -45,10 +45,13 @@ static inline BOOL isIndexFlagSet(s32 index) {
 }
 
 static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+    u32 mask;
+
     if (index < 0 || index > 7) {
         return FALSE;
     }
-    return ((1 << (index * 4 + bit)) & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+    mask = 1 << (index * 4 + bit);
+    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
 }
 
 BOOL fn_80404270(UnkStruct_80404270* self, s32 arg1) {

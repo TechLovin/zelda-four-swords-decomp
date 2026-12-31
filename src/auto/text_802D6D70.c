@@ -386,9 +386,11 @@ u64 fn_802D7AC4(UnkStruct_802D7544* self, s32 arg1) {
 }
 
 u32 fn_802D7B34(UnkStruct_802D7544* self, s32 arg1, s32 arg2) {
-    s32 shift = 60 - arg2 * 4;
-    s32 index = arg1 < 8 ? 0 : arg1 - 7;
+    s32 shift;
+    s32 index;
 
+    index = arg1 < 8 ? 0 : arg1 - 7;
+    shift = 60 - arg2 * 4;
     return (((u64)0xF << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
 }
 
@@ -445,9 +447,49 @@ void fn_802D8050(UnkStruct_802D7544* self, s32 index, u8 set, u8 value) {
         fn_802D7E34(self, index);
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = value;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1 << index) ^ 0xFFFFFFFF;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x178[self->unk_0x18][self->unk_0x14] &= (1 << index) ^ 0xFFFFFFFFLL;
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x328[index] = 0xFF;
     }
+}
+
+const char* fn_802D8128(UnkStruct_802D7544* self, s32 arg1) {
+    if (self->unk_0x14 >= 0 && self->unk_0x14 < 10 && self->unk_0x18 >= 0 && self->unk_0x18 < 10) {
+        const char* name;
+        s32 map;
+
+        if (lbl_8053AAF8->unk_0x7F == 1) {
+            name = lbl_804A9530[self->unk_0x04][self->unk_0x08];
+        } else {
+            name = lbl_80541128;
+        }
+        map = self->unk_0x60[self->unk_0x18][self->unk_0x14];
+        if (map == 0xFF) {
+            map = 0;
+        }
+        fn_8006B334(self->unk_0x1321A, lbl_8046E7E8, name, map / 10, map % 10, arg1 - 7);
+        return self->unk_0x1321A;
+    }
+    return NULL;
+}
+
+const char* fn_802D8228(UnkStruct_802D7544* self, s32 arg1) {
+    if (self->unk_0x14 >= 0 && self->unk_0x14 < 10 && self->unk_0x18 >= 0 && self->unk_0x18 < 10) {
+        const char* name;
+        s32 map;
+
+        if (lbl_8053AAF8->unk_0x7F == 1) {
+            name = lbl_804A9530[self->unk_0x04][self->unk_0x08];
+        } else {
+            name = lbl_80541128;
+        }
+        map = self->unk_0x60[self->unk_0x18][self->unk_0x14];
+        if (map == 0xFF) {
+            map = 0;
+        }
+        fn_8006B334(self->unk_0x131FA, lbl_8046E804, name, map / 10, map % 10, arg1 - 7);
+        return self->unk_0x131FA;
+    }
+    return NULL;
 }
 
 const char* fn_802D9C1C(UnkStruct_802D9FBC* arg0) {
@@ -503,6 +545,29 @@ u8 fn_802DCD0C(void) {
     return lbl_8053AB10->unk_0x24->unk_0x1E8;
 }
 
+u8 fn_802DCD1C(UnkStruct_802D7544* self, s32* direction) {
+    u8 moved = FALSE;
+
+    if (lbl_8053AB10->unk_0x24->unk_0x1E8 == 0) {
+        if (direction[0] > 0) {
+            self->unk_0x14++;
+        } else if (direction[0] < 0) {
+            self->unk_0x14--;
+        } else if (direction[1] > 0) {
+            self->unk_0x18++;
+        } else {
+            self->unk_0x18--;
+        }
+        fn_80231424();
+        fn_801F7E88(fn_801F856C());
+        fn_802D8D50(self, 1);
+        fn_802D8328(self, 0, 0);
+        fn_8030C928(lbl_8053AB10->unk_0x24, self->unk_0xCC);
+        moved = TRUE;
+    }
+    return moved;
+}
+
 void fn_802DCDF4(UnkStruct_802D7544* self) {
     fn_801F7CAC(fn_801F856C());
     fn_801F6204(fn_801F856C(), 0);
@@ -552,6 +617,10 @@ BOOL fn_802DE7CC(void) {
         return TRUE;
     }
     return FALSE;
+}
+
+static inline BOOL isStage(UnkStruct_8053AAF8_04* arg0, s32 arg1, s32 arg2) {
+    return arg0->unk_0x0C->unk_0x04 == arg1 && arg0->unk_0x0C->unk_0x08 == arg2;
 }
 
 BOOL fn_802DE93C(void) {

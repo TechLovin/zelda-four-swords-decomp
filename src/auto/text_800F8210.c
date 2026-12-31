@@ -60,7 +60,6 @@ void fn_800F8210(UnkClass_800F8210* __restrict self, s32 layer, const Vec3f* __r
             break;
     }
     if (layer < 8) {
-        fn_802F601C(lbl_8053AB10->unk_0x20, &self->mPos, 2, 0, strength, lbl_8053BFCC);
+        fn_802F601C(lbl_8053AB10->unk_0x20, &self->mPos, 2, NULL, strength, lbl_8053BFCC);
     }
 }
-#pragma cplusplus reset

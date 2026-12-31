@@ -18,3 +18,12 @@ OSThread* fn_80045214(void);                                                   /
 JKRThread* fn_800855CC(JKRThread* self, OSThread* thread, s32 messageCount);   // JKRThread's constructor
 JKRThread* fn_80085674(JKRThread* self, s16 shouldDelete);                     // JKRThread's destructor
 void fn_803B9F40(void* self);                                                  // the memory card thread's loop
+
+s32 fn_803BAA64(void) {
+    JKRThread thread;
+
+    fn_800855CC(&thread, fn_80045214(), 0);
+    fn_80085674(&thread, -1);
+    fn_803B9F40(lbl_8051C1A0);
+    return 0;
+}

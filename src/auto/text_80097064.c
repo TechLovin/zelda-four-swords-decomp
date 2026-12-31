@@ -609,7 +609,9 @@ public:
         }
     }
 
-    /* 0x0DC */ u8 unk_0x0DC[0x148 - 0x0DC];
+    /* 0x0DC */ u8 unk_0x0DC[0x114 - 0x0DC];
+    /* 0x114 */ TBox2 mContentsBounds;
+    /* 0x124 */ u8 unk_0x124[0x148 - 0x124];
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
     /* 0x158 */ u8 unk_0x158[0x8];
     /* 0x160 */ J2DMaterial* mContentsMaterial;

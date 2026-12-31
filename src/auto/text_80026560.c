@@ -296,6 +296,50 @@ void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JA
     }
 }
 
+bool fn_800266C0(JAIStream* self) {
+    switch (self->mPhase) {
+        case 0: {
+            u32 size;
+            self->mAram = self->mStreamMgr->mStreamAramMgr->newStreamAram(&size);
+            if (self->mAram != 0) {
+                fn_80031A80(&self->mAramStream, self->mAram, size, fn_80026560, self);
+                self->mPhase = 1;
+                self->mSound.unk_0x14 = 0;
+            } else {
+                fn_8002585C(&self->mSound);
+            }
+            break;
+        }
+        case 1:
+            if (self->mSound.mAudible != 0) {
+                JASSoundParams* params = self->mSound.mAudible->getOuterParams(0);
+                self->mAramStream.setPitch(params->mPitch);
+                self->mAramStream.setVolume(params->mVolume);
+                self->mAramStream.setPan(params->mPan);
+                self->mAramStream.setFxMix(params->mFxMix);
+                self->mAramStream.setDolby(params->mDolby);
+            }
+            self->mPrepared = FALSE;
+            if (fn_80031B74(&self->mAramStream, self->mEntry, -1)) {
+                self->mPhase = 2;
+            }
+            break;
+        case 2:
+            if (self->mPrepared) {
+                self->mPrepared = FALSE;
+                self->mPhase = 3;
+            } else {
+                fn_8002585C(&self->mSound);
+            }
+            break;
+        case 3:
+            return true;
+        case 4:
+            break;
+    }
+    return false;
+}
+
 #pragma use_lmw_stmw on
 bool fn_80026B5C(JAIStream* self) {
     if (self->mFinished) {

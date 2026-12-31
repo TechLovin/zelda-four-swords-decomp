@@ -930,6 +930,12 @@ public:
 
 void fn_800E4910(J3DFog* dst, const J3DFog* src);             /* J3DFog::operator= */
 
+extern const J3DFog lbl_80463510; /* j3dDefaultFogInfo */
+
+static inline void J3DFog_setFogInfo(J3DFog* fog, J3DFog info) {
+    fn_800E4910(fog, &info);
+}
+
 typedef struct JUTNameTab {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xC];
@@ -4623,6 +4629,36 @@ extern "C" void* fn_800CFB9C(J3DAnmKeyLoader* self, const JUTDataFileHeader* fil
         block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
     return self->mAnm;
+}
+
+extern "C" void fn_800CFCC4(J3DAnmKeyLoader* self, J3DAnmBase* anm, const JUTDataFileHeader* file) {
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+    u32 blockNum = file->mBlockNum;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+        case 'ANK1':
+            fn_800CFE2C(self, (J3DAnmTransformKey*)anm, (const J3DAnmTransformKeyData*)block);
+            break;
+        case 'PAK1':
+            fn_800D00F0(self, (J3DAnmColorKey*)anm, (const J3DAnmColorKeyData*)block);
+            break;
+        case 'CLK1':
+            fn_800D0204(self, (J3DAnmClusterKey*)anm, (const J3DAnmClusterKeyData*)block);
+            break;
+        case 'TTK1':
+            fn_800CFEF0(self, (J3DAnmTextureSRTKey*)anm, (const J3DAnmTextureSRTKeyData*)block);
+            break;
+        case 'TRK1':
+            fn_800D0298((J3DAnmTevRegKeyLoader*)self, (J3DAnmTevRegKey*)anm, (const J3DAnmTevRegKeyData*)block);
+            break;
+        case 'VCK1':
+            fn_800D044C((J3DAnmVtxColorKeyLoader*)self, (J3DAnmVtxColorKey*)anm, (const J3DAnmVtxColorData*)block);
+            break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
 }
 
 extern "C" void fn_800CFE04(J3DAnmTransformKeyLoader* self, const J3DAnmTransformKeyData* data) {

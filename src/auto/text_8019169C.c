@@ -51,3 +51,43 @@ typedef struct UnkStruct_8019169C {
 
 extern const f32 lbl_8053E218; // -1.0f
 
+void fn_8019169C(UnkStruct_8019169C* self) {
+    self->unk_0x008[0].unk_0x5C = 0;
+    self->unk_0x008[0].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[0].unk_0x50 = 0;
+    self->unk_0x008[1].unk_0x5C = 0;
+    self->unk_0x008[1].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[1].unk_0x50 = 0;
+    self->unk_0x008[2].unk_0x5C = 0;
+    self->unk_0x008[2].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[2].unk_0x50 = 0;
+    self->unk_0x008[3].unk_0x5C = 0;
+    self->unk_0x008[3].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[3].unk_0x50 = 0;
+    self->unk_0x008[4].unk_0x5C = 0;
+    self->unk_0x008[4].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[4].unk_0x50 = 0;
+    self->unk_0x008[5].unk_0x5C = 0;
+    self->unk_0x008[5].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[5].unk_0x50 = 0;
+    self->unk_0x008[6].unk_0x5C = 0;
+    self->unk_0x008[6].unk_0x48 = lbl_8053E218;
+    self->unk_0x008[6].unk_0x50 = 0;
+    self->unk_0x2A8[0].unk_0x18 = 0;
+    self->unk_0x2A8[1].unk_0x18 = 0;
+    self->unk_0x2E0[0].unk_0x1C = 0;
+    self->unk_0x2E0[1].unk_0x1C = 0;
+    self->unk_0x2E0[2].unk_0x1C = 0;
+    self->unk_0x2E0[2].unk_0x18 = 0;
+    self->unk_0x4A8 = 0;
+    self->unk_0x5EC = 0;
+    self->unk_0x618 = 0;
+    self->unk_0x79C = 0;
+    self->unk_0x7A8 = 0;
+    self->unk_0x7A4 = 300;
+    self->unk_0x7A0 = 0;
+    self->unk_0x7C0 = 0;
+    self->unk_0x7BC = 0;
+    self->unk_0x7EC = 0;
+    self->unk_0x004 = 0;
+}

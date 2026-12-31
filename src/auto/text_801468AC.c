@@ -51,6 +51,10 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+static inline void setState(UnkActor_801468AC* self, s32 state) {
+    self->unk_0x230 = state;
+}
+
 UnkScene* fn_802D6A9C(void);
 
 void fn_801468AC(UnkActor_801468AC* self) {

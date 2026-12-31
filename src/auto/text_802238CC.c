@@ -49,7 +49,7 @@ static inline void hitTile(f32 x, f32 y, s32 layer) {
 
     pos.x = x;
     pos.y = y;
-    pos.z = 0.0f;
+    pos.z = lbl_8053FF1C;
     fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
 }
 
@@ -68,7 +68,7 @@ void fn_802238CC(UnkActor* self) {
             case 0: {
                 f32 y, x;
                 x = lbl_8053FF18;
-                y = lbl_8053FF1C;
+                y = 0.0f;
                 x0 += x;
                 y0 += y;
                 x1 += x;
@@ -78,7 +78,7 @@ void fn_802238CC(UnkActor* self) {
             case 1: {
                 f32 y, x;
                 x = lbl_8053FF20;
-                y = lbl_8053FF1C;
+                y = 0.0f;
                 x0 += x;
                 y0 += y;
                 x1 += x;
@@ -87,7 +87,7 @@ void fn_802238CC(UnkActor* self) {
             }
             case 2: {
                 f32 y, x;
-                x = lbl_8053FF1C;
+                x = 0.0f;
                 y = lbl_8053FF18;
                 x0 += x;
                 y0 += y;
@@ -97,7 +97,7 @@ void fn_802238CC(UnkActor* self) {
             }
             case 3: {
                 f32 y, x;
-                x = lbl_8053FF1C;
+                x = 0.0f;
                 y = lbl_8053FF20;
                 x0 += x;
                 y0 += y;
@@ -108,14 +108,14 @@ void fn_802238CC(UnkActor* self) {
         }
     }
 
-    if (x1 - x0 > lbl_8053FF1C && y1 - y0 > lbl_8053FF1C) {
+    if (x1 - x0 > 0.0f && y1 - y0 > 0.0f) {
         x0 += self->mPos.x;
         y0 += self->mPos.y;
         x1 += self->mPos.x;
         y1 += self->mPos.y;
-        hitTileAt(self, x0, y0);
-        hitTileAt(self, x1, y0);
-        hitTileAt(self, x1, y1);
-        hitTileAt(self, x0, y1);
+        hitTile(x0, y0, self->mLayer);
+        hitTile(x1, y0, self->mLayer);
+        hitTile(x1, y1, self->mLayer);
+        hitTile(x0, y1, self->mLayer);
     }
 }

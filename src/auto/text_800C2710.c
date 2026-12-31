@@ -5793,6 +5793,16 @@ JSUIosBase* fn_800DF280(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DF2EC(J3DColorBlockLightOff* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mMatColor[idx] = *color;
+}
+
+extern "C" void fn_800DF318(J3DColorBlockLightOff* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mMatColor[idx] = *color;
+}
+#pragma cplusplus reset
+
 struct J3DGXColor* fn_800DF344(J3DColorBlockLightOff* block, u32 idx) {
     return &block->mMatColor[idx];
 }

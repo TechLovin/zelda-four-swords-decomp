@@ -468,6 +468,21 @@ BOOL fn_80428A28(void) {
     return FALSE;
 }
 
+void fn_80428A88(void) {
+    OSMessage textureSet;
+
+    fn_8005BDDC();
+    if (lbl_8053AE88) {
+        while (TRUE) {
+            textureSet = fn_80429850();
+            if (textureSet == NULL) {
+                break;
+            }
+            fn_8042E2EC(textureSet);
+        }
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {

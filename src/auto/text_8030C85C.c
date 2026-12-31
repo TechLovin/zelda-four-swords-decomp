@@ -48,3 +48,22 @@ static inline void clearPlayerFlag(int i) {
         state->unk_0x2360[i] = 0;
     }
 }
+
+void fn_8030C85C(UnkStruct_8030C85C* self) {
+    int i;
+
+    self->unk_0x1E8 = 0;
+
+    for (i = 0; i < 4; i++) {
+        clearPlayerFlag(i);
+    }
+
+    fn_802DCDF4(fn_802D6A9C());
+
+    self->unk_0x154 = self->unk_0x190;
+    self->unk_0x158 = self->unk_0x194;
+    self->unk_0x15C = self->unk_0x198;
+    self->unk_0x160 = self->unk_0x19C;
+    self->unk_0x1B4 = self->unk_0x1B8 = lbl_805416C8;
+    self->unk_0x1BC = self->unk_0x1C0 = lbl_805416C8;
+}

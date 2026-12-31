@@ -514,9 +514,12 @@ typedef struct J2DPictureEx {
     /* 0x122 */ u8 unk_0x122[0x124 - 0x122];
     /* 0x124 */ f32 mBlendColorRatio[4];
     /* 0x134 */ f32 mBlendAlphaRatio[4];
-    /* 0x144 */ u8 unk_0x144[0x168 - 0x144];
+    /* 0x144 */ u8 unk_0x144[0x150 - 0x144];
+    /* 0x150 */ J2DGXColor mCornerColor[4];
+    /* 0x160 */ u8 unk_0x160[0x168 - 0x160];
     /* 0x168 */ J2DMaterial* mMaterial;
-    /* 0x16C */ u8 unk_0x16C[4];
+    /* 0x16C */ u16 mAnmVisibilityIndex;
+    /* 0x16E */ u8 unk_0x16E[2];
     /* 0x170 */ u16 mVtxColorIndex[4];
     /* 0x178 */ f32 mBlendColorRatioEx[4]; // textures 4-7
     /* 0x188 */ f32 mBlendAlphaRatioEx[4]; // textures 4-7
@@ -4177,11 +4180,7 @@ extern "C" const ResTIMG* fn_800B49E0(J2DPictureEx* self, const ResTIMG* img, u8
     }
 
     u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
-    u8 textureMax = 8;
-    if (stageNum <= 8) {
-        textureMax = stageNum;
-    }
-    if (index >= textureMax) {
+    if (index >= (u8)(stageNum <= 8 ? stageNum : 8)) {
         return 0;
     }
 

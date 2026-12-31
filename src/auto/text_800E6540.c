@@ -884,6 +884,15 @@ static inline void JPABaseShape_getEnvClr(const JPABaseShape* self, s16 idx, GXC
     GXColor_copy(dst, &self->mEnvClrAnmTbl[idx]);
 }
 
+/* 1: the texture is mirrored or repeated once more in this direction */
+static inline u32 JPABaseShape_getTilingS(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 25) & 1;
+}
+
+static inline u32 JPABaseShape_getTilingT(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 26) & 1;
+}
+
 static inline u32 JPABaseShape_getTexIdx(const JPABaseShape* self) {
     return self->mData->mTexIdx;
 }

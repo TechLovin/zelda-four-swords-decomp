@@ -746,7 +746,8 @@ typedef struct GXData {
     /* 0x000 */ u8 unk_0x000[0x8];
     /* 0x008 */ u32 cpEnable;
     /* 0x00C */ u32 cpStatus;
-    /* 0x010 */ u8 unk_0x010[0x1F8];
+    /* 0x010 */ u32 cpClr;
+    /* 0x014 */ u8 unk_0x014[0x1F4];
     /* 0x208 */ GXTexRegion TexRegions0[8];
     /* 0x288 */ GXTexRegion TexRegions1[8];
     /* 0x308 */ GXTexRegion TexRegions2[8];

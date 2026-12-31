@@ -218,14 +218,13 @@ void fn_80022B7C(JAISeqMgr* self) {
     }
 }
 
-void fn_80022C24(JAISeqMgr* self, u8 paused) {
-    JSUPtrLink* link;
-
-    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+#pragma cplusplus on
+extern "C" void fn_80022C24(JAISeqMgr* self, bool paused) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         ((JAISeq*)link->mObject)->mSound.mPaused = paused;
     }
 }
-
+#pragma cplusplus reset
 JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance) {
     if (setInstance) {
         lbl_8053A29C = self;

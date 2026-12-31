@@ -52,27 +52,6 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     return result;
 }
 
-/* JGeometry::TBox2<f32>::isValid */
-static inline u8 UnkBox_isValid(const UnkBox* box) {
-    return box->right >= box->left && box->bottom >= box->top;
-}
-
-/* JGeometry::TBox2<f32>::intersect */
-static inline u8 UnkBox_intersect(UnkBox* box, const UnkBox* other) {
-    if (box->left <= other->left) {
-        box->left = other->left;
-    }
-    if (box->top <= other->top) {
-        box->top = other->top;
-    }
-    if (box->right >= other->right) {
-        box->right = other->right;
-    }
-    if (box->bottom >= other->bottom) {
-        box->bottom = other->bottom;
-    }
-    return UnkBox_isValid(box);
-}
 
 u8 fn_80256C74(UnkPlayer* player, const UnkBox* box, s32 layer) {
     if (fn_80249068(player)) {

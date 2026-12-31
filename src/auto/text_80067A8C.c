@@ -1112,6 +1112,14 @@ BOOL fn_8007580C(BOOL final) {
     return TRUE;
 }
 
+s64 fn_80076E98(s32 chan, s64 delay) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    s64 oldDelay = gba->delay;
+
+    gba->delay = delay;
+    return oldDelay;
+}
+
 void fn_80077124(void) {
 
 }

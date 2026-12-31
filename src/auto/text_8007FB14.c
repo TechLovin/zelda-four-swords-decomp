@@ -127,6 +127,9 @@ void* fn_8007FFF0(JKRDvdArchive* self, SDIFileEntry* fileEntry, u32* resourceSiz
 u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
                                  void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine, allocating the buffer */
 
+SDIFileEntry* fn_8007C640(const JKRDvdArchive* self, const void* resource); /* JKRArchive::findPtrResource */
+u32 fn_80080630(JKRDvdArchive* self, const void* resource);                 /* JKRDvdArchive::getExpandedResSize */
+
 void DCInvalidateRange(void* addr, u32 length);
 void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
                   u32 offset, s32* compression, u32* returnSize);       /* JKRDvdRipper::loadToMainRAM */

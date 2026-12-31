@@ -50,6 +50,7 @@ extern void* lbl_8053AD30;
 extern void* lbl_8053AD68;
 
 void fn_802AC8AC(void* arg0, s32 arg1);
+void fn_802AC980(void* arg0);
 u8 fn_8037F1E4(s32 arg0);
 void fn_802B1610(void* arg0, s32 arg1, void* arg2);
 u8 fn_8030A308(void* arg0, s32 arg1);

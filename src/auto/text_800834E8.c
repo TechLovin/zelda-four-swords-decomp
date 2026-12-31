@@ -96,6 +96,39 @@ struct OSBootInfo {
 };
 
 /* JKRHeap::alloc(size, alignment, heap) */
+extern "C" BOOL fn_80083774(char** memory, u32* size, int maxHeaps) {
+    void* arenaLo = OSGetArenaLo();
+    void* arenaHi = OSGetArenaHi();
+    void* arenaStart;
+    OSBootInfo* codeStart;
+
+    if (arenaLo == arenaHi) {
+        return FALSE;
+    }
+
+    arenaStart = fn_80040B90(arenaLo, arenaHi, maxHeaps);
+    arenaHi = (void*)((u32)arenaHi & ~0x1F);
+    arenaLo = (void*)(((u32)arenaStart + 0x1F) & ~0x1F);
+    codeStart = (OSBootInfo*)0x80000000;
+    lbl_8053A8BC = codeStart;
+    lbl_8053A8C0 = arenaLo;
+    lbl_8053A8C4 = arenaLo;
+    lbl_8053A8C8 = arenaHi;
+    lbl_8053A8CC = codeStart->memorySize;
+    OSSetArenaLo(arenaHi);
+    OSSetArenaHi(arenaHi);
+    *memory = (char*)arenaLo;
+    *size = (u32)arenaHi - (u32)arenaLo;
+    return TRUE;
+}
+
+extern "C" JKRHeap* fn_8008381C(JKRHeap* self) {
+    JKRHeap* prev = lbl_8053A8A8;
+
+    lbl_8053A8A8 = self;
+    return prev;
+}
+
 extern "C" void* fn_80083868(u32 size, int alignment, JKRHeap* heap) {
     if (heap != 0) {
         return fn_800838C8(heap, size, alignment);

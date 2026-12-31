@@ -4857,7 +4857,7 @@ extern "C" u16* fn_800CE24C(const void* base, u32 offset) {
 }
 
 extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block) {
-    self->mJointInitData = fn_800CE424(block, block->mJointInitDataOffset);
+    self->mJointInitData = (struct J3DJointInitData*)fn_800CE424(block, block->mJointInitDataOffset);
     self->mIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
     return self;
 }

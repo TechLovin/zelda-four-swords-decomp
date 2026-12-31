@@ -49,3 +49,12 @@ void fn_802F745C(void* arg0, UnkVec3_80373434* pos, void* timg, void* arg3); /* 
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80373434(UnkStruct_80373434* self) {
+    void* timg = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804AE560[self->unk_0x23C]);
+
+    if (self->unk_0x004 < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, timg, NULL);
+    }
+}
+#pragma cplusplus reset

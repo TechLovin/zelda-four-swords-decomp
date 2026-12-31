@@ -55,8 +55,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-#pragma push
-#pragma optimize_for_size on
 void fn_80372400(UnkActor_80372400* self) {
     Vec3f pos;
     s32 i;

@@ -113,6 +113,16 @@ struct OSBootInfo {
 };
 
 /* JKRHeap::alloc(size, alignment, heap) */
+extern "C" JSUPtrList* fn_800834E8(JSUPtrList* self, s16 flag) {
+    if (self != 0) {
+        fn_80086EDC(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" BOOL fn_80083774(char** memory, u32* size, int maxHeaps) {
     void* arenaLo = OSGetArenaLo();
     void* arenaHi = OSGetArenaHi();

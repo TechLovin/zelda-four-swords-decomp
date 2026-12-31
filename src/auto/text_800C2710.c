@@ -4233,6 +4233,12 @@ extern "C" void fn_800D84A8(J3DTevBlock2* self) {
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
+
+extern "C" void fn_800D86D4(J3DTevBlock* self) {
+    self->patchTexNo();
+    self->patchTevReg();
+}
+
 #pragma cplusplus reset
 
 void fn_800D8720(J3DTevBlock4* self) {

@@ -44,3 +44,11 @@ void fn_8017ECE8(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;
 }
+
+void fn_8017ECF4(UnkColor_8017ECF4* color, u8 r, u8 g, u8 b, u8 a) {
+    color->r = r;
+    color->g = g;
+    color->b = b;
+    color->a = a;
+}
+

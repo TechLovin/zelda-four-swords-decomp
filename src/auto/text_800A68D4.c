@@ -1103,7 +1103,10 @@ typedef struct J2DAnmTexPattern {
 
 typedef struct J2DAnmTevRegKey {
     /* 0x00 */ J2DAnmBase base;
-    /* 0x10 */ u8 unk_0x10[0x18];
+    /* 0x10 */ u16 mCRegUpdateMaterialNum;
+    /* 0x12 */ u16 mKRegUpdateMaterialNum;
+    /* 0x14 */ u8 unk_0x14[0x10];
+    /* 0x24 */ u16* mCRegUpdateMaterialID;
     /* 0x28 */ JUTNameTab mCRegUpdateMaterialName;
     /* 0x38 */ u16* mKRegUpdateMaterialID;
     /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;

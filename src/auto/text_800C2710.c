@@ -3167,6 +3167,41 @@ extern "C" void fn_800D1DB4(u32 texMap, u32 imageRaw) {
 extern "C" void fn_800D1E88(u32 texMap, u32 tmemAddr, u32 format) {
     GDWriteBPCmd((tmemAddr - 0x80000) >> 9 | format << 10 | lbl_80539DEC[texMap] << 24);
 }
+
+extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1, s32 scaleT1) {
+    GDOverflowCheck(5);
+    GDWriteBPCmd(scaleS0 | scaleT0 << 4 | scaleS1 << 8 | scaleT1 << 12 | ((indStage >> 1) + 0x25) << 24);
+}
+
+void fn_800D3168(f32 (*mtx)[4], u32 id) {
+    J3DFifoWriteXFCmdHdr(id * 4, 12);
+    GXWGFifo.u32 = *(u32*)&mtx[0][0];
+    GXWGFifo.u32 = *(u32*)&mtx[0][1];
+    GXWGFifo.u32 = *(u32*)&mtx[0][2];
+    GXWGFifo.u32 = *(u32*)&mtx[0][3];
+    GXWGFifo.u32 = *(u32*)&mtx[1][0];
+    GXWGFifo.u32 = *(u32*)&mtx[1][1];
+    GXWGFifo.u32 = *(u32*)&mtx[1][2];
+    GXWGFifo.u32 = *(u32*)&mtx[1][3];
+    GXWGFifo.u32 = *(u32*)&mtx[2][0];
+    GXWGFifo.u32 = *(u32*)&mtx[2][1];
+    GXWGFifo.u32 = *(u32*)&mtx[2][2];
+    GXWGFifo.u32 = *(u32*)&mtx[2][3];
+}
+
+void fn_800D31E8(f32 (*mtx)[4], u32 id) {
+    J3DFifoWriteXFCmdHdr(id * 3 + 0x400, 9);
+    GXWGFifo.u32 = *(u32*)&mtx[0][0];
+    GXWGFifo.u32 = *(u32*)&mtx[0][1];
+    GXWGFifo.u32 = *(u32*)&mtx[0][2];
+    GXWGFifo.u32 = *(u32*)&mtx[1][0];
+    GXWGFifo.u32 = *(u32*)&mtx[1][1];
+    GXWGFifo.u32 = *(u32*)&mtx[1][2];
+    GXWGFifo.u32 = *(u32*)&mtx[2][0];
+    GXWGFifo.u32 = *(u32*)&mtx[2][1];
+    GXWGFifo.u32 = *(u32*)&mtx[2][2];
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

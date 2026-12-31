@@ -12,3 +12,7 @@ typedef struct UnkStruct_8037D7E4 {
 
 extern const f32 lbl_80543090;
 
+void fn_8037D7E4(UnkStruct_8037D7E4* self) {
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_80543090;
+    self->unk_0x230 = 2;
+}

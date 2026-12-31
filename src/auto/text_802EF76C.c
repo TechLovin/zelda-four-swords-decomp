@@ -19,6 +19,29 @@ typedef struct UnkActor_802EF76C {
     /* 0x278 */ s32 unk_0x278;
 } UnkActor_802EF76C;
 
+void fn_802EF76C(UnkActor_802EF76C* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    self->unk_0x230 = arg6;
+    if (arg6 == 0) {
+        self->unk_0x25C = arg1;
+        self->unk_0x260 = arg2;
+        self->unk_0x264 = arg3;
+        self->unk_0x258 = arg4;
+        self->unk_0x26C = arg5;
+        self->unk_0x270 = (self->unk_0x25C - self->unk_0x24C) / 4;
+        self->unk_0x274 = (self->unk_0x260 - self->unk_0x250) / 4;
+        self->unk_0x278 = (self->unk_0x264 - self->unk_0x254) / 4;
+        if (self->unk_0x268 < self->unk_0x26C) {
+            self->unk_0x230 = 1;
+        }
+    } else {
+        self->unk_0x24C = arg1;
+        self->unk_0x250 = arg2;
+        self->unk_0x254 = arg3;
+        self->unk_0x258 = arg4;
+        self->unk_0x268 = arg5;
+    }
+}
+
 void fn_802EF808(void) {
 
 }

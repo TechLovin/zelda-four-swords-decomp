@@ -158,11 +158,21 @@ u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrL
 
 /* JSUTree derives from JSUList and JSULink: these are the casts between a tree and its link. */
 static inline JSUTree* JSUTree_fromLink(JSUPtrLink* link) {
-    return link != NULL ? (JSUTree*)((u8*)link - 0xC) : (JSUTree*)link;
+    JSUTree* tree = (JSUTree*)link;
+
+    if (tree != NULL) {
+        tree = (JSUTree*)((u8*)tree - 0xC);
+    }
+    return tree;
 }
 
 static inline JSUPtrLink* JSUTree_toLink(JSUTree* tree) {
-    return tree != NULL ? &tree->mLink : (JSUPtrLink*)tree;
+    JSUPtrLink* link = (JSUPtrLink*)tree;
+
+    if (tree != NULL) {
+        link = &tree->mLink;
+    }
+    return link;
 }
 
 static inline JSUTree* JSUTree_getFirstChild(JSUTree* self) {

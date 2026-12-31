@@ -90,13 +90,13 @@ typedef struct ResFontBlock {
 } ResFontBlock;
 
 /* header of a BFN font resource, followed by its blocks */
-typedef struct ResFont {
+typedef struct ResFONT {
     /* 0x00 */ u32 magic;
     /* 0x04 */ u32 version;
     /* 0x08 */ u32 fileSize;
     /* 0x0C */ u32 numBlocks;
     /* 0x10 */ u8 unk_0x10[0x10];
-} ResFont; /* size = 0x20 */
+} ResFONT; /* size = 0x20 */
 
 typedef struct JUTResFont JUTResFont;
 typedef BOOL (*IsLeadByteFunc)(s32 chr);

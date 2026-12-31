@@ -297,6 +297,17 @@ void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, JAIAudience* a
     self->mPriority = 0;
 }
 
+void fn_800256C8(JAISound* self, u32 fadeCount) {
+    if (fadeCount == 0) {
+        fn_80025784(self);
+    } else {
+        self->mFader.fadeOut(fadeCount);
+        self->mStatus.mPersistent = 0;
+        self->mStatus.mHasLifeTime = 0;
+        self->mStatus.fadeOut();
+    }
+}
+
 void fn_80028F54(const char* format, ...);
 void fn_80025784(JAISound* self) {
     self->mStatus.die();

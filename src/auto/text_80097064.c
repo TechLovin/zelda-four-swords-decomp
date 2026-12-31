@@ -691,6 +691,21 @@ public:
     }
 };
 
+class J3DAnmLoader {
+public:
+    J3DAnmLoader() {}
+    virtual void load(const void* data);
+    virtual void setResource(void* anm, const void* data);
+};
+
+class J3DAnmKeyLoader_v15 : public J3DAnmLoader {
+public:
+    J3DAnmKeyLoader_v15() {}
+    void* operator new(u32 size, void* ptr) { return ptr; }
+    virtual void load(const void* data);
+    virtual void setResource(void* anm, const void* data);
+};
+
 /* Class, slot and parameter names follow JSystem (inferred) */
 class J2DScreen : public J2DDrawPane {
 public:

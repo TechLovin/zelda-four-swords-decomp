@@ -64,6 +64,7 @@ struct JSUPtrLink {
 }; // size 0x10
 
 struct JSUPtrList {
+    void init() { fn_80086F44(this); }
     void destroy() {
         if (this != 0) {
             fn_80086EDC(this, 0);
@@ -689,11 +690,41 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 #pragma cplusplus on
 extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
     *(void**)self = lbl_80499590;
-    self->mPaneTree.init(self);
+    JSUPaneTree* tree = &self->mPaneTree;
+    fn_80086F44(tree);
+    tree->JSUPtrLink::init(self);
     self->mTransform = 0;
     fn_80094CC4(self, tag, bounds);
     return self;
 }
+#pragma cplusplus on
+extern "C" void fn_80094CC4(J2DPane* self, u64 tag, const TBox2& bounds) {
+    self->mKind = 'PAN1';
+    self->mVisible = true;
+    self->mInfoTag = tag;
+    self->mUserInfoTag = 0;
+    self->mBounds.set(bounds.i.x, bounds.i.y, bounds.f.x, bounds.f.y);
+    self->unk_0x04 = 0xFFFF;
+    self->mRotateX = 0.0f;
+    self->mRotateY = 0.0f;
+    self->mRotateZ = 0.0f;
+    self->mRotateOffsetX = 0.0f;
+    self->mRotateOffsetY = 0.0f;
+    self->mBasePosition = 0;
+    self->mRotateAxis = ROTATE_Z;
+    self->mScaleX = 1.0f;
+    self->mScaleY = 1.0f;
+    self->mCullMode = GX_CULL_NONE;
+    self->mAlpha = 255;
+    self->mIsInfluencedAlpha = true;
+    self->mColorAlpha = 255;
+    self->mConnected = false;
+    self->calcMtx();
+    fn_80095218(self, 0);
+    self->calcMtx();
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
     if (self != 0) {

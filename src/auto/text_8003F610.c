@@ -791,7 +791,8 @@ typedef struct CARDControl {
     /* 0x0B0 */ u32 addr;
     /* 0x0B4 */ void* buffer;
     /* 0x0B8 */ s32 xferred;
-    /* 0x0BC */ u8 unk_0xBC[0x4];
+    /* 0x0BC */ u16 freeNo;
+    /* 0x0BE */ u16 startBlock;
     /* 0x0C0 */ CARDFileInfo* fileInfo;
     /* 0x0C4 */ CARDCallback extCallback;
     /* 0x0C8 */ CARDCallback txCallback;

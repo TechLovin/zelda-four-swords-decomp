@@ -3037,31 +3037,6 @@ void fn_800AEF18(void) {
 extern "C" void* lbl_8049A090[]; /* J2DMaterial's vtable */
 extern "C" void* lbl_8049A09C[]; /* J2DColorBlock's vtable */
 
-#ifndef J2DTEXCOORDINFO_MOVED
-struct J2DTexCoordInfo {
-    /* 0x0 */ u8 mTexGenType;
-    /* 0x1 */ u8 mTexGenSrc;
-    /* 0x2 */ u8 mTexGenMtx;
-    /* 0x3 */ u8 field_0x3;
-
-    J2DTexCoordInfo& operator=(const J2DTexCoordInfo& other) {
-        mTexGenType = other.mTexGenType;
-        mTexGenSrc = other.mTexGenSrc;
-        mTexGenMtx = other.mTexGenMtx;
-        return *this;
-    }
-}; // size 0x4
-
-extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
-
-/* J2DTexCoord::setTexCoordInfo(const J2DTexCoordInfo&) */
-static inline void J2DTexCoord_setTexCoordInfo(J2DTexCoord* self, const J2DTexCoordInfo* info) {
-    self->unk_0x0[0] = info->mTexGenType;
-    self->unk_0x0[1] = info->mTexGenSrc;
-    self->unk_0x0[2] = info->mTexGenMtx;
-}
-#endif
-
 /* J2DTexCoord::J2DTexCoord() */
 extern "C" J2DTexCoord* fn_800AF03C(J2DTexCoord* self) {
     J2DTexCoord_setTexCoordInfo(self, &lbl_804631F0[0]);

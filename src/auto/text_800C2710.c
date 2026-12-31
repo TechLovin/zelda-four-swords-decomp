@@ -2252,6 +2252,10 @@ typedef struct J3DDeformData {
     /* 0x8 */ J3DCluster* mClusterPointer;
 } J3DDeformData; /* the rest isn't known yet */
 
+static inline J3DCluster* J3DDeformData_getClusterPointer(J3DDeformData* self, u16 idx) {
+    return &self->mClusterPointer[idx];
+}
+
 static inline u16 J3DDeformData_getClusterKeyNum(const J3DDeformData* self, u16 idx) {
     return self->mClusterPointer[idx].mKeyNum;
 }

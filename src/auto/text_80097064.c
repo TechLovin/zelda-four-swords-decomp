@@ -1612,6 +1612,20 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
     anm->mColorA = fn_800A6514(data, data->mAOffset);
 }
 
+extern u8 lbl_80499AE8[];
+HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80499AE8;
+        if (self != NULL) {
+            self->vtable = lbl_80499B10;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->mTrackNum = data->mTrackNum;
     anm->mFrameMax = data->mFrameMax;

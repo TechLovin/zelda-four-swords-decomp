@@ -147,7 +147,7 @@ extern "C" void fn_80031A80(JASAramStream* self, u32 aramAddress, u32 aramSize,
     self->unk_0xAD = false;
     self->mCancelled = false;
     self->mChannelNum = 0;
-    for (int i = 0; i < 6; i++) {
+    for (s32 i = 0; i < 6; i++) {
         self->mVolume[i] = 1.0f;
         self->mPan[i] = 0.5f;
         self->mFxMix[i] = 0.0f;
@@ -273,17 +273,11 @@ extern "C" s32 fn_800323C0(void* arg) {
             break;
         case 1: /* DVD_STATE_BUSY */
             break;
+        case 4:  /* DVD_STATE_NO_DISK */
+        case 5:  /* DVD_STATE_COVER_OPEN */
+        case 6:  /* DVD_STATE_WRONG_DISK */
+        case 11: /* DVD_STATE_RETRY */
         case -1: /* DVD_STATE_FATAL_ERROR */
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
         default:
             lbl_8053A378 = true;
             break;

@@ -7,6 +7,11 @@ typedef struct UnkStruct_8039FE54 {
     /* 0x2C4 */ u8* unk_0x2C4;
 } UnkStruct_8039FE54;
 
+void fn_8039FE54(UnkStruct_8039FE54* arg0) {
+    *arg0->unk_0x2C0 = 0;
+    *arg0->unk_0x2C4 = 0;
+}
+
 void fn_8039FE6C(void) {
 
 }

@@ -13,3 +13,9 @@ typedef struct UnkStruct_80441444 {
 void* fn_802D6A9C(void);
 u8 fn_802D39CC(void*);
 
+void fn_80441444(UnkStruct_80441444* self) {
+    if (!fn_802D39CC(fn_802D6A9C())) {
+        self->unk_0xE = 1;
+        self->unk_0xC = 0;
+    }
+}

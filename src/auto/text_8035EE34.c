@@ -71,8 +71,12 @@ extern "C" void fn_8035EE34(UnkActor* self) {
             fn_80230498(i + 1, &pos, self->unk_0x264 + self->unk_0x268, 0xFF, -0x80, -0x80, 1);
         }
     } else {
-        s32 player = lbl_80529DEC.unk_0x1A4 < 0 ? 0 : lbl_80529DEC.unk_0x1A4;
+        s32 index = lbl_80529DEC.unk_0x1A4;
+        s32 player = index;
 
+        if (index < 0) {
+            player = 0;
+        }
         if (fn_8022F514(player)) {
             player = fn_8022F3DC(player);
         }

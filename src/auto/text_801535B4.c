@@ -143,10 +143,12 @@ void* fn_80154248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_801F8544(fn_801F856C(), arg0, arg1, arg2, arg3);
 }
 
+#pragma push
+#pragma use_lmw_stmw on
 void* fn_80154310(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return fn_801F9484(fn_801F856C(), arg0, arg1, arg2, arg3, arg4, arg5);
 }
-
+#pragma pop
 f32 fn_8015436C(f32 x) {
     return (f32)__fabs(x);
 }

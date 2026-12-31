@@ -739,6 +739,12 @@ void fn_800EC698(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mScaleAnm = ptcl->mTime;
 }
 
+void fn_800EC6A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    s32 cycle = work->mResource->mExtraShape->mData->mScaleAnmCycleX;
+
+    work->mScaleAnm = (f32)(ptcl->mAge % cycle) / cycle;
+}
+
 JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
     self->mData = data;
     fn_800ECA1C(self);

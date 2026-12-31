@@ -42,7 +42,7 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline f32 maxf(f32 a, f32 b) {
-    return a - b >= 0.0f ? a : b;
+    return __fself(a - b, a, b);
 }
 
 void fn_801CE010(UnkActor* self, Vec3f* result) {

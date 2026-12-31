@@ -401,6 +401,26 @@ s32 fn_80034BD8(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+void fn_80035050(void* unused, JASTrack* track, u32 note, u32 velocity, u32 gate, u8 noteFlags) {
+    u32 flags = 0;
+
+    if (((JASNoteFlags*)&noteFlags)->unk_0x00_1) {
+        flags |= 2;
+    }
+    if (((JASNoteFlags*)&noteFlags)->unk_0x00_0) {
+        flags |= 1;
+    }
+    if (gate == 0) {
+        flags |= 4;
+    }
+    fn_80037214(track, note, velocity, gate, flags);
+    if (gate != 0) {
+        track->unk_0x040 = gate;
+    } else {
+        track->unk_0x051 = 1;
+    }
+}
+
 void fn_800350F8(void* unused, JASTrack* track, u32 index, u32 note, u32 velocity) {
     fn_8003709C(track, index, note, velocity);
 }

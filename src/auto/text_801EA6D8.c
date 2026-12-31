@@ -18,3 +18,24 @@ typedef struct UnkEntry_804CA358 {
     /* 0x64 */ s32 mActorIds[4]; /* actors registered without a slot id */
     /* 0x74 */ s32 mActorIdCount;
 } UnkEntry_804CA358;
+
+s32 fn_801EA6D8(UnkEntry_804CA358* self, u8 id, s32 actorId) {
+    s32 result = -1;
+    s32 i;
+
+    if (id == 0) {
+        self->mActorIds[self->mActorIdCount] = actorId;
+        self->mActorIdCount++;
+    } else {
+        for (i = 0; i < self->mSlotCount; i++) {
+            if (id == self->mSlots[i].mId) {
+                self->mSlots[i].mActorId = actorId;
+                if (self->mSlots[i].mActor != NULL) {
+                    result = self->mSlots[i].mActor->mId;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}

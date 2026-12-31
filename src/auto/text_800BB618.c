@@ -237,6 +237,25 @@ J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
     return self;
 }
 
+u32 fn_800BEB44(u32 peFlag, u32 materialMode) {
+    u32 size = 0;
+
+    if (peFlag == 0) {
+        if (materialMode & 1) {
+            size = 4;
+        } else if (materialMode & 2) {
+            size = 4;
+        } else if (materialMode & 4) {
+            size = 4;
+        }
+    } else if (peFlag == 0x10000000) {
+        size = 0x40;
+    } else if (peFlag == 0x20000000) {
+        size = 0x10;
+    }
+    return size;
+}
+
 void fn_800BEBAC(J3DMaterial* self) {
     self->mShape = NULL;
     self->mNext = NULL;
@@ -253,6 +272,14 @@ void fn_800BEBAC(J3DMaterial* self) {
     self->mpOrigMaterial = NULL;
     self->mpMaterialAnm = NULL;
     self->mSharedDLObj = NULL;
+}
+
+u32 fn_800BEBFC(J3DMaterial* self) {
+    return (self->mColorBlock->vtbl->countDLSize(self->mColorBlock)
+            + self->mTexGenBlock->vtbl->countDLSize(self->mTexGenBlock)
+            + self->mTevBlock->vtbl->countDLSize(self->mTevBlock)
+            + self->mIndBlock->vtbl->countDLSize(self->mIndBlock)
+            + self->mPEBlock->vtbl->countDLSize(self->mPEBlock) + 0x1F) & ~0x1F;
 }
 
 s32 fn_800BECB8(void) {

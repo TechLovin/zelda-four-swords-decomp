@@ -78,3 +78,8 @@ void fn_8016A330(UnkStruct_8016A330* self) {
     self->unk_0x1DC = 0;
     self->unk_0x1DD = 0;
 }
+
+s32 fn_8016A3AC(void) {
+    return lbl_8053AAF8->unk_0x04->unk_0x24;
+}
+

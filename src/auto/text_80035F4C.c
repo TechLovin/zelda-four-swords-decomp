@@ -109,6 +109,7 @@ void fn_80037060(JASTrack* track, u8 value) {
     track->unk_0x22B += fn_8003843C(track);
 }
 
+#pragma use_lmw_stmw on
 BOOL fn_8003744C(JASTrack* track, u32 index, u16 release) {
     BOOL result = TRUE;
     u32 i;
@@ -121,7 +122,7 @@ BOOL fn_8003744C(JASTrack* track, u32 index, u16 release) {
     }
     return result;
 }
-
+#pragma use_lmw_stmw reset
 u8 fn_800374C8(JASTrack* track, u32 index) {
     u32 i;
 

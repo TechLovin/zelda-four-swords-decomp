@@ -42,10 +42,7 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-extern const char lbl_8046513C[];
-extern const f32 lbl_8053CCA0; /* 0.0f */
-extern const f32 lbl_8053CCA8;
-extern const f32 lbl_8053CCC0;
+extern const char lbl_8046513C[]; /* "enemy_both2_sob.bin" */
 
 void fn_801F02BC(UnkActor_8013123C* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
                  s32 arg7, s32 arg8);

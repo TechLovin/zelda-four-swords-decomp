@@ -41,7 +41,7 @@ static inline bool isState_80241380(UnkPlayer* self) {
 }
 
 /* same test as fn_80241200 */
-static inline u8 isState_80241200(UnkPlayer* self) {
+static inline bool isState_80241200(UnkPlayer* self) {
     return self->unk_0x1240 == 1 || (self->unk_0x3C4 >= 0x1BF && self->unk_0x3C4 < 0x1C6);
 }
 

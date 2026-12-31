@@ -433,6 +433,8 @@ typedef struct GXData {
 #define GX_TF_C14X2 10
 
 extern GXData* __GXData;
+extern s32 fn_8005DAD8(void* obj); // GXGetTexObjFmt
+extern u8 fn_8005DAE0(void* obj);  // GXGetTexObjMipMap
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback
@@ -1495,6 +1497,31 @@ BOOL fn_80057264(CARDDir* ent, const char* fileName) {
         return TRUE;
     }
     return FALSE;
+}
+
+s32 fn_80057494(CARDControl* card, CARDDir* ent) {
+    DVDDiskID* diskID = card->diskID;
+    s32 result;
+    u8 perm;
+
+    result = fn_800572CC(card, ent);
+    if (result == CARD_RESULT_NOPERM) {
+        perm = ent->permission & lbl_80539CCA;
+        if ((perm & CARD_ATTR_GLOBAL) && fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
+            fn_8006AEE4(ent->company, lbl_804B5DC0.company, sizeof(ent->company)) == 0) {
+            result = CARD_RESULT_READY;
+        } else if ((perm & CARD_ATTR_COMPANY) &&
+                   fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
+                   fn_8006AEE4(ent->company, diskID->company, sizeof(ent->company)) == 0) {
+            result = CARD_RESULT_READY;
+        }
+    }
+
+    if (result == CARD_RESULT_NOPERM && (ent->permission & CARD_ATTR_PUBLIC)) {
+        return CARD_RESULT_READY;
+    }
+
+    return result;
 }
 
 s32 fn_800576A4(CARDFileInfo* fileInfo) {

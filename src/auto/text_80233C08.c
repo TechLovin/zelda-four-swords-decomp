@@ -90,19 +90,28 @@ f32 fn_80233C08(Vec3f* v) {
 }
 
 BOOL fn_80233C9C(const Rect* a, const Rect* b) {
-    f32 left = a->left;
-    f32 top = a->top;
-    f32 right = a->right;
-    f32 bottom = a->bottom;
+    Rect rect;
     BOOL result;
 
-    setMax(&left, b->left);
-    setMax(&top, b->top);
-    setMin(&right, b->right);
-    setMin(&bottom, b->bottom);
+    rect.left = a->left;
+    rect.top = a->top;
+    rect.right = a->right;
+    rect.bottom = a->bottom;
 
+    if (rect.left <= b->left) {
+        rect.left = b->left;
+    }
+    if (rect.top <= b->top) {
+        rect.top = b->top;
+    }
+    if (rect.right >= b->right) {
+        rect.right = b->right;
+    }
+    if (rect.bottom >= b->bottom) {
+        rect.bottom = b->bottom;
+    }
     result = FALSE;
-    if (right >= left && bottom >= top) {
+    if (rect.right >= rect.left && rect.bottom >= rect.top) {
         result = TRUE;
     }
     return result;

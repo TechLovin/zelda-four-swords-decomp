@@ -16,6 +16,19 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[16];
 } JASTrackPort; /* size: 0x24 */
 
+/* JSystem's JASSeqReader */
+typedef struct JASSeqReader {
+    /* 0x00 */ u8* mBase;
+    /* 0x04 */ u8* mCurPos;
+    /* 0x08 */ u32 mStackDepth;
+    /* 0x0C */ u8* mReturnAddr[8];
+    /* 0x2C */ u16 mLoopTimer[8];
+} JASSeqReader; /* size: 0x3C */
+
+static inline u32 JASSeqReader_readByte(JASSeqReader* reader) {
+    return *reader->mCurPos++;
+}
+
 /* set as a block by fn_80037FC8 and fn_80038028 */
 typedef struct JASTrackTable {
     /* 0x0 */ s16 mValues[8];

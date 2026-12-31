@@ -5326,6 +5326,23 @@ void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
     *py = (s8)(signY * y);
 }
 
+// Dolphin SDK Pad.c, uninitialized data
+typedef struct PADBss {
+    /* 0x00 */ u32 type[PAD_MAX_CONTROLLERS];
+    /* 0x10 */ PADStatus origin[PAD_MAX_CONTROLLERS]; // also lbl_804B5B60
+    /* 0x40 */ u32 cmdProbeDevice[PAD_MAX_CONTROLLERS];
+} PADBss; // size 0x50
+
+#define __OSWirelessPadFixMode (*(u16*)0x800030E0)
+
+extern PADBss lbl_804B5B50;
+extern BOOL lbl_8053A5C8;                // Initialized
+extern u32 lbl_8053A788;                 // __PADFixBits
+extern const char* lbl_80539C78;         // __PADVersion
+extern OSResetFunctionInfo lbl_80496800; // ResetFunctionInfo (Pad.c)
+extern void fn_8004EADC(u32 spec);       // PADSetSpec
+extern void fn_80075508(void);           // SIRefreshSamplingRate
+
 extern void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min);
 void fn_8004D918(PADStatus* status) {
     s32 i;
@@ -8818,27 +8835,27 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
 void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT) {
     switch (indStage) {
     case 0:
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF) | (scaleS & 0xF);
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF0) | ((scaleT << 4) & 0xF0);
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xFF000000) | (0x25 << 24);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 0, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 4, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
         GX_WRITE_BP_REG(__GXData->IndTexScale0);
         break;
     case 1:
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF00) | ((scaleS << 8) & 0xF00);
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF000) | ((scaleT << 12) & 0xF000);
-        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xFF000000) | (0x25 << 24);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 8, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale0, 4, 12, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
         GX_WRITE_BP_REG(__GXData->IndTexScale0);
         break;
     case 2:
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF) | (scaleS & 0xF);
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF0) | ((scaleT << 4) & 0xF0);
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xFF000000) | (0x26 << 24);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 0, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 4, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
         GX_WRITE_BP_REG(__GXData->IndTexScale1);
         break;
     case 3:
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF00) | ((scaleS << 8) & 0xF00);
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF000) | ((scaleT << 12) & 0xF000);
-        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xFF000000) | (0x26 << 24);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 8, scaleS);
+        SET_REG_FIELD(__GXData->IndTexScale1, 4, 12, scaleT);
+        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
         GX_WRITE_BP_REG(__GXData->IndTexScale1);
         break;
     }

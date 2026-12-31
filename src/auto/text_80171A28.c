@@ -35,3 +35,29 @@ void fn_80138B7C(UnkStruct_8053AAF8* arg0);
 void fn_801EE434(void* arg0);
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+UnkActor_80171A28* fn_80171A28(UnkActor_80171A28* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A0810;
+        if (self->unk_0x094 != 5) {
+            s32 id;
+
+            if (lbl_8053AAF8->unk_0x4C != 9 && lbl_8053AAF8->unk_0x4C != 11 && self->unk_0x108 != 0) {
+                fn_80138B7C(lbl_8053AAF8);
+            }
+            id = self->unk_0x26C;
+            if (id != 0) {
+                UnkTarget_80171A28* target = fn_801F666C(fn_801F856C(), id);
+                if (target != NULL) {
+                    target->unk_0x11C = 0;
+                }
+            }
+        }
+        fn_801EE434(self->unk_0x28C);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

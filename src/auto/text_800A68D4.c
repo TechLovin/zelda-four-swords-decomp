@@ -1292,12 +1292,12 @@ extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
 /* J2DTexGenBlock::setTexMtx(u32, const J2DTexMtx&) */
 extern "C" void fn_800A6F6C(J2DTexGenBlock* self, u32 index, const J2DTexMtx& texMtx) {
     if (self->mTexMtx[index] == 0) {
-        self->mTexMtx[index] = new J2DTexMtx(texMtx);
+        self->mTexMtx[index] = new J2DTexMtx(texMtx.getTexMtxInfo());
         if (self->mTexMtx[index] == 0) {
             return;
         }
     } else {
-        self->mTexMtx[index]->setTexMtxInfo(texMtx);
+        self->mTexMtx[index]->setTexMtxInfo(texMtx.getTexMtxInfo());
     }
     fn_800B5CFC(self->mTexMtx[index]);
 }

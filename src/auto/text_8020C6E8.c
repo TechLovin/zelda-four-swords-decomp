@@ -39,10 +39,6 @@ u8 fn_8022F478(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 u8 fn_8023F264(s32 player);
 
-static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
-}
-
 void fn_8020C6E8(UnkActor_8020C6E8* self) {
     s32 i;
     s32 nearest = -1;

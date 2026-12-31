@@ -13,3 +13,9 @@ typedef struct UnkStruct_803E29C8 {
 } UnkStruct_803E29C8;
 
 void fn_8043670C(void* self, u8 arg1);
+
+void fn_803E29C8(UnkStruct_803E29C8* self) {
+    fn_8043670C(self->unk_0x5C, 0);
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 14;
+}

@@ -113,8 +113,21 @@ typedef struct J3DMaterialFactory {
     /* 0x6C */ u8* mpZCompLoc;
     /* 0x70 */ u8* mpDither;
     /* 0x74 */ struct J3DNBTScaleInfo* mpNBTScaleInfo;
-    /* 0x78 */ void* unk_0x78[4];
+    /* 0x78 */ void* mpDisplayListInit;
+    /* 0x7C */ void* mpPatchingInfo;
+    /* 0x80 */ void* mpCurrentMtxInfo;
+    /* 0x84 */ u8* mpMaterialMode;
 } J3DMaterialFactory; /* size = 0x88 */
+
+/* The material block of a file whose materials are display lists */
+typedef struct J3DMaterialDLBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mMaterialNum;
+    /* 0x0C */ u32 mDisplayListInitOffset;
+    /* 0x10 */ u32 mPatchingInfoOffset;
+    /* 0x14 */ u32 mCurrentMtxInfoOffset;
+    /* 0x18 */ u32 mMaterialModeOffset;
+} J3DMaterialDLBlock;
 
 typedef struct J3DTevOrder {
     /* 0x0 */ u8 mTexCoord;

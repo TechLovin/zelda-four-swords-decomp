@@ -490,6 +490,12 @@ s32 fn_8009A6D0(void) {
 }
 
 #pragma cplusplus on
+extern "C" bool fn_8009A7F8(J2DPicture* self) {
+    return self->remove(self->mTextureNum - 1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009A830(J2DPicture* self, f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90) {
     if (index < self->mTextureNum && self->mTexture[index] != 0) {
         self->draw(x, y, self->mTexture[index]->getWidth(), self->mTexture[index]->getHeight(), mirrorX, mirrorY, rotate90);

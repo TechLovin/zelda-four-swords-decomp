@@ -404,10 +404,18 @@ enum JKRCompression {
     JKRCOMPRESSION_YAZ0 = 2
 };
 
-#define JKRConvertAttrToCompressionType(attr)                          \
-    (!((attr) & JKRARCHIVE_ATTR_COMPRESSION) ? JKRCOMPRESSION_NONE     \
-     : ((attr) & JKRARCHIVE_ATTR_YAZ0)       ? JKRCOMPRESSION_YAZ0     \
-                                             : JKRCOMPRESSION_YAY0)
+static inline int JKRConvertAttrToCompressionType(u32 attr) {
+    int compression;
+
+    if (!(attr & JKRARCHIVE_ATTR_COMPRESSION)) {
+        compression = JKRCOMPRESSION_NONE;
+    } else if (attr & JKRARCHIVE_ATTR_YAZ0) {
+        compression = JKRCOMPRESSION_YAZ0;
+    } else {
+        compression = JKRCOMPRESSION_YAY0;
+    }
+    return compression;
+}
 
 void fn_800845C8(void) {
 

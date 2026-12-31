@@ -14,14 +14,10 @@ typedef struct Vec3f_802FF3F0 {
 
 /* JGeometry::TVec2<u32> */
 struct TVec2 {
-    TVec2() {}
-
     void set(u32 x_, u32 y_) {
         x = x_;
         y = y_;
     }
-
-    void operator=(const TVec2& other) { set(other.x, other.y); }
 
     /* 0x0 */ u32 x;
     /* 0x4 */ u32 y;
@@ -127,10 +123,10 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
 }
 
 void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
-    if (self->useScissor) {
+    if (self->useScissor && self->scissor.f.x != 0) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
-        UnkScissor_802FF3F0 scissor(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
+        TBox2 scissor(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
 
         setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }

@@ -1,3 +1,40 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkAnim_8021BFA8 {
+    /* 0x0 */ s32 mFrame;
+    /* 0x4 */ s32 mIndex; // index in the frame table
+    /* 0x8 */ s32 mTimer;
+} UnkAnim_8021BFA8; // size 0xC
+
+typedef struct UnkStatus {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ u8 unk_0x8;
+    /* 0x9 */ u8 unk_0x9;
+} UnkStatus; // size 0xC
+
+typedef struct UnkStruct_80216238 {
+    /* 0x00 */ s32 unk_0x00;
+    /* 0x04 */ s32 unk_0x04;
+    /* 0x08 */ u8 unk_0x08;
+    /* 0x09 */ u8 unk_0x09;
+    /* 0x0A */ u8 unk_0x0A;
+    /* 0x0C */ UnkAnim_8021BFA8 unk_0x0C;
+    /* 0x18 */ UnkStatus mStatus;
+} UnkStruct_80216238; // size 0x24
+
+typedef struct UnkStruct_802160F4 {
+    /* 0x00 */ s32 mCount;
+    /* 0x04 */ UnkStruct_80216238 mEntries[4];
+    /* 0x94 */ UnkAnim_8021BFA8 unk_0x94;
+    /* 0xA0 */ u8 unk_0xA0;
+} UnkStruct_802160F4;
+
+void fn_8021C00C(UnkAnim_8021BFA8* self);
+void fn_8021C078(UnkAnim_8021BFA8* self);
+void fn_801ED7F0(UnkStatus* status);
+

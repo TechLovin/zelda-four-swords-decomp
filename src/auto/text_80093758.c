@@ -658,7 +658,7 @@ extern "C" f32 fn_8009611C(const J2DPane* self) {
 extern "C" void fn_8009614C(J2DPane* self, const TBox2& bounds) {
     TBox2 box(bounds);
 
-    box.addPos(self->mGlobalBounds.i);
+    box.addPos(self->mGlobalBounds.i.x, self->mGlobalBounds.i.y);
     self->mClipRect.intersect(box);
 }
 #pragma cplusplus reset

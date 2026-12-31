@@ -58,6 +58,10 @@ static inline u8 isPlayerReady(UnkPlayer* player) {
     return 1;
 }
 
+static inline BOOL isFollowing(s32 index, s32 leader) {
+    return leader == fn_8022F3DC(index);
+}
+
 static inline s32 getGroupSize(UnkPlayer* player) {
     s32 count = 0;
     s32 i;

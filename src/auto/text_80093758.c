@@ -493,8 +493,7 @@ extern "C" J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 w
     self->mColorTR = 0xFFFFFFFF;
     self->mColorBR = 0xFFFFFFFF;
     self->mColorBL = 0xFFFFFFFF;
-    TColor color(0xFFFFFFFF);
-    self->setColor(color);
+    self->setColor(TColor(0xFFFFFFFF));
     fn_80094598(self, 6);
     return self;
 }

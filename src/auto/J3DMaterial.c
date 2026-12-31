@@ -829,6 +829,11 @@ void fn_800BFF34(void) {
 
 }
 
+void fn_800C1128(void);
+void fn_800C1108(void) {
+    fn_800C1128();
+}
+
 u16 fn_800C1790(void *arg0) {
     return (u16) M2C_FIELD(arg0, s32 *, 1);
 }

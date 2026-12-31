@@ -36,7 +36,24 @@ typedef struct UnkStruct_8053AAF8 {
 } UnkStruct_8053AAF8;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern f32 lbl_80539D44[]; // __float_epsilon
+extern const f32 lbl_8054111C;
+extern const f32 lbl_80541120;
 
+static inline u8 isNearZero(f32 value, f32 range) {
+    return -range <= value && value <= range;
+}
+
+static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
+    f32 range = lbl_80541120 * lbl_80539D44[0];
+
+    return isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range);
+}
+
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
 
 UnkScene* fn_802D6A9C(void) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C;

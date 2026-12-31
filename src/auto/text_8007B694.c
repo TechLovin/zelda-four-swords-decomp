@@ -621,7 +621,8 @@ void fn_8007C6F4(JKRArcName* self, const char* name) {
     self->mString[length] = '\0';
 }
 
-const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
+#pragma cplusplus on
+extern "C" const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
     s32 length = 0;
 
     self->mHash = 0;
@@ -637,11 +638,11 @@ const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
     self->mLength = length;
     self->mString[length] = '\0';
     if (*name == '\0') {
-        return NULL;
+        return 0;
     }
     return name + 1;
 }
-
+#pragma cplusplus reset
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
     int index = fileEntry - self->mFiles;
 
@@ -812,8 +813,15 @@ JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     return self;
 }
 
-JKRAramStream* fn_8007E094(JKRAramStream* self, s32 priority);
-JKRAramStream* fn_8007E094(JKRAramStream* self, s32 priority) {
+typedef struct JKRDecomp {
+    /* 0x00 */ JKRThread mThread;
+} JKRDecomp; // size 0x7C
+
+extern JKRDecomp* lbl_8053A7F8; // JKRDecomp::sDecompObject
+
+JKRDecomp* fn_8007E094(JKRDecomp* self, s32 priority); // JKRDecomp's constructor
+
+JKRDecomp* fn_8007E094(JKRDecomp* self, s32 priority) {
     fn_80085474(&self->mThread, 0x4000, 0x10, priority);
     self->mThread.mDisposer.vtbl = lbl_80498D40;
     fn_80045D44(self->mThread.mThreadRecord);

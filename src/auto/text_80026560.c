@@ -1,6 +1,12 @@
 /* Functions from 0x80026560 to 0x80026E94, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkStruct_80026560 {
+    /* 0x000 */ u8 unk_0x0[0x2C5];
+    /* 0x2C5 */ u8 unk_0x2C5;
+    /* 0x2C6 */ u8 unk_0x2C6;
+} UnkStruct_80026560;
+
 s32 fn_80026D88(void) {
     return 6;
 }

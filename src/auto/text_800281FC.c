@@ -25,3 +25,9 @@ extern DestructorChain lbl_804B24A4;
 extern JSUPtrList lbl_8052E184;
 extern JSUPtrList lbl_8052E19C;
 
+void fn_800281FC(void) {
+    fn_80086F44(&lbl_8052E184);
+    __register_global_object(&lbl_8052E184, fn_80028268, &lbl_804B2498);
+    fn_80086F44(&lbl_8052E19C);
+    __register_global_object(&lbl_8052E19C, fn_80028268, &lbl_804B24A4);
+}

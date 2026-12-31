@@ -47,3 +47,35 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+u8 fn_801DB2C8(UnkActor* self) {
+    u8 mask = 0;
+    s32 i;
+
+    if (self->mRect.right - self->mRect.left > lbl_8053F2E4 && self->mRect.bottom - self->mRect.top > lbl_8053F2E4) {
+        mask = fn_801F2740(self, -1);
+        if (mask) {
+            Vec2f center;
+
+            fn_801F3128(self, &center);
+            for (i = 0; i < 4; i++) {
+                if (mask & (1 << i)) {
+                    Vec2f pos;
+
+                    if (fn_801F329C(self, i)) {
+                        Vec3f result;
+                        Vec3f worldPos;
+
+                        Vec3f_set(&worldPos, center.x, center.y, lbl_8053F2E4);
+                        fn_801CD0D0(&worldPos, &result);
+                        Vec2f_set(&pos, result.x, result.y);
+                    } else {
+                        Vec2f_set(&pos, center.x, center.y);
+                    }
+                    fn_80238548(i, self->unk_0x114, &pos, 1);
+                }
+            }
+        }
+    }
+    return mask;
+}

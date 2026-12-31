@@ -255,6 +255,19 @@ void fn_80025490(JAISound* self, JAISoundHandle* handle) {
     self->mHandle->mSound = self;
 }
 
+void fn_800254FC(JAISoundParams* self, const JASSoundParams* in, JASSoundParams* out, f32 volume) {
+    out->mVolume = self->mMove.mParams.mVolume * (in->mVolume * self->mProperty.mVolume) * volume;
+    out->mFxMix = self->mMove.mParams.mFxMix + (in->mFxMix + self->mProperty.mFxMix);
+    out->mPitch = self->mMove.mParams.mPitch * (in->mPitch * self->mProperty.mPitch);
+    out->mPan = in->mPan + self->mMove.mParams.mPan - 0.5f;
+    out->mDolby = in->mDolby + self->mMove.mParams.mDolby;
+}
+
+void fn_80025574(JAISound* self) {
+    self->vtbl = &lbl_804917D8;
+    self->mParams.mMove.mParams.init();
+}
+
 s32 fn_800257BC(void) {
     return 0;
 }

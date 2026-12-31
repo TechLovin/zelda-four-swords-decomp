@@ -71,7 +71,7 @@ typedef struct J2DIndTevStage {
 struct J2DTevBlock {
     /* 0x08 */ virtual void unk_0x08();
     /* 0x0C */ virtual void unk_0x0C();
-    /* 0x10 */ virtual void unk_0x10();
+    /* 0x10 */ virtual void loadTexture(s32 texMapID, u32 index);
     /* 0x14 */ virtual void unk_0x14();
     /* 0x18 */ virtual u8 getMaxStage();
     /* 0x1C */ virtual void unk_0x1C();
@@ -2672,14 +2672,14 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
     }
 }
 
-extern "C" JUTColor fn_800B116C(J2DMaterialFactory* __restrict factory, s32 idx, s32 no) {
+extern "C" JUTColor fn_800B116C(J2DMaterialFactory* factory, s32 idx, s32 no) {
     JUTColor defaultColor((J2DGXColor){0xFF, 0xFF, 0xFF, 0xFF});
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
-    if (initData->mTevKColorIdx[no] == 0xFFFF) {
-        return defaultColor;
+    if (initData->mTevKColorIdx[no] != 0xFFFF) {
+        return JUTColor(factory->mpTevKColor[initData->mTevKColorIdx[no]]);
     }
-    return JUTColor(factory->mpTevKColor[initData->mTevKColorIdx[no]]);
+    return defaultColor;
 }
 
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
@@ -2737,12 +2737,9 @@ extern "C" J2DIndTexOrder fn_800B13CC(J2DMaterialFactory* factory, s32 idx, s32 
 
 extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DIndTexMtx defaultMtx;
-    J2DIndInitData* indInitData = factory->mpIndInitData;
 
-    if (indInitData != 0) {
-        if (indInitData[idx].mEnabled == 1) {
-            return J2DIndTexMtx(indInitData[idx].mIndTexMtx[no]);
-        }
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return J2DIndTexMtx(factory->mpIndInitData[idx].mIndTexMtx[no]);
     }
     return defaultMtx;
 }

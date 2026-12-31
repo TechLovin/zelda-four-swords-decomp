@@ -360,6 +360,8 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void fn_8005C3A4(u8 width, s32 texOffsets);  // GXSetLineWidth
 void fn_8005C3E4(u8 size, s32 texOffsets);   // GXSetPointSize
 void fn_8005EBC4(s32 reg, GXColor color);    // GXSetTevColor
+void fn_8005FDF4(const Mtx mtx, u32 id);           // GXLoadPosMtxImm
+void fn_8005FEC8(const Mtx mtx, u32 id, s32 type); // GXLoadTexMtxImm
 void dtor_80084580(void* ptr);
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);

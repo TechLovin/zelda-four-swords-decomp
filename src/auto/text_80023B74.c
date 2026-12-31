@@ -156,6 +156,21 @@ void fn_80024A00(void);
 JAITempoMgr* fn_80024A04(JAISeq* self);
 }
 
+/* JAISeq::releaseChildTracks_ (name inferred) */
+static inline void JAISeq_releaseChildTracks(JAISeq* self) {
+    for (u32 group = 0; group < 2; group++) {
+        JASTrack* track = self->mTrack.mChildren[group];
+        if (track != 0) {
+            for (u32 index = 0; index < 16; index++) {
+                if (track->mChildren[index] != 0) {
+                    fn_8003626C(track->mChildren[index], 1);
+                }
+            }
+            fn_8003626C(track, 1);
+        }
+    }
+}
+
 extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos, void* audience, s32 param_4, s32 trackCount) {
     self->unk_0x3A4 = param_4;
     fn_80023D84(self, trackCount);

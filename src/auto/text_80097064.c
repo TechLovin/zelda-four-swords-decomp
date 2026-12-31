@@ -316,7 +316,7 @@ typedef struct J2DTextBox {
     /* 0x128 */ u32 mWhite; // JUtility::TColor
     /* 0x12C */ u32 mBlack; // JUtility::TColor
     /* 0x130 */ u8 mBinding;
-    /* 0x131 */ u8 unk_0x131;
+    /* 0x131 */ u8 mFontOwned;
     /* 0x132 */ s16 mStringLength;
 } J2DTextBox; // size 0x134
 

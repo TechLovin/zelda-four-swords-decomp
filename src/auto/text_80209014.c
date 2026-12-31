@@ -29,6 +29,8 @@ struct UnkChild_80209014 {
 }; // size 0x24
 
 struct UnkTarget_80209014 {
+    void setActive(u8 active) { unk_0x11C = active; }
+
     /* 0x000 */ u8 unk_0x000[0x11C];
     /* 0x11C */ u8 unk_0x11C; // active
 };

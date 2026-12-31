@@ -38,8 +38,6 @@ static inline void UnkStruct_803D9944_drawForPlayer(UnkStruct_803D9944* self, s3
 }
 
 void fn_803D9944(UnkStruct_803D9944* self) {
-    s32 frame;
-    s32 layer;
     s32 base;
     s32 i;
     f32 x;
@@ -64,9 +62,7 @@ void fn_803D9944(UnkStruct_803D9944* self) {
                 self->mPos.x = self->mPlayerPos[i].x;
                 self->mPos.y = self->mPlayerPos[i].y;
                 self->mPos.z = self->mPlayerPos[i].z;
-                frame = base + self->unk_0x24C;
-                layer = fn_8023DE58(i);
-                fn_803075AC(i - 0x22B, layer, &self->mPos, frame, 0, 2, -1, 1, 0, 1);
+                UnkStruct_803D9944_drawForPlayer(self, i, base + self->unk_0x24C);
             }
         }
         self->mPos.x = x;

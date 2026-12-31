@@ -1281,7 +1281,7 @@ extern "C" J3DGXColor* fn_800DE5D0(J3DTevBlock2* block, u32 idx) {
     return &block->mTevKColor[idx];
 }
 
-void fn_800DE5E4(J3DTevBlock2* block, u32 idx, u8 sel) {
+extern "C" void fn_800DE5E4(J3DTevBlock2* block, u32 idx, u8 sel) {
     block->mTevKColorSel[idx] = sel;
 }
 

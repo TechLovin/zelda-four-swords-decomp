@@ -1559,6 +1559,25 @@ extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AD6B8(J2DTevBlock16* self, ResFONT* resFont) {
+    if (resFont == NULL) {
+        return false;
+    }
+    JUTFont* font = (JUTFont*)fn_80084370(0x70);
+    if (font != NULL) {
+        font = fn_80090DF0(font, resFont, NULL);
+    }
+    if (font == NULL) {
+        return false;
+    }
+    if (self->field_0x1B1) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->field_0x1B1 = true;
+    return true;
+}
+
 extern "C" bool fn_800AD76C(J2DTevBlock16* self, JUTFont* font) {
     if (font == NULL) {
         return false;

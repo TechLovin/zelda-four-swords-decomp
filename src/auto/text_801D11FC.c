@@ -33,15 +33,15 @@ static inline f32 angleSize(s16 angle) {
     return lbl_8053F01C * fabsf(angle);
 }
 
+// Turns the actor by 8 degrees, to the side that is closer to where it is moving.
 void fn_801D11FC(UnkActor* self) {
-    s16 angle = self->mAngle;
-    s16 right = angle - 0x5B0;
-    s16 left = angle + 0x5B0;
     s16 target = atan2Angle(self->mVelX, self->mVelY);
-    f32 leftDistance = fabsf((s16)(target - left));
-    f32 rightDistance = fabsf((s16)(target - right));
+    s16 left = self->mAngle + 0x5B0;
+    s16 right = self->mAngle - 0x5B0;
+    f32 leftDistance = angleSize(target - left);
+    f32 rightDistance = angleSize(target - right);
 
-    if (lbl_8053F01C * leftDistance < lbl_8053F01C * rightDistance) {
+    if (leftDistance < rightDistance) {
         self->mAngle = left;
     } else {
         self->mAngle = right;

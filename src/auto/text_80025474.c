@@ -241,9 +241,17 @@ struct JAISound {
     /* 0x3C */ JAISoundParams mParams;
 }; // size 0x98
 
+struct JASTrack {
+    /* 0x000 */ u8 unk_0x000[0x1D0];
+    /* 0x1D0 */ u32 mChannelMgrCount;
+};
+
 extern "C" {
 
 extern JAISoundVtbl lbl_804917D8; /* JAISound's vtable */
+
+void fn_80036310(JASTrack* track, u32 count);                         /* sets the number of channel managers */
+void fn_800367C4(JASTrack* track, u32 index, JASSoundParams* params); /* JASTrack::assignExtBuffer */
 
 void fn_80025784(JAISound* self); /* JAISound::stop */
 

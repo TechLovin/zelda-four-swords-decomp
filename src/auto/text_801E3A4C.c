@@ -48,3 +48,13 @@ static inline u8 isActiveState(UnkActor* self) {
     }
     return result;
 }
+
+u8 fn_801E3A4C(UnkActor* self) {
+    u8 result = 0;
+
+    if (isActiveState(self) && (self->unk_0x230 & 0x2000) && fn_801CD2F8(self->unk_0x4) &&
+        self->unk_0x68 - self->unk_0x60 > lbl_8053F530 && self->unk_0x6C - self->unk_0x64 > lbl_8053F530) {
+        result = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+    }
+    return result;
+}

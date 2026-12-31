@@ -662,6 +662,10 @@ void fn_800AE400(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1B1) = 0;
 }
 
+s32 fn_800AE40C(void) {
+    return 0x54564238;
+}
+
 s32 fn_800AE418(void) {
     return 8;
 }

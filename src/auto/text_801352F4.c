@@ -3,3 +3,20 @@
 #include "common.h"
 
 #pragma exceptions on
+
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x7E];
+    /* 0x7E */ u8 unk_0x7E;
+    /* 0x7F */ u8 unk_0x7F[4];
+    /* 0x83 */ u8 unk_0x83;
+} UnkStruct_8053AAF8;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern void* lbl_8053ACA8;
+extern void* lbl_8053AD30;
+extern void* lbl_8053AD68;
+
+void fn_802B1610(void* arg0, s32 arg1, void* arg2);
+u8 fn_8030A308(void* arg0, s32 arg1);
+s32 fn_8030AAF4(s32 arg0);
+void fn_8037A708(void* arg0);

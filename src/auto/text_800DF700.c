@@ -516,7 +516,7 @@ J3DModelData* fn_800DF944(J3DModelData* self, s16 shouldDelete) {
         fn_800DFA38(&self->mMaterialTable, -1);
         if (&self->mJointTree != NULL) {
             self->mJointTree.vtable = lbl_8049BDE4;
-            fn_800BB7AC(self->mJointTree.mDrawMtxData, -1);
+            fn_800BB7AC(&self->mJointTree.mDrawMtxData, -1);
         }
         if (shouldDelete > 0) {
             dtor_80084580(self);

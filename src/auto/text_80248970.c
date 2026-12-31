@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkPlayer {
     /* 0x0000 */ u8 unk_0x0[0x4];
@@ -24,12 +25,16 @@ s32 fn_80248970(UnkPlayer* player) {
         if (i == index) {
             count++;
         } else if (fn_8022F514(i)) {
-            if (player->mLeader >= 0) {
-                if (player->mLeader == fn_8022F3DC(i)) {
+            s32 leader = player->mLeader;
+
+            if (leader >= 0) {
+                if (leader == fn_8022F3DC(i)) {
                     count++;
                 }
             } else {
-                if (player->mIndex == fn_8022F3DC(i)) {
+                s32 self = player->mIndex;
+
+                if (self == fn_8022F3DC(i)) {
                     count++;
                 }
             }

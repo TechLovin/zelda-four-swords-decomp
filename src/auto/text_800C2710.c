@@ -221,6 +221,10 @@ s32 fn_800DDF38(UnkStruct_800DDF24* arg0) {
     return arg0->unk_0x4;
 }
 
+s32 fn_800DDF40(UnkStruct_800DDF24* arg0) {
+    return arg0->unk_0x170;
+}
+
 void fn_800DDFAC(void) {
 
 }

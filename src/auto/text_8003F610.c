@@ -427,8 +427,53 @@ void fn_800450A8(void) {
 
 }
 
+s32 fn_8004632C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
 void fn_800489B0(void) {
 
+}
+
+BOOL fn_8004B27C(DVDCommandBlock* block) {
+    BOOL enabled;
+    DVDCommandBlock* prev;
+    DVDCommandBlock* next;
+
+    enabled = OSDisableInterrupts();
+    prev = block->prev;
+    next = block->next;
+    if (prev == NULL || next == NULL) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+    prev->next = next;
+    next->prev = prev;
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+void __DVDStoreErrorCode(u32 error) {
+    OSSramEx* sram;
+    u8 num;
+
+    if (error == 0x1234567) {
+        num = 255;
+    } else if (error == 0x1234568) {
+        num = 254;
+    } else {
+        u32 category = error >> 24;
+        u8 code = ErrorCode2Num(error & 0xFFFFFF);
+
+        if (category >= 6) {
+            category = 6;
+        }
+        num = code + category * 30;
+    }
+
+    sram = __OSLockSramEx();
+    sram->dvdErrorCode = num;
+    __OSUnlockSramEx(TRUE);
 }
 
 BOOL fn_8004B474(const DVDDiskID* id1, const DVDDiskID* id2) {

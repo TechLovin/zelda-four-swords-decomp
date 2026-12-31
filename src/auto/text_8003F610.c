@@ -874,7 +874,9 @@ typedef struct GXData {
     /* 0x288 */ GXTexRegion TexRegions1[8];
     /* 0x308 */ GXTexRegion TexRegions2[8];
     /* 0x388 */ GXTlutRegion TlutRegions[20];
-    /* 0x4C8 */ u8 unk_0x4C8[0xC];
+    /* 0x4C8 */ GXTexRegionCallback texRegionCallback;
+    /* 0x4CC */ GXTlutRegionCallback tlutRegionCallback;
+    /* 0x4D0 */ u8 unk_0x4D0[0x4];
     /* 0x4D4 */ u8 hasNrms;
     /* 0x4D5 */ u8 hasBiNrms;
     /* 0x4D6 */ u8 unk_0x4D6[0x5AB - 0x4D6];
@@ -5373,6 +5375,15 @@ void fn_8005BF6C(u8 dither) {
     reg = GX_GET_PE_REG(1);
     SET_REG_FIELD(reg, 1, 2, dither);
     GX_SET_PE_REG(1, reg);
+}
+
+void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
+    u32 reg = 0;
+
+    SET_REG_FIELD(reg, 1, 0, compareEnable);
+    SET_REG_FIELD(reg, 3, 1, func);
+    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    GX_SET_PE_REG(0, reg);
 }
 
 void fn_8005D0FC(void) {

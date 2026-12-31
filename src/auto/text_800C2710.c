@@ -1232,6 +1232,10 @@ void fn_800DE9E8(J3DTevBlock1* block, u32 idx, const J3DIndTevStage* stage) {
     block->mIndTevStage[idx].mInfo = stage->mInfo;
 }
 
+s32 fn_800DEA24(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4);
+}
+
 void fn_800DEA88(void) {
 
 }

@@ -229,6 +229,36 @@ typedef struct J2DAnmVtxColor {
     u16 getAnmTableNum(u8 index) const { return mAnmTableNum[index]; }
 } J2DAnmVtxColor;
 
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+    TVec2(const TVec2& other) {
+        x = other.x;
+        y = other.y;
+    }
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2() {}
+    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+    TBox2(const TBox2& other) : i(other.i), f(other.f) {}
+
+    /* 0x00 */ TVec2 i;
+    /* 0x08 */ TVec2 f;
+};
+
 /* Slot names follow JSystem where the use is clear */
 typedef struct J2DPictureEx {
     /* 0x08 */ virtual ~J2DPictureEx();

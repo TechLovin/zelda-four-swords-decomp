@@ -32,6 +32,7 @@ void fn_8003D7F4(UnkNode* node, s32 arg1, s32 arg2);
 void fn_8003E818(UnkNode* node, s32 arg1);
 void* fn_8003E074(UnkNode* node, void* arg1, u32 index);
 void* fn_8003D990(UnkNode* node, void* data, u32 size);
+void* fn_8003DC90(UnkNode* node, u32 id, s32 arg2, s32 arg3);
 void* fn_8003D65C(UnkNode* node, void* data, u32 size, u8 arg3);
 BOOL fn_8003DB58(UnkNode* node, u32* id, void* dst, u32 size);
 

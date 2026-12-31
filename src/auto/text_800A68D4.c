@@ -1371,6 +1371,11 @@ extern "C" void fn_800B60F8(J2DIndTexOrder* self, u8 indStage) {
     fn_8005E688(indStage, self->mTexCoordID, self->mTexMapID);
 }
 
+extern "C" void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);
+extern "C" void fn_800B6128(J2DIndTexOrder* self, u8 indStage) {
+    fn_8005E7CC(indStage, self->mTexCoordID, self->mTexMapID);
+}
+
 #pragma cplusplus on
 extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     if (self != 0) {

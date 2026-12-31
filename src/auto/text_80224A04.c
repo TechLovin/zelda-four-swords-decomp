@@ -20,6 +20,23 @@ struct UnkRect_80226AE0 {
     bool contains(const UnkVec2_80226AE0& pos) const {
         return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
     }
+
+    s32 getTileIndex(const UnkVec2_80226AE0& pos) const {
+        s32 x = pos.x - left;
+        s32 y = pos.y - top;
+
+        if (x < 0) {
+            x = 0;
+        } else if (x >= 0x200) {
+            x = 0x1FF;
+        }
+        if (y < 0) {
+            y = 0;
+        } else if (y >= 0x200) {
+            y = 0x1FF;
+        }
+        return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+    }
 };
 
 struct UnkStruct_802D6A9C {

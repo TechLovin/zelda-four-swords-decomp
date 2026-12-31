@@ -98,7 +98,7 @@ static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTe
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
-static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u32 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
     u32 reg = 0;
     reg = (reg & ~0x0002) | (enable << 1);
     reg = (reg & ~0x0001) | matSrc;

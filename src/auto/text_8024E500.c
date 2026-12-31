@@ -73,6 +73,18 @@ static inline s32 makeLstiParams(s32 index, s32 arg1, s32 arg2) {
     return arg1 | ((arg2 << 22) | (index << 17));
 }
 
+static inline void spawnLsti(UnkPlayer* player, s32 index, s32 arg2, s32 arg3) {
+    fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, makeLstiParams(index, arg2, arg3), -1, -1);
+}
+
+static inline void dropLsti(UnkPlayer* player) {
+    s32 index = player->unk_0x4;
+    s32 type = getUnkC10(player);
+    s32 level = getUnkC14(player);
+
+    spawnLsti(player, index, type, level);
+}
+
 /* Same code as fn_8024157C, inlined here. */
 static inline BOOL setUnkC14(UnkPlayer* player, s32 arg1) {
     if (player->unk_0xC10 == 0 || (arg1 >= 2 && player->unk_0xC10 == 2)) {
@@ -102,10 +114,11 @@ static inline BOOL setUnkC10(UnkPlayer* player, s32 arg1, s32 arg2) {
 
 void fn_8024E500(UnkPlayer* player) {
     if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4)) && getUnkC10(player) != 0) {
-        s32 index = player->unk_0x4;
+        s32 index = getPlayerIndex(player);
         s32 type = getUnkC10(player);
+        s32 level = getUnkC14(player);
 
-        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, makeLstiParams(index, type, getUnkC14(player)), -1, -1);
+        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, makeLstiParams(index, type, level), -1, -1);
         setUnkC10(player, 0, 1);
     }
 }

@@ -25,7 +25,10 @@ inline T** uninitialized_copy(T** first, T** last, T** result) {
 template <typename T>
 class TAllocator {
 public:
-    static void* allocateRaw(u32 size) { return fn_80084370(size); }
+    static void* allocateRaw(u32 size) {
+        void* ptr = fn_80084370(size);
+        return ptr;
+    }
     static void deallocateRaw(void* ptr) { dtor_80084580(ptr); }
 
     T* allocate(u32 count) { return (T*)allocateRaw(count * sizeof(T)); }

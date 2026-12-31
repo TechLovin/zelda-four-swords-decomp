@@ -563,6 +563,13 @@ extern "C" void* fn_800A41B8(J2DWindowEx* self, u8 index) {
     }
     return NULL;
 }
+
+#pragma cplusplus on
+extern "C" J2DMaterial* fn_800A4220(J2DWindowEx* self) {
+    return self->mContentsMaterial;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -185,27 +185,18 @@ void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }
 
-#pragma cplusplus on
-extern "C" void* fn_800A6544(const void* base, u32 offset);
-extern "C" f32* fn_800A652C(const void* base, u32 offset);
-extern "C" s16* fn_800A6514(const void* base, u32 offset);
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data) {
-    u16 trackNum = data->mTrackNum;
-    s16 frameMax = data->mFrameMax;
-    u8 attribute = data->mAttribute;
-    s32 decShift = data->mDecShift;
-
-    anm->mTrackNum = trackNum;
-    anm->mFrameMax = frameMax;
-    anm->mAttribute = attribute;
-    anm->mDecShift = decShift;
+    anm->mTrackNum = data->mTrackNum;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mDecShift = data->mDecShift;
     anm->mFrame = 0.0f;
     anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
     anm->mScaleData = fn_800A652C(data, data->mScaleOffset);
     anm->mRotData = fn_800A6514(data, data->mRotOffset);
     anm->mTransData = fn_800A652C(data, data->mTransOffset);
 }
-#pragma cplusplus reset
+
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

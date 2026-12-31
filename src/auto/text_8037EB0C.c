@@ -12,3 +12,11 @@ typedef struct UnkStruct_8053AD78 {
 } UnkStruct_8053AD78;
 
 extern UnkStruct_8053AD78* lbl_8053AD78;
+
+void fn_8037EB0C(f32* arg0, f32* arg1, f32* arg2, f32* arg3, u8* arg4) {
+    *arg0 = lbl_8053AD78->unk_0x5C;
+    *arg1 = lbl_8053AD78->unk_0x64;
+    *arg2 = lbl_8053AD78->unk_0x60;
+    *arg3 = lbl_8053AD78->unk_0x68;
+    *arg4 = lbl_8053AD78->unk_0xE6;
+}

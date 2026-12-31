@@ -266,6 +266,7 @@ void* fn_8008CAEC(GlobalObject* object, s16 flag) {
 }
 
 #pragma cplusplus on
+/* JUTFader::control */
 extern "C" void fn_8008CB40(JUTFader* self) {
     if (self->mStatusTimer >= 0 && self->mStatusTimer-- == 0) {
         self->mStatus = self->mNextStatus;

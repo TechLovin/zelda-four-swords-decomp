@@ -1091,6 +1091,14 @@ extern "C" const ResTIMG* fn_80098B14(J2DPicture* self, const ResTIMG* img, u8 i
     return 0;
 }
 
+/* J2DPicture::getTexture */
+extern "C" JUTTexture* fn_80098BFC(const J2DPicture* self, u8 index) {
+    if (index < 4) {
+        return self->mTexture[index];
+    }
+    return 0;
+}
+
 extern "C" const ResTIMG* fn_80098C20(J2DPicture* self, const char* name, u8 index) {
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
 }

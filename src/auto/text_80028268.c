@@ -35,6 +35,26 @@ struct JSUTree : public JSUPtrList, public JSUPtrLink {
     u8 removeChild(JSUTree* child) { return fn_80087298(this, child); }
 }; // size 0x1C
 
+/* JSUTreeIterator<T> */
+class JSUTreeIterator {
+public:
+    JSUTreeIterator() : mTree(0) {}
+    JSUTreeIterator(JSUTree* tree) : mTree(tree) {}
+    JSUTreeIterator& operator=(JSUTree* tree) {
+        mTree = tree;
+        return *this;
+    }
+    bool operator!=(const JSUTree* tree) const { return mTree != tree; }
+    JSUTreeIterator& operator++() {
+        mTree = mTree->getNextChild();
+        return *this;
+    }
+    void* getObject() const { return mTree->getObject(); }
+
+private:
+    /* 0x00 */ JSUTree* mTree;
+}; // size 0x4
+
 /* Told when its heap is freed. */
 struct JASDisposer {
     virtual ~JASDisposer();

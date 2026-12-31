@@ -178,40 +178,6 @@ void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* 
 void* fn_80084370(u32 size);                                                /* operator new */
 s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
 void fn_800BC2DC(J3DDisplayListObj* self);             /* J3DDisplayListObj::callDL */
-void fn_800D3DB4(J3DIndBlockFull* self);
-void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src);
-J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete);
-J3DIndTexCoordScale* fn_800BE7A8(J3DIndTexCoordScale* self);
-J3DIndTexMtx* fn_800BE7B4(J3DIndTexMtx* self, s16 shouldDelete);
-J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self);
-J3DIndTexOrder* fn_800BE828(J3DIndTexOrder* self);
-
-static inline void J3DIndTevStage_setInfo(J3DIndTevStage* self, const J3DIndTevStageInfo* info) {
-    self->mInfo = (self->mInfo & ~0x3) | info->mIndStage;
-    self->mInfo = (self->mInfo & ~0xC) | (info->mIndFormat << 2);
-    self->mInfo = (self->mInfo & ~0x70) | (info->mBiasSel << 4);
-    self->mInfo = (self->mInfo & ~0x1E00) | (info->mMtxSel << 9);
-    self->mInfo = (self->mInfo & ~0xE000) | (info->mWrapS << 13);
-    self->mInfo = (self->mInfo & ~0x70000) | (info->mWrapT << 16);
-    self->mInfo = (self->mInfo & ~0x100000) | (info->mPrev << 20);
-    self->mInfo = (self->mInfo & ~0x80000) | (info->mLod << 19);
-    self->mInfo = (self->mInfo & ~0x180) | (info->mAlphaSel << 7);
-}
-
-static inline J3DIndBlock* J3DIndBlock_ct(J3DIndBlock* self) {
-    self->vtbl = &lbl_8049A598;
-    return self;
-}
-
-static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
-    J3DIndBlock_ct(&self->base);
-    self->base.vtbl = &lbl_8049B8E4;
-    fn_80066FFC(self->mIndTexOrder, fn_800BE828, NULL, sizeof(J3DIndTexOrder), 4);
-    fn_80066FFC(self->mIndTexMtx, fn_800BE7F0, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
-    fn_80066FFC(self->mIndTexCoordScale, fn_800BE7A8, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
-    fn_800D3DB4(self);
-    return self;
-}
 
 typedef struct GDLObj {
     /* 0x00 */ u8* start;

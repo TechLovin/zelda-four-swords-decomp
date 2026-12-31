@@ -449,6 +449,8 @@ s32 gdev_cc_initinterrupts(void) {
     return 0;
 }
 
+// The circle buffer functions belong to another original file: drop dont_inline once this one is split.
+#pragma dont_inline on
 s32 gdev_cc_peek(void) {
     u8 buffer[GDEV_BUFFER_SIZE];
     s32 poll = fn_8007090C();
@@ -465,6 +467,7 @@ s32 gdev_cc_peek(void) {
 
     return poll;
 }
+#pragma dont_inline reset
 
 s32 gdev_cc_post_stop(void) {
     fn_8007061C();

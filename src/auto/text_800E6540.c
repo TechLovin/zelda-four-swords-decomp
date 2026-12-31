@@ -262,6 +262,22 @@ struct JPAResourceManager {
     /* 0x12 */ u16 mTexRegNum;
 };
 
+/* Has no members; the constructor does the loading. */
+typedef struct JPAResourceLoader {
+    /* 0x00 */ u8 unk_0x0;
+} JPAResourceLoader;
+
+typedef struct JPAResourceFileHeader {
+    /* 0x00 */ u32 mMagic;
+    /* 0x04 */ u32 mVersion;
+    /* 0x08 */ u16 mResNum;
+    /* 0x0A */ u16 mTexNum;
+    /* 0x0C */ u32 mTexOffset;
+} JPAResourceFileHeader; // size 0x10
+
+JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr);
+void fn_800F3398(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr); // load_jpc
+
 s32 fn_8006D828(const char* a, const char* b);                       // strcmp
 void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName); // JUTTexture::storeTIMG
 void fn_80092984(JUTTexture* self, s32 mapID);                       // JUTTexture::load

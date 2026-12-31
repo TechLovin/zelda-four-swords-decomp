@@ -546,6 +546,16 @@ void fn_800E697C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005EBC4(1, prm);
 }
 
+void fn_800E6C84(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor env = ptcl->mEnvClr;
+
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(2, env);
+}
+
 void fn_800E6D08(JPAEmitterWorkData* work) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s16 keyFrame;

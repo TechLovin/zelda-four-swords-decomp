@@ -381,7 +381,23 @@ struct TNodeLinkList {
 };
 
 extern "C" void fn_800879CC(TNodeLinkList* self, TPRIsEqual_pointer predicate);
+
+/* JGadget::TNodeLinkList::remove */
+extern "C" void fn_800879A0(TNodeLinkList* self, TLinkListNode* node) {
+    fn_800879CC(self, TPRIsEqual_pointer(node));
+}
+
+/* JGadget::TNodeLinkList::remove_if */
+extern "C" void fn_800879CC(TNodeLinkList* self, TPRIsEqual_pointer predicate) {
+    TNodeLinkList removed;
+
+    self->Remove_if(predicate, removed);
+}
 #pragma cplusplus reset
+
+u32 fn_80087AB4(void* self, u32 size) {
+    return size * 2;
+}
 
 void fn_80087ABC(void) {
 

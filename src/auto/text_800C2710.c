@@ -2445,6 +2445,37 @@ extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexCoordIdx[no] != 0xFFFF) {
+        return J3DTexCoord(factory->mpTexCoordInfo[initData->mTexCoordIdx[no]]);
+    }
+    return J3DTexCoord(lbl_80463450[0]);
+}
+
+extern "C" J3DTexMtx* fn_800CB1F4(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DTexMtx* texMtx = 0;
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexMtxIdx[no] != 0xFFFF) {
+        texMtx = new J3DTexMtx(factory->mpTexMtxInfo[initData->mTexMtxIdx[no]]);
+    }
+    return texMtx;
+}
+
+extern "C" u8 fn_800CB28C(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mCullModeIdx != 0xFF) {
+        return factory->mpCullMode[initData->mCullModeIdx];
+    }
+    return 0xFF;
+}
+
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexMtx defaultMtx;
 

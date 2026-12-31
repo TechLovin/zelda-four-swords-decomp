@@ -748,6 +748,21 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
     return fn_800921F8(self, resType, archive);
 }
 
+void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {
+    fn_800925B8(self, img, palette, palette != NULL ? palette->mTlutName : 0);
+}
+
+void fn_800926F0(JUTTexture* self, JUTPalette* palette) {
+    if (self->mTexInfo->indexTexture) {
+        if (palette == NULL && self->mEmbPalette != NULL) {
+            self->mAttachedPalette = self->mEmbPalette;
+        } else {
+            self->mAttachedPalette = palette;
+        }
+        fn_80092888(self, self->mAttachedPalette->mTlutName);
+    }
+}
+
 JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80499510;

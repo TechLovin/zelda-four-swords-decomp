@@ -176,7 +176,16 @@ extern u32 lbl_8053A7F0;         // JKRArchive::sCurrentDirID
 extern JKRArchive* lbl_8053A8A0; // JKRFileLoader::sCurrentVolume
 extern JKRHeap* lbl_8053A8AC;    // JKRHeap::sCurrentHeap
 
-void* fn_80083120(JKRArchive* self); // JKRFileLoader's constructor
+/* A path component, lower-cased and hashed. */
+typedef struct JKRArcName {
+    /* 0x000 */ u16 mHash;
+    /* 0x002 */ u16 mLength;
+    /* 0x004 */ char mString[0x100];
+} JKRArcName;
+
+s32 fn_8006D828(const char* a, const char* b);       // strcmp
+void* fn_80083120(JKRArchive* self);                 // JKRFileLoader's constructor
+void* fn_80083178(JKRArchive* self, s16 shouldDelete); // JKRFileLoader's destructor
 
 void fn_800838F4(void* ptr, JKRHeap* heap);                                   // JKRHeap::free
 SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findDirectory

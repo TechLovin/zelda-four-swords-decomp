@@ -188,6 +188,7 @@ extern "C" s32 fn_80034148(JASSeqParser* self, JASTrack* track, u32* args) {
     self->unkVirtual_0x18(track, args[0]);
     return 0;
 }
+#pragma cplusplus reset
 
 s32 fn_8003417C(void* unused, JASTrack* track, u32* args) {
     u16 value = fn_8003807C(track, args[0]);
@@ -199,8 +200,6 @@ s32 fn_800341E4(void* unused, JASTrack* track, u32* args) {
     fn_800380A0(track, args[0], args[1]);
     return 0;
 }
-
-#pragma cplusplus reset
 
 s32 fn_80034218(void* unused, JASTrack* track, u32* args) {
     JASTrack* parent = track->mParent;

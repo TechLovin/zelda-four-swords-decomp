@@ -469,6 +469,10 @@ JUTPalette* fn_800AEE4C(J2DTevBlock1* self, u32 index) {
     return self->mPalette[index];
 }
 
+JUTFont* fn_800AEE6C(J2DTevBlock1* self) {
+    return self->mFont;
+}
+
 void fn_800AEE94(void) {
 
 }

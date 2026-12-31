@@ -532,7 +532,8 @@ typedef struct JKRSolidHeap {
     /* 0x30 */ u8* mStart;
     /* 0x34 */ u8* mEnd;
     /* 0x38 */ u32 mSize;
-    /* 0x3C */ u8 unk_0x3C[0x30];
+    /* 0x3C */ u8 unk_0x3C[0x2C];
+    /* 0x68 */ u8 mErrorFlag;
     /* 0x6C */ u32 mFreeSize;
     /* 0x70 */ u8* mSolidHead;
     /* 0x74 */ u8* mSolidTail;

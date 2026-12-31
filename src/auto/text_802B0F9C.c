@@ -44,3 +44,49 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 void fn_801F0E34(UnkStruct_802B11D0* actor, u32 soundId, s32 arg2);
 
 extern const f32 lbl_805409BC; /* 1.0f */
+
+#pragma exceptions on
+void fn_802B0F9C(UnkStruct_802B11D0* self) {
+    switch (self->unk_0x238) {
+        case 0:
+            if (fn_802D800C(fn_802D6A9C(), self->mFlag) || self->unk_0x94 != 0) {
+                self->unk_0x248 = 1;
+                if (self->mType == 0 || self->mType == 2 || self->mType == 4) {
+                    self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0xBD, 0, 0, NULL, NULL, 1, lbl_805409BC);
+                    if (self->mType != 4) {
+                        self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0x54A, 0, 0, NULL, NULL, 1, lbl_805409BC);
+                    }
+                }
+                fn_801F0E34(self, 0x30005, 0);
+                self->unk_0xB0 = 0xC;
+                self->unk_0x238 = 1;
+                self->unk_0x24C = 1;
+                self->unk_0x94 = 0;
+            }
+            break;
+        case 1: {
+            s32 flag = self->mFlag;
+            if (flag != 0 && !fn_802D800C(fn_802D6A9C(), flag)) {
+                UnkEffect* effect = self->unk_0x230;
+                UnkEffect* effect2;
+                if (effect != NULL) {
+                    effect->unk_0xF4 |= 1;
+                    effect->unk_0x24 = 1;
+                    self->unk_0x230 = NULL;
+                }
+                effect2 = self->unk_0x234;
+                if (effect2 != NULL) {
+                    effect2->unk_0xF4 |= 1;
+                    effect2->unk_0x24 = 1;
+                    self->unk_0x234 = NULL;
+                }
+                self->unk_0xB0 = 0xD;
+                self->unk_0x248 = 0;
+                self->unk_0x238 = 0;
+                self->unk_0x24C = 0;
+            }
+            break;
+        }
+    }
+}
+#pragma exceptions reset

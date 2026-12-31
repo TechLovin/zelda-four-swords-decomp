@@ -372,7 +372,29 @@ typedef struct CARDControl {
     /* 0x10C */ DVDDiskID* diskID;
 } CARDControl; // size 0x110
 
+#define CARD_FILENAME_MAX 32
+
+typedef struct CARDDir {
+    /* 0x00 */ u8 gameName[4];
+    /* 0x04 */ u8 company[2];
+    /* 0x06 */ u8 padding0;
+    /* 0x07 */ u8 bannerFormat;
+    /* 0x08 */ u8 fileName[CARD_FILENAME_MAX];
+    /* 0x28 */ u32 time;
+    /* 0x2C */ u32 iconAddr;
+    /* 0x30 */ u16 iconFormat;
+    /* 0x32 */ u16 iconSpeed;
+    /* 0x34 */ u8 permission;
+    /* 0x35 */ u8 copyTimes;
+    /* 0x36 */ u16 startBlock;
+    /* 0x38 */ u16 length;
+    /* 0x3A */ u8 padding1[2];
+    /* 0x3C */ u32 commentAddr;
+} CARDDir; // size 0x40
+
 extern CARDControl lbl_804B5BA0[2]; // __CARDBlock
+extern u32 lbl_80496C60[8];         // SectorSizeTable
+extern u16 lbl_80539CC8;            // __CARDVendorID
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback

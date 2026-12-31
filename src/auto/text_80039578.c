@@ -155,3 +155,4 @@ extern "C" void fn_80039578(void) {
     }
 }
 #pragma cplusplus reset
+__declspec(section ".ctors") extern void (*const fn_80039578_reference)(void) = fn_80039578;

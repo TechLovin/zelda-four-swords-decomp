@@ -53,8 +53,8 @@ void fn_800334D0(JASSeqCtrl* ctrl, u32 index);
 void fn_8003353C(JASSeqCtrl* ctrl);
 void fn_800335CC(JASSeqCtrl* ctrl);
 
-static inline u32 JASSeqReader_get24(JASSeqReader* reader, u32 offset) {
-    return *(u32*)(reader->mBase + (offset - 1)) & 0xFFFFFF;
+static inline u32 JASSeqReader_get24(JASSeqReader* reader, s32 offset) {
+    return *(u32*)(reader->mBase + offset - 1) & 0xFFFFFF;
 }
 
 static inline s32 JASSeqCtrl_findIntr(JASSeqCtrl* ctrl) {
@@ -121,6 +121,30 @@ void fn_80033394(JASSeqCtrl* ctrl, void* base, u32 offset) {
     ctrl->mReader.mCurPos = ctrl->mReader.mBase + offset;
 }
 
+s32 fn_800333D8(JASSeqCtrl* ctrl, JASTrack* track) {
+    if (ctrl->mReader.mBase == NULL) {
+        return 0;
+    }
+    fn_800334D0(ctrl, 6);
+    fn_800335CC(ctrl);
+    if (ctrl->unk_0x51 != 0) {
+        if (!fn_800374C8(track, 0)) {
+            return 0;
+        }
+        ctrl->unk_0x51 = 0;
+    }
+    if (ctrl->mWaitTimer > 0) {
+        ctrl->mWaitTimer--;
+    }
+    fn_8003353C(ctrl);
+    while ((ctrl->mWaitTimer == 0 || ctrl->unk_0x44 != 0) && ctrl->unk_0x51 == 0) {
+        if (ctrl->mParser->vtable->parse(ctrl->mParser, track) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
+
 void fn_800334D0(JASSeqCtrl* ctrl, u32 index) {
     if (ctrl->unk_0x4E & (1 << index)) {
         ctrl->unk_0x4C |= 1 << index;
@@ -142,6 +166,24 @@ BOOL fn_80033514(JASSeqCtrl* ctrl) {
     ctrl->mReader.mCurPos = (u8*)ctrl->unk_0x44;
     ctrl->unk_0x44 = 0;
     return TRUE;
+}
+
+void fn_8003353C(JASSeqCtrl* ctrl) {
+    s32 index;
+    u32 offset;
+
+    if (ctrl->unk_0x44 != 0) {
+        return;
+    }
+    index = JASSeqCtrl_findIntr(ctrl);
+    if (index < 0) {
+        return;
+    }
+    offset = ctrl->unk_0x48;
+    offset += index * 3;
+    offset = JASSeqReader_get24(&ctrl->mReader, offset);
+    ctrl->unk_0x44 = (u32)ctrl->mReader.mCurPos;
+    ctrl->mReader.mCurPos = ctrl->mReader.mBase + offset;
 }
 
 void fn_800335CC(JASSeqCtrl* ctrl) {

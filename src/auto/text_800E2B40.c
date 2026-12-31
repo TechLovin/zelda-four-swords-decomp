@@ -482,7 +482,16 @@ typedef struct J3DShape {
     /* 0x30 */ u8 unk_0x30[0x1C];
     /* 0x4C */ J3DVertexData* mVertexData;
     /* 0x50 */ J3DDrawMtxData* mDrawMtxData;
+    /* 0x54 */ u8 unk_0x54[0x10];
+    /* 0x64 */ u32 mBumpMtxOffset;
 } J3DShape; /* the rest isn't known here */
+
+u32 fn_800BCE64(const J3DShape* self); /* J3DShape::countBumpMtxNum */
+s32 fn_800E3B3C(J3DMtxBuffer* self, J3DModelData* modelData);              /* J3DMtxBuffer::createAnmMtx */
+s32 fn_800E3BA0(J3DMtxBuffer* self, J3DModelData* modelData);              /* createWeightEnvelopeMtx */
+s32 fn_800E3BFC(J3DMtxBuffer* self);                                       /* setNoUseDrawMtx */
+s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum); /* createDoubleDrawMtx */
+s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum); /* createBumpMtxArray */
 
 typedef struct J3DShapeTable {
     /* 0x0 */ void* vtable;

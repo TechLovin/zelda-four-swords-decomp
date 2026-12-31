@@ -31,34 +31,6 @@ static inline void copyEntry(SortEntry* dst, const SortEntry* src) {
     dst->unk_0x8 = src->unk_0x8;
 }
 
-static inline void removeEntry(SortList* self, s32 i) {
-    SortEntry* entry = &self->entries[i];
-
-    if (entry->unk_0x0 != NULL) {
-        entry->unk_0x0->unk_0x11C = 0;
-        entry->unk_0x0->unk_0x11D = 0;
-    }
-    for (; i < self->count - 1; i++, entry++) {
-        s32 next = i + 1;
-        copyEntry(entry, &self->entries[next]);
-    }
-    self->count--;
-}
-
-static inline u8 removeFinished(SortList* self) {
-    u8 removed = FALSE;
-    s32 i;
-
-    for (i = 0; i < self->count; i++) {
-        if (self->entries[i].unk_0x8 == -1) {
-            removeEntry(self, i);
-            removed = TRUE;
-            break;
-        }
-    }
-    return removed;
-}
-
 void fn_801EA594(SortList* self) {
     s32 i;
     u8 removed;

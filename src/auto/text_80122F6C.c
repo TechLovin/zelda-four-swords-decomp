@@ -7,7 +7,6 @@
 extern const f32 lbl_8053C9B4;
 extern const f32 lbl_8053C9B8;
 extern const f32 lbl_8053C9BC;
-extern const f32 lbl_8053C9C4;
 
 s32 fn_8022E970(s32 index);
 s32 fn_80230CFC(s32 index);

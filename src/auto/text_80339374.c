@@ -68,3 +68,41 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->right = right;
     rect->bottom = bottom;
 }
+
+void fn_80339374(UnkActor_80339374* self) {
+    s32 i;
+
+    self->unk_0x094 = self->mParams & 0xF;
+    self->unk_0x108 = 10000;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x238 = (self->mParams >> 4) & 0xF;
+    self->unk_0x23C = (self->mParams >> 8) & 0xF;
+    self->unk_0x258 = lbl_805420C8;
+    self->mEffect1 = NULL;
+    self->mEffect2 = NULL;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x25C[i] = 0;
+        self->unk_0x26C[i] = 0;
+        self->unk_0x248[i] = 0;
+        self->unk_0x260[i] = 0;
+    }
+
+    if (self->mEffect1 == NULL) {
+        Vec3f pos;
+
+        setVec3f(&pos, self->mPos.x, lbl_805420AC + self->mPos.y, self->mPos.z);
+        self->mEffect1 = fn_8013CC50(self->mLayer, &pos, 0x4E0, 1, 2, NULL, NULL, 1, lbl_805420BC);
+    }
+    if (self->mEffect2 == NULL) {
+        Vec3f pos;
+
+        setVec3f(&pos, self->mPos.x, lbl_805420AC + self->mPos.y, self->mPos.z);
+        self->mEffect2 = fn_8013CC50(self->mLayer, &pos, 0x4E1, 1, 2, NULL, NULL, 1, lbl_805420BC);
+    }
+
+    UnkRect_set(&self->unk_0x060, lbl_805420D8, lbl_805420D8, lbl_805420DC, lbl_805420E0);
+}

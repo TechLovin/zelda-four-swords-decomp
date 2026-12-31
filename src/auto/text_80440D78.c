@@ -93,3 +93,11 @@ public:
     /* 0x04 */ J2DPane* mScreen;
 };
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_80440D78(UnkClass_80440C6C* self, const ResTIMG* timg) {
+    self->mScreen->search('Pba04')->show();
+    ((J2DPicture*)self->mScreen->search('Pba02'))->changeTexture(timg, 0);
+}
+#pragma cplusplus reset

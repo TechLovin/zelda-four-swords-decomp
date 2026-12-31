@@ -799,6 +799,16 @@ public:
     /* 0x34 */ u16* mUpdateMaterialID;
 };
 
+class J2DAnmColor : public J2DAnmBase {
+public:
+    u16 getUpdateMaterialNum() const { return mUpdateMaterialNum; }
+    u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
+
+    /* 0x10 */ u8 unk_0x10[0x18 - 0x10];
+    /* 0x18 */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
+};
+
 class J2DAnmTexPattern : public J2DAnmBase {
 public:
     u16 getUpdateMaterialNum() const { return mUpdateMaterialNum; }

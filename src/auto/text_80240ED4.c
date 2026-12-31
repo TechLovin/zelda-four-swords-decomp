@@ -14,3 +14,7 @@ BOOL fn_80240EF4(UnkActor_80240ED4* self) {
     return self->unk_0x1240 == 0x42 || self->unk_0x1240 == 0x43;
 }
 
+BOOL fn_80240F14(UnkActor_80240ED4* self) {
+    return self->unk_0x1240 == 0x41;
+}
+

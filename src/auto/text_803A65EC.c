@@ -8,3 +8,9 @@ typedef struct UnkStruct_8053AD90 {
 
 extern UnkStruct_8053AD90* lbl_8053AD90;
 
+s32 fn_803A65EC(void) {
+    if (lbl_8053AD90 != NULL) {
+        return lbl_8053AD90->unk_0x80;
+    }
+    return 5;
+}

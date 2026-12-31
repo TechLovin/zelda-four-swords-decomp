@@ -197,12 +197,12 @@ extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* bas
 /* JASHeap::getTailHeap */
 extern "C" JASHeap* fn_800287BC(JASHeap* self) {
     JASCriticalSection lock(self->mMutex);
-    JSUTreeBase* tail;
+    JSUTree* tail;
 
     if (self->unk_0x40 == 0) {
-        tail = ((JSUTreeBase*)&self->mTree)->getFirstChild();
+        tail = self->mTree.getFirstChild();
     } else {
-        tail = ((JSUTreeBase*)&self->unk_0x40->mTree)->getNextChild();
+        tail = self->unk_0x40->mTree.getNextChild();
     }
     if (tail == 0) {
         return 0;

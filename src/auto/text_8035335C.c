@@ -63,8 +63,7 @@ extern "C" void fn_8035335C(UnkActor* self) {
     self->unk_0x238 = 0;
     self->unk_0x26C = fn_802D6A9C()->unk_0xCC;
     self->unk_0x230 = 0;
-    TColor color = fn_8018330C();
-    self->mStartColor = color.toUInt32();
+    self->mStartColor = fn_8018330C().toUInt32();
     self->mColor = self->mStartColor;
     self->mRed = (self->mStartColor >> 24) & 0xFF;
     self->mGreen = (self->mStartColor >> 16) & 0xFF;

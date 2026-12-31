@@ -326,8 +326,6 @@ void fn_8002A218(s16* buffer, u32 count, JASMixCallback callback) {
     }
 }
 
-#pragma push
-#pragma dont_inline on
 void fn_8002A2D8(s16* buffer, u32 count, JASMixCallback callback) {
     s16* src;
     s16* dst = buffer;

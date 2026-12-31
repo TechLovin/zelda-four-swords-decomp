@@ -553,8 +553,8 @@ extern "C" void fn_8009395C(J2DOrthoGraph* self, TBox2* dst, const TBox2* src) {
     f32 ix = self->mBounds.i.x >= 0.0f ? self->mBounds.i.x : 0.0f;
     f32 iy = self->mBounds.i.y >= 0.0f ? self->mBounds.i.y : 0.0f;
     f32 x0 = widthPower * (src->i.x - self->mOrtho.i.x) + ix;
-    f32 y0 = heightPower * (src->i.y - self->mOrtho.i.y) + iy;
     f32 x1 = widthPower * (src->f.x - self->mOrtho.i.x) + ix;
+    f32 y0 = heightPower * (src->i.y - self->mOrtho.i.y) + iy;
     f32 y1 = heightPower * (src->f.y - self->mOrtho.i.y) + iy;
 
     dst->set(x0, y0, x1, y1);

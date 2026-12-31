@@ -546,6 +546,8 @@ public:
 
     s32 getWidth() const { return mTexInfo->width; }
     s32 getHeight() const { return mTexInfo->height; }
+    s32 getFormat() const { return mTexInfo->format; }
+    s32 getTransparency() const { return mTexInfo->alphaEnabled; }
     const ResTIMG* getTexInfo() const { return mTexInfo; }
 
     /* 0x00 */ u8 unk_0x00[0x20];

@@ -3777,6 +3777,18 @@ extern "C" bool fn_800B2C0C(J2DPictureEx* self, u8 index) {
     return true;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800B2C60(J2DPictureEx* self, f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90) {
+    J2DMaterial* material = self->mMaterial;
+    if (material != NULL && material->mTevBlock != NULL && self->mVisible && index < material->mTexGenNum) {
+        JUTTexture* texture = material->mTevBlock->getTexture(index);
+        if (texture != NULL) {
+            self->draw(x, y, texture->getWidth(), texture->getHeight(), mirrorX, mirrorY, rotate90);
+        }
+    }
+}
+#pragma cplusplus reset
+
 extern "C" void fn_800B387C(J2DPictureEx* self, s32 texMapID, u8 index) {
     if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
         self->mMaterial->mTevBlock->loadTexture(texMapID, index);

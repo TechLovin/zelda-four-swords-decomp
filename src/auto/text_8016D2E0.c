@@ -29,3 +29,12 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_8016D2E0(UnkStruct_8016D2E0* arg0) {
+    Vec3f offset;
+
+    if (arg0->unk_0x1C5) {
+        Vec3f_set(&offset, lbl_8053D958, lbl_8053D958, lbl_8053D944);
+        fn_8016A7DC(arg0, arg0->unk_0x00C, &offset, -1, 1, 1, lbl_8053D940, lbl_8053D960);
+    }
+}

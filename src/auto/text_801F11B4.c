@@ -75,7 +75,7 @@ public:
 extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 extern const f32 lbl_8053F740;     // 0.0f
-extern f32 lbl_8053F7A4;           // 8.0f
+extern const f32 lbl_8053F7A4;     // 8.0f
 
 u16 fn_801F6874(s32 direction); // direction to angle
 UnkScene* fn_802D6A9C(void);

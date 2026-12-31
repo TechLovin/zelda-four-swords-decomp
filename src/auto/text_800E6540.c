@@ -1217,6 +1217,12 @@ JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData
     return self;
 }
 
+JPAFieldBlock* fn_800EE710(JPAFieldBlock* self, const JPAFieldBlockData* data, struct JKRHeap* heap) {
+    self->mData = data;
+    fn_800EE748(self, heap);
+    return self;
+}
+
 extern u8 lbl_8049C0AC[];
 void* fn_800EEA34(void* self, s16 flag) {
     if (self != NULL) {
@@ -1423,6 +1429,30 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
     TVec3f trans;
 
     fn_800EF0CC(src, dst, &scale, &trans);
+}
+
+f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
+    s32 count;
+    s32 half;
+
+    if (time < keyFrames[0]) {
+        return keyFrames[1];
+    }
+    count = keyNum;
+    if (keyFrames[(count - 1) * 4] <= time) {
+        return keyFrames[(count - 1) * 4 + 1];
+    }
+    while (count > 1) {
+        half = count / 2;
+        if (time >= keyFrames[half * 4]) {
+            keyFrames += half * 4;
+            count -= half;
+        } else {
+            count = half;
+        }
+    }
+    return JMAHermiteInterpolation(time, keyFrames[0], keyFrames[1], keyFrames[3], keyFrames[4], keyFrames[5],
+                                   keyFrames[6]);
 }
 
 extern u8 lbl_8049C178[];

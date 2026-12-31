@@ -5,12 +5,23 @@
 #pragma exceptions on
 #pragma cplusplus on
 
-typedef void (*ArrayElementFunc)(void* element, s16 flag);
+typedef void* ConstructorDestructor;
+
+#define CTORCALL_COMPLETE(ctor, element) (((void (*)(void*, s16))(ctor))((element), 1))
+#define DTORCALL_COMPLETE(dtor, element) (((void (*)(void*, s16))(dtor))((element), -1))
 
 /* CodeWarrior runtime: destroys the elements built so far if __construct_array is interrupted */
 class PartialArrayDestructor {
+private:
+    /* 0x00 */ void* mArray;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u32 mCount;
+    /* 0x0C */ ConstructorDestructor mDtor;
+
 public:
-    PartialArrayDestructor(void* array, u32 size, u32 count, ArrayElementFunc dtor) {
+    /* 0x10 */ u32 i;
+
+    PartialArrayDestructor(void* array, u32 size, u32 count, ConstructorDestructor dtor) {
         mArray = array;
         mSize = size;
         mCount = count;
@@ -20,22 +31,22 @@ public:
 
     /* dtor_800670F8 */
     ~PartialArrayDestructor() {
-        u8* element;
+        char* element;
 
         if (i < mCount && mDtor != NULL) {
-            for (element = (u8*)mArray + mSize * i; i > 0; i--) {
+            for (element = (char*)mArray + mSize * i; i > 0; i--) {
                 element -= mSize;
-                mDtor(element, -1);
+                DTORCALL_COMPLETE(mDtor, element);
             }
         }
     }
-
-private:
-    /* 0x00 */ void* mArray;
-    /* 0x04 */ u32 mSize;
-    /* 0x08 */ u32 mCount;
-    /* 0x0C */ ArrayElementFunc mDtor;
-
-public:
-    /* 0x10 */ u32 i;
 };
+
+extern "C" void fn_80066FFC(void* array, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+    PartialArrayDestructor destructor(array, size, count, dtor);
+    char* element;
+
+    for (destructor.i = 0, element = (char*)array; destructor.i < count; destructor.i++, element += size) {
+        CTORCALL_COMPLETE(ctor, element);
+    }
+}

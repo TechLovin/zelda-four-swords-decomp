@@ -61,3 +61,38 @@ static inline void setVec3f(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+BOOL fn_80157C68(UnkActor_80157C68* self) {
+    s32 type;
+
+    if (self->mState == 13) {
+        return TRUE;
+    }
+    if (self->mPos.z > lbl_8053D3D8) {
+        return FALSE;
+    }
+
+    self->unk_0x2B8.x = self->mPos.x;
+    self->unk_0x2B8.y = self->mPos.y;
+    self->unk_0x2B8.z = self->mPos.z;
+    self->unk_0x2B8.x = (s32)self->unk_0x2B8.x & 0xFFF8;
+    self->unk_0x2B8.y = (s32)self->unk_0x2B8.y & 0xFFF8;
+    self->unk_0x2B8.x += lbl_8053D388 * sinShort(fn_801F6874(self->mDirection));
+    self->unk_0x2B8.y += lbl_8053D388 * cosShort(fn_801F6874(self->mDirection));
+
+    type = fn_8022461C(&self->unk_0x2B8, self->mLayer);
+    if (type == 2 || type == 3 || type == 14) {
+        if (type == 14 && fn_802DE9A0() == TRUE) {
+            self->unk_0x2A8 = 1;
+        }
+        self->unk_0xD8 = 0;
+        self->unk_0xDC = 0;
+        setVec3f(&self->unk_0x3C, lbl_8053D378, lbl_8053D378, lbl_8053D378);
+        setVec3f(&self->unk_0x2AC, lbl_8053D378, lbl_8053D378, lbl_8053D378);
+        self->unk_0x254 = 10000;
+        self->mState = 12;
+        self->unk_0x108 = 200;
+        return TRUE;
+    }
+    return FALSE;
+}

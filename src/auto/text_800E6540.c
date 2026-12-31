@@ -1928,3 +1928,11 @@ u32 fn_800F38C4(JPAResourceManager* self, u16 userIndex) {
     return userWork;
 }
 
+JPATexture* fn_800F3920(JPATexture* self, const JPATextureData* data) {
+    self->vtable = lbl_8049C3A8;
+    JUTTexture_init(&self->mTexture);
+    self->mData = data;
+    fn_800923D8(&self->mTexture, (const ResTIMG*)self->mData->mImg, 0);
+    return self;
+}
+

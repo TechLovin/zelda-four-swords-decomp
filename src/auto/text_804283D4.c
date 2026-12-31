@@ -347,6 +347,10 @@ void* fn_804285F4(MovieOpenThread* self, void* param) {
     return NULL;
 }
 
+BOOL fn_804286A0(void) {
+    return lbl_8053AEB8 == 2;
+}
+
 u8 fn_804287DC(void) {
     return lbl_8052AAD0.mState;
 }

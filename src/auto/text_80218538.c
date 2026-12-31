@@ -32,7 +32,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern f32 lbl_8053FC40;
 
 u8 fn_801CD2F8(s32 index);
 u8 fn_8022B978(s32 layer, const UnkBox* rect, u8 anyCorner);

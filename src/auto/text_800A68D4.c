@@ -345,12 +345,35 @@ struct JUTColor : public J2DGXColor {
     }
 };
 
+typedef struct J2DTevStageInfo {
+    /* 0x00 */ u8 unk_0x00[0x14];
+} J2DTevStageInfo; // size 0x14
+
+typedef struct J2DTevSwapModeInfo {
+    /* 0x0 */ u8 mRasSel;
+    /* 0x1 */ u8 mTexSel;
+    /* 0x2 */ u8 unk_0x2[2];
+} J2DTevSwapModeInfo; // size 0x4
+
+typedef struct J2DTevSwapModeTableInfo {
+    /* 0x0 */ u8 mR;
+    /* 0x1 */ u8 mG;
+    /* 0x2 */ u8 mB;
+    /* 0x3 */ u8 mA;
+} J2DTevSwapModeTableInfo; // size 0x4
+
 typedef struct J2DMaterialInitData {
-    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ u8 mTevStageNumIdx;
+    /* 0x05 */ u8 unk_0x05[0x3];
     /* 0x08 */ u16 mMatColorIdx[2];
     /* 0x0C */ u8 unk_0x0C[0x4A - 0x0C];
     /* 0x4A */ u16 mTevKColorIdx[4];
-    /* 0x52 */ u8 unk_0x52[0xE8 - 0x52];
+    /* 0x52 */ u8 unk_0x52[0x9A - 0x52];
+    /* 0x9A */ u16 mTevStageIdx[16];
+    /* 0xBA */ u8 unk_0xBA[0xDA - 0xBA];
+    /* 0xDA */ u16 mTevSwapModeTableIdx[4];
+    /* 0xE2 */ u8 unk_0xE2[0xE8 - 0xE2];
 } J2DMaterialInitData; // size 0xE8
 
 typedef struct J2DMaterialFactory {
@@ -361,7 +384,32 @@ typedef struct J2DMaterialFactory {
     /* 0x10 */ J2DGXColor* mpMatColor;
     /* 0x14 */ u8 unk_0x14[0x3C - 0x14];
     /* 0x3C */ J2DGXColor* mpTevKColor;
+    /* 0x40 */ u8* mpTevStageNum;
+    /* 0x44 */ J2DTevStageInfo* mpTevStageInfo;
+    /* 0x48 */ J2DTevSwapModeInfo* mpTevSwapModeInfo;
+    /* 0x4C */ J2DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
 } J2DMaterialFactory;
+
+extern "C" {
+extern const J2DTevSwapModeInfo lbl_8053BB10;      /* j2dDefaultTevSwapMode */
+extern const J2DTevSwapModeTableInfo lbl_8053BB14; /* default swap table: r, g, b, a */
+
+J2DTevStage* fn_800A6650(J2DTevStage* self);                              /* J2DTevStage::J2DTevStage() */
+void fn_800A66B8(J2DTevStage* self, const J2DTevStageInfo* info);         /* J2DTevStage::setTevStageInfo */
+J2DTevStage* fn_800B12A0(J2DTevStage* self, const J2DTevStageInfo* info); /* J2DTevStage::J2DTevStage(info) */
+}
+
+/* J2DTevStage::setTevSwapModeInfo */
+static inline void J2DTevStage_setTevSwapModeInfo(J2DTevStage* self, const J2DTevSwapModeInfo* info) {
+    self->mData[7] = (self->mData[7] & ~0x0C) | (info->mTexSel << 2);
+    self->mData[7] = (self->mData[7] & ~0x03) | info->mRasSel;
+}
+
+/* J2DTevSwapModeTable::setTevSwapModeTableInfo */
+static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTable* self,
+                                                               const J2DTevSwapModeTableInfo* info) {
+    self->mIndex = (info->mR << 6) + (info->mG << 4) + (info->mB << 2) + info->mA;
+}
 
 extern "C" const J2DIndTexMtx lbl_80463234;        /* j2dDefaultIndTexMtxInfo */
 extern "C" const J2DIndTexCoordScale lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */

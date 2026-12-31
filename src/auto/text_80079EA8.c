@@ -472,7 +472,6 @@ u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** ou
     }
 }
 
-#pragma use_lmw_stmw off
 u32 fn_8007AAF8(JKRAramArchive* self, const void* resource) {
     u8 headerBuffer[0x40];
 

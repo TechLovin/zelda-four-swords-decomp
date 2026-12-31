@@ -19,3 +19,8 @@ typedef struct UnkActor {
 
 s32 fn_801D2264(AnimPlayer* anim, s32 index, s32 mode);
 void fn_801CE4BC(UnkActor* self);
+
+void fn_801EBE3C(UnkActor* self) {
+    fn_801D2264(&self->mAnim, self->unk_0x98, 2);
+    fn_801CE4BC(self);
+}

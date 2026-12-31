@@ -479,6 +479,10 @@ J3DTevOrder* fn_800DDC78(J3DTevBlock16* block, u32 idx) {
     return &block->mTevOrder[idx];
 }
 
+void fn_800DDC8C(J3DTevBlock16* block, u32 idx, const GXColorS10* color) {
+    block->mTevColor[idx] = *color;
+}
+
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
     return &arg0->unk_0x130[arg1];
 }
@@ -521,6 +525,10 @@ void fn_800DEA88(void) {
 
 void fn_800DF004(void) {
 
+}
+
+u32 fn_800DF008(void) {
+    return 'TGPT';
 }
 
 u32 fn_800DF014(void) {

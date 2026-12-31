@@ -82,6 +82,10 @@ void fn_8003688C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x240) = 1;
 }
 
+void fn_80037050(JASTrack* track, u32 index, u32 value) {
+    track->unk_0x234[index] = value;
+}
+
 void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 

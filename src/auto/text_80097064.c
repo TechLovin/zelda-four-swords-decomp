@@ -1135,6 +1135,27 @@ void fn_8009F5B8(void) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off
+extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
+    if (self != NULL) {
+        *(void***)self = lbl_80499948;
+        dtor_80092364(self->mFrameTexture[0], 1);
+        dtor_80092364(self->mFrameTexture[1], 1);
+        dtor_80092364(self->mFrameTexture[2], 1);
+        dtor_80092364(self->mFrameTexture[3], 1);
+        dtor_80084580(self->mPalette);
+        dtor_80092364(self->mContentsTexture, 1);
+        fn_800953D4(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800A0CE4(J2DWindow* self, JUTColor color0, JUTColor color1, JUTColor color2, JUTColor color3) {
     self->mContentsColor[0] = JUTColor(color0);
     self->mContentsColor[1] = JUTColor(color1);

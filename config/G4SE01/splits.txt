@@ -351,7 +351,10 @@ auto/text_8003F504.c:
 	.ctors      start:0x8045BDA4 end:0x8045BDA8
 
 auto/text_8003F610.c:
-	.text       start:0x8003F610 end:0x80066EA8
+	.text       start:0x8003F610 end:0x80066440
+
+auto/ddh_cc.c:
+	.text       start:0x80066440 end:0x80066EA8
 
 auto/text_80066EA8.c:
 	.text       start:0x80066EA8 end:0x80066EF0

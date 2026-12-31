@@ -39,3 +39,28 @@ typedef struct UnkStruct_8050EC80 {
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
 u8 fn_801ED7B0(UnkStatus* status);
+
+static inline BOOL isLess(u8 a8, u8 a9, u8 b8, u8 b9) {
+    return a8 < b8 || (a8 == b8 && a9 < b9);
+}
+
+u8 fn_80215C6C(UnkStruct_80215BCC* self, s32 index) {
+    u8 result = FALSE;
+
+    if (self->entries[index].status.unk_0x0 && !fn_801ED7B0(&self->entries[index].status)) {
+        u8 best8 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65;
+        u8 best9 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64;
+
+        if (best8 == 0 && best9 == 0) {
+            result = TRUE;
+        } else {
+            s32 value8 = self->entries[index].status.unk_0x8;
+            s32 value9 = self->entries[index].status.unk_0x9;
+
+            if ((u8)value8 < best8 || ((u8)value8 == best8 && (u8)value9 < best9)) {
+                result = TRUE;
+            }
+        }
+    }
+    return result;
+}

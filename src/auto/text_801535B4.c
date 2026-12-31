@@ -43,6 +43,14 @@ struct TVec2f {
     f32 y;
 };
 
+struct TVec3f {
+    TVec3f() {}
+
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
 struct TBox2f {
     TBox2f() {}
 
@@ -75,11 +83,11 @@ void fn_80154528(Rect2f* rect, Vec2f* center) {
     center->y = 0.5f * (y0 - y1) + y1;
 }
 
-void fn_8015457C(Vec2f* dst, const Vec2f* src) {
-    dst->x = src->x;
-    dst->y = src->y;
+#pragma cplusplus on
+extern "C" void fn_8015457C(TVec2f* dst, const TVec2f* src) {
+    *dst = *src;
 }
-
+#pragma cplusplus reset
 void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
     rect->start.x = startX;
     rect->start.y = startY;
@@ -118,10 +126,8 @@ void fn_801546E8(Vec2f* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
-void fn_801546F4(Rect2f* dst, const Rect2f* src) {
-    dst->start.x = src->start.x;
-    dst->start.y = src->start.y;
-    dst->end.x = src->end.x;
-    dst->end.y = src->end.y;
+#pragma cplusplus on
+extern "C" void fn_801546F4(TBox2f* dst, const TBox2f* src) {
+    *dst = *src;
 }
-
+#pragma cplusplus reset

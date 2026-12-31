@@ -73,7 +73,7 @@ struct J2DTevBlock {
     /* 0x0C */ virtual void unk_0x0C();
     /* 0x10 */ virtual void unk_0x10();
     /* 0x14 */ virtual void unk_0x14();
-    /* 0x18 */ virtual void unk_0x18();
+    /* 0x18 */ virtual u8 getMaxStage();
     /* 0x1C */ virtual void unk_0x1C();
     /* 0x20 */ virtual void unk_0x20();
     /* 0x24 */ virtual void unk_0x24();
@@ -89,7 +89,7 @@ struct J2DTevBlock {
     /* 0x4C */ virtual void unk_0x4C();
     /* 0x50 */ virtual void unk_0x50();
     /* 0x54 */ virtual void unk_0x54();
-    /* 0x58 */ virtual void unk_0x58();
+    /* 0x58 */ virtual u8 getTevStageNum();
     /* 0x5C */ virtual void unk_0x5C();
     /* 0x60 */ virtual void unk_0x60();
     /* 0x64 */ virtual void unk_0x64();

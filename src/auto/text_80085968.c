@@ -1013,7 +1013,12 @@ typedef struct JUTConsoleManager JUTConsoleManager;
 extern u8 lbl_804990B8[];               /* JUTConsole's vtable */
 extern JUTConsoleManager* lbl_8053A8E0; /* JUTConsoleManager::sManager */
 
+void* fn_8007E6F4(void* self);                                    /* JKRDisposer::JKRDisposer */
 void* fn_8007E75C(void* self, s16 shouldDelete);                  /* JKRDisposer::~JKRDisposer */
+void fn_80088F88(JUTConsole* console);                            /* JUTSetReportConsole */
+JUTConsole* fn_80088F90(void);                                    /* JUTGetReportConsole */
+void fn_80088F98(JUTConsole* console);                            /* JUTSetWarningConsole */
+JUTConsole* fn_80088FA0(void);                                    /* JUTGetWarningConsole */
 void fn_80088C54(JUTConsoleManager* self, JUTConsole* console);   /* JUTConsoleManager::removeConsole */
 
 /* JUTConsole::setFontSize */

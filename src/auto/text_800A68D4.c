@@ -1242,28 +1242,15 @@ typedef struct J3DAnmKeyTableBase {
 /* Cubic between two keys: (time, value, tangent) */
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
                                           f32 tangent1) {
-    f32 slope;
-    f32 value;
-    f32 t2MinusT;
-    f32 t2;
-    f32 t;
-    f32 delta;
-    f32 elapsed;
+    f32 elapsed = frame - time0;
+    f32 t = elapsed / (time1 - time0);
+    f32 t2 = t * t;
+    f32 doubleT = t + t;
+    f32 t2MinusT = t2 - t;
+    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
+    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
 
-    elapsed = frame - time0;
-    delta = time1 - time0;
-    t = elapsed / delta;
-    t2 = t * t;
-    slope = t + t;
-    t2MinusT = t2 - t;
-    delta = value0 - value1;
-    value = slope * t2MinusT - t2;
-    slope = tangent0 * t2MinusT + tangent0;
-    value = value * delta + value0;
-    slope = tangent1 * t2MinusT + slope;
-    slope = t * tangent0 - slope;
-    slope = value - elapsed * slope;
-    return slope;
+    return value - elapsed * slope;
 }
 
 /* The same cubic for s16 keys */

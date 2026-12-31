@@ -323,6 +323,10 @@ s32 fn_800C6B68(void) {
     return 0xB;
 }
 
+s32 fn_800C6BFC(void) {
+    return 1;
+}
+
 void fn_800C6C04(void) {
 
 }

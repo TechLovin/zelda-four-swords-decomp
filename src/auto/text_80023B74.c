@@ -166,6 +166,25 @@ extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos
     }
 }
 
+extern "C" void fn_80024150(JAISeq* self) {
+    if (self->mTrack.mTrackStatus == 2 || (self->mTrack.mTrackStatus == 0 && self->mState == 2)) {
+        fn_80024244(self);
+        return;
+    }
+
+    if (fn_800258A8(self)) {
+        self->mTempoMgr.calc();
+        for (s32 i = 0; i < 32; i++) {
+            if (self->mChildren[i] != 0) {
+                fn_80025E38(self->mChildren[i]);
+            }
+        }
+        if (self->mStrategy != 0) {
+            self->mStrategy->calc(self);
+        }
+    }
+}
+
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
     if (self != NULL) {
         OSRestoreInterrupts(self->mInterruptState);

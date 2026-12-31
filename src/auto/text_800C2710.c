@@ -483,6 +483,10 @@ void fn_800DDC8C(J3DTevBlock16* block, u32 idx, const GXColorS10* color) {
     block->mTevColor[idx] = *color;
 }
 
+GXColorS10* fn_800DDCE4(J3DTevBlock16* block, u32 idx) {
+    return &block->mTevColor[idx];
+}
+
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
     return &arg0->unk_0x130[arg1];
 }

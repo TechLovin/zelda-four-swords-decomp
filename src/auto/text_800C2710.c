@@ -892,6 +892,10 @@ void fn_800D91D8(void) {
 
 }
 
+void fn_800DD8A8(J3DPEBlockFull* block, const J3DFog* fog) {
+    fn_800E4910(&block->mFog, fog);
+}
+
 s32 fn_800DD8F0(s32 arg0) {
     return arg0 + 4;
 }

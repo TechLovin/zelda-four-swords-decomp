@@ -41,3 +41,21 @@ static inline void setVec3f(Vec3f* vec, f32 x, f32 y, f32 z) {
 u8 fn_80251AEC(UnkActor* self, s32 state); /* requests a state change */
 void fn_80268B3C(UnkActor* self);
 
+void fn_80279FE8(UnkActor* self) {
+    self->unk_0x03FC++;
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (self->unk_0x03FC >= 120) {
+            fn_80251AEC(self, 0);
+        }
+    } else if (self->unk_0x03FC >= 90) {
+        fn_80251AEC(self, 0);
+    }
+    self->unk_0x03FD = (self->unk_0x03FC / 6) % 4;
+    fn_80268B3C(self);
+    if (self->mEffect != NULL) {
+        setVec3f(&self->unk_0x1320, self->mPos.x, self->mPos.y, lbl_805402D8 + self->mPos.z);
+        self->unk_0x1310.x = self->unk_0x1320.x;
+        self->unk_0x1310.y = self->unk_0x1320.y;
+        self->unk_0x1310.z = self->unk_0x1320.z;
+    }
+}

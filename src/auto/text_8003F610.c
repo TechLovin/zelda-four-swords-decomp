@@ -3708,6 +3708,21 @@ void fn_80045538(OSThread* thread, s32 priority) {
     } while (thread != NULL);
 }
 
+static inline void UpdatePriority(OSThread* thread) {
+    s32 priority;
+
+    do {
+        if (thread->suspend > 0) {
+            break;
+        }
+        priority = fn_8004533C(thread);
+        if (thread->priority == priority) {
+            break;
+        }
+        thread = fn_80045378(thread, priority);
+    } while (thread != NULL);
+}
+
 void __OSReschedule(void) {
     if (RunQueueHint_8053A48C) {
         SelectThread(FALSE);

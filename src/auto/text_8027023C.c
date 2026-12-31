@@ -49,6 +49,16 @@ s32 fn_80270310(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC70);
 }
 
+void fn_80270318(UnkStruct_8027023C* self) {
+    self->unk_0x0C74++;
+    if (self->unk_0x0C74 >= 9999) {
+        self->unk_0x0C74 = 9999;
+    }
+    if (self->unk_0x0C70 < self->unk_0x0C74) {
+        self->unk_0x0C70 = self->unk_0x0C74;
+    }
+}
+
 s32 fn_80270350(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC64);
 }

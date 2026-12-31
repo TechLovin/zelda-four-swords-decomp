@@ -68,3 +68,32 @@ public:
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80122D38(UnkObject* self, f32* outX, f32* outY, s32* direction) {
+    f32 offset = lbl_8053C9B4;
+
+    if (self->unkVirtual_0xC4()) {
+        offset = lbl_8053C9BC;
+    }
+
+    switch (fn_80230CFC(*direction)) {
+        case 0:
+            *outX = lbl_8053C9B8 - offset;
+            *outY = lbl_8053C9B0;
+            break;
+        case 1:
+            *outX = lbl_8053C9C0 + offset;
+            *outY = lbl_8053C9B0;
+            break;
+        case 2:
+            *outX = lbl_8053C9B0;
+            *outY = lbl_8053C9B8 - offset;
+            break;
+        case 3:
+            *outX = lbl_8053C9B0;
+            *outY = lbl_8053C9C0 + offset;
+            break;
+    }
+}
+#pragma cplusplus reset

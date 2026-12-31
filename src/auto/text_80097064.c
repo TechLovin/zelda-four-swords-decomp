@@ -1,5 +1,14 @@
 /* Functions from 0x80097064 to 0x800A6898, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 #pragma use_lmw_stmw on
 
@@ -1112,6 +1121,18 @@ void fn_8009F5B8(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" JUTTexture* fn_800A1C10(const J2DWindow* self, u8 frame, u8 index) {
+    JUTTexture* textures[4] = { self->mFrameTexture[0], self->mFrameTexture[1], self->mFrameTexture[2],
+                                self->mFrameTexture[3] };
+
+    if (frame >= 4 || index != 0) {
+        return 0;
+    }
+    return textures[frame];
+}
+#pragma cplusplus reset
+
 s32 fn_800A1D44(void) {
     return 0x11;
 }
@@ -1478,6 +1499,20 @@ J3DAnmColor* fn_800A518C(J3DAnmColor* self, s16 flag) {
             self->vtable = lbl_80499B5C;
         }
         if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+extern u8 lbl_80499B48[];
+HandlerTable* fn_800A5200(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80499B48;
+        if (self != NULL) {
+            self->vtable = lbl_80499B5C;
+        }
+        if (shouldDelete > 0) {
             dtor_80084580(self);
         }
     }

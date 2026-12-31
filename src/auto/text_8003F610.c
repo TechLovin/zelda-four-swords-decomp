@@ -1648,7 +1648,9 @@ typedef struct TRKCPUState {
     /* 0x080 */ u32 pc;
     /* 0x084 */ u8 unk_0x84[0x1F8 - 0x84];
     /* 0x1F8 */ u32 msr;
-    /* 0x1FC */ u8 unk_0x1FC[0x2F8 - 0x1FC];
+    /* 0x1FC */ u8 unk_0x1FC[0x238 - 0x1FC];
+    /* 0x238 */ u32 dbat3u;
+    /* 0x23C */ u8 unk_0x23C[0x2F8 - 0x23C];
     /* 0x2F8 */ u32 exceptionID;
 } TRKCPUState;
 
@@ -6873,10 +6875,8 @@ void fn_8005ED8C(s32 stage, s32 sel) {
 }
 
 void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel) {
-    u32* pTevReg;
+    u32* pTevReg = &__GXData->teva[stage];
 
-    pTevReg = __GXData->teva;
-    pTevReg += stage;
     SET_REG_FIELD(*pTevReg, 2, 0, rasSel);
     SET_REG_FIELD(*pTevReg, 2, 2, texSel);
     GX_WRITE_BP_REG(*pTevReg);
@@ -7183,29 +7183,28 @@ void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
 }
 
 #pragma fp_contract off
-#pragma fp_contract off
 void fn_80060054(f32 scale, f32 offset) {
-    f32 sz;
-    f32 oz;
+    f32 zOffset;
+    f32 zScale;
     f32 zmin;
     f32 zmax;
 
-    __GXData->zOffset = offset * 16777215.0f;
-    __GXData->zScale = scale * 16777215.0f + 1.0f;
-    zmin = __GXData->vpNearz * __GXData->zScale;
-    zmax = __GXData->vpFarz * __GXData->zScale;
-    sz = zmax - zmin;
-    oz = zmax + __GXData->zOffset;
+    zOffset = 16777215.0f * offset;
+    zScale = 1.0f + 16777215.0f * scale;
+    __GXData->zOffset = zOffset;
+    __GXData->zScale = zScale;
+    zmax = __GXData->vpFarz * zScale;
+    zmin = __GXData->vpNearz * zScale;
 
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = 0x101C;
-    GXWGFifo.f32 = sz;
+    GXWGFifo.f32 = zmax - zmin;
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = 0x101F;
-    GXWGFifo.f32 = oz;
+    GXWGFifo.f32 = zOffset + zmax;
     __GXData->bpSent = 1;
 }
-#pragma fp_contract reset
+#pragma fp_contract off
 void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht) {
     u32 tp;
     u32 lf;
@@ -7214,8 +7213,8 @@ void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht) {
 
     tp = top + 342;
     lf = left + 342;
-    bm = tp + (ht - 1);
-    rt = lf + (wd - 1);
+    bm = tp + ht - 1;
+    rt = lf + wd - 1;
 
     SET_REG_FIELD(__GXData->suScis0, 11, 0, tp);
     SET_REG_FIELD(__GXData->suScis0, 11, 12, lf);
@@ -7225,7 +7224,6 @@ void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht) {
     GX_WRITE_BP_REG(__GXData->suScis1);
     __GXData->bpSent = 0;
 }
-
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
     u32 scis0 = __GXData->suScis0;
     u32 scis1 = __GXData->suScis1;

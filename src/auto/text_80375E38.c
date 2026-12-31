@@ -69,11 +69,11 @@ void fn_80375E38(UnkActor* self) {
 
         if (actor != NULL && (actor->mType == 'SWT4' || actor->mType == 'LOSW') &&
             self->unk_0x170 == actor->unk_0x170) {
-            u32 params = actor->mParams;
+            u32 params = getParams(actor);
             s32 j;
 
             for (j = 0; j < 4; j++) {
-                if (self->unk_0x248 == ((params >> lbl_80475138[j]) & 0x1F)) {
+                if (self->unk_0x248 == getSwitchId(params, j)) {
                     self->unk_0x254 = params >> 27;
                     if (fn_802D800C(fn_802D6A9C(), self->unk_0x254)) {
                         fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);

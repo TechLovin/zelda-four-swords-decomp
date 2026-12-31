@@ -76,3 +76,9 @@ u8 fn_8022B1F8(void) {
     return lbl_8053AC90->unk_0x6D;
 }
 
+void fn_8022B260(void) {
+    if (lbl_8053AC90 != NULL) {
+        lbl_8053AC90->unk_0x6C = 0;
+    }
+}
+

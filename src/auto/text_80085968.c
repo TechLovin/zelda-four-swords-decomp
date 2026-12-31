@@ -175,8 +175,8 @@ extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the 
 
 /* marks a run of units as used */
 static inline void markUnits(JKRUnitHeap* self, s32 index, u32 count) {
-    u32 end = index + count;
     u8* bitmap = (u8*)self->mBitmap + index / 8;
+    u32 end = index + count;
 
     for (; index < end; index++) {
         s32 bit = index & 7;
@@ -280,20 +280,13 @@ extern "C" void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
         self->mFreeSize -= self->mUnitSize;
         return fn_8008665C(self, index);
     }
-    u32 count = (size + (self->mUnitSize - 1)) / self->mUnitSize;
+    size += self->mUnitSize - 1;
+    u32 count = size / self->mUnitSize;
     s32 index = fn_80085FF4(self, direction, count);
     if (index < 0) {
         return NULL;
     }
-    u32 end = index + count;
-    u8* bitmap = (u8*)self->mBitmap + index / 8;
-    for (s32 i = index; i < end; i++) {
-        s32 bit = i & 7;
-        if (bit == 0) {
-            bitmap = (u8*)self->mBitmap + i / 8;
-        }
-        *bitmap |= lbl_8053B770[bit];
-    }
+    markUnits(self, index, count);
     self->mFreeSize -= self->mUnitSize * count;
     return fn_8008665C(self, index);
 }

@@ -106,7 +106,6 @@ BOOL fn_8017EB1C(f32 arg0) {
     return FALSE;
 }
 
-#pragma cplusplus on
 BOOL fn_8017EB44(const Vec3f* __restrict pos) {
     u8 result = FALSE;
     UnkStruct_8053AB10_24* obj = lbl_8053AB10->unk_0x24;

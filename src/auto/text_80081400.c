@@ -394,6 +394,17 @@ void fn_80081DC8(JKRExpHeap* self, void* ptr) {
     fn_80043644(self->mMutex);
 }
 
+void fn_80081E3C(JKRExpHeap* self) {
+    fn_80043568(self->mMutex);
+    fn_80083968(self);
+    self->mHead = (CMemBlock*)self->mStart;
+    self->mTail = self->mHead;
+    fn_80082CD4(self->mHead, NULL, NULL, self->mSize - sizeof(CMemBlock), 0, 0);
+    self->mHeadUsedList = NULL;
+    self->mTailUsedList = NULL;
+    fn_80043644(self->mMutex);
+}
+
 void fn_80081F48(void) {
 
 }

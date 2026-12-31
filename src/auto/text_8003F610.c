@@ -1214,7 +1214,7 @@ extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't ad
 #define DSERR_MessageBufferReadError 0x302
 
 // TRKReadBuffer
-static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
+static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, s32 length) {
     s32 error = 0;
     u32 bytesLeft = buffer->length - buffer->position;
 
@@ -4550,6 +4550,21 @@ void fn_8004F8DC(u8 volume) {
 u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
+
+#pragma dont_inline on
+void fn_8004FA74(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+
+    __AIRegs[0] |= 8;
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+    if (lbl_8053A5F8 != NULL) {
+        lbl_8053A5F8(__AIRegs[2]);
+    }
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries) {

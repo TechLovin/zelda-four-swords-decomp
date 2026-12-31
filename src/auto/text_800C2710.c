@@ -1110,6 +1110,7 @@ extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
 extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
     if (flags & 1) {
         self->diffMatColor();

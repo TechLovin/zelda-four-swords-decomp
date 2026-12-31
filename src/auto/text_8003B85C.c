@@ -178,3 +178,12 @@ void fn_8003C110(JAISoundMgr* self) {
     fn_80027458(&self->mStreamMgr);
 }
 
+void fn_8002318C(JAISeMgr* self);
+void fn_80025118(JAISeqMgr* self);
+void fn_80027418(JAIStreamMgr* self);
+void fn_8003C150(JAISoundMgr* self) {
+    fn_8002318C(&self->mSeMgr);
+    fn_80025118(&self->mSeqMgr);
+    fn_80027418(&self->mStreamMgr);
+}
+

@@ -1555,9 +1555,8 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
             g = keys[key].mColor.g;
             b = keys[key].mColor.b;
             a = keys[key].mColor.a;
+            GXColor_set(&colors[i], keys[key].mColor.r, keys[key].mColor.g, keys[key].mColor.b, keys[key].mColor.a);
             key++;
-            GXColor_set(&colors[i], keys[key - 1].mColor.r, keys[key - 1].mColor.g, keys[key - 1].mColor.b,
-                        keys[key - 1].mColor.a);
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
                 rStep = rate * (keys[key].mColor.r - r);

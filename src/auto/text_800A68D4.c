@@ -2191,9 +2191,8 @@ extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
         delete self->mIndBlock;
         dtor_80084580(self->mAnmPointer);
         fn_800A6EDC((J2DTexGenBlock*)&self->mTexGenNum, -1);
-        J2DColorBlock* colorBlock = (J2DColorBlock*)&self->mMatColor;
-        if (colorBlock != NULL) {
-            colorBlock->vtable = lbl_8049A09C;
+        if (&self->mMatColor != NULL) {
+            ((J2DColorBlock*)&self->mMatColor)->vtable = lbl_8049A09C;
         }
         if (flag > 0) {
             dtor_80084580(self);
@@ -2201,6 +2200,7 @@ extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
     }
     return self;
 }
+#pragma auto_inline reset
 
 extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
     *self = lbl_8053BB08;

@@ -6320,6 +6320,10 @@ extern "C" void fn_800DC290(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+extern "C" u32 fn_800469C4(const Mtx src, Mtx inv);                /* PSMTXInverse */
+extern "C" void fn_800C1414(J3DTexMtx* self, const f32 mtx[3][4]); /* J3DTexMtx::calc */
+extern "C" const f32 lbl_80463414[3][4];                           /* j3dDefaultMtx */
+
 /* J3DTevBlock1::reset */
 extern "C" void fn_800DC574(J3DTevBlock1* self, J3DTevBlock* block) {
     self->mTexNo[0] = block->getTexNo(0);

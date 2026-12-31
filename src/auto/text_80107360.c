@@ -61,3 +61,25 @@ static inline void setState(UnkActor_80107360* self, s32 state) {
     }
     self->unk_0x284 = lbl_8053C2C0;
 }
+
+#pragma push
+#pragma optimization_level 1
+#pragma optimize_for_size on
+BOOL fn_80107360(UnkActor_80107360* self) {
+    Vec3f pos;
+
+    if (self->mState != 2) {
+        return FALSE;
+    }
+
+    self->mPos.y = self->unk_0x28C;
+    Vec3f_copy(&pos, &self->mPos);
+    pos.y -= lbl_8053C308;
+    if (self->mLayer == 0) {
+        fn_8013CC50(self->mLayer, &pos, 0x5A, 0, 1, NULL, NULL, 1, lbl_8053C2D4);
+    }
+    fn_80230FD0(self->unk_0x26C, 0x20036);
+    fn_80134DE4(lbl_8053AAF8, 1, 0);
+    setState(self, 3);
+    return TRUE;
+}

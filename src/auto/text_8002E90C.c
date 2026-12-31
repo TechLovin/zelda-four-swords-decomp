@@ -511,6 +511,8 @@ struct JASBNKBankChunk {
 };
 
 struct JASBNKInst {
+    u8* getOsc(const void* base, int index) const { return mOscOffsets[index].ptr(base); }
+
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ JASBNKOscOffset mOscOffsets[2];
 };

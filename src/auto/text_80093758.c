@@ -116,14 +116,14 @@ public:
     /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
-    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x54 */ virtual void clearAnmTransform();
     /* 0x58 */ virtual void unkVirtual_0x58();
-    /* 0x5C */ virtual void unkVirtual_0x5C();
-    /* 0x60 */ virtual void unkVirtual_0x60();
-    /* 0x64 */ virtual void unkVirtual_0x64();
-    /* 0x68 */ virtual void unkVirtual_0x68();
-    /* 0x6C */ virtual void unkVirtual_0x6C();
-    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x5C */ virtual void setAnimation(J2DAnmBase* anm);
+    /* 0x60 */ virtual void setAnimation(J2DAnmTransform* anm);
+    /* 0x64 */ virtual void setAnimation(J2DAnmColor* anm);
+    /* 0x68 */ virtual void setAnimation(J2DAnmTexPattern* anm);
+    /* 0x6C */ virtual void setAnimation(J2DAnmTextureSRTKey* anm);
+    /* 0x70 */ virtual void setAnimation(J2DAnmTevRegKey* anm);
     /* 0x74 */ virtual void setAnimation(J2DAnmVisibilityFull* anm);
     /* 0x78 */ virtual void setAnimation(J2DAnmVtxColor* anm);
     /* 0x7C */ virtual void unkVirtual_0x7C();
@@ -460,22 +460,18 @@ extern "C" void fn_80094598(J2DGrafContext* self, u8 width) {
 }
 
 /* J2DGrafContext::fillBox */
-extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
+extern "C" void fn_800945C4(J2DGrafContext* __restrict self, const TBox2& __restrict box) {
     fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-    f32 x0 = box.i.x;
-    f32 y0 = box.i.y;
-    f32 x1 = box.f.x;
-    f32 y1 = box.f.y;
-    GXPosition3f32(x0, y0, 0.0f);
+    GXPosition3f32(box.i.x, box.i.y, 0.0f);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(x1, y0, 0.0f);
+    GXPosition3f32(box.f.x, box.i.y, 0.0f);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(x1, y1, 0.0f);
+    GXPosition3f32(box.f.x, box.f.y, 0.0f);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(x0, y1, 0.0f);
+    GXPosition3f32(box.i.x, box.f.y, 0.0f);
     GXColor1u32(self->mColorBR);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }

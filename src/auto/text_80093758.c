@@ -80,6 +80,7 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
+    JSUPaneTree(J2DPane* owner) : JSUPtrList(), JSUPtrLink(owner) {}
     void init(J2DPane* owner) {
         JSUPtrList::init();
         JSUPtrLink::init(owner);

@@ -986,6 +986,11 @@ s32 fn_8009AAD0(void) {
     return 0;
 }
 
+void fn_800963B0(void);
+void fn_8009AAD8(void) {
+    fn_800963B0();
+}
+
 void fn_8009AAF8(void) {
 
 }

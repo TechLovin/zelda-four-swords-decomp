@@ -25,3 +25,16 @@ extern UnkStruct_80529DEC lbl_80529DEC;
 
 s32 fn_80057EBC(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset); /* CARDRead */
 
+s32 fn_803BAE68(CARDFileInfo* fileInfo) {
+    UnkSaveBlock_8051E2C0* block = &lbl_8051E2C0;
+    s32 result = fn_80057EBC(fileInfo, block, sizeof(*block), 0x2000);
+    if (result != 0) {
+        result = fn_80057EBC(fileInfo, block, sizeof(*block), 0x4000);
+        if (result != 0) {
+            return result;
+        }
+    }
+    lbl_80529DEC.unk_0x244 = block->unk_0x0003;
+    lbl_80529DEC.unk_0x246 = block->unk_0x0004;
+    return 0;
+}

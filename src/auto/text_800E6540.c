@@ -617,6 +617,10 @@ void fn_800E773C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, offset % maxFrm);
 }
 
+void fn_800E7778(JPAEmitterWorkData* work) {
+    fn_8005FDF4(work->mPosCamMtx, 0); /* GX_PNMTX0 */
+}
+
 void fn_800E77A0(void) {
 
 }

@@ -64,14 +64,20 @@ typedef struct JPABaseEmitter {
 } JPABaseEmitter; // size 0x114
 
 typedef struct JPABaseShapeData {
-    /* 0x00 */ u8 unk_0x0[0x24];
+    /* 0x00 */ u8 unk_0x0[0x1F];
+    /* 0x1F */ u8 mTexAnmNum;
+    /* 0x20 */ u8 mTexIdx;
+    /* 0x21 */ u8 unk_0x21[0x3];
     /* 0x24 */ s16 mClrAnmMaxFrm;
     /* 0x26 */ u8 unk_0x26[0x9];
     /* 0x2F */ u8 mClrAnmRndmMask;
+    /* 0x30 */ u8 mTexAnmRndmMask;
 } JPABaseShapeData;
 
 typedef struct JPABaseShape {
     /* 0x00 */ const JPABaseShapeData* mData;
+    /* 0x04 */ const void* unk_0x4;
+    /* 0x08 */ const u8* mTexIdxAnimTbl;
 } JPABaseShape;
 
 struct JPAResource {

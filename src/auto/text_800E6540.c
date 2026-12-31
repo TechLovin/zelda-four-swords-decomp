@@ -492,6 +492,14 @@ void fn_800E6D5C(JPAEmitterWorkData* work) {
     work->mClrKeyFrame = work->mEmitter->mTick % (JPABaseShape_getClrAnmMaxFrm(shape) + 1);
 }
 
+void fn_800E6D8C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape) + 1;
+
+    work->mClrKeyFrame = frame % maxFrm;
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);

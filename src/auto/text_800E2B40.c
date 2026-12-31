@@ -54,10 +54,10 @@ s32 fn_800CEB28(J3DShapeFactory* factory, s32 idx, u32 flags);
 s32 fn_800CEBB4(J3DShapeFactory* factory, u32 count);
 
 u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
+    s32 size = 0;
     J3DShapeFactory factory;
+    u32 count;
     J3DModelHierarchy* hierarchy;
-    u32 size = 0;
-    u16 count;
 
     fn_800CE43C(&factory, block);
     count = block->mShapeNum;
@@ -81,6 +81,40 @@ u32 fn_800E3284(J3DModelLoader* self, const J3DTextureBlock* block) {
         size = 0x10;
     }
     size += 0xC;
+    return size;
+}
+
+u32 fn_800E32A0(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    J3DMaterialFactory factory;
+    u32 count = block->mMaterialNum;
+    u32 size = 0;
+    u16 i;
+
+    fn_800C8F54(&factory, block);
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += count * sizeof(void*);
+    for (i = 0; i < count; i++) {
+        size += fn_800CAAB4(&factory, NULL, 0, i, flags);
+    }
+    return size;
+}
+
+u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    J3DMaterialFactory factory;
+    u32 count = block->mMaterialNum;
+    u32 size = 0;
+    u16 i;
+
+    fn_800C8F54(&factory, block);
+    if (block->mpNameTable != NULL) {
+        size = 0x10;
+    }
+    size += count * sizeof(void*);
+    for (i = 0; i < count; i++) {
+        size += fn_800CAAB4(&factory, NULL, 2, i, flags);
+    }
     return size;
 }
 

@@ -20,6 +20,7 @@ typedef struct HandlerTable {
 
 
 /* JSystem's JSupport. */
+#pragma cplusplus on
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
     /* 0x04 */ struct JSUPtrList* mList;
@@ -32,6 +33,7 @@ typedef struct JSUPtrList {
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;
 } JSUPtrList; // size 0xC
+#pragma cplusplus reset
 
 typedef struct JSUIosBase {
     /* 0x00 */ void* vtbl;

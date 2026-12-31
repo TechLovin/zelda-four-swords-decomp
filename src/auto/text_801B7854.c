@@ -55,7 +55,6 @@ void fn_801B7854(UnkActor* self) {
     } else if (ratio < 0.0f) {
         ratio = 0.0f;
     }
-    ratio *= 2.0f;
-    self->mAnim.mFrameCtrl.mRate = ratio + 1.0f;
+    self->mAnim.mFrameCtrl.mRate = lerp(1.0f, 3.0f, ratio);
     fn_801CE4BC(self);
 }

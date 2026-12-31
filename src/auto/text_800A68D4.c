@@ -2214,7 +2214,7 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
 }
 
 /* J2DTextBoxEx::isSetBlackWhite */
-extern "C" bool fn_800B7578(const J2DTextBoxEx* self, const JUTColor black, const JUTColor white) {
+extern "C" bool fn_800B7578(const J2DTextBoxEx* self, const JUTColor& black, const JUTColor& white) {
     if (*(const u32*)&black == 0 && *(const u32*)&white == 0xFFFFFFFF) {
         return true;
     }
@@ -2583,6 +2583,25 @@ static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s1
 #pragma cplusplus on
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
     self->calcTransform(self->mFrame, index, info);
+}
+
+extern void* lbl_8049A364[]; /* J2DAnmTransformFull's vtable (inferred) */
+
+/* J2DAnmTransformFull::~J2DAnmTransformFull() (inferred) */
+extern "C" J2DAnmBase* fn_800BA128(J2DAnmBase* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A364;
+        if (self != NULL) {
+            self->vtable = lbl_80499B48;
+            if (self != NULL) {
+                self->vtable = lbl_80499B5C;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32 frame) {

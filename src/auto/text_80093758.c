@@ -50,6 +50,7 @@ JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);     /* JSUPtrList::~JSUPtrL
 }
 
 struct JSUPtrLink {
+    JSUPtrLink(void* object) { fn_80086E2C(this, object); }
     void init(void* object) { fn_80086E2C(this, object); }
     void destroy() {
         if (this != 0) {

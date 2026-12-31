@@ -2011,6 +2011,24 @@ extern "C" void fn_8009F150(J2DPicture* self, f32 x, f32 y) {
     self->drawSelf(x, y, &mtx);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8009F360(J2DTextBox* self, f32 width, f32 height) {
+    if (self->mConnected && &self->mPaneTree != NULL) {
+        J2DPaneTree* parentTree = self->mPaneTree.mParent;
+        if (parentTree != NULL) {
+            J2DPane* parent = (J2DPane*)parentTree->mObject;
+            if (parent->getTypeID() == 0x11) {
+                const TBox2& bounds = ((J2DPane*)self)->mBounds;
+                parent->resize(parent->mBounds.getWidth() + (width - bounds.getWidth()),
+                               parent->mBounds.getHeight() + (height - bounds.getHeight()));
+                return;
+            }
+        }
+    }
+    fn_80095EAC((J2DPane*)self, width, height);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

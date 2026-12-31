@@ -94,3 +94,14 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8033C584(UnkActor_8033C584* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if (self->unk_0x238 >= 60 || self->unk_0x234 % 2 == 0) {
+        params.unk_0x2D = 1;
+        fn_801F06F0(self, lbl_80471E10, self->unk_0x23C + 0x5E, lbl_80542178, lbl_80542178, &params, 1);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x23C + 0x5E, 0, 2, -1, 0, 0, 0);
+    }
+}

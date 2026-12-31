@@ -48,3 +48,21 @@ extern const f32 lbl_80543868; /* 0.5f */
 UnkBox2f* fn_80095FB4(J2DPane* pane);
 }
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_80402F04(UnkPane* self, J2DPane* pane) {
+    self->mPane = pane;
+    self->mX = fn_80095FB4(pane)->x1;
+    self->mY = fn_80095FB4(pane)->y1;
+    self->mWidth = pane->getWidth();
+    self->mHeight = pane->getHeight();
+    self->mCenterX = self->mX + lbl_80543868 * self->mWidth;
+    self->mCenterY = self->mY + lbl_80543868 * self->mHeight;
+    self->mAlpha = pane->getAlpha();
+    self->unk_0x20 = 0;
+    self->unk_0x22 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x26 = 0;
+}
+#pragma cplusplus reset

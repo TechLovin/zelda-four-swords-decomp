@@ -17,3 +17,19 @@ typedef struct UnkActor_801719C0 {
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 
+#pragma exceptions on
+void fn_801719C0(UnkActor_801719C0* self) {
+    s32 id;
+
+    if (self->unk_0x108 <= 0) {
+        id = self->unk_0x26C;
+        if (id != 0) {
+            UnkTarget_801719C0* target = fn_801F666C(fn_801F856C(), id);
+            if (target != NULL) {
+                target->unk_0x11C = 0;
+                self->unk_0x26C = 0;
+            }
+        }
+    }
+}
+#pragma exceptions reset

@@ -40,3 +40,11 @@ extern JASSeqParser lbl_8053A380;
 
 void fn_80035F4C(JASSeqReader* reader);
 void fn_80035FA0(JASSeqReader* reader, void* base);
+
+void fn_80033018(JASRegisterParam* param) {
+    u32 i;
+
+    for (i = 0; i < REGISTER_PARAM_MAX; i++) {
+        param->mRegisters[i] = 0;
+    }
+}

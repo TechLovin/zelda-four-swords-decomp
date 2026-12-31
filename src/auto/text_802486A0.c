@@ -4,56 +4,57 @@
 
 #pragma use_lmw_stmw on
 #pragma exceptions on
-#pragma cplusplus on
-extern "C" {
-s32 fn_8022CAF8(s32 player); /* mode of a player */
-s32 fn_8022F3DC(s32 player); /* leader of a player, -1 if none */
-bool fn_8022F514(s32 player);
-}
 
-class UnkPlayer {
-public:
-    s32 getIndex() const { return mIndex; }
-    s32 getLeader() const { return mLeader; }
-
-    /* number of players in this player's group */
-    s32 getGroupNum() const {
-        s32 index = getIndex();
-        s32 num = 0;
-        for (s32 i = 0; i < 4; i++) {
-            if (i == index) {
-                num++;
-            } else if (fn_8022F514(i)) {
-                if (getLeader() >= 0) {
-                    if (getLeader() == fn_8022F3DC(i)) {
-                        num++;
-                    }
-                } else if (getIndex() == fn_8022F3DC(i)) {
-                    num++;
-                }
-            } else if (i == getLeader()) {
-                num++;
-            }
-        }
-        return num;
-    }
-
+typedef struct UnkPlayer {
     /* 0x0000 */ u8 unk_0x0[0x4];
     /* 0x0004 */ s32 mIndex;
     /* 0x0008 */ u8 unk_0x8[0xD60 - 0x8];
     /* 0x0D60 */ s32 mLeader; /* player index, negative if none */
     /* 0x0D64 */ u8 unk_0xD64[0x120C - 0xD64];
     /* 0x120C */ s32 mMode;
-};
+} UnkPlayer;
 
-/* mode of a player's group, 5 when the player is alone */
-extern "C" s32 fn_802486A0(UnkPlayer* self) {
-    if (self->getGroupNum() <= 1) {
+s32 fn_8022CAF8(s32 index); /* mode of a player */
+s32 fn_8022F3DC(s32 index); /* leader of a player, -1 if none */
+u8 fn_8022F514(s32 index);  /* whether a player follows another */
+
+/* Number of players in this player's group, itself included (same body as fn_80248970). */
+static inline s32 getGroupNum(UnkPlayer* player) {
+    s32 index = player->mIndex;
+    s32 leader;
+    s32 self;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (i == index) {
+            count++;
+        } else if (fn_8022F514(i)) {
+            leader = player->mLeader;
+            if (leader >= 0) {
+                if (leader == fn_8022F3DC(i)) {
+                    count++;
+                }
+            } else {
+                self = player->mIndex;
+                if (self == fn_8022F3DC(i)) {
+                    count++;
+                }
+            }
+        } else if (i == player->mLeader) {
+            count++;
+        }
+    }
+    return count;
+}
+
+/* Mode of the player's group, 5 when the player is alone. */
+s32 fn_802486A0(UnkPlayer* player) {
+    if (getGroupNum(player) <= 1) {
         return 5;
     }
-    if (self->mLeader >= 0) {
-        return fn_8022CAF8(self->mLeader);
+    if (player->mLeader >= 0) {
+        return fn_8022CAF8(player->mLeader);
     }
-    return self->mMode;
+    return player->mMode;
 }
-#pragma cplusplus reset

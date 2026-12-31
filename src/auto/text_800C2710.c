@@ -3827,6 +3827,11 @@ extern "C" void fn_800CF734(void* self, J3DAnmColorFull* __restrict anm, const J
     anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
     fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
+
+extern "C" void fn_800CF800(J3DAnmFullLoader* self, const J3DAnmTexPatternFullData* data) {
+    fn_800CF828(self, (J3DAnmTexPatternFull*)self->mAnm, data);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

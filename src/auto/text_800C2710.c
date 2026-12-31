@@ -2164,7 +2164,7 @@ extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransfor
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);
 }
 #pragma cplusplus reset
-u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
+extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
 }
 

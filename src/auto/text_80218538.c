@@ -46,10 +46,10 @@ static inline void setVec(Vec3f* vec, f32 x, f32 y, f32 z) {
 
 // Same as fn_8017EB94: both corners are in view
 static inline u8 isBoxInView(const UnkBox* box) {
-    void* obj = lbl_8053AB10->unk_0x24;
     u8 result = FALSE;
-    Vec3f end;
+    void* obj = lbl_8053AB10->unk_0x24;
     Vec3f start;
+    Vec3f end;
 
     setVec(&start, box->left, box->top, lbl_8053FC40);
     if (fn_8030C2A8(obj, &start)) {
@@ -61,3 +61,28 @@ static inline u8 isBoxInView(const UnkBox* box) {
     return result;
 }
 
+u8 fn_80218538(UnkActor* self) {
+    u8 result = FALSE;
+    UnkBox box;
+
+    box.left = self->mPos.x;
+    box.top = self->mPos.y;
+    box.right = self->mPos.x;
+    box.bottom = self->mPos.y;
+    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
+        box.left += self->unk_0x060.left;
+        box.right += self->unk_0x060.right;
+    }
+    if (self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053FC40) {
+        box.top += self->unk_0x060.top;
+        box.bottom += self->unk_0x060.bottom;
+    }
+    if (fn_801CD2F8(self->mLayer)) {
+        if (fn_8022B978(self->mLayer, &box, FALSE)) {
+            result = TRUE;
+        }
+    } else if (isBoxInView(&box)) {
+        result = TRUE;
+    }
+    return result;
+}

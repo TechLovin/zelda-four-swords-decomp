@@ -365,6 +365,21 @@ static inline bool TControl_isReady_update(const TControl* self) {
     return self->unk_0x18 != 0 && self->mSequenceProcessor != 0;
 }
 
+static inline TProcessor* TControl_getProcessor(const TControl* self) {
+    return self->mSequenceProcessor != 0 ? self->mSequenceProcessor : self->mRenderingProcessor;
+}
+
+/* starts a message: its resource, its entry and its text */
+static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, const void* entry, const char* text) {
+    self->mResourceCache = resource;
+    self->mCurrent = text;
+    self->mStackSize = 0;
+    self->mOnEnd = fn_80077E68;
+    self->do_reset(text);
+    self->unkVirtual_0x38(entry, text);
+    self->unkVirtual_0x10(entry, text);
+}
+
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);
 

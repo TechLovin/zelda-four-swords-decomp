@@ -2,6 +2,100 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x000[0x13C];
+    /* 0x13C */ s32 unk_0x13C[3];
+    /* 0x148 */ s32 unk_0x148;
+    /* 0x14C */ s32 unk_0x14C;
+    /* 0x150 */ s32 unk_0x150;
+    /* 0x154 */ u8 unk_0x154[0x8];
+    /* 0x15C */ s32 unk_0x15C;
+    /* 0x160 */ s32 unk_0x160;
+    /* 0x164 */ u8 unk_0x164[0x4];
+    /* 0x168 */ s32 unk_0x168;
+    /* 0x16C */ s32 unk_0x16C;
+    /* 0x170 */ u8 unk_0x170[0x4];
+    /* 0x174 */ s32 unk_0x174;
+    /* 0x178 */ s32 unk_0x178;
+    /* 0x17C */ s32 unk_0x17C;
+    /* 0x180 */ s32 unk_0x180[4];
+    /* 0x190 */ s16 unk_0x190;
+    /* 0x192 */ s16 unk_0x192;
+    /* 0x194 */ u8 unk_0x194[0xA];
+    /* 0x19E */ u8 unk_0x19E;
+    /* 0x19F */ u8 unk_0x19F;
+    /* 0x1A0 */ u8 unk_0x1A0;
+    /* 0x1A1 */ u8 unk_0x1A1;
+    /* 0x1A2 */ u8 unk_0x1A2[0x7];
+    /* 0x1A9 */ u8 unk_0x1A9;
+    /* 0x1AA */ u8 unk_0x1AA;
+    /* 0x1AB */ u8 unk_0x1AB[0x203];
+    /* 0x3AE */ u8 unk_0x3AE;
+    /* 0x3AF */ u8 unk_0x3AF;
+    /* 0x3B0 */ u8 unk_0x3B0;
+    /* 0x3B1 */ u8 unk_0x3B1;
+} UnkActor;
+
+typedef struct UnkActorState {
+    /* 0x00 */ u8 unk_0x00[0x4C];
+    /* 0x4C */ s32 unk_0x4C;
+    /* 0x50 */ s32 unk_0x50;
+    /* 0x54 */ s32 unk_0x54;
+    /* 0x58 */ s32 unk_0x58;
+    /* 0x5C */ u8 unk_0x5C;
+    /* 0x5D */ u8 unk_0x5D;
+    /* 0x60 */ UnkActor* mActor;
+} UnkActorState;
+
+typedef struct UnkStruct_8053AD78 {
+    /* 0x000 */ u8 unk_0x000[0x44];
+    /* 0x044 */ s32 unk_0x44;
+    /* 0x048 */ u8 unk_0x48[0xA1];
+    /* 0x0E9 */ u8 unk_0xE9;
+    /* 0x0EA */ u8 unk_0xEA[0x22];
+    /* 0x10C */ s32 unk_0x10C;
+} UnkStruct_8053AD78;
+
+/* where the 0xC8-byte entries start is a guess */
+typedef struct UnkEntry_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x20];
+    /* 0x20 */ u16 unk_0x20;
+    /* 0x22 */ u16 unk_0x22;
+    /* 0x24 */ u8 unk_0x24[0xA4];
+} UnkEntry_8050EC80; // size 0xC8
+
+typedef struct UnkStruct_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ s32 mIndex;
+    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+} UnkStruct_8050EC80;
+
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x118];
+    /* 0x118 */ s32 unk_0x118;
+    /* 0x11C */ s32 unk_0x11C;
+    /* 0x120 */ u8 unk_0x120[0x234];
+} UnkStruct_80529DEC; // size 0x354
+
+extern UnkStruct_8053AD78* lbl_8053AD78;
+extern UnkStruct_8050EC80 lbl_8050EC80;
+extern UnkStruct_80529DEC lbl_80529DEC;
+extern void* lbl_8053AAF8;
+extern void* lbl_8053AED0;
+
+void fn_80138B7C(void* arg0);
+void* fn_802D6A9C(void);
+void fn_802D7E5C(void* self, s32 arg1, s32 arg2);
+void fn_802D7EB0(void* self, s32 arg1, u8 arg2, s8 arg3);
+void fn_8043D874(void* self, s32 arg1, s32 arg2, s32 arg3);
+
+static inline void UnkActor_set150(UnkActor* actor, u8 arg1, s32 arg2) {
+    actor->unk_0x150 = arg2;
+    actor->unk_0x19E = arg1;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

@@ -507,6 +507,10 @@ void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;
 }
 
+JUTConsole* fn_80088F90(void) {
+    return lbl_8053A8E4;
+}
+
 /* JUTSetWarningConsole */
 extern JUTConsole* lbl_8053A8E8; /* the warning console */
 

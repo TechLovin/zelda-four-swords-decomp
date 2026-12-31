@@ -1708,6 +1708,22 @@ extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
     return self->mMaterial;
 }
 
+extern "C" bool fn_800B5AC0(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
+    return self->insert(img, 0, blend);
+}
+
+extern "C" bool fn_800B5AF0(J2DPictureEx* self, const char* name, u8 index, f32 blend) {
+    return self->insert(name, 0, index, blend);
+}
+
+extern "C" bool fn_800B5B24(J2DPictureEx* self, const ResTIMG* img, u8 index, f32 blend) {
+    return self->insert(img, 0, index, blend);
+}
+
+extern "C" void fn_800B5B58(J2DPictureEx* self, f32 x, f32 y, bool mirrorX, bool mirrorY, bool rotate90) {
+    self->draw(x, y, 0, mirrorX, mirrorY, rotate90);
+}
+
 /* J2DPicture::prepend(JUTTexture*, f32) */
 extern "C" bool fn_800B5A00(J2DPictureEx* self, JUTTexture* texture, f32 blend) {
     return self->insert(texture, 0, blend);

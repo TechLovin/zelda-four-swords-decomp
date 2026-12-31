@@ -147,8 +147,22 @@ void fn_80043644(void* mutex);                            /* OSUnlockMutex */
 s32 fn_80083A68(JKRHeap* heap);                           /* JKRHeap::getTotalFreeSize */
 void fn_80082448(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::recycleFreeBlock */
 
-extern const char lbl_8045E328[]; /* "JKRExpHeap.cpp" */
-extern const char lbl_8045E338[];
+/* JKRExpHeap.cpp's strings */
+extern const char lbl_8045E300[] = ":::cannot alloc memory (0x%x byte).\n";
+extern const char lbl_8045E328[] = "JKRExpHeap.cpp";
+extern const char lbl_8045E338[] = "bad appendUsedList\n";
+extern const char lbl_8045E34C[] = ":::Heap may be broken. (block = %x)";
+extern const char lbl_8045E370[] = "Bad Block\n";
+extern const char lbl_8045E37C[] = ":::addr %08x: bad heap signature. (%c%c)\n";
+extern const char lbl_8045E3A8[] = ":::addr %08x: bad next pointer (%08x)\nabort\n";
+extern const char lbl_8045E3D8[] = ":::addr %08x: bad previous pointer (%08x)\n";
+extern const char lbl_8045E404[] = ":::addr %08x: bad used list(REV) (%08x)\n";
+extern const char lbl_8045E430[] = ":::addr %08x: bad block size (%08x)\n";
+extern const char lbl_8045E458[] = ":::bad total memory block size (%08X, %08X)\n";
+extern const char lbl_8045E488[] = ":::there is some error in this heap!\n";
+extern const char lbl_8045E4B0[] = " attr  address:   size    gid aln   prev_ptr next_ptr\n";
+extern const char lbl_8045E4E8[] = "(Used Blocks)\n";
+extern const char lbl_8045E4F8[] = "xxxxx %08x: --------  --- ---  (-------- --------)\nabort\n";
 extern const char lbl_8053B708[3];                                     /* "%s" */
 void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
 

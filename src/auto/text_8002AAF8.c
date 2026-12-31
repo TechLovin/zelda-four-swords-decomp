@@ -328,6 +328,16 @@ extern "C" s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 volume, f32 pan, f32 fxmix, f32 dolby) {
+    if (fn_8002C358() == 0) {
+        volume *= 0.707f;
+    }
+    volume = JASCalc_clamp01(volume);
+    fn_8002D374(dspChannel, volume * fn_8002C328(), 127.5f * pan, 127.5f * dolby, 127.5f * fxmix, 0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8002C19C(JASChannel* self) {
     self->mCallback = 0;
     self->mCallbackData = 0;

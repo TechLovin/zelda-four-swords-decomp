@@ -464,8 +464,8 @@ UnkNodeOwner* fn_8003AA08(UnkNodeOwner* self, UnkNode* node) {
  * (it calls the interpreter's small functions). Drop the pragma once the file is split there. */
 #pragma dont_inline on
 
-void fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
-    fn_8003A570(self, data);
+u8 fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
+    return fn_8003A570(self, data);
 }
 
 void* fn_8003DC90(UnkNode* node, u32 id, s32 arg2, s32 arg3);

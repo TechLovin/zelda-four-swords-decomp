@@ -111,3 +111,10 @@ void* fn_8007F2B4(void** self, s16 shouldDelete) {
     return self;
 }
 
+JKRADCommand* fn_8007F404(JKRADCommand* self) {
+    fn_80086E2C(&self->mLink, self);
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 0;
+    return self;
+}
+

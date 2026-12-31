@@ -15,3 +15,10 @@ extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
 
 extern void fn_8043DC98(UnkClass_8053AED0* self);
 extern void fn_8044B8EC(void* self);
+
+void fn_80139C84(UnkStruct_80139C84* self) {
+    fn_8043DC98(lbl_8053AED0);
+    if (self->unk_0x2C != NULL) {
+        fn_8044B8EC(self->unk_0x2C);
+    }
+}

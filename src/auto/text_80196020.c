@@ -113,3 +113,8 @@ void fn_80196D18(UnkActor* self, f32 x, f32 y) {
     self->unk_0x0B0.y = y;
 }
 
+void fn_80196D24(Vec2f* vec, f32 x, f32 y) {
+    vec->x = x;
+    vec->y = y;
+}
+

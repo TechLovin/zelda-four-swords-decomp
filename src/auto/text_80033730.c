@@ -353,6 +353,17 @@ s32 fn_80034860(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+s32 fn_800348BC(void* unused, JASTrack* track, u32* args) {
+    u32 arg = args[1];
+    s16 value = arg << 8;
+
+    if (!(arg & 0x80)) {
+        value |= (s16)(arg << 1);
+    }
+    fn_80037C64(track, args[0], value / 32767.0f, 0);
+    return 0;
+}
+
 s32 fn_80034938(void* unused, JASTrack* track, u32* args) {
     u32 arg = args[1];
     s16 value = arg << 8;

@@ -1626,6 +1626,22 @@ s32 fn_800B78FC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x138);
 }
 
+#pragma cplusplus on
+/* J2DPane::setCullBack(bool) */
+extern "C" void fn_800B7904(J2DTextBoxEx* self, u8 cullBack) {
+    GXCullMode mode = GX_CULL_NONE;
+    if (cullBack) {
+        mode = GX_CULL_BACK;
+    }
+    self->setCullBack(mode);
+}
+
+/* J2DTextBoxEx::isUsed(const ResTIMG*) */
+extern "C" bool fn_800B7940(J2DTextBoxEx* self, const ResTIMG* img) {
+    return fn_80096328((J2DPictureEx*)self, img);
+}
+#pragma cplusplus reset
+
 void fn_800B7960(void) {
 
 }

@@ -123,6 +123,13 @@ s32 fn_80034460(void* unused, JASTrack* track, s32* args) {
     return 0;
 }
 
+extern void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release);
+extern void fn_80037050(JASTrack* track, u32 index, u32 value);
+s32 fn_80034564(void* unused, JASTrack* track, u32* args) {
+    track->unk_0x048 = args[0];
+    return 0;
+}
+
 extern void fn_800334F4(void* track, u32 index);
 s32 fn_80034574(s32 unused, void* obj, u32* args) {
     fn_800334F4(obj, args[0]);

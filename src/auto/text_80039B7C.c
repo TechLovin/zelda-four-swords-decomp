@@ -132,7 +132,7 @@ void fn_80039C80(f32 level) {
 void fn_80039CC0(u8 arg0, u32 arg1, u32 arg2) {
     u32 commands[3];
 
-    commands[0] = (arg0 << 16) | 0x82000000 | (u16)lbl_80539BE0;
+    commands[0] = (arg0 << 16) | 0x82000000 | lbl_80539BE0;
     commands[1] = arg1;
     commands[2] = arg2;
     fn_80039E20(commands, 3, NULL);

@@ -2189,6 +2189,70 @@ f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
     }
 }
 
+extern const f64 lbl_8053B650; /* 1e300 */
+extern const f64 lbl_8053B658; /* 0.0 */
+f64 fn_8006FB68(f64 x) {
+    s32 i0, i1, j0;
+    u32 i, j;
+
+    i0 = *(s32*)&x;
+    i1 = *(1 + (s32*)&x);
+    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
+    if (j0 < 20) {
+        if (j0 < 0) {
+            if (lbl_8053B650 + x > lbl_8053B658) {
+                if (i0 < 0) {
+                    i0 = 0x80000000;
+                    i1 = 0;
+                } else if ((i0 | i1) != 0) {
+                    i0 = 0x3ff00000;
+                    i1 = 0;
+                }
+            }
+        } else {
+            i = 0x000fffff >> j0;
+            if (((i0 & i) | i1) == 0) {
+                return x;
+            }
+            if (lbl_8053B650 + x > lbl_8053B658) {
+                if (i0 > 0) {
+                    i0 += 0x00100000 >> j0;
+                }
+                i0 &= ~i;
+                i1 = 0;
+            }
+        }
+    } else if (j0 > 51) {
+        if (j0 == 0x400) {
+            return x + x;
+        } else {
+            return x;
+        }
+    } else {
+        i = (u32)0xffffffff >> (j0 - 20);
+        if ((i1 & i) == 0) {
+            return x;
+        }
+        if (lbl_8053B650 + x > lbl_8053B658) {
+            if (i0 > 0) {
+                if (j0 == 20) {
+                    i0 += 1;
+                } else {
+                    j = i1 + (1 << (52 - j0));
+                    if (j < (u32)i1) {
+                        i0 += 1;
+                    }
+                    i1 = j;
+                }
+            }
+            i1 &= ~i;
+        }
+    }
+    *(s32*)&x = i0;
+    *(1 + (s32*)&x) = i1;
+    return x;
+}
+
 /* copysign */
 f64 fn_8006FCAC(f64 x, f64 y) {
     *(s32*)&x = (*(s32*)&x & 0x7fffffff) | (*(s32*)&y & 0x80000000);

@@ -1249,13 +1249,20 @@ static inline void WriteMTXPS4x3(const f32* mtx) {
 }
 
 static inline void WriteMTXPS3x3from3x4(const f32* mtx) {
-    s32 i;
+    volatile f32* dst = &GXWGFifo.f32;
+    __vec2x32float__ row0xy = *(const __vec2x32float__*)&mtx[0];
+    f32 row0z = mtx[2];
+    __vec2x32float__ row1xy = *(const __vec2x32float__*)&mtx[4];
+    f32 row1z = mtx[6];
+    __vec2x32float__ row2xy = *(const __vec2x32float__*)&mtx[8];
+    f32 row2z = mtx[10];
 
-    for (i = 0; i < 3; i++) {
-        GXWGFifo.f32 = mtx[i * 4];
-        GXWGFifo.f32 = mtx[i * 4 + 1];
-        GXWGFifo.f32 = mtx[i * 4 + 2];
-    }
+    *(volatile __vec2x32float__*)dst = row0xy;
+    *dst = row0z;
+    *(volatile __vec2x32float__*)dst = row1xy;
+    *dst = row1z;
+    *(volatile __vec2x32float__*)dst = row2xy;
+    *dst = row2z;
 }
 
 static inline void WriteMTXPS4x2(const f32* mtx) {
@@ -2077,6 +2084,41 @@ u32 fn_8003F938(void) {
     }
     return consoleType;
 }
+
+extern u32 __OSSavedRegionStart;
+extern u32 __OSSavedRegionEnd;
+u32 OSGetResetCode(void);
+s32 OSGetArenaHi(void);
+s32 OSGetArenaLo(void);
+#pragma dont_inline on
+void ClearArena(void) {
+    if (OSGetResetCode() != 0x80000000) {
+        __OSSavedRegionStart = 0;
+        __OSSavedRegionEnd = 0;
+        memset((void*)OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+        return;
+    }
+
+    __OSSavedRegionStart = *(u32*)0x812FDFF0;
+    __OSSavedRegionEnd = *(u32*)0x812FDFEC;
+    if (__OSSavedRegionStart == 0) {
+        memset((void*)OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+        return;
+    }
+
+    if ((u32)OSGetArenaLo() < __OSSavedRegionStart) {
+        if ((u32)OSGetArenaHi() <= __OSSavedRegionStart) {
+            memset((void*)OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+            return;
+        }
+
+        memset((void*)OSGetArenaLo(), 0, __OSSavedRegionStart - (u32)OSGetArenaLo());
+        if ((u32)OSGetArenaHi() > __OSSavedRegionEnd) {
+            memset((void*)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - __OSSavedRegionEnd);
+        }
+    }
+}
+#pragma dont_inline reset
 
 void InquiryCallback(s32 result, DVDCommandBlock* block) {
     switch (block->state) {
@@ -7188,7 +7230,11 @@ void fn_8005AA14(void) {
         vlim += GET_REG_FIELD(vl, 1, 8);
         vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 9)];
 
-        b = (nc == 1) ? 3 : 1;
+        if (nc == 1) {
+            b = 3;
+        } else {
+            b = 1;
+        }
         vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 11)] * b;
         vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 13)];
         vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 15)];
@@ -8391,6 +8437,27 @@ void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
 void fn_8005F11C(u8 nStages) {
     SET_REG_FIELD(__GXData->genMode, 4, 10, nStages - 1);
     __GXData->dirtyState |= 4;
+}
+
+void fn_8005F368(u8 enable, u16 center, GXFogAdjTable* table) {
+    u32 i;
+    u32 reg;
+
+    if (enable) {
+        for (i = 0; i < 10; i += 2) {
+            reg = 0;
+            SET_REG_FIELD(reg, 12, 0, table->r[i]);
+            SET_REG_FIELD(reg, 12, 12, table->r[i + 1]);
+            SET_REG_FIELD(reg, 8, 24, (i >> 1) + 0xE9);
+            GX_WRITE_BP_REG(reg);
+        }
+    }
+    reg = 0;
+    SET_REG_FIELD(reg, 10, 0, center + 0x156);
+    SET_REG_FIELD(reg, 1, 10, enable);
+    SET_REG_FIELD(reg, 8, 24, 0xE8);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
 }
 
 void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {

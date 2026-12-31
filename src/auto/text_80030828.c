@@ -64,7 +64,12 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
 
 /* (-max, max) */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    return Random_getFloatMax(self, 2.0f * max) - max * (1.0f - FLT_EPSILON);
+    f32 value;
+    f32 limit;
+
+    limit = 1.0f - FLT_EPSILON;
+    value = Random_getFloatMax(self, 2.0f * max);
+    return value - max * limit;
 }
 
 /* (-1, 1) */

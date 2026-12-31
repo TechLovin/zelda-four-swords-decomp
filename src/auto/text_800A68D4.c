@@ -1549,6 +1549,10 @@ void fn_800AED08(J2DTevBlock1* self, u32 index, u8 sel) {
     self->mTevKAlphaSel[index] = sel;
 }
 
+u8 fn_800AED14(J2DTevBlock1* self, u32 index) {
+    return self->mTevKAlphaSel[index];
+}
+
 void fn_800AED20(void) {
 
 }

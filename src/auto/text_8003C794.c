@@ -332,6 +332,7 @@ u32 fn_8003CE20(UnkAudience* self, UnkStruct_8003CE04* audible) {
     }
     return minPriority;
 }
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void fn_8003CF84(void* self, UnkClass_8003CF84* obj) {

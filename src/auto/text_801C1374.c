@@ -13,11 +13,11 @@ typedef struct UnkStruct_801C1374 {
     /* 0x06 */ u8 unk_0x6[0x2];
     /* 0x08 */ u16 mTimer;
     /* 0x0A */ u8 unk_0xA[0x46];
-    /* 0x50 */ s32 unk_0x50;
+    /* 0x50 */ s32 mActorId; // -1: none
 } UnkStruct_801C1374;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
-static inline u8 isUnk50Set(UnkStruct_801C1374* self) {
-    return self->unk_0x50 >= 0;
+static inline u8 hasActor(UnkStruct_801C1374* self) {
+    return self->mActorId >= 0;
 }

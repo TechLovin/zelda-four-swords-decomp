@@ -388,6 +388,14 @@ void fn_8002318C(JAISeMgr* self) {
     }
 }
 
+void fn_800231F8(JAISeMgr* self, u32 fadeCount) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        JAISeCategoryMgr_stopFade(&self->mCategories[i], fadeCount);
+    }
+}
+
 void fn_800232F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }

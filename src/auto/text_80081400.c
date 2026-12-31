@@ -779,6 +779,25 @@ extern "C" void* fn_80083254(const char* path) {
     }
     return volume->getResource(path);
 }
+
+#pragma cplusplus on
+extern "C" void* fn_800832A0(const char* name, JKRFileLoaderBase* loader) {
+    void* resource = 0;
+    JSUPtrLink* link;
+
+    if (loader != 0) {
+        return loader->getTypeResource(0, name);
+    }
+    for (link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
+        resource = ((JKRFileLoaderBase*)link->mObject)->getTypeResource(0, name);
+        if (resource != 0) {
+            break;
+        }
+    }
+    return resource;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

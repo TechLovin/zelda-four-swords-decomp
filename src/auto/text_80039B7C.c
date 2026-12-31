@@ -72,45 +72,8 @@ void fn_80039C80(f32 level) {
 }
 
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
-typedef struct AudioArcInterpreter AudioArcInterpreter;
-
-typedef struct AudioArcInterpreterVtbl {
-    /* 0x00 */ void* rtti[2];
-    /* 0x08 */ void* (*dtor)(AudioArcInterpreter* self, s16 flag);
-    /* 0x0C */ void (*readWS)(AudioArcInterpreter* self, u32 id, const void* data, u32 flag);
-    /* 0x10 */ void (*readBNK)(AudioArcInterpreter* self, u32 id, const void* data);
-    /* 0x14 */ void (*readBSC)(AudioArcInterpreter* self, const void* data, u32 size);
-    /* 0x18 */ void (*readBST)(AudioArcInterpreter* self, const void* data, u32 size);
-    /* 0x1C */ void (*readBSTN)(AudioArcInterpreter* self, const void* data, u32 size);
-    /* 0x20 */ void (*readBMS)(AudioArcInterpreter* self, u32 id, const void* data, u32 size);
-    /* 0x24 */ void (*readBMS_fromArchive)(AudioArcInterpreter* self, u32 id);
-    /* 0x28 */ void (*newVoiceBank)(AudioArcInterpreter* self, u32 id, u32 arg2);
-    /* 0x2C */ void (*newDynamicSeqBlock)(AudioArcInterpreter* self, u32 size);
-    /* 0x30 */ void (*readBSFT)(AudioArcInterpreter* self, const void* data);
-    /* 0x34 */ void (*readMaxSeCategory)(AudioArcInterpreter* self, u8 arg1, u8 arg2, u8 arg3);
-    /* 0x38 */ void (*beginBNKList)(AudioArcInterpreter* self, u32 arg1, u32 arg2);
-    /* 0x3C */ void (*endBNKList)(AudioArcInterpreter* self);
-    /* 0x40 */ void (*readCommandMore)(AudioArcInterpreter* self, u32 command);
-} AudioArcInterpreterVtbl;
-
-struct AudioArcInterpreter {
-    /* 0x00 */ const AudioArcInterpreterVtbl* vtable;
-    /* 0x04 */ const u32* mParsePointer;
-    /* 0x08 */ const u8* mBase;
-}; // size 0xC
-
-extern const AudioArcInterpreterVtbl lbl_804953C0;
+extern const void* lbl_804953C0[]; /* JAUAudioArcInterpreter vtable */
 extern u8 lbl_8053A3B0;
-
-u8 fn_8003A5E4(AudioArcInterpreter* self);
-
-static inline u32 AudioArcInterpreter_readU32(AudioArcInterpreter* self) {
-    const u32* ptr = self->mParsePointer;
-    u32 value = *ptr++;
-
-    self->mParsePointer = ptr;
-    return value;
-}
 
 BOOL fn_8003A4E0(void) {
     return lbl_8053A3B0 == 1;
@@ -120,15 +83,48 @@ void fn_8003A500(void) {
     lbl_8053A3B0 = 1;
 }
 
-void fn_8003A50C(AudioArcInterpreter* self) {
-    self->vtable = &lbl_804953C0;
-    self->mBase = NULL;
-    self->mParsePointer = NULL;
+#pragma cplusplus on
+struct JAUAudioArcInterpreter {
+    /* 0x08 */ virtual ~JAUAudioArcInterpreter();
+    /* 0x0C */ virtual void readWS(u32 id, const void* data, u32 flag) = 0;
+    /* 0x10 */ virtual void readBNK(u32 id, const void* data) = 0;
+    /* 0x14 */ virtual void readBSC(const void* data, u32 size) = 0;
+    /* 0x18 */ virtual void readBST(const void* data, u32 size) = 0;
+    /* 0x1C */ virtual void readBSTN(const void* data, u32 size) = 0;
+    /* 0x20 */ virtual void readBMS(u32 id, const void* data, u32 size) = 0;
+    /* 0x24 */ virtual void readBMS_fromArchive(u32 id) = 0;
+    /* 0x28 */ virtual void newVoiceBank(u32 id, u32 arg1) = 0;
+    /* 0x2C */ virtual void newDynamicSeqBlock(u32 size) = 0;
+    /* 0x30 */ virtual void readBSFT(const void* data) = 0;
+    /* 0x34 */ virtual void readMaxSeCategory(u8 arg0, u8 arg1, u8 arg2) = 0;
+    /* 0x38 */ virtual void beginBNKList(u32 arg0, u32 arg1) = 0;
+    /* 0x3C */ virtual void endBNKList() = 0;
+    /* 0x40 */ virtual s32 readCommandMore(u32 command); /* fn_8003A5DC */
+
+    u32 readU32() {
+        const u32* ptr = mParsePointer;
+        u32 value = *ptr;
+
+        mParsePointer = ptr + 1;
+        return value;
+    }
+
+    /* 0x00 vtable */
+    /* 0x04 */ const u32* mParsePointer;
+    /* 0x08 */ const u8* mBase;
+}; // size 0xC
+
+extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self);
+
+extern "C" void fn_8003A50C(JAUAudioArcInterpreter* self) {
+    *(const void***)self = lbl_804953C0;
+    self->mBase = 0;
+    self->mParsePointer = 0;
 }
 
-void* fn_8003A528(void* self, s16 flag) {
+extern "C" void* fn_8003A528(void* self, s16 flag) {
     if (self != NULL) {
-        ((AudioArcInterpreter*)self)->vtable = &lbl_804953C0;
+        *(const void***)self = lbl_804953C0;
         if (flag > 0) {
             dtor_80084580(self);
         }
@@ -136,11 +132,11 @@ void* fn_8003A528(void* self, s16 flag) {
     return self;
 }
 
-BOOL fn_8003A570(AudioArcInterpreter* self, const void* data) {
+extern "C" BOOL fn_8003A570(JAUAudioArcInterpreter* self, const void* data) {
     const u32* command;
     u32 magic;
 
-    self->mBase = data;
+    self->mBase = (const u8*)data;
     self->mParsePointer = (const u32*)self->mBase;
     command = self->mParsePointer;
     magic = *command++;
@@ -153,110 +149,111 @@ BOOL fn_8003A570(AudioArcInterpreter* self, const void* data) {
     return TRUE;
 }
 
-BOOL fn_8003A570(AudioArcInterpreter* self, const void* data);
-
-s32 fn_8003A5DC(void) {
+extern "C" s32 fn_8003A5DC(void) {
     return 0;
 }
 
-u8 fn_8003A5E4(AudioArcInterpreter* self) {
-    s32 command = AudioArcInterpreter_readU32(self);
+/* Reads and runs one command; FALSE at the end of the list. */
+extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
+    s32 command = self->readU32();
 
     switch (command) {
         case '>_AA':
             return FALSE;
         case 'ws  ': {
-            u32 id = AudioArcInterpreter_readU32(self);
-            u32 offset = AudioArcInterpreter_readU32(self);
-            u32 flag = AudioArcInterpreter_readU32(self);
-            self->vtable->readWS(self, id, self->mBase + offset, flag);
+            u32 id = self->readU32();
+            u32 offset = self->readU32();
+            u32 flag = self->readU32();
+            self->readWS(id, self->mBase + offset, flag);
             break;
         }
         case 'bnk ': {
-            u32 id = AudioArcInterpreter_readU32(self);
-            u32 offset = AudioArcInterpreter_readU32(self);
-            self->vtable->readBNK(self, id, self->mBase + offset);
+            u32 id = self->readU32();
+            u32 offset = self->readU32();
+            self->readBNK(id, self->mBase + offset);
             break;
         }
         case 'bl_<': {
-            u32 arg1 = AudioArcInterpreter_readU32(self);
-            u32 arg2 = AudioArcInterpreter_readU32(self);
-            self->vtable->beginBNKList(self, arg1, arg2);
+            u32 arg0 = self->readU32();
+            u32 arg1 = self->readU32();
+            self->beginBNKList(arg0, arg1);
             break;
         }
         case '>_bl':
-            self->vtable->endBNKList(self);
+            self->endBNKList();
             break;
         case 'bsc ': {
-            u32 start = AudioArcInterpreter_readU32(self);
-            u32 end = AudioArcInterpreter_readU32(self);
-            self->vtable->readBSC(self, self->mBase + start, end - start);
+            u32 start = self->readU32();
+            u32 end = self->readU32();
+            self->readBSC(self->mBase + start, end - start);
             break;
         }
         case 'bst ': {
-            u32 start = AudioArcInterpreter_readU32(self);
-            u32 end = AudioArcInterpreter_readU32(self);
-            self->vtable->readBST(self, self->mBase + start, end - start);
+            u32 start = self->readU32();
+            u32 end = self->readU32();
+            self->readBST(self->mBase + start, end - start);
             break;
         }
         case 'bstn': {
-            u32 start = AudioArcInterpreter_readU32(self);
-            u32 end = AudioArcInterpreter_readU32(self);
-            self->vtable->readBSTN(self, self->mBase + start, end - start);
+            u32 start = self->readU32();
+            u32 end = self->readU32();
+            self->readBSTN(self->mBase + start, end - start);
             break;
         }
         case 'bms ': {
-            u32 id = AudioArcInterpreter_readU32(self);
-            u32 start = AudioArcInterpreter_readU32(self);
-            u32 end = AudioArcInterpreter_readU32(self);
-            self->vtable->readBMS(self, id, self->mBase + start, end - start);
+            u32 id = self->readU32();
+            u32 start = self->readU32();
+            u32 end = self->readU32();
+            self->readBMS(id, self->mBase + start, end - start);
             break;
         }
         case 'bmsa': {
-            u32 id = AudioArcInterpreter_readU32(self);
-            self->vtable->readBMS_fromArchive(self, id);
+            u32 id = self->readU32();
+            self->readBMS_fromArchive(id);
             break;
         }
         case 'vbnk': {
-            u32 id = AudioArcInterpreter_readU32(self);
-            u32 arg2 = AudioArcInterpreter_readU32(self);
-            self->vtable->newVoiceBank(self, id, arg2);
+            u32 id = self->readU32();
+            u32 arg1 = self->readU32();
+            self->newVoiceBank(id, arg1);
             break;
         }
         case 'dsqb': {
-            u32 size = AudioArcInterpreter_readU32(self);
-            self->vtable->newDynamicSeqBlock(self, size);
+            u32 size = self->readU32();
+            self->newDynamicSeqBlock(size);
             break;
         }
         case 'bsft': {
-            u32 offset = AudioArcInterpreter_readU32(self);
-            self->vtable->readBSFT(self, self->mBase + offset);
+            u32 offset = self->readU32();
+            self->readBSFT(self->mBase + offset);
             break;
         }
         case 'sect': {
+            const u8** ptr = (const u8**)&self->mParsePointer;
+            u8 arg0;
             u8 arg1;
             u8 arg2;
-            u8 arg3;
 
-            self->mParsePointer++;
-            arg1 = *self->mParsePointer++;
-            arg2 = *self->mParsePointer++;
-            arg3 = *self->mParsePointer++;
-            self->vtable->readMaxSeCategory(self, arg1, arg2, arg3);
+            (*ptr)++;
+            arg0 = *(*ptr)++;
+            arg1 = *(*ptr)++;
+            arg2 = *(*ptr)++;
+            self->readMaxSeCategory(arg0, arg1, arg2);
             break;
         }
         default:
-            self->vtable->readCommandMore(self, command);
+            self->readCommandMore(command);
             break;
     }
     return TRUE;
 }
+#pragma cplusplus reset
 
-/* From fn_8003AA08 on: the loader class derived from AudioArcInterpreter, a separate original file
+/* From fn_8003AA08 on: the loader class derived from JAUAudioArcInterpreter, a separate original file
  * (it calls the interpreter's small functions). Drop the pragma once the file is split there. */
 #pragma dont_inline on
 
-BOOL fn_8003AA54(AudioArcInterpreter* self, const void* data) {
+BOOL fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
     return fn_8003A570(self, data);
 }
 

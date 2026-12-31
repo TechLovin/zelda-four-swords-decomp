@@ -1140,7 +1140,7 @@ typedef struct J3DAnmTevRegKeyLoader {
     /* 0x04 */ J3DAnmTevRegKey* mAnm;
 } J3DAnmTevRegKeyLoader;
 
-void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* anm, const J3DAnmTevRegKeyData* __restrict data);
+void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
@@ -3888,7 +3888,7 @@ extern "C" void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyDa
     fn_800D0298(self, self->mAnm, data);
 }
 
-extern "C" void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data) {
+extern "C" void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* anm, const J3DAnmTevRegKeyData* __restrict data) {
     anm->base.mFrameMax = data->mFrameMax;
     anm->base.mAttribute = data->mAttribute;
     anm->base.mFrame = 0.0f;

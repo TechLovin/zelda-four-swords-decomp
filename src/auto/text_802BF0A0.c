@@ -42,7 +42,8 @@ extern "C" void fn_802BF0A0(UnkActor* self) {
     switch (self->mState) {
     case 0:
         if (self->mParams >> 27 == 0 || self->unkVirtual_0x34() == 1) {
-            s32 flag = (self->mParams >> lbl_8046D460[fn_801CD664(100) & 3]) & 0x1F;
+            s32 index = fn_801CD664(100) & 3;
+            s32 flag = (self->mParams >> lbl_8046D460[index]) & 0x1F;
 
             fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
             if (self->mType == 0) {

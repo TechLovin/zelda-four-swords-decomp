@@ -123,6 +123,45 @@ extern "C" JSUPtrList* fn_800834E8(JSUPtrList* self, s16 flag) {
     return self;
 }
 
+extern u8 lbl_80498E98[];                            /* JKRHeap's vtable */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);  /* JSUPtrList::remove */
+void* fn_80086E44(JSUPtrLink* self, s16 flag);       /* JSUPtrLink::~JSUPtrLink */
+void* fn_8007E75C(void* self, s16 flag);             /* JKRDisposer::~JKRDisposer */
+extern "C" void* fn_80083660(void* self, s16 flag) {
+    JKRHeap* heap = (JKRHeap*)self;
+
+    if (heap != 0) {
+        *(void**)heap = lbl_80498E98;
+        fn_80087298(heap->mChildTree.getParent(), &heap->mChildTree);
+
+        JSUHeapTree* nextRootHeap = lbl_8053A8B0->mChildTree.getFirstChild();
+
+        if (lbl_8053A8AC == heap) {
+            lbl_8053A8AC = nextRootHeap == 0 ? lbl_8053A8B0 : nextRootHeap->getObject();
+        }
+        if (lbl_8053A8A8 == heap) {
+            lbl_8053A8A8 = nextRootHeap == 0 ? lbl_8053A8B0 : nextRootHeap->getObject();
+        }
+
+        if (&heap->mDisposerList != 0) {
+            fn_80086EDC(&heap->mDisposerList, 0);
+        }
+        if (&heap->mChildTree != 0) {
+            if ((JSUPtrLink*)&heap->mChildTree != 0) {
+                fn_80086E44(&heap->mChildTree, 0);
+            }
+            if ((JSUPtrList*)&heap->mChildTree != 0) {
+                fn_80086EDC(&heap->mChildTree, 0);
+            }
+        }
+        fn_8007E75C(heap, 0);
+        if (flag > 0) {
+            dtor_80084580(heap);
+        }
+    }
+    return heap;
+}
+
 extern "C" BOOL fn_80083774(char** memory, u32* size, int maxHeaps) {
     void* arenaLo = OSGetArenaLo();
     void* arenaHi = OSGetArenaHi();
@@ -1016,12 +1055,9 @@ extern "C" bool fn_800852A8(JKRSolidHeap* self) {
 
     fn_80043568(&self->mMutex);
     s32 used = (self->mSolidHead - self->mStart) + (self->mEnd - self->mSolidTail);
-    /* "head %08x: %08x\n" */
-    fn_80088FA8(lbl_8045E6B0 + 0x124, self->mStart, self->mSolidHead - self->mStart);
-    /* "tail %08x: %08x\n" */
-    fn_80088FA8(lbl_8045E6B0 + 0x138, self->mSolidTail, self->mEnd - self->mSolidTail);
-    /* "%d / %d bytes (%6.2f%%) used\n" */
-    fn_80088FA8(lbl_8045E6B0 + 0x14C, used, self->mSize, (f32)used / (f32)self->mSize * 100.0f);
+    fn_80088FA8(lbl_8045E7D4, self->mStart, self->mSolidHead - self->mStart);
+    fn_80088FA8(lbl_8045E7E8, self->mSolidTail, self->mEnd - self->mSolidTail);
+    fn_80088FA8(lbl_8045E7FC, used, self->mSize, (f32)used / (f32)self->mSize * 100.0f);
     fn_80043644(&self->mMutex);
     return result;
 }

@@ -10,3 +10,8 @@ typedef struct UnkStruct_803E45FC {
     /* 0x1E4 */ u8 pad_0x1E4[0x254 - 0x1E4];
     /* 0x254 */ s16 unk_0x254;
 } UnkStruct_803E45FC;
+
+void fn_803E45FC(UnkStruct_803E45FC* self) {
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 1;
+}

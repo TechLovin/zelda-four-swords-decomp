@@ -239,17 +239,17 @@ extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* bas
 /* JASHeap::getTailHeap */
 extern "C" JASHeap* fn_800287BC(JASHeap* self) {
     JASCriticalSection lock(self->mMutex);
-    JSUTree* tail;
+    JSUTreeBase* tail;
 
     if (self->unk_0x40 == 0) {
-        tail = JSUTree_getFirstChild(&self->mTree);
+        tail = ((JSUTreeBase*)&self->mTree)->getFirstChild();
     } else {
-        tail = JSUTree_getNextChild(&self->unk_0x40->mTree);
+        tail = ((JSUTreeBase*)&self->unk_0x40->mTree)->getNextChild();
     }
     if (tail == 0) {
         return 0;
     }
-    return (JASHeap*)tail->mLink.mObject;
+    return (JASHeap*)tail->getObject();
 }
 
 /* JASHeap::getCurOffset */

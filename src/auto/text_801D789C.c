@@ -18,3 +18,10 @@ typedef struct UnkStruct_801D789C {
 } UnkStruct_801D789C;
 
 void fn_8021BD18(UnkSub_8021BD18* self, s32 type);
+
+void fn_801D789C(UnkStruct_801D789C* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = 0;
+    self->unk_0x8 = 0;
+    fn_8021BD18(&self->unk_0xC, 2);
+}

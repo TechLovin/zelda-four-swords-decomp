@@ -42,8 +42,9 @@ void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
 void fn_80458F9C(void* self, u32 fadeCount);
 
-#pragma cplusplus on
-extern "C" UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
+UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
+    int i;
+
     fn_8010E074(self);
     self->vtable = lbl_8049D83C;
     self->unk_0x230 = 1;
@@ -67,16 +68,16 @@ extern "C" UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     self->unk_0x2A0 = 0;
     self->unk_0x2A4 = 0;
     self->unk_0x2E4 = 0;
-    for (s32 i = 0; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         self->unk_0x2A8[i] = 0;
         if (i < 2) {
-            self->unk_0x2E8[i] = 0;
+            self->unk_0x2E8[i] = NULL;
         }
         if (i < 3) {
             self->unk_0x2C4[i] = 0;
         }
         if (i < 5) {
-            self->unk_0x2D0[i] = 0;
+            *(s32*)((u32)self + (i * 4 + 0x2D0)) = 0;
         }
     }
     fn_80458F9C(lbl_8053AF80, 60);

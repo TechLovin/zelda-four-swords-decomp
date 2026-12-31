@@ -226,6 +226,49 @@ JSUPtrList* fn_800859BC(JSUPtrList* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
+extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHeap* parent, bool errorFlag) {
+    if (alignment == 0) {
+        alignment = 4;
+    }
+    if (unitSize < alignment) {
+        unitSize = alignment;
+    }
+    u32 alignedUnitSize = (alignment + unitSize - 1) & ~(alignment - 1);
+    if (parent == 0) {
+        parent = lbl_8053A8B0;
+    }
+    if (size == 0xFFFFFFFF) {
+        size = fn_80083AD0(parent, 8);
+    }
+    if (size < sizeof(JKRUnitHeap)) {
+        return 0;
+    }
+    u8* memory = (u8*)JKRAllocFromHeap(parent, size, 0);
+    if (memory == 0) {
+        return 0;
+    }
+    u8* bitmap = memory + sizeof(JKRUnitHeap);
+    u32 unitCount = ((size - sizeof(JKRUnitHeap)) * 8 / (alignedUnitSize * 8 + 1) + 7) & ~7;
+    if (unitCount == 0) {
+        fn_800838F4(memory, 0);
+        return 0;
+    }
+    u32 bitmapSize = (unitCount / 8 + 3) & ~3;
+    u8* units = (u8*)((alignment + (u32)(bitmap + bitmapSize) - 1) & ~(alignment - 1));
+    u32 unitsSize = memory + size - units;
+    unitCount = unitsSize / alignedUnitSize;
+    JKRUnitHeap* heap = (JKRUnitHeap*)memory;
+    if (heap != 0) {
+        heap = fn_80085BBC(heap, bitmap, units, alignedUnitSize, unitCount, unitsSize, alignment, parent, errorFlag);
+    }
+    if (heap == 0) {
+        fn_800838F4(memory, 0);
+    }
+    return heap;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80085B5C(JKRUnitHeap* self) {
     JKRHeap* parent = ((JKRHeap*)self)->mChildTree.getParent()->getObject();
 
@@ -2061,6 +2104,29 @@ void fn_8008918C(const char* message) {
 }
 
 #pragma cplusplus on
+extern "C" {
+void* fn_800937B0(void* self, f32 x, f32 y, f32 width, f32 height, f32 far, f32 near); /* J2DOrthoGraph::J2DOrthoGraph */
+void fn_80093894(void* self);                                                          /* J2DOrthoGraph::setPort */
+void fn_8008CCB8(JUTFont* self, JUTColor color);                                       /* JUTFont::setCharColor */
+void fn_80089428(JUTDbPrint* self, int x, int y, int length, const char* string);      /* JUTDbPrint::drawString */
+}
+
+/* A J2DOrthoGraph on the stack: its constructor and inline destructor, with the vtables by address */
+struct J2DStackOrthoGraph {
+    J2DStackOrthoGraph(f32 x, f32 y, f32 width, f32 height, f32 far, f32 near) {
+        fn_800937B0(this, x, y, width, height, far, near);
+    }
+    ~J2DStackOrthoGraph() {
+        vtable = lbl_80499520;
+        vtable = lbl_80499548;
+    }
+
+    void setPort() { fn_80093894(this); }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xD0];
+}; // size 0xD4
+
 extern "C" JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
     if (lbl_8053A8F0 == NULL) {
         JUTDbPrint* debugPrint;

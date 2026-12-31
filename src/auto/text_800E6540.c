@@ -1588,16 +1588,12 @@ JPAExtraShape* fn_800EC9E8(JPAExtraShape* self, const JPAExtraShapeData* data) {
 }
 
 void fn_800ECA1C(JPAExtraShape* self) {
-    if (self->mData->mAlphaInTiming != 0.0f) {
-        self->mAlphaIncRate = (self->mData->mAlphaBaseValue - self->mData->mAlphaInValue) / self->mData->mAlphaInTiming;
-    } else {
-        self->mAlphaIncRate = 1.0f;
-    }
-    if (self->mData->mAlphaOutTiming != 1.0f) {
-        self->mAlphaDecRate = (self->mData->mAlphaOutValue - self->mData->mAlphaBaseValue) / (1.0f - self->mData->mAlphaOutTiming);
-    } else {
-        self->mAlphaDecRate = 1.0f;
-    }
+    self->mAlphaIncRate = self->mData->mAlphaInTiming != 0.0f
+                              ? (self->mData->mAlphaBaseValue - self->mData->mAlphaInValue) / self->mData->mAlphaInTiming
+                              : 1.0f;
+    self->mAlphaDecRate = self->mData->mAlphaOutTiming != 1.0f
+                              ? (self->mData->mAlphaOutValue - self->mData->mAlphaBaseValue) / (1.0f - self->mData->mAlphaOutTiming)
+                              : 1.0f;
     if (self->mData->mScaleInTiming != 0.0f) {
         self->mScaleIncRateX = (1.0f - self->mData->mScaleInValueX) / self->mData->mScaleInTiming;
         self->mScaleIncRateY = (1.0f - self->mData->mScaleInValueY) / self->mData->mScaleInTiming;

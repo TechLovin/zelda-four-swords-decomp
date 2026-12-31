@@ -758,6 +758,7 @@ typedef struct J3DColorBlockAmbientOn {
 #pragma cplusplus reset
 
 void* fn_80084370(u32 size); /* operator new */
+void* memcpy(void* dst, const void* src, u32 n);
 
 #pragma cplusplus on
 typedef struct J3DTexCoordInfo {
@@ -4405,6 +4406,15 @@ extern "C" J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset) {
 #pragma cplusplus reset
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
+}
+
+void fn_800D0CD4(s32 light, GXColor color) {
+    u16 idx;
+    u32 reg;
+
+    reg = color.r << 24 | color.g << 16 | color.b << 8 | color.a;
+    idx = __GDLightID2Index(light);
+    GDWriteXFCmd(idx * 0x10 + 0x603, reg);
 }
 
 #pragma cplusplus on

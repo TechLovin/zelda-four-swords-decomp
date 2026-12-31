@@ -311,9 +311,31 @@ typedef struct J3DBlendInfo {
     /* 0x3 */ u8 mOp;
 } J3DBlendInfo;
 
+extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
+
+typedef struct J3DZModeInfo {
+    /* 0x0 */ u8 mCompareEnable;
+    /* 0x1 */ u8 mFunc;
+    /* 0x2 */ u8 mUpdateEnable;
+    /* 0x3 */ u8 unk_0x3;
+} J3DZModeInfo; /* size = 0x4 */
+
+extern const u16 lbl_8053BBE4; /* j3dDefaultZModeID */
+
+static inline u16 calcZModeID(u8 compareEnable, u8 func, u8 updateEnable) {
+    return func * 2 + (compareEnable * 0x10 + updateEnable);
+}
+
+#pragma cplusplus on
 typedef struct J3DZMode {
+    J3DZMode() : mZModeID(lbl_8053BBE4) {}
+    J3DZMode(const J3DZModeInfo& info) {
+        mZModeID = calcZModeID(info.mCompareEnable, info.mFunc, info.mUpdateEnable);
+    }
+
     /* 0x0 */ u16 mZModeID;
 } J3DZMode;
+#pragma cplusplus reset
 
 typedef struct J3DPEBlockFogOff {
     /* 0x0 */ void* vtable;

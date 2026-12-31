@@ -16,3 +16,14 @@ typedef struct UnkActor {
 extern const u32 lbl_80541250[2];
 
 void fn_801F0D20(UnkActor* self, u32 soundId);
+
+void fn_802E7698(UnkActor* self) {
+    if (self->unk_0x238 == 0) {
+        if (self->unk_0x230 == 0) {
+            fn_801F0D20(self, lbl_80541250[self->unk_0x234]);
+        }
+        self->unk_0x11C = 0;
+    } else {
+        self->unk_0x238--;
+    }
+}

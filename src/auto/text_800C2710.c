@@ -3396,6 +3396,23 @@ J3DTexture* fn_800CDF1C(J3DTexture* self, s16 flag) {
     return self;
 }
 
+extern u8 lbl_8049AD10[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800CDF64(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049AD10;
+        if (self != NULL) {
+            self->vtbl = lbl_8049AD94;
+            if (self != NULL) {
+                self->vtbl = lbl_80498B20;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800CDFD0(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) {
     fn_800C8650(scale, mtx);
 }

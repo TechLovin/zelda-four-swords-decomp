@@ -1449,6 +1449,13 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 
+J3DMaterial* fn_800C92E8(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags); /* createNormalMaterial */
+J3DMaterial* fn_800C9D20(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags); /* createPatchedMaterial */
+J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags); /* createLockedMaterial */
+u8* fn_800CBEC0(u8* base, u32 offset);
+u8* fn_800CBED8(u8* base, u32 offset);
+u8* fn_800CBEF0(u8* base, u32 offset);
+
 /* J3DAnmBase::J3DAnmBase */
 static inline void J3DAnmBase_ct(J3DAnmBase* self) {
     self->vtable = lbl_8049AA08;

@@ -89,6 +89,14 @@ static inline f32 cosShort(u16 angle) {
     return lbl_8052EBC0[angle >> 5].cos;
 }
 
+static inline void addPolar(Vec3f& pos, f32 distance, u16 angle) {
+    f32 offsetX = sinShort(angle) * distance;
+    f32 offsetY = cosShort(angle) * distance;
+
+    pos.x += offsetX;
+    pos.y += offsetY;
+}
+
 static inline const TBox2& getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
 
@@ -101,16 +109,18 @@ extern "C" BOOL fn_801F11B4(UnkActor* self) {
     if (self->unk_0x80.x1 - self->unk_0x80.x0 > lbl_8053F740 && self->unk_0x80.y1 - self->unk_0x80.y0 > lbl_8053F740 &&
         self->unkVirtual_0x4C(self->mLayer, &self->mPos)) {
         s16 angle;
-        f32 sin;
-        f32 cos;
+        f32 offsetX;
+        f32 offsetY;
 
         self->mPos.x = self->mPrevPos.x;
         self->mPos.y = self->mPrevPos.y;
         angle = fn_801F6874(self->mDirection);
-        sin = sinShort(angle - 0x8000);
-        cos = cosShort(angle - 0x8000);
-        self->mPos.x += sin * lbl_8053F7A4;
-        self->mPos.y += cos * lbl_8053F7A4;
+        offsetX = sinShort(angle - 0x8000);
+        offsetY = cosShort(angle - 0x8000);
+        offsetX *= lbl_8053F7A4;
+        offsetY *= lbl_8053F7A4;
+        self->mPos.x += offsetX;
+        self->mPos.y += offsetY;
         if (!getLayerBox(self->mLayer).isInside(self->mPos)) {
             self->mLayer = self->mInitialLayer;
             self->mPos.copy(self->mInitialPos);

@@ -1385,8 +1385,18 @@ typedef struct JUTDirectFile {
     /* 0x834 */ DVDFileInfo mFileInfo;
 } JUTDirectFile; // size 0x870
 
+/* JUTDbPrint::unk_print: a queued string */
+typedef struct JUTDbPrintEntry {
+    /* 0x00 */ struct JUTDbPrintEntry* mNext;
+    /* 0x04 */ s16 mX;
+    /* 0x06 */ s16 mY;
+    /* 0x08 */ s16 mDuration;
+    /* 0x0A */ s16 mLength;
+    /* 0x0C */ char mString[1]; /* mLength characters and a terminator */
+} JUTDbPrintEntry;
+
 typedef struct JUTDbPrint {
-    /* 0x00 */ void* mFirst;
+    /* 0x00 */ JUTDbPrintEntry* mFirst;
     /* 0x04 */ JUTFont* mFont;
     /* 0x08 */ JUTColor mColor;
     /* 0x0C */ u8 mVisible;

@@ -2229,13 +2229,13 @@ extern "C" void fn_800ADC0C(J2DTevBlock16* self, s32 texMapID, u32 index) {
 extern "C" void fn_800ADC54(J2DIndBlockFull* self) {
     self->mIndTexStageNum = 0;
     for (int i = 0; i < 4; i++) {
-        self->mIndTexOrder[i] = J2DIndTexOrder(lbl_8053BAFC);
+        self->mIndTexOrder[i].J2DIndTexOrderInfo::operator=(lbl_8053BAFC);
     }
     for (int i = 0; i < 3; i++) {
-        self->mIndTexMtx[i] = J2DIndTexMtx(lbl_80463234);
+        self->mIndTexMtx[i].J2DIndTexMtxInfo::operator=(lbl_80463234);
     }
     for (int i = 0; i < 4; i++) {
-        self->mIndTexCoordScale[i] = J2DIndTexCoordScale(lbl_8053BB08);
+        self->mIndTexCoordScale[i].J2DIndTexCoordScaleInfo::operator=(lbl_8053BB08);
     }
 }
 

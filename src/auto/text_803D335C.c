@@ -38,6 +38,10 @@ s32 fn_803B93E8(void* self, SaveSlot* slots, UnkBuffer_803B93E8* buffers, s32 in
 void fn_803B9D54(void* self, const void* src1, u32 size1, const void* src2, u32 size2, s32 offset);
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
 
+static inline void setSlot(UnkStruct_8050EC80* save, const SaveSlot* slot, s32 index) {
+    memcpy(&save->mSlots[index], slot, sizeof(SaveSlot));
+}
+
 void fn_803D335C(UnkStruct_803D335C* self) {
     s32 i;
 

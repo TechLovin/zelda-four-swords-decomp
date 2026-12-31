@@ -1023,6 +1023,18 @@ void fn_800E803C(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleY;
 }
 
+void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
+    mtx[0][0] *= scaleX;
+    mtx[1][0] *= scaleX;
+    mtx[2][0] *= scaleX;
+    mtx[0][1] *= scaleY;
+    mtx[1][1] *= scaleY;
+    mtx[2][1] *= scaleY;
+    mtx[0][2] *= scaleX;
+    mtx[1][2] *= scaleX;
+    mtx[2][2] *= scaleX;
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }

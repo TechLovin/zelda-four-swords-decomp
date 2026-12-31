@@ -1546,6 +1546,38 @@ void fn_800B55F8(J2DPictureEx* self, J2DAnmColor* anm) {
     }
 }
 
+#pragma cplusplus on
+typedef struct J2DAnmTevRegKey J2DAnmTevRegKey;
+
+/* J2DMaterial::setAnimation(J2DAnmTextureSRTKey*) */
+extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm);
+/* J2DMaterial::setAnimation(J2DAnmTexPattern*) */
+extern "C" void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);
+/* J2DMaterial::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm);
+
+/* J2DPictureEx::setAnimation(J2DAnmTextureSRTKey*) */
+extern "C" void fn_800B5624(J2DPictureEx* self, J2DAnmTextureSRTKey* anm) {
+    if (self->mMaterial != 0) {
+        fn_800AF738(self->mMaterial, anm);
+    }
+}
+
+/* J2DPictureEx::setAnimation(J2DAnmTexPattern*) */
+extern "C" void fn_800B5650(J2DPictureEx* self, J2DAnmTexPattern* anm) {
+    if (self->mMaterial != 0) {
+        fn_800AF8DC(self->mMaterial, anm);
+    }
+}
+
+/* J2DPictureEx::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_800B567C(J2DPictureEx* self, J2DAnmTevRegKey* anm) {
+    if (self->mMaterial != 0) {
+        fn_800AFA70(self->mMaterial, anm);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800B56A8(J2DPictureEx* self, void* arg1) {
     self->unk_0x19C = arg1;
 }

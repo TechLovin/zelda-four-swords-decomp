@@ -24,8 +24,7 @@ extern Manager8044368C* lbl_8053AEF0; /* the only instance */
 }
 
 extern "C" void fn_80443638(UnkClass_80443638* self) {
-    BOOL active = self->mState != 3;
-    if (active) {
+    if (self->mState != 3 ? TRUE : FALSE) {
         (lbl_8053AEF0->*lbl_804B1AC4[self->mState])();
     }
 }

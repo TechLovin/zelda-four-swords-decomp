@@ -186,6 +186,24 @@ void* fn_80026FD8(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" JAIStreamMgr* fn_80027020(JAIStreamMgr* self, u8 setInstance) {
+    if (setInstance) {
+        lbl_8053A290 = self;
+    }
+    self->mParams.mParams.init();
+    fn_80086F44(&self->mStreamList);
+    self->mStreamDataMgr = 0;
+    self->mStreamAramMgr = 0;
+    self->mStrategyMgr = 0;
+    self->mAudience = 0;
+    self->mParams.init();
+    self->mActivity.mFlags = 0;
+    return self;
+}
+#pragma cplusplus reset
+#pragma cplusplus on
+
+#pragma cplusplus on
 #pragma cplusplus on
 extern "C" void fn_80027418(JAIStreamMgr* self) {
     for (JSUPtrLink* link = self->mStreamList.mHead; link != NULL; link = link->mNext) {

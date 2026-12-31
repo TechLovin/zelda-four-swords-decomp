@@ -197,7 +197,7 @@ typedef struct J2DTextBoxEx {
 
     /* 0x004 */ u8 unk_0x004[0xB0 - 0x4];
     /* 0x0B0 */ bool mVisible;
-    /* 0x0B1 */ u8 unk_0x0B1;
+    /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 unk_0x0B3[0x138 - 0xB3];
     /* 0x138 */ J2DMaterial* mMaterial;

@@ -41,6 +41,18 @@ typedef struct J3DShapeMtxMulti {
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 
+extern u8 lbl_8049BA98[];
+void dtor_80084580(void* ptr);
+void* fn_800DF798(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049BA98;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DF9DC(UnkStruct_800DF9DC* self) {
     self->unk_0x4 = 0;
     self->unk_0x6 = 0;

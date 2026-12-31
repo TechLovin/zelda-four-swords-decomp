@@ -4834,6 +4834,10 @@ void fn_800DE090(J3DTevBlock4* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }
 
+void fn_800DE0A4(J3DTevBlock4* block, u32 idx, const J3DTevOrder* order) {
+    *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
+}
+
 J3DTevOrder* fn_800DE0B8(J3DTevBlock4* block, u32 idx) {
     return &block->mTevOrder[idx];
 }

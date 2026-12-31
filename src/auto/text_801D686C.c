@@ -110,8 +110,17 @@ static inline UnkStruct_801D7830* getUnk308(UnkActor_801D686C* self, u32 index) 
     return &self->unk_0x308[index];
 }
 
+static inline void resetUnk308(UnkActor_801D686C* self) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        fn_801D7874(getUnk308(self, i));
+    }
+}
+
 UnkActor_801D686C* fn_801D686C(UnkActor_801D686C* self) {
     s32 i;
+    s32 j;
 
     fn_801D0F40(self);
     self->vtable = lbl_804A4958;
@@ -158,10 +167,10 @@ UnkActor_801D686C* fn_801D686C(UnkActor_801D686C* self) {
     self->unk_0x614 = lbl_8053F0C8;
 
     for (i = 0; i < 4; i++) {
-        fn_801D789C(&self->unk_0x2A8[i]);
+        fn_801D789C(getUnk2A8(self, i));
     }
-    for (i = 0; i < 16; i++) {
-        fn_801D7874(&self->unk_0x308[i]);
+    for (j = 0; j < 16; j++) {
+        fn_801D7874(getUnk308(self, j));
     }
     self->unk_0x448.mOwner = self;
     return self;

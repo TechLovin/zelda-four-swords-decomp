@@ -86,10 +86,10 @@ extern const f32 lbl_8053B148;
 
 /* sine of a phase in turns (0.0f - 1.0f) */
 static inline f32 JASLfo_sin(f32 phase) {
-    if (phase < lbl_8053B138) {
-        return -lbl_8052EBC0[(s32)(lbl_8053B140 * phase) & 0x7FF].sin;
+    if (phase < 0.0f) {
+        return -lbl_8052EBC0[(s32)(-2048.0f * phase) & 0x7FF].sin;
     }
-    return lbl_8052EBC0[(s32)(lbl_8053B144 * phase) & 0x7FF].sin;
+    return lbl_8052EBC0[(s32)(2048.0f * phase) & 0x7FF].sin;
 }
 
 typedef void (*DSPCallback)(void);
@@ -510,12 +510,12 @@ void fn_8002D604(JASLfo* self) {
 }
 
 #pragma cplusplus on
-extern "C" f32 fn_8002D634(JASLfo* self) {
+f32 fn_8002D634(JASLfo* self) {
     if (self->mDelayCounter != 0) {
-        return lbl_8053B138;
+        return 0.0f;
     }
-    if (lbl_8053B138 == self->mDepth) {
-        return lbl_8053B138;
+    if (0.0f == self->mDepth) {
+        return 0.0f;
     }
     return self->mDepth * JASLfo_sin(self->mPhase);
 }

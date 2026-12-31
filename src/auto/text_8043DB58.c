@@ -139,6 +139,32 @@ void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 void fn_80440928(f32 x, f32 y);
 
+void fn_8013B490(UnkStruct_8053AB10* self);
+#pragma cplusplus on
+extern "C" void fn_8043DB58(UnkClass_8053AED0* self) {
+    fn_8013B490(lbl_8053AB10);
+    if (self->unk_0x256 != 0xFF) {
+        switch (self->unk_0x256) {
+            case 0:
+                self->unk_0x14->draw(179.5f, 173.0f, false, false, false);
+                break;
+            case 1:
+                self->unk_0x18->draw(179.5f, 173.0f, false, false, false);
+                break;
+            case 2:
+                self->unk_0x1C->draw(179.5f, 173.0f, false, false, false);
+                break;
+            case 3:
+                self->unk_0x20->draw(179.5f, 173.0f, false, false, false);
+                break;
+            case 4:
+                self->unk_0x24->draw(179.5f, 173.0f, false, false, false);
+                break;
+        }
+    }
+}
+#pragma cplusplus reset
+
 u8 fn_8043DF24(f32 centerX, f32 centerY, f32 x, f32 y, f32 margin) {
     f32 left = centerX - 94.0f - margin;
     f32 top = centerY - 61.5f - margin;

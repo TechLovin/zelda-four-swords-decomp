@@ -222,6 +222,15 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 void fn_800EB250(JPABaseEmitter* self, JPAEmitterManager* manager, JPAResource* resource);
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex);
+void fn_800EA58C(JPAEmitterWorkData* work); // JPAVolumePoint
+void fn_800EA668(JPAEmitterWorkData* work); // JPAVolumeLine
+void fn_800EA784(JPAEmitterWorkData* work); // JPAVolumeCircle
+void fn_800EA928(JPAEmitterWorkData* work); // JPAVolumeCube
+void fn_800EAA30(JPAEmitterWorkData* work); // JPAVolumeSphere
+void fn_800EACAC(JPAEmitterWorkData* work); // JPAVolumeCylinder
+void fn_800EAE20(JPAEmitterWorkData* work); // JPAVolumeTorus
+void fn_800EAF6C(JPADynamicsBlock* self);   // JPADynamicsBlock::init
+void fn_800EFC0C(JPABaseParticle* self, JPAEmitterWorkData* work, JPABaseParticle* parent); // init_c
 
 static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;

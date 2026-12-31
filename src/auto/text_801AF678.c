@@ -18,3 +18,51 @@ typedef struct UnkActor801AF678 {
 } UnkActor801AF678;
 
 void fn_801AF7D0(UnkActor801AF678* self, s32 state);
+
+void fn_801AF678(UnkActor801AF678* self) {
+    if (self->unk_0x234 == 0) {
+        self->unk_0x24C = self->unk_0x254;
+        self->unk_0x24C += self->unk_0x240;
+        self->unk_0x234 = 5;
+
+        switch (self->unk_0x258) {
+        case 0:
+        case 2:
+        case 4:
+        case 6:
+            self->unk_0x240++;
+            self->unk_0x240 &= 3;
+            break;
+        case 1:
+            self->unk_0x240++;
+            self->unk_0x240 &= 3;
+            if (self->unk_0x240 == 0) {
+                fn_801AF7D0(self, 2);
+                self->unk_0x25C = 1;
+            }
+            break;
+        case 3:
+            self->unk_0x240++;
+            if (self->unk_0x240 > 2) {
+                fn_801AF7D0(self, 0);
+                self->unk_0x25C = 1;
+            }
+            break;
+        case 5:
+            self->unk_0x240++;
+            self->unk_0x240 &= 3;
+            if (self->unk_0x240 == 0) {
+                fn_801AF7D0(self, 6);
+                self->unk_0x25C = 1;
+            }
+            break;
+        case 7:
+            self->unk_0x240++;
+            if (self->unk_0x240 > 2) {
+                fn_801AF7D0(self, 4);
+                self->unk_0x25C = 1;
+            }
+            break;
+        }
+    }
+}

@@ -45,3 +45,71 @@ void* fn_802D6A9C(void);
 void fn_802D9FF4(void* self, s32 arg1, s32 arg2);
 void fn_80458F04(void* self, u32 arg1);
 void fn_80458F9C(void* self, u32 fadeCount);
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_801E67C4(UnkStruct_801E6A84* self, s32 state) {
+    switch (state) {
+        case 1: {
+            s32 j;
+
+            self->unk_0xC[0] = 0;
+            self->unk_0xC[1] = 0;
+            self->unk_0xC[2] = 0;
+            self->unk_0xC[3] = 0;
+            s32 count = fn_80138A30(lbl_8053AAF8);
+            for (s32 i = 0; i < count; i++) {
+                if (fn_8023F264(i) && !fn_8022F514(i)) {
+                    self->unk_0xC[i] = 1;
+                }
+                for (j = i + 1; j < 4; j++) {
+                    if (fn_8023F264(j) && fn_8022F514(j) && i == fn_8022F3DC(j) && !fn_802349EC(j)) {
+                        self->unk_0xC[j] = 1;
+                    }
+                }
+            }
+            for (s32 i = 0; i < 4; i++) {
+                if (self->unk_0xC[i]) {
+                    fn_80230498(i, fn_8023E724(i), 0x3E, 0xFF, -0x80, -0x80, 1);
+                }
+            }
+            fn_80458F9C(lbl_8053AF80, 0);
+            fn_80458F04(lbl_8053AF80, 0x01000001);
+            break;
+        }
+        case 2:
+            fn_801D22DC(&self->mAnim, 0, 0, 0);
+            for (s32 i = 0; i < 4; i++) {
+                if (self->unk_0xC[i]) {
+                    fn_80230FD0(i, 0x10001);
+                }
+            }
+            break;
+        case 3:
+            for (s32 i = 0; i < 4; i++) {
+                if (self->unk_0xC[i]) {
+                    Vec3f* playerPos = fn_8023E724(i);
+                    Vec3f pos;
+
+                    pos.x = playerPos->x;
+                    pos.y = playerPos->y;
+                    pos.z = playerPos->z;
+                    pos.x += lbl_8053F5B0;
+                    pos.y += lbl_8053F5B4;
+                    fn_8013CC50(fn_8023DE58(i), &pos, 0xCB, 1, 0, 0, 0, 1, lbl_8053F5B8);
+                    fn_8013CC50(fn_8023DE58(i), &pos, 0xCC, 1, 0, 0, 0, 1, lbl_8053F5B8);
+                    fn_80230FD0(i, 0x2000E);
+                }
+            }
+            break;
+        case 4:
+            if (self->unk_0x8 == 0) {
+                fn_802D9FF4(fn_802D6A9C(), 9, 0);
+                fn_80136798(lbl_8053AAF8, 13, 0);
+            }
+            break;
+    }
+    self->mTimer = 0;
+    self->mState = state;
+}
+#pragma cplusplus reset

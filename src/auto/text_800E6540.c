@@ -1054,6 +1054,16 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     return NULL;
 }
 
+BOOL fn_800EB92C(JPABaseEmitter* self) {
+    if (self->mWaitTime >= self->mResource->mDynamicsBlock->mData->mStartFrame) {
+        return TRUE;
+    }
+    if (!(self->mStatus & 2)) {
+        self->mWaitTime++;
+    }
+    return FALSE;
+}
+
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst) {
     Mtx mtx;
 

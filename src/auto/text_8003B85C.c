@@ -52,6 +52,11 @@ public:
 };
 
 struct JAISeqData {
+    void set(const void* base, u32 offset) {
+        mBase = base;
+        mOffset = offset;
+    }
+
     /* 0x00 */ const void* mBase;
     /* 0x04 */ u32 mOffset;
 }; // size 0x8
@@ -192,6 +197,19 @@ extern "C" s32 fn_8003B8E0(JAUSeqDataMgr_SeqCollection* self) {
     }
     return 2;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8003B940(JAUSeqDataMgr_SeqCollection* self, const JAISoundIDInfo* soundID, JAISeqData* seqData) {
+    if (!self->mCollection.isValid()) {
+        return 0;
+    }
+    if (self->mCollection.getSeqData(soundID->mGroupID, soundID->mWaveID, seqData)) {
+        return 2;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern void* lbl_804954A0[];

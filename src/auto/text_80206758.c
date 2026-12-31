@@ -29,3 +29,25 @@ void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
 SlotTable* fn_80204638(void);
 void fn_802049E0(SlotTable* table, UnkObject_80206758* actor);
+
+UnkObject_80206758* fn_80206758(UnkObject_80206758* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A5A30;
+        fn_801EE434(self->unk_0x358);
+        fn_802049E0(fn_80204638(), self);
+        if (self != NULL) {
+            self->vtable = lbl_804A46F4;
+            if (self != NULL) {
+                self->vtable = lbl_804A4808;
+                if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                    self->unk_0x270.vtable = lbl_8049CC34;
+                }
+                dtor_801F593C(self, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

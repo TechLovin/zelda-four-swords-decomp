@@ -40,6 +40,23 @@ extern void fn_8002C874(JASDSPChannel* channel, u8 priority);                   
 extern void fn_8002D7BC(JASOscillator* osc, const void* data);                                  // JASOscillator::initStart
 extern void fn_8002D8D4(JASOscillator* osc);                                                    // JASOscillator::release
 
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+} OSMessageQueue; // size 0x20
+
+#define OS_MESSAGE_NOBLOCK 0
+#define BANK_DISPOSE_MSG_COUNT 16
+
+extern void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);  // OSInitMessageQueue
+extern BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); // OSReceiveMessage
+
+extern OSMessageQueue lbl_8052E1E8;                    // JASChannel::sBankDisposeMsgQueue
+extern OSMessage lbl_8052E298[BANK_DISPOSE_MSG_COUNT]; // JASChannel::sBankDisposeMsg
+extern OSMessage lbl_8052E2D8[BANK_DISPOSE_MSG_COUNT]; // JASChannel::sBankDisposeList
+extern s32 lbl_8053A320;                               // JASChannel::sBankDisposeListSize
+
 s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data);
 
 #pragma cplusplus on

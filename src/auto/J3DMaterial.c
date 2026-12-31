@@ -1630,12 +1630,12 @@ void fn_800C1978(J3DNBTScale* scale) {
 #pragma use_lmw_stmw on
 void fn_800C19AC(void) {
     u8 texMtx[] = { 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60 };
-    int i;
-    int j;
+    u32 i;
+    u32 j;
     int k;
 
-    for (i = 0; i < 11u; i++) {
-        for (j = 0; j < 21u; j++) {
+    for (i = 0; i < 11; i++) {
+        for (j = 0; j < 21; j++) {
             for (k = 0; k < 11; k++) {
                 u32 idx = i * 231 + j * 11 + k;
                 lbl_80536E8C[idx].mTexGenType = i;
@@ -1669,7 +1669,7 @@ extern "C" void fn_800C1B0C(void) {
 #pragma cplusplus reset
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
 
-static inline u32 calcZModeID(s32 compareEnable, s32 func, s32 updateEnable) {
+static inline u32 calcZModeID(u32 compareEnable, u32 func, u32 updateEnable) {
     return func * 2 + compareEnable * 0x10 + updateEnable;
 }
 
@@ -1678,11 +1678,11 @@ extern "C" void fn_800C1C3C(void) {
     for (int i = 0; i < 2; i++) {
         for (u32 j = 0; j < 8; j++) {
             for (u32 k = 0; k < 2; k++) {
-                u32 index = calcZModeID(i, j, k);
+                u8* entry = &lbl_80539AB4[calcZModeID(i, j, k) * 3];
 
-                lbl_80539AB4[index * 3 + 0] = i;
-                lbl_80539AB4[index * 3 + 1] = j;
-                lbl_80539AB4[index * 3 + 2] = k;
+                entry[0] = i;
+                entry[1] = j;
+                entry[2] = k;
             }
         }
     }

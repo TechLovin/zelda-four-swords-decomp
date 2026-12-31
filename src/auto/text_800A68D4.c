@@ -95,12 +95,6 @@ typedef struct J2DIndTevStageInfo {
 
 extern "C" const J2DIndTevStageInfo lbl_80463264; /* j2dDefaultIndTevStageInfo */
 
-static inline u32 J2DCalcIndTevStage(J2DIndTevStageInfo info) {
-    return (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
-           (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
-           (info.mIndStage << 0);
-}
-
 typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
 

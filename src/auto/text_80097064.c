@@ -741,6 +741,10 @@ static inline void GXColor1u32(const u32 color) {
     GXWGFifo.u32 = color;
 }
 
+static inline u32 packColor(u8 r, u8 g, u8 b, u8 a) {
+    return (r << 24) | (g << 16) | (b << 8) | a;
+}
+
 static inline void GXTexCoord2u16(const u16 s, const u16 t) {
     GXWGFifo.u16 = s;
     GXWGFifo.u16 = t;
@@ -2741,18 +2745,19 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
 }
 
 #pragma cplusplus on
+extern "C" f32 lbl_8053BA78;
+#pragma cplusplus on
 extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
     Mtx mtx;
-    f32 width = box.getWidth();
 
-    if (width >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
+    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
         self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
         fn_8005FDF4(self->mPositionMtx, 0);
         fn_8005FE94(0);
         f32 height = box.getHeight();
-        width = box.getWidth();
+        f32 width = box.getWidth();
         self->mColorAlpha = self->mAlpha;
-        fn_800A05FC(self, TBox2(0.0f, 0.0f, width, height), contentsBox);
+        fn_800A05FC(self, TBox2(lbl_8053BA78, lbl_8053BA78, width, height), contentsBox);
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
     }
@@ -2819,25 +2824,29 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
                             u16 s0, u16 t0, bool load) {
     f32 x1 = x + width;
     f32 y1 = y + height;
+    f32 z = 0.0f;
 
     if (load) {
         fn_80092984(texture, 0);
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    JUTColor color(0xFFFFFF00 | self->mColorAlpha);
+    u32 alpha = self->mColorAlpha;
+    u32 rgba = 0xFFFFFF00;
+    rgba |= alpha;
+    JUTColor color(rgba);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-    GXPosition3f32(x, y, 0.0f);
+    GXPosition3f32(x, y, z);
     GXColor1u32(color);
     GXTexCoord2u16(s0, t0);
-    GXPosition3f32(x1, y, 0.0f);
+    GXPosition3f32(x1, y, z);
     GXColor1u32(color);
     GXTexCoord2u16(s1, t0);
-    GXPosition3f32(x1, y1, 0.0f);
+    GXPosition3f32(x1, y1, z);
     GXColor1u32(color);
     GXTexCoord2u16(s1, t1);
-    GXPosition3f32(x, y1, 0.0f);
+    GXPosition3f32(x, y1, z);
     GXColor1u32(color);
     GXTexCoord2u16(s0, t1);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
@@ -3647,11 +3656,12 @@ extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* fil
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A5BD0(J3DAnmKeyLoader* __restrict self, J2DAnmBase* __restrict anm, const JUTDataFileHeader* __restrict file) {
+extern "C" void fn_800A5BD0(J3DAnmKeyLoader* self, J2DAnmBase* anm, const JUTDataFileHeader* file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
     u32 blockNum = file->mBlockNum;
 
-    for (u32 i = 0; i < blockNum; i++) {
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':
             if (anm->getKind() == J2DAnmKind_Transform) {

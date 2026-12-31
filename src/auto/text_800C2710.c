@@ -551,6 +551,19 @@ typedef struct J3DZMode {
 } J3DZMode;
 #pragma cplusplus reset
 
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DPEBlock {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void diff(u32 flags);
+    /* 0x18 */ virtual void diffFog();
+    /* 0x1C */ virtual void diffBlend();
+};
+#pragma cplusplus reset
+
 typedef struct J3DPEBlockFogOff {
     /* 0x0 */ void* vtable;
     /* 0x4 */ J3DAlphaComp mAlphaComp;

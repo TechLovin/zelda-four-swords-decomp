@@ -51,11 +51,14 @@ extern const f32 lbl_8053C924;
 extern const f32 lbl_8053C928;
 extern const f32 lbl_8053C92C;
 
+#pragma cplusplus on
+extern "C" {
 void fn_801F5938(Actor* self);
 void fn_8011F314(Actor* self);
 void fn_8011F5C0(Actor* self, s32 state);
+}
 
-void fn_8011FAF0(Actor* self) {
+extern "C" void fn_8011FAF0(Actor* self) {
     fn_801F5938(self);
     if ((self->mParams & 1) == 1) {
         self->unk_0x240 = 1;

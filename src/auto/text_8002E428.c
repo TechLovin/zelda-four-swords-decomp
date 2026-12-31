@@ -46,3 +46,7 @@ void fn_8002E890(UnkTable_8002E800* self) {
     self->mEntries = NULL;
 }
 
+s32 fn_8002E8A8(void) {
+    return 0x42534943;
+}
+

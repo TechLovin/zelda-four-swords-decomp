@@ -77,9 +77,12 @@ static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
 }
 
 /* JAISeqMgr::isUsingSeqData */
-bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& __restrict region) {
+bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    u32 size = region.mSize;
+    u32 addr = region.mAddr;
+
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
-        if (intersects(region, ((JAISeq*)link->mObject)->mSeqData)) {
+        if (intersectsLink(addr, size, link)) {
             return true;
         }
     }

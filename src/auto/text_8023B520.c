@@ -43,3 +43,11 @@ s32 fn_8023B520(s32 index) {
     }
     return 8;
 }
+
+s32 fn_8023B5B4(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return isPlayerActive(index) ? 4 : 0;
+}
+

@@ -2781,6 +2781,14 @@ extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
 extern "C" void fn_800D1D24(u32 texMap, void* image) {
     GDWriteBPCmd(((u32)image - 0x80000000) >> 5 | lbl_80539DE4[texMap] << 24);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D1DB4(u32 texMap, u32 imageRaw) {
+    GDOverflowCheck(5);
+    GDWriteBPCmd(imageRaw | lbl_80539DE4[texMap] << 24);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

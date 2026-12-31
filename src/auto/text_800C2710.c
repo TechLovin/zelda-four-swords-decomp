@@ -3798,6 +3798,19 @@ extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlo
     return self;
 }
 
+extern "C" J3DShapeMtx* fn_800CE8EC(J3DShapeMtx* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BD4C;
+        if (self != NULL) {
+            self->vtable = lbl_8049BD74;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_8049BD74[];
 extern "C" void* fn_800CE948(void* self, s16 flag) {
     if (self != NULL) {

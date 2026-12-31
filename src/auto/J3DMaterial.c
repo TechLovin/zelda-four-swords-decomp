@@ -1271,6 +1271,19 @@ void fn_800C1978(J3DNBTScale* scale) {
     }
 }
 
+void fn_800C1D74(void) {
+    u8* table = lbl_805393B4;
+    s32 i = 0;
+    do {
+        table[0] = i >> 6;
+        table[1] = (i >> 4) & 3;
+        table[2] = (i >> 2) & 3;
+        table[3] = i & 3;
+        table += 4;
+        i++;
+    } while (i < 256);
+}
+
 s32 fn_800C20E8(void) {
     return 0xFFFF;
 }

@@ -1011,21 +1011,24 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 }
 
 /* J3DAnmColor::J3DAnmColor */
-static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
-    JUTNameTab* nameTab;
-
-    J3DAnmBase_ct(&self->base);
-    self->base.vtable = lbl_8049A930;
-    nameTab = &self->mUpdateMaterialName;
-    self->unk_0x0C = 0;
-    self->unk_0x0E = 0;
-    self->unk_0x10 = 0;
-    self->unk_0x12 = 0;
-    self->mUpdateMaterialNum = 0;
-    self->mUpdateMaterialID = NULL;
-    fn_8008E93C(nameTab);
-    return self;
+#pragma cplusplus on
+inline J3DAnmColor* J3DAnmColor::construct() {
+    J3DAnmBase_ct(&base);
+    base.vtable = lbl_8049A930;
+    unk_0x0C = 0;
+    unk_0x0E = 0;
+    unk_0x10 = 0;
+    unk_0x12 = 0;
+    mUpdateMaterialNum = 0;
+    mUpdateMaterialID = 0;
+    fn_8008E93C(&mUpdateMaterialName);
+    return this;
 }
+
+static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
+    return self->construct();
+}
+#pragma cplusplus reset
 
 /* The constructor of UnkStruct_800C54B4's base class */
 static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
@@ -1721,7 +1724,7 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
+extern "C" void fn_800CCEE8(J3DModelLoader* __restrict self, const J3DEnvelopeBlock* __restrict block) {
     self->mpModelData->getJointTree().mWEvlpMtxNum = block->mWEvlpMtxNum;
     self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, block->mWEvlpMixMtxNumOffset);
     self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, block->mWEvlpMixMtxIndexOffset);
@@ -1731,7 +1734,7 @@ extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block)
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
+extern "C" void fn_800CCF80(J3DModelLoader* __restrict self, const J3DDrawBlock* __restrict block) {
     J3DDrawMtxData* drawMtxData = self->mpModelData->getDrawMtxData();
     u16 i;
 

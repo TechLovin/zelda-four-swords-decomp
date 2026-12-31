@@ -2420,6 +2420,11 @@ void fn_800A6018(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A6040(self, self->mAnm, data);
 }
 
+void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data);
+void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data) {
+    fn_800A61F4(self, (J3DAnmVisibilityFull*)self->mAnm, data);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;

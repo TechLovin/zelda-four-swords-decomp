@@ -8,3 +8,8 @@ typedef struct UnkStruct_802B7A3C {
     /* 0x230 */ s32 unk_0x230;
     /* 0x234 */ s32 unk_0x234;
 } UnkStruct_802B7A3C;
+
+void fn_802B7A3C(UnkStruct_802B7A3C* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = self->unk_0x90 & 0x1F;
+}

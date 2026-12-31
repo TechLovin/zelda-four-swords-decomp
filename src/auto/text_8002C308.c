@@ -28,6 +28,11 @@ u16 fn_8002C328(void) {
     return lbl_80539BD0;
 }
 
+void fn_8002CE58(void);
+void fn_8002C330(void) {
+    fn_8002CE58();
+}
+
 void fn_8002C350(u32 arg0) {
     lbl_80539BD4 = arg0;
 }

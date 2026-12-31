@@ -1147,6 +1147,29 @@ void fn_800AEA8C(J2DTevBlock2* __restrict self, u32 index, const J2DTevStage* __
     self->mTevStage[index].mData[7] = stage->mData[7];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AEB34(J2DTevBlock2* self, u32 index, J2DIndTevStage stage) {
+    self->mIndTevStage[index] = stage;
+}
+#pragma cplusplus reset
+
+J2DIndTevStage* fn_800AEB48(J2DTevBlock2* self, u32 index) {
+    return &self->mIndTevStage[index];
+}
+
+#pragma cplusplus on
+extern "C" bool fn_800AEB5C(J2DTevBlock2* self, u32 index, const ResTIMG* img) {
+    return self->insertTexture(index, img, 0);
+}
+#pragma cplusplus reset
+
+JUTTexture* fn_800AEB8C(J2DTevBlock2* self, u32 index) {
+    if (index >= 2) {
+        return NULL;
+    }
+    return self->mTexture[index];
+}
+
 JUTFont* fn_800AEBCC(J2DTevBlock2* self) {
     return self->mFont;
 }

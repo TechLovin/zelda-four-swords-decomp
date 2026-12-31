@@ -56,6 +56,16 @@ s32 fn_8023E190(s32 index) {
     return isPlayerActive(index) ? lbl_8053AC90->unk_0x4[index]->unk_0xCE0 : 0;
 }
 
+Vec3f* fn_8023E214(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return &lbl_804CF460;
+    }
+    if (isPlayerActive(index)) {
+        return &lbl_8053AC90->unk_0x4[index]->unk_0xCD4;
+    }
+    return &lbl_804CF460;
+}
+
 Vec3f* fn_8023E32C(s32 index) {
     if (lbl_8053AC90 == NULL) {
         return &lbl_804CF460;

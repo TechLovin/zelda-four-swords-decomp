@@ -167,7 +167,7 @@ JAITempoMgr* fn_80024A04(JAISeq* self);
 extern "C" {
 extern JASGenericMemPool lbl_804B21BC;                     /* JASTrack's pool */
 JASTrack* fn_80036188(JASTrack* self);                     /* JASTrack::JASTrack */
-BOOL fn_80036BA8(JASTrack* self, u32 index, JASTrack* child); /* JASTrack::connectChild */
+BOOL fn_80036BA8(JASTrack* self, s32 index, JASTrack* child); /* JASTrack::connectChild */
 }
 
 /* JASTrack::operator new */
@@ -218,18 +218,12 @@ extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos
 #pragma use_lmw_stmw on
 extern "C" void fn_80023D84(JAISeq* self, s32 trackCount) {
     for (s32 group = 0; group < 2; group++) {
-        JASTrack* track = (JASTrack*)JASTrack_alloc();
-        if (track != 0) {
-            track = fn_80036188(track);
-        }
+        JASTrack* track = JASTrack_construct((JASTrack*)JASTrack_alloc());
         if (track != 0) {
             fn_80036BA8(&self->mTrack, group, track);
             for (s32 index = 0; index < 16; index++) {
                 if (group * 16 + index < trackCount) {
-                    JASTrack* child = (JASTrack*)JASTrack_alloc();
-                    if (child != 0) {
-                        child = fn_80036188(child);
-                    }
+                    JASTrack* child = JASTrack_construct((JASTrack*)JASTrack_alloc());
                     if (child != 0) {
                         fn_80036BA8(track, index, child);
                     }

@@ -7,6 +7,11 @@
 #pragma exceptions on
 
 struct JAISoundID {
+    JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
+    operator u32() const { return mId; }
+
     /* 0x0 */ u32 mId;
 }; // size 0x4
 
@@ -34,4 +39,23 @@ extern "C" {
 u8 fn_8003C358(const JAUSoundTable* self, JAISoundID id);                 /* JAUSoundTable::getTypeID */
 JAUSoundTableItem* fn_8003C484(const JAUSoundTable* self, JAISoundID id); /* JAUSoundTable::getData */
 void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound);
+}
+
+void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound) {
+    JAUSoundTableItem* item = fn_8003C484(self->mSoundTable, id);
+    u8 typeID = fn_8003C358(self->mSoundTable, id);
+
+    if (item != NULL) {
+        switch (typeID) {
+        case 0x10:
+            sound->mVolume = item->mVolume / lbl_80543ED8;
+            break;
+        case 0x12:
+            sound->mVolume = item->mVolume / lbl_80543ED8;
+            break;
+        case 0x11:
+            sound->mVolume = item->mVolume / lbl_80543ED8;
+            break;
+        }
+    }
 }

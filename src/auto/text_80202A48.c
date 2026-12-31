@@ -30,3 +30,17 @@ static inline void UnkMember_802025C8_dtor(UnkMember_802025C8* self) {
         self->vtable = lbl_8049CC34;
     }
 }
+
+UnkObject_802025C8* fn_80202A48(UnkObject_802025C8* self) {
+    UnkObject_802025C8 temp;
+
+    fn_801D30B8(self);
+    self->vtable = lbl_804A5810;
+    fn_801D30B8(&temp);
+    /* inlined copy of the base class destructor, dtor_801D2C60 */
+    temp.vtable = lbl_804A48B0;
+    temp.vtable = lbl_804A4808;
+    UnkMember_802025C8_dtor(&temp.unk_0x270);
+    dtor_801F593C(&temp, 0);
+    return self;
+}

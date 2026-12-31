@@ -25,6 +25,7 @@ extern u8 lbl_80499028[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */
 
 void dtor_80084580(void* ptr);
+void fn_80086F44(JSUPtrList* self);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
 void fn_8008657C(void) {

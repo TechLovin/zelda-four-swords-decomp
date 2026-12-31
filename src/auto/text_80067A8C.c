@@ -151,6 +151,11 @@ f32 fn_80070578(f32 x) {
     return (f32)fn_8007023C(x);
 }
 
+void fn_80070354(void);
+void fn_800705C0(void) {
+    fn_80070354();
+}
+
 void fn_800705E0(void) {
 
 }

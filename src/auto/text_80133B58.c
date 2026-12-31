@@ -53,20 +53,19 @@ static inline u8 UnkActor_start(UnkActor_80133B58* self) {
     UnkActor_setState(self, 2);
     return TRUE;
 }
-#pragma cplusplus on
 
 /* Starts every 'CRNV' actor; returns whether all of them could be. */
-bool fn_80133B58(void) {
-    bool result = true;
+BOOL fn_80133B58(void) {
+    s32 result = TRUE;
     s32 id = fn_801F7A08(fn_801F856C(), 'CRNV');
 
     while (id != -1) {
-        UnkActor_80133B58* actor = (UnkActor_80133B58*)fn_801F666C(fn_801F856C(), id);
-        if (actor == 0) {
+        UnkActor_80133B58* actor = fn_801F666C(fn_801F856C(), id);
+        if (actor == NULL) {
             break;
         }
         if (!UnkActor_start(actor)) {
-            result = false;
+            result = FALSE;
         }
         id = fn_801F78F4(fn_801F856C(), 'CRNV', id);
     }

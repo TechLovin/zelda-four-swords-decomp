@@ -351,6 +351,26 @@ void fn_8002585C(JAISound* self) {
     }
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80025BCC(JAISound* self, JASTrack* track) {
+    JASSoundParams* params[8];
+    int count = 0;
+
+    for (int i = 0; i < self->mAudience->getMaxChannels(); i++) {
+        JASSoundParams* outer = self->mAudible->getOuterParams(i);
+        if (outer != 0) {
+            params[count++] = outer;
+        }
+    }
+    fn_80036310(track, count);
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        fn_800367C4(track, i, params[i]);
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 }
 
 #pragma cplusplus reset

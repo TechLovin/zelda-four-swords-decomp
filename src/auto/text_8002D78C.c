@@ -25,8 +25,8 @@ extern u8 lbl_80491980[];
 extern u8 lbl_80491994[];
 
 void fn_80027B18(void* ptr, u32 size);
-void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
-void fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
+void* fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
+void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
 

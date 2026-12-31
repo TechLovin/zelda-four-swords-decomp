@@ -804,7 +804,8 @@ void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransfor
 
 typedef struct J3DShapeInitData {
     /* 0x00 */ u8 mShapeMtxType;
-    /* 0x01 */ u8 unk_0x01[0x7];
+    /* 0x02 */ u16 mMtxGroupNum;
+    /* 0x04 */ u8 unk_0x04[0x4];
     /* 0x08 */ u16 mDrawInitDataIndex;
     /* 0x0A */ u8 unk_0x0A[0x1E];
 } J3DShapeInitData; /* size = 0x28 */
@@ -1336,7 +1337,7 @@ extern "C" void fn_800C305C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
+    for (u16 i = 0; i < self->getModelData()->getJointTree().mJointNum; i++) {
         J3DJoint* joint = self->getModelData()->getJointNodePointer(i);
 
         if (joint->getMesh() != NULL) {

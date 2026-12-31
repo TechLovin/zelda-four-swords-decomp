@@ -376,19 +376,7 @@ CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 gro
 }
 
 int fn_80082D90(CMemBlock* self, JKRExpHeap* heap) {
-    CMemBlock* prev = self->mPrev;
-    CMemBlock* next = self->mNext;
-
-    if (prev == NULL) {
-        heap->mHeadUsedList = next;
-    } else {
-        prev->mNext = next;
-    }
-    if (next == NULL) {
-        heap->mTailUsedList = prev;
-    } else {
-        next->mPrev = prev;
-    }
+    JKRExpHeap_removeUsedBlock(heap, self);
     fn_80082448(heap, self);
     return 0;
 }

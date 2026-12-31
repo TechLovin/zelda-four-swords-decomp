@@ -1240,6 +1240,10 @@ void fn_800DEA88(void) {
 
 }
 
+u8 fn_800DEB4C(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xD0);
+}
+
 J3DTevStage* fn_800DEC3C(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevStage[idx];
 }

@@ -352,11 +352,34 @@ public:
     /* 0xF0 */ virtual void unkVirtual_0xF0();
     /* 0xF4 */ virtual void unkVirtual_0xF4();
     /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
+    /* 0xFC */ virtual void load(s32 texMapID, u8 index);
+    /* 0x100 */ virtual void unkVirtual_0x100();
+    /* 0x104 */ virtual void unkVirtual_0x104();
+    /* 0x108 */ virtual void unkVirtual_0x108();
+    /* 0x10C */ virtual void unkVirtual_0x10C();
+    /* 0x110 */ virtual void unkVirtual_0x110();
+    /* 0x114 */ virtual void unkVirtual_0x114();
+    /* 0x118 */ virtual void unkVirtual_0x118();
+    /* 0x11C */ virtual void unkVirtual_0x11C();
+    /* 0x120 */ virtual void unkVirtual_0x120();
+    /* 0x124 */ virtual void unkVirtual_0x124();
+    /* 0x128 */ virtual void unkVirtual_0x128();
+    /* 0x12C */ virtual void unkVirtual_0x12C();
+    /* 0x130 */ virtual void unkVirtual_0x130();
+    /* 0x134 */ virtual void unkVirtual_0x134();
+    /* 0x138 */ virtual void unkVirtual_0x138();
+    /* 0x13C */ virtual void unkVirtual_0x13C();
+    /* 0x140 */ virtual void drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* mtx);
+    /* 0x144 */ virtual void drawTexCoord(f32 x, f32 y, s16 s0, s16 t0, s16 s1, s16 t1, s16 s2, s16 t2, s16 s3, s16 t3,
+                                          Mtx* mtx);
 
     /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
     /* 0x100 */ JUTTexture* mTexture[4];
     /* 0x110 */ u8 mTextureNum;
+    /* 0x112 */ TVec2S16 mTexCoord[4];
 };
+
+extern "C" void fn_80092984(JUTTexture* self, s32 texMapID); /* JUTTexture::load */
 
 /* Slot and member names follow JSystem where the use is clear */
 class J2DTevBlock {

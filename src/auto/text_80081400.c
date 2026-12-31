@@ -412,6 +412,18 @@ s32 fn_800821E8(JKRExpHeap* self) {
     return size;
 }
 
+s32 fn_800822C8(JKRExpHeap* self) {
+    u32 size = 0;
+    CMemBlock* block;
+
+    fn_80043568(self->mMutex);
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        size += block->mSize;
+    }
+    fn_80043644(self->mMutex);
+    return size;
+}
+
 void fn_800823C8(JKRExpHeap* self, CMemBlock* block, CMemBlock* prev, CMemBlock* next) {
     if (prev == NULL) {
         self->mHead = block;

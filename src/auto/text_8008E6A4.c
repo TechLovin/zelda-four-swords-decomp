@@ -99,22 +99,9 @@ public:
 };
 #pragma cplusplus reset
 
-/* virtual functions of JUTFont */
-typedef struct JUTFontVtable {
-    /* 0x00 */ void* unk_0x00[9];
-    /* 0x24 */ s32 (*getHeight)(const JUTResFont* self);
-    /* 0x28 */ s32 (*getWidth)(const JUTResFont* self);
-    /* 0x2C */ void (*getWidthEntry)(const JUTResFont* self, s32 chr, JUTFontWidth* width);
-    /* 0x30 */ s32 (*getCellWidth)(const JUTResFont* self);
-    /* 0x34 */ s32 (*getCellHeight)(const JUTResFont* self);
-    /* 0x38 */ s32 (*getFontType)(const JUTResFont* self);
-    /* 0x3C */ void* (*getResFont)(const JUTResFont* self);
-    /* 0x40 */ BOOL (*isLeadByte)(const JUTResFont* self, s32 chr);
-} JUTFontVtable;
-
 /* JUTResFont */
 struct JUTResFont {
-    /* 0x00 */ const JUTFontVtable* vtable;
+    /* 0x00 */ void* vtable;
     /* 0x04 */ u8 mValid;
     /* 0x05 */ u8 unk_0x05[0x17];
     /* 0x1C */ s32 mWidth;
@@ -135,8 +122,8 @@ struct JUTResFont {
     /* 0x6C */ const IsLeadByteFunc* mIsLeadByte;
 }; /* size = 0x70 */
 
-extern const JUTFontVtable lbl_80499428[]; /* JUTFont's vtable */
-extern const JUTFontVtable lbl_804994C0[]; /* JUTResFont's vtable */
+extern u8 lbl_80499428[]; /* JUTFont's vtable */
+extern u8 lbl_804994C0[]; /* JUTResFont's vtable */
 
 s32 fn_80091D0C(const JUTResFont* self, s32 chr); /* JUTResFont::getFontCode */
 

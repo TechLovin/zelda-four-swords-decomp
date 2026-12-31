@@ -47,7 +47,12 @@ typedef struct JASTrack {
     /* 0x1F4 */ s16 unk_0x1F4[8];
     /* 0x204 */ s16 unk_0x204[8];
     /* 0x214 */ u8 unk_0x214;
-    /* 0x215 */ u8 unk_0x215[0x16];
+    /* 0x215 */ u8 unk_0x215[7];
+    /* 0x21C */ f32 mTempoRate; /* tempo names inferred from JAudio2 */
+    /* 0x220 */ u8 unk_0x220[6];
+    /* 0x226 */ u16 mTempo;
+    /* 0x228 */ u16 mTimebase;
+    /* 0x22A */ u8 unk_0x22A;
     /* 0x22B */ u8 unk_0x22B;
     /* 0x22C */ u8 unk_0x22C[8];
     /* 0x234 */ u16 unk_0x234[6];

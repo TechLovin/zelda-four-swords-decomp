@@ -57,8 +57,8 @@ f32 fn_80210AF8(s32 index); /* y offset */
 f32 fn_80210B34(s32 index); /* x offset */
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)src;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
 
     *(__vec2x32float__*)dst = xy;
     dst->z = z;
@@ -69,4 +69,40 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_801E7C88(UnkActor_801E7C88* self) {
+    u32 params;
+    u32 id;
+    u8 arg3;
+    u8 arg2;
+    s32 layer;
+    UnkStruct_804CA358* table;
+
+    fn_801D0ED0(self);
+    if ((self->unk_0x90 >> 23) & 1) {
+        s32 direction = (self->unk_0x90 >> 21) & 3;
+
+        self->unk_0x24.x += fn_80210B34(direction);
+        self->unk_0x24.y += fn_80210AF8(direction);
+        Vec3f_copy(&self->mPos, &self->unk_0x24);
+        Vec3f_copy(&self->unk_0x18, &self->unk_0x24);
+    }
+    UnkBox_set(&self->unk_0x60, lbl_8053F5F0, lbl_8053F5F0, lbl_8053F5F4, lbl_8053F5F4);
+    self->unk_0x70.left = self->unk_0x60.left;
+    self->unk_0x70.top = self->unk_0x60.top;
+    self->unk_0x70.right = self->unk_0x60.right;
+    self->unk_0x70.bottom = self->unk_0x60.bottom;
+    UnkBox_set(&self->unk_0x80, lbl_8053F5F0, lbl_8053F5F0, lbl_8053F5F4, lbl_8053F5F4);
+    self->unk_0xB0 = 0;
+    self->unk_0x230 |= 0x100;
+
+    params = self->unk_0x90;
+    arg3 = params;
+    id = params >> 24;
+    arg2 = arg3 == 0 ? (params >> 16) & 0x1F : 0;
+    layer = self->mLayer;
+    table = fn_801E9AFC();
+    fn_801EA75C(&table->mEntries[table->mCurrent], id, arg2, arg3, layer, &self->mPos);
+    self->unk_0x11C = 0;
 }

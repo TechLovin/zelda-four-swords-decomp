@@ -322,3 +322,7 @@ void fn_80088F98(s32 arg0) {
     lbl_8053A8E8 = arg0;
 }
 
+void fn_80089084(const char* message) {
+    fn_80088FA8(lbl_8053B7D0, message);
+}
+

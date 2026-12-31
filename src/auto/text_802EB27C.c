@@ -27,9 +27,10 @@ BOOL fn_802EB27C(UnkClass_802EB27C* self) {
     for (i = 0; i < 4; i++) {
         id = self->unk_0x24C[i];
         if (id >= 0) {
-            void* actor;
+            void* obj = fn_801F666C(fn_801F856C(), id);
+            UnkActor_802EB27C* actor = obj;
 
-            if ((actor = fn_801F666C(fn_801F856C(), id)) != NULL && fn_801597B8(actor) == 3) {
+            if (actor != NULL && fn_801597B8(actor) == 3) {
                 fn_801597C0(actor);
                 result = TRUE;
             }

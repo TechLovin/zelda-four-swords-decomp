@@ -220,13 +220,15 @@ JSUPtrList* fn_800859BC(JSUPtrList* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHeap* parent, bool errorFlag) {
+    JKRUnitHeap* heap;
+
     if (alignment == 0) {
         alignment = 4;
     }
-    if (unitSize < alignment) {
+    if (alignment > unitSize) {
         unitSize = alignment;
     }
-    u32 alignedUnitSize = (alignment + unitSize - 1) & ~(alignment - 1);
+    u32 alignedUnitSize = (unitSize + alignment - 1) & ~(alignment - 1);
     if (parent == 0) {
         parent = lbl_8053A8B0;
     }
@@ -247,10 +249,10 @@ extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHe
         return 0;
     }
     u32 bitmapSize = (unitCount / 8 + 3) & ~3;
-    u8* units = (u8*)((alignment + (u32)(bitmap + bitmapSize) - 1) & ~(alignment - 1));
+    u8* units = (u8*)(((u32)(bitmap + bitmapSize) + alignment - 1) & ~(alignment - 1));
     u32 unitsSize = memory + size - units;
     unitCount = unitsSize / alignedUnitSize;
-    JKRUnitHeap* heap = (JKRUnitHeap*)memory;
+    heap = (JKRUnitHeap*)memory;
     if (heap != 0) {
         heap = fn_80085BBC(heap, bitmap, units, alignedUnitSize, unitCount, unitsSize, alignment, parent, errorFlag);
     }
@@ -2296,6 +2298,43 @@ void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height)
 
 void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
+}
+
+extern u8 lbl_804990C8[]; /* JUTDirectPrint's sAsciiTable */
+
+void fn_80040F90(void* addr, u32 size);                         /* DCStoreRange */
+void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code); /* JUTDirectPrint::drawChar */
+
+/* JUTDirectPrint::printSub */
+static inline void JUTDirectPrint_printSub(JUTDirectPrint* self, u16 x, u16 y, const char* format, va_list args) {
+    char buffer[256];
+    s32 length;
+    u16 startX;
+    char* ptr;
+
+    if (self->mFrameMemory == NULL) {
+        return;
+    }
+    length = fn_8006B4E8(buffer, sizeof(buffer), format, args);
+    startX = x;
+    if (length > 0) {
+        for (ptr = buffer; length > 0; length--, ptr++) {
+            s32 code = lbl_804990C8[*ptr & 0x7F];
+
+            if (code == 0xFE) {
+                x = startX;
+                y += 7;
+            } else if (code == 0xFD) {
+                x = x + 48 - (x - startX + 47) % 48;
+            } else {
+                if (code != 0xFF) {
+                    fn_80089A1C(self, x, y, code);
+                }
+                x += 6;
+            }
+        }
+    }
+    fn_80040F90(self->mFrameMemory, self->mFbSize);
 }
 
 #pragma cplusplus on

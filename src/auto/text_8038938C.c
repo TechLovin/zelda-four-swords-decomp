@@ -68,3 +68,11 @@ static inline s32 remapIndex(s32 index) {
     }
     return index;
 }
+
+extern "C" void fn_8038938C(s32 index, s32 value) {
+    s32 slot = remapIndex(index);
+    if (value > 9999) {
+        value = 9999;
+    }
+    lbl_8053AD78->unk_0x114[slot]->unk_0x3E = value;
+}

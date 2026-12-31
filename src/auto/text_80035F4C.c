@@ -167,6 +167,13 @@ u16 fn_80038128(JASTrack* track, u32 index) {
     return fn_800399D8(&track->mPort, index);
 }
 
+JASTrack* fn_800388EC(JASTrack* track) {
+    while (track->mParent != NULL) {
+        track = track->mParent;
+    }
+    return track;
+}
+
 s32 fn_80039060(JASTrack* track) {
     if (track->unk_0x244_6) {
         fn_800378A0(track, 1, 1.0f);

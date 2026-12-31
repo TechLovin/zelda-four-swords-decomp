@@ -473,6 +473,10 @@ JUTFont* fn_800AEE6C(J2DTevBlock1* self) {
     return self->mFont;
 }
 
+void fn_800AEE74(J2DTevBlock1* self, u8 flag) {
+    self->mUndeleteFlag &= flag;
+}
+
 void fn_800AEE94(void) {
 
 }

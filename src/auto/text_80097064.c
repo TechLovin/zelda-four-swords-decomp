@@ -1150,9 +1150,53 @@ s32 fn_8009E5B4(void) {
     return 0;
 }
 
+#pragma cplusplus on
+/* J2DTextBox::~J2DTextBox */
+extern "C" J2DTextBox* dtor_8009EC54(J2DTextBox* self, s16 flag) {
+    if (self != 0) {
+        self->vtable = lbl_80499888;
+        if (self->mFontOwned) {
+            delete (JUTFont*)self->mFont;
+        }
+        fn_800845A4(self->mStringPtr);
+        fn_800953D4((J2DPane*)self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* J2DTextBox::setFont */
+extern "C" void fn_8009ECEC(J2DTextBox* self, JUTFont* font) {
+    if (font != 0) {
+        if (self->mFontOwned) {
+            delete (JUTFont*)self->mFont;
+        }
+        self->mFont = font;
+        self->mFontOwned = false;
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_8009F0D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x124);
 }
+
+#pragma cplusplus on
+/* J2DTextBox::setConnectParent */
+extern "C" bool fn_8009F0D8(J2DTextBox* self, bool connected) {
+    J2DPaneTree* parent = self->mPaneTree.mParent;
+    if (parent == 0) {
+        return false;
+    }
+    if (((J2DPane*)parent->mObject)->getTypeID() != 0x11) {
+        return false;
+    }
+    self->mConnected = connected;
+    return connected;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 /* J2DTextBox::isUsed(const ResFONT*) */

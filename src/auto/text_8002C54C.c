@@ -479,7 +479,7 @@ BOOL fn_8002D1CC(JASDspTChannel* self) {
     return self->mIsFinished != 0;
 }
 
-void fn_8002D1E0(JASDspTChannel* self, const JASWaveInfo* info, u32 address, u32 startSample) {
+void fn_8002D1E0(JASDspTChannel* __restrict self, const JASWaveInfo* __restrict info, u32 address, u32 startSample) {
     s32 i;
 
     self->unk_0x118 = address;

@@ -714,11 +714,79 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+void fn_8008C390(JUTException* self) {
+    GXRenderModeObj* renderMode = &lbl_80497194;
+    void* end = OSGetArenaHi();
+    u16 width = (renderMode->fbWidth + 15) & ~15;
+    u16 height = renderMode->xfbHeight;
+    u32 pixelCount = width * height;
+    u32 size = pixelCount * 2;
+    void* begin = (void*)(((s32)end - size) & ~31);
+    JUTExternalFB* object = (JUTExternalFB*)(((s32)begin - sizeof(JUTExternalFB)) & ~31);
+    s32 i;
+
+    if (object != NULL) {
+        fn_8008CA24(object, renderMode, 1, begin, size);
+    }
+    fn_80089C70(self->mDirectPrint, begin, renderMode->fbWidth, renderMode->efbHeight);
+    fn_8004C6F0(renderMode);
+    fn_8004D048(begin);
+    fn_8004D0C4(FALSE);
+    fn_8004CF18();
+    fn_8004CF18();
+    for (i = 0; i < 3; i++) {
+        u32 retraceCount = fn_8004D140();
+        while (retraceCount == fn_8004D140()) {
+        }
+    }
+    self->mFrameMemory = object;
+}
+
 JUTErrorHandler fn_8008C484(JUTErrorHandler callback) {
     JUTErrorHandler previous = lbl_8053A904;
 
     lbl_8053A904 = callback;
     return previous;
+}
+
+void fn_8008C494(const char* path) {
+    JSUPtrLink* link;
+    JUTMapFile* mapFile;
+
+    if (path == NULL) {
+        return;
+    }
+    for (link = lbl_8052E894.mHead; link != NULL; link = link->mNext) {
+        if (fn_8006D828(path, ((JUTMapFile*)link->mObject)->mPath) == 0) {
+            return;
+        }
+    }
+    mapFile = fn_80084370(sizeof(JUTMapFile));
+    if (mapFile != NULL) {
+        fn_80086E2C(&mapFile->mLink, mapFile);
+        mapFile->mPath = path;
+    }
+    fn_80086F58(&lbl_8052E894, &mapFile->mLink);
+}
+
+BOOL fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
+                 u32 lineLength, u8 print, u8 beginWithNewline) {
+    if (mapPath != NULL) {
+        char buffer[80];
+
+        fn_8006D9C0(buffer, mapPath);
+        fn_8006D950(buffer, lbl_8053B880);
+        if (fn_8008C608(buffer, address, sectionId, outAddr, outSize, outLine, lineLength, print,
+                        beginWithNewline) == TRUE) {
+            return TRUE;
+        }
+    } else if (JSUPtrList_getFirst(&lbl_8052E894) != NULL) {
+        if (fn_8008C608(((JUTMapFile*)JSUPtrList_getFirst(&lbl_8052E894)->mObject)->mPath, address, -1, outAddr,
+                        outSize, outLine, lineLength, print, beginWithNewline) == TRUE) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 extern void* lbl_80499414[];

@@ -20,3 +20,8 @@ int fn_80027F60(Queue* queue, u32 arg1, u32 arg2);
 u16 fn_8002C328(void) {
     return lbl_80539BD0;
 }
+
+void fn_8002C350(u32 arg0) {
+    lbl_80539BD4 = arg0;
+}
+

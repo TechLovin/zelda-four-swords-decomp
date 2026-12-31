@@ -197,11 +197,32 @@ typedef struct JPAExtraShape {
     /* 0x18 */ f32 mScaleDecRateY;
 } JPAExtraShape; // size 0x1C
 
+typedef struct JPAExTexShapeData {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags; // 0x1: indirect texture, 0x100: second texture
+    /* 0x0C */ u8 unk_0xC[0x19];
+    /* 0x25 */ u8 mIndTexIdx;
+    /* 0x26 */ u8 mSecondTexIdx;
+} JPAExTexShapeData;
+
+typedef struct JPAExTexShape {
+    /* 0x00 */ const JPAExTexShapeData* mData;
+} JPAExTexShape;
+
+static inline u32 JPAExTexShape_getIndTexIdx(const JPAExTexShape* self) {
+    return self->mData->mIndTexIdx;
+}
+
+static inline u32 JPAExTexShape_getSecondTexIdx(const JPAExTexShape* self) {
+    return self->mData->mSecondTexIdx;
+}
+
 struct JPAResource {
     /* 0x00 */ u8 unk_0x0[0x1C];
     /* 0x1C */ JPABaseShape* mBaseShape;
     /* 0x20 */ JPAExtraShape* mExtraShape;
-    /* 0x24 */ u8 unk_0x24[0x8];
+    /* 0x24 */ void* unk_0x24;
+    /* 0x28 */ JPAExTexShape* mExTexShape;
     /* 0x2C */ struct JPADynamicsBlock* mDynamicsBlock;
     /* 0x30 */ u8 unk_0x30[0x8];
     /* 0x38 */ const u16* mTexIdxTbl; // texture index in the resource -> in the manager
@@ -763,14 +784,13 @@ void fn_800E74A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
 void fn_800E74F0(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
+    u32 maxFrm = JPABaseShape_getTexAnmKeyNum(work->mResource->mBaseShape) - 1;
     u32 frame = emitter->mTick;
-    JPABaseShape* shape = work->mResource->mBaseShape;
-    u32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
 
     if (maxFrm < frame) {
         frame = maxFrm;
     }
-    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(work->mResource->mBaseShape, frame);
 }
 
 void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

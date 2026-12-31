@@ -247,6 +247,10 @@ s32 fn_800AE95C(void) {
     return 2;
 }
 
+void fn_800AE984(J2DTevBlock2* self, u16 fontNo) {
+    self->mFontNo = fontNo;
+}
+
 u16 fn_800AE98C(J2DTevBlock2* self) {
     return self->mFontNo;
 }

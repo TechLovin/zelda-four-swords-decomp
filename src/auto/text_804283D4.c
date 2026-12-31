@@ -607,14 +607,16 @@ void fn_8042E674(void) {
     fn_8042AFFC(lbl_8053AE7C);
 }
 
-void fn_8042ACA0(void* self, s32 arg1);
-void fn_8042E698(s32 arg0) {
-    fn_8042ACA0(lbl_8053AE80, arg0);
+void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet);
+/* PushDecodedTextureSet */
+void fn_8042E698(OSMessage textureSet) {
+    fn_8042ACA0(lbl_8053AE80, textureSet);
 }
 
-void fn_8042AD3C(void* arg0);
-void fn_8042E6C0(void) {
-    fn_8042AD3C(lbl_8053AE80);
+OSMessage fn_8042AD3C(THPVideoDecode* self);
+/* PopFreeTextureSet */
+OSMessage fn_8042E6C0(void) {
+    return fn_8042AD3C(lbl_8053AE80);
 }
 
 void fn_8042AE74(void* self, s32 arg1);

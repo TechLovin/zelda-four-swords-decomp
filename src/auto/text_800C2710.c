@@ -1164,6 +1164,10 @@ J3DTevStage* fn_800DEC3C(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevStage[idx];
 }
 
+J3DIndTevStage* fn_800DEC78(J3DTevBlockPatched* block, u32 idx) {
+    return &block->mIndTevStage[idx];
+}
+
 u32 fn_800DEE00(void) {
     return 'TGBC';
 }

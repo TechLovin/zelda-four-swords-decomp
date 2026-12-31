@@ -297,3 +297,7 @@ void fn_800BFF30(void) {
 
 }
 
+void fn_800BFF34(void) {
+
+}
+

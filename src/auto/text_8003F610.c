@@ -5450,7 +5450,7 @@ void fn_8005BEB4(u8 updateEnable) {
 }
 
 void fn_8005BF30(u8 updateEnable) {
-    u32 reg;
+    u16 reg;
 
     reg = GX_GET_PE_REG(1);
     SET_REG_FIELD(reg, 1, 3, updateEnable);
@@ -5466,11 +5466,7 @@ void fn_8005BF48(u8 enable, u8 alpha) {
 }
 
 void fn_8005BF6C(u8 dither) {
-    u32 reg;
-
-    reg = GX_GET_PE_REG(1);
-    SET_REG_FIELD(reg, 1, 2, dither);
-    GX_SET_PE_REG(1, reg);
+    SET_REG_FIELD(GX_GET_PE_REG(1), 1, 2, dither);
 }
 
 void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
@@ -5480,6 +5476,28 @@ void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
     SET_REG_FIELD(reg, 3, 1, func);
     SET_REG_FIELD(reg, 1, 4, updateEnable);
     GX_SET_PE_REG(0, reg);
+}
+
+void fn_8005CB74(GXColor color, u32 z) {
+    u32 reg;
+
+    reg = 0;
+    SET_REG_FIELD(reg, 8, 0, color.r);
+    SET_REG_FIELD(reg, 8, 8, color.a);
+    SET_REG_FIELD(reg, 8, 24, 0x4F);
+    GX_WRITE_BP_REG(reg);
+
+    reg = 0;
+    SET_REG_FIELD(reg, 8, 0, color.b);
+    SET_REG_FIELD(reg, 8, 8, color.g);
+    SET_REG_FIELD(reg, 8, 24, 0x50);
+    GX_WRITE_BP_REG(reg);
+
+    reg = 0;
+    SET_REG_FIELD(reg, 24, 0, z);
+    SET_REG_FIELD(reg, 8, 24, 0x51);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
 }
 
 void fn_8005D0FC(void) {
@@ -5642,8 +5660,8 @@ void TRKDestructEvent(TRKEvent* event) {
 }
 
 s32 fn_80060CBC(TRKEvent* event) {
-    s32 ret = 0;
     s32 nextEventID;
+    s32 ret = 0;
 
     fn_80063508(&lbl_804B6698);
     if (lbl_804B6698.count == 2) {

@@ -71,16 +71,14 @@ struct Vec2 {
 
 #pragma cplusplus reset
 
-static inline f32 min(f32 a, f32 b) {
-    if (a > b) {
-        a = b;
-    }
-    return a;
-}
-
 static inline void approach(f32* value, f32 target, f32 ratio) {
-    ratio = min(ratio, lbl_8053EF60);
-    *value += ratio * (target - *value);
+    f32 delta;
+
+    if (ratio > lbl_8053EF60) {
+        ratio = lbl_8053EF60;
+    }
+    delta = target - *value;
+    *value += ratio * delta;
 }
 
 #pragma cplusplus on

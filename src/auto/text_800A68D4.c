@@ -95,7 +95,7 @@ typedef struct J2DIndTevStage {
 } J2DIndTevStage;
 
 struct J2DTevBlock {
-    /* 0x08 */ virtual void unk_0x08();
+    /* 0x08 */ virtual void initialize();
     /* 0x0C */ virtual void unk_0x0C();
     /* 0x10 */ virtual void loadTexture(s32 texMapID, u32 index);
     /* 0x14 */ virtual void unk_0x14();

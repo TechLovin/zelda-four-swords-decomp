@@ -9,3 +9,7 @@ void fn_801CE918(void) {
 
 }
 
+void fn_801CE91C(void) {
+
+}
+

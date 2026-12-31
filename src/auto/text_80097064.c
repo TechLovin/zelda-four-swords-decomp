@@ -239,6 +239,83 @@ void fn_800A4870(void) {
 
 }
 
+/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+    TVec2(f32 x_, f32 y_) { set(x_, y_); }
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+    void set(const TVec2& other) {
+        x = other.x;
+        y = other.y;
+    }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2(const TVec2& pos, f32 width, f32 height) {
+        i.set(pos);
+        f.set(pos.x + width, pos.y + height);
+    }
+
+    /* 0x00 */ TVec2 i;
+    /* 0x08 */ TVec2 f;
+};
+
+/* A J2DPane class; only the slot of the box version of draw is known. */
+class J2DDrawPane {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x94 */ virtual void draw(const TBox2& box);
+};
+
+extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
+    self->draw(TBox2(TVec2(x, y), width, height));
+}
+#pragma cplusplus reset
+
 J3DAnmColor* fn_800A518C(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A338;
@@ -294,6 +371,24 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
     anm->mColorA = fn_800A6514(data, data->mAOffset);
     anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
     fn_8008E9B8(anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+}
+
+void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->mAnmTableNum[0] = data->mAnmTableNum[0];
+    anm->mAnmTableNum[1] = data->mAnmTableNum[1];
+    anm->mAnmTable[0] = fn_800A649C(data, data->mTableOffsets[0]);
+    anm->mAnmTable[1] = fn_800A649C(data, data->mTableOffsets[1]);
+    anm->mVtxColorIndexData[0] = fn_800A6484(data, data->mVtxColorIndexDataOffsets[0]);
+    anm->mVtxColorIndexData[1] = fn_800A6484(data, data->mVtxColorIndexDataOffsets[1]);
+    anm->mVtxColorIndexPointer[0] = fn_800A64FC(data, data->mVtxColorIndexPointerOffsets[0]);
+    anm->mVtxColorIndexPointer[1] = fn_800A64FC(data, data->mVtxColorIndexPointerOffsets[1]);
+    anm->mColorR = fn_800A6514(data, data->mROffset);
+    anm->mColorG = fn_800A6514(data, data->mGOffset);
+    anm->mColorB = fn_800A6514(data, data->mBOffset);
+    anm->mColorA = fn_800A6514(data, data->mAOffset);
 }
 
 void fn_800A63F0(void) {

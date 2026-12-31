@@ -637,6 +637,11 @@ static inline u32 JPAFieldBlock_getStatus(const JPAFieldBlock* self) {
     return self->mData->mFlags >> 16;
 }
 
+/* Which of a particle's velocities the field adds to */
+static inline u32 JPAFieldBlock_getAddType(const JPAFieldBlock* self) {
+    return (self->mData->mFlags >> 8) & 3;
+}
+
 static inline f32 JPAFieldBlock_getEnTime(const JPAFieldBlock* self) {
     return self->mData->mEnTime;
 }
@@ -1388,11 +1393,11 @@ void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     f32 frame = ptcl->mAge;
     f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
     f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
-    f32 transX = centerS + (frame * shape->mTexCrdMtxAnm->mIncTransX + shape->mTexCrdMtxAnm->mInitTransX);
-    f32 transY = centerT + (frame * shape->mTexCrdMtxAnm->mIncTransY + shape->mTexCrdMtxAnm->mInitTransY);
-    f32 scaleX = frame * shape->mTexCrdMtxAnm->mIncScaleX + shape->mTexCrdMtxAnm->mInitScaleX;
-    f32 scaleY = frame * shape->mTexCrdMtxAnm->mIncScaleY + shape->mTexCrdMtxAnm->mInitScaleY;
-    s16 angle = frame * shape->mTexCrdMtxAnm->mIncRot + shape->mTexCrdMtxAnm->mInitRot;
+    f32 transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
+    f32 transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
+    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    s16 angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
     f32 sin = JMASSin(angle);
     f32 cos = JMASCos(angle);
     Mtx mtx;

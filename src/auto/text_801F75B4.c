@@ -39,6 +39,10 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return square(x) + square(y);
+}
+
 static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
     return square(a->x - b->x) + square(a->y - b->y);
 }
@@ -55,7 +59,9 @@ extern "C" s32 fn_801F7664(UnkManager_801F75B4* self, const Vec2f* pos, f32* out
         if (actor != NULL && actor->unk_0x11C && actor->unk_0x1A8 == 1) {
             f32 dx = pos->x - actor->mPosition.x;
             f32 dy = pos->y - actor->mPosition.y;
-            f32 distance = dx * dx + dy * dy;
+            dx *= dx;
+            dy *= dy;
+            f32 distance = dx + dy;
             if (distance < minDistance) {
                 id = actor->unk_0x198;
                 minDistance = distance;
@@ -97,9 +103,8 @@ extern "C" s32 fn_801F778C(UnkManager_801F75B4* self, u32 type, const Vec2f* pos
     for (i = 0; i < self->mCount; i++) {
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
-            f32 dx = pos->x - actor->mPosition.x;
-            f32 dy = pos->y - actor->mPosition.y;
-            f32 distance = square(dx) + square(dy);
+            const Vec2f* actorPos = &actor->mPosition;
+            f32 distance = distanceSquared(pos, actorPos);
             if (distance < minDistance) {
                 id = actor->unk_0x198;
                 minDistance = distance;

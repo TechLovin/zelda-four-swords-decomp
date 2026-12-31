@@ -40,11 +40,9 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::append *
 struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
     /* the constructor */
     JSUHeapTree* construct(JKRHeap* owner) {
-        JSUHeapTree* self = this;
-
-        fn_80086F44(self);
-        fn_80086E2C(&static_cast<JSUPtrLink&>(*self), owner);
-        return self;
+        fn_80086F44(this);
+        fn_80086E2C(&static_cast<JSUPtrLink&>(*this), owner);
+        return this;
     }
     u8 appendChild(JSUHeapTree* child) { return fn_80086F58(this, child); }
     JKRHeap* getObject() const { return (JKRHeap*)mObject; }

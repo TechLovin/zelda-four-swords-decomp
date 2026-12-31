@@ -1233,6 +1233,15 @@ extern TRKEventQueue lbl_804B6698; // gTRKEventQueue
 extern void* fn_80003488(void* dst, const void* src, u32 n); // TRK_memcpy
 extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't addressed as small data
 
+#define TRK_NUM_BUFFERS 3
+
+extern TRKBuffer lbl_804B66C8[TRK_NUM_BUFFERS]; // gTRKMsgBufs
+extern const char lbl_8045D4A8[];               // "ERROR : No buffer available\n"
+
+extern void* fn_80003458(void* dst, int val, u32 n); // TRK_memset
+extern void fn_80061B7C(const char* msg);            // usr_puts_serial
+
+#define DSERR_NoMessageBufferAvailable 0x300
 #define DSERR_MessageBufferReadError 0x302
 
 // TRKReadBuffer
@@ -6064,9 +6073,10 @@ void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1) {
 }
 
 void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
-    u32 zenv0;
-    u32 zenv1;
+    GXData* gx;
     u32 type;
+    u32 zenv1;
+    u32 zenv0;
 
     zenv0 = 0;
     SET_REG_FIELD(zenv0, 24, 0, bias);
@@ -6091,9 +6101,10 @@ void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
     SET_REG_FIELD(zenv1, 2, 2, op);
     SET_REG_FIELD(zenv1, 8, 24, 0xF5);
 
+    gx = __GXData;
     GX_WRITE_BP_REG(zenv0);
     GX_WRITE_BP_REG(zenv1);
-    __GXData->bpSent = 0;
+    gx->bpSent = 0;
 }
 
 void fn_8005F11C(u8 nStages) {
@@ -6115,19 +6126,16 @@ void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005F4E0(u32 updateEnable) {
-    u32 reg = __GXData->cmode0;
-
-    SET_REG_FIELD(reg, 1, 3, updateEnable);
-    GX_WRITE_BP_REG(reg);
-    __GXData->cmode0 = reg;
+void fn_8005F4E0(u8 updateEnable) {
+    SET_REG_FIELD(__GXData->cmode0, 1, 3, updateEnable);
+    GX_WRITE_BP_REG(__GXData->cmode0);
     __GXData->bpSent = 0;
 }
 
-void fn_8005F50C(u32 updateEnable) {
+void fn_8005F50C(u8 updateEnable) {
     u32 reg = __GXData->cmode0;
 
-    SET_REG_FIELD(reg, 1, 4, updateEnable);
+    reg = (reg & ~0x10) | ((updateEnable << 4) & 0x10);
     GX_WRITE_BP_REG(reg);
     __GXData->cmode0 = reg;
     __GXData->bpSent = 0;

@@ -81,6 +81,23 @@ private:
 };
 #pragma cplusplus reset
 
+JSUTree* fn_80028D24(JSUTree* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self != NULL) {
+            if (&self->mLink != NULL) {
+                fn_80086E44(&self->mLink, 0);
+            }
+            if (&self->mList != NULL) {
+                fn_80086EDC(&self->mList, 0);
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80028D9C(void) {
 
 }

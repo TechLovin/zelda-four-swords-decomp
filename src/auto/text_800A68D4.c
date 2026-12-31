@@ -1709,6 +1709,10 @@ J2DTevOrder* fn_800AEC5C(J2DTevBlock1* self, u32 index) {
     return &self->mTevOrder[index];
 }
 
+J2DGXColorS10* fn_800AEC9C(J2DTevBlock1* self, u32 index) {
+    return &self->mTevColor[index];
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AECB0(J2DTevBlock1* __restrict self, u32 index, const J2DGXColor* __restrict color) {
     self->mTevKColor[index] = *color;

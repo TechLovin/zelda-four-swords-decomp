@@ -37,3 +37,13 @@ void fn_80158B5C(void* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
 static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
 }
+
+void fn_802CC1C4(UnkStruct_802CC1C4* arg0) {
+    GXColor color;
+
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0x80;
+    drawShadow(arg0->unk_0x04, &arg0->unk_0x0C, color, lbl_80540DD0);
+}

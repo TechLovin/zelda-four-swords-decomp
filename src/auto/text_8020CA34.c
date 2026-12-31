@@ -15,3 +15,12 @@ typedef struct UnkClass_8020CA34 {
 extern void* lbl_804A5F40[]; /* vtable */
 
 void* fn_801D0F40(void* self); /* base class constructor */
+
+UnkClass_8020CA34* fn_8020CA34(UnkClass_8020CA34* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A5F40;
+    self->unk_0x2A8 = -1;
+    self->unk_0x2AC = 0;
+    self->unk_0x2AE = 0;
+    return self;
+}

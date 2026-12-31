@@ -1975,6 +1975,16 @@ void fn_800C9D1C(void) {
 
 }
 
+void* fn_800CA644(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049A4A0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800CAAA8(void) {
 
 }

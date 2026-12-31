@@ -1622,6 +1622,49 @@ extern "C" void fn_8009C230(J2DPrint* self) {
     self->mCurFontSizeX = self->mFontSizeX;
     self->mCurFontSizeY = self->mFontSizeY;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8006DA94(const char* str, char** end, int base); /* strtol */
+extern "C" u32 fn_8006DB84(const char* str, char** end, int base); /* strtoul */
+extern "C" s32 fn_8009C2A4(J2DPrint* self, const u8** str, s32 defaultValue, s32 errorValue, int base) {
+    const u8* start = *str;
+    char* end;
+    s32 number;
+
+    if (*start != '[') {
+        return defaultValue;
+    }
+    *str = start + 1;
+    number = 0;
+    if (base == 10) {
+        number = fn_8006DA94((const char*)*str, &end, base);
+    } else if (base == 16) {
+        u32 length;
+
+        number = fn_8006DB84((const char*)*str, &end, base);
+        length = (const u8*)end - *str;
+        if (length != 8) {
+            if (length == 6) {
+                number = (number << 8) | 0xFF;
+            } else {
+                *str = start;
+                return errorValue;
+            }
+        }
+    }
+    if (*(const u8*)end != ']') {
+        *str = start;
+        return errorValue;
+    }
+    if (*str == (const u8*)end) {
+        *str = (const u8*)end + 1;
+        return defaultValue;
+    }
+    *str = (const u8*)end + 1;
+    return number;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2751,12 +2794,13 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
-    u32 blockNum = file->mBlockNum;
+void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
+    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 i;
+    u32 blockNum = file->mBlockNum;
+    u32 i = 0;
 
-    for (i = 0; i < blockNum; i++) {
+    for (; i < blockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);
@@ -2853,9 +2897,9 @@ void fn_800A5E58(J3DAnmKeyLoader* self, const J3DAnmColorFullData* data);
 void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
-void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
+void* fn_800A5ACC(J3DAnmKeyLoader* self, JUTDataFileHeader* file) {
     u32 blockNum = file->mBlockNum;
+    JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
 
     for (i = 0; i < blockNum; i++) {
@@ -2876,7 +2920,7 @@ void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
             fn_800A6270(self, (const J3DAnmVtxColorFullData*)block);
             break;
         }
-        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+        block = (JUTDataBlockHeader*)((u8*)block + block->mSize);
     }
     return self->mAnm;
 }

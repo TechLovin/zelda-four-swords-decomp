@@ -11,3 +11,8 @@ typedef struct UnkActor {
     /* 0x360 */ u8 pad_0x360[0x6C];
     /* 0x3CC */ s32 unk_0x3CC;
 } UnkActor;
+
+void fn_8012562C(UnkActor* self) {
+    self->unk_0x35C = self->unk_0x90 & 0xFF;
+    self->unk_0x3CC = (self->unk_0x90 >> 22) & 0x1F;
+}

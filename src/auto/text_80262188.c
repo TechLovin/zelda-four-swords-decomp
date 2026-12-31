@@ -38,3 +38,14 @@ static inline BOOL isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
 }
 
+void fn_80262188(UnkPlayer* player) {
+    player->unk_0x458 = 0;
+    if (player->unk_0x1248 != 0x33 && player->unk_0xCFE == 0) {
+        fn_8024F0E8(player, 0x10007);
+    }
+    if (player->unk_0xD70 >= 0 && lbl_8053AAF8->unk_0x7E != 0 && !isPlayerBitSet(player->unk_0x4) &&
+        player->unk_0xD60 < 0) {
+        player->unk_0x11EC = fn_8022F340(player->unk_0xD70);
+        player->unk_0xD60 = fn_8022F340(player->unk_0xD70);
+    }
+}

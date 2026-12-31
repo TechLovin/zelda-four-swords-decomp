@@ -20,3 +20,16 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
 #pragma exceptions on
+
+void fn_80248FF0(UnkPlayer_80248FF0* self) {
+    UnkActor_80248FF0* actor = fn_801F666C(fn_801F856C(), self->unk_0x1230);
+    if (actor != NULL) {
+        actor->unk_0x11C = 0;
+        self->unk_0x1230 = -1;
+    } else if (self->unk_0x121F == 1) {
+        self->unk_0x121F = 0;
+        if (self->unk_0x11F0 < 5) {
+            self->unk_0x11F0 = 5;
+        }
+    }
+}

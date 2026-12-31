@@ -45,7 +45,7 @@ typedef struct UnkColor_8017ECF4 {
 } UnkColor_8017ECF4;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern f32 lbl_8053DDC8; /* -1.0f */
+extern const f32 lbl_8053DDC8; /* -1.0f */
 
 void fn_8017EC38(UnkRect* __restrict dst, const UnkRect* __restrict src) {
     *dst = *src;

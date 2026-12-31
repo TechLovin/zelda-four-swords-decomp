@@ -822,6 +822,28 @@ extern "C" void* fn_800832A0(const char* name, JKRFileLoaderBase* loader) {
     }
     return resource;
 }
+
+const char* fn_800833C4(char* buffer, s32 bufferSize, const char* path) {
+    if (fn_8006D828(path, lbl_8053B738) == 0) {
+        fn_8006D9C0(buffer, lbl_80539D78);
+        return lbl_80539D78;
+    }
+    path++;
+    while (*path != '\0' && *path != '/') {
+        if (bufferSize > 1) {
+            *buffer = tolower(*path);
+            buffer++;
+            bufferSize--;
+        }
+        path++;
+    }
+    *buffer = '\0';
+    if (*path == '\0') {
+        path = lbl_80539D78;
+    }
+    return path;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

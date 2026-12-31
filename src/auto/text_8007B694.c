@@ -140,6 +140,10 @@ JKRDisposer* fn_8007E75C(JKRDisposer* self, s16 shouldDelete) {
     return self;
 }
 
+void fn_8007EC9C(s32 result, DVDFileInfo* fileInfo) {
+    fn_80042F1C(&((JKRDvdFileInfo*)fileInfo)->mFile->mMessageQueue, (OSMessage)result, 0);
+}
+
 u32 fn_8007ECCC(JKRDvdFile* self) {
     return self->mFileInfo.length;
 }

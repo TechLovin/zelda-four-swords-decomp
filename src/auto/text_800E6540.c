@@ -764,6 +764,11 @@ static inline void TVec3f_subTo(TVec3f* dst, const TVec3f* a, const TVec3f* b) {
     dst->z = a->z - b->z;
 }
 
+static inline void TVec3f_mul(TVec3f* dst, const TVec3f* a, const TVec3f* b) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&a->x * *(const __vec2x32float__*)&b->x;
+    dst->z = a->z * b->z;
+}
+
 static inline void TVec3f_scale(TVec3f* dst, const TVec3f* src, f32 scale) {
     dst->x = src->x * scale;
     dst->y = src->y * scale;

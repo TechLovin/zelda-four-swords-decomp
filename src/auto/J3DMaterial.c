@@ -381,6 +381,57 @@ static inline void GDOverflowCheck(u32 size) {
     }
 }
 
+static inline void GDWrite_u8(u8 data) {
+    *lbl_8053A760->ptr++ = data;
+}
+
+static inline void GDWrite_u16(u16 data) {
+    GDWrite_u8((data >> 8) & 0xFF);
+    GDWrite_u8(data & 0xFF);
+}
+
+static inline void GDWrite_u32(u32 data) {
+    GDWrite_u8((data >> 24) & 0xFF);
+    GDWrite_u8((data >> 16) & 0xFF);
+    GDWrite_u8((data >> 8) & 0xFF);
+    GDWrite_u8(data & 0xFF);
+}
+
+static inline void GDWrite_f32(f32 data) {
+    union {
+        f32 f;
+        u32 u;
+    } value;
+    value.f = data;
+    GDWrite_u32(value.u);
+}
+
+static inline void GDWriteXFCmdHdr(u16 addr, u8 len) {
+    GDWrite_u8(0x10);
+    GDWrite_u16(len - 1);
+    GDWrite_u16(addr);
+}
+
+typedef struct J3DTexMtxInfo {
+    /* 0x00 */ u8 mProjection;
+    /* 0x01 */ u8 mInfo;
+    /* 0x04 */ f32 mCenter[3];
+    /* 0x10 */ f32 mScale[2];
+    /* 0x18 */ s16 mRotation;
+    /* 0x1C */ f32 mTranslation[2];
+    /* 0x24 */ f32 mEffectMtx[4][4];
+} J3DTexMtxInfo; // size 0x64
+
+typedef struct J3DTexMtx {
+    /* 0x00 */ J3DTexMtxInfo mTexMtxInfo;
+    /* 0x64 */ f32 mMtx[3][4];
+} J3DTexMtx; // size 0x94
+
+void fn_800C0558(const J3DTexMtx* self, u32 idx);        /* J3DTexMtx::loadTexMtx */
+void fn_800C05BC(const f32 (*mtx)[4], u32 id, u32 type); /* J3DGDLoadTexMtxImm */
+void fn_800C0B3C(const J3DTexMtx* self, u32 idx);        /* J3DTexMtx::loadPostTexMtx */
+void fn_800C0B9C(const f32 (*mtx)[4], u32 id);           /* J3DGDLoadPostTexMtxImm */
+
 static inline void J3DIndTevStage_setInfo(J3DIndTevStage* self, const J3DIndTevStageInfo* info) {
     self->mInfo = (self->mInfo & ~0x3) | info->mIndStage;
     self->mInfo = (self->mInfo & ~0xC) | (info->mIndFormat << 2);
@@ -1351,6 +1402,27 @@ extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
     self->mpBuffer[0] = packet;
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C24D0(const J3DDrawBuffer* self) {
+    J3DDrawBuffer::DrawFunc func = lbl_8049A8A0[self->mDrawMode];
+    (self->*func)();
+}
+
+#pragma cplusplus on
+extern "C" void fn_800C2524(const J3DDrawBuffer* self) {
+    u32 size = self->mEntryTableSize;
+    J3DPacket** buffer = self->mpBuffer;
+    for (u32 i = 0; i < size; i++) {
+        for (J3DPacket* packet = buffer[i]; packet != NULL; packet = packet->mpNextPacket) {
+            packet->draw();
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

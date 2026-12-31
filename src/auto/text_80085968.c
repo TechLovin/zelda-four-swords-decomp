@@ -1640,9 +1640,7 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
-    fn_80089E74(self, color.channels.r, color.channels.g, color.channels.b);
-}
+
 #pragma cplusplus reset
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {

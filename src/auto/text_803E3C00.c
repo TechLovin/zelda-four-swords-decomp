@@ -17,3 +17,14 @@ typedef struct UnkStruct_803E3C00 {
 extern void* lbl_8053AEC0;
 
 void fn_80431A9C(void* arg0, s32 arg1, u8 arg2, s32 arg3);
+
+void fn_803E3C00(UnkStruct_803E3C00* self) {
+    if (self->unk_0x1BC == 0) {
+        fn_80431A9C(lbl_8053AEC0, 0xA9, self->unk_0x1BC + 1, 0);
+    } else {
+        fn_80431A9C(lbl_8053AEC0, 0xC4, self->unk_0x1BC + 1, 0);
+    }
+    self->unk_0x26C = 0;
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 8;
+}

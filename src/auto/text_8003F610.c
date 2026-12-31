@@ -320,6 +320,7 @@ extern void OSRegisterVersion(const char* id);
 extern void OSReport(const char* msg, ...);
 extern void fn_80041FB4(const char* file, int line, const char* msg, ...); // OSPanic
 extern __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler);
+extern u32 __OSMaskInterrupts(u32 mask);
 extern u32 __OSUnmaskInterrupts(u32 mask);
 extern void __DVDFSInit(void);
 extern void __DVDClearWaitingQueue(void);
@@ -2376,6 +2377,16 @@ void fn_8004C228(void) {
     OSRestoreInterrupts(enabled);
 }
 
+void fn_8004D048(void* fb) {
+    VIBss* vi = &lbl_804B5A08;
+    BOOL enabled = OSDisableInterrupts();
+
+    vi->HorVer.bufAddr = (u32)fb;
+    lbl_8053A5C0 = 1;
+    fn_8004C27C(&vi->HorVer, &vi->HorVer.tfbb, &vi->HorVer.bfbb, &vi->HorVer.rtfbb, &vi->HorVer.rbfbb);
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_8004D0B4(void) {
     extern s32 lbl_8053A5B8;
     return lbl_8053A5B8;
@@ -2386,9 +2397,36 @@ s32 fn_8004D0BC(void) {
     return lbl_8053A5BC;
 }
 
+void fn_8004D0C4(BOOL black) {
+    VIBss* vi = &lbl_804B5A08;
+    VITiming* timing;
+    BOOL enabled = OSDisableInterrupts();
+
+    vi->HorVer.black = black;
+    timing = vi->HorVer.timing;
+    fn_8004C550(vi->HorVer.AdjustedDispPosY, vi->HorVer.DispSizeY, timing->equ, timing->acv, timing->prbOdd,
+                timing->prbEven, timing->psbOdd, timing->psbEven, vi->HorVer.black);
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_8004D140(void) {
     extern volatile u32 lbl_8053A56C;
     return lbl_8053A56C;
+}
+
+void fn_8004D148(u32* hct, u32* vct) {
+    u32 hcount;
+    u32 vcount0;
+    u32 vcount;
+
+    vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+    do {
+        vcount0 = vcount;
+        hcount = __VIRegs[VI_HORIZ_COUNT] & 0x7FF;
+        vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+    } while (vcount0 != vcount);
+    *hct = hcount;
+    *vct = vcount;
 }
 
 s32 fn_80050074(void) {

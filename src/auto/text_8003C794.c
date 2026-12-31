@@ -139,6 +139,34 @@ void fn_8003C8D8(UnkAudienceParam* self) {
     self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
 }
 
+extern void* lbl_804916A0[];
+void fn_8003C984(UnkAudienceParam* self) {
+    self->vtable = lbl_804916A0;
+    self->vtable = lbl_80495450;
+    self->unk_0x4 = 7000.0f;
+    self->unk_0x8 = 800.0f;
+    self->unk_0xC = 0.005f;
+    self->unk_0x14 = 8000.0f;
+    self->unk_0x10 = -4000.0f;
+    self->unk_0x28 = 0.1f;
+    self->unk_0x24 = 0.0f;
+    self->unk_0x18 = 1.0f;
+    self->unk_0x1C = 0.8f;
+    self->unk_0x20 = 0.0f;
+    self->unk_0x2C = 0.5f;
+    self->unk_0x38 = 0xFF;
+    self->unk_0x30 = 3000.0f;
+    self->unk_0x34 = 1.5f;
+    fn_8003C8D8(self);
+}
+
+extern void* lbl_804916A0[];
+
+/* inline base class constructor */
+static inline void UnkAudience_construct(void** self) {
+    *self = lbl_804916A0;
+}
+
 extern void* lbl_804954D8[];
 void* fn_8003CAB0(void** self, s16 shouldDelete) {
     if (self != NULL) {

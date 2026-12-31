@@ -536,11 +536,11 @@ void __prep_buffer(FILE* file) {
     file->buffer_pos = file->position;
 }
 
-void __end_critical_region(void) {
+void __end_critical_region(int region) {
 
 }
 
-void __begin_critical_region(void) {
+void __begin_critical_region(int region) {
 
 }
 

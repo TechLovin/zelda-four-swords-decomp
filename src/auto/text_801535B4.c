@@ -149,7 +149,9 @@ void fn_801545F0(PSVec3f* __restrict dst, const PSVec3f* __restrict src) {
 }
 
 u8 fn_80154624(s32 index) {
-    return fn_802D6A9C()->unk_0x131DF[index];
+    UnkStruct_802D6A9C* self = fn_802D6A9C();
+
+    return self->unk_0x131DF[index];
 }
 
 s32 fn_8015465C(void) {

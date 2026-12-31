@@ -127,7 +127,10 @@ u8 fn_8030A308(UnkStruct_8030ABFC* self, s32 port) {
     if (self->unk_0xD4[port] != 0) {
         return FALSE;
     }
-    return self->unk_0xD8[port] == 1;
+    if (self->unk_0xD8[port] == 1) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 BOOL fn_8030A364(UnkStruct_8030ABFC* self, s32 port) {
@@ -142,5 +145,18 @@ BOOL fn_8030A388(UnkStruct_8030ABFC* self, s32 port) {
         return FALSE;
     }
     return lbl_8053AD38[port] != 0;
+}
+
+u8 fn_8030A3B0(UnkStruct_8030ABFC* self, s32 port) {
+    u8 result;
+
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    result = fn_8030A308(self, port);
+    if (!result) {
+        result = lbl_8053AD38[port] != 0;
+    }
+    return result;
 }
 

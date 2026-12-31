@@ -36,7 +36,8 @@ static inline s32 throwBoomerang(UnkPlayer* self, s32 id, s32 flags) {
                        ((self->mDirection & 7) << 4) | (id & 3) | flags, -1, id);
 }
 
-void fn_8025B22C(UnkPlayer* self) {
+#pragma cplusplus on
+extern "C" void fn_8025B22C(UnkPlayer* self) {
     if (self->mAnimTimer < 2) {
         self->mAnimFrame = 0;
     } else if (self->mAnimTimer < 4) {

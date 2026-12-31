@@ -357,6 +357,12 @@ void fn_80093048(void) {
 
 }
 
+void fn_8009304C(JUTXfb* self) {
+    self->mDrawingXfbIndex = -1;
+    self->mDrawnXfbIndex = -1;
+    self->mDisplayingXfbIndex = -1;
+}
+
 void fn_80093338(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }

@@ -45,6 +45,10 @@ s32 fn_800BECEC(void) {
     return 0;
 }
 
+s32 fn_800BECF4(void) {
+    return 0;
+}
+
 void fn_800BECFC(void) {
 
 }

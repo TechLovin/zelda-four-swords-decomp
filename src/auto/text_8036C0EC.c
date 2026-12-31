@@ -46,3 +46,56 @@ extern "C" {
 UnkObject_8011921C* fn_8011921C(void);
 void fn_8036C0EC(UnkActor_8036C0EC* self);
 }
+
+void fn_8036C0EC(UnkActor_8036C0EC* self) {
+    s32 frame = fn_8011921C()->mFrame;
+    s32 state;
+
+    if (self->unk_0x270 == 1) {
+        return;
+    }
+
+    if (self->unk_0x23C == 4) {
+        if (frame == 0) {
+            state = 0x2;
+        } else if (frame == 150) {
+            state = 0x3;
+        } else if (frame == 510) {
+            state = 0x4;
+        } else if (frame == 810) {
+            state = 0x5;
+        } else if (frame == 1010) {
+            state = 0xE;
+        } else if (frame == 1310) {
+            state = 0xF;
+        } else if (frame == 1460) {
+            state = 0x10;
+        } else if (frame == 1760) {
+            state = 0x11;
+        } else {
+            return;
+        }
+    } else {
+        if (frame == 0) {
+            state = 0x15;
+        } else if (frame == 150) {
+            state = 0x16;
+        } else if (frame == 510) {
+            state = 0x17;
+        } else if (frame == 810) {
+            state = 0x18;
+        } else if (frame == 1010) {
+            state = 0x1A;
+        } else if (frame == 1310) {
+            state = 0x1B;
+        } else if (frame == 1460) {
+            state = 0x1C;
+        } else if (frame == 1760) {
+            state = 0x26;
+        } else {
+            return;
+        }
+    }
+
+    self->setState(state);
+}

@@ -195,9 +195,23 @@ typedef struct JPAClrAnmKeyData {
     /* 0x02 */ GXColor mColor;
 } JPAClrAnmKeyData; // size 0x6
 
+/* Texture coordinate animation: value at frame 0 and increase per frame */
+typedef struct JPATexCrdMtxAnmData {
+    /* 0x00 */ f32 mInitTransX;
+    /* 0x04 */ f32 mInitTransY;
+    /* 0x08 */ f32 mInitScaleX;
+    /* 0x0C */ f32 mInitScaleY;
+    /* 0x10 */ f32 mInitRot;
+    /* 0x14 */ f32 mIncTransX;
+    /* 0x18 */ f32 mIncTransY;
+    /* 0x1C */ f32 mIncScaleX;
+    /* 0x20 */ f32 mIncScaleY;
+    /* 0x24 */ f32 mIncRot;
+} JPATexCrdMtxAnmData; // size 0x28
+
 typedef struct JPABaseShape {
     /* 0x00 */ const JPABaseShapeData* mData;
-    /* 0x04 */ const void* unk_0x4;
+    /* 0x04 */ union { const void* unk_0x4; const JPATexCrdMtxAnmData* mTexCrdMtxAnm; };
     /* 0x08 */ const u8* mTexIdxAnimTbl;
     /* 0x0C */ GXColor* mPrmClrAnmTbl;
     /* 0x10 */ GXColor* mEnvClrAnmTbl;

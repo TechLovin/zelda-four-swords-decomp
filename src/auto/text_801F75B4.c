@@ -1,2 +1,21 @@
 /* Functions from 0x801F75B4 to 0x801F7B18, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkActor_801F75B4 {
+    /* 0x000 */ u8 unk_0x000[0x4];
+    /* 0x004 */ s32 unk_0x004;
+    /* 0x008 */ u8 unk_0x008[0x11C - 0x8];
+    /* 0x11C */ u8 unk_0x11C;
+    /* 0x11D */ u8 unk_0x11D[0x198 - 0x11D];
+    /* 0x198 */ s32 unk_0x198;
+    /* 0x19C */ u8 unk_0x19C[0x4];
+    /* 0x1A0 */ u32 unk_0x1A0;
+    /* 0x1A4 */ u8 unk_0x1A4[0x4];
+    /* 0x1A8 */ u8 unk_0x1A8;
+} UnkActor_801F75B4;
+
+typedef struct UnkManager_801F75B4 {
+    /* 0x0000 */ u8 unk_0x0000[0x8];
+    /* 0x0008 */ UnkActor_801F75B4* mActors[0x400];
+    /* 0x1008 */ s32 mCount;
+} UnkManager_801F75B4;

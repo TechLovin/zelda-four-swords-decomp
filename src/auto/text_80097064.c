@@ -672,7 +672,8 @@ public:
     /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
     /* 0xFC */ virtual void load(s32 texMapID, u8 index);
     /* 0x100 */ virtual void unkVirtual_0x100();
-    /* 0x104 */ virtual void unkVirtual_0x104();
+    /* 0x104 */ virtual void setBlendRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                                             f32 ratio6, f32 ratio7);
     /* 0x108 */ virtual void setBlendColorRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                                                 f32 ratio6, f32 ratio7);
     /* 0x10C */ virtual void setBlendAlphaRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
@@ -2644,15 +2645,17 @@ extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A0A80(J2DWindow* __restrict self, const TBox2& __restrict box, const TBox2& contentsBox) {
+extern "C" void fn_800A0A80(J2DWindow* self, const TBox2& box, const TBox2& contentsBox) {
     Mtx mtx;
+    f32 width = box.getWidth();
 
-    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
+    if (width >= self->mMinWidth && box.getHeight() >= self->mMinHeight && self->unk_0xB0) {
         self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
         fn_8005FDF4(self->mPositionMtx, 0);
         fn_8005FE94(0);
+        TBox2 drawBox(0.0f, 0.0f, box.getWidth(), box.getHeight());
         self->mColorAlpha = self->mAlpha;
-        fn_800A05FC(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
+        fn_800A05FC(self, drawBox, contentsBox);
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
     }

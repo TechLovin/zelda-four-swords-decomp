@@ -178,6 +178,26 @@ void fn_8002D6C8(JASLfo* self, f32 delta); // JASLfo::incCounter
 f32 fn_8002A1F0(void);
 u32 fn_8002A1F8(void);
 
+typedef void (*AIDCallback)(void);
+
+extern s16* lbl_804B2518[3]; // sDmaDacBuffer
+extern u8 lbl_80539BC0;      // number of DSP DAC buffers
+extern s16** lbl_8053A2E0;   // sDspDacBuffer
+extern s32 lbl_8053A2E4;     // sDspDacWriteBuffer
+extern s32 lbl_8053A2E8;     // sDspDacReadBuffer
+extern s32 lbl_8053A2EC;     // sDspStatus
+
+void fn_80027B18(void* ptr, u32 size);                     // JASCalc::bzero
+void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); // operator new[]
+void fn_80040F90(void* addr, u32 size);                    // DCStoreRange
+void fn_8002C1AC(void);                                    // JASChannel::initBankDisposeMsgQueue
+void fn_8004F908(u8* stack);                               // AIInit
+void fn_8004F538(u32 startAddr, u32 length);               // AIInitDMA
+void fn_8004F6D8(u32 rate);                                // AISetDSPSampleRate
+AIDCallback fn_8004F4F4(AIDCallback callback);             // AIRegisterDMACallback
+void fn_80029A50(s32 outputRate);                          // JASDriver::setOutputRate
+s32 fn_8002A200(void);                                     // JASDriver::getDacSize
+
 #pragma cplusplus on
 class JASCriticalSection {
 public:

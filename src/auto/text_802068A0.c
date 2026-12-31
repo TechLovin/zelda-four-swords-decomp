@@ -20,3 +20,16 @@ static inline f32 square(f32 x) {
 static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
     return square(a->x - b->x) + square(a->y - b->y);
 }
+
+s32 fn_802068A0(UnkActor** a, UnkActor** b) {
+    f32 distA = distanceSquared(&(*a)->mPos, &lbl_8053AC60);
+    f32 distB = distanceSquared(&(*b)->mPos, &lbl_8053AC60);
+    s32 result = 0;
+
+    if (distA < distB) {
+        result = -1;
+    } else if (distA > distB) {
+        result = 1;
+    }
+    return result;
+}

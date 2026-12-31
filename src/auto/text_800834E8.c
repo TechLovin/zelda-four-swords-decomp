@@ -408,6 +408,10 @@ void fn_800845E4(void) {
 
 }
 
+extern "C" s32 fn_800845E8(void) {
+    return 1;
+}
+
 JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection) {
     fn_8007BC7C(self, entryNum, 1);
     self->vtbl = lbl_80498EF8;

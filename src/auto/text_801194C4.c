@@ -151,3 +151,22 @@ static inline int getEfbHeight(JUTVideo* video) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801194C4(UnkStruct_801194C4* self) {
+    if (self->unk_0x00 != 0 && self->unk_0x24 != 2 && 0.0f != self->mAlpha) {
+        fn_8013B490(lbl_8053AB10);
+        switch (self->unk_0x24) {
+            case 1:
+                self->mPicture->setBlackWhite(JUTColor(0xFFFFFFFF), JUTColor(0));
+                break;
+            case 0:
+            default:
+                self->mPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
+                break;
+        }
+        self->mPicture->setAlpha(self->mAlpha);
+        self->mPicture->draw(0.0f, 0.0f, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980), false, false, false);
+    }
+}
+#pragma cplusplus reset

@@ -473,6 +473,12 @@ static inline void J2DPane_initTree(J2DPane* self) {
     tree->JSUPtrLink::init(self);
 }
 
+/* JSUTree<J2DPane>::JSUTree, on raw memory */
+static inline void JSUPaneTree_construct(void* memory, J2DPane* owner) {
+    fn_80086F44((JSUPaneTree*)memory);
+    ((JSUPaneTree*)memory)->JSUPtrLink::init(owner);
+}
+
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {
@@ -773,16 +779,16 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-extern "C" void fn_800946C0(J2DGrafContext* __restrict self, const TBox2& __restrict box) {
+extern "C" void fn_800946C0(J2DGrafContext* self, const TBox2& box) {
     fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0xB0, 0, 5);    /* GX_LINESTRIP */
-    f32 z = 0.0f;
-    f32 y1 = box.f.y;
-    f32 x1 = box.f.x;
-    f32 y0 = box.i.y;
     f32 x0 = box.i.x;
+    f32 y0 = box.i.y;
+    f32 z = 0.0f;
+    f32 x1 = box.f.x;
+    f32 y1 = box.f.y;
     GXPosition3f32(x0, y0, z);
     GXColor1u32(self->mColorTL);
     GXPosition3f32(x1, y0, z);
@@ -877,13 +883,17 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
 }
 
 #pragma cplusplus on
-extern "C" void fn_80094B2C(J2DPane* __restrict self, J2DPane* parent, bool visible, u64 tag, const TBox2& __restrict bounds) {
+extern "C" void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
+    f32 x0 = bounds.i.x;
+    f32 y0 = bounds.i.y;
+    f32 x1 = bounds.f.x;
+    f32 y1 = bounds.f.y;
+
     self->mKind = 'PAN1';
     self->mVisible = visible;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    self->mBounds.i.set(bounds.i);
-    self->mBounds.f.set(bounds.f);
+    self->mBounds.set(x0, y0, x1, y1);
     if (parent != 0) {
         parent->mPaneTree.appendChild(&self->mPaneTree);
     }
@@ -912,24 +922,9 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
     self->mVisible = true;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    self->mBounds.i.set(bounds.i.x, bounds.i.y);
-    self->mBounds.f.set(bounds.f.x, bounds.f.y);
-    self->unk_0x04 = 0xFFFF;
-    self->mRotateX = 0.0f;
-    self->mRotateY = 0.0f;
-    self->mRotateZ = 0.0f;
-    self->mRotateOffsetX = 0.0f;
-    self->mRotateOffsetY = 0.0f;
-    self->mBasePosition = 0;
-    self->mRotateAxis = ROTATE_Z;
-    self->mScaleX = 1.0f;
-    self->mScaleY = 1.0f;
-    self->mCullMode = GX_CULL_NONE;
-    self->mAlpha = 255;
-    self->mIsInfluencedAlpha = true;
-    self->mColorAlpha = 255;
-    self->mConnected = false;
-    self->calcMtx();
+    self->mBounds.i.set(bounds.i);
+    self->mBounds.f.set(bounds.f);
+    fn_80094A1C(self);
     fn_80095218(self, 0);
     self->calcMtx();
 }
@@ -938,7 +933,7 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
 #pragma use_lmw_stmw on
 extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream, bool isEx) {
     *(void**)self = lbl_80499590;
-    self->mPaneTree.construct(self);
+    self->mPaneTree.__ct(self);
     self->mTransform = 0;
     if (!isEx) {
         s32 position = stream->getPosition();

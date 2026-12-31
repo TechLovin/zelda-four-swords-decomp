@@ -3,10 +3,19 @@
 
 #pragma cplusplus on
 
+extern const f32 lbl_8053F824; /* 1000000.0f */
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f;
+
 typedef struct UnkActor_801F75B4 {
     /* 0x000 */ u8 unk_0x000[0x4];
     /* 0x004 */ s32 unk_0x004;
-    /* 0x008 */ u8 unk_0x008[0x11C - 0x8];
+    /* 0x008 */ u8 unk_0x008[0x4];
+    /* 0x00C */ Vec2f mPosition;
+    /* 0x014 */ u8 unk_0x014[0x11C - 0x14];
     /* 0x11C */ bool unk_0x11C;
     /* 0x11D */ u8 unk_0x11D[0x198 - 0x11D];
     /* 0x198 */ s32 unk_0x198;
@@ -147,13 +156,12 @@ extern "C" s32 fn_801F7A6C(UnkManager_801F75B4* self) {
     return count;
 }
 
-extern "C" s32 fn_801F7AB8(UnkManager_801F75B4* self, u32 type, s32 id) {
+extern "C" s32 fn_801F7AB8(const UnkManager_801F75B4* self, u32 type, s32 id) {
     UnkActor_801F75B4* actor;
     s32 i;
     s32 count = 0;
-    s32 actorCount = self->mCount;
 
-    for (i = 0; i < actorCount; i++) {
+    for (i = 0; i < self->mCount; i++) {
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && id != actor->unk_0x198) {
             actor->unk_0x11C = false;

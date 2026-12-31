@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+// The original calls its small functions instead of inlining them.
+#pragma auto_inline off
+
+extern void* lbl_8053AE7C; // the MovieOpenThread instance
+
 typedef struct QueueEntry {
     /* 0x0 */ u32 unk_0x0;
     /* 0x4 */ u32 unk_0x4;

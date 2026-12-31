@@ -203,8 +203,65 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+void fn_8006B268(void* dst, const void* src, u32 n) {
+    const u8* cps = (const u8*)src - 1;
+    u8* cpd = (u8*)dst - 1;
+    const u32* lps;
+    u32* lpd;
+    u32 i;
+
+    i = (-(u32)dst) & 3;
+    if (i) {
+        n -= i;
+        do {
+            *++cpd = *++cps;
+        } while (--i);
+    }
+
+    lps = (const u32*)(cps + 1) - 1;
+    lpd = (u32*)(cpd + 1) - 1;
+
+    i = n >> 5;
+    if (i) {
+        do {
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+            *++lpd = *++lps;
+        } while (--i);
+    }
+
+    i = (n & 31) >> 2;
+    if (i) {
+        do {
+            *++lpd = *++lps;
+        } while (--i);
+    }
+
+    cps = (const u8*)(lps + 1) - 1;
+    cpd = (u8*)(lpd + 1) - 1;
+
+    n &= 3;
+    if (n) {
+        do {
+            *++cpd = *++cps;
+        } while (--n);
+    }
+}
+
 void __stdio_atexit(void) {
     __stdio_exit = __close_all;
+}
+
+int fn_8006B334(char* str, const char* format, ...) {
+    va_list args;
+
+    va_start(args, format);
+    return __vsnprintf(str, 0xFFFFFFFF, format, args);
 }
 
 #pragma auto_inline off
@@ -356,6 +413,10 @@ s32 fn_8007090C(void) {
         OSRestoreInterrupts(level);
     }
     return lbl_8053A754;
+}
+
+void fn_800747F4(s32 chan, u32 command) {
+    __SIRegs[3 * chan] = command;
 }
 
 void fn_80077124(void) {

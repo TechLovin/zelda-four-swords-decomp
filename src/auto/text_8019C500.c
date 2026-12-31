@@ -48,20 +48,16 @@ void fn_8019C500(UnkStruct_8019C500* self, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (fn_8023F264(i)) {
-            s32 id = self->unk_0x004;
+        if (fn_8023F264(i) && UnkStruct_8019C500_GetUnk4(self) == fn_8023DE58(i)) {
+            Vec3f pos;
 
-            if (id == fn_8023DE58(i)) {
-                Vec3f pos;
-
-                pos.x = self->unk_0x2A4[i].x;
-                pos.y = self->unk_0x2A4[i].y;
-                pos.z = self->unk_0x2A4[i].z;
-                if (arg1 == 0) {
-                    pos.y = lbl_8053E3EC + self->unk_0x010;
-                }
-                fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
+            pos.x = self->unk_0x2A4[i].x;
+            pos.y = self->unk_0x2A4[i].y;
+            pos.z = self->unk_0x2A4[i].z;
+            if (arg1 == 0) {
+                pos.y = 32.0f + self->unk_0x010;
             }
+            fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
         }
     }
 }

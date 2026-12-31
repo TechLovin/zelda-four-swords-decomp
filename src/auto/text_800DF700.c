@@ -44,24 +44,23 @@ typedef struct UnkStruct_800DFA98 {
 } UnkStruct_800DFA98;
 
 #pragma cplusplus on
+/* names inferred from J3D */
 typedef struct J3DShapeMtx {
-    /* 0x0 */ void* vtable;
-    /* 0x4 */ u16 mUseMtxIndex;
-} J3DShapeMtx; /* size = 0x8 */
-
-/* J3DShapeMtx with its virtual functions, names inferred from J3D */
-class J3DShapeMtxConcatView {
-public:
-    /* 0x08 */ virtual ~J3DShapeMtxConcatView();
+    /* 0x08 */ virtual ~J3DShapeMtx();
     /* 0x0C */ virtual u32 getType() const;
     /* 0x10 */ virtual u16 getUseMtxNum() const;
     /* 0x14 */ virtual u16 getUseMtxIndex(u16 idx) const;
     /* 0x18 */ virtual void load() const;
     /* 0x1C */ virtual void calcNBTScale(const struct Vec& scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]);
-    /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void loadNrmMtx(s32 slot, u16 index, f32 (*mtx)[4]) const;
 
     /* 0x4 */ u16 mUseMtxIndex;
+} J3DShapeMtx; /* size = 0x8 */
+
+class J3DShapeMtxConcatView : public J3DShapeMtx {
+public:
+    /* 0x08 */ virtual ~J3DShapeMtxConcatView();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void loadNrmMtx(s32 slot, u16 index, f32 (*mtx)[4]) const;
 }; /* size = 0x8 */
 #pragma cplusplus reset
 
@@ -1010,11 +1009,9 @@ extern "C" void fn_800E1D34(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
     fn_800D3168(mtx, slot * 3);
     self->loadNrmMtx(slot, index, mtx);
 }
-#pragma cplusplus reset
+#pragma cplusplus on
 extern "C" void fn_800E1E08(const J3DShapeMtx* self) {
-    u16 index = self->mUseMtxIndex;
-    J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
-    (self->*func)(0, index);
+    (self->*lbl_8049BAF0[lbl_8053AA08])(0, self->mUseMtxIndex);
 }
 #pragma cplusplus reset
 void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {

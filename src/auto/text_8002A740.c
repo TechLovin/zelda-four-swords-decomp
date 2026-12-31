@@ -110,7 +110,24 @@ extern u8 fn_8002C3EC(JASDriverCallback callback, void* data);  // JASDriver::re
 extern void fn_8002C5A8(JASDSPChannel* channel);                // JASDSPChannel::drop
 extern JASDSPChannel* fn_8002CD70(u32 index);                   // JASDSPChannel::getHandle
 
-extern void* lbl_8053A2A8;
+extern void* lbl_8053A2A8; // JASGlobalInstance<JASAudioThread>::sInstance
+
+#pragma cplusplus on
+/* JASAudioThread's constructor */
+static inline JASAudioThread* JASAudioThread_ct(JASAudioThread* self, s32 priority) {
+    fn_8008552C(self, lbl_8053A2C0, 0x1000, 0x10, priority);
+    JASGlobalInstance<JASAudioThread>& instance = *self;
+    lbl_8053A2A8 = instance.getInstance();
+    self->vtable = lbl_804918D0;
+    self->unk_0x84 = FALSE;
+    OSInitThreadQueue(&self->mThreadQueue);
+    return self;
+}
+
+static inline void JKRThread_setCurrentHeap(JKRThread* self, JKRHeap* heap) {
+    self->mCurrentHeap = heap ? heap : lbl_8053A8AC;
+}
+#pragma cplusplus reset
 
 s32 fn_8002A66C(void* data);
 

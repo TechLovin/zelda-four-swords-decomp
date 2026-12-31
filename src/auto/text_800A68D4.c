@@ -1020,14 +1020,15 @@ extern "C" void fn_800A7E10(J2DTevBlock1* self) {
     self->mUndeleteFlag &= 0x80;
 }
 
+#pragma cplusplus reset
+
+/* J2DPEBlock::setGX */
 void fn_800ADEAC(J2DPEBlock* self) {
     fn_8005EEB0((self->mAlphaComp.mAlphaCmp >> 5) & 7, self->mAlphaComp.mRef0, (self->mAlphaComp.mAlphaCmp >> 3) & 3,
                 self->mAlphaComp.mAlphaCmp & 7, self->mAlphaComp.mRef1);
     fn_8005F48C(self->mBlend.mType, self->mBlend.mSrcFactor, self->mBlend.mDstFactor, self->mBlend.mOp);
     fn_8005F674(self->mDither);
 }
-
-#pragma cplusplus reset
 
 u32 fn_800ADF0C(void) {
     return 'IBLF';
@@ -1052,7 +1053,8 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
 }
 
 extern "C" void fn_800ADF58(J2DIndBlockFull* self, u32 index, const J2DIndTexMtx* __restrict mtx) {
-    self->mIndTexMtx[index] = *mtx;
+    J2DIndTexMtx* __restrict indTexMtx = &self->mIndTexMtx[index];
+    *indTexMtx = *mtx;
 }
 
 extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {

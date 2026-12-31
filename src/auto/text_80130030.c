@@ -16,3 +16,19 @@ typedef struct UnkActor_80130030 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_8012FC2C(UnkActor_80130030* actor, s32* arg1);
+
+s32 fn_80130030(UnkArg_80130030* self, s32* arg1) {
+    UnkActor_80130030* actor;
+
+    if (self->unk_0x4 <= 0) {
+        return 1;
+    }
+    actor = fn_801F666C(fn_801F856C(), self->mId);
+    if (actor == NULL) {
+        return 1;
+    }
+    if (actor->mType != 'OGST') {
+        return 1;
+    }
+    return fn_8012FC2C(actor, arg1);
+}

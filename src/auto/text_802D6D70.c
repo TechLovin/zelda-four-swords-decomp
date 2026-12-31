@@ -46,6 +46,10 @@ typedef struct UnkStruct_802D9FBC {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+void fn_802D790C(void* self, u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x171 = value;
+}
+
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
     if (lbl_8053AAF8->unk_0x7F == 1) {
         arg0->unk_0xC4 = 36000;

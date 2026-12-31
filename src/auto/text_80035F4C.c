@@ -1,2 +1,41 @@
 /* Functions from 0x80035F4C to 0x80039578, found by decomp-toolkit. */
 #include "common.h"
+
+#define TRACK_CHANNEL_MAX 8
+
+/* JSystem's JGadget::TLinkListNode */
+typedef struct TLinkListNode {
+    struct TLinkListNode* mNext;
+    struct TLinkListNode* mPrev;
+} TLinkListNode;
+
+/* JSystem's JASTrack */
+typedef struct JASTrack {
+    /* 0x000 */ u8 unk_0x000[0x1D8];
+    /* 0x1D8 */ f32 unk_0x1D8;
+    /* 0x1DC */ f32 unk_0x1DC;
+    /* 0x1E0 */ u8 unk_0x1E0[0x64];
+    /* 0x244 */ u8 unk_0x244_0 : 6;
+    /* 0x244 */ u8 unk_0x244_6 : 1;
+    /* 0x244 */ u8 unk_0x244_7 : 1;
+    /* 0x248 */ TLinkListNode mNode;
+} JASTrack; /* size: 0x250 */
+
+/* JSystem's JASTrack::TChannelMgr */
+typedef struct TChannelMgr {
+    /* 0x00 */ void* mChannels[TRACK_CHANNEL_MAX];
+    /* 0x20 */ f32 mVolume;
+    /* 0x24 */ f32 mPitch;
+    /* 0x28 */ f32 mFxMix;
+    /* 0x2C */ f32 mPan;
+    /* 0x30 */ f32 mDolby;
+    /* 0x34 */ f32 unk_0x34;
+    /* 0x38 */ u16 unk_0x38[TRACK_CHANNEL_MAX];
+    /* 0x48 */ s32 unk_0x48;
+    /* 0x4C */ JASTrack* mTrack;
+} TChannelMgr; /* size: 0x50 */
+
+void fn_80036898(JASTrack* track);
+void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2);
+s32 fn_80038904(JASTrack* track);
+void fn_800391E0(void* list);

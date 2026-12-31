@@ -81,6 +81,18 @@ void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
 
+void fn_8002D78C(JASOscillator* self) {
+    self->mData = NULL;
+    self->unk_0x14 = 0;
+    self->mDirectRelease = 0;
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+    self->unk_0xC = lbl_8053B150;
+    self->unk_0x10 = lbl_8053B150;
+    self->unk_0x8 = lbl_8053B150;
+    self->unk_0x4 = lbl_8053B150;
+}
+
 void fn_8002D8D4(JASOscillator* self) {
     if (self->mData->mReleaseTable == NULL && self->mDirectRelease == 0) {
         self->mDirectRelease = 0x10;

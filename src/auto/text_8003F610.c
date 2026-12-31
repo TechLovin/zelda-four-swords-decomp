@@ -5612,8 +5612,9 @@ void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
 }
 
 void fn_8005BFA4(u16 x, u16 y, u32* color) {
-    u32 addr = 0xC8000000 | (x << 2);
+    u32 addr = 0xC8000000;
 
+    SET_REG_FIELD(addr, 10, 2, x);
     SET_REG_FIELD(addr, 10, 12, y);
     SET_REG_FIELD(addr, 2, 22, 0);
     *color = *(u32*)addr;

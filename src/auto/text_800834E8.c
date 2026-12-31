@@ -186,25 +186,24 @@ extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
 }
 
 extern "C" s32 fn_80084110(JKRHeap* self, void* ptr, u32 size) {
+    JSUPtrLink* last = 0;
     u8* begin = (u8*)ptr;
     u8* end = begin + size;
-    JSUPtrLink* last = 0;
-    JSUPtrLink* next;
-    JSUPtrLink* link;
+    JSUPtrLink* link = self->mDisposerList.getFirstLink();
 
-    for (link = self->mDisposerList.getFirstLink(); link != 0; link = next) {
+    while (link != 0) {
         JKRDisposer* disposer = (JKRDisposer*)link->mObject;
 
         if (begin <= (u8*)disposer && (u8*)disposer < end) {
             disposer->~JKRDisposer();
             if (last == 0) {
-                next = self->mDisposerList.getFirstLink();
+                link = self->mDisposerList.getFirstLink();
             } else {
-                next = last->mNext;
+                link = last->mNext;
             }
         } else {
             last = link;
-            next = link->mNext;
+            link = link->mNext;
         }
     }
     return 0;

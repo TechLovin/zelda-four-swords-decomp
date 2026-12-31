@@ -98,6 +98,11 @@ u16 fn_8003807C(JASTrack* track, u32 index) {
     return fn_800399B4(&track->mPort, index);
 }
 
+u16 fn_80039A20(JASTrackPort* port, u32 index);
+u16 fn_800380A0(JASTrack* track, u32 index) {
+    return fn_80039A20(&track->mPort, index);
+}
+
 void fn_800380C4(JASTrack* track, u32 index, u16 value) {
     fn_800399FC(&track->mPort, index, value);
     if (index == 0 || index == 1) {

@@ -38,21 +38,14 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->bottom = bottom;
 }
 
-static inline void UnkBox_setSize(UnkBox* self, f32 left, f32 top, f32 width, f32 height) {
-    UnkBox_set(self, left, top, left + width, top + height);
+/* columns and rows are in units of 16 */
+static inline void UnkBox_setTiles(UnkBox* self, f32 left, f32 top, f32 columns, f32 rows) {
+    UnkBox_set(self, left, top, left + 16.0f * columns, top + 16.0f * rows);
 }
 
 void fn_801E4618(UnkActor* self, UnkBox* result, u8 useOwnArea) {
     if (useOwnArea) {
-        f32 left = self->unk_0x5E0;
-        f32 top = self->unk_0x5E4;
-        f32 right = left + 16.0f * self->unk_0x5E8;
-        f32 bottom = top + 16.0f * self->unk_0x5E9;
-
-        result->left = left;
-        result->top = top;
-        result->right = right;
-        result->bottom = bottom;
+        UnkBox_setSize(result, self->unk_0x5E0, self->unk_0x5E4, 16.0f * self->unk_0x5E8, 16.0f * self->unk_0x5E9);
     } else {
         s32 index = self->unk_0x5D8;
         UnkScene* scene = fn_802D6A9C();

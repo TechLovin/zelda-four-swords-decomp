@@ -11,3 +11,10 @@ typedef struct UnkStruct_80536C40 {
 
 extern UnkStruct_80536C40 lbl_80536C40;
 extern const f32 lbl_8053B9B0; // 0.0f
+
+void fn_80097048(void) {
+    lbl_80536C40.unk_0x0 = lbl_8053B9B0;
+    lbl_80536C40.unk_0x4 = lbl_8053B9B0;
+    lbl_80536C40.unk_0x8 = lbl_8053B9B0;
+    lbl_80536C40.unk_0xC = lbl_8053B9B0;
+}

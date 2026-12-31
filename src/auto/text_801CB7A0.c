@@ -7,3 +7,11 @@ typedef struct UnkStruct_801CB7A0 {
     /* 0x28 */ u8 unk_0x28[0xF4 - 0x28];
     /* 0xF4 */ u32 unk_0xF4;
 } UnkStruct_801CB7A0;
+
+void fn_801CB7A0(UnkStruct_801CB7A0* self) {
+    if (self != NULL) {
+        self->unk_0xF4 |= 0x40;
+        self->unk_0xF4 |= 1;
+        self->unk_0x24 = 1;
+    }
+}

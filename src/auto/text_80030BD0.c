@@ -201,7 +201,6 @@ static inline void JASDisposer_dt(JASDisposer* self) {
 
 extern u8 lbl_804919E4[];
 extern u8 lbl_80491A88[];
-extern s32 lbl_80539BD8[2];
 extern char lbl_80491AD0[];
 
 void* fn_80030C30(void* self, s16 flag);

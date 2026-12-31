@@ -614,3 +614,16 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+extern void* lbl_80499414[];
+void* fn_80085674(void* self, s16 flag);
+void* fn_8008CA44(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80499414;
+        fn_80085674(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

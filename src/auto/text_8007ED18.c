@@ -122,6 +122,24 @@ void* fn_8007ED18(GlobalObject* object, s16 flag) {
     return object;
 }
 
+void* fn_8007EE08(JKRDvdFile* file, u32 address, s32 expandSwitch, u32 offset, u32 maxSize, u32* returnSize) {
+    JKRADCommand* command = fn_8007EEAC(file, address, expandSwitch, NULL, offset, maxSize, returnSize);
+    void* block;
+
+    fn_8007F324(command, FALSE);
+    if (command->unk_0x48 < 0) {
+        fn_8007F444(command, 1);
+        return NULL;
+    }
+    if (address != 0) {
+        fn_8007F444(command, 1);
+        return (void*)-1;
+    }
+    block = command->mBlock;
+    fn_8007F444(command, 1);
+    return block;
+}
+
 JKRADCommand* fn_8007EEAC(JKRDvdFile* file, u32 address, s32 expandSwitch, JKRADCommandCallback callback, u32 offset,
                           u32 maxSize, u32* returnSize) {
     JKRADCommand* command = (JKRADCommand*)fn_8008440C(sizeof(JKRADCommand), lbl_8053A8A8, -4);
@@ -168,8 +186,7 @@ extern "C" BOOL fn_8007F324(JKRADCommand* command, BOOL isNonBlocking) {
     fn_80043568(&dvdFile->unk_0x34);
     if (command->mStreamCommand != NULL) {
         JKRAramStreamCommand* result = fn_8007BB3C(command->mStreamCommand, isNonBlocking);
-        bool isPending = result == NULL;
-        command->unk_0x48 = -isPending;
+        command->unk_0x48 = result != NULL ? 0 : -1;
         if (isNonBlocking && result == NULL) {
             fn_80043644(&dvdFile->unk_0x34);
             return FALSE;

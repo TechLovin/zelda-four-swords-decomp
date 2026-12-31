@@ -3924,6 +3924,16 @@ extern "C" void* fn_800CECB4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" J3DAnmFullLoader* fn_800CF2CC(J3DAnmFullLoader* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AE38;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" J3DAnmFullLoader* fn_800CF314(J3DAnmFullLoader* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049AE24;

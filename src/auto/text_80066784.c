@@ -527,6 +527,9 @@ s32 gdev_cc_shutdown(void) {
     return 0;
 }
 
+void MWTRACE(u8 level, const char* format, ...) {
+}
+
 // MWInitializeCriticalSection
 void fn_80066DDC(void* section) {
 }

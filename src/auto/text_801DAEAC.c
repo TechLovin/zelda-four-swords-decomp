@@ -41,3 +41,11 @@ void fn_801DAF3C(UnkList_801DAEAC* self, s32 value) {
 void fn_801DAF44(UnkList_801DAEAC* self, s32 value) {
     self->unk_0x0 = value;
 }
+
+void fn_801DAF4C(UnkList_801DAEAC* self) {
+    self->unk_0x0 = -1;
+    self->unk_0x4 = -1;
+    self->mCount = 0;
+    self->unk_0x84 = 0;
+}
+

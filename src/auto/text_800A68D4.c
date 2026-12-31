@@ -272,6 +272,22 @@ typedef struct J2DPictureEx {
     /* 0xA0 */ virtual bool append(const ResTIMG* img, struct JUTPalette* palette, f32 blend);
     /* 0xA4 */ virtual bool append(const char* name, f32 blend);
     /* 0xA8 */ virtual bool append(const char* name, struct JUTPalette* palette, f32 blend);
+    /* 0xAC */ virtual void unkVirtual_0xAC();
+    /* 0xB0 */ virtual void unkVirtual_0xB0();
+    /* 0xB4 */ virtual void unkVirtual_0xB4();
+    /* 0xB8 */ virtual void unkVirtual_0xB8();
+    /* 0xBC */ virtual void unkVirtual_0xBC();
+    /* 0xC0 */ virtual void unkVirtual_0xC0();
+    /* 0xC4 */ virtual bool insert(const ResTIMG* img, u8 index, f32 blend);
+    /* 0xC8 */ virtual bool insert(const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend);
+    /* 0xCC */ virtual bool insert(const char* name, u8 index, f32 blend);
+    /* 0xD0 */ virtual bool insert(const char* name, JUTPalette* palette, u8 index, f32 blend);
+    /* 0xD4 */ virtual bool insert(JUTTexture* texture, u8 index, f32 blend);
+    /* 0xD8 */ virtual bool remove(u8 index);
+    /* 0xDC */ virtual void unkVirtual_0xDC();
+    /* 0xE0 */ virtual void unkVirtual_0xE0();
+    /* 0xE4 */ virtual void unkVirtual_0xE4();
+    /* 0xE8 */ virtual void draw(f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90);
 
     /* 0x004 */ u8 unk_0x004[0xB1 - 0x4];
     /* 0x0B1 */ u8 mCullMode;

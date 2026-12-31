@@ -338,6 +338,7 @@ typedef struct J3DModelData {
     /* 0x10 */ J3DJointTree mJointTree;
     /* 0x58 */ J3DMaterialTable mMaterialTable;
 } J3DModelData; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 typedef struct J3DMtxBuffer {
     /* 0x00 */ J3DJointTree* mJointTree;
@@ -800,6 +801,38 @@ J3DJointTree* fn_800E34CC(J3DJointTree* self) {
     self->unk_0x40 = 0;
     self->mJointName = NULL;
     return self;
+}
+
+void fn_800E36AC(J3DJointTree* self) {
+    s32 wEvlpMtxNum = self->mWEvlpMtxNum;
+    u16 drawFullWgtMtxNum = self->mDrawMtxData.mDrawFullWgtMtxNum;
+    u16* mixMtxIndex = self->mWEvlpMixMtxIndex;
+    f32* mixWeight = self->mWEvlpMixWeight;
+    u16* importantMtxIdx = self->mWEvlpImportantMtxIdx;
+    u16 i;
+    s32 j;
+
+    for (i = 0; i < drawFullWgtMtxNum; i++) {
+        importantMtxIdx[i] = self->mDrawMtxData.mDrawMtxIndex[i];
+    }
+
+    for (j = 0; j < wEvlpMtxNum; j++) {
+        s32 mixNum = self->mWEvlpMixMtxNum[(u16)j];
+        u16 idx = 0;
+        f32 weight = -0.1f;
+        s32 k;
+
+        for (k = 0; k < mixNum; k++) {
+            if (weight < *mixWeight) {
+                weight = *mixWeight;
+                idx = *mixMtxIndex;
+            }
+            mixWeight++;
+            mixMtxIndex++;
+        }
+
+        importantMtxIdx[j + self->mDrawMtxData.mDrawFullWgtMtxNum] = idx;
+    }
 }
 
 #pragma cplusplus on

@@ -63,20 +63,34 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
     return src;
 }
 
-static inline u16 readU16LE(const u8* data) {
-    return (data[1] << 8) | data[0];
+static inline u16 makeU16(u16 low, u16 high) {
+    return low | (high << 8);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_802F9BE8(UnkStruct_802F9BE8* self, u8* src, s32 offset, u32 start, u32 size) {
-    u32 end = size == 0 ? getDataSize(src) : size;
+    u32 end;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x2000;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
     u8* data = expandData(self, src) + offset;
     u32 index = start / 2;
-
     for (u32 i = start; i < end; i += 2) {
-        self->unk_0x24[index] = readU16LE(&data[i]);
-        index++;
+        u8 low = data[i];
+        u8 high = data[i + 1];
+        u16 tile = low;
+        tile |= high << 8;
+        self->unk_0x24[index++] = tile;
     }
 }
 #pragma cplusplus reset

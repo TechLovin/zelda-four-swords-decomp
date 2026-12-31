@@ -3089,9 +3089,8 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
 }
 
 extern "C" J2DGXColorS10 fn_800B10D4(J2DMaterialFactory* factory, s32 idx, s32 no) {
-    GXColorS10 color = {0, 0, 0, 0};
-    J2DGXColorS10 defaultColor(color);
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    J2DGXColorS10 defaultColor = (GXColorS10){0, 0, 0, 0};
 
     if (initData->mTevColorIdx[no] != 0xFFFF) {
         return J2DGXColorS10(factory->mpTevColor[initData->mTevColorIdx[no]]);
@@ -3424,26 +3423,34 @@ extern "C" bool fn_800B2464(J2DPictureEx* self, JUTTexture* texture, u8 index, f
     return true;
 }
 
-extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index) {
-    if (self->mMaterial == 0) {
-        return false;
+s32 fn_800B283C(void *arg0, u8 arg1) {
+    s32 temp_r0;
+    u8 temp_r3_2;
+    void **temp_r3;
+    void **temp_r3_3;
+    void *temp_r5;
+
+    temp_r5 = M2C_FIELD(arg0, void **, 0x168);
+    if (temp_r5 == NULL) {
+        return 0;
     }
-    if (self->mMaterial->mTevBlock == 0) {
-        return false;
+    temp_r3 = M2C_FIELD(temp_r5, void ***, 0x70);
+    if (temp_r3 == NULL) {
+        return 0;
     }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    if (texGenNum >= 8 || index >= 8 || index > texGenNum) {
-        return false;
+    temp_r0 = M2C_FIELD(temp_r5, s32 *, 0x28);
+    if (((u8) temp_r0 >= 8U) || (arg1 >= 8U) || (arg1 > (u8) temp_r0)) {
+        return 0;
     }
-    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
-    if (maxStage <= 2 && texGenNum != 0) {
-        return false;
+    temp_r3_2 = M2C_FIELD(*temp_r3, u8 (**)(), 0x18)();
+    if ((temp_r3_2 <= 2U) && ((u8) temp_r0 != 0)) {
+        return 0;
     }
-    u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    if (maxStage == stageNum && texGenNum != 0) {
-        return false;
+    temp_r3_3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+    if ((temp_r3_2 == M2C_FIELD(*temp_r3_3, u8 (**)(void **), 0x58)(temp_r3_3)) && ((u8) temp_r0 != 0)) {
+        return 0;
     }
-    return true;
+    return 1;
 }
 
 extern "C" bool fn_800B2AE0(J2DPictureEx* self) {

@@ -73,6 +73,11 @@ extern void __DBExceptionDestination(void);
 extern void OSDumpContext(OSContext* context);
 extern void PPCHalt(void);
 
+// Dolphin SDK OSCache.c
+extern u32 PPCMfl2cr(void);
+extern void PPCMtl2cr(u32 newL2cr);
+extern void fn_800411C8(void* destAddr, void* srcAddr, u32 numBlocks); // LCStoreBlocks
+
 // Dolphin SDK OSAlloc.c (0x80040A58-0x80040C6C)
 #define ALIGNMENT 32
 #define HEADERSIZE 32
@@ -4586,13 +4591,13 @@ void fn_8005AD7C(void) {
 }
 
 void fn_8005B290(void) {
-    u8 i;
+    s32 i;
 
-    for (i = 0; i < 8; i++) {
-        if (__GXData->dirtyVAT & (1 << i)) {
-            GX_WRITE_CP_REG(i | 0x70, __GXData->vatA[i]);
-            GX_WRITE_CP_REG(i | 0x80, __GXData->vatB[i]);
-            GX_WRITE_CP_REG(i | 0x90, __GXData->vatC[i]);
+    for (i = 0; (u8)i < 8; i++) {
+        if (__GXData->dirtyVAT & (1 << (u8)i)) {
+            GX_WRITE_CP_REG((u8)i | 0x70, __GXData->vatA[i]);
+            GX_WRITE_CP_REG((u8)i | 0x80, __GXData->vatB[i]);
+            GX_WRITE_CP_REG((u8)i | 0x90, __GXData->vatC[i]);
         }
     }
     __GXData->dirtyVAT = 0;

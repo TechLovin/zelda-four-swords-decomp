@@ -609,6 +609,15 @@ void fn_8008EBCC(JUTPalette* self, u8 tlutName, u8 format, u8 transparency, u16 
     fn_8005DCC8(self->mTlutObj, self->mColorTable, self->mFormat, self->mNumColors);
 }
 
+BOOL fn_8008EC0C(JUTPalette* self) {
+    BOOL hasColors = self->mNumColors != 0;
+
+    if (hasColors) {
+        fn_8005DD00(self->mTlutObj, self->mTlutName);
+    }
+    return hasColors;
+}
+
 void fn_8008EC50(JUTProcBarTime* self) {
     self->mCost = 0;
     self->mMaxCost = 0;

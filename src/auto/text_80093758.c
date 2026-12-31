@@ -45,10 +45,17 @@ struct JSUPtrList;
 extern "C" {
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
 void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);     /* JSUPtrLink::~JSUPtrLink */
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);     /* JSUPtrList::~JSUPtrList */
 }
 
 struct JSUPtrLink {
     void init(void* object) { fn_80086E2C(this, object); }
+    void destroy() {
+        if (this != 0) {
+            fn_80086E44(this, 0);
+        }
+    }
 
     /* 0x00 */ void* mObject;
     /* 0x04 */ JSUPtrList* mList;
@@ -608,6 +615,23 @@ void fn_800948DC(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DPane* fn_800948E0(J2DPane* self) {
+    *(void**)self = lbl_80499590;
+    self->mPaneTree.init(self);
+    self->mTransform = 0;
+    self->mKind = 'PAN1';
+    self->mVisible = true;
+    self->mInfoTag = 0;
+    self->mUserInfoTag = 0;
+    self->mBounds.set(0.0f, 0.0f, 0.0f, 0.0f);
+    fn_80094A1C(self);
+    fn_80095218(self, 0);
+    self->calcMtx();
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800949A0(J2DPane* self) {
     if (self->mPaneTree.getParent() != 0) {
         self->makeMatrix(self->mTranslateX, self->mTranslateY);
@@ -659,16 +683,15 @@ extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
     fn_80094CC4(self, tag, bounds);
     return self;
 }
-
 #pragma cplusplus on
 extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
     if (self != 0) {
         *(void**)self = lbl_80499590;
-        JSUPaneTree* tree = self->mPaneTree.getFirstChild();
-        while (tree != self->mPaneTree.getEndChild()) {
-            JSUPaneTree* next = tree->getNextChild();
-            J2DPane* child = tree->getObject();
-            tree = next;
+        JSUPaneTreeIterator iter;
+        iter = self->mPaneTree.getFirstChild();
+        while (iter != self->mPaneTree.getEndChild()) {
+            J2DPane* child = iter.operator->();
+            ++iter;
             delete child;
         }
         self->mPaneTree.destroy();

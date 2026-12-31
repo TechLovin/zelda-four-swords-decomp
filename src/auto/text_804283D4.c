@@ -706,6 +706,33 @@ void fn_8042A2A4(s32 dstCoord, s32 func, s32 srcParam, u32 mtx) {
     fn_8005B6BC(dstCoord, func, srcParam, mtx, FALSE, GX_PTIDENTITY);
 }
 
+void fn_8042A2CC(void) {
+    M2C_UNK fn_8005B93C(M2C_UNK);
+    M2C_UNK fn_8005D3C8(M2C_UNK);
+    M2C_UNK fn_8005E9E0(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EDE8(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EE30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EF80(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005F11C(M2C_UNK);
+    M2C_UNK fn_8005F48C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005F538(M2C_UNK, M2C_UNK, M2C_UNK);
+    fn_8005F538(1, 7, 0);
+    fn_8005F48C(0, 1, 0, 0xF);
+    fn_8005B93C(1);
+    fn_8005D3C8(0);
+    fn_8005F11C(1);
+    fn_8005EF80(0, 0, 0, 0xFF);
+    fn_8005E9E0(0, 3);
+    fn_8005EDE8(0, 0, 0);
+    fn_8005EDE8(1, 0, 0);
+    fn_8005EDE8(2, 0, 0);
+    fn_8005EDE8(3, 0, 0);
+    fn_8005EE30(0, 0, 1, 2, 3);
+    fn_8005EE30(1, 0, 0, 0, 3);
+    fn_8005EE30(2, 1, 1, 1, 3);
+    fn_8005EE30(3, 2, 2, 2, 3);
+}
+
 void fn_8042A3E4(THPAudioDecode* self) {
     if (self->mThreadCreated) {
         OSCancelThread(&self->mThread);

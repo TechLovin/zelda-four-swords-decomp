@@ -1527,6 +1527,21 @@ typedef struct CommandOpenFileRequest {
     /* 0x0E */ u8 unk_0xE[0x32];
 } CommandOpenFileRequest; // size 0x40
 
+#define DSMSG_WriteFile 0xD0
+#define DSMSG_ReadFile 0xD1
+#define DS_ParameterError 0x2
+#define TRK_FILE_CHUNK_SIZE 0x800
+
+// Read / write request sent to the debugger; a write is followed by the data (names inferred)
+typedef struct CommandAccessFileRequest {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ u8 commandID;
+    /* 0x05 */ u8 unk_0x5[3];
+    /* 0x08 */ u32 handle;
+    /* 0x0C */ u16 dataLength;
+    /* 0x0E */ u8 unk_0xE[0x32];
+} CommandAccessFileRequest; // size 0x40
+
 u32 strlen(const char* str);
 
 // Debugger's answer to a file request, in TRKBuffer.data
@@ -1535,7 +1550,8 @@ typedef struct FileRequestReply {
     /* 0x08 */ u32 handle;
     /* 0x0C */ u32 unk_0xC;
     /* 0x10 */ u32 ioResult;
-    /* 0x14 */ u32 unk_0x14;
+    /* 0x14 */ u16 dataLength;
+    /* 0x16 */ u8 unk_0x16[0x2];
     /* 0x18 */ u32 position;
 } FileRequestReply;
 

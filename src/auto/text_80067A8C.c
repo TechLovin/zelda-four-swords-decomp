@@ -2862,6 +2862,19 @@ extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
     return TResource_getMessageText(resource, entry);
 }
 
+#pragma auto_inline off
+extern "C" void fn_80077C8C(TProcessor* self, u16 code, const void* data, u32 size) {
+    switch (code) {
+        case 4:
+            self->callText(self->getReference()->do_word(*(const u32*)data));
+            break;
+        case 5:
+            self->callText(fn_80077D5C(self, *(const u32*)data));
+            break;
+    }
+}
+#pragma auto_inline reset
+
 extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
     return fn_80077D7C(self, code);
 }

@@ -72,6 +72,15 @@ UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
 UnkEntry_8002E800* fn_8002E824(UnkTable_8002E800* self, u32 index);
 
+static inline void JASInstParam_init(JASInstParam* param, f32 volume, f32 pitch, void* const* oscs, u32 oscCount) {
+    param->unk_0x14 = 0;
+    param->mIsPercussion = FALSE;
+    param->mOscData = oscs;
+    param->mOscCount = oscCount;
+    param->mVolume = volume;
+    param->mPitch = pitch;
+}
+
 JASBasicInst* fn_8002E428(JASBasicInst* self) {
     self->vtable = lbl_804919BC;
     self->vtable = lbl_804919A8;
@@ -100,26 +109,34 @@ JASBasicInst* fn_8002E494(JASBasicInst* self, s16 flag) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" BOOL fn_8002E510(JASBasicInst* self, s32 key, s32 velocity, JASInstParam* param) {
+extern "C" BOOL fn_8002E510(const JASBasicInst* self, s32 key, s32 velocity, JASInstParam* param) {
+    void* const* oscs = self->mOscs;
+    f32 pitch;
+    f32 volume;
     JASInstEffect* effect;
+    UnkTable_8002E800* keymap;
     UnkTable_8002E800* keyRegion;
-    u32 i;
+
+    volume = self->unk_0x4;
+    pitch = self->unk_0x8;
+    effect = self->mEffects;
 
     param->unk_0x14 = 0;
     param->mIsPercussion = FALSE;
-    param->mVolume = self->unk_0x4;
-    param->mPitch = self->unk_0x8;
-    param->mOscData = self->mOscs;
+    param->mOscData = oscs;
     param->mOscCount = 2;
+    param->mVolume = volume;
+    param->mPitch = pitch;
 
-    for (effect = self->mEffects; effect != NULL; effect = effect->mNext) {
+    for (; effect != NULL; effect = effect->mNext) {
         effect->mObject->effect(key, velocity, param);
     }
 
+    keymap = self->mKeymap;
     keyRegion = 0;
-    for (i = 0; i < self->mKeymapCount; i++) {
-        if (key <= self->mKeymap[i].unk_0x0) {
-            keyRegion = &self->mKeymap[i];
+    for (u32 i = 0; i < self->mKeymapCount; i++) {
+        if (key <= keymap[i].unk_0x0) {
+            keyRegion = &keymap[i];
             break;
         }
     }
@@ -127,7 +144,7 @@ extern "C" BOOL fn_8002E510(JASBasicInst* self, s32 key, s32 velocity, JASInstPa
         return FALSE;
     }
 
-    for (i = 0; i < keyRegion->mCount; i++) {
+    for (u32 i = 0; i < keyRegion->mCount; i++) {
         UnkEntry_8002E800* veloRegion = fn_8002E824(keyRegion, i);
 
         if (velocity <= veloRegion->mMaxVelocity) {

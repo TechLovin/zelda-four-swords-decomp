@@ -47,10 +47,10 @@ void fn_80210990(UnkActor* self, s32 direction, UnkRect* rect) {
 }
 
 void fn_80210A30(UnkActor* self, UnkRect* rect) {
+    f32 right = lbl_8053FADC;
+    f32 bottom = lbl_8053FAD8;
     f32 scaleY = self->mScaleY;
     f32 scaleX = self->mScaleX;
-    f32 bottom = lbl_8053FAD8;
-    f32 right = lbl_8053FADC;
 
     rect->left = lbl_8053FAE0 * scaleX;
     rect->top = lbl_8053FAE4 * scaleY;

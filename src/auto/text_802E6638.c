@@ -45,3 +45,16 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->bottom = bottom;
 }
 
+void fn_802E6638(UnkActor* self) {
+    self->unk_0x234 = self->mParams & 0x7F;
+    self->mWidth = ((self->mParams >> 22) & 0x1F) + 1;
+    self->mHeight = ((self->mParams >> 17) & 0x1F) + 1;
+    self->unk_0x240 = (self->mParams >> 12) & 0x1F;
+    self->unk_0x250 = (self->mParams >> 7) & 0x1;
+    self->unk_0x248 = fn_802D6A9C()->unk_0x34;
+    UnkRect_set(&self->mRect, -(lbl_80541228 * self->mWidth), -(lbl_80541228 * self->mHeight),
+                lbl_80541228 * self->mWidth, lbl_80541228 * self->mHeight);
+    self->unk_0x094 = 0xFFFF;
+    self->unk_0x230 = 0;
+    self->unk_0x24C = -1;
+}

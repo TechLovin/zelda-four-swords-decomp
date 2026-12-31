@@ -5123,6 +5123,24 @@ s32 fn_800DEF90(s32 arg0) {
     return arg0 + 0x5C;
 }
 
+extern u8 lbl_8049B588[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_8049B5F4[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800DEF98(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049B588;
+        if (self != NULL) {
+            self->vtbl = lbl_8049B5F4;
+            if (self != NULL) {
+                self->vtbl = lbl_8049A5E4;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DF004(void) {
 
 }

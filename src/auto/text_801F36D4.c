@@ -31,7 +31,7 @@ typedef struct UnkStruct_801F36D4 {
 } UnkStruct_801F36D4;
 
 u8 fn_801F36D4(UnkStruct_801F36D4* self, s32 arg1) {
-    u8 result = FALSE;
+    BOOL result = FALSE;
 
     if (self->unk_0xCC == 0 && self->unk_0xC4 == 0) {
         self->unk_0xCC = 1;

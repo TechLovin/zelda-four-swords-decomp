@@ -1,5 +1,71 @@
 /* Functions from 0x80028D24 to 0x8002A504, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
+
+typedef struct JKRArchive JKRArchive;
+typedef struct OSMessageQueue OSMessageQueue;
+typedef void* OSMessage;
+
+#define OS_MESSAGE_BLOCK 1
+
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x00[0x18];
+} OSMutex; // size 0x18
+
+typedef struct SDIFileEntry {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ u32 dataSize;
+} SDIFileEntry;
+
+#define JASREPORT_LINE_SIZE 64
+
+/* JASReport's ring buffer of lines. */
+extern OSMutex lbl_804B2500;                      // sMutex
+extern char (*lbl_8053A2D0)[JASREPORT_LINE_SIZE]; // sBuffer
+extern s32 lbl_8053A2D4;                          // sLineMax
+extern s32 lbl_8053A2D8;                          // sLineCount
+extern s32 lbl_8053A2DC;                          // sWritePosition
+
+s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);      // OSSendMessage
+void fn_80043568(OSMutex* mutex);                                          // OSLockMutex
+void fn_80043644(OSMutex* mutex);                                          // OSUnlockMutex
+s32 fn_8006B4E8(char* buffer, u32 size, const char* format, va_list args); // vsnprintf
+SDIFileEntry* fn_8007C674(const JKRArchive* self, u16 id);                 // JKRArchive::findIdResource
+u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id);   // JKRArchive::readResource
+void* fn_800282C0(void);                                                   // JASDvd::getThreadPointer
+s32 fn_80029300(void* thread, void* callback, const void* msg, u32 size);  // JASTaskThread::sendCmdMsg
+
+typedef void (*LoadResCallback)(void* arg);
+
+#pragma cplusplus on
+/* Scoped OSMutex lock. */
+class JASMutexLock {
+public:
+    JASMutexLock(OSMutex* mutex) {
+        mMutex = mutex;
+        fn_80043568(mMutex);
+    }
+    ~JASMutexLock() { fn_80043644(mMutex); }
+
+private:
+    /* 0x00 */ OSMutex* mMutex;
+};
+
+/* Argument of JASResArcLoader's load callback. */
+struct TLoadResInfo {
+    TLoadResInfo(JKRArchive* archive, u16 id, void* buffer, u32 bufferSize)
+        : mArchive(archive), mID(id), mBuffer(buffer), mBufferSize(bufferSize), mCallback(0), mCallbackArg(0),
+          mMessageQueue(0) {}
+
+    /* 0x00 */ JKRArchive* mArchive;
+    /* 0x04 */ u16 mID;
+    /* 0x08 */ void* mBuffer;
+    /* 0x0C */ u32 mBufferSize;
+    /* 0x10 */ LoadResCallback mCallback;
+    /* 0x14 */ void* mCallbackArg;
+    /* 0x18 */ OSMessageQueue* mMessageQueue;
+}; // size 0x1C
+#pragma cplusplus reset
 
 typedef s64 OSTime;
 typedef struct OSThread OSThread;

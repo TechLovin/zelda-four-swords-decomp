@@ -2163,6 +2163,56 @@ void fn_80078AA8(void) {
 }
 
 extern u8 lbl_80498B10[];
+
+#pragma cplusplus on
+/* TRenderingProcessor: tags 0xF7-0xFC are ignored */
+extern "C" void fn_80078AAC(TProcessor* self, u32 tag, const void* data, u32 size) {
+    switch ((u8)(tag >> 16)) {
+        case 0xF7:
+        case 0xF8:
+        case 0xF9:
+        case 0xFA:
+        case 0xFB:
+        case 0xFC:
+            break;
+        default:
+            fn_800779FC(self, tag, data, size);
+            break;
+    }
+}
+
+/* TRenderingProcessor: do_systemTagCode */
+extern "C" void fn_80078AE0(TProcessor* self, u16 code, const void* data, u32 size) {
+    switch (code) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 6:
+            break;
+        default:
+            fn_80077C8C(self, code, data, size);
+            break;
+    }
+}
+
+/* TControl's constructor */
+extern "C" TControl* fn_80078B20(TControl* self) {
+    self->vtable = lbl_80498B10;
+    self->mSequenceProcessor = 0;
+    self->mRenderingProcessor = 0;
+    self->mMessageCode = 0xFFFF;
+    self->mMessageIndex = 0xFFFF;
+    self->unk_0x10 = NULL;
+    self->unk_0x14 = NULL;
+    self->unk_0x18 = NULL;
+    self->unk_0x1C = NULL;
+    self->unk_0x20 = NULL;
+    self->unk_0x24 = NULL;
+    return self;
+}
+#pragma cplusplus reset
+
 void* fn_80078B64(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_80498B10;
@@ -2172,6 +2222,23 @@ void* fn_80078B64(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+/* TControl::reset */
+extern "C" void fn_80078BAC(TControl* self) {
+    self->unk_0x14 = NULL;
+    self->unk_0x18 = NULL;
+    self->unk_0x1C = NULL;
+    self->unk_0x20 = NULL;
+    self->unk_0x24 = NULL;
+    if (self->mSequenceProcessor != NULL) {
+        fn_800778DC(self->mSequenceProcessor);
+    }
+    if (self->mRenderingProcessor != NULL) {
+        fn_800778DC(self->mRenderingProcessor);
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_80079034(void) {
     return 1;

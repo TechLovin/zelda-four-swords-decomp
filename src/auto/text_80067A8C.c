@@ -424,6 +424,38 @@ void* fn_80087868(void* self, s16 shouldDelete); /* ~TNodeLinkList */
 void* fn_80084370(u32 size);    /* operator new */
 void dtor_80084580(void* ptr);  /* operator delete */
 
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+} OSMessageQueue; // size 0x20
+
+typedef struct JKRAMCommand JKRAMCommand;
+
+/* message to JKRAram's thread */
+typedef struct JKRAramCommand {
+    /* 0x0 */ s32 mType; /* 1: start a DMA */
+    /* 0x4 */ JKRAMCommand* mCommand;
+} JKRAramCommand;
+
+extern u8 lbl_80498B80[];           /* JKRAram's vtable */
+extern OSMessage lbl_80498B50[4];   /* JKRAram::sMessageBuffer */
+extern OSMessageQueue lbl_80498B60; /* JKRAram::sMessageQueue */
+
+/* state of JKRDecompressFromAramToMainRam */
+extern u8* lbl_8053A7A4; /* szpBuf */
+extern u8* lbl_8053A7A8; /* szpEnd */
+extern u32 lbl_8053A7B8; /* srcOffset */
+extern u32 lbl_8053A7BC; /* transLeft */
+extern u8* lbl_8053A7C0; /* srcLimit */
+extern u32 lbl_8053A7C4; /* srcAddress */
+
+void* fn_80085674(void* self, s16 shouldDelete);                       /* ~JKRThread */
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count); /* OSInitMessageQueue */
+s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSReceiveMessage */
+BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); /* JKRAramPiece::orderSync */
+void fn_8007B418(JKRAMCommand* command);                               /* JKRAramPiece::startDMA */
+
 /* MSL's FILE (member names after MSL's) */
 typedef void* __file_handle;
 typedef s32 (*__pos_proc)(__file_handle file, u32* position, s32 mode, void* ref_con);

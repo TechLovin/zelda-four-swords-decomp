@@ -194,6 +194,23 @@ static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, const JAISe
     return result;
 }
 
+static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, u32 addr, u32 size) {
+    bool found = false;
+    s32 result;
+
+    for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
+        if (intersectsLink(addr, size, link)) {
+            fn_80025784(&((JAISe*)link->mObject)->mSound);
+            found = true;
+        }
+    }
+    result = 2;
+    if (found) {
+        result = 1;
+    }
+    return result;
+}
+
 /* JAISeqMgr::isUsingSeqData */
 bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
     u32 size = region.mSize;

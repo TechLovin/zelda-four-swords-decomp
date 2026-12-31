@@ -25,16 +25,17 @@ extern const f32 lbl_8053CE0C; /* -1.0f */
 void fn_8010F668(Mtx dst, const Vec3f* axis, f32 angle); /* rotation around an axis */
 void fn_800EF0A4(const Mtx src, Mtx dst);
 
-static inline void setTrans(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
+/* rotation around the axis (x, y, z), without translation */
+static inline void makeRotate(Mtx mtx, f32 x, f32 y, f32 z, f32 angle) {
+    Vec3f axis;
 
-static inline void setVec3f(Vec3f* vec, f32 x, f32 y, f32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
+    mtx[0][3] = lbl_8053CE00;
+    mtx[1][3] = lbl_8053CE00;
+    mtx[2][3] = lbl_8053CE00;
+    axis.x = x;
+    axis.y = y;
+    axis.z = z;
+    fn_8010F668(mtx, &axis, angle);
 }
 
 u8 fn_8013CAA4(UnkStruct_8013CAA4* self, f32 angle) {
@@ -44,10 +45,8 @@ u8 fn_8013CAA4(UnkStruct_8013CAA4* self, f32 angle) {
         Mtx mtx;
         Vec3f axis;
 
-        mtx[0][3] = lbl_8053CE00;
-        mtx[1][3] = lbl_8053CE00;
-        mtx[2][3] = lbl_8053CE00;
         setVec3f(&axis, lbl_8053CE00, lbl_8053CE04, lbl_8053CE04);
+        setTrans(mtx, lbl_8053CE00, lbl_8053CE00, lbl_8053CE00);
         fn_8010F668(mtx, &axis, angle + lbl_8053CE08);
         mtx[0][0] *= lbl_8053CE0C;
         mtx[0][1] *= lbl_8053CE0C;

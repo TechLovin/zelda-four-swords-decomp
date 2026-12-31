@@ -53,12 +53,9 @@ static inline UnkEntry_8050EC80* getCurrentEntry(void) {
 }
 
 static inline void addToSaveData(s32 amount) {
-    UnkEntry_8050EC80* entry;
-
     getCurrentEntry()->unk_0x18 += amount;
-    entry = getCurrentEntry();
-    if (entry->unk_0x18 < 0) {
-        entry->unk_0x18 = 0;
+    if (getCurrentEntry()->unk_0x18 < 0) {
+        getCurrentEntry()->unk_0x18 = 0;
     }
 }
 

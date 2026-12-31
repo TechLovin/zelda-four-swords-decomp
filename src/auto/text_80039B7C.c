@@ -38,7 +38,28 @@ extern volatile s32 lbl_8053A3A0; // cleared by the DSP callback fn_80039BE0
 extern s16 lbl_80539BE0;
 
 u16 fn_8002D574(u32 index);
-s32 fn_80039E20(u32* commands, u32 count, void (*callback)(void));
+
+/* Queue of commands sent to the DSP and waiting for its reply. */
+typedef void (*DspTaskCallback)(u16 index);
+
+typedef struct DspTaskWork {
+    /* 0x00 */ u16 command;
+    /* 0x04 */ DspTaskCallback callback;
+} DspTaskWork; // size 0x8
+
+extern DspTaskWork lbl_804B4A00[16];
+extern u32 lbl_8053A3A8; // read index
+extern u32 lbl_8053A3AC; // write index
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+u32 fn_80051CB4(void);      // DSPCheckMailToDSP
+void fn_80051CEC(u32 mail); // DSPSendMailToDSP
+void fn_80051D00(void);     // DSPAssertInt
+
+BOOL fn_8003A4E0(void);
+s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback);
+s32 fn_80039F60(u32 command, DspTaskCallback callback);
 
 extern const f32 lbl_8053B290;
 void fn_80039B80(u32 index) {
@@ -49,7 +70,7 @@ void fn_80039B80(u32 index) {
     fn_80039E20(commands, 0, NULL);
 }
 
-void fn_80039BE0(void) {
+void fn_80039BE0(u16 index) {
     lbl_8053A3A0 = 0;
 }
 

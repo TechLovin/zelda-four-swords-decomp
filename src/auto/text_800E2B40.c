@@ -676,6 +676,23 @@ void fn_800E4778(J3DShapeTable* self, J3DDrawMtxData* drawMtxData, J3DVertexData
         fn_800BD2CC(shape);
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_800E47DC(J3DShapeTable* self) {
+    u16 shapeNum = self->mShapeNum;
+    u16 i;
+    u16 j;
+
+    for (i = 0; i < shapeNum; i++) {
+        for (j = 0; j < i; j++) {
+            if (fn_800BCEE4(self->mShapeNodePointer[i], self->mShapeNodePointer[j])) {
+                self->mShapeNodePointer[i]->mVcdVatCmd = self->mShapeNodePointer[j]->mVcdVatCmd;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset

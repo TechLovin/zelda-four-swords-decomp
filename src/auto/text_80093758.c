@@ -383,6 +383,9 @@ public:
 
     void setColor(struct TColor color);
     void line(TVec2 start, TVec2 end);
+    void moveTo(f32 x, f32 y) { moveTo(TVec2(x, y)); }
+    void moveTo(TVec2 pos) { mPrevPos.set(pos); }
+    void lineTo(f32 x, f32 y);
 
     /* 0x04 */ TBox2 mBounds;
     /* 0x14 */ TBox2 mScissorBounds;
@@ -726,25 +729,21 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-extern "C" void fn_800946C0(J2DGrafContext* self, const TBox2& box) {
+extern "C" void fn_800946C0(J2DGrafContext* __restrict self, const TBox2& __restrict box) {
     fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
     fn_8005FDF4(self->mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0xB0, 0, 5);    /* GX_LINESTRIP */
-    f32 x0 = box.i.x;
-    f32 y0 = box.i.y;
     f32 z = 0.0f;
-    f32 x1 = box.f.x;
-    f32 y1 = box.f.y;
-    GXPosition3f32(x0, y0, z);
+    GXPosition3f32(box.i.x, box.i.y, z);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(x1, y0, z);
+    GXPosition3f32(box.f.x, box.i.y, z);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(x1, y1, z);
+    GXPosition3f32(box.f.x, box.f.y, z);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(x0, y1, z);
+    GXPosition3f32(box.i.x, box.f.y, z);
     GXColor1u32(self->mColorBR);
-    GXPosition3f32(x0, y0, z);
+    GXPosition3f32(box.i.x, box.i.y, z);
     GXColor1u32(self->mColorTL);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }

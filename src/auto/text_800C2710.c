@@ -1258,10 +1258,14 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 }
 
 /* J3DAnmColor::J3DAnmColor */
-static inline J3DAnmColor* J3DAnmColor_ct(void* anm) {
-    J3DAnmColor* self = anm;
+static inline J3DAnmBase* J3DAnmBase_construct(J3DAnmBase* self) {
+    J3DAnmBase_ct(self);
+    return self;
+}
 
-    J3DAnmBase_ct(&self->base);
+static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* anm) {
+    J3DAnmColor* self = (J3DAnmColor*)J3DAnmBase_construct(&anm->base);
+
     self->base.vtable = lbl_8049A930;
     self->unk_0x0C = 0;
     self->unk_0x0E = 0;
@@ -1443,17 +1447,18 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
-J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
+#pragma cplusplus on
+extern "C" J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
     J3DAnmColor_ct(self);
     self->base.vtable = lbl_8049A91C;
-    self->mColorR = NULL;
-    self->mColorG = NULL;
-    self->mColorB = NULL;
-    self->mColorA = NULL;
-    self->mAnmTable = NULL;
+    self->mColorR = 0;
+    self->mColorG = 0;
+    self->mColorB = 0;
+    self->mColorA = 0;
+    self->mAnmTable = 0;
     return self;
 }
-
+#pragma cplusplus reset
 J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A930;

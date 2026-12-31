@@ -930,7 +930,8 @@ static inline u8 JPABaseShape_getAlphaRef1(const JPABaseShape* self) {
 }
 
 static inline const s32* JPABaseShape_getTevColorArg(const JPABaseShape* self) {
-    return lbl_8049BFE4[(self->mData->mFlags >> 15) & 7];
+    u32 idx = JPABaseShape_getTevColorArgIdx(self);
+    return lbl_8049BFE4[idx];
 }
 
 static inline const s32* JPABaseShape_getTevAlphaArg(const JPABaseShape* self) {

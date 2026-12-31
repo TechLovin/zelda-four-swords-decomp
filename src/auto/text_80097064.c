@@ -1175,11 +1175,6 @@ struct J2DPrint {
 extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
                             JUTColor black, JUTColor white, bool useFontLeading);
 
-static inline void J2DPrint_initiate(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
-                                     JUTColor gradColor, JUTColor black, JUTColor white, bool useFontLeading) {
-    fn_8009AC68(self, font, charSpacing, lineSpacing, charColor, gradColor, black, white, useFontLeading);
-}
-
 /* J2DPrint::J2DPrint(JUTFont*, f32, f32) */
 extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing) {
     self->vtable = lbl_804997D8;
@@ -1189,8 +1184,8 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
     self->mWhite.set(0xFFFFFFFF);
     self->mCharColor.set(0xFFFFFFFF);
     self->mGradColor.set(0xFFFFFFFF);
-    J2DPrint_initiate(self, font, charSpacing, lineSpacing, JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0),
-                      JUTColor(0xFFFFFFFF), false);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0),
+                JUTColor(0xFFFFFFFF), false);
     return self;
 }
 #pragma cplusplus reset

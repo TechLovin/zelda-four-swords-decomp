@@ -165,6 +165,16 @@ static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& 
     return true;
 }
 
+static inline bool intersectsRange(u32 addr, u32 size, const JAISeqData& seqData) {
+    if (addr + size < seqData.mAddr) {
+        return false;
+    }
+    if (seqData.mAddr + seqData.mSize < addr) {
+        return false;
+    }
+    return true;
+}
+
 static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
     if (addr + size < ((JAISeq*)link->mObject)->mSeqData.mAddr) {
         return false;
@@ -262,6 +272,22 @@ extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
     }
     return seq;
 }
+
+extern "C" s32 fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle) {
+    JAISeq* seq = (JAISeq*)newSeq->mLink.mObject;
+    if (seq != 0) {
+        if (seq->mSound.mState != 6) {
+            fn_80086F58(&self->mSeqList, newSeq != 0 ? &newSeq->mLink : 0);
+            if (handle != 0) {
+                fn_80025490(&seq->mSound, handle);
+            }
+            return 1;
+        }
+        JAISeq_delete(seq);
+    }
+    return 0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 JAISeqMgr* fn_800252D4(JAISeqMgr* self, s16 flag) {

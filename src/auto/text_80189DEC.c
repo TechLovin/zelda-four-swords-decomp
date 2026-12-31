@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
 
 void fn_8018A588(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x108) = arg1;
@@ -24,6 +30,12 @@ void fn_8018A5A8(void *arg0, s16 arg1) {
 
 u8 fn_8018A5B0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x11C);
+}
+
+void fn_8018A5B8(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
 }
 
 void fn_8018A5C8(void *arg0, s8 arg1) {

@@ -1313,6 +1313,10 @@ u8 fn_800AE7B4(J2DTevBlock4* self, u32 index) {
     return self->mTevKColorSel[index];
 }
 
+void fn_800AE7C0(J2DTevBlock4* self, u32 index, u8 sel) {
+    self->mTevKAlphaSel[index] = sel;
+}
+
 void fn_800AE7D8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x3E) = arg1;
 }

@@ -381,9 +381,10 @@ u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
 }
 
 s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags) {
-    s32 size = 0;
+    s32 size;
 
     flags |= block->mFlags;
+    size = 0;
     switch (flags & 0xF) {
     case 0:
         size = 4;
@@ -662,6 +663,21 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+void fn_800E4778(J3DShapeTable* self, J3DDrawMtxData* drawMtxData, J3DVertexData* vertexData) {
+    u16 shapeNum = self->mShapeNum;
+    u16 i;
+
+    for (i = 0; i < shapeNum; i++) {
+        J3DShape* shape = self->mShapeNodePointer[i];
+        shape->mDrawMtxData = drawMtxData;
+        shape->mVertexData = vertexData;
+        fn_800BD2CC(shape);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 void fn_800E4870(J3DTexMtxInfo* __restrict dst, const J3DTexMtxInfo* __restrict src) {

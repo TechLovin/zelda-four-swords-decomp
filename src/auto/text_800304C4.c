@@ -3,8 +3,42 @@
 
 typedef struct JKRHeap JKRHeap;
 
+/* JSystem's JASOscillator::Data */
+typedef struct JASOscillatorData {
+    /* 0x00 */ s32 mTarget;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ const void* unk_0x08;
+    /* 0x0C */ const void* unk_0x0C;
+    /* 0x10 */ f32 mScale;
+    /* 0x14 */ f32 unk_0x14;
+} JASOscillatorData; /* size 0x18 */
+
+/* JSystem's JASInstParam */
+typedef struct JASInstParam {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ u32 mWaveId;
+    /* 0x1C */ JASOscillatorData** mOscData;
+    /* 0x20 */ u32 mOscCount;
+    /* 0x24 */ u8 mIsPercussion;
+    /* 0x26 */ u16 mDirectRelease;
+} JASInstParam; /* size 0x28 */
+
+#pragma cplusplus on
+/* This only declares the virtual function, to call it. */
+class JASInstEffectVirtual {
+public:
+    /* 0x08 */ virtual void effect(int key, int velocity, JASInstParam* param);
+};
+#pragma cplusplus reset
+
 typedef struct JASInstEffect {
     /* 0x0 */ struct JASInstEffect* mNext;
+    /* 0x4 */ struct JASInstEffectVirtual* mObject;
 } JASInstEffect;
 
 typedef struct JASVeloRegion {

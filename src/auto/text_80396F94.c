@@ -15,3 +15,9 @@ void fn_80078C0C(void*);
 void fn_80396884(UnkStruct_80396F94*);
 void fn_80395BE8(UnkStruct_80396F94*);
 
+void fn_80396F94(UnkStruct_80396F94* self) {
+    fn_80078C0C(self->unk_0x8);
+    fn_80396884(self);
+    fn_80395BE8(self);
+    self->unk_0x3B0 = 1;
+}

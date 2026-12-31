@@ -131,6 +131,18 @@ JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     return heap;
 }
 
+void fn_800815B8(JKRExpHeap* self) {
+    if (!self->unk_0x6E) {
+        JKRHeap* parent = self->mChildTree.mList->mObject;
+        if (parent != NULL) {
+            self->vtable->dtor(self, -1);
+            fn_800838F4(self, parent);
+        }
+    } else {
+        self->vtable->dtor(self, -1);
+    }
+}
+
 void fn_80081F48(void) {
 
 }
@@ -152,5 +164,15 @@ u32 fn_80082F30(void) {
 
 u8 fn_80082F3C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x6D);
+}
+
+void* fn_80082F44(StreamBuffer* self, s16 flag) {
+    if (self != NULL) {
+        self->vtbl = &lbl_80498E38;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 

@@ -1,2 +1,8 @@
 /* Functions from 0x801300B4 to 0x801300EC, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkSingleton {
+    /* 0x0 */ s32 mEntries[1];
+    /* 0x4 */ s32 mCount;
+} UnkSingleton;
+

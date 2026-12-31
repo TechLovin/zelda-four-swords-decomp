@@ -905,6 +905,40 @@ extern "C" J2DPane* fn_800961C8(J2DPane* self, u64 tag) {
     return 0;
 }
 
+/* J2DPane::searchUserInfo */
+extern "C" J2DPane* fn_80096278(J2DPane* self, u64 tag) {
+    if (tag == self->mUserInfoTag) {
+        return self;
+    }
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        J2DPane* pane = iter->searchUserInfo(tag);
+        if (pane != 0) {
+            return pane;
+        }
+    }
+    return 0;
+}
+
+/* J2DPane::isUsed(const ResTIMG*) */
+extern "C" bool fn_80096328(J2DPane* self, const ResTIMG* img) {
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        if (iter->isUsed(img)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* J2DPane::isUsed(const ResFONT*) */
+extern "C" bool fn_800963B0(J2DPane* self, const ResFONT* font) {
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        if (iter->isUsed(font)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {
     self->mCullMode = cullMode;
     for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {

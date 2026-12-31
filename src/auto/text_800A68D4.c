@@ -1329,6 +1329,13 @@ JUTTexture* fn_800AE648(J2DTevBlock8* self, u32 index) {
     return self->mTexture[index];
 }
 
+JUTPalette* fn_800AE668(J2DTevBlock8* self, u32 index) {
+    if (index >= 8) {
+        return NULL;
+    }
+    return self->mPalette[index];
+}
+
 s32 fn_800AE688(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x11C);
 }

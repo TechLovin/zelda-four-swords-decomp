@@ -168,6 +168,38 @@ extern "C" s32 fn_801F7884(UnkManager_801F75B4* self, u32 type, s32 arg2) {
     return -1;
 }
 
+extern "C" s32 lbl_8053A168; /* index of the last actor found, -1 if none */
+extern "C" s32 fn_801F78F4(UnkManager_801F75B4* self, u32 type, s32 prevId) {
+    s32 start = 0;
+    UnkActor_801F75B4* actor;
+    s32 i;
+
+    if (prevId >= 0) {
+        if (lbl_8053A168 >= 0 && (actor = self->mActors[lbl_8053A168]) != NULL && actor->unk_0x11C &&
+            prevId == actor->unk_0x198) {
+            start = lbl_8053A168 + 1;
+        } else {
+            for (i = 0; i < self->mCount; i++) {
+                actor = self->mActors[i];
+                if (actor != NULL && actor->unk_0x11C && prevId == actor->unk_0x198) {
+                    start = i + 1;
+                    break;
+                }
+            }
+        }
+    }
+
+    for (i = start; i < self->mCount; i++) {
+        actor = self->mActors[i];
+        if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
+            lbl_8053A168 = i;
+            return self->mActors[i]->unk_0x198;
+        }
+    }
+    lbl_8053A168 = -1;
+    return -1;
+}
+
 extern "C" s32 fn_801F7A08(UnkManager_801F75B4* self, u32 type) {
     UnkActor_801F75B4* actor;
     s32 i;

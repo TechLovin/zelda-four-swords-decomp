@@ -336,15 +336,18 @@ extern "C" void fn_8008CD0C(JUTFont* __restrict self, JUTColor color1, JUTColor 
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, const char* string, u32 length,
                            bool flag) {
     f32 startX = x;
 
     for (; length > 0; length--, string++) {
-        int chr = *(u8*)string;
-        if (self->isLeadByte(chr)) {
+        u8 c = *string;
+        int chr = c;
+        if (self->isLeadByte(c)) {
             string++;
-            chr = (chr << 8) | *(u8*)string;
+            chr <<= 8;
+            chr |= *(u8*)string;
             length--;
         }
         x += self->drawChar_scale(x, y, width, height, chr, flag);
@@ -352,6 +355,7 @@ extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, c
     }
     return x - startX;
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset

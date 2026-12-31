@@ -5255,6 +5255,24 @@ struct J3DGXColor* fn_800DF26C(J3DColorBlockAmbientOn* block, u32 idx) {
     return &block->mAmbColor[idx];
 }
 
+extern u8 lbl_8049B6E8[]; /* JSURandomInputStream's vtable */
+extern u8 lbl_8049BA0C[]; /* JSUInputStream's vtable */
+JSUIosBase* fn_800DF280(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049B6E8;
+        if (self != NULL) {
+            self->vtbl = lbl_8049BA0C;
+            if (self != NULL) {
+                self->vtbl = lbl_8049A650;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

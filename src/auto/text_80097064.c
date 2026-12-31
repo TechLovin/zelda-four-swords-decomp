@@ -506,6 +506,10 @@ s32 fn_8009F4D0(void) {
     return 0x13;
 }
 
+s32 fn_8009F4D8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x100);
+}
+
 s32 fn_8009F590(void) {
     return 0;
 }

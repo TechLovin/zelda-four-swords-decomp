@@ -43,7 +43,7 @@ extern const f32 lbl_8053C0B8; /* 0.0f */
 extern const f32 lbl_8053C0BC; /* 32.0f */
 extern const f32 lbl_8053C0C0; /* 3.0f */
 
-f32 fn_80047090(const Vec3f* vec); /* PSVECMag */
+extern "C" f32 fn_80047090(const Vec3f* vec); /* PSVECMag */
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;

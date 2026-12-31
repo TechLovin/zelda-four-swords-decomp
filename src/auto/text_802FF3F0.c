@@ -126,12 +126,9 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
 
 void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
     if (self->useScissor && self->scissor.f.x != 0) {
-        lbl_8053AB10->unk_0x24->setScissor(self->scissor);
+        getView()->setScissor(self->scissor);
     } else {
-        UnkView_802FF3F0* view = lbl_8053AB10->unk_0x24;
-        JUTVideo* video = lbl_8053A980;
-
-        view->setScissor(TBox2(0, 0, getFbWidth(video), getEfbHeight(video)));
+        getView()->setScissor(TBox2(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980)));
     }
 
     fn_802FC80C(self);

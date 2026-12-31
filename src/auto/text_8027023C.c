@@ -1,2 +1,6 @@
 /* Functions from 0x8027023C to 0x80270360, found by decomp-toolkit. */
 #include "common.h"
+
+s32 fn_80270310(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xC70);
+}

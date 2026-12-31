@@ -1509,6 +1509,10 @@ void fn_800DF150(J3DColorBlockLightOn* block, u32 idx, struct J3DLightObj* light
     block->mLight[idx] = light;
 }
 
+struct J3DLightObj* fn_800DF160(J3DColorBlockLightOn* block, u32 idx) {
+    return block->mLight[idx];
+}
+
 void fn_800DF170(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x40) = arg1;
 }

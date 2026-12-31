@@ -117,6 +117,17 @@ void fn_8037B70C(UnkStruct_8037B374* self) {
     }
 }
 
+extern u8 lbl_8053A1D0[4];
+extern u8 lbl_8053A1D4[4];
+void fn_8037B744(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x23C++;
+        arg0->unk_0x23C &= 3;
+        arg0->unk_0x234 = lbl_8053A1D0[arg0->unk_0x23C];
+        arg0->unk_0x238 = lbl_8053A1D4[arg0->unk_0x23C];
+    }
+}
+
 void fn_8037B7EC(UnkStruct_802AC09C* arg0) {
     arg0->unk_0x238 = 0;
 }

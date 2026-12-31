@@ -10,3 +10,11 @@ typedef struct UnkStruct_801831A8 {
     s32 unk_0x254;
     s32 unk_0x258;
 } UnkStruct_801831A8;
+
+void fn_801831A8(UnkStruct_801831A8* self) {
+    if (self->unk_0x258 == 0 && self->unk_0x230 != 5) {
+        self->unk_0xB0 = 0x11101;
+        self->unk_0x254 = 6;
+        self->unk_0x230 = 4;
+    }
+}

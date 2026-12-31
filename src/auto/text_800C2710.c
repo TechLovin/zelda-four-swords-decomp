@@ -2155,7 +2155,7 @@ typedef struct J3DMtxBuffer {
     void setScaleFlag(int idx, u8 flag) { mpScaleFlagArr[idx] = flag; }
 
     /* 0x00 */ void* mJointTree;
-    /* 0x04 */ u8* mpScaleFlagArr;
+    /* 0x04 */ u8* __restrict mpScaleFlagArr;
     /* 0x08 */ u8* mpEvlpScaleFlagArr;
     /* 0x0C */ Mtx* mpAnmMtx;
     /* 0x10 */ Mtx* mpWeightEvlpMtx;

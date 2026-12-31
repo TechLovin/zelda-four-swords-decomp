@@ -50,6 +50,15 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
+static inline void UnkPlayer_setPos(UnkPlayer* self, const Vec3f* pos) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
+
+    Vec3f_set(&self->mPos, x, y, z);
+    Vec3f_set(&self->unk_0x2C, x, y, z);
+}
+
 static inline void setPlayerPos(UnkPlayer* player, f32 x, f32 y, f32 z) {
     Vec3f_set(&player->mPos, x, y, z);
     Vec3f_set(&player->unk_0x2C, x, y, z);

@@ -5,12 +5,10 @@
 #pragma exceptions on
 
 /* A layout pane and its movement (see fn_80402940). */
-typedef struct UnkPaneMove UnkPaneMove;
-
-typedef struct UnkBounds_8043CF40 {
+typedef struct UnkPaneMove {
     /* 0x0 */ u8 unk_0x0[0xC];
     /* 0xC */ f32 unk_0xC;
-} UnkBounds_8043CF40;
+} UnkPaneMove;
 
 typedef struct UnkStruct_8043CF40 {
     /* 0x000 */ u8 unk_0x0[0x40];

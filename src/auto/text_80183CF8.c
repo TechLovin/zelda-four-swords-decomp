@@ -1,3 +1,68 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox; // size 0x10
+
+typedef struct {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} GXColor; // size 0x4
+
+typedef union {
+    GXColor color;
+    u32 value;
+} UnkColor;
+
+typedef struct UnkScene {
+    /* 0x00000 */ u8 unk_0x00000[0x131F2];
+    /* 0x131F2 */ u8 unk_0x131F2;
+} UnkScene;
+
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x000[0x3C];
+    /* 0x03C */ Vec3f unk_0x03C;
+    /* 0x048 */ u8 unk_0x048[0x18];
+    /* 0x060 */ UnkBox unk_0x060;
+    /* 0x070 */ u8 unk_0x070[0x10];
+    /* 0x080 */ UnkBox unk_0x080;
+    /* 0x090 */ u32 unk_0x090;
+    /* 0x094 */ u8 unk_0x094[0x101];
+    /* 0x195 */ u8 unk_0x195;
+    /* 0x196 */ u8 unk_0x196[0x9A];
+    /* 0x230 */ s32 unk_0x230;
+    /* 0x234 */ UnkColor unk_0x234;
+    /* 0x238 */ u8 unk_0x238;
+    /* 0x239 */ u8 unk_0x239;
+    /* 0x23A */ u8 unk_0x23A;
+    /* 0x23C */ s32 unk_0x23C[3];
+    /* 0x248 */ s32 unk_0x248[3];
+    /* 0x254 */ s32 unk_0x254;
+    /* 0x258 */ s32 unk_0x258;
+    /* 0x25C */ s32 unk_0x25C;
+    /* 0x260 */ s16 unk_0x260;
+    /* 0x264 */ Vec3f unk_0x264;
+    /* 0x270 */ s32 unk_0x270;
+} UnkActor;
+
+extern const f32 lbl_8053DEE4; /* 0.0f */
+extern const f32 lbl_8053DEF8;
+extern const f32 lbl_8053DEFC;
+
+void fn_8018330C(GXColor* color);
+UnkScene* fn_802D6A9C(void);

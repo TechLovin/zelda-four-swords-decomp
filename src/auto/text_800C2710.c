@@ -2071,7 +2071,6 @@ extern "C" void fn_800C8B14(J3DJoint* self) {
     Vec3f max = lbl_8046357C;
     self->mMax = max;
 }
-#pragma cplusplus reset
 
 #pragma auto_inline reset
 #pragma cplusplus reset

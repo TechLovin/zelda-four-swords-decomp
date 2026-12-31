@@ -30,3 +30,7 @@ s32 fn_803A309C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3BC);
 }
 
+s32 fn_803A30BC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x160);
+}
+

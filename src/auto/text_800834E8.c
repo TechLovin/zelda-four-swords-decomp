@@ -618,6 +618,10 @@ void fn_800890B0(const char* fmt, ...);               /* JUTWarningConsole_f */
 
 extern u8 lbl_80498F48[];     /* JKRSolidHeap's vtable */
 extern JKRHeap* lbl_8053A8B0; /* sRootHeap */
+extern void (*lbl_8053A8B4)(void* heap, u32 size, int alignment); /* mErrorHandler */
+
+void* fn_80084FD0(JKRSolidHeap* self, u32 size, int alignment);
+void fn_800850A0(JKRSolidHeap* self, void* ptr);
 
 void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
 s32 fn_800839E4(JKRHeap* heap, void* ptr, u32 size);                                /* JKRHeap::resize */

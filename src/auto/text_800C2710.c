@@ -745,7 +745,89 @@ extern J3DJoint* lbl_8053A9EC;   /* J3DMtxCalc::mJoint */
 extern Mtx lbl_80536DF4;         /* J3DSys::mCurrentMtx */
 extern struct Vec lbl_80536E24;  /* J3DSys::mCurrentS */
 extern struct Vec lbl_80536E30;  /* J3DSys::mParentS */
-extern void* lbl_8049ADC0[];     /* J3DMtxCalc vtable */
+
+typedef struct J3DTexture {
+    /* 0x0 */ u16 mNum;
+    /* 0x2 */ u16 unk_0x2;
+    /* 0x4 */ void* mpRes;
+    /* 0x8 */ void* vtable;
+} J3DTexture; /* size = 0xC */
+
+extern void* lbl_8049ADC0[];     /* J3DTexture vtable */
+
+typedef struct J3DMaterial {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x3C];
+    /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
+    /* 0x48 */ void* mSharedDLObj;
+} J3DMaterial; /* size = 0x4C */
+
+extern void* lbl_8049A4A0[];     /* J3DMaterial vtable */
+
+/* Shared by the joints, the shapes and the materials' and textures' tables */
+typedef struct J3DModelData {
+    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x28 */ J3DJoint** mJointNodePointer;
+    /* 0x2C */ u16 mJointNum;
+    /* 0x30 */ u8 unk_0x30[0x24];
+    /* 0x54 */ JUTNameTab* mJointName;
+} J3DModelData; /* the rest isn't known yet */
+
+typedef struct J3DMaterialTable {
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ u16 mMaterialNum;
+    /* 0x08 */ J3DMaterial** mMaterialNodePointer;
+    /* 0x0C */ u8 unk_0x0C[0x8];
+    /* 0x14 */ J3DTexture* mTexture;
+    /* 0x18 */ JUTNameTab* mTextureName;
+} J3DMaterialTable; /* the rest isn't known yet */
+
+typedef struct J3DModelLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DModelData* mpModelData;
+    /* 0x08 */ J3DMaterialTable* mpMaterialTable;
+    /* 0x0C */ void* mpShapeBlock;
+    /* 0x10 */ void* mpMaterialBlock;
+    /* 0x14 */ void* mpModelHierarchy;
+} J3DModelLoader;
+
+typedef struct J3DJointBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mJointNum;
+    /* 0x0C */ u32 mJointInitDataOffset;
+    /* 0x10 */ u32 mIndexTableOffset;
+    /* 0x14 */ u32 mNameTabOffset;
+} J3DJointBlock;
+
+typedef struct J3DTextureBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mTextureNum;
+    /* 0x0C */ u32 mTextureResOffset;
+    /* 0x10 */ u32 mNameTabOffset;
+} J3DTextureBlock;
+
+typedef struct J3DJointFactory {
+    /* 0x0 */ void* mJointInitData;
+    /* 0x4 */ u16* mIndexTable;
+} J3DJointFactory; /* size = 0x8 */
+
+void* fn_80084370(u32 size);                                                           /* operator new */
+void* fn_80084478(u32 size);                                                           /* operator new[] */
+JUTNameTab* fn_8008E97C(JUTNameTab* self, const void* resource);                       /* JUTNameTab::JUTNameTab */
+void fn_800BEBAC(J3DMaterial* self);                                                   /* J3DMaterial::initialize */
+J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* self, const void* block);          /* J3DMaterialFactory::J3DMaterialFactory */
+void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx);
+void* fn_800CE1BC(const void* base, u32 offset);                                       /* JSUConvertOffsetToPtr */
+J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */
+J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx);                                 /* J3DJointFactory::create */
+
+static inline J3DTexture* J3DTexture_ct(J3DTexture* self, u16 num, void* res) {
+    self->vtable = lbl_8049ADC0;
+    self->mNum = num;
+    self->unk_0x2 = 0;
+    self->mpRes = res;
+    return self;
+}
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 void fn_800C8650(const struct Vec* scale, const Mtx mtx);
@@ -1502,6 +1584,21 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const
     anm->mAnmTable = fn_800D06D0(data, data->mTableOffset);
     anm->mWeight = fn_800A652C(data, data->mWeightOffset);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, const J3DAnmTransformKeyData* __restrict data) {
+    anm->base.unk_0x1E = data->mTrackNum;
+    anm->base.base.mFrameMax = data->mFrameMax;
+    anm->base.base.mAttribute = data->mAttribute;
+    anm->mDecShift = data->mDecShift;
+    anm->base.base.mFrame = 0.0f;
+    anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
+    anm->base.mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->base.mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->base.mTransData = fn_800A652C(data, data->mTransOffset);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1622,6 +1719,20 @@ extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
     if ((flags & 2) || ((flags >> 4) & 0xF)) {
         self->diffLight();
     }
+}
+
+void fn_800D7F78(J3DTevBlockPatched* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
 extern "C" void fn_800D8248(J3DTevBlock* self) {

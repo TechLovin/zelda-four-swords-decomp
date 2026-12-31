@@ -9,8 +9,6 @@ class UnkClass_804366B8 {
 public:
     typedef void (UnkClass_804366B8::*StateFunc)();
 
-    bool isFinished() const { return mState == 2; }
-
     /* 0x00 */ u8 unk_0x00[0x6B];
     /* 0x6B */ u8 mState;
 };

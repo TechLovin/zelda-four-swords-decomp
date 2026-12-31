@@ -2,10 +2,11 @@
 #include "common.h"
 
 typedef struct UnkTimer {
-    /* 0x0 */ u8 unk_0x0[0x8];
-    /* 0x8 */ u8 unk_0x8;
-    /* 0x9 */ u8 unk_0x9;
-} UnkTimer;
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x4 */ s32 unk_0x4; /* frames */
+    /* 0x8 */ u8 unk_0x8;  /* seconds */
+    /* 0x9 */ u8 unk_0x9;  /* hundredths */
+} UnkTimer; // size 0xC
 
 typedef struct UnkStruct_8053AEF8 {
     /* 0x00 */ u8 unk_0x00[0x38];

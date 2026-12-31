@@ -25,6 +25,16 @@ bool fn_802D800C(void* self, s32 bit);
 void fn_802E03F0(UnkActor* self);
 }
 
+static inline void UnkActor_updateLayerFlags(UnkActor* self, s32 bit, s32 mask) {
+    if (bit != 0) {
+        if (fn_802D800C(fn_802D6A9C(), bit)) {
+            fn_802D77BC(fn_802D6A9C(), self->mLayer, self->unk_0x90 & mask);
+        } else {
+            fn_802D7790(fn_802D6A9C(), self->mLayer, mask);
+        }
+    }
+}
+
 static inline bool UnkActor_isPlayerOnLayer(UnkActor* self) {
     bool found = false;
 
@@ -39,8 +49,14 @@ static inline bool UnkActor_isPlayerOnLayer(UnkActor* self) {
 
 void fn_802E03F0(UnkActor* self) {
     if (self->unk_0x90 & 2) {
-        u8 found = UnkActor_isPlayerOnLayer(self);
+        bool found = false;
 
+        for (s32 i = 0; i < 4; i++) {
+            if (self->mLayer == fn_8023DE58(i) && fn_802373EC(i) == 2) {
+                found = true;
+                break;
+            }
+        }
         if (fn_802D800C(fn_802D6A9C(), self->unk_0x230) || found) {
             fn_802D7790(fn_802D6A9C(), self->mLayer, 2);
         } else {

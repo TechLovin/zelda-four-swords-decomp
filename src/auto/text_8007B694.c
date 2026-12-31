@@ -578,6 +578,27 @@ void fn_8007C6F4(JKRArcName* self, const char* name) {
     self->mString[length] = '\0';
 }
 
+const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
+    s32 length = 0;
+
+    self->mHash = 0;
+    while (*name != '\0' && *name != endChar) {
+        s32 c = fn_8006A36C(*name);
+
+        self->mHash = c + self->mHash * 3;
+        if (length < 0x100) {
+            self->mString[length++] = c;
+        }
+        name++;
+    }
+    self->mLength = length;
+    self->mString[length] = '\0';
+    if (*name == '\0') {
+        return NULL;
+    }
+    return name + 1;
+}
+
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
     int index = fileEntry - self->mFiles;
 
@@ -585,6 +606,15 @@ void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
         return;
     }
     self->mExpandedSize[index] = expandSize;
+}
+
+s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
+    u32 index = fileEntry - self->mFiles;
+
+    if (self->mExpandedSize == NULL || index >= self->mArcInfoBlock->numFileEntries) {
+        return 0;
+    }
+    return self->mExpandedSize[index];
 }
 
 void fn_8007D018(JKRArchive* self) {

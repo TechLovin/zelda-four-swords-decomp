@@ -53,10 +53,39 @@ static inline f32 UnkStruct_8053AAF8_getRandomSignedF(UnkStruct_8053AAF8* self) 
     return lbl_8053F138 * UnkStruct_8053AAF8_getRandomF(self) - lbl_8053F0D8;
 }
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+typedef struct Vec3fPair {
+    __vec2x32float__ xy;
+    f32 z;
+} Vec3fPair;
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;
+    dst->z = src->z;
+}
+
+static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
+void fn_801D63D0(UnkActor_801D63D0* self) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->unk_0x04, &self->mPos, 2);
+
+        if (id >= 0) {
+            UnkActor_801D63D0* rupee = fn_801F666C(fn_801F856C(), id);
+
+            if (rupee != NULL) {
+                Vec3f velocity;
+
+                velocity.z = lbl_8053F0FC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053F0FC;
+                velocity.y = lbl_8053F134 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
+                velocity.x = lbl_8053F134 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
+                Vec3f_copy(&rupee->mVelocity, &velocity);
+            }
+        }
+    }
 }

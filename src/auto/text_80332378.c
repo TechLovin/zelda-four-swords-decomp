@@ -39,8 +39,6 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 extern "C" {
-extern const f32 lbl_80541E9C; /* 0.0f */
-
 UnkScene* fn_802D6A9C(void);
 void fn_801F11B4(UnkActor* self);
 u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);

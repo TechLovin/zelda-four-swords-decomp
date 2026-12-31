@@ -36,13 +36,13 @@ void fn_80241454(UnkPlayer* player, s8 arg1);
 u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
 void fn_8030BD3C(void* arg0, s32 arg1);
 
-static inline void Vec3f_copy(register Vec3f* dst, register const Vec3f* src) {
-    register const __vec2x32float__* from = (const __vec2x32float__*)src;
-    register __vec2x32float__* to = (__vec2x32float__*)dst;
-    register __vec2x32float__ xy = from[0];
-    register f32 z = src->z;
+extern const f64 lbl_80540630;
 
-    to[0] = xy;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
 

@@ -598,7 +598,7 @@ void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
     param->mTime = time;
 }
 
-void fn_80037F1C(JASTrack* track, u8 paused) {
+void fn_80037F1C(JASTrack* track, JASTrackFlag paused) {
     track->mPaused = paused;
     if (paused) {
         fn_80037C8C(track, 10);

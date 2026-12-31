@@ -110,30 +110,29 @@ void fn_80086E2C(JSUPtrLink* self, void* object);
 void fn_80086F44(JSUPtrList* self);
 }
 
+inline void* operator new(unsigned long, void* ptr) { return ptr; }
+
 class JSUListBase {
 public:
-    void init() { fn_80086F44(&mList); }
+    JSUListBase() { fn_80086F44(&mList); }
 
     /* 0x00 */ JSUPtrList mList;
 };
 
 class JSULinkBase {
 public:
-    void init(void* object) { fn_80086E2C(&mLink, object); }
+    JSULinkBase(void* object) { fn_80086E2C(&mLink, object); }
 
     /* 0x00 */ JSUPtrLink mLink;
 };
 
 class JSUTreeBase : public JSUListBase, public JSULinkBase {
 public:
-    void init(void* object) {
-        JSUListBase::init();
-        JSULinkBase::init(object);
-    }
+    JSUTreeBase(void* object) : JSUListBase(), JSULinkBase(object) {}
 };
 
 extern "C" JASHeap* fn_80028374(JASHeap* self, void* disposer) {
-    ((JSUTreeBase*)&self->mTree)->init(self);
+    new (&self->mTree) JSUTreeBase(self);
     self->mDisposer = disposer;
     self->mBase = 0;
     self->mSize = 0;

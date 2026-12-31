@@ -585,8 +585,14 @@ void fn_800E6EDC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 void fn_800E7008(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
 
-    ptcl->mPrmClr = emitter->mPrmClr;
-    ptcl->mEnvClr = emitter->mEnvClr;
+    ptcl->mPrmClr.r = emitter->mPrmClr.r;
+    ptcl->mPrmClr.g = emitter->mPrmClr.g;
+    ptcl->mPrmClr.b = emitter->mPrmClr.b;
+    ptcl->mPrmClr.a = emitter->mPrmClr.a;
+    ptcl->mEnvClr.r = emitter->mEnvClr.r;
+    ptcl->mEnvClr.g = emitter->mEnvClr.g;
+    ptcl->mEnvClr.b = emitter->mEnvClr.b;
+    ptcl->mEnvClr.a = emitter->mEnvClr.a;
 }
 
 void fn_800E7050(void) {

@@ -87,3 +87,29 @@ void fn_80267BA8(UnkActor* self) {
     }
 }
 
+void fn_80267C6C(UnkActor* self) {
+    if (self->unk_0x3FD == 1) {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x33A;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x33D;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x340;
+        } else {
+            self->unk_0x3C4 = 0x343;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    } else {
+        if (self->unk_0x3DC == 0) {
+            self->unk_0x3C4 = 0x346;
+        } else if (self->unk_0x3DC == 1) {
+            self->unk_0x3C4 = 0x34A;
+        } else if (self->unk_0x3DC == 2) {
+            self->unk_0x3C4 = 0x34E;
+        } else {
+            self->unk_0x3C4 = 0x352;
+        }
+        self->unk_0x3C4 += self->unk_0x3FB;
+    }
+}
+

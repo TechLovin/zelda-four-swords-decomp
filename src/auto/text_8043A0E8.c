@@ -35,3 +35,12 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
+
+void fn_8043A0E8(u8 arg0) {
+    if (lbl_8053AAF8->unk_0x7F == 0 || (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & 1) ||
+        lbl_80529DEC.unk_0x118 != 0 || lbl_80529DEC.unk_0x11C != 0 || arg0) {
+        if (lbl_80529DEC.unk_0x118 != 10 || lbl_80529DEC.unk_0x11C != 2) {
+            lbl_8053AED0->unk_0xDD = 0xF;
+        }
+    }
+}

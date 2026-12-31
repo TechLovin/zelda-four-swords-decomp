@@ -8,37 +8,6 @@ typedef struct HeapState {
     /* 0x14 */ u32 mId;
 } HeapState;
 
-typedef struct StreamBuffer StreamBuffer;
-
-typedef struct StreamBufferVtbl {
-    /* 0x0 */ void* rtti;
-    /* 0x4 */ void* unk_0x4;
-    /* 0x8 */ void* (*dtor)(StreamBuffer* self, s16 flag);
-    /* 0xC */ void (*init)(StreamBuffer* self);
-} StreamBufferVtbl;
-
-struct StreamBuffer {
-    /* 0x00 */ u8 unk_0x0[0xC];
-    /* 0x0C */ StreamBufferVtbl* vtbl;
-    /* 0x10 */ u8 unk_0x10;
-    /* 0x11 */ u8 unk_0x11;
-    /* 0x14 */ void* unk_0x14;
-    /* 0x18 */ u8* mStart;
-    /* 0x1C */ u8* mEnd;
-    /* 0x20 */ u8* mCurrent;
-};
-
-/* The original is C++: init is a virtual call, which C function pointers don't reproduce. */
-#pragma cplusplus on
-class StreamBufferBase {
-public:
-    /* 0x00 */ u8 unk_0x0[0xC];
-
-    /* 0x08 */ virtual ~StreamBufferBase();
-    /* 0x0C */ virtual void init();
-};
-#pragma cplusplus reset
-
 typedef struct JKRArchive JKRArchive;
 
 /* JKRArchive::SDirEntry */

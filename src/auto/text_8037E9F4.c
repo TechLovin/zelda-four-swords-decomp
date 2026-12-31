@@ -33,19 +33,19 @@ s32 fn_8022F340(s32 index);
 s32 fn_80390850(void* self);
 
 static inline u8 isRemapMode7F(UnkStruct_8053AAF8* self) {
-    return (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||
-            self->unk_0x4C == UNK_MODE_16 || self->unk_0x4C == UNK_MODE_A || self->unk_0x4C == UNK_MODE_B)
-               ? TRUE
-               : FALSE;
+    u8 result = (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||
+                 self->unk_0x4C == UNK_MODE_16 || self->unk_0x4C == UNK_MODE_A || self->unk_0x4C == UNK_MODE_B)
+                    ? TRUE
+                    : FALSE;
+    return result;
 }
 
 static inline u8 isRemapMode(UnkStruct_8053AAF8* self) {
-    if (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||
-        self->unk_0x4C == UNK_MODE_16 || self->unk_0x4C == UNK_MODE_A || self->unk_0x4C == UNK_MODE_B ||
-        self->unk_0x4C == UNK_MODE_C) {
-        return TRUE;
-    }
-    return FALSE;
+    return (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||
+            self->unk_0x4C == UNK_MODE_16 || self->unk_0x4C == UNK_MODE_A || self->unk_0x4C == UNK_MODE_B ||
+            self->unk_0x4C == UNK_MODE_C)
+               ? (u8)TRUE
+               : (u8)FALSE;
 }
 
 static inline u8 isRemapped(void) {

@@ -2009,7 +2009,6 @@ extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, cons
     anm->mColorA = fn_800A64CC(data, data->mAOffset);
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, const J3DAnmTransformKeyData* __restrict data) {

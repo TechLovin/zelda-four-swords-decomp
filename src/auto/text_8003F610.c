@@ -6389,6 +6389,32 @@ void fn_8005FC54(void* list, u32 size) {
     GXWGFifo.u32 = size;
 }
 
+void fn_8005FCC4(f32 mtx[4][4], s32 type) {
+    __GXData->projType = type;
+    __GXData->projMtx[0] = mtx[0][0];
+    __GXData->projMtx[2] = mtx[1][1];
+    __GXData->projMtx[4] = mtx[2][2];
+    __GXData->projMtx[5] = mtx[2][3];
+    if (type == 1) {
+        __GXData->projMtx[1] = mtx[0][3];
+        __GXData->projMtx[3] = mtx[1][3];
+    } else {
+        __GXData->projMtx[1] = mtx[0][2];
+        __GXData->projMtx[3] = mtx[1][2];
+    }
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x61020;
+    GXWGFifo.f32 = __GXData->projMtx[0];
+    GXWGFifo.f32 = __GXData->projMtx[1];
+    GXWGFifo.f32 = __GXData->projMtx[2];
+    GXWGFifo.f32 = __GXData->projMtx[3];
+    GXWGFifo.f32 = __GXData->projMtx[4];
+    GXWGFifo.f32 = __GXData->projMtx[5];
+    GXWGFifo.u32 = __GXData->projType;
+    __GXData->bpSent = 1;
+}
+
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
     u32 scis0 = __GXData->suScis0;
     u32 scis1 = __GXData->suScis1;
@@ -7120,6 +7146,10 @@ void InitializeProgramEndTrap(void) {
 
 void TRK_board_display(char* str) {
     OSReport("%s\n", str);
+}
+
+void UnreserveEXI2Port(void) {
+    gDBCommTable.preContinue();
 }
 
 s32 fn_80065DC8(const void* bytes, u32 length) {

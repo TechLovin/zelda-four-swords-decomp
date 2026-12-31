@@ -6156,7 +6156,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
+        self->mTevColor[i] = lbl_8053BBBC;
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;
@@ -6581,6 +6581,27 @@ extern "C" void fn_800D87B4(J3DTevBlock4* self) {
     }
     for (i = 0; i < 4; i++) {
         fn_800D2930(i, self->mTevKColor[i]);
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
+extern "C" void fn_800D8884(J3DTevBlock4* self) {
+    u8* start;
+    u8 tevStageNum;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    tevStageNum = self->mTevStageNum;
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+    for (i = 0; i < tevStageNum; i += 2) {
+        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[i + 1].mTexCoord, self->mTevOrder[i + 1].mTexMap, self->mTevOrder[i + 1].mColorChan);
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[i + 1].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i + 1].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

@@ -98,11 +98,26 @@ public:
     /* 0x54 */ virtual void unkVirtual_0x54();
     /* 0x58 */ virtual void unkVirtual_0x58();
 
+    void pushCurrent(const char* text) {
+        mStack[mStackSize] = mCurrent;
+        mStackSize++;
+        mCurrent = text;
+    }
+
+    void popCurrent() {
+        mCurrent = mStack[mStackSize - 1];
+        mStackSize--;
+    }
+
     /* 0x04 */ void* unk_0x04[2];
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];
     /* 0x24 */ BOOL (*mOnEnd)(TProcessor* self);
+    /* 0x28 */ const char* (*mSelectNext)(TProcessor* self); /* text of the next choice */
+    /* 0x2C */ const char* mSelectBase;
+    /* 0x30 */ const void* mSelectOffset; /* u16 or u32 offsets from mSelectBase */
+    /* 0x34 */ u32 mSelectRest;
 };
 
 /* JMessage::TSequenceProcessor */
@@ -115,7 +130,6 @@ public:
         mJumpTarget = target;
     }
 
-    /* 0x28 */ u8 unk_0x28[0x10];
     /* 0x38 */ void* mControl;
     /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping */
     /* 0x40 */ const char* (*mJump)(TSequenceProcessor* self);
@@ -775,6 +789,33 @@ void UnlockedHandler(s32 chan, OSContext* context) {
     u32 id;
 
     EXIGetID(chan, 0, &id);
+}
+
+extern u32 fn_8003F938(void);
+extern s32 lbl_8053A770;
+extern s32 lbl_8053A774;
+extern u32 lbl_8053A778;
+extern u32 lbl_8053A77C;
+s32 fn_80073938(void) {
+    if (lbl_8053A77C == 0xA5FF005A) {
+        return 0;
+    }
+    if (!(fn_8003F938() & 0x10000000)) {
+        lbl_8053A778 = 0;
+        return 2;
+    }
+    lbl_8053A778 = 0xA5FF005A;
+    lbl_8053A770 = 0;
+    lbl_8053A774 = 1;
+    return 0;
+}
+
+BOOL fn_80073BC4(void) {
+    return Si_80498424.chan != -1 ? TRUE : FALSE;
+}
+
+BOOL fn_80073BE4(s32 chan) {
+    return Packet_804B9898[chan].chan != -1 || Si_80498424.chan == chan;
 }
 
 void fn_800747F4(s32 chan, u32 command) {

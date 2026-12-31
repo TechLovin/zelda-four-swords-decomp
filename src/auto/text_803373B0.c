@@ -21,3 +21,13 @@ void fn_803373B0(UnkActor* self) {
         self->unk_0x230 = 10;
     }
 }
+
+void fn_803373F8(UnkActor* self) {
+    self->unk_0x108 = 10000;
+    self->unk_0x234 = 0;
+    self->unk_0x230 = 10;
+    if ((self->unk_0x90 & 0xF) == 2) {
+        self->unk_0x234 = 1;
+    }
+}
+

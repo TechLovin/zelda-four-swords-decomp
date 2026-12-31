@@ -17,3 +17,27 @@ extern UnkStruct_8053AD68* lbl_8053AD68;
 
 void fn_803D75B0(UnkStruct_803D8718* self);
 
+void fn_803D8718(UnkStruct_803D8718* self) {
+    switch (self->unk_0x76) {
+        case 6:
+            if (self->unk_0x77 >= 245) {
+                self->unk_0x77 = 255;
+                self->unk_0x76 = 5;
+            } else {
+                self->unk_0x77 += 10;
+            }
+            break;
+        case 5:
+            if (self->unk_0x77 <= 10) {
+                self->unk_0x77 = 0;
+                lbl_8053AD68->unk_0x1D = 1;
+                self->unk_0x76 = 2;
+            } else {
+                self->unk_0x77 -= 10;
+            }
+            break;
+        case 2:
+            fn_803D75B0(self);
+            break;
+    }
+}

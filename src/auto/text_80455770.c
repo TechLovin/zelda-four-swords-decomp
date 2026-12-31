@@ -52,7 +52,7 @@ struct UnkEntry_80455770 {
     /* 0x08 */ f32 mSize;
     /* 0x0C */ JUTColor mColor;
     /* 0x10 */ u8 mType;
-    /* 0x11 */ u8 mActive;
+    /* 0x11 */ bool mActive;
 }; // size 0x14
 
 struct UnkClass_80455770 {
@@ -75,7 +75,7 @@ struct UnkClass_80455770 {
     /* 0x30 */ UnkEntry_80455770 mEntries[128];
 };
 
-extern "C" void fn_80455770(UnkClass_80455770* self, u8 type, const Vec3f* pos, const JUTColor* color, f32 scale) {
+extern "C" void fn_80455770(UnkClass_80455770* self, u8 type, const Vec3f* pos, JUTColor color, f32 scale) {
     Vec3f screenPos;
     f32 size = lbl_80543E60 * lbl_8053AB10->unk_0x24->unk_0x858;
     int i;
@@ -83,12 +83,7 @@ extern "C" void fn_80455770(UnkClass_80455770* self, u8 type, const Vec3f* pos, 
     fn_8030C5F0(lbl_8053AB10->unk_0x24, pos, 0, 0, &screenPos);
     for (i = 0; i < 128; i++) {
         if (self->mEntries[i].mActive == 0) {
-            self->mEntries[i].mActive = 1;
-            self->mEntries[i].mType = type;
-            self->mEntries[i].mSize = scale * size;
-            self->mEntries[i].mPosX = screenPos.x - self->mEntries[i].mSize * lbl_80543E64;
-            self->mEntries[i].mPosY = screenPos.y - self->mEntries[i].mSize * lbl_80543E64;
-            self->setColor(i, *color);
+            self->setEntry(i, type, screenPos, scale * size, color);
             break;
         }
     }

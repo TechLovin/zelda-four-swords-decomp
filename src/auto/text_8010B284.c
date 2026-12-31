@@ -26,6 +26,52 @@ s32 fn_8023DE58(s32 player);            /* the player's layer */
 Vec3f* fn_8023E724(s32 player);         /* the player's position */
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+BOOL fn_8010B284(UnkActor_8010B284* self) {
+    Vec3f playerPos;
+    Vec3f pos;
+    s32 i;
+
+    Vec3f_copy(&pos, &self->mPos);
+    for (i = 0; i < 4; i++) {
+        f32 range;
+        s32 j;
+        u8 blocked;
+
+        Vec3f_copy(&playerPos, fn_8023E724(i));
+        if (self->mLayer == 8 && fn_8023DE58(i) == 0) {
+            fn_801CD150(&playerPos, &playerPos);
+        }
+
+        if (self->mPos.y > playerPos.y) {
+            continue;
+        }
+        range = lbl_8053C45C;
+        if (self->mPos.x - range > playerPos.x || playerPos.x > range + self->mPos.x) {
+            continue;
+        }
+
+        blocked = FALSE;
+        for (j = 1; j <= 24; j++) {
+            u16 tile;
+
+            pos.y = lbl_8053C460 * j + self->mPos.y;
+            if (pos.y >= playerPos.y) {
+                break;
+            }
+            tile = fn_80226850(&pos, self->mLayer);
+            if (tile >= 999 || (tile >= 0x250 && tile <= 0x26F)) {
+                blocked = TRUE;
+                break;
+            }
+        }
+        return !blocked;
+    }
+    return FALSE;
 }

@@ -3112,6 +3112,37 @@ void fn_800CAAAC(UnkStruct_800CAAAC* arg0, s32 arg1) {
     arg0->unk_0x4 = arg1;
 }
 
+/* J3DMaterialFactory::countStages */
+static inline u32 J3DMaterialFactory_countStages(const J3DMaterialFactory* factory, s32 idx) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u32 stageCount = 0;
+    u32 tevStageNum = 0;
+    u32 i;
+
+    if (initData->mTevStageNumIdx != 0xFF) {
+        tevStageNum = factory->mpTevStageNum[initData->mTevStageNumIdx];
+    }
+    for (i = 0; i < 8; i++) {
+        if (initData->mTexNoIdx[i] != 0xFFFF) {
+            stageCount++;
+        }
+    }
+    if (tevStageNum != stageCount && stageCount != 0) {
+        return tevStageNum > stageCount ? tevStageNum : stageCount;
+    }
+    return tevStageNum;
+}
+
+/* J3DMaterialFactory::newTexGenNum */
+static inline u32 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTexGenNumIdx != 0xFF) {
+        return factory->mpTexGenNum[initData->mTexGenNumIdx];
+    }
+    return 0;
+}
+
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags) {
     s32 size = 0;
 
@@ -4363,6 +4394,36 @@ extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* fi
     return self->mAnm;
 }
 
+extern "C" void fn_800CF510(J3DAnmFullLoader* self, J3DAnmBase* anm, const JUTDataFileHeader* file) {
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+    u32 blockNum = file->mBlockNum;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'ANF1':
+                fn_800CF678(self, (J3DAnmTransformFull*)anm, (const J3DAnmTransformFullData*)block);
+                break;
+            case 'PAF1':
+                fn_800CF734(self, (J3DAnmColorFull*)anm, (const J3DAnmColorFullData*)block);
+                break;
+            case 'TPT1':
+                fn_800CF828(self, (J3DAnmTexPatternFull*)anm, (const J3DAnmTexPatternFullData*)block);
+                break;
+            case 'CLF1':
+                fn_800CF998(self, (J3DAnmClusterFull*)anm, (const J3DAnmClusterFullData*)block);
+                break;
+            case 'VAF1':
+                fn_800CF8F4(self, (J3DAnmVisibilityFull*)anm, (const J3DAnmVisibilityFullData*)block);
+                break;
+            case 'VCF1':
+                fn_800CFA2C(self, (J3DAnmVtxColorFull*)anm, (const J3DAnmVtxColorData*)block);
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+}
+
 extern "C" void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data) {
     fn_800CF678(self, (J3DAnmTransformFull*)self->mAnm, data);
 }
@@ -5047,7 +5108,7 @@ void fn_800D302C(u8 enable, u16 center, const u16* table) {
             GDWriteBPCmd((i + 0xE9) << 24 | table[i * 2 + 1] << 12 | table[i * 2]);
         }
     }
-    GDWriteBPCmd(0xE8 << 24 | (center + 342) | enable << 10);
+    GDWriteBPCmd((center + 342) | enable << 10 | 0xE8 << 24);
 }
 
 extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {

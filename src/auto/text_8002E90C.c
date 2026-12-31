@@ -519,26 +519,20 @@ struct JASBNKInst {
 
 /* Finds the oscillator data an instrument of the bank already built from the same part of the file. */
 extern "C" const void* fn_8003026C(HandlerTable* bank, JASBNKHeader* header, const u8* osc) {
-    JASBNKBankChunk* chunk = (JASBNKBankChunk*)&header->mBank;
-
-    for (int i = 0; i < 128; i++) {
-        JASBNKInst* instData = chunk->mInstOffsets[i].ptr(header);
-        if (instData == 0) {
-            continue;
-        }
-        for (int j = 0; j < 2; j++) {
-            JASBNKOscOffset* offset = &instData->mOscOffsets[j];
-            if (offset->ptr(header) != osc) {
-                continue;
-            }
-            JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
-            if (inst == 0) {
-                continue;
-            }
-            JASInstParam param;
-            inst->getParam(60, 127, &param);
-            if (j < param.mOscCount) {
-                return param.mOscData[j];
+    for (s32 i = 0; i < 128; i++) {
+        u8* instData = (u8*)((JASBNKBankChunk*)&header->mBank)->getInst(header, i);
+        if (instData != 0) {
+            for (s32 j = 0; j < 2; j++) {
+                if (((JASBNKInst*)instData)->getOsc(header, j) == osc) {
+                    JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
+                    if (inst != 0) {
+                        JASInstParam param;
+                        inst->getParam(60, 127, &param);
+                        if (j < param.mOscCount) {
+                            return param.mOscData[j];
+                        }
+                    }
+                }
             }
         }
     }

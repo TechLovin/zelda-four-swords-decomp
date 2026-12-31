@@ -16,15 +16,19 @@ typedef struct UnkAnim {
     /* 0x20 */ u8 unk_0x20;
 } UnkAnim;
 
+typedef struct UnkRect {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkRect; // size: 0x10
+
 typedef struct UnkActor {
     /* 0x000 */ u8 unk_0x0[0x54];
     /* 0x054 */ f32 mScaleX;
     /* 0x058 */ f32 mScaleY;
     /* 0x05C */ u8 unk_0x5C[0x60 - 0x5C];
-    /* 0x060 */ f32 mLeft;
-    /* 0x064 */ f32 mTop;
-    /* 0x068 */ f32 mRight;
-    /* 0x06C */ f32 mBottom;
+    /* 0x060 */ UnkRect mRect;
     /* 0x070 */ u8 unk_0x70[0xB0 - 0x70];
     /* 0x0B0 */ u32 unk_0xB0;
     /* 0x0B4 */ u8 unk_0xB4[0x230 - 0xB4];
@@ -45,11 +49,11 @@ void fn_801CE4BC(UnkActor* self);
 u8 fn_801D217C(UnkAnim* anim);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
-static inline void UnkActor_setBounds(UnkActor* self, f32 left, f32 top, f32 right, f32 bottom) {
-    self->mLeft = left;
-    self->mTop = top;
-    self->mRight = right;
-    self->mBottom = bottom;
+static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
 }
 
 void fn_802132FC(UnkActor* self) {
@@ -63,21 +67,17 @@ void fn_802132FC(UnkActor* self) {
         case 6:
             switch (self->mAnim.unk_0x10) {
                 case 0:
-                    self->mLeft = lbl_8053FB48;
-                    self->mTop = lbl_8053FB48;
-                    self->mRight = lbl_8053FB58;
-                    self->mBottom = lbl_8053FB58;
+                    UnkRect_set(&self->mRect, lbl_8053FB48, lbl_8053FB48, lbl_8053FB58, lbl_8053FB58);
                     break;
                 default:
-                    self->mLeft = lbl_8053FB60 * self->mScaleX;
-                    self->mTop = lbl_8053FB60 * self->mScaleY;
-                    self->mRight = lbl_8053FB5C * self->mScaleX;
-                    self->mBottom = lbl_8053FB5C * self->mScaleY;
+                    UnkRect_set(&self->mRect, lbl_8053FB60 * self->mScaleX, lbl_8053FB60 * self->mScaleY,
+                                lbl_8053FB5C * self->mScaleX, lbl_8053FB5C * self->mScaleY);
                     break;
             }
             if (self->mState == 0) {
                 self->unk_0xB0 = 0;
-            } else if (self->mRight - self->mLeft > lbl_8053FB54 && self->mBottom - self->mTop > lbl_8053FB54) {
+            } else if (self->mRect.right - self->mRect.left > lbl_8053FB54 &&
+                       self->mRect.bottom - self->mRect.top > lbl_8053FB54) {
                 if (self->unk_0x230 & 0x2000) {
                     self->unk_0xB0 = 0x40004;
                 } else {

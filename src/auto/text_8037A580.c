@@ -14,3 +14,8 @@ void fn_8037AA58(void) {
     fn_803D5554(lbl_8053ADB8);
 }
 
+void fn_803D521C(void* arg0);
+void fn_8037AA7C(void) {
+    fn_803D521C(lbl_8053ADB8);
+}
+

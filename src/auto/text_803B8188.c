@@ -85,3 +85,56 @@ void fn_80458F9C(void* self, u32 fadeCount);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 }
 
+extern "C" void fn_803B8188(UnkStruct_8053ADA8* self) {
+    self->unk_0x296 = 0;
+    self->unk_0x1A0 = 0;
+    self->unk_0x1A4 = 0;
+    self->unk_0x1A8 = 0;
+    self->unk_0x1AC = 0;
+    self->unk_0x1B8 = 0;
+    self->unk_0x1BC = 0;
+    self->unk_0x284 = 0;
+    self->unk_0x288 = 0;
+    self->unk_0x198 = 0;
+    self->unk_0x19C = 0;
+    self->unk_0x1DC = 0;
+    self->unk_0x1C0 = 0;
+    self->unk_0x1C4 = 0;
+    self->unk_0x1C8 = 0;
+    self->unk_0x1CC = 0;
+    self->unk_0x1D0 = -1;
+    self->unk_0x1D4 = -1;
+    self->unk_0x1D8 = -1;
+    self->unk_0x297 = 0;
+    self->unk_0x298 = 0;
+    self->unk_0x29B = 0;
+    self->unk_0x29C = 0;
+    self->unk_0x29D = 0;
+    self->unk_0x29E = 0;
+    self->unk_0x29F = 0;
+    if (lbl_80529DEC.unk_0x118 < 8) {
+        self->unk_0x284 = lbl_80529DEC.unk_0x118;
+    } else {
+        self->unk_0x284 = 0;
+    }
+    if (lbl_80529DEC.unk_0x11C < 4) {
+        self->unk_0x288 = lbl_80529DEC.unk_0x11C;
+    } else {
+        self->unk_0x288 = 0;
+    }
+    self->unk_0x294 = 5;
+    self->unk_0x295 = 1;
+    self->unk_0x280 = 0x80;
+    if (lbl_80529DEC.unk_0x118 == 7 && lbl_80529DEC.unk_0x11C == 3) {
+        fn_80458F9C(lbl_8053AF80, 60);
+    } else {
+        fn_80458FF0(lbl_8053AF80, 0x0100002F, 1, 0);
+    }
+    lbl_8053AB10->unk_0x20->unk_0x235C = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235D = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235E = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235F = 0;
+    fn_80128C58(255);
+    JUTColor color(0xFFFFFF00);
+    fn_8013A884(&color);
+}

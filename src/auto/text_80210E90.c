@@ -53,27 +53,21 @@ static inline f32 minf(f32 a, f32 b) {
 }
 
 static inline void Vec3f_Sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
-    __vec2x32float__ xy = __psq_l(&a->x, 0, 0, 0) - __psq_l(&b->x, 0, 0, 0);
-    __vec2x32float__ z = __psq_l(&a->z, 0, 1, 0) - __psq_l(&b->z, 0, 1, 0);
+    __vec2x32float__ xy = *(const __vec2x32float__*)&a->x - *(const __vec2x32float__*)&b->x;
+    f32 z = a->z - b->z;
 
-    __psq_st(&dst->x, xy, 0, 0, 0);
-    __psq_st(&dst->z, z, 0, 1, 0);
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Vec3f_Scale(Vec3f* v, f32 scale) {
-    __vec2x32float__ xy = __psq_l(&v->x, 0, 0, 0);
-    __vec2x32float__ z = __psq_l(&v->z, 0, 1, 0);
-
-    __psq_st(&v->x, __ps_muls0(xy, scale), 0, 0, 0);
-    __psq_st(&v->z, __ps_muls0(z, scale), 0, 1, 0);
+    v->x *= scale;
+    v->y *= scale;
+    v->z *= scale;
 }
 
 static inline f32 Vec3f_LengthSq(const Vec3f* v) {
-    __vec2x32float__ xy = __psq_l(&v->x, 0, 0, 0);
-    f32 z = v->z;
-
-    xy = __ps_mul(xy, xy);
-    return __ps_sum0(__ps_madd(z, z, xy), xy, xy);
+    return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
 static inline void Vec3f_Normalize(Vec3f* v) {
@@ -88,6 +82,27 @@ static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;
     v->z = z;
+}
+
+void fn_80210E90(UnkActor* self, const Vec3f* pos, Vec3f* pull) {
+    Vec3f_Set(pull, lbl_8053FAF8, lbl_8053FAF8, lbl_8053FAF8);
+
+    if (pos->z <= lbl_8053FAF8 && self->unk_0x248 != 0) {
+        f32 radius = lbl_8053FAFC * (lbl_8053FB00 * self->mScaleX);
+
+        if (radius > lbl_8053FB04) {
+            f32 dx = pos->x - self->mPos.x;
+            f32 dy = pos->y - self->mPos.y;
+            f32 distance = sqrtf(square(dx) + square(dy));
+
+            if (distance > lbl_8053FB04 && distance <= radius) {
+                Vec3f_Sub(pull, &self->mPos, pos);
+                pull->z = lbl_8053FAF8;
+                Vec3f_Normalize(pull);
+                Vec3f_Scale(pull, minf(distance - lbl_8053FB04, self->unk_0x3A4));
+            }
+        }
+    }
 }
 
 BOOL fn_80211000(UnkActor* self, const Vec3f* pos) {

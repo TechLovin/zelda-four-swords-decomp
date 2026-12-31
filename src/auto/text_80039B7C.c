@@ -103,6 +103,11 @@ BOOL fn_8003ABDC(UnkNodeOwner* self, u32 id, void* dst, u32 size) {
     return fn_8003DB58(self->unk_0x0C, &soundId, dst, size);
 }
 
+void* fn_8003E188(UnkNode* node, void* arg1, u32 index);
+void* fn_8003AC34(UnkNodeOwner* self, u32 index, void* arg2) {
+    return fn_8003E188(self->unk_0x0C, arg2, index);
+}
+
 void fn_8003AC64(UnkNodeOwner* self, s32 arg1) {
     UnkNode* node = self->unk_0x0C;
 

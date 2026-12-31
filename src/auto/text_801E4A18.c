@@ -31,3 +31,18 @@ static inline void UnkTimer_reset(UnkTimer* timer) {
     timer->unk_0x0C = lbl_8053F568;
     timer->unk_0x10 = lbl_8053F568;
 }
+
+f32 fn_801E4A18(UnkTimer* timer) {
+    if (timer->unk_0x04 != 0) {
+        timer->unk_0x04--;
+        if (timer->unk_0x04 == 0) {
+            UnkTimer_reset(timer);
+        } else {
+            timer->unk_0x0C -= timer->unk_0x10;
+            timer->unk_0x00 = timer->unk_0x0C * sinShort(timer->unk_0x08 * (timer->unk_0x06 - timer->unk_0x04));
+        }
+    } else {
+        timer->unk_0x00 = lbl_8053F568;
+    }
+    return timer->unk_0x00;
+}

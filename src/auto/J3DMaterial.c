@@ -257,7 +257,7 @@ public:
 typedef struct J3DMaterial {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ struct J3DMaterial* mNext;
-    /* 0x08 */ void* mShape;
+    /* 0x08 */ J3DShape* mShape;
     /* 0x0C */ void* mJoint;
     /* 0x10 */ u32 mMaterialMode;
     /* 0x14 */ u16 mIndex;

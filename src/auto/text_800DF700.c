@@ -447,6 +447,11 @@ u8* fn_800E1300(u8* base, u32 offset) {
     return base + offset;
 }
 
+void fn_800E1318(void) {
+    lbl_80539B14[0] = lbl_80539B14[1] = lbl_80539B14[2] = lbl_80539B14[3] = lbl_80539B14[4] =
+        lbl_80539B14[5] = lbl_80539B14[6] = lbl_80539B14[7] = lbl_80539B14[8] = lbl_80539B14[9] = 0xFFFF;
+}
+
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800E2784(JSUIosBase* self, s16 shouldDelete) {
     if (self != NULL) {

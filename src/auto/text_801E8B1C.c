@@ -53,6 +53,9 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
 
 /* The two points at either side of a line's joint. */
 static inline void drawJoint(f32 posX, f32 posY, f32 offsetX, f32 offsetY, f32 z, f32 t) {
+    f32 negX;
+    f32 negY;
+
     GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
     GXTexCoord2f32(lbl_8053F600, t);
     offsetX = -offsetX;
@@ -69,17 +72,14 @@ static inline s16 roundToShort(f32 value) {
 void fn_801E8B1C(void* self, Vec2f* pos, s16 angle, s16 nextAngle, f32 length, f32 width) {
     s16 diff;
     s16 rotation;
-    f32 posX;
-    f32 posY;
     f32 x;
     f32 scale;
     f32 y;
+    f32 oldX;
     f32 cos;
     f32 sin;
     f32 z;
     f32 t;
-    f32 offsetX;
-    f32 offsetY;
 
     if (!lbl_8053AC44) {
         lbl_8053AC44 = 1;
@@ -88,23 +88,19 @@ void fn_801E8B1C(void* self, Vec2f* pos, s16 angle, s16 nextAngle, f32 length, f
 
     diff = roundToShort(lbl_8053F60C * ((u16)angle + (u16)nextAngle)) - angle;
     t = length * (lbl_8053F600 / (lbl_8053F628 * width));
-    x = sinShort(angle);
-    y = cosShort(angle);
-    scale = lbl_8053F624 * (lbl_8053F600 / cosShort(diff));
+    x = lbl_8052EBC0[(u16)angle >> 5].sin;
+    y = lbl_8052EBC0[(u16)angle >> 5].cos;
+    scale = lbl_8053F624 * (lbl_8053F600 / lbl_8052EBC0[(u16)diff >> 5].cos);
     rotation = -(s16)(diff - 0x4000);
-    offsetX = x * cosShort(rotation) - y * sinShort(rotation);
-    offsetY = x * sinShort(rotation) + y * cosShort(rotation);
-    x = offsetX * scale;
-    y = offsetY * scale;
-    posX = pos->x;
-    posY = pos->y;
+    cos = lbl_8052EBC0[(u16)rotation >> 5].cos;
+    sin = lbl_8052EBC0[(u16)rotation >> 5].sin;
+    oldX = x;
+    x = oldX * cos - y * sin;
+    y = oldX * sin + y * cos;
+    x *= scale;
+    y *= scale;
     z = lbl_8053AC40;
 
-    GXPosition3f32(posX + x, z + (posY + y), z);
-    GXTexCoord2f32(lbl_8053F600, t);
-    x = -x;
-    y = -y;
-    GXPosition3f32(posX + x, z + (posY + y), z);
-    GXTexCoord2f32(lbl_8053F5FC, t);
+    drawJoint(pos->x, pos->y, x, y, z, t);
 }
 #pragma exceptions reset

@@ -46,13 +46,16 @@ extern "C" s32 fn_80230CFC(s32 player);
 extern "C" s32 fn_8023DE58(s32 player);    /* the player's layer */
 extern "C" Vec3f* fn_8023E724(s32 player); /* the player's position */
 
-static inline u8 isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bottom) {
-    u8 result = FALSE;
+static inline bool isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bottom) {
+    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
+}
 
-    if (pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom) {
-        result = TRUE;
-    }
-    return result;
+static inline bool isPlayerLayer(s32 layer, s32 player) {
+    return fn_8023DE58(player) == layer;
+}
+
+static inline bool isPlayerDirection(s32 direction, s32 player) {
+    return direction == fn_80230CFC(player);
 }
 
 /* number of players needed, at least 1 */
@@ -60,5 +63,35 @@ static inline s32 UnkActor_getPlayerCount(UnkActor* self) {
     s32 count = (self->mParams >> 22) & 0x1F;
 
     return count != 0 ? count : 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8029B7C0(UnkActor* self) {
+    f32 left = self->unk_0x060.left;
+    f32 top = self->unk_0x060.top;
+    f32 right = self->unk_0x060.right;
+    f32 bottom = self->unk_0x060.bottom;
+    s32 count = 0;
+    s32 i;
+
+    left += self->mPos.x;
+    top += self->mPos.y;
+    right += self->mPos.x;
+    bottom += self->mPos.y;
+    for (i = 0; i < 4; i++) {
+        s32 layer = self->mLayer;
+        if (fn_8023DE58(i) == layer && fn_8022DB04(i)) {
+            s32 direction = (self->mParams >> 17) & 0x3;
+            if (direction == fn_80230CFC(i) && isInside(fn_8023E724(i), left, top, right, bottom)) {
+                count++;
+            }
+        }
+    }
+    if (count >= UnkActor_getPlayerCount(self)) {
+        self->unkVirtual_0x30(0xFF, 1);
+    } else {
+        self->unkVirtual_0x30(0xFF, 0);
+    }
 }
 #pragma cplusplus reset

@@ -1294,7 +1294,7 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
                 count = half;
             }
         }
-        return J3DHermiteInterpolation(frame, &data[0], &data[1], &data[2], &data[3], &data[4], &data[5]);
+        return J3DHermiteInterpolation(frame, data[0], data[1], data[2], data[3], data[4], data[5]);
     } else {
         count = table->mMaxFrame;
         if (data[(count - 1) * 4] <= frame) {

@@ -256,12 +256,13 @@ extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHe
         return 0;
     }
     u32 bitmapSize = (unitCount / 8 + 3) & ~3;
-    u8* units = (u8*)((alignment - 1 + (u32)(bitmap + bitmapSize)) & ~(alignment - 1));
-    u32 unitsSize = memory + size - units;
+    u32 bitmapEnd = (u32)(bitmap + bitmapSize);
+    u8* units = (u8*)((alignment - 1 + bitmapEnd) & ~(alignment - 1));
+    u8* end = memory + size;
+    u32 unitsSize = end - units;
     unitCount = unitsSize / alignedUnitSize;
-    JKRUnitHeap* heap = memory != 0 ? fn_80085BBC((JKRUnitHeap*)memory, bitmap, units, alignedUnitSize, unitCount,
-                                                  unitsSize, alignment, parent, errorFlag)
-                                    : (JKRUnitHeap*)memory;
+    JKRUnitHeap* heap = constructUnitHeap((JKRUnitHeap*)memory, bitmap, units, alignedUnitSize, unitCount, unitsSize,
+                                          alignment, parent, errorFlag);
     if (heap == 0) {
         fn_800838F4(memory, 0);
     }
@@ -2342,27 +2343,33 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
 
-void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
-    s32 y;
-    s32 cb;
-    s32 cr;
+void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
+    extern f64 lbl_8053B7F0;
+    extern f64 lbl_8053B7F8;
+    extern f64 lbl_8053B800;
+    extern f64 lbl_8053B808;
+    extern f64 lbl_8053B810;
+    extern f64 lbl_8053B818;
+    extern f64 lbl_8053B820;
+    extern f64 lbl_8053B828;
+    extern f64 lbl_8053B830;
+    extern f64 lbl_8053B838;
+    s16 temp_r0;
+    s16 temp_r0_2;
 
-    self->mCharColor.r = r;
-    self->mCharColor.g = g;
-    self->mCharColor.b = b;
-    self->mCharColor.a = 0xFF;
-
-    cb = 128.0 + (0.439 * (s32)b + (-0.148 * (s32)r - 0.291 * (s32)g));
-    cr = 128.0 + (0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b);
-    y = 16.0 + (0.098 * (s32)b + (0.257 * (s32)r + 0.504 * (s32)g));
-
-    self->mCharColorY = (y & 0xFF) << 8;
-    self->mCharColorCb = (s16)cb;
-    self->mCharColorCb2 = ((s16)cb >> 1) & 0x7FFF;
-    self->mCharColorCb4 = ((s16)cb >> 2) & 0x3FFF;
-    self->mCharColorCr = (s16)cr;
-    self->mCharColorCr2 = ((s16)cr >> 1) & 0x7FFF;
-    self->mCharColorCr4 = ((s16)cr >> 2) & 0x3FFF;
+    M2C_FIELD(arg0, u8 *, 0x18) = arg1;
+    M2C_FIELD(arg0, u8 *, 0x19) = arg2;
+    M2C_FIELD(arg0, u8 *, 0x1A) = arg3;
+    M2C_FIELD(arg0, s8 *, 0x1B) = 0xFF;
+    M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (((s32) (lbl_8053B820 + ((lbl_8053B828 * (f64) arg3) + ((lbl_8053B830 * (f64) arg1) + (lbl_8053B838 * (f64) arg2)))) << 8) & 0xFF00);
+    temp_r0 = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x1E) = temp_r0;
+    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) temp_r0 >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) temp_r0 >> 2U) & 0x3FFF);
+    temp_r0_2 = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x24) = temp_r0_2;
+    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) temp_r0_2 >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
 }
 
 extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {

@@ -22,3 +22,11 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_8041E708(void* self, s32 arg1, s32 arg2, u8 arg3);
 void fn_80425234(void* self, s32 arg1, s32 arg2, u8 arg3);
+
+void fn_8043D874(UnkStruct_8053AED0* self, s32 arg1, s32 arg2, u8 arg3) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        fn_8041E708(self->unk_0x290, arg1, arg2, arg3);
+    } else {
+        fn_80425234(self->unk_0x294, arg1, arg2, arg3);
+    }
+}

@@ -1066,6 +1066,10 @@ void fn_800CBCB4(void) {
 
 }
 
+s32 fn_800CBCDC(void) {
+    return 0x54564E4C;
+}
+
 void fn_800CBD44(void) {
 
 }

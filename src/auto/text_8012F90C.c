@@ -32,3 +32,21 @@ UnkList_8012F0D0* fn_8012F554(void);     /* the list's singleton getter */
 u8 fn_8012F3E4(UnkList_8012F0D0* self);  /* TRUE if every listed actor passes fn_8012F008 */
 }
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_8012F90C(UnkActor* self) {
+    fn_801F5930();
+
+    switch (self->mState) {
+    case 0:
+        if (fn_8012F3E4(fn_8012F554())) {
+            self->unkVirtual_0x30(0xFF, 1);
+            self->mState = 1;
+        }
+        break;
+    case 1:
+        break;
+    }
+}
+#pragma cplusplus reset

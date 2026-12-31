@@ -697,6 +697,15 @@ void fn_8008EEA4(JUTProcBar* self) {
     fn_800906EC(self);
 }
 
+JUTResFont* fn_80090DF0(JUTResFont* self, const void* resFont, void* heap) {
+    fn_8008CC40(self);
+    self->vtable = lbl_804994C0;
+    fn_80090F14(self);
+    fn_8008CC6C(self);
+    fn_80090F40(self, resFont, heap);
+    return self;
+}
+
 JUTResFont* dtor_80090E64(JUTResFont* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_804994C0;

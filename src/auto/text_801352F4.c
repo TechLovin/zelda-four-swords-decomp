@@ -139,6 +139,13 @@ void fn_8013670C(UnkStruct_8053AAF8* self, s32 arg1) {
     self->unk_0x84 = 0;
 }
 
+void fn_80136798(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2) {
+    self->unk_0x50 = arg1;
+    self->unk_0x58 = 1;
+    fn_802AC8AC(lbl_8053ACA0, arg2);
+    self->unk_0x84 = 0;
+}
+
 s32 fn_80138AB0(void) {
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0)) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(1)) &&

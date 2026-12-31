@@ -1064,7 +1064,11 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 
 /* J3DAnmColor::J3DAnmColor */
 #pragma cplusplus on
-inline J3DAnmColor::J3DAnmColor() {
+static inline JUTNameTab* JUTNameTab_ct(JUTNameTab* self) {
+    return fn_8008E93C(self);
+}
+
+inline J3DAnmColor* J3DAnmColor::construct() {
     J3DAnmBase_ct(&base);
     base.vtable = lbl_8049A930;
     unk_0x0C = 0;
@@ -1073,11 +1077,7 @@ inline J3DAnmColor::J3DAnmColor() {
     unk_0x12 = 0;
     mUpdateMaterialNum = 0;
     mUpdateMaterialID = 0;
-    fn_8008E93C(&mUpdateMaterialName);
-}
-
-inline J3DAnmColor* J3DAnmColor::construct() {
-    this->J3DAnmColor::J3DAnmColor();
+    JUTNameTab_ct(&mUpdateMaterialName);
     return this;
 }
 
@@ -1833,7 +1833,7 @@ extern "C" void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     if (block->mNameTabOffset != 0) {
         nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mNameTabOffset));
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
         }
         self->mpModelData->getJointTree().mJointName = nameTab;
     } else {

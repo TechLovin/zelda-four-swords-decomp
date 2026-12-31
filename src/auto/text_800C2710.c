@@ -3572,6 +3572,20 @@ void fn_800DE388(J3DTevBlock4* block, u32 offset) {
     block->mTevRegOffset = offset;
 }
 
+extern u8 lbl_8049B1AC[];
+HandlerTable* fn_800DE390(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B1AC;
+        if (self != NULL) {
+            self->vtable = lbl_8049B930;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DE3EC(void) {
 
 }

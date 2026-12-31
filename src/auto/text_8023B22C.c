@@ -79,3 +79,13 @@ s32 fn_8023B358(s32 index) {
     return player->unk_0xB0C[player->unk_0xB80];
 }
 
+u8 fn_8023B400(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return lbl_8053AC90->unk_0x4[index]->unk_0xB78;
+    }
+    return 0;
+}
+

@@ -1017,6 +1017,17 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+#pragma auto_inline off
+u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file) {
+    u32 ret;
+
+    __begin_critical_region(2);
+    ret = __fwrite(buffer, size, count, file);
+    __end_critical_region(2);
+    return ret;
+}
+#pragma auto_inline reset
+
 int fseek(FILE* file, s32 offset, int whence) {
     int ret;
 

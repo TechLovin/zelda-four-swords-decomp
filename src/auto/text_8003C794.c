@@ -100,14 +100,16 @@ const char* fn_8003C7F8(UnkStreamFileTable* self, int index) {
     return (const char*)data + data->offsets[index];
 }
 
-s32 fn_8003C820(UnkStreamFileMgr* self, UnkSoundID* id) {
+#pragma cplusplus on
+extern "C" s32 fn_8004810C(const char* path); /* DVDConvertPathToEntrynum */
+extern "C" s32 fn_8003C820(UnkStreamFileMgr* self, UnkSoundID* id) {
     const char* path = fn_8003C7F8(&self->table, id->index);
-    if (path == NULL) {
+    if (path == 0) {
         return -1;
     }
     return fn_8004810C(path);
 }
-
+#pragma cplusplus reset
 extern void* lbl_804954C8[];
 void* fn_80026FD8(void* self, s16 flag);
 void dtor_80084580(void* ptr);
@@ -125,7 +127,7 @@ void* fn_8003C878(void** self, s16 flag) {
 void fn_8003C8D8(UnkAudienceParam* self) {
     self->unk_0x3C = (self->unk_0x20 - self->unk_0x1C) / self->unk_0x10;
     self->unk_0x40 = (self->unk_0x18 - self->unk_0x1C) / self->unk_0x14;
-    self->unk_0x44 = (self->unk_0xC - lbl_8053B2CC) / (self->unk_0x4 - self->unk_0x8);
+    self->unk_0x44 = (self->unk_0xC - 1.0f) / (self->unk_0x4 - self->unk_0x8);
     self->unk_0x48 = self->unk_0x38 / (self->unk_0x4 - self->unk_0x8);
     self->unk_0x4C = (self->unk_0x28 - self->unk_0x24) / (self->unk_0x4 - self->unk_0x8);
 }

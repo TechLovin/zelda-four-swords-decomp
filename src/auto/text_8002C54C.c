@@ -222,6 +222,10 @@ void fn_8002D404(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = (s16) arg1;
 }
 
+void fn_8002D410(JASDspTChannel* self) {
+    DCFlushRange(self, sizeof(JASDspTChannel));
+}
+
 void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
 }

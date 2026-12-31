@@ -63,8 +63,9 @@ void dtor_80084580(void* ptr);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete);
 
-static inline void JASDisposer_ct(JASDisposer* self) {
+static inline JASDisposer* JASDisposer_ct(JASDisposer* self) {
     self->vtable = lbl_80491B28;
+    return self;
 }
 
 static inline void JASDisposer_dt(JASDisposer* self) {

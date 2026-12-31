@@ -33,3 +33,25 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+UnkActor_802C8E60* fn_802C8E60(UnkActor_802C8E60* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804A8E40;
+        if (self->unk_0x23C == 2) {
+            UnkVec2_80226AE0 tilePos;
+            s32 index;
+
+            Vec2_set(&tilePos, self->mPosX, self->mPosY);
+            index = fn_80226BC4(&tilePos, self->mLayer);
+            index = fn_802D4C10(fn_802D6A9C(), self->mLayer, index);
+            if (index != -1) {
+                fn_802D7D00(fn_802D6A9C(), self->mLayer, index, 0);
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

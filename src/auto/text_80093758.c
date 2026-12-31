@@ -292,6 +292,8 @@ void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TB
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
 
+#define MTXDegToRad(a) (0.01745329252f * (a))
+
 typedef enum J2DRotateAxis {
     ROTATE_X = 'x',
     ROTATE_Y = 'y',
@@ -698,6 +700,28 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
+extern "C" void fn_800946C0(J2DGrafContext* self, const TBox2& box) {
+    fn_8005F48C(self->mBoxPart.mType, self->mBoxPart.mSrcFactor, self->mBoxPart.mDstFactor, 15); /* GX_LO_SET */
+    fn_8005FDF4(self->mPosMtx, 0);
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0xB0, 0, 5);    /* GX_LINESTRIP */
+    f32 x0 = box.i.x;
+    f32 y0 = box.i.y;
+    f32 x1 = box.f.x;
+    f32 y1 = box.f.y;
+    GXPosition3f32(x0, y0, 0.0f);
+    GXColor1u32(self->mColorTL);
+    GXPosition3f32(x1, y0, 0.0f);
+    GXColor1u32(self->mColorTR);
+    GXPosition3f32(x1, y1, 0.0f);
+    GXColor1u32(self->mColorBL);
+    GXPosition3f32(x0, y1, 0.0f);
+    GXColor1u32(self->mColorBR);
+    GXPosition3f32(x0, y0, 0.0f);
+    GXColor1u32(self->mColorTL);
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+
 extern "C" void fn_800947D0(J2DGrafContext* __restrict self, const TVec2* __restrict pos) {
     self->line(self->mPrevPos, *pos);
     self->mPrevPos.x = pos->x;
@@ -777,6 +801,28 @@ extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u6
     fn_80094B2C(self, parent, visible, tag, bounds);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80094B2C(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
+    f32 x0 = bounds.i.x;
+    f32 y0 = bounds.i.y;
+    f32 x1 = bounds.f.x;
+    f32 y1 = bounds.f.y;
+
+    self->mKind = 'PAN1';
+    self->mVisible = visible;
+    self->mInfoTag = tag;
+    self->mUserInfoTag = 0;
+    self->mBounds.set(x0, y0, x1, y1);
+    if (parent != 0) {
+        parent->mPaneTree.appendChild(&self->mPaneTree);
+    }
+    fn_80094A1C(self);
+    fn_80095218(self, parent);
+    self->calcMtx();
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

@@ -319,9 +319,20 @@ struct TBox2 {
     }
     TBox2(const TBox2& other) : i(other.i), f(other.f) {}
 
+    f32 getWidth() const { return f.x - i.x; }
+    f32 getHeight() const { return f.y - i.y; }
+
     /* 0x00 */ TVec2 i;
     /* 0x08 */ TVec2 f;
 };
+
+/* JGeometry::TVec2<s16> */
+struct TVec2S16 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+};
+
+typedef f32 Mtx[3][4];
 
 /* Slot names follow JSystem where the use is clear */
 typedef struct J2DPictureEx {

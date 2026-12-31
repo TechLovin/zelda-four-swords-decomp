@@ -1472,6 +1472,10 @@ extern "C" void* fn_800B193C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
+    return self->append(img, 0, blend);
+}
+
 extern "C" void fn_800B5538(J2DPictureEx* self) {
     if (self->mMaterial != 0) {
         self->mAlpha = self->mMaterial->mMatColor.a;

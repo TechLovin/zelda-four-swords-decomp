@@ -32,13 +32,6 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F78F4(void* manager, u32 name, s32 prevId); /* next actor id with that name, -1 if none */
 
-static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
-    self->x1 += x;
-    self->y1 += y;
-    self->x2 += x;
-    self->y2 += y;
-}
-
 static inline void UnkActor_getRect(const UnkActor_802BACE4* self, UnkRect* rect) {
     rect->x1 = self->unk_0x60.x1;
     rect->y1 = self->unk_0x60.y1;

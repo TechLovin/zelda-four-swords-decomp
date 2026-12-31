@@ -25,11 +25,11 @@ typedef struct UnkScene {
 UnkScene* fn_802D6A9C(void);
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -45,10 +45,13 @@ static inline const UnkBox* UnkScene_getBox(const UnkScene* self, s32 layer) {
 void fn_80226CA8(s32 tile, s32 layer, Vec3f* pos) {
     Vec3f tilePos;
     UnkBox box;
+    f32 x;
+    f32 y;
 
     Vec3f_copy(&tilePos, pos);
     box = *UnkScene_getBox(fn_802D6A9C(), layer);
-    Vec3f_set(&tilePos, (f32)((tile & 0x100) + ((tile & 0xF) << 4)) + box.left,
-              (f32)(((tile >> 1) & 0x100) + (tile & 0xF0)) + box.top, 0.0f);
+    y = ((tile >> 1) & 0x100) + (tile & 0xF0);
+    x = (tile & 0x100) + ((tile & 0xF) << 4);
+    Vec3f_set(&tilePos, x + box.left, y + box.top, 0.0f);
     Vec3f_copy(pos, &tilePos);
 }

@@ -46,3 +46,9 @@ void fn_8024FF9C(UnkPlayer* player, s32 arg1) {
     }
 }
 
+void fn_8024FFB4(UnkPlayer* player, s32 arg1) {
+    if (player->unk_0xD94 < 0) {
+        player->unk_0xD94 = arg1;
+    }
+}
+

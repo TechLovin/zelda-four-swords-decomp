@@ -128,6 +128,12 @@ f64 fn_8007023C(f64 x) {
         }
     }
 }
+
+void fn_8006E100(void);
+void fn_80070314(void) {
+    fn_8006E100();
+}
+
 #pragma auto_inline reset
 
 /* debugger EXI driver */

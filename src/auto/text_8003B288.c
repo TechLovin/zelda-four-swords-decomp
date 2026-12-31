@@ -15,6 +15,16 @@ void fn_8003B2CC(void) {
 
 }
 
+JAISoundHandle* fn_8003B2D0(JAISoundHandle* self, s16 shouldDelete) {
+    if (self != 0) {
+        fn_80025474(self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JAISoundHandle* fn_8003B320(JAISoundHandle* self) {
     self->mSound = 0;
     return self;

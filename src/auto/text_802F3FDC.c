@@ -4,3 +4,8 @@
 void fn_802F3FDC(void) {
 
 }
+
+void fn_802F3FE0(void) {
+
+}
+

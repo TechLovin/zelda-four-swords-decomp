@@ -15,3 +15,23 @@ typedef struct UnkStruct_80390818 {
     /* 0x48 */ UnkSubStruct_80390818* unk_0x48; /* used in states 6-8 */
     /* 0x4C */ UnkSubStruct_80390818* unk_0x4C; /* used in states 1-5 */
 } UnkStruct_80390818;
+
+s32 fn_80390818(UnkStruct_80390818* self) {
+    s32 result = 0;
+
+    switch (self->mState) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            result = 2;
+            break;
+        case 6:
+        case 7:
+        case 8:
+            result = 1;
+            break;
+    }
+    return result;
+}

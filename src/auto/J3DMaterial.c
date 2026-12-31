@@ -1499,6 +1499,14 @@ void fn_800C1978(J3DNBTScale* scale) {
     }
 }
 
+typedef struct J3DTexCoordTableEntry {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+} J3DTexCoordTableEntry; // size 0x3
+
+extern J3DTexCoordTableEntry lbl_80536E8C[11 * 21 * 11]; /* j3dTexCoordTable */
+
 extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
 void fn_800C1B0C(void) {
     u32 i;

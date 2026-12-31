@@ -494,6 +494,24 @@ s32 fn_800BFACC(J3DMaterial* self, u32 maxSize) {
     return 0;
 }
 
+void fn_800BFBF4(J3DMaterial* self) {
+    self->mShape = NULL;
+    self->mNext = NULL;
+    self->mJoint = NULL;
+    self->mMaterialMode = 1;
+    self->mIndex = 0xFFFF;
+    self->mInvalid = 0;
+    self->mDiffFlag = 0;
+    self->mColorBlock = NULL;
+    self->mTexGenBlock = NULL;
+    self->mTevBlock = NULL;
+    self->mIndBlock = NULL;
+    self->mPEBlock = NULL;
+    self->mpOrigMaterial = NULL;
+    self->mpMaterialAnm = NULL;
+    self->mSharedDLObj = NULL;
+}
+
 void fn_800BFC44(void) {
 
 }

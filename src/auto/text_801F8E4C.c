@@ -75,10 +75,7 @@ static inline void deleteActors(UnkStruct_801F8E4C* self) {
 }
 
 extern "C" void fn_801F8E4C(UnkStruct_801F8E4C* self) {
-    for (u32 i = 0; i < 0x400; i++) {
-        deleteActor(self, i);
-    }
-    fn_80456120(self->unk_0x200C);
+    deleteActors(self);
     self->unk_0x200C->unk_0x31 = 1;
     self->unk_0x2010 = 0;
     self->unk_0x2014 = -1;

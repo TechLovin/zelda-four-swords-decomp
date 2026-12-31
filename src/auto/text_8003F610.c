@@ -1555,6 +1555,15 @@ void ICEnable(void) {
     __mtspr(1008, __mfspr(1008) | 0x8000);
 }
 
+void fn_8004109C(void);
+void fn_80041168(void) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    fn_8004109C();
+    OSRestoreInterrupts(enabled);
+}
+
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
@@ -4539,6 +4548,10 @@ s32 fn_80062CC4(TRKBuffer* buffer) {
     reply.replyError = 0;
     fn_80065DC8(&reply, sizeof(CommandReply));
     return 0;
+}
+
+void fn_80062D28(BOOL isConnected) {
+    lbl_804B8090[0] = isConnected;
 }
 
 BOOL fn_80062D34(void) {

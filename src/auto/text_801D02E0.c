@@ -26,7 +26,8 @@ static inline s32 atan2Angle(f32 y, f32 x) {
 }
 
 // Angle from the actor to a target position (0x8000 is half a turn).
-s32 fn_801D02E0(UnkActor* self, const UnkVec2* target) {
-    f32 radians = fn_80093340(lbl_80534C00, target->x - self->pos.x, target->y - self->pos.y);
-    return radians * lbl_8053EFEC;
+#pragma cplusplus on
+extern "C" s32 fn_801D02E0(UnkActor* self, const UnkVec2& target) {
+    return atan2Angle(target.x - self->pos.x, target.y - self->pos.y);
 }
+#pragma cplusplus reset

@@ -240,7 +240,45 @@ u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
+void fn_8002AE68(JASChannel* channel, u32 index, u16 mixConfig); /* JASChannel::setMixConfig */
+void fn_8003750C(JASTrack* track, JASChannel* channel);
+void fn_80038774(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, void* data);
+
 #pragma cplusplus on
+extern "C" bool fn_800385AC(JASTrack* track); /* JASTrack::isMute */
+
+typedef void (*JASChannelCallback)(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, void* data);
+
+/* JASBank::noteOn */
+extern "C" JASChannel* fn_80031484(JASBank* bank, s32 program, u8 key, u8 velocity, u16 priority,
+                                   JASChannelCallback callback, void* data);
+
+/* JAudio2's JASTrack::channelStart */
+static inline JASChannel* JASTrack_channelStart(JASTrack* track, TChannelMgr* mgr, u32 key, u32 velocity,
+                                                u32 updateTimer) {
+    JASBank* bank = 0;
+    if (track->mBankList != 0) {
+        bank = track->mBankList->getBank(track->mBankNumber);
+    }
+    u16 priority = track->mNoteOnPrio | (track->mReleasePrio << 8);
+    JASChannel* channel = fn_80031484(bank, track->mProgNumber, key, velocity, priority, fn_80038774, mgr);
+    if (channel == 0) {
+        return 0;
+    }
+    channel->mUpdateTimer = updateTimer;
+    channel->mSkipSamples = track->mSkipSamples;
+    channel->mVibrate.mDelay = track->mVibDelay;
+    channel->mTremolo.mDelay = track->mTremDelay;
+    for (u32 i = 0; i < 6; i++) {
+        fn_8002AE68(channel, i, track->unk_0x234[i]);
+    }
+    fn_8003750C(track, channel);
+    if (track->mDirectRelease != 0) {
+        channel->mDirectRelease = track->mDirectRelease;
+    }
+    return channel;
+}
+
 class JASCriticalSection {
 public:
     JASCriticalSection() { mLevel = OSDisableInterrupts(); }

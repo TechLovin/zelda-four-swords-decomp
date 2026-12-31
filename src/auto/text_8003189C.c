@@ -66,7 +66,18 @@ struct JASAramStreamLoadTask {
 
 extern "C" {
 extern JASTaskThread* lbl_8053A368; /* JASAramStream::sLoadThread */
+extern u8* lbl_8053A36C;            /* JASAramStream::sReadBuffer */
+extern u32 lbl_8053A370;            /* JASAramStream::sBlockSize */
+extern u32 lbl_8053A374;            /* JASAramStream::sChannelMax */
+extern bool lbl_8053A378;           /* JASAramStream::sSystemPauseFlag */
 extern bool lbl_8053A379;           /* JASAramStream::sFatalErrorFlag */
+extern struct JKRHeap* lbl_8053A2C0; /* JASDram */
+
+JASTaskThread* fn_800282C0(void);                                 /* JASDvd::getThreadPointer */
+void fn_8002AD9C(struct JASChannel* channel, u16 directRelease);  /* JASChannel::release */
+bool fn_8002C420(s32 (*callback)(void*), void* arg);              /* registers a JASDriver callback */
+void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment); /* operator new[] */
+s32 fn_800323C0(void* arg);                                       /* JASAramStream::dvdErrorCheck */
 
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

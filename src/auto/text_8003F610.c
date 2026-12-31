@@ -619,6 +619,11 @@ s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
 }
 
+BOOL fn_8004853C(DVDFileInfo* fileInfo) {
+    fn_8004ADC0(&fileInfo->cb);
+    return TRUE;
+}
+
 BOOL fn_800486C0(char* path, u32 maxlen) {
     return DVDConvertEntrynumToPath(lbl_8053A4F8, path, maxlen);
 }
@@ -1050,7 +1055,4 @@ s32 udp_cc_initialize(void) {
     return -1;
 }
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 

@@ -29,3 +29,17 @@ extern const f32 lbl_8053F2E0;
 
 s32 fn_801D05F8(Actor* actor, Vec3f* pos, f32 range);
 void fn_801DB9CC(Actor* actor);
+
+void fn_801DB950(Actor* actor, s32 state) {
+    switch (state) {
+        case 1:
+            actor->unk_0x250 = -1;
+            actor->unk_0x2A0 = lbl_8053F2E0;
+            actor->unk_0x2AC = 0;
+            fn_801DB9CC(actor);
+            actor->unk_0x2A8 = fn_801D05F8(actor, &actor->unk_0x2BC, actor->unk_0x2B0);
+            break;
+    }
+    actor->mStateTimer = 0;
+    actor->mState = state;
+}

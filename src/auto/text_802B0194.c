@@ -63,3 +63,45 @@ static inline void TBox2_set(TBox2* self, f32 x0, f32 y0, f32 x1, f32 y1) {
     self->y1 = y1;
 }
 
+void fn_802B0194(UnkActor* self) {
+    s32 layer;
+    TBox2* box;
+
+    self->mDirection = self->mParams & 0xF;
+    self->unk_0x244 = (self->mParams >> 7) & 0x1F;
+    self->unk_0x248 = (self->mParams >> 4) & 1;
+    self->unk_0x230 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x24C = 8;
+    self->unk_0x254 = 40;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+
+    layer = self->mLayer;
+    box = UnkScene_getLayerBox(fn_802D6A9C(), layer);
+    self->unk_0x23C = self->mPosZ;
+
+    switch (self->mDirection) {
+    case 0:
+        self->unk_0x234 = self->mPosX;
+        self->unk_0x238 = lbl_80540978 + box->y0;
+        TBox2_set(&self->unk_0x060, lbl_8054097C, lbl_80540980, lbl_80540984, lbl_80540988);
+        break;
+    case 1:
+        self->unk_0x234 = self->mPosX;
+        self->unk_0x238 = lbl_80540978 + box->y0;
+        TBox2_set(&self->unk_0x060, lbl_8054097C, lbl_80540980, lbl_80540984, lbl_80540988);
+        break;
+    case 2:
+        self->unk_0x234 = lbl_80540988 + box->x0;
+        self->unk_0x238 = self->mPosY;
+        TBox2_set(&self->unk_0x060, lbl_80540980, lbl_8054097C, lbl_80540988, lbl_80540984);
+        break;
+    case 3:
+    default:
+        self->unk_0x234 = lbl_80540988 + box->x0;
+        self->unk_0x238 = self->mPosY;
+        TBox2_set(&self->unk_0x060, lbl_80540980, lbl_8054097C, lbl_80540988, lbl_80540984);
+        break;
+    }
+}

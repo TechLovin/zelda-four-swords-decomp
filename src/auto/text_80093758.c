@@ -211,6 +211,15 @@ void fn_80095BC8(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_80096578(J2DPane* self, GXCullMode cullMode) {
+    self->mCullMode = cullMode;
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        iter->setCullBack(cullMode);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800965F0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xB2) = arg1;
 }

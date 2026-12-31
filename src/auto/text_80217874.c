@@ -25,7 +25,8 @@ typedef struct UnkStruct_80217874 {
     /* 0x18 */ UnkActor* mActor;
 } UnkStruct_80217874;
 
-extern f32 lbl_80539D44[]; // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern const f32 lbl_8053FC38; /* 1.0f */
 
 u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);

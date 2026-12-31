@@ -51,6 +51,24 @@ typedef struct Audible {
     /* 0x18 */ AudibleChannel* mChannels[1];
 } Audible;
 
+#pragma cplusplus on
+struct JAIAudible {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JASSoundParams* getOuterParams(int channelIndex);
+
+    /* 0x04 */ u8 unk_0x04[0xC];
+    /* 0x10 */ u8 unk_0x10_0 : 5;
+    /* 0x10 */ u8 mCalcVolume : 1;
+    /* 0x10 */ u8 mCalcFxMix : 1;
+    /* 0x10 */ u8 unk_0x10_7 : 1;
+    /* 0x11 */ u8 mCalcPan : 1;
+    /* 0x11 */ u8 mCalcDolby : 1;
+    /* 0x11 */ u8 mPanFlags : 6;
+    /* 0x12 */ u8 unk_0x12[6];
+    /* 0x18 */ AudibleChannel* mChannels[1];
+};
+#pragma cplusplus reset
+
 typedef struct Audience {
     /* 0x00 */ void* vtable;
     /* 0x04 */ f32 mMaxDistance;
@@ -268,7 +286,7 @@ void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audibl
         if (audible->mCalcVolume) {
             params.mVolume = Audience_calcVolume(self, channel->mDistance);
         } else {
-            params.mVolume = lbl_80543EB4;
+            params.mVolume = 1.0f;
         }
         if (audible->mCalcDolby) {
             params.mDolby = Audience_calcDolby(self, channel->mPosZ);
@@ -278,20 +296,20 @@ void fn_8045A3D8(Audience* self, const JASSoundParams* inParams, Audible* audibl
         if (audible->mCalcPan) {
             if (!(audible->mPanFlags & 1) || ((audible->mPanFlags & 1) && (audible->mPanFlags & 2))) {
                 if (self->mNumPlayers > 2) {
-                    params.mPan = (channelIndex & 1) ? lbl_80543EB4 : lbl_80543EB0;
+                    params.mPan = (channelIndex & 1) ? 1.0f : 0.0f;
                 } else {
                     params.mPan = Audience_calcPan(self, channel);
                 }
                 audible->mPanFlags |= 2;
             } else {
-                params.mPan = lbl_80543EC4;
+                params.mPan = 0.5f;
             }
         }
-        params.mPitch = lbl_80543EB4;
+        params.mPitch = 1.0f;
         if (audible->mCalcFxMix) {
             params.mFxMix = Audience_calcFxMix(self, channel->mDistance);
         } else {
-            params.mFxMix = lbl_80543EB0;
+            params.mFxMix = 0.0f;
         }
         fn_8002DC74(audible->vtable->getOuterParams(audible, channelIndex), inParams, &params);
     }

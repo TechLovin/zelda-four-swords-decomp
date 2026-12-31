@@ -525,7 +525,7 @@ void* fn_800844C4(u32 size, s32 alignment);                            /* operat
 J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPane::search */
 void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
-bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* J2DWindowEx::isSetAnimation (frame material used first) */
+bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the frame material is set and not shared with an earlier one */
 void fn_800AF5F4(J2DMaterial* self, J3DAnmColor* anm);                 /* J2DMaterial::setAnimation */
 }
 
@@ -975,18 +975,20 @@ extern "C" JUTColor fn_800A3FB8(const J2DWindowEx* self) {
 }
 
 extern "C" void fn_800A4018(J2DWindowEx* self, u8 alpha) {
+    J2DColorBlock* colorBlock;
+    int i;
+
     self->mAlpha = alpha;
-    for (u32 i = 0; i < 4; i++) {
-        J2DMaterial* material = self->mFrameMaterial[i];
-        if (material != NULL) {
-            J2DColorBlock* colorBlock = material->getColorBlock();
+    for (i = 0; i < 4; i++) {
+        if (self->mFrameMaterial[i] != NULL) {
+            colorBlock = self->mFrameMaterial[i]->getColorBlock();
             if (colorBlock != NULL) {
                 colorBlock->getMatColor(0)->a = alpha;
             }
         }
     }
     if (self->mContentsMaterial != NULL) {
-        J2DColorBlock* colorBlock = self->mContentsMaterial->getColorBlock();
+        colorBlock = self->mContentsMaterial->getColorBlock();
         if (colorBlock != NULL) {
             colorBlock->getMatColor(0)->a = alpha;
         }

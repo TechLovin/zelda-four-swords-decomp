@@ -2437,9 +2437,6 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {
-    u16 materialNum;
-    u16 i;
-
     lbl_80536C50.setModel(self);
 
     if (self->checkFlag(4)) {
@@ -2457,9 +2454,9 @@ extern "C" void fn_800C2B8C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    materialNum = self->getModelData()->getMaterialNum();
-    for (i = 0; i < materialNum; i++) {
-        lbl_80536C50.setMatPacket(self->getMatPacket(i));
+    u16 materialNum = self->getModelData()->getMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        lbl_80536C50.setMatPacket(&self->mMatPacket[i]);
 
         J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
         if (material->getMaterialAnm() != 0) {
@@ -3364,6 +3361,31 @@ extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
     fn_800468C4(lbl_80536DF4, anmMtx);
 }
 
+extern "C" void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]); /* J3DGetTranslateRotateMtx */
+extern "C" void fn_800C8800(const J3DTransformInfo* info) {
+    J3DJoint* joint = lbl_8053A9EC;
+    J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
+    u16 jntNo = joint->mJntNo;
+    f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
+
+    fn_800BBB8C(info->mRotation[0], info->mRotation[1], info->mRotation[2], info->mTranslate.x * lbl_80536E24.x,
+                info->mTranslate.y * lbl_80536E24.y, info->mTranslate.z * lbl_80536E24.z, anmMtx);
+    fn_800468F8(lbl_80536DF4, anmMtx, lbl_80536DF4);
+    lbl_80536E24.x *= info->mScale.x;
+    lbl_80536E24.y *= info->mScale.y;
+    lbl_80536E24.z *= info->mScale.z;
+    if (!checkScaleOne(&lbl_80536E24)) {
+        mtxBuffer->setScaleFlag(jntNo, 0);
+        fn_800932D4(lbl_80536DF4, anmMtx, lbl_80536E24.x, lbl_80536E24.y, lbl_80536E24.z);
+        anmMtx[0][3] = lbl_80536DF4[0][3];
+        anmMtx[1][3] = lbl_80536DF4[1][3];
+        anmMtx[2][3] = lbl_80536DF4[2][3];
+    } else {
+        mtxBuffer->setScaleFlag(jntNo, 1);
+        fn_800468C4(lbl_80536DF4, anmMtx);
+    }
+}
+
 extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     J3DJoint* joint;
 
@@ -3481,6 +3503,23 @@ void fn_800C9D1C(void) {
 
 }
 
+/* J3DCurrentMtx::setCurrentTexMtx */
+static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4, u8 mtx5,
+                                                  u8 mtx6, u8 mtx7) {
+    currentMtx[0] = mtx0 << 6 | mtx1 << 12 | mtx2 << 18 | mtx3 << 24;
+    currentMtx[1] = mtx4 | mtx5 << 6 | mtx6 << 12 | mtx7 << 18;
+}
+
+/* J3DMaterialFactory::newTexGenNum */
+static inline u32 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTexGenNumIdx != 0xFF) {
+        return factory->mpTexGenNum[initData->mTexGenNumIdx];
+    }
+    return 0;
+}
+
 void* fn_800CA644(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049A4A0;
@@ -3518,23 +3557,6 @@ static inline u32 J3DMaterialFactory_countStages(const J3DMaterialFactory* facto
         return tevStageNum > stageCount ? tevStageNum : stageCount;
     }
     return tevStageNum;
-}
-
-/* J3DCurrentMtx::setCurrentTexMtx */
-static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4, u8 mtx5,
-                                                  u8 mtx6, u8 mtx7) {
-    currentMtx[0] = mtx0 << 6 | mtx1 << 12 | mtx2 << 18 | mtx3 << 24;
-    currentMtx[1] = mtx4 | mtx5 << 6 | mtx6 << 12 | mtx7 << 18;
-}
-
-/* J3DMaterialFactory::newTexGenNum */
-static inline u32 J3DMaterialFactory_newTexGenNum(const J3DMaterialFactory* factory, s32 idx) {
-    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
-
-    if (initData->mTexGenNumIdx != 0xFF) {
-        return factory->mpTexGenNum[initData->mTexGenNumIdx];
-    }
-    return 0;
 }
 
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags) {

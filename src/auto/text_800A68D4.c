@@ -193,11 +193,14 @@ typedef struct J2DTextBoxEx {
     /* 0x9C */ virtual void unk_0x9C();
     /* 0xA0 */ virtual JUTFont* getFont();
 
-    /* 0x004 */ u8 unk_0x004[0xB2 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0xB0 - 0x4];
+    /* 0x0B0 */ bool mVisible;
+    /* 0x0B1 */ u8 unk_0x0B1;
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 unk_0x0B3[0x138 - 0xB3];
     /* 0x138 */ J2DMaterial* mMaterial;
-    /* 0x13C */ u8 unk_0x13C[0x140 - 0x13C];
+    /* 0x13C */ u16 mAnmVisibilityIndex;
+    /* 0x13E */ u8 unk_0x13E[0x140 - 0x13E];
     /* 0x140 */ u8 unk_0x140; // set when the destructor has to delete mMaterial
     /* 0x144 */ J2DAnmVisibilityFull* mAnmVisibility;
 } J2DTextBoxEx;

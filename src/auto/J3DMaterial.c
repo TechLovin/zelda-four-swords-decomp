@@ -408,6 +408,50 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
+/* J3DDrawBuffer and the packets it sorts */
+#pragma cplusplus on
+class J3DDrawBuffer;
+
+class J3DPacket {
+public:
+    /* 0x00 vtable */
+    /* 0x08 */ virtual int entry(J3DDrawBuffer* buffer);
+    /* 0x0C */ virtual void draw();
+
+    void drawClear() {
+        mpNextPacket = 0;
+        mpFirstChild = 0;
+    }
+
+    /* 0x04 */ J3DPacket* mpNextPacket;
+    /* 0x08 */ J3DPacket* mpFirstChild;
+    /* 0x0C */ void* mpUserData;
+}; // size 0x10
+
+class J3DMatPacket : public J3DPacket {
+public:
+    /* 0x10 */ u8 unk_0x10[0x1C];
+    /* 0x2C */ J3DPacket* mpShapePacket;
+};
+
+class J3DDrawBuffer {
+public:
+    typedef void (J3DDrawBuffer::*DrawFunc)() const;
+
+    /* 0x00 */ J3DPacket** mpBuffer;
+    /* 0x04 */ u32 mEntryTableSize;
+    /* 0x08 */ u32 mDrawMode;
+    /* 0x0C */ u32 mSortMode;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ J3DPacket* mpCallBackPacket;
+};
+
+extern "C" {
+extern J3DDrawBuffer::DrawFunc lbl_8049A8A0[2];       /* J3DDrawBuffer::drawFuncTable */
+void fn_800BC468(J3DPacket* self, J3DPacket* packet); /* J3DPacket::addChildPacket */
+}
+#pragma cplusplus reset
+
 extern u8 lbl_8049BA0C[];
 HandlerTable* fn_800BDC0C(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

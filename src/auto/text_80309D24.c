@@ -63,6 +63,20 @@ u32 fn_80309D6C(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
     return self->unk_0x24[port] & mask;
 }
 
+f32 fn_80309F20(UnkStruct_8030ABFC* self, s32 port) {
+    f32 value;
+
+    if (port == PORT_NONE) {
+        return lbl_80541670;
+    }
+    value = (fn_80309D24(self, port, 4) ? lbl_80541674 : lbl_80541670) +
+            (fn_80309D24(self, port, 8) ? lbl_80541678 : lbl_80541670);
+    if (fn_80309D24(self, port, 3)) {
+        value *= lbl_8054167C;
+    }
+    return value;
+}
+
 u8 fn_8030A308(UnkStruct_8030ABFC* self, s32 port) {
     if (port == PORT_NONE) {
         return FALSE;

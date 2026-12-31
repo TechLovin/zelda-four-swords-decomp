@@ -16,8 +16,6 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void unkVirtual_0x24();
 
-    void setUnk10C(s32 value) { unk_0x10C = value; }
-
     /* 0x004 */ u8 unk_0x004[0x108];
     /* 0x10C */ s32 unk_0x10C;
 };

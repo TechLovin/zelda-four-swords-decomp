@@ -34,3 +34,37 @@ u8 fn_801CD2F8(s32 index);
 void fn_801D3DAC(UnkActor_801D3CBC* self, s32 frame);
 void fn_801D41B8(UnkActor_801D3CBC* self);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_801D3CBC(UnkActor_801D3CBC* self) {
+    s32 frame;
+
+    switch (self->unk_0x248) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 13:
+            return;
+        case 23:
+            if (self->unk_0x524 & 0x200) {
+                fn_801D41B8(self);
+            }
+            return;
+    }
+
+    frame = self->unk_0x348;
+    switch (self->unk_0x248) {
+        case 24:
+        case 25:
+        case 26:
+            frame = self->unk_0x098 + 0x3C;
+            break;
+    }
+    fn_801D3DAC(self, frame);
+
+    if ((self->unk_0x230 & 0x10000) && !fn_801CD2F8(self->unk_0x004)) {
+        Vec3f pos;
+        fn_801CD150(&self->mPos, &pos);
+        fn_803075AC(self->unk_0x198, 8, &pos, 0x176, 0, 2, -1, 0, 0, 0);
+    }
+}

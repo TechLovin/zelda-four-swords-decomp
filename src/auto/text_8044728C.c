@@ -79,3 +79,29 @@ struct UnkStruct_80529DEC {
 extern "C" UnkStruct_80529DEC lbl_80529DEC;
 extern "C" UnkOniScreen* lbl_8053AF00;
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkOniScreen* fn_8044728C(UnkOniScreen* self) {
+    self->mVtable = lbl_804B1BE8;
+    lbl_8053AF00 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490400, 0x1100000, lbl_80529DEC.mArchive);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x08[i] = new UnkPane();
+        fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_80490038[i][6]));
+
+        self->unk_0x18[i] = new UnkPane();
+        fn_80402F04(self->unk_0x18[i], self->mScreen->search(lbl_80490038[i][23]));
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x28[i] = 0;
+        self->unk_0x2C[i] = 0;
+    }
+    self->unk_0x30 = 0;
+    return self;
+}
+#pragma cplusplus reset

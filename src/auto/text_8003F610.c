@@ -2655,6 +2655,38 @@ void L2GlobalInvalidate(void) {
     }
 }
 
+extern u32 PPCMfhid2(void);
+extern void PPCMthid2(u32 newHid2);
+void DMAErrorHandler(OSError error, OSContext* context, ...) {
+    u32 hid2 = PPCMfhid2();
+
+    OSReport("Machine check received\n");
+    OSReport("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
+    if (!(hid2 & 0x00F00000) || !(context->srr1 & 0x00200000)) {
+        OSReport("Machine check was not DMA/locked cache related\n");
+        OSDumpContext(context);
+        PPCHalt();
+    }
+
+    OSReport("DMAErrorHandler(): An error occurred while processing DMA.\n");
+    OSReport("The following errors have been detected and cleared :\n");
+
+    if (hid2 & 0x00800000) {
+        OSReport("\t- Requested a locked cache tag that was already in the cache\n");
+    }
+    if (hid2 & 0x00400000) {
+        OSReport("\t- DMA attempted to access normal cache\n");
+    }
+    if (hid2 & 0x00200000) {
+        OSReport("\t- DMA missed in data cache\n");
+    }
+    if (hid2 & 0x00100000) {
+        OSReport("\t- DMA queue overflowed\n");
+    }
+
+    PPCMthid2(hid2);
+}
+
 #pragma dont_inline on
 void __OSCacheInit(void) {
     u32 oldMSR;
@@ -3474,6 +3506,55 @@ void fn_800450A8(void) {
 
 }
 
+#pragma dont_inline on
+void __OSThreadInit(void) {
+    OSThread* thread = &RunQueue_804B4E18.DefaultThread;
+    OSThread* prev;
+    s32 priority;
+
+    thread->state = OS_THREAD_STATE_RUNNING;
+    thread->attr = OS_THREAD_ATTR_DETACH;
+    thread->priority = thread->base = 16;
+    thread->suspend = 0;
+    thread->val = (void*)-1;
+    thread->mutex = NULL;
+    OSInitThreadQueue(&thread->queueJoin);
+    thread->queueMutex.head = thread->queueMutex.tail = NULL;
+
+    __OSFPUContext = &thread->context;
+
+    OSClearContext(&thread->context);
+    OSSetCurrentContext(&thread->context);
+    thread->stackBase = _stack_addr;
+    thread->stackEnd = (u32*)_stack_end;
+    *thread->stackEnd = OS_THREAD_STACK_MAGIC;
+
+    SwitchThreadCallback_80539C20(__OSCurrentThread, thread);
+    __OSCurrentThread = thread;
+    OSClearStack(0);
+
+    RunQueueBits_8053A488 = 0;
+    RunQueueHint_8053A48C = FALSE;
+    for (priority = OS_PRIORITY_MIN; priority <= OS_PRIORITY_MAX; priority++) {
+        OSInitThreadQueue(&RunQueue_804B4E18.RunQueue[priority]);
+    }
+
+    OSInitThreadQueue(&__OSActiveThreadQueue);
+    prev = __OSActiveThreadQueue.tail;
+    if (prev == NULL) {
+        __OSActiveThreadQueue.head = thread;
+    } else {
+        prev->linkActiveNext = thread;
+    }
+    thread->linkActivePrev = prev;
+    thread->linkActiveNext = NULL;
+    __OSActiveThreadQueue.tail = thread;
+
+    OSClearContext(&RunQueue_804B4E18.IdleContext);
+    Reschedule_8053A490 = 0;
+}
+#pragma dont_inline reset
+
 void OSInitThreadQueue(OSThreadQueue* queue) {
     queue->head = queue->tail = NULL;
 }
@@ -4126,6 +4207,17 @@ BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo) {
 BOOL fn_8004853C(DVDFileInfo* fileInfo) {
     fn_8004ADC0(&fileInfo->cb);
     return TRUE;
+}
+
+static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
+    u32 i = maxlen;
+
+    while (i > 0 && *src != 0) {
+        *dest++ = *src++;
+        i--;
+    }
+
+    return maxlen - i;
 }
 
 BOOL fn_800486C0(char* path, u32 maxlen) {
@@ -10649,25 +10741,28 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
             }
 
             while (TRUE) {
-                do {
-                    *replyBufferId = fn_80061A3C();
-                } while (*replyBufferId == -1 && (!readErr || ++counter < 79999980));
-
-                if (*replyBufferId != -1) {
-                    badReply = FALSE;
-                    replyBuffer = TRKGetBuffer(*replyBufferId);
-                    fn_80061684(replyBuffer, 0);
-                    fn_80062D44(replyBuffer->data, replyBuffer->length);
-                    msgCommand = replyBuffer->data[4];
-                    MWTRACE(1, "msg_command : 0x%02x hdr->cmdID 0x%02x\n", msgCommand, msgCommand);
-
-                    if (msgCommand < DSMSG_ReplyACK) {
-                        fn_8006198C(*replyBufferId);
-                        *replyBufferId = -1;
+                *replyBufferId = fn_80061A3C();
+                if (*replyBufferId == -1) {
+                    if (!readErr || ++counter < 79999980) {
                         continue;
                     }
                 }
-                break;
+                if (*replyBufferId == -1) {
+                    break;
+                }
+
+                badReply = FALSE;
+                replyBuffer = TRKGetBuffer(*replyBufferId);
+                fn_80061684(replyBuffer, 0);
+                fn_80062D44(replyBuffer->data, replyBuffer->length);
+                msgCommand = replyBuffer->data[4];
+                MWTRACE(1, "msg_command : 0x%02x hdr->cmdID 0x%02x\n", msgCommand, msgCommand);
+
+                if (msgCommand >= DSMSG_ReplyACK) {
+                    break;
+                }
+                fn_8006198C(*replyBufferId);
+                *replyBufferId = -1;
             }
 
             if (*replyBufferId != -1) {

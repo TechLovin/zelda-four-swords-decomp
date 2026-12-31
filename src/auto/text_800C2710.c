@@ -2110,6 +2110,21 @@ s32 fn_800CBC48(void) {
     return 0x50454E4C;
 }
 
+extern u8 lbl_8049AA38[];
+extern u8 lbl_8049A4D0[];
+HandlerTable* fn_800CBC54(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AA38;
+        if (self != NULL) {
+            self->vtable = lbl_8049A4D0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800CBCB0(void) {
 
 }

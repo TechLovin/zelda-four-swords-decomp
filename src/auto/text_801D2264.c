@@ -10,3 +10,13 @@ typedef struct AnimPlayer {
 } AnimPlayer;
 
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
+
+s32 fn_801D2264(AnimPlayer* anim, s32 index, s32 mode) {
+    s32 changed = 0;
+
+    if (anim->index != index) {
+        fn_801D22DC(anim, index, mode, 1);
+        changed = 1;
+    }
+    return changed;
+}

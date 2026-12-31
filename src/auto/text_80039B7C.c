@@ -459,6 +459,13 @@ extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
  * (it calls the interpreter's small functions). Drop the pragma once the file is split there. */
 #pragma dont_inline on
 
+UnkNodeOwner* fn_8003AA08(UnkNodeOwner* self, UnkNode* node) {
+    fn_8003A50C((struct JAUAudioArcInterpreter*)self);
+    self->vtable = lbl_80495408;
+    self->unk_0x0C = node;
+    return self;
+}
+
 u8 fn_8003AA54(struct JAUAudioArcInterpreter* self, const void* data) {
     return fn_8003A570(self, data);
 }

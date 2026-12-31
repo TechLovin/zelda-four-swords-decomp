@@ -112,6 +112,8 @@ extern const f32 lbl_8053B290;
 /* Up to fn_8003A4E0: the DSP task code, a separate original file built for size with 32-byte function
  * alignment (its loops aren't unrolled and are padded with nops). */
 #pragma push
+#pragma optimize_for_size on
+#pragma function_align 32
 
 void fn_80039B80(u32 index) {
     u32 commands[2];

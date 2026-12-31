@@ -88,3 +88,12 @@ void fn_8002635C(JAISoundParamsMove* self, f32 value, u32 count) {
     }
 }
 
+void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count) {
+    if (count == 0) {
+        self->mParams.mPan = value;
+        self->mPan.mCount = 0;
+    } else {
+        JAISoundParamTransition_set(&self->mPan, value, self->mParams.mPan, count);
+    }
+}
+

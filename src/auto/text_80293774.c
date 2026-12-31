@@ -42,9 +42,40 @@ u8 fn_80251AEC(UnkPlayer* self, s32 state); /* requests a state change */
 void fn_8030BD3C(void* arg0, s32 arg1);
 
 static inline void Vec3f_copy(f32* dst, const f32* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)src;
     f32 z = src[2];
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
 
-    *(__vec2x32float__*)dst = xy;
     dst[2] = z;
+    *(__vec2x32float__*)dst = xy;
+}
+
+void fn_80293774(UnkPlayer* self) {
+    if (self->mTimer == 60) {
+        if (self->mState != 0x1D) {
+            if (self->mLayer < 8) {
+                Vec3f pos;
+
+                pos.x = self->mPos.x;
+                pos.y = self->mPos.y;
+                pos.z = self->mPos.z;
+                pos.y += lbl_80540614;
+                pos.z += lbl_805405A8;
+                fn_8013CC50(self->mLayer, &pos, 0x17D, 1, 0, NULL, NULL, 1, lbl_80540600);
+            } else if (self->mLayer >= 8 && self->unk_0xCE4 < 8) {
+                fn_8024EFA0(self, 0);
+            }
+        }
+        self->unk_0x3FD = 0;
+    } else if (self->mTimer >= 118) {
+        if (self->mLayer < 8) {
+            Vec3f_copy(&self->unk_0xCB0.x, &self->mPos.x);
+        }
+        self->unk_0x124D = 0;
+        if (fn_80251AEC(self, 0x21)) {
+            self->mLayer = self->unk_0xCE4;
+            Vec3f_copy(&self->mPos.x, &self->unk_0xCD4.x);
+            fn_8030BD3C(self->unk_0xBEC, self->unk_0x4);
+        }
+    }
+    self->mTimer++;
 }

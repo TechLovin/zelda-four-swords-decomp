@@ -62,14 +62,20 @@ void fn_8003C30C(JAUSoundTable* self, const void* data);     /* JAUSoundTable::i
 void fn_8003C5CC(JAUSoundNameTable* self, const void* data); /* JAUSoundNameTable::init */
 }
 
-struct JAUSoundTable {
+/* JASGlobalInstance<JAUSoundTable> */
+struct JAUSoundTableInstance {
+    JAUSoundTableInstance(bool setInstance) {
+        if (setInstance) {
+            lbl_8053A288 = (JAUSoundTable*)this;
+        }
+    }
+};
+
+struct JAUSoundTable : public JAUSoundTableInstance {
     /* 0x0 */ const void* mHeader;
     /* 0x4 */ const void* mRoot;
 
-    JAUSoundTable(bool setInstance) {
-        if (setInstance) {
-            lbl_8053A288 = this;
-        }
+    JAUSoundTable(bool setInstance) : JAUSoundTableInstance(setInstance) {
         mHeader = 0;
         mRoot = 0;
     }
@@ -144,12 +150,13 @@ extern "C" void fn_8003D5D8(JAUSection* self) {
 
 /* JAUSection::newSoundTable */
 extern "C" JAUSoundTable* fn_8003D65C(JAUSection* self, const void* bst, u32 size, bool setInstance) {
+    JAUSoundTable* table;
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         if (size != 0) {
             bst = fn_8003DD3C(self, bst, size, 4);
         }
-        JAUSoundTable* table = new JAUSoundTable(setInstance);
+        table = new JAUSoundTable(setInstance);
         fn_8003C30C(table, bst);
         self->mSectionHeap->mSoundTable = table;
         self->mBst = bst;
@@ -161,13 +168,14 @@ extern "C" JAUSoundTable* fn_8003D65C(JAUSection* self, const void* bst, u32 siz
 extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u32 size, bool setInstance) {
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        const void* data = bstn;
         if (size != 0) {
-            bstn = fn_8003DD3C(self, bstn, size, 4);
+            data = fn_8003DD3C(self, bstn, size, 4);
         }
         JAUSoundNameTable* table = new JAUSoundNameTable(setInstance);
-        fn_8003C5CC(table, bstn);
+        fn_8003C5CC(table, data);
         self->mSectionHeap->mSoundNameTable = table;
-        self->mBstn = bstn;
+        self->mBstn = data;
     }
     return self->mSectionHeap->mSoundNameTable;
 }

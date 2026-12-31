@@ -1301,6 +1301,34 @@ extern "C" void fn_80097F50(J2DPicture* self, const ResTIMG* img, const ResTLUT*
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80097FE4(J2DPicture* self, const ResTIMG* img, const ResTLUT* tlut) {
+    if (self->mTextureNum != 0) {
+        return;
+    }
+    if (img != 0) {
+        if (self->mTexture[0] == 0) {
+            self->mTexture[0] = new JUTTexture(img, 0);
+            if (self->mTexture[0] != 0) {
+                self->mTextureNum++;
+                self->unk_0x111 = (self->unk_0x111 & 0xE) | 1;
+            }
+        } else {
+            fn_800923D8(self->mTexture[0], img, 0);
+            self->mTextureNum++;
+            self->unk_0x111 = (self->unk_0x111 & 0xE) | 1;
+        }
+    }
+    self->mPalette = 0;
+    if (tlut != 0 && self->mPalette == 0) {
+        self->mPalette = new JUTPalette(0, tlut);
+        if (self->mTexture[0] != 0) {
+            fn_800926F0(self->mTexture[0], self->mPalette);
+        }
+    }
+}
+#pragma cplusplus reset
+
 /* J2DPicture::~J2DPicture */
 extern "C" void* dtor_8009828C(J2DPicture* self, s16 flag) {
     if (self != 0) {

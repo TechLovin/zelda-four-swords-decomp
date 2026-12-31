@@ -298,6 +298,9 @@ void fn_800BB798(J3DDrawMtxData* self);  /* J3DDrawMtxData::J3DDrawMtxData */
 void fn_800C8DAC(J3DJoint* self);        /* J3DJoint::recursiveCalc */
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab); /* PSMTXConcat */
 void fn_800E3890(u32 arg0);              /* J3DMtxCalc::setMtxBuffer */
+void fn_800BB7E8(f32 (*mtx)[4]);                      /* J3DCalcBBoardMtx */
+void fn_800BB8D8(f32 (*mtx)[4]);                      /* J3DCalcYBBoardMtx */
+void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]); /* J3DPSCalcInverseTranspose */
 
 typedef struct J3DVertexBuffer {
     /* 0x00 */ void* mVtxData;

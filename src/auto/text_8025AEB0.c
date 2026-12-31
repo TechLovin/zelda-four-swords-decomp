@@ -14,3 +14,8 @@ void fn_8025AEB0(UnkStruct_8025AEB0* arg0) {
     arg0->unk_0x124D = 1;
     arg0->unk_0x458 = 0;
 }
+
+void fn_8025AEC4(UnkStruct_8025AEB0* arg0) {
+    arg0->unk_0x11F8 = -1;
+}
+

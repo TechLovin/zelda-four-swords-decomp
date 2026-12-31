@@ -1,2 +1,46 @@
 /* Functions from 0x801DA7C0 to 0x801DAA48, found by decomp-toolkit. */
 #include "common.h"
+
+#define ANIM_FRAME_MAX 0x2F
+#define ANIM_PATTERN_END 0xFF
+
+#define ANIM_FLAG_STOPPED 0x1
+#define ANIM_FLAG_LOOPED 0x2
+
+typedef struct UnkAnim_801DA7C0 {
+    /* 0x00 */ s32 pattern;
+    /* 0x04 */ s32 frame;
+    /* 0x08 */ s32 timer;
+    /* 0x0C */ s32 step;
+    /* 0x10 */ s32 mode;
+    /* 0x14 */ s32 flags;
+} UnkAnim_801DA7C0;
+
+extern void* lbl_804A4DA8[];
+extern const u8* lbl_804A4E68[]; // frames of each pattern, ends with 0xFF
+extern const u8* lbl_804A4EA8[]; // duration of each step
+
+static inline void UnkAnim_updateFrame(UnkAnim_801DA7C0* self) {
+    self->frame = lbl_804A4E68[self->pattern][self->step];
+}
+
+static inline void UnkAnim_start(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {
+    self->pattern = pattern;
+    self->timer = 0;
+    self->step = 0;
+    self->mode = mode;
+    self->flags = 0;
+    UnkAnim_updateFrame(self);
+}
+
+static inline s32 UnkAnim_getFrame(UnkAnim_801DA7C0* self) {
+    s32 frame = self->frame;
+
+    if (frame > ANIM_FRAME_MAX) {
+        return ANIM_FRAME_MAX;
+    }
+    if (frame < 0) {
+        return 0;
+    }
+    return frame;
+}

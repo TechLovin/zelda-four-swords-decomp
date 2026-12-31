@@ -1359,6 +1359,61 @@ s32 fn_800569C8(s32 chan) {
     return CARD_RESULT_READY;
 }
 
+s32 fn_800576A4(CARDFileInfo* fileInfo) {
+    CARDControl* card;
+    s32 result;
+
+    result = fn_80053214(fileInfo->chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    fileInfo->chan = -1;
+    return fn_800532CC(card, CARD_RESULT_READY);
+}
+
+s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo) {
+    s32 result = fn_80057828(chan, fileName, size, fileInfo, fn_800522B8);
+    if (result < 0) {
+        return result;
+    }
+
+    return fn_80053480(chan);
+}
+
+s32 fn_80057EBC(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset) {
+    s32 result = fn_80057D78(fileInfo, buf, length, offset, fn_800522B8);
+    if (result < 0) {
+        return result;
+    }
+
+    return fn_80053480(fileInfo->chan);
+}
+
+void fn_80058074(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+    CARDFileInfo* fileInfo;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    fileInfo = card->fileInfo;
+    result = fn_800549E4(chan, card->sectorSize * (u32)fileInfo->iBlock, card->sectorSize, card->buffer, fn_80057F04);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    fn_800532CC(card, result);
+    callback(chan, result);
+}
+
 void fn_80059D9C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = arg1;
     M2C_FIELD(arg0, s32 *, 0x10) = arg2;

@@ -41,11 +41,10 @@ static inline f32 fabsf(f32 x) {
 
 void fn_8036D858(void* self, const Vec3_8036D858* pos) {
     s32 count = getCount(fn_801F856C());
-    UnkLeaf_8036D858* leaf;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        leaf = fn_801F856C()->mActors[i];
+        UnkLeaf_8036D858* leaf = getActor(fn_801F856C(), i);
 
         if (leaf != NULL && leaf->mName == 'LEAF' && leaf->unk_0x11C == 1) {
             if (fn_80047204(pos, &leaf->mPos) <= lbl_80542D10 &&

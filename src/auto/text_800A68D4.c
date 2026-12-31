@@ -605,12 +605,16 @@ typedef struct J2DTevSwapModeTableInfo {
 } J2DTevSwapModeTableInfo; // size 0x4
 
 typedef struct J2DMaterialInitData {
-    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x00 */ u8 unk_0x00[0x2];
+    /* 0x02 */ u8 mColorChanNumIdx;
+    /* 0x03 */ u8 mTexGenNumIdx;
     /* 0x04 */ u8 mTevStageNumIdx;
     /* 0x05 */ u8 mDitherIdx;
     /* 0x06 */ u8 unk_0x06[0x2];
     /* 0x08 */ u16 mMatColorIdx[2];
-    /* 0x0C */ u8 unk_0x0C[0x4A - 0x0C];
+    /* 0x0C */ u16 mColorChanIdx[4];
+    /* 0x14 */ u16 mTexCoordIdx[8];
+    /* 0x24 */ u8 unk_0x24[0x4A - 0x24];
     /* 0x4A */ u16 mTevKColorIdx[4];
     /* 0x52 */ u8 unk_0x52[0x9A - 0x52];
     /* 0x9A */ u16 mTevStageIdx[16];
@@ -1054,13 +1058,7 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
 }
 
 extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexMtx* __restrict mtx) {
-    self->mIndTexMtx[index].mMtx[0][0] = mtx->mMtx[0][0];
-    self->mIndTexMtx[index].mMtx[0][1] = mtx->mMtx[0][1];
-    self->mIndTexMtx[index].mMtx[0][2] = mtx->mMtx[0][2];
-    self->mIndTexMtx[index].mMtx[1][0] = mtx->mMtx[1][0];
-    self->mIndTexMtx[index].mMtx[1][1] = mtx->mMtx[1][1];
-    self->mIndTexMtx[index].mMtx[1][2] = mtx->mMtx[1][2];
-    self->mIndTexMtx[index].mScaleExp = mtx->mScaleExp;
+    self->mIndTexMtx[index] = *mtx;
 }
 
 extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {

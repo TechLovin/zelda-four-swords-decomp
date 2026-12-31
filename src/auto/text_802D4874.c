@@ -44,3 +44,24 @@ static inline u64 getNibbles(UnkStruct_802D7544* self, s32 layer) {
     }
     return getScene()->unk_0x1048[self->unk_0x18][self->unk_0x14][layer - 7];
 }
+
+extern "C" void fn_802D4874(UnkStruct_802D7544* self, s32 layer, u16 tileIndex, u64* outMask, u64* outNibbles) {
+    s32 layerIndex = layer < 8 ? 0 : layer - 7;
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        if (getScene()->getTileIndex(layerIndex, i) == 0) {
+            getScene()->setTileIndex(layerIndex, i, tileIndex);
+            break;
+        }
+    }
+    *outMask = 1;
+    while (TRUE) {
+        if (i == 0) {
+            break;
+        }
+        i--;
+        *outMask <<= 1;
+    }
+    *outNibbles = getNibbles(self, layer);
+}

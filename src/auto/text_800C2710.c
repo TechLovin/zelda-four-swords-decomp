@@ -3691,6 +3691,12 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+extern "C" void* lbl_8049AE4C[]; /* J3DAnmVisibilityFull vtable */
+extern "C" void* lbl_8049AE5C[]; /* J3DAnmTransformKey vtable */
+extern "C" s32 fn_800D0618(void) {
+    return 6;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);

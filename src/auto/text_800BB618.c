@@ -25,3 +25,7 @@ void fn_800BF420(void) {
 
 }
 
+void fn_800BF424(void) {
+
+}
+

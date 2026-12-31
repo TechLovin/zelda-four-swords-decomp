@@ -18,3 +18,14 @@ s32 fn_802F9908(UnkTileLayers* self, s32 layer, s32 index) {
     }
     return tile;
 }
+
+void fn_802F9974(UnkTileLayers* self, s32 layer, s32 index, u16 tile) {
+    if (layer >= 0 && layer < 4) {
+        self->layers[layer][index] = tile;
+    } else if (layer >= 4 && layer < 8) {
+        self->layers[layer][index] = tile;
+    } else {
+        self->layers[layer][index] = tile;
+    }
+}
+

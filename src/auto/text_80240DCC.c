@@ -29,17 +29,20 @@ struct UnkActor {
     /* 0x0CE4 */ s32 unk_0xCE4;
     /* 0x0CE8 */ u8 unk_0xCE8;
     /* 0x0CE9 */ u8 pad_0xCE9[0x1240 - 0xCE9];
-    /* 0x1240 */ s32 unk_0x1240;
-    /* 0x1244 */ s32 unk_0x1244;
+    /* 0x1240 */ struct UnkStateMachine {
+        /* 0x0 */ s32 mState;
+        /* 0x4 */ s32 mNextState;
 
-    bool isState(s32 state) const {
-        s32 current = unk_0x1240;
-        bool result = false;
-        if (current == state || unk_0x1244 == state) {
-            result = true;
+        bool isState(const s32& state) const {
+            bool result = false;
+            if (mState == state || mNextState == state) {
+                result = true;
+            }
+            return result;
         }
-        return result;
-    }
+    } unk_0x1240;
+
+    bool isState(s32 state) const { return unk_0x1240.isState(state); }
     bool hasId() const {
         bool result = false;
         if (unk_0xCE8 != 0 && unk_0x3B4 != 8) {

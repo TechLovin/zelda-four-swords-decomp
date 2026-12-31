@@ -7,8 +7,6 @@
 #pragma exceptions on
 
 struct JAISoundID {
-    JAISoundID(const JAISoundID& other) { mId = other.mId; }
-
     /* 0x0 */ u32 mId;
 }; // size 0x4
 

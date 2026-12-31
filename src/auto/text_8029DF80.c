@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkTileLayers {
     /* 0x00 */ u8 unk_0x00[0x28];
@@ -18,3 +19,23 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_802F9974(UnkTileLayers* self, s32 layer, s32 index, u16 tile);
 
+void fn_8029DF80(void* self, s32 index, s32 layer, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
+    s32 pos = index;
+
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile0);
+    pos++;
+    if ((pos & 0xF) == 0) {
+        pos += 0xF0;
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile1);
+    pos = index + 0x10;
+    if ((index & 0x100) != (pos & 0x100)) {
+        pos = index + 0x110;
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile2);
+    pos++;
+    if ((pos & 0xF) == 0) {
+        pos += 0xF0;
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile3);
+}

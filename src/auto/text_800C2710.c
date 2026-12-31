@@ -6456,6 +6456,55 @@ extern "C" void fn_800DD504(J3DTexGenBlockBasic* self, const Mtx modelMtx) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DD644(J3DTexGenBlockBasic* self) {
+    for (s32 i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            u32 mode = ((J3DTexMtx*)self->mTexMtx[i])->mInfo & 0x3F;
+            self->mTexCoord[i].mTexMtxReg = self->mTexCoord[i].mTexGenMtx;
+            switch (mode) {
+            case 1:
+            case 6:
+            case 7:
+                self->mTexCoord[i].mTexMtxReg = 0x1E; /* GX_TEXMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 2:
+            case 8: {
+                Mtx invViewMtx;
+                fn_800469C4(lbl_80536C50.mViewMtx, invViewMtx);
+                self->mTexCoord[i].mTexMtxReg = 0; /* GX_PNMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], invViewMtx);
+                break;
+            }
+            case 3:
+            case 9:
+                self->mTexCoord[i].mTexMtxReg = 0; /* GX_PNMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 5:
+            case 10:
+            case 11: {
+                Mtx invViewMtx;
+                fn_800469C4(lbl_80536C50.mViewMtx, invViewMtx);
+                invViewMtx[0][3] = 0.0f;
+                invViewMtx[1][3] = 0.0f;
+                invViewMtx[2][3] = 0.0f;
+                self->mTexCoord[i].mTexMtxReg = 0x1E; /* GX_TEXMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], invViewMtx);
+                break;
+            }
+            default:
+                self->mTexCoord[i].mTexMtxReg = 0x3C; /* GX_IDENTITY */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

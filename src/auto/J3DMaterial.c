@@ -687,11 +687,6 @@ void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameIni
 u32 fn_80067334(f64 value);                           /* __cvt_fp2unsigned */
 }
 
-/* Index of an alpha compare combination in j3dAlphaCmpTable */
-static inline u32 calcAlphaCmpID(u32 comp0, u32 op, u32 comp1) {
-    return (comp0 << 5) + (op << 3) + comp1;
-}
-
 static inline f32 J3DCalcZValue(const f32 (*mtx)[4], Vec v) {
     return mtx[2][0] * v.x + mtx[2][1] * v.y + mtx[2][2] * v.z + mtx[2][3];
 }
@@ -733,12 +728,16 @@ void* fn_800BDD20(void* self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" TexGenBlock* fn_800BDD68(s32 flags) {
+    TexGenBlock* block;
+
     switch (flags) {
         case 0x08000000:
-            return new TexGenBlock4();
+            block = new TexGenBlock4();
+            return block;
         case 0:
         default:
-            return new TexGenBlockBasic();
+            block = new TexGenBlockBasic();
+            return block;
     }
 }
 #pragma cplusplus reset
@@ -1710,16 +1709,17 @@ static inline u32 calcZModeID(u32 compareEnable, u32 func, u32 updateEnable) {
     return func * 2 + compareEnable * 0x10 + updateEnable;
 }
 
+#pragma cplusplus on
 void fn_800C1C3C(void) {
-    int i;
-    int j;
+    u32 index;
     int k;
+    int j;
+    int i;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                u32 index = calcZModeID(i, j, k);
-
+                index = calcZModeID(i, j, k);
                 lbl_80539AB4[index * 3 + 0] = i;
                 lbl_80539AB4[index * 3 + 1] = j;
                 lbl_80539AB4[index * 3 + 2] = k;
@@ -1727,7 +1727,7 @@ void fn_800C1C3C(void) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_800C1D74(void) {
     u8* table = lbl_805393B4;
     s32 i = 0;

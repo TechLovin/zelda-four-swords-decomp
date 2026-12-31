@@ -2211,7 +2211,7 @@ extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) 
     return defaultColor;
 }
 
-extern "C" J3DBlendInfo fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
+extern "C" J3DBlend fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
 

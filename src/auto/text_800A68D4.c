@@ -956,10 +956,10 @@ extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
 }
 
 extern "C" void fn_800B1240(J2DTevStage* stage, J2DMaterialFactory* factory, s32 idx, s32 no) {
-    u16 tevStageIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevStageIdx[no];
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
-    if (tevStageIdx != 0xFFFF) {
-        fn_800B12A0(stage, &factory->mpTevStageInfo[tevStageIdx]);
+    if (initData->mTevStageIdx[no] != 0xFFFF) {
+        fn_800B12A0(stage, &factory->mpTevStageInfo[initData->mTevStageIdx[no]]);
     } else {
         fn_800A6650(stage);
     }
@@ -972,10 +972,11 @@ extern "C" J2DTevStage* fn_800B12A0(J2DTevStage* self, const J2DTevStageInfo* in
 }
 
 extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* factory, s32 idx, s32 no) {
-    u16 tableIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevSwapModeTableIdx[no];
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
-    if (tableIdx != 0xFFFF) {
-        J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &factory->mpTevSwapModeTableInfo[tableIdx]);
+    if (initData->mTevSwapModeTableIdx[no] != 0xFFFF) {
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(
+            table, &factory->mpTevSwapModeTableInfo[initData->mTevSwapModeTableIdx[no]]);
     } else {
         J2DTevSwapModeTable_setTevSwapModeTableInfo(table, &lbl_8053BB14);
     }

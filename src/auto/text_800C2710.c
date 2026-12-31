@@ -1616,7 +1616,7 @@ s32 fn_800CDF14(void) {
     return 0;
 }
 
-J3DMtxCalc* fn_800CDF1C(J3DMtxCalc* self, s16 flag) {
+J3DTexture* fn_800CDF1C(J3DTexture* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049ADC0;
         if (flag > 0) {

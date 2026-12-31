@@ -1395,6 +1395,19 @@ void fn_800CF8CC(J3DAnmFullLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800CF970(J3DAnmFullLoader* self, const J3DAnmClusterFullData* data);
 void fn_800CFA04(J3DAnmFullLoader* self, const J3DAnmVtxColorData* data);
 
+/* The key animation loader as load() sees it; each block's reader uses its own animation type */
+typedef struct J3DAnmKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmBase* mAnm;
+} J3DAnmKeyLoader;
+
+void fn_800CFE04(J3DAnmTransformKeyLoader* self, const J3DAnmTransformKeyData* data);
+void fn_800CFEC8(J3DAnmTextureSRTKeyLoader* self, const J3DAnmTextureSRTKeyData* data);
+void fn_800D00C8(J3DAnmColorKeyLoader* self, const J3DAnmColorKeyData* data);
+void fn_800D01DC(J3DAnmClusterKeyLoader* self, const J3DAnmClusterKeyData* data);
+void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyData* data);
+void fn_800D0424(J3DAnmVtxColorKeyLoader* self, const J3DAnmVtxColorData* data);
+
 /* How a shape loads its matrices; only the vtable is known so far */
 typedef struct J3DShapeMtx {
     /* 0x00 */ void* vtable;
@@ -2939,18 +2952,15 @@ extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
 
-extern "C" void fn_800C86E8(const J3DTransformInfo* __restrict info) {
-    J3DMtxBuffer* mtxBuffer;
-    f32 (*anmMtx)[4];
-    u16 jntNo;
+extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
+    J3DJoint* joint = lbl_8053A9EC;
+    J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
+    u16 jntNo = joint->mJntNo;
+    f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
 
     lbl_80536E24.x *= info->mScale.x;
     lbl_80536E24.y *= info->mScale.y;
     lbl_80536E24.z *= info->mScale.z;
-
-    jntNo = lbl_8053A9EC->mJntNo;
-    mtxBuffer = lbl_8053A9E8;
-    anmMtx = mtxBuffer->getAnmMtx(jntNo);
     fn_800BBADC(info, anmMtx);
     if (!checkScaleOne(&lbl_80536E24)) {
         mtxBuffer->setScaleFlag(jntNo, 0);
@@ -4315,10 +4325,12 @@ extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
 }
 
 extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* file) {
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
+    const JUTDataBlockHeader* block;
+    u32 blockNum;
 
+    blockNum = file->mBlockNum;
+    block = &file->mFirstBlock;
     for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
         case 'ANF1':

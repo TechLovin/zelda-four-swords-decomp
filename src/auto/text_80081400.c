@@ -29,7 +29,74 @@ struct StreamBuffer {
 extern StreamBufferVtbl lbl_80498E38;
 extern StreamBufferVtbl lbl_80498E48;
 
+typedef struct JKRHeap JKRHeap;
+typedef struct JKRHeapTree JKRHeapTree;
+
+/* JSUTree<JKRHeap>: a JSUPtrList followed by a JSUPtrLink */
+struct JKRHeapTree {
+    /* 0x00 */ void* mHead;
+    /* 0x04 */ void* mTail;
+    /* 0x08 */ u32 mLength;
+    /* 0x0C */ JKRHeap* mObject;
+    /* 0x10 */ JKRHeapTree* mList;
+    /* 0x14 */ void* mPrev;
+    /* 0x18 */ void* mNext;
+};
+
+/* JKRExpHeap::CMemBlock */
+typedef struct CMemBlock CMemBlock;
+struct CMemBlock {
+    /* 0x0 */ u16 mMagic;
+    /* 0x2 */ u8 mFlags;
+    /* 0x3 */ u8 mGroupId;
+    /* 0x4 */ u32 mSize;
+    /* 0x8 */ CMemBlock* mPrev;
+    /* 0xC */ CMemBlock* mNext;
+};
+
+typedef struct JKRExpHeap JKRExpHeap;
+
+typedef struct JKRExpHeapVtbl {
+    /* 0x0 */ void* rtti;
+    /* 0x4 */ void* unk_0x4;
+    /* 0x8 */ JKRExpHeap* (*dtor)(JKRExpHeap* self, s16 shouldDelete);
+} JKRExpHeapVtbl;
+
+struct JKRExpHeap {
+    /* 0x00 */ JKRExpHeapVtbl* vtable;
+    /* 0x04 */ u8 unk_0x4[0x30 - 0x4];
+    /* 0x30 */ u8* mStart;
+    /* 0x34 */ u8* mEnd;
+    /* 0x38 */ u32 mSize;
+    /* 0x3C */ u8 unk_0x3C[0x4];
+    /* 0x40 */ JKRHeapTree mChildTree;
+    /* 0x5C */ u8 unk_0x5C[0xC];
+    /* 0x68 */ u8 mErrorFlag;
+    /* 0x69 */ u8 unk_0x69[0x3];
+    /* 0x6C */ u8 mAllocMode;
+    /* 0x6D */ u8 mCurrentGroupId;
+    /* 0x6E */ u8 unk_0x6E;
+    /* 0x70 */ void* unk_0x70;
+    /* 0x74 */ u32 unk_0x74;
+    /* 0x78 */ CMemBlock* mHead;
+    /* 0x7C */ CMemBlock* mTail;
+    /* 0x80 */ CMemBlock* mHeadUsedList;
+    /* 0x84 */ CMemBlock* mTailUsedList;
+    /* 0x88 */ u8 unk_0x88[0x8];
+}; /* size = 0x90 */
+
+extern JKRExpHeapVtbl lbl_80498DD8; /* JKRExpHeap vtable */
+extern JKRHeap* lbl_8053A8B0;       /* sRootHeap */
+
 void dtor_80084580(void* ptr); /* operator delete */
+JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag);
+void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags);
+void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
+void* fn_80083660(void* self, s16 shouldDelete);                                    /* JKRHeap::~JKRHeap */
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                          /* JKRHeap::alloc */
+void fn_800838F4(void* ptr, JKRHeap* heap);                                         /* JKRHeap::free */
+s32 fn_80083AD0(JKRHeap* heap, int alignment); /* JKRHeap::getMaxAllocatableSize */
+void fn_8008425C(void* self);                  /* JKRHeap::dispose */
 
 void fn_80081F48(void) {
 

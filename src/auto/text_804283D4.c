@@ -483,6 +483,15 @@ void fn_80428A88(void) {
     }
 }
 
+BOOL fn_80428C6C(void) {
+    OSMessage isReady;
+
+    if (fn_80042FE4(&lbl_8052ACE0, &isReady, 0) == TRUE) {
+        return isReady != NULL;
+    }
+    return -1;
+}
+
 #pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {

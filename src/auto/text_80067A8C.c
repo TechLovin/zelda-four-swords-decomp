@@ -105,7 +105,21 @@ public:
     /* 0x24 */ BOOL (*mOnEnd)(TProcessor* self);
 };
 
+/* JMessage::TSequenceProcessor */
+class TSequenceProcessor : public TProcessor {
+public:
+    /* 0x5C */ virtual void do_begin_sequence(const void* entry, const char* text);
+
+    /* 0x28 */ u8 unk_0x28[0x10];
+    /* 0x38 */ void* mControl;
+    /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping */
+    /* 0x40 */ const char* (*mJump)(TSequenceProcessor* self);
+    /* 0x44 */ u32 mJumpTarget;
+};
+
 extern "C" BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
+extern "C" void fn_80077C8C(TProcessor* self, u16 code, const void* data, u32 size); /* do_systemTagCode */
+extern "C" const char* fn_80078744(TSequenceProcessor* self);
 #pragma cplusplus reset
 
 extern void* lbl_804989E4[]; /* TCResource vtable */

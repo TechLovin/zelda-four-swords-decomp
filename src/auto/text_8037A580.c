@@ -4,34 +4,103 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
 typedef struct UnkStruct_8053ADA0 {
     /* 0x000 */ u8 unk_0x000[0x4C0];
     /* 0x4C0 */ s8 unk_0x4C0;
-} UnkStruct_8053ADA0;
+    /* 0x4C1 */ u8 unk_0x4C1[0x1F];
+} UnkStruct_8053ADA0; // size 0x4E0
 
 typedef struct UnkStruct_8053ADA8 {
     /* 0x000 */ u8 unk_0x000[0x294];
     /* 0x294 */ s8 unk_0x294;
-} UnkStruct_8053ADA8;
+    /* 0x295 */ u8 unk_0x295[0xB];
+} UnkStruct_8053ADA8; // size 0x2A0
 
 typedef struct UnkStruct_8053ADB8 {
     /* 0x0000 */ u8 unk_0x0000[0x216C];
     /* 0x216C */ u8 unk_0x216C;
-} UnkStruct_8053ADB8;
+    /* 0x216D */ u8 unk_0x216D[0x13];
+} UnkStruct_8053ADB8; // size 0x2180
 
 typedef struct UnkStruct_8053ADC0 {
     /* 0x00 */ u8 unk_0x00[0x76];
     /* 0x76 */ s8 unk_0x76;
-} UnkStruct_8053ADC0;
+    /* 0x77 */ u8 unk_0x77[0xD];
+} UnkStruct_8053ADC0; // size 0x84
 
 typedef struct UnkStruct_8053AD68 {
-    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x00 */ void* vtable;
     /* 0x04 */ UnkStruct_8053ADA0* unk_0x04;
     /* 0x08 */ UnkStruct_8053ADA8* unk_0x08;
     /* 0x0C */ UnkStruct_8053ADC0* unk_0x0C;
-    /* 0x10 */ u8 unk_0x10[0xC];
+    /* 0x10 */ UnkStruct_8053ADB8* unk_0x10;
+    /* 0x14 */ void* unk_0x14;
+    /* 0x18 */ void* unk_0x18;
     /* 0x1C */ u8 unk_0x1C;
+    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1E */ u8 unk_0x1E;
 } UnkStruct_8053AD68;
+
+struct JKRHeap;
+struct UnkColorObj;
+
+typedef struct UnkStruct_80529DEC {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ JKRHeap* unk_0x08;
+    /* 0x0C */ u8 unk_0x0C[0x2C];
+    /* 0x38 */ void* unk_0x38;
+    /* 0x3C */ void* unk_0x3C;
+    /* 0x40 */ void* unk_0x40;
+    /* 0x44 */ void* unk_0x44;
+} UnkStruct_80529DEC; /* only the start is known */
+
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x7E];
+    /* 0x7E */ u8 unk_0x7E;
+    /* 0x7F */ u8 unk_0x7F;
+} UnkStruct_8053AAF8; /* only the start is known */
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x2C */ UnkColorObj* unk_0x2C;
+} UnkStruct_8053AB10; /* only the start is known */
+
+extern "C" {
+extern u8 lbl_804AE9A0[]; /* UnkStruct_8053AD68 vtable */
+extern UnkStruct_80529DEC lbl_80529DEC;
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern UnkStruct_8053AD68* lbl_8053AD68;
+
+s32 fn_80083A68(JKRHeap* heap); /* JKRHeap::getTotalFreeSize */
+void fn_80158B3C(UnkColorObj* obj);
+void* fn_803B6FD8(void* self);                       /* constructor */
+void* fn_803B8414(void* self);                       /* constructor */
+void* fn_803D901C(void* self);                       /* constructor */
+void* fn_803D58E0(void* self, void* arg1, s32 arg2); /* constructor */
+}
+
+class UnkClass_803B6FD8 : public UnkStruct_8053ADA0 {
+public:
+    UnkClass_803B6FD8() { fn_803B6FD8(this); }
+};
+
+class UnkClass_803B8414 : public UnkStruct_8053ADA8 {
+public:
+    UnkClass_803B8414() { fn_803B8414(this); }
+};
+
+class UnkClass_803D901C : public UnkStruct_8053ADC0 {
+public:
+    UnkClass_803D901C() { fn_803D901C(this); }
+};
+
+class UnkClass_803D58E0 : public UnkStruct_8053ADB8 {
+public:
+    UnkClass_803D58E0(void* arg1, s32 arg2) { fn_803D58E0(this, arg1, arg2); }
+};
+#pragma cplusplus reset
 
 extern UnkStruct_8053ADA0* lbl_8053ADA0;
 extern UnkStruct_8053ADA8* lbl_8053ADA8;

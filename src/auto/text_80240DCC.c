@@ -33,8 +33,9 @@ struct UnkActor {
     /* 0x1244 */ s32 unk_0x1244;
 
     bool isState(s32 state) const {
+        s32 current = unk_0x1240;
         bool result = false;
-        if (unk_0x1240 == state || unk_0x1244 == state) {
+        if (current == state || unk_0x1244 == state) {
             result = true;
         }
         return result;
@@ -70,9 +71,5 @@ struct UnkActor {
 };
 
 bool fn_80240DCC(UnkActor* self) {
-    bool result = true;
-    if (!self->isState(0x49) && !self->isReady()) {
-        result = false;
-    }
-    return result;
+    return self->isState49OrReady();
 }

@@ -38,6 +38,10 @@ s32 fn_8003A5DC(void) {
     return 0;
 }
 
+void* fn_8003AB38(UnkNodeOwner* self, u32 index, void* arg2) {
+    return fn_8003E074(self->unk_0x0C, arg2, index);
+}
+
 void* fn_8003AB68(UnkNodeOwner* self, void* data, u32 size) {
     return fn_8003D990(self->unk_0x0C, data, size);
 }

@@ -35,3 +35,16 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80543054;
 }
 
+void fn_8037B3E0(UnkStruct_8037B3E0* self) {
+    if (self->unk_0x248 < 3) {
+        if (self->unk_0x234 == 10) {
+            self->unk_0x238 = 1;
+        } else if (self->unk_0x234 <= 0) {
+            self->unk_0x234 = (s32)(lbl_80543050 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 40;
+            self->unk_0x238 = 0;
+        }
+    } else {
+        self->unk_0x234 = 0;
+        self->unk_0x238 = 0;
+    }
+}

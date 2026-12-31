@@ -1033,6 +1033,7 @@ extern const J2DGXColor lbl_8053BAF4;                            /* j2dDefaultCo
 extern const J2DColorChanInfo lbl_8053BB20;                      /* j2dDefaultColorChanInfo */
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::~J2DTexGenBlock() */
 extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
     if (self != NULL) {

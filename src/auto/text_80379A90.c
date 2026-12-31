@@ -33,6 +33,8 @@ public:
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual u8 unkVirtual_0x34();
 
+    bool isTouchingWall();
+
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ Vec3f mPos;
@@ -80,10 +82,8 @@ static inline bool isTouchingWall(UnkActor_80379A90* self) {
 }
 
 void fn_80379A90(UnkActor_80379A90* self) {
-    bool isTouching;
-    u8 index;
     UnkRect rect;
-    Vec3f pos;
+    u8 index;
 
     if (self->unk_0x234 == 0 || self->unkVirtual_0x34()) {
         switch (self->unk_0x230) {
@@ -92,17 +92,21 @@ void fn_80379A90(UnkActor_80379A90* self) {
                     return;
                 }
                 break;
-            case 1:
+            case 1: {
+                Vec3f pos;
+                u8 isTouching;
+
                 Vec3f_copy(&pos, &self->mPos);
-                isTouching = false;
+                isTouching = FALSE;
                 if (fn_801F2618(self, 0, 0)) {
-                    isTouching = true;
+                    isTouching = TRUE;
                 }
                 Vec3f_copy(&self->mPos, &pos);
                 if (!isTouching) {
                     return;
                 }
                 break;
+            }
         }
 
         index = (self->mDirection & 3) + self->unk_0x230 * 4;

@@ -668,6 +668,11 @@ extern VIBss lbl_804B5A08;
 extern VIPositionInfo lbl_804B5AF8; // HorVer
 extern VITiming* lbl_8053A5B0; // CurrTiming
 extern u32 lbl_8053A5C0; // FBSet
+extern volatile u32 lbl_8053A570; // flushFlag
+extern volatile u32 lbl_8053A590; // changeMode
+extern volatile u64 lbl_8053A598; // changed
+extern volatile u32 lbl_8053A5A0; // shdwChangeMode
+extern volatile u64 lbl_8053A5A8; // shdwChanged
 extern void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb); // setFbbRegs
 extern void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black); // setVerticalRegs
 extern VIRetraceCallback lbl_8053A57C;

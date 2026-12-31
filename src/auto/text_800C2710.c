@@ -830,6 +830,17 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
+
+void fn_800D3660(J3DTexGenBlockBasic* self) {
+    s32 i;
+
+    self->mTexGenNum = 0;
+    for (i = 0; i < 8; i++) {
+        self->mTexMtx[i] = NULL;
+    }
+    self->unk_0x58 = 0;
+}
+
 #pragma cplusplus reset
 
 s32 fn_800D3E50(void) {
@@ -1313,7 +1324,7 @@ extern "C" void fn_800DE5F0(J3DTevBlock2* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
 
-void fn_800DE618(J3DTevBlock2* block, u32 idx, const u8* sel) {
+extern "C" void fn_800DE618(J3DTevBlock2* block, u32 idx, const u8* sel) {
     block->mTevKAlphaSel[idx] = *sel;
 }
 

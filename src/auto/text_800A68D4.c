@@ -110,10 +110,25 @@ struct J2DTevBlock {
     /* 0xA0 */ virtual JUTTexture* getTexture(u32 index);
 };
 
+extern "C" void* fn_80084370(u32 size); /* operator new */
+
 struct JUTTexture {
+    JUTTexture() {
+        mFlags &= 2;
+        mEmbPalette = 0;
+        mTexInfo = 0;
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
-};
+    /* 0x24 */ void* mTexData;
+    /* 0x28 */ JUTPalette* mEmbPalette;
+    /* 0x2C */ u8 unk_0x2C[0x3B - 0x2C];
+    /* 0x3B */ u8 mFlags;
+    /* 0x3C */ u8 unk_0x3C[0x4];
+}; // size 0x40
 
 typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();

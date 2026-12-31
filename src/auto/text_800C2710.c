@@ -833,6 +833,10 @@ void fn_800DD938(J3DPEBlockFull* block, const J3DBlendInfo* blend) {
     *(u32*)&block->mBlend = *(const u32*)blend;
 }
 
+J3DBlendInfo* fn_800DD950(J3DPEBlockFull* block) {
+    return &block->mBlend;
+}
+
 u32 fn_800DDA50(void) {
     return 'PEFG';
 }

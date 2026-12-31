@@ -366,7 +366,42 @@ void fn_800D31E8(f32 (*mtx)[4], u32 id);
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 
-extern u8 lbl_8049BA98[];
+typedef struct J3DJointTree {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x30];
+    /* 0x34 */ u8 mDrawMtxData[0xC]; /* a J3DDrawMtxData */
+    /* 0x40 */ u8 unk_0x40[0x8];
+} J3DJointTree; /* size = 0x48 */
+
+typedef struct J3DMaterialTable {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x1C];
+} J3DMaterialTable; /* size = 0x20 */
+
+typedef struct J3DShapeTable {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u16 mShapeNum;
+    /* 0x8 */ struct J3DShape** mShapeNodePointer;
+} J3DShapeTable; /* the rest isn't known yet */
+
+typedef struct J3DModelData {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ const void* unk_0x04;
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u16 mbHasBumpArray;
+    /* 0x0E */ u16 mbHasBillboard;
+    /* 0x10 */ J3DJointTree mJointTree;
+    /* 0x58 */ J3DMaterialTable mMaterialTable;
+    /* 0x78 */ J3DShapeTable mShapeTable;
+} J3DModelData; /* the rest isn't known yet */
+
+extern u8 lbl_8049BAA4[]; /* J3DModelData's vtable */
+extern u8 lbl_8049BDE4[]; /* J3DJointTree's vtable */
+
+void* fn_800BB7AC(void* self, s16 shouldDelete); /* J3DDrawMtxData::~J3DDrawMtxData */
+void* fn_800DFA38(void* self, s16 flag);
+
+extern u8 lbl_8049BA98[]; /* J3DShapeTable's vtable */
 void dtor_80084580(void* ptr);
 void* fn_800DF798(void* self, s16 flag) {
     if (self != NULL) {

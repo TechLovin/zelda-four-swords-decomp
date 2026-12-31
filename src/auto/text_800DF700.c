@@ -153,7 +153,9 @@ typedef struct J3DMaterialInitData_v21 {
     /* 0x008 */ u16 mMatColorIdx[2];
     /* 0x00C */ u16 mColorChanIdx[4];
     /* 0x014 */ u16 mTexCoordIdx[8];
-    /* 0x024 */ u8 unk_0x24[0x4C];
+    /* 0x024 */ u8 unk_0x24[0x10];
+    /* 0x034 */ u16 mTexMtxIdx[8];
+    /* 0x044 */ u8 unk_0x44[0x2C];
     /* 0x070 */ u16 mTexNoIdx[8];
     /* 0x080 */ u16 mTevKColorIdx[4];
     /* 0x088 */ u8 unk_0x88[0x20];

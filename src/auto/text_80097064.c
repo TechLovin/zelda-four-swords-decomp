@@ -908,9 +908,11 @@ struct JSUStackRandomInputStream : public JSUStackInputStream {
 struct JSUMemoryInputStream : public JSUStackRandomInputStream {
     JSUMemoryInputStream(const void* buffer, s32 length) {
         vtable = lbl_80499068;
-        fn_80087348(this, buffer, length);
+        setBuffer(buffer, length);
     }
     ~JSUMemoryInputStream() { vtable = lbl_80499068; }
+
+    void setBuffer(const void* buffer, s32 length) { fn_80087348(this, buffer, length); }
 
     JSURandomInputStream* getStream() { return (JSURandomInputStream*)this; }
 

@@ -586,6 +586,20 @@ HandlerTable* fn_800EEB38(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+extern u8 lbl_8049C110[];
+HandlerTable* fn_800EEBF0(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049C110;
+        if (self != NULL) {
+            self->vtable = lbl_8049C0AC;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_8049C178[];
 void* fn_800EF320(void* self, s16 flag) {
     if (self != NULL) {

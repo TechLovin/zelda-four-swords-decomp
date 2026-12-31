@@ -670,6 +670,14 @@ struct JUTColor : public J2DGXColor {
     JUTColor(u32 color) { set(color); }
     JUTColor(J2DGXColor color) { set(color.r, color.g, color.b, color.a); }
 
+    JUTColor& operator=(const JUTColor& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+        return *this;
+    }
+
     u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
     void set(u8 cR, u8 cG, u8 cB, u8 cA) {
@@ -2586,7 +2594,7 @@ extern "C" J2DIndTexOrder fn_800B13CC(J2DMaterialFactory* factory, s32 idx, s32 
 }
 
 extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no) {
-    J2DIndTexMtx defaultMtx;
+    J2DIndTexMtx defaultMtx(lbl_80463234);
 
     if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
         return J2DIndTexMtx(factory->mpIndInitData[idx].mIndTexMtx[no]);

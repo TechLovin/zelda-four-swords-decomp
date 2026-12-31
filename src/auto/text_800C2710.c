@@ -1335,8 +1335,8 @@ extern void* lbl_8049A598[]; /* J3DIndBlock vtable */
 void fn_800BE76C(void);                                            /* J3DIndTexCoordScale::~J3DIndTexCoordScale */
 void fn_800BE7B4(void);                                            /* J3DIndTexMtx::~J3DIndTexMtx */
 void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
-void fn_800DF5F8(J3DIndBlockFull* __restrict block, u32 idx, const J3DIndTexCoordScale* __restrict scale) {
-    block->mIndTexCoordScale[idx] = *scale;
+void fn_800DF5F8(J3DIndBlockFull* block, u32 idx, const J3DIndTexCoordScale* scale) {
+    *(u32*)&block->mIndTexCoordScale[idx] = *(const u32*)scale;
 }
 
 J3DIndTexCoordScale* fn_800DF620(J3DIndBlockFull* block, u32 idx) {

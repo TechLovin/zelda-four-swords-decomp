@@ -523,3 +523,11 @@ void fn_800DF004(void) {
 
 }
 
+u32 fn_800DF014(void) {
+    return 'CLON';
+}
+
+void fn_800DF020(J3DColorBlockLightOn* block, u32 idx, const GXColor* color) {
+    block->mMatColor[idx] = *color;
+}
+

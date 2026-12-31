@@ -11,6 +11,21 @@ typedef struct Player {
     /* 0xBF0 */ UnkBF0* unk_0xBF0;
 } Player;
 
+BOOL fn_802518AC(Player* player, u8 arg1) {
+    UnkBF0* temp = player->unk_0xBF0;
+
+    if (temp->unk_0x48[2] == 1) {
+        return TRUE;
+    }
+    if (arg1 == 1 && temp->unk_0x48[4] == 1) {
+        return TRUE;
+    }
+    if (arg1 == 1 && temp->unk_0x48[5] == 1) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 BOOL fn_8025190C(Player* player, u8 arg1) {
     UnkBF0* temp = player->unk_0xBF0;
 

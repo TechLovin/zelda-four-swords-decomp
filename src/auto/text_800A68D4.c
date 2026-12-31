@@ -466,7 +466,77 @@ extern "C" void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel,
 extern "C" void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp);
 /* GXSetIndTexOrder */
 extern "C" void fn_8005E688(s32 indStage, s32 texCoord, s32 texMap);
+
+typedef struct J3DTransformInfo J3DTransformInfo;
+
+typedef struct J2DAnmTransformKey {
+    /* 0x08 */ virtual ~J2DAnmTransformKey();
+    /* 0x0C */ virtual void unk_0x0C();
+    /* 0x10 */ virtual void getTransform(u16 index, J3DTransformInfo* info) const;
+    /* 0x14 */ virtual void calcTransform(f32 frame, u16 index, J3DTransformInfo* info) const;
+
+    f32 getFrame() const { return mFrame; }
+
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+} J2DAnmTransformKey;
 #pragma cplusplus reset
+
+typedef struct JUTNameTab {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xC];
+} JUTNameTab; // size 0x10
+
+typedef struct J2DAnmBase {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+} J2DAnmBase; // size 0x10
+
+struct J2DAnmColor {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ JUTNameTab mUpdateMaterialName;
+};
+
+typedef struct J2DAnmColorKey {
+    /* 0x00 */ J2DAnmColor base;
+} J2DAnmColorKey;
+
+typedef struct J2DAnmTextureSRTKey {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u8 unk_0x10[0x28];
+    /* 0x38 */ JUTNameTab mUpdateMaterialName;
+    /* 0x48 */ u8 unk_0x48[0x28];
+    /* 0x70 */ JUTNameTab mPostUpdateMaterialName;
+} J2DAnmTextureSRTKey;
+
+typedef struct J2DAnmTexPatternTIMGPointer {
+    /* 0x0 */ const ResTIMG* mRes;
+    /* 0x4 */ JUTPalette* mPalette;
+} J2DAnmTexPatternTIMGPointer; // size 0x8
+
+typedef struct J2DAnmTexPattern {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ JUTNameTab mUpdateMaterialName;
+    /* 0x30 */ J2DAnmTexPatternTIMGPointer* mTIMGPtrArray;
+} J2DAnmTexPattern;
+
+extern void* lbl_804994B0[]; /* JUTNameTab's vtable */
+extern void* lbl_80499B5C[]; /* J2DAnmBase's vtable */
+extern void* lbl_8049A2C8[]; /* J2DAnmTexPattern's vtable */
+extern void* lbl_8049A2D8[]; /* J2DAnmTextureSRTKey's vtable */
+extern void* lbl_8049A310[]; /* J2DAnmColorKey's vtable */
+extern void* lbl_8049A338[]; /* J2DAnmColor's vtable */
+
+/* __destroy_new_array */
+void fn_80066F08(void* array, void* dtor);
+/* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer() */
+J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 flag);
 
 s32 fn_800A717C(void) {
     return 0;

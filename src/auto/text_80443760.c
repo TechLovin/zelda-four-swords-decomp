@@ -80,3 +80,24 @@ extern "C" Manager8044368C* lbl_8053AEF0; /* the only instance */
 
 #pragma exceptions on
 
+#pragma cplusplus on
+extern "C" Manager8044368C* fn_80443760(Manager8044368C* self) {
+    self->mVtable = lbl_804B1AE8;
+    lbl_8053AEF0 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_8048FBC4, 0x1100000, lbl_80529DEC.mArchive);
+
+    self->mPanes[0] = new UnkPane();
+    fn_80402F04(self->mPanes[0], self->mScreen->search('Ptestmap'));
+
+    self->mPanes[1] = new UnkPane();
+    fn_80402F04(self->mPanes[1], self->mScreen->search('Pmapten'));
+
+    self->unk_0x14 = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x12 = 0;
+    self->mState = 3;
+    return self;
+}
+#pragma cplusplus reset

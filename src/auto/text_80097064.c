@@ -1547,6 +1547,19 @@ void* fn_800A52C0(void* self, s16 flag) {
     return self;
 }
 
+HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80499AFC;
+        if (self != NULL) {
+            self->vtable = lbl_80499B10;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }

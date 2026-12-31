@@ -53,6 +53,12 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
+/* JSULink<T>::JSULink(T*) */
+static inline JSUPtrLink* JSULink_ct(JSUPtrLink* self, void* object) {
+    fn_80086E2C(self, object);
+    return self;
+}
+
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

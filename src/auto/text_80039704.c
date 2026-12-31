@@ -16,6 +16,52 @@ typedef struct JASTrackPort {
     /* 0x04 */ u16 mValues[TRACK_PORT_MAX];
 } JASTrackPort; /* size: 0x24 */
 
+/* JSystem's JASGenericMemPool */
+typedef struct JASGenericMemPool {
+    /* 0x0 */ void* mFreeList;
+    /* 0x4 */ s32 mFreeCount;
+} JASGenericMemPool; /* the rest isn't known yet */
+
+#define BANK_TABLE_SIZE 256
+
+#pragma cplusplus on
+template <typename T>
+struct JASGlobalInstance {
+    T* getInstance() { return static_cast<T*>(this); }
+};
+
+struct JASBankTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ void** mEntries;
+    /* 0x008 */ u32 mCount;
+    /* 0x00C */ void* mBanks[BANK_TABLE_SIZE];
+}; /* size: 0x40C */
+
+/* JSystem's JASDefaultBankTable */
+struct JASDefaultBankTable : public JASBankTable, public JASGlobalInstance<JASDefaultBankTable> {};
+#pragma cplusplus reset
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+
+extern JASGenericMemPool lbl_804B21BC;
+extern struct JASDefaultBankTable* lbl_8053A2A4; /* JASGlobalInstance<JASDefaultBankTable>::sInstance */
+extern void* lbl_80493648[];                     /* JASDefaultBankTable vtable */
+
+void dtor_80084580(void* ptr);
+void fn_80028AD8(JASGenericMemPool* pool, void* ptr, u32 size); /* JASGenericMemPool::free */
+
+#pragma cplusplus on
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    /* 0x0 */ BOOL mLevel;
+};
+#pragma cplusplus reset
+
 void* fn_80039940(PointerTable* table, u32 index) {
     if (index >= table->mCount) {
         return NULL;

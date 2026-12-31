@@ -211,6 +211,9 @@ typedef struct J2DTextBoxEx {
     /* 0x98 */ virtual void unk_0x98();
     /* 0x9C */ virtual void unk_0x9C();
     /* 0xA0 */ virtual JUTFont* getFont();
+    /* 0xA4 */ virtual void unk_0xA4();
+    /* 0xA8 */ virtual void unk_0xA8();
+    /* 0xAC */ virtual bool setBlackWhite(struct JUTColor black, struct JUTColor white);
 
     /* 0x004 */ u8 unk_0x004[0xB0 - 0x4];
     /* 0x0B0 */ bool mVisible;

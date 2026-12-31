@@ -847,6 +847,18 @@ J3DAnmTevRegKey* fn_800C6024(J3DAnmTevRegKey* self) {
     return self;
 }
 
+J3DAnmTexPatternFull* fn_800C60E4(J3DAnmTexPatternFull* self) {
+    J3DAnmBase_ct(&self->base);
+    self->base.vtable = lbl_8049A8E8;
+    self->mTextureIndex = NULL;
+    self->mAnmTable = NULL;
+    self->mUpdateMaterialNum = 0;
+    self->unk_0x16 = 0;
+    self->mUpdateMaterialID = NULL;
+    fn_8008E93C(&self->mUpdateMaterialName);
+    return self;
+}
+
 s32 fn_800C6A4C(void) {
     return 2;
 }

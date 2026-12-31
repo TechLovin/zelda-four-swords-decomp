@@ -40,6 +40,13 @@ typedef struct JAISeq {
     /* 0x318 */ JAISeqData mSeqData;
 } JAISeq;
 
+typedef struct JAISe {
+    /* 0x000 */ u8 unk_0x0[0x10];
+    /* 0x010 */ JAISound mSound;
+    /* 0x0B0 */ u8 unk_0xB0[0x268];
+    /* 0x318 */ JAISeqData mSeqData;
+} JAISe;
+
 typedef struct JAISeqMgr {
     /* 0x00 */ u8 unk_0x0[0x58];
     /* 0x58 */ JSUPtrList mSeqList;

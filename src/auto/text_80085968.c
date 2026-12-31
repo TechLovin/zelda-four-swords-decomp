@@ -539,6 +539,9 @@ s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
     return self->mPosition - oldPosition;
 }
 
+/* JSUMemoryInputStream's destructor. The original calls JSUInputStream's destructor, which is in another file there:
+ * drop dont_inline once this file is split at fn_80087348. */
+#pragma dont_inline on
 JSUMemoryInputStream* fn_80087450(JSUMemoryInputStream* self, s16 shouldDelete) {
     if (self != NULL) {
         self->base.vtbl = lbl_80499068;
@@ -552,6 +555,7 @@ JSUMemoryInputStream* fn_80087450(JSUMemoryInputStream* self, s16 shouldDelete) 
     }
     return self;
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 /* JSUMemoryInputStream::getLength */

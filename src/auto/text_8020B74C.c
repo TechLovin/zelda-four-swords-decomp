@@ -15,3 +15,12 @@ void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 void fn_802075D8(void* self, u16 arg1);
 void fn_801F4F28(void* self);
+
+void fn_8020B74C(UnkStruct_8020B74C* self) {
+    void* obj = fn_801F666C(fn_801F856C(), self->unk_0x2A8);
+
+    if (obj != NULL) {
+        fn_802075D8(obj, self->unk_0x94);
+    }
+    fn_801F4F28(self);
+}

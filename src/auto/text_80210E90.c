@@ -22,7 +22,26 @@ extern f32 lbl_80539D44[]; // __float_epsilon
 extern const f32 lbl_8053FAF8; /* 0.0f */
 extern const f32 lbl_8053FAFC; /* 0.9f */
 extern const f32 lbl_8053FB00; /* 16.0f */
-extern const f32 lbl_8053FB04;
-extern const f32 lbl_8053FB08;
-extern const f32 lbl_8053FB0C;
-extern const f32 lbl_8053FB10;
+extern const f32 lbl_8053FB04; /* 2.0f */
+extern const f32 lbl_8053FB08; /* 32.0f */
+extern const f32 lbl_8053FB0C; /* 0.5f */
+extern const f32 lbl_8053FB10; /* 3.0f */
+
+static inline f32 square(f32 x) {
+    return x * x;
+}
+
+BOOL fn_80211000(UnkActor* self, const Vec3f* pos) {
+    BOOL result = FALSE;
+
+    if (pos->z <= lbl_8053FAF8 && self->unk_0x248 != 0) {
+        f32 radius = lbl_8053FAFC * (lbl_8053FB00 * self->mScaleX);
+        f32 dx = pos->x - self->mPos.x;
+        f32 dy = pos->y - self->mPos.y;
+
+        if (dx * dx + dy * dy <= radius * radius) {
+            result = TRUE;
+        }
+    }
+    return result;
+}

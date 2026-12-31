@@ -46,3 +46,10 @@ BOOL fn_8026FCB0(UnkPlayer* player) {
     return player->unk_0xC9C != 0;
 }
 
+void* fn_8026FCC4(UnkPlayer* player) {
+    if (player->unk_0xB9A != 0) {
+        return player->unk_0x5C0;
+    }
+    return player->unk_0x8;
+}
+

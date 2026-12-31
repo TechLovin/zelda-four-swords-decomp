@@ -277,7 +277,6 @@ extern "C" s32 fn_80087514(JSUFileInputStream* self, void* buffer, s32 length) {
 /* JSystem's JGadget::TLinkListNode */
 struct TLinkListNode {
     TLinkListNode() : mNext(0), mPrev(0) {}
-    ~TLinkListNode() {}
 
     TLinkListNode* getNext() const { return mNext; }
     TLinkListNode* getPrev() const { return mPrev; }

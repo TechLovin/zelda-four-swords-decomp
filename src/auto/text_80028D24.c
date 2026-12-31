@@ -522,7 +522,8 @@ extern "C" void fn_80029A94(void) {
         JASCriticalSection cs;
         fn_80040F90(lbl_804B2518[lbl_8053A308], fn_8002A200() * 2);
     }
-    lbl_8053A2F4 = lbl_804B2518[lbl_8053A308++];
+    lbl_8053A2F4 = lbl_804B2518[lbl_8053A308];
+    lbl_8053A308++;
     if (lbl_8053A308 >= 3) {
         lbl_8053A308 = 0;
     }

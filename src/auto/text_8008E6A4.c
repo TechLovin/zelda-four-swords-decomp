@@ -465,8 +465,22 @@ typedef struct JUTTexture {
     /* 0x38 */ s16 mLODBias;
     /* 0x3A */ u8 mTlutName;
     /* 0x3B */ u8 mFlags;
-    /* 0x3C */ u8 unk_0x3C[0x4];
+    /* 0x3C */ ResTIMG* mOwnTexInfo; /* allocated by the width/height/format constructor */
 } JUTTexture; /* size = 0x40 */
+
+/* JUTTexture::mFlags */
+#define JUTTEXTURE_OWNS_TEXINFO 0x1
+#define JUTTEXTURE_OWNS_PALETTE 0x2
+
+void DCFlushRange(void* addr, u32 length);
+void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
+/* GXGetTexBufferSize */
+u32 fn_8005D4BC(u16 width, u16 height, u32 format, u8 mipmap, u8 maxLOD);
+/* GXInitTexObjCI */
+void fn_8005D92C(void* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,
+                 u32 tlutName);
+void fn_8005DC74(void* obj, s32 mapID);                                    /* GXLoadTexObj */
+void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName);       /* JUTTexture::storeTIMG */
 
 void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, u8 tlutName); /* JUTTexture::storeTIMG */
 void fn_80092798(JUTTexture* self);              /* JUTTexture::initTexObj() */
@@ -864,8 +878,9 @@ void fn_80092748(JUTTexture* self) {
     }
 }
 
-void fn_80092798(JUTTexture* self) {
-    u8 mipmap = self->mTexInfo->mipmapEnabled > 0;
+#pragma cplusplus on
+extern "C" void fn_80092798(JUTTexture* self) {
+    u8 mipmap = self->mTexInfo->mipmapEnabled > 0 ? 1 : 0;
     const u8* image = (const u8*)self->mTexInfo;
 
     image += self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20;
@@ -875,7 +890,7 @@ void fn_80092798(JUTTexture* self) {
                 self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
                 self->mTexInfo->maxAnisotropy);
 }
-
+#pragma cplusplus reset
 void fn_80092AF0(void) {
     if (lbl_8053A980 != NULL) {
         JUTVideo_delete(lbl_8053A980);

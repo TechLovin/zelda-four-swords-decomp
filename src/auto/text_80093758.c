@@ -87,6 +87,8 @@ struct JSUPtrLink {
 }; // size 0x10
 
 struct JSUPtrList {
+    JSUPtrList() { fn_80086F44(this); }
+
     void init() { fn_80086F44(this); }
     void destroy() {
         if (this != 0) {

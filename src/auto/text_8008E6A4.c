@@ -485,7 +485,7 @@ typedef struct ResTIMG {
 /* JUTTexture (names from JSystem, inferred) */
 typedef struct JUTTexture {
     /* 0x00 */ u8 mTexObj[0x20]; /* GXTexObj */
-    /* 0x20 */ const ResTIMG* mTexInfo;
+    /* 0x20 */ ResTIMG* mTexInfo;
     /* 0x24 */ void* mTexData;
     /* 0x28 */ JUTPalette* mEmbPalette;
     /* 0x2C */ JUTPalette* mAttachedPalette;
@@ -938,9 +938,10 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
 
 void* fn_80092154(JUTResReference* self, const void* data, u32 resType, void* archive) {
     const JUTResReference* src = data;
+    u8 nameLength = src->mNameLength;
 
     self->mType = src->mType;
-    self->mNameLength = src->mNameLength;
+    self->mNameLength = nameLength;
     if (self->mNameLength != 0) {
         memcpy(self->mName, src->mName, self->mNameLength);
     }

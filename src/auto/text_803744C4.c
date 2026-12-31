@@ -51,3 +51,25 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_803744C4(UnkActor* self) {
+    self->unk_0x060 = lbl_80542ED0;
+    self->unk_0x064 = lbl_80542ED0;
+    self->unk_0x068 = lbl_80542ED4;
+    self->unk_0x06C = lbl_80542ED4;
+    self->unk_0x080 = lbl_80542E88;
+    self->unk_0x084 = lbl_80542E88;
+    self->unk_0x088 = lbl_80542E88;
+    self->unk_0x08C = lbl_80542E88;
+    self->unk_0x108 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = self->unk_0x254 = self->unkVirtual_0x34();
+    self->unk_0x244 = lbl_80542E88;
+    self->unk_0x03C = lbl_80542E88;
+    self->unk_0x040 = lbl_80542E88;
+    self->unk_0x044 = lbl_80542E88;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = -1;
+    self->unk_0x250 = 0;
+}
+#pragma cplusplus reset

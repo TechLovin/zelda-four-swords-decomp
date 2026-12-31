@@ -118,8 +118,9 @@ extern "C" s32 fn_801F7818(UnkManager_801F75B4* self, u32 type, s32 arg2, UnkAct
     UnkActor_801F75B4* actor;
     s32 i;
     s32 count = 0;
+    s32 actorCount = getCount(self);
 
-    for (i = 0; i < self->mCount; i++) {
+    for (i = 0; i < actorCount; i++) {
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && arg2 == actor->unk_0x004 && type == actor->unk_0x1A0 &&
             excludeId != actor->unk_0x198) {

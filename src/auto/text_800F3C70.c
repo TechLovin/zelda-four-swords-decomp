@@ -55,10 +55,6 @@ extern const f32 lbl_8053BE60;
 
 void fn_801F06F0(UnkActor_800F3C70* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
-static inline s32 UnkActor_800F3C70_getIndex(UnkActor_800F3C70* self) {
-    return self->unk_0x240 + self->unk_0x234 * 2;
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;

@@ -660,9 +660,12 @@ typedef struct CARDControl {
     /* 0x080 */ void* workArea;
     /* 0x084 */ struct CARDDir* currentDir;
     /* 0x088 */ u16* currentFat;
-    /* 0x08C */ u8 unk_0x8C[0x28];
+    /* 0x08C */ u8 unk_0x8C[0x20];
+    /* 0x0AC */ s32 repeat;
+    /* 0x0B0 */ u32 addr;
     /* 0x0B4 */ void* buffer;
-    /* 0x0B8 */ u8 unk_0xB8[0x8];
+    /* 0x0B8 */ s32 xferred;
+    /* 0x0BC */ u8 unk_0xBC[0x4];
     /* 0x0C0 */ CARDFileInfo* fileInfo;
     /* 0x0C4 */ u8 unk_0xC4[0xC];
     /* 0x0D0 */ CARDCallback apiCallback;

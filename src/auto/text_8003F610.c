@@ -7969,6 +7969,42 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     __GXFlushTextureState();
 }
 
+/* GXDraw.c static data: the vertex state saved around each shape, and the shapes' tables */
+typedef struct GXDrawVertState {
+    /* 0x00 */ GXVtxDescList vcd[27];
+    /* 0xD8 */ GXVtxAttrFmtList vat[27];
+} GXDrawVertState;
+
+typedef struct GXDrawTables {
+    /* 0x000 */ u8 unk_0x000[0x240];
+    /* 0x240 */ f32 odata[12][3]; /* icosahedron vertices */
+    /* 0x2D0 */ u8 ondex[20][3];  /* icosahedron faces */
+} GXDrawTables;
+
+extern GXDrawVertState lbl_804B6410;
+extern GXDrawTables lbl_80497548;
+
+extern void fn_8005A464(s32 attr, s32 type);                              /* GXSetVtxDesc */
+extern void fn_8005A6D0(GXVtxDescList* attrPtr);                          /* GXSetVtxDescv */
+extern void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
+extern void fn_8005B010(s32 fmt, GXVtxAttrFmtList* list);                 /* GXSetVtxAttrFmtv */
+extern void fn_8005F78C(u8 depth, f32* v0, f32* v1, f32* v2);
+
+static inline void GetVertState(void) {
+    fn_8005ACEC(lbl_804B6410.vcd);
+    fn_8005B5AC(3, lbl_804B6410.vat);
+}
+
+static inline void RestoreVertState(void) {
+    fn_8005A6D0(lbl_804B6410.vcd);
+    fn_8005B010(3, lbl_804B6410.vat);
+}
+
+static inline void SubdivideFace(u8 i, u8 depth) {
+    fn_8005F78C(depth, lbl_80497548.odata[lbl_80497548.ondex[i][0]], lbl_80497548.odata[lbl_80497548.ondex[i][1]],
+                lbl_80497548.odata[lbl_80497548.ondex[i][2]]);
+}
+
 void fn_8005FC54(void* list, u32 size) {
     if (__GXData->dirtyState != 0) {
         fn_8005C1CC();

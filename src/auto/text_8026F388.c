@@ -93,17 +93,6 @@ struct UnkStruct_8026F388 {
         return false;
     }
 
-    void placeBlock() {
-        Vec3f pos;
-
-        pos.copy(mPos);
-        pos.z = lbl_80540228;
-        s32 id = createBlock(mPlayer, &pos);
-        if (fn_8022461C(&pos, mPlayer->mLayer) != 0x50 && fn_801F666C(fn_801F856C(), id) != NULL) {
-            mPlayer->unk_0xD94 = id;
-        }
-    }
-
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ UnkPlayer* mPlayer;
     /* 0x08 */ Vec3f mPos;
@@ -118,8 +107,6 @@ struct UnkStruct_8026F388 {
 
 #pragma cplusplus on
 extern "C" void fn_8026F388(UnkStruct_8026F388* self) {
-    s32 id;
-
     if (self->mPlayer->mDirection == 2) {
         self->unk_0xAC = 1;
         if (self->canPlaceBlock()) {
@@ -127,7 +114,7 @@ extern "C" void fn_8026F388(UnkStruct_8026F388* self) {
 
             pos.copy(self->mPos);
             pos.z = lbl_80540228;
-            id = createBlock(self->mPlayer, &pos);
+            s32 id = createBlock(self->mPlayer, &pos);
             if (fn_8022461C(&pos, self->mPlayer->mLayer) != 0x50 && fn_801F666C(fn_801F856C(), id) != NULL) {
                 self->mPlayer->unk_0xD94 = id;
             }

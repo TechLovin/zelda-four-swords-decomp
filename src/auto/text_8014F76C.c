@@ -38,3 +38,39 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+#pragma cplusplus on
+struct TVec3f {
+    TVec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    TVec3f& operator=(const TVec3f& other) {
+        (__vec2x32float__&)x = (const __vec2x32float__&)other.x;
+        z = other.z;
+        return *this;
+    }
+
+    f32 x;
+    f32 y;
+    f32 z;
+};
+#pragma cplusplus reset
+
+void fn_8014F76C(UnkActor* self) {
+    s32 id = self->unk_0x250;
+
+    if (id >= 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            Vec3f vec;
+
+            Vec3f_set(&vec, lbl_8053D1D4, lbl_8053D1D4, lbl_8053D1D4);
+            vec.z = lbl_8053D1EC;
+            Vec3f_copy(&actor->unk_0x03C, &vec);
+            self->unk_0x250 = -1;
+            fn_801F0E34(self, 0x40008, 0);
+        }
+    }
+}

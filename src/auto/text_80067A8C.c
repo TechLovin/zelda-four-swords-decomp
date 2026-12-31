@@ -366,6 +366,17 @@ int fn_8006B414(char* str, u32 size, const char* format, ...) {
     va_start(args, format);
     return __vsnprintf(str, size, format, args);
 }
+
+u32 strlen(const char* str) {
+    u32 len = -1;
+    u8* p = (u8*)str - 1;
+
+    do {
+        len++;
+    } while (*++p);
+    return len;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma auto_inline off

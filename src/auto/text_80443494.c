@@ -8,3 +8,10 @@ typedef struct UnkStruct {
     /* 0x15 */ u8 unk_0x15;
 } UnkStruct;
 
+void fn_80443494(UnkStruct* self) {
+    if (self->unk_0x12 > 0) {
+        self->unk_0x12--;
+    } else {
+        self->unk_0x15 = 3;
+    }
+}

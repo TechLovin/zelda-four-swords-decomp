@@ -47,16 +47,12 @@ void fn_80379BD8(UnkActor_80379BD8* self) {
     self->mType = (self->mParams >> 22) & 0x1F;
     switch (self->mType) {
     case 0:
-        self->unk_0x60.mLeft = lbl_804752C0[(u8)direction].mLeft;
-        self->unk_0x60.mTop = lbl_804752C0[(u8)direction].mTop;
-        self->unk_0x60.mRight = lbl_804752C0[(u8)direction].mRight;
-        self->unk_0x60.mBottom = lbl_804752C0[(u8)direction].mBottom;
+        UnkRect_set(&self->unk_0x60, lbl_804752C0[(u8)direction].mLeft, lbl_804752C0[(u8)direction].mTop,
+                    lbl_804752C0[(u8)direction].mRight, lbl_804752C0[(u8)direction].mBottom);
         break;
     case 1:
-        self->unk_0x60.mLeft = lbl_80475300[(u8)direction].mLeft;
-        self->unk_0x60.mTop = lbl_80475300[(u8)direction].mTop;
-        self->unk_0x60.mRight = lbl_80475300[(u8)direction].mRight;
-        self->unk_0x60.mBottom = lbl_80475300[(u8)direction].mBottom;
+        UnkRect_set(&self->unk_0x60, lbl_80475300[(u8)direction].mLeft, lbl_80475300[(u8)direction].mTop,
+                    lbl_80475300[(u8)direction].mRight, lbl_80475300[(u8)direction].mBottom);
         break;
     }
 

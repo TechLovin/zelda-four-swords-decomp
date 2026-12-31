@@ -48,8 +48,8 @@ static inline f32 Random_getUnsignedFloat(Random* self) {
 
 /* (-1, 1) */
 static inline f32 Random_getFloat(Random* self) {
-    f32 value = lbl_8053B1C0 * Random_getUnsignedFloat(self);
-    return value - lbl_8053B1C4 * (lbl_8053B1C4 - lbl_80539D44[0]);
+    f32 value = 2.0f * Random_getUnsignedFloat(self);
+    return value - 1.0f * (1.0f - lbl_80539D44[0]);
 }
 
 void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {

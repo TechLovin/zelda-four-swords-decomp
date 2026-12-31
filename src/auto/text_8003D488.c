@@ -299,13 +299,17 @@ typedef struct JAUSectionHeap {
     /* 0x528 */ JAUSoundNameTable* mSoundNameTable;
 } JAUSectionHeap; // size 0x52C
 
-typedef struct JAUSection {
+struct JAUSectionBase {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x14]; /* rest of JKRDisposer */
     /* 0x18 */ JSUPtrLink mLink;
     /* 0x28 */ u8 unk_0x28[0x8];
     /* 0x30 */ JAUSectionHeap* mSectionHeap;
     /* 0x34 */ JAUBankTableLink* mBuildingBankTable;
+}; // size 0x38
+
+/* JAUSection::TSectionData, with its offsets in JAUSection */
+struct JAUSectionData {
     /* 0x38 */ JAUDynamicSeqDataMgr mSeqDataMgr;
     /* 0x60 */ JSUPtrList unk_0x60;
     /* 0x6C */ BitSet256 mRegisteredWaveBanks;
@@ -315,7 +319,9 @@ typedef struct JAUSection {
     /* 0xBC */ const void* mBst;
     /* 0xC0 */ const void* mBstn;
     /* 0xC4 */ JSUPtrList unk_0xC4;
-} JAUSection;
+}; // size 0x98
+
+struct JAUSection : public JAUSectionBase, public JAUSectionData {}; // size 0xD0
 
 extern "C" {
 extern void* lbl_804955A4[]; /* JAUSection's vtable */
@@ -554,8 +560,8 @@ extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
     if (data == NULL) {
         return 0;
     }
-    block->mSoundID = id.mId;
     block->mRegion.set(data, size);
+    block->mSoundID = id;
     {
         JASCriticalSection criticalSection;
         if (fn_8003BC0C(&self->mSeqDataMgr, block)) {

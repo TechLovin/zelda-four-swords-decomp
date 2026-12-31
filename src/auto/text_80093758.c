@@ -473,12 +473,6 @@ static inline void J2DPane_initTree(J2DPane* self) {
     tree->JSUPtrLink::init(self);
 }
 
-/* JSUTree<J2DPane>::JSUTree, on raw memory */
-static inline void JSUPaneTree_construct(void* memory, J2DPane* owner) {
-    fn_80086F44((JSUPaneTree*)memory);
-    ((JSUPaneTree*)memory)->JSUPtrLink::init(owner);
-}
-
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {

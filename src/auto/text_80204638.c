@@ -21,3 +21,24 @@ extern s8 lbl_8053AC58; /* lbl_804CADE0 is initialised */
 
 void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+#pragma exceptions on
+SlotTable* fn_80204638(void) {
+    int i;
+    int j;
+
+    if (!lbl_8053AC58) {
+        lbl_804CADE0.unk_0x0 = 0;
+        lbl_804CADE0.unk_0x54 = 0;
+        fn_80066FFC(lbl_804CADE0.unk_0x58, fn_8003B2CC, NULL, sizeof(Vec3_80204638), 10);
+        lbl_804CADE0.unk_0x0 = 0;
+        for (i = 0; i < 10; i++) {
+            for (j = 0; j < 2; j++) {
+                lbl_804CADE0.unk_0x4[i][j] = NULL;
+            }
+        }
+        lbl_8053AC58 = TRUE;
+    }
+    return &lbl_804CADE0;
+}
+#pragma exceptions reset

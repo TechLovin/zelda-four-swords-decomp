@@ -48,5 +48,36 @@ static inline f32 Random_getUnsignedFloat(Random* self) {
 
 /* (-1, 1) */
 static inline f32 Random_getFloat(Random* self) {
-    return lbl_8053B1C0 * Random_getUnsignedFloat(self) - lbl_8053B1C4 * (lbl_8053B1C4 - lbl_80539D44[0]);
+    f32 value = lbl_8053B1C0 * Random_getUnsignedFloat(self);
+    return value - lbl_8053B1C4 * (lbl_8053B1C4 - lbl_80539D44[0]);
+}
+
+void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {
+    f32 value;
+
+    if (!lbl_8053A358) {
+        fn_80093338(&lbl_8053A35C, 0);
+        lbl_8053A358 = 1;
+    }
+
+    value = Random_getFloat(&lbl_8053A35C) * self->mRange;
+    value += self->mBase;
+
+    switch (self->mTarget) {
+        case 0:
+            params->mVolume *= value;
+            break;
+        case 1:
+            params->mPitch *= value;
+            break;
+        case 2:
+            params->mPan += value - lbl_8053B1C8;
+            break;
+        case 3:
+            params->unk_0x04 += value;
+            break;
+        case 4:
+            params->unk_0x10 += value;
+            break;
+    }
 }

@@ -32,13 +32,15 @@ static inline void copyEntry(SortEntry* dst, const SortEntry* src) {
 }
 
 static inline void removeEntry(SortList* self, s32 i) {
-    if (self->entries[i].unk_0x0 != NULL) {
-        self->entries[i].unk_0x0->unk_0x11C = 0;
-        self->entries[i].unk_0x0->unk_0x11D = 0;
+    SortEntry* entry = &self->entries[i];
+
+    if (entry->unk_0x0 != NULL) {
+        entry->unk_0x0->unk_0x11C = 0;
+        entry->unk_0x0->unk_0x11D = 0;
     }
-    for (; i < self->count - 1; i++) {
+    for (; i < self->count - 1; i++, entry++) {
         s32 next = i + 1;
-        copyEntry(&self->entries[i], &self->entries[next]);
+        copyEntry(entry, &self->entries[next]);
     }
     self->count--;
 }
@@ -59,10 +61,28 @@ static inline u8 removeFinished(SortList* self) {
 
 void fn_801EA594(SortList* self) {
     s32 i;
+    u8 removed;
 
     if (self->count > 0) {
-        while (removeFinished(self)) {
-        }
+        do {
+            removed = FALSE;
+            for (i = 0; i < self->count; i++) {
+                if (self->entries[i].unk_0x8 == -1) {
+                    if (self->entries[i].unk_0x0 != NULL) {
+                        self->entries[i].unk_0x0->unk_0x11C = 0;
+                        self->entries[i].unk_0x0->unk_0x11D = 0;
+                    }
+                    while (i < self->count - 1) {
+                        s32 next = i + 1;
+                        copyEntry(&self->entries[i], &self->entries[next]);
+                        i++;
+                    }
+                    self->count--;
+                    removed = TRUE;
+                    break;
+                }
+            }
+        } while (removed);
         if (self->count > 1) {
             fn_8006D4FC(self->entries, self->count, sizeof(self->entries[0]), fn_801EA8C0);
         }

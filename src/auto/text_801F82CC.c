@@ -47,36 +47,39 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
-    UnkBox box;
+    f32 bottom;
+    f32 right;
+    f32 top;
+    f32 left;
     u8 result;
 
-    box.left = a->left;
-    box.top = a->top;
-    box.right = a->right;
-    box.bottom = a->bottom;
+    left = a->left;
+    top = a->top;
+    right = a->right;
+    bottom = a->bottom;
 
-    if (box.left <= b->left) {
-        box.left = b->left;
+    if (left <= b->left) {
+        left = b->left;
     }
-    if (box.top <= b->top) {
-        box.top = b->top;
+    if (top <= b->top) {
+        top = b->top;
     }
-    if (box.right >= b->right) {
-        box.right = b->right;
+    if (right >= b->right) {
+        right = b->right;
     }
-    if (box.bottom >= b->bottom) {
-        box.bottom = b->bottom;
+    if (bottom >= b->bottom) {
+        bottom = b->bottom;
     }
     result = FALSE;
-    if (box.right >= box.left && box.bottom >= box.top) {
+    if (right >= left && bottom >= top) {
         result = TRUE;
     }
     return result;
 }
 
 s32 fn_801F82CC(UnkActorManager* manager, UnkActor* self, u8 arg2, f32 maxHeightDiff) {
-    UnkBox box;
     UnkBox otherBox;
+    UnkBox box;
     s32 id = -1;
     s32 layer;
     u8 ignoreHeight;

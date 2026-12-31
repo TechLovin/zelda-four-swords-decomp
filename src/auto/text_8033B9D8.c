@@ -28,3 +28,33 @@ static inline s32 getOrder(const UnkActor_8033B9D8* actor) {
     return 0xFFF;
 }
 
+void fn_8033B9D8(UnkActor_8033B9D8* self) {
+    s32 id = -1;
+    s32 previous = 0;
+
+    while (TRUE) {
+        UnkActor_8033B9D8* other;
+        s32 order;
+
+        id = fn_801F78F4(fn_801F856C(), 'FLYO', id);
+        if (id < 0) {
+            break;
+        }
+        other = fn_801F666C(fn_801F856C(), id);
+        if (other != NULL) {
+            order = getOrder(other);
+            if (order < self->unk_0x26C) {
+                self->unk_0x26C = order;
+            }
+            if (previous < order && order < self->unk_0x244) {
+                previous = order;
+            }
+        }
+    }
+    if (self->unk_0x26C == self->unk_0x244) {
+        self->unk_0x278 = 1;
+    }
+    if (previous != 0) {
+        self->unk_0x274 = self->unk_0x244 - previous;
+    }
+}

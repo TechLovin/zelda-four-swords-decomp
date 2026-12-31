@@ -53,11 +53,6 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
-/* JKRDisposer's mLink(this) */
-static inline void JKRDisposer_initLink(JKRDisposer* self) {
-    fn_80086E2C(&self->mLink, self);
-}
-
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

@@ -163,7 +163,12 @@ typedef struct JUTVideo {
 } JUTVideo; /* only the start is known */
 
 /* JUTXfb (names from JSystem, inferred) */
+void* fn_80084370(u32 size); /* operator new */
+#pragma cplusplus on
 typedef struct JUTXfb {
+    inline JUTXfb(void* heap, s32 bufferNum);
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     /* 0x00 */ void* mBuffer[3];
     /* 0x0C */ u8 mXfbAllocated[3];
     /* 0x10 */ s32 mBufferNum;

@@ -30,3 +30,21 @@ void* fn_801F666C(void* manager, s32 id);
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter);
 void fn_801CDC8C(void* self, u32 soundId);
+
+void fn_80214900(UnkStruct_80214900* self) {
+    s32 id = self->unk_0x30;
+
+    if (id >= 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL) {
+            actor->unk_0x11C = 0;
+        }
+        self->unk_0x30 = -1;
+    }
+    if (self->unk_0x18 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x18);
+        self->unk_0x18 = NULL;
+    }
+    fn_801CDC8C(self->unk_0x34, 0x4000E);
+}

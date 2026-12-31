@@ -54,3 +54,54 @@ extern const f32 lbl_8053C92C;
 void fn_801F5938(Actor* self);
 void fn_8011F314(Actor* self);
 void fn_8011F5C0(Actor* self, s32 state);
+
+void fn_8011FAF0(Actor* self) {
+    fn_801F5938(self);
+    if ((self->mParams & 1) == 1) {
+        self->unk_0x240 = 1;
+    }
+    if (((self->mParams >> 1) & 1) == 1) {
+        self->unk_0x241 = 1;
+    }
+    self->unk_0x234 = (self->mParams >> 4) & 0xF;
+    self->unk_0x238 = (self->mParams >> 22) & 0x1F;
+    switch (self->unk_0x234) {
+        case 1:
+            self->unk_0x060 = lbl_8053C91C;
+            self->unk_0x064 = lbl_8053C920;
+            self->unk_0x068 = lbl_8053C8FC;
+            self->unk_0x06C = lbl_8053C924;
+            self->unk_0x070 = self->unk_0x060;
+            self->unk_0x074 = self->unk_0x064;
+            self->unk_0x078 = self->unk_0x068;
+            self->unk_0x07C = self->unk_0x06C;
+            self->unk_0x080 = lbl_8053C928;
+            self->unk_0x084 = lbl_8053C920;
+            self->unk_0x088 = lbl_8053C92C;
+            self->unk_0x08C = lbl_8053C924;
+            break;
+        case 0:
+        default:
+            self->unk_0x060 = lbl_8053C920;
+            self->unk_0x064 = lbl_8053C91C;
+            self->unk_0x068 = lbl_8053C924;
+            self->unk_0x06C = lbl_8053C8FC;
+            self->unk_0x070 = self->unk_0x060;
+            self->unk_0x074 = self->unk_0x064;
+            self->unk_0x078 = self->unk_0x068;
+            self->unk_0x07C = self->unk_0x06C;
+            self->unk_0x080 = lbl_8053C920;
+            self->unk_0x084 = lbl_8053C928;
+            self->unk_0x088 = lbl_8053C924;
+            self->unk_0x08C = lbl_8053C92C;
+            break;
+    }
+    self->unk_0x114 = 2;
+    self->unk_0x118 = 2;
+    self->unk_0x0B8 = 1;
+    self->unk_0x0BC = 3;
+    self->unk_0x0B0 = 0x0A040304;
+    fn_8011F314(self);
+    fn_8011F5C0(self, 1);
+}
+#pragma cplusplus reset

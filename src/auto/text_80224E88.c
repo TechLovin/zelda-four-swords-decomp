@@ -123,14 +123,12 @@ struct UnkBox {
     }
 };
 
-struct UnkLayerBox : public UnkBox {};
-
 struct UnkScene {
     u8 unk_0x0[0xCC];
-    UnkLayerBox unk_0xCC;
-    UnkLayerBox unk_0xDC;
+    UnkBox unk_0xCC;
+    UnkBox unk_0xDC;
 
-    UnkLayerBox getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
+    const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
 };
 
 static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {

@@ -472,6 +472,7 @@ typedef struct J2DPictureEx {
     /* 0x140 */ virtual void drawFullSet(f32 x, f32 y, f32 width, f32 height, Mtx* mtx);
     /* 0x144 */ virtual void drawTexCoord(f32 x, f32 y, s16 s0, s16 t0, s16 s1, s16 t1, s16 s2, s16 t2, s16 s3, s16 t3,
                                           Mtx* mtx);
+    /* 0x148 */ virtual u8 getUsableTlut(u8 index);
 
     /* 0x004 */ u8 unk_0x004[0x20 - 0x4];
     /* 0x020 */ TBox2 mBounds;

@@ -1809,6 +1809,10 @@ void fn_800DDB70(J3DTevBlock16* self) {
     fn_80040F90(start, lbl_8053A760->ptr - start);
 }
 
+s32 fn_800DDC10(void) {
+    return 0x54563136;
+}
+
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }

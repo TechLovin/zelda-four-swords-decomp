@@ -1723,6 +1723,46 @@ extern "C" f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* f
     fn_8009B3AC(self, (const u8*)lbl_8053A9A0, length, 0x7FFFFFFF, 0, &size, alpha, true);
     return size.x;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009BB68(J2DPrint* self, int ctrlCode) {
+    switch (ctrlCode) {
+        case 0x08: // backspace
+            self->unk_0x2C -= self->unk_0x34;
+            self->unk_0x34 = 0.0f;
+            break;
+        case 0x09: // tab
+            if (self->mCurTabWidth > 0) {
+                f32 cursorX = self->unk_0x2C;
+                self->unk_0x2C = self->mCurTabWidth + self->mCurTabWidth * ((int)cursorX / self->mCurTabWidth);
+                self->unk_0x34 = self->unk_0x2C - cursorX;
+            }
+            break;
+        case 0x0A: // line feed
+            self->unk_0x34 = 0.0f;
+            self->unk_0x2C = self->mCursorX;
+            self->unk_0x30 += self->mCurLineSpacing;
+            break;
+        case 0x0D: // carriage return
+            self->unk_0x34 = 0.0f;
+            self->unk_0x2C = self->mCursorX;
+            break;
+        case 0x1C: // cursor right
+            self->unk_0x2C += 1.0f;
+            break;
+        case 0x1D: // cursor left
+            self->unk_0x2C -= 1.0f;
+            break;
+        case 0x1E: // cursor up
+            self->unk_0x30 -= 1.0f;
+            break;
+        case 0x1F: // cursor down
+            self->unk_0x30 += 1.0f;
+            break;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -32,3 +32,19 @@ extern const f32 lbl_80540368;
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_80282A24(UnkActor_80282A24* self) {
+    UnkTarget_80282A24* target;
+
+    self->unk_0x124D = 1;
+    self->unk_0x0458 = 0;
+    target = fn_801F666C(fn_801F856C(), self->mTargetId);
+    if (target != NULL) {
+        self->mPos.x = target->mPos.x;
+        self->mPos.y = target->mPos.y;
+        self->mPos.z = target->mPos.z;
+        self->mPos.y -= lbl_80540368;
+    }
+    self->mPos.z = lbl_80540360;
+    self->unk_0x0D90 = 0;
+}

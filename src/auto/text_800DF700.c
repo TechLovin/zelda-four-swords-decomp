@@ -674,6 +674,18 @@ extern "C" J3DTevSwapModeTable fn_800E0EE8(J3DMaterialFactory_v21* factory, s32 
     return J3DTevSwapModeTable(lbl_8053BBD0);
 }
 
+#pragma cplusplus on
+extern "C" J3DAlphaComp fn_800E10C4(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mAlphaCompIdx != 0xFFFF) {
+        return J3DAlphaComp(factory->mpAlphaCompInfo[initData->mAlphaCompIdx]);
+    }
+    return J3DAlphaComp();
+}
+#pragma cplusplus reset
+
 extern "C" J3DBlend fn_800E1144(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];

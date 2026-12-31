@@ -35,15 +35,6 @@ typedef struct {
 
 extern SinCosEntry lbl_8052EBC0[];
 
-static inline f32 Lerp(f32 from, f32 to, f32 t) {
-    return t * (to - from) + from;
-}
-
-static inline void Vec2f_Set(Vec2f* vec, f32 x, f32 y) {
-    vec->x = x;
-    vec->y = y;
-}
-
 f32 fn_801544FC(u16 angle) {
     return lbl_8052EBC0[angle >> 5].sin;
 }
@@ -59,15 +50,18 @@ void fn_80154518(Vec3f* vec, f32 x, f32 y, f32 z) {
 }
 
 void fn_80154528(Rect2f* rect, Vec2f* center) {
-    Vec2f_Set(center, Lerp(rect->end.x, rect->start.x, 0.5f), Lerp(rect->end.y, rect->start.y, 0.5f));
+    f32 x1 = rect->end.x;
+    f32 y1 = rect->end.y;
+    f32 y0 = rect->start.y;
+    f32 x0 = rect->start.x;
+
+    center->x = 0.5f * (x0 - x1) + x1;
+    center->y = 0.5f * (y0 - y1) + y1;
 }
 
-void fn_8015457C(Vec2f* dst, Vec2f* src) {
-    f32 x = src->x;
-    f32 y = src->y;
-
-    dst->x = x;
-    dst->y = y;
+void fn_8015457C(Vec2f* dst, const Vec2f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
 }
 
 void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
@@ -77,7 +71,7 @@ void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {
     rect->end.y = endY;
 }
 
-void fn_801545A4(Vec3f* dst, Vec3f* src) {
+void fn_801545A4(Vec3f* dst, const Vec3f* src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
@@ -91,9 +85,12 @@ void fn_801546BC(Vec3f* vec) {
     vec->x = vec->y = vec->z = 0.0f;
 }
 
-void fn_801546D0(Vec3f* dst, Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(__vec2x32float__*)&src->x;
-    dst->z = src->z;
+void fn_801546D0(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)dst = xy;
+    dst->z = z;
 }
 
 void fn_801546E4(void) {
@@ -103,5 +100,12 @@ void fn_801546E4(void) {
 void fn_801546E8(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;
+}
+
+void fn_801546F4(Rect2f* dst, const Rect2f* src) {
+    dst->start.x = src->start.x;
+    dst->start.y = src->start.y;
+    dst->end.x = src->end.x;
+    dst->end.y = src->end.y;
 }
 

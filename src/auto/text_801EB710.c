@@ -131,8 +131,8 @@ static inline void createEffects(UnkStruct_801EB950* self, s32 layer, f32 x, f32
     }
 }
 
-static inline UnkEffect* spawnEffect(const UnkStruct_801EB950* self, s32 layer, const Vec3f* pos, u16 id, f32 scale) {
-    return fn_8013CC50(layer, pos, id, self->unk_0x0C, self->unk_0x10, NULL, NULL, 1, scale);
+static inline UnkEffect* spawnEffect(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, f32 scale) {
+    return fn_8013CC50(layer, pos, id, arg3, arg4, NULL, NULL, 1, scale);
 }
 
 static inline void spawnEffects(UnkStruct_801EB950* self, s32 layer, f32 x, f32 y, f32 z, f32 radius) {
@@ -151,13 +151,13 @@ static inline void spawnEffects(UnkStruct_801EB950* self, s32 layer, f32 x, f32 
         effectPos.x = x + rotatedX;
 
         if (self->mEffects[i] == NULL) {
-            self->mEffects[i] = spawnEffect(self, layer, &effectPos, i + 0x233, lbl_8053F67C);
+            self->mEffects[i] = spawnEffect(layer, &effectPos, i + 0x233, self->unk_0x0C, self->unk_0x10, lbl_8053F67C);
             if (self->mEffects[i] != NULL) {
                 self->mEffects[i]->mAlpha = alpha;
             }
         }
         if (i == 0 && self->mCenterEffect == NULL) {
-            self->mCenterEffect = spawnEffect(self, layer, &effectPos, 0x23A, lbl_8053F67C);
+            self->mCenterEffect = spawnEffect(layer, &effectPos, 0x23A, self->unk_0x0C, self->unk_0x10, lbl_8053F67C);
             if (self->mCenterEffect != NULL) {
                 self->mCenterEffect->mAlpha = alpha;
             }
@@ -171,21 +171,14 @@ extern "C" const f32 lbl_8053F678; /* 0.0f */
 extern "C" const f32 lbl_8053F67C; /* 1.0f */
 extern "C" const f32 lbl_8053F698; /* 14.0f */
 extern "C" UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
-extern "C" void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos) {
-    f32 z;
-    f32 y;
-    f32 x;
+extern "C" void fn_801EB710(UnkStruct_801EB950* __restrict self, s32 layer, const Vec3f* pos) {
+    f32 x = pos->x;
+    f32 y = pos->y;
+    f32 z = pos->z;
 
-    x = pos->x;
-    y = pos->y;
-    z = pos->z;
     self->mPos.x = x;
     self->mPos.y = y;
     self->mPos.z = z;
     self->unk_0x5C = 0;
-
-    u8 alpha = getAlpha(self);
-    for (s32 i = 0; i < 7; i++) {
-        createEffectAt(self, i, layer, x, y, z, alpha);
-    }
+    spawnEffects(self, layer, x, y, z, lbl_8053F698);
 }

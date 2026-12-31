@@ -89,3 +89,26 @@ void fn_8007B418(JKRAMCommand* command) {
                 command->mDataLength, fn_8007B490);
 }
 
+void fn_8007B490(u32 request) {
+    JKRAMCommand* command = (JKRAMCommand*)request;
+
+    if (command->mTransferDirection == 1) {
+        DCInvalidateRange((void*)command->mDst, command->mDataLength);
+    }
+
+    if (command->unk_0x60 != 0) {
+        if (command->unk_0x60 == 2) {
+            fn_8007E20C(command->mDecompCommand);
+        }
+        return;
+    }
+
+    if (command->mCallback != NULL) {
+        command->mCallback(command);
+    } else if (command->unk_0x5C != NULL) {
+        fn_80042F1C(command->unk_0x5C, command, 0);
+    } else {
+        fn_80042F1C(&command->mMessageQueue, command, 0);
+    }
+}
+

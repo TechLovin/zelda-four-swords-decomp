@@ -36,3 +36,27 @@ public:
         }
     }
 };
+
+#pragma use_lmw_stmw on
+#pragma optimization_level 2
+extern "C" void* fn_800671B0(void* block, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+    char* ptr;
+
+    if ((ptr = (char*)block) != NULL) {
+        u32* header = (u32*)ptr;
+
+        header[0] = size;
+        header[1] = count;
+        ptr += 0x10;
+
+        if (ctor) {
+            PartialArrayDestructor destructor(ptr, size, count, dtor);
+            char* element;
+
+            for (destructor.i = 0, element = ptr; destructor.i < count; destructor.i++, element += size) {
+                ctor(element, 1);
+            }
+        }
+    }
+    return ptr;
+}

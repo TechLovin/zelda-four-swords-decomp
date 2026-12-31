@@ -118,3 +118,27 @@ JKRADCommand* fn_8007F404(JKRADCommand* self) {
     return self;
 }
 
+u8* fn_8007F8C8(void) {
+    u8* buffer;
+    u32 length;
+    u32 size;
+
+    lbl_8053A828 = lbl_8053A804 - 0x19;
+    buffer = lbl_8053A800;
+    length = lbl_8053A804 - lbl_8053A800;
+    size = lbl_8053A824 < length ? lbl_8053A824 : length;
+    while (TRUE) {
+        s32 result = fn_80048874(&lbl_8053A82C->mFileInfo, buffer, size, 0, 2);
+        if (result >= 0) {
+            break;
+        }
+        if (!lbl_80539D68) {
+            return NULL;
+        }
+        fn_8004C228();
+    }
+    lbl_8053A820 += size;
+    lbl_8053A824 -= size;
+    return buffer;
+}
+

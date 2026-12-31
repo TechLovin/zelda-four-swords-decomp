@@ -966,9 +966,21 @@ struct TConsoleLinkList : public TNodeLinkList {
         explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
     };
 
-    static TLinkListNode* Element_toNode(JUTConsole* element) { return &element->mListNode; }
+    struct const_iterator : public TNodeLinkList::const_iterator {
+        explicit const_iterator(iterator iter) : TNodeLinkList::const_iterator(iter) {}
 
+        const JUTConsole& operator*() const { return *Element_toValue(mNode); }
+    };
+
+    static TLinkListNode* Element_toNode(JUTConsole* element) { return &element->mListNode; }
+    static const JUTConsole* Element_toValue(const TLinkListNode* node) {
+        return (const JUTConsole*)((const u8*)node - 0x18);
+    }
+
+    iterator begin() { return iterator(TNodeLinkList::begin()); }
     iterator end() { return iterator(TNodeLinkList::end()); }
+    const_iterator begin() const { return const_iterator(const_cast<TConsoleLinkList*>(this)->begin()); }
+    const_iterator end() const { return const_iterator(const_cast<TConsoleLinkList*>(this)->end()); }
 
     iterator Insert(iterator pos, JUTConsole* element) {
         return iterator(fn_80087950(this, pos, Element_toNode(element)));

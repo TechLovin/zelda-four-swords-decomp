@@ -80,8 +80,33 @@ typedef struct J2DTevSwapModeTable {
     /* 0x0 */ u8 mIndex;
 } J2DTevSwapModeTable;
 
+#define J2D_IND_TEV_STAGE_INFO
+typedef struct J2DIndTevStageInfo {
+    /* 0x0 */ u8 mIndStage;
+    /* 0x1 */ u8 mIndFormat;
+    /* 0x2 */ u8 mBiasSel;
+    /* 0x3 */ u8 mMtxSel;
+    /* 0x4 */ u8 mWrapS;
+    /* 0x5 */ u8 mWrapT;
+    /* 0x6 */ u8 mPrev;
+    /* 0x7 */ u8 mLod;
+    /* 0x8 */ u8 mAlphaSel;
+    /* 0x9 */ u8 field_0x9[3];
+} J2DIndTevStageInfo; // size 0xC
+
+extern "C" const J2DIndTevStageInfo lbl_80463264; /* j2dDefaultIndTevStageInfo */
+
+static inline u32 J2DCalcIndTevStage(J2DIndTevStageInfo info) {
+    return (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
+           (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
+           (info.mIndStage << 0);
+}
+
 typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
+
+    J2DIndTevStage() { mFlags = J2DCalcIndTevStage(lbl_80463264); }
+    J2DIndTevStage(const J2DIndTevStageInfo& info) { mFlags = J2DCalcIndTevStage(info); }
 
     u8 getIndStage() const { return mFlags & 3; }
     u8 getIndFormat() const { return (mFlags >> 2) & 3; }
@@ -4097,25 +4122,29 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
 }
 
 extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {
+    u8 tlutName;
+    const ResTIMG* oldImg;
+    u8 stageNum;
+    u32 texGenNum;
+
     if (self->mMaterial == 0 || img == 0) {
         return 0;
     }
 
-    u32 texGenNum = self->mMaterial->mTexGenNum;
+    texGenNum = self->mMaterial->mTexGenNum;
     if (index > texGenNum) {
         return 0;
     }
 
-    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
+    stageNum = self->mMaterial->mTevBlock->getMaxStage();
     if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
         return 0;
     }
 
     if (index < texGenNum) {
-        u8 tlutName;
-        const ResTIMG* oldImg = self->getTexture(index)->mTexInfo;
-
+        oldImg = self->getTexture(index)->mTexInfo;
         tlutName = 0;
+
         if (img->indexTexture != 0) {
             tlutName = self->getUsableTlut(index);
         }

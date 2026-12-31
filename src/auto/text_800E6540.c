@@ -364,7 +364,7 @@ typedef struct JPABaseParticle {
     /* 0x80 */ s16 mAge;
     /* 0x82 */ s16 mLifeTime;
     /* 0x84 */ f32 mTime;
-    /* 0x88 */ u16 mRotateAngle;
+    /* 0x88 */ s16 mRotateAngle;
     /* 0x8A */ u8 unk_0x8A[0x2];
     /* 0x8C */ GXColor mPrmClr;
     /* 0x90 */ GXColor mEnvClr;
@@ -868,13 +868,13 @@ void fn_800E67B4(JPAEmitterWorkData* work) {
     GXColor prm = emitter->mPrmClr;
     GXColor env = emitter->mEnvClr;
 
-    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
-    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
-    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
-    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
-    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
-    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
-    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    prm.r = (prm.r * (emitter->mGlobalPrmClr.r + 1)) >> 8;
+    prm.g = (prm.g * (emitter->mGlobalPrmClr.g + 1)) >> 8;
+    prm.b = (prm.b * (emitter->mGlobalPrmClr.b + 1)) >> 8;
+    prm.a = (prm.a * (emitter->mGlobalPrmClr.a + 1)) >> 8;
+    env.r = (env.r * (emitter->mGlobalEnvClr.r + 1)) >> 8;
+    env.g = (env.g * (emitter->mGlobalEnvClr.g + 1)) >> 8;
+    env.b = (env.b * (emitter->mGlobalEnvClr.b + 1)) >> 8;
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }
@@ -1173,6 +1173,35 @@ void fn_800E7988(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     }
 }
 
+void fn_800E7A70(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    TVec3f pos;
+    Mtx mtx;
+    f32 sinRot;
+    f32 cosRot;
+    f32 scaleX;
+    f32 scaleY;
+
+    if (!(ptcl->mStatus & 8)) {
+        fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
+        sinRot = lbl_8052EBC0[ptcl->mRotateAngle >> 5].sin;
+        cosRot = lbl_8052EBC0[ptcl->mRotateAngle >> 5].cos;
+        scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        mtx[0][0] = cosRot * scaleX;
+        mtx[0][1] = -sinRot * scaleY;
+        mtx[0][3] = pos.x;
+        mtx[1][0] = sinRot * scaleX;
+        mtx[1][1] = cosRot * scaleY;
+        mtx[1][3] = pos.y;
+        mtx[2][2] = 1.0f;
+        mtx[2][3] = pos.z;
+        mtx[0][2] = mtx[1][2] = mtx[2][0] = mtx[2][1] = 0.0f;
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_8049BEC0, sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800E7B88(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     TVec3f pos;
     Mtx mtx;
@@ -1379,6 +1408,50 @@ extern "C" void fn_800E9EE0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
 void fn_800E9F24(void) {
 
+}
+
+void* fn_80083868(u32 size, int alignment, struct JKRHeap* heap);
+void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 maxFrm, struct JKRHeap* heap) {
+    GXColor* colors = (GXColor*)fn_80083868((maxFrm + 1) * sizeof(GXColor), 4, heap);
+    f32 r = keys[0].mColor.r;
+    f32 g = keys[0].mColor.g;
+    f32 b = keys[0].mColor.b;
+    f32 a = keys[0].mColor.a;
+    f32 rStep, gStep, bStep, aStep;
+    s32 key = 0;
+    s16 i;
+
+    rStep = gStep = bStep = aStep = 0.0f;
+
+    for (i = 0; i < maxFrm + 1; i++) {
+        if (i == keys[key].mFrame) {
+            r = colors[i].r = keys[key].mColor.r;
+            g = colors[i].g = keys[key].mColor.g;
+            b = colors[i].b = keys[key].mColor.b;
+            a = colors[i].a = keys[key].mColor.a;
+            key++;
+            if (key < keyNum) {
+                f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
+                rStep = rate * (keys[key].mColor.r - r);
+                gStep = rate * (keys[key].mColor.g - g);
+                bStep = rate * (keys[key].mColor.b - b);
+                aStep = rate * (keys[key].mColor.a - a);
+            } else {
+                rStep = gStep = bStep = aStep = 0.0f;
+            }
+        } else {
+            r += rStep;
+            g += gStep;
+            b += bStep;
+            a += aStep;
+            colors[i].r = r;
+            colors[i].g = g;
+            colors[i].b = b;
+            colors[i].a = a;
+        }
+    }
+
+    *table = colors;
 }
 
 void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 maxFrm, struct JKRHeap* heap);
@@ -1853,6 +1926,13 @@ void fn_800ED2CC(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* b
     TVec3f_subTo(&self->mCenter, &block->mPos, &work->mEmitterPos);
     fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
     self->mSqDist = block->mData->mVal1 * block->mData->mVal1;
+}
+
+void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    fn_80046ED8(work->mGlobalRot, &block->mDir, &self->mAxis);
+    TVec3f_normalize(&self->mAxis);
+    self->mSqRadius = block->mPos.z * block->mPos.z;
+    self->mInvSqRadius = 1.0f / self->mSqRadius;
 }
 
 void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {

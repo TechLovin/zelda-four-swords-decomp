@@ -116,15 +116,15 @@ void fn_8002D7BC(JASOscillator* self, const JASOscillatorData* data) {
 
 void fn_8002D860(JASOscillator* self, f32 time) {
     switch (self->unk_0x1C) {
-        case 0:
-            return;
-        case 2:
-            return;
         case 1:
+        default:
+            self->unk_0x4 += time * self->mData->unk_0x04;
+            fn_8002D9D4(self);
+            break;
+        case 0:
+        case 2:
             break;
     }
-    self->unk_0x4 += time * self->mData->unk_0x04;
-    fn_8002D9D4(self);
 }
 
 f32 fn_8002D8BC(JASOscillator* self) {

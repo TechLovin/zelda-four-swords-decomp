@@ -29,3 +29,7 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+void fn_80066DDC(void) {
+
+}
+

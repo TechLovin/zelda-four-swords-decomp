@@ -68,6 +68,10 @@ u16 fn_800AE190(J2DTevBlock16* self, u32 index) {
     return self->mTexNo[index];
 }
 
+void fn_800AE1A0(J2DTevBlock16* self, u16 fontNo) {
+    self->mFontNo = fontNo;
+}
+
 void fn_800AED20(void) {
 
 }

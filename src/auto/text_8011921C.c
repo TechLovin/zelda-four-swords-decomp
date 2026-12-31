@@ -49,6 +49,45 @@ static inline void UnkVector_init(UnkVector* self, const UnkAllocator* allocator
     self->capacity = NULL;
 }
 
+#pragma cplusplus on
+/* Follows JGadget::TVector (inferred) */
+template <typename T>
+class TAllocator {
+public:
+    /* 0x00 */ u8 unk_0x00;
+};
+
+template <typename T>
+class TVector {
+public:
+    typedef void (*ExtendFunc)(void);
+
+    void construct(const TAllocator<T>& allocator, ExtendFunc extend) {
+        mAllocator = allocator;
+        mBegin = NULL;
+        mEnd = NULL;
+        mCapacity = NULL;
+        mExtend = extend;
+    }
+
+    /* 0x00 */ TAllocator<T> mAllocator;
+    /* 0x04 */ T* mBegin;
+    /* 0x08 */ T* mEnd;
+    /* 0x0C */ T* mCapacity;
+    /* 0x10 */ ExtendFunc mExtend;
+};
+
+class UnkClass_8011921C {
+public:
+    /* 0x00 */ u8 unk_0x0;
+    /* 0x01 */ u8 unk_0x1;
+    /* 0x02 */ u8 unk_0x2;
+    /* 0x04 */ s32 unk_0x4;
+    /* 0x08 */ s32 unk_0x8;
+    /* 0x0C */ TVector<void*> unk_0xC;
+};
+#pragma cplusplus reset
+
 UnkStruct_801192AC* fn_8011921C(void) {
     if (!lbl_8053AA92) {
         UnkAllocator allocator = lbl_8053AA90;

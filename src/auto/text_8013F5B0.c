@@ -2,6 +2,40 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
+typedef f32 Mtx[3][4];
+
+typedef struct UnkStruct_8053AB10_0x24 {
+    /* 0x00 */ u8 pad_0x00[0xE4];
+    /* 0xE4 */ Mtx unk_0xE4;
+} UnkStruct_8053AB10_0x24;
+
+typedef struct UnkStruct_8013F5B0_0x20 {
+    /* 0x000 */ u8 pad_0x000[0x184];
+    /* 0x184 */ Mtx unk_0x184;
+} UnkStruct_8013F5B0_0x20;
+
+typedef struct UnkStruct_8013F5B0_0xC {
+    /* 0x00 */ u8 pad_0x00[0x20];
+    /* 0x20 */ UnkStruct_8013F5B0_0x20* unk_0x20;
+} UnkStruct_8013F5B0_0xC;
+
+typedef struct UnkStruct_8053AB10_0x28 {
+    /* 0x00 */ u8 pad_0x00[0xC];
+    /* 0x0C */ UnkStruct_8013F5B0_0xC* unk_0x0C;
+} UnkStruct_8053AB10_0x28;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 pad_0x00[0x24];
+    /* 0x24 */ UnkStruct_8053AB10_0x24* unk_0x24;
+    /* 0x28 */ UnkStruct_8053AB10_0x28* unk_0x28;
+} UnkStruct_8053AB10;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
+void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
+
 extern void* lbl_8049F184[];
 void* fn_800EB208(void* self, s16 flag);
 void dtor_80084580(void* ptr);

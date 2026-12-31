@@ -60,6 +60,43 @@ extern "C" void fn_80027770(const s16* __restrict s1, const s16* __restrict s2, 
         *dst++ = *((s16*)s2)++;
     }
 }
+
+extern f32 lbl_80539D3C[];          /* __float_huge */
+extern const f32 lbl_8045CAB8[6];   /* 2^x polynomial */
+extern const f32 lbl_8053B038;      /* 0.5f */
+extern const f32 lbl_8053B048;      /* 0.0f */
+extern const f32 lbl_8053B04C[2];   /* { 0.0f, 0.5f } */
+extern const f32 lbl_8053B054[2];   /* { 1.0f, 0.70710677f } */
+extern const f32 lbl_8053B05C;      /* 0.75f */
+extern const f32 lbl_8053B060;      /* 0.25f */
+f32 fn_80027D8C(f32 x) {
+    s32 index = 0;
+    s32 whole;
+    union {
+        s32 i;
+        f32 f;
+    } scale;
+
+    if (x >= lbl_8053B048) {
+        whole = (s32)(x - lbl_8053B038);
+    } else {
+        whole = (s32)(lbl_8053B038 + x);
+    }
+    scale.i = whole;
+    x -= scale.i;
+    if (scale.i > 128) {
+        return lbl_80539D3C[0];
+    }
+    scale.i += 127;
+    scale.i <<= 23;
+    if (x < lbl_8053B048) {
+        index = 1;
+    }
+    x += lbl_8053B04C[index];
+    x *= lbl_8045CAB8[0] + x * (lbl_8045CAB8[1] + x * (lbl_8045CAB8[2] + x * (lbl_8045CAB8[3] + x * (lbl_8045CAB8[4] + x * lbl_8045CAB8[5]))));
+    return scale.f * (lbl_8053B05C * lbl_8053B054[index] + (lbl_8053B060 + x) * lbl_8053B054[index]);
+}
+
 #pragma cplusplus reset
 s16 fn_80027E9C(s32 value) {
     s16 result;
@@ -88,6 +125,23 @@ extern "C" BOOL fn_80027EC4(JASCallbackMgr* self, JASCallbackFunc func, void* ar
     }
     return FALSE;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80027F60(JASCallbackMgr* self, JASCallbackFunc func, void* arg) {
+    s32 count = 0;
+    JASCriticalSection cs;
+
+    for (int i = 0; i < 32; i++) {
+        if (self->mCallbacks[i].mFunc == func && self->mCallbacks[i].mArg == arg) {
+            self->mCallbacks[i].mFunc = 0;
+            self->mCallbacks[i].mArg = 0;
+            count++;
+        }
+    }
+    return count;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80028070(JASCallbackMgr* self) {

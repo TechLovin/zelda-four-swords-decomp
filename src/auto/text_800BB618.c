@@ -237,6 +237,24 @@ J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
     return self;
 }
 
+void fn_800BEBAC(J3DMaterial* self) {
+    self->mShape = NULL;
+    self->mNext = NULL;
+    self->mJoint = NULL;
+    self->mMaterialMode = 1;
+    self->mIndex = 0xFFFF;
+    self->mInvalid = 0;
+    self->mDiffFlag = 0;
+    self->mColorBlock = NULL;
+    self->mTexGenBlock = NULL;
+    self->mTevBlock = NULL;
+    self->mIndBlock = NULL;
+    self->mPEBlock = NULL;
+    self->mpOrigMaterial = NULL;
+    self->mpMaterialAnm = NULL;
+    self->mSharedDLObj = NULL;
+}
+
 s32 fn_800BECB8(void) {
     return 0;
 }

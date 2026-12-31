@@ -208,7 +208,9 @@ public:
     /* 0x20 */ TBox2 mBounds;
     /* 0x30 */ TBox2 mGlobalBounds;
     /* 0x40 */ TBox2 mClipRect;
-    /* 0x50 */ u8 unk_0x50[0xB1 - 0x50];
+    /* 0x50 */ f32 mPositionMtx[3][4];
+    /* 0x80 */ f32 mGlobalMtx[3][4];
+    /* 0xB0 */ u8 mVisible;
     /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 mAlpha;
     /* 0xB3 */ u8 mColorAlpha;
@@ -451,7 +453,7 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
-    fn_80093C18(TBox2(x, y, x + width, y + height), color);
+    fn_80093C18(TBox2(x, y, x + width, y + height), TColor(color.toUInt32()));
 }
 #pragma cplusplus reset
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {
@@ -462,10 +464,10 @@ extern "C" void fn_80093C18(const TBox2& box, TColor color) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u8 lineWidth) {
+extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, const TColor color, u8 lineWidth) {
     fn_80093D30(TBox2(x, y, x + width, y + height), color, lineWidth);
 }
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_80093D30(const TBox2& box, TColor color, u8 lineWidth) {
     J2DStackOrthoGraph graf;
     graf.getGraf()->setColor(color);

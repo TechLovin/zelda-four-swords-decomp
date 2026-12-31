@@ -6,3 +6,7 @@ typedef struct UnkSingleton {
     /* 0x4 */ s32 mCount;
 } UnkSingleton;
 
+void fn_801300D8(UnkSingleton* self) {
+    self->mCount = 0;
+    self->mEntries[0] = -1;
+}

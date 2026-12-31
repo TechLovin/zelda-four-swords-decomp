@@ -565,19 +565,6 @@ typedef struct J3DAnmTexPatternFullData {
     /* 0x1C */ u32 mNameTabOffset;
 } J3DAnmTexPatternFullData;
 
-typedef struct J3DAnmColorFull {
-    /* 0x00 */ J3DAnmBase base;
-    /* 0x0C */ u8 unk_0x0C[0x8];
-    /* 0x14 */ u16 mUpdateMaterialNum;
-    /* 0x18 */ u16* mUpdateMaterialID;
-    /* 0x1C */ JUTNameTab mUpdateMaterialName;
-    /* 0x2C */ u8* mColorR;
-    /* 0x30 */ u8* mColorG;
-    /* 0x34 */ u8* mColorB;
-    /* 0x38 */ u8* mColorA;
-    /* 0x3C */ void* mAnmTable;
-} J3DAnmColorFull;
-
 typedef struct J3DAnmColorFullData {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u8 mAttribute;
@@ -594,6 +581,7 @@ typedef struct J3DAnmColorFullData {
     /* 0x30 */ u32 mAOffset;
 } J3DAnmColorFullData;
 
+#pragma cplusplus on
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
 typedef struct J3DAnmColor {
     /* 0x00 */ J3DAnmBase base;
@@ -605,6 +593,15 @@ typedef struct J3DAnmColor {
     /* 0x18 */ u16* mUpdateMaterialID;
     /* 0x1C */ JUTNameTab mUpdateMaterialName;
 } J3DAnmColor; /* size = 0x2C */
+
+typedef struct J3DAnmColorFull : public J3DAnmColor {
+    /* 0x2C */ u8* mColorR;
+    /* 0x30 */ u8* mColorG;
+    /* 0x34 */ u8* mColorB;
+    /* 0x38 */ u8* mColorA;
+    /* 0x3C */ void* mAnmTable;
+} J3DAnmColorFull; /* size = 0x40 */
+#pragma cplusplus reset
 
 /* fn_800C6ADC returns its kind, 5 */
 typedef struct J3DAnmTevRegKey {
@@ -1447,9 +1444,8 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
 }
 
 J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
-    J3DAnmColor* color = J3DAnmColor_ct((J3DAnmColor*)self);
-
-    color->base.vtable = lbl_8049A91C;
+    J3DAnmColor_ct(self);
+    self->base.vtable = lbl_8049A91C;
     self->mColorR = NULL;
     self->mColorG = NULL;
     self->mColorB = NULL;

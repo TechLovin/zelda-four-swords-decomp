@@ -767,7 +767,7 @@ void fn_80075D14(s32 chan, s32 ret);
 s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback); /* GBAReadAsync */
 void fn_80077040(s32 chan, u8* readbuf);                              /* starts the DSP key task */
 
-extern u8 lbl_804985A0[]; /* joy boot constants; expected status bytes at 0 and 0x25 */
+extern volatile u8 lbl_804985A0[]; /* joy boot constants; expected status bytes at 0 and 0x25 */
 
 /* body of fn_800768FC (GBAReadAsync) */
 static inline s32 GBAReadAsync(s32 chan, u8* dst, u8* status, GBACallback callback) {

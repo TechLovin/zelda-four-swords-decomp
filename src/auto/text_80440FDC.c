@@ -38,7 +38,6 @@ extern const u64 lbl_8048FAA8[7]; /* Pba04, Pba03, Pba02, Pba01, Pbb03, Pbb02, P
 extern const char lbl_8048FAE0[]; /* "button.blo" */
 
 void* fn_80084370(u32 size);                                                         /* operator new */
-J2DScreen* fn_8009C4EC(J2DScreen* self);                                             /* J2DScreen constructor */
 bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive); /* J2DScreen::setPriority */
 void fn_80402F04(UnkPane* self, J2DPane* pane);
 }

@@ -59,6 +59,11 @@ struct JAITempoMgr {
 }; // size 0x10
 
 struct JAISoundStatus {
+    void die() {
+        mFadingOut = 0;
+        mDead = 1;
+    }
+
     /* 0x0 */ u8 mMute : 1;
     /* 0x0 */ u8 mPaused : 1;
     /* 0x0 */ u8 unk_0x0_2 : 6;

@@ -1088,6 +1088,29 @@ void fn_800E77A4(JPAEmitterWorkData* work, const Mtx mtx) {
     fn_8005FEC8(prjMtx, 0x1E, 0); /* GX_TEXMTX0, GX_MTX3x4 */
 }
 
+void fn_800E7B88(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    TVec3f pos;
+    Mtx mtx;
+    f32 scaleY;
+
+    if (!(ptcl->mStatus & 8)) {
+        fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
+        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        mtx[0][0] = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        mtx[0][3] = pos.x;
+        mtx[1][1] = work->mYBBCamMtx[1][1] * scaleY;
+        mtx[1][2] = work->mYBBCamMtx[1][2];
+        mtx[1][3] = pos.y;
+        mtx[2][1] = work->mYBBCamMtx[2][1] * scaleY;
+        mtx[2][2] = work->mYBBCamMtx[2][2];
+        mtx[2][3] = pos.z;
+        mtx[0][1] = mtx[0][2] = mtx[1][0] = mtx[2][0] = 0.0f;
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_8049BEC0, sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800E7DB4(JPAEmitterWorkData* work, JPABaseParticle* __restrict ptcl, TVec3f* __restrict dir) {
     dir->x = ptcl->mVelocity.x;
     dir->y = ptcl->mVelocity.y;
@@ -1226,6 +1249,18 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[0][2] *= scaleX;
     mtx[1][2] *= scaleX;
     mtx[2][2] *= scaleX;
+}
+
+void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    if (!(ptcl->mStatus & 8)) {
+        fn_8005A464(9, 1);     /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(13, 1);    /* GX_VA_TEX0, GX_DIRECT */
+        fn_8005C24C(0xB8, 1, 1); /* GX_POINTS, GX_VTXFMT1 */
+        GXPosition3f32(ptcl->mPosition.x, ptcl->mPosition.y, ptcl->mPosition.z);
+        GXTexCoord2f32(0.0f, 0.0f);
+        fn_8005A464(9, 2);     /* GX_VA_POS, GX_INDEX8 */
+        fn_8005A464(13, 2);    /* GX_VA_TEX0, GX_INDEX8 */
+    }
 }
 
 s32 fn_800E8E58(void *arg0) {
@@ -1607,6 +1642,21 @@ void fn_800EC7F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
     work->mScaleAnm = anm + odd * (1.0f - 2.0f * anm);
 }
+
+void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPAExtraShape* shape = work->mResource->mExtraShape;
+    f32 alpha;
+
+    if (ptcl->mTime < shape->mData->mAlphaInTiming) {
+        alpha = 255.0f * (ptcl->mTime * shape->mAlphaIncRate + shape->mData->mAlphaInValue);
+    } else if (ptcl->mTime > shape->mData->mAlphaOutTiming) {
+        alpha = 255.0f * ((ptcl->mTime - shape->mData->mAlphaOutTiming) * shape->mAlphaDecRate + shape->mData->mAlphaBaseValue);
+    } else {
+        alpha = 255.0f * shape->mData->mAlphaBaseValue;
+    }
+    ptcl->mPrmColorAlphaAnm = alpha;
+}
+#pragma gecko_float_typecasts reset
 
 void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;

@@ -2247,6 +2247,20 @@ extern "C" void fn_800A4974(J2DWindowEx* self, J2DAnmBase* anm) {
 }
 #pragma cplusplus reset
 
+extern u8 lbl_80499B34[];
+HandlerTable* fn_800A5130(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80499B34;
+        if (self != NULL) {
+            self->vtable = lbl_80499B5C;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* destructor, with those of the name table and the base class inlined */
 J3DAnmColor* fn_800A518C(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {

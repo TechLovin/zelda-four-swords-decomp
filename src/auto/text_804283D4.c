@@ -123,7 +123,9 @@ typedef struct THPPlayer {
     /* 0x00 */ DVDFileInfo mFileInfo;
     /* 0x3C */ u8 unk_0x3C[0x14];
     /* 0x50 */ u32 mNumFrames;
-    /* 0x54 */ u8 unk_0x54[0x18];
+    /* 0x54 */ u8 unk_0x54[0x10];
+    /* 0x64 */ s32 mMovieDataOffset;
+    /* 0x68 */ u8 unk_0x68[0x4];
     /* 0x6C */ THPFrameCompInfo mCompInfo;
     /* 0x80 */ THPVideoInfo mVideoInfo;
     /* 0x8C */ THPAudioInfo mAudioInfo;

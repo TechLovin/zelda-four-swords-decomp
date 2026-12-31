@@ -687,7 +687,53 @@ typedef struct J3DAnmColorKeyData {
     /* 0x30 */ u32 mAOffset;
 } J3DAnmColorKeyData;
 
+typedef struct J3DAnmVtxColorIndexData {
+    /* 0x0 */ u16 mNum;
+    /* 0x4 */ u16* mpData; /* an index in the file, made a pointer by the loader */
+} J3DAnmVtxColorIndexData; /* size = 0x8 */
+
+typedef struct J3DAnmVtxColor {
+    /* 0x00 */ J3DAnmBase base;
+    /* 0x0C */ u16 mAnmTableNum[2];
+    /* 0x10 */ J3DAnmVtxColorIndexData* mVtxColorIndexData[2];
+} J3DAnmVtxColor; /* size = 0x18 */
+
+typedef struct J3DAnmVtxColorFull {
+    /* 0x00 */ J3DAnmVtxColor base;
+    /* 0x18 */ void* mAnmTable[2];
+    /* 0x20 */ u8* mColorR;
+    /* 0x24 */ u8* mColorG;
+    /* 0x28 */ u8* mColorB;
+    /* 0x2C */ u8* mColorA;
+} J3DAnmVtxColorFull; /* size = 0x30 */
+
+typedef struct J3DAnmVtxColorKey {
+    /* 0x00 */ J3DAnmVtxColor base;
+    /* 0x18 */ void* mAnmTable[2];
+    /* 0x20 */ s16* mColorR;
+    /* 0x24 */ s16* mColorG;
+    /* 0x28 */ s16* mColorB;
+    /* 0x2C */ s16* mColorA;
+} J3DAnmVtxColorKey; /* size = 0x30 */
+
+/* The same layout for the full and the key animations */
+typedef struct J3DAnmVtxColorData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mAnmTableNum[2];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u32 mTableOffsets[2];
+    /* 0x20 */ u32 mVtxColorIndexDataOffsets[2];
+    /* 0x28 */ u32 mVtxColorIndexPointerOffsets[2];
+    /* 0x30 */ u32 mROffset;
+    /* 0x34 */ u32 mGOffset;
+    /* 0x38 */ u32 mBOffset;
+    /* 0x3C */ u32 mAOffset;
+} J3DAnmVtxColorData; /* size = 0x40 */
+
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
+J3DAnmVtxColorIndexData* fn_800A6484(const void* base, u32 offset);
 void* fn_800A646C(const void* base, u32 offset);
 void* fn_800A649C(const void* base, u32 offset);
 s16* fn_800A6514(const void* base, u32 offset);
@@ -1124,7 +1170,7 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
 
 #pragma cplusplus on
 extern "C" J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
-    J3DAnmColor_ct((J3DAnmColor*)self);
+    ((J3DAnmColor*)self)->construct();
     self->base.vtable = lbl_8049A91C;
     self->mColorR = 0;
     self->mColorG = 0;
@@ -1734,13 +1780,13 @@ extern "C" void fn_800CCEE8(J3DModelLoader* __restrict self, const J3DEnvelopeBl
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CCF80(J3DModelLoader* __restrict self, const J3DDrawBlock* __restrict block) {
+extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
     J3DDrawMtxData* drawMtxData = self->mpModelData->getDrawMtxData();
     u16 i;
 
     drawMtxData->mEntryNum = block->mMtxNum - self->mpModelData->getJointTree().mWEvlpMtxNum;
-    drawMtxData->mDrawMtxFlag = fn_800A64CC(block, block->mDrawMtxFlagOffset);
-    drawMtxData->mDrawMtxIndex = fn_800A64FC(block, block->mDrawMtxIndexOffset);
+    drawMtxData->mDrawMtxFlag = fn_800A64CC(block, (u32)block->mDrawMtxFlagOffset);
+    drawMtxData->mDrawMtxIndex = fn_800A64FC(block, (u32)block->mDrawMtxIndexOffset);
     for (i = 0; i < drawMtxData->mEntryNum; i++) {
         if (drawMtxData->mDrawMtxFlag[i] == 1) {
             break;
@@ -1752,7 +1798,7 @@ extern "C" void fn_800CCF80(J3DModelLoader* __restrict self, const J3DDrawBlock*
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CD038(J3DModelLoader* __restrict self, const J3DJointBlock* __restrict block) {
+extern "C" void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     J3DJointFactory factory;
     JUTNameTab* nameTab;
     u16 i;
@@ -1762,7 +1808,7 @@ extern "C" void fn_800CD038(J3DModelLoader* __restrict self, const J3DJointBlock
     if (block->mNameTabOffset != 0) {
         nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mNameTabOffset));
         }
         self->mpModelData->getJointTree().mJointName = nameTab;
     } else {
@@ -1784,10 +1830,10 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
     return self;
 }
 
-void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
-    JUTNameTab* nameTab;
+void fn_800CD764(J3DModelLoader* __restrict self, const J3DTextureBlock* __restrict block) {
     u16 num = block->mTextureNum;
     void* res = fn_800CE1BC(block, block->mTextureResOffset);
+    JUTNameTab* nameTab;
     J3DTexture* texture;
 
     if (block->mNameTabOffset != 0) {

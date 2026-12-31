@@ -91,16 +91,6 @@ static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
 }
 
-static inline int remapAttribute(u16 attribute) {
-    if (attribute == 0) {
-        return 2;
-    } else if (attribute == 0x61) {
-        return 0;
-    } else {
-        return attribute;
-    }
-}
-
 static inline u8 isLayerRemapped(int layer) {
     UnkScene* self = fn_802D6A9C();
     return self->unk_0x131DF[layer];

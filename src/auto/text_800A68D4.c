@@ -491,6 +491,29 @@ typedef struct J2DTevBlock1 {
     /* 0x5C */ u8 mUndeleteFlag;
 } J2DTevBlock1;
 
+typedef struct J2DAlphaComp {
+    /* 0x0 */ u16 mAlphaCmp; /* comp0 << 5 | op << 3 | comp1 */
+    /* 0x2 */ u8 mRef0;
+    /* 0x3 */ u8 mRef1;
+} J2DAlphaComp;
+
+typedef struct J2DBlend {
+    /* 0x0 */ u8 mType;
+    /* 0x1 */ u8 mSrcFactor;
+    /* 0x2 */ u8 mDstFactor;
+    /* 0x3 */ u8 mOp;
+} J2DBlend;
+
+typedef struct J2DPEBlock {
+    /* 0x0 */ J2DAlphaComp mAlphaComp;
+    /* 0x4 */ J2DBlend mBlend;
+    /* 0x8 */ u8 mDither;
+} J2DPEBlock;
+
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);  /* GXSetAlphaCompare */
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op); /* GXSetBlendMode */
+void fn_8005F674(u8 dither);                                      /* GXSetDither */
+
 typedef struct J2DIndTexOrder {
     /* 0x0 */ u8 mTexCoordID;
     /* 0x1 */ u8 mTexMapID;
@@ -997,8 +1020,8 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexOrder[index];
 }
 
-extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexMtx* __restrict mtx) {
-    self->mIndTexMtx[index] = *mtx;
+extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, J2DIndTexMtx mtx) {
+    self->mIndTexMtx[index] = mtx;
 }
 
 extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {

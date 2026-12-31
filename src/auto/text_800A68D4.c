@@ -1195,6 +1195,25 @@ J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {
     return self;
 }
 
+J2DAnmTextureSRTKey* fn_800B9E24(J2DAnmTextureSRTKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A2D8;
+        if (&self->mPostUpdateMaterialName != NULL) {
+            self->mPostUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_80499B5C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BB5EC(void) {
 
 }

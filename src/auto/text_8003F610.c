@@ -799,6 +799,10 @@ extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallb
 extern s32 fn_80053214(s32 chan, CARDControl** pcard);        // __CARDGetControlBlock
 extern s32 fn_800532CC(CARDControl* card, s32 result);        // __CARDPutControlBlock
 extern s32 fn_80053480(s32 chan);                             // __CARDSync
+extern s32 fn_80052DF8(s32 chan, CARDCallback callback);      // __CARDReadSegment
+extern s32 fn_80052F2C(s32 chan, CARDCallback callback);      // __CARDWritePage
+extern void fn_800547C8(s32 chan, s32 result);                // BlockReadCallback
+extern void fn_80054908(s32 chan, s32 result);                // BlockWriteCallback
 extern s32 fn_800549E4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback); // __CARDWrite
 extern s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback); // CARDCreateAsync
 extern s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback); // CARDReadAsync

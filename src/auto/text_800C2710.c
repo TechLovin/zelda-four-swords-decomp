@@ -5266,7 +5266,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        GXColorS10_setDefaultTevColor(&self->mTevColor[i]);
+        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

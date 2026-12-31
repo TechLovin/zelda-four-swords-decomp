@@ -1459,6 +1459,12 @@ extern "C" void fn_800C2710(J3DModel* self) {
     self->unk_0xD8 = NULL;
 }
 
+/* new J3DShapePacket[count] */
+static inline J3DShapePacket* J3DShapePacket_newArray(u32 count) {
+    return (J3DShapePacket*)fn_800671B0(fn_80084478(count * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
+                                        (void*)fn_800BC958, sizeof(J3DShapePacket), count);
+}
+
 /* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     if (modelData->mShapeTable.mShapeNum != 0) {

@@ -283,7 +283,13 @@ public:
         return TResource_getMessageEntry(resource, index);
     }
 
-    /* 0x04 */ void* unk_0x04[2]; /* reference, resource cache */
+    union {
+        void* unk_0x04[2];
+        struct {
+            /* 0x04 */ const TReference* mReference;
+            /* 0x08 */ TResource* mResourceCache;
+        };
+    };
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];

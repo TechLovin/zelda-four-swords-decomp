@@ -43,3 +43,14 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_8042EB24(UnkStruct_8042EB24* self) {
+    fn_80402E08(self->unk_0x08, lbl_80543AF8, lbl_80543AFC);
+    self->unk_0x08->unk_0x20[1] = 0;
+    self->unk_0x0C->mPane->setAlpha(0);
+    self->unk_0x0C->unk_0x20[3] = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x12 = 0;
+}
+#pragma cplusplus reset

@@ -73,6 +73,12 @@ public:
     /* 0x4C */ virtual u32 getExpandSize(SDIFileEntry* fileEntry) const;
 };
 
+/* JKRDvdFile's virtual destructor, for deletes through the vtable. */
+class JKRDvdFile {
+public:
+    /* 0x08 */ virtual ~JKRDvdFile();
+};
+
 typedef struct JKRDvdArchive {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ u8 unk_0x4[0x14];

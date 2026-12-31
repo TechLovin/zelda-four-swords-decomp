@@ -528,6 +528,14 @@ extern f32 (*lbl_8053AA18[2])[3][4];                  /* J3DShapeMtxConcatView::
 
 void fn_800BBF48(f32 (*mtx)[3], const Vec* scale); /* J3DScaleNrmMtx33 */
 
+static inline f32 (*J3DSys_getModelDrawMtx(J3DSys* self, u16 index))[4] {
+    return self->mModelDrawMtx[index];
+}
+
+static inline f32 (*J3DModelData_getInvJointMtx(J3DModelData* self, u16 index))[4] {
+    return self->mJointTree.mInvJointMtx[index];
+}
+
 /* J3DPSMtx33Copy */
 static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
     const __vec2x32float__* from = (const __vec2x32float__*)src;
@@ -989,6 +997,34 @@ extern "C" void fn_800E1A7C(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
     fn_800D3168(mtx, slot * 3);
     self->loadNrmMtx(slot, index, mtx);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E1D34(const J3DShapeMtxConcatView* self, s32 slot, u16 index) {
+    f32 mtx[3][4];
+
+    fn_800468F8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, lbl_80536C50.mModelDrawMtx[index], mtx);
+    fn_800468F8(mtx, lbl_80536C50.mModel->mModelData->mJointTree.mInvJointMtx[index], mtx);
+    if (lbl_8053AA20 != NULL) {
+        fn_800E149C(mtx);
+    }
+    fn_800D3168(mtx, slot * 3);
+    self->loadNrmMtx(slot, index, mtx);
+}
+
+#pragma cplusplus on
+extern "C" void fn_800E1E08(const J3DShapeMtx* self) {
+    J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
+    (self->*func)(0, self->mUseMtxIndex);
+}
+
+void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
+    Mtx33_copy(nrmMtx[self->mUseMtxIndex], bumpMtx[self->mUseMtxIndex]);
+    fn_800BBF48(bumpMtx[self->mUseMtxIndex], scale);
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800E1EC8(const J3DShapeMtxConcatView* self) {

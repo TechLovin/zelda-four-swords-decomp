@@ -143,6 +143,23 @@ s32 fn_801545E8(UnkStruct_801545E8* self) {
     return self->unk_0x198;
 }
 
+void fn_801545F0(PSVec3f* __restrict dst, const PSVec3f* __restrict src) {
+    dst->xy = __ps_add(dst->xy, src->xy);
+    dst->z += src->z;
+}
+
+u8 fn_80154624(s32 index) {
+    return fn_802D6A9C()->unk_0x131DF[index];
+}
+
+s32 fn_8015465C(void) {
+    return fn_80093340(lbl_80534C00) * 10430.378f;
+}
+
+void fn_80154698(void) {
+    fn_802DCD0C(fn_802D6A9C());
+}
+
 void fn_801546BC(Vec3f* vec) {
     vec->x = vec->y = vec->z = 0.0f;
 }

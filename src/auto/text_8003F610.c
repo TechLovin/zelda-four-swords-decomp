@@ -6256,7 +6256,8 @@ void fn_8004F908(u8* stack) {
 
     lbl_8053A608 = TRUE;
 }
-#pragma auto_inline reset
+
+#pragma dont_inline on
 void fn_8004FA74(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
 

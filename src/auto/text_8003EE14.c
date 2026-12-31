@@ -49,17 +49,19 @@ public:
     /* 0x10 */ virtual bool stopOK(JAISoundHandle* handle);
 };
 
-static inline void JAISoundHandles_ct(JAUSoundObject* self, JAISoundHandle* handles, u32 numHandles) {
+static inline void JAISoundHandles_ct(JAUSoundObject* self, JAISoundHandle* handles, s32 numHandles) {
     self->mHandles = handles;
     self->mNumHandles = numHandles;
 }
 
 JAUSoundObject* fn_8003EE34(JAUSoundObject* self, void* position, u8 numHandles, JKRHeap* heap) {
     /* new (heap, 0) JAISoundHandle[numHandles] */
+    u32 count = numHandles;
+    void* block = fn_80084514(count * sizeof(JAISoundHandle) + 0x10, heap, 0);
+
     JAISoundHandles_ct(self,
-                       (JAISoundHandle*)fn_800671B0(
-                           fn_80084514(numHandles * sizeof(JAISoundHandle) + 0x10, heap, 0),
-                           (void*)fn_8003B320, (void*)fn_8003B2D0, sizeof(JAISoundHandle), numHandles),
+                       (JAISoundHandle*)fn_800671B0(block, (void*)fn_8003B320, (void*)fn_8003B2D0,
+                                                    sizeof(JAISoundHandle), count),
                        numHandles);
     self->vtable = lbl_804955B8;
     self->unk_0x10 = 0;

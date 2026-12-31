@@ -30,3 +30,15 @@ void fn_8030361C(void);
 void fn_8038D454(void);
 void* fn_8011921C(void); /* returns a lazily constructed singleton */
 BOOL fn_801184F0(void* self, u8 arg1);
+
+void fn_80139BE8(UnkStruct_80139BE8* self) {
+    fn_801F857C(self->unk_0x08);
+    lbl_8053ACD0 = 0;
+    fn_8030361C();
+    fn_8038D454();
+    fn_801184F0(fn_8011921C(), TRUE);
+    lbl_8053AB10->unk_0x20->unk_0x235C = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235D = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235E = 0;
+    lbl_8053AB10->unk_0x20->unk_0x235F = 0;
+}

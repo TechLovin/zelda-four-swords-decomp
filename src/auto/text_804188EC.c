@@ -33,6 +33,10 @@ static MemberFuncPtr lbl_804B1330[3] = {
 };
 static MemberFuncPtr lbl_804B1354[3] = { 0 };
 
+// Vtable of the class the member functions belong to.
+extern void fn_8041769C(void);
+void* lbl_804B1378[6] = { 0, 0, fn_8041769C, 0, 0, 0 };
+
 extern void* __register_global_object(void* object, void* destructor, void* registration);
 extern void fn_80028974(GlobalObject* object);
 
@@ -77,6 +81,9 @@ extern s8 lbl_8053A2B3;
 extern s8 lbl_8053A2B4;
 
 void fn_804188EC(void) {
+    lbl_804B1354[0] = lbl_804B1330[0];
+    lbl_804B1354[1] = lbl_804B1330[1];
+    lbl_804B1354[2] = lbl_804B1330[2];
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);
         __register_global_object(&lbl_804B21AC, fn_80021D0C, &lbl_8052A240);

@@ -748,6 +748,7 @@ void __prep_buffer(FILE* file) {
     file->buffer_pos = file->position;
 }
 
+#pragma auto_inline off
 void __end_critical_region(int region) {
 
 }
@@ -755,6 +756,7 @@ void __end_critical_region(int region) {
 void __begin_critical_region(int region) {
 
 }
+#pragma auto_inline reset
 
 void __kill_critical_regions(void) {
 
@@ -1406,6 +1408,56 @@ BOOL fn_80070AF0(u32* status) {
     total |= !DBGEXISync();
     total |= !fn_80070E00(status, 4, 0);
     total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
+}
+
+extern void fn_80070A74(s16 interrupt, OSContext* context);
+extern void fn_80070AB4(void);
+extern u32 __OSUnmaskInterrupts(u32 mask);
+extern void (*__OSSetInterruptHandler(s16 interrupt, void (*handler)(s16, OSContext*)))(s16, OSContext*);
+BOOL fn_80070B9C(u32 addr, void* buffer, s32 count) {
+    BOOL total = FALSE;
+    u32* p = buffer;
+    u32 v;
+    u32 data;
+
+    DBGEXISelect(4);
+    v = ((addr & 0x1FFFC) << 8) | 0xA0000000;
+    total |= !fn_80070E00(&v, 4, 1);
+    total |= !DBGEXISync();
+    while (count != 0) {
+        data = *p++;
+        total |= !fn_80070E00(&data, 4, 1);
+        total |= !DBGEXISync();
+        count -= 4;
+        if (count < 0) {
+            count = 0;
+        }
+    }
+    DBGEXIDeselect();
+    return !total;
+}
+
+BOOL fn_80070C78(u32 addr, void* buffer, s32 count) {
+    BOOL total = FALSE;
+    u32* p = buffer;
+    u32 v;
+    u32 data;
+
+    DBGEXISelect(4);
+    v = ((addr & 0x1FFFC) << 8) | 0x20000000;
+    total |= !fn_80070E00(&v, 4, 1);
+    total |= !DBGEXISync();
+    while (count != 0) {
+        total |= !fn_80070E00(&data, 4, 0);
+        total |= !DBGEXISync();
+        *p++ = data;
+        count -= 4;
+        if (count < 0) {
+            count = 0;
+        }
+    }
     DBGEXIDeselect();
     return !total;
 }

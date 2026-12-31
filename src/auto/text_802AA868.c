@@ -66,7 +66,7 @@ extern const f32 lbl_8054088C;    /* 0.0f */
 
 s32 fn_80226AE0(const UnkVec3* pos, s32 layer);
 /* Replaces the tile under pos. */
-void fn_802A3884(void* self, const UnkVec3* pos, s32 unused, s32 layer, s32 tile);
+void fn_802A3884(void* self, const UnkVec3& pos, s32 unused, s32 layer, s32 tile);
 void* fn_802D6A9C(void);
 u8 fn_802D800C(void* self, s32 bit);
 s32 fn_802F9908(void* self, s32 layer, s32 index);

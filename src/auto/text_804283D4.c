@@ -582,7 +582,7 @@ void fn_8042E3AC(void) {
 }
 
 extern void* lbl_8053AE7C;
-void fn_8042AFA4(void* arg0);
+void fn_8042AFA4(MovieOpenThread* self);
 void fn_8042E3D0(void) {
     fn_8042AFA4(lbl_8053AE7C);
 }

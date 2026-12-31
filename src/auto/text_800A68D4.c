@@ -634,13 +634,45 @@ typedef struct J2DTextureSRTInfo {
     /* 0x10 */ f32 mTranslationY;
 } J2DTextureSRTInfo; // size 0x14
 
-typedef struct J2DTexMtx {
+typedef struct J2DTexMtxInfo {
     /* 0x00 */ u8 mTexMtxType;
     /* 0x01 */ u8 mTexMtxDCC; // 0: Maya-independent, 1: Maya
     /* 0x04 */ J2DVec mCenter;
     /* 0x10 */ J2DTextureSRTInfo mTexSRT;
+
+    J2DTexMtxInfo& operator=(const J2DTexMtxInfo& other) {
+        mTexMtxType = other.mTexMtxType;
+        mTexMtxDCC = other.mTexMtxDCC;
+        mCenter.x = other.mCenter.x;
+        mCenter.y = other.mCenter.y;
+        mCenter.z = other.mCenter.z;
+        mTexSRT.mScaleX = other.mTexSRT.mScaleX;
+        mTexSRT.mScaleY = other.mTexSRT.mScaleY;
+        mTexSRT.mRotationDeg = other.mTexSRT.mRotationDeg;
+        mTexSRT.mTranslationX = other.mTexSRT.mTranslationX;
+        mTexSRT.mTranslationY = other.mTexSRT.mTranslationY;
+        return *this;
+    }
+} J2DTexMtxInfo; // size 0x24
+
+typedef struct J2DTexMtx : public J2DTexMtxInfo {
     /* 0x24 */ f32 mTexMtx[3][4];
+
+    void setTexMtxInfo(J2DTexMtxInfo info) { *(J2DTexMtxInfo*)this = info; }
 } J2DTexMtx; // size 0x54
+
+typedef struct J2DTexCoord {
+    /* 0x0 */ u8 unk_0x0[0x4];
+} J2DTexCoord; // size 0x4
+
+typedef struct J2DTexGenBlock {
+    /* 0x00 */ u32 mTexGenNum;
+    /* 0x04 */ J2DTexCoord mTexCoord[8];
+    /* 0x24 */ J2DTexMtx* mTexMtx[8];
+    /* 0x44 */ void* vtable;
+} J2DTexGenBlock; // size 0x48
+
+extern "C" void* lbl_8049A048[]; /* J2DTexGenBlock's vtable */
 
 /* GXLoadTexMtxImm */
 extern "C" void fn_8005FEC8(const f32 mtx[3][4], u32 id, s32 type);

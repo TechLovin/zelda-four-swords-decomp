@@ -1,2 +1,6 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_800450A8(void) {
+
+}

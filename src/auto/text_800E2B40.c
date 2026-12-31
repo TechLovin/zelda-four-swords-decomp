@@ -843,6 +843,46 @@ UnkStruct_800E39DC* fn_800E39DC(UnkStruct_800E39DC* self) {
     return self;
 }
 
+s32 fn_800E3A20(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
+    s32 ret;
+
+    self->unk_0x2C = viewNum;
+    self->mJointTree = &modelData->mJointTree;
+    ret = fn_800E3B3C(self, modelData);
+    if (ret != 0) {
+        return ret;
+    }
+    ret = fn_800E3BA0(self, modelData);
+    if (ret != 0) {
+        return ret;
+    }
+    if ((modelData->mFlags >> 8) & 1) {
+        fn_800E3BFC(self);
+    } else {
+        switch (modelData->mFlags & 0x10) {
+        case 0x10:
+            ret = fn_800E3BFC(self);
+            break;
+        case 0:
+        default:
+            ret = fn_800E3C28(self, modelData, viewNum);
+            break;
+        }
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (modelData->mFlags & 0x10) {
+        modelData->mbHasBumpArray = 0;
+    } else {
+        ret = fn_800E3D08(self, modelData, viewNum);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    return ret;
+}
+
 s32 fn_800E3B3C(J3DMtxBuffer* self, J3DModelData* modelData) {
     if (modelData->mJointTree.mJointNum != 0) {
         self->mpScaleFlagArr = fn_80084478(modelData->mJointTree.mJointNum);

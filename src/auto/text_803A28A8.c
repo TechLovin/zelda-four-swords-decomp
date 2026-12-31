@@ -188,6 +188,10 @@ void fn_803A30A4(UnkActor* actor, u8 arg1, s32 arg2) {
     UnkActor_set150(actor, arg1, arg2);
 }
 
+void fn_803A30B0(UnkActor* actor) {
+    actor->unk_0x1A9 = 1;
+}
+
 s32 fn_803A30BC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x160);
 }

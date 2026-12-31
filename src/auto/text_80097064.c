@@ -1803,7 +1803,7 @@ extern "C" J2DMaterial* fn_800A4220(J2DWindowEx* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A4340(J2DWindowEx* self, J3DAnmColor* anm) {
+extern "C" void fn_800A4340(J2DWindowEx* self, J2DAnmColor* anm) {
     for (u8 i = 0; i < 4; i++) {
         if (fn_800A4580(self, i)) {
             fn_800AF5F4(self->mFrameMaterial[i], anm);

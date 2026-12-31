@@ -73,3 +73,7 @@ void fn_800CBD48(void) {
 
 }
 
+void fn_800CBD4C(void) {
+
+}
+

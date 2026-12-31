@@ -32,7 +32,7 @@ typedef struct UnkActor_801468AC {
     /* 0x094 */ u8 unk_0x094[0xB0 - 0x94];
     /* 0x0B0 */ s32 unk_0xB0;
     /* 0x0B4 */ u8 unk_0x0B4[0x230 - 0xB4];
-    /* 0x230 */ u32 unk_0x230; /* flags */
+    /* 0x230 */ s32 unk_0x230; /* state */
     /* 0x234 */ s32 unk_0x234;
     /* 0x238 */ s32 unk_0x238;
     /* 0x23C */ u8 unk_0x23C[0x240 - 0x23C];
@@ -66,20 +66,24 @@ void fn_801468AC(UnkActor_801468AC* self) {
     self->unk_0x234 = 0x3FF;
     self->unk_0x240 = self->unk_0x90 & 3;
     self->unk_0xB0 = 0x21000;
-    if (self->unk_0x240 != 1) {
-        s32 layer;
+    switch (self->unk_0x240) {
+        default: {
+            s32 layer;
 
-        self->unk_0x44 = lbl_8053D070;
-        self->unk_0x230 = 0;
-        layer = self->mLayer;
-        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
-            self->unk_0x10 -= self->unk_0x14;
-            self->unk_0x14 = lbl_8053D050;
-            self->unk_0x44 = lbl_8053D050;
-            self->unk_0x40 = lbl_8053D074;
-            self->unk_0x230 = 2;
+            self->unk_0x44 = lbl_8053D070;
+            self->unk_0x230 = 0;
+            layer = self->mLayer;
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+                self->unk_0x10 -= self->unk_0x14;
+                self->unk_0x14 = lbl_8053D050;
+                self->unk_0x44 = lbl_8053D050;
+                self->unk_0x40 = lbl_8053D074;
+                self->unk_0x230 = 2;
+            }
+            break;
         }
-    } else {
-        self->unk_0x230 = 4;
+        case 1:
+            self->unk_0x230 = 4;
+            break;
     }
 }

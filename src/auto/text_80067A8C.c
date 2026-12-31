@@ -842,11 +842,20 @@ s32 fn_80073938(void) {
 }
 
 BOOL fn_80073BC4(void) {
-    return Si_80498424.chan != -1 ? TRUE : FALSE;
+    if (Si_80498424.chan != -1) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 BOOL fn_80073BE4(s32 chan) {
-    return Packet_804B9898[chan].chan != -1 || Si_80498424.chan == chan;
+    SIPacket* packet = &Packet_804B9898[chan];
+    BOOL busy = TRUE;
+
+    if (packet->chan == -1 && Si_80498424.chan != chan) {
+        busy = FALSE;
+    }
+    return busy;
 }
 
 void fn_800747F4(s32 chan, u32 command) {
@@ -1017,6 +1026,12 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
+void fn_800776B4(TParseColor* self, TResourceContainer* container) {
+    self->vtable = lbl_804989D0;
+    self->vtable = lbl_804989A8;
+    self->mContainer = container;
+}
+
 extern void* lbl_804989A8[];
 void* dtor_800776D4(void** self, s16 flag) {
     if (self != NULL) {
@@ -1027,6 +1042,26 @@ void* dtor_800776D4(void** self, s16 flag) {
         }
     }
     return self;
+}
+
+BOOL fn_80077734(TParseColor* self, const void** data, u32* blockNum, u32 flags) {
+    const TResourceHeader* header = *data;
+    TResourceContainer* container;
+
+    *data = header + 1;
+    *blockNum = header->mBlockNum;
+    if (fn_8006AEE4(header->mSignature, lbl_8053B6BC, sizeof(header->mSignature)) != 0) {
+        return FALSE;
+    }
+    if (header->mType != 'bmc1') {
+        return FALSE;
+    }
+    container = self->mContainer;
+    if (container->unk_0x18 != NULL && !(flags & 0x20)) {
+        return FALSE;
+    }
+    TResourceContainer_setColorHeader(container, header);
+    return TRUE;
 }
 
 extern u8 lbl_80498B00[];

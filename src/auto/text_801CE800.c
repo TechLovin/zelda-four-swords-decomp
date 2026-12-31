@@ -39,12 +39,6 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 extern const f32 lbl_8053EFC4; /* 0.0f */
 extern const f32 lbl_8053EFDC; /* 8.0f */
 
-#pragma cplusplus on
-static inline bool UnkActor_isBoxValid(const UnkActor& self) {
-    return self.unk_0x88 - self.unk_0x80 > lbl_8053EFC4 && self.unk_0x8C - self.unk_0x84 > lbl_8053EFC4;
-}
-#pragma cplusplus reset
-
 void fn_801CCD34(const Vec2f* pos, Vec2f* center); /* center of the 16x16 tile at pos */
 u16 fn_802265FC(Vec2f* pos, s32 layer);
 

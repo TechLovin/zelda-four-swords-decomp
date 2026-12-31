@@ -1708,6 +1708,24 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
+    J3DDrawMtxData* drawMtxData = self->mpModelData->getDrawMtxData();
+    u16 i;
+
+    drawMtxData->mEntryNum = block->mMtxNum - self->mpModelData->getJointTree().mWEvlpMtxNum;
+    drawMtxData->mDrawMtxFlag = fn_800A64CC(block, block->mDrawMtxFlagOffset);
+    drawMtxData->mDrawMtxIndex = fn_800A64FC(block, block->mDrawMtxIndexOffset);
+    for (i = 0; i < drawMtxData->mEntryNum; i++) {
+        if (drawMtxData->mDrawMtxFlag[i] == 1) {
+            break;
+        }
+    }
+    drawMtxData->mDrawFullWgtMtxNum = i;
+    self->mpModelData->getJointTree().mWEvlpImportantMtxIdx = (u16*)fn_80084478(drawMtxData->mEntryNum * sizeof(u16));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     J3DJointFactory factory;
     JUTNameTab* nameTab;
@@ -3105,7 +3123,6 @@ extern void* lbl_8049B8E4[]; /* J3DIndBlockFull vtable */
 extern void* lbl_8049A598[]; /* J3DIndBlock vtable */
 void fn_800BE76C(void);                                            /* J3DIndTexCoordScale::~J3DIndTexCoordScale */
 void fn_800BE7B4(void);                                            /* J3DIndTexMtx::~J3DIndTexMtx */
-void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
 void fn_800DF5F8(J3DIndBlockFull* block, u32 idx, const J3DIndTexCoordScale* scale) {
     *(u32*)&block->mIndTexCoordScale[idx] = *(const u32*)scale;
 }

@@ -2411,7 +2411,7 @@ extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no
     return defaultMtx;
 }
 
-extern "C" J3DIndTexCoordScale fn_800CB884(J3DMaterialFactory* factory, s32 idx, s32 no) {
+extern "C" J3DIndTexCoordScale fn_800CB884(const J3DMaterialFactory* __restrict factory, s32 idx, s32 no) {
     J3DIndTexCoordScale defaultScale;
 
     if (factory->mpIndInitData[idx].mEnabled == 1) {
@@ -4442,6 +4442,10 @@ void fn_800DED64(J3DTevBlockPatched* block, u32 idx, u8 sel) {
 
 void fn_800DED70(J3DTevBlockPatched* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
+}
+
+u32 fn_800DED94(J3DTevBlockPatched* block) {
+    return block->mTevRegOffset;
 }
 
 extern u8 lbl_8049B440[];

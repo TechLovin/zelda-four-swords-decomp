@@ -185,6 +185,7 @@ void* fn_8042A534(THPAudioDecode* self, void* ptr) {
     s32 readSize;
     s32 nextSize;
     s32 readFrame;
+    u32 frame;
 
     readSize = lbl_8052AAD0.mInitReadSize;
     readBuffer.mPtr = ptr;
@@ -192,7 +193,8 @@ void* fn_8042A534(THPAudioDecode* self, void* ptr) {
     for (readFrame = 0;; readFrame++) {
         readBuffer.mFrameNumber = readFrame;
         fn_8042E53C(&readBuffer);
-        if ((readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames == lbl_8052AAD0.mNumFrames - 1) {
+        frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+        if (frame == lbl_8052AAD0.mNumFrames - 1) {
             if (lbl_8052AAD0.mPlayFlag & 1) {
                 readSize = *(s32*)readBuffer.mPtr;
                 readBuffer.mPtr = lbl_8052AAD0.mMovieData;

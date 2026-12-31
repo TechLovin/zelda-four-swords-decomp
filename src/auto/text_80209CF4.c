@@ -20,3 +20,23 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+void fn_80209CF4(UnkStruct_80209CF4* self, const Vec2f* vec) {
+    if (!(self->mFlags & 0x2000)) {
+        self->mFlags |= 0x8000;
+        Vec2f_set(&self->unk_0x2C8, vec->x, vec->y);
+    }
+}
+
+void fn_80209D20(UnkStruct_80209CF4* self, s32 arg1, u8 arg2) {
+    if (!(self->mFlags & 0x2000)) {
+        self->mFlags |= 0x4000;
+        self->unk_0x2AC = arg1;
+        self->unk_0x2B0 = arg2;
+    }
+}
+
+void fn_80209D44(UnkStruct_80209CF4* self) {
+    self->mFlags |= 0x2000;
+}
+

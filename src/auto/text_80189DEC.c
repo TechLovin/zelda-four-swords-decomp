@@ -75,6 +75,10 @@ void fn_8018A5D0(JPABaseEmitter* self) {
     self->mStatus &= ~4;
 }
 
+void fn_8018A5E0(JPABaseEmitter* self) {
+    self->mStatus |= 4;
+}
+
 UnkStruct_802D6A9C* fn_801F856C(void);
 void fn_801F68E0(UnkStruct_802D6A9C* self);
 void fn_8018A660(void) {

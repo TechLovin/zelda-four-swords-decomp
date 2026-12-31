@@ -24,7 +24,8 @@ s32 fn_80390850(void* self);
 
 #pragma cplusplus on
 static inline bool isMode(s32 mode) {
-    return lbl_8053AAF8->unk_0x4C == mode;
+    s32 currentMode = lbl_8053AAF8->unk_0x4C;
+    return currentMode == mode;
 }
 
 static inline u8 isRemapMode7F(void) {

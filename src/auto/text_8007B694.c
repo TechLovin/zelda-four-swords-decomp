@@ -271,6 +271,7 @@ extern JKRAramStream* lbl_8053A7E0;   // JKRAramStream::sAramStreamObject
 s32 fn_80045D44(OSThread* thread);                                                 // OSResumeThread
 JKRThread* fn_80085474(JKRThread* self, u32 stackSize, s32 messageCount, s32 priority); // JKRThread's constructor
 JKRAramStream* fn_8007B704(JKRAramStream* self, s32 priority);
+JKRAramStreamCommand* fn_8007BC24(JKRAramStreamCommand* self);                     // JKRAramStreamCommand's constructor
 s32 fn_8007B824(JKRAramStreamCommand* command);                                    // JKRAramStream::readFromAram
 s32 fn_8007B82C(JKRAramStreamCommand* command);                                    // JKRAramStream::writeToAram
 void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                             // JKRAramStream::setTransBuffer

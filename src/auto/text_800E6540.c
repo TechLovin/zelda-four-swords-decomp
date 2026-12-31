@@ -262,6 +262,10 @@ void fn_800E6594(JPAEmitterWorkData* work) {
     fn_8005C3E4(25.0f * work->mGlobalPtclSclX, 5);
 }
 
+void fn_800E660C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    fn_8005C3E4(ptcl->mParticleScaleX * (25.0f * work->mGlobalPtclSclX), 5);
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
@@ -347,17 +351,9 @@ void fn_800EA584(s32 *arg0, s32 arg1) {
 }
 
 void fn_800EA58C(JPAEmitterWorkData* work) {
-    f32 z;
-    f32 y;
-    f32 x;
-
     work->mVolumePos.x = work->mVolumePos.y = work->mVolumePos.z = 0.0f;
-    z = JPABaseEmitter_getRandomZH(work->mEmitter);
-    y = JPABaseEmitter_getRandomZH(work->mEmitter);
-    x = JPABaseEmitter_getRandomZH(work->mEmitter);
-    work->mVelOmni.x = x;
-    work->mVelOmni.y = y;
-    work->mVelOmni.z = z;
+    TVec3f_set(&work->mVelOmni, JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f,
+               JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f, JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f);
     TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
 }
 

@@ -65,6 +65,10 @@ s32 udp_cc_write(void) {
     return 0;
 }
 
+s32 udp_cc_read(void) {
+    return 0;
+}
+
 s32 ddh_cc_close(void) {
     return 0;
 }

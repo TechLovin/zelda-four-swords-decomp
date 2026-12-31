@@ -509,6 +509,36 @@ static inline int JKRConvertAttrToCompressionType(u32 attr) {
     return compression;
 }
 
+/* Size of the data once expanded, from the header of a SZP / SZS file */
+static inline u32 JKRDecompExpandSize(const u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
+/* JKRFileLoader's virtual functions, for calls through the vtable. */
+class JKRFileLoader {
+public:
+    /* 0x08 */ virtual ~JKRFileLoader();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual u8 becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+    /* 0x1C */ virtual u32 readResource(void* buffer, u32 bufferSize, const char* path);
+    /* 0x20 */ virtual u32 readResource(void* buffer, u32 bufferSize, u32 type, const char* name);
+    /* 0x24 */ virtual void removeResourceAll();
+    /* 0x28 */ virtual u8 removeResource(void* resource);
+    /* 0x2C */ virtual u8 detachResource(void* resource);
+    /* 0x30 */ virtual s32 getResSize(const void* resource) const;
+};
+
+extern "C" {
+extern const char lbl_8045E688[];  /* "JKRMemArchive.cpp" */
+extern const char lbl_8045E69C[];
+extern const char lbl_8053B750[3]; /* "%s" */
+
+SDIFileEntry* fn_8007C640(const JKRMemArchive* self, const void* resource); /* JKRArchive::findPtrResource */
+s32 fn_8007E23C(u8* src, u8* dst, u32 srcLength, u32 dstLength);            /* JKRDecomp::orderSync */
+}
+
 void fn_800845C8(void) {
 
 }

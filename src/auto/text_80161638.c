@@ -16,3 +16,16 @@ extern u8 lbl_804A03B8[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
+
+UnkStruct_80161638* fn_80161638(UnkStruct_80161638* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A03B8;
+        fn_801EE434(self->unk_0x290);
+        fn_801EE434(self->unk_0x294);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -589,6 +589,14 @@ typedef struct SinCosEntry {
 
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 JMASCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames); // JPACalcKeyAnmValue
 
 enum JPAVolumeType {
@@ -865,16 +873,18 @@ void fn_800E6730(JPAEmitterWorkData* work) {
 
 void fn_800E67B4(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
-    GXColor prm = emitter->mPrmClr;
-    GXColor env = emitter->mEnvClr;
+    GXColor env;
+    GXColor prm;
 
-    prm.r = (prm.r * (emitter->mGlobalPrmClr.r + 1U)) >> 8;
-    prm.g = (prm.g * (emitter->mGlobalPrmClr.g + 1U)) >> 8;
-    prm.b = (prm.b * (emitter->mGlobalPrmClr.b + 1U)) >> 8;
-    prm.a = (prm.a * (emitter->mGlobalPrmClr.a + 1U)) >> 8;
-    env.r = (env.r * (emitter->mGlobalEnvClr.r + 1U)) >> 8;
-    env.g = (env.g * (emitter->mGlobalEnvClr.g + 1U)) >> 8;
-    env.b = (env.b * (emitter->mGlobalEnvClr.b + 1U)) >> 8;
+    prm = emitter->mPrmClr;
+    env = emitter->mEnvClr;
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }

@@ -208,6 +208,10 @@ JUTTexture* fn_800AE3A8(J2DTevBlock16* self, u32 index) {
     return self->mTexture[index];
 }
 
+void fn_800AE940(J2DTevBlock4* self) {
+    self->mUndeleteFlag &= 0x7F;
+}
+
 void fn_800AED20(void) {
 
 }

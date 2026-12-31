@@ -28,3 +28,12 @@ static inline void Vec2f_rotate(Vec2f* vec, s16 angle) {
     vec->x = x * cosShort(angle) - vec->y * sinShort(angle);
     vec->y = x * sinShort(angle) + vec->y * cosShort(angle);
 }
+
+void fn_801E9C00(s16 angle, Vec2f* out) {
+    s16 rotation;
+
+    out->x = lbl_8053F660;
+    out->y = lbl_8053F664;
+    rotation = angle + (angle < 0 ? -0x2000 : 0x2000);
+    Vec2f_rotate(out, -rotation);
+}

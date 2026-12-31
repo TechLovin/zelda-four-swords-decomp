@@ -102,7 +102,7 @@ extern "C" const char* fn_8003C7F8(UnkStreamFileTable* self, int index) {
 }
 
 extern "C" s32 fn_8003C820(UnkStreamFileMgr* self, UnkSoundID* id) {
-    u16 index = id->index;
+    int index = id->index;
     const char* path = fn_8003C7F8(&self->table, index);
     if (path == 0) {
         return -1;

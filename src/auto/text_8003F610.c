@@ -5533,6 +5533,11 @@ void TRKTargetSetInputPendingPtr(void* ptr) {
     gTRKState.inputPendingPtr = ptr;
 }
 
+s32 fn_80063B50(void) {
+    gTRKState.stopped = TRUE;
+    return 0;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

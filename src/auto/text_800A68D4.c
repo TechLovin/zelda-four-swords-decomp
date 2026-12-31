@@ -323,6 +323,13 @@ u8 fn_800ADF20(J2DIndBlockFull* self) {
     return self->mIndTexStageNum;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800ADF28(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexOrder* __restrict order) {
+    self->mIndTexOrder[index].mTexCoordID = order->mTexCoordID;
+    self->mIndTexOrder[index].mTexMapID = order->mTexMapID;
+}
+#pragma cplusplus reset
+
 void fn_800AE0F4(void) {
 
 }

@@ -1,2 +1,65 @@
 /* Functions from 0x80028268 to 0x80028CA4, found by decomp-toolkit. */
 #include "common.h"
+
+/* JSystem's JAudio code, written in C: the class layouts below are its members. */
+typedef struct JKRHeap JKRHeap;
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct JSUTree {
+    /* 0x00 */ JSUPtrList mList;
+    /* 0x0C */ JSUPtrLink mLink;
+} JSUTree; // size 0x1C
+
+typedef struct JASHeap {
+    /* 0x00 */ JSUTree mTree;
+    /* 0x1C */ u8 mMutex[0x18];
+    /* 0x34 */ void* mDisposer;
+    /* 0x38 */ u8* mBase;
+    /* 0x3C */ u32 mSize;
+    /* 0x40 */ u32 unk_0x40;
+} JASHeap;
+
+typedef struct JASAudioThread {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x28];
+    /* 0x2C */ void* mThreadRecord;
+    /* 0x30 */ u8 unk_0x30[0x44];
+    /* 0x74 */ JKRHeap* mCurrentHeap;
+    /* 0x78 */ u8 unk_0x78[0x10];
+} JASAudioThread; // size 0x88
+
+extern JASAudioThread* lbl_8053A2B8; /* sAudioThread */
+extern JKRHeap* lbl_8053A2C0;        /* JASDram */
+extern JKRHeap* lbl_8053A8A8;        /* sSystemHeap */
+extern JKRHeap* lbl_8053A8AC;        /* sCurrentHeap */
+
+JASAudioThread* fn_8002917C(JASAudioThread* self, s32 priority, s32 msgCount, u32 stackSize);
+void fn_80043530(void* mutex);
+s32 fn_80045D44(void* thread);
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);
+void dtor_80084580(void* ptr);
+void fn_80086E2C(JSUPtrLink* self, void* object);
+void* fn_80086EDC(void* self, s16 flag);
+void fn_80086F44(JSUPtrList* self);
+
+static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
+    fn_80086F44(&self->mList);
+    fn_80086E2C(&self->mLink, owner);
+    return self;
+}
+
+static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap) {
+    self->mCurrentHeap = heap ? heap : lbl_8053A8AC;
+}

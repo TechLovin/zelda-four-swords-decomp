@@ -72,11 +72,15 @@ struct JASBankTable : public JASBankTableBase {
 
 template <typename T>
 struct JASGlobalInstance {
-    JASGlobalInstance() { lbl_8053A2A4 = static_cast<T*>(this); }
+    JASGlobalInstance(bool setInstance) {
+        if (setInstance) {
+            lbl_8053A2A4 = static_cast<T*>(this);
+        }
+    }
 };
 
 struct JASDefaultBankTable : public JASBankTable, public JASGlobalInstance<JASDefaultBankTable> {
-    JASDefaultBankTable() { vtable = lbl_80493648; }
+    JASDefaultBankTable() : JASGlobalInstance<JASDefaultBankTable>(true) { vtable = lbl_80493648; }
 };
 
 /* JSystem's JGadget::TLinkListNode */
@@ -124,4 +128,26 @@ static DestructorChain lbl_804B294C;
 static DestructorChain lbl_804B2958;
 static DestructorChain lbl_804B2964;
 static DestructorChain lbl_804B2970;
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80039578(void) {
+    __register_global_object(lbl_8052E330.__ct(), (void*)fn_8003975C, &lbl_804B2940);
+    __register_global_object(lbl_8052E77C.__ct(), (void*)fn_80039704, &lbl_804B294C);
+    if (!lbl_8053A2AC) {
+        fn_80028974(&lbl_804B21AC);
+        __register_global_object(&lbl_804B21AC, (void*)fn_80021D0C, &lbl_804B2958);
+        lbl_8053A2AC = 1;
+    }
+    if (!lbl_8053A2AD) {
+        fn_80028974(&lbl_804B21BC);
+        __register_global_object(&lbl_804B21BC, (void*)fn_80021CB8, &lbl_804B2964);
+        lbl_8053A2AD = 1;
+    }
+    if (!lbl_8053A2AE) {
+        fn_80028974(&lbl_804B21CC);
+        __register_global_object(&lbl_804B21CC, (void*)fn_80021C64, &lbl_804B2970);
+        lbl_8053A2AE = 1;
+    }
+}
 #pragma cplusplus reset

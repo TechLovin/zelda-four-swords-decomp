@@ -37,3 +37,17 @@ extern "C" {
 u8 fn_802413F0(UnkPlayer* player);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_80272B4C(UnkPlayer* player, const Vec3f* pos) {
+    s32 i;
+
+    for (i = 0; i < 80; i++) {
+        if (player->unk_0xDB0[i] >= 0 && fn_802413F0(player) && player->unk_0x1030[i] == player->mLayer &&
+            player->unk_0x5FC[i].isInside(*pos)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

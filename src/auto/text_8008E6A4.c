@@ -89,6 +89,44 @@ typedef struct JUTProcBar {
     /* 0x130 */ u8 mHeapBarVisible;
 } JUTProcBar;
 
+typedef struct GXRenderModeObj {
+    /* 0x00 */ s32 viTVmode;
+    /* 0x04 */ u16 fbWidth;
+    /* 0x06 */ u16 efbHeight;
+    /* 0x08 */ u16 xfbHeight;
+} GXRenderModeObj; /* only the start is declared, size = 0x3C */
+
+/* JUTVideo (names from JSystem, inferred) */
+typedef struct JUTVideo {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ const GXRenderModeObj* mRenderObj;
+    /* 0x08 */ u8 unk_0x08[0x24];
+    /* 0x2C */ u8 mSetBlack;
+    /* 0x30 */ s32 mSetBlackFrameCount;
+} JUTVideo; /* only the start is known */
+
+/* JUTXfb (names from JSystem, inferred) */
+typedef struct JUTXfb {
+    /* 0x00 */ void* mBuffer[3];
+    /* 0x0C */ u8 mXfbAllocated[3];
+    /* 0x10 */ s32 mBufferNum;
+    /* 0x14 */ s16 mDrawingXfbIndex;
+    /* 0x16 */ s16 mDrawnXfbIndex;
+    /* 0x18 */ s16 mDisplayingXfbIndex;
+    /* 0x1C */ s32 mSDrawingFlag;
+} JUTXfb; /* size = 0x20 */
+
+extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+extern JUTXfb* lbl_8053A998;   /* JUTXfb::sManager */
+
+void* fn_80084370(u32 size);                         /* operator new */
+void fn_8004C228(void);                              /* VIWaitForRetrace */
+void fn_8004C6F0(const GXRenderModeObj* mode);       /* VIConfigure */
+void fn_8004CF18(void);                              /* VIFlush */
+u16 fn_8005C7E0(u16 efbHeight, f32 yScale);          /* GXGetNumXfbLines */
+f32 fn_8005C870(u16 efbHeight, u16 xfbHeight);       /* GXGetYScaleFactor */
+void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum); /* JUTXfb::initiate */
+
 extern JUTProcBar* lbl_8053A968; /* JUTProcBar::sManager */
 extern f32 lbl_80539DB0;
 extern f32 lbl_80539DB4;

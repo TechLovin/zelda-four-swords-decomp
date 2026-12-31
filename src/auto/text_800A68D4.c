@@ -154,7 +154,9 @@ struct JUTTexture {
 typedef struct ResTLUT ResTLUT;
 
 /* JUTPalette::storeTLUT(_GXTlut, ResTLUT*) */
-extern "C" void fn_8008EB34(JUTPalette* self, u8 tlutName, const ResTLUT* tlut);
+extern "C" void fn_8008EB34(JUTPalette* self, s32 tlutName, const ResTLUT* tlut);
+/* JUTTexture::load(_GXTexMapID) */
+extern "C" void fn_80092984(JUTTexture* self, s32 texMapID);
 /* JUTTexture::attachPalette(JUTPalette*) */
 extern "C" void fn_800926F0(JUTTexture* self, JUTPalette* palette);
 

@@ -43,3 +43,7 @@ BOOL fn_80240B5C(UnkActor_80240AD4* self) {
     return self->unk_0x1240 == 0x51;
 }
 
+BOOL fn_80240B70(UnkActor_80240AD4* self) {
+    return self->unk_0x1240 == 0x50;
+}
+

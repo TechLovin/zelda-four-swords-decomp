@@ -214,6 +214,40 @@ void fn_8037A708(UnkStruct_8053AD68* self) {
 }
 
 #pragma cplusplus on
+extern "C" UnkStruct_8053AD68* fn_8037A768(UnkStruct_8053AD68* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AE9A0;
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        lbl_80529DEC.unk_0x242 = 0;
+        if (self->unk_0x04 != NULL) {
+            delete (UnkClass_8037A768_Member*)self->unk_0x04;
+            self->unk_0x04 = 0;
+        }
+        if (self->unk_0x08 != NULL) {
+            delete (UnkClass_8037A768_Member*)self->unk_0x08;
+            self->unk_0x08 = 0;
+        }
+        if (self->unk_0x0C != NULL) {
+            delete (UnkClass_8037A768_Member*)self->unk_0x0C;
+            self->unk_0x0C = 0;
+        }
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        delete (UnkClass_8037A768_Member*)self->unk_0x10;
+        self->unk_0x10 = 0;
+        ((UnkClass_8053AD68_0x14*)self->unk_0x14)->unkVirtual_0x24();
+        if (self->unk_0x18 != NULL) {
+            ((UnkClass_8053AD68_0x14*)self->unk_0x18)->unkVirtual_0x24();
+        }
+        lbl_8053AD68 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" UnkStruct_8053AD68* fn_8037A8D4(UnkStruct_8053AD68* self) {
     self->vtable = lbl_804AE9A0;
     fn_80083A68(lbl_80529DEC.unk_0x08);

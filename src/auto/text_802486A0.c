@@ -27,7 +27,7 @@ static inline s32 getGroupNum(UnkPlayer* player, s32 index) {
     s32 playerIndex = player->mIndex;
 
     for (i = 0; i < 4; i++) {
-        if (i == index) {
+        if (i == playerIndex) {
             count++;
         } else if (fn_8022F514(i)) {
             leader = player->mLeader;

@@ -34,7 +34,41 @@ typedef struct UnkStruct_8053AB10 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
-void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkStruct_8013F5B0 {
+    /* 0x00 */ u8 pad_0x00[0xA4];
+    /* 0xA4 */ Vec3f unk_0xA4;
+} UnkStruct_8013F5B0;
+
+/* A Mtx seen as six pairs of floats. */
+typedef struct MtxPairs {
+    /* 0x00 */ __vec2x32float__ pairs[6];
+} MtxPairs;
+
+extern const f32 lbl_8053CE00; /* 0.0f */
+extern const f32 lbl_8053CE04;
+extern const f32 lbl_8053CE20;
+extern const f32 lbl_8053CE24;
+
+void fn_800468C4(const Mtx src, Mtx dst);               /* PSMTXCopy */
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);     /* PSMTXConcat */
+void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z);           /* PSMTXTrans */
+void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);           /* PSMTXScale */
+
+static inline void Mtx_copy(const Mtx src, Mtx dst) {
+    *(MtxPairs*)dst = *(const MtxPairs*)src;
+}
+
+static inline void Vec3f_scale(Vec3f* v, f32 scale) {
+    v->x *= scale;
+    v->y *= scale;
+    v->z *= scale;
+}
 
 static inline UnkStruct_8013F5B0_0x20* getModel(void) {
     return lbl_8053AB10->unk_0x28->unk_0x0C->unk_0x20;

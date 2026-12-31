@@ -2398,6 +2398,11 @@ void fn_800A5E80(J3DAnmKeyLoader* self, J3DAnmColorFull* __restrict anm, const J
     fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
+void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const J3DAnmTexPatternFullData* __restrict data);
+void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data) {
+    fn_800A5F74(self, (J3DAnmTexPattern*)self->mAnm, data);
+}
+
 void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const J3DAnmTexPatternFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

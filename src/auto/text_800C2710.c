@@ -1999,14 +1999,14 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     fn_800468C4(mtx, lbl_80536DF4);
 }
 
-s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
-    const J3DShapeInitData* initData = self->mpShapeInitData;
-    s32 idx = self->mpIndexTable[shapeNo];
+#pragma cplusplus on
+extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
     s32 size = 0;
+    const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
 
     switch (flags & 0x10) {
         case 0x10:
-            switch (initData[idx].mShapeMtxType) {
+            switch (initData.mShapeMtxType) {
                 case 0:
                     size = 8;
                     break;
@@ -2023,7 +2023,7 @@ s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
             break;
         case 0:
         default:
-            switch (initData[idx].mShapeMtxType) {
+            switch (initData.mShapeMtxType) {
                 case 0:
                 case 1:
                 case 2:
@@ -2037,8 +2037,7 @@ s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
     }
     return size;
 }
-
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;
     anm->base.base.mFrameMax = data->mFrameMax;
@@ -2160,10 +2159,11 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
-void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
+#pragma cplusplus on
+extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransformInfo* info) {
     fn_800C4C5C(self, self->base.base.mFrame, idx, info);
 }
-
+#pragma cplusplus reset
 u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
 }

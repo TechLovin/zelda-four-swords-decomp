@@ -11,3 +11,7 @@ typedef struct UnkList_80128398 {
     /* 0x04 */ void* mEntries[8];
 } UnkList_80128398; // size 0x24
 
+void fn_80128398(UnkList_80128398* self, UnkObject_80128398* object) {
+    self->mEntries[self->mCount] = object->unk_0x198;
+    self->mCount++;
+}

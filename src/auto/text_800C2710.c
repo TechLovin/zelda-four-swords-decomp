@@ -1966,6 +1966,14 @@ J3DMaterialTable* fn_800DFA04(J3DMaterialTable* self);                          
 void fn_800DF9DC(J3DMaterialTable* self);                                              /* J3DMaterialTable::clear */
 void fn_800CDAC0(J3DModelLoader* self, const J3DTextureBlock* block);                  /* J3DModelLoader::readTextureTable */
 
+static inline JUTNameTab* J3DMaterialBlock_newNameTab(const J3DMaterialBlock* block) {
+    JUTNameTab* nameTab = fn_80084370(sizeof(JUTNameTab));
+    if (nameTab != NULL) {
+        nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
+    }
+    return nameTab;
+}
+
 /* J3DMaterialFactory::getMaterialID */
 static inline u16 J3DMaterialFactory_getMaterialID(const J3DMaterialFactory* factory, s32 idx) {
     return factory->mpMaterialID[idx];
@@ -2301,23 +2309,25 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2CF0(J3DModel* self) {
+    u16 j;
+    u16 i;
+
     lbl_80536C50.setModel(self);
 
     u16 materialNum = self->getModelData()->getMaterialNum();
-    for (u16 i = 0; i < materialNum; i++) {
-        lbl_80536C50.setMatPacket(&self->mMatPacket[i]);
+    for (j = 0; j < materialNum; j++) {
+        lbl_80536C50.mMatPacket = self->getMatPacket(j);
 
-        J3DMaterial* material = self->getModelData()->mMaterialTable.mMaterialNodePointer[i];
+        J3DMaterial* material = self->getModelData()->getMaterialNodePointer(j);
         material->calcDiffTexMtx(self->getAnmMtx(material->getJoint()->mJntNo));
     }
 
     u16 shapeNum = self->getModelData()->getShapeNum();
-    for (u16 i = 0; i < shapeNum; i++) {
-        J3DShapePacket* shapePacket = &self->mShapePacket[i];
-        J3DShape* shape = self->getModelData()->mShapeTable.mShapeNodePointer[i];
-        J3DTexGenBlock* texGenBlock = shape->getMaterial()->getTexGenBlock();
+    for (i = 0; i < shapeNum; i++) {
+        J3DShapePacket* shapePacket = self->getShapePacket(i);
+        J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
 
-        for (u16 j = 0; (int)j < 8; j++) {
+        for (j = 0; (int)j < 8; j++) {
             J3DTexMtx* texMtx = texGenBlock->getTexMtx(j);
             J3DTexMtxObj* texMtxObj = shapePacket->getTexMtxObj();
 
@@ -4154,7 +4164,7 @@ extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFile
     self->mpMaterialTable = table;
     fn_800DF9DC(self->mpMaterialTable);
 
-    u32 blockNum = JUTDataFileHeader_getBlockNum(file);
+    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
@@ -4168,7 +4178,7 @@ extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFile
                 fn_800CDAC0(self, (const J3DTextureBlock*)block);
                 break;
         }
-        block = JUTDataBlockHeader_getNext(block);
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
 
     if (self->mpMaterialTable->mTexture == 0) {
@@ -4396,16 +4406,14 @@ extern "C" void fn_800CD974(J3DModelLoader* __restrict const self, const J3DMate
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+extern "C" void fn_800CDB84(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
     J3DMaterialFactory factory;
-    JUTNameTab* nameTab;
-    u16 i;
 
     fn_800C8F54(&factory, block);
     self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
     self->mpMaterialTable->mUniqueMatNum = fn_800C9224(&factory);
     if (block->mpNameTable != 0) {
-        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
             nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
         }
@@ -4416,7 +4424,7 @@ extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block,
     self->mpMaterialTable->mMaterialNodePointer =
         (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
     self->mpMaterialTable->unk_0x10 = 0;
-    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+    for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
         self->mpMaterialTable->mMaterialNodePointer[i] = fn_800C926C(&factory, 0, 2, i, flags);
         self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
             ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + J3DMaterialFactory_getMaterialID(&factory, i);
@@ -6136,6 +6144,23 @@ extern "C" void fn_800D84A8(J3DTevBlock2* self) {
     for (i = 0; i < 4; i++) {
         fn_800D2930(i, self->mTevKColor[i]);
     }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
+void fn_800D8578(J3DTevBlock2* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 2; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+    fn_800D27A8(0, self->mTevOrder[0].mTexCoord, self->mTevOrder[0].mTexMap, self->mTevOrder[0].mColorChan, self->mTevOrder[1].mTexCoord, self->mTevOrder[1].mTexMap, self->mTevOrder[1].mColorChan);
+    loadTexCoordScale(self->mTevOrder[0].mTexCoord, &lbl_80536E3C[self->mTevOrder[0].mTexMap & 7]);
+    loadTexCoordScale(self->mTevOrder[1].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[1].mTexMap & 7]);
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 

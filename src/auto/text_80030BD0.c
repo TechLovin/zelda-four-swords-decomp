@@ -519,8 +519,7 @@ extern "C" void fn_800312B0(JASWaveArc* self) {
         ((JASWaveArcVirtual*)self)->onEraseDone();
     }
 }
-
-void fn_80031358(JASWaveArc* self, const char* fileName) {
+extern "C" void fn_80031358(JASWaveArc* self, const char* fileName) {
     u32 len;
     char* path;
     s32 entryNum;

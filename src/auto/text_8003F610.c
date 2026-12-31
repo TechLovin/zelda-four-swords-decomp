@@ -1928,6 +1928,17 @@ extern void fn_800636B0(void* dst, const void* src, u32 n, u32 dstMSR, u32 srcMS
 
 #define VALIDMEM_Readable 0
 #define VALIDMEM_Writeable 1
+
+// Address range the debugger may access (names inferred)
+typedef struct TRKMemRange {
+    /* 0x0 */ u32 start;
+    /* 0x4 */ u32 end;
+    /* 0x8 */ BOOL readable;
+    /* 0xC */ BOOL writeable;
+} TRKMemRange; // size 0x10
+
+extern const TRKMemRange lbl_8045D928[1]; // gTRKMemMap
+
 #define MSR_DR 0x10 // data address translation
 
 extern u32 lbl_804B8618[]; // one u32 in .bss; unsized so it isn't addressed as small data
@@ -7230,11 +7241,7 @@ void fn_8005AA14(void) {
         vlim += GET_REG_FIELD(vl, 1, 8);
         vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 9)];
 
-        if (nc == 1) {
-            b = 3;
-        } else {
-            b = 1;
-        }
+        b = (nc == 1) ? 3 : 1;
         vlim += lbl_80539CE0[GET_REG_FIELD(vl, 2, 11)] * b;
         vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 13)];
         vlim += lbl_80539CD8[GET_REG_FIELD(vl, 2, 15)];
@@ -8441,22 +8448,23 @@ void fn_8005F11C(u8 nStages) {
 
 void fn_8005F368(u8 enable, u16 center, GXFogAdjTable* table) {
     u32 i;
-    u32 reg;
+    u32 range_adj;
+    u32 range_c;
 
     if (enable) {
         for (i = 0; i < 10; i += 2) {
-            reg = 0;
-            SET_REG_FIELD(reg, 12, 0, table->r[i]);
-            SET_REG_FIELD(reg, 12, 12, table->r[i + 1]);
-            SET_REG_FIELD(reg, 8, 24, (i >> 1) + 0xE9);
-            GX_WRITE_BP_REG(reg);
+            range_adj = 0;
+            SET_REG_FIELD(range_adj, 12, 0, table->r[i]);
+            SET_REG_FIELD(range_adj, 12, 12, table->r[i + 1]);
+            SET_REG_FIELD(range_adj, 8, 24, (i >> 1) + 0xE9);
+            GX_WRITE_BP_REG(range_adj);
         }
     }
-    reg = 0;
-    SET_REG_FIELD(reg, 10, 0, center + 0x156);
-    SET_REG_FIELD(reg, 1, 10, enable);
-    SET_REG_FIELD(reg, 8, 24, 0xE8);
-    GX_WRITE_BP_REG(reg);
+    range_c = 0;
+    SET_REG_FIELD(range_c, 10, 0, center + 0x156);
+    SET_REG_FIELD(range_c, 1, 10, enable);
+    SET_REG_FIELD(range_c, 8, 24, 0xE8);
+    GX_WRITE_BP_REG(range_c);
     __GXData->bpSent = 0;
 }
 

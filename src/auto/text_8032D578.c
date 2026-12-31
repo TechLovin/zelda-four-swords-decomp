@@ -36,29 +36,34 @@ typedef struct UnkIdList {
     /* 0x0 */ u32 mIds[2];
 } UnkIdList;
 
+#pragma cplusplus on
+
+extern "C" {
 extern const UnkIdList lbl_80541D80; /* { 'TOMI', 'NULL' } */
 
 UnkStruct_804CB8B0* fn_8020D58C(void);
-u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes);
+bool fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, const u32* ignoredTypes);
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
-u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+bool fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
+bool fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos);
+}
 
-static inline u8 checkList(s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes) {
+static inline bool checkList(s32 layer, UnkPos* pos, s32 id, const u32* ignoredTypes) {
     UnkStruct_804CB8B0* manager = fn_8020D58C();
 
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, ignoredTypes);
 }
 
-static inline u8 checkTile(UnkPos* pos, s32 layer) {
-    u16 tile = fn_8022461C(pos, layer);
+static inline bool checkTile(UnkPos* pos, s32 layer) {
+    s32 tile = fn_8022461C(pos, layer);
 
     if (tile == 0x3B || tile == 0x23) {
-        return FALSE;
+        return false;
     }
     return fn_802265DC(pos, layer, 0);
 }
 
-u8 fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
+bool fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
     UnkIdList ignoredTypes = lbl_80541D80;
     u8 result;
 

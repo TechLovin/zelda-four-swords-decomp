@@ -67,6 +67,10 @@ static inline void UnkEmitterCallback_setPos(UnkEmitterCallback* self, const Vec
     f32 z, y, x;
     f32 offset;
 
+    if (pos->z > lbl_8053FBC0) {
+        layer++;
+        priority--;
+    }
     offset = (layer << 10) + (priority << 7);
     x = pos->x;
     y = pos->y + offset;

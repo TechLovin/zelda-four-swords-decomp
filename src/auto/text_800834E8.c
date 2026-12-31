@@ -17,6 +17,8 @@ struct JSUPtrLink {
 }; // size 0x10
 
 struct JSUPtrList {
+    JSUPtrLink* getFirstLink() const { return mHead; }
+
     /* 0x00 */ JSUPtrLink* mHead;
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;

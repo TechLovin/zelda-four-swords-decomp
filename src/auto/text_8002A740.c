@@ -65,6 +65,8 @@ struct JASGlobalInstance {
 struct JASAudioThread : public JKRThread, public JASGlobalInstance<JASAudioThread> {
     /* 0x7C */ OSThreadQueue mThreadQueue;
     /* 0x84 */ u8 unk_0x84;
+
+    inline JASAudioThread(s32 priority);
 }; // size 0x88
 #pragma cplusplus reset
 

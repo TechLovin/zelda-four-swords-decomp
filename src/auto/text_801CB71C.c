@@ -29,5 +29,21 @@ static inline s32 getParticleNumber(JPABaseEmitter* emitter) {
 }
 
 static inline u8 isEnableDeleteEmitter(JPABaseEmitter* emitter) {
-    return (emitter->mFlags & 8) && getParticleNumber(emitter) == 0;
+    u8 result = FALSE;
+    if ((emitter->mFlags & 8) && getParticleNumber(emitter) == 0) {
+        result = TRUE;
+    }
+    return result;
+}
+
+void fn_801CB71C(JPABaseEmitter** self, void* arg1, s32 arg2, s32 arg3) {
+    if (*self != NULL) {
+        if (isEnableDeleteEmitter(*self)) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, *self);
+            *self = NULL;
+        } else {
+            fn_8013CB44(*self, arg1, arg2, arg3, 1);
+        }
+    }
 }

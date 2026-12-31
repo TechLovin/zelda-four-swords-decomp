@@ -165,6 +165,50 @@ extern const char lbl_8045E338[];
 extern const char lbl_8053B708[3];                                     /* "%s" */
 void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
 
+typedef struct JSUPtrLink JSUPtrLink;
+struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ void* mList;
+    /* 0x8 */ JSUPtrLink* mPrev;
+    /* 0xC */ JSUPtrLink* mNext;
+};
+
+typedef struct JSUPtrList {
+    /* 0x0 */ JSUPtrLink* mHead;
+    /* 0x4 */ JSUPtrLink* mTail;
+    /* 0x8 */ u32 mLength;
+} JSUPtrList;
+
+/* JKRFileLoader's virtual functions, for calls through the vtable. */
+#pragma cplusplus on
+class JKRFileLoaderBase {
+public:
+    /* 0x08 */ virtual ~JKRFileLoaderBase();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual bool becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getTypeResource(u32 type, const char* name);
+};
+#pragma cplusplus reset
+
+typedef struct JKRFileLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x4[0x14]; /* rest of JKRDisposer */
+    /* 0x18 */ JSUPtrLink mFileLoaderLink;
+    /* 0x28 */ const char* mVolumeName;
+    /* 0x2C */ u32 mVolumeType;
+    /* 0x30 */ u8 mIsMounted;
+    /* 0x34 */ u32 mMountCount;
+} JKRFileLoader;
+
+extern u8 lbl_80498E58[];            /* JKRFileLoader's vtable */
+extern JSUPtrList lbl_8052E844;      /* sVolumeList */
+extern JKRFileLoader* lbl_8053A8A0;  /* sCurrentVolume */
+
+void* fn_8007E75C(void* self, s16 flag);                    /* JKRDisposer::~JKRDisposer */
+void* fn_80086E44(JSUPtrLink* self, s16 flag);              /* JSUPtrLink::~JSUPtrLink */
+JKRFileLoader* fn_80083338(const char** path);              /* JKRFileLoader::findVolume */
+
 /* JKRExpHeap::getUsedSize */
 static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
     CMemBlock* block;

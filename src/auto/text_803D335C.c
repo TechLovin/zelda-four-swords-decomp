@@ -17,8 +17,10 @@ typedef struct UnkBuffer_803B93E8 {
 
 typedef struct UnkStruct_803D335C {
     /* 0x0000 */ u8 unk_0x0[0x1C0];
-    /* 0x01C0 */ SaveSlot mSlots[3];
-    /* 0x0418 */ u8 unk_0x418[0x420 - 0x418];
+    /* 0x01C0 */ union {
+        SaveSlot mSlots[3];
+        u8 mSlotBuffer[0x260]; /* padded to 32 bytes for the memory card */
+    };
     /* 0x0420 */ UnkBuffer_803B93E8 mBuffers[3];
     /* 0x216C */ u8 unk_0x216C;
 } UnkStruct_803D335C;
@@ -66,7 +68,7 @@ void fn_803D335C(UnkStruct_803D335C* self) {
     fn_803B9D54(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), self->mBuffers, sizeof(self->mBuffers), 0);
     for (i = 0; i < 3; i++) {
         if (i != lbl_8050EC80.mIndex) {
-            setSlot(&lbl_8050EC80, self->mSlots, i);
+            memcpy(&lbl_8050EC80.mSlots[i], &((u8*)self->mSlots)[i * sizeof(SaveSlot)], sizeof(SaveSlot));
         }
     }
     self->unk_0x216C = 0x10;

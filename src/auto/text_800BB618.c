@@ -301,6 +301,10 @@ void fn_800BFEA4(void) {
 
 }
 
+s32 fn_800BFEA8(void) {
+    return 0;
+}
+
 void fn_800BFEB0(void) {
 
 }

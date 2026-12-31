@@ -58,8 +58,6 @@ static inline void releaseResources(UnkObject_80115430* self) {
 }
 
 UnkObject_80115430* fn_80115430(UnkObject_80115430* self, s16 shouldDelete) {
-    s32 i;
-
     if (self != NULL) {
         self->vtable = lbl_8049D83C;
         if (self->unk_0x2A0 != NULL) {
@@ -70,22 +68,7 @@ UnkObject_80115430* fn_80115430(UnkObject_80115430* self, s16 shouldDelete) {
             fn_801EE434(self->unk_0x29C);
             self->unk_0x29C = NULL;
         }
-        for (i = 0; i < 7; i++) {
-            fn_801EE434(self->unk_0x2A8[i]);
-            self->unk_0x2A8[i] = NULL;
-            if (i < 2) {
-                fn_801EE434(self->unk_0x2E8[i]);
-                self->unk_0x2E8[i] = NULL;
-            }
-            if (i < 3) {
-                fn_801EE434(self->unk_0x2C4[i]);
-                self->unk_0x2C4[i] = NULL;
-            }
-            if (i < 5) {
-                fn_801EE434(self->unk_0x2D0[i]);
-                self->unk_0x2D0[i] = NULL;
-            }
-        }
+        releaseResources(self);
         if (self->unk_0x2A4 != NULL) {
             fn_801EE434(self->unk_0x2A4);
             self->unk_0x2A4 = NULL;

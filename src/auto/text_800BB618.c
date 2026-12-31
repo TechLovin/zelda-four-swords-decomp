@@ -551,6 +551,54 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
+void fn_800BBB8C(s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y, f32 z, f32 (*dst)[4]) {
+    f32 sinX = lbl_8052EBC0[(u16)rotX >> 5].sin;
+    f32 cosX = lbl_8052EBC0[(u16)rotX >> 5].cos;
+    f32 sinY = lbl_8052EBC0[(u16)rotY >> 5].sin;
+    f32 cosY = lbl_8052EBC0[(u16)rotY >> 5].cos;
+    f32 sinZ = lbl_8052EBC0[(u16)rotZ >> 5].sin;
+    f32 cosZ = lbl_8052EBC0[(u16)rotZ >> 5].cos;
+    f32 cosXsinZ;
+    f32 sinXcosZ;
+    f32 sinXsinZ;
+    f32 cosXcosZ;
+
+    dst[2][0] = -sinY;
+    dst[0][0] = cosZ * cosY;
+    dst[1][0] = sinZ * cosY;
+    dst[2][1] = cosY * sinX;
+    dst[2][2] = cosY * cosX;
+    cosXsinZ = cosX * sinZ;
+    sinXcosZ = sinX * cosZ;
+    dst[0][1] = sinXcosZ * sinY - cosXsinZ;
+    dst[1][2] = cosXsinZ * sinY - sinXcosZ;
+    sinXsinZ = sinX * sinZ;
+    cosXcosZ = cosX * cosZ;
+    dst[0][2] = cosXcosZ * sinY + sinXsinZ;
+    dst[1][1] = sinXsinZ * sinY + cosXcosZ;
+    dst[0][3] = x;
+    dst[1][3] = y;
+    dst[2][3] = z;
+}
+
+void fn_800BBC3C(const J3DTextureSRTInfo* srt, const Vec3f* center, f32 (*dst)[4]) {
+    f32 sin = lbl_8052EBC0[(u16)srt->mRotation >> 5].sin;
+    f32 cos = lbl_8052EBC0[(u16)srt->mRotation >> 5].cos;
+    f32 cosX = srt->mScaleX * cos;
+    f32 sinX = srt->mScaleX * sin;
+    f32 sinY = srt->mScaleY * sin;
+    f32 cosY = srt->mScaleY * cos;
+
+    dst[0][0] = cosX;
+    dst[0][1] = -sinX;
+    dst[0][2] = srt->mTranslationX + (center->x + (-cosX * center->x + sinX * center->y));
+    dst[1][0] = sinY;
+    dst[1][1] = cosY;
+    dst[1][2] = srt->mTranslationY + (center->y + (-sinY * center->x - cosY * center->y));
+    dst[0][3] = dst[1][3] = dst[2][0] = dst[2][1] = dst[2][3] = lbl_8053BB80;
+    dst[2][2] = lbl_8053BB84;
+}
+
 /* J3DGetTextureMtxMaya */
 void fn_800BBD94(const J3DTextureSRTInfo* srt, f32 (*dst)[4]) {
     f32 scaleX = srt->mScaleX;

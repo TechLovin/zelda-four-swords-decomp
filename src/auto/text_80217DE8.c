@@ -65,14 +65,8 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
 }
 
 void fn_80217DE8(UnkStruct_80217DE8* self) {
-    const Vec3f* pos;
-    JPABaseEmitter* emitter1;
-    JPABaseEmitter* emitter2;
-
-    pos = &self->mActor->mPos;
-    emitter1 = fn_8013CC50(self->mActor->mLayer, pos, 0x231, 1, 1, NULL, NULL, 1, lbl_8053FC38);
-    pos = &self->mActor->mPos;
-    emitter2 = fn_8013CC50(self->mActor->mLayer, pos, 0x232, 1, 1, NULL, NULL, 1, lbl_8053FC38);
+    JPABaseEmitter* emitter1 = fn_8013CC50(self->mActor->mLayer, UnkActor_getPos(self->mActor), 0x231, 1, 1, NULL, NULL, 1, lbl_8053FC38);
+    JPABaseEmitter* emitter2 = fn_8013CC50(self->mActor->mLayer, UnkActor_getPos(self->mActor), 0x232, 1, 1, NULL, NULL, 1, lbl_8053FC38);
 
     if (emitter1 != NULL) {
         JPABaseEmitter_setGlobalScale(emitter1, &lbl_804CD838);

@@ -32,6 +32,17 @@ typedef struct UnkStruct_8019CEF8 {
     /* 0x254 */ f32 unk_0x254;
 } UnkStruct_8019CEF8;
 
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x54];
+    /* 0x54 */ s32 unk_0x54;
+    /* 0x58 */ u8 unk_0x58[0x1C];
+    /* 0x74 */ s32 unk_0x74;
+    /* 0x78 */ s32 unk_0x78;
+    /* 0x7C */ u8 unk_0x7C[9];
+    /* 0x85 */ u8 unk_0x85;
+} UnkStruct_8053AAF8;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8050EC80 lbl_8050EC80;
 extern UnkStruct_80529DEC lbl_80529DEC;
 

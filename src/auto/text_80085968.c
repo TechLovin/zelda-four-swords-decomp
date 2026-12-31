@@ -174,7 +174,7 @@ extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 
 /* the number of units that hold size bytes */
-static inline u32 getUnitCountOf(u32 size, u32 unitSize) {
+static inline u32 getUnitCountOf(u32 size, s32 unitSize) {
     return (size + (unitSize - 1)) / unitSize;
 }
 
@@ -285,8 +285,7 @@ extern "C" void* fn_80085DEC(JKRUnitHeap* self, u32 size, s32 direction) {
         self->mFreeSize -= self->mUnitSize;
         return fn_8008665C(self, index);
     }
-    size += self->mUnitSize - 1;
-    u32 count = size / self->mUnitSize;
+    u32 count = getUnitCountOf(size, self->mUnitSize);
     s32 index = fn_80085FF4(self, direction, count);
     if (index < 0) {
         return NULL;
@@ -1971,7 +1970,7 @@ extern "C" void fn_80088E64(JUTConsoleManager* self, JUTConsole* console) {
         fn_80088BE4(self, self->mDirectConsole);
     }
     if (console != 0) {
-        fn_80088C54(self, console);
+        self->removeConsole(console);
     }
     self->mDirectConsole = console;
 }

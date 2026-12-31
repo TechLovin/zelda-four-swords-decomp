@@ -210,8 +210,8 @@ public:
     /* 0x40 */ virtual J2DPane* searchUserInfo(u64 tag);
     /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
     /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
-    /* 0x4C */ virtual void unkVirtual_0x4C();
-    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x4C */ virtual bool isUsed(const struct ResTIMG* timg);
+    /* 0x50 */ virtual bool isUsed(const struct ResFONT* font);
     /* 0x54 */ virtual void clearAnmTransform();
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual void setAnimation(J2DAnmBase* anm);

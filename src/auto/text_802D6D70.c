@@ -116,6 +116,9 @@ typedef struct UnkStruct_802D7544 {
     /* 0x6748 */ s32 unk_0x6748[8]; /* counters */
     /* 0x6768 */ u32 unk_0x6768[10][10][32]; /* bit flags */
     /* 0x9968 */ u8 unk_0x9968[10][10][256];
+    /* 0xFD68 */ u8 pad_0xFD68[0x3492];
+    /* 0x131FA */ char unk_0x131FA[0x20]; /* file name */
+    /* 0x1321A */ char unk_0x1321A[0x20]; /* file name, size a guess */
 } UnkStruct_802D7544;
 
 /* where the 0xC8-byte entries start is a guess */
@@ -290,7 +293,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (u32)(1 << index) ^ 0xFFFFFFFFLL;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1u << index) ^ 0xFFFFFFFFFFFFFFFFULL;
     }
 }
 

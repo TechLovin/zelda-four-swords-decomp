@@ -128,6 +128,15 @@ void fn_80039C80(f32 level) {
     lbl_80539BE0 = lbl_8053B290 * level;
 }
 
+void fn_80039CC0(u8 arg0, u32 arg1, u32 arg2) {
+    u32 commands[3];
+
+    commands[0] = (arg0 << 16) | 0x82000000 | (u16)lbl_80539BE0;
+    commands[1] = arg1;
+    commands[2] = arg2;
+    fn_80039E20(commands, 3, NULL);
+}
+
 void fn_80039D20(void* task) {
     while (fn_80051CC4() == 0) {
     }
@@ -216,6 +225,16 @@ void fn_80039FC0(u16 command) {
         }
         lbl_8053A3A8 = (lbl_8053A3A8 + 1) & 0xF;
     }
+}
+
+DSPTaskInfo* fn_8003A040(DSPTaskInfo* task) {
+    BOOL enabled = OSDisableInterrupts();
+
+    fn_80052180(task);
+    task->state = 0;
+    task->flags = 1;
+    OSRestoreInterrupts(enabled);
+    return task;
 }
 
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */

@@ -470,6 +470,8 @@ typedef struct J2DPictureEx {
 } J2DPictureEx;
 
 extern "C" void fn_800AF174(J2DMaterial* self);  /* J2DMaterial::setGX */
+extern "C" void fn_800A6C44(struct J2DColorBlock* self);  /* J2DColorBlock::setGX */
+extern "C" void fn_800A6E28(struct J2DTexGenBlock* self); /* J2DTexGenBlock::setGX */
 extern "C" void fn_8005AD7C(void);               /* GXClearVtxDesc */
 extern "C" void fn_8005A464(s32 attr, s32 type); /* GXSetVtxDesc */
 

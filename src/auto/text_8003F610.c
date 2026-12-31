@@ -4215,9 +4215,73 @@ u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
 
+u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries) {
+    BOOL old;
+    u16 refresh;
+
+    if (lbl_8053A654 == TRUE) {
+        return 0x4000;
+    }
+
+    OSRegisterVersion(lbl_80539CA0);
+
+    old = OSDisableInterrupts();
+
+    lbl_8053A638 = NULL;
+
+    __OSSetInterruptHandler(6, fn_8005007C);
+    __OSUnmaskInterrupts(0x02000000);
+
+    lbl_8053A648 = 0x4000;
+    lbl_8053A64C = numEntries;
+    lbl_8053A650 = stackIndexAddr;
+
+    refresh = (u16)(__DSPRegs[13] & 0xFF);
+    __DSPRegs[13] = (u16)((__DSPRegs[13] & ~0xFF) | (refresh & 0xFF));
+
+    fn_80050124();
+
+    lbl_8053A654 = TRUE;
+
+    OSRestoreInterrupts(old);
+
+    return lbl_8053A648;
+}
+
 s32 fn_80050074(void) {
     extern s32 lbl_8053A63C;
     return lbl_8053A63C;
+}
+
+void fn_8005007C(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    u16 tmp;
+
+    tmp = __DSPRegs[5];
+    tmp = (u16)((tmp & ~0x88) | 0x20);
+    __DSPRegs[5] = tmp;
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    if (lbl_8053A638) {
+        lbl_8053A638();
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+
+void fn_800500F4(void) {
+    u16 tmp;
+
+    tmp = __DSPRegs[5];
+    tmp = (u16)((tmp & ~0x88) | 0x20);
+    __DSPRegs[5] = tmp;
+}
+
+u16 fn_80050114(void) {
+    return (u16)(__DSPRegs[5] & 0x20);
 }
 
 void fn_80051A18(void) {

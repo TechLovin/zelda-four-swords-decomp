@@ -58,16 +58,10 @@ static inline s32 isState9(UnkActor_8021DB24* self) {
 void fn_8021DB24(UnkActor_8021DB24* self, s32 arg1) {
     fn_801CE0A4(self, arg1);
     if (self->state == 9) {
-        f32 height = self->mPos.z - 268.0f;
-        f32 ratio = height * (-1.0f / 204.0f);
-        if (ratio > 1.0f) {
-            ratio = 1.0f;
-        } else if (ratio < 0.0f) {
-            ratio = 0.0f;
-        }
-        self->mAlpha = 255.0f * ratio;
+        f32 height = self->mPos.z - lbl_8053FD80;
+        self->mAlpha = lbl_8053FD88 * clamp01(height * lbl_8053FD84);
     } else {
-        self->mAlpha = 255.0f;
+        self->mAlpha = lbl_8053FD88;
     }
     fn_8013CB44(self->unk_0x2D0, &self->mPos, 0, -1, isState9(self));
     fn_8013CB44(self->unk_0x2D4, &self->mPos, 0, -1, isState9(self));

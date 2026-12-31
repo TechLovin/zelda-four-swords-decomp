@@ -2199,6 +2199,47 @@ void fn_800D9E3C(J3DTevBlock16* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+void fn_800D9F10(J3DTevBlock16* self) {
+    u8* start;
+    u32 offset;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    offset = 0;
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            GDSetCurrOffset(self->mTexNoOffset + offset);
+            fn_800C1954(i, &self->mTexNo[i]);
+            offset += 0x14;
+            if (lbl_80536C50.mTexture->mpRes[self->mTexNo[i]].indexTexture == 1) {
+                offset += 0x23;
+            }
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
+void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset) {
+    u32 i = 0;
+    u8* start;
+    u8* reg;
+    u16 texNo;
+
+    GDSetCurrOffset(texNoOffset);
+    start = lbl_8053A760->ptr;
+    while (TRUE) {
+        reg = lbl_8053A760->ptr;
+        if (!fn_800C176C(reg)) {
+            break;
+        }
+        texNo = fn_800C1790(reg);
+        fn_800C179C(i, &texNo);
+        i++;
+    }
+    fn_80040F90(start, lbl_8053A760->ptr - start);
+}
+
 u32 fn_800DD89C(void) {
     return 'PEFL';
 }

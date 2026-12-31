@@ -1101,6 +1101,8 @@ typedef struct J3DModelData {
     u16 getDrawMtxNum() const { return mJointTree.mDrawMtxData.mEntryNum; }
     u16 getMaterialNum() const { return mMaterialTable.mMaterialNum; }
     J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.mMaterialNodePointer[idx]; }
+    u16 getShapeNum() const { return mShapeTable.mShapeNum; }
+    struct J3DShape* getShapeNodePointer(u16 idx) const { return mShapeTable.mShapeNodePointer[idx]; }
     bool checkBumpFlag() const { return mbHasBumpArray == 1; }
 
     /* 0x00 */ u8 unk_0x00[0xC];
@@ -1408,6 +1410,25 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
 
 #pragma cplusplus on
 /* J3DModel::update */
+#pragma cplusplus on
+extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
+    u16 shapeNum = modelData->mShapeTable.mShapeNum;
+
+    if (shapeNum != 0) {
+        self->mShapePacket =
+            (J3DShapePacket*)fn_800671B0(fn_80084478(shapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
+                                         (void*)fn_800BC958, sizeof(J3DShapePacket), shapeNum);
+
+        for (int i = 0; i < modelData->mShapeTable.mShapeNum; i++) {
+            self->mShapePacket[i].setShape(modelData->mShapeTable.mShapeNodePointer[(u16)i]);
+            self->mShapePacket[i].setModel(self);
+        }
+    }
+
+    return 0;
+}
+#pragma cplusplus reset
+
 extern "C" void fn_800C2E30(J3DModelVirtual* self) {
     self->calc();
     self->entry();

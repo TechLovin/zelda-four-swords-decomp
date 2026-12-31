@@ -25,8 +25,11 @@ inline Output uninitialized_copy(Iterator first, Iterator last, Output result) {
 template <typename T>
 class TAllocator {
 public:
-    T* allocate(u32 count) { return (T*)fn_80084370(count * sizeof(T)); }
-    void deallocate(T* ptr) { dtor_80084580(ptr); }
+    static void* allocateRaw(u32 size) { return fn_80084370(size); }
+    static void deallocateRaw(void* ptr) { dtor_80084580(ptr); }
+
+    T* allocate(u32 count) { return (T*)allocateRaw(count * sizeof(T)); }
+    void deallocate(T* ptr) { deallocateRaw(ptr); }
     void destroy(T* element) {}
 
     /* 0x00 */ u8 unk_0x00;

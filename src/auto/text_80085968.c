@@ -26,7 +26,9 @@ extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */
 
 void dtor_80084580(void* ptr);
 void fn_80086F44(JSUPtrList* self);
-u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+#pragma cplusplus on
+extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+#pragma cplusplus reset
 
 void fn_8008657C(void) {
 

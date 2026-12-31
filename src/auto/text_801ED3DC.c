@@ -18,32 +18,17 @@ typedef struct UnkStruct_8053AEF8 {
 
 extern UnkStruct_8053AEF8* lbl_8053AEF8;
 
-static inline void setFlag(s32 bit) {
-    lbl_8053AEF8->unk_0x44 |= (u8)(1 << bit);
-}
-
-static inline void setTime(s32 index, UnkTimer timer) {
-    setFlag(index);
-    lbl_8053AEF8->unk_0x3C[index] = timer.unk_0x8;
-    lbl_8053AEF8->unk_0x38[index] = timer.unk_0x9;
-}
-
-static inline void setTimeFrom(s32 index, UnkTimer* timer) {
+void fn_801ED3DC(UnkTimer* timer, s32 index, s32 arg2) {
     u8 seconds = timer->unk_0x8;
     u8 hundredths = timer->unk_0x9;
 
-    lbl_8053AEF8->unk_0x44 |= (1 << index);
+    lbl_8053AEF8->unk_0x44 |= (u8)(1 << index);
     lbl_8053AEF8->unk_0x3C[index] = seconds;
     lbl_8053AEF8->unk_0x38[index] = hundredths;
-}
-
-void fn_801ED3DC(const UnkTimer* __restrict timer, s32 index, s32 arg2) {
-    lbl_8053AEF8->unk_0x44 = lbl_8053AEF8->unk_0x44 | (u8)(1 << index);
-    lbl_8053AEF8->unk_0x3C[index] = timer->unk_0x8;
-    lbl_8053AEF8->unk_0x38[index] = timer->unk_0x9;
 
     if (arg2 >= 0 && arg2 < 4) {
-        lbl_8053AEF8->unk_0x44 = lbl_8053AEF8->unk_0x44 | (u8)(1 << (index + 4));
+        lbl_8053AEF8->unk_0x44 |= (u8)(1 << (index + 4));
         lbl_8053AEF8->unk_0x40[index] = arg2 + 1;
     }
 }
+#pragma cplusplus reset

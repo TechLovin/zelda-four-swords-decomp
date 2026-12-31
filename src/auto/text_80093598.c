@@ -42,7 +42,7 @@ static inline void TAsinAcosTable_init(f32* table) {
     s32 i;
 
     for (i = 0; i < 1024; i++) {
-        table[i] = fn_80070314((1.0 / 1024.0) * i);
+        table[i] = fn_80070314(i / 1024.0);
     }
     table[0] = 0.0f;
     table[1024] = 0.7853982f;

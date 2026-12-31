@@ -125,12 +125,21 @@ struct JAISeqStrategyMgr {
     /* 0x10 */ virtual void freeStrategy(JAISeqStrategy* strategy);
 };
 
-struct JAISeq : public JAISound, public JSUPtrLink {
-    /* 0x0A8 */ JASTrack mTrack;
-    /* 0x2F8 */ JAISoundChild* mChildren[32];
-    /* 0x378 */ JAITempoMgr mTempoMgr;
-    /* 0x388 */ JASSoundParams mParams;
-    /* 0x39C */ u8 unk_0x39C[0x8];
+struct JAISeqData {
+    /* 0x0 */ void* mBase;
+    /* 0x4 */ u32 mOffset;
+}; // size 0x8
+
+/* The part of JAISeq that its constructor sets up through its own pointer */
+struct JAISeqInner {
+    /* 0x000 */ JASTrack mTrack;
+    /* 0x250 */ JAISoundChild* mChildren[32];
+    /* 0x2D0 */ JAITempoMgr mTempoMgr;
+    /* 0x2E0 */ JASSoundParams mParams;
+    /* 0x2F4 */ JAISeqData mSeqData;
+}; // size 0x2FC
+
+struct JAISeq : public JAISound, public JSUPtrLink, public JAISeqInner {
     /* 0x3A4 */ s32 unk_0x3A4;
     /* 0x3A8 */ struct JAISeqMgr* mSeqMgr;
     /* 0x3AC */ JAISeqStrategyMgr* mStrategyMgr;
@@ -223,12 +232,26 @@ extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos
 #pragma use_lmw_stmw on
 extern "C" void fn_80023D84(JAISeq* self, s32 trackCount) {
     for (s32 group = 0; group < 2; group++) {
-        JASTrack* track = JASTrack_construct((JASTrack*)JASTrack_alloc());
+        JASTrack* track;
+        {
+            JASCriticalSection cs;
+            track = (JASTrack*)fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
+        }
+        if (track != 0) {
+            track = fn_80036188(track);
+        }
         if (track != 0) {
             fn_80036BA8(&self->mTrack, group, track);
             for (s32 index = 0; index < 16; index++) {
                 if (group * 16 + index < trackCount) {
-                    JASTrack* child = JASTrack_construct((JASTrack*)JASTrack_alloc());
+                    JASTrack* child;
+                    {
+                        JASCriticalSection cs;
+                        child = (JASTrack*)fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
+                    }
+                    if (child != 0) {
+                        child = fn_80036188(child);
+                    }
                     if (child != 0) {
                         fn_80036BA8(track, index, child);
                     }

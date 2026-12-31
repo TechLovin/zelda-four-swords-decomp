@@ -260,6 +260,17 @@ J3DTevOrder* fn_800BE630(J3DTevOrder* self) {
     return self;
 }
 
+extern u8 lbl_8049B930[];
+void* fn_800BE63C(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049B930;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J3DIndBlock* fn_800BE684(s32 flags) {
     J3DIndBlock* block;
 

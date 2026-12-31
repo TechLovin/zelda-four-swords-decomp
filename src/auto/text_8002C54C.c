@@ -508,20 +508,13 @@ static inline f32 JASLfo_sin(f32 phase) {
 }
 
 f32 fn_8002D634(JASLfo* self) {
-    f32 value;
-
     if (self->mDelayCounter != 0) {
         return 0.0f;
     }
     if (0.0f == self->mDepth) {
         return 0.0f;
     }
-    if (self->mPhase < 0.0f) {
-        value = -lbl_8052EBC0[(s32)(-2048.0f * self->mPhase) & 0x7FF].sin;
-    } else {
-        value = lbl_8052EBC0[(s32)(2048.0f * self->mPhase) & 0x7FF].sin;
-    }
-    return self->mDepth * value;
+    return self->mDepth * JASLfo_sin(self->mPhase);
 }
 
 void fn_8002D6C8(JASLfo* self, f32 delta) {
@@ -529,7 +522,7 @@ void fn_8002D6C8(JASLfo* self, f32 delta) {
         self->mDelayCounter--;
         return;
     }
-    self->mPhase += delta * (lbl_8053B148 * self->mPitch);
+    self->mPhase += delta * (1.0f / 72.0f * self->mPitch);
     if (self->mPhase >= 1.0f) {
         self->mPhase -= 1.0f;
     }

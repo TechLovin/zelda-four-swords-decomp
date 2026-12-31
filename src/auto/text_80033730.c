@@ -21,7 +21,9 @@ typedef struct JASTrackPort {
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x40];
     /* 0x040 */ s32 unk_0x040;
-    /* 0x044 */ u8 unk_0x044[0x18];
+    /* 0x044 */ u32 unk_0x044; /* return position of the running interrupt, 0: none */
+    /* 0x048 */ u32 unk_0x048; /* offset of the interrupt table */
+    /* 0x04C */ u8 unk_0x04C[0x10];
     /* 0x05C */ JASTrackPort mPort;
     /* 0x080 */ u16 mRegisters[0x58]; /* register block written by fn_80033098; real length unknown */
     /* 0x130 */ struct JASTrack* mChildren[16];

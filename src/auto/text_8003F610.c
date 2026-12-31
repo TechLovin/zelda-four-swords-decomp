@@ -6870,6 +6870,7 @@ BOOL fn_80057264(CARDDir* ent, const char* fileName) {
     return FALSE;
 }
 
+#pragma auto_inline on /* __CARDIsWritable inlines this */
 s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
 
@@ -6885,6 +6886,7 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
 
     return CARD_RESULT_NOPERM;
 }
+#pragma auto_inline reset
 
 #pragma auto_inline on
 #pragma use_lmw_stmw on
@@ -7344,6 +7346,41 @@ GXTlutRegion* fn_80058908(u32 idx) {
     }
     return region;
 }
+
+#pragma dont_inline on
+void fn_80059B8C(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+
+    __GXData->cpStatus = GX_GET_CP_REG(0);
+
+    if (GET_REG_FIELD(__GXData->cpEnable, 1, 3) && GET_REG_FIELD(__GXData->cpStatus, 1, 1)) {
+        fn_80045D44(lbl_8053A6D0);
+        lbl_8053A6D8 = FALSE;
+        fn_8005A2D0(1, 1);
+        fn_8005A2A0(1, 0);
+    }
+
+    if (GET_REG_FIELD(__GXData->cpEnable, 1, 2) && GET_REG_FIELD(__GXData->cpStatus, 1, 0)) {
+        lbl_8053A6E0++;
+        fn_8005A2A0(0, 1);
+        fn_8005A2D0(1, 0);
+        lbl_8053A6D8 = TRUE;
+        fn_80045FCC(lbl_8053A6D0);
+    }
+
+    if (GET_REG_FIELD(__GXData->cpEnable, 1, 5) && GET_REG_FIELD(__GXData->cpStatus, 1, 4)) {
+        SET_REG_FIELD(__GXData->cpEnable, 1, 5, 0);
+        GX_SET_CP_REG(1, __GXData->cpEnable);
+        if (lbl_8053A6DC != NULL) {
+            OSClearContext(&exceptionContext);
+            OSSetCurrentContext(&exceptionContext);
+            lbl_8053A6DC();
+            OSClearContext(&exceptionContext);
+            OSSetCurrentContext(context);
+        }
+    }
+}
+#pragma dont_inline reset
 
 void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size) {
     fifo->base = base;

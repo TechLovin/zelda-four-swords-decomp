@@ -6173,7 +6173,7 @@ void fn_8005F6A0(u8 enable, u8 alpha) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005F6DC(u8 oddMask, u8 evenMask) {
+void fn_8005F6DC(u32 oddMask, u8 evenMask) {
     u32 reg = 0;
 
     SET_REG_FIELD(reg, 1, 0, evenMask);
@@ -6402,6 +6402,20 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
         byteData[5] = bigEndianData[2];
         byteData[6] = bigEndianData[1];
         byteData[7] = bigEndianData[0];
+    }
+    return error;
+}
+
+s32 fn_80061684(TRKBuffer* buffer, u32 position) {
+    s32 error = 0;
+
+    if (position > sizeof(buffer->data)) {
+        error = 0x301;
+    } else {
+        buffer->position = position;
+        if (position > buffer->length) {
+            buffer->length = position;
+        }
     }
     return error;
 }

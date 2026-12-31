@@ -21,3 +21,23 @@ typedef struct UnkStruct_8027A178 {
     /* 0x1378 */ UnkChild_8027A178* unk_0x1378;
 } UnkStruct_8027A178;
 
+void fn_8027A178(UnkStruct_8027A178* self) {
+    UnkChild_8027A178* child;
+
+    child = self->unk_0x1374;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x1374 = NULL;
+    }
+    child = self->unk_0x1378;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x1378 = NULL;
+    }
+    self->unk_0x11C0 = 0;
+    self->unk_0xBB9 = 0;
+    self->unk_0xBD4 = 0;
+    self->unk_0xBBA = 0;
+}

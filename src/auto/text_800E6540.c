@@ -208,7 +208,10 @@ typedef struct JPAEmitterWorkData {
     /* 0x120 */ TVec3f mGlobalEmtrDir;
     /* 0x12C */ u8 unk_0x12C[0x18];
     /* 0x144 */ f32 mGlobalPtclSclX;
-    /* 0x148 */ u8 unk_0x148[0xB4];
+    /* 0x148 */ u8 unk_0x148[0x3C];
+    /* 0x184 */ Mtx mPosCamMtx;
+    /* 0x1B4 */ Mtx mPrjMtx;
+    /* 0x1E4 */ u8 unk_0x1E4[0x18];
     /* 0x1FC */ f32 mScaleAnm;
     /* 0x200 */ u8 unk_0x200[0x14];
     /* 0x214 */ s16 mClrKeyFrame;

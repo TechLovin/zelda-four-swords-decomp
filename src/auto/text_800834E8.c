@@ -75,6 +75,55 @@ s32 fn_80083E4C(void) {
     return 0;
 }
 
+#pragma cplusplus on
+struct JSUPtrList;
+
+struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ JSUPtrList* mList;
+    /* 0x08 */ JSUPtrLink* mPrev;
+    /* 0x0C */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+}; // size 0xC
+
+/* JSUTree<JKRHeap> */
+struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
+    JKRHeap* getObject() const { return (JKRHeap*)mObject; }
+    JSUHeapTree* getFirstChild() const { return static_cast<JSUHeapTree*>(mHead); }
+    JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }
+}; // size 0x1C
+
+/* JSUTreeIterator<JKRHeap> */
+struct JSUHeapTreeIterator {
+    /* 0x00 */ JSUHeapTree* mTree;
+};
+
+/* JSUTreeIterator<JKRHeap>::operator++ */
+extern "C" void fn_80083E54(JSUHeapTreeIterator* self) {
+    self->mTree = self->mTree->getNextChild();
+}
+
+/* JSUTreeIterator<JKRHeap>::operator-> */
+extern "C" JKRHeap* fn_80083E70(JSUHeapTreeIterator* self) {
+    return self->mTree->getObject();
+}
+
+/* JSUTreeIterator<JKRHeap>::operator= */
+extern "C" void fn_80083E7C(JSUHeapTreeIterator* self, JSUHeapTree* tree) {
+    self->mTree = tree;
+}
+
+/* JSUTree<JKRHeap>::getFirstChild */
+extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
+    return self->getFirstChild();
+}
+#pragma cplusplus reset
+
 void fn_800845C8(void) {
 
 }

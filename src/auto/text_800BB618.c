@@ -55,6 +55,32 @@ typedef struct J3DIndBlockFull {
     /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
 } J3DIndBlockFull; // size 0x7C
 
+typedef struct J3DDisplayListObj {
+    /* 0x00 */ void* mpDisplayList[2];
+    /* 0x08 */ u32 mSize;
+    /* 0x0C */ u32 mMaxSize;
+} J3DDisplayListObj; // size 0x10
+
+typedef struct J3DMaterial {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x04[0xC];
+    /* 0x10 */ u32 mMaterialMode;
+    /* 0x14 */ u8 unk_0x14[0xC];
+    /* 0x20 */ u32 mDiffFlag;
+    /* 0x24 */ u8 unk_0x24[0x18];
+    /* 0x3C */ void* mpMaterialAnm;
+    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
+} J3DMaterial;
+
+typedef struct J3DSys {
+    /* 0x00 */ u8 unk_0x00[0x34];
+    /* 0x34 */ u32 mFlags;
+    /* 0x38 */ u8 unk_0x38[0x1C];
+    /* 0x54 */ u32 mMaterialMode;
+} J3DSys;
+
+extern J3DSys lbl_80536C50;                   /* j3dSys */
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */
 extern J3DIndTevStageInfo lbl_80463504;       /* j3dDefaultIndTevStageInfo */
 extern const J3DTevOrder lbl_8053BBB4;        /* j3dDefaultTevOrderInfo */

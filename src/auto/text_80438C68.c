@@ -77,15 +77,6 @@ static inline void endDeth(UnkActor* deth) {
     }
 }
 
-static inline UnkActor* getDeth(s32 index) {
-    UnkActor* actor = fn_801F856C()->mActors[index];
-
-    if (actor != NULL && actor->mType == 'DETH') {
-        return actor;
-    }
-    return NULL;
-}
-
 void fn_80438C68(UnkStruct_80438E10* self) {
     switch (self->unk_0x58) {
         case 0:

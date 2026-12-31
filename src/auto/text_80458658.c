@@ -65,3 +65,22 @@ extern const f32 lbl_80543EB4; /* 1.0f */
 
 void fn_80022C24(JAISeCategoryMgr* self, u8 paused);
 void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count); /* JAISoundParamsMove::moveVolume */
+
+void fn_80458658(UnkStruct_8053AF80* self, u8 paused) {
+    f32 volume;
+
+    self->unk_0x8A = paused;
+    fn_80022C24(&self->mSeMgr->mCategories[3], paused);
+    fn_80022C24(&self->mSeMgr->mCategories[4], paused);
+    fn_80022C24(&self->mSeMgr->mCategories[5], paused);
+    fn_80022C24(&self->mSeMgr->mCategories[6], paused);
+
+    volume = lbl_80543EB4;
+    if (paused) {
+        volume = lbl_80543EB0;
+    }
+    fn_800262AC(&self->mSeMgr->mCategories[3].mParams, volume, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[4].mParams, volume, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[5].mParams, volume, 3);
+    fn_800262AC(&self->mSeMgr->mCategories[6].mParams, volume, 3);
+}

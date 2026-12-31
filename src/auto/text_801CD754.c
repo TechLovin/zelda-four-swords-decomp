@@ -38,7 +38,6 @@ struct Vec2 {
         y = a.y - b.y;
     }
     Vec2 operator-(const Vec2& other) const { return Vec2(*this, other); }
-    f32 lengthSquared() const { return square(x) + square(y); }
     bool operator==(const Vec2& other) const { return x == other.x && y == other.y; }
     f32 length() const {
         return sqrtf(square(x) + square(y));

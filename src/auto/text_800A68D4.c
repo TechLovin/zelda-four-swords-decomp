@@ -461,7 +461,7 @@ typedef struct J2DPictureEx {
     /* 0x114 */ virtual const ResTIMG* changeTexture(const char* name, u8 index, JUTPalette* palette);
     /* 0x118 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index, JUTPalette* palette);
     /* 0x11C */ virtual void unkVirtual_0x11C();
-    /* 0x120 */ virtual void unkVirtual_0x120();
+    /* 0x120 */ virtual JUTTexture* getTexture(u8 index);
     /* 0x124 */ virtual void unkVirtual_0x124();
     /* 0x128 */ virtual void unkVirtual_0x128();
     /* 0x12C */ virtual void unkVirtual_0x12C();

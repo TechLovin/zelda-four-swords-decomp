@@ -107,3 +107,22 @@ void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archi
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_8043ABCC(UnkClass_8043A450* self, s32 level) {
+    const ResTIMG* timg;
+    s32 index = level < 0 ? 0 : level;
+
+    if (index != 1) {
+        timg = (const ResTIMG*)fn_804032E8('TIMG', lbl_804B1900[index]);
+    } else {
+        timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1900[index]);
+    }
+
+    ((J2DPicture*)self->mScreen->search('Pdf01'))->changeTexture(timg, 0);
+    self->mScreen->search('Pdf01')->show();
+    self->mScreen->search('Pw0101')->hide();
+    self->unk_0x106 = 1;
+    self->unk_0x10D = 0;
+}
+#pragma cplusplus reset

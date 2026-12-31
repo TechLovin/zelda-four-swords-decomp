@@ -935,9 +935,9 @@ typedef struct J3DJoint {
 } J3DJoint; /* size = 0x5C */
 #pragma cplusplus reset
 
-extern const J3DTransformInfo lbl_804633E8; /* j3dDefaultTransformInfo */
-extern const Vec3f lbl_80463570;            /* { 0.0f, 0.0f, 0.0f } */
-extern const Vec3f lbl_8046357C;            /* { 0.0f, 0.0f, 0.0f } */
+extern J3DTransformInfo lbl_804633E8; /* j3dDefaultTransformInfo */
+extern Vec3f lbl_80463570;            /* { 0.0f, 0.0f, 0.0f } */
+extern Vec3f lbl_8046357C;            /* { 0.0f, 0.0f, 0.0f } */
 
 typedef struct J3DMtxCalc {
     /* 0x0 */ u8 unk_0x0[0x8];
@@ -2054,6 +2054,29 @@ extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
     }
     joint->mYounger = child;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C8B14(J3DJoint* self) {
+    self->mCallBackUserData = NULL;
+    self->mCallBack = NULL;
+    self->unk_0x08 = NULL;
+    self->mChild = 0;
+    self->mYounger = 0;
+    self->mJntNo = 0;
+    self->mKind = 1;
+    self->mScaleCompensate = 0;
+    self->mTransformInfo = lbl_804633E8;
+    self->mBoundingSphereRadius = 0.0f;
+    self->mMtxCalc = 0;
+    self->mMesh = 0;
+
+    Vec3f min = lbl_80463570;
+    self->mMin = min;
+    Vec3f max = lbl_8046357C;
+    self->mMax = max;
+}
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

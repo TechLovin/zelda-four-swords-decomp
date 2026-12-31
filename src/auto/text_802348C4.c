@@ -4,6 +4,12 @@
 
 #pragma exceptions on
 
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
 typedef struct UnkPlayer {
     u8 unk_0x0[0xCAC];
     u8 unk_0xCAC;

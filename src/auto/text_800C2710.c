@@ -1179,6 +1179,12 @@ J3DTevStage* fn_800DEC3C(J3DTevBlockPatched* block, u32 idx) {
     return &block->mTevStage[idx];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DEC50(J3DTevBlockPatched* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
+}
+#pragma cplusplus reset
+
 J3DIndTevStage* fn_800DEC78(J3DTevBlockPatched* block, u32 idx) {
     return &block->mIndTevStage[idx];
 }

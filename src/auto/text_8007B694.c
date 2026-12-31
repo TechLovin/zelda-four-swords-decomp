@@ -336,6 +336,52 @@ extern "C" s32 fn_8007BA18(const JSURandomInputStream* self) {
 
 #pragma cplusplus reset
 
+/* JKRAramStream::write_StreamToAram_Async */
+JKRAramStreamCommand* fn_8007BA74(void* stream, u32 address, u32 size, u32 offset, u32* returnSize) {
+    JKRAramStreamCommand* command =
+        (JKRAramStreamCommand*)fn_8008440C(sizeof(JKRAramStreamCommand), lbl_8053A8A8, -4);
+
+    if (command != NULL) {
+        command = fn_8007BC24(command);
+    }
+    command->mType = 2;
+    command->mAramAddress = address;
+    command->mSize = size;
+    command->mStream = stream;
+    command->unk_0x2C = 0;
+    command->mOffset = offset;
+    command->mTransferBuffer = lbl_8053A7E4;
+    command->mHeap = lbl_8053A7EC;
+    command->mTransferBufferSize = lbl_8053A7E8;
+    command->mReturnSize = returnSize;
+    if (returnSize != NULL) {
+        *returnSize = 0;
+    }
+    fn_80042EBC(&command->mMessageQueue, &command->mMessage, 1);
+    fn_80042F1C(&lbl_80498C30, command, 1);
+    return command;
+}
+
+/* JKRAramStream::sync */
+JKRAramStreamCommand* fn_8007BB3C(JKRAramStreamCommand* command, BOOL isNonBlocking) {
+    OSMessage message;
+
+    if (!isNonBlocking) {
+        fn_80042FE4(&command->mMessageQueue, &message, 1);
+        if (message == NULL) {
+            return NULL;
+        }
+        return command;
+    }
+    if (!fn_80042FE4(&command->mMessageQueue, &message, 0)) {
+        return NULL;
+    }
+    if (message == NULL) {
+        return NULL;
+    }
+    return command;
+}
+
 void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap) {
     lbl_8053A7E4 = NULL;
     lbl_8053A7E8 = 0x8000;

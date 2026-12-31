@@ -389,10 +389,18 @@ void fn_800D31E8(f32 (*mtx)[4], u32 id);
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 
+typedef struct J3DDrawMtxData {
+    /* 0x0 */ u16 mEntryNum;
+    /* 0x4 */ u8* mDrawMtxFlag;
+    /* 0x8 */ u16* mDrawMtxIndex;
+} J3DDrawMtxData; /* size = 0xC */
+
 typedef struct J3DJointTree {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x30];
-    /* 0x34 */ u8 mDrawMtxData[0xC]; /* a J3DDrawMtxData */
+    /* 0x04 */ u8 unk_0x04[0x28];
+    /* 0x2C */ f32 (*mInvJointMtx)[3][4];
+    /* 0x30 */ u8 unk_0x30[0x4];
+    /* 0x34 */ J3DDrawMtxData mDrawMtxData;
     /* 0x40 */ u8 unk_0x40[0x8];
 } J3DJointTree; /* size = 0x48 */
 

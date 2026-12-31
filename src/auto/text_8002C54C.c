@@ -144,6 +144,12 @@ BOOL fn_8002D1CC(JASDspTChannel* self) {
     return self->mIsFinished != 0;
 }
 
+void fn_8002D330(JASDspTChannel* self, u16 param) {
+    self->unk_0x118 = 0;
+    self->unk_0x64 = 0x10;
+    self->unk_0x100 = param;
+}
+
 void fn_8002D404(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = (s16) arg1;
 }

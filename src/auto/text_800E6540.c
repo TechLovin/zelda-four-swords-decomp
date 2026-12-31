@@ -1404,35 +1404,27 @@ void fn_800E70C0(void) {
 }
 
 void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
-    f32 transX;
-    f32 transY;
-    f32 sin;
-    f32 cos;
-    s16 angle;
     JPABaseShape* shape = work->mResource->mBaseShape;
     f32 frame = ptcl->mAge;
     f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
     f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
-    f32 scaleX;
-    f32 scaleY;
+    f32 transX = frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape);
+    f32 transY = frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape);
+    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    s16 angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
+    f32 sin = JMASSin(angle);
+    f32 cos = JMASCos(angle);
     Mtx mtx;
-
-    transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
-    transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
-    scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
-    scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
-    angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
-    sin = JMASSin(angle);
-    cos = JMASCos(angle);
 
     mtx[0][0] = scaleX * cos;
     mtx[0][1] = -scaleX * sin;
     mtx[0][2] = 0.0f;
-    mtx[0][3] = scaleX * (sin * transY - cos * transX) + centerS;
+    mtx[0][3] = scaleX * (sin * (centerT + transY) - cos * (centerS + transX)) + centerS;
     mtx[1][0] = scaleY * sin;
     mtx[1][1] = scaleY * cos;
     mtx[1][2] = 0.0f;
-    mtx[1][3] = -scaleY * (sin * transX + cos * transY) + centerT;
+    mtx[1][3] = -scaleY * (sin * (centerS + transX) + cos * (centerT + transY)) + centerT;
     mtx[2][0] = 0.0f;
     mtx[2][1] = 0.0f;
     mtx[2][2] = 1.0f;

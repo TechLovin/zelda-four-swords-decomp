@@ -3678,6 +3678,12 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     return self;
 }
 
+extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
+    if (font != 0 && self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        self->mMaterial->mTevBlock->setFont(font);
+    }
+}
+
 #pragma cplusplus on
 extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
     JUTColor oldBlack;

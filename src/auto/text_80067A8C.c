@@ -141,6 +141,21 @@ void fn_80077278(TCResource* self, TResource* resource) {
     dtor_80084580(resource);
 }
 
+TResourceContainer* fn_8007729C(TResourceContainer* self) {
+    self->mEncodingType = 0;
+    self->mIsLeadByte = NULL;
+    self->mResources.mNode.mNext = NULL;
+    self->mResources.mNode.mPrev = NULL;
+    self->mResources.mCount = 0;
+    self->mResources.mNode.mNext = &self->mResources.mNode;
+    self->mResources.mNode.mPrev = &self->mResources.mNode;
+    self->mResources.vtable = lbl_804989F8;
+    self->mResources.vtable = lbl_804989E4;
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+    return self;
+}
+
 s32 fn_800772E4(void) {
     return 0;
 }

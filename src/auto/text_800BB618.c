@@ -125,3 +125,7 @@ void fn_800BFD94(void) {
 
 }
 
+void fn_800BFD98(void) {
+
+}
+

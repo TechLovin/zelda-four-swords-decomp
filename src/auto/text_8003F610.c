@@ -341,9 +341,47 @@ typedef struct OSSramEx {
     /* 0x1C */ u16 wirelessPadID[4];
     /* 0x24 */ u8 dvdErrorCode;
     /* 0x25 */ u8 padding0;
-    /* 0x26 */ u16 flashIDCheckSum[2];
+    /* 0x26 */ u8 flashIDCheckSum[2];
+    /* 0x28 */ u16 gbs;
     /* 0x2A */ u8 padding1[2];
 } OSSramEx; // size 0x2C
+
+// Dolphin SDK OSRtc.c
+typedef struct OSSram {
+    /* 0x00 */ u16 checkSum;
+    /* 0x02 */ u16 checkSumInv;
+    /* 0x04 */ u32 ead0;
+    /* 0x08 */ u32 ead1;
+    /* 0x0C */ u32 counterBias;
+    /* 0x10 */ s8 displayOffsetH;
+    /* 0x11 */ u8 ntd;
+    /* 0x12 */ u8 language;
+    /* 0x13 */ u8 flags;
+} OSSram; // size 0x14
+
+typedef struct SramControlBlock {
+    /* 0x00 */ u8 sram[0x40];
+    /* 0x40 */ u32 offset;
+    /* 0x44 */ BOOL enabled;
+    /* 0x48 */ BOOL locked;
+    /* 0x4C */ BOOL sync;
+} SramControlBlock;
+
+extern SramControlBlock Scb_804B4DC0;
+extern BOOL fn_80044800(BOOL commit, u32 offset); // UnlockSram
+
+static inline void* LockSram(u32 offset) {
+    BOOL enabled = OSDisableInterrupts();
+
+    if (Scb_804B4DC0.locked) {
+        OSRestoreInterrupts(enabled);
+        return NULL;
+    }
+
+    Scb_804B4DC0.enabled = enabled;
+    Scb_804B4DC0.locked = TRUE;
+    return Scb_804B4DC0.sram + offset;
+}
 
 extern OSSramEx* __OSLockSramEx(void);
 extern BOOL __OSUnlockSramEx(BOOL commit);

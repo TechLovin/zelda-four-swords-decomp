@@ -60,6 +60,13 @@ struct UnkVirtual_8003CF84 {
     /* 0x00 */ UnkVirtual_8003CF84_VTable* vtbl;
 };
 
+#pragma cplusplus on
+class UnkClass_8003CF84 {
+public:
+    /* 0x08 */ virtual ~UnkClass_8003CF84();
+};
+#pragma cplusplus reset
+
 typedef struct UnkStruct_8003CE04 {
     /* 0x00 */ u8 unk_0x0[0x18];
     /* 0x18 */ void* unk_0x18[1]; /* length unknown */

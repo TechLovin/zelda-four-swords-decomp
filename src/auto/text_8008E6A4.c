@@ -121,6 +121,17 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
     return object;
 }
 
+extern u8 lbl_804994B0[];
+void* fn_8008EAEC(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_804994B0;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8008EC50(JUTProcBarTime* self) {
     self->mCost = 0;
     self->mMaxCost = 0;

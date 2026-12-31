@@ -1035,11 +1035,13 @@ void fn_80067C9C(void) {
     _ExitProcess();
 }
 
+#pragma auto_inline off /* __close_all, a separate file, calls it */
 void fn_80067D38(void* ptr) {
     __begin_critical_region(1);
     fn_80067DA8(get_malloc_pool(), ptr);
     __end_critical_region(1);
 }
+#pragma auto_inline reset
 
 void fn_80067DA8(__mem_pool_obj* pool, void* ptr) {
     u32 size;
@@ -1121,6 +1123,29 @@ int fn_800681EC(void) {
         file = file->next_file_struct;
     }
     return result;
+}
+
+void __close_all(void) {
+    FILE* file = &__files[0];
+    FILE* last;
+
+    __begin_critical_region(2);
+    while (file != NULL) {
+        if (file->file_mode.file_kind != 0) {
+            fn_8006A850(file);
+        }
+        last = file;
+        file = file->next_file_struct;
+        if (last->is_dynamically_allocated) {
+            fn_80067D38(last);
+        } else {
+            last->file_mode.file_kind = 3;
+            if (file != NULL && file->is_dynamically_allocated) {
+                last->next_file_struct = NULL;
+            }
+        }
+    }
+    __end_critical_region(2);
 }
 
 s32 fn_8006A258(s32 n) {
@@ -2406,21 +2431,33 @@ void SetExiInterruptMask(s32 chan, EXIControl* exi) {
 }
 
 /* EXIImmEx */
-BOOL fn_80071F64(s32 chan, void* buf, s32 len, u32 type) {
-    s32 xLen;
+s32 fn_80071F64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 EXIImm(s32, s32, s32, s32, M2C_UNK);
+    s32 EXISync(s32);
+    s32 var_r28;
+    s32 var_r29;
+    s32 var_r31;
 
-    while (len) {
-        xLen = (len < 4) ? len : 4;
-        if (!EXIImm(chan, buf, xLen, type, NULL)) {
-            return FALSE;
-        }
-        if (!EXISync(chan)) {
-            return FALSE;
-        }
-        buf = (u8*)buf + xLen;
-        len -= xLen;
+    var_r28 = arg1;
+    var_r29 = arg2;
+loop_9:
+    if (var_r29 == 0) {
+        return 1;
     }
-    return TRUE;
+    if (var_r29 < 4) {
+        var_r31 = var_r29;
+    } else {
+        var_r31 = 4;
+    }
+    if (EXIImm(arg0, var_r28, var_r31, arg3, 0) == 0) {
+        return 0;
+    }
+    if (EXISync(arg0) == 0) {
+        return 0;
+    }
+    var_r28 += var_r31;
+    var_r29 -= var_r31;
+    goto loop_9;
 }
 
 BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
@@ -2529,6 +2566,46 @@ BOOL fn_800727B4(s32 chan) {
     __OSMaskInterrupts(0x500000u >> (3 * chan));
     OSRestoreInterrupts(enabled);
     return TRUE;
+}
+
+void EXIIntrruptHandler(s16 interrupt, OSContext* context) {
+    s32 chan;
+    EXICallback callback;
+
+    chan = (interrupt - 9) / 3;
+    EXIClearInterrupts(chan, TRUE, FALSE, FALSE);
+    callback = Ecb_804B97D8[chan].exiCallback;
+    if (callback) {
+        OSContext exceptionContext;
+
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        callback(chan, context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+}
+
+void EXTIntrruptHandler(s16 interrupt, OSContext* context) {
+    s32 chan;
+    EXIControl* exi;
+    EXICallback callback;
+
+    chan = (interrupt - 11) / 3;
+    __OSMaskInterrupts(0x500000u >> (3 * chan));
+    exi = &Ecb_804B97D8[chan];
+    callback = exi->extCallback;
+    exi->state &= ~EXI_STATE_ATTACHED;
+    if (callback) {
+        OSContext exceptionContext;
+
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        exi->extCallback = NULL;
+        callback(chan, context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
 }
 
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
@@ -2651,6 +2728,29 @@ BOOL fn_80074260(BOOL enable) {
     __SIRegs[13] = reg;
     OSRestoreInterrupts(enabled);
     return rc;
+}
+
+BOOL fn_800742F8(OSInterruptHandler handler) {
+    BOOL enabled;
+    int i;
+
+    enabled = OSDisableInterrupts();
+    for (i = 0; i < 4; i++) {
+        if (lbl_804B9A38[i] == handler) {
+            OSRestoreInterrupts(enabled);
+            return TRUE;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_804B9A38[i] == 0) {
+            lbl_804B9A38[i] = handler;
+            fn_80074260(TRUE);
+            OSRestoreInterrupts(enabled);
+            return TRUE;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return FALSE;
 }
 
 #pragma dont_inline on

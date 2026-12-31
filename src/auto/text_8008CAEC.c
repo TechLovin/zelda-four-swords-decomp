@@ -548,6 +548,15 @@ void fn_8008DED8(s32 port) {
     }
 }
 
+void fn_8008DF30(s32 port, u8 stopHard) {
+    if (lbl_8053A938 & lbl_80499470[port]) {
+        u8 command = stopHard ? PAD_MOTOR_STOP_HARD : PAD_MOTOR_STOP;
+
+        fn_8004EA24(port, command);
+        lbl_8053A934[port] = FALSE;
+    }
+}
+
 void fn_8008E2B8(CRumble* self, s16 port) {
     self->mLength = 0;
     if (CRumble_isEnabled(lbl_80499470[port])) {

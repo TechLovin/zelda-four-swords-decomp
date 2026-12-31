@@ -47,7 +47,7 @@ UnkScene* fn_802D6A9C(void);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_80239B64(s32 index, const UnkRect* rect, s32 layer, s32 arg3, u8 arg4, u8 arg5);
 
-static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
+static inline void UnkRect_copy(UnkRect* __restrict dst, const UnkRect* src) {
     dst->left = src->left;
     dst->top = src->top;
     dst->right = src->right;
@@ -75,14 +75,13 @@ static inline BOOL isAwayFromPlayerHeight(UnkActor* actor, s32 player) {
     return __fabsf(actor->mPos.z - fn_8023E724(player)->z) > lbl_8053FC04;
 }
 
-u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
+#pragma cplusplus on
+extern "C" u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
     UnkActor* actor;
-    u8 targets = players;
     u8 mask;
-    s32 i;
     UnkRect rect;
 
-    if (targets == 0) {
+    if (players == 0) {
         return 0;
     }
     mask = 0;
@@ -101,9 +100,9 @@ u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
         rect.top += y;
         rect.right += x;
         rect.bottom += y;
-        for (i = 0; i < 4; i++) {
+        for (s32 i = 0; i < 4; i++) {
             if (isLayerUnk131DF(actor->mLayer) || !isAwayFromPlayerHeight(self->mActor, i)) {
-                if ((targets & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
+                if ((players & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
                     mask |= 1 << i;
                 }
             }
@@ -111,3 +110,4 @@ u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
     }
     return mask;
 }
+#pragma cplusplus reset

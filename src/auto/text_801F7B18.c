@@ -61,13 +61,12 @@ static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
 
 /* deactivates every actor but the players' ones and a few types */
 static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
-    s32 count = self->mCount;
     s32 i;
+    s32 count = self->mCount;
 
     for (i = 0; i < count; i++) {
-        if (UnkActorManager_getActor(self, i) != NULL && UnkActorManager_getActor(self, i)->unk_0x11C &&
-            UnkActorManager_getActor(self, i)->mType != 'TZOK') {
-            s32 id = UnkActorManager_getActor(self, i)->mId;
+        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mType != 'TZOK') {
+            s32 id = self->mActors[i]->mId;
 
             if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
                 id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
@@ -86,22 +85,25 @@ static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
     }
 }
 
-extern "C" void fn_801F7B18(UnkActorManager* self) {
+extern "C" void fn_801F7B18(void* arg) {
+    UnkActorManager* self = (UnkActorManager*)arg;
+    s32 i;
+    s32 id;
+    s32 count;
+
     fn_802D6A9C();
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         fn_802D39B8(fn_802D6A9C(), i, -1);
         if (fn_8023EBB8(i)) {
-            s32 id = fn_8023EF50(i);
-
+            id = fn_8023EF50(i);
             fn_802D39B8(fn_802D6A9C(), i, id);
         }
     }
 
-    s32 count = self->mCount;
-    for (s32 i = 0; i < count; i++) {
+    count = self->mCount;
+    for (i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mType != 'TZOK') {
-            s32 id = self->mActors[i]->mId;
-
+            id = self->mActors[i]->mId;
             if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
                 id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
                 UnkActor* actor = self->mActors[i];

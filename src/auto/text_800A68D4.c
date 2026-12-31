@@ -1381,6 +1381,10 @@ u16 fn_800AE6E8(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0xC);
 }
 
+J2DTevOrder* fn_800AE714(J2DTevBlock4* self, u32 index) {
+    return &self->mTevOrder[index];
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE768(J2DTevBlock4* __restrict self, u32 index, const J2DGXColor* __restrict color) {
     self->mTevKColor[index] = *color;

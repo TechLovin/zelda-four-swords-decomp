@@ -59,3 +59,22 @@ extern const f32 lbl_8053FE18; /* 0.0f */
 void fn_80221250(UnkActor* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80220680(UnkActor* self) {
+    switch (self->unk_0x248) {
+        case 2:
+            fn_80221250(self);
+            break;
+        case 4:
+        case 6:
+            self->unk_0x44 += lbl_8053EFB8;
+            break;
+        default:
+            self->velocity.x = lbl_8053FE18;
+            self->velocity.y = lbl_8053FE18;
+            self->unkVirtual_0x84();
+            break;
+    }
+}
+#pragma cplusplus reset

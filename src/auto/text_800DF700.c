@@ -576,6 +576,19 @@ extern "C" J3DTexCoord fn_800E0BBC(J3DMaterialFactory_v21* factory, s32 idx, s32
 }
 
 #pragma cplusplus on
+extern "C" J3DTexMtx* fn_800E0C1C(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DTexMtx* texMtx = 0;
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexMtxIdx[no] != 0xFFFF) {
+        texMtx = new J3DTexMtx(factory->mpTexMtxInfo[initData->mTexMtxIdx[no]]);
+    }
+    return texMtx;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" u8 fn_800E0CB4(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
@@ -757,6 +770,19 @@ void fn_800E1444(J3DShapeMtx* self, s32 slot, u16 index) {
     fn_800D3168(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
     fn_800D31E8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E1A7C(const J3DShapeMtxConcatView* self, s32 slot, u16 index) {
+    f32 mtx[3][4];
+
+    fn_800468F8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, lbl_80536C50.mModelDrawMtx[index], mtx);
+    if (lbl_8053AA20 != NULL) {
+        fn_800E149C(mtx);
+    }
+    fn_800D3168(mtx, slot * 3);
+    self->loadNrmMtx(slot, index, mtx);
+}
+#pragma cplusplus reset
 
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800E2784(JSUIosBase* self, s16 shouldDelete) {

@@ -292,9 +292,8 @@ inline JUTXfb::JUTXfb(void* heap, s32 bufferNum) {
     mSDrawingFlag = 99;
 
     const GXRenderModeObj* mode = lbl_8053A980->mRenderObj;
-    u16 efbHeight = mode->efbHeight;
-    u16 width = mode->fbWidth;
-    fn_80093198(this, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
+    fn_80093198(this, mode->fbWidth,
+                fn_8005C7E0(mode->efbHeight, fn_8005C870(mode->efbHeight, mode->xfbHeight)), heap, bufferNum);
 }
 #pragma cplusplus reset
 
@@ -412,11 +411,12 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
     return object;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name) {
     const ResNTABEntry* entry = self->mNameTable->mEntries;
     u16 keyCode = fn_8008EABC(self, name);
-    const ResNTAB* nameTable = self->mNameTable;
     u16 nameNum = self->mNameNum;
+    const ResNTAB* nameTable = self->mNameTable;
     u16 i;
 
     for (i = 0; i < nameNum; entry++, i++) {
@@ -426,7 +426,7 @@ s32 fn_8008E9F4(const JUTNameTab* self, const char* name) {
     }
     return -1;
 }
-
+#pragma use_lmw_stmw reset
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index) {
     if (index < self->mNameNum) {
         return ResNTAB_getName(self->mNameTable, index);
@@ -544,8 +544,40 @@ u16 fn_80091AE4(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xA);
 }
 
+void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* width) {
+    s32 code = fn_80091D0C(self, chr);
+    s32 i;
+
+    width->unk_0x0 = 0;
+    width->unk_0x1 = self->mInf1Ptr->width;
+    for (i = 0; i < self->mWid1BlockNum; i++) {
+        if (self->mpWidthBlocks[i]->startCode <= code && code <= self->mpWidthBlocks[i]->endCode) {
+            *width = self->mpWidthBlocks[i]->widths[code - self->mpWidthBlocks[i]->startCode];
+            break;
+        }
+    }
+}
+
+s32 fn_80091C38(const JUTResFont* self) {
+    if (self->mpGlyphBlocks != NULL && self->mpGlyphBlocks[0] != NULL) {
+        return self->mpGlyphBlocks[0]->cellWidth;
+    }
+    return self->vtable->getWidth(self);
+}
+
 u16 fn_80091C84(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xE);
+}
+
+s32 fn_80091C90(const JUTResFont* self) {
+    if (self->mpGlyphBlocks != NULL && self->mpGlyphBlocks[0] != NULL) {
+        return self->mpGlyphBlocks[0]->cellHeight;
+    }
+    return self->vtable->getHeight(self);
+}
+
+BOOL fn_80091CDC(const JUTResFont* self, s32 chr) {
+    return (*self->mIsLeadByte)(chr);
 }
 
 u16 fn_80091EB8(void *arg0) {

@@ -17,3 +17,7 @@ void fn_800BECE0(void) {
 
 }
 
+void fn_800BECFC(void) {
+
+}
+

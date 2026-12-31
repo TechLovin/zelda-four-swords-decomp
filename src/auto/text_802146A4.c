@@ -28,6 +28,10 @@ extern const f32 lbl_8053FBA4;
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
+static inline void UnkActor_createEffect(const UnkActor* actor, u16 id, s32 priority) {
+    fn_8013CC50(actor->mLayer, &actor->mPos, id, 0, priority, NULL, NULL, 1, lbl_8053FBA4);
+}
+
 void fn_802146A4(UnkState* self) {
     s32 priority = 0;
 

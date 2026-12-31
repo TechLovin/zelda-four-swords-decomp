@@ -1047,6 +1047,10 @@ J3DTevSwapModeTable* fn_800DE76C(J3DTevBlock2* block, u32 idx) {
     return &block->mTevSwapModeTable[idx];
 }
 
+void fn_800DE77C(J3DTevBlock2* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
+    block->mIndTevStage[idx].mInfo = stage->mInfo;
+}
+
 void fn_800DE82C(void) {
 
 }

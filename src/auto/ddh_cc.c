@@ -336,9 +336,12 @@ extern s32 fn_8006688C(CircleBuffer* cb, void* data, u32 size);       // CircleB
 extern void fn_80066994(CircleBuffer* cb, void* buffer, u32 size);    // CircleBufferInitialize
 extern s32 fn_800669E4(void* cb);                                     // CBGetBytesAvailableForRead
 extern void fn_800705E0(void* inputPendingPtr, void* callback);       // EXI2_Init
+extern void fn_800705E4(void);                                        // EXI2_EnableInterrupts
 extern s32 fn_800705E8(void);                                         // EXI2_Poll
 extern s32 fn_800705F0(void* data, u32 size);                         // EXI2_ReadN
 extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_WriteN
+extern void fn_80070600(void);                                        // EXI2_Reserve
+extern void fn_80070604(void);                                        // EXI2_Unreserve
 
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);

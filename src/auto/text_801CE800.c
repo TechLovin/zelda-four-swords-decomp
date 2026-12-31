@@ -48,9 +48,28 @@ static inline bool UnkActor_isBoxValid(const UnkActor& self) {
 void fn_801CCD34(const Vec2f* pos, Vec2f* center); /* center of the 16x16 tile at pos */
 u16 fn_802265FC(Vec2f* pos, s32 layer);
 
+static inline u8 UnkActor_isLanded(UnkActor* self, Vec2f* pos) {
+    u8 result = FALSE;
+
+    switch (fn_802265FC(pos, self->mLayer)) {
+        case 0:
+            if (self->mPos.z <= lbl_8053EFC4) {
+                result = TRUE;
+            }
+            break;
+        case 2:
+            break;
+        case 1:
+        default:
+            result = TRUE;
+            break;
+    }
+    return result;
+}
+
 #pragma cplusplus on
 extern "C" void fn_801CE800(UnkActor* self) {
-    if (self->unk_0x88 - self->unk_0x80 > lbl_8053EFC4 && self->unk_0x8C - self->unk_0x84 > lbl_8053EFC4) {
+    if (UnkActor_isBoxValid(*self)) {
         Vec2f pos;
         Vec2f center;
         bool landed = false;

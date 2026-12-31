@@ -33,6 +33,7 @@ struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
     JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }
     JSUPaneTree* getEndChild() const { return 0; }
     JSUPaneTree* getNextChild() const { return static_cast<JSUPaneTree*>(mNext); }
+    JSUPaneTree* getParent() const { return static_cast<JSUPaneTree*>(mList); }
 }; // size 0x1C
 
 /* JSUTreeIterator<J2DPane> */

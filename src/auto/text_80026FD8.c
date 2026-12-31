@@ -192,6 +192,18 @@ extern "C" void fn_80027418(JAIStreamMgr* self) {
         fn_80025784((JAIStream*)link->mObject);
     }
 }
+
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" void fn_80027458(JAIStreamMgr* self) {
+    for (JSUPtrLink* link = self->mStreamList.mHead; link != NULL; link = link->mNext) {
+        fn_80026874((JAIStream*)link->mObject, self->mParams, self->mActivity);
+    }
+}
+#pragma cplusplus reset
+#pragma cplusplus on
+
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma cplusplus on

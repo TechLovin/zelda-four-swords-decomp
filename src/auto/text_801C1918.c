@@ -95,3 +95,17 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801C1918(UnkActor_801C1918* self) {
+    UnkDrawParams params;
+    void* texture;
+
+    if (self->mState != 11) {
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = -2;
+        texture = self->mTexture;
+        if (self->unk_0x4 < 8) {
+            fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+        }
+    }
+}

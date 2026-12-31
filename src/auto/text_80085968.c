@@ -1398,15 +1398,21 @@ typedef struct JUTExternalFB {
 } JUTExternalFB; // size 0x14
 
 typedef struct JUTException {
-    /* 0x00 */ u8 unk_0x0[0x7C];
+    /* 0x00 */ void* vtable; /* JKRThread */
+    /* 0x04 */ u8 unk_0x4[0x28];
+    /* 0x2C */ struct OSThread* mThreadRecord;
+    /* 0x30 */ u8 unk_0x30[0x4C];
     /* 0x7C */ JUTExternalFB* mFrameMemory;
     /* 0x80 */ JUTDirectPrint* mDirectPrint;
-    /* 0x84 */ u8 unk_0x84[0xC];
+    /* 0x84 */ void* mGamePad;
+    /* 0x88 */ s32 mPadPort;
+    /* 0x8C */ s32 mPrintWaitTime0;
     /* 0x90 */ s32 mPrintWaitTime;
     /* 0x94 */ u32 mTraceSuppress;
-    /* 0x98 */ u8 unk_0x98[0x8];
+    /* 0x98 */ u32 unk_0x98;
+    /* 0x9C */ u32 mPrintFlags;
     /* 0xA0 */ u32* mStackPointer;
-} JUTException; /* the rest isn't known yet */
+} JUTException; // size 0xA4
 
 typedef s64 OSTime;
 

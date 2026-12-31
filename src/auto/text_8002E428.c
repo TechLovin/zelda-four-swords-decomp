@@ -54,6 +54,20 @@ JASBasicInst* fn_8002E428(JASBasicInst* self) {
     return self;
 }
 
+JASBasicInst* fn_8002E494(JASBasicInst* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804919A8;
+        fn_80066F08(self->mKeymap, (void*)fn_8002E74C);
+        if (self != NULL) {
+            self->vtable = lbl_804919BC;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8002E65C(JASBasicInst* self, u32 count, JKRHeap* heap) {
     void* block;
 

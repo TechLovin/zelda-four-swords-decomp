@@ -218,12 +218,14 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
-    u32 start = region.mAddr;
-    u32 end = start + region.mSize;
+    u32 size = region.mSize;
     bool found = false;
+    u32 start = region.mAddr;
+    u32 end = start + size;
+    JSUPtrLink* link;
     s32 result;
 
-    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+    for (link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
         if (intersectsRange(start, end, seq->mSeqData)) {
             fn_80025784(&seq->mSound);
@@ -253,6 +255,14 @@ extern "C" JAISeqMgr* fn_80024CF8(JAISeqMgr* self, u8 setInstance) {
     self->mActivity = 0;
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80025118(JAISeqMgr* self) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        fn_80025784((JAISound*)link->mObject);
+    }
+}
+#pragma cplusplus reset
 
 extern "C" void fn_80025158(JAISeqMgr* self) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != NULL; link = link->mNext) {

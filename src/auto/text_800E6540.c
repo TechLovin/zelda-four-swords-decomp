@@ -390,6 +390,7 @@ typedef struct JPAEmitterWorkData {
     /* 0x1FC */ f32 mScaleAnm;
     /* 0x200 */ u8 unk_0x200[0x14];
     /* 0x214 */ s16 mClrKeyFrame;
+    /* 0x216 */ u8 mDrawCount;
 } JPAEmitterWorkData;
 
 typedef void (*JPACalcVolumeFunc)(JPAEmitterWorkData* work);

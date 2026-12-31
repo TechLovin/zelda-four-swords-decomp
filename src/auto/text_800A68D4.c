@@ -36,13 +36,38 @@ typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
 } J2DIndTevStage;
 
-typedef struct J2DTevBlockVtbl {
-    /* 0x00 */ void* unk_0x00[31];
-    /* 0x7C */ u8 (*insertTexture)(J2DTevBlock16* self, u32 index, const ResTIMG* img, JUTPalette* palette);
-} J2DTevBlockVtbl;
-
 struct J2DTevBlock16 {
-    /* 0x000 */ J2DTevBlockVtbl* vtbl;
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual void unk_0x0C();
+    /* 0x10 */ virtual void unk_0x10();
+    /* 0x14 */ virtual void unk_0x14();
+    /* 0x18 */ virtual void unk_0x18();
+    /* 0x1C */ virtual void unk_0x1C();
+    /* 0x20 */ virtual void unk_0x20();
+    /* 0x24 */ virtual void unk_0x24();
+    /* 0x28 */ virtual void unk_0x28();
+    /* 0x2C */ virtual void unk_0x2C();
+    /* 0x30 */ virtual void unk_0x30();
+    /* 0x34 */ virtual void unk_0x34();
+    /* 0x38 */ virtual void unk_0x38();
+    /* 0x3C */ virtual void unk_0x3C();
+    /* 0x40 */ virtual void unk_0x40();
+    /* 0x44 */ virtual void unk_0x44();
+    /* 0x48 */ virtual void unk_0x48();
+    /* 0x4C */ virtual void unk_0x4C();
+    /* 0x50 */ virtual void unk_0x50();
+    /* 0x54 */ virtual void unk_0x54();
+    /* 0x58 */ virtual void unk_0x58();
+    /* 0x5C */ virtual void unk_0x5C();
+    /* 0x60 */ virtual void unk_0x60();
+    /* 0x64 */ virtual void unk_0x64();
+    /* 0x68 */ virtual void unk_0x68();
+    /* 0x6C */ virtual void unk_0x6C();
+    /* 0x70 */ virtual void unk_0x70();
+    /* 0x74 */ virtual void unk_0x74();
+    /* 0x78 */ virtual void unk_0x78();
+    /* 0x7C */ virtual bool insertTexture(u32 index, const ResTIMG* img, JUTPalette* palette);
+
     /* 0x004 */ u16 mTexNo[8];
     /* 0x014 */ u16 mFontNo;
     /* 0x016 */ J2DTevOrder mTevOrder[16];

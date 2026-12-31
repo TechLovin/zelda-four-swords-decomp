@@ -42,5 +42,19 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline f32 maxf(f32 a, f32 b) {
-    return __fsel(a - b, a, b);
+    return __fsels(a - b, a, b);
+}
+
+void fn_801CE010(UnkActor* self, Vec3f* result) {
+    s32 layer = self->mLayer;
+    UnkScene* scene = fn_802D6A9C();
+    const UnkBox* box;
+
+    if (layer < 8) {
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
+    }
+    Vec3f_set(result, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053EFC4);
+    result->y = maxf(lbl_8053EFC8 + box->top, result->y);
 }

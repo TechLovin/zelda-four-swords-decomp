@@ -68,6 +68,28 @@ static inline void Vec3f_Scale(Vec3f* v, f32 scale) {
     __psq_st(&v->z, __ps_muls0(z, scale), 0, 1, 0);
 }
 
+static inline f32 Vec3f_LengthSq(const Vec3f* v) {
+    __vec2x32float__ xy = __psq_l(&v->x, 0, 0, 0);
+    f32 z = v->z;
+
+    xy = __ps_mul(xy, xy);
+    return __ps_sum0(__ps_madd(z, z, xy), xy, xy);
+}
+
+static inline void Vec3f_Normalize(Vec3f* v) {
+    f32 lengthSq = Vec3f_LengthSq(v);
+
+    if (!(lengthSq <= lbl_8053FB08 * lbl_80539D44[0])) {
+        Vec3f_Scale(v, invSqrt(lengthSq));
+    }
+}
+
+static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 BOOL fn_80211000(UnkActor* self, const Vec3f* pos) {
     BOOL result = FALSE;
 

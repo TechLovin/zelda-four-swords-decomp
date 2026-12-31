@@ -11,3 +11,4 @@ void fn_800DF6DC(void) {
     lbl_8053A9F8 = lbl_80539E10 + lbl_80539E18;
     lbl_8053A9FC = lbl_80539E10 + lbl_80539E14 + lbl_80539E18;
 }
+__declspec(section ".ctors") extern void (*const fn_800DF6DC_reference)(void) = fn_800DF6DC;

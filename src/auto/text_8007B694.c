@@ -634,6 +634,15 @@ JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
     return NULL;
 }
 
+JKRArchive* fn_8007C95C(const char* path, s32 mountMode, JKRHeap* heap, s32 mountDirection) {
+    s32 entryNum = fn_8004810C(path);
+
+    if (entryNum < 0) {
+        return NULL;
+    }
+    return fn_8007C9C0(entryNum, mountMode, heap, mountDirection);
+}
+
 void fn_8007D018(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
         SDIFileEntry* fileEntry = self->mFiles;

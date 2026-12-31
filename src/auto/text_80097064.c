@@ -900,7 +900,8 @@ public:
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
     /* 0x158 */ u8 unk_0x158[0x8];
     /* 0x160 */ J2DMaterial* mContentsMaterial;
-    /* 0x164 */ u8 unk_0x164[0x4];
+    /* 0x164 */ u8 unk_0x164[0x2];
+    /* 0x166 */ u16 mAnmVisibilityIndex;
     /* 0x168 */ u16 mVtxColorIndex[4];
     /* 0x170 */ u8 unk_0x170; // bit per material allocated by the window itself, 0x10 for the contents
     /* 0x171 */ u8 unk_0x171[0x3];

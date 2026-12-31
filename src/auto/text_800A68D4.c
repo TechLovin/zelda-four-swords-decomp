@@ -158,6 +158,12 @@ J2DIndTevStage* fn_800AE364(J2DTevBlock16* self, u32 index) {
     return &self->mIndTevStage[index];
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800AE378(J2DTevBlock16* self, u32 index, const ResTIMG* img) {
+    return self->insertTexture(index, img, 0);
+}
+#pragma cplusplus reset
+
 JUTTexture* fn_800AE3A8(J2DTevBlock16* self, u32 index) {
     if (index >= 8) {
         return NULL;

@@ -25,7 +25,11 @@ typedef struct JASTrackTable {
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];
     /* 0x05C */ JASTrackPort mPort;
-    /* 0x080 */ u8 unk_0x080[0x158];
+    /* 0x080 */ u8 unk_0x080[0xF0];
+    /* 0x170 */ struct TChannelMgr* mChannelMgrs[4];
+    /* 0x180 */ u8 unk_0x180[0x50]; /* the first TChannelMgr, inferred from its size */
+    /* 0x1D0 */ u32 mChannelMgrCount;
+    /* 0x1D4 */ u8 unk_0x1D4[4];
     /* 0x1D8 */ f32 unk_0x1D8;
     /* 0x1DC */ f32 unk_0x1DC;
     /* 0x1E0 */ u8 unk_0x1E0[0x14];

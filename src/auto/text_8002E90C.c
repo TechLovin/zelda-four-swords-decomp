@@ -176,33 +176,65 @@ extern "C" void fn_8002EB40(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
     self->mWaveTableSize = count;
 }
 #pragma cplusplus reset
-void fn_8002EFF4(JASWaveGroup* self) {
-    JASBasicWaveBank* bank = self->mBank;
-    JASMutexLock lock;
-    u32 i;
 
-    JASMutexLock_ct(&lock, &bank->mMutex);
-    for (i = 0; i < self->unk_0x7C; i++) {
+#pragma cplusplus on
+/* JSystem's scoped lock. */
+class JASCriticalSection {
+public:
+    JASCriticalSection(OSMutex* mutex) {
+        mMutex = mutex;
+        fn_80043568(mMutex);
+    }
+    ~JASCriticalSection() { fn_80043644(mMutex); }
+
+private:
+    /* 0x00 */ OSMutex* mMutex;
+};
+
+extern "C" void fn_8002EF54(JASWaveGroup* self) {
+    JASBasicWaveBank* bank = self->mBank;
+    JASCriticalSection lock(&bank->mMutex);
+
+    for (u32 i = 0; i < self->unk_0x7C; i++) {
+        u32 waveID = fn_8002F0DC(self, i);
+        JASWaveHandle* handle = &self->unk_0x78[i];
+        JASWaveHandle** table = bank->mWaveTable;
+
+        handle->mPrev = 0;
+        handle->mNext = table[waveID];
+        if (table[waveID] != 0) {
+            table[waveID]->mPrev = handle;
+        }
+        table[waveID] = handle;
+    }
+}
+
+extern "C" void fn_8002EFF4(JASWaveGroup* self) {
+    JASBasicWaveBank* bank = self->mBank;
+    JASCriticalSection lock(&bank->mMutex);
+
+    for (u32 i = 0; i < self->unk_0x7C; i++) {
         u32 waveID = fn_8002F0DC(self, i);
         JASWaveHandle** table = bank->mWaveTable;
-        JASWaveHandle* handle;
+        JASWaveHandle* target = &self->unk_0x78[i];
 
-        for (handle = table[waveID]; handle != NULL; handle = handle->mNext) {
-            if (handle == &self->unk_0x78[i]) {
-                if (handle->mPrev == NULL) {
+        for (JASWaveHandle* handle = table[waveID]; handle != 0; handle = handle->mNext) {
+            if (handle == target) {
+                if (handle->mPrev == 0) {
                     table[waveID] = handle->mNext;
                 } else {
                     handle->mPrev->mNext = handle->mNext;
                 }
-                if (handle->mNext != NULL) {
+                if (handle->mNext != 0) {
                     handle->mNext->mPrev = handle->mPrev;
                 }
                 break;
             }
         }
     }
-    JASMutexLock_dt(&lock);
 }
+#pragma cplusplus reset
+
 
 u32 fn_8002F0DC(JASWaveGroup* self, s32 index) {
     return self->unk_0x78[index].unk_0x30;

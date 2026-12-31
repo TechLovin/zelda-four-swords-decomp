@@ -39,3 +39,22 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+void* fn_801F856C(void);
+void* fn_801F666C(void* manager, s32 id);
+UnkScene* fn_802D6A9C(void);
+f32 fn_801080B8(UnkTarget_802828A8* self);
+void fn_802828A8(UnkActor* self) {
+    s32 layer;
+    UnkTarget_802828A8* target = fn_801F666C(fn_801F856C(), self->unk_0xD8C);
+
+    if (target != NULL) {
+        layer = self->mLayer;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+            Vec3f_set(&self->unk_0x374, lbl_80540360, -fn_801080B8(target), lbl_80540360);
+        } else {
+            Vec3f_set(&self->unk_0x374, lbl_80540360, lbl_80540360, fn_801080B8(target));
+        }
+    }
+    self->unk_0xD8C = -1;
+    self->unk_0xD90 = 0;
+}

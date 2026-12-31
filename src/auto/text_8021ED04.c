@@ -33,3 +33,25 @@ void* dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
 UnkStruct_804CE640* fn_8021F064(void); /* returns the single instance */
 void fn_8021F1F0(UnkStruct_804CE640* self, s32 value); /* removes value from its list */
+
+UnkClass_8021ED04* fn_8021ED04(UnkClass_8021ED04* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A6708;
+        fn_801EE434(self->unk_0x2D0);
+        fn_801EE434(self->unk_0x2D4);
+        if (self->unk_0x230 & 0x4000) {
+            fn_8021F1F0(fn_8021F064(), self->unk_0x198);
+        }
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

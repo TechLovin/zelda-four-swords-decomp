@@ -873,6 +873,7 @@ typedef struct GXVtxAttrFmtList {
 } GXVtxAttrFmtList; // size 0x10
 
 #define GX_VA_POS 9
+#define GX_VA_NRM 10
 #define GX_VA_TEX7 20
 #define GX_VA_NBT 25
 #define GX_VA_NULL 0xFF

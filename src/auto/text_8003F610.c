@@ -1401,6 +1401,8 @@ extern s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset
 extern void fn_80057F04(s32 chan, s32 result);                // WriteCallback
 extern s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback); // CARDMountAsync
 extern s32 fn_800551C4(CARDControl* card);                    // VerifyID
+extern s32 fn_800561FC(s32 chan);                             // DoMount
+extern void fn_8005692C(s32 chan, s32 result);                // DoUnmount
 extern s32 fn_80055448(CARDControl* card, s32* outCurrent);   // VerifyDir
 extern s32 fn_80055688(CARDControl* card, s32* outCurrent);   // VerifyFAT
 extern s32 fn_80055998(s32 chan, s32* xferBytes, CARDCallback callback); // CARDCheckExAsync

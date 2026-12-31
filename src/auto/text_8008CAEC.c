@@ -158,13 +158,23 @@ extern "C" int fn_8008CF28(const JUTFont* self) {
 }
 #pragma cplusplus reset
 
-static inline void JUTGamePad_assignPort(JUTGamePad* self, s32 port) {
-    self->mPortNum = port;
-    if (self->mPortNum >= 0) {
-        lbl_8053A924[port]++;
+#pragma cplusplus on
+struct JUTGamePadPort {
+    void assignPort(s32 port) {
+        mPad.mPortNum = port;
+        if (mPad.mPortNum >= 0) {
+            lbl_8053A924[port]++;
+        }
+        fn_8008D0D4(&mPad);
     }
-    fn_8008D0D4(self);
+
+    JUTGamePad mPad;
+};
+
+static inline void JUTGamePad_assignPort(JUTGamePad* self, s32 port) {
+    ((JUTGamePadPort*)self)->assignPort(port);
 }
+#pragma cplusplus reset
 
 /* JUTGamePad::JUTGamePad */
 JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
@@ -176,11 +186,7 @@ JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
     fn_8008DE64(&self->mRumble, self);
     fn_80086E2C(&self->mLink, self);
     self->mResetHeld = FALSE;
-    self->mPortNum = port;
-    if (self->mPortNum >= 0) {
-        lbl_8053A924[port]++;
-    }
-    fn_8008D0D4(self);
+    JUTGamePad_assignPort(self, port);
     fn_80086F58(&lbl_8052E8A0, &self->mLink);
     fn_8008D538(self);
     self->mPadRecord = NULL;

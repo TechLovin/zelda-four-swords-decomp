@@ -14,3 +14,15 @@ typedef struct UnkStruct_801186B0 {
 
 void* fn_801F856C(void);
 s32 fn_801F68E0(void* self);
+
+BOOL fn_801186B0(UnkStruct_801186B0* self, s32 arg1) {
+    if (fn_801F68E0(fn_801F856C()) != 0) {
+        self->unk_0x0 = 1;
+        self->unk_0x1 = 0;
+        self->unk_0x2 = 0;
+        self->unk_0x4 = arg1;
+        self->unk_0x8 = 0;
+        return TRUE;
+    }
+    return FALSE;
+}

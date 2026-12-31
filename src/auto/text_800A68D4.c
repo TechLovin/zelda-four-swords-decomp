@@ -80,7 +80,6 @@ typedef struct J2DTevSwapModeTable {
     /* 0x0 */ u8 mIndex;
 } J2DTevSwapModeTable;
 
-#define J2D_IND_TEV_STAGE_INFO
 typedef struct J2DIndTevStageInfo {
     /* 0x0 */ u8 mIndStage;
     /* 0x1 */ u8 mIndFormat;

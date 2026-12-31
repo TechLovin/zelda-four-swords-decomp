@@ -66,6 +66,64 @@ s32 fn_80039130(void* list) {
     return 0;
 }
 
+#pragma cplusplus on
+/* JSystem's JGadget::TNodeLinkList */
+struct TNodeLinkList {
+    struct iterator {
+        iterator(TLinkListNode* node) { mNode = node; }
+
+        /* 0x0 */ TLinkListNode* mNode;
+    };
+
+    iterator end() {
+        iterator iter(&mEnd);
+        return iter;
+    }
+
+    /* 0x0 */ u32 mCount;
+    /* 0x4 */ TLinkListNode mEnd;
+};
+
+extern "C" u8 fn_8002C420(s32 (*callback)(void*), void* arg);
+extern "C" s32 fn_80039130(void* list);
+extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* list, TNodeLinkList::iterator pos, TLinkListNode* node);
+
+/* JSystem's JGadget::TLinkList<JASTrack, -0x248>; not a template, those are instantiated after the cplusplus reset */
+struct TTrackLinkList : public TNodeLinkList {
+    struct iterator : public TNodeLinkList::iterator {
+        explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
+    };
+
+    static TLinkListNode* Element_toNode(JASTrack* element) { return &element->mNode; }
+
+    iterator end() {
+        TNodeLinkList::iterator iter = TNodeLinkList::end();
+        return iterator(iter);
+    }
+
+    iterator Insert(iterator pos, JASTrack* element) {
+        return iterator(fn_80087950(this, pos, Element_toNode(element)));
+    }
+
+    void Push_back(JASTrack* element) { Insert(end(), element); }
+};
+
+/* JSystem's JASTrack::TList */
+struct TTrackList : public TTrackLinkList {
+    /* 0xC */ u8 mCallbackRegistered;
+};
+
+extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
+    if (!list->mCallbackRegistered) {
+        if (!fn_8002C420(fn_80039130, list)) {
+            return;
+        }
+        list->mCallbackRegistered = true;
+    }
+    list->Push_back(track);
+}
+#pragma cplusplus reset
+
 void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     s32 i;
 

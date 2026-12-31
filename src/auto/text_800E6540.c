@@ -171,7 +171,12 @@ typedef struct JPABaseShapeData {
     /* 0x08 */ u32 mFlags; // 0x400000: children are drawn before their parents, 0x1000000: texture coordinate animation
     /* 0x0C */ s16 mPrmClrAnmOffset;
     /* 0x0E */ s16 mEnvClrAnmOffset;
-    /* 0x10 */ u8 unk_0x10[0xE];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ u16 mBlendModeCfg; // type: 2 bits, source: 4, destination: 4, logic op: 4
+    /* 0x1A */ u8 mAlphaCompareCfg; // compare 0: 3 bits, op: 2, compare 1: 3
+    /* 0x1B */ u8 mAlphaRef0;
+    /* 0x1C */ u8 mAlphaRef1;
+    /* 0x1D */ u8 mZModeCfg; // enable: 1 bit, compare: 3, update: 1, compare before texturing: 1
     /* 0x1E */ u8 mTexFlags; // 0x1: texture index animation
     /* 0x1F */ u8 mTexAnmNum;
     /* 0x20 */ u8 mTexIdx;
@@ -1550,8 +1555,9 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
             g = keys[key].mColor.g;
             b = keys[key].mColor.b;
             a = keys[key].mColor.a;
-            colors[i] = keys[key].mColor;
             key++;
+            GXColor_set(&colors[i], keys[key - 1].mColor.r, keys[key - 1].mColor.g, keys[key - 1].mColor.b,
+                        keys[key - 1].mColor.a);
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
                 rStep = rate * (keys[key].mColor.r - r);

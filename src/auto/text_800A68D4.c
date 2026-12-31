@@ -2215,7 +2215,6 @@ extern "C" J2DColorChan* fn_800AF0A4(J2DColorChan* self) {
     return self;
 }
 
-#pragma auto_inline off /* ~J2DTexGenBlock is in a separate file */
 /* J2DMaterial::~J2DMaterial() */
 extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
     if (self != NULL) {

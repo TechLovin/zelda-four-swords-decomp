@@ -80,17 +80,7 @@ extern JASLfo lbl_8052E318;        // JASLfo::sFreeRunLfo
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 extern const f32 lbl_8053B138;     // 0.0f
 extern const f32 lbl_8053B13C;     // 1.0f
-extern const f32 lbl_8053B140;
-extern const f32 lbl_8053B144;
-extern const f32 lbl_8053B148;
-
-/* sine of a phase in turns (0.0f - 1.0f) */
-static inline f32 JASLfo_sin(f32 phase) {
-    if (phase < 0.0f) {
-        return -lbl_8052EBC0[(s32)(-2048.0f * phase) & 0x7FF].sin;
-    }
-    return lbl_8052EBC0[(s32)(2048.0f * phase) & 0x7FF].sin;
-}
+extern const f32 lbl_8053B148;     // 1.0f / 72.0f
 
 typedef void (*DSPCallback)(void);
 
@@ -510,13 +500,20 @@ void fn_8002D604(JASLfo* self) {
 }
 
 f32 fn_8002D634(JASLfo* self) {
+    f32 value;
+
     if (self->mDelayCounter != 0) {
         return 0.0f;
     }
     if (0.0f == self->mDepth) {
         return 0.0f;
     }
-    return self->mDepth * JASLfo_sin(self->mPhase);
+    if (self->mPhase < 0.0f) {
+        value = -lbl_8052EBC0[(s32)(-2048.0f * self->mPhase) & 0x7FF].sin;
+    } else {
+        value = lbl_8052EBC0[(s32)(2048.0f * self->mPhase) & 0x7FF].sin;
+    }
+    return self->mDepth * value;
 }
 
 void fn_8002D6C8(JASLfo* self, f32 delta) {

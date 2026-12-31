@@ -50,10 +50,10 @@ static inline BOOL isNewRecord(UnkStruct_80215BCC* self, s32 index) {
         if (best8 == 0 && best9 == 0) {
             result = TRUE;
         } else {
-            s8 value8 = self->entries[index].status.unk_0x8;
-            s8 value9 = self->entries[index].status.unk_0x9;
+            u8 value8 = self->entries[index].status.unk_0x8;
+            u8 value9 = self->entries[index].status.unk_0x9;
 
-            if ((u8)value8 < best8 || ((u8)value8 == best8 && (u8)value9 < best9)) {
+            if (value8 < best8 || (value8 == best8 && value9 < best9)) {
                 result = TRUE;
             }
         }
@@ -62,19 +62,5 @@ static inline BOOL isNewRecord(UnkStruct_80215BCC* self, s32 index) {
 }
 
 BOOL fn_80215C6C(UnkStruct_80215BCC* self, s32 index) {
-    u8 best8;
-    u8 best9;
-    BOOL result = FALSE;
-
-    if (self->entries[index].status.unk_0x0 && !fn_801ED7B0(&self->entries[index].status)) {
-        best8 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65;
-        best9 = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64;
-
-        if (best8 == 0 && best9 == 0) {
-            result = TRUE;
-        } else if (isLess(self->entries[index].status.unk_0x8, self->entries[index].status.unk_0x9, best8, best9)) {
-            result = TRUE;
-        }
-    }
-    return result;
+    return isNewRecord(self, index);
 }

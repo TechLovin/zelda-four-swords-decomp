@@ -179,17 +179,17 @@ typedef struct JKRAramStreamCommand {
     /* 0x00 */ s32 mType; /* 1: read, 2: write */
 } JKRAramStreamCommand;
 
-typedef struct JSURandomInputStream JSURandomInputStream;
-
-typedef struct JSURandomInputStreamVtbl {
-    /* 0x00 */ u8 unk_0x0[0x18];
-    /* 0x18 */ s32 (*getLength)(JSURandomInputStream* self);
-    /* 0x1C */ s32 (*getPosition)(JSURandomInputStream* self);
-} JSURandomInputStreamVtbl;
-
-struct JSURandomInputStream {
-    /* 0x00 */ JSURandomInputStreamVtbl* vtbl;
+#pragma cplusplus on
+class JSURandomInputStream {
+public:
+    /* 0x08 */ virtual ~JSURandomInputStream();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 count);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 size);
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
 };
+#pragma cplusplus reset
 
 extern OSMessage lbl_80498C20[4];     // JKRAramStream::sMessageBuffer
 extern OSMessageQueue lbl_80498C30;   // JKRAramStream::sMessageQueue

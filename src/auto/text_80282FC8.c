@@ -10,3 +10,9 @@ typedef struct UnkStruct_80282FC8 {
     /* 0x430 */ s32 unk_0x430;
 } UnkStruct_80282FC8;
 
+void fn_80282FC8(UnkStruct_80282FC8* self) {
+    self->unk_0x42C = 0;
+    self->unk_0x430 = 0;
+    self->unk_0x42D = 0;
+    self->unk_0x400 = 0;
+}

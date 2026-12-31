@@ -190,6 +190,28 @@ extern u8 lbl_8053A951;            /* C3ButtonReset::sResetOccurred */
 extern s32 lbl_8053A954;           /* C3ButtonReset::sResetOccurredPort */
 extern const f32 lbl_8053B8A0;     /* 0.0f */
 
+/* Dolphin SDK */
+typedef struct PADStatus {
+    /* 0x0 */ u16 button;
+    /* 0x2 */ s8 stickX;
+    /* 0x3 */ s8 stickY;
+    /* 0x4 */ s8 substickX;
+    /* 0x5 */ s8 substickY;
+    /* 0x6 */ u8 triggerLeft;
+    /* 0x7 */ u8 triggerRight;
+    /* 0x8 */ u8 analogA;
+    /* 0x9 */ u8 analogB;
+    /* 0xA */ s8 err;
+} PADStatus; // size 0xC
+
+extern PADStatus lbl_8052EA28[4]; /* JUTGamePad::mPadStatus */
+extern CButton lbl_8052EA58[4];   /* JUTGamePad::mPadButton */
+extern f32 lbl_80539DA0;          /* JUTGamePad::CStick::sPressPoint */
+extern f32 lbl_80539DA4;          /* JUTGamePad::CStick::sReleasePoint */
+extern s64 lbl_8053A948;          /* C3ButtonReset::sThreshold */
+
+void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate); /* JUTGamePad::CButton::setRepeat */
+
 BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */

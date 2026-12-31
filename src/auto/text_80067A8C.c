@@ -472,6 +472,10 @@ s32 fn_80076C94(s32 chan);           /* __GBASync */
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
 void fn_8007689C(s32 chan);          /* ReadProc */
 void fn_800769FC(s32 chan);          /* WriteProc */
+s32 fn_80076A2C(s32 chan, u8* src, u8* status, GBACallback callback); /* GBAWriteAsync */
+s32 fn_80075990(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 length, u8* status,
+                GBACallback callback); /* GBAJoyBootAsync */
+void fn_800767D4(s32 chan, s32 ret);   /* last callback of the joy boot */
 
 /* body of fn_800768FC (GBAReadAsync) */
 static inline s32 GBAReadAsync(s32 chan, u8* dst, u8* status, GBACallback callback) {
@@ -2370,6 +2374,15 @@ extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index) {
 extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index) {
     return TSequenceProcessor_getEntry_code(self, ((const u32*)self->mJumpTarget)[index]);
 }
+
+#pragma cplusplus on
+extern "C" TProcessor* fn_80078884(TProcessor* self, void* reference) {
+    TProcessor_construct(self, reference);
+    *(u8**)self = lbl_80498A10;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

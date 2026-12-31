@@ -35,7 +35,22 @@ JKRDvdFile* fn_8007E7E0(JKRDvdFile* self);                                      
 JKRDvdFile* fn_8007E904(JKRDvdFile* self, s16 shouldDelete);                          // JKRDvdFile::~JKRDvdFile
 u8 fn_8007EA0C(JKRDvdFile* self, const char* path);                                   // JKRDvdFile::open
 
-// JKRDvdRipper::loadToMainRAM, from a path and from an open file
+u8 fn_8007EA84(JKRDvdFile* self, s32 entryNum); // JKRDvdFile::open
+
+#pragma cplusplus on
+/* A JKRDvdFile on the stack: constructed here, closed and destroyed when it goes out of scope. */
+class JKRLocalDvdFile {
+public:
+    JKRLocalDvdFile() { fn_8007E7E0(&mFile); }
+    ~JKRLocalDvdFile() { fn_8007E904(&mFile, -1); }
+
+    /* 0x00 */ JKRDvdFile mFile;
+};
+#pragma cplusplus reset
+
+// JKRDvdRipper::loadToMainRAM, from a path, from an entry number and from an open file
+void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize);
 void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
                   u32 offset, s32* compression, u32* returnSize);
 void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
@@ -45,16 +60,17 @@ u8* fn_800811D4(void); // firstSrcData
 void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
                   u32 offset, s32* compression, u32* returnSize) {
     JKRDvdFile file;
-    void* result;
 
     fn_8007E7E0(&file);
     if (!fn_8007EA0C(&file, path)) {
         fn_8007E904(&file, -1);
         return NULL;
+    } else {
+        void* result =
+            fn_800808DC(&file, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression, returnSize);
+        fn_8007E904(&file, -1);
+        return result;
     }
-    result = fn_800808DC(&file, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression, returnSize);
-    fn_8007E904(&file, -1);
-    return result;
 }
 
 u8* fn_800811D4(void) {

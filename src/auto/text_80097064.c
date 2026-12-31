@@ -289,6 +289,55 @@ public:
     /* 0x94 */ virtual void draw(const TBox2& box);
 };
 
+struct ResTIMG {
+    /* 0x00 */ u8 format;
+    /* 0x01 */ u8 alphaEnabled;
+    /* 0x02 */ u16 width;
+    /* 0x04 */ u16 height;
+};
+
+class JUTPalette;
+
+class JUTTexture {
+public:
+    s32 getWidth() const { return mTexInfo->width; }
+    s32 getHeight() const { return mTexInfo->height; }
+
+    /* 0x00 */ u8 unk_0x00[0x20];
+    /* 0x20 */ const ResTIMG* mTexInfo;
+};
+
+/* Slot and member names follow JSystem where the use is clear */
+class J2DPicture : public J2DDrawPane {
+public:
+    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+    /* 0xA8 */ virtual void unkVirtual_0xA8();
+    /* 0xAC */ virtual void unkVirtual_0xAC();
+    /* 0xB0 */ virtual void unkVirtual_0xB0();
+    /* 0xB4 */ virtual void unkVirtual_0xB4();
+    /* 0xB8 */ virtual void unkVirtual_0xB8();
+    /* 0xBC */ virtual void unkVirtual_0xBC();
+    /* 0xC0 */ virtual void unkVirtual_0xC0();
+    /* 0xC4 */ virtual bool insert(const ResTIMG* img, u8 index, f32 blend);
+    /* 0xC8 */ virtual bool insert(const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend);
+    /* 0xCC */ virtual void unkVirtual_0xCC();
+    /* 0xD0 */ virtual void unkVirtual_0xD0();
+    /* 0xD4 */ virtual void unkVirtual_0xD4();
+    /* 0xD8 */ virtual bool remove(u8 index);
+    /* 0xDC */ virtual void unkVirtual_0xDC();
+    /* 0xE0 */ virtual void unkVirtual_0xE0();
+    /* 0xE4 */ virtual void unkVirtual_0xE4();
+    /* 0xE8 */ virtual void unkVirtual_0xE8();
+    /* 0xEC */ virtual void draw(f32 x, f32 y, f32 width, f32 height, bool mirrorX, bool mirrorY, bool rotate90);
+
+    /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
+    /* 0x100 */ JUTTexture* mTexture[4];
+    /* 0x110 */ u8 mTextureNum;
+};
+
 /* Slot and member names follow JSystem where the use is clear */
 class J2DTevBlock {
 public:

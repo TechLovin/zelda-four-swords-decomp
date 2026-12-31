@@ -26,3 +26,13 @@ typedef struct UnkActor {
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter);
 
+void fn_802708E8(UnkActor* self) {
+    self->unk_0xD2D = 1;
+    self->unk_0xD30 = 0;
+    self->unk_0xCFC = 0;
+    if (self->unk_0x1308 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x1308);
+        self->unk_0x1308 = NULL;
+    }
+}

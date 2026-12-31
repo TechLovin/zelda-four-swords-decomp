@@ -81,10 +81,15 @@ typedef struct J3DJointBlock {
     /* 0x14 */ void* mpNameTable;
 } J3DJointBlock;
 
+#pragma cplusplus on
+struct J3DMaterial;
+#pragma cplusplus reset
+
 typedef struct J3DJoint {
     /* 0x00 */ u8 unk_0x00[0x16];
     /* 0x16 */ u8 mKind;
-    /* 0x17 */ u8 unk_0x17[0x45];
+    /* 0x17 */ u8 unk_0x17[0x41];
+    /* 0x58 */ struct J3DMaterial* mMesh;
 } J3DJoint; /* size = 0x5C */
 
 static inline u8 J3DJoint_getMtxType(const J3DJoint* self) {
@@ -1082,12 +1087,12 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma cplusplus reset
 
 #pragma push
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-void fn_800E4570(J3DMtxBuffer* self) {
-    u16 i;
+extern "C" void fn_800E4570(J3DMtxBuffer* self) {
     u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
 
-    for (i = 0; i < drawMtxNum; i++) {
+    for (u16 i = 0; i < drawMtxNum; i++) {
         J3DJointTree* jointTree = self->mJointTree;
 
         if (jointTree->mDrawMtxData.mDrawMtxFlag[i] == 0) {
@@ -1095,10 +1100,9 @@ void fn_800E4570(J3DMtxBuffer* self) {
 
             if (mtxType == 1) {
                 Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
-                Mtx33* nrmMtx;
-
                 fn_800BB7E8(*drawMtx);
-                nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
+
+                Mtx33* nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
                 (*nrmMtx)[0][0] = 1.0f / (*drawMtx)[0][0];
                 (*nrmMtx)[0][1] = 0.0f;
                 (*nrmMtx)[0][2] = 0.0f;

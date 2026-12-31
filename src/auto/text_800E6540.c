@@ -545,6 +545,10 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     return NULL;
 }
 
+s32 fn_800EBA88(const JPABaseEmitter* self) {
+    return self->mManager->mWorkData->mCreateNumber;
+}
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;
@@ -627,6 +631,20 @@ JPABaseEmitter* fn_800EBE1C(JPAEmitterManager* self, const TVec3f* pos, u16 resI
         return emitter;
     }
     return NULL;
+}
+
+void fn_800EBEF8(JPAEmitterManager* self, u8 groupID) {
+    JSUPtrLink* link = self->mUseLists[groupID].mHead;
+
+    while (link != NULL) {
+        JPABaseEmitter* emitter = link->mObject;
+        JSUPtrLink* next = link->mNext;
+
+        if (fn_800F1E2C(emitter->mResource, self->mWorkData, emitter) && !(emitter->mStatus & 0x200)) {
+            fn_800EC240(self, emitter);
+        }
+        link = next;
+    }
 }
 
 void fn_800EC5A4(s32 *arg0, s32 arg1) {

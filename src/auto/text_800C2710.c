@@ -5644,6 +5644,10 @@ extern "C" void fn_800DF020(J3DColorBlockLightOn* __restrict block, u32 idx, con
     block->mMatColor[idx] = *color;
 }
 
+extern "C" void fn_800DF04C(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mMatColor[idx] = *color;
+}
+
 extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mMatColor[idx];
 }

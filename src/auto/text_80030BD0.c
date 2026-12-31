@@ -280,26 +280,23 @@ extern const f32 lbl_8053B1F4; /* 0.0f */
 extern const f32 lbl_8053B1F8; /* 0.5f */
 
 #pragma cplusplus on
-class JASInstParam {
-public:
-    JASInstParam() {
-        mPitch = mVolume = lbl_8053B1F0;
-        unk_0x04 = lbl_8053B1F4;
-        mPan = lbl_8053B1F8;
-        unk_0x10 = lbl_8053B1F4;
-        unk_0x14 = 0;
-        mWaveId = 0;
-        mOscData = 0;
-        mOscCount = 0;
-        mIsPercussion = false;
-        mDirectRelease = 0;
-    }
+struct JASSoundParams {
+    JASSoundParams()
+        : mVolume(lbl_8053B1F0), unk_0x04(lbl_8053B1F4), mPitch(lbl_8053B1F0), mPan(lbl_8053B1F8),
+          unk_0x10(lbl_8053B1F4) {}
 
     /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 unk_0x04;
     /* 0x08 */ f32 mPitch;
     /* 0x0C */ f32 mPan;
     /* 0x10 */ f32 unk_0x10;
+}; // size 0x14
+
+class JASInstParam : public JASSoundParams {
+public:
+    JASInstParam()
+        : unk_0x14(0), mWaveId(0), mOscData(0), mOscCount(0), mIsPercussion(false), mDirectRelease(0) {}
+
     /* 0x14 */ s32 unk_0x14;
     /* 0x18 */ u32 mWaveId;
     /* 0x1C */ const void** mOscData;

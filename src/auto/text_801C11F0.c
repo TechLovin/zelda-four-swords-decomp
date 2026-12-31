@@ -7,3 +7,12 @@ typedef struct UnkStruct_801C11F0 {
     /* 0x4 */ u8 unk_0x4[0x8];
     /* 0xC */ s32 unk_0xC;
 } UnkStruct_801C11F0;
+
+BOOL fn_801C11F0(UnkStruct_801C11F0* self) {
+    BOOL result = FALSE;
+
+    if (self->unk_0xC > 1 && self->unk_0xC != self->unk_0x2 && (self->unk_0x0 & 6)) {
+        result = TRUE;
+    }
+    return result;
+}

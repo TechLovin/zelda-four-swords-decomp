@@ -38,3 +38,22 @@ extern void fn_8002C5A8(JASDSPChannel* channel);                // JASDSPChannel
 extern JASDSPChannel* fn_8002CD70(u32 index);                   // JASDSPChannel::getHandle
 
 extern void* lbl_8053A2A8;
+
+s32 fn_8002A66C(void* data);
+#pragma cplusplus on
+extern "C" s32 fn_8002A5A4(JASAudioReseter* self, u32 fadeCount, u8 stopThread) {
+    if (self->mIsDone == 0) {
+        return 0;
+    }
+    self->mStopThread = stopThread;
+
+    JASCriticalSection cs;
+    if (!fn_8002C3EC(fn_8002A66C, self)) {
+        return 0;
+    }
+    self->mDSPLevel = fn_8002C330();
+    self->mFadeCount = fadeCount;
+    self->mIsDone = 0;
+    return 1;
+}
+#pragma cplusplus reset

@@ -13,3 +13,11 @@ typedef struct UnkStruct_8021CFF8 {
     /* 0x59E */ u16 unk_0x59E;
 } UnkStruct_8021CFF8;
 
+BOOL fn_8021CFF8(UnkStruct_8021CFF8* self) {
+    BOOL result = FALSE;
+
+    if (self->unk_0x564 == 3 && self->unk_0x59E == 0) {
+        result = TRUE;
+    }
+    return result;
+}

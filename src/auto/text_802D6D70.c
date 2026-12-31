@@ -682,13 +682,12 @@ BOOL fn_802DEABC(void) {
     s32 index;
 
     if (lbl_8053AAF8->unk_0x7F != 0) {
-        UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+        UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
 
-        if (obj->unk_0x04 == 7 && obj->unk_0x08 == 0) {
+        if (obj->unk_0x0C->unk_0x04 == 7 && obj->unk_0x0C->unk_0x08 == 0) {
             return TRUE;
         }
-        obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
-        if (obj->unk_0x04 == 7 && obj->unk_0x08 == 2) {
+        if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 == 7 && lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x08 == 2) {
             return TRUE;
         }
         return FALSE;

@@ -48,18 +48,17 @@ void* fn_804030C4(u32 type, const char* name);                               /* 
 
 #pragma cplusplus on
 extern "C" UnkClass_8045589C* fn_80455930(UnkClass_8045589C* self) {
-    s32 i;
     ResTIMG* img;
 
     self->vtable = lbl_804B1E1C;
     fn_80066FFC(self->mEntries, (void*)fn_80455A74, NULL, sizeof(UnkEntry_80455A74), 128);
 
-    for (i = 0; i < 11; i++) {
+    for (int i = 0; i < 11; i++) {
         img = (ResTIMG*)fn_804030C4('TIMG', lbl_804B1DF0[i]);
         self->mPictures[i] = new J2DPicture(img);
     }
 
-    for (i = 0; i < 128; i++) {
+    for (int i = 0; i < 128; i++) {
         self->mEntries[i].unk_0x11 = 0;
     }
 

@@ -4545,6 +4545,10 @@ void fn_800DE650(J3DTevBlock2* __restrict block, u32 idx, const J3DTevStage* __r
     block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
 }
 
+J3DTevStage* fn_800DE6C8(J3DTevBlock2* block, u32 idx) {
+    return &block->mTevStage[idx];
+}
+
 void fn_800DE6DC(J3DTevBlock2* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;

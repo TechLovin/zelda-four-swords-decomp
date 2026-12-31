@@ -18,3 +18,31 @@ typedef struct UnkStruct_803B93E8 {
 typedef struct UnkBuffer_803B93E8 {
     /* 0x000 */ u8 unk_0x000[0x9C4];
 } UnkBuffer_803B93E8; // size: 0x9C4
+
+void* memset(void* dst, int val, u32 n);
+void* memcpy(void* dst, const void* src, u32 n);
+#pragma exceptions on
+s32 fn_803B93E8(void* self, UnkStruct_803B93E8* entry, UnkBuffer_803B93E8* buffer, s32 index) {
+    UnkStruct_803B93E8 data;
+    UnkBuffer_803B93E8 bufferData;
+
+    entry += index;
+    buffer += index;
+    memset(&data, 0, sizeof(data));
+    memset(&bufferData, 0, sizeof(bufferData));
+    data.unk_0x5C = 1;
+    data.unk_0x59 = 50;
+    data.mFlags |= 0x4;
+    data.mFlags |= 0x40;
+    data.mFlags |= 0x400;
+    data.mFlags |= 0x4000;
+    data.mFlags |= 0x40000;
+    data.mFlags |= 0x400000;
+    data.mFlags |= 0x4000000;
+    data.mFlags |= 0x20000000;
+    data.unk_0x68 = 1;
+    data.unk_0x69 = 1;
+    memcpy(entry, &data, sizeof(data));
+    memcpy(buffer, &bufferData, sizeof(bufferData));
+    return 0;
+}

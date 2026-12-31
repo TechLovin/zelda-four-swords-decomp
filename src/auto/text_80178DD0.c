@@ -26,3 +26,34 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
+
+#pragma exceptions on
+UnkActor_80178DD0* fn_80178DD0(UnkActor_80178DD0* self, s16 flag) {
+    if (self != NULL) {
+        u16 state;
+
+        self->vtable = lbl_804A0EDC;
+        fn_801EE434(self->unk_0x300);
+        fn_801EE434(self->unk_0x304);
+        fn_801EE434(self->unk_0x308);
+        state = self->mState;
+        if (!state || state == 4 || state == 5 || state == 1 || state == 2 || state == 3) {
+            s32 id = self->mTargetId;
+
+            if (id >= 0) {
+                UnkTarget_80178DD0* target = fn_801F666C(fn_801F856C(), id);
+
+                if (target != NULL) {
+                    self->mTargetId = -1;
+                    target->unk_0x108 = 0;
+                }
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma exceptions reset

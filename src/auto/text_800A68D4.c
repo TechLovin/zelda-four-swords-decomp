@@ -2215,8 +2215,7 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
 
 /* J2DTextBoxEx::isSetBlackWhite */
 extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
-    bool isDefault = *(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF;
-    if (isDefault) {
+    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
         return true;
     }
     u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();

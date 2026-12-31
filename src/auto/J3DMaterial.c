@@ -180,6 +180,8 @@ extern J3DSys lbl_80536C50;                   /* j3dSys */
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */
 extern J3DIndTevStageInfo lbl_80463504;       /* j3dDefaultIndTevStageInfo */
 extern const J3DTevOrder lbl_8053BBB4;        /* j3dDefaultTevOrderInfo */
+extern const J3DIndTexOrder lbl_8053BBB8;     /* j3dDefaultIndTexOrderInfo */
+extern const J3DIndTexCoordScale lbl_8053BBC4; /* j3dDefaultIndTexCoordScaleInfo */
 extern J3DIndBlockVtbl lbl_8049A54C;          /* J3DIndBlockNull's vtable */
 extern J3DIndBlockVtbl lbl_8049A598;          /* J3DIndBlock's vtable */
 extern J3DIndBlockVtbl lbl_8049B8E4;          /* J3DIndBlockFull's vtable */

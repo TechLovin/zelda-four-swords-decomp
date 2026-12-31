@@ -4088,7 +4088,7 @@ extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u3
     const J3DModelHierarchy* hierarchy;
     void* vtxDescList;
 
-    self->mpShapeBlock = (void*)block;
+    self->mpShapeBlock = (J3DShapeBlock*)block;
     shapeTable = self->mpModelData->getShapeTable();
     fn_800CE43C(&factory, block);
     shapeTable->mShapeNum = block->mShapeNum;

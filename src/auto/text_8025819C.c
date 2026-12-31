@@ -30,3 +30,31 @@ typedef struct UnkActor_8025819C {
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+#pragma exceptions on
+void fn_8025819C(UnkActor_8025819C* self) {
+    s32 targetId = self->mTargetId;
+
+    if (targetId >= 0) {
+        UnkTarget_8025819C* target = fn_801F666C(fn_801F856C(), targetId);
+
+        if (target == NULL) {
+            self->mTargetId = -1;
+            self->unk_0xB70 = -1;
+        } else {
+            f32 x = target->mPosX;
+            f32 y = target->mPosY;
+
+            self->unk_0xB70 = target->unk_0x4;
+            self->mTargetRect.left = target->mRect.left;
+            self->mTargetRect.top = target->mRect.top;
+            self->mTargetRect.right = target->mRect.right;
+            self->mTargetRect.bottom = target->mRect.bottom;
+            self->mTargetRect.left += x;
+            self->mTargetRect.top += y;
+            self->mTargetRect.right += x;
+            self->mTargetRect.bottom += y;
+        }
+    }
+}
+#pragma exceptions reset

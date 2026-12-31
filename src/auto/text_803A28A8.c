@@ -318,31 +318,32 @@ void fn_803A2CB0(UnkActorState* self, u8 arg1, s32 arg2) {
 
 void fn_803A2E48(UnkActorState* self, s32 number) {
     u8 started = FALSE;
+    s32 rest;
     s32 digit;
 
     if (number < 0) {
         number *= -1;
         self->unk_0x50++;
     }
+    rest = number % 10000;
     digit = number / 10000;
-    number %= 10000;
     if (digit != 0) {
         started = TRUE;
         self->unk_0x50++;
     }
-    digit = number / 1000;
-    number %= 1000;
+    digit = rest / 1000;
+    rest %= 1000;
     if (digit != 0 || started) {
         started = TRUE;
         self->unk_0x50++;
     }
-    digit = number / 100;
-    number %= 100;
+    digit = rest / 100;
+    rest %= 100;
     if (digit != 0 || started) {
         started = TRUE;
         self->unk_0x50++;
     }
-    digit = number / 10;
+    digit = rest / 10;
     if (digit != 0 || started) {
         self->unk_0x50++;
     }

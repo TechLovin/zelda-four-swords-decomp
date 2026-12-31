@@ -918,17 +918,26 @@ typedef struct UnkStruct_800D06E8 {
 typedef struct J3DJoint {
     struct J3DMaterial* getMesh() { return mMesh; }
 
-    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x00 */ void* mCallBackUserData;
+    /* 0x04 */ void* mCallBack;
+    /* 0x08 */ void* unk_0x08;
     /* 0x0C */ struct J3DJoint* mChild;
     /* 0x10 */ struct J3DJoint* mYounger;
     /* 0x14 */ u16 mJntNo;
     /* 0x16 */ u8 mKind;
     /* 0x17 */ u8 mScaleCompensate;
     /* 0x18 */ J3DTransformInfo mTransformInfo;
-    /* 0x38 */ u8 unk_0x38[0x20];
+    /* 0x38 */ f32 mBoundingSphereRadius;
+    /* 0x3C */ Vec mMin;
+    /* 0x48 */ Vec mMax;
+    /* 0x54 */ struct J3DMtxCalc* mMtxCalc;
     /* 0x58 */ struct J3DMaterial* mMesh;
-} J3DJoint; /* the rest isn't known yet */
+} J3DJoint; /* size = 0x5C */
 #pragma cplusplus reset
+
+extern const J3DTransformInfo lbl_804633E8; /* j3dDefaultTransformInfo */
+extern const Vec3f lbl_80463570;            /* { 0.0f, 0.0f, 0.0f } */
+extern const Vec3f lbl_8046357C;            /* { 0.0f, 0.0f, 0.0f } */
 
 typedef struct J3DMtxCalc {
     /* 0x0 */ u8 unk_0x0[0x8];

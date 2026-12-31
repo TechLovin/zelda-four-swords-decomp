@@ -63,6 +63,8 @@ struct JASOscillatorData {
 #pragma cplusplus reset
 typedef struct JASOscillatorData JASOscillatorData;
 
+typedef u8 JASTrackFlag;
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];

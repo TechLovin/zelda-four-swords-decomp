@@ -3761,6 +3761,20 @@ s32 fn_800DEA24(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+extern u8 lbl_8049B364[];
+HandlerTable* fn_800DEA2C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B364;
+        if (self != NULL) {
+            self->vtable = lbl_8049B930;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800DEA88(void) {
 
 }

@@ -36,6 +36,13 @@ s32 fn_8023AC74(UnkRect* rect, s32 layer, UnkVec2* outPos);
 s32 fn_8023AD54(UnkRect* rect, s32 layer, UnkVec2* outPos);
 s32 fn_8023AE34(UnkRect* rect, s32 layer, UnkVec2* outPos);
 
+static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
+}
+
 static inline u8 UnkActor_isInState4_6_7(UnkActor* self) {
     u8 result = FALSE;
 
@@ -47,4 +54,24 @@ static inline u8 UnkActor_isInState4_6_7(UnkActor* self) {
         break;
     }
     return result;
+}
+
+s32 fn_801DE018(UnkActor* self) {
+    s32 touched = FALSE;
+
+    if (UnkActor_isInState4_6_7(self)) {
+        UnkRect rect;
+        UnkVec2 pos;
+
+        rect.left = lbl_8053F3A4 + self->mPosX;
+        rect.top = lbl_8053F3A8 + self->mPosY;
+        rect.right = lbl_8053F3AC + self->mPosX;
+        rect.bottom = lbl_8053F3B0 + self->mPosY;
+        if (fn_8023AE34(&rect, self->mLayer, &pos) >= 0 || fn_8023AA18(&rect, self->mLayer, &pos) >= 0 ||
+            fn_8023AC74(&rect, self->mLayer, &pos) >= 0 || fn_8023AD54(&rect, self->mLayer, &pos) >= 0) {
+            fn_801D9C58(self, 5);
+            touched = TRUE;
+        }
+    }
+    return touched;
 }

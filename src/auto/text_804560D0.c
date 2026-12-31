@@ -42,7 +42,6 @@ struct UnkSound {
 
 struct UnkGlobal {
     UnkSoundInfo* getSoundInfo() const { return unk_0x40; }
-    u32 getSoundFlags(UnkSoundID id) const { return unk_0x40->unkVirtual_0x50(id); }
 
     /* 0x00 */ u8 unk_0x0[0x40];
     /* 0x40 */ UnkSoundInfo* unk_0x40;

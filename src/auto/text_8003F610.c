@@ -788,7 +788,8 @@ typedef struct CARDControl {
     /* 0x014 */ s32 latency;
     /* 0x018 */ u8 unk_0x18[0xC];
     /* 0x024 */ s32 mountStep;
-    /* 0x028 */ u8 unk_0x28[0x8];
+    /* 0x028 */ s32 formatStep;
+    /* 0x02C */ u8 unk_0x2C[0x4];
     /* 0x030 */ u8 task[0x50]; // DSPTaskInfo
     /* 0x080 */ void* workArea;
     /* 0x084 */ struct CARDDir* currentDir;
@@ -6885,6 +6886,48 @@ BOOL fn_80056048(s32 chan) {
     return fn_80072574(chan);
 }
 
+#pragma dont_inline on
+void fn_8005660C(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+
+    card = &lbl_804B5BA0[chan];
+
+    switch (result) {
+        case CARD_RESULT_READY:
+            if (++card->mountStep < CARD_MAX_MOUNT_STEP) {
+                result = fn_800561FC(chan);
+                if (0 <= result) {
+                    return;
+                }
+            } else {
+                result = fn_8005590C(card);
+            }
+            break;
+        case CARD_RESULT_UNLOCKED:
+            card->unlockCallback = fn_8005660C;
+            if (!EXILock(chan, 0, fn_80052584)) {
+                return;
+            }
+            card->unlockCallback = NULL;
+            result = fn_800561FC(chan);
+            if (0 <= result) {
+                return;
+            }
+            break;
+        case CARD_RESULT_IOERROR:
+        case CARD_RESULT_NOCARD:
+            fn_8005692C(chan, result);
+            break;
+    }
+
+    callback = card->apiCallback;
+    card->apiCallback = NULL;
+    fn_800532CC(card, result);
+    callback(chan, result);
+}
+#pragma dont_inline reset
+
 s32 fn_800568E4(s32 chan, void* workArea, CARDCallback detachCallback) {
     s32 result = fn_80056744(chan, workArea, detachCallback, fn_800522B8);
 
@@ -6981,7 +7024,7 @@ s32 fn_80057360(CARDControl* card, CARDDir* ent) {
     s32 result;
     u8 perm;
 
-    result = fn_800572CC(card, ent);
+    result = CARDAccess(card, ent);
     if (result == CARD_RESULT_NOPERM) {
         perm = ent->permission & lbl_80539CCA;
         diskNone = &lbl_804B5DC0;

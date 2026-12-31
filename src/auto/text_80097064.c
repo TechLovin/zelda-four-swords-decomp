@@ -291,6 +291,7 @@ struct TVec2 {
 
 /* JGeometry::TBox2<f32> */
 struct TBox2 {
+    TBox2() {}
     TBox2(const TVec2& pos, f32 width, f32 height) : i(pos), f(pos.x + width, pos.y + height) {}
 
     /* 0x00 */ TVec2 i;

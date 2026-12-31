@@ -28,12 +28,14 @@ typedef struct UnkActorManager {
     /* 0x1008 */ s32 mCount;
 } UnkActorManager;
 
-UnkScene* fn_802D6A9C(void);
-void fn_802D39B8(UnkScene* self, s32 index, s32 value);
-u8 fn_8023EBB8(s32 index);
-s32 fn_8023EF50(s32 index);
-SlotTable* fn_80204638(void);
-void fn_802048F4(SlotTable* self);
+#pragma cplusplus on
+
+extern "C" UnkScene* fn_802D6A9C(void);
+extern "C" void fn_802D39B8(UnkScene* self, s32 index, s32 value);
+extern "C" u8 fn_8023EBB8(s32 index);
+extern "C" s32 fn_8023EF50(s32 index);
+extern "C" SlotTable* fn_80204638(void);
+extern "C" void fn_802048F4(SlotTable* self);
 
 static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
     return self->mActors[index];

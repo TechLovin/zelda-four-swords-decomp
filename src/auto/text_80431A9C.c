@@ -62,3 +62,31 @@ void fn_8042F6DC(UnkSelectWindow* self);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" BOOL fn_80431A9C(UnkSelectWindow* self, s32 arg1, s32 arg2, u8* arg3) {
+    if (self->unk_0xEC == 0) {
+        fn_8042EF9C(self, fn_8009F0D0(self->mScreen->search('Twt01')), arg1, arg2);
+
+        if (arg3 != NULL) {
+            self->mScreen->search('Pwcur01')->show();
+            self->mScreen->search('Pwcur02')->show();
+        } else {
+            self->mScreen->search('Pwcur01')->hide();
+            self->mScreen->search('Pwcur02')->hide();
+        }
+
+        fn_80402E08(self->unk_0x0C, lbl_80543AF8, lbl_80543AFC);
+        self->unk_0x0C->unk_0x20[1] = 0;
+        self->unk_0xE8 = 0;
+        self->unk_0xEB = 0;
+        self->unk_0xEC = 1;
+        fn_8042F6DC(self);
+
+        if (arg3 != NULL) {
+            *arg3 = self->unk_0xEA;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

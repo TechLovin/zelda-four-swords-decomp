@@ -34,3 +34,17 @@ static inline u8 isPlayerActive(s32 index) {
     }
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
+
+u8 fn_802372F8(s32 index, s32 arg1, s32 arg2) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return FALSE;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_8022E438(index, i) && !fn_80241618(lbl_8053AC90->unk_0x4[i], arg1, arg2)) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}

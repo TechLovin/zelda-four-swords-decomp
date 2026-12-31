@@ -362,7 +362,18 @@ typedef struct JUTGraphFifo {
     /* 0x00 */ void* vtable;
     /* 0x04 */ void* mFifo; /* GXFifoObj* */
     /* 0x08 */ void* mBase;
-} JUTGraphFifo; /* only the start is known */
+    /* 0x0C */ u32 mSize;
+} JUTGraphFifo; /* size = 0x10 */
+
+extern u8 lbl_8053A958; /* JUTGraphFifo::sInitiated */
+
+void* fn_800838C8(void* heap, u32 size, int alignment);      /* JKRHeap::alloc */
+void* GXInit(void* base, u32 size);
+void GXInitFifoBase(void* fifo, void* base, u32 size);
+void fn_80059D2C(void* fifo, void* readPtr, void* writePtr); /* GXInitFifoPtrs */
+void fn_8005DD00(void* tlutObj, u32 tlutName);               /* GXLoadTlut */
+JUTResFont* fn_8008CC40(JUTResFont* self);                   /* JUTFont::JUTFont */
+u8 fn_80090F40(JUTResFont* self, const void* resFont, void* heap); /* JUTResFont::initiate */
 
 extern u8 lbl_804994A0[];          /* JUTGraphFifo vtable */
 extern u8 lbl_804994B0[];          /* JUTNameTab vtable */
@@ -696,7 +707,7 @@ u16 fn_80091AE4(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xA);
 }
 
-void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* width) {
+void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
     s32 code = fn_80091D0C(self, chr);
     s32 i;
 
@@ -704,7 +715,10 @@ void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* width) {
     width->unk_0x1 = self->mInf1Ptr->width;
     for (i = 0; i < self->mWid1BlockNum; i++) {
         if (self->mpWidthBlocks[i]->startCode <= code && code <= self->mpWidthBlocks[i]->endCode) {
-            *width = self->mpWidthBlocks[i]->widths[code - self->mpWidthBlocks[i]->startCode];
+            const JUTFontWidth* entry = &self->mpWidthBlocks[i]->widths[code - self->mpWidthBlocks[i]->startCode];
+
+            width->unk_0x0 = entry->unk_0x0;
+            width->unk_0x1 = entry->unk_0x1;
             break;
         }
     }
@@ -802,12 +816,13 @@ void fn_80092748(JUTTexture* self) {
 }
 
 void fn_80092798(JUTTexture* self) {
-    u8 mipmap = self->mTexInfo->mipmapEnabled != 0;
-    const u8* image = (const u8*)self->mTexInfo + (self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20);
+    u8 mipmap = self->mTexInfo->mipmapEnabled > 0;
+    const u8* image = (const u8*)self->mTexInfo;
 
+    image += self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20;
     fn_8005D6E0(self->mTexObj, image, self->mTexInfo->width, self->mTexInfo->height, self->mTexInfo->format,
                 self->mWrapS, self->mWrapT, mipmap);
-    fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD * 0.125f, self->mMaxLOD * 0.125f,
+    fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD / 8.0f, self->mMaxLOD / 8.0f,
                 self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
                 self->mTexInfo->maxAnisotropy);
 }

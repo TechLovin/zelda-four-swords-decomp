@@ -59,3 +59,24 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 f32 fn_803832BC(char* dst, s32 messageId, s32 number, char* line2, char* line3);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80442254(UnkStruct_80442254* self, s32 arg1, s32 arg2) {
+    self->unk_0x08->mPane->setAlpha(0);
+    self->unk_0x08->unk_0x20[3] = 0;
+    fn_80402E08(self->unk_0x0C, lbl_80543D40, lbl_80543D44);
+    self->unk_0x0C->unk_0x20[1] = 0;
+    self->unk_0x10 = arg1;
+    self->unk_0x14 = arg2 - 1;
+    self->unk_0x18 = 1;
+    self->unk_0x1C = 0;
+
+    char* text = fn_8009F0D0(self->mScreen->search('Twt01'));
+    u32 state = (lbl_8053AAF8->unk_0x83 >> (self->unk_0x14 * 2)) & 3;
+    if (state == 1) {
+        fn_803832BC(text, 0x3B, self->unk_0x14 + 1, 0, 0);
+    } else if (state == 2) {
+        fn_803832BC(text, 0x3A, self->unk_0x14 + 1, 0, 0);
+    }
+}
+#pragma cplusplus reset

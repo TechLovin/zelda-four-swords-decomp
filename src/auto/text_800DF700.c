@@ -310,7 +310,9 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x44 */ struct J3DTevStageInfo* mpTevStageInfo;
     /* 0x48 */ void* unk_0x48;
     /* 0x4C */ struct J3DTevSwapModeTableInfo* mpTevSwapModeTableInfo;
-    /* 0x50 */ u8 unk_0x50[0xC];
+    /* 0x50 */ u8 unk_0x50[4];
+    /* 0x54 */ J3DAlphaCompInfo* mpAlphaCompInfo;
+    /* 0x58 */ J3DBlendInfo* mpBlendInfo;
     /* 0x5C */ J3DZModeInfo* mpZModeInfo;
     /* 0x60 */ u8* mpZCompLoc;
     /* 0x64 */ u8* mpDither;

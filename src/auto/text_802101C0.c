@@ -78,3 +78,27 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_802101C0(UnkActor_802101C0* self) {
+    Vec3f pos;
+
+    fn_801D0ED0(self);
+    self->mDirection = self->unk_0x90 & 3;
+    self->unk_0x2AC = (self->unk_0x90 >> 2) & 0x1F;
+    self->unk_0x2B0 = ((self->unk_0x90 >> 7) & 1) ? 0x1C1 : 0x1A8;
+    fn_80210990(self, self->mDirection, &self->unk_0x60);
+    UnkBox_set(&self->unk_0x80, lbl_8053FAB0, lbl_8053FAB0, lbl_8053FAB4, lbl_8053FAB4);
+    self->unk_0xB0 = 0x40004;
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053FAA4;
+    self->unk_0x258 = lbl_8053FAA4;
+    fn_8043D67C(lbl_8053AED0, self->unk_0x2B0, 0, 0);
+    Vec3f_set(&pos, self->mPos.x + self->mScaleX * fn_80210B34(self->mDirection),
+              self->mPos.y + self->mScaleY * fn_80210AF8(self->mDirection), lbl_8053FAA4);
+    self->mEffect = fn_8013CC50(self->mLayer, &pos, 0x260, 0, 2, NULL, NULL, 1, lbl_8053FAB0);
+}

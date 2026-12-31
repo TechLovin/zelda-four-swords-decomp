@@ -35,3 +35,34 @@ void fn_8013A884(const GXColor* color);
 static inline u32 packColor(s32 r, s32 g, s32 b, s32 a) {
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
+
+void fn_802B3838(UnkActor_802B5284* self) {
+    GXColor color;
+
+    self->unk_0x310 -= 4;
+    if (self->unk_0x2E0.r > self->unk_0x2F0.r) {
+        self->unk_0x2E0.r += self->unk_0x318.r;
+    } else {
+        self->unk_0x2E0.r = self->unk_0x2F0.r;
+    }
+    if (self->unk_0x2E0.g > self->unk_0x2F0.g) {
+        self->unk_0x2E0.g += self->unk_0x318.g;
+    } else {
+        self->unk_0x2E0.g = self->unk_0x2F0.g;
+    }
+    if (self->unk_0x2E0.b > self->unk_0x2F0.b) {
+        self->unk_0x2E0.b += self->unk_0x318.b;
+    } else {
+        self->unk_0x2E0.b = self->unk_0x2F0.b;
+    }
+    if (self->unk_0x310 <= self->unk_0x314) {
+        self->unk_0x310 = self->unk_0x314;
+        self->unk_0x2E0.r = self->unk_0x2F0.r;
+        self->unk_0x2E0.g = self->unk_0x2F0.g;
+        self->unk_0x2E0.b = self->unk_0x2F0.b;
+        self->unk_0x240 = 9;
+    }
+    fn_80128C58(self->unk_0x310);
+    *(u32*)&color = packColor(self->unk_0x2E0.r, self->unk_0x2E0.g, self->unk_0x2E0.b, self->unk_0x2E0.a);
+    fn_8013A884(&color);
+}

@@ -414,6 +414,14 @@ typedef struct J3DMtxBuffer {
     /* 0x34 */ Mtx* mpUserAnmMtx;
 } J3DMtxBuffer; /* size = 0x38 */
 
+static inline Mtx* J3DMtxBuffer_getDrawMtx(const J3DMtxBuffer* self, int idx) {
+    return &self->mpDrawMtxArr[1][self->mCurrentViewNo][idx];
+}
+
+static inline Mtx33* J3DMtxBuffer_getNrmMtx(const J3DMtxBuffer* self, int idx) {
+    return &self->mpNrmMtxArr[1][self->mCurrentViewNo][idx];
+}
+
 extern Mtx* lbl_80539E20;   /* J3DMtxBuffer::sNoUseDrawMtxPtr */
 extern Mtx33* lbl_80539E24; /* J3DMtxBuffer::sNoUseNrmMtxPtr */
 

@@ -1,6 +1,10 @@
 /* Functions from 0x801213EC to 0x80121438, found by decomp-toolkit. */
 #include "common.h"
 
+s32 fn_801213EC(void) {
+    return 0;
+}
+
 void fn_80121404(void) {
 
 }

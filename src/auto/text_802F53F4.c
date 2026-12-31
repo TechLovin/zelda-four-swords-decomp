@@ -49,7 +49,7 @@ extern s32 lbl_80506DD8[4];
 s32 fn_8022EA0C(s32 player);
 void fn_803068D0(UnkPacket_802F53F4* packet);
 
-static inline void setPlayerEntry(s32 player, s32 index, u8 arg2, u8 arg3, u8 arg4) {
+static inline void setPlayerEntry(u32 player, s32 index, u8 arg2, u8 arg3, u8 arg4) {
     lbl_80506DA8[player][index] = arg2;
     lbl_80506DB8[player][index] = arg3;
     lbl_80506DC8[player][index] = arg4;
@@ -61,19 +61,24 @@ static inline UnkPacket_802F53F4* getPacket(UnkStruct_802F53F4* self, u32 player
 }
 
 void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packet) {
+    s32 i;
+
     if (packet->unk_0x2.mBits.mState != 0) {
         if (packet->mType == 5 || packet->mType == 14) {
-            *self->mPackets[player] = *packet;
+            *getPacket(self, player) = *packet;
             if (packet->unk_0x2.mBits.mMode == 2) {
                 self->unk_0x134[player] = packet->unk_0x5_0;
             } else if (packet->unk_0x2.mBits.mMode == 3) {
                 self->unk_0x130[player] = packet->unk_0x4_1;
             }
             if (packet->unk_0x2.mFlags.mBuffer) {
-                setPlayerEntries(player, packet);
+                for (i = 0; i < 4; i++) {
+                    setPlayerEntry(player, i, (packet->unk_0x6 >> (i * 2)) & 3, (packet->unk_0x7_0 >> i) & 1,
+                                   (packet->unk_0x7_4 >> i) & 1);
+                }
             }
         }
         self->unk_0x12C[player] = 1;
-        fn_803068D0(self->mPackets[player]);
+        fn_803068D0(getPacket(self, player));
     }
 }

@@ -1294,7 +1294,12 @@ extern void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32
                         u8 addPrev, u8 utcLod, s32 alphaSel); // GXSetTevIndirect
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
+extern void fn_800522B4(s32 chan, s32 result);                // __CARDDefaultApiCallback
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback
+extern CARDDir* fn_80054DB0(CARDControl* card);               // __CARDGetDirBlock
+extern s32 fn_80057360(CARDControl* card, CARDDir* ent);      // __CARDIsWritable
+extern s32 fn_80057A90(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** pcard); // __CARDSeek
+extern void fn_80058074(s32 chan, s32 result);                // EraseCallback (CARDWrite.c)
 extern s32 fn_80053214(s32 chan, CARDControl** pcard);        // __CARDGetControlBlock
 extern s32 fn_800532CC(CARDControl* card, s32 result);        // __CARDPutControlBlock
 extern s32 fn_80053480(s32 chan);                             // __CARDSync

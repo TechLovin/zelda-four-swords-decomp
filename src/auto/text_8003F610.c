@@ -339,6 +339,8 @@ typedef void (*CARDCallback)(s32 chan, s32 result);
 
 #define CARD_RESULT_READY 0
 #define CARD_RESULT_NOCARD -3
+#define CARD_RESULT_NOFILE -4
+#define CARD_RESULT_BROKEN -6
 
 typedef struct OSAlarm OSAlarm;
 

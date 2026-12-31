@@ -8,14 +8,25 @@ typedef struct UnkStreamFileTableData {
     /* 0x8 */ u32 offsets[1];
 } UnkStreamFileTableData;
 
-typedef struct UnkStreamFileTable {
-    /* 0x0 */ UnkStreamFileTableData* data;
-} UnkStreamFileTable;
+#pragma cplusplus on
+struct UnkStreamFileTable {
+    bool isValid() const { return data != 0; }
 
-typedef struct UnkStreamFileMgr {
+    const char* getFilePath(int index) const {
+        if (!isValid()) {
+            return 0;
+        }
+        return (const char*)data + ((const u32*)data)[index + 2]; /* the offsets follow magic and count */
+    }
+
+    /* 0x0 */ UnkStreamFileTableData* data;
+};
+
+struct UnkStreamFileMgr {
     /* 0x0 */ void* vtable;
     /* 0x4 */ UnkStreamFileTable table;
-} UnkStreamFileMgr;
+};
+#pragma cplusplus reset
 
 typedef struct UnkSoundID {
     /* 0x0 */ u8 section;

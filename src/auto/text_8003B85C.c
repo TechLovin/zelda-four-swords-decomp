@@ -182,6 +182,18 @@ static inline bool hasFailedBlock(JSUPtrList* blocks, u32 id) {
     return false;
 }
 
+/* Whether loading the sequence failed; its block is free to use again. */
+static inline bool clearFailedBlock(JSUPtrLink* link, u32 id) {
+    for (; link != 0; link = link->mNext) {
+        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
+        if (block->mSoundID == id) {
+            block->mSoundID = 0xFFFFFFFF;
+            return true;
+        }
+    }
+    return false;
+}
+
 static inline u32 getBlockSeqData(JSUPtrList* blocks, u32 id) {
     if (id == 0xFFFFFFFF) {
         return 0;

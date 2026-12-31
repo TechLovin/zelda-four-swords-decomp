@@ -242,7 +242,7 @@ void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName); // JUTTextu
 void fn_80092984(JUTTexture* self, s32 mapID);                       // JUTTexture::load
 
 typedef struct JPABaseParticle {
-    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x00 */ TVec3f mPosition;
     /* 0x0C */ TVec3f mLocalPosition;
     /* 0x18 */ u8 unk_0x18[0xC];
     /* 0x24 */ TVec3f mVelocity;

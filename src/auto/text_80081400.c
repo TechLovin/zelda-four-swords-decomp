@@ -353,6 +353,43 @@ JKRExpHeap* fn_800816D4(JKRExpHeap* self, s16 shouldDelete) {
     return self;
 }
 
+extern const char lbl_8045E300[];
+extern void (*lbl_8053A8B4)(void* heap, u32 size, int alignment); /* mErrorHandler */
+void fn_800890B0(const char* fmt, ...);                           /* JUTWarningConsole_f */
+void* fn_80081858(JKRExpHeap* self, u32 size, int alignment);     /* JKRExpHeap::allocFromHead(size, alignment) */
+void* fn_80081AAC(JKRExpHeap* self, u32 size);                    /* JKRExpHeap::allocFromHead(size) */
+void* fn_80081B90(JKRExpHeap* self, u32 size, int alignment);     /* JKRExpHeap::allocFromTail(size, alignment) */
+void* fn_80081CE8(JKRExpHeap* self, u32 size);                    /* JKRExpHeap::allocFromTail(size) */
+void* fn_8008173C(JKRExpHeap* self, u32 size, int alignment) {
+    void* ptr;
+
+    fn_80043568(self->mMutex);
+    if (size < 4) {
+        size = 4;
+    }
+    if (alignment >= 0) {
+        if (alignment <= 4) {
+            ptr = fn_80081AAC(self, size);
+        } else {
+            ptr = fn_80081858(self, size, alignment);
+        }
+    } else {
+        if (-alignment <= 4) {
+            ptr = fn_80081CE8(self, size);
+        } else {
+            ptr = fn_80081B90(self, size, -alignment);
+        }
+    }
+    if (ptr == NULL) {
+        fn_800890B0(lbl_8045E300, size);
+        if (self->mErrorFlag == TRUE && lbl_8053A8B4 != NULL) {
+            lbl_8053A8B4(self, size, alignment);
+        }
+    }
+    fn_80043644(self->mMutex);
+    return ptr;
+}
+
 /* JKRExpHeap::allocFromHead(size) */
 void* fn_80081AAC(JKRExpHeap* self, u32 size) {
     u32 foundSize = 0xFFFFFFFF;

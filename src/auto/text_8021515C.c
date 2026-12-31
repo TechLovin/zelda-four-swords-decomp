@@ -17,3 +17,11 @@ typedef struct UnkDest {
     u8 unk_0x0[0x18];
     Vec3f unk_0x18;
 } UnkDest;
+
+void fn_8021515C(UnkSource* self, void* arg1, UnkDest* dest) {
+    if (self->unk_0x10 == 0) {
+        dest->unk_0x18.x = self->unk_0x4.x;
+        dest->unk_0x18.y = self->unk_0x4.y;
+        dest->unk_0x18.z = self->unk_0x4.z;
+    }
+}

@@ -59,3 +59,49 @@ extern const f32 lbl_80541FE4;
 extern const f32 lbl_80541FE8;
 extern const f32 lbl_80541FEC;
 extern const f32 lbl_80541FF0;
+
+void fn_8033571C(UnkStruct_8033571C* self) {
+    self->unk_0x108 = 0x80;
+    self->unk_0xB0 = 0x42304;
+    if (self->unk_0x90 & 1) {
+        self->unk_0x250 = 1;
+        self->unk_0x60 = lbl_80541FD0;
+        self->unk_0x64 = lbl_80541FD4;
+        self->unk_0x68 = lbl_80541F74;
+        self->unk_0x6C = lbl_80541F88;
+        self->unk_0x80 = lbl_80541FD8;
+        self->unk_0x84 = lbl_80541FD0;
+        self->unk_0x88 = lbl_80541FDC;
+        self->unk_0x8C = lbl_80541FE0;
+    } else {
+        self->unk_0x250 = 0;
+        self->unk_0x60 = lbl_80541FD4;
+        self->unk_0x64 = lbl_80541FE4;
+        self->unk_0x68 = lbl_80541FB4;
+        self->unk_0x6C = lbl_80541FE8;
+        self->unk_0x80 = lbl_80541FEC;
+        self->unk_0x84 = lbl_80541FB0;
+        self->unk_0x88 = lbl_80541FF0;
+        self->unk_0x8C = lbl_80541F74;
+    }
+    self->unk_0x94 = (self->unk_0x90 >> 4) & 1;
+    self->unk_0x234 = lbl_80541F70;
+    self->unk_0x238 = lbl_80541F70;
+    self->unk_0x23C = lbl_80541F70;
+    self->unk_0x240 = lbl_80541F84;
+    self->unk_0x260 = self->unk_0x264 = self->unk_0x268 = lbl_80541F70;
+    if (self->unk_0x94 == 0) {
+        self->unk_0x230 = 0;
+    } else {
+        self->unk_0x230 = 5;
+        self->unk_0x14 = lbl_80541FA8;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x248 = 10;
+    self->unk_0x244 = 100;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x26C = 0;
+    self->unk_0xB8 = 1;
+}

@@ -2195,6 +2195,13 @@ extern "C" void fn_800D6394(J3DColorBlock* self, u32 flags) {
     }
 }
 
+extern "C" void fn_800D6404(J3DColorBlockLightOff* self) {
+    GDOverflowCheck(lbl_80539E10);
+    GDWriteXFCmdHdr(0x100C, 2);
+    GDWrite_u32(*(u32*)&self->mMatColor[0]);
+    GDWrite_u32(*(u32*)&self->mMatColor[1]);
+}
+
 #pragma cplusplus reset
 
 void fn_800D7F78(J3DTevBlockPatched* self) {

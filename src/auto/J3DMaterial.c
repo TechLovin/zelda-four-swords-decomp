@@ -349,7 +349,8 @@ typedef struct J3DSys {
     /* 0x3C */ J3DMatPacket* mMatPacket;
     /* 0x40 */ u8 unk_0x40[0x14];
     /* 0x54 */ u32 mMaterialMode;
-    /* 0x58 */ u8 unk_0x58[0xC0];
+    /* 0x58 */ J3DTexture* mTexture;
+    /* 0x5C */ u8 unk_0x5C[0xBC];
     /* 0x118 */ f32* mNBTScale;
 } J3DSys;
 #pragma cplusplus reset

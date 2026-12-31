@@ -115,6 +115,7 @@ extern const f32 lbl_8053B290;
 #pragma push
 #pragma optimize_for_size on
 #pragma function_align 32
+#pragma dont_inline on /* fn_8003A4A0 calls the small fn_8003A440 */
 
 void fn_80039B80(u32 index) {
     u32 commands[2];

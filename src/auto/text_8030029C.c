@@ -70,6 +70,12 @@ void fn_803003A8(void) {
 
 }
 
+void fn_803003AC(UnkStruct_803003AC* self) {
+    fn_8030029C(&self->unk_0x0C);
+    self->unk_0x94 = -1;
+    self->unk_0x98 = -1;
+}
+
 void fn_803004C0(void) {
 
 }

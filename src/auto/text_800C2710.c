@@ -1352,7 +1352,7 @@ static inline void J3DAnmBase_ct(J3DAnmBase* self) {
 }
 
 /* J3DAnmColor::J3DAnmColor */
-static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* __restrict self) {
+static inline J3DAnmColor* J3DAnmColor_ct(J3DAnmColor* self) {
     J3DAnmBase_ct(&self->base);
     self->base.vtable = lbl_8049A930;
     self->unk_0x0C = 0;

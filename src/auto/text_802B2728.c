@@ -113,6 +113,14 @@ s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32
 void fn_802B2728(UnkActor_802B2728* self);
 }
 
+/* draws a sprite of the enemy, with draw parameters only when arg2 is set */
+static inline void drawSprite(UnkActor_802B2728* self, s32 index, u8 arg2) {
+    UnkDrawParams params;
+
+    params.unk_0x1D = arg2;
+    fn_801F06F0(self, lbl_8046CA80, index, lbl_805409D8, lbl_805409D8, arg2 != 0 ? &params : 0, 1);
+}
+
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
 }
@@ -157,7 +165,6 @@ void fn_802B2728(UnkActor_802B2728* self) {
         UnkDrawParams params;
         GXColor color;
 
-        UnkDrawParams_init(&params);
         params.unk_0x1D = 0;
         fn_801F06F0(self, lbl_8046CA80, self->unk_0x258 + 0x78, lbl_805409D8, lbl_805409D8, 0, 1);
         color.r = 0;

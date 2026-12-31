@@ -47,17 +47,21 @@ extern const f32 lbl_805430C4;
 #pragma cplusplus on
 extern "C" void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 
-static inline void checkCorners(s32 index) {
-    UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[index];
-    f32 height;
-    f32 width;
+static inline f32 getScale(const UnkStruct_80390B64* entry) {
     f32 scale = lbl_805430C4;
 
     if ((entry->unk_0x28 >> 6) & 1) {
         scale = lbl_8050DB0C.unk_0x38;
     }
-    width = scale * entry->unk_0x48->mWidth;
-    height = scale * entry->unk_0x48->mHeight;
+    return scale;
+}
+
+static inline void checkCorners(s32 index) {
+    UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[index];
+    f32 scale = getScale(entry);
+    f32 width = scale * entry->unk_0x48->mWidth;
+    f32 height = scale * entry->unk_0x48->mHeight;
+
     if (entry->mState != 0) {
         f32 halfWidth = lbl_805430BC * width;
         f32 halfHeight = lbl_805430BC * height;

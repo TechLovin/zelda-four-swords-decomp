@@ -27,7 +27,7 @@ typedef struct JASInstParam {
     /* 0x10 */ f32 unk_0x10;
     /* 0x14 */ s32 unk_0x14;
     /* 0x18 */ u32 mWaveId;
-    /* 0x1C */ void** mOscData;
+    /* 0x1C */ void* const* mOscData;
     /* 0x20 */ u32 mOscCount;
     /* 0x24 */ u8 mIsPercussion;
     /* 0x26 */ u16 mDirectRelease;
@@ -97,6 +97,50 @@ JASBasicInst* fn_8002E494(JASBasicInst* self, s16 flag) {
     }
     return self;
 }
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" BOOL fn_8002E510(JASBasicInst* self, s32 key, s32 velocity, JASInstParam* param) {
+    JASInstEffect* effect;
+    UnkTable_8002E800* keyRegion;
+    u32 i;
+
+    param->unk_0x14 = 0;
+    param->mIsPercussion = FALSE;
+    param->mVolume = self->unk_0x4;
+    param->mPitch = self->unk_0x8;
+    param->mOscData = self->mOscs;
+    param->mOscCount = 2;
+
+    for (effect = self->mEffects; effect != NULL; effect = effect->mNext) {
+        effect->mObject->effect(key, velocity, param);
+    }
+
+    keyRegion = 0;
+    for (i = 0; i < self->mKeymapCount; i++) {
+        if (key <= self->mKeymap[i].unk_0x0) {
+            keyRegion = &self->mKeymap[i];
+            break;
+        }
+    }
+    if (keyRegion == NULL) {
+        return FALSE;
+    }
+
+    for (i = 0; i < keyRegion->mCount; i++) {
+        UnkEntry_8002E800* veloRegion = fn_8002E824(keyRegion, i);
+
+        if (velocity <= veloRegion->mMaxVelocity) {
+            param->mVolume *= veloRegion->unk_0x8;
+            param->mPitch *= veloRegion->unk_0xC;
+            param->mWaveId = veloRegion->mWaveId;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 void fn_8002E65C(JASBasicInst* self, u32 count, JKRHeap* heap) {
     void* block;

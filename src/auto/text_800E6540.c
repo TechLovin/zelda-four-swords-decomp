@@ -60,6 +60,12 @@ typedef struct TVec3f {
     /* 0x08 */ f32 z;
 } TVec3f; // size 0xC
 
+typedef struct TVec3s {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 z;
+} TVec3s; // size 0x6
+
 typedef struct GXColor {
     /* 0x00 */ u8 r;
     /* 0x01 */ u8 g;

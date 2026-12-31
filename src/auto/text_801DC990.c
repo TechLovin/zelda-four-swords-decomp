@@ -32,3 +32,24 @@ extern void* lbl_804A4F90[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 UnkStruct_804C92D0* fn_801DAC6C(void);
+
+UnkStruct_801D30B8* fn_801DC990(UnkStruct_801D30B8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        UnkStruct_804C92D0* instance;
+
+        self->vtable = lbl_804A4F90;
+        instance = fn_801DAC6C();
+        instance->unk_0x4 = -1;
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

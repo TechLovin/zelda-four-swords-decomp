@@ -1319,6 +1319,10 @@ void fn_800DE634(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x34) = arg1;
 }
 
+void fn_800DE63C(J3DTevBlock2* block, const u8* num) {
+    block->mTevStageNum = *num;
+}
+
 u8 fn_800DE648(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x34);
 }

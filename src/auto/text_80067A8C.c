@@ -244,6 +244,19 @@ void fn_80075D94(s32 chan, s32 ret);
 extern GBAControlBlock lbl_804B9BA0[4]; /* __GBA */
 extern BOOL lbl_8053A798;               /* __GBAReset */
 
+/* channel whose DSP task this is */
+static inline s32 GBATaskToChan(void* task) {
+    s32 chan;
+
+    for (chan = 0; chan < 4; chan++) {
+        if (lbl_804B9BA0[chan].task == task) {
+            return chan;
+        }
+    }
+    fn_80041FB4("GBAKey.c", 169, "GBA - unexpected dsp call");
+    return -1;
+}
+
 void fn_8007552C(s32 chan);          /* ShortCommandProc */
 void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
 s32 fn_80076C94(s32 chan);           /* __GBASync */

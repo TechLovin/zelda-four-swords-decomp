@@ -799,6 +799,8 @@ extern "C" u32 fn_8007D28C(const JKRFileLoader* self, const void* resource) {
 }
 #pragma cplusplus reset
 
+/* The original has JKRMemArchive in its own file, so JKRArchive's constructor isn't inlined here. */
+#pragma dont_inline on
 JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     fn_8007BC7C(self, entryNum, 4);
     self->mDisposer.vtbl = lbl_80498CB0;
@@ -812,6 +814,7 @@ JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     self->mIsMounted = TRUE;
     return self;
 }
+#pragma dont_inline reset
 
 typedef struct JKRDecomp {
     /* 0x00 */ JKRThread mThread;

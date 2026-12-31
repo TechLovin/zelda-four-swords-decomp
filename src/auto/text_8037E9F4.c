@@ -22,11 +22,15 @@ extern UnkStruct_8053AD78* lbl_8053AD78;
 s32 fn_8022F340(s32 index);
 s32 fn_80390850(void* self);
 
+static inline s32 getMode(UnkStruct_8053AAF8* self) {
+    return self->unk_0x4C;
+}
+
 static inline u8 isMode7F(UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (self->unk_0x4C == 7 || self->unk_0x4C == 8 || self->unk_0x4C == 9 || self->unk_0x4C == 0x16 ||
-        self->unk_0x4C == 0xA || self->unk_0x4C == 0xB) {
+    if (getMode(self) == 7 || getMode(self) == 8 || getMode(self) == 9 || getMode(self) == 0x16 ||
+        getMode(self) == 0xA || getMode(self) == 0xB) {
         result = TRUE;
     }
     return result;
@@ -35,8 +39,8 @@ static inline u8 isMode7F(UnkStruct_8053AAF8* self) {
 static inline u8 isMode(UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (self->unk_0x4C == 7 || self->unk_0x4C == 8 || self->unk_0x4C == 9 || self->unk_0x4C == 0x16 ||
-        self->unk_0x4C == 0xA || self->unk_0x4C == 0xB || self->unk_0x4C == 0xC) {
+    if (getMode(self) == 7 || getMode(self) == 8 || getMode(self) == 9 || getMode(self) == 0x16 ||
+        getMode(self) == 0xA || getMode(self) == 0xB || getMode(self) == 0xC) {
         result = TRUE;
     }
     return result;

@@ -1098,6 +1098,8 @@ extern u8 fn_8005DAE0(GXTexObj* obj); // GXGetTexObjMipMap
 extern void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT,
                         u8 mipmap); // GXInitTexObj
 extern void fn_8005DAF8(GXTexObj* obj, GXTexRegion* region, s32 id); // GXLoadTexObjPreLoaded
+extern void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT,
+                        u8 addPrev, u8 utcLod, s32 alphaSel); // GXSetTevIndirect
 
 extern void fn_8004061C(OSAlarm* alarm);                      // OSCancelAlarm
 extern void fn_800522B8(s32 chan, s32 result);                // __CARDSyncCallback

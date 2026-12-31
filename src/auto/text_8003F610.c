@@ -476,6 +476,7 @@ typedef struct GXFifoObj {
 } GXFifoObj;
 
 extern void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr); // GXInitFifoPtrs
+extern void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark); // GXInitFifoLimits
 
 #define GX_TF_RGBA8 6
 #define GX_TF_C4 8
@@ -1416,6 +1417,18 @@ BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVD
 
     idle = issueCommand(prio, block);
     return idle;
+}
+
+void fn_8004AAF4(void) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    PauseFlag_8053A514 = FALSE;
+    if (PausingFlag_8053A518) {
+        PausingFlag_8053A518 = FALSE;
+        stateReady();
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 s32 fn_8004ADC0(DVDCommandBlock* block) {

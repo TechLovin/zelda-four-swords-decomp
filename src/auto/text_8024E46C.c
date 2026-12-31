@@ -34,3 +34,10 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80540030;
 }
 
+void fn_8024E46C(UnkPlayer* player) {
+    if (player->unk_0x3B4 < 8) {
+        fn_8024E694(player, (s32)(lbl_80540080 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 5, 0);
+    } else {
+        fn_8024E694(player, 5, 0);
+    }
+}

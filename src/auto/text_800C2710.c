@@ -824,6 +824,14 @@ void* fn_800CE1BC(const void* base, u32 offset);                                
 J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */
 J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx);                                 /* J3DJointFactory::create */
 
+static inline void J3DModelData_setJointNodePointer(J3DModelData* self, J3DJoint** joints) {
+    self->mJointNodePointer = joints;
+}
+
+static inline void J3DModelData_setJoint(J3DModelData* self, u16 idx, J3DJoint* joint) {
+    self->mJointNodePointer[idx] = joint;
+}
+
 static inline J3DTexture* J3DTexture_ct(J3DTexture* self, u16 num, void* res) {
     self->vtable = lbl_8049ADC0;
     self->mNum = num;

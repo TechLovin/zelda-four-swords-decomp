@@ -169,6 +169,27 @@ public:
 
 extern "C" s32 fn_8002B26C(JASChannel* self, JASDspTChannel* dspChannel); // JASChannel::initialUpdateDSPChannel
 extern "C" s32 fn_8002B6D4(JASChannel* self, JASDspTChannel* dspChannel); // JASChannel::updateDSPChannel
+
+extern const f32 lbl_8053B100;
+extern const f32 lbl_8053B104;
+
+extern "C" {
+u16 fn_8002C328(void); // JASDriver::getChannelLevel_dsp
+u32 fn_8002C358(void); // JASDriver::getOutputMode
+// JASDsp::TChannel::setAutoMixer
+void fn_8002D374(JASDspTChannel* dspChannel, u16 volume, u8 pan, u8 dolby, u8 fxmix, u8 unused);
+}
+
+/* JAudio2's JASCalc::clamp01 */
+static inline f32 JASCalc_clamp01(f32 value) {
+    if (value <= lbl_8053B0C4) {
+        return lbl_8053B0C4;
+    }
+    if (value >= lbl_8053B0C0) {
+        return lbl_8053B0C0;
+    }
+    return value;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

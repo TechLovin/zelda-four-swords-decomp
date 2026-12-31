@@ -15,3 +15,6 @@ public:
     /* 0x14 */ virtual void unk_0x14();
 };
 
+extern "C" void fn_802E0864(UnkClass_802E0864* obj) {
+    obj->unk_0x14();
+}

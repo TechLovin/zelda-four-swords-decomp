@@ -6179,7 +6179,6 @@ void fn_80052B34(s32 chan, s32 result) {
     }
 }
 
-extern BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, void (*callback)(s32 chan, OSContext* context));
 s32 fn_80052F2C(s32 chan, CARDCallback callback) {
     CARDControl* card = &lbl_804B5BA0[chan];
     s32 result;

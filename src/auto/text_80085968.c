@@ -1240,6 +1240,8 @@ struct JUTConsoleManager {
 
     void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
 
+    void removeConsole(JUTConsole* console);
+
     /* 0x00 */ TConsoleLinkList mConsoleList;
     /* 0x0C */ JUTConsole* mActiveConsole;
     /* 0x10 */ JUTConsole* mDirectConsole;

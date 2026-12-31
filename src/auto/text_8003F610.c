@@ -1443,6 +1443,8 @@ extern s32 fn_80045FCC(OSThread* thread); // OSSuspendThread
 extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
 extern void fn_8003F648(void);                              // PPCSync
 extern void fn_8005BA0C(void);                              // GXFlush
+extern void fn_8005A224(void);                              // __GXFifoReadEnable
+extern void fn_8005A248(void);                              // __GXFifoReadDisable
 extern void fn_8005A26C(u8 link);                           // __GXFifoLink
 extern void fn_8005A2A0(u32 hiWatermarkInt, u8 loWatermarkInt); // __GXWriteFifoIntEnable
 extern void fn_8005A2D0(u32 hiWatermarkClr, u8 loWatermarkClr); // __GXWriteFifoIntReset

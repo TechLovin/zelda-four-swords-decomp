@@ -2155,7 +2155,7 @@ typedef struct J3DMtxBuffer {
     void setScaleFlag(int idx, u8 flag) { mpScaleFlagArr[idx] = flag; }
 
     /* 0x00 */ void* mJointTree;
-    /* 0x04 */ u8* __restrict mpScaleFlagArr;
+    /* 0x04 */ u8* mpScaleFlagArr;
     /* 0x08 */ u8* mpEvlpScaleFlagArr;
     /* 0x0C */ Mtx* mpAnmMtx;
     /* 0x10 */ Mtx* mpWeightEvlpMtx;
@@ -3623,9 +3623,9 @@ extern "C" void fn_800C8968(const J3DTransformInfo* __restrict info) {
 
     fn_800BBADC(info, anmMtx);
     if (info->mScale.x == 1.0f && info->mScale.y == 1.0f && info->mScale.z == 1.0f) {
-        mtxBuffer->mpScaleFlagArr[jntNo] = 1;
+        mtxBuffer->setScaleFlag(jntNo, 1);
     } else {
-        mtxBuffer->mpScaleFlagArr[jntNo] = 0;
+        mtxBuffer->setScaleFlag(jntNo, 0);
         fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
     }
     if (joint->mScaleCompensate == 1) {

@@ -95,7 +95,9 @@ public:
     /* 0x84 */ virtual void setVisibileAnimation(J2DAnmVisibilityFull* anm);
     /* 0x88 */ virtual void setAnimationVC(J2DAnmVtxColor* anm);
     /* 0x8C */ virtual void setVtxColorAnimation(J2DAnmVtxColor* anm);
-    /* 0x90 */ virtual const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform);
+    /* 0x90 */ virtual const J2DAnmTransform* animationPane(const J2DAnmTransform* transform);
+
+    const J2DAnmTransform* animationTransform(const J2DAnmTransform* transform) { return animationPane(transform); }
 
     /* 0x04 */ u8 unk_0x04[0xB1 - 0x04];
     /* 0xB1 */ u8 mCullMode;

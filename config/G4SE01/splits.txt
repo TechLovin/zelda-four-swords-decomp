@@ -416,7 +416,10 @@ auto/text_8007B650.c:
 	.ctors      start:0x8045BDB0 end:0x8045BDB4
 
 auto/text_8007B694.c:
-	.text       start:0x8007B694 end:0x8007ECD4
+	.text       start:0x8007B694 end:0x8007E7E0
+
+auto/JKRDvdFile.c:
+	.text       start:0x8007E7E0 end:0x8007ECD4
 
 auto/text_8007ECD4.c:
 	.text       start:0x8007ECD4 end:0x8007ED18

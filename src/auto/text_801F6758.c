@@ -25,7 +25,7 @@ typedef struct UnkScene {
 
 UnkScene* fn_802D6A9C(void);
 
-BOOL fn_801F6758(const Vec3f* pos, s32 layer, f32 margin) {
+BOOL fn_801F6758(f32 margin, const Vec3f* pos, s32 layer) {
     UnkScene* scene = fn_802D6A9C();
     const UnkBox* box;
 

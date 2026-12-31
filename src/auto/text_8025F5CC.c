@@ -19,3 +19,18 @@ typedef struct UnkActor_8025F5CC {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+void fn_8025F5CC(UnkActor_8025F5CC* self) {
+    if (self->unk_0xD64 != 0) {
+        s32 id = self->unk_0xD68;
+
+        if (id >= 0) {
+            UnkTarget_8025F5CC* target = fn_801F666C(fn_801F856C(), id);
+            if (target != NULL) {
+                target->unk_0x11C = 0;
+                self->unk_0xD6C = 'NULL';
+                self->unk_0xD64 = 0;
+                self->unk_0xD68 = -1;
+            }
+        }
+    }
+}

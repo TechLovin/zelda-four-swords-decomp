@@ -234,9 +234,10 @@ extern "C" s32 fn_80083AC8(void) {
 /* JKRHeap::getMaxAllocatableSize(alignment) */
 extern "C" s32 fn_80083AD0(JKRHeap* heap, int alignment) {
     u32 maxFreeBlock = (u32)heap->getMaxFreeBlock();
+    s32 freeSize = heap->getFreeSize();
     s32 ptrOffset = (alignment - 1) & (alignment - (maxFreeBlock & 0xF));
 
-    return ~(alignment - 1) & (heap->getFreeSize() - ptrOffset);
+    return (freeSize - ptrOffset) & ~(alignment - 1);
 }
 
 extern "C" JSUHeapTree* fn_80083E20(JSUHeapTree* self) {
@@ -745,6 +746,10 @@ s32 fn_80084D84(JKRSolidHeap* self) {
         return headerSize + newSize;
     }
     return -1;
+}
+
+void fn_800850A0(JKRSolidHeap* self, void* ptr) {
+    fn_800890B0(lbl_8045E718, ptr);
 }
 
 void fn_800850CC(JKRSolidHeap* self) {

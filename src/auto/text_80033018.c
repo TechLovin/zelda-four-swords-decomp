@@ -120,8 +120,9 @@ void fn_80033394(JASSeqCtrl* ctrl, void* base, u32 offset) {
     ctrl->mReader.mCurPos = ctrl->mReader.mBase + offset;
 }
 
-s32 fn_800333D8(JASSeqCtrl* ctrl, JASTrack* track) {
-    if (ctrl->mReader.mBase == NULL) {
+#pragma cplusplus on
+extern "C" s32 fn_800333D8(JASSeqCtrl* ctrl, JASTrack* track) {
+    if (ctrl->mReader.mBase == 0) {
         return 0;
     }
     fn_800334D0(ctrl, 6);
@@ -137,13 +138,13 @@ s32 fn_800333D8(JASSeqCtrl* ctrl, JASTrack* track) {
     }
     fn_8003353C(ctrl);
     while ((ctrl->mWaitTimer == 0 || ctrl->unk_0x44 != 0) && ctrl->unk_0x51 == 0) {
-        if (ctrl->mParser == NULL) {
+        if (ctrl->mParser->parse(track) < 0) {
             return -1;
         }
     }
     return 0;
 }
-
+#pragma cplusplus reset
 void fn_800334D0(JASSeqCtrl* ctrl, u32 index) {
     if (ctrl->unk_0x4E & (1 << index)) {
         ctrl->unk_0x4C |= 1 << index;

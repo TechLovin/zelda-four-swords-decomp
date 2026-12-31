@@ -793,17 +793,18 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
-J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
+#pragma cplusplus on
+extern "C" J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
     J3DAnmColor_ct((J3DAnmColor*)self);
     self->base.vtable = lbl_8049A91C;
-    self->mColorR = NULL;
-    self->mColorG = NULL;
-    self->mColorB = NULL;
-    self->mColorA = NULL;
-    self->mAnmTable = NULL;
+    self->mColorR = 0;
+    self->mColorG = 0;
+    self->mColorB = 0;
+    self->mColorA = 0;
+    self->mAnmTable = 0;
     return self;
 }
-
+#pragma cplusplus reset
 J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A930;
@@ -1618,6 +1619,10 @@ J3DBlendInfo* fn_800DD950(J3DPEBlockFull* block) {
 
 void fn_800DD958(J3DPEBlockFull* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
+}
+
+void fn_800DD964(void *arg0, u16 *arg1) {
+    M2C_FIELD(arg0, u16 *, 0x38) = (u16) *arg1;
 }
 
 s32 fn_800DD970(s32 arg0) {

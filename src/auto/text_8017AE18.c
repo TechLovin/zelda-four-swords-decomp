@@ -53,3 +53,37 @@ extern const f32 lbl_8053DC98;
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 s32 fn_80237060(s32 index);
 s32 fn_8023B630(s32 index);
+
+void fn_8017AE18(UnkActor* self) {
+    self->unk_0x080 = lbl_8053DC8C;
+    self->unk_0x084 = lbl_8053DC8C;
+    self->unk_0x088 = lbl_8053DC90;
+    self->unk_0x08C = lbl_8053DC90;
+    self->unk_0x060 = lbl_8053DC94;
+    self->unk_0x064 = lbl_8053DC94;
+    self->unk_0x068 = lbl_8053DC98;
+    self->unk_0x06C = lbl_8053DC98;
+    self->unk_0x098 = (self->unk_0x090 >> 4) & 3;
+    self->unk_0x258 = self->unk_0x090 & 0xF;
+    self->unk_0x25C = (self->unk_0x090 >> 8) & 0xF;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+
+    if (fn_80237060(self->unk_0x258) == 1) {
+        self->unk_0x11C = FALSE;
+        return;
+    }
+
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x118 = fn_8023B630(self->unk_0x258);
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053DC84;
+    self->unk_0x23C = 2;
+    self->unk_0x230 = 0;
+    fn_801F0E34(self, 0x30026, 0);
+}

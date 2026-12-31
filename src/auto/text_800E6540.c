@@ -697,13 +697,10 @@ void fn_800E74A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 void fn_800E74F0(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
     JPABaseShape* shape = work->mResource->mBaseShape;
-    u32 frame = emitter->mTick;
     u32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+    u32 frame = emitter->mTick;
 
-    if (maxFrm < frame) {
-        frame = maxFrm;
-    }
-    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, maxFrm < frame ? maxFrm : frame);
 }
 
 void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
@@ -829,6 +826,10 @@ s32 fn_800E8E60(s32 *arg0) {
 
 void fn_800E9F24(void) {
 
+}
+
+void fn_800EA528(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    ptcl->mPrmColorAlphaAnm = 255.0f * (1.0f - ptcl->mTime);
 }
 
 void fn_800EA584(s32 *arg0, s32 arg1) {

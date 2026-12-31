@@ -44,3 +44,8 @@ void fn_8002C598(JASDSPChannel* self) {
     self->mFlags |= 1;
 }
 
+f32 fn_8002CE58(void) {
+    extern f32 lbl_8053A338;
+    return lbl_8053A338;
+}
+

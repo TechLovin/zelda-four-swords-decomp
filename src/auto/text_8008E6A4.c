@@ -350,6 +350,17 @@ void fn_80090F14(JUTResFont* self) {
     self->mTexPageIdx = -1;
 }
 
+u8 fn_80090F40(JUTResFont* self, const void* resFont, void* heap) {
+    if (!fn_80090FC0(self, resFont, heap)) {
+        fn_80090EF0(self);
+        fn_80090F14(self);
+        fn_8008CC6C(self);
+        self->mValid = FALSE;
+        return FALSE;
+    }
+    return TRUE;
+}
+
 u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }

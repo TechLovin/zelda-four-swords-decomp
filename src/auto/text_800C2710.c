@@ -2144,6 +2144,25 @@ s32 fn_800C6B68(void) {
     return 0xB;
 }
 
+J3DAnmColor* fn_800C6B70(J3DAnmColor* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A91C;
+        if (self != NULL) {
+            self->base.vtable = lbl_8049A930;
+            if (&self->mUpdateMaterialName != NULL) {
+                self->mUpdateMaterialName.vtable = lbl_804994B0;
+            }
+            if (self != NULL) {
+                self->base.vtable = lbl_8049AA08;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6BF4(void) {
     return 0xA;
 }

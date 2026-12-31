@@ -498,6 +498,26 @@ void* fn_8008E750(GlobalObject* object, s16 flag) {
 }
 
 #pragma use_lmw_stmw on
+JUTGraphFifo* fn_8008E880(JUTGraphFifo* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804994A0;
+        fn_8005A048(lbl_8053A95C->mFifo);
+        do {
+            fn_8005A144(&lbl_8053A960[0], &lbl_8053A960[1], &lbl_8053A960[2], &lbl_8053A960[3], &lbl_8053A960[4]);
+        } while (lbl_8053A960[2] == 0);
+        if (lbl_8053A95C == self) {
+            lbl_8053A95C = NULL;
+        }
+        fn_8008393C(lbl_8053A8A8, self->mBase);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name) {
     const ResNTABEntry* entry = self->mNameTable->mEntries;
     u16 keyCode = fn_8008EABC(self, name);

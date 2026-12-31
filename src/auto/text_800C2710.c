@@ -154,6 +154,10 @@ void fn_800C6CF8(void) {
 
 }
 
+s32 fn_800C6D68(void) {
+    return 13;
+}
+
 s32 fn_800C6DCC(void) {
     return 3;
 }

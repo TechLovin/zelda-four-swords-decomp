@@ -45,7 +45,6 @@ UnkStruct_804CB8B0* fn_8020D58C(void);
 bool fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, const u32* ignoredTypes);
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
 bool fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
-bool fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos);
 }
 
 static inline bool checkList(s32 layer, UnkPos* pos, s32 id, const u32* ignoredTypes) {
@@ -65,10 +64,10 @@ static inline bool checkTile(UnkPos* pos, s32 layer) {
 
 bool fn_8032D578(UnkStruct_8032D578* self, s32 layer, UnkPos* pos) {
     UnkIdList ignoredTypes = lbl_80541D80;
-    u8 result;
+    bool result;
 
-    if (checkList(layer, pos, self->unk_0x198, ignoredTypes.mIds) == TRUE) {
-        return TRUE;
+    if (checkList(layer, pos, self->unk_0x198, ignoredTypes.mIds) == true) {
+        return true;
     }
     result = checkTile(pos, layer);
     if (!result) {

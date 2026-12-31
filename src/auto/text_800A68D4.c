@@ -780,6 +780,15 @@ u8 fn_800AE2A0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x76);
 }
 
+void fn_800AE2A8(J2DTevBlock16* __restrict self, u32 index, const J2DTevStage* __restrict stage) {
+    self->mTevStage[index].mData[1] = stage->mData[1];
+    self->mTevStage[index].mData[2] = stage->mData[2];
+    self->mTevStage[index].mData[3] = stage->mData[3];
+    self->mTevStage[index].mData[5] = stage->mData[5];
+    self->mTevStage[index].mData[6] = stage->mData[6];
+    self->mTevStage[index].mData[7] = stage->mData[7];
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE350(J2DTevBlock16* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

@@ -416,17 +416,16 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
     }
     return self->mSectionHeap->mSeqCollection;
 }
-#pragma cplusplus reset
-extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
-    void* block = fn_8003DA30(self, id, size);
-    if (block != NULL) {
-        memcpy(block, data, size);
-        return TRUE;
-    }
-    return FALSE;
-}
-
 #pragma cplusplus on
+extern "C" bool fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
+    void* block = fn_8003DA30(self, id, size);
+    if (block == NULL) {
+        return false;
+    }
+    memcpy(block, data, size);
+    return true;
+}
+#pragma cplusplus reset
 extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
     void* archive = self->mSeqDataMgr.unk_0x24;
     JAISoundInfo* soundInfo = lbl_8053A28C;
@@ -441,6 +440,14 @@ extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
     }
     return FALSE;
 }
+
+#pragma cplusplus on
+extern "C" void* fn_8003DC90(JAUSection* self, const char* path, bool fromTail, s32 expandSwitch) {
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    return fn_80080774(path, 0, expandSwitch, 0, self->mSectionHeap->mHeap, fromTail ? 2 : 1, 0, 0, 0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -554,6 +561,14 @@ extern "C" void* fn_8003EBD4(void** self, s16 flag) {
         }
     }
     return self;
+}
+
+extern "C" s32 fn_8003EC34(JAUStreamFileTable* self, JAISoundID id) {
+    u32 index = id.mInfo.mWaveID;
+    if (index >= self->mNumFiles) {
+        return -1;
+    }
+    return self->mEntryNums[index];
 }
 
 void fn_8003EC5C(BitSet256* self, u32 index, u8 value) {

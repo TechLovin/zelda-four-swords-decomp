@@ -33,3 +33,7 @@ void fn_800C9D04(void) {
 
 }
 
+void fn_800C9D08(void) {
+
+}
+

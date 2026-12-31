@@ -89,6 +89,10 @@ void fn_80096FE8(void) {
 
 }
 
+s32 fn_80096FEC(void) {
+    return 0x10;
+}
+
 void fn_80097040(void) {
 
 }

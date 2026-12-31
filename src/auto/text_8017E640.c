@@ -40,6 +40,12 @@ void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0x24 = 1;
 }
 
+void fn_8017EACC(UnkStruct_8017EAB4* self, u8 arg1, u8 arg2, u8 arg3) {
+    self->unk_0xBC = arg1;
+    self->unk_0xBD = arg2;
+    self->unk_0xBE = arg3;
+}
+
 void fn_8017EADC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;

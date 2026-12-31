@@ -2218,6 +2218,15 @@ extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
     return defaultColor;
 }
 
+extern "C" u8 fn_800B0D74(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mColorChanNumIdx != 0xFF) {
+        return factory->mpColorChanNum[initData->mColorChanNumIdx];
+    }
+    return 0;
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

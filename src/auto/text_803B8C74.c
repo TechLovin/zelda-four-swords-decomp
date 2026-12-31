@@ -17,3 +17,7 @@ typedef struct UnkStruct_8050EC80 {
 } UnkStruct_8050EC80;
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
+
+void fn_803B8C74(u8 value) {
+    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x72 = value;
+}

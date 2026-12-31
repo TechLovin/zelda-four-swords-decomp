@@ -89,4 +89,3 @@ public:
     /* 0x1210 */ u8 unk_0x1210[0x1224 - 0x1210];
     /* 0x1224 */ s32 mTurn;
 };
-#pragma cplusplus reset

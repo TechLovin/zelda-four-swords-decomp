@@ -41,3 +41,71 @@ extern const f32 lbl_80543608;
 
 void fn_803DAC58(UnkSelectScreen* self, u8 selected, f32 ratio);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
+
+void fn_803DD3E0(UnkSelectScreen* self) {
+    f32 ratio;
+    f32 offset;
+    s32 frame;
+    s32 moveFrame;
+
+    if (self->mSelected == 3 || self->unk_0x84 != 1) {
+        if (self->mColorFrame < 30) {
+            ratio = (f32)(self->mColorFrame * self->mColorFrame) / lbl_805435F8;
+        } else {
+            ratio = lbl_805435E8 - (f32)((self->mColorFrame - 30) * (self->mColorFrame - 30)) / lbl_805435F8;
+        }
+    } else {
+        if (self->mColorFrame < 60) {
+            ratio = (f32)(self->mColorFrame * self->mColorFrame) / lbl_80543608;
+        } else {
+            ratio = lbl_805435E8 - (f32)((self->mColorFrame - 60) * (self->mColorFrame - 60)) / lbl_80543608;
+        }
+    }
+
+    moveFrame = self->mMoveFrame;
+    frame = 10 - moveFrame;
+    if (moveFrame < 5) {
+        frame = moveFrame;
+    }
+    offset = lbl_805435FC * (f32)(frame * frame) / lbl_80543600;
+
+    switch (self->mSelected) {
+    case 0:
+        fn_80402E08(self->unk_0x34, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x38, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x30, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x44, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x48, lbl_80543604, lbl_80543604);
+        fn_803DAC58(self, self->mSelected, ratio);
+        self->unk_0x40->mPane->mVisible = FALSE;
+        break;
+    case 1:
+        fn_80402E08(self->unk_0x34, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x38, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x30, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x44, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x48, lbl_80543604, offset);
+        fn_803DAC58(self, self->mSelected, ratio);
+        self->unk_0x40->mPane->mVisible = FALSE;
+        break;
+    case 2:
+        fn_80402E08(self->unk_0x34, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x38, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x30, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x44, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x48, lbl_80543604, lbl_80543604);
+        fn_803DAC58(self, self->mSelected, ratio);
+        self->unk_0x40->mPane->mVisible = FALSE;
+        break;
+    default:
+        fn_80402E08(self->unk_0x34, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x38, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x44, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x48, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x30, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x40, lbl_80543604, offset);
+        fn_803DAC58(self, self->mSelected, ratio);
+        self->unk_0x40->mPane->mVisible = TRUE;
+        break;
+    }
+}

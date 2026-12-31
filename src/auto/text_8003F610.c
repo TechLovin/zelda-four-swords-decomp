@@ -406,6 +406,7 @@ extern s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* f
 extern s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback); // CARDReadAsync
 extern void fn_80057F04(s32 chan, s32 result);                // WriteCallback
 extern s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback); // CARDMountAsync
+extern s32 fn_80056BB8(s32 chan, u16 encode, CARDCallback callback); // __CARDFormatRegionAsync
 extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
 extern BOOL fn_80072574(s32 chan);                            // EXIProbe
 extern BOOL fn_800727B4(s32 chan);                            // EXIDetach

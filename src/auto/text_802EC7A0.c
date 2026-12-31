@@ -52,3 +52,23 @@ extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 }
 
+extern "C" void fn_802EC7A0(UnkActor_802EC7A0* self) {
+    switch (self->mState) {
+    case 0:
+        if (self->unkVirtual_0x34()) {
+            lbl_8053AB10->unk_0x24->requestUnk7F5();
+            if (lbl_8053AB10->unk_0x24->requestUnk7F5() == TRUE) {
+                self->mState = 1;
+                self->mTimer = self->mDuration;
+            }
+        }
+        break;
+    case 1:
+        lbl_8053AB10->unk_0x24->requestUnk7F5();
+        self->mTimer--;
+        if (self->mTimer == 0) {
+            self->unk_0x11C = 0;
+        }
+        break;
+    }
+}

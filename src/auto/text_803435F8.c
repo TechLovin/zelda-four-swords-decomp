@@ -63,3 +63,73 @@ extern const f32 lbl_80542314;
 extern const f32 lbl_80542348;
 
 void fn_8034335C(UnkActor_803435F8* self, s32 layer, Vec3f* pos);
+
+void fn_803435F8(UnkActor_803435F8* self) {
+    self->unk_0x244 = self->mParams & 0xFFF;
+    self->unk_0x118 = 0x80;
+    self->unk_0x230 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x248 = (self->mParams >> 12) & 3;
+    self->mType = (self->mParams >> 16) & 0xF;
+    self->unk_0x261 = 0;
+    self->unk_0x250 = 0x100000D;
+    self->unk_0x108 = 10000;
+    self->unk_0x080.left = lbl_80542310;
+    self->unk_0x080.top = lbl_80542310;
+    self->unk_0x080.right = lbl_80542314;
+    self->unk_0x080.bottom = lbl_80542314;
+    self->unk_0x060.left = lbl_80542310;
+    self->unk_0x060.top = lbl_80542310;
+    self->unk_0x060.right = lbl_80542314;
+    self->unk_0x060.bottom = lbl_80542314;
+    self->unk_0x070.left = lbl_80542310;
+    self->unk_0x070.top = lbl_80542310;
+    self->unk_0x070.right = lbl_80542314;
+    self->unk_0x070.bottom = lbl_80542314;
+    self->unk_0x254 = lbl_805422F8;
+    self->unk_0x258 = lbl_805422F8;
+    self->unk_0x25C = lbl_805422F8;
+
+    switch (self->mType) {
+        case 0:
+            self->unk_0x080.left = lbl_805422EC;
+            self->unk_0x080.top = lbl_805422EC;
+            self->unk_0x080.right = lbl_805422EC;
+            self->unk_0x080.bottom = lbl_805422EC;
+            self->unk_0x060.left = lbl_805422EC;
+            self->unk_0x060.top = lbl_805422EC;
+            self->unk_0x060.right = lbl_805422EC;
+            self->unk_0x060.bottom = lbl_805422EC;
+            self->unk_0x070.left = lbl_805422EC;
+            self->unk_0x070.top = lbl_805422EC;
+            self->unk_0x070.right = lbl_805422EC;
+            self->unk_0x070.bottom = lbl_805422EC;
+            self->unk_0x254 = self->unk_0x258 = self->unk_0x25C = lbl_805422EC;
+            break;
+        case 1:
+            self->mPos.z = lbl_80542348;
+            self->unk_0x230 = 2;
+            if (lbl_8053AAF8->unk_0x7F == 1) {
+                self->unk_0x261 = 1;
+            }
+            break;
+        case 2:
+            self->unk_0x230 = 3;
+            if (lbl_8053AAF8->unk_0x7F == 1) {
+                self->unk_0x261 = 1;
+            }
+            break;
+        case 3:
+            fn_8034335C(self, self->mLayer, &self->mPos);
+            self->unk_0x230 = 7;
+            self->unk_0x234 = 3;
+            break;
+    }
+
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+}

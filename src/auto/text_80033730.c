@@ -38,6 +38,8 @@ extern void fn_80033098(u16* registers, s32 index, u32 value);
 extern u16 fn_80038128(JASTrack* track, u32 index);
 extern void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value);
 extern s32 fn_8003611C(JASTrack* track);
+extern void fn_80037050(JASTrack* track, u32 index, u32 value);
+extern void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release);
 
 extern u8 lbl_80493624[];
 void dtor_80084580(void* ptr);

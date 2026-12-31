@@ -983,6 +983,10 @@ void fn_800DDAF8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xF) = arg1;
 }
 
+u8 fn_800DDB0C(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xF);
+}
+
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }

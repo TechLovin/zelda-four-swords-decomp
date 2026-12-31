@@ -64,8 +64,31 @@ static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-/* Quadratic ease-in: the part of distance covered at time t (0 to 1). */
-static inline f32 easeIn(f32 distance, f32 t) {
-    return distance * t * t;
+/* Quadratic ease-in from start to start + change. */
+static inline f32 easeIn(f32 time, f32 start, f32 change, f32 duration) {
+    time /= duration;
+    change = change * time * time;
+    return start + change;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8040F16C(UnkStruct_8040F16C* self) {
+    self->unk_0x434 += 0x200;
+    self->unk_0x436 += 0x400;
+    self->unk_0x3A0 = lbl_805438FC * sinShort(self->unk_0x434);
+    self->unk_0x3A4 = lbl_805438E8 * sinShort(self->unk_0x436);
+
+    if (self->unk_0x358 < 90) {
+        f32 t = self->unk_0x358 / lbl_80543914;
+        f32 distance = lbl_80543984 * t * t;
+        self->unk_0x3A4 += lbl_80543944 + distance;
+    } else {
+        self->mSoundObject->startSound(0x400E3);
+        if (self->unk_0x358 >= lbl_8050DB0C.unk_0x2CA + 90) {
+            self->unk_0x358 = 0;
+            self->unk_0x350 = 21;
+        }
+    }
 }
 #pragma cplusplus reset

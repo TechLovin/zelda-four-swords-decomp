@@ -236,6 +236,9 @@ struct JUTPalette {
 typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();
 
+    u32 getTexGenNum() const { return mTexGenNum; }
+    J2DTevBlock* getTevBlock() const { return mTevBlock; }
+
     /* 0x04 */ u32 unk_0x04;
     /* 0x08 */ u32 mMaterialMode;
     /* 0x0C */ u16 mIndex;

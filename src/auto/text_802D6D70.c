@@ -66,6 +66,13 @@ void fn_802D752C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131EF = value;
 }
 
+u8 fn_802D7544(UnkStruct_802D7544* self, s32 index) {
+    if (index >= 0 && index < 256) {
+        return self->unk_0x9968[self->unk_0x18][self->unk_0x14][index];
+    }
+    return 0;
+}
+
 BOOL fn_802D7804(UnkStruct_8053AAF8_04_0C* self, s32 index, u16 mask) {
     u16 flags = self->unk_0x131B8[index];
 

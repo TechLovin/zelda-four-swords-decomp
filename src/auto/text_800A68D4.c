@@ -927,6 +927,10 @@ void fn_800AEC28(J2DTevBlock1* self, u16 fontNo) {
     self->mFontNo = fontNo;
 }
 
+u16 fn_800AEC30(J2DTevBlock1* self) {
+    return self->mFontNo;
+}
+
 void fn_800AED20(void) {
 
 }

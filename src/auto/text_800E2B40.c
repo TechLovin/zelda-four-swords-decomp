@@ -120,6 +120,11 @@ u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) 
     return size;
 }
 
+extern u32 lbl_8053A9E8;
+void fn_800E3890(u32 arg0) {
+    lbl_8053A9E8 = arg0;
+}
+
 extern u8 lbl_8049BDF8[];
 void dtor_80084580(void* ptr);
 void* fn_800E3994(void* self, s16 flag) {

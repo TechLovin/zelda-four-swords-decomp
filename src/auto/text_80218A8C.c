@@ -11,3 +11,8 @@ typedef struct UnkClass_80218A8C {
 
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 
+UnkClass_80218A8C* fn_80218A8C(UnkClass_80218A8C* self) {
+    self->unk_0x0 = 0;
+    self->unk_0x4 = fn_801CD664(121) + 60;
+    return self;
+}

@@ -38,3 +38,11 @@ typedef struct UnkActor {
 
 void fn_800FE8C0(UnkAnim* self);
 void fn_80216A8C(UnkActorRect* self);
+
+void fn_801C2E70(UnkActor* self) {
+    self->unk_0x340.mDirection = self->unk_0x098;
+    if ((self->unk_0x248 != 0x13 || self->unk_0x24C <= 1) && !(self->unk_0x230 & 0x80000)) {
+        fn_800FE8C0(&self->unk_0x340);
+    }
+    fn_80216A8C(&self->unk_0x528);
+}

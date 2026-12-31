@@ -84,6 +84,41 @@ extern void* lbl_804989F8[]; /* TLinkList_factory vtable */
 void* fn_80084370(u32 size);    /* operator new */
 void dtor_80084580(void* ptr);  /* operator delete */
 
+/* MSL's FILE (member names after MSL's) */
+typedef void* __file_handle;
+typedef s32 (*__pos_proc)(__file_handle file, u32* position, s32 mode, void* ref_con);
+typedef s32 (*__io_proc)(__file_handle file, u8* buff, u32* count, void* ref_con);
+typedef s32 (*__close_proc)(__file_handle file);
+
+typedef struct FILE {
+    /* 0x00 */ __file_handle handle;
+    /* 0x04 */ u32 file_mode;
+    /* 0x08 */ u32 file_state;
+    /* 0x0C */ u8 is_dynamically_allocated;
+    /* 0x0D */ u8 char_buffer;
+    /* 0x0E */ u8 char_buffer_overflow;
+    /* 0x0F */ u8 ungetc_buffer[2];
+    /* 0x12 */ u16 ungetwc_buffer[2];
+    /* 0x18 */ u32 position;
+    /* 0x1C */ u8* buffer;
+    /* 0x20 */ u32 buffer_size;
+    /* 0x24 */ u8* buffer_ptr;
+    /* 0x28 */ u32 buffer_len;
+    /* 0x2C */ u32 buffer_alignment;
+    /* 0x30 */ u32 saved_buffer_len;
+    /* 0x34 */ u32 buffer_pos;
+    /* 0x38 */ __pos_proc position_proc;
+    /* 0x3C */ __io_proc read_proc;
+    /* 0x40 */ __io_proc write_proc;
+    /* 0x44 */ __close_proc close_proc;
+    /* 0x48 */ void* ref_con;
+    /* 0x4C */ struct FILE* next_file_struct;
+} FILE;
+
+void __prep_buffer(FILE* file);
+
+extern u8 lbl_80497DF0[]; /* __lower_map */
+
 /* fdlibm (MSL) */
 extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */

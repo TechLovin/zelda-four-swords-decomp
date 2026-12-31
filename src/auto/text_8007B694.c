@@ -170,6 +170,17 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
+BOOL fn_8007D0B0(JKRArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == NULL) {
+        return FALSE;
+    }
+    fileEntry->data = NULL;
+    fn_800838F4(resource, self->mHeap);
+    return TRUE;
+}
+
 BOOL fn_8007D110(JKRArchive* self, void* resource) {
     SDIFileEntry* fileEntry = fn_8007C640(self, resource);
 

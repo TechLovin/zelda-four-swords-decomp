@@ -570,7 +570,7 @@ SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     return NULL;
 }
 
-SDIFileEntry* fn_8007C59C(JKRArchive* self, const char* name) {
+SDIFileEntry* fn_8007C59C(const JKRArchive* self, const char* name) {
     SDIFileEntry* fileEntry = self->mFiles;
     JKRArcName arcName;
     u32 i;
@@ -768,6 +768,61 @@ extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" u32 fn_8007CE4C(JKRArchive* self, void* buffer, u32 bufferSize, u32 type, const char* name) {
+    SDIFileEntry* fileEntry;
+
+    if (type == 0 || type == '????') {
+        fileEntry = fn_8007C59C(self, name);
+    } else {
+        fileEntry = fn_8007C140(self, type, name);
+    }
+    if (fileEntry != 0) {
+        u32 size;
+
+        ((JKRArchiveBase*)self)->fetchResource(buffer, bufferSize, fileEntry, &size);
+        return size;
+    }
+    return 0;
+}
+
+#pragma cplusplus on
+extern "C" u32 fn_8007CEF8(JKRArchive* self, void* buffer, u32 bufferSize, const char* path) {
+    SDIFileEntry* fileEntry;
+
+    if (*path == '/') {
+        fileEntry = fn_8007C234(self, path + 1, 0);
+    } else {
+        fileEntry = fn_8007C234(self, path, lbl_8053A7F0);
+    }
+    if (fileEntry != 0) {
+        u32 size;
+
+        ((JKRArchiveBase*)self)->fetchResource(buffer, bufferSize, fileEntry, &size);
+        return size;
+    }
+    return 0;
+}
+
+#pragma cplusplus on
+extern "C" u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id) {
+    SDIFileEntry* fileEntry = fn_8007C674(self, id);
+
+    if (fileEntry != 0) {
+        u32 size;
+
+        ((JKRArchiveBase*)self)->fetchResource(buffer, bufferSize, fileEntry, &size);
+        return size;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -925,6 +980,18 @@ typedef struct JKRDecomp {
 extern JKRDecomp* lbl_8053A7F8; // JKRDecomp::sDecompObject
 
 JKRDecomp* fn_8007E094(JKRDecomp* self, s32 priority); // JKRDecomp's constructor
+
+JKRDecomp* fn_8007E034(s32 priority) {
+    if (lbl_8053A7F8 == NULL) {
+        JKRDecomp* decomp = (JKRDecomp*)fn_8008440C(sizeof(JKRDecomp), lbl_8053A8A8, 0);
+
+        if (decomp != NULL) {
+            decomp = fn_8007E094(decomp, priority);
+        }
+        lbl_8053A7F8 = decomp;
+    }
+    return lbl_8053A7F8;
+}
 
 JKRDecomp* fn_8007E094(JKRDecomp* self, s32 priority) {
     fn_80085474(&self->mThread, 0x4000, 0x10, priority);

@@ -944,6 +944,57 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+void* fn_8042A970(THPVideoDecode* self, void* param) {
+    THPReadBuffer readBuffer;
+    s32 readSize;
+    s32 nextSize;
+    s32 readFrame;
+    BOOL enabled;
+    u32 frame;
+
+    readSize = lbl_8052AAD0.mInitReadSize;
+    readBuffer.mPtr = param;
+
+    for (readFrame = 0;; readFrame++) {
+        if (lbl_8052AAD0.mAudioExist) {
+            while (lbl_8052AAD0.mVideoDecodeCount < 0) {
+                enabled = OSDisableInterrupts();
+                lbl_8052AAD0.mVideoDecodeCount++;
+                OSRestoreInterrupts(enabled);
+                frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+                if (frame == lbl_8052AAD0.mNumFrames - 1) {
+                    if (!(lbl_8052AAD0.mPlayFlag & 1)) {
+                        break;
+                    }
+                    readSize = *(s32*)readBuffer.mPtr;
+                    readBuffer.mPtr = lbl_8052AAD0.mMovieData;
+                } else {
+                    nextSize = *(s32*)readBuffer.mPtr;
+                    readBuffer.mPtr += readSize;
+                    readSize = nextSize;
+                }
+                readFrame++;
+            }
+        }
+
+        readBuffer.mFrameNumber = readFrame;
+        fn_8042E64C(&readBuffer);
+        frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+        if (frame == lbl_8052AAD0.mNumFrames - 1) {
+            if (lbl_8052AAD0.mPlayFlag & 1) {
+                readSize = *(s32*)readBuffer.mPtr;
+                readBuffer.mPtr = lbl_8052AAD0.mMovieData;
+            } else {
+                fn_80045FCC(&self->mThread);
+            }
+        } else {
+            nextSize = *(s32*)readBuffer.mPtr;
+            readBuffer.mPtr += readSize;
+            readSize = nextSize;
+        }
+    }
+}
+
 void* fn_8042AAA8(THPVideoDecode* self, void* param) {
     THPReadBuffer* readBuffer;
     BOOL enabled;

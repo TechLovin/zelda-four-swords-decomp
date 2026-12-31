@@ -429,6 +429,17 @@ void fn_80079040(void) {
 
 }
 
+extern u8 lbl_80498B20[];
+void* fn_80079044(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80498B20;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8007908C(void) {
 
 }

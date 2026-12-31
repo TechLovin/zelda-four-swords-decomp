@@ -124,3 +124,16 @@ inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     return compression;
 }
 
+JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection) {
+    fn_8007BC7C(self, entryNum, 3);
+    self->vtbl = lbl_80498D88;
+    self->mMountDirection = mountDirection;
+    if (!fn_8007FD44(self, entryNum)) {
+        return self;
+    }
+    self->mVolumeType = 'RARC';
+    self->mVolumeName = self->mStringTable + self->mNodes->nameOffset;
+    fn_80087010(&lbl_8052E844, &self->mFileLoaderLink);
+    self->mIsMounted = TRUE;
+    return self;
+}

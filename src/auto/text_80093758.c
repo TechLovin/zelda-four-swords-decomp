@@ -615,6 +615,14 @@ extern "C" void fn_8009395C(J2DOrthoGraph* self, TBox2* dst, const TBox2* src) {
     dst->intersect(self->mScissorBounds);
 }
 
+extern "C" void fn_80093A68(f32 x1, f32 y1, f32 x2, f32 y2, TColor color, int lineWidth) {
+    J2DStackOrthoGraph graf;
+    fn_80094598(graf.getGraf(), lineWidth);
+    graf.getGraf()->setColor(color);
+    graf.getGraf()->moveTo(x1, y1);
+    graf.getGraf()->lineTo(x2, y2);
+}
+
 #pragma cplusplus on
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
     fn_80093C18(TBox2(x, y, x + width, y + height), color);
@@ -758,15 +766,19 @@ extern "C" void fn_800946C0(J2DGrafContext* __restrict self, const TBox2& __rest
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0xB0, 0, 5);    /* GX_LINESTRIP */
     f32 z = 0.0f;
-    GXPosition3f32(box.i.x, box.i.y, z);
+    f32 y1 = box.f.y;
+    f32 x1 = box.f.x;
+    f32 y0 = box.i.y;
+    f32 x0 = box.i.x;
+    GXPosition3f32(x0, y0, z);
     GXColor1u32(self->mColorTL);
-    GXPosition3f32(box.f.x, box.i.y, z);
+    GXPosition3f32(x1, y0, z);
     GXColor1u32(self->mColorTR);
-    GXPosition3f32(box.f.x, box.f.y, z);
+    GXPosition3f32(x1, y1, z);
     GXColor1u32(self->mColorBL);
-    GXPosition3f32(box.i.x, box.f.y, z);
+    GXPosition3f32(x0, y1, z);
     GXColor1u32(self->mColorBR);
-    GXPosition3f32(box.i.x, box.i.y, z);
+    GXPosition3f32(x0, y0, z);
     GXColor1u32(self->mColorTL);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }

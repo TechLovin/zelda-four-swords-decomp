@@ -91,37 +91,17 @@ static inline const UnkBox* getLayerBox(s32 layer) {
     return &scene->unk_0xDC;
 }
 
-static inline void startChildren(UnkActor_80209014* self) {
-    for (s32 i = 0; i < 4; i++) {
-        UnkTarget_80209014* child = getChild(self, i);
-        if (child != NULL) {
-            fn_8020B500(child);
-        }
-    }
-}
-
-static inline void deactivateChildren(UnkActor_80209014* self) {
-    for (s32 i = 0; i < 4; i++) {
-        UnkTarget_80209014* child = getChild(self, i);
-        if (child != NULL) {
-            child->setActive(FALSE);
-        }
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80209014(UnkActor_80209014* actor) {
-    s32 i;
-    UnkActor_80209014* self = actor;
-
+extern "C" void fn_80209014(UnkActor_80209014* self) {
     fn_80207A60(self);
     switch (self->mState) {
     case 2:
         break;
     case 0:
         if ((self->unk_0x348 == 0 && self->mTimer >= self->unk_0x250) || self->unkVirtual_0x34()) {
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 UnkTarget_80209014* child = getChild(self, i);
                 if (child != NULL) {
                     fn_8020B500(child);
@@ -142,11 +122,11 @@ extern "C" void fn_80209014(UnkActor_80209014* actor) {
             box = &scene->unk_0xDC;
         }
         if (self->mPos.x < box->left - lbl_8053F924 || self->mPos.x > lbl_8053F924 + box->right) {
-            self->setActive(FALSE);
-            for (i = 0; i < 4; i++) {
+            self->unk_0x11C = false;
+            for (s32 i = 0; i < 4; i++) {
                 UnkTarget_80209014* child = getChild(self, i);
                 if (child != NULL) {
-                    child->setActive(FALSE);
+                    child->unk_0x11C = false;
                 }
             }
         }

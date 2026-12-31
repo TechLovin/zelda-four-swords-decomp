@@ -145,6 +145,8 @@ void fn_80116458(UnkActor_80116458* self) {
     UnkDrawParams params;
     Mtx mtx;
     void* texture;
+    s32 layer;
+    const Vec3f* pos;
 
     if (self->unk_0x230 >= 10) {
         fn_801158B8(self);
@@ -157,12 +159,16 @@ void fn_80116458(UnkActor_80116458* self) {
     params.unk_0x1C = 1;
     params.unk_0x1D = 1;
     Mtx_clearTranslation(mtx);
-    Mtx_setScale(mtx, lbl_8053C730, lbl_8053C730, lbl_8053C730);
+    Mtx_setScale(mtx, 0.8f, 0.8f, 0.8f);
     params.mMtx = &mtx;
     if (self->unk_0x254 < 4) {
         texture = self->unk_0x31C[self->unk_0x254];
-        if (texture != NULL && self->mLayer < 8) {
-            fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+        if (texture != NULL) {
+            pos = &self->mPos;
+            layer = self->mLayer;
+            if (layer < 8) {
+                fn_802F745C(lbl_8053AB10->unk_0x20, pos, texture, &params);
+            }
         }
     }
 }

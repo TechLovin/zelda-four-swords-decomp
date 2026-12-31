@@ -2324,6 +2324,15 @@ extern "C" u16 fn_800B0FD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
     return 0xFFFF;
 }
 
+extern "C" u16 fn_800B1020(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mFontNoIdx != 0xFFFF) {
+        return factory->mpFontNo[initData->mFontNoIdx];
+    }
+    return 0xFFFF;
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

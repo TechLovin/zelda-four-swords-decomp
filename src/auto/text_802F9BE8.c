@@ -56,10 +56,7 @@ static inline s32 getDataSize(u8* src) {
     } else {
         size = lbl_8053AAF8->unk_0xA4->getResSize(src);
     }
-    if (size < 0) {
-        return 0x2000;
-    }
-    return size;
+    return size < 0 ? 0x2000 : size;
 }
 
 static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
@@ -72,5 +69,18 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
 
 static inline u16 readU16LE(const u8* data) {
     return data[0] | (data[1] << 8);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F9BE8(UnkStruct_802F9BE8* self, u8* src, s32 offset, u32 start, u32 size) {
+    u32 end = size == 0 ? getDataSize(src) : size;
+    u8* data = expandData(self, src) + offset;
+    u32 index = start / 2;
+
+    for (u32 i = start; i < end; i += 2) {
+        self->unk_0x24[index] = readU16LE(&data[i]);
+        index++;
+    }
 }
 #pragma cplusplus reset

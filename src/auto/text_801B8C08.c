@@ -37,3 +37,20 @@ static inline u8 isState1To3Or5(UnkActor* self) {
     }
     return result;
 }
+
+void fn_801B8C08(UnkActor* self) {
+    s32 index = 0;
+    f32 speed;
+
+    if (isState1To3Or5(self)) {
+        index = 1;
+    }
+    fn_801D22A0(&self->mAnim, index, 2);
+
+    speed = lbl_8053EB24;
+    if (self->mState == 3) {
+        speed = lbl_8053EB50;
+    }
+    self->mAnim.speed = speed;
+    fn_801CE4BC(self);
+}

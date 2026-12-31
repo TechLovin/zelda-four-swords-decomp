@@ -345,8 +345,8 @@ typedef struct J2DTevBlock4 : public J2DTevBlock {
 } J2DTevBlock4;
 #pragma cplusplus reset
 
-typedef struct J2DTevBlock2 {
-    /* 0x00 */ void* vtable;
+#pragma cplusplus on
+typedef struct J2DTevBlock2 : public J2DTevBlock {
     /* 0x04 */ u16 mTexNo[2];
     /* 0x08 */ u16 mFontNo;
     /* 0x0A */ J2DTevOrder mTevOrder[2];
@@ -364,6 +364,7 @@ typedef struct J2DTevBlock2 {
     /* 0x74 */ JUTFont* mFont;
     /* 0x78 */ u8 mUndeleteFlag;
 } J2DTevBlock2;
+#pragma cplusplus reset
 
 typedef struct J2DTevBlock1 {
     /* 0x00 */ void* vtable;

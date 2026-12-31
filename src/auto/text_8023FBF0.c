@@ -35,3 +35,11 @@ void fn_8023FC10(UnkPlayer* player, s32 arg1) {
 s32 fn_8023FC24(UnkPlayer* player) {
     return player->unk_0xBEC;
 }
+
+s32 fn_8023FC2C(UnkPlayer* player) {
+    if (player->unk_0xD2D == 1) {
+        return 0;
+    }
+    return player->unk_0x498 == 0 ? 0 : player->unk_0x494;
+}
+

@@ -291,6 +291,13 @@ void fn_8002D434(JASDspTChannel* self) {
     self->mIirFilterParams[4] = 0;
 }
 
+void fn_8002D4C4(JASDspTChannel* self, s16* params) {
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        self->mIirFilterParams[i] = params[i];
+    }
+}
+
 void fn_8002D508(JASDspTChannel* self, s16* params) {
     s32 i;
     for (i = 0; i < 8; i++) {

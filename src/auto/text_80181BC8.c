@@ -81,6 +81,14 @@ void fn_80182650(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
+void fn_80182660(UnkActor* self, const Vec3f* pos) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&pos->x;
+    f32 z = pos->z;
+
+    *(__vec2x32float__*)&self->unk_0x00C.x = xy;
+    self->unk_0x00C.z = z;
+}
+
 void fn_80182674(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;
@@ -90,5 +98,14 @@ void fn_80182674(Vec3f* __restrict dst, const Vec3f* __restrict src) {
 void fn_80182690(Vec2f* __restrict dst, const Vec2f* __restrict src) {
     dst->x = src->x;
     dst->y = src->y;
+}
+
+UnkBox* fn_801826A4(s32 arg0) {
+    UnkScene* scene = fn_802D6A9C();
+
+    if (arg0 < 8) {
+        return &scene->unk_0xCC;
+    }
+    return &scene->unk_0xDC;
 }
 

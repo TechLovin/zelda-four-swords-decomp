@@ -257,6 +257,10 @@ static inline f32 sqrtf(f32 x) {
     return x;
 }
 
+static inline f32 getLength(f32 x, f32 y) {
+    return sqrtf(x * x + y * y);
+}
+
 static inline s16 atan2s(f32 y, f32 x) {
     f32 angle = fn_80093340(lbl_80534C00, y, x);
     return angle * lbl_8053E360;

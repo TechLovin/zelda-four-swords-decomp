@@ -487,6 +487,21 @@ extern "C" JASWaveBank* fn_8003DDA4(JAUSection* self, u32 bankNo, const void* da
     return 0;
 }
 
+extern "C" bool fn_8003DE70(JAUSection* self, u32 bankNo, u32 arcMask) {
+    if (testBit(&self->mRegisteredWaveBanks, bankNo)) {
+        JASWaveBank* waveBank = self->mSectionHeap->mWaveBanks.get(bankNo);
+        if (waveBank != NULL) {
+            for (u32 i = 0; i < waveBank->getArcCount(); i++) {
+                if (arcMask & (1 << i)) {
+                    fn_80031158(waveBank->getWaveArc(i), 0);
+                }
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
 extern "C" bool fn_8003DF84(JAUSection* self, u32 bankNo) {
     if (testBit(&self->mRegisteredWaveBanks, bankNo)) {
         JASWaveBank* waveBank = self->mSectionHeap->mWaveBanks.get(bankNo);

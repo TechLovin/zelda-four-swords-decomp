@@ -4,10 +4,11 @@
 #pragma cplusplus on
 
 struct Vec3f {
-    void set(const Vec3f& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
+    void set(const Vec3f& other) { set(other.x, other.y, other.z); }
+    void set(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
     }
 
     /* 0x0 */ f32 x;
@@ -33,3 +34,16 @@ struct UnkStruct_8030E718 {
     /* 0x1F0 */ Vec3f unk_0x1F0[128];
     /* 0x7F0 */ s32 unk_0x7F0; // number of positions in unk_0x1F0
 };
+
+extern "C" bool fn_8030C210(UnkStruct_8030E718* self, const Vec3f* pos) {
+    bool added = false;
+
+    if (self->unk_0x7F0 < 128) {
+        if (self->unk_0x154.isInside(pos->x, pos->y)) {
+            self->unk_0x1F0[self->unk_0x7F0].set(*pos);
+            self->unk_0x7F0++;
+            added = true;
+        }
+    }
+    return added;
+}

@@ -91,10 +91,6 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void fn_804310CC(UnkSelectWindow* self);
 }
 
-/* Scales the pane by the same factor both ways */
-static inline void UnkPane_setScale(UnkPane* self, f32 scale) {
-    fn_80402CE0(self, scale, scale);
-}
 
 extern "C" void fn_803D5554(UnkClass_803D5090* self) {
     s32 i;

@@ -55,15 +55,10 @@ extern const f32 lbl_80543868; /* 0.5f */
 
 #pragma cplusplus on
 extern "C" void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY) {
-    f32 y;
-    f32 height;
-    f32 x;
-    f32 width;
-
-    width = self->mPane->getWidth();
-    x = fn_80095FB4(self->mPane)->x1;
-    height = self->mPane->getHeight();
-    y = fn_80095FB4(self->mPane)->y1;
+    f32 width = self->mPane->getWidth();
+    f32 x = self->getPosX();
+    f32 height = self->mPane->getHeight();
+    f32 y = self->getPosY();
 
     self->mPane->resize(self->mWidth * scaleX, self->mHeight * scaleY);
     self->mPane->move(x + lbl_80543868 * width - lbl_80543868 * self->mPane->getWidth(),

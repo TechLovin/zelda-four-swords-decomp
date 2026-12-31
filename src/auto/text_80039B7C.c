@@ -29,15 +29,15 @@ void* fn_8003A528(void* self, s16 flag);
 void dtor_80084580(void* ptr);
 void fn_8003D7F4(UnkNode* node, s32 arg1, s32 arg2);
 void fn_8003E818(UnkNode* node, s32 arg1);
+void* fn_8003E074(UnkNode* node, void* arg1, u32 index);
+void* fn_8003D990(UnkNode* node, void* data, u32 size);
+void* fn_8003D65C(UnkNode* node, void* data, u32 size, u8 arg3);
+BOOL fn_8003DB58(UnkNode* node, u32* id, void* dst, u32 size);
 
 s32 fn_8003A5DC(void) {
     return 0;
 }
 
-void* fn_8003E074(UnkNode* node, void* arg1, u32 index);
-void* fn_8003D990(UnkNode* node, void* data, u32 size);
-void* fn_8003D65C(UnkNode* node, void* data, u32 size, u8 arg3);
-BOOL fn_8003DB58(UnkNode* node, u32* id, void* dst, u32 size);
 void* fn_8003AB68(UnkNodeOwner* self, void* data, u32 size) {
     return fn_8003D990(self->unk_0x0C, data, size);
 }

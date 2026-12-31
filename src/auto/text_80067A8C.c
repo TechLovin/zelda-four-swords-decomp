@@ -251,6 +251,18 @@ extern u32 lbl_8053A750;
 extern s32 lbl_8053A754;
 extern u8 lbl_8053A75C;
 
+/* SI (serial interface) driver */
+typedef struct SIControl {
+    /* 0x00 */ s32 chan;
+    /* 0x04 */ u32 poll;
+    /* 0x08 */ u32 inputBytes;
+    /* 0x0C */ void* input;
+    /* 0x10 */ void (*callback)(s32 chan, u32 error, void* context);
+} SIControl;
+
+extern SIControl Si_80498424;
+volatile u32 __SIRegs[64] : 0xCC006400;
+
 /* sinf */
 f32 fn_80070578(f32 x) {
     return (f32)fn_8007023C(x);

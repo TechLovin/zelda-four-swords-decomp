@@ -84,10 +84,6 @@ static inline s32 getTurn(const UnkPlayer* player) {
     return turn;
 }
 
-static inline s32 getIndex(const UnkPlayer* player) {
-    return player->mIndex;
-}
-
 /* position of this player behind the leader, 0 for the leader */
 static inline s32 getOrder(const UnkPlayer* player) {
     s32 num;

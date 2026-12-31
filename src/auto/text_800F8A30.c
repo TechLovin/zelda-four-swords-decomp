@@ -45,3 +45,49 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800F8A30(UnkActor* self) {
+    if (self->unk_0x230 == 0) {
+        self->mParent = (UnkActor*)fn_801F666C(fn_801F856C(), self->mParams & 0xFFFF);
+    }
+    self->unk_0x230++;
+
+    if (self->unk_0x248 == 1) {
+        switch (self->mState) {
+            case 0:
+                switch (self->mSubState) {
+                    case 0:
+                        if (self->mParent->unk_0x230 == 1) {
+                            self->mTimer = 0;
+                            self->mSubState++;
+                        }
+                        break;
+                    case 1:
+                        self->mTimer++;
+                        if (self->mTimer > self->mDelay) {
+                            self->mState = 1;
+                            self->unk_0xB0 = 0x80004;
+                            fn_801F0E34(self, 0x40029, 0);
+                        }
+                        break;
+                }
+                break;
+            case 1:
+                fn_800F953C(self);
+                break;
+            case 2:
+                fn_800F9170(self);
+                break;
+        }
+        if (self->mParent->unk_0x2AD == 1) {
+            self->unkVirtual_0x24();
+        }
+    } else {
+        fn_800F8BAC(self);
+        if (self->mParent->unk_0x2AD == 2) {
+            self->unkVirtual_0x24();
+        }
+    }
+}
+#pragma cplusplus reset

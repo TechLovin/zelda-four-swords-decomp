@@ -74,8 +74,8 @@ void* fn_8007B1F4(GlobalObject* object, s16 flag) {
     return object;
 }
 
-void fn_8007B418(void);
-void fn_8007B248(void) {
-    fn_8007B418();
+void fn_8007B418(JKRAMCommand* command); // JKRAramPiece::startDMA
+void fn_8007B248(JKRAMCommand* command) {
+    fn_8007B418(command);
 }
 

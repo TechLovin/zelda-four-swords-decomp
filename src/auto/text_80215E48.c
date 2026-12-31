@@ -1,2 +1,14 @@
 /* Functions from 0x80215E48 to 0x80215ECC, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkEntry {
+    /* 0x00 */ s32 mId;
+    /* 0x04 */ u8 unk_0x4[0x20];
+} UnkEntry; // size 0x24
+
+typedef struct UnkEntryList {
+    /* 0x0 */ s32 mCount;
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ UnkEntry mEntries[1]; // mCount entries
+} UnkEntryList;
+

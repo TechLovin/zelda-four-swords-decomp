@@ -1571,6 +1571,29 @@ extern "C" bool fn_800AD76C(J2DTevBlock16* self, JUTFont* font) {
     return true;
 }
 
+extern "C" bool fn_800AD7E8(J2DTevBlock16* self, u32 index, const ResTLUT* tlut) {
+    if (index >= 8) {
+        return false;
+    }
+    if (tlut != NULL) {
+        if (self->mPalette[index] == NULL) {
+            self->mPalette[index] = new JUTPalette(index, tlut);
+            if (self->mPalette[index] == NULL) {
+                return false;
+            }
+        } else {
+            fn_8008EB34(self->mPalette[index], 0, tlut);
+        }
+        if (self->mTexture[index] != NULL) {
+            fn_800926F0(self->mTexture[index], self->mPalette[index]);
+        }
+    } else {
+        dtor_80084580(self->mPalette[index]);
+        self->mPalette[index] = 0;
+    }
+    return true;
+}
+
 #pragma use_lmw_stmw reset
 
 /* J2DTevBlock16::shiftDeleteFlag(u8, bool) */

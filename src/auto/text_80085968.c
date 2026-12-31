@@ -1906,14 +1906,9 @@ inline void JUTConsoleManager::removeConsole(JUTConsole* console) {
         if (mConsoleList.mCount <= 1) {
             mActiveConsole = 0;
         } else {
-            JUTConsole* next;
-
-            if (console != &mConsoleList.back()) {
-                next = const_cast<JUTConsole*>(TConsoleLinkList::Element_toValue(console->mListNode.getNext()));
-            } else {
-                next = &mConsoleList.front();
-            }
-            mActiveConsole = next;
+            mActiveConsole = console != (JUTConsole*)((u8*)mConsoleList.mEnd.mPrev - 0x18)
+                                 ? (JUTConsole*)((u8*)console->mListNode.mNext - 0x18)
+                                 : (JUTConsole*)((u8*)mConsoleList.mEnd.mNext - 0x18);
         }
     }
     if (fn_80088FA0() == console) {

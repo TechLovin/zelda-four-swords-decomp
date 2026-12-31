@@ -1285,6 +1285,38 @@ extern "C" void fn_800B1300(J2DTevSwapModeTable* table, J2DMaterialFactory* fact
     }
 }
 
+/* J2DMaterialFactory::newDither */
+extern "C" u8 fn_800B17CC(J2DMaterialFactory* factory, s32 idx) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mDitherIdx != 0xFF) {
+        return factory->mpDither[initData->mDitherIdx];
+    }
+    return 0;
+}
+
+/* JSUConvertOffsetToPtr instances */
+extern "C" void* fn_800B1804(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
+extern "C" void* fn_800B181C(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
+extern "C" void* fn_800B1834(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
 extern "C" void* fn_800B184C(const void* base, u32 offset) {
     if (offset == 0) {
         return 0;

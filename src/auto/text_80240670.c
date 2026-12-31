@@ -20,6 +20,10 @@ bool fn_8022F514(s32 player);
 s32 fn_80234004(s32 player);
 }
 
+static inline bool isPlayerActive(s32 index) {
+    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
+}
+
 class UnkPlayer {
 public:
     s32 getIndex() const { return mIndex; }
@@ -89,3 +93,13 @@ public:
     /* 0x1210 */ u8 unk_0x1210[0x1224 - 0x1210];
     /* 0x1224 */ s32 mTurn;
 };
+
+extern "C" bool fn_80240670(UnkPlayer* self) {
+    if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) && self->mLeader < 0) {
+        return true;
+    }
+    if (self->getMode() == 4) {
+        return self->getTurn() != self->getOrder();
+    }
+    return self->mLeader >= 0;
+}

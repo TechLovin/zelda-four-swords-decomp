@@ -2501,6 +2501,13 @@ HandlerTable* fn_800CBE64(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+u8* fn_800CBEC0(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 s32 fn_800CC088(void) {
     return 0x534D5458;
 }

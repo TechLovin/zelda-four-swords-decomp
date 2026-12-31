@@ -366,7 +366,8 @@ struct TVec2 {
         y = y_;
     }
 
-    void set(const TVec2& other) {
+    template <typename U>
+    void set(const U& other) {
         x = other.x;
         y = other.y;
     }

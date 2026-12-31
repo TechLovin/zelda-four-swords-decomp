@@ -96,6 +96,27 @@ static inline u8 JSULoByte(u16 value) {
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
+void fn_8008EC50(JUTProcBarTime* self) {
+    self->mCost = 0;
+    self->mMaxCost = 0;
+    self->unk_0x0C = 0;
+}
+
+void fn_8008EDD4(void) {
+    JUTProcBarTime_start(&lbl_8053A968->mIdle, 255, 129, 30);
+    JUTProcBarTime_start(&lbl_8053A968->mCpu, 255, 129, 30);
+    JUTProcBarTime_start(&lbl_8053A968->mGp, 255, 129, 30);
+    JUTProcBarTime_start(&lbl_8053A968->mWholeLoop, 255, 129, 30);
+    lbl_8053A968->mCostFrame = 0;
+    lbl_80539DB0 = lbl_8053B8C8;
+    lbl_80539DB4 = lbl_8053B8CC;
+}
+
+void fn_8008EEA4(JUTProcBar* self) {
+    fn_8008EED8(self);
+    fn_800906EC(self);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
     s32 hi = JSUHiByte(chr);

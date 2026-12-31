@@ -9,3 +9,8 @@ typedef struct UnkStruct_8030FDC0 {
     /* 0x25C */ s32 unk_0x25C;
 } UnkStruct_8030FDC0;
 
+void fn_8030FDC0(UnkStruct_8030FDC0* self, s32 arg1) {
+    self->unk_0x25C = arg1;
+    self->unk_0x234 = 60;
+    self->unk_0x230 = 6;
+}

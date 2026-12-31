@@ -400,6 +400,44 @@ extern u32 lbl_8053A750;
 extern s32 lbl_8053A754;
 extern u8 lbl_8053A75C;
 
+volatile u32 __EXIRegs[16] : 0xCC006800;
+
+extern BOOL fn_80070E00(void* buffer, s32 bytecounter, u32 write); /* DBGEXIImm */
+
+static inline BOOL DBGEXISelect(u32 v) {
+    u32 regs = __EXIRegs[10];
+    regs &= 0x405;
+    regs |= 0x80 | (v << 4);
+    __EXIRegs[10] = regs;
+    return TRUE;
+}
+
+static inline BOOL DBGEXIDeselect(void) {
+    __EXIRegs[10] &= 0x405;
+    return TRUE;
+}
+
+static inline BOOL DBGEXISync(void) {
+    while (__EXIRegs[13] & 1) {
+    }
+    return TRUE;
+}
+
+/* GD (display list) library */
+typedef struct GDLObj {
+    /* 0x0 */ u8* start;
+    /* 0x4 */ u32 length;
+    /* 0x8 */ u8* ptr;
+    /* 0xC */ u8* top;
+} GDLObj; // size 0x10
+
+extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
+extern void DCFlushRange(void* addr, u32 length);
+
+static inline void __GDWrite(u8 data) {
+    *lbl_8053A760->ptr++ = data;
+}
+
 /* SI (serial interface) driver */
 typedef struct SIControl {
     /* 0x00 */ s32 chan;
@@ -501,6 +539,69 @@ s32 fn_8007090C(void) {
         OSRestoreInterrupts(level);
     }
     return lbl_8053A754;
+}
+
+BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+    s32 i;
+
+    enabled = OSDisableInterrupts();
+    if (exi->state & EXI_STATE_LOCKED) {
+        if (unlockedCallback) {
+            for (i = 0; i < exi->items; i++) {
+                if (exi->queue[i].dev == dev) {
+                    OSRestoreInterrupts(enabled);
+                    return FALSE;
+                }
+            }
+            exi->queue[exi->items].callback = unlockedCallback;
+            exi->queue[exi->items].dev = dev;
+            exi->items++;
+        }
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->state |= EXI_STATE_LOCKED;
+    exi->dev = dev;
+    SetExiInterruptMask(chan, exi);
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+BOOL EXIUnlock(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+    EXICallback unlockedCallback;
+
+    enabled = OSDisableInterrupts();
+    if (!(exi->state & EXI_STATE_LOCKED)) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->state &= ~EXI_STATE_LOCKED;
+    SetExiInterruptMask(chan, exi);
+    if (exi->items > 0) {
+        unlockedCallback = exi->queue[0].callback;
+        if (--exi->items > 0) {
+            memmove(&exi->queue[0], &exi->queue[1], sizeof(exi->queue[0]) * exi->items);
+        }
+        unlockedCallback(chan, NULL);
+    }
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+u32 fn_80073200(s32 chan) {
+    return Ecb_804B97D8[chan].state;
+}
+
+void UnlockedHandler(s32 chan, OSContext* context) {
+    u32 id;
+
+    EXIGetID(chan, 0, &id);
 }
 
 void fn_800747F4(s32 chan, u32 command) {
@@ -856,9 +957,7 @@ void fn_80078528(void *arg0) {
 extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data, u32 size) {
     switch (code) {
         case 6:
-            self->mStatus = 3;
-            self->mJump = fn_80078744;
-            self->mJumpTarget = *(const u32*)data;
+            self->setJump(fn_80078744, *(const u32*)data);
             break;
         case 0:
         case 1:

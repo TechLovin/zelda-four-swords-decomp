@@ -11,8 +11,8 @@ typedef struct UnkActor_801B2998 {
     /* 0x320 */ s32 unk_0x320;
 } UnkActor_801B2998;
 
-extern const char lbl_804690E0[];
-extern const f32 lbl_8053E930;
+extern const char lbl_804690E0[]; /* "enemy_both2_sob.bin" */
+extern const f32 lbl_8053E930;    /* 1.0f */
 
 void fn_801F06F0(UnkActor_801B2998* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 

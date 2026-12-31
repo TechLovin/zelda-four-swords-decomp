@@ -1029,8 +1029,13 @@ typedef struct JUTConsole {
     /* 0x50 */ f32 mFontSizeX;
     /* 0x54 */ f32 mFontSizeY;
     /* 0x58 */ u32 mOutput;
-    /* 0x5C */ u8 unk_0x5C[0xC];
+    /* 0x5C */ JUTColor unk_0x5C;
+    /* 0x60 */ JUTColor unk_0x60;
+    /* 0x64 */ s32 unk_0x64;
     /* 0x68 */ u8 mVisible;
+    /* 0x69 */ u8 unk_0x69;
+    /* 0x6A */ u8 unk_0x6A;
+    /* 0x6B */ u8 unk_0x6B;
 } JUTConsole; // size 0x6C
 
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); /* operator new */

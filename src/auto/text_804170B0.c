@@ -20,11 +20,6 @@ extern UnkClass_8053AE00* lbl_8053AE00;
 extern UnkClass_8053AE00::StateFunc lbl_804B1354[3];
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma exceptions on
 extern "C" void fn_804170B0(UnkStruct_804170B0* self) {
     (lbl_8053AE00->*lbl_804B1354[self->mState])();
 }

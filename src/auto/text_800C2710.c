@@ -602,8 +602,26 @@ public:
     /* 0x20 */ virtual void diffMatColor();
     /* 0x24 */ virtual void diffLight();
     /* 0x28 */ virtual s32 countDLSize();
+    /* 0x2C */ virtual u32 getType();
+    /* 0x30 */ virtual void setMatColor(u32 idx, J3DGXColor color);
+    /* 0x34 */ virtual void setMatColor(u32 idx, const J3DGXColor* color);
+    /* 0x38 */ virtual J3DGXColor* getMatColor(u32 idx);
+    /* 0x3C */ virtual void setAmbColor(u32 idx, J3DGXColor color);
+    /* 0x40 */ virtual void setAmbColor(u32 idx, const J3DGXColor* color);
+    /* 0x44 */ virtual J3DGXColor* getAmbColor(u32 idx);
+    /* 0x48 */ virtual void setColorChanNum(u8 num);
+    /* 0x4C */ virtual void setColorChanNum(const u8* num);
+    /* 0x50 */ virtual u8 getColorChanNum();
+    /* 0x54 */ virtual void setColorChan(u32 idx, const J3DColorChan& chan);
+    /* 0x58 */ virtual void setColorChan(u32 idx, const J3DColorChan* chan);
+    /* 0x5C */ virtual J3DColorChan* getColorChan(u32 idx);
 };
 #pragma cplusplus reset
+
+/* J3DGDSetFog */
+void fn_800D2CCC(u8 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, GXColor color);
+/* J3DGDSetFogRangeAdj */
+void fn_800D302C(u8 enable, u16 center, const u16* table);
 
 /* fn_800DF014 returns its type, 'CLON' */
 #pragma cplusplus on

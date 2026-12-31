@@ -4272,6 +4272,10 @@ u32 fn_8004F6C8(void) {
     return __AIRegs[0] & 1;
 }
 
+u32 fn_8004F7B8(void) {
+    return ((__AIRegs[0] >> 6) & 1) ^ 1;
+}
+
 u32 fn_8004F8A0(void) {
     return (__AIRegs[0] >> 1) & 1;
 }
@@ -5244,6 +5248,11 @@ void fn_8005B93C(u8 nTexGens) {
     SET_REG_FIELD(__GXData->genMode, 4, 0, nTexGens);
     GX_WRITE_XF_REG(0x3F, nTexGens);
     __GXData->dirtyState |= 4;
+}
+
+void fn_8005BE5C(void) {
+    GX_WRITE_BP_REG(__GXData->bpMask);
+    __GXData->bpSent = 0;
 }
 
 void fn_8005D0FC(void) {

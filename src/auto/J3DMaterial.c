@@ -588,6 +588,10 @@ void fn_800BFDF8(void) {
 
 }
 
+s32 fn_800BFDFC(void) {
+    return 0x49424C4E;
+}
+
 void fn_800BFE64(void) {
 
 }

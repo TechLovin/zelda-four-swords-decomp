@@ -94,6 +94,7 @@ void fn_80348A04(UnkActor_80348A04* self) {
     UnkDrawParams_init(&params);
     params.unk_0x1D = 1;
     params.unk_0x1C = 1;
-    index = self->unk_0x23C + self->unk_0x248;
+    index = self->unk_0x23C;
+    index += self->unk_0x248;
     fn_801F06F0(self, lbl_804720B8, index + 0x2C5, lbl_80542480, lbl_80542480, &params, 1);
 }

@@ -975,6 +975,10 @@ void fn_800DDAE4(J3DPEBlockFogOff* block, const u8* zCompLoc) {
     block->mZCompLoc = *zCompLoc;
 }
 
+u8 fn_800DDAF0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xE);
+}
+
 void fn_800DDAF8(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xF) = arg1;
 }

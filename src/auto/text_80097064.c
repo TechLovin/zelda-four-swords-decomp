@@ -1185,6 +1185,7 @@ extern void* lbl_80499888[]; /* J2DTextBox vtable */
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */
 extern void* lbl_80499AFC[];
 extern void* lbl_80499B10[];
+extern u8 lbl_80499AE8[];
 extern void* lbl_80499B5C[]; /* J3DAnmBase vtable */
 extern void* lbl_8049A338[]; /* J3DAnmColor vtable */
 
@@ -2846,8 +2847,9 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    JUTColor color(0xFFFFFFFF);
-    color.set((color & 0xFFFFFF00) | self->mColorAlpha);
+    u32 rgba = 0xFFFFFF00;
+    rgba |= self->mColorAlpha;
+    JUTColor color(rgba);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
     GXPosition3f32(x, y, z);

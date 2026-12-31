@@ -18,6 +18,13 @@ typedef struct UnkActor {
     /* 0x98 */ s32 unk_0x98; // direction (0-3) from fn_801F681C
 } UnkActor;
 
-extern const f32 lbl_8053F068; /* 0.0f */
+extern f32 lbl_8053F068; /* 0.0f */
 
 s32 fn_801CF0F4(UnkActor* self);
+
+void fn_801D2CF0(UnkActor* self, UnkVec2* vec) {
+    self->unk_0x3C = vec->x;
+    self->unk_0x40 = vec->y;
+    self->unk_0x44 = lbl_8053F068;
+    self->unk_0x98 = fn_801CF0F4(self);
+}

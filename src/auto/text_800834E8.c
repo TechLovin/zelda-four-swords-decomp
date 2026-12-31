@@ -279,26 +279,6 @@ JKRMemArchive* fn_800845F0(JKRMemArchive* self, s32 entryNum, s32 mountDirection
     return self;
 }
 
-JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
-    if (self != 0) {
-        self->vtbl = lbl_80498EF8;
-        if (self->mIsMounted == TRUE) {
-            if (self->mIsOpen && self->mArcHeader != 0) {
-                fn_800838F4(self->mArcHeader, self->mHeap);
-            }
-            fn_80087298(&lbl_8052E844, &self->mFileLoaderLink);
-            self->mIsMounted = FALSE;
-        }
-        fn_8007BD24(self, 0);
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-#pragma cplusplus reset
-
 typedef struct OSMutex {
     /* 0x00 */ u8 unk_0x0[0x18];
 } OSMutex; // size 0x18
@@ -327,14 +307,39 @@ typedef struct JKRSolidHeap {
     /* 0x78 */ JKRSolidHeapState* mStates;
 } JKRSolidHeap;
 
+extern "C" {
 extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */
 extern const char lbl_8045E7A0[]; /* "check: bad total memory block size (%08X, %08X)\n" */
 
-void fn_80043568(OSMutex* mutex);                   /* OSLockMutex */
-void fn_80043644(OSMutex* mutex);                   /* OSUnlockMutex */
-void fn_80083968(void* self);                       /* JKRHeap::callAllDisposer */
+void fn_80043568(OSMutex* mutex);                     /* OSLockMutex */
+void fn_80043644(OSMutex* mutex);                     /* OSUnlockMutex */
+void fn_80083968(void* self);                         /* JKRHeap::callAllDisposer */
 void fn_800841B8(void* self, void* begin, void* end); /* JKRHeap::dispose(begin, end) */
-void fn_800890B0(const char* fmt, ...);             /* JUTWarningConsole_f */
+void fn_800890B0(const char* fmt, ...);               /* JUTWarningConsole_f */
+
+void fn_800850CC(JKRSolidHeap* self);
+void fn_8008512C(JKRSolidHeap* self);
+}
+
+JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
+    if (self != 0) {
+        self->vtbl = lbl_80498EF8;
+        if (self->mIsMounted == TRUE) {
+            if (self->mIsOpen && self->mArcHeader != 0) {
+                fn_800838F4(self->mArcHeader, self->mHeap);
+            }
+            fn_80087298(&lbl_8052E844, &self->mFileLoaderLink);
+            self->mIsMounted = FALSE;
+        }
+        fn_8007BD24(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+#pragma cplusplus reset
 
 void fn_800851B8(void) {
 

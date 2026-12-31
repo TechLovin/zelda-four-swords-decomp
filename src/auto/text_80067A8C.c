@@ -3256,10 +3256,7 @@ extern "C" const char* fn_80077C3C(TProcessor* self, u16 index) {
     const TResource* resource = self->getResourceCache();
     const u32* entry = TResource_getMessageEntry(resource, index);
 
-    if (entry == 0) {
-        return 0;
-    }
-    return TResource_getMessageText(resource, entry);
+    return entry == 0 ? 0 : TResource_getMessageText(resource, entry);
 }
 
 #pragma auto_inline off
@@ -3280,7 +3277,9 @@ extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
 }
 
 extern "C" const char* fn_80077D7C(TProcessor* self, u32 code) {
-    const u32* entry = self->getMessageEntry(code >> 16, code);
+    u16 groupID = code >> 16;
+    u16 index = code;
+    const u32* entry = self->getMessageEntry(groupID, index);
 
     if (entry == 0) {
         return 0;
@@ -3622,16 +3621,11 @@ extern "C" bool fn_80078C0C(TControl* self) {
 extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(processor, groupID);
     const TResource* cache;
-    const u32* entry;
 
-    if (resource == 0) {
-        entry = 0;
-    } else if (index < ((const TResourceInfoBlock*)resource->mInfo)->mEntryNum) {
-        entry = (const u32*)((const u8*)resource->mInfo + index * ((const TResourceInfoBlock*)resource->mInfo)->mEntrySize + 0x10);
-    } else {
-        entry = 0;
-    }
-    self->unk_0x14 = (void*)entry;
+    self->unk_0x14 = (void*)(resource == 0 ? 0
+                             : index < ((const TResourceInfoBlock*)resource->mInfo)->mEntryNum
+                                 ? (const u8*)resource->mInfo + index * ((const TResourceInfoBlock*)resource->mInfo)->mEntrySize + 0x10
+                                 : 0);
     if (self->unk_0x14 == 0) {
         return false;
     }
@@ -3717,7 +3711,9 @@ extern "C" JKRAram* fn_80079258(JKRAram* self, s16 shouldDelete) {
     }
     return self;
 }
+#pragma cplusplus reset
 
+/* JKRAram::run */
 void* fn_800792E8(void* self) {
     JKRAramCommand* message;
 

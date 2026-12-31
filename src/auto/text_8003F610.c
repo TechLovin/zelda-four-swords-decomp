@@ -669,6 +669,10 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+s32 udp_cc_post_stop(void) {
+    return -1;
+}
+
 s32 udp_cc_peek(void) {
     return 0;
 }

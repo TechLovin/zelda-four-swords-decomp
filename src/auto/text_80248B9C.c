@@ -50,3 +50,39 @@ u16 fn_80226998(const Vec2f* pos, s32 layer);
 u8 fn_8026E5F8(UnkPlayer* self, const Vec2f* pos);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_80248B9C(UnkPlayer* self) {
+    u8 isOutside = FALSE;
+    Vec2f pos;
+
+    pos.x = self->mPos.x;
+    pos.y = self->mPos.y;
+    do {
+        pos.y += lbl_80540050;
+        if (!fn_802D6A9C()->getLayerBox(self->mLayer).isInside(pos)) {
+            return FALSE;
+        }
+    } while (fn_802265FC(&pos, self->mLayer) != 0x3E);
+
+    do {
+        pos.y += lbl_80540050;
+        if (!fn_802D6A9C()->getLayerBox(self->mLayer).isInside(pos)) {
+            pos.y = fn_802D6A9C()->getLayerBox(self->mLayer).y1 - lbl_80540054;
+            isOutside = TRUE;
+            break;
+        }
+    } while (fn_80226998(&pos, self->mLayer) != 0x231);
+
+    pos.y += lbl_80540054;
+    if (fn_8026E5F8(self, &pos)) {
+        self->unk_0x43F = 1;
+        if (isOutside == TRUE) {
+            self->unk_0x440 = 1;
+        }
+        self->unk_0x444 = lbl_80540034;
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

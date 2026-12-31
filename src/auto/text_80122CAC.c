@@ -66,3 +66,16 @@ public:
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80122CAC(UnkObject* self, f32* outX, f32* outY, s32* index) {
+    f32 offset = lbl_8053C9B4;
+
+    if (self->unkVirtual_0xC4()) {
+        offset = lbl_8053C9BC;
+    }
+
+    *index = fn_8022EA0C(*index);
+    *outX = offset;
+    *outY = lbl_8053C9BC + offset;
+}
+#pragma cplusplus reset

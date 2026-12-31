@@ -19,6 +19,10 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
+    bool contains(f32 left, f32 top, f32 right, f32 bottom) const {
+        return left >= x0 && top >= y0 && right < x1 && bottom < y1;
+    }
+
     /* 0x0 */ f32 x0;
     /* 0x4 */ f32 y0;
     /* 0x8 */ f32 x1;

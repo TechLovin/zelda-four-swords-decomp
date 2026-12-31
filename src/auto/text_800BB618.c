@@ -137,3 +137,7 @@ void fn_800BFDA8(void) {
 
 }
 
+void fn_800BFDB4(void) {
+
+}
+

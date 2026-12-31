@@ -381,6 +381,13 @@ THPAudioDecode* fn_8042A7FC(THPAudioDecode* self) {
     return self;
 }
 
+void fn_8042A818(THPVideoDecode* self) {
+    if (self->mThreadCreated) {
+        OSCancelThread(&self->mThread);
+        self->mThreadCreated = FALSE;
+    }
+}
+
 void fn_8042A85C(THPVideoDecode* self) {
     if (self->mThreadCreated) {
         fn_80045D44(&self->mThread);

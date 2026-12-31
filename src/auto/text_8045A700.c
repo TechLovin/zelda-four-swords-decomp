@@ -1,3 +1,37 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+/* The original is C++; class names follow JSystem and text_8003D488.c. */
+#pragma cplusplus on
+#pragma exceptions on
+
+struct JAISoundID {
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAUSoundTable;
+
+struct JAUSoundTableItem {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x1 */ u8 mPriority;
+    /* 0x2 */ u8 mVolume;
+};
+
+struct UnkSoundInfo_8045A700 {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ JAUSoundTable* mSoundTable;
+};
+
+struct UnkSound_8045A700 {
+    /* 0x00 */ u8 unk_0x00[0x3C];
+    /* 0x3C */ f32 mVolume;
+};
+
+extern const f32 lbl_80543ED8; /* 127.0f */
+
+extern "C" {
+u8 fn_8003C358(const JAUSoundTable* self, JAISoundID id);                 /* JAUSoundTable::getTypeID */
+JAUSoundTableItem* fn_8003C484(const JAUSoundTable* self, JAISoundID id); /* JAUSoundTable::getData */
+void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound);
+}

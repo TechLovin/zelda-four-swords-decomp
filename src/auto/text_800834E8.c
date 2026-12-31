@@ -79,13 +79,17 @@ public:
     /* 0x48 */ virtual s32 getTotalFreeSize();
     /* 0x4C */ virtual s32 changeGroupID(u8 groupID);
 
-    /* 0x18 */ u8 unk_0x18[0x18];
+    /* 0x18 */ u8 mMutex[0x18];
     /* 0x30 */ u8* mStart;
     /* 0x34 */ u8* mEnd;
-    /* 0x38 */ u8 unk_0x38[0x8];
+    /* 0x38 */ u32 mSize;
+    /* 0x3C */ u8 mDebugFill;
+    /* 0x3D */ u8 mCheckMemoryFilled;
     /* 0x40 */ JSUHeapTree mChildTree;
     /* 0x5C */ JSUPtrList mDisposerList;
-};
+    /* 0x68 */ u8 mErrorFlag;
+    /* 0x69 */ u8 mInitFlag;
+}; // size 0x6C
 
 extern "C" {
 extern JKRHeap* lbl_8053A8A8; /* sSystemHeap */

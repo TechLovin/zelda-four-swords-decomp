@@ -3495,6 +3495,10 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     fn_800468C4(mtx, lbl_80536DF4);
 }
 
+extern "C" void fn_800CE16C(J3DMtxCalc* self, struct Vec* scale, const Mtx mtx) {
+    fn_800C85B8(scale, mtx);
+}
+
 extern "C" u8* fn_800CE204(u8* base, u32 offset) {
     if (offset == 0) {
         return 0;

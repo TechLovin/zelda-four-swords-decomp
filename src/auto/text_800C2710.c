@@ -1480,6 +1480,16 @@ void fn_800C3608(J3DFrameCtrl* self, s16 endFrame) {
     self->mFrame = 0.0f;
 }
 
+void* fn_800C404C(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049AA08;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J3DAnmTransform* fn_800C4094(J3DAnmTransform* self, s16 frameMax, f32* scaleData, s16* rotData, f32* transData) {
     self->base.vtable = lbl_8049AA08;
     self->base.mAttribute = 0;

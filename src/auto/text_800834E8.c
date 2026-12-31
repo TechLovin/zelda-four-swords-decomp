@@ -136,6 +136,10 @@ extern "C" JKRHeap* fn_8008382C(JKRHeap* self) {
     return prev;
 }
 
+extern "C" void fn_8008383C(JKRHeap* heap) {
+    heap->unkVirtual_0x20();
+}
+
 extern "C" void* fn_80083868(u32 size, int alignment, JKRHeap* heap) {
     if (heap != 0) {
         return fn_800838C8(heap, size, alignment);

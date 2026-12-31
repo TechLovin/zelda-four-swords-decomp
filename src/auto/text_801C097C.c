@@ -61,3 +61,45 @@ void fn_801D0ED0(UnkActor_801C097C* self);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D2608(AnimPlayer* anim, const AnimFrame** anims, s32 count);
 
+void fn_801C097C(UnkActor_801C097C* self) {
+    u8 count;
+
+    fn_801D0ED0(self);
+    count = self->unk_0x90;
+    self->unk_0x2B4 = count > 4 ? count : 4;
+    if (self->unk_0x90 >> 31) {
+        self->unk_0x230 |= 0x4000;
+    }
+    self->unk_0x80 = lbl_8053ED30;
+    self->unk_0x84 = lbl_8053ED30;
+    self->unk_0x88 = lbl_8053ED80;
+    self->unk_0x8C = lbl_8053ED80;
+    self->unk_0x60 = lbl_8053ED84;
+    self->unk_0x64 = lbl_8053ED88;
+    self->unk_0x68 = lbl_8053ED8C;
+    self->unk_0x6C = lbl_8053ED58;
+    if (self->unk_0x230 & 0x4000) {
+        self->unk_0x70 = lbl_8053ED30;
+        self->unk_0x74 = lbl_8053ED30;
+        self->unk_0x78 = lbl_8053ED80;
+        self->unk_0x7C = lbl_8053ED80;
+        self->unk_0xB0 = 0;
+    } else {
+        self->unk_0x70 = self->unk_0x60;
+        self->unk_0x74 = self->unk_0x64;
+        self->unk_0x78 = self->unk_0x68;
+        self->unk_0x7C = self->unk_0x6C;
+        self->unk_0xB0 = 0x50202;
+    }
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x20;
+    self->unk_0x194 = 1;
+    self->unk_0x14 = lbl_8053ED30;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = fn_801CD664(55) + 6;
+    self->unk_0x254 = lbl_8053ED34;
+    self->unk_0x258 = lbl_8053ED34;
+    fn_801D2608(&self->mAnim, lbl_8053A128, 2);
+    fn_801D22DC(&self->mAnim, 0, 0, 0);
+}

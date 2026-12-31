@@ -46,6 +46,21 @@ static inline f32 Random_getUnsignedFloat(Random* self) {
     return bits.f - 1.0f;
 }
 
+static inline f32 bitsToFloat(u32 bits) {
+    return *(f32*)&bits;
+}
+
+/* [0, max) */
+static inline f32 Random_getFloatMax(Random* self, f32 max) {
+    return max * (bitsToFloat((Random_next(self) >> 9) | 0x3F800000) - lbl_8053B1C4);
+}
+
+/* (-max, max) */
+static inline f32 Random_getFloatRange(Random* self, f32 max) {
+    f32 value = Random_getFloatMax(self, lbl_8053B1C0);
+    return value - max * (lbl_8053B1C4 - lbl_80539D44[0]);
+}
+
 /* (-1, 1) */
 static inline f32 Random_getFloat(Random* self) {
     f32 value = 2.0f * Random_getUnsignedFloat(self);
@@ -53,14 +68,16 @@ static inline f32 Random_getFloat(Random* self) {
 }
 
 void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* params) {
+    static s8 initialised;
+    static Random random;
     f32 value;
 
-    if (!lbl_8053A358) {
-        fn_80093338(&lbl_8053A35C, 0);
-        lbl_8053A358 = 1;
+    if (!initialised) {
+        fn_80093338(&random, 0);
+        initialised = 1;
     }
 
-    value = Random_getFloat(&lbl_8053A35C) * self->mRange;
+    value = Random_getFloat(&random) * self->mRange;
     value += self->mBase;
 
     switch (self->mTarget) {
@@ -71,7 +88,7 @@ void fn_80030828(JASInstRand* self, s32 key, s32 velocity, JASSoundParams* param
             params->mPitch *= value;
             break;
         case 2:
-            params->mPan += value - lbl_8053B1C8;
+            params->mPan += value - 0.5;
             break;
         case 3:
             params->unk_0x04 += value;

@@ -1918,21 +1918,24 @@ extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
 }
 
 /* J2DPictureEx::isSetBlackWhite */
-extern "C" bool fn_800B5348(const J2DPictureEx* self, const JUTColor& black, const JUTColor& white) {
+extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         return true;
     }
     u8 texGenNum = self->mMaterial->mTexGenNum;
-    self->mMaterial->mTevBlock->getTevStageNum();
-    int maxStage = self->mMaterial->mTevBlock->getMaxStage();
-    if ((u8)maxStage == 16) {
+    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
+    if (maxStage == 16) {
         return true;
     }
-    if ((u8)maxStage == 1) {
+    if (maxStage == 1) {
         return false;
     }
     u8 stageNum = texGenNum == 1 ? 2 : texGenNum + 2;
-    return stageNum <= (u8)maxStage;
+    if (stageNum > maxStage) {
+        return false;
+    }
+    return true;
 }
 
 /* J2DPictureEx::getBlack */
@@ -2214,8 +2217,9 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
 }
 
 /* J2DTextBoxEx::isSetBlackWhite */
-extern "C" bool fn_800B7578(const J2DTextBoxEx* self, const JUTColor& black, const JUTColor& white) {
-    if (*(const u32*)&black == 0 && *(const u32*)&white == 0xFFFFFFFF) {
+extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
+    bool isDefault = *(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF;
+    if (isDefault) {
         return true;
     }
     u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();

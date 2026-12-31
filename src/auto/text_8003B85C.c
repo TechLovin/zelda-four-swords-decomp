@@ -80,36 +80,6 @@ void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }
 
-void fn_8003BEC8(JAUDynamicSeqDataBlocks* self);
-JAUSeqDataBlock* fn_8003BDF4(JAUDynamicSeqDataBlocks* self, JAISeqDataUser* user, u32 size) {
-    JSUPtrLink* link;
-    JSUPtrLink* next;
-    u32 bestSize;
-    JSUPtrLink* best;
-
-    fn_8003BEC8(self);
-    bestSize = 0xFFFFFFFF;
-    best = NULL;
-    for (link = self->mLoadedBlocks.mHead; link != NULL; link = next) {
-        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
-        next = link->mNext;
-        if (user == NULL || !user->vtbl->isUsingSeqData(user, &block->mRegion)) {
-            u32 blockSize = block->mRegion.mSize;
-            if (blockSize >= size && blockSize < bestSize) {
-                best = link;
-                bestSize = blockSize;
-            }
-        }
-    }
-    if (best != NULL) {
-        fn_80087298(&self->mLoadedBlocks, best);
-        ((JAUSeqDataBlock*)best->mObject)->mSoundID = -1;
-        fn_80086F58(&self->mFreeBlocks, best);
-        return (JAUSeqDataBlock*)best->mObject;
-    }
-    return NULL;
-}
-
 void fn_8003BEC8(JAUDynamicSeqDataBlocks* self) {
     JSUPtrLink* link = self->mLoadingBlocks.mHead;
 

@@ -11,6 +11,11 @@ typedef struct UnkActor {
     /* 0x258 */ Vec2f unk_0x258;
 } UnkActor;
 
+void fn_802C59B0(UnkActor* __restrict actor, const Vec2f* __restrict offset) {
+    actor->unk_0x258.x += offset->x;
+    actor->unk_0x258.y += offset->y;
+}
+
 void fn_802C59D4(void) {
 
 }

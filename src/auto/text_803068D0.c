@@ -1,3 +1,51 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+#define SPRITE_COUNT 19
+#define SPRITE_X_HIDDEN 0x180
+
+/* a GBA sprite: tile and x position are split over two bytes */
+typedef struct UnkSprite {
+    /* 0x0 */ u8 mTileLow;
+    /* 0x1 */ u8 unk_0x1;
+    /* 0x2 */ u8 mXLow;
+    /* 0x3 */ u8 mKind : 3;
+    u8 : 2;
+    u8 mTileHigh : 2;
+    u8 mXHigh : 1;
+} UnkSprite; /* size = 0x4 */
+
+typedef struct UnkPacket_802F53F4 {
+    /* 0x00 */ u8 unk_0x0[2];
+    /* 0x02 */ u8 : 1;
+    u8 mBuffer : 1;
+    u8 : 1;
+    u8 mState : 3;
+    u8 mPlayer : 2;
+    /* 0x03 */ u8 mType : 4;
+    u8 : 2;
+    u8 mSizeType : 2;
+    /* 0x04 */ u8 unk_0x4[0x18 - 0x4];
+    /* 0x18 */ UnkSprite mSprites[20];
+} UnkPacket_802F53F4; /* size = 0x68 */
+
+extern UnkSprite lbl_80506F88[4][2][SPRITE_COUNT];
+extern const u8 lbl_80541618[4]; /* packet size in words */
+
+s32 fn_8022F340(s32 index);
+
+static inline s32 getSpriteCount(const UnkPacket_802F53F4* packet) {
+    return lbl_80541618[packet->mSizeType] - 7;
+}
+
+static inline s32 getTile(const UnkSprite* sprite) {
+    return sprite->mTileLow | (sprite->mTileHigh << 8);
+}
+
+static inline void setX(UnkSprite* sprite, s32 x) {
+    sprite->mXHigh = x >> 8;
+    sprite->mXLow = x;
+}

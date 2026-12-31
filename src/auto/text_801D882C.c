@@ -88,14 +88,14 @@ void fn_801D882C(UnkClass_801DA504* self) {
     case 12:
     case 13:
     case 14: {
-        f32 x = self->unk_0x2D4[self->unk_0x334].x - self->mPos.x;
         f32 y = self->unk_0x2D4[self->unk_0x334].y - self->mPos.y;
-        f32 length = x * x + y * y;
+        f32 x = self->unk_0x2D4[self->unk_0x334].x - self->mPos.x;
 
-        if (!(length <= lbl_8053F1E4 * lbl_80539D44[0])) {
-            length = invSqrt(length);
-            x *= length;
-            y *= length;
+        if (!(x * x + y * y <= lbl_8053F1E4 * lbl_80539D44[0])) {
+            f32 scale = invSqrt(x * x + y * y);
+
+            x *= scale;
+            y *= scale;
         }
         x *= self->mSpeed;
         y *= self->mSpeed;

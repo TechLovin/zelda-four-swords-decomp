@@ -1,3 +1,33 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkGrid {
+    /* 0x0 */ Vec3f points[1][65]; // one point per 8 units, [y][x]
+} UnkGrid;
+
+typedef struct UnkStruct_8053AB10_20 {
+    /* 0x0000 */ u8 unk_0x0000[0x100];
+    /* 0x0100 */ UnkGrid* unk_0x0100[2]; // indexed by unk_0x2388, the real count is unknown
+    /* 0x0108 */ u8 unk_0x0108[0x2368 - 0x108];
+    /* 0x2368 */ Vec3f unk_0x2368; // the grid's origin
+    /* 0x2374 */ Vec3f unk_0x2374;
+    /* 0x2380 */ s32 unk_0x2380; // cells in x
+    /* 0x2384 */ s32 unk_0x2384; // cells in y
+    /* 0x2388 */ s32 unk_0x2388;
+    /* 0x238C */ u8 unk_0x238C[0xC21C - 0x238C];
+    /* 0xC21C */ s32 unk_0xC21C;
+} UnkStruct_8053AB10_20;
+
+extern const f32 lbl_80541510; // 8.0f
+extern const f32 lbl_80541514; // 0.125f
+extern const f32 lbl_80541518; // 1.0f
+

@@ -531,6 +531,24 @@ s32 fn_800821E8(JKRExpHeap* self) {
     return size;
 }
 
+CMemBlock* fn_80082254(JKRExpHeap* self) {
+    s32 maxSize;
+    CMemBlock* maxBlock;
+    CMemBlock* block;
+
+    fn_80043568(self->mMutex);
+    maxSize = 0;
+    maxBlock = NULL;
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        if (maxSize < (s32)block->mSize) {
+            maxSize = block->mSize;
+            maxBlock = block;
+        }
+    }
+    fn_80043644(self->mMutex);
+    return maxBlock;
+}
+
 s32 fn_800822C8(JKRExpHeap* self) {
     u32 size = 0;
     CMemBlock* block;

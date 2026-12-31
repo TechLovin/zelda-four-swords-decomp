@@ -15,16 +15,9 @@ typedef struct JAISoundID {
     /* 0x0 */ u32 mId;
 } JAISoundID; // size 0x4
 
-typedef struct ResetData {
-    /* 0x00 */ u8 unk_0x0[4][8];
-} ResetData; // size 0x20
-
 typedef struct UnkStruct_80529DEC {
     /* 0x000 */ u8 unk_0x000[0x216];
-    /* 0x216 */ union {
-        u8 unk_0x216[0x20]; // kept at 0x80700000 across a reset
-        ResetData mResetData;
-    };
+    /* 0x216 */ u8 unk_0x216[0x20]; // kept at 0x80700000 across a reset
     /* 0x236 */ u8 unk_0x236[0x11E];
 } UnkStruct_80529DEC; // size 0x354
 
@@ -66,9 +59,9 @@ static inline void saveResetData(void) {
 void fn_803DD764(UnkStruct_803DD764* self) {
     DVDFileInfo fileInfo;
     JAISoundID soundId;
-    int i;
-    int j;
-    int index;
+    u32 index;
+    u32 i;
+    u32 j;
 
     self->mAlpha += 10.0f;
     if (self->mAlpha >= 255.0f) {
@@ -78,8 +71,9 @@ void fn_803DD764(UnkStruct_803DD764* self) {
             if (--self->mTimer <= 0 && fn_80048474(lbl_80477898, &fileInfo) == TRUE) {
                 index = 0;
                 for (i = 0; i < 4; i++) {
-                    for (j = 0; j < 8; j++, index++) {
-                        *(u8*)(0x80700000 + index) = lbl_80529DEC.unk_0x216[index];
+                    for (j = 0; j < 8; j++) {
+                        ((u8*)0x80700000)[index] = lbl_80529DEC.unk_0x216[index];
+                        index++;
                     }
                 }
                 fn_80043CA8((void*)0x80700000, (void*)0x8070001F);

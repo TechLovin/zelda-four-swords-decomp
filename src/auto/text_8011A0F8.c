@@ -40,3 +40,29 @@ u8 fn_801186B0(UnkStruct_801186B0* self, s32 arg1);
 
 #pragma exceptions on
 
+#pragma cplusplus on
+extern "C" void fn_8011A0F8(UnkActor* self) {
+    fn_801F5930(self);
+
+    if (self->unk_0x239) {
+        return;
+    }
+
+    if (self->unk_0x238) {
+        self->mTimer++;
+        if (self->mTimer >= 30) {
+            if (fn_8011921C()->unk_0x0) {
+                return;
+            }
+            if (!fn_801186B0(fn_8011921C(), self->unk_0x230)) {
+                return;
+            }
+            self->unk_0x239 = 1;
+        }
+    }
+
+    if ((self->unk_0x90 & 0xF8000000) && self->unkVirtual_0x34()) {
+        self->unk_0x238 = 1;
+    }
+}
+#pragma cplusplus reset

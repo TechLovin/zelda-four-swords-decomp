@@ -1052,9 +1052,14 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexOrder[index];
 }
 
-extern "C" void fn_800ADF58(J2DIndBlockFull* self, u32 index, const J2DIndTexMtx* __restrict mtx) {
-    J2DIndTexMtx* __restrict indTexMtx = &self->mIndTexMtx[index];
-    *indTexMtx = *mtx;
+extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexMtx* __restrict mtx) {
+    self->mIndTexMtx[index].mMtx[0][0] = mtx->mMtx[0][0];
+    self->mIndTexMtx[index].mMtx[0][1] = mtx->mMtx[0][1];
+    self->mIndTexMtx[index].mMtx[0][2] = mtx->mMtx[0][2];
+    self->mIndTexMtx[index].mMtx[1][0] = mtx->mMtx[1][0];
+    self->mIndTexMtx[index].mMtx[1][1] = mtx->mMtx[1][1];
+    self->mIndTexMtx[index].mMtx[1][2] = mtx->mMtx[1][2];
+    self->mIndTexMtx[index].mScaleExp = mtx->mScaleExp;
 }
 
 extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {
@@ -1994,6 +1999,87 @@ void fn_800AEF18(void) {
 }
 
 #pragma cplusplus on
+typedef struct J2DTexCoordInfo {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+    /* 0x3 */ u8 field_0x3;
+} J2DTexCoordInfo; // size 0x4
+
+typedef struct J2DColorChanInfo {
+    /* 0x0 */ u8 field_0x0;
+    /* 0x1 */ u8 mColorChan;
+    /* 0x2 */ u8 field_0x2[2];
+} J2DColorChanInfo; // size 0x4
+
+typedef struct J2DColorChan {
+    /* 0x0 */ u16 mColorChan;
+
+    void setColorChanInfo(const J2DColorChanInfo& info) { mColorChan = info.mColorChan; }
+} J2DColorChan; // size 0x2
+
+typedef struct J2DColorBlock {
+    /* 0x00 */ J2DGXColor mMatColor[2];
+    /* 0x08 */ u8 mColorChanNum;
+    /* 0x0A */ J2DColorChan mColorChan[4];
+    /* 0x12 */ u8 mCullMode;
+    /* 0x14 */ void* vtable;
+} J2DColorBlock; // size 0x18
+
+extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
+extern "C" const J2DColorChanInfo lbl_8053BB20;   /* j2dDefaultColorChanInfo */
+extern "C" void* lbl_8049A090[];                  /* J2DMaterial's vtable */
+extern "C" void* lbl_8049A09C[];                  /* J2DColorBlock's vtable */
+
+/* J2DTexCoord::setTexCoordInfo(const J2DTexCoordInfo&) */
+static inline void J2DTexCoord_setTexCoordInfo(J2DTexCoord* __restrict self, const J2DTexCoordInfo* __restrict info) {
+    self->unk_0x0[0] = info->mTexGenType;
+    self->unk_0x0[1] = info->mTexGenSrc;
+    self->unk_0x0[2] = info->mTexGenMtx;
+}
+
+/* J2DTexCoord::J2DTexCoord() */
+extern "C" J2DTexCoord* fn_800AF03C(J2DTexCoord* self) {
+    J2DTexCoord_setTexCoordInfo(self, &lbl_804631F0[0]);
+    return self;
+}
+
+/* J2DColorBlock::~J2DColorBlock() */
+extern "C" J2DColorBlock* fn_800AF05C(J2DColorBlock* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A09C;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* J2DColorChan::J2DColorChan() */
+extern "C" J2DColorChan* fn_800AF0A4(J2DColorChan* self) {
+    self->setColorChanInfo(lbl_8053BB20);
+    return self;
+}
+
+/* J2DMaterial::~J2DMaterial() */
+extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049A090;
+        delete self->mTevBlock;
+        delete self->mIndBlock;
+        dtor_80084580(self->mAnmPointer);
+        fn_800A6EDC((J2DTexGenBlock*)&self->mTexGenNum, -1);
+        J2DColorBlock* colorBlock = (J2DColorBlock*)&self->mMatColor;
+        if (colorBlock != NULL) {
+            colorBlock->vtable = lbl_8049A09C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
     *self = lbl_8053BB08;
 }
@@ -2332,13 +2418,15 @@ extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 i
 }
 
 extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
-    if (self->mMaterial == 0) {
+    J2DMaterial* material = self->mMaterial;
+    if (material == 0) {
         return 0;
     }
-    if (self->mMaterial->mTevBlock == 0) {
+    J2DTevBlock* tevBlock = material->mTevBlock;
+    if (tevBlock == 0) {
         return 0;
     }
-    return self->mMaterial->mTevBlock->getTexture(index);
+    return tevBlock->getTexture(index);
 }
 
 extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {

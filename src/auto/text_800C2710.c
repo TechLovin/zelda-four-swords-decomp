@@ -1215,6 +1215,10 @@ void fn_800CBDEC(void) {
 
 }
 
+s32 fn_800CBDF0(void) {
+    return 0x54474E4C;
+}
+
 s32 fn_800CBE58(void) {
     return 0x434C4E4C;
 }

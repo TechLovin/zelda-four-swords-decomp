@@ -244,7 +244,11 @@ s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }
 
-
+#pragma cplusplus on
+extern "C" s32 fn_8007BA18(const JSURandomInputStream* self) {
+    return self->getLength() - self->getPosition();
+}
+#pragma cplusplus reset
 
 s32 fn_8007C130(s32 arg0) {
     return arg0 + 4;

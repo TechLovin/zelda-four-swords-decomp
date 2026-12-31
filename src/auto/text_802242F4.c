@@ -56,19 +56,18 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 UnkScene* fn_802D6A9C(void);
 
 s32 fn_802242F4(UnkActor* self) {
+    s32 layer;
     s32 result = 0;
+    s32 player;
+    Rect rect;
+    Vec2f pos;
 
     if (self->unk_0x1A8 != 0 && self->unk_0x196 == 0) {
-        Rect rect;
-
         fn_801F31C4(self, &rect);
         if (rect.right - rect.left > lbl_8053FF40 && rect.bottom - rect.top > lbl_8053FF40) {
-            Vec2f pos;
-            s32 player = fn_8023A7BC(&rect, self->mLayer, &pos);
-
+            player = fn_8023A7BC(&rect, self->mLayer, &pos);
             if (player >= 0 && player < 4) {
-                s32 layer = self->mLayer;
-
+                layer = self->mLayer;
                 if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 ||
                     !(fabsf(self->mPos.z - fn_8023E724(player)->z) > lbl_8053FF44)) {
                     fn_801A3C50(self, player);

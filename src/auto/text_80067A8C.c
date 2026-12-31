@@ -58,6 +58,33 @@ void __kill_critical_regions(void) {
 
 }
 
+#pragma auto_inline off
+f64 fn_8007023C(f64 x) {
+    f64 y[2];
+    s32 n, ix;
+
+    ix = *(s32*)&x;
+    ix &= 0x7fffffff;
+    if (ix <= 0x3fe921fb) {
+        return fn_8006F8B0(x, lbl_8053B6A8, 0);
+    } else if (ix >= 0x7ff00000) {
+        return x - x;
+    } else {
+        n = fn_8006E5C8(x, y);
+        switch (n & 3) {
+            case 0:
+                return fn_8006F8B0(y[0], y[1], 1);
+            case 1:
+                return fn_8006E968(y[0], y[1]);
+            case 2:
+                return -fn_8006F8B0(y[0], y[1], 1);
+            default:
+                return -fn_8006E968(y[0], y[1]);
+        }
+    }
+}
+#pragma auto_inline reset
+
 /* debugger EXI driver */
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);

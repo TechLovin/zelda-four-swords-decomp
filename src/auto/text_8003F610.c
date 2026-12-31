@@ -863,6 +863,82 @@ typedef struct TRKEvent {
 extern BOOL lbl_804B8090[]; // IsTRKConnected (one BOOL in .bss; unsized so it isn't addressed as small data)
 
 extern void* memset(void* dst, int val, u32 n);
+
+// Dolphin SDK Pad.c
+typedef struct PADStatus {
+    /* 0x0 */ u16 button;
+    /* 0x2 */ s8 stickX;
+    /* 0x3 */ s8 stickY;
+    /* 0x4 */ s8 substickX;
+    /* 0x5 */ s8 substickY;
+    /* 0x6 */ u8 triggerLeft;
+    /* 0x7 */ u8 triggerRight;
+    /* 0x8 */ u8 analogA;
+    /* 0x9 */ u8 analogB;
+    /* 0xA */ s8 err;
+} PADStatus; // size 0xC
+
+#define PAD_CHAN0_BIT 0x80000000
+
+extern s32 lbl_80539C7C;         // ResettingChan
+extern u32 lbl_80539C84;         // AnalogMode
+extern u32 lbl_8053A5CC;         // EnabledBits
+extern u32 lbl_8053A5D0;         // ResettingBits
+extern u32 lbl_8053A5D8;         // WaitingBits
+extern u32 lbl_8053A5DC;         // CheckingBits
+extern u32 lbl_8053A5E0;         // PendingBits
+extern u32 lbl_8053A5E4;         // BarrelBits
+extern PADStatus lbl_804B5B60[]; // Origin
+
+extern void fn_80044E50(s32 chan, u16 id);              // OSSetWirelessID
+extern void fn_8004DB38(s32 chan);                      // UpdateOrigin
+extern void fn_8004DF44(s32 chan, u32 type);            // PADTypeAndStatusCallback
+extern void fn_800747F4(s32 chan, u32 command);         // SISetCommand
+extern u32 fn_80074884(u32 poll);                       // SIEnablePolling
+extern u32 fn_80074920(u32 poll);                       // SIDisablePolling
+extern BOOL fn_80074A60(s32 chan, void* data);          // SIGetResponse
+extern u32 fn_80075178(s32 chan, void (*callback)(s32 chan, u32 type)); // SIGetTypeAsync
+
+static inline void PADEnable(s32 chan) {
+    u32 chanBit;
+    u32 data[2];
+
+    chanBit = PAD_CHAN0_BIT >> chan;
+    lbl_8053A5CC |= chanBit;
+    fn_80074A60(chan, data);
+    fn_800747F4(chan, lbl_80539C84 | 0x400000);
+    fn_80074884(lbl_8053A5CC);
+}
+
+static inline void PADDisable(s32 chan) {
+    BOOL enabled;
+    u32 chanBit;
+
+    enabled = OSDisableInterrupts();
+    chanBit = PAD_CHAN0_BIT >> chan;
+    fn_80074920(chanBit);
+    lbl_8053A5CC &= ~chanBit;
+    lbl_8053A5D8 &= ~chanBit;
+    lbl_8053A5DC &= ~chanBit;
+    lbl_8053A5E0 &= ~chanBit;
+    lbl_8053A5E4 &= ~chanBit;
+    fn_80044E50(chan, 0);
+    OSRestoreInterrupts(enabled);
+}
+
+static inline void DoReset(void) {
+    u32 chanBit;
+
+    lbl_80539C7C = __cntlzw(lbl_8053A5D0);
+    if (lbl_80539C7C == 32) {
+        return;
+    }
+
+    chanBit = PAD_CHAN0_BIT >> lbl_80539C7C;
+    lbl_8053A5D0 &= ~chanBit;
+    memset(&lbl_804B5B60[lbl_80539C7C], 0, sizeof(PADStatus));
+    fn_80075178(lbl_80539C7C, fn_8004DF44);
+}
 extern void fn_80060CA4(TRKEvent* event, s32 eventType); // TRKConstructEvent
 extern s32 fn_80060CBC(TRKEvent* event);                 // TRKPostEvent
 extern void fn_80065A58(void);                           // __TRK_copy_vectors

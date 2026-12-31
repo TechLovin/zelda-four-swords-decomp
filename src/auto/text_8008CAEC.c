@@ -141,6 +141,12 @@ void* fn_8008CE88(void* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" int fn_8008CF28(const JUTFont* self) {
+    return self->getHeight();
+}
+#pragma cplusplus reset
+
 void fn_8008D864(void) {
     if (!lbl_8053A951) {
         if (fn_80044474()) {

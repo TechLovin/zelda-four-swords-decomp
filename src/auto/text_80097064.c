@@ -1135,6 +1135,31 @@ void fn_8009F5B8(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800A0CE4(J2DWindow* self, JUTColor color0, JUTColor color1, JUTColor color2, JUTColor color3) {
+    self->mContentsColor[0] = JUTColor(color0);
+    self->mContentsColor[1] = JUTColor(color1);
+    self->mContentsColor[2] = JUTColor(color2);
+    self->mContentsColor[3] = JUTColor(color3);
+}
+
+#pragma cplusplus on
+extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
+    Mtx drawMtx;
+    TBox2 box(self->mBounds);
+
+    box.addPos(x, y);
+    if (box.getWidth() >= self->mMinWidth && box.getHeight() >= self->mMinHeight) {
+        fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
+        fn_8005FDF4(drawMtx, 0);
+        fn_800A05FC(self, box, self->mContentsBounds);
+    }
+    fn_8009614C(self, self->mContentsBounds);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" JUTTexture* fn_800A1C10(const J2DWindow* self, u8 frame, u8 index) {
     JUTTexture* textures[4] = { self->mFrameTexture[0], self->mFrameTexture[1], self->mFrameTexture[2],
                                 self->mFrameTexture[3] };

@@ -19,3 +19,8 @@ typedef struct UnkStruct_801EE508 {
 } UnkStruct_801EE508;
 
 void fn_801CB71C(void** emitter, Vec3f* pos, s32 arg2, s32 arg3);
+
+void fn_801EE508(UnkStruct_801EE508* self) {
+    fn_801CB71C(&self->mEmitter1, &self->mPos, 0, -1);
+    fn_801CB71C(&self->mEmitter2, &self->mPos, 0, 1);
+}

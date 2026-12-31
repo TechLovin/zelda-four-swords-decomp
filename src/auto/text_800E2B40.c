@@ -795,6 +795,11 @@ void fn_800E5AB4(JFWDisplay* self, s64 time) {
     }
 }
 
+void fn_800E5B70(void) {
+    fn_8005D6E0(&lbl_804BA5D4, lbl_8049BE60, 4, 4, 0x16, 1, 1, 0);
+    fn_8005D974(&lbl_804BA5D4, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+}
+
 /* JFWDisplay::clearEfb */
 void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);

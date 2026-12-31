@@ -4325,6 +4325,16 @@ void fn_800D91D8(void) {
 
 }
 
+void fn_800D9AAC(J3DTevBlockPatched* self) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+}
+
 void fn_800D9CA8(J3DTevBlock16* self) {
     u8 stageNum = self->mTevStageNum;
     u32 i;

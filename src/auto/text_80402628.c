@@ -30,3 +30,17 @@ struct UnkStruct_80402628 {
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_80402628(UnkStruct_80402628* self, s16 duration, u8 startAlpha, u8 endAlpha) {
+    if (self->mAlphaTimer < duration - 1) {
+        self->mAlphaTimer++;
+        self->mPane->setAlpha((f32)self->mAlphaTimer / (f32)duration * (f32)(endAlpha - startAlpha) + startAlpha);
+    } else {
+        self->unk_0x22 = duration;
+        self->mPane->setAlpha(endAlpha);
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

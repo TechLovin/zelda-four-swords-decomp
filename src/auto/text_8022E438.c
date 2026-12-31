@@ -90,7 +90,10 @@ extern "C" bool fn_8022E438(s32 index, s32 otherIndex) {
         if (otherIndex == getLeader(index)) {
             return true;
         }
-        return getLeader(index) == getLeader(otherIndex);
+        if (getLeader(index) == getLeader(otherIndex)) {
+            return true;
+        }
+        return false;
     }
     if (hasLeader(otherIndex)) {
         return index == getLeader(otherIndex);

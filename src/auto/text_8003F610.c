@@ -1326,6 +1326,11 @@ s32 fn_800569C8(s32 chan) {
     return CARD_RESULT_READY;
 }
 
+void fn_80059D9C(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+}
+
 s32 fn_8005A44C(void) {
     extern s32 lbl_8053A6D0;
     return lbl_8053A6D0;

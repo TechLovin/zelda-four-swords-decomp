@@ -8,6 +8,8 @@ typedef struct JKRHeap JKRHeap;
 typedef struct JAISound JAISound;
 
 typedef struct JAISoundHandle {
+    JAISound* operator->() { return mSound; }
+
     /* 0x00 */ JAISound* mSound;
 } JAISoundHandle; // size 0x4
 
@@ -230,16 +232,13 @@ extern "C" void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount) 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
-    JAISoundHandle* lowestHandle;
-    u32 lowestPriority;
+    u32 lowestPriority = 0xFFFF;
+    JAISoundHandle* lowestHandle = 0;
     JAISoundInfo* soundInfo = lbl_8053A294;
-    s32 i;
 
-    lowestPriority = 0xFFFF;
-    lowestHandle = 0;
-    for (i = 0; i < (s32)self->mNumHandles; i++) {
+    for (s32 i = 0; i < self->getNumHandles(); i++) {
         if (!(self->unk_0x10 & (1 << i))) {
-            JAISoundHandle* handle = &self->mHandles[i];
+            JAISoundHandle* handle = self->getHandle(i);
             u32 priority = soundInfo->getPriority(handle->mSound->mSoundID);
             if (priority < lowestPriority) {
                 lowestPriority = priority;

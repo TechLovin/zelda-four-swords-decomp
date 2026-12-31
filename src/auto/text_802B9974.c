@@ -68,3 +68,33 @@ UnkScene* fn_802D6A9C(void);
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802B9974(UnkActor* self) {
+    self->unk_0x60 = lbl_80540B40;
+    self->unk_0x64 = lbl_80540B40;
+    self->unk_0x68 = lbl_80540B10;
+    self->unk_0x6C = lbl_80540B10;
+    self->unk_0x234 = self->mParams & 0xF;
+    self->unk_0x238 = (self->mParams >> 4) & 0xFFFF;
+    self->unk_0x24D = (self->mParams >> 20) & 1;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = lbl_80540AF0;
+    self->unk_0x248 = lbl_80540AF0;
+    self->unk_0x24C = 0;
+    self->unk_0x230 = 0;
+
+    if (self->unkVirtual_0x34()) {
+        if (self->unk_0x234 > 0 && fn_802D6A9C()->unk_0x4 == 2 && fn_802D6A9C()->unk_0x8 == 1) {
+            s32 id = 0x388;
+
+            if (self->unk_0x234 != 5) {
+                id = 0x389;
+            }
+            fn_801F9484(fn_801F856C(), 'JIJI', self->mLayer, &self->mPos, (id - 0x12B) | 0x110000, -1, -1);
+        }
+        self->unk_0x11C = 0;
+    }
+}
+#pragma cplusplus reset

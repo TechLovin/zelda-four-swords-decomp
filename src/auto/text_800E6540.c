@@ -1394,18 +1394,26 @@ void fn_800E70C0(void) {
 }
 
 void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    f32 transX;
+    f32 transY;
+    f32 scaleX;
+    f32 scaleY;
+    f32 sin;
+    f32 cos;
+    s16 angle;
     JPABaseShape* shape = work->mResource->mBaseShape;
     f32 frame = ptcl->mAge;
     f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
     f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
-    f32 transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
-    f32 transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
-    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
-    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
-    s16 angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
-    f32 sin = JMASSin(angle);
-    f32 cos = JMASCos(angle);
     Mtx mtx;
+
+    transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
+    transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
+    scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
+    sin = JMASSin(angle);
+    cos = JMASCos(angle);
 
     mtx[0][0] = scaleX * cos;
     mtx[0][1] = -scaleX * sin;
@@ -2117,6 +2125,7 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     return NULL;
 }
 
+/* fn_800EC240 (JPAEmitterManager) is in another file in the original: drop auto_inline off once this file is split. */
 #pragma auto_inline off
 void fn_800EB7B8(JPABaseEmitter* self) {
     while (self->mAlivePtclBase.mNum != 0) {
@@ -2482,6 +2491,30 @@ void fn_800ECB1C(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* bl
     } else {
         fn_80046ED8(work->mGlobalSR, &block->mDir, &self->mAccel);
         TVec3f_scale(&self->mAccel, &self->mAccel, block->mMag);
+    }
+}
+
+void fn_800ECBBC(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f accel;
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->mAccel.x;
+    accel.z = self->mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
     }
 }
 

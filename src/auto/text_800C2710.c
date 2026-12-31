@@ -996,6 +996,7 @@ struct J3DGXColorS10* fn_800DDCE4(J3DTevBlock16* block, u32 idx) {
 extern "C" void fn_800DDCF8(J3DTevBlock16* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
     block->mTevKColor[idx] = *color;
 }
+#pragma cplusplus reset
 
 void fn_800DDE5C(J3DTevBlock16* block, u32 idx, const J3DTevSwapModeInfo* info) {
     J3DTevStage* stage = &block->mTevStage[idx];
@@ -1014,12 +1015,12 @@ J3DTevSwapModeTable* fn_800DDEEC(J3DTevBlock16* block, u32 idx) {
     return &block->mTevSwapModeTable[idx];
 }
 
+#pragma cplusplus on
 extern "C" void fn_800DDEFC(J3DTevBlock16* __restrict block, u32 idx, const J3DIndTevStage* __restrict stage) {
     block->mIndTevStage[idx].mInfo = stage->mInfo;
 }
 #pragma cplusplus reset
 
-#pragma cplusplus reset
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
     return &arg0->unk_0x130[arg1];
 }

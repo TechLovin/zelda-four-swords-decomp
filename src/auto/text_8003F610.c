@@ -6474,8 +6474,9 @@ s32 fn_800549E4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback
     return fn_80052F2C(chan, fn_80054908);
 }
 
-s32 fn_80054A48(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x88);
+// __CARDGetFatBlock
+u16* fn_80054A48(CARDControl* card) {
+    return card->currentFat;
 }
 
 void fn_80054A50(s32 chan, s32 result) {

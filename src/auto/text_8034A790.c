@@ -12,3 +12,13 @@ typedef struct UnkActor {
 
 void fn_801F3668(UnkActor* self);
 
+void fn_8034A790(UnkActor* self) {
+    if (self->unk_0x230 <= 0 && self->unk_0x234 == 0) {
+        self->unk_0x234++;
+        self->unk_0x230 = 2;
+    } else if (self->unk_0x230 <= 0 && self->unk_0x234 == 1) {
+        fn_801F3668(self);
+        return;
+    }
+    self->unk_0x230--;
+}

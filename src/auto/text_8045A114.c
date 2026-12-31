@@ -99,9 +99,6 @@ static inline f32 Audience_calcVolume(const Audience* self, f32 distance) {
     }
     return clamp01(1.0f + self->mVolumeScale * (distance - self->mMinDistance));
 }
-#define lbl_80543EB0 0.0f
-#define lbl_80543EC4 0.5f
-#define lbl_80543ED0 32.0f
 
 static inline f32 Audience_calcDolby(const Audience* self, f32 z) {
     if (z > self->mDolbyBehindDistance) {

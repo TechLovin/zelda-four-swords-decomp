@@ -3154,6 +3154,15 @@ extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no
     return defaultMtx;
 }
 
+extern "C" J2DIndTexCoordScale fn_800B166C(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DIndTexCoordScale defaultScale;
+
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return J2DIndTexCoordScale(factory->mpIndInitData[idx].mIndTexCoordScale[no]);
+    }
+    return defaultScale;
+}
+
 extern "C" J2DAlphaComp fn_800B16D4(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

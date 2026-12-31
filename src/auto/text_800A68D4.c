@@ -947,10 +947,10 @@ extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
 }
 
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
-    u8 tevStageNumIdx = factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTevStageNumIdx;
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
-    if (tevStageNumIdx != 0xFF) {
-        return factory->mpTevStageNum[tevStageNumIdx];
+    if (initData->mTevStageNumIdx != 0xFF) {
+        return factory->mpTevStageNum[initData->mTevStageNumIdx];
     }
     return 0xFF;
 }

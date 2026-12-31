@@ -139,6 +139,39 @@ typedef enum GXProjectionType {
     GX_ORTHOGRAPHIC
 } GXProjectionType;
 
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXColor1u32(u32 color) {
+    GXWGFifo.u32 = color;
+}
+
+struct J2DBlend {
+    /* 0x00 */ u8 mType;
+    /* 0x01 */ u8 mSrcFactor;
+    /* 0x02 */ u8 mDstFactor;
+}; // size 0x3
+
+extern "C" {
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
+void fn_8005C24C(s32 type, s32 fmt, u16 count);                    /* GXBegin */
+void fn_8005C3A4(u8 width, s32 texOffsets);                        /* GXSetLineWidth */
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);  /* GXSetBlendMode */
+void fn_8005FDF4(const Mtx mtx, u32 id);                           /* GXLoadPosMtxImm */
+}
+
 class J2DGrafContext {
 public:
     /* 0x08 */ virtual ~J2DGrafContext();

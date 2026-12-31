@@ -87,6 +87,11 @@ struct JAISoundChild {
 }; // size 0x64
 
 struct JAITempoMgr {
+    void init() {
+        mTempo = lbl_8053AFC0;
+        mTransition.zero();
+    }
+
     void calc() { mTempo = mTransition.apply(mTempo); }
 
     /* 0x0 */ f32 mTempo;

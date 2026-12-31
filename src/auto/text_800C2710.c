@@ -4901,6 +4901,16 @@ extern "C" void fn_800DE210(J3DTevBlock4* __restrict block, u32 idx, const J3DTe
     block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
     block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
 }
+
+extern "C" void fn_800DE24C(J3DTevBlock4* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+
 #pragma cplusplus reset
 
 J3DTevStage* fn_800DE288(J3DTevBlock4* block, u32 idx) {

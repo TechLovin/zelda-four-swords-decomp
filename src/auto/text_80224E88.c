@@ -4,47 +4,59 @@
 
 #pragma exceptions on
 
-typedef struct {
+#pragma cplusplus on
+
+struct UnkVec2_80226AE0 {
     f32 x;
     f32 y;
-} UnkVec2_80226AE0;
+};
 
-typedef struct {
+struct UnkRect_80226AE0 {
     f32 left;
     f32 top;
     f32 right;
     f32 bottom;
-} UnkRect_80226AE0;
 
-typedef struct {
+    bool contains(const UnkVec2_80226AE0& pos) const {
+        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+    }
+};
+
+struct UnkStruct_802D6A9C {
     u8 unk_0x0[0xCC];
     UnkRect_80226AE0 unk_0xCC;
     UnkRect_80226AE0 unk_0xDC;
-} UnkStruct_802D6A9C;
+};
 
-typedef struct {
+struct UnkStruct_8053AB10 {
     u8 unk_0x00[0x20];
     void* unk_0x20;
-} UnkStruct_8053AB10;
+};
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const u16 lbl_8053FF4C[2];
 
 UnkStruct_802D6A9C* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
-
-static inline u8 isInRect(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
-    return pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom;
+s32 fn_80224E88(UnkVec2_80226AE0* pos, s32 layer);
 }
 
-static inline UnkRect_80226AE0* getLayerRect(UnkStruct_802D6A9C* self, s32 layer) {
-    return layer < 8 ? &self->unk_0xCC : &self->unk_0xDC;
+static inline UnkRect_80226AE0 getLayerRect(s32 layer) {
+    UnkStruct_802D6A9C* self = fn_802D6A9C();
+    return layer < 8 ? self->unk_0xCC : self->unk_0xDC;
 }
 
-static inline s32 getTileIndex(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
-    s32 x = pos->x - rect->left;
-    s32 y = pos->y - rect->top;
+static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
+    UnkRect_80226AE0 rect = getLayerRect(layer);
+    s32 x;
+    s32 y;
 
+    if (!rect.contains(*pos)) {
+        return 0xF;
+    }
+    x = pos->x - rect.left;
+    y = pos->y - rect.top;
     if (x < 0) {
         x = 0;
     } else if (x >= 0x200) {
@@ -55,18 +67,8 @@ static inline s32 getTileIndex(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
     } else if (y >= 0x200) {
         y = 0x1FF;
     }
-    return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
-}
-
-static inline u16 getTileInRect(UnkVec2_80226AE0* pos, s32 layer, UnkRect_80226AE0 rect) {
-    if (!isInRect(&rect, pos)) {
-        return 0xF;
-    }
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, getTileIndex(&rect, pos)) & 0x3FF;
-}
-
-static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
-    return getTileInRect(pos, layer, *getLayerRect(fn_802D6A9C(), layer));
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
+                       ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
 }
 
 static inline s32 isInTable(const u16* table, u16 tile) {

@@ -184,9 +184,8 @@ static inline u32 getBlockSeqData(JSUPtrList* blocks, u32 id) {
         return 0;
     }
     for (JSUPtrLink* link = blocks->mHead; link != 0; link = link->mNext) {
-        JAUSeqDataBlock* block = (JAUSeqDataBlock*)link->mObject;
-        if (block->mSoundID == id) {
-            return block->mRegion.mAddr;
+        if (((JAUSeqDataBlock*)link->mObject)->mSoundID == id) {
+            return ((JAUSeqDataBlock*)link->mObject)->mRegion.mAddr;
         }
     }
     return 0;

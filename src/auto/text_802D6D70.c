@@ -237,8 +237,8 @@ void fn_802D79E8(UnkStruct_8053AAF8_04_0C* self, s32 index, f32 arg2, f32 arg3, 
         self->unk_0xF0[index][1] = arg2;
     }
     if (!arg4) {
-        arg3 *= 0.75f;
-        arg2 *= 0.75f;
+        arg3 = 0.75f * arg3;
+        arg2 = 0.75f * arg2;
         for (i = 0; i < 16; i++) {
             if (self->unk_0xF0[i][0] < arg3) {
                 self->unk_0xF0[i][0] = arg3;

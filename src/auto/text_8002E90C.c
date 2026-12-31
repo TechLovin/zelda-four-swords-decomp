@@ -241,6 +241,16 @@ void* fn_8002F0F0(JASWaveHandle* self) {
     return base + self->mWaveInfo.mOffsetStart;
 }
 
+void* fn_8002F114(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80491A28;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->vtable = lbl_804919E4;
     self->vtable = lbl_804919D0;

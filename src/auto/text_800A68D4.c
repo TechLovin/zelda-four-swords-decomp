@@ -1305,11 +1305,58 @@ extern "C" void fn_800A9414(J2DTevBlock2* self, s32 texMapID, u32 index) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499D58;
+        for (int i = 0; i < 4; i++) {
+            if (self->mUndeleteFlag & (1 << i)) {
+                dtor_80092364(self->mTexture[i], 1);
+            }
+            dtor_80084580(self->mPalette[i]);
+        }
+        if (self->mUndeleteFlag & 0x80) {
+            delete self->mFont;
+        }
+        if (self != NULL) {
+            *(void**)self = lbl_80499F8C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma pop
+
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
 extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {
     if (index < 4 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
         fn_80092984(self->mTexture[index], texMapID);
     }
+}
+
+extern "C" J2DTevBlock8* fn_800AACAC(J2DTevBlock8* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499C9C;
+        for (int i = 0; i < 8; i++) {
+            if (self->mUndeleteFlag & (1 << i)) {
+                dtor_80092364(self->mTexture[i], 1);
+            }
+            dtor_80084580(self->mPalette[i]);
+        }
+        if (self->field_0x121) {
+            delete self->mFont;
+        }
+        if (self != NULL) {
+            *(void**)self = lbl_80499F8C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 #pragma cplusplus reset
@@ -2608,10 +2655,13 @@ extern "C" J2DIndTexOrder fn_800B13CC(J2DMaterialFactory* factory, s32 idx, s32 
 }
 
 extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no) {
-    J2DIndTexMtx defaultMtx(lbl_80463234);
+    J2DIndTexMtx defaultMtx;
+    J2DIndInitData* indInitData = factory->mpIndInitData;
 
-    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
-        return J2DIndTexMtx(factory->mpIndInitData[idx].mIndTexMtx[no]);
+    if (indInitData != 0) {
+        if (indInitData[idx].mEnabled == 1) {
+            return J2DIndTexMtx(indInitData[idx].mIndTexMtx[no]);
+        }
     }
     return defaultMtx;
 }

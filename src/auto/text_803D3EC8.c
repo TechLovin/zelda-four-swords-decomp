@@ -53,3 +53,47 @@ u8 fn_8040271C(UnkPaneMove* self, s16 duration, f32 start, f32 end);
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 void fn_803D49A4(UnkStruct_803D3EC8* self);
+
+void fn_803D3EC8(UnkStruct_803D3EC8* self) {
+    s16 delay0 = lbl_8050DB0C.unk_0xEE;
+    s16 duration0 = lbl_8050DB0C.unk_0xF0;
+    s16 delay1 = lbl_8050DB0C.unk_0xF2;
+    s16 duration1 = lbl_8050DB0C.unk_0xF4;
+    s16 delay2 = lbl_8050DB0C.unk_0xF6;
+    s16 duration2 = lbl_8050DB0C.unk_0xF8;
+    s16 interval = lbl_8050DB0C.unk_0xFA;
+    u8 arrived0 = FALSE;
+    u8 arrived1 = FALSE;
+    u8 arrived2 = FALSE;
+    s32 i;
+    s32 j;
+
+    self->mTimer++;
+
+    if (self->mTimer > delay0) {
+        arrived0 = fn_80402940(self->unk_0x24, duration0, 0, lbl_805434C0, lbl_805434C4);
+        if (self->unk_0x2176) {
+            fn_80402940(self->unk_0x4C, duration0, 0, lbl_805434C0, lbl_805434C8);
+        }
+        fn_80402628(self->unk_0x14, duration0, self->unk_0x14->mAlpha, 0);
+        for (i = 0; i < 8; i++) {
+            fn_8040271C(self->unk_0x2C[i], duration0, lbl_805434CC, lbl_805434D0);
+            fn_80402628(self->unk_0x2C[i], duration0, self->unk_0x2C[i]->mAlpha, 0);
+        }
+        fn_803D49A4(self);
+    }
+
+    if (self->mTimer > delay1) {
+        arrived1 = fn_80402940(self->unk_0x18, duration1, 0, lbl_805434C0, lbl_805434C4);
+    }
+
+    for (j = 0; j < 2; j++) {
+        if (self->mTimer > delay2 + j * interval) {
+            arrived2 = fn_80402940(self->unk_0x1C[j], duration2, 0, lbl_805434C0, lbl_805434D4);
+        }
+    }
+
+    if (arrived0 && arrived1 && arrived2) {
+        self->mState = self->mNextState;
+    }
+}

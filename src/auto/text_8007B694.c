@@ -656,25 +656,8 @@ void fn_8007C6F4(JKRArcName* self, const char* name) {
 }
 
 #pragma cplusplus on
-extern "C" const char* fn_8007C78C(JKRArcName* const self, const char* name, char endChar) {
-    s32 length = 0;
-
-    self->mHash = 0;
-    while (*name != '\0' && *name != endChar) {
-        s32 c = fn_8006A36C(*name);
-
-        self->mHash = c + self->mHash * 3;
-        if (length < 0x100) {
-            self->mString[length++] = c;
-        }
-        name++;
-    }
-    self->mLength = length;
-    self->mString[length] = '\0';
-    if (*name == '\0') {
-        return 0;
-    }
-    return name + 1;
+extern "C" const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
+    return ((CArcName*)self)->store(name, endChar);
 }
 #pragma cplusplus reset
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
@@ -979,6 +962,7 @@ u32 fn_8007D14C(JKRArchive* self, void* resource) {
     }
     return fileEntry->dataSize;
 }
+#pragma dont_inline reset
 
 u32 fn_8007D180(JKRArchive* self, const char* path) {
     SDIDirEntry* dirEntry;

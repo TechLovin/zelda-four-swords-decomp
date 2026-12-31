@@ -30,3 +30,42 @@ s32 fn_80248778(UnkPlayer* player);
 void fn_8024E344(UnkPlayer* player);
 void fn_8024E3D8(UnkPlayer* player);
 void fn_8024E46C(UnkPlayer* player);
+
+void fn_802796B8(UnkPlayer* player) {
+    UnkChild* child;
+
+    if ((fn_802486A0(player) == 4 && fn_80240888(player) == fn_80248778(player)) ||
+        (fn_802486A0(player) != 4 && !fn_80240808(player))) {
+        if (player->unk_0x11E4 == 4 || player->unk_0x11E4 == 7) {
+            fn_8024E46C(player);
+        } else if (player->unk_0x11E4 == 5 || player->unk_0x11E4 == 8) {
+            fn_8024E3D8(player);
+        } else if (player->unk_0x11E4 == 6 || player->unk_0x11E4 == 9) {
+            fn_8024E344(player);
+        }
+    }
+    child = player->unk_0x132C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x132C = NULL;
+    }
+    child = player->unk_0x135C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x135C = NULL;
+    }
+    child = player->unk_0x136C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x136C = NULL;
+    }
+    child = player->unk_0x1370;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        player->unk_0x1370 = NULL;
+    }
+}

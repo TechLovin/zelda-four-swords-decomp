@@ -27,3 +27,12 @@ u8 fn_8037ADD8(void) {
         return lbl_8053AF48->unk_0x54;
     }
 }
+
+void fn_8037AE00(void) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        lbl_8053AF40->unk_0x13F = 0;
+    } else {
+        lbl_8053AF48->unk_0x54 = 0;
+    }
+}
+

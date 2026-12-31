@@ -3109,6 +3109,17 @@ extern "C" void fn_800B0E38(J2DTexCoord* texCoord, J2DMaterialFactory* factory, 
     }
 }
 
+extern "C" J2DTexMtx* fn_800B0EAC(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DTexMtx* texMtx = 0;
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTexMtxIdx[no] != 0xFFFF) {
+        texMtx = new J2DTexMtx(factory->mpTexMtxInfo[initData->mTexMtxIdx[no]]);
+        fn_800B5CFC(texMtx);
+    }
+    return texMtx;
+}
+
 extern "C" u8 fn_800B0F98(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

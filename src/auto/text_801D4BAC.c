@@ -30,3 +30,24 @@ extern const f32 lbl_8053F0F0;
 
 void fn_801D4C70(UnkStruct_801D4BAC* self);
 
+void fn_801D4BAC(UnkStruct_801D4BAC* self) {
+    fn_801D4C70(self);
+    switch (self->unk_0x248) {
+        case 1:
+            self->unk_0x044 = lbl_8053F0E0;
+            break;
+        case 6:
+            self->unk_0x044 = lbl_8053F0E4;
+            break;
+        case 8:
+            self->unk_0x044 += lbl_8053F0E8;
+            break;
+        default:
+            self->unk_0x044 = lbl_8053F0C8;
+            break;
+    }
+    if (self->unk_0x248 == 5) {
+        self->unk_0x5D4 += 0x300;
+        self->unk_0x014 = lbl_8053F0EC + lbl_8053F0F0 * lbl_8052EBC0[(u16)self->unk_0x5D4 >> 5].sin;
+    }
+}

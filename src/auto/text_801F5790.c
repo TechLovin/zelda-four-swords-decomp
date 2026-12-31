@@ -34,10 +34,69 @@ extern const f32 lbl_8053F7E8; // 12.0f
 extern const f32 lbl_8053F7EC; // -28.0f
 extern const f32 lbl_8053F7F0; // -12.0f
 
-void fn_802397B4(UnkRect* rect, s32 layer, s32 id);
+#pragma cplusplus on
+
+extern "C" {
+void fn_802397B4(void* rect, s32 layer, s32 id);
 s32 fn_8023DE58(s32 player);    /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8023F264(s32 player);
+void fn_801F5790(UnkActor* self);
+}
+
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+
+    void set(const TVec2& other) {
+        x = other.x;
+        y = other.y;
+    }
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+    void setMax(const TVec2& other) {
+        if (x <= other.x) {
+            x = other.x;
+        }
+        if (y <= other.y) {
+            y = other.y;
+        }
+    }
+    void setMin(const TVec2& other) {
+        if (x >= other.x) {
+            x = other.x;
+        }
+        if (y >= other.y) {
+            y = other.y;
+        }
+    }
+    bool isAbove(const TVec2& other) const { return x >= other.x && y >= other.y; }
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2() {}
+    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) { set(x0, y0, x1, y1); }
+    TBox2(const TBox2& other) { set(other.i.x, other.i.y, other.f.x, other.f.y); }
+
+    void set(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+    bool intersect(const TBox2& other) {
+        i.setMax(other.i);
+        f.setMin(other.f);
+        return f.isAbove(i);
+    }
+
+    /* 0x0 */ TVec2 i;
+    /* 0x8 */ TVec2 f;
+};
 
 static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;

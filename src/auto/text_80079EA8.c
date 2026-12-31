@@ -88,7 +88,7 @@ public:
     /* 0x24 */ virtual void unkVirtual_0x24();
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();
-    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x30 */ virtual u32 getResSize(const void* resource) const;
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
     /* 0x3C */ virtual void unkVirtual_0x3C();
@@ -398,6 +398,34 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
             return resourceSize;
         default:
             fn_8008A324(lbl_8045E0F8, 655, lbl_8053B6D0, lbl_8045E10C);
+            return 0;
+    }
+}
+
+u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** outBuffer) {
+    u32 resourceSize;
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    void* buffer;
+
+    switch (compression) {
+        case 0:
+            buffer = JKRAllocFromHeap(heap, alignedSize, 0x20);
+            fn_800795F0(address, buffer, alignedSize, 0, alignedSize, NULL, -1, NULL);
+            *outBuffer = buffer;
+            return size;
+        case 1:
+        case 2: {
+            u8 headerBuffer[0x40];
+            u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+            fn_800795F0(address, header, 0x20, 0, 0, NULL, -1, NULL);
+            u32 expandSize = (JKRDecompExpandSize(header) + 0x1F) & ~0x1F;
+            buffer = JKRAllocFromHeap(heap, expandSize, 0x20);
+            fn_800795F0(address, buffer, alignedSize, 1, expandSize, heap, -1, &resourceSize);
+            *outBuffer = buffer;
+            return resourceSize;
+        }
+        default:
+            fn_8008A324(lbl_8045E0F8, 713, lbl_8053B6D0, lbl_8045E10C);
             return 0;
     }
 }

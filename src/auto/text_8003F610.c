@@ -2676,6 +2676,42 @@ void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control) {
     OSRestoreInterrupts(enabled);
 }
 
+#pragma push
+#pragma dont_inline on
+void __OSInitMemoryProtection(void) {
+    volatile u16* regs = (volatile u16*)0xCC004000;
+    u32 simulatedSize;
+    BOOL enabled;
+
+    simulatedSize = OSGetConsoleSimulatedMemSize();
+    enabled = OSDisableInterrupts();
+
+    regs[16] = 0;
+    regs[8] = 0xFF;
+
+    __OSMaskInterrupts(0xF0000000);
+    __OSSetInterruptHandler(0, MEMIntrruptHandler);
+    __OSSetInterruptHandler(1, MEMIntrruptHandler);
+    __OSSetInterruptHandler(2, MEMIntrruptHandler);
+    __OSSetInterruptHandler(3, MEMIntrruptHandler);
+    __OSSetInterruptHandler(4, MEMIntrruptHandler);
+    OSRegisterResetFunction(&ResetFunctionInfo_80495FD8);
+
+    if (OSGetConsoleSimulatedMemSize() < OSGetPhysicalMemSize() && OSGetConsoleSimulatedMemSize() == 0x1800000) {
+        DCInvalidateRange((void*)0x81800000, 0x1800000);
+        regs[20] = 2;
+    }
+
+    if (simulatedSize <= 0x1800000) {
+        RealMode(Config24MB);
+    } else if (simulatedSize <= 0x3000000) {
+        RealMode(Config48MB);
+    }
+
+    __OSUnmaskInterrupts(0x08000000);
+    OSRestoreInterrupts(enabled);
+}
+#pragma pop
 void fn_80043530(OSMutex* mutex) {
     OSInitThreadQueue(&mutex->queue);
     mutex->thread = NULL;
@@ -6395,6 +6431,64 @@ s32 fn_80058124(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDC
     return result;
 }
 
+void fn_80058280(CARDDir* ent, CARDStat* stat) {
+    u32 offset;
+    BOOL iconTlut;
+    int i;
+
+    offset = ent->iconAddr;
+    if (offset == 0xFFFFFFFF) {
+        stat->bannerFormat = 0;
+        stat->iconFormat = 0;
+        stat->iconSpeed = 0;
+        offset = 0;
+    }
+
+    iconTlut = FALSE;
+    switch (CARDGetBannerFormat(ent)) {
+        case CARD_STAT_BANNER_C8:
+            stat->offsetBanner = offset;
+            offset += 96 * 32;
+            stat->offsetBannerTlut = offset;
+            offset += 2 * 256;
+            break;
+        case CARD_STAT_BANNER_RGB5A3:
+            stat->offsetBanner = offset;
+            offset += 2 * 96 * 32;
+            stat->offsetBannerTlut = 0xFFFFFFFF;
+            break;
+        default:
+            stat->offsetBanner = 0xFFFFFFFF;
+            stat->offsetBannerTlut = 0xFFFFFFFF;
+            break;
+    }
+
+    for (i = 0; i < CARD_ICON_MAX; ++i) {
+        switch (CARDGetIconFormat(ent, i)) {
+            case CARD_STAT_ICON_C8:
+                stat->offsetIcon[i] = offset;
+                offset += 32 * 32;
+                iconTlut = TRUE;
+                break;
+            case CARD_STAT_ICON_RGB5A3:
+                stat->offsetIcon[i] = offset;
+                offset += 2 * 32 * 32;
+                break;
+            default:
+                stat->offsetIcon[i] = 0xFFFFFFFF;
+                break;
+        }
+    }
+
+    if (iconTlut) {
+        stat->offsetIconTlut = offset;
+        offset += 2 * 256;
+    } else {
+        stat->offsetIconTlut = 0xFFFFFFFF;
+    }
+    stat->offsetData = offset;
+}
+
 extern void fn_80058280(CARDDir* ent, CARDStat* stat);
 #pragma dont_inline on
 s32 fn_80058478(s32 chan, s32 fileNo, CARDStat* stat) {
@@ -7967,42 +8061,6 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     __GXFlushTextureState();
     GX_WRITE_BP_REG(0x68000000 | fieldMode);
     __GXFlushTextureState();
-}
-
-/* GXDraw.c static data: the vertex state saved around each shape, and the shapes' tables */
-typedef struct GXDrawVertState {
-    /* 0x00 */ GXVtxDescList vcd[27];
-    /* 0xD8 */ GXVtxAttrFmtList vat[27];
-} GXDrawVertState;
-
-typedef struct GXDrawTables {
-    /* 0x000 */ u8 unk_0x000[0x240];
-    /* 0x240 */ f32 odata[12][3]; /* icosahedron vertices */
-    /* 0x2D0 */ u8 ondex[20][3];  /* icosahedron faces */
-} GXDrawTables;
-
-extern GXDrawVertState lbl_804B6410;
-extern GXDrawTables lbl_80497548;
-
-extern void fn_8005A464(s32 attr, s32 type);                              /* GXSetVtxDesc */
-extern void fn_8005A6D0(GXVtxDescList* attrPtr);                          /* GXSetVtxDescv */
-extern void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
-extern void fn_8005B010(s32 fmt, GXVtxAttrFmtList* list);                 /* GXSetVtxAttrFmtv */
-extern void fn_8005F78C(u8 depth, f32* v0, f32* v1, f32* v2);
-
-static inline void GetVertState(void) {
-    fn_8005ACEC(lbl_804B6410.vcd);
-    fn_8005B5AC(3, lbl_804B6410.vat);
-}
-
-static inline void RestoreVertState(void) {
-    fn_8005A6D0(lbl_804B6410.vcd);
-    fn_8005B010(3, lbl_804B6410.vat);
-}
-
-static inline void SubdivideFace(u8 i, u8 depth) {
-    fn_8005F78C(depth, lbl_80497548.odata[lbl_80497548.ondex[i][0]], lbl_80497548.odata[lbl_80497548.ondex[i][1]],
-                lbl_80497548.odata[lbl_80497548.ondex[i][2]]);
 }
 
 void fn_8005FC54(void* list, u32 size) {

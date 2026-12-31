@@ -4047,6 +4047,27 @@ s32 fn_800CC088(void) {
     return 0x534D5458;
 }
 
+#pragma cplusplus on
+extern "C" J3DModelData* fn_800CC094(const void* data, u32 flags) {
+    const JUTDataFileHeader* header = (const JUTDataFileHeader*)data;
+    if (data == 0) {
+        return 0;
+    }
+    if (header->mMagic == 'J3D1' && header->mType == 'bmd1') {
+        return 0;
+    }
+    if (header->mMagic == 'J3D2' && header->mType == 'bmd2') {
+        J3DModelLoader_v21 loader;
+        return loader.load(data, flags);
+    }
+    if (header->mMagic == 'J3D2' && header->mType == 'bmd3') {
+        J3DModelLoader_v26 loader;
+        return loader.load(data, flags);
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 extern u8 lbl_8049ACCC[];
 HandlerTable* fn_800CC1E8(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

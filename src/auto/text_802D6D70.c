@@ -138,7 +138,7 @@ void fn_802D7870(void* self, u16 value) {
 }
 
 BOOL fn_802D7888(void* self, s32 index) {
-    return (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 & (1 << index)) != 0;
+    return ((1 << index) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174) != 0;
 }
 
 void fn_802D790C(void* self, u8 value) {

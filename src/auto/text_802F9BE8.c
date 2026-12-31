@@ -64,10 +64,7 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
 }
 
 static inline u16 readU16LE(const u8* data) {
-    u16 value = data[0];
-
-    value |= data[1] << 8;
-    return value;
+    return (data[1] << 8) | data[0];
 }
 #pragma cplusplus reset
 

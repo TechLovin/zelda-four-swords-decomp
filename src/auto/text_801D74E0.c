@@ -68,3 +68,34 @@ static inline void UnkStruct_801D74E0_init(UnkStruct_801D74E0* self) {
     self->unk_0x60 = lbl_8053F150;
     self->unk_0x64 = 0;
 }
+
+static inline void UnkStruct_801D74E0_setup(UnkStruct_801D74E0* self, s32 layer, f32 x, f32 y, f32 z) {
+    UnkStruct_801D74E0_init(self);
+    self->mLayer = layer;
+    Vec3f_set(&self->mPos, x, y, z);
+}
+
+void fn_801D74E0(UnkStruct_801D74E0* self, const Vec3f* pos, s32 layer) {
+    s32 count;
+    s32 i;
+
+    UnkStruct_801D74E0_init(self);
+    self->mLayer = layer;
+    Vec3f_set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
+
+    if (fn_801CD2F8(self->mLayer)) {
+        self->mPos.y = lbl_8053F170 + pos->y;
+    }
+
+    if (fn_801CD2F8(self->mLayer)) {
+        self->unk_0x44 = 1;
+        count = 1;
+    } else {
+        self->unk_0x44 = 2;
+        count = 16;
+    }
+
+    for (i = 0; i < count; i++) {
+        self->mIds[i] = fn_801F9484(fn_801F856C(), 'BGBL', self->mLayer, &self->mPos, 0, -1, -1);
+    }
+}

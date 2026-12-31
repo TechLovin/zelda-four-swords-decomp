@@ -1190,6 +1190,19 @@ void fn_800D8414(J3DTevBlock2* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D9020(J3DTevBlockPatched* self) {
+    u32 i;
+
+    for (i = 0; i < 3; i++) {
+        fn_800D2A98(i + 1, self->mTevColor[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        fn_800D2930(i, self->mTevKColor[i]);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800D91D8(void) {
 
 }

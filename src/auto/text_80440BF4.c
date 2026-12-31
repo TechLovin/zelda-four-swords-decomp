@@ -34,3 +34,14 @@ public:
     /* 0x04 */ J2DPane* mScreen;
 };
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_80440BF4(UnkScreen* self, u8 visible) {
+    if (visible) {
+        self->mScreen->search('Pbb03')->show();
+    } else {
+        self->mScreen->search('Pbb03')->hide();
+    }
+}
+#pragma cplusplus reset

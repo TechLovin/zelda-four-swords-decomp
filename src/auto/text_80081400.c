@@ -239,6 +239,77 @@ JKRExpHeap* fn_800816D4(JKRExpHeap* self, s16 shouldDelete) {
     return self;
 }
 
+/* JKRExpHeap::allocFromHead(size) */
+void* fn_80081AAC(JKRExpHeap* self, u32 size) {
+    u32 foundSize = 0xFFFFFFFF;
+    CMemBlock* foundBlock = NULL;
+    CMemBlock* block;
+
+    size = (size + 3) & ~3;
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        if (block->mSize < size) {
+            continue;
+        }
+        if (foundSize <= block->mSize) {
+            continue;
+        }
+        foundSize = block->mSize;
+        foundBlock = block;
+        if (self->mAllocMode != 0) {
+            break;
+        }
+        if (foundSize == size) {
+            break;
+        }
+    }
+
+    if (foundBlock != NULL) {
+        CMemBlock* newBlock = fn_80082CF4(foundBlock, size, self->mCurrentGroupId, 0, 0, 0);
+
+        if (newBlock != NULL) {
+            fn_800823C8(self, newBlock, foundBlock->mPrev, foundBlock->mNext);
+        } else {
+            fn_80082414(self, foundBlock);
+        }
+        fn_8008232C(self, foundBlock);
+        return foundBlock + 1;
+    }
+    return NULL;
+}
+
+/* JKRExpHeap::allocFromTail(size) */
+void* fn_80081CE8(JKRExpHeap* self, u32 size) {
+    CMemBlock* foundBlock = NULL;
+    CMemBlock* block;
+    CMemBlock* usedBlock;
+    CMemBlock* freeBlock;
+
+    size = (size + 3) & ~3;
+    for (block = self->mTail; block != NULL; block = block->mPrev) {
+        if (block->mSize >= size) {
+            foundBlock = block;
+            break;
+        }
+    }
+
+    if (foundBlock != NULL) {
+        usedBlock = fn_80082D38(foundBlock, size, 0, 0, self->mCurrentGroupId, 0);
+        if (usedBlock != NULL) {
+            freeBlock = foundBlock;
+        } else {
+            fn_80082414(self, foundBlock);
+            usedBlock = foundBlock;
+            freeBlock = NULL;
+        }
+        if (freeBlock != NULL) {
+            fn_800823C8(self, freeBlock, foundBlock->mPrev, foundBlock->mNext);
+        }
+        fn_8008232C(self, usedBlock);
+        return usedBlock + 1;
+    }
+    return NULL;
+}
+
 void fn_80081F48(void) {
 
 }

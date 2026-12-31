@@ -4675,7 +4675,7 @@ extern "C" void fn_800D6D54(J3DTexGenBlockBasic* self) {
     }
 }
 
-void fn_800D6DAC(J3DTexGenBlockBasic* self) {
+extern "C" void fn_800D6DAC(J3DTexGenBlockBasic* self) {
     if (self->mTexGenNum != 0) {
         fn_800BFFEC(self->mTexGenNum, self->mTexCoord);
     }

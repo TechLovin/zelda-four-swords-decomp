@@ -35,3 +35,8 @@ JASDSPChannel* fn_8002C55C(JASDSPChannel* self) {
     return self;
 }
 
+void fn_8002C588(JASDSPChannel* self) {
+    self->mCallback = NULL;
+    self->mCallbackData = NULL;
+}
+

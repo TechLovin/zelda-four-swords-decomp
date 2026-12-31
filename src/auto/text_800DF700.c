@@ -108,6 +108,13 @@ void fn_800DFA98(UnkStruct_800DFA98* self) {
     self->unk_0x8 = 0;
 }
 
+u8* fn_800E1300(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 s32 fn_800E27F0(void) {
     return 0x534D5942;
 }

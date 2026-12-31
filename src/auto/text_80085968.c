@@ -1,6 +1,15 @@
 /* Functions from 0x80085968 to 0x8008CAA4, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 /* JSystem's JSupport. */
 typedef struct JSUPtrLink {
@@ -93,6 +102,19 @@ void* fn_80086A54(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_80499018;
         if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049904C;
+        if (self != NULL) {
+            self->vtable = lbl_80499018;
+        }
+        if (shouldDelete > 0) {
             dtor_80084580(self);
         }
     }

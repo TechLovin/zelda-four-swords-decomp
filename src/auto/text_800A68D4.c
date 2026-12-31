@@ -4490,6 +4490,39 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     }
 }
 
+#pragma cplusplus on
+extern "C" const J2DAnmTransform* fn_800B5790(J2DPictureEx* self, const J2DAnmTransform* transform) {
+    if (self->unk_0x19C != 0 && self->mAnmVisibilityIndex != 0xFFFF) {
+        u8 visible;
+        fn_800B95C0(self->unk_0x19C, self->mAnmVisibilityIndex, &visible);
+        if (visible) {
+            self->mVisible = true;
+        } else {
+            self->mVisible = false;
+        }
+    }
+    if (self->mAnmVtxColor != 0) {
+        u32 tableNum = self->mAnmVtxColor->getAnmTableNum(0);
+        for (u8 i = 0; i < 4; i++) {
+            if (self->mAnmVtxColorFlag & (1 << i)) {
+                for (u16 j = 0; j < tableNum; j++) {
+                    J2DAnmVtxColorIndexData* data = &self->mAnmVtxColor->mVtxColorIndexData[0][j];
+                    u16* indices = &self->mAnmVtxColor->mVtxColorIndexPointer[0][data->mOffset];
+                    for (u16 k = 0; k < data->mNum; k++) {
+                        if (self->mVtxColorIndex[i] == indices[k]) {
+                            self->mAnmVtxColor->getColor(0, j, &self->mCornerColor[i]);
+                            goto next;
+                        }
+                    }
+                }
+            }
+        next:;
+        }
+    }
+    return fn_80096E40((J2DTextBoxEx*)self, transform);
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw on
 extern "C" u8 fn_800B58F4(J2DPictureEx* self, u8 index) {
     u32 texGenNum = self->mMaterial->mTexGenNum;

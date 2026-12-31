@@ -70,6 +70,19 @@ JASVeloRegion* fn_8003077C(JASPerc* self, s32 index) {
     return &self->mVeloRegions[index];
 }
 
+void fn_8003078C(JASPerc* self, JASInstEffect* effect) {
+    JASInstEffect* node = self->mEffects;
+
+    if (node == NULL) {
+        self->mEffects = effect;
+        return;
+    }
+    while (node->mNext != NULL) {
+        node = node->mNext;
+    }
+    node->mNext = effect;
+}
+
 void fn_800307BC(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = arg1;
 }

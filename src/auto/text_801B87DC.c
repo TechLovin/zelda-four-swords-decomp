@@ -28,3 +28,44 @@ static inline u8 isState1To3Or5(UnkActor* self) {
     }
     return result;
 }
+
+static inline u8 isSameIdOnly(UnkActor* self) {
+    u8 result = TRUE;
+
+    if (isState1To3Or5(self)) {
+        result = FALSE;
+        if (self->unk_0x24C < 10) {
+            switch (self->mState) {
+                case 1:
+                case 5:
+                    result = TRUE;
+                    break;
+            }
+        }
+    }
+    return result;
+}
+
+u8 fn_801B87DC(UnkActor* self) {
+    u8 sameIdOnly = TRUE;
+    u8 result = FALSE;
+
+    if (isState1To3Or5(self)) {
+        sameIdOnly = FALSE;
+        if (self->unk_0x24C < 10) {
+            switch (self->mState) {
+                case 1:
+                case 5:
+                    sameIdOnly = TRUE;
+                    break;
+            }
+        }
+    }
+
+    if (sameIdOnly) {
+        fn_801F2DB4(self, self->unk_0x1A0, 'NULL', NULL);
+    } else {
+        result = fn_801F2DB4(self, 'NULL', 'NULL', NULL);
+    }
+    return result;
+}

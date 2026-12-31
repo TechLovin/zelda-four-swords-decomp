@@ -455,14 +455,31 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);                    /* JSUPtr
 void* fn_8008584C(void* param);
 }
 
+/* JSUListIterator<JKRThread> */
+struct JSUThreadListIterator {
+    /* 0x00 */ JSUPtrLink* mLink;
+
+    JSUThreadListIterator& operator=(JSUPtrLink* link) {
+        mLink = link;
+        return *this;
+    }
+    bool operator!=(const JSUPtrLink* link) const { return mLink != link; }
+    JSUThreadListIterator& operator++() {
+        mLink = mLink->mNext;
+        return *this;
+    }
+    JKRThread* getObject() const { return (JKRThread*)mLink->mObject; }
+    JKRThread* operator->() const { return (JKRThread*)mLink->mObject; }
+};
+
 /* JKRThread::searchThread */
 static inline JKRThread* JKRThread_searchThread(OSThread* record) {
-    JSUPtrLink* link;
+    JSUPtrList& threadList = lbl_8052E850;
+    JSUThreadListIterator iterator;
 
-    for (link = lbl_8052E850.getFirstLink(); link != 0; link = link->mNext) {
-        JKRThread* thread = (JKRThread*)link->mObject;
-        if (thread->mThreadRecord == record) {
-            return thread;
+    for (iterator = threadList.getFirstLink(); iterator != 0; ++iterator) {
+        if (iterator->mThreadRecord == record) {
+            return iterator.getObject();
         }
     }
     return 0;

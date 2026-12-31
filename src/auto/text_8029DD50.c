@@ -16,32 +16,64 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_802F9974(UnkTileLayers* self, s32 layer, s32 index, u16 tile);
 
-// Tile indices run through blocks of 16x16 tiles: leaving a block continues in the neighbouring one.
-static inline s32 getBelowIndex(s32 index) {
-    s32 below = index + 0x10;
+// Sets four tiles below each other, continuing in the next screen at the edge of this one.
+static inline void setTileColumn(s32 layer, s32 index, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
+    s32 below;
 
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
+    below = index + 0x10;
     if ((index & 0x100) != (below & 0x100)) {
         below = index + 0x110;
     }
-    return below;
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile1);
+    index = below + 0x10;
+    if ((below & 0x100) != (index & 0x100)) {
+        index = below + 0x110;
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
+    below = index + 0x10;
+    if ((index & 0x100) != (below & 0x100)) {
+        below = index + 0x110;
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile3);
 }
 
-void fn_8029DD50(void* self, s32 layer, s32 index, s32 vertical, u16 tile0, u16 tile1, u16 tile2, u16 tile3) {
+void fn_8029DD50(void* self, u32 layer, s32 index, s32 vertical, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
     if (vertical == 0) {
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
-        index = getNextColumn(index);
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
+        }
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile1);
-        index = getNextColumn(index);
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
+        }
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
-        index = getNextColumn(index);
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
+        }
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
     } else {
+        s32 below;
+
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile0);
-        index = getNextRow(index);
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile1);
-        index = getNextRow(index);
+        below = index + 0x10;
+        if ((index & 0x100) != (below & 0x100)) {
+            below = index + 0x110;
+        }
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile1);
+        index = below + 0x10;
+        if ((below & 0x100) != (index & 0x100)) {
+            index = below + 0x110;
+        }
         fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile2);
-        index = getNextRow(index);
-        fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile3);
+        below = index + 0x10;
+        if ((index & 0x100) != (below & 0x100)) {
+            below = index + 0x110;
+        }
+        fn_802F9974(lbl_8053AB10->unk_0x20, layer, below, tile3);
     }
 }

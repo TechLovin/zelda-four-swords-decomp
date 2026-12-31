@@ -44,3 +44,18 @@ static inline s32 UnkAnim_getFrame(UnkAnim_801DA7C0* self) {
     }
     return frame;
 }
+
+s32 fn_801DA96C(UnkAnim_801DA7C0* self) {
+    return UnkAnim_getFrame(self);
+}
+
+BOOL fn_801DA994(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {
+    BOOL changed = FALSE;
+
+    if (self->pattern != pattern) {
+        UnkAnim_start(self, pattern, mode);
+        changed = TRUE;
+    }
+    return changed;
+}
+

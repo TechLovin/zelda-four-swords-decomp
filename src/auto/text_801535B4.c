@@ -137,6 +137,12 @@ struct TVec3f {
 
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
+void* fn_801F8544(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void* fn_801F9484(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void* fn_80154248(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return fn_801F8544(fn_801F856C(), arg0, arg1, arg2, arg3);
+}
+
 void* fn_8015445C(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }

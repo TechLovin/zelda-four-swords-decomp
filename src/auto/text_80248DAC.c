@@ -14,3 +14,9 @@ typedef struct UnkPlayer {
 void fn_80248DAC(UnkPlayer* player) {
     player->unk_0x121E = 0;
 }
+
+void fn_80248DB8(UnkPlayer* player) {
+    player->unk_0x1217 = 0;
+    player->unk_0x1218 = 3;
+}
+

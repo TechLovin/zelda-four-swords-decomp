@@ -387,7 +387,7 @@ void fn_800845A4(void* ptr); /* operator delete[] */
 void fn_800A66B8(J3DTevStage* self, const J3DTevStageInfo* info);
 void* fn_800A63F4(const void* base, u32 offset);
 void* fn_800A64CC(const void* base, u32 offset);
-void* fn_800A6484(const void* base, u32 offset);
+J3DAnmVtxColorIndexData* fn_800A6484(const void* base, u32 offset);
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void* fn_800A649C(const void* base, u32 offset);

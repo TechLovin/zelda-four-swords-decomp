@@ -460,6 +460,17 @@ extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 a
     return copy;
 }
 
+extern "C" JASWaveBank* fn_8003DDA4(JAUSection* self, u32 bankNo, const void* data) {
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    JASWaveBank* waveBank = fn_8002DCD0(data, self->mSectionHeap->mHeap);
+    if (waveBank != NULL) {
+        self->mSectionHeap->mWaveBanks.mTable[bankNo] = waveBank;
+        setBit(&self->mRegisteredWaveBanks, bankNo, true);
+        return waveBank;
+    }
+    return 0;
+}
+
 extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
     fn_8003BA9C(&self->mSeqDataMgr, arg1);
     for (JSUPtrLink* link = self->mSectionList.mHead; link != 0; link = link->mNext) {

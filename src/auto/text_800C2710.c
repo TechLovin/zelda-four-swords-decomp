@@ -4350,10 +4350,12 @@ extern "C" void fn_800D1E88(u32 texMap, u32 tmemAddr, u32 format) {
     GDWriteBPCmd((tmemAddr - 0x80000) >> 9 | format << 10 | lbl_80539DEC[texMap] << 24);
 }
 
+#pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1, s32 scaleT1) {
     GDOverflowCheck(5);
     GDWriteBPCmd(scaleS0 | scaleT0 << 4 | scaleS1 << 8 | scaleT1 << 12 | ((indStage >> 1) + 0x25) << 24);
 }
+#pragma auto_inline reset
 
 void fn_800D27A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     extern M2C_UNK lbl_8049AF08;

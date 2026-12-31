@@ -12,8 +12,6 @@ public:
 
 class UnkClass_80443638 {
 public:
-    bool isActive() const { return mState != 3; }
-
     /* 0x00 */ u8 unk_0x00[0x15];
     /* 0x15 */ u8 mState;
 };

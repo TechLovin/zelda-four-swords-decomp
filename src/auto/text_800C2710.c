@@ -966,6 +966,10 @@ void fn_800DE4D0(J3DTevBlock2* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }
 
+J3DTevOrder* fn_800DE4F8(J3DTevBlock2* block, u32 idx) {
+    return &block->mTevOrder[idx];
+}
+
 void fn_800DE6DC(J3DTevBlock2* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     J3DTevStage* stage = &block->mTevStage[idx];
 

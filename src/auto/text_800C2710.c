@@ -3189,7 +3189,7 @@ extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {
     GXWGFifo.u32 = *(u32*)&mtx[2][3];
 }
 
-void fn_800D31E8(f32 (*mtx)[4], u32 id) {
+extern "C" void fn_800D31E8(f32 (*mtx)[4], u32 id) {
     J3DFifoWriteXFCmdHdr(id * 3 + 0x400, 9);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];
     GXWGFifo.u32 = *(u32*)&mtx[0][1];

@@ -1714,6 +1714,25 @@ void OSReport(const char* msg, ...) {
     va_end(args);
 }
 
+u32 __OSUnmaskInterrupts(u32 global) {
+    BOOL enabled;
+    u32 prev;
+    u32 local;
+    u32 mask;
+
+    enabled = OSDisableInterrupts();
+    prev = *(u32*)OSPhysicalToCached(0x00C4);
+    local = *(u32*)OSPhysicalToCached(0x00C8);
+    mask = global & (prev | local);
+    global = prev & ~global;
+    *(u32*)OSPhysicalToCached(0x00C4) = global;
+    while (mask) {
+        mask = fn_80042728(mask, global | local);
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+
 void __OSModuleInit(void) {
     __OSModuleInfoList.tail = NULL;
     __OSModuleInfoList.head = NULL;
@@ -2107,8 +2126,6 @@ void fn_80044494(s32 chan, OSContext* context) {
     }
 }
 
-extern u32 fn_80042728(u32 mask, u32 current);
-extern BOOL fn_800444F4(void* buffer, u32 offset, u32 size);
 OSSram* __OSLockSram(void) {
     return LockSram(0);
 }

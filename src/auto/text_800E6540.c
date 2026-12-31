@@ -582,6 +582,10 @@ void fn_800E7088(void) {
     fn_8005B6BC(0, 1, 4, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
 }
 
+void fn_800E70C0(void) {
+    fn_8005B6BC(0, 0, 0, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
+}
+
 void fn_800E759C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 frame = ptcl->mAge + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
@@ -1159,5 +1163,15 @@ void* fn_800EF320(void* self, s16 flag) {
 
 void fn_800F059C(void) {
 
+}
+
+JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
+    u16 i;
+    for (i = 0; i < self->mResRegNum; i++) {
+        if (userIndex == self->mResources[i]->mUsrIdx) {
+            return self->mResources[i];
+        }
+    }
+    return NULL;
 }
 

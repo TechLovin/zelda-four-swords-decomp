@@ -104,9 +104,12 @@ typedef struct TParseResource {
 extern void* lbl_804989BC[]; /* TParseResource vtable */
 
 #pragma cplusplus on
+/* std::iterator, the empty base of JGadget's iterators */
+struct std_iterator {};
+
 /* JGadget::TNodeLinkList */
 struct TNodeLinkList {
-    struct iterator {
+    struct iterator : public std_iterator {
         explicit iterator(TLinkListNode* node) { mNode = node; }
 
         iterator& operator++() {

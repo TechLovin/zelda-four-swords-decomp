@@ -2676,8 +2676,9 @@ extern u32 PPCMfhid2(void);
 extern void PPCMthid2(u32 newHid2);
 #pragma peephole off
 void DMAErrorHandler(OSError error, OSContext* context, ...) {
-    u32 hid2 = PPCMfhid2();
+    u32 hid2;
 
+    hid2 = PPCMfhid2();
     OSReport("Machine check received\n");
     OSReport("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
     if (!(hid2 & 0x00F00000) || !(context->srr1 & 0x00200000)) {
@@ -10625,7 +10626,7 @@ void fn_80062D44(const u8* data, s32 length) {
 }
 
 #pragma dont_inline on
-s32 fn_80062DEC(u32 handle, u32* position, u8 origin, u32* ioResult) {
+s32 fn_80062DEC(u32 handle, u32* position, u8 origin, s32* ioResult) {
     CommandFileRequest request;
     s32 error;
     s32 replyBufferId;

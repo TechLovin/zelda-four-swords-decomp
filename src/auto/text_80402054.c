@@ -68,9 +68,10 @@ struct UnkStruct_80529CA0 {
 
     UnkJobIterator begin() { return UnkJobIterator(mHead); }
 
-    bool getFirst(void** job) {
-        *job = mHead;
-        return *job != 0;
+    UnkStruct_80401FA0* getFirst(void** job) {
+        UnkStruct_80401FA0* first = mHead;
+        *job = first;
+        return first;
     }
 
     void remove(UnkStruct_80401FA0* job) {
@@ -118,8 +119,7 @@ extern "C" void* fn_80402054(void* param) {
     }
 
     while (queue->waitMessage()) {
-        while (queue->getFirst((void**)&job)) {
-            queue->remove(job);
+        while (queue->pop((void**)&job)) {
             job->execute();
         }
     }

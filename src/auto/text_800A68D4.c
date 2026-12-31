@@ -1421,6 +1421,18 @@ J2DGXColor* fn_800AEA38(J2DTevBlock2* self, u32 index) {
     return &self->mTevKColor[index];
 }
 
+void fn_800AEA4C(J2DTevBlock2* self, u32 index, u8 sel) {
+    self->mTevKColorSel[index] = sel;
+}
+
+u8 fn_800AEA58(J2DTevBlock2* self, u32 index) {
+    return self->mTevKColorSel[index];
+}
+
+void fn_800AEA64(J2DTevBlock2* self, u32 index, u8 sel) {
+    self->mTevKAlphaSel[index] = sel;
+}
+
 #pragma cplusplus reset
 
 u8 fn_800AEA70(J2DTevBlock2* self, u32 index) {
@@ -1514,6 +1526,12 @@ extern "C" void fn_800AEC38(J2DTevBlock1* __restrict self, u32 index, const J2DT
 J2DTevOrder* fn_800AEC5C(J2DTevBlock1* self, u32 index) {
     return &self->mTevOrder[index];
 }
+
+#pragma cplusplus on
+extern "C" void fn_800AECB0(J2DTevBlock1* __restrict self, u32 index, const J2DGXColor* __restrict color) {
+    self->mTevKColor[index] = *color;
+}
+#pragma cplusplus reset
 
 J2DGXColor* fn_800AECDC(J2DTevBlock1* self, u32 index) {
     return &self->mTevKColor[index];

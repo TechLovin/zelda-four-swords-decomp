@@ -32,7 +32,7 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053FC40;
+extern f32 lbl_8053FC40;
 
 u8 fn_801CD2F8(s32 index);
 u8 fn_8022B978(s32 layer, const UnkBox* rect, u8 anyCorner);
@@ -61,19 +61,23 @@ static inline u8 isBoxInView(const UnkBox* box) {
     return result;
 }
 
-u8 fn_80218538(UnkActor* self) {
-    u8 result = FALSE;
+u8 fn_80218538(UnkActor* __restrict self) {
     UnkBox box;
+    f32 right = self->unk_0x060.right;
+    f32 left = self->unk_0x060.left;
+    f32 y = self->mPos.y;
+    f32 x = self->mPos.x;
+    u8 result = FALSE;
 
-    box.left = self->mPos.x;
-    box.top = self->mPos.y;
-    box.right = self->mPos.x;
-    box.bottom = self->mPos.y;
-    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FC40) {
-        box.left += self->unk_0x060.left;
-        box.right += self->unk_0x060.right;
+    box.top = y;
+    box.left = x;
+    box.right = x;
+    box.bottom = y;
+    if (right - left > lbl_8053FC40) {
+        box.left = x + left;
+        box.right = x + right;
     }
-    if (self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053FC40) {
+    if (self->unk_0x060.bottom - self->unk_0x060.top > 0.0f) {
         box.top += self->unk_0x060.top;
         box.bottom += self->unk_0x060.bottom;
     }

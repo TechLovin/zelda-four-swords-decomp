@@ -258,6 +258,24 @@ typedef struct J2DTevBlock2 {
     /* 0x78 */ u8 mUndeleteFlag;
 } J2DTevBlock2;
 
+typedef struct J2DTevBlock1 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u16 mTexNo[1];
+    /* 0x06 */ u16 mFontNo;
+    /* 0x08 */ J2DTevOrder mTevOrder[1];
+    /* 0x0C */ J2DGXColorS10 mTevColor[4];
+    /* 0x2C */ J2DTevStage mTevStage[1];
+    /* 0x34 */ J2DGXColor mTevKColor[4];
+    /* 0x44 */ u8 mTevKColorSel[1];
+    /* 0x45 */ u8 mTevKAlphaSel[1];
+    /* 0x46 */ J2DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x4C */ J2DIndTevStage mIndTevStage[1];
+    /* 0x50 */ JUTTexture* mTexture[1];
+    /* 0x54 */ JUTPalette* mPalette[1];
+    /* 0x58 */ JUTFont* mFont;
+    /* 0x5C */ u8 mUndeleteFlag;
+} J2DTevBlock1;
+
 typedef struct J2DIndTexOrder {
     /* 0x0 */ u8 mTexCoordID;
     /* 0x1 */ u8 mTexMapID;

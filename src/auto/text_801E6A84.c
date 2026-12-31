@@ -12,3 +12,10 @@ typedef struct UnkStruct_801E6A84 {
 } UnkStruct_801E6A84;
 
 void fn_801E67C4(UnkStruct_801E6A84* self, s32 state);
+
+void fn_801E6A84(UnkStruct_801E6A84* self, s32 arg1) {
+    if (self->mState == 0) {
+        self->unk_0x8 = arg1;
+        fn_801E67C4(self, 1);
+    }
+}

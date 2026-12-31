@@ -351,6 +351,18 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+extern u8 lbl_804B15E8[0x10];             /* vtable */
+UnkStruct_8030ABFC* fn_8042AD70(UnkStruct_8030ABFC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B15E8;
+        lbl_8053AE80 = NULL;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offset = 2;

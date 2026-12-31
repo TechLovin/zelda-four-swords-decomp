@@ -113,3 +113,7 @@ u16 fn_800E2974(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 8);
 }
 
+s32 fn_800E298C(void) {
+    return 0x534D4356;
+}
+

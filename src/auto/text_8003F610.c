@@ -8065,6 +8065,18 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
+u32 fn_80065B84(u32 address) {
+    if (address >= lbl_804B8618[0] && address < lbl_804B8618[0] + 0x4000 && (gTRKCPUState.dbat3u & 3) != 0) {
+        return address;
+    }
+
+    if (address >= 0x7E000000 && address <= 0x80000000) {
+        return address;
+    }
+
+    return (address & 0x3FFFFFFF) | 0x80000000;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

@@ -740,7 +740,7 @@ void fn_8008EB34(JUTPalette* self, u8 tlutName, ResTLUT* tlut) {
     fn_8005DCC8(self->mTlutObj, self->mColorTable, self->mFormat, self->mNumColors);
 }
 
-void fn_8008EBCC(JUTPalette* self, u8 tlutName, u8 format, u8 transparency, u16 numColors, void* colorTable) {
+void fn_8008EBCC(JUTPalette* self, s32 tlutName, u8 format, u8 transparency, u16 numColors, void* colorTable) {
     self->mTlutName = tlutName;
     self->mFormat = format;
     self->mTransparency = transparency;

@@ -9,7 +9,12 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x060 */ u8 pad_0x060[0x110];
     /* 0x170 */ u8 unk_0x170;
     /* 0x171 */ u8 unk_0x171;
-} UnkStruct_8053AAF8_04_0C;
+    /* 0x172 */ u8 pad_0x172[0x13046];
+    /* 0x131B8 */ u16 unk_0x131B8[16]; /* bit flags */
+    /* 0x131D8 */ u8 unk_0x131D8[4];
+    /* 0x131DC */ u16 unk_0x131DC;
+    /* 0x131DE */ u8 unk_0x131DE;
+} UnkStruct_8053AAF8_04_0C; /* the rest isn't known yet */
 
 typedef struct UnkStruct_8053AAF8_04 {
     /* 0x00 */ u8 pad_0x00[0xC];

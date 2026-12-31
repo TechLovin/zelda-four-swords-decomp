@@ -464,16 +464,6 @@ void* fn_80084370(u32 size);                                               /* op
 void fn_80088710(JUTConsole* self, const char* string);                    /* JUTConsole::print */
 void fn_80088FA8(const char* format, ...);
 
-static inline JUTColor JUTColor_make(u8 r, u8 g, u8 b, u8 a) {
-    JUTColor color;
-
-    color.channels.r = r;
-    color.channels.g = g;
-    color.channels.b = b;
-    color.channels.a = a;
-    return color;
-}
-
 /* JUTDirectPrint::getManager */
 static inline JUTDirectPrint* getManager(void) {
     return lbl_8053A8F8;

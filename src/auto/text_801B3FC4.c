@@ -62,8 +62,8 @@ struct Rect {
     }
     void move(const f32& x, const f32& y) {
         left += x;
-        right += x;
         top += y;
+        right += x;
         bottom += y;
     }
 

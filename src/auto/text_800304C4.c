@@ -192,8 +192,8 @@ void fn_8003078C(JASPerc* self, JASInstEffect* effect) {
     node->mNext = effect;
 }
 
-void fn_800307BC(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0xC) = arg1;
+void fn_800307BC(JASPerc* self, s16 value) {
+    self->unk_0xC = value;
 }
 
 s32 fn_800307C4(void) {

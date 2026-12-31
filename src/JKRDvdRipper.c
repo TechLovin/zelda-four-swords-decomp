@@ -5,6 +5,12 @@
 
 typedef struct JKRHeap JKRHeap;
 
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x0[0x18];
+} OSMutex; // size 0x18
+
+extern OSMutex lbl_804BA02C; // decompMutex
+
 typedef struct DVDFileInfo {
     /* 0x00 */ u8 unk_0x0[0x34];
     /* 0x34 */ u32 length;

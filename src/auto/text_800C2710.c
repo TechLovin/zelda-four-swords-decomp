@@ -4356,6 +4356,31 @@ extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1,
     GDOverflowCheck(5);
     GDWriteBPCmd(scaleS0 | scaleT0 << 4 | scaleS1 << 8 | scaleT1 << 12 | ((indStage >> 1) + 0x25) << 24);
 }
+
+#pragma auto_inline off /* the tev blocks, a separate file, call it */
+#pragma use_lmw_stmw on
+extern "C" void fn_800D27A8(s32 stage, s32 texCoord0, s32 texMap0, s32 color0, s32 texCoord1, s32 texMap1, s32 color1) {
+    s32 coord1;
+    s32 coord0;
+
+    coord0 = texCoord0;
+    if (texCoord0 >= 8) {
+        coord0 = 0;
+    }
+    coord1 = texCoord1;
+    if (texCoord1 >= 8) {
+        coord1 = 0;
+    }
+
+    GDOverflowCheck(5);
+    GDWriteBPCmd((texMap0 & 7) | coord0 << 3 | (u8)(texMap0 != 0xFF && !(texMap0 & 0x100)) << 6
+                 | lbl_8049AF08[color0 & 0xF] << 7 | (texMap1 & 7) << 12 | coord1 << 15
+                 | (u8)(texMap1 != 0xFF && !(texMap1 & 0x100)) << 18 | lbl_8049AF08[color1 & 0xF] << 19
+                 | (stage / 2 + 0x28) << 24);
+}
+#pragma use_lmw_stmw reset
+#pragma auto_inline reset
+
 #pragma auto_inline reset
 
 #pragma auto_inline off /* the tev blocks, a separate file, call it */

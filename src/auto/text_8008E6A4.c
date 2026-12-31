@@ -187,8 +187,8 @@ static inline void JUTXfb_clearIndex(JUTXfb* self) {
 static inline JUTXfb* JUTXfb_construct(JUTXfb* self, void* heap, s32 bufferNum) {
     if (self != NULL) {
         const GXRenderModeObj* mode;
-        u16 efbHeight;
         u16 width;
+        u16 efbHeight;
 
         self->mBufferNum = bufferNum;
         JUTXfb_clearIndex(self);

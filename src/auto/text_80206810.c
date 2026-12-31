@@ -45,3 +45,23 @@ void* fn_801D1974(void* self); /* base class constructor */
 void fn_80217484(UnkStruct_80217484* self);
 void fn_8021BA30(UnkStruct_8021BA30* self, s16 arg1);
 
+UnkClass_80206810* fn_80206810(UnkClass_80206810* self) {
+    fn_801D1974(self);
+    self->vtable = lbl_804A5A30;
+    self->unk_0x340 = -1;
+    self->unk_0x344 = 0;
+    self->unk_0x348 = 0;
+    self->unk_0x349 = 0;
+    self->unk_0x34A = 0;
+    self->unk_0x34B = 0;
+    self->unk_0x34C = 0;
+    self->unk_0x350 = 0;
+    self->unk_0x354 = 0;
+    self->unk_0x358 = 0;
+    self->unk_0x35C = 0;
+    self->unk_0x360 = lbl_8053F860;
+    self->unk_0x364 = lbl_8053F860;
+    fn_80217484(&self->unk_0x368);
+    fn_8021BA30(&self->unk_0x374, 0);
+    return self;
+}

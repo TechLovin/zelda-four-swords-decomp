@@ -4955,6 +4955,10 @@ void fn_800D92CC(J3DTevBlock1* self) {
     GDWriteBPCmd(self->mIndTevStage[0].mInfo | 0x10 << 24);
 }
 
+void fn_800D934C(J3DTevBlock1* self) {
+    loadTexCoordScale(self->mTevOrder[0].mTexCoord, &lbl_80536E3C[self->mTevOrder[0].mTexMap & 7]);
+}
+
 void fn_800D9AAC(J3DTevBlockPatched* self) {
     u32 i;
 

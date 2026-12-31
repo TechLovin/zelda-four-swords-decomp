@@ -27,7 +27,28 @@ typedef struct UnkStruct_8053AB10_20 {
     /* 0xC21C */ s32 unk_0xC21C;
 } UnkStruct_8053AB10_20;
 
-extern const f32 lbl_80541510; // 8.0f
-extern const f32 lbl_80541514; // 0.125f
-extern const f32 lbl_80541518; // 1.0f
+static inline const Vec3f* getGridPoint(const UnkStruct_8053AB10_20* self, s32 x, s32 y) {
+    return &self->unk_0x0100[self->unk_0x2388]->points[y][x];
+}
 
+f32 fn_802F5E9C(UnkStruct_8053AB10_20* self, const Vec3f* pos) {
+    f32 height = pos->z;
+
+    if (self->unk_0xC21C <= 0) {
+        return height;
+    }
+    if (pos->x >= self->unk_0x2368.x && pos->x < 8.0f * self->unk_0x2380 + self->unk_0x2368.x &&
+        pos->y >= self->unk_0x2368.y && pos->y < 8.0f * self->unk_0x2384 + self->unk_0x2368.y) {
+        f32 dx = pos->x - self->unk_0x2368.x;
+        f32 dy = pos->y - self->unk_0x2368.y;
+        s32 ix = 0.125f * dx;
+        s32 iy = 0.125f * dy;
+        const Vec3f* point = &self->unk_0x0100[self->unk_0x2388]->points[0][ix + iy * 65];
+        f32 fx = 0.125f * (dx - 8.0f * ix);
+        f32 fy = 0.125f * (dy - 8.0f * iy);
+
+        height += (1.0f - fy) * (point[0].z * (1.0f - fx) + point[1].z * fx) +
+                  fy * ((1.0f - fx) * point[65].z + fx * point[66].z);
+    }
+    return height;
+}

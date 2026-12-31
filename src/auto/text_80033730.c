@@ -59,7 +59,8 @@ typedef struct JASTrack {
     /* 0x054 */ u32 unk_0x054; /* timer interrupt: time left */
     /* 0x058 */ u32 unk_0x058; /* timer interrupt: period */
     /* 0x05C */ JASTrackPort mPort;
-    /* 0x080 */ u16 mRegisters[0x58]; /* register block written by fn_80033098; real length unknown */
+    /* 0x080 */ u16 mRegisters[0x56]; /* register block written by fn_80033098; real length unknown */
+    /* 0x12C */ struct JASTrack* mParent;
     /* 0x130 */ struct JASTrack* mChildren[16];
     /* 0x170 */ u8 unk_0x170[0xBC];
     /* 0x22C */ u16 unk_0x22C;

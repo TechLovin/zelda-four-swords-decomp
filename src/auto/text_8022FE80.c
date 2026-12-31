@@ -11,3 +11,10 @@ typedef struct UnkPlayerManager {
 
 extern UnkPlayerManager* lbl_8053AC90;
 
+void fn_8024CAC8(UnkPlayer* player, s32 arg1, s32 arg2, u8 arg3, u8 arg4);
+#pragma exceptions on
+void fn_8022FE80(s32 index, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
+    if (lbl_8053AC90 != NULL) {
+        fn_8024CAC8(lbl_8053AC90->unk_0x4[index], arg1, arg2, arg3, arg4);
+    }
+}

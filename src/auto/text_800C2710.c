@@ -906,10 +906,10 @@ typedef struct J3DJointBlock {
 typedef struct J3DEnvelopeBlock {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u16 mWEvlpMtxNum;
-    /* 0x0C */ void* mWEvlpMixMtxNumOffset;
-    /* 0x10 */ void* mWEvlpMixMtxIndexOffset;
-    /* 0x14 */ void* mWEvlpMixWeightOffset;
-    /* 0x18 */ void* mInvJointMtxOffset;
+    /* 0x0C */ u32 mWEvlpMixMtxNumOffset;
+    /* 0x10 */ u32 mWEvlpMixMtxIndexOffset;
+    /* 0x14 */ u32 mWEvlpMixWeightOffset;
+    /* 0x18 */ u32 mInvJointMtxOffset;
 } J3DEnvelopeBlock;
 
 typedef struct J3DDrawBlock {

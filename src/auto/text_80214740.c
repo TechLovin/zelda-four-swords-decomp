@@ -32,9 +32,9 @@ void fn_801CDCD0(UnkActor* actor, s32 layer, const Vec3f* pos, u32 soundId);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
 void fn_80214740(UnkStruct_80214740* self, s32 layer, const Vec3f* pos, u8 arg3) {
+    s32 priority = 0;
     const u16* effectIds;
     u32 soundId;
-    s32 priority = 0;
 
     if (self->mActor->mFlags & 0x400) {
         priority = 1;

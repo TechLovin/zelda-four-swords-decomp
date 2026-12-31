@@ -707,8 +707,11 @@ extern "C" bool fn_8007CB98(JKRArchive* self, const char* path) {
     }
     return found;
 }
+
+/* JKRArchive::getDirEntry. The original has the find*Resource functions in another file (JKRArchivePri):
+ * drop the dont_inline pragmas from here on once this file is split at fn_8007C8F0. */
 #pragma dont_inline on
-BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
+extern "C" BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     SDIFileEntry* fileEntry = fn_8007C574(self, index);
 
     if (fileEntry == 0) {
@@ -786,13 +789,13 @@ extern "C" u32 fn_8007CE4C(JKRArchive* self, void* buffer, u32 bufferSize, u32 t
     }
     return 0;
 }
-#pragma cplusplus reset
-#pragma dont_inline reset
+#pragma cplusplus on
 extern "C" u32 fn_8007CEF8(JKRArchive* self, void* buffer, u32 bufferSize, const char* path) {
     SDIFileEntry* fileEntry;
 
     if (*path == '/') {
-        fileEntry = fn_8007C234(self, path + 1, 0);
+        path++;
+        fileEntry = fn_8007C234(self, path, 0);
     } else {
         fileEntry = fn_8007C234(self, path, lbl_8053A7F0);
     }
@@ -804,9 +807,7 @@ extern "C" u32 fn_8007CEF8(JKRArchive* self, void* buffer, u32 bufferSize, const
     }
     return 0;
 }
-
-#pragma dont_inline on
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id) {
     SDIFileEntry* fileEntry = fn_8007C674(self, id);
 

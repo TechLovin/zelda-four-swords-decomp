@@ -38,3 +38,49 @@ static inline s32 getFrameValue(const UnkStruct_8021CBA0* self) {
     }
     return value;
 }
+
+void fn_8021C9C4(UnkStruct_8021CBA0* self, s32 variant) {
+    self->unk_0x10 = variant;
+    self->unk_0x00 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x04 = getFrameValue(self);
+}
+
+void fn_8021CA70(UnkStruct_8021CBA0* self, s32 type) {
+    self->unk_0x00 = type;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x04 = getFrameValue(self);
+}
+
+s32 fn_8021CB18(const UnkStruct_8021CBA0* self) {
+    s32 total = 0;
+
+    switch (self->unk_0x00) {
+    case 0:
+        total = lbl_8053FD20[0];
+        break;
+    case 1:
+        total = lbl_8046A688.unk_0x00[0] + lbl_8046A688.unk_0x00[1] + lbl_8046A688.unk_0x00[2] +
+                lbl_8046A688.unk_0x00[3] + lbl_8046A688.unk_0x00[4] + lbl_8046A688.unk_0x00[5] +
+                lbl_8046A688.unk_0x00[6];
+        break;
+    case 2:
+        total = lbl_8053FD24[0] + lbl_8053FD24[1];
+        break;
+    }
+    return total;
+}
+
+void fn_8021CBA0(UnkStruct_8021CBA0* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+}
+

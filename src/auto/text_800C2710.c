@@ -5589,6 +5589,10 @@ J3DTexCoord* fn_800DEEF8(J3DTexGenBlockBasic* block, u32 idx) {
     return &block->mTexCoord[idx];
 }
 
+void* fn_800DEF1C(J3DTexGenBlockBasic* block, u32 idx) {
+    return block->mTexMtx[idx];
+}
+
 s32 fn_800DEF2C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58);
 }

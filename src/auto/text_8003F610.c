@@ -5445,11 +5445,7 @@ void fn_8005BEB4(u8 updateEnable) {
 }
 
 void fn_8005BF30(u8 updateEnable) {
-    u16 reg;
-
-    reg = GX_GET_PE_REG(1);
-    SET_REG_FIELD(reg, 1, 3, updateEnable);
-    GX_SET_PE_REG(1, reg);
+    SET_REG_FIELD(GX_GET_PE_REG(1), 1, 3, updateEnable);
 }
 
 void fn_8005BF48(u8 enable, u8 alpha) {

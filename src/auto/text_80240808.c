@@ -1,6 +1,18 @@
 /* Functions from 0x80240808 to 0x80240888, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkPlayer {
+    /* 0x0000 */ u8 unk_0x0[0xD60];
+    /* 0x0D60 */ s32 unk_0xD60; /* index of the player this one follows, or negative */
+    /* 0x0D64 */ u8 unk_0xD64[0x11F4 - 0xD64];
+    /* 0x11F4 */ s32 unk_0x11F4;
+    /* 0x11F8 */ u8 unk_0x11F8[0x1224 - 0x11F8];
+    /* 0x1224 */ s32 unk_0x1224;
+    /* 0x1228 */ u8 unk_0x1228[0x1240 - 0x1228];
+    /* 0x1240 */ s32 unk_0x1240; /* state */
+    /* 0x1244 */ s32 unk_0x1244;
+} UnkPlayer;
+
 u8 fn_80240860(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x436);
 }

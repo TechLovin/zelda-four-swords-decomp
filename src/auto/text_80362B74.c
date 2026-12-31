@@ -50,4 +50,3 @@ void fn_80362B74(UnkActor_80362B74* self) {
     }
     Vec3f_copy(&self->mPos, &pos);
 }
-#pragma pop

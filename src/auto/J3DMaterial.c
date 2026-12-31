@@ -1546,16 +1546,39 @@ void fn_800C1978(J3DNBTScale* scale) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+void fn_800C19AC(void) {
+    u8 texMtx[] = { 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60 };
+    u32 i;
+    u32 j;
+    int k;
+
+    for (i = 0; i < 11; i++) {
+        for (j = 0; j < 21; j++) {
+            for (k = 0; k < 11; k++) {
+                u32 idx = i * 231 + j * 11 + k;
+                lbl_80536E8C[idx].mTexGenType = i;
+                lbl_80536E8C[idx].mTexGenSrc = j;
+                lbl_80536E8C[idx].mTexGenMtx = texMtx[k];
+            }
+        }
+    }
+}
+#pragma pop
+
 extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800C1B0C(void) {
+    u8* table = lbl_805397B4;
     for (u32 i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
             for (u32 k = 0; k < 8; k++) {
-                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 0] = i;
-                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 1] = j;
-                lbl_805397B4[(i * 32 + j * 8 + k) * 3 + 2] = k;
+                u32 idx = i * 32 + j * 8 + k;
+                table[idx * 3 + 0] = i;
+                table[idx * 3 + 1] = j;
+                table[idx * 3 + 2] = k;
             }
         }
     }
@@ -1564,18 +1587,19 @@ extern "C" void fn_800C1B0C(void) {
 #pragma cplusplus reset
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
 void fn_800C1C3C(void) {
+    u8* table = lbl_80539AB4;
     int i;
-    u32 j;
+    int j;
     int k;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                u32 index = j * 2 + i * 16 + k;
+                u8* entry = &table[(j * 2 + i * 16 + k) * 3];
 
-                lbl_80539AB4[index * 3 + 0] = i;
-                lbl_80539AB4[index * 3 + 1] = j;
-                lbl_80539AB4[index * 3 + 2] = k;
+                entry[0] = i;
+                entry[1] = j;
+                entry[2] = k;
             }
         }
     }
@@ -1624,6 +1648,46 @@ extern "C" void fn_800C1EA4(J3DDrawBuffer* self) {
     }
     self->mpCallBackPacket = 0;
 }
+
+#pragma cplusplus on
+extern "C" int fn_800C1F90(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+
+    if (packet->isChanged()) {
+        packet->mpNextPacket = self->mpBuffer[0];
+        self->mpBuffer[0] = packet;
+        return 1;
+    }
+
+    J3DTexture* texture = lbl_80536C50.mTexture;
+    u16 texNo = packet->mpMaterial->mTevBlock->getTexNo(0);
+    u32 hash;
+    if (texNo == 0xFFFF) {
+        hash = 0;
+    } else {
+        hash = ((u32)texture->getResTIMG(texNo) + texture->getResTIMG(texNo)->imageOffset) >> 5;
+    }
+
+    u32 index = hash & (self->mEntryTableSize - 1);
+    if (self->mpBuffer[index] == NULL) {
+        self->mpBuffer[index] = packet;
+        return 1;
+    }
+
+    for (J3DMatPacket* entry = (J3DMatPacket*)self->mpBuffer[index]; entry != NULL; entry = (J3DMatPacket*)entry->mpNextPacket) {
+        if (fn_800BC848(entry, packet)) {
+            fn_800BC764(entry, packet->mpShapePacket);
+            return 0;
+        }
+    }
+
+    packet->mpNextPacket = self->mpBuffer[index];
+    self->mpBuffer[index] = packet;
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

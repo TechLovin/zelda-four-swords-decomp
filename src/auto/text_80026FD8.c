@@ -148,7 +148,6 @@ extern "C" {
 extern u8 lbl_80491840[];              /* JAIStream's vtable */
 extern JASGenericMemPool lbl_804B21FC; /* JAIStream's pool */
 extern JAIStreamMgr* lbl_8053A290;     /* JASGlobalInstance<JAIStreamMgr>::sInstance */
-extern JAISoundInfo* lbl_8053A294;     /* JASGlobalInstance<JAISoundInfo>::sInstance */
 
 void fn_80025490(JAISound* self, JAISoundHandle* handle);                                /* JAISound::attachHandle */
 void fn_80025784(JAISound* self);                                                        /* JAISound::stop */

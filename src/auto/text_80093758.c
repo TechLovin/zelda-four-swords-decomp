@@ -79,7 +79,7 @@ struct JSUPtrList {
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
     void init(J2DPane* owner) {
-        fn_80086F44(this);
+        JSUPtrList::init();
         JSUPtrLink::init(owner);
     }
     void destroy();

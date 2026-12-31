@@ -434,7 +434,7 @@ extern "C" J3DGXColor fn_800E0960(J3DMaterialFactory_v21* factory, s32 idx, s32 
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mMatColorIdx[no] != 0xFFFF) {
-        return ((J3DGXColor*)factory->mpMatColor)[initData->mMatColorIdx[no]];
+        return factory->mpMatColor[initData->mMatColorIdx[no]];
     }
     return defaultColor;
 }

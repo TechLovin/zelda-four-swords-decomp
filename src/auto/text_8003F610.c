@@ -4224,6 +4224,7 @@ BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo) {
     return TRUE;
 }
 
+#pragma auto_inline on /* entryToPath inlines this */
 static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
     u32 i = maxlen;
 
@@ -4234,6 +4235,7 @@ static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
 
     return maxlen - i;
 }
+#pragma auto_inline reset
 
 BOOL fn_8004853C(DVDFileInfo* fileInfo) {
     fn_8004ADC0(&fileInfo->cb);
@@ -9092,6 +9094,43 @@ void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, 
     obj->tlutName = tlutName;
 }
 
+void fn_8005D974(GXTexObj* obj, s32 minFilter, s32 magFilter, f32 minLod, f32 maxLod, f32 lodBias, u8 biasClamp,
+                 u8 doEdgeLod, s32 maxAniso) {
+    u8 lbias;
+    u8 lmin;
+    u8 lmax;
+
+    if (lodBias < -4.0f) {
+        lodBias = -4.0f;
+    } else if (lodBias >= 4.0f) {
+        lodBias = 3.99f;
+    }
+    lbias = 32.0f * lodBias;
+    SET_REG_FIELD(obj->mode0, 8, 9, lbias);
+    SET_REG_FIELD(obj->mode0, 1, 4, (magFilter == 1) ? 1 : 0);
+    SET_REG_FIELD(obj->mode0, 3, 5, lbl_80539D20[minFilter]);
+    SET_REG_FIELD(obj->mode0, 1, 8, doEdgeLod ? 0 : 1);
+    SET_REG_FIELD(obj->mode0, 1, 17, 0);
+    SET_REG_FIELD(obj->mode0, 1, 18, 0);
+    SET_REG_FIELD(obj->mode0, 2, 19, maxAniso);
+    SET_REG_FIELD(obj->mode0, 1, 21, biasClamp);
+
+    if (minLod < 0.0f) {
+        minLod = 0.0f;
+    } else if (minLod > 10.0f) {
+        minLod = 10.0f;
+    }
+    lmin = 16.0f * minLod;
+    if (maxLod < 0.0f) {
+        maxLod = 0.0f;
+    } else if (maxLod > 10.0f) {
+        maxLod = 10.0f;
+    }
+    lmax = 16.0f * maxLod;
+    SET_REG_FIELD(obj->mode1, 8, 0, lmin);
+    SET_REG_FIELD(obj->mode1, 8, 8, lmax);
+}
+
 s32 fn_8005DAD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
@@ -10863,8 +10902,16 @@ s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply,
 
         length = *count - position > TRK_FILE_CHUNK_SIZE ? TRK_FILE_CHUNK_SIZE : *count - position;
 
-        request.commandID = read ? DSMSG_ReadFile : DSMSG_WriteFile;
-        request.length = read ? sizeof(CommandAccessFileRequest) : length + sizeof(CommandAccessFileRequest);
+        if (read) {
+            request.commandID = DSMSG_ReadFile;
+        } else {
+            request.commandID = DSMSG_WriteFile;
+        }
+        if (read) {
+            request.length = sizeof(CommandAccessFileRequest);
+        } else {
+            request.length = length + sizeof(CommandAccessFileRequest);
+        }
         request.handle = handle;
         request.dataLength = length;
 

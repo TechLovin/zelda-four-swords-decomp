@@ -13,3 +13,23 @@ typedef struct UnkActor_801B5198 {
 
 void fn_801B5228(UnkActor_801B5198* self);
 void fn_801B56A0(UnkActor_801B5198* self);
+
+void fn_801B5198(UnkActor_801B5198* self) {
+    s32 i;
+
+    switch (self->unk_0x250) {
+        case 0:
+            fn_801B56A0(self);
+            break;
+        case 1:
+        case 2:
+        case 3:
+            fn_801B5228(self);
+            break;
+    }
+    for (i = 0; i < 3; i++) {
+        if (self->unk_0x234[i] > 0) {
+            self->unk_0x234[i]--;
+        }
+    }
+}

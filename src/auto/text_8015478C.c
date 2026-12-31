@@ -23,7 +23,8 @@ extern void* fn_80021B68(GlobalObject* object, s16 flag);
 extern void* fn_80021B14(GlobalObject* object, s16 flag);
 extern void* fn_80021AC0(GlobalObject* object, s16 flag);
 extern void* fn_80021A6C(GlobalObject* object, s16 flag);
-static GlobalObject lbl_804BF850;
+// Used by fn_801537A0, fn_8015394C and fn_80153AA4 (text_801535B4.c, the same original file).
+s32 lbl_804BF850[4] = {0};
 static DestructorChain lbl_804BF860;
 static DestructorChain lbl_804BF86C;
 static DestructorChain lbl_804BF878;

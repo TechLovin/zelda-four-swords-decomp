@@ -928,6 +928,50 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+int fseek(FILE* file, s32 offset, int whence) {
+    int ret;
+
+    __begin_critical_region(2);
+    ret = fn_8006AA78(file, offset, whence);
+    __end_critical_region(2);
+    return ret;
+}
+
+u32 __fwrite(const void* buffer, u32 size, u32 count, FILE* file);
+int fn_8006AA78(FILE* file, u32 offset, int whence); /* _fseek */
+s32 fn_8006ACE8(FILE* file) {
+    s32 position;
+    s32 undoCount;
+    s32 count;
+    u8* p;
+
+    __begin_critical_region(2);
+    undoCount = 0;
+    if ((file->file_mode.file_kind != 1 && file->file_mode.file_kind != 2) || file->file_state.error) {
+        lbl_8053A738 = 0x28;
+        position = -1;
+    } else if (file->file_state.io_state == 0) {
+        position = file->position;
+    } else {
+        position = file->buffer_pos + (file->buffer_ptr - file->buffer);
+        if (file->file_state.io_state >= 3) {
+            undoCount = file->file_state.io_state - 2;
+            position -= undoCount;
+        }
+        if (!file->file_mode.binary_io) {
+            count = file->buffer_ptr - file->buffer - undoCount;
+            p = file->buffer;
+            while (count--) {
+                if (*p++ == '\n') {
+                    position++;
+                }
+            }
+        }
+    }
+    __end_critical_region(2);
+    return position;
+}
+
 #pragma auto_inline off
 int fn_8006AEE4(const void* s1, const void* s2, u32 n) {
     const u8* p1;
@@ -1625,6 +1669,14 @@ s32 fn_8007090C(void) {
     return lbl_8053A754;
 }
 
+void fn_800709A8(void) {
+    __OSMaskInterrupts(0x18000);
+    __OSMaskInterrupts(0x40);
+    lbl_8053A74C = (void (*)(s16, OSContext*))fn_80070AB4;
+    __OSSetInterruptHandler(0x19, fn_80070A74);
+    __OSUnmaskInterrupts(0x40);
+}
+
 volatile u32 __PIRegs[12] : 0xCC003000;
 void fn_800709FC(u8** inputPendingPtr, void (*callback)(s32 param)) {
     BOOL level = OSDisableInterrupts();
@@ -2082,10 +2134,10 @@ void fn_800766D8(s32 chan, s32 ret) {
     GBACallback callback;
 
     if (ret == 0) {
-        if ((u8)((bootInfo->readbuf[3] ^ (bootInfo->initialCode >> 24)) |
-                 (bootInfo->readbuf[2] ^ (bootInfo->initialCode >> 16)) |
-                 (bootInfo->readbuf[1] ^ (bootInfo->initialCode >> 8)) |
-                 (bootInfo->readbuf[0] ^ bootInfo->initialCode)) != 0) {
+        if (((bootInfo->readbuf[3] ^ (bootInfo->initialCode >> 24)) |
+             (bootInfo->readbuf[2] ^ (bootInfo->initialCode >> 16)) |
+             (bootInfo->readbuf[1] ^ (bootInfo->initialCode >> 8)) |
+             (bootInfo->readbuf[0] ^ bootInfo->initialCode)) << 24 != 0) {
             ret = 3;
         } else {
             ret = fn_80076A2C(chan, bootInfo->readbuf, bootInfo->status, fn_800767D4);

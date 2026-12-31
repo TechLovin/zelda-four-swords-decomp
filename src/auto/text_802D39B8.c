@@ -19,3 +19,11 @@ typedef struct UnkGrid_802D39CC {
 void fn_802D39B8(UnkStruct_802D39B8* self, s32 index, s32 value) {
     self->unk_0x131A8[index] = value;
 }
+
+u8 fn_802D39CC(UnkGrid_802D39CC* self) {
+    if (self->mRow == self->unk_0x10 && self->mColumn == self->unk_0x0C) {
+        return TRUE;
+    }
+    return FALSE;
+}
+

@@ -51,8 +51,13 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline void setState(UnkActor_801468AC* self, int state) {
+static inline void setState(UnkActor_801468AC* self, s32 state) {
     self->unk_0x230 = state;
+}
+
+/* 0x234, 0x238 and 0x23C are three timers */
+static inline void setTimer(UnkActor_801468AC* self, s32 index, s32 time) {
+    (&self->unk_0x234)[index] = time;
 }
 
 UnkScene* fn_802D6A9C(void);

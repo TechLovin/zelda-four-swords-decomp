@@ -43,7 +43,24 @@ typedef struct {
     f32 z;
 } PSVec3f;
 
+typedef struct {
+    u8 unk_0x0[0x131DF];
+    u8 unk_0x131DF[1];
+} UnkStruct_802D6A9C;
+
+typedef struct {
+    u8 unk_0x0[0x24];
+    void* unk_0x24;
+} UnkStruct_8053AB10;
+
 extern SinCosEntry lbl_8052EBC0[];
+extern u8 lbl_80534C00[];
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
+f32 fn_80093340(void* random);
+UnkStruct_802D6A9C* fn_802D6A9C(void);
+void fn_802DCD0C(UnkStruct_802D6A9C* self);
+void fn_8030C210(void* self, s32 arg1);
 
 #pragma cplusplus on
 struct TVec2f {

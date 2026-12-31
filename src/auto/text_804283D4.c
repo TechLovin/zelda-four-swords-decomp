@@ -894,6 +894,28 @@ THPAudioDecode* fn_8042B12C(THPAudioDecode* self) {
     return self;
 }
 
+BOOL fn_8042B148(void) {
+    u8* base;
+
+    base = (u8*)(0xE000 << 16);
+    lbl_8052AAA0[0] = base;
+    base += 0x2000;
+    lbl_8052AAA0[1] = base;
+    base += 0x800;
+    lbl_8052AAA0[2] = base;
+
+    base = (u8*)(0xE000 << 16);
+    lbl_8052AAAC[0] = base;
+    base += 0x2800;
+    lbl_8052AAAC[1] = base;
+    base += 0xA00;
+    lbl_8052AAAC[2] = base;
+
+    fn_8042B1A8();
+    lbl_8053AE78 = TRUE;
+    return TRUE;
+}
+
 void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     u16 currentY;
     u16 targetY;

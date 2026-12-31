@@ -79,6 +79,11 @@ s32 fn_80034428(void* unused, JASTrack* track) {
     return 0;
 }
 
+s32 fn_80034460(void* unused, JASTrack* track, s32* args) {
+    track->unk_0x040 = args[0];
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

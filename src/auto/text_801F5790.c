@@ -112,139 +112,6 @@ struct TBox2 {
     /* 0x8 */ TVec2 f;
 };
 
-static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
-    self->left = left;
-    self->top = top;
-    self->right = right;
-    self->bottom = bottom;
-}
-
-static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
-    f32 left;
-    f32 bottom;
-    f32 right;
-    f32 top;
-
-    left = src->left;
-    top = src->top;
-    right = src->right;
-    bottom = src->bottom;
-
-    dst->left = left;
-    dst->top = top;
-    dst->right = right;
-    dst->bottom = bottom;
-}
-
-static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
-    f32 left;
-    f32 bottom;
-    f32 right;
-    f32 top;
-    u8 result;
-
-    left = a->left;
-    top = a->top;
-    right = a->right;
-    bottom = a->bottom;
-
-    if (left <= b->left) {
-        left = b->left;
-    }
-    if (top <= b->top) {
-        top = b->top;
-    }
-    if (right >= b->right) {
-        right = b->right;
-    }
-    if (bottom >= b->bottom) {
-        bottom = b->bottom;
-    }
-    result = FALSE;
-    if (right >= left && bottom >= top) {
-        result = TRUE;
-    }
-    return result;
-}
-
-/* does the rect touch the one given by its edges? */
-static inline u8 UnkRect_intersectsEdges(const UnkRect* a, f32 left, f32 top, f32 right, f32 bottom) {
-    UnkRect rect;
-    f32 x0;
-    f32 y1;
-    f32 x1;
-    f32 y0;
-    u8 result;
-
-    UnkRect_copy(&rect, a);
-    x0 = rect.left;
-    y0 = rect.top;
-    x1 = rect.right;
-    y1 = rect.bottom;
-
-    if (x0 <= left) {
-        x0 = left;
-    }
-    if (y0 <= top) {
-        y0 = top;
-    }
-    if (x1 >= right) {
-        x1 = right;
-    }
-    if (y1 >= bottom) {
-        y1 = bottom;
-    }
-    result = FALSE;
-    if (x1 >= x0 && y1 >= y0) {
-        result = TRUE;
-    }
-    return result;
-}
-
-/* does the rect touch the player standing at pos? */
-static inline u8 UnkRect_touchesPlayer(const UnkRect* a, const Vec3f* pos) {
-    UnkRect rect;
-    f32 left;
-    f32 bottom;
-    f32 right;
-    f32 top;
-    f32 z;
-    f32 playerRight;
-    f32 playerLeft;
-    f32 playerBottom;
-    f32 playerTop;
-    u8 result;
-
-    z = pos->z;
-    playerLeft = lbl_8053F7F0 + pos->x;
-    playerTop = lbl_8053F7EC + pos->y - z;
-    playerRight = lbl_8053F7E8 + pos->x;
-    playerBottom = lbl_8053F7E8 + pos->y - z;
-    UnkRect_copy(&rect, a);
-    left = rect.left;
-    top = rect.top;
-    right = rect.right;
-    bottom = rect.bottom;
-
-    if (left <= playerLeft) {
-        left = playerLeft;
-    }
-    if (top <= playerTop) {
-        top = playerTop;
-    }
-    if (right >= playerRight) {
-        right = playerRight;
-    }
-    if (bottom >= playerBottom) {
-        bottom = playerBottom;
-    }
-    result = FALSE;
-    if (right >= left && bottom >= top) {
-        result = TRUE;
-    }
-    return result;
-}
-
 void fn_801F5790(UnkActor* self) {
     s32 layer;
     s32 i;
@@ -259,11 +126,9 @@ void fn_801F5790(UnkActor* self) {
                 layer = self->mLayer;
                 if (layer == fn_8023DE58(i)) {
                     const Vec3f* pos = fn_8023E724(i);
-                    TBox2 playerBox(lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
-                                    lbl_8053F7E8 + pos->y - pos->z);
-                    TBox2 hit(box);
 
-                    if (hit.intersect(playerBox)) {
+                    if (box.intersects(TBox2(lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z,
+                                             lbl_8053F7E8 + pos->x, lbl_8053F7E8 + pos->y - pos->z))) {
                         fn_802397B4(&box, self->mLayer, self->mId);
                         break;
                     }

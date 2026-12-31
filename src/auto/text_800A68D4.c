@@ -178,6 +178,8 @@ typedef struct J2DAnmVtxColor {
     /* 0x10 */ u16 mAnmTableNum[2];
     /* 0x14 */ J2DAnmVtxColorIndexData* mVtxColorIndexData[2];
     /* 0x1C */ u16* mVtxColorIndexPointer[2];
+
+    u16 getAnmTableNum(u8 index) const { return mAnmTableNum[index]; }
 } J2DAnmVtxColor;
 
 typedef struct J2DPictureEx {

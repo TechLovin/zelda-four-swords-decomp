@@ -122,7 +122,7 @@ extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 
 extern u8 lbl_804A1318[];
-extern const u16 lbl_804A1210[4][2];
+extern UnkEffectIds_804A1210 lbl_804A1210[2][4];
 extern u8 lbl_80539F88[8];
 extern const f32 lbl_8053DD20;
 extern const f32 lbl_8053DD24;

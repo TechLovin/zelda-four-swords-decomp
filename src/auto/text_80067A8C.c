@@ -137,6 +137,10 @@ void fn_80077130(void) {
 
 }
 
+void fn_80077278(TCResource* self, TResource* resource) {
+    dtor_80084580(resource);
+}
+
 s32 fn_800772E4(void) {
     return 0;
 }

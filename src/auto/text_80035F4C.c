@@ -9,12 +9,25 @@ typedef struct TLinkListNode {
     struct TLinkListNode* mPrev;
 } TLinkListNode;
 
+/* JSystem's JASTrackPort */
+typedef struct JASTrackPort {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 unk_0x02;
+    /* 0x04 */ u16 mValues[16];
+} JASTrackPort; /* size: 0x24 */
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
-    /* 0x000 */ u8 unk_0x000[0x1D8];
+    /* 0x000 */ u8 unk_0x000[0x5C];
+    /* 0x05C */ JASTrackPort mPort;
+    /* 0x080 */ u8 unk_0x080[0x158];
     /* 0x1D8 */ f32 unk_0x1D8;
     /* 0x1DC */ f32 unk_0x1DC;
-    /* 0x1E0 */ u8 unk_0x1E0[0x64];
+    /* 0x1E0 */ u8 unk_0x1E0[0x14];
+    /* 0x1F4 */ s16 unk_0x1F4[8];
+    /* 0x204 */ s16 unk_0x204[8];
+    /* 0x214 */ u8 unk_0x214;
+    /* 0x215 */ u8 unk_0x215[0x2F];
     /* 0x244 */ u8 unk_0x244_0 : 6;
     /* 0x244 */ u8 unk_0x244_6 : 1;
     /* 0x244 */ u8 unk_0x244_7 : 1;

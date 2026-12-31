@@ -437,8 +437,6 @@ void fn_801964AC(UnkActor* self) {
     }
 }
 
-#pragma pop
-
 UnkActor* fn_80196834(UnkActor* self, s16 flag) {
     s32 i;
 

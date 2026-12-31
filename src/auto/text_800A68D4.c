@@ -1338,6 +1338,10 @@ void fn_800AE7E8(J2DTevBlock4* __restrict self, u32 index, const J2DTevStage* __
     self->mTevStage[index].mData[7] = stage->mData[7];
 }
 
+J2DTevStage* fn_800AE824(J2DTevBlock4* self, u32 index) {
+    return &self->mTevStage[index];
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE890(J2DTevBlock4* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

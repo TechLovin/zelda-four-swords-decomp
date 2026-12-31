@@ -934,14 +934,6 @@ s32 fn_800E8E60(s32 *arg0) {
     return *arg0;
 }
 
-void fn_800E9EA4(JPAEmitterWorkData* work) {
-    JPABaseEmitter* emitter = work->mEmitter;
-
-    if (emitter->mEmitterCallBack != NULL) {
-        emitter->mEmitterCallBack->vtable->draw(emitter->mEmitterCallBack, emitter);
-    }
-}
-
 void fn_800E9EE0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
 
@@ -1219,6 +1211,16 @@ JPADynamicsBlock* fn_800EC9E8(JPADynamicsBlock* self, const JPADynamicsBlockData
     return self;
 }
 
+void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    if (!(ptcl->mStatus & 4)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        ptcl->mDrag *= 1.0f - affect * (1.0f - block->mMag);
+    } else {
+        ptcl->mDrag *= block->mMag;
+    }
+}
+
 JPAFieldBlock* fn_800EE710(JPAFieldBlock* self, const JPAFieldBlockData* data, struct JKRHeap* heap) {
     self->mData = data;
     fn_800EE748(self, heap);
@@ -1473,11 +1475,12 @@ void fn_800F059C(void) {
 }
 
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
-    JPAResource** resources = self->mResources;
     u16 i;
+    JPAResource** resources = self->mResources;
     for (i = 0; i < self->mResRegNum; i++) {
-        if (userIndex == resources[i]->mUsrIdx) {
-            return resources[i];
+        JPAResource* resource = resources[i];
+        if (userIndex == resource->mUsrIdx) {
+            return resource;
         }
     }
     return NULL;

@@ -597,7 +597,8 @@ public:
     /* 0x70 */ J2DTevBlock* mTevBlock;
 };
 
-class J2DWindowEx : public J2DDrawPane {
+/* Member names follow JSystem where the use is clear */
+class J2DWindow : public J2DDrawPane {
 public:
     /* 0x98 */ virtual void unkVirtual_0x98();
     /* 0x9C */ virtual void unkVirtual_0x9C();
@@ -612,6 +613,17 @@ public:
     /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
     /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
 
+    /* 0x0DC */ u8 unk_0x0DC[0x110 - 0x0DC];
+    /* 0x110 */ JUTTexture* mContentsTexture;
+    /* 0x114 */ TBox2 mContentsBounds;
+    /* 0x124 */ u8 unk_0x124[0x138 - 0x124];
+    /* 0x138 */ JUTColor mWhite;
+    /* 0x13C */ JUTColor mBlack;
+    /* 0x140 */ u8 unk_0x140[0x148 - 0x140];
+};
+
+class J2DWindowEx : public J2DWindow {
+public:
     static void setMaterialAlpha(J2DMaterial* material, u8 alpha) {
         if (material != NULL) {
             J2DColorBlock* colorBlock = material->getColorBlock();
@@ -621,9 +633,6 @@ public:
         }
     }
 
-    /* 0x0DC */ u8 unk_0x0DC[0x114 - 0x0DC];
-    /* 0x114 */ TBox2 mContentsBounds;
-    /* 0x124 */ u8 unk_0x124[0x148 - 0x124];
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
     /* 0x158 */ u8 unk_0x158[0x8];
     /* 0x160 */ J2DMaterial* mContentsMaterial;

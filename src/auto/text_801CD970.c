@@ -1,7 +1,6 @@
 /* Functions from 0x801CD970 to 0x801CDA68, found by decomp-toolkit. */
 #include "common.h"
 
-extern const f32 lbl_8053EF7C; /* 0.0f */
 BOOL fn_801CD970(s16* value, s16 target, s16 step) {
     s16 diff = target - *value;
     BOOL moving;

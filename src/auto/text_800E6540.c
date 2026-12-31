@@ -171,6 +171,17 @@ void fn_800E6EDC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     work->mClrKeyFrame = offset % maxFrm;
 }
 
+void fn_800E75E0(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 tick = emitter->mTick;
+    s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+    s32 div = tick / maxFrm;
+    s32 mod = tick % maxFrm;
+
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, mod + (div & 1) * (maxFrm - mod * 2));
+}
+
 void fn_800E77A0(void) {
 
 }

@@ -312,6 +312,36 @@ void fn_8007A298(JKRAramArchive* self) {
     self->mIsMounted = FALSE;
 }
 
+void* fn_8007A6CC(JKRAramArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 localSize;
+    void* buffer;
+
+    if (resourceSize == NULL) {
+        resourceSize = &localSize;
+    }
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+
+    if (fileEntry->data == NULL) {
+        u32 size = fn_8007A9A8(fileEntry->dataOffset + self->mBlock->getAddress(), fileEntry->dataSize, self->mHeap,
+                               compression, &buffer);
+        *resourceSize = size;
+        if (size == 0) {
+            return NULL;
+        }
+        fileEntry->data = buffer;
+        if (compression == 2) {
+            ((JKRArchive*)self)->setExpandSize(fileEntry, *resourceSize);
+        }
+    } else {
+        if (compression == 2) {
+            *resourceSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+        } else {
+            *resourceSize = fileEntry->dataSize;
+        }
+    }
+    return fileEntry->data;
+}
+
 void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
     u32 size = fileEntry->dataSize;
     if (size > bufferSize) {

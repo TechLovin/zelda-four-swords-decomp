@@ -35,3 +35,30 @@ void fn_802D6AAC(u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F9 = value;
 }
 
+BOOL fn_802D6AC4(UnkScene* self, s32 id) {
+    return (self->unk_0xFD68[self->unk_0x18][self->unk_0x14][id / 32] & (1 << (id % 32))) != 0;
+}
+
+void fn_802D6B24(UnkScene* self, s32 id, u8 value) {
+    s32 index = id / 32;
+    s32 bit = id % 32;
+
+    if (value) {
+        self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] |= 1 << bit;
+    } else {
+        self->unk_0xFD68[self->unk_0x18][self->unk_0x14][index] &= (1 << bit) ^ -1;
+    }
+}
+
+void fn_802D6BC8(UnkScene* self, u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F4 = value;
+}
+
+void fn_802D6BE0(u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F3 = value;
+}
+
+void fn_802D6BF8(u8 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F2 = value;
+}
+

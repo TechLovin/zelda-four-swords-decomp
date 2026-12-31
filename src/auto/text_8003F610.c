@@ -8,6 +8,21 @@ typedef void (*__OSExceptionHandler)(__OSException exception, OSContext* context
 
 extern __OSExceptionHandler* OSExceptionTable_8053A3F4;
 
+// Dolphin SDK db.c
+typedef struct DBInterface {
+    /* 0x00 */ u32 bPresent;
+    /* 0x04 */ u32 exceptionMask;
+    /* 0x08 */ void (*ExceptionDestination)(void);
+    /* 0x0C */ void* exceptionReturn;
+} DBInterface; // size 0x10
+
+#define OS_CURRENT_CONTEXT_PADDR 0x00C0
+#define OSPhysicalToCached(paddr) ((void*)((u32)(paddr) + 0x80000000))
+
+extern DBInterface* __DBInterface;
+extern void OSDumpContext(OSContext* context);
+extern void PPCHalt(void);
+
 // Dolphin SDK OSAlloc.c (0x80040A58-0x80040C6C)
 #define ALIGNMENT 32
 #define HEADERSIZE 32

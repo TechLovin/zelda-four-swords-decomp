@@ -1269,13 +1269,11 @@ void fn_800C7658(void) {
 
 }
 
-#pragma cplusplus on
 void fn_800C765C(J3DTexNoAnm* self, u16* texNo) {
     J3DAnmTexPatternFull* anmTexPattern = self->mAnmTexPattern;
 
     fn_800C615C(anmTexPattern, self->mAnmIndex, texNo);
 }
-#pragma cplusplus reset
 void fn_800C768C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) {
     if (anm == NULL) {
         self->mTexMtxAnm[idx].mAnmFlag = 0;
@@ -1610,9 +1608,9 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
+    JUTNameTab* nameTab;
     u16 num = block->mTextureNum;
     void* res = fn_800CE1BC(block, block->mTextureResOffset);
-    JUTNameTab* nameTab;
     J3DTexture* texture;
 
     if (block->mNameTabOffset != 0) {

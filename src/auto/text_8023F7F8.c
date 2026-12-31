@@ -1,3 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma cplusplus on
+
+class UnkPlayer {
+public:
+    /* 0x00 vtable */
+    virtual ~UnkPlayer(); /* 0x08 */
+};
+
+struct UnkPlayerManager {
+    /* 0x00 */ const void* vtable;
+    /* 0x04 */ UnkPlayer* unk_0x4[4];
+};
+
+extern "C" const u8 lbl_804A6F28[];        /* vtable */
+extern "C" UnkPlayerManager* lbl_8053AC90; /* the instance */
+extern "C" void* lbl_8053AF80;
+extern "C" void dtor_80084580(void* ptr); /* operator delete */
+extern "C" void fn_8045815C(void* arg0, s32 arg1);

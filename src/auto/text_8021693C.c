@@ -61,18 +61,27 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
+static inline BOOL UnkRect_isValid(const UnkRect* self) {
+    return self->right - self->left > lbl_8053FC00 && self->bottom - self->top > lbl_8053FC00;
+}
+
+static inline u8 isLayerUnk131DF(s32 layer) {
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
 static inline BOOL isAwayFromPlayerHeight(UnkActor* actor, s32 player) {
     return __fabsf(actor->mPos.z - fn_8023E724(player)->z) > lbl_8053FC04;
 }
 
-u8 fn_8021693C(UnkStruct_8021693C* self, u8 players) {
+u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
     s32 layer;
     UnkActor* actor;
+    u8 targets = players;
     u8 mask;
     s32 i;
     UnkRect rect;
 
-    if (players == 0) {
+    if (targets == 0) {
         return 0;
     }
     mask = 0;
@@ -80,10 +89,7 @@ u8 fn_8021693C(UnkStruct_8021693C* self, u8 players) {
         f32 x;
         f32 y;
 
-        rect.left = self->mRect.left;
-        rect.top = self->mRect.top;
-        rect.right = self->mRect.right;
-        rect.bottom = self->mRect.bottom;
+        UnkRect_copy(&rect, &self->mRect);
         actor = self->mActor;
         x = actor->mPos.x;
         y = actor->mPos.y - actor->mPos.z;
@@ -94,7 +100,7 @@ u8 fn_8021693C(UnkStruct_8021693C* self, u8 players) {
         for (i = 0; i < 4; i++) {
             layer = actor->mLayer;
             if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 || !isAwayFromPlayerHeight(self->mActor, i)) {
-                if ((players & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
+                if ((targets & (1 << i)) && fn_80239B64(i, &rect, self->mActor->mLayer, self->unk_0x14, 1, 1)) {
                     mask |= 1 << i;
                 }
             }

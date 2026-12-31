@@ -13,6 +13,10 @@ typedef struct Player {
     /* 0x1240 */ s32 unk_0x1240; // state
 } Player;
 
+u8 fn_802517E4(Player* player) {
+    return player->unk_0x1240 == 0x1A;
+}
+
 BOOL fn_802517F8(Player* player, u8 arg1) {
     UnkBF0* temp = player->unk_0xBF0;
 

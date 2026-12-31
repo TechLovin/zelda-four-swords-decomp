@@ -46,14 +46,6 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 void dtor_80084580(void* ptr); /* operator delete */
 }
-
-static inline void deleteEmitter(JPABaseEmitter** emitter) {
-    if (*emitter != 0) {
-        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-        fn_800EC240(manager, *emitter);
-        *emitter = 0;
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

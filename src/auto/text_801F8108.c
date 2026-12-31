@@ -57,14 +57,6 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline UnkActorManager* getActorManager(void) {
-    return lbl_8053AAF8->unk_0x04->unk_0x08;
-}
-
-static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
-    return self->mActors[index];
-}
-
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     f32 left;
     f32 bottom;

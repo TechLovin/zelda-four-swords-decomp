@@ -115,5 +115,5 @@ BOOL fn_801BEE6C(UnkStruct_801BEE6C* self, int layer, UnkPos* pos) {
             return FALSE;
     }
 
-    return checkPos3(self, layer, pos);
+    return checkPosDefault(self, layer, pos);
 }

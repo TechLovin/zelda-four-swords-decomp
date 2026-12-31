@@ -1,2 +1,6 @@
 /* Functions from 0x801FF630 to 0x801FF674, found by decomp-toolkit. */
 #include "common.h"
+
+s32 fn_801FF654(s32 arg0) {
+    return arg0 + 0x60;
+}

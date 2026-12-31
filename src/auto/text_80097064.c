@@ -2072,6 +2072,25 @@ extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 f
     return fn_8009C7E0(self, stream, flags, archive);
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8009C920(J2DScreen* self, JSURandomInputStream* stream); /* J2DScreen::checkSignature */
+extern "C" bool fn_8009C980(J2DScreen* self, JSURandomInputStream* stream); /* J2DScreen::getScreenInformation */
+extern "C" s32 fn_8009CA7C(J2DScreen* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags, JKRArchive* archive); /* J2DScreen::makeHierarchyPanes */
+extern "C" bool fn_8009C7E0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
+    if (!fn_8009C920(self, stream)) {
+        return false;
+    }
+    if (!fn_8009C980(self, stream)) {
+        return false;
+    }
+    bool result = fn_8009CA7C(self, self, stream, flags, archive) != 2;
+    if ((flags & 0x1F0000) == 0) {
+        fn_8009C5FC(self);
+    }
+    return result ? stream->isGood() : false;
+}
+#pragma cplusplus reset
+
 /* The header of a screen resource */
 struct J2DScrnHeader {
     /* 0x00 */ u32 mTag;

@@ -1142,6 +1142,9 @@ static inline JUTNameTab* J3DTextureBlock_newNameTab(const J3DTextureBlock* bloc
 }
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
+void fn_800932D4(const Mtx src, Mtx dst, f32 x, f32 y, f32 z); /* JMAMTXApplyScale */
+extern const struct Vec lbl_80463558; /* { 1.0f, 1.0f, 1.0f } */
+extern const struct Vec lbl_80463564; /* { 1.0f, 1.0f, 1.0f } */
 void fn_800C8650(const struct Vec* scale, const Mtx mtx);
 void fn_800C8968(const J3DTransformInfo* info);
 

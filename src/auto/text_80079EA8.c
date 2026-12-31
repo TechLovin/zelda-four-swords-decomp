@@ -126,6 +126,38 @@ JKRAramArchive* fn_80079F38(JKRAramArchive* self, s32 entryNum, s32 mountDirecti
 u8 fn_8007A198(JKRAramArchive* self, s32 entryNum, s32 mountDirection);
 void fn_8007A298(JKRAramArchive* self);
 u8 fn_8007A398(JKRAramArchive* self, s32 entryNum);
+
+extern u8 lbl_80498B90[];        /* JKRFile's vtable */
+extern const char lbl_8045E0F8[]; /* "JKRAramArchive.cpp" */
+extern const char lbl_8045E10C[]; /* "??? bad sequence\n" */
+extern const char lbl_8053B6D0[]; /* "%s" */
+
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag);                    /* JSUPtrList::~JSUPtrList */
+void* fn_8007E75C(void* self, s16 flag);                                /* JKRDisposer::~JKRDisposer */
+void dtor_80084580(void* ptr);                                          /* operator delete */
+void fn_800842AC(void* dst, void* src, u32 size);                       /* JKRHeap::copyMemory */
+void fn_8008A324(const char* file, int line, const char* format, ...);  /* JUTException::panic_f */
+void* fn_800795F0(u32 address, void* buffer, u32 size, s32 expandSwitch, u32 bufferSize, JKRHeap* heap, s32 id,
+                  u32* resourceSize); /* JKRAram::aramToMainRam */
+
+JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag);
+JKRFile* fn_8007A138(JKRFile* self, s16 flag);
+void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
+u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize,
+                s32 compression); /* JKRAramArchive::fetchResource_subroutine */
+}
+
+inline s32 JKRConvertAttrToCompressionType(u32 attr) {
+    s32 compression;
+
+    if (!(attr & 0x04)) {
+        compression = 0;
+    } else if (attr & 0x80) {
+        compression = 2;
+    } else {
+        compression = 1;
+    }
+    return compression;
 }
 
 JKRAramArchive* fn_80079EFC(JKRAramArchive* self) {

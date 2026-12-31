@@ -166,6 +166,7 @@ extern u8 lbl_804994C0[]; /* JUTResFont's vtable */
 
 s32 fn_80091D0C(const JUTResFont* self, s32 chr); /* JUTResFont::getFontCode */
 
+void* fn_80084514(u32 size, void* heap, s32 alignment);            /* operator new[] */
 void fn_800845A4(void* ptr);                                       /* operator delete[] */
 void fn_8008CC6C(JUTResFont* self);                                /* JUTFont::initialize_state */
 void fn_80090EF0(JUTResFont* self);                                /* JUTResFont::deleteMemBlocks_ResFont */

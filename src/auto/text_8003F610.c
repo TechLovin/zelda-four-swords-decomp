@@ -1694,6 +1694,18 @@ extern u32 lbl_804B8618[]; // one u32 in .bss; unsized so it isn't addressed as 
 
 #define DS_InvalidMemory 0x700
 #define DS_InvalidRegister 0x701
+#define DS_InvalidProcessID 0x704
+#define DS_InvalidThreadID 0x705
+#define DS_OsError 0x706
+#define DSREPLY_NoError 0x00
+#define DSREPLY_Error 0x01
+#define DSREPLY_OsError 0x20
+#define DSREPLY_InvalidProcessID 0x21
+#define DSREPLY_InvalidThreadID 0x22
+
+extern s32 fn_80063B50(void);         // TRKTargetStop
+extern s32 TRKInitializeNub(void);
+extern s32 TRK_mainError_804B8620[]; // one s32 in .bss; unsized so it isn't addressed as small data
 #define PPC_EXCEPTION_PROGRAM 0x700
 #define PPC_EXCEPTION_TRACE 0xD00
 #define TRK_SUPPORT_TRAP 0x0FE00000 // trap instruction that asks the debugger for support (twui r0, 0)
@@ -6863,7 +6875,7 @@ void fn_8005ED30(s32 stage, s32 sel) {
 }
 
 void fn_8005ED8C(s32 stage, s32 sel) {
-    u32* Kreg = (u32*)((u8*)__GXData + ((stage >> 1) * 4 + 0x1B0));
+    u32* Kreg = &__GXData->tevKsel[stage >> 1];
 
     if (stage & 1) {
         SET_REG_FIELD(*Kreg, 5, 19, sel);

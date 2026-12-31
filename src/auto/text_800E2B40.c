@@ -396,19 +396,27 @@ typedef struct JFWAlarm {
 
 typedef struct JFWDisplay {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ void* unk_0x04;
+    /* 0x04 */ void* mFader;
     /* 0x08 */ GXColor mClearColor;
-    /* 0x0C */ u8 unk_0x0C[4];
+    /* 0x0C */ u32 mZClear;
     /* 0x10 */ void* mXfbManager;
-    /* 0x14 */ u8 unk_0x14[8];
+    /* 0x14 */ u16 mGamma;
+    /* 0x18 */ s32 mDrawDoneMethod;
     /* 0x1C */ u16 mFrameRate;
     /* 0x20 */ u32 mTickRate;
     /* 0x24 */ u8 mEnableAlpha;
+    /* 0x26 */ u16 mClamp;
     /* 0x28 */ f32 mCombinationRatio;
     /* 0x2C */ u32 unk_0x2C;
     /* 0x30 */ u32 unk_0x30;
     /* 0x34 */ s32 unk_0x34;
-} JFWDisplay; /* only the start is known */
+    /* 0x38 */ s32 unk_0x38;
+    /* 0x3C */ s32 unk_0x3C;
+    /* 0x40 */ u8 unk_0x40;
+    /* 0x44 */ s32 unk_0x44;
+    /* 0x48 */ s16 unk_0x48;
+    /* 0x4A */ u8 unk_0x4A;
+} JFWDisplay; /* size = 0x4C; the names are inferred from JFramework */
 
 typedef struct GXRenderModeObj {
     /* 0x0 */ s32 viTVmode;
@@ -954,6 +962,63 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
+    if (modelData->mJointTree.mModelDataType == 0) {
+        u16 bumpMtxNum = 0;
+        u16 bumpMaterialNum = 0;
+        u16 materialNum = modelData->mMaterialTable.mMaterialNum;
+
+        for (u16 i = 0; i < materialNum; i++) {
+            J3DMaterial* material = modelData->mMaterialTable.mMaterialNodePointer[i];
+            if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
+                bumpMtxNum += fn_800BCE64(material->mShape);
+                bumpMaterialNum++;
+            }
+        }
+        if (bumpMtxNum != 0 && viewNum != 0) {
+            for (s32 i = 0; i < 2; i++) {
+                self->mpBumpMtxArr[i] = (Mtx33***)fn_80084478(bumpMaterialNum * sizeof(Mtx33**));
+            }
+        }
+        for (s32 i = 0; i < 2; i++) {
+            u16 materialNum = modelData->mMaterialTable.mMaterialNum;
+            u32 offset = 0;
+
+            for (u16 j = 0; j < materialNum; j++) {
+                J3DMaterial* material = modelData->mMaterialTable.mMaterialNodePointer[j];
+                if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
+                    self->mpBumpMtxArr[i][offset] = (Mtx33**)fn_80084478(viewNum * sizeof(Mtx33*));
+                    material->mShape->mBumpMtxOffset = offset;
+                    offset++;
+                }
+            }
+        }
+        for (s32 i = 0; i < 2; i++) {
+            u16 materialNum = modelData->mMaterialTable.mMaterialNum;
+            u32 offset = 0;
+
+            for (u16 j = 0; j < materialNum; j++) {
+                J3DMaterial* material = modelData->mMaterialTable.mMaterialNodePointer[j];
+                if (material->mTexGenBlock->getNBTScale()->mbHasScale == 1) {
+                    for (u32 k = 0; k < viewNum; k++) {
+                        self->mpBumpMtxArr[i][offset][k] =
+                            (Mtx33*)fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33), 0x20);
+                    }
+                    offset++;
+                }
+            }
+        }
+        if (bumpMaterialNum != 0) {
+            modelData->mbHasBumpArray = 1;
+        }
+    }
+    return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_800E46C0(const Mtx a, const Vec* __restrict scale, const f32 (*__restrict b)[4], Mtx ab) {
     Mtx mtx;

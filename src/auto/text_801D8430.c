@@ -63,14 +63,14 @@ static inline void setCameraTarget(UnkStruct_8053AB10_24* camera, const f32& x, 
         camera->unk_0x840 = 1;
         camera->unk_0x844 = camera->unk_0x84C = x;
         camera->unk_0x848 = camera->unk_0x850 = y;
-        camera->unk_0x854 = 1.0f;
-        camera->unk_0x1D4 = -1.0f;
-        camera->unk_0x1D8 = -1.0f;
+        camera->unk_0x854 = lbl_8053F1D8;
+        camera->unk_0x1D4 = lbl_8053F1DC;
+        camera->unk_0x1D8 = lbl_8053F1DC;
     }
 }
 
 extern "C" void fn_801D8430(UnkActor_801D8430* self) {
-    if (self->unkVirtual_0x2C(0.0f, -16.0f, 50.0f)) {
+    if (self->unkVirtual_0x2C(lbl_8053F1CC, lbl_8053F1D0, lbl_8053F1D4)) {
         setCameraTarget(lbl_8053AB10->unk_0x24, self->mPosX, self->mPosY);
         lbl_8053AB10->unk_0x20->unk_0x216 = 1;
     } else {

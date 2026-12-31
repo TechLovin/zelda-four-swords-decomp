@@ -35,13 +35,8 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x178 */ u32 unk_0x178[10][10]; /* bit flags */
     /* 0x308 */ u8 unk_0x308[0x20]; /* counters, stop at 0xFF */
     /* 0x328 */ u8 unk_0x328[0x20];
-    union {
-        UnkStruct_8053AAF8_04_0C_348 unk_0x348[1]; /* more than one, count unknown */
-        struct {
-            /* 0x348 */ u32 flags_0x348[8][4]; /* bit flags */
-            /* 0x3C8 */ UnkStruct_8053AAF8_04_0C_3C8 unk_0x3C8[1]; /* more than one, count unknown */
-        };
-    };
+    /* 0x348 */ u32 flags_0x348[8][4]; /* bit flags */
+    /* 0x3C8 */ UnkStruct_8053AAF8_04_0C_3C8 unk_0x3C8[1]; /* more than one, count unknown */
     /* 0x6E8 */ u8 pad_0x6E8[0x960];
     /* 0x1048 */ u64 unk_0x1048[10][10][8]; /* 4 bits per entry; the first dimension is a guess */
     /* 0x2948 */ u8 pad_0x2948[0x10620];

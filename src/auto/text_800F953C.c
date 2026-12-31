@@ -94,7 +94,11 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     Vec3f pos;
     s32 ring;
     s32 step;
+    s32 offset;
     u16 angle;
+    f32 x;
+    f32 y;
+    f32 z;
     u8 count = owner->mCount;
 
     if (count < 8) {
@@ -155,7 +159,7 @@ static inline void approach(f32* value, f32 target, f32 rate) {
 }
 
 void fn_800F953C(UnkActor_800F953C* self) {
-    Vec3f target;
+    f32 target[3];
     f32 speed;
     UnkOwner_800F953C* owner;
 
@@ -165,30 +169,31 @@ void fn_800F953C(UnkActor_800F953C* self) {
     if (owner->mState == 3) {
         Vec3f pos;
 
-        speed = lbl_8053BFC0;
         getRingPos(owner, &pos);
-        Vec3f_set(&target, pos.x, pos.y, pos.z);
+        Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
+        speed = lbl_8053BFC0;
         self->unk_0x249 = 1;
     } else if (owner->mState == 4) {
         Vec3f pos;
+        u8 count = owner->mCount;
 
-        speed = getArmSpeed(owner->mCount);
         getArmPos(owner, &pos);
-        Vec3f_set(&target, pos.x, pos.y, pos.z);
+        Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
+        speed = getArmSpeed(count);
         self->unk_0x249 = 1;
     } else if (owner->mState == 1) {
         Vec3f pos;
 
-        speed = lbl_8053C028;
         getRingPos(owner, &pos);
-        Vec3f_set(&target, pos.x, pos.y, pos.z);
+        Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
+        speed = lbl_8053C028;
         self->unk_0x249 = 1;
     } else {
         Vec3f pos;
 
-        speed = lbl_8053C00C;
         getRingPos(owner, &pos);
-        Vec3f_set(&target, pos.x, pos.y, pos.z);
+        Vec3f_set((Vec3f*)target, pos.x, pos.y, pos.z);
+        speed = lbl_8053C00C;
         self->unk_0x249 = 0;
     }
 
@@ -202,9 +207,9 @@ void fn_800F953C(UnkActor_800F953C* self) {
             center.y = self->mPos.y;
             fn_80238548(player, 0, &center, 0x10);
         }
-        approach(&self->mPos.x, target.x, speed);
-        approach(&self->mPos.y, target.y, speed);
-        approach(&self->mPos.z, target.z, speed);
+        approach(&self->mPos.x, target[0], speed);
+        approach(&self->mPos.y, target[1], speed);
+        approach(&self->mPos.z, target[2], speed);
         fn_801F2B7C(self, 2, -1, 1);
     }
 }

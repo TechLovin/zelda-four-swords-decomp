@@ -1820,7 +1820,7 @@ typedef struct J3DModelLoader {
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mpModelData;
     /* 0x08 */ J3DMaterialTable* mpMaterialTable;
-    /* 0x0C */ void* mpShapeBlock;
+    /* 0x0C */ J3DShapeBlock* mpShapeBlock;
     /* 0x10 */ void* mpMaterialBlock;
     /* 0x14 */ void* mpModelHierarchy;
 } J3DModelLoader;

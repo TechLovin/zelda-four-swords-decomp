@@ -42,23 +42,8 @@ void fn_8021BCBC(UnkSub_8021BD18* self) {
 }
 
 void fn_8021BD18(UnkSub_8021BD18* self, s32 type) {
-    s32 index = self->unk_0x8 = 0;
-
-    switch (type) {
-        case 0:
-            index = 2;
-            break;
-        case 1:
-            index = 0;
-            break;
-        case 2:
-            index = 1;
-            break;
-        case 3:
-            index = 3;
-            break;
-    }
-    self->unk_0x4 = index;
+    self->unk_0x8 = 0;
+    self->unk_0x4 = getIndexForType(type);
     self->unk_0x0 = lbl_8046A678[self->unk_0x4] + 0x3B5;
 }
 

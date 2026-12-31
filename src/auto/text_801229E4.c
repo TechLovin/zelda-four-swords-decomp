@@ -30,3 +30,22 @@ extern const f32 lbl_8053C9B4;
 
 s32 fn_8023AB94(UnkRect* rect, s32 arg1, UnkVec2* outPos);
 s32 fn_8023AE34(UnkRect* rect, s32 arg1, UnkVec2* outPos);
+
+u8 fn_801229E4(UnkActor_801229E4* self) {
+    UnkRect rect;
+    UnkVec2 pos;
+
+    rect.left = self->unk_0x60.left;
+    rect.top = self->unk_0x60.top;
+    rect.right = self->unk_0x60.right;
+    rect.bottom = self->unk_0x60.bottom;
+    rect.left += self->mPosX;
+    rect.top += self->mPosY;
+    rect.right += self->mPosX;
+    rect.bottom += self->mPosY;
+    pos.y = pos.x = lbl_8053C9B4;
+    if (fn_8023AE34(&rect, self->unk_0x04, &pos) >= 0) {
+        return TRUE;
+    }
+    return fn_8023AB94(&rect, self->unk_0x04, &pos) >= 0;
+}

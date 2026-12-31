@@ -13,3 +13,10 @@ void fn_80182640(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_80182650(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+

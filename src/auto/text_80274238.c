@@ -54,3 +54,35 @@ static inline UnkBox* getLayerBox(s32 layer) {
         return &scene->unk_0xDC;
     }
 }
+
+extern "C" s32 fn_80274238(UnkPlayer* player, const UnkBox* __restrict box, s32 layer, Vec2f* pos, s32 arg4) {
+    player->unk_0x492 = 0;
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+
+    UnkBox local;
+    local.left = box->left;
+    local.top = box->top;
+    local.right = box->right;
+    local.bottom = box->bottom;
+
+    UnkBox* layerBox = getLayerBox(layer);
+    f32 x = -layerBox->left;
+    f32 y = -layerBox->top;
+    local.move(x, y);
+
+    u8 result = fn_802738F0(player, &local, pos, arg4, 1);
+    if (result == TRUE) {
+        layerBox = getLayerBox(layer);
+        pos->x += layerBox->left;
+        pos->y += layerBox->top;
+    }
+    if (!result) {
+        result = fn_80273FB8(player, box, layer, pos);
+    }
+    return result;
+}

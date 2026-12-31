@@ -1326,8 +1326,6 @@ struct JUTConsoleManager {
 
     void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
 
-    void removeConsole(JUTConsole* console);
-
     /* 0x00 */ TConsoleLinkList mConsoleList;
     /* 0x0C */ JUTConsole* mActiveConsole;
     /* 0x10 */ JUTConsole* mDirectConsole;
@@ -2329,33 +2327,27 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
 
-void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
-    extern f64 lbl_8053B7F0;
-    extern f64 lbl_8053B7F8;
-    extern f64 lbl_8053B800;
-    extern f64 lbl_8053B808;
-    extern f64 lbl_8053B810;
-    extern f64 lbl_8053B818;
-    extern f64 lbl_8053B820;
-    extern f64 lbl_8053B828;
-    extern f64 lbl_8053B830;
-    extern f64 lbl_8053B838;
-    s16 temp_r0;
-    s16 temp_r0_2;
+void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
+    s32 y;
+    s32 cb;
+    s32 cr;
 
-    M2C_FIELD(arg0, u8 *, 0x18) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x19) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x1A) = arg3;
-    M2C_FIELD(arg0, s8 *, 0x1B) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (((s32) (lbl_8053B820 + ((lbl_8053B828 * (f64) arg3) + ((lbl_8053B830 * (f64) arg1) + (lbl_8053B838 * (f64) arg2)))) << 8) & 0xFF00);
-    temp_r0 = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x1E) = temp_r0;
-    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) temp_r0 >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) temp_r0 >> 2U) & 0x3FFF);
-    temp_r0_2 = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x24) = temp_r0_2;
-    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) temp_r0_2 >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
+    self->mCharColor.r = r;
+    self->mCharColor.g = g;
+    self->mCharColor.b = b;
+    self->mCharColor.a = 0xFF;
+
+    y = 0.257 * r + 0.504 * g + 0.098 * b + 16.0;
+    cb = -0.148 * r - 0.291 * g + 0.439 * b + 128.0;
+    cr = 0.439 * r - 0.368 * g - 0.071 * b + 128.0;
+
+    self->mCharColorY = (y & 0xFF) << 8;
+    self->mCharColorCb = cb;
+    self->mCharColorCb2 = (cb >> 1) & 0x7FFF;
+    self->mCharColorCb4 = (cb >> 2) & 0x3FFF;
+    self->mCharColorCr = cr;
+    self->mCharColorCr2 = (cr >> 1) & 0x7FFF;
+    self->mCharColorCr4 = (cr >> 2) & 0x3FFF;
 }
 
 extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {

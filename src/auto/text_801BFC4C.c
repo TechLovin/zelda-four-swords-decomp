@@ -28,3 +28,17 @@ typedef struct UnkStruct_801BFC4C {
 } UnkStruct_801BFC4C;
 
 Vec3f* fn_8023E724(s32 player); /* the player's position */
+
+void fn_801BFC4C(UnkStruct_801BFC4C* self) {
+    self->unk_0x2B8.x = self->mPos.x;
+    self->unk_0x2B8.y = self->mPos.y;
+    if (self->mPlayer >= 0) {
+        Vec3f* pos = fn_8023E724(self->mPlayer);
+
+        self->unk_0x2C0.x = pos->x;
+        self->unk_0x2C0.y = pos->y;
+    } else {
+        self->unk_0x2C0.x = self->unk_0x024.x;
+        self->unk_0x2C0.y = self->unk_0x024.y;
+    }
+}

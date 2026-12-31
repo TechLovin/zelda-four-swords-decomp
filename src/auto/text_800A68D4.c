@@ -3781,6 +3781,40 @@ extern "C" void fn_800B45D0(J2DPictureEx* self, u8 stageNum) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800B4680(J2DPictureEx* self, u8 index, f32 blend, bool isColor, bool insert) {
+    f32* ratio = isColor ? self->mBlendColorRatio : self->mBlendAlphaRatio;
+    f32* ratioEx = isColor ? self->mBlendColorRatioEx : self->mBlendAlphaRatioEx;
+
+    if (insert) {
+        for (int i = 7; i > index; i--) {
+            if (i > 4) {
+                ratioEx[i - 4] = ratioEx[i - 5];
+            } else if (i == 4) {
+                ratioEx[0] = ratio[3];
+            } else {
+                ratio[i] = ratio[i - 1];
+            }
+        }
+        if (index >= 4) {
+            ratioEx[index - 4] = blend;
+        } else {
+            ratio[index] = blend;
+        }
+    } else {
+        for (int i = index + 1; i < 8; i++) {
+            if (i > 4) {
+                ratioEx[i - 5] = ratioEx[i - 4];
+            } else if (i == 4) {
+                ratio[3] = ratioEx[0];
+            } else {
+                ratio[i - 1] = ratio[i];
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 /* J2DPictureEx::setBlendColorRatio */
 extern "C" void fn_800B4798(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                             f32 ratio6, f32 ratio7) {

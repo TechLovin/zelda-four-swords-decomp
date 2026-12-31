@@ -72,4 +72,3 @@ s32 fn_801F2740(UnkActor* self, s32 player) {
     }
     return mask;
 }
-#pragma cplusplus reset

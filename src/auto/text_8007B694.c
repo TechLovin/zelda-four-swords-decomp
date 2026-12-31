@@ -236,7 +236,6 @@ typedef struct SDirEntry {
 SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* name);        // JKRArchive::findTypeResource
 SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findFsResource
 SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index);                         // JKRArchive::findIdxResource
-SDIFileEntry* fn_8007C59C(JKRArchive* self, const char* name);                  // JKRArchive::findNameResource
 
 typedef struct JKRArcFinder {
     /* 0x00 */ u8 unk_0x0[0x10];
@@ -687,27 +686,28 @@ JKRArchive* fn_8007C95C(const char* path, s32 mountMode, JKRHeap* heap, s32 moun
     return fn_8007C9C0(entryNum, mountMode, heap, mountDirection);
 }
 
-BOOL fn_8007CB98(JKRArchive* self, const char* path) {
+#pragma cplusplus on
+extern "C" bool fn_8007CB98(JKRArchive* self, const char* path) {
     SDIDirEntry* dirEntry;
-    BOOL found;
 
     if (*path == '/') {
         path++;
         if (*path == '\0') {
-            path = NULL;
+            path = 0;
         }
         dirEntry = fn_8007BDD0(self, path, 0);
     } else {
         dirEntry = fn_8007BDD0(self, path, lbl_8053A7F0);
     }
-    found = dirEntry != NULL;
+
+    bool found = dirEntry != 0;
     if (found) {
         lbl_8053A8A0 = self;
         lbl_8053A7F0 = dirEntry - self->mNodes;
     }
     return found;
 }
-
+#pragma cplusplus reset
 BOOL fn_8007CC20(JKRArchive* self, SDirEntry* dirEntry, u32 index) {
     SDIFileEntry* fileEntry = fn_8007C574(self, index);
 
@@ -1070,6 +1070,21 @@ void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
         currCodeByte <<= 1;
         validBitCount--;
     } while (dst != decompEnd);
+}
+
+s32 fn_8007E5F0(u8* src) {
+    if (src[0] == 'Y' && src[1] == 'a' && src[3] == '0') {
+        if (src[2] == 'y') {
+            return 1; /* SZP */
+        }
+        if (src[2] == 'z') {
+            return 2; /* SZS */
+        }
+    }
+    if (src[0] == 'A' && src[1] == 'S' && src[2] == 'R') {
+        return 3; /* ASR */
+    }
+    return 0;
 }
 
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {

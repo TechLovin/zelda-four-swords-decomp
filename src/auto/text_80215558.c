@@ -9,3 +9,10 @@ typedef struct UnkStruct_80215558 {
     /* 0x4 */ u16 unk_0x4;
 } UnkStruct_80215558;
 
+void fn_80215558(UnkStruct_80215558* self, u8 value) {
+    self->unk_0x0 = 1;
+    self->unk_0x1 = value;
+    self->unk_0x2 = value;
+    self->unk_0x3 = 0;
+    self->unk_0x4 = 0;
+}

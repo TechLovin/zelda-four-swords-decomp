@@ -12,3 +12,7 @@ typedef struct UnkParticleControl {
 } UnkParticleControl;
 
 void fn_800EBEF8(UnkEmitterManager* self, u8 group);
+
+void fn_8013DC1C(UnkParticleControl* self) {
+    fn_800EBEF8(self->unk_0x0C, 10);
+}

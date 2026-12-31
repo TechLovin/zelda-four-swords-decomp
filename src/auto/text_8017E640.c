@@ -259,18 +259,7 @@ void fn_8017E770(UnkActor_8017E640* self) {
             self->unk_0x230 = 0;
             break;
         case 10:
-            for (i = 0; i < 4; i++) {
-                setEffect(&self->unk_0x2BC[i], fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38));
-                setEffect(&self->unk_0x2CC[i], fn_8013CC50(self->unk_0x04, &self->mPos, getEffectIds(0, i)->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38));
-                if (i != 0) {
-                    if (self->unk_0x2BC[i] != NULL) {
-                        self->unk_0x2BC[i]->unk_0xF4 |= 4;
-                    }
-                    if (self->unk_0x2CC[i] != NULL) {
-                        self->unk_0x2CC[i]->unk_0xF4 |= 4;
-                    }
-                }
-            }
+            createEffects(self);
             self->unk_0x118 = 4;
             self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = lbl_8053DD28;
             self->unk_0x2BA = 2;

@@ -224,6 +224,15 @@ void fn_800965F0(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xB2) = arg1;
 }
 
+#pragma cplusplus on
+extern "C" J2DPane* fn_800965F8(J2DPane* self) {
+    if (self->mPaneTree.getFirstChild() == 0) {
+        return 0;
+    }
+    return self->mPaneTree.getFirstChild()->getObject();
+}
+#pragma cplusplus reset
+
 void fn_80096B64(void) {
 
 }

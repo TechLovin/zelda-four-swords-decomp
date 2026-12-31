@@ -341,6 +341,21 @@ JKRMemArchive* fn_800846AC(JKRMemArchive* self, s16 flag) {
     return self;
 }
 
+void fn_8008512C(JKRSolidHeap* self) {
+    JKRSolidHeapState* state;
+
+    fn_80043568(&self->mMutex);
+    if (self->mSolidTail != self->mEnd) {
+        fn_800841B8(self, self->mSolidTail, self->mEnd);
+    }
+    self->mFreeSize += self->mEnd - self->mSolidTail;
+    self->mSolidTail = self->mEnd;
+    for (state = self->mStates; state != NULL; state = state->mNext) {
+        state->mSolidTail = self->mEnd;
+    }
+    fn_80043644(&self->mMutex);
+}
+
 #pragma cplusplus reset
 
 void fn_800851B8(void) {

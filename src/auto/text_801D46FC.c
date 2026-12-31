@@ -34,3 +34,32 @@ void* dtor_801D7730(void* self, s16 shouldDelete);
 void* dtor_801EB8CC(void* self, s16 shouldDelete);
 void* dtor_80217F80(void* self, s16 shouldDelete);
 void dtor_801F593C(void* self, s16 shouldDelete);
+
+static inline void destroyMember(UnkMember_801D46FC* member) {
+    if (member != NULL && &member->vtable != NULL) {
+        member->vtable = lbl_8049CC34;
+    }
+}
+
+UnkObject_801D46FC* fn_801D46FC(UnkObject_801D46FC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A4958;
+        if (&self->unk_0x568 != NULL && &self->unk_0x568.unk_0x10 != NULL && &self->unk_0x568.unk_0x10.vtable != NULL) {
+            self->unk_0x568.unk_0x10.vtable = lbl_8049CC34;
+        }
+        dtor_801D7730(self->unk_0x4C4, -1);
+        dtor_801EB8CC(self->unk_0x464, -1);
+        dtor_80217F80(self->unk_0x448, -1);
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -499,15 +499,17 @@ static inline void GDWriteXFCmd(u16 addr, u32 val) {
     GDWrite_u32(val);
 }
 
-static inline u16 __GDLightID2Index(s32 id) {
+static inline u16 __GDLightID2Offset(s32 id) {
     u16 idx;
 
     idx = 31 - __cntlzw(id);
     if (idx > 7) {
         idx = 0;
     }
-    return idx;
+    return idx * 0x10;
 }
+
+#define __GDLightID2Index __GDLightID2Offset
 
 extern u32 lbl_80539E10; /* the size of the two material colors' display list, 0xD */
 

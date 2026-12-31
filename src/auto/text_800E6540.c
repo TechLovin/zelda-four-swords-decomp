@@ -182,6 +182,20 @@ void fn_800E75E0(JPAEmitterWorkData* work) {
     emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, mod + (div & 1) * (maxFrm - mod * 2));
 }
 
+void fn_800E7630(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 offset = JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+    s32 div = (ptcl->mAge + offset) / maxFrm;
+    s32 mod = (ptcl->mAge + offset) % maxFrm;
+
+    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, mod + (div & 1) * (maxFrm - mod * 2));
+}
+
+void fn_800E768C(JPAEmitterWorkData* work) {
+    work->mEmitter->mTexAnmIdx = JPABaseShape_getTexIdx(work->mResource->mBaseShape);
+}
+
 void fn_800E77A0(void) {
 
 }

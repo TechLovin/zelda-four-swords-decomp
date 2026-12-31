@@ -749,12 +749,32 @@ extern Mtx lbl_80536DF4;         /* J3DSys::mCurrentMtx */
 extern struct Vec lbl_80536E24;  /* J3DSys::mCurrentS */
 extern struct Vec lbl_80536E30;  /* J3DSys::mParentS */
 
+typedef struct ResTIMG {
+    /* 0x00 */ u8 format;
+    /* 0x01 */ u8 alphaEnabled;
+    /* 0x02 */ u16 width;
+    /* 0x04 */ u16 height;
+    /* 0x06 */ u8 wrapS;
+    /* 0x07 */ u8 wrapT;
+    /* 0x08 */ u8 indexTexture;
+    /* 0x09 */ u8 unk_0x09[0x17];
+} ResTIMG; /* size = 0x20 */
+
 typedef struct J3DTexture {
     /* 0x0 */ u16 mNum;
     /* 0x2 */ u16 unk_0x2;
-    /* 0x4 */ void* mpRes;
+    /* 0x4 */ ResTIMG* mpRes;
     /* 0x8 */ void* vtable;
 } J3DTexture; /* size = 0xC */
+
+typedef struct J3DSys {
+    /* 0x00 */ u8 unk_0x00[0x58];
+    /* 0x58 */ J3DTexture* mTexture;
+} J3DSys; /* the rest isn't known yet */
+
+extern J3DSys lbl_80536C50; /* j3dSys */
+
+void fn_800C1954(u32 texMap, const u16* texNo); /* patchTexNo_PtrToIdx */
 
 extern void* lbl_8049ADC0[];     /* J3DTexture vtable */
 

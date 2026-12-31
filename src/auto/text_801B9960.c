@@ -24,3 +24,9 @@ static inline u8 UnkStruct_801B9960_isActive(UnkStruct_801B9960* self) {
     }
     return active;
 }
+
+void fn_801B9960(UnkStruct_801B9960* self) {
+    if (UnkStruct_801B9960_isActive(self)) {
+        fn_801CE32C(self);
+    }
+}

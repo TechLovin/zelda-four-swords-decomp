@@ -85,6 +85,35 @@ typedef struct J3DTexCoord : public J3DTexCoordInfo {
 
 extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
 
+#pragma cplusplus on
+typedef struct J3DTevSwapModeTableInfo {
+    /* 0x0 */ u8 mR;
+    /* 0x1 */ u8 mG;
+    /* 0x2 */ u8 mB;
+    /* 0x3 */ u8 mA;
+} J3DTevSwapModeTableInfo; /* size = 0x4 */
+
+typedef struct J3DTevSwapModeTable {
+    J3DTevSwapModeTable() {}
+    J3DTevSwapModeTable(const J3DTevSwapModeTableInfo& info) {
+        mIdx = (info.mR << 6) + (info.mG << 4) + (info.mB << 2) + info.mA;
+    }
+
+    /* 0x0 */ u8 mIdx;
+} J3DTevSwapModeTable; /* size = 0x1 */
+#pragma cplusplus reset
+
+extern const J3DTevSwapModeTableInfo lbl_8053BBD0; /* j3dDefaultTevSwapModeTable */
+
+typedef struct J3DTevStageInfo {
+    /* 0x00 */ u8 unk_0x00[0x14]; /* the fields are in text_800C2710.c */
+} J3DTevStageInfo; /* size = 0x14 */
+
+typedef struct J3DTevStage J3DTevStage;
+
+J3DTevStage* fn_800BE3F0(J3DTevStage* self);                              /* J3DTevStage::J3DTevStage() */
+J3DTevStage* fn_800CB4C0(J3DTevStage* self, const J3DTevStageInfo* info); /* J3DTevStage::J3DTevStage(info) */
+
 /* The older material format's version of J3DMaterialInitData */
 typedef struct J3DMaterialInitData_v21 {
     /* 0x000 */ u8 mMaterialMode;
@@ -302,6 +331,17 @@ extern "C" u8 fn_800E1220(J3DMaterialFactory_v21* factory, s32 idx) {
     }
     return 1;
 }
+
+extern "C" J3DNBTScale fn_800E1258(J3DMaterialFactory_v21* factory, s32 idx) {
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    J3DNBTScale defaultScale = lbl_8046353C;
+
+    if (initData->mNBTScaleIdx != 0xFFFF) {
+        return factory->mpNBTScaleInfo[initData->mNBTScaleIdx];
+    }
+    return defaultScale;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 

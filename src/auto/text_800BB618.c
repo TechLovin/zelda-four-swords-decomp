@@ -742,4 +742,10 @@ s32 fn_800BC9CC(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" int fn_800BCD1C(J3DMatPacket* self, J3DDrawBuffer* buffer) {
+    J3DDrawBuffer::SortFunc func = lbl_8049A840[buffer->mSortMode];
+    return (buffer->*func)(self);
+}
+#pragma cplusplus reset
 

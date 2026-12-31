@@ -34,6 +34,22 @@ u8 fn_80249068(UnkPlayer* player);
 void fn_8024B298(UnkPlayer* player, s32 index, Vec2f* pos);
 u8 fn_8024BBB0(UnkPlayer* player);
 
+static inline void UnkRect_copy(UnkRect* __restrict dst, const UnkRect* __restrict src) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
+}
+
+static inline u8 UnkRect_contains(f32 x, f32 y, f32 left, f32 top, f32 right, f32 bottom) {
+    u8 result = FALSE;
+
+    if (x >= left && y >= top && x < right && y < bottom) {
+        result = TRUE;
+    }
+    return result;
+}
+
 static inline u8 isInside(const Vec2f* pos, f32 left, f32 top, f32 right, f32 bottom) {
     u8 result = FALSE;
 
@@ -41,4 +57,59 @@ static inline u8 isInside(const Vec2f* pos, f32 left, f32 top, f32 right, f32 bo
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_80272C20(UnkPlayer* player, const UnkRect* __restrict rect, s32 layer, s32 id) {
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+    s32 i;
+
+    if (fn_80249068(player)) {
+        return 0;
+    }
+    if (fn_8024BBB0(player)) {
+        return 0;
+    }
+    if (player->unk_0xCEE == 1) {
+        return 0;
+    }
+
+    left = rect->left;
+    top = rect->top;
+    right = rect->right;
+    bottom = rect->bottom;
+    left -= lbl_805402BC;
+    top -= lbl_805402BC;
+    right += lbl_805402BC;
+    bottom += lbl_805402BC;
+
+    /* nothing to add when all of the player's points are inside */
+    i = 0;
+    while (TRUE) {
+        Vec2f pos;
+
+        fn_8024B298(player, i, &pos);
+        if (!isInside(&pos, left, top, right, bottom)) {
+            break;
+        }
+        i++;
+        if (i >= 8) {
+            return 0;
+        }
+    }
+
+    for (i = 0; i < 80; i++) {
+        if (player->mRectIds[i] < 0) {
+            player->mRectIds[i] = id;
+            player->mRectLayers[i] = layer;
+            player->mRects[i].left = rect->left;
+            player->mRects[i].top = rect->top;
+            player->mRects[i].right = rect->right;
+            player->mRects[i].bottom = rect->bottom;
+            return 1;
+        }
+    }
+    return 0;
 }

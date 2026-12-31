@@ -400,6 +400,13 @@ void fn_800A7338(void) {
 
 }
 
+J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
+    self->mTexCoordID = lbl_8053BAF8.mTexCoordID;
+    self->mTexMapID = lbl_8053BAF8.mTexMapID;
+    self->mColorChannelID = lbl_8053BAF8.mColorChannelID;
+    return self;
+}
+
 u32 fn_800ADF0C(void) {
     return 'IBLF';
 }
@@ -613,6 +620,10 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
     self->mTevColor[index].a = color->a;
 }
 
+void fn_800AEBE4(J2DTevBlock2* self) {
+    self->mUndeleteFlag &= 0x7F;
+}
+
 u32 fn_800AEBF4(void) {
     return 'TVB1';
 }
@@ -740,6 +751,10 @@ void fn_800B00DC(void) {
 
 void fn_800B00E0(void) {
 
+}
+
+u32 fn_800B00E4(void) {
+    return 'IBLN';
 }
 
 #pragma cplusplus on

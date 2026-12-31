@@ -42,20 +42,18 @@ u8 fn_801F36D4(UnkStruct_801F36D4* self, s32 arg1) {
 }
 
 u8 fn_801F3708(UnkStruct_801F36D4* self, const UnkVec_801F36D4* pos) {
-    u8 result = FALSE;
+    BOOL result = FALSE;
 
     if (self->unk_0xC4 != 0) {
         self->unk_0xC4 = 0;
-        self->unk_0x3C.x = pos->x;
-        self->unk_0x3C.y = pos->y;
-        self->unk_0x3C.z = pos->z;
+        self->unk_0x3C = *pos;
         result = TRUE;
     }
     return result;
 }
 
 u8 fn_801F3744(UnkStruct_801F36D4* self, s32 arg1) {
-    u8 result = FALSE;
+    BOOL result = FALSE;
 
     if (self->unk_0xC4 == 0) {
         self->unk_0xC4 = 1;

@@ -126,9 +126,9 @@ void fn_8002CD80(DSPCallback callback) {
     }
 }
 
-void fn_80039B80(void);
-void fn_8002CDCC(void) {
-    fn_80039B80();
+void fn_80039B80(u32 index);
+void fn_8002CDCC(u32 index) {
+    fn_80039B80(index);
 }
 
 void fn_80039FC0(void);
@@ -242,5 +242,19 @@ void fn_8002D434(JASDspTChannel* self) {
 
 void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
+}
+
+u16 fn_8002D574(u32 index) {
+    JASDspTChannel* channel = &lbl_8053A330[index * 16];
+    u16 mask = 0;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        mask <<= 1;
+        if (channel->mIsActive != 0) {
+            mask |= 1;
+        }
+        channel++;
+    }
+    return mask;
 }
 

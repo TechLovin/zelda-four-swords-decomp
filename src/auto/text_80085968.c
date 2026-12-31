@@ -518,6 +518,10 @@ void fn_80088F98(JUTConsole* console) {
     lbl_8053A8E8 = console;
 }
 
+JUTConsole* fn_80088FA0(void) {
+    return lbl_8053A8E8;
+}
+
 void fn_80088FA8(const char* format, ...) {
     JUTConsole* console = lbl_8053A8E4;
     va_list args;

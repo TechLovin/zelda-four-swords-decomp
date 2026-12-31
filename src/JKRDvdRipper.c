@@ -108,6 +108,42 @@ u8* fn_800811D4(void) {
     return buffer;
 }
 
+u8 fn_800813B4(void);
+u8* fn_800812A8(u8* src) {
+    u8* buffer;
+    u32 limit = lbl_8053A84C - src;
+    u32 size;
+
+    if (limit & 0x1F) {
+        buffer = lbl_8053A848 + 0x20 - (limit & 0x1F);
+    } else {
+        buffer = lbl_8053A848;
+    }
+    memcpy(buffer, src, limit);
+    size = lbl_8053A84C - (buffer + limit);
+    if (size > lbl_8053A860) {
+        size = lbl_8053A860;
+    }
+    while (TRUE) {
+        s32 result = fn_80048874(&lbl_8053A868->mFileInfo, buffer + limit, size, lbl_8053A85C, 2);
+        if (result >= 0) {
+            break;
+        }
+        // The original tests the function's address here instead of calling it.
+        if (result == -3 || !fn_800813B4) {
+            return NULL;
+        }
+        fn_8004C228();
+    }
+    DCInvalidateRange(buffer + limit, size);
+    lbl_8053A85C += size;
+    lbl_8053A860 -= size;
+    if (lbl_8053A860 == 0) {
+        lbl_8053A864 = buffer + limit + size;
+    }
+    return buffer;
+}
+
 u8 fn_800813B4(void) {
     return lbl_80539D70;
 }

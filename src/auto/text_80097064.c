@@ -1154,6 +1154,16 @@ extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
     }
 }
 
+extern "C" void fn_8009A1D0(J2DPicture* self, const TVec2S16* texCoord) {
+    for (s32 i = 0; i < 4; i++) {
+        self->mTexCoord[i] = texCoord[i];
+    }
+}
+
+extern "C" void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 binding, s32 mirror, bool rotate90) {
+    fn_8009A250(self, self->mTexCoord, texture, binding, mirror, rotate90);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_8009A69C(J2DPicture* self, const ResTIMG* img, u8 index) {
     if (img->numColors > 0x100) {

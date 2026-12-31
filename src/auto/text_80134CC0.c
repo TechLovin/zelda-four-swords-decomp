@@ -32,14 +32,7 @@ void fn_80134CC0(UnkStruct_8053AAF8* arg0, s32 arg1) {
 }
 
 u8 fn_80134CC8(UnkStruct_8053AAF8* arg0) {
-    u8 var_r0;
-
-    if (arg0->unk_0x4C == 0xB) {
-        var_r0 = 1;
-    } else {
-        var_r0 = arg0->unk_0x88 == 2;
-    }
-    if (var_r0) {
+    if (UnkStruct_8053AAF8_IsActive(arg0)) {
         return lbl_8053AB10->unk_0x2C->unk_0x0C == 0;
     }
     return 0;

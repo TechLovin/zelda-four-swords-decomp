@@ -285,15 +285,30 @@ static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
     return NULL;
 }
 
+static inline u16 JUTVideo_getFbWidth(const JUTVideo* self) {
+    return self->mRenderObj->fbWidth;
+}
+
+static inline u16 JUTVideo_getEfbHeight(const JUTVideo* self) {
+    return self->mRenderObj->efbHeight;
+}
+
+static inline u16 JUTVideo_getXfbHeight(const JUTVideo* self) {
+    return self->mRenderObj->xfbHeight;
+}
+
 #pragma cplusplus on
 inline JUTXfb::JUTXfb(void* heap, s32 bufferNum) {
     mBufferNum = bufferNum;
     JUTXfb_clearIndex(this);
     mSDrawingFlag = 99;
 
-    const GXRenderModeObj* mode = lbl_8053A980->mRenderObj;
-    fn_80093198(this, mode->fbWidth,
-                fn_8005C7E0(mode->efbHeight, fn_8005C870(mode->efbHeight, mode->xfbHeight)), heap, bufferNum);
+    u16 width = JUTVideo_getFbWidth(lbl_8053A980);
+    u16 efbHeight = JUTVideo_getEfbHeight(lbl_8053A980);
+    u16 xfbHeight = JUTVideo_getXfbHeight(lbl_8053A980);
+    f32 yScale = fn_8005C870(efbHeight, xfbHeight);
+    u16 lines = fn_8005C7E0(efbHeight, yScale);
+    fn_80093198(this, width, lines, heap, bufferNum);
 }
 #pragma cplusplus reset
 

@@ -445,6 +445,31 @@ s32 gdev_cc_pre_continue(void) {
     return 0;
 }
 
+s32 gdev_cc_write(const u8* data, s32 size) {
+    s32 written;
+    s32 remaining = size;
+    const u8* ptr = data;
+
+    if (!lbl_8053A710) {
+        MWTRACE(8, "cc not initialized\n");
+        return DDH_ERR_NOT_INITIALIZED;
+    }
+
+    MWTRACE(8, "cc_write : Output data 0x%08x %ld bytes\n", data, size);
+
+    while (remaining > 0) {
+        MWTRACE(1, "cc_write sending %ld bytes\n", remaining);
+        written = fn_80070620(ptr, remaining);
+        if (written == 0) {
+            break;
+        }
+        ptr += written;
+        remaining -= written;
+    }
+
+    return 0;
+}
+
 s32 gdev_cc_close(void) {
     return 0;
 }

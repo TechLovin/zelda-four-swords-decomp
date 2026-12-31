@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
 s32 fn_8022CAF8(s32 player); /* mode of a player */

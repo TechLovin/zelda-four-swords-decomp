@@ -592,7 +592,7 @@ typedef struct J3DShape {
     /* 0x64 */ u32 mBumpMtxOffset;
 } J3DShape; /* the rest isn't known here */
 
-s32 fn_800BCE64(const J3DShape* self); /* J3DShape::countBumpMtxNum */
+u32 fn_800BCE64(const J3DShape* self); /* J3DShape::countBumpMtxNum */
 s32 fn_800E3B3C(J3DMtxBuffer* self, J3DModelData* modelData);              /* J3DMtxBuffer::createAnmMtx */
 s32 fn_800E3BA0(J3DMtxBuffer* self, J3DModelData* modelData);              /* createWeightEnvelopeMtx */
 s32 fn_800E3BFC(J3DMtxBuffer* self);                                       /* setNoUseDrawMtx */

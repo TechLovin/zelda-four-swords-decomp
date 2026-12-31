@@ -1726,6 +1726,25 @@ void OSReport(const char* msg, ...) {
     va_end(args);
 }
 
+u16 fn_800425E0(void) {
+    if (lbl_80539C18 <= 1) {
+        return lbl_80539C18;
+    }
+
+    switch (*(s32*)OSPhysicalToCached(0xCC)) {
+    case 0: // VI_NTSC
+        lbl_80539C18 = (__VIRegs[55] & 2) ? 1 : 0;
+        break;
+    case 1: // VI_PAL
+    case 2: // VI_MPAL
+    default:
+        lbl_80539C18 = 0;
+        break;
+    }
+
+    return lbl_80539C18;
+}
+
 u32 __OSUnmaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;
@@ -2111,6 +2130,16 @@ u32 OSGetResetCode(void) {
         resetCode = (__PIRegs[9] & ~7) / 8;
     }
     return resetCode;
+}
+
+extern BOOL bootThisDol_8053A460;
+extern __OSInterruptHandler* InterruptHandlerTable_8053A430;
+extern void ExternalInterruptHandler(__OSException exception, OSContext* context);
+BOOL fn_800440D8(BOOL boot) {
+    BOOL prev = bootThisDol_8053A460;
+
+    bootThisDol_8053A460 = boot;
+    return prev;
 }
 
 void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {

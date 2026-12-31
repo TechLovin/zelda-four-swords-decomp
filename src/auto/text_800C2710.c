@@ -1,5 +1,7 @@
 /* Functions from 0x800C2710 to 0x800DF6DC, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8049ADCC[];
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -2338,6 +2340,20 @@ HandlerTable* fn_800CBE64(HandlerTable* self, s16 shouldDelete) {
 
 s32 fn_800CC088(void) {
     return 0x534D5458;
+}
+
+extern u8 lbl_8049ACCC[];
+HandlerTable* fn_800CC1E8(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049ACCC;
+        if (self != NULL) {
+            self->vtable = lbl_8049ADCC;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 extern u8 lbl_8049ADCC[];

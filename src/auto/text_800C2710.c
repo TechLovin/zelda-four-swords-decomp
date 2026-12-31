@@ -3964,7 +3964,7 @@ extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
-extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, u32 no) {
+extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
 
@@ -6686,19 +6686,22 @@ extern "C" void fn_800D800C(J3DTevBlockPatched* self) {
 
 extern "C" void fn_800D80DC(J3DTevBlockPatched* self) {
     u8* start;
+    u8 stageNum;
+    u32 i;
 
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
-    u8 stageNum = self->mTevStageNum;
-    for (u32 i = 0; i < 8; i++) {
+    stageNum = self->mTevStageNum;
+    for (i = 0; i < 8; i++) {
         if (self->mTexNo[i] != 0xFFFF) {
             fn_800C179C(i, &self->mTexNo[i]);
         }
     }
-    for (u32 i = 0; i < stageNum; i += 2) {
-        fn_800D27A8(i, self->mTevOrder[i].getTevOrderInfo().mTexCoord, self->mTevOrder[i].getTevOrderInfo().mTexMap, self->mTevOrder[i].getTevOrderInfo().mColorChan, self->mTevOrder[i + 1].getTevOrderInfo().mTexCoord, self->mTevOrder[i + 1].getTevOrderInfo().mTexMap, self->mTevOrder[i + 1].getTevOrderInfo().mColorChan);
-        loadTexCoordScale(self->mTevOrder[i].getTevOrderInfo().mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].getTevOrderInfo().mTexMap & 7]);
-        loadTexCoordScale(self->mTevOrder[i + 1].getTevOrderInfo().mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i + 1].getTevOrderInfo().mTexMap & 7]);
+    for (i = 0; i < stageNum; i += 2) {
+        u32 next = i + 1;
+        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

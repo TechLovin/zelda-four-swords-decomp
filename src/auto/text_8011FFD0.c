@@ -17,3 +17,16 @@ typedef struct UnkObject_804BE514 {
 
 extern UnkObject_804BE514* fn_80131F0C(void);
 extern UnkActor* fn_80131E30(UnkObject_804BE514* self, s32 index);
+
+BOOL fn_8011FFD0(UnkActor* self) {
+    UnkActor* actor;
+
+    if (fn_80131F0C()->mCount < 2) {
+        return FALSE;
+    }
+    actor = fn_80131E30(fn_80131F0C(), 1);
+    if (actor == NULL) {
+        return FALSE;
+    }
+    return self->unk_0x198 == actor->unk_0x198;
+}

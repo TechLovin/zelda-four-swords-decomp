@@ -3802,6 +3802,11 @@ extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, con
     anm->base.mRotData = fn_800A6514(data, data->mRotOffset);
     anm->base.mTransData = fn_800A652C(data, data->mTransOffset);
 }
+
+extern "C" void fn_800CF70C(J3DAnmFullLoader* self, const J3DAnmColorFullData* data) {
+    fn_800CF734(self, (J3DAnmColorFull*)self->mAnm, data);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -411,12 +411,10 @@ extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
     return found != 0;
 }
 
-void fn_80023088(JAISeMgr* __restrict self, const JAISeCategoryArrangement* __restrict arrangement) {
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        self->mCategories[i].unk_0x68 = arrangement->mItems[i].mMaxActiveSe;
-        self->mCategories[i].unk_0x64 = arrangement->mItems[i].mMaxInactiveSe;
+extern "C" void fn_80023088(JAISeMgr* __restrict self, const JAISeCategoryArrangement& arrangement) {
+    for (int i = 0; i < 16; i++) {
+        self->mCategories[i].unk_0x68 = arrangement.mItems[i].mMaxActiveSe;
+        self->mCategories[i].unk_0x64 = arrangement.mItems[i].mMaxInactiveSe;
     }
 }
 

@@ -1761,7 +1761,18 @@ extern void (*lbl_80539C8C)(s32 chan, PADStatus* status, u32 data[2]); // MakeSt
 #define PAD_SPEC_4 4
 #define PAD_SPEC_5 5
 
+#define SI_GC_WIRELESS 0x80000000
+#define SI_WIRELESS_RECEIVED 0x40000000
 #define SI_GC_NOMOTOR 0x20000000
+#define SI_WIRELESS_IR 0x04000000
+#define SI_WIRELESS_FIX_ID 0x00100000
+#define SI_WIRELESS_CONT_MASK 0x00080000
+#define SI_WIRELESS_LITE 0x00040000
+
+extern u32 lbl_80539C90; // CmdReadOrigin
+extern void fn_8004DDA0(s32 chan, u32 error, OSContext* context); // PADOriginUpdateCallback
+extern BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                       void (*callback)(s32 chan, u32 sr, OSContext* context), s64 delay);
 
 extern void fn_8004EB3C(s32 chan, PADStatus* status, u32 data[2]); // SPEC0_MakeStatus
 extern void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]); // SPEC1_MakeStatus

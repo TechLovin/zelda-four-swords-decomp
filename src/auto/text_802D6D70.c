@@ -30,6 +30,10 @@ typedef struct UnkStruct_802D9FBC {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+u8 fn_802DA000(void) {
+    return lbl_8053AB10->unk_0x24->unk_0x1E8;
+}
+
 void fn_802DD548(void) {
 
 }

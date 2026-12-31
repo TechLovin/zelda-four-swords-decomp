@@ -199,6 +199,28 @@ typedef struct J3DPEBlockFogOff {
     /* 0xF */ u8 mDither;
 } J3DPEBlockFogOff;
 
+typedef struct J3DFog {
+    /* 0x00 */ u8 mType;
+    /* 0x01 */ u8 mAdjEnable;
+    /* 0x02 */ u16 mCenter;
+    /* 0x04 */ f32 mStartZ;
+    /* 0x08 */ f32 mEndZ;
+    /* 0x0C */ f32 mNearZ;
+    /* 0x10 */ f32 mFarZ;
+    /* 0x14 */ struct GXColor mColor;
+    /* 0x18 */ u16 mFogAdjTable[10];
+} J3DFog; /* size = 0x2C */
+
+typedef struct J3DPEBlockFull {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DFog mFog;
+    /* 0x30 */ J3DAlphaComp mAlphaComp;
+    /* 0x34 */ J3DBlendInfo mBlend;
+    /* 0x38 */ J3DZMode mZMode;
+    /* 0x3A */ u8 mZCompLoc;
+    /* 0x3B */ u8 mDither;
+} J3DPEBlockFull;
+
 /* fn_800DF014 returns its type, 'CLON' */
 #pragma cplusplus on
 typedef struct J3DColorBlockLightOn {

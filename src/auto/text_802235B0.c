@@ -16,3 +16,16 @@ extern const f32 lbl_8053EFB8; /* -0.2f */
 void fn_80221250(UnkActor* self);
 void fn_801CE4E8(UnkActor* self);
 
+void fn_802235B0(UnkActor* self) {
+    switch (self->unk_0x248) {
+        case 2:
+            fn_80221250(self);
+            break;
+        case 6:
+            self->unk_0x44 += lbl_8053EFB8;
+            break;
+        default:
+            fn_801CE4E8(self);
+            break;
+    }
+}

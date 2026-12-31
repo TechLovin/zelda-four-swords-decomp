@@ -1614,6 +1614,10 @@ J2DTevStage* fn_800AEAC8(J2DTevBlock2* self, u32 index) {
     return &self->mTevStage[index];
 }
 
+void fn_800AEB14(J2DTevBlock2* self, u32 index, const J2DTevSwapModeTable* table) {
+    self->mTevSwapModeTable[index].mIndex = table->mIndex;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AEB34(J2DTevBlock2* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;

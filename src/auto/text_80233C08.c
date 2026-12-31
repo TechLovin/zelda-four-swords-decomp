@@ -49,14 +49,6 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
-static inline f32 maxf(f32 a, f32 b) {
-    return a <= b ? b : a;
-}
-
-static inline f32 minf(f32 a, f32 b) {
-    return a >= b ? b : a;
-}
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 

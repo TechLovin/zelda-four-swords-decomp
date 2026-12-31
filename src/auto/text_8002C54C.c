@@ -195,6 +195,14 @@ void fn_8002D374(JASDspTChannel* self, u16 volume, u8 pan, u8 dolby, u8 fxmix) {
     self->unk_0x58 = 1;
 }
 
+extern void DCFlushRange(void* addr, u32 length);
+void fn_8002D3A0(JASDspTChannel* self, u16 pitch) {
+    if (pitch >= 0x7FFF) {
+        pitch = 0x7FFF;
+    }
+    self->mPitch = pitch;
+}
+
 void fn_8002D3B8(JASDspTChannel* self, u8 index, s16 volume) {
     u16* mixer = self->mMixer[index];
     mixer[2] = volume;

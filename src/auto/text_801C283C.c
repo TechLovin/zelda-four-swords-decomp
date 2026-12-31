@@ -59,8 +59,8 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void startFade(UnkStruct_8053AB10_30* fade, f32 speed) {

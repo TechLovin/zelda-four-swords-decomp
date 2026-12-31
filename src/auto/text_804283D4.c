@@ -316,3 +316,9 @@ void fn_8042E388(void) {
     fn_8042A818(lbl_8053AE80);
 }
 
+extern void* lbl_8053AE7C;
+void fn_8042AF60(void* arg0);
+void fn_8042E3AC(void) {
+    fn_8042AF60(lbl_8053AE7C);
+}
+

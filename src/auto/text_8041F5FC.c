@@ -30,3 +30,20 @@ extern const f32 lbl_80543A00;
 void fn_8013B490(UnkStruct_8053AB10* self);
 void fn_8009D340(s32 arg0, s32 arg1, f32 arg2, f32 arg3);
 void fn_8044148C(void* self);
+
+void fn_8041F5FC(UnkStruct_8041F5FC* self) {
+    if ((lbl_80529DEC.unk_0x118 == 9 && lbl_80529DEC.unk_0x11C == 3) ||
+        (lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 1 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 2 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 4 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 5 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 10 && lbl_80529DEC.unk_0x11C == 2)) {
+        return;
+    }
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(self->unk_0x18, lbl_8053AB10->unk_0x10, lbl_80543A00, lbl_80543A00);
+    if (self->unk_0x50 != NULL) {
+        fn_8044148C(self->unk_0x50);
+    }
+}

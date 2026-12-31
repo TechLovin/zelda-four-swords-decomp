@@ -78,3 +78,52 @@ void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80105A34(UnkActor_80105A34* self) {
+    int i;
+
+    fn_801F5938(self);
+    self->unk_0x354 = self->mParams & 0xFF;
+    self->unk_0x358 = (self->mParams >> 12) & 0x1F;
+    self->mType = (self->mParams >> 17) & 0x1F;
+    self->unk_0x364 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x368 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x35C = self->mParams >> 27;
+    for (i = 0; i < 4; i++) {
+        self->mTextures[i] = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8049CBB0[self->mType][i]);
+    }
+    switch (self->mType) {
+    case 1:
+        self->unk_0x060 = lbl_8053C250;
+        self->unk_0x064 = lbl_8053C250;
+        self->unk_0x068 = lbl_8053C254;
+        self->unk_0x06C = lbl_8053C254;
+        break;
+    case 2:
+        self->unk_0x060 = lbl_8053C258;
+        self->unk_0x064 = lbl_8053C25C;
+        self->unk_0x068 = lbl_8053C260;
+        self->unk_0x06C = lbl_8053C264;
+        break;
+    case 0:
+    default:
+        self->unk_0x060 = lbl_8053C268;
+        self->unk_0x064 = lbl_8053C268;
+        self->unk_0x068 = lbl_8053C26C;
+        self->unk_0x06C = lbl_8053C26C;
+        break;
+    }
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x080 = self->unk_0x060;
+    self->unk_0x084 = self->unk_0x064;
+    self->unk_0x088 = self->unk_0x068;
+    self->unk_0x08C = self->unk_0x06C;
+    fn_801D2608((AnimPlayer*)self->mAnim, lbl_80539EC0, 1);
+    fn_801D22DC((AnimPlayer*)self->mAnim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->mAnim, lbl_8053C228);
+}
+#pragma cplusplus reset

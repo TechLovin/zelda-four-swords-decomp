@@ -29,3 +29,37 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void dtor_80084580(void* ptr); /* operator delete */
 
+UnkActor_802A64E8* fn_802A64E8(UnkActor_802A64E8* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A7EB0;
+        for (i = 0; i < 4; i++) {
+            if (self->unk_0x2B4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x2B4[i]);
+            }
+            if (self->unk_0x2C4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x2C4[i]);
+            }
+            if (self->unk_0x2D4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x2D4[i]);
+            }
+            if (self->unk_0x2E4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x2E4[i]);
+            }
+            if (self->unk_0x2F4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x2F4[i]);
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

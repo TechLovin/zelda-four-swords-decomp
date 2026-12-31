@@ -103,3 +103,10 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801AEA24(UnkActor_801AEA24* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A33D0[self->unk_0x24C]), &params, -1, self->unk_0x26C, self->unk_0x270, lbl_8053E838);
+}

@@ -294,6 +294,18 @@ void fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     }
 }
 
+void fn_800394DC(TChannelMgr* mgr, u8 value) {
+    s32 i;
+
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        JASChannel* channel = mgr->mChannels[i];
+
+        if (channel != NULL) {
+            channel->unk_0x4 = value;
+        }
+    }
+}
+
 void fn_80039560(MoveParam_* param) {
     param->mValue = 0.0f;
     param->mTarget = 0.0f;

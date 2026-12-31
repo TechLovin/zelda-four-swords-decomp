@@ -697,6 +697,7 @@ typedef struct J3DIndTexCoordScale : public J3DIndTexCoordScaleInfo {
 typedef struct J3DIndInitData {
     /* 0x000 */ u8 mEnabled;
     /* 0x001 */ u8 mIndTexStageNum;
+    /* 0x002 */ u8 unk_0x2[2];
     /* 0x004 */ J3DIndTexOrderInfo mIndTexOrderInfo[4];
     /* 0x014 */ J3DIndTexMtxInfo mIndTexMtxInfo[3];
     /* 0x068 */ J3DIndTexCoordScaleInfo mIndTexCoordScaleInfo[4];
@@ -2577,6 +2578,16 @@ extern "C" u8 fn_800CB5BC(J3DMaterialFactory* factory, s32 idx) {
     }
     return 0;
 }
+
+extern "C" J3DIndTexOrder fn_800CB5E4(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DIndTexOrder defaultOrder;
+
+    if (factory->mpIndInitData[idx].mEnabled == 1) {
+        return factory->mpIndInitData[idx].mIndTexOrderInfo[no];
+    }
+    return defaultOrder;
+}
+#pragma cplusplus reset
 
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexMtx defaultMtx;

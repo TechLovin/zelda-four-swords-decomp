@@ -40,3 +40,8 @@ static inline u8 isPlayerActive(s32 index) {
 
 void fn_80252BD0(UnkPlayer* player, const Vec3f* offset);
 
+void fn_8023DEDC(s32 index, const Vec3f* offset) {
+    if (lbl_8053AC90 != NULL && isPlayerActive(index)) {
+        fn_80252BD0(lbl_8053AC90->unk_0x4[index], offset);
+    }
+}

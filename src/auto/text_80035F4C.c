@@ -729,7 +729,7 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 }
 #pragma cplusplus reset
 
-ChannelMgrResult fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
+TChannelMgr* fn_800392F4(TChannelMgr* mgr, JASTrack* track) {
     s32 i;
 
     mgr->mVolume = 1.0f;

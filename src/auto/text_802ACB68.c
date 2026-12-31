@@ -17,3 +17,15 @@ struct UnkClass_802ACB68 {
 
 extern "C" void* lbl_804A8390[];            /* vtable */
 extern "C" void dtor_80084580(void* ptr); /* operator delete */
+
+extern "C" UnkClass_802ACB68* fn_802ACB68(UnkClass_802ACB68* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_804A8390;
+        delete self->unk_0x4;
+        self->unk_0x4 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

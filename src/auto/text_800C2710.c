@@ -475,6 +475,10 @@ void fn_800DDC50(J3DTevBlock16* block, u32 idx, const J3DTevOrder* order) {
     *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
 }
 
+J3DTevOrder* fn_800DDC78(J3DTevBlock16* block, u32 idx) {
+    return &block->mTevOrder[idx];
+}
+
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
     return &arg0->unk_0x130[arg1];
 }

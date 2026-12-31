@@ -37,3 +37,8 @@ static inline u8 updateSequence(UnkClass_8035FCD8* self, s32 sequence) {
     return FALSE;
 }
 
+void fn_8035FCD8(UnkClass_8035FCD8* self) {
+    if (updateSequence(self, self->mSequence) == TRUE) {
+        fn_80360914(self);
+    }
+}

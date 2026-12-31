@@ -30,3 +30,10 @@ BOOL fn_80122804(UnkActor* self) {
     return FALSE;
 }
 
+u8 fn_80122834(UnkActor* self) {
+    if (self->unk_0x108 == 0 && self->unk_0x333 == 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+

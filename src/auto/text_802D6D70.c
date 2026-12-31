@@ -30,6 +30,11 @@ typedef struct UnkStruct_802D9FBC {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+void fn_802D9FE8(UnkStruct_802D9FBC* arg0, s32 arg1, s32 arg2) {
+    arg0->unk_0x1C = arg1;
+    arg0->unk_0x20 = arg2;
+}
+
 void fn_802D9FF4(UnkStruct_802D9FBC* arg0, s32 arg1, s32 arg2) {
     arg0->unk_0x24 = arg1;
     arg0->unk_0x28 = arg2;

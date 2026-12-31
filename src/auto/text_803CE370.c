@@ -31,6 +31,8 @@ struct TBox2 {
 };
 
 struct UnkPaneAnm {
+    f32 getInitPosX() { return unk_0x08; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ f32 unk_0x08;

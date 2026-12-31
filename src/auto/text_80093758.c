@@ -1299,6 +1299,38 @@ extern "C" s16 fn_80096890(f32 value, u8 fracBits) {
 }
 
 #pragma cplusplus on
+extern "C" void* fn_80096948(J2DPane* self, JSURandomInputStream* stream, u32 resType, JKRArchive* archive) {
+    JUTResReference resRef;
+    void* resource;
+
+    if (archive == 0) {
+        if (lbl_8053A9B0 == 0) {
+            resource = fn_8009209C(&resRef, stream, resType, 0);
+        } else {
+            s32 position = stream->getPosition();
+            resource = fn_8009209C(&resRef, stream, resType, 0);
+            if (resource == 0) {
+                fn_80086D7C(stream, position, 0);
+                resource = fn_800A6938(lbl_8053A9B0, stream);
+            }
+        }
+    } else {
+        s32 position = stream->getPosition();
+        resource = fn_8009209C(&resRef, stream, resType, archive);
+        if (resource == 0) {
+            fn_80086D7C(stream, position, 0);
+            resource = fn_8009209C(&resRef, stream, resType, 0);
+        }
+        if (resource == 0 && lbl_8053A9B0 != 0) {
+            fn_80086D7C(stream, position, 0);
+            resource = fn_800A6938(lbl_8053A9B0, stream);
+        }
+    }
+    return resource;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80096A94(J2DPane* self, J2DAnmBase* anm) {
     if (anm != 0) {
         switch (anm->getKind()) {

@@ -138,8 +138,8 @@ void fn_80036750(JASTrack* track) {
     track->mMoveParams[4].mCurrent = 0.0f;
     track->mMoveParams[5].mCurrent = 0.0f;
     for (i = 0; i < TRACK_MOVE_PARAM_MAX; i++) {
-        track->mMoveParams[i].mTarget = track->mMoveParams[i].mCurrent;
         track->mMoveParams[i].mTime = 0;
+        track->mMoveParams[i].mTarget = track->mMoveParams[i].mCurrent;
     }
 }
 

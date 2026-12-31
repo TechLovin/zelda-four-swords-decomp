@@ -153,7 +153,7 @@ JASWaveGroup* fn_8002EA3C(JASBasicWaveBank* self, u32 index) {
 #pragma cplusplus on
 extern "C" void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap) {
     for (u32 i = 0; i < self->mGroupCount; i++) {
-        delete self->mGroupArray[i];
+        delete (JASWaveArc*)self->mGroupArray[i];
     }
     fn_800845A4(self->mGroupArray);
     self->mGroupCount = count;

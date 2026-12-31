@@ -1,6 +1,8 @@
 /* Functions from 0x8007B694 to 0x8007ECD4, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
 /* JSystem's JKernel. */
 typedef struct JSUPtrLink {
     /* 0x00 */ void* mObject;
@@ -254,6 +256,25 @@ void* fn_8007E144(void* self) {
 
 void fn_8007E20C(JKRDecompCommand* command) {
     fn_80042F1C(&lbl_80498D20, command, 0);
+}
+
+s32 fn_8007E23C(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
+    OSMessage message;
+    JKRDecompCommand* command;
+
+    command = (JKRDecompCommand*)fn_8008440C(sizeof(JKRDecompCommand), lbl_8053A8A8, -4);
+    if (command != NULL) {
+        command = fn_8007E668(command);
+    }
+    command->mSrcBuffer = src;
+    command->mDstBuffer = dst;
+    command->mSrcLength = srcLength;
+    command->mDstLength = dstLength;
+    command->mCallback = NULL;
+    fn_8007E20C(command);
+    fn_80042FE4(&command->mMessageQueue, &message, 1);
+    fn_8007E6B8(command, 1);
+    return 1;
 }
 
 void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {

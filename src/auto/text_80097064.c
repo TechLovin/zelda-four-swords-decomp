@@ -314,6 +314,9 @@ struct ResTIMG {
     /* 0x01 */ u8 alphaEnabled;
     /* 0x02 */ u16 width;
     /* 0x04 */ u16 height;
+    /* 0x06 */ u8 wrapS;
+    /* 0x07 */ u8 wrapT;
+    /* 0x08 */ u8 indexTexture;
 };
 
 /* JUtility::TColor */

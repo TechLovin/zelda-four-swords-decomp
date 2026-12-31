@@ -13,3 +13,20 @@ typedef struct UnkStruct_803613D0 {
     /* 0x2B4 */ UnkChild_803613D0* unk_0x2B4;
     /* 0x2B8 */ UnkChild_803613D0* unk_0x2B8;
 } UnkStruct_803613D0;
+
+void fn_803613D0(UnkStruct_803613D0* self) {
+    UnkChild_803613D0* child;
+
+    child = self->unk_0x2B4;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x2B4 = NULL;
+    }
+    child = self->unk_0x2B8;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x2B8 = NULL;
+    }
+}

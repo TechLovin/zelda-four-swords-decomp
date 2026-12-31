@@ -105,7 +105,13 @@ public:
         mTree = mTree->getNextChild();
         return *this;
     }
+    JSUPaneTreeIterator operator++(int) {
+        JSUPaneTreeIterator prev = *this;
+        mTree = mTree->getNextChild();
+        return prev;
+    }
     J2DPane* operator->() const { return mTree->getObject(); }
+    J2DPane* getObject() const { return mTree->getObject(); }
 
 private:
     /* 0x00 */ JSUPaneTree* mTree;

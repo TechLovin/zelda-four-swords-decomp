@@ -1326,8 +1326,6 @@ void fn_800C34F8(J3DModel* self) {
     }
 }
 
-#pragma cplusplus reset
-
 J3DModel* fn_800C355C(J3DModel* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049A8B8;

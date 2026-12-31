@@ -34,12 +34,12 @@ typedef struct JAISoundHandles {
     /* 0x4 */ s32 mNumHandles;
 } JAISoundHandles; // size 0x8
 
-JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
+JAISoundHandle* fn_80026060(JAISoundHandles* self, const JAISoundID* __restrict id) {
     s32 i;
 
     for (i = 0; i < self->mNumHandles; i++) {
         JAISound* sound = self->mHandles[i].mSound;
-        if (sound != NULL && sound->mSoundID.mId == id.mId) {
+        if (sound != NULL && sound->mSoundID.mId == id->mId) {
             return &self->mHandles[i];
         }
     }
@@ -55,5 +55,27 @@ JAISoundHandle* fn_800260B8(JAISoundHandles* self) {
         }
     }
     return NULL;
+}
+
+void fn_80026100(JAISoundHandles* self, const Vec3f* pos) {
+    f32 z;
+    f32 y;
+    f32 x;
+    s32 i;
+
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    for (i = 0; i < self->mNumHandles; i++) {
+        JAISound* sound = self->mHandles[i].mSound;
+        if (sound != NULL) {
+            JAIAudible* audible = sound->mAudible;
+            if (audible != NULL) {
+                audible->mPos.x = x;
+                audible->mPos.y = y;
+                audible->mPos.z = z;
+            }
+        }
+    }
 }
 

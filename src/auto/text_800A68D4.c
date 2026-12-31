@@ -3532,10 +3532,11 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
         }
         if (anm != NULL) {
             u16 materialNum = anm->getUpdateMaterialNum();
-            u16 index = self->mIndex;
+            u16 index = self->getIndex();
             for (u16 i = 0; i < materialNum; i++) {
-                if (index == anm->mUpdateMaterialID[i]) {
-                    self->mAnmPointer->mTextureSRTIndex[anm->getUpdateTexMtxID(i)] = i;
+                if (index == anm->getUpdateMaterialID(i)) {
+                    u8 texMtxID = anm->getUpdateTexMtxID(i);
+                    self->mAnmPointer->mTextureSRTIndex[texMtxID] = i;
                 }
             }
         }
@@ -4262,18 +4263,18 @@ extern "C" const ResTIMG* fn_800B49E0(J2DPictureEx* self, const ResTIMG* img, u8
         return 0;
     }
 
-    u32 texGenNum = self->mMaterial->mTexGenNum;
+    u32 texGenNum = self->mMaterial->getTexGenNum();
     if (index > texGenNum) {
         return 0;
     }
 
-    u8 stageNum = self->mMaterial->mTevBlock->getMaxStage();
-    if (index >= J2DPictureEx_clampTextureNum(stageNum)) {
+    u8 stageNum = self->mMaterial->getTevBlock()->getMaxStage();
+    if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
         return 0;
     }
 
     if (index < texGenNum) {
-        const ResTIMG* oldImg = self->getTexture(index)->mTexInfo;
+        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
         s32 tlutName = 0;
 
         if (img->indexTexture != 0) {

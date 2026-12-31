@@ -559,6 +559,30 @@ static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
     dst[2][2] = last;
 }
 
+/* J3DPSMtx33CopyFrom34 */
+static inline void Mtx33_copyFrom34(const f32 (*src)[4], f32 (*dst)[3]) {
+    __vec2x32float__ xy0 = *(const __vec2x32float__*)&src[0][0];
+    f32 z0 = src[0][2];
+    __vec2x32float__ xy1 = *(const __vec2x32float__*)&src[1][0];
+    f32 z1 = src[1][2];
+    __vec2x32float__ xy2 = *(const __vec2x32float__*)&src[2][0];
+    f32 z2 = src[2][2];
+
+    *(__vec2x32float__*)&dst[0][0] = xy0;
+    dst[0][2] = z0;
+    *(__vec2x32float__*)&dst[1][0] = xy1;
+    dst[1][2] = z1;
+    *(__vec2x32float__*)&dst[2][0] = xy2;
+    dst[2][2] = z2;
+}
+
+extern u8* lbl_8053AA0C; /* J3DShapeMtx::sCurrentScaleFlag */
+extern u8 lbl_8053AA10;  /* J3DShapeMtx::sNBTFlag */
+
+void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]); /* J3DPSCalcInverseTranspose */
+void fn_800D3254(f32 (*mtx)[3], u32 id);
+void fn_800D3358(f32 (*mtx)[3], u32 id);
+
 extern u8 lbl_8049BAA4[]; /* J3DModelData's vtable */
 extern u8 lbl_8049BDE4[]; /* J3DJointTree's vtable */
 

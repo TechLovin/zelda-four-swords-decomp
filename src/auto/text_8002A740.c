@@ -122,6 +122,36 @@ extern BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); //
 extern const char lbl_8045CB28[]; // "UPDATE-DAC"
 
 extern BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags); // OSJamMessage
+extern BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); // OSReceiveMessage
+extern void fn_8004613C(OSThreadQueue* queue);                                 // OSSleepThread
+extern void fn_80045A04(void* val);                                            // OSExitThread
+
+/* JAudio2's JASGenericMemPool */
+typedef struct JASGenericMemPool {
+    /* 0x0 */ void* mFreeList;
+    /* 0x4 */ s32 mFreeCount;
+    /* 0x8 */ s32 mTotalCount;
+    /* 0xC */ u32 mUsedMax;
+} JASGenericMemPool; // size 0x10
+
+extern JASGenericMemPool lbl_804B21CC; // JASChannel's memory pool
+extern volatile s32 lbl_8053A318;      // DSP mails left in this frame
+extern const char lbl_8053B0B8[8];     // "SFR_DSP"
+
+extern void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count); // JASGenericMemPool::newMemPool
+extern void fn_800298C8(void (*callback)(void));
+extern void fn_80029A10(void);
+extern void fn_80029A30(void);
+extern void fn_80029A94(void);
+extern void fn_80029BF0(void);
+extern void fn_8002A018(void);
+extern void fn_8002C4A4(void);
+extern void fn_8002C630(void);
+extern void fn_8002CD80(void (*callback)(void));
+extern void fn_8002CE98(void);
+
+void fn_8002A958(void); // the DMA callback
+void fn_8002A9A8(void); // the DSP callback
 
 void fn_8002A7F0(JASAudioThread* self);                         // JASAudioThread::stop
 extern void fn_8002C308(f32 level);                             // JASDriver::setDSPLevel
@@ -146,7 +176,7 @@ s32 fn_8002A66C(void* data);
 
 #pragma cplusplus on
 extern "C" void fn_8002A740(s32 priority) {
-    JASAudioThread* thread = new (lbl_8053A2C0, 0) JASAudioThread(priority);
+    JKRThread* thread = new (lbl_8053A2C0, 0) JASAudioThread(priority);
 
     JKRThread_setCurrentHeap(thread, lbl_8053A8A8);
     fn_80045D44(thread->mThreadRecord);

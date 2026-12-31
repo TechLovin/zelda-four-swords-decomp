@@ -38,3 +38,17 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 s32 fn_803B9A94(UnkStruct_8051C1A0* self, void* dst1, u32 size1, void* dst2, u32 size2, s32 offset);
 void fn_803C24BC(UnkStruct_803CBE38* self);
 
+void fn_803CBE38(UnkStruct_803CBE38* self) {
+    s32 result = fn_803B9A94(&lbl_8051C1A0, self->unk_0x5C, 0x258, self->unk_0x60, 0x1D4C, 0);
+
+    if (result != 0) {
+        if (result == 1) {
+            lbl_8053AAF8->unk_0xFF = 1;
+            fn_803C24BC(self);
+            lbl_8050EC80.unk_0x08 = lbl_8051C1A0.unk_0x1FF8;
+        } else if (result == 2) {
+            self->unk_0x112 = self->unk_0x110;
+            self->unk_0x110 = 1;
+        }
+    }
+}

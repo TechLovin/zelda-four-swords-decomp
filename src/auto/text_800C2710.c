@@ -1577,6 +1577,10 @@ u32 fn_800DF208(void) {
     return 'CLAB';
 }
 
+struct J3DGXColor* fn_800DF26C(J3DColorBlockAmbientOn* block, u32 idx) {
+    return &block->mAmbColor[idx];
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }

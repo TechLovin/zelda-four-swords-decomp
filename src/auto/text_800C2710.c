@@ -24,7 +24,7 @@ typedef struct GXColor {
 
 struct J3DGXColor : public GXColor {
     J3DGXColor() {}
-    J3DGXColor(const GXColor& color) : GXColor(color) {}
+    J3DGXColor(GXColor color) : GXColor(color) {}
 };
 #pragma cplusplus reset
 

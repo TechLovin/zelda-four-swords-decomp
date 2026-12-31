@@ -234,7 +234,7 @@ extern "C" JAISoundHandle* fn_8003F290(JAUSoundObject* self, JAISoundID id, u8 i
 extern "C" void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount) {
     JAISoundHandle* handle = fn_80026060(self, id);
     if (handle != 0) {
-        fn_800256C8(handle->mSound, fadeCount);
+        (*handle)->stop(fadeCount);
     }
 }
 #pragma use_lmw_stmw on
@@ -242,12 +242,12 @@ extern "C" void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount) 
 extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
     u32 lowestPriority = 0xFFFF;
     JAISoundHandle* lowestHandle = 0;
-    JAISoundInfo* soundInfo = lbl_8053A294;
+    JAISoundInfo* soundInfo = JAISoundInfo::getInstance();
 
     for (s32 i = 0; i < self->getNumHandles(); i++) {
         if (!(self->unk_0x10 & (1 << i))) {
             JAISoundHandle* handle = self->getHandle(i);
-            u32 priority = soundInfo->getPriority(handle->mSound->mSoundID);
+            u32 priority = soundInfo->getPriority((*handle)->mSoundID);
             if (priority < lowestPriority) {
                 lowestPriority = priority;
                 lowestHandle = handle;

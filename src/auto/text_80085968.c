@@ -44,6 +44,7 @@ extern u8 lbl_804989D0[];
 extern u8 lbl_80499018[]; /* JSUIosBase's vtable */
 extern u8 lbl_80499028[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */
+extern u8 lbl_80499068[]; /* JSUMemoryInputStream's vtable */
 extern u8 lbl_80499090[]; /* JSUFileInputStream's vtable */
 
 typedef enum JSUStreamSeekFrom {
@@ -228,21 +229,18 @@ void fn_80085CB8(JKRUnitHeap* self) {
     }
 }
 
-s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
-    u32 wordCount;
-    u32 used;
-    u32* word;
-    s32 i;
-    s32 bit;
-
+#pragma cplusplus on
+extern "C" s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
     if (direction >= 0) {
-        word = self->mBitmap;
-        wordCount = (self->mUnitCount + 31) / 32;
-        for (i = 0; i < wordCount; i++, word++) {
-            used = *word;
+        u32 wordCount = (self->mUnitCount + 31) / 32;
+        u32* word = (u32*)self->mBitmap;
+
+        for (u32 i = 0; i < wordCount; i++, word++) {
+            u32 used = *word;
+
             /* only skips the word when its first 16 units are free: 0xFFFFFFFF was probably meant */
             if (used != 0xFFFF) {
-                for (bit = 0; bit < 32; bit++) {
+                for (s32 bit = 0; bit < 32; bit++) {
                     if ((used & (0x80000000 >> bit)) == 0) {
                         return bit + i * 32;
                     }
@@ -250,13 +248,14 @@ s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
             }
         }
     } else {
-        u32* bitmap = self->mBitmap;
+        u32 wordCount = (self->mUnitCount + 31) / 32;
+        u32* word = (u32*)self->mBitmap + wordCount - 1;
 
-        word = bitmap + (self->mUnitCount + 31) / 32 - 1;
-        for (i = (self->mUnitCount + 31) / 32 - 1; i >= 0; i--, word--) {
-            used = *word;
+        for (s32 i = wordCount - 1; i >= 0; i--, word--) {
+            u32 used = *word;
+
             if (used != 0xFFFF) {
-                for (bit = 31; bit >= 0; bit--) {
+                for (s32 bit = 31; bit >= 0; bit--) {
                     if ((used & (0x80000000 >> bit)) == 0) {
                         return bit + i * 32;
                     }
@@ -266,7 +265,7 @@ s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
     }
     return -1;
 }
-
+#pragma cplusplus reset
 s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {
     if (count == 1) {
         return fn_80085F0C(self, direction);

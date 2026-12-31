@@ -32,3 +32,17 @@ static inline UnkPlayer* getPlayer(s32 index) {
     return lbl_8053AC90->unk_0x4[index];
 }
 
+void fn_8023F2BC(void) {
+    s32 i;
+
+    for (i = 3; i >= 0; i--) {
+        if (!isPlayerBitSet(i)) {
+            fn_80264998(getPlayer(i));
+        }
+    }
+    for (i = 3; i >= 0; i--) {
+        if (isPlayerBitSet(i)) {
+            fn_80264998(getPlayer(i));
+        }
+    }
+}

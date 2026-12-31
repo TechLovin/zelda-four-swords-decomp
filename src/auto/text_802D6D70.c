@@ -59,6 +59,12 @@ void fn_802D782C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131DE = value;
 }
 
+void fn_802D7844(void* self, u8 value, s32 index) {
+    if (index >= 0 && index < 4) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131D8[index] = value;
+    }
+}
+
 void fn_802D790C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x171 = value;
 }

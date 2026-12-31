@@ -145,6 +145,20 @@ typedef struct J3DColorBlockLightOn {
 } J3DColorBlockLightOn;
 #pragma cplusplus reset
 
+typedef struct J3DColorChan {
+    /* 0x0 */ u16 mColorChanID;
+} J3DColorChan;
+
+typedef struct J3DColorBlockLightOff {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ struct J3DGXColor mMatColor[2];
+    /* 0x0C */ u8 mColorChanNum;
+    /* 0x0E */ J3DColorChan mColorChan[4];
+    /* 0x16 */ u8 mCullMode;
+    /* 0x18 */ u32 mMatColorOffset;
+    /* 0x1C */ u32 mColorChanOffset;
+} J3DColorBlockLightOff;
+
 typedef struct J3DTexCoord {
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;

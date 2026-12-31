@@ -1616,6 +1616,27 @@ extern "C" void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, cons
     anm->base.mRotData = fn_800A6514(data, data->mRotOffset);
     anm->base.mTransData = fn_800A652C(data, data->mTransOffset);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3DAnmColorKeyData* __restrict data) {
+    anm->base.base.mFrameMax = data->mFrameMax;
+    anm->base.base.mAttribute = data->mAttribute;
+    anm->base.base.mFrame = 0.0f;
+    anm->base.mUpdateMaterialNum = data->mUpdateMaterialNum;
+    anm->base.unk_0x0C = data->unk_0x10;
+    anm->base.unk_0x0E = data->unk_0x12;
+    anm->base.unk_0x10 = data->unk_0x14;
+    anm->base.unk_0x12 = data->unk_0x16;
+    anm->mAnmTable = fn_800A649C(data, data->mTableOffset);
+    anm->mColorR = fn_800A6514(data, data->mROffset);
+    anm->mColorG = fn_800A6514(data, data->mGOffset);
+    anm->mColorB = fn_800A6514(data, data->mBOffset);
+    anm->mColorA = fn_800A6514(data, data->mAOffset);
+    anm->base.mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1797,6 +1818,20 @@ void fn_800D8414(J3DTevBlock2* self) {
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
     for (i = 0; i < 2; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
+void fn_800D8720(J3DTevBlock4* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTexNoOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 4; i++) {
         if (self->mTexNo[i] != 0xFFFF) {
             fn_800C179C(i, &self->mTexNo[i]);
         }

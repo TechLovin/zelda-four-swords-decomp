@@ -138,14 +138,21 @@ extern const char lbl_8054106C[2];
 extern const char lbl_805410DC[2];
 extern const char lbl_80541128[4];
 
+BOOL fn_802D72BC(void* self, s32 index) {
+    if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_802D7310(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
-    s32 bit = index % 32;
     s32 word = index / 32;
+    s32 bit = index % 32;
 
     if (set) {
         self->unk_0x12FE8[word] |= 1 << bit;
     } else {
-        self->unk_0x12FE8[word] &= (1 << bit) ^ -1;
+        self->unk_0x12FE8[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -157,13 +164,13 @@ BOOL fn_802D7384(UnkStruct_8053AAF8_04_0C* self, s32 index) {
 }
 
 void fn_802D73CC(UnkStruct_8053AAF8_04_0C* self, s32 index, u8 set) {
-    s32 bit = index % 32;
     s32 word = index / 32;
+    s32 bit = index % 32;
 
     if (set) {
         self->unk_0x12F68[word] |= 1 << bit;
     } else {
-        self->unk_0x12F68[word] &= (1 << bit) ^ -1;
+        self->unk_0x12F68[word] &= (1 << bit) ^ 0xFFFFFFFFLL;
     }
 }
 

@@ -11,17 +11,10 @@ typedef struct UnkActor_8012285C {
 
 s32 fn_8022EA0C(s32 index);
 
-static inline s32 getLeaderIndex(s32 index) {
-    if (index < 0 || index >= 4) {
-        return -1;
-    }
-    return fn_8022EA0C(index);
-}
-
 s32 fn_8012285C(UnkActor_8012285C* self) {
     s32 index = self->unk_0x344;
 
-    if (!isValidPlayerIndex(index)) {
+    if (index < 0 || index >= 4) {
         return -1;
     }
     return fn_8022EA0C(index);

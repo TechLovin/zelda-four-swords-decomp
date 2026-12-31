@@ -6,3 +6,6 @@ typedef struct UnkStruct_8021D794 {
     /* 0x248 */ s32 unk_0x248;
 } UnkStruct_8021D794;
 
+BOOL fn_8021D794(UnkStruct_8021D794* self) {
+    return self->unk_0x248 == 5;
+}

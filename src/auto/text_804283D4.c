@@ -629,14 +629,16 @@ void* fn_8042E624(void* param) {
     return fn_8042A970(lbl_8053AE80, param);
 }
 
-void fn_8042AB70(void* self, s32 arg1);
-void fn_8042E64C(s32 arg0) {
-    fn_8042AB70(lbl_8053AE80, arg0);
+void fn_8042AB70(THPVideoDecode* self, THPReadBuffer* readBuffer);
+/* VideoDecode */
+void fn_8042E64C(THPReadBuffer* readBuffer) {
+    fn_8042AB70(lbl_8053AE80, readBuffer);
 }
 
-void fn_8042AFFC(void* arg0);
-void fn_8042E674(void) {
-    fn_8042AFFC(lbl_8053AE7C);
+OSMessage fn_8042AFFC(MovieOpenThread* self);
+/* PopReadedBuffer2 */
+THPReadBuffer* fn_8042E674(void) {
+    return fn_8042AFFC(lbl_8053AE7C);
 }
 
 void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet);

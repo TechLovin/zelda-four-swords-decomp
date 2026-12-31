@@ -5392,6 +5392,11 @@ J3DIndTevStage* fn_800DEC78(J3DTevBlockPatched* block, u32 idx) {
 extern "C" void fn_800DEC8C(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColorS10* __restrict color) {
     block->mTevColor[idx] = *color;
 }
+
+extern "C" void fn_800DECB8(J3DTevBlockPatched* __restrict block, u32 idx, const J3DGXColorS10* __restrict color) {
+    block->mTevColor[idx] = *color;
+}
+
 #pragma cplusplus reset
 
 struct J3DGXColorS10* fn_800DECE4(J3DTevBlockPatched* block, u32 idx) {

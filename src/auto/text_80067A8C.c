@@ -199,6 +199,10 @@ void __kill_critical_regions(void) {
 
 }
 
+s32 fn_8006A36C(s32 c) {
+    return c == -1 ? -1 : lbl_80497DF0[(u8)c];
+}
+
 #pragma auto_inline off
 f64 fn_8007023C(f64 x) {
     f64 y[2];

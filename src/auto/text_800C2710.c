@@ -1588,6 +1588,8 @@ typedef struct UnkStruct_800D06E8 {
 #pragma cplusplus on
 typedef struct J3DJoint {
     struct J3DMaterial* getMesh() { return mMesh; }
+    /* The upper four bits of mKind */
+    void setMtxType(u8 type) { mKind = (mKind & ~0xF0) | (type << 4); }
 
     /* 0x00 */ void* mCallBackUserData;
     /* 0x04 */ void* mCallBack;
@@ -2194,10 +2196,12 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" void fn_800C2CF0(J3DModel* self) {
+    u16 i;
+
     lbl_80536C50.setModel(self);
 
     u16 materialNum = self->getModelData()->getMaterialNum();
-    for (u16 i = 0; i < materialNum; i++) {
+    for (i = 0; i < materialNum; i++) {
         lbl_80536C50.setMatPacket(self->getMatPacket(i));
 
         J3DMaterial* material = self->getModelData()->getMaterialNodePointer(i);
@@ -2205,7 +2209,7 @@ extern "C" void fn_800C2CF0(J3DModel* self) {
     }
 
     u16 shapeNum = self->getModelData()->getShapeNum();
-    for (u16 i = 0; i < shapeNum; i++) {
+    for (i = 0; i < shapeNum; i++) {
         J3DShapePacket* shapePacket = self->getShapePacket(i);
         J3DTexGenBlock* texGenBlock = self->getModelData()->getShapeNodePointer(i)->getMaterial()->getTexGenBlock();
 

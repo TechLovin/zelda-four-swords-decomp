@@ -14,3 +14,7 @@ typedef struct UnkStruct_802709C8 {
 extern void* lbl_8053AC98;
 
 void fn_802A20F0(void* self, f32* pos, void* arg2, s32 arg3, s32 arg4, s32 arg5);
+
+void fn_802709C8(UnkStruct_802709C8* self) {
+    fn_802A20F0(lbl_8053AC98, self->unk_0x30C, self->unk_0x4, self->unk_0x3B4, 0, 1);
+}

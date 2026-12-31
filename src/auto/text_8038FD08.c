@@ -33,3 +33,32 @@ extern const f32 lbl_80543158; /* 0.0f */
 extern const f32 lbl_80543164; /* 16.0f */
 
 u8 fn_80138AB0(void);
+
+void fn_8038FD08(UnkActor* self) {
+    self->mLeft = lbl_80543158;
+    self->mTop = lbl_80543158;
+    self->mRight = lbl_80543164;
+    self->mBottom = lbl_80543164;
+    self->unk_0x3C = lbl_80543158;
+    self->unk_0x40 = lbl_80543158;
+    self->unk_0x44 = lbl_80543158;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = -1;
+    if (lbl_8053AAF8->unk_0x7E == 1) {
+        if (self->mParams & 0x80000000) {
+            self->unk_0x11C = 0;
+        } else if (fn_80138AB0() == 1 && (self->mParams & 0x20000000)) {
+            self->unk_0x11C = 0;
+        } else if (self->mParams & 0x10000000) {
+            self->unk_0x11C = 0;
+        }
+    } else {
+        if (self->mParams & 0x40000000) {
+            self->unk_0x11C = 0;
+        } else if (fn_80138AB0() == 1 && (self->mParams & 0x20000000)) {
+            self->unk_0x11C = 0;
+        } else if (self->mParams & 0x10000000) {
+            self->unk_0x11C = 0;
+        }
+    }
+}

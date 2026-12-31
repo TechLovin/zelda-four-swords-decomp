@@ -3765,6 +3765,13 @@ void fn_800D3DB4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 0;
 }
 
+void fn_800D3DC0(J3DPEBlockFogOff* self) {
+    self->mAlphaComp.mID = 0xFFFF;
+    self->mZMode.mZModeID = 0xFFFF;
+    self->mZCompLoc = 0xFF;
+    self->mDither = 1;
+}
+
 s32 fn_800D3E10(void) {
     return 0x22;
 }

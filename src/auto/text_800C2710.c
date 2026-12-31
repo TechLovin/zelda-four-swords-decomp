@@ -209,3 +209,7 @@ void fn_800DDFAC(void) {
 
 }
 
+void fn_800DE3EC(void) {
+
+}
+

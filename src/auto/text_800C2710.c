@@ -1128,11 +1128,39 @@ typedef struct J3DVertexBuffer {
     /* 0x30 */ void* mCurrentVtxNrm;
 } J3DVertexBuffer; /* the rest isn't known yet */
 
+typedef f32 Mtx33[3][3];
+
+typedef struct J3DMtxBuffer {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ Mtx** mpDrawMtxArr[2];
+    /* 0x1C */ Mtx33** mpNrmMtxArr[2];
+    /* 0x24 */ Mtx33*** mpBumpMtxArr[2];
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ u32 mCurrentViewNo;
+} J3DMtxBuffer; /* size = 0x34 */
+
+typedef struct J3DShapePacket {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x2C */ J3DMtxBuffer* mpMtxBuffer;
+    /* 0x30 */ Mtx* mpBaseMtxPtr;
+    /* 0x34 */ u8 unk_0x34[0x8];
+} J3DShapePacket; /* size = 0x3C */
+
 typedef struct J3DModel {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x84];
+    /* 0x04 */ J3DModelData* mModelData;
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u8 unk_0x0C[0x48];
+    /* 0x54 */ Mtx mInternalView;
+    /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
+    /* 0xBC */ u8 unk_0xBC[0x8];
+    /* 0xC4 */ J3DShapePacket* mShapePacket;
 } J3DModel; /* the rest isn't known yet */
+
+void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
+/* J3DShape::calcNBTScale */
+void fn_800BCDEC(struct J3DShape* self, const f32* scale, Mtx33* nrmMtx, Mtx33* bumpMtx);
 
 extern void* lbl_8049A8B8[]; /* J3DModel vtable */
 
@@ -2096,7 +2124,7 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     fn_800468C4(mtx, lbl_80536DF4);
 }
 
-extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* __restrict block) {
+extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block) {
     self->mJointInitData = fn_800CE424(block, block->mJointInitDataOffset);
     self->mIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
     return self;

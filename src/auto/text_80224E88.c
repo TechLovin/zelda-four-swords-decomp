@@ -134,10 +134,25 @@ struct UnkScene {
 static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
     UnkLayerBox rect = self->getLayerBox(layer);
 
-    if (!rect.contains(pos)) {
+    bool inside = pos.x >= rect.min.x && pos.y >= rect.min.y && pos.x < rect.max.x && pos.y < rect.max.y;
+    if (!inside) {
         return 0xF;
     }
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
+
+    int x = pos.x - rect.min.x;
+    int y = pos.y - rect.min.y;
+    if (x < 0) {
+        x = 0;
+    } else if (x >= 0x200) {
+        x = 0x1FF;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y >= 0x200) {
+        y = 0x1FF;
+    }
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer,
+                       ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
 }
 
 static inline s32 isInTable(const u16* table, u16 tile) {

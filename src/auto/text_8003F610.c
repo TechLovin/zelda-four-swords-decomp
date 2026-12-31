@@ -832,6 +832,30 @@ u32 fn_80048CA8(u32 error) {
     }
 }
 
+extern volatile u32 ResumeFromHere_8053A530;
+extern void stateBusy_80049C44(DVDCommandBlock* block);
+
+static inline BOOL CheckCancel(u32 resume) {
+    DVDCommandBlock* finished;
+
+    if (lbl_8053A528) {
+        ResumeFromHere_8053A530 = resume;
+        lbl_8053A528 = FALSE;
+        finished = executing_8053A508;
+        executing_8053A508 = &DummyCommandBlock_804B5920;
+        finished->state = 10;
+        if (finished->callback) {
+            (*finished->callback)(-3, finished);
+        }
+        if (lbl_8053A52C) {
+            (lbl_8053A52C)(0, finished);
+        }
+        stateReady();
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void fn_80049270(void) {
     // CurrDiskID directly follows BB2
     DVDDiskID* currDiskID = (DVDDiskID*)(&BB2_804B58E0 + 1);
@@ -914,6 +938,57 @@ static inline DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
 
 s32 fn_8004AE90(void) {
     return 0x80000000;
+}
+
+BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock* block) {
+    BOOL enabled = OSDisableInterrupts();
+    DVDQueue* q = &WaitingQueue_804B5978[prio];
+
+    q->prev->next = (DVDQueue*)block;
+    block->prev = (DVDCommandBlock*)q->prev;
+    block->next = (DVDCommandBlock*)q;
+    q->prev = (DVDQueue*)block;
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+DVDCommandBlock* __DVDPopWaitingQueue(void) {
+    u32 i;
+    BOOL enabled;
+    DVDQueue* q;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < 4; i++) {
+        q = &WaitingQueue_804B5978[i];
+        if (q->next != q) {
+            OSRestoreInterrupts(enabled);
+            return PopWaitingQueuePrio(i);
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+    return NULL;
+}
+
+BOOL __DVDCheckWaitingQueue(void) {
+    u32 i;
+    BOOL enabled;
+    DVDQueue* q;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < 4; i++) {
+        q = &WaitingQueue_804B5978[i];
+        if (q->next != q) {
+            OSRestoreInterrupts(enabled);
+            return TRUE;
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+    return FALSE;
 }
 
 BOOL fn_8004B27C(DVDCommandBlock* block) {

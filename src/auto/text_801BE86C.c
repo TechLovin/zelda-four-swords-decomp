@@ -1,3 +1,85 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec2f {
+    f32 x;
+    f32 y;
+} Vec2f;
+
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+typedef struct SinCosEntry {
+    f32 sin;
+    f32 cos;
+} SinCosEntry;
+
+typedef struct UnkActor_801BE86C {
+    /* 0x000 */ u8 unk_0x0[0x4];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x8[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x18[0x24];
+    /* 0x03C */ Vec3f mVelocity;
+    /* 0x048 */ u8 unk_0x48[0x4C];
+    /* 0x094 */ s16 unk_0x94;
+    /* 0x096 */ u8 unk_0x96[0x102];
+    /* 0x198 */ s32 unk_0x198;
+    /* 0x19C */ u8 unk_0x19C[0x10C];
+    /* 0x2A8 */ s16 mAngle;
+} UnkActor_801BE86C;
+
+extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+extern f32 lbl_80539D44[];         /* __float_epsilon */
+extern const f32 lbl_8053ECA4;
+extern const f32 lbl_8053ECA8;
+extern const f32 lbl_8053ECAC;
+extern const f32 lbl_8053ECD8; /* 32.0f */
+extern const f32 lbl_8053ECDC; /* 0.0f */
+extern const f32 lbl_8053ECE0; /* 0.5f */
+extern const f32 lbl_8053ECE4; /* 3.0f */
+extern const f32 lbl_8053ECE8; /* speed */
+
+void* fn_801F856C(void); /* actor manager */
+void* fn_801F666C(void* manager, s32 id);
+s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+
+static inline f32 getSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 getCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline f32 invSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_8053ECDC) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    x = lbl_8053ECE0 * guess * (lbl_8053ECE4 - x * (guess * guess));
+    return x;
+}
+
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
+static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}

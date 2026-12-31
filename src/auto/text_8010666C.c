@@ -50,3 +50,22 @@ extern const f32 lbl_8053C290;
 void fn_801F5938(UnkActor_8010666C* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8010666C(UnkActor_8010666C* self) {
+    fn_801F5938(self);
+    self->unk_0x230 = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80539EC8);
+    self->unk_0x234 = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80463FC4);
+    self->unk_0x29C = self->unk_0x090 & 0xF;
+    self->unk_0x2A0 = (self->unk_0x090 >> 4) & 0xF;
+    self->unk_0x060 = lbl_8053C284;
+    self->unk_0x064 = lbl_8053C284;
+    self->unk_0x068 = lbl_8053C288;
+    self->unk_0x06C = lbl_8053C288;
+    self->unk_0x060 = lbl_8053C28C;
+    self->unk_0x064 = lbl_8053C28C;
+    self->unk_0x068 = lbl_8053C290;
+    self->unk_0x06C = lbl_8053C290;
+    self->unk_0x0B8 = 1;
+}
+#pragma cplusplus reset

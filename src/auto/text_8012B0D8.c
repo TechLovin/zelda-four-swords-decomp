@@ -72,12 +72,20 @@ struct TVec3f {
         *(__vec2x32float__*)this = xy;
     }
 
+    TVec3f() {}
+    TVec3f& set(const TVec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
+        z = other.z;
+        *(__vec2x32float__*)this = xy;
+        return *this;
+    }
+
     f32 x;
     f32 y;
     f32 z;
 };
 
-extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);
+extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, const TVec3f& pos, s32 arg4);
 
 extern "C" void fn_8012B0D8(UnkStruct_8012B0D8* self) {
     u8 done = fn_8012A5EC(self);

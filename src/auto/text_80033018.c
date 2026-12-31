@@ -49,6 +49,14 @@ void fn_80033018(JASRegisterParam* param) {
     }
 }
 
+void fn_80033058(JASRegisterParam* param) {
+    u32 i;
+
+    for (i = 0; i < REGISTER_PARAM_MAX; i++) {
+        param->mRegisters[i] = 0;
+    }
+}
+
 JASSeqCtrl* fn_800332D0(JASSeqCtrl* ctrl) {
     fn_80035F4C(&ctrl->mReader);
     ctrl->mParser = &lbl_8053A380;

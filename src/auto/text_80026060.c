@@ -37,7 +37,6 @@ struct JAISound {
 struct JAISoundHandle {
     bool isSoundAttached() const { return mSound != 0; }
     JAISound* operator->() const { return mSound; }
-    bool hasSoundID(u32 id) const { return mSound != 0 && mSound->getID() == id; }
 
     /* 0x0 */ JAISound* mSound;
 }; // size 0x4

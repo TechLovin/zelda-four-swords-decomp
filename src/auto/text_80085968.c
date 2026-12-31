@@ -2008,10 +2008,10 @@ void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
 /* fn_8008C944 (JUTException) calls this from another file in the original: drop auto_inline after a split. */
 #pragma auto_inline off
 extern "C" void fn_80088E64(JUTConsoleManager* self, JUTConsole* console) {
-    if (self->mDirectConsole != 0) {
+    if (self->mDirectConsole != NULL) {
         fn_80088BE4(self, self->mDirectConsole);
     }
-    if (console != 0) {
+    if (console != NULL) {
         fn_80088C54(self, console);
     }
     self->mDirectConsole = console;

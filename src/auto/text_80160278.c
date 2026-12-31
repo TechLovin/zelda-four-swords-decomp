@@ -17,3 +17,15 @@ extern u8 lbl_804A03A8[]; /* vtable */
 
 void dtor_80084580(void* ptr);                   /* operator delete */
 void dtor_80092364(JUTTexture* self, s16 flag); /* JUTTexture::~JUTTexture */
+
+UnkStruct_80160278* fn_80160278(UnkStruct_80160278* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804A03A8;
+        dtor_80092364(self->unk_0x294, 1);
+        dtor_80092364(self->unk_0x290, 1);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

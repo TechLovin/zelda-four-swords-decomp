@@ -4718,6 +4718,15 @@ void fn_800DDDD0(J3DTevBlock16* __restrict block, u32 idx, const J3DTevStage* __
     block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
 }
 
+void fn_800DDE0C(J3DTevBlock16* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
+    block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
+    block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;
+    block->mTevStage[idx].mTevColorCD = stage->mTevColorCD;
+    block->mTevStage[idx].mTevAlphaOp = stage->mTevAlphaOp;
+    block->mTevStage[idx].mTevAlphaAB = stage->mTevAlphaAB;
+    block->mTevStage[idx].mTevSwapModeInfo = stage->mTevSwapModeInfo;
+}
+
 void fn_800DDE5C(J3DTevBlock16* __restrict block, u32 idx, const J3DTevSwapModeInfo* __restrict info) {
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~0xC) | (info->mTexSel << 2);
     block->mTevStage[idx].mTevSwapModeInfo = (block->mTevStage[idx].mTevSwapModeInfo & ~3) | info->mRasSel;

@@ -41,3 +41,10 @@ void fn_80043644(OSMutex* mutex); // OSUnlockMutex
 BOOL fn_8004377C(OSMutex* mutex); // OSTryLockMutex
 void fn_8004392C(OSCond* cond);   // OSSignalCond
 
+void fn_803B9B8C(UnkStruct_8051C1A0* self) {
+    if (fn_8004377C(&self->mMutex)) {
+        self->mCommand = 1;
+        fn_80043644(&self->mMutex);
+        fn_8004392C(&self->mCond);
+    }
+}

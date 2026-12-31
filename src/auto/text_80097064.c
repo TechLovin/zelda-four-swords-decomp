@@ -302,6 +302,19 @@ J2DTextBox* fn_8009DFA0(J2DTextBox* self) {
     return self;
 }
 
+J2DTextBox* fn_8009E018(J2DTextBox* self, const char* fontName, const char* string, s16 length) {
+    fn_800948E0(self);
+    self->vtable = lbl_80499888;
+    self->mFont = NULL;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = NULL;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+    fn_8009E6DC(self, fn_8009DB08(fontName), string, length, 2, 2);
+    return self;
+}
+
 void fn_8009E5B0(void) {
 
 }
@@ -436,12 +449,7 @@ public:
 };
 
 extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
-    TBox2 box;
-    TVec2 pos(x, y);
-
-    box.i = pos;
-    box.f.set(x + width, y + height);
-    self->draw(box);
+    self->draw(TBox2(TVec2(x, y), x + width, y + height));
 }
 #pragma cplusplus reset
 

@@ -1502,6 +1502,14 @@ void* fn_800CEC84(const void* base, u32 offset);
 u8* fn_800CEC9C(const void* base, u32 offset);
 void* fn_800CECB4(const void* base, u32 offset);
 
+J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlock* block); /* J3DShapeFactory::J3DShapeFactory */
+struct J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, void* vtxDescList); /* J3DShapeFactory::create */
+void fn_800CEA1C(J3DShapeFactory* self, u32 count); /* J3DShapeFactory::allocVcdVatCmdBuffer */
+
+static inline void* J3DShapeFactory_getVtxDescList(const J3DShapeFactory* self, u16 shapeNo) {
+    return (u8*)self->mpVtxDescList + self->mpShapeInitData[self->mpIndexTable[shapeNo]].mVtxDescListIndex;
+}
+
 /* J3DShapeFactory::calcSizeShapeMtx */
 s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo);
 J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize); /* J3DShapeDraw::J3DShapeDraw */
@@ -2898,7 +2906,7 @@ extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
     fn_800932D4(mtx, lbl_80536DF4, scale->x, scale->y, scale->z);
 }
 
-extern "C" void fn_800C86E8(const J3DTransformInfo* info) {
+extern "C" void fn_800C86E8(const J3DTransformInfo* __restrict info) {
     J3DJoint* joint = lbl_8053A9EC;
     J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
     u16 jntNo = joint->mJntNo;

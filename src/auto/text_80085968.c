@@ -102,6 +102,13 @@ void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete) {
     return self;
 }
 
+JSUPtrList* fn_80086EA4(JSUPtrList* self, u8 shouldInitiate) {
+    if (shouldInitiate) {
+        fn_80086F44(self);
+    }
+    return self;
+}
+
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete) {
     if (self != NULL) {
         JSUPtrLink* link = self->mHead;

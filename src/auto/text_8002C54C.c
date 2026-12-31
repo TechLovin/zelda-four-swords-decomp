@@ -322,6 +322,21 @@ void fn_8002CE70(void) {
     DCInvalidateRange(lbl_8053A330, DSP_CHANNEL_MAX * sizeof(JASDspTChannel));
 }
 
+void fn_8002CE98(void) {
+    u8 i;
+
+    lbl_8053A330 = fn_80084514(DSP_CHANNEL_MAX * sizeof(JASDspTChannel), lbl_8053A2C0, 0x20);
+    lbl_8053A334 = fn_80084514(DSP_FXLINE_MAX * sizeof(JASDspFxBuf), lbl_8053A2C0, 0x20);
+    fn_80027B18(lbl_8053A330, DSP_CHANNEL_MAX * sizeof(JASDspTChannel));
+    fn_80027B18(lbl_8053A334, DSP_FXLINE_MAX * sizeof(JASDspFxBuf));
+    for (i = 0; i < DSP_FXLINE_MAX; i++) {
+        fn_8002CF5C(i, NULL, NULL);
+    }
+    fn_80039C00(DSP_CHANNEL_MAX, (u32)lbl_8053A330, (u32)lbl_8045CB80, (u32)lbl_8045CB40, (u32)lbl_8053A334);
+    DCFlushRange(lbl_8053A330, DSP_CHANNEL_MAX * sizeof(JASDspTChannel));
+    DCFlushRange(lbl_8053A334, DSP_FXLINE_MAX * sizeof(JASDspFxBuf));
+}
+
 void fn_8002D1A4(JASDspTChannel* self) {
     self->mIsActive = 0;
 }

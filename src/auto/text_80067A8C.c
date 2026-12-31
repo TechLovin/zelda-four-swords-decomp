@@ -131,7 +131,7 @@ struct TNodeLinkList {
 
 /* JGadget::TLinkList<JMessage::TResource, 0> */
 struct TResourceLinkList : public TNodeLinkList {
-    struct iterator : public std_iterator<TResource>, public TNodeLinkList::iterator {
+    struct iterator : public TNodeLinkList::iterator {
         explicit iterator(TNodeLinkList::iterator iter) : TNodeLinkList::iterator(iter) {}
 
         iterator& operator++() {
@@ -1761,6 +1761,25 @@ s32 fn_8007577C(s32 chan, u8* status) {
 BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
+}
+
+s32 fn_80076854(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 length, u8* status) {
+    s32 ret = fn_80075990(chan, paletteColor, paletteSpeed, programp, length, status, fn_80076C60);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return fn_80076C94(chan);
+}
+
+void fn_8007689C(s32 chan) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->ret != 0) {
+        return;
+    }
+    memcpy(gba->ptr, gba->input, 4);
+    gba->status[0] = gba->input[4] & 0x3A;
 }
 
 s32 fn_800768FC(s32 chan, u8* dst, u8* status, GBACallback callback) {

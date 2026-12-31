@@ -74,3 +74,44 @@ static inline void UnkActor_setState(UnkActor_80210014* self, s32 state) {
     self->mStateTimer = 0;
     self->mState = state;
 }
+
+void fn_80210014(UnkActor_80210014* self) {
+    Vec3f pos;
+    s32 flag;
+
+    switch (self->mState) {
+    case 0:
+        if (self->mStateTimer >= 60) {
+            UnkActor_setState(self, 1);
+        }
+        break;
+    case 1:
+        if (lbl_8053FAA8 != self->mScale.x) {
+            fn_801CD950(&self->mScale.x, lbl_8053FAA8, lbl_8053FAAC);
+            self->mScale.y = self->mScale.x;
+            self->mScale.z = self->mScale.x;
+            fn_80210990(self, self->mDirection, &self->unk_0x60);
+            UnkBox_copy(&self->unk_0x70, &self->unk_0x60);
+        } else {
+            UnkActor_setState(self, 2);
+        }
+        break;
+    case 2:
+        if (fn_80210A6C(self)) {
+            fn_80341CB0(self->mLayer, &self->mPos);
+            flag = self->mFlagIndex;
+            if (flag != 0) {
+                fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
+            }
+            fn_801F3668(self);
+        }
+        break;
+    }
+
+    if (self->unk_0x11C != 0) {
+        Vec3f_set(&pos, self->mPos.x + self->mScale.x * fn_80210B34(self->mDirection),
+                  self->mPos.y + self->mScale.y * fn_80210AF8(self->mDirection), lbl_8053FAA4);
+        fn_8013CB44(self->mEffect, &pos, 0, 2, 1);
+        fn_801F0E34(self, 0x50026, 0);
+    }
+}

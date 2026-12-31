@@ -49,6 +49,8 @@ static inline BOOL isFlagSet(s32 flag) {
 
 #pragma exceptions on
 void fn_802B11D0(UnkStruct_802B11D0* self) {
+    s32 flag;
+
     self->mType = self->mParams & 0x7F;
     self->mFlag = self->mParams >> 27;
     self->unk_0x24C = 0;
@@ -62,7 +64,8 @@ void fn_802B11D0(UnkStruct_802B11D0* self) {
     self->unk_0x230 = NULL;
     self->unk_0x234 = NULL;
 
-    if (self->mFlag == 0 || fn_802D800C(fn_802D6A9C(), self->mFlag)) {
+    flag = self->mFlag;
+    if (flag == 0 || fn_802D800C(fn_802D6A9C(), flag)) {
         self->unk_0x248 = 1;
         if (self->mType == 0 || self->mType == 2 || self->mType == 4) {
             self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0xBD, 0, 0, NULL, NULL, 1, lbl_805409BC);

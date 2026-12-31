@@ -1099,7 +1099,54 @@ typedef struct J3DAnmVtxColorData {
     /* 0x3C */ u32 mAOffset;
 } J3DAnmVtxColorData; /* size = 0x40 */
 
+typedef struct J3DAnmTevRegKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mCRegUpdateMaterialNum;
+    /* 0x0E */ u16 mKRegUpdateMaterialNum;
+    /* 0x10 */ u16 mCRegDataCountR;
+    /* 0x12 */ u16 mCRegDataCountG;
+    /* 0x14 */ u16 mCRegDataCountB;
+    /* 0x16 */ u16 mCRegDataCountA;
+    /* 0x18 */ u16 mKRegDataCountR;
+    /* 0x1A */ u16 mKRegDataCountG;
+    /* 0x1C */ u16 mKRegDataCountB;
+    /* 0x1E */ u16 mKRegDataCountA;
+    /* 0x20 */ u32 mCRegTableOffset;
+    /* 0x24 */ u32 mKRegTableOffset;
+    /* 0x28 */ u32 mCRegUpdateMaterialIDOffset;
+    /* 0x2C */ u32 mKRegUpdateMaterialIDOffset;
+    /* 0x30 */ u32 mCRegNameTabOffset;
+    /* 0x34 */ u32 mKRegNameTabOffset;
+    /* 0x38 */ u32 mCROffset;
+    /* 0x3C */ u32 mCGOffset;
+    /* 0x40 */ u32 mCBOffset;
+    /* 0x44 */ u32 mCAOffset;
+    /* 0x48 */ u32 mKROffset;
+    /* 0x4C */ u32 mKGOffset;
+    /* 0x50 */ u32 mKBOffset;
+    /* 0x54 */ u32 mKAOffset;
+} J3DAnmTevRegKeyData; /* size = 0x58 */
+
+/* The key animation loaders: each holds the animation it fills */
+typedef struct J3DAnmVtxColorKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmVtxColorKey* mAnm;
+} J3DAnmVtxColorKeyLoader;
+
+typedef struct J3DAnmTevRegKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmTevRegKey* mAnm;
+} J3DAnmTevRegKeyLoader;
+
+void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
+void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
+
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
+J3DAnmKeyTableBase* fn_800D06B8(const void* base, u32 offset);
+void* fn_800A640C(const void* base, u32 offset);
+void* fn_800A6424(const void* base, u32 offset);
 J3DAnmVtxColorIndexData* fn_800A6484(const void* base, u32 offset);
 void* fn_800A646C(const void* base, u32 offset);
 void* fn_800A649C(const void* base, u32 offset);

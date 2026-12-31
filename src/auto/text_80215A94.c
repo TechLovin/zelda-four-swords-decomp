@@ -23,6 +23,10 @@ static inline u8 UnkStruct_80215E18_isSet(const UnkStruct_80215E18* self) {
     return self->unk_0x4 >= 0 ? TRUE : FALSE;
 }
 
+static inline s32 UnkStruct_80215DB8_getCount(const UnkStruct_80215DB8* self) {
+    return self->mCount;
+}
+
 static inline s32 UnkStruct_80215DB8_getNumSet(const UnkStruct_80215DB8* self, s32 count) {
     s32 numSet = 0;
     s32 i;
@@ -39,23 +43,14 @@ s32 fn_80215A94(UnkStruct_80215DB8* self) {
     s32 result = -1;
     s32 total = self->mCount;
 
-    if (total >= 2) {
-        s32 numSet = 0;
+    if (total >= 2 && total - 1 == UnkStruct_80215DB8_getNumSet(self, total)) {
         s32 i;
+        s32 count = self->mCount;
 
-        for (i = 0; i < total; i++) {
-            if (self->mEntries[i].unk_0x4 >= 0) {
-                numSet++;
-            }
-        }
-        if (total - 1 == numSet) {
-            s32 count = self->mCount;
-
-            for (i = 0; i < count; i++) {
-                if (!UnkStruct_80215E18_isSet(&self->mEntries[i]) && fn_801CD2F8(fn_8023DE58(i))) {
-                    result = i;
-                    break;
-                }
+        for (i = 0; i < count; i++) {
+            if (!UnkStruct_80215E18_isSet(&self->mEntries[i]) && fn_801CD2F8(fn_8023DE58(i))) {
+                result = i;
+                break;
             }
         }
     }

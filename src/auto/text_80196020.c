@@ -259,7 +259,7 @@ static inline f32 sqrtf(f32 x) {
 
 static inline s16 atan2s(f32 y, f32 x) {
     f32 angle = fn_80093340(lbl_80534C00, y, x);
-    return angle * (32768.0f / 3.1415927f);
+    return angle * lbl_8053E360;
 }
 
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {

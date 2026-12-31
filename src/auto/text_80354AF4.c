@@ -11,3 +11,10 @@ typedef struct UnkStruct_80354AF4 {
 
 void fn_801F3668(UnkStruct_80354AF4* self);
 
+void fn_80354AF4(UnkStruct_80354AF4* self) {
+    if (self->unk_0x230 >= 50) {
+        fn_801F3668(self);
+    } else {
+        self->unk_0x230++;
+    }
+}

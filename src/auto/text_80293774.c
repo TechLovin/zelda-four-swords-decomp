@@ -45,8 +45,8 @@ static inline void Vec3f_copy(f32* dst, const f32* src) {
     f32 z = src[2];
     __vec2x32float__ xy = *(const __vec2x32float__*)src;
 
-    dst[2] = z;
     *(__vec2x32float__*)dst = xy;
+    dst[2] = z;
 }
 
 void fn_80293774(UnkPlayer* self) {

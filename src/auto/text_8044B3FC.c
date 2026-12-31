@@ -26,3 +26,24 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8044B3FC* fn_8044B3FC(UnkStruct_8044B3FC* self, s16 shouldDelete) {
+    int i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804B1D00;
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        for (i = 0; i < 2; i++) {
+            delete self->unk_0x08[i];
+            self->unk_0x08[i] = 0;
+        }
+        lbl_8053AF28 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

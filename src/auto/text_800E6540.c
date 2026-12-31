@@ -109,6 +109,22 @@ static inline u32 JPABaseShape_getClrLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mClrAnmRndmMask;
 }
 
+static inline u8 JPABaseShape_getTexIdx(const JPABaseShape* self) {
+    return self->mData->mTexIdx;
+}
+
+static inline u8 JPABaseShape_getTexIdxFromTbl(const JPABaseShape* self, u8 idx) {
+    return self->mTexIdxAnimTbl[idx];
+}
+
+static inline s32 JPABaseShape_getTexAnmKeyNum(const JPABaseShape* self) {
+    return self->mData->mTexAnmNum;
+}
+
+static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 random) {
+    return random & self->mData->mTexAnmRndmMask;
+}
+
 void dtor_80084580(void* ptr);
 JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);

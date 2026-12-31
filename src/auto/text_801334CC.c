@@ -78,3 +78,34 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     ((Vec3fPair*)dst)->xy = ((const Vec3fPair*)src)->xy;
     dst->z = src->z;
 }
+
+void fn_801334CC(UnkActor_801334CC* self) {
+    Vec3f pos;
+
+    fn_8010DF98(self);
+    self->unk_0x238 = self->mParams & 1;
+    self->unk_0x248 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x060 = lbl_8053CD28;
+    self->unk_0x064 = lbl_8053CD28;
+    self->unk_0x068 = lbl_8053CD08;
+    self->unk_0x06C = lbl_8053CD08;
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x080 = self->unk_0x060;
+    self->unk_0x084 = self->unk_0x064;
+    self->unk_0x088 = self->unk_0x068;
+    self->unk_0x08C = self->unk_0x06C;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049EB80, 3);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CCF0);
+    self->mPos.z = lbl_8053CD08;
+    self->unk_0x11D = 0;
+    if (self->unk_0x238 == 1) {
+        self->unk_0x11D = 1;
+        Vec3f_copy(&pos, &self->mPos);
+        self->mEffect = fn_8013CC50(self->mLayer, &pos, 0x184, 0, -1, NULL, NULL, 1, lbl_8053CD00);
+        fn_80132454(self, 2);
+    }
+}

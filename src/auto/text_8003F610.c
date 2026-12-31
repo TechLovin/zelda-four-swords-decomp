@@ -418,6 +418,34 @@ extern s32 fn_800705E8(void);                                         // EXI2_Po
 extern s32 fn_800705F0(void* data, u32 size);                         // EXI2_ReadN
 extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_WriteN
 
+// MetroTRK debugger, message handlers
+#define DSMSG_ReplyACK 0x80
+#define NUBEVENT_Shutdown 1
+
+typedef struct TRKBuffer TRKBuffer;
+
+typedef struct CommandReply {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ u8 commandID;
+    /* 0x05 */ u8 unk_0x5[3];
+    /* 0x08 */ u8 replyError;
+    /* 0x09 */ u8 unk_0x9[0x37];
+} CommandReply; // size 0x40
+
+typedef struct TRKEvent {
+    /* 0x00 */ s32 eventType;
+    /* 0x04 */ s32 eventID;
+    /* 0x08 */ s32 msgBufID;
+} TRKEvent; // size 0xC
+
+extern BOOL lbl_804B8090; // IsTRKConnected
+
+extern void* memset(void* dst, int val, u32 n);
+extern void fn_80060CA4(TRKEvent* event, s32 eventType); // TRKConstructEvent
+extern s32 fn_80060CBC(TRKEvent* event);                 // TRKPostEvent
+extern void fn_80065A58(void);                           // __TRK_copy_vectors
+extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
+
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);
 

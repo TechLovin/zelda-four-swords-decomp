@@ -25,8 +25,6 @@ typedef struct UnkStruct_802189AC {
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F7818(void* manager, s32 type, s32 layer, UnkActor_802189AC** actors, s32 arg4);
 
-extern f32 lbl_8053FC54;
-
 static inline f32 square(f32 x) {
     return x * x;
 }

@@ -202,6 +202,13 @@ extern "C" void fn_8002C19C(JASChannel* self) {
     self->mCallback = 0;
     self->mCallbackData = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002C1AC(void) {
+    fn_80042EBC(&lbl_8052E1E8, lbl_8052E298, BANK_DISPOSE_MSG_COUNT);
+    lbl_8053A320 = 0;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

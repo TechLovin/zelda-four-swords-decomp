@@ -34,11 +34,12 @@ s32 fn_801F7884(UnkManager_801F75B4* self, u32 type, s32 arg2) {
     return -1;
 }
 
-s32 fn_801F7A08(UnkManager_801F75B4* self, u32 type) {
+extern "C" s32 fn_801F7A08(UnkManager_801F75B4* self, u32 type) {
+    UnkActor_801F75B4* actor;
     s32 i;
 
     for (i = 0; i < self->mCount; i++) {
-        UnkActor_801F75B4* actor = self->mActors[i];
+        actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
             return self->mActors[i]->unk_0x198;
         }
@@ -60,14 +61,15 @@ extern "C" s32 fn_801F7A6C(UnkManager_801F75B4* self) {
     return count;
 }
 
-s32 fn_801F7AB8(UnkManager_801F75B4* self, u32 type, s32 id) {
-    s32 count = 0;
+extern "C" s32 fn_801F7AB8(UnkManager_801F75B4* self, u32 type, s32 id) {
+    UnkActor_801F75B4* actor;
     s32 i;
+    s32 count = 0;
 
     for (i = 0; i < self->mCount; i++) {
-        UnkActor_801F75B4* actor = self->mActors[i];
+        actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && id != actor->unk_0x198) {
-            actor->unk_0x11C = FALSE;
+            actor->unk_0x11C = false;
             count++;
         }
     }

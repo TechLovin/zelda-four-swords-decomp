@@ -271,7 +271,7 @@ JASDSPChannel* fn_8002C880(s32 priority) {
     return &lbl_8053A328[lowestIndex];
 }
 
-/* lowest priority channel that is playing (JASDSPChannel::getLowestActive) */
+/* like fn_8002C880, but only among channels with status 0 and a priority below 0x7F */
 static inline JASDSPChannel* JASDSPChannel_getLowestActive(void) {
     s16 lowestPriority = 0xFF;
     s32 lowestIndex = -1;

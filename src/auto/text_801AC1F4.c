@@ -47,3 +47,30 @@ static inline f32 sinShort(s16 angle) {
 static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
+
+void fn_801AC1F4(UnkActor_801AC1F4* self) {
+    u16 direction;
+
+    if (self->unk_0x25C != self->unk_0x108) {
+        if (self->unk_0x258 > 0) {
+            self->unk_0x258--;
+        }
+        if (self->unk_0x258 <= 0) {
+            self->unk_0xB0 = 0;
+        }
+        self->unk_0x25C = self->unk_0x108;
+
+        if (self->unk_0x254 == 1 || self->unk_0x254 == 3) {
+            self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = self->unk_0x264 = self->unk_0x268 = self->unk_0x26C =
+                lbl_8053E744;
+            self->unk_0xB0 = 0xA040004;
+            self->unk_0x248 = 1;
+            self->mState = 12;
+        } else {
+            direction = (u16)self->mDirection + 0x8000;
+            self->unk_0x3C = lbl_8053E7B0 * sinShort(fn_801F6874(direction));
+            self->unk_0x40 = lbl_8053E7B0 * cosShort(fn_801F6874(direction));
+            self->mState = 5;
+        }
+    }
+}

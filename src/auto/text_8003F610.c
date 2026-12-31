@@ -1006,6 +1006,9 @@ typedef struct GXLightObj {
 #define GX_TF_C4 8
 #define GX_TF_C8 9
 #define GX_TF_C14X2 10
+#define GX_TF_Z8 0x11
+#define GX_TF_Z16 0x13
+#define GX_TF_Z24X8 0x16
 
 extern GXData* const __GXData;
 extern u32 lbl_804974B0[4][5]; // TEVCOpTableST0, TEVCOpTableST1, TEVAOpTableST0, TEVAOpTableST1

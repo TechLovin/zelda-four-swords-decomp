@@ -4650,8 +4650,7 @@ extern "C" void fn_800B5CFC(J2DTexMtx* self) {
     }
 }
 
-extern "C" f64 fn_8006FCD4(f64 x); /* cos */
-extern "C" f64 fn_8007023C(f64 x); /* sin */
+/* J2DTexMtx::getTextureMtxMaya */
 extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]) {
     f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
 

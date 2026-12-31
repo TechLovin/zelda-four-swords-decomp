@@ -21,3 +21,6 @@ static inline u8 checkTile(UnkPos* pos, int layer) {
     return fn_802265DC(pos, layer, 0);
 }
 
+u8 fn_800FAB50(void* unused, s32 layer, UnkPos* pos) {
+    return checkTile(pos, layer);
+}

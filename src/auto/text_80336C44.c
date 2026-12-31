@@ -40,3 +40,51 @@ u8 fn_802265DC(UnkPos* pos, s32 layer, u8 arg2);
 UnkStruct_804CB8B0* fn_8020D58C(void);
 u8 fn_8020D6AC(UnkList_8020D60C* self, s32 layer, UnkPos* pos, s32 id, u32* ignoredTypes);
 UnkScene* fn_802D6A9C(void);
+
+static inline u8 checkOtherList(UnkStruct_80336C44* self, int layer, UnkPos* pos) {
+    s32 id = self->unk_0x198;
+    UnkStruct_804CB8B0* manager = fn_8020D58C();
+
+    return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
+}
+
+u8 fn_80336C44(UnkStruct_80336C44* self, s32 layer, UnkPos* pos) {
+    s32 id = self->unk_0x198;
+    UnkStruct_804CB8B0* manager = fn_8020D58C();
+    s32 type;
+
+    if (fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL) == TRUE) {
+        return TRUE;
+    }
+
+    type = fn_8022461C(pos, layer);
+    if (type == 0 || type == 2 || type == 0x50 || type == 0x39 || type == 0xD || type == 0x61) {
+        return FALSE;
+    }
+    if (type == 0x22 && fn_802D6A9C()->unk_0x170 == 0) {
+        return FALSE;
+    }
+    if (type == 0x25 && fn_802D6A9C()->unk_0x171 == 0) {
+        return FALSE;
+    }
+
+    /* half tiles: only one side of the 16x16 tile blocks */
+    if (type == 4) {
+        if (((s32)pos->y & 0xF) >= 8) {
+            return FALSE;
+        }
+    } else if (type == 5) {
+        if (((s32)pos->y & 0xF) < 8) {
+            return FALSE;
+        }
+    } else if (type == 6) {
+        if (((s32)pos->x & 0xF) >= 8) {
+            return FALSE;
+        }
+    } else if (type == 7) {
+        if (((s32)pos->x & 0xF) < 8) {
+            return FALSE;
+        }
+    }
+    return fn_802265DC(pos, layer, 1);
+}

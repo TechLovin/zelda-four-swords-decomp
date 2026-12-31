@@ -54,6 +54,87 @@ typedef struct JASWaveArc {
     /* 0x5C */ u8 mMutex[0x18];
 } JASWaveArc;
 
+typedef struct JASWaveInfo {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+    /* 0x24 */ s32* unk_0x24;
+} JASWaveInfo; // size 0x28
+
+typedef struct JASWaveHandle {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JASWaveInfo mWaveInfo;
+    /* 0x2C */ JASHeap* mHeap;
+} JASWaveHandle; // size 0x30
+
+/* Probably JASSimpleWaveBank: a JASWaveBank and a JASWaveArc. */
+typedef struct JASSimpleWaveBank {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JASWaveArc mWaveArc;
+    /* 0x78 */ JASWaveHandle* mWaveTable;
+    /* 0x7C */ u32 mWaveTableSize;
+} JASSimpleWaveBank; // size 0x80
+
+/* Argument of the wave arc's load callback. */
+typedef struct JASWaveArcLoadParams {
+    /* 0x00 */ JASWaveArc* mWaveArc;
+    /* 0x04 */ s32 mEntryNum;
+    /* 0x08 */ u8* mBase;
+    /* 0x0C */ u32 unk_0x0C;
+} JASWaveArcLoadParams; // size 0x10
+
+void fn_80043568(void* mutex); /* OSLockMutex */
+void fn_80043644(void* mutex); /* OSUnlockMutex */
+u32 fn_8007ED6C(s32 entryNum, u8* dst, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+
+#pragma cplusplus on
+/* JSystem's scoped lock. */
+class JASCriticalSection {
+public:
+    JASCriticalSection(void* mutex) {
+        mMutex = mutex;
+        fn_80043568(mMutex);
+    }
+    ~JASCriticalSection() { fn_80043644(mMutex); }
+
+private:
+    /* 0x00 */ void* mMutex;
+};
+
+/* Only declares the virtual functions, to call them on a JASWaveArc. */
+class JASWaveArcVirtual {
+public:
+    /* 0x08 */ virtual ~JASWaveArcVirtual();
+    /* 0x0C */ virtual void onDispose();
+    /* 0x10 */ virtual void onLoadDone();
+    /* 0x14 */ virtual void onEraseDone();
+};
+#pragma cplusplus reset
+
+/* JASWaveInfo's memberwise assignment. */
+static inline void JASWaveInfo_copy(JASWaveInfo* __restrict dst, const JASWaveInfo* __restrict src) {
+    dst->unk_0x00 = src->unk_0x00;
+    dst->mBaseKey = src->mBaseKey;
+    dst->unk_0x04 = src->unk_0x04;
+    dst->mOffsetStart = src->mOffsetStart;
+    dst->unk_0x0C = src->unk_0x0C;
+    dst->unk_0x10 = src->unk_0x10;
+    dst->unk_0x14 = src->unk_0x14;
+    dst->unk_0x18 = src->unk_0x18;
+    dst->unk_0x1C = src->unk_0x1C;
+    dst->unk_0x20 = src->unk_0x20;
+    dst->unk_0x22 = src->unk_0x22;
+    dst->unk_0x24 = src->unk_0x24;
+}
+
 extern u8 lbl_80491B10[]; /* JASWaveArc vtable */
 extern u8 lbl_80491B28[]; /* JASDisposer vtable */
 

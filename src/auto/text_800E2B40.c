@@ -770,6 +770,13 @@ void fn_800E5904(JFWDisplay* self, s32 count) {
     }
 }
 
+void fn_800E5A74(OSAlarm* alarm, OSContext* context) {
+    JFWAlarm* self = (JFWAlarm*)alarm;
+
+    fn_80087298(&lbl_80539BA0, &self->mLink);
+    fn_80045D44(self->mThread);
+}
+
 /* JFWDisplay::clearEfb */
 void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);

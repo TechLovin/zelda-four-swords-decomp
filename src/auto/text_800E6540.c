@@ -435,6 +435,17 @@ void fn_800EAF6C(JPADynamicsBlock* self) {
     }
 }
 
+extern u8 lbl_80498978[];
+void* fn_800EB208(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80498978;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     if (self->mPtclFreeList->mNum != 0) {
         JPANode* node = JPAList_pop_front(self->mPtclFreeList);

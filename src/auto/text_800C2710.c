@@ -1262,6 +1262,10 @@ u8 fn_800DF10C(J3DColorBlockLightOn* block) {
     return block->mColorChanNum;
 }
 
+void fn_800DF114(J3DColorBlockLightOn* block, u32 idx, const J3DColorChan* colorChan) {
+    block->mColorChan[idx] = *colorChan;
+}
+
 void fn_800DF358(J3DColorBlockLightOff* block, const u8* num) {
     block->mColorChanNum = *num;
 }
@@ -1292,6 +1296,10 @@ void fn_800DF3DC(J3DColorBlockLightOff* block, u32 offset) {
 
 void fn_800DF3E4(J3DColorBlockLightOff* block, u32 offset) {
     block->mColorChanOffset = offset;
+}
+
+u32 fn_800DF4BC(void) {
+    return 'PEOP';
 }
 
 void fn_800DF540(J3DIndBlockFull* block, u32 idx, const J3DIndTexOrder* order) {

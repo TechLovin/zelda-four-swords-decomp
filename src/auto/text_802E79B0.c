@@ -48,7 +48,7 @@ extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_80541258; /* 1.0f */
 
-s32 fn_802F9908(void* self, s32 layer, s32 index);
+u16 fn_802F9908(void* self, s32 layer, s32 index);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
 void fn_80226CA8(s32 tile, s32 layer, Vec3f* pos);
 void* fn_801F856C(void); /* actor manager */
@@ -76,17 +76,13 @@ static inline void spawnEffect(s32 layer, const Vec3f* pos) {
 extern "C" void fn_802E79B0(UnkActor* self) {
     if (self->unk_vt34() == 1) {
         for (s32 i = 0; i < 0x400; i++) {
-            u16 tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, i);
+            s32 tile = getTile(self->mLayer, i);
             if (self->mOldTile == tile) {
                 fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, i, self->mNewTile);
                 if (self->mSpawnEffect != 0) {
                     Vec3f pos;
                     fn_80226CA8(i, self->mLayer, &pos);
-                    if (self->mLayer >= 8) {
-                        fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &pos, 0, -1, -1);
-                    } else {
-                        fn_8013CC50(self->mLayer, &pos, 0x35C, 1, 0, 0, 0, 1, lbl_80541258);
-                    }
+                    spawnEffect(self->mLayer, &pos);
                 }
                 if (self->mPlaySound != 0) {
                     fn_801F0E34(self, 0x30003, 0);

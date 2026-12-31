@@ -97,6 +97,10 @@ s32 fn_800779D4(void) {
     return 0;
 }
 
+s32 fn_800779DC(void) {
+    return 0;
+}
+
 void fn_800779E4(void) {
 
 }

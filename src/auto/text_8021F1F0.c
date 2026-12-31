@@ -2,24 +2,24 @@
 #include "common.h"
 
 typedef struct UnkList {
-    /* 0x0 */ s16 unk_0x0;
-    /* 0x4 */ s32 mCount;
-    /* 0x8 */ s32 mEntries[1]; /* real capacity unknown */
+    /* 0x0 */ s32 mCount;
+    /* 0x4 */ s32 mEntries[1]; /* real capacity unknown */
 } UnkList;
 
-static inline s32 getCount(UnkList* self) {
-    return self->mCount;
-}
+typedef struct UnkStruct_8021F1F0 {
+    /* 0x0 */ s16 unk_0x0;
+    /* 0x4 */ UnkList mList;
+} UnkStruct_8021F1F0;
 
-static inline void removeEntry(UnkList* self, s32 value) {
-    s32* entry = self->mEntries;
+static inline void removeEntry(UnkList* list, s32 value) {
+    s32* entry = list->mEntries;
     u8 found = FALSE;
     s32 i;
 
-    if (getCount(self) <= 0) {
+    if (list->mCount <= 0) {
         return;
     }
-    for (i = 0; i < getCount(self); i++, entry++) {
+    for (i = 0; i < list->mCount; i++, entry++) {
         if (!found) {
             if (value == *entry) {
                 found = TRUE;
@@ -29,23 +29,23 @@ static inline void removeEntry(UnkList* self, s32 value) {
         }
     }
     if (found) {
-        self->mCount--;
+        list->mCount--;
     }
 }
 
-void fn_8021F1F0(UnkList* self, s32 value) {
-    if (self->mCount > 0) {
-        removeEntry(self, value);
+void fn_8021F1F0(UnkStruct_8021F1F0* self, s32 value) {
+    if (self->mList.mCount > 0) {
+        removeEntry(&self->mList, value);
     }
 }
 
-void fn_8021F25C(UnkList* self, s32 value) {
-    self->mEntries[self->mCount] = value;
-    self->mCount++;
+void fn_8021F25C(UnkStruct_8021F1F0* self, s32 value) {
+    self->mList.mEntries[self->mList.mCount] = value;
+    self->mList.mCount++;
 }
 
-void fn_8021F27C(UnkList* self) {
+void fn_8021F27C(UnkStruct_8021F1F0* self) {
     self->unk_0x0 = 0;
-    self->mCount = 0;
+    self->mList.mCount = 0;
 }
 

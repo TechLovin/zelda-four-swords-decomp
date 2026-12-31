@@ -37,9 +37,13 @@ typedef struct JASHeap {
     /* 0x40 */ u32 unk_0x40;
 } JASHeap; // size 0x44
 
+typedef struct JASDisposer {
+    /* 0x00 */ void* vtable;
+} JASDisposer;
+
 /* Probably JASWaveArc: a JASDisposer that owns a heap. */
 typedef struct JASWaveArc {
-    /* 0x00 */ void* vtable;
+    /* 0x00 */ JASDisposer mDisposer;
     /* 0x04 */ JASHeap mHeap;
     /* 0x48 */ s32 unk_0x48;
     /* 0x4C */ s32 unk_0x4C;
@@ -59,15 +63,11 @@ void dtor_80084580(void* ptr);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete);
 
-static inline void JASDisposer_ct(JASWaveArc* self) {
+static inline void JASDisposer_ct(JASDisposer* self) {
     self->vtable = lbl_80491B28;
 }
 
-static inline void JASWaveArc_initHeap(JASWaveArc* self) {
-    fn_80028374(&self->mHeap, self);
-}
-
-static inline void JASDisposer_dt(JASWaveArc* self) {
+static inline void JASDisposer_dt(JASDisposer* self) {
     if (self != NULL) {
         self->vtable = lbl_80491B28;
     }

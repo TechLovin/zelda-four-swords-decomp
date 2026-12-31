@@ -22,3 +22,24 @@ extern u8 lbl_804A8F74[]; /* vtable */
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void dtor_80084580(void* ptr);                     /* operator delete */
 
+UnkClass_802CAEB0* fn_802CAEB0(UnkClass_802CAEB0* self, s16 shouldDelete) {
+    UnkChild_802CAEB0* child;
+    int i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A8F74;
+        for (i = 0; i < 4; i++) {
+            child = self->unk_0x234[i];
+            if (child != NULL) {
+                child->unk_0xF4 |= 1;
+                child->unk_0x24 = 1;
+                self->unk_0x234[i] = NULL;
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

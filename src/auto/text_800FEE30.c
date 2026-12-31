@@ -4,3 +4,8 @@
 void fn_800FEE30(void) {
 
 }
+
+void fn_800FEE34(void) {
+
+}
+

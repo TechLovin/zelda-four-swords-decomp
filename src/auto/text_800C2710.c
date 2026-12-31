@@ -355,6 +355,11 @@ s32 fn_800C6DCC(void) {
     return 3;
 }
 
+f32 fn_800C6DD4(void) {
+    extern f32 lbl_8053BC00;
+    return lbl_8053BC00;
+}
+
 s32 fn_800C6E48(void) {
     return 12;
 }

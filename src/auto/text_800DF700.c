@@ -152,7 +152,12 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x14 */ void* mpColorChanInfo;
     /* 0x18 */ u8* mpTexGenNum;
     /* 0x1C */ J3DTexCoordInfo* mpTexCoordInfo;
-} J3DMaterialFactory_v21; /* only the start is known */
+    /* 0x20 */ u8 unk_0x20[0x3C];
+    /* 0x5C */ J3DZModeInfo* mpZModeInfo;
+    /* 0x60 */ u8* mpZCompLoc;
+    /* 0x64 */ u8* mpDither;
+    /* 0x68 */ J3DNBTScaleInfo* mpNBTScaleInfo;
+} J3DMaterialFactory_v21;
 
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
@@ -232,6 +237,19 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
     self->unk_0x2 = 1;
     self->unk_0x4 = 0;
 }
+
+#pragma cplusplus on
+extern "C" J3DGXColor fn_800E0960(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DGXColor defaultColor = (GXColor){0xFF, 0xFF, 0xFF, 0xFF};
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mMatColorIdx[no] != 0xFFFF) {
+        return factory->mpMatColor[initData->mMatColorIdx[no]];
+    }
+    return defaultColor;
+}
+#pragma cplusplus reset
 
 u8* fn_800E1300(u8* base, u32 offset) {
     if (offset == 0) {

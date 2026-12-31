@@ -289,10 +289,25 @@ typedef struct J3DAnmKeyLoader {
     /* 0x04 */ J3DAnmTransformKey* mAnm;
 } J3DAnmKeyLoader;
 
+/* JSUTree<J2DPane>: the list of child panes, then this pane's link in its parent's list */
+typedef struct J2DPaneTree {
+    /* 0x00 */ void* mHead;
+    /* 0x04 */ void* mTail;
+    /* 0x08 */ u32 mLength;
+    /* 0x0C */ void* mObject; // the J2DPane that owns the tree
+    /* 0x10 */ struct J2DPaneTree* mParent;
+    /* 0x14 */ void* mPrev;
+    /* 0x18 */ void* mNext;
+} J2DPaneTree; // size 0x1C
+
 /* J2DTextBox ('TBX1'), a J2DPane; member names follow JSystem where the use is clear */
 typedef struct J2DTextBox {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ u8 unk_0x004[0x100 - 0x004]; // rest of J2DPane
+    /* 0x004 */ u8 unk_0x004[0xB5 - 0x004]; // J2DPane up to 0x100
+    /* 0x0B5 */ u8 mConnected;
+    /* 0x0B6 */ u8 unk_0x0B6[0xDC - 0x0B6];
+    /* 0x0DC */ J2DPaneTree mPaneTree;
+    /* 0x0F8 */ u8 unk_0x0F8[0x100 - 0x0F8];
     /* 0x100 */ void* mFont;
     /* 0x104 */ u32 mCharColor;     // JUtility::TColor
     /* 0x108 */ u32 mGradientColor; // JUtility::TColor

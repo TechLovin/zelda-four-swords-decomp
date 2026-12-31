@@ -402,7 +402,10 @@ typedef struct JPABaseParticle {
     /* 0x0C */ TVec3f mLocalPosition;
     /* 0x18 */ u8 unk_0x18[0xC];
     /* 0x24 */ TVec3f mVelocity;
-    /* 0x30 */ u8 unk_0x30[0x30];
+    /* 0x30 */ TVec3f mVelType1; // sums of the fields' accelerations, by JPAFieldBlock_getAddType
+    /* 0x3C */ TVec3f mVelType0;
+    /* 0x48 */ TVec3f mVelType2;
+    /* 0x54 */ u8 unk_0x54[0xC];
     /* 0x60 */ f32 mParticleScaleX;
     /* 0x64 */ f32 mParticleScaleY;
     /* 0x68 */ f32 mScaleOut;
@@ -1927,6 +1930,24 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
 
     return self;
 }
+
+#pragma auto_inline off
+void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
+    const s32* colorArg = JPABaseShape_getTevColorArg(self);
+    const s32* alphaArg = JPABaseShape_getTevAlphaArg(self);
+
+    fn_8005F48C(JPABaseShape_getBlendMode(self), JPABaseShape_getBlendSrc(self), JPABaseShape_getBlendDst(self),
+                JPABaseShape_getLogicOp(self));
+    fn_8005F538(JPABaseShape_getZEnable(self), JPABaseShape_getZCmp(self), JPABaseShape_getZUpd(self));
+    fn_8005EEB0(JPABaseShape_getAlphaCmp0(self), JPABaseShape_getAlphaRef0(self), JPABaseShape_getAlphaOp(self),
+                JPABaseShape_getAlphaCmp1(self), JPABaseShape_getAlphaRef1(self));
+    fn_8005EA6C(0, colorArg[0], colorArg[1], colorArg[2], colorArg[3]);
+    fn_8005EAB0(0, alphaArg[0], alphaArg[1], alphaArg[2], alphaArg[3]);
+    fn_8005E8DC(0);
+    fn_8005E8DC(1);
+    fn_8005F56C(JPABaseShape_getZCompLoc(self));
+}
+#pragma auto_inline reset
 
 void fn_800EA400(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;

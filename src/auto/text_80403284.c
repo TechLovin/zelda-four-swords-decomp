@@ -28,3 +28,9 @@ struct UnkStruct_80529DEC {
 
 extern "C" UnkStruct_80529DEC lbl_80529DEC;
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u32 fn_80403284(const char* name) {
+    return lbl_80529DEC.unk_0x10->getResSize(lbl_80529DEC.unk_0x10->getResource('????', name));
+}
+#pragma cplusplus reset

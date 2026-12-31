@@ -67,17 +67,16 @@ void fn_802132FC(UnkActor* self) {
         case 6:
             switch (self->mAnim.unk_0x10) {
                 case 0:
-                    UnkRect_set(&self->mRect, lbl_8053FB48, lbl_8053FB48, lbl_8053FB58, lbl_8053FB58);
+                    UnkRect_set(&self->mRect, 1.0f, 1.0f, -1.0f, -1.0f);
                     break;
                 default:
-                    UnkRect_set(&self->mRect, lbl_8053FB60 * self->mScaleX, lbl_8053FB60 * self->mScaleY,
-                                lbl_8053FB5C * self->mScaleX, lbl_8053FB5C * self->mScaleY);
+                    UnkRect_set(&self->mRect, -8.0f * self->mScaleX, -8.0f * self->mScaleY, 8.0f * self->mScaleX,
+                                8.0f * self->mScaleY);
                     break;
             }
             if (self->mState == 0) {
                 self->unk_0xB0 = 0;
-            } else if (self->mRect.right - self->mRect.left > lbl_8053FB54 &&
-                       self->mRect.bottom - self->mRect.top > lbl_8053FB54) {
+            } else if (self->mRect.right - self->mRect.left > 0.0f && self->mRect.bottom - self->mRect.top > 0.0f) {
                 if (self->unk_0x230 & 0x2000) {
                     self->unk_0xB0 = 0x40004;
                 } else {

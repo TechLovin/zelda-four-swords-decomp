@@ -44,6 +44,10 @@ typedef struct SoundTableGroup {
     /* 0x8 */ SoundTableItem items[1];
 } SoundTableGroup;
 
+static inline u32 SoundTableRoot_getSectionOffset(const SoundTableRoot* self, int index) {
+    return self->sectionOffsets[index];
+}
+
 static inline const SoundTableSection* SoundTable_getSection(const SoundTable* self, int index) {
     u32 offset;
 

@@ -685,6 +685,23 @@ extern "C" void* fn_800848F0(JKRMemArchive* self, void* buffer, u32 bufferSize, 
     return buffer;
 }
 
+extern "C" void fn_800849B8(JKRMemArchive* self) {
+    if (self->mArcInfoBlock == 0) {
+        return;
+    }
+    if (self->mMountMode == 1) {
+        return;
+    }
+
+    /* fileEntry is never advanced: only the first file is cleared */
+    SDIFileEntry* fileEntry = self->mFiles;
+    for (u32 i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
+        if (fileEntry->data != 0) {
+            fileEntry->data = 0;
+        }
+    }
+}
+
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRSolidHeap* heap;
     u32 alignedSize;
@@ -833,6 +850,14 @@ s32 fn_8008521C(JKRSolidHeap* self) {
     fn_80043644(&self->mMutex);
     return result;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800853AC(JKRSolidHeap* self, JKRHeapState* state, u32 id) {
+    state->mId = id;
+    state->mUsedSize = self->mSize - fn_80083A68((JKRHeap*)self);
+    state->mCheckCode = (u32)self->mSolidHead + (u32)self->mSolidTail * 3;
+}
+#pragma cplusplus reset
 
 BOOL fn_80085408(void* self, HeapState* a, HeapState* b) {
     BOOL result = TRUE;

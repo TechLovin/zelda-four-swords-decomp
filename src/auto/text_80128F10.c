@@ -36,3 +36,11 @@ void fn_802D7440(void* self, s32 arg1);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80128F10(UnkStruct_80128F10* self) {
+    fn_8010DF98(self);
+    self->unk_0x23C = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80539F38);
+    fn_802D7440(fn_802D6A9C(), 0);
+    fn_80128728(self, 0);
+}
+#pragma cplusplus reset

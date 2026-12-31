@@ -246,6 +246,15 @@ void fn_800BC308(J3DDisplayListObj* self) {
     lbl_8053A760 = &lbl_80536E7C;
 }
 
+u32 fn_800BC368(J3DDisplayListObj* self) {
+    fn_800710DC();
+    OSRestoreInterrupts(lbl_8053A9C8);
+    self->mSize = lbl_80536E7C.ptr - lbl_80536E7C.start;
+    fn_800710B0();
+    lbl_8053A760 = NULL;
+    return self->mSize;
+}
+
 s32 fn_800BC460(void) {
     return 1;
 }

@@ -1544,6 +1544,16 @@ void fn_8008C944(void* buffer, u32 bufferSize) {
 }
 #pragma dont_inline reset
 
+/* JUTExternalFB's constructor */
+JUTExternalFB* fn_8008CA24(JUTExternalFB* self, GXRenderModeObj* mode, u16 gamma, void* buffer, u32 size) {
+    self->mRenderMode = mode;
+    self->mSize = size;
+    self->unk_0xC = 1;
+    self->mGamma = gamma;
+    self->unk_0x10 = 0;
+    return self;
+}
+
 extern void* lbl_80499414[];
 void* fn_80085674(void* self, s16 flag);
 void* fn_8008CA44(void** self, s16 flag) {

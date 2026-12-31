@@ -470,6 +470,11 @@ void fn_8042E6E4(s32 arg0) {
     fn_8042AE74(lbl_8053AE7C, arg0);
 }
 
+void fn_8042B084(void* self, s32 arg1);
+void fn_8042E70C(s32 arg0) {
+    fn_8042B084(lbl_8053AE7C, arg0);
+}
+
 void fn_8042B054(void* arg0);
 void fn_8042E734(void) {
     fn_8042B054(lbl_8053AE7C);

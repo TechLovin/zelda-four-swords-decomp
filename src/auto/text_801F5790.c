@@ -94,6 +94,20 @@ struct TBox2 {
         return f.isAbove(i);
     }
 
+    bool intersects(const TBox2& other) const {
+        f32 x0 = i.x;
+        f32 y0 = i.y;
+        f32 x1 = f.x;
+        f32 y1 = f.y;
+        TBox2 box;
+
+        box.i.x = x0;
+        box.i.y = y0;
+        box.f.x = x1;
+        box.f.y = y1;
+        return box.intersect(other);
+    }
+
     /* 0x0 */ TVec2 i;
     /* 0x8 */ TVec2 f;
 };
@@ -232,21 +246,27 @@ static inline u8 UnkRect_touchesPlayer(const UnkRect* a, const Vec3f* pos) {
 }
 
 void fn_801F5790(UnkActor* self) {
-    UnkRect rect;
     s32 layer;
     s32 i;
 
     if (self->mPos.z <= lbl_8053F7B0 && self->unk_0x60.right - self->unk_0x60.left > lbl_8053F740 &&
         self->unk_0x60.bottom - self->unk_0x60.top > lbl_8053F740) {
-        UnkRect_set(&rect, self->unk_0x60.left + self->mPos.x, self->unk_0x60.top + self->mPos.y - self->mPos.z,
-                    self->unk_0x60.right + self->mPos.x, self->unk_0x60.bottom + self->mPos.y - self->mPos.z);
+        TBox2 box(self->unk_0x60.left + self->mPos.x, self->unk_0x60.top + self->mPos.y - self->mPos.z,
+                  self->unk_0x60.right + self->mPos.x, self->unk_0x60.bottom + self->mPos.y - self->mPos.z);
 
         for (i = 0; i < 4; i++) {
             if (fn_8023F264(i)) {
                 layer = self->mLayer;
-                if (layer == fn_8023DE58(i) && UnkRect_touchesPlayer(&rect, fn_8023E724(i))) {
-                    fn_802397B4(&rect, self->mLayer, self->mId);
-                    break;
+                if (layer == fn_8023DE58(i)) {
+                    const Vec3f* pos = fn_8023E724(i);
+                    TBox2 playerBox(lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
+                                    lbl_8053F7E8 + pos->y - pos->z);
+                    TBox2 hit(box);
+
+                    if (hit.intersect(playerBox)) {
+                        fn_802397B4(&box, self->mLayer, self->mId);
+                        break;
+                    }
                 }
             }
         }

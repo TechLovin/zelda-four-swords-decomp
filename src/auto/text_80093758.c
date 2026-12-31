@@ -107,6 +107,10 @@ void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 
 #pragma cplusplus reset
 
+s32 fn_80093E14(void) {
+    return 1;
+}
+
 s32 fn_800948D4(void) {
     return 0;
 }

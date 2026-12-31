@@ -2322,6 +2322,15 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }
 
+void fn_80089CD0(JUTDirectPrint* self, u16 x, u16 y, const char* format, ...) {
+    if (self->mFrameMemory != NULL) {
+        va_list args;
+
+        va_start(args, format);
+        JUTDirectPrint_printSub(self, x, y, format, args);
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
@@ -2337,9 +2346,9 @@ void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
     self->mCharColor.b = b;
     self->mCharColor.a = 0xFF;
 
-    y = 0.257 * r + 0.504 * g + 0.098 * b + 16.0;
-    cb = -0.148 * r - 0.291 * g + 0.439 * b + 128.0;
-    cr = 0.439 * r - 0.368 * g - 0.071 * b + 128.0;
+    y = 0.257 * (s32)r + 0.504 * (s32)g + 0.098 * (s32)b + 16.0;
+    cb = -0.148 * (s32)r - 0.291 * (s32)g + 0.439 * (s32)b + 128.0;
+    cr = 0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b + 128.0;
 
     self->mCharColorY = (y & 0xFF) << 8;
     self->mCharColorCb = cb;

@@ -24,6 +24,13 @@ typedef struct UnkPos_800FD4A0 {
 
 extern const f32 lbl_8053C0B0;
 
+static inline s32 getEntryType(UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        return self->mEntries[self->unk_0x03]->mType;
+    }
+    return self->mEntries[idx]->mType;
+}
+
 void fn_800FD498(void) {
 
 }

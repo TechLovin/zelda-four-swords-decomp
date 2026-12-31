@@ -799,10 +799,7 @@ extern "C" J2DPane* fn_800953D4(J2DPane* self, s16 flag) {
     return self;
 }
 
-extern "C" {
-bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
-J2DPane* fn_80096668(J2DPane* self);                  /* J2DPane::getParentPane */
-}
+extern "C" J2DPane* fn_80096668(J2DPane* self); /* J2DPane::getParentPane */
 
 /* J2DPane::appendChild */
 extern "C" bool fn_800954B4(J2DPane* self, J2DPane* child) {

@@ -1,3 +1,33 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+typedef struct JPAEmitterManager JPAEmitterManager;
+typedef struct JPABaseEmitter JPABaseEmitter;
+
+typedef struct UnkStruct_8013C824 {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ JPAEmitterManager* mEmitterManager;
+} UnkStruct_8013C824;
+
+/* same class as UnkActor_8020097C (text_8020097C.c), which constructs it */
+typedef struct UnkActor_80366D44 {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x4[0x230]; /* starts with the base class, destroyed by dtor_801F593C */
+    /* 0x234 */ s32 unk_0x234;
+    /* 0x238 */ u8 unk_0x238[0xC8];
+    /* 0x300 */ JPABaseEmitter* unk_0x300;
+    /* 0x304 */ JPABaseEmitter* unk_0x304;
+    /* 0x308 */ JPABaseEmitter* unk_0x308;
+    /* 0x30C */ JPABaseEmitter* unk_0x30C[4];
+} UnkActor_80366D44;
+
+extern u8 lbl_804ADF28[]; /* vtable */
+
+UnkStruct_8013C824* fn_8013C824(void);
+void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
+void* dtor_801F593C(void* self, s16 shouldDelete);
+void dtor_80084580(void* ptr);

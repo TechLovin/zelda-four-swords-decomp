@@ -38,3 +38,11 @@ u32 fn_800FE21C(UnkStruct_800FD498* self, u8 idx) {
     }
     return self->mEntries[idx]->mFlags >> 24;
 }
+
+s32 fn_800FE25C(UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        return self->mEntries[self->unk_0x03]->mType;
+    }
+    return self->mEntries[idx]->mType;
+}
+

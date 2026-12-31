@@ -22,3 +22,17 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 void fn_80138B7C(UnkStruct_8053AAF8* arg0);
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base destructor */
 void dtor_80084580(void* ptr);                     /* operator delete */
+
+UnkObject_80201B00* fn_80341A00(UnkObject_80201B00* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AC4D0;
+        if (lbl_8053AAF8->unk_0x7F == 1 && lbl_8053AAF8->unk_0x4C != 9 && lbl_8053AAF8->unk_0x4C != 11) {
+            fn_80138B7C(lbl_8053AAF8);
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

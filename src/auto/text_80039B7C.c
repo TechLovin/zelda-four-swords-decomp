@@ -99,9 +99,40 @@ void fn_80039F20(void);
 void fn_8003A0A0(DSPTaskInfo* task);
 void fn_8003A500(void);
 
-extern u8 lbl_8053A3B0;           // DSP status, 1 when running
+/* Dolphin SDK OSContext.c */
+typedef struct OSContext {
+    /* 0x000 */ u32 gpr[32];
+    /* 0x080 */ u32 cr;
+    /* 0x084 */ u32 lr;
+    /* 0x088 */ u32 ctr;
+    /* 0x08C */ u32 xer;
+    /* 0x090 */ f64 fpr[32];
+    /* 0x190 */ u32 fpscr_pad;
+    /* 0x194 */ u32 fpscr;
+    /* 0x198 */ u32 srr0;
+    /* 0x19C */ u32 srr1;
+    /* 0x1A0 */ u16 mode;
+    /* 0x1A2 */ u16 state;
+    /* 0x1A4 */ u32 gqr[8];
+    /* 0x1C4 */ u32 psf_pad;
+    /* 0x1C8 */ f64 psf[32];
+} OSContext; // size 0x2C8
+
+void OSClearContext(OSContext* context);
+void OSSetCurrentContext(OSContext* context);
+
+volatile u16 __DSPRegs[32] : 0xCC005000;
+
+extern DSPTaskInfo* lbl_8053A690; // __DSP_first_task
+extern DSPTaskInfo* lbl_8053A694; // __DSP_curr_task
+
+void fn_80051E54(DSPTaskInfo* curr, DSPTaskInfo* next); // __DSP_exec_task
+void fn_80052220(DSPTaskInfo* task);                    // __DSP_remove_task
+void fn_8003A4A0(void);
+
+extern volatile u8 lbl_8053A3B0;  // DSP status, 1 when running
 extern BOOL lbl_8053A3B4;         // a command is waiting in lbl_804B4A80
-extern DSPTaskInfo* lbl_8053A3B8; // first task
+extern DSPTaskInfo* lbl_8053A3B8; // prior task
 extern u32 lbl_804B4A80[3];       // arguments of the waiting command
 extern const char lbl_8045D3B0[]; // "Already inited prior DSP task\n"
 

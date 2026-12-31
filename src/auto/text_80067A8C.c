@@ -247,7 +247,39 @@ public:
         mStackSize--;
     }
 
-    /* 0x04 */ void* unk_0x04[2];
+    /* continues with another text, then returns to the current one */
+    void callText(const char* text) {
+        if (text != 0 && mStackSize < 4) {
+            pushCurrent(text);
+        }
+    }
+
+    const TReference* getReference() const { return (const TReference*)unk_0x04[0]; }
+    TResource* getResourceCache() const { return (TResource*)unk_0x04[1]; }
+
+    bool isResourceCache_groupID(u16 groupID) const {
+        const TResource* resource = getResourceCache();
+        return resource != 0 && groupID == ((const TResourceInfoBlock*)resource->mInfo)->mGroupID;
+    }
+
+    TResource* getResource_groupID(u16 groupID) {
+        if (isResourceCache_groupID(groupID)) {
+            return getResourceCache();
+        }
+        TResourceContainer* container = getReference()->mContainer;
+        unk_0x04[1] = container == 0 ? 0 : fn_800771A8((TResourceLinkList*)&container->mResources, groupID);
+        return getResourceCache();
+    }
+
+    const u32* getMessageEntry(u16 groupID, u16 index) {
+        const TResource* resource = getResource_groupID(groupID);
+        if (resource == 0) {
+            return 0;
+        }
+        return TResource_getMessageEntry(resource, index);
+    }
+
+    /* 0x04 */ void* unk_0x04[2]; /* reference, resource cache */
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];
@@ -1050,6 +1082,54 @@ void* memmove(void* dst, const void* src, u32 n) {
         }
     }
     return dst;
+}
+
+void fn_8006B054(void* dst, const void* src, u32 n) {
+    u32 i;
+    u32 v1;
+    u32 v2;
+    u32 src_offset;
+    u32 left_shift;
+    u32 right_shift;
+
+    src = (u8*)src + n;
+    dst = (u8*)dst + n;
+
+    i = (u32)dst & 3;
+    if (i) {
+        n -= i;
+        do {
+            *--((u8*)dst) = *--((u8*)src);
+        } while (--i);
+    }
+
+    src_offset = (u32)src & 3;
+    left_shift = src_offset << 3;
+    right_shift = 32 - left_shift;
+
+    src = (u8*)src + (4 - src_offset);
+
+    i = n >> 3;
+    v1 = *--((u32*)src);
+    do {
+        v2 = *--((u32*)src);
+        *--((u32*)dst) = (v2 << left_shift) | (v1 >> right_shift);
+        v1 = *--((u32*)src);
+        *--((u32*)dst) = (v1 << left_shift) | (v2 >> right_shift);
+    } while (--i);
+
+    if (n & 4) {
+        v2 = *--((u32*)src);
+        *--((u32*)dst) = (v2 << left_shift) | (v1 >> right_shift);
+    }
+
+    n &= 3;
+    if (n) {
+        src = (u8*)src + src_offset;
+        do {
+            *--((u8*)dst) = *--((u8*)src);
+        } while (--n);
+    }
 }
 
 void fn_8006B268(void* __restrict dst, const void* __restrict src, u32 n) {

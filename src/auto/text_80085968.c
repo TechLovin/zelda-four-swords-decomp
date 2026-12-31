@@ -1403,6 +1403,10 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
     fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }
 
+void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
+    fn_80089E74(self, color.channels.r, color.channels.g, color.channels.b);
+}
+
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {
     u32 i;

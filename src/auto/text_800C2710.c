@@ -3900,6 +3900,16 @@ void fn_800D3690(J3DTexGenBlockBasic* self) {
     self->unk_0x58 = 0;
 }
 
+void fn_800D36B0(J3DTexGenBlockBasic* self) {
+    s32 i;
+
+    self->mTexGenNum = 0;
+    for (i = 0; i < 8; i++) {
+        self->mTexMtx[i] = NULL;
+    }
+    self->unk_0x58 = 0;
+}
+
 /* J3DTevBlockNull::initialize */
 void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;

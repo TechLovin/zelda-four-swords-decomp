@@ -10,6 +10,11 @@ typedef struct AnimPlayer {
     /* 0x00 */ u8 unk_0x00[0x38];
 } AnimPlayer; /* size = 0x38 */
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; /* size = 0x8 */
+
 typedef struct UnkActor_8020F318 {
     /* 0x000 */ u8 unk_0x000[0x60];
     /* 0x060 */ f32 unk_0x60;
@@ -44,16 +49,8 @@ typedef struct UnkActor_8020F318 {
     /* 0x258 */ f32 unk_0x258;
     /* 0x25C */ u8 unk_0x25C[0x270 - 0x25C];
     /* 0x270 */ AnimPlayer mAnim;
-    /* 0x2A8 */ struct {
-        f32 x;
-        f32 y;
-    } unk_0x2A8;
+    /* 0x2A8 */ Vec2f unk_0x2A8;
 } UnkActor_8020F318;
-
-typedef struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-} Vec2f; /* size = 0x8 */
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;

@@ -464,28 +464,16 @@ static inline void J3DLoadCPCmd(u8 addr, u32 val) {
     GXWGFifo.u32 = val;
 }
 
-#pragma cplusplus on
-class J3DCurrentMtx {
-public:
-    void load() const {
-        J3DLoadCPCmd(0x30, mMtxIdxRegA);
-        J3DLoadCPCmd(0x40, mMtxIdxRegB);
-        GXWGFifo.u8 = 0x10; /* GX_CMD_LOAD_XF_REG */
-        GXWGFifo.u16 = 1;
-        GXWGFifo.u16 = 0x1018;
-        GXWGFifo.u32 = mMtxIdxRegA;
-        GXWGFifo.u32 = mMtxIdxRegB;
-    }
-
-    /* 0x00 */ u32 mMtxIdxRegA;
-    /* 0x04 */ u32 mMtxIdxRegB;
-}; // size 0x8
-
 /* J3DShape::loadCurrentMtx */
 static inline void J3DShape_loadCurrentMtx(const J3DShape* self) {
-    ((const J3DCurrentMtx*)self->mCurrentMtx)->load();
+    J3DLoadCPCmd(0x30, self->mCurrentMtx[0]);
+    J3DLoadCPCmd(0x40, self->mCurrentMtx[1]);
+    GXWGFifo.u8 = 0x10; /* GX_CMD_LOAD_XF_REG */
+    GXWGFifo.u16 = 1;
+    GXWGFifo.u16 = 0x1018;
+    GXWGFifo.u32 = self->mCurrentMtx[0];
+    GXWGFifo.u32 = self->mCurrentMtx[1];
 }
-#pragma cplusplus reset
 
 extern u32 lbl_8053AA08; /* J3DShapeMtx::sCurrentPipeline */
 
@@ -1168,7 +1156,7 @@ extern "C" void fn_800BD684(const J3DShape* self) {
     self->drawFast();
 }
 
-extern "C" void fn_800BD73C(const J3DShape* __restrict self) {
+extern "C" void fn_800BD73C(const J3DShape* self) {
     lbl_8053A9D8 = 0;
     fn_800BD36C(self);
     J3DShape_setArrayAndBindPipeline(self);
@@ -1198,9 +1186,8 @@ extern "C" void fn_800BD89C(const J3DShape* self) {
     }
     J3DLoadArrayBasePtr(2, lbl_80536C50.mVtxCol);
 
-    u32 mtxGroupNum = self->mMtxGroupNum;
     void** shapeDraw = self->mShapeDraw;
-    for (u16 i = 0; i < mtxGroupNum; i++) {
+    for (u16 n = self->mMtxGroupNum, i = 0; i < n; i++) {
         if (shapeDraw[i] != NULL) {
             fn_800E3968(shapeDraw[i]);
         }

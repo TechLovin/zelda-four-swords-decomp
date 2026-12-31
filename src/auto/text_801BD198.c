@@ -57,11 +57,6 @@ static inline f32 getCos(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
-    self->x += x;
-    self->y += y;
-}
-
 void fn_801BD198(UnkActor_801BD198* self) {
     Vec3f pos;
     f32 stepX;

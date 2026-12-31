@@ -210,10 +210,27 @@ public:
     /* 0x18 */ virtual s32 writeData(const void* addr, s32 length, s32 offset);
     /* 0x1C */ virtual s32 getFileSize() const;
 };
+
+/* What JKRDvdFile adds to them. */
+class JKRDvdFileVirtual : public JKRFile {
+public:
+    /* 0x20 */ virtual u8 openEntry(s32 entryNum);
+};
 #pragma cplusplus reset
 
 extern u8 lbl_80498B90[];             // JKRFile's vtable
 extern u8 lbl_80498D60[];             // JKRDvdFile's vtable
+
+JKRDisposer* fn_8007E6F4(JKRDisposer* self); // JKRDisposer's constructor
+void fn_8007E9A0(JKRDvdFile* self);          // JKRDvdFile::initiate
+
+/* JKRFile's constructor. */
+static inline JKRDvdFile* JKRFile_ct(JKRDvdFile* self) {
+    fn_8007E6F4(&self->mDisposer);
+    self->mDisposer.vtbl = lbl_80498B90;
+    self->mIsAvailable = FALSE;
+    return self;
+}
 extern JSUPtrList lbl_8052E820;       // JKRDvdFile::sDvdList
 extern const char lbl_8045E200[];     // "JKRDvdFile.cpp"
 extern const char lbl_8045E210[];

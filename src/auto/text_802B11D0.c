@@ -43,10 +43,6 @@ extern const f32 lbl_805409BC; /* 1.0f */
 extern const f32 lbl_805409C0; /* 70.0f */
 extern const f32 lbl_805409C4; /* 20.0f */
 
-static inline BOOL isFlagSet(s32 flag) {
-    return flag == 0 || fn_802D800C(fn_802D6A9C(), flag);
-}
-
 #pragma exceptions on
 void fn_802B11D0(UnkStruct_802B11D0* self) {
     s32 flag;

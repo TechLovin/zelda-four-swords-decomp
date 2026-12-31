@@ -41,18 +41,12 @@ JAUSoundTableItem* fn_8003C484(const JAUSoundTable* self, const JAISoundID& id);
 void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound);
 }
 
-static inline JAUSoundTableItem* getData(const UnkSoundInfo_8045A700* self, JAISoundID id) {
-    return fn_8003C484(self->mSoundTable, id);
-}
-
-static inline u8 getTypeID(const UnkSoundInfo_8045A700* self, JAISoundID id) {
-    return fn_8003C358(self->mSoundTable, id);
-}
-
 void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound) {
     u32 soundID = id;
-    JAUSoundTableItem* item = getData(self, soundID);
-    u8 typeID = getTypeID(self, soundID);
+    JAISoundID dataID(soundID);
+    JAUSoundTableItem* item = fn_8003C484(self->mSoundTable, dataID);
+    JAISoundID typeSoundID(soundID);
+    u8 typeID = fn_8003C358(self->mSoundTable, typeSoundID);
 
     if (item != NULL) {
         switch (typeID) {

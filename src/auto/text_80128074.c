@@ -17,3 +17,15 @@ typedef struct UnkActorList_80128074 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void fn_80126A4C(UnkActor_80128074* self, u32 state);
+
+void fn_80128074(UnkActorList_80128074* self) {
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_80128074* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
+
+        if (actor != NULL && actor->mType == 'FZRA') {
+            fn_80126A4C(actor, 16);
+        }
+    }
+}

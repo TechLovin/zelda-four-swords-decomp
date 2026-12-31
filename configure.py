@@ -292,7 +292,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(NonMatching, "auto/text_80021840.c"),
+            Object(Matching, "auto/text_80021840.c"),
             Object(NonMatching, "auto/text_80021D60.c"),
             Object(NonMatching, "auto/text_80021F24.c"),
             Object(NonMatching, "auto/text_800228B4.c"),
@@ -719,7 +719,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8029D634.c"),
             Object(NonMatching, "auto/text_802A3D80.c"),
             Object(NonMatching, "auto/text_802A4404.c"),
-            Object(NonMatching, "auto/text_802A6BC0.c"),
+            Object(Matching, "auto/text_802A6BC0.c"),
             Object(NonMatching, "auto/text_802A7D3C.c"),
             Object(NonMatching, "auto/text_802A7FCC.c"),
             Object(NonMatching, "auto/text_802A8280.c"),

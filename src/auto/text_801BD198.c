@@ -41,19 +41,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-static inline BOOL isSwitchOn(s32 bit) {
-    return bit != 0 && fn_802D800C(fn_802D6A9C(), bit);
-}
-
-static inline s16 getAngleSpeed(UnkActor_801BD198* self) {
-    s16 speed = self->mAngleSpeed;
-
-    if (isSwitchOn(self->mSwitch)) {
-        speed = -speed;
-    }
-    return speed;
-}
-
 /* speed, reversed while the switch is on */
 static inline s16 applySwitch(s16 speed, s32 bit) {
     if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
@@ -81,8 +68,8 @@ void fn_801BD198(UnkActor_801BD198* self) {
     f32 stepY;
     s32 i;
 
-    self->mAngle += getAngleSpeed(self);
-    if (getAngleSpeed(self) < 0) {
+    self->mAngle += applySwitch(self->mAngleSpeed, self->mSwitch);
+    if (applySwitch(self->mAngleSpeed, self->mSwitch) < 0) {
         self->mPartAngle = self->mAngle - 0x4000;
     } else {
         self->mPartAngle = self->mAngle + 0x4000;

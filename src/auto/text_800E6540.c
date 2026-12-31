@@ -350,6 +350,20 @@ static inline f32 JPAFieldBlock_calcFadeAffect(const JPAFieldBlock* self, f32 ti
     return affect;
 }
 
+/* Cubic between two keys: (time, value, tangent) */
+static inline f32 JMAHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
+                                          f32 tangent1) {
+    f32 elapsed = frame - time0;
+    f32 t = elapsed / (time1 - time0);
+    f32 t2 = t * t;
+    f32 doubleT = t + t;
+    f32 t2MinusT = t2 - t;
+    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
+    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
+
+    return value - elapsed * slope;
+}
+
 typedef struct JPAKeyBlockData {
     /* 0x0 */ u8 unk_0x0[0x9];
     /* 0x9 */ u8 mKeyNum;
@@ -1417,11 +1431,11 @@ void fn_800F059C(void) {
 }
 
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
+    JPAResource** resources = self->mResources;
     u16 i;
     for (i = 0; i < self->mResRegNum; i++) {
-        JPAResource* resource = self->mResources[i];
-        if (userIndex == resource->mUsrIdx) {
-            return resource;
+        if (userIndex == resources[i]->mUsrIdx) {
+            return resources[i];
         }
     }
     return NULL;

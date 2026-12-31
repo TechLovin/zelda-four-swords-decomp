@@ -24,6 +24,16 @@ typedef struct UnkStruct_803D6618 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
+static inline void requestUnk7F8(s32 value) {
+    UnkStruct_8053AB10_24* obj = lbl_8053AB10->unk_0x24;
+
+    if (obj->unk_0x7F5 == 0) {
+        obj->unk_0x7F4 = 1;
+        obj->unk_0x7F8 = value;
+        obj->unk_0x7F6 = 0;
+    }
+}
+
 static inline void setUnk7F8(UnkStruct_8053AB10_24* obj, s32 value) {
     if (obj->unk_0x7F5 == 0) {
         obj->unk_0x7F4 = 1;
@@ -32,3 +42,17 @@ static inline void setUnk7F8(UnkStruct_8053AB10_24* obj, s32 value) {
     }
 }
 
+void fn_803D6618(UnkStruct_803D6618* arg0) {
+    if (arg0->unk_0x234 != -1) {
+        setUnk7F8(lbl_8053AB10->unk_0x24, arg0->unk_0x234);
+    } else {
+        setUnk7F8(lbl_8053AB10->unk_0x24, -1);
+    }
+
+    if (arg0->unk_0x23C > 0) {
+        arg0->unk_0x23C--;
+        if (arg0->unk_0x23C == 0) {
+            arg0->unk_0x230 = 6;
+        }
+    }
+}

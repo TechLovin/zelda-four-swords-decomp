@@ -152,6 +152,21 @@ extern const char* lbl_804A96D0[16];
 extern const char lbl_8054106C[2];
 extern const char lbl_805410DC[2];
 extern const char lbl_80541128[4];
+extern const char lbl_8046E7E8[]; /* "d_map%s_%d%d_mmm_2_%d.szs" */
+extern const char lbl_8046E804[];
+
+int fn_8006B334(char* str, const char* format, ...); /* sprintf */
+void* fn_8013C824(void);
+void fn_8013C8CC(void* self);
+void fn_801F6204(void* self, s8 arg1);
+void fn_801F7CAC(void* self);
+void fn_801F7E88(void* self);
+void* fn_801F856C(void); /* actor manager */
+void fn_80231424(void);
+void fn_802D8328(UnkStruct_802D7544* self, s32 arg1, s32 arg2);
+void fn_802D8D50(UnkStruct_802D7544* self, s32 arg1);
+void fn_80308D0C(void);
+void fn_8030C928(UnkStruct_8053AB10_24* self, void* arg1);
 
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
@@ -413,7 +428,7 @@ void fn_802D7F84(UnkStruct_8053AAF8_04_0C* self, s32 bit, u8 set) {
     if (set) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] |= 1 << bit;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] &= (1 << bit) ^ -1;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->flags_0x348[self->unk_0x04][self->unk_0x08] &= (1 << bit) ^ 0xFFFFFFFFLL;
     }
 }
 

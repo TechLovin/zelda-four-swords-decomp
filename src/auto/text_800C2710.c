@@ -4098,6 +4098,20 @@ u32 fn_800DF4BC(void) {
     return 'PEOP';
 }
 
+extern u8 lbl_8049B868[];
+HandlerTable* fn_800DF4C8(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B868;
+        if (self != NULL) {
+            self->vtable = lbl_8049A4D0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800DF524(void) {
     return 0x49424C46;
 }

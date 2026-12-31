@@ -1510,6 +1510,10 @@ J2DTevOrder* fn_800AEC5C(J2DTevBlock1* self, u32 index) {
     return &self->mTevOrder[index];
 }
 
+J2DGXColor* fn_800AECDC(J2DTevBlock1* self, u32 index) {
+    return &self->mTevKColor[index];
+}
+
 void fn_800AED20(void) {
 
 }

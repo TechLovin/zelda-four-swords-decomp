@@ -530,6 +530,7 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
 #pragma use_lmw_stmw on
 extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
     TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    JSUPtrLink* link;
     JAUSeqDataBlock* block = (JAUSeqDataBlock*)fn_80084370(sizeof(JAUSeqDataBlock));
     if (block != NULL) {
         block = fn_8003BA20(block);
@@ -537,7 +538,7 @@ extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
     if (block == NULL) {
         return 0;
     }
-    JSUPtrLink* link = (JSUPtrLink*)fn_80084370(sizeof(JSUPtrLink));
+    link = (JSUPtrLink*)fn_80084370(sizeof(JSUPtrLink));
     if (link != NULL) {
         fn_80086E2C(link, block);
     }
@@ -548,8 +549,8 @@ extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size) {
     if (data == NULL) {
         return 0;
     }
-    block->mRegion.set(data, size);
     block->mSoundID = id.mId;
+    block->mRegion.set(data, size);
     {
         JASCriticalSection criticalSection;
         if (fn_8003BC0C(&self->mSeqDataMgr, block)) {
@@ -667,6 +668,23 @@ extern "C" JASBank* fn_8003E074(JAUSection* self, const JASBNKHeader* data, u32 
         }
         bank->mWaveBank = waveBank;
         return bank;
+    }
+    return 0;
+}
+
+extern "C" JASBank* fn_8003E188(JAUSection* self, u32 bankNo, u32 waveBankNo) {
+    JASWaveBank* waveBank = self->mSectionHeap->mWaveBanks.get(waveBankNo);
+    TPushCurrentHeap push(self->mSectionHeap->mHeap);
+    JASBank* voiceBank = new JASVoiceBank();
+    if (voiceBank != NULL) {
+        if (self->mBuildingBankTable != NULL) {
+            self->mBuildingBankTable->mBanks.mTable[bankNo] = voiceBank;
+        } else {
+            lbl_8053A2A4->mBanks.mTable[bankNo] = voiceBank;
+            setBit(&self->mRegisteredBanks, bankNo, true);
+        }
+        voiceBank->mWaveBank = waveBank;
+        return voiceBank;
     }
     return 0;
 }

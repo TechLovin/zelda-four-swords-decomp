@@ -111,3 +111,8 @@ s32 fn_80028C0C(void) {
     return lbl_8053A2C8;
 }
 
+s32 fn_80028C14(void) {
+    extern s32 lbl_8053A2CC;
+    return lbl_8053A2CC;
+}
+

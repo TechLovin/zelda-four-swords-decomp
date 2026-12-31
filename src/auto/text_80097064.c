@@ -859,8 +859,26 @@ public:
     /* 0x145 */ u8 unk_0x145[0x148 - 0x145];
 };
 
+/* The vertex color animation as C++ sees it; the loader fills it as J3DAnmVtxColorKey / J3DAnmVtxColorFull */
+struct J2DAnmVtxColor {
+    /* 0x08 */ virtual ~J2DAnmVtxColor();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void getColor(u8 tableNo, u16 index, GXColor* color) const;
+
+    u16 getAnmTableNum(u8 index) const { return mAnmTableNum[index]; }
+
+    /* 0x04 */ u8 unk_0x04[0x10 - 0x4];
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ J3DAnmVtxColorIndexData* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+};
+
+struct J2DAnmVisibilityFull;
+
 class J2DWindowEx : public J2DWindow {
 public:
+    const J2DAnmVtxColor* getAnmVtxColor() const { return (const J2DAnmVtxColor*)mAnmVtxColor; }
+
     /* The preset a TEV stage is set to */
     enum stage_enum {
         STAGE_TEXTURE,

@@ -24,3 +24,10 @@ BOOL fn_801ED7B0(UnkStatus* status) {
     return result;
 }
 
+void fn_801ED7F0(UnkStatus* status) {
+    status->unk_0x0 = 1;
+    status->unk_0x4 = 0;
+    status->unk_0x8 = 0;
+    status->unk_0x9 = 0;
+}
+

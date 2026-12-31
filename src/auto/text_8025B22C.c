@@ -31,11 +31,6 @@ s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params
 void fn_80251AEC(UnkPlayer* self, s32 arg1);
 void fn_80268B3C(UnkPlayer* self);
 
-static inline s32 throwBoomerang(UnkPlayer* self, s32 id, s32 flags) {
-    return fn_801F9484(fn_801F856C(), 'BOME', self->mLayer, &self->mPos,
-                       ((self->mDirection & 7) << 4) | (id & 3) | flags, -1, id);
-}
-
 void fn_8025B22C(UnkPlayer* self) {
     if (self->mAnimTimer < 2) {
         self->mAnimFrame = 0;
@@ -49,9 +44,11 @@ void fn_8025B22C(UnkPlayer* self) {
 
     if (self->mAnimTimer == 6) {
         if (fn_802415CC(self) >= 2) {
-            self->mBoomerangId = throwBoomerang(self, self->mId, 0x100);
+            self->mBoomerangId = fn_801F9484(fn_801F856C(), 'BOME', self->mLayer, &self->mPos,
+                                             ((self->mDirection & 7) << 4) | (self->mId & 3) | 0x100, -1, self->mId);
         } else {
-            self->mBoomerangId = throwBoomerang(self, self->mId, 0);
+            self->mBoomerangId = fn_801F9484(fn_801F856C(), 'BOME', self->mLayer, &self->mPos,
+                                             ((self->mDirection & 7) << 4) | (self->mId & 3), -1, self->mId);
         }
     } else if (self->mAnimTimer == 16) {
         fn_80251AEC(self, 0);

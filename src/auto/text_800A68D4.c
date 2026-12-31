@@ -1708,6 +1708,26 @@ extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
     return self->mMaterial;
 }
 
+/* J2DPicture::prepend(JUTTexture*, f32) */
+extern "C" bool fn_800B5A00(J2DPictureEx* self, JUTTexture* texture, f32 blend) {
+    return self->insert(texture, 0, blend);
+}
+
+/* J2DPicture::prepend(const char*, JUTPalette*, f32) */
+extern "C" bool fn_800B5A30(J2DPictureEx* self, const char* name, JUTPalette* palette, f32 blend) {
+    return self->insert(name, palette, 0, blend);
+}
+
+/* J2DPicture::prepend(const char*, f32) */
+extern "C" bool fn_800B5A60(J2DPictureEx* self, const char* name, f32 blend) {
+    return self->insert(name, 0, blend);
+}
+
+/* J2DPicture::prepend(const ResTIMG*, JUTPalette*, f32) */
+extern "C" bool fn_800B5A90(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {
+    return self->insert(img, palette, 0, blend);
+}
+
 /* J2DPane::setAnimation(J2DAnmTransform*) */
 extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
 /* J2DPane::setAnimation(J2DAnmBase*) */

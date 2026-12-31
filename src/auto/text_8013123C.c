@@ -50,19 +50,23 @@ extern const f32 lbl_8053CCC0;
 void fn_801F02BC(UnkActor_8013123C* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
                  s32 arg7, s32 arg8);
 
-static inline void Mtx_makeScale(Mtx mtx, f32 x, f32 y, f32 z) {
+static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = lbl_8053CCA0;
     mtx[1][3] = lbl_8053CCA0;
     mtx[2][3] = lbl_8053CCA0;
-    mtx[0][0] = x;
-    mtx[0][1] = lbl_8053CCA0;
-    mtx[0][2] = lbl_8053CCA0;
-    mtx[1][0] = lbl_8053CCA0;
-    mtx[1][1] = y;
-    mtx[1][2] = lbl_8053CCA0;
-    mtx[2][0] = lbl_8053CCA0;
-    mtx[2][1] = lbl_8053CCA0;
-    mtx[2][2] = z;
+}
+
+/* sets the 3x3 part */
+static inline void Mtx_set33(Mtx mtx, f32 xx, f32 xy, f32 xz, f32 yx, f32 yy, f32 yz, f32 zx, f32 zy, f32 zz) {
+    mtx[0][0] = xx;
+    mtx[0][1] = xy;
+    mtx[0][2] = xz;
+    mtx[1][0] = yx;
+    mtx[1][1] = yy;
+    mtx[1][2] = yz;
+    mtx[2][0] = zx;
+    mtx[2][1] = zy;
+    mtx[2][2] = zz;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
@@ -106,8 +110,7 @@ void fn_8013123C(UnkActor_8013123C* self) {
 
     UnkDrawParams_init(&params);
     params.unk_0x1D = 1;
-    Mtx_clearTranslation(mtx);
-    Mtx_setScale(mtx, lbl_8053CCC0, lbl_8053CCC0, lbl_8053CCC0);
+    Mtx_makeScale(mtx, lbl_8053CCC0, lbl_8053CCC0, lbl_8053CCC0);
     params.mMtx = &mtx;
     fn_801F02BC(self, lbl_8046513C, self->unk_0x240 + 0x14C, lbl_8053CCA8, lbl_8053CCA8, &params, 0x407, 1, 0);
 }

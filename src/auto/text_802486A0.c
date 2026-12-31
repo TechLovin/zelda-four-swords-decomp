@@ -18,8 +18,8 @@ public:
 
     /* number of players in this player's group */
     s32 getGroupNum() const {
-        s32 num = 0;
         s32 index = getIndex();
+        s32 num = 0;
         for (s32 i = 0; i < 4; i++) {
             if (i == index) {
                 num++;

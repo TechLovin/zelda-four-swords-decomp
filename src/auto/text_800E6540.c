@@ -182,8 +182,7 @@ static inline void JPAList_push_front(JPAList* self, JPANode* node) {
 }
 
 static inline u32 JPABaseEmitter_getRandom(JPABaseEmitter* self) {
-    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
-    return self->mRandomSeed;
+    return self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
 }
 
 /* 0.0f to 1.0f */
@@ -332,6 +331,19 @@ void fn_800E9F24(void) {
 
 void fn_800EA584(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
+}
+
+void fn_800EA58C(JPAEmitterWorkData* work) {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    work->mVolumePos.x = work->mVolumePos.y = work->mVolumePos.z = 0.0f;
+    z = JPABaseEmitter_getRandomZH(work->mEmitter);
+    y = JPABaseEmitter_getRandomZH(work->mEmitter);
+    x = JPABaseEmitter_getRandomZH(work->mEmitter);
+    TVec3f_set(&work->mVelOmni, x, y, z);
+    TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
 }
 
 JPADynamicsBlock* fn_800EAF38(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {

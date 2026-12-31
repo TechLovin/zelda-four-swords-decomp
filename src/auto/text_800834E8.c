@@ -765,12 +765,14 @@ s32 fn_8008544C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x70);
 }
 
-void fn_80083A3C(void);
-void fn_80085454(void) {
-    fn_80083A3C();
-}
-
 #pragma cplusplus on
+
+extern "C" s32 fn_80083A3C(JKRHeap* heap); /* JKRHeap::getFreeSize */
+
+/* JKRSolidHeap::getTotalFreeSize */
+extern "C" s32 fn_80085454(JKRHeap* self) {
+    return fn_80083A3C(self);
+}
 
 typedef void* OSMessage;
 

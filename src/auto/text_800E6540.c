@@ -218,8 +218,17 @@ static inline u32 JPAExTexShape_getSecondTexIdx(const JPAExTexShape* self) {
     return self->mData->mSecondTexIdx;
 }
 
+typedef void (*JPAEmitterFunc)(struct JPAEmitterWorkData* work);
+typedef void (*JPAParticleFunc)(struct JPAEmitterWorkData* work, struct JPABaseParticle* ptcl);
+
 struct JPAResource {
-    /* 0x00 */ u8 unk_0x0[0x1C];
+    /* 0x00 */ JPAEmitterFunc* mCalcEmitterFuncs;
+    /* 0x04 */ JPAEmitterFunc* mDrawEmitterFuncs;
+    /* 0x08 */ JPAEmitterFunc* mDrawEmitterChildFuncs;
+    /* 0x0C */ JPAParticleFunc* mCalcParticleFuncs;
+    /* 0x10 */ JPAParticleFunc* mDrawParticleFuncs;
+    /* 0x14 */ JPAParticleFunc* mCalcParticleChildFuncs;
+    /* 0x18 */ JPAParticleFunc* mDrawParticleChildFuncs;
     /* 0x1C */ JPABaseShape* mBaseShape;
     /* 0x20 */ JPAExtraShape* mExtraShape;
     /* 0x24 */ void* unk_0x24;

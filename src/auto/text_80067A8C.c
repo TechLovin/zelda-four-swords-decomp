@@ -3531,7 +3531,7 @@ s32 fn_80075990(s32 chan, s32 paletteColor, s32 paletteSpeed, u8* programp, s32 
     if (chan & ~3) {
         return 4;
     }
-    if (length == 0 || length > 0x40000) {
+    if (length == 0 || 0x40000 < length) {
         return 4;
     }
     if (paletteSpeed < -4 || paletteSpeed > 4) {
@@ -4412,7 +4412,7 @@ extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data
 }
 
 #pragma cplusplus on
-extern "C" const char* fn_800786D8(const TSequenceProcessor* self) {
+extern "C" const char* fn_800786D8(TSequenceProcessor* self) {
     const TResource* resource = self->getResourceCache();
 
     return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,

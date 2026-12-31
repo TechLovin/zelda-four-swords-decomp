@@ -143,12 +143,8 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);             /* JSUPtrList::a
 
 static inline void JAISeq_delete(JAISeq* seq) {
     if (seq != NULL) {
-        seq->mSound.vtbl = lbl_8049175C;
         if (&seq->mTrack != NULL) {
             fn_8003626C(&seq->mTrack, -1);
-        }
-        if (&seq->mLink != NULL) {
-            fn_80086E44(&seq->mLink, 0);
         }
         fn_80028AD8(&lbl_804B221C, seq, sizeof(JAISeq));
     }

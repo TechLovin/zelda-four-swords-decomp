@@ -105,3 +105,19 @@ static inline u8 isBlockedBy(const UnkActor_803798D0* actor, const UnkRect* rect
     }
     return FALSE;
 }
+
+s32 fn_803798D0(UnkActor_803798D0* self) {
+    UnkRect rect;
+    s32 count;
+    s32 i;
+
+    UnkActor_getRect(self, &rect);
+
+    count = getCount(fn_801F856C());
+    for (i = 0; i < count; i++) {
+        if (i != self->mId && isBlockedBy(getActor(fn_801F856C(), i), &rect)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

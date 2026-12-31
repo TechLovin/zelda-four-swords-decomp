@@ -484,6 +484,10 @@ void fn_800AEE74(J2DTevBlock1* self, u8 flag) {
     self->mUndeleteFlag &= flag;
 }
 
+void fn_800AEE84(J2DTevBlock1* self) {
+    self->mUndeleteFlag &= 0x7F;
+}
+
 void fn_800AEE94(void) {
 
 }

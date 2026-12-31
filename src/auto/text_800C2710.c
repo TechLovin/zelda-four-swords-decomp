@@ -2298,7 +2298,7 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
 
 #pragma cplusplus on
 extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo);
-s32 fn_800CEBB4(J3DShapeFactory* self, u32 count) {
+extern "C" s32 fn_800CEBB4(J3DShapeFactory* self, u32 count) {
     return (count * 0xC0 + 0x1F) & ~0x1F;
 }
 

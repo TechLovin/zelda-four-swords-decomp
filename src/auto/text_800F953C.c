@@ -138,10 +138,10 @@ static inline void getArmPos(UnkOwner_800F953C* owner, Vec3f* out) {
         angle = owner->mAngleEven;
         dist = (f32)(((count >> 1) + 1) * -20) - lbl_8053BFF8;
     }
-    owner->mCount++;
     pos.x = dist * lbl_8052EBC0[(u16)angle >> 5].sin + owner->mPos.x;
     pos.y = dist * lbl_8052EBC0[(u16)angle >> 5].cos + owner->mPos.y;
     pos.z = lbl_8053BFFC + owner->mPos.z;
+    owner->mCount++;
     Vec3f_copy(out, &pos);
 }
 

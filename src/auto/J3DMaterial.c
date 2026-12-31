@@ -320,6 +320,15 @@ J3DIndTexCoordScale* fn_800BE7A8(J3DIndTexCoordScale* self) {
     return self;
 }
 
+J3DIndTexMtx* fn_800BE7B4(J3DIndTexMtx* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
     fn_800E48EC(self, &lbl_804634D4);
     return self;

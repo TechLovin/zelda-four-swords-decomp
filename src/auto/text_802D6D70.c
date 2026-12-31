@@ -52,6 +52,10 @@ u8 fn_802DA000(void) {
     return lbl_8053AB10->unk_0x24->unk_0x1E8;
 }
 
+u8 fn_802DCD0C(void) {
+    return lbl_8053AB10->unk_0x24->unk_0x1E8;
+}
+
 void fn_802DD548(void) {
 
 }

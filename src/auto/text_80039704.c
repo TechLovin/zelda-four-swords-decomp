@@ -101,3 +101,7 @@ void fn_800399FC(JASTrackPort* port, u32 index, u16 value) {
     port->mValues[index] = value;
 }
 
+s32 fn_80039B18(void) {
+    return 0x564F4943;
+}
+

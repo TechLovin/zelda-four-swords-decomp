@@ -643,6 +643,11 @@ void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameIni
 u32 fn_80067334(f64 value);                           /* __cvt_fp2unsigned */
 }
 
+/* Index of an alpha compare combination in j3dAlphaCmpTable */
+static inline u32 calcAlphaCmpID(u32 comp0, u32 op, u32 comp1) {
+    return (comp0 << 5) + (op << 3) + comp1;
+}
+
 static inline f32 J3DCalcZValue(const f32 (*mtx)[4], Vec v) {
     return mtx[2][0] * v.x + mtx[2][1] * v.y + mtx[2][2] * v.z + mtx[2][3];
 }
@@ -680,6 +685,26 @@ void* fn_800BDD20(void* self, s16 flag) {
         }
     }
     return self;
+}
+
+J3DTexGenBlockBasic* fn_800BDD68(s32 flags) {
+    J3DTexGenBlockBasic* block;
+
+    switch (flags) {
+        case 0x08000000:
+            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
+            if (block != NULL) {
+                J3DTexGenBlock4_ct(block);
+            }
+            return block;
+        case 0:
+        default:
+            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
+            if (block != NULL) {
+                J3DTexGenBlockBasic_ct(block);
+            }
+            return block;
+    }
 }
 
 extern u8 lbl_8049B5F4[];
@@ -1611,12 +1636,12 @@ void fn_800C19AC(void) {
     u8 texMtx[] = { 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60 };
     u32 i;
     u32 j;
-    int k;
+    u32 k;
 
     for (i = 0; i < 11; i++) {
         for (j = 0; j < 21; j++) {
-            for (k = 0; k < 11; k++) {
-                u32 idx = i * 231 + j * 11 + k;
+            for (k = 0; (int)k < 11; k++) {
+                u32 idx = k + (j * 11 + i * 231);
                 lbl_80536E8C[idx].mTexGenType = i;
                 lbl_80536E8C[idx].mTexGenSrc = j;
                 lbl_80536E8C[idx].mTexGenMtx = texMtx[k];
@@ -1630,14 +1655,14 @@ extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800C1B0C(void) {
-    u8* table = lbl_805397B4;
     for (u32 i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
             for (u32 k = 0; k < 8; k++) {
                 u32 idx = i * 32 + j * 8 + k;
-                table[idx * 3 + 0] = i;
-                table[idx * 3 + 1] = j;
-                table[idx * 3 + 2] = k;
+                u8* entry = &lbl_805397B4[idx * 3];
+                entry[0] = i;
+                entry[1] = j;
+                entry[2] = k;
             }
         }
     }

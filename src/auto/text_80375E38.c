@@ -52,10 +52,17 @@ static inline UnkActor* getActor(const UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
 
+static inline u32 getParams(const UnkActor* self) {
+    return self->mParams;
+}
+
+static inline u32 getSwitchId(u32 params, s32 index) {
+    return (params >> lbl_80475138[index]) & 0x1F;
+}
+
 void fn_80375E38(UnkActor* self) {
     s32 count = getCount(fn_801F856C());
     s32 i;
-    s32 j;
 
     for (i = 0; i < count; i++) {
         UnkActor* actor = getActor(fn_801F856C(), i);
@@ -63,6 +70,7 @@ void fn_80375E38(UnkActor* self) {
         if (actor != NULL && (actor->mType == 'SWT4' || actor->mType == 'LOSW') &&
             self->unk_0x170 == actor->unk_0x170) {
             u32 params = actor->mParams;
+            s32 j;
 
             for (j = 0; j < 4; j++) {
                 if (self->unk_0x248 == ((params >> lbl_80475138[j]) & 0x1F)) {

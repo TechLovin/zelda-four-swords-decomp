@@ -47,11 +47,12 @@ void fn_8009304C(JUTXfb* self);
 static inline void saveResetData(void) {
     int i;
     int j;
+    int index = 0;
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int index = i * 8 + j;
             ((u8*)0x80700000)[index] = lbl_80529DEC.unk_0x216[index];
+            index++;
         }
     }
 }

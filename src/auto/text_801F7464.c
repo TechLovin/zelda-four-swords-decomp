@@ -23,21 +23,6 @@ public:
     /* 0x0008 */ UnkObject* mObjects[0x400];
     /* 0x1008 */ s32 mCount;
 };
-
-static inline s32 findOther(UnkObjectManager* self, s32 count, s32 arg1, s32 arg2) {
-    s32 result = -1;
-
-    for (s32 i = 0; i < count; i++) {
-        UnkObject* object = self->get(i);
-
-        if (object != 0 && object->unk_0x11C != 0 && arg1 == object->unk_0x4 && arg2 != object->unk_0x198 &&
-            fn_801CC960(object)) {
-            result = self->get(i)->unk_0x198;
-            break;
-        }
-    }
-    return result;
-}
 #pragma cplusplus reset
 
 #pragma exceptions on

@@ -1273,6 +1273,11 @@ typedef struct GXColor {
     /* 0x3 */ u8 a;
 } GXColor; // size 0x4
 
+// Dolphin SDK GXPixel.c
+typedef struct GXFogAdjTable {
+    /* 0x0 */ u16 r[10];
+} GXFogAdjTable; // size 0x14
+
 typedef struct GXColorS10 {
     /* 0x0 */ s16 r;
     /* 0x2 */ s16 g;

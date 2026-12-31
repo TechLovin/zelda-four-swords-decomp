@@ -40,3 +40,28 @@ s32 fn_8030AAF4(s32 player) {
     }
     return -999;
 }
+
+void fn_8030AB38(UnkStruct_8030ABFC* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x4[i] = 0;
+        self->unk_0x14[i] = 0;
+        self->unk_0x24[i] = 0;
+        self->unk_0x34[i] = 0;
+        self->unk_0x84[i] = 0;
+        self->unk_0x94[i] = 0;
+        self->unk_0xA4[i] = 0;
+        lbl_8053AD38[i] = 0;
+        lbl_8053AD34[i] = 0;
+        self->unk_0xC4[i] = 0;
+        self->unk_0xD4[i] = 3;
+        self->unk_0xD8[i] = 0;
+        self->unk_0xDC[i] = 0;
+        self->unk_0xE0[i] = 0;
+        self->unk_0xB4[i] = 0;
+    }
+    self->unk_0xE4 = 0;
+    self->unk_0xE5 = 0;
+}
+

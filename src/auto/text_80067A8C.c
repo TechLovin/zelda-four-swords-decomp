@@ -1415,9 +1415,10 @@ extern "C" const char* fn_80077FD4(TProcessor* self) {
 
 /* next choice, 32-bit offsets */
 extern "C" const char* fn_80077FF0(TProcessor* self) {
+    u32 value;
     const u32* offset = (const u32*)self->mSelectOffset;
-    u32 value = *offset;
 
+    value = *offset;
     self->mSelectOffset = offset + 1;
     return self->mSelectBase + value;
 }

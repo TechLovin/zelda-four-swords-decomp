@@ -19,6 +19,13 @@ typedef struct UnkEffect {
     u32 unk_0xF4;
 } UnkEffect;
 
+typedef struct UnkStruct_80196CF4 {
+    u8 unk_0x00[0x98];
+    Vec3f unk_0x98;
+    u8 unk_0xA4[0xB0 - 0xA4];
+    Vec2f unk_0xB0;
+} UnkStruct_80196CF4;
+
 typedef struct UnkActor {
     void* vtable;
     void* unk_0x004;

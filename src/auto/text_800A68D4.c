@@ -1550,6 +1550,19 @@ extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
     }
     return self;
 }
+
+extern "C" bool fn_800AD76C(J2DTevBlock16* self, JUTFont* font) {
+    if (font == NULL) {
+        return false;
+    }
+    if (self->field_0x1B1) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->field_0x1B1 = false;
+    return true;
+}
+
 #pragma use_lmw_stmw reset
 
 /* J2DTevBlock16::shiftDeleteFlag(u8, bool) */

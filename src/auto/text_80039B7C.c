@@ -102,10 +102,9 @@ struct JAUAudioArcInterpreter {
     /* 0x40 */ virtual s32 readCommandMore(u32 command); /* fn_8003A5DC */
 
     u32 readU32() {
-        const u32* ptr = mParsePointer;
-        u32 value = *ptr;
+        u32 value = *mParsePointer;
 
-        mParsePointer = ptr + 1;
+        mParsePointer++;
         return value;
     }
 
@@ -231,15 +230,15 @@ extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
             break;
         }
         case 'sect': {
-            const u8** ptr = (const u8**)&self->mParsePointer;
+            const u8** bytes = (const u8**)&self->mParsePointer;
             u8 arg0;
             u8 arg1;
             u8 arg2;
 
-            (*ptr)++;
-            arg0 = *(*ptr)++;
-            arg1 = *(*ptr)++;
-            arg2 = *(*ptr)++;
+            (*bytes)++;
+            arg0 = *(*bytes)++;
+            arg1 = *(*bytes)++;
+            arg2 = *(*bytes)++;
             self->readMaxSeCategory(arg0, arg1, arg2);
             break;
         }

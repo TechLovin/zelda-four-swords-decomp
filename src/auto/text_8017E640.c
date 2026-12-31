@@ -7,6 +7,33 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+typedef struct UnkStruct_8017EAB4 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ s32 unk_0x24;
+    /* 0x28 */ u8 unk_0x28[0x14];
+    /* 0x3C */ Vec3f unk_0x3C;
+    /* 0x48 */ u8 unk_0x48[0x74];
+    /* 0xBC */ u8 unk_0xBC;
+    /* 0xBD */ u8 unk_0xBD;
+    /* 0xBE */ u8 unk_0xBE;
+    /* 0xBF */ u8 unk_0xBF[0x35];
+    /* 0xF4 */ u32 unk_0xF4;
+} UnkStruct_8017EAB4;
+
+typedef struct UnkStruct_8053AB10_30 {
+    /* 0x000 */ u8 unk_0x000[0x284];
+    /* 0x284 */ u8 unk_0x284;
+    /* 0x285 */ u8 unk_0x285[0x7];
+    /* 0x28C */ f32 unk_0x28C;
+} UnkStruct_8053AB10_30;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x30];
+    /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
+} UnkStruct_8053AB10;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
 
 void fn_8017EADC(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     dst->x = src->x;

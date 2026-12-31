@@ -96,3 +96,34 @@ void fn_8045A114(void) {
         lbl_8053A2B4 = 1;
     }
 }
+
+extern void* lbl_80495450[];
+extern void* lbl_80495480[];
+extern void* lbl_804954D8[];
+extern void* lbl_804954F8[];
+extern void* lbl_804B2074[];
+extern void* fn_80021D60(void* self, s16 shouldDelete);
+extern void dtor_80084580(void* self);
+void** fn_8045A338(void** self, s16 shouldDelete) {
+    if (self != NULL) {
+        *self = lbl_804B2074;
+        if (self != NULL) {
+            *self = lbl_804954D8;
+            if (self != NULL) {
+                *self = lbl_804954F8;
+                if (self != NULL) {
+                    *self = lbl_80495480;
+                    if (self != NULL) {
+                        *self = lbl_80495450;
+                        fn_80021D60(self, 0);
+                    }
+                }
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+

@@ -3267,6 +3267,11 @@ void __GXFifoInit(void) {
     lbl_8053A6CC = NULL;
 }
 
+void fn_8005A224(void) {
+    SET_REG_FIELD(__GXData->cpEnable, 1, 0, 1);
+    GX_SET_CP_REG(1, __GXData->cpEnable);
+}
+
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }
@@ -3364,6 +3369,32 @@ s32 fn_80063508(void) {
 
 s32 fn_80063510(void) {
     return 0;
+}
+
+s32 fn_80063518(s32 command) {
+    s32 error;
+    s32 replyBufferId;
+    s32 bufferId;
+    TRKBuffer* buffer;
+
+    error = fn_80061784(&bufferId, &buffer);
+    if (error == 0) {
+        if (error == 0) {
+            if (command == 0x90) {
+                fn_80063F80(buffer);
+            } else {
+                fn_80063EFC(buffer);
+            }
+        }
+
+        error = fn_80063100(buffer, &replyBufferId, 2, 3, TRUE);
+        if (error == 0) {
+            fn_800616F4(replyBufferId);
+        }
+        fn_800616F4(bufferId);
+    }
+
+    return error;
 }
 
 void fn_800635E8(void* dst, int val, u32 n) {

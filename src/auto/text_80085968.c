@@ -1,6 +1,9 @@
 /* Functions from 0x80085968 to 0x8008CAA4, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+
+#pragma use_lmw_stmw on
+
 typedef struct HeapState {
     /* 0x0 */ u32 mUsedSize;
     /* 0x4 */ u32 mCheckCode;

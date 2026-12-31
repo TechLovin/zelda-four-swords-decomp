@@ -73,23 +73,6 @@ static inline void JASDisposer_dt(JASDisposer* self) {
     }
 }
 
-static inline void JSUTree_dt(JSUTree* self) {
-    if (self != NULL) {
-        if (&self->mLink != NULL) {
-            fn_80086E44(&self->mLink, 0);
-        }
-        if (&self->mList != NULL) {
-            fn_80086EDC(&self->mList, 0);
-        }
-    }
-}
-
-static inline void JASHeap_dt(JASHeap* self) {
-    if (self != NULL) {
-        JSUTree_dt(&self->mTree);
-    }
-}
-
 extern u8 lbl_804919E4[];
 extern u8 lbl_80491A88[];
 extern s32 lbl_80539BD8[2];

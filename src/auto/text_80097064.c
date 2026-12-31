@@ -618,6 +618,36 @@ extern "C" bool fn_800A4580(const J2DWindowEx* self, u8 index) {
 extern "C" void fn_800A45DC(J2DWindowEx* self, void* arg1) {
     self->unk_0x174 = arg1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A45E4(J2DWindowEx* self, const J3DAnmVtxColorKey* anm) {
+    self->mAnmVtxColor = anm;
+    self->mAnmVtxColorFlag = 0;
+    if (anm != 0) {
+        u32 tableNum = J3DAnmVtxColorKey_getAnmTableNum(anm, 0);
+        for (u8 i = 0; i < 4; i++) {
+            if (self->mVtxColorIndex[i] != 0xFFFF) {
+                for (u16 j = 0; j < tableNum; j++) {
+                    J3DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
+                    u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
+                    for (u16 k = 0; k < data->mNum; k++) {
+                        if (self->mVtxColorIndex[i] == indices[k]) {
+                            self->mAnmVtxColor = anm;
+                            self->mAnmVtxColorFlag |= 1 << i;
+                            goto next;
+                        }
+                    }
+                }
+            }
+        next:;
+        }
+    }
+    if (self->mAnmVtxColorFlag == 0) {
+        self->mAnmVtxColor = 0;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

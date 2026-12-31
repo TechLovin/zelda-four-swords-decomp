@@ -33,6 +33,10 @@ s32 fn_800BECD0(void) {
     return 0;
 }
 
+s32 fn_800BECD8(void) {
+    return 0;
+}
+
 void fn_800BECE0(void) {
 
 }

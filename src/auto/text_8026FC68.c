@@ -23,6 +23,13 @@ typedef struct UnkPlayer {
 
 extern const f32 lbl_80540288; /* 1.0f */
 
+s32 fn_8026FC68(UnkPlayer* player) {
+    if (player->unk_0xB9C != 0) {
+        return player->unk_0x3DC;
+    }
+    return -1;
+}
+
 u8 fn_8026FC84(UnkPlayer* player) {
     return player->unk_0xB9B;
 }

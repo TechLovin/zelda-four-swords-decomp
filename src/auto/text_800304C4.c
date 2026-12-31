@@ -66,6 +66,16 @@ void fn_800306DC(JASDrumSet* self, s32 index, JASPerc* perc) {
     self->mPercs[index] = perc;
 }
 
+void fn_800306EC(JASPerc* self) {
+    self->unk_0x0 = lbl_8053B1B0;
+    self->unk_0x4 = lbl_8053B1B0;
+    self->unk_0x8 = lbl_8053B1B8;
+    self->unk_0xC = 1000;
+    self->mEffects = NULL;
+    self->mVeloRegionCount = 0;
+    self->mVeloRegions = NULL;
+}
+
 void fn_8003071C(JASPerc* self, u32 count, JKRHeap* heap) {
     fn_800845A4(self->mVeloRegions);
     self->mVeloRegions = fn_80084514(count * sizeof(JASVeloRegion), heap, 0);

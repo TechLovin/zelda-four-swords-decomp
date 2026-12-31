@@ -22,6 +22,14 @@ extern u8 lbl_804919BC[]; /* JASInst vtable */
 
 void dtor_80084580(void* ptr); /* operator delete */
 
+void fn_80027B18(void* ptr, u32 size); /* JASCalc::bzero */
+JASDrumSet* fn_800304C4(JASDrumSet* self) {
+    self->vtable = lbl_804919BC;
+    self->vtable = lbl_80491A50;
+    fn_80027B18(self->mPercs, sizeof(self->mPercs));
+    return self;
+}
+
 JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80491A50;

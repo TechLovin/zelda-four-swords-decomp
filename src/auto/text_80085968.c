@@ -656,6 +656,33 @@ extern "C" bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     return result;
 }
 
+/* JSUPtrList::prepend */
+extern "C" bool fn_80087010(JSUPtrList* self, JSUPtrLink* link) {
+    bool result = link->mList == 0;
+
+    if (!result) {
+        result = fn_80087298(link->mList, link);
+    }
+    if (result) {
+        if (self->mLength == 0) {
+            link->mList = self;
+            link->mPrev = 0;
+            link->mNext = 0;
+            self->mTail = link;
+            self->mHead = link;
+            self->mLength = 1;
+        } else {
+            link->mList = self;
+            link->mPrev = 0;
+            link->mNext = self->mHead;
+            self->mHead->mPrev = link;
+            self->mHead = link;
+            self->mLength++;
+        }
+    }
+    return result;
+}
+
 /* JSUPtrList::remove */
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link) {
     bool result = link->mList == self;

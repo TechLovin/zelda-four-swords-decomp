@@ -56,7 +56,7 @@ static inline void setPlayerEntry(u32 player, s32 index, u8 arg2, u8 arg3, u8 ar
     lbl_80506DD8[player] = fn_8022EA0C(player);
 }
 
-static inline UnkPacket_802F53F4* getPacket(UnkStruct_802F53F4* self, u32 player) {
+static inline UnkPacket_802F53F4* getPacket(UnkStruct_802F53F4* self, s32 player) {
     return self->mPackets[player];
 }
 

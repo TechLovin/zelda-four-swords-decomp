@@ -24,3 +24,18 @@ extern const f32 lbl_8053C518;
 void fn_801F5938(void);
 void* fn_8011921C(void);
 void fn_8011888C(void* list, UnkStruct_8010DF98* object);
+
+#pragma exceptions on
+void fn_8010DF98(UnkStruct_8010DF98* self) {
+    fn_801F5938();
+    fn_8011888C(fn_8011921C(), self);
+    self->unk_0x60 = lbl_8053C510;
+    self->unk_0x64 = lbl_8053C510;
+    self->unk_0x68 = lbl_8053C514;
+    self->unk_0x6C = lbl_8053C514;
+    self->unk_0x80 = lbl_8053C518;
+    self->unk_0x84 = lbl_8053C518;
+    self->unk_0x88 = lbl_8053C518;
+    self->unk_0x8C = lbl_8053C518;
+    self->unk_0x108 = 0;
+}

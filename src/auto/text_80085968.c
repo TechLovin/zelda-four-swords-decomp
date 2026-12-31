@@ -1391,6 +1391,32 @@ extern "C" void fn_80087AC0(void) {
     }
 }
 
+#pragma cplusplus on
+extern "C" JUTConsole* fn_80087EE0(JUTConsole* self, u32 columns, u32 maxLines, bool param_3) {
+    fn_8007E6F4(self);
+    self->vtable = lbl_804990B8;
+    self->mListNode.mNext = 0;
+    self->mListNode.mPrev = 0;
+    self->unk_0x5C.set(0xFFFFFFFF);
+    self->unk_0x60.set(0xFFFFFFFF);
+    self->unk_0x2C = param_3;
+    self->mColumns = columns;
+    self->mMaxLines = maxLines;
+    setPosition(self, 30, 50);
+    setHeight(self, 20);
+    self->mFont = 0;
+    setVisible(self, true);
+    self->unk_0x69 = 0;
+    self->unk_0x6A = 0;
+    self->unk_0x6B = 0;
+    setOutput(self, 1);
+    self->unk_0x5C.set(0, 0, 0, 100);
+    self->unk_0x60.set(0, 0, 0, 230);
+    self->unk_0x64 = 8;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* JUTConsole::~JUTConsole */

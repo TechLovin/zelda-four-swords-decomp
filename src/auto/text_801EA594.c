@@ -44,15 +44,17 @@ static inline void removeEntry(SortList* self, s32 i) {
 }
 
 static inline u8 removeFinished(SortList* self) {
+    u8 removed = FALSE;
     s32 i;
 
     for (i = 0; i < self->count; i++) {
         if (self->entries[i].unk_0x8 == -1) {
             removeEntry(self, i);
-            return TRUE;
+            removed = TRUE;
+            break;
         }
     }
-    return FALSE;
+    return removed;
 }
 
 void fn_801EA594(SortList* self) {

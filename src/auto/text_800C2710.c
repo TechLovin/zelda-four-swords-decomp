@@ -3955,10 +3955,6 @@ extern "C" void* fn_800CECB4(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
-extern "C" void fn_800CF2B0(J3DAnmFullLoader* self) {
-    self->vtable = lbl_8049AE38;
-    self->vtable = lbl_8049AE24;
-}
 
 class J3DAnmLoaderBase {
 public:

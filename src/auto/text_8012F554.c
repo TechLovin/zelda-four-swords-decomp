@@ -36,3 +36,12 @@ static inline void UnkList_80128398_ct(UnkList_80128398* self) {
     self->mCount = 0;
     UnkList_80128398_clear(self);
 }
+
+UnkList_80128398* fn_8012F554(void) {
+    if (!lbl_8053AAB8) {
+        UnkList_80128398_ct(&lbl_804BDDFC);
+        __register_global_object(&lbl_804BDDFC, fn_8012F64C, &lbl_804BDDF0);
+        lbl_8053AAB8 = 1;
+    }
+    return &lbl_804BDDFC;
+}

@@ -227,8 +227,14 @@ static inline f32 sqrtf(f32 x) {
     return x;
 }
 
+static inline void setSceneFlag(s32 flag, u8 value, u8 arg2) {
+    fn_802D8050(fn_802D6A9C(), flag, value, arg2);
+}
+
 static inline void setFlag(s32 flag, u8 value) {
-    fn_802D8050(fn_802D6A9C(), flag, value, 0xFF);
+    if (flag != 0) {
+        setSceneFlag(flag, value, 0xFF);
+    }
 }
 
 static inline void setCameraTarget(UnkStruct_8053AB10_0x24* camera, f32 x, f32 y) {
@@ -261,7 +267,9 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
     case 0:
         if (self->unk_0x25C != 0) {
             if (self->unkVirtual_0x34()) {
-                setFlag(self->unk_0x254, 1);
+                if (self->unk_0x254 != 0) {
+                    setFlag(self->unk_0x254, 1);
+                }
                 self->unk_0x94 = 1;
             } else {
                 self->unk_0x94 = 0;
@@ -288,7 +296,9 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
     case 2:
         if (self->unk_0x25C != 0) {
             if (!self->unkVirtual_0x34()) {
-                setFlag(self->unk_0x254, 1);
+                if (self->unk_0x254 != 0) {
+                    setFlag(self->unk_0x254, 1);
+                }
                 self->unk_0x94 = 1;
             } else {
                 self->unk_0x94 = 0;
@@ -330,7 +340,9 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
             }
         }
         if (self->unk_0x258 == 0) {
-            setFlag(self->unk_0x254, 1);
+            if (self->unk_0x254 != 0) {
+                setFlag(self->unk_0x254, 1);
+            }
             self->unk_0x11C = 0;
             break;
         }
@@ -374,7 +386,9 @@ extern "C" void fn_801B3FC4(UnkActor* self) {
         if (fn_80388CAC(self->mPlayerIndex, self->unk_0x198)) {
             if (self->unk_0x250 == 3) {
                 fn_801F6884(fn_801F856C());
-                setFlag(self->unk_0x254, 1);
+                if (self->unk_0x254 != 0) {
+                    setFlag(self->unk_0x254, 1);
+                }
                 self->unk_0x11C = 0;
             } else {
                 self->mTimer = 90;

@@ -84,13 +84,18 @@ typedef struct JPAEmitterManager {
     /* 0x04 */ JSUPtrList mFreeList;
     /* 0x10 */ JPAList mPtclFreeList;
     /* 0x1C */ JPAResourceManager** mResMgrs;
-    /* 0x20 */ void* mWorkData;
+    /* 0x20 */ struct JPAEmitterWorkData* mWorkData;
 } JPAEmitterManager;
 
+typedef f32 Mtx[3][4];
+
 typedef struct JPABaseEmitter {
-    /* 0x000 */ u8 unk_0x0[0x58];
+    /* 0x000 */ u8 unk_0x0[0xC];
+    /* 0x00C */ TVec3f mLocalTrans;
+    /* 0x018 */ u8 unk_0x18[0x40];
     /* 0x058 */ JSUPtrLink mLink;
-    /* 0x068 */ u8 unk_0x68[0x3C];
+    /* 0x068 */ Mtx mGlobalRot;
+    /* 0x098 */ TVec3f mGlobalScl;
     /* 0x0A4 */ TVec3f mGlobalTrans;
     /* 0x0B0 */ u8 unk_0xB0[0x8];
     /* 0x0B8 */ GXColor mGlobalPrmClr;

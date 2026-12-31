@@ -133,7 +133,7 @@ s32 fn_8030AAF4(s32 player);
 s32 fn_8037E7AC(s32 player);
 void fn_803A28A8(UnkActorState* self, s32 character) {
     if (self->mActor->unk_0x1AA == 0) {
-        s8 lead = (u8)(character >> 8);
+        s8 lead = (character & 0xFF00) >> 8;
         if (character == '\n') {
             self->unk_0x54++;
             if (self->unk_0x58 == 1) {
@@ -312,6 +312,39 @@ void fn_803A2CB0(UnkActorState* self, u8 arg1, s32 arg2) {
             break;
         case 0:
             break;
+    }
+    self->unk_0x50++;
+}
+
+void fn_803A2E48(UnkActorState* self, s32 number) {
+    u8 started = FALSE;
+    s32 digit;
+
+    if (number < 0) {
+        number *= -1;
+        self->unk_0x50++;
+    }
+    digit = number / 10000;
+    number %= 10000;
+    if (digit != 0) {
+        started = TRUE;
+        self->unk_0x50++;
+    }
+    digit = number / 1000;
+    number %= 1000;
+    if (digit != 0 || started) {
+        started = TRUE;
+        self->unk_0x50++;
+    }
+    digit = number / 100;
+    number %= 100;
+    if (digit != 0 || started) {
+        started = TRUE;
+        self->unk_0x50++;
+    }
+    digit = number / 10;
+    if (digit != 0 || started) {
+        self->unk_0x50++;
     }
     self->unk_0x50++;
 }

@@ -39,3 +39,26 @@ extern const f32 lbl_805438FC;     /* 15.0f */
 
 u8 fn_8037AA28(void);
 void fn_8037AA34(void);
+
+void fn_80409330(UnkStruct_80409330* self) {
+    s32 i;
+
+    fn_8037AA34();
+    if (fn_8037AA28() == 0x1A) {
+        if (self->unk_0x65D == 0) {
+            for (i = 0; i < 15; i++) {
+                self->unk_0x65D = 1;
+            }
+        }
+        self->unk_0x350 = 15;
+    } else if (fn_8037AA28() == 0x19) {
+        self->unk_0x668 = 1;
+    }
+
+    if (self->unk_0x663 != 0) {
+        self->unk_0x434 += 0x200;
+        self->unk_0x436 += 0x400;
+        self->unk_0x3A0 = lbl_805438FC * lbl_8052EBC0[(u16)self->unk_0x434 >> 5].sin;
+        self->unk_0x3A4 = lbl_805438E8 * lbl_8052EBC0[(u16)self->unk_0x436 >> 5].sin;
+    }
+}

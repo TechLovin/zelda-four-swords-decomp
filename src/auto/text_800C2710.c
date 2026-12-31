@@ -1172,12 +1172,21 @@ typedef struct J3DShapePacket {
     /* 0x34 */ u8 unk_0x34[0x8];
 } J3DShapePacket; /* size = 0x3C */
 
+typedef struct J3DModelVtbl {
+    /* 0x00 */ void* unk_0x00[2];
+    /* 0x08 */ void (*update)(struct J3DModel* self);
+    /* 0x0C */ void (*entry)(struct J3DModel* self);
+    /* 0x10 */ void (*calc)(struct J3DModel* self);
+    /* 0x14 */ void* unk_0x14[4];
+} J3DModelVtbl; /* size = 0x24 */
+
 typedef struct J3DModel {
     J3DModelData* getModelData() { return mModelData; }
     Mtx33* getNrmMtxPtr() const { return mMtxBuffer->getNrmMtxPtr(); }
     Mtx33* getBumpMtxPtr(int idx) const { return mMtxBuffer->getBumpMtxPtr(idx); }
+    u32 checkFlag(u32 flag) const { return mFlags & flag; }
 
-    /* 0x00 */ void* vtable;
+    /* 0x00 */ J3DModelVtbl* vtable;
     /* 0x04 */ J3DModelData* mModelData;
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u8 unk_0x0C[0x48];
@@ -1189,11 +1198,14 @@ typedef struct J3DModel {
 } J3DModel; /* the rest isn't known yet */
 #pragma cplusplus reset
 
+void fn_800C8C10(J3DJoint* self);     /* J3DJoint::entryIn */
+void fn_800DF908(J3DModelData* self); /* J3DModelData::syncJ3DSysFlags */
+void fn_800E43B4(J3DMtxBuffer* self); /* J3DMtxBuffer::calcNrmMtx */
 void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
 /* J3DShape::calcNBTScale */
 void fn_800BCDEC(struct J3DShape* self, const f32* scale, Mtx33* nrmMtx, Mtx33* bumpMtx);
 
-extern void* lbl_8049A8B8[]; /* J3DModel vtable */
+extern J3DModelVtbl lbl_8049A8B8[]; /* J3DModel vtable */
 
 J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 flag); /* J3DVertexBuffer::~J3DVertexBuffer */
 

@@ -331,7 +331,8 @@ void fn_80196208(UnkActor* self, s32 mode) {
                 f32 dy;
 
                 if ((mode == 0 && best == fn_80237774(i)) || (mode == 1 && best == fn_80236228(i))) {
-                    if (getRandomF() < lbl_8053E284) {
+                    f32 chance = getRandomF();
+                    if (chance < lbl_8053E284) {
                         continue;
                     }
                 }

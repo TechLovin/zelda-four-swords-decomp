@@ -282,6 +282,10 @@ void fn_800CBDA4(void) {
 
 }
 
+s32 fn_800CBDA8(void) {
+    return 0;
+}
+
 void fn_800CBDB0(void) {
 
 }

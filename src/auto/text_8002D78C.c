@@ -79,3 +79,7 @@ HandlerTable* fn_8002E368(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+s32 fn_8002E3C4(void) {
+    return 'BSIC';
+}
+

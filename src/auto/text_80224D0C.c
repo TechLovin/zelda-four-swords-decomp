@@ -48,11 +48,12 @@ static inline UnkRect_80226AE0 getLayerRect(s32 layer) {
 }
 
 static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
-    const UnkRect_80226AE0& rect = getLayerRect(layer);
+    UnkRect_80226AE0 rect = getLayerRect(layer);
+    bool inRect = pos->x >= rect.left && pos->y >= rect.top && pos->x < rect.right && pos->y < rect.bottom;
     s32 x;
     s32 y;
 
-    if (!rect.contains(*pos)) {
+    if (!inRect) {
         return 0xF;
     }
     x = pos->x - rect.left;
@@ -72,9 +73,30 @@ static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
 }
 
 s32 fn_80224D0C(UnkVec2_80226AE0* pos, u32 layer) {
-    u16 tile = getTile(pos, layer);
+    s32 tileLayer = layer;
+    UnkRect_80226AE0 rect = getLayerRect(tileLayer);
+    u16 tile;
     s32 i;
 
+    if (!(bool)(pos->x >= rect.left && pos->y >= rect.top && pos->x < rect.right && pos->y < rect.bottom)) {
+        tile = 0xF;
+    } else {
+        s32 x = pos->x - rect.left;
+        s32 y = pos->y - rect.top;
+
+        if (x < 0) {
+            x = 0;
+        } else if (x >= 0x200) {
+            x = 0x1FF;
+        }
+        if (y < 0) {
+            y = 0;
+        } else if (y >= 0x200) {
+            y = 0x1FF;
+        }
+        tile = fn_802F9908(lbl_8053AB10->unk_0x20, tileLayer,
+                           ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF)) & 0x3FF;
+    }
     for (i = 0; i < 2; i++) {
         if (tile == lbl_8053FF4C[i]) {
             return TRUE;

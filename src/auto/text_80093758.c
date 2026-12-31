@@ -373,6 +373,9 @@ public:
 
 class J2DOrthoGraph : public J2DGrafContext {
 public:
+    f32 getWidthPower() const { return mBounds.getWidth() / mOrtho.getWidth(); }
+    f32 getHeightPower() const { return mBounds.getHeight() / mOrtho.getHeight(); }
+
     /* 0xBC */ TBox2 mOrtho;
     /* 0xCC */ f32 mNear;
     /* 0xD0 */ f32 mFar;

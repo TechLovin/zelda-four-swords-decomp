@@ -879,8 +879,9 @@ void fn_8042E734(void) {
 }
 
 static Queue lbl_80529DEC;
-void fn_8042E780(Queue* queue);
-void fn_8042E758(void) {
-    fn_8042E780(&lbl_80529DEC);
+void* fn_8042E780(Queue* queue);
+/* the heap the player's buffer comes from */
+void* fn_8042E758(void) {
+    return fn_8042E780(&lbl_80529DEC);
 }
 

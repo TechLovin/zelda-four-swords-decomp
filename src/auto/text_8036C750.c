@@ -100,13 +100,84 @@ struct AnimPlayer_801D267C {
     u32 mData[0x38 / 4];
 };
 
+struct UnkState_0x230 {
+    UnkState_0x230() {
+        unk_0x00 = 0;
+        unk_0x04 = 1;
+        unk_0x05 = 1;
+        unk_0x06 = 0;
+        unk_0x07 = 0;
+        unk_0x08 = 1;
+        unk_0x0C = 0;
+        unk_0x10 = 0;
+        unk_0x14 = 0;
+        unk_0x18 = 0;
+        unk_0x1C = 0;
+        unk_0x20 = lbl_80542C6C;
+        unk_0x24 = 0;
+        unk_0x28 = 0;
+        unk_0x2C = -1;
+        unk_0x3C = 0;
+        unk_0x40 = 0;
+        unk_0x44 = 0;
+        unk_0x48 = lbl_80542C6C;
+        unk_0x4C = lbl_80542C6C;
+        unk_0x50 = lbl_80542C6C;
+        unk_0x54 = lbl_80542C6C;
+        unk_0x58 = lbl_80542C6C;
+        unk_0x5C = -1;
+        unk_0x60 = lbl_80542C6C;
+    }
+
+    /* 0x00 */ s32 unk_0x00;
+    /* 0x04 */ u8 unk_0x04;
+    /* 0x05 */ u8 unk_0x05;
+    /* 0x06 */ u8 unk_0x06;
+    /* 0x07 */ u8 unk_0x07;
+    /* 0x08 */ u8 unk_0x08;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ f32 unk_0x20;
+    /* 0x24 */ s32 unk_0x24;
+    /* 0x28 */ s32 unk_0x28;
+    /* 0x2C */ s32 unk_0x2C;
+    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x3C */ s32 unk_0x3C;
+    /* 0x40 */ u8 unk_0x40;
+    /* 0x44 */ s32 unk_0x44;
+    /* 0x48 */ f32 unk_0x48;
+    /* 0x4C */ f32 unk_0x4C;
+    /* 0x50 */ f32 unk_0x50;
+    /* 0x54 */ f32 unk_0x54;
+    /* 0x58 */ f32 unk_0x58;
+    /* 0x5C */ s32 unk_0x5C;
+    /* 0x60 */ f32 unk_0x60;
+}; // size 0x64
+
+struct UnkState_0x2F0 {
+    UnkState_0x2F0() {
+        unk_0x00 = 0;
+        unk_0x20 = 0;
+        unk_0x24 = 0;
+    }
+
+    /* 0x00 */ s32 unk_0x00;
+    /* 0x04 */ s32 unk_0x04;
+    /* 0x08 */ void* unk_0x08[6];
+    /* 0x20 */ s32 unk_0x20;
+    /* 0x24 */ s32 unk_0x24;
+}; // size 0x28
+
 /* Larger relative of UnkObject_80115590 (text_80115590.c) */
 class UnkActor : public UnkBase_8010E074 {
 public:
     inline UnkActor();
 
     void clearEmitters() {
-        s32 i;
+        int i;
 
         for (i = 0; i < 7; i++) {
             unk_0x35C[i] = 0;

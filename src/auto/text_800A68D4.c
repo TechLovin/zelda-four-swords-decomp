@@ -3315,6 +3315,20 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
+extern "C" J2DPictureEx* fn_800B1CFC(J2DPictureEx* self, s16 flag) {
+    if (self != 0) {
+        *(void***)self = lbl_8049A0A8;
+        if (self->unk_0x198) {
+            delete self->mMaterial;
+        }
+        dtor_8009828C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
     if (self->mMaterial != 0) {
         fn_800AF174(self->mMaterial);

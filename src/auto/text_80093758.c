@@ -423,9 +423,10 @@ inline void J2DGrafContext::line(TVec2 start, TVec2 end) {
     fn_8005FDF4(mPosMtx, 0);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0xA8, 0, 2);    /* GX_LINES */
-    GXPosition3f32(start.x, start.y, 0.0f);
+    f32 z = 0.0f;
+    GXPosition3f32(start.x, start.y, z);
     GXColor1u32(mColorTL);
-    GXPosition3f32(end.x, end.y, 0.0f);
+    GXPosition3f32(end.x, end.y, z);
     GXColor1u32(mColorBR);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
@@ -521,6 +522,20 @@ extern "C" void fn_800938EC(J2DOrthoGraph* __restrict self, const TBox2* __restr
 extern "C" void fn_80093920(J2DOrthoGraph* self) {
     fn_80046898(self->mPosMtx);
     fn_8005FDF4(self->mPosMtx, 0);
+}
+
+extern "C" void fn_8009395C(J2DOrthoGraph* self, TBox2* dst, const TBox2* src) {
+    f32 widthPower = self->mBounds.getWidth() / self->mOrtho.getWidth();
+    f32 heightPower = self->mBounds.getHeight() / self->mOrtho.getHeight();
+    f32 ix = self->mBounds.i.x >= 0.0f ? self->mBounds.i.x : 0.0f;
+    f32 iy = self->mBounds.i.y >= 0.0f ? self->mBounds.i.y : 0.0f;
+    f32 x0 = ix + widthPower * (src->i.x - self->mOrtho.i.x);
+    f32 y0 = iy + heightPower * (src->i.y - self->mOrtho.i.y);
+    f32 x1 = ix + widthPower * (src->f.x - self->mOrtho.i.x);
+    f32 y1 = iy + heightPower * (src->f.y - self->mOrtho.i.y);
+
+    dst->set(x0, y0, x1, y1);
+    dst->intersect(self->mScissorBounds);
 }
 
 #pragma cplusplus on
@@ -659,6 +674,12 @@ extern "C" void fn_800945C4(J2DGrafContext* self, const TBox2& box) {
     GXColor1u32(self->mColorBR);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
+
+extern "C" void fn_800947D0(J2DGrafContext* self, const TVec2& pos) {
+    self->line(self->mPrevPos, pos);
+    self->mPrevPos.set(pos.x, pos.y);
+}
+
 #pragma cplusplus reset
 
 s32 fn_800948D4(void) {

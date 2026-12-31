@@ -51,3 +51,38 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* self, s32 id);
 u8 fn_80231194(s32 index);
 u8 fn_8025F418(UnkPlayer* player);
+
+void fn_80277EBC(UnkPlayer* self) {
+    UnkActor_80277EBC* actor;
+    s32 id;
+
+    if (self->unk_0x1308 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x1308);
+        self->unk_0x1308 = NULL;
+    }
+    if (fn_8025F418(self)) {
+        fn_80231194(self->unk_0x0D70);
+    }
+    self->unk_0x0494 = 0;
+    self->unk_0x0498 = 0;
+    self->unk_0x0CFC = 0;
+    self->unk_0x0D08 = -1;
+    self->unk_0x0D0C = 0;
+    self->unk_0x0D34 = 0;
+    self->unk_0x0499 = 0;
+    self->unk_0x0BA4 = 0;
+
+    id = self->unk_0x049C;
+    if (id >= 0) {
+        actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL) {
+            actor->unk_0x11C = 0;
+        }
+        self->unk_0x049C = -1;
+    }
+    if (self->unk_0x1244 != 0x34) {
+        self->unk_0x0D2D = 0;
+        self->unk_0x0C00 = 0;
+    }
+}

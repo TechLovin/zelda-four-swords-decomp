@@ -79,3 +79,37 @@ u8 fn_802D800C(void* self, s32 bit);
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80127958(UnkActor_80127958* self) {
+    fn_801F5938(self);
+    if (self->mParams & 1) {
+        self->unk_0x258 = 1;
+    }
+    self->unk_0x234 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x238 = (self->mParams >> 8) & 0xFF;
+    self->unk_0x60 = lbl_8053CAD0;
+    self->unk_0x64 = lbl_8053CABC;
+    self->unk_0x68 = lbl_8053CAD4;
+    self->unk_0x6C = lbl_8053CAA0;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = self->unk_0x60;
+    self->unk_0x84 = self->unk_0x64;
+    self->unk_0x88 = self->unk_0x68;
+    self->unk_0x8C = self->unk_0x6C;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049E400, 9);
+    fn_801D22DC((AnimPlayer*)self->anim, 6, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CAA8);
+    self->unk_0x2B6 = 0;
+    self->unk_0x2B7 = 0;
+    self->unk_0x2B5 = 0;
+    self->unk_0x11D = 0;
+    fn_80128398(fn_801283E8(), self);
+    if (self->unk_0x234 > 0 && !self->unk_vt34() && fn_802D800C(fn_802D6A9C(), self->unk_0x234)) {
+        fn_80126A4C(self, 1);
+    }
+}
+#pragma cplusplus reset

@@ -489,7 +489,7 @@ extern "C" s32 fn_80086B50(JSURandomInputStream* self, s32 amount) {
 
 extern "C" s32 fn_80086BD8(JSURandomInputStream* self, s32 alignment) {
     s32 position = self->getPosition();
-    s32 aligned = (alignment + position - 1) & ~(alignment - 1);
+    s32 aligned = ((alignment - 1) + position) & ~(alignment - 1);
     s32 amount = aligned - position;
 
     if (amount != 0) {

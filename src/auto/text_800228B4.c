@@ -251,6 +251,15 @@ static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, u32 addr, u
     return result;
 }
 
+static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, u32 addr, u32 size) {
+    for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
+        if (intersectsLink(addr, size, link)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /* JAISeqMgr::isUsingSeqData */
 bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
     u32 size = region.mSize;

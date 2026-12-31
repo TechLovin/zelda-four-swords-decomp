@@ -704,6 +704,10 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter) {
     fn_80087010(&self->mFreeList, &emitter->mLink);
 }
 
+void fn_800EC2AC(JPAEmitterManager* self, JPAResourceManager* resMgr, u8 resMgrID) {
+    self->mResMgrs[resMgrID] = resMgr;
+}
+
 void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }

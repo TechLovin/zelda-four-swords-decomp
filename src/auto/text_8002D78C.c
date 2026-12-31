@@ -93,6 +93,27 @@ void fn_8002D78C(JASOscillator* self) {
     self->unk_0x4 = lbl_8053B150;
 }
 
+void fn_8002D7BC(JASOscillator* self, const JASOscillatorData* data) {
+    self->mData = data;
+    self->unk_0x4 = lbl_8053B150;
+    self->unk_0x8 = lbl_8053B150;
+    self->unk_0xC = lbl_8053B150;
+    self->unk_0x14 = 0;
+    self->mDirectRelease = 0;
+    if (data == NULL) {
+        self->unk_0x1C = 0;
+        return;
+    }
+    if (self->mData->mTable == NULL) {
+        self->unk_0x1C = 2;
+        self->unk_0x8 = lbl_8053B154;
+        return;
+    }
+    self->unk_0x10 = self->mData->mTable[0].mValue / lbl_8053B158;
+    self->unk_0x18 = self->mData->mTable[0].mMode;
+    self->unk_0x1C = 1;
+}
+
 void fn_8002D8D4(JASOscillator* self) {
     if (self->mData->mReleaseTable == NULL && self->mDirectRelease == 0) {
         self->mDirectRelease = 0x10;

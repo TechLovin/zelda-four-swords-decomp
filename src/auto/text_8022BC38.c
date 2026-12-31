@@ -34,3 +34,13 @@ static inline u8 isPlayerActive(s32 index) {
 
 // arg2 points to three floats, which the callee copies.
 s32 fn_80241E28(UnkPlayer* player, s32 arg1, f32* arg2);
+
+s32 fn_8022BC38(s32 index, s32 arg1, f32* arg2) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return fn_80241E28(lbl_8053AC90->unk_0x4[index], arg1, arg2);
+    }
+    return 0;
+}

@@ -778,7 +778,7 @@ typedef struct J2DIndInitData {
     /* 0x004 */ J2DIndTexOrderInfo mIndTexOrder[4];
     /* 0x00C */ J2DIndTexMtxInfo mIndTexMtx[3];
     /* 0x060 */ J2DIndTexCoordScaleInfo mIndTexCoordScale[4];
-    /* 0x068 */ u8 unk_0x068[0x128 - 0x068];
+    /* 0x068 */ J2DIndTevStageInfo mIndTevStage[16];
 } J2DIndInitData; // size 0x128
 
 /* JUtility::TColor */

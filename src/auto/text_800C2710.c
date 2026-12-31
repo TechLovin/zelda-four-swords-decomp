@@ -187,6 +187,8 @@ typedef struct J3DMaterialDLBlock {
     /* 0x10 */ u32 mPatchingInfoOffset;
     /* 0x14 */ u32 mCurrentMtxInfoOffset;
     /* 0x18 */ u32 mMaterialModeOffset;
+    /* 0x1C */ u32 unk_0x1C;
+    /* 0x20 */ u32 mNameTabOffset;
 } J3DMaterialDLBlock;
 
 #pragma cplusplus on

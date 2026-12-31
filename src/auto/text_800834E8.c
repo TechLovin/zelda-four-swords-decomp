@@ -6,7 +6,39 @@
 
 #pragma cplusplus on
 
-class JKRHeap {
+class JKRHeap;
+struct JSUPtrList;
+
+struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ JSUPtrList* mList;
+    /* 0x08 */ JSUPtrLink* mPrev;
+    /* 0x0C */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+}; // size 0xC
+
+/* JSUTree<JKRHeap> */
+struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
+    JKRHeap* getObject() const { return (JKRHeap*)mObject; }
+    JSUHeapTree* getFirstChild() const { return static_cast<JSUHeapTree*>(mHead); }
+    JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }
+}; // size 0x1C
+
+#define JKRDISPOSER_DEFINED
+class JKRDisposer {
+public:
+    /* 0x08 */ virtual ~JKRDisposer();
+
+    /* 0x04 */ JKRHeap* mDisposerHeap;
+    /* 0x08 */ JSUPtrLink mDisposerLink;
+}; // size 0x18
+
+class JKRHeap : public JKRDisposer {
 public:
     /* 0x08 */ virtual ~JKRHeap();
     /* 0x0C */ virtual void unkVirtual_0x0C();
@@ -17,6 +49,15 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void* alloc(u32 size, int alignment);
     /* 0x28 */ virtual void free(void* ptr);
+    /* 0x2C */ virtual void freeAll();
+    /* 0x30 */ virtual void freeTail();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual s32 resize(void* ptr, u32 size);
+    /* 0x3C */ virtual s32 getSize(void* ptr);
+
+    /* 0x18 */ u8 unk_0x18[0x28];
+    /* 0x40 */ JSUHeapTree mChildTree;
+    /* 0x5C */ JSUPtrList mDisposerList;
 };
 
 extern "C" {
@@ -64,6 +105,30 @@ extern "C" void fn_8008393C(JKRHeap* heap, void* ptr) {
     heap->free(ptr);
 }
 
+/* JKRHeap::callAllDisposer() */
+extern "C" void fn_80083968(void* self) {
+    JKRHeap* heap = (JKRHeap*)self;
+
+    while (heap->mDisposerList.mHead != 0) {
+        ((JKRDisposer*)heap->mDisposerList.mHead->mObject)->~JKRDisposer();
+    }
+}
+
+/* JKRHeap::freeAll() */
+extern "C" void fn_800839B8(JKRHeap* heap) {
+    heap->freeAll();
+}
+
+/* JKRHeap::resize(ptr, size) */
+extern "C" s32 fn_800839E4(JKRHeap* heap, void* ptr, u32 size) {
+    return heap->resize(ptr, size);
+}
+
+/* JKRHeap::getSize(ptr) */
+extern "C" s32 fn_80083A10(JKRHeap* heap, void* ptr) {
+    return heap->getSize(ptr);
+}
+
 #pragma cplusplus reset
 
 s32 fn_80083AC0(void) {
@@ -79,28 +144,6 @@ s32 fn_80083E4C(void) {
 }
 
 #pragma cplusplus on
-struct JSUPtrList;
-
-struct JSUPtrLink {
-    /* 0x00 */ void* mObject;
-    /* 0x04 */ JSUPtrList* mList;
-    /* 0x08 */ JSUPtrLink* mPrev;
-    /* 0x0C */ JSUPtrLink* mNext;
-}; // size 0x10
-
-struct JSUPtrList {
-    /* 0x00 */ JSUPtrLink* mHead;
-    /* 0x04 */ JSUPtrLink* mTail;
-    /* 0x08 */ u32 mLength;
-}; // size 0xC
-
-/* JSUTree<JKRHeap> */
-struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
-    JKRHeap* getObject() const { return (JKRHeap*)mObject; }
-    JSUHeapTree* getFirstChild() const { return static_cast<JSUHeapTree*>(mHead); }
-    JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }
-}; // size 0x1C
-
 /* JSUTreeIterator<JKRHeap> */
 struct JSUHeapTreeIterator {
     /* 0x00 */ JSUHeapTree* mTree;

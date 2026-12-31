@@ -4010,6 +4010,10 @@ extern "C" void fn_800CFEC8(J3DAnmTextureSRTKeyLoader* self, const J3DAnmTexture
     fn_800CFEF0(self, self->mAnm, data);
 }
 
+extern "C" void fn_800D00C8(J3DAnmColorKeyLoader* self, const J3DAnmColorKeyData* data) {
+    fn_800D00F0(self, self->mAnm, data);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3DAnmColorKeyData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;

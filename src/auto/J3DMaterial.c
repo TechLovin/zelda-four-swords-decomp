@@ -584,50 +584,6 @@ static inline J3DTexGenBlockBasic* J3DTexGenBlockBasic_ct(J3DTexGenBlockBasic* s
     return self;
 }
 
-#pragma cplusplus on
-struct J3DNBTScaleData : public J3DNBTScale {
-    J3DNBTScaleData(J3DNBTScale& info) {
-        mbHasScale = info.mbHasScale;
-        mScale[0] = info.mScale[0];
-        mScale[1] = info.mScale[1];
-        mScale[2] = info.mScale[2];
-    }
-};
-
-struct TexGenBlock {
-    TexGenBlock() {}
-
-    /* 0x08 */ virtual void reset(TexGenBlock* block);
-};
-
-struct TexGenBlockPatched : public TexGenBlock {
-    TexGenBlockPatched() {
-        fn_80066FFC(mTexCoord, (void*)fn_800BDF28, 0, sizeof(J3DTexCoord), 8);
-        fn_800D3660((J3DTexGenBlockPatched*)this);
-    }
-    virtual void reset(TexGenBlock* block);
-
-    /* 0x04 */ u32 mTexGenNum;
-    /* 0x08 */ J3DTexCoord mTexCoord[8];
-    /* 0x38 */ J3DTexMtx* mTexMtx[8];
-    /* 0x58 */ u32 unk_0x58;
-};
-
-struct TexGenBlock4 : public TexGenBlockPatched {
-    TexGenBlock4() : mNBTScale(lbl_8046353C) { fn_800D3690((J3DTexGenBlockBasic*)this); }
-    virtual void reset(TexGenBlock* block);
-
-    /* 0x5C */ J3DNBTScaleData mNBTScale;
-};
-
-struct TexGenBlockBasic : public TexGenBlockPatched {
-    TexGenBlockBasic() : mNBTScale(lbl_8046353C) { fn_800D36B0((J3DTexGenBlockBasic*)this); }
-    virtual void reset(TexGenBlock* block);
-
-    /* 0x5C */ J3DNBTScaleData mNBTScale;
-};
-#pragma cplusplus reset
-
 /* J3DDrawBuffer and the packets it sorts */
 #pragma cplusplus on
 class J3DDrawBuffer;

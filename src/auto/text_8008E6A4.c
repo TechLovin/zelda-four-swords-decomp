@@ -771,7 +771,14 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
 }
 
 void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {
-    fn_800925B8(self, img, palette, palette != NULL ? palette->mTlutName : 0);
+    u8 tlutName;
+
+    if (palette != NULL) {
+        tlutName = palette->mTlutName;
+    } else {
+        tlutName = 0;
+    }
+    fn_800925B8(self, img, palette, tlutName);
 }
 
 void fn_800926F0(JUTTexture* self, JUTPalette* palette) {

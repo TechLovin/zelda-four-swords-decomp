@@ -158,7 +158,23 @@ struct JAISeqData {
 }; // size 0x8
 
 /* The part of JAISeq that its constructor sets up through its own pointer */
+extern "C" JASTrack* fn_80036188(JASTrack* self); /* JASTrack::JASTrack */
+
 struct JAISeqInner {
+    void init() {
+        fn_80036188(&mTrack);
+        mTempoMgr.init();
+        mParams.init();
+        mSeqData.mBase = 0;
+        mSeqData.mOffset = 0;
+    }
+
+    void clearChildren() {
+        for (int i = 0; i < 32; i++) {
+            mChildren[i] = 0;
+        }
+    }
+
     /* 0x000 */ JASTrack mTrack;
     /* 0x250 */ JAISoundChild* mChildren[32];
     /* 0x2D0 */ JAITempoMgr mTempoMgr;

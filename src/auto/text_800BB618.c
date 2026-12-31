@@ -563,23 +563,16 @@ extern "C" void fn_800BC86C(J3DMatPacket* self) {
 }
 #pragma cplusplus reset
 
-void fn_800BC900(J3DShapePacket* self) {
-    self->base.vtbl = lbl_8049A414;
-    self->base.mpNextPacket = NULL;
-    self->base.mpFirstChild = NULL;
-    self->base.mpUserData = NULL;
-    self->base.vtbl = lbl_8049A400;
-    self->base.mFlags = 0;
-    self->base.mpDisplayListObj = NULL;
-    self->base.mpTexMtxObj = NULL;
+J3DShapePacket* fn_800BC900(J3DShapePacket* self) {
+    J3DDrawPacket_ct(&self->base);
     self->base.vtbl = lbl_8049A3D8;
     self->mpShape = NULL;
     self->mpMtxBuffer = NULL;
     self->mpBaseMtxPtr = NULL;
     self->mDiffFlag = 0;
     self->mpModel = NULL;
+    return self;
 }
-
 J3DShapePacket* fn_800BC958(J3DShapePacket* self, s16 shouldDelete) {
     if (self != NULL) {
         self->base.vtbl = lbl_8049A3D8;

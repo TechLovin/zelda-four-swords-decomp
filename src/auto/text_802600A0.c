@@ -46,3 +46,36 @@ s32 fn_802486A0(UnkPlayer* player);
 void fn_80248FF0(UnkPlayer* player);
 u8 fn_80251AEC(UnkPlayer* player, s32 arg1);
 u8 fn_80270A8C(UnkPlayer* player);
+
+BOOL fn_802600A0(UnkPlayer* player, s32 otherIndex) {
+    if (fn_80270A8C(player)) {
+        return FALSE;
+    }
+
+    if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << player->mIndex)) && !fn_8022E438(player->mIndex, otherIndex) &&
+        (lbl_8053AAF8->unk_0x7E == 0 || fn_802486A0(player) != 4) &&
+        (fn_8023DE58(otherIndex) != 8 || player->mLayer >= 8)) {
+        player->unk_0xD60 = fn_8022F340(otherIndex);
+        player->unk_0x11EC = fn_8022F340(otherIndex);
+        fn_801F9484(fn_801F856C(), 'TSNO', player->mLayer, &player->mPos, (otherIndex & 3) | (player->mIndex << 2), -1,
+                    otherIndex);
+        if (otherIndex > player->mIndex) {
+            fn_80233F78(fn_80240644(player));
+        }
+    } else if (fn_80251AEC(player, 0x19)) {
+        player->unk_0xD70 = otherIndex;
+        if (fn_802486A0(player) != 4) {
+            s32 i;
+            for (i = 0; i < 4; i++) {
+                if (fn_80243194(player, i) && i != player->mIndex) {
+                    fn_80230C6C(i);
+                }
+            }
+        }
+    } else {
+        return FALSE;
+    }
+
+    fn_80248FF0(player);
+    return TRUE;
+}

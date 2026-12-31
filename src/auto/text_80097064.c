@@ -1204,6 +1204,13 @@ extern "C" bool fn_8009AA20(J2DPicture* __restrict self, const JUTColor* __restr
     return true;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_8009AA48(J2DPicture* __restrict self, const JUTColor* __restrict white) {
+    self->mWhite = *white;
+    return true;
+}
+#pragma cplusplus reset
+
 /* J2DPicture::setBlackWhite */
 extern "C" bool fn_8009AA70(J2DPicture* __restrict self, const JUTColor* __restrict black, const JUTColor* __restrict white) {
     self->mBlack = *black;

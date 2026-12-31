@@ -21,22 +21,8 @@ static inline u64 calcChecksum(const void* data, u32 size) {
     return ((u64)high << 32) | low;
 }
 
-static inline void sumBytes(const u8* p, u32 size, u32* high, u32* low) {
-    *high = 0;
-    *low = 0;
-    for (; size != 0; size--) {
-        *high += *p;
-        *low += ~*p;
-        p++;
-    }
-}
-
-static inline u64 calcChecksum2(const void* data, u32 size) {
-    u32 high;
-    u32 low;
-
-    sumBytes((const u8*)data, size, &high, &low);
-    return ((u64)high << 32) | low;
+static inline BOOL isChecksumValid(const void* data, u32 size, u64 checksum) {
+    return calcChecksum(data, size) == checksum;
 }
 
 void fn_803BACF8(UnkSaveBlock_803BACF8* blocks, u8 index) {
@@ -46,6 +32,6 @@ void fn_803BACF8(UnkSaveBlock_803BACF8* blocks, u8 index) {
 }
 
 BOOL fn_803BADAC(UnkSaveBlock_803BACF8* block) {
-    return block->checksum == calcChecksum2(block->data, sizeof(block->data));
+    return calcChecksum2(block->data, sizeof(block->data)) == block->checksum;
 }
 

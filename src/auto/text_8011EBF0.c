@@ -17,3 +17,26 @@ typedef struct UnkActor_8011EBF0 {
 } UnkActor_8011EBF0;
 
 void fn_801F3668(UnkActor_8011EBF0* self);
+
+void fn_8011EBF0(UnkActor_8011EBF0* self) {
+    s32 i;
+    u8 isEmpty = TRUE;
+
+    self->unk_0x23C = self->mParams & 0x3F;
+    self->unk_0x23C *= 10;
+    self->unk_0x234 = (self->mParams >> 6) & 1;
+    self->unk_0x244[0] = (self->mParams >> 7) & 0x1F;
+    self->unk_0x244[1] = (self->mParams >> 12) & 0x1F;
+    self->unk_0x244[2] = (self->mParams >> 17) & 0x1F;
+    self->unk_0x244[3] = (self->mParams >> 22) & 0x1F;
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x244[i] != 0) {
+            isEmpty = FALSE;
+            break;
+        }
+    }
+    if (isEmpty) {
+        self->unk_0x230 = 2;
+        fn_801F3668(self);
+    }
+}

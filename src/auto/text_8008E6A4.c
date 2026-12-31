@@ -519,8 +519,8 @@ typedef enum GXAnisotropy { GX_ANISO_1, GX_ANISO_2, GX_ANISO_4 } GXAnisotropy;
 /* GXInitTexObj */
 void fn_8005D6E0(void* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
 /* GXInitTexObjLOD */
-void fn_8005D974(void* obj, s32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD, f32 lodBias, u8 biasClamp,
-                 u8 doEdgeLOD, s32 maxAnisotropy);
+void fn_8005D974(void* obj, GXTexFilter minFilter, GXTexFilter magFilter, f32 minLOD, f32 maxLOD, f32 lodBias,
+                 u8 biasClamp, u8 doEdgeLOD, GXAnisotropy maxAnisotropy);
 
 s32 fn_8006D828(const char* a, const char* b);                              /* strcmp */
 void fn_80041FB4(const char* file, int line, const char* msg, ...);         /* OSPanic */

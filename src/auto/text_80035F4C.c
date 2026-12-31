@@ -183,6 +183,23 @@ extern "C" JASGenericMemPool lbl_804B21AC;                                 /* TC
 extern "C" JASGenericMemPool lbl_804B21BC;                                 /* JASTrack's memory pool */
 extern "C" void fn_80028AD8(JASGenericMemPool* pool, void* ptr, u32 size); /* JASGenericMemPool::free */
 
+extern "C" void* fn_80028A8C(JASGenericMemPool* pool, u32 size);           /* JASGenericMemPool::alloc */
+
+/* TChannelMgr::operator new */
+static inline void* allocChannelMgr() {
+    JASCriticalSection cs;
+    return fn_80028A8C(&lbl_804B21AC, sizeof(TChannelMgr));
+}
+
+/* new TChannelMgr(track) */
+static inline TChannelMgr* newChannelMgr(JASTrack* track) {
+    TChannelMgr* mgr = (TChannelMgr*)allocChannelMgr();
+    if (mgr != NULL) {
+        mgr = fn_800392F4(mgr, track);
+    }
+    return mgr;
+}
+
 /* TChannelMgr::operator delete */
 static inline void freeChannelMgr(TChannelMgr* mgr) {
     JASCriticalSection cs;

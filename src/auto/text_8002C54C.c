@@ -62,6 +62,11 @@ void fn_8002CDCC(void) {
     fn_80039B80();
 }
 
+void fn_80039FC0(void);
+void fn_8002CDEC(void) {
+    fn_80039FC0();
+}
+
 void fn_8003A440(void);
 void fn_8002CE0C(void) {
     fn_8003A440();

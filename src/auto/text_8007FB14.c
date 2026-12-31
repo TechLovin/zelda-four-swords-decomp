@@ -137,3 +137,30 @@ JKRDvdArchive* fn_8007FB68(JKRDvdArchive* self, s32 entryNum, s32 mountDirection
     self->mIsMounted = TRUE;
     return self;
 }
+
+void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 fileSize = fileEntry->dataSize;
+    u32 size = fileSize;
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+
+    if (fileEntry->data == NULL) {
+        size = fn_80080214(self->mEntryNum, self->mDataOffset + fileEntry->dataOffset, fileSize, buffer,
+                           bufferSize & ~0x1F, compression, self->mCompression);
+    } else {
+        if (compression == 2) {
+            u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+            if (expandSize != 0) {
+                size = expandSize;
+            }
+        }
+        if (size > bufferSize) {
+            size = bufferSize;
+        }
+        fn_800842AC(buffer, fileEntry->data, size);
+    }
+    if (resourceSize != NULL) {
+        *resourceSize = size;
+    }
+    return buffer;
+}
+

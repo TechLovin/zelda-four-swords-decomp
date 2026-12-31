@@ -2286,6 +2286,10 @@ extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
 
+extern "C" bool fn_800B1984(J2DPictureEx* self, const char* name, f32 blend) {
+    return self->append(name, 0, blend);
+}
+
 extern "C" void* fn_8009DB08(const char* name);
 extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
 /* J2DPictureEx::insertCommon */

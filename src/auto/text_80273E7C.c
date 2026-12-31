@@ -48,7 +48,6 @@ extern "C" {
 u8 fn_802413F0(UnkPlayer* player);
 UnkScene* fn_802D6A9C(void);
 u8 fn_802738F0(UnkPlayer* player, UnkBox* box, Vec2f* pos, s32 arg3, s32 arg4);
-s32 fn_80273E7C(UnkPlayer* player, UnkBox* box, s32 layer, Vec2f* pos, s32 arg4);
 }
 
 static inline UnkBox* getLayerBox(s32 layer) {

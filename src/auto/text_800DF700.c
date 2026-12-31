@@ -55,6 +55,63 @@ typedef struct J3DShapeMtxMulti {
     /* 0xC */ u16* mUseMtxIndexTable;
 } J3DShapeMtxMulti;
 
+#pragma cplusplus on
+typedef struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} GXColor;
+
+struct J3DGXColor : public GXColor {
+    J3DGXColor() {}
+    J3DGXColor(GXColor color) : GXColor(color) {}
+};
+
+typedef struct J3DTexCoordInfo {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+    /* 0x3 */ u8 unk_0x3;
+} J3DTexCoordInfo; /* size = 0x4 */
+
+typedef struct J3DTexCoord : public J3DTexCoordInfo {
+    J3DTexCoord() {}
+    J3DTexCoord(const J3DTexCoordInfo& info) : J3DTexCoordInfo(info) { mTexMtxReg = mTexGenMtx; }
+
+    /* 0x4 */ u16 mTexMtxReg;
+} J3DTexCoord; /* size = 0x6 */
+#pragma cplusplus reset
+
+extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
+
+/* The older material format's version of J3DMaterialInitData */
+typedef struct J3DMaterialInitData_v21 {
+    /* 0x000 */ u8 mMaterialMode;
+    /* 0x001 */ u8 mCullModeIdx;
+    /* 0x002 */ u8 mColorChanNumIdx;
+    /* 0x003 */ u8 mTexGenNumIdx;
+    /* 0x004 */ u8 mTevStageNumIdx;
+    /* 0x005 */ u8 mZCompLocIdx;
+    /* 0x006 */ u8 mZModeIdx;
+    /* 0x007 */ u8 mDitherIdx;
+    /* 0x008 */ u16 mMatColorIdx[2];
+    /* 0x00C */ u16 mColorChanIdx[4];
+    /* 0x014 */ u16 mTexCoordIdx[8];
+    /* 0x024 */ u8 unk_0x24[0x114];
+} J3DMaterialInitData_v21; /* size = 0x138 */
+
+typedef struct J3DMaterialFactory_v21 {
+    /* 0x00 */ u16 mMaterialNum;
+    /* 0x04 */ J3DMaterialInitData_v21* mpMaterialInitData;
+    /* 0x08 */ u16* mpMaterialID;
+    /* 0x0C */ GXColor* mpMatColor;
+    /* 0x10 */ u8* mpColorChanNum;
+    /* 0x14 */ void* mpColorChanInfo;
+    /* 0x18 */ u8* mpTexGenNum;
+    /* 0x1C */ J3DTexCoordInfo* mpTexCoordInfo;
+} J3DMaterialFactory_v21; /* only the start is known */
+
 extern u8 lbl_8049AA28[];
 extern u8 lbl_8049BAB0[];
 

@@ -20,3 +20,18 @@ typedef struct UnkActor {
 
 u8 fn_8022C1D8(s32 index);
 
+void fn_8024CA20(UnkActor* self) {
+    if (self->unk_0xD50 > 0) {
+        self->unk_0xD50--;
+    }
+    if (self->unk_0xD4D == 0) {
+        if (self->unk_0xD3C < 0) {
+            self->unk_0xD44 = -1;
+            self->unk_0xD4C = 0;
+        } else if (self->unk_0xD44 < 0 && (self->unk_0xD4E == 0 || fn_8022C1D8(self->mLayer))) {
+            self->unk_0xD44 = self->unk_0xD3C;
+        }
+    }
+    self->unk_0xD40 = self->unk_0xD3C;
+    self->unk_0xD3C = -1;
+}

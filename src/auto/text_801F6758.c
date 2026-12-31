@@ -25,3 +25,19 @@ typedef struct UnkScene {
 
 UnkScene* fn_802D6A9C(void);
 
+BOOL fn_801F6758(const Vec3f* pos, s32 layer, f32 margin) {
+    UnkScene* scene = fn_802D6A9C();
+    const UnkBox* box;
+
+    if (layer < 8) {
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
+    }
+
+    if (pos->x <= box->left - margin || pos->x >= box->right + margin || pos->y <= box->top - margin ||
+        pos->y >= box->bottom + margin) {
+        return TRUE;
+    }
+    return FALSE;
+}

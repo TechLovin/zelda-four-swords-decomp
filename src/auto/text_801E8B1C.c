@@ -51,50 +51,60 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = t;
 }
 
+/* The two points at either side of a line's joint. */
+static inline void drawJoint(f32 posX, f32 posY, f32 offsetX, f32 offsetY, f32 z, f32 t) {
+    GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
+    GXTexCoord2f32(lbl_8053F600, t);
+    offsetX = -offsetX;
+    offsetY = -offsetY;
+    GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
+    GXTexCoord2f32(lbl_8053F5FC, t);
+}
+
 static inline s16 roundToShort(f32 value) {
     return (s32)(value + (value > lbl_8053F5FC ? lbl_8053F60C : lbl_8053F620));
 }
 
 #pragma exceptions on
 void fn_801E8B1C(void* self, Vec2f* pos, s16 angle, s16 nextAngle, f32 length, f32 width) {
-    s16 middle;
     s16 diff;
     s16 rotation;
-    f32 t;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 scale;
-    f32 offsetX;
-    f32 offsetY;
     f32 posX;
     f32 posY;
+    f32 x;
+    f32 scale;
+    f32 y;
+    f32 cos;
+    f32 sin;
+    f32 z;
+    f32 t;
+    f32 offsetX;
+    f32 offsetY;
 
     if (!lbl_8053AC44) {
         lbl_8053AC44 = 1;
         lbl_8053AC40 = lbl_8053F5F8;
     }
 
-    middle = roundToShort(lbl_8053F60C * ((u16)angle + (u16)nextAngle));
+    diff = roundToShort(lbl_8053F60C * ((u16)angle + (u16)nextAngle)) - angle;
     t = length * (lbl_8053F600 / (lbl_8053F628 * width));
     x = sinShort(angle);
     y = cosShort(angle);
-    diff = middle - angle;
     scale = lbl_8053F624 * (lbl_8053F600 / cosShort(diff));
-    rotation = diff - 0x4000;
-    offsetX = x * cosShort(-rotation) - y * sinShort(-rotation);
-    offsetY = x * sinShort(-rotation) + y * cosShort(-rotation);
-    offsetX *= scale;
-    offsetY *= scale;
+    rotation = -(s16)(diff - 0x4000);
+    offsetX = x * cosShort(rotation) - y * sinShort(rotation);
+    offsetY = x * sinShort(rotation) + y * cosShort(rotation);
+    x = offsetX * scale;
+    y = offsetY * scale;
     posX = pos->x;
     posY = pos->y;
     z = lbl_8053AC40;
 
-    GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
+    GXPosition3f32(posX + x, z + (posY + y), z);
     GXTexCoord2f32(lbl_8053F600, t);
-    offsetX = -offsetX;
-    offsetY = -offsetY;
-    GXPosition3f32(posX + offsetX, z + (posY + offsetY), z);
+    x = -x;
+    y = -y;
+    GXPosition3f32(posX + x, z + (posY + y), z);
     GXTexCoord2f32(lbl_8053F5FC, t);
 }
 #pragma exceptions reset

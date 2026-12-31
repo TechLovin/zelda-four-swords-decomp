@@ -5,3 +5,7 @@ typedef struct UnkActor_80240ED4 {
     /* 0x0000 */ u8 pad_0x0[0x1240];
     /* 0x1240 */ s32 unk_0x1240; // state
 } UnkActor_80240ED4;
+
+BOOL fn_80240ED4(UnkActor_80240ED4* self) {
+    return self->unk_0x1240 == 0x1E || self->unk_0x1240 == 0x32;
+}

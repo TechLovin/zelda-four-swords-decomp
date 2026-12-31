@@ -364,11 +364,33 @@ extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
 extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */
 
+typedef struct J3DAlphaCompInfo {
+    /* 0x0 */ u8 mComp0;
+    /* 0x1 */ u8 mRef0;
+    /* 0x2 */ u8 mOp;
+    /* 0x3 */ u8 mComp1;
+    /* 0x4 */ u8 mRef1;
+    /* 0x5 */ u8 unk_0x5[3];
+} J3DAlphaCompInfo; /* size = 0x8 */
+
+static inline u16 calcAlphaCmpID(s32 comp0, s32 op, s32 comp1) {
+    return (comp0 << 5) + (op << 3) + comp1;
+}
+
+#pragma cplusplus on
 typedef struct J3DAlphaComp {
+    J3DAlphaComp() : mID(0xFFFF), mRef0(0), mRef1(0) {}
+    J3DAlphaComp(const J3DAlphaCompInfo& info) {
+        mID = calcAlphaCmpID(info.mComp0, info.mOp, info.mComp1);
+        mRef0 = info.mRef0;
+        mRef1 = info.mRef1;
+    }
+
     /* 0x0 */ u16 mID;
     /* 0x2 */ u8 mRef0;
     /* 0x3 */ u8 mRef1;
 } J3DAlphaComp;
+#pragma cplusplus reset
 
 typedef struct J3DBlendInfo {
     /* 0x0 */ u8 mType;

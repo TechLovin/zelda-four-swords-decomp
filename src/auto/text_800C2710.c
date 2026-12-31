@@ -565,6 +565,7 @@ typedef struct J3DPEBlockFull {
     /* 0x38 */ J3DZMode mZMode;
     /* 0x3A */ u8 mZCompLoc;
     /* 0x3B */ u8 mDither;
+    /* 0x3C */ u32 mFogOffset;
 } J3DPEBlockFull;
 
 typedef struct J3DColorChan {

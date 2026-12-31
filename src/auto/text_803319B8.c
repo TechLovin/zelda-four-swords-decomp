@@ -51,10 +51,9 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 a
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
 void fn_803319B8(UnkActor* self) {
-    s32 offset = (self->unk_0x098 & 1) * 2;
     UnkFrameList_803319B8 list = lbl_80471A68;
 
-    self->mFrame = offset + list.frames[self->unk_0x254];
+    self->mFrame = (self->unk_0x098 & 1) * 2 + list.frames[self->unk_0x254];
     if (self->mState == 9) {
         if (lbl_8053AAF8->unk_0x7F == 1) {
             self->mFrame += 4;

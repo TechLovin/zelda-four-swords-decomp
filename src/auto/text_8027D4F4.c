@@ -40,3 +40,15 @@ static inline int findFreeEntry(UnkStruct_8027D4F4* self) {
     }
     return 4;
 }
+
+void fn_8027D4F4(UnkStruct_8027D4F4* self) {
+    if (findFreeEntry(self) >= 4) {
+        clearEntries(self);
+    }
+    if (self->unk_0x45C == 0 || self->unk_0x45C == 1 || self->unk_0x45C == 2) {
+        self->unk_0x11CC = 20;
+        self->unk_0x11D0 = self->unk_0x3DC;
+    } else {
+        self->unk_0x11CC = 0;
+    }
+}

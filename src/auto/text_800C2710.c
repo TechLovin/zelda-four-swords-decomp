@@ -2294,9 +2294,9 @@ void fn_800D9F10(J3DTevBlock16* self) {
 }
 
 void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset) {
-    u32 i = 0;
     u8* start;
     u8* reg;
+    u32 i = 0;
     u16 texNo;
 
     GDSetCurrOffset(texNoOffset);

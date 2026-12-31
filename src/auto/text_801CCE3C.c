@@ -20,3 +20,19 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
+s32 fn_801CCE3C(const Vec2f* pos, s32 value) {
+    f32 minDistance = lbl_80539D40[0];
+    s32 nearest = -1;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && value == fn_8023DE58(i) && !fn_8022F514(i)) {
+            f32 distance = square(fn_8023E724(i)->x - pos->x) + square(fn_8023E724(i)->y - pos->y);
+            if (distance < minDistance) {
+                minDistance = distance;
+                nearest = i;
+            }
+        }
+    }
+    return nearest;
+}

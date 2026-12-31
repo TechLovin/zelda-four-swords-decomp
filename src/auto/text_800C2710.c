@@ -4727,6 +4727,10 @@ extern "C" J3DGXColor* fn_800DDD50(J3DTevBlock16* block, u32 idx) {
     return &block->mTevKColor[idx];
 }
 
+extern "C" void fn_800DDD64(J3DTevBlock16* block, u32 idx, u8 sel) {
+    block->mTevKColorSel[idx] = sel;
+}
+
 #pragma cplusplus reset
 
 void fn_800DDDB4(J3DTevBlock16* block, u8 stageNum) {

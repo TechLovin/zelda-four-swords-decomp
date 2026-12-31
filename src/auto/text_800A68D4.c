@@ -161,7 +161,8 @@ typedef struct J2DTextBoxEx {
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 unk_0x0B3[0x138 - 0xB3];
     /* 0x138 */ J2DMaterial* mMaterial;
-    /* 0x13C */ u8 unk_0x13C[0x144 - 0x13C];
+    /* 0x13C */ u8 unk_0x13C[0x140 - 0x13C];
+    /* 0x140 */ u8 unk_0x140; // set when the destructor has to delete mMaterial
     /* 0x144 */ J2DAnmVisibilityFull* mAnmVisibility;
 } J2DTextBoxEx;
 

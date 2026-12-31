@@ -33,6 +33,15 @@ void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* G
 void fn_80060054(f32 scale, f32 offset);                                    /* GXSetZScaleOffset */
 void fn_800600C0(u32 left, u32 top, u32 width, u32 height);                 /* GXSetScissor */
 
+static inline void UnkCamera_setViewport(UnkCamera* self) {
+    u32 height = self->mScissor.bottom - self->mScissor.top;
+    u32 width = self->mScissor.right - self->mScissor.left;
+
+    fn_8006000C(self->mScissor.left, self->mScissor.top, width, height, 0.0f, 1.0f);
+    fn_800600C0(self->mScissor.left, self->mScissor.top, width, height);
+    fn_80060054(1.0f, 0.0f);
+}
+
 /* PSMTXCopy */
 static inline void Mtx_copy(const Mtx src, Mtx dst) {
     const __vec2x32float__* from = (const __vec2x32float__*)src;
@@ -73,4 +82,25 @@ static inline void Mtx44_copy(const Mtx44 src, Mtx44 dst) {
     to[5] = f;
     to[6] = g;
     to[7] = h;
+}
+
+void fn_8030DFE8(UnkCamera* self, u8 arg1) {
+    u32 height;
+    u32 width;
+
+    if (arg1) {
+        Mtx_copy(self->mViewMtx, self->mCurrentViewMtx);
+        Mtx44_copy(self->mProjMtx, self->mCurrentProjMtx);
+    }
+
+    fn_8005FCC4(self->mCurrentProjMtx, 1); /* GX_ORTHOGRAPHIC */
+    fn_8005FDF4(self->mCurrentViewMtx, 0x18); /* GX_PNMTX8 */
+    fn_8005FE44(self->mCurrentViewMtx, 0x18);
+    fn_8005FE94(0x18);
+
+    width = self->mScissor.right - self->mScissor.left;
+    height = self->mScissor.bottom - self->mScissor.top;
+    fn_8006000C(self->mScissor.left, self->mScissor.top, width, height, 0.0f, 1.0f);
+    fn_800600C0(self->mScissor.left, self->mScissor.top, width, height);
+    fn_80060054(1.0f, 0.0f);
 }

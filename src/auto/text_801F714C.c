@@ -16,3 +16,14 @@ typedef struct UnkObjectManager {
     /* 0x1008 */ s32 mCount;
 } UnkObjectManager;
 
+void fn_801F714C(u16* angle, s32 target, u16 divisor, u16 maxStep) {
+    s16 step = (s16)(target - *angle) / divisor;
+
+    if (step > maxStep) {
+        *angle += maxStep;
+    } else if (step < -maxStep) {
+        *angle -= maxStep;
+    } else {
+        *angle += (u16)step;
+    }
+}

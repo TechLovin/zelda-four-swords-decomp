@@ -16,9 +16,9 @@ inline Output copy(Iterator first, Iterator last, Output result) {
     return result;
 }
 
-template <typename T>
-inline T** uninitialized_copy(T** first, T** last, T** result) {
-    return (T**)copy((const void* const*)first, (const void* const*)last, (const void**)result);
+template <typename Iterator, typename Output>
+inline Output uninitialized_copy(Iterator first, Iterator last, Output result) {
+    return copy(first, last, result);
 }
 
 /* Follows JGadget::TVector (inferred) */

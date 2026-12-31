@@ -62,6 +62,10 @@ public:
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual s32 resize(void* ptr, u32 size);
     /* 0x3C */ virtual s32 getSize(void* ptr);
+    /* 0x40 */ virtual s32 getFreeSize();
+    /* 0x44 */ virtual void* getMaxFreeBlock();
+    /* 0x48 */ virtual s32 getTotalFreeSize();
+    /* 0x4C */ virtual s32 changeGroupID(u8 groupID);
 
     /* 0x18 */ u8 unk_0x18[0x28];
     /* 0x40 */ JSUHeapTree mChildTree;

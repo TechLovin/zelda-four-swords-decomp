@@ -110,6 +110,69 @@ typedef struct J3DTevBlock4 {
     /* 0x90 */ u32 mTevRegOffset;
 } J3DTevBlock4;
 
+typedef struct J3DTevBlock1 {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u32 mTexNoOffset;
+    /* 0x8 */ u16 mTexNo[1];
+    /* 0xA */ J3DTevOrder mTevOrder[1];
+} J3DTevBlock1;
+
+typedef struct J3DTevBlock2 {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u32 mTexNoOffset;
+    /* 0x8 */ u16 mTexNo[2];
+} J3DTevBlock2;
+
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DTevBlock {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void patchTexNo();
+    /* 0x30 */ virtual void patchTevReg();
+};
+#pragma cplusplus reset
+
+typedef struct J3DTexCoordScaleInfo {
+    /* 0x0 */ u16 mScaleS;
+    /* 0x2 */ u16 mScaleT;
+    /* 0x4 */ u16 mWrapS;
+    /* 0x6 */ u16 mWrapT;
+} J3DTexCoordScaleInfo;
+
+typedef struct GDLObj {
+    /* 0x0 */ u8* start;
+    /* 0x4 */ u32 length;
+    /* 0x8 */ u8* ptr;
+    /* 0xC */ u8* top;
+} GDLObj;
+
+extern GDLObj* lbl_8053A760;                 /* __GDCurrentDL */
+extern J3DTexCoordScaleInfo lbl_80536E3C[8]; /* J3DSys::sTexCoordScaleTable */
+
+void fn_80040F90(void* addr, u32 size);        /* DCStoreRange */
+void fn_800C179C(u32 texMap, const u16* texNo); /* loadTexNo */
+/* J3DGDSetTexCoordScale2 */
+void fn_800D18D4(u32 texCoord, u16 scaleS, u8 biasS, u8 wrapS, u16 scaleT, u8 biasT, u8 wrapT);
+/* J3DGDSetTevOrder */
+void fn_800D27A8(u32 stage, u8 texCoord0, u8 texMap0, u8 color0, u8 texCoord1, u8 texMap1, u8 color1);
+
+static inline void GDSetCurrOffset(u32 offset) {
+    lbl_8053A760->ptr = lbl_8053A760->start + offset;
+}
+
+static inline u8* GDGetCurrPointer(void) {
+    return lbl_8053A760->ptr;
+}
+
 typedef struct J3DAlphaComp {
     /* 0x0 */ u16 mID;
     /* 0x2 */ u8 mRef0;

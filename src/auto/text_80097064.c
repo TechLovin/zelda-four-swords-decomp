@@ -1062,6 +1062,20 @@ extern "C" void* fn_800A41B8(J2DWindowEx* self, u8 index) {
 extern "C" J2DMaterial* fn_800A4220(J2DWindowEx* self) {
     return self->mContentsMaterial;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A4340(J2DWindowEx* self, J3DAnmColor* anm) {
+    for (u8 i = 0; i < 4; i++) {
+        if (fn_800A4580(self, i)) {
+            fn_800AF5F4(self->mFrameMaterial[i], anm);
+        }
+    }
+    if (self->mContentsMaterial != NULL) {
+        fn_800AF5F4(self->mContentsMaterial, anm);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

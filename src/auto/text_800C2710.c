@@ -1151,6 +1151,10 @@ typedef struct J3DShapePacket {
 } J3DShapePacket; /* size = 0x3C */
 
 typedef struct J3DModel {
+    J3DModelData* getModelData() { return mModelData; }
+    Mtx33* getNrmMtxPtr() const { return mMtxBuffer->getNrmMtxPtr(); }
+    Mtx33* getBumpMtxPtr(int idx) const { return mMtxBuffer->getBumpMtxPtr(idx); }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mModelData;
     /* 0x08 */ u32 mFlags;

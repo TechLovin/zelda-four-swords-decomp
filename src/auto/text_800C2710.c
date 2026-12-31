@@ -3693,14 +3693,12 @@ extern "C" void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3
     fn_8008E9B8(&anm->base.mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
 }
 
-extern "C" void* lbl_8049AE4C[]; /* J3DAnmVisibilityFull vtable */
-extern "C" void* lbl_8049AE5C[]; /* J3DAnmTransformKey vtable */
+/* J3DAnmVisibilityFull::getKind */
 extern "C" s32 fn_800D0618(void) {
     return 6;
 }
 
-extern "C" void* lbl_8049AE4C[]; /* J3DAnmVisibilityFull vtable */
-extern "C" void* lbl_8049AE5C[]; /* J3DAnmTransformKey vtable */
+/* J3DAnmTransformKey::~J3DAnmTransformKey */
 extern "C" J3DAnmTransformKey* fn_800D0620(J3DAnmTransformKey* self, s16 flag) {
     if (self != NULL) {
         self->base.base.vtable = lbl_8049AE5C;

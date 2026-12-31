@@ -32,3 +32,17 @@ extern u8 lbl_8049CC34[]; /* J3DFrameCtrl vtable */
 
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
+
+UnkStruct_80105368* fn_80105368(UnkStruct_80105368* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049CBE0;
+        if (&self->mAnimPlayer != NULL && &self->mAnimPlayer.mFrameCtrl != NULL) {
+            self->mAnimPlayer.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -229,7 +229,7 @@ extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
         if (intersectsRange(range.mAddr, range.mAddr + range.mSize, seq->mSeqData)) {
-            fn_80025784(&seq->mSound);
+            fn_80025784((JAISound*)seq);
             found = true;
         }
     }

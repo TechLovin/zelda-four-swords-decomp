@@ -618,6 +618,13 @@ extern "C" bool fn_80098D80(J2DPicture* self, const ResTIMG* img, JUTPalette* pa
     return self->insert(img, palette, self->mTextureNum, blend);
 }
 
+extern "C" void fn_80098E18(J2DPicture* self, f32 x, f32 y) {
+    Mtx mtx;
+
+    fn_80046898(mtx);
+    self->drawSelf(x, y, &mtx);
+}
+
 /* J2DPicture::drawSelf */
 extern "C" void fn_80098E80(J2DPicture* self, f32 x, f32 y, Mtx* mtx) {
     if (self->mTexture[0] != 0 && self->mTextureNum != 0) {

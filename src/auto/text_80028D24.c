@@ -217,7 +217,24 @@ u32 fn_80029050(const JKRArchive* archive, u16 id) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80029084(void* arg);
+/* JASResArcLoader's loadResourceCallback */
+extern "C" void fn_80029084(void* arg) {
+    TLoadResInfo* info = (TLoadResInfo*)arg;
+    u32 readSize = fn_8007CF9C(info->mArchive, info->mBuffer, info->mBufferSize, info->mID);
+
+    if (info->mCallback != 0) {
+        info->mCallback(readSize, info->mCallbackArg);
+    }
+    if (readSize == 0) {
+        if (info->mMessageQueue != 0) {
+            fn_80042F1C(info->mMessageQueue, (OSMessage)-1, OS_MESSAGE_BLOCK);
+        }
+    } else {
+        if (info->mMessageQueue != 0) {
+            fn_80042F1C(info->mMessageQueue, (OSMessage)0, OS_MESSAGE_BLOCK);
+        }
+    }
+}
 
 /* JASResArcLoader::loadResourceAsync */
 extern "C" s32 fn_80029120(JKRArchive* archive, u16 id, void* buffer, u32 bufferSize, LoadResCallback callback,

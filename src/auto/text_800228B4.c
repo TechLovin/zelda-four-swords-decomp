@@ -232,6 +232,24 @@ static inline bool intersectsEnd(const JAISeqData& seqData, u32 addr, u32 end) {
     return true;
 }
 
+static inline s32 releaseCategorySeqDataRegion(JAISeCategoryMgr* category, JAISeqDataRegion region) {
+    bool found = false;
+    s32 result;
+
+    for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
+        JAISe* se = (JAISe*)link->mObject;
+        if (intersectsRange(region.mAddr, region.mSize, se->mSeqData)) {
+            fn_80025784(&se->mSound);
+            found = true;
+        }
+    }
+    result = 2;
+    if (found) {
+        result = 1;
+    }
+    return result;
+}
+
 static inline s32 releaseCategorySeqDataEnd(JAISeCategoryMgr* category, u32 addr, u32 end) {
     s32 result;
     JSUPtrLink* link;
@@ -362,12 +380,13 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
-    u32 size = region.mSize;
+    u32 end;
     u32 addr = region.mAddr;
     u8 found = false;
 
+    end = addr + region.mSize;
     for (s32 i = 0; i < 16; i++) {
-        switch (releaseCategorySeqData(&self->mCategories[i], addr, size)) {
+        switch (releaseCategorySeqDataEnd(&self->mCategories[i], addr, end)) {
             case 0:
                 return 0;
             case 1:

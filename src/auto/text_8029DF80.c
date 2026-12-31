@@ -48,14 +48,7 @@ static inline s32 getBelowIndex(s32 index) {
     return below;
 }
 
-void fn_8029DF80(void* self, s32 index, s32 layer, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
-    s32 pos = index;
-
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile0);
-    pos = getRightIndex(pos);
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile1);
-    pos = getBelowIndex(index);
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile2);
-    pos = getRightIndex(pos);
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, pos, tile3);
+void fn_8029DF80(void* self, u32 index, u32 layer, s32 tile0, s32 tile1, s32 tile2, s32 tile3) {
+    setTileRow(layer, index, tile0, tile1);
+    setTileRow(layer, getBelowIndex(index), tile2, tile3);
 }

@@ -26,3 +26,9 @@ s32 fn_80226850(UnkVec2_80226AE0* pos, s32 layer);                      /* the t
 UnkList_8012F0D0* fn_8012F554(void);                                    /* the list's singleton getter */
 void fn_8012F530(UnkList_8012F0D0* self, UnkActor_8012F0D0* actor);     /* adds the actor's 0x198 */
 #pragma exceptions on
+
+void fn_8012F0D0(UnkActor_8012F0D0* self) {
+    fn_801F5938();
+    self->mTile = fn_80226850(&self->mPos, self->mLayer);
+    fn_8012F530(fn_8012F554(), self);
+}

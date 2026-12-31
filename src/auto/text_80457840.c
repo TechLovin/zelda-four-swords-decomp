@@ -14,3 +14,15 @@ typedef struct UnkStruct_80457840 {
     /* 0x34 */ Vec3f* unk_0x34;
     /* 0x38 */ Vec3f unk_0x38;
 } UnkStruct_80457840;
+
+void fn_80457840(UnkStruct_80457840* self, Vec3f* pos) {
+    self->unk_0x34 = pos;
+    if (pos != NULL) {
+        self->unk_0x38.x = pos->x;
+        self->unk_0x38.y = pos->y;
+        self->unk_0x38.z = pos->z;
+        self->unk_0x14 = &self->unk_0x38;
+    } else {
+        self->unk_0x14 = NULL;
+    }
+}

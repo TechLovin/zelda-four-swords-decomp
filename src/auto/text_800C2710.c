@@ -841,6 +841,10 @@ u32 fn_800DDA50(void) {
     return 'PEFG';
 }
 
+void fn_800DDA9C(J3DPEBlockFogOff* block, const J3DBlendInfo* blend) {
+    *(u32*)&block->mBlend = *(const u32*)blend;
+}
+
 void fn_800DDABC(J3DPEBlockFogOff* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
 }

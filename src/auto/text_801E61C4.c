@@ -27,3 +27,11 @@ static inline void setVec3f(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_801E61C4(UnkStruct_801E61C4* self) {
+    Vec3f pos;
+
+    setVec3f(&pos, self->mPos.x, lbl_8053F5AC + self->mPos.y, self->mPos.z);
+    fn_801CB71C(&self->mEmitter1, &pos, 0, 0);
+    fn_801CB71C(&self->mEmitter2, &pos, 0, 0);
+}

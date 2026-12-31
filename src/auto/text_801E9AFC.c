@@ -12,3 +12,12 @@ void fn_801E9B54(void);
 extern UnkStruct_804CA358 lbl_804CA358[2];
 extern s8 lbl_8053AC50;
 
+#pragma exceptions on
+UnkStruct_804CA358* fn_801E9AFC(void) {
+    if (!lbl_8053AC50) {
+        fn_80066FFC(lbl_804CA358, fn_801E9B54, NULL, sizeof(UnkStruct_804CA358), 2);
+        lbl_8053AC50 = 1;
+    }
+    return lbl_804CA358;
+}
+#pragma exceptions reset

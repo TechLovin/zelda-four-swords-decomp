@@ -12,7 +12,9 @@ typedef struct {
     /* 0x4 */ Vec2f mVelocity;
 } UnkKnockback;
 
-extern f32 lbl_80539D44[]; // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
+
 extern const f32 lbl_8053F050;
 extern const f32 lbl_8053F054;
 extern const f32 lbl_8053F058;
@@ -78,9 +80,14 @@ BOOL fn_801D2918(UnkKnockback* self) {
 }
 
 void fn_801D2978(UnkKnockback* self, const Vec2f* to, const Vec2f* from, s32 timer, f32 speed) {
-    Vec2f_Sub(&self->mVelocity, to, from);
-    Vec2f_Normalize(&self->mVelocity);
-    Vec2f_Scale(&self->mVelocity, lbl_8053F064 * speed);
+    Vec2f* velocity = &self->mVelocity;
+    f32 x = to->x - from->x;
+    f32 y = to->y - from->y;
+
+    velocity->x = x;
+    velocity->y = y;
+    Vec2f_Normalize(velocity);
+    Vec2f_Scale(velocity, lbl_8053F064 * speed);
     self->mTimer = timer;
 }
 

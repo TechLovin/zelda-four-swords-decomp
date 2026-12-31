@@ -1912,7 +1912,7 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 
 #pragma cplusplus on
 extern "C" void fn_800C85B8(const Vec* scale, const Mtx mtx) {
-    Vec init = lbl_80463558;
+    Vec3f init = *(const Vec3f*)&lbl_80463558;
 
     lbl_80536E24 = *scale;
     lbl_80536E30 = init;

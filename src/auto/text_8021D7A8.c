@@ -92,6 +92,14 @@ static inline s32 getFrame(UnkActor_8021D7A8* self) {
     return self->unk_0x280;
 }
 
+static inline s32 getBaseIndex(UnkActor_8021D7A8* self) {
+    return lbl_8046A7C0[self->unk_0x2AC];
+}
+
+static inline s32 getSpriteIndex(UnkActor_8021D7A8* self) {
+    return lbl_8046A7C0[self->unk_0x2AC] + self->unk_0x280;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -130,19 +138,10 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_8021D7A8(UnkActor_8021D7A8* self) {
     if (self->unk_0x248 != 3 && self->unk_0x2B8 > lbl_8053FD58) {
         UnkDrawParams params;
-        s32 baseIndex;
-        bool flag;
 
         UnkDrawParams_init(&params);
         params.mPaletteMap.unk_0x10.rgba.a = self->unk_0x2B8;
-        flag = false;
-        switch (self->unk_0x248) {
-        case 9:
-            flag = true;
-            break;
-        }
-        params.unk_0x20 = flag;
-        baseIndex = lbl_8046A7C0[self->unk_0x2AC];
-        fn_801F02BC(self, lbl_8046A7D8, baseIndex + self->unk_0x280, lbl_8053FD5C, lbl_8053FD5C, &params, 0x407, 0, 0);
+        params.unk_0x20 = isState9(self);
+        fn_801F02BC(self, lbl_8046A7D8, lbl_8046A7C0[self->unk_0x2AC] + self->unk_0x280, lbl_8053FD5C, lbl_8053FD5C, &params, 0x407, 0, 0);
     }
 }

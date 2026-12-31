@@ -23,3 +23,12 @@ typedef struct UnkStruct_802E6F24 {
 } UnkStruct_802E6F24;
 
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_802E6F24(UnkStruct_802E6F24* self) {
+    s32 flag = 0;
+
+    if (self->unk_0x234 != 0) {
+        flag = 1;
+    }
+    fn_803075AC(self->unk_0x198, self->unk_0x4, &self->mPos, self->unk_0x238 + 0x26D, flag != 0, 2, -1, 1, 0, 0);
+}

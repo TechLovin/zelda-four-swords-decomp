@@ -55,17 +55,8 @@ typedef struct UnkActor {
     /* 0x196 */ u8 unk_0x196;
     /* 0x197 */ u8 unk_0x197[0x230 - 0x197];
     /* 0x230 */ s32 unk_0x230;
-    /* 0x234 */ union {
-        s32 mTimers[10];
-        s32 unk_0x234;
-    };
-    /* 0x25C */ union {
-        s32 mWork[10];
-        struct {
-            s32 unk_0x25C[3];
-            s32 unk_0x268;
-        };
-    };
+    /* 0x234 */ s32 mTimers[10];
+    /* 0x25C */ s32 mWork[10];
     /* 0x284 */ s32 unk_0x284;
     /* 0x288 */ s32 unk_0x288;
     /* 0x28C */ s32 unk_0x28C;

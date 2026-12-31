@@ -17,3 +17,11 @@ extern void* lbl_8049E1D0[];
 
 extern void* fn_801247C8(void* self, const char* fileName, s32 arg2, s32 arg3);
 
+UnkClass_801258D8* fn_801258D8(UnkClass_801258D8* self) {
+    fn_801247C8(self, lbl_80464E8C, 0x2E6, 1);
+    self->vtable = lbl_8049E1D0;
+    self->unk_0x3C4 = 0;
+    self->unk_0x3C8 = 0;
+    self->unk_0x3CC = 0;
+    return self;
+}

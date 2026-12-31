@@ -71,29 +71,20 @@ static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline void Rectf_Copy(Rectf* dst, const Rectf* src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
 
-static inline void Rectf_AddPos(Rectf* rect, f32 x, f32 y) {
-    rect->left += x;
-    rect->right += x;
-    rect->top += y;
-    rect->bottom += y;
-}
 
-u8 fn_801E44CC(UnkStruct_801E44CC* self, const Rectf* bounds, Vec2f* pos, Vec3f* direction) {
+u8 fn_801E44CC(const UnkStruct_801E44CC* self, const Rectf* bounds, Vec2f* pos, Vec3f* direction) {
     Rectf box;
     Vec2f offset;
     BOOL isOutside;
 
-    Rectf_Set(&box, self->mBox.left, self->mBox.top, self->mBox.right, self->mBox.bottom);
+    box.left = self->mBox.left;
+    box.top = self->mBox.top;
+    box.right = self->mBox.right;
+    box.bottom = self->mBox.bottom;
     box.left += pos->x;
-    box.right += pos->x;
     box.top += pos->y;
+    box.right += pos->x;
     box.bottom += pos->y;
     isOutside = fn_801CC29C(bounds, &box, &offset);
     pos->x += offset.x;

@@ -1154,6 +1154,49 @@ void* fn_8009DB08(const char* name) {
 }
 #pragma auto_inline reset
 
+/* J2DScreen::setAnimation(J2DAnmTextureSRTKey*) */
+extern "C" void fn_8009DC70(J2DScreen* self, J2DAnmTextureSRTKey* anm) {
+    anm->searchUpdateMaterialID(self);
+    u16 materialNum = anm->getUpdateMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        u16 materialID = anm->getUpdateMaterialID(i);
+        if (materialID < self->mMaterialNum) {
+            fn_800AF738(&self->mMaterials[materialID], anm);
+        }
+    }
+}
+
+/* J2DScreen::setAnimation(J2DAnmTexPattern*) */
+extern "C" void fn_8009DD2C(J2DScreen* self, J2DAnmTexPattern* anm) {
+    anm->searchUpdateMaterialID(self);
+    u16 materialNum = anm->getUpdateMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        u16 materialID = anm->getUpdateMaterialID(i);
+        if (materialID < self->mMaterialNum) {
+            fn_800AF8DC(&self->mMaterials[materialID], anm);
+        }
+    }
+}
+
+/* J2DScreen::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_8009DDD0(J2DScreen* self, J2DAnmTevRegKey* anm) {
+    anm->searchUpdateMaterialID(self);
+    u16 cRegMaterialNum = anm->getCRegUpdateMaterialNum();
+    for (u16 i = 0; i < cRegMaterialNum; i++) {
+        u16 materialID = anm->getCRegUpdateMaterialID(i);
+        if (materialID < self->mMaterialNum) {
+            fn_800AFA70(&self->mMaterials[materialID], anm);
+        }
+    }
+    u16 kRegMaterialNum = anm->getKRegUpdateMaterialNum();
+    for (u16 i = 0; i < kRegMaterialNum; i++) {
+        u16 materialID = anm->getKRegUpdateMaterialID(i);
+        if (materialID < self->mMaterialNum) {
+            fn_800AFA70(&self->mMaterials[materialID], anm);
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009DEFC(void) {

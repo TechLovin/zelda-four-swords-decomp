@@ -56,7 +56,7 @@ typedef struct UnkDrawParams {
 
 extern const char lbl_80469120[];
 extern const f32 lbl_8053EA98; /* 0.0f */
-extern const f32 lbl_8053EA9C; /* 1.0f */
+extern f32 lbl_8053EA9C; /* 1.0f */
 
 void fn_801F06F0(UnkActor_801B6694* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
@@ -113,4 +113,20 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801B6694(UnkActor_801B6694* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.y);
+    params.mMtx = &mtx;
+    params.unk_0x1C = 1;
+    params.unk_0x1D = 1;
+    params.unk_0x20 = 0;
+    params.unk_0x2D = 1;
+    fn_801F06F0(self, lbl_80469120, 0xE6, lbl_8053EA9C, lbl_8053EA9C, &params, 0);
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0xE6, 0, 2, -1, 0, 0, 1);
 }

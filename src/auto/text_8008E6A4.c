@@ -1076,7 +1076,9 @@ extern "C" void fn_80092888(JUTTexture* self, u32 tlutName) {
 }
 #pragma cplusplus reset
 
-/* JUTTexture::load */
+/* JUTTexture::load. The original has fn_8008EC0C (JUTPalette) in another file, so it isn't inlined here:
+ * drop dont_inline once this file is split. */
+#pragma dont_inline on
 #pragma cplusplus on
 extern "C" void fn_80092984(JUTTexture* self, s32 mapID) {
     if (self->mAttachedPalette != NULL) {
@@ -1085,6 +1087,7 @@ extern "C" void fn_80092984(JUTTexture* self, s32 mapID) {
     fn_8005DC74(self->mTexObj, mapID);
 }
 #pragma cplusplus reset
+#pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" void fn_800929D4(JUTTexture* self, s32 left, s32 top, s32 format, bool mipmap, u8 clear) {

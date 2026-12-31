@@ -23,3 +23,21 @@ typedef struct UnkActor {
 
 void fn_801CE4BC(UnkActor* self);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
+
+void fn_801DE9F4(UnkActor* self) {
+    if (self->unk_0x2CE != 0) {
+        self->unk_0x2CE--;
+    }
+
+    if (self->unk_0x2CE == 0) {
+        if (self->unk_0x248 == 7) {
+            switch (self->mAnim.unk_0x8) {
+                case 15:
+                case 16:
+                    fn_801D22DC(&self->mAnim, self->unk_0x98, 2, 0);
+                    return;
+            }
+        }
+        fn_801CE4BC(self);
+    }
+}

@@ -1121,6 +1121,12 @@ extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 heig
     self->draw(TBox2(x, y, x + width, y + height));
 }
 
+extern "C" bool fn_80096328(J2DPane* self, const ResTIMG* img); /* J2DPane::isUsed */
+extern "C" bool fn_800A1D94(J2DWindow* __restrict self, const JUTColor* __restrict black) {
+    self->mBlack = *black;
+    return true;
+}
+
 #pragma cplusplus on
 extern "C" bool fn_800A1DBC(J2DWindow* __restrict self, const JUTColor* __restrict white) {
     self->mWhite = *white;

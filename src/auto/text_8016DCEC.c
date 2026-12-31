@@ -64,10 +64,10 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053D968; /* 6.0f */
 
-void fn_8016D398(f32 (*viewMtx)[4], s32 arg1, u8 arg2, u8 arg3, UnkStruct_8016ED88* arg4, s32* arg5, s32* arg6, u8* arg7,
-                 void** arg8, void** arg9, f32 scale);
-
 #pragma cplusplus on
+extern "C" void fn_8016D398(f32 (*viewMtx)[4], s32 arg1, bool arg2, bool arg3, UnkStruct_8016ED88* arg4, s32* arg5,
+                            s32* arg6, u8* arg7, void** arg8, void** arg9, f32 scale);
+
 static inline bool isRemapMode7F(UnkStruct_8053AAF8* self) {
     return (self->unk_0x4C == UNK_MODE_7 || self->unk_0x4C == UNK_MODE_8 || self->unk_0x4C == UNK_MODE_9 ||
             self->unk_0x4C == UNK_MODE_16 || self->unk_0x4C == UNK_MODE_A || self->unk_0x4C == UNK_MODE_B)
@@ -88,5 +88,16 @@ static inline bool isRemapped(void) {
         return isRemapMode7F(lbl_8053AAF8);
     }
     return isRemapMode(lbl_8053AAF8);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8016DCEC(UnkStruct_8016DCEC* self) {
+    if (isRemapped() && self->unk_0x1CF && lbl_8053AAF8->unk_0x4C != UNK_MODE_B) {
+        UnkCamera* camera = lbl_8053AB10->unk_0x24;
+
+        fn_8016D398(camera->mViewMtx, self->unk_0x1C0, 0, self->unk_0x1D0 == 0, &self->unk_0x140, &self->unk_0x1B0,
+                    &self->unk_0x1B8, &self->unk_0x1B4, self->unk_0x54, self->unk_0x6C, lbl_8053D968 / camera->unk_0x858);
+    }
 }
 #pragma cplusplus reset

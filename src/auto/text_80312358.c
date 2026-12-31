@@ -51,3 +51,26 @@ UnkStruct_802D6A9C* fn_802D6A9C(void);
 u8 fn_802D800C(void* self, s32 bit);
 void fn_802D8050(void* self, s32 index, u8 set, u8 value);
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 arg3, u16 arg4);
+
+void fn_80312358(UnkStruct_80312358* self) {
+    self->unk_0x60 = lbl_805417E4;
+    self->unk_0x64 = lbl_805417E4;
+    self->unk_0x68 = lbl_805417E0;
+    self->unk_0x6C = lbl_805417E0;
+    self->unk_0x230 = fn_802D6A9C()->unk_0xCC;
+    self->unk_0x240.x = self->mPos.x;
+    self->unk_0x240.y = self->mPos.y;
+    self->unk_0x240.z = self->mPos.z;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = -1;
+    self->unk_0x258 = 0;
+    self->unk_0x259 = 0;
+    self->unk_0x25A = 0;
+    if (fn_802D800C(fn_802D6A9C(), 0x14)) {
+        UnkStruct_802D6A9C* manager = fn_802D6A9C();
+        fn_802A3948(lbl_8053AC98, &manager->unk_0x13280, 0, 0, 0x7A);
+    } else {
+        fn_802D8050(fn_802D6A9C(), 0x15, 0, 0xFF);
+    }
+}

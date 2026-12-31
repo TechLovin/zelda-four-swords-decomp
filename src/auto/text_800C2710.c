@@ -333,6 +333,22 @@ static inline void GDWriteBPCmd(u32 regval) {
     GDWrite_u32(regval);
 }
 
+/* the GX write gather pipe */
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void J3DFifoWriteXFCmdHdr(u16 addr, u8 len) {
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u16 = len - 1;
+    GXWGFifo.u16 = addr;
+}
+
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
 extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */
@@ -2157,7 +2173,7 @@ extern "C" void fn_800C8B14(J3DJoint* self) {
     self->mMax = max;
 }
 
-extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* self, const J3DMaterialDLBlock* block) {
+extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* __restrict self, const J3DMaterialDLBlock* __restrict block) {
     self->mMaterialNum = block->mMaterialNum;
     self->mpMaterialInitData = 0;
     self->mpDisplayListInit = fn_800CBEF0((u8*)block, block->mDisplayListInitOffset);

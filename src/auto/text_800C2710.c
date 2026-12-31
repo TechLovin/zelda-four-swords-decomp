@@ -1993,6 +1993,14 @@ static inline JUTNameTab* J3DMaterialBlock_newNameTab(const J3DMaterialBlock* bl
     return nameTab;
 }
 
+static inline JUTNameTab* J3DMaterialDLBlock_newNameTab(const J3DMaterialDLBlock* block) {
+    JUTNameTab* nameTab = fn_80084370(sizeof(JUTNameTab));
+    if (nameTab != NULL) {
+        nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
+    }
+    return nameTab;
+}
+
 /* J3DMaterialFactory::getMaterialID */
 static inline u16 J3DMaterialFactory_getMaterialID(const J3DMaterialFactory* factory, s32 idx) {
     return factory->mpMaterialID[idx];

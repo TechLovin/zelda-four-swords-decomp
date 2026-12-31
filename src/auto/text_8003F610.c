@@ -1449,6 +1449,17 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][3] = 1.0f;
 }
 
+BOOL fn_80047C84(DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xE0000000;
+    regs[7] = 1;
+    SetTimeoutAlarm(OSSecondsToTicks(10));
+    return TRUE;
+}
+
 BOOL fn_80047D10(DVDDriveInfo* info, DVDLowCallback callback) {
     volatile u32* regs = (volatile u32*)0xCC006000;
 
@@ -2519,6 +2530,56 @@ void fn_8004D148(u32* hct, u32* vct) {
     } while (vcount0 != vcount);
     *hct = hcount;
     *vct = vcount;
+}
+
+static inline u32 getCurrentHalfLine(void) {
+    u32 hcount;
+    u32 vcount;
+
+    fn_8004D148(&hcount, &vcount);
+    return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
+}
+
+BOOL fn_8004D184(void) {
+    u32 hcount;
+    u32 vcount;
+
+    fn_8004D148(&hcount, &vcount);
+    return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw < lbl_8053A5B0->nhlines ? TRUE : FALSE;
+}
+
+u32 fn_8004D1EC(void) {
+    u32 vcount;
+    u32 hcount;
+    u32 field;
+    BOOL enabled = OSDisableInterrupts();
+
+    fn_8004D148(&hcount, &vcount);
+    field = ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw < lbl_8053A5B0->nhlines ? 1 : 0;
+    OSRestoreInterrupts(enabled);
+    return field ^ 1 ^ (lbl_804B5AF8.AdjustedDispPosY & 1);
+}
+
+u32 fn_8004D288(void) {
+    u32 halfLine;
+    VITiming* timing = lbl_8053A5B0;
+    BOOL enabled = OSDisableInterrupts();
+    u32 hcount;
+    u32 vcount0;
+    u32 vcount;
+
+    vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+    do {
+        vcount0 = vcount;
+        hcount = __VIRegs[VI_HORIZ_COUNT] & 0x7FF;
+        vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+    } while (vcount0 != vcount);
+    halfLine = ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
+    OSRestoreInterrupts(enabled);
+    if (halfLine >= timing->nhlines) {
+        halfLine -= timing->nhlines;
+    }
+    return halfLine >> 1;
 }
 
 s32 fn_80050074(void) {

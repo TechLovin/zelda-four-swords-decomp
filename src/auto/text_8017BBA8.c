@@ -11,3 +11,11 @@ typedef struct UnkPos {
 
 u16 fn_8022461C(UnkPos* pos, s32 layer);
 
+BOOL fn_8017BBA8(void* unused, s32 layer, UnkPos* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    if (type != 59 && type != 0 && type != 2 && type != 3) {
+        return TRUE;
+    }
+    return FALSE;
+}

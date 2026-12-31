@@ -1205,22 +1205,22 @@ BOOL fn_800EB92C(JPABaseEmitter* self) {
 }
 
 BOOL fn_800EB96C(JPABaseEmitter* self) {
-    if (self->mStatus & 0x100) {
+    if (JPABaseEmitter_checkStatus(self, 0x100)) {
         return TRUE;
     }
     if (self->mMaxFrame == 0) {
         return FALSE;
     }
     if (self->mMaxFrame < 0) {
-        self->mStatus |= 8;
-        return self->mAlivePtclBase.mNum + self->mAlivePtclChild.mNum == 0;
+        JPABaseEmitter_setStatus(self, 8);
+        return JPABaseEmitter_getParticleNumber(self) == 0;
     }
     if (self->mTick >= self->mMaxFrame) {
-        self->mStatus |= 8;
-        if (self->mStatus & 0x40) {
+        JPABaseEmitter_setStatus(self, 8);
+        if (JPABaseEmitter_checkStatus(self, 0x40)) {
             return FALSE;
         }
-        return self->mAlivePtclBase.mNum + self->mAlivePtclChild.mNum == 0;
+        return JPABaseEmitter_getParticleNumber(self) == 0;
     }
     return FALSE;
 }
@@ -1694,6 +1694,14 @@ void* fn_800EF320(void* self, s16 flag) {
 
 void fn_800F059C(void) {
 
+}
+
+void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    s32 i;
+
+    for (i = self->mFieldNum - 1; i >= 0; i--) {
+        self->mFieldBlocks[i]->mField->vtable->calc(self->mFieldBlocks[i]->mField, work, self->mFieldBlocks[i], ptcl);
+    }
 }
 
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {

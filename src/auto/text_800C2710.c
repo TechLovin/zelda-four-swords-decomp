@@ -1187,6 +1187,10 @@ s32 fn_800DE7B8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+s32 fn_800DE7C0(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x68);
+}
+
 void fn_800DE82C(void) {
 
 }

@@ -352,6 +352,18 @@ extern volatile u32 lbl_8053A56C;        // retraceCount (vi.c)
 extern OSThreadQueue lbl_8053A574;       // retraceQueue (vi.c)
 extern OSAlarm lbl_804B5950;             // dvd.c alarm, checked by fn_8004B0AC
 extern BOOL fn_8004809C(OSAlarm* alarm); // __DVDLowTestAlarm
+extern void OSCreateAlarm(OSAlarm* alarm);
+extern void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSContext* context));
+
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+#define OSMillisecondsToTicks(msec) ((msec) * (OS_TIMER_CLOCK / 1000))
+
+// dvd.c, disc ID check
+extern DVDDiskID lbl_804B5900;                                       // CurrDiskID
+extern BOOL fn_80047B54(DVDDiskID* diskID, DVDLowCallback callback); // DVDLowReadDiskID
+extern void fn_80049868(DVDCommandBlock* block);                     // stateCheckID
+extern void fn_80049898(u32 intType);                                // cbForStateCheckID1a
 extern OSAlarm AlarmForTimeout_804B5878; // dvdlow.c
 extern OSAlarm lbl_804B58A0;             // AlarmForWA (dvdlow.c)
 extern void fn_800490F0(void);           // stateGoToRetry

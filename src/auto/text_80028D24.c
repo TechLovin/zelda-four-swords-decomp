@@ -19,6 +19,11 @@ void fn_80029A10(void) {
     fn_8004F5C0();
 }
 
+void fn_8004F5D8(void);
+void fn_80029A30(void) {
+    fn_8004F5D8();
+}
+
 void fn_80029A50(s32 outputRate) {
     lbl_8053A300 = outputRate;
     if (outputRate == 0) {

@@ -5,13 +5,13 @@
 #pragma exceptions on
 
 typedef struct UnkAnim {
-    /* 0x00 */ s32 unk_0x00;
-    /* 0x04 */ s32 unk_0x04;
-    /* 0x08 */ s32 unk_0x08;
-    /* 0x0C */ s8 unk_0x0C;
-    /* 0x0D */ u8 unk_0x0D;
-    /* 0x10 */ s32 unk_0x10;
-    /* 0x14 */ u32 unk_0x14;
+    /* 0x00 */ s32 mAnim;
+    /* 0x04 */ s32 mPrevAnim;
+    /* 0x08 */ s32 mFrame;
+    /* 0x0C */ s8 mDirection;
+    /* 0x0D */ u8 mIndex;
+    /* 0x10 */ s32 mTimer;
+    /* 0x14 */ u32 mFlags;
 } UnkAnim; // size: 0x18
 
 struct UnkActor;

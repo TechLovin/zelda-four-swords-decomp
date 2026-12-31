@@ -412,7 +412,16 @@ typedef struct JUTConsole {
     /* 0x58 */ u32 mOutput;
 } JUTConsole;
 
+#pragma cplusplus on
 typedef union JUTColor {
+    JUTColor() {}
+    JUTColor(u8 r, u8 g, u8 b, u8 a) {
+        channels.r = r;
+        channels.g = g;
+        channels.b = b;
+        channels.a = a;
+    }
+
     struct {
         /* 0x00 */ u8 r;
         /* 0x01 */ u8 g;

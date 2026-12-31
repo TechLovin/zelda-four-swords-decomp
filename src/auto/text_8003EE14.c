@@ -59,7 +59,10 @@ public:
     /* 0x00 */ u32 mId;
 };
 
+extern "C" void fn_800256C8(JAISound* self, u32 fadeCount);
+
 struct JAISound {
+    void stop(u32 fadeCount) { fn_800256C8(this, fadeCount); }
     void updateLifeTime(u32 lifeTime) {
         if (mLifeTime < lifeTime) {
             mLifeTime = lifeTime;

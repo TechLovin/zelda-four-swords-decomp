@@ -139,3 +139,20 @@ static inline UnkStruct_80119E5C* getInstance() {
     return &lbl_804BC504;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_801184F0(UnkClass_801192AC* self, u8 resetInstance) {
+    fn_801F6884(fn_801F856C());
+    self->unk_0x00 = 0;
+    if (resetInstance) {
+        getInstance()->reset();
+    }
+    self->mActors.clear();
+    self->unk_0x00 = 0;
+    self->unk_0x01 = 0;
+    self->unk_0x02 = 0;
+    self->unk_0x04 = 0x13;
+    self->unk_0x08 = 0;
+    return TRUE;
+}
+#pragma cplusplus reset

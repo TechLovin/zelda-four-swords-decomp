@@ -264,8 +264,8 @@ u8 fn_800360E8(JASSeqReader* reader) {
 }
 
 u32 fn_8003611C(JASSeqReader* reader) {
-    s32 i;
     u32 value = JASSeqReader_readByte(reader);
+    s32 i;
 
     if (!(value & 0x80)) {
         return value;

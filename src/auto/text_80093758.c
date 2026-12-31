@@ -66,6 +66,7 @@ struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
         fn_80086F44(this);
         fn_80086E2C(this, owner);
     }
+    void destroy();
 
     J2DPane* getObject() const { return (J2DPane*)mObject; }
     JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }

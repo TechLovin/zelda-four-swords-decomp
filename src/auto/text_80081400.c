@@ -102,6 +102,17 @@ void fn_80081F48(void) {
 
 }
 
+BOOL fn_80082F00(void* self, HeapState* a, HeapState* b) {
+    BOOL result = TRUE;
+    if (a->mCheckCode != b->mCheckCode) {
+        result = FALSE;
+    }
+    if (a->mUsedSize != b->mUsedSize) {
+        result = FALSE;
+    }
+    return result;
+}
+
 u8 fn_80082F3C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x6D);
 }

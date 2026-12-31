@@ -1253,6 +1253,20 @@ extern s32 fn_80055688(CARDControl* card, s32* outCurrent);   // VerifyFAT
 extern s32 fn_80055998(s32 chan, s32* xferBytes, CARDCallback callback); // CARDCheckExAsync
 extern s32 fn_80056BB8(s32 chan, u16 encode, CARDCallback callback); // __CARDFormatRegionAsync
 extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
+extern BOOL fn_80071F64(s32 chan, void* buf, s32 len, u32 type); // EXIImmEx
+extern BOOL EXIDeselect(s32 chan);
+extern BOOL EXIUnlock(s32 chan);
+extern s32 fn_80052C44(s32 chan, CARDCallback txCallback, CARDCallback exiCallback); // __CARDStart
+extern s32 fn_800569C8(s32 chan);                             // CARDUnmount
+
+#define CARD_RESULT_IOERROR -5
+
+static inline s32 CARDGetResultCode(s32 chan) {
+    if (chan < 0 || chan >= 2) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+    return lbl_804B5BA0[chan].result;
+}
 extern BOOL fn_80072574(s32 chan);                            // EXIProbe
 extern BOOL fn_800727B4(s32 chan);                            // EXIDetach
 
@@ -4872,6 +4886,48 @@ void fn_80051A18(void) {
 
 }
 
+void fn_80051A1C(void) {
+    if (lbl_8053A670 != NULL) {
+        lbl_8053A670((u32)lbl_8053A668);
+        lbl_8053A668 = NULL;
+        lbl_8053A670 = NULL;
+    } else if (lbl_8053A674 != NULL) {
+        lbl_8053A674((u32)lbl_8053A66C);
+        lbl_8053A66C = NULL;
+        lbl_8053A674 = NULL;
+    }
+
+    if (lbl_8053A658 != NULL) {
+        if (lbl_8053A658->type == ARQ_TYPE_MRAM_TO_ARAM) {
+            fn_8004FE58(lbl_8053A658->type, lbl_8053A658->source, lbl_8053A658->dest, lbl_8053A658->length);
+        } else {
+            fn_8004FE58(lbl_8053A658->type, lbl_8053A658->dest, lbl_8053A658->source, lbl_8053A658->length);
+        }
+        lbl_8053A670 = lbl_8053A658->callback;
+        lbl_8053A668 = lbl_8053A658;
+        lbl_8053A658 = lbl_8053A658->next;
+    }
+
+    if (lbl_8053A668 == NULL) {
+        fn_80051918();
+    }
+}
+
+void fn_80051AE8(void) {
+    if (lbl_8053A67C != TRUE) {
+        OSRegisterVersion(lbl_80539CA8);
+        lbl_8053A660 = NULL;
+        lbl_8053A658 = NULL;
+        lbl_8053A678 = ARQ_CHUNK_SIZE_DEFAULT;
+        fn_8004FDD8(fn_80051A1C);
+        lbl_8053A668 = NULL;
+        lbl_8053A66C = NULL;
+        lbl_8053A670 = NULL;
+        lbl_8053A674 = NULL;
+        lbl_8053A67C = TRUE;
+    }
+}
+
 u32 fn_80051CB4(void) {
     return (__DSPRegs[0] >> 15) & 1;
 }
@@ -4888,6 +4944,42 @@ u32 fn_80051CD4(void) {
 void fn_80051CEC(u32 mail) {
     __DSPRegs[0] = mail >> 16;
     __DSPRegs[1] = mail;
+}
+
+void fn_80051D00(void) {
+    BOOL enabled = OSDisableInterrupts();
+    u16 reg = __DSPRegs[5];
+
+    __DSPRegs[5] = (reg & ~0xA8) | 2;
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_80051D40(void) {
+    BOOL enabled;
+    u16 reg;
+
+    fn_80051E04("DSPInit(): Build Date: %s %s\n", "Apr 17 2003", "12:34:16");
+
+    if (lbl_8053A680 != TRUE) {
+        OSRegisterVersion(lbl_80539CB0);
+        enabled = OSDisableInterrupts();
+        __OSSetInterruptHandler(7, fn_8003A120);
+        __OSUnmaskInterrupts(0x1000000);
+
+        reg = __DSPRegs[5];
+        reg = (reg & ~0xA8) | 0x800;
+        __DSPRegs[5] = reg;
+        reg = __DSPRegs[5];
+        reg = reg & ~0xAC;
+        __DSPRegs[5] = reg;
+
+        lbl_8053A688 = NULL;
+        lbl_8053A694 = NULL;
+        lbl_8053A68C = NULL;
+        lbl_8053A690 = NULL;
+        lbl_8053A680 = TRUE;
+        OSRestoreInterrupts(enabled);
+    }
 }
 
 void fn_80051E04(char* str, ...) {
@@ -6022,11 +6114,12 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
 }
 
 void fn_8005C31C(void) {
-    u32 numD = __GXData->vNum * __GXData->vLim;
+    u16 vNum = __GXData->vNum;
+    u32 numD = vNum * __GXData->vLim;
     u32 i;
 
     GXWGFifo.u8 = 0x98;
-    GXWGFifo.u16 = __GXData->vNum;
+    GXWGFifo.u16 = vNum;
     for (i = 0; i < numD; i += 4) {
         GXWGFifo.u32 = 0;
     }
@@ -6631,6 +6724,38 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SET_REG_FIELD(tevReg, 3, 4, d);
     GX_WRITE_BP_REG(tevReg);
     __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005ECBC(s32 id, GXColor* color) {
+    u32 regRA = 0;
+    u32 regBG;
+
+    SET_REG_FIELD(regRA, 8, 0, color->r);
+    SET_REG_FIELD(regRA, 8, 12, color->a);
+    SET_REG_FIELD(regRA, 4, 20, 8);
+    SET_REG_FIELD(regRA, 8, 24, id * 2 + 0xE0);
+
+    regBG = 0;
+    SET_REG_FIELD(regBG, 8, 0, color->b);
+    SET_REG_FIELD(regBG, 8, 12, color->g);
+    SET_REG_FIELD(regBG, 4, 20, 8);
+    SET_REG_FIELD(regBG, 8, 24, id * 2 + 0xE1);
+
+    GX_WRITE_BP_REG(regRA);
+    GX_WRITE_BP_REG(regBG);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005ED30(s32 stage, s32 sel) {
+    u32* Kreg = &__GXData->tevKsel[stage >> 1];
+
+    if (stage & 1) {
+        SET_REG_FIELD(*Kreg, 5, 14, sel);
+    } else {
+        SET_REG_FIELD(*Kreg, 5, 4, sel);
+    }
+    GX_WRITE_BP_REG(*Kreg);
     __GXData->bpSent = 0;
 }
 

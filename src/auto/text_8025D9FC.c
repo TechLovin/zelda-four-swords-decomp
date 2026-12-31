@@ -29,3 +29,23 @@ static inline void UnkChild_release(UnkChild_8025D9FC* child) {
     child->unk_0xF4 |= 1;
     child->unk_0x24 = 1;
 }
+
+void fn_8025D9FC(UnkPlayer* player) {
+    if (player->unk_0x1360 != NULL) {
+        UnkChild_release(player->unk_0x1360);
+        player->unk_0x1360 = NULL;
+    }
+    if (player->unk_0x1368 != NULL) {
+        UnkChild_release(player->unk_0x1368);
+        player->unk_0x1368 = NULL;
+    }
+    if (player->unk_0x1364 != NULL) {
+        UnkChild_release(player->unk_0x1364);
+        player->unk_0x1364 = NULL;
+    }
+    if (player->unk_0xBAC > 0 || fn_8026FC20(player) > 0) {
+        player->unk_0xCE8 = 0;
+    }
+    player->unk_0xBAC = 0;
+    player->unk_0xBA8 = 0;
+}

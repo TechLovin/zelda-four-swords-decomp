@@ -68,7 +68,7 @@ static inline u8 UnkActor_isLanded(UnkActor* self, Vec2f* pos) {
 
 void fn_801CE694(UnkActor* self) {
     if (!(self->unk_0x230 & 0x20) && fn_8022461C(&self->mPos, self->mLayer) == 2) {
-        self->mPos.y += -self->mPos.z;
+        UnkActor_addPosY(self, -self->mPos.z);
         self->mPos.z = lbl_8053EFC4;
         if (self->unk_0x88 - self->unk_0x80 > lbl_8053EFC4 && self->unk_0x8C - self->unk_0x84 > lbl_8053EFC4) {
             Vec2f center;

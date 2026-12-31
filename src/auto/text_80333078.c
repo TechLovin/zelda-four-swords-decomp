@@ -30,22 +30,10 @@ extern const f32 lbl_80541EEC; /* 16.0f */
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F78F4(void* manager, u32 name, s32 prevId); /* next actor id with that name, -1 if none */
-u8 fn_801F6758(const Vec3f* pos, s32 layer, f32 margin); /* outside the layer's box */
+u8 fn_801F6758(f32 margin, const Vec3f* pos, s32 layer); /* outside the layer's box */
 
 static inline u8 isOutsideLayerBox(const UnkActor_80333078* actor, f32 margin) {
-    return fn_801F6758(&actor->mPos, actor->mLayer, margin);
-}
-
-static inline u8 isPosOutsideLayerBox(const Vec3f* pos, s32 layer, f32 margin) {
-    return fn_801F6758(pos, layer, margin);
-}
-
-static inline const Vec3f* getPos(const UnkActor_80333078* actor) {
-    return &actor->mPos;
-}
-
-static inline s32 getLayer(const UnkActor_80333078* actor) {
-    return actor->mLayer;
+    return fn_801F6758(margin, &actor->mPos, actor->mLayer);
 }
 
 /* steps id to the next actor with that name, FALSE if there is none */
@@ -69,7 +57,7 @@ void fn_80333078(UnkActor_80333078* self) {
         }
         other = fn_801F666C(fn_801F856C(), id);
         if (other != NULL && other->unk_0x198 != self->unk_0x198 && other->unk_0x16C == self->unk_0x16C) {
-            if (!isPosOutsideLayerBox(&other->mPos, other->mLayer, lbl_80541EEC) || other->unk_0x0C4 == 1) {
+            if (!isOutsideLayerBox(other, 16.0f) || other->unk_0x0C4 == 1) {
                 self->unk_0x11C = 0;
                 break;
             }

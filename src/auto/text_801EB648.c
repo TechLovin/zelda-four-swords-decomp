@@ -4,10 +4,32 @@
 
 #pragma exceptions on
 
+typedef struct UnkHandle_801EB648 {
+    /* 0x0 */ void* mPtr;
+} UnkHandle_801EB648;
+
 typedef struct UnkStruct_801EB648 {
     /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ void* unk_0x34[7];
+    /* 0x34 */ UnkHandle_801EB648 unk_0x34[7];
     /* 0x50 */ u8 unk_0x50[0x4];
     /* 0x54 */ f32 unk_0x54;
 } UnkStruct_801EB648;
 
+static inline BOOL UnkHandle_isValid(const UnkHandle_801EB648* handle) {
+    return handle->mPtr != NULL;
+}
+
+BOOL fn_801EB648(UnkStruct_801EB648* self) {
+    BOOL result = FALSE;
+    s32 i;
+
+    if ((u8)self->unk_0x54) {
+        for (i = 0; i < 7; i++) {
+            if (self->unk_0x34[i].mPtr != NULL) {
+                result = TRUE;
+                break;
+            }
+        }
+    }
+    return result;
+}

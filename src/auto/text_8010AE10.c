@@ -69,3 +69,34 @@ void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 void* fn_801F856C(void);
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+
+void fn_8010AE10(UnkActor_8010AE10* self) {
+    fn_801F5938(self);
+    self->unk_0x320 = self->mParams & 0x1F;
+    self->unk_0x324 = (self->mParams >> 4) & 0x1F;
+    self->unk_0x2FC = (self->mParams >> 8) & 0xFF;
+    self->unk_0x060 = lbl_8053C43C;
+    self->unk_0x064 = lbl_8053C43C;
+    self->unk_0x068 = lbl_8053C440;
+    self->unk_0x06C = lbl_8053C440;
+    self->unk_0x070 = lbl_8053C43C;
+    self->unk_0x074 = lbl_8053C43C;
+    self->unk_0x078 = lbl_8053C440;
+    self->unk_0x07C = lbl_8053C440;
+    self->unk_0x080 = lbl_8053C43C;
+    self->unk_0x084 = lbl_8053C43C;
+    self->unk_0x088 = lbl_8053C440;
+    self->unk_0x08C = lbl_8053C440;
+    self->unk_0x108 = 4;
+    self->unk_0x0B8 = 2;
+    self->unk_0x11E = 1;
+    if (self->unk_0x320 == 0) {
+        fn_801D2608((AnimPlayer*)self->anim, lbl_8049CEA8, 14);
+    } else {
+        fn_801D2608((AnimPlayer*)self->anim, lbl_8049CE70, 14);
+    }
+    fn_801D22DC((AnimPlayer*)self->anim, 2, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C3E0);
+    fn_802D7440(fn_802D6A9C(), 0);
+    self->unk_0x310 = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &self->mPos, 0, -1, -1);
+}

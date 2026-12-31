@@ -35,6 +35,13 @@ void fn_800DFA80(UnkStruct_800DFA80* self) {
     self->unk_0x4 = 0;
 }
 
+void fn_800DFA98(UnkStruct_800DFA98* self) {
+    self->vtable = lbl_8049AA28;
+    self->unk_0x4 = 0;
+    self->unk_0x6 = 1;
+    self->unk_0x8 = 0;
+}
+
 void fn_800E27FC(void) {
 
 }

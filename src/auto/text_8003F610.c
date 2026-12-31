@@ -1090,6 +1090,35 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
     ((reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 #define GET_REG_FIELD(reg, size, shift) ((u32)((reg) >> (shift)) & ((1 << (size)) - 1))
 
+extern void fn_800601E8(s32 matIdxAttr); // __GXSetMatrixIndex
+
+// Dolphin SDK GXTransform.c, matrix writes to the FIFO
+static inline void WriteMTXPS4x3(const f32* mtx) {
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        GXWGFifo.f32 = mtx[i];
+    }
+}
+
+static inline void WriteMTXPS3x3from3x4(const f32* mtx) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        GXWGFifo.f32 = mtx[i * 4];
+        GXWGFifo.f32 = mtx[i * 4 + 1];
+        GXWGFifo.f32 = mtx[i * 4 + 2];
+    }
+}
+
+static inline void WriteMTXPS4x2(const f32* mtx) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        GXWGFifo.f32 = mtx[i];
+    }
+}
+
 typedef struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

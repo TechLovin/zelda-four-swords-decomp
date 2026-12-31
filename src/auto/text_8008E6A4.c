@@ -802,6 +802,23 @@ u8 fn_80090F40(JUTResFont* self, const void* resFont, void* heap) {
     return TRUE;
 }
 
+void fn_80091340(void) {
+    fn_8005D3C8(1);
+    fn_8005F11C(1);
+    fn_8005B93C(1);
+    fn_8005EF80(0, 0, 0, 4);          /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0 */
+    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    fn_8005E9E0(0, 0);                /* GX_MODULATE */
+    fn_8005F48C(1, 4, 5, 15);         /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
+    fn_8005ADB4(0, 9, 1, 3, 0);       /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    fn_8005ADB4(0, 11, 1, 5, 0);      /* GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8 */
+    fn_8005ADB4(0, 13, 1, 2, 15);     /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+    fn_8005AD7C();
+    fn_8005A464(9, 1);
+    fn_8005A464(11, 1);
+    fn_8005A464(13, 1);
+}
+
 u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }

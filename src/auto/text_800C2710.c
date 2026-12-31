@@ -1948,7 +1948,7 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
     buffer->mCurrentVtxNrm = buffer->mVtxNrmArray[0];
 }
 
-/* Not inlined in its caller fn_800CDFD0 */
+/* fn_800CDFD0 calls fn_800C8650, it doesn't inline it */
 #pragma cplusplus on
 #pragma auto_inline off
 extern "C" void fn_800C85B8(Vec* __restrict scale, const Mtx mtx) {

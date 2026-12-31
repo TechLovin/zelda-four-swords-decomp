@@ -3,26 +3,34 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
 
-typedef struct Entry Entry;
-
-typedef struct EntryVtbl {
-    /* 0x00 */ void* rtti;
-    /* 0x04 */ void* unk_0x04;
-    /* 0x08 */ void* (*dtor)(Entry* self, s16 flag);
-} EntryVtbl;
-
-struct Entry {
-    /* 0x00 */ EntryVtbl* vtbl;
+class UnkMember_8045589C {
+public:
+    virtual ~UnkMember_8045589C();
 };
 
-typedef struct EntryManager {
-    /* 0x00 */ void* vtbl;
-    /* 0x04 */ Entry* entries[11];
-} EntryManager;
+struct UnkClass_8045589C {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ UnkMember_8045589C* unk_0x4[11];
+};
 
-extern u8 lbl_804B1E1C[]; /* vtable */
-extern EntryManager* lbl_8053AF50;
+extern "C" void* lbl_804B1E1C[]; /* vtable */
+extern "C" UnkClass_8045589C* lbl_8053AF50;
+extern "C" void dtor_80084580(void* ptr); /* operator delete */
 
-void dtor_80084580(void* ptr); /* operator delete */
-
+extern "C" UnkClass_8045589C* fn_8045589C(UnkClass_8045589C* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_804B1E1C;
+        for (s32 i = 0; i < 11; i++) {
+            delete self->unk_0x4[i];
+            self->unk_0x4[i] = 0;
+        }
+        lbl_8053AF50 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

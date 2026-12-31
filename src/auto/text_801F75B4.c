@@ -39,10 +39,6 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 lengthSquared(f32 x, f32 y) {
-    return square(x) + square(y);
-}
-
 static inline f32 distanceSquared(const Vec2f* a, const Vec2f* b) {
     return square(a->x - b->x) + square(a->y - b->y);
 }

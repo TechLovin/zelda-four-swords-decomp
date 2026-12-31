@@ -1358,7 +1358,6 @@ extern "C" void fn_800A9414(J2DTevBlock2* self, s32 texMapID, u32 index) {
     }
 }
 
-#pragma push
 #pragma use_lmw_stmw on
 extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     if (self != NULL) {

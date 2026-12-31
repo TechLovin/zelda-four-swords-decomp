@@ -1,6 +1,19 @@
 /* Functions from 0x801FF630 to 0x801FF674, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkRect {
+    /* 0x0 */ s32 unk_0x0;
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ s32 unk_0x8;
+    /* 0xC */ s32 unk_0xC;
+} UnkRect;
+
+typedef struct UnkActor {
+    /* 0x00 */ u8 unk_0x0[0x60];
+    /* 0x60 */ UnkRect unk_0x60;
+    /* 0x70 */ UnkRect unk_0x70;
+} UnkActor;
+
 s32 fn_801FF654(s32 arg0) {
     return arg0 + 0x60;
 }

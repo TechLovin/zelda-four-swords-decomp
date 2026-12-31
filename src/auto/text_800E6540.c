@@ -701,6 +701,23 @@ static inline JPANode* JPAList_pop_front(JPAList* self) {
     return node;
 }
 
+static inline JPANode* JPAList_pop_back(JPAList* self) {
+    JPANode* node = NULL;
+
+    if (self->mNum == 1) {
+        node = self->mLast;
+        self->mLast = NULL;
+        self->mFirst = NULL;
+        self->mNum--;
+    } else if (self->mNum != 0) {
+        node = self->mLast;
+        node->mPrev->mNext = NULL;
+        self->mLast = node->mPrev;
+        self->mNum--;
+    }
+    return node;
+}
+
 static inline void JPAList_push_front(JPAList* self, JPANode* node) {
     if (self->mFirst != NULL) {
         node->mPrev = NULL;

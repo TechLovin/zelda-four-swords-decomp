@@ -690,7 +690,7 @@ s32 fn_8003843C(JASTrack* track) {
 }
 
 #pragma cplusplus on
-extern "C" bool fn_800385AC(JASTrack* track) {
+JASTrackFlag fn_800385AC(JASTrack* track) {
     if (track->mParent != NULL) {
         return track->mPaused || fn_800385AC(track->mParent);
     }
@@ -877,7 +877,8 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 #pragma use_lmw_stmw on
 extern "C" void fn_800391E0(TTrackList* list) {
     TTrackLinkList::iterator it = list->begin();
-    while (!(it == list->end())) {
+    TTrackLinkList::iterator end = list->end();
+    while (!(it == end)) {
         TTrackLinkList::iterator next = it;
         ++next;
         JASTrack* track = &*it;

@@ -1224,6 +1224,25 @@ void* fn_8009AC20(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80066F08(void* array, void* dtor);                   /* __destroy_new_array */
+extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag);       /* J2DMaterial::~J2DMaterial */
+
+/* J2DScreen::clean */
+extern "C" void fn_8009C5FC(J2DScreen* self) {
+    fn_80066F08(self->mMaterials, (void*)fn_800AF0B4);
+    self->mMaterialNum = 0;
+    self->mMaterials = 0;
+    fn_800845A4(self->mTexRes);
+    self->mTexRes = 0;
+    fn_800845A4(self->mFontRes);
+    self->mFontRes = 0;
+    if (self->mNameTab != 0) {
+        fn_800845A4((void*)self->mNameTab->getResNameTable());
+        delete self->mNameTab;
+        self->mNameTab = 0;
+    }
+}
+
 /* J2DScreen::private_set */
 extern "C" bool fn_8009C7E0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
 

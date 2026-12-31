@@ -228,6 +228,35 @@ void* fn_8008CAEC(GlobalObject* object, s16 flag) {
     return object;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8008CB40(JUTFader* self) {
+    if (self->mStatusTimer >= 0 && self->mStatusTimer-- == 0) {
+        self->mStatus = self->mNextStatus;
+    }
+    if (self->mStatus == JUTFader::Status_In) {
+        return;
+    }
+    switch (self->mStatus) {
+        case JUTFader::Status_Out:
+            self->mColor.a = 0xFF;
+            break;
+        case JUTFader::Status_FadeIn:
+            self->mColor.a = 0xFF - (++self->mTimer * 0xFF) / self->mDuration;
+            if (self->mTimer >= self->mDuration) {
+                self->mStatus = JUTFader::Status_In;
+            }
+            break;
+        case JUTFader::Status_FadeOut:
+            self->mColor.a = (++self->mTimer * 0xFF) / self->mDuration;
+            if (self->mTimer >= self->mDuration) {
+                self->mStatus = JUTFader::Status_Out;
+            }
+            break;
+    }
+    self->draw();
+}
+#pragma cplusplus reset
+
 extern u8 lbl_80499428[];
 void* fn_8008CE88(void* self, s16 flag) {
     if (self != NULL) {

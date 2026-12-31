@@ -17,9 +17,17 @@ typedef struct JASSeqReader {
     /* 0x2C */ u16 mLoopTimer[8];
 } JASSeqReader; /* size: 0x3C */
 
-typedef struct JASSeqParser {
-    /* 0x00 */ void* vtable;
-} JASSeqParser;
+typedef struct JASTrack JASTrack;
+typedef struct JASSeqParser JASSeqParser;
+
+typedef struct JASSeqParserVtbl {
+    /* 0x00 */ void* unk_0x00[3];
+    /* 0x0C */ s32 (*parse)(JASSeqParser* parser, JASTrack* track);
+} JASSeqParserVtbl;
+
+struct JASSeqParser {
+    /* 0x00 */ JASSeqParserVtbl* vtable;
+};
 
 /* JSystem's JASSeqCtrl */
 typedef struct JASSeqCtrl {

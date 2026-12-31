@@ -19,3 +19,22 @@ typedef struct UnkStruct_802771C8 {
 void fn_802771BC(u8* arg0) {
     arg0[0x458] = 0;
 }
+
+void fn_802771C8(UnkStruct_802771C8* self) {
+    UnkChild_802771C8* child;
+
+    self->unk_0xD5C = 0;
+    child = self->unk_0x136C;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x136C = NULL;
+    }
+    child = self->unk_0x1370;
+    if (child != NULL) {
+        child->unk_0xF4 |= 1;
+        child->unk_0x24 = 1;
+        self->unk_0x1370 = NULL;
+    }
+}
+

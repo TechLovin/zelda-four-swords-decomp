@@ -4562,6 +4562,23 @@ void fn_800D8720(J3DTevBlock4* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800D87B4(J3DTevBlock4* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->mTevRegOffset);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 3; i++) {
+        fn_800D2A98(i + 1, self->mTevColor[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        fn_800D2930(i, self->mTevKColor[i]);
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+#pragma cplusplus reset
+
 void fn_800D8A3C(J3DTevBlockPatched* self) {
     u8* start;
     u32 i;

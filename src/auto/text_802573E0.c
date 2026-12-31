@@ -67,3 +67,17 @@ static inline u8 Rect_Intersects(const Rect* a, const Rect* b) {
     return result;
 }
 
+u8 fn_802573E0(UnkPlayer* player, const Rect* rect, s32 arg2, Vec2f* outPos) {
+    if (player->unk_0xB38 < 0) {
+        return 0;
+    }
+    if (player->unk_0xB6C != arg2) {
+        return 0;
+    }
+    if (Rect_Intersects(&player->unk_0x590, rect)) {
+        outPos->x = lbl_805400C0 * (player->unk_0x590.left - player->unk_0x590.right) + player->unk_0x590.right;
+        outPos->y = lbl_805400C0 * (player->unk_0x590.top - player->unk_0x590.bottom) + player->unk_0x590.bottom;
+        return 1;
+    }
+    return 0;
+}

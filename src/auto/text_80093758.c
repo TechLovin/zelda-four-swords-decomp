@@ -598,6 +598,16 @@ extern "C" void fn_80096B84(J2DPane* self) {
         self->animationTransform(self->mTransform);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096BBC(J2DPane* self) {
+    self->setAnimation((J2DAnmTransform*)0);
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        iter->clearAnmTransform();
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

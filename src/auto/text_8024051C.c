@@ -57,3 +57,9 @@ public:
     /* 0x1210 */ u8 unk_0x1210[0x1215 - 0x1210];
     /* 0x1215 */ bool unk_0x1215;
 };
+
+extern "C" void fn_8024051C(UnkPlayer* self) {
+    if (self->getMode() != 4 && !self->unk_0x1215) {
+        self->unk_0x43E = true;
+    }
+}

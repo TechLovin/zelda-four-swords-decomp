@@ -4215,9 +4215,9 @@ u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
 
+#pragma dont_inline on
 u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries) {
     BOOL old;
-    u16 refresh;
 
     if (lbl_8053A654 == TRUE) {
         return 0x4000;
@@ -4236,8 +4236,7 @@ u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries) {
     lbl_8053A64C = numEntries;
     lbl_8053A650 = stackIndexAddr;
 
-    refresh = (u16)(__DSPRegs[13] & 0xFF);
-    __DSPRegs[13] = (u16)((__DSPRegs[13] & ~0xFF) | (refresh & 0xFF));
+    __DSPRegs[13] = (u16)((__DSPRegs[13] & ~0xFF) | (__DSPRegs[13] & 0xFF));
 
     fn_80050124();
 
@@ -4247,7 +4246,7 @@ u32 fn_8004FFB0(u32* stackIndexAddr, u32 numEntries) {
 
     return lbl_8053A648;
 }
-
+#pragma dont_inline reset
 s32 fn_80050074(void) {
     extern s32 lbl_8053A63C;
     return lbl_8053A63C;
@@ -4290,6 +4289,10 @@ void fn_80051A18(void) {
 
 u32 fn_80051CB4(void) {
     return (__DSPRegs[0] >> 15) & 1;
+}
+
+u32 fn_80051CC4(void) {
+    return (__DSPRegs[2] >> 15) & 1;
 }
 
 void fn_80051E04(char* str, ...) {

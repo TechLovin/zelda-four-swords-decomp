@@ -1398,6 +1398,8 @@ typedef struct CommandFileRequest {
 typedef struct FileRequestReply {
     /* 0x00 */ u8 unk_0x0[0x10];
     /* 0x10 */ u32 ioResult;
+    /* 0x14 */ u32 unk_0x14;
+    /* 0x18 */ u32 position;
 } FileRequestReply;
 
 extern const char lbl_8045D874[]; // "%02x "

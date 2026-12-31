@@ -69,6 +69,21 @@ static inline BOOL checkPos3(UnkStruct_801BEE6C* self, int layer, UnkPos* pos) {
     return result;
 }
 
+static inline BOOL checkPosDefault(UnkStruct_801BEE6C* self, int layer, UnkPos* pos) {
+    BOOL result = TRUE;
+    s32 id;
+    UnkStruct_804CB8B0* manager;
+
+    if (!fn_802265DC(pos, layer, 0)) {
+        id = self->unk_0x90;
+        manager = fn_8020D58C();
+        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
+            result = FALSE;
+        }
+    }
+    return result;
+}
+
 static inline BOOL checkPos2(UnkStruct_801BEE6C* self, UnkPos* pos, int layer) {
     s32 id;
     UnkStruct_804CB8B0* manager;
@@ -93,10 +108,6 @@ static inline BOOL checkPos2(UnkStruct_801BEE6C* self, UnkPos* pos, int layer) {
 }
 
 BOOL fn_801BEE6C(UnkStruct_801BEE6C* self, int layer, UnkPos* pos) {
-    s32 id;
-    UnkStruct_804CB8B0* manager;
-    BOOL result;
-
     switch (fn_8022461C(pos, layer)) {
         case 3:
         case 13:
@@ -104,13 +115,5 @@ BOOL fn_801BEE6C(UnkStruct_801BEE6C* self, int layer, UnkPos* pos) {
             return FALSE;
     }
 
-    result = TRUE;
-    if (!fn_802265DC(pos, layer, 0)) {
-        id = self->unk_0x90;
-        manager = fn_8020D58C();
-        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL)) {
-            result = FALSE;
-        }
-    }
-    return result;
+    return checkPos3(self, layer, pos);
 }

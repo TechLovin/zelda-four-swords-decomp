@@ -2,11 +2,61 @@
 #include "common.h"
 
 /* JSystem's J2D code, written in C: the class layouts below are its members. */
-typedef struct J2DTevBlock16 {
-    /* 0x00 */ void* vtbl;
-    /* 0x04 */ u16 mTexNo[8];
-    /* 0x14 */ u16 mFontNo;
-} J2DTevBlock16;
+typedef struct ResTIMG ResTIMG;
+typedef struct JUTPalette JUTPalette;
+typedef struct JUTTexture JUTTexture;
+typedef struct JUTFont JUTFont;
+typedef struct J2DTevBlock16 J2DTevBlock16;
+
+typedef struct J2DTevOrder {
+    /* 0x0 */ u8 mTexCoordID;
+    /* 0x1 */ u8 mTexMapID;
+    /* 0x2 */ u8 mColorChannelID;
+    /* 0x3 */ u8 field_0x3;
+} J2DTevOrder;
+
+typedef struct J2DGXColorS10 {
+    /* 0x0 */ s16 r, g, b, a;
+} J2DGXColorS10;
+
+typedef struct J2DTevStage {
+    /* 0x0 */ u8 mData[8];
+} J2DTevStage;
+
+typedef struct J2DGXColor {
+    /* 0x0 */ u8 r, g, b, a;
+} J2DGXColor;
+
+typedef struct J2DTevSwapModeTable {
+    /* 0x0 */ u8 mIndex;
+} J2DTevSwapModeTable;
+
+typedef struct J2DIndTevStage {
+    /* 0x0 */ u32 mFlags;
+} J2DIndTevStage;
+
+typedef struct J2DTevBlockVtbl {
+    /* 0x00 */ void* unk_0x00[31];
+    /* 0x7C */ u8 (*insertTexture)(J2DTevBlock16* self, u32 index, const ResTIMG* img, JUTPalette* palette);
+} J2DTevBlockVtbl;
+
+struct J2DTevBlock16 {
+    /* 0x000 */ J2DTevBlockVtbl* vtbl;
+    /* 0x004 */ u16 mTexNo[8];
+    /* 0x014 */ u16 mFontNo;
+    /* 0x016 */ J2DTevOrder mTevOrder[16];
+    /* 0x056 */ J2DGXColorS10 mTevColor[4];
+    /* 0x076 */ J2DTevStage mTevStage[16];
+    /* 0x0F6 */ J2DGXColor mTevKColor[4];
+    /* 0x106 */ u8 mTevKColorSel[16];
+    /* 0x116 */ u8 mTevKAlphaSel[16];
+    /* 0x126 */ J2DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x12C */ J2DIndTevStage mIndTevStage[16];
+    /* 0x16C */ JUTTexture* mTexture[8];
+    /* 0x18C */ JUTFont* mFont;
+    /* 0x190 */ JUTPalette* mPalette[8];
+    /* 0x1B0 */ u8 mUndeleteFlag;
+};
 
 s32 fn_800A717C(void) {
     return 0;

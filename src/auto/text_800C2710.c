@@ -550,6 +550,7 @@ static inline void J3DFifoWriteF32(f32 value) {
     GXWGFifo.u32 = *(u32*)&value;
 }
 
+extern u8 lbl_80539DC8[4]; /* the hardware's cull mode for each GXCullMode */
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
 extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */

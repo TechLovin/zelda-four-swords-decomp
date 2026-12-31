@@ -139,6 +139,13 @@ s32 fn_8003409C(void* unused, JASTrack* track) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80034108(JASSeqParser* self, JASTrack* track, u32* args) {
+    self->unkVirtual_0x10(track, args[1], args[0], args[2]);
+    return 0;
+}
+#pragma cplusplus reset
+
 s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
     u8 port = args[0];
     JASTrack* child = track->mChildren[port >> 4];

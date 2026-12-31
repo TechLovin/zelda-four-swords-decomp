@@ -54,12 +54,12 @@ static inline Vec3f* Vec3f_setMoved(Vec3f* dst, const Vec3f* src, f32 x, f32 y) 
 Vec3f* fn_8024C378(UnkPlayer* self) {
     if (self->mLayer == 8) {
         UnkScene* scene = fn_802D6A9C();
-        f32 left = scene->unk_0xCC.left;
-        f32 top = scene->unk_0xCC.top;
+        f32 toLeft = scene->unk_0xCC.left;
+        f32 toTop = scene->unk_0xCC.top;
         s32 layer = self->mLayer;
         const UnkBox* box;
-        f32 dx;
-        f32 dy;
+        f32 fromLeft;
+        f32 fromTop;
 
         scene = fn_802D6A9C();
         if (layer < 8) {
@@ -67,11 +67,11 @@ Vec3f* fn_8024C378(UnkPlayer* self) {
         } else {
             box = &scene->unk_0xDC;
         }
-        dx = left - box->left;
-        dy = top - box->top;
+        fromLeft = box->left;
+        fromTop = box->top;
         Vec3f_copy(&self->unk_0x1268, &self->mPos);
-        self->unk_0x1268.x += dx;
-        self->unk_0x1268.y += dy;
+        self->unk_0x1268.x += toLeft - fromLeft;
+        self->unk_0x1268.y += toTop - fromTop;
         return &self->unk_0x1268;
     }
     return &self->mPos;

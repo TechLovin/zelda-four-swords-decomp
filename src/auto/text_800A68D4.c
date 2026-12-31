@@ -2081,6 +2081,7 @@ typedef struct J2DTexCoordInfo {
     /* 0x3 */ u8 field_0x3;
 } J2DTexCoordInfo; // size 0x4
 
+#ifndef J2D_COLOR_BLOCK_MOVED
 typedef struct J2DColorChanInfo {
     /* 0x0 */ u8 field_0x0;
     /* 0x1 */ u8 mColorChan;
@@ -2101,8 +2102,9 @@ typedef struct J2DColorBlock {
     /* 0x14 */ void* vtable;
 } J2DColorBlock; // size 0x18
 
-extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
 extern "C" const J2DColorChanInfo lbl_8053BB20;   /* j2dDefaultColorChanInfo */
+#endif
+extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
 extern "C" void* lbl_8049A090[];                  /* J2DMaterial's vtable */
 extern "C" void* lbl_8049A09C[];                  /* J2DColorBlock's vtable */
 

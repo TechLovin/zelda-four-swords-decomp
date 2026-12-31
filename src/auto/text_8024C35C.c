@@ -6,3 +6,6 @@ typedef struct UnkActor {
     /* 0x03B4 */ s32 unk_0x3B4;
 } UnkActor;
 
+BOOL fn_8024C35C(UnkActor* actor) {
+    return actor->unk_0x3B4 >= 8;
+}

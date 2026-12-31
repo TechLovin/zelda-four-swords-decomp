@@ -43,3 +43,14 @@ public:
     /* 0x0C */ TVector<UnkActor*> mActors;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkActor** fn_8011871C(UnkClass_8011871C* self, UnkActor** first, u32 id) {
+    if (self->mActors.empty()) {
+        return self->mActors.end();
+    }
+    if (first == self->mActors.end()) {
+        return self->mActors.end();
+    }
+    return find_if(first, self->mActors.end(), UnkActorIdEqual(id));
+}

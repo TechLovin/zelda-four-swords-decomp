@@ -48,6 +48,14 @@ typedef struct UnkStruct_80529DEC {
     /* 0x24C */ u8 unk_0x24C[0x108];
 } UnkStruct_80529DEC; // size 0x354
 
+typedef struct UnkScene {
+    /* 0x00000 */ u8 unk_0x0[0x34];
+    /* 0x00034 */ s32 unk_0x34;
+    /* 0x00038 */ u8 unk_0x38[0x13254];
+    /* 0x1328C */ s32 unk_0x1328C;
+} UnkScene;
+
+extern const u32 lbl_804652F0[]; // sound ids, indexed by UnkScene::unk_0x34
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern void* lbl_8053ACA0;

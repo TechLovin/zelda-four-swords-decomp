@@ -833,7 +833,7 @@ typedef struct JUTFont JUTFont;
 typedef struct JUTConsole {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x14]; /* JKRDisposer */
-    /* 0x18 */ u8 unk_0x18[0x8];  /* JGadget::TLinkListNode, the link in the manager's list */
+    /* 0x18 */ struct TLinkListNode mListNode; /* the link in the manager's list */
     /* 0x20 */ u32 mColumns;
     /* 0x24 */ u32 mMaxLines;
     /* 0x28 */ u8* mBuffer;

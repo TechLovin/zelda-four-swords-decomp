@@ -28,3 +28,24 @@ extern u8 lbl_8049DB30[]; /* vtable */
 
 void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
+
+UnkObject_8011B0DC* fn_8011B0DC(UnkObject_8011B0DC* self) {
+    fn_8010E074(self);
+    self->vtable = lbl_8049DB30;
+    self->unk_0x230 = 1;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0x9F;
+    self->unk_0x245 = 0xAF;
+    self->unk_0x246 = 0xFF;
+    self->unk_0x247 = 0;
+    self->unk_0x248 = 0xFF;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    fn_801D267C(self->unk_0x25C);
+    return self;
+}

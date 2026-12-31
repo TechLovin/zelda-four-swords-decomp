@@ -407,8 +407,8 @@ typedef struct J2DTevBlock8 : public J2DTevBlock {
     /* 0x0B8 */ J2DTevSwapModeTable mTevSwapModeTable[4];
     /* 0x0BC */ J2DIndTevStage mIndTevStage[8];
     /* 0x0DC */ JUTTexture* mTexture[8];
-    /* 0x0FC */ JUTFont* mFont;
-    /* 0x100 */ JUTPalette* mPalette[8];
+    /* 0x0FC */ JUTPalette* mPalette[8];
+    /* 0x11C */ JUTFont* mFont;
     /* 0x120 */ u8 mUndeleteFlag;
     /* 0x121 */ u8 field_0x121;
 } J2DTevBlock8;

@@ -78,11 +78,6 @@ struct JSUPtrList {
 
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
-    void init(J2DPane* owner) {
-        JSUPaneTree* tree = this;
-        tree->JSUPtrList::init();
-        tree->JSUPtrLink::init(owner);
-    }
     void destroy();
 
     J2DPane* getObject() const { return (J2DPane*)mObject; }

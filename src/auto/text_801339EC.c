@@ -53,9 +53,6 @@ struct UnkActor_801339EC {
 };
 
 extern "C" {
-extern JUTColor lbl_804BE720[6];
-extern s8 lbl_8053AAE8; /* init guard of lbl_804BE720 */
-
 u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
 void fn_801339EC(UnkActor_801339EC* self);
 }

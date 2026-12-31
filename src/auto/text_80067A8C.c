@@ -157,3 +157,7 @@ s32 fn_80079090(void) {
     return 0;
 }
 
+s32 fn_80079098(void) {
+    return 0;
+}
+

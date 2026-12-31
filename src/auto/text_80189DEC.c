@@ -29,9 +29,26 @@ typedef struct UnkStruct_8053AB10_0x28 {
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x82];
     /* 0x82 */ u8 unk_0x82;
+    /* 0x83 */ u8 unk_0x83[0x31];
+    /* 0xB4 */ u32 mRandomSeed;
 } UnkStruct_8053AAF8;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern const f32 lbl_8053DFF4;
+
+static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
+    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+    return self->mRandomSeed;
+}
+
+static inline f32 bitsToFloat(u32 bits) {
+    return *(f32*)&bits;
+}
+
+/* random number in [0, 1) */
+static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053DFF4;
+}
 
 typedef struct UnkActor_80189F74 {
     /* 0x000 */ void* vtable;

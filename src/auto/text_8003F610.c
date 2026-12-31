@@ -5208,6 +5208,12 @@ void fn_8005D134(GXLightObj* obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2
     obj->k[2] = k2;
 }
 
+void fn_8005D150(GXLightObj* obj, f32 x, f32 y, f32 z) {
+    obj->lpos[0] = x;
+    obj->lpos[1] = y;
+    obj->lpos[2] = z;
+}
+
 void fn_8005D160(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }

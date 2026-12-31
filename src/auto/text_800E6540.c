@@ -1824,6 +1824,7 @@ JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHea
     return self;
 }
 
+#pragma dont_inline on
 JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, void* heap) {
     JPAResourceLoader loader;
 
@@ -1837,7 +1838,7 @@ JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, void
     fn_800F3358(&loader, data, self);
     return self;
 }
-
+#pragma dont_inline reset
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
     JPAResource** resources;
     u16 resNum;

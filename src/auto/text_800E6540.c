@@ -240,7 +240,15 @@ struct JPAResource {
     /* 0x3C */ u16 mUsrIdx;
     /* 0x3E */ u8 mFieldNum;
     /* 0x3F */ u8 mKeyNum;
-};
+    /* 0x40 */ u8 mTexNum;
+    /* 0x41 */ u8 mCalcEmitterFuncNum;
+    /* 0x42 */ u8 mDrawEmitterFuncNum;
+    /* 0x43 */ u8 mDrawEmitterChildFuncNum;
+    /* 0x44 */ u8 mCalcParticleFuncNum;
+    /* 0x45 */ u8 mDrawParticleFuncNum;
+    /* 0x46 */ u8 mCalcParticleChildFuncNum;
+    /* 0x47 */ u8 mDrawParticleChildFuncNum;
+}; // size 0x48
 
 typedef struct ResTIMG ResTIMG;
 

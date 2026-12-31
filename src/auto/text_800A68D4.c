@@ -1266,6 +1266,7 @@ extern "C" void fn_800A6E28(J2DTexGenBlock* self) {
         }
     }
 }
+#pragma auto_inline reset
 
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::~J2DTexGenBlock() */

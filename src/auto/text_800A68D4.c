@@ -2396,6 +2396,26 @@ void fn_800B931C(UnkStruct_8002C54C* self) {
     self->unk_0x4 = 0;
 }
 
+/* J2DAnmTevRegKey::~J2DAnmTevRegKey() */
+J2DAnmTevRegKey* fn_800B9D0C(J2DAnmTevRegKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A2B8;
+        if (&self->mKRegUpdateMaterialName != NULL) {
+            self->mKRegUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (&self->mCRegUpdateMaterialName != NULL) {
+            self->mCRegUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_80499B5C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A2C8;

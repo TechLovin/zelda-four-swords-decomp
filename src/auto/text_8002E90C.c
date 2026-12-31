@@ -29,7 +29,7 @@ typedef struct JASHeap {
 
 #pragma cplusplus on
 typedef struct JASWaveInfo {
-    JASWaveInfo& operator=(const JASWaveInfo& __restrict other) {
+    JASWaveInfo& operator=(const JASWaveInfo& other) {
         unk_0x00 = other.unk_0x00;
         mBaseKey = other.mBaseKey;
         unk_0x04 = other.unk_0x04;

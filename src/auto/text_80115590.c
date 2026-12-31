@@ -42,7 +42,7 @@ void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
 void fn_80458F9C(void* self, u32 fadeCount);
 
-UnkObject_80115590* fn_80115590(UnkObject_80115590* const self) {
+UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     s32 i;
 
     fn_8010E074(self);

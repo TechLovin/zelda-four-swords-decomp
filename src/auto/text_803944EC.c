@@ -79,7 +79,6 @@ struct MessageText {
 
 extern "C" void fn_803944EC(MessageText* self, f32 scale) {
     J2DTextBox::TFontSize size;
-    MessageWindow* window;
 
     self->mScale = scale;
     size.mSizeX = self->mFontSize.mSizeX * scale;
@@ -90,9 +89,6 @@ extern "C" void fn_803944EC(MessageText* self, f32 scale) {
     ((J2DTextBox*)self->mScreen->search('Tm02'))->setFontSize(size);
     ((J2DTextBox*)self->mScreen->search('Tm02'))->setLineSpace(self->mLineSpace * scale);
 
-    window = self->mWindow;
-    window->unk_0x2C8 = scale;
-    window->unk_0x07C = scale;
-    window->unk_0x080 = self->mFontSize.mSizeX;
+    self->mWindow->setScale(scale, self->mFontSize.mSizeX);
 }
 #pragma cplusplus reset

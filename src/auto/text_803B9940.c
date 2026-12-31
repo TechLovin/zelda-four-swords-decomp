@@ -39,3 +39,57 @@ typedef struct UnkStruct_8051C1A0 {
 
 BOOL fn_8004377C(OSMutex* mutex); // OSTryLockMutex
 void fn_80043644(OSMutex* mutex); // OSUnlockMutex
+
+s32 fn_803B9940(UnkStruct_8051C1A0* self) {
+    s32 result;
+
+    if (fn_8004377C(&self->mMutex)) {
+        switch (self->mStatus) {
+        case 1:
+            result = 2;
+            break;
+        case 2:
+            result = 1;
+            break;
+        case 3:
+            result = 3;
+            break;
+        case 4:
+            result = 4;
+            break;
+        case 5:
+            result = 5;
+            break;
+        case 0:
+            result = 0;
+            break;
+        case 6:
+            result = 7;
+            break;
+        case 7:
+            result = 6;
+            break;
+        case 8:
+            result = 11;
+            break;
+        case 9:
+            result = 12;
+            break;
+        case 10:
+            result = 9;
+            break;
+        case 11:
+            result = 10;
+            break;
+        case 12:
+            result = 8;
+            break;
+        case 13:
+            result = 14;
+            break;
+        }
+        fn_80043644(&self->mMutex);
+        return result;
+    }
+    return 14;
+}

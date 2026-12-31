@@ -45,6 +45,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma exceptions on
 extern "C" UnkActor** fn_8011871C(UnkClass_8011871C* self, UnkActor** first, u32 id) {
     if (self->mActors.empty()) {
         return self->mActors.end();

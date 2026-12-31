@@ -15,7 +15,17 @@ struct JAIStream;
 struct Vec3f;
 
 struct JAISoundID {
-    /* 0x0 */ u32 mId;
+    JAISoundID() {}
+    JAISoundID(const JAISoundID& other) { mId.mFull = other.mId.mFull; }
+
+    /* 0x0 */ union {
+        u32 mFull;
+        struct {
+            u8 mSection;
+            u8 mGroup;
+            u16 mWave;
+        } mInfo;
+    } mId;
 }; // size 0x4
 
 struct JAISoundActivity {
@@ -212,6 +222,19 @@ void fn_80026560(s32 type, JASAramStream* aramStream, void* arg) {
         case 0:
             stream->mFinished = TRUE;
             break;
+    }
+}
+
+void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JAIAudience* audience, s32 category) {
+    self->mCategory = category;
+    self->mEntry = entry;
+    fn_800255A4(&self->mSound, id, pos, audience);
+    self->mPhase = 0;
+
+    if (self->mStrategyMgr != 0) {
+        self->mStrategy = self->mStrategyMgr->getStrategy(id);
+    } else {
+        self->mStrategy = 0;
     }
 }
 

@@ -237,6 +237,43 @@ typedef struct J3DDrawMtxData {
     /* 0x08 */ u16* mDrawMtxIndex;
 } J3DDrawMtxData; // size 0xC
 
+/* J3DPacket's fields, then J3DDrawPacket's */
+typedef struct J3DDrawPacket {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ struct J3DDrawPacket* mpNextPacket;
+    /* 0x08 */ struct J3DDrawPacket* mpFirstChild;
+    /* 0x0C */ void* mpUserData;
+    /* 0x10 */ u32 mFlags;
+    /* 0x14 */ u8 unk_0x14[0xC];
+    /* 0x20 */ J3DDisplayListObj* mpDisplayListObj;
+    /* 0x24 */ void* mpTexMtxObj;
+} J3DDrawPacket; // size 0x28
+
+typedef struct J3DShapePacket {
+    /* 0x00 */ J3DDrawPacket base;
+    /* 0x28 */ void* mpShape;
+    /* 0x2C */ void* mpMtxBuffer;
+    /* 0x30 */ void* mpBaseMtxPtr;
+    /* 0x34 */ u32 mDiffFlag;
+    /* 0x38 */ void* mpModel;
+} J3DShapePacket; // size 0x3C
+
+typedef struct J3DMatPacket {
+    /* 0x00 */ J3DDrawPacket base;
+    /* 0x28 */ J3DShapePacket* mpInitShapePacket;
+    /* 0x2C */ J3DShapePacket* mpShapePacket;
+    /* 0x30 */ J3DMaterial* mpMaterial;
+    /* 0x34 */ u32 mDiffFlag;
+} J3DMatPacket;
+
+extern u8 lbl_8049A3D8[];   /* J3DShapePacket's vtable */
+extern u8 lbl_8049A400[];   /* J3DDrawPacket's vtable */
+extern u8 lbl_8049A414[];   /* J3DPacket's vtable */
+extern void* lbl_8053A9D8;  /* J3DShape::sOldVcdVatCmd */
+
+void fn_800BCB84(J3DShapePacket* self); /* J3DShapePacket::drawFast */
+void fn_800BD36C(void* shape);          /* J3DShape::loadPreDrawSetting */
+
 void dtor_80084580(void* ptr); /* operator delete */
 
 extern const f32 lbl_8053BB80; /* 0.0f */

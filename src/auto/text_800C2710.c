@@ -233,6 +233,10 @@ void fn_800CBD68(void) {
 
 }
 
+s32 fn_800CBD6C(void) {
+    return 0;
+}
+
 void fn_800CBD74(void) {
 
 }

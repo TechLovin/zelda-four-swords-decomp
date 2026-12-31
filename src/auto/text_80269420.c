@@ -20,3 +20,7 @@ typedef struct UnkStruct_80269420 {
 } UnkStruct_80269420;
 
 extern const Vec3f lbl_8046BA88[];
+
+void fn_80269420(UnkStruct_80269420* self) {
+    self->unk_0x98 = 1;
+}

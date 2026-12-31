@@ -2359,9 +2359,11 @@ u32 fn_800402BC(void) {
     return regs[9] & 0xFF;
 }
 
+#pragma auto_inline off /* OS.c: other SDK files call this */
 void OSRegisterVersion(const char* id) {
     OSReport("%s\n", id);
 }
+#pragma auto_inline reset
 
 extern void OSRegisterResetFunction(OSResetFunctionInfo* info);
 #pragma auto_inline off /* OSAlarm.c: dvdlow.c, a separate file, calls these */
@@ -3801,7 +3803,6 @@ s32 fn_80045FCC(OSThread* thread) {
     s32 suspendCount;
     OSThread* next;
     OSThread* prev;
-    OSThread* tail;
 
     enabled = OSDisableInterrupts();
     suspendCount = thread->suspend++;
@@ -3829,13 +3830,13 @@ s32 fn_80045FCC(OSThread* thread) {
             }
 
             thread->priority = 32;
-            tail = thread->queue->tail;
-            if (tail == NULL) {
+            prev = thread->queue->tail;
+            if (prev == NULL) {
                 thread->queue->head = thread;
             } else {
-                tail->link.next = thread;
+                prev->link.next = thread;
             }
-            thread->link.prev = tail;
+            thread->link.prev = prev;
             thread->link.next = NULL;
             thread->queue->tail = thread;
 

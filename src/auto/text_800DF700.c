@@ -479,7 +479,8 @@ typedef struct J3DModelData {
     /* 0x10 */ J3DJointTree mJointTree;
     /* 0x58 */ J3DMaterialTable mMaterialTable;
     /* 0x78 */ J3DShapeTable mShapeTable;
-} J3DModelData; /* the rest isn't known yet */
+    /* 0x88 */ J3DVertexData mVertexData;
+} J3DModelData; /* size = 0xE4 */
 
 extern u8 lbl_8049BAA4[]; /* J3DModelData's vtable */
 extern u8 lbl_8049BDE4[]; /* J3DJointTree's vtable */

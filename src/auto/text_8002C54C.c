@@ -374,3 +374,15 @@ void fn_8002D6C8(JASLfo* self, f32 delta) {
     }
 }
 
+void fn_8002D718(JASLfo* self) {
+    self->mDelayCounter = self->mDelay;
+    switch (self->unk_0x4) {
+    case 0:
+        self->mPhase = lbl_8052E318.mPhase;
+        break;
+    case 1:
+        self->mPhase = lbl_8053B138;
+        break;
+    }
+}
+

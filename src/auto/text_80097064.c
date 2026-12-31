@@ -1295,20 +1295,26 @@ extern "C" u8 fn_8009A5CC(J2DPicture* self, u8 index) {
         if (i != index && self->mTexture[i] != 0) {
             const ResTIMG* img = self->mTexture[i]->getTexInfo();
             if (img != 0 && img->indexTexture != 0) {
-                u8 tlutName = self->mTexture[i]->mTlutName;
-                u8 tlut = tlutName - (tlutName >= 0x10 ? 0x10 : 0);
+                s32 base = 0;
+                s32 tlutName = self->mTexture[i]->mTlutName;
+                if (tlutName >= 0x10) {
+                    base = 0x10;
+                }
+                u8 tlut = tlutName - base;
                 if (tlut < 4) {
                     usedTluts |= 1 << tlut;
                 }
             }
         }
     }
+    u8 tlutID = 0;
     for (u8 i = 0; i < 4; i++) {
         if ((usedTluts & (1 << i)) == 0) {
-            return i;
+            tlutID = i;
+            break;
         }
     }
-    return 0;
+    return tlutID;
 }
 #pragma cplusplus reset
 

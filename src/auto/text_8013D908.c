@@ -6,9 +6,13 @@
 
 typedef f32 Mtx[3][4];
 
+typedef struct UnkMtx {
+    /* 0x00 */ Mtx m;
+} UnkMtx;
+
 typedef struct UnkMtxPair {
-    /* 0x00 */ Mtx mViewMtx;
-    /* 0x30 */ Mtx mProjMtx;
+    /* 0x00 */ UnkMtx mViewMtx;
+    /* 0x30 */ UnkMtx mProjMtx;
 } UnkMtxPair;
 
 typedef struct UnkCamera {
@@ -32,3 +36,10 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_8013B438(UnkStruct_8053AB10* self);
 void fn_800EBF88(UnkClass_800EBF88* self, UnkMtxPair* mtx, u8 arg2);
+
+void fn_8013D908(UnkStruct_8013DB2C* self) {
+    UnkMtxPair mtx = lbl_8053AB10->unk_0x24->unk_0xE4;
+
+    fn_8013B438(lbl_8053AB10);
+    fn_800EBF88(self->unk_0x0C, &mtx, 7);
+}

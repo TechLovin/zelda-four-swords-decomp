@@ -12,14 +12,21 @@ typedef struct Vec3f_802FF3F0 {
 
 #pragma cplusplus on
 
-struct UnkScissor_802FF3F0 {
-    UnkScissor_802FF3F0() {}
-    UnkScissor_802FF3F0(u32 left, u32 top, u32 width, u32 height) : left(left), top(top), width(width), height(height) {}
-
+struct UnkScissorBase_802FF3F0 {
     /* 0x0 */ u32 left;
     /* 0x4 */ u32 top;
     /* 0x8 */ u32 width;
     /* 0xC */ u32 height;
+}; // size = 0x10
+
+struct UnkScissor_802FF3F0 : public UnkScissorBase_802FF3F0 {
+    UnkScissor_802FF3F0() {}
+    UnkScissor_802FF3F0(u32 l, u32 t, u32 w, u32 h) {
+        left = l;
+        top = t;
+        width = w;
+        height = h;
+    }
 }; // size = 0x10
 
 /* a queued sprite: drawn from an SOB, a texture or a third resource, whichever is set */
@@ -124,9 +131,8 @@ void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
     if (self->useScissor && self->scissor.width != 0) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
-        UnkScissor_802FF3F0 scissor;
+        UnkScissor_802FF3F0 scissor(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
 
-        UnkScissor_set(&scissor, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
         setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }
 

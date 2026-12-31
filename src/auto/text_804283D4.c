@@ -398,6 +398,16 @@ THPAudioDecode* fn_8042B12C(THPAudioDecode* self) {
     return self;
 }
 
+void fn_8042DA10(void) {
+    u8 i;
+    s16* buffer;
+
+    buffer = (s16*)(((u32)lbl_8053AE70 + 0x1F) & ~0x1F);
+    for (i = 0; i < 6; i++) {
+        lbl_8052AAB8[i] = &buffer[i * 64];
+    }
+}
+
 void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offset = 2;

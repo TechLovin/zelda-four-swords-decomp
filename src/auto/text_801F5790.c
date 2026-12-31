@@ -54,31 +54,41 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
-    UnkRect rect;
+    f32 left;
+    f32 bottom;
+    f32 right;
+    f32 top;
     u8 result;
 
-    rect.left = a->left;
-    rect.top = a->top;
-    rect.right = a->right;
-    rect.bottom = a->bottom;
+    left = a->left;
+    top = a->top;
+    right = a->right;
+    bottom = a->bottom;
 
-    if (rect.left <= b->left) {
-        rect.left = b->left;
+    if (left <= b->left) {
+        left = b->left;
     }
-    if (rect.top <= b->top) {
-        rect.top = b->top;
+    if (top <= b->top) {
+        top = b->top;
     }
-    if (rect.right >= b->right) {
-        rect.right = b->right;
+    if (right >= b->right) {
+        right = b->right;
     }
-    if (rect.bottom >= b->bottom) {
-        rect.bottom = b->bottom;
+    if (bottom >= b->bottom) {
+        bottom = b->bottom;
     }
     result = FALSE;
-    if (rect.right >= rect.left && rect.bottom >= rect.top) {
+    if (right >= left && bottom >= top) {
         result = TRUE;
     }
     return result;
+}
+
+static inline void getPlayerRect(s32 player, UnkRect* rect) {
+    const Vec3f* pos = fn_8023E724(player);
+
+    UnkRect_set(rect, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
+                lbl_8053F7E8 + pos->y - pos->z);
 }
 
 void fn_801F5790(UnkActor* self) {
@@ -98,10 +108,8 @@ void fn_801F5790(UnkActor* self) {
                     Vec3f* pos = fn_8023E724(i);
                     UnkRect playerRect;
 
-                    playerRect.left = lbl_8053F7F0 + pos->x;
-                    playerRect.top = lbl_8053F7EC + pos->y - pos->z;
-                    playerRect.right = lbl_8053F7E8 + pos->x;
-                    playerRect.bottom = lbl_8053F7E8 + pos->y - pos->z;
+                    UnkRect_set(&playerRect, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z,
+                                lbl_8053F7E8 + pos->x, lbl_8053F7E8 + pos->y - pos->z);
                     if (UnkRect_intersects(&rect, &playerRect)) {
                         fn_802397B4(&rect, self->mLayer, self->mId);
                         break;

@@ -45,6 +45,10 @@ s32 fn_802373EC(s32 index);
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 
+static inline s32 getPlayerIndex(UnkPlayer* player) {
+    return player->unk_0x4;
+}
+
 /* Same code as fn_802416C4, inlined here. */
 static inline s32 getUnkC10(UnkPlayer* player) {
     if (player->unk_0xD60 >= 0) {
@@ -98,14 +102,10 @@ static inline BOOL setUnkC10(UnkPlayer* player, s32 arg1, s32 arg2) {
 
 void fn_8024E500(UnkPlayer* player) {
     if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4)) && getUnkC10(player) != 0) {
-        s32 level;
-        s32 type;
-        s32 index;
+        s32 index = player->unk_0x4;
+        s32 type = getUnkC10(player);
 
-        index = player->unk_0x4;
-        type = getUnkC10(player);
-        level = getUnkC14(player);
-        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, type | ((level << 22) | (index << 17)), -1, -1);
+        fn_801F9484(fn_801F856C(), 'LSTI', player->mLayer, &player->mPos, makeLstiParams(index, type, getUnkC14(player)), -1, -1);
         setUnkC10(player, 0, 1);
     }
 }

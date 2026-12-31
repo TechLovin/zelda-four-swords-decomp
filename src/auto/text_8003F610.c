@@ -100,7 +100,15 @@ struct OSThread {
     u8 unk_0x2D8[0x18];
     OSMutex* mutex;
     OSMutexQueue queueMutex;
+    /* 0x2FC */ OSThread* linkActiveNext;
+    /* 0x300 */ OSThread* linkActivePrev;
+    /* 0x304 */ u8* stackBase;
+    /* 0x308 */ u32* stackEnd;
 };
+
+#define __OSCurrentThread (*(OSThread**)0x800000E4)
+
+extern u32 fn_800419AC(void); // OSGetStackPointer
 
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
@@ -791,6 +799,10 @@ u32 fn_800402BC(void) {
     return ((volatile u32*)0xCC006000)[9] & 0xFF;
 }
 
+void OSRegisterVersion(const char* id) {
+    OSReport("%s\n", id);
+}
+
 void fn_80040B04(s32 heap, void* ptr) {
     Cell* cell = (Cell*)((u8*)ptr - HEADERSIZE);
     HeapDesc* hd = &lbl_8053A418[heap];
@@ -1105,6 +1117,30 @@ void fn_80046ABC(Mtx m, char axis, f32 rad) {
     cosA = fn_8007059C(rad);
     fn_80046B2C(m, axis, sinA, cosA);
 }
+
+#pragma push
+#pragma fp_contract off
+void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
+    f32 tmp;
+
+    tmp = 1.0f / (r - l);
+    m[0][0] = 2.0f * tmp * scaleS;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[0][3] = (-(r + l) * tmp) * scaleS + transS;
+
+    tmp = 1.0f / (t - b);
+    m[1][0] = 0.0f;
+    m[1][1] = 2.0f * tmp * scaleT;
+    m[1][2] = 0.0f;
+    m[1][3] = (-(t + b) * tmp) * scaleT + transT;
+
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+    m[2][2] = 0.0f;
+    m[2][3] = 1.0f;
+}
+#pragma pop
 
 BOOL fn_8004809C(OSAlarm* alarm) {
     if (alarm == &lbl_804B58A0) {
@@ -1591,6 +1627,14 @@ BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVD
 
     idle = issueCommand(prio, block);
     return idle;
+}
+
+void DVDReset(void) {
+    DVDLowReset();
+    ((volatile u32*)0xCC006000)[0] = 0x2A;
+    ((volatile u32*)0xCC006000)[1] = ((volatile u32*)0xCC006000)[1];
+    ResetRequired_8053A540 = FALSE;
+    ResumeFromHere_8053A530 = 0;
 }
 
 s32 fn_8004A9EC(const DVDCommandBlock* block) {

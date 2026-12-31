@@ -4,15 +4,14 @@
 
 #pragma exceptions on
 
-typedef struct UnkStruct_802EF1B4 UnkStruct_802EF1B4;
+#pragma cplusplus on
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
 
-typedef struct UnkVtable_802EF1B4 {
-    /* 0x00 */ u8 unk_0x00[0x14];
-    /* 0x14 */ void (*unk_0x14)(UnkStruct_802EF1B4* self);
-} UnkVtable_802EF1B4;
-
-struct UnkStruct_802EF1B4 {
-    /* 0x000 */ UnkVtable_802EF1B4* vtable;
     /* 0x004 */ u8 unk_0x004[0x90 - 0x4];
     /* 0x090 */ u32 unk_0x090;
     /* 0x094 */ u8 unk_0x094[0x230 - 0x94];
@@ -22,4 +21,15 @@ struct UnkStruct_802EF1B4 {
     /* 0x23C */ s32 unk_0x23C;
 };
 
-void* fn_802D6A9C(void);
+extern "C" void* fn_802D6A9C(void);
+extern "C" void fn_802D7870(void* self, u16 arg1);
+
+extern "C" void fn_802EF1B4(UnkActor* self) {
+    self->unk_0x234 = (self->unk_0x090 >> 22) & 0x1F;
+    self->unk_0x238 = self->unk_0x090 & 0xFFF;
+    fn_802D7870(fn_802D6A9C(), self->unk_0x234);
+    self->unk_0x230 = 0;
+    self->unk_0x23C = 0;
+    self->unkVirtual_0x14();
+}
+#pragma cplusplus reset

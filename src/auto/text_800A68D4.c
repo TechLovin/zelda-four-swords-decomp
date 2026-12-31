@@ -1066,6 +1066,12 @@ extern "C" void fn_800B5D64(J2DTexMtx* self, const J2DTextureSRTInfo* info, J2DV
 /* J2DTexMtx::getTextureMtxMaya */
 extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]);
 
+extern "C" f64 fn_8006FCD4(f64 x); /* cos */
+extern "C" f64 fn_8007023C(f64 x); /* sin */
+
+static inline f32 cosf(f32 x) { return (f32)fn_8006FCD4(x); }
+static inline f32 sinf(f32 x) { return (f32)fn_8007023C(x); }
+
 typedef struct J3DTransformInfo J3DTransformInfo;
 
 typedef struct J2DAnmTransformKey {

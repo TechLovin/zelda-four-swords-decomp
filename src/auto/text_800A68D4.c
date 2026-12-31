@@ -485,6 +485,33 @@ extern "C" void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp);
 /* GXSetIndTexOrder */
 extern "C" void fn_8005E688(s32 indStage, s32 texCoord, s32 texMap);
 
+typedef struct J2DVec {
+    /* 0x0 */ f32 x, y, z;
+} J2DVec;
+
+typedef struct J2DTextureSRTInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ f32 mRotationDeg;
+    /* 0x0C */ f32 mTranslationX;
+    /* 0x10 */ f32 mTranslationY;
+} J2DTextureSRTInfo; // size 0x14
+
+typedef struct J2DTexMtx {
+    /* 0x00 */ u8 mTexMtxType;
+    /* 0x01 */ u8 mTexMtxDCC; // 0: Maya-independent, 1: Maya
+    /* 0x04 */ J2DVec mCenter;
+    /* 0x10 */ J2DTextureSRTInfo mTexSRT;
+    /* 0x24 */ f32 mTexMtx[3][4];
+} J2DTexMtx; // size 0x54
+
+/* GXLoadTexMtxImm */
+extern "C" void fn_8005FEC8(const f32 mtx[3][4], u32 id, s32 type);
+/* J2DTexMtx::getTextureMtx */
+extern "C" void fn_800B5D64(J2DTexMtx* self, const J2DTextureSRTInfo* info, J2DVec center, f32 mtx[3][4]);
+/* J2DTexMtx::getTextureMtxMaya */
+extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]);
+
 typedef struct J3DTransformInfo J3DTransformInfo;
 
 typedef struct J2DAnmTransformKey {

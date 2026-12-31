@@ -5847,6 +5847,21 @@ extern "C" void fn_800DD148(J3DPEBlockFogOff* self, J3DPEBlock* block) {
     }
 }
 
+extern "C" void fn_800DD230(J3DPEBlockFull* self, J3DPEBlock* block) {
+    if (block->getFog() != NULL) {
+        fn_800E4910(&self->mFog, block->getFog());
+    }
+    switch (block->getType()) {
+    case 'PEFG':
+    case 'PEFL':
+        self->mAlphaComp = *block->getAlphaComp();
+        *(u32*)&self->mBlend = *(const u32*)block->getBlend();
+        self->mZMode = *block->getZMode();
+        self->mZCompLoc = block->getZCompLoc();
+        break;
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800C1414(J3DTexMtx* self, const f32 mtx[3][4]); /* J3DTexMtx::calc */
 extern "C" const f32 lbl_80463414[3][4];                           /* j3dDefaultMtx */

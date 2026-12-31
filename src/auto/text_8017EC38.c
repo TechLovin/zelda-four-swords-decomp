@@ -51,16 +51,15 @@ void fn_8017EC38(UnkRect* __restrict dst, const UnkRect* __restrict src) {
     *dst = *src;
 }
 
-u8 fn_8017EC70(const Vec2f* pos, f32 arg1) {
+BOOL fn_8017EC70(const Vec2f* pos, f32 arg1) {
     UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
-    BOOL result = FALSE;
+    u8 result = FALSE;
 
     if (camera->unk_0x840 == 0) {
         f32 y;
         f32 x;
 
-        result = TRUE;
-        camera->unk_0x840 = result;
+        camera->unk_0x840 = result = TRUE;
         x = pos->x;
         y = pos->y;
         camera->unk_0x84C.x = x;
@@ -68,19 +67,17 @@ u8 fn_8017EC70(const Vec2f* pos, f32 arg1) {
         camera->unk_0x84C.y = y;
         camera->unk_0x844.y = y;
         camera->unk_0x854 = arg1;
-        camera->unk_0x1D4 = lbl_8053DDC8;
-        camera->unk_0x1D8 = lbl_8053DDC8;
+        camera->unk_0x1D8 = camera->unk_0x1D4 = -1.0f;
     }
     return result;
 }
 
-u8 fn_8017ECC0(void) {
+BOOL fn_8017ECC0(void) {
     UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
-    BOOL result = FALSE;
+    u8 result = FALSE;
 
     if (camera->unk_0x179 == 0) {
-        result = TRUE;
-        camera->unk_0x178 = result;
+        camera->unk_0x178 = result = TRUE;
     }
     return result;
 }

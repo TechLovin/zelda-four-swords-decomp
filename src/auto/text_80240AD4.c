@@ -1,6 +1,13 @@
 /* Functions from 0x80240AD4 to 0x80240B84, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct UnkActor_80240AD4 {
+    /* 0x0000 */ u8 unk_0x0[0x46C];
+    /* 0x046C */ s32 unk_0x46C;
+    /* 0x0470 */ u8 unk_0x470[0x1240 - 0x470];
+    /* 0x1240 */ s32 unk_0x1240; // state
+} UnkActor_80240AD4;
+
 u8 fn_80240AF0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1215);
 }

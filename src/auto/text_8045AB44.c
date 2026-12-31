@@ -27,11 +27,6 @@ struct UnkStruct_8045AB44 {
     /* 0xC */ JAUSoundTable* mSoundTable;
 };
 
-extern "C" {
-u8 fn_8003C358(const JAUSoundTable* self, JAISoundID id);                     /* JAUSoundTable::getTypeID */
-UnkSoundData_8045AB44* fn_8003C484(const JAUSoundTable* self, JAISoundID id); /* JAUSoundTable::getData */
-}
-
 extern "C" u8 fn_8045AB44(const UnkStruct_8045AB44* __restrict self, JAISoundID id) {
     UnkSoundData_8045AB44* data = fn_8003C484(self->mSoundTable, id);
     u8 typeID = fn_8003C358(self->mSoundTable, id);

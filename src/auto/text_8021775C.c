@@ -38,9 +38,30 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+static inline void stepToward(f32* value, f32 target, f32 steps) {
+    if (steps < lbl_80539D44[0]) {
+        *value = target;
+    } else {
+        *value += lbl_8053FC38 / steps * (target - *value);
+    }
+}
+
 static inline f32 approach(f32 from, f32 to, f32 steps) {
     if (steps < lbl_80539D44[0]) {
         return to;
     }
     return from + lbl_8053FC38 / steps * (to - from);
+}
+
+void fn_8021775C(UnkStruct_8021775C* self, f32 steps) {
+    Vec3f pos;
+    Vec3f target;
+
+    Vec3f_copy(&pos, &self->mActor->unk_0x60C);
+    Vec3f_copy(&target, &self->mActor->unk_0x600);
+    pos.x = approach(pos.x, target.x, steps);
+    pos.y = approach(pos.y, target.y, steps);
+    pos.z = approach(pos.z, target.z, steps);
+    fn_8013CB44(self->mEmitter1, &pos, 1, 1, 1);
+    fn_8013CB44(self->mEmitter2, &pos, 1, 1, 1);
 }

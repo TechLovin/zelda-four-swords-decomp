@@ -1531,6 +1531,26 @@ J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
     return self;
 }
 
+extern void* lbl_8049A324[]; /* J2DAnmColorKey's vtable */
+J2DAnmColorKey* fn_800BA008(J2DAnmColorKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.base.vtable = lbl_8049A324;
+        if (self != NULL) {
+            self->base.base.vtable = lbl_8049A338;
+            if (&self->base.mUpdateMaterialName != NULL) {
+                self->base.mUpdateMaterialName.vtable = lbl_804994B0;
+            }
+            if (self != NULL) {
+                self->base.base.vtable = lbl_80499B5C;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_8049A34C[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_80499B48[]; /* JSUInputStream's vtable */
 JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {

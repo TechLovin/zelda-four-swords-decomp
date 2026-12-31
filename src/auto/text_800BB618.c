@@ -377,6 +377,10 @@ void fn_800BFF00(void) {
 
 }
 
+s32 fn_800BFF04(void) {
+    return 0;
+}
+
 void fn_800BFF0C(void) {
 
 }

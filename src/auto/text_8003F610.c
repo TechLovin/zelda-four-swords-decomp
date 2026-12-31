@@ -7490,6 +7490,32 @@ s32 fn_80066280(u32 handle, void* buffer, u32* count) {
     }
 }
 
+s32 fn_8006633C(u32 handle, void* buffer, u32* count) {
+    u32 length;
+    u8 result;
+
+    if (fn_800661E0() == 0) {
+        return 1;
+    }
+    if (!fn_80062D34()) {
+        return 1;
+    }
+
+    length = *count;
+    result = fn_80065230(DSMSG_ReadFile, 0, &length, buffer);
+    *count = length;
+
+    switch (result) {
+    case 0:
+        return 0;
+    case 2:
+        return 2;
+    case 1:
+    default:
+        return 1;
+    }
+}
+
 #pragma dont_inline reset
 
 s32 udp_cc_post_stop(void) {

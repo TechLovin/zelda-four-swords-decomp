@@ -3971,6 +3971,10 @@ public:
     /* 0x04 */ J3DAnmBase* mAnm;
 };
 
+extern "C" J3DAnmFullLoader_v15* fn_800CF2B0(void* self) {
+    return new (self) J3DAnmFullLoader_v15();
+}
+
 extern "C" J3DAnmFullLoader* fn_800CF2CC(J3DAnmFullLoader* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049AE38;

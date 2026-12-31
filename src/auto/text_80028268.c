@@ -102,13 +102,44 @@ s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize) {
     return TRUE;
 }
 
-JASHeap* fn_80028374(JASHeap* self, void* disposer) {
-    JSUTree_ct(&self->mTree, self);
+/* The original is C++: the inlined base constructors copy `this`, which C helpers don't reproduce. */
+#pragma cplusplus on
+extern "C" {
+void fn_80043530(void* mutex);
+void fn_80086E2C(JSUPtrLink* self, void* object);
+void fn_80086F44(JSUPtrList* self);
+}
+
+class JSUListBase {
+public:
+    void init() { fn_80086F44(&mList); }
+
+    /* 0x00 */ JSUPtrList mList;
+};
+
+class JSULinkBase {
+public:
+    void init(void* object) { fn_80086E2C(&mLink, object); }
+
+    /* 0x00 */ JSUPtrLink mLink;
+};
+
+class JSUTreeBase : public JSUListBase, public JSULinkBase {
+public:
+    void init(void* object) {
+        JSUListBase::init();
+        JSULinkBase::init(object);
+    }
+};
+
+extern "C" JASHeap* fn_80028374(JASHeap* self, void* disposer) {
+    ((JSUTreeBase*)&self->mTree)->init(self);
     self->mDisposer = disposer;
-    self->mBase = NULL;
+    self->mBase = 0;
     self->mSize = 0;
     self->unk_0x40 = 0;
     fn_80043530(self->mMutex);
     return self;
 }
+#pragma cplusplus reset
 

@@ -585,11 +585,12 @@ static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
 
 /* J3DPSMtx33CopyFrom34 */
 static inline void Mtx33_copyFrom34(const f32 (*src)[4], f32 (*dst)[3]) {
-    __vec2x32float__ xy0 = *(const __vec2x32float__*)&src[0][0];
+    const __vec2x32float__* from = (const __vec2x32float__*)src;
+    __vec2x32float__ xy0 = from[0];
     f32 z0 = src[0][2];
-    __vec2x32float__ xy1 = *(const __vec2x32float__*)&src[1][0];
+    __vec2x32float__ xy1 = from[2];
     f32 z1 = src[1][2];
-    __vec2x32float__ xy2 = *(const __vec2x32float__*)&src[2][0];
+    __vec2x32float__ xy2 = from[4];
     f32 z2 = src[2][2];
 
     *(__vec2x32float__*)&dst[0][0] = xy0;

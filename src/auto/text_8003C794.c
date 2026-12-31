@@ -133,12 +133,11 @@ void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
     return self->unk_0x18[index];
 }
 
-void fn_8003CF84(void* self, UnkVirtual_8003CF84* obj) {
-    if (obj != NULL) {
-        obj->vtbl->dtor(obj, 1);
-    }
+#pragma cplusplus on
+extern "C" void fn_8003CF84(void* self, UnkClass_8003CF84* obj) {
+    delete obj;
 }
-
+#pragma cplusplus reset
 void* fn_8003CFC0(void** self, s16 shouldDelete) {
     if (self != NULL) {
         *self = lbl_8049552C;

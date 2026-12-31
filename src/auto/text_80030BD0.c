@@ -25,8 +25,18 @@ static inline UnkStruct_80030EA4* UnkStruct_80030EA4_BaseInit(UnkStruct_80030EA4
     return self;
 }
 
+/* Inlined constructor taking the initial field values. */
+static inline UnkStruct_80030EA4* UnkStruct_80030EA4_Init(UnkStruct_80030EA4* self, u8 arg1, s32* arg2) {
+    UnkStruct_80030EA4_BaseInit(self);
+    self->vtable = lbl_80491A88;
+    self->unk_0x05 = arg1;
+    self->unk_0x28 = arg2;
+    self->unk_0x2C = 0;
+    return self;
+}
+
 UnkStruct_80030EA4* fn_80030EA4(UnkStruct_80030EA4* self) {
-    self->vtable = lbl_804919E4;
+    UnkStruct_80030EA4_BaseInit(self);
     self->vtable = lbl_80491A88;
     self->unk_0x05 = 60;
     self->unk_0x28 = lbl_80539BD8;

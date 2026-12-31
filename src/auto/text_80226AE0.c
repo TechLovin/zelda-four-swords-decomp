@@ -24,3 +24,21 @@ typedef struct {
 
 UnkStruct_802D6A9C* fn_802D6A9C(void);
 
+s32 fn_80226AE0(UnkVec2_80226AE0* pos, s32 arg1) {
+    UnkStruct_802D6A9C* self = fn_802D6A9C();
+    UnkRect_80226AE0 rect = arg1 < 8 ? self->unk_0xCC : self->unk_0xDC;
+    s32 x = pos->x - rect.left;
+    s32 y = pos->y - rect.top;
+
+    if (x < 0) {
+        x = 0;
+    } else if (x >= 0x200) {
+        x = 0x1FF;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y >= 0x200) {
+        y = 0x1FF;
+    }
+    return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+}

@@ -89,6 +89,10 @@ u32 fn_800E28E4(void) {
     return 'SMMC';
 }
 
+u16 fn_800E28F0(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 8);
+}
+
 u16 fn_800E28F8(J3DShapeMtxMulti* self, u16 idx) {
     return self->mUseMtxIndexTable[idx];
 }

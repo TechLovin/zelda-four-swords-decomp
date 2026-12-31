@@ -1170,8 +1170,7 @@ extern "C" J2DWindow* fn_8009F5BC(J2DWindow* self) {
     self->mWhite.set(0xFFFFFFFF);
     self->mBlack.set(0xFFFFFFFF);
     self->unk_0x144 = 0;
-    JUTColor contentsColor(0xFFFFFFFF);
-    J2DWindow_setContentsColor(self, contentsColor);
+    J2DWindow_setContentsColor(self, JUTColor(0xFFFFFFFF));
     self->mBlack = JUTColor(0);
     self->mWhite = JUTColor(0xFFFFFFFF);
     return self;

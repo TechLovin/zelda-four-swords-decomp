@@ -75,3 +75,11 @@ void fn_80025DE0(UnkStruct_80025D68* self, void* arg1) {
     fn_800367C4(arg1, 0, &self->unk_0x50);
 }
 
+void fn_80025E38(UnkStruct_80025D68* self) {
+    self->current.unk_0x00 = updateChannel(&self->channels[0], self->current.unk_0x00);
+    self->current.unk_0x08 = updateChannel(&self->channels[1], self->current.unk_0x08);
+    self->current.unk_0x04 = updateChannel(&self->channels[2], self->current.unk_0x04);
+    self->current.unk_0x10 = updateChannel(&self->channels[4], self->current.unk_0x10);
+    self->current.unk_0x0C = updateChannel(&self->channels[3], self->current.unk_0x0C);
+}
+

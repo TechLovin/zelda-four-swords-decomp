@@ -1058,36 +1058,12 @@ static inline s32 _ftell(FILE* file) {
 
 /* ftell */
 s32 fn_8006ACE8(FILE* file) {
-    s32 position;
-    s32 undoCount;
-    s32 count;
-    u8* p;
+    s32 ret;
 
     __begin_critical_region(2);
-    undoCount = 0;
-    if ((file->file_mode.file_kind != 1 && file->file_mode.file_kind != 2) || file->file_state.error) {
-        lbl_8053A738 = 0x28;
-        position = -1;
-    } else if (file->file_state.io_state == 0) {
-        position = file->position;
-    } else {
-        position = file->buffer_pos + (file->buffer_ptr - file->buffer);
-        if (file->file_state.io_state >= 3) {
-            undoCount = file->file_state.io_state - 2;
-            position -= undoCount;
-        }
-        if (!file->file_mode.binary_io) {
-            count = file->buffer_ptr - file->buffer - undoCount;
-            p = file->buffer;
-            while (count--) {
-                if (*p++ == '\n') {
-                    position++;
-                }
-            }
-        }
-    }
+    ret = _ftell(file);
     __end_critical_region(2);
-    return position;
+    return ret;
 }
 
 #pragma auto_inline off

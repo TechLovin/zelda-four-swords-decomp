@@ -58,8 +58,14 @@ void fn_801A3944(UnkActor801A3944* actor) {
         actor->unk_0x240 = 3;
     }
 
-    actor->unk_0x244[4] = actor->unk_0x244[3] = actor->unk_0x244[2] = actor->unk_0x244[1] = actor->unk_0x244[0] = -1;
-    actor->unk_0x258[4] = actor->unk_0x258[3] = actor->unk_0x258[2] = actor->unk_0x258[1] = actor->unk_0x258[0] = -1;
-    actor->unk_0x26C[4] = actor->unk_0x26C[3] = actor->unk_0x26C[2] = actor->unk_0x26C[1] = actor->unk_0x26C[0] = -1;
+    for (i = 0; i < 5; i++) {
+        actor->unk_0x244[i] = -1;
+    }
+    for (i = 0; i < 5; i++) {
+        actor->unk_0x258[i] = -1;
+    }
+    for (i = 0; i < 5; i++) {
+        actor->unk_0x26C[i] = -1;
+    }
     setState(actor, 0);
 }

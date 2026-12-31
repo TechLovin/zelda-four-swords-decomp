@@ -110,6 +110,45 @@ typedef struct UnkStruct_800E39DC {
 } UnkStruct_800E39DC; /* size = 0x38 */
 
 void fn_8005FC54(const void* list, u32 size); /* GXCallDisplayList */
+typedef struct J3DGXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+} J3DGXColor; /* size = 0x4 */
+
+typedef struct J3DTexMtxInfo {
+    /* 0x00 */ u8 mProjection;
+    /* 0x01 */ u8 mInfo;
+    /* 0x04 */ f32 mCenter[3];
+    /* 0x10 */ f32 mScale[2];
+    /* 0x18 */ s16 mRotation;
+    /* 0x1C */ f32 mTranslation[2];
+    /* 0x24 */ f32 mEffectMtx[4][4];
+} J3DTexMtxInfo; /* size = 0x64 */
+
+typedef struct J3DIndTexMtxInfo {
+    /* 0x00 */ f32 mOffsetMtx[2][3];
+    /* 0x18 */ s8 mScaleExp;
+} J3DIndTexMtxInfo; /* size = 0x1C */
+
+typedef struct J3DFogInfo {
+    /* 0x00 */ u8 mType;
+    /* 0x01 */ u8 mAdjEnable;
+    /* 0x02 */ u16 mCenter;
+    /* 0x04 */ f32 mStartZ;
+    /* 0x08 */ f32 mEndZ;
+    /* 0x0C */ f32 mNearZ;
+    /* 0x10 */ f32 mFarZ;
+    /* 0x14 */ J3DGXColor mColor;
+    /* 0x18 */ u16 mFogAdjTable[10];
+} J3DFogInfo; /* size = 0x2C */
+
+typedef struct J3DNBTScaleInfo {
+    /* 0x0 */ u8 mbHasScale;
+    /* 0x4 */ f32 mScale[3];
+} J3DNBTScaleInfo; /* size = 0x10 */
+
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);

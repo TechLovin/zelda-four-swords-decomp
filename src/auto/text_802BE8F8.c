@@ -33,10 +33,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_80540C10; /* 0.0f */
-extern const f32 lbl_80540C14;
-extern const f32 lbl_80540C18;
-extern const f32 lbl_80540C1C;
 
 void fn_80158B5C(void* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
 

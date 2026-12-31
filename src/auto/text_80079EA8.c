@@ -419,11 +419,6 @@ JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap*
     return block;
 }
 
-void* fn_8007E6F4(void* self);                              /* JKRDisposer::JKRDisposer */
-void fn_80043530(void* mutex);                              /* OSInitMutex */
-JKRHeap* fn_80083B50(void* ptr);                            /* JKRHeap::findFromRoot */
-u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);         /* JSUPtrList::append */
-JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size); /* JKRAramHeap::JKRAramHeap */
 #pragma dont_inline on
 JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size) {
     JKRAramBlock* block;

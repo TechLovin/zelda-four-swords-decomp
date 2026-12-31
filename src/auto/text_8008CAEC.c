@@ -541,6 +541,13 @@ void fn_8008DE64(CRumble* self, JUTGamePad* pad) {
     lbl_8053A938 = 0xF0000000;
 }
 
+void fn_8008DED8(s32 port) {
+    if (lbl_8053A938 & lbl_80499470[port]) {
+        fn_8004EA24(port, PAD_MOTOR_RUMBLE);
+        lbl_8053A934[port] = TRUE;
+    }
+}
+
 void fn_8008E2B8(CRumble* self, s16 port) {
     self->mLength = 0;
     if (CRumble_isEnabled(lbl_80499470[port])) {

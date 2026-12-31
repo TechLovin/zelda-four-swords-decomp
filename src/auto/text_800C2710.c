@@ -1981,7 +1981,6 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* __restrict anm, const
     anm->mWeight = fn_800A652C(data, data->mWeightOffset);
 }
 
-#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
     anm->base.base.mFrameMax = data->mFrameMax;

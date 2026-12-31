@@ -34,6 +34,10 @@ void* fn_80092088(JUTResFont* self) {
     return self->mResFont;
 }
 
+s32 fn_80092090(JUTResFont* self) {
+    return self->mInf1Ptr->leading;
+}
+
 void fn_80093048(void) {
 
 }

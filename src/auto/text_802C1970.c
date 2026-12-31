@@ -79,8 +79,8 @@ u8 fn_802C1970(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
             }
             if (self->unk_0x14 > lbl_80540C70 && self->unk_0x3C == lbl_80540C74) {
                 self->mTimer = 300;
-                if (self->unk_0x14 < lbl_80540C78) {
-                    setHeight(self, lbl_80540C78);
+                if (self->unk_0x14 < 18.0f) {
+                    self->unk_0x14 = 18.0f;
                 }
                 return FALSE;
             }

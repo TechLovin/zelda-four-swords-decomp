@@ -90,21 +90,84 @@ struct JAUSoundNameTable {
     }
 }; // size 0x8
 
+struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ struct JSUPtrList* mList;
+    /* 0x8 */ JSUPtrLink* mPrev;
+    /* 0xC */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JSUPtrList {
+    /* 0x0 */ JSUPtrLink* mHead;
+    /* 0x4 */ JSUPtrLink* mTail;
+    /* 0x8 */ u32 mLength;
+}; // size 0xC
+
+struct JAISoundIDInfo {
+    /* 0x0 */ u8 mSectionID;
+    /* 0x1 */ u8 mGroupID;
+    /* 0x2 */ u16 mWaveID;
+}; // size 0x4
+
+struct JAISoundID {
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
+    union {
+        /* 0x0 */ u32 mId;
+        /* 0x0 */ JAISoundIDInfo mInfo;
+    };
+}; // size 0x4
+
+struct JAISeqData;
+struct JAISeqDataUser;
+
+struct JAUDynamicSeqDataMgr {
+    /* 0x00 */ JSUPtrList mFreeBlocks;
+    /* 0x0C */ JSUPtrList mLoadingBlocks;
+    /* 0x18 */ JSUPtrList mLoadedBlocks;
+    /* 0x24 */ void* unk_0x24;
+}; // size 0x28
+
+/* The stream manager's table of file entry numbers (vtable lbl_80495594) */
+struct JAUStreamFileTable {
+    /* 0x0 */ void* vtbl;
+    /* 0x4 */ u32 mNumFiles;
+    /* 0x8 */ s32* mEntryNums;
+};
+
 typedef struct JAUSectionHeap {
     /* 0x000 */ u8 unk_0x000[0xD8];
     /* 0x0D8 */ JKRHeap* mHeap;
-    /* 0x0DC */ u8 unk_0x0DC[0x524 - 0xDC];
+    /* 0x0DC */ u8 unk_0x0DC[0x4];
+    /* 0x0E0 */ JSUPtrList mSectionList; /* of JAUSection */
+    /* 0x0EC */ u8 unk_0x0EC[0x4F0 - 0xEC];
+    /* 0x4F0 */ JAISeqDataUser* mSeqDataUser;
+    /* 0x4F4 */ JAUDynamicSeqDataMgr mSeqDataMgr;
+    /* 0x51C */ u8 unk_0x51C[0x8];
     /* 0x524 */ JAUSoundTable* mSoundTable;
     /* 0x528 */ JAUSoundNameTable* mSoundNameTable;
-} JAUSectionHeap;
+} JAUSectionHeap; // size 0x52C
 
 typedef struct JAUSection {
     /* 0x00 */ u8 unk_0x00[0x30];
     /* 0x30 */ JAUSectionHeap* mSectionHeap;
-    /* 0x34 */ u8 unk_0x34[0xBC - 0x34];
+    /* 0x34 */ u8 unk_0x34[0x4];
+    /* 0x38 */ JAUDynamicSeqDataMgr mSeqDataMgr;
+    /* 0x60 */ u8 unk_0x60[0xBC - 0x60];
     /* 0xBC */ const void* mBst;
     /* 0xC0 */ const void* mBstn;
 } JAUSection;
+
+extern "C" {
+extern JKRHeap* lbl_8053A2C0; /* JASDram */
+
+s32 fn_80083A3C(JKRHeap* heap);                                  /* JKRHeap::getFreeSize */
+JKRHeap* fn_80084BAC(u32 size, JKRHeap* parent, bool errorFlag); /* JKRSolidHeap::create */
+void fn_8003BA9C(JAUDynamicSeqDataMgr* self, void* arg1);
+s32 fn_8003BAA4(JAUDynamicSeqDataMgr* self, JAISoundID id, JAISeqDataUser* user, JAISeqData* seqData, bool releaseIdle);
+/* JAUSectionHeap::JAUSectionHeap */
+JAUSectionHeap* fn_8003E4F8(JAUSectionHeap* self, JKRHeap* heap, bool setInstance, s32 freeSize);
+}
 
 /* Makes a heap current for the enclosing scope */
 struct TPushCurrentHeap {

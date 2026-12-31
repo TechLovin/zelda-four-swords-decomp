@@ -23,6 +23,15 @@ typedef struct TVec3f {
     /* 0x08 */ f32 z;
 } TVec3f; // size 0xC
 
+typedef struct GXColor {
+    /* 0x00 */ u8 r;
+    /* 0x01 */ u8 g;
+    /* 0x02 */ u8 b;
+    /* 0x03 */ u8 a;
+} GXColor; // size 0x4
+
+#define COLOR_MULTI(a, b) (((a) * ((b) + 1)) >> 8)
+
 typedef struct JPANode JPANode;
 typedef struct JPAResource JPAResource;
 typedef struct JPAResourceManager JPAResourceManager;

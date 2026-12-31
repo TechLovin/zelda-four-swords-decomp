@@ -474,7 +474,8 @@ void fn_8009304C(JUTXfb* self) {
 #pragma use_lmw_stmw on
 JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
     if (lbl_8053A998 == NULL) {
-        lbl_8053A998 = JUTXfb_construct(fn_80084370(sizeof(JUTXfb)), heap, bufferNum);
+        JUTXfb* xfb = fn_80084370(sizeof(JUTXfb));
+        lbl_8053A998 = JUTXfb_construct(xfb, heap, bufferNum);
     }
     return lbl_8053A998;
 }
@@ -483,6 +484,34 @@ JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
 void fn_80093108(void) {
     JUTXfb_delete(lbl_8053A998);
     lbl_8053A998 = NULL;
+}
+
+extern void* lbl_8053A8A8;                              /* JKRHeap::sSystemHeap */
+void* fn_80084514(u32 size, void* heap, s32 alignment); /* operator new[] */
+void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum) {
+    s32 size;
+
+    if (heap == NULL) {
+        heap = lbl_8053A8A8;
+    }
+    size = (u16)((width + 15) & ~15) * height * 2;
+
+    self->mBuffer[0] = fn_80084514(size, heap, 0x20);
+    self->mXfbAllocated[0] = TRUE;
+    if (bufferNum >= 2) {
+        self->mBuffer[1] = fn_80084514(size, heap, 0x20);
+        self->mXfbAllocated[1] = TRUE;
+    } else {
+        self->mBuffer[1] = NULL;
+        self->mXfbAllocated[1] = FALSE;
+    }
+    if (bufferNum >= 3) {
+        self->mBuffer[2] = fn_80084514(size, heap, 0x20);
+        self->mXfbAllocated[2] = TRUE;
+    } else {
+        self->mBuffer[2] = NULL;
+        self->mXfbAllocated[2] = FALSE;
+    }
 }
 
 void fn_80093338(s32 *arg0, s32 arg1) {

@@ -27,12 +27,22 @@ typedef struct UnkStruct_80212170 {
     /* 0x2C0 */ UnkStruct_800FE3EC unk_0x2C0;
 } UnkStruct_80212170;
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
+    return dst;
 }
 
 s32 fn_800FE3EC(UnkStruct_800FE3EC* self, s32 arg1, const Vec3f* pos, s32 arg3);
+
+void fn_80212170(UnkStruct_80212170* arg0) {
+    if ((arg0->unk_0x230 & 0x8000) && arg0->unk_0x2BC != 0) {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &arg0->mPos);
+        fn_800FE3EC(&arg0->unk_0x2C0, arg0->unk_0x2BC, &pos, arg0->unk_0x004);
+    }
+}

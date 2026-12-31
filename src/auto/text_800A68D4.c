@@ -1212,6 +1212,11 @@ void fn_800B7960(void) {
 
 }
 
+void fn_80096A94(void);
+void fn_800B7984(void) {
+    fn_80096A94();
+}
+
 J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {
     if (self != NULL) {
         self->base.vtable = lbl_8049A2C8;

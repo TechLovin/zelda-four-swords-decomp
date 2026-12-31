@@ -57,3 +57,11 @@ extern "C" s32 fn_8002A5A4(JASAudioReseter* self, u32 fadeCount, u8 stopThread) 
     return 1;
 }
 #pragma cplusplus reset
+
+void fn_8002A640(JASAudioReseter* self) {
+    fn_8002C308(self->mDSPLevel);
+}
+
+s32 fn_8002A664(JASAudioReseter* self) {
+    return self->mIsDone;
+}

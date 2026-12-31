@@ -22,3 +22,22 @@ BOOL fn_8024C448(UnkStruct_8024C448* self) {
 u8 fn_8024C458(UnkStruct_8024C448* self) {
     return self->unk_0xD4C;
 }
+
+BOOL fn_8024C460(UnkStruct_8024C448* self, s32 arg1) {
+    if (self->unk_0xD4C == 0) {
+        return TRUE;
+    }
+    if (self->unk_0xD44 != arg1) {
+        return TRUE;
+    }
+    self->unk_0xD44 = -1;
+    self->unk_0xD3C = -1;
+    self->unk_0xD4C = 0;
+    self->unk_0xD4D = 0;
+    if (self->unk_0xD74 < 3) {
+        self->unk_0xD74 = 3;
+    }
+    self->unk_0xD50 = 20;
+    return TRUE;
+}
+

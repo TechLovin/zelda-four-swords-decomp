@@ -4332,9 +4332,9 @@ extern "C" TControl* fn_80078B20(TControl* self) {
     self->mMessageIndex = 0xFFFF;
     self->unk_0x10 = NULL;
     self->unk_0x14 = NULL;
-    self->unk_0x18 = NULL;
+    self->unk_0x18 = 0;
     self->unk_0x1C = NULL;
-    self->unk_0x20 = NULL;
+    self->unk_0x20 = 0;
     self->unk_0x24 = NULL;
     return self;
 }

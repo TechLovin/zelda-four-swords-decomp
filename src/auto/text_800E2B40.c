@@ -13,7 +13,35 @@ typedef struct J3DModelLoader {
     /* 0x0C */ void* mpShapeBlock;
     /* 0x10 */ void* mpMaterialBlock;
     /* 0x14 */ J3DModelHierarchy* mpModelHierarchy;
+    /* 0x18 */ u16 unk_0x18;
+    /* 0x1A */ u16 mEnvelopeSize;
 } J3DModelLoader;
+
+typedef struct J3DEnvelopeBlock {
+    /* 0x00 */ u8 unk_0x0[8];
+    /* 0x08 */ u16 mWEvlpMtxNum;
+} J3DEnvelopeBlock; /* only the start is known */
+
+typedef struct J3DDrawBlock {
+    /* 0x00 */ u8 unk_0x0[8];
+    /* 0x08 */ u16 mMtxNum;
+} J3DDrawBlock; /* only the start is known */
+
+typedef struct J3DJointBlock {
+    /* 0x00 */ u8 unk_0x0[8];
+    /* 0x08 */ u16 mJointNum;
+    /* 0x0C */ void* mpJointInitData;
+    /* 0x10 */ void* mpIndexTable;
+    /* 0x14 */ void* mpNameTable;
+} J3DJointBlock;
+
+typedef struct J3DJoint {
+    /* 0x00 */ u8 unk_0x00[0x5C];
+} J3DJoint; /* size = 0x5C */
+
+typedef struct J3DMaterial {
+    /* 0x00 */ u8 unk_0x00[0x4C];
+} J3DMaterial; /* size = 0x4C */
 
 typedef struct J3DShapeBlock {
     /* 0x00 */ u8 unk_0x0[8];

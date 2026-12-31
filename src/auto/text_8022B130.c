@@ -69,3 +69,10 @@ void fn_8022B1E0(void) {
     }
 }
 
+u8 fn_8022B1F8(void) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x6D;
+}
+

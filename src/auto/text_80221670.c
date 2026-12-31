@@ -46,9 +46,7 @@ u16 fn_801F6874(s32 direction); /* direction to angle */
 /* where the line from pos along angle leaves the box, pushed out by margin */
 void fn_801CBB98(const UnkBox* box, const Vec3f* pos, s16 angle, Vec2f* result, f32 margin);
 
-static inline const UnkBox* UnkScene_getLayerBox(const UnkScene* self, s32 layer) {
-    return layer < 8 ? &self->unk_0xCC : &self->unk_0xDC;
-}
+
 
 void fn_80221670(UnkActor* self) {
     const Vec3f* pos = &self->mPos;

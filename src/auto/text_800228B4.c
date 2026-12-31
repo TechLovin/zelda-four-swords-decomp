@@ -218,6 +218,30 @@ void fn_80022B7C(JAISeqMgr* self) {
     }
 }
 
+void fn_80022C24(JAISeqMgr* self, u8 paused) {
+    JSUPtrLink* link;
+
+    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+        ((JAISeq*)link->mObject)->mSound.mPaused = paused;
+    }
+}
+
+JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance) {
+    if (setInstance) {
+        lbl_8053A29C = self;
+    }
+    self->vtbl = lbl_804917A8;
+    self->vtbl = lbl_80491718;
+    fn_80066FFC(self->mCategories, fn_80022DBC, fn_80022D44, sizeof(JAISeCategoryMgr), 16);
+    JASSoundParams_init(&self->mParams.mParams);
+    self->unk_0x8 = NULL;
+    self->unk_0xC = NULL;
+    self->unk_0x10 = NULL;
+    JAISoundParamsMove_init(&self->mParams);
+    self->unk_0x4 = 0;
+    return self;
+}
+
 void fn_800232F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }

@@ -101,10 +101,8 @@ extern "C" s32 fn_801F778C(UnkManager_801F75B4* self, u32 type, const Vec2f* pos
     for (i = 0; i < self->mCount; i++) {
         actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0) {
-            f32 x = pos->x;
-            f32 y = pos->y;
-            f32 dx = x - actor->mPosition.x;
-            f32 dy = y - actor->mPosition.y;
+            f32 dx = pos->x - actor->mPosition.x;
+            f32 dy = pos->y - actor->mPosition.y;
             f32 distance = square(dx) + square(dy);
             if (distance < minDistance) {
                 id = actor->unk_0x198;

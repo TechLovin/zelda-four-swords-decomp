@@ -155,6 +155,10 @@ void fn_80096B78(void) {
 
 }
 
+void fn_80096B7C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xF8) = arg1;
+}
+
 #pragma cplusplus on
 extern "C" const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransform* transform) {
     const J2DAnmTransform* anm = transform;

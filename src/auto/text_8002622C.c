@@ -39,3 +39,11 @@ static inline void JAISoundParamTransition_set(JAISoundParamTransition* self, f3
     self->mStep = (target - start) / self->mCount;
     self->mTarget = target;
 }
+
+JAISoundInfo* fn_8002622C(JAISoundInfo* self, u8 setInstance) {
+    if (setInstance) {
+        lbl_8053A294 = self;
+    }
+    self->vtable = lbl_80491808;
+    return self;
+}

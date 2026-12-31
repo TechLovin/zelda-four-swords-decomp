@@ -462,7 +462,9 @@ public:
     /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
 
     /* 0x04 */ u16 unk_0x04;
-    /* 0x06 */ u8 unk_0x06[0x20 - 0x06];
+    /* 0x06 */ u8 unk_0x06[0x08 - 0x06];
+    /* 0x08 */ u32 mKind; // the pane's four-character code, 'PIC1' for a picture
+    /* 0x0C */ u8 unk_0x0C[0x20 - 0x0C];
     /* 0x20 */ TBox2 mBounds;
     /* 0x30 */ TBox2 mGlobalBounds;
     /* 0x40 */ u8 unk_0x40[0x50 - 0x40];

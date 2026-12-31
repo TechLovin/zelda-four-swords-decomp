@@ -54,45 +54,25 @@ static inline void updateValue(AnimPlayer* anim) {
     s32 i = 0;
 
     for (entry = frames; entry->value >= 0; entry++, i++) {
-        f32 start = time;
-        time += entry->duration;
-        if (start <= frame && frame < time) {
+        s32 end = time + entry->duration;
+        if (time <= frame && frame < end) {
             anim->value = clampValue(entry->value, anim->minValue, anim->maxValue);
             anim->frameIndex = i;
             return;
         }
+        time = end;
     }
     anim->value = clampValue(frames->value, anim->minValue, anim->maxValue);
     anim->frameIndex = 0;
 }
 
 void fn_801D1C18(AnimPlayer* anim) {
-    AnimFrame* frames;
-    f32 frame;
-    f32 start;
-    s32 time;
-    s32 i;
-
     if (anim->animIndex >= 0 && anim->animIndex < anim->animCount) {
         if (anim->skipUpdate) {
             anim->skipUpdate = FALSE;
             return;
         }
-
         fn_800C3BD8(&anim->frameCtrl);
-        frame = anim->frameCtrl.frame;
-        frames = anim->anims[anim->animIndex];
-        time = 0;
-        for (i = 0; frames[i].value >= 0; i++) {
-            start = time;
-            time += frames[i].duration;
-            if (start <= frame && frame < time) {
-                anim->value = clampValue(frames[i].value, anim->minValue, anim->maxValue);
-                anim->frameIndex = i;
-                return;
-            }
-        }
-        anim->value = clampValue(frames[0].value, anim->minValue, anim->maxValue);
-        anim->frameIndex = 0;
+        updateValue(anim);
     }
 }

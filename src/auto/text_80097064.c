@@ -211,6 +211,47 @@ typedef struct J2DTextBox {
 } J2DTextBox; // size 0x134
 
 #pragma cplusplus on
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+    TVec2(f32 x_, f32 y_) { set(x_, y_); }
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+};
+
+/* JGeometry::TVec2<s16> */
+struct TVec2S16 {
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2() {}
+    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+    TBox2(const TVec2& pos, f32 x1, f32 y1) {
+        i = pos;
+        f.set(x1, y1);
+    }
+
+    f32 getWidth() const { return f.x - i.x; }
+    f32 getHeight() const { return f.y - i.y; }
+
+    /* 0x00 */ TVec2 i;
+    /* 0x08 */ TVec2 f;
+};
+
+typedef f32 Mtx[3][4];
+
 class J2DPane {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();
@@ -230,38 +271,12 @@ public:
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
 
-    /* 0x04 */ u8 unk_0x04[0xD4 - 0x04];
+    /* 0x04 */ u8 unk_0x04[0x20 - 0x04];
+    /* 0x20 */ TBox2 mBounds;
+    /* 0x30 */ TBox2 mGlobalBounds;
+    /* 0x40 */ u8 unk_0x40[0xD4 - 0x40];
     /* 0xD4 */ f32 mTranslateX;
     /* 0xD8 */ f32 mTranslateY;
-};
-
-/* JGeometry::TVec2<f32> */
-struct TVec2 {
-    TVec2() {}
-    TVec2(f32 x_, f32 y_) { set(x_, y_); }
-
-    void set(f32 x_, f32 y_) {
-        x = x_;
-        y = y_;
-    }
-
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-};
-
-/* JGeometry::TBox2<f32> */
-struct TBox2 {
-    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
-        i.set(x0, y0);
-        f.set(x1, y1);
-    }
-    TBox2(const TVec2& pos, f32 x1, f32 y1) {
-        i = pos;
-        f.set(x1, y1);
-    }
-
-    /* 0x00 */ TVec2 i;
-    /* 0x08 */ TVec2 f;
 };
 
 /* The panes that are drawn into a box; draw is the only slot known. */

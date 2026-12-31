@@ -5538,6 +5538,10 @@ s32 fn_80063B50(void) {
     return 0;
 }
 
+void TRKTargetSetStopped(BOOL stopped) {
+    gTRKState.stopped = stopped;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

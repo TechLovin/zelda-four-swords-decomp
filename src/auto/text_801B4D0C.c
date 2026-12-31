@@ -97,3 +97,23 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801B4D0C(UnkActor_801B4D0C* self) {
+    switch (self->unk_0x250) {
+        case 0:
+            if ((u8)(1 << self->unk_0x254) & lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x5A) {
+                UnkDrawParams params;
+
+                UnkDrawParams_init(&params);
+                params.unk_0x1D = -1;
+                fn_801F06F0(self, lbl_804690F8, 0x431, lbl_8053EA10, lbl_8053EA10, &params, -1);
+                fn_801F02BC(self, lbl_804690F8, 0x431, lbl_8053EA10, lbl_8053EA10, &params, -1, 0, 0);
+            }
+            break;
+        case 1:
+        case 2:
+        case 3:
+            fn_801B4EC8(self);
+            break;
+    }
+}

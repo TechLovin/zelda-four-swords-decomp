@@ -3819,6 +3819,50 @@ void fn_80048844(s32 result, DVDCommandBlock* block) {
     }
 }
 
+extern void fn_8004898C(s32 result, DVDCommandBlock* block);
+s32 fn_80048874(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio) {
+    BOOL result;
+    DVDCommandBlock* block;
+    s32 state;
+    BOOL enabled;
+    s32 retVal;
+
+    if (!((0 <= offset) && (offset <= fileInfo->length))) {
+        fn_80041FB4("dvdfs.c", 820, "DVDRead(): specified area is out of the file  ");
+    }
+    if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
+        fn_80041FB4("dvdfs.c", 826, "DVDRead(): specified area is out of the file  ");
+    }
+
+    block = &fileInfo->cb;
+    result = fn_8004A59C(block, addr, length, (s32)(fileInfo->startAddr + offset), fn_8004898C, prio);
+    if (result == FALSE) {
+        return -1;
+    }
+
+    enabled = OSDisableInterrupts();
+
+    for (;;) {
+        state = ((volatile DVDCommandBlock*)block)->state;
+        if (state == 0) {
+            retVal = (s32)block->transferredSize;
+            break;
+        }
+        if (state == -1) {
+            retVal = -1;
+            break;
+        }
+        if (state == 10) {
+            retVal = -3;
+            break;
+        }
+        fn_8004613C(&__DVDThreadQueue);
+    }
+
+    OSRestoreInterrupts(enabled);
+    return retVal;
+}
+
 void fn_8004898C(s32 result, DVDCommandBlock* block) {
     fn_80046228(&__DVDThreadQueue);
 }
@@ -4561,6 +4605,22 @@ BOOL fn_8004B27C(DVDCommandBlock* block) {
     next->prev = prev;
     OSRestoreInterrupts(enabled);
     return TRUE;
+}
+
+extern u32 lbl_80496330[18]; /* ErrorTable */
+u8 ErrorCode2Num(u32 errorCode) {
+    u32 i;
+
+    for (i = 0; i < 18; i++) {
+        if (lbl_80496330[i] == errorCode) {
+            return i;
+        }
+    }
+
+    if (errorCode >= 0x100000 && errorCode <= 0x100008) {
+        return 17;
+    }
+    return 29;
 }
 
 void __DVDStoreErrorCode(u32 error) {
@@ -5693,7 +5753,6 @@ void fn_80052864(OSAlarm* alarm, OSContext* context) {
 }
 
 extern BOOL EXILock(s32 chan, u32 dev, void (*unlockedCallback)(s32 chan, OSContext* context));
-extern s32 fn_80052908(s32 chan);
 void fn_80052B34(s32 chan, s32 result) {
     CARDControl* card = &lbl_804B5BA0[chan];
     CARDCallback callback;
@@ -8097,6 +8156,21 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     __GXFlushTextureState();
     GX_WRITE_BP_REG(0x68000000 | fieldMode);
     __GXFlushTextureState();
+}
+
+void fn_8005FB40(u8 depth) {
+    s32 i;
+
+    GetVertState();
+    fn_8005AD7C();
+    fn_8005A464(9, 1);
+    fn_8005A464(10, 1);
+    fn_8005ADB4(3, 9, 1, 4, 0);
+    fn_8005ADB4(3, 10, 0, 4, 0);
+    for (i = 19; i >= 0; i--) {
+        SubdivideFace(i, depth);
+    }
+    RestoreVertState();
 }
 
 void fn_8005FC54(void* list, u32 size) {

@@ -842,6 +842,16 @@ void fn_800BF628(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BF6A4(J3DMaterial* self, const f32 (*mtx)[4]) {
+    if (lbl_80536C50.mFlags & 0x40000000) {
+        self->mTexGenBlock->calcPostTexMtx(mtx);
+    } else {
+        self->mTexGenBlock->calc(mtx);
+    }
+}
+#pragma cplusplus reset
+
 void fn_800BF700(J3DMaterial* self) {
     J3DShape* shape = self->mShape;
 

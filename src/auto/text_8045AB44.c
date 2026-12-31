@@ -22,11 +22,6 @@ u8 fn_8003C358(const JAUSoundTable* self, JAISoundID id);                     /*
 UnkSoundData_8045AB44* fn_8003C484(const JAUSoundTable* self, JAISoundID id); /* JAUSoundTable::getData */
 }
 
-struct JAUSoundTable {
-    u8 getTypeID(const JAISoundID& id) const { return fn_8003C358(this, id); }
-    UnkSoundData_8045AB44* getData(const JAISoundID& id) const { return fn_8003C484(this, id); }
-};
-
 struct UnkStruct_8045AB44 {
     /* 0x0 */ u8 unk_0x0[0xC];
     /* 0xC */ JAUSoundTable* mSoundTable;

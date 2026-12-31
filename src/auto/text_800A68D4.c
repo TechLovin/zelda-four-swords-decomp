@@ -104,8 +104,14 @@ static inline u32 J2DCalcIndTevStage(J2DIndTevStageInfo info) {
 typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
 
-    J2DIndTevStage() { mFlags = J2DCalcIndTevStage(lbl_80463264); }
-    J2DIndTevStage(const J2DIndTevStageInfo& info) { mFlags = J2DCalcIndTevStage(info); }
+    J2DIndTevStage() { setIndTevStageInfo(lbl_80463264); }
+    J2DIndTevStage(const J2DIndTevStageInfo& info) { setIndTevStageInfo(info); }
+
+    void setIndTevStageInfo(J2DIndTevStageInfo info) {
+        mFlags = (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
+                 (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
+                 (info.mIndStage << 0);
+    }
 
     u8 getIndStage() const { return mFlags & 3; }
     u8 getIndFormat() const { return (mFlags >> 2) & 3; }

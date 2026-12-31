@@ -5542,6 +5542,10 @@ void TRKTargetSetStopped(BOOL stopped) {
     gTRKState.stopped = stopped;
 }
 
+BOOL TRKTargetStopped(void) {
+    return gTRKState.stopped;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

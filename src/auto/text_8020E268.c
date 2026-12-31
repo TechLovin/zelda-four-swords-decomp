@@ -25,3 +25,20 @@ extern const f32 lbl_8053FA2C; /* 0.0f */
 
 /* velocity towards the given player, at most maxSpeed long */
 void fn_801D00B4(UnkActor_8020E268* self, s32 player, f32 maxSpeed, UnkVec2_8020E268* out);
+
+void fn_8020E268(UnkActor_8020E268* self) {
+    UnkVec2_8020E268 velocity;
+
+    self->unk_0x3C = lbl_8053FA2C;
+    self->unk_0x40 = lbl_8053FA2C;
+    self->unk_0x44 = lbl_8053FA2C;
+    switch (self->unk_0x248) {
+        case 1:
+            if (self->mPlayer >= 0) {
+                fn_801D00B4(self, self->mPlayer, lbl_8053FA28, &velocity);
+                self->unk_0x3C = velocity.x;
+                self->unk_0x40 = velocity.y;
+            }
+            break;
+    }
+}

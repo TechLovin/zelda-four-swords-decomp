@@ -693,7 +693,7 @@ void fn_800EBEF8(JPAEmitterManager* self, u8 groupID) {
 
 void fn_800EC1E0(JPAEmitterManager* self, u8 groupID) {
     while (self->mUseLists[groupID].mLength != 0) {
-        fn_800EC240(self, (JPABaseEmitter*)self->mUseLists[groupID].mHead->mObject);
+        fn_800EC240(self, (JPABaseEmitter*)self->mUseLists[groupID].mTail->mObject);
     }
 }
 

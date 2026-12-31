@@ -23,7 +23,11 @@ typedef struct JASTrack {
     /* 0x040 */ s32 unk_0x040;
     /* 0x044 */ u32 unk_0x044; /* return position of the running interrupt, 0: none */
     /* 0x048 */ u32 unk_0x048; /* offset of the interrupt table */
-    /* 0x04C */ u8 unk_0x04C[0x10];
+    /* 0x04C */ u8 unk_0x04C[4];
+    /* 0x050 */ u8 unk_0x050; /* timer interrupt: repeat count */
+    /* 0x051 */ u8 unk_0x051;
+    /* 0x054 */ u32 unk_0x054; /* timer interrupt: time left */
+    /* 0x058 */ u32 unk_0x058; /* timer interrupt: period */
     /* 0x05C */ JASTrackPort mPort;
     /* 0x080 */ u16 mRegisters[0x58]; /* register block written by fn_80033098; real length unknown */
     /* 0x130 */ struct JASTrack* mChildren[16];

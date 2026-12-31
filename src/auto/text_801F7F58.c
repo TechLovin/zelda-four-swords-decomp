@@ -122,4 +122,3 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
     }
     return foundId;
 }
-#pragma cplusplus reset

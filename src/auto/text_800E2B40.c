@@ -589,7 +589,13 @@ void fn_800E5954(u32 tickRate, u16 frameRate);          /* waitForTick */
 
 typedef struct J3DVertexData J3DVertexData;
 
+#pragma cplusplus on
+extern "C" u32 fn_800BCE64(const J3DShape* self); /* J3DShape::countBumpMtxNum */
+
 typedef struct J3DShape {
+    u32 countBumpMtxNum() const { return fn_800BCE64(this); }
+    void setBumpMtxOffset(u32 offset) { mBumpMtxOffset = offset; }
+
     /* 0x00 */ u8 unk_0x00[4];
     /* 0x04 */ J3DMaterial* mMaterial;
     /* 0x08 */ u8 unk_0x08[0x24];
@@ -600,8 +606,8 @@ typedef struct J3DShape {
     /* 0x54 */ u8 unk_0x54[0x10];
     /* 0x64 */ u32 mBumpMtxOffset;
 } J3DShape; /* the rest isn't known here */
+#pragma cplusplus reset
 
-u32 fn_800BCE64(const J3DShape* self); /* J3DShape::countBumpMtxNum */
 s32 fn_800E3B3C(J3DMtxBuffer* self, J3DModelData* modelData);              /* J3DMtxBuffer::createAnmMtx */
 s32 fn_800E3BA0(J3DMtxBuffer* self, J3DModelData* modelData);              /* createWeightEnvelopeMtx */
 s32 fn_800E3BFC(J3DMtxBuffer* self);                                       /* setNoUseDrawMtx */

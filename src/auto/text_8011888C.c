@@ -16,3 +16,7 @@ typedef struct UnkVectorOwner {
 } UnkVectorOwner;
 
 void fn_801188B8(UnkVector* self, const s32* value);
+
+void fn_8011888C(UnkVectorOwner* self, s32 value) {
+    fn_801188B8(&self->unk_0xC, &value);
+}

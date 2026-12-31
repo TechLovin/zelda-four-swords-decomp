@@ -19,3 +19,16 @@ extern void* lbl_8049E7F0[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
+
+UnkClass_8012D848* fn_8012D7D4(UnkClass_8012D848* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049E7F0;
+        fn_801EE434(self->unk_0x23C);
+        self->unk_0x23C = NULL;
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

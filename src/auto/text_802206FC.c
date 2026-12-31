@@ -63,3 +63,53 @@ static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->right = src->right;
     dst->bottom = src->bottom;
 }
+
+void fn_802206FC(UnkActor* self) {
+    switch (self->mState) {
+        case 0:
+            fn_80221408(self);
+            break;
+        case 1:
+            fn_80221334(self);
+            break;
+        case 2:
+            fn_802212AC(self);
+            break;
+        case 3:
+            if (self->mFlags & 0x4000) {
+                if (self->mPos.z <= lbl_8053FE18) {
+                    fn_8022089C(self, 4);
+                }
+            } else if (fn_801D05F8(self, &self->mPos, lbl_8053FE1C) >= 0) {
+                self->mFlags |= 0x4000;
+                UnkRect_set(&self->unk_0x060, lbl_8053FE20, lbl_8053FE20, lbl_8053FE24, lbl_8053FE24);
+                UnkRect_copy(&self->unk_0x070, &self->unk_0x060);
+                if (self->mPos.z <= lbl_8053FE18) {
+                    fn_8022089C(self, 4);
+                }
+            } else if (self->mPos.z <= lbl_8053FE18) {
+                self->mVelocity.z = lbl_8053FE70;
+            }
+            break;
+        case 4:
+            if (self->mPos.z <= lbl_8053FE18) {
+                self->unk_0x2BC++;
+                fn_8022089C(self, 5);
+            }
+            break;
+        case 5:
+            if (self->mTimer >= self->unk_0x250) {
+                if (self->unk_0x2BC >= self->unk_0x2C0) {
+                    fn_8022149C(self, 1);
+                } else {
+                    fn_8022089C(self, 3);
+                }
+            }
+            break;
+        case 6:
+            if (self->mTimer >= 120) {
+                fn_801F3668(self);
+            }
+            break;
+    }
+}

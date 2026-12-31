@@ -9,3 +9,14 @@ typedef struct UnkActor {
 
 void* fn_802D6A9C(void);
 u8 fn_802D7F40(void* self, s32 arg1);
+
+#pragma exceptions on
+BOOL fn_802064E0(UnkActor* self) {
+    BOOL result = FALSE;
+    s32 value = self->unk_0x354;
+
+    if (value != 0 && fn_802D7F40(fn_802D6A9C(), value)) {
+        result = TRUE;
+    }
+    return result;
+}

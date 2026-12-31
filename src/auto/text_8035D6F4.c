@@ -23,3 +23,31 @@ extern u8 lbl_804AD5B8[];
 
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void dtor_80084580(void* ptr);                     /* operator delete */
+
+UnkClass_8035D6F4* fn_8035D6F4(UnkClass_8035D6F4* self, s16 shouldDelete) {
+    UnkChild_8035D6F4* child;
+
+    if (self != NULL) {
+        self->vtable = lbl_804AD5B8;
+        child = self->unk_0x274;
+        if (child != NULL) {
+            child->unk_0xF4 |= 1;
+            child->unk_0x24 = 1;
+            self->unk_0x274 = NULL;
+        }
+        child = self->unk_0x278;
+        if (child != NULL) {
+            child->unk_0xF4 |= 1;
+            child->unk_0x24 = 1;
+            self->unk_0x278 = NULL;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_804A5958;
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

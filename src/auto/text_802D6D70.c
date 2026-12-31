@@ -58,6 +58,15 @@ void fn_802D7934(void* self, s32 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x5C = value;
 }
 
+s32 fn_802D7948(void* self) {
+    UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+
+    if (obj->unk_0x5C == 0) {
+        return obj->unk_0x58;
+    }
+    return obj->unk_0x5C - 1;
+}
+
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
     if (lbl_8053AAF8->unk_0x7F == 1) {
         arg0->unk_0xC4 = 36000;

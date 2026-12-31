@@ -1014,7 +1014,10 @@ struct OSMessageQueue {
 }; // size 0x20
 
 struct OSThread {
-    /* 0x000 */ u8 unk_0x000[0x318];
+    /* 0x000 */ u8 unk_0x000[0x304];
+    /* 0x304 */ u8* stackBase;
+    /* 0x308 */ u32* stackEnd;
+    /* 0x30C */ u8 unk_0x30C[0xC];
 }; // size 0x318
 
 class JKRThread : public JKRDisposer {

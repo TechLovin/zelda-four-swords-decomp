@@ -917,6 +917,24 @@ void fn_800E7E20(JPAEmitterWorkData* __restrict work, JPABaseParticle* ptcl, TVe
     dir->z = work->mGlobalEmtrDir.z;
 }
 
+void fn_800E7E3C(JPAEmitterWorkData* work, JPABaseParticle* ptcl, TVec3f* dir) {
+    TVec3f pos;
+    JPANode* prev;
+
+    pos.x = ptcl->mPosition.x;
+    pos.y = ptcl->mPosition.y;
+    pos.z = ptcl->mPosition.z;
+    prev = work->mCurNode->mPrev;
+    if (prev != NULL) {
+        dir->x = prev->mObject.mPosition.x;
+        dir->y = prev->mObject.mPosition.y;
+        dir->z = prev->mObject.mPosition.z;
+    } else {
+        fn_800EBA08(work->mEmitter, dir);
+    }
+    TVec3f_sub(dir, &pos);
+}
+
 void fn_800E7ED4(Mtx dst, f32 sin, f32 cos) {
     dst[0][0] = cos;
     dst[0][1] = 0.0f;
@@ -1554,9 +1572,13 @@ void fn_800F059C(void) {
 }
 
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex) {
+    JPAResource** resources;
+    u16 resNum;
     u16 i;
-    JPAResource** resources = self->mResources;
-    for (i = 0; i < self->mResRegNum; i++) {
+
+    resNum = self->mResRegNum;
+    resources = self->mResources;
+    for (i = 0; i < resNum; i++) {
         JPAResource* resource = resources[i];
         if (userIndex == resource->mUsrIdx) {
             return resource;

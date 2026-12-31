@@ -104,6 +104,23 @@ void fn_800CAAAC(UnkStruct_800CAAAC* arg0, s32 arg1) {
     arg0->unk_0x4 = arg1;
 }
 
+s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags) {
+    s32 size = 0;
+
+    switch (type) {
+    case 0:
+        size = fn_800CAB34(factory, material, idx, flags);
+        break;
+    case 1:
+        size = fn_800CAEC8(factory, material, idx, flags);
+        break;
+    case 2:
+        size = fn_800CAD8C(factory, material, idx, flags);
+        break;
+    }
+    return size;
+}
+
 void fn_800CBC44(void) {
 
 }

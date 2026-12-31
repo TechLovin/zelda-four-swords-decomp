@@ -43,13 +43,7 @@ static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
 }
 
 static inline void Vec2f_Sub(Vec2f* dst, const Vec2f* a, const Vec2f* b) {
-    f32 x = a->x;
-    f32 y = a->y;
-
-    x -= b->x;
-    y -= b->y;
-    dst->x = x;
-    dst->y = y;
+    Vec2f_Set(dst, a->x - b->x, a->y - b->y);
 }
 
 static inline f32 Vec2f_LengthSq(const Vec2f* v) {

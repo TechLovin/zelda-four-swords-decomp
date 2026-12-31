@@ -73,6 +73,10 @@ void fn_800BF628(void) {
 
 }
 
+s32 fn_800BF9AC(void) {
+    return 0;
+}
+
 void fn_800BF9B4(void) {
 
 }

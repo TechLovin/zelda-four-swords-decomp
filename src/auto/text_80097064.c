@@ -301,6 +301,10 @@ typedef struct J2DTextBox {
 struct TVec2 {
     TVec2() {}
     TVec2(f32 x_, f32 y_) { set(x_, y_); }
+    TVec2(const TVec2& other) {
+        x = other.x;
+        y = other.y;
+    }
 
     void set(f32 x_, f32 y_) {
         x = x_;

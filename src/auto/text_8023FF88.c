@@ -18,3 +18,10 @@ extern const f32 lbl_80540030; /* 1.0f */
 u8 fn_8023FF88(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1200);
 }
+
+void fn_8023FF90(UnkPlayer* __restrict player, const Vec3f* __restrict src) {
+    player->unk_0xC90.x = src->x;
+    player->unk_0xC90.y = src->y;
+    player->unk_0xC90.z = src->z;
+}
+

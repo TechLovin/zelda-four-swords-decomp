@@ -1026,7 +1026,7 @@ extern "C" {
 s32 fn_8006D828(const char* a, const char* b);                   /* strcmp */
 s32 fn_80086AF8(JSUInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
 extern const J2DGXColor lbl_8053BAF4;                            /* j2dDefaultColInfo */
-extern const J2DColorChanInfo lbl_8053BB20;                      /* j2dDefaultColorChanInfo */
+extern J2DColorChanInfo lbl_8053BB20;                            /* j2dDefaultColorChanInfo */
 }
 
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */

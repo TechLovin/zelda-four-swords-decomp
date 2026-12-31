@@ -9,10 +9,13 @@ typedef struct JUTTexture JUTTexture;
 typedef struct JUTFont JUTFont;
 typedef struct J2DTevBlock16 J2DTevBlock16;
 
-typedef struct J2DTevOrder {
+typedef struct J2DTevOrderInfo {
     /* 0x0 */ u8 mTexCoordID;
     /* 0x1 */ u8 mTexMapID;
     /* 0x2 */ u8 mColorChannelID;
+} J2DTevOrderInfo;
+
+typedef struct J2DTevOrder : public J2DTevOrderInfo {
     /* 0x3 */ u8 field_0x3;
 } J2DTevOrder;
 
@@ -419,11 +422,8 @@ void fn_800A7338(void) {
 }
 
 #pragma cplusplus on
-extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* __restrict self) {
-    const J2DTevOrder& info = lbl_8053BAF8;
-    self->mTexCoordID = info.mTexCoordID;
-    self->mTexMapID = info.mTexMapID;
-    self->mColorChannelID = info.mColorChannelID;
+extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
+    J2DTevOrder_setTevOrderInfo(self, &lbl_8053BAF8);
     return self;
 }
 

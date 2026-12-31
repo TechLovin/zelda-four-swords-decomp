@@ -395,10 +395,40 @@ typedef struct JPAEmitterWorkData {
     /* 0x1E8 */ JPANode* mCurNode;
     /* 0x1EC */ u8 unk_0x1EC[0x10];
     /* 0x1FC */ f32 mScaleAnm;
-    /* 0x200 */ u8 unk_0x200[0x14];
+    /* 0x200 */ u8 unk_0x200[0x10];
+    /* 0x210 */ u32 mPrjType;
     /* 0x214 */ s16 mClrKeyFrame;
     /* 0x216 */ u8 mDrawCount;
 } JPAEmitterWorkData;
+
+typedef void (*JPAProjectionFunc)(JPAEmitterWorkData* work, const Mtx mtx);
+
+extern JPAProjectionFunc lbl_8049BF00[3]; // loads the projection texture matrix, by mPrjType
+extern u8 lbl_8049BEC0[0x20];             // display list of a particle's quad
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXTexCoord2f32(const f32 s, const f32 t) {
+    GXWGFifo.f32 = s;
+    GXWGFifo.f32 = t;
+}
+
+void fn_8005A464(s32 attr, s32 type);           /* GXSetVtxDesc */
+void fn_8005C24C(s32 type, s32 fmt, u16 count); /* GXBegin */
+void fn_8005FC54(void* list, u32 size);         /* GXCallDisplayList */
 
 typedef void (*JPACalcVolumeFunc)(JPAEmitterWorkData* work);
 
@@ -1608,6 +1638,20 @@ void fn_800ECA1C(JPAExtraShape* self) {
     }
 }
 
+void fn_800ECB1C(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    if (JPAFieldBlock_getStatus(block) & 2) {
+        TVec3f_scale(&self->mAccel, &block->mDir, block->mMag);
+    } else {
+        fn_80046ED8(work->mGlobalSR, &block->mDir, &self->mAccel);
+        TVec3f_scale(&self->mAccel, &self->mAccel, block->mMag);
+    }
+}
+
+void fn_800ED060(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    TVec3f_subTo(&self->mCenter, &block->mPos, &work->mEmitterPos);
+    fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
+}
+
 void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 4)) {
         f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
@@ -1835,6 +1879,15 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
     s32 count;
     s32 half;
+    f32 elapsed;
+    f32 value0;
+    f32 delta;
+    f32 tangent0;
+    f32 t;
+    f32 t2;
+    f32 t2MinusT;
+    f32 value;
+    f32 slope;
 
     if (time < keyFrames[0]) {
         return keyFrames[1];
@@ -1852,8 +1905,16 @@ f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
             count = half;
         }
     }
-    return JMAHermiteInterpolation(time, keyFrames[0], keyFrames[1], keyFrames[3], keyFrames[4], keyFrames[5],
-                                   keyFrames[6]);
+    elapsed = time - keyFrames[0];
+    t = elapsed / (keyFrames[4] - keyFrames[0]);
+    value0 = keyFrames[1];
+    delta = value0 - keyFrames[5];
+    tangent0 = keyFrames[3];
+    t2 = t * t;
+    t2MinusT = t2 - t;
+    value = ((t + t) * t2MinusT - t2) * delta + value0;
+    slope = t * tangent0 - (keyFrames[6] * t2MinusT + (tangent0 * t2MinusT + tangent0));
+    return value - elapsed * slope;
 }
 
 extern u8 lbl_8049C178[];

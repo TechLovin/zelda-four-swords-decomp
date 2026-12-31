@@ -731,6 +731,18 @@ void fn_800EC5A4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+void fn_800EC61C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPAExtraShape* shape = work->mResource->mExtraShape;
+
+    if (work->mScaleAnm < shape->mData->mScaleInTiming) {
+        ptcl->mParticleScaleY = ptcl->mScaleOut * (work->mScaleAnm * shape->mScaleIncRateY + shape->mData->mScaleInValueY);
+    } else if (work->mScaleAnm > shape->mData->mScaleOutTiming) {
+        ptcl->mParticleScaleY = ptcl->mScaleOut * (shape->mScaleDecRateY * (work->mScaleAnm - shape->mData->mScaleOutTiming) + 1.0f);
+    } else {
+        ptcl->mParticleScaleY = ptcl->mScaleOut;
+    }
+}
+
 void fn_800EC68C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mParticleScaleY = ptcl->mParticleScaleX;
 }

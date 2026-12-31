@@ -4723,6 +4723,10 @@ extern "C" void fn_800DDD24(J3DTevBlock16* __restrict block, u32 idx, const J3DG
     block->mTevKColor[idx] = *color;
 }
 
+extern "C" J3DGXColor* fn_800DDD50(J3DTevBlock16* block, u32 idx) {
+    return &block->mTevKColor[idx];
+}
+
 #pragma cplusplus reset
 
 void fn_800DDDB4(J3DTevBlock16* block, u8 stageNum) {

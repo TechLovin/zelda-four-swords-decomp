@@ -1,2 +1,81 @@
 /* Functions from 0x8002AAF8 to 0x8002C2B0, found by decomp-toolkit. */
 #include "common.h"
+
+/* JAudio2's JASDSPChannel */
+typedef struct JASDSPChannel JASDSPChannel;
+
+/* JAudio2's JASOscillator */
+typedef struct JASOscillator {
+    /* 0x00 */ const void* mData;
+    /* 0x04 */ f32 unk_0x4;
+    /* 0x08 */ f32 unk_0x8;
+    /* 0x0C */ f32 unk_0xC;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ u16 unk_0x14;
+    /* 0x16 */ u16 mDirectRelease;
+    /* 0x18 */ u8 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+} JASOscillator; // size 0x20
+
+/* A JASMemPool */
+typedef struct GlobalObject GlobalObject;
+
+typedef s32 (*JASDSPChannelCallback)(s32 type, JASDSPChannel* channel, void* data);
+
+extern GlobalObject lbl_804B21CC;
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+
+extern void fn_80028AD8(GlobalObject* pool, void* ptr, u32 size);                               // JASGenericMemPool::free
+extern void fn_8002C598(JASDSPChannel* channel);                                                // JASDSPChannel::play
+extern void fn_8002C5A8(JASDSPChannel* channel);                                                // JASDSPChannel::drop
+extern JASDSPChannel* fn_8002C6B4(u8 priority, JASDSPChannelCallback callback, void* data);     // JASDSPChannel::alloc
+extern void fn_8002C874(JASDSPChannel* channel, u8 priority);                                   // JASDSPChannel::setPriority
+extern void fn_8002D7BC(JASOscillator* osc, const void* data);                                  // JASOscillator::initStart
+extern void fn_8002D8D4(JASOscillator* osc);                                                    // JASOscillator::release
+
+s32 fn_8002B18C(s32 type, JASDSPChannel* dspChannel, void* data);
+
+#pragma cplusplus on
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    BOOL mLevel;
+};
+
+/* JAudio2's JASChannel */
+class JASChannel {
+public:
+    typedef void (*Callback)(u32 type, JASChannel* channel, JASDSPChannel* dspChannel, void* data);
+
+    ~JASChannel() {
+        if (mDspChannel) {
+            fn_8002C5A8(mDspChannel);
+        }
+        if (mCallback) {
+            mCallback(2, this, 0, mCallbackData);
+        }
+    }
+
+    static void operator delete(void* ptr, unsigned long size) {
+        JASCriticalSection cs;
+        fn_80028AD8(&lbl_804B21CC, ptr, size);
+    }
+
+    /* 0x000 */ s32 mStatus;
+    /* 0x004 */ u8 unk_0x4;
+    /* 0x008 */ JASDSPChannel* mDspChannel;
+    /* 0x00C */ Callback mCallback;
+    /* 0x010 */ void* mCallbackData;
+    /* 0x014 */ u8 unk_0x14[0x1C - 0x14];
+    /* 0x01C */ JASOscillator mOscillators[2];
+    /* 0x05C */ u8 unk_0x5C[0x8C - 0x5C];
+    /* 0x08C */ u16 mMixConfig[6];
+    /* 0x098 */ u16 mPriority;
+    /* 0x09A */ u8 unk_0x9A[0x10C - 0x9A];
+}; // size 0x10C
+#pragma cplusplus reset

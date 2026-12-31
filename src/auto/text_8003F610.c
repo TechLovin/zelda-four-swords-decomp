@@ -849,7 +849,7 @@ typedef union PPCWGPipe {
     u32 u32;
 } PPCWGPipe;
 
-volatile PPCWGPipe GXWGFifo : 0xCC008000;
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
 
 #define GX_WRITE_CP_REG(addr, val) \
     do {                           \
@@ -4586,13 +4586,13 @@ void fn_8005AD7C(void) {
 }
 
 void fn_8005B290(void) {
-    s32 i;
+    u8 i;
 
-    for (i = 0; (u8)i < 8; i++) {
-        if (__GXData->dirtyVAT & (1 << (u8)i)) {
-            GX_WRITE_CP_REG((u8)i | 0x70, __GXData->vatA[i]);
-            GX_WRITE_CP_REG((u8)i | 0x80, __GXData->vatB[i]);
-            GX_WRITE_CP_REG((u8)i | 0x90, __GXData->vatC[i]);
+    for (i = 0; i < 8; i++) {
+        if (__GXData->dirtyVAT & (1 << i)) {
+            GX_WRITE_CP_REG(i | 0x70, __GXData->vatA[i]);
+            GX_WRITE_CP_REG(i | 0x80, __GXData->vatB[i]);
+            GX_WRITE_CP_REG(i | 0x90, __GXData->vatC[i]);
         }
     }
     __GXData->dirtyVAT = 0;

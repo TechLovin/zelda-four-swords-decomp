@@ -387,6 +387,16 @@ extern "C" J3DTexCoord fn_800E0BBC(J3DMaterialFactory_v21* factory, s32 idx, s32
     return J3DTexCoord(lbl_80463450[0]);
 }
 
+extern "C" u8 fn_800E0E50(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTevStageNumIdx != 0xFF) {
+        return factory->mpTevStageNum[initData->mTevStageNumIdx];
+    }
+    return 0xFF;
+}
+
 #pragma cplusplus on
 extern "C" J3DZMode fn_800E1188(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];

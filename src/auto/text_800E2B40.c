@@ -404,18 +404,12 @@ void fn_800E5C54(JFWDisplay* self, s32 x, s32 y, s32 width, s32 height, GXColor 
 void fn_800E6314(OSAlarm* alarm, OSContext* context); /* JFWGXAbortAlarmHandler */
 void fn_800E633C(void);           /* diagnoseGpHang */
 
-static inline void createAlarm(JFWAlarm* self) {
-    BOOL level = OSDisableInterrupts();
-    OSCreateAlarm(&self->mAlarm);
-    fn_80086F58(&lbl_80539BA0, &self->mLink);
-    OSRestoreInterrupts(level);
+static inline int getFbWidth(const JUTVideo* video) {
+    return video->mRenderMode->fbWidth;
 }
 
-static inline void cancelAlarm(JFWAlarm* self) {
-    BOOL level = OSDisableInterrupts();
-    fn_8004061C(&self->mAlarm);
-    fn_80087298(&lbl_80539BA0, &self->mLink);
-    OSRestoreInterrupts(level);
+static inline int getEfbHeight(const JUTVideo* video) {
+    return video->mRenderMode->efbHeight;
 }
 
 static inline void destroyLink(JSUPtrLink* link) {

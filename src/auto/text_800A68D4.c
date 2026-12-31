@@ -1178,6 +1178,23 @@ void fn_800B7960(void) {
 
 }
 
+J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A2C8;
+        fn_80066F08(self->mTIMGPtrArray, (void*)fn_800B932C);
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_80499B5C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BB5EC(void) {
 
 }

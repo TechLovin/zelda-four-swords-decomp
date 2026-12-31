@@ -114,7 +114,7 @@ static inline s32 getGroupOrder(UnkPlayer* player) {
     }
     count = 0;
     for (i = 0; i < player->unk_0x4; i++) {
-        if (hasSameLeader(player, i)) {
+        if (isFollowing(i, player->unk_0xD60)) {
             count++;
         }
     }

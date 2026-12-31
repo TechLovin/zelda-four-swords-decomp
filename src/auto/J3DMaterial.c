@@ -386,7 +386,7 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
 extern u8 lbl_8049BA0C[];
 J3DColorChan* fn_800BDC68(J3DColorChan* self) {
     const J3DColorChanInfo* info = &lbl_8053BBD8;
-    u8 ambSrc = info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc;
+    u32 ambSrc = info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc;
     self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
     return self;
 }
@@ -993,6 +993,19 @@ void fn_800BFDF8(void) {
 
 s32 fn_800BFDFC(void) {
     return 0x49424C4E;
+}
+
+J3DIndBlock* fn_800BFE08(J3DIndBlock* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = &lbl_8049A54C;
+        if (self != NULL) {
+            self->vtbl = &lbl_8049A598;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 void fn_800BFE64(void) {

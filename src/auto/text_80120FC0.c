@@ -13,3 +13,16 @@ extern const f32 lbl_8053C9A8;
 
 f32 fn_80121DC8(UnkActor_80120FC0* self, s32 player); /* distance to the player */
 s32 fn_8012285C(UnkActor_80120FC0* self);
+
+BOOL fn_80120FC0(UnkActor_80120FC0* self) {
+    switch (self->unk_0x33C) {
+        case 7:
+        case 11:
+        case 12:
+            return fn_80121DC8(self, fn_8012285C(self)) <= lbl_8053C9A8;
+        case 13:
+        case 14:
+            break;
+    }
+    return FALSE;
+}

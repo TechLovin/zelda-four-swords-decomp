@@ -1,3 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+u16 fn_8018A590(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 0x94);
+}

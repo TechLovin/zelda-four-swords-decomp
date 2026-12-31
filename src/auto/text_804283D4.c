@@ -445,6 +445,18 @@ s32 fn_804288A0(const GXRenderModeObj* rmode, u32 x, u32 y, u32 polygonWidth, u3
     }
     return -1;
 }
+
+BOOL fn_80428A28(void) {
+    if (lbl_8052AAD0.mOpen && (lbl_8052AAD0.mState == 1 || lbl_8052AAD0.mState == 4)) {
+        lbl_8052AAD0.mState = 2;
+        lbl_8052AAD0.mPrevCount = 0;
+        lbl_8052AAD0.mCurCount = 0;
+        lbl_8052AAD0.mRetraceCount = -1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 #pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {

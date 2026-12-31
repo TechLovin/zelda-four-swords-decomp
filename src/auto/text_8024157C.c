@@ -15,3 +15,12 @@ typedef struct UnkClass_8053AED0 {
 } UnkClass_8053AED0;
 
 extern UnkClass_8053AED0* lbl_8053AED0;
+
+BOOL fn_8024157C(UnkPlayer* player, s32 arg1) {
+    if (player->unk_0xC10 == 0 || (arg1 >= 2 && player->unk_0xC10 == 2)) {
+        return FALSE;
+    }
+    player->unk_0xC14 = arg1;
+    lbl_8053AED0->unk_0x255 |= (u8)(1 << player->unk_0x4);
+    return TRUE;
+}

@@ -81,7 +81,7 @@ extern const f32 lbl_8053C78C; /* 6.0f */
 
 void fn_8010DF58(UnkActor_80117600* self);
 void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const char* sobName, s32 index, s32 arg6);
-void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
+void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, void* params);
 void fn_80117600(UnkActor_80117600* self);
 }
 

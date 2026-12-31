@@ -81,3 +81,25 @@ extern "C" UnkFishingScreen* lbl_8053AF20;
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" UnkFishingScreen* fn_8044A4D4(UnkFishingScreen* self) {
+    self->mVtable = lbl_804B1CC8;
+    lbl_8053AF20 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490DA8, 0x1100000, lbl_80529DEC.mArchive);
+
+    self->unk_0x08 = new UnkPane();
+    fn_80402F04(self->unk_0x08, self->mScreen->search('Ndata00'));
+
+    self->unk_0x0C = new UnkPane();
+    fn_80402F04(self->unk_0x0C, self->mScreen->search('Ndata01'));
+
+    self->unk_0x10 = 0;
+    self->unk_0x11 = 0;
+    self->unk_0x12 = 0;
+    self->unk_0x13 = 0;
+    return self;
+}
+#pragma cplusplus reset

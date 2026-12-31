@@ -6166,8 +6166,8 @@ void fn_8005F674(u32 dither) {
 void fn_8005F6A0(u8 enable, u8 alpha) {
     u32 reg = __GXData->cmode1;
 
-    SET_REG_FIELD(reg, 8, 0, alpha);
-    SET_REG_FIELD(reg, 1, 8, enable);
+    reg = (reg & ~0xFF) | alpha;
+    reg = (reg & ~0x100) | ((u32)enable << 8);
     GX_WRITE_BP_REG(reg);
     __GXData->cmode1 = reg;
     __GXData->bpSent = 0;
@@ -6215,6 +6215,17 @@ void fn_80060180(s32 xOffset, s32 yOffset) {
 
 void fn_800601C0(s32 mode) {
     GX_WRITE_XF_REG(5, mode);
+    __GXData->bpSent = 1;
+}
+
+void fn_800601E8(s32 matIdxAttr) {
+    if (matIdxAttr < 5) {
+        GX_WRITE_CP_REG(0x30, __GXData->matIdxA);
+        GX_WRITE_XF_REG(0x18, __GXData->matIdxA);
+    } else {
+        GX_WRITE_CP_REG(0x40, __GXData->matIdxB);
+        GX_WRITE_XF_REG(0x19, __GXData->matIdxB);
+    }
     __GXData->bpSent = 1;
 }
 
@@ -6413,6 +6424,15 @@ void fn_800616F4(s32 bufferId) {
         buffer->isInUse = FALSE;
         fn_80063500(buffer);
     }
+}
+
+TRKBuffer* TRKGetBuffer(s32 bufferId) {
+    TRKBuffer* buffer = NULL;
+
+    if (bufferId >= 0 && bufferId < TRK_NUM_BUFFERS) {
+        buffer = &lbl_804B66C8[bufferId];
+    }
+    return buffer;
 }
 
 #pragma use_lmw_stmw reset

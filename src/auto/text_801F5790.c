@@ -47,24 +47,57 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
-    UnkRect rect = *a;
+    f32 left;
+    f32 bottom;
+    f32 right;
+    f32 top;
     u8 result;
 
-    if (rect.left <= b->left) {
-        rect.left = b->left;
+    left = a->left;
+    top = a->top;
+    right = a->right;
+    bottom = a->bottom;
+
+    if (left <= b->left) {
+        left = b->left;
     }
-    if (rect.top <= b->top) {
-        rect.top = b->top;
+    if (top <= b->top) {
+        top = b->top;
     }
-    if (rect.right >= b->right) {
-        rect.right = b->right;
+    if (right >= b->right) {
+        right = b->right;
     }
-    if (rect.bottom >= b->bottom) {
-        rect.bottom = b->bottom;
+    if (bottom >= b->bottom) {
+        bottom = b->bottom;
     }
     result = FALSE;
-    if (rect.right >= rect.left && rect.bottom >= rect.top) {
+    if (right >= left && bottom >= top) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_801F5790(UnkActor* self) {
+    UnkRect rect;
+    s32 i;
+
+    if (self->mPos.z <= lbl_8053F7B0 && self->unk_0x60.right - self->unk_0x60.left > lbl_8053F740 &&
+        self->unk_0x60.bottom - self->unk_0x60.top > lbl_8053F740) {
+        UnkRect_set(&rect, self->unk_0x60.left + self->mPos.x, self->unk_0x60.top + self->mPos.y - self->mPos.z,
+                    self->unk_0x60.right + self->mPos.x, self->unk_0x60.bottom + self->mPos.y - self->mPos.z);
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                Vec3f* pos = fn_8023E724(i);
+                UnkRect playerRect;
+
+                UnkRect_set(&playerRect, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
+                            lbl_8053F7E8 + pos->y - pos->z);
+                if (UnkRect_intersects(&rect, &playerRect)) {
+                    fn_802397B4(&rect, self->mLayer, self->mId);
+                    break;
+                }
+            }
+        }
+    }
 }

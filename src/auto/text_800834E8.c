@@ -38,10 +38,7 @@ u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);      /* JSUPtrList::append *
 
 /* JSUTree<JKRHeap> */
 struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
-    JSUHeapTree(JKRHeap* owner) {
-        fn_80086F44(this);
-        fn_80086E2C(&static_cast<JSUPtrLink&>(*this), owner);
-    }
+    /* the constructor */
     JSUHeapTree* construct(JKRHeap* owner) {
         JSUHeapTree* self = this;
 

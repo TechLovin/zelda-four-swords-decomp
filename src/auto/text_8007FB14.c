@@ -127,9 +127,6 @@ inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     return compression;
 }
 
-JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag);
-JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 flag); /* JSUPtrList::~JSUPtrList */
-void dtor_80084580(void* ptr);                       /* operator delete */
 JSUPtrList* fn_8007FB14(JSUPtrList* self, s16 flag) {
     if (self != NULL) {
         fn_80086EDC(self, 0);

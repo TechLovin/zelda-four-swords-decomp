@@ -11,10 +11,6 @@ typedef struct UnkActor_803DD8E8 {
     /* 0x9A */ s16 unk_0x9A;
 } UnkActor_803DD8E8;
 
-extern const f32 lbl_80543604;
-extern const f32 lbl_8054360C;
-extern const f32 lbl_80543610;
-
 void fn_803DD8E8(UnkActor_803DD8E8* self) {
     self->unk_0x78 += 10.0f;
     if (self->unk_0x78 >= 255.0f) {

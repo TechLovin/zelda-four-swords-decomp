@@ -301,6 +301,11 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+s32 fn_8042E1F4(void) {
+    extern s32 lbl_8053AA48;
+    return lbl_8053AA48;
+}
+
 u16 fn_8042E1FC(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x1C);
 }

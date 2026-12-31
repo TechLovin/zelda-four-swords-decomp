@@ -111,8 +111,7 @@ void fn_8013123C(UnkActor_8013123C* self) {
     UnkDrawParams_init(&params);
     params.unk_0x1D = 1;
     Mtx_clearTranslation(mtx);
-    Mtx_set33(mtx, lbl_8053CCC0, lbl_8053CCA0, lbl_8053CCA0, lbl_8053CCA0, lbl_8053CCC0, lbl_8053CCA0, lbl_8053CCA0,
-              lbl_8053CCA0, lbl_8053CCC0);
+    Mtx_setScale(mtx, 2.0f, 2.0f, 2.0f);
     params.mMtx = &mtx;
-    fn_801F02BC(self, lbl_8046513C, self->unk_0x240 + 0x14C, lbl_8053CCA8, lbl_8053CCA8, &params, 0x407, 1, 0);
+    fn_801F02BC(self, lbl_8046513C, self->unk_0x240 + 0x14C, 1.0f, 1.0f, &params, 0x407, 1, 0);
 }

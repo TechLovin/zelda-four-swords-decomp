@@ -249,6 +249,19 @@ extern "C" J3DGXColor fn_800E0960(J3DMaterialFactory_v21* factory, s32 idx, s32 
     }
     return defaultColor;
 }
+
+#pragma cplusplus on
+extern "C" u8 fn_800E09B8(J3DMaterialFactory_v21* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mColorChanNumIdx != 0xFF) {
+        return factory->mpColorChanNum[initData->mColorChanNumIdx];
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 u8* fn_800E1300(u8* base, u32 offset) {

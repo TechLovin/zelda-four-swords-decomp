@@ -565,6 +565,29 @@ void fn_80037060(JASTrack* track, u8 value) {
     track->unk_0x22B += fn_8003843C(track);
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" BOOL fn_8003709C(JASTrack* track, u32 index, s32 key, u32 velocity) {
+    if (fn_800385AC(track)) {
+        return FALSE;
+    }
+    BOOL result = TRUE;
+    key += fn_8003843C(track);
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        if (track->mChannelMgrs[i] != 0) {
+            fn_80039454(track->mChannelMgrs[i], index, 0);
+            JASChannel* channel = JASTrack_channelStart(track, track->mChannelMgrs[i], key, velocity, 0);
+            if (channel == 0) {
+                result = FALSE;
+            }
+            track->mChannelMgrs[i]->mChannels[index] = channel;
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw on
 BOOL fn_8003744C(JASTrack* track, u32 index, u16 release) {
     BOOL result = TRUE;
@@ -929,9 +952,9 @@ extern "C" void fn_800391E0(TTrackList* list) {
     TTrackLinkList::iterator it = list->begin();
     TTrackLinkList::iterator end = list->end();
     while (it != end) {
+        JASTrack* track = &*it;
         TTrackLinkList::iterator next = it;
         ++next;
-        JASTrack* track = &*it;
         if (fn_80039060(track) < 0) {
             list->Remove(track);
             if (track->mAutoDelete) {

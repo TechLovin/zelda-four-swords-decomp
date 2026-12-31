@@ -24,3 +24,16 @@ typedef struct UnkStruct_80215ECC {
 } UnkStruct_80215ECC;
 
 void fn_801ED3DC(UnkTimer* timer, s32 arg1, s32 arg2);
+
+static inline s32 getCount(UnkStruct_80215ECC* self) {
+    return self->count;
+}
+
+void fn_80215ECC(UnkStruct_80215ECC* self) {
+    s32 i;
+    s32 count = self->count;
+
+    for (i = 0; i < count; i++) {
+        fn_801ED3DC(&self->entries[i].timer, self->entries[i].unk_0x0, self->entries[i].unk_0x4);
+    }
+}

@@ -338,6 +338,23 @@ extern s32 fn_800705E8(void);                                         // EXI2_Po
 extern s32 fn_800705F0(void* data, u32 size);                         // EXI2_ReadN
 extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_WriteN
 
+// MetroTRK debugger, GDEV communication
+#define GDEV_BUFFER_SIZE 0x500
+
+extern BOOL lbl_8053A710;                    // gIsInitialized
+extern u8 lbl_804B8E58[GDEV_BUFFER_SIZE];    // gRecvBuf
+extern CircleBuffer lbl_804B9358;            // gRecvCB
+
+extern void fn_80066D88(void* section);                               // MWExitCriticalSection
+extern void fn_80066DAC(void* section);                               // MWEnterCriticalSection
+extern void fn_80066DDC(void* section);                               // MWInitializeCriticalSection
+extern void fn_8007061C(void);                                        // DBClose
+extern s32 fn_80070620(const void* data, u32 size);                   // DBWrite
+extern s32 fn_80070880(void* data, u32 size);                         // DBRead
+extern s32 fn_8007090C(void);                                         // DBQueryData
+extern void fn_800709A8(void);                                        // DBInitInterrupts
+extern void fn_800709FC(void* inputPendingPtr, void* callback);       // DBInitComm
+
 static inline BOOL DVDConvertEntrynumToPath(s32 entrynum, char* path, u32 maxlen) {
     u32 loc = fn_80048560(entrynum, path, maxlen);
 

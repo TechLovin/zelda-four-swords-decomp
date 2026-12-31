@@ -35,3 +35,30 @@ void fn_8027EEB4(UnkPlayer* player);
 void fn_8027FA08(UnkPlayer* player, Vec3f* pos);
 void fn_802808E8(UnkPlayer* player, f32 arg1);
 
+static inline s32 UnkPlayer_getUnk3B4(UnkPlayer* player) {
+    return player->unk_0x3B4;
+}
+
+void fn_80285690(UnkPlayer* player) {
+    if (!fn_80275D9C(player) && fn_80240808(player)) {
+        Vec3f pos;
+
+        fn_8027FA08(player, &pos);
+        if (fn_8022C5EC(fn_80240644(player), 0x40)) {
+            fn_80251AEC(player, 3);
+        } else if (fn_8022C52C(fn_80240644(player), 0x40) && lbl_80540360 != fn_8022C6AC(player->mPlayerIdx)) {
+            fn_80251AEC(player, 3);
+        } else if (lbl_80540360 == fn_8022C6AC(fn_80240644(player)) && fn_8022CFE8(player->mPlayerIdx) > lbl_80540360) {
+            s32 layer = player->unk_0x3B4;
+
+            if (fn_8023DE58(fn_80240644(player)) == layer) {
+                fn_80251AEC(player, 3);
+            }
+        }
+    }
+    fn_802808E8(player, lbl_80540378);
+    fn_8027EB04(player);
+    fn_8027EEB4(player);
+    fn_80261480(player);
+    fn_80268B3C(player);
+}

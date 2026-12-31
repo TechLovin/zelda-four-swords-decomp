@@ -1,4 +1,4 @@
-/* Functions from 0x800BB618 to 0x800C262C, found by decomp-toolkit. */
+/* Functions from 0x800BDA0C to 0x800C262C: J3DMaterial, and what follows it (not divided yet). */
 #include "common.h"
 
 /* J3D's material blocks. */

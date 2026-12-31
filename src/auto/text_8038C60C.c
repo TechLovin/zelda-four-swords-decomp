@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 // Message info block of a BMG file ("INF1"), right after the 0x20-byte file header.
 typedef struct BmgInfoEntry {
     /* 0x0 */ u32 offset;

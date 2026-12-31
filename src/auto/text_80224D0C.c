@@ -11,19 +11,35 @@ struct UnkVec2_80226AE0 {
     f32 y;
 };
 
-struct UnkRect_80226AE0 {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
+struct UnkScene;
+
+struct UnkStruct_8053AB10 {
+    u8 unk_0x00[0x20];
+    void* unk_0x20;
+};
+
+extern "C" {
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const u16 lbl_8053FF4C[2];
+
+UnkScene* fn_802D6A9C(void);
+s32 fn_802F9908(void* arg0, s32 layer, s32 index);
+s32 fn_80224D0C(UnkVec2_80226AE0* pos, s32 layer);
+}
+
+struct UnkBox {
+    UnkVec2_80226AE0 min;
+    UnkVec2_80226AE0 max;
+
+    UnkBox(const UnkBox& other) : min(other.min), max(other.max) {}
 
     bool contains(const UnkVec2_80226AE0& pos) const {
-        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+        return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;
     }
 
-    s32 getTileIndex(const UnkVec2_80226AE0& pos) const {
-        s32 x = pos.x - left;
-        s32 y = pos.y - top;
+    int getTileIndex(const UnkVec2_80226AE0& pos) const {
+        int x = pos.x - min.x;
+        int y = pos.y - min.y;
 
         if (x < 0) {
             x = 0;
@@ -39,42 +55,25 @@ struct UnkRect_80226AE0 {
     }
 };
 
-struct UnkStruct_802D6A9C {
+struct UnkScene {
     u8 unk_0x0[0xCC];
-    UnkRect_80226AE0 unk_0xCC;
-    UnkRect_80226AE0 unk_0xDC;
+    UnkBox unk_0xCC;
+    UnkBox unk_0xDC;
+
+    const UnkBox& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
 };
 
-struct UnkStruct_8053AB10 {
-    u8 unk_0x00[0x20];
-    void* unk_0x20;
-};
+static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer) {
+    UnkBox rect(self->getLayerBox(layer));
 
-extern "C" {
-extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const u16 lbl_8053FF4C[2];
-
-UnkStruct_802D6A9C* fn_802D6A9C(void);
-s32 fn_802F9908(void* arg0, s32 layer, s32 index);
-s32 fn_80224D0C(UnkVec2_80226AE0* pos, u32 layer);
-}
-
-static inline UnkRect_80226AE0 getLayerRect(s32 layer) {
-    UnkStruct_802D6A9C* self = fn_802D6A9C();
-    return layer < 8 ? self->unk_0xCC : self->unk_0xDC;
-}
-
-static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
-    UnkRect_80226AE0 rect = getLayerRect(layer);
-
-    if (!rect.contains(*pos)) {
+    if (!rect.contains(pos)) {
         return 0xF;
     }
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(*pos)) & 0x3FF;
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
 }
 
-s32 fn_80224D0C(UnkVec2_80226AE0* pos, u32 layer) {
-    u16 tile = getTile(pos, layer);
+s32 fn_80224D0C(UnkVec2_80226AE0* pos, s32 layer) {
+    u16 tile = getTile(fn_802D6A9C(), *pos, layer);
     s32 i;
 
     for (i = 0; i < 2; i++) {

@@ -1133,6 +1133,10 @@ void fn_80088A58(JUTConsole* self, s32 amount) {
     }
 }
 
+s32 fn_80088B34(const JUTConsole* self) {
+    return diffIndex(self, self->mFirstLine, self->mCurrentLine);
+}
+
 /* JUTSetReportConsole */
 void fn_80088F88(JUTConsole* console) {
     lbl_8053A8E4 = console;

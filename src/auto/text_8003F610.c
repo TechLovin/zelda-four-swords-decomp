@@ -2048,6 +2048,18 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+OSSramEx* __OSLockSramEx(void) {
+    return LockSram(sizeof(OSSram));
+}
+
+BOOL __OSUnlockSram(BOOL commit) {
+    return fn_80044800(commit, 0);
+}
+
+BOOL __OSUnlockSramEx(BOOL commit) {
+    return fn_80044800(commit, sizeof(OSSram));
+}
+
 BOOL __OSSyncSram(void) {
     return Scb_804B4DC0.sync;
 }
@@ -3964,15 +3976,13 @@ void fn_8004F5C0(void) {
 }
 
 void fn_8004F5D8(void) {
-    volatile u16* regs = __DSPRegs;
-
-    regs[27] = regs[27] & ~0x8000;
+    __DSPRegs[27] = (u16)(__DSPRegs[27] & ~0x8000);
 }
 
 void fn_8004F5F0(u32 state) {
     BOOL enabled;
-    u8 volRight;
-    u8 volLeft;
+    u32 volRight;
+    u32 volLeft;
 
     if (state == fn_8004F6C8()) {
         return;
@@ -4000,6 +4010,10 @@ void fn_8004F5F0(u32 state) {
 
 u32 fn_8004F6C8(void) {
     return __AIRegs[0] & 1;
+}
+
+u32 fn_8004F8A0(void) {
+    return (__AIRegs[0] >> 1) & 1;
 }
 
 s32 fn_80050074(void) {

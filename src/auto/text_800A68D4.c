@@ -1226,6 +1226,7 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
 void fn_800B5CCC(J2DTexMtx* self, u32 index); /* J2DTexMtx::load(u32) */
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DColorBlock::setGX() */
 extern "C" void fn_800A6C44(J2DColorBlock* self) {
     for (int i = 0; i < 2; i++) {

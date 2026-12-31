@@ -2110,6 +2110,42 @@ extern "C" void fn_800A4340(J2DWindowEx* self, J2DAnmColor* anm) {
         fn_800AF5F4(self->mContentsMaterial, anm);
     }
 }
+
+/* J2DWindowEx::setAnimation(J2DAnmTextureSRTKey*) */
+extern "C" void fn_800A43D0(J2DWindowEx* self, J2DAnmTextureSRTKey* anm) {
+    for (u8 i = 0; i < 4; i++) {
+        if (fn_800A4580(self, i)) {
+            fn_800AF738(self->mFrameMaterial[i], anm);
+        }
+    }
+    if (self->mContentsMaterial != NULL) {
+        fn_800AF738(self->mContentsMaterial, anm);
+    }
+}
+
+/* J2DWindowEx::setAnimation(J2DAnmTexPattern*) */
+extern "C" void fn_800A4460(J2DWindowEx* self, J2DAnmTexPattern* anm) {
+    for (u8 i = 0; i < 4; i++) {
+        if (fn_800A4580(self, i)) {
+            fn_800AF8DC(self->mFrameMaterial[i], anm);
+        }
+    }
+    if (self->mContentsMaterial != NULL) {
+        fn_800AF8DC(self->mContentsMaterial, anm);
+    }
+}
+
+/* J2DWindowEx::setAnimation(J2DAnmTevRegKey*) */
+extern "C" void fn_800A44F0(J2DWindowEx* self, J2DAnmTevRegKey* anm) {
+    for (u8 i = 0; i < 4; i++) {
+        if (fn_800A4580(self, i)) {
+            fn_800AFA70(self->mFrameMaterial[i], anm);
+        }
+    }
+    if (self->mContentsMaterial != NULL) {
+        fn_800AFA70(self->mContentsMaterial, anm);
+    }
+}
 #pragma cplusplus reset
 
 #pragma cplusplus reset

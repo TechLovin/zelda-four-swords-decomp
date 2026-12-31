@@ -20,3 +20,19 @@ typedef struct UnkStruct_802B3A48 {
 
 UnkStruct_8016A3AC* fn_8016A3AC(void);
 void fn_801EE434(void* arg0);
+
+void fn_802B3A48(UnkStruct_802B3A48* self) {
+    UnkStruct_8016A3AC* temp = fn_8016A3AC();
+
+    temp->unk_0x1EE = 0;
+    if (self->unk_0x234 != NULL) {
+        fn_801EE434(self->unk_0x234);
+    }
+    if (self->unk_0x238 != NULL) {
+        fn_801EE434(self->unk_0x238);
+    }
+    if (self->unk_0x23C != NULL) {
+        fn_801EE434(self->unk_0x23C);
+    }
+    self->unk_0x11C = 0;
+}

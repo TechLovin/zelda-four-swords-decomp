@@ -2363,6 +2363,58 @@ extern "C" void fn_800C2710(J3DModel* self) {
     self->unk_0xD8 = NULL;
 }
 
+extern "C" s32 fn_800C2794(J3DModel* self, J3DModelData* modelData, u32 flags, u32 viewNum) {
+    s32 ret;
+
+    self->mModelData = modelData;
+    self->mMtxBuffer = UnkStruct_800C35C0_new();
+
+    ret = fn_800E3A20(self->mMtxBuffer, modelData, viewNum);
+    if (ret != 0) {
+        return ret;
+    }
+
+    ret = fn_800C28F8(self, modelData);
+    if (ret != 0) {
+        return ret;
+    }
+
+    ret = fn_800C29B4(self, modelData, flags);
+    if (ret != 0) {
+        return ret;
+    }
+
+    fn_800BB680(&self->mVertexBuffer, J3DModelData_getVertexData(modelData));
+    fn_800C34F8(self);
+
+    if (flags & 0x1) {
+        self->mFlags |= 0x1;
+    }
+    if (flags & 0x2) {
+        self->mFlags |= 0x2;
+    }
+    if (flags & 0x10) {
+        self->mFlags |= 0x10;
+    }
+    if (flags & 0x20000) {
+        self->mFlags |= 0x20000;
+    }
+    if (flags & 0x40000) {
+        self->mFlags |= 0x40000;
+    }
+    if (flags & 0x80000) {
+        self->mFlags |= 0x80000;
+    }
+    if (flags & 0x4) {
+        self->mFlags |= 0x4;
+    }
+    if (flags & 0x8) {
+        self->mFlags |= 0x8;
+    }
+
+    return 0;
+}
+
 /* new J3DShapePacket[count] */
 static inline J3DShapePacket* J3DShapePacket_newArray(u32 count) {
     return (J3DShapePacket*)fn_800671B0(fn_80084478(count * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,

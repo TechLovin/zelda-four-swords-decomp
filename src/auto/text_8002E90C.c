@@ -218,11 +218,10 @@ static inline void decWaveTable(JASBasicWaveBank* self, const JASWaveGroup* grou
 
         for (JASWaveHandle* handle = *table; handle != 0; handle = handle->mNext) {
             if (handle == target) {
-                JASWaveHandle* prev = handle->mPrev;
-                if (prev == 0) {
+                if (handle->mPrev == 0) {
                     *table = handle->mNext;
                 } else {
-                    prev->mNext = handle->mNext;
+                    handle->mPrev->mNext = handle->mNext;
                 }
                 if (handle->mNext != 0) {
                     handle->mNext->mPrev = handle->mPrev;

@@ -136,6 +136,10 @@ u16 fn_80091C84(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xE);
 }
 
+u16 fn_80091EB8(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 8);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
     s32 hi = JSUHiByte(chr);

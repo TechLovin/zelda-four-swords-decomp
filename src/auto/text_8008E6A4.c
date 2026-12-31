@@ -76,6 +76,28 @@ typedef struct ResFontGly1 {
 typedef struct JUTResFont JUTResFont;
 typedef BOOL (*IsLeadByteFunc)(s32 chr);
 
+#pragma cplusplus on
+/* JUTFont's virtual functions (names from JSystem, inferred) */
+class JUTFont {
+public:
+    /* 0x08 */ virtual ~JUTFont();
+    /* 0x0C */ virtual void setGX();
+    /* 0x10 */ virtual void setGX(const void* color1, const void* color2);
+    /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
+    /* 0x18 */ virtual int getLeading() const;
+    /* 0x1C */ virtual int getAscent() const;
+    /* 0x20 */ virtual int getDescent() const;
+    /* 0x24 */ virtual int getHeight() const;
+    /* 0x28 */ virtual int getWidth() const;
+    /* 0x2C */ virtual void getWidthEntry(int chr, JUTFontWidth* width) const;
+    /* 0x30 */ virtual int getCellWidth() const;
+    /* 0x34 */ virtual int getCellHeight() const;
+    /* 0x38 */ virtual int getFontType() const;
+    /* 0x3C */ virtual void* getResFont() const;
+    /* 0x40 */ virtual bool isLeadByte(int chr) const;
+};
+#pragma cplusplus reset
+
 /* virtual functions of JUTFont */
 typedef struct JUTFontVtable {
     /* 0x00 */ void* unk_0x00[9];
@@ -825,6 +847,13 @@ void fn_80092798(JUTTexture* self) {
     fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD / 8.0f, self->mMaxLOD / 8.0f,
                 self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
                 self->mTexInfo->maxAnisotropy);
+}
+
+void fn_80092AF0(void) {
+    if (lbl_8053A980 != NULL) {
+        JUTVideo_delete(lbl_8053A980);
+        lbl_8053A980 = NULL;
+    }
 }
 
 JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {

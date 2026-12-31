@@ -35,3 +35,12 @@ static inline u8 isPlayerActive(s32 index) {
 
 void* fn_8024145C(UnkPlayer* player);
 
+void* fn_8023E7B0(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return lbl_804CF460;
+    }
+    if (isPlayerActive(index)) {
+        return fn_8024145C(lbl_8053AC90->unk_0x4[index]);
+    }
+    return lbl_804CF460;
+}

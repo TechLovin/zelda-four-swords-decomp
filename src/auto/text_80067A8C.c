@@ -3545,10 +3545,8 @@ u32 fn_80075178(s32 chan, SITypeAndStatusCallback callback) {
 }
 
 u32 fn_800752B4(u32 type) {
-    u32 error;
-
-    error = type & 0xFF;
-    type &= ~0xFF;
+    u32 error = type & 0xFF;
+    u32 code = type & ~0xFF;
 
     if (error & SI_ERROR_NO_RESPONSE) {
         return SI_ERROR_NO_RESPONSE;
@@ -3560,42 +3558,42 @@ u32 fn_800752B4(u32 type) {
         return SI_ERROR_BUSY;
     }
 
-    if ((type & SI_TYPE_MASK) == SI_TYPE_N64) {
-        switch (type & 0xFFFF0000) {
+    if ((code & SI_TYPE_MASK) == SI_TYPE_N64) {
+        switch (code & 0xFFFF0000) {
             case SI_N64_CONTROLLER:
             case SI_N64_MIC:
             case SI_N64_KEYBOARD:
             case SI_N64_MOUSE:
             case SI_GBA:
-                return type & 0xFFFF0000;
+                return code & 0xFFFF0000;
         }
         return SI_ERROR_UNKNOWN;
     }
 
-    if ((type & SI_TYPE_MASK) != SI_TYPE_GC) {
+    if ((code & SI_TYPE_MASK) != SI_TYPE_GC) {
         return SI_ERROR_UNKNOWN;
     }
 
-    switch (type & 0xFFFF0000) {
+    switch (code & 0xFFFF0000) {
         case SI_GC_CONTROLLER:
         case SI_GC_STEERING:
-            return type & 0xFFFF0000;
+            return code & 0xFFFF0000;
     }
 
-    if ((type & 0xFFE00000) == SI_GC_KEYBOARD) {
+    if ((code & 0xFFE00000) == SI_GC_KEYBOARD) {
         return SI_GC_KEYBOARD;
     }
 
-    if ((type & SI_GC_WIRELESS) && !(type & SI_WIRELESS_IR)) {
-        if ((type & SI_GC_WAVEBIRD) == SI_GC_WAVEBIRD) {
+    if ((code & SI_GC_WIRELESS) && !(code & SI_WIRELESS_IR)) {
+        if ((code & SI_GC_WAVEBIRD) == SI_GC_WAVEBIRD) {
             return SI_GC_WAVEBIRD;
         }
-        if (!(type & SI_WIRELESS_STATE)) {
+        if (!(code & SI_WIRELESS_STATE)) {
             return SI_GC_RECEIVER;
         }
     }
 
-    if ((type & SI_GC_CONTROLLER) == SI_GC_CONTROLLER) {
+    if ((code & SI_GC_CONTROLLER) == SI_GC_CONTROLLER) {
         return SI_GC_CONTROLLER;
     }
     return SI_ERROR_UNKNOWN;
@@ -3888,6 +3886,40 @@ void fn_80075D14(s32 chan, s32 ret) {
     }
     gba->ret = ret;
 }
+
+u32 OSGetTick(void);
+s64 fn_80076E98(s32 chan, s64 delay);
+void fn_800766D8(s32 chan, s32 ret);
+#pragma dont_inline on
+void fn_8007657C(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        if (OSSecondsToTicks(10) <= OSGetTick() - bootInfo->start) {
+            ret = 3;
+        } else if (*bootInfo->status & 0x32) {
+            ret = 3;
+        } else if (*bootInfo->status != 8) {
+            ret = fn_80075624(chan, bootInfo->status, fn_8007657C);
+        } else {
+            fn_80076E98(chan, OSMillisecondsToTicks(8));
+            ret = fn_800768FC(chan, bootInfo->readbuf, bootInfo->status, fn_800766D8);
+            fn_80076E98(chan, OSMicrosecondsToTicks(60));
+        }
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
+}
+#pragma dont_inline reset
 
 void fn_800766D8(s32 chan, s32 ret) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
@@ -4653,14 +4685,16 @@ extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data,
             self->branchQuery(code);
             break;
         case 0xF8: {
-            const u16* targets = (const u16*)data + 1;
-            self->setBranch(fn_800787A8, targets, *(const u16*)data);
+            const u16* p = (const u16*)data;
+            u32 num = *p++;
+            self->setBranch(fn_800787A8, p, num);
             self->branchQuery(code);
             break;
         }
         case 0xF7: {
-            const u16* targets = (const u16*)data + 1;
-            self->setBranch(fn_80078818, targets, *(const u16*)data);
+            const u16* p = (const u16*)data;
+            u32 num = *p++;
+            self->setBranch(fn_80078818, p, num);
             self->branchQuery(code);
             break;
         }
@@ -5007,6 +5041,46 @@ void* fn_800792E8(void* self) {
                 break;
         }
     }
+}
+
+s32 fn_800798D8(u32 srcAddress, u8* dst, u32 srcLength, u32 maxDest, u32 fileOffset, u32* resultSize) {
+    BOOL level = OSDisableInterrupts();
+    u32 bufferSize;
+
+    if (!lbl_8053A7D4) {
+        fn_80043530(&lbl_804B9FAC);
+        lbl_8053A7D4 = TRUE;
+    }
+    OSRestoreInterrupts(level);
+    fn_80043568(&lbl_804B9FAC);
+
+    bufferSize = lbl_80539D60;
+    lbl_8053A7A4 = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, 0x20);
+    lbl_8053A7A8 = lbl_8053A7A4 + bufferSize;
+    if (fileOffset != 0) {
+        lbl_8053A7AC = (u8*)fn_800838C8(lbl_8053A8A8, 0x1120, 0);
+        lbl_8053A7B0 = lbl_8053A7AC + 0x1120;
+        lbl_8053A7B4 = lbl_8053A7AC;
+    } else {
+        lbl_8053A7AC = 0;
+    }
+    lbl_8053A7C4 = srcAddress;
+    lbl_8053A7B8 = 0;
+    lbl_8053A7BC = srcLength != 0 ? srcLength : -1;
+    lbl_8053A7C8 = fileOffset;
+    lbl_8053A7CC = 0;
+    lbl_8053A7D0 = maxDest;
+    lbl_8053A7D8 = resultSize != 0 ? resultSize : &lbl_8053A7DC;
+    *lbl_8053A7D8 = 0;
+
+    fn_80079A40(fn_80079CE8(), dst);
+    fn_800838F4(lbl_8053A7A4, 0);
+    if (lbl_8053A7AC != 0) {
+        fn_800838F4(lbl_8053A7AC, 0);
+    }
+    fn_80040FEC(dst, *lbl_8053A7D8);
+    fn_80043644(&lbl_804B9FAC);
+    return 0;
 }
 
 u8* fn_80079CE8(void) {

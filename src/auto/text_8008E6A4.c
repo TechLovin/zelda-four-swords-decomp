@@ -122,13 +122,38 @@ typedef struct GXRenderModeObj {
     /* 0x08 */ u16 xfbHeight;
 } GXRenderModeObj; /* only the start is declared, size = 0x3C */
 
+typedef void* OSMessage;
+typedef struct OSThread OSThread;
+
+typedef struct OSThreadQueue {
+    /* 0x0 */ OSThread* head;
+    /* 0x4 */ OSThread* tail;
+} OSThreadQueue;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ OSThreadQueue queueSend;
+    /* 0x08 */ OSThreadQueue queueReceive;
+    /* 0x10 */ OSMessage* msgArray;
+    /* 0x14 */ s32 msgCount;
+    /* 0x18 */ s32 firstIndex;
+    /* 0x1C */ s32 usedCount;
+} OSMessageQueue; /* size = 0x20 */
+
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+
 /* JUTVideo (names from JSystem, inferred) */
 typedef struct JUTVideo {
     /* 0x00 */ void* vtable;
     /* 0x04 */ const GXRenderModeObj* mRenderObj;
-    /* 0x08 */ u8 unk_0x08[0x24];
+    /* 0x08 */ u8 unk_0x08[0x14];
+    /* 0x1C */ VIRetraceCallback mPreRetraceCallback;
+    /* 0x20 */ VIRetraceCallback mPostRetraceCallback;
+    /* 0x24 */ VIRetraceCallback mPreCallback;
+    /* 0x28 */ VIRetraceCallback mPostCallback;
     /* 0x2C */ u8 mSetBlack;
     /* 0x30 */ s32 mSetBlackFrameCount;
+    /* 0x34 */ OSMessage mMessage;
+    /* 0x38 */ OSMessageQueue mMessageQueue;
 } JUTVideo; /* only the start is known */
 
 /* JUTXfb (names from JSystem, inferred) */

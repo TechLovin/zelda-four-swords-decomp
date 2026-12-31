@@ -126,6 +126,10 @@ s32 fn_8009E5B4(void) {
     return 0;
 }
 
+s32 fn_8009F590(void) {
+    return 0;
+}
+
 void fn_8009F5B8(void) {
 
 }

@@ -58,3 +58,28 @@ void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
+void fn_8013416C(UnkActor_8013416C* self) {
+    fn_801F5938(self);
+    self->unk_0x234 = self->mParams & 0x1F;
+    self->unk_0x060 = lbl_8053CD48;
+    self->unk_0x064 = lbl_8053CD48;
+    self->unk_0x068 = lbl_8053CD4C;
+    self->unk_0x06C = lbl_8053CD4C;
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x080 = self->unk_0x060;
+    self->unk_0x084 = self->unk_0x064;
+    self->unk_0x088 = self->unk_0x068;
+    self->unk_0x08C = self->unk_0x06C;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_80539F50, 1);
+    fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CD34);
+    if (self->unk_0x278 == NULL) {
+        self->unk_0x278 = fn_8013CC50(self->mLayer, &self->mPos, 0x32C, 0, 0, NULL, NULL, 1, lbl_8053CD30);
+    }
+    if (self->unk_0x27C == NULL) {
+        self->unk_0x27C = fn_8013CC50(self->mLayer, &self->mPos, 0x183, 0, 0, NULL, NULL, 1, lbl_8053CD30);
+    }
+}

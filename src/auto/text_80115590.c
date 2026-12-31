@@ -42,8 +42,12 @@ void* fn_8010E074(void* self); /* base class constructor */
 void* fn_801D267C(void* self);
 void fn_80458F9C(void* self, u32 fadeCount);
 
-static inline void clearEntry(s32* entry) {
-    *entry = 0;
+static inline void setUnk2A8(UnkObject_80115590* self, s32 index, s32 value) {
+    self->unk_0x2A8[index] = value;
+}
+
+static inline s32* getUnk2E8(UnkObject_80115590* self, s32 index) {
+    return &self->unk_0x2E8[index];
 }
 
 UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
@@ -73,15 +77,15 @@ UnkObject_80115590* fn_80115590(UnkObject_80115590* self) {
     self->unk_0x2A4 = 0;
     self->unk_0x2E4 = 0;
     for (i = 0; i < 7; i++) {
-        self->unk_0x2A8[i] = 0;
+        clearEntry(&self->unk_0x2A8[i]);
         if (i < 2) {
-            self->unk_0x2E8[i] = 0;
+            clearEntry(&self->unk_0x2E8[i]);
         }
         if (i < 3) {
-            self->unk_0x2C4[i] = 0;
+            clearEntry(&self->unk_0x2C4[i]);
         }
         if (i < 5) {
-            self->unk_0x2D0[i] = 0;
+            clearEntry(&self->unk_0x2D0[i]);
         }
     }
     fn_80458F9C(lbl_8053AF80, 60);

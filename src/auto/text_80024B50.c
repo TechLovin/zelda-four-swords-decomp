@@ -280,7 +280,7 @@ extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle) {
+extern "C" bool fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle) {
     JAISeq* seq = (JAISeq*)newSeq->mObject;
     if (seq != 0) {
         if (seq->mState != 6) {

@@ -36,3 +36,17 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->bottom = bottom;
 }
 
+void fn_80352160(UnkStruct_80352160* self) {
+    self->unk_0x234 = self->mParam & 0xFF;
+    self->unk_0x23C = (self->mParam >> 22) & 0x1F;
+    self->unk_0x238 = 0;
+    self->mPosX = lbl_80542684 * ((s32)self->mPosX / 16);
+    self->mPosY = lbl_80542684 * ((s32)self->mPosY / 16);
+    UnkBox_set(&self->unk_0x60, lbl_80542688, lbl_80542688, ((self->mParam >> 8) & 0x3F) * 8,
+               ((self->mParam >> 16) & 0x3F) * 8);
+    self->unk_0x240 = self->unk_0x60;
+    self->unk_0x240.left += self->mPosX;
+    self->unk_0x240.top += self->mPosY;
+    self->unk_0x240.right += self->mPosX;
+    self->unk_0x240.bottom += self->mPosY;
+}

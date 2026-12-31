@@ -1243,6 +1243,11 @@ s32 OSGetArenaLo(void) {
     return __OSArenaLo_80539C08;
 }
 
+void OSSetArenaHi(s32 newHi) {
+    extern s32 __OSArenaHi_8053A428;
+    __OSArenaHi_8053A428 = newHi;
+}
+
 extern s32 OSGetTick(void);
 void __OSStopAudioSystem(void) {
     u16 reg;
@@ -1666,6 +1671,52 @@ void fn_80043DA8(s32 resetCode) {
 
 void fn_800450A8(void) {
 
+}
+
+void __OSReschedule(void) {
+    if (RunQueueHint_8053A48C) {
+        SelectThread(FALSE);
+    }
+}
+
+void fn_800457E0(void) {
+    BOOL enabled = OSDisableInterrupts();
+
+    SelectThread(TRUE);
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_80045A04(void* val) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = __OSCurrentThread;
+
+    OSClearContext(&currentThread->context);
+    if (currentThread->attr & OS_THREAD_ATTR_DETACH) {
+        OSThread* next = currentThread->linkActiveNext;
+        OSThread* prev = currentThread->linkActivePrev;
+
+        if (next == NULL) {
+            __OSActiveThreadQueue.tail = prev;
+        } else {
+            next->linkActivePrev = prev;
+        }
+        if (prev == NULL) {
+            __OSActiveThreadQueue.head = next;
+        } else {
+            prev->linkActiveNext = next;
+        }
+        currentThread->state = 0;
+    } else {
+        currentThread->state = OS_THREAD_STATE_MORIBUND;
+        currentThread->val = val;
+    }
+    fn_8004370C(currentThread);
+    fn_80046228(&currentThread->queueJoin);
+    RunQueueHint_8053A48C = TRUE;
+    if (RunQueueHint_8053A48C) {
+        SelectThread(FALSE);
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80045CA4(OSThread* thread) {
@@ -3183,6 +3234,71 @@ void fn_800522B4(void) {
 u16 fn_800531D4(void) {
     extern u16 lbl_8053A698;
     return lbl_8053A698;
+}
+
+s32 fn_800548A4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback) {
+    CARDControl* card;
+
+    card = &lbl_804B5BA0[chan];
+    if (!card->attached) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    card->xferCallback = callback;
+    card->repeat = (u32)length / 512;
+    card->addr = addr;
+    card->buffer = dst;
+
+    return fn_80052DF8(chan, fn_800547C8);
+}
+
+void fn_80054908(s32 chan, s32 result) {
+    CARDControl* card;
+    CARDCallback callback;
+
+    card = &lbl_804B5BA0[chan];
+    if (result < 0) {
+        goto error;
+    }
+
+    card->xferred += 128;
+    card->addr += 128;
+    card->buffer = (u8*)card->buffer + 128;
+    if (--card->repeat <= 0) {
+        goto error;
+    }
+
+    result = fn_80052F2C(chan, fn_80054908);
+    if (result < 0) {
+        goto error;
+    }
+    return;
+
+error:
+    if (card->apiCallback == NULL) {
+        fn_800532CC(card, result);
+    }
+    callback = card->xferCallback;
+    if (callback != NULL) {
+        card->xferCallback = NULL;
+        callback(chan, result);
+    }
+}
+
+s32 fn_800549E4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback) {
+    CARDControl* card;
+
+    card = &lbl_804B5BA0[chan];
+    if (!card->attached) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    card->xferCallback = callback;
+    card->repeat = (u32)length / 128;
+    card->addr = addr;
+    card->buffer = dst;
+
+    return fn_80052F2C(chan, fn_80054908);
 }
 
 s32 fn_80054A48(void *arg0) {

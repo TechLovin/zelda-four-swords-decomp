@@ -64,6 +64,12 @@ struct JSUPtrLink {
 }; // size 0x10
 
 struct JSUPtrList {
+    void destroy() {
+        if (this != 0) {
+            fn_80086EDC(this, 0);
+        }
+    }
+
     /* 0x00 */ JSUPtrLink* mHead;
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;

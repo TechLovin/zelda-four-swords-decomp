@@ -102,6 +102,10 @@ s32 fn_800977F0(void) {
     return 0;
 }
 
+s32 fn_8009AAD0(void) {
+    return 0;
+}
+
 void fn_8009AAF8(void) {
 
 }
@@ -177,6 +181,10 @@ void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A55E4(self, self->mAnm, data);
 }
 
+#pragma cplusplus on
+extern "C" void* fn_800A6544(const void* base, u32 offset);
+extern "C" f32* fn_800A652C(const void* base, u32 offset);
+extern "C" s16* fn_800A6514(const void* base, u32 offset);
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data) {
     u16 trackNum = data->mTrackNum;
     s16 frameMax = data->mFrameMax;
@@ -193,7 +201,7 @@ void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTra
     anm->mRotData = fn_800A6514(data, data->mRotOffset);
     anm->mTransData = fn_800A652C(data, data->mTransOffset);
 }
-
+#pragma cplusplus reset
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

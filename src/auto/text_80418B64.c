@@ -53,8 +53,11 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline s32 getFlag(u8 flags, s32 bit) {
-    return (flags >> bit) & 1;
+static inline BOOL isPositionUsed(const UnkClass_8053AED0* self, s32 bit) {
+    if (((self->unk_0xDC >> bit) & 1) == 1) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 static inline BOOL isFlagSet(u8 flags, s32 bit) {
@@ -80,41 +83,33 @@ s32 fn_80418B64(UnkStruct_80418B64* self) {
 
     if (self->unk_0x218) {
         flags = lbl_8053AED0->unk_0xDC;
-        if (getFlag(flags, 0) == 1) {
-            if (getFlag(flags, 1) == 1) {
-                if (getFlag(flags, 2) == 1) {
-                    if (getFlag(flags, 3) == 1) {
+        if (isFlagSet(flags, 0)) {
+            if (isFlagSet(flags, 1)) {
+                if (isFlagSet(flags, 2)) {
+                    if (isFlagSet(flags, 3)) {
                         return 4;
-                    } else {
-                        return 3;
                     }
-                } else {
-                    return 1;
+                    return 3;
                 }
-            } else {
+                return 1;
+            }
+            return 2;
+        }
+        return 0;
+    }
+
+    flags = lbl_8053AED0->unk_0xDC;
+    if (isFlagSet(flags, 2)) {
+        if (isFlagSet(flags, 3)) {
+            if (isFlagSet(flags, 0)) {
+                if (isFlagSet(flags, 1)) {
+                    return 4;
+                }
                 return 2;
             }
-        } else {
             return 0;
         }
-    } else {
-        flags = lbl_8053AED0->unk_0xDC;
-        if (getFlag(flags, 2) == 1) {
-            if (getFlag(flags, 3) == 1) {
-                if (getFlag(flags, 0) == 1) {
-                    if (getFlag(flags, 1) == 1) {
-                        return 4;
-                    } else {
-                        return 2;
-                    }
-                } else {
-                    return 0;
-                }
-            } else {
-                return 3;
-            }
-        } else {
-            return 1;
-        }
+        return 3;
     }
+    return 1;
 }

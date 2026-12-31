@@ -9795,6 +9795,35 @@ u8 fn_8005DAE0(GXTexObj* obj) {
     return (obj->flags & 1) == 1;
 }
 
+void fn_8005DAF8(GXTexObj* obj, GXTexRegion* region, s32 id) {
+    GXTlutRegion* tlutRegion;
+
+    SET_REG_FIELD(obj->mode0, 8, 24, lbl_80539CE8[id]);
+    SET_REG_FIELD(obj->mode1, 8, 24, lbl_80539CF0[id]);
+    SET_REG_FIELD(obj->image0, 8, 24, lbl_80539CF8[id]);
+    SET_REG_FIELD(region->image1, 8, 24, lbl_80539D00[id]);
+    SET_REG_FIELD(region->image2, 8, 24, lbl_80539D08[id]);
+    SET_REG_FIELD(obj->image3, 8, 24, lbl_80539D10[id]);
+
+    GX_WRITE_BP_REG(obj->mode0);
+    GX_WRITE_BP_REG(obj->mode1);
+    GX_WRITE_BP_REG(obj->image0);
+    GX_WRITE_BP_REG(region->image1);
+    GX_WRITE_BP_REG(region->image2);
+    GX_WRITE_BP_REG(obj->image3);
+
+    if (!(obj->flags & 2)) {
+        tlutRegion = __GXData->tlutRegionCallback(obj->tlutName);
+        SET_REG_FIELD(tlutRegion->tlutObj.tlut, 8, 24, lbl_80539D18[id]);
+        GX_WRITE_BP_REG(tlutRegion->tlutObj.tlut);
+    }
+
+    __GXData->tImage0[id] = obj->image0;
+    __GXData->tMode0[id] = obj->mode0;
+    __GXData->dirtyState |= 1;
+    __GXData->bpSent = 0;
+}
+
 void fn_8005DC74(GXTexObj* obj, s32 id) {
     GXTexRegion* region = __GXData->texRegionCallback(obj, id);
 
@@ -9957,13 +9986,14 @@ void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
             break;
     }
 
+    scaleExp += 17;
+
     mtx[0] = 1024.0f * offset[0][0];
     mtx[1] = 1024.0f * offset[1][0];
-    scaleExp += 17;
     reg = 0;
     SET_REG_FIELD(reg, 11, 0, mtx[0]);
     SET_REG_FIELD(reg, 11, 11, mtx[1]);
-    SET_REG_FIELD(reg, 2, 22, scaleExp);
+    SET_REG_FIELD(reg, 2, 22, scaleExp & 3);
     SET_REG_FIELD(reg, 8, 24, id * 3 + 6);
     GX_WRITE_BP_REG(reg);
 
@@ -12038,7 +12068,7 @@ s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* len
     *length = 0;
 
     if (firstRegister <= lastRegister) {
-        data = &gTRKCPUState.sr[firstRegister];
+        data = (u32*)&gTRKCPUState.sr + firstRegister;
         count = lastRegister - firstRegister + 1;
         *length += count * sizeof(u32);
 

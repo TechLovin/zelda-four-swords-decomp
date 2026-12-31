@@ -488,6 +488,8 @@ struct ResTIMG {
     /* 0x06 */ u8 wrapS;
     /* 0x07 */ u8 wrapT;
     /* 0x08 */ u8 indexTexture;
+    /* 0x09 */ u8 colorFormat;
+    /* 0x0A */ u16 numColors;
 };
 
 /* JUtility::TColor */

@@ -757,6 +757,15 @@ extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */
 extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy); /* __kernel_sin */
 extern f64 fn_8007023C(f64 x);                /* sin */
+extern const f64 lbl_8053B568;                /* 1.0 */
+extern const f64 lbl_8053B570;                /* __kernel_cos C1 */
+extern const f64 lbl_8053B578;                /* __kernel_cos C2 */
+extern const f64 lbl_8053B580;                /* __kernel_cos C3 */
+extern const f64 lbl_8053B588;                /* __kernel_cos C4 */
+extern const f64 lbl_8053B590;                /* __kernel_cos C5 */
+extern const f64 lbl_8053B598;                /* __kernel_cos C6 */
+extern const f64 lbl_8053B5A0;                /* 0.5 */
+extern const f64 lbl_8053B5A8;                /* 0.28125 */
 extern const f64 lbl_8053B5F0;                /* __kernel_sin S2 */
 extern const f64 lbl_8053B5F8;                /* __kernel_sin S3 */
 extern const f64 lbl_8053B600;                /* __kernel_sin S4 */

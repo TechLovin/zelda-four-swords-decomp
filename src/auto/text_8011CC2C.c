@@ -26,3 +26,21 @@ extern void* lbl_8049DB90[]; /* vtable */
 extern const f32 lbl_8053C7D8;
 
 void* fn_8010E074(void* self); /* base class constructor */
+
+UnkClass_8011CC2C* fn_8011CC2C(UnkClass_8011CC2C* self) {
+    fn_8010E074(self);
+    self->vtable = lbl_8049DB90;
+    self->unk_0x230 = 1;
+    self->unk_0x231 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = lbl_8053C7D8;
+    self->unk_0x248 = lbl_8053C7D8;
+    self->unk_0x254 = lbl_8053C7D8;
+    self->unk_0x250 = lbl_8053C7D8;
+    self->unk_0x25C = lbl_8053C7D8;
+    self->unk_0x258 = lbl_8053C7D8;
+    return self;
+}

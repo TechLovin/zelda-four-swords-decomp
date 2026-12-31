@@ -1150,7 +1150,46 @@ void fn_8009AAF8(void) {
 
 }
 
-extern u8 lbl_804997D8[];
+extern u8 lbl_804997D8[]; /* J2DPrint vtable */
+
+#pragma cplusplus on
+/* Class and member names follow JSystem (inferred) */
+struct J2DPrint {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ JUTFont* mFont;
+    /* 0x08 */ JUTColor unk_0x08;
+    /* 0x0C */ JUTColor unk_0x0C;
+    /* 0x10 */ u8 unk_0x10[0x38 - 0x10];
+    /* 0x38 */ JUTColor mBlack;
+    /* 0x3C */ JUTColor mWhite;
+    /* 0x40 */ JUTColor mCharColor;
+    /* 0x44 */ JUTColor mGradColor;
+    /* 0x48 */ f32 mCharSpacing;
+    /* 0x4C */ f32 mLineSpacing;
+    /* 0x50 */ u8 unk_0x50[0x58 - 0x50];
+    /* 0x58 */ s16 mTabWidth;
+    /* 0x5A */ u8 unk_0x5A;
+};
+
+/* J2DPrint::private_initiate */
+extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
+                            JUTColor black, JUTColor white, bool useFontLeading);
+
+/* J2DPrint::J2DPrint(JUTFont*, f32, f32) */
+extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing) {
+    self->vtable = lbl_804997D8;
+    self->unk_0x08.set(0xFFFFFFFF);
+    self->unk_0x0C.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    self->mWhite.set(0xFFFFFFFF);
+    self->mCharColor.set(0xFFFFFFFF);
+    self->mGradColor.set(0xFFFFFFFF);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0),
+                JUTColor(0xFFFFFFFF), false);
+    return self;
+}
+#pragma cplusplus reset
+
 void* fn_8009AC20(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_804997D8;

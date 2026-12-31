@@ -22,7 +22,7 @@ static inline void TSinCosTable_init(SinCosEntry* table) {
     s32 i;
 
     for (i = 0; i < 2048; i++) {
-        f64 angle = i * (f64)6.2831855f / 2048.0;
+        f64 angle = (f64)6.2831855f * i / 2048.0;
         table[i].sin = fn_8007023C(angle);
         table[i].cos = fn_8006FCD4(angle);
     }
@@ -46,4 +46,11 @@ static inline void TAsinAcosTable_init(f32* table) {
     }
     table[0] = 0.0f;
     table[1024] = 0.7853982f;
+}
+
+void fn_80093598(void) {
+    fn_80066FFC(lbl_8052EBC0, fn_80093758, NULL, sizeof(SinCosEntry), 2048);
+    TSinCosTable_init(lbl_8052EBC0);
+    TAtanTable_init(lbl_80534C00);
+    TAsinAcosTable_init(lbl_80535C20);
 }

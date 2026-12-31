@@ -62,8 +62,8 @@ extern void* lbl_8049A54C[];                  /* J3DIndBlockNull's vtable */
 extern void* lbl_8049A598[];                  /* J3DIndBlock's vtable */
 extern void* lbl_8049B8E4[];                  /* J3DIndBlockFull's vtable */
 
-void fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
-void* fn_80084370(u32 size);                                               /* operator new */
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void* fn_80084370(u32 size);                                                /* operator new */
 void fn_800D3DB4(J3DIndBlockFull* self);
 void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src);
 J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete);

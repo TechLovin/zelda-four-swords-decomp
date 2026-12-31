@@ -53,7 +53,7 @@ typedef struct JASPerc {
     /* 0x00 */ f32 unk_0x0;
     /* 0x04 */ f32 unk_0x4;
     /* 0x08 */ f32 unk_0x8;
-    /* 0x0C */ s16 unk_0xC;
+    /* 0x0C */ u16 unk_0xC;
     /* 0x10 */ JASInstEffect* mEffects;
     /* 0x14 */ u32 mVeloRegionCount;
     /* 0x18 */ JASVeloRegion* mVeloRegions;
@@ -101,6 +101,58 @@ JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" BOOL fn_80030570(JASDrumSet* self, u32 key, s32 velocity, JASInstParam* param) {
+    JASPerc* perc;
+    JASInstEffect* effect;
+    u32 i;
+
+    if (key >= 128) {
+        return FALSE;
+    }
+    perc = self->mPercs[key];
+    if (perc == NULL) {
+        return FALSE;
+    }
+
+    param->unk_0x14 = 0;
+    param->mIsPercussion = TRUE;
+    param->mVolume = perc->unk_0x0;
+    param->mPitch = perc->unk_0x4;
+    param->mPan = perc->unk_0x8;
+    param->mDirectRelease = perc->unk_0xC;
+
+    lbl_804B2880.mTarget = 0;
+    lbl_804B2880.unk_0x04 = lbl_8053B1B0;
+    lbl_804B2880.unk_0x08 = NULL;
+    lbl_804B2880.unk_0x0C = NULL;
+    lbl_804B2880.mScale = lbl_8053B1B0;
+    lbl_804B2880.unk_0x14 = lbl_8053B1B4;
+    if (!lbl_8053A354) {
+        lbl_8053A350 = &lbl_804B2880;
+        lbl_8053A354 = TRUE;
+    }
+    param->mOscData = &lbl_8053A350;
+    param->mOscCount = 1;
+
+    for (effect = perc->mEffects; effect != NULL; effect = effect->mNext) {
+        effect->mObject->effect(key, velocity, param);
+    }
+
+    for (i = 0; i < perc->mVeloRegionCount; i++) {
+        JASVeloRegion* region = &perc->mVeloRegions[i];
+
+        if (velocity <= region->mMaxVelocity) {
+            param->mVolume *= region->unk_0x8;
+            param->mPitch *= region->unk_0xC;
+            param->mWaveId = region->unk_0x4;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset
 
 void fn_800306DC(JASDrumSet* self, s32 index, JASPerc* perc) {
     self->mPercs[index] = perc;

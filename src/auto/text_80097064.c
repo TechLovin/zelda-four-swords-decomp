@@ -588,12 +588,14 @@ public:
     /* 0xFC */ virtual void load(s32 texMapID, u8 index);
     /* 0x100 */ virtual void unkVirtual_0x100();
     /* 0x104 */ virtual void unkVirtual_0x104();
-    /* 0x108 */ virtual void unkVirtual_0x108();
-    /* 0x10C */ virtual const ResTIMG* changeTexture(const char* name, u8 index);
+    /* 0x108 */ virtual void setBlendColorRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                                                f32 ratio6, f32 ratio7);
+    /* 0x10C */ virtual void setBlendAlphaRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
+                                                f32 ratio6, f32 ratio7);
     /* 0x110 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index);
-    /* 0x114 */ virtual const ResTIMG* changeTexture(const char* name, u8 index, JUTPalette* palette);
+    /* 0x114 */ virtual const ResTIMG* changeTexture(const char* name, u8 index);
     /* 0x118 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index, JUTPalette* palette);
-    /* 0x11C */ virtual void unkVirtual_0x11C();
+    /* 0x11C */ virtual const ResTIMG* changeTexture(const char* name, u8 index, JUTPalette* palette);
     /* 0x120 */ virtual JUTTexture* getTexture(u8 index) const;
     /* 0x124 */ virtual void unkVirtual_0x124();
     /* 0x128 */ virtual void unkVirtual_0x128();

@@ -125,8 +125,31 @@ u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s3
                                  s32 archiveCompression); /* JKRDvdArchive::fetchResource_subroutine */
 void* fn_8007FFF0(JKRDvdArchive* self, SDIFileEntry* fileEntry, u32* resourceSize); /* JKRDvdArchive::fetchResource */
 u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
-                void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine, allocating the buffer */
+                                 void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine, allocating the buffer */
+
+void DCInvalidateRange(void* addr, u32 length);
+void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize);       /* JKRDvdRipper::loadToMainRAM */
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);              /* JKRHeap::alloc */
+void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
+
+extern const char lbl_8053B6F8[3]; /* "%s" */
+
+extern const char lbl_8045E228[] = "JKRDvdArchive.cpp";
+extern const char lbl_8045E23C[] = "Sorry, not applied for SZP archive.\n";
+extern const char lbl_8045E264[] = "??? bad sequence\n";
+extern const char lbl_8045E278[] = "Sorry, not applied SZP archive.\n";
 }
+
+/* Size of the data once expanded, from the header of a SZP / SZS file */
+inline u32 JKRDecompExpandSize(const u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
+inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
 
 inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     s32 compression;

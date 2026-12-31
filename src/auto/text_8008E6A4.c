@@ -1061,26 +1061,30 @@ void fn_80092798(JUTTexture* self) {
                 (GXAnisotropy)self->mTexInfo->maxAnisotropy);
 }
 
-#pragma use_lmw_stmw on
-void fn_80092888(JUTTexture* self, u32 tlutName) {
-    u8 mipmap = self->mTexInfo->mipmapEnabled > 0;
-    const u8* image;
+#pragma cplusplus on
+extern "C" void fn_80092888(JUTTexture* self, u32 tlutName) {
+    bool mipmap = self->mTexInfo->mipmapEnabled > 0;
 
     self->mTlutName = tlutName;
-    image = (const u8*)self->mTexInfo;
+    const u8* image = (const u8*)self->mTexInfo;
     image += self->mTexInfo->imageOffset ? self->mTexInfo->imageOffset : 0x20;
     fn_8005D92C(self->mTexObj, image, self->mTexInfo->width, self->mTexInfo->height, self->mTexInfo->format,
                 self->mWrapS, self->mWrapT, mipmap, tlutName);
-    fn_8005D974(self->mTexObj, self->mMinFilter, self->mMagFilter, self->mMinLOD / 8.0f, self->mMaxLOD / 8.0f,
-                self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
-                self->mTexInfo->maxAnisotropy);
+    fn_8005D974(self->mTexObj, (GXTexFilter)self->mMinFilter, (GXTexFilter)self->mMagFilter, self->mMinLOD / 8.0f,
+                self->mMaxLOD / 8.0f, self->mLODBias / 100.0f, self->mTexInfo->biasClamp, self->mTexInfo->doEdgeLOD,
+                (GXAnisotropy)self->mTexInfo->maxAnisotropy);
 }
-void fn_80092984(JUTTexture* self, s32 mapID) {
+#pragma cplusplus reset
+
+/* JUTTexture::load */
+#pragma cplusplus on
+extern "C" void fn_80092984(JUTTexture* self, s32 mapID) {
     if (self->mAttachedPalette != NULL) {
         fn_8008EC0C(self->mAttachedPalette);
     }
     fn_8005DC74(self->mTexObj, mapID);
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800929D4(JUTTexture* self, s32 left, s32 top, s32 format, bool mipmap, u8 clear) {

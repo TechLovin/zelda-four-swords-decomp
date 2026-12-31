@@ -802,6 +802,8 @@ void* fn_80094C4C(void* self, u64 tag, const TBox2* bounds);           /* J2DPan
 void fn_8009E904(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DTextBox::private_readStream */
 void fn_80097FE4(J2DPicture* self, const ResTIMG* img, const ResTLUT* tlut); /* J2DPicture::private_initiate */
 void fn_80097B5C(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DPicture::private_readStream */
+void fn_8009711C(s32* color);                                          /* JUtility::TColor::TColor */
+void fn_80097128(void);                                                /* JGeometry::TVec2<s16>::TVec2 */
 void fn_80099F5C(J2DPicture* self);                                    /* J2DPicture::setBlendKonstAlpha */
 void fn_80098120(J2DPicture* self);                                    /* J2DPicture::initinfo */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */

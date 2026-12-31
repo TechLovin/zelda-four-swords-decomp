@@ -2457,7 +2457,6 @@ void DCEnable(void) {
 
 #pragma auto_inline off /* OSCache.c: other SDK files call this */
 void DCInvalidateRange(void* addr, u32 length) {
-#pragma auto_inline reset
     if (length > 0) {
         u32 lines = (length + ((u32)addr & 0x1F) + 0x1F) >> 5;
 
@@ -2467,6 +2466,7 @@ void DCInvalidateRange(void* addr, u32 length) {
         } while (--lines != 0);
     }
 }
+#pragma auto_inline reset
 
 void DCFlushRangeNoSync(void* addr, u32 length) {
     u8* ptr = addr;
@@ -6409,6 +6409,45 @@ BOOL fn_80053518(BOOL final) {
     }
     return TRUE;
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_800536D4(s32 chan, u32 data, void* rbuf, s32 rlen, s32 mode) {
+    CARDControl* card;
+    BOOL err;
+    u8 cmd[5];
+
+    card = &lbl_804B5BA0[chan];
+    if (!EXISelect(chan, 0, 4)) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    data &= 0xFFFFF000;
+    memset(cmd, 0, sizeof(cmd));
+    cmd[0] = 0x52;
+    if (mode == 0) {
+        cmd[1] = (u8)((data & 0x60000000) >> 29);
+        cmd[2] = (u8)((data & 0x1FE00000) >> 21);
+        cmd[3] = (u8)((data & 0x00180000) >> 19);
+        cmd[4] = (u8)((data & 0x0007F000) >> 12);
+    } else {
+        cmd[1] = (u8)((data & 0xFF000000) >> 24);
+        cmd[2] = (u8)((data & 0x00FF0000) >> 16);
+    }
+
+    err = FALSE;
+    err |= !fn_80071F64(chan, cmd, sizeof(cmd), 1);
+    err |= !fn_80071F64(chan, (u8*)card->workArea + CARD_SEG_SIZE, card->latency, 1);
+    err |= !fn_80071F64(chan, rbuf, rlen, 0);
+    err |= !EXIDeselect(chan);
+
+    if (err) {
+        return CARD_RESULT_NOCARD;
+    }
+    return CARD_RESULT_READY;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 #pragma dont_inline on
 s32 fn_80053818(void) {

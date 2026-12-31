@@ -73,3 +73,7 @@ void fn_800AEF18(void) {
 
 }
 
+void fn_800B00DC(void) {
+
+}
+

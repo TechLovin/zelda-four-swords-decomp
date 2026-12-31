@@ -1490,6 +1490,25 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800AA5C0(J2DTevBlock4* self, ResFONT* resFont) {
+    if (resFont == NULL) {
+        return false;
+    }
+    JUTFont* font = (JUTFont*)fn_80084370(0x70);
+    if (font != NULL) {
+        font = fn_80090DF0(font, resFont, NULL);
+    }
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag = (self->mUndeleteFlag & 0x7F) | 0x80;
+    return true;
+}
+
 extern "C" bool fn_800AA67C(J2DTevBlock4* self, JUTFont* font) {
     if (font == NULL) {
         return false;

@@ -946,6 +946,29 @@ extern "C" bool fn_800A7CC8(J2DTevBlock1* self, JUTFont* font) {
     return true;
 }
 
+extern "C" bool fn_800A7D48(J2DTevBlock1* self, u32 index, const ResTLUT* tlut) {
+    if (index != 0) {
+        return false;
+    }
+    if (tlut != NULL) {
+        if (self->mPalette[0] == NULL) {
+            self->mPalette[0] = new JUTPalette(0, tlut);
+            if (self->mPalette[0] == NULL) {
+                return false;
+            }
+        } else {
+            fn_8008EB34(self->mPalette[0], 0, tlut);
+        }
+        if (self->mTexture[0] != NULL) {
+            fn_800926F0(self->mTexture[0], self->mPalette[0]);
+        }
+    } else {
+        dtor_80084580(self->mPalette[0]);
+        self->mPalette[0] = 0;
+    }
+    return true;
+}
+
 extern "C" void fn_800A7E10(J2DTevBlock1* self) {
     self->mUndeleteFlag &= 0x80;
 }

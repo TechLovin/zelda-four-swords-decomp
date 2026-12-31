@@ -383,6 +383,20 @@ void fn_80081F48(void) {
 
 }
 
+CMemBlock* fn_80082DF0(void* ptr); /* JKRExpHeap::CMemBlock::getHeapBlock */
+s32 fn_80082160(JKRExpHeap* self, void* ptr) {
+    CMemBlock* block;
+
+    fn_80043568(self->mMutex);
+    block = fn_80082DF0(ptr);
+    if (block == NULL || (u8*)ptr < self->mStart || self->mEnd < (u8*)ptr) {
+        fn_80043644(self->mMutex);
+        return -1;
+    }
+    fn_80043644(self->mMutex);
+    return block->mSize;
+}
+
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {
     self->mMagic = 'HM';
     self->mFlags = flags;
@@ -508,4 +522,36 @@ extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, 
     ((StreamBufferBase*)self)->init();
     return self;
 }
+
+u8 fn_80083018(JKRArcFinder* self) {
+    SDirEntry entry;
+
+    if (self->mIsAvailable) {
+        self->mIsAvailable = self->mNextIndex <= self->mEndIndex;
+        if (self->mIsAvailable) {
+            self->mIsAvailable = fn_8007CC20(self->mArchive, &entry, self->mNextIndex);
+            self->mEntryName = entry.mName;
+            self->mEntryFileIndex = self->mNextIndex;
+            self->mEntryId = entry.mId;
+            self->mEntryTypeFlags = entry.mFlags;
+            self->mIsFileOrDirectory = (self->mEntryTypeFlags >> 1) & 1;
+            self->mNextIndex++;
+        }
+    }
+    return self->mIsAvailable;
+}
+
+JKRArcFinder* fn_800830C4(JKRArcFinder* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = &lbl_80498E48;
+        if (self != NULL) {
+            self->vtable = &lbl_80498E38;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus reset

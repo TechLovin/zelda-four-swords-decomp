@@ -11,3 +11,19 @@ typedef struct UnkActor_801D7638 {
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_801D7638(s32* ids) {
+    s32 id;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        id = ids[i];
+        if (id >= 0) {
+            UnkActor_801D7638* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                actor->unk_0x11C = 0;
+            }
+        }
+    }
+}

@@ -217,7 +217,7 @@ void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 
 /* JGeometry::TVec2<f32>::zero */
 extern "C" void fn_80093758(TVec2* self) {
-    self->x = self->y = 0.0f;
+    self->set(0.0f, 0.0f);
 }
 
 #pragma cplusplus reset

@@ -62,21 +62,31 @@ public:
 private:
     /* 0x0 */ BOOL mLevel;
 };
-#pragma cplusplus reset
 
-#pragma cplusplus on
+extern "C" JASDefaultBankTable* fn_8003975C(JASDefaultBankTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        JASGlobalInstance<JASDefaultBankTable>& instance = *self;
+
+        self->vtable = lbl_80493648;
+        if (&instance != NULL && lbl_8053A2A4 == self->getInstance()) {
+            lbl_8053A2A4 = 0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" void fn_800397D0(JASGenericMemPool* pool, void* ptr, u32 size) {
     JASCriticalSection cs;
     fn_80028AD8(pool, ptr, size);
 }
 
-#pragma cplusplus on
 extern "C" void fn_80039890(void* ptr, u32 size) {
     JASCriticalSection cs;
     fn_80028AD8(&lbl_804B21BC, ptr, size);
 }
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 void* fn_80039940(PointerTable* table, u32 index) {

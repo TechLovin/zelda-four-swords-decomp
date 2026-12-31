@@ -23,3 +23,14 @@ u8 fn_80390818(void* arg0);
 static inline BOOL isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
 }
+
+s32 fn_8037E4BC(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerBitSet(i) && fn_80390818(lbl_8053AD78->unk_0x114[i]) == 1) {
+            return 1;
+        }
+    }
+    return 0;
+}

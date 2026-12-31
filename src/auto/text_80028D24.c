@@ -119,6 +119,7 @@ struct OSMessageQueue {
 }; // size 0x20
 
 s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); // OSReceiveMessage
+void fn_8004613C(OSThreadQueue* queue);                                // OSSleepThread
 
 /* A JKRThread with a thread queue, the base of JASAudioThread */
 typedef struct JASThread {

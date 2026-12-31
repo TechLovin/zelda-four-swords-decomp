@@ -421,7 +421,7 @@ static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = z;
 }
 
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
+static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
 }
@@ -1270,18 +1270,19 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleX;
 }
 
-void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+#pragma cplusplus on
+extern "C" void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     if (!(ptcl->mStatus & 8)) {
-        fn_8005A464(9, 1);     /* GX_VA_POS, GX_DIRECT */
-        fn_8005A464(13, 1);    /* GX_VA_TEX0, GX_DIRECT */
+        fn_8005A464(9, 1);       /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(13, 1);      /* GX_VA_TEX0, GX_DIRECT */
         fn_8005C24C(0xB8, 1, 1); /* GX_POINTS, GX_VTXFMT1 */
         GXPosition3f32(ptcl->mPosition.x, ptcl->mPosition.y, ptcl->mPosition.z);
         GXTexCoord2f32(0.0f, 0.0f);
-        fn_8005A464(9, 2);     /* GX_VA_POS, GX_INDEX8 */
-        fn_8005A464(13, 2);    /* GX_VA_TEX0, GX_INDEX8 */
+        fn_8005A464(9, 2);       /* GX_VA_POS, GX_INDEX8 */
+        fn_8005A464(13, 2);      /* GX_VA_TEX0, GX_INDEX8 */
     }
 }
-
+#pragma cplusplus reset
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -1682,8 +1683,8 @@ void fn_800EC884(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPAExtraShape* shape = work->mResource->mExtraShape;
     f32 alpha;
-    f32 theta;
-    f32 flick;
+    s16 theta;
+    f32 sin;
 
     if (ptcl->mTime < shape->mData->mAlphaInTiming) {
         alpha = ptcl->mTime * shape->mAlphaIncRate + shape->mData->mAlphaInValue;
@@ -1693,8 +1694,9 @@ void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
         alpha = shape->mData->mAlphaBaseValue;
     }
     theta = 16384.0f * (ptcl->unk_0x6C * ptcl->mAge) * (1.0f - shape->mData->mAlphaWaveParam1);
-    flick = 0.5f * ((lbl_8052EBC0[(u16)(s32)theta >> 5].sin - 1.0f) * shape->mData->mAlphaWaveParam3) + 1.0f;
-    ptcl->mPrmColorAlphaAnm = (u8)(alpha * (255.0f * flick));
+    sin = lbl_8052EBC0[(u16)theta >> 5].sin;
+    alpha *= 255.0f * (0.5f * ((sin - 1.0f) * shape->mData->mAlphaWaveParam3) + 1.0f);
+    ptcl->mPrmColorAlphaAnm = (u8)alpha;
 }
 #pragma gecko_float_typecasts reset
 void fn_800ECA1C(JPAExtraShape* self); // JPAExtraShape::init

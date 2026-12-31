@@ -973,6 +973,10 @@ void fn_800DE6DC(J3DTevBlock2* __restrict block, u32 idx, const J3DTevSwapModeIn
     stage->mTevSwapModeInfo = (stage->mTevSwapModeInfo & ~3) | info->mRasSel;
 }
 
+void fn_800DE74C(J3DTevBlock2* block, u32 idx, const J3DTevSwapModeTable* table) {
+    block->mTevSwapModeTable[idx].mIdx = table->mIdx;
+}
+
 void fn_800DE82C(void) {
 
 }

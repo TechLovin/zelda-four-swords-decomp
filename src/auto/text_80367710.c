@@ -81,3 +81,20 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80367710(UnkActor_80367710* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if (self->mFrameTimer != 0) {
+        self->mFrameTimer--;
+    }
+    if (self->mFrameTimer == 0) {
+        self->mFrameTimer = 1;
+        self->mFrame++;
+        if (self->mFrame >= 6) {
+            self->mFrame = 0;
+        }
+    }
+    fn_801F06F0(self, lbl_80474C20, self->unk_0x264 + self->mFrame, lbl_80542C08, lbl_80542C08, &params, 7);
+}

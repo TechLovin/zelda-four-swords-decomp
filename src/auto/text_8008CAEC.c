@@ -92,7 +92,7 @@ extern u8 lbl_8053A920;         /* JUTGamePad::mListInitialized */
 extern u8 lbl_8053A924[4];      /* JUTGamePad::mPadAssign */
 extern u32 lbl_8053A92C;        /* JUTGamePad::sAnalogMode */
 
-extern s32 lbl_80499480[4]; /* channel_mask */
+extern u32 lbl_80499480[4]; /* channel_mask */
 extern u32 lbl_8053A928;    /* JUTGamePad::sSuppressPadReset */
 
 typedef void (*LongPressCallback)(s32 port, struct JUTGamePadLongPress* longPress, void* arg);

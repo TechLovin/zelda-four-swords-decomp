@@ -2850,10 +2850,7 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    u32 alpha = self->mColorAlpha;
-    u32 rgba = 0xFFFFFF00;
-    rgba |= alpha;
-    JUTColor color(rgba);
+    JUTColor color(packColor(0xFF, 0xFF, 0xFF, self->mColorAlpha));
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
     GXPosition3f32(x, y, z);
@@ -3374,6 +3371,46 @@ extern "C" void fn_800A45E4(J2DWindowEx* self, const J3DAnmVtxColorKey* anm) {
         self->mAnmVtxColor = 0;
     }
 }
+
+#pragma cplusplus on
+extern "C" const J2DAnmTransform* fn_800A46C4(J2DWindowEx* self, const J2DAnmTransform* transform) {
+    if (self->unk_0x174 != 0 && self->mAnmVisibilityIndex != 0xFFFF) {
+        u8 visible;
+        fn_800B95C0((const J2DAnmVisibilityFull*)self->unk_0x174, self->mAnmVisibilityIndex, &visible);
+        if (visible) {
+            self->unk_0xB0 = true;
+        } else {
+            self->unk_0xB0 = false;
+        }
+    }
+    JUTColor* colors[4] = {
+        &self->mContentsColor[0],
+        &self->mContentsColor[1],
+        &self->mContentsColor[2],
+        &self->mContentsColor[3],
+    };
+    if (self->getAnmVtxColor() != 0) {
+        u32 tableNum = self->getAnmVtxColor()->getAnmTableNum(0);
+        for (u8 i = 0; i < 4; i++) {
+            if (self->mAnmVtxColorFlag & (1 << i)) {
+                for (u16 j = 0; j < tableNum; j++) {
+                    J3DAnmVtxColorIndexData* data = &self->getAnmVtxColor()->mVtxColorIndexData[0][j];
+                    u16* indices = &self->getAnmVtxColor()->mVtxColorIndexPointer[0][data->mOffset];
+                    for (u16 k = 0; k < data->mNum; k++) {
+                        if (self->mVtxColorIndex[i] == indices[k]) {
+                            self->getAnmVtxColor()->getColor(0, j, colors[i]);
+                            goto next;
+                        }
+                    }
+                }
+            }
+        next:;
+        }
+    }
+    return fn_80096E40(self, transform);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

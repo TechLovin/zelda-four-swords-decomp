@@ -453,6 +453,34 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
     mtx[2][2] = z;
 }
 
+void* fn_800844C4(u32 size, s32 alignment); /* operator new[] */
+
+s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize) {
+    self->mMaxSize = (maxSize + 0x1F) & ~0x1F;
+    self->mpDisplayList[0] = fn_800844C4(self->mMaxSize, 0x20);
+    self->mpDisplayList[1] = fn_800844C4(self->mMaxSize, 0x20);
+    self->mSize = 0;
+    return 0;
+}
+
+/* J3DDisplayListObj::newSingleDisplayList */
+s32 fn_800BC1FC(J3DDisplayListObj* self, u32 maxSize) {
+    self->mMaxSize = (maxSize + 0x1F) & ~0x1F;
+    self->mpDisplayList[0] = fn_800844C4(self->mMaxSize, 0x20);
+    self->mpDisplayList[1] = self->mpDisplayList[0];
+    self->mSize = 0;
+    return 0;
+}
+
+/* J3DDisplayListObj::J3DDisplayListObj */
+static inline J3DDisplayListObj* J3DDisplayListObj_ct(J3DDisplayListObj* self) {
+    self->mpDisplayList[0] = NULL;
+    self->mpDisplayList[1] = NULL;
+    self->mSize = 0;
+    self->mMaxSize = 0;
+    return self;
+}
+
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mMaxSize = (size + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = displayList;

@@ -1252,6 +1252,18 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
 }
 
 #pragma cplusplus on
+/* Cubic between two keys: (time, value, tangent) */
+inline f32 J3DHermiteInterpolation(f32 frame, const f32* time0, const f32* value0, const f32* tangent0,
+                                   const f32* time1, const f32* value1, const f32* tangent1) {
+    f32 elapsed = frame - *time0;
+    f32 t = elapsed / (*time1 - *time0);
+    f32 t2 = t * t;
+    f32 t2MinusT = t2 - t;
+
+    return *value0 + ((t + t) * t2MinusT - t2) * (*value0 - *value1) -
+           elapsed * (t * *tangent0 - (*tangent0 + *tangent0 * t2MinusT + *tangent1 * t2MinusT));
+}
+
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
     self->calcTransform(self->mFrame, index, info);
 }
@@ -1266,9 +1278,8 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
     }
     if (table->mType == 0) {
         count = table->mMaxFrame;
-        index = (count - 1) * 3;
-        if (data[index] <= frame) {
-            return data[index + 1];
+        if (data[(count - 1) * 3] <= frame) {
+            return data[(count - 1) * 3 + 1];
         }
         while (count > 1) {
             half = count >> 1;
@@ -1283,9 +1294,8 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
         return J3DHermiteInterpolation(frame, data[0], data[1], data[2], data[3], data[4], data[5]);
     } else {
         count = table->mMaxFrame;
-        index = (count - 1) * 4;
-        if (data[index] <= frame) {
-            return data[index + 1];
+        if (data[(count - 1) * 4] <= frame) {
+            return data[(count - 1) * 4 + 1];
         }
         while (count > 1) {
             half = count >> 1;

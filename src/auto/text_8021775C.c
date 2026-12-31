@@ -10,10 +10,23 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+#pragma pack(push, 4)
+typedef struct {
+    __vec2x32float__ xy;
+    f32 z;
+} PSVec3f;
+#pragma pack(pop)
+
 typedef struct {
     /* 0x000 */ u8 unk_0x000[0x600];
-    /* 0x600 */ Vec3f unk_0x600;
-    /* 0x60C */ Vec3f unk_0x60C;
+    /* 0x600 */ union {
+        Vec3f unk_0x600;
+        PSVec3f ps_0x600;
+    };
+    /* 0x60C */ union {
+        Vec3f unk_0x60C;
+        PSVec3f ps_0x60C;
+    };
 } UnkActor;
 
 typedef struct JPABaseEmitter JPABaseEmitter;

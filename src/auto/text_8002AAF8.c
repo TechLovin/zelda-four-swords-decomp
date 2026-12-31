@@ -20,7 +20,10 @@ typedef struct JASOscillator {
 /* A JASMemPool */
 typedef struct GlobalObject GlobalObject;
 
-typedef s32 (*JASDSPChannelCallback)(s32 type, JASDSPChannel* channel, void* data);
+/* JAudio2's JASDsp::TChannel */
+typedef struct JASDspTChannel JASDspTChannel;
+
+typedef s32 (*JASDSPChannelCallback)(s32 type, JASDspTChannel* channel, void* data);
 
 extern GlobalObject lbl_804B21CC;
 
@@ -28,14 +31,16 @@ extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
 extern void fn_80028AD8(GlobalObject* pool, void* ptr, u32 size);                               // JASGenericMemPool::free
+extern void fn_8002C588(JASDSPChannel* channel);                                                // JASDSPChannel::free
 extern void fn_8002C598(JASDSPChannel* channel);                                                // JASDSPChannel::play
 extern void fn_8002C5A8(JASDSPChannel* channel);                                                // JASDSPChannel::drop
 extern JASDSPChannel* fn_8002C6B4(u8 priority, JASDSPChannelCallback callback, void* data);     // JASDSPChannel::alloc
+extern JASDSPChannel* fn_8002C790(u8 priority, JASDSPChannelCallback callback, void* data);     // JASDSPChannel::allocForce
 extern void fn_8002C874(JASDSPChannel* channel, u8 priority);                                   // JASDSPChannel::setPriority
 extern void fn_8002D7BC(JASOscillator* osc, const void* data);                                  // JASOscillator::initStart
 extern void fn_8002D8D4(JASOscillator* osc);                                                    // JASOscillator::release
 
-s32 fn_8002B18C(s32 type, JASDSPChannel* dspChannel, void* data);
+s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data);
 
 #pragma cplusplus on
 class JASCriticalSection {
@@ -50,7 +55,7 @@ private:
 /* JAudio2's JASChannel */
 class JASChannel {
 public:
-    typedef void (*Callback)(u32 type, JASChannel* channel, JASDSPChannel* dspChannel, void* data);
+    typedef void (*Callback)(u32 type, JASChannel* channel, JASDspTChannel* dspChannel, void* data);
 
     ~JASChannel() {
         if (mDspChannel) {
@@ -76,8 +81,15 @@ public:
     /* 0x05C */ u8 unk_0x5C[0x8C - 0x5C];
     /* 0x08C */ u16 mMixConfig[6];
     /* 0x098 */ u16 mPriority;
-    /* 0x09A */ u8 unk_0x9A[0x10C - 0x9A];
+    /* 0x09A */ u8 unk_0x9A[0xCC - 0x9A];
+    /* 0x0CC */ f32 mKeySweep;
+    /* 0x0D0 */ f32 mKeySweepTarget;
+    /* 0x0D4 */ u32 mKeySweepCount;
+    /* 0x0D8 */ u8 unk_0xD8[0x10C - 0xD8];
 }; // size 0x10C
+
+extern "C" s32 fn_8002B26C(JASChannel* self, JASDspTChannel* dspChannel); // JASChannel::initialUpdateDSPChannel
+extern "C" s32 fn_8002B6D4(JASChannel* self, JASDspTChannel* dspChannel); // JASChannel::updateDSPChannel
 #pragma cplusplus reset
 
 #pragma cplusplus on

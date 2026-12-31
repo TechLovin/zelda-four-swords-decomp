@@ -1041,6 +1041,10 @@ void fn_800DEA88(void) {
 
 }
 
+J3DTevStage* fn_800DEC3C(J3DTevBlockPatched* block, u32 idx) {
+    return &block->mTevStage[idx];
+}
+
 u32 fn_800DEE00(void) {
     return 'TGBC';
 }

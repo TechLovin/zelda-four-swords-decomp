@@ -405,6 +405,25 @@ extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 a
     }
     return copy;
 }
+
+extern "C" void fn_8003E3FC(JAUSectionHeap* self, void* arg1) {
+    fn_8003BA9C(&self->mSeqDataMgr, arg1);
+    for (JSUPtrLink* link = self->mSectionList.mHead; link != 0; link = link->mNext) {
+        fn_8003BA9C(&((JAUSection*)link->mObject)->mSeqDataMgr, arg1);
+    }
+}
+
+extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
+    JKRHeap* heap = fn_80084BAC(fn_80083A3C(lbl_8053A2C0), lbl_8053A2C0, true);
+    TPushCurrentHeap push(heap);
+    s32 freeSize = fn_80083A3C(heap);
+    JAUSectionHeap* sectionHeap = (JAUSectionHeap*)fn_80084370(sizeof(JAUSectionHeap));
+    if (sectionHeap != 0) {
+        sectionHeap = fn_8003E4F8(sectionHeap, heap, setInstance, freeSize);
+    }
+    return sectionHeap;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

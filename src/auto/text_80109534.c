@@ -51,3 +51,48 @@ static inline void UnkLimt_set(UnkLimt_80109534* limt, s32 arg1, s32 arg2, f32 a
     limt->unk_0x254 = arg3;
     limt->unk_0x24C = arg1;
 }
+
+void fn_80109534(UnkActor_80109534* self) {
+    UnkLimt_80109534* limt;
+    s32 state;
+
+    if (self->unk_0x310 < 0) {
+        self->unk_0x310 = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &self->mPos, 0, -1, -1);
+        if (self->unk_0x310 < 0) {
+            return;
+        }
+    }
+    limt = fn_801F666C(fn_801F856C(), self->unk_0x310);
+    if (limt == NULL) {
+        self->unk_0x310 = -1;
+        return;
+    }
+    if (self->unk_0x2F8 != 0 || self->unk_0x328 == 12) {
+        limt->unk_0x11D = 1;
+    } else {
+        limt->unk_0x11D = 0;
+    }
+    switch (self->unk_0x328) {
+        case 12:
+            if (self->unk_0x358 < 8) {
+                UnkLimt_set(limt, self->unk_0x108 + 2, self->unk_0x198, lbl_8053C3FC);
+            } else if (self->unk_0x358 < 12) {
+                UnkLimt_set(limt, self->unk_0x108, self->unk_0x198, lbl_8053C3FC);
+            } else {
+                limt->unk_0x11D = 0;
+            }
+            break;
+        default:
+            state = self->unk_0x108;
+            if (state != 0) {
+                if (state == 4) {
+                    UnkLimt_set(limt, state, self->unk_0x198, lbl_8053C3FC);
+                } else if (self->unk_0x30C < 45 && self->unk_0x2F8 != 0) {
+                    UnkLimt_set(limt, state + 2, self->unk_0x198, lbl_8053C3FC);
+                } else {
+                    UnkLimt_set(limt, state, self->unk_0x198, lbl_8053C3FC);
+                }
+            }
+            break;
+    }
+}

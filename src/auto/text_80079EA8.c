@@ -160,6 +160,16 @@ inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     return compression;
 }
 
+JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRAramArchive* fn_80079EFC(JKRAramArchive* self) {
     fn_8007BC30(self);
     self->vtbl = lbl_80498BB0;

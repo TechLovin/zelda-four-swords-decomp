@@ -131,32 +131,39 @@ static inline u8 UnkRect_intersectsEdges(const UnkRect* a, f32 left, f32 top, f3
 /* does the rect touch the player standing at pos? */
 static inline u8 UnkRect_touchesPlayer(const UnkRect* a, const Vec3f* pos) {
     UnkRect rect;
-    UnkRect other;
     f32 left;
     f32 bottom;
     f32 right;
     f32 top;
+    f32 z;
+    f32 playerRight;
+    f32 playerLeft;
+    f32 playerBottom;
+    f32 playerTop;
     u8 result;
 
-    UnkRect_set(&other, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z, lbl_8053F7E8 + pos->x,
-                lbl_8053F7E8 + pos->y - pos->z);
+    z = pos->z;
+    playerLeft = lbl_8053F7F0 + pos->x;
+    playerTop = lbl_8053F7EC + pos->y - z;
+    playerRight = lbl_8053F7E8 + pos->x;
+    playerBottom = lbl_8053F7E8 + pos->y - z;
     UnkRect_copy(&rect, a);
     left = rect.left;
     top = rect.top;
     right = rect.right;
     bottom = rect.bottom;
 
-    if (left <= other.left) {
-        left = other.left;
+    if (left <= playerLeft) {
+        left = playerLeft;
     }
-    if (top <= other.top) {
-        top = other.top;
+    if (top <= playerTop) {
+        top = playerTop;
     }
-    if (right >= other.right) {
-        right = other.right;
+    if (right >= playerRight) {
+        right = playerRight;
     }
-    if (bottom >= other.bottom) {
-        bottom = other.bottom;
+    if (bottom >= playerBottom) {
+        bottom = playerBottom;
     }
     result = FALSE;
     if (right >= left && bottom >= top) {

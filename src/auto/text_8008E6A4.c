@@ -30,6 +30,12 @@ typedef struct GlobalObject {
 } GlobalObject;
 
 
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
 /* INF1 block of a BFN font resource */
 typedef struct ResFontInf1 {
     /* 0x00 */ u32 magic;
@@ -515,7 +521,21 @@ void fn_8009304C(JUTXfb* self) {
 JUTXfb* fn_80093060(void* heap, s32 bufferNum) {
     if (lbl_8053A998 == NULL) {
         JUTXfb* xfb = fn_80084370(sizeof(JUTXfb));
-        lbl_8053A998 = JUTXfb_construct(xfb, heap, bufferNum);
+
+        if (xfb != NULL) {
+            const GXRenderModeObj* mode;
+            u16 efbHeight;
+            u16 width;
+
+            xfb->mBufferNum = bufferNum;
+            JUTXfb_clearIndex(xfb);
+            xfb->mSDrawingFlag = 99;
+            mode = lbl_8053A980->mRenderObj;
+            efbHeight = mode->efbHeight;
+            width = mode->fbWidth;
+            fn_80093198(xfb, width, fn_8005C7E0(efbHeight, fn_8005C870(efbHeight, mode->xfbHeight)), heap, bufferNum);
+        }
+        lbl_8053A998 = xfb;
     }
     return lbl_8053A998;
 }

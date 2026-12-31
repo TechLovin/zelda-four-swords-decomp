@@ -459,6 +459,10 @@ extern s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* f
 extern s32 fn_80057D78(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback); // CARDReadAsync
 extern void fn_80057F04(s32 chan, s32 result);                // WriteCallback
 extern s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback); // CARDMountAsync
+extern s32 fn_800551C4(CARDControl* card);                    // VerifyID
+extern s32 fn_80055448(CARDControl* card, s32* outCurrent);   // VerifyDir
+extern s32 fn_80055688(CARDControl* card, s32* outCurrent);   // VerifyFAT
+extern s32 fn_80055998(s32 chan, s32* xferBytes, CARDCallback callback); // CARDCheckExAsync
 extern s32 fn_80056BB8(s32 chan, u16 encode, CARDCallback callback); // __CARDFormatRegionAsync
 extern void* fn_80072384(s32 chan, void* callback);           // EXISetExiCallback
 extern BOOL fn_80072574(s32 chan);                            // EXIProbe
@@ -890,6 +894,28 @@ void fn_80046ABC(Mtx m, char axis, f32 rad) {
     fn_80046B2C(m, axis, sinA, cosA);
 }
 
+BOOL fn_8004809C(OSAlarm* alarm) {
+    if (alarm == &lbl_804B58A0) {
+        return TRUE;
+    }
+
+    if (alarm == &AlarmForTimeout_804B5878) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+void __DVDFSInit(void) {
+    BootInfo_8053A4E8 = (OSBootInfo*)OSPhysicalToCached(0);
+    FstStart_8053A4EC = (FSTEntry*)BootInfo_8053A4E8->FSTLocation;
+
+    if (FstStart_8053A4EC) {
+        MaxEntryNum_8053A4F4 = FstStart_8053A4EC[0].nextEntryOrLength;
+        FstStringStart_8053A4F0 = (char*)&FstStart_8053A4EC[MaxEntryNum_8053A4F4];
+    }
+}
+
 BOOL fn_80048400(s32 entrynum, DVDFileInfo* fileInfo) {
     if (entrynum < 0 || entrynum >= MaxEntryNum_8053A4F4 || entryIsDir(entrynum)) {
         return FALSE;
@@ -1087,6 +1113,22 @@ u32 fn_80048CA8(u32 error) {
         } else {
             return 3;
         }
+    }
+}
+
+void fn_80048FF0(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234568);
+        DVDReset();
+        cbForStateError(0);
+        return;
+    }
+
+    if (intType & 1) {
+        fn_800490F0();
+    } else {
+        fn_80047C84(fn_80049058);
     }
 }
 

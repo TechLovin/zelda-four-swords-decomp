@@ -67,3 +67,34 @@ void fn_80215ECC(UnkStruct_80215ECC* self);
 void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, void* params);
 void fn_801EBC84(UnkActor_801EBC84* self);
 }
+
+void fn_801EBC84(UnkActor_801EBC84* self) {
+    s32 index;
+
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, NULL, 0, lbl_80469CC8, 0, 0);
+    }
+
+    index = self->unk_0x280 + 0x319;
+    if (self->mLayer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80469CD8);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053F6B8, lbl_8053F6B8, NULL);
+    }
+
+    fn_801ED828(&self->unk_0x2B6);
+
+    switch (self->mState) {
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+        fn_80215ECC(&self->unk_0x2B8);
+        break;
+    }
+}

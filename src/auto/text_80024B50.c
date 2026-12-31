@@ -274,7 +274,7 @@ extern "C" JAISeq* fn_800251B4(JAISeqMgr* self) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
+#pragma dont_inline on
 JAISeqMgr* fn_800252D4(JAISeqMgr* self, s16 flag) {
     if (self != NULL) {
         self->vtbl = lbl_804917C0;
@@ -293,4 +293,4 @@ JAISeqMgr* fn_800252D4(JAISeqMgr* self, s16 flag) {
     }
     return self;
 }
-
+#pragma dont_inline reset

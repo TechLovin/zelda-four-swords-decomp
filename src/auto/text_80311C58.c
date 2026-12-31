@@ -25,3 +25,7 @@ extern const f32 lbl_805417C4;
 void fn_801F06F0(UnkActor_80311C58* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
 
+void fn_80311C58(UnkActor_80311C58* self) {
+    fn_801F06F0(self, lbl_80471488, 0x386, lbl_805417C4, lbl_805417C4, NULL, 0);
+    fn_803075AC(self->unk_0x198, self->unk_0x4, &self->mPos, 0x386, 0, 2, -1, 0, 0, 0);
+}

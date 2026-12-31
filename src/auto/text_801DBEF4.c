@@ -39,3 +39,24 @@ UnkList_801DAEAC* fn_801DAC6C(void);
 void fn_801DAEAC(UnkList_801DAEAC* self, s32 value);
 void fn_801EE434(void* arg0);
 
+UnkClass_801DBEF4* fn_801DBEF4(UnkClass_801DBEF4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A4EE8;
+        fn_801EE434(self->unk_0x2E4);
+        self->unk_0x2E4 = NULL;
+        if (self->unk_0x16C == -1) {
+            fn_801DAEAC(fn_801DAC6C(), self->unk_0x198);
+        }
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

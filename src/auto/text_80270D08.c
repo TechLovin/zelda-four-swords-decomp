@@ -6,3 +6,12 @@ typedef struct UnkActor {
     /* 0x464 */ s32 unk_0x464; /* countdown timer */
     /* 0x468 */ s32 unk_0x468; /* countdown timer */
 } UnkActor;
+
+void fn_80270D08(UnkActor* self) {
+    if (self->unk_0x464 > 0) {
+        self->unk_0x464--;
+    }
+    if (self->unk_0x468 > 0) {
+        self->unk_0x468--;
+    }
+}

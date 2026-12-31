@@ -14,3 +14,8 @@ typedef struct UnkStruct_803F1C18 {
 
 void fn_8043670C(void* self, u8 arg1);
 
+void fn_803F1C18(UnkStruct_803F1C18* self) {
+    fn_8043670C(self->unk_0x58, 1);
+    self->unk_0x1C8 = self->unk_0x1C4;
+    self->unk_0x1C4 = 12;
+}

@@ -26,3 +26,10 @@ public:
 extern "C" void* fn_802D6A9C(void);
 extern "C" u8 fn_802D7E04(void* self, int index);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_801F471C(UnkActor* self) {
+    int index = self->unkVirtual_0x3C();
+    return fn_802D7E04(fn_802D6A9C(), index);
+}
+#pragma cplusplus reset

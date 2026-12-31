@@ -793,7 +793,6 @@ extern void (*lbl_8053A8B4)(void* heap, u32 size, int alignment); /* mErrorHandl
 void* fn_80084FD0(JKRSolidHeap* self, u32 size, int alignment);
 void fn_800850A0(JKRSolidHeap* self, void* ptr);
 
-void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
 s32 fn_800839E4(JKRHeap* heap, void* ptr, u32 size);                                /* JKRHeap::resize */
 s32 fn_80083AD0(JKRHeap* heap, int alignment);                                      /* JKRHeap::getMaxAllocatableSize */
 

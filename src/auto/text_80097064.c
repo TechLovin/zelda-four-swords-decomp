@@ -238,7 +238,14 @@ extern void* lbl_80499B10[];
 extern void* lbl_80499B5C[]; /* J3DAnmBase vtable */
 extern void* lbl_8049A338[]; /* J3DAnmColor vtable */
 
+extern const J3DTevStageInfo lbl_80463250;    /* j3dDefaultTevStageInfo */
+extern const J3DTevSwapModeInfo lbl_8053BB10; /* j3dDefaultTevSwapMode */
+
 void dtor_80084580(void* ptr);
+void fn_800845A4(void* ptr); /* operator delete[] */
+void fn_800A66B8(J3DTevStage* self, const J3DTevStageInfo* info);
+void* fn_800A63F4(const void* base, u32 offset);
+void* fn_800A64CC(const void* base, u32 offset);
 void* fn_800A6484(const void* base, u32 offset);
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);

@@ -48,13 +48,13 @@ u8 fn_80204D44(SlotActor* actor);
 
 extern "C" void fn_802048F4(SlotActorManager* self) {
     UnkScene* scene = fn_802D6A9C();
+    SlotActor* actor;
     s32 i;
     s32 j;
 
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 2; j++) {
-            SlotActor* actor = self->mSlots[i][j];
-
+            actor = self->mSlots[i][j];
             if (actor != NULL && actor->unk_0x11C && actor->mLayer == 0) {
                 if (!scene->unk_0xCC.isInside(actor->mPos) && !fn_80204D44(actor)) {
                     actor->unk_0x11C = false;

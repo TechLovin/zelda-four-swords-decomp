@@ -57,15 +57,15 @@ static inline UnkEntry_8050EC80* getCurrentEntry(void) {
 }
 
 static inline s32 getValue(void) {
-    return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x18;
+    return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].mValue;
 }
 
 static inline void setValue(s32 value) {
-    getCurrentEntry()->unk_0x18 = value;
+    getCurrentEntry()->mValue = value;
 }
 
 static inline void addValue(s32 amount) {
-    getCurrentEntry()->unk_0x18 += amount;
+    getCurrentEntry()->mValue += amount;
     if (getValue() < 0) {
         setValue(0);
     }

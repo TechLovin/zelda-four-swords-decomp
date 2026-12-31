@@ -7,14 +7,15 @@ typedef struct UnkList {
     /* 0x8 */ s32 mEntries[1]; /* real capacity unknown */
 } UnkList;
 
-static inline void removeEntry(s32* entry, s32* count, s32 value) {
-    s32 i;
+static inline void removeEntry(UnkList* self, s32 value) {
+    s32* entry = self->mEntries;
     u8 found = FALSE;
+    s32 i;
 
-    if (*count <= 0) {
+    if (self->mCount <= 0) {
         return;
     }
-    for (i = 0; i < *count; i++, entry++) {
+    for (i = 0; i < self->mCount; i++, entry++) {
         if (!found) {
             if (value == *entry) {
                 found = TRUE;
@@ -24,30 +25,13 @@ static inline void removeEntry(s32* entry, s32* count, s32 value) {
         }
     }
     if (found) {
-        (*count)--;
+        self->mCount--;
     }
 }
 
 void fn_8021F1F0(UnkList* self, s32 value) {
     if (self->mCount > 0) {
-        s32 i;
-        u8 found = FALSE;
-        s32* entry = self->mEntries;
-
-        if (self->mCount > 0) {
-            for (i = 0; i < self->mCount; i++, entry++) {
-                if (!found) {
-                    if (value == *entry) {
-                        found = TRUE;
-                    }
-                } else {
-                    entry[-1] = *entry;
-                }
-            }
-            if (found) {
-                self->mCount--;
-            }
-        }
+        removeEntry(self, value);
     }
 }
 

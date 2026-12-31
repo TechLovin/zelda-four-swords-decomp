@@ -374,6 +374,15 @@ void fn_8042E388(void);                                    // VideoDecodeThreadC
 void fn_8042E3AC(void);                                    // ReadThreadCancel
 
 /* Has the thread finished? */
+void fn_804283D4(void) {
+    fn_80428978();
+    fn_80429400();
+    fn_80429748();
+    if (lbl_8053AEAC != NULL) {
+        fn_804283B0(lbl_8053AEAC);
+    }
+}
+
 BOOL fn_80428448(void) {
     fn_80428858(&lbl_8052BEC0);
     fn_80428810(&lbl_8052BECC);
@@ -823,6 +832,46 @@ BOOL fn_8042ADDC(MovieOpenThread* self, s32 priority) {
     fn_80042EBC(&self->mReadedBufferQueue2, self->mReadedBufferMessage2, 10);
     self->mThreadCreated = TRUE;
     return TRUE;
+}
+
+void* fn_8042AE74(MovieOpenThread* self, void* param) {
+    THPReadBuffer* readBuffer;
+    s32 readFrame;
+    s32 offset;
+    s32 readSize;
+    s32 result;
+    u32 frame;
+
+    readFrame = 0;
+    offset = lbl_8052AAD0.mInitOffset;
+    readSize = lbl_8052AAD0.mInitReadSize;
+
+    while (TRUE) {
+        readBuffer = fn_8042E734();
+        result = fn_80048874(&lbl_8052AAD0, readBuffer->mPtr, readSize, offset, 2);
+        if (result != readSize) {
+            if (result == -1) {
+                lbl_8052AAD0.mDvdError = -1;
+            }
+            if (readFrame == 0) {
+                fn_80428C38(FALSE);
+            }
+            fn_80045FCC(&self->mThread);
+        }
+        readBuffer->mFrameNumber = readFrame;
+        fn_8042E70C(readBuffer);
+        offset += readSize;
+        readSize = fn_8042AF54((s32**)readBuffer);
+        frame = (readFrame + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+        if (frame == lbl_8052AAD0.mNumFrames - 1) {
+            if (lbl_8052AAD0.mPlayFlag & 1) {
+                offset = lbl_8052AAD0.mMovieDataOffset;
+            } else {
+                fn_80045FCC(&self->mThread);
+            }
+        }
+        readFrame++;
+    }
 }
 
 s32 fn_8042AF54(s32** arg0) {

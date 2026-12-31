@@ -161,3 +161,7 @@ void fn_800BFDD8(void) {
 
 }
 
+void fn_800BFDEC(void) {
+
+}
+

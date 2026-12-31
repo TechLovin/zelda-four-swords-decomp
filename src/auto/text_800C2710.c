@@ -5002,6 +5002,19 @@ void fn_800D9918(J3DTevBlock4* self) {
     }
 }
 
+void fn_800D99C0(J3DTevBlock4* self) {
+    u8 stageNum = self->mTevStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i += 2) {
+        u32 next;
+
+        loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
+        next = i + 1;
+        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
+    }
+}
+
 void fn_800D9AAC(J3DTevBlockPatched* self) {
     u32 i;
 

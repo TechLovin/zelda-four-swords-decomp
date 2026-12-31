@@ -192,6 +192,41 @@ SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId); /
 void fn_8007C6F4(JKRArcName* self, const char* name);                         // JKRArchive::CArcName::store
 SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource);                  // JKRArchive::findPtrResource
 
+/* JKRArchive's virtual functions, for calls through the vtable. */
+#pragma cplusplus on
+class JKRFileLoader {
+public:
+    /* 0x08 */ virtual ~JKRFileLoader();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual u8 becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* path);
+    /* 0x1C */ virtual u32 readResource(void* buffer, u32 size, const char* path);
+    /* 0x20 */ virtual u32 readResource(void* buffer, u32 size, u32 type, const char* path);
+    /* 0x24 */ virtual void removeResourceAll();
+    /* 0x28 */ virtual u8 removeResource(void* resource);
+    /* 0x2C */ virtual u8 detachResource(void* resource);
+    /* 0x30 */ virtual u32 getResSize(const void* resource) const;
+};
+#pragma cplusplus reset
+
+typedef struct JKRArcFinder {
+    /* 0x00 */ u8 unk_0x0[0x10];
+    /* 0x10 */ u8 mIsAvailable;
+    /* 0x11 */ u8 mIsDir;
+    /* 0x14 */ JKRArchive* mArchive;
+    /* 0x18 */ s32 mStartIndex;
+    /* 0x1C */ s32 mEndIndex;
+    /* 0x20 */ s32 mNextIndex;
+} JKRArcFinder; // size 0x24
+
+extern u8 lbl_80498CB0[];        // JKRMemArchive's vtable
+extern JSUPtrList lbl_8052E844;  // JKRFileLoader::sVolumeList
+
+u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link);                                             // JSUPtrList::prepend
+u8 fn_8007D4B8(JKRArchive* self, s32 entryNum);                                                 // JKRMemArchive::open
+JKRArcFinder* fn_80082F8C(JKRArcFinder* self, JKRArchive* archive, s32 startIndex, s32 numEntries); // JKRArcFinder's constructor
+
 typedef struct JKRThread {
     /* 0x00 */ JKRDisposer mDisposer;
     /* 0x18 */ u8 unk_0x18[0x14];

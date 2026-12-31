@@ -389,7 +389,41 @@ void fn_8005D974(GXTexObj* obj, s32 minFilter, s32 magFilter, f32 minLod, f32 ma
 void fn_800E5C10(JFWDisplay* self, GXColor color); /* JFWDisplay::clearEfb */
 
 extern u8 lbl_8049BEA0[];   /* JFWDisplay vtable */
-extern void* lbl_8053A980;  /* JUTVideo::sManager */
+extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+extern s32 lbl_8053A988;       /* JUTVideo::sVideoInterval */
+
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+
+void fn_8004061C(OSAlarm* alarm); /* OSCancelAlarm */
+void fn_8005BBD4(void);           /* GXAbortFrame */
+void fn_8005BD44(void);           /* GXSetDrawDone */
+void fn_8005BDDC(void);           /* GXDrawDone */
+s64 fn_80067944(f64 value);       /* runtime f64 to s64 conversion */
+void fn_800E5C54(JFWDisplay* self, s32 x, s32 y, s32 width, s32 height, GXColor color); /* JFWDisplay::clearEfb */
+void fn_800E6314(OSAlarm* alarm, OSContext* context); /* JFWGXAbortAlarmHandler */
+void fn_800E633C(void);           /* diagnoseGpHang */
+
+static inline void createAlarm(JFWAlarm* self) {
+    BOOL level = OSDisableInterrupts();
+    OSCreateAlarm(&self->mAlarm);
+    fn_80086F58(&lbl_80539BA0, &self->mLink);
+    OSRestoreInterrupts(level);
+}
+
+static inline void cancelAlarm(JFWAlarm* self) {
+    BOOL level = OSDisableInterrupts();
+    fn_8004061C(&self->mAlarm);
+    fn_80087298(&lbl_80539BA0, &self->mLink);
+    OSRestoreInterrupts(level);
+}
+
+static inline void destroyLink(JSUPtrLink* link) {
+    if (link != NULL) {
+        fn_80086E44(link, 0);
+    }
+}
+
 void fn_8008ED94(void);
 void fn_80093108(void);
 void fn_800E5904(JFWDisplay* self, s32 count);          /* JFWDisplay::waitBlanking */

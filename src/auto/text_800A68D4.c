@@ -23,15 +23,7 @@ typedef struct J2DGXColorS10 {
     /* 0x0 */ s16 r, g, b, a;
 } J2DGXColorS10;
 
-struct J2DTevStage;
-struct J2DTevStageInfo;
-extern "C" J2DTevStage* fn_800A6650(J2DTevStage* self);                              /* J2DTevStage() */
-extern "C" J2DTevStage* fn_800B12A0(J2DTevStage* self, const J2DTevStageInfo* info); /* J2DTevStage(info) */
-
 typedef struct J2DTevStage {
-    J2DTevStage() { fn_800A6650(this); }
-    J2DTevStage(const J2DTevStageInfo& info) { fn_800B12A0(this, &info); }
-
     /* 0x0 */ u8 mData[8];
 } J2DTevStage;
 
@@ -963,7 +955,7 @@ extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     return 0xFF;
 }
 
-extern "C" void fn_800B1240(J2DTevStage* stage, J2DMaterialFactory* factory, s32 idx, s32 no) {
+extern "C" void fn_800B1240(J2DTevStage* stage, const J2DMaterialFactory* __restrict factory, s32 idx, s32 no) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevStageIdx[no] != 0xFFFF) {

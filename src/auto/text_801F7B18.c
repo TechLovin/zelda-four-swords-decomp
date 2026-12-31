@@ -37,6 +37,20 @@ extern "C" s32 fn_8023EF50(s32 index);
 extern "C" SlotTable* fn_80204638(void);
 extern "C" void fn_802048F4(SlotTable* self);
 
+/* stores the actor id of every player in the scene, -1 for the missing ones */
+static inline void updatePlayerIds(void) {
+    s32 i;
+    s32 id;
+
+    for (i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            id = fn_8023EF50(i);
+            fn_802D39B8(fn_802D6A9C(), i, id);
+        }
+    }
+}
+
 static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
@@ -72,24 +86,19 @@ static inline void UnkActorManager_deactivateActors(UnkActorManager* self) {
     }
 }
 
-void fn_801F7B18(void* arg) {
-    s32 player;
-    s32 playerId;
-    UnkActorManager* self = (UnkActorManager*)arg;
-    s32 i;
-    s32 count;
-
+extern "C" void fn_801F7B18(UnkActorManager* self) {
     fn_802D6A9C();
-    for (player = 0; player < 4; player++) {
-        fn_802D39B8(fn_802D6A9C(), player, -1);
-        if (fn_8023EBB8(player)) {
-            playerId = fn_8023EF50(player);
-            fn_802D39B8(fn_802D6A9C(), player, playerId);
+    for (s32 i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            s32 id = fn_8023EF50(i);
+
+            fn_802D39B8(fn_802D6A9C(), i, id);
         }
     }
 
-    count = self->mCount;
-    for (i = 0; i < count; i++) {
+    s32 count = self->mCount;
+    for (s32 i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mType != 'TZOK') {
             s32 id = self->mActors[i]->mId;
 

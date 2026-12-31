@@ -15,3 +15,20 @@ typedef struct UnkActor_80377F70 {
     /* 0x90 */ u32 mParams;
 } UnkActor_80377F70;
 
+void fn_80377F70(UnkActor_80377F70* self) {
+    u32 params = self->mParams;
+    f32 halfWidth = ((params & 0xFF) + 1) * 8;
+    f32 halfHeight = (((params >> 8) & 0xFF) + 1) * 8;
+
+    if ((params >> 16) & 1) {
+        self->mPosX += halfWidth;
+        self->mPosY += halfHeight;
+    } else {
+        self->mPosX = halfWidth + (f32)((s32)self->mPosX / 16 * 16);
+        self->mPosY = halfHeight + (f32)((s32)self->mPosY / 16 * 16);
+    }
+    self->mLeft = -halfWidth;
+    self->mTop = -halfHeight;
+    self->mRight = halfWidth;
+    self->mBottom = halfHeight;
+}

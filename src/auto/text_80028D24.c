@@ -212,6 +212,29 @@ extern "C" void fn_80028DA8(s32 index, const char* name) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80028E14(s32 index) {
+    if (index < 16) {
+        JASProbe* probe = lbl_8052E1A8[index];
+        if (probe != NULL) {
+            JASCriticalSection cs;
+            probe->mTime = (u32)OSGetTime() - probe->mStartTime;
+            probe->mTime = probe->mTime / (OS_TIMER_CLOCK / 59.94f);
+            if (probe->mMax < probe->mTime && probe->mCount > 100) {
+                probe->mMax = probe->mTime;
+            }
+            probe->mAverage = probe->mAverage * 0.96f + probe->mTime * 0.04f;
+            u32 slot = probe->mCount % 100;
+            probe->mSum -= probe->mHistory[slot];
+            probe->mHistory[slot] = probe->mTime;
+            probe->mSum += probe->mTime;
+            probe->mCount++;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

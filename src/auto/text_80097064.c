@@ -479,6 +479,7 @@ struct J2DScrnBlockHeader;
 struct J2DResReference;
 
 extern "C" {
+void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */
 s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
 void* fn_80084478(u32 size);                                           /* operator new[] */
@@ -725,12 +726,12 @@ extern "C" J2DPane* fn_8009D50C(J2DScreen* self, u64 tag) {
 extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* stream, u32 flags) {
     s32 position = stream->getPosition();
     stream->skip(4);
-    s32 end = stream->readS32();
+    s32 size = stream->readS32();
     stream->skip(4);
     s32 offset = stream->readS32();
-    stream->seekPos(position + offset, 0);
-    s32 size = end - offset;
-    char* buffer = (flags & 0x1F0000) ? (char*)fn_80084478(size) : (char*)fn_800844C4(size, -4);
+    fn_80086D7C(stream, position + offset, 0);
+    size -= offset;
+    void* buffer = (flags & 0x1F0000) ? fn_80084478(size) : fn_800844C4(size, -4);
     if (buffer != 0) {
         fn_80086AF8(stream, buffer, size);
     }

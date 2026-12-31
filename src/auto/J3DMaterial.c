@@ -1332,3 +1332,15 @@ s32 fn_800C20E8(void) {
     return 0xFFFF;
 }
 
+#pragma cplusplus on
+extern "C" int fn_800C2448(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+    if (self->mpCallBackPacket != NULL) {
+        fn_800BC468(self->mpCallBackPacket, packet->mpShapePacket);
+        return 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+

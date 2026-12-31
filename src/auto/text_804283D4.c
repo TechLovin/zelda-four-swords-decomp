@@ -108,8 +108,20 @@ typedef struct THPAudioInfo {
     /* 0xC */ u32 mSndNumTracks;
 } THPAudioInfo; // size 0x10
 
+typedef struct DVDCommandBlock {
+    /* 0x00 */ u8 unk_0x00[0x30];
+} DVDCommandBlock; // size 0x30
+
+typedef struct DVDFileInfo {
+    /* 0x00 */ DVDCommandBlock cb;
+    /* 0x30 */ u32 startAddr;
+    /* 0x34 */ u32 length;
+    /* 0x38 */ void* callback;
+} DVDFileInfo; // size 0x3C
+
 typedef struct THPPlayer {
-    /* 0x00 */ u8 unk_0x00[0x50];
+    /* 0x00 */ DVDFileInfo mFileInfo;
+    /* 0x3C */ u8 unk_0x3C[0x14];
     /* 0x50 */ u32 mNumFrames;
     /* 0x54 */ u8 unk_0x54[0x18];
     /* 0x6C */ THPFrameCompInfo mCompInfo;

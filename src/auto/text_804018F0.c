@@ -44,7 +44,8 @@ extern "C" BOOL fn_804018F0(mDoDvdThd_toMainRam_c* self) {
     } else {
         heap = lbl_8053ADF4;
     }
-    self->mData = fn_80080828(self->mEntryNumber, 0, 1, 0, heap, self->mMountDirection == 1 ? 1 : 2, 0, 0, 0);
+    self->mData = fn_80080828(self->mEntryNumber, 0, 1, 0, heap,
+                              self->mMountDirection == 1 ? ALLOC_DIRECTION_FORWARD : ALLOC_DIRECTION_BACKWARD, 0, 0, 0);
     if (self->mData != 0) {
         self->mDataSize = fn_80083A10(heap, self->mData);
     }

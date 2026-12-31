@@ -31,3 +31,23 @@ typedef struct UnkStruct_80313988 {
 extern const f32 lbl_80541810;
 extern const f32 lbl_80541878;
 extern const f32 lbl_8054187C;
+
+void fn_80313988(UnkStruct_80313988* self) {
+    self->unk_0x14 = lbl_80541878;
+    self->unk_0x44 = lbl_80541810;
+    self->unk_0x284 = lbl_8054187C;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = self->unk_0x90 & 3;
+    self->unk_0x238 = 0x78;
+    self->unk_0x23C = self->unk_0x90 >> 27;
+    self->unk_0x244 = -1;
+    self->unk_0x248 = -1;
+    self->unk_0x240 = 0;
+    self->unk_0x278 = -1;
+    self->unk_0x27C = 0;
+    self->unk_0x27D = 0;
+    self->unk_0x27E = 0;
+    self->unk_0x28C = 0;
+    self->unk_0x280 = 0xFF;
+    self->unk_0x282 = 0xFF;
+}

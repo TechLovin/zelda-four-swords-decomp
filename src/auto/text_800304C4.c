@@ -102,6 +102,7 @@ JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" BOOL fn_80030570(JASDrumSet* self, u32 key, s32 velocity, JASInstParam* param) {
     JASPerc* perc;

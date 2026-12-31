@@ -728,6 +728,23 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     self->unk_0x14 = NULL;
 }
 
+J3DAnmTransform* fn_800C4094(J3DAnmTransform* self, s16 frameMax, f32* scaleData, s16* rotData, f32* transData) {
+    self->base.vtable = lbl_8049AA08;
+    self->base.mAttribute = 0;
+    self->base.unk_0x5 = 0;
+    self->base.mFrameMax = frameMax;
+    self->base.mFrame = 0.0f;
+    self->base.vtable = lbl_8049A9F4;
+    self->mScaleData = scaleData;
+    self->mRotData = rotData;
+    self->mTransData = transData;
+    self->unk_0x18 = 0;
+    self->unk_0x1A = 0;
+    self->unk_0x1C = 0;
+    self->unk_0x1E = 0;
+    return self;
+}
+
 J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
     self->vtable = lbl_8049AA08;
     self->mAttribute = 0;
@@ -1611,6 +1628,10 @@ J3DAlphaComp* fn_800DD930(J3DPEBlockFull* block) {
 
 void fn_800DD938(J3DPEBlockFull* block, const J3DBlendInfo* blend) {
     *(u32*)&block->mBlend = *(const u32*)blend;
+}
+
+void fn_800DD944(void *arg0, s32 *arg1) {
+    M2C_FIELD(arg0, s32 *, 0x34) = (s32) *arg1;
 }
 
 J3DBlendInfo* fn_800DD950(J3DPEBlockFull* block) {

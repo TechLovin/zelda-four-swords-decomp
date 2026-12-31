@@ -84,3 +84,29 @@ static inline void setTargetState(UnkTarget_8035C940* target, s32 state) {
         target->unk_0x25C = (target->unk_0x254 - lbl_8054292C) / lbl_80542928;
     }
 }
+
+void fn_8035C940(UnkClass_8035E394* self) {
+    if (self->mEmitter1 != NULL) {
+        fn_8013CB44(self->mEmitter1, &self->mPos, -1, -1, 1);
+    }
+    if (self->mEmitter2 != NULL) {
+        fn_8013CB44(self->mEmitter2, &self->mPos, -1, -1, 1);
+    }
+    if (fn_8035C15C(self, 10) == TRUE) {
+        fn_8035C1C4(self, 10, lbl_80472730[self->mParams & 7]);
+    }
+    if (self->unk_0x234 == 0) {
+        self->mPos.z += lbl_80542910;
+        if (self->mPos.z >= lbl_80542914) {
+            if ((self->mParams & 7) == 0) {
+                UnkTarget_8035C940* target = fn_801F666C(fn_801F856C(), self->mTargetId);
+                if (target != NULL) {
+                    setTargetState(target, 5);
+                }
+            }
+            deleteEmitter(&self->mEmitter1);
+            deleteEmitter(&self->mEmitter2);
+            self->unk_0x11C = 0;
+        }
+    }
+}

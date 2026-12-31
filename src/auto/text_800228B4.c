@@ -321,13 +321,10 @@ extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
 #pragma cplusplus reset
 
 void fn_8002318C(JAISeMgr* self) {
-    JSUPtrLink* link;
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        for (link = self->mCategories[i].mSeList.mHead; link != NULL; link = link->mNext) {
-            fn_80025784(&((JAISe*)link->mObject)->mSound);
-        }
+        JAISeCategoryMgr_stop(&self->mCategories[i]);
     }
 }
 

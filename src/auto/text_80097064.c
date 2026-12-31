@@ -472,6 +472,44 @@ public:
     /* 0xD8 */ f32 mTranslateY;
 };
 
+struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ void* mList;
+    /* 0x08 */ JSUPtrLink* mPrev;
+    /* 0x0C */ JSUPtrLink* mNext;
+}; // size 0x10
+
+struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+}; // size 0xC
+
+/* JSUTree<J2DPane> with its inline accessors; the C code of this file uses the plain J2DPaneTree */
+struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
+    J2DPane* getObject() const { return (J2DPane*)mObject; }
+    JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }
+    JSUPaneTree* getEndChild() const { return 0; }
+    JSUPaneTree* getNextChild() const { return static_cast<JSUPaneTree*>(mNext); }
+}; // size 0x1C
+
+/* JSUTreeIterator<J2DPane> */
+class JSUPaneTreeIterator {
+public:
+    JSUPaneTreeIterator(JSUPaneTree* tree) : mTree(tree) {}
+
+    bool operator!=(const JSUPaneTree* other) const { return mTree != other; }
+    JSUPaneTreeIterator& operator++() {
+        mTree = mTree->getNextChild();
+        return *this;
+    }
+    J2DPane* operator->() const { return mTree->getObject(); }
+    J2DPane* getObject() const { return mTree->getObject(); }
+
+private:
+    /* 0x00 */ JSUPaneTree* mTree;
+};
+
 class J2DAnmTransform;
 
 /* The panes that are drawn into a box; rewriteAlpha, animationTransform and draw are the only slots known. */
@@ -1959,9 +1997,10 @@ extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArc
     if (archive == NULL) {
         return false;
     }
-    const void* resource = fn_800832A0(name, archive);
+    void* resource = fn_800832A0(name, archive);
     if (resource != NULL) {
-        JSUMemoryInputStream stream(resource, archive->getExpandedResSize(resource));
+        u32 size = archive->getExpandedResSize(resource);
+        JSUMemoryInputStream stream(resource, size);
         return fn_8009C7B0(self, stream.getStream(), flags, archive);
     }
     return false;

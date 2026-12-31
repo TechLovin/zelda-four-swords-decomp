@@ -41,6 +41,7 @@ struct UnkSound {
 };
 
 struct UnkGlobal {
+    UnkSoundInfo* getSoundInfo() const { return unk_0x40; }
     u32 getSoundFlags(UnkSoundID id) const { return unk_0x40->unkVirtual_0x50(id); }
 
     /* 0x00 */ u8 unk_0x0[0x40];
@@ -52,8 +53,9 @@ extern "C" UnkGlobal* lbl_8053AF80;
 
 #pragma cplusplus on
 extern "C" BOOL fn_804560D0(void* self, UnkSound** sound) {
-    UnkSound* s = *sound;
-    u32 flags = lbl_8053AF80->unk_0x40->unkVirtual_0x50(s->unk_0x18) & 0x8000;
-    return flags == 0;
+    if (lbl_8053AF80->getSoundFlags((*sound)->getID()) & 0x8000) {
+        return FALSE;
+    }
+    return TRUE;
 }
 #pragma cplusplus reset

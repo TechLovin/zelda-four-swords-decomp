@@ -618,6 +618,14 @@ typedef struct VIBss {
 
 volatile u16 __DSPRegs[32] : 0xCC005000;
 volatile u16 __VIRegs[59] : 0xCC002000;
+
+// OSFont.c: font encoding the video DTV status selects (1 = SJIS, 0 = ANSI)
+static inline u16 GetNtscFontEncode(void) {
+    if (__VIRegs[55] & 2) {
+        return 1;
+    }
+    return 0;
+}
 volatile u32 __DIRegs[16] : 0xCC006000;
 volatile u32 __AIRegs[8] : 0xCC006C00;
 
@@ -1729,6 +1737,8 @@ void OSReport(const char* msg, ...) {
 }
 
 u16 fn_800425E0(void) {
+    u16 encode;
+
     if (lbl_80539C18 <= 1) {
         return lbl_80539C18;
     }
@@ -1736,10 +1746,11 @@ u16 fn_800425E0(void) {
     switch (*(s32*)OSPhysicalToCached(0xCC)) {
     case 0: // VI_NTSC
         if (__VIRegs[55] & 2) {
-            lbl_80539C18 = 1;
+            encode = 1;
         } else {
-            lbl_80539C18 = 0;
+            encode = 0;
         }
+        lbl_80539C18 = encode;
         break;
     case 1: // VI_PAL
     case 2: // VI_MPAL

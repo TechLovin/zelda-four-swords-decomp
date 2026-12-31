@@ -1,5 +1,6 @@
 /* Functions from 0x80085968 to 0x8008CAA4, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 
 /* JSystem's JSupport. */
 typedef struct JSUPtrLink {

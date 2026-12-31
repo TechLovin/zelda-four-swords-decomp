@@ -242,7 +242,7 @@ void fn_8042855C(MovieOpenThread* self) {
 }
 
 /* Create the thread */
-BOOL fn_8042858C(MovieOpenThread* self, s32 priority) {
+u8 fn_8042858C(MovieOpenThread* self, s32 priority) {
     if (!fn_8004581C(&self->mThread, fn_8042E250, NULL, self->mStack + sizeof(self->mStack), sizeof(self->mStack),
                      priority, 1)) {
         return FALSE;

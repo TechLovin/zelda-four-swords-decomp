@@ -219,6 +219,21 @@ static inline JASTrack* JASTrack_construct(JASTrack* track) {
     return track;
 }
 
+extern "C" {
+extern u8 lbl_8049175C[];                    /* JAISeq's vtable */
+void fn_80025574(JAISound* self);            /* JAISound::JAISound */
+void* fn_80086E2C(void* self, void* object); /* JSUPtrLink::JSUPtrLink */
+}
+
+/* JAISeqInner::JAISeqInner */
+static inline void JAISeqInner_init(JAISeqInner& inner) {
+    fn_80036188(&inner.mTrack);
+    inner.mTempoMgr.init();
+    inner.mParams.init();
+    inner.mSeqData.mBase = 0;
+    inner.mSeqData.mOffset = 0;
+}
+
 /* JAISeq::releaseChildTracks_ (name inferred) */
 static inline void JAISeq_releaseChildTracks(JAISeq* self) {
     JASTrack* track;

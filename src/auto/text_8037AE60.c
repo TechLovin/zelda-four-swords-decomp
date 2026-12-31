@@ -15,3 +15,13 @@ extern void* lbl_8053AD70;
 s32 fn_8044F664(void);
 s32 fn_80453AF8(void);
 
+s32 fn_8037AE60(void) {
+    if (lbl_8053AD70 != NULL) {
+        if (lbl_8053AAF8->unk_0x7F) {
+            return fn_8044F664();
+        } else {
+            return fn_80453AF8();
+        }
+    }
+    return 9;
+}

@@ -314,6 +314,10 @@ void fn_800E6594(JPAEmitterWorkData* work) {
     fn_8005C3E4(25.0f * work->mGlobalPtclSclX, 5);
 }
 
+void fn_800E65D0(JPAEmitterWorkData* work) {
+    fn_8005C3A4(25.0f * work->mGlobalPtclSclX, 5);
+}
+
 void fn_800E660C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005C3E4(ptcl->mParticleScaleX * (25.0f * work->mGlobalPtclSclX), 5);
 }

@@ -62,6 +62,15 @@ public:
 
 class UnkHorseRaceScreen {
 public:
+    void reset() {
+        for (s32 i = 0; i < 4; i++) {
+            unk_0x38[i] = 0;
+            unk_0x3C[i] = 0;
+            unk_0x40[i] = 1;
+        }
+        unk_0x44 = 0;
+    }
+
     /* 0x00 */ void** mVtable;
     /* 0x04 */ J2DScreen* mScreen;
     /* 0x08 */ UnkPane* unk_0x08[4];
@@ -80,4 +89,41 @@ struct UnkStruct_80529DEC {
 
 extern "C" UnkStruct_80529DEC lbl_80529DEC;
 extern "C" UnkHorseRaceScreen* lbl_8053AEF8;
+#pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkHorseRaceScreen* fn_804461D0(UnkHorseRaceScreen* self) {
+    self->mVtable = lbl_804B1BB0;
+    lbl_8053AEF8 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490020, 0x1100000, lbl_80529DEC.mArchive);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x08[i] = new UnkPane();
+        fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_8048FC08[i][1]));
+
+        self->unk_0x18[i] = new UnkPane();
+        fn_80402F04(self->unk_0x18[i], self->mScreen->search(lbl_8048FC08[i][8]));
+
+        self->unk_0x28[i] = new UnkPane();
+        fn_80402F04(self->unk_0x28[i], self->mScreen->search(lbl_8048FC08[i][23]));
+    }
+
+    self->unk_0x38[0] = 0;
+    self->unk_0x3C[0] = 0;
+    self->unk_0x40[0] = 1;
+    self->unk_0x38[1] = 0;
+    self->unk_0x3C[1] = 0;
+    self->unk_0x40[1] = 1;
+    self->unk_0x38[2] = 0;
+    self->unk_0x3C[2] = 0;
+    self->unk_0x40[2] = 1;
+    self->unk_0x38[3] = 0;
+    self->unk_0x3C[3] = 0;
+    self->unk_0x40[3] = 1;
+    self->unk_0x44 = 0;
+    return self;
+}
 #pragma cplusplus reset

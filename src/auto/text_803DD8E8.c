@@ -16,12 +16,10 @@ extern const f32 lbl_8054360C;
 extern const f32 lbl_80543610;
 
 void fn_803DD8E8(UnkActor_803DD8E8* self) {
-    f32 max = lbl_80543610;
-
-    self->unk_0x78 += lbl_8054360C;
-    if (self->unk_0x78 >= max) {
-        self->unk_0x78 = max;
-        self->unk_0x7C = lbl_80543604;
+    self->unk_0x78 += 10.0f;
+    if (self->unk_0x78 >= 255.0f) {
+        self->unk_0x78 = 255.0f;
+        self->unk_0x7C = 0.0f;
         if (++self->unk_0x9A > 100) {
             self->mState = 7;
         }

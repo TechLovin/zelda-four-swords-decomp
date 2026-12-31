@@ -102,17 +102,14 @@ static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
 }
 
 void fn_802C1674(UnkStruct_802C1674* self) {
-    if (self->unk_0x240 != 4 || self->unk_0xC4 != 0) {
-        return;
-    } else if (self->unk_0x2AF == 0) {
+    if (self->unk_0x240 != 4 || self->unk_0xC4 != 0 || self->unk_0x2AF == 0) {
         return;
     }
 
     if (self->unk_0x2A8 != 0xFFFF) {
         Vec2f pos;
         Vec2f key;
-        u32 params = joinParams(getPlayerParam(self->unk_0x23C), self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8,
-                                self->mLayer);
+        u32 params = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
         u32 id = self->unk_0x238;
 
         key.x = self->unk_0x230;

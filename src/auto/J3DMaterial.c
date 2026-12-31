@@ -500,11 +500,16 @@ class J3DDrawBuffer {
 public:
     typedef void (J3DDrawBuffer::*DrawFunc)() const;
 
+    void calcZRatio() { mZRatio = (mZFar - mZNear) / (f32)mEntryTableSize; }
+
     /* 0x00 */ J3DPacket** mpBuffer;
     /* 0x04 */ u32 mEntryTableSize;
     /* 0x08 */ u32 mDrawMode;
     /* 0x0C */ u32 mSortMode;
-    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x10 */ f32 mZNear;
+    /* 0x14 */ f32 mZFar;
+    /* 0x18 */ f32 mZRatio;
+    /* 0x1C */ f32 (*mpZMtx)[4];
     /* 0x20 */ J3DPacket* mpCallBackPacket;
 };
 

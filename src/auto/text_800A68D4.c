@@ -25,3 +25,7 @@ void fn_800AE10C(void) {
 
 }
 
+void fn_800AE118(void) {
+
+}
+

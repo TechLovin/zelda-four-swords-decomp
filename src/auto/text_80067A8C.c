@@ -928,6 +928,19 @@ void fn_80075508(void) {
     SISetSamplingRate(SamplingRate_8053A790);
 }
 
+void fn_8007552C(s32 chan) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->ret != 0) {
+        return;
+    }
+    if (gba->input[0] != 0 || gba->input[1] != 4) {
+        gba->ret = 1;
+        return;
+    }
+    gba->status[0] = gba->input[2] & 0x3A;
+}
+
 s32 fn_80075624(s32 chan, u8* status, GBACallback callback) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
 

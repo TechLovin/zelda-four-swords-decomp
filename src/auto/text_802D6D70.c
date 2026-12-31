@@ -205,6 +205,15 @@ void fn_802D7970(void* self, s32 value) {
     }
 }
 
+void fn_802D79A4(UnkStruct_8053AAF8_04_0C* self, s32 index, f32 arg2, f32 arg3, f32 arg4) {
+    if (self->unk_0x1327C[index] == 0 && 0.0f == self->unk_0x1324C[index]) {
+        self->unk_0x1324C[index] = arg2;
+        self->unk_0x1325C[index] = arg3;
+        self->unk_0x1326C[index] = arg4;
+        self->unk_0x1327C[index] = 1;
+    }
+}
+
 u8 fn_802D7E04(void* self, s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x308[index];
 }

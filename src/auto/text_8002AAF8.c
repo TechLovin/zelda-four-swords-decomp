@@ -147,17 +147,24 @@ public:
     /* 0x008 */ JASDSPChannel* mDspChannel;
     /* 0x00C */ Callback mCallback;
     /* 0x010 */ void* mCallbackData;
-    /* 0x014 */ u8 unk_0x14[0x18 - 0x14];
+    /* 0x014 */ s32 unk_0x14;
     /* 0x018 */ void* mBankDisposeID;
     /* 0x01C */ JASOscillator mOscillators[2];
-    /* 0x05C */ u8 unk_0x5C[0x8C - 0x5C];
+    /* 0x05C */ JASLfo mVibrate;
+    /* 0x074 */ JASLfo mTremolo;
     /* 0x08C */ u16 mMixConfig[6];
     /* 0x098 */ u16 mPriority;
-    /* 0x09A */ u8 unk_0x9A[0xCC - 0x9A];
+    /* 0x09C */ JASChannelParams mParams;
+    /* 0x0B4 */ JASSoundParams mSoundParams;
+    /* 0x0C8 */ s16 mKey;
+    /* 0x0CA */ s16 mVelocity;
     /* 0x0CC */ f32 mKeySweep;
     /* 0x0D0 */ f32 mKeySweepTarget;
     /* 0x0D4 */ u32 mKeySweepCount;
-    /* 0x0D8 */ u8 unk_0xD8[0x10C - 0xD8];
+    /* 0x0D8 */ u32 mSkipSamples;
+    /* 0x0DC */ s32 mWaveType; // 0: wave, 2: oscillator
+    /* 0x0E0 */ JASWaveInfo mWaveInfo;
+    /* 0x108 */ u32 mWaveAddress; // the oscillator's number if mWaveType is 2
 }; // size 0x10C
 
 extern "C" s32 fn_8002B26C(JASChannel* self, JASDspTChannel* dspChannel); // JASChannel::initialUpdateDSPChannel

@@ -21,3 +21,7 @@ void fn_8005E988(void) {
 
 }
 
+void usr_put_initialize(void) {
+
+}
+

@@ -68,6 +68,16 @@ public:
 
 class UnkKokkoScreen {
 public:
+    void createPanes() {
+        for (s32 i = 0; i < 4; i++) {
+            unk_0x08[i] = new UnkPane();
+            fn_80402F04(unk_0x08[i], mScreen->search(lbl_80490410[i][0][6]));
+
+            unk_0x18[i] = new UnkPane();
+            fn_80402F04(unk_0x18[i], mScreen->search(lbl_80490410[i][1][6]));
+        }
+    }
+
     /* 0x00 */ void** mVtable;
     /* 0x04 */ J2DScreen* mScreen;
     /* 0x08 */ UnkPane* unk_0x08[4];
@@ -91,20 +101,13 @@ extern "C" UnkKokkoScreen* lbl_8053AF08;
 #pragma exceptions on
 #pragma cplusplus on
 extern "C" UnkKokkoScreen* fn_80447C30(UnkKokkoScreen* self) {
-    s32 i;
-    J2DScreen* screen;
-
     self->mVtable = lbl_804B1C20;
     lbl_8053AF08 = self;
 
-    screen = (J2DScreen*)fn_80084370(sizeof(J2DScreen));
-    if (screen != 0) {
-        fn_8009C4EC(screen);
-    }
-    self->mScreen = screen;
+    self->mScreen = J2DScreen::construct(fn_80084370(sizeof(J2DScreen)));
     fn_8009C69C(self->mScreen, lbl_80490698, 0x1100000, lbl_80529DEC.mArchive);
 
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         self->unk_0x08[i] = new UnkPane();
         fn_80402F04(self->unk_0x08[i], self->mScreen->search(lbl_80490410[i][0][6]));
 

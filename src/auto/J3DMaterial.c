@@ -846,6 +846,17 @@ s32 fn_800BF31C(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BF324(J3DMaterial* self) {
+    lbl_80536C50.mMaterialMode = self->mMaterialMode;
+    if (lbl_80536C50.mFlags & 2) {
+        return;
+    }
+    fn_800BC2DC(self->mSharedDLObj);
+    fn_800C1978(self->mTexGenBlock->getNBTScale());
+}
+#pragma cplusplus reset
+
 void fn_800BF420(void) {
 
 }

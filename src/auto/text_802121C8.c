@@ -40,7 +40,7 @@ void fn_802121C8(UnkActor_802121C8* self) {
                 f32 dx = warp->mPos[0] - self->mPos[0];
                 f32 dy = warp->mPos[1] - self->mPos[1];
 
-                if (dx * dx + dy * dy > lbl_8053FB20) {
+                if (square(dx) + square(dy) > lbl_8053FB20) {
                     self->mWarpId = -1;
                 }
             }

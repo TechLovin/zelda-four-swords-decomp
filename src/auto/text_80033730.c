@@ -173,6 +173,14 @@ s32 fn_80034730(s32 unused, void* obj, s32* args) {
     return 0;
 }
 
+s32 fn_800347C0(void* unused, JASTrack* track, u32* args) {
+    u32 value = args[0];
+
+    track->unk_0x22C = (u8)(value >> 8);
+    track->unk_0x22E = (u8)value;
+    return 0;
+}
+
 extern void fn_80037C64(JASTrack* track, u32 index, f32 value, u32 time);
 s32 fn_80034804(void* unused, JASTrack* track, u32* args) {
     s16 value = args[1];

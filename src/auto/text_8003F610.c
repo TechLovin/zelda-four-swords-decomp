@@ -3183,6 +3183,32 @@ void fn_80044494(s32 chan, OSContext* context) {
     }
 }
 
+static inline BOOL ReadSram(void* buffer) {
+    BOOL err;
+    u32 cmd;
+
+    DCInvalidateRange(buffer, 0x40);
+
+    if (!EXILock(0, 1, NULL)) {
+        return FALSE;
+    }
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
+        return FALSE;
+    }
+
+    cmd = 0x20000100;
+    err = FALSE;
+    err |= !EXIImm(0, &cmd, 4, 1, NULL);
+    err |= !EXISync(0);
+    err |= !EXIDma(0, buffer, 0x40, 0, NULL);
+    err |= !EXISync(0);
+    err |= !EXIDeselect(0);
+    EXIUnlock(0);
+
+    return !err;
+}
+
 extern void fn_80044494(s32 chan, OSContext* context);
 BOOL fn_800444F4(void* buffer, u32 offset, u32 size) {
     BOOL err;
@@ -6888,22 +6914,23 @@ s32 fn_800572CC(CARDControl* card, CARDDir* ent) {
 }
 #pragma auto_inline reset
 
-#pragma auto_inline on
 #pragma use_lmw_stmw on
 s32 fn_80057360(CARDControl* card, CARDDir* ent) {
     DVDDiskID* diskID = card->diskID;
+    DVDDiskID* diskNone;
     s32 result;
     u8 perm;
 
     result = fn_800572CC(card, ent);
     if (result == CARD_RESULT_NOPERM) {
         perm = ent->permission & lbl_80539CCA;
-        if ((perm & CARD_ATTR_GLOBAL) && fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
-            fn_8006AEE4(ent->company, lbl_804B5DC0.company, sizeof(ent->company)) == 0) {
+        diskNone = &lbl_804B5DC0;
+        if ((perm & CARD_ATTR_GLOBAL) && fn_8006AEE4(ent->gameName, diskNone->gameName, sizeof(ent->gameName)) == 0 &&
+            fn_8006AEE4(ent->company, diskNone->company, sizeof(ent->company)) == 0) {
             return CARD_RESULT_READY;
         }
         if ((perm & CARD_ATTR_COMPANY) &&
-            fn_8006AEE4(ent->gameName, lbl_804B5DC0.gameName, sizeof(ent->gameName)) == 0 &&
+            fn_8006AEE4(ent->gameName, diskNone->gameName, sizeof(ent->gameName)) == 0 &&
             fn_8006AEE4(ent->company, diskID->company, sizeof(ent->company)) == 0) {
             return CARD_RESULT_READY;
         }
@@ -6912,7 +6939,6 @@ s32 fn_80057360(CARDControl* card, CARDDir* ent) {
     return result;
 }
 #pragma use_lmw_stmw reset
-#pragma auto_inline reset
 
 // __CARDGetFileNo
 static inline s32 CARDGetFileNo(CARDControl* card, const char* fileName, s32* pfileNo) {

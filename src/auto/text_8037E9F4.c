@@ -16,7 +16,7 @@ typedef enum UnkMode {
 
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x4C];
-    /* 0x4C */ s32 unk_0x4C;
+    /* 0x4C */ UnkMode unk_0x4C;
     /* 0x50 */ u8 unk_0x50[0x2F];
     /* 0x7F */ u8 unk_0x7F;
 } UnkStruct_8053AAF8;

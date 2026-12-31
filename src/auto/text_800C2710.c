@@ -1399,6 +1399,20 @@ void fn_800C770C(J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm) 
     }
 }
 
+extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
+void dtor_800C781C(void); /* J3DMatColorAnm::~J3DMatColorAnm */
+void dtor_800C7858(void); /* J3DTexMtxAnm::~J3DTexMtxAnm */
+void dtor_800C7894(void); /* J3DTexNoAnm::~J3DTexNoAnm */
+void dtor_800C78DC(void); /* J3DTevColorAnm::~J3DTevColorAnm */
+void dtor_800C7918(void); /* J3DTevKColorAnm::~J3DTevKColorAnm */
+void fn_8003F648(void); /* PPCSync */
+void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */
+void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer);
+void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx); /* J3DDeformer::deform */
+void fn_800C7954(J3DDeformData* self, J3DModel* model) {
+    fn_800C7978(self, &model->mVertexBuffer);
+}
+
 void fn_800C9CF4(void) {
 
 }

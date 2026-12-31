@@ -136,12 +136,9 @@ void fn_80154558(Vec2f* __restrict dst, const Vec2f* __restrict src) {
     dst->y += src->y;
 }
 
-void fn_8015457C(Vec2f* dst, Vec2f* src) {
-    f32 x = src->x;
-    f32 y = src->y;
-
-    dst->x = x;
-    dst->y = y;
+void fn_8015457C(Vec2f* __restrict dst, const Vec2f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
 }
 
 void fn_80154590(Rect2f* rect, f32 startX, f32 startY, f32 endX, f32 endY) {

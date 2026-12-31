@@ -44,3 +44,27 @@ extern const f32 lbl_8054036C; /* 1.0f */
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8024F0E8(UnkPlayer* player, s32 arg1);
+
+void fn_80283848(UnkPlayer* player) {
+    player->unk_0x458 = 0;
+    player->unk_0x344.x = lbl_80540360;
+    player->unk_0x344.y = lbl_80540360;
+    player->unk_0x344.z = lbl_80540360;
+    player->unk_0x414.x = lbl_80540360;
+    player->unk_0x414.y = lbl_80540360;
+    player->unk_0x414.z = lbl_80540360;
+    player->unk_0x3FF = 0;
+    player->unk_0x400 = 0;
+    player->unk_0x401 = 0;
+    player->unk_0x410 = lbl_80540360;
+    player->unk_0x42C = 0;
+    player->unk_0xBE0 = 0;
+    player->unk_0x42D = 0;
+    player->unk_0x430 = 0;
+    if (player->unk_0x44C == 0 && player->unk_0x1248 != 0x1B && player->unk_0x1248 != 3 && player->unk_0x1248 != 0x1D) {
+        fn_8013CC50(player->unk_0x3B4, &player->mPos, 0x15B, 0, 1, NULL, NULL, 1, lbl_8054036C);
+        fn_8013CC50(player->unk_0x3B4, &player->mPos, 0x15C, -1, 0, NULL, NULL, 1, lbl_8054036C);
+        fn_8024F0E8(player, 0x2003A);
+        player->unk_0x44C = 5;
+    }
+}

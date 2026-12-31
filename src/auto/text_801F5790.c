@@ -86,24 +86,31 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
 
 /* does the rect touch the one given by its edges? */
 static inline u8 UnkRect_intersectsEdges(const UnkRect* a, f32 left, f32 top, f32 right, f32 bottom) {
-    UnkRect rect;
+    f32 x0;
+    f32 y1;
+    f32 x1;
+    f32 y0;
     u8 result;
 
-    UnkRect_set(&rect, a->left, a->top, a->right, a->bottom);
-    if (rect.left <= left) {
-        rect.left = left;
+    x0 = a->left;
+    y0 = a->top;
+    x1 = a->right;
+    y1 = a->bottom;
+
+    if (x0 <= left) {
+        x0 = left;
     }
-    if (rect.top <= top) {
-        rect.top = top;
+    if (y0 <= top) {
+        y0 = top;
     }
-    if (rect.right >= right) {
-        rect.right = right;
+    if (x1 >= right) {
+        x1 = right;
     }
-    if (rect.bottom >= bottom) {
-        rect.bottom = bottom;
+    if (y1 >= bottom) {
+        y1 = bottom;
     }
     result = FALSE;
-    if (rect.right >= rect.left && rect.bottom >= rect.top) {
+    if (x1 >= x0 && y1 >= y0) {
         result = TRUE;
     }
     return result;
@@ -114,8 +121,8 @@ void fn_801F5790(UnkActor* self) {
     s32 layer;
     s32 i;
 
-    if (self->mPos.z <= 16.0f && self->unk_0x60.right - self->unk_0x60.left > 0.0f &&
-        self->unk_0x60.bottom - self->unk_0x60.top > 0.0f) {
+    if (self->mPos.z <= lbl_8053F7B0 && self->unk_0x60.right - self->unk_0x60.left > lbl_8053F740 &&
+        self->unk_0x60.bottom - self->unk_0x60.top > lbl_8053F740) {
         UnkRect_set(&rect, self->unk_0x60.left + self->mPos.x, self->unk_0x60.top + self->mPos.y - self->mPos.z,
                     self->unk_0x60.right + self->mPos.x, self->unk_0x60.bottom + self->mPos.y - self->mPos.z);
 
@@ -124,12 +131,9 @@ void fn_801F5790(UnkActor* self) {
                 layer = self->mLayer;
                 if (layer == fn_8023DE58(i)) {
                     Vec3f* pos = fn_8023E724(i);
-                    UnkRect playerRect;
 
-                    UnkRect_set(&playerRect, pos->x + -12.0f, pos->y + -28.0f, pos->x + 12.0f, pos->y + 12.0f);
-                    playerRect.top -= pos->z;
-                    playerRect.bottom -= pos->z;
-                    if (UnkRect_intersects(&rect, &playerRect)) {
+                    if (UnkRect_intersectsEdges(&rect, lbl_8053F7F0 + pos->x, lbl_8053F7EC + pos->y - pos->z,
+                                                lbl_8053F7E8 + pos->x, lbl_8053F7E8 + pos->y - pos->z)) {
                         fn_802397B4(&rect, self->mLayer, self->mId);
                         break;
                     }

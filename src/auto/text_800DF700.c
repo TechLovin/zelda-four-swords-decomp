@@ -227,15 +227,20 @@ typedef struct Vec {
 typedef struct J3DNBTScaleInfo {
     /* 0x0 */ u8 mbHasScale;
     /* 0x4 */ Vec mScale;
+
+    J3DNBTScaleInfo& operator=(const J3DNBTScaleInfo& info) {
+        mbHasScale = info.mbHasScale;
+        mScale.x = info.mScale.x;
+        mScale.y = info.mScale.y;
+        mScale.z = info.mScale.z;
+        return *this;
+    }
 } J3DNBTScaleInfo; /* size = 0x10 */
 
 typedef struct J3DNBTScale : public J3DNBTScaleInfo {
     J3DNBTScale() {}
     J3DNBTScale(const J3DNBTScaleInfo& info) {
-        mbHasScale = info.mbHasScale;
-        mScale.x = info.mScale.x;
-        mScale.y = info.mScale.y;
-        mScale.z = info.mScale.z;
+        J3DNBTScaleInfo::operator=(info);
     }
 } J3DNBTScale; /* size = 0x10 */
 #pragma cplusplus reset

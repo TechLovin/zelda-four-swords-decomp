@@ -28,7 +28,8 @@ typedef struct UnkStruct_8035C4BC {
     /* 0x270 */ s32 unk_0x270;
     /* 0x274 */ s32 unk_0x274;
     /* 0x278 */ s32 unk_0x278[8];
-    /* 0x298 */ s32 unk_0x298[12];
+    /* 0x298 */ s32 unk_0x298[8];
+    /* 0x2B8 */ s32 unk_0x2B8[4];
 } UnkStruct_8035C4BC;
 
 extern const f32 lbl_805428D4; // 0.0f
@@ -63,4 +64,41 @@ static inline void Vec3f_sum(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
     Vec3f_copy(&sum, a);
     Vec3f_add(&sum, b);
     Vec3f_copy(dst, &sum);
+}
+
+void fn_8035C4BC(UnkStruct_8035C4BC* self) {
+    Vec3f offset1;
+    Vec3f sum1;
+    Vec3f offset2;
+    Vec3f sum2;
+    s32 i;
+
+    self->mPos.x = lbl_80542904;
+    self->mPos.y = lbl_80542908;
+    Vec3f_set(&offset1, lbl_805428D4, lbl_805428D4, lbl_805428D4);
+    Vec3f_sum(&sum1, &self->mPos, &offset1);
+    Vec3f_copy(&self->unk_0x23C, &sum1);
+    self->unk_0x254 = lbl_805428E8;
+    Vec3f_set(&offset2, lbl_805428D4, lbl_8054290C, lbl_805428D4);
+    Vec3f_sum(&sum2, &self->mPos, &offset2);
+    Vec3f_copy(&self->unk_0x248, &sum2);
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x238 = 0;
+    for (i = 0; i < 8; i++) {
+        self->unk_0x278[i] = -1;
+    }
+    for (i = 0; i < 12; i++) {
+        self->unk_0x298[i] = -1;
+    }
+    for (i = 0; i < 3; i++) {
+        self->unk_0x298[i] = 0;
+    }
+    fn_80119998(fn_80119DD0(), 150, 0, 0, 0, 0, 20, 0);
+    self->unk_0x270 = -1;
+    self->unk_0x274 = 0;
 }

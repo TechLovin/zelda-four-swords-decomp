@@ -250,6 +250,16 @@ static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTe
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
+/* J3DTevStage::operator=: the register numbers stay */
+static inline void J3DTevStage_copy(J3DTevStage* self, const J3DTevStage* other) {
+    self->mTevColorOp = other->mTevColorOp;
+    self->mTevColorAB = other->mTevColorAB;
+    self->mTevColorCD = other->mTevColorCD;
+    self->mTevAlphaOp = other->mTevAlphaOp;
+    self->mTevAlphaAB = other->mTevAlphaAB;
+    self->mTevSwapModeInfo = other->mTevSwapModeInfo;
+}
+
 #pragma cplusplus on
 typedef struct J3DTevSwapModeTableInfo {
     /* 0x0 */ u8 mR;

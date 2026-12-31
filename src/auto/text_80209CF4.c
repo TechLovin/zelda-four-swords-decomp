@@ -25,11 +25,12 @@ static inline void setFlag(UnkStruct_80209CF4* self, u32 flag) {
 }
 
 void fn_80209CF4(UnkStruct_80209CF4* __restrict self, const Vec2f* __restrict vec) {
-    if (!(self->mFlags & 0x2000)) {
-        self->mFlags |= 0x8000;
-        self->unk_0x2C8.x = vec->x;
-        self->unk_0x2C8.y = vec->y;
+    if (checkFlag(self, 0x2000)) {
+        return;
     }
+    setFlag(self, 0x8000);
+    self->unk_0x2C8.x = vec->x;
+    self->unk_0x2C8.y = vec->y;
 }
 
 void fn_80209D20(UnkStruct_80209CF4* __restrict self, s32 arg1, u8 arg2) {

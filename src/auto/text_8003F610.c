@@ -953,7 +953,34 @@ extern s32 fn_800705F8(const void* data, u32 size);                   // EXI2_Wr
 #define DSMSG_ReplyACK 0x80
 #define NUBEVENT_Shutdown 1
 
-typedef struct TRKBuffer TRKBuffer;
+typedef struct TRKBuffer {
+    /* 0x000 */ u32 unk_0x0;
+    /* 0x004 */ BOOL isInUse;
+    /* 0x008 */ u32 length;
+    /* 0x00C */ u32 position;
+    /* 0x010 */ u8 data[0x880];
+} TRKBuffer; // size 0x890
+
+#define DSMSG_CloseFile 0xD3
+#define DSREPLY_NotStopped 0x16
+
+// File request sent to the debugger (names inferred)
+typedef struct CommandFileRequest {
+    /* 0x00 */ u32 length;
+    /* 0x04 */ u8 commandID;
+    /* 0x05 */ u8 unk_0x5[3];
+    /* 0x08 */ u32 handle;
+    /* 0x0C */ u8 unk_0xC[0x34];
+} CommandFileRequest; // size 0x40
+
+// Debugger's answer to a file request, in TRKBuffer.data
+typedef struct FileRequestReply {
+    /* 0x00 */ u8 unk_0x0[0x10];
+    /* 0x10 */ u32 ioResult;
+} FileRequestReply;
+
+extern const char lbl_8045D874[]; // "%02x "
+extern const char lbl_8045D87C[]; // "\n"
 
 typedef struct CommandReply {
     /* 0x00 */ u32 length;

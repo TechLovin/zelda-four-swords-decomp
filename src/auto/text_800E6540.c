@@ -832,36 +832,20 @@ static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
     return self->mData->mFlags & 0x400000;
 }
 
-/* JPABaseShape.cpp's .data, which starts at lbl_8049BEC0: a particle's quad, then the GX values the
-   shape's settings are indices into */
-typedef struct JPABaseShapeTables {
-    /* 0x000 */ u8 mDisplayList[0x20];
-    /* 0x020 */ u8 unk_0x20[0x60];
-    /* 0x080 */ s32 mBlendMode[3];
-    /* 0x08C */ s32 mBlendFactor[10];
-    /* 0x0B4 */ s32 mLogicOp[16];
-    /* 0x0F4 */ s32 mCompare[8];
-    /* 0x114 */ s32 mAlphaOp[4];
-    /* 0x124 */ s32 mTevColorArg[6][4];
-    /* 0x184 */ s32 mTevAlphaArg[2][4];
-} JPABaseShapeTables; // size 0x1A4
-
-#define JPA_BASE_SHAPE_TABLES ((const JPABaseShapeTables*)lbl_8049BEC0)
-
 static inline s32 JPABaseShape_getBlendMode(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mBlendMode[self->mData->mBlendModeCfg & 3];
+    return lbl_8049BF40[self->mData->mBlendModeCfg & 3];
 }
 
 static inline s32 JPABaseShape_getBlendSrc(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mBlendFactor[(self->mData->mBlendModeCfg >> 2) & 0xF];
+    return lbl_8049BF4C[(self->mData->mBlendModeCfg >> 2) & 0xF];
 }
 
 static inline s32 JPABaseShape_getBlendDst(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mBlendFactor[(self->mData->mBlendModeCfg >> 6) & 0xF];
+    return lbl_8049BF4C[(self->mData->mBlendModeCfg >> 6) & 0xF];
 }
 
 static inline s32 JPABaseShape_getLogicOp(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mLogicOp[(self->mData->mBlendModeCfg >> 10) & 0xF];
+    return lbl_8049BF74[(self->mData->mBlendModeCfg >> 10) & 0xF];
 }
 
 static inline u8 JPABaseShape_getZEnable(const JPABaseShape* self) {
@@ -869,8 +853,12 @@ static inline u8 JPABaseShape_getZEnable(const JPABaseShape* self) {
 }
 
 static inline s32 JPABaseShape_getZCmp(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mCompare[(self->mData->mZModeCfg >> 1) & 7];
+    return lbl_8049BFB4[(self->mData->mZModeCfg >> 1) & 7];
 }
+
+/* temporary while the getters below move to the tables */
+#define JPA_BASE_SHAPE_TABLES (&sTables)
+#define sTables (*(const struct { u8 unk_0x0[0xF4]; s32 mCompare[8]; s32 mAlphaOp[4]; s32 mTevColorArg[6][4]; s32 mTevAlphaArg[2][4]; }*)lbl_8049BEC0)
 
 static inline u8 JPABaseShape_getZUpd(const JPABaseShape* self) {
     return (self->mData->mZModeCfg >> 4) & 1;
@@ -1429,12 +1417,14 @@ void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     f32 frame = ptcl->mAge;
     f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
     f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
-    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
-    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    f32 scaleX;
+    f32 scaleY;
     Mtx mtx;
 
     transX = centerS + (frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape));
     transY = centerT + (frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape));
+    scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
     angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
     sin = JMASSin(angle);
     cos = JMASCos(angle);

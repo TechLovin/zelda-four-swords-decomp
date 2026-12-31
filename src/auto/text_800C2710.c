@@ -1952,7 +1952,7 @@ void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer) {
 /* Not inlined in its caller fn_800CDFD0 */
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" void fn_800C85B8(Vec3f* scale, const Mtx mtx) {
+extern "C" void fn_800C85B8(Vec* __restrict scale, const Mtx mtx) {
     Vec3f init = lbl_80463558;
 
     lbl_80536E24 = *scale;
@@ -3830,6 +3830,20 @@ void fn_800DED64(J3DTevBlockPatched* block, u32 idx, u8 sel) {
 
 void fn_800DED70(J3DTevBlockPatched* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
+}
+
+extern u8 lbl_8049B440[];
+HandlerTable* fn_800DEDA4(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049B440;
+        if (self != NULL) {
+            self->vtable = lbl_8049B930;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 u32 fn_800DEE00(void) {

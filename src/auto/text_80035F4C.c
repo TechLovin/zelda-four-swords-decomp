@@ -62,6 +62,7 @@ extern const u32 lbl_8053B288;
 u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
 void fn_800334D0(void* intrMgr, u32 index);
+
 void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     s32 i;
 

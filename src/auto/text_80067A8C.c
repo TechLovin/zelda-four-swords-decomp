@@ -360,7 +360,9 @@ typedef struct GBAControlBlock {
     /* 0x24 */ u8 unk_0x24[0xC];
     /* 0x30 */ s64 delay;
     /* 0x38 */ void (*proc)(s32 chan);
-    /* 0x3C */ u8 unk_0x3C[0x6C];
+    /* 0x3C */ u8 unk_0x3C[0x4];
+    /* 0x40 */ GBABootInfo bootInfo;
+    /* 0x50 */ u8 unk_0x50[0x58];
     /* 0xA8 */ u8 task[0x50]; /* DSPTaskInfo */
     /* 0xF8 */ void* param;   /* DSP parameter block */
     /* 0xFC */ u8 unk_0xFC[0x4];

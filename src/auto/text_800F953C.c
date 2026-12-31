@@ -89,6 +89,14 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 JMASCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
 /* place of the next child on the rings around the owner */
 static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     Vec3f pos;

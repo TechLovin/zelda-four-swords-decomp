@@ -85,6 +85,14 @@ typedef struct J3DColorChan {
     /* 0x0 */ u16 mColorChanID;
 } J3DColorChan; // size 0x2
 
+typedef struct J3DTexCoordTableEntry {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+} J3DTexCoordTableEntry; // size 0x3
+
+extern J3DTexCoordTableEntry lbl_80536E8C[11 * 21 * 11]; /* j3dTexCoordTable */
+
 extern const J3DTevStageInfo lbl_804634F0;    /* j3dDefaultTevStageInfo */
 extern J3DTevSwapModeInfo lbl_8053BBCC;       /* j3dDefaultTevSwapMode */
 extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */

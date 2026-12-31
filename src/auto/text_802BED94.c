@@ -32,3 +32,24 @@ extern const f32 lbl_80540C10;
 extern const f32 lbl_80540C1C;
 extern const f32 lbl_80540C24;
 extern const f32 lbl_80540C28;
+
+void fn_802BED94(UnkStruct_802BED94* self) {
+    self->unk_0x240 = (self->unk_0x90 >> 22) & 0x1F;
+    self->unk_0x244 = self->unk_0x90 & 0xFFF;
+    self->unk_0xB0 = 13;
+    self->unk_0x94 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0xC += lbl_80540C1C;
+    self->unk_0x10 += lbl_80540C1C;
+    self->unk_0x60 = lbl_80540C24;
+    self->unk_0x64 = lbl_80540C24;
+    self->unk_0x68 = lbl_80540C28;
+    self->unk_0x6C = lbl_80540C28;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = lbl_80540C10;
+}

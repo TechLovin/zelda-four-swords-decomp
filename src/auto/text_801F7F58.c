@@ -79,18 +79,18 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
 }
 
 s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f32 range) {
-    UnkBox otherBox;
     UnkBox box;
+    UnkBox otherBox;
     s32 foundId = -1;
-    s32 layer = self->mLayer;
-    u8 ignoreHeight = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
-    s32 count = manager->mCount;
     s32 i;
+    UnkActor* actor;
+    u32* type;
+    s32 layer = self->mLayer;
+    u8 ignoreHeight = fn_802D6A9C()->unk_0x131DF[layer];
+    s32 count = manager->mCount;
 
     for (i = 0; i < count; i++) {
-        UnkActor* actor = manager->mActors[i];
-        u32* type;
-
+        actor = manager->mActors[i];
         if (actor == NULL) {
             continue;
         }
@@ -122,3 +122,4 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
     }
     return foundId;
 }
+#pragma cplusplus reset

@@ -832,8 +832,67 @@ u32 fn_80048CA8(u32 error) {
     }
 }
 
+void fn_80049270(void) {
+    // CurrDiskID directly follows BB2
+    DVDDiskID* currDiskID = (DVDDiskID*)(&BB2_804B58E0 + 1);
+
+    switch ((s32)CurrCommand_8053A524) {
+        case 3:
+            if (fn_8004B474(currDiskID, executing_8053A508->id)) {
+                memcpy(IDShouldBe_8053A50C, currDiskID, sizeof(DVDDiskID));
+                executing_8053A508->state = 1;
+                DCInvalidateRange(&BB2_804B58E0, sizeof(DVDBB2));
+                lbl_8053A54C = fn_80049384;
+                fn_80049384(executing_8053A508);
+            } else {
+                DVDLowStopMotor(fn_80049464);
+            }
+            break;
+        default:
+            if (fn_8006AEE4(currDiskID, IDShouldBe_8053A50C, sizeof(DVDDiskID)) != 0) {
+                DVDLowStopMotor(fn_80049464);
+            } else {
+                lbl_8053A54C = fn_80049350;
+                fn_80049350(executing_8053A508);
+            }
+            break;
+    }
+}
+
+void fn_80049350(DVDCommandBlock* block) {
+    fn_80047ED0(IDShouldBe_8053A50C->streaming, 10, fn_8004965C);
+}
+
 s32 fn_8004AE90(void) {
     return 0x80000000;
+}
+
+typedef struct DVDQueue DVDQueue;
+
+struct DVDQueue {
+    /* 0x00 */ DVDQueue* next;
+    /* 0x04 */ DVDQueue* prev;
+};
+
+extern DVDQueue WaitingQueue_804B5978[4];
+
+static inline DVDCommandBlock* PopWaitingQueuePrio(s32 prio) {
+    DVDCommandBlock* tmp;
+    BOOL enabled;
+    DVDQueue* q;
+
+    enabled = OSDisableInterrupts();
+    q = &WaitingQueue_804B5978[prio];
+
+    tmp = (DVDCommandBlock*)q->next;
+    q->next = (DVDQueue*)tmp->next;
+    tmp->next->prev = (DVDCommandBlock*)q;
+
+    OSRestoreInterrupts(enabled);
+
+    tmp->next = NULL;
+    tmp->prev = NULL;
+    return tmp;
 }
 
 BOOL fn_8004B27C(DVDCommandBlock* block) {

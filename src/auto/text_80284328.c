@@ -13,3 +13,11 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern const f32 lbl_8054036C;
+
+void fn_80284328(UnkActor* self) {
+    self->unk_0x124D = 1;
+    self->unk_0x458 = 0;
+    self->unk_0xC84 = lbl_8054036C;
+    self->unk_0xC88 = lbl_8054036C;
+    self->unk_0xC8C = lbl_8054036C;
+}

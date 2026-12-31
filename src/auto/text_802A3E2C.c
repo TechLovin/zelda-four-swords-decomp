@@ -27,3 +27,12 @@ extern UnkStruct_802A3E2C* lbl_8053AC98; /* the instance */
 }
 #pragma cplusplus reset
 
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkStruct_802A3E2C* fn_802A3E2C(UnkStruct_802A3E2C* self) {
+    self->unk_0x0 = lbl_804A7C98;
+    lbl_8053AC98 = self;
+    self->unk_0x4 = new UnkClass_804578F4(0, 0, 8);
+    return self;
+}
+#pragma cplusplus reset

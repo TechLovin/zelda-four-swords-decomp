@@ -13,3 +13,15 @@ typedef struct UnkStruct_80105D80 {
 extern u8 lbl_8049CC34[]; /* vtable */
 
 void dtor_80084580(void* ptr); /* operator delete */
+
+UnkStruct_80105D80* dtor_80105D80(UnkStruct_80105D80* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (&self->vtable != NULL) {
+            self->vtable = lbl_8049CC34;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

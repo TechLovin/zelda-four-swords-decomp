@@ -14,3 +14,9 @@ extern u8 lbl_804A6660[]; /* vtable */
 
 void* fn_801D0F40(void* self); /* base class constructor */
 
+UnkClass_8021D4CC* fn_8021D4CC(UnkClass_8021D4CC* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A6660;
+    self->unk_0x2A8 = 120;
+    return self;
+}

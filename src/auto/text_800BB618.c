@@ -272,10 +272,10 @@ J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
 }
 
 s32 fn_800BEB30(s32 flags) {
-    if (flags == 0) {
-        return 4;
+    if (flags != 0) {
+        return 0x7C;
     }
-    return 0x7C;
+    return 4;
 }
 
 u32 fn_800BEB44(u32 peFlag, u32 materialMode) {

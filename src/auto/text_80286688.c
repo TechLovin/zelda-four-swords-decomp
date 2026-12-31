@@ -43,3 +43,23 @@ static inline u8 isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
 }
 
+void fn_80286688(UnkPlayer* player) {
+    u8 mode0B = isMode0B(lbl_8053AAF8);
+
+    if (mode0B || lbl_8053AAF8->unk_0x7E != 0 || !isPlayerBitSet(player->unk_0x4)) {
+        return;
+    }
+    if (fn_8023DE58(fn_8024064C(player)) < 8) {
+        player->unk_0x13B8 = 0;
+    } else {
+        JUTGamePad* pad = fn_8008E328(fn_8030AAF4(player->unk_0x11EC));
+
+        if (!fn_80247534(player) && pad != NULL && (pad->mTrigger & 0x10)) {
+            if (player->unk_0x13B8 == 1) {
+                player->unk_0x13B8 = 0;
+            } else {
+                player->unk_0x13B8 = 1;
+            }
+        }
+    }
+}

@@ -271,6 +271,19 @@ extern "C" u8 fn_800E0B84(J3DMaterialFactory_v21* factory, s32 idx) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" J3DTexCoord fn_800E0BBC(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexCoordIdx[no] != 0xFFFF) {
+        return J3DTexCoord(factory->mpTexCoordInfo[initData->mTexCoordIdx[no]]);
+    }
+    return J3DTexCoord(lbl_80463450[0]);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

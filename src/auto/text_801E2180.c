@@ -48,6 +48,13 @@ void* dtor_801F593C(void* self, s16 shouldDelete);
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+static inline void addToCurrentEntry(UnkStruct_8050EC80* self, s32 amount) {
+    self->mEntries[self->mIndex].unk_0x18 += amount;
+    if (self->mEntries[self->mIndex].unk_0x18 < 0) {
+        self->mEntries[self->mIndex].unk_0x18 = 0;
+    }
+}
+
 static inline UnkEntry_8050EC80* getCurrentEntry(void) {
     return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
 }

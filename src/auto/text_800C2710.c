@@ -121,7 +121,26 @@ typedef struct J3DColorBlockLightOn {
 } J3DColorBlockLightOn;
 #pragma cplusplus reset
 
+typedef struct JUTNameTab {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xC];
+} JUTNameTab; /* size = 0x10 */
+
+/* fn_800C6ED8 returns its kind, 4 */
+typedef struct J3DAnmTextureSRTKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x2C];
+    /* 0x30 */ JUTNameTab mUpdateMaterialName;
+    /* 0x40 */ u8 unk_0x40[0x24];
+    /* 0x64 */ JUTNameTab mPostUpdateMaterialName;
+} J3DAnmTextureSRTKey;
+
+extern void* lbl_804994B0[]; /* JUTNameTab vtable */
+extern void* lbl_8049A9BC[]; /* J3DAnmTextureSRTKey vtable */
+extern void* lbl_8049AA08[]; /* J3DAnmBase vtable */
 extern const GXColor lbl_8053BC70;
+
+void dtor_80084580(void* ptr);
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);

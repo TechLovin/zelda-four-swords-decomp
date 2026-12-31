@@ -30,3 +30,16 @@ extern u8 lbl_8049CD48[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 
+UnkActor_80108414* fn_80108414(UnkActor_80108414* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049CD48;
+        if (&self->unk_0x238 != NULL && &self->unk_0x238.mFrameCtrl != NULL) {
+            self->unk_0x238.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

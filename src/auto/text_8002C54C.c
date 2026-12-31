@@ -251,6 +251,32 @@ JASDSPChannel* fn_8002C880(s32 priority) {
     return &lbl_8053A328[lowestIndex];
 }
 
+/* lowest priority channel that is playing (JASDSPChannel::getLowestActive) */
+static inline JASDSPChannel* JASDSPChannel_getLowestActive(void) {
+    s16 lowestPriority = 0xFF;
+    s32 lowestIndex = -1;
+    u32 longest = 0;
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        JASDSPChannel* channel = &lbl_8053A328[i];
+        if (channel->mStatus == 0) {
+            s16 channelPriority = channel->mPriority;
+            if (channelPriority < 0x7F && channelPriority <= lowestPriority) {
+                if (channelPriority != lowestPriority || channel->unk_0xC > longest) {
+                    longest = channel->unk_0xC;
+                    lowestIndex = i;
+                    lowestPriority = channelPriority;
+                }
+            }
+        }
+    }
+    if (lowestIndex < 0) {
+        return NULL;
+    }
+    return &lbl_8053A328[lowestIndex];
+}
+
 void fn_8002CB9C(void) {
     u32 i;
 

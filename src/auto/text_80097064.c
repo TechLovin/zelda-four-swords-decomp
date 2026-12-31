@@ -605,6 +605,13 @@ extern "C" bool fn_800A4580(const J2DWindowEx* self, u8 index) {
     }
     return self->mFrameMaterial[index] != NULL;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A45DC(J2DWindowEx* self, void* arg1) {
+    self->unk_0x174 = arg1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800A4870(void) {

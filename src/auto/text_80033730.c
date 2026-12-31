@@ -4,6 +4,16 @@
 extern void fn_8003872C(void* obj, u16 value);
 extern void fn_80037FC8(void* obj, s16* values);
 extern void fn_80038028(void* obj, s16* values);
+extern void* fn_80036CA8(void* track, u32 index);
+extern void fn_800367D8(void* track, u32 base, u32 offset);
+extern void fn_8003688C(void* track);
+extern void fn_80036BD4(void* track, u32 index);
+extern u8 fn_800360E8(void* obj);
+s32 fn_80033C1C(s32 unused, void* obj, u32* args) {
+    fn_80036BD4(obj, args[0]);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

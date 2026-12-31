@@ -2062,7 +2062,7 @@ extern "C" JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
         if (debugPrint != NULL) {
             debugPrint->mColor.set(0xFFFFFFFF);
             debugPrint->mFont = font;
-            debugPrint->mFirst = NULL;
+            debugPrint->mFirst = 0;
             debugPrint->mHeap = heap != NULL ? heap : lbl_8053A8AC;
             debugPrint->mColor.set(255, 255, 255, 255);
             debugPrint->mVisible = TRUE;

@@ -56,3 +56,13 @@ s32 fn_80390850(UnkStruct_80390818* self) {
     return result;
 }
 
+u8 fn_80390894(UnkStruct_80390818* self, s32 index) {
+    if (self->mState == 5) {
+        return self->unk_0x4C->unk_0x3B2[index];
+    }
+    if (self->mState == 8) {
+        return self->unk_0x48->unk_0x3B2[index];
+    }
+    return 0;
+}
+

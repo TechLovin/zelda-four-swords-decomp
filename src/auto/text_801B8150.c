@@ -121,12 +121,12 @@ void fn_801B8150(UnkActor_801B8150* self) {
 
     UnkDrawParams_init(&params);
     if (self->unk_0x230 & 0x2000) {
-        Mtx_setTranslation(mtx, lbl_8053EB20, lbl_8053EB20, lbl_8053EB20);
+        Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
         Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.z);
         params.mMtx = &mtx;
     }
     if (self->unk_0x230 & 0x4000) {
         params.mPaletteMap.mEntries[8] = self->unk_0x2A8 + 2;
     }
-    fn_801F06F0(self, lbl_80469198, self->unk_0x280 + 0xBD, lbl_8053EB24, lbl_8053EB24, &params, 0);
+    fn_801F06F0(self, lbl_80469198, self->unk_0x280 + 0xBD, 1.0f, 1.0f, &params, 0);
 }

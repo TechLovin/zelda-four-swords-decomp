@@ -3698,6 +3698,24 @@ extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
     }
 }
 
+extern "C" JUTFont* fn_800B6D10(const J2DTextBoxEx* self) {
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        return self->mMaterial->mTevBlock->getFont();
+    }
+    return 0;
+}
+
+extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {
+    J2DTevStage* stage = self->mMaterial->mTevBlock->getTevStage(0);
+
+    if (!twoStages) {
+        fn_800B6E00(self, stage, J2DTEXTBOXEX_STAGE_0);
+    } else {
+        fn_800B6E00(self, stage, J2DTEXTBOXEX_STAGE_1);
+        fn_800B6E00(self, self->mMaterial->mTevBlock->getTevStage(1), J2DTEXTBOXEX_STAGE_2);
+    }
+}
+
 #pragma cplusplus on
 extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
     JUTColor oldBlack;

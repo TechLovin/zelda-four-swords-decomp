@@ -219,7 +219,7 @@ public:
     /* 0x04 */ u16 unk_0x04;
     /* 0x06 */ u8 unk_0x06[0x10 - 0x06];
     /* 0x10 */ u64 mInfoTag;
-    /* 0x18 */ u8 unk_0x18[0x20 - 0x18];
+    /* 0x18 */ u64 mUserInfoTag;
     /* 0x20 */ TBox2 mBounds;
     /* 0x30 */ TBox2 mGlobalBounds;
     /* 0x40 */ TBox2 mClipRect;

@@ -31,8 +31,30 @@ struct JSUPtrList {
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
     J2DPane* getObject() const { return (J2DPane*)mObject; }
     JSUPaneTree* getFirstChild() const { return static_cast<JSUPaneTree*>(mHead); }
+    JSUPaneTree* getEndChild() const { return 0; }
     JSUPaneTree* getNextChild() const { return static_cast<JSUPaneTree*>(mNext); }
 }; // size 0x1C
+
+/* JSUTreeIterator<J2DPane> */
+class JSUPaneTreeIterator {
+public:
+    JSUPaneTreeIterator() : mTree(0) {}
+    JSUPaneTreeIterator(JSUPaneTree* tree) : mTree(tree) {}
+
+    JSUPaneTreeIterator& operator=(JSUPaneTree* tree) {
+        mTree = tree;
+        return *this;
+    }
+    bool operator!=(const JSUPaneTree* other) const { return mTree != other; }
+    JSUPaneTreeIterator& operator++() {
+        mTree = mTree->getNextChild();
+        return *this;
+    }
+    J2DPane* operator->() const { return mTree->getObject(); }
+
+private:
+    /* 0x00 */ JSUPaneTree* mTree;
+};
 
 class J2DPane {
 public:
@@ -124,6 +146,21 @@ void fn_80096B74(void) {
 void fn_80096B78(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransform* transform) {
+    const J2DAnmTransform* anm = transform;
+
+    if (self->mTransform != 0) {
+        anm = self->mTransform;
+    }
+    for (JSUPaneTree* child = self->mPaneTree.getFirstChild(); child != 0; child = child->getNextChild()) {
+        child->getObject()->animationTransform(anm);
+    }
+    fn_80096EE0(self, anm);
+    return anm;
+}
+#pragma cplusplus reset
 
 void fn_80096FE8(void) {
 

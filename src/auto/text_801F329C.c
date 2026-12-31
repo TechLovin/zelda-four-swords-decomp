@@ -11,3 +11,10 @@ s32 fn_8023DE58(s32 player);
 
 #pragma exceptions on
 
+BOOL fn_801F329C(UnkStruct_801F329C* self, s32 player) {
+    BOOL result = FALSE;
+    if (fn_8023DE58(player) < 8 && self->unk_0x04 == 8) {
+        result = TRUE;
+    }
+    return result;
+}

@@ -41,3 +41,22 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F82CC(void* manager, UnkActor* self, u8 arg2, f32 maxHeightDiff); /* id of an overlapping actor, or -1 */
 void fn_801CB538(u32 layer, const Vec3f* pos, s32 arg2, s32 arg3);
+
+s32 fn_8020FF4C(UnkActor* self) {
+    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053FAA4 &&
+        self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053FAA4) {
+        s32 id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053FAA0);
+
+        if (id >= 0 && id != self->mId) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                if (actor->mType == 'SWBM') {
+                    fn_801CB538(self->unk_0x004, &actor->mPos, 0, 0);
+                }
+                actor->unk_0x164 = 1;
+            }
+        }
+    }
+    return 0;
+}

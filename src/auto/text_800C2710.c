@@ -103,6 +103,12 @@ typedef struct J3DPEBlockFogOff {
     /* 0xF */ u8 mDither;
 } J3DPEBlockFogOff;
 
+/* fn_800DF014 returns its type, 'CLON' */
+typedef struct J3DColorBlockLightOn {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ GXColor mMatColor[2];
+} J3DColorBlockLightOn;
+
 extern const GXColor lbl_8053BC70;
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);

@@ -4,3 +4,8 @@
 void fn_800BC488(void) {
 
 }
+
+void fn_800BDD1C(void) {
+
+}
+

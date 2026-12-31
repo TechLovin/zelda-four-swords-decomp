@@ -182,8 +182,8 @@ BOOL fn_80039A84(void* self, s32 program, s32 key, s32 velocity, JASInstParam* p
     }
     lbl_8053A398 = &lbl_8045D398;
     param->unk_0x18 = program;
-    param->mOscData = &lbl_8053A398;
     param->mOscCount = 1;
+    param->mOscData = &lbl_8053A398;
     return TRUE;
 }
 

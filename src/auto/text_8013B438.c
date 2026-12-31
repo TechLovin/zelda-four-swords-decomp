@@ -12,3 +12,7 @@ typedef struct UnkCameraOwner {
 } UnkCameraOwner;
 
 void fn_8030DFE8(UnkCamera* self, u8 arg1);
+
+void fn_8013B438(UnkCameraOwner* self) {
+    fn_8030DFE8(self->unk_0x24, 0);
+}

@@ -51,12 +51,10 @@ static inline u8 isNearZero(f32 value, f32 range) {
 }
 
 static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
-    u8 result = FALSE;
-
     if (isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range)) {
-        result = TRUE;
+        return TRUE;
     }
-    return result;
+    return FALSE;
 }
 
 static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
@@ -122,7 +120,7 @@ void fn_802D6C10(UnkScene* self, const Vec2f* pos, u32 id) {
     for (i = 0; i < 8; i++) {
         UnkScene* scene = fn_802D6A9C();
 
-        if (id == scene->unk_0x13188[i] && Vec2f_equals(UnkScene_getEntryPos(scene, i), pos)) {
+        if (id == scene->unk_0x13188[i] && UnkScene_isEntryAt(scene, i, pos)) {
             Vec2f_set(&fn_802D6A9C()->unk_0x130E8[i], 0.0f, 0.0f);
             fn_802D6A9C()->unk_0x13128[i] = -1;
             Vec2f_set(&fn_802D6A9C()->unk_0x13148[i], 0.0f, 0.0f);

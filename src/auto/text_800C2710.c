@@ -215,6 +215,10 @@ void fn_800D18D4(u32 texCoord, u16 scaleS, u8 biasS, u8 wrapS, u16 scaleT, u8 bi
 /* J3DGDSetTevOrder */
 void fn_800D27A8(u32 stage, u8 texCoord0, u8 texMap0, u8 color0, u8 texCoord1, u8 texMap1, u8 color1);
 
+static inline void loadTexCoordScale(u32 texCoord, const J3DTexCoordScaleInfo* scale) {
+    fn_800D18D4(texCoord, scale->mScaleS, scale->mWrapS == 1, 0, scale->mScaleT, scale->mWrapT == 1, 0);
+}
+
 static inline void GDSetCurrOffset(u32 offset) {
     lbl_8053A760->ptr = lbl_8053A760->start + offset;
 }

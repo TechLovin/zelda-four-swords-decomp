@@ -1327,6 +1327,7 @@ extern "C" void fn_800A6C44(J2DColorBlock* self) {
 }
 #pragma auto_inline reset
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::initialize() */
 extern "C" void fn_800A6D38(J2DTexGenBlock* self) {
     self->mTexGenNum = 0;
@@ -1337,6 +1338,7 @@ extern "C" void fn_800A6D38(J2DTexGenBlock* self) {
         self->mTexMtx[i] = 0;
     }
 }
+#pragma auto_inline reset
 
 #pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::setGX() */

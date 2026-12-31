@@ -152,10 +152,10 @@ static inline bool UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
     UnkRect box;
     bool result;
 
-    box.left = pos->x;
-    box.top = pos->y;
     box.right = pos->x;
     box.bottom = pos->y;
+    box.left = pos->x;
+    box.top = pos->y;
 
     if (box.left <= rect->left) {
         box.left = rect->left;
@@ -174,4 +174,42 @@ static inline bool UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
         result = true;
     }
     return result;
+}
+
+extern "C" void fn_8024CD20(UnkPlayer* player, UnkRect* rect, s32 layer, s32 arg3, u8 arg4, u8 arg5) {
+    if (player->unk_0xD50 > 0) {
+        return;
+    }
+    if (player->unk_0xD44 >= 0 && player->unk_0xD44 != arg3) {
+        return;
+    }
+    if (player->unk_0xD3C >= 0) {
+        return;
+    }
+    if (player->isInactive()) {
+        return;
+    }
+    if (layer != player->mLayer) {
+        return;
+    }
+    if (fn_8025F448(player)) {
+        return;
+    }
+    if (player->unk_0xCE8) {
+        return;
+    }
+    if (!player->unk_0x454 && player->isState(0xB)) {
+        return;
+    }
+    if (arg5 == 1 && player->mDirection != 3) {
+        return;
+    }
+
+    Vec3f pos = lbl_8046AE78[player->mDirection];
+    Vec3f_add(&pos, &player->mPos);
+    pos.z = lbl_80540034;
+    if (UnkRect_contains(rect, &pos)) {
+        player->unk_0xD3C = arg3;
+        player->unk_0xD4E = arg4;
+    }
 }

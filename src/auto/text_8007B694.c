@@ -207,6 +207,35 @@ SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource);                  //
 
 /* JKRArchive's virtual functions, for calls through the vtable. */
 #pragma cplusplus on
+/* JKRArchive::CArcName: JKRArcName with its methods. */
+class CArcName {
+public:
+    const char* store(const char* name, char endChar) {
+        s32 length = 0;
+
+        mHash = 0;
+        while (*name != '\0' && *name != endChar) {
+            s32 c = fn_8006A36C(*name);
+
+            mHash = c + mHash * 3;
+            if (length < 0x100) {
+                mString[length++] = c;
+            }
+            name++;
+        }
+        mLength = length;
+        mString[length] = '\0';
+        if (*name == '\0') {
+            return 0;
+        }
+        return name + 1;
+    }
+
+    /* 0x000 */ u16 mHash;
+    /* 0x002 */ u16 mLength;
+    /* 0x004 */ char mString[0x100 + 1];
+};
+
 class JKRFileLoader {
 public:
     /* 0x08 */ virtual ~JKRFileLoader();

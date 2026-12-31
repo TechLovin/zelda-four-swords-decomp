@@ -126,13 +126,14 @@ J3DTevOrder* fn_800BE630(J3DTevOrder* self) {
     return self;
 }
 
+/* J3DMaterial::createIndBlock */
 J3DIndBlock* fn_800BE684(s32 flags) {
     J3DIndBlock* block;
 
     if (flags != 0) {
         J3DIndBlockFull* full = fn_80084370(sizeof(J3DIndBlockFull));
         if (full != NULL) {
-            full = J3DIndBlockFull_ct(full);
+            J3DIndBlockFull_ct(full);
         }
         return &full->base;
     }

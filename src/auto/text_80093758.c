@@ -48,6 +48,8 @@ void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate
 }
 
 struct JSUPtrLink {
+    void init(void* object) { fn_80086E2C(this, object); }
+
     /* 0x00 */ void* mObject;
     /* 0x04 */ JSUPtrList* mList;
     /* 0x08 */ JSUPtrLink* mPrev;

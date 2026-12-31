@@ -96,7 +96,7 @@ typedef struct J3DTevBlock16 {
     /* 0x008 */ u16 mTexNo[8];
     /* 0x018 */ J3DTevOrder mTevOrder[16];
     /* 0x058 */ u8 mTevStageNum;
-    /* 0x059 */ u8 mTevStage[16][8];
+    /* 0x059 */ J3DTevStage mTevStage[16];
     /* 0x0DA */ struct J3DGXColorS10 mTevColor[4];
     /* 0x0FA */ struct J3DGXColor mTevKColor[4];
     /* 0x10A */ u8 mTevKColorSel[16];

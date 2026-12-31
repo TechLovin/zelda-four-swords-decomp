@@ -61,3 +61,7 @@ void fn_800CBCB0(void) {
 
 }
 
+void fn_800CBCB4(void) {
+
+}
+

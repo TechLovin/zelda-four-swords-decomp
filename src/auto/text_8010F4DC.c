@@ -70,15 +70,6 @@ static inline void Mtx_zero(Mtx m) {
         m[2][3] = lbl_8053C55C;
 }
 
-static inline void Mtx_setRotate(Mtx m, f32 x, f32 y, f32 z, f32 angle) {
-    Vec3f axis;
-
-    axis.x = x;
-    axis.y = y;
-    axis.z = z;
-    fn_8010F668(m, &axis, angle);
-}
-
 static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;
@@ -102,12 +93,17 @@ static inline void UnkStruct_801902C0_show(UnkStruct_801902C0* self, const Mtx m
 void fn_8010F4DC(UnkActor_8010F4DC* self) {
     Mtx mtx;
     Mtx rotMtx;
+    Vec3f axisX;
+    Vec3f axisZ;
 
     self->mAngle += lbl_8053C5C8;
     fn_80046CFC(mtx, self->mPos.x, self->mPos.y, self->mPos.z);
-    Mtx_setRotate(mtx, lbl_8053C550, lbl_8053C55C, lbl_8053C55C, lbl_8053C5CC);
+    axisX.x = lbl_8053C550;
+    axisX.z = axisX.y = lbl_8053C55C;
+    fn_8010F668(mtx, &axisX, lbl_8053C5CC);
     Mtx_zero(rotMtx);
-    Mtx_setRotate(rotMtx, lbl_8053C55C, lbl_8053C55C, lbl_8053C550, self->mAngle);
+    Vec3f_set(&axisZ, lbl_8053C55C, lbl_8053C55C, lbl_8053C550);
+    fn_8010F668(rotMtx, &axisZ, self->mAngle);
     fn_800468F8(mtx, rotMtx, mtx);
     self->mFrame++;
     if (self->mFrame >= 200) {

@@ -24,3 +24,19 @@ void fn_802D7440(void* self, s32 arg1);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
 
+UnkActor_802007A0* fn_801B22F4(UnkActor_802007A0* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A35AC;
+        for (i = 0; i < 2; i++) {
+            fn_801EE434(self->unk_0x2B8[i]);
+        }
+        fn_802D7440(fn_802D6A9C(), 1);
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -11,3 +11,10 @@ typedef struct UnkStruct_80217A30 {
 } UnkStruct_80217A30;
 
 void fn_801EE434(void* arg0);
+
+void fn_80217A30(UnkStruct_80217A30* self) {
+    fn_801EE434(self->unk_0x8);
+    fn_801EE434(self->unk_0xC);
+    self->unk_0x8 = NULL;
+    self->unk_0xC = NULL;
+}

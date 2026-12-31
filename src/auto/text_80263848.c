@@ -10,3 +10,8 @@ typedef struct UnkStruct_80263848 {
 void fn_80263848(UnkStruct_80263848* self) {
     self->unk_0x458 = 0;
 }
+
+void fn_80263854(UnkStruct_80263848* self) {
+    self->unk_0x459 = 0;
+}
+

@@ -2981,6 +2981,13 @@ extern "C" bool fn_800B2260(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     return self->insert(img, palette, self->mMaterial->mTexGenNum, blend);
 }
 
+extern "C" bool fn_800B22A8(J2DPictureEx* self, const char* name, JUTPalette* palette, f32 blend) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    return self->insert(name, palette, self->mMaterial->mTexGenNum, blend);
+}
+
 extern "C" void* fn_8009DB08(const char* name);
 extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
 extern "C" void fn_800AF174(J2DMaterial* self);    /* J2DMaterial::setGX */

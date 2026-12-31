@@ -13,3 +13,21 @@ typedef struct UnkActor_80207E58 {
 
 void fn_80208244(UnkActor_80207E58* self, s32 state);
 
+BOOL fn_80207E58(UnkActor_80207E58* self) {
+    BOOL result = FALSE;
+
+    switch (self->unk_0x248) {
+        case 3:
+            if (self->unk_0x34A >= 10) {
+                fn_80208244(self, 6);
+                result = TRUE;
+            } else {
+                fn_80208244(self, 2);
+            }
+            break;
+        case 6:
+            result = TRUE;
+            break;
+    }
+    return result;
+}

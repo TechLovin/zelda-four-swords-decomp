@@ -841,6 +841,12 @@ typedef struct J3DMaterialValueAnm {
     /* 0x4 */ void* mAnmData;
 } J3DMaterialValueAnm; /* size = 0x8 */
 
+static inline void J3DMaterialValueAnm_copy(J3DMaterialValueAnm* dst, const J3DMaterialValueAnm* src) {
+    dst->mAnmData = src->mAnmData;
+    dst->mAnmIndex = src->mAnmIndex;
+    dst->mAnmFlag = src->mAnmFlag;
+}
+
 typedef struct J3DTexNoAnm {
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mAnmIndex;

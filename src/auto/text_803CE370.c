@@ -75,3 +75,34 @@ u32 fn_80309C4C(void* self, u32 buttons, s32 arg2);
 f32 fn_803832BC(char* dst, u32 messageId, s32 arg2, char* dst2, char* dst3);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
+
+static inline f32 getGlbX(J2DPane* pane) {
+    return fn_80095FB4(pane)->x0;
+}
+
+extern "C" void fn_803CE370(UnkStruct_803CE370* self) {
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+    if (fn_80309C4C(lbl_8053AD30, 0x1300, 1) || self->mTimer == 0) {
+        self->mTimer = -1;
+        self->unk_0x080 = 0;
+        u32 messageId = 0x117;
+        if (lbl_8053AAF8->unk_0x7F) {
+            messageId = 0x116;
+        }
+        self->mMessageId = messageId;
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tft01')), self->mMessageId, 0, 0, 0);
+        if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
+            self->mTimer = 90;
+        }
+        if (fn_80095FB4(self->unk_0x020->mPane)->x0 - self->unk_0x020->unk_0x08 < 600.0f) {
+            self->unk_0x020->unk_0x20 = 0;
+            self->unk_0x020->unk_0x26 = 0;
+            self->unk_0x117 = 1;
+        }
+        self->mPrevState = self->mState;
+        self->mState = 1;
+        fn_80458880(lbl_8053AF80, 11, -1);
+    }
+}

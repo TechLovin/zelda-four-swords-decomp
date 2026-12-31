@@ -173,6 +173,45 @@ extern BOOL fn_8004A678(DVDCommandBlock* block, void* addr, s32 length, s32 offs
 extern BOOL DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback);
 extern void DVDReset(void);
 
+// Dolphin SDK dvd.c (DVDInit, disc change states)
+typedef void (*__OSInterruptHandler)(s16 interrupt, OSContext* context);
+
+typedef struct OSBootInfo {
+    /* 0x00 */ DVDDiskID DVDDiskID;
+    /* 0x20 */ u32 magic;
+    /* 0x24 */ u32 version;
+    /* 0x28 */ u32 memorySize;
+    /* 0x2C */ u32 consoleType;
+    /* 0x30 */ void* arenaLo;
+    /* 0x34 */ void* arenaHi;
+    /* 0x38 */ void* FSTLocation;
+    /* 0x3C */ u32 FSTMaxLength;
+} OSBootInfo; // size 0x40
+
+extern const char* __DVDVersion;
+extern OSBootInfo* bootInfo_8053A510;
+extern DVDDiskID* IDShouldBe_8053A50C;
+extern BOOL FirstTimeInBootrom_8053A544;
+extern BOOL DVDInitialized_8053A548;
+extern void (*lbl_8053A54C)(void); // LastState
+extern OSThreadQueue __DVDThreadQueue;
+extern DVDBB2 BB2_804B58E0;
+
+extern void OSRegisterVersion(const char* id);
+extern void OSReport(const char* msg, ...);
+extern void fn_80041FB4(const char* file, int line, const char* msg, ...); // OSPanic
+extern __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler);
+extern u32 __OSUnmaskInterrupts(u32 mask);
+extern void __DVDFSInit(void);
+extern void __DVDClearWaitingQueue(void);
+extern void __DVDInitWA(void);
+extern void __DVDInterruptHandler(s16 interrupt, OSContext* context);
+extern void __fstLoad(void);
+extern BOOL fn_800477FC(void* addr, u32 length, u32 offset, DVDLowCallback callback); // DVDLowRead
+extern void fn_80048A80(void);        // stateReadingFST
+extern void fn_80048B14(u32 intType); // cbForStateReadingFST
+extern void fn_80048C80(void);        // StateGettingError
+
 // Dolphin SDK vi.c
 typedef void (*VIRetraceCallback)(u32 retraceCount);
 
@@ -239,20 +278,20 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
-u32 PPCMfmsr(void) {
-    return __mfmsr();
+s32 PPCMfmsr(void) {
+    return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
 }
 
-void PPCMtmsr(u32 newMsr) {
-    __mtmsr(newMsr);
+s32 PPCMtmsr(void) {
+    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
-u32 PPCMfhid0(void) {
-    return __mfspr(1008);
+s32 PPCMfhid0(void) {
+    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
 }
 
-void fn_8003F628(u32 newHid0) {
-    __mtspr(1008, newHid0);
+void fn_8003F628(void) {
+    M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
 }
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
@@ -468,6 +507,40 @@ s32 fn_8004632C(void *arg0) {
 
 void fn_800489B0(void) {
 
+}
+
+void cbForStateError(u32 intType) {
+    DVDCommandBlock* finished;
+
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    fn_8004B56C();
+
+    FatalErrorFlag_8053A520 = TRUE;
+    finished = executing_8053A508;
+    executing_8053A508 = &DummyCommandBlock_804B5920;
+    if (finished->callback) {
+        (finished->callback)(-1, finished);
+    }
+
+    if (lbl_8053A528) {
+        lbl_8053A528 = FALSE;
+        if (lbl_8053A52C) {
+            (lbl_8053A52C)(0, finished);
+        }
+    }
+
+    stateReady();
+}
+
+void fn_80048C4C(void) {
+    __DVDStoreErrorCode(0x1234568);
+    DVDReset();
+    cbForStateError(0);
 }
 
 void fn_80048C80(void) {

@@ -22,3 +22,7 @@ s32 fn_8025F668(UnkPlayer_8025F648* self) {
     return -1;
 }
 
+u8 fn_8025F684(UnkPlayer_8025F648* self) {
+    return self->unk_0xD64 == 1;
+}
+

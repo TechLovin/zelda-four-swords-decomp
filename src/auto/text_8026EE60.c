@@ -58,13 +58,15 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 static inline void getDirectionOffset(Vec3f* out, s32 direction) {
     const Vec3f* offset = &lbl_8046B998[direction];
 
-    Vec3f_set(out, offset->x, offset->y, offset->z);
+    f32 x = offset->x;
+    f32 y = offset->y;
+    f32 z = offset->z;
+
+    Vec3f_set(out, x, y, z);
 }
 
 static inline BOOL isPlayerDirection(s32 direction, UnkPlayer* player) {
-    s32 playerDirection = player->mDirection;
-
-    return direction == playerDirection;
+    return player->mDirection == direction;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {

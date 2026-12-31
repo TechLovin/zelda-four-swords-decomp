@@ -70,6 +70,14 @@ extern const f32 lbl_8053B140;
 extern const f32 lbl_8053B144;
 extern const f32 lbl_8053B148;
 
+/* sine of a phase in turns (0.0f - 1.0f) */
+static inline f32 JASLfo_sin(f32 phase) {
+    if (phase < lbl_8053B138) {
+        return -lbl_8052EBC0[(s32)(lbl_8053B140 * phase) & 0x7FF].sin;
+    }
+    return lbl_8052EBC0[(s32)(lbl_8053B144 * phase) & 0x7FF].sin;
+}
+
 typedef void (*DSPCallback)(void);
 
 extern JASDSPChannel* lbl_8053A328;  // JASDSPChannel::sDspChannels

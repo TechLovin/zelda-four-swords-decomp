@@ -922,6 +922,13 @@ extern void* lbl_8049A338[]; /* J3DAnmColor vtable */
 extern const J3DTevStageInfo lbl_80463250;    /* j3dDefaultTevStageInfo */
 extern J3DTevSwapModeInfo lbl_8053BB10;       /* j3dDefaultTevSwapMode */
 
+struct JKRHeap;
+extern struct JKRHeap* lbl_8053A8A8; /* JKRHeap::sSystemHeap */
+extern char* lbl_8053A9A0;           /* J2DPrint::mStrBuff */
+extern u8 lbl_8053A9A4;              /* J2DPrint::mHeapFlag */
+extern u32 lbl_8053A9A8;             /* J2DPrint::mStrBuffSize */
+
+void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment); /* operator new[] */
 void dtor_80084580(void* ptr);
 void fn_800845A4(void* ptr); /* operator delete[] */
 void fn_800A66B8(J3DTevStage* self, const J3DTevStageInfo* info);

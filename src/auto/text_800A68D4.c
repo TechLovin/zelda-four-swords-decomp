@@ -130,6 +130,21 @@ struct JUTTexture {
     /* 0x3C */ u8 unk_0x3C[0x4];
 }; // size 0x40
 
+typedef struct ResTLUT ResTLUT;
+
+/* JUTPalette::storeTLUT(_GXTlut, ResTLUT*) */
+extern "C" void fn_8008EB34(JUTPalette* self, u8 tlutName, const ResTLUT* tlut);
+/* JUTTexture::attachPalette(JUTPalette*) */
+extern "C" void fn_800926F0(JUTTexture* self, JUTPalette* palette);
+
+struct JUTPalette {
+    JUTPalette(u8 tlutName, const ResTLUT* tlut) { fn_8008EB34(this, tlutName, tlut); }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x00 */ u8 unk_0x00[0x18];
+}; // size 0x18
+
 typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();
 

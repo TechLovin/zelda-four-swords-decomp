@@ -3867,6 +3867,33 @@ void fn_8005A2D0(u32 hiWatermarkClr, u8 loWatermarkClr) {
     GX_SET_CP_REG(2, __GXData->cpClr);
 }
 
+void fn_8005A300(void) {
+    GXFifoObj dummyFifo;
+    GXFifoObj* gpFifo = fn_8005A45C();
+    GXFifoObj* cpuFifo;
+    void* base;
+
+    if (gpFifo == NULL) {
+        return;
+    }
+
+    cpuFifo = fn_8005A454();
+    base = gpFifo->base;
+    dummyFifo = *gpFifo;
+
+    fn_80059D2C(&dummyFifo, base, base);
+    GXSetGPFifo(&dummyFifo);
+    if (cpuFifo == gpFifo) {
+        GXSetCPUFifo(&dummyFifo);
+    }
+
+    fn_80059D2C(gpFifo, base, base);
+    GXSetGPFifo(gpFifo);
+    if (cpuFifo == gpFifo) {
+        GXSetCPUFifo(cpuFifo);
+    }
+}
+
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }

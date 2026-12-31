@@ -36,3 +36,16 @@ static inline u8 isPlayerActive(s32 index) {
 // Tries fn_80274238 first, with the same arguments, then several other checks.
 u8 fn_80273D44(UnkPlayer* player, f32* rect, s32 layer, f32* arg3, s32 arg4);
 
+s32 fn_8023BB50(f32* rect, s32 layer, f32* arg2, s32 arg3) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_80273D44(lbl_8053AC90->unk_0x4[i], rect, layer, arg2, arg3)) {
+            return i;
+        }
+    }
+    return -1;
+}

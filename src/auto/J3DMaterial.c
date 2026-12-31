@@ -119,9 +119,8 @@ static inline u32 calcColorChanID(u16 enable, u8 matSrc, u32 lightMask, u8 ambSr
 
 #pragma cplusplus on
 static inline void setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo& info) {
-    u8 ambSrc = info.mAmbSrc;
-    self->mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask,
-                                         ambSrc == 0xFFFF ? 0 : ambSrc, info.mDiffuseFn, info.mAttnFn);
+    u32 ambSrc = info.mAmbSrc == 0xFFFF ? 0 : info.mAmbSrc;
+    self->mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, ambSrc, info.mDiffuseFn, info.mAttnFn);
 }
 #pragma cplusplus reset
 

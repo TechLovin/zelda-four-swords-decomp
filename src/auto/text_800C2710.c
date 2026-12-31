@@ -1043,6 +1043,10 @@ void fn_800DE82C(void) {
 
 }
 
+void fn_800DE910(J3DTevBlock1* block, u32 idx, const J3DTevOrder* order) {
+    *(u32*)&block->mTevOrder[idx] = *(const u32*)order;
+}
+
 void fn_800DE94C(void) {
 
 }

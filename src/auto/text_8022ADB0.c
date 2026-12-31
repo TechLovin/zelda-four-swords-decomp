@@ -87,6 +87,34 @@ void fn_8022ADE4(void) {
     }
 }
 
+BOOL fn_8022ADFC(void) {
+    if (lbl_8053AC90 == NULL) {
+        return FALSE;
+    }
+    if (getUnk6C()) {
+        return TRUE;
+    }
+    if (getUnk6D()) {
+        return TRUE;
+    }
+    if (getUnk6E()) {
+        return TRUE;
+    }
+    if (getUnk6F()) {
+        return TRUE;
+    }
+    if (getUnk70()) {
+        return TRUE;
+    }
+    if (getUnk71()) {
+        return TRUE;
+    }
+    if (getUnk72()) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 fn_8022AF10(void) {
     if (lbl_8053AC90 == NULL) {
         return 0;

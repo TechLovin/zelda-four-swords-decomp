@@ -6223,7 +6223,7 @@ u8 fn_8004F8F8(void) {
     return (__AIRegs[1] >> 8) & 0xFF;
 }
 
-#pragma auto_inline off
+// AIInit
 void fn_8004F908(u8* stack) {
     if (lbl_8053A608 == TRUE) {
         return;

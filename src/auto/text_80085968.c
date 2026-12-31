@@ -355,7 +355,7 @@ extern "C" s32 fn_800875F4(JSUFileInputStream* self, s32 offset, s32 whence) {
 }
 
 /* JSUFileInputStream::getLength */
-extern "C" s32 fn_800876DC(const JSUFileInputStream* self) {
+extern "C" s32 fn_800876DC(JSUFileInputStream* self) {
     return self->mFile->getFileSize();
 }
 
@@ -561,7 +561,19 @@ typedef struct JKRHeap JKRHeap;
 typedef struct JUTFont JUTFont;
 
 typedef struct JUTConsole {
-    /* 0x00 */ u8 unk_0x0[0x58];
+    /* 0x00 */ u8 unk_0x0[0x20];
+    /* 0x20 */ u32 mColumns;
+    /* 0x24 */ u32 mMaxLines;
+    /* 0x28 */ u8* mBuffer;
+    /* 0x2C */ u8 unk_0x2C[0x4];
+    /* 0x30 */ s32 mViewLine;    /* first line shown */
+    /* 0x34 */ s32 mFirstLine;   /* oldest line in the ring buffer */
+    /* 0x38 */ s32 mCurrentLine; /* line being written */
+    /* 0x3C */ u32 mCurrentColumn;
+    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x48 */ u32 mHeight;
+    /* 0x4C */ JUTFont* mFont;
+    /* 0x50 */ u8 unk_0x50[0x8];
     /* 0x58 */ u32 mOutput;
 } JUTConsole;
 

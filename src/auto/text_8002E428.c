@@ -33,3 +33,10 @@ void fn_8002E7A0(UnkTable_8002E800* self, u32 count, JKRHeap* heap) {
     self->mCount = count;
 }
 
+UnkEntry_8002E800* fn_8002E800(UnkTable_8002E800* self, u32 index) {
+    if (index >= self->mCount) {
+        return NULL;
+    }
+    return &self->mEntries[index];
+}
+

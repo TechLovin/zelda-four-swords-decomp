@@ -177,10 +177,44 @@ extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }
 
+extern "C" void fn_80031EB4(void* arg) {
+    JASAramStream* stream = (JASAramStream*)arg;
+
+    fn_80042F1C(&stream->mLoadQueue, (OSMessage)4, 1);
+    if (stream->mCallback != NULL) {
+        stream->mCallback(1, stream, stream->mCallbackArg);
+    }
+}
+
 extern "C" s32 fn_80032BAC(JASAramStream* self); /* JASAramStream::channelProc */
 /* JASAramStream::channelProcCallback */
 extern "C" s32 fn_800323A0(void* arg) {
     return fn_80032BAC((JASAramStream*)arg);
+}
+
+extern "C" s32 fn_800323C0(void* arg) {
+    switch (DVDGetDriveStatus()) {
+        case 0: /* DVD_STATE_END */
+            lbl_8053A378 = false;
+            break;
+        case 1: /* DVD_STATE_BUSY */
+            break;
+        case -1: /* DVD_STATE_FATAL_ERROR */
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        default:
+            lbl_8053A378 = true;
+            break;
+    }
+    return 0;
 }
 
 extern "C" void fn_8003241C(u32 type, struct JASChannel* channel, void* dspChannel, void* arg) {

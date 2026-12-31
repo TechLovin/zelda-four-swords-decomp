@@ -2040,6 +2040,9 @@ J3DMaterialValueAnm* dtor_800C7918(J3DMaterialValueAnm* self, s16 flag); /* J3DT
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
+s32 fn_800BEA6C(s32 flags);                     /* J3DMaterial::calcSizeColorBlock */
+s32 fn_800BEB30(s32 flags);                     /* J3DMaterial::calcSizeIndBlock */
+u32 fn_800BEB44(u32 peFlag, u32 materialMode); /* J3DMaterial::calcSizePEBlock */
 
 J3DMaterial* fn_800C92E8(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags); /* createNormalMaterial */
 J3DMaterial* fn_800C9D20(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags); /* createPatchedMaterial */
@@ -2935,19 +2938,21 @@ extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
 }
 
 extern "C" void fn_800C86E8(const J3DTransformInfo* __restrict info) {
-    const Vec* __restrict scale = &info->mScale;
-    J3DJoint* joint = lbl_8053A9EC;
-    J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
-    u16 jntNo = joint->mJntNo;
-    f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
+    J3DMtxBuffer* mtxBuffer;
+    f32 (*anmMtx)[4];
+    u16 jntNo;
 
-    lbl_80536E24.x *= scale->x;
-    lbl_80536E24.y *= scale->y;
-    lbl_80536E24.z *= scale->z;
+    lbl_80536E24.x *= info->mScale.x;
+    lbl_80536E24.y *= info->mScale.y;
+    lbl_80536E24.z *= info->mScale.z;
+
+    jntNo = lbl_8053A9EC->mJntNo;
+    mtxBuffer = lbl_8053A9E8;
+    anmMtx = mtxBuffer->getAnmMtx(jntNo);
     fn_800BBADC(info, anmMtx);
     if (!checkScaleOne(&lbl_80536E24)) {
         mtxBuffer->setScaleFlag(jntNo, 0);
-        fn_800932D4(anmMtx, anmMtx, scale->x, scale->y, scale->z);
+        fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
     } else {
         mtxBuffer->setScaleFlag(jntNo, 1);
     }
@@ -4287,6 +4292,37 @@ extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* file) {
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i;
+
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+        case 'ANF1':
+            fn_800CF650(self, (const J3DAnmTransformFullData*)block);
+            break;
+        case 'PAF1':
+            fn_800CF70C(self, (const J3DAnmColorFullData*)block);
+            break;
+        case 'TPT1':
+            fn_800CF800(self, (const J3DAnmTexPatternFullData*)block);
+            break;
+        case 'CLF1':
+            fn_800CF970(self, (const J3DAnmClusterFullData*)block);
+            break;
+        case 'VAF1':
+            fn_800CF8CC(self, (const J3DAnmVisibilityFullData*)block);
+            break;
+        case 'VCF1':
+            fn_800CFA04(self, (const J3DAnmVtxColorData*)block);
+            break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+    return self->mAnm;
+}
+
 extern "C" void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data) {
     fn_800CF678(self, (J3DAnmTransformFull*)self->mAnm, data);
 }
@@ -5147,7 +5183,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
+        (GXColorS10&)self->mTevColor[i] = lbl_8053BBBC;
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

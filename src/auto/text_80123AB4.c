@@ -54,3 +54,14 @@ static inline void setDirection(UnkActor* self, s32 direction, u8 useAltAnim, u8
     }
 }
 
+void fn_80123AB4(UnkActor* self, s32 arg1, s32 arg2, f32 maxDistance) {
+    s32 direction;
+    s32 player;
+    f32 distance;
+    u16 angle;
+
+    fn_801EEC98(self, self->unk_0x198, &angle, &direction, &distance, &player, arg1, arg2);
+    if (direction >= 0 && !(distance > maxDistance)) {
+        setDirection(self, direction, TRUE, TRUE);
+    }
+}

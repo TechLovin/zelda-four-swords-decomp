@@ -46,7 +46,7 @@ BOOL fn_8028C364(UnkStruct_8028C364* self, u8 direction) {
     }
 
     for (i = 0; i < 4; i++) {
-        if (self->unk_0x198 == fn_80238CB4(i)) {
+        if (fn_80238CB4(i) == UnkStruct_8028C364_GetUnk198(self)) {
             if (direction <= 1) {
                 f32 y = fn_8023E724(i)->y;
                 if (y < max && min < y) {

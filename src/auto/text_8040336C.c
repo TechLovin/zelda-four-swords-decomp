@@ -54,3 +54,11 @@ void fn_80403454(s32 index, s32 value) {
     }
 }
 
+void fn_80403494(s32 index, s32 value) {
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        lbl_80529DEC.unk_0x078[index] = value;
+    } else {
+        lbl_80529DEC.unk_0x0A8[index] = value;
+    }
+}
+

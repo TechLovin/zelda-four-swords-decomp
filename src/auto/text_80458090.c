@@ -10,3 +10,9 @@ typedef struct UnkStruct_80458090 {
 } UnkStruct_80458090;
 
 BOOL fn_8003DF84(void* self, u32 index);
+
+void fn_80458090(UnkStruct_80458090* self) {
+    fn_8003DF84(self->unk_0x44, 2);
+    fn_8003DF84(self->unk_0x44, 3);
+    fn_8003DF84(self->unk_0x44, 4);
+}

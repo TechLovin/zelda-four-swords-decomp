@@ -1,3 +1,72 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef f32 Mtx[3][4];
+
+typedef struct Vec {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec;
+
+typedef struct J3DModel J3DModel;
+
+typedef struct J3DModelVtbl {
+    /* 0x00 */ void* rtti[2];
+    /* 0x08 */ void (*update)(J3DModel* self);
+    /* 0x0C */ void (*entry)(J3DModel* self);
+    /* 0x10 */ void (*calc)(J3DModel* self);
+    /* 0x14 */ void (*calcMaterial)(J3DModel* self);
+    /* 0x18 */ void (*calcDiffTexMtx)(J3DModel* self);
+    /* 0x1C */ void (*viewCalc)(J3DModel* self);
+} J3DModelVtbl;
+
+struct J3DModel {
+    /* 0x00 */ const J3DModelVtbl* vtable;
+    /* 0x04 */ u8 unk_0x04[0x14];
+    /* 0x18 */ Vec mBaseScale;
+    /* 0x24 */ Mtx mBaseTransformMtx;
+};
+
+typedef struct UnkCamera {
+    /* 0x000 */ u8 unk_0x000[0x4];
+    /* 0x004 */ Mtx mViewMtx;
+    /* 0x034 */ u8 unk_0x034[0x858 - 0x34];
+    /* 0x858 */ f32 unk_0x858;
+} UnkCamera;
+
+typedef struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ UnkCamera* unk_0x24;
+} UnkStruct_8053AB10;
+
+typedef struct UnkStruct_8016B0B0 {
+    /* 0x000 */ u8 unk_0x000[0x3C];
+    /* 0x03C */ J3DModel* mModels[6];
+    /* 0x054 */ u8 unk_0x054[0x1CF - 0x54];
+    /* 0x1CF */ u8 unk_0x1CF;
+    /* 0x1D0 */ u8 unk_0x1D0;
+} UnkStruct_8016B0B0;
+
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_8053D93C; /* 1.0f */
+extern const f32 lbl_8053D944; /* 0.0f */
+extern const f32 lbl_8053D968; /* 6.0f */
+extern const f32 lbl_8053D96C;
+extern const f32 lbl_8053D970;
+extern const f32 lbl_8053D974;
+
+void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
+
+static inline void J3DModel_setBaseScale(J3DModel* model, f32 x, f32 y, f32 z) {
+    model->mBaseScale.x = x;
+    model->mBaseScale.y = y;
+    model->mBaseScale.z = z;
+}
+
+static inline void J3DModel_setBaseTRMtx(J3DModel* model, const Mtx mtx) {
+    fn_800468C4(mtx, model->mBaseTransformMtx);
+}

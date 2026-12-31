@@ -1260,6 +1260,61 @@ void fn_8006B054(void* dst, const void* src, u32 n) {
     }
 }
 
+void fn_8006B100(void* dst, const void* src, u32 n) {
+    u32 i;
+    u32 v1;
+    u32 v2;
+    u32 src_offset;
+    u32 left_shift;
+    u32 right_shift;
+
+    i = (-(u32)dst) & 3;
+
+    src = (u8*)src - 1;
+    dst = (u8*)dst - 1;
+
+    if (i) {
+        n -= i;
+        do {
+            *++((u8*)dst) = *++((u8*)src);
+        } while (--i);
+    }
+
+    src_offset = (u32)((u8*)src + 1) & 3;
+    left_shift = src_offset << 3;
+    right_shift = 32 - left_shift;
+
+    src = (u8*)src - src_offset;
+
+    src = (u32*)((u8*)src + 1) - 1;
+    dst = (u32*)((u8*)dst + 1) - 1;
+
+    i = n >> 3;
+    v1 = *++((u32*)src);
+    do {
+        v2 = *++((u32*)src);
+        *++((u32*)dst) = (v1 << left_shift) | (v2 >> right_shift);
+        v1 = *++((u32*)src);
+        *++((u32*)dst) = (v2 << left_shift) | (v1 >> right_shift);
+    } while (--i);
+
+    if (n & 4) {
+        v2 = *++((u32*)src);
+        *++((u32*)dst) = (v1 << left_shift) | (v2 >> right_shift);
+    }
+
+    src = (u8*)((u32*)src + 1) - 1;
+    dst = (u8*)((u32*)dst + 1) - 1;
+
+    n &= 3;
+    if (n) {
+        src = (u8*)src - (4 - src_offset);
+        do {
+            *++((u8*)dst) = *++((u8*)src);
+        } while (--n);
+    }
+}
+
 void fn_8006B1C0(void* __restrict dst, const void* __restrict src, u32 n) {
     u32 i;
 
@@ -1417,6 +1472,32 @@ void* fn_8006B6D4(void* ctrl, const char* buffer, u32 count) {
 
 void* __FileWrite(void* file, const char* buffer, u32 count) {
     return count == fwrite(buffer, 1, count, (FILE*)file) ? file : NULL;
+}
+
+int fn_8006D668(void* ctrl, int ch, int action) {
+    __InStrCtrl* isc = ctrl;
+    char ret;
+
+    switch (action) {
+    case 0: /* __GetAChar */
+        ret = *isc->NextChar;
+        if (ret == '\0') {
+            isc->NullCharDetected = 1;
+            return -1;
+        }
+        isc->NextChar++;
+        return (u8)ret;
+    case 1: /* __UngetAChar */
+        if (!isc->NullCharDetected) {
+            isc->NextChar--;
+        } else {
+            isc->NullCharDetected = 0;
+        }
+        return ch;
+    case 2: /* __TestForError */
+        return isc->NullCharDetected;
+    }
+    return 0;
 }
 
 char* strchr(const char* str, int chr) {

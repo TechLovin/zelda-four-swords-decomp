@@ -228,9 +228,7 @@ static inline f32 sqrtf(f32 x) {
 }
 
 static inline void setFlag(s32 flag, u8 value) {
-    if (flag != 0) {
-        fn_802D8050(fn_802D6A9C(), flag, value, 0xFF);
-    }
+    fn_802D8050(fn_802D6A9C(), flag, value, 0xFF);
 }
 
 static inline void setCameraTarget(UnkStruct_8053AB10_0x24* camera, f32 x, f32 y) {

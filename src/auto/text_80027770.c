@@ -36,3 +36,18 @@ private:
     BOOL mLevel;
 };
 #pragma cplusplus reset
+
+void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
+    for (; n != 0; n--) {
+        *dst++ = *s1++;
+        *dst++ = *s2++;
+    }
+}
+
+void fn_8002811C(JSUPtrList* list);
+void fn_8002819C(JSUPtrList* list);
+void fn_800280E8(void) {
+    fn_8002811C(&lbl_8052E184);
+    fn_8002819C(&lbl_8052E19C);
+}
+

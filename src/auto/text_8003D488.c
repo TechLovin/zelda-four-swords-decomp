@@ -250,6 +250,20 @@ struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
     /* 0x20 */ void* linkVtbl;
 }; // size 0x24
 
+/* JAUBankTableLink::JAUBankTableLink */
+static inline JAUBankTableLink* constructBankTableLink(JAUBankTableLink* self, u32 id, JASBank** banks, u32 count) {
+    fn_80086E2C(self, (JAUBankTable*)self);
+    self->vtbl = lbl_80493660;
+    self->vtbl = lbl_80495588;
+    self->mBanks.mTable = banks;
+    self->mBanks.mSize = count;
+    memset(self->mBanks.mTable, 0, count * sizeof(JASBank*));
+    self->mId = id;
+    self->linkVtbl = lbl_80495574;
+    self->vtbl = lbl_80495574 + 8;
+    return self;
+}
+
 typedef struct JAUSectionHeap {
     /* 0x000 */ u8 unk_0x000[0xD8];
     /* 0x0D8 */ JKRHeap* mHeap;
@@ -507,9 +521,10 @@ extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         JASBank** banks = new JASBank*[count];
         if (banks != NULL) {
-            bankTable = new JAUBankTableLink(id, banks, count);
-            if (bankTable != NULL) {
-                self->mBuildingBankTable = bankTable;
+            JAUBankTableLink* link = new JAUBankTableLink(id, banks, count);
+            bankTable = link;
+            if (link != NULL) {
+                self->mBuildingBankTable = link;
             }
         }
     }

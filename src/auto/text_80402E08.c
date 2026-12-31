@@ -42,3 +42,12 @@ extern const f32 lbl_80543868; /* 0.5f */
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" void fn_80402E08(UnkPane* self, f32 x, f32 y) {
+    J2DPane* pane = self->mPane;
+
+    pane->move(self->mCenterX + x - pane->getWidth() * lbl_80543868,
+               self->mCenterY + y - pane->getHeight() * lbl_80543868);
+}
+#pragma cplusplus reset

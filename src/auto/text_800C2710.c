@@ -3689,6 +3689,14 @@ extern "C" void* fn_800CEC84(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+extern "C" u8 lbl_8049BD74[];
+extern "C" u8* fn_800CEC9C(const void* base, u32 offset) {
+    if (offset == 0) {
+        return 0;
+    }
+    return (u8*)base + offset;
+}
+
 #pragma cplusplus reset
 extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
     anm->base.unk_0x1E = data->mTrackNum;

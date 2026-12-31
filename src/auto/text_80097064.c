@@ -239,6 +239,22 @@ void fn_800A4870(void) {
 
 }
 
+J3DAnmColor* fn_800A518C(J3DAnmColor* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A338;
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->vtable = lbl_80499B5C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 /* constructor, with the base class's inlined */
 J3DAnmKeyLoader* fn_800A52A4(J3DAnmKeyLoader* self) {
     self->vtable = lbl_80499B10;

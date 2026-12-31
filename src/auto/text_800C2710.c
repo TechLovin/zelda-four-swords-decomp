@@ -603,13 +603,15 @@ f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
 
 #pragma cplusplus on
 extern "C" f32 fn_800C5430(const J3DAnmClusterKey* self, u16 idx) {
-    switch (self->mAnmTable[idx].mMaxFrame) {
+    const J3DAnmKeyTableBase* table = self->mAnmTable;
+
+    switch (table[idx].mMaxFrame) {
     case 0:
         return 1.0f;
     case 1:
-        return self->mWeight[self->mAnmTable[idx].mOffset];
+        return self->mWeight[table[idx].mOffset];
     default:
-        return fn_800C7270(&self->mAnmTable[idx], &self->mWeight[self->mAnmTable[idx].mOffset], self->base.mFrame);
+        return fn_800C7270(&table[idx], &self->mWeight[table[idx].mOffset], self->base.mFrame);
     }
 }
 #pragma cplusplus reset
@@ -1189,6 +1191,26 @@ void fn_800D8414(J3DTevBlock2* self) {
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D8D58(J3DTevBlock* self, u32 flags) {
+    if ((flags >> 16) & 0xF) {
+        self->diffTexNo();
+    }
+    if (flags & 0x04000000) {
+        self->diffTevReg();
+    }
+    if ((flags >> 20) & 0xF) {
+        self->diffTevStage();
+        if (flags & 0x08000000) {
+            self->diffTevStageIndirect();
+        }
+    }
+    if (flags & 0x01000000) {
+        self->diffTexCoordScale();
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800D9020(J3DTevBlockPatched* self) {

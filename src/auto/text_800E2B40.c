@@ -305,6 +305,14 @@ void fn_800E3890(u32 arg0) {
 extern "C" void fn_800E3920(UnkClass_800E3920* self, u8* arg1) {
     self->unkVirtual_0x08(arg1 + 0x88);
 }
+
+J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize) {
+    self->vtable = lbl_8049BDF8;
+    self->mpDisplayList = displayList;
+    self->mDisplayListSize = displayListSize;
+    return self;
+}
+
 #pragma cplusplus reset
 void fn_800E3968(const J3DShapeDraw* self) {
     fn_8005FC54(self->mpDisplayList, self->mDisplayListSize);
@@ -366,6 +374,8 @@ void fn_800E48EC(J3DIndTexMtxInfo* __restrict dst, const J3DIndTexMtxInfo* __res
 }
 
 void fn_800E4910(J3DFogInfo* __restrict dst, const J3DFogInfo* __restrict src) {
+    int i;
+
     dst->mType = src->mType;
     dst->mAdjEnable = src->mAdjEnable;
     dst->mCenter = src->mCenter;
@@ -377,16 +387,9 @@ void fn_800E4910(J3DFogInfo* __restrict dst, const J3DFogInfo* __restrict src) {
     dst->mColor.g = src->mColor.g;
     dst->mColor.b = src->mColor.b;
     dst->mColor.a = src->mColor.a;
-    dst->mFogAdjTable[0] = src->mFogAdjTable[0];
-    dst->mFogAdjTable[1] = src->mFogAdjTable[1];
-    dst->mFogAdjTable[2] = src->mFogAdjTable[2];
-    dst->mFogAdjTable[3] = src->mFogAdjTable[3];
-    dst->mFogAdjTable[4] = src->mFogAdjTable[4];
-    dst->mFogAdjTable[5] = src->mFogAdjTable[5];
-    dst->mFogAdjTable[6] = src->mFogAdjTable[6];
-    dst->mFogAdjTable[7] = src->mFogAdjTable[7];
-    dst->mFogAdjTable[8] = src->mFogAdjTable[8];
-    dst->mFogAdjTable[9] = src->mFogAdjTable[9];
+    for (i = 0; i < 10; i++) {
+        dst->mFogAdjTable[i] = src->mFogAdjTable[i];
+    }
 }
 
 void fn_800E49BC(J3DNBTScaleInfo* __restrict dst, const J3DNBTScaleInfo* __restrict src) {

@@ -1673,6 +1673,17 @@ extern TRKCPUState gTRKCPUState;
 extern TRKStepStatus lbl_80497A0C; // gTRKStepStatus
 extern TRKExceptionStatus gTRKExceptionStatus_804979FC;
 extern s32 fn_80064DF0(u32* instruction, u32 address); // TRKTargetReadInstruction
+extern s32 fn_80064E3C(void* data, u32 start, u32* length, s32 accessOptions, BOOL read); // TRKTargetAccessMemory
+extern s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count);       // TRKReadBuffer_ui32
+extern s32 fn_800612F4(TRKBuffer* buffer, const u32* data, s32 count); // TRKAppendBuffer_ui32
+extern u32 fn_800636A0(void);                                          // __TRK_get_MSR
+extern u32 lbl_804B8618[]; // one u32 in .bss; unsized so it isn't addressed as small data
+
+#define DS_InvalidMemory 0x700
+#define DS_InvalidRegister 0x701
+#define PPC_EXCEPTION_PROGRAM 0x700
+#define PPC_EXCEPTION_TRACE 0xD00
+#define TRK_SUPPORT_TRAP 0x0FE00000 // trap instruction that asks the debugger for support (twui r0, 0)
 extern void fn_800656EC(u32 data, u32 start, u32* length); // TRK__write_aram
 extern void fn_800658D8(u32 data, u32 start, u32* length); // TRK__read_aram
 

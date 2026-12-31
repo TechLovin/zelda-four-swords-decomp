@@ -652,10 +652,8 @@ void fn_800CDFF8(J3DMtxCalc* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const Mtx mtx) {
-    lbl_80536E24.x = scale->x;
-    lbl_80536E24.y = scale->y;
-    lbl_80536E24.z = scale->z;
+extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec& scale, const Mtx& mtx) {
+    lbl_80536E24 = scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
 #pragma cplusplus reset

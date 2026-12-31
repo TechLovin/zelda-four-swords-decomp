@@ -4664,6 +4664,23 @@ extern "C" void fn_800D6CEC(J3DTexGenBlock* self, u32 flags) {
         }
     }
 }
+
+void fn_800D6D54(J3DTexGenBlockBasic* self) {
+    u32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            fn_800C051C(self->mTexMtx[i], i);
+        }
+    }
+}
+
+void fn_800D6DAC(J3DTexGenBlockBasic* self) {
+    if (self->mTexGenNum != 0) {
+        fn_800BFFEC(self->mTexGenNum, self->mTexCoord);
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_800D7F78(J3DTevBlockPatched* self) {
@@ -4932,6 +4949,10 @@ void fn_800D91D8(void) {
 void fn_800D91DC(J3DTevBlock1* self) {
     GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x0);
     GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x4);
+}
+
+void fn_800D92CC(J3DTevBlock1* self) {
+    GDWriteBPCmd(self->mIndTevStage[0].mInfo | 0x10 << 24);
 }
 
 void fn_800D9AAC(J3DTevBlockPatched* self) {
@@ -5318,6 +5339,22 @@ extern "C" void fn_800DDD64(J3DTevBlock16* block, u32 idx, u8 sel) {
 
 extern "C" void fn_800DDD70(J3DTevBlock16* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
+}
+
+u8 fn_800DDD80(J3DTevBlock16* block, u32 idx) {
+    return block->mTevKColorSel[idx];
+}
+
+void fn_800DDD8C(J3DTevBlock16* block, u32 idx, u8 sel) {
+    block->mTevKAlphaSel[idx] = sel;
+}
+
+void fn_800DDD98(J3DTevBlock16* block, u32 idx, const u8* sel) {
+    block->mTevKAlphaSel[idx] = *sel;
+}
+
+u8 fn_800DDDA8(J3DTevBlock16* block, u32 idx) {
+    return block->mTevKAlphaSel[idx];
 }
 
 #pragma cplusplus reset

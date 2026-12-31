@@ -490,9 +490,10 @@ void fn_80029BF0(void) {
     lbl_8053A304++;
 }
 #pragma pop
-void fn_8002A1E4(s32 arg0, s32 arg1) {
-    lbl_8053A2FC = arg0;
-    lbl_80539BC4 = arg1;
+/* JASDriver::registerMixCallback */
+void fn_8002A1E4(JASMixCallback callback, s32 mixMode) {
+    *(JASMixCallback*)&lbl_8053A2FC = callback;
+    lbl_80539BC4 = mixMode;
 }
 
 f32 fn_8002A1F0(void) {

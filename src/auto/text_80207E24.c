@@ -8,3 +8,11 @@ typedef struct UnkActor_80207E24 {
 } UnkActor_80207E24;
 
 void fn_80208244(UnkActor_80207E24* self, s32 state);
+
+void fn_80207E24(UnkActor_80207E24* self) {
+    switch (self->unk_0x248) {
+    case 4:
+        fn_80208244(self, 2);
+        break;
+    }
+}

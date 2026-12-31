@@ -38,3 +38,13 @@ BOOL fn_8024E03C(UnkPlayer* player) {
     return FALSE;
 }
 
+BOOL fn_8024E060(UnkPlayer* player) {
+    if (player->unk_0x454 != 0) {
+        return FALSE;
+    }
+    if (player->unk_0xCE8 == 1) {
+        return FALSE;
+    }
+    return player->unk_0x1216 != 1;
+}
+

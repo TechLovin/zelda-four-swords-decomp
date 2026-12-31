@@ -127,6 +127,10 @@ void fn_80095BC8(void) {
 
 }
 
+void fn_800965F0(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xB2) = arg1;
+}
+
 void fn_80096B64(void) {
 
 }

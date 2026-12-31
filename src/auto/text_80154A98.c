@@ -120,6 +120,6 @@ void fn_80154A98(UnkActor_80154A98* self) {
             params.unk_0x1F = 0;
             params.mMtx = &mtx;
         }
-        fn_801F06F0(self, lbl_80465DE8, self->unk_0x90 * 3 + self->unk_0x250 + 0x49, lbl_8053D334, lbl_8053D334, &params, 7);
+        fn_801F06F0(self, lbl_80465DE8, self->unk_0x90 * 3 + 0x49 + self->unk_0x250, 1.0f, 1.0f, &params, 7);
     }
 }

@@ -52,3 +52,11 @@ s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32
 void fn_80328DCC(UnkActor_80328DCC* self);
 }
 
+void fn_80328DCC(UnkActor_80328DCC* self) {
+    if (self->unk_0x004 < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80471918);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, 0x17A, lbl_80541CE0, lbl_80541CE0, NULL);
+    }
+
+    fn_803075AC(self->unk_0x198, self->unk_0x004, &self->mPos, 0x17A, 0, 2, -1, 0, 0, 0);
+}

@@ -14,3 +14,6 @@ extern const f32 lbl_8053DF00;
 
 void fn_801F06F0(UnkActor_801840A0* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 
+void fn_801840A0(UnkActor_801840A0* self) {
+    fn_801F06F0(self, lbl_80466EC0, self->unk_0x24C + 0x145, lbl_8053DF00, lbl_8053DF00, NULL, 7);
+}

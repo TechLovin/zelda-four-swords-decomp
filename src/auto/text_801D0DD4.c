@@ -25,3 +25,16 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 UnkScene* fn_802D6A9C(void);
+
+static inline u8 isUnk131DF(s32 layer) {
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
+BOOL fn_801D0DD4(UnkActor* self) {
+    s32 layer = self->mLayer;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+        return (self->unk_0x230 & 0x18) != 0;
+    }
+    return self->unk_0x14 <= lbl_8053EFC4 ? TRUE : FALSE;
+}

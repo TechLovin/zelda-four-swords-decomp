@@ -786,7 +786,7 @@ extern void* __cpReg;
 #define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)__cpReg + (offset)))
 #define GX_SET_CP_REG(offset, val) (*(volatile u16*)((volatile u16*)__cpReg + (offset)) = (val))
 #define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
+    ((reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 
 extern GXFifoObj* lbl_8053A6C8; // CPUFifo
 extern GXFifoObj* lbl_8053A6CC; // GPFifo
@@ -3851,6 +3851,18 @@ void fn_8005A248(void) {
 void fn_8005A26C(u8 link) {
     SET_REG_FIELD(__GXData->cpEnable, 1, 4, link ? 1 : 0);
     GX_SET_CP_REG(1, __GXData->cpEnable);
+}
+
+void fn_8005A2A0(u32 hiWatermarkInt, u8 loWatermarkInt) {
+    SET_REG_FIELD(__GXData->cpEnable, 1, 2, hiWatermarkInt);
+    SET_REG_FIELD(__GXData->cpEnable, 1, 3, loWatermarkInt);
+    GX_SET_CP_REG(1, __GXData->cpEnable);
+}
+
+void fn_8005A2D0(u32 hiWatermarkClr, u8 loWatermarkClr) {
+    SET_REG_FIELD(__GXData->cpClr, 1, 0, hiWatermarkClr);
+    SET_REG_FIELD(__GXData->cpClr, 1, 1, loWatermarkClr);
+    GX_SET_CP_REG(2, __GXData->cpClr);
 }
 
 OSThread* fn_8005A44C(void) {

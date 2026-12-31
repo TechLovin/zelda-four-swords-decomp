@@ -222,6 +222,7 @@ public:
     /* 0x400 */ void* unk_0x400[5];
 }; // size 0x414
 
+#pragma always_inline on /* the constructor is over the inliner's size limit */
 inline UnkActor::UnkActor() : UnkBase_8010E074(lbl_804AE088) {
     unk_0x350 = 0;
     unk_0x354 = 0;

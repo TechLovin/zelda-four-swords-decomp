@@ -1262,6 +1262,40 @@ void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette) {
     fn_800925B8(self, img, palette, tlutName);
 }
 
+void fn_80092748(JUTTexture* self); /* JUTTexture::init */
+#pragma dont_inline on
+void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName) {
+    if (img != NULL) {
+        self->mTexInfo = (ResTIMG*)img;
+        self->mTexData = (u8*)self->mTexInfo + self->mTexInfo->imageOffset;
+        if (self->mTexInfo->imageOffset == 0) {
+            self->mTexData = (u8*)self->mTexInfo + sizeof(ResTIMG);
+        }
+        if (self->mFlags & JUTTEXTURE_OWNS_PALETTE) {
+            dtor_80084580(self->mEmbPalette);
+        }
+        self->mEmbPalette = palette;
+        self->mFlags &= JUTTEXTURE_OWNS_TEXINFO;
+        self->mAttachedPalette = NULL;
+        if (palette != NULL) {
+            self->mTlutName = tlutName;
+            if (tlutName != palette->mTlutName) {
+                fn_8008EBCC(palette, tlutName, palette->mFormat, palette->mTransparency, palette->mNumColors,
+                            palette->mColorTable);
+            }
+        }
+        self->mWrapS = self->mTexInfo->wrapS;
+        self->mWrapT = self->mTexInfo->wrapT;
+        self->mMinFilter = self->mTexInfo->minFilter;
+        self->mMagFilter = self->mTexInfo->magFilter;
+        self->mMinLOD = self->mTexInfo->minLOD;
+        self->mMaxLOD = self->mTexInfo->maxLOD;
+        self->mLODBias = self->mTexInfo->LODBias;
+        fn_80092748(self);
+    }
+}
+#pragma dont_inline reset
+
 void fn_800926F0(JUTTexture* self, JUTPalette* palette) {
     if (self->mTexInfo->indexTexture) {
         if (palette == NULL && self->mEmbPalette != NULL) {

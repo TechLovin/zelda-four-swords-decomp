@@ -92,4 +92,23 @@ extern "C" s32 fn_8002AC14(JASChannel* self) {
     self->mStatus = 1;
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002AD9C(JASChannel* self, u16 directRelease) {
+    if (self->mStatus != 1) {
+        return;
+    }
+    if (directRelease) {
+        self->mOscillators[0].mDirectRelease = directRelease;
+    }
+    for (u32 i = 0; i < 2; i++) {
+        if (self->mOscillators[i].mData) {
+            fn_8002D8D4(&self->mOscillators[i]);
+        }
+    }
+    fn_8002C874(self->mDspChannel, self->mPriority >> 8);
+    self->mStatus = 2;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset

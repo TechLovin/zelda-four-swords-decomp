@@ -31,3 +31,19 @@ extern f32 lbl_8053EDC0;
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_801EE434(void* arg0);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801C1768(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        self->unk_0x2C0[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_80469424[i], 0, 0, NULL, NULL, 1, lbl_8053EDC0);
+    }
+    for (i = 0; i < 4; i++) {
+        fn_8013CC50(self->mLayer, &self->mPos, lbl_8053EDB8[i], 0, 0, NULL, NULL, 1, lbl_8053EDC0);
+    }
+    fn_801EE434(self->unk_0x2B0);
+    self->unk_0x2B0 = NULL;
+    fn_801F0E34(self, 0x50049, 0);
+    self->unk_0x24C = 0;
+    self->unk_0x248 = 4;
+}

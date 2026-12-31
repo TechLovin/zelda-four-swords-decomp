@@ -763,6 +763,9 @@ extern "C" void* fn_8007CD50(JKRArchive* self, const char* path) {
     return 0;
 }
 #pragma cplusplus reset
+
+/* JKRArchive::getResource(type, name) */
+#pragma dont_inline on
 extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
     SDIFileEntry* fileEntry;
 
@@ -776,6 +779,7 @@ extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
     }
     return 0;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma cplusplus on

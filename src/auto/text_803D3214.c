@@ -60,6 +60,18 @@ s64 OSGetTime(void);
 s32 fn_80058748(s32 chan, u64* serialNo); // CARDGetSerialNo
 s32 fn_803B9BDC(UnkStruct_8051C1A0* self);
 
+static inline u8 getSlotFlags(void) {
+    return lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65;
+}
+
+static inline void setSlotFlags(u8 flags) {
+    lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 = flags;
+}
+
+static inline u32 getSlotUnk08(void) {
+    return lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x08;
+}
+
 static inline SaveSlot* getCurrentSlot(void) {
     return &lbl_8050EC80.mSlots[lbl_8050EC80.mIndex];
 }
@@ -73,11 +85,11 @@ void fn_803D3214(UnkStruct_803D3214* self) {
         self->unk_0x2177 = 0;
         lbl_8053AAF8->unk_0xFF = 1;
         lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].mSaveTime = OSGetTime();
-        if (!(lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 & 1)) {
-            lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 |= 1;
+        if (!(getSlotFlags() & 1)) {
+            setSlotFlags(getSlotFlags() | 1);
         }
-        if (lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x08 & 1) {
-            lbl_8050EC80.mSlots[lbl_8050EC80.mIndex].unk_0x65 |= 2;
+        if (getSlotUnk08() & 1) {
+            setSlotFlags(getSlotFlags() | 2);
         }
         fn_80058748(lbl_8051C1A0.mChannel, &serialNo);
         lbl_8050EC80.mSerialNo = serialNo;

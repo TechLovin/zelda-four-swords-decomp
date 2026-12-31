@@ -1,2 +1,52 @@
 /* Functions from 0x8023E45C to 0x8023E7B0, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+typedef struct UnkPlayer {
+    /* 0x000 */ u8 unk_0x0[0x8];
+    /* 0x008 */ Vec3f mPos;
+    /* 0x014 */ u8 unk_0x14[0x18];
+    /* 0x02C */ Vec3f unk_0x2C; /* set together with mPos */
+    /* 0x038 */ u8 unk_0x38[0xC74];
+    /* 0xCAC */ u8 unk_0xCAC;
+} UnkPlayer;
+
+typedef struct UnkPlayerManager {
+    /* 0x00 */ s32 unk_0x0;
+    /* 0x04 */ UnkPlayer* unk_0x4[4];
+} UnkPlayerManager;
+
+extern UnkPlayerManager* lbl_8053AC90;
+extern Vec3f lbl_804CF460; /* returned when there's no active player */
+
+static inline u8 isPlayerActive(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= 4) {
+        return 0;
+    }
+    if (lbl_8053AC90->unk_0x4[index] == NULL) {
+        return 0;
+    }
+    return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
+}
+
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
+static inline void setPlayerPos(UnkPlayer* player, f32 x, f32 y, f32 z) {
+    Vec3f_set(&player->mPos, x, y, z);
+    Vec3f_set(&player->unk_0x2C, x, y, z);
+}

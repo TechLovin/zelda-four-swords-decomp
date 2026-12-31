@@ -12,3 +12,10 @@ void fn_801583D4(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_801583E4(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+

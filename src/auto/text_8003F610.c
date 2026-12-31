@@ -1228,10 +1228,11 @@ extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't ad
 // TRKReadBuffer
 static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
+    u32 bytesLeft = buffer->length - buffer->position;
 
-    if (length > buffer->length - buffer->position) {
+    if (length > bytesLeft) {
         error = DSERR_MessageBufferReadError;
-        length = buffer->length - buffer->position;
+        length = bytesLeft;
     }
     fn_80003488(data, &buffer->data[buffer->position], length);
     buffer->position += length;
@@ -5959,6 +5960,61 @@ void __GXSetIndirectMask(u32 mask) {
     __GXData->bpSent = 0;
 }
 
+void __GXFlushTextureState(void) {
+    GX_WRITE_BP_REG(__GXData->iref);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005E9E0(s32 id, s32 mode) {
+    u32* ctmp;
+    u32* atmp;
+    u32 tevReg;
+
+    if (id == 0) {
+        ctmp = &lbl_804974B0[0][mode];
+        atmp = &lbl_804974B0[2][mode];
+    } else {
+        ctmp = &lbl_804974B0[1][mode];
+        atmp = &lbl_804974B0[3][mode];
+    }
+
+    tevReg = __GXData->tevc[id];
+    tevReg = (*ctmp & ~0xFF000000) | (tevReg & 0xFF000000);
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->tevc[id] = tevReg;
+
+    tevReg = __GXData->teva[id];
+    tevReg = (*atmp & ~0xFF00000F) | (tevReg & 0xFF00000F);
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->teva[id] = tevReg;
+
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+    u32 tevReg = __GXData->tevc[stage];
+
+    SET_REG_FIELD(tevReg, 4, 12, a);
+    SET_REG_FIELD(tevReg, 4, 8, b);
+    SET_REG_FIELD(tevReg, 4, 4, c);
+    SET_REG_FIELD(tevReg, 4, 0, d);
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->tevc[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+    u32 tevReg = __GXData->teva[stage];
+
+    SET_REG_FIELD(tevReg, 3, 13, a);
+    SET_REG_FIELD(tevReg, 3, 10, b);
+    SET_REG_FIELD(tevReg, 3, 7, c);
+    SET_REG_FIELD(tevReg, 3, 4, d);
+    GX_WRITE_BP_REG(tevReg);
+    __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
 void fn_80060AB4(void) {
     GX_SET_CP_REG(2, 4);
 }
@@ -6108,8 +6164,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     }
     return error;
 }
-
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     s32 error;
     u8* bigEndianData;

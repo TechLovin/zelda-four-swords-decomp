@@ -124,10 +124,11 @@ void fn_800AE1A0(J2DTevBlock16* self, u16 fontNo) {
     self->mFontNo = fontNo;
 }
 
-void fn_800AE350(J2DTevBlock16* self, u32 index, J2DIndTevStage stage) {
+#pragma cplusplus on
+extern "C" void fn_800AE350(J2DTevBlock16* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;
 }
-
+#pragma cplusplus reset
 J2DIndTevStage* fn_800AE364(J2DTevBlock16* self, u32 index) {
     return &self->mIndTevStage[index];
 }

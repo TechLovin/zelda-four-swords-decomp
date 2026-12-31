@@ -23,6 +23,44 @@ typedef struct JSUIosBase {
 extern u8 lbl_80499018[]; /* JSUIosBase's vtable */
 extern u8 lbl_80499028[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_8049904C[]; /* JSUInputStream's vtable */
+extern u8 lbl_80499090[]; /* JSUFileInputStream's vtable */
+
+typedef enum JSUStreamSeekFrom {
+    JSUStreamSeekFrom_SET,
+    JSUStreamSeekFrom_CUR,
+    JSUStreamSeekFrom_END
+} JSUStreamSeekFrom;
+
+typedef struct JSUMemoryInputStream {
+    /* 0x00 */ JSUIosBase base;
+    /* 0x08 */ const void* mBuffer;
+    /* 0x0C */ s32 mLength;
+    /* 0x10 */ s32 mPosition;
+} JSUMemoryInputStream; // size 0x14
+
+#pragma cplusplus on
+class JKRFile {
+public:
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual bool open(const char* path);
+    /* 0x10 */ virtual void close();
+    /* 0x14 */ virtual s32 readData(void* buffer, s32 length, s32 offset);
+    /* 0x18 */ virtual s32 writeData(const void* buffer, s32 length, s32 offset);
+    /* 0x1C */ virtual s32 getFileSize() const;
+
+    bool isAvailable() const { return mIsAvailable; }
+
+private:
+    /* 0x04 */ u8 unk_0x04[0x14];
+    /* 0x18 */ bool mIsAvailable;
+};
+
+struct JSUFileInputStream {
+    /* 0x00 */ JSUIosBase base;
+    /* 0x08 */ JKRFile* mFile;
+    /* 0x0C */ s32 mPosition;
+}; // size 0x10
+#pragma cplusplus reset
 
 void dtor_80084580(void* ptr);
 void fn_80086F44(JSUPtrList* self);

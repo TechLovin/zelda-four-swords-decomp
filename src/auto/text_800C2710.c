@@ -1260,13 +1260,28 @@ typedef struct J3DModel {
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mModelData;
     /* 0x08 */ u32 mFlags;
-    /* 0x0C */ u8 unk_0x0C[0x48];
+    /* 0x0C */ u32 mDiffFlag;
+    /* 0x10 */ void* mCalcCallBack;
+    /* 0x14 */ u32 mUserArea;
+    /* 0x18 */ Vec mBaseScale;
+    /* 0x24 */ Mtx mBaseTransformMtx;
     /* 0x54 */ Mtx mInternalView;
     /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
-    /* 0xBC */ u8 unk_0xBC[0x8];
+    /* 0xBC */ u8 unk_0xBC[0x4];
+    /* 0xC0 */ void* mMatPacket;
     /* 0xC4 */ J3DShapePacket* mShapePacket;
-} J3DModel; /* the rest isn't known yet */
+    /* 0xC8 */ void* mDeformData;
+    /* 0xCC */ void* mSkinDeform;
+    /* 0xD0 */ void* mVtxColorCalc;
+    /* 0xD4 */ void* unk_0xD4;
+    /* 0xD8 */ void* unk_0xD8;
+} J3DModel; /* size = 0xDC */
+
+void fn_80046898(Mtx mtx); /* PSMTXIdentity */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+void fn_800BC900(void);    /* J3DShapePacket::J3DShapePacket */
+void fn_800BC958(void);    /* J3DShapePacket::~J3DShapePacket */
 #pragma cplusplus reset
 
 void fn_800C8C10(J3DJoint* self);     /* J3DJoint::entryIn */

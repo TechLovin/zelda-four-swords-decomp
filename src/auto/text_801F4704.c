@@ -18,3 +18,7 @@ void fn_801F470C(void) {
 
 }
 
+u32 fn_801F4710(UnkStruct_801F4710* arg0) {
+    return arg0->unk_0x90 >> 27;
+}
+

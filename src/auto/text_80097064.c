@@ -1,5 +1,6 @@
 /* Functions from 0x80097064 to 0x800A6898, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -1696,6 +1697,33 @@ extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
     self->unk_0x30 = y;
     self->unk_0x34 = 0.0f;
 }
+
+#pragma cplusplus on
+extern "C" int fn_8006B4E8(char* str, u32 size, const char* format, va_list args); /* vsnprintf */
+extern "C" void fn_8009C230(J2DPrint* self); /* J2DPrint::initiate */
+extern "C" f32 fn_8009B3AC(J2DPrint* self, const u8* str, u32 length, s32 width, u16* lineOffsets, TVec2* size, u8 alpha, bool draw); /* J2DPrint::parse */
+extern u8 lbl_8053A9AC; /* set when the text didn't fit in mStrBuff */
+extern "C" f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* format, ...) {
+    va_list args;
+    TVec2 size;
+
+    fn_8009AF54(self, x, y);
+    va_start(args, format);
+    fn_8009C230(self);
+    int length = fn_8006B4E8(lbl_8053A9A0, lbl_8053A9A8, format, args);
+    va_end(args);
+    if (length < 0) {
+        return 0.0f;
+    }
+    if (length >= lbl_8053A9A8) {
+        length = lbl_8053A9A8 - 1;
+        lbl_8053A9AC = true;
+    }
+    fn_8009B3AC(self, (const u8*)lbl_8053A9A0, length, 0x7FFFFFFF, 0, &size, alpha, true);
+    return size.x;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -13,3 +13,10 @@ typedef struct UnkStruct_801B94C8 {
 extern void* lbl_804A3B10[]; /* vtable */
 
 void* fn_801D0F40(void* self); /* base class constructor */
+
+UnkStruct_801B94C8* fn_801B94C8(UnkStruct_801B94C8* self) {
+    fn_801D0F40(self);
+    self->vtable = lbl_804A3B10;
+    self->unk_0x2A8 = 0;
+    return self;
+}

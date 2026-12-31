@@ -118,7 +118,7 @@ struct JAUSeqDataMgr_SeqCollection {
 }; // size 0x18
 
 extern "C" {
-extern u8 lbl_80491790[];    /* JAISeqDataMgr's vtable */
+extern void* lbl_80491790[]; /* JAISeqDataMgr's vtable */
 extern void* lbl_804954A0[]; /* JAUSeqDataMgr_SeqCollection's vtable */
 void fn_8003BEC8(JAUDynamicSeqDataBlocks* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */

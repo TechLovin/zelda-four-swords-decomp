@@ -279,6 +279,32 @@ void fn_80071098(GDLObj* dl, void* start, u32 length);     /* GDInitGDLObj */
 void fn_800710B0(void);                                    /* GDFlushCurrToMem */
 void fn_800710DC(void);                                    /* GDPadCurr32 */
 
+void fn_800BB618(J3DVertexData* self) {
+    self->mVtxNum = 0;
+    self->mNrmNum = 0;
+    self->mColNum = 0;
+    self->unk_0x0C = 0;
+    self->mPacketNum = 0;
+    self->mVtxAttrFmtList = NULL;
+    self->mVtxPosArray = NULL;
+    self->mVtxNrmArray = NULL;
+    self->mVtxNBTArray = NULL;
+    self->mVtxColorArray[0] = NULL;
+    self->mVtxColorArray[1] = NULL;
+    self->mVtxTexCoordArray[0] = NULL;
+    self->mVtxTexCoordArray[1] = NULL;
+    self->mVtxTexCoordArray[2] = NULL;
+    self->mVtxTexCoordArray[3] = NULL;
+    self->mVtxTexCoordArray[4] = NULL;
+    self->mVtxTexCoordArray[5] = NULL;
+    self->mVtxTexCoordArray[6] = NULL;
+    self->mVtxTexCoordArray[7] = NULL;
+    self->mVtxPosFrac = 0;
+    self->mVtxPosType = 4; /* GX_F32 */
+    self->mVtxNrmFrac = 0;
+    self->mVtxNrmType = 4; /* GX_F32 */
+}
+
 void fn_800BB6E0(J3DVertexBuffer* self) {
     self->mVtxData = NULL;
     self->mVtxPosArray[0] = self->mVtxPosArray[1] = NULL;

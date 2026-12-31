@@ -84,9 +84,9 @@ struct J2DTevBlock {
     /* 0x38 */ virtual void unk_0x38();
     /* 0x3C */ virtual void unk_0x3C();
     /* 0x40 */ virtual void unk_0x40();
-    /* 0x44 */ virtual void unk_0x44();
+    /* 0x44 */ virtual void setTevKColorSel(u32 index, u8 sel);
     /* 0x48 */ virtual void unk_0x48();
-    /* 0x4C */ virtual void unk_0x4C();
+    /* 0x4C */ virtual void setTevKAlphaSel(u32 index, u8 sel);
     /* 0x50 */ virtual void unk_0x50();
     /* 0x54 */ virtual void unk_0x54();
     /* 0x58 */ virtual u8 getTevStageNum();

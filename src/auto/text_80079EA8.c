@@ -103,7 +103,7 @@ typedef struct JKRAramArchive {
     /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ s32 mCompression;
     /* 0x60 */ s32 mMountDirection;
-    /* 0x64 */ JKRDisposer* mBlock;
+    /* 0x64 */ JKRAramBlock* mBlock;
     /* 0x68 */ JKRDisposer* mDvdFile;
 } JKRAramArchive;
 

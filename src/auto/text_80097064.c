@@ -380,7 +380,7 @@ typedef f32 Mtx[3][4];
 class J2DPane {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();
-    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x0C */ virtual u16 getTypeID() const;
     /* 0x10 */ virtual void unkVirtual_0x10();
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void unkVirtual_0x18();

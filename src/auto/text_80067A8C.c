@@ -794,6 +794,12 @@ void exit(int status) {
     _ExitProcess();
 }
 
+void fn_80067D38(void* ptr) {
+    __begin_critical_region(1);
+    fn_80067DA8(get_malloc_pool(), ptr);
+    __end_critical_region(1);
+}
+
 void fn_80067DA8(__mem_pool_obj* pool, void* ptr) {
     u32 size;
 

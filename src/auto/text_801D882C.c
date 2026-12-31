@@ -55,33 +55,6 @@ static inline f32 invSqrt(f32 x) {
     return lbl_8053F1E8 * guess * (lbl_8053F1EC - x * (guess * guess));
 }
 
-static inline void Vec2f_Set(Vec2f* v, f32 x, f32 y) {
-    v->x = x;
-    v->y = y;
-}
-
-static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
-    v->x *= scale;
-    v->y *= scale;
-}
-
-static inline void Vec2f_Sub(Vec2f* dst, const Vec2f* a, const Vec2f* b) {
-    Vec2f_Set(dst, a->x - b->x, a->y - b->y);
-}
-
-static inline f32 Vec2f_LengthSq(const Vec2f* v) {
-    return v->x * v->x + v->y * v->y;
-}
-
-static inline void Vec2f_Normalize(Vec2f* v) {
-    f32 lengthSq = Vec2f_LengthSq(v);
-
-    if (lengthSq <= lbl_8053F1E4 * lbl_80539D44[0]) {
-        return;
-    }
-    Vec2f_Scale(v, invSqrt(lengthSq));
-}
-
 void fn_801D882C(UnkClass_801DA504* self) {
     switch (self->mState) {
     case 11:

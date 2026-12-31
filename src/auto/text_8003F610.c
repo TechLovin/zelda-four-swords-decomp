@@ -1,5 +1,13 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct QueueEntry {
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
+} QueueEntry;
+typedef struct Queue {
+    /* 0x000 */ QueueEntry entries[32];
+} Queue;
+
 
 // Dolphin SDK OS.c
 typedef u8 __OSException;
@@ -3304,6 +3312,12 @@ s32 fn_8005DAD8(void *arg0) {
 
 void fn_8005E988(void) {
 
+}
+
+static Queue lbl_804B2650;
+void TRK_board_display(Queue* queue);
+void TRKNubWelcome(void) {
+    TRK_board_display(&lbl_804B2650);
 }
 
 s32 fn_800618C0(void) {

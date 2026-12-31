@@ -61,10 +61,24 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
     fn_802D6D70(fn_802D6A9C(), &entryPos, &entryKey, params, id);
 }
 
+static inline void addEntry(UnkStruct_802C1778* self) {
+    Vec2f pos;
+    Vec2f key;
+    u32 params = makeParams(self->unk_0x23C, self->unk_0x2B5, self->unk_0x280, getEntryId(self), self->mLayer);
+    u32 id = self->unk_0x238;
+
+    key.x = self->unk_0x230;
+    key.y = self->unk_0x234;
+    pos.x = self->mPosX;
+    pos.y = self->mPosY;
+    addEntryCopy(&pos, &key, params, id);
+    self->unk_0x2A8 = 0xFFFF;
+}
+
 void fn_802C1778(UnkStruct_802C1778* self) {
     if (self->mLayer >= 8 && self->unk_0x2A8 != 0xFFFF) {
         if (fn_8022F478(self->unk_0x23C) == TRUE) {
-            if (!isState(self->unk_0x23C, self->unk_0x198)) {
+            if (fn_8023EF50(self->unk_0x23C) != getState(self)) {
                 return;
             }
         } else if (fn_8022F478(self->unk_0xD0) == TRUE && self->unk_0x240 == 10) {
@@ -78,7 +92,7 @@ void fn_802C1778(UnkStruct_802C1778* self) {
         {
             Vec2f pos;
             Vec2f key;
-            u32 params = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8, self->mLayer);
+            u32 params = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, getEntryId(self), self->mLayer);
             u32 id = self->unk_0x238;
 
             key.x = self->unk_0x230;

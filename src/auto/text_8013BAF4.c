@@ -12,3 +12,7 @@ typedef struct UnkStruct_8013BAF4 {
 } UnkStruct_8013BAF4;
 
 void fn_8013DB2C(UnkStruct_8013DB2C* arg0);
+
+void fn_8013BAF4(UnkStruct_8013BAF4* arg0) {
+    fn_8013DB2C(arg0->unk_0x28);
+}

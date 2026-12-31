@@ -22,3 +22,21 @@ extern s32 lbl_8053A160;
 
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
+
+UnkObject_801B7784* fn_801ED0AC(UnkObject_801B7784* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804A5630;
+        lbl_8053A160 = -1;
+        if (self != NULL) {
+            self->vtable = lbl_804A4808;
+            if (&self->unk_0x270 != NULL && &self->unk_0x270.vtable != NULL) {
+                self->unk_0x270.vtable = lbl_8049CC34;
+            }
+            dtor_801F593C(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

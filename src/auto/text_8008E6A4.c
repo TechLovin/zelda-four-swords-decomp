@@ -528,6 +528,17 @@ JUTNameTab* fn_8008E97C(JUTNameTab* self, const ResNTAB* nameTable) {
     return self;
 }
 
+void fn_8008E9B8(JUTNameTab* self, const ResNTAB* nameTable) {
+    self->mNameTable = nameTable;
+    if (nameTable != NULL) {
+        self->mNameNum = nameTable->mEntryNum;
+        self->unk_0x08 = (u32)&nameTable->mEntries[self->mNameNum];
+    } else {
+        self->mNameNum = 0;
+        self->unk_0x08 = 0;
+    }
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on

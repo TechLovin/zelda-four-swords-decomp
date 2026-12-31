@@ -79,6 +79,12 @@ static inline void Mtx_setRotate(Mtx m, f32 x, f32 y, f32 z, f32 angle) {
     fn_8010F668(m, &axis, angle);
 }
 
+static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 static inline void UnkStruct_801902C0_show(UnkStruct_801902C0* self, const Mtx mtx, f32 scale, s32 frame) {
     if (self->unk_0x284 != NULL && !self->unk_0x2A4) {
         self->unk_0x2A4 = TRUE;
@@ -91,4 +97,21 @@ static inline void UnkStruct_801902C0_show(UnkStruct_801902C0* self, const Mtx m
         self->unk_0x29C = 0;
         self->unk_0x2A0 = 1;
     }
+}
+
+void fn_8010F4DC(UnkActor_8010F4DC* self) {
+    Mtx mtx;
+    Mtx rotMtx;
+
+    self->mAngle += lbl_8053C5C8;
+    fn_80046CFC(mtx, self->mPos.x, self->mPos.y, self->mPos.z);
+    Mtx_setRotate(mtx, lbl_8053C550, lbl_8053C55C, lbl_8053C55C, lbl_8053C5CC);
+    Mtx_zero(rotMtx);
+    Mtx_setRotate(rotMtx, lbl_8053C55C, lbl_8053C55C, lbl_8053C550, self->mAngle);
+    fn_800468F8(mtx, rotMtx, mtx);
+    self->mFrame++;
+    if (self->mFrame >= 200) {
+        self->mFrame = 0;
+    }
+    UnkStruct_801902C0_show(fn_801902C0(), mtx, self->mScale, self->mFrame);
 }

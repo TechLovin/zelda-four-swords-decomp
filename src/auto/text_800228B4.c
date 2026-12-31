@@ -325,6 +325,15 @@ s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
     return result;
 }
 
+extern "C" void fn_80022B7C(JAISeqMgr* self);
+extern "C" void fn_80022A10(JAISeqMgr* self) {
+    JAISoundParamsMove_calc(&self->mParams);
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        fn_800223BC((JAISeq*)link->mObject);
+    }
+    fn_80022B7C(self);
+}
+
 #pragma cplusplus reset
 
 void fn_80022B7C(JAISeqMgr* self) {

@@ -50,6 +50,45 @@ extern const f32 lbl_8053C298;
 
 void* fn_801F5AE0(void* self); /* base constructor */
 
+static inline void UnkActor_8010673C_reset(UnkActor_8010673C* self) {
+    u8 i;
+
+    for (i = 0; i < 16; i++) {
+        self->unk_0x238[i] = i;
+    }
+    self->unk_0x248 = -1;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x255 = 0;
+    self->unk_0x256 = 0;
+    self->unk_0x257 = 1;
+    self->unk_0x258 = 1;
+    self->unk_0x259 = 0;
+    self->unk_0x25A = 0;
+    self->unk_0x25B = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x25D = 0;
+    self->unk_0x25E = 1;
+    self->unk_0x260 = 3;
+    self->unk_0x264 = 1;
+    self->unk_0x265 = 0;
+    self->unk_0x266 = 0;
+    self->unk_0x268 = -1;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 2;
+    self->unk_0x280 = lbl_8053C294;
+    self->unk_0x284 = lbl_8053C294;
+    self->unk_0x288 = lbl_8053C298;
+    self->unk_0x28C = lbl_8053C298;
+    self->unk_0x290 = 0;
+    self->unk_0x294 = 0;
+    self->unk_0x298 = 0;
+    self->unk_0x29C = 0;
+    self->unk_0x2A0 = 0;
+    self->unk_0x2A4 = 0;
+}
+
 UnkActor_8010673C* fn_8010673C(UnkActor_8010673C* self) {
     u8 i;
 

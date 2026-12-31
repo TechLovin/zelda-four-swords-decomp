@@ -66,6 +66,10 @@ extern BOOL fn_80070D54(u32* mail);
 extern u32 lbl_8053A750;
 extern s32 lbl_8053A754;
 extern u8 lbl_8053A75C;
+extern s32 fn_8006E5C8(f64 x, f64* y);
+extern f64 fn_8006E968(f64 x, f64 y);
+extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy);
+extern const f64 lbl_8053B6A8;
 f32 fn_80070578(f32 x) {
     return (f32)fn_8007023C(x);
 }

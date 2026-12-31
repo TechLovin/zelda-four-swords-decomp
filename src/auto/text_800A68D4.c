@@ -595,15 +595,6 @@ static inline u8 J2DAlphaComp_getRef0(const J2DAlphaComp* self) {
     return self->mRef0;
 }
 
-static inline u8 J2DAlphaComp_getRef1(const J2DAlphaComp* self) {
-    return self->mRef1;
-}
-
-static inline void J2DAlphaComp_setGX(const J2DAlphaComp* self) {
-    fn_8005EEB0(J2DAlphaComp_getComp0(self), J2DAlphaComp_getRef0(self), J2DAlphaComp_getOp(self),
-                J2DAlphaComp_getComp1(self), J2DAlphaComp_getRef1(self));
-}
-
 static inline void J2DBlend_setGX(const J2DBlend* self) {
     fn_8005F48C(self->mType, self->mSrcFactor, self->mDstFactor, self->mOp);
 }

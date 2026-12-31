@@ -63,6 +63,11 @@ u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
 void fn_800334D0(void* intrMgr, u32 index);
 
+void fn_80033394(void);
+void fn_800367D8(void) {
+    fn_80033394();
+}
+
 void fn_8003688C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x240) = 1;
 }

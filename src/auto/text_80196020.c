@@ -116,9 +116,9 @@ void fn_80196CF4(UnkStruct_80196CF4* __restrict self, const Vec3f* __restrict po
     self->unk_0xB0.y = pos->y;
 }
 
-void fn_80196D18(UnkActor* self, f32 x, f32 y) {
-    self->unk_0x0B0.x = x;
-    self->unk_0x0B0.y = y;
+void fn_80196D18(UnkStruct_80196CF4* self, f32 x, f32 y) {
+    self->unk_0xB0.x = x;
+    self->unk_0xB0.y = y;
 }
 
 void fn_80196D24(Vec2f* vec, f32 x, f32 y) {

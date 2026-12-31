@@ -18,7 +18,7 @@ extern const f32 lbl_8053F4D0;
 
 void fn_802397B4(f32* rect, s32 arg1, s32 arg2);
 
-static inline void Rect_set(f32* __restrict rect, f32 left, f32 top, f32 right, f32 bottom) {
+static inline void Rect_set(f32* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect[0] = left;
     rect[1] = top;
     rect[2] = right;
@@ -28,6 +28,6 @@ static inline void Rect_set(f32* __restrict rect, f32 left, f32 top, f32 right, 
 void fn_801E2EE4(UnkStruct_801E2EE4* arg0) {
     f32 rect[4];
 
-    Rect_set(rect, arg0->x - 8.0f, arg0->y - 8.0f, 8.0f + arg0->x, 8.0f + arg0->y);
+    Rect_set(rect, arg0->x - lbl_8053F4D0, arg0->y - lbl_8053F4D0, lbl_8053F4D0 + arg0->x, lbl_8053F4D0 + arg0->y);
     fn_802397B4(rect, arg0->unk_0x4, arg0->unk_0x198);
 }

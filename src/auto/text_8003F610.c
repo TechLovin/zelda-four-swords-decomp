@@ -2910,6 +2910,7 @@ u32 __OSMaskInterrupts(u32 global) {
     return prev;
 }
 
+#pragma auto_inline off /* OSInterrupt.c: other SDK files call this */
 u32 __OSUnmaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;

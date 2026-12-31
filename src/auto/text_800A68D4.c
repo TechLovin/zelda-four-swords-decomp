@@ -239,6 +239,10 @@ u32 fn_800AE950(void) {
     return 'TVB2';
 }
 
+s32 fn_800AE95C(void) {
+    return 2;
+}
+
 u16 fn_800AE98C(J2DTevBlock2* self) {
     return self->mFontNo;
 }

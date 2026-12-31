@@ -26,3 +26,22 @@ typedef struct UnkStruct_8053AD78 {
 extern UnkStruct_8053AD78* lbl_8053AD78;
 
 s32 fn_8038A984(void* arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, u16 arg5);
+
+s32 fn_8038C60C(void* arg0, s32 arg1, s32 arg2, u32 messageId, s32 arg4, u16 arg5) {
+    u32 i;
+    BmgInfoBlock* info = (BmgInfoBlock*)(lbl_8053AD78->unk_0x08 + 0x20);
+    u32 count = info->entryCount;
+
+    for (i = 0; i < count; i++) {
+        if (info->entries[i].messageId == messageId) {
+            messageId = i;
+            break;
+        }
+    }
+
+    if (i >= count) {
+        messageId = 0x12B;
+    }
+
+    return fn_8038A984(arg0, arg1, arg2, messageId, arg4, arg5);
+}

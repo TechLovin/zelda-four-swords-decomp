@@ -4017,6 +4017,36 @@ void fn_800CC6F8(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800CC9A0(J3DModelLoader* self) {
+    for (u16 i = 0; i < self->mpModelData->getJointNum(); i++) {
+        J3DMaterial* mesh = self->mpModelData->getJointNodePointer(i)->getMesh();
+        if (mesh != NULL) {
+            u16 shapeIndex = mesh->getShape()->getIndex();
+            u16* indexTable = fn_800CE24C(self->mpShapeBlock, self->mpShapeBlock->mIndexTableOffset);
+            J3DShapeInitData* initData = fn_800CE234(self->mpShapeBlock, self->mpShapeBlock->mShapeInitDataOffset);
+
+            switch (initData[indexTable[shapeIndex]].mShapeMtxType) {
+            case 0:
+                self->mpModelData->getJointNodePointer(i)->setMtxType(0);
+                break;
+            case 1:
+                self->mpModelData->getJointNodePointer(i)->setMtxType(1);
+                self->mpModelData->mbHasBillboard = 1;
+                break;
+            case 2:
+                self->mpModelData->getJointNodePointer(i)->setMtxType(2);
+                self->mpModelData->mbHasBillboard = 1;
+                break;
+            case 3:
+                self->mpModelData->getJointNodePointer(i)->setMtxType(0);
+                break;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 extern u8 lbl_8049AD94[];
 extern u8 lbl_80498B20[];
 HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {

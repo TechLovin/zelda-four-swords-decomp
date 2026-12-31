@@ -67,8 +67,8 @@ static inline f32 Random_getFloatRange(Random* self, f32 max) {
     f32 value;
     f32 limit;
 
-    limit = 1.0f - FLT_EPSILON;
-    value = Random_getFloatMax(self, 2.0f * max);
+    limit = lbl_8053B1C4 - FLT_EPSILON;
+    value = Random_getFloatMax(self, lbl_8053B1C0);
     return value - max * limit;
 }
 

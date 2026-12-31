@@ -173,7 +173,10 @@ auto/text_8002A504.c:
 	.ctors      start:0x8045BD40 end:0x8045BD44
 
 auto/text_8002A55C.c:
-	.text       start:0x8002A55C end:0x8002AAA0
+	.text       start:0x8002A55C end:0x8002A740
+
+auto/text_8002A740.c:
+	.text       start:0x8002A740 end:0x8002AAA0
 
 auto/text_8002AAA0.c:
 	.text       start:0x8002AAA0 end:0x8002AAF8

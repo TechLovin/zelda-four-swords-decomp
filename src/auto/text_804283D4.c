@@ -363,6 +363,13 @@ UnkStruct_8030ABFC* fn_8042AD70(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     return self;
 }
 
+THPAudioDecode* fn_8042ADC0(THPAudioDecode* self) {
+    self->vtable = lbl_804B15E8;
+    lbl_8053AE80 = self;
+    self->mThreadCreated = FALSE;
+    return self;
+}
+
 extern u8 lbl_804B15F4[0x10];             /* vtable */
 UnkStruct_8030ABFC* fn_8042B0DC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     if (self != NULL) {

@@ -72,7 +72,7 @@ UnkTable_8002E800* fn_8002E74C(UnkTable_8002E800* self, s16 shouldDelete);
 void fn_8002E890(UnkTable_8002E800* self);
 UnkEntry_8002E800* fn_8002E824(UnkTable_8002E800* self, u32 index);
 
-static inline void JASInstParam_init(JASInstParam* __restrict param, f32 pitch, f32 volume, void* const* oscs, u32 oscCount) {
+static inline void JASInstParam_init(JASInstParam* param, f32 pitch, f32 volume, void* const* oscs, u32 oscCount) {
     param->unk_0x14 = 0;
     param->mIsPercussion = FALSE;
     param->mOscData = oscs;
@@ -109,14 +109,13 @@ JASBasicInst* fn_8002E494(JASBasicInst* self, s16 flag) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" BOOL fn_8002E510(const JASBasicInst* self, s32 key, s32 velocity, JASInstParam* param) {
-    JASInstEffect* effect = self->mEffects;
+extern "C" BOOL fn_8002E510(const JASBasicInst* self, s32 key, s32 velocity, JASInstParam* __restrict param) {
     UnkTable_8002E800* keymap;
     UnkTable_8002E800* keyRegion;
 
-    JASInstParam_init(param, self->unk_0x4, self->unk_0x8, self->mOscs, 2);
+    JASInstParam_init(param, self->unk_0x8, self->unk_0x4, self->mOscs, 2);
 
-    for (; effect != NULL; effect = effect->mNext) {
+    for (JASInstEffect* effect = self->mEffects; effect != NULL; effect = effect->mNext) {
         effect->mObject->effect(key, velocity, param);
     }
 

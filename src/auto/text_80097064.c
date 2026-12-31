@@ -1308,8 +1308,6 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
     anm->mColorA = fn_800A6514(data, data->mAOffset);
 }
 
-#pragma optimization_level 3
-#pragma optimize_for_size on
 #pragma cplusplus on
 extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
     anm->mFrameMax = data->mFrameMax;
@@ -1321,8 +1319,6 @@ extern "C" void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restr
     anm->mValues = fn_800A64CC(data, data->mValuesOffset);
 }
 #pragma cplusplus reset
-#pragma optimize_for_size reset
-#pragma optimization_level reset
 void fn_800A63F0(void) {
 
 }

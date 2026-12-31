@@ -210,6 +210,14 @@ void fn_8002D3B8(JASDspTChannel* self, u8 index, s16 volume) {
     mixer[3] = 0;
 }
 
+void fn_8002D3D8(JASDspTChannel* self, u8 index, s16 volume) {
+    if (self->mForcedStop == 0) {
+        u16* mixer = self->mMixer[index];
+        mixer[1] = volume;
+        mixer[3] &= 0xFF;
+    }
+}
+
 void fn_8002D404(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s16 *, 0xC) = (s16) arg1;
 }

@@ -56,22 +56,6 @@ static inline s32 findNearest(const SlotTable* table, const Vec3f* pos) {
     return nearest;
 }
 
-static inline s32 findNearest(const Vec3f* positions, s32 count, const Vec3f* pos) {
-    s32 nearest = 0;
-
-    if (count > 1) {
-        f32 minDistance = lbl_80539D40[0];
-        for (s32 i = 0; i < count; i++) {
-            f32 distance = square(positions[i].x - pos->x) + square(positions[i].y - pos->y);
-            if (distance < minDistance) {
-                minDistance = distance;
-                nearest = i;
-            }
-        }
-    }
-    return nearest;
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

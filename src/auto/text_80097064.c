@@ -1108,6 +1108,17 @@ s32 fn_800A1D44(void) {
 extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
     self->draw(TBox2(x, y, x + width, y + height));
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A1E5C(const J2DWindow* self, J2DWindowExMaterial* material) {
+    material->mFrameMaterial[0] = 0;
+    material->mFrameMaterial[1] = 0;
+    material->mFrameMaterial[2] = 0;
+    material->mFrameMaterial[3] = 0;
+    material->mContentsMaterial = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_800A1E78(void) {

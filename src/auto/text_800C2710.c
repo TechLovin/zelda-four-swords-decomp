@@ -1013,6 +1013,25 @@ s32 fn_800C6ADC(void) {
     return 5;
 }
 
+J3DAnmColor* fn_800C6AE4(J3DAnmColor* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A908;
+        if (self != NULL) {
+            self->base.vtable = lbl_8049A930;
+            if (&self->mUpdateMaterialName != NULL) {
+                self->mUpdateMaterialName.vtable = lbl_804994B0;
+            }
+            if (self != NULL) {
+                self->base.vtable = lbl_8049AA08;
+            }
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6B68(void) {
     return 0xB;
 }
@@ -1419,6 +1438,19 @@ extern "C" void fn_800CE08C(J3DMtxCalc* self, const Vec* __restrict scale, const
     lbl_80536E24 = *scale;
     fn_800468C4(mtx, lbl_80536DF4);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CF678(void* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data) {
+    anm->base.unk_0x1E = data->mTrackNum;
+    anm->base.base.mFrameMax = data->mFrameMax;
+    anm->base.base.mAttribute = data->mAttribute;
+    anm->base.base.mFrame = 0.0f;
+    anm->mAnmTable = fn_800A646C(data, data->mTableOffset);
+    anm->base.mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->base.mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->base.mTransData = fn_800A652C(data, data->mTransOffset);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CF734(void* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data) {

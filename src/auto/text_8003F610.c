@@ -625,6 +625,10 @@ s32 fn_8005A45C(void) {
     return lbl_8053A6CC;
 }
 
+s32 fn_8005DAD8(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
 void fn_8005E988(void) {
 
 }

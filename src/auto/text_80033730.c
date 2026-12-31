@@ -22,3 +22,14 @@ s32 fn_800346FC(s32 unused, s32* obj, s32* args) {
     return 0;
 }
 
+s32 fn_80034730(s32 unused, void* obj, s32* args) {
+    s16 values[4];
+
+    values[0] = args[0];
+    values[1] = args[1];
+    values[2] = args[2];
+    values[3] = args[3];
+    fn_80038028(obj, values);
+    return 0;
+}
+

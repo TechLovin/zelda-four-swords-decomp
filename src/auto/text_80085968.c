@@ -380,6 +380,19 @@ extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index) {
     used = ((u8*)self->mBitmap)[index / 8] & lbl_8053B770[index & 7];
     return used != 0;
 }
+
+extern "C" bool fn_80086890(JKRUnitHeap* self) {
+    JKRHeap* heap = (JKRHeap*)self;
+    bool result = heap->check();
+
+    heap->lock();
+    u32 used = heap->mSize - self->mFreeSize;
+    fn_80088FA8(lbl_8045E854, used, heap->mSize, (f32)used / (f32)heap->mSize * 100.0f);
+    heap->unlock();
+    return result;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 BOOL fn_80086A18(void* self, HeapState* a, HeapState* b) {

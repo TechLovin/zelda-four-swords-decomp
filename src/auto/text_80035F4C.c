@@ -942,6 +942,22 @@ struct JASTrackObject : public JASTrack {
 
 /* JSystem's JASTrack::TList */
 struct TTrackList : public TTrackLinkList {
+    void seqMain() {
+        iterator it = begin();
+        while (it != end()) {
+            iterator next = it;
+            ++next;
+            JASTrackObject* track = (JASTrackObject*)&*it;
+            if (fn_80039060(track) < 0) {
+                Remove(track);
+                if (track->mAutoDelete) {
+                    delete track;
+                }
+            }
+            it = next;
+        }
+    }
+
     /* 0xC */ u8 mCallbackRegistered;
 };
 
@@ -963,11 +979,11 @@ extern "C" void fn_800391E0(void* arg) {
     while (it != list->end()) {
         TTrackLinkList::iterator next = it;
         ++next;
-        JASTrack* track = &*it;
+        JASTrackObject* track = (JASTrackObject*)&*it;
         if (fn_80039060(track) < 0) {
             list->Remove(track);
             if (track->mAutoDelete) {
-                fn_8003626C(track, 1);
+                delete track;
             }
         }
         it = next;

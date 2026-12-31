@@ -122,7 +122,10 @@ JKRDvdArchive* fn_8007FC18(JKRDvdArchive* self, s16 flag); /* JKRDvdArchive::~JK
 u8 fn_8007FD44(JKRDvdArchive* self, s32 entryNum); /* JKRDvdArchive::open */
 void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
 u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s32 fileCompression,
-                s32 archiveCompression); /* JKRDvdArchive::fetchResource_subroutine */
+                                 s32 archiveCompression); /* JKRDvdArchive::fetchResource_subroutine */
+void* fn_8007FFF0(JKRDvdArchive* self, SDIFileEntry* fileEntry, u32* resourceSize); /* JKRDvdArchive::fetchResource */
+u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
+                void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine, allocating the buffer */
 }
 
 inline s32 JKRConvertAttrToCompressionType(u32 attr) {

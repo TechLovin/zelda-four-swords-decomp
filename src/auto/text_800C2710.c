@@ -1816,14 +1816,31 @@ typedef struct J3DModelData {
 } J3DModelData; /* the rest isn't known yet */
 #pragma cplusplus reset
 
+struct J3DMaterialBlock;
+
+#pragma cplusplus on
 typedef struct J3DModelLoader {
-    /* 0x00 */ void* vtable;
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void readMaterialTable(const struct J3DMaterialBlock* block, u32 flags);
+    /* 0x38 */ virtual void readMaterialTable_v21(const struct J3DMaterialBlock* block, u32 flags);
+
     /* 0x04 */ J3DModelData* mpModelData;
     /* 0x08 */ J3DMaterialTable* mpMaterialTable;
     /* 0x0C */ J3DShapeBlock* mpShapeBlock;
     /* 0x10 */ void* mpMaterialBlock;
     /* 0x14 */ void* mpModelHierarchy;
-} J3DModelLoader;
+} J3DModelLoader; /* the virtuals are known up to 0x38 */
+#pragma cplusplus reset
 
 typedef struct J3DJointBlock {
     /* 0x00 */ u8 unk_0x00[0x8];
@@ -3249,12 +3266,14 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
     return size;
 }
 
-s32 fn_800CAB34(J3DMaterialFactory* __restrict factory, void* material, s32 idx, u32 flags) {
+#pragma cplusplus on
+extern "C" s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
     s32 size = 0;
     u32 stageNum;
+    u32 minStageNum;
+    u32 tevStageNum;
     u32 texGenNum;
     u32 texGenFlag;
-    u32 tevStageNum;
     u32 colorFlag;
     u32 peFlag;
     u32 indFlag;
@@ -3265,10 +3284,8 @@ s32 fn_800CAB34(J3DMaterialFactory* __restrict factory, void* material, s32 idx,
         return fn_800CAEC8(factory, material, idx, flags);
     }
     stageNum = J3DMaterialFactory_countStages(factory, idx);
-    tevStageNum = (flags & 0x001F0000) >> 16;
-    if (stageNum > tevStageNum) {
-        tevStageNum = stageNum;
-    }
+    minStageNum = (flags & 0x001F0000) >> 16;
+    tevStageNum = stageNum > minStageNum ? stageNum : minStageNum;
     texGenNum = J3DMaterialFactory_newTexGenNum(factory, idx);
     texGenFlag = texGenNum > 4 ? 0 : flags & 0x0C000000;
     colorFlag = flags & 0xC0000000;
@@ -3290,7 +3307,7 @@ s32 fn_800CAB34(J3DMaterialFactory* __restrict factory, void* material, s32 idx,
     }
     return size;
 }
-
+#pragma cplusplus reset
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
     s32 size = 0;
     u32 indFlag;

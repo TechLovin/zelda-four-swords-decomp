@@ -188,6 +188,13 @@ JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSiz
 JKRAramBlock* fn_8007AC98(JKRAramBlock* self, s16 flag); /* JKRAramBlock::~JKRAramBlock */
 JKRAramBlock* fn_8007AD54(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocHead */
 JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocTail */
+
+void* fn_8007E6F4(void* self);                      /* JKRDisposer::JKRDisposer */
+void fn_80043530(void* mutex);                      /* OSInitMutex */
+JKRHeap* fn_80083B50(void* ptr);                    /* JKRHeap::findFromRoot */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
+
+JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size);    /* JKRAramHeap::JKRAramHeap */
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag);                 /* JKRAramHeap::~JKRAramHeap */
 JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode); /* JKRAramHeap::alloc */
 JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size);                /* JKRAramHeap::allocFromHead */
@@ -411,6 +418,33 @@ JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap*
     fn_800870C8(self->mBlockLink.mList, self->mBlockLink.mNext, &block->mBlockLink);
     return block;
 }
+
+void* fn_8007E6F4(void* self);                              /* JKRDisposer::JKRDisposer */
+void fn_80043530(void* mutex);                              /* OSInitMutex */
+JKRHeap* fn_80083B50(void* ptr);                            /* JKRHeap::findFromRoot */
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);         /* JSUPtrList::append */
+JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size); /* JKRAramHeap::JKRAramHeap */
+#pragma dont_inline on
+JKRAramHeap* fn_8007AEB0(JKRAramHeap* self, u32 address, u32 size) {
+    JKRAramBlock* block;
+
+    fn_8007E6F4(self);
+    self->vtbl = lbl_80498C10;
+    fn_80043530(self->mMutex);
+    self->mHeap = fn_80083B50(self);
+    self->mSize = size & ~0x1F;
+    self->mHeadAddress = (address + 0x1F) & ~0x1F;
+    self->mTailAddress = self->mHeadAddress + self->mSize;
+    self->mGroupID = 0xFF;
+
+    block = (JKRAramBlock*)fn_8008440C(sizeof(JKRAramBlock), self->mHeap, 0);
+    if (block != NULL) {
+        block = fn_8007AC2C(block, self->mHeadAddress, 0, self->mSize, 0xFF, FALSE);
+    }
+    fn_80086F58(&lbl_8052E7D8, &block->mBlockLink);
+    return self;
+}
+#pragma dont_inline reset
 
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag) {
     if (self != NULL) {

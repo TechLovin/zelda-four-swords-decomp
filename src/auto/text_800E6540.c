@@ -321,7 +321,9 @@ JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
 void fn_80086F44(JSUPtrList* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
+u8 fn_80087010(JSUPtrList* self, JSUPtrLink* link); // JSUPtrList::prepend
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
+void fn_800EB7B8(JPABaseEmitter* self); // JPABaseEmitter::deleteAllParticle
 void fn_800EB250(JPABaseEmitter* self, JPAEmitterManager* manager, JPAResource* resource);
 JPAResource* fn_800F37A8(JPAResourceManager* self, u16 userIndex);
 void fn_800EA58C(JPAEmitterWorkData* work); // JPAVolumePoint

@@ -28,7 +28,7 @@ typedef struct JASHeap {
     /* 0x34 */ void* mDisposer;
     /* 0x38 */ u8* mBase;
     /* 0x3C */ u32 mSize;
-    /* 0x40 */ u32 unk_0x40;
+    /* 0x40 */ struct JASHeap* unk_0x40;
 } JASHeap;
 
 typedef struct JASAudioThread {

@@ -30,3 +30,20 @@ struct UnkClass_802F1574 {
     /* 0x264 */ s32 unk_0x264[4];
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F1574(UnkClass_802F1574* self) {
+    self->unk_0x258 = fn_801B7550();
+    self->unk_0x25C = self->unk_0x258;
+    if (fn_80237060(0) == 2) {
+        self->unk_0x11C = 0;
+    } else {
+        self->unk_0x244 = 0;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x234[i] = 0;
+        self->unk_0x264[i] = 2;
+    }
+    self->unk_0x230 = new UnkClass_804578F4(0, 0, 8);
+}
+#pragma cplusplus reset

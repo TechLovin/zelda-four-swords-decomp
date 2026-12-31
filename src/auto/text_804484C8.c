@@ -1,3 +1,28 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+#pragma cplusplus on
+class OwnedObject {
+public:
+    /* vtable pointer at 0x00 */
+    /* 0x08 */ virtual ~OwnedObject();
+};
+
+struct Manager804484C8 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ OwnedObject* unk_0x4;
+    /* 0x08 */ OwnedObject* unk_0x8[4];
+    /* 0x18 */ OwnedObject* unk_0x18[4];
+};
+
+extern "C" {
+extern u8 lbl_804B1C58[];             /* vtable */
+extern Manager804484C8* lbl_8053AF10; /* the only instance */
+
+void dtor_80084580(void* ptr); /* operator delete */
+}
+#pragma cplusplus reset
+

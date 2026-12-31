@@ -268,6 +268,28 @@ struct TControl {
     /* 0x20 */ void* unk_0x20;
     /* 0x24 */ void* unk_0x24;
 }; // size 0x28
+
+/* setMessageCode_inSequence_ */
+extern "C" bool fn_80078F4C(TControl* self, TProcessor* processor, u16 groupID, u16 index);
+
+/* entry of a message, NULL when there is none */
+static inline const char* TSequenceProcessor_getEntry(TSequenceProcessor* self, u16 groupID, u16 index) {
+    TControl* control;
+
+    if (index >= 0xFF00) {
+        return 0;
+    }
+    control = (TControl*)self->mControl;
+    if (!fn_80078F4C(control, self, groupID, index)) {
+        return 0;
+    }
+    return (const char*)control->unk_0x14;
+}
+
+/* the same for a message code: group ID << 16 | index */
+static inline const char* TSequenceProcessor_getEntry_code(TSequenceProcessor* self, u32 code) {
+    return TSequenceProcessor_getEntry(self, code >> 16, code);
+}
 #pragma cplusplus reset
 
 extern void* lbl_804989E4[]; /* TCResource vtable */
@@ -1404,10 +1426,11 @@ void fn_800710DC(void) {
 
 BOOL __EXIProbe(s32 chan);
 u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {
+    volatile u32* reg = &__EXIRegs[chan * 5];
     u32 cpr;
     u32 prev;
 
-    cpr = prev = __EXIRegs[chan * 5];
+    cpr = prev = *reg;
     cpr &= 0x7F5;
     if (exi) {
         cpr |= 2;
@@ -1418,7 +1441,7 @@ u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {
     if (ext) {
         cpr |= 0x800;
     }
-    __EXIRegs[chan * 5] = cpr;
+    *reg = cpr;
     return prev;
 }
 
@@ -1930,13 +1953,13 @@ TCResource* fn_80077134(TCResource* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 extern "C" TResource* fn_800771A8(TResourceLinkList* self, u16 groupID) {
-    TResourceContainerEnumerator enumerator(*self);
+    TResourceEnumerator enumerator(self->begin(), self->end());
 
     while (enumerator) {
-        TResource* resource = &*enumerator;
+        const TResource& resource = *enumerator;
 
-        if (groupID == ((const TResourceInfoBlock*)resource->mInfo)->mGroupID) {
-            return resource;
+        if (groupID == ((const TResourceInfoBlock*)resource.mInfo)->mGroupID) {
+            return (TResource*)&resource;
         }
     }
     return 0;

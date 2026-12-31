@@ -3602,6 +3602,17 @@ extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlo
     return self;
 }
 
+extern u8 lbl_8049BD74[];
+extern "C" void* fn_800CE948(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049BD74;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s32 mtxGroupNo) {
     const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
     const J3DShapeDrawInitData* drawInitData = &self->mpDrawInitData[initData.mDrawInitDataIndex] + mtxGroupNo;

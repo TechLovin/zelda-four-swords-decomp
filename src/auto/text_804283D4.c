@@ -383,6 +383,12 @@ void fn_804283D4(void) {
     }
 }
 
+BOOL fn_8042840C(void) {
+    lbl_8053AEB8 = 0;
+    lbl_8053AEBC = FALSE;
+    return fn_80428630() != FALSE;
+}
+
 BOOL fn_80428448(void) {
     fn_80428858(&lbl_8052BEC0);
     fn_80428810(&lbl_8052BECC);

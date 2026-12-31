@@ -1050,13 +1050,27 @@ struct J2DScrnInfoHeader {
     /* 0x0C */ u32 mColor;
 }; // size 0x10
 
+/* The animation type each loader block belongs to */
+enum J2DAnmKind {
+    J2DAnmKind_Transform = 0,
+    J2DAnmKind_Color = 1,
+    J2DAnmKind_TexPattern = 2,
+    J2DAnmKind_TextureSRTKey = 4,
+    J2DAnmKind_TevRegKey = 5,
+    J2DAnmKind_Visibility = 6,
+    J2DAnmKind_VtxColor = 7
+};
+
 /* The J2D animations a screen hands to its materials; names follow JSystem (inferred) */
 class J2DAnmBase {
 public:
     /* 0x08 */ virtual ~J2DAnmBase();
     /* 0x0C */ virtual void searchUpdateMaterialID(J2DScreen* screen);
 
-    /* 0x04 */ u8 unk_0x04[0x10 - 0x04];
+    J2DAnmKind getKind() const { return mKind; }
+
+    /* 0x04 */ u8 unk_0x04[0x0C - 0x04];
+    /* 0x0C */ J2DAnmKind mKind;
 }; // size 0x10
 
 class J2DAnmTextureSRTKey : public J2DAnmBase {

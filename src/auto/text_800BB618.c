@@ -93,6 +93,33 @@ J3DTevOrder* fn_800BE630(J3DTevOrder* self) {
     return self;
 }
 
+J3DIndBlock* fn_800BE684(s32 flags) {
+    if (flags != 0) {
+        J3DIndBlockFull* full = fn_80084370(sizeof(J3DIndBlockFull));
+        if (full != NULL) {
+            full->base.vtbl = lbl_8049A598;
+            full->base.vtbl = lbl_8049B8E4;
+            fn_80066FFC(full->mIndTexOrder, fn_800BE828, NULL, sizeof(J3DIndTexOrder), 4);
+            fn_80066FFC(full->mIndTexMtx, fn_800BE7F0, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
+            fn_80066FFC(full->mIndTexCoordScale, fn_800BE7A8, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
+            fn_800D3DB4(full);
+        }
+        return &full->base;
+    } else {
+        J3DIndBlock* block = fn_80084370(sizeof(J3DIndBlock));
+        if (block != NULL) {
+            block->vtbl = lbl_8049A598;
+            block->vtbl = lbl_8049A54C;
+        }
+        return block;
+    }
+}
+
+J3DIndTexMtx* fn_800BE7F0(J3DIndTexMtx* self) {
+    fn_800E48EC(self, &lbl_804634D4);
+    return self;
+}
+
 s32 fn_800BECB8(void) {
     return 0;
 }

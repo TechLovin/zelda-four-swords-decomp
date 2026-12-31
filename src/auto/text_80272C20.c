@@ -34,32 +34,6 @@ u8 fn_80249068(UnkPlayer* player);
 void fn_8024B298(UnkPlayer* player, s32 index, Vec2f* pos);
 u8 fn_8024BBB0(UnkPlayer* player);
 
-static inline void UnkRect_copy(UnkRect* __restrict dst, const UnkRect* __restrict src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
-
-static inline void UnkPlayer_setRect(UnkPlayer* __restrict player, s32 index, const UnkRect* __restrict rect, s32 layer,
-                                     s32 id) {
-    player->mRectIds[index] = id;
-    player->mRectLayers[index] = layer;
-    player->mRects[index].left = rect->left;
-    player->mRects[index].top = rect->top;
-    player->mRects[index].right = rect->right;
-    player->mRects[index].bottom = rect->bottom;
-}
-
-static inline u8 UnkRect_contains(f32 x, f32 y, f32 left, f32 top, f32 right, f32 bottom) {
-    u8 result = FALSE;
-
-    if (x >= left && y >= top && x < right && y < bottom) {
-        result = TRUE;
-    }
-    return result;
-}
-
 static inline u8 isInside(const Vec2f* pos, f32 left, f32 top, f32 right, f32 bottom) {
     u8 result = FALSE;
 

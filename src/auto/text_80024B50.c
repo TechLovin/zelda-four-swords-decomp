@@ -146,3 +146,16 @@ void* fn_80024B98(void* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    u32 size = region.mSize;
+    u32 addr = region.mAddr;
+
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        if (intersectsLink(addr, size, link)) {
+            return true;
+        }
+    }
+    return false;
+}
+

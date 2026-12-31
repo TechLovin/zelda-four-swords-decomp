@@ -173,47 +173,6 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
-u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
-
-/* JSUTree derives from JSUList and JSULink: these are the casts between a tree and its link. */
-static inline JSUTree* JSUTree_fromLink(JSUPtrLink* link) {
-    JSUTree* tree = (JSUTree*)link;
-
-    if (tree != NULL) {
-        tree = (JSUTree*)((u8*)tree - 0xC);
-    }
-    return tree;
-}
-
-static inline JSUPtrLink* JSUTree_toLink(JSUTree* tree) {
-    JSUPtrLink* link = (JSUPtrLink*)tree;
-
-    if (tree != NULL) {
-        link = &tree->mLink;
-    }
-    return link;
-}
-
-static inline JSUTree* JSUTree_getFirstChild(JSUTree* self) {
-    return JSUTree_fromLink(self->mList.mHead);
-}
-
-static inline JSUTree* JSUTree_getLastChild(JSUTree* self) {
-    return JSUTree_fromLink(self->mList.mTail);
-}
-
-static inline JSUTree* JSUTree_getPrevChild(JSUTree* self) {
-    return JSUTree_fromLink(self->mLink.mPrev);
-}
-
-static inline JSUTree* JSUTree_getNextChild(JSUTree* self) {
-    return JSUTree_fromLink(self->mLink.mNext);
-}
-
-static inline u8 JSUTree_insertChild(JSUTree* self, JSUTree* next, JSUTree* child) {
-    return fn_800870C8(&self->mList, JSUTree_toLink(next), JSUTree_toLink(child));
-}
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* JASHeap::insertChild */

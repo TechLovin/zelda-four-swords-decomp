@@ -15,7 +15,15 @@ struct JAISe;
 struct JAISeq;
 struct JAIStream;
 
+extern "C" {
+BOOL OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32 level);
+}
+
 struct JASCriticalSection {
+    JASCriticalSection() { mInterruptState = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mInterruptState); }
+
     /* 0x0 */ s32 mInterruptState;
 }; // size 0x4
 

@@ -269,6 +269,9 @@ void fn_8003A4A0(void) {
     }
 }
 
+#pragma optimize_for_size reset
+#pragma function_align reset
+
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */
 extern const void* lbl_804953C0[]; /* JAUAudioArcInterpreter vtable */
 

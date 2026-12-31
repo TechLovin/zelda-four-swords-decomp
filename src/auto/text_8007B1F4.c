@@ -4,6 +4,63 @@ typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;
 
+/* JSystem's JKernel: JKRAramPiece. */
+typedef struct JKRHeap JKRHeap;
+typedef struct JKRDecompCommand JKRDecompCommand;
+
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+typedef void* OSMessage;
+
+typedef struct OSMessageQueue {
+    /* 0x00 */ u8 unk_0x0[0x20];
+} OSMessageQueue; // size 0x20
+
+typedef struct ARQRequest {
+    /* 0x00 */ u8 unk_0x0[0x20];
+} ARQRequest; // size 0x20
+
+typedef void (*ARQCallback)(u32 request);
+
+typedef struct JKRAMCommand {
+    /* 0x00 */ ARQRequest mRequest;
+    /* 0x20 */ JSUPtrLink mPieceLink;
+    /* 0x30 */ JSUPtrLink unk_0x30;
+    /* 0x40 */ s32 mTransferDirection; /* 0: main RAM to ARAM, 1: ARAM to main RAM */
+    /* 0x44 */ u32 mDataLength;
+    /* 0x48 */ u32 mSrc;
+    /* 0x4C */ u32 mDst;
+    /* 0x50 */ void* mAramBlock;
+    /* 0x54 */ u32 unk_0x54;
+    /* 0x58 */ void (*mCallback)(struct JKRAMCommand* command);
+    /* 0x5C */ OSMessageQueue* unk_0x5C;
+    /* 0x60 */ s32 unk_0x60;
+    /* 0x64 */ JKRDecompCommand* mDecompCommand;
+    /* 0x68 */ OSMessageQueue mMessageQueue;
+    /* 0x88 */ OSMessage mMessage;
+    /* 0x8C */ void* unk_0x8C;
+    /* 0x90 */ void* unk_0x90;
+    /* 0x94 */ void* unk_0x94;
+} JKRAMCommand; // size 0x98
+
+void DCInvalidateRange(void* addr, u32 length);
+void fn_80040F90(void* addr, u32 size);                                  // DCStoreRange
+void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);   // OSInitMessageQueue
+s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);    // OSSendMessage
+void fn_80051B58(ARQRequest* request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length,
+                 ARQCallback callback);                                  // ARQPostRequest
+void fn_8007E20C(JKRDecompCommand* command);                             // JKRDecomp::sendCommand
+void fn_800838F4(void* ptr, JKRHeap* heap);                              // JKRHeap::free
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object);
+void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete);
+
+void fn_8007B490(u32 request); // JKRAramPiece::doneDMA
+
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 extern void dtor_80084580(void* ptr);

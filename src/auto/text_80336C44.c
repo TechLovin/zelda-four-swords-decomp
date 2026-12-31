@@ -48,12 +48,10 @@ static inline u8 checkOtherList(UnkStruct_80336C44* self, int layer, UnkPos* pos
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
 }
 
-u8 fn_80336C44(UnkStruct_80336C44* self, s32 layer, UnkPos* pos) {
-    s32 id = self->unk_0x198;
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
+u8 fn_80336C44(UnkStruct_80336C44* self, int layer, UnkPos* pos) {
     s32 type;
 
-    if (fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL) == TRUE) {
+    if (checkOtherList(self, layer, pos) == TRUE) {
         return TRUE;
     }
 

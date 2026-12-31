@@ -517,7 +517,7 @@ typedef struct J3DAnmTexPatternFullTable {
 typedef struct J3DAnmTexPatternFull {
     /* 0x00 */ J3DAnmBase base;
     /* 0x0C */ u16* mTextureIndex;
-    /* 0x10 */ void* mAnmTable;
+    /* 0x10 */ J3DAnmTexPatternFullTable* mAnmTable;
     /* 0x14 */ u16 mUpdateMaterialNum;
     /* 0x16 */ u16 unk_0x16;
     /* 0x18 */ u16* mUpdateMaterialID;

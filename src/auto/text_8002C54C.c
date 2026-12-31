@@ -263,8 +263,12 @@ void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
 }
 
+void fn_8002D554(JASDspTChannel* self, u8 index, u8 bus) {
+    self->mMixer[index][0] = lbl_8045D080[bus];
+}
+
 u16 fn_8002D574(u32 index) {
-    JASDspTChannel* channel = &lbl_8053A330[index * 16];
+    JASDspTChannel* channel = fn_8002CE60(index * 16);
     u16 mask = 0;
     s32 i;
     for (i = 0; i < 16; i++) {

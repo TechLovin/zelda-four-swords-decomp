@@ -401,6 +401,40 @@ void fn_8002CE98(void) {
     DCFlushRange(lbl_8053A334, DSP_FXLINE_MAX * sizeof(JASDspFxBuf));
 }
 
+#pragma cplusplus on
+extern "C" BOOL fn_8002CF5C(u8 index, s16* buffer, JASDspFxlineConfig* config) {
+    JASDspFxBuf* fxBuf = &lbl_8053A334[index];
+    JASCriticalSection cs;
+
+    fxBuf->mEnabled = 0;
+    if (config != NULL) {
+        fxBuf->unk_0xA = config->unk_0x4;
+        fxBuf->unk_0x8 = lbl_80491958[config->unk_0x2];
+        fxBuf->unk_0xE = config->unk_0x8;
+        fxBuf->unk_0xC = lbl_80491958[config->unk_0x6];
+        fxBuf->unk_0x2 = config->unk_0xC;
+        for (int i = 0; i < 8; i++) {
+            fxBuf->unk_0x10[i] = config->unk_0x10[i];
+        }
+    }
+    if (buffer != NULL && config != NULL) {
+        u32 size = config->unk_0xC * (80 * sizeof(s16));
+        fxBuf->mBuffer = buffer;
+        fn_80027B18(buffer, size);
+        DCFlushRange(buffer, size);
+    } else if (config == NULL || buffer != NULL) {
+        fxBuf->mBuffer = buffer;
+    }
+    if (fxBuf->mBuffer != NULL) {
+        fxBuf->mEnabled = config->mEnabled;
+    } else {
+        fxBuf->mEnabled = 0;
+    }
+    DCFlushRange(fxBuf, sizeof(JASDspFxBuf));
+    return TRUE;
+}
+#pragma cplusplus reset
+
 void fn_8002D0C8(JASDspTChannel* self) {
     self->mPauseFlag = 0;
     self->mIsFinished = 0;

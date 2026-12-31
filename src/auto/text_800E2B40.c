@@ -328,13 +328,23 @@ public:
 }; /* only the start is known; the names are inferred from J3D */
 #pragma cplusplus reset
 
+#pragma cplusplus on
 typedef struct J3DMaterialTable {
+    u16 getMaterialNum() const { return mMaterialNum; }
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialNodePointer[idx]; }
+
     /* 0x0 */ void* vtable;
     /* 0x4 */ u16 mMaterialNum;
     /* 0x8 */ J3DMaterial** mMaterialNodePointer;
 } J3DMaterialTable; /* only the start is known */
 
 typedef struct J3DModelData {
+    u32 getModelDataType() const { return mJointTree.mModelDataType; }
+    u16 getDrawMtxNum() const { return mJointTree.mDrawMtxData.mEntryNum; }
+    u16 getMaterialNum() const { return mMaterialTable.getMaterialNum(); }
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.getMaterialNodePointer(idx); }
+    void setBumpFlag(u32 flag) { mbHasBumpArray = flag; }
+
     /* 0x00 */ u8 unk_0x00[8];
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u16 mbHasBumpArray;

@@ -119,3 +119,18 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8034E2F0(UnkActor_8034E2F0* self) {
+    UnkDrawParams params;
+    s32 index;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = -3;
+    params.unk_0x1C = 0;
+    index = self->unk_0x238 + 0xD;
+    if (self->mLayer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80472210);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_805425C0, lbl_805425C0, &params);
+    }
+    fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x238 + 0xD, 0, 0, -1);
+}

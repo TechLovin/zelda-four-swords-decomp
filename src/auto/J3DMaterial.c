@@ -396,6 +396,21 @@ s32 fn_800BEABC(s32 flags) {
     }
 }
 
+s32 fn_800BEAE8(s32 tevStageNum) {
+    s32 size = 0;
+
+    if (tevStageNum <= 1) {
+        size = 0x1C;
+    } else if (tevStageNum == 2) {
+        size = 0x6C;
+    } else if (tevStageNum <= 4) {
+        size = 0x94;
+    } else if (tevStageNum <= 16) {
+        size = 0x174;
+    }
+    return size;
+}
+
 s32 fn_800BEB30(s32 flags) {
     if (flags != 0) {
         return 0x7C;

@@ -172,13 +172,12 @@ void fn_8002A9A8(void) {
 }
 #pragma cplusplus on
 
-#pragma cplusplus on
 extern "C" JASAudioThread* fn_8002AA14(JASAudioThread* self, s16 shouldDelete) {
     if (self != NULL) {
         JASGlobalInstance<JASAudioThread>& instance = *self;
 
         self->vtable = lbl_804918D0;
-        if (&instance != NULL && lbl_8053A2A8 == instance.getInstance()) {
+        if (&instance != NULL && lbl_8053A2A8 == self->getInstance()) {
             lbl_8053A2A8 = NULL;
         }
         fn_80085674(self, 0);

@@ -56,11 +56,11 @@ u8 fn_8030C210(UnkStruct_8053AB10_24* self, Vec3f* pos);
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 static inline void startFade(UnkStruct_8053AB10_30* fade, f32 speed) {
@@ -92,4 +92,39 @@ static inline void showAt(const Vec3f* pos) {
 
     Vec3f_copy(&copy, pos);
     fn_8043E7CC(lbl_8053AED0, &copy);
+}
+
+void fn_801C283C(UnkStruct_801C283C* self) {
+    Vec3f pos;
+
+    switch (self->unk_0x248) {
+    case 0:
+    case 1:
+    case 2:
+    case 13:
+    case 23:
+        return;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        if (self->unk_0x230 & 0x2000) {
+            startFade(lbl_8053AB10->unk_0x30, lbl_8053EE04);
+            requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y);
+        }
+        break;
+    default:
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        requestUnk178(lbl_8053AB10->unk_0x24);
+        break;
+    }
+
+    Vec3f_copy(&pos, &self->mPos);
+    showAt(&pos);
 }

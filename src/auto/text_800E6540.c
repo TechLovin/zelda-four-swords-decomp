@@ -30,7 +30,7 @@ typedef struct GXColor {
     /* 0x03 */ u8 a;
 } GXColor; // size 0x4
 
-#define COLOR_MULTI(a, b) (((a) * ((b) + 1)) >> 8)
+#define COLOR_MULTI(a, b) ((u8)(((a) * ((b) + 1U)) >> 8))
 
 typedef struct JPANode JPANode;
 typedef struct JPAResource JPAResource;
@@ -266,6 +266,27 @@ void fn_800E660C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     fn_8005C3E4(ptcl->mParticleScaleX * (25.0f * work->mGlobalPtclSclX), 5);
 }
 
+void fn_800E6694(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor prm = emitter->mPrmClr;
+
+    prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
+    prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
+    prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
+    prm.a = COLOR_MULTI(prm.a, emitter->mGlobalPrmClr.a);
+    fn_8005EBC4(1, prm);
+}
+
+void fn_800E6730(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    GXColor env = emitter->mEnvClr;
+
+    env.r = COLOR_MULTI(env.r, emitter->mGlobalEnvClr.r);
+    env.g = COLOR_MULTI(env.g, emitter->mGlobalEnvClr.g);
+    env.b = COLOR_MULTI(env.b, emitter->mGlobalEnvClr.b);
+    fn_8005EBC4(2, env);
+}
+
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
@@ -351,9 +372,15 @@ void fn_800EA584(s32 *arg0, s32 arg1) {
 }
 
 void fn_800EA58C(JPAEmitterWorkData* work) {
+    f32 z;
+    f32 y;
+    f32 x;
+
     work->mVolumePos.x = work->mVolumePos.y = work->mVolumePos.z = 0.0f;
-    TVec3f_set(&work->mVelOmni, JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f,
-               JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f, JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f);
+    z = JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f;
+    y = JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f;
+    x = JPABaseEmitter_getRandomF(work->mEmitter) - 0.5f;
+    TVec3f_set(&work->mVelOmni, x, y, z);
     TVec3f_set(&work->mVelAxis, work->mVelOmni.x, 0.0f, work->mVelOmni.z);
 }
 

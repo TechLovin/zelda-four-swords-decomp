@@ -28,6 +28,11 @@ typedef struct JASBasicInst {
     /* 0x1C */ UnkTable_8002E800* mKeymap;
 } JASBasicInst; /* size 0x20 */
 
+extern u8 lbl_804919A8[]; /* JASBasicInst vtable */
+extern u8 lbl_804919BC[]; /* JASInst (base class) vtable */
+extern const f32 lbl_8053B180; /* 1.0f */
+
+void fn_80027B18(void* ptr, u32 size); /* JASCalc::bzero */
 void dtor_80084580(void* ptr); /* operator delete */
 void fn_800845A4(void* ptr); /* operator delete[] */
 void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */

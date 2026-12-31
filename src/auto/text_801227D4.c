@@ -11,3 +11,12 @@ typedef struct UnkActor {
     /* 0x354 */ u8 pad_0x354[0x358 - 0x354];
     /* 0x358 */ s32 unk_0x358;
 } UnkActor;
+
+BOOL fn_801227D4(UnkActor* self) {
+    self->unk_0x350++;
+    if (self->unk_0x350 >= 90) {
+        self->unk_0x350 = 0;
+        return TRUE;
+    }
+    return FALSE;
+}

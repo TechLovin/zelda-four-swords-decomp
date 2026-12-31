@@ -296,12 +296,12 @@ extern "C" s32 fn_8007F4D0(JKRDvdFile* file, u32 address, u32 fileSize, u32 maxD
     fn_80043568(&lbl_804BA004);
 
     bufferSize = lbl_80539D6C;
-    lbl_8053A800 = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, 0x20);
+    lbl_8053A800 = (u8*)JKRAllocFromSysHeap(bufferSize, 0x20);
     lbl_8053A804 = lbl_8053A800 + bufferSize;
-    lbl_8053A808 = (u8*)fn_800838C8(lbl_8053A8A8, 0x1120, 0);
+    lbl_8053A808 = (u8*)JKRAllocFromSysHeap(0x1120, 0);
     lbl_8053A80C = lbl_8053A808 + 0x1120;
     lbl_8053A810 = lbl_8053A808;
-    lbl_8053A814 = (u8*)fn_800838C8(lbl_8053A8A8, 0x100, 0x20);
+    lbl_8053A814 = (u8*)JKRAllocFromSysHeap(0x100, 0x20);
     lbl_8053A818 = lbl_8053A814 + 0x100;
     lbl_8053A81C = lbl_8053A814;
     lbl_8053A82C = file;
@@ -319,9 +319,9 @@ extern "C" s32 fn_8007F4D0(JKRDvdFile* file, u32 address, u32 fileSize, u32 maxD
     } else {
         result = -1;
     }
-    fn_800838F4(lbl_8053A800, 0);
-    fn_800838F4(lbl_8053A808, 0);
-    fn_800838F4(lbl_8053A814, 0);
+    JKRFree(lbl_8053A800);
+    JKRFree(lbl_8053A808);
+    JKRFree(lbl_8053A814);
     fn_80043644(&lbl_804BA004);
     return result;
 }

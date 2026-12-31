@@ -11,3 +11,12 @@ typedef struct UnkStruct_801E4B0C {
 } UnkStruct_801E4B0C;
 
 extern const f32 lbl_8053F568;
+
+void fn_801E4B0C(UnkStruct_801E4B0C* self) {
+    self->unk_0x00 = lbl_8053F568;
+    self->unk_0x04 = 0;
+    self->unk_0x06 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x0C = lbl_8053F568;
+    self->unk_0x10 = lbl_8053F568;
+}

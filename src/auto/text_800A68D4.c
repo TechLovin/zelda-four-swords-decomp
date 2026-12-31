@@ -3329,6 +3329,17 @@ extern "C" J2DPictureEx* fn_800B1CFC(J2DPictureEx* self, s16 flag) {
     return self;
 }
 
+extern "C" bool fn_800B1D8C(J2DPictureEx* self, u8 textureNum) {
+    if (!self->mMaterial->mTevBlock->prepareTexture(textureNum)) {
+        return false;
+    }
+    for (u8 i = 0; i < textureNum; i++) {
+        J2DTexMtx texMtx(lbl_80463210);
+        fn_800A6F6C((J2DTexGenBlock*)&self->mMaterial->mTexGenNum, i, texMtx);
+    }
+    return true;
+}
+
 extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
     if (self->mMaterial != 0) {
         fn_800AF174(self->mMaterial);

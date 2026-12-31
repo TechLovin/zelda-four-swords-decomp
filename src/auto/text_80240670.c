@@ -98,9 +98,9 @@ public:
 static inline s32 getGroupNum(const UnkPlayer* player) {
     s32 leader;
     s32 self;
+    s32 index;
     s32 num;
     s32 i;
-    s32 index;
 
     num = 0;
     index = player->mIndex;
@@ -165,11 +165,11 @@ static inline s32 getOrder(const UnkPlayer* player) {
 }
 
 extern "C" bool fn_80240670(UnkPlayer* self) {
-    if (!isPlayerActive(self->getIndex()) && self->mLeader < 0) {
+    if (!isPlayerActive(self->mIndex) && self->mLeader < 0) {
         return true;
     }
-    if (self->getMode() == 4) {
-        return self->getTurn() != self->getOrder();
+    if (getMode(self) == 4) {
+        return getTurn(self) != getOrder(self);
     }
     return self->mLeader >= 0;
 }

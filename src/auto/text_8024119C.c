@@ -11,6 +11,10 @@ typedef struct UnkActor_8024119C {
     /* 0x1244 */ s32 unk_0x1244;
 } UnkActor_8024119C;
 
+BOOL fn_8024119C(UnkActor_8024119C* self) {
+    return self->unk_0x1240 == 0xC && self->unk_0x11E4 != 0xC;
+}
+
 BOOL fn_802411C4(UnkActor_8024119C* self) {
     return self->unk_0x1240 == 0xC;
 }

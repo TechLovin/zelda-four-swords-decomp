@@ -40,29 +40,69 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
-    UnkRect rect;
     u8 result;
+    f32 y2;
+    f32 x2;
+    f32 y1;
+    f32 x1;
 
-    rect.x1 = a->x1;
-    rect.y1 = a->y1;
-    rect.x2 = a->x2;
-    rect.y2 = a->y2;
+    x1 = a->x1;
+    y1 = a->y1;
+    x2 = a->x2;
+    y2 = a->y2;
 
-    if (rect.x1 <= b->x1) {
-        rect.x1 = b->x1;
+    if (x1 <= b->x1) {
+        x1 = b->x1;
     }
-    if (rect.y1 <= b->y1) {
-        rect.y1 = b->y1;
+    if (y1 <= b->y1) {
+        y1 = b->y1;
     }
-    if (rect.x2 >= b->x2) {
-        rect.x2 = b->x2;
+    if (x2 >= b->x2) {
+        x2 = b->x2;
     }
-    if (rect.y2 >= b->y2) {
-        rect.y2 = b->y2;
+    if (y2 >= b->y2) {
+        y2 = b->y2;
     }
     result = FALSE;
-    if (rect.x2 >= rect.x1 && rect.y2 >= rect.y1) {
+    if (x2 >= x1 && y2 >= y1) {
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_802BACE4(UnkActor_802BACE4* self) {
+    UnkRect rect;
+    s32 id;
+
+    if (self->unk_0x264 != 0) {
+        return FALSE;
+    }
+    rect.x1 = self->unk_0x60.x1;
+    rect.y1 = self->unk_0x60.y1;
+    rect.x2 = self->unk_0x60.x2;
+    rect.y2 = self->unk_0x60.y2;
+    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+
+    id = -1;
+    while (TRUE) {
+        UnkActor_802BACE4* other;
+
+        id = fn_801F78F4(fn_801F856C(), 'ICEB', id);
+        if (id < 0) {
+            return FALSE;
+        }
+        other = fn_801F666C(fn_801F856C(), id);
+        if (other != NULL && self->mLayer == other->mLayer) {
+            UnkRect otherRect;
+
+            otherRect.x1 = other->unk_0x60.x1;
+            otherRect.y1 = other->unk_0x60.y1;
+            otherRect.x2 = other->unk_0x60.x2;
+            otherRect.y2 = other->unk_0x60.y2;
+            UnkRect_move(&otherRect, other->mPos.x, other->mPos.y);
+            if (UnkRect_intersects(&otherRect, &rect)) {
+                return TRUE;
+            }
+        }
+    }
 }

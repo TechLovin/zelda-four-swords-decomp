@@ -32,3 +32,34 @@ typedef struct UnkActor_80258384 {
 
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+
+void fn_80258384(UnkActor_80258384* self) {
+    s32 targetId;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        targetId = self->mTargetIds[i];
+
+        if (targetId >= 0) {
+            UnkTarget_80258384* target = fn_801F666C(fn_801F856C(), targetId);
+
+            if (target == NULL) {
+                self->mTargetIds[i] = -1;
+                self->unk_0xB5C[i] = -1;
+            } else {
+                f32 x = target->mPosX;
+                f32 y = target->mPosY;
+
+                self->unk_0xB5C[i] = target->unk_0x4;
+                self->mTargetRects[i].left = target->mRect.left;
+                self->mTargetRects[i].top = target->mRect.top;
+                self->mTargetRects[i].right = target->mRect.right;
+                self->mTargetRects[i].bottom = target->mRect.bottom;
+                self->mTargetRects[i].left += x;
+                self->mTargetRects[i].top += y;
+                self->mTargetRects[i].right += x;
+                self->mTargetRects[i].bottom += y;
+            }
+        }
+    }
+}

@@ -1,2 +1,21 @@
 /* Functions from 0x80131EC0 to 0x80131F0C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct JSUPtrLink {
+    /* 0x00 */ void* mObject;
+    /* 0x04 */ struct JSUPtrList* mList;
+    /* 0x08 */ struct JSUPtrLink* mPrev;
+    /* 0x0C */ struct JSUPtrLink* mNext;
+} JSUPtrLink;
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList;
+
+
+void fn_80131EE4(JSUPtrList* self);
+void fn_80131EE4(JSUPtrList* self) {
+    self->mHead = NULL;
+    self->mTail = NULL;
+    self->mLength = 0;
+}

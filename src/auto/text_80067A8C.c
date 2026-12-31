@@ -1642,17 +1642,13 @@ extern "C" const char* fn_80077FF0(TProcessor* self) {
 }
 
 /* TProcessor's constructor */
-static inline void TProcessor_setOnEnd(TProcessor* self, BOOL (*onEnd)(TProcessor* self)) {
-    self->mOnEnd = onEnd;
-}
-
 static inline void TProcessor_construct(TProcessor* self, void* reference) {
-    *(void**)self = lbl_80498AB8;
+    *(u8**)self = lbl_80498AB8;
     self->unk_0x04[0] = reference;
     self->unk_0x04[1] = NULL;
     self->mCurrent = 0;
     self->mStackSize = 0;
-    TProcessor_setOnEnd(self, fn_80077E68);
+    self->mOnEnd = fn_80077E68;
 }
 
 /* TSequenceProcessor's constructor */

@@ -41,8 +41,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-#pragma push
-#pragma optimization_level 1
 void fn_80130C18(UnkActor_80130C18* self) {
     UnkActor_80130C18* target;
     s32 id = fn_801F7884(fn_801F856C(), 'OPGA', self->mLayer);

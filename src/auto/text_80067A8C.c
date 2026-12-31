@@ -41,6 +41,10 @@ void fn_80070604(void) {
 
 }
 
+s32 Hu_IsStub(void) {
+    return 0;
+}
+
 void fn_80070618(void) {
 
 }

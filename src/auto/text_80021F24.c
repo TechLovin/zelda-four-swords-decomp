@@ -10,10 +10,7 @@ typedef struct Vec3f {
 
 #pragma cplusplus on
 
-class JAISoundID {
-public:
-    JAISoundID(const JAISoundID& other) { mId = other.mId; }
-
+struct JAISoundID {
     /* 0x0 */ u32 mId;
 }; // size 0x4
 
@@ -184,7 +181,7 @@ s32 fn_800224B8(JAISeq* self) {
     return 0;
 }
 
-void fn_80022540(JAISeq* self, JAISoundID id, const Vec3f* pos, void* audience) {
+void fn_80022540(JAISeq* self, const JAISoundID& id, const Vec3f* pos, void* audience) {
     fn_800255A4(&self->mSound, id, pos, audience);
     self->mPlaying = 0;
 

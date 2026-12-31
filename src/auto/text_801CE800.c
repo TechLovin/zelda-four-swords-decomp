@@ -1,3 +1,43 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f;
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x0[0x4];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x8[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x18[0x2C];
+    /* 0x044 */ f32 mVelocityZ;
+    /* 0x048 */ u8 unk_0x48[0x38];
+    /* 0x080 */ f32 unk_0x80;
+    /* 0x084 */ f32 unk_0x84;
+    /* 0x088 */ f32 unk_0x88;
+    /* 0x08C */ f32 unk_0x8C;
+    /* 0x090 */ u8 unk_0x90[0x1A0];
+    /* 0x230 */ u32 unk_0x230; /* flags */
+} UnkActor;
+
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+extern const f32 lbl_8053EFC4; /* 0.0f */
+extern const f32 lbl_8053EFDC; /* 8.0f */
+
+void fn_801CCD34(const Vec2f* pos, Vec2f* center); /* center of the 16x16 tile at pos */
+u16 fn_802265FC(Vec2f* pos, s32 layer);

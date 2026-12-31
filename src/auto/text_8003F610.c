@@ -4402,6 +4402,37 @@ static inline BOOL CheckCancel(u32 resume) {
     return FALSE;
 }
 
+extern void fn_80049908(void); // stateMotorStopped
+
+void fn_80049118(u32 intType) {
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234568);
+        DVDReset();
+        cbForStateError(0);
+        return;
+    }
+
+    if (intType & 2) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234567);
+        DVDLowStopMotor(cbForStateError);
+        return;
+    }
+
+    lbl_8053A53C = 0;
+
+    if (CurrCommand_8053A524 == 4 || CurrCommand_8053A524 == 5 || CurrCommand_8053A524 == 13 ||
+        CurrCommand_8053A524 == 15) {
+        ResetRequired_8053A540 = TRUE;
+    }
+
+    if (!CheckCancel(2)) {
+        executing_8053A508->state = 11;
+        fn_80049908();
+    }
+}
+
 void fn_80049270(void) {
     // CurrDiskID directly follows BB2
     DVDDiskID* currDiskID = (DVDDiskID*)(&BB2_804B58E0 + 1);
@@ -10460,10 +10491,7 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
             while (TRUE) {
                 do {
                     *replyBufferId = fn_80061A3C();
-                    if (*replyBufferId != -1) {
-                        break;
-                    }
-                } while (!readErr || ++counter < 79999980);
+                } while (*replyBufferId == -1 && (!readErr || ++counter < 79999980));
 
                 if (*replyBufferId == -1) {
                     break;
@@ -10492,7 +10520,7 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
                     MWTRACE(1, "msg_error : 0x%02x\n", msgError);
                 }
                 if (error == 0 && !badReply) {
-                    if (msgCommand != DSMSG_ReplyACK || msgError != 0) {
+                    if ((s32)msgCommand != DSMSG_ReplyACK || (s32)msgError != 0) {
                         MWTRACE(8, "RequestSend : Bad ack or non ack received msg_command : 0x%02x msg_error 0x%02x\n",
                                 msgCommand, msgError);
                         badReply = TRUE;

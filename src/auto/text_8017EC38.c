@@ -47,6 +47,19 @@ typedef struct UnkColor_8017ECF4 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053DDC8; /* -1.0f */
 
+static inline u8 startCameraMove(UnkStruct_8053AB10_24* __restrict camera, const Vec2f* __restrict pos, f32 arg2) {
+    u8 result = FALSE;
+
+    if (camera->unk_0x840 == 0) {
+        camera->unk_0x840 = result = TRUE;
+        camera->unk_0x844.x = camera->unk_0x84C.x = pos->x;
+        camera->unk_0x844.y = camera->unk_0x84C.y = pos->y;
+        camera->unk_0x854 = arg2;
+        camera->unk_0x1D8 = camera->unk_0x1D4 = lbl_8053DDC8;
+    }
+    return result;
+}
+
 void fn_8017EC38(UnkRect* __restrict dst, const UnkRect* __restrict src) {
     *dst = *src;
 }
@@ -59,15 +72,13 @@ BOOL fn_8017EC70(const Vec2f* pos, f32 arg1) {
         f32 y;
         f32 x;
 
-        camera->unk_0x840 = result = TRUE;
         x = pos->x;
         y = pos->y;
-        camera->unk_0x84C.x = x;
-        camera->unk_0x844.x = x;
-        camera->unk_0x84C.y = y;
-        camera->unk_0x844.y = y;
+        camera->unk_0x840 = result = TRUE;
+        camera->unk_0x844.x = camera->unk_0x84C.x = x;
+        camera->unk_0x844.y = camera->unk_0x84C.y = y;
         camera->unk_0x854 = arg1;
-        camera->unk_0x1D8 = camera->unk_0x1D4 = -1.0f;
+        camera->unk_0x1D8 = camera->unk_0x1D4 = lbl_8053DDC8;
     }
     return result;
 }

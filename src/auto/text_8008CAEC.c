@@ -142,10 +142,44 @@ void* fn_8008CE88(void* self, s16 flag) {
 }
 
 #pragma cplusplus on
+/* JUTFont::setGX(JUTColor, JUTColor) */
+extern "C" void fn_8008CED0(JUTFont* self, const void* color1, const void* color2) {
+    self->setGX();
+}
+
+/* JUTFont::getCellWidth */
+extern "C" int fn_8008CEFC(const JUTFont* self) {
+    return self->getWidth();
+}
+
+/* JUTFont::getCellHeight */
 extern "C" int fn_8008CF28(const JUTFont* self) {
     return self->getHeight();
 }
 #pragma cplusplus reset
+
+/* JUTGamePad::JUTGamePad */
+JUTGamePad* fn_8008CF54(JUTGamePad* self, s32 port) {
+    fn_8007E6F4(&self->mDisposer);
+    self->mDisposer.vtbl = lbl_80499490;
+    fn_8008D910(&self->mButton);
+    fn_8008DADC(&self->mMainStick);
+    fn_8008DADC(&self->mSubStick);
+    fn_8008DE64(&self->mRumble, self);
+    fn_80086E2C(&self->mLink, self);
+    self->mResetHeld = FALSE;
+    self->mPortNum = port;
+    if (self->mPortNum >= 0) {
+        lbl_8053A924[port]++;
+    }
+    fn_8008D0D4();
+    fn_80086F58(&lbl_8052E8A0, &self->mLink);
+    fn_8008D538(self);
+    self->mPadRecord = NULL;
+    self->mPadReplay = NULL;
+    fn_8008D148(self);
+    return self;
+}
 
 void fn_8008D864(void) {
     if (!lbl_8053A951) {

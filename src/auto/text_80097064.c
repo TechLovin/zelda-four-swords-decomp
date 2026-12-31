@@ -288,6 +288,12 @@ s32 fn_8009DEFC(void) {
     return 8;
 }
 
+#pragma cplusplus on
+extern "C" void fn_8009DF04(J2DPane* self) {
+    self->makeMatrix(self->mTranslateX, self->mTranslateY);
+}
+#pragma cplusplus reset
+
 void fn_8009DF98(void) {
 
 }
@@ -518,8 +524,10 @@ void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKe
 }
 
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data) {
-    anm->mAttribute = data->mAttribute;
+    u8 attribute = data->mAttribute;
+
     anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = attribute;
     anm->mFrame = 0.0f;
     anm->mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->mAnmTableNum[1] = data->mAnmTableNum[1];
@@ -533,6 +541,16 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
     anm->mColorG = fn_800A6514(data, data->mGOffset);
     anm->mColorB = fn_800A6514(data, data->mBOffset);
     anm->mColorA = fn_800A6514(data, data->mAOffset);
+}
+
+void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
+    anm->mAttribute = data->mAttribute;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mFrame = 0.0f;
+    anm->unk_0x10 = data->unk_0x0C;
+    anm->unk_0x12 = data->unk_0x0E;
+    anm->mAnmTable = fn_800A63F4(data, data->mTableOffset);
+    anm->mValues = fn_800A64CC(data, data->mValuesOffset);
 }
 
 void fn_800A63F0(void) {

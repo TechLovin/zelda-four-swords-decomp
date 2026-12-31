@@ -498,6 +498,10 @@ void fn_800B00E0(void) {
 
 }
 
+void fn_800B56A8(J2DPictureEx* self, void* arg1) {
+    self->unk_0x19C = arg1;
+}
+
 void fn_800B7720(J2DTextBoxEx* self) {
     if (self->mMaterial != NULL) {
         self->mAlpha = self->mMaterial->mMatColor.a;

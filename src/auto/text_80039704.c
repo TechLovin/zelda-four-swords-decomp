@@ -29,7 +29,7 @@ typedef struct JASGenericMemPool {
 #pragma cplusplus on
 template <typename T>
 struct JASGlobalInstance {
-    T* getInstance() { return static_cast<T*>(this); }
+    T* getInstance() { return (T*)this; }
 };
 
 struct JASBankTable {

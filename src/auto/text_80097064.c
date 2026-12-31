@@ -614,7 +614,9 @@ public:
     /* 0x110 */ u8 mTextureNum;
     /* 0x111 */ u8 unk_0x111; // bit per texture allocated by the picture itself
     /* 0x112 */ TVec2S16 mTexCoord[4];
-    /* 0x122 */ u8 unk_0x122[0x144 - 0x122];
+    /* 0x122 */ u8 unk_0x122[0x124 - 0x122];
+    /* 0x124 */ f32 mBlendColorRatio[4];
+    /* 0x134 */ u8 unk_0x134[0x144 - 0x134];
     /* 0x144 */ JUTPalette* mPalette;
     /* 0x148 */ JUTColor mWhite;
     /* 0x14C */ JUTColor mBlack;
@@ -1338,7 +1340,7 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
 }
 
 #pragma cplusplus on
-extern "C" J2DPrint* fn_8009AB8C(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
                                  JUTColor gradColor, JUTColor black, JUTColor white) {
     self->vtable = lbl_804997D8;
     self->unk_0x08.set(0xFFFFFFFF);

@@ -14,6 +14,14 @@ typedef struct UnkStruct_8032D534 {
 
 extern const f32 lbl_80541D88;
 extern const s32 lbl_804719D8[];
+void fn_8032D534(UnkStruct_8032D534* self) {
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_80541D88;
+    if (self->unk_0x24C < 800) {
+        self->unk_0x24C = 800;
+    }
+    self->unk_0x230 = 1;
+}
+
 s32 fn_8032D564(void* self, s32 index) {
     return lbl_804719D8[index];
 }

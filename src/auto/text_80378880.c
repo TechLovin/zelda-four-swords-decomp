@@ -46,10 +46,10 @@ static inline void UnkActor_getRect(const UnkActor_80378880* self, UnkRect* rect
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     u8 result;
-    f32 y2;
     f32 x2;
     f32 y1;
     f32 x1;
+    f32 y2;
 
     x1 = a->x1;
     y1 = a->y1;
@@ -75,3 +75,31 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     return result;
 }
 
+u8 fn_80378880(UnkActor_80378880* self) {
+    UnkRect rect;
+    s32 id;
+    u8 litFires;
+
+    UnkActor_getRect(self, &rect);
+
+    id = -1;
+    litFires = 0;
+    while (TRUE) {
+        UnkActor_80378880* other;
+
+        id = fn_801F78F4(fn_801F856C(), 'FIRE', id);
+        if (id < 0) {
+            break;
+        }
+        other = fn_801F666C(fn_801F856C(), id);
+        if (other != NULL && self->mLayer == other->mLayer) {
+            UnkRect otherRect;
+
+            UnkActor_getRect(other, &otherRect);
+            if (UnkRect_intersects(&otherRect, &rect) && fn_802BA9F8(other) == 1) {
+                litFires |= 1 << fn_802BA9F0(other);
+            }
+        }
+    }
+    return litFires == 0xF;
+}

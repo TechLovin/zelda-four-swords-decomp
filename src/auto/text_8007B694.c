@@ -214,8 +214,29 @@ public:
     /* 0x28 */ virtual u8 removeResource(void* resource);
     /* 0x2C */ virtual u8 detachResource(void* resource);
     /* 0x30 */ virtual u32 getResSize(const void* resource) const;
+    /* 0x34 */ virtual u32 countFile(const char* path) const;
+    /* 0x38 */ virtual void* getFirstFile(const char* path) const;
+};
+
+class JKRArchiveBase : public JKRFileLoader {
+public:
+    /* 0x3C */ virtual u32 getExpandedResSize(const void* resource) const;
+    /* 0x40 */ virtual void* fetchResource(SDIFileEntry* fileEntry, u32* returnSize) = 0;
+    /* 0x44 */ virtual void* fetchResource(void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* returnSize) = 0;
 };
 #pragma cplusplus reset
+
+/* JKRArchive::SDirEntry */
+typedef struct SDirEntry {
+    /* 0x0 */ u8 mFlags;
+    /* 0x2 */ u16 mId;
+    /* 0x4 */ const char* mName;
+} SDirEntry;
+
+SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* name);        // JKRArchive::findTypeResource
+SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId); // JKRArchive::findFsResource
+SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index);                         // JKRArchive::findIdxResource
+SDIFileEntry* fn_8007C59C(JKRArchive* self, const char* name);                  // JKRArchive::findNameResource
 
 typedef struct JKRArcFinder {
     /* 0x00 */ u8 unk_0x0[0x10];
@@ -521,6 +542,28 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
+SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* name) {
+    if (type != 0) {
+        JKRArcName arcName;
+        SDIDirEntry* dirEntry;
+
+        fn_8007C6F4(&arcName, name);
+        dirEntry = JKRArchive_findResType(self, type);
+        if (dirEntry != NULL) {
+            SDIFileEntry* fileEntry = &self->mFiles[dirEntry->firstFileIndex];
+            s32 i;
+
+            for (i = 0; i < dirEntry->numEntries; i++) {
+                if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
+                    return fileEntry;
+                }
+                fileEntry++;
+            }
+        }
+    }
+    return NULL;
+}
+
 SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     if (index < self->mArcInfoBlock->numFileEntries) {
         return &self->mFiles[index];
@@ -641,6 +684,27 @@ JKRArchive* fn_8007C95C(const char* path, s32 mountMode, JKRHeap* heap, s32 moun
         return NULL;
     }
     return fn_8007C9C0(entryNum, mountMode, heap, mountDirection);
+}
+
+BOOL fn_8007CB98(JKRArchive* self, const char* path) {
+    SDIDirEntry* dirEntry;
+    BOOL found;
+
+    if (*path == '/') {
+        path++;
+        if (*path == '\0') {
+            path = NULL;
+        }
+        dirEntry = fn_8007BDD0(self, path, 0);
+    } else {
+        dirEntry = fn_8007BDD0(self, path, lbl_8053A7F0);
+    }
+    found = dirEntry != NULL;
+    if (found) {
+        lbl_8053A8A0 = self;
+        lbl_8053A7F0 = dirEntry - self->mNodes;
+    }
+    return found;
 }
 
 void fn_8007D018(JKRArchive* self) {

@@ -51,8 +51,8 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
-    dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -65,3 +65,54 @@ static inline UnkChild_801752D8* getChild(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+void fn_801752D8(UnkActor_801752D8* self) {
+    s32 i;
+    s32 count;
+
+    if (self->mLayer >= 8 && self->unk_0x23C == 1 && lbl_80529DEC.unk_0x118 == 6) {
+        count = 0;
+        for (i = 0; i < 4; i++) {
+            s32 id = self->mChildIds[i];
+
+            if (id < 0) {
+                count++;
+            } else {
+                UnkChild_801752D8* child = getChild(id);
+
+                if (child == NULL) {
+                    self->mChildIds[i] = -1;
+                    count++;
+                } else {
+                    Vec3f pos;
+
+                    Vec3f_copy(&pos, &self->mPos);
+                    Vec3f_set(&child->unk_0x280, pos.x, pos.y, pos.z);
+                    self->mTimer = 900;
+                }
+            }
+        }
+
+        if (self->mTimer == 0 && count == 4 && self->mLayer == fn_8023DE58(0)) {
+            s32 created = 0;
+
+            for (i = 0; i < 4; i++) {
+                s32 id;
+
+                self->mChildIds[i] = fn_801F9484(fn_801F856C(), 'KETH', self->mLayer, &self->mPos, 4, -1, -1);
+                id = self->mChildIds[i];
+                if (id >= 0) {
+                    UnkChild_801752D8* child = getChild(id);
+
+                    if (child != NULL) {
+                        created++;
+                        child->mAngle = i * 0x4000;
+                        child->unk_0x270 = lbl_8053DB4C;
+                        if (created >= 4) {
+                            self->mTimer = 900;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 u8 fn_8022D75C(s32 index);
 u8 fn_8023E98C(s32 index);
 s32 fn_8023ECF0(s32 index);

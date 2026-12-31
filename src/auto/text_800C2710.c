@@ -796,6 +796,10 @@ void fn_800D91D8(void) {
 
 }
 
+J3DAlphaComp* fn_800DD930(J3DPEBlockFull* block) {
+    return &block->mAlphaComp;
+}
+
 void fn_800DDABC(J3DPEBlockFogOff* block, const J3DZMode* zMode) {
     block->mZMode = *zMode;
 }

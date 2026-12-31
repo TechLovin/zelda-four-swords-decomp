@@ -97,7 +97,7 @@ extern "C" void fn_803CE370(UnkStruct_803CE370* self) {
         if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
             self->mTimer = 90;
         }
-        if (fn_80095FB4(self->unk_0x020->mPane)->x0 - self->unk_0x020->getInitPosX() < lbl_80543498) {
+        if (self->unk_0x020->getGlobalPosX() - self->unk_0x020->getInitPosX() < lbl_80543498) {
             self->unk_0x020->unk_0x20 = 0;
             self->unk_0x020->unk_0x26 = 0;
             self->unk_0x117 = 1;

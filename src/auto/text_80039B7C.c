@@ -30,3 +30,13 @@ void dtor_80084580(void* ptr);
 void fn_8003D7F4(UnkNode* node, s32 arg1, s32 arg2);
 void fn_8003E818(UnkNode* node, s32 arg1);
 
+void* dtor_8003AD30(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80495408;
+        fn_8003A528(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

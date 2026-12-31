@@ -1329,6 +1329,21 @@ extern "C" void fn_8009DDD0(J2DScreen* self, J2DAnmTevRegKey* anm) {
     }
 }
 
+struct J2DAnmVtxColor;
+struct J2DAnmVisibilityFull;
+extern "C" void fn_80096D8C(J2DPane* self, J2DAnmVtxColor* anm);       /* J2DPane::setVtxColorAnimation */
+extern "C" void fn_80096CD8(J2DPane* self, J2DAnmVisibilityFull* anm); /* J2DPane::setVisibileAnimation */
+
+/* J2DScreen::setAnimation(J2DAnmVtxColor*) */
+extern "C" void fn_8009DEBC(J2DScreen* self, J2DAnmVtxColor* anm) {
+    fn_80096D8C(self, anm);
+}
+
+/* J2DScreen::setAnimation(J2DAnmVisibilityFull*) */
+extern "C" void fn_8009DEDC(J2DScreen* self, J2DAnmVisibilityFull* anm) {
+    fn_80096CD8(self, anm);
+}
+
 #pragma cplusplus reset
 
 s32 fn_8009DEFC(void) {

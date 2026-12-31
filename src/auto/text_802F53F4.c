@@ -28,8 +28,7 @@ typedef struct UnkPacket_802F53F4 {
     /* 0x05 */ u8 unk_0x5_0 : 1;
     u8 : 7;
     /* 0x06 */ u8 unk_0x6; /* 2 bits per entry */
-    /* 0x07 */ u8 unk_0x7_0 : 4; /* 1 bit per entry */
-    u8 unk_0x7_4 : 4;            /* 1 bit per entry */
+    /* 0x07 */ u8 unk_0x7; /* two nibbles, 1 bit per entry each */
     /* 0x08 */ u32 unk_0x8[24];
 } UnkPacket_802F53F4; /* size = 0x68 */
 
@@ -73,14 +72,9 @@ void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packe
             }
             if (packet->unk_0x2.mFlags.mBuffer) {
                 for (i = 0; i < 4; i++) {
-                    u8 value2;
-                    u8 value1;
-                    u8 value0;
-
-                    value0 = (packet->unk_0x6 >> (i * 2)) & 3;
-                    value1 = (packet->unk_0x7_0 >> i) & 1;
-                    value2 = (packet->unk_0x7_4 >> i) & 1;
-                    setPlayerEntry(player, i, value0, value1, value2);
+                    setPlayerEntry(player, i, (((&packet->unk_0x6)[1] & 0xF) >> i) & 1,
+                                   ((((&packet->unk_0x6)[1] >> 4) & 0xF) >> i) & 1,
+                                   (packet->unk_0x6 >> (i * 2)) & 3);
                 }
             }
         }

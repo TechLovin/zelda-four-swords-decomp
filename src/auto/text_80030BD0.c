@@ -149,4 +149,36 @@ void fn_80030EF8(const char* path) {
     }
 }
 
+JASWaveArc* fn_80030F58(JASWaveArc* self) {
+    JASDisposer_ct(&self->mDisposer);
+    self->mDisposer.vtable = lbl_80491B10;
+    fn_80028374(&self->mHeap, &self->mDisposer);
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 0;
+    self->mEntryNum = -1;
+    self->mFileLength = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5A = 0;
+    fn_80043530(self->mMutex);
+    return self;
+}
+
+JASWaveArc* fn_80030FD0(JASWaveArc* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mDisposer.vtable = lbl_80491B10;
+        if (&self->mHeap != NULL && &self->mHeap.mTree != NULL) {
+            if (&self->mHeap.mTree.mLink != NULL) {
+                fn_80086E44(&self->mHeap.mTree.mLink, 0);
+            }
+            if (&self->mHeap.mTree.mList != NULL) {
+                fn_80086EDC(&self->mHeap.mTree.mList, 0);
+            }
+        }
+        JASDisposer_dt(&self->mDisposer);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
 

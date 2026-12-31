@@ -438,6 +438,12 @@ THPAudioDecode* fn_8042ADC0(THPAudioDecode* self) {
     return self;
 }
 
+void fn_8042AFA4(MovieOpenThread* self) {
+    if (self->mThreadCreated) {
+        fn_80045D44(&self->mThread);
+    }
+}
+
 extern u8 lbl_804B15F4[0x10];             /* vtable */
 UnkStruct_8030ABFC* fn_8042B0DC(UnkStruct_8030ABFC* self, s16 shouldDelete) {
     if (self != NULL) {

@@ -26,3 +26,14 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+BOOL fn_801CF144(UnkStruct_801CF144* self) {
+    Vec3f pos;
+    BOOL result = FALSE;
+
+    Vec3f_set(&pos, self->unk_0x0C.x, self->unk_0x0C.y - self->unk_0x0C.z - lbl_8053EFF0, lbl_8053EFC4);
+    if (fn_801CCB1C(&pos, self->unk_0x04)) {
+        result = TRUE;
+    }
+    return result;
+}

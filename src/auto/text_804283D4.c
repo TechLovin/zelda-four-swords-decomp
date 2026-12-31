@@ -307,6 +307,19 @@ void fn_804298EC(void) {
     fn_8002A1E4(fn_80429918, 3);
 }
 
+s16* fn_80429918(s32 numSamples) {
+    BOOL level;
+
+    if (!lbl_8052AAD0.mOpen || lbl_8052AAD0.mInternalState != 2 || !lbl_8052AAD0.mAudioExist) {
+        return NULL;
+    }
+    level = OSEnableInterrupts();
+    lbl_8053AE94 ^= 1;
+    fn_804299C0(lbl_8052AD40[lbl_8053AE94], NULL, numSamples);
+    OSRestoreInterrupts(level);
+    return lbl_8052AD40[lbl_8053AE94];
+}
+
 void fn_80429DE0(void) {
 
 }

@@ -20,3 +20,18 @@ typedef struct UnkStruct_80119468 {
 
 void fn_80119998(UnkStruct_80119468* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
+void fn_80119468(UnkStruct_80119468* self, s32 arg1, s32 arg2) {
+    s32 duration;
+
+    switch (arg2) {
+    case 0:
+    case 1:
+        duration = 0x23;
+        break;
+    case 2:
+    default:
+        duration = 0x46;
+        break;
+    }
+    fn_80119998(self, duration, 0, arg2, 0, 2, 0, arg1);
+}

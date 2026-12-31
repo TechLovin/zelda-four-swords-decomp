@@ -1759,6 +1759,13 @@ u8* fn_800A640C(u8* base, u32 offset) {
     return base + offset;
 }
 
+u8* fn_800A6424(u8* base, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return base + offset;
+}
+
 u32 fn_800A655C(void) {
     return 0xFFFF;
 }

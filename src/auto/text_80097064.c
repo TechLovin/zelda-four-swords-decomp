@@ -721,7 +721,7 @@ bool fn_80096328(J2DPane* self, const ResTIMG* img);                   /* J2DPan
 void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
 bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the frame material is set and not shared with an earlier one */
-void fn_800AF5F4(J2DMaterial* self, J3DAnmColor* anm);                 /* J2DMaterial::setAnimation */
+void fn_800AF5F4(J2DMaterial* self, void* anm);                        /* J2DMaterial::setAnimation */
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                    /* PSMTXConcat */
 void fn_8005FDF4(const Mtx mtx, u32 id);                               /* GXLoadPosMtxImm */
 void fn_8009614C(J2DPane* self, const TBox2& bounds);                  /* J2DPane::clip */

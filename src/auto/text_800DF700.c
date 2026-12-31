@@ -4,3 +4,8 @@
 void fn_800E27FC(void) {
 
 }
+
+void fn_800E2908(void) {
+
+}
+

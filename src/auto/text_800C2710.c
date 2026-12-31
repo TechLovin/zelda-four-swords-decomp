@@ -2571,6 +2571,13 @@ extern "C" J3DTevSwapModeTable fn_800CB520(J3DMaterialFactory* factory, s32 idx,
     return J3DTevSwapModeTable(lbl_8053BBD0);
 }
 
+extern "C" u8 fn_800CB5BC(J3DMaterialFactory* factory, s32 idx) {
+    if (factory->mpIndInitData[idx].mEnabled == 1) {
+        return factory->mpIndInitData[idx].mIndTexStageNum;
+    }
+    return 0;
+}
+
 extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DIndTexMtx defaultMtx;
 

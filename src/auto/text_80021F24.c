@@ -191,6 +191,22 @@ static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
     return false;
 }
 
+JAISeq* fn_80021F24(JAISeq* self, JAISeqMgr* seqMgr, JAISeqStrategyMgr* strategyMgr, s32 param_3) {
+    fn_80086E2C(self->mLink, self);
+    fn_80025574(&self->mSound);
+    self->vtbl = lbl_804916C0;
+    self->mSound.vtbl = lbl_804916C0 + 0x8;
+    self->mParams.init();
+    fn_80036188(&self->mTrack);
+    self->mSeqData.mBase = 0;
+    self->mSeqData.mOffset = 0;
+    self->mTempo.init();
+    self->mStrategyMgr = strategyMgr;
+    self->mSeqMgr = seqMgr;
+    self->unk_0xAC = param_3;
+    return self;
+}
+
 void fn_800223BC(JAISeq* self) {
     fn_800225DC(self);
 

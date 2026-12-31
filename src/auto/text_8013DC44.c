@@ -60,3 +60,31 @@ static inline bool isRemapped(void) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8013DC44(UnkStruct_8013DC44* self) {
+    bool enabled = false;
+
+    if (isRemapped() && lbl_8053AAF8->unk_0x4C != UNK_MODE_C) {
+        if (!fn_802DCD0C(fn_802D6A9C())) {
+            enabled = true;
+        }
+    } else {
+        enabled = true;
+    }
+
+    if (enabled) {
+        if (lbl_8053AAF8->unk_0x4C != UNK_MODE_B) {
+            fn_800EBEF8(self->unk_0x0C, 0);
+            fn_800EBEF8(self->unk_0x0C, 1);
+            fn_800EBEF8(self->unk_0x0C, 2);
+            fn_800EBEF8(self->unk_0x0C, 4);
+            fn_800EBEF8(self->unk_0x0C, 5);
+            fn_800EBEF8(self->unk_0x0C, 6);
+        }
+        fn_800EBEF8(self->unk_0x0C, 7);
+        fn_800EBEF8(self->unk_0x0C, 8);
+    }
+    fn_800EBEF8(self->unk_0x0C, 3);
+    fn_800EBEF8(self->unk_0x0C, 9);
+}
+#pragma cplusplus reset

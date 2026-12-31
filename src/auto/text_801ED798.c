@@ -15,8 +15,8 @@ void fn_801ED798(UnkStatus* status) {
     status->unk_0x9 = 0;
 }
 
-BOOL fn_801ED7B0(UnkStatus* status) {
-    BOOL result = FALSE;
+u8 fn_801ED7B0(UnkStatus* status) {
+    u8 result = FALSE;
 
     if (status->unk_0x0 == 1 && status->unk_0x4 == 7200 && status->unk_0x8 == 'w' && status->unk_0x9 == 'c') {
         result = TRUE;

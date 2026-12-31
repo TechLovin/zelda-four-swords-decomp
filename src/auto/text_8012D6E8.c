@@ -21,6 +21,7 @@ struct Vec3f {
 }; // size 0xC
 
 struct Vec2f {
+    Vec2f() {}
     Vec2f(f32 newX, f32 newY) {
         x = newX;
         y = newY;

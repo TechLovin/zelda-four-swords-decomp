@@ -102,3 +102,48 @@ extern "C" {
 void fn_801F3668(Actor* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8031EB28(Actor* self) {
+    self->unk_0x258 = self->mParams & 0xF;
+    self->unk_0x248 = (self->mParams >> 16) & 0xF;
+    self->unk_0x268 = 0;
+    self->unk_0x260 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x0B0 = 0x2300;
+    self->mState = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x244 = 0;
+    self->unk_0x254 = -1;
+    self->unk_0x098 = 0;
+    self->unk_0x238 = lbl_80541A24;
+    self->unk_0x23C = lbl_80541A20;
+    self->unk_0x25C = 0;
+    self->unk_0x24C = (s32)(lbl_80541A38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 60;
+    self->unk_0x250 = 0;
+    if (self->unk_0x258 == 4 || self->unk_0x258 == 5) {
+        self->unk_0x240 = lbl_80541A3C;
+    } else {
+        self->unk_0x240 = lbl_80541A24;
+    }
+    if (self->unkVirtual_0x34()) {
+        fn_801F3668(self);
+        return;
+    }
+    self->unk_0x234 = lbl_80541A40;
+    self->mVelocity.x = lbl_80541A20;
+    self->mVelocity.y = lbl_80541A20;
+    self->mVelocity.z = lbl_80541A20;
+    self->unk_0x080 = lbl_80541A44;
+    self->unk_0x084 = lbl_80541A44;
+    self->unk_0x088 = lbl_80541A48;
+    self->unk_0x08C = lbl_80541A48;
+    self->unk_0x060 = lbl_80541A4C;
+    self->unk_0x064 = lbl_80541A4C;
+    self->unk_0x068 = lbl_80541A50;
+    self->unk_0x06C = lbl_80541A50;
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        fn_801F3668(self);
+    }
+}
+#pragma cplusplus reset

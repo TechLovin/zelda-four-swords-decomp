@@ -363,6 +363,16 @@ extern "C" void fn_80096CD8(J2DPane* self, J2DAnmVisibilityFull* anm) {
 extern "C" void fn_80096D60(J2DPane* self, J2DAnmVisibilityFull* anm) {
     self->setAnimation(anm);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096D8C(J2DPane* self, J2DAnmVtxColor* anm) {
+    self->setVtxColorAnimation(anm);
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        iter->setAnimationVC(anm);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -796,7 +796,7 @@ typedef struct J2DMaterialFactory {
     /* 0x2C */ u16* mpFontNo;
     /* 0x30 */ u32* mpCullMode;
     /* 0x34 */ J2DTevOrder* mpTevOrderInfo;
-    /* 0x38 */ u8 unk_0x38[0x4];
+    /* 0x38 */ GXColorS10* mpTevColor;
     /* 0x3C */ J2DGXColor* mpTevKColor;
     /* 0x40 */ u8* mpTevStageNum;
     /* 0x44 */ J2DTevStageInfo* mpTevStageInfo;

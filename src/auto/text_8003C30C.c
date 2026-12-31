@@ -45,8 +45,8 @@ typedef struct SoundTableGroup {
 } SoundTableGroup;
 
 static inline const SoundTableSection* SoundTable_getSection(const SoundTable* self, int index) {
-    const SoundTableRoot* root;
     u32 offset;
+    const SoundTableRoot* root;
 
     if (index < 0) {
         return NULL;
@@ -120,6 +120,24 @@ void fn_8003C30C(SoundTable* self, const void* data) {
         self->header = NULL;
         self->root = NULL;
     }
+}
+
+u8 fn_8003C358(const SoundTable* self, const JAISoundID* id) {
+    const SoundTableSection* section;
+    const SoundTableGroup* group;
+
+    if (id->mFull == 0xFFFFFFFF) {
+        return 0xFF;
+    }
+    section = SoundTable_getSection(self, id->mInfo.section);
+    if (section == NULL) {
+        return 0xFF;
+    }
+    group = SoundTable_getGroup(self, section, id->mInfo.group);
+    if (group == NULL) {
+        return 0xFF;
+    }
+    return SoundTableGroup_getTypeID(group, id->mInfo.item);
 }
 
 void fn_8003C5CC(SoundTable* self, const void* data) {

@@ -157,6 +157,21 @@ struct TResourceLinkList : public TNodeLinkList {
     iterator end() { return iterator(TNodeLinkList::end()); }
 };
 
+extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node); /* TNodeLinkList::Erase */
+
+/* JGadget::TLinkList_factory<JMessage::TResource, 0>, the C++ view of TCResource */
+struct TResourceLinkList_factory : public TResourceLinkList {
+    /* 0x08 */ virtual ~TResourceLinkList_factory();
+    /* 0x0C */ virtual TResource* do_create();
+    /* 0x10 */ virtual void do_destroy(TResource* resource);
+
+    iterator Erase_destroy(TResource* resource) {
+        iterator next(fn_8008797C(this, &resource->mNode));
+        do_destroy(resource);
+        return next;
+    }
+};
+
 /* JGadget::TEnumerator over a TLinkList */
 struct TResourceEnumerator {
     TResourceEnumerator(TResourceLinkList::iterator current, TResourceLinkList::iterator end)
@@ -3639,6 +3654,50 @@ void fn_80074B24(OSAlarm* alarm, OSContext* context) {
     }
 }
 
+extern s64 __OSGetSystemTime(void);
+extern void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSContext* context));
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                void (*callback)(s32 chan, u32 sr, OSContext* context), s64 delay) {
+    BOOL enabled;
+    SIPacket* packet = &Packet_804B9898[chan];
+    s64 now;
+    s64 fire;
+
+    enabled = OSDisableInterrupts();
+    if (packet->chan != -1 || Si_80498424.chan == chan) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    now = __OSGetSystemTime();
+    if (delay == 0) {
+        fire = now;
+    } else {
+        fire = lbl_804B99D8[chan] + delay;
+    }
+    if (now < fire) {
+        delay = fire - now;
+        OSSetAlarm(&lbl_804B9918[chan], delay, fn_80074B24);
+    } else if (fn_8007456C(chan, output, outputBytes, input, inputBytes, callback)) {
+        OSRestoreInterrupts(enabled);
+        return TRUE;
+    }
+
+    packet->chan = chan;
+    packet->output = output;
+    packet->outputBytes = outputBytes;
+    packet->input = input;
+    packet->inputBytes = inputBytes;
+    packet->callback = callback;
+    packet->fire = fire;
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 u32 fn_80075178(s32 chan, SITypeAndStatusCallback callback) {
     BOOL enabled;
     u32 type;
@@ -4804,20 +4863,12 @@ extern "C" void fn_80078534(TSequenceProcessor* self, u32 tag, const void* data,
         case 0xF9:
             self->branchQuery(code);
             break;
-        case 0xF8: {
-            const u16* p = (const u16*)data;
-            u32 num = *p++;
-            self->setBranch(fn_800787A8, p, num);
-            self->branchQuery(code);
+        case 0xF8:
+            self->queryBranch(code, fn_800787A8, (const u8*)data + 2, *(const u16*)data);
             break;
-        }
-        case 0xF7: {
-            const u16* p = (const u16*)data;
-            u32 num = *p++;
-            self->setBranch(fn_80078818, p, num);
-            self->branchQuery(code);
+        case 0xF7:
+            self->queryBranch_data(code, fn_80078818, data);
             break;
-        }
         default:
             fn_800779FC(self, tag, data, size);
             break;
@@ -5200,6 +5251,120 @@ s32 fn_800798D8(u32 srcAddress, u8* dst, u32 srcLength, u32 maxDest, u32 fileOff
     }
     fn_80040FEC(dst, *lbl_8053A7D8);
     fn_80043644(&lbl_804B9FAC);
+    return 0;
+}
+
+s32 fn_80079A40(u8* src, u8* dst) {
+    u8* endPtr;
+    u8* copySource;
+    s32 validBitCount = 0;
+    s32 currCodeByte = 0;
+    s32 numBytes;
+    u32 dist;
+    u32 writeCount = 0;
+
+    if (src[0] != 'Y' || src[1] != 'a' || src[2] != 'z' || src[3] != '0') {
+        return -1;
+    }
+
+    endPtr = dst + (*(u32*)(src + 4) - lbl_8053A7C8);
+    if (endPtr > dst + lbl_8053A7D0) {
+        endPtr = dst + lbl_8053A7D0;
+    }
+    src += 0x10;
+
+    do {
+        if (validBitCount == 0) {
+            if (src > lbl_8053A7C0 && lbl_8053A7BC != 0) {
+                src = fn_80079D8C(src);
+            }
+            currCodeByte = *src;
+            validBitCount = 8;
+            src++;
+        }
+        if (currCodeByte & 0x80) {
+            if (lbl_8053A7C8 != 0) {
+                if (lbl_8053A7CC >= lbl_8053A7C8) {
+                    *dst = *src;
+                    dst++;
+                    writeCount++;
+                    if (dst == endPtr) {
+                        break;
+                    }
+                }
+                *(lbl_8053A7B4++) = *src;
+                if (lbl_8053A7B4 == lbl_8053A7B0) {
+                    lbl_8053A7B4 = lbl_8053A7AC;
+                }
+                src++;
+            } else {
+                *dst = *src;
+                dst++;
+                src++;
+                writeCount++;
+                if (dst == endPtr) {
+                    break;
+                }
+            }
+            lbl_8053A7CC++;
+        } else {
+            dist = src[1] | ((src[0] & 0x0F) << 8);
+            numBytes = src[0] >> 4;
+            src += 2;
+            if (lbl_8053A7C8 != 0) {
+                copySource = lbl_8053A7B4 - dist - 1;
+                if (copySource < lbl_8053A7AC) {
+                    copySource += lbl_8053A7B0 - lbl_8053A7AC;
+                }
+            } else {
+                copySource = dst - dist - 1;
+            }
+            if (numBytes == 0) {
+                numBytes = *src + 0x12;
+                src++;
+            } else {
+                numBytes += 2;
+            }
+            if (lbl_8053A7C8 != 0) {
+                do {
+                    if (lbl_8053A7CC >= lbl_8053A7C8) {
+                        *dst = *copySource;
+                        dst++;
+                        writeCount++;
+                        if (dst == endPtr) {
+                            break;
+                        }
+                    }
+                    *(lbl_8053A7B4++) = *copySource;
+                    if (lbl_8053A7B4 == lbl_8053A7B0) {
+                        lbl_8053A7B4 = lbl_8053A7AC;
+                    }
+                    copySource++;
+                    if (copySource == lbl_8053A7B0) {
+                        copySource = lbl_8053A7AC;
+                    }
+                    lbl_8053A7CC++;
+                    numBytes--;
+                } while (numBytes != 0);
+            } else {
+                do {
+                    *dst = *copySource;
+                    dst++;
+                    writeCount++;
+                    if (dst == endPtr) {
+                        break;
+                    }
+                    copySource++;
+                    lbl_8053A7CC++;
+                    numBytes--;
+                } while (numBytes != 0);
+            }
+        }
+        currCodeByte <<= 1;
+        validBitCount--;
+    } while (dst < endPtr);
+
+    *lbl_8053A7D8 = writeCount;
     return 0;
 }
 

@@ -62,8 +62,6 @@ s32 fn_80334378(void* self) {
                 s32 layer = (params >> 24) & 7;
                 f32 left;
                 f32 top;
-                u32 offsetX;
-                u32 offsetY;
                 f32 x;
                 f32 y;
                 Vec3f pos;
@@ -76,10 +74,8 @@ s32 fn_80334378(void* self) {
                     layer += 7;
                     left = top = lbl_80541F70;
                 }
-                offsetX = ((params >> 16) & 0x3F) * 8;
-                offsetY = ((params >> 8) & 0x3F) * 8;
-                x = offsetX;
-                y = offsetY;
+                x = (params >> 13) & 0x1F8;
+                y = (params >> 5) & 0x1F8;
                 Vec3f_set(&pos, lbl_80541F74 + (x + left), lbl_80541F74 + (y + top), lbl_80541F70);
                 fn_801F349C(self, layer, &pos);
                 break;

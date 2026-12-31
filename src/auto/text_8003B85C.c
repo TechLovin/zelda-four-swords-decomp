@@ -48,9 +48,74 @@ class JAISeqDataUser {
 public:
     /* 0x08 */ virtual ~JAISeqDataUser() = 0;
     /* 0x0C */ virtual bool isUsingSeqData(const JAISeqDataRegion& region) = 0;
+    /* 0x10 */ virtual s32 releaseSeqData(const JAISeqDataRegion& region) = 0;
 };
 
+struct JAISeqData {
+    /* 0x00 */ const void* mBase;
+    /* 0x04 */ u32 mOffset;
+}; // size 0x8
+
+struct JAISoundIDInfo {
+    /* 0x00 */ u8 mSectionID;
+    /* 0x01 */ u8 mGroupID;
+    /* 0x02 */ u16 mWaveID;
+}; // size 0x4
+
+/* The 'SC' archive: groups of sequences, by offset from its start. */
+struct JAUSeqCollectionGroup {
+    /* 0x00 */ u32 mNumSeqs;
+    /* 0x04 */ u32 mSeqOffsets[1];
+};
+
+struct JAUSeqCollectionData {
+    /* 0x00 */ u8 mMagic[2];
+    /* 0x02 */ u16 mNumGroups;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u32 mGroupOffsets[1];
+};
+
+struct JAUSeqCollection {
+    bool isValid() const { return mData != 0; }
+
+    bool getSeqData(int group, int index, JAISeqData* seqData) const {
+        if (group >= mNumGroups) {
+            return false;
+        }
+        const JAUSeqCollectionGroup* seqGroup =
+            (const JAUSeqCollectionGroup*)((const u8*)mData + mGroupOffsets[group]);
+        if (index >= seqGroup->mNumSeqs) {
+            return false;
+        }
+        seqData->mBase = mData;
+        seqData->mOffset = seqGroup->mSeqOffsets[index];
+        return true;
+    }
+
+    bool getSeqDataRegion(JAISeqDataRegion* region) const {
+        if (isValid()) {
+            region->mAddr = (u32)mData;
+            region->mSize = mSize;
+            return true;
+        }
+        return false;
+    }
+
+    /* 0x00 */ u16 mNumGroups;
+    /* 0x04 */ const u32* mGroupOffsets;
+    /* 0x08 */ const JAUSeqCollectionData* mData;
+    /* 0x0C */ u32 mSize;
+}; // size 0x10
+
+struct JAUSeqDataMgr_SeqCollection {
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ JAUSeqCollection mCollection;
+    /* 0x14 */ JAISeqDataUser* mUser;
+}; // size 0x18
+
 extern "C" {
+extern u8 lbl_80491790[];    /* JAISeqDataMgr's vtable */
+extern void* lbl_804954A0[]; /* JAUSeqDataMgr_SeqCollection's vtable */
 void fn_8003BEC8(JAUDynamicSeqDataBlocks* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */

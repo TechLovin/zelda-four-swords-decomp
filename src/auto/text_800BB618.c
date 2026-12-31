@@ -235,6 +235,21 @@ void fn_80071098(GDLObj* dl, void* start, u32 length);     /* GDInitGDLObj */
 void fn_800710B0(void);                                    /* GDFlushCurrToMem */
 void fn_800710DC(void);                                    /* GDPadCurr32 */
 
+void fn_800BB6E0(J3DVertexBuffer* self) {
+    self->mVtxData = NULL;
+    self->mVtxPosArray[0] = self->mVtxPosArray[1] = NULL;
+    self->mVtxNrmArray[0] = self->mVtxNrmArray[1] = NULL;
+    self->mVtxColArray[0] = self->mVtxColArray[1] = NULL;
+    self->mTransformedVtxPosArray[0] = self->mTransformedVtxPosArray[1] = NULL;
+    self->mTransformedVtxNrmArray[0] = self->mTransformedVtxNrmArray[1] = NULL;
+    self->mCurrentVtxPos = NULL;
+    self->mCurrentVtxNrm = NULL;
+    self->mCurrentVtxCol = NULL;
+    self->mCurrentVtxPos = self->mVtxPosArray[0];
+    self->mCurrentVtxNrm = self->mVtxNrmArray[0];
+    self->mCurrentVtxCol = self->mVtxColArray[0];
+}
+
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mMaxSize = (size + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = displayList;

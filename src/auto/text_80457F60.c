@@ -7,3 +7,7 @@ typedef struct UnkStruct_80457F60 {
     /* 0x6E */ u8 unk_0x6E[6];
     /* 0x74 */ u8 unk_0x74;
 } UnkStruct_80457F60;
+
+void fn_80457F60(UnkStruct_80457F60* self) {
+    self->unk_0x74 = 1;
+}

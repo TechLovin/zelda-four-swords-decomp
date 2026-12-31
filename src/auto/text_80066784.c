@@ -395,6 +395,23 @@ s32 gdev_cc_initinterrupts(void) {
     return 0;
 }
 
+s32 gdev_cc_peek(void) {
+    u8 buffer[GDEV_BUFFER_SIZE];
+    s32 poll = fn_8007090C();
+
+    if (poll <= 0) {
+        return 0;
+    }
+
+    if (fn_80070880(buffer, poll) == 0) {
+        fn_8006688C(&lbl_804B9358, buffer, poll);
+    } else {
+        return -0x2719;
+    }
+
+    return poll;
+}
+
 s32 gdev_cc_close(void) {
     return 0;
 }

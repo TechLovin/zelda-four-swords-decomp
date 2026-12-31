@@ -221,6 +221,10 @@ void fn_800E9F24(void) {
 
 }
 
+void fn_800EA584(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+}
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;

@@ -1392,7 +1392,6 @@ void fn_80093108(void) {
 }
 
 extern void* lbl_8053A8A8;                              /* JKRHeap::sSystemHeap */
-void* fn_80084514(u32 size, void* heap, s32 alignment); /* operator new[] */
 void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum) {
     s32 size;
 

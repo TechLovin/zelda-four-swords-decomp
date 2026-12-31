@@ -27,8 +27,32 @@ typedef struct JUTResReference {
     /* 0x02 */ char mName[0x100];
 } JUTResReference;
 
+static inline u8 JSUHiByte(u16 value) {
+    return value >> 8;
+}
+
+static inline u8 JSULoByte(u16 value) {
+    return value;
+}
+
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
+
+s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
+    s32 lo = (u8)chr;
+    s32 hi = (u8)((u32)chr >> 8);
+    u16 lead;
+
+    lo -= 0x40;
+    if (lo >= 0x40) {
+        lo--;
+    }
+    lead = 0x31C;
+    if (leadPtr != NULL) {
+        lead = *leadPtr;
+    }
+    return lo + (hi - 0x88) * 0xBC - 0x5E + lead;
+}
 
 void* fn_80092088(JUTResFont* self) {
     return self->mResFont;

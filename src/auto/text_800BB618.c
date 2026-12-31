@@ -362,7 +362,40 @@ static inline J3DDrawPacket* J3DDrawPacket_ct(J3DDrawPacket* self) {
 
 void dtor_80084580(void* ptr); /* operator delete */
 
+typedef struct SinCosEntry {
+    /* 0x00 */ f32 sin;
+    /* 0x04 */ f32 cos;
+} SinCosEntry;
+
+typedef struct J3DTextureSRTInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ s16 mRotation;
+    /* 0x0C */ f32 mTranslationX;
+    /* 0x10 */ f32 mTranslationY;
+} J3DTextureSRTInfo; // size 0x14
+
+typedef struct Vec3f {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+} Vec3f;
+
+extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+
 extern const f32 lbl_8053BB80; /* 0.0f */
+extern const f32 lbl_8053BB84; /* 1.0f */
+extern const f32 lbl_8053BB88; /* 0.5f */
+
+/* JMASSin */
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+/* JMASCos */
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
 
 static inline f32 square(f32 x) {
     return x * x;

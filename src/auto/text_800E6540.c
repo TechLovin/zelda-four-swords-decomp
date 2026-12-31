@@ -83,6 +83,11 @@ void fn_800E9F24(void) {
 
 }
 
+JSUPtrList* fn_800EBC94(JSUPtrList* self) {
+    fn_80086F44(self);
+    return self;
+}
+
 void fn_800EEA7C(void) {
 
 }

@@ -395,6 +395,13 @@ void fn_80095218(J2DPane* self, const J2DPane* parent);             /* J2DPane::
 void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* GXSetViewport */
 }
 
+/* JSUTree<J2DPane>::JSUTree(J2DPane*) */
+static inline JSUPaneTree* JSUPaneTree_ct(JSUPaneTree* self, J2DPane* owner) {
+    fn_80086F44(self);
+    self->JSUPtrLink::init(owner);
+    return self;
+}
+
 /* JSUTree<J2DPane>::~JSUTree */
 inline void JSUPaneTree::destroy() {
     if (this != 0) {

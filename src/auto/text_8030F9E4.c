@@ -75,3 +75,39 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->bottom = bottom;
 }
 
+void fn_8030F9E4(UnkActor_8030F9E4* self) {
+    s32 i;
+
+    Vec3f_set(&self->unk_0x03C, lbl_8054173C, lbl_8054173C, lbl_8054173C);
+    UnkRect_set(&self->unk_0x060, lbl_80541768, lbl_80541768, lbl_8054176C, lbl_8054176C);
+    UnkRect_set(&self->unk_0x080, lbl_80541760, lbl_80541760, lbl_80541770, lbl_80541770);
+    self->unk_0x1A4 = 0;
+    self->unk_0x0B8 = 2;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = -1;
+    self->unk_0x245 = 0;
+    self->unk_0x246 = 0;
+    self->unk_0x247 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x249 = 0;
+    self->unk_0x23C = -1;
+    self->unk_0x244 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+
+    /* push the actor out of the wall */
+    i = 0;
+    while (fn_801F2618(self, NULL, 0)) {
+        const Vec3f* offset = &lbl_80471368[fn_80230CFC(self->unk_0x110) ^ 1];
+
+        self->mPos.x += lbl_8054174C * offset->x;
+        self->mPos.y += lbl_8054174C * offset->y;
+        if (++i > 8) {
+            break;
+        }
+    }
+    UnkRect_set(&self->unk_0x080, lbl_80541774, lbl_80541774, lbl_80541740, lbl_80541740);
+}

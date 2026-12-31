@@ -1027,7 +1027,30 @@ typedef struct JUTException {
     /* 0x00 */ u8 unk_0x0[0x7C];
     /* 0x7C */ JUTExternalFB* mFrameMemory;
     /* 0x80 */ JUTDirectPrint* mDirectPrint;
+    /* 0x84 */ u8 unk_0x84[0xC];
+    /* 0x90 */ s32 mPrintWaitTime;
+    /* 0x94 */ u32 mTraceSuppress;
+    /* 0x98 */ u8 unk_0x98[0x8];
+    /* 0xA0 */ u32* mStackPointer;
 } JUTException; /* the rest isn't known yet */
+
+typedef s64 OSTime;
+
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
+
+extern const char lbl_8045E878[]; /* JUTException's strings */
+extern void* lbl_8053A90C;        /* JUTException::sConsoleBuffer */
+extern u32 lbl_8053A910;          /* JUTException::sConsoleBufferSize */
+extern JUTConsole* lbl_8053A914;  /* JUTException::sConsole */
+
+OSTime OSGetTime(void);
+JUTConsole* fn_80087E48(u32 columns, void* buffer, u32 bufferSize);      /* JUTConsole::create */
+void fn_80088DE8(JUTConsoleManager* self, BOOL waitRetrace);              /* JUTConsoleManager::drawDirect */
+void fn_80088E64(JUTConsoleManager* self, JUTConsole* console);           /* JUTConsoleManager::setDirectConsole */
+void fn_8008AFBC(JUTException* self, u32 address, BOOL beginWithNewline); /* JUTException::showMapInfo_subroutine */
+void fn_8008C308(s32 timeout);                                            /* JUTException::waitTime */
 
 typedef struct JUTMapFile {
     /* 0x00 */ const char* mPath;

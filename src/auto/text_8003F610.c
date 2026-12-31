@@ -5574,7 +5574,7 @@ void fn_8005BEB4(u8 updateEnable) {
 void fn_8005BECC(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
     u32 reg = GX_GET_PE_REG(1);
 
-    SET_REG_FIELD(reg, 1, 0, (type == 1 || type == 3) ? 1 : 0);
+    SET_REG_FIELD(reg, 1, 0, type == 1 || type == 3);
     SET_REG_FIELD(reg, 1, 11, type == 3);
     SET_REG_FIELD(reg, 1, 1, type == 2);
     SET_REG_FIELD(reg, 4, 12, op);

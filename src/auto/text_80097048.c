@@ -18,3 +18,4 @@ void fn_80097048(void) {
     lbl_80536C40.unk_0x8 = lbl_8053B9B0;
     lbl_80536C40.unk_0xC = lbl_8053B9B0;
 }
+__declspec(section ".ctors") extern void (*const fn_80097048_reference)(void) = fn_80097048;

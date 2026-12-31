@@ -1,5 +1,9 @@
 /* Functions from 0x8008E6A4 to 0x80093598, found by decomp-toolkit. */
 #include "common.h"
+typedef struct GlobalObject {
+    u8 unk_0x0[0x10];
+} GlobalObject;
+
 
 /* INF1 block of a BFN font resource */
 typedef struct ResFontInf1 {
@@ -95,6 +99,17 @@ static inline u8 JSULoByte(u16 value) {
 
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
+
+extern void* fn_80086EDC(GlobalObject* object, s16 flag);
+void* fn_8008E750(GlobalObject* object, s16 flag) {
+    if (object != NULL) {
+        fn_80086EDC(object, 0);
+        if (flag > 0) {
+            dtor_80084580(object);
+        }
+    }
+    return object;
+}
 
 void fn_8008EC50(JUTProcBarTime* self) {
     self->mCost = 0;

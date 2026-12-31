@@ -762,6 +762,29 @@ void fn_80066F08(void* array, void* dtor);
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer() */
 J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 flag);
 
+#pragma cplusplus on
+/* J2DTexGenBlock::~J2DTexGenBlock() */
+extern "C" J2DTexGenBlock* fn_800A6EDC(J2DTexGenBlock* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_8049A048;
+        for (s32 i = 0; i < 8; i++) {
+            delete self->mTexMtx[i];
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* J2DTexGenBlock::getTexMtx(u32, J2DTexMtx&) */
+extern "C" void fn_800A70C4(J2DTexGenBlock* self, u32 index, J2DTexMtx* texMtx) {
+    if (self->mTexMtx[index] != NULL) {
+        texMtx->setTexMtxInfo(*self->mTexMtx[index]);
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_800A717C(void) {
     return 0;
 }

@@ -1021,6 +1021,10 @@ extern "C" bool fn_8009797C(J2DPicture* self, const char* name, u8 index, f32 bl
     return self->insert(name, 0, index, blend);
 }
 
+extern "C" bool fn_800979B0(J2DPicture* self, JUTTexture* texture, f32 blend) {
+    return self->insert(texture, self->mTextureNum, blend);
+}
+
 /* J2DPicture::setBlendRatio */
 extern "C" void fn_80097AC0(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                             f32 ratio6, f32 ratio7) {
@@ -1379,9 +1383,8 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
 }
 
 #pragma cplusplus on
-extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing,
-                                 const JUTColor* __restrict charColor, const JUTColor* __restrict gradColor,
-                                 const JUTColor* __restrict black, const JUTColor* __restrict white) {
+extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+                                 JUTColor gradColor, JUTColor black, JUTColor white) {
     self->vtable = lbl_804997D8;
     self->unk_0x08.set(0xFFFFFFFF);
     self->unk_0x0C.set(0xFFFFFFFF);
@@ -1389,7 +1392,7 @@ extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 c
     self->mWhite.set(0xFFFFFFFF);
     self->mCharColor.set(0xFFFFFFFF);
     self->mGradColor.set(0xFFFFFFFF);
-    fn_8009AC68(self, font, charSpacing, lineSpacing, *charColor, *gradColor, *black, *white, false);
+    fn_8009AC68(self, font, charSpacing, lineSpacing, charColor, gradColor, black, white, false);
     return self;
 }
 #pragma cplusplus reset

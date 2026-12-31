@@ -2085,12 +2085,19 @@ void fn_800AEF18(void) {
 }
 
 #pragma cplusplus on
-typedef struct J2DTexCoordInfo {
+struct J2DTexCoordInfo {
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;
     /* 0x2 */ u8 mTexGenMtx;
     /* 0x3 */ u8 field_0x3;
-} J2DTexCoordInfo; // size 0x4
+
+    J2DTexCoordInfo& operator=(const J2DTexCoordInfo& other) {
+        mTexGenType = other.mTexGenType;
+        mTexGenSrc = other.mTexGenSrc;
+        mTexGenMtx = other.mTexGenMtx;
+        return *this;
+    }
+}; // size 0x4
 
 #ifndef J2D_COLOR_BLOCK_MOVED
 typedef struct J2DColorChanInfo {

@@ -62,8 +62,7 @@ static inline BOOL isAwayFromPlayerHeight(UnkActor* actor, s32 player) {
     return __fabsf(actor->mPos.z - fn_8023E724(player)->z) > lbl_8053FC04;
 }
 
-#pragma cplusplus on
-extern "C" u8 fn_8021693C(UnkStruct_8021693C* self, u8 players) {
+u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players) {
     UnkActor* actor;
     u8 mask;
     s32 i;

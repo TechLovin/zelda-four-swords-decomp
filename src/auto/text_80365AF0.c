@@ -22,3 +22,15 @@ public:
 extern "C" {
 extern UnkClass_80365AF0::StateFunc lbl_804ADC38[];
 }
+
+extern "C" void fn_80365AF0(UnkClass_80365AF0* self) {
+    if (self->unk_0x230 == 0) {
+        if (self->mTimer0 != 0) {
+            self->mTimer0--;
+        }
+        if (self->mTimer1 != 0) {
+            self->mTimer1--;
+        }
+        (self->*lbl_804ADC38[self->mState])();
+    }
+}

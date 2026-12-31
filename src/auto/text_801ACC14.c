@@ -24,3 +24,32 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
+
+UnkActor_801ACC14* fn_801ACC14(UnkActor_801ACC14* self, s16 flag) {
+    s32 id;
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A3334;
+        for (i = 0; i < 2; i++) {
+            fn_801EE434(self->unk_0x29C[i]);
+        }
+        id = self->unk_0x260;
+        if (id >= 0) {
+            UnkActor_801ACC14* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                self->unk_0x260 = -1;
+                actor->unk_0x108 = 0;
+            }
+        }
+        if (self->unk_0x234 == 2) {
+            lbl_8053ABE0--;
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -19,3 +19,10 @@ extern u8 lbl_804A0810[]; /* vtable */
 void* fn_801F5AE0(void* self); /* base constructor */
 void fn_8003B2CC(void);
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+UnkActor_802032AC* fn_802032AC(UnkActor_802032AC* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804A0810;
+    fn_80066FFC(self->unk_0x29C, fn_8003B2CC, NULL, sizeof(Vec3), 10);
+    return self;
+}

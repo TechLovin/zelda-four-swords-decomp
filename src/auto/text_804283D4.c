@@ -130,7 +130,52 @@ typedef struct THPPlayer {
     /* 0xD8 */ s32 mVideoDecodeCount;
     /* 0xDC */ u8 unk_0xDC[0x10];
     /* 0xEC */ s32 mCurAudioTrack;
+    /* 0xF0 */ s32 mCurVideoNumber;
+    /* 0xF4 */ s32 mCurAudioNumber;
+    /* 0xF8 */ struct THPTextureSet* mDispTextureSet;
 } THPPlayer; // the original is larger
+
+typedef struct THPTextureSet {
+    /* 0x0 */ u8* mYTexture;
+    /* 0x4 */ u8* mUTexture;
+    /* 0x8 */ u8* mVTexture;
+    /* 0xC */ s32 mFrameNumber;
+} THPTextureSet; // size 0x10
+
+typedef struct GXRenderModeObj {
+    /* 0x00 */ s32 viTVmode;
+    /* 0x04 */ u16 fbWidth;
+    /* 0x06 */ u16 efbHeight;
+    /* 0x08 */ u16 xfbHeight;
+} GXRenderModeObj; // only the start is declared, size 0x3C
+
+typedef struct JUTVideo JUTVideo;
+
+extern THPVideoInfo lbl_8052BEC0; // info of the open movie
+extern THPAudioInfo lbl_8052BECC; // info of the open movie
+extern u32 lbl_8053AEA4;          // x of the centered movie
+extern u32 lbl_8053AEA8;          // y of the centered movie
+extern u8* lbl_8053AEAC;          // buffer of the player
+extern s32 lbl_8053AEB0;          // audio track to play
+extern s32 lbl_8053AEB8;          // state of the movie
+
+JUTVideo* fn_80428294(void);                            // JUTVideo::getManager
+const GXRenderModeObj* fn_8042828C(JUTVideo* video);    // JUTVideo::getRenderMode
+u32 OSGetTick(void);
+OSThread* fn_80045214(void);                            // OSGetCurrentThread
+s32 fn_8004632C(OSThread* thread);                      // OSGetThreadPriority
+void* fn_800838C8(void* heap, u32 size, int alignment); // JKRHeap::alloc
+u8 fn_80429784(s32 audioSystem);                        // THPPlayerInit
+void* fn_8042E758(void);                                // heap of the player
+u8 fn_8042E29C(s32 priority);                           // creates the movie open thread
+void fn_8042E278(void);                                 // starts the movie open thread
+u8 fn_80428AC8(s32 frame, s32 flag, s32 audioTrack);    // THPPlayerPrepare
+BOOL fn_804291F0(u8* buffer);                           // THPPlayerSetBuffer
+void fn_80429E08(const GXRenderModeObj* rmode);         // THPGXYuv2RgbSetup
+void fn_8042A2CC(void);                                 // THPGXRestore
+/* THPGXYuv2RgbDraw */
+void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 textureWidth, s16 textureHeight,
+                 s16 polygonWidth, s16 polygonHeight);
 
 extern void* lbl_804B15DC[3]; // vtable
 extern THPAudioDecode* lbl_8053AE84;

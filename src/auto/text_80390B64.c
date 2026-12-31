@@ -40,3 +40,13 @@ typedef struct UnkStruct_80390B64 {
     /* 0x48 */ UnkSubStruct_80390B64* unk_0x48; /* used in state 8 */
     /* 0x4C */ UnkSubStruct_80390B64* unk_0x4C; /* used in states 3-5 */
 } UnkStruct_80390B64;
+
+u8 fn_80390BA8(UnkStruct_80390B64* self) {
+    if (self->mState == 5) {
+        return self->unk_0x4C->unk_0x19E;
+    }
+    if (self->mState == 8) {
+        return self->unk_0x48->unk_0x19E;
+    }
+    return 0xFF;
+}

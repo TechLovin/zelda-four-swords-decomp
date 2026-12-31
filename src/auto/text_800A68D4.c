@@ -1405,6 +1405,20 @@ extern "C" bool fn_800A8E98(J2DTevBlock2* self, ResFONT* resFont) {
     return true;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800A8F54(J2DTevBlock2* self, JUTFont* font) {
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag &= 0x7F;
+    return true;
+}
+
 #pragma pop
 
 #pragma push

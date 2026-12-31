@@ -42,13 +42,16 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-u8 fn_802C1970(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
-    s32 selfLayer;
-    s32 tile;
-    s32 type;
+static inline void raiseTo(UnkStruct_802C18BC* self, f32 height) {
+    if (self->unk_0x14 < height) {
+        self->unk_0x14 = height;
+    }
+}
 
-    type = fn_8022461C(pos, layer);
-    tile = (u16)fn_80226850(pos, layer);
+u8 fn_802C1970(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
+    s32 type = fn_8022461C(pos, layer);
+    s32 tile = fn_80226850(pos, layer);
+    s32 selfLayer;
 
     if (tile == 0x230 || tile == 0x231) {
         return FALSE;

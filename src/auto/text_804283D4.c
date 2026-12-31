@@ -521,6 +521,10 @@ THPReadBuffer* fn_8042E58C(void) {
     return fn_8042B0AC(lbl_8053AE7C);
 }
 
+void fn_8042E5B0(THPAudioBuffer* audioBuffer) {
+    fn_8042A6DC(lbl_8053AE84, audioBuffer);
+}
+
 void fn_8042AB70(void* self, s32 arg1);
 void fn_8042E64C(s32 arg0) {
     fn_8042AB70(lbl_8053AE80, arg0);

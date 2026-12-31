@@ -340,9 +340,9 @@ struct TControl {
     /* 0x0E */ u16 mMessageIndex;
     /* 0x10 */ void* unk_0x10;
     /* 0x14 */ void* unk_0x14;
-    /* 0x18 */ void* unk_0x18;
+    /* 0x18 */ const char* unk_0x18; // text for the sequence processor
     /* 0x1C */ void* unk_0x1C;
-    /* 0x20 */ void* unk_0x20;
+    /* 0x20 */ const char* unk_0x20; // text for the rendering processor
     /* 0x24 */ void* unk_0x24;
 }; // size 0x28
 
@@ -1237,6 +1237,46 @@ u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file) {
     __end_critical_region(2);
     return ret;
 }
+
+s32 fn_8006ACE8(FILE* file); /* ftell */
+int fn_8006A718(FILE* file) {
+    s32 position;
+
+    if (file == NULL) {
+        return fn_800681EC();
+    }
+    if (file->file_state.error || file->file_mode.file_kind == 0) {
+        return -1;
+    }
+    if (file->file_mode.io_mode == 1) {
+        return 0;
+    }
+    if (file->file_state.io_state >= 3) {
+        file->file_state.io_state = 2;
+    }
+    if (file->file_state.io_state == 2) {
+        file->buffer_len = 0;
+    }
+    if (file->file_state.io_state != 1) {
+        file->file_state.io_state = 0;
+        return 0;
+    }
+    if (file->file_mode.file_kind != 1) {
+        position = 0;
+    } else {
+        position = fn_8006ACE8(file);
+    }
+    if (__flush_buffer(file, NULL)) {
+        file->file_state.error = 1;
+        file->buffer_len = 0;
+        return -1;
+    }
+    file->file_state.io_state = 0;
+    file->position = position;
+    file->buffer_len = 0;
+    return 0;
+}
+
 #pragma auto_inline reset
 
 int fseek(FILE* file, s32 offset, int whence) {

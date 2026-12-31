@@ -61,10 +61,17 @@ void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
 }
 
 s16 fn_80027E9C(s32 value) {
+    s16 result;
+
     if (value <= -0x8000) {
         return -0x8000;
     }
-    return value >= 0x7FFF ? 0x7FFF : (s16)value;
+    if (value >= 0x7FFF) {
+        result = 0x7FFF;
+    } else {
+        result = value;
+    }
+    return result;
 }
 
 #pragma cplusplus on
@@ -80,6 +87,20 @@ extern "C" BOOL fn_80027EC4(JASCallbackMgr* self, JASCallbackFunc func, void* ar
     }
     return FALSE;
 }
+
+void fn_80028070(JASCallbackMgr* self) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        if (self->mCallbacks[i].mFunc != 0) {
+            if (self->mCallbacks[i].mFunc(self->mCallbacks[i].mArg) < 0) {
+                self->mCallbacks[i].mFunc = 0;
+                self->mCallbacks[i].mArg = 0;
+            }
+        }
+    }
+}
+
 #pragma cplusplus reset
 
 void fn_8002811C(JSUPtrList* list);

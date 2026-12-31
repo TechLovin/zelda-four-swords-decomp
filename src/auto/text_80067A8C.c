@@ -839,7 +839,7 @@ extern "C" void fn_800784F8(TSequenceProcessor* self, const void* target) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" BOOL fn_80078514(TSequenceProcessor* self) {
+extern "C" bool fn_80078514(TSequenceProcessor* self) {
     return self->mStatus == 0;
 }
 #pragma cplusplus reset

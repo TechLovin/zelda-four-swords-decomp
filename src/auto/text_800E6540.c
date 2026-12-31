@@ -919,6 +919,16 @@ void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst);                    // JPAGetXYZR
 u8 fn_800F1E2C(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter); // JPAResource::calc
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); // GXSetTexCoordGen2
+void fn_8005B620(s32 attr, const void* base, u8 stride);    // GXSetArray
+void fn_8005B93C(u8 numTexGens);                            // GXSetNumTexGens
+void GXSetMisc(s32 token, u32 val);
+void fn_8005E8B8(u8 numIndStages);                          // GXSetNumIndStages
+void fn_8005E8DC(s32 tevStage);                             // GXSetTevDirect
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color); // GXSetTevOrder
+void fn_8005F11C(u8 numStages);                             // GXSetNumTevStages
+void fn_800601C0(s32 mode);                                 // GXSetClipMode
+extern const s8 lbl_8049C1A0[]; // jpa_pos: quad corners (s8 x, y, z), 0x6C bytes per base plane
+extern const s8 lbl_8049C300[]; // jpa_crd: texture coordinates (s8 s, t)
 void fn_8005C3A4(u8 width, s32 texOffsets);  // GXSetLineWidth
 void fn_8005C3E4(u8 size, s32 texOffsets);   // GXSetPointSize
 void fn_8005EBC4(s32 reg, GXColor color);    // GXSetTevColor

@@ -148,6 +148,16 @@ void fn_80085CB8(JKRUnitHeap* self);                                            
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 #pragma cplusplus reset
 
+JSUPtrList* fn_80085968(JSUPtrList* self, s16 shouldDelete) {
+    if (self != NULL) {
+        fn_80086EDC(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80498FB8;
@@ -161,16 +171,19 @@ JKRUnitHeap* fn_80085C50(JKRUnitHeap* self, s16 shouldDelete) {
 }
 
 s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
+    u32 wordCount;
+    u32 used;
+    u32* word;
+    s32 i;
+    s32 bit;
+
     if (direction >= 0) {
-        u32* word = self->mBitmap;
-        u32 wordCount = (self->mUnitCount + 31) / 32;
-        u32 i;
-        s32 bit;
-
+        word = self->mBitmap;
+        wordCount = (self->mUnitCount + 31) / 32;
         for (i = 0; i < wordCount; i++, word++) {
-            u32 used = *word;
-
-            if (used != 0xFFFFFFFF) {
+            used = *word;
+            /* only skips the word when its first 16 units are free: 0xFFFFFFFF was probably meant */
+            if (used != 0xFFFF) {
                 for (bit = 0; bit < 32; bit++) {
                     if ((used & (0x80000000 >> bit)) == 0) {
                         return bit + i * 32;
@@ -179,15 +192,11 @@ s32 fn_80085F0C(JKRUnitHeap* self, s32 direction) {
             }
         }
     } else {
-        u32 wordCount = (self->mUnitCount + 31) / 32;
-        u32* word = (u32*)self->mBitmap + wordCount - 1;
-        s32 i;
-        s32 bit;
-
+        wordCount = (self->mUnitCount + 31) / 32;
+        word = (u32*)self->mBitmap + wordCount - 1;
         for (i = wordCount - 1; i >= 0; i--, word--) {
-            u32 used = *word;
-
-            if (used != 0xFFFFFFFF) {
+            used = *word;
+            if (used != 0xFFFF) {
                 for (bit = 31; bit >= 0; bit--) {
                     if ((used & (0x80000000 >> bit)) == 0) {
                         return bit + i * 32;

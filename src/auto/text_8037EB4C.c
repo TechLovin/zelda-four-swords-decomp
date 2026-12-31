@@ -56,6 +56,21 @@ static inline f32 getScale(const UnkStruct_80390B64* entry) {
     return scale;
 }
 
+static inline UnkStruct_80390B64* getEntry(s32 index) {
+    return lbl_8053AD78->unk_0x114[index];
+}
+
+static inline void getSize(s32 index, f32& width, f32& height) {
+    UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[index];
+    f32 scale = lbl_805430C4;
+
+    if ((entry->unk_0x28 >> 6) & 1) {
+        scale = lbl_8050DB0C.unk_0x38;
+    }
+    width = scale * entry->unk_0x48->mWidth;
+    height = scale * entry->unk_0x48->mHeight;
+}
+
 static inline void checkBox(s32 index, f32 width, f32 height) {
     f32 halfWidth = lbl_805430BC * width;
     f32 halfHeight = lbl_805430BC * height;
@@ -99,6 +114,16 @@ static inline void checkCorners(s32 index) {
 
 extern "C" void fn_8037EB4C(void) {
     for (int i = 0; i < 4; i++) {
-        checkCorners(i);
+        UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[i];
+        f32 scale = lbl_805430C4;
+
+        if ((entry->unk_0x28 >> 6) & 1) {
+            scale = lbl_8050DB0C.unk_0x38;
+        }
+        f32 width = scale * entry->unk_0x48->mWidth;
+        f32 height = scale * entry->unk_0x48->mHeight;
+        if (entry->mState != 0) {
+            checkBox(i, width, height);
+        }
     }
 }

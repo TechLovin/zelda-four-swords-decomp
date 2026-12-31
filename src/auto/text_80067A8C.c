@@ -248,7 +248,7 @@ public:
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void do_begin(const void* entry, const char* text);
-    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x54 */ virtual void do_branchQuery(u16 code); /* TSequenceProcessor's */
     /* 0x58 */ virtual void unkVirtual_0x58();
 
     void pushCurrent(const char* text) {

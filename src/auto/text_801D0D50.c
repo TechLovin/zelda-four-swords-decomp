@@ -18,11 +18,9 @@ static inline f32 square(f32 x) {
 
 u8 fn_801D0D50(Actor* actor, s32 index, const Vec3f* pos, f32 radius) {
     const Vec3f* target = &actor->unk_0x1AC[index];
-    f32 dx = target->x - pos->x;
-    f32 dy = target->y - pos->y;
     u8 result = FALSE;
 
-    if (dx * dx + dy * dy <= radius * radius) {
+    if (square(target->x - pos->x) + square(target->y - pos->y) <= square(radius)) {
         result = TRUE;
     }
     return result;
@@ -33,6 +31,6 @@ f32 fn_801D0DA0(Actor* actor, s32 index, const Vec3f* pos) {
     f32 dx = target->x - pos->x;
     f32 dy = target->y - pos->y;
 
-    return dx * dx + dy * dy;
+    return square(dx) + square(dy);
 }
 

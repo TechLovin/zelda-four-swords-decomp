@@ -36,4 +36,3 @@ s32 fn_8025F484(UnkPlayer_8025F484* player) {
     }
     return 0;
 }
-#pragma cplusplus reset

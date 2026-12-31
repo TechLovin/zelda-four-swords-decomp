@@ -54,3 +54,37 @@ static inline u8 UnkActor_start(UnkActor_80133B58* self) {
     return TRUE;
 }
 
+/* Starts every actor with that name; returns whether all of them could be. */
+static inline BOOL UnkActor_startAll(u32 name) {
+    BOOL result = TRUE;
+    s32 id = fn_801F7A08(fn_801F856C(), name);
+
+    while (id != -1) {
+        UnkActor_80133B58* actor = fn_801F666C(fn_801F856C(), id);
+        if (actor == NULL) {
+            break;
+        }
+        if (!UnkActor_start(actor)) {
+            result = FALSE;
+        }
+        id = fn_801F78F4(fn_801F856C(), name, id);
+    }
+    return result;
+}
+
+u8 fn_80133B58(void) {
+    u8 result = TRUE;
+    s32 id = fn_801F7A08(fn_801F856C(), 'CRNV');
+
+    while (id != -1) {
+        UnkActor_80133B58* actor = fn_801F666C(fn_801F856C(), id);
+        if (actor == NULL) {
+            break;
+        }
+        if (!UnkActor_start(actor)) {
+            result = FALSE;
+        }
+        id = fn_801F78F4(fn_801F856C(), 'CRNV', id);
+    }
+    return result;
+}

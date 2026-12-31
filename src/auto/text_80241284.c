@@ -57,12 +57,9 @@ BOOL fn_80241338(UnkActor_80241284* self) {
 }
 
 BOOL fn_80241380(UnkActor_80241284* self) {
-    if (self->unk_0x1240 == 0 || self->unk_0x1240 == 2 || self->unk_0x1240 == 3 ||
-        self->unk_0x1240 == 4 || self->unk_0x1240 == 8 || self->unk_0x1240 == 0x4A ||
-        self->unk_0x1240 == 0x4B) {
-        return TRUE;
-    }
-    return FALSE;
+    return self->unk_0x1240 == 0 || self->unk_0x1240 == 2 || self->unk_0x1240 == 3 ||
+           self->unk_0x1240 == 4 || self->unk_0x1240 == 8 || self->unk_0x1240 == 0x4A ||
+           self->unk_0x1240 == 0x4B;
 }
 
 BOOL fn_802413C8(UnkActor_80241284* self) {

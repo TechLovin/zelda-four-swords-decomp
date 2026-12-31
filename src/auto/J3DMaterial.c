@@ -375,6 +375,14 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
+extern u8 lbl_8049BA0C[];
+J3DColorChan* fn_800BDC68(J3DColorChan* self) {
+    const J3DColorChanInfo* info = &lbl_8053BBD8;
+    u8 ambSrc = info->mAmbSrc == 0xFFFF ? 0 : info->mAmbSrc;
+    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
+    return self;
+}
+
 void fn_800BDD1C(void) {
 
 }
@@ -402,6 +410,12 @@ HandlerTable* fn_800BDECC(HandlerTable* self, s16 shouldDelete) {
             dtor_80084580(self);
         }
     }
+    return self;
+}
+
+J3DTexCoord* fn_800BDF28(J3DTexCoord* self) {
+    self->mInfo = lbl_80463450[0];
+    self->mTexMtxReg = self->mInfo.mTexGenMtx;
     return self;
 }
 

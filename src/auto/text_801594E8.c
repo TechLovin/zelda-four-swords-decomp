@@ -59,3 +59,11 @@ struct UnkObject_80159484 {
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkObject_80159484* fn_801594E8(UnkObject_80159484* self, JKRHeap* heap) {
+    self->vtable = lbl_804A0160;
+    self->unk_0x4 = -1;
+    self->mTexture = new (heap, 0) JUTTexture((const ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80465E28));
+    return self;
+}
+#pragma cplusplus reset

@@ -237,6 +237,15 @@ void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mSize = size;
 }
 
+void fn_800BC308(J3DDisplayListObj* self) {
+    void* temp = self->mpDisplayList[0];
+    self->mpDisplayList[0] = self->mpDisplayList[1];
+    self->mpDisplayList[1] = temp;
+    lbl_8053A9C8 = OSDisableInterrupts();
+    fn_80071098(&lbl_80536E7C, self->mpDisplayList[0], self->mMaxSize);
+    lbl_8053A760 = &lbl_80536E7C;
+}
+
 s32 fn_800BC460(void) {
     return 1;
 }

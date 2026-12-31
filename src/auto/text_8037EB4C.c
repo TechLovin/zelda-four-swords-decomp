@@ -61,6 +61,10 @@ static inline void getSize(s32 index, f32& width, f32& height) {
     height = scale * getEntry(index)->unk_0x48->mHeight;
 }
 
+static inline void checkPoint(f32 x, f32 y) {
+    fn_8043DF8C(lbl_8053AED0, x, y);
+}
+
 static inline void getHalfSize(f32 width, f32 height, f32& halfWidth, f32& halfHeight) {
     halfWidth = lbl_805430BC * width;
     halfHeight = lbl_805430BC * height;
@@ -83,7 +87,14 @@ extern "C" void fn_8037EB4C(void) {
 
         getSize(i, width, height);
         if (getEntry(i)->mState != 0) {
-            checkBox(i, width, height);
+            f32 halfHeight;
+            f32 halfWidth;
+
+            getHalfSize(width, height, halfWidth, halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
+            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
         }
     }
 }

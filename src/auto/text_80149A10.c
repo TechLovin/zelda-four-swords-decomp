@@ -20,3 +20,28 @@ extern s32 lbl_80539F5C;
 void fn_801EE434(void* arg0);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self);
+
+UnkActor_80149A10* fn_80149A10(UnkActor_80149A10* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_8049F6C8;
+        for (i = 0; i < 10; i++) {
+            fn_801EE434(self->unk_0x798[i]);
+        }
+        for (i = 0; i < 2; i++) {
+            fn_801EE434(self->unk_0x7C0[i]);
+        }
+        if (self->unk_0x90 == 1) {
+            lbl_80539F58 = -1;
+        }
+        if (self->unk_0x90 == 0) {
+            lbl_80539F5C = -1;
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

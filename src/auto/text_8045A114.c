@@ -110,7 +110,7 @@ static inline f32 Audience_calcDolby(const Audience* self, f32 z) {
     if (z < self->mDolbyFrontDistance) {
         return self->mDolbyFrontMax;
     }
-    if (z < lbl_80543EB0) {
+    if (z < 0.0f) {
         return self->mDolbyCenter + self->mDolbyFrontScale * z;
     }
     return self->mDolbyCenter + self->mDolbyBehindScale * z;

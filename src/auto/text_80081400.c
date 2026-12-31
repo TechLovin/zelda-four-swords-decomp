@@ -412,6 +412,26 @@ s32 fn_800821E8(JKRExpHeap* self) {
     return size;
 }
 
+extern const char lbl_8045E328[]; /* "JKRExpHeap.cpp" */
+extern const char lbl_8045E338[];
+extern const char lbl_8053B708[3];                                    /* "%s" */
+void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
+void fn_80082414(JKRExpHeap* self, CMemBlock* block) {
+    CMemBlock* prev = block->mPrev;
+    CMemBlock* next = block->mNext;
+
+    if (prev == NULL) {
+        self->mHead = next;
+    } else {
+        prev->mNext = next;
+    }
+    if (next == NULL) {
+        self->mTail = prev;
+    } else {
+        next->mPrev = prev;
+    }
+}
+
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {
     self->mMagic = 'HM';
     self->mFlags = flags;

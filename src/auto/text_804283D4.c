@@ -116,6 +116,10 @@ u8 fn_80429454(const char* fileName, u8 onMemory);       // THPPlayerOpen
 void* fn_8042E250(void* param);                          // calls fn_804285F4 on lbl_8053AE7C
 
 /* Has the thread finished? */
+void fn_80428524(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
 BOOL fn_8042852C(MovieOpenThread* self) {
     return fn_80045220(&self->mThread) != FALSE;
 }

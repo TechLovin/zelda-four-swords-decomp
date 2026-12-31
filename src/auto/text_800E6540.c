@@ -91,6 +91,35 @@ typedef struct JPAEmitterManager {
 
 typedef f32 Mtx[3][4];
 
+struct JPABaseEmitter;
+struct JPABaseParticle;
+
+typedef struct JPAEmitterCallBack JPAEmitterCallBack;
+typedef struct JPAEmitterCallBackVtbl {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ void* dtor;
+    /* 0x0C */ void (*execute)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
+    /* 0x10 */ void (*executeAfter)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
+    /* 0x14 */ void (*draw)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
+    /* 0x18 */ void (*drawAfter)(JPAEmitterCallBack* self, struct JPABaseEmitter* emitter);
+} JPAEmitterCallBackVtbl;
+
+struct JPAEmitterCallBack {
+    /* 0x00 */ const JPAEmitterCallBackVtbl* vtable;
+};
+
+typedef struct JPAParticleCallBack JPAParticleCallBack;
+typedef struct JPAParticleCallBackVtbl {
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ void* dtor;
+    /* 0x0C */ void (*execute)(JPAParticleCallBack* self, struct JPABaseEmitter* emitter, struct JPABaseParticle* ptcl);
+    /* 0x10 */ void (*draw)(JPAParticleCallBack* self, struct JPABaseEmitter* emitter, struct JPABaseParticle* ptcl);
+} JPAParticleCallBackVtbl;
+
+struct JPAParticleCallBack {
+    /* 0x00 */ const JPAParticleCallBackVtbl* vtable;
+};
+
 typedef struct JPABaseEmitter {
     /* 0x000 */ u8 unk_0x0[0xC];
     /* 0x00C */ TVec3f mLocalTrans;
@@ -580,6 +609,22 @@ void fn_800E6EDC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape) + 1;
 
     work->mClrKeyFrame = offset % maxFrm;
+}
+
+void fn_800E6F10(JPAEmitterWorkData* work) {
+    JPABaseShape_getPrmClr(work->mResource->mBaseShape, work->mClrKeyFrame, &work->mEmitter->mPrmClr);
+}
+
+void fn_800E6F50(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape_getPrmClr(work->mResource->mBaseShape, work->mClrKeyFrame, &ptcl->mPrmClr);
+}
+
+void fn_800E6F8C(JPAEmitterWorkData* work) {
+    JPABaseShape_getEnvClr(work->mResource->mBaseShape, work->mClrKeyFrame, &work->mEmitter->mEnvClr);
+}
+
+void fn_800E6FCC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape_getEnvClr(work->mResource->mBaseShape, work->mClrKeyFrame, &ptcl->mEnvClr);
 }
 
 void fn_800E7008(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
@@ -1218,5 +1263,14 @@ void fn_800F3884(JPAResourceManager* self, JPAResource* resource) {
 void fn_800F38A4(JPAResourceManager* self, JPATexture* texture) {
     self->mTextures[self->mTexRegNum] = texture;
     self->mTexRegNum++;
+}
+
+u32 fn_800F38C4(JPAResourceManager* self, u16 userIndex) {
+    u32 userWork = 0;
+    JPAResource* resource = fn_800F37A8(self, userIndex);
+    if (resource != NULL) {
+        userWork = resource->mDynamicsBlock->mData->mResUserWork;
+    }
+    return userWork;
 }
 

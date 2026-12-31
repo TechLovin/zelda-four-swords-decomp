@@ -67,10 +67,10 @@ static inline s32 getGroupSize(UnkPlayer* player) {
             count++;
         } else if (fn_8022F514(i)) {
             if (player->unk_0xD60 >= 0) {
-                if (player->unk_0xD60 == fn_8022F3DC(i)) {
+                if (isFollowing(i, player->unk_0xD60)) {
                     count++;
                 }
-            } else if (player->unk_0x4 == fn_8022F3DC(i)) {
+            } else if (isFollowing(i, player->unk_0x4)) {
                 count++;
             }
         } else if (i == player->unk_0xD60) {
@@ -121,4 +121,11 @@ static inline u8 isPlayerControllable(UnkPlayer* player) {
         return 0;
     }
     return 1;
+}
+
+f32 fn_80246F28(UnkPlayer* player) {
+    if (!isPlayerControllable(player)) {
+        return 0.0f;
+    }
+    return fn_80309D90(lbl_8053AD30, fn_8030AAF4(player->unk_0x11EC));
 }

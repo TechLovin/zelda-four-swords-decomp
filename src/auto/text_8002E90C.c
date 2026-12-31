@@ -148,6 +148,18 @@ static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80043530(OSMutex* mutex); /* OSInitMutex */
+extern "C" JASBasicWaveBank* fn_8002E90C(JASBasicWaveBank* self) {
+    self->vtable = lbl_80491A28;
+    self->vtable = lbl_80491A10;
+    self->mWaveTable = 0;
+    self->mWaveTableSize = 0;
+    self->mGroupArray = 0;
+    self->mGroupCount = 0;
+    fn_80043530(&self->mMutex);
+    return self;
+}
+
 extern "C" JASBasicWaveBank* fn_8002E96C(JASBasicWaveBank* self, s16 shouldDelete) {
     if (self != 0) {
         self->vtable = lbl_80491A10;

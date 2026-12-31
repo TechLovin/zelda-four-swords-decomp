@@ -64,10 +64,7 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
 }
 
 static inline u16 makeU16(u8 low, u8 high) {
-    s32 value = low;
-
-    value |= high << 8;
-    return value;
+    return (high << 8) | low;
 }
 #pragma cplusplus reset
 

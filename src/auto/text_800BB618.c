@@ -56,7 +56,7 @@ typedef struct J3DIndBlockFull {
 } J3DIndBlockFull; // size 0x7C
 
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */
-extern const J3DIndTevStageInfo lbl_80463504; /* j3dDefaultIndTevStageInfo */
+extern J3DIndTevStageInfo lbl_80463504;       /* j3dDefaultIndTevStageInfo */
 extern const J3DTevOrder lbl_8053BBB4;        /* j3dDefaultTevOrderInfo */
 extern u8 lbl_8049A54C[];                     /* J3DIndBlockNull's vtable */
 extern u8 lbl_8049A598[];                     /* J3DIndBlock's vtable */
@@ -117,15 +117,7 @@ void fn_800BE308(void) {
 
 J3DIndTevStage* fn_800BE30C(J3DIndTevStage* self) {
     self->mInfo = 0;
-    self->mInfo = (self->mInfo & ~0x3) | lbl_80463504.mIndStage;
-    self->mInfo = (self->mInfo & ~0xC) | (lbl_80463504.mIndFormat << 2);
-    self->mInfo = (self->mInfo & ~0x70) | (lbl_80463504.mBiasSel << 4);
-    self->mInfo = (self->mInfo & ~0x1E00) | (lbl_80463504.mMtxSel << 9);
-    self->mInfo = (self->mInfo & ~0xE000) | (lbl_80463504.mWrapS << 13);
-    self->mInfo = (self->mInfo & ~0x70000) | (lbl_80463504.mWrapT << 16);
-    self->mInfo = (self->mInfo & ~0x100000) | (lbl_80463504.mPrev << 20);
-    self->mInfo = (self->mInfo & ~0x80000) | (lbl_80463504.mLod << 19);
-    self->mInfo = (self->mInfo & ~0x180) | (lbl_80463504.mAlphaSel << 7);
+    J3DIndTevStage_setInfo(self, &lbl_80463504);
     return self;
 }
 
@@ -138,18 +130,13 @@ J3DIndBlock* fn_800BE684(s32 flags) {
     if (flags != 0) {
         J3DIndBlockFull* full = fn_80084370(sizeof(J3DIndBlockFull));
         if (full != NULL) {
-            full->base.vtbl = lbl_8049A598;
-            full->base.vtbl = lbl_8049B8E4;
-            fn_80066FFC(full->mIndTexOrder, fn_800BE828, NULL, sizeof(J3DIndTexOrder), 4);
-            fn_80066FFC(full->mIndTexMtx, fn_800BE7F0, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
-            fn_80066FFC(full->mIndTexCoordScale, fn_800BE7A8, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
-            fn_800D3DB4(full);
+            J3DIndBlockFull_ct(full);
         }
         return &full->base;
     } else {
         J3DIndBlock* block = fn_80084370(sizeof(J3DIndBlock));
         if (block != NULL) {
-            block->vtbl = lbl_8049A598;
+            J3DIndBlock_ct(block);
             block->vtbl = lbl_8049A54C;
         }
         return block;

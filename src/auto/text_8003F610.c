@@ -2673,6 +2673,7 @@ void L2GlobalInvalidate(void) {
 
 extern u32 PPCMfhid2(void);
 extern void PPCMthid2(u32 newHid2);
+#pragma peephole off
 void DMAErrorHandler(OSError error, OSContext* context, ...) {
     u32 hid2 = PPCMfhid2();
 
@@ -2702,8 +2703,7 @@ void DMAErrorHandler(OSError error, OSContext* context, ...) {
 
     PPCMthid2(hid2);
 }
-
-#pragma dont_inline on
+#pragma peephole reset
 void __OSCacheInit(void) {
     u32 oldMSR;
 
@@ -4220,11 +4220,6 @@ BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo) {
     return TRUE;
 }
 
-BOOL fn_8004853C(DVDFileInfo* fileInfo) {
-    fn_8004ADC0(&fileInfo->cb);
-    return TRUE;
-}
-
 static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
     u32 i = maxlen;
 
@@ -4234,6 +4229,11 @@ static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
     }
 
     return maxlen - i;
+}
+
+BOOL fn_8004853C(DVDFileInfo* fileInfo) {
+    fn_8004ADC0(&fileInfo->cb);
+    return TRUE;
 }
 
 BOOL fn_800486C0(char* path, u32 maxlen) {
@@ -10742,6 +10742,7 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
     TRKBuffer* replyBuffer;
     u32 counter;
     s32 count;
+    s32 bufferId;
     u8 msgCommand;
     u8 msgError;
     BOOL badReply = TRUE;
@@ -10757,18 +10758,17 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
             }
 
             while (TRUE) {
-                *replyBufferId = fn_80061A3C();
-                if (*replyBufferId == -1) {
-                    if (!readErr || ++counter < 79999980) {
-                        continue;
-                    }
-                }
-                if (*replyBufferId == -1) {
+                do {
+                    *replyBufferId = fn_80061A3C();
+                    bufferId = *replyBufferId;
+                } while (bufferId == -1 && (!readErr || ++counter < 79999980));
+
+                if (bufferId == -1) {
                     break;
                 }
 
                 badReply = FALSE;
-                replyBuffer = TRKGetBuffer(*replyBufferId);
+                replyBuffer = TRKGetBuffer(bufferId);
                 fn_80061684(replyBuffer, 0);
                 fn_80062D44(replyBuffer->data, replyBuffer->length);
                 msgCommand = replyBuffer->data[4];

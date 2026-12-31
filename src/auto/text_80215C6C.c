@@ -7,8 +7,8 @@
 typedef struct UnkStatus {
     /* 0x0 */ u8 unk_0x0;
     /* 0x4 */ s32 unk_0x4;
-    /* 0x8 */ u8 unk_0x8;
-    /* 0x9 */ u8 unk_0x9;
+    /* 0x8 */ s8 unk_0x8;
+    /* 0x9 */ s8 unk_0x9;
 } UnkStatus; // size: 0xC
 
 typedef struct UnkEntry_80215BCC {

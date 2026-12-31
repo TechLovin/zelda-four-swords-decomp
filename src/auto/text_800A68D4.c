@@ -997,6 +997,14 @@ extern "C" J2DIndTexOrder* fn_800ADF44(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexOrder[index];
 }
 
+extern "C" void fn_800ADF58(J2DIndBlockFull* __restrict self, u32 index, const J2DIndTexMtx* __restrict mtx) {
+    self->mIndTexMtx[index] = *mtx;
+}
+
+extern "C" J2DIndTexMtx* fn_800ADF9C(J2DIndBlockFull* self, u32 index) {
+    return &self->mIndTexMtx[index];
+}
+
 extern "C" J2DIndTexCoordScale* fn_800ADFCC(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexCoordScale[index];
 }

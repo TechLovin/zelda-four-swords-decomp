@@ -34,3 +34,45 @@ struct UnkSoundState {
 };
 
 extern "C" void fn_800380C4(JASTrack* track, u32 index, u16 value);
+
+extern "C" void fn_80455F40(UnkSoundState* self, JAISoundHandle* handle) {
+    if (handle != 0 && handle->isSoundAttached()) {
+        JASTrack* track = (*handle)->getTrack();
+
+        if (self->unk_0x44 == 1) {
+            fn_800380C4(track, 10, 1);
+            switch (self->unk_0x45) {
+            case 2:
+                fn_800380C4(track, 9, 120);
+                fn_800380C4(track, 11, 0);
+                break;
+            case 3:
+                fn_800380C4(track, 11, 1);
+                fn_800380C4(track, 9, 60);
+                break;
+            case 1:
+            default:
+                fn_800380C4(track, 9, 0);
+                fn_800380C4(track, 11, 0);
+                break;
+            }
+        } else {
+            fn_800380C4(track, 10, 0);
+            switch (self->unk_0x45) {
+            case 2:
+                fn_800380C4(track, 9, 120);
+                fn_800380C4(track, 11, 0);
+                break;
+            case 3:
+                fn_800380C4(track, 11, 1);
+                fn_800380C4(track, 9, 60);
+                break;
+            case 1:
+            default:
+                fn_800380C4(track, 9, 0);
+                fn_800380C4(track, 11, 0);
+                break;
+            }
+        }
+    }
+}

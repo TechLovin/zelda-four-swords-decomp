@@ -325,6 +325,27 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+s32 fn_8042DCC4(THPAudioDecodeInfo* info) {
+    s32 sample;
+
+    if (!(info->offset & 0xF)) {
+        info->predictor = (*info->encodeData & 0x70) >> 4;
+        info->scale = *info->encodeData & 0xF;
+        info->encodeData++;
+        info->offset += 2;
+    }
+
+    if (info->offset & 1) {
+        sample = (s32)((*info->encodeData & 0xF) << 28) >> 28;
+        info->encodeData++;
+    } else {
+        sample = (s32)((*info->encodeData & 0xF0) << 24) >> 28;
+    }
+
+    info->offset++;
+    return sample;
+}
+
 void fn_8042E1E4(UnkStruct_8042E1E4* self, u16 arg1) {
     self->unk_0x1C = arg1;
     self->unk_0x20 = 0;

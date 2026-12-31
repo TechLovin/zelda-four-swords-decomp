@@ -4419,6 +4419,12 @@ extern "C" void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);
 /* J2DMaterial::setAnimation(J2DAnmTevRegKey*) */
 extern "C" void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm);
 
+typedef struct J2DAnmTransform J2DAnmTransform;
+/* J2DAnmVisibilityFull::getVisibility */
+extern "C" void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible);
+/* J2DPane::animationPane */
+extern "C" const J2DAnmTransform* fn_80096E40(J2DTextBoxEx* self, const J2DAnmTransform* transform);
+
 /* J2DPictureEx::setAnimation(J2DAnmTextureSRTKey*) */
 extern "C" void fn_800B5624(J2DPictureEx* self, J2DAnmTextureSRTKey* anm) {
     if (self->mMaterial != 0) {

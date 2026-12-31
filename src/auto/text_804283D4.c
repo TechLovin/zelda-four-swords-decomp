@@ -126,7 +126,10 @@ typedef struct THPPlayer {
     /* 0xB8 */ s32 mInitOffset;
     /* 0xBC */ s32 mInitReadSize;
     /* 0xC0 */ s32 mInitReadFrame;
-    /* 0xC4 */ u8 unk_0xC4[0x14];
+    /* 0xC4 */ u8 unk_0xC4[0x4];
+    /* 0xC8 */ s64 mRetraceCount;
+    /* 0xD0 */ s32 mPrevCount;
+    /* 0xD4 */ s32 mCurCount;
     /* 0xD8 */ s32 mVideoDecodeCount;
     /* 0xDC */ u8 unk_0xDC[0x10];
     /* 0xEC */ s32 mCurAudioTrack;

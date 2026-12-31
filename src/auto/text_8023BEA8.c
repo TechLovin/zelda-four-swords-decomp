@@ -74,3 +74,4 @@ s32 fn_8023BEA8(s32 index) {
     }
     return fn_80247B9C(lbl_8053AC90->unk_0x4[index]);
 }
+#pragma exceptions reset

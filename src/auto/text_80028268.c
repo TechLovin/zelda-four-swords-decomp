@@ -154,7 +154,87 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
+u8 fn_800870C8(JSUPtrList* self, JSUPtrLink* next, JSUPtrLink* link); /* JSUPtrList::insert */
+
+/* JSUTree derives from JSUList and JSULink: these are the casts between a tree and its link. */
+static inline JSUTree* JSUTree_fromLink(JSUPtrLink* link) {
+    return link != NULL ? (JSUTree*)((u8*)link - 0xC) : (JSUTree*)link;
+}
+
+static inline JSUPtrLink* JSUTree_toLink(JSUTree* tree) {
+    return tree != NULL ? &tree->mLink : (JSUPtrLink*)tree;
+}
+
+static inline JSUTree* JSUTree_getFirstChild(JSUTree* self) {
+    return JSUTree_fromLink(self->mList.mHead);
+}
+
+static inline JSUTree* JSUTree_getLastChild(JSUTree* self) {
+    return JSUTree_fromLink(self->mList.mTail);
+}
+
+static inline JSUTree* JSUTree_getPrevChild(JSUTree* self) {
+    return JSUTree_fromLink(self->mLink.mPrev);
+}
+
+static inline JSUTree* JSUTree_getNextChild(JSUTree* self) {
+    return JSUTree_fromLink(self->mLink.mNext);
+}
+
+static inline u8 JSUTree_insertChild(JSUTree* self, JSUTree* next, JSUTree* child) {
+    return fn_800870C8(&self->mList, JSUTree_toLink(next), JSUTree_toLink(child));
+}
+
 #pragma cplusplus on
+/* JASHeap::insertChild */
+extern "C" void fn_800286DC(JASHeap* self, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate) {
+    JASCriticalSection lock(self->mMutex);
+
+    if (!noTailUpdate) {
+        JSUTree* prev;
+
+        if (next == 0) {
+            prev = JSUTree_getLastChild(&self->mTree);
+        } else {
+            prev = JSUTree_getPrevChild(&next->mTree);
+        }
+        if (self->unk_0x40 == (prev != 0 ? (JASHeap*)prev->mLink.mObject : 0)) {
+            self->unk_0x40 = heap;
+        }
+    }
+    heap->mBase = base;
+    heap->mSize = size;
+    heap->unk_0x40 = 0;
+    JSUTree_insertChild(&self->mTree, &next->mTree, &heap->mTree);
+}
+
+/* JASHeap::getTailHeap */
+extern "C" JASHeap* fn_800287BC(JASHeap* self) {
+    JASCriticalSection lock(self->mMutex);
+    JSUTree* tail;
+
+    if (self->unk_0x40 == 0) {
+        tail = JSUTree_getFirstChild(&self->mTree);
+    } else {
+        tail = JSUTree_getNextChild(&self->unk_0x40->mTree);
+    }
+    if (tail == 0) {
+        return 0;
+    }
+    return (JASHeap*)tail->mLink.mObject;
+}
+
+/* JASHeap::getCurOffset */
+extern "C" u32 fn_80028848(JASHeap* self) {
+    JASCriticalSection lock(self->mMutex);
+    JASHeap* tail = fn_800287BC(self);
+
+    if (tail == 0) {
+        return self->mSize;
+    }
+    return tail->mBase - self->mBase;
+}
+
 extern "C" u32 fn_8002890C(JASHeap* self) {
     JASCriticalSection lock(self->mMutex);
     u32 size;

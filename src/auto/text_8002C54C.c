@@ -101,7 +101,8 @@ void fn_8002CE0C(void) {
 
 void fn_8002CE2C(f32 level) {
     lbl_8053A338 = level;
-    fn_80039C80(level * lbl_8053B120);
+    level *= lbl_8053B120;
+    fn_80039C80(level);
 }
 
 f32 fn_8002CE58(void) {

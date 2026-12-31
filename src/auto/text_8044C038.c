@@ -46,3 +46,14 @@ extern "C" {
 UnkBox2f* fn_80095FB4(J2DPane* pane);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8044C038(UnkStruct_8044C038* self) {
+    if (self->unk_0x18 != 0) {
+        f32 x1 = fn_80095FB4(self->mScreen->search('Tp01'))->x1;
+        self->mScreen->search('Tp01')->move(x1, self->unk_0x0C - self->unk_0x14);
+        f32 x2 = fn_80095FB4(self->mScreen->search('Tp02'))->x1;
+        self->mScreen->search('Tp02')->move(x2, self->unk_0x10 - self->unk_0x14);
+    }
+}
+#pragma cplusplus reset

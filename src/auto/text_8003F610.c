@@ -345,6 +345,11 @@ struct OSAlarm {
     /* 0x20 */ s64 start;
 }; // size 0x28
 
+extern volatile u32 lbl_8053A56C;        // retraceCount (vi.c)
+extern OSThreadQueue lbl_8053A574;       // retraceQueue (vi.c)
+extern OSAlarm lbl_804B5950;             // dvd.c alarm, checked by fn_8004B0AC
+extern BOOL fn_8004809C(OSAlarm* alarm); // __DVDLowTestAlarm
+
 typedef struct CARDFileInfo {
     /* 0x00 */ s32 chan;
     /* 0x04 */ s32 fileNo;

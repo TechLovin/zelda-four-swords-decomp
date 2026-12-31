@@ -482,21 +482,21 @@ const char* fn_802D8128(UnkStruct_802D7544* self, s32 arg1) {
 }
 
 const char* fn_802D8228(UnkStruct_802D7544* self, s32 arg1) {
-    if (self->unk_0x14 >= 0 && self->unk_0x14 < 10 && self->unk_0x18 >= 0 && self->unk_0x18 < 10) {
-        const char* name;
-        s32 map;
+    s32 x = self->unk_0x14;
 
-        if (lbl_8053AAF8->unk_0x7F == 1) {
-            name = lbl_804A9530[self->unk_0x04][self->unk_0x08];
-        } else {
-            name = lbl_80541128;
+    if (x >= 0 && x < 10) {
+        s32 y = self->unk_0x18;
+
+        if (y >= 0 && y < 10) {
+            const char* name = getMapGroupName(self, self->unk_0x04, self->unk_0x08);
+            s32 map = self->unk_0x60[y][x];
+
+            if (map == 0xFF) {
+                map = 0;
+            }
+            fn_8006B334(self->unk_0x131FA, lbl_8046E804, name, map / 10, map % 10, arg1 - 7);
+            return self->unk_0x131FA;
         }
-        map = self->unk_0x60[self->unk_0x18][self->unk_0x14];
-        if (map == 0xFF) {
-            map = 0;
-        }
-        fn_8006B334(self->unk_0x131FA, lbl_8046E804, name, map / 10, map % 10, arg1 - 7);
-        return self->unk_0x131FA;
     }
     return NULL;
 }

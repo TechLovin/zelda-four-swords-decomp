@@ -527,6 +527,23 @@ struct J2DStackOrthoGraph : public J2DStackGrafContext {
     /* 0xD0 */ f32 mFar;
 }; // size 0xD4
 
+class JKRArchive;
+struct J2DDataManage;
+
+struct JUTResReference {
+    JUTResReference() { mType = 0; }
+
+    /* 0x000 */ u8 mType;
+    /* 0x001 */ u8 mNameLength;
+    /* 0x002 */ char mName[0x100];
+}; // size 0x102
+
+extern "C" {
+void* fn_8009209C(JUTResReference* self, JSURandomInputStream* stream, u32 resType, JKRArchive* archive); /* JUTResReference::getResource */
+void* fn_800A6938(J2DDataManage* self, JSURandomInputStream* stream); /* J2DDataManage::get */
+extern J2DDataManage* lbl_8053A9B0;                                  /* J2DScreen::mDataManage */
+}
+
 /* JGeometry::TVec2<f32>::zero */
 extern "C" void fn_80093758(TVec2* self) {
     self->set(0.0f, 0.0f);

@@ -219,6 +219,13 @@ s32 fn_80026D88(void) {
     return 6;
 }
 
+void fn_80026E28(JAIStream* self, s32 index) {
+    if (self->mChildren[index] != 0) {
+        fn_80028AD8(&lbl_804B220C, self->mChildren[index], sizeof(JAISoundChild));
+        self->mChildren[index] = 0;
+    }
+}
+
 s32 fn_80026E78(void) {
     return 0;
 }

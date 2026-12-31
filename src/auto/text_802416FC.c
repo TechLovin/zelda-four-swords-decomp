@@ -22,3 +22,17 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_80237524(s32 index, s32 arg1);
 u8 fn_80270A8C(UnkPlayer* player);
+
+void fn_802416FC(UnkPlayer* player, s32 arg1) {
+    if (player->unk_0xD60 >= 0) {
+        fn_80237524(player->unk_0xD60, arg1);
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x7F == 0 && (player->unk_0xBFC <= 0 || fn_80270A8C(player))) {
+        return;
+    }
+    player->unk_0xC08 += arg1;
+    if (player->unk_0xC08 > 0x180) {
+        player->unk_0xC08 = 0x180;
+    }
+}

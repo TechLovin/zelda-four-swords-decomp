@@ -110,7 +110,7 @@ typedef struct J3DIndTevStage J3DIndTevStage;
 
 typedef struct J3DTevBlock4 {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u32 unk_0x4;
+    /* 0x04 */ u32 mTexNoOffset;
     /* 0x08 */ u16 mTexNo[4];
     /* 0x10 */ J3DTevOrder mTevOrder[4];
     /* 0x20 */ u8 mTevStageNum;

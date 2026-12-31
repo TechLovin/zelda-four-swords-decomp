@@ -1,3 +1,47 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkSubStruct_80390B64 {
+    /* 0x00 */ u8 unk_0x00[0xB8];
+    /* 0xB8 */ f32 mWidth;
+    /* 0xBC */ f32 mHeight;
+} UnkSubStruct_80390B64;
+
+typedef struct UnkStruct_80390B64 {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ u8 mState;
+    /* 0x25 */ u8 unk_0x25[0x28 - 0x25];
+    /* 0x28 */ u16 unk_0x28; // flags
+    /* 0x2A */ u8 unk_0x2A[0x48 - 0x2A];
+    /* 0x48 */ UnkSubStruct_80390B64* unk_0x48;
+} UnkStruct_80390B64;
+
+typedef struct UnkStruct_8053AD78 {
+    /* 0x000 */ u8 unk_0x000[0x114];
+    /* 0x114 */ UnkStruct_80390B64* unk_0x114[4];
+    /* 0x124 */ Vec3f unk_0x124[4]; // center positions
+} UnkStruct_8053AD78;
+
+typedef struct UnkStruct_8050DB0C {
+    /* 0x00 */ u8 unk_0x00[0x38];
+    /* 0x38 */ f32 unk_0x38;
+} UnkStruct_8050DB0C;
+
+typedef struct UnkClass_8053AED0 UnkClass_8053AED0;
+
+extern UnkStruct_8050DB0C lbl_8050DB0C;
+extern UnkStruct_8053AD78* lbl_8053AD78;
+extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
+extern const f32 lbl_805430BC; /* 0.5f */
+extern const f32 lbl_805430C4;
+
+void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);

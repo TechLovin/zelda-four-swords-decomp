@@ -57,6 +57,7 @@ struct J2DTevBlock16 {
     /* 0x190 */ JUTPalette* mPalette[8];
     /* 0x1B0 */ u8 mUndeleteFlag;
 };
+#pragma cplusplus reset
 
 s32 fn_800A717C(void) {
     return 0;

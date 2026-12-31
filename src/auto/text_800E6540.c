@@ -705,8 +705,8 @@ void fn_800E74F0(JPAEmitterWorkData* work) {
 
 void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 frame = ptcl->mAge;
     s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+    s32 frame = ptcl->mAge;
 
     if (maxFrm < frame) {
         frame = maxFrm;
@@ -830,6 +830,11 @@ void fn_800E9F24(void) {
 
 void fn_800EA528(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mPrmColorAlphaAnm = 255.0f * (1.0f - ptcl->mTime);
+}
+
+void fn_800EA554(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    ptcl->mParticleScaleX = ptcl->mScaleOut * (1.0f - ptcl->mTime);
+    ptcl->mParticleScaleY = ptcl->unk_0x6C * (1.0f - ptcl->mTime);
 }
 
 void fn_800EA584(s32 *arg0, s32 arg1) {

@@ -230,6 +230,13 @@ void fn_80071098(GDLObj* dl, void* start, u32 length);     /* GDInitGDLObj */
 void fn_800710B0(void);                                    /* GDFlushCurrToMem */
 void fn_800710DC(void);                                    /* GDPadCurr32 */
 
+void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
+    self->mMaxSize = (size + 0x1F) & ~0x1F;
+    self->mpDisplayList[0] = displayList;
+    self->mpDisplayList[1] = self->mpDisplayList[0];
+    self->mSize = size;
+}
+
 s32 fn_800BC460(void) {
     return 1;
 }

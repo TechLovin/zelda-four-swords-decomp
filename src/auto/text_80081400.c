@@ -357,6 +357,34 @@ CMemBlock* fn_80082D38(CMemBlock* self, u32 size, u8 groupId1, u8 flags1, u8 gro
     return newBlock;
 }
 
+int fn_80082D90(CMemBlock* self, JKRExpHeap* heap) {
+    CMemBlock* prev = self->mPrev;
+    CMemBlock* next = self->mNext;
+
+    if (prev == NULL) {
+        heap->mHeadUsedList = next;
+    } else {
+        prev->mNext = next;
+    }
+    if (next == NULL) {
+        heap->mTailUsedList = prev;
+    } else {
+        next->mPrev = prev;
+    }
+    fn_80082448(heap, self);
+    return 0;
+}
+
+CMemBlock* fn_80082DF0(void* ptr) {
+    if (ptr != NULL) {
+        CMemBlock* block = (CMemBlock*)ptr - 1;
+        if (block->mMagic == 'HM') {
+            return block;
+        }
+    }
+    return NULL;
+}
+
 BOOL fn_80082F00(void* self, HeapState* a, HeapState* b) {
     BOOL result = TRUE;
     if (a->mCheckCode != b->mCheckCode) {

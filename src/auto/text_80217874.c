@@ -47,23 +47,15 @@ static inline void stepTowards(f32* value, f32 target, f32 steps) {
     }
 }
 
-/* moves value 1/steps of the way to target */
-static inline f32 approach(f32 value, f32 target, f32 steps) {
-    if (steps < lbl_80539D44[0]) {
-        return target;
-    }
-    return value + lbl_8053FC38 / steps * (target - value);
-}
-
 void fn_80217874(UnkStruct_80217874* self, f32 steps) {
     Vec3f pos;
     Vec3f target;
 
     Vec3f_copy(&pos, &self->mActor->mPos);
     Vec3f_copy(&target, &self->mActor->unk_0x60C);
-    pos.x = approach(pos.x, target.x, steps);
-    pos.y = approach(pos.y, target.y, steps);
-    pos.z = approach(pos.z, target.z, steps);
+    stepTowards(&pos.x, target.x, steps);
+    stepTowards(&pos.y, target.y, steps);
+    stepTowards(&pos.z, target.z, steps);
     fn_8013CB44(self->unk_0x08, &pos, 1, 1, 1);
     fn_8013CB44(self->unk_0x0C, &pos, 1, 1, 1);
 }

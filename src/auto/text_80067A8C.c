@@ -185,3 +185,8 @@ s32 fn_80079098(void) {
     return 0;
 }
 
+f32 fn_800790A0(void) {
+    extern f32 lbl_8053B6C0;
+    return lbl_8053B6C0;
+}
+

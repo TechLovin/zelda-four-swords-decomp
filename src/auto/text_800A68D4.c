@@ -645,6 +645,17 @@ s32 fn_800AE11C(void) {
     return 0;
 }
 
+extern u8 lbl_80499BA8[];
+void* fn_800AE124(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499BA8;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 u32 fn_800AE16C(void) {
     return 'TV16';
 }

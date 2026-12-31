@@ -66,7 +66,29 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+    return dst;
+}
+
+void fn_8012B0D8(UnkStruct_8012B0D8* self) {
+    Vec3f pos;
+    Vec3f posCopy;
+    u8 done = fn_8012A5EC(self);
+
+    if (self->unk_0x23C == lbl_8053CB74 + self->unk_0x3F4 && lbl_8053CB78 == self->unk_0x248 && done == 1) {
+        Vec3f_set(&pos, getFbWidth(lbl_8053A980) * lbl_8053CBB0, getEfbHeight(lbl_8053A980) * lbl_8053CBB0,
+                  lbl_8053CB8C);
+        pos.y += lbl_8053CBB4;
+        fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+        Vec3f_copy(&posCopy, &pos);
+        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, &posCopy, 0x22)) {
+            self->unk_0x254++;
+            fn_80118454(fn_8011921C());
+            self->unk_0x230++;
+        }
+    }
 }

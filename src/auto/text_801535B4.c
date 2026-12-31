@@ -105,6 +105,12 @@ struct TVec3f {
 
 #pragma cplusplus reset
 
+void* fn_801F856C(void);
+void* fn_801F666C(void* manager, s32 id);
+void* fn_8015445C(s32 id) {
+    return fn_801F666C(fn_801F856C(), id);
+}
+
 s32 fn_801544AC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28C);
 }

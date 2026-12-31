@@ -6204,10 +6204,6 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-
 s32 fn_800618C0(void) {
     return 0;
 }

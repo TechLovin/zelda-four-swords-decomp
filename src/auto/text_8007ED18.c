@@ -58,7 +58,11 @@ typedef struct JKRADCommand {
     /* 0x28 */ JKRDvdFile* mDvdFile;
     /* 0x2C */ u32 unk_0x2C;
     /* 0x30 */ void* mBlock;
-    /* 0x34 */ u8 unk_0x34[0x14];
+    /* 0x34 */ s32 mExpandSwitch;
+    /* 0x38 */ void (*mCallback)(struct JKRADCommand* command);
+    /* 0x3C */ u32 mOffset;
+    /* 0x40 */ u32 mMaxSize;
+    /* 0x44 */ u32* mReturnSize;
     /* 0x48 */ s32 unk_0x48;
     /* 0x4C */ u8 unk_0x4C; /* 1: the command owns mDvdFile */
     /* 0x50 */ JKRAramStreamCommand* mStreamCommand;

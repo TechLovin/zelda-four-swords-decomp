@@ -1123,9 +1123,10 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800E4570(J3DMtxBuffer* self) {
+    u16 i;
     u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
 
-    for (u16 i = 0; i < drawMtxNum; i++) {
+    for (i = 0; i < drawMtxNum; i++) {
         J3DJointTree* jointTree = self->mJointTree;
 
         if (jointTree->mDrawMtxData.mDrawMtxFlag[i] == 0) {
@@ -1385,7 +1386,8 @@ void fn_800E5AB4(JFWDisplay* self, s64 time) {
     }
 }
 
-void fn_800E5B70(void) {
+/* JFWDisplay::clearEfb_init */
+void fn_800E5B70(JFWDisplay* self) {
     fn_8005D6E0(&lbl_804BA5D4, lbl_8049BE60, 4, 4, 0x16, 1, 1, 0);
     fn_8005D974(&lbl_804BA5D4, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
 }

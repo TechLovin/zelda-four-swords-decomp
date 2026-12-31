@@ -27,8 +27,25 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+static inline void setBit(u8* flags, s32 bit) {
+    *flags |= (u8)(1 << bit);
+}
+
 static inline void Vec3f_set(Vec3f* dst, f32 x, f32 y, f32 z) {
     dst->x = x;
     dst->y = y;
     dst->z = z;
+}
+
+void fn_80402FBC(s32 player, const Vec3f* pos) {
+    Vec3f copy;
+    Vec3f value;
+    s32 index = fn_8022F340(player);
+    u8 bit;
+
+    Vec3f_copy(&copy, pos);
+    Vec3f_copy(&value, &copy);
+    Vec3f_set(&lbl_80529DEC.unk_0x1C4[index], value.x, value.y, value.z);
+    bit = 1 << fn_8022F340(player);
+    lbl_80529DEC.unk_0x236 |= bit;
 }

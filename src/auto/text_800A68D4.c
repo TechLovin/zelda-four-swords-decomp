@@ -829,7 +829,7 @@ static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTab
 }
 
 extern "C" const J2DIndTexMtxInfo lbl_80463234;    /* j2dDefaultIndTexMtxInfo */
-extern "C" const J2DIndTexCoordScale lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
+extern "C" const J2DIndTexCoordScaleInfo lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
 #pragma cplusplus reset
 
 typedef struct J2DIndBlockFull {

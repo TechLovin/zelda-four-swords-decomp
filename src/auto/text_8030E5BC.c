@@ -103,3 +103,38 @@ static inline void UnkViewport_set(UnkViewport* self, s32 x, s32 y, s32 width, s
     self->width = width;
     self->height = height;
 }
+
+void fn_8030E5BC(UnkView_8030E5BC* self) {
+    UnkRect rect;
+
+    UnkRect_set(&self->unk_0x154, lbl_805416C8, lbl_805416C8, lbl_80541724, lbl_80541728);
+    self->unk_0x1E8 = 0;
+    self->unk_0x1B4 = self->unk_0x1B8 = lbl_805416C8;
+    self->unk_0x1BC = self->unk_0x1C0 = lbl_805416C8;
+    self->unk_0x1DC = self->unk_0x1E0 = self->unk_0x1E4 = lbl_805416C8;
+    self->unk_0x1C4 = 0;
+    self->unk_0x1C8 = 0;
+    self->unk_0x1CC = 0;
+    self->unk_0x1D0 = 0;
+    self->unk_0x1D4 = lbl_805416EC;
+    self->unk_0x1D8 = lbl_805416EC;
+    UnkRect_set(&rect, lbl_805416C8, lbl_805416C8, lbl_8054172C, lbl_80541730);
+    fn_8030CB10(self, &rect, lbl_80541734);
+    self->unk_0x7F0 = 0;
+    self->unk_0x7F4 = 0;
+    self->unk_0x7F5 = 0;
+    self->unk_0x838 = -1;
+    self->unk_0x7F6 = 0;
+    self->unk_0x83C = -1;
+    self->unk_0x840 = 0;
+    UnkViewport_set(&self->mViewport, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
+    self->unk_0x858 = lbl_805416D8;
+    self->unk_0x174 = 0;
+    self->unk_0x178 = 0;
+    self->unk_0x179 = 0;
+    self->unk_0x17A = 0;
+    self->unk_0x17B = 0;
+    self->unk_0x17C = 0;
+    self->unk_0x17D = 0;
+    self->unk_0x17E = 0;
+}

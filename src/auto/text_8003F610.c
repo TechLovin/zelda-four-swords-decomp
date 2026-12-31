@@ -5425,27 +5425,30 @@ void fn_8005B93C(u8 nTexGens) {
 }
 
 void fn_8005BE5C(void) {
-    GX_WRITE_BP_REG(__GXData->bpMask);
-    __GXData->bpSent = 0;
+    GXData* gx = __GXData;
+
+    GX_WRITE_BP_REG(gx->bpMask);
+    gx->bpSent = 0;
 }
 
 void fn_8005BE80(s32 func, u8 threshold) {
-    GX_SET_PE_REG(3, (func << 8) | threshold);
+    u32 reg = threshold;
+
+    SET_REG_FIELD(reg, 24, 8, func);
+    GX_SET_PE_REG(3, reg);
 }
 
 void fn_8005BE94(s32 mode) {
-    u32 reg = 0;
+    u32 reg;
 
-    SET_REG_FIELD(reg, 2, 0, mode);
-    SET_REG_FIELD(reg, 1, 2, 1);
+    reg = 0;
+    reg = __rlwimi(reg, mode, 0, 30, 31);
+    reg = __rlwimi(reg, 1, 2, 29, 29);
     GX_SET_PE_REG(4, reg);
 }
 
 void fn_8005BEB4(u8 updateEnable) {
-    u32 reg = GX_GET_PE_REG(1);
-
-    SET_REG_FIELD(reg, 1, 4, updateEnable);
-    GX_SET_PE_REG(1, reg);
+    SET_REG_FIELD(GX_GET_PE_REG(1), 1, 4, updateEnable);
 }
 
 void fn_8005BF30(u8 updateEnable) {

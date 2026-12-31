@@ -2399,6 +2399,21 @@ void fn_800CC6F8(void) {
 
 }
 
+extern u8 lbl_8049AD94[];
+extern u8 lbl_80498B20[];
+HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049AD94;
+        if (self != NULL) {
+            self->vtable = lbl_80498B20;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
     self->mpModelData->getJointTree().mWEvlpMtxNum = block->mWEvlpMtxNum;

@@ -1410,6 +1410,25 @@ JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
     return oldFont;
 }
 
+JUTDirectFile* fn_80089510(JUTDirectFile* self) {
+    self->mSectorStart = (u8*)(((u32)self->mSectorBuffer + 31) & ~31);
+    self->mLength = 0;
+    self->mPos = 0;
+    self->mToRead = 0;
+    self->mIsOpen = FALSE;
+    return self;
+}
+
+JUTDirectFile* fn_80089534(JUTDirectFile* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mIsOpen = FALSE;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     u16* pixel;
     s32 i;
@@ -1440,7 +1459,11 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
 }
 
 void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
-    fn_80089E74(self, color.channels.r, color.channels.g, color.channels.b);
+    u8 r = color.channels.r;
+    u8 g = color.channels.g;
+    u8 b = color.channels.b;
+
+    fn_80089E74(self, r, g, b);
 }
 
 /* JUTException::showStack */

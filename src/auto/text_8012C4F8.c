@@ -23,10 +23,8 @@ void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 
 static inline void releaseChild(UnkChild_8012C4F8** ptr) {
-    UnkChild_8012C4F8* child = *ptr;
-
-    if (child != NULL) {
-        child->unk_0xF4 |= 0x100;
+    if (*ptr != NULL) {
+        (*ptr)->unk_0xF4 |= 0x100;
         *ptr = NULL;
     }
 }
@@ -39,4 +37,22 @@ static inline void UnkClass_8012C4F8_release(UnkClass_8012C4F8* self) {
         releaseChild(&self->unk_0x398[i]);
         releaseChild(&self->unk_0x3A8[i]);
     }
+}
+
+UnkClass_8012C4F8* fn_8012C4F8(UnkClass_8012C4F8* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_8049E770;
+        for (i = 0; i < 4; i++) {
+            releaseChild(&self->unk_0x388[i]);
+            releaseChild(&self->unk_0x398[i]);
+            releaseChild(&self->unk_0x3A8[i]);
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }

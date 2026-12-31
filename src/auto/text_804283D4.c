@@ -414,6 +414,36 @@ BOOL fn_8042A88C(THPVideoDecode* self, s32 priority, void* param) {
     return TRUE;
 }
 
+void* fn_8042AAA8(THPVideoDecode* self, void* param) {
+    THPReadBuffer* readBuffer;
+    BOOL enabled;
+    u32 frame;
+
+    while (TRUE) {
+        if (lbl_8052AAD0.mAudioExist) {
+            while (lbl_8052AAD0.mVideoDecodeCount < 0) {
+                readBuffer = fn_8042E674();
+                frame = (readBuffer->mFrameNumber + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+                if (frame == lbl_8052AAD0.mNumFrames - 1 && !(lbl_8052AAD0.mPlayFlag & 1)) {
+                    fn_8042E64C(readBuffer);
+                }
+                fn_8042E4C4(readBuffer);
+                enabled = OSDisableInterrupts();
+                lbl_8052AAD0.mVideoDecodeCount++;
+                OSRestoreInterrupts(enabled);
+            }
+        }
+
+        if (lbl_8052AAD0.mAudioExist) {
+            readBuffer = fn_8042E674();
+        } else {
+            readBuffer = fn_8042E58C();
+        }
+        fn_8042E64C(readBuffer);
+        fn_8042E4C4(readBuffer);
+    }
+}
+
 void fn_8042ACA0(THPVideoDecode* self, OSMessage textureSet) {
     fn_80042F1C(&self->mDecodedTextureSetQueue, textureSet, 1);
 }

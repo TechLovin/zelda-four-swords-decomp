@@ -47,6 +47,11 @@ extern const f32 lbl_80542480; /* 1.0f */
 
 void fn_801F06F0(UnkActor_80348A04* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
+static inline s32 getSpriteIndex(UnkActor_80348A04* self) {
+    s32 index = self->unk_0x23C + self->unk_0x248;
+    return index;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -80,4 +85,15 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80348A04(UnkActor_80348A04* self) {
+    UnkDrawParams params;
+    s32 index;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = 1;
+    params.unk_0x1C = 1;
+    index = self->unk_0x23C + self->unk_0x248;
+    fn_801F06F0(self, lbl_804720B8, index + 0x2C5, lbl_80542480, lbl_80542480, &params, 1);
 }

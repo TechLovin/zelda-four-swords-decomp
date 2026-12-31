@@ -255,6 +255,19 @@ extern "C" void fn_8008CB40(JUTFader* self) {
     }
     self->draw();
 }
+
+#pragma cplusplus on
+extern "C" JUTFont* fn_8008CC40(JUTFont* self) {
+    *(void**)self = lbl_80499428;
+    self->mColor1.set(0xFFFFFFFF);
+    self->mColor2.set(0xFFFFFFFF);
+    self->mColor3.set(0xFFFFFFFF);
+    self->mColor4.set(0xFFFFFFFF);
+    self->mValid = false;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern u8 lbl_80499428[];
@@ -421,10 +434,12 @@ void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate) {
 }
 
 #pragma cplusplus on
-extern "C" BOOL fn_8008E4A4(u32 mask) {
-    for (int i = 0; i < 4; i++) {
+BOOL fn_8008E4A4(u32 mask) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
         if (lbl_8053A928 & lbl_80499480[i]) {
-            mask &= lbl_80499480[i] ^ 0xFFFFFFFFLL;
+            mask &= (u32)(lbl_80499480[i] ^ 0xFFFFFFFFLL);
         }
     }
     return fn_8004E4C0(mask) != 0;

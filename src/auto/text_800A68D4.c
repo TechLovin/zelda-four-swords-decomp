@@ -554,6 +554,10 @@ void fn_800AED20(void) {
 
 }
 
+s32 fn_800AED24(void) {
+    return 1;
+}
+
 JUTPalette* fn_800AEE4C(J2DTevBlock1* self, u32 index) {
     if (index >= 1) {
         return NULL;

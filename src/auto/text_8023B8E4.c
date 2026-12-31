@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkPlayer {
     u8 unk_0x0[0xCAC];
@@ -34,3 +35,17 @@ static inline u8 isPlayerActive(s32 index) {
 
 // rect points to four floats; arg3 points to two floats, which the callee updates.
 u8 fn_80274238(UnkPlayer* player, f32* rect, s32 layer, f32* arg3, s32 arg4);
+
+s32 fn_8023B8E4(f32* rect, s32 layer, f32* arg2, s32 arg3) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_80274238(lbl_8053AC90->unk_0x4[i], rect, layer, arg2, arg3)) {
+            return i;
+        }
+    }
+    return -1;
+}

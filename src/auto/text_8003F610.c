@@ -4761,6 +4761,39 @@ void fn_800522B4(void) {
 
 }
 
+void fn_800522B8(s32 chan, s32 result) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+
+    fn_80046228(&card->threadQueue);
+}
+
+void fn_800522EC(s32 chan, OSContext* context) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+    CARDCallback callback;
+
+    if (card->attached) {
+        card->attached = FALSE;
+        fn_80072384(chan, NULL);
+        fn_8004061C(&card->alarm);
+
+        callback = card->exiCallback;
+        if (callback != NULL) {
+            card->exiCallback = NULL;
+            callback(chan, CARD_RESULT_NOCARD);
+        }
+
+        if (card->result != CARD_RESULT_BUSY) {
+            card->result = CARD_RESULT_NOCARD;
+        }
+
+        callback = card->extCallback;
+        if (callback != NULL && card->mountStep >= 7) {
+            card->extCallback = NULL;
+            callback(chan, CARD_RESULT_NOCARD);
+        }
+    }
+}
+
 u16 fn_800531D4(void) {
     extern u16 lbl_8053A698;
     return lbl_8053A698;
@@ -6216,6 +6249,38 @@ void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable) {
     __GXData->bpSent = 0;
 }
 
+void fn_8005F56C(u8 beforeTex) {
+    SET_REG_FIELD(__GXData->bpMask, 1, 6, beforeTex);
+    GX_WRITE_BP_REG(__GXData->bpMask);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005F5A0(s32 pixFmt, s32 zFmt) {
+    u32 oldPeCtrl = __GXData->bpMask;
+    u8 aa;
+
+    SET_REG_FIELD(__GXData->bpMask, 3, 0, lbl_80497528[pixFmt]);
+    SET_REG_FIELD(__GXData->bpMask, 3, 3, zFmt);
+
+    if (oldPeCtrl != __GXData->bpMask) {
+        GX_WRITE_BP_REG(__GXData->bpMask);
+        if (pixFmt == 2) {
+            aa = 1;
+        } else {
+            aa = 0;
+        }
+        SET_REG_FIELD(__GXData->genMode, 1, 9, aa);
+        __GXData->dirtyState |= 4;
+    }
+
+    if (lbl_80497528[pixFmt] == 4) {
+        SET_REG_FIELD(__GXData->cmode1, 2, 9, pixFmt - 4);
+        SET_REG_FIELD(__GXData->cmode1, 8, 24, 0x42);
+        GX_WRITE_BP_REG(__GXData->cmode1);
+    }
+    __GXData->bpSent = 0;
+}
+
 void fn_8005F674(u8 dither) {
     u32 reg = __GXData->cmode0;
 
@@ -6552,6 +6617,7 @@ void fn_800616F4(s32 bufferId) {
     }
 }
 
+#pragma auto_inline on
 TRKBuffer* TRKGetBuffer(s32 bufferId) {
     TRKBuffer* buffer = NULL;
 
@@ -6560,6 +6626,7 @@ TRKBuffer* TRKGetBuffer(s32 bufferId) {
     }
     return buffer;
 }
+#pragma auto_inline reset
 
 #pragma use_lmw_stmw on
 s32 fn_80061784(s32* bufferId, TRKBuffer** outBuffer) {

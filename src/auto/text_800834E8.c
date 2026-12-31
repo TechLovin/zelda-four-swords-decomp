@@ -25,3 +25,7 @@ void fn_800851B8(void) {
 
 }
 
+s32 fn_80085878(void) {
+    return 0;
+}
+

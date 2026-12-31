@@ -117,7 +117,7 @@ static inline u8 JPABaseShape_getTexIdxFromTbl(const JPABaseShape* self, u8 idx)
     return self->mTexIdxAnimTbl[idx];
 }
 
-static inline s32 JPABaseShape_getTexAnmKeyNum(const JPABaseShape* self) {
+static inline u8 JPABaseShape_getTexAnmKeyNum(const JPABaseShape* self) {
     return self->mData->mTexAnmNum;
 }
 
@@ -198,10 +198,9 @@ void fn_800E768C(JPAEmitterWorkData* work) {
 
 void fn_800E76A8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape);
-    s32 frame = (s32)(maxFrm * ptcl->mTime) + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
+    s32 frame = (s32)(JPABaseShape_getTexAnmKeyNum(shape) * ptcl->mTime) + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);
 
-    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % maxFrm);
+    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % JPABaseShape_getTexAnmKeyNum(shape));
 }
 
 void fn_800E77A0(void) {

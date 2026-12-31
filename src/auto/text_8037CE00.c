@@ -5,21 +5,15 @@
 #pragma exceptions on
 
 #pragma cplusplus on
-class UnkClass_8031709C;
-
 extern "C" {
 extern void* lbl_804AEED0[]; /* vtable */
 
 void* fn_801F5AE0(void* self); /* base constructor */
-void* fn_80084370(u32 size);   /* operator new */
-void fn_8031709C(UnkClass_8031709C* self);
 }
 
 class UnkClass_8031709C {
 public:
-    UnkClass_8031709C() { fn_8031709C(this); }
-
-    void* operator new(u32 size) { return fn_80084370(size); }
+    UnkClass_8031709C(); /* fn_8031709C */
 
     /* 0x00 */ s32 unk_0x0;
     /* 0x04 */ s32 unk_0x4;

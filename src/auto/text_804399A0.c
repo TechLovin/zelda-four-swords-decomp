@@ -121,3 +121,18 @@ void fn_8009D340(J2DPane* screen, f32 x, f32 y, const J2DGrafContext* grafContex
 void fn_8013B490(UnkStruct_8053AB10*);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_804399A0(UnkStruct_80439AB0* self) {
+    fn_8013B490(lbl_8053AB10);
+    self->mPicture->setAlpha(self->unk_0x50);
+    self->mPicture->draw(lbl_80543C78, lbl_80543C78, lbl_80543C7C, lbl_80543C80, false, false, false);
+    self->mAnm->setFrame(self->unk_0x3C);
+    fn_80096B84(self->mScreen->search('Ndata01'));
+    fn_8009D340(self->mScreen, lbl_80543C44, lbl_80543C44, lbl_8053AB10->mGrafContext);
+    if (self->unk_0x40 == 3) {
+        lbl_8053ADC8->unk_0x20 = 1;
+        lbl_8053ADC8->unk_0x21 = 0;
+    }
+}
+#pragma cplusplus reset

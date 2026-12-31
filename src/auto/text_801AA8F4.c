@@ -19,3 +19,52 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801AA8F4(UnkActor* self) {
+    if (self->unk_0x234 == 0) {
+        self->unk_0x24C = self->unk_0x25C + self->unk_0x240;
+
+        switch (self->unk_0x260) {
+            case 0:
+                self->unk_0x234 = 6;
+                self->unk_0x240++;
+                self->unk_0x240 &= 1;
+                if (self->unk_0x240 != 0) {
+                    fn_801F0E34(self, 0x5002C, 0);
+                }
+                break;
+            case 1:
+                self->unk_0x234 = 5;
+                self->unk_0x240++;
+                if (self->unk_0x240 > 3) {
+                    self->unk_0x240 = 3;
+                    self->unk_0x2B0 = TRUE;
+                }
+                break;
+            case 2:
+                self->unk_0x234 = 5;
+                self->unk_0x240--;
+                if (self->unk_0x240 < 0) {
+                    self->unk_0x240 = 0;
+                    self->unk_0x2B0 = TRUE;
+                }
+                break;
+            case 3:
+                self->unk_0x234 = 6;
+                self->unk_0x240++;
+                if (self->unk_0x240 > 3) {
+                    self->unk_0x240 = 3;
+                    self->unk_0x2B0 = TRUE;
+                }
+                break;
+            case 4:
+                self->unk_0x234 = 6;
+                self->unk_0x240--;
+                if (self->unk_0x240 < 0) {
+                    self->unk_0x240 = 0;
+                    self->unk_0x2B0 = TRUE;
+                }
+                break;
+        }
+    }
+}

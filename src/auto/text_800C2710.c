@@ -3965,7 +3965,8 @@ public:
 
 class J3DAnmFullLoader_v15 : public J3DAnmLoaderBase {
 public:
-    J3DAnmFullLoader_v15() { vtable = lbl_8049AE24; }
+    J3DAnmFullLoader_v15() {}
+    /* 0x08 */ virtual void* load(const void* data);
     void* operator new(u32 size, void* ptr) { return ptr; }
 
     /* 0x04 */ J3DAnmBase* mAnm;

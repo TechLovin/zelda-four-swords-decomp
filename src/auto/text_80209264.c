@@ -14,3 +14,8 @@ typedef struct UnkStruct_80209264 {
     /* 0x24 */ Vec3f unk_0x24;
 } UnkStruct_80209264;
 
+void fn_80209264(UnkStruct_80209264* self) {
+    self->unk_0xC.x = self->unk_0x24.x;
+    self->unk_0xC.y = self->unk_0x24.y;
+    self->unk_0xC.z = self->unk_0x24.z;
+}

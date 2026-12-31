@@ -75,6 +75,7 @@ typedef bool JASTrackFlag; /* bool has no name in the C parts of this file */
 #pragma cplusplus reset
 
 /* JSystem's JASTrack */
+#pragma cplusplus on
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];
     /* 0x05C */ JASTrackPort mPort;

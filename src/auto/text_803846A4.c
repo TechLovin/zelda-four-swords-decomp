@@ -23,3 +23,9 @@ typedef struct UnkStruct_8053AD78 {
 } UnkStruct_8053AD78;
 
 extern UnkStruct_8053AD78* lbl_8053AD78;
+
+u16 fn_803846A4(s32 index) {
+    BmgInfoBlock* info = (BmgInfoBlock*)(lbl_8053AD78->unk_0x08 + 0x20);
+
+    return info->entries[index].messageId;
+}

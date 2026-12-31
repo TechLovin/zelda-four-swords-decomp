@@ -21,3 +21,7 @@ void fn_80096B68(void) {
 
 }
 
+void fn_80096B6C(void) {
+
+}
+

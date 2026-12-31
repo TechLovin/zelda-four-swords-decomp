@@ -257,6 +257,18 @@ JKRAramStream* fn_8007B704(JKRAramStream* self, s32 priority) {
     return self;
 }
 
+void* fn_80085674(void* self, s16 flag);
+void* fn_8007B754(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_80498C50;
+        fn_80085674(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void* fn_8007B7B4(void* self) {
     JKRAramStreamCommand* command;
 

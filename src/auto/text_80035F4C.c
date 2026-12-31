@@ -72,8 +72,15 @@ void fn_80037FC8(JASTrack* __restrict track, const s16* __restrict values) {
     track->unk_0x214 |= 8;
 }
 
-void fn_80038028(JASTrack* track, s16* values) {
-    *(JASTrackTable*)track->unk_0x204 = *(JASTrackTable*)values;
+void fn_80038028(JASTrack* __restrict track, const s16* __restrict values) {
+    track->unk_0x204[0] = values[0];
+    track->unk_0x204[1] = values[1];
+    track->unk_0x204[2] = values[2];
+    track->unk_0x204[3] = values[3];
+    track->unk_0x204[4] = values[4];
+    track->unk_0x204[5] = values[5];
+    track->unk_0x204[6] = values[6];
+    track->unk_0x204[7] = values[7];
     track->unk_0x214 |= lbl_8053B288;
 }
 

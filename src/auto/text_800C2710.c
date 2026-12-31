@@ -76,8 +76,8 @@ typedef struct J3DTevBlock16 {
     /* 0x018 */ J3DTevOrder mTevOrder[16];
     /* 0x058 */ u8 mTevStageNum;
     /* 0x059 */ u8 mTevStage[16][8];
-    /* 0x0DA */ GXColorS10 mTevColor[4];
-    /* 0x0FA */ GXColor mTevKColor[4];
+    /* 0x0DA */ struct J3DGXColorS10 mTevColor[4];
+    /* 0x0FA */ struct J3DGXColor mTevKColor[4];
     /* 0x10A */ u8 mTevKColorSel[16];
     /* 0x11A */ u8 mTevKAlphaSel[16];
 } J3DTevBlock16;
@@ -479,14 +479,20 @@ J3DTevOrder* fn_800DDC78(J3DTevBlock16* block, u32 idx) {
     return &block->mTevOrder[idx];
 }
 
-void fn_800DDC8C(J3DTevBlock16* block, u32 idx, const GXColorS10* color) {
-    block->mTevColor[idx] = *color;
+#pragma cplusplus on
+extern "C" void fn_800DDC8C(J3DTevBlock16* block, u32 idx, const J3DGXColorS10* color) {
+    (J3DGXColorS10&)block->mTevColor[idx] = *color;
 }
-
+#pragma cplusplus reset
 GXColorS10* fn_800DDCE4(J3DTevBlock16* block, u32 idx) {
     return &block->mTevColor[idx];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DDCF8(J3DTevBlock16* block, u32 idx, const J3DGXColor* color) {
+    (J3DGXColor&)block->mTevKColor[idx] = *color;
+}
+#pragma cplusplus reset
 s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
     return &arg0->unk_0x130[arg1];
 }
@@ -539,10 +545,12 @@ u32 fn_800DF014(void) {
     return 'CLON';
 }
 
-void fn_800DF020(J3DColorBlockLightOn* block, u32 idx, const GXColor* color) {
-    block->mMatColor[idx] = *color;
+#pragma cplusplus on
+extern "C" void fn_800DF020(J3DColorBlockLightOn* block, u32 idx, const J3DGXColor* color) {
+    J3DGXColor* matColor = (J3DGXColor*)block->mMatColor;
+    matColor[idx] = *color;
 }
-
+#pragma cplusplus reset
 GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mMatColor[idx];
 }

@@ -47,10 +47,10 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
+    f32 left;
     f32 bottom;
     f32 right;
     f32 top;
-    f32 left;
     u8 result;
 
     left = a->left;

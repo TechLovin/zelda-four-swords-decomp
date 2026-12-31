@@ -4,3 +4,8 @@
 void fn_800FD498(void) {
 
 }
+
+void fn_800FD49C(void) {
+
+}
+

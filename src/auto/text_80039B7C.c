@@ -61,6 +61,42 @@ BOOL fn_8003A4E0(void);
 s32 fn_80039E20(u32* commands, u32 count, DspTaskCallback callback);
 s32 fn_80039F60(u32 command, DspTaskCallback callback);
 
+typedef void (*DSPCallback)(void* task);
+
+typedef struct DSPTaskInfo {
+    /* 0x00 */ volatile u32 state;
+    /* 0x04 */ volatile u32 priority;
+    /* 0x08 */ volatile u32 flags;
+    /* 0x0C */ u16* iram_mmem_addr;
+    /* 0x10 */ u32 iram_length;
+    /* 0x14 */ u32 iram_addr;
+    /* 0x18 */ u16* dram_mmem_addr;
+    /* 0x1C */ u32 dram_length;
+    /* 0x20 */ u32 dram_addr;
+    /* 0x24 */ u16 dsp_init_vector;
+    /* 0x26 */ u16 dsp_resume_vector;
+    /* 0x28 */ DSPCallback init_cb;
+    /* 0x2C */ DSPCallback res_cb;
+    /* 0x30 */ DSPCallback done_cb;
+    /* 0x34 */ DSPCallback req_cb;
+    /* 0x38 */ struct DSPTaskInfo* next;
+    /* 0x3C */ struct DSPTaskInfo* prev;
+} DSPTaskInfo;
+
+extern u8 lbl_804936A0[]; // DSP program (IRAM)
+extern u8 lbl_804B2A00[]; // DSP data (DRAM)
+extern DSPTaskInfo lbl_804B29A0;
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+u32 fn_80051CC4(void);                // DSPCheckMailFromDSP
+u32 fn_80051CD4(void);                // DSPReadMailFromDSP
+void fn_80051D40(void);               // DSPInit
+void fn_80052180(DSPTaskInfo* task);  // __DSP_insert_task
+void fn_80039F20(void);
+void fn_8003A0A0(DSPTaskInfo* task);
+void fn_8003A500(void);
+
 extern const f32 lbl_8053B290;
 void fn_80039B80(u32 index) {
     u32 commands[2];
@@ -142,6 +178,17 @@ s32 fn_80039F60(u32 command, DspTaskCallback callback) {
     lbl_804B4A00[index].callback = callback;
     lbl_8053A3AC = next;
     return index + 1;
+}
+
+void fn_80039FC0(u16 command) {
+    u32 index = lbl_8053A3A8;
+
+    if (command == lbl_804B4A00[index].command) {
+        if (lbl_804B4A00[index].callback != NULL) {
+            lbl_804B4A00[index].callback(index);
+        }
+        lbl_8053A3A8 = (lbl_8053A3A8 + 1) & 0xF;
+    }
 }
 
 /* Parser of the audio archive's "AA_<" command list, named after JSystem's JAUAudioArcInterpreter. */

@@ -87,6 +87,14 @@ void fn_8037B5B4(UnkStruct_8037B488* arg0) {
 }
 
 extern const u8 lbl_8053A1F4[2];
+void fn_8037B5FC(UnkStruct_8037B488* arg0) {
+    if (arg0->unk_0x234 <= 0) {
+        arg0->unk_0x238++;
+        arg0->unk_0x238 &= 1;
+        arg0->unk_0x234 = lbl_8053A1F4[arg0->unk_0x238];
+    }
+}
+
 extern u8 lbl_8053A1EC[4];
 extern u8 lbl_8053A1F0[4];
 void fn_8037B634(UnkStruct_8037B488* arg0) {

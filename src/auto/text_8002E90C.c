@@ -129,7 +129,7 @@ extern "C" JASBasicWaveBank* fn_8002E96C(JASBasicWaveBank* self, s16 shouldDelet
         self->vtable = lbl_80491A10;
         fn_800845A4(self->mWaveTable);
         for (u32 i = 0; i < self->mGroupCount; i++) {
-            delete self->mGroupArray[i];
+            delete (JASWaveArc*)self->mGroupArray[i];
         }
         fn_800845A4(self->mGroupArray);
         if (self != 0) {

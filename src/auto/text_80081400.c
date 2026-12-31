@@ -379,6 +379,21 @@ void* fn_80081CE8(JKRExpHeap* self, u32 size) {
     return NULL;
 }
 
+void fn_80083968(void* self);                       /* JKRHeap::callAllDisposer */
+void fn_80084110(void* self, void* ptr, u32 size); /* JKRHeap::dispose(ptr, size) */
+int fn_80082D90(CMemBlock* self, JKRExpHeap* heap); /* JKRExpHeap::CMemBlock::free */
+CMemBlock* fn_80082DF0(void* ptr);                  /* JKRExpHeap::CMemBlock::getHeapBlock */
+void fn_80081DC8(JKRExpHeap* self, void* ptr) {
+    fn_80043568(self->mMutex);
+    if (self->mStart <= (u8*)ptr && (u8*)ptr <= self->mEnd) {
+        CMemBlock* block = fn_80082DF0(ptr);
+        if (block != NULL) {
+            fn_80082D90(block, self);
+        }
+    }
+    fn_80043644(self->mMutex);
+}
+
 void fn_80081F48(void) {
 
 }

@@ -557,6 +557,10 @@ void fn_800A63F0(void) {
 
 }
 
+u32 fn_800A655C(void) {
+    return 0xFFFF;
+}
+
 void fn_800A6568(void) {
 
 }

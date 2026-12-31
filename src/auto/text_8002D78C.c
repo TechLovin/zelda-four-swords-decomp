@@ -52,16 +52,23 @@ HandlerTable* fn_8002E218(HandlerTable* self) {
     return self;
 }
 
-s32 fn_8002E270(HandlerTable* self, s32 index, s32 arg2, s32 arg3, s32 arg4) {
-    Handler* handler = fn_8002E2F0(self, index);
-    HandlerVtable* vtable;
+/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
+class IHandler {
+public:
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual s32 unk_0x0C(s32 arg1, s32 arg2, s32 arg3);
+};
 
-    if (handler == NULL) {
+extern "C" s32 fn_8002E270(HandlerTable* self, s32 index, s32 arg2, s32 arg3, s32 arg4) {
+    IHandler* handler = (IHandler*)fn_8002E2F0(self, index);
+
+    if (handler == 0) {
         return 0;
     }
-    vtable = handler->vtable;
-    return vtable->unk_0x0C(handler, arg2, arg3, arg4);
+    return handler->unk_0x0C(arg2, arg3, arg4);
 }
+#pragma cplusplus reset
 
 void fn_8002E2E0(HandlerTable* self, s32 index, Handler* handler) {
     self->handlers[index] = handler;

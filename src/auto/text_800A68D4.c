@@ -539,6 +539,27 @@ void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);  /* GXSetAlpha
 void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op); /* GXSetBlendMode */
 void fn_8005F674(u8 dither);                                      /* GXSetDither */
 
+static inline u8 J2DAlphaComp_getComp0(const J2DAlphaComp* self) {
+    return (self->mAlphaCmp >> 5) & 7;
+}
+
+static inline u8 J2DAlphaComp_getOp(const J2DAlphaComp* self) {
+    return (self->mAlphaCmp >> 3) & 3;
+}
+
+static inline u8 J2DAlphaComp_getComp1(const J2DAlphaComp* self) {
+    return self->mAlphaCmp & 7;
+}
+
+static inline void J2DAlphaComp_setGX(const J2DAlphaComp* self) {
+    fn_8005EEB0(J2DAlphaComp_getComp0(self), self->mRef0, J2DAlphaComp_getOp(self), J2DAlphaComp_getComp1(self),
+                self->mRef1);
+}
+
+static inline void J2DBlend_setGX(const J2DBlend* self) {
+    fn_8005F48C(self->mType, self->mSrcFactor, self->mDstFactor, self->mOp);
+}
+
 typedef struct J2DIndTexOrder {
     /* 0x0 */ u8 mTexCoordID;
     /* 0x1 */ u8 mTexMapID;
@@ -2431,16 +2452,14 @@ extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 i
     return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
 }
 
-extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
-    J2DMaterial* material = self->mMaterial;
-    if (material == 0) {
+extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* __restrict self, u8 index) {
+    if (self->mMaterial == 0) {
         return 0;
     }
-    J2DTevBlock* tevBlock = material->mTevBlock;
-    if (tevBlock == 0) {
+    if (self->mMaterial->mTevBlock == 0) {
         return 0;
     }
-    return tevBlock->getTexture(index);
+    return self->mMaterial->mTevBlock->getTexture(index);
 }
 
 extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {

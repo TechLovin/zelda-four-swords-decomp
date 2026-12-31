@@ -24,3 +24,14 @@ typedef struct UnkActor {
 extern const f32 lbl_805405B4;
 
 s32 fn_8024EFA0(UnkActor* actor, s32 arg1);
+
+void fn_80295334(UnkActor* actor) {
+    actor->unk_0x124D = 1;
+    actor->unk_0x458 = 0;
+    if (actor->unk_0x3B4 >= 8 && actor->unk_0xCE4 < 8) {
+        fn_8024EFA0(actor, 0);
+    }
+    actor->unk_0x3DC = 2;
+    actor->unk_0x3E8 = 2;
+    actor->unk_0x10 = lbl_805405B4;
+}

@@ -1,2 +1,6 @@
 /* Functions from 0x80067A8C to 0x80079E64, found by decomp-toolkit. */
 #include "common.h"
+
+void __end_critical_region(void) {
+
+}

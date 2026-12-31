@@ -1381,6 +1381,43 @@ void fn_800E9F24(void) {
 
 }
 
+void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 maxFrm, struct JKRHeap* heap);
+JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* heap) {
+    self->mData = (const JPABaseShapeData*)data;
+
+    if (self->mData->mFlags & 0x1000000) {
+        self->unk_0x4 = data + sizeof(JPABaseShapeData);
+    } else {
+        self->unk_0x4 = NULL;
+    }
+
+    if (self->mData->mTexFlags & 0x1) {
+        u32 offset = sizeof(JPABaseShapeData);
+        if (self->mData->mFlags & 0x1000000) {
+            offset += 0x28;
+        }
+        self->mTexIdxAnimTbl = data + offset;
+    } else {
+        self->mTexIdxAnimTbl = NULL;
+    }
+
+    if (self->mData->mClrFlags & 0x2) {
+        fn_800E9F28(&self->mPrmClrAnmTbl, (const JPAClrAnmKeyData*)(data + self->mData->mPrmClrAnmOffset),
+                    self->mData->mPrmClrKeyNum, self->mData->mClrAnmMaxFrm, heap);
+    } else {
+        self->mPrmClrAnmTbl = NULL;
+    }
+
+    if (self->mData->mClrFlags & 0x8) {
+        fn_800E9F28(&self->mEnvClrAnmTbl, (const JPAClrAnmKeyData*)(data + self->mData->mEnvClrAnmOffset),
+                    self->mData->mEnvClrKeyNum, self->mData->mClrAnmMaxFrm, heap);
+    } else {
+        self->mEnvClrAnmTbl = NULL;
+    }
+
+    return self;
+}
+
 void fn_800EA528(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mPrmColorAlphaAnm = 255.0f * (1.0f - ptcl->mTime);
 }

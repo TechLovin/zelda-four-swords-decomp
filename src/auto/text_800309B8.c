@@ -20,9 +20,45 @@ typedef struct JASInstSense {
     /* 0x10 */ f32 mHigh;
 } JASInstSense;
 
-extern const f32 lbl_8053B1D0; /* 127.0f */
-extern const f32 lbl_8053B1D4; /* 1.0f */
-extern const f64 lbl_8053B1D8; /* 0.5 */
+void fn_800309B8(JASInstSense* self, s32 key, s32 velocity, JASSoundParams* params) {
+    f32 value;
+    s32 source = 0;
+
+    switch (self->mSource) {
+        case 1:
+            source = velocity;
+            break;
+        case 2:
+            source = key;
+            break;
+    }
+
+    if (self->mCenter == 127 || self->mCenter == 0) {
+        value = self->mLow + source * (self->mHigh - self->mLow) / 127.0f;
+    } else if (source < self->mCenter) {
+        value = self->mLow + (1.0f - self->mLow) * ((f32)source / (f32)self->mCenter);
+    } else {
+        value = 1.0f + (self->mHigh - 1.0f) * ((f32)(source - self->mCenter) / (f32)(127 - self->mCenter));
+    }
+
+    switch (self->mTarget) {
+        case 0:
+            params->mVolume *= value;
+            break;
+        case 1:
+            params->mPitch *= value;
+            break;
+        case 2:
+            params->mPan += value - 0.5;
+            break;
+        case 3:
+            params->unk_0x04 += value;
+            break;
+        case 4:
+            params->unk_0x10 += value;
+            break;
+    }
+}
 
 void fn_80030B64(JASInstSense* self, s32 source, s32 center, f32 low, f32 high) {
     self->mSource = source;

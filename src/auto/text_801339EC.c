@@ -21,14 +21,8 @@ struct GXColor {
 };
 
 /* JUtility::TColor */
-struct JUTColor {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-
+struct JUTColor : public GXColor {
     JUTColor(u8 red, u8 green, u8 blue, u8 alpha) { set(red, green, blue, alpha); }
-    JUTColor(const JUTColor& other) { set(other.toUInt32()); }
 
     u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
@@ -69,26 +63,23 @@ void fn_801339EC(UnkActor_801339EC* self);
 }
 
 void fn_801339EC(UnkActor_801339EC* self) {
-    JUTColor* colors;
     s32 i;
 
     if (!lbl_8053AAE8) {
-        colors = lbl_804BE720;
-        colors[0] = JUTColor(0x2D, 0x78, 0xFF, 0xFF);
-        colors[1] = JUTColor(0xC8, 0xA0, 0x28, 0xFF);
-        colors[2] = JUTColor(0x4B, 0xFF, 0x2D, 0xFF);
-        colors[3] = JUTColor(0x1E, 0xA0, 0xBE, 0xFF);
-        colors[4] = JUTColor(0xFF, 0x41, 0x37, 0xFF);
-        colors[5] = JUTColor(0xDC, 0x1E, 0xDC, 0xFF);
+        lbl_804BE720[0] = JUTColor(0x2D, 0x78, 0xFF, 0xFF);
+        lbl_804BE720[1] = JUTColor(0xC8, 0xA0, 0x28, 0xFF);
+        lbl_804BE720[2] = JUTColor(0x4B, 0xFF, 0x2D, 0xFF);
+        lbl_804BE720[3] = JUTColor(0x1E, 0xA0, 0xBE, 0xFF);
+        lbl_804BE720[4] = JUTColor(0xFF, 0x41, 0x37, 0xFF);
+        lbl_804BE720[5] = JUTColor(0xDC, 0x1E, 0xDC, 0xFF);
         lbl_8053AAE8 = 1;
     }
 
-    colors = lbl_804BE720;
     for (i = 0; i < 2; i++) {
         if (self->mEmitters[i] != NULL) {
             fn_8013CB44(self->mEmitters[i], &self->mPos, 0, 0, 1);
 
-            const JUTColor& color = colors[self->mColorIndex];
+            const JUTColor& color = lbl_804BE720[self->mColorIndex];
             self->mEmitters[i]->setColor(color.r, color.g, color.b);
         }
     }

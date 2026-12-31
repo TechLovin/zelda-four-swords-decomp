@@ -40,3 +40,9 @@ static inline u8 isState11Or12(UnkActor* self) {
     }
     return result;
 }
+
+void fn_801DE740(UnkActor* self) {
+    if (isState11Or12(self) && !fn_801CD2F8(self->unk_0x4)) {
+        fn_80212AF0(fn_80212AC0(), &self->mPosition);
+    }
+}

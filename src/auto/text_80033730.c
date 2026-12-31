@@ -346,6 +346,10 @@ s32 fn_80034B5C(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+void fn_800350F8(void* unused, JASTrack* track, u32 index, u32 note, u32 velocity) {
+    fn_8003709C(track, index, note, velocity);
+}
+
 void fn_80035128(void* unused, JASTrack* track, u32 index) {
     fn_8003744C(track, index, 0);
 }

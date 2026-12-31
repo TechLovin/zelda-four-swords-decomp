@@ -479,11 +479,28 @@ JKRArchive* fn_8007BD24(JKRArchive* self, s16 shouldDelete) {
     return self;
 }
 
-BOOL fn_8007BD84(JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
+/* JKRArchive::isSameName */
+#pragma cplusplus on
+extern "C" bool fn_8007BD84(JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
     if (name->mHash != nameHash) {
-        return FALSE;
+        return false;
     }
     return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
+}
+#pragma cplusplus reset
+
+/* JKRArchive::findResType */
+static inline SDIDirEntry* JKRArchive_findResType(JKRArchive* self, u32 type) {
+    SDIDirEntry* node = self->mNodes;
+    u32 i;
+
+    for (i = 0; i < self->mArcInfoBlock->numNodes; i++) {
+        if (node->type == type) {
+            return node;
+        }
+        node++;
+    }
+    return NULL;
 }
 
 s32 fn_8007C130(s32 arg0) {
@@ -589,6 +606,20 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
         return dirEntry->numEntries;
     }
     return 0;
+}
+
+JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
+    fn_8007BC7C(self, entryNum, 4);
+    self->mDisposer.vtbl = lbl_80498CB0;
+    self->mMountDirection = mountDirection;
+    if (!fn_8007D4B8(self, entryNum)) {
+        return self;
+    }
+    self->mVolumeType = 'RARC';
+    self->mVolumeName = self->mStringTable + self->mNodes->nameOffset;
+    fn_80087010(&lbl_8052E844, &self->mFileLoaderLink);
+    self->mIsMounted = TRUE;
+    return self;
 }
 
 JKRAramStream* fn_8007E094(JKRAramStream* self, s32 priority);

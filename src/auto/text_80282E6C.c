@@ -48,3 +48,41 @@ u8 fn_80240670(UnkPlayer* player);
 u8 fn_80240808(UnkPlayer* player);
 u8 fn_80243194(UnkPlayer* player, s32 otherIndex);
 void fn_8024F0E8(UnkPlayer* player, s32 arg1);
+
+void fn_80282E6C(UnkPlayer* player) {
+    s32 i;
+
+    player->unk_0x458 = 0;
+    player->unk_0x344.x = lbl_80540360;
+    player->unk_0x344.y = lbl_80540360;
+    player->unk_0x344.z = lbl_80540360;
+    player->unk_0x414.x = lbl_80540360;
+    player->unk_0x414.y = lbl_80540360;
+    player->unk_0x414.z = lbl_80540360;
+    player->unk_0x3FF = 0;
+    player->unk_0x410 = lbl_80540360;
+    player->unk_0x402 = 0;
+    player->mPos.z = lbl_80540360;
+    if (player->unk_0x1248 != 0x1B && player->unk_0x1248 != 3 && player->unk_0x1248 != 0x1D) {
+        fn_8024F0E8(player, 0x2003A);
+    }
+    if (fn_80240808(player)) {
+        player->unk_0x3DC = player->unk_0x3E8 = fn_80230CFC(fn_80240644(player));
+    }
+    if (!player->unk_0xBE8) {
+        player->unk_0xBE4 = 600;
+        player->unk_0xBE8 = 1;
+    }
+    if (!fn_80240670(player) && player->unk_0x1248 != 0xF && player->unk_0x1248 != 0x10) {
+        if (player->unk_0x1248 == 0x27) {
+            player->unk_0xD28 = 0;
+        } else {
+            player->unk_0xD28 = player->unk_0x3B4;
+        }
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && fn_80243194(player, i) && fn_8022CAF8(i) != 4) {
+                fn_8023E080(i, player->unk_0xD28);
+            }
+        }
+    }
+}

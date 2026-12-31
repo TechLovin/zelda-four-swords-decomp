@@ -247,16 +247,6 @@ void fn_80025574(JAISound* self);            /* JAISound::JAISound */
 void* fn_80086E2C(void* self, void* object); /* JSUPtrLink::JSUPtrLink */
 }
 
-/* JAISeqInner::JAISeqInner */
-static inline JAISeqInner* JAISeqInner_construct(JAISeqInner* inner) {
-    fn_80036188(&inner->mTrack);
-    inner->mTempoMgr.init();
-    inner->mParams.init();
-    inner->mSeqData.mBase = 0;
-    inner->mSeqData.mOffset = 0;
-    return inner;
-}
-
 /* JAISeq::releaseChildTracks_ (name inferred) */
 static inline void JAISeq_releaseChildTracks(JAISeq* self) {
     JASTrack* track;
@@ -277,18 +267,14 @@ static inline void JAISeq_releaseChildTracks(JAISeq* self) {
 }
 
 extern "C" JAISeq* fn_80023B74(JAISeq* self, JAISeqMgr* seqMgr, JAISeqStrategyMgr* strategyMgr) {
-    JAISeqInner* inner;
-
     fn_80025574(self);
     fn_80086E2C(&self->mObject, self);
     *(void**)self = lbl_8049175C;
-    inner = JAISeqInner_construct((JAISeqInner*)&self->mTrack);
+    self->init();
     self->mSeqMgr = seqMgr;
     self->mStrategyMgr = strategyMgr;
     self->mParams.init();
-    for (int i = 0; i < 32; i++) {
-        self->mChildren[i] = 0;
-    }
+    self->clearChildren();
     return self;
 }
 

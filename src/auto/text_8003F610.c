@@ -4507,6 +4507,30 @@ s32 TRKInitializeDispatcher(void) {
     return 0;
 }
 
+s32 fn_800620EC(void) {
+    MWTRACE(1, "DoContinue\n");
+
+    if (!TRKTargetStopped()) {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = DSREPLY_NotStopped;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return 0;
+    } else {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = 0;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return TRKTargetContinue();
+    }
+}
+
 s32 fn_80062B8C(void) {
     return 0;
 }
@@ -4584,6 +4608,40 @@ void fn_80062D44(const u8* data, s32 length) {
         }
     }
     MWTRACE(8, lbl_8045D87C);
+}
+
+s32 fn_80062EFC(u32 handle, u32* ioResult) {
+    CommandFileRequest request;
+    s32 replyBufferId;
+    s32 bufferId;
+    TRKBuffer* buffer;
+    TRKBuffer* replyBuffer;
+    s32 error;
+
+    memset(&request, 0, sizeof(CommandFileRequest));
+    request.commandID = DSMSG_CloseFile;
+    request.length = sizeof(CommandFileRequest);
+    request.handle = handle;
+
+    error = fn_80061784(&bufferId, &buffer);
+    if (error == 0) {
+        error = fn_800613F0(buffer, &request, sizeof(CommandFileRequest));
+    }
+
+    if (error == 0) {
+        *ioResult = 0;
+        error = fn_80063100(buffer, &replyBufferId, 3, 3, FALSE);
+        if (error == 0) {
+            replyBuffer = TRKGetBuffer(replyBufferId);
+        }
+        if (error == 0) {
+            *ioResult = ((FileRequestReply*)replyBuffer->data)->ioResult;
+        }
+        fn_800616F4(replyBufferId);
+    }
+
+    fn_800616F4(bufferId);
+    return error;
 }
 
 s32 fn_80063500(void) {

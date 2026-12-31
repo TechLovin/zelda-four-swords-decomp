@@ -217,6 +217,18 @@ void fn_800BDD1C(void) {
 
 }
 
+extern u8 lbl_8049A650[];
+void dtor_80084580(void* ptr);
+void* fn_800BDD20(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049A650;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BE2FC(u8 *arg0) {
     extern u8 lbl_8053BBE0;
     *arg0 = lbl_8053BBE0;

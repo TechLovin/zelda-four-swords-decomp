@@ -9,6 +9,8 @@
 class JAISoundID {
 public:
     JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+    operator u32() const { return mId; }
 
     /* 0x0 */ u32 mId;
 }; // size 0x4

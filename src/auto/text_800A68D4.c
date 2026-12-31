@@ -1098,6 +1098,10 @@ J2DTevStage* fn_800AE2E4(J2DTevBlock16* self, u32 index) {
     return &self->mTevStage[index];
 }
 
+void fn_800AE330(J2DTevBlock16* self, u32 index, const J2DTevSwapModeTable* table) {
+    self->mTevSwapModeTable[index].mIndex = table->mIndex;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800AE350(J2DTevBlock16* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;
@@ -1847,6 +1851,28 @@ extern "C" bool fn_800B2464(J2DPictureEx* self, JUTTexture* texture, u8 index, f
     }
     fn_800B2508(self, index, blend);
     self->mMaterial->mTevBlock->insertTexture(index, texture);
+    return true;
+}
+
+extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    if (self->mMaterial->mTevBlock == 0) {
+        return false;
+    }
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    if (texGenNum >= 8 || index >= 8 || index > texGenNum) {
+        return false;
+    }
+    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
+    if (maxStage <= 2 && texGenNum != 0) {
+        return false;
+    }
+    u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    if (maxStage == stageNum && texGenNum != 0) {
+        return false;
+    }
     return true;
 }
 

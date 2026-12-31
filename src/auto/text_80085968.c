@@ -992,6 +992,9 @@ struct TConsoleLinkList : public TNodeLinkList {
     }
 
     void Push_back(JUTConsole* element) { Insert(end(), element); }
+
+    JUTConsole& front() { return *const_cast<JUTConsole*>(Element_toValue(begin().mNode)); }
+    JUTConsole& back() { return *const_cast<JUTConsole*>(Element_toValue(end().mNode->getPrev())); }
 };
 
 struct JUTConsoleManager {

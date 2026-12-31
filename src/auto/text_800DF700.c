@@ -85,7 +85,15 @@ u32 fn_800E28E4(void) {
     return 'SMMC';
 }
 
+u16 fn_800E28F8(J3DShapeMtxMulti* self, u16 idx) {
+    return self->mUseMtxIndexTable[idx];
+}
+
 void fn_800E2908(void) {
 
+}
+
+u32 fn_800E2968(void) {
+    return 'SMML';
 }
 

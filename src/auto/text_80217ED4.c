@@ -46,10 +46,6 @@ static inline const Vec3f* UnkActor_getPos(const UnkActor* actor) {
     return &actor->mPos;
 }
 
-static inline const u16* getEffectId(s32 index) {
-    return &lbl_8046A5A0[index];
-}
-
 static inline void Vec2f_set(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;

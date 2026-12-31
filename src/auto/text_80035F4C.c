@@ -579,10 +579,7 @@ void fn_800383D4(JASTrack* track, u8 value) {
 
 #pragma use_lmw_stmw on
 s32 fn_8003843C(JASTrack* track) {
-    if (track->mParent != NULL) {
-        return (s8)track->unk_0x22A + fn_8003843C(track->mParent);
-    }
-    return (s8)track->unk_0x22A;
+    return track->mParent != NULL ? track->unk_0x22A + fn_8003843C(track->mParent) : track->unk_0x22A;
 }
 #pragma use_lmw_stmw reset
 

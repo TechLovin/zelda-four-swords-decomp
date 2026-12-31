@@ -22,3 +22,17 @@ typedef struct UnkActor_801D0E58 {
 } UnkActor_801D0E58;
 
 void fn_801CCD34(const Vec2f* pos, Vec2f* center);
+
+void fn_801D0E58(UnkActor_801D0E58* self) {
+    Vec2f center;
+
+    fn_801CCD34(&self->unk_0xC, &center);
+    self->unk_0xC.x = center.x;
+    self->unk_0xC.y = center.y;
+    self->unk_0x18 = self->unk_0xC.x;
+    self->unk_0x1C = self->unk_0xC.y;
+    self->unk_0x20 = self->unk_0x14;
+    self->unk_0x24 = self->unk_0xC.x;
+    self->unk_0x28 = self->unk_0xC.y;
+    self->unk_0x2C = self->unk_0x14;
+}

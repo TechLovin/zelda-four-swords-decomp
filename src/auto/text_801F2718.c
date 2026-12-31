@@ -6,7 +6,7 @@
 
 typedef struct UnkStruct_801F2718 {
     /* 0x000 */ u8 unk_0x0[0x198];
-    /* 0x198 */ s32 unk_0x198;
+    /* 0x198 */ const s32 unk_0x198;
 } UnkStruct_801F2718;
 
 extern const f32 lbl_8053F748;
@@ -14,5 +14,5 @@ extern const f32 lbl_8053F748;
 s32 fn_801F8108(UnkStruct_801F2718* self, f32 arg1, u32 arg2, s32 arg3);
 
 s32 fn_801F2718(UnkStruct_801F2718* self, u32 arg1) {
-    return fn_801F8108(self, arg1, self->unk_0x198, lbl_8053F748);
+    return fn_801F8108(self, 32.0f, arg1, self->unk_0x198);
 }

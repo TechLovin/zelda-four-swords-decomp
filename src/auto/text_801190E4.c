@@ -1,3 +1,81 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma cplusplus on
+extern "C" void* fn_80084370(u32 size);   /* operator new */
+extern "C" void dtor_80084580(void* ptr); /* operator delete */
+
+struct UnkActor;
+
+template <typename Iterator, typename Output>
+inline Output uninitialized_copy(Iterator first, Iterator last, Output result) {
+    for (; first < last; ++first, ++result) {
+        *result = *first;
+    }
+    return result;
+}
+
+/* Follows JGadget::TVector (inferred) */
+template <typename T>
+class TAllocator {
+public:
+    T* allocate(u32 count) { return (T*)fn_80084370(count * sizeof(T)); }
+    void deallocate(T* ptr) { dtor_80084580(ptr); }
+    void destroy(T* element) {}
+
+    /* 0x00 */ u8 unk_0x00;
+};
+
+template <typename T>
+class TDestructedDeallocate {
+public:
+    TDestructedDeallocate(TAllocator<T>& allocator, T* ptr) {
+        mAllocator = &allocator;
+        mPtr = ptr;
+    }
+    ~TDestructedDeallocate() { mAllocator->deallocate(mPtr); }
+    void set(T* ptr) { mPtr = ptr; }
+
+    /* 0x00 */ TAllocator<T>* mAllocator;
+    /* 0x04 */ T* mPtr;
+};
+
+template <typename T>
+class TVector {
+public:
+    u32 capacity() const { return mCapacity; }
+
+    void reserve(u32 count) {
+        if (capacity() < count) {
+            T* newBegin = mAllocator.allocate(count);
+            if (newBegin != NULL) {
+                TDestructedDeallocate<T> deallocator(mAllocator, newBegin);
+                uninitialized_copy(mBegin, mEnd, newBegin);
+                destroyElements(mBegin, mEnd);
+                deallocator.set(mBegin);
+                mEnd = newBegin + (mEnd - mBegin);
+                mBegin = newBegin;
+                mCapacity = count;
+            }
+        }
+    }
+
+    void destroyElements(T* first, T* last) {
+        for (; first != last; ++first) {
+            mAllocator.destroy(first);
+        }
+    }
+
+    /* 0x00 */ TAllocator<T> mAllocator;
+    /* 0x04 */ T* mBegin;
+    /* 0x08 */ T* mEnd;
+    /* 0x0C */ u32 mCapacity;
+};
+
+class UnkClass_801190E4 {
+public:
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ TVector<UnkActor*> mActors;
+};
+#pragma cplusplus reset

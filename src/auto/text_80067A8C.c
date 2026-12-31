@@ -121,6 +121,28 @@ s32 fn_80070880(void* buffer, s32 count) {
     return 0;
 }
 
+s32 fn_8007090C(void) {
+    BOOL level;
+    u32 mail;
+
+    lbl_8053A75C = 0;
+    if (lbl_8053A754 == 0) {
+        level = OSDisableInterrupts();
+        fn_80070AF0(&mail);
+        if (mail & 1) {
+            fn_80070D54(&mail);
+            mail &= 0x1FFFFFFF;
+            if ((mail & 0x1F000000) == 0x1F000000) {
+                lbl_8053A750 = mail;
+                lbl_8053A754 = mail & 0x7FFF;
+                lbl_8053A75C = 1;
+            }
+        }
+        OSRestoreInterrupts(level);
+    }
+    return lbl_8053A754;
+}
+
 void fn_80077124(void) {
 
 }
@@ -135,6 +157,21 @@ void fn_8007712C(void) {
 
 void fn_80077130(void) {
 
+}
+
+TResource* fn_8007722C(TCResource* self) {
+    TResource* resource = fn_80084370(sizeof(TResource));
+
+    if (resource != NULL) {
+        resource->mNode.mNext = NULL;
+        resource->mNode.mPrev = NULL;
+        resource->mHeader = NULL;
+        resource->mInfo = NULL;
+        resource->mData = NULL;
+        resource->mStringAttribute = NULL;
+        resource->mMessageID = NULL;
+    }
+    return resource;
 }
 
 void fn_80077278(TCResource* self, TResource* resource) {

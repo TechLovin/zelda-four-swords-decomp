@@ -116,6 +116,72 @@ extern const f32 lbl_8053DD28;
 extern u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 
+extern u8 lbl_804A1318[];
+extern const u16 lbl_804A1210[4][2];
+extern u8 lbl_80539F88[8];
+extern const f32 lbl_8053DD20;
+extern const f32 lbl_8053DD24;
+extern const f32 lbl_8053DD38;
+extern const f32 lbl_8053DD3C;
+extern const f32 lbl_8053DD54;
+extern const f32 lbl_8053DD5C;
+extern const f32 lbl_8053DD74;
+extern const f32 lbl_8053DD7C;
+extern const f32 lbl_8053DD94;
+extern const f32 lbl_8053DDCC;
+extern const f32 lbl_8053DDD0;
+extern const f32 lbl_8053DDD4;
+void fn_801EE434(UnkStruct_8017EAB4* arg0);
+void* fn_802D6A9C(void);
+void fn_802D7440(void* arg0, s32 arg1);
+void fn_8022ADCC(void);
+void* fn_801F856C(void);
+UnkActor_8017E640* fn_801F666C(void* manager, s32 id);
+void dtor_801F593C(UnkActor_8017E640* self, s16 flag);
+void dtor_80084580(void* ptr);
+UnkStruct_8017EAB4* fn_8013CC50(void* layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+#pragma exceptions on
+UnkActor_8017E640* fn_8017E640(UnkActor_8017E640* self, s16 flag) {
+    s32 id;
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804A1318;
+        for (i = 0; i < 4; i++) {
+            fn_801EE434(self->unk_0x2BC[i]);
+            fn_801EE434(self->unk_0x2CC[i]);
+        }
+        fn_801EE434(self->unk_0x2DC);
+        if (self->unk_0x90 == 0) {
+            UnkStruct_8053AB10_2C* fade = lbl_8053AB10->unk_0x2C;
+
+            fade->r = 255;
+            fade->g = 255;
+            fade->b = 255;
+            fade->a = 0;
+            fn_802D7440(fn_802D6A9C(), 1);
+            fn_8022ADCC();
+        }
+        if (self->unk_0x90 == 10) {
+            id = self->unk_0x274;
+            if (id >= 0) {
+                UnkActor_8017E640* actor = fn_801F666C(fn_801F856C(), id);
+
+                if (actor != NULL && actor->unk_0x11C == 1) {
+                    actor->unk_0x28C = lbl_8053DD5C;
+                    actor->unk_0x278 = 0;
+                    self->unk_0x274 = -1;
+                }
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0xF4 |= 1;
     self->unk_0x24 = 1;

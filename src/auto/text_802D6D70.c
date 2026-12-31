@@ -214,6 +214,11 @@ typedef struct UnkActorManager_802D6D70 {
 } UnkActorManager_802D6D70; /* the rest isn't known yet */
 
 UnkActorManager_802D6D70* fn_801F856C(void); /* actor manager */
+
+static inline s32 getCount(const UnkActorManager_802D6D70* self) {
+    return self->mCount;
+}
+
 s32 fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void fn_80231424(void);
 u16 fn_8023CBC0(s32 index);
@@ -653,6 +658,40 @@ u8 fn_802DA000(void) {
     return lbl_8053AB10->unk_0x24->unk_0x1E8;
 }
 
+u8 fn_802DA630(UnkStruct_802D9FBC* self) {
+    u8 busy = lbl_8053AB10->unk_0x24->unk_0x1E8;
+
+    if (busy == 0) {
+        Vec3f pos;
+        f32 offset;
+        s32 count;
+        s32 i;
+
+        if (self->unk_0x2C > 0) {
+            offset = lbl_80541160;
+        } else {
+            offset = lbl_80541164;
+        }
+        for (i = 0; i < 4; i++) {
+            Vec3f_copy(&pos, fn_8023E724(i));
+            pos.x += offset;
+            fn_80230498(i, &pos, fn_8023CBC0(i), 0xFF, -0x80, -0x80, 1);
+        }
+        count = ((UnkActorManager*)fn_801F856C())->mCount;
+        for (i = 0; i < count; i++) {
+            UnkActor* actor = ((UnkActorManager*)fn_801F856C())->mActors[i];
+
+            if (actor != NULL && actor->mId == 'OSIN' && actor->unk_0x230 == 2) {
+                Vec3f_copy(&pos, &actor->mPos);
+                pos.x += offset;
+                Vec3f_copy(&actor->mPos, &pos);
+                break;
+            }
+        }
+    }
+    return busy;
+}
+
 u8 fn_802DCD0C(void) {
     return lbl_8053AB10->unk_0x24->unk_0x1E8;
 }
@@ -688,6 +727,55 @@ void fn_802DCDF4(UnkStruct_802D7544* self) {
     fn_8013C8CC(fn_8013C824());
     self->unk_0xC9 = 0;
 }
+
+#pragma use_lmw_stmw on
+u8 fn_802DD3D4(UnkStruct_802D7544* self, s32* direction) {
+    s32 x = self->unk_0x14;
+    s32 y = self->unk_0x18;
+    BOOL canMove = FALSE;
+    u32 openSides = 0xF;
+
+    self->unk_0xC9 = 0;
+    if (lbl_8053AB10->unk_0x24->unk_0x1E8 == 0) {
+        s32 count = fn_801F856C()->mCount;
+        s32 i;
+
+        for (i = 0; i < count; i++) {
+            UnkActor_802D6D70* actor = fn_801F856C()->mActors[i];
+
+            if (actor != NULL && actor->mType == 'SDSM') {
+                openSides = actor->unk_0x90 >> 4;
+                break;
+            }
+        }
+        if (direction[0] > 0) {
+            x++;
+            self->unk_0xC8 = 1;
+        } else if (direction[0] < 0) {
+            x--;
+            self->unk_0xC8 = 2;
+        } else if (direction[1] > 0) {
+            y++;
+            self->unk_0xC8 = 4;
+        } else {
+            y--;
+            self->unk_0xC8 = 8;
+        }
+        if (y >= 0 && y < 10 && x >= 0 && x < 10) {
+            if (self->unk_0x60[y][x] != 0xFF) {
+                if (openSides & self->unk_0xC8) {
+                    canMove = TRUE;
+                } else {
+                    self->unk_0xC9 = 1;
+                }
+            } else if (!(openSides & self->unk_0xC8)) {
+                self->unk_0xC9 = 1;
+            }
+        }
+    }
+    return canMove;
+}
+#pragma use_lmw_stmw reset
 
 void fn_802DD548(void) {
 

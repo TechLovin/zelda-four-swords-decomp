@@ -142,6 +142,12 @@ void fn_80429DE0(void) {
 
 }
 
+void fn_8042A428(THPAudioDecode* self) {
+    if (self->mThreadCreated) {
+        fn_80045D44(&self->mThread);
+    }
+}
+
 /* PushFreeTextureSet */
 void fn_8042A74C(THPVideoDecode* self, OSMessage textureSet) {
     fn_80042F1C(&self->mFreeTextureSetQueue, textureSet, 0);

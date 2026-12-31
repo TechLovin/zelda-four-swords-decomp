@@ -28,3 +28,16 @@ extern u8 lbl_8049DD68[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_8010E004(void* self, s16 shouldDelete); /* base class destructor */
 
+UnkActor_8011CEC8* fn_8011CEC8(UnkActor_8011CEC8* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049DD68;
+        if (&self->unk_0x274 != NULL && &self->unk_0x274.mFrameCtrl != NULL) {
+            self->unk_0x274.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_8010E004(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -11,3 +11,13 @@ typedef struct UnkActor {
 u8 fn_80249068(UnkActor* self) {
     return self->unk_0x121F;
 }
+
+void fn_80249070(UnkActor* self) {
+    if (self->unk_0x121F == 1) {
+        self->unk_0x121F = 0;
+        if (self->unk_0x11F0 < 5) {
+            self->unk_0x11F0 = 5;
+        }
+    }
+}
+

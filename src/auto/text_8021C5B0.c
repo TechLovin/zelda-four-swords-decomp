@@ -29,3 +29,21 @@ typedef struct UnkStruct_8021C5B0 {
 extern const f32 lbl_8053FCFC;
 
 void fn_8021CBA0(UnkStruct_8021CBA0* self);
+
+UnkStruct_8021C5B0* fn_8021C5B0(UnkStruct_8021C5B0* self) {
+    self->unk_0x00 = 0;
+    self->unk_0x01 = 0;
+    self->unk_0x04 = -1;
+    self->unk_0x08 = lbl_8053FCFC;
+    self->unk_0x0C = lbl_8053FCFC;
+    self->unk_0x10 = lbl_8053FCFC;
+    self->unk_0x14 = lbl_8053FCFC;
+    self->unk_0x18 = lbl_8053FCFC;
+    self->unk_0x1C = lbl_8053FCFC;
+    self->unk_0x20 = lbl_8053FCFC;
+    self->unk_0x24 = lbl_8053FCFC;
+    self->unk_0x28 = lbl_8053FCFC;
+    self->unk_0x2C = lbl_8053FCFC;
+    fn_8021CBA0(&self->unk_0x30);
+    return self;
+}

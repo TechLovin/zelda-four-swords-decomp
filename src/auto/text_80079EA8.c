@@ -385,6 +385,32 @@ JKRAramBlock* fn_8007AC98(JKRAramBlock* self, s16 flag) {
     return self;
 }
 
+JKRAramBlock* fn_8007AD54(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap) {
+    JKRAramBlock* block;
+    u32 address = self->mAddress + self->mSize;
+    u32 freeSize = self->mFreeSize - size;
+
+    block = (JKRAramBlock*)fn_8008440C(sizeof(JKRAramBlock), heap->mHeap, 0);
+    if (block != NULL) {
+        block = fn_8007AC2C(block, address, size, freeSize, groupID, FALSE);
+    }
+    self->mFreeSize = 0;
+    fn_800870C8(self->mBlockLink.mList, self->mBlockLink.mNext, &block->mBlockLink);
+    return block;
+}
+
+JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap) {
+    u32 address = self->mAddress + self->mSize + self->mFreeSize - size;
+    JKRAramBlock* block = (JKRAramBlock*)fn_8008440C(sizeof(JKRAramBlock), heap->mHeap, 0);
+
+    if (block != NULL) {
+        block = fn_8007AC2C(block, address, size, 0, groupID, TRUE);
+    }
+    self->mFreeSize -= size;
+    fn_800870C8(self->mBlockLink.mList, self->mBlockLink.mNext, &block->mBlockLink);
+    return block;
+}
+
 JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag) {
     if (self != NULL) {
         self->vtbl = lbl_80498C10;

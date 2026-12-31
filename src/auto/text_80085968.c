@@ -968,7 +968,43 @@ typedef union JUTColor {
     } channels;
     u32 rgba;
 } JUTColor; // size 0x4
+
+struct JUTFont {
+    /* 0x08 */ virtual ~JUTFont();
+    /* 0x0C */ virtual void setGX();
+    /* 0x10 */ virtual void setGX(const void* color1, const void* color2);
+    /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
+    /* 0x18 */ virtual int getLeading() const;
+    /* 0x1C */ virtual int getAscent() const;
+    /* 0x20 */ virtual int getDescent() const;
+    /* 0x24 */ virtual int getHeight() const;
+    /* 0x28 */ virtual int getWidth() const;
+}; /* the rest isn't needed yet */
+
+/* JUTFont::drawString_size_scale */
+extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, const char* string, u32 length,
+                           bool flag);
 #pragma cplusplus reset
+
+typedef struct DVDFileInfo {
+    /* 0x00 */ u8 unk_0x0[0x34];
+    /* 0x34 */ u32 length;
+    /* 0x38 */ void* callback;
+} DVDFileInfo; // size 0x3C
+
+BOOL OSEnableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo); /* DVDOpen */
+
+typedef struct JUTDirectFile {
+    /* 0x000 */ u8 mSectorBuffer[0x820];
+    /* 0x820 */ u8* mSectorStart; /* mSectorBuffer, aligned to 32 bytes */
+    /* 0x824 */ u32 mToRead;
+    /* 0x828 */ u32 mLength;
+    /* 0x82C */ u32 mPos;
+    /* 0x830 */ u8 mIsOpen;
+    /* 0x834 */ DVDFileInfo mFileInfo;
+} JUTDirectFile; // size 0x870
 
 typedef struct JUTDbPrint {
     /* 0x00 */ void* mFirst;

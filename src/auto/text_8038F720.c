@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkStruct_8038F720 {
     /* 0x000 */ void* vtable;

@@ -57,8 +57,8 @@ static inline void checkCorners(s32 index) {
     f32 width = scale * entry->unk_0x48->mWidth;
     f32 height = scale * entry->unk_0x48->mHeight;
     if (entry->mState != 0) {
-        f32 halfHeight = lbl_805430BC * height;
         f32 halfWidth = lbl_805430BC * width;
+        f32 halfHeight = lbl_805430BC * height;
 
         fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x - halfWidth, lbl_8053AD78->unk_0x124[index].y - halfHeight);
         fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[index].x + halfWidth, lbl_8053AD78->unk_0x124[index].y - halfHeight);
@@ -69,26 +69,6 @@ static inline void checkCorners(s32 index) {
 
 extern "C" void fn_8037EB4C(void) {
     for (int i = 0; i < 4; i++) {
-        f32 halfHeight;
-        f32 halfWidth;
-        f32 height;
-        f32 width;
-        UnkStruct_80390B64* entry = lbl_8053AD78->unk_0x114[i];
-        f32 scale = lbl_805430C4;
-
-        if ((entry->unk_0x28 >> 6) & 1) {
-            scale = lbl_8050DB0C.unk_0x38;
-        }
-        width = scale * entry->unk_0x48->mWidth;
-        height = scale * entry->unk_0x48->mHeight;
-        if (entry->mState != 0) {
-            halfWidth = lbl_805430BC * width;
-            halfHeight = lbl_805430BC * height;
-
-            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
-            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y - halfHeight);
-            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x - halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
-            fn_8043DF8C(lbl_8053AED0, lbl_8053AD78->unk_0x124[i].x + halfWidth, lbl_8053AD78->unk_0x124[i].y + halfHeight);
-        }
+        checkCorners(i);
     }
 }

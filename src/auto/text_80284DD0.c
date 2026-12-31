@@ -13,3 +13,8 @@ typedef struct UnkPlayer {
     /* 0x0DA8 */ u8 pad_0xDA8[0x1170 - 0xDA8];
     /* 0x1170 */ s32 unk_0x1170;
 } UnkPlayer;
+
+void fn_80284DD0(UnkPlayer* player) {
+    player->unk_0x458 = 0;
+    player->unk_0xDA4 = -1;
+}

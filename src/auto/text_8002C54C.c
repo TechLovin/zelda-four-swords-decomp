@@ -73,6 +73,17 @@ JASDSPChannel* fn_8002CD70(u32 index) {
     return &lbl_8053A328[index];
 }
 
+void fn_8002CD80(DSPCallback callback) {
+    if (!lbl_8053A33D) {
+        lbl_8053A33C = TRUE;
+        lbl_8053A33D = TRUE;
+    }
+    if (lbl_8053A33C) {
+        fn_80039D60(callback);
+        lbl_8053A33C = FALSE;
+    }
+}
+
 void fn_80039B80(void);
 void fn_8002CDCC(void) {
     fn_80039B80();

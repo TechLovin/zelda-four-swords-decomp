@@ -772,6 +772,8 @@ extern void GXSetGPFifo(GXFifoObj* fifo);
 
 extern void fn_80059D2C(GXFifoObj* fifo, void* readPtr, void* writePtr); // GXInitFifoPtrs
 extern void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark); // GXInitFifoLimits
+extern GXFifoObj* fn_8005A454(void); // GXGetCPUFifo
+extern GXFifoObj* fn_8005A45C(void); // GXGetGPFifo
 
 #define GX_TF_RGBA8 6
 #define GX_TF_C4 8

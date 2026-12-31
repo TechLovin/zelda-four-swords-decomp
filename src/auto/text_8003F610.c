@@ -261,7 +261,9 @@ typedef struct FSTEntry {
 
 #define entryIsDir(i) (((FstStart_8053A4EC[i].isDirAndStringOff & 0xFF000000) == 0) ? FALSE : TRUE)
 
+extern OSBootInfo* BootInfo_8053A4E8;
 extern FSTEntry* FstStart_8053A4EC;
+extern char* FstStringStart_8053A4F0;
 extern u32 MaxEntryNum_8053A4F4;
 extern u32 lbl_8053A4F8; // currentDirectory
 
@@ -563,6 +565,21 @@ void fn_8003F628(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
 }
 
+u32 PPCMffpscr(void) {
+    register f64 fpscr;
+    union {
+        f64 f;
+        struct {
+            u32 pad;
+            u32 fpscr;
+        } u;
+    } m;
+
+    fpscr = __mffs();
+    m.f = fpscr;
+    return m.u.fpscr;
+}
+
 void fn_8003F74C(void) {
     u32* contextAddr = (u32*)OS_CURRENT_CONTEXT_PADDR;
     OSContext* context = OSPhysicalToCached(*contextAddr);
@@ -663,6 +680,47 @@ s32 OSGetArenaLo(void) {
 
 s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
+}
+
+void fn_80043530(OSMutex* mutex) {
+    OSInitThreadQueue(&mutex->queue);
+    mutex->thread = NULL;
+    mutex->count = 0;
+}
+
+void fn_80043568(OSMutex* mutex) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* currentThread = fn_80045214();
+
+    while (TRUE) {
+        OSThread* ownerThread = mutex->thread;
+
+        if (ownerThread == NULL) {
+            OSMutex* prev;
+
+            mutex->thread = currentThread;
+            mutex->count++;
+            prev = currentThread->queueMutex.tail;
+            if (prev == NULL) {
+                currentThread->queueMutex.head = mutex;
+            } else {
+                prev->link.next = mutex;
+            }
+            mutex->link.prev = prev;
+            mutex->link.next = NULL;
+            currentThread->queueMutex.tail = mutex;
+            break;
+        } else if (ownerThread == currentThread) {
+            mutex->count++;
+            break;
+        } else {
+            currentThread->mutex = mutex;
+            fn_80045538(mutex->thread, currentThread->priority);
+            fn_8004613C(&mutex->queue);
+            currentThread->mutex = NULL;
+        }
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80043644(OSMutex* mutex) {
@@ -1187,6 +1245,24 @@ s32 fn_8004AE90(void) {
     return 0x80000000;
 }
 
+BOOL fn_8004B0AC(OSAlarm* alarm) {
+    if (alarm == &lbl_804B5950) {
+        return TRUE;
+    }
+    return fn_8004809C(alarm);
+}
+
+void __DVDClearWaitingQueue(void) {
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        DVDQueue* q = &WaitingQueue_804B5978[i];
+
+        q->next = q;
+        q->prev = q;
+    }
+}
+
 BOOL __DVDPushWaitingQueue(s32 prio, DVDCommandBlock* block) {
     BOOL enabled = OSDisableInterrupts();
     DVDQueue* q = &WaitingQueue_804B5978[prio];
@@ -1366,6 +1442,18 @@ VITiming* fn_8004BAD8(VITVMode mode) {
             return &data->timing[9];
     }
     return NULL;
+}
+
+void fn_8004C228(void) {
+    BOOL enabled;
+    u32 count;
+
+    enabled = OSDisableInterrupts();
+    count = lbl_8053A56C;
+    do {
+        fn_8004613C(&lbl_8053A574);
+    } while (count == lbl_8053A56C);
+    OSRestoreInterrupts(enabled);
 }
 
 s32 fn_8004D0B4(void) {

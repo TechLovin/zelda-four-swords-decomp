@@ -56,10 +56,7 @@ struct Vec2 {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
 
-    Vec2(const Vec2& a, const Vec2& b) {
-        x = a.x - b.x;
-        y = a.y - b.y;
-    }
+    Vec2(const Vec2& a, const Vec2& b) : x(a.x - b.x), y(a.y - b.y) {}
     Vec2 operator-(const Vec2& other) const { return Vec2(*this, other); }
     bool operator==(const Vec2& other) const { return x == other.x && y == other.y; }
     f32 length() const {

@@ -44,15 +44,7 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
-static inline void toInvSqrt(f32* x) {
-    f32 guess;
 
-    if (*x <= lbl_8053F150) {
-        return;
-    }
-    guess = __frsqrte(*x);
-    *x = lbl_8053F160 * guess * (lbl_8053F164 - *x * (guess * guess));
-}
 
 void fn_801D6D38(UnkStruct_801D6D38* self, const Vec2f* direction) {
     f32 x = direction->x;

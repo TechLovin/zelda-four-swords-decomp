@@ -38,8 +38,18 @@ typedef struct J2DTevOrder : public J2DTevOrderInfo {
     /* 0x3 */ u8 field_0x3;
 } J2DTevOrder;
 
-typedef struct J2DGXColorS10 {
+typedef struct GXColorS10 {
     /* 0x0 */ s16 r, g, b, a;
+} GXColorS10;
+
+typedef struct J2DGXColorS10 : public GXColorS10 {
+    J2DGXColorS10() {}
+    J2DGXColorS10(const GXColorS10& color) {
+        r = color.r;
+        g = color.g;
+        b = color.b;
+        a = color.a;
+    }
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {

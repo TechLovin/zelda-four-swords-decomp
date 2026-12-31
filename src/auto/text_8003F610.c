@@ -613,7 +613,21 @@ extern void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark); // G
 #define GX_TF_C8 9
 #define GX_TF_C14X2 10
 
-extern GXData* __GXData;
+extern GXData* const __GXData;
+extern void* __piReg;
+extern void* __cpReg;
+
+#define GX_GET_PI_REG(offset) (*(volatile u32*)((volatile u32*)__piReg + (offset)))
+#define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)__cpReg + (offset)))
+
+extern GXFifoObj* lbl_8053A6C8; // CPUFifo
+extern GXFifoObj* lbl_8053A6CC; // GPFifo
+extern OSThread* lbl_8053A6D0;  // __GXCurrentThread
+extern u8 lbl_8053A6D4;         // CPGPLinked
+extern BOOL lbl_8053A6D8;       // GXOverflowSuspendInProgress
+
+extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
+extern void fn_8005BA0C(void);                              // GXFlush
 extern s32 fn_8005DAD8(void* obj); // GXGetTexObjFmt
 extern u8 fn_8005DAE0(void* obj);  // GXGetTexObjMipMap
 

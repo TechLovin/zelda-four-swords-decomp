@@ -46,8 +46,25 @@ static inline s32 isState9(UnkActor_8021DB24* self) {
     return result;
 }
 
-static inline void setEmitterAlpha(JPABaseEmitter* emitter, f32 alpha) {
-    if (emitter != NULL) {
-        emitter->mAlpha = alpha;
+void fn_8021DB24(UnkActor_8021DB24* self, s32 arg1) {
+    fn_801CE0A4(self, arg1);
+    if (self->state == 9) {
+        f32 ratio = (self->mPos.y - lbl_8053FD80) * lbl_8053FD84;
+        if (ratio > lbl_8053FD5C) {
+            ratio = lbl_8053FD5C;
+        } else if (ratio < lbl_8053FD58) {
+            ratio = lbl_8053FD58;
+        }
+        self->mAlpha = lbl_8053FD88 * ratio;
+    } else {
+        self->mAlpha = lbl_8053FD88;
+    }
+    fn_8013CB44(self->unk_0x2D0, &self->mPos, 0, -1, isState9(self));
+    fn_8013CB44(self->unk_0x2D4, &self->mPos, 0, -1, isState9(self));
+    if (self->unk_0x2D0 != NULL) {
+        self->unk_0x2D0->mAlpha = self->mAlpha;
+    }
+    if (self->unk_0x2D4 != NULL) {
+        self->unk_0x2D4->mAlpha = self->mAlpha;
     }
 }

@@ -1233,6 +1233,30 @@ J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
+    self->calcTransform(self->mFrame, index, info);
+}
+#pragma cplusplus reset
+
+typedef struct J3DAnmKeyTableBase {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+    /* 0x4 */ u16 mType;
+} J3DAnmKeyTableBase; /* size = 0x6 */
+
+/* Cubic between two keys: (time, value, tangent) */
+static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
+                                          f32 tangent1) {
+    f32 elapsed = frame - time0;
+    f32 t = elapsed / (time1 - time0);
+    f32 t2 = t * t;
+    f32 t2MinusT = t2 - t;
+
+    return value0 + (2.0f * t * t2MinusT - t2) * (value0 - value1) -
+           elapsed * (t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT));
+}
+
 void fn_800BB5EC(void) {
 
 }

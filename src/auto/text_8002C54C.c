@@ -289,6 +289,16 @@ void fn_8002CB9C(void) {
     fn_8002CDCC(3);
 }
 
+BOOL fn_8002CC10(void) {
+    JASDSPChannel* channel = JASDSPChannel_getLowestActive();
+
+    if (channel == NULL) {
+        return FALSE;
+    }
+    fn_8002C5A8(channel);
+    return TRUE;
+}
+
 JASDSPChannel* fn_8002CD70(u32 index) {
     return &lbl_8053A328[index];
 }

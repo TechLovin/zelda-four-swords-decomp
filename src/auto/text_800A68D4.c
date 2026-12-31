@@ -530,9 +530,10 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     self->mAnmVtxColor = anm;
     self->mAnmVtxColorFlag = 0;
     if (anm != 0) {
+        u32 tableNum = anm->getAnmTableNum(0);
         for (u8 i = 0; i < 4; i++) {
             if (self->mVtxColorIndex[i] != 0xFFFF) {
-                for (u16 j = 0; j < anm->mAnmTableNum[0]; j++) {
+                for (u16 j = 0; j < tableNum; j++) {
                     J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
                     u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
                     for (u16 k = 0; k < data->mNum; k++) {

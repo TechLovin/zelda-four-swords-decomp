@@ -711,6 +711,13 @@ static inline u32 JPABaseShape_getClrLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mClrAnmRndmMask;
 }
 
+static inline void GXColor_set(GXColor* self, u8 r, u8 g, u8 b, u8 a) {
+    self->r = r;
+    self->g = g;
+    self->b = b;
+    self->a = a;
+}
+
 /* GXColor's member by member copy */
 static inline void GXColor_copy(GXColor* dst, const GXColor* src) {
     dst->r = src->r;
@@ -979,11 +986,15 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
-    s16 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 div = frame / maxFrm;
-    s32 mod = frame % maxFrm;
+    s32 frame = ptcl->mAge;
+    s32 offset = JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
+    s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
+    s32 div;
+    s32 mod;
 
+    frame += offset;
+    div = frame / maxFrm;
+    mod = frame % maxFrm;
     work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
 }
 

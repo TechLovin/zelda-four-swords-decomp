@@ -633,6 +633,16 @@ extern void fn_8004F8DC(u8 volume);  // AISetStreamVolRight
 extern u8 fn_8004F8F8(void);         // AIGetStreamVolRight
 extern void fn_8004FBF4(void);       // __AI_SRC_INIT
 
+// ARAM library (names after the Dolphin SDK's ar.c)
+struct OSContext;
+extern const char* lbl_80539CA0;     // __ARVersion
+extern void (*lbl_8053A638)(void);   // __AR_Callback
+extern u32 lbl_8053A648;             // __AR_StackPointer
+extern u32 lbl_8053A64C;             // __AR_FreeBlocks
+extern u32* lbl_8053A650;            // __AR_BlockLength
+extern BOOL lbl_8053A654;            // __AR_init_flag
+extern void fn_80050124(void);       // __ARChecksize
+
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
 

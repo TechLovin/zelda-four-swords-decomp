@@ -77,6 +77,21 @@ extern const f32 lbl_8053FD5C; /* 1.0f */
 void fn_801F02BC(UnkActor_8021D7A8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
                  s32 arg7, s32 arg8);
 
+static inline bool isState9(UnkActor_8021D7A8* self) {
+    bool result = false;
+
+    switch (self->unk_0x248) {
+    case 9:
+        result = true;
+        break;
+    }
+    return result;
+}
+
+static inline s32 getFrame(UnkActor_8021D7A8* self) {
+    return self->unk_0x280;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -116,16 +131,14 @@ void fn_8021D7A8(UnkActor_8021D7A8* self) {
     if (self->unk_0x248 != 3 && self->unk_0x2B8 > lbl_8053FD58) {
         UnkDrawParams params;
         s32 baseIndex;
-        u8 flag;
+        bool flag;
 
         UnkDrawParams_init(&params);
         params.mPaletteMap.unk_0x10.rgba.a = self->unk_0x2B8;
+        flag = false;
         switch (self->unk_0x248) {
         case 9:
-            flag = 1;
-            break;
-        default:
-            flag = 0;
+            flag = true;
             break;
         }
         params.unk_0x20 = flag;

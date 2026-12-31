@@ -3514,9 +3514,8 @@ extern "C" J3DIndTexCoordScale fn_800CB884(const J3DMaterialFactory* __restrict 
 }
 
 #pragma cplusplus on
-extern "C" J3DFog fn_800CB8C8(J3DMaterialFactory* factory, s32 idx) {
-    J3DFog fog;
-    fn_800E4910(&fog, &lbl_80463510);
+extern "C" J3DFogObj fn_800CB8C8(J3DMaterialFactory* factory, s32 idx) {
+    J3DFogObj fog;
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mFogIdx != 0xFFFF) {

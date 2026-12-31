@@ -3417,6 +3417,27 @@ extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx)
         fn_800C8290(self, buffer, idx, self->mWeightList);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C8290(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx, f32* weightList) {
+    if ((self->mFlags & 2) && buffer->mVtxData->mVtxPosType == 4 /* GX_F32 */) {
+        J3DCluster* cluster = J3DDeformData_getClusterPointer(self->mDeformData, idx);
+        u16 keyIdx = 0;
+
+        for (u16 i = 0; i < idx; i++) {
+            keyIdx += J3DDeformData_getClusterPointer(self->mDeformData, i)->mKeyNum + 1;
+        }
+
+        J3DClusterKey* key = J3DDeformData_getClusterKeyPointer(self->mDeformData, keyIdx);
+        fn_800C845C(self, cluster->mKeyNum, weightList);
+        fn_800C7BB4(self, buffer, cluster, key, weightList);
+        if ((self->mFlags & 1) && cluster->mFlags != 0 && buffer->mVtxData->mVtxNrmType == 4 /* GX_F32 */) {
+            fn_800C7E20(self, buffer, cluster, key, weightList);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800C845C(J3DDeformer* self, int keyNum, f32* weightList) {

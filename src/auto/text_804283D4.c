@@ -119,52 +119,53 @@ typedef struct DVDFileInfo {
     /* 0x38 */ void* callback;
 } DVDFileInfo; // size 0x3C
 
-typedef struct THPPlayer {
-    /* 0x00 */ DVDFileInfo mFileInfo;
-    /* 0x3C */ u8 unk_0x3C[0x14];
-    /* 0x50 */ u32 mNumFrames;
-    /* 0x54 */ u8 unk_0x54[0x10];
-    /* 0x64 */ s32 mMovieDataOffset;
-    /* 0x68 */ u8 unk_0x68[0x4];
-    /* 0x6C */ THPFrameCompInfo mCompInfo;
-    /* 0x80 */ THPVideoInfo mVideoInfo;
-    /* 0x8C */ THPAudioInfo mAudioInfo;
-    /* 0x9C */ void* mThpWork;
-    /* 0xA0 */ u8 mOpen;
-    /* 0xA1 */ u8 mState;
-    /* 0xA2 */ u8 mInternalState;
-    /* 0xA3 */ u8 mPlayFlag;
-    /* 0xA4 */ u8 mAudioExist;
-    /* 0xA5 */ u8 unk_0xA5[0x3];
-    /* 0xA8 */ s32 mDvdError;
-    /* 0xAC */ u8 unk_0xAC[0x4];
-    /* 0xB0 */ u8 mOnMemory;
-    /* 0xB1 */ u8 unk_0xB1[0x3];
-    /* 0xB4 */ u8* mMovieData;
-    /* 0xB8 */ s32 mInitOffset;
-    /* 0xBC */ s32 mInitReadSize;
-    /* 0xC0 */ s32 mInitReadFrame;
-    /* 0xC4 */ u8 unk_0xC4[0x4];
-    /* 0xC8 */ s64 mRetraceCount;
-    /* 0xD0 */ s32 mPrevCount;
-    /* 0xD4 */ s32 mCurCount;
-    /* 0xD8 */ s32 mVideoDecodeCount;
-    /* 0xDC */ f32 mCurVolume;
-    /* 0xE0 */ f32 mTargetVolume;
-    /* 0xE4 */ f32 mDeltaVolume;
-    /* 0xE8 */ s32 mRampCount;
-    /* 0xEC */ s32 mCurAudioTrack;
-    /* 0xF0 */ s32 mCurVideoNumber;
-    /* 0xF4 */ s32 mCurAudioNumber;
-    /* 0xF8 */ struct THPTextureSet* mDispTextureSet;
-} THPPlayer; // the original is larger
-
 typedef struct THPTextureSet {
     /* 0x0 */ u8* mYTexture;
     /* 0x4 */ u8* mUTexture;
     /* 0x8 */ u8* mVTexture;
     /* 0xC */ s32 mFrameNumber;
 } THPTextureSet; // size 0x10
+
+typedef struct THPPlayer {
+    /* 0x000 */ DVDFileInfo mFileInfo;
+    /* 0x03C */ u8 unk_0x3C[0x14];
+    /* 0x050 */ u32 mNumFrames;
+    /* 0x054 */ u8 unk_0x54[0x10];
+    /* 0x064 */ s32 mMovieDataOffset;
+    /* 0x068 */ u8 unk_0x68[0x4];
+    /* 0x06C */ THPFrameCompInfo mCompInfo;
+    /* 0x080 */ THPVideoInfo mVideoInfo;
+    /* 0x08C */ THPAudioInfo mAudioInfo;
+    /* 0x09C */ void* mThpWork;
+    /* 0x0A0 */ u8 mOpen;
+    /* 0x0A1 */ u8 mState;
+    /* 0x0A2 */ u8 mInternalState;
+    /* 0x0A3 */ u8 mPlayFlag;
+    /* 0x0A4 */ u8 mAudioExist;
+    /* 0x0A8 */ s32 mDvdError;
+    /* 0x0AC */ s32 mVideoError;
+    /* 0x0B0 */ u8 mOnMemory;
+    /* 0x0B4 */ u8* mMovieData;
+    /* 0x0B8 */ s32 mInitOffset;
+    /* 0x0BC */ s32 mInitReadSize;
+    /* 0x0C0 */ s32 mInitReadFrame;
+    /* 0x0C8 */ s64 mRetraceCount;
+    /* 0x0D0 */ s32 mPrevCount;
+    /* 0x0D4 */ s32 mCurCount;
+    /* 0x0D8 */ s32 mVideoDecodeCount;
+    /* 0x0DC */ f32 mCurVolume;
+    /* 0x0E0 */ f32 mTargetVolume;
+    /* 0x0E4 */ f32 mDeltaVolume;
+    /* 0x0E8 */ s32 mRampCount;
+    /* 0x0EC */ s32 mCurAudioTrack;
+    /* 0x0F0 */ s32 mCurVideoNumber;
+    /* 0x0F4 */ s32 mCurAudioNumber;
+    /* 0x0F8 */ THPTextureSet* mDispTextureSet;
+    /* 0x0FC */ THPAudioBuffer* mPlayAudioBuffer;
+    /* 0x100 */ THPReadBuffer mReadBuffer[10];
+    /* 0x178 */ THPTextureSet mTextureSet[3];
+    /* 0x1A8 */ THPAudioBuffer mAudioBuffer[3];
+} THPPlayer; // size 0x1D0
 
 typedef struct GXRenderModeObj {
     /* 0x00 */ s32 viTVmode;

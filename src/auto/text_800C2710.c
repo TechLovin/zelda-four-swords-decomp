@@ -3220,6 +3220,7 @@ void fn_8003F648(void); /* PPCSync */
 void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */
 void fn_800C7978(J3DDeformData* self, J3DVertexBuffer* buffer);
 void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx); /* J3DDeformer::deform */
+void fn_800C8290(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx, f32* weightList); /* J3DDeformer::deform */
 void fn_800C7954(J3DDeformData* self, J3DModel* model) {
     fn_800C7978(self, &model->mVertexBuffer);
 }

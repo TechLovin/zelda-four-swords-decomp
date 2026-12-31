@@ -4271,6 +4271,10 @@ s32 fn_800DEF3C(void) {
     return 0x54474234;
 }
 
+u16 fn_800DEF48(JASTrack* track, u32 index) {
+    return fn_800E49BC(&track->mPort, index);
+}
+
 u16 fn_800DEF6C(JASTrack* track, u32 index) {
     return fn_800E49BC(&track->mPort, index);
 }

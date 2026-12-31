@@ -3023,6 +3023,17 @@ extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index) {
     return true;
 }
 
+extern "C" bool fn_800B2AE0(J2DPictureEx* self) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    if (self->mMaterial->mTevBlock == 0) {
+        return false;
+    }
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    return self->remove(texGenNum - 1);
+}
+
 extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
     for (u8 i = 0; i < stageNum; i++) {
         if (i < 4) {

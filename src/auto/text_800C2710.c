@@ -595,11 +595,7 @@ typedef struct J3DAnmColorFullData {
 } J3DAnmColorFullData;
 
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
-#pragma cplusplus on
 typedef struct J3DAnmColor {
-    inline J3DAnmColor();
-    inline J3DAnmColor* construct();
-
     /* 0x00 */ J3DAnmBase base;
     /* 0x0C */ u16 unk_0x0C;
     /* 0x0E */ u16 unk_0x0E;
@@ -609,7 +605,6 @@ typedef struct J3DAnmColor {
     /* 0x18 */ u16* mUpdateMaterialID;
     /* 0x1C */ JUTNameTab mUpdateMaterialName;
 } J3DAnmColor; /* size = 0x2C */
-#pragma cplusplus reset
 
 /* fn_800C6ADC returns its kind, 5 */
 typedef struct J3DAnmTevRegKey {
@@ -1190,9 +1185,10 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
 }
 
 #pragma cplusplus on
-extern "C" J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
-    ((J3DAnmColor*)self)->construct();
-    self->base.vtable = lbl_8049A91C;
+J3DAnmColorFull* fn_800C5A2C(J3DAnmColorFull* self) {
+    J3DAnmColor* color = J3DAnmColor_ct((J3DAnmColor*)self);
+
+    color->base.vtable = lbl_8049A91C;
     self->mColorR = 0;
     self->mColorG = 0;
     self->mColorB = 0;

@@ -5780,26 +5780,31 @@ void TRKDestructEvent(TRKEvent* event) {
     fn_800616F4(event->msgBufID);
 }
 
+void fn_80060CA4(TRKEvent* event, s32 eventType) {
+    event->eventType = eventType;
+    event->eventID = 0;
+    event->msgBufID = -1;
+}
+
 s32 fn_80060CBC(TRKEvent* event) {
-    s32 ret;
     s32 nextEventID;
-    TRKEventQueue* queue = &lbl_804B6698;
+    s32 ret;
 
     ret = 0;
-    fn_80063508(queue);
-    if (queue->count == 2) {
+    fn_80063508(&lbl_804B6698);
+    if (lbl_804B6698.count == 2) {
         ret = 0x100;
     } else {
-        nextEventID = (queue->first + queue->count) % 2;
-        fn_80003488(&queue->events[nextEventID], event, sizeof(TRKEvent));
-        queue->events[nextEventID].eventID = queue->eventID;
-        queue->eventID++;
-        if (queue->eventID < 0x100) {
-            queue->eventID = 0x100;
+        nextEventID = (lbl_804B6698.first + lbl_804B6698.count) % 2;
+        fn_80003488(&lbl_804B6698.events[nextEventID], event, sizeof(TRKEvent));
+        lbl_804B6698.events[nextEventID].eventID = lbl_804B6698.eventID;
+        lbl_804B6698.eventID++;
+        if (lbl_804B6698.eventID < 0x100) {
+            lbl_804B6698.eventID = 0x100;
         }
-        queue->count++;
+        lbl_804B6698.count++;
     }
-    fn_80063500(queue);
+    fn_80063500(&lbl_804B6698);
     return ret;
 }
 

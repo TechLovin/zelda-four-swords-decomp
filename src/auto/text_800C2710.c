@@ -975,6 +975,10 @@ void fn_800DDAE4(J3DPEBlockFogOff* block, const u8* zCompLoc) {
     block->mZCompLoc = *zCompLoc;
 }
 
+void fn_800DDAF8(void *arg0, s8 arg1) {
+    M2C_FIELD(arg0, s8 *, 0xF) = arg1;
+}
+
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {
     block->mTexNo[idx] = texNo;
 }

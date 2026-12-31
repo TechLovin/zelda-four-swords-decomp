@@ -81,3 +81,19 @@ u8 fn_802573E0(UnkPlayer* player, const Rect* rect, s32 arg2, Vec2f* outPos) {
     }
     return 0;
 }
+
+u8 fn_802574CC(UnkPlayer* player, const Rect* rect, s32 arg2, Vec2f* outPos) {
+    if (player->unk_0xB18 < 0) {
+        return 0;
+    }
+    if (player->unk_0xB58 != arg2) {
+        return 0;
+    }
+    if (Rect_Intersects(&player->unk_0x540, rect)) {
+        outPos->x = lbl_805400C0 * (player->unk_0x540.left - player->unk_0x540.right) + player->unk_0x540.right;
+        outPos->y = lbl_805400C0 * (player->unk_0x540.top - player->unk_0x540.bottom) + player->unk_0x540.bottom;
+        return 1;
+    }
+    return 0;
+}
+

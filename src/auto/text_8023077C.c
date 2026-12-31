@@ -36,3 +36,24 @@ static inline u8 isPlayerActive(s32 index) {
 u8 fn_8024E060(UnkPlayer* player);
 u8 fn_8024DCD0(UnkPlayer* player);
 void fn_8037AE00(void* self);
+
+u8 fn_8023077C(void) {
+    s32 i;
+    s32 j;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && !fn_8024E060(lbl_8053AC90->unk_0x4[i])) {
+            return 0;
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        if (isPlayerActive(j) && !fn_8024DCD0(lbl_8053AC90->unk_0x4[j])) {
+            return 0;
+        }
+    }
+    fn_8037AE00(lbl_8053AD70);
+    return 1;
+}

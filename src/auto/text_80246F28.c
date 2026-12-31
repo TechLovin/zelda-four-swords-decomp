@@ -18,7 +18,7 @@ typedef struct UnkPlayer {
     u8 unk_0xCEE;
     u8 unk_0xCEF[0xD60 - 0xCEF];
     s32 unk_0xD60; /* index of the player this one follows, or negative */
-    u8 unk_0xD64[0x120C - 0xD64 - 0x22];
+    u8 unk_0xD64[0x11EA - 0xD64];
     u8 unk_0x11EA;
     u8 unk_0x11EB;
     s32 unk_0x11EC; /* controller index */

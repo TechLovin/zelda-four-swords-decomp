@@ -391,7 +391,8 @@ typedef struct JPAEmitterWorkData {
     /* 0x038 */ f32 mVolumeMinRad;
     /* 0x03C */ f32 mVolumeSweep;
     /* 0x040 */ s32 mCreateNumber;
-    /* 0x044 */ u8 unk_0x44[0x34];
+    /* 0x044 */ s32 mVolumeEmitIdx;
+    /* 0x048 */ u8 unk_0x48[0x30];
     /* 0x078 */ Mtx mGlobalSR;
     /* 0x0A8 */ Mtx mGlobalRot;
     /* 0x0D8 */ u8 unk_0xD8[0x30];
@@ -877,13 +878,12 @@ void fn_800E6730(JPAEmitterWorkData* work) {
     fn_8005EBC4(2, env);
 }
 
-void fn_800E67B4(JPAEmitterWorkData* work) {
+#pragma cplusplus on
+extern "C" void fn_800E67B4(JPAEmitterWorkData* work) {
     JPABaseEmitter* emitter = work->mEmitter;
-    GXColor env;
-    GXColor prm;
+    GXColor prm = emitter->mPrmClr;
+    GXColor env = emitter->mEnvClr;
 
-    prm = emitter->mPrmClr;
-    env = emitter->mEnvClr;
     prm.r = COLOR_MULTI(prm.r, emitter->mGlobalPrmClr.r);
     prm.g = COLOR_MULTI(prm.g, emitter->mGlobalPrmClr.g);
     prm.b = COLOR_MULTI(prm.b, emitter->mGlobalPrmClr.b);
@@ -894,7 +894,7 @@ void fn_800E67B4(JPAEmitterWorkData* work) {
     fn_8005EBC4(1, prm);
     fn_8005EBC4(2, env);
 }
-
+#pragma cplusplus reset
 void fn_800E68CC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseEmitter* emitter = work->mEmitter;
     GXColor prm = emitter->mPrmClr;
@@ -980,13 +980,12 @@ void fn_800E6DC8(JPAEmitterWorkData* work) {
 
 void fn_800E6E08(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
-    u8 random = ptcl->mAnmRandom;
+    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, ptcl->mAnmRandom);
     s32 maxFrm = JPABaseShape_getClrAnmMaxFrm(shape);
-    s32 frame = ptcl->mAge + JPABaseShape_getClrLoopOffset(shape, random);
-    s32 div = frame / maxFrm;
+    s32 odd = (frame / maxFrm) & 1;
     s32 mod = frame % maxFrm;
 
-    work->mClrKeyFrame = mod + (div & 1) * (maxFrm - mod * 2);
+    work->mClrKeyFrame = mod + odd * (maxFrm - mod * 2);
 }
 
 void fn_800E6E54(JPAEmitterWorkData* work) {
@@ -1430,22 +1429,27 @@ void fn_800E9F24(void) {
 void* fn_80083868(u32 size, int alignment, struct JKRHeap* heap);
 void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 maxFrm, struct JKRHeap* heap) {
     GXColor* colors = (GXColor*)fn_80083868((maxFrm + 1) * sizeof(GXColor), 4, heap);
-    f32 r = keys[0].mColor.r;
-    f32 g = keys[0].mColor.g;
-    f32 b = keys[0].mColor.b;
-    f32 a = keys[0].mColor.a;
     f32 rStep, gStep, bStep, aStep;
+    f32 r, g, b, a;
     s32 key = 0;
     s16 i;
 
     rStep = gStep = bStep = aStep = 0.0f;
+    r = keys[0].mColor.r;
+    g = keys[0].mColor.g;
+    b = keys[0].mColor.b;
+    a = keys[0].mColor.a;
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
-            r = colors[i].r = keys[key].mColor.r;
-            g = colors[i].g = keys[key].mColor.g;
-            b = colors[i].b = keys[key].mColor.b;
-            a = colors[i].a = keys[key].mColor.a;
+            r = keys[key].mColor.r;
+            g = keys[key].mColor.g;
+            b = keys[key].mColor.b;
+            a = keys[key].mColor.a;
+            colors[i].r = keys[key].mColor.r;
+            colors[i].g = keys[key].mColor.g;
+            colors[i].b = keys[key].mColor.b;
+            colors[i].a = keys[key].mColor.a;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);
@@ -1540,6 +1544,18 @@ void fn_800EA928(JPAEmitterWorkData* work) {
                work->mVolumeSize * JPABaseEmitter_getRandomZH(work->mEmitter));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
     TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
+}
+
+void fn_800EAE20(JPAEmitterWorkData* work) {
+    s16 theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
+    s16 phi = JPABaseEmitter_getRandomSS(work->mEmitter);
+    f32 rad = work->mVolumeSize * work->mVolumeMinRad;
+
+    TVec3f_set(&work->mVelAxis, rad * JMASSin(theta) * JMASCos(phi), rad * JMASSin(phi),
+               rad * JMASCos(theta) * JMASCos(phi));
+    TVec3f_set(&work->mVolumePos, work->mVelAxis.x + work->mVolumeSize * JMASSin(theta), work->mVelAxis.y,
+               work->mVelAxis.z + work->mVolumeSize * JMASCos(theta));
+    TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
 }
 
 JPADynamicsBlock* fn_800EAF38(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {

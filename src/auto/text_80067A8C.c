@@ -350,6 +350,13 @@ typedef struct FILE {
 
 void __prep_buffer(FILE* file);
 
+extern FILE __files[]; /* stdin, stdout, stderr, ... */
+#define stdout (&__files[1])
+
+u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file);
+int fwide(FILE* file, int mode);
+void* __FileWrite(void* file, const char* buffer, u32 count);
+
 extern u8 lbl_80497DF0[]; /* __lower_map */
 
 /* GBA (Dolphin SDK; names after the SDK's) */

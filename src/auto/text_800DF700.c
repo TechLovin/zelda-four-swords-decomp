@@ -532,7 +532,7 @@ static inline f32 (*J3DSys_getModelDrawMtx(J3DSys* self, u16 index))[4] {
     return self->mModelDrawMtx[index];
 }
 
-static inline f32 (*J3DModelData_getInvJointMtx(J3DModelData* self, u16 index))[4] {
+static inline f32 (*J3DModelData_getInvJointMtx(J3DModelData* self, s32 index))[4] {
     return self->mJointTree.mInvJointMtx[index];
 }
 
@@ -1002,21 +1002,21 @@ extern "C" void fn_800E1A7C(const J3DShapeMtxConcatView* self, s32 slot, u16 ind
 extern "C" void fn_800E1D34(const J3DShapeMtxConcatView* self, s32 slot, u16 index) {
     f32 mtx[3][4];
 
-    fn_800468F8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, lbl_80536C50.mModelDrawMtx[index], mtx);
-    fn_800468F8(mtx, lbl_80536C50.mModel->mModelData->mJointTree.mInvJointMtx[index], mtx);
+    fn_800468F8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, J3DSys_getModelDrawMtx(&lbl_80536C50, index), mtx);
+    fn_800468F8(mtx, J3DModelData_getInvJointMtx(lbl_80536C50.mModel->mModelData, index), mtx);
     if (lbl_8053AA20 != NULL) {
         fn_800E149C(mtx);
     }
     fn_800D3168(mtx, slot * 3);
     self->loadNrmMtx(slot, index, mtx);
 }
-
 #pragma cplusplus on
 extern "C" void fn_800E1E08(const J3DShapeMtx* self) {
+    u16 index = self->mUseMtxIndex;
     J3DShapeMtxLoadFunc func = lbl_8049BAF0[lbl_8053AA08];
-    (self->*func)(0, self->mUseMtxIndex);
+    (self->*func)(0, index);
 }
-
+#pragma cplusplus reset
 void fn_800E1E64(J3DShapeMtx* self, const Vec* scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]) {
     Mtx33_copy(nrmMtx[self->mUseMtxIndex], bumpMtx[self->mUseMtxIndex]);
     fn_800BBF48(bumpMtx[self->mUseMtxIndex], scale);

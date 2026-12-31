@@ -28,6 +28,13 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x131DE */ u8 unk_0x131DE;
     /* 0x131DF */ u8 pad_0x131DF[0x10];
     /* 0x131EF */ u8 unk_0x131EF;
+    /* 0x131F0 */ u8 pad_0x131F0[0x5C];
+    /* 0x1324C */ f32 unk_0x1324C[4];
+    /* 0x1325C */ f32 unk_0x1325C[4];
+    /* 0x1326C */ f32 unk_0x1326C[4];
+    /* 0x1327C */ u8 unk_0x1327C[4];
+    /* 0x13280 */ u8 pad_0x13280[0xC];
+    /* 0x1328C */ s32 unk_0x1328C;
 } UnkStruct_8053AAF8_04_0C; /* the rest isn't known yet */
 
 typedef struct UnkStruct_8053AAF8_04 {

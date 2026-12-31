@@ -109,3 +109,7 @@ void fn_80078AA8(void) {
 
 }
 
+void fn_8007903C(void) {
+
+}
+

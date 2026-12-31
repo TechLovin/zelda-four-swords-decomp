@@ -77,9 +77,6 @@ extern s8 lbl_8053A2B3;
 extern s8 lbl_8053A2B4;
 
 void fn_804188EC(void) {
-    lbl_804B1354[0] = lbl_804B1330[0];
-    lbl_804B1354[1] = lbl_804B1330[1];
-    lbl_804B1354[2] = lbl_804B1330[2];
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);
         __register_global_object(&lbl_804B21AC, fn_80021D0C, &lbl_8052A240);

@@ -16,3 +16,11 @@ void fn_8005FDF4(const Mtx mtx, u32 id);            /* GXLoadPosMtxImm */
 void fn_8005FE44(const Mtx mtx, u32 id);            /* GXLoadNrmMtxImm */
 void fn_8005FE94(u32 id);                           /* GXSetCurrentMtx */
 
+void fn_8030DD20(UnkStruct_8030DD20* self, const Mtx mtx) {
+    Mtx drawMtx;
+
+    fn_800468F8(self->unk_0x74, mtx, drawMtx);
+    fn_8005FE94(0x1B); /* GX_PNMTX9 */
+    fn_8005FDF4(drawMtx, 0x1B);
+    fn_8005FE44(drawMtx, 0x1B);
+}

@@ -5636,9 +5636,47 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
     fn_80046228(&lbl_8053A6F4);
 }
 
+void fn_8005C46C(s32 mode) {
+    switch (mode) {
+        case 1:
+            mode = 2;
+            break;
+        case 2:
+            mode = 1;
+            break;
+    }
+
+    SET_REG_FIELD(__GXData->genMode, 2, 14, mode);
+    __GXData->dirtyState |= 4;
+}
+
+void fn_8005C600(u16 width, u16 height) {
+    u16 stride = (s32)width * 2;
+
+    __GXData->cpDispStride = 0;
+    SET_REG_FIELD(__GXData->cpDispStride, 10, 0, stride >> 5);
+    SET_REG_FIELD(__GXData->cpDispStride, 8, 24, 0x4D);
+}
+
 void fn_8005C764(s32 mode) {
     SET_REG_FIELD(__GXData->cpDisp, 2, 12, mode);
     SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
+}
+
+void fn_8005C788(s32 clamp) {
+    u8 clampTop = (clamp & 1) == 1;
+    u8 clampBottom = (clamp & 2) == 2;
+
+    SET_REG_FIELD(__GXData->cpDisp, 1, 0, clampTop);
+    SET_REG_FIELD(__GXData->cpDisp, 1, 1, clampBottom);
+    SET_REG_FIELD(__GXData->cpTex, 1, 0, clampTop);
+    SET_REG_FIELD(__GXData->cpTex, 1, 1, clampBottom);
+}
+
+u16 fn_8005C7E0(u16 efbHeight, f32 yScale) {
+    u32 scale = fn_80067334(256.0f / yScale) & 0x1FF;
+
+    return __GXGetNumXfbLines(efbHeight, scale);
 }
 
 u32 fn_8005CAA8(f32 vscale) {

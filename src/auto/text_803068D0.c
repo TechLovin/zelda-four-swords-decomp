@@ -42,10 +42,37 @@ static inline s32 getSpriteCount(const UnkPacket_802F53F4* packet) {
 }
 
 static inline s32 getTile(const UnkSprite* sprite) {
-    return sprite->mTileLow | (sprite->mTileHigh << 8);
+    return (sprite->mTileHigh << 8) | sprite->mTileLow;
 }
 
 static inline void setX(UnkSprite* sprite, s32 x) {
     sprite->mXHigh = x >> 8;
     sprite->mXLow = x;
+}
+
+void fn_803068D0(UnkPacket_802F53F4* packet) {
+    if (packet->mState != 0) {
+        s32 buffer = packet->mBuffer;
+        UnkSprite(*buffers)[SPRITE_COUNT] = lbl_80506F88[fn_8022F340(packet->mPlayer)];
+        UnkSprite* sprites = buffers[buffer];
+        const UnkSprite* src = packet->mSprites;
+        s32 sizeType = packet->mSizeType;
+        s32 i;
+
+        for (i = 0; i < lbl_80541618[sizeType] - 7; i++) {
+            sprites[i] = src[i];
+        }
+        for (; i < SPRITE_COUNT; i++) {
+            setX(&sprites[i], SPRITE_X_HIDDEN);
+        }
+
+        sprites = buffers[buffer ^ 1];
+        for (i = 0; i < SPRITE_COUNT; i++) {
+            UnkSprite* sprite = &sprites[i];
+
+            if (sprite->mKind == 2 && getTile(sprite) < 0x45) {
+                setX(sprite, SPRITE_X_HIDDEN);
+            }
+        }
+    }
 }

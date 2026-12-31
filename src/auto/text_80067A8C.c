@@ -1,5 +1,35 @@
 /* Functions from 0x80067A8C to 0x80079E64, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
+
+/* printf family (MSL) */
+typedef struct __OutStrCtrl {
+    /* 0x0 */ char* CharStr;
+    /* 0x4 */ u32 MaxCharCount;
+    /* 0x8 */ u32 CharsWritten;
+} __OutStrCtrl;
+
+void* fn_8006B6D4(void* ctrl, const char* buffer, u32 count); /* __StringWrite */
+int __pformatter(void* (*writeProc)(void*, const char*, u32), void* writeArg, const char* format, va_list args);
+
+/* vsnprintf */
+static inline int __vsnprintf(char* str, u32 size, const char* format, va_list args) {
+    int end;
+    __OutStrCtrl osc;
+
+    osc.CharStr = str;
+    osc.MaxCharCount = size;
+    osc.CharsWritten = 0;
+    end = __pformatter(fn_8006B6D4, &osc, format, args);
+    if (str != NULL) {
+        str[((u32)end < size) ? end : size - 1] = '\0';
+    }
+    return end;
+}
+
+extern void (*__stdio_exit)(void);
+void __close_all(void);
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;

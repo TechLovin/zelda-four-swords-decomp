@@ -205,6 +205,33 @@ extern "C" bool fn_80086F58(JSUPtrList* self, JSUPtrLink* link) {
     }
     return result;
 }
+
+#pragma cplusplus reset
+
+/* JSUMemoryInputStream::seekPos */
+s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
+    s32 oldPosition = self->mPosition;
+
+    switch (whence) {
+        case JSUStreamSeekFrom_SET:
+            self->mPosition = offset;
+            break;
+        case JSUStreamSeekFrom_END:
+            self->mPosition = self->mLength - offset;
+            break;
+        case JSUStreamSeekFrom_CUR:
+            self->mPosition = oldPosition + offset;
+            break;
+    }
+    if (self->mPosition < 0) {
+        self->mPosition = 0;
+    }
+    if (self->mPosition > self->mLength) {
+        self->mPosition = self->mLength;
+    }
+    return self->mPosition - oldPosition;
+}
+
 #pragma cplusplus reset
 void fn_80087ABC(void) {
 

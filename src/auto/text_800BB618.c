@@ -250,6 +250,15 @@ void fn_800BB6E0(J3DVertexBuffer* self) {
     self->mCurrentVtxCol = self->mVtxColArray[0];
 }
 
+J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size) {
     self->mMaxSize = (size + 0x1F) & ~0x1F;
     self->mpDisplayList[0] = displayList;

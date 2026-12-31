@@ -2212,6 +2212,47 @@ extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {
     return lbl_8053A900;
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void* fn_8008A100(JUTException* self) {
+    OSMessage message;
+
+    PPCMtmsr(PPCMfmsr() & ~0x900); /* MSR_FE0 | MSR_FE1 */
+    fn_80042EBC(&lbl_80499390, lbl_80539D90, 1);
+    while (true) {
+        fn_80042FE4(&lbl_80499390, &message, OS_MESSAGE_BLOCK);
+        fn_8004BA50(NULL);
+        fn_8004BA94(NULL);
+
+        JUTExceptionCallbackObject* object = (JUTExceptionCallbackObject*)message;
+        JUTErrorHandler handler = object->mErrorHandler;
+        u16 error = object->mError;
+        OSContext* context = object->mContext;
+        u32 dsisr = object->mDsisr;
+        u32 dar = object->mDar;
+
+        if (error < 17) {
+            self->mStackPointer = (u32*)context->gpr[1];
+        }
+        self->mFrameMemory = (JUTExternalFB*)fn_8004D0BC();
+        if (self->mFrameMemory == NULL) {
+            fn_8008C390(lbl_8053A900);
+        }
+        fn_80089C70(lbl_8053A900->mDirectPrint, self->mFrameMemory, lbl_8053A900->mDirectPrint->mFbWidth,
+                    lbl_8053A900->mDirectPrint->mFbHeight);
+        if (handler != NULL) {
+            handler(error, context, dsisr, dar);
+        }
+        OSDisableInterrupts();
+        self->mFrameMemory = (JUTExternalFB*)fn_8004D0BC();
+        fn_80089C70(lbl_8053A900->mDirectPrint, self->mFrameMemory, lbl_8053A900->mDirectPrint->mFbWidth,
+                    lbl_8053A900->mDirectPrint->mFbHeight);
+        fn_8008BE24(lbl_8053A900, error, context, dsisr, dar);
+    }
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern OSMessageQueue lbl_80499390;             /* JUTException::sMessageQueue */

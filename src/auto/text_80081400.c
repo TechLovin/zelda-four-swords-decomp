@@ -40,6 +40,12 @@ public:
 extern StreamBufferVtbl lbl_80498E38;
 extern StreamBufferVtbl lbl_80498E48;
 
+#pragma cplusplus on
+struct JKRHeap {
+    /* 0x08 */ virtual ~JKRHeap();
+};
+#pragma cplusplus reset
+
 typedef struct JKRHeap JKRHeap;
 typedef struct JKRHeapTree JKRHeapTree;
 
@@ -222,6 +228,8 @@ void* fn_80082F44(StreamBuffer* self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
+    s32 last;
+
     self->vtbl = &lbl_80498E38;
     self->unk_0x10 = 0;
     self->unk_0x11 = 0;
@@ -229,7 +237,8 @@ extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, 
     self->unk_0x14 = arg1;
     self->unk_0x10 = size > 0;
     self->mStart = start;
-    self->mEnd = self->mStart + size - 1;
+    last = size - 1;
+    self->mEnd = start + last;
     self->mCurrent = self->mStart;
     ((StreamBufferBase*)self)->init();
     return self;

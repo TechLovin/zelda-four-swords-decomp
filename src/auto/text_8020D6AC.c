@@ -47,6 +47,23 @@ void* fn_801F666C(void* manager, s32 id);
 }
 
 // excludeIds is a list ending with 'NULL'
+static inline void checkExcludeIds(s32 id, const u32* excludeIds, bool& result) {
+    if (excludeIds != NULL) {
+        UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+
+        if (actor == NULL) {
+            result = false;
+        } else {
+            for (const u32* excludeId = excludeIds; *excludeId != 'NULL'; excludeId++) {
+                if (*excludeId == actor->unk_0x1A0) {
+                    result = false;
+                    break;
+                }
+            }
+        }
+    }
+}
+
 static inline bool isActorAllowed(s32 id, const u32* excludeIds) {
     bool result = true;
 
@@ -74,26 +91,15 @@ extern "C" bool fn_8020D6AC(UnkBoxList* self, s32 layer, const Vec3f* pos, s32 e
 
     for (s32 i = 0, count = self->getCount(); i < count; i++) {
         const UnkBoxEntry& entry = self->get(i);
-        s32 id;
 
-        if (entry.mLayer == layer && (id = entry.mActorId) != excludeActorId && entry.mBox.isInside(*pos)) {
-            result = true;
-            if (excludeIds != NULL) {
-                UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+        if (entry.mLayer == layer) {
+            s32 id = entry.mActorId;
 
-                if (actor == NULL) {
-                    result = false;
-                } else {
-                    for (const u32* excludeId = excludeIds; *excludeId != 'NULL'; excludeId++) {
-                        if (*excludeId == actor->unk_0x1A0) {
-                            result = false;
-                            break;
-                        }
-                    }
+            if (id != excludeActorId && entry.mBox.isInside(*pos)) {
+                result = isActorAllowed(id, excludeIds);
+                if (result) {
+                    break;
                 }
-            }
-            if (result) {
-                break;
             }
         }
     }

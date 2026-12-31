@@ -132,8 +132,12 @@ static DestructorChain lbl_804B2970;
 
 #pragma cplusplus on
 extern "C" void fn_80039578(void) {
-    __register_global_object(lbl_8052E330.__ct(), (void*)fn_8003975C, &lbl_804B2940);
-    __register_global_object(lbl_8052E77C.__ct(), (void*)fn_80039704, &lbl_804B294C);
+    JASDefaultBankTable* bankTable = &lbl_8052E330;
+
+    bankTable->__ct();
+    __register_global_object(bankTable, (void*)fn_8003975C, &lbl_804B2940);
+    lbl_8052E77C.__ct();
+    __register_global_object(&lbl_8052E77C, (void*)fn_80039704, &lbl_804B294C);
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);
         __register_global_object(&lbl_804B21AC, (void*)fn_80021D0C, &lbl_804B2958);

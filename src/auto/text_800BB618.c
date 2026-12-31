@@ -406,7 +406,7 @@ static inline f32 square(f32 x) {
 /* JMAFastSqrt */
 static inline f32 fastSqrt(f32 x) {
     if (x > lbl_8053BB80) {
-        return __frsqrte(x) * x;
+        return __frsqrtes(x) * x;
     }
     return x;
 }
@@ -608,8 +608,8 @@ void fn_800BB7E8(f32 (*mtx)[4]) {
 extern const Vec3f lbl_80463444;
 void fn_8004704C(const Vec3f* src, Vec3f* unit); /* PSVECNormalize */
 void fn_800BB8D8(f32 (*mtx)[4]) {
-    f32 x = square(mtx[0][0]) + square(mtx[1][0]) + square(mtx[2][0]);
-    f32 z = square(mtx[0][2]) + square(mtx[1][2]) + square(mtx[2][2]);
+    f32 x = mtx[0][0] * mtx[0][0] + mtx[1][0] * mtx[1][0] + mtx[2][0] * mtx[2][0];
+    f32 z = mtx[0][2] * mtx[0][2] + mtx[1][2] * mtx[1][2] + mtx[2][2] * mtx[2][2];
     Vec3f axis;
 
     if (x > lbl_8053BB80) {
@@ -1153,6 +1153,20 @@ extern "C" void fn_800BD684(const J3DShape* self) {
     lbl_8053A9D8 = 0;
     fn_800BD36C(self);
     self->drawFast();
+}
+
+extern "C" void fn_800BD73C(const J3DShape* self) {
+    lbl_8053A9D8 = 0;
+    fn_800BD36C(self);
+    J3DShape_setArrayAndBindPipeline(self);
+
+    u16 mtxGroupNum = self->mMtxGroupNum;
+    void** shapeDraw = self->mShapeDraw;
+    for (u16 i = 0; i < mtxGroupNum; i++) {
+        if (shapeDraw[i] != NULL) {
+            fn_800E3968(shapeDraw[i]);
+        }
+    }
 }
 
 #pragma cplusplus reset

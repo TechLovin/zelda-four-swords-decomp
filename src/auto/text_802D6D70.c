@@ -290,8 +290,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
-        obj->unk_0x174 = obj->unk_0x174 & ((1 << index) ^ 0xFFFFFFFFLL);
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (u32)(1 << index) ^ 0xFFFFFFFFLL;
     }
 }
 
@@ -588,6 +587,36 @@ BOOL fn_802DEBA0(void) {
         return TRUE;
     }
     return FALSE;
+}
+
+BOOL fn_802DEBF8(void) {
+    UnkStruct_8053AAF8_04_0C* obj;
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    if (obj->unk_0x04 == 8 && obj->unk_0x08 == 3) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void fn_802DEC40(s32 arg0, s32 arg1, u32 value) {
+    UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    s32 index = arg0 < 8 ? 0 : arg0 - 7;
+    s32 shift = 60 - arg1 * 4;
+
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[obj->unk_0x18][obj->unk_0x14][index] &= ~(0xFULL << shift);
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[obj->unk_0x18][obj->unk_0x14][index] |= (u64)value << shift;
+}
+
+u32 fn_802DED40(s32 arg0, s32 arg1) {
+    UnkStruct_8053AAF8_04_0C* obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    s32 index = arg0 < 8 ? 0 : arg0 - 7;
+    s32 shift = 60 - arg1 * 4;
+
+    return ((0xFULL << shift) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[obj->unk_0x18][obj->unk_0x14][index]) >> shift;
 }
 
 u8 fn_802DCE5C(UnkStruct_8053AAF8_04_0C* self, s32* direction);

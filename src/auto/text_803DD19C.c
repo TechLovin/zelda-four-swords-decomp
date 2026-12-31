@@ -4,3 +4,8 @@
 void fn_803DD19C(void) {
 
 }
+
+void fn_803DD1A0(void) {
+
+}
+

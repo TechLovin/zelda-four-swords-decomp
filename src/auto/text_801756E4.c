@@ -28,15 +28,21 @@ extern const char lbl_80466820[]; /* "enemy_both2_sob.bin" */
 void fn_801F02BC(UnkObject_801756E4* self, const char* arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6,
                  s32 arg7, s32 arg8);
 
-static inline f32 getPosX(UnkObject_801756E4* self) {
-    return self->unk_0x00C[0];
+static inline void addF32(f32* value, f32 amount) {
+    *value += amount;
+}
+
+static inline void subF32(f32* value, f32 amount) {
+    *value -= amount;
 }
 
 void fn_801756E4(UnkObject_801756E4* self) {
     s32 flag = 0;
-    f32 x = getPosX(self);
-    f32 y = self->unk_0x00C[1];
-    f32 z = self->unk_0x00C[2];
+    Vec3f pos;
+
+    pos.x = self->unk_0x00C[0];
+    pos.y = self->unk_0x00C[1];
+    pos.z = self->unk_0x00C[2];
 
     /* shake sideways */
     if (self->unk_0x248 > 30 && self->unk_0x248 < 130) {
@@ -50,7 +56,7 @@ void fn_801756E4(UnkObject_801756E4* self) {
         flag = 1;
     }
     fn_801F02BC(self, lbl_80466820, self->unk_0x258 + 0x158, lbl_8053DB54, lbl_8053DB54, 0, 7, flag, 0);
-    self->unk_0x00C[0] = x;
-    self->unk_0x00C[1] = y;
-    self->unk_0x00C[2] = z;
+    self->unk_0x00C[0] = pos.x;
+    self->unk_0x00C[1] = pos.y;
+    self->unk_0x00C[2] = pos.z;
 }

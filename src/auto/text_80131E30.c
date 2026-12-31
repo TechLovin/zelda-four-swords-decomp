@@ -17,3 +17,18 @@ typedef struct UnkActor_80131E30 {
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 
+UnkActor_80131E30* fn_80131E30(UnkActorList_80131E30* self, s32 index) {
+    UnkActor_80131E30* actor;
+
+    if (index < 0 || index >= self->mCount) {
+        return NULL;
+    }
+    actor = fn_801F666C(fn_801F856C(), self->mIds[index]);
+    if (actor == NULL) {
+        return NULL;
+    }
+    if (actor->mType != 'FAZR' && actor->mType != 'OPGL') {
+        return NULL;
+    }
+    return actor;
+}

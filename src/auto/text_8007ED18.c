@@ -122,6 +122,28 @@ void* fn_8007ED18(GlobalObject* object, s16 flag) {
     return object;
 }
 
+JKRADCommand* fn_8007EEAC(JKRDvdFile* file, u32 address, s32 expandSwitch, JKRADCommandCallback callback, u32 offset,
+                          u32 maxSize, u32* returnSize) {
+    JKRADCommand* command = (JKRADCommand*)fn_8008440C(sizeof(JKRADCommand), lbl_8053A8A8, -4);
+
+    if (command != NULL) {
+        command = fn_8007F404(command);
+    }
+    command->mDvdFile = file;
+    command->unk_0x2C = address;
+    command->mBlock = NULL;
+    command->mExpandSwitch = expandSwitch;
+    command->mCallback = callback;
+    command->mOffset = offset;
+    command->mMaxSize = maxSize;
+    command->mReturnSize = returnSize;
+    if (fn_8007EF58(command) == NULL) {
+        fn_8007F444(command, 1);
+        return NULL;
+    }
+    return command;
+}
+
 extern void* lbl_80499028[];
 extern void* lbl_80499090[];
 void* fn_80086A9C(void* self, s16 shouldDelete);

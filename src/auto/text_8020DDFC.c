@@ -65,3 +65,32 @@ static inline u8 isState3Or5Or6Or8(UnkActor* self) {
     }
     return result;
 }
+
+u8 fn_8020DDFC(UnkActor* self) {
+    u8 result = FALSE;
+    s32 i;
+
+    if (self->mRect.right - self->mRect.left > lbl_8053FA2C && self->mRect.bottom - self->mRect.top > lbl_8053FA2C) {
+        for (i = 0; i < 4; i++) {
+            Vec3f effectPos;
+            Vec2f hitPos;
+            s32 type;
+
+            if (i == fn_801F285C(self, &hitPos.x, &type, 1, i)) {
+                fn_8023B6CC(i);
+                if (fn_801EAC20(&self->unk_0x1DC, i)) {
+                    result = TRUE;
+                    Vec3f_set(&effectPos, hitPos.x, hitPos.y, lbl_8053FA2C);
+                    fn_801CB538(self->mLayer, &effectPos, 0, 0);
+                }
+            }
+        }
+        if (result) {
+            fn_801F0E34(self, 0x5007D, 0);
+            if (isState3Or5Or6Or8(self)) {
+                fn_8020ED5C(self, 4);
+            }
+        }
+    }
+    return result;
+}

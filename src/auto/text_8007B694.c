@@ -180,6 +180,15 @@ BOOL fn_8007D110(JKRArchive* self, void* resource) {
     return TRUE;
 }
 
+u32 fn_8007D14C(JKRArchive* self, void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == NULL) {
+        return -1;
+    }
+    return fileEntry->dataSize;
+}
+
 void fn_8007E20C(JKRDecompCommand* command) {
     fn_80042F1C(&lbl_80498D20, command, 0);
 }

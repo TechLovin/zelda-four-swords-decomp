@@ -38,10 +38,6 @@ extern const f32 lbl_8053FC38;
 
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
-static inline JPABaseEmitter* createEmitter(s32 layer, const Vec3f* pos, u16 id) {
-    return fn_8013CC50(layer, pos, id, 1, 1, NULL, NULL, 1, lbl_8053FC38);
-}
-
 static inline const Vec3f* UnkActor_getPos(const UnkActor* actor) {
     return &actor->mPos;
 }

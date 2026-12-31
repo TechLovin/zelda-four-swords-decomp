@@ -855,6 +855,14 @@ u32 fn_800DDA50(void) {
     return 'PEFG';
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DDA5C(J3DPEBlockFogOff* __restrict block, const J3DAlphaComp* __restrict alphaComp) {
+    block->mAlphaComp.mID = alphaComp->mID;
+    block->mAlphaComp.mRef0 = alphaComp->mRef0;
+    block->mAlphaComp.mRef1 = alphaComp->mRef1;
+}
+#pragma cplusplus reset
+
 void fn_800DDA9C(J3DPEBlockFogOff* block, const J3DBlendInfo* blend) {
     *(u32*)&block->mBlend = *(const u32*)blend;
 }

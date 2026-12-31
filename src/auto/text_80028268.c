@@ -80,3 +80,19 @@ JASAudioThread* fn_800282C0(void) {
     return lbl_8053A2B8;
 }
 
+s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize) {
+    JASAudioThread* thread;
+
+    if (lbl_8053A2B8 != NULL) {
+        return FALSE;
+    }
+    thread = fn_8008440C(sizeof(JASAudioThread), lbl_8053A2C0, 0);
+    if (thread != NULL) {
+        thread = fn_8002917C(thread, priority, msgCount, stackSize);
+    }
+    lbl_8053A2B8 = thread;
+    JKRThread_setCurrentHeap(lbl_8053A2B8, lbl_8053A8A8);
+    fn_80045D44(lbl_8053A2B8->mThreadRecord);
+    return TRUE;
+}
+

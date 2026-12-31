@@ -26,3 +26,16 @@ extern const f32 lbl_80543AFC; /* -480.0f */
 u8 fn_80402628(UnkPaneMove* self, s16 duration, u8 start, u8 end);
 /* Moves the pane from start to end over duration frames; true once it has arrived. */
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
+
+BOOL fn_8042EBEC(UnkStruct_8042EBEC* self) {
+    if (self->unk_0x12 != 0) {
+        u8 arrived = fn_80402940(self->unk_0x08, 10, 0, lbl_80543AF8, lbl_80543AFC);
+        fn_80402628(self->unk_0x0C, 10, self->unk_0x0C->mAlpha, 0);
+        if (!arrived) {
+            return FALSE;
+        }
+        self->unk_0x10 = 0;
+        self->unk_0x12 = 0;
+    }
+    return TRUE;
+}

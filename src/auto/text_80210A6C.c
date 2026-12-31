@@ -13,3 +13,12 @@ extern const f32 lbl_8053FAE8; // 128.0f
 extern const f32 lbl_8053FAEC;
 
 extern s32 fn_801CD950(void* arg0, f32 arg1, f32 arg2);
+
+BOOL fn_80210A6C(UnkStruct_80210A6C* self) {
+    BOOL result = FALSE;
+
+    if (fn_801CD950(self->unk_0x2A8, lbl_8053FAE8, lbl_8053FAEC) == 0) {
+        result = TRUE;
+    }
+    return result;
+}

@@ -97,6 +97,11 @@ void* fn_8003AB8C(UnkNodeOwner* self, void* data, u32 size) {
     return fn_8003D65C(self->unk_0x0C, data, size, 1);
 }
 
+void* fn_8003D728(UnkNode* node, void* data, u32 size, u8 arg3);
+void* fn_8003ABB4(UnkNodeOwner* self, void* data, u32 size) {
+    return fn_8003D728(self->unk_0x0C, data, size, 1);
+}
+
 BOOL fn_8003ABDC(UnkNodeOwner* self, u32 id, void* dst, u32 size) {
     u32 soundId = id;
 

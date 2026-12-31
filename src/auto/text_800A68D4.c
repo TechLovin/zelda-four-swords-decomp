@@ -44,6 +44,12 @@ typedef struct GXColorS10 {
 
 typedef struct J2DGXColorS10 : public GXColorS10 {
     J2DGXColorS10() {}
+    J2DGXColorS10(const J2DGXColorS10& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+    }
     J2DGXColorS10(const GXColorS10& color) {
         r = color.r;
         g = color.g;
@@ -3083,13 +3089,14 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
 }
 
 extern "C" J2DGXColorS10 fn_800B10D4(J2DMaterialFactory* factory, s32 idx, s32 no) {
-    GXColorS10 defaultColor = {0, 0, 0, 0};
+    GXColorS10 color = {0, 0, 0, 0};
+    J2DGXColorS10 defaultColor(color);
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevColorIdx[no] != 0xFFFF) {
         return J2DGXColorS10(factory->mpTevColor[initData->mTevColorIdx[no]]);
     }
-    return J2DGXColorS10(defaultColor);
+    return defaultColor;
 }
 
 extern "C" JUTColor fn_800B116C(J2DMaterialFactory* factory, s32 idx, s32 no) {

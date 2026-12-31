@@ -297,6 +297,12 @@ void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, JAIAudience* a
     self->mPriority = 0;
 }
 
+void fn_80028F54(const char* format, ...);
+void fn_80025784(JAISound* self) {
+    self->mStatus.die();
+    self->releaseHandle();
+}
+
 s32 fn_800257BC(void) {
     return 0;
 }

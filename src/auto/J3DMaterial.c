@@ -217,6 +217,11 @@ void fn_800BDD1C(void) {
 
 }
 
+void fn_800BE2FC(u8 *arg0) {
+    extern u8 lbl_8053BBE0;
+    *arg0 = lbl_8053BBE0;
+}
+
 void fn_800BE308(void) {
 
 }

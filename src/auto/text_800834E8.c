@@ -661,12 +661,16 @@ extern "C" {
 void* fn_80084E48(JKRSolidHeap* self, u32 size, int alignment); /* JKRSolidHeap::alloc */
 void* fn_80084EF8(JKRSolidHeap* self, u32 size, int alignment); /* JKRSolidHeap::allocFromHead */
 
-extern const char lbl_8045E6B0[]; /* "allocFromHead: cannot alloc memory (0x%x byte).\n" */
-extern const char lbl_8045E6E4[]; /* "allocFromTail: cannot alloc memory (0x%x byte).\n" */
-extern const char lbl_8045E718[]; /* "free: cannot free memory block (%08x)\n" */
-extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */
-extern const char lbl_8045E770[]; /* "getSize: cannot get memory block size (%08x)\n" */
-extern const char lbl_8045E7A0[]; /* "check: bad total memory block size (%08X, %08X)\n" */
+/* JKRSolidHeap's strings: defined here because fn_800852A8 addresses its three from the start of the pool */
+extern const char lbl_8045E6B0[] = "allocFromHead: cannot alloc memory (0x%x byte).\n";
+extern const char lbl_8045E6E4[] = "allocFromTail: cannot alloc memory (0x%x byte).\n";
+extern const char lbl_8045E718[] = "free: cannot free memory block (%08x)\n";
+extern const char lbl_8045E740[] = "resize: cannot resize memory block (%08x: %d)\n";
+extern const char lbl_8045E770[] = "getSize: cannot get memory block size (%08x)\n";
+extern const char lbl_8045E7A0[] = "check: bad total memory block size (%08X, %08X)\n";
+extern const char lbl_8045E7D4[] = "head %08x: %08x\n";
+extern const char lbl_8045E7E8[] = "tail %08x: %08x\n";
+extern const char lbl_8045E7FC[] = "%d / %d bytes (%6.2f%%) used\n";
 
 void fn_80043568(OSMutex* mutex);                     /* OSLockMutex */
 void fn_80043644(OSMutex* mutex);                     /* OSUnlockMutex */
@@ -1004,6 +1008,24 @@ s32 fn_8008521C(JKRSolidHeap* self) {
     fn_80043644(&self->mMutex);
     return result;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80088FA8(const char* format, ...); /* JUTReportConsole_f */
+extern "C" bool fn_800852A8(JKRSolidHeap* self) {
+    bool result = ((JKRHeap*)self)->check();
+
+    fn_80043568(&self->mMutex);
+    s32 used = (self->mSolidHead - self->mStart) + (self->mEnd - self->mSolidTail);
+    /* "head %08x: %08x\n" */
+    fn_80088FA8(lbl_8045E6B0 + 0x124, self->mStart, self->mSolidHead - self->mStart);
+    /* "tail %08x: %08x\n" */
+    fn_80088FA8(lbl_8045E6B0 + 0x138, self->mSolidTail, self->mEnd - self->mSolidTail);
+    /* "%d / %d bytes (%6.2f%%) used\n" */
+    fn_80088FA8(lbl_8045E6B0 + 0x14C, used, self->mSize, (f32)used / (f32)self->mSize * 100.0f);
+    fn_80043644(&self->mMutex);
+    return result;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800853AC(JKRSolidHeap* self, JKRHeapState* state, u32 id) {

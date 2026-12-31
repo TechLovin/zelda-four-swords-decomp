@@ -456,6 +456,7 @@ struct J2DTevBlock16 : public J2DTevBlock {
     /* 0x18C */ JUTPalette* mPalette[8];
     /* 0x1AC */ JUTFont* mFont;
     /* 0x1B0 */ u8 mUndeleteFlag;
+    /* 0x1B1 */ u8 field_0x1B1; // set when the destructor has to delete mFont
 };
 
 typedef struct J2DTevBlock4 : public J2DTevBlock {

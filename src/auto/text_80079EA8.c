@@ -166,6 +166,8 @@ void* fn_800795F0(u32 address, void* buffer, u32 size, s32 expandSwitch, u32 buf
                   u32* resourceSize); /* JKRAram::aramToMainRam */
 
 JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag);
+void* fn_8007BD24(JKRAramArchive* self, s16 flag);           /* JKRArchive::~JKRArchive */
+JKRAramArchive* fn_80079FE8(JKRAramArchive* self, s16 flag); /* JKRAramArchive::~JKRAramArchive */
 JKRFile* fn_8007A138(JKRFile* self, s16 flag);
 void* fn_8007A6CC(JKRAramArchive* self, SDIFileEntry* fileEntry, u32* resourceSize); /* JKRAramArchive::fetchResource */
 void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
@@ -408,21 +410,21 @@ u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compres
 u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** outBuffer) {
     u32 resourceSize;
     u32 alignedSize = (size + 0x1F) & ~0x1F;
-    void* buffer;
 
     switch (compression) {
-        case 0:
-            buffer = JKRAllocFromHeap(heap, alignedSize, 0x20);
+        case 0: {
+            void* buffer = JKRAllocFromHeap(heap, alignedSize, 0x20);
             fn_800795F0(address, buffer, alignedSize, 0, alignedSize, NULL, -1, NULL);
             *outBuffer = buffer;
             return size;
+        }
         case 1:
         case 2: {
             u8 headerBuffer[0x40];
             u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
             fn_800795F0(address, header, 0x20, 0, 0, NULL, -1, NULL);
             u32 expandSize = (JKRDecompExpandSize(header) + 0x1F) & ~0x1F;
-            buffer = JKRAllocFromHeap(heap, expandSize, 0x20);
+            void* buffer = JKRAllocFromHeap(heap, expandSize, 0x20);
             fn_800795F0(address, buffer, alignedSize, 1, expandSize, heap, -1, &resourceSize);
             *outBuffer = buffer;
             return resourceSize;
@@ -431,6 +433,29 @@ u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** ou
             fn_8008A324(lbl_8045E0F8, 713, lbl_8053B6D0, lbl_8045E10C);
             return 0;
     }
+}
+
+u32 fn_8007AAF8(JKRAramArchive* self, const void* resource) {
+    if (self->mExpandedSize == NULL) {
+        return ((JKRArchive*)self)->getResSize(resource);
+    }
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+    if (fileEntry == NULL) {
+        return -1;
+    }
+    if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x04)) {
+        return ((JKRArchive*)self)->getResSize(resource);
+    }
+    u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+    if (expandSize != 0) {
+        return expandSize;
+    }
+    u8 headerBuffer[0x40];
+    u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+    fn_800795F0(fileEntry->dataOffset + self->mBlock->getAddress(), header, 0x20, 0, 0, NULL, -1, NULL);
+    expandSize = JKRDecompExpandSize(header);
+    ((JKRArchive*)self)->setExpandSize(fileEntry, expandSize);
+    return expandSize;
 }
 
 JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSize, u8 groupID, u8 isTempMemory) {

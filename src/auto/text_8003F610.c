@@ -960,6 +960,27 @@ extern u32 lbl_8053A5DC;         // CheckingBits
 extern u32 lbl_8053A5E0;         // PendingBits
 extern u32 lbl_8053A5E4;         // BarrelBits
 extern PADStatus lbl_804B5B60[]; // Origin
+extern u32 __PADSpec;
+extern u32 lbl_80539C88;         // Spec
+extern void (*lbl_80539C8C)(s32 chan, PADStatus* status, u32 data[2]); // MakeStatus
+
+#define PAD_MOTOR_STOP 0
+#define PAD_MOTOR_STOP_HARD 2
+
+#define PAD_SPEC_0 0
+#define PAD_SPEC_1 1
+#define PAD_SPEC_2 2
+#define PAD_SPEC_3 3
+#define PAD_SPEC_4 4
+#define PAD_SPEC_5 5
+
+#define SI_GC_NOMOTOR 0x20000000
+
+extern void fn_8004EB3C(s32 chan, PADStatus* status, u32 data[2]); // SPEC0_MakeStatus
+extern void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]); // SPEC1_MakeStatus
+extern void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]); // SPEC2_MakeStatus
+extern u32 SIGetType(s32 chan);
+extern void fn_80074808(void); // SITransferCommands
 
 extern void fn_80044E50(s32 chan, u16 id);              // OSSetWirelessID
 extern void fn_8004DB38(s32 chan);                      // UpdateOrigin
@@ -1800,6 +1821,8 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
 
 extern void __OSSystemCallVectorStart(void);
 extern void __OSSystemCallVectorEnd(void);
+#pragma push
+#pragma dont_inline on
 void __OSInitSystemCall(void) {
     void* addr = OSPhysicalToCached(0x0C00);
 
@@ -1808,7 +1831,7 @@ void __OSInitSystemCall(void) {
     __sync();
     ICInvalidateRange(addr, 0x100);
 }
-
+#pragma pop
 void fn_800450A8(void) {
 
 }

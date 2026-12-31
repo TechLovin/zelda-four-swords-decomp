@@ -509,27 +509,25 @@ void fn_8002D604(JASLfo* self) {
     self->mDelayCounter = 0;
 }
 
-f32 fn_8002D634(JASLfo* self) {
-    f32 value;
-
+#pragma cplusplus on
+extern "C" f32 fn_8002D634(JASLfo* self) {
     if (self->mDelayCounter != 0) {
         return lbl_8053B138;
     }
     if (lbl_8053B138 == self->mDepth) {
         return lbl_8053B138;
     }
-    value = JASLfo_sin(self->mPhase);
-    return self->mDepth * value;
+    return self->mDepth * JASLfo_sin(self->mPhase);
 }
-
+#pragma cplusplus reset
 void fn_8002D6C8(JASLfo* self, f32 delta) {
     if (self->mDelayCounter != 0) {
         self->mDelayCounter--;
         return;
     }
-    self->mPhase = self->mPhase + delta * (lbl_8053B148 * self->mPitch);
-    if (self->mPhase >= lbl_8053B13C) {
-        self->mPhase = self->mPhase - lbl_8053B13C;
+    self->mPhase += delta * (lbl_8053B148 * self->mPitch);
+    if (self->mPhase >= 1.0f) {
+        self->mPhase -= 1.0f;
     }
 }
 

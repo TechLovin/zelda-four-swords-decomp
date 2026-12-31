@@ -860,6 +860,18 @@ J3DAnmTexPatternFull* fn_800C60E4(J3DAnmTexPatternFull* self) {
     return self;
 }
 
+void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
+    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
+
+    if (self->base.mFrame < 0.0f) {
+        *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        *texNo = self->mTextureIndex[maxFrame + self->mAnmTable[idx].mOffset - 1];
+    } else {
+        *texNo = self->mTextureIndex[(s32)self->base.mFrame + self->mAnmTable[idx].mOffset];
+    }
+}
+
 s32 fn_800C6A4C(void) {
     return 2;
 }
@@ -1389,6 +1401,10 @@ void fn_800D3690(J3DTexGenBlockBasic* self) {
 /* J3DTevBlockNull::initialize */
 void fn_800D36E0(J3DTevBlockNull* self) {
     self->mTexNoOffset = 0;
+}
+
+void fn_800D3DB4(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 4) = 0;
 }
 
 s32 fn_800D3E48(void) {

@@ -577,6 +577,27 @@ typedef struct J3DShapeTable {
     /* 0xC */ void* mShapeName;
 } J3DShapeTable; /* size = 0x10 */
 
+static inline J3DMaterial* J3DMaterialTable_getMaterialNodePointer(const J3DMaterialTable* self, u16 idx) {
+    return self->mMaterialNodePointer[idx];
+}
+
+static inline J3DShape* J3DShapeTable_getShapeNodePointer(const J3DShapeTable* self, u16 idx) {
+    return self->mShapeNodePointer[idx];
+}
+
+static inline void J3DJoint_addMesh(J3DJoint* self, J3DMaterial* mesh) {
+    if (self->mMesh != NULL) {
+        mesh->mNext = self->mMesh;
+    }
+    self->mMesh = mesh;
+}
+
+static inline void J3DMaterial_addShape(J3DMaterial* self, J3DShape* shape) {
+    self->mShape = shape;
+}
+
+void fn_800C8AE0(J3DJoint* self, J3DJoint* child); /* J3DJoint::appendChild */
+
 u8 fn_800BCEE4(J3DShape* self, J3DShape* other); /* J3DShape::isSameVcdVatCmd */
 void fn_800BD2CC(J3DShape* self);                /* J3DShape::makeVcdVatCmd */
 

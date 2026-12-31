@@ -41,7 +41,7 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
 /* moves *value 1/steps of the way to target */
 static inline void stepTowards(f32* value, f32 target, f32 steps) {
-    if (steps < lbl_80539D44[0]) {
+    if (steps < FLT_EPSILON) {
         *value = target;
     } else {
         *value += lbl_8053FC38 / steps * (target - *value);

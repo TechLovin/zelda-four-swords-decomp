@@ -9944,6 +9944,17 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
+void fn_80065A58(void) {
+    s32 i;
+    u32 mask = *(u32*)TRKTranslateAddress(0x44);
+
+    for (i = 0; i <= 14; i++) {
+        if ((mask & (1 << i)) && i != 4) {
+            TRKCopyVector(lbl_80497A20[i]);
+        }
+    }
+}
+
 u32 fn_80065B84(u32 address) {
     if (address >= lbl_804B8618[0] && address < lbl_804B8618[0] + 0x4000 && (gTRKCPUState.dbat3u & 3) != 0) {
         return address;

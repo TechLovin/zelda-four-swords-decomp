@@ -13,3 +13,34 @@ typedef struct UnkActor_8012FC2C {
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F7A08(void* manager, u32 type);
 void* fn_801F666C(void* manager, s32 id);
+
+s32 fn_8012FC2C(UnkActor_8012FC2C* self, s32* arg1) {
+    UnkActor_8012FC2C* actor;
+    u32 flags;
+    s32 id = fn_801F7A08(fn_801F856C(), 'OPGL');
+
+    if (id < 0) {
+        return 1;
+    }
+    actor = fn_801F666C(fn_801F856C(), id);
+    if (actor == NULL) {
+        return 1;
+    }
+    if (actor->mType != 'OPGL') {
+        return 1;
+    }
+    flags = self->unk_0x230;
+    if ((flags & 1) && arg1[0] <= 0) {
+        return 1;
+    }
+    if (((flags >> 1) & 1) && arg1[0] >= 0) {
+        return 1;
+    }
+    if (((flags >> 2) & 1) && arg1[1] <= 0) {
+        return 1;
+    }
+    if (((flags >> 3) & 1) && arg1[1] >= 0) {
+        return 1;
+    }
+    return 0;
+}

@@ -9,7 +9,7 @@ typedef struct UnkPos {
     /* 0x4 */ f32 y;
 } UnkPos;
 
-extern const u16 lbl_80464D84[8]; /* tile types that are always passable */
+extern const u16 lbl_80464D84[8]; /* tile types that skip the default position check */
 
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
 BOOL fn_801F15BC(void* self, s32 layer, UnkPos* pos);

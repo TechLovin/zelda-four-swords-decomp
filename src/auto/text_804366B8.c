@@ -19,10 +19,9 @@ extern "C" {
 extern UnkClass_804366B8::StateFunc lbl_804B1690[2];
 }
 
-extern "C" bool fn_804366B8(UnkClass_804366B8* self) {
+extern "C" BOOL fn_804366B8(UnkClass_804366B8* self) {
     (self->*lbl_804B1690[self->mState])();
-    u8 state = self->mState;
-    return state == 2;
+    return self->mState == 2;
 }
 
 #pragma exceptions reset

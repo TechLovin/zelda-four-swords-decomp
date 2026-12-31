@@ -1209,6 +1209,22 @@ s32 fn_8009E5B4(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DTextBox* fn_8009E648(J2DTextBox* self, u64 tag, const TBox2* bounds, const char* fontName, const char* string,
+                                   s16 length, s32 hBinding, s32 vBinding) {
+    fn_80094C4C(self, tag, bounds);
+    self->vtable = lbl_80499888;
+    self->mFont = 0;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = 0;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+    fn_8009E6DC(self, fn_8009DB08(fontName), string, length, hBinding, vBinding);
+    return self;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 /* J2DTextBox::~J2DTextBox */
 extern "C" J2DTextBox* dtor_8009EC54(J2DTextBox* self, s16 flag) {
     if (self != 0) {

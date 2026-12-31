@@ -52,6 +52,11 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
 } UnkStruct_8053AB10;
 
+typedef struct UnkEffectIds_804A1210 {
+    /* 0x0 */ u16 unk_0x0;
+    /* 0x2 */ u16 unk_0x2;
+} UnkEffectIds_804A1210;
+
 typedef struct UnkActor_8017E640 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ void* unk_0x04;
@@ -181,6 +186,112 @@ UnkActor_8017E640* fn_8017E640(UnkActor_8017E640* self, s16 flag) {
     }
     return self;
 }
+
+void fn_8017E770(UnkActor_8017E640* self) {
+    s32 i;
+
+    self->unk_0x94 = (self->unk_0x90 >> 4) & 0xF;
+    self->unk_0x90 &= 0xF;
+    for (i = 0; i < 7; i++) {
+        self->unk_0x24C[i] = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        self->unk_0x234[i] = 0;
+    }
+    self->unk_0x268 = 0;
+    self->unk_0x196 = 1;
+    self->unk_0x294.x = self->unk_0x294.y = self->unk_0x294.z = lbl_8053DD28;
+    self->mPos.z = lbl_8053DD38;
+    self->unk_0x280 = lbl_8053DD74;
+    self->unk_0x28C = lbl_8053DD28;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2BC[i] = NULL;
+        self->unk_0x2CC[i] = NULL;
+    }
+    self->unk_0x2DC = NULL;
+    self->unk_0x2BB = lbl_80539F88[0];
+    self->unk_0x274 = -1;
+    self->unk_0x27C = 2;
+    self->unk_0x26C = 210;
+    self->unk_0x270 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x2B8 = 0;
+    self->unk_0x290 = lbl_8053DD54;
+    self->unk_0x284 = lbl_8053DD28;
+    self->unk_0x288 = lbl_8053DD28;
+    self->unk_0x2AC.x = lbl_8053DD38;
+    self->unk_0x2AC.y = lbl_8053DD38;
+    self->unk_0x2AC.z = lbl_8053DD38;
+    self->unk_0x278 = 0;
+    self->unk_0x2A0.x = self->mPos.x;
+    self->unk_0x2A0.y = self->mPos.y;
+    self->unk_0x2A0.z = self->mPos.z;
+    self->unk_0x2A0.y += lbl_8053DD3C;
+
+    switch ((s32)self->unk_0x90) {
+        case 0:
+            self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = lbl_8053DD28;
+            self->unk_0x290 = lbl_8053DD28;
+            fn_802D7440(fn_802D6A9C(), 0);
+        case 1:
+        default:
+            self->unk_0x60 = lbl_8053DD24;
+            self->unk_0x64 = lbl_8053DD94;
+            self->unk_0x68 = lbl_8053DD3C;
+            self->unk_0x6C = lbl_8053DD7C;
+            self->unk_0x80 = lbl_8053DD94;
+            self->unk_0x84 = lbl_8053DD94;
+            self->unk_0x88 = lbl_8053DD20;
+            self->unk_0x8C = lbl_8053DD20;
+            self->unk_0x114 = 2;
+            self->unk_0x2BA = 1;
+            self->unk_0x230 = 0;
+            break;
+        case 10:
+            for (i = 0; i < 4; i++) {
+                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[i][0], 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[i][1], 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                if (i != 0) {
+                    if (self->unk_0x2BC[i] != NULL) {
+                        self->unk_0x2BC[i]->unk_0xF4 |= 4;
+                    }
+                    if (self->unk_0x2CC[i] != NULL) {
+                        self->unk_0x2CC[i]->unk_0xF4 |= 4;
+                    }
+                }
+            }
+            self->unk_0x118 = 4;
+            self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = lbl_8053DD28;
+            self->unk_0x2BA = 2;
+            self->unk_0x60 = lbl_8053DDCC;
+            self->unk_0x64 = lbl_8053DDCC;
+            self->unk_0x68 = lbl_8053DDD0;
+            self->unk_0x6C = lbl_8053DDD0;
+            self->unk_0x80 = lbl_8053DDD4;
+            self->unk_0x84 = lbl_8053DDD4;
+            self->unk_0x88 = lbl_8053DD74;
+            self->unk_0x8C = lbl_8053DD74;
+            self->unk_0x230 = 26;
+            break;
+        case 11:
+            self->unk_0x2BB = lbl_80539F88[4];
+            self->unk_0x94 = 0;
+            self->unk_0x118 = 2;
+            self->unk_0x234[0] = 30;
+            self->unk_0x2BA = 2;
+            self->unk_0x60 = lbl_8053DDD4;
+            self->unk_0x64 = lbl_8053DDD4;
+            self->unk_0x68 = lbl_8053DD74;
+            self->unk_0x6C = lbl_8053DD74;
+            self->unk_0x80 = lbl_8053DDD4;
+            self->unk_0x84 = lbl_8053DDD4;
+            self->unk_0x88 = lbl_8053DD74;
+            self->unk_0x8C = lbl_8053DD74;
+            self->unk_0x230 = 27;
+            break;
+    }
+}
+#pragma exceptions reset
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {
     self->unk_0xF4 |= 1;

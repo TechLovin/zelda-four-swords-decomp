@@ -146,7 +146,10 @@ public:
     /* 0xC0 */ f32 mRotateZ;
     /* 0xC4 */ f32 mRotateOffsetX;
     /* 0xC8 */ f32 mRotateOffsetY;
-    /* 0xCC */ u8 unk_0xCC[0xDC - 0xCC];
+    /* 0xCC */ f32 mScaleX;
+    /* 0xD0 */ f32 mScaleY;
+    /* 0xD4 */ f32 mTranslateX;
+    /* 0xD8 */ f32 mTranslateY;
     /* 0xDC */ JSUPaneTree mPaneTree;
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };

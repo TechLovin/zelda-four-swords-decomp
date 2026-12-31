@@ -38,7 +38,7 @@ BOOL fn_801F8448(ListOwner* self, ListNode* node) {
     return removed;
 }
 
-u8 fn_801F84C4(ListOwner* self, ListNode* node) {
+BOOL fn_801F84C4(ListOwner* self, ListNode* node) {
     u8 added = FALSE;
 
     if (self->mHead != NULL) {

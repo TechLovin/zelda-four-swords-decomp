@@ -370,6 +370,15 @@ const char* fn_8008EA8C(const JUTNameTab* self, u16 index) {
     return NULL;
 }
 
+u16 fn_8008EABC(const JUTNameTab* self, const char* name) {
+    u32 keyCode = 0;
+
+    while (*name != '\0') {
+        keyCode = keyCode * 3 + *name++;
+    }
+    return keyCode;
+}
+
 extern u8 lbl_804994B0[];
 void* fn_8008EAEC(void* self, s16 flag) {
     if (self != NULL) {

@@ -8818,27 +8818,27 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
 void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT) {
     switch (indStage) {
     case 0:
-        SET_REG_FIELD(__GXData->IndTexScale0, 4, 0, scaleS);
-        SET_REG_FIELD(__GXData->IndTexScale0, 4, 4, scaleT);
-        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF) | (scaleS & 0xF);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF0) | ((scaleT << 4) & 0xF0);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xFF000000) | (0x25 << 24);
         GX_WRITE_BP_REG(__GXData->IndTexScale0);
         break;
     case 1:
-        SET_REG_FIELD(__GXData->IndTexScale0, 4, 8, scaleS);
-        SET_REG_FIELD(__GXData->IndTexScale0, 4, 12, scaleT);
-        SET_REG_FIELD(__GXData->IndTexScale0, 8, 24, 0x25);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF00) | ((scaleS << 8) & 0xF00);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xF000) | ((scaleT << 12) & 0xF000);
+        __GXData->IndTexScale0 = (__GXData->IndTexScale0 & ~0xFF000000) | (0x25 << 24);
         GX_WRITE_BP_REG(__GXData->IndTexScale0);
         break;
     case 2:
-        SET_REG_FIELD(__GXData->IndTexScale1, 4, 0, scaleS);
-        SET_REG_FIELD(__GXData->IndTexScale1, 4, 4, scaleT);
-        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF) | (scaleS & 0xF);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF0) | ((scaleT << 4) & 0xF0);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xFF000000) | (0x26 << 24);
         GX_WRITE_BP_REG(__GXData->IndTexScale1);
         break;
     case 3:
-        SET_REG_FIELD(__GXData->IndTexScale1, 4, 8, scaleS);
-        SET_REG_FIELD(__GXData->IndTexScale1, 4, 12, scaleT);
-        SET_REG_FIELD(__GXData->IndTexScale1, 8, 24, 0x26);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF00) | ((scaleS << 8) & 0xF00);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xF000) | ((scaleT << 12) & 0xF000);
+        __GXData->IndTexScale1 = (__GXData->IndTexScale1 & ~0xFF000000) | (0x26 << 24);
         GX_WRITE_BP_REG(__GXData->IndTexScale1);
         break;
     }
@@ -9688,6 +9688,42 @@ void TRKNubWelcome(void) {
 s32 TRKTerminateNub(void) {
     fn_800618C0();
     return 0;
+}
+
+s32 TRKInitializeNub(void) {
+    s32 result;
+    s32 uartResult;
+
+    result = TRKInitializeEndian();
+    MWTRACE(1, "Initialize NUB\n");
+
+    if (result == 0) {
+        usr_put_initialize();
+    }
+    if (result == 0) {
+        result = TRKInitializeEventQueue();
+    }
+    if (result == 0) {
+        result = TRKInitializeMessageBuffers();
+    }
+    if (result == 0) {
+        result = TRKInitializeDispatcher();
+    }
+    InitializeProgramEndTrap();
+    if (result == 0) {
+        result = TRKInitializeSerialHandler();
+    }
+    if (result == 0) {
+        result = TRKInitializeTarget();
+    }
+    if (result == 0) {
+        uartResult = TRKInitializeIntDrivenUART(57600, 1, 0, gTRKInputPendingPtr);
+        TRKTargetSetInputPendingPtr((void*)gTRKInputPendingPtr[0]);
+        if (uartResult != 0) {
+            result = uartResult;
+        }
+    }
+    return result;
 }
 
 s32 fn_80061040(TRKBuffer* buffer) {

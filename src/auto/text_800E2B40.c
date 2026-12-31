@@ -617,21 +617,23 @@ s32 fn_800E3BFC(J3DMtxBuffer* self) {
 
 #pragma use_lmw_stmw on
 s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
-    u32 j;
-    s32 i;
-
     if (viewNum != 0) {
+        s32 i;
         for (i = 0; i < 2; i++) {
             self->mpDrawMtxArr[i] = fn_80084478(viewNum * sizeof(Mtx*));
             self->mpNrmMtxArr[i] = fn_80084478(viewNum * sizeof(Mtx33*));
             self->mpBumpMtxArr[i] = NULL;
         }
     }
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < viewNum; j++) {
-            if (modelData->mJointTree.mDrawMtxData.mEntryNum != 0) {
-                self->mpDrawMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx), 0x20);
-                self->mpNrmMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33), 0x20);
+    {
+        s32 i;
+        u32 j;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < viewNum; j++) {
+                if (modelData->mJointTree.mDrawMtxData.mEntryNum != 0) {
+                    self->mpDrawMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx), 0x20);
+                    self->mpNrmMtxArr[i][j] = fn_800844C4(modelData->mJointTree.mDrawMtxData.mEntryNum * sizeof(Mtx33), 0x20);
+                }
             }
         }
     }

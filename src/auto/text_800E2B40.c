@@ -122,13 +122,18 @@ public:
 }; /* the names are inferred from J3D */
 #pragma cplusplus reset
 
+#pragma cplusplus on
 typedef struct J3DMaterial {
+    struct J3DShape* getShape() { return mShape; }
+    struct J3DNBTScaleInfo* getNBTScale() { return mTexGenBlock->getNBTScale(); }
+
     /* 0x00 */ u8 unk_0x00[8];
     /* 0x08 */ struct J3DShape* mShape;
     /* 0x0C */ u8 unk_0x0C[0x1C];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ u8 unk_0x2C[0x20];
 } J3DMaterial; /* size = 0x4C */
+#pragma cplusplus reset
 
 typedef struct J3DShapeBlock {
     /* 0x00 */ u8 unk_0x0[8];
@@ -1023,6 +1028,48 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
     }
     return 0;
 }
+
+void fn_800BB7E8(f32 (*mtx)[4]);                      /* J3DCalcBBoardMtx */
+void fn_800BB8D8(f32 (*mtx)[4]);                      /* J3DCalcYBBoardMtx */
+void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]); /* J3DPSCalcInverseTranspose */
+#pragma push
+#pragma use_lmw_stmw on
+void fn_800E4570(J3DMtxBuffer* self) {
+    u16 i;
+    u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
+
+    for (i = 0; i < drawMtxNum; i++) {
+        J3DJointTree* jointTree = self->mJointTree;
+
+        if (jointTree->mDrawMtxData.mDrawMtxFlag[i] == 0) {
+            u8 mtxType = J3DJoint_getMtxType(jointTree->mJointNodePointer[jointTree->mDrawMtxData.mDrawMtxIndex[i]]);
+
+            if (mtxType == 1) {
+                Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
+                Mtx33* nrmMtx;
+
+                fn_800BB7E8(*drawMtx);
+                nrmMtx = &self->mpNrmMtxArr[1][self->mCurrentViewNo][i];
+                (*nrmMtx)[0][0] = 1.0f / (*drawMtx)[0][0];
+                (*nrmMtx)[0][1] = 0.0f;
+                (*nrmMtx)[0][2] = 0.0f;
+                (*nrmMtx)[1][0] = 0.0f;
+                (*nrmMtx)[1][1] = 1.0f / (*drawMtx)[1][1];
+                (*nrmMtx)[1][2] = 0.0f;
+                (*nrmMtx)[2][0] = 0.0f;
+                (*nrmMtx)[2][1] = 0.0f;
+                (*nrmMtx)[2][2] = 1.0f / (*drawMtx)[2][2];
+            } else if (mtxType == 2) {
+                Mtx* drawMtx = &self->mpDrawMtxArr[1][self->mCurrentViewNo][i];
+
+                fn_800BB8D8(*drawMtx);
+                fn_800BBA14(*drawMtx, self->mpNrmMtxArr[1][self->mCurrentViewNo][i]);
+            }
+        }
+    }
+}
+#pragma pop
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -1142,6 +1189,54 @@ JFWDisplay* fn_800E4D30(JFWDisplay* self, s16 flag) {
         }
     }
     return self;
+}
+
+void* fn_80084370(u32 size);                                        /* operator new */
+u32 OSGetTick(void);
+void* fn_8008EC64(void);                                            /* JUTProcBar::create */
+void fn_8008EDD4(void);                                             /* JUTProcBar::clear */
+void fn_80092FD0(JUTVideo* self, const GXRenderModeObj* mode);      /* JUTVideo::setRenderMode */
+void* fn_80093060(void* heap, s32 bufferNum);                       /* JUTXfb::createManager */
+void fn_800E5B70(void);                                             /* clearEfb_init */
+JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, u8 enableAlpha) {
+    if (mode != NULL) {
+        fn_80092FD0(lbl_8053A980, mode);
+    }
+    if (lbl_8053AA48 == NULL) {
+        JFWDisplay* display = (JFWDisplay*)fn_80084370(sizeof(JFWDisplay));
+        if (display != NULL) {
+            display->vtable = lbl_8049BEA0;
+            *(u32*)&display->mClearColor = 0xFFFFFFFF;
+            display->mEnableAlpha = enableAlpha;
+            display->mClamp = 3;
+            display->mClearColor.r = 0;
+            display->mClearColor.g = 0;
+            display->mClearColor.b = 0;
+            display->mClearColor.a = 0;
+            display->mZClear = 0xFFFFFF;
+            display->mGamma = 0;
+            display->mFader = NULL;
+            display->mFrameRate = 1;
+            display->mTickRate = 0;
+            display->mCombinationRatio = 0.0f;
+            display->unk_0x30 = 0;
+            display->unk_0x2C = OSGetTick();
+            display->unk_0x34 = 0;
+            display->unk_0x48 = 0;
+            display->unk_0x4A = 0;
+            display->mDrawDoneMethod = 0;
+            fn_800E5B70();
+            fn_8008EC64();
+            fn_8008EDD4();
+            display->unk_0x38 = 1;
+            display->unk_0x3C = 0;
+            display->unk_0x40 = 0;
+            display->unk_0x44 = 0;
+            display->mXfbManager = fn_80093060(heap, bufferNum);
+        }
+        lbl_8053AA48 = display;
+    }
+    return lbl_8053AA48;
 }
 
 void fn_800E5904(JFWDisplay* self, s32 count) {

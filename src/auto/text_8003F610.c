@@ -905,6 +905,11 @@ typedef struct CARDDir {
 #define CARD_STAT_ICON_RGB5A3 2
 #define CARD_STAT_ICON_MASK 3
 
+#define CARD_STAT_SPEED_FAST 1
+#define CARD_STAT_SPEED_MASK 3
+
+#define CARD_COMMENT_SIZE 64
+
 typedef struct CARDStat {
     /* 0x00 */ char fileName[CARD_FILENAME_MAX];
     /* 0x20 */ u32 length;

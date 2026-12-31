@@ -46,6 +46,10 @@ static inline const Vec3f* UnkActor_getPos(const UnkActor* actor) {
     return &actor->mPos;
 }
 
+static inline const u16* getEffectId(s32 index) {
+    return &lbl_8046A5A0[index];
+}
+
 static inline void Vec2f_set(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;
@@ -63,11 +67,12 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
 }
 
 void fn_80217ED4(UnkStruct_80217ED4* self) {
+    const u16* id;
     UnkActor* actor = self->mActor;
     s32 i;
 
-    for (i = 0; i < 6; i++) {
-        JPABaseEmitter* emitter = createEmitter(actor->mLayer, &actor->mPos, lbl_8046A5A0[i]);
+    for (i = 0, id = lbl_8046A5A0; i < 6; i++, id++) {
+        JPABaseEmitter* emitter = fn_8013CC50(actor->mLayer, UnkActor_getPos(actor), *id, 1, 1, NULL, NULL, 1, lbl_8053FC38);
         if (emitter != NULL) {
             JPABaseEmitter_setGlobalScale(emitter, &lbl_804CD838);
         }

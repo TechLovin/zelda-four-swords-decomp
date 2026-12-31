@@ -81,10 +81,17 @@ public:
     /* 0x0C */ u32 mCapacity;
 };
 
+/* Follows JGadget::TVector_pointer (inferred) */
+template <typename T>
+class TVectorPointer : public TVector<void*> {
+public:
+    void reserve(u32 count) { TVector<void*>::reserve(count); }
+};
+
 class UnkClass_801190E4 {
 public:
     /* 0x00 */ u8 unk_0x00[0xC];
-    /* 0x0C */ TVector<UnkActor*> mActors;
+    /* 0x0C */ TVectorPointer<UnkActor*> mActors;
 };
 #pragma cplusplus reset
 

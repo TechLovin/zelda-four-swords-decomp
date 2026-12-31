@@ -21,3 +21,13 @@ typedef struct UnkStruct_80529DEC {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_80529DEC lbl_80529DEC;
+
+s32 fn_8040336C(s32 index) {
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 0) {
+            return 0;
+        }
+        return lbl_80529DEC.unk_0x088[index];
+    }
+    return lbl_80529DEC.unk_0x0B8[index];
+}

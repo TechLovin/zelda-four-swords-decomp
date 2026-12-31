@@ -10,12 +10,17 @@ typedef struct Vec3f_802FF3F0 {
     /* 0x8 */ f32 z;
 } Vec3f_802FF3F0; // size = 0xC
 
-typedef struct UnkScissor_802FF3F0 {
+#pragma cplusplus on
+
+struct UnkScissor_802FF3F0 {
+    UnkScissor_802FF3F0() {}
+    UnkScissor_802FF3F0(u32 left, u32 top, u32 width, u32 height) : left(left), top(top), width(width), height(height) {}
+
     /* 0x0 */ u32 left;
     /* 0x4 */ u32 top;
     /* 0x8 */ u32 width;
     /* 0xC */ u32 height;
-} UnkScissor_802FF3F0; // size = 0x10
+}; // size = 0x10
 
 /* a queued sprite: drawn from an SOB, a texture or a third resource, whichever is set */
 typedef struct UnkSprite_802FF3F0 {
@@ -120,11 +125,8 @@ void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
         UnkScissor_802FF3F0 scissor;
-        GXRenderModeObj* mode = lbl_8053A980->mRenderMode;
-        u16 height = mode->efbHeight;
-        u16 width = mode->fbWidth;
 
-        UnkScissor_set(&scissor, 0, 0, width, height);
+        UnkScissor_set(&scissor, 0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));
         setScissor(lbl_8053AB10->unk_0x24, &scissor);
     }
 

@@ -5,6 +5,11 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
+typedef struct UnkNibbles_802F53F4 {
+    u8 mHigh : 4;
+    u8 mLow : 4;
+} UnkNibbles_802F53F4;
+
 typedef struct UnkPacket_802F53F4 {
     /* 0x00 */ u8 unk_0x0[2];
     /* 0x02 */ union {

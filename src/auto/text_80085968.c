@@ -2086,6 +2086,38 @@ BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSend
 void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control);       /* OSProtectRange */
 void fn_800457E0(void);                                                /* OSYieldThread */
 
+extern JKRHeap* lbl_8053A8A8;        /* JKRHeap::sSystemHeap */
+extern JUTException* lbl_8053A900;   /* JUTException::sErrorManager */
+extern JUTErrorHandler lbl_8053A908; /* JUTException's post user callback */
+extern void* lbl_80499414[];         /* JUTException's vtable */
+
+s32 fn_80045D44(struct OSThread* thread);                                     /* OSResumeThread */
+void* fn_80085474(void* self, u32 stackSize, s32 messageCount, s32 priority); /* JKRThread's constructor */
+void fn_8008A4C4(u32 enableBits);                                             /* JUTException::setFPException */
+
+/* JUTException's constructor */
+static inline JUTException* JUTException_ct(JUTException* self, JUTDirectPrint* directPrint) {
+    fn_80085474(self, 0x4000, 0x10, 0);
+    self->vtable = lbl_80499414;
+    self->mDirectPrint = directPrint;
+    OSSetErrorHandler(2, fn_8008A220);
+    OSSetErrorHandler(3, fn_8008A220);
+    OSSetErrorHandler(6, fn_8008A220);
+    OSSetErrorHandler(5, fn_8008A220);
+    OSSetErrorHandler(OS_ERROR_PROTECTION, fn_8008A220);
+    fn_8008A4C4(0);
+    lbl_8053A904 = NULL;
+    lbl_8053A908 = NULL;
+    self->mGamePad = NULL;
+    self->mPadPort = -1;
+    self->mPrintWaitTime0 = 10;
+    self->mPrintWaitTime = 10;
+    self->mTraceSuppress = -1;
+    self->unk_0x98 = 0;
+    self->mPrintFlags = 0x1F;
+    return self;
+}
+
 /* JUTException::errorHandler */
 void fn_8008A220(u16 error, OSContext* context, u32 dsisr, u32 dar) {
     lbl_8053A918 = PPCMfmsr();

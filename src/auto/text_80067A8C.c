@@ -2333,10 +2333,12 @@ s32 fn_800779F4(void) {
     return 1;
 }
 
-void fn_80077D7C(void);
-void fn_80077D5C(void) {
-    fn_80077D7C();
+#pragma cplusplus on
+extern "C" const char* fn_80077D7C(TProcessor* self, u32 code); /* getMessageText_messageCode */
+extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
+    return fn_80077D7C(self, code);
 }
+#pragma cplusplus reset
 
 extern u8 lbl_80498A58[];
 

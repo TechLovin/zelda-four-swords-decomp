@@ -396,6 +396,57 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
 }
 
 #pragma cplusplus on
+extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void* bsc, u32 size) {
+    const void* data = bsc;
+    if (size != 0) {
+        data = fn_8003DD3C(self, bsc, size, 4);
+    }
+    {
+        TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        JAUSeqDataMgr_SeqCollection* collection =
+            (JAUSeqDataMgr_SeqCollection*)fn_80084370(sizeof(JAUSeqDataMgr_SeqCollection));
+        if (collection != NULL) {
+            collection = fn_8003B8AC(collection);
+        }
+        fn_8003B85C(&collection->mCollection, data);
+        self->mSectionHeap->mSeqCollection = collection;
+        self->mSeqCollection = collection;
+    }
+    return self->mSectionHeap->mSeqCollection;
+}
+
+#pragma cplusplus on
+extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
+    void* block = fn_8003DA30(self, id, size);
+    if (block != NULL) {
+        memcpy(block, data, size);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+#pragma cplusplus on
+extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
+    void* archive = self->mSeqDataMgr.unk_0x24;
+    JAISoundInfo* soundInfo = lbl_8053A28C;
+    if (soundInfo == NULL) {
+        return FALSE;
+    }
+    s32 resourceId = soundInfo->getCategory(id);
+    u32 size = fn_80029050(archive, resourceId);
+    if (fn_8003DA30(self, JAISoundID(0xFFFFFFFF), size) != NULL) {
+        fn_8003BC98(&self->mSeqDataMgr, id, true, self->mSectionHeap->mSeqDataUser);
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void* fn_80084514(u32 size, JKRHeap* heap, s32 alignment); /* operator new[] */
 extern "C" void* memcpy(void* dst, const void* src, u32 n);
 extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 alignment) {

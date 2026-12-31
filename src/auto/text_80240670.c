@@ -105,10 +105,6 @@ static inline s32 getOrder(const UnkPlayer* player) {
     return num + 1;
 }
 
-static inline bool isOutOfTurn(const UnkPlayer* player) {
-    return getTurn(player) != getOrder(player);
-}
-
 extern "C" bool fn_80240670(UnkPlayer* self) {
     u8 bit = 1 << self->mIndex;
 

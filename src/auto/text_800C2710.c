@@ -5217,6 +5217,10 @@ void fn_800DEB64(J3DTevBlock16* block, u32 idx, const u16* texNo) {
     block->mTexNo[idx] = *texNo;
 }
 
+u16 fn_800DEB78(J3DTevBlock16* block, u32 idx) {
+    return block->mTexNo[idx];
+}
+
 void fn_800DEBC4(J3DTevBlockPatched* __restrict block, u32 idx, const J3DTevStage* __restrict stage) {
     block->mTevStage[idx].mTevColorOp = stage->mTevColorOp;
     block->mTevStage[idx].mTevColorAB = stage->mTevColorAB;

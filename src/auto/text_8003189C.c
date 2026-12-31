@@ -109,6 +109,31 @@ extern "C" void fn_80031D28(void* arg) {
     fn_80031F0C(task->mStream, task->mBufferSize, task->mPrepareCount);
 }
 
+extern "C" void fn_80031D58(void* arg) {
+    JASAramStreamLoadTask* task = (JASAramStreamLoadTask*)arg;
+    JASAramStream* stream = task->mStream;
+
+    if (!fn_800320D8(stream)) {
+        return;
+    }
+    if (task->mPrepareCount > 0) {
+        task->mPrepareCount--;
+        if (task->mPrepareCount == 0) {
+            if (!fn_80029558(lbl_8053A368, fn_80031EB4, stream)) {
+                lbl_8053A379 = true;
+            }
+        }
+    }
+    if (task->mRemaining != 0) {
+        task->mRemaining--;
+        if (!fn_80029300(lbl_8053A368, fn_80031D58, task, sizeof(*task))) {
+            lbl_8053A379 = true;
+        }
+        JASCriticalSection cs;
+        stream->mPendingLoads++;
+    }
+}
+
 extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }

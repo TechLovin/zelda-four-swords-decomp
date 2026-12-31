@@ -98,7 +98,7 @@ s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
         if (intersects(range, seq->mSeqData)) {
-            fn_80025784(seq->mSound);
+            fn_80025784(&seq->mSound);
             found = true;
         }
     }

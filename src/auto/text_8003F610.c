@@ -4955,6 +4955,14 @@ void TRKUARTInterruptHandler(void) {
 
 }
 
+s32 TRKTargetContinue(void) {
+    TRKTargetSetStopped(FALSE);
+    UnreserveEXI2Port();
+    TRKSwapAndGo();
+    ReserveEXI2Port();
+    return 0;
+}
+
 u8 fn_800661E0(void) {
     return lbl_804B8630[0];
 }

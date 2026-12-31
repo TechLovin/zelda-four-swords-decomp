@@ -381,6 +381,14 @@ typedef struct Vec3f {
     /* 0x08 */ f32 z;
 } Vec3f;
 
+typedef struct J3DTransformInfo {
+    /* 0x00 */ Vec3f mScale;
+    /* 0x0C */ s16 mRotationX;
+    /* 0x0E */ s16 mRotationY;
+    /* 0x10 */ s16 mRotationZ;
+    /* 0x14 */ Vec3f mTranslate;
+} J3DTransformInfo; // size 0x20
+
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 
 extern const f32 lbl_8053BB80; /* 0.0f */

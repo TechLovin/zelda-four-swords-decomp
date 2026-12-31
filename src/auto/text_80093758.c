@@ -258,6 +258,11 @@ J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 h
 void fn_80093F10(J2DGrafContext* self);                             /* J2DGrafContext::setPort */
 void fn_800960C4(J2DPane* self, f32 angle);                         /* J2DPane::rotate(f32) */
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
+void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* GXSetViewport */
+}
+
+inline void J2DGrafContext::setColor(TColor color) {
+    fn_8009447C(this, color, color, color, color);
 }
 
 /* A J2DOrthoGraph on the stack: its inline default constructor and destructor, with the vtables by address */

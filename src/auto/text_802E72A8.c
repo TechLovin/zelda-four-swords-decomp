@@ -30,3 +30,13 @@ struct UnkActor {
 };
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802E72A8(UnkActor* self) {
+    self->mSoundObject->startSound(0x3003C);
+    if (self->mTimer == 0) {
+        self->mTimer = 60;
+        self->mSoundObject->startSound(0x3003D);
+    }
+}
+#pragma cplusplus reset

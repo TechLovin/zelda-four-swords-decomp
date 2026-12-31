@@ -4950,6 +4950,10 @@ void fn_800DE1B0(J3DTevBlock4* block, u32 idx, const u8* sel) {
     block->mTevKColorSel[idx] = *sel;
 }
 
+void fn_800DE1D8(J3DTevBlock4* block, u32 idx, const u8* sel) {
+    block->mTevKAlphaSel[idx] = *sel;
+}
+
 void fn_800DE1F4(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x20) = arg1;
 }

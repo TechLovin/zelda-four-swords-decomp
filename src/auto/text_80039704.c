@@ -93,6 +93,19 @@ private:
     /* 0x0 */ BOOL mLevel;
 };
 
+extern "C" void* fn_80087868(void* self, s16 shouldDelete);
+extern "C" void* fn_80039704(void* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self != NULL) {
+            fn_80087868(self, 0);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" JASDefaultBankTable* fn_8003975C(JASDefaultBankTable* self, s16 shouldDelete) {
     if (self != NULL) {
         JASGlobalInstance<JASDefaultBankTable>& instance = *self;

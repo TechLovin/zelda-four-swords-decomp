@@ -5593,6 +5593,10 @@ J3DTexCoord* fn_800DEEF8(J3DTexGenBlockBasic* block, u32 idx) {
     return &block->mTexCoord[idx];
 }
 
+void fn_800DEF0C(J3DTexGenBlockBasic* block, u32 idx, void* texMtx) {
+    block->mTexMtx[idx] = texMtx;
+}
+
 void* fn_800DEF1C(J3DTexGenBlockBasic* block, u32 idx) {
     return block->mTexMtx[idx];
 }

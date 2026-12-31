@@ -556,18 +556,11 @@ extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* nam
         fn_8007C6F4(&arcName, name);
         dirEntry = JKRArchive_findResType(self, type);
         if (dirEntry != 0) {
-            const char* stringTable = self->mStringTable;
+            const JKRArchive* archive = self;
             SDIFileEntry* fileEntry = &self->mFiles[dirEntry->firstFileIndex];
 
             for (s32 i = 0; i < dirEntry->numEntries; i++) {
-                bool isSameName;
-
-                if (arcName.mHash != fileEntry->hash) {
-                    isSameName = false;
-                } else {
-                    isSameName = fn_8006D828(stringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF), arcName.mString) == 0;
-                }
-                if (isSameName) {
+                if (fn_8007BD84(archive, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
                     return fileEntry;
                 }
                 fileEntry++;
@@ -694,12 +687,13 @@ s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
 /* JKRArchive::check_mount_already */
 #pragma cplusplus on
 extern "C" JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
+    JSUPtrLink* link;
     JKRHeap* mountHeap = heap;
 
     if (mountHeap == 0) {
         mountHeap = lbl_8053A8AC;
     }
-    for (JSUPtrLink* link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
+    for (link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
         JKRArchive* archive = (JKRArchive*)link->mObject;
 
         if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == mountHeap) {

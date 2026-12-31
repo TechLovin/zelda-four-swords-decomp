@@ -1200,6 +1200,52 @@ typedef struct TRKEventQueue {
 extern TRKEventQueue lbl_804B6698; // gTRKEventQueue
 
 extern void* fn_80003488(void* dst, const void* src, u32 n); // TRK_memcpy
+extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't addressed as small data
+
+#define DSERR_MessageBufferReadError 0x302
+
+// TRKReadBuffer
+static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
+    s32 error = 0;
+    u32 bytesLeft = buffer->length - buffer->position;
+
+    if (length > bytesLeft) {
+        error = DSERR_MessageBufferReadError;
+        length = bytesLeft;
+    }
+    fn_80003488(data, &buffer->data[buffer->position], length);
+    buffer->position += length;
+    return error;
+}
+
+static inline s32 TRKReadBuffer1_ui8(TRKBuffer* buffer, u8* data) {
+    return TRKReadBuffer(buffer, data, sizeof(u8));
+}
+
+static inline s32 TRKReadBuffer1_ui32(TRKBuffer* buffer, u32* data) {
+    s32 error;
+    u8* bigEndianData;
+    u8* byteData;
+    u8 swapBuffer[sizeof(u32)];
+
+    if (gTRKBigEndian[0]) {
+        bigEndianData = (u8*)data;
+    } else {
+        bigEndianData = swapBuffer;
+    }
+
+    error = TRKReadBuffer(buffer, bigEndianData, sizeof(u32));
+
+    if (!gTRKBigEndian[0] && error == 0) {
+        byteData = (u8*)data;
+        byteData[0] = bigEndianData[3];
+        byteData[1] = bigEndianData[2];
+        byteData[2] = bigEndianData[1];
+        byteData[3] = bigEndianData[0];
+    }
+    return error;
+}
+
 extern s32 fn_800618C0(void);        // TRKTerminateSerialHandler
 extern s32 fn_80063500(void* mutex); // TRKReleaseMutex
 extern s32 fn_80063508(void* mutex); // TRKAcquireMutex

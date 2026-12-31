@@ -154,6 +154,18 @@ void fn_80024A00(void);
 JAITempoMgr* fn_80024A04(JAISeq* self);
 }
 
+extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos, void* audience, s32 param_4, s32 trackCount) {
+    self->unk_0x3A4 = param_4;
+    fn_80023D84(self, trackCount);
+    fn_800255A4(self, id, pos, audience);
+
+    if (self->mStrategyMgr != 0) {
+        self->mStrategy = self->mStrategyMgr->getStrategy(id);
+    } else {
+        self->mStrategy = 0;
+    }
+}
+
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
     if (self != NULL) {
         OSRestoreInterrupts(self->mInterruptState);

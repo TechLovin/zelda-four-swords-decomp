@@ -260,9 +260,9 @@ static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, u32 
     return false;
 }
 
-static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, const JAISeqDataRegion& region) {
+static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, JAISeqDataRegion region) {
     for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
-        if (intersects(region, ((JAISe*)link->mObject)->mSeqData)) {
+        if (intersectsRange(region.mAddr, region.mSize, ((JAISe*)link->mObject)->mSeqData)) {
             return true;
         }
     }
@@ -379,8 +379,8 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80022E94(JAISeMgr* self, const JAISeqDataRegion& region) {
-    u32 addr = region.mAddr;
     u32 size = region.mSize;
+    u32 addr = region.mAddr;
 
     for (s32 i = 0; i < 16; i++) {
         if (isUsingCategorySeqData(&self->mCategories[i], addr, size)) {

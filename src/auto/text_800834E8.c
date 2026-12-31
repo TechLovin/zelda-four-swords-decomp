@@ -208,7 +208,7 @@ extern "C" s32 fn_80083A3C(JKRHeap* heap) {
     return heap->getFreeSize();
 }
 
-/* JKRHeap::getMaxFreeBlock() is only called through the vtable; this is getTotalFreeSize() */
+/* JKRHeap::getTotalFreeSize() */
 extern "C" s32 fn_80083A68(JKRHeap* heap) {
     return heap->getTotalFreeSize();
 }
@@ -733,6 +733,18 @@ u32 fn_80084A44(u8* src, u32 srcLength, u8* dst, u32 dstLength, int compression)
         fn_8008A324(lbl_8045E688, 723, lbl_8053B750, lbl_8045E69C);
         return 0;
     }
+}
+
+extern "C" s32 fn_80084B1C(const JKRMemArchive* self, const void* resource) {
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+
+    if (fileEntry == 0) {
+        return -1;
+    }
+    if (!((fileEntry->typeFlagsAndNameOffset >> 24) & JKRARCHIVE_ATTR_COMPRESSION)) {
+        return ((const JKRFileLoader*)self)->getResSize(resource);
+    }
+    return JKRDecompExpandSize((const u8*)resource);
 }
 
 JKRSolidHeap* fn_80084BAC(u32 size, JKRHeap* parent, u8 errorFlag) {

@@ -1384,6 +1384,27 @@ extern "C" bool fn_800A8DC4(J2DTevBlock2* self, u32 index) {
     return true;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800A8E98(J2DTevBlock2* self, ResFONT* resFont) {
+    if (resFont == NULL) {
+        return false;
+    }
+    JUTFont* font = (JUTFont*)fn_80084370(0x70);
+    if (font != NULL) {
+        font = fn_80090DF0(font, resFont, NULL);
+    }
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag = (self->mUndeleteFlag & 0x7F) | 0x80;
+    return true;
+}
+
 #pragma pop
 
 #pragma push

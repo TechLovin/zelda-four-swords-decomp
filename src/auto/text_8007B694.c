@@ -43,7 +43,50 @@ typedef struct JKRDecompCommand {
     /* 0x48 */ OSMessage mMessage;
 } JKRDecompCommand;
 
+typedef struct OSThread OSThread;
+
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x0[0x18];
+} OSMutex; // size 0x18
+
+typedef struct DVDFileInfo {
+    /* 0x00 */ u8 unk_0x0[0x34];
+    /* 0x34 */ u32 length;
+    /* 0x38 */ void* callback;
+} DVDFileInfo; // size 0x3C
+
+typedef void (*DVDCallback)(s32 result, DVDFileInfo* fileInfo);
+
+typedef struct JKRDvdFile {
+    /* 0x00 */ JKRDisposer mDisposer;
+    /* 0x18 */ u8 unk_0x18[4];
+    /* 0x1C */ OSMutex mMutex;
+    /* 0x34 */ u8 unk_0x34[0x28];
+    /* 0x5C */ DVDFileInfo mFileInfo;
+    /* 0x98 */ struct JKRDvdFile* mThis; /* the DVD callback finds the file here, right after its DVDFileInfo */
+    /* 0x9C */ u8 unk_0x9C[0x24];
+    /* 0xC0 */ OSMessageQueue mMessageQueue;
+    /* 0xE0 */ u8 unk_0xE0[0x14];
+    /* 0xF4 */ OSThread* mThread;
+} JKRDvdFile;
+
+/* What a JKRDvdFile's DVD callback is given: the file info and the owner behind it. */
+typedef struct JKRDvdFileInfo {
+    /* 0x00 */ DVDFileInfo mFileInfo;
+    /* 0x3C */ JKRDvdFile* mFile;
+} JKRDvdFileInfo;
+
 extern u8 lbl_80498D50[]; /* JKRDisposer's vtable */
+
+s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);  // OSSendMessage
+s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); // OSReceiveMessage
+void fn_80043568(OSMutex* mutex);                                      // OSLockMutex
+void fn_80043644(OSMutex* mutex);                                      // OSUnlockMutex
+OSThread* fn_80045214(void);                                           // OSGetCurrentThread
+s32 fn_80048784(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCallback callback,
+                s32 prio); // DVDReadAsyncPrio
+s32 fn_8007EC48(JKRDvdFile* self);
+void fn_8007EC9C(s32 result, DVDFileInfo* fileInfo);
 
 void dtor_80084580(void* ptr);
 void fn_80042EBC(OSMessageQueue* queue, OSMessage* buffer, s32 count);

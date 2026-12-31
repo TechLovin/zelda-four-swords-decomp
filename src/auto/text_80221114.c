@@ -31,3 +31,9 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+void fn_80221114(UnkStruct_80221114* arg0) {
+    Vec3f pos;
+
+    Vec3f_set(&pos, arg0->unk_0x0C.x, arg0->unk_0x0C.y, lbl_8053FE78);
+    fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+}

@@ -29,12 +29,14 @@ public:
         i = count;
     }
 
+    char* getElement(u32 index) { return (char*)mArray + mSize * index; }
+
     /* dtor_800670F8 */
     ~PartialArrayDestructor() {
         char* element;
 
         if (i < mCount && mDtor != NULL) {
-            for (element = (char*)mArray + mSize * i; i > 0; i--) {
+            for (element = getElement(i); i > 0; i--) {
                 element -= mSize;
                 DTORCALL_COMPLETE(mDtor, element);
             }

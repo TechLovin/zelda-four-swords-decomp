@@ -745,4 +745,21 @@ JKRArcFinder* fn_800830C4(JKRArcFinder* self, s16 shouldDelete) {
     return self;
 }
 
+JKRFileLoader* fn_80083178(JKRFileLoader* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_80498E58;
+        if (lbl_8053A8A0 == self) {
+            lbl_8053A8A0 = NULL;
+        }
+        if (&self->mFileLoaderLink != NULL) {
+            fn_80086E44(&self->mFileLoaderLink, 0);
+        }
+        fn_8007E75C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus reset

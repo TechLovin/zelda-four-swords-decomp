@@ -30,3 +30,8 @@ void fn_800FD49C(void) {
 
 }
 
+void fn_800FD4A0(UnkPos_800FD4A0* self) {
+    self->unk_0x0C += lbl_8053C0B0;
+    self->unk_0x10 += lbl_8053C0B0;
+}
+

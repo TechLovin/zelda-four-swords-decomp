@@ -789,7 +789,7 @@ extern "C" J2DIndTexCoordScale* fn_800ADFCC(J2DIndBlockFull* self, u32 index) {
     return &self->mIndTexCoordScale[index];
 }
 
-J2DIndBlockFull* fn_800ADFE0(J2DIndBlockFull* self, s16 flag) {
+extern "C" J2DIndBlockFull* fn_800ADFE0(J2DIndBlockFull* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80499B70;
         fn_80066F84(self->mIndTexCoordScale, (void*)fn_800AE0B8, sizeof(J2DIndTexCoordScale), 4);

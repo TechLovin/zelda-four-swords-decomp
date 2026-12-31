@@ -80,13 +80,6 @@ void fn_801158B8(UnkActor_80116458* self);
 void fn_8010DF58(UnkActor_80116458* self);
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */
 
-/* draws a texture at pos if the layer is a visible one */
-static inline void drawTexture(s32 layer, const Vec3f* pos, void* texture, UnkDrawParams* params) {
-    if (layer < 8) {
-        fn_802F745C(lbl_8053AB10->unk_0x20, pos, texture, params);
-    }
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;

@@ -7456,6 +7456,17 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     return error;
 }
 
+s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length) {
+    const u8* bytes = data;
+    s32 error;
+    s32 i;
+
+    for (i = 0, error = 0; error == 0 && i < length; i++) {
+        error = TRKAppendBuffer1_ui8(buffer, bytes[i]);
+    }
+    return error;
+}
+
 s32 fn_80061554(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
     u32 bytesLeft;

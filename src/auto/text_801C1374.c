@@ -29,7 +29,7 @@ void fn_802D7440(void* self, s32 arg1);
 }
 
 static inline bool hasActor(UnkStruct_801C1374* self) {
-    return self->mActorId >= 0;
+    return self->mActorId >= 0 ? true : false;
 }
 
 extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {

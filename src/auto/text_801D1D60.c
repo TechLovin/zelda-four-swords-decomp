@@ -68,12 +68,17 @@ static inline void updateValue(AnimPlayer* anim) {
     anim->frameIndex = 0;
 }
 
-static inline void setFrame(AnimPlayer* anim, f32 frame) {
-    if (frame > anim->duration) {
-        frame = anim->duration;
-    } else if (frame < lbl_8053F040) {
-        frame = lbl_8053F040;
+static inline f32 clampF(f32 value, f32 min, f32 max) {
+    if (value > max) {
+        value = max;
+    } else if (value < min) {
+        value = min;
     }
+    return value;
+}
+
+static inline void setFrame(AnimPlayer* anim, f32 frame) {
+    frame = clampF(frame, lbl_8053F040, anim->duration);
     if (frame == anim->duration) {
         if (anim->frameCtrl.attribute == 2) {
             frame = lbl_8053F040;
@@ -83,4 +88,8 @@ static inline void setFrame(AnimPlayer* anim, f32 frame) {
     }
     anim->frameCtrl.frame = frame;
     updateValue(anim);
+}
+
+void fn_801D1D60(AnimPlayer* anim) {
+    setFrame(anim, fn_801CD664(anim->duration + 1));
 }

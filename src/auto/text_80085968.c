@@ -238,9 +238,9 @@ s32 fn_800873D4(JSUMemoryInputStream* self, s32 offset, s32 whence) {
 }
 
 #pragma cplusplus on
-/* JSUFileInputStream::getPosition */
-extern "C" s32 fn_800874C0(const JSUFileInputStream* self) {
-    return self->mPosition;
+/* JSUMemoryInputStream::getLength */
+extern "C" s32 fn_800874C0(const JSUMemoryInputStream* self) {
+    return self->mLength;
 }
 
 /* JSUFileInputStream's constructor */

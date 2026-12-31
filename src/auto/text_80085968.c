@@ -108,7 +108,43 @@ s32 fn_8008668C(JKRUnitHeap* self, void* ptr);
 
 void dtor_80084580(void* ptr);
 void fn_80086F44(JSUPtrList* self);
+JSUPtrList* fn_80086EDC(JSUPtrList* self, s16 shouldDelete); /* JSUPtrList::~JSUPtrList */
 #pragma cplusplus on
+struct JKRHeap;
+
+/* JSUTree<JKRHeap> */
+struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
+    JKRHeap* getObject() const { return (JKRHeap*)mObject; }
+    JSUHeapTree* getParent() const { return static_cast<JSUHeapTree*>(mList); }
+}; // size 0x1C
+
+class JKRDisposer {
+public:
+    /* 0x08 */ virtual ~JKRDisposer();
+
+    /* 0x04 */ JKRHeap* mDisposerHeap;
+    /* 0x08 */ JSUPtrLink mDisposerLink;
+}; // size 0x18
+
+struct JKRHeap : public JKRDisposer {
+    /* 0x08 */ virtual ~JKRHeap();
+
+    /* 0x18 */ u8 unk_0x18[0x18];
+    /* 0x30 */ u8* mStart;
+    /* 0x34 */ u8* mEnd;
+    /* 0x38 */ u32 mSize;
+    /* 0x3C */ u8 unk_0x3C[0x4];
+    /* 0x40 */ JSUHeapTree mChildTree;
+    /* 0x5C */ JSUPtrList mDisposerList;
+    /* 0x68 */ u8 mErrorFlag;
+    /* 0x69 */ u8 unk_0x69[0x3];
+}; // size 0x6C
+
+extern "C" {
+JKRHeap* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, bool errorFlag); /* JKRHeap::JKRHeap */
+void fn_800838F4(void* ptr, JKRHeap* heap);                                             /* JKRHeap::free */
+void fn_80085CB8(JKRUnitHeap* self);                                                    /* clears the bitmap */
+}
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 #pragma cplusplus reset
 

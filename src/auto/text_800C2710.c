@@ -2319,6 +2319,16 @@ extern "C" J3DGXColor fn_800CAEE0(J3DMaterialFactory* factory, s32 idx, s32 no) 
     return defaultColor;
 }
 
+extern "C" u8 fn_800CAF38(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mColorChanNumIdx != 0xFF) {
+        return factory->mpColorChanNum[initData->mColorChanNumIdx];
+    }
+    return 0;
+}
+
 extern "C" J3DBlend fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];

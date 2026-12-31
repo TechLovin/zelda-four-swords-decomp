@@ -1395,6 +1395,7 @@ u32 wcstombs(char* s, const u16* pwcs, u32 n) {
 
     return chars_written;
 }
+#pragma pop
 
 #pragma auto_inline off
 int fn_8006AEE4(const void* s1, const void* s2, u32 n) {

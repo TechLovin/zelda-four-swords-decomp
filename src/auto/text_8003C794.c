@@ -10,10 +10,8 @@ typedef struct UnkStreamFileTableData {
 
 #pragma cplusplus on
 struct UnkStreamFileTable {
-    bool isValid() const { return data != 0; }
-
     const char* getFilePath(int index) const {
-        if (!isValid()) {
+        if (data == 0) {
             return 0;
         }
         return (const char*)data + ((const u32*)data)[index + 2]; /* the offsets follow magic and count */

@@ -2,6 +2,8 @@
 #include "common.h"
 
 /* JSystem's JAudio code: JAUSoundObject, a set of sound handles tied to a position. */
+/* The original is C++: virtual calls need a real class, C function pointers don't reproduce them. */
+#pragma cplusplus on
 typedef struct JKRHeap JKRHeap;
 typedef struct JAISound JAISound;
 

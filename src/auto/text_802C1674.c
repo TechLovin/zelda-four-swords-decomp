@@ -68,6 +68,17 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
     fn_802D6D70(fn_802D6A9C(), &entryPos, &entryKey, params, id);
 }
 
+static inline void addEntryXY(f32 x, f32 y, f32 keyX, f32 keyY, u32 params, u32 id) {
+    Vec2f pos;
+    Vec2f key;
+
+    key.x = keyX;
+    key.y = keyY;
+    pos.x = x;
+    pos.y = y;
+    addEntryCopy(&pos, &key, params, id);
+}
+
 static inline BOOL canAddEntry(const UnkStruct_802C1674* self) {
     if (self->unk_0x240 == 4 && self->unk_0xC4 == 0) {
         if (self->unk_0x2AF == 0) {
@@ -91,22 +102,25 @@ static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
 }
 
 void fn_802C1674(UnkStruct_802C1674* self) {
-    if (self->unk_0x240 == 4 && self->unk_0xC4 == 0 && (self->unk_0x2AF != 0 ? TRUE : FALSE)) {
-        if (self->unk_0x2A8 != 0xFFFF) {
-            Vec2f pos;
-            Vec2f key;
-            u32 params = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29);
-            u32 id;
+    if (self->unk_0x240 != 4 || self->unk_0xC4 != 0) {
+        return;
+    } else if (self->unk_0x2AF == 0) {
+        return;
+    }
 
-            params = params | ((self->unk_0x280 & 0x1F) << 24) | (self->unk_0x2A8 << 8) | (u8)self->mLayer;
-            id = self->unk_0x238;
-            key.x = self->unk_0x230;
-            key.y = self->unk_0x234;
-            pos.x = self->mPosX;
-            pos.y = self->mPosY;
-            addEntryCopy(&pos, &key, params, id);
-            self->unk_0x2A8 = 0xFFFF;
-            self->unk_0x2AF = 0;
-        }
+    if (self->unk_0x2A8 != 0xFFFF) {
+        Vec2f pos;
+        Vec2f key;
+        u32 params = joinParams(getPlayerParam(self->unk_0x23C), self->unk_0x2B5, self->unk_0x280, self->unk_0x2A8,
+                                self->mLayer);
+        u32 id = self->unk_0x238;
+
+        key.x = self->unk_0x230;
+        key.y = self->unk_0x234;
+        pos.x = self->mPosX;
+        pos.y = self->mPosY;
+        addEntryCopy(&pos, &key, params, id);
+        self->unk_0x2A8 = 0xFFFF;
+        self->unk_0x2AF = 0;
     }
 }

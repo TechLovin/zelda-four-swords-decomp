@@ -105,11 +105,12 @@ extern void* lbl_804989BC[]; /* TParseResource vtable */
 
 #pragma cplusplus on
 /* std::iterator, the empty base of JGadget's iterators */
+template <typename T>
 struct std_iterator {};
 
 /* JGadget::TNodeLinkList */
 struct TNodeLinkList {
-    struct iterator : public std_iterator {
+    struct iterator : public std_iterator<TLinkListNode> {
         explicit iterator(TLinkListNode* node) { mNode = node; }
 
         iterator& operator++() {
@@ -2351,6 +2352,23 @@ extern "C" void fn_80078674(TSequenceProcessor* self, u16 code, const void* data
             break;
     }
 }
+
+#pragma cplusplus on
+extern "C" const char* fn_80078744(TSequenceProcessor* self) {
+    return TSequenceProcessor_getEntry_code(self, self->mJumpTarget);
+}
+
+#pragma cplusplus on
+extern "C" const char* fn_800787A8(TSequenceProcessor* self, u32 index) {
+    const TResource* resource = (const TResource*)self->unk_0x04[1];
+
+    return TSequenceProcessor_getEntry(self, ((const TResourceInfoBlock*)resource->mInfo)->mGroupID,
+                                       ((const u16*)self->mJumpTarget)[index]);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 extern u8 lbl_80498A10[];

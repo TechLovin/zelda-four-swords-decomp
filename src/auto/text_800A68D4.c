@@ -2036,6 +2036,7 @@ extern "C" void fn_800ADE68(J2DPEBlock* self) {
     self->mDither = lbl_8053BB1C;
 }
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DPEBlock::setGX */
 extern "C" void fn_800ADEAC(J2DPEBlock* self) {
     fn_8005EEB0(J2DAlphaComp_getComp0(&self->mAlphaComp), J2DAlphaComp_getRef0(&self->mAlphaComp),
@@ -2044,6 +2045,7 @@ extern "C" void fn_800ADEAC(J2DPEBlock* self) {
     J2DBlend_setGX(&self->mBlend);
     fn_8005F674(self->mDither);
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 u32 fn_800ADF0C(void) {
     return 'IBLF';

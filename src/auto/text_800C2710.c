@@ -2075,6 +2075,23 @@ void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
         *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset + (s32)self->base.mFrame];
     }
 }
+
+J3DAnmColor* fn_800C69D8(J3DAnmColor* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A8E8;
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_8049AA08;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma auto_inline reset
 
 s32 fn_800C6A4C(void) {

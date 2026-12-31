@@ -43,3 +43,16 @@ static inline u32 getPortButtons(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
     }
     return self->unk_0x34[port] & mask;
 }
+
+u32 fn_80309A9C(UnkStruct_8030ABFC* self, u32 mask, s32 playerCount) {
+    s32 count = playerCount == -1 ? fn_80138A30(lbl_8053AAF8) : playerCount;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        u32 buttons = getPortButtons(self, getPlayerPort(i), mask);
+        if (buttons != 0) {
+            return buttons;
+        }
+    }
+    return 0;
+}

@@ -49,16 +49,17 @@ s32 fn_80350530(UnkActor* self) {
             f32 x = self->mPos.x;
             f32 y = self->mPos.y;
             f32 rangeSq = lbl_80542618;
+            Vec3f* pos;
             f32 dx;
             f32 dy;
 
             if (wasInRange) {
-                f32 range = lbl_8054261C + self->unk_0x260;
-                rangeSq = range * range;
+                rangeSq = square(lbl_8054261C + self->unk_0x260);
             }
-            dx = x - fn_8023E724(i)->x;
-            dy = y - fn_8023E724(i)->y;
-            if (dx * dx + dy * dy < rangeSq && lbl_805425D8 == fn_8023E724(i)->z) {
+            pos = fn_8023E724(i);
+            dx = x - pos->x;
+            dy = y - pos->y;
+            if (square(dx) + square(dy) < rangeSq && lbl_805425D8 == fn_8023E724(i)->z) {
                 if (!wasInRange) {
                     fn_801F0E34(self, 0x30009, 0);
                     self->unk_0x27C = 0;

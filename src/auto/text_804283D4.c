@@ -532,17 +532,23 @@ void fn_8042E53C(THPReadBuffer* readBuffer) {
 }
 
 void fn_8042AFD4(MovieOpenThread* self, OSMessage readBuffer);
+/* PushReadedBuffer2 */
+void fn_8042E564(THPReadBuffer* readBuffer) {
+    fn_8042AFD4(lbl_8053AE7C, readBuffer);
+}
+
 OSMessage fn_8042B0AC(MovieOpenThread* self);
+/* PopReadedBuffer */
 THPReadBuffer* fn_8042E58C(void) {
     return fn_8042B0AC(lbl_8053AE7C);
 }
 
+/* PushDecodedAudioBuffer */
 void fn_8042E5B0(THPAudioBuffer* audioBuffer) {
     fn_8042A6DC(lbl_8053AE84, audioBuffer);
 }
 
-void fn_8042AFD4(MovieOpenThread* self, OSMessage readBuffer);
-OSMessage fn_8042B0AC(MovieOpenThread* self);
+/* PopFreeAudioBuffer */
 THPAudioBuffer* fn_8042E5D8(void) {
     return fn_8042A778(lbl_8053AE84);
 }

@@ -87,7 +87,9 @@ struct JAISound {
     /* 0x20 */ virtual JASTrack* getTrack();
     /* 0x24 */ virtual JASTrack* getChildTrack(s32 index);
 
-    /* 0x04 */ u8 unk_0x4[0x94];
+    /* 0x04 */ u8 unk_0x4[0x1A];
+    /* 0x1E */ u8 mState;
+    /* 0x1F */ u8 unk_0x1F[0x79];
 }; // size 0x98
 
 struct JSUPtrLink {

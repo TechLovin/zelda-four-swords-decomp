@@ -75,6 +75,15 @@ void fn_80453830(UnkStruct_803B7B90* self) {
     self->unk_0xC = -1;
 }
 
+BOOL fn_80453848(UnkStruct_80453848* self) {
+    BOOL result = FALSE;
+
+    if ((self->unk_0xF4 & 8) && self->unk_0xD0 + self->unk_0xDC == 0) {
+        result = TRUE;
+    }
+    return result;
+}
+
 void fn_80453874(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->x = x;
     vec->y = y;

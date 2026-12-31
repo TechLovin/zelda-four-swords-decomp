@@ -18,24 +18,11 @@ typedef struct UnkStruct_8050EC80 {
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
 
-static inline BOOL isEntryBitSet(s32 entry, s32 index, s32 bit) {
-    u32 mask;
-
-    if (index < 0 || index > 7) {
-        return FALSE;
+static inline u8 isLastBitSet(const UnkEntry_8050EC80* entry) {
+    if (entry->unk_0x14 & 0x80000000) {
+        return TRUE;
     }
-    mask = 1 << (index * 4 + bit);
-    return (mask & lbl_8050EC80.mEntries[entry].unk_0x14) != 0;
-}
-
-static inline BOOL isIndexBitSet(s32 index, s32 bit) {
-    u32 mask;
-
-    if (index < 0 || index > 7) {
-        return FALSE;
-    }
-    mask = 1 << (index * 4 + bit);
-    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+    return FALSE;
 }
 
 void fn_803B8C74(u8 value) {
@@ -50,7 +37,7 @@ BOOL fn_803B90E4(s32 entry, s32 arg1) {
     if (arg1 < 3) {
         return TRUE;
     }
-    if (lbl_8050EC80.mEntries[entry].unk_0x14 & 0x80000000) {
+    if (isEntryBitSet(entry, 7, 3)) {
         return TRUE;
     }
     return FALSE;
@@ -60,7 +47,7 @@ BOOL fn_803B9120(s32 arg0) {
     if (arg0 < 3) {
         return TRUE;
     }
-    if (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & 0x80000000) {
+    if (isIndexBitSet(7, 3)) {
         return TRUE;
     }
     return FALSE;

@@ -3692,8 +3692,8 @@ void fn_800C9D1C(void) {
 }
 
 /* J3DCurrentMtx::setCurrentTexMtx */
-static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4, u8 mtx5,
-                                                  u8 mtx6, u8 mtx7) {
+static inline void J3DCurrentMtx_setCurrentTexMtx(u32* currentMtx, u32 mtx0, u32 mtx1, u32 mtx2, u32 mtx3, u32 mtx4,
+                                                  u32 mtx5, u32 mtx6, u32 mtx7) {
     currentMtx[0] = mtx0 << 6 | mtx1 << 12 | mtx2 << 18 | mtx3 << 24;
     currentMtx[1] = mtx4 | mtx5 << 6 | mtx6 << 12 | mtx7 << 18;
 }

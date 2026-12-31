@@ -386,6 +386,16 @@ static inline Cell* DLExtract(Cell* list, Cell* cell) {
     return list;
 }
 
+void fn_80066994(CircleBuffer* cb, void* buffer, u32 size) {
+    cb->start = buffer;
+    cb->size = size;
+    cb->readPtr = cb->start;
+    cb->writePtr = cb->start;
+    cb->bytesToRead = 0;
+    cb->bytesToWrite = cb->size;
+    fn_80066DDC(&cb->unk_0x18);
+}
+
 s32 fn_800669E4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }

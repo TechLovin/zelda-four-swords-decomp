@@ -3935,15 +3935,32 @@ void fn_8005A300(void) {
     }
 }
 
+OSThread* fn_8005A400(void) {
+    BOOL enabled;
+    OSThread* prev = lbl_8053A6D0;
+
+    enabled = OSDisableInterrupts();
+    lbl_8053A6D0 = fn_80045214();
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+
 // __GXXfVtxSpecs
 static inline void GXXfVtxSpecs(void) {
     u32 nCols;
     u32 nNrm;
     u32 nTex;
 
-    nNrm = __GXData->hasBiNrms ? 2 : __GXData->hasNrms ? 1 : 0;
-    nCols = (33 - __cntlzw((__GXData->vcdLo >> 13) & 0xF)) / 2;
-    nTex = (33 - __cntlzw(__GXData->vcdHi & 0xFFFF)) / 2;
+    if (__GXData->hasBiNrms) {
+        nNrm = 2;
+    } else if (__GXData->hasNrms) {
+        nNrm = 1;
+    } else {
+        nNrm = 0;
+    }
+
+    nCols = (u32)(33 - __cntlzw((__GXData->vcdLo >> 13) & 0xF)) / 2;
+    nTex = (u32)(33 - __cntlzw((u16)__GXData->vcdHi)) / 2;
 
     GX_WRITE_XF_REG(8, nCols | (nNrm << 2) | (nTex << 4));
     __GXData->bpSent = 1;
@@ -3959,6 +3976,26 @@ GXFifoObj* fn_8005A454(void) {
 
 GXFifoObj* fn_8005A45C(void) {
     return lbl_8053A6CC;
+}
+
+void fn_8005A958(void) {
+    GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
+    GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
+    GXXfVtxSpecs();
+}
+
+void fn_8005ACEC(GXVtxDescList* attrPtr) {
+    s32 attr;
+
+    for (attr = 0; attr <= GX_VA_TEX7; attr++) {
+        attrPtr[attr].attr = attr;
+        fn_8005AB38(attr, &attrPtr[attr].type);
+    }
+
+    attrPtr[attr].attr = GX_VA_NBT;
+    fn_8005AB38(GX_VA_NBT, &attrPtr[attr].type);
+    attr++;
+    attrPtr[attr].attr = GX_VA_NULL;
 }
 
 void fn_8005D160(void *arg0, s32 *arg1) {

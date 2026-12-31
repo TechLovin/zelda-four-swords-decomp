@@ -94,6 +94,21 @@ typedef struct UnkStruct_802D7544 {
     /* 0x9968 */ u8 unk_0x9968[10][10][256];
 } UnkStruct_802D7544;
 
+/* where the 0xC8-byte entries start is a guess */
+typedef struct UnkEntry_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x68];
+    /* 0x68 */ u8 unk_0x68;
+    /* 0x69 */ u8 unk_0x69;
+    /* 0x6A */ u8 unk_0x6A[0x5E];
+} UnkEntry_8050EC80; // size 0xC8
+
+typedef struct UnkStruct_8050EC80 {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ s32 mIndex;
+    /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
+} UnkStruct_8050EC80;
+
+extern UnkStruct_8050EC80 lbl_8050EC80;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_804A9530[19][4];

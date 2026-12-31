@@ -290,7 +290,7 @@ typedef struct SinCosEntry {
 
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 
-f32 fn_800EF258(f32 time, u16 keyNum, const void* keyFrames); // JPACalcKeyAnmValue
+f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames); // JPACalcKeyAnmValue
 
 enum JPAVolumeType {
     VOL_Cube,

@@ -1,5 +1,14 @@
 /* Functions from 0x8002E90C to 0x8003046C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Handler {
+    /* 0x00 */ void* vtable;
+} Handler;
+typedef struct HandlerTable {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ Handler* handlers[240];
+} HandlerTable;
+
 
 #pragma use_lmw_stmw on
 
@@ -269,6 +278,19 @@ JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->unk_0x30 = 0;
     self->mNext = NULL;
     self->mPrev = NULL;
+    return self;
+}
+
+HandlerTable* fn_8002F1E4(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804919D0;
+        if (self != NULL) {
+            self->vtable = lbl_804919E4;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
     return self;
 }
 

@@ -387,6 +387,19 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
 }
 
 extern u8 lbl_8049BA0C[];
+HandlerTable* fn_800BDC0C(HandlerTable* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049BA0C;
+        if (self != NULL) {
+            self->vtable = lbl_8049A650;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 J3DColorChan* fn_800BDC68(J3DColorChan* self) {
     const J3DColorChanInfo* info = &lbl_8053BBD8;
     self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask,

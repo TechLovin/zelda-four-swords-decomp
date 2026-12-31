@@ -14,3 +14,10 @@ typedef struct UnkStruct_8039FB28 {
     /* 0x2D4 */ u8 unk_0x2D4[0x4];
     /* 0x2D8 */ UnkActor_8039FB28* unk_0x2D8;
 } UnkStruct_8039FB28;
+
+void fn_8039FB28(UnkStruct_8039FB28* self) {
+    if (self->unk_0x2D8->unk_0x1AA != 0) {
+        self->unk_0x2C0[self->unk_0x2D0++] = -1;
+        self->unk_0x2C0[self->unk_0x2D0++] = -2;
+    }
+}

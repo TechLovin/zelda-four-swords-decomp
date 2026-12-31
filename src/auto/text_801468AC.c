@@ -51,7 +51,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline void setState(UnkActor_801468AC* self, s32 state) {
+static inline void setState(UnkActor_801468AC* self, int state) {
     self->unk_0x230 = state;
 }
 
@@ -70,24 +70,20 @@ void fn_801468AC(UnkActor_801468AC* self) {
     self->unk_0x234 = 0x3FF;
     self->unk_0x240 = self->unk_0x90 & 3;
     self->unk_0xB0 = 0x21000;
-    switch (self->unk_0x240) {
-        default: {
-            s32 layer;
+    if (self->unk_0x240 != 1) {
+        s32 layer;
 
-            self->unk_0x44 = lbl_8053D070;
-            self->unk_0x230 = 0;
-            layer = self->mLayer;
-            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
-                self->unk_0x10 -= self->unk_0x14;
-                self->unk_0x14 = lbl_8053D050;
-                self->unk_0x44 = lbl_8053D050;
-                self->unk_0x40 = lbl_8053D074;
-                self->unk_0x230 = 2;
-            }
-            break;
+        self->unk_0x44 = lbl_8053D070;
+        setState(self, 0);
+        layer = self->mLayer;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+            self->unk_0x10 -= self->unk_0x14;
+            self->unk_0x14 = lbl_8053D050;
+            self->unk_0x44 = lbl_8053D050;
+            self->unk_0x40 = lbl_8053D074;
+            setState(self, 2);
         }
-        case 1:
-            self->unk_0x230 = 4;
-            break;
+    } else {
+        setState(self, 4);
     }
 }

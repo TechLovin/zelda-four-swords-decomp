@@ -1399,6 +1399,10 @@ void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
+void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
+    fn_80089CD0(self, x, y, lbl_8053B7E8, string);
+}
+
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {
     u32 i;

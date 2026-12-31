@@ -1342,5 +1342,16 @@ extern "C" int fn_800C2448(J3DDrawBuffer* self, J3DMatPacket* packet) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" int fn_800C249C(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+    packet->mpNextPacket = self->mpBuffer[0];
+    self->mpBuffer[0] = packet;
+    return 1;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 

@@ -229,10 +229,8 @@ extern void stateReady(void);
 extern void __DVDStoreErrorCode(u32 error);
 
 // Dolphin SDK dvdlow.c
-extern volatile BOOL StopAtNextInt_8053A4A0;
-extern DVDLowCallback Callback_8053A4A8;
-extern volatile BOOL WaitingCoverClose_8053A4BC;
-extern volatile BOOL lbl_8053A4C0; // Breaking
+extern BOOL WaitingCoverClose_8053A4BC;
+extern BOOL lbl_8053A4C0; // Breaking
 extern volatile u32 WorkAroundType_8053A4C4;
 extern u32 WorkAroundSeekLocation_8053A4C8;
 
@@ -1195,6 +1193,62 @@ void fn_80046DFC(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 
     m[2][3] = 1.0f;
 }
 
+BOOL fn_80047E44(u32 subcmd, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xE2000000 | subcmd;
+    regs[7] = 1;
+    OSCreateAlarm(&AlarmForTimeout_804B5878);
+    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    return TRUE;
+}
+
+BOOL fn_80047ED0(BOOL enable, u32 size, DVDLowCallback callback) {
+    volatile u32* regs = (volatile u32*)0xCC006000;
+
+    Callback_8053A4A8 = callback;
+    StopAtNextInt_8053A4A0 = FALSE;
+    regs[2] = 0xE4000000 | (enable ? 0x10000 : 0) | size;
+    regs[7] = 1;
+    OSCreateAlarm(&AlarmForTimeout_804B5878);
+    OSSetAlarm(&AlarmForTimeout_804B5878, OSSecondsToTicks(10), AlarmHandlerForTimeout);
+    return TRUE;
+}
+
+void DVDLowReset(void) {
+    volatile u32* piRegs = (volatile u32*)0xCC003000;
+    u32 resetCode;
+    s64 start;
+
+    ((volatile u32*)0xCC006000)[1] = 2;
+    resetCode = piRegs[9];
+    piRegs[9] = (resetCode & ~4) | 1;
+    start = __OSGetSystemTime();
+    while (__OSGetSystemTime() - start < OSMicrosecondsToTicks(12)) {
+    }
+    piRegs[9] = resetCode | 5;
+    ResetOccurred_8053A4B8 = TRUE;
+    LastResetEnd_8053A4B0 = __OSGetSystemTime();
+}
+
+BOOL fn_80048028(void) {
+    StopAtNextInt_8053A4A0 = TRUE;
+    lbl_8053A4C0 = TRUE;
+    return TRUE;
+}
+
+DVDLowCallback fn_8004803C(void) {
+    DVDLowCallback old;
+
+    ((volatile u32*)0xCC006000)[1] = 0;
+    WaitingCoverClose_8053A4BC = FALSE;
+    old = Callback_8053A4A8;
+    Callback_8053A4A8 = NULL;
+    return old;
+}
+
 void __DVDLowSetWAType(u32 type, u32 location) {
     BOOL enabled;
 
@@ -1693,6 +1747,20 @@ BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVD
     return idle;
 }
 
+BOOL fn_8004A678(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback) {
+    BOOL idle;
+
+    block->command = 4;
+    block->addr = addr;
+    block->length = length;
+    block->offset = offset;
+    block->transferredSize = 0;
+    block->callback = callback;
+
+    idle = issueCommand(2, block);
+    return idle;
+}
+
 BOOL DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback) {
     BOOL idle;
 
@@ -1700,6 +1768,29 @@ BOOL DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback call
     block->addr = diskID;
     block->length = sizeof(DVDDiskID);
     block->offset = 0;
+    block->transferredSize = 0;
+    block->callback = callback;
+
+    idle = issueCommand(2, block);
+    return idle;
+}
+
+BOOL fn_8004A81C(DVDCommandBlock* block, DVDCBCallback callback) {
+    BOOL idle;
+
+    block->command = 7;
+    block->callback = callback;
+
+    idle = issueCommand(1, block);
+    return idle;
+}
+
+BOOL DVDInquiryAsync(DVDCommandBlock* block, DVDDriveInfo* info, DVDCBCallback callback) {
+    BOOL idle;
+
+    block->command = 14;
+    block->addr = info;
+    block->length = sizeof(DVDDriveInfo);
     block->transferredSize = 0;
     block->callback = callback;
 
@@ -2562,17 +2653,17 @@ s32 fn_80063510(void) {
 }
 
 void fn_800635E8(void* dst, int val, u32 n) {
-    u8* cp = (u8*)dst - 1;
     u32 v = (u8)val;
-    u32* lp;
     u32 i;
 
+    dst = (u8*)dst - 1;
+
     if (n >= 32) {
-        i = ~(u32)cp & 3;
+        i = ~(u32)dst & 3;
         if (i) {
             n -= i;
             do {
-                *++cp = v;
+                *++((u8*)dst) = v;
             } while (--i);
         }
 
@@ -2580,35 +2671,36 @@ void fn_800635E8(void* dst, int val, u32 n) {
             v |= v << 24 | v << 16 | v << 8;
         }
 
+        dst = (u32*)((u8*)dst + 1) - 1;
+
         i = n >> 5;
-        lp = (u32*)(cp - 3);
         if (i) {
             do {
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
-                *++lp = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
+                *++((u32*)dst) = v;
             } while (--i);
         }
 
         i = (n & 31) >> 2;
         if (i) {
             do {
-                *++lp = v;
+                *++((u32*)dst) = v;
             } while (--i);
         }
 
-        cp = (u8*)lp + 3;
+        dst = (u8*)((u32*)dst + 1) - 1;
         n &= 3;
     }
 
     if (n) {
         do {
-            *++cp = v;
+            *++((u8*)dst) = v;
         } while (--n);
     }
 }

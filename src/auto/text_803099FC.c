@@ -18,3 +18,11 @@ typedef struct UnkStruct_8030ABFC {
 void fn_803099FC(void) {
 
 }
+
+BOOL fn_80309A00(UnkStruct_8030ABFC* self, s32 port) {
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    return self->unk_0xB4[port] >= 1;
+}
+

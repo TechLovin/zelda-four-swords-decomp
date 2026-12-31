@@ -47,3 +47,50 @@ typedef struct UnkActor_801B49DC {
 extern const f32 lbl_8053E9C0;
 extern const f32 lbl_8053E9EC;
 extern const f32 lbl_8053EA08;
+
+void fn_801B49DC(UnkActor_801B49DC* self) {
+    self->unk_0x060.x0 = lbl_8053EA08;
+    self->unk_0x060.y0 = lbl_8053EA08;
+    self->unk_0x060.x1 = lbl_8053E9EC;
+    self->unk_0x060.y1 = lbl_8053E9EC;
+    self->unk_0x070.x0 = lbl_8053EA08;
+    self->unk_0x070.y0 = lbl_8053EA08;
+    self->unk_0x070.x1 = lbl_8053E9EC;
+    self->unk_0x070.y1 = lbl_8053E9EC;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->mType = self->mParams & 0xFF;
+    self->unk_0x254 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x258 = (self->mParams >> 8) & 0xF;
+    self->unk_0x24C = 0;
+    self->mInitialPos.x = self->mPos.x;
+    self->mInitialPos.y = self->mPos.y;
+    self->mInitialPos.z = self->mPos.z;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053E9C0;
+    self->unk_0x25C = 0;
+    self->unk_0x094 = 0;
+    self->unk_0x1A8 = 0;
+
+    switch (self->mType) {
+        case 0:
+            self->mState = 0;
+            break;
+        case 2:
+            self->mState = 1;
+            break;
+        case 1:
+            self->mState = 2;
+            break;
+        case 3:
+        case 7:
+            self->mState = 4;
+            break;
+        default:
+            self->mState = 10;
+            break;
+    }
+}

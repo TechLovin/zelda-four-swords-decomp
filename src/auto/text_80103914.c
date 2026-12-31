@@ -82,3 +82,23 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80103914(UnkActor_80103914* self) {
+    switch (self->unk_0x234) {
+        case 2:
+            break;
+        case 0:
+            fn_80103348(self);
+            break;
+        case 1:
+            if (self->unk_0x230 == 2) {
+                UnkDrawParams params;
+                void* texture;
+
+                UnkDrawParams_init(&params);
+                texture = fn_804032E8('TIMG', lbl_80463BD0);
+                fn_801EFD34(self, texture, &params, -1, lbl_8053C1D0, lbl_8053C1D0, lbl_8053C1D0);
+            }
+            break;
+    }
+}

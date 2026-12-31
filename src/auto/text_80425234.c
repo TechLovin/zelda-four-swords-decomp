@@ -65,7 +65,7 @@ void fn_80425234(UnkStruct_80425128* self, s32 player, s32 amount, u8 arg3) {
     }
 
     if (amount >= 1000 || amount <= -1000) {
-        self->unk_0x1F8[player] = __abs(amount) / 100;
+        self->unk_0x1F8[player] = abs(amount) / 100;
         self->unk_0x200[player] = 0;
     } else {
         fn_80230FD0(player, 0x20034);

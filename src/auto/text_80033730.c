@@ -161,13 +161,14 @@ s32 fn_80033C48(s32 unused, void* obj, u32* args) {
     return 0;
 }
 
-s32 fn_80033C74(void* self, JASTrack* track, u32* args) {
+#pragma cplusplus on
+extern "C" s32 fn_80033C74(void* self, JASTrack* track, u32* args) {
     if (JASSeqParser_conditionCheck(self, track, args[0])) {
         fn_80035FF8(track, args[1]);
     }
     return 0;
 }
-
+#pragma cplusplus reset
 s32 fn_80033D80(s32 unused, void* obj) {
     return fn_800360E8(obj) ? 0 : 0;
 }

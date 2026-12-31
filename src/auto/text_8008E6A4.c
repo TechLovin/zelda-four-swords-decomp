@@ -884,6 +884,45 @@ u8 fn_80090F40(JUTResFont* self, const void* resFont, void* heap) {
     return TRUE;
 }
 
+void fn_800910F8(JUTResFont* self); /* JUTResFont::countBlock */
+#pragma cplusplus on
+extern "C" u8 fn_80090FC0(JUTResFont* self, const void* resFont, void* heap) {
+    fn_80090EF0(self);
+    fn_80090F14(self);
+    fn_8008CC6C(self);
+
+    if (resFont == NULL) {
+        return FALSE;
+    }
+
+    self->mResFont = (ResFONT*)resFont;
+    self->mValid = TRUE;
+    fn_800910F8(self);
+
+    self->mpMemBlocks = (void**)fn_80084514(
+        (self->mWid1BlockNum + self->mGly1BlockNum + self->mMap1BlockNum) * sizeof(void*), heap, 0);
+    if (self->mpMemBlocks == NULL) {
+        return FALSE;
+    }
+
+    void** blocks = self->mpMemBlocks;
+    if (self->mWid1BlockNum != 0) {
+        self->mpWidthBlocks = (ResFontWid1**)blocks;
+        blocks += self->mWid1BlockNum;
+    }
+    if (self->mGly1BlockNum != 0) {
+        self->mpGlyphBlocks = (ResFontGly1**)blocks;
+        blocks += self->mGly1BlockNum;
+    }
+    if (self->mMap1BlockNum != 0) {
+        self->mpMapBlocks = (ResFontMap1**)blocks;
+    }
+
+    ((JUTResFontVirtual*)self)->setBlock();
+    return TRUE;
+}
+#pragma cplusplus reset
+
 void fn_80089084(const char* message); /* JUTReportConsole */
 extern const char lbl_8045EDEC[];      /* "JUTResFont: Unknown data block\n" */
 void fn_800910F8(JUTResFont* self) {

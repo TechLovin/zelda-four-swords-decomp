@@ -79,8 +79,9 @@ struct JSUPtrList {
 /* JSUTree<J2DPane> */
 struct JSUPaneTree : public JSUPtrList, public JSUPtrLink {
     void init(J2DPane* owner) {
-        JSUPtrList::init();
-        JSUPtrLink::init(owner);
+        JSUPaneTree* tree = this;
+        tree->JSUPtrList::init();
+        tree->JSUPtrLink::init(owner);
     }
     void destroy();
 
@@ -710,12 +711,16 @@ extern "C" J2DPane* fn_80094C4C(J2DPane* self, u64 tag, const TBox2& bounds) {
 }
 #pragma cplusplus on
 extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __restrict bounds) {
+    f32 x0 = bounds.i.x;
+    f32 y0 = bounds.i.y;
+    f32 x1 = bounds.f.x;
+    f32 y1 = bounds.f.y;
+
     self->mKind = 'PAN1';
     self->mVisible = true;
     self->mInfoTag = tag;
     self->mUserInfoTag = 0;
-    self->mBounds.i.set(bounds.i.x, bounds.i.y);
-    self->mBounds.f.set(bounds.f.x, bounds.f.y);
+    self->mBounds.set(x0, y0, x1, y1);
     fn_80094A1C(self);
     fn_80095218(self, 0);
     self->calcMtx();

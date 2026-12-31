@@ -27,3 +27,20 @@ void fn_80458508(void* arg0, s32 arg1);
 void* dtor_801F593C(void* self, s16 flag); /* base destructor */
 void dtor_80084580(void* ptr);             /* operator delete */
 
+UnkActor* fn_801A7B98(UnkActor* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_804A2E30;
+        if ((self->unk_0x260 == 0 || self->unk_0x260 == 1) && (self->unk_0x230 == 4 || self->unk_0x230 == 5)) {
+            fn_8022B1C8();
+            if (lbl_8053AAF8->unk_0x4C != 9) {
+                fn_80138B7C(lbl_8053AAF8);
+                fn_80458508(lbl_8053AF80, 0);
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

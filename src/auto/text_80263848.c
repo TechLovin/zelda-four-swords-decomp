@@ -6,3 +6,7 @@ typedef struct UnkStruct_80263848 {
     /* 0x458 */ u8 unk_0x458;
     /* 0x459 */ u8 unk_0x459;
 } UnkStruct_80263848;
+
+void fn_80263848(UnkStruct_80263848* self) {
+    self->unk_0x458 = 0;
+}

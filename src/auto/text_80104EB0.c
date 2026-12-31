@@ -34,3 +34,53 @@ void fn_80230FD0(s32 index, s32 arg1);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8023F264(s32 player);
 u8 fn_8030C210(void* self, Vec3f* pos);
+
+s32 fn_80104EB0(UnkStruct_80104EB0* self) {
+    s32 i;
+
+    if (!(self->unk_0x090 & 0x40)) {
+        return TRUE;
+    }
+    switch (self->mState) {
+    case 0:
+        if (fn_8023077C()) {
+            self->mState++;
+            self->mTimer = 30;
+        }
+        break;
+    case 1:
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i)) {
+                fn_8030C210(lbl_8053AB10->unk_0x24, fn_8023E724(i));
+            }
+        }
+        self->mTimer--;
+        if (self->mTimer == 0) {
+            self->mFrame++;
+            for (i = 0; i < 4; i++) {
+                if (fn_8023F264(i)) {
+                    fn_80230498(i, fn_8023E724(i), self->mFrame + 0xDB, 0xFF, -0x80, -0x80, 1);
+                    if (self->mFrame == 1) {
+                        fn_80230FD0(i, 0x10001);
+                    }
+                }
+            }
+            self->mTimer = 2;
+            if (self->mFrame == 13) {
+                self->mState++;
+                self->mTimer = 50;
+            }
+        }
+        break;
+    case 2:
+        self->mTimer--;
+        if (self->mTimer == 0) {
+            self->mState = 0;
+            self->mFrame = 0;
+            fn_80230534(0);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}

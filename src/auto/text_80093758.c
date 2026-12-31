@@ -749,10 +749,10 @@ extern "C" void fn_800946C0(J2DGrafContext* self, const TBox2& box) {
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-extern "C" void fn_800947D0(J2DGrafContext* __restrict self, const TVec2* __restrict pos) {
-    self->line(self->mPrevPos, *pos);
-    self->mPrevPos.x = pos->x;
-    self->mPrevPos.y = pos->y;
+extern "C" void fn_800947D0(J2DGrafContext* __restrict self, TVec2 pos) {
+    self->line(self->mPrevPos, pos);
+    self->mPrevPos.x = pos.x;
+    self->mPrevPos.y = pos.y;
 }
 
 #pragma cplusplus reset

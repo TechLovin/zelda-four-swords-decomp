@@ -910,7 +910,7 @@ extern "C" JKRSolidHeap* fn_80084D1C(JKRSolidHeap* self, s16 flag) {
     if (self != 0) {
         self->vtbl = lbl_80498F48;
         fn_8008425C(self);
-        fn_80083660(self, 0);
+        fn_80083660((JKRHeap*)self, 0);
         if (flag > 0) {
             dtor_80084580(self);
         }

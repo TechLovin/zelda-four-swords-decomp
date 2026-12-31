@@ -37,3 +37,19 @@ public:
 extern "C" {
 extern const s32 lbl_80463EE0[4];
 }
+
+extern "C" void fn_80105068(UnkClass_80105068* self) {
+    for (int i = 0; i < 4; i++) {
+        self->unk_0x230[i] = (self->unk_0x090 >> lbl_80463EE0[i]) & 0x1F;
+    }
+    self->unk_0x240 = self->unk_0x090 & 0xF;
+    self->unk_0x244 = self->unk_0x090 & 0x10;
+    self->unk_0x24C = 0;
+    self->unk_0x24D = 0;
+    self->unk_0x24F = 0;
+    self->unk_0x24A = 0;
+    self->unk_0x248 = 0;
+    if (self->unk_0x244 != 0 && self->unkVirtual_0x34()) {
+        self->unk_0x24E = 1;
+    }
+}

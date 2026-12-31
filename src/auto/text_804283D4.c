@@ -169,7 +169,31 @@ void fn_8042E64C(THPReadBuffer* readBuffer); // VideoDecode
 THPReadBuffer* fn_8042E674(void);            // PopReadedBuffer2
 void* fn_8042E6E4(void* param);              // Reader
 BOOL OSDisableInterrupts(void);
+BOOL OSEnableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
+
+#define AUDIO_BUFFER_SAMPLES 0x460
+
+extern s16 lbl_8052AD40[2][AUDIO_BUFFER_SAMPLES]; // SoundBuffer
+extern s32 lbl_8053AE94;                          // SoundBufferIndex
+void fn_804299C0(s16* destination, s16* source, u32 sample); // MixAudio
+
+/* GXSetTexCoordGen2 */
+void fn_8005B6BC(s32 dstCoord, s32 func, s32 srcParam, u32 mtx, u8 normalize, u32 postMtx);
+
+#define GX_PTIDENTITY 125
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    s8 s8;
+    s16 s16;
+    s32 s32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
 
 /* State of the THP video decoder (the Dolphin SDK's THPDec.c) */
 extern u8* lbl_8053AE38;     // __THPHuffmanBits

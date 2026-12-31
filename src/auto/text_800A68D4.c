@@ -486,6 +486,10 @@ u16 fn_800AE1A8(J2DTevBlock16* self) {
     return self->mFontNo;
 }
 
+J2DTevOrder* fn_800AE1D4(J2DTevBlock16* self, u32 index) {
+    return &self->mTevOrder[index];
+}
+
 void fn_800AE298(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x76) = arg1;
 }
@@ -618,6 +622,10 @@ extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DG
     self->mTevColor[index].g = color->g;
     self->mTevColor[index].b = color->b;
     self->mTevColor[index].a = color->a;
+}
+
+void fn_800AEBD4(J2DTevBlock2* self, u8 flag) {
+    self->mUndeleteFlag &= flag;
 }
 
 void fn_800AEBE4(J2DTevBlock2* self) {

@@ -780,6 +780,31 @@ static inline void TVec3f_sub(TVec3f* self, const TVec3f* other) {
     self->z -= other->z;
 }
 
+extern f32 lbl_80539D44[]; // __float_epsilon
+
+static inline f32 TVec3f_squared(const TVec3f* self) {
+    return self->x * self->x + self->y * self->y + self->z * self->z;
+}
+
+/* JGeometry::TUtil<f32>::inv_sqrt */
+static inline f32 TUtil_invSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= 0.0f) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return 0.5f * guess * (3.0f - x * (guess * guess));
+}
+
+static inline void TVec3f_normalize(TVec3f* self) {
+    f32 squared = TVec3f_squared(self);
+
+    if (!(squared <= 32.0f * lbl_80539D44[0])) {
+        TVec3f_scale(self, self, TUtil_invSqrt(squared));
+    }
+}
+
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);

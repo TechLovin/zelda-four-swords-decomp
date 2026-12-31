@@ -6452,6 +6452,27 @@ void fn_800635E8(void* dst, int val, u32 n) {
     }
 }
 
+s32 fn_80063A7C(u32 data, u32 start, u32* length, BOOL read) {
+    s32 error = 0;
+    TRKExceptionStatus savedStatus = gTRKExceptionStatus_804979FC;
+
+    gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
+
+    if (read) {
+        fn_800658D8(data, start, length);
+    } else {
+        fn_800656EC(data, start, length);
+    }
+
+    if (gTRKExceptionStatus_804979FC.exceptionDetected) {
+        error = DS_CWDSException;
+        *length = 0;
+    }
+
+    gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
+}
+
 void TRKTargetSetInputPendingPtr(void* ptr) {
     gTRKState.inputPendingPtr = ptr;
 }

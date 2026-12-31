@@ -508,8 +508,10 @@ public:
     /* 0x20 */ J3DDisplayListObj* mpDisplayListObj;
     /* 0x24 */ u8 unk_0x24[8];
     /* 0x2C */ J3DPacket* mpShapePacket;
-    /* 0x30 */ u8 unk_0x30[4];
+    /* 0x30 */ J3DMaterial* mpMaterial;
     /* 0x34 */ u32 mDiffFlag;
+
+    u32 isChanged() const { return mDiffFlag & 0x80000000; }
 };
 
 class J3DDrawBuffer {
@@ -1508,14 +1510,12 @@ typedef struct J3DTexCoordTableEntry {
 extern J3DTexCoordTableEntry lbl_80536E8C[11 * 21 * 11]; /* j3dTexCoordTable */
 
 extern u8 lbl_805397B4[0x300]; /* j3dAlphaCmpTable */
-void fn_800C1B0C(void) {
-    u32 i;
-    s32 j;
-    u32 k;
-
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 4; j++) {
-            for (k = 0; k < 8; k++) {
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800C1B0C(void) {
+    for (u32 i = 0; i < 8; i++) {
+        for (int j = 0; j < 4; j++) {
+            for (u32 k = 0; k < 8; k++) {
                 u32 idx = i * 32 + j * 8 + k;
                 lbl_805397B4[idx * 3 + 0] = i;
                 lbl_805397B4[idx * 3 + 1] = j;
@@ -1524,7 +1524,8 @@ void fn_800C1B0C(void) {
         }
     }
 }
-
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 extern u8 lbl_80539AB4[]; /* j3dZModeTable */
 void fn_800C1C3C(void) {
     int i;
@@ -1534,7 +1535,7 @@ void fn_800C1C3C(void) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < 2; k++) {
-                int index = i * 16 + j * 2 + k;
+                u32 index = j * 2 + i * 16 + k;
 
                 lbl_80539AB4[index * 3 + 0] = i;
                 lbl_80539AB4[index * 3 + 1] = j;

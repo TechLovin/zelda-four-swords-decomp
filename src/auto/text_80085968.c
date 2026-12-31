@@ -182,16 +182,9 @@ static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 
-static inline u32 alignNext(u32 value, u32 alignment) {
-    u32 mask = ~(alignment - 1);
-    u32 end = alignment + value;
-    return mask & (end - 1);
-}
-
 /* new (memory) JKRUnitHeap(...) */
-static inline JKRUnitHeap* constructUnitHeap(void* memory, void* bitmap, void* units, u32 unitSize, u32 unitCount,
+static inline JKRUnitHeap* constructUnitHeap(JKRUnitHeap* heap, void* bitmap, void* units, u32 unitSize, u32 unitCount,
                                              u32 size, u32 alignment, JKRHeap* parent, bool errorFlag) {
-    JKRUnitHeap* heap = (JKRUnitHeap*)memory;
     if (heap != 0) {
         heap = fn_80085BBC(heap, bitmap, units, unitSize, unitCount, size, alignment, parent, errorFlag);
     }
@@ -236,15 +229,13 @@ JSUPtrList* fn_800859BC(JSUPtrList* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHeap* parent, bool errorFlag) {
-    JKRUnitHeap* heap;
-
     if (alignment == 0) {
         alignment = 4;
     }
     if (alignment > unitSize) {
         unitSize = alignment;
     }
-    u32 alignedUnitSize = (unitSize + alignment - 1) & ~(alignment - 1);
+    u32 alignedUnitSize = (alignment - 1 + unitSize) & ~(alignment - 1);
     if (parent == 0) {
         parent = lbl_8053A8B0;
     }
@@ -265,13 +256,12 @@ extern "C" JKRUnitHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHe
         return 0;
     }
     u32 bitmapSize = (unitCount / 8 + 3) & ~3;
-    u8* units = (u8*)(((u32)(bitmap + bitmapSize) + alignment - 1) & ~(alignment - 1));
+    u8* units = (u8*)((alignment - 1 + (u32)(bitmap + bitmapSize)) & ~(alignment - 1));
     u32 unitsSize = memory + size - units;
     unitCount = unitsSize / alignedUnitSize;
-    heap = (JKRUnitHeap*)memory;
-    if (heap != 0) {
-        heap = fn_80085BBC(heap, bitmap, units, alignedUnitSize, unitCount, unitsSize, alignment, parent, errorFlag);
-    }
+    JKRUnitHeap* heap = memory != 0 ? fn_80085BBC((JKRUnitHeap*)memory, bitmap, units, alignedUnitSize, unitCount,
+                                                  unitsSize, alignment, parent, errorFlag)
+                                    : (JKRUnitHeap*)memory;
     if (heap == 0) {
         fn_800838F4(memory, 0);
     }
@@ -2362,18 +2352,17 @@ void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
     self->mCharColor.b = b;
     self->mCharColor.a = 0xFF;
 
-    y = 0.257 * (s32)r + 0.504 * (s32)g + 0.098 * (s32)b + 16.0;
+    cb = 128.0 + (0.439 * (s32)b + (-0.148 * (s32)r - 0.291 * (s32)g));
+    cr = 128.0 + (0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b);
+    y = 16.0 + (0.098 * (s32)b + (0.257 * (s32)r + 0.504 * (s32)g));
+
     self->mCharColorY = (y & 0xFF) << 8;
-
-    cb = -0.148 * (s32)r - 0.291 * (s32)g + 0.439 * (s32)b + 128.0;
-    self->mCharColorCb = cb;
-    self->mCharColorCb2 = (cb >> 1) & 0x7FFF;
-    self->mCharColorCb4 = (cb >> 2) & 0x3FFF;
-
-    cr = 0.439 * (s32)r - 0.368 * (s32)g - 0.071 * (s32)b + 128.0;
-    self->mCharColorCr = cr;
-    self->mCharColorCr2 = (cr >> 1) & 0x7FFF;
-    self->mCharColorCr4 = (cr >> 2) & 0x3FFF;
+    self->mCharColorCb = (s16)cb;
+    self->mCharColorCb2 = ((s16)cb >> 1) & 0x7FFF;
+    self->mCharColorCb4 = ((s16)cb >> 2) & 0x3FFF;
+    self->mCharColorCr = (s16)cr;
+    self->mCharColorCr2 = ((s16)cr >> 1) & 0x7FFF;
+    self->mCharColorCr4 = ((s16)cr >> 2) & 0x3FFF;
 }
 
 extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {

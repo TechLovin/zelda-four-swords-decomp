@@ -114,7 +114,7 @@ static inline void drawSprites(UnkSpriteDrawer_802FF3F0* self) {
 }
 
 void fn_802FF3F0(UnkSpriteDrawer_802FF3F0* self) {
-    if (self->useScissor && self->scissor.width != 0) {
+    if (self->useScissor) {
         setScissor(lbl_8053AB10->unk_0x24, &self->scissor);
     } else {
         UnkScissor_802FF3F0 scissor(0, 0, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980));

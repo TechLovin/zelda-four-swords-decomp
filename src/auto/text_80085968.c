@@ -1,6 +1,11 @@
 /* Functions from 0x80085968 to 0x8008CAA4, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+typedef struct HeapState {
+    /* 0x0 */ u32 mUsedSize;
+    /* 0x4 */ u32 mCheckCode;
+} HeapState;
+
 typedef struct Handler {
     /* 0x00 */ void* vtable;
 } Handler;
@@ -92,6 +97,17 @@ s32 fn_80086584(void) {
 
 s32 fn_80086654(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80);
+}
+
+BOOL fn_80086A18(void* self, HeapState* a, HeapState* b) {
+    BOOL result = TRUE;
+    if (a->mCheckCode != b->mCheckCode) {
+        result = FALSE;
+    }
+    if (a->mUsedSize != b->mUsedSize) {
+        result = FALSE;
+    }
+    return result;
 }
 
 s32 fn_80086A48(void) {

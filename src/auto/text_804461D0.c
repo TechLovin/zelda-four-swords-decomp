@@ -38,13 +38,11 @@ bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archi
 void fn_80402F04(UnkPane* self, J2DPane* pane);
 }
 
-class J2DScreen {
+class J2DScreen : public J2DPane {
 public:
     J2DScreen(); /* fn_8009C4EC */
 
-    J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
-
-    /* 0x000 */ u8 unk_0x000[0x118];
+    /* 0x004 */ u8 unk_0x004[0x114];
 }; // size 0x118
 
 class UnkPane {
@@ -93,7 +91,9 @@ extern "C" UnkHorseRaceScreen* lbl_8053AEF8;
 
 #pragma exceptions on
 #pragma cplusplus on
-extern "C" UnkHorseRaceScreen* fn_804461D0(UnkHorseRaceScreen* self) {
+extern "C" UnkHorseRaceScreen* fn_804461D0(void* ptr) {
+    UnkHorseRaceScreen* self = (UnkHorseRaceScreen*)ptr;
+
     self->mVtable = lbl_804B1BB0;
     lbl_8053AEF8 = self;
 
@@ -111,19 +111,7 @@ extern "C" UnkHorseRaceScreen* fn_804461D0(UnkHorseRaceScreen* self) {
         fn_80402F04(self->unk_0x28[i], self->mScreen->search(lbl_8048FC08[i][23]));
     }
 
-    self->unk_0x38[0] = 0;
-    self->unk_0x3C[0] = 0;
-    self->unk_0x40[0] = 1;
-    self->unk_0x38[1] = 0;
-    self->unk_0x3C[1] = 0;
-    self->unk_0x40[1] = 1;
-    self->unk_0x38[2] = 0;
-    self->unk_0x3C[2] = 0;
-    self->unk_0x40[2] = 1;
-    self->unk_0x38[3] = 0;
-    self->unk_0x3C[3] = 0;
-    self->unk_0x40[3] = 1;
-    self->unk_0x44 = 0;
+    self->reset();
     return self;
 }
 #pragma cplusplus reset

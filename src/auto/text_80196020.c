@@ -316,7 +316,7 @@ void fn_80196020(UnkActor* self, s32 player) {
         fn_8022CA6C(player, 5, 0);
         if (fn_802317F0(player, lbl_804C1BC0[player], fn_8023E724(player), &lbl_804C1BD0[player], 6)) {
             self->unk_0x2A8 = lbl_8053E298;
-            self->unk_0x234 = 100;
+            self->mTimers[0] = 100;
             self->unk_0x230 = 0x22;
         } else {
             self->unk_0x230 = 0x21;

@@ -322,6 +322,21 @@ void fn_80088F98(s32 arg0) {
     lbl_8053A8E8 = arg0;
 }
 
+void fn_80088FA8(const char* format, ...) {
+    JUTConsole* console = lbl_8053A8E4;
+    va_list args;
+    char buffer[256];
+
+    va_start(args, format);
+    if (console == NULL) {
+        fn_8006B4E8(buffer, sizeof(buffer), format, args);
+    } else if (console->mOutput & 3) {
+        fn_8006B4E8(buffer, sizeof(buffer), format, args);
+        fn_80088710(lbl_8053A8E4, buffer);
+    }
+    va_end(args);
+}
+
 void fn_80089084(const char* message) {
     fn_80088FA8(lbl_8053B7D0, message);
 }

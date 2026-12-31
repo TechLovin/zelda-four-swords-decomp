@@ -20,11 +20,11 @@ u8 fn_8022F514(s32 index);  /* whether a player follows another */
 
 /* Number of players in this player's group, itself included (same body as fn_80248970). */
 static inline s32 getGroupNum(UnkPlayer* player) {
-    s32 leader;
-    s32 self;
-    s32 count;
-    s32 i;
     s32 index;
+    s32 i;
+    s32 count;
+    s32 self;
+    s32 leader;
 
     index = player->mIndex;
     count = 0;

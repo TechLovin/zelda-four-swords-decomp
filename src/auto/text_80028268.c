@@ -182,6 +182,44 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
 }
 
 #pragma cplusplus on
+/* JASHeap::free */
+extern "C" u32 fn_800285B8(JASHeap* self) {
+    JASCriticalSection lock(self->mMutex);
+
+    if (self->mBase == 0) {
+        return FALSE;
+    }
+
+    JSUTree* child = self->mTree.getFirstChild();
+    while (child != 0) {
+        JSUTree* next = child->getNextChild();
+        fn_800285B8((JASHeap*)child->getObject());
+        child = next;
+    }
+
+    JSUTree* parentTree = self->mTree.getParent();
+    if (parentTree != 0) {
+        JASHeap* parent = (JASHeap*)parentTree->getObject();
+        if (parent->unk_0x40 == self) {
+            JSUTree* prev = self->mTree.getPrevChild();
+            if (prev != 0) {
+                parent->unk_0x40 = (JASHeap*)prev->getObject();
+            } else {
+                parent->unk_0x40 = 0;
+            }
+        }
+        parentTree->removeChild(&self->mTree);
+    }
+
+    self->mBase = 0;
+    self->unk_0x40 = 0;
+    self->mSize = 0;
+    if (self->mDisposer != 0) {
+        ((JASDisposer*)self->mDisposer)->onDispose();
+    }
+    return TRUE;
+}
+
 #pragma use_lmw_stmw on
 /* JASHeap::insertChild. The original's first parameter is `this`; taking it as another type than JASHeap*
  * is only known to be needed for the register allocation (self in r31). */

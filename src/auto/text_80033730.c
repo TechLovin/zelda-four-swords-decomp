@@ -135,6 +135,15 @@ s32 fn_800345A0(s32 unused, void* obj, u32* args) {
     return 0;
 }
 
+extern void fn_80037F70(JASTrack* track, s16 attack, s16 decay, s16 decay2, s16 sustain, u16 release);
+extern void fn_80037050(JASTrack* track, u32 index, u32 value);
+extern void fn_8003353C(JASTrack* track);
+s32 fn_800345CC(void* unused, JASTrack* track) {
+    track->unk_0x044 = 0;
+    fn_8003353C(track);
+    return 0;
+}
+
 s32 fn_800346BC(s32 unused, void* obj, u32* args) {
     fn_8003872C(obj, args[0]);
     return 0;

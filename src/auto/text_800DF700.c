@@ -511,6 +511,13 @@ static inline void J3DShapeTable_ct(J3DShapeTable* self) {
     self->mShapeName = NULL;
 }
 
+void fn_800DF700(J3DModelData* self) {
+    self->unk_0x04 = NULL;
+    self->mFlags = 0;
+    self->mbHasBumpArray = 0;
+    self->mbHasBillboard = 0;
+}
+
 void* fn_800DF798(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049BA98;

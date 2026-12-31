@@ -185,6 +185,10 @@ void fn_800BFDA8(void) {
 
 }
 
+s32 fn_800BFDAC(void) {
+    return 0;
+}
+
 void fn_800BFDB4(void) {
 
 }

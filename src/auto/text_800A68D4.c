@@ -446,8 +446,8 @@ typedef struct J2DTevBlock4 : public J2DTevBlock {
     /* 0x78 */ J2DTevSwapModeTable mTevSwapModeTable[4];
     /* 0x7C */ J2DIndTevStage mIndTevStage[4];
     /* 0x8C */ JUTTexture* mTexture[4];
-    /* 0x9C */ JUTFont* mFont;
-    /* 0xA0 */ JUTPalette* mPalette[4];
+    /* 0x9C */ JUTPalette* mPalette[4];
+    /* 0xAC */ JUTFont* mFont;
     /* 0xB0 */ u8 mUndeleteFlag;
 } J2DTevBlock4;
 #pragma cplusplus reset

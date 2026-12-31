@@ -29,3 +29,23 @@ extern u8 lbl_8049D740[]; /* vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_8010E004(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
+
+UnkObject_8011342C* fn_8011342C(UnkObject_8011342C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_8049D740;
+        fn_801EE434(self->unk_0x298);
+        self->unk_0x298 = NULL;
+        fn_801EE434(self->unk_0x29C);
+        self->unk_0x29C = NULL;
+        fn_801EE434(self->unk_0x2A0);
+        self->unk_0x2A0 = NULL;
+        if (&self->mAnimPlayer != NULL && &self->mAnimPlayer.mFrameCtrl != NULL) {
+            self->mAnimPlayer.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_8010E004(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

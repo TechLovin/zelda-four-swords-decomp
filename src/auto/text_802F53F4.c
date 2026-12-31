@@ -49,6 +49,13 @@ extern s32 lbl_80506DD8[4];
 s32 fn_8022EA0C(s32 player);
 void fn_803068D0(UnkPacket_802F53F4* packet);
 
+static inline void setPlayerEntry(s32 player, s32 index, u8 arg2, u8 arg3, u8 arg4) {
+    lbl_80506DA8[player][index] = arg2;
+    lbl_80506DB8[player][index] = arg3;
+    lbl_80506DC8[player][index] = arg4;
+    lbl_80506DD8[player] = fn_8022EA0C(player);
+}
+
 void fn_802F53F4(UnkStruct_802F53F4* self, s32 player, UnkPacket_802F53F4* packet) {
     s32 i;
 

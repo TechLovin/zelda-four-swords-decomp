@@ -30,12 +30,15 @@ void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
 
-void fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
-    if (((UnkStruct_8002E200*)fn_8002E200((u8*)self, self->unk_0x14))->unk_0x08 == 1) {
-        fn_8002DF5C(self, arg1);
-    } else {
-        fn_8002DD34(self, arg1);
+static inline UnkStruct_8002E200* getUnk14(UnkStruct_8002DCD0* self) {
+    return (UnkStruct_8002E200*)fn_8002E200((u8*)self, self->unk_0x14);
+}
+
+void* fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
+    if (getUnk14(self)->unk_0x08 == 1) {
+        return fn_8002DF5C(self, arg1);
     }
+    return fn_8002DD34(self, arg1);
 }
 
 u8* fn_8002E170(u8* base, u32 offset) {

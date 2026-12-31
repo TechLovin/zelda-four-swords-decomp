@@ -71,6 +71,12 @@ static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) 
     return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);
 }
 
+static inline void endDeth(UnkActor* deth) {
+    if (deth != NULL) {
+        fn_802B7CD8(deth);
+    }
+}
+
 static inline UnkActor* getDeth(s32 index) {
     UnkActor* actor = fn_801F856C()->mActors[index];
 
@@ -84,8 +90,7 @@ void fn_80438C68(UnkStruct_80438E10* self) {
     switch (self->unk_0x58) {
         case 0:
             if (self->unk_0x44 == -1) {
-                self->unk_0x44 = fn_801F9484(fn_801F856C(), 'TNGL', fn_8023DE58(0), fn_8023E724(fn_8022EA0C(0)),
-                                             self->unk_0x48, -1, -1);
+                self->unk_0x44 = spawnActor('TNGL', fn_8023DE58(0), fn_8023E724(fn_8022EA0C(0)), self->unk_0x48);
                 self->unk_0x5F = fn_8022ADB0();
                 if (self->unk_0x5F == 0) {
                     fn_8022ADE4();

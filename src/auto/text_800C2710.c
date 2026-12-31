@@ -2402,6 +2402,16 @@ extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" J3DAlphaComp fn_800CBA08(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mAlphaCompIdx != 0xFFFF) {
+        return J3DAlphaComp(factory->mpAlphaCompInfo[initData->mAlphaCompIdx]);
+    }
+    return J3DAlphaComp();
+}
+
 extern "C" J3DBlend fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
@@ -2961,7 +2971,7 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD764(J3DModelLoader* const self, const J3DTextureBlock* const block) {
+extern "C" void fn_800CD764(J3DModelLoader* __restrict const self, const J3DTextureBlock* __restrict const block) {
     const u16 num = block->mTextureNum;
     ResTIMG* const res = (ResTIMG*)fn_800CE1BC(block, block->mTextureResOffset);
 

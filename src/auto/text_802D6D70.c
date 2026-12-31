@@ -742,16 +742,22 @@ BOOL fn_802DEBF8(void) {
 
 #pragma use_lmw_stmw on
 void fn_802DEC40(s32 arg0, s32 arg1, u32 value) {
-    UnkStruct_802D7544* self = *(UnkStruct_802D7544**)&lbl_8053AAF8->unk_0x04->unk_0x0C;
-    s32 index = arg0 < 8 ? 0 : arg0 - 7;
+    UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
+    UnkStruct_8053AAF8_04_0C* self = getScene();
+    s32 index = getNibbleIndex(arg0);
     s32 shift = 60 - arg1 * 4;
 
-    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] &= ((u64)0xF << shift) ^ 0xFFFFFFFFFFFFFFFFLL;
+    obj->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] &= ((u64)0xF << shift) ^ 0xFFFFFFFFFFFFFFFFLL;
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index] |= (u64)value << shift;
 }
 #pragma use_lmw_stmw reset
 u32 fn_802DED40(s32 arg0, s32 arg1) {
-    return fn_802D7B34(*(UnkStruct_802D7544**)&lbl_8053AAF8->unk_0x04->unk_0x0C, arg0, arg1);
+    UnkStruct_8053AAF8_04_0C* self = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
+    s32 index = getNibbleIndex(arg0);
+    s32 shift = 60 - arg1 * 4;
+
+    return (((u64)0xF << shift) & obj->unk_0x0C->unk_0x1048[self->unk_0x18][self->unk_0x14][index]) >> shift;
 }
 
 u8 fn_802DCE5C(UnkStruct_8053AAF8_04_0C* self, s32* direction);

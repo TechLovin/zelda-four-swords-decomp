@@ -50,6 +50,55 @@ extern const f32 lbl_8053B2A8; /* 1.0f */
 void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count); /* JASGenericMemPool::newMemPool */
 s32 fn_80083A3C(JKRHeap* heap);                                 /* JKRHeap::getFreeSize */
 
+typedef struct JKRThread JKRThread;
+typedef struct JKRThreadSwitch JKRThreadSwitch;
+
+/* Only the audio memory block is used here. */
+typedef struct JKRAram {
+    /* 0x00 */ u8 unk_0x0[0x7C];
+    /* 0x7C */ u32 mAudioMemoryPtr;
+    /* 0x80 */ u32 mAudioMemorySize;
+    /* 0x84 */ u8 unk_0x84[0x20];
+} JKRAram; // size 0xA4
+
+extern JASGenericMemPool lbl_804B21AC;
+extern JASGenericMemPool lbl_804B21BC; /* JASTrack's pool */
+extern JKRThread* lbl_8053A2A8;        /* JASGlobalInstance<JASAudioThread>::sInstance */
+extern JKRAram* lbl_8053A7A0;          /* JKRAram::sAramObject */
+extern JKRThreadSwitch* lbl_8053A8D0;  /* JKRThreadSwitch::sManager */
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+JKRThread* fn_800282C0(void);                               /* JASDvd::getThreadPointer */
+s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize); /* JASDvd::createThread */
+void fn_80028AFC(JKRHeap* heap, u32 size);                  /* JASKernel::setupRootHeap */
+void fn_80028C1C(u32 base, u32 size);                       /* JASKernel::setupAramHeap */
+void fn_8002A740(s32 priority);                             /* JASAudioThread::create */
+void fn_8002C308(f32 level);                                /* JASDriver::setDSPLevel */
+void fn_8002C350(u32 mode);                                 /* JASDriver::setOutputMode */
+void fn_80030EF8(u32 path);
+void fn_8003189C(u32 blockSize, u32 channelMax);
+u32 fn_80044B94(void); /* OSGetSoundMode */
+JKRThread* fn_80085880(JKRThreadSwitch* self, JKRThread* thread, s32 threadId); /* JKRThreadSwitch::enter */
+
+#pragma cplusplus on
+/* JSystem's scoped interrupt lock. */
+class JASCriticalSection {
+public:
+    JASCriticalSection() { mLevel = OSDisableInterrupts(); }
+    ~JASCriticalSection() { OSRestoreInterrupts(mLevel); }
+
+private:
+    /* 0x00 */ BOOL mLevel;
+};
+
+/* JASMemPool_MultiThreaded<T>::newMemPool */
+static inline void JASMemPool_newMemPool(JASGenericMemPool* self, u32 size, s32 count) {
+    JASCriticalSection lock;
+    fn_800289FC(self, size, count);
+}
+#pragma cplusplus reset
+
 void fn_8003B400(JAU_JASInitializer* self) {
     self->unk_0x0 = 0;
     self->unk_0x4 = 0;

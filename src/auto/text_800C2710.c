@@ -645,6 +645,10 @@ u32 fn_800DEE00(void) {
     return 'TGBC';
 }
 
+J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
+    return &block->mNBTScale;
+}
+
 void fn_800DF004(void) {
 
 }

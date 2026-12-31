@@ -17,3 +17,7 @@ void fn_801CE920(void) {
 
 }
 
+void fn_801CE924(void) {
+
+}
+

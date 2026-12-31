@@ -1379,6 +1379,19 @@ extern "C" void fn_8009DF04(J2DPane* self) {
     self->makeMatrix(self->mTranslateX, self->mTranslateY);
 }
 
+extern "C" void fn_80096A94(J2DPane* self, J2DAnmBase* anm); /* J2DPane::setAnimation */
+extern "C" void fn_80096BBC(J2DPane* self);                  /* J2DPane::clearAnmTransform (inferred) */
+
+/* J2DScreen::setAnimation(J2DAnmBase*) */
+extern "C" void fn_8009DF58(J2DScreen* self, J2DAnmBase* anm) {
+    fn_80096A94(self, anm);
+}
+
+/* J2DScreen::clearAnmTransform (inferred) */
+extern "C" void fn_8009DF78(J2DScreen* self) {
+    fn_80096BBC(self);
+}
+
 extern "C" void fn_80096B7C(J2DPane* self, J2DAnmTransform* anm); /* J2DPane::setAnimation */
 
 /* J2DScreen::setAnimation(J2DAnmTransform*) */

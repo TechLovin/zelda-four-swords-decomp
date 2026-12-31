@@ -422,10 +422,11 @@ extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */
 extern u8 lbl_80539DFC[8]; /* J3DTexImage1Ids */
 extern u8 lbl_80539E04[8]; /* J3DTexImage2Ids */
 
-static inline void J3DFifoWriteBPCmd(u32 regval) {
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = regval;
-}
+#define J3DFifoWriteBPCmd(regval)  \
+    {                              \
+        GXWGFifo.u8 = 0x61;        \
+        GXWGFifo.u32 = (regval);   \
+    }
 
 typedef struct J3DAlphaCompInfo {
     /* 0x0 */ u8 mComp0;

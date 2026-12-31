@@ -24,3 +24,29 @@ typedef struct UnkStruct_80204ABC {
     /* 0x4C */ s32 unk_0x4C;
     /* 0x50 */ s32 unk_0x50;
 } UnkStruct_80204ABC;
+
+void fn_80204ABC(UnkStruct_80204ABC* self, u8 clear) {
+    if (clear) {
+        self->unk_0x00 = 0;
+        self->unk_0x04 = 0;
+        self->unk_0x08 = 0;
+        self->unk_0x0C = 0;
+        self->unk_0x10 = 0;
+        self->unk_0x14 = 0;
+        self->unk_0x18 = 0;
+        self->unk_0x1C = 0;
+        self->unk_0x20 = 0;
+        self->unk_0x24 = 0;
+        self->unk_0x28 = 0;
+        self->unk_0x2C = 0;
+        self->unk_0x30 = 0;
+        self->unk_0x34 = 0;
+        self->unk_0x38 = 0;
+        self->unk_0x3C = 0;
+        self->unk_0x40 = 0;
+        self->unk_0x44 = 0;
+        self->unk_0x48 = 0;
+        self->unk_0x4C = 0;
+        self->unk_0x50 = 0;
+    }
+}

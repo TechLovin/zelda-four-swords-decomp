@@ -3531,8 +3531,8 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
             self->mAnmPointer->mTextureSRTIndex[i] = 0xFFFF;
         }
         if (anm != NULL) {
-            u16 materialNum = anm->getUpdateMaterialNum();
             u16 index = self->getIndex();
+            u16 materialNum = anm->getUpdateMaterialNum();
             for (u16 i = 0; i < materialNum; i++) {
                 if (index == anm->getUpdateMaterialID(i)) {
                     u8 texMtxID = anm->getUpdateTexMtxID(i);
@@ -4215,11 +4215,6 @@ extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 rati
         self->mBlendAlphaRatioEx[3] = ratio7;
         fn_800B407C(self, self->mMaterial->mTexGenNum);
     }
-}
-
-/* A picture uses 8 textures at most, whatever its TEV block allows */
-static inline u8 J2DPictureEx_clampTextureNum(u8 stageNum) {
-    return stageNum <= 8 ? stageNum : (u8)8;
 }
 
 extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {

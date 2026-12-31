@@ -22,3 +22,7 @@ typedef struct UnkActor_80208924 {
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
 s32 fn_80226850(UnkPos* pos, s32 layer); /* the tile at a position */
 
+void fn_80208924(UnkActor_80208924* self) {
+    self->mTileType = fn_8022461C(&self->mPos, self->mLayer);
+    self->mTile = fn_80226850(&self->mPos, self->mLayer);
+}

@@ -100,6 +100,13 @@ extern JKRExpHeapVtbl lbl_80498DD8; /* JKRExpHeap vtable */
 extern JKRHeap* lbl_8053A8B0;       /* sRootHeap */
 
 void dtor_80084580(void* ptr); /* operator delete */
+
+static inline void StreamBuffer_setBuffer(StreamBuffer* self, u8* start, s32 size) {
+    self->unk_0x10 = size > 0;
+    self->mStart = start;
+    self->mEnd = start + (size - 1);
+    self->mCurrent = self->mStart;
+}
 JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag);
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags);
 void* fn_8008353C(void* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag); /* JKRHeap::JKRHeap */
@@ -109,13 +116,14 @@ void fn_800838F4(void* ptr, JKRHeap* heap);                                     
 s32 fn_80083AD0(JKRHeap* heap, int alignment); /* JKRHeap::getMaxAllocatableSize */
 void fn_8008425C(void* self);                  /* JKRHeap::dispose */
 
-JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
+#pragma cplusplus on
+extern "C" JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     JKRExpHeap* heap;
     u32 alignedSize;
     u8* memory;
     u8* data;
 
-    if (parent == NULL) {
+    if (parent == 0) {
         parent = lbl_8053A8B0;
     }
     if (size == 0xFFFFFFFF) {
@@ -123,25 +131,25 @@ JKRExpHeap* fn_800814D4(u32 size, JKRHeap* parent, u8 errorFlag) {
     }
     alignedSize = size & ~0xF;
     if (alignedSize < sizeof(JKRExpHeap) + sizeof(CMemBlock)) {
-        return NULL;
+        return 0;
     }
     memory = (u8*)fn_80083868(alignedSize, 0x10, parent);
     data = memory + sizeof(JKRExpHeap);
-    if (memory == NULL) {
-        return NULL;
+    if (memory == 0) {
+        return 0;
     }
     heap = (JKRExpHeap*)memory;
-    if (heap != NULL) {
+    if (heap != 0) {
         heap = fn_8008163C(heap, data, alignedSize - sizeof(JKRExpHeap), parent, errorFlag);
     }
-    if (heap == NULL) {
-        fn_800838F4(memory, NULL);
-        return NULL;
+    if (heap == 0) {
+        fn_800838F4(memory, 0);
+        return 0;
     }
-    heap->unk_0x6E = FALSE;
+    heap->unk_0x6E = false;
     return heap;
 }
-
+#pragma cplusplus reset
 void fn_800815B8(JKRExpHeap* self) {
     if (!self->unk_0x6E) {
         JKRHeap* parent = self->mChildTree.mList->mObject;
@@ -212,7 +220,8 @@ void* fn_80082F44(StreamBuffer* self, s16 flag) {
     return self;
 }
 
-StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
+#pragma cplusplus on
+extern "C" StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
     self->vtbl = &lbl_80498E38;
     self->unk_0x10 = 0;
     self->unk_0x11 = 0;
@@ -220,9 +229,9 @@ StreamBuffer* fn_80082F8C(StreamBuffer* self, void* arg1, u8* start, s32 size) {
     self->unk_0x14 = arg1;
     self->unk_0x10 = size > 0;
     self->mStart = start;
-    self->mEnd = start + (size - 1);
+    self->mEnd = self->mStart + size - 1;
     self->mCurrent = self->mStart;
-    self->vtbl->init(self);
+    ((StreamBufferBase*)self)->init();
     return self;
 }
-
+#pragma cplusplus reset

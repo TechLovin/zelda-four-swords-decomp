@@ -567,6 +567,13 @@ static inline void TVec3f_set(TVec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+static inline void TVec3f_sub(TVec3f* self, const TVec3f* other) {
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x - *(const __vec2x32float__*)&other->x;
+    self->z -= other->z;
+}
+
+void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
+
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 void* fn_800E6540(GlobalObject* object, s16 flag) {
     if (object != NULL) {

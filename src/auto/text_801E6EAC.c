@@ -17,3 +17,16 @@ void* fn_802D6A9C(void);
 void fn_802D8050(void* self, s32 arg1, u8 arg2, u8 arg3);
 void fn_801F3668(UnkStruct_801E6EAC* self);
 void fn_801E728C(UnkStruct_801E6EAC* self, s32 state); /* sets the state */
+
+void fn_801E6EAC(UnkStruct_801E6EAC* self) {
+    if (self->unk_0x230 & 0x8000) {
+        s32 flag = self->unk_0x2B4;
+
+        if (flag != 0) {
+            fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
+        }
+        fn_801F3668(self);
+    } else if (self->unk_0x248 != 1) {
+        fn_801E728C(self, 1);
+    }
+}

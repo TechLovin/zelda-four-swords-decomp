@@ -35,3 +35,24 @@ s32 fn_80390818(UnkStruct_80390818* self) {
     }
     return result;
 }
+
+s32 fn_80390850(UnkStruct_80390818* self) {
+    s32 result = -1;
+
+    switch (self->mState) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            result = self->unk_0x4C->unk_0x174;
+            break;
+        case 6:
+        case 7:
+        case 8:
+            result = self->unk_0x48->unk_0x174;
+            break;
+    }
+    return result;
+}
+

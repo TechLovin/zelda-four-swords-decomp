@@ -46,7 +46,15 @@ static inline s32 UnkAnim_getFrame(UnkAnim_801DA7C0* self) {
 }
 
 s32 fn_801DA96C(UnkAnim_801DA7C0* self) {
-    return UnkAnim_getFrame(self);
+    s32 frame = self->frame;
+    s32 result = frame;
+
+    if (frame > ANIM_FRAME_MAX) {
+        result = ANIM_FRAME_MAX;
+    } else if (frame < 0) {
+        result = 0;
+    }
+    return result;
 }
 
 BOOL fn_801DA994(UnkAnim_801DA7C0* self, s32 pattern, s32 mode) {

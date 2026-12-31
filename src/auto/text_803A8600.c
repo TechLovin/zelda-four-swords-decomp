@@ -33,3 +33,13 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_803ED83C(UnkStruct_803ED83C* self);
 void fn_803FC304(UnkStruct_803FC304* self);
+
+void fn_803A8600(UnkStruct_803A8600* self) {
+    if (lbl_8053AAF8->unk_0x7F) {
+        fn_803ED83C(self->unk_0x4);
+        self->unk_0xC = self->unk_0x4->unk_0x360;
+    } else {
+        fn_803FC304(self->unk_0x8);
+        self->unk_0xC = self->unk_0x8->unk_0x350;
+    }
+}

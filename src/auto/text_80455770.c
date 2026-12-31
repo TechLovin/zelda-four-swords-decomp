@@ -59,7 +59,7 @@ struct UnkClass_80455770 {
     void setEntry(int i, u8 type, const Vec3f& pos, f32 size, JUTColor color) {
         JUTColor* entryColor = &mEntries[i].mColor;
 
-        mEntries[i].mActive = 1;
+        mEntries[i].mActive = true;
         mEntries[i].mType = type;
         mEntries[i].mSize = size;
         mEntries[i].mPosX = pos.x - mEntries[i].mSize * lbl_80543E64;

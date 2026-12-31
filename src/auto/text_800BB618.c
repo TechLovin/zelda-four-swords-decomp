@@ -49,3 +49,7 @@ void fn_800BF9BC(void) {
 
 }
 
+void fn_800BF9C0(void) {
+
+}
+

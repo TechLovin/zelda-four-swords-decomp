@@ -156,12 +156,21 @@ typedef struct J3DMaterialDLBlock {
     /* 0x18 */ u32 mMaterialModeOffset;
 } J3DMaterialDLBlock;
 
-typedef struct J3DTevOrder {
+#pragma cplusplus on
+typedef struct J3DTevOrderInfo {
     /* 0x0 */ u8 mTexCoord;
     /* 0x1 */ u8 mTexMap;
     /* 0x2 */ u8 mColorChan;
     /* 0x3 */ u8 unk_0x3;
-} J3DTevOrder;
+} J3DTevOrderInfo; /* size = 0x4 */
+
+typedef struct J3DTevOrder : public J3DTevOrderInfo {
+    J3DTevOrder() {}
+    J3DTevOrder(const J3DTevOrderInfo& info) : J3DTevOrderInfo(info) {}
+} J3DTevOrder; /* size = 0x4 */
+#pragma cplusplus reset
+
+extern const J3DTevOrderInfo lbl_8053BBB4; /* j3dDefaultTevOrderInfo */
 
 typedef struct J3DTevSwapModeInfo {
     /* 0x0 */ u8 mRasSel;

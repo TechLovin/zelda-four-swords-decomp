@@ -76,12 +76,13 @@ static inline f32 easeIn(f32 time, f32 start, f32 change, f32 duration) {
 extern "C" void fn_8040F16C(UnkStruct_8040F16C* self) {
     self->unk_0x434 += 0x200;
     self->unk_0x436 += 0x400;
-    self->unk_0x3A0 = 15.0f * sinShort(self->unk_0x434);
-    self->unk_0x3A4 = 5.0f * sinShort(self->unk_0x436);
+    self->unk_0x3A0 = lbl_805438FC * sinShort(self->unk_0x434);
+    self->unk_0x3A4 = lbl_805438E8 * sinShort(self->unk_0x436);
 
     if (self->unk_0x358 < 90) {
-        f32 distance = 250.0f * (self->unk_0x358 / 90.0f) * (self->unk_0x358 / 90.0f);
-        self->unk_0x3A4 += -250.0f + distance;
+        /* Quadratic ease-in */
+        f32 distance = lbl_80543984 * (self->unk_0x358 / lbl_80543914) * (self->unk_0x358 / lbl_80543914);
+        self->unk_0x3A4 += lbl_80543944 + distance;
     } else {
         self->mSoundObject->startSound(0x400E3);
         if (self->unk_0x358 >= lbl_8050DB0C.unk_0x2CA + 90) {

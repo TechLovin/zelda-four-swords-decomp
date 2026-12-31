@@ -23,3 +23,4 @@ void fn_801F4694(UnkActor* self) {
         fn_801F0E34(self, 0x40002, 0);
     }
 }
+#pragma cplusplus reset

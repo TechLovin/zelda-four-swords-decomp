@@ -37,7 +37,11 @@ struct JASAramStream {
     /* 0x110 */ u32 mBlock;
     /* 0x114 */ bool mCancelled;
     /* 0x118 */ u32 mPendingLoads;
-    /* 0x11C */ u8 unk_0x11C[0x14];
+    /* 0x11C */ u32 mUpdateSamplesLeft;
+    /* 0x120 */ u32 mUpdateLoopStartSample;
+    /* 0x124 */ u32 mUpdateEndSample;
+    /* 0x128 */ u16 mUpdateLoopFlag;
+    /* 0x12C */ u32 mUpdateFlags; /* which of the four above the other channels copy */
     /* 0x130 */ s16 mLoopLast[6];
     /* 0x13C */ s16 mLoopPenult[6];
     /* 0x148 */ u32 mAramAddress;
@@ -147,7 +151,7 @@ extern "C" void fn_80031A80(JASAramStream* self, u32 aramAddress, u32 aramSize,
     self->unk_0xAD = false;
     self->mCancelled = false;
     self->mChannelNum = 0;
-    for (s32 i = 0; i < 6; i++) {
+    for (u32 i = 0; i < 6; i++) {
         self->mVolume[i] = 1.0f;
         self->mPan[i] = 0.5f;
         self->mFxMix[i] = 0.0f;

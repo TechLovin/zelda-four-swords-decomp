@@ -13,3 +13,7 @@ typedef struct UnkActor_801BE284 {
 
 /* excludeIds is a list ending with 'NULL' */
 u8 fn_801F2DB4(UnkActor_801BE284* self, u32 id, u32 excludeId, u32* excludeIds);
+
+void fn_801BE284(UnkActor_801BE284* self) {
+    fn_801F2DB4(self, self->unk_0x2AA != 0 ? 'NULL' : self->unk_0x1A0, 'SWBM', NULL);
+}

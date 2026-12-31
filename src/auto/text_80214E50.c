@@ -63,7 +63,7 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 // Same calculation as fn_8013CB44.
-static inline void UnkEmitterCallback_setPos(UnkEmitterCallback* self, const Vec3f* pos, s32 layer, s32 priority) {
+static inline void UnkEmitterCallback_setPos(UnkEmitterCallback* self, const Vec3f* pos, s32 priority, s32 layer) {
     f32 z, y, x;
     f32 offset;
 
@@ -82,16 +82,10 @@ static inline void UnkEmitterCallback_setPos(UnkEmitterCallback* self, const Vec
 void fn_80214E50(UnkStruct_80214E50* self) {
     if (self->mEmitter == NULL) {
         Vec3f pos;
-        s32 layer = 0;
-        s32 priority = 1;
 
         Vec3f_copy(&pos.x, &self->mActor->mPos.x);
         pos.y += lbl_8053FBD4;
-        if (pos.z > lbl_8053FBC0) {
-            layer = 1;
-            priority = 0;
-        }
-        UnkEmitterCallback_setPos(&self->mCallback, &pos, layer, priority);
+        UnkEmitterCallback_setPos(&self->mCallback, &pos, 0, 1);
         self->mEmitter = fn_8013CC50(self->mActor->mLayer, &pos, 0x33B, 0, 1, NULL, &self->mCallback, 1, lbl_8053FBA4);
         if (self->mEmitter != NULL) {
             self->mEmitter->mFlags |= 0x40;

@@ -305,6 +305,108 @@ void fn_8003A0A0(DSPTaskInfo* task) {
     OSRestoreInterrupts(enabled);
 }
 
+void fn_8003A120(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    u32 mail;
+    u16 reg;
+
+    reg = __DSPRegs[5];
+    reg = (reg & ~0x28) | 0x80;
+    __DSPRegs[5] = reg;
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    if (lbl_8053A3B0 == 1 || lbl_8053A3B0 == 0) {
+        lbl_8053A694 = lbl_8053A3B8;
+    }
+
+    while (fn_80051CC4() == 0) {
+    }
+    mail = fn_80051CD4();
+    if ((lbl_8053A694->flags & 2) && mail == 0xDCD10002) {
+        mail = 0xDCD10003;
+    }
+
+    switch (mail) {
+        case 0xDCD10000:
+            lbl_8053A694->state = 1;
+            if (lbl_8053A694 == lbl_8053A3B8) {
+                lbl_8053A3B0 = 1;
+            }
+            if (lbl_8053A694->init_cb != NULL) {
+                lbl_8053A694->init_cb(lbl_8053A694);
+            }
+            break;
+        case 0xDCD10001:
+            lbl_8053A694->state = 1;
+            if (lbl_8053A694 == lbl_8053A3B8) {
+                lbl_8053A3B0 = 1;
+                fn_8003A4A0();
+            }
+            if (lbl_8053A694->res_cb != NULL) {
+                lbl_8053A694->res_cb(lbl_8053A694);
+            }
+            break;
+        case 0xDCD10002:
+            fn_80051CEC(0xCDD10001);
+            while (fn_80051CB4()) {
+            }
+            lbl_8053A694->state = 2;
+            if (lbl_8053A694->next == NULL && lbl_8053A3B4) {
+                fn_80051E54(lbl_8053A694, lbl_8053A3B8);
+                lbl_8053A3B4 = FALSE;
+                lbl_8053A694 = lbl_8053A3B8;
+            } else {
+                fn_80051E54(lbl_8053A694, lbl_8053A694->next);
+                lbl_8053A694 = lbl_8053A694->next;
+            }
+            break;
+        case 0xDCD10003:
+            if (lbl_8053A694->done_cb != NULL) {
+                lbl_8053A694->done_cb(lbl_8053A694);
+            }
+            fn_80051CEC(0xCDD10001);
+            while (fn_80051CB4()) {
+            }
+            lbl_8053A694->state = 3;
+            if (lbl_8053A694->next == NULL) {
+                fn_80051E54(NULL, lbl_8053A3B8);
+                fn_80052220(lbl_8053A694);
+                lbl_8053A694 = lbl_8053A3B8;
+            } else {
+                fn_80051E54(NULL, lbl_8053A694->next);
+                lbl_8053A694 = lbl_8053A694->next;
+                fn_80052220(lbl_8053A694->prev);
+            }
+            break;
+        case 0xDCD10004:
+            if (lbl_8053A694->req_cb != NULL) {
+                lbl_8053A694->req_cb(lbl_8053A694);
+            }
+            break;
+        case 0xDCD10005:
+            if (lbl_8053A690 == NULL || lbl_8053A3B4) {
+                fn_80051CEC(0xCDD10003);
+                while (fn_80051CB4()) {
+                }
+                lbl_8053A3B4 = FALSE;
+                lbl_8053A694 = lbl_8053A3B8;
+                fn_8003A4A0();
+            } else {
+                lbl_8053A3B0 = 3;
+                fn_80051CEC(0xCDD10001);
+                while (fn_80051CB4()) {
+                }
+                fn_80051E54(lbl_8053A3B8, lbl_8053A690);
+                lbl_8053A694 = lbl_8053A690;
+            }
+            break;
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+
 void fn_8003A440(u32 arg0, u32 arg1, u32 arg2) {
     if (lbl_8053A3B0 != 1) {
         lbl_804B4A80[0] = arg0;

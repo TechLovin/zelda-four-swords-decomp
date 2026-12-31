@@ -6,3 +6,7 @@ typedef struct UnkActor_80240D50 {
     /* 0x1240 */ s32 unk_0x1240; // state
     /* 0x1244 */ s32 unk_0x1244;
 } UnkActor_80240D50;
+
+BOOL fn_80240D50(UnkActor_80240D50* self) {
+    return self->unk_0x1240 == 0x4F;
+}

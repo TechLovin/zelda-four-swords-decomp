@@ -37,6 +37,10 @@ void fn_800AE10C(void) {
 
 }
 
+s32 fn_800AE110(void) {
+    return 0;
+}
+
 void fn_800AE118(void) {
 
 }

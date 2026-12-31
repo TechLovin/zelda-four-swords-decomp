@@ -25,3 +25,24 @@ extern void* lbl_8053AF80;
 
 u32 fn_80309C4C(void* self, u32 mask, s32 count);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+void fn_803CE05C(UnkStruct_803CE05C* self) {
+    if (fn_80309C4C(lbl_8053AD30, 0x1300, 1) != 0) {
+        if (self->unk_0x7C == 0x51) {
+            self->unk_0x80 = 0x83;
+        } else if (self->unk_0x7C == 0x83) {
+            self->unk_0x80 = 0x84;
+            self->unk_0x112 = self->unk_0x110;
+            self->unk_0x110 = 15;
+        } else {
+            if (lbl_8053AAF8->unk_0x7F != 0) {
+                self->unk_0x80 = 0x5C;
+            } else {
+                self->unk_0x80 = 0x256;
+            }
+            self->unk_0x112 = self->unk_0x110;
+            self->unk_0x110 = 3;
+        }
+        fn_80458880(lbl_8053AF80, 11, -1);
+    }
+}

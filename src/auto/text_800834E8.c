@@ -459,8 +459,7 @@ s32 fn_80084D84(JKRSolidHeap* self) {
         fn_80043568(&self->mMutex);
         u32 headerSize = self->mStart - (u8*)self;
         u32 newSize = ((self->mSolidHead - self->mStart) + 0x1F) & ~0x1F;
-        u32 totalSize = headerSize + newSize;
-        if (fn_800839E4(parent, self, totalSize) != -1) {
+        if (fn_800839E4(parent, self, headerSize + newSize) != -1) {
             self->mFreeSize = 0;
             self->mSize = newSize;
             self->mEnd = self->mStart + self->mSize;
@@ -468,7 +467,7 @@ s32 fn_80084D84(JKRSolidHeap* self) {
             self->mSolidTail = self->mEnd;
         }
         fn_80043644(&self->mMutex);
-        return totalSize;
+        return headerSize + newSize;
     }
     return -1;
 }

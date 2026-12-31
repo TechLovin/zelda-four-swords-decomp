@@ -53,3 +53,10 @@ void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(s32, s32, f32, f32);
 void fn_80440EE8(UnkStruct_80440EE8*);
 }
+
+extern "C" void fn_803A71F0(UnkStruct_803A71F0* self) {
+    lbl_8053AA48->setClearColor(JUTColor(0, 0, 0, 0));
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(self->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543370, lbl_80543370);
+    fn_80440EE8(lbl_8053AED8);
+}

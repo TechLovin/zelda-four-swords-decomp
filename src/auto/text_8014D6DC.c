@@ -38,6 +38,25 @@ u16 fn_802265FC(const Vec2f* pos, s32 layer);
 u8 fn_802DE9A0(void);
 u8 fn_802DEB58(void);
 
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox; // size 0x10
+
+static inline void UnkBox_move(UnkBox* self, f32 x, f32 y) {
+    self->left += x;
+    self->top += y;
+    self->right += x;
+    self->bottom += y;
+}
+
+static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
+    center->x = lbl_8053D12C * (self->left - self->right) + self->right;
+    center->y = lbl_8053D12C * (self->top - self->bottom) + self->bottom;
+}
+
 static inline void UnkActor_stop(UnkActor* self) {
     self->unk_0x284.x = self->mPos.x;
     self->unk_0x284.y = self->mPos.y;
@@ -51,20 +70,25 @@ BOOL fn_8014D6DC(UnkActor* self) {
     f32 top;
     f32 right;
     f32 bottom;
+    f32 x;
+    f32 y;
     u16 tile;
 
     if (self->mPos.z > lbl_8053D160) {
         return FALSE;
     }
 
+    // 6x6 box around the actor
     left = lbl_8053D198;
     top = left;
     right = lbl_8053D178;
     bottom = right;
-    left += self->mPos.x;
-    top += self->mPos.y;
-    right += self->mPos.x;
-    bottom += self->mPos.y;
+    y = self->mPos.y;
+    x = self->mPos.x;
+    left += x;
+    right += x;
+    top += y;
+    bottom += y;
     center.x = lbl_8053D12C * (left - right) + right;
     center.y = lbl_8053D12C * (top - bottom) + bottom;
 

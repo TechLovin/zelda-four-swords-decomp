@@ -1254,19 +1254,6 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
 }
 
 #pragma cplusplus on
-/* Cubic between two keys: (time, value, tangent) */
-inline f32 J3DHermiteInterpolation(f32 frame, const f32* time0, const f32* value0, const f32* tangent0,
-                                   const f32* time1, const f32* value1, const f32* tangent1) {
-    f32 elapsed = frame - *time0;
-    f32 t = elapsed / (*time1 - *time0);
-    f32 t2 = t * t;
-    f32 doubleT = t + t;
-    f32 t2MinusT = t2 - t;
-
-    return -(elapsed * (t * *tangent0 - (*tangent1 * t2MinusT + (*tangent0 * t2MinusT + *tangent0))) -
-             ((doubleT * t2MinusT - t2) * (*value0 - *value1) + *value0));
-}
-
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
     self->calcTransform(self->mFrame, index, info);
 }

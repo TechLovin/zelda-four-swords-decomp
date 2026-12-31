@@ -371,6 +371,13 @@ extern "C" void fn_80096D8C(J2DPane* self, J2DAnmVtxColor* anm) {
         iter->setAnimationVC(anm);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_80096E14(J2DPane* self, J2DAnmVtxColor* anm) {
+    self->setAnimation(anm);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

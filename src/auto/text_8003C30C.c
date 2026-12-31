@@ -142,6 +142,29 @@ u8 fn_8003C358(const SoundTable* self, const JAISoundID* id) {
     return SoundTableGroup_getTypeID(group, id->mInfo.item);
 }
 
+const void* fn_8003C484(const SoundTable* self, const JAISoundID* id) {
+    const SoundTableSection* section;
+    const SoundTableGroup* group;
+    u32 offset;
+
+    if (id->mFull == 0xFFFFFFFF) {
+        return NULL;
+    }
+    section = SoundTable_getSection(self, id->mInfo.section);
+    if (section == NULL) {
+        return NULL;
+    }
+    group = SoundTable_getGroup(self, section, id->mInfo.group);
+    if (group == NULL) {
+        return NULL;
+    }
+    offset = SoundTableGroup_getItemOffset(group, id->mInfo.item);
+    if (offset == 0) {
+        return NULL;
+    }
+    return (const u8*)self->header + offset;
+}
+
 void fn_8003C5CC(SoundTable* self, const void* data) {
     if (data != NULL) {
         self->header = data;

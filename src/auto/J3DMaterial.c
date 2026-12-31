@@ -1259,6 +1259,18 @@ u16 fn_800C1790(void *arg0) {
     return (u16) M2C_FIELD(arg0, s32 *, 1);
 }
 
+void fn_800C1954(u32 texMap, const u16* texNo) {
+    fn_800D1DB4(texMap, *texNo);
+}
+
+void fn_800C1978(J3DNBTScale* scale) {
+    if (scale->mbHasScale == 1) {
+        J3DSys_setNBTScale(&lbl_80536C50, scale->mScale);
+    } else {
+        J3DSys_setNBTScale(&lbl_80536C50, NULL);
+    }
+}
+
 s32 fn_800C20E8(void) {
     return 0xFFFF;
 }

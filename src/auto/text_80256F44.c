@@ -58,3 +58,26 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     return result;
 }
 
+u8 fn_80256F44(UnkPlayer* player, const UnkBox* box, s32 layer, UnkVec2* outPos) {
+    if (fn_80249068(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    if (player->unk_0xB99 == 0) {
+        return FALSE;
+    }
+    if (UnkBox_intersects(&player->unk_0x5B0, box)) {
+        outPos->x = lbl_805400C0 * (player->unk_0x5B0.left - player->unk_0x5B0.right) + player->unk_0x5B0.right;
+        outPos->y = lbl_805400C0 * (player->unk_0x5B0.top - player->unk_0x5B0.bottom) + player->unk_0x5B0.bottom;
+        return TRUE;
+    }
+    return FALSE;
+}

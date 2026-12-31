@@ -186,6 +186,37 @@ void fn_80076C60(s32 chan, s32 ret); /* __GBASyncCallback */
 s32 fn_80076C94(s32 chan);           /* __GBASync */
 s32 fn_80076E24(s32 chan, s32 outputBytes, s32 inputBytes, void (*proc)(s32 chan)); /* __GBATransfer */
 
+/* EXI driver (names after the Dolphin SDK's EXIBios.c) */
+typedef struct OSContext OSContext;
+typedef void (*EXICallback)(s32 chan, OSContext* context);
+
+typedef struct EXIControl {
+    /* 0x00 */ EXICallback exiCallback;
+    /* 0x04 */ EXICallback tcCallback;
+    /* 0x08 */ EXICallback extCallback;
+    /* 0x0C */ volatile u32 state;
+    /* 0x10 */ s32 immLen;
+    /* 0x14 */ u8* immBuf;
+    /* 0x18 */ u32 dev;
+    /* 0x1C */ u32 id;
+    /* 0x20 */ s32 idTime;
+    /* 0x24 */ s32 items;
+    /* 0x28 */ struct {
+        u32 dev;
+        EXICallback callback;
+    } queue[3];
+} EXIControl;
+
+#define EXI_STATE_LOCKED 0x10
+
+extern EXIControl Ecb_804B97D8[3];
+
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL level);
+extern void* memmove(void* dst, const void* src, u32 n);
+s32 EXIGetID(s32 chan, u32 dev, u32* id);
+void SetExiInterruptMask(s32 chan, EXIControl* exi);
+
 /* fdlibm (MSL) */
 extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
 extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */
@@ -510,6 +541,48 @@ u32 fn_80074884(u32 poll) {
     __SIRegs[12] = poll;
     OSRestoreInterrupts(enabled);
     return poll;
+}
+
+s32 fn_80075624(s32 chan, u8* status, GBACallback callback) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->callback != NULL) {
+        return 2;
+    }
+    gba->output[0] = 0;
+    gba->status = status;
+    gba->callback = callback;
+    return fn_80076E24(chan, 1, 3, fn_8007552C);
+}
+
+s32 fn_80075688(s32 chan, u8* status) {
+    s32 ret = fn_80075624(chan, status, fn_80076C60);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return fn_80076C94(chan);
+}
+
+s32 fn_80075718(s32 chan, u8* status, GBACallback callback) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+
+    if (gba->callback != NULL) {
+        return 2;
+    }
+    gba->output[0] = 0xFF;
+    gba->status = status;
+    gba->callback = callback;
+    return fn_80076E24(chan, 1, 3, fn_8007552C);
+}
+
+s32 fn_8007577C(s32 chan, u8* status) {
+    s32 ret = fn_80075718(chan, status, fn_80076C60);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return fn_80076C94(chan);
 }
 
 void fn_80077124(void) {

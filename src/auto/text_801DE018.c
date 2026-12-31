@@ -62,13 +62,21 @@ s32 fn_801DE018(UnkActor* self) {
     if (UnkActor_isInState4_6_7(self)) {
         UnkRect rect;
         UnkVec2 pos;
+        s32 hit;
 
-        rect.left = lbl_8053F3A4 + self->mPosX;
-        rect.top = lbl_8053F3A8 + self->mPosY;
-        rect.right = lbl_8053F3AC + self->mPosX;
-        rect.bottom = lbl_8053F3B0 + self->mPosY;
-        if (fn_8023AE34(&rect, self->mLayer, &pos) >= 0 || fn_8023AA18(&rect, self->mLayer, &pos) >= 0 ||
-            fn_8023AC74(&rect, self->mLayer, &pos) >= 0 || fn_8023AD54(&rect, self->mLayer, &pos) >= 0) {
+        UnkRect_set(&rect, lbl_8053F3A4 + self->mPosX, lbl_8053F3A8 + self->mPosY, lbl_8053F3AC + self->mPosX,
+                    lbl_8053F3B0 + self->mPosY);
+        hit = fn_8023AE34(&rect, self->mLayer, &pos);
+        if (hit < 0) {
+            hit = fn_8023AA18(&rect, self->mLayer, &pos);
+            if (hit < 0) {
+                hit = fn_8023AC74(&rect, self->mLayer, &pos);
+                if (hit < 0) {
+                    hit = fn_8023AD54(&rect, self->mLayer, &pos);
+                }
+            }
+        }
+        if (hit >= 0) {
             fn_801D9C58(self, 5);
             touched = TRUE;
         }

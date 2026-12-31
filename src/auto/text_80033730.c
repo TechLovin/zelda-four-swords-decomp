@@ -100,6 +100,13 @@ s32 fn_80034390(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+extern u8 fn_80039A64(JASTrackPort* port, u32 index);
+s32 fn_800343DC(void* unused, JASTrack* track, u32* args) {
+    u8 value = fn_80039A64(&track->mPort, args[0]);
+    fn_80033098(track->mRegisters, 3, value);
+    return 0;
+}
+
 s32 fn_80034428(void* unused, JASTrack* track) {
     track->unk_0x040 = fn_8003611C(track);
     return 0;

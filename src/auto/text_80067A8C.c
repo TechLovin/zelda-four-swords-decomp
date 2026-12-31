@@ -103,9 +103,8 @@ extern const char lbl_8053B6BC[4]; /* "MGCL" */
 extern void* lbl_804989A8[]; /* TParseColor vtable */
 extern void* lbl_804989D0[]; /* TParse_header_block vtable */
 
-static inline TParseColor* TParse_header_block_ct(TParseColor* self) {
-    self->vtable = lbl_804989D0;
-    return self;
+static inline void TParse_setVtable(TParseColor* self, void** vtable) {
+    self->vtable = vtable;
 }
 
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
@@ -1031,6 +1030,7 @@ u32 fn_80075400(s32 chan) {
 }
 
 volatile u16 __VIRegs[59] : 0xCC002000;
+#pragma dont_inline on
 void SISetSamplingRate(u32 msec) {
     XY* xy;
     BOOL enabled;
@@ -1058,10 +1058,10 @@ void SISetSamplingRate(u32 msec) {
             break;
     }
 
-    SISetXY((__VIRegs[54] & 1 ? 2 : 1) * xy[msec].line, xy[msec].count);
+    SISetXY((__VIRegs[54] & 1 ? 2u : 1u) * xy[msec].line, xy[msec].count);
     OSRestoreInterrupts(enabled);
 }
-
+#pragma dont_inline reset
 void fn_80075508(void) {
     SISetSamplingRate(SamplingRate_8053A790);
 }

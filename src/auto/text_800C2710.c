@@ -4048,6 +4048,20 @@ void fn_800D6B04(J3DTexGenBlockBasic* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+void fn_800D6B94(J3DTexGenBlockBasic* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->unk_0x58);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 4; i++) {
+        if (self->mTexMtx[i] != NULL && self->mTexCoord[i].mTexGenMtx != 0x3C) {
+            fn_800C051C(self->mTexMtx[i], i);
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
 void fn_800D7F78(J3DTevBlockPatched* self) {
     u8* start;
     u32 i;

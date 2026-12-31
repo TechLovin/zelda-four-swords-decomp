@@ -9,11 +9,16 @@ extern "C" void dtor_80084580(void* ptr); /* operator delete */
 struct UnkActor;
 
 template <typename Iterator, typename Output>
-inline Output uninitialized_copy(Iterator first, Iterator last, Output result) {
+inline Output copy(Iterator first, Iterator last, Output result) {
     for (; first < last; ++first, ++result) {
         *result = *first;
     }
     return result;
+}
+
+template <typename Iterator, typename Output>
+inline Output uninitialized_copy(Iterator first, Iterator last, Output result) {
+    return copy(first, last, result);
 }
 
 /* Follows JGadget::TVector (inferred) */
@@ -79,3 +84,9 @@ public:
     /* 0x0C */ TVector<UnkActor*> mActors;
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void fn_801190E4(UnkClass_801190E4* self) {
+    self->mActors.reserve(20);
+}

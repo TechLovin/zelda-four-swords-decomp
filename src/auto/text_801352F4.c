@@ -21,6 +21,11 @@ u8 fn_8030A308(void* arg0, s32 arg1);
 s32 fn_8030AAF4(s32 arg0);
 void fn_8037A708(void* arg0);
 
+void fn_80021840(void);
+void fn_801365A8(void) {
+    fn_80021840();
+}
+
 s32 fn_80138AB0(void) {
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0)) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(1)) &&

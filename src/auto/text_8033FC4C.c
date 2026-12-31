@@ -23,6 +23,35 @@ typedef struct {
 
 struct Mtx34f {
     Mtx34f() {}
+    // Scale, then rotate (radians, applied X, Y, Z), then translate.
+    Mtx34f(const Vec3f& scale, const Vec3f& rotation, const Vec3f& translation) {
+        f32 sinXsinY, cosXsinZ, cosXcosZ;
+        f32 sinX, sinY, sinZ;
+        f32 cosX, cosY, cosZ;
+
+        sinX = sinf(rotation.x);
+        sinY = sinf(rotation.y);
+        sinZ = sinf(rotation.z);
+        cosX = cosf(rotation.x);
+        cosY = cosf(rotation.y);
+        cosZ = cosf(rotation.z);
+        sinXsinY = sinX * sinY;
+        cosXsinZ = cosX * sinZ;
+        cosXcosZ = cosX * cosZ;
+
+        m[0][0] = scale.x * (cosY * cosZ);
+        m[1][0] = scale.x * (cosY * sinZ);
+        m[2][0] = scale.x * -sinY;
+        m[0][1] = scale.y * (sinXsinY * cosZ - cosXsinZ);
+        m[1][1] = scale.y * (sinXsinY * sinZ + cosXcosZ);
+        m[2][1] = scale.y * (sinX * cosY);
+        m[0][2] = scale.z * (cosXcosZ * sinY + sinX * sinZ);
+        m[1][2] = scale.z * (cosXsinZ * sinY - sinX * cosZ);
+        m[2][2] = scale.z * (cosX * cosY);
+        m[0][3] = translation.x;
+        m[1][3] = translation.y;
+        m[2][3] = translation.z;
+    }
     Mtx34f(f32 xx, f32 xy, f32 xz, f32 xw, f32 yx, f32 yy, f32 yz, f32 yw, f32 zx, f32 zy, f32 zz,
            f32 zw) {
         m[0][0] = xx;
@@ -43,7 +72,6 @@ struct Mtx34f {
 };
 
 extern "C" Mtx34f fn_8033FC4C(const Vec3f& scale, const Vec3f& rotation, const Vec3f& translation) {
-    Mtx34f mtx;
     f32 sinX = sinf(rotation.x);
     f32 sinY = sinf(rotation.y);
     f32 sinZ = sinf(rotation.z);
@@ -54,17 +82,16 @@ extern "C" Mtx34f fn_8033FC4C(const Vec3f& scale, const Vec3f& rotation, const V
     f32 cosXsinZ = cosX * sinZ;
     f32 cosXcosZ = cosX * cosZ;
 
-    mtx.m[0][0] = scale.x * (cosY * cosZ);
-    mtx.m[1][0] = scale.x * (cosY * sinZ);
-    mtx.m[2][0] = scale.x * -sinY;
-    mtx.m[0][1] = scale.y * (sinXsinY * cosZ - cosXsinZ);
-    mtx.m[1][1] = scale.y * (sinXsinY * sinZ + cosXcosZ);
-    mtx.m[2][1] = scale.y * (sinX * cosY);
-    mtx.m[0][2] = scale.z * (cosXcosZ * sinY + sinX * sinZ);
-    mtx.m[1][2] = scale.z * (cosXsinZ * sinY - sinX * cosZ);
-    mtx.m[2][2] = scale.z * (cosX * cosY);
-    mtx.m[0][3] = translation.x;
-    mtx.m[1][3] = translation.y;
-    mtx.m[2][3] = translation.z;
-    return mtx;
+    return Mtx34f(scale.x * (cosY * cosZ),
+                  scale.y * (sinXsinY * cosZ - cosXsinZ),
+                  scale.z * (cosXcosZ * sinY + sinX * sinZ),
+                  translation.x,
+                  scale.x * (cosY * sinZ),
+                  scale.y * (sinXsinY * sinZ + cosXcosZ),
+                  scale.z * (cosXsinZ * sinY - sinX * cosZ),
+                  translation.y,
+                  scale.x * -sinY,
+                  scale.y * (sinX * cosY),
+                  scale.z * (cosX * cosY),
+                  translation.z);
 }

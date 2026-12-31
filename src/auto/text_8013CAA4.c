@@ -29,7 +29,9 @@ void fn_800EF0A4(const Mtx src, Mtx dst);
 static inline void makeRotate(Mtx mtx, f32 x, f32 y, f32 z, f32 angle) {
     Vec3f axis;
 
-    mtx[2][3] = mtx[1][3] = mtx[0][3] = lbl_8053CE00;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
     axis.x = x;
     axis.y = y;
     axis.z = z;
@@ -42,7 +44,8 @@ u8 fn_8013CAA4(UnkStruct_8013CAA4* self, f32 angle) {
     if (self != NULL) {
         Mtx mtx;
 
-        makeRotate(mtx, lbl_8053CE00, lbl_8053CE04, lbl_8053CE04, angle + lbl_8053CE08);
+        angle += lbl_8053CE08;
+        makeRotate(mtx, lbl_8053CE00, lbl_8053CE04, lbl_8053CE04, angle);
         mtx[0][0] *= lbl_8053CE0C;
         mtx[0][1] *= lbl_8053CE0C;
         mtx[0][2] *= lbl_8053CE0C;

@@ -9,3 +9,13 @@ typedef struct UnkPlayer {
     /* 0xDA8 */ s32 unk_0xDA8;
     /* 0xDAC */ s32 unk_0xDAC;
 } UnkPlayer;
+
+s32 fn_8024FF6C(UnkPlayer* player) {
+    s32 value = player->unk_0xDA4;
+    s32 result = -1;
+
+    if (value >= 0) {
+        result = value;
+    }
+    return result;
+}

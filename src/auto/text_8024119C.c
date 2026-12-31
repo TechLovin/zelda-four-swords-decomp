@@ -6,3 +6,6 @@ typedef struct UnkActor_8024119C {
     /* 0x1240 */ s32 unk_0x1240; // state
 } UnkActor_8024119C;
 
+BOOL fn_802411C4(UnkActor_8024119C* self) {
+    return self->unk_0x1240 == 0xC;
+}

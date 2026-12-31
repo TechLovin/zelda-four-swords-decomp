@@ -40,14 +40,6 @@ static inline const Vec3f* UnkActor_getPos(const UnkActor* actor) {
     return &actor->mPos;
 }
 
-static inline JPABaseEmitter* createEmitter(s32 layer, const Vec3f* pos, u16 id) {
-    return fn_8013CC50(layer, pos, id, 1, 1, NULL, NULL, 1, lbl_8053FC38);
-}
-
-static inline JPABaseEmitter* createActorEmitter(const UnkActor* actor, u16 id) {
-    return createEmitter(actor->mLayer, UnkActor_getPos(actor), id);
-}
-
 static inline void Vec2f_set(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;

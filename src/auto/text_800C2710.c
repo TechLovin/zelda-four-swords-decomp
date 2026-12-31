@@ -2402,6 +2402,24 @@ extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DIndTexMtx defaultMtx;
+
+    if (factory->mpIndInitData[idx].mEnabled == 1) {
+        return factory->mpIndInitData[idx].mIndTexMtxInfo[no];
+    }
+    return defaultMtx;
+}
+
+extern "C" J3DIndTexCoordScale fn_800CB884(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DIndTexCoordScale defaultScale;
+
+    if (factory->mpIndInitData[idx].mEnabled == 1) {
+        return factory->mpIndInitData[idx].mIndTexCoordScaleInfo[no];
+    }
+    return defaultScale;
+}
+
 extern "C" J3DAlphaComp fn_800CBA08(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];

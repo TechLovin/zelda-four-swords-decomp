@@ -248,6 +248,21 @@ DSPTaskInfo* fn_8003A040(DSPTaskInfo* task) {
     return task;
 }
 
+void fn_8003A0A0(DSPTaskInfo* task) {
+    BOOL enabled;
+
+    if (lbl_8053A3B8 != NULL) {
+        OSReport(lbl_8045D3B0);
+        return;
+    }
+    enabled = OSDisableInterrupts();
+    lbl_8053A3B8 = task;
+    task->state = 0;
+    task->flags = 1;
+    fn_80051FF4(task);
+    OSRestoreInterrupts(enabled);
+}
+
 void fn_8003A4A0(void) {
     if (lbl_8053A3B4) {
         fn_8003A440(lbl_804B4A80[0], lbl_804B4A80[1], lbl_804B4A80[2]);

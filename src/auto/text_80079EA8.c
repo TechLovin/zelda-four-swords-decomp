@@ -228,37 +228,6 @@ inline u32 JKRDecompExpandSize(const u8* src) {
     return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
 }
 
-class JKRAramArchiveImpl : public JKRArchive {
-public:
-    inline u32 getExpandedResSize(const void* resource) const {
-        if (mExpandedSize == NULL) {
-            return getResSize(resource);
-        }
-        SDIFileEntry* fileEntry = fn_8007C640((const JKRAramArchive*)this, resource);
-        if (fileEntry == NULL) {
-            return -1;
-        }
-        if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x04)) {
-            return getResSize(resource);
-        }
-        u32 expandSize = getExpandSize(fileEntry);
-        if (expandSize != 0) {
-            return expandSize;
-        }
-        u8 headerBuffer[0x40];
-        u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
-        fn_800795F0(fileEntry->dataOffset + mBlock->getAddress(), header, 0x20, 0, 0, NULL, -1, NULL);
-        expandSize = JKRDecompExpandSize(header);
-        ((JKRArchive*)this)->setExpandSize(fileEntry, expandSize);
-        return expandSize;
-    }
-
-    /* 0x04 */ u8 unk_0x4[0x4C];
-    /* 0x50 */ s32* mExpandedSize;
-    /* 0x54 */ u8 unk_0x54[0x10];
-    /* 0x64 */ JKRAramBlock* mBlock;
-};
-
 inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }
@@ -505,25 +474,26 @@ u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** ou
 
 #pragma use_lmw_stmw off
 u32 fn_8007AAF8(JKRAramArchive* self, const void* resource) {
-    if (self->mExpandedSize == NULL) {
-        return ((JKRArchive*)self)->getResSize(resource);
+    u8 headerBuffer[0x40];
+
+    if (!self->mExpandedSize) {
+        return ((const JKRArchive*)self)->getResSize(resource);
     }
-    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+    const SDIFileEntry* fileEntry = fn_8007C640(self, resource);
     if (fileEntry == NULL) {
         return -1;
     }
     if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x04)) {
-        return ((JKRArchive*)self)->getResSize(resource);
+        return ((const JKRArchive*)self)->getResSize(resource);
     }
-    u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
+    u32 expandSize = ((const JKRArchive*)self)->getExpandSize((SDIFileEntry*)fileEntry);
     if (expandSize != 0) {
         return expandSize;
     }
-    u8 headerBuffer[0x40];
     u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
     fn_800795F0(fileEntry->dataOffset + self->mBlock->getAddress(), header, 0x20, 0, 0, NULL, -1, NULL);
     expandSize = JKRDecompExpandSize(header);
-    ((JKRArchive*)self)->setExpandSize(fileEntry, expandSize);
+    ((JKRArchive*)self)->setExpandSize((SDIFileEntry*)fileEntry, expandSize);
     return expandSize;
 }
 #pragma use_lmw_stmw on

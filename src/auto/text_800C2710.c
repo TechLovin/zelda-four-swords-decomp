@@ -1125,6 +1125,16 @@ static inline void UnkStruct_800C54B4_baseCt(UnkStruct_800C54B4* self) {
     self->unk_0x14 = NULL;
 }
 
+void fn_800C3608(J3DFrameCtrl* self, s16 endFrame) {
+    self->mAttribute = 2;
+    self->mState = 0;
+    self->mStart = 0;
+    self->mEnd = endFrame;
+    self->mLoop = 0;
+    self->mRate = 1.0f;
+    self->mFrame = 0.0f;
+}
+
 J3DAnmTransform* fn_800C4094(J3DAnmTransform* self, s16 frameMax, f32* scaleData, s16* rotData, f32* transData) {
     self->base.vtable = lbl_8049AA08;
     self->base.mAttribute = 0;

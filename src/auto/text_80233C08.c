@@ -49,6 +49,18 @@ static inline u8 isPlayerActive(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->unk_0xCAC;
 }
 
+static inline void setMax(f32* value, f32 other) {
+    if (*value <= other) {
+        *value = other;
+    }
+}
+
+static inline void setMin(f32* value, f32 other) {
+    if (*value >= other) {
+        *value = other;
+    }
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 

@@ -95,7 +95,7 @@ typedef struct J2DAnmColor J2DAnmColor;
 typedef struct J2DAnmVisibilityFull J2DAnmVisibilityFull;
 
 struct JUTFont {
-    /* 0x08 */ virtual void unk_0x08();
+    /* 0x08 */ virtual ~JUTFont();
     /* 0x0C */ virtual void unk_0x0C();
     /* 0x10 */ virtual void unk_0x10();
     /* 0x14 */ virtual void unk_0x14();

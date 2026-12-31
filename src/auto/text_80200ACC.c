@@ -24,3 +24,13 @@ extern void* lbl_8049E770[]; /* vtable */
 void* fn_801F5AE0(void* self); /* base constructor */
 void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+UnkActor_80200ACC* fn_80200ACC(UnkActor_80200ACC* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049E770;
+    fn_80066FFC(self->unk_0x25C, fn_8003B2CC, NULL, sizeof(Vec3), 6);
+    fn_80066FFC(self->unk_0x2C8, fn_8003B2CC, NULL, sizeof(Vec3), 4);
+    fn_80066FFC(self->unk_0x2F8, fn_8003B2CC, NULL, sizeof(Vec3), 4);
+    fn_80066FFC(self->unk_0x3B8, fn_8003B2CC, NULL, sizeof(Vec3), 4);
+    return self;
+}

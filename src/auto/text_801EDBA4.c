@@ -33,3 +33,16 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 void fn_801EDC0C(UnkActor_801EDBA4* self, void* arg1);
+
+void fn_801EDBA4(UnkActor_801EDBA4* self) {
+    Vec3f pos;
+
+    if (self->unk_0x248 != 0x17) {
+        Vec3f_copy(&pos, &self->mPos);
+        fn_801EDC0C(self, self->unk_0x280->unk_0x10C);
+        self->mPos.x = pos.x;
+        self->mPos.y = pos.y;
+        self->mPos.z = pos.z;
+    }
+}
+#pragma scheduling reset

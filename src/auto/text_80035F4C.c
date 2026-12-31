@@ -76,7 +76,7 @@ typedef struct JASTrack {
     /* 0x170 */ struct TChannelMgr* mChannelMgrs[4];
     /* 0x180 */ u8 unk_0x180[0x50]; /* the first TChannelMgr, inferred from its size */
     /* 0x1D0 */ u32 mChannelMgrCount;
-    /* 0x1D4 */ u8 unk_0x1D4[4];
+    /* 0x1D4 */ struct JASBankList* mBankList;
     /* 0x1D8 */ f32 unk_0x1D8;
     /* 0x1DC */ f32 unk_0x1DC;
     /* 0x1E0 */ f32 mVibDepth;
@@ -410,9 +410,8 @@ extern "C" void fn_80036310(JASTrack* track, u32 count) {
         track->mChannelMgrCount++;
     }
     for (u32 i = track->mChannelMgrCount; i < 4; i++) {
-        TChannelMgr* mgr = track->mChannelMgrs[i];
-        if (mgr != NULL) {
-            freeChannelMgr(mgr);
+        if (track->mChannelMgrs[i] != NULL) {
+            freeChannelMgr(track->mChannelMgrs[i]);
             track->mChannelMgrs[i] = 0;
         }
     }

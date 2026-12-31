@@ -39,3 +39,23 @@ extern const f32 lbl_8053EB00;
 
 s32 fn_801D2264(AnimPlayer* anim, s32 index, s32 mode);
 void fn_801CE4BC(UnkActor* self);
+
+static inline f32 lerp(f32 start, f32 end, f32 ratio) {
+    return ratio * (end - start) + start;
+}
+
+void fn_801B7854(UnkActor* self) {
+    f32 ratio;
+
+    fn_801D2264(&self->mAnim, self->unk_0x98, 2);
+    ratio = self->unk_0x254 - 0.4f;
+    ratio *= 1.0f / 1.1f;
+    if (ratio > 1.0f) {
+        ratio = 1.0f;
+    } else if (ratio < 0.0f) {
+        ratio = 0.0f;
+    }
+    ratio *= 2.0f;
+    self->mAnim.mFrameCtrl.mRate = ratio + 1.0f;
+    fn_801CE4BC(self);
+}

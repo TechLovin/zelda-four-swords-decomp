@@ -126,8 +126,35 @@ static inline void JAISoundParamsMove_init(JAISoundParamsMove* move) {
 extern "C" void fn_80025784(JAISound* self); /* JAISound::stop */
 
 struct JASGenericMemPool;
+struct Vec3f;
+
+struct JAISoundID {
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
+struct JAISeqDataMgr {
+    /* 0x08 */ virtual void unk_vt_0x8();
+    /* 0x0C */ virtual s32 getSeqData(JAISoundID id, JAISeqData* seqData);
+};
+
+struct JAISoundInfo;
+extern "C" JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+
+struct JAISoundInfo {
+    static JAISoundInfo* getInstance() { return lbl_8053A294; }
+
+    /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
+    /* 0x0C */ virtual s32 getCategory(JAISoundID id);
+    /* 0x10 */ virtual u32 getPriority(JAISoundID id);
+    /* 0x14 */ virtual void getSeInfo(JAISoundID id, void* se);
+    /* 0x18 */ virtual void getSeqInfo(JAISoundID id, JAISeq* seq);
+    /* 0x1C */ virtual void getStreamInfo(JAISoundID id, void* stream);
+};
 
 extern "C" {
+void fn_80023CD4(JAISeq* self, JAISoundID id, const Vec3f* pos, void* audience, s32 category, s32 trackCount); /* JAISeq::start */
+JAISeq* fn_800251B4(JAISeqMgr* self);                                                                          /* JAISeqMgr::beginStartSeq_ */
+bool fn_80025208(JAISeqMgr* self, JAISeq* newSeq, JAISoundHandle* handle);                                     /* JAISeqMgr::endStartSeq_ */
 extern u8 lbl_8049175C[];              /* JAISeq's vtable */
 extern JASGenericMemPool lbl_804B221C; /* JAISeq's pool */
 

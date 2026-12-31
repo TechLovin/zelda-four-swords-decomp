@@ -1,19 +1,28 @@
 /* Functions from 0x800304C4 to 0x800307D0, found by decomp-toolkit. */
 #include "common.h"
-typedef struct Handler {
-    /* 0x00 */ void* vtable;
-} Handler;
-typedef struct HandlerTable {
+
+/* names inferred from JAudio ('PERC' type id, one entry per key) */
+typedef struct JASPerc {
+    /* 0x00 */ f32 unk_0x0;
+    /* 0x04 */ f32 unk_0x4;
+    /* 0x08 */ f32 unk_0x8;
+    /* 0x0C */ s16 unk_0xC;
+    /* 0x10 */ void* mEffects;
+    /* 0x14 */ u32 mVeloRegionCount;
+    /* 0x18 */ void* mVeloRegions; /* 0x10 byte entries */
+} JASPerc; /* size 0x1C */
+
+typedef struct JASDrumSet {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ s32 unk_0x04;
-    /* 0x008 */ Handler* handlers[240];
-} HandlerTable;
+    /* 0x004 */ JASPerc* mPercs[128];
+} JASDrumSet; /* size 0x204 */
 
+extern u8 lbl_80491A50[]; /* JASDrumSet vtable */
+extern u8 lbl_804919BC[]; /* JASInst vtable */
 
-extern u8 lbl_80491A50[];
-extern u8 lbl_804919BC[];
-void dtor_80084580(void* ptr);
-HandlerTable* fn_80030514(HandlerTable* self, s16 shouldDelete) {
+void dtor_80084580(void* ptr); /* operator delete */
+
+JASDrumSet* fn_80030514(JASDrumSet* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80491A50;
         if (self != NULL) {

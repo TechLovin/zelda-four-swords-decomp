@@ -1233,10 +1233,15 @@ typedef struct J3DMtxBuffer {
 } J3DMtxBuffer; /* size = 0x34 */
 
 typedef struct J3DShapePacket {
-    /* 0x00 */ u8 unk_0x00[0x2C];
+    void setShape(struct J3DShape* shape) { mShape = shape; }
+    void setModel(struct J3DModel* model) { mModel = model; }
+
+    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x28 */ struct J3DShape* mShape;
     /* 0x2C */ J3DMtxBuffer* mpMtxBuffer;
     /* 0x30 */ Mtx* mpBaseMtxPtr;
-    /* 0x34 */ u8 unk_0x34[0x8];
+    /* 0x34 */ u8 unk_0x34[0x4];
+    /* 0x38 */ struct J3DModel* mModel;
 } J3DShapePacket; /* size = 0x3C */
 
 /* J3DModel, for its virtual functions */

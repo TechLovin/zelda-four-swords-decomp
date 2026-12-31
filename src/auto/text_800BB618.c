@@ -33,3 +33,7 @@ void fn_800BF624(void) {
 
 }
 
+void fn_800BF628(void) {
+
+}
+

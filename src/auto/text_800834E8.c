@@ -898,9 +898,13 @@ s32 fn_8008521C(JKRSolidHeap* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800853AC(JKRSolidHeap* self, JKRHeapState* state, u32 id) {
+    u32 checkCode;
+
     state->mId = id;
     state->mUsedSize = self->mSize - fn_80083A68((JKRHeap*)self);
-    state->mCheckCode = (u32)self->mSolidHead + (u32)self->mSolidTail * 3;
+    checkCode = (u32)self->mSolidHead;
+    checkCode += (u32)self->mSolidTail * 3;
+    state->mCheckCode = checkCode;
 }
 #pragma cplusplus reset
 

@@ -1505,6 +1505,10 @@ s32 fn_80062CC4(TRKBuffer* buffer) {
     return 0;
 }
 
+BOOL fn_80062D34(void) {
+    return lbl_804B8090[0];
+}
+
 s32 fn_80063500(void) {
     return 0;
 }

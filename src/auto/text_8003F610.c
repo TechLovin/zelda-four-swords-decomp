@@ -84,7 +84,8 @@ struct OSThread {
     u8 unk_0x0[0x2D0];
     s32 priority;
     s32 base;
-    u8 unk_0x2D8[0x1C];
+    u8 unk_0x2D8[0x18];
+    OSMutex* mutex;
     OSMutexQueue queueMutex;
 };
 
@@ -794,6 +795,18 @@ void fn_800450A8(void) {
 
 s32 fn_8004632C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2D4);
+}
+
+void fn_800468C4(const f32 (*src)[4], f32 (*dst)[4]) {
+    const __vec2x32float__* s = (const __vec2x32float__*)src;
+    __vec2x32float__* d = (__vec2x32float__*)dst;
+
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
+    d[4] = s[4];
+    d[5] = s[5];
 }
 
 typedef f32 Mtx[3][4];
@@ -1577,6 +1590,57 @@ error:
     card->apiCallback = NULL;
     fn_800532CC(card, result);
     callback(chan, result);
+}
+
+s32 fn_80058748(s32 chan, u64* serialNo) {
+    CARDControl* card;
+    CARDID* id;
+    u64 code;
+    s32 i;
+    s32 result;
+
+    if (!(0 <= chan && chan < 2)) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    id = (CARDID*)card->workArea;
+    for (code = 0, i = 0; i < sizeof(id->serial) / sizeof(u64); i++) {
+        code ^= *(u64*)&id->serial[i * sizeof(u64)];
+    }
+    *serialNo = code;
+
+    return fn_800532CC(card, CARD_RESULT_READY);
+}
+
+GXTexRegion* fn_8005880C(GXTexObj* obj, s32 id) {
+    s32 format;
+    u8 mipmap;
+
+    format = fn_8005DAD8(obj);
+    mipmap = fn_8005DAE0(obj);
+    id = id % 8;
+
+    switch (format) {
+        case GX_TF_RGBA8:
+            if (mipmap) {
+                return &__GXData->TexRegions2[id];
+            }
+            return &__GXData->TexRegions1[id];
+        case GX_TF_C4:
+        case GX_TF_C8:
+        case GX_TF_C14X2:
+            return &__GXData->TexRegions0[id];
+        default:
+            if (mipmap) {
+                return &__GXData->TexRegions1[id];
+            }
+            return &__GXData->TexRegions0[id];
+    }
 }
 
 void fn_80059D9C(void *arg0, s32 arg1, s32 arg2) {

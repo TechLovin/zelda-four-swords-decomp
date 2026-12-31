@@ -905,6 +905,9 @@ extern s32 fn_80053480(s32 chan);                             // __CARDSync
 extern s32 fn_80052DF8(s32 chan, CARDCallback callback);      // __CARDReadSegment
 extern s32 fn_80052F2C(s32 chan, CARDCallback callback);      // __CARDWritePage
 extern void fn_800547C8(s32 chan, s32 result);                // BlockReadCallback
+extern u32 fn_80051CB4(void);                                 // DSPCheckMailToDSP
+extern void fn_80051CEC(u32 mail);                            // DSPSendMailToDSP
+extern u32 lbl_80539CC0;                                      // next (CARDUnlock.c random seed)
 extern void fn_80054908(s32 chan, s32 result);                // BlockWriteCallback
 extern s32 fn_800549E4(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback); // __CARDWrite
 extern s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback); // CARDCreateAsync
@@ -4569,6 +4572,18 @@ void fn_80062D28(BOOL isConnected) {
 
 BOOL fn_80062D34(void) {
     return lbl_804B8090[0];
+}
+
+void fn_80062D44(const u8* data, s32 length) {
+    s32 i;
+
+    for (i = 0; i < length; i++) {
+        MWTRACE(8, lbl_8045D874, data[i]);
+        if (i % 16 == 15) {
+            MWTRACE(8, lbl_8045D87C);
+        }
+    }
+    MWTRACE(8, lbl_8045D87C);
 }
 
 s32 fn_80063500(void) {

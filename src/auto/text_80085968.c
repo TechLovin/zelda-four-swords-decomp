@@ -973,9 +973,27 @@ typedef struct JUTDbPrint {
 } JUTDbPrint; // size 0x14
 
 typedef struct JUTDirectPrint {
-    /* 0x00 */ u8 unk_0x0[0x18];
+    /* 0x00 */ void* mFrameBuffer;
+    /* 0x04 */ u16 mFbWidth;
+    /* 0x06 */ u16 mFbHeight;
+    /* 0x08 */ u16 mStride; /* mFbWidth rounded up to 16 pixels */
+    /* 0x0C */ u32 mFbSize;
+    /* 0x10 */ u8 unk_0x10[0x4];
+    /* 0x14 */ u16* mFrameMemory;
     /* 0x18 */ JUTColor mCharColor;
-} JUTDirectPrint;
+    /* 0x1C */ u16 mCharColorY;
+    /* 0x1E */ u16 mCharColorCb;
+    /* 0x20 */ u16 mCharColorCb2; /* half */
+    /* 0x22 */ u16 mCharColorCb4; /* quarter */
+    /* 0x24 */ u16 mCharColorCr;
+    /* 0x26 */ u16 mCharColorCr2;
+    /* 0x28 */ u16 mCharColorCr4;
+} JUTDirectPrint; // size 0x2C
+
+extern const char lbl_8053B7E8[3]; /* "%s" */
+
+void fn_80089CD0(JUTDirectPrint* self, u16 x, u16 y, const char* format, ...); /* JUTDirectPrint::drawString_f */
+void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b);                      /* JUTDirectPrint::setCharColor */
 
 extern u8 lbl_80539D88;               /* JUTAssertion's mVisible */
 extern u32 lbl_8053A8D8;              /* JUTAssertion's sMessageLife */

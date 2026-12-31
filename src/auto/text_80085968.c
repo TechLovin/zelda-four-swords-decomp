@@ -1212,9 +1212,12 @@ u32 fn_80088050(u32 columns, u32 maxLines) {
 }
 
 /* JUTConsole::getLineFromObjectSize */
+/* fn_8008C944 (JUTException) calls this from another file in the original: drop dont_inline after a split. */
+#pragma dont_inline on
 u32 fn_80088060(u32 objectSize, u32 columns) {
     return (objectSize - sizeof(JUTConsole)) / (columns + 2);
 }
+#pragma dont_inline reset
 
 /* JUTConsole::clear */
 void fn_80088070(JUTConsole* self) {

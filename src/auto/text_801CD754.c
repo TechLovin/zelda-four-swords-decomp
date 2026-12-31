@@ -4,16 +4,6 @@
 
 #pragma exceptions on
 
-typedef struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-} Vec2f;
-
-extern const f32 lbl_8053EF60; /* 1.0f */
-extern const f32 lbl_8053EF7C; /* 0.0f */
-extern const f32 lbl_8053EF8C; /* 0.5f */
-extern const f32 lbl_8053EF90; /* 3.0f */
-
 static inline f32 square(f32 x) {
     return x * x;
 }

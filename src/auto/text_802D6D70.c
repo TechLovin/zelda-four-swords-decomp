@@ -207,6 +207,14 @@ void fn_802D8D50(UnkStruct_802D7544* self, s32 arg1);
 void fn_80308D0C(void);
 void fn_8030C928(UnkStruct_8053AB10_24* self, void* arg1);
 
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
         return TRUE;

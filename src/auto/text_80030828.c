@@ -64,9 +64,7 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
 
 /* (-max, max) */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    f32 limit = 1.0f - FLT_EPSILON;
-    f32 value = Random_getFloatMax(self, 2.0f * max);
-    return value - max * limit;
+    return Random_getFloatMax(self, 2.0f * max) - max * (1.0f - FLT_EPSILON);
 }
 
 /* (-1, 1) */
@@ -82,12 +80,11 @@ extern "C" void fn_80030828(const JASInstRand* self, s32 key, s32 velocity, JASS
         lbl_8053A358 = 1;
     }
 
-    s32 target = self->mTarget;
     f32 value = Random_getFloatRange(&lbl_8053A35C, 1.0f);
     value *= self->mRange;
     value += self->mBase;
 
-    switch (target) {
+    switch (self->mTarget) {
         case 0:
             params->mVolume *= value;
             break;

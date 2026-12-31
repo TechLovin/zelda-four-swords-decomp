@@ -81,8 +81,13 @@ struct JAISound {
     /* 0x1D */ u8 unk_0x1D_0 : 6;
 };
 
+class JAISoundInfo;
+extern "C" JAISoundInfo* lbl_8053A294; /* JAISoundInfo's global instance */
+
 class JAISoundInfo {
 public:
+    static JAISoundInfo* getInstance() { return lbl_8053A294; }
+
     /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
     /* 0x0C */ virtual s32 getCategory(JAISoundID id);
     /* 0x10 */ virtual u32 getPriority(JAISoundID id);

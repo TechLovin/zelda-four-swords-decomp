@@ -5961,6 +5961,21 @@ u32 fn_80063D88(void) {
     return gTRKCPUState.pc;
 }
 
+s32 fn_80063D98(u32 rangeStart, u32 rangeEnd, BOOL stepOver) {
+    s32 error;
+
+    if (stepOver) {
+        error = DS_UnsupportedError;
+    } else {
+        lbl_80497A0C.type = DSSTEP_IntoRange;
+        lbl_80497A0C.rangeStart = rangeStart;
+        lbl_80497A0C.rangeEnd = rangeEnd;
+        error = TRKTargetDoStep();
+    }
+
+    return error;
+}
+
 void fn_80065E70(void);
 void EnableMetroTRKInterrupts(void) {
     fn_80065E70();

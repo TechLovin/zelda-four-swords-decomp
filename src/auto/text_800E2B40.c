@@ -299,6 +299,18 @@ typedef struct J3DJointTree {
     /* 0x44 */ void* mJointName;
 } J3DJointTree; /* size = 0x48 */
 
+static inline u16 J3DJointTree_getDrawMtxNum(const J3DJointTree* self) {
+    return self->mDrawMtxData.mEntryNum;
+}
+
+static inline u8 J3DJointTree_getDrawMtxFlag(const J3DJointTree* self, u16 idx) {
+    return self->mDrawMtxData.mDrawMtxFlag[idx];
+}
+
+static inline u16 J3DJointTree_getDrawMtxIndex(const J3DJointTree* self, u16 idx) {
+    return self->mDrawMtxData.mDrawMtxIndex[idx];
+}
+
 extern u8 lbl_8049BDE4[];                /* J3DJointTree's vtable */
 extern struct J3DMtxCalc* lbl_8053A9F0;  /* J3DJoint::mCurrentMtxCalc */
 void fn_800BB798(J3DDrawMtxData* self);  /* J3DDrawMtxData::J3DDrawMtxData */

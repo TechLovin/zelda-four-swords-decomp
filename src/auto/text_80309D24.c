@@ -56,3 +56,10 @@ BOOL fn_8030A364(UnkStruct_8030ABFC* self, s32 port) {
     return self->unk_0xE0[port] < 3;
 }
 
+BOOL fn_8030A388(UnkStruct_8030ABFC* self, s32 port) {
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    return lbl_8053AD38[port] != 0;
+}
+

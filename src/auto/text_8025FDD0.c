@@ -48,8 +48,31 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
+    self->x += x;
+    self->y += y;
+}
+
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
 
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+}
+
+s32 fn_8025FDD0(UnkPlayer* player, const Vec3f* arg1) {
+    const UnkBox* box;
+    f32 fromLeft;
+    f32 fromTop;
+
+    Vec3f_copy(&player->mPos, fn_8023E7B0(player->unk_0xD70));
+    box = getLayerBox(fn_8023DE58(player->unk_0xD70));
+    fromLeft = box->left;
+    fromTop = box->top;
+    box = getLayerBox(player->mLayer);
+    player->mPos.x += box->left - fromLeft;
+    player->mPos.y += box->top - fromTop;
+    player->unk_0xD70 = -1;
+    player->unk_0xD58 = 5;
+    Vec3f_copy(&player->unk_0xD78, arg1);
+    return 1;
 }

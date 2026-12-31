@@ -13,6 +13,101 @@ typedef struct SoundTable {
     /* 0x4 */ const void* root;
 } SoundTable;
 
+typedef union JAISoundID {
+    u32 mFull;
+    struct {
+        /* 0x0 */ u8 section;
+        /* 0x1 */ u8 group;
+        /* 0x2 */ u16 item;
+    } mInfo;
+} JAISoundID;
+
+typedef struct SoundTableRoot {
+    /* 0x0 */ u32 sectionCount;
+    /* 0x4 */ u32 sectionOffsets[1];
+} SoundTableRoot;
+
+typedef struct SoundTableSection {
+    /* 0x0 */ u32 groupCount;
+    /* 0x4 */ u32 groupOffsets[1];
+} SoundTableSection;
+
+/* The type is the top byte, the item's offset the other three. */
+typedef union SoundTableItem {
+    u8 typeID;
+    u32 typeAndOffset;
+} SoundTableItem;
+
+typedef struct SoundTableGroup {
+    /* 0x0 */ u32 itemCount;
+    /* 0x4 */ u32 unk_0x4;
+    /* 0x8 */ SoundTableItem items[1];
+} SoundTableGroup;
+
+static inline const SoundTableSection* SoundTable_getSection(const SoundTable* self, int index) {
+    const SoundTableRoot* root;
+    u32 offset;
+
+    if (index < 0) {
+        return NULL;
+    }
+    root = self->root;
+    if (index >= root->sectionCount) {
+        return NULL;
+    }
+    offset = root->sectionOffsets[index];
+    if (offset == 0) {
+        return NULL;
+    }
+    return (const SoundTableSection*)((const u8*)self->header + offset);
+}
+
+static inline u32 SoundTableSection_getGroupOffset(const SoundTableSection* self, int index) {
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= self->groupCount) {
+        return 0;
+    }
+    return self->groupOffsets[index];
+}
+
+static inline const SoundTableGroup* SoundTable_getGroup(const SoundTable* self, const SoundTableSection* section, int index) {
+    u32 offset;
+
+    if (index < 0) {
+        return NULL;
+    }
+    if (index >= section->groupCount) {
+        return NULL;
+    }
+    offset = SoundTableSection_getGroupOffset(section, index);
+    if (offset == 0) {
+        return NULL;
+    }
+    return (const SoundTableGroup*)((const u8*)self->header + offset);
+}
+
+static inline u8 SoundTableGroup_getTypeID(const SoundTableGroup* self, int index) {
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= self->itemCount) {
+        return 0xFF;
+    }
+    return self->items[index].typeID;
+}
+
+static inline u32 SoundTableGroup_getItemOffset(const SoundTableGroup* self, int index) {
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= self->itemCount) {
+        return 0;
+    }
+    return self->items[index].typeAndOffset & 0xFFFFFF;
+}
+
 void fn_8003C30C(SoundTable* self, const void* data) {
     if (data != NULL) {
         self->header = data;

@@ -1220,10 +1220,11 @@ extern BOOL gTRKBigEndian[];         // one BOOL in .bss; unsized so it isn't ad
 #define DSERR_MessageBufferReadError 0x302
 
 // TRKReadBuffer
-static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, s32 length) {
+static s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
-    u32 bytesLeft = buffer->length - buffer->position;
+    u32 bytesLeft;
 
+    bytesLeft = buffer->length - buffer->position;
     if (length > bytesLeft) {
         error = DSERR_MessageBufferReadError;
         length = bytesLeft;

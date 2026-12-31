@@ -705,8 +705,12 @@ class JSURandomInputStream;
 class JKRArchive;
 struct J2DScrnBlockHeader;
 struct J2DResReference;
+class J2DAnmTransform;
+class J2DAnmColor;
 
 extern "C" {
+void fn_80095BCC(J2DPane* self, const TBox2& bounds);                  /* J2DPane::place */
+void fn_800AFC6C(J2DMaterial* self);                                   /* J2DMaterial::animation */
 void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */
 s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */

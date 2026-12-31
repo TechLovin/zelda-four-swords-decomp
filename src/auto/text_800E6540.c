@@ -504,6 +504,13 @@ typedef struct JPAFieldVortex {
     /* 0x20 */ f32 mInvSqRadius;
 } JPAFieldVortex; // size 0x24
 
+typedef struct JPAFieldSpin {
+    /* 0x00 */ JPAFieldBase base;
+    /* 0x10 */ TVec3f mAxisX; // columns of the rotation applied every frame
+    /* 0x1C */ TVec3f mAxisY;
+    /* 0x28 */ TVec3f mAxisZ;
+} JPAFieldSpin; // size 0x34
+
 typedef struct JPAFieldBlock {
     /* 0x00 */ const JPAFieldBlockData* mData;
     /* 0x04 */ JPAFieldBase* mField;
@@ -2304,6 +2311,41 @@ f32 fn_800EEDCC(const JPAKeyBlock* self, f32 time) {
         time -= loopCount * loopTime;
     }
     return fn_800EF258(time, self->mData->mKeyNum, self->mKeyFrames);
+}
+
+void fn_800EEE60(const TVec3f* dir, Mtx dst) {
+    TVec3f axis;
+    f32 mag;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    TVec3f_set(&axis, dir->y, -dir->x, 0.0f);
+    mag = fn_80047090(&axis);
+    if (mag <= 32.0f * lbl_80539D44[0]) {
+        axis.x = axis.y = axis.z = 0.0f;
+    } else {
+        f32 invMag = 1.0f / mag;
+
+        *(__vec2x32float__*)&axis.x = *(__vec2x32float__*)&axis.x * invMag;
+        axis.z *= invMag;
+    }
+
+    x = axis.x;
+    y = axis.y;
+    z = dir->z;
+    dst[0][0] = x * x + z * (1.0f - x * x);
+    dst[0][1] = (1.0f - z) * (x * y);
+    dst[0][2] = -(y * mag);
+    dst[0][3] = 0.0f;
+    dst[1][0] = (1.0f - z) * (x * y);
+    dst[1][1] = y * y + z * (1.0f - y * y);
+    dst[1][2] = x * mag;
+    dst[1][3] = 0.0f;
+    dst[2][0] = y * mag;
+    dst[2][1] = -(x * mag);
+    dst[2][2] = dir->z;
+    dst[2][3] = 0.0f;
 }
 
 void fn_800EEF94(s16 y, s16 z, Mtx dst) {

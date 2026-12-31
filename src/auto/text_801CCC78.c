@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
 typedef struct UnkVec2_80226AE0 UnkVec2_80226AE0;
 u16 fn_80226998(UnkVec2_80226AE0* pos, s32 layer);
 BOOL fn_801CCC78(UnkVec2_80226AE0* pos, s32 layer) {

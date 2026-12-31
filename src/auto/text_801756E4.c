@@ -4,12 +4,6 @@
 
 #pragma exceptions on
 
-typedef struct Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
-
 typedef struct UnkObject_801756E4 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ f32 unk_0x00C[3]; /* position */

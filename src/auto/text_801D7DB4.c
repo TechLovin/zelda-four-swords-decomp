@@ -50,9 +50,22 @@ static inline void JPABaseEmitter_setGlobalScale(JPABaseEmitter* emitter, const 
 }
 
 void fn_801D7DB4(UnkActor_801D7DB4* self, f32 scale) {
+    f32 min;
+    f32 max;
+
     self->mScale.x = scale;
     self->mScale.y = scale;
     self->mScale.z = scale;
+
+    min = lbl_8053F1A4 * scale;
+    max = lbl_8053F1A8 * scale;
+    Vec2f_set(&self->unk_0x60, min, min);
+    Vec2f_set(&self->unk_0x68, max, max);
+
+    min = lbl_8053F1AC * scale;
+    max = lbl_8053F1B0 * scale;
+    Vec2f_set(&self->unk_0x70, min, min);
+    Vec2f_set(&self->unk_0x78, max, max);
 
     if (self->unk_0x2A8 != NULL) {
         JPABaseEmitter_setGlobalScale(self->unk_0x2A8, &self->mScale);

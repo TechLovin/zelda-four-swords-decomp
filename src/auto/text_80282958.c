@@ -35,3 +35,25 @@ u8 fn_80251AEC(UnkActor_80282958* self, s32 state); /* requests a state change *
 void fn_80107360(UnkTarget_80282958* target);
 void fn_802685D4(UnkActor_80282958* self);
 void fn_8024BAEC(UnkActor_80282958* self);
+
+void fn_80282958(UnkActor_80282958* self) {
+    UnkTarget_80282958* target = fn_801F666C(fn_801F856C(), self->mTargetId);
+
+    if (target != NULL) {
+        self->mPos.x = target->mPos.x;
+        self->mPos.y = target->mPos.y;
+        self->mPos.z = target->mPos.z;
+        self->mPos.y -= lbl_80540368;
+    }
+    self->mPos.z = lbl_80540360;
+    if (fn_80245DB0(self) || self->unk_0x0D90 == 1) {
+        self->unk_0x124D = 0;
+        if (fn_80251AEC(self, 0x4D)) {
+            if (target != NULL) {
+                fn_80107360(target);
+            }
+            fn_802685D4(self);
+        }
+    }
+    fn_8024BAEC(self);
+}

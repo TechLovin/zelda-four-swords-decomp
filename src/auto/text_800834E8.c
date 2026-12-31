@@ -123,10 +123,20 @@ extern "C" JSUPtrList* fn_800834E8(JSUPtrList* self, s16 flag) {
     return self;
 }
 
-extern u8 lbl_80498E98[];                            /* JKRHeap's vtable */
-u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);  /* JSUPtrList::remove */
-void* fn_80086E44(JSUPtrLink* self, s16 flag);       /* JSUPtrLink::~JSUPtrLink */
-void* fn_8007E75C(void* self, s16 flag);             /* JKRDisposer::~JKRDisposer */
+extern "C" {
+extern u8 lbl_80498E98[]; /* JKRHeap's vtable */
+
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+void* fn_80086E44(JSUPtrLink* self, s16 flag);      /* JSUPtrLink::~JSUPtrLink */
+void* fn_8007E75C(void* self, s16 flag);            /* JKRDisposer::~JKRDisposer */
+}
+
+/* JSUTree<JKRHeap>::removeChild */
+static inline u8 JSUHeapTree_removeChild(JSUHeapTree* self, JSUHeapTree* child) {
+    return fn_80087298(self, child);
+}
+
+/* JKRHeap::~JKRHeap */
 extern "C" void* fn_80083660(void* self, s16 flag) {
     JKRHeap* heap = (JKRHeap*)self;
 

@@ -940,6 +940,23 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
         self->mAnmVtxColor = 0;
     }
 }
+
+#pragma cplusplus on
+extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
+    if (self != 0) {
+        *(void***)self = lbl_8049A1F8;
+        if (self->unk_0x140) {
+            delete self->mMaterial;
+        }
+        dtor_8009EC54(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 void fn_800B7720(J2DTextBoxEx* self) {
     if (self->mMaterial != NULL) {

@@ -36,3 +36,11 @@ extern "C" {
 extern const u64 lbl_8048C5D0[17]; /* pane tags */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80408F38(UnkScreen_80408F38* self, f32 rate) {
+    for (s32 i = 0; i < 9; i++) {
+        self->mScreen->search(lbl_8048C5D0[i])->setAlpha(self->mAlpha[i] * rate);
+    }
+}
+#pragma cplusplus reset

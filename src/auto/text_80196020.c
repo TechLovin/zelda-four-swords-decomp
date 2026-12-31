@@ -93,18 +93,6 @@ typedef struct UnkStruct_8053AAF8 {
     u32 mRandomSeed;
 } UnkStruct_8053AAF8;
 
-/* Animation tables: a base frame per animation, then for each of two parts the
-   frame and duration lists per animation (0xFF ends a list). */
-typedef struct UnkAnimTables {
-    /* 0x000 */ s16 mBaseFrame[16];
-    /* 0x020 */ u8 unk_0x020[0x100];
-    /* 0x120 */ u8* mFrames0[16];
-    /* 0x160 */ u8* mDurations0[16];
-    /* 0x1A0 */ u8 unk_0x1A0[0x100];
-    /* 0x2A0 */ u8* mFrames1[16];
-    /* 0x2E0 */ u8* mDurations1[16];
-} UnkAnimTables;
-
 #define FP_NAN 1
 #define FP_INFINITE 2
 #define FP_ZERO 3

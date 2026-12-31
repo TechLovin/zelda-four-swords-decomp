@@ -34,7 +34,9 @@ typedef struct MoveParam {
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];
     /* 0x05C */ JASTrackPort mPort;
-    /* 0x080 */ u8 unk_0x080[0xAC];
+    /* 0x080 */ u8 unk_0x080[0x1C];
+    /* 0x09C */ MoveParam mMoveParams[TRACK_MOVE_PARAM_MAX];
+    /* 0x0E4 */ u8 unk_0x0E4[0x48];
     /* 0x12C */ struct JASTrack* mParent;
     /* 0x130 */ struct JASTrack* mChildren[16];
     /* 0x170 */ struct TChannelMgr* mChannelMgrs[4];

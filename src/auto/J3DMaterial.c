@@ -124,12 +124,6 @@ static inline void setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo& 
 }
 #pragma cplusplus reset
 
-/* J3DColorChan::setColorChanInfo */
-static inline void J3DColorChan_setColorChanInfo(J3DColorChan* self, const J3DColorChanInfo* info) {
-    u32 ambSrc = info->mAmbSrc;
-    ambSrc = ambSrc == 0xFFFF ? 0 : ambSrc;
-    self->mColorChanID = calcColorChanID(info->mEnable, info->mMatSrc, info->mLightMask, ambSrc, info->mDiffuseFn, info->mAttnFn);
-}
 
 typedef struct J3DIndTevStageInfo {
     /* 0x00 */ u8 mIndStage;

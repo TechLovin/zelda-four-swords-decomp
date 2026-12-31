@@ -15,3 +15,9 @@ extern const f32 lbl_80543898; /* 0.0f */
 extern const f32 lbl_805438A0;
 
 u8 fn_80402940(void* self, s16 frames, u8 mode, f32 start, f32 end);
+
+void fn_8040F35C(UnkStruct_8040F35C* self) {
+    if (fn_80402940(self->unk_0x11C, 20, 0, lbl_805438A0, lbl_80543898)) {
+        self->unk_0x350 = 11;
+    }
+}

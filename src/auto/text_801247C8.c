@@ -41,3 +41,37 @@ extern const f32 lbl_8053C9F8;
 char* fn_8006D9C0(char* dst, const char* src); /* strcpy */
 void* fn_801D267C(void* self);
 void* fn_801F5AE0(void* self); /* base constructor */
+
+UnkActor_801247C8* fn_801247C8(UnkActor_801247C8* self, const char* fileName, s32 arg2, s32 arg3) {
+    s32 i;
+
+    fn_801F5AE0(self);
+    self->vtable = lbl_8049E0C8;
+    fn_801D267C(self->unk_0x230);
+    self->unk_0x330 = 1;
+    self->unk_0x331 = 1;
+    self->unk_0x332 = arg3;
+    self->unk_0x333 = 0;
+    self->unk_0x334 = 0;
+    self->unk_0x335 = 0;
+    self->unk_0x336 = 0;
+    self->unk_0x338 = arg2;
+    self->unk_0x33C = 0;
+    self->unk_0x340 = 0;
+    self->unk_0x344 = -1;
+    self->unk_0x348 = -1;
+    self->unk_0x34C = -1;
+    self->unk_0x350 = 0;
+    self->unk_0x354 = 0;
+    self->unk_0x358 = 0;
+    self->count = 1;
+    self->unk_0x374 = -1;
+    self->unk_0x378 = 0;
+    self->unk_0x37C = lbl_8053C9F8;
+    self->unk_0x380 = lbl_8053C9B4;
+    for (i = 0; i < 4; i++) {
+        self->ids[i] = -1;
+    }
+    fn_8006D9C0(self->fileName, fileName);
+    return self;
+}

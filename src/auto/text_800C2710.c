@@ -4408,6 +4408,7 @@ extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
 }
 
+#pragma cplusplus reset
 void fn_800D0CD4(s32 light, GXColor color) {
     u16 idx;
     u32 reg;
@@ -4416,8 +4417,6 @@ void fn_800D0CD4(s32 light, GXColor color) {
     idx = __GDLightID2Index(light);
     GDWriteXFCmd(idx * 0x10 + 0x603, reg);
 }
-
-#pragma cplusplus on
 extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
     GDWriteBPCmd((width - 1) | (height - 1) << 10 | format << 20 | lbl_80539DDC[texMap] << 24);
 }
@@ -5783,6 +5782,24 @@ extern "C" void fn_800DBCCC(J3DColorBlockLightOff* self, J3DColorBlock* block) {
         self->mColorChan[i] = *block->getColorChan(i);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DC058(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
+    u32 i;
+
+    self->mTexGenNum = block->getTexGenNum();
+    for (i = 0; i < 8; i++) {
+        (J3DTexCoordInfo&)self->mTexCoord[i] = *block->getTexCoord(i);
+    }
+    for (i = 0; i < 8; i++) {
+        if (block->getTexMtx(i) != NULL && self->mTexMtx[i] != NULL) {
+            memcpy(self->mTexMtx[i], block->getTexMtx(i), sizeof(J3DTexMtx));
+            fn_80040F90(self->mTexMtx[i], sizeof(J3DTexMtx));
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -5822,6 +5839,48 @@ extern "C" void fn_800DD148(J3DPEBlockFogOff* self, J3DPEBlock* block) {
         break;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C1414(J3DTexMtx* self, const f32 mtx[3][4]); /* J3DTexMtx::calc */
+extern "C" const f32 lbl_80463414[3][4];                           /* j3dDefaultMtx */
+extern "C" void fn_800DD784(J3DTexGenBlockBasic* self) {
+    for (s32 i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            u32 mode = ((J3DTexMtx*)self->mTexMtx[i])->mInfo & 0x3F;
+            self->mTexCoord[i].mTexMtxReg = self->mTexCoord[i].mTexGenMtx;
+            switch (mode) {
+            case 1:
+            case 6:
+            case 7:
+                self->mTexCoord[i].mTexMtxReg = 0x1E; /* GX_TEXMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 2:
+            case 8:
+                self->mTexCoord[i].mTexMtxReg = 0; /* GX_PNMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 3:
+            case 9:
+                self->mTexCoord[i].mTexMtxReg = 0; /* GX_PNMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            case 5:
+            case 10:
+            case 11:
+                self->mTexCoord[i].mTexMtxReg = 0x1E; /* GX_TEXMTX0 */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            default:
+                self->mTexCoord[i].mTexMtxReg = 0x3C; /* GX_IDENTITY */
+                fn_800C1414((J3DTexMtx*)self->mTexMtx[i], lbl_80463414);
+                break;
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 u32 fn_800DD89C(void) {

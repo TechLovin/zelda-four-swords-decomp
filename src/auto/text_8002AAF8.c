@@ -149,4 +149,17 @@ extern "C" void fn_8002AE34(JASChannel* self, u32 index, const void* data) {
 extern "C" void fn_8002AE68(JASChannel* self, u32 index, u16 mixConfig) {
     self->mMixConfig[index] = mixConfig;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002AE78(JASChannel* self, s32 keySweep, u32 count) {
+    if (count == 0) {
+        self->mKeySweep = keySweep;
+    } else {
+        self->mKeySweep = 0.0f;
+        self->mKeySweepTarget = keySweep;
+    }
+    self->mKeySweepCount = count;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset

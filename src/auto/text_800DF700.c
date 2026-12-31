@@ -523,6 +523,14 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
     self->unk_0x4 = 0;
 }
 
+u16 fn_800E00DC(const J3DMaterialFactory_v21* self) {
+    u16 i;
+
+    for (i = 0; i < self->mMaterialNum; i++) {
+    }
+    return i;
+}
+
 #pragma cplusplus on
 extern "C" J3DGXColor fn_800E0960(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
     J3DGXColor defaultColor((GXColor){0xFF, 0xFF, 0xFF, 0xFF});
@@ -599,15 +607,15 @@ extern "C" J3DTevOrder fn_800E0D3C(J3DMaterialFactory_v21* factory, s32 idx, s32
 }
 
 #pragma cplusplus on
-extern "C" J3DGXColorS10 fn_800E0D88(const J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    J3DGXColorS10 defaultColor = (GXColorS10){0, 0, 0, 0};
+extern "C" J3DGXColorS10 fn_800E0D88(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DGXColorS10 defaultColor;
+    defaultColor = (GXColorS10){0, 0, 0, 0};
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mTevColorIdx[no] != 0xFFFF) {
         return factory->mpTevColor[initData->mTevColorIdx[no]];
-    } else {
-        return defaultColor;
     }
+    return defaultColor;
 }
 #pragma cplusplus reset
 

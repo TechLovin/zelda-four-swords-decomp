@@ -212,6 +212,32 @@ extern void fn_80048A80(void);        // stateReadingFST
 extern void fn_80048B14(u32 intType); // cbForStateReadingFST
 extern void fn_80048C80(void);        // StateGettingError
 
+// Dolphin SDK dvdfs.c
+typedef struct DVDFileInfo DVDFileInfo;
+typedef void (*DVDCallback)(s32 result, DVDFileInfo* fileInfo);
+
+struct DVDFileInfo {
+    /* 0x00 */ DVDCommandBlock cb;
+    /* 0x30 */ u32 startAddr;
+    /* 0x34 */ u32 length;
+    /* 0x38 */ DVDCallback callback;
+}; // size 0x3C
+
+typedef struct FSTEntry {
+    /* 0x00 */ u32 isDirAndStringOff;
+    /* 0x04 */ u32 parentOrPosition;
+    /* 0x08 */ u32 nextEntryOrLength;
+} FSTEntry; // size 0xC
+
+#define entryIsDir(i) (((FstStart_8053A4EC[i].isDirAndStringOff & 0xFF000000) == 0) ? FALSE : TRUE)
+
+extern FSTEntry* FstStart_8053A4EC;
+extern u32 lbl_8053A4F8; // currentDirectory
+
+extern u32 fn_80048560(u32 entry, char* path, u32 maxlen); // entryToPath
+extern BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio); // DVDReadAbsAsyncPrio
+extern void fn_80048844(s32 result, DVDCommandBlock* block); // cbForReadAsync
+
 // Dolphin SDK vi.c
 typedef void (*VIRetraceCallback)(u32 retraceCount);
 
@@ -507,6 +533,65 @@ s32 fn_8004632C(void *arg0) {
 
 void fn_800489B0(void) {
 
+}
+
+void DVDInit(void) {
+    if (!DVDInitialized_8053A548) {
+        OSRegisterVersion(__DVDVersion);
+        DVDInitialized_8053A548 = TRUE;
+        __DVDFSInit();
+        __DVDClearWaitingQueue();
+        __DVDInitWA();
+        bootInfo_8053A510 = (OSBootInfo*)0x80000000;
+        IDShouldBe_8053A50C = &bootInfo_8053A510->DVDDiskID;
+        __OSSetInterruptHandler(0x15, __DVDInterruptHandler);
+        __OSUnmaskInterrupts(0x400);
+        OSInitThreadQueue(&__DVDThreadQueue);
+        ((volatile u32*)0xCC006000)[0] = 0x2A;
+        ((volatile u32*)0xCC006000)[1] = 0;
+
+        if (bootInfo_8053A510->magic == 0xE5207C22) {
+            OSReport("load fst\n");
+            __fstLoad();
+        } else if (bootInfo_8053A510->magic != 0x0D15EA5E) {
+            FirstTimeInBootrom_8053A544 = TRUE;
+        }
+    }
+}
+
+void fn_80048A80(void) {
+    lbl_8053A54C = fn_80048A80;
+
+    if (bootInfo_8053A510->FSTMaxLength < BB2_804B58E0.FSTLength) {
+        fn_80041FB4("dvd.c", 650, "DVDChangeDisk(): FST in the new disc is too big.   ");
+    }
+
+    fn_800477FC(bootInfo_8053A510->FSTLocation, ROUND_UP_32(BB2_804B58E0.FSTLength), BB2_804B58E0.FSTPosition,
+                fn_80048B14);
+}
+
+void fn_80048B14(u32 intType) {
+    DVDCommandBlock* finished;
+
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 1) {
+        lbl_8053A53C = 0;
+        __DVDFSInit();
+        finished = executing_8053A508;
+        executing_8053A508 = &DummyCommandBlock_804B5920;
+        finished->state = 0;
+        if (finished->callback) {
+            (finished->callback)(0, finished);
+        }
+        stateReady();
+    } else {
+        fn_80048C80();
+    }
 }
 
 void cbForStateError(u32 intType) {

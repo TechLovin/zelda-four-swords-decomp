@@ -4878,6 +4878,33 @@ void fn_8004FA74(s16 interrupt, OSContext* context) {
     OSSetCurrentContext(context);
 }
 
+#pragma dont_inline on
+void fn_8004FAF0(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    u16 tmp;
+
+    tmp = __DSPRegs[5];
+    tmp = (u16)((tmp & ~0xA0) | 8);
+    __DSPRegs[5] = tmp;
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    if (lbl_8053A5FC && !lbl_8053A60C) {
+        lbl_8053A60C = TRUE;
+        if (lbl_8053A600) {
+            fn_8004FB9C(lbl_8053A5FC);
+        } else {
+            lbl_8053A5FC();
+        }
+        lbl_8053A60C = FALSE;
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+#pragma dont_inline reset
+
 u32 fn_8004FE1C(void) {
     BOOL enabled;
     u32 val;
@@ -4986,6 +5013,34 @@ void fn_800500F4(void) {
 u16 fn_80050114(void) {
     return (u16)(__DSPRegs[5] & 0x20);
 }
+
+#pragma dont_inline on
+void fn_80051918(void) {
+    if (lbl_8053A66C == NULL && lbl_8053A660 != NULL) {
+        lbl_8053A66C = lbl_8053A660;
+        lbl_8053A660 = lbl_8053A660->next;
+    }
+
+    if (lbl_8053A66C != NULL) {
+        if (lbl_8053A66C->length <= lbl_8053A678) {
+            if (lbl_8053A66C->type == ARQ_TYPE_MRAM_TO_ARAM) {
+                fn_8004FE58(lbl_8053A66C->type, lbl_8053A66C->source, lbl_8053A66C->dest, lbl_8053A66C->length);
+            } else {
+                fn_8004FE58(lbl_8053A66C->type, lbl_8053A66C->dest, lbl_8053A66C->source, lbl_8053A66C->length);
+            }
+            lbl_8053A674 = lbl_8053A66C->callback;
+        } else if (lbl_8053A66C->type == ARQ_TYPE_MRAM_TO_ARAM) {
+            fn_8004FE58(lbl_8053A66C->type, lbl_8053A66C->source, lbl_8053A66C->dest, lbl_8053A678);
+        } else {
+            fn_8004FE58(lbl_8053A66C->type, lbl_8053A66C->dest, lbl_8053A66C->source, lbl_8053A678);
+        }
+
+        lbl_8053A66C->length -= lbl_8053A678;
+        lbl_8053A66C->source += lbl_8053A678;
+        lbl_8053A66C->dest += lbl_8053A678;
+    }
+}
+#pragma dont_inline reset
 
 void fn_80051A18(void) {
 
@@ -5242,6 +5297,22 @@ s32 fn_800526C8(s32 chan, u8* status) {
     err |= !EXIImm(chan, &cmd, 2, 1, NULL);
     err |= !EXISync(chan);
     err |= !EXIImm(chan, status, 1, 0, NULL);
+    err |= !EXISync(chan);
+    err |= !EXIDeselect(chan);
+    return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
+}
+
+s32 fn_800527B8(s32 chan) {
+    BOOL err;
+    u32 cmd;
+
+    if (!EXISelect(chan, 0, 4)) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    cmd = 0x89000000;
+    err = FALSE;
+    err |= !EXIImm(chan, &cmd, 1, 1, NULL);
     err |= !EXISync(chan);
     err |= !EXIDeselect(chan);
     return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
@@ -7476,6 +7547,27 @@ void fn_8005FCC4(f32 mtx[4][4], s32 type) {
     __GXData->bpSent = 1;
 }
 
+void fn_8005FD68(const f32* ptr) {
+    __GXData->projType = ptr[0] == 0.0f ? 0 : 1;
+    __GXData->projMtx[0] = ptr[1];
+    __GXData->projMtx[1] = ptr[2];
+    __GXData->projMtx[2] = ptr[3];
+    __GXData->projMtx[3] = ptr[4];
+    __GXData->projMtx[4] = ptr[5];
+    __GXData->projMtx[5] = ptr[6];
+
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x61020;
+    GXWGFifo.f32 = __GXData->projMtx[0];
+    GXWGFifo.f32 = __GXData->projMtx[1];
+    GXWGFifo.f32 = __GXData->projMtx[2];
+    GXWGFifo.f32 = __GXData->projMtx[3];
+    GXWGFifo.f32 = __GXData->projMtx[4];
+    GXWGFifo.f32 = __GXData->projMtx[5];
+    GXWGFifo.u32 = __GXData->projType;
+    __GXData->bpSent = 1;
+}
+
 void fn_8005FDF4(const f32* mtx, u32 id) {
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = (id * 4) | 0xB0000;
@@ -7808,6 +7900,16 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
         byteData[5] = bigEndianData[2];
         byteData[6] = bigEndianData[1];
         byteData[7] = bigEndianData[0];
+    }
+    return error;
+}
+
+s32 fn_800612F4(TRKBuffer* buffer, const u32* data, s32 count) {
+    s32 error;
+    s32 i;
+
+    for (i = 0, error = 0; error == 0 && i < count; i++) {
+        error = TRKAppendBuffer1_ui32(buffer, data[i]);
     }
     return error;
 }

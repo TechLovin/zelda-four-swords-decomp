@@ -31,3 +31,29 @@ extern THPPlayer lbl_8052AAD0; // ActivePlayer
 s32 fn_804287DC(void); // state of the player
 u32 fn_804287EC(void); // number of frames of the open movie
 
+s32 fn_80428134(void) {
+    u32 frame;
+    u32 numFrames;
+    u32 lastFrame;
+
+    if (lbl_8053AEBD || fn_804287DC() == 5) {
+        return 0;
+    }
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mDispTextureSet != NULL) {
+        frame = (lbl_8052AAD0.mDispTextureSet->mFrameNumber + lbl_8052AAD0.mInitReadFrame) % lbl_8052AAD0.mNumFrames;
+    } else {
+        return -1;
+    }
+
+    numFrames = fn_804287EC();
+    if (numFrames == 0) {
+        return 0;
+    }
+    if (numFrames <= 1) {
+        return 0;
+    }
+
+    lastFrame = numFrames - 1;
+    return frame >= lastFrame ? 0 : lastFrame - frame;
+}

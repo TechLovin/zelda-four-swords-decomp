@@ -3437,8 +3437,9 @@ extern "C" void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm) {
         self->mAnmPointer->mColorIndex = 0xFFFF;
         if (anm != NULL) {
             u16 materialNum = anm->mUpdateMaterialNum;
+            u16 index = self->mIndex;
             for (u16 i = 0; i < materialNum; i++) {
-                if (self->mIndex == anm->mUpdateMaterialID[i]) {
+                if (index == anm->mUpdateMaterialID[i]) {
                     self->mAnmPointer->mColorIndex = i;
                     return;
                 }

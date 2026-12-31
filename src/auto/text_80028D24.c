@@ -109,10 +109,23 @@ typedef struct JASProbe {
     /* 0x1A8 */ u32 mCount;
 } JASProbe; // size 0x1AC
 
+struct OSMessageQueue {
+    /* 0x00 */ OSThreadQueue queueSend;
+    /* 0x08 */ OSThreadQueue queueReceive;
+    /* 0x10 */ OSMessage* msgArray;
+    /* 0x14 */ s32 msgCount;
+    /* 0x18 */ s32 firstIndex;
+    /* 0x1C */ s32 usedCount;
+}; // size 0x20
+
+s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); // OSReceiveMessage
+
 /* A JKRThread with a thread queue, the base of JASAudioThread */
 typedef struct JASThread {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x4[0x78];
+    /* 0x04 */ u8 unk_0x4[0x2C];
+    /* 0x30 */ OSMessageQueue mMessageQueue;
+    /* 0x50 */ u8 unk_0x50[0x2C];
     /* 0x7C */ OSThreadQueue mThreadQueue;
     /* 0x84 */ u8 unk_0x84;
 } JASThread; // size 0x88

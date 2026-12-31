@@ -72,10 +72,10 @@ private:
 /* JAudio2's JASLfo */
 typedef struct JASLfo {
     /* 0x00 */ u32 unk_0x0;
-    /* 0x04 */ u32 unk_0x4;
-    /* 0x08 */ f32 mDepth;
-    /* 0x0C */ f32 mPitch;
-    /* 0x10 */ f32 mPhase;
+    /* 0x04 */ s32 unk_0x4;
+    /* 0x08 */ f32 mPhase;
+    /* 0x0C */ f32 mDepth;
+    /* 0x10 */ f32 mPitch;
     /* 0x14 */ u16 mDelay;
     /* 0x16 */ u16 mDelayCounter;
 } JASLfo; // size 0x18

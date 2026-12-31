@@ -57,22 +57,18 @@ void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JK
                   u32 offset, s32* compression, u32* returnSize);
 u8* fn_800811D4(void); // firstSrcData
 
-void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
-                  u32 offset, s32* compression, u32* returnSize) {
-    JKRDvdFile file;
+#pragma cplusplus on
+extern "C" void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
+                             s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {
+    JKRLocalDvdFile file;
 
-    fn_8007E7E0(&file);
-    if (!fn_8007EA0C(&file, path)) {
-        fn_8007E904(&file, -1);
-        return NULL;
-    } else {
-        void* result =
-            fn_800808DC(&file, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression, returnSize);
-        fn_8007E904(&file, -1);
-        return result;
+    if (!fn_8007EA0C(&file.mFile, path)) {
+        return 0;
     }
+    return fn_800808DC(&file.mFile, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression,
+                       returnSize);
 }
-
+#pragma cplusplus reset
 u8* fn_800811D4(void) {
     u8* buffer;
     u32 length;

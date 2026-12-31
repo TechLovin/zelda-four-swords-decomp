@@ -943,7 +943,7 @@ extern "C" void fn_800BC86C(J3DMatPacket* self) {
     fn_800BC2DC(self->base.mpDisplayListObj);
     J3DShapePacket* shapePacket = self->mpShapePacket;
     J3DDrawPacket* packet = &shapePacket->base;
-    fn_800BD36C(shapePacket->mpShape);
+    fn_800BD36C((J3DShape*)shapePacket->mpShape);
     while (packet != NULL) {
         if (packet->mpDisplayListObj != NULL) {
             fn_800BC2DC(packet->mpDisplayListObj);

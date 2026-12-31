@@ -10,6 +10,12 @@ struct JUTColor {
 
     u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
+    void set(u8 cR, u8 cG, u8 cB, u8 cA) {
+        r = cR;
+        g = cG;
+        b = cB;
+        a = cA;
+    }
 
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

@@ -34,3 +34,35 @@ void dtor_80084580(void* ptr); /* operator delete */
 void* dtor_8010E004(void* self, s16 shouldDelete); /* base class destructor */
 void fn_801EE434(void* arg0);
 
+UnkActor_80111F74* fn_80111F74(UnkActor_80111F74* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_8049D208;
+        fn_801EE434(self->unk_0x364);
+        self->unk_0x364 = NULL;
+        fn_801EE434(self->unk_0x368);
+        self->unk_0x368 = NULL;
+        fn_801EE434(self->unk_0x36C);
+        self->unk_0x36C = NULL;
+        for (i = 0; i < 4; i++) {
+            fn_801EE434(self->unk_0x370[i]);
+            self->unk_0x370[i] = NULL;
+            if (i < 2) {
+                fn_801EE434(self->unk_0x380[i]);
+                self->unk_0x380[i] = NULL;
+            }
+        }
+        if (&self->unk_0x32C != NULL && &self->unk_0x32C.mFrameCtrl != NULL) {
+            self->unk_0x32C.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        if (&self->unk_0x2F4 != NULL && &self->unk_0x2F4.mFrameCtrl != NULL) {
+            self->unk_0x2F4.mFrameCtrl.vtable = lbl_8049CC34;
+        }
+        dtor_8010E004(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

@@ -15,3 +15,29 @@ extern const f32 lbl_8053D628; // 0.0f
 extern const f32 lbl_8053D63C; // 1.0f
 
 void fn_80457E04(void*, s32);
+
+void fn_8016005C(UnkStruct_8016005C* self) {
+    s32 i;
+    f32 prev;
+
+    for (i = 0; i < 32; i++) {
+        if (self->unk_0x204[i] > 0) {
+            self->unk_0x204[i]--;
+        }
+    }
+
+    prev = self->unk_0x288;
+    if (self->unk_0x284) {
+        f32 next = prev + self->unk_0x28C;
+        self->unk_0x288 = next >= 1.0f ? 1.0f : next;
+    } else {
+        self->unk_0x288 = prev - self->unk_0x28C >= 0.0f ? prev - self->unk_0x28C : 0.0f;
+    }
+    self->unk_0x284 = 0;
+
+    if (self->unk_0x288 > 0.0f && 0.0f == prev) {
+        fn_80457E04(lbl_8053AF80, 1);
+    } else if (0.0f == self->unk_0x288 && prev > 0.0f) {
+        fn_80457E04(lbl_8053AF80, 0);
+    }
+}

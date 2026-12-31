@@ -452,12 +452,6 @@ extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
     return TRUE;
 }
 
-UnkNodeOwner* fn_8003AA08(UnkNodeOwner* self, UnkNode* node) {
-    fn_8003A50C((struct JAUAudioArcInterpreter*)self);
-    self->vtable = lbl_80495408;
-    self->unk_0x0C = node;
-    return self;
-}
 
 #pragma cplusplus reset
 

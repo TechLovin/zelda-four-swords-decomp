@@ -32,6 +32,8 @@ typedef struct UnkManager_801F75B4 {
 } UnkManager_801F75B4;
 
 static inline s32 getCount(const UnkManager_801F75B4* self) { return self->mCount; }
+static inline UnkActor_801F75B4* getActor(const UnkManager_801F75B4* self, s32 index) { return self->mActors[index]; }
+static inline void setActive(UnkActor_801F75B4* actor, bool active) { actor->unk_0x11C = active; }
 
 extern f32 lbl_80539D40[]; /* __float_max */
 s32 fn_801F7664(UnkManager_801F75B4* self, f32* pos, f32* outDistance) {
@@ -156,13 +158,12 @@ extern "C" s32 fn_801F7A6C(UnkManager_801F75B4* self) {
     return count;
 }
 
-extern "C" s32 fn_801F7AB8(const UnkManager_801F75B4* self, u32 type, s32 id) {
-    UnkActor_801F75B4* actor;
-    s32 i;
+extern "C" s32 fn_801F7AB8(UnkManager_801F75B4* self, u32 type, s32 id) {
+    s32 actorCount = self->mCount;
     s32 count = 0;
 
-    for (i = 0; i < self->mCount; i++) {
-        actor = self->mActors[i];
+    for (s32 i = 0; i < actorCount; i++) {
+        UnkActor_801F75B4* actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && type == actor->unk_0x1A0 && id != actor->unk_0x198) {
             actor->unk_0x11C = false;
             count++;

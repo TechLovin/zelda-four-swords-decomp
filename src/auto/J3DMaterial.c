@@ -386,6 +386,16 @@ s32 fn_800BEA6C(s32 flags) {
     return size;
 }
 
+s32 fn_800BEABC(s32 flags) {
+    switch (flags) {
+        case 0x08000000:
+            return 0x6C;
+        case 0:
+        default:
+            return 0x6C;
+    }
+}
+
 s32 fn_800BEB30(s32 flags) {
     if (flags != 0) {
         return 0x7C;

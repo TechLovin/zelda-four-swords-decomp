@@ -49,39 +49,6 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
     fn_802D6D70(fn_802D6A9C(), &entryPos, &entryKey, params, id);
 }
 
-static inline void addEntryXY(f32 x, f32 y, f32 keyX, f32 keyY, u32 params, u32 id) {
-    Vec2f pos;
-    Vec2f key;
-
-    key.x = keyX;
-    key.y = keyY;
-    pos.x = x;
-    pos.y = y;
-    addEntryCopy(&pos, &key, params, id);
-}
-
-static inline BOOL canAddEntry(const UnkStruct_802C1674* self) {
-    if (self->unk_0x240 == 4 && self->unk_0xC4 == 0) {
-        if (self->unk_0x2AF == 0) {
-            return FALSE;
-        }
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static inline void addEntryKey(Vec2f key, Vec2f pos, u32 params, u32 id) {
-    fn_802D6D70(fn_802D6A9C(), &pos, &key, params, id);
-}
-
-static inline void addEntry(Vec2f pos, Vec2f key, u32 params, u32 id) {
-    fn_802D6D70(fn_802D6A9C(), &pos, &key, params, id);
-}
-
-static inline BOOL isUnk2AF(const UnkStruct_802C1674* self) {
-    return self->unk_0x2AF != 0;
-}
-
 void fn_802C1674(UnkStruct_802C1674* self) {
     if (self->unk_0x240 != 4 || self->unk_0xC4 != 0 || self->unk_0x2AF == 0) {
         return;

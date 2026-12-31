@@ -22,10 +22,8 @@ static inline void playTableSound(UnkActor* self, s32 index) {
 }
 
 void fn_801F4694(UnkActor* self) {
-    s32 index = self->unk_0x190;
-
-    if (index > 0) {
-        fn_801F0E34(self, lbl_80469F38[index - 1], 0);
+    if (self->unk_0x190 > 0) {
+        fn_801F0E34(self, lbl_80469F38[self->unk_0x190 - 1], 0);
     }
     if (self->unk_0x0E8 == 0) {
         fn_801F0E34(self, 0x40002, 0);

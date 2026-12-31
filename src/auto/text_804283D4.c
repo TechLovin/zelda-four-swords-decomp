@@ -584,6 +584,14 @@ BOOL fn_804290B4(void) {
     return FALSE;
 }
 
+void fn_80429748(void) {
+    LCDisable();
+    fn_804298C4();
+    lbl_8053AE88 = FALSE;
+    lbl_8052AAD0.mDvdError = 0;
+    lbl_8052AAD0.mVideoError = 0;
+}
+
 #pragma use_lmw_stmw reset
 
 OSMessage fn_80429850(void) {

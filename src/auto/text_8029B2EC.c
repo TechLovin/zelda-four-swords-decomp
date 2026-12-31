@@ -80,3 +80,65 @@ static inline void Rect_set(Rect* rect, f32 x1, f32 y1, f32 x2, f32 y2) {
     rect->x2 = x2;
     rect->y2 = y2;
 }
+
+void fn_8029B2EC(UnkActor_8029B2EC* self) {
+    s32 i;
+
+    Rect_set(&self->unk_0x060, lbl_80540680, lbl_80540680, lbl_80540684, lbl_80540684);
+    Rect_set(&self->unk_0x080, lbl_80540680, lbl_80540680, lbl_80540684, lbl_80540684);
+    self->unk_0x0B8 = 1;
+    self->unk_0x0BC = 3;
+    self->unk_0x1A4 = 4;
+    self->unk_0x108 = 10000;
+    Vec3f_set(&self->unk_0x250, lbl_80540674, lbl_80540674, lbl_80540674);
+    self->unk_0x2AC = 0;
+    self->unk_0x24C = FALSE;
+    self->unk_0x248 = 0;
+    Vec3f_set(&self->unk_0x054, lbl_80540688, lbl_80540688, lbl_80540688);
+    self->unk_0x230 = 0;
+    self->unk_0x244 = self->mParams & 3;
+    self->unk_0x2B9 = (self->mParams >> 2) & 1;
+    self->unk_0x2B5 = FALSE;
+    self->unk_0x2B8 = FALSE;
+    self->unk_0x2B0 = (self->mParams >> 3) & 3;
+    self->unk_0x2B4 = TRUE;
+    self->unk_0x2B6 = TRUE;
+    self->unk_0x2B7 = TRUE;
+    if (self->unk_0x244 == 0) {
+        self->unk_0x2B6 = FALSE;
+    } else if (self->unk_0x244 == 1) {
+        self->unk_0x2B6 = FALSE;
+        self->unk_0x2B7 = FALSE;
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x25C[i] = -1;
+        self->unk_0x26C[i] = -1;
+    }
+    for (i = 0; i < 8; i++) {
+        self->unk_0x27C[i] = -1;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x29C[i] = 0;
+    }
+
+    self->unk_0x2CC = 0;
+    self->unk_0x2C0 = FALSE;
+    self->unk_0x2BA = FALSE;
+    self->unk_0x2BB = FALSE;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2BC[i] = FALSE;
+    }
+    self->unk_0x2C4 = 0;
+    self->unk_0x234 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2FC[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x310[i] = 0;
+    }
+    self->unk_0x30C = 0;
+    self->unk_0x238.x = self->mPos.x;
+    self->unk_0x238.y = self->mPos.y;
+    self->unk_0x238.z = self->mPos.z;
+}

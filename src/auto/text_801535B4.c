@@ -134,6 +134,10 @@ s32 fn_801545E0(UnkStruct_801545E0* self) {
     return self->unk_0x9C;
 }
 
+s32 fn_801545E8(UnkStruct_801545E8* self) {
+    return self->unk_0x198;
+}
+
 void fn_801546BC(Vec3f* vec) {
     vec->x = vec->y = vec->z = 0.0f;
 }

@@ -1801,6 +1801,18 @@ void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
 extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008A4C4(u32 enableBits) {
+    lbl_80539C10 = enableBits;
+    if (enableBits != 0) {
+        OSSetErrorHandler(16, fn_8008A220);
+    } else {
+        OSSetErrorHandler(16, 0);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* JUTException::showStack */

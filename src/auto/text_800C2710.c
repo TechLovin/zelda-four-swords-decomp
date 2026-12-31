@@ -2643,6 +2643,13 @@ extern "C" void fn_800CB460(J3DTevStage* stage, J3DMaterialFactory* factory, s32
         fn_800BE3F0(stage);
     }
 }
+
+J3DTevStage* fn_800CB4C0(J3DTevStage* self, const J3DTevStageInfo* info) {
+    fn_800BE458(self, info);
+    J3DTevStage_setTevSwapModeInfo(self, &lbl_8053BBCC);
+    return self;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

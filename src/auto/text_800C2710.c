@@ -135,9 +135,19 @@ typedef struct J3DTevBlock1 {
 } J3DTevBlock1;
 
 typedef struct J3DTevBlock2 {
-    /* 0x0 */ void* vtable;
-    /* 0x4 */ u32 mTexNoOffset;
-    /* 0x8 */ u16 mTexNo[2];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 mTexNoOffset;
+    /* 0x08 */ u16 mTexNo[2];
+    /* 0x0C */ J3DTevOrder mTevOrder[2];
+    /* 0x14 */ struct J3DGXColorS10 mTevColor[4];
+    /* 0x34 */ u8 mTevStageNum;
+    /* 0x35 */ J3DTevStage mTevStage[2];
+    /* 0x45 */ struct J3DGXColor mTevKColor[4];
+    /* 0x55 */ u8 mTevKColorSel[2];
+    /* 0x57 */ u8 mTevKAlphaSel[2];
+    /* 0x59 */ J3DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x60 */ J3DIndTevStage mIndTevStage[2];
+    /* 0x68 */ u32 mTevRegOffset;
 } J3DTevBlock2;
 
 /* The base class, for its virtual functions */

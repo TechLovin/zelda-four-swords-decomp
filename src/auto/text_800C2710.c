@@ -1369,6 +1369,28 @@ void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClusterFullData
 void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 extern u8 lbl_8049AE24[]; /* J3DAnmFullLoader's vtable */
 
+/* J3D binary files: a header, then mBlockNum blocks that each start with their type and size */
+typedef struct JUTDataBlockHeader {
+    /* 0x00 */ s32 mType;
+    /* 0x04 */ u32 mSize;
+} JUTDataBlockHeader;
+
+typedef struct JUTDataFileHeader {
+    /* 0x00 */ u32 mMagic;
+    /* 0x04 */ u32 mType;
+    /* 0x08 */ u32 mFileSize;
+    /* 0x0C */ u32 mBlockNum;
+    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x20 */ JUTDataBlockHeader mFirstBlock;
+} JUTDataFileHeader;
+
+void fn_800CF650(J3DAnmFullLoader* self, const J3DAnmTransformFullData* data);
+void fn_800CF70C(J3DAnmFullLoader* self, const J3DAnmColorFullData* data);
+void fn_800CF800(J3DAnmFullLoader* self, const J3DAnmTexPatternFullData* data);
+void fn_800CF8CC(J3DAnmFullLoader* self, const J3DAnmVisibilityFullData* data);
+void fn_800CF970(J3DAnmFullLoader* self, const J3DAnmClusterFullData* data);
+void fn_800CFA04(J3DAnmFullLoader* self, const J3DAnmVtxColorData* data);
+
 /* How a shape loads its matrices; only the vtable is known so far */
 typedef struct J3DShapeMtx {
     /* 0x00 */ void* vtable;

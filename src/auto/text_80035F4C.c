@@ -63,7 +63,9 @@ struct JASOscillatorData {
 #pragma cplusplus reset
 typedef struct JASOscillatorData JASOscillatorData;
 
-typedef u8 JASTrackFlag;
+#pragma cplusplus on
+typedef bool JASTrackFlag; /* bool has no name in the C parts of this file */
+#pragma cplusplus reset
 
 /* JSystem's JASTrack */
 typedef struct JASTrack {
@@ -414,11 +416,7 @@ extern "C" void fn_80036310(JASTrack* track, u32 count) {
     track->mChannelMgrCount = 1;
     for (u32 i = 1; i < count; i++) {
         if (track->mChannelMgrs[i] == NULL) {
-            TChannelMgr* mgr = (TChannelMgr*)allocChannelMgr();
-            if (mgr != NULL) {
-                mgr = fn_800392F4(mgr, track);
-            }
-            track->mChannelMgrs[i] = mgr;
+            track->mChannelMgrs[i] = newChannelMgr(track);
             if (track->mChannelMgrs[i] == NULL) {
                 return;
             }

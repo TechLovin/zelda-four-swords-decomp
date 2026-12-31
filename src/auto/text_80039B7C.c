@@ -147,6 +147,9 @@ void fn_80039CC0(u8 arg0, u32 arg1, u32 arg2) {
     fn_80039E20(commands, 3, NULL);
 }
 
+#pragma push
+#pragma optimize_for_size on
+#pragma function_align 32
 void fn_80039D20(void* task) {
     while (fn_80051CC4() == 0) {
     }
@@ -154,7 +157,7 @@ void fn_80039D20(void* task) {
     fn_80051CC4();
     fn_8003A500();
 }
-
+#pragma pop
 void fn_80039D60(DSPCallback requestCallback) {
     fn_80039F20();
     lbl_804B29A0.priority = 0xF0;

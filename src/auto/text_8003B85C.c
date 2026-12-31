@@ -35,6 +35,14 @@ typedef struct JAUDynamicSeqDataBlocks {
     /* 0x18 */ JSUPtrList mLoadedBlocks;
 } JAUDynamicSeqDataBlocks; // size 0x24
 
+typedef struct JAUDynamicSeqDataMgr {
+    /* 0x00 */ JAUDynamicSeqDataBlocks mBlocks;
+    /* 0x24 */ void* unk_0x24;
+} JAUDynamicSeqDataMgr;
+
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
+void fn_80086F44(JSUPtrList* self);                      /* JSUPtrList::initiate */
+
 #pragma cplusplus on
 class JAISeqDataUser {
 public:

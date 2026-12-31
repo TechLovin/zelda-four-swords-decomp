@@ -36,8 +36,10 @@ typedef struct UnkActorManager {
     /* 0x1008 */ s32 mCount;
 } UnkActorManager;
 
-void fn_801F31C4(UnkActor* actor, UnkBox* box);
-UnkScene* fn_802D6A9C(void);
+#pragma cplusplus on
+
+extern "C" void fn_801F31C4(UnkActor* actor, UnkBox* box);
+extern "C" UnkScene* fn_802D6A9C(void);
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
@@ -139,43 +141,39 @@ s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types, s32 id, f3
     s32 foundId = -1;
     s32 i;
     UnkActor* actor;
+    u32* type;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);
+    s32 count = UnkActorManager_getCount(manager);
 
-    {
-        s32 count = manager->mCount;
-
-        for (i = 0; i < count; i++) {
-            u32* type;
-
-            actor = manager->mActors[i];
-            if (actor == NULL) {
-                continue;
-            }
-            if (actor->unk_0x11C == 0) {
-                continue;
-            }
-            if (actor->mLayer != self->mLayer) {
-                continue;
-            }
-            if (id == actor->mId) {
-                continue;
-            }
-            if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
-                continue;
-            }
-            for (type = types; *type != 'NULL'; type++) {
-                if (*type == actor->mType) {
-                    fn_801F31C4(self, &box);
-                    fn_801F31C4(actor, &otherBox);
-                    if (UnkBox_intersects(&box, &otherBox)) {
-                        foundId = actor->mId;
-                        break;
-                    }
+    for (i = 0; i < count; i++) {
+        actor = UnkActorManager_getActor(manager, i);
+        if (actor == NULL) {
+            continue;
+        }
+        if (actor->unk_0x11C == 0) {
+            continue;
+        }
+        if (actor->mLayer != self->mLayer) {
+            continue;
+        }
+        if (id == actor->mId) {
+            continue;
+        }
+        if (!ignoreHeight && __fabsf(self->unk_0x14 - actor->unk_0x14) > range) {
+            continue;
+        }
+        for (type = types; *type != 'NULL'; type++) {
+            if (*type == actor->mType) {
+                fn_801F31C4(self, &box);
+                fn_801F31C4(actor, &otherBox);
+                if (UnkBox_intersects(&box, &otherBox)) {
+                    foundId = actor->mId;
+                    break;
                 }
             }
-            if (foundId >= 0) {
-                break;
-            }
+        }
+        if (foundId >= 0) {
+            break;
         }
     }
     return foundId;

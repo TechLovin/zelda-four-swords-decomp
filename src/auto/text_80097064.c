@@ -578,7 +578,7 @@ class J2DPicture : public J2DDrawPane {
 public:
     /* 0x98 */ virtual void unkVirtual_0x98();
     /* 0x9C */ virtual bool append(const ResTIMG* img, f32 blend);
-    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA0 */ virtual bool append(const ResTIMG* img, JUTPalette* palette, f32 blend);
     /* 0xA4 */ virtual void unkVirtual_0xA4();
     /* 0xA8 */ virtual void unkVirtual_0xA8();
     /* 0xAC */ virtual void unkVirtual_0xAC();

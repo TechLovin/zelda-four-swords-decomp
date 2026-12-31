@@ -494,6 +494,29 @@ s32 fn_800BFACC(J3DMaterial* self, u32 maxSize) {
     return 0;
 }
 
+s32 fn_800BC1FC(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
+s32 fn_800BFB60(J3DMaterial* self, u32 maxSize) {
+    if (self->mSharedDLObj == NULL) {
+        s32 error;
+        J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
+        if (dlObj != NULL) {
+            dlObj->mpDisplayList[0] = NULL;
+            dlObj->mpDisplayList[1] = NULL;
+            dlObj->mSize = 0;
+            dlObj->mMaxSize = 0;
+        }
+        self->mSharedDLObj = dlObj;
+        if (self->mSharedDLObj == NULL) {
+            return 4;
+        }
+        error = fn_800BC1FC(self->mSharedDLObj, maxSize);
+        if (error != 0) {
+            return error;
+        }
+    }
+    return 0;
+}
+
 void fn_800BFBF4(J3DMaterial* self) {
     self->mShape = NULL;
     self->mNext = NULL;

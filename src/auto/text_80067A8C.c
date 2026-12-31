@@ -29,6 +29,10 @@ s32 fn_800705F0(void) {
     return 0;
 }
 
+s32 fn_800705F8(void) {
+    return 0;
+}
+
 void fn_80070600(void) {
 
 }

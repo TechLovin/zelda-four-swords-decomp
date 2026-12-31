@@ -37,6 +37,16 @@ typedef struct J2DTevSwapModeTable {
 
 typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;
+
+    u8 getIndStage() const { return mFlags & 3; }
+    u8 getIndFormat() const { return (mFlags >> 2) & 3; }
+    u8 getBiasSel() const { return (mFlags >> 4) & 7; }
+    u8 getMtxSel() const { return (mFlags >> 16) & 0xF; }
+    u8 getWrapS() const { return (mFlags >> 8) & 7; }
+    u8 getWrapT() const { return (mFlags >> 11) & 7; }
+    u8 getPrev() const { return (mFlags >> 20) & 1; }
+    u8 getLod() const { return (mFlags >> 21) & 1; }
+    u8 getAlphaSel() const { return (mFlags >> 22) & 3; }
 } J2DIndTevStage;
 
 struct J2DTevBlock {

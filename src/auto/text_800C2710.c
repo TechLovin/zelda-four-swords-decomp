@@ -1276,6 +1276,10 @@ J3DNBTScale* fn_800DEE54(J3DTexGenBlockBasic* block) {
     return &block->mNBTScale;
 }
 
+void fn_800DEEC8(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+}
+
 void fn_800DEED0(J3DTexGenBlockBasic* block, const u32* texGenNum) {
     block->mTexGenNum = *texGenNum;
 }

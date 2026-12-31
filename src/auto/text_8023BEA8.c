@@ -61,6 +61,7 @@ inline s32 fn_8022F3DC(s32 index) {
     return fn_80240644(lbl_8053AC90->unk_0x4[index]);
 }
 
+#pragma exceptions on
 s32 fn_8023BEA8(s32 index) {
     if (lbl_8053AC90 == NULL) {
         return 0;

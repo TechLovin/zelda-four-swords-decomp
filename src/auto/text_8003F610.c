@@ -762,7 +762,8 @@ typedef struct CARDControl {
     /* 0x080 */ void* workArea;
     /* 0x084 */ struct CARDDir* currentDir;
     /* 0x088 */ u16* currentFat;
-    /* 0x08C */ u8 unk_0x8C[0x20];
+    /* 0x08C */ OSThreadQueue threadQueue;
+    /* 0x094 */ u8 unk_0x94[0x18];
     /* 0x0AC */ s32 repeat;
     /* 0x0B0 */ u32 addr;
     /* 0x0B4 */ void* buffer;

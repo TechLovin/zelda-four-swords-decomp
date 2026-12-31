@@ -187,8 +187,6 @@ typedef struct SinCosEntry {
 
 extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 
-#define JAS_PI 3.1415927f
-
 /* JGeometry's TAngleConstant_<f32> */
 struct TAngleConstant {
     static inline f32 RADIAN_DEG180() { return 3.1415927f; }

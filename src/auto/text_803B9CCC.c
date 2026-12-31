@@ -43,3 +43,11 @@ void fn_80043644(OSMutex* mutex); // OSUnlockMutex
 void fn_8004392C(OSCond* cond);   // OSSignalCond
 void* memcpy(void* dst, const void* src, u32 n);
 
+void fn_803B9CCC(UnkStruct_8051C1A0* self, const void* src, u32 size, s32 offset) {
+    if (fn_8004377C(&self->mMutex)) {
+        memcpy(&self->mData[offset], src, size);
+        self->mCommand = 3;
+        fn_80043644(&self->mMutex);
+        fn_8004392C(&self->mCond);
+    }
+}

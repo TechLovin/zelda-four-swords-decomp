@@ -34,6 +34,8 @@ public:
 };
 
 struct UnkSound {
+    UnkSoundID getID() const { return unk_0x18; }
+
     /* 0x00 */ u8 unk_0x0[0x18];
     /* 0x18 */ UnkSoundID unk_0x18;
 };
@@ -44,4 +46,10 @@ struct UnkGlobal {
 };
 
 extern "C" UnkGlobal* lbl_8053AF80;
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" bool fn_804560D0(void* self, UnkSound** sound) {
+    return (lbl_8053AF80->unk_0x40->unkVirtual_0x50((*sound)->unk_0x18) & 0x8000) == 0;
+}
 #pragma cplusplus reset

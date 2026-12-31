@@ -41,6 +41,7 @@ typedef struct JASWaveInfo {
     /* 0x22 */ s16 unk_0x22;
     /* 0x24 */ s32* unk_0x24;
 } JASWaveInfo; // size 0x28
+#pragma cplusplus reset
 
 typedef struct JASWaveHandle {
     /* 0x00 */ void* vtable;
@@ -209,7 +210,7 @@ extern "C" JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     return self;
 }
 
-void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
+extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
     self->unk_0x78[index].unk_0x30 = waveId;
     self->unk_0x78[index].mWaveInfo = *info;
     self->unk_0x78[index].mWaveInfo.unk_0x24 = (s32*)&self->unk_0x04[0x44];

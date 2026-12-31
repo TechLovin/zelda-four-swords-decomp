@@ -28,7 +28,10 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 static inline u8 isState33Or34(UnkActor_80270948* self) {
-    return (self->unk_0x1244 == 0x33 || self->unk_0x1240 == 0x33 || self->unk_0x1240 == 0x34) ? TRUE : FALSE;
+    if (self->unk_0x1244 == 0x33 || self->unk_0x1240 == 0x33 || self->unk_0x1240 == 0x34) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 void fn_80270948(UnkActor_80270948* self, const Vec3f* pos) {

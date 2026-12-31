@@ -703,7 +703,6 @@ public:
         mCornerColor[2] = color2;
         mCornerColor[3] = color3;
     }
-    void setCornerColor(JUTColor color) { setCornerColor(color, color, color, color); }
 
     /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
     /* 0x100 */ JUTTexture* mTexture[4];
@@ -3462,12 +3461,11 @@ void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     return self->mAnm;
 }
 
-void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* file) {
+void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFileHeader* __restrict file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 blockNum = file->mBlockNum;
     u32 i;
 
-    for (i = 0; i < blockNum; i++) {
+    for (i = 0; i < file->mBlockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 if (anm->unk_0x0C == 0) {

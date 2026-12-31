@@ -57,3 +57,37 @@ extern "C" u8 fn_80238548(s32 index, s32 arg1, Vec3f* pos, s32 arg3);
 extern "C" u8 fn_8023B0F4(s32 index, const Box2f* box, s32 layer, f32 arg3, u8 arg4);
 extern "C" Vec3f* fn_8023E724(s32 player); /* the player's position */
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8029D4A8(UnkActor* self) {
+    const Vec3f* pos = fn_8023E724(self->mPlayer);
+    self->mPos.x = pos->x;
+    self->mPos.y = pos->y;
+    self->mPos.z = pos->z;
+
+    Box2f box;
+    box.minX = self->mBounds.minX;
+    box.minY = self->mBounds.minY;
+    box.maxX = self->mBounds.maxX;
+    box.maxY = self->mBounds.maxY;
+    box.minX += self->mPos.x;
+    box.minY += self->mPos.y;
+    box.maxX += self->mPos.x;
+    box.maxY += self->mPos.y;
+
+    s32 damage = lbl_8053AAF8->unk_0x7F ? 0 : self->unk_0x114;
+
+    for (s32 i = 0; i < 4; i++) {
+        if (!fn_80236BEC(i) && !fn_8022E438(self->unk_0x110, i) && !fn_8022E438(self->mPlayer, i) &&
+            fn_8023B0F4(i, &box, self->mLayer, lbl_80540768, 0)) {
+            fn_80238548(i, damage, &self->mPos, 4);
+            self->unkVirtual_0x24();
+            return;
+        }
+    }
+
+    if (fn_801F2B20(self, 0) || self->mPos.z <= lbl_80540768) {
+        self->unkVirtual_0x24();
+    }
+}
+#pragma cplusplus reset

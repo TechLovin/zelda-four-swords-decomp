@@ -62,10 +62,7 @@ void fn_802F4510(UnkActor_802F4510* self) {
     self->unk_0x080.right = lbl_805414E0;
     self->unk_0x080.bottom = lbl_805414E0;
     rect = self->unk_0x080;
-    rect.left += self->mPosX;
-    rect.top += self->mPosY;
-    rect.right += self->mPosX;
-    rect.bottom += self->mPosY;
+    moveRect(&rect, self->mPosX, self->mPosY);
     fn_80239914(&rect, self->unk_0x004, self->unk_0x198);
     id = self->unk_0x198;
     manager = fn_8020D58C();

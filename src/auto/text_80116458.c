@@ -80,22 +80,29 @@ void fn_801158B8(UnkActor_80116458* self);
 void fn_8010DF58(UnkActor_80116458* self);
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */
 
+/* draws a texture at pos if the layer is a visible one */
+static inline void drawTexture(s32 layer, const Vec3f* pos, void* texture, UnkDrawParams* params) {
+    if (layer < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, pos, texture, params);
+    }
+}
+
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053C6D0;
-    mtx[1][3] = lbl_8053C6D0;
-    mtx[2][3] = lbl_8053C6D0;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053C6D0;
-    mtx[0][2] = lbl_8053C6D0;
-    mtx[1][0] = lbl_8053C6D0;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053C6D0;
-    mtx[2][0] = lbl_8053C6D0;
-    mtx[2][1] = lbl_8053C6D0;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -132,4 +139,30 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80116458(UnkActor_80116458* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    void* texture;
+
+    if (self->unk_0x230 >= 10) {
+        fn_801158B8(self);
+    }
+    fn_8010DF58(self);
+
+    UnkDrawParams_init(&params);
+    params.unk_0x30 = 8;
+    params.mPaletteMap.mColor.rgba.a = self->mAlpha;
+    params.unk_0x1C = 1;
+    params.unk_0x1D = 1;
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, lbl_8053C730, lbl_8053C730, lbl_8053C730);
+    params.mMtx = &mtx;
+    if (self->unk_0x254 < 4) {
+        texture = self->unk_0x31C[self->unk_0x254];
+        if (texture != NULL && self->mLayer < 8) {
+            fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+        }
+    }
 }

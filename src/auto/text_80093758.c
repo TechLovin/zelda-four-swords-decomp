@@ -189,14 +189,14 @@ typedef union PPCWGPipe {
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
-static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
-    *(volatile f32*)&GXWGFifo = x;
-    *(volatile f32*)&GXWGFifo = y;
-    *(volatile f32*)&GXWGFifo = z;
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
 }
 
-static inline void GXColor1u32(u32 color) {
-    *(volatile u32*)&GXWGFifo = color;
+static inline void GXColor1u32(const u32 color) {
+    GXWGFifo.u32 = color;
 }
 
 struct J2DBlend {

@@ -48,19 +48,14 @@ static inline void resetEntry(UnkStruct_80216238* self, s32 index) {
     fn_801ED7F0(&self->mStatus);
 }
 
+#pragma use_lmw_stmw on
 void fn_802160F4(UnkStruct_802160F4* self) {
     s32 i;
 
     for (i = 0; i < self->mCount; i++) {
-        UnkStruct_80216238* entry = &self->mEntries[i];
-        entry->unk_0x00 = i;
-        entry->unk_0x04 = -1;
-        entry->unk_0x08 = 0;
-        entry->unk_0x09 = 0;
-        entry->unk_0x0A = 0;
-        fn_8021C00C(&entry->unk_0x0C);
-        fn_801ED7F0(&entry->mStatus);
+        resetEntry(&self->mEntries[i], i);
     }
     fn_8021C078(&self->unk_0x94);
     self->unk_0xA0 = 0;
 }
+#pragma use_lmw_stmw reset

@@ -62,3 +62,51 @@ static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
         self->index = index;
     }
 }
+
+/* Indices of the entries before and after the current one, and the current one itself. */
+static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
+    u8 index = RingIndex_getIndex(fn_80214244(self));
+    u8 nextIndex;
+    u8 prevIndex;
+
+    fn_800FD818(fn_80214244(self), 1);
+    nextIndex = RingIndex_getIndex(fn_80214244(self));
+    RingIndex_setIndex(fn_80214244(self), index);
+    fn_800FD818(fn_80214244(self), -1);
+    prevIndex = RingIndex_getIndex(fn_80214244(self));
+    RingIndex_setIndex(fn_80214244(self), index);
+
+    if (prev != NULL) {
+        *prev = prevIndex;
+    }
+    if (current != NULL) {
+        *current = index;
+    }
+    if (next != NULL) {
+        *next = nextIndex;
+    }
+}
+
+/* Moves on to the current entry when it joins two entries of different kinds. */
+static inline u8 UnkActor_checkRoute(UnkActor* self) {
+    u8 result = FALSE;
+    u8 next;
+    u8 current;
+    u8 prev;
+
+    UnkRoute_getNeighbours(&self->route, &prev, &current, &next);
+    if (fn_800FD4C0(fn_80214244(&self->route), current, prev) ||
+        fn_800FD4C0(fn_80214244(&self->route), current, next)) {
+        Vec3f pos;
+
+        self->unk_0x2A8 = 0;
+        self->flags &= ~0x21000;
+        self->flags |= 0x400000;
+        fn_800FE294(&pos, fn_80214244(&self->route), 0xFF);
+        self->unk_0x32C.x = pos.x;
+        self->unk_0x32C.y = pos.y;
+        self->unk_0x32C.z = pos.z;
+        result = TRUE;
+    }
+    return result;
+}

@@ -3,7 +3,7 @@
 
 extern void fn_8003872C(void* obj, u16 value);
 extern void fn_80037FC8(void* obj, s16* values);
-extern void fn_80038028(void* obj, s16* values);
+extern void fn_80038028(void* obj, const s16* values);
 extern void* fn_80036CA8(void* track, u32 index);
 extern void fn_800367D8(void* track, u32 base, u32 offset);
 extern void fn_8003688C(void* track);

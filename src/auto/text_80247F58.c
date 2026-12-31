@@ -23,3 +23,15 @@ u8 fn_80236B50(s32 index);
 u8 fn_80239D38(void);
 u8 fn_80251BFC(UnkPlayer* player, s32 arg1);
 u8 fn_80272160(UnkPlayer* player, s32 arg1, const Vec3f* pos, s32 arg3);
+
+void fn_80247F58(UnkPlayer* player) {
+    if (player->unk_0xD60 >= 0 && fn_80236B50(player->unk_0xD60)) {
+        if (fn_80251BFC(player, 0x33)) {
+            fn_80272160(player, 0, &player->mPos, 0x12);
+        }
+    } else if (fn_80239D38() && player->unk_0xD34 == 0) {
+        if (fn_80251BFC(player, 0x33)) {
+            fn_80272160(player, 0, &player->mPos, 0x12);
+        }
+    }
+}

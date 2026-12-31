@@ -47,7 +47,7 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
     return max * (value.f - lbl_8053B1C4);
 }
 
-/* (-max, max) */
+/* [0, 2) - max * (1 - epsilon): about -1 to 1, as its only caller passes max = 1 */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
     f32 value;
     f32 limit;

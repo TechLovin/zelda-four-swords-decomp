@@ -70,6 +70,8 @@ struct JAITempoMgr {
 }; // size 0x10
 
 struct JASTrack {
+    JASTrack* getChild(u32 index) { return mChildren[index]; }
+
     /* 0x000 */ u8 unk_0x0[0x130];
     /* 0x130 */ JASTrack* mChildren[16];
     /* 0x170 */ u8 unk_0x170[0xD0];
@@ -185,6 +187,38 @@ extern "C" void fn_80024150(JAISeq* self) {
     }
 }
 
+#pragma use_lmw_stmw on
+extern "C" void fn_80024244(JAISeq* self) {
+    u32 group;
+    u32 index;
+    JASTrack* track;
+
+    for (s32 i = 0; i < 32; i++) {
+        if (self->mChildren[i] != 0) {
+            fn_80028AD8(&lbl_804B220C, self->mChildren[i], sizeof(JAISoundChild));
+            self->mChildren[i] = 0;
+        }
+    }
+
+    if (self->mStrategy != 0) {
+        self->mStrategyMgr->freeStrategy(self->mStrategy);
+        self->mStrategy = 0;
+    }
+
+    for (group = 0; group < 2; group++) {
+        track = self->mTrack.mChildren[group];
+        if (track != 0) {
+            for (index = 0; index < 16; index++) {
+                if (track->mChildren[index] != 0) {
+                    fn_8003626C(track->mChildren[index], 1);
+                }
+            }
+            fn_8003626C(track, 1);
+        }
+    }
+    fn_800257D4(self);
+}
+#pragma use_lmw_stmw reset
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
     if (self != NULL) {
         OSRestoreInterrupts(self->mInterruptState);

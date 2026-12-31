@@ -53,13 +53,6 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 distanceSquared(const Vec3f* a, const Vec3f* b) {
-    f32 dx = a->x - b->x;
-    f32 dy = a->y - b->y;
-
-    return square(dx) + square(dy);
-}
-
 extern "C" void fn_802B9D10(UnkActor* self) {
     s32 i;
 

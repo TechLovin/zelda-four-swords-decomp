@@ -35,6 +35,22 @@ typedef struct {
 
 extern SinCosEntry lbl_8052EBC0[];
 
+#pragma cplusplus on
+struct TVec2f {
+    TVec2f() {}
+
+    f32 x;
+    f32 y;
+};
+
+struct TBox2f {
+    TBox2f() {}
+
+    TVec2f start;
+    TVec2f end;
+};
+#pragma cplusplus reset
+
 f32 fn_801544FC(u16 angle) {
     return lbl_8052EBC0[angle >> 5].sin;
 }

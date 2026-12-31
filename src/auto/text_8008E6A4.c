@@ -339,6 +339,17 @@ void fn_80090EF0(JUTResFont* self) {
     fn_800845A4(self->mpMemBlocks);
 }
 
+void fn_80090F14(JUTResFont* self) {
+    self->mResFont = NULL;
+    self->mpMemBlocks = NULL;
+    self->mpWidthBlocks = NULL;
+    self->mpGlyphBlocks = NULL;
+    self->mpMapBlocks = NULL;
+    self->mWidth = 0;
+    self->mHeight = 0;
+    self->mTexPageIdx = -1;
+}
+
 u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }

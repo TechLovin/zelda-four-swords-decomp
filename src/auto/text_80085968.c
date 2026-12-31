@@ -988,7 +988,6 @@ typedef struct JKRHeap JKRHeap;
 #pragma cplusplus on
 typedef struct JUTFont JUTFont;
 
-#define JUTCOLOR_MOVED
 struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

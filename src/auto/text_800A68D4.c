@@ -3236,9 +3236,6 @@ void fn_800AEF18(void) {
 }
 
 #pragma cplusplus on
-extern "C" void* lbl_8049A090[]; /* J2DMaterial's vtable */
-extern "C" void* lbl_8049A09C[]; /* J2DColorBlock's vtable */
-
 /* J2DTexCoord::J2DTexCoord() */
 extern "C" J2DTexCoord* fn_800AF03C(J2DTexCoord* self) {
     J2DTexCoord_setTexCoordInfo(self, &lbl_804631F0[0]);

@@ -808,6 +808,7 @@ static inline void J2DTevOrder_setTevOrderInfo(J2DTevOrder* __restrict self, con
 }
 #pragma cplusplus reset
 
+extern void* lbl_80499D58[]; /* J2DTevBlock4's vtable */
 extern void* lbl_80499ED0[]; /* J2DTevBlock1's vtable */
 extern void* lbl_80499E14[]; /* J2DTevBlock2's vtable */
 void fn_80092984(JUTTexture* self, s32 texMapID); /* JUTTexture::load(GXTexMapID) */

@@ -89,3 +89,11 @@ s32 fn_80390C38(UnkStruct_80390B64* self) {
     return -1;
 }
 
+s32 fn_80390E40(UnkStruct_80390B64* self, s32 arg1, u8 arg2) {
+    if (self->mState == 0 || arg2) {
+        self->unk_0x20 = arg1;
+        return 1;
+    }
+    return 0;
+}
+

@@ -349,19 +349,18 @@ extern "C" void fn_800E3920(UnkClass_800E3920* self, u8* arg1) {
     self->unkVirtual_0x08(arg1 + 0x88);
 }
 
-J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize) {
+extern "C" J3DShapeDraw* fn_800E3950(J3DShapeDraw* self, const u8* displayList, u32 displayListSize) {
     self->vtable = lbl_8049BDF8;
     self->mpDisplayList = displayList;
     self->mDisplayListSize = displayListSize;
     return self;
 }
 
-#pragma cplusplus reset
-void fn_800E3968(const J3DShapeDraw* self) {
+extern "C" void fn_800E3968(const J3DShapeDraw* self) {
     fn_8005FC54(self->mpDisplayList, self->mDisplayListSize);
 }
+#pragma cplusplus reset
 
-extern u8 lbl_8049BDF8[];
 void dtor_80084580(void* ptr);
 void* fn_800E3994(void* self, s16 flag) {
     if (self != NULL) {

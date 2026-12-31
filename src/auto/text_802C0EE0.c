@@ -14,3 +14,13 @@ typedef struct UnkStruct_802C0EE0 {
 } UnkStruct_802C0EE0;
 
 extern const f32 lbl_80540C40;
+
+void fn_802C0EE0(UnkStruct_802C0EE0* self) {
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_80540C40;
+    self->unk_0x248 = 0;
+    if (self->unk_0x254 < 180) {
+        self->unk_0x254 = 180;
+    }
+    self->unk_0x24C = 255;
+    self->unk_0x250 = 1;
+}

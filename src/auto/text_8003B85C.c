@@ -92,8 +92,7 @@ struct JAUSeqCollection {
         if (index >= seqGroup->mNumSeqs) {
             return false;
         }
-        seqData->mBase = mData;
-        seqData->mOffset = seqGroup->mSeqOffsets[index];
+        seqData->set(mData, seqGroup->mSeqOffsets[index]);
         return true;
     }
 

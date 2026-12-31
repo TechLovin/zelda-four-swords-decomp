@@ -2280,7 +2280,7 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo) {
+extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo) {
     s32 size = 0;
     const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
 

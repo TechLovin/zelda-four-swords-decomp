@@ -1579,6 +1579,37 @@ typedef struct PADStatus {
 } PADStatus; // size 0xC
 
 #define PAD_CHAN0_BIT 0x80000000
+#define PAD_ERR_NONE 0
+#define PAD_MAX_CONTROLLERS 4
+
+// Dolphin SDK Padclamp.c
+typedef struct PADClampRegion {
+    /* 0x0 */ u8 minTrigger;
+    /* 0x1 */ u8 maxTrigger;
+    /* 0x2 */ s8 minStick;
+    /* 0x3 */ s8 maxStick;
+    /* 0x4 */ s8 xyStick;
+    /* 0x5 */ s8 minSubstick;
+    /* 0x6 */ s8 maxSubstick;
+    /* 0x7 */ s8 xySubstick;
+    /* 0x8 */ s8 radStick;
+    /* 0x9 */ s8 radSubstick;
+} PADClampRegion; // size 0xA
+
+extern const PADClampRegion lbl_8045D440; // ClampRegion
+
+extern void fn_8004D770(s8* px, s8* py, s8 radius, s8 min); // ClampCircle
+
+static inline void ClampTrigger(u8* trigger) {
+    if (*trigger <= lbl_8045D440.minTrigger) {
+        *trigger = 0;
+    } else {
+        if (lbl_8045D440.maxTrigger < *trigger) {
+            *trigger = lbl_8045D440.maxTrigger;
+        }
+        *trigger -= lbl_8045D440.minTrigger;
+    }
+}
 
 extern s32 lbl_80539C7C;         // ResettingChan
 extern u32 lbl_80539C84;         // AnalogMode
@@ -3175,6 +3206,31 @@ void fn_8004613C(OSThreadQueue* queue) {
     }
 
     RunQueueHint_8053A48C = TRUE;
+    if (RunQueueHint_8053A48C) {
+        SelectThread(FALSE);
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_80046228(OSThreadQueue* queue) {
+    BOOL enabled = OSDisableInterrupts();
+    OSThread* thread;
+    OSThread* next;
+
+    while ((thread = queue->head) != NULL) {
+        next = thread->link.next;
+        if (next == NULL) {
+            queue->tail = NULL;
+        } else {
+            next->link.prev = NULL;
+        }
+        queue->head = next;
+        thread->state = OS_THREAD_STATE_READY;
+        if (thread->suspend <= 0) {
+            SetRun(thread);
+        }
+    }
+
     if (RunQueueHint_8053A48C) {
         SelectThread(FALSE);
     }

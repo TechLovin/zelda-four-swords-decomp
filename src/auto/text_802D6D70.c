@@ -24,7 +24,10 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x308 */ u8 unk_0x308[0x20]; /* counters, stop at 0xFF */
     /* 0x328 */ u8 unk_0x328[0x20];
     /* 0x348 */ UnkStruct_8053AAF8_04_0C_348 unk_0x348[1]; /* more than one, count unknown */
-    /* 0x668 */ u8 pad_0x668[0x12B50];
+    /* 0x668 */ u8 pad_0x668[0x12900];
+    /* 0x12F68 */ u32 unk_0x12F68[32]; /* bit flags */
+    /* 0x12FE8 */ u32 unk_0x12FE8[32]; /* bit flags, count unknown */
+    /* 0x13068 */ u8 pad_0x13068[0x150];
     /* 0x131B8 */ u16 unk_0x131B8[16]; /* bit flags */
     /* 0x131D8 */ u8 unk_0x131D8[4];
     /* 0x131DC */ u16 unk_0x131DC;
@@ -177,6 +180,14 @@ BOOL fn_802D7888(void* self, s32 index) {
     return ((1 << index) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174) != 0;
 }
 
+void fn_802D78B4(void* self, s32 index, u8 value) {
+    if (value) {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
+    } else {
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFF;
+    }
+}
+
 void fn_802D790C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x171 = value;
 }
@@ -211,6 +222,29 @@ void fn_802D79A4(UnkStruct_8053AAF8_04_0C* self, s32 index, f32 arg2, f32 arg3, 
         self->unk_0x1325C[index] = arg3;
         self->unk_0x1326C[index] = arg4;
         self->unk_0x1327C[index] = 1;
+    }
+}
+
+void fn_802D79E8(UnkStruct_8053AAF8_04_0C* self, s32 index, f32 arg2, f32 arg3, u8 arg4) {
+    s32 i;
+
+    if (self->unk_0xF0[index][0] < arg3) {
+        self->unk_0xF0[index][0] = arg3;
+    }
+    if (self->unk_0xF0[index][1] < arg2) {
+        self->unk_0xF0[index][1] = arg2;
+    }
+    if (!arg4) {
+        arg3 *= 0.75f;
+        arg2 *= 0.75f;
+        for (i = 0; i < 16; i++) {
+            if (self->unk_0xF0[i][0] < arg3) {
+                self->unk_0xF0[i][0] = arg3;
+            }
+            if (self->unk_0xF0[i][1] < arg2) {
+                self->unk_0xF0[i][1] = arg2;
+            }
+        }
     }
 }
 

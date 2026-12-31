@@ -56,7 +56,7 @@ void fn_801EE434(void* arg0);
 void fn_80134DE4(void* arg0, void* arg1, void* arg2);
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
-UnkEffect* fn_8013CC50(void* self, Vec3f* pos, s32 id, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 scale);
+UnkEffect* fn_8013CC50(void* self, Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 scale);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 s32 fn_8022F3DC(s32 player);    /* leader of a player, -1 if none */
 void fn_8022CA6C(s32 player, s32 arg1, s32 arg2);

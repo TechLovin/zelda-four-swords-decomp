@@ -2062,6 +2062,8 @@ s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags)
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800BEA6C(s32 flags);                     /* J3DMaterial::calcSizeColorBlock */
+s32 fn_800BEABC(s32 flags);                     /* J3DMaterial::calcSizeTexGenBlock */
+s32 fn_800BEAE8(s32 tevStageNum);               /* J3DMaterial::calcSizeTevBlock */
 s32 fn_800BEB30(s32 flags);                     /* J3DMaterial::calcSizeIndBlock */
 u32 fn_800BEB44(u32 peFlag, u32 materialMode); /* J3DMaterial::calcSizePEBlock */
 

@@ -5135,6 +5135,13 @@ s32 TRKTerminateNub(void) {
     return 0;
 }
 
+s32 fn_80061040(TRKBuffer* buffer) {
+    s32 result = fn_80065DC8(buffer->data, buffer->length);
+
+    MWTRACE(1, "MessageSend : cc_write returned %ld\n", result);
+    return 0;
+}
+
 s32 fn_800618C0(void) {
     return 0;
 }

@@ -39,6 +39,8 @@ void fn_80402F04(UnkPane* self, J2DPane* pane);
 
 class J2DScreen {
 public:
+    J2DScreen(); /* fn_8009C4EC */
+
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
 
     /* 0x000 */ u8 unk_0x000[0x118];

@@ -41,7 +41,7 @@ JAUSoundTableItem* fn_8003C484(const JAUSoundTable* self, const JAISoundID& id);
 void fn_8045A700(const UnkSoundInfo_8045A700* self, JAISoundID id, UnkSound_8045A700* sound);
 }
 
-static inline JAUSoundTableItem* getData(const UnkSoundInfo_8045A700* self, u32 id) {
+static inline JAUSoundTableItem* getData(const UnkSoundInfo_8045A700* self, JAISoundID id) {
     return fn_8003C484(self->mSoundTable, id);
 }
 

@@ -2203,6 +2203,23 @@ f32 fn_800C6DD4(void) {
     return lbl_8053BC00;
 }
 
+extern u8 lbl_8049A9A8[]; /* JSURandomInputStream's vtable */
+JSUIosBase* fn_800C6DDC(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_8049A9A8;
+        if (self != NULL) {
+            self->vtbl = lbl_8049A994;
+            if (self != NULL) {
+                self->vtbl = lbl_8049AA08;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6E48(void) {
     return 12;
 }

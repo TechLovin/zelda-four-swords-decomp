@@ -59,10 +59,43 @@ s32 fn_801F6058(void* manager, s32 index);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 s32 fn_8043D67C(UnkClass_8053AED0* self, u32 arg1, s32 arg2, s32 arg3);
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+#pragma pack(push, 4)
+typedef struct PSVec3f {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} PSVec3f;
+#pragma pack(pop)
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    *(PSVec3f*)dst = *(const PSVec3f*)src;
+}
+
+void fn_802B8C44(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x060 = lbl_80540ADC;
+    self->unk_0x064 = lbl_80540ADC;
+    self->unk_0x068 = lbl_80540AE0;
+    self->unk_0x06C = lbl_80540AE0;
+    self->unk_0x244 = 180;
+    self->unk_0x248 = 20;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x260 = lbl_80540ACC;
+    self->unk_0x268 = lbl_80540AE4;
+    self->unk_0x264 = lbl_80540AE8;
+    self->unk_0x26C = lbl_80540AEC;
+    Vec3f_copy(&self->unk_0x234, &self->mPos);
+    self->unk_0x270 = 0;
+    self->unk_0x274 = 0;
+    self->unk_0x298 = 4;
+    self->unk_0x280 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2A0[i] = fn_801F6058(fn_801F856C(), i);
+    }
+    self->unk_0x27C = 0;
+    self->unk_0x196 = 1;
+    self->unk_0x230 = 0;
+    fn_801F0E34(self, 0x4003F, 0);
+    fn_8043D67C(lbl_8053AED0, 0x197, 0, 0);
 }

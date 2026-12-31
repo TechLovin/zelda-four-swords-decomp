@@ -31,3 +31,10 @@ JAUSoundObject* fn_801F1184(void* self);
 void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 arg2, s32 arg3, u8 arg4);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802E410C(UnkStruct_802E410C* self) {
+    JAUSoundObject* soundObject = fn_801F1184(self);
+    fn_804561D8(soundObject, lbl_8046F0B8[self->unk_0x234], lbl_805411F8[self->unk_0x238], 0, self->unk_0x23C);
+}
+#pragma cplusplus reset

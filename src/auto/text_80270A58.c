@@ -15,3 +15,11 @@ BOOL fn_80270A58(UnkPlayer* self) {
     }
     return FALSE;
 }
+
+BOOL fn_80270A8C(UnkPlayer* self) {
+    if (self->unk_0x1244 == 0x33 || self->unk_0x1240 == 0x33 || self->unk_0x1240 == 0x34) {
+        return TRUE;
+    }
+    return FALSE;
+}
+

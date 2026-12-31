@@ -18,3 +18,20 @@ void fn_801EE434(void* arg0);
 void* dtor_801F593C(void* self, s16 flag);
 void dtor_80084580(void* self); /* operator delete */
 
+UnkActor* fn_803394F8(UnkActor* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtable = lbl_804AC0A8;
+        fn_801EE434(self->unk_0x264);
+        fn_801EE434(self->unk_0x268);
+        for (i = 0; i < 4; i++) {
+            fn_801EE434(self->unk_0x26C[i]);
+        }
+        dtor_801F593C(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

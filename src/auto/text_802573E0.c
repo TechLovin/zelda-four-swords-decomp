@@ -1,2 +1,69 @@
 /* Functions from 0x802573E0 to 0x802577E0, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct {
+    f32 x;
+    f32 y;
+} Vec2f;
+
+typedef struct {
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+} Rect;
+
+typedef struct UnkPlayer {
+    /* 0x000 */ u8 unk_0x0[0x4E0];
+    /* 0x4E0 */ Rect unk_0x4E0[3];
+    /* 0x510 */ Rect unk_0x510[3];
+    /* 0x540 */ Rect unk_0x540;
+    /* 0x550 */ u8 unk_0x550[0x590 - 0x550];
+    /* 0x590 */ Rect unk_0x590;
+    /* 0x5A0 */ u8 unk_0x5A0[0xB00 - 0x5A0];
+    /* 0xB00 */ s32 unk_0xB00[3]; /* actor ids, indexed by unk_0xB7C */
+    /* 0xB0C */ s32 unk_0xB0C[3]; /* actor ids, indexed by unk_0xB80 */
+    /* 0xB18 */ s32 unk_0xB18;
+    /* 0xB1C */ u8 unk_0xB1C[0xB38 - 0xB1C];
+    /* 0xB38 */ s32 unk_0xB38;
+    /* 0xB3C */ u8 unk_0xB3C[0xB40 - 0xB3C];
+    /* 0xB40 */ s32 unk_0xB40[3];
+    /* 0xB4C */ s32 unk_0xB4C[3];
+    /* 0xB58 */ s32 unk_0xB58;
+    /* 0xB5C */ u8 unk_0xB5C[0xB6C - 0xB5C];
+    /* 0xB6C */ s32 unk_0xB6C;
+    /* 0xB70 */ u8 unk_0xB70[0xB7C - 0xB70];
+    /* 0xB7C */ s32 unk_0xB7C;
+    /* 0xB80 */ s32 unk_0xB80;
+} UnkPlayer;
+
+extern const f32 lbl_805400C0; /* 0.5f */
+
+static inline u8 Rect_Intersects(const Rect* a, const Rect* b) {
+    Rect rect;
+    u8 result;
+
+    rect.left = a->left;
+    rect.top = a->top;
+    rect.right = a->right;
+    rect.bottom = a->bottom;
+
+    if (rect.left <= b->left) {
+        rect.left = b->left;
+    }
+    if (rect.top <= b->top) {
+        rect.top = b->top;
+    }
+    if (rect.right >= b->right) {
+        rect.right = b->right;
+    }
+    if (rect.bottom >= b->bottom) {
+        rect.bottom = b->bottom;
+    }
+    result = FALSE;
+    if (rect.right >= rect.left && rect.bottom >= rect.top) {
+        result = TRUE;
+    }
+    return result;
+}
+

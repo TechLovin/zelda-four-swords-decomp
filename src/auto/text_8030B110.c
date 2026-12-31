@@ -21,3 +21,26 @@ typedef struct UnkStruct_8030B110 {
     s32 mMaxY; // 0x2A8
     s32 mMinY; // 0x2AC
 } UnkStruct_8030B110;
+
+#pragma exceptions on
+u8 fn_8023F264(s32 index);
+BOOL fn_8030B110(UnkStruct_8030B110* self, s32 id, const Vec3f* pos) {
+    s32 x;
+    s32 y;
+
+    if (!fn_8023F264(self->mPlayerIndex) || id != self->unk_0x28C) {
+        return FALSE;
+    }
+    if (id < 8) {
+        return TRUE;
+    }
+    x = pos->x;
+    if (x < self->mMinX || x > self->mMaxX) {
+        return FALSE;
+    }
+    y = pos->y;
+    if (y < self->mMinY || y > self->mMaxY) {
+        return FALSE;
+    }
+    return TRUE;
+}

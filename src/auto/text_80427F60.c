@@ -27,3 +27,21 @@ extern u8 lbl_804B15D0[0xC]; /* MovieThreads vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" MovieThreads* fn_80427F60(MovieThreads* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B15D0;
+        delete self->mOpenThread;
+        self->mOpenThread = 0;
+        delete self->mVideoDecode;
+        self->mVideoDecode = 0;
+        delete self->mAudioDecode;
+        self->mAudioDecode = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

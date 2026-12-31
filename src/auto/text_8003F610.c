@@ -1007,6 +1007,7 @@ typedef struct GXLightObj {
 #define GX_TF_C14X2 10
 
 extern GXData* const __GXData;
+extern u32 lbl_804974B0[4][5]; // TEVCOpTableST0, TEVCOpTableST1, TEVAOpTableST0, TEVAOpTableST1
 extern void* __piReg;
 extern void* __cpReg;
 extern void* __peReg;
@@ -5937,6 +5938,10 @@ void fn_8005DF34(u32 tmap, u32 tcoord) {
 void fn_8005E8B8(u8 nIndStages) {
     SET_REG_FIELD(__GXData->genMode, 3, 16, nIndStages);
     __GXData->dirtyState |= 6;
+}
+
+void fn_8005E8DC(s32 tevStage) {
+    fn_8005E4A4(tevStage, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void fn_8005E988(void) {

@@ -41,7 +41,7 @@ BOOL fn_803B90E4(s32 entry, s32 arg1) {
     if (arg1 < 3) {
         return TRUE;
     }
-    if (isLastBitSet(&lbl_8050EC80.mEntries[entry])) {
+    if (isLastBitSet(getEntry(entry))) {
         return TRUE;
     }
     return FALSE;

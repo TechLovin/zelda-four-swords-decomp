@@ -12,3 +12,8 @@ s32 fn_800249C0(s32 arg0) {
 void fn_80024A00(void) {
 
 }
+
+s32 fn_80024A04(s32 arg0) {
+    return arg0 + 0x378;
+}
+

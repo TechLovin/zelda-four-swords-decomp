@@ -191,39 +191,38 @@ private:
     /* 0x00 */ OSMutex* mMutex;
 };
 
-extern "C" void fn_8002EF54(JASWaveGroup* self) {
-    JASBasicWaveBank* bank = self->mBank;
-    JASCriticalSection lock(&bank->mMutex);
+/* JASBasicWaveBank::incWaveTable */
+static inline void incWaveTable(JASBasicWaveBank* self, const JASWaveGroup* group) {
+    JASCriticalSection lock(&self->mMutex);
 
-    for (u32 i = 0; i < self->unk_0x7C; i++) {
-        u32 waveID = fn_8002F0DC(self, i);
-        JASWaveHandle* handle = &self->unk_0x78[i];
-        JASWaveHandle** table = bank->mWaveTable;
+    for (u32 i = 0; i < group->unk_0x7C; i++) {
+        JASWaveHandle** table = &self->mWaveTable[fn_8002F0DC((JASWaveGroup*)group, i)];
+        JASWaveHandle* handle = &group->unk_0x78[i];
 
         handle->mPrev = 0;
-        handle->mNext = table[waveID];
-        if (table[waveID] != 0) {
-            table[waveID]->mPrev = handle;
+        handle->mNext = *table;
+        if (*table != 0) {
+            (*table)->mPrev = handle;
         }
-        table[waveID] = handle;
+        *table = handle;
     }
 }
 
-extern "C" void fn_8002EFF4(JASWaveGroup* self) {
-    JASBasicWaveBank* bank = self->mBank;
-    JASCriticalSection lock(&bank->mMutex);
+/* JASBasicWaveBank::decWaveTable */
+static inline void decWaveTable(JASBasicWaveBank* self, const JASWaveGroup* group) {
+    JASCriticalSection lock(&self->mMutex);
 
-    for (u32 i = 0; i < self->unk_0x7C; i++) {
-        u32 waveID = fn_8002F0DC(self, i);
-        JASWaveHandle** table = bank->mWaveTable;
-        JASWaveHandle* target = &self->unk_0x78[i];
+    for (u32 i = 0; i < group->unk_0x7C; i++) {
+        JASWaveHandle** table = &self->mWaveTable[fn_8002F0DC((JASWaveGroup*)group, i)];
+        JASWaveHandle* target = &group->unk_0x78[i];
 
-        for (JASWaveHandle* handle = table[waveID]; handle != 0; handle = handle->mNext) {
+        for (JASWaveHandle* handle = *table; handle != 0; handle = handle->mNext) {
             if (handle == target) {
-                if (handle->mPrev == 0) {
-                    table[waveID] = handle->mNext;
+                JASWaveHandle* prev = handle->mPrev;
+                if (prev == 0) {
+                    *table = handle->mNext;
                 } else {
-                    handle->mPrev->mNext = handle->mNext;
+                    prev->mNext = handle->mNext;
                 }
                 if (handle->mNext != 0) {
                     handle->mNext->mPrev = handle->mPrev;
@@ -232,6 +231,14 @@ extern "C" void fn_8002EFF4(JASWaveGroup* self) {
             }
         }
     }
+}
+
+extern "C" void fn_8002EF54(JASWaveGroup* self) {
+    incWaveTable(self->mBank, self);
+}
+
+extern "C" void fn_8002EFF4(JASWaveGroup* self) {
+    decWaveTable(self->mBank, self);
 }
 #pragma cplusplus reset
 

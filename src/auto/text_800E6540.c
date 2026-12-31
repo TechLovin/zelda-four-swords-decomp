@@ -328,6 +328,32 @@ JPADynamicsBlock* fn_800EAF38(JPADynamicsBlock* self, const JPADynamicsBlockData
     return self;
 }
 
+void fn_800EAF6C(JPADynamicsBlock* self) {
+    switch (JPADynamicsBlock_getVolumeType(self)) {
+        case VOL_Cube:
+            self->mCalcVolumeFunc = fn_800EA928;
+            break;
+        case VOL_Sphere:
+            self->mCalcVolumeFunc = fn_800EAA30;
+            break;
+        case VOL_Cylinder:
+            self->mCalcVolumeFunc = fn_800EACAC;
+            break;
+        case VOL_Torus:
+            self->mCalcVolumeFunc = fn_800EAE20;
+            break;
+        case VOL_Point:
+            self->mCalcVolumeFunc = fn_800EA58C;
+            break;
+        case VOL_Circle:
+            self->mCalcVolumeFunc = fn_800EA784;
+            break;
+        case VOL_Line:
+            self->mCalcVolumeFunc = fn_800EA668;
+            break;
+    }
+}
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;

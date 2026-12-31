@@ -169,6 +169,7 @@ typedef struct J3DTevBlockPatched {
     /* 0x98 */ struct J3DGXColorS10 mTevColor[4];
     /* 0xB8 */ struct J3DGXColor mTevKColor[4];
     /* 0xC8 */ u8 mTevKColorSel[8];
+    /* 0xD0 */ u8 mTevStageNum;
 } J3DTevBlockPatched; /* the rest isn't known yet */
 
 /* The base class, for its virtual functions */

@@ -57,3 +57,7 @@ s32 fn_801FF730(s32 arg0) {
     return arg0 + 0xC;
 }
 
+void fn_801FF738(void *arg0) {
+    M2C_FIELD(arg0, u8 *, 0x31) = 1;
+}
+

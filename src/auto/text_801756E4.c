@@ -21,3 +21,34 @@ extern const char lbl_80466820[]; /* "enemy_both2_sob.bin" */
 
 void fn_801F02BC(UnkObject_801756E4* self, const char* arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6,
                  s32 arg7, s32 arg8);
+
+static inline void addPosX(UnkObject_801756E4* self, f32 x) {
+    self->unk_0x00C[0] += x;
+}
+
+static inline void subPosX(UnkObject_801756E4* self, f32 x) {
+    self->unk_0x00C[0] -= x;
+}
+
+void fn_801756E4(UnkObject_801756E4* self) {
+    s32 flag = 0;
+    f32 x = self->unk_0x00C[0];
+    f32 y = self->unk_0x00C[1];
+    f32 z = self->unk_0x00C[2];
+
+    /* shake sideways */
+    if (self->unk_0x248 > 30 && self->unk_0x248 < 130) {
+        if (!(self->unk_0x248 & 2)) {
+            self->unk_0x00C[0] += lbl_8053DB50;
+        } else {
+            self->unk_0x00C[0] -= lbl_8053DB50;
+        }
+    }
+    if (self->unk_0x264 != 0) {
+        flag = 1;
+    }
+    fn_801F02BC(self, lbl_80466820, self->unk_0x258 + 0x158, lbl_8053DB54, lbl_8053DB54, 0, 7, flag, 0);
+    self->unk_0x00C[0] = x;
+    self->unk_0x00C[1] = y;
+    self->unk_0x00C[2] = z;
+}

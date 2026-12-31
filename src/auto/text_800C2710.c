@@ -1266,6 +1266,10 @@ void fn_800DE5E4(J3DTevBlock2* block, u32 idx, u8 sel) {
     block->mTevKColorSel[idx] = sel;
 }
 
+void fn_800DE5F0(J3DTevBlock2* block, u32 idx, const u8* sel) {
+    block->mTevKColorSel[idx] = *sel;
+}
+
 #pragma cplusplus reset
 
 void fn_800DE634(void *arg0, s8 arg1) {
@@ -1439,6 +1443,10 @@ extern "C" void fn_800DF020(J3DColorBlockLightOn* __restrict block, u32 idx, con
 
 extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mMatColor[idx];
+}
+
+extern "C" void fn_800DF08C(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {
+    block->mAmbColor[idx] = *color;
 }
 
 extern "C" void fn_800DF0B8(J3DColorBlockLightOn* __restrict block, u32 idx, const J3DGXColor* __restrict color) {

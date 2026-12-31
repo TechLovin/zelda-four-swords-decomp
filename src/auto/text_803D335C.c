@@ -38,6 +38,10 @@ s32 fn_803B93E8(void* self, SaveSlot* slots, UnkBuffer_803B93E8* buffers, s32 in
 void fn_803B9D54(void* self, const void* src1, u32 size1, const void* src2, u32 size2, s32 offset);
 void fn_803BACF8(SaveSlot* slots, u8 index); // updates a slot's checksums
 
+static inline SaveSlot* getSlot(UnkStruct_803D335C* self, s32 index) {
+    return &self->mSlots[index];
+}
+
 static inline void setSlot(UnkStruct_8050EC80* save, const SaveSlot* slot, s32 index) {
     memcpy(&save->mSlots[index], slot, sizeof(SaveSlot));
 }
@@ -54,7 +58,7 @@ void fn_803D335C(UnkStruct_803D335C* self) {
     fn_803B9D54(lbl_8051C1A0, self->mSlots, sizeof(self->mSlots), self->mBuffers, sizeof(self->mBuffers), 0);
     for (i = 0; i < 3; i++) {
         if (i != lbl_8050EC80.mIndex) {
-            memcpy(&lbl_8050EC80.mSlots[i], &self->mSlots[i], sizeof(SaveSlot));
+            setSlot(&lbl_8050EC80, &self->mSlots[i], i);
         }
     }
     self->unk_0x216C = 0x10;

@@ -93,10 +93,8 @@ void fn_80033394(JASSeqCtrl* ctrl, void* base, u32 offset) {
 }
 
 void fn_800334D0(JASSeqCtrl* ctrl, u32 index) {
-    u32 mask = 1 << index;
-
-    if (ctrl->unk_0x4E & mask) {
-        ctrl->unk_0x4C |= mask;
+    if (ctrl->unk_0x4E & (1 << index)) {
+        ctrl->unk_0x4C |= 1 << index;
     }
 }
 

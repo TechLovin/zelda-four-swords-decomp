@@ -3415,7 +3415,7 @@ extern "C" void fn_800C8AE0(J3DJoint* self, J3DJoint* child) {
 }
 
 /* J3DJoint::initialize */
-extern "C" void fn_800C8B14(J3DJoint* self) {
+extern "C" J3DJoint* fn_800C8B14(J3DJoint* self) {
     self->mCallBackUserData = NULL;
     self->mCallBack = NULL;
     self->unk_0x08 = NULL;
@@ -3433,6 +3433,7 @@ extern "C" void fn_800C8B14(J3DJoint* self) {
     self->mMin = min;
     Vec3f max = lbl_8046357C;
     self->mMax = max;
+    return self;
 }
 
 extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* __restrict self, const J3DMaterialDLBlock* __restrict block) {

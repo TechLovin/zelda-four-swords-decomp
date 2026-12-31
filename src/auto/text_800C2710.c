@@ -3428,26 +3428,19 @@ extern "C" void fn_800D32C0(f32 (*mtx)[4], u32 id) {
 }
 
 extern "C" void fn_800D3358(f32 (*mtx)[3], u32 id) {
-    PPCWGPipe tx;
-    PPCWGPipe ty;
-    PPCWGPipe tz;
-
-    tx.f32 = 0.0f;
-    ty.f32 = 0.0f;
-    tz.f32 = 0.0f;
     J3DFifoWriteXFCmdHdr(id * 4, 12);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];
     GXWGFifo.u32 = *(u32*)&mtx[0][1];
     GXWGFifo.u32 = *(u32*)&mtx[0][2];
-    GXWGFifo.u32 = tx.u32;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[1][0];
     GXWGFifo.u32 = *(u32*)&mtx[1][1];
     GXWGFifo.u32 = *(u32*)&mtx[1][2];
-    GXWGFifo.u32 = ty.u32;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[2][0];
     GXWGFifo.u32 = *(u32*)&mtx[2][1];
     GXWGFifo.u32 = *(u32*)&mtx[2][2];
-    GXWGFifo.u32 = tz.u32;
+    J3DFifoWriteF32(0.0f);
 }
 
 #pragma cplusplus reset

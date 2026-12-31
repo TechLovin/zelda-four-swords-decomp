@@ -11,3 +11,15 @@ extern const u8 lbl_8053FCE0[4]; // frames, looping
 extern const u8 lbl_8053FCE4[5]; // frames, stopping at the last one
 extern const u8 lbl_8053FCEC[5]; // durations of the lbl_8053FCE4 frames
 
+s32 fn_8021BFA8(UnkAnim_8021BFA8* self) {
+    self->mTimer++;
+    if (self->mTimer >= lbl_8053FCEC[self->mIndex]) {
+        self->mTimer = 0;
+        self->mIndex++;
+        if (self->mIndex >= sizeof(lbl_8053FCE4) / sizeof(lbl_8053FCE4[0])) {
+            self->mIndex--;
+        }
+    }
+    self->mFrame = lbl_8053FCE4[self->mIndex];
+    return self->mFrame;
+}

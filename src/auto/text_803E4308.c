@@ -20,3 +20,9 @@ void fn_803E4308(UnkStruct_803E4308* self) {
     self->unk_0x1D8 = self->unk_0x1D4;
     self->unk_0x1D4 = 4;
 }
+
+void fn_803E4330(UnkStruct_803E4308* self) {
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 3;
+}
+

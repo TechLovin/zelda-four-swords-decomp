@@ -672,6 +672,7 @@ s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURan
 void* fn_80084478(u32 size);                                           /* operator new[] */
 void* fn_800844C4(u32 size, s32 alignment);                            /* operator new[] */
 J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPane::search */
+bool fn_80096328(J2DPane* self, const ResTIMG* img);                   /* J2DPane::isUsed */
 void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
 bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the frame material is set and not shared with an earlier one */

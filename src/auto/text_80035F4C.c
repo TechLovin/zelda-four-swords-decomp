@@ -21,6 +21,15 @@ typedef struct JASTrackTable {
     /* 0x0 */ s16 mValues[8];
 } JASTrackTable; /* size: 0x10 */
 
+#define TRACK_MOVE_PARAM_MAX 6
+
+/* JSystem's JASTrack::MoveParam_: a value that moves to its target over time */
+typedef struct MoveParam {
+    /* 0x0 */ f32 mCurrent;
+    /* 0x4 */ f32 mTarget;
+    /* 0x8 */ u32 mTime;
+} MoveParam; /* size: 0xC */
+
 /* JSystem's JASTrack */
 typedef struct JASTrack {
     /* 0x000 */ u8 unk_0x000[0x5C];

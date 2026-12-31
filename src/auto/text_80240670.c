@@ -21,7 +21,8 @@ s32 fn_80234004(s32 player);
 }
 
 static inline bool isPlayerActive(s32 index) {
-    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
+    u8 bit = 1 << index;
+    return (lbl_8053AAF8->unk_0x82 & bit) != 0;
 }
 
 class UnkPlayer {

@@ -614,6 +614,20 @@ typedef struct VIBss {
 volatile u16 __DSPRegs[32] : 0xCC005000;
 volatile u16 __VIRegs[59] : 0xCC002000;
 volatile u32 __DIRegs[16] : 0xCC006000;
+volatile u32 __AIRegs[8] : 0xCC006C00;
+
+// Dolphin SDK ai.c
+#define AI_STREAM_START 1
+
+extern void fn_8004F5F0(u32 state);  // AISetStreamPlayState
+extern u32 fn_8004F6C8(void);        // AIGetStreamPlayState
+extern u32 fn_8004F8A0(void);        // AIGetStreamSampleRate
+extern void fn_8004F8B0(u8 volume);  // AISetStreamVolLeft
+extern u8 fn_8004F8CC(void);         // AIGetStreamVolLeft
+extern void fn_8004F8DC(u8 volume);  // AISetStreamVolRight
+extern u8 fn_8004F8F8(void);         // AIGetStreamVolRight
+extern void fn_8004FBF4(void);       // __AI_SRC_INIT
+
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
 
@@ -1649,7 +1663,8 @@ void OSClearContext(OSContext* context) {
 }
 
 void __OSModuleInit(void) {
-    __OSModuleInfoList.head = __OSModuleInfoList.tail = NULL;
+    __OSModuleInfoList.tail = NULL;
+    __OSModuleInfoList.head = NULL;
     __OSStringTable = NULL;
 }
 
@@ -3916,6 +3931,36 @@ PADSamplingCallback fn_8004F424(PADSamplingCallback callback) {
         fn_800743C4(fn_8004F3C4);
     }
     return prev;
+}
+
+BOOL __PADDisableRecalibration(BOOL disable) {
+    BOOL enabled;
+    BOOL prev;
+
+    enabled = OSDisableInterrupts();
+    prev = (*(volatile u8*)0x800030E3 & 0x40) ? TRUE : FALSE;
+    *(volatile u8*)0x800030E3 &= ~0x40;
+    if (disable) {
+        *(volatile u8*)0x800030E3 |= 0x40;
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
+}
+
+void fn_8004F538(u32 startAddr, u32 length) {
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    __DSPRegs[24] = (u16)((__DSPRegs[24] & ~0x3FF) | (startAddr >> 16));
+    __DSPRegs[25] = (u16)((__DSPRegs[25] & ~0xFFE0) | (startAddr & 0xFFFF));
+    __DSPRegs[27] = (u16)((__DSPRegs[27] & ~0x7FFF) | ((length >> 5) & 0xFFFF));
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8004F5C0(void) {
+    volatile u16* regs = (volatile u16*)0xCC005000;
+
+    regs[27] |= 0x8000;
 }
 
 s32 fn_80050074(void) {

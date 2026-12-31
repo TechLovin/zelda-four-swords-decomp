@@ -32,3 +32,16 @@ struct UnkStruct_80391A1C {
     /* 0x4C */ UnkClass_803973E8* unk_0x4C;
 };
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkStruct_80391A1C* fn_80391A1C(UnkStruct_80391A1C* self, s32 arg1) {
+    self->unk_0x00 = lbl_804AF490;
+    self->unk_0x18 = arg1;
+    self->unk_0x48 = new UnkClass_803973E8(self, self->unk_0x18, lbl_804756D8);
+    self->unk_0x4C = new UnkClass_803973E8(self, self->unk_0x18, lbl_804756F4);
+    self->unk_0x44 = 0;
+    self->unk_0x1C = 1;
+    return self;
+}
+#pragma cplusplus reset

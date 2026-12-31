@@ -129,6 +129,15 @@ JASTrack* fn_800249C0(JAISeq* self) {
     return &self->mTrack;
 }
 
+JASTrack* fn_800249C8(JAISeq* self, u32 index) {
+    u32 group = index / 16;
+    JASTrack* track = self->mTrack.mChildren[group];
+    if (track != 0) {
+        return track->mChildren[index - group * 16];
+    }
+    return 0;
+}
+
 void fn_80024A00(void) {
 
 }

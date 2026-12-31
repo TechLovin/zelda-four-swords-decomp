@@ -17,3 +17,13 @@ typedef struct UnkActor {
 extern const f32 lbl_8053ED34;
 
 u8 fn_801F2FAC(UnkActor* self);
+
+u8 fn_801BF9EC(UnkActor* self) {
+    u8 result = 0;
+
+    if (!(self->unk_0x230 & 0x4000) && self->unk_0x68 - self->unk_0x60 > lbl_8053ED34 &&
+        self->unk_0x6C - self->unk_0x64 > lbl_8053ED34) {
+        result = fn_801F2FAC(self);
+    }
+    return result;
+}

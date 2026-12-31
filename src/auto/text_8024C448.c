@@ -15,6 +15,10 @@ typedef struct UnkStruct_8024C448 {
     /* 0xD74 */ s32 unk_0xD74;
 } UnkStruct_8024C448;
 
+BOOL fn_8024C448(UnkStruct_8024C448* self) {
+    return self->unk_0xD40 >= 0;
+}
+
 u8 fn_8024C458(UnkStruct_8024C448* self) {
     return self->unk_0xD4C;
 }

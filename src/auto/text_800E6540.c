@@ -260,12 +260,26 @@ typedef struct ResTIMG ResTIMG;
 typedef struct JUTTexture {
     /* 0x00 */ u8 mTexObj[0x20]; /* GXTexObj */
     /* 0x20 */ const ResTIMG* mTexInfo;
-    /* 0x24 */ u8 unk_0x24[0x1C];
+    /* 0x24 */ void* mTexData;
+    /* 0x28 */ void* mEmbPalette;
+    /* 0x2C */ u8 unk_0x2C[0xF];
+    /* 0x3B */ u8 mFlags;
+    /* 0x3C */ ResTIMG* mOwnTexInfo;
 } JUTTexture; // size 0x40
+
+#define JUTTEXTURE_OWNS_PALETTE 0x2
+
+/* JUTTexture::JUTTexture() */
+static inline void JUTTexture_init(JUTTexture* self) {
+    self->mFlags &= JUTTEXTURE_OWNS_PALETTE;
+    self->mEmbPalette = NULL;
+    self->mTexInfo = NULL;
+}
 
 typedef struct JPATextureData {
     /* 0x00 */ u8 unk_0x0[0xC];
     /* 0x0C */ char mName[0x14];
+    /* 0x20 */ u8 mImg[0x20]; /* ResTIMG */
 } JPATextureData;
 
 typedef struct JPATexture {

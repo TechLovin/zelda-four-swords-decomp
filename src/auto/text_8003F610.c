@@ -626,6 +626,10 @@ extern void fn_8004F8DC(u8 volume);  // AISetStreamVolRight
 extern u8 fn_8004F8F8(void);         // AIGetStreamVolRight
 extern void fn_8004FBF4(void);       // __AI_SRC_INIT
 extern void (*lbl_8053A5F8)(u32 count); // __AIS_Callback
+extern void (*lbl_8053A5FC)(void);      // __AID_Callback
+extern u8* lbl_8053A600;                // __CallbackStack
+extern BOOL lbl_8053A60C;               // __AID_Active
+extern void fn_8004FB9C(void (*callback)(void)); // __AICallbackStackSwitch
 
 // ARAM library (names after the Dolphin SDK's ar.c)
 extern void fn_8005007C(s16 interrupt, OSContext* context); // __ARHandler

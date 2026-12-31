@@ -359,11 +359,9 @@ void fn_80037F1C(JASTrack* track, u8 paused) {
 }
 
 void fn_80037F54(JASTrack* track, u32 index, const JASOscillatorPoint* table) {
-    JASOscillatorData* osc = &track->mOscData[index];
-
-    osc->mTable = table;
+    track->mOscData[index].mTable = table;
     if (index != 0) {
-        osc->mReleaseTable = table;
+        track->mOscData[index].mReleaseTable = table;
     }
 }
 

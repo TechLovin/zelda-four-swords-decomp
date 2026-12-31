@@ -24,19 +24,18 @@ typedef struct JAISoundID {
     /* 0x0 */ u32 mId;
 } JAISoundID; // size 0x4
 
-typedef struct UnkSoundObject_8040E720 UnkSoundObject_8040E720;
-
-typedef struct UnkSoundObjectVtbl_8040E720 {
-    /* 0x00 */ u8 pad_0x0[0x14];
-    /* 0x14 */ void (*unk_0x14)(UnkSoundObject_8040E720* self, JAISoundID* id);
-} UnkSoundObjectVtbl_8040E720;
-
-struct UnkSoundObject_8040E720 {
+#pragma cplusplus on
+class UnkSoundObject_8040E720 {
+public:
     /* 0x0 */ u8 pad_0x0[0x8];
-    /* 0x8 */ UnkSoundObjectVtbl_8040E720* vtbl;
+
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14(JAISoundID* id);
 };
 
-typedef struct UnkStruct_8040E720 {
+struct UnkStruct_8040E720 {
     /* 0x000 */ u8 pad_0x0[0x2C8];
     /* 0x2C8 */ UnkSoundObject_8040E720* unk_0x2C8;
     /* 0x2CC */ u8 pad_0x2CC[0x2EC - 0x2CC];
@@ -47,11 +46,54 @@ typedef struct UnkStruct_8040E720 {
     /* 0x35C */ s32 unk_0x35C;
     /* 0x360 */ u8 pad_0x360[0x664 - 0x360];
     /* 0x664 */ u8 unk_0x664;
-} UnkStruct_8040E720;
+};
 
+extern "C" {
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
+}
+
+static inline s32 getParticleNumber(JPABaseEmitter* emitter) {
+    return emitter->unk_0xD0 + emitter->unk_0xDC;
+}
 
 static inline u8 isEnableDeleteEmitter(JPABaseEmitter* emitter) {
-    return (emitter->mStatus & 8) && emitter->unk_0xD0 + emitter->unk_0xDC == 0;
+    u8 result = FALSE;
+    if ((emitter->mStatus & 8) && getParticleNumber(emitter) == 0) {
+        result = TRUE;
+    }
+    return result;
 }
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8040E720(UnkStruct_8040E720* self) {
+    s32 count = 0;
+
+    self->unk_0x35C++;
+    if (self->unk_0x35C > 10) {
+        if (self->unk_0x35C == 22) {
+            JAISoundID id;
+            id.mId = 0x30039;
+            self->unk_0x2C8->unkVirtual_0x14(&id);
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (self->unk_0x2EC[i] != NULL) {
+                if (isEnableDeleteEmitter(self->unk_0x2EC[i])) {
+                    JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                    fn_800EC240(manager, self->unk_0x2EC[i]);
+                    self->unk_0x2EC[i] = 0;
+                    count++;
+                }
+            } else {
+                count++;
+            }
+        }
+    }
+    if (count == 3) {
+        self->unk_0x35C = 0;
+        self->unk_0x664 = 0;
+        self->unk_0x350 = 8;
+    }
+}
+#pragma cplusplus reset

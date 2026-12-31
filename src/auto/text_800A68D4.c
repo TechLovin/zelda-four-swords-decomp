@@ -941,6 +941,20 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     }
 }
 
+extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage) {
+    fn_8005E4A4(tevStage, self->mFlags & 3, (self->mFlags >> 2) & 3, (self->mFlags >> 4) & 7,
+                (self->mFlags >> 16) & 0xF, (self->mFlags >> 8) & 7, (self->mFlags >> 11) & 7,
+                (self->mFlags >> 20) & 1, (self->mFlags >> 21) & 1, (self->mFlags >> 22) & 3);
+}
+
+extern "C" void fn_800B60C8(J2DIndTexMtx* self, u8 index) {
+    fn_8005E510(index + 1, self->mMtx, self->mScaleExp);
+}
+
+void fn_800B60F8(J2DIndTexOrder* self, u8 indStage) {
+    fn_8005E688(indStage, self->mTexCoordID, self->mTexMapID);
+}
+
 #pragma cplusplus on
 extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     if (self != 0) {

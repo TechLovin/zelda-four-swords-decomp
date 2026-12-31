@@ -2622,6 +2622,7 @@ void fn_80051D40(void); /* DSPInit */
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSMicrosecondsToTicks(usec) (((usec) * (OS_TIMER_CLOCK / 125000)) / 8)
 #define OSMillisecondsToTicks(msec) ((msec) * (OS_TIMER_CLOCK / 1000))
+#define OSSecondsToTicks(sec) ((sec) * OS_TIMER_CLOCK)
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 volatile u32 __SIRegs[64] : 0xCC006400;
 
@@ -3503,6 +3504,63 @@ u32 fn_80075178(s32 chan, SITypeAndStatusCallback callback) {
     return type;
 }
 
+u32 fn_800752B4(u32 type) {
+    u32 error;
+
+    error = type & 0xFF;
+    type &= ~0xFF;
+
+    if (error & SI_ERROR_NO_RESPONSE) {
+        return SI_ERROR_NO_RESPONSE;
+    }
+    if (error & (SI_ERROR_UNKNOWN | 0x4 | 0x2 | 0x1)) {
+        return SI_ERROR_UNKNOWN;
+    }
+    if (error) {
+        return SI_ERROR_BUSY;
+    }
+
+    if ((type & SI_TYPE_MASK) == SI_TYPE_N64) {
+        switch (type & 0xFFFF0000) {
+            case SI_N64_CONTROLLER:
+            case SI_N64_MIC:
+            case SI_N64_KEYBOARD:
+            case SI_N64_MOUSE:
+            case SI_GBA:
+                return type & 0xFFFF0000;
+        }
+        return SI_ERROR_UNKNOWN;
+    }
+
+    if ((type & SI_TYPE_MASK) != SI_TYPE_GC) {
+        return SI_ERROR_UNKNOWN;
+    }
+
+    switch (type & 0xFFFF0000) {
+        case SI_GC_CONTROLLER:
+        case SI_GC_STEERING:
+            return type & 0xFFFF0000;
+    }
+
+    if ((type & 0xFFE00000) == SI_GC_KEYBOARD) {
+        return SI_GC_KEYBOARD;
+    }
+
+    if ((type & SI_GC_WIRELESS) && !(type & SI_WIRELESS_IR)) {
+        if ((type & SI_GC_WAVEBIRD) == SI_GC_WAVEBIRD) {
+            return SI_GC_WAVEBIRD;
+        }
+        if (!(type & SI_WIRELESS_STATE)) {
+            return SI_GC_RECEIVER;
+        }
+    }
+
+    if ((type & SI_GC_CONTROLLER) == SI_GC_CONTROLLER) {
+        return SI_GC_CONTROLLER;
+    }
+    return SI_ERROR_UNKNOWN;
+}
+
 u32 fn_80075400(s32 chan) {
     return fn_800752B4(SIGetType(chan));
 }
@@ -3621,6 +3679,42 @@ BOOL fn_8007580C(BOOL final) {
     lbl_8053A798 = TRUE;
     return TRUE;
 }
+
+s64 OSGetTime(void);
+#pragma use_lmw_stmw on
+s32 fn_8007581C(s32 chan, u8* percent) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    BOOL enabled;
+    s32 ret;
+    u8 progress;
+    s64 elapsed;
+
+    enabled = OSDisableInterrupts();
+    if (bootInfo->callback != NULL) {
+        ret = 2;
+        progress = bootInfo->unk_0x34 * 100 / bootInfo->unk_0x64;
+        if (bootInfo->begin != 0) {
+            elapsed = OSGetTime() - bootInfo->begin;
+            if (OSTicksToMilliseconds(elapsed) < 5500) {
+                progress = progress * elapsed / OSMillisecondsToTicks((s64)5500);
+            }
+            if (progress >= 100) {
+                progress = 100;
+            }
+        }
+        if (percent != NULL) {
+            *percent = progress;
+        }
+    } else if (gba->callback != NULL) {
+        ret = 2;
+    } else {
+        ret = 0;
+    }
+    OSRestoreInterrupts(enabled);
+    return ret;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8007581C(s32 chan, u8* percent); /* GBAGetProcessStatus */
 void fn_80075ACC(s32 chan, s32 ret);

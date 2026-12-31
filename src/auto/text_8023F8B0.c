@@ -45,3 +45,27 @@ struct UnkPlayerManager {
 
 extern "C" UnkPlayerManager* lbl_8053AC90; /* the instance */
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkPlayerManager* fn_8023F8B0(UnkPlayerManager* self) {
+    self->vtable = lbl_804A6F28;
+    fn_80066FFC(self->unk_0x14, (void*)fn_8003B2CC, 0, sizeof(Vec3), 4);
+    lbl_8053AC90 = self;
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x4[i] = new UnkPlayer(i);
+    }
+
+    self->unk_0x68 = 0;
+    self->unk_0x6C = 0;
+    self->unk_0x6D = 0;
+    self->unk_0x6E = 0;
+    self->unk_0x6F = 0;
+    self->unk_0x70 = 0;
+    self->unk_0x71 = 0;
+    self->unk_0x72 = 0;
+    self->unk_0x73 = 0;
+    fn_8045815C(lbl_8053AF80, 0);
+    return self;
+}
+#pragma cplusplus reset

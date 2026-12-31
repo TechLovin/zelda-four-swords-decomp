@@ -280,7 +280,7 @@ void fn_80025574(JAISound* self) {
 
 void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, JAIAudience* audience) {
     self->mHandle = 0;
-    self->mSoundID = id;
+    self->mSoundID.mId.mFull = id.mId.mFull;
     self->mStatus.init();
     self->mUserData = 0;
     self->mParams.init();
@@ -335,6 +335,12 @@ void fn_800257D4(JAISound* self) {
     self->mFader.forceOut();
     self->releaseHandle();
     self->mStatus.mState = 6;
+}
+
+void fn_8002585C(JAISound* self) {
+    if ((++self->mPrepareCount & 0xFF) == 0) {
+        fn_80028F54("It cost %d steps to prepare Sound(ID:%08x, Address%08x).\n", self->mPrepareCount, self->mSoundID.mId.mFull, self);
+    }
 }
 
 }

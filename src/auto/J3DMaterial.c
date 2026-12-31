@@ -275,6 +275,14 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
+static inline void J3DMaterial_copy(J3DMaterial* self, J3DMaterial* other) {
+    self->mColorBlock->reset(other->mColorBlock);
+    self->mTexGenBlock->reset(other->mTexGenBlock);
+    self->mTevBlock->reset(other->mTevBlock);
+    self->mIndBlock->reset(other->mIndBlock);
+    self->mPEBlock->reset(other->mPEBlock);
+}
+
 #pragma cplusplus reset
 
 typedef struct J3DSys {

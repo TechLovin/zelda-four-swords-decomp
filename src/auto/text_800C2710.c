@@ -5352,6 +5352,27 @@ void fn_800D9FE4(J3DTevBlock16* self, u32 texNoOffset) {
     fn_80040F90(start, lbl_8053A760->ptr - start);
 }
 
+/* J3DGDSetIndTexMtx */
+void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp);
+/* J3DGDSetIndTexOrder */
+void fn_800D25B0(u32 indStageNum, s32 texCoord0, s32 texMap0, s32 texCoord1, s32 texMap1, s32 texCoord2, s32 texMap2,
+                 s32 texCoord3, s32 texMap3);
+
+/* J3DIndBlockFull::diff */
+void fn_800DA280(J3DIndBlockFull* self, u32 flags) {
+    if (flags & 0x08000000) {
+        u8 stageNum = self->mIndTexStageNum;
+
+        fn_800D21E8(1, self->mIndTexMtx[0].mOffsetMtx, self->mIndTexMtx[0].mScaleExp);
+        fn_800D24C0(0, self->mIndTexCoordScale[0].mScaleS, self->mIndTexCoordScale[0].mScaleT,
+                    self->mIndTexCoordScale[1].mScaleS, self->mIndTexCoordScale[1].mScaleT);
+        loadTexCoordScale(self->mIndTexOrder[0].mCoord, &lbl_80536E3C[self->mIndTexOrder[0].mMap & 7]);
+        fn_800D25B0(stageNum, self->mIndTexOrder[0].mCoord, self->mIndTexOrder[0].mMap, self->mIndTexOrder[1].mCoord,
+                    self->mIndTexOrder[1].mMap, self->mIndTexOrder[2].mCoord, self->mIndTexOrder[2].mMap,
+                    self->mIndTexOrder[3].mCoord, self->mIndTexOrder[3].mMap);
+    }
+}
+
 void fn_800DB844(J3DPEBlockFull* self) {
     u8* start;
 

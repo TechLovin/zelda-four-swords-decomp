@@ -34,14 +34,6 @@ static inline void requestUnk7F8(s32 value) {
     }
 }
 
-static inline void setUnk7F8(UnkStruct_8053AB10_24* obj, s32 value) {
-    if (obj->unk_0x7F5 == 0) {
-        obj->unk_0x7F4 = 1;
-        obj->unk_0x7F8 = value;
-        obj->unk_0x7F6 = 0;
-    }
-}
-
 void fn_803D6618(UnkStruct_803D6618* arg0) {
     s32 value = arg0->unk_0x234;
 

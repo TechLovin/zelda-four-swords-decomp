@@ -436,6 +436,87 @@ void* fn_8002F294(JASBNKHeader* header, JKRHeap* heap) {
     return bank;
 }
 
+extern const f32 lbl_8053B188; /* 1.0f */
+extern const f32 lbl_8053B18C; /* 0.0f */
+extern const f32 lbl_8053B1A8; /* 0.5f */
+
+#pragma cplusplus on
+struct JASSoundParams {
+    JASSoundParams() {
+        mVolume = lbl_8053B188;
+        mPitch = lbl_8053B188;
+        unk_0x04 = lbl_8053B18C;
+        mPan = lbl_8053B1A8;
+        unk_0x10 = lbl_8053B18C;
+    }
+
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+}; // size 0x14
+
+class JASInstParam : public JASSoundParams {
+public:
+    JASInstParam()
+        : unk_0x14(0), mWaveId(0), mOscData(0), mOscCount(0), mIsPercussion(false), mDirectRelease(0) {}
+
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ u32 mWaveId;
+    /* 0x1C */ const void** mOscData;
+    /* 0x20 */ u32 mOscCount;
+    /* 0x24 */ bool mIsPercussion;
+    /* 0x26 */ u16 mDirectRelease;
+}; // size 0x28
+
+/* This only declares the virtual functions, to call them. */
+class JASInst {
+public:
+    /* 0x08 */ virtual ~JASInst();
+    /* 0x0C */ virtual bool getParam(int key, int velocity, JASInstParam* param) const;
+};
+
+/* The bank chunk of a version 0 BNK file; offsets are relative to the file's header. */
+struct JASBNKBankChunk {
+    /* 0x000 */ u32 unk_0x000;
+    /* 0x004 */ u32 mInstOffsets[128];
+};
+
+struct JASBNKInst {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ u32 mOscOffsets[2];
+};
+
+extern "C" Handler* fn_8002E2F0(HandlerTable* self, s32 index); /* JASBasicBank::getInst */
+extern "C" u8* fn_8003043C(u8* base, u32 offset);
+extern "C" u8* fn_80030454(u8* base, u32 offset);
+
+/* Finds the oscillator data an instrument of the bank already built from the same part of the file. */
+extern "C" const void* fn_8003026C(HandlerTable* bank, JASBNKHeader* header, const u8* osc) {
+    JASBNKBankChunk* chunk = (JASBNKBankChunk*)((u8*)header + 0x20);
+
+    for (int i = 0; i < 128; i++) {
+        JASBNKInst* instData = (JASBNKInst*)fn_80030454((u8*)header, chunk->mInstOffsets[i]);
+        if (instData != 0) {
+            for (int j = 0; j < 2; j++) {
+                if (fn_8003043C((u8*)header, instData->mOscOffsets[j]) == osc) {
+                    JASInst* inst = (JASInst*)fn_8002E2F0(bank, i);
+                    if (inst != 0) {
+                        JASInstParam param;
+                        inst->getParam(60, 127, &param);
+                        if (j < param.mOscCount) {
+                            return param.mOscData[j];
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 s16* fn_80030380(s16* table) {
     s16 mode;
 

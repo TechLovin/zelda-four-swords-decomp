@@ -39,6 +39,13 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->y2 += y;
 }
 
+static inline void UnkActor_getRect(const UnkActor_802BACE4* self, UnkRect* rect) {
+    rect->x1 = self->unk_0x60.x1 + self->mPos.x;
+    rect->y1 = self->unk_0x60.y1 + self->mPos.y;
+    rect->x2 = self->unk_0x60.x2 + self->mPos.x;
+    rect->y2 = self->unk_0x60.y2 + self->mPos.y;
+}
+
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     u8 result;
     f32 y2;

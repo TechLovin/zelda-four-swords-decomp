@@ -76,13 +76,13 @@ struct Vec2 {
 #pragma cplusplus reset
 
 static inline void approach(f32* value, f32 target, f32 ratio) {
-    f32 delta;
+    f32 current;
 
     if (ratio > lbl_8053EF60) {
         ratio = lbl_8053EF60;
     }
-    delta = target - *value;
-    *value += ratio * delta;
+    current = *value;
+    *value = current + ratio * (target - current);
 }
 
 #pragma cplusplus on

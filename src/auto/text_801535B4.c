@@ -123,6 +123,10 @@ s32 fn_801544AC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28C);
 }
 
+void fn_801544B4(UnkStruct_80154490* self) {
+    self->unk_0x290 = -1;
+}
+
 s32 fn_801544C0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x288);
 }

@@ -1376,6 +1376,21 @@ extern "C" void fn_80099DDC(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2
     self->mBlendAlphaRatio[3] = ratio3;
     fn_80099F5C(self);
 }
+
+extern "C" void fn_8009A0AC(J2DPicture* self, JUTColor* color) {
+    color[0] = self->mCornerColor[0];
+    color[1] = self->mCornerColor[1];
+    color[2] = self->mCornerColor[2];
+    color[3] = self->mCornerColor[3];
+
+    if (self->mColorAlpha != 0xFF) {
+        color[0].a = color[0].a * self->mColorAlpha / 0xFF;
+        color[1].a = color[1].a * self->mColorAlpha / 0xFF;
+        color[2].a = color[2].a * self->mColorAlpha / 0xFF;
+        color[3].a = color[3].a * self->mColorAlpha / 0xFF;
+    }
+}
+
 #pragma cplusplus reset
 
 extern "C" void fn_8009A1D0(J2DPicture* __restrict self, const TVec2S16* __restrict texCoord) {

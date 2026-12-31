@@ -574,7 +574,10 @@ typedef struct J3DAnmColorFullData {
 } J3DAnmColorFullData;
 
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
+#pragma cplusplus on
 typedef struct J3DAnmColor {
+    inline J3DAnmColor* construct();
+
     /* 0x00 */ J3DAnmBase base;
     /* 0x0C */ u16 unk_0x0C;
     /* 0x0E */ u16 unk_0x0E;
@@ -584,6 +587,7 @@ typedef struct J3DAnmColor {
     /* 0x18 */ u16* mUpdateMaterialID;
     /* 0x1C */ JUTNameTab mUpdateMaterialName;
 } J3DAnmColor; /* size = 0x2C */
+#pragma cplusplus reset
 
 /* fn_800C6ADC returns its kind, 5 */
 typedef struct J3DAnmTevRegKey {
@@ -1745,7 +1749,7 @@ extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
+extern "C" void fn_800CD038(J3DModelLoader* __restrict self, const J3DJointBlock* __restrict block) {
     J3DJointFactory factory;
     JUTNameTab* nameTab;
     u16 i;
@@ -1761,7 +1765,8 @@ extern "C" void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block) {
     } else {
         self->mpModelData->getJointTree().mJointName = 0;
     }
-    self->mpModelData->getJointTree().mJointNodePointer = (J3DJoint**)fn_80084478(self->mpModelData->getJointNum() * sizeof(J3DJoint*));
+    self->mpModelData->getJointTree().mJointNodePointer =
+        (J3DJoint**)fn_80084478(self->mpModelData->getJointTree().mJointNum * sizeof(J3DJoint*));
     for (i = 0; i < self->mpModelData->getJointNum(); i++) {
         self->mpModelData->getJointTree().mJointNodePointer[i] = fn_800CE2BC(&factory, i);
     }

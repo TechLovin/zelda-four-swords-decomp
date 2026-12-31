@@ -1467,6 +1467,14 @@ extern "C" bool fn_8009F0D8(J2DTextBox* self, bool connected) {
     self->mConnected = connected;
     return connected;
 }
+
+extern "C" void fn_8009F150(J2DPicture* self, f32 x, f32 y) {
+    Mtx mtx;
+
+    fn_80046898(mtx);
+    self->drawSelf(x, y, &mtx);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

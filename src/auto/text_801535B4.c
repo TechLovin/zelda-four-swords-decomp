@@ -191,12 +191,44 @@ extern s32 lbl_80539F68;
 extern s32 lbl_8053AB44;
 extern s32 lbl_8053AB48;
 
+static inline s32 UnkStruct_8015394C_getId(const UnkStruct_8015394C* self) {
+    return self->unk_0x198;
+}
+
 static inline void resetActorCounter(s32 id) {
     if (id >= 0) {
         UnkStruct_80154490* actor = fn_801F666C(fn_801F856C(), id);
 
         if (actor != NULL) {
             actor->unk_0x290 = -1;
+        }
+    }
+}
+
+void fn_8015394C(UnkStruct_8015394C* self) {
+    s32 i;
+
+    lbl_8053AB44 = 1;
+    self->unk_0x0B8 = 1;
+    if (self->unk_0x108 <= 0) {
+        resetActorCounter(self->unk_0x2A4);
+    }
+    if (self->unk_0x094 >= 6 && self->unk_0x094 <= 9) {
+        resetActorCounter(self->unk_0x2A4);
+    }
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x198 == lbl_804BF850[i]) {
+            lbl_804BF850[i] = -1;
+            self->unk_0x0BC = 2;
+        }
+    }
+    if (self->unk_0x284 != 0) {
+        if (lbl_8053AB48 == 0) {
+            lbl_80539F68 = 0;
+        }
+        lbl_8053AB48 += 2;
+        if (lbl_8053AB48 > 200) {
+            lbl_8053AB48 = 200;
         }
     }
 }

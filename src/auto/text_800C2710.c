@@ -1721,11 +1721,26 @@ struct J3DMaterialVirtual {
     /* 0x0C */ virtual void calcDiffTexMtx(const Mtx mtx);
 };
 
+/* J3DMaterialAnm, for its virtual functions */
+struct J3DMaterialAnmVirtual {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void calc(struct J3DMaterial* material) const;
+};
+
 typedef struct J3DMaterial {
     J3DShape* getShape() { return mShape; }
     J3DJoint* getJoint() { return mJoint; }
     J3DTexGenBlock* getTexGenBlock() { return mTexGenBlock; }
     J3DNBTScale* getNBTScale() { return mTexGenBlock->getNBTScale(); }
+    /* NULL unless the pointer is below 0xC0000000 */
+    J3DMaterialAnmVirtual* getMaterialAnm() const {
+        if ((u32)mMaterialAnm < 0xC0000000) {
+            return mMaterialAnm;
+        } else {
+            return 0;
+        }
+    }
+    void calc(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calc(mtx); }
     void calcDiffTexMtx(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calcDiffTexMtx(mtx); }
 
     /* 0x00 */ void* vtable;
@@ -1736,7 +1751,8 @@ typedef struct J3DMaterial {
     /* 0x20 */ u32 mDiffFlag;
     /* 0x24 */ u8 unk_0x24[0x4];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
-    /* 0x2C */ u8 unk_0x2C[0x14];
+    /* 0x2C */ u8 unk_0x2C[0x10];
+    /* 0x3C */ struct J3DMaterialAnmVirtual* mMaterialAnm; /* J3DMaterialAnm */
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
     /* 0x48 */ void* mSharedDLObj;
 } J3DMaterial; /* size = 0x4C */

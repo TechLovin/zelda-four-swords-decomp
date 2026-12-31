@@ -121,6 +121,16 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
     return size;
 }
 
+s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
+    s32 size = 0;
+
+    if (material == NULL) {
+        size = 0x64;
+    }
+    size += 0x10;
+    return size;
+}
+
 void fn_800CBC44(void) {
 
 }

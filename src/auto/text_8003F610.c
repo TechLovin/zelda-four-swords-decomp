@@ -1437,6 +1437,8 @@ typedef struct TRKState {
 extern TRKState gTRKState;
 
 #define DSMSG_NotifyException 0x91
+#define DSMSG_NotifyStopped 0x90
+#define DS_CWDSException 0x702
 #define DS_UnsupportedError 0x703
 #define DSSTEP_IntoCount 0x00
 #define DSSTEP_IntoRange 0x01

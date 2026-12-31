@@ -187,7 +187,11 @@ typedef struct DVDFileInfo {
 
 /* JASChannel */
 typedef struct JASChannel {
-    /* 0x000 */ u8 unk_0x000[0x98];
+    /* 0x000 */ u8 unk_0x000[0x18];
+    /* 0x018 */ void* mBank;
+    /* 0x01C */ u8 unk_0x01C[0x32 - 0x1C];
+    /* 0x032 */ u16 mDirectRelease; /* of the first oscillator */
+    /* 0x034 */ u8 unk_0x034[0x98 - 0x34];
     /* 0x098 */ u16 mPriority;
     /* 0x09A */ u8 unk_0x09A[0xB4 - 0x9A];
     /* 0x0B4 */ f32 unk_0x0B4;

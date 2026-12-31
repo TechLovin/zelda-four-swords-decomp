@@ -851,6 +851,10 @@ J2DGXColor* fn_800AE4F4(J2DTevBlock8* self, u32 index) {
     return &self->mTevKColor[index];
 }
 
+void fn_800AE508(J2DTevBlock8* self, u32 index, u8 sel) {
+    self->mTevKColorSel[index] = sel;
+}
+
 void fn_800AE538(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x56) = arg1;
 }

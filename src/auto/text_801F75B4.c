@@ -46,12 +46,13 @@ s32 fn_801F7A08(UnkManager_801F75B4* self, u32 type) {
     return -1;
 }
 
-s32 fn_801F7A6C(UnkManager_801F75B4* self) {
-    s32 count = 0;
+extern "C" s32 fn_801F7A6C(UnkManager_801F75B4* self) {
+    UnkActor_801F75B4* actor;
     s32 i;
+    s32 count = 0;
 
     for (i = 0; i < self->mCount; i++) {
-        UnkActor_801F75B4* actor = self->mActors[i];
+        actor = self->mActors[i];
         if (actor != NULL && actor->unk_0x11C && actor->unk_0x1A8) {
             count++;
         }

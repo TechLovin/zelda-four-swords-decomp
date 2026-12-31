@@ -312,6 +312,18 @@ void* dtor_8007734C(void** self, s16 flag) {
     return self;
 }
 
+extern void* lbl_804989A8[];
+void* dtor_800776D4(void** self, s16 flag) {
+    if (self != NULL) {
+        *self = lbl_804989A8;
+        fn_80087714(self, 0);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern u8 lbl_80498B00[];
 void* fn_80077844(void* self, s16 flag) {
     if (self != NULL) {

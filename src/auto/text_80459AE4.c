@@ -60,3 +60,24 @@ extern GlobalObject lbl_804B21DC;
 extern const f32 lbl_80543EB0;
 
 extern void fn_800289FC(GlobalObject* object, s32 size, s32 count);
+
+void fn_8045A080(UnkStruct_8053AF80* self) {
+    self->unk_0x80 = 0;
+    self->unk_0x84 = 0;
+    lbl_8053AF80 = self;
+    self->unk_0x30 = NULL;
+    self->unk_0x34 = NULL;
+    self->unk_0x38 = NULL;
+    self->unk_0x00 = 0;
+    self->unk_0x6B = 0;
+    self->unk_0x70 = 0;
+    self->unk_0x6C = 0;
+    self->unk_0x6D = 0;
+    self->unk_0x74 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x05 = 1;
+    self->unk_0x06 = 0;
+    self->unk_0x08 = lbl_80543EB0;
+    self->unk_0x0C = lbl_80543EB0;
+    self->unk_0x10 = lbl_80543EB0;
+}

@@ -75,11 +75,13 @@ void fn_80086E2C(JSUPtrLink* self, void* object);
 void* fn_80086EDC(void* self, s16 flag);
 void fn_80086F44(JSUPtrList* self);
 
+#pragma cplusplus on
 static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
-    fn_80086F44(&self->mList);
-    fn_80086E2C(&self->mLink, owner);
+    fn_80086F44((JSUTreeBase*)self);
+    fn_80086E2C(&static_cast<JSUPtrLink&>(*(JSUTreeBase*)self), owner);
     return self;
 }
+#pragma cplusplus reset
 
 static inline void JKRThread_setCurrentHeap(JASAudioThread* self, JKRHeap* heap) {
     self->mCurrentHeap = heap ? heap : lbl_8053A8AC;

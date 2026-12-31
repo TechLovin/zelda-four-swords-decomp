@@ -22,3 +22,15 @@ extern "C" void* lbl_804B04F8[];                 /* vtable */
 extern "C" UnkStruct_8053ADC8* lbl_8053ADC8;     /* the only instance */
 extern "C" void dtor_80084580(void* ptr);        /* operator delete */
 
+extern "C" UnkStruct_8053ADC8* fn_803DA878(UnkStruct_8053ADC8* self, s16 shouldDelete) {
+    if (self != 0) {
+        self->vtable = lbl_804B04F8;
+        delete self->unk_0x4;
+        self->unk_0x4 = 0;
+        lbl_8053ADC8 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

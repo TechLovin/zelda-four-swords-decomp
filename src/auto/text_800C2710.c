@@ -3173,7 +3173,7 @@ extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1,
     GDWriteBPCmd(scaleS0 | scaleT0 << 4 | scaleS1 << 8 | scaleT1 << 12 | ((indStage >> 1) + 0x25) << 24);
 }
 
-void fn_800D3168(f32 (*mtx)[4], u32 id) {
+extern "C" void fn_800D3168(f32 (*mtx)[4], u32 id) {
     J3DFifoWriteXFCmdHdr(id * 4, 12);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];
     GXWGFifo.u32 = *(u32*)&mtx[0][1];

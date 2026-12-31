@@ -71,3 +71,15 @@ static inline u16 getTile(UnkScene* self, const UnkVec2_80226AE0& pos, int layer
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, rect.getTileIndex(pos)) & 0x3FF;
 }
+
+s32 fn_80225000(UnkVec2_80226AE0* pos, s32 layer) {
+    u16 tile = getTile(fn_802D6A9C(), *pos, layer);
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (tile == lbl_8053FF48[i]) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

@@ -32,8 +32,6 @@ void* fn_801F856C(void);
 s32 fn_801F7A08(void* manager, u32 type);
 void* fn_801F666C(void* manager, s32 id);
 
-#pragma push
-#pragma peephole off
 void fn_80113358(UnkActor_80113358* self) {
     s32 id = fn_801F7A08(fn_801F856C(), 'DMGL');
     UnkTarget_80113358* target = fn_801F666C(fn_801F856C(), id);

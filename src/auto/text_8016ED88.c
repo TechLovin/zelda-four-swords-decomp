@@ -59,3 +59,14 @@ typedef struct UnkStruct_8016EDB0 {
     /* 0x1F4 */ u8 unk_0x1F4;
     /* 0x1F5 */ u8 unk_0x1F5;
 } UnkStruct_8016EDB0;
+
+void fn_8016ED88(UnkStruct_8016ED88* self) {
+    self->entries[0].unk_0x00 = 0;
+    self->entries[0].unk_0x14 = 0;
+    self->entries[1].unk_0x00 = 0;
+    self->entries[1].unk_0x14 = 0;
+    self->entries[2].unk_0x00 = 0;
+    self->entries[2].unk_0x14 = 0;
+    self->entries[3].unk_0x00 = 0;
+    self->entries[3].unk_0x14 = 0;
+}

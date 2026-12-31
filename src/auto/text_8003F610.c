@@ -5829,6 +5829,19 @@ s32 fn_80063518(s32 command) {
     return error;
 }
 
+static inline s32 TRKTargetDoStep(void) {
+    lbl_80497A0C.active = TRUE;
+    MWTRACE(1, "TargetDoStep()\n");
+    gTRKCPUState.msr |= MSR_SE;
+
+    if (lbl_80497A0C.type == DSSTEP_IntoCount || lbl_80497A0C.type == DSSTEP_OverCount) {
+        lbl_80497A0C.count--;
+    }
+
+    gTRKState.stopped = FALSE;
+    return 0;
+}
+
 void fn_800635E8(void* dst, int val, u32 n) {
     u32 v = (u8)val;
     u32 i;

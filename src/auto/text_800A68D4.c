@@ -25,14 +25,6 @@ typedef struct J2DTevOrder {
 
 typedef struct J2DGXColorS10 {
     /* 0x0 */ s16 r, g, b, a;
-
-    J2DGXColorS10& operator=(const J2DGXColorS10& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
-        return *this;
-    }
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {

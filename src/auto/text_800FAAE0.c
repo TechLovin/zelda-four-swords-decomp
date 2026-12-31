@@ -30,3 +30,12 @@ void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800FAAE0(UnkActor* self) {
+    fn_802D7440(fn_802D6A9C(), 0);
+    fn_801F0E34(self, 0x40006, 0);
+    self->unk_0x2AD = 2;
+    self->unkVirtual_0x28(0, lbl_8053BFAC, lbl_8053C060);
+}
+#pragma cplusplus reset

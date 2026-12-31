@@ -398,7 +398,7 @@ J2DTevOrder* fn_800AE9B8(J2DTevBlock2* self, u32 index) {
 }
 
 #pragma cplusplus on
-void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DGXColorS10* __restrict color) {
+extern "C" void fn_800AE9CC(J2DTevBlock2* __restrict self, u32 index, const J2DGXColorS10* __restrict color) {
     self->mTevColor[index].r = color->r;
     self->mTevColor[index].g = color->g;
     self->mTevColor[index].b = color->b;
@@ -535,10 +535,9 @@ extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
     self->mAnmVtxColor = anm;
     self->mAnmVtxColorFlag = 0;
     if (anm != 0) {
-        u16 tableNum = anm->mAnmTableNum[0];
         for (u8 i = 0; i < 4; i++) {
             if (self->mVtxColorIndex[i] != 0xFFFF) {
-                for (u16 j = 0; j < tableNum; j++) {
+                for (u16 j = 0; j < anm->mAnmTableNum[0]; j++) {
                     J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
                     u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
                     for (u16 k = 0; k < data->mNum; k++) {

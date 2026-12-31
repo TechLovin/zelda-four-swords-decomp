@@ -29,7 +29,6 @@ struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
     JSUHeapTree* getNextChild() const { return static_cast<JSUHeapTree*>(mNext); }
 }; // size 0x1C
 
-#define JKRDISPOSER_DEFINED
 class JKRDisposer {
 public:
     /* 0x08 */ virtual ~JKRDisposer();
@@ -346,6 +345,20 @@ s32 fn_800851BC(JKRSolidHeap* self, void* ptr, u32 size) {
     return -1;
 }
 
+s32 fn_8008521C(JKRSolidHeap* self) {
+    s32 result = TRUE;
+    u32 totalSize;
+
+    fn_80043568(&self->mMutex);
+    totalSize = self->mFreeSize + ((self->mSolidHead - self->mStart) + (self->mEnd - self->mSolidTail));
+    if (totalSize != self->mSize) {
+        result = FALSE;
+        fn_800890B0(lbl_8045E7A0, self->mSize, totalSize);
+    }
+    fn_80043644(&self->mMutex);
+    return result;
+}
+
 s32 fn_80085444(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }
@@ -431,9 +444,21 @@ s32 fn_80085878(void) {
 #pragma cplusplus on
 
 /* JKRThreadSwitch::enter */
+#pragma cplusplus on
 extern "C" JKRThread* fn_80085880(void* self, JKRThread* thread, s32 threadId) {
-    return 0;
-}
+    if (thread == 0) {
+        return 0;
+    }
 
+    JKRThread* found = JKRThread_searchThread(thread->mThreadRecord);
+    if (found != 0) {
+        thread = found;
+    }
+
+    thread->mLoadInfo.clear();
+    thread->mLoadInfo.mValid = TRUE;
+    thread->mLoadInfo.mThreadId = threadId;
+    return thread;
+}
 #pragma cplusplus reset
 

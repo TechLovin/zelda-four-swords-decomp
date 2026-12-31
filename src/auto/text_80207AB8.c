@@ -4,3 +4,8 @@
 void fn_80207AB8(void) {
 
 }
+
+void fn_80207ABC(void) {
+
+}
+

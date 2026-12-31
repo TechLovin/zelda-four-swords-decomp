@@ -81,17 +81,6 @@ typedef struct J3DShapeDraw {
     /* 0x08 */ const u8* mpDisplayList;
 } J3DShapeDraw; /* size = 0xC */
 
-typedef struct UnkStruct_800E3920 UnkStruct_800E3920;
-
-typedef struct UnkVtable_800E3920 {
-    /* 0x00 */ void* unk_0x00[2];
-    /* 0x08 */ void (*unk_0x08)(UnkStruct_800E3920* self, void* arg1);
-} UnkVtable_800E3920;
-
-struct UnkStruct_800E3920 {
-    /* 0x00 */ UnkVtable_800E3920* vtable;
-}; /* only the start is known */
-
 extern u8 lbl_8049BDF8[]; /* J3DShapeDraw vtable */
 
 #pragma cplusplus on

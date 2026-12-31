@@ -1455,6 +1455,15 @@ J2DTevOrder* fn_800AE714(J2DTevBlock4* self, u32 index) {
     return &self->mTevOrder[index];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AE728(J2DTevBlock4* __restrict self, u32 index, const J2DGXColorS10* __restrict color) {
+    self->mTevColor[index].r = color->r;
+    self->mTevColor[index].g = color->g;
+    self->mTevColor[index].b = color->b;
+    self->mTevColor[index].a = color->a;
+}
+#pragma cplusplus reset
+
 J2DGXColorS10* fn_800AE754(J2DTevBlock4* self, u32 index) {
     return &self->mTevColor[index];
 }

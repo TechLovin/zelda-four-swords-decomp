@@ -43,51 +43,54 @@ void fn_80025784(void* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
-static inline u8 JAISeqDataRegion_intersects(JAISeqDataRegion* self, JAISeqData* seqData) {
-    if (self->mAddr + self->mSize < seqData->mAddr) {
-        return FALSE;
-    }
-    if (seqData->mAddr + seqData->mSize < self->mAddr) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
 s32 fn_800228B4(void* self) {
     return fn_800224B8((JAISeq*)((u8*)self - 0x10));
 }
 
-/* JAISeqMgr::isUsingSeqData */
-u8 fn_800228F4(JAISeqMgr* self, JAISeqDataRegion region) {
-    JSUPtrLink* link;
+#pragma cplusplus on
 
-    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
-        if (JAISeqDataRegion_intersects(&region, &((JAISeq*)link->mObject)->mSeqData)) {
-            return TRUE;
+extern "C" {
+void fn_80025784(void* self);
+bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region);
+s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region);
+}
+
+/* JAISeqDataRegion::intersects */
+static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& seqData) {
+    if (region.mAddr + region.mSize < seqData.mAddr) {
+        return false;
+    }
+    if (seqData.mAddr + seqData.mSize < region.mAddr) {
+        return false;
+    }
+    return true;
+}
+
+/* JAISeqMgr::isUsingSeqData */
+bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        if (intersects(region, ((JAISeq*)link->mObject)->mSeqData)) {
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 /* JAISeqMgr::releaseSeqData */
-s32 fn_80022960(JAISeqMgr* self, JAISeqDataRegion region) {
-    JSUPtrLink* link;
-    u8 found = FALSE;
-    s32 result;
+s32 fn_80022960(JAISeqMgr* self, const JAISeqDataRegion& region) {
+    bool found = false;
 
-    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
-        JAISeq* seq = link->mObject;
-        if (JAISeqDataRegion_intersects(&region, &seq->mSeqData)) {
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
+        JAISeq* seq = (JAISeq*)link->mObject;
+        if (intersects(region, seq->mSeqData)) {
             fn_80025784(seq->mSound);
-            found = TRUE;
+            found = true;
         }
     }
-    result = 2;
-    if (found) {
-        result = 1;
-    }
-    return result;
+    return found ? 1 : 2;
 }
+
+#pragma cplusplus reset
 
 void fn_80022B7C(JAISeqMgr* self) {
     u32 count;

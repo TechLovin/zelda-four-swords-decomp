@@ -13,3 +13,15 @@ typedef struct UnkStruct_8018FAB4 {
     /* 0x3C0 */ UnkChild_8018FAB4* unk_0x3C0[3];
 } UnkStruct_8018FAB4;
 
+void fn_8018FAB4(UnkStruct_8018FAB4* self) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        UnkChild_8018FAB4* child = self->unk_0x3C0[i];
+        if (child != NULL) {
+            child->unk_0xF4 |= 1;
+            child->unk_0x24 = 1;
+            self->unk_0x3C0[i] = NULL;
+        }
+    }
+}

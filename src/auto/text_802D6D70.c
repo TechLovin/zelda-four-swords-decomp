@@ -78,7 +78,9 @@ typedef struct UnkStruct_802D7544 {
     /* 0x0000 */ u8 pad_0x0000[0x14];
     /* 0x0014 */ s32 unk_0x14;
     /* 0x0018 */ s32 unk_0x18;
-    /* 0x001C */ u8 pad_0x001C[0x674C];
+    /* 0x001C */ u8 pad_0x001C[0x352C];
+    /* 0x3548 */ u32 unk_0x3548[10][10][32]; /* bit flags */
+    /* 0x6748 */ s32 unk_0x6748[8]; /* counters */
     /* 0x6768 */ u32 unk_0x6768[10][10][32]; /* bit flags */
     /* 0x9968 */ u8 unk_0x9968[10][10][256];
 } UnkStruct_802D7544;

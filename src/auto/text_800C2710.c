@@ -1468,9 +1468,7 @@ static inline J3DShapePacket* J3DShapePacket_newArray(u32 count) {
 /* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     if (modelData->mShapeTable.mShapeNum != 0) {
-        self->mShapePacket = (J3DShapePacket*)fn_800671B0(
-            fn_80084478(modelData->mShapeTable.mShapeNum * sizeof(J3DShapePacket) + 0x10), (void*)fn_800BC900,
-            (void*)fn_800BC958, sizeof(J3DShapePacket), modelData->mShapeTable.mShapeNum);
+        self->mShapePacket = J3DShapePacket_newArray(modelData->mShapeTable.mShapeNum);
 
         for (int i = 0; i < modelData->getShapeNum(); i++) {
             self->mShapePacket[i].setShape(modelData->getShapeNodePointer(i));

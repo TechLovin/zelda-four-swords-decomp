@@ -738,6 +738,40 @@ extern "C" void* fn_8007CC98(u32 type, const char* name, JKRFileLoader* archive)
     }
     return resource;
 }
+
+#pragma cplusplus on
+extern "C" void* fn_8007CD50(JKRArchive* self, const char* path) {
+    SDIFileEntry* fileEntry;
+
+    if (*path == '/') {
+        fileEntry = fn_8007C234(self, path + 1, 0);
+    } else {
+        fileEntry = fn_8007C234(self, path, lbl_8053A7F0);
+    }
+    if (fileEntry != 0) {
+        return ((JKRArchiveBase*)self)->fetchResource(fileEntry, 0);
+    }
+    return 0;
+}
+
+#pragma cplusplus on
+extern "C" void* fn_8007CDCC(JKRArchive* self, u32 type, const char* name) {
+    SDIFileEntry* fileEntry;
+
+    if (type == 0 || type == '????') {
+        fileEntry = fn_8007C59C(self, name);
+    } else {
+        fileEntry = fn_8007C140(self, type, name);
+    }
+    if (fileEntry != 0) {
+        return ((JKRArchiveBase*)self)->fetchResource(fileEntry, 0);
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8007D018(JKRArchive* self) {
@@ -802,29 +836,33 @@ u32 fn_8007D180(JKRArchive* self, const char* path) {
     return 0;
 }
 
-JKRArcFinder* fn_8007D1E0(JKRArchive* self, const char* path) {
+/* JKRArchive::getFirstFile */
+#pragma cplusplus on
+extern "C" JKRArcFinder* fn_8007D1E0(JKRArchive* self, const char* path) {
     SDIDirEntry* dirEntry;
 
     if (*path == '/') {
         path++;
         if (*path == '\0') {
-            path = NULL;
+            path = 0;
         }
         dirEntry = fn_8007BDD0(self, path, 0);
     } else {
         dirEntry = fn_8007BDD0(self, path, lbl_8053A7F0);
     }
-    if (dirEntry != NULL) {
+    if (dirEntry != 0) {
         JKRArcFinder* finder = (JKRArcFinder*)fn_8008440C(sizeof(JKRArcFinder), lbl_8053A8A8, 0);
 
-        if (finder != NULL) {
+        if (finder != 0) {
             finder = fn_80082F8C(finder, self, dirEntry->firstFileIndex, dirEntry->numEntries);
         }
         return finder;
     }
-    return NULL;
+    return 0;
 }
+#pragma cplusplus reset
 
+/* JKRArchive::getExpandedResSize */
 #pragma cplusplus on
 extern "C" u32 fn_8007D28C(const JKRFileLoader* self, const void* resource) {
     return self->getResSize(resource);
@@ -845,6 +883,24 @@ JKRArchive* fn_8007D2B8(JKRArchive* self, s32 entryNum, s32 mountDirection) {
     fn_80087010(&lbl_8052E844, &self->mFileLoaderLink);
     self->mIsMounted = TRUE;
     return self;
+}
+
+void fn_8007DD58(JKRArchive* self) {
+    if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {
+        SDIFileEntry* fileEntry = self->mFiles;
+        u32 i;
+
+        for (i = 0; i < self->mArcInfoBlock->numFileEntries; fileEntry++, i++) {
+            u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+
+            if (fileEntry->data != NULL) {
+                if (!(flags & 0x10)) {
+                    fn_800838F4(fileEntry->data, self->mHeap);
+                }
+                fileEntry->data = NULL;
+            }
+        }
+    }
 }
 
 BOOL fn_8007DDFC(JKRArchive* self, void* resource) {
@@ -950,6 +1006,70 @@ void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
     } else if (compression == 2) {
         fn_8007E50C(src, dst, srcLength, dstLength);
     }
+}
+
+void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
+    u8* decompEnd;
+    u8* copySource;
+    u8* curSrc;
+    s32 validBitCount = 0;
+    u32 currCodeByte;
+    s32 numBytes;
+
+    decompEnd = dst + *(u32*)(src + 4) - skipCount;
+    if (srcLength == 0) {
+        return;
+    }
+    if (skipCount > *(u32*)src) {
+        return;
+    }
+    curSrc = src + 0x10;
+    do {
+        if (validBitCount == 0) {
+            currCodeByte = *curSrc;
+            validBitCount = 8;
+            curSrc++;
+        }
+        if (currCodeByte & 0x80) {
+            if (skipCount == 0) {
+                *dst = *curSrc;
+                srcLength--;
+                dst++;
+                if (srcLength == 0) {
+                    return;
+                }
+            } else {
+                skipCount--;
+            }
+            curSrc++;
+        } else {
+            copySource = dst - (curSrc[1] | (curSrc[0] & 0xF) << 8);
+            numBytes = curSrc[0] >> 4;
+            curSrc += 2;
+            if (numBytes == 0) {
+                numBytes = *curSrc + 0x12;
+                curSrc++;
+            } else {
+                numBytes += 2;
+            }
+            do {
+                if (skipCount == 0) {
+                    *dst = copySource[-1];
+                    srcLength--;
+                    dst++;
+                    if (srcLength == 0) {
+                        return;
+                    }
+                } else {
+                    skipCount--;
+                }
+                numBytes--;
+                copySource++;
+            } while (numBytes != 0);
+        }
+        currCodeByte <<= 1;
+        validBitCount--;
+    } while (dst != decompEnd);
 }
 
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {

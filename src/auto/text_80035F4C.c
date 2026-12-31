@@ -107,7 +107,7 @@ typedef struct JASTrack {
     /* 0x234 */ u16 unk_0x234[6];
     /* 0x240 */ s32 unk_0x240;
     /* 0x244 */ u8 unk_0x244_0 : 1;
-    /* 0x244 */ u8 mPaused : 1;
+    /* 0x244 */ JASTrackFlag mPaused : 1;
     /* 0x244 */ u8 unk_0x244_2 : 1;
     /* 0x244 */ u8 mAutoDelete : 1; /* the parent deletes it when it's closed */
     /* 0x244 */ u8 unk_0x244_4 : 1;

@@ -659,14 +659,13 @@ u8 fn_802DA000(void) {
 }
 
 u8 fn_802DA630(UnkStruct_802D9FBC* self) {
+    s32 i;
+    s32 count;
+    f32 offset;
+    Vec3f pos;
     u8 busy = lbl_8053AB10->unk_0x24->unk_0x1E8;
 
     if (busy == 0) {
-        Vec3f pos;
-        f32 offset;
-        s32 count;
-        s32 i;
-
         if (self->unk_0x2C > 0) {
             offset = lbl_80541160;
         } else {
@@ -737,7 +736,7 @@ u8 fn_802DD3D4(UnkStruct_802D7544* self, s32* direction) {
 
     self->unk_0xC9 = 0;
     if (lbl_8053AB10->unk_0x24->unk_0x1E8 == 0) {
-        s32 count = fn_801F856C()->mCount;
+        s32 count = getCount(fn_801F856C());
         s32 i;
 
         for (i = 0; i < count; i++) {

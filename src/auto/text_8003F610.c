@@ -2706,6 +2706,8 @@ void DMAErrorHandler(OSError error, OSContext* context, ...) {
     PPCMthid2(hid2);
 }
 #pragma peephole reset
+
+#pragma dont_inline on
 void __OSCacheInit(void) {
     u32 oldMSR;
 

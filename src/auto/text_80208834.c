@@ -25,3 +25,20 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void fn_80208244(UnkActor_80208834* self, s32 state);
 void fn_80209CA4(void* actor, s32 attacker, s32 damage, f32* pos, s32 type);
+
+void fn_80208834(UnkActor_80208834* self) {
+    s32 i;
+
+    if (self->unk_0x248 != 7) {
+        fn_80208244(self, 7);
+    }
+
+    for (i = 0; i < 4; i++) {
+        void* actor = fn_801F666C(fn_801F856C(), self->unk_0x2B0[i].unk_0x0);
+
+        if (actor != NULL) {
+            fn_80209CA4(actor, self->unk_0x2B0[i].unk_0x8, self->unk_0x2B0[i].unk_0xC, self->unk_0x2B0[i].unk_0x10,
+                        self->unk_0x2B0[i].unk_0x1C);
+        }
+    }
+}

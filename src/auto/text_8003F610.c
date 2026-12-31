@@ -4757,6 +4757,32 @@ void fn_80051CEC(u32 mail) {
 void fn_80051E04(char* str, ...) {
 }
 
+void fn_80052220(DSPTaskInfo* task) {
+    task->flags = 0;
+    task->state = 3;
+
+    if (lbl_8053A690 == task) {
+        if (task->next != NULL) {
+            lbl_8053A690 = task->next;
+            task->next->prev = NULL;
+            return;
+        }
+        lbl_8053A690 = lbl_8053A68C = lbl_8053A694 = NULL;
+        return;
+    }
+
+    if (lbl_8053A68C == task) {
+        lbl_8053A68C = task->prev;
+        task->prev->next = NULL;
+        lbl_8053A694 = lbl_8053A690;
+        return;
+    }
+
+    lbl_8053A694 = task->next;
+    task->prev->next = task->next;
+    task->next->prev = task->prev;
+}
+
 void fn_800522B4(void) {
 
 }
@@ -6316,6 +6342,18 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     __GXFlushTextureState();
     GX_WRITE_BP_REG(0x68000000 | fieldMode);
     __GXFlushTextureState();
+}
+
+void fn_8005FC54(void* list, u32 size) {
+    if (__GXData->dirtyState != 0) {
+        fn_8005C1CC();
+    }
+    if (*(u32*)__GXData == 0) {
+        fn_8005C31C();
+    }
+    GXWGFifo.u8 = 0x40;
+    GXWGFifo.u32 = (u32)list;
+    GXWGFifo.u32 = size;
 }
 
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {

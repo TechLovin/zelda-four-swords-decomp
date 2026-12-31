@@ -415,6 +415,11 @@ struct TBox2 {
     }
     TBox2(const TBox2& other) : i(other.i), f(other.f) {}
 
+    void set(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+
     void addPos(f32 x, f32 y) {
         i.add(x, y);
         f.add(x, y);
@@ -2519,6 +2524,22 @@ extern "C" J2DWindow* fn_800A0420(J2DWindow* self, s16 flag) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800A04C8(J2DWindow* self, const TBox2& box) {
+    TBox2 contentsBox;
+    if (self->mFrameTexture[0] != 0 && self->mFrameTexture[1] != 0 && self->mFrameTexture[2] != 0 &&
+        self->mFrameTexture[3] != 0) {
+        contentsBox.i.set(self->mFrameTexture[0]->getWidth(), self->mFrameTexture[0]->getHeight());
+        contentsBox.f.set(box.getWidth() - self->mFrameTexture[1]->getWidth(),
+                          box.getHeight() - self->mFrameTexture[2]->getHeight());
+    } else {
+        contentsBox.i.set(0.0f, 0.0f);
+        contentsBox.f.set(box.getWidth(), box.getHeight());
+    }
+    self->draw_private(box, contentsBox);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800A0BB8(J2DWindow* self, f32 width, f32 height) {
     f32 oldWidth = self->mBounds.getWidth();
     f32 oldHeight = self->mBounds.getHeight();
@@ -2744,10 +2765,10 @@ extern "C" void fn_800A3424(J2DWindowEx* self, const TBox2& box, const TBox2& co
 
     self->rewriteAlpha();
     self->mColorAlpha = self->mAlpha;
-    self->makeMatrix(box.i.x, box.i.y, lbl_8053BA98, lbl_8053BA98);
+    self->makeMatrix(box.i.x, box.i.y, 0.0f, 0.0f);
     fn_8005FDF4(self->mPositionMtx, 0);
     fn_8005FE94(0);
-    fn_800A2510(self, TBox2(lbl_8053BA98, lbl_8053BA98, box.getWidth(), box.getHeight()), contentsBox);
+    fn_800A2510(self, TBox2(0.0f, 0.0f, box.getWidth(), box.getHeight()), contentsBox);
     for (int i = 0; i < 4; i++) {
         fn_8005EE30(i, 0, 1, 2, 3);
     }

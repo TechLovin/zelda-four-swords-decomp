@@ -65,3 +65,13 @@ extern CStick lbl_8052EB58[4];  /* JUTGamePad::mPadSStick */
 extern JSUPtrList lbl_8052EB98; /* JUTGamePadLongPress::sPatternList */
 extern s64 lbl_8053A948;        /* C3ButtonReset::sThreshold */
 
+void fn_8008E594(void) {
+    fn_80086EA4(&lbl_8052E8A0, FALSE);
+    __register_global_object(&lbl_8052E8A0, fn_8008E750, &lbl_804BA498);
+    fn_80066FFC(lbl_8052EA58, fn_8008E714, NULL, sizeof(CButton), 4);
+    fn_80066FFC(lbl_8052EB18, fn_8008E6F8, NULL, sizeof(CStick), 4);
+    fn_80066FFC(lbl_8052EB58, fn_8008E6F8, NULL, sizeof(CStick), 4);
+    lbl_8053A948 = (s64)(OS_TIMER_CLOCK / 60) * 30;
+    fn_80086EA4(&lbl_8052EB98, FALSE);
+    __register_global_object(&lbl_8052EB98, fn_8008E6A4, &lbl_804BA4A4);
+}

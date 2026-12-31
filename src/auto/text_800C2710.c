@@ -3112,6 +3112,27 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
     return size;
 }
 
+s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
+    s32 size = 0;
+    s32 indFlag;
+    s32 i;
+
+    if (material == NULL) {
+        size = 0x4C;
+    }
+    indFlag = (flags & 0x03000000) != 0;
+    size += fn_800BEA6C(0x40000000);
+    size += 0x134;
+    size += fn_800BEB30(indFlag);
+    size += fn_800BEB44(0x10000000, factory->mpMaterialInitData[factory->mpMaterialID[idx]].mMaterialMode);
+    for (i = 0; i < 8; i++) {
+        if (factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTexMtxIdx[i] != 0xFFFF) {
+            size += 0x94;
+        }
+    }
+    return size;
+}
+
 s32 fn_800CAEC8(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
     s32 size = 0;
 
@@ -3884,19 +3905,16 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* __restrict block, u32 flags) {
-    J3DShapeFactory factory;
-    J3DShapeTable* __restrict shapeTable;
-    JUTNameTab* nameTab;
-    const J3DModelHierarchy* hierarchy;
-    void* vtxDescList;
-
+extern "C" void fn_800CD648(J3DModelLoader* __restrict self, const J3DShapeBlock* __restrict block, u32 flags) {
     self->mpShapeBlock = (void*)block;
-    shapeTable = self->mpModelData->getShapeTable();
+
+    J3DShapeTable* const __restrict shapeTable = self->mpModelData->getShapeTable();
+    J3DShapeFactory factory;
+
     fn_800CE43C(&factory, block);
     shapeTable->mShapeNum = block->mShapeNum;
     if (block->mNameTabOffset != 0) {
-        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
             nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
         }
@@ -3906,8 +3924,10 @@ extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* __restric
     }
     shapeTable->mShapeNodePointer = (J3DShape**)fn_80084478(shapeTable->mShapeNum * sizeof(J3DShape*));
     fn_800CEA1C(&factory, shapeTable->mShapeNum);
-    vtxDescList = 0;
-    for (hierarchy = self->mpModelData->getHierarchy(); hierarchy->mType != 0; hierarchy++) {
+
+    const J3DModelHierarchy* hierarchy = self->mpModelData->getHierarchy();
+    void* vtxDescList = 0;
+    for (; hierarchy->mType != 0; hierarchy++) {
         if (hierarchy->mType == 0x12) {
             shapeTable->mShapeNodePointer[hierarchy->mValue] = fn_800CE4EC(&factory, hierarchy->mValue, flags, vtxDescList);
             vtxDescList = J3DShapeFactory_getVtxDescList(&factory, hierarchy->mValue);
@@ -6011,6 +6031,24 @@ extern "C" void fn_800DC058(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DC164(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
+    u32 i;
+
+    self->mTexGenNum = block->getTexGenNum();
+    for (i = 0; i < 4; i++) {
+        *(u32*)&self->mTexCoord[i] = *(const u32*)block->getTexCoord(i);
+    }
+    for (i = 0; i < 4; i++) {
+        if (block->getTexMtx(i) != NULL && self->mTexMtx[i] != NULL) {
+            memcpy(self->mTexMtx[i], block->getTexMtx(i), sizeof(J3DTexMtx));
+            fn_80040F90(self->mTexMtx[i], sizeof(J3DTexMtx));
+        }
+    }
+    fn_800E49BC(&self->mNBTScale, block->getNBTScale());
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800DC290(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {

@@ -62,6 +62,45 @@ extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
 }
 #pragma cplusplus reset
 
+/* JSURandomInputStream's destructor */
+JSUIosBase* fn_80086DC0(JSUIosBase* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtbl = lbl_80499028;
+        if (self != NULL) {
+            self->vtbl = lbl_8049904C;
+            if (self != NULL) {
+                self->vtbl = lbl_80499018;
+            }
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* JSUPtrLink's constructor */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object) {
+    self->mList = NULL;
+    self->mObject = object;
+    self->mPrev = NULL;
+    self->mNext = NULL;
+    return self;
+}
+
+/* JSUPtrLink's destructor */
+void* fn_80086E44(JSUPtrLink* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (self->mList != NULL) {
+            fn_80087298(self->mList, self);
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80087ABC(void) {
 
 }

@@ -1,3 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkMember_801D46FC {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ void* vtable;
+} UnkMember_801D46FC;
+
+typedef struct UnkHolder_801D46FC {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ UnkMember_801D46FC unk_0x10;
+} UnkHolder_801D46FC;
+
+typedef struct UnkObject_801D46FC {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x004[0x26C];
+    /* 0x270 */ UnkMember_801D46FC unk_0x270;
+    /* 0x298 */ u8 unk_0x298[0x1B0];
+    /* 0x448 */ u8 unk_0x448[0x1C]; // member object destroyed by dtor_80217F80
+    /* 0x464 */ u8 unk_0x464[0x60]; // member object destroyed by dtor_801EB8CC
+    /* 0x4C4 */ u8 unk_0x4C4[0xA4]; // member object destroyed by dtor_801D7730
+    /* 0x568 */ UnkHolder_801D46FC unk_0x568;
+} UnkObject_801D46FC;
+
+extern u8 lbl_8049CC34[]; /* vtable */
+extern u8 lbl_804A4808[]; /* vtable */
+extern u8 lbl_804A4958[]; /* vtable */
+
+void dtor_80084580(void* ptr);
+void* dtor_801D7730(void* self, s16 shouldDelete);
+void* dtor_801EB8CC(void* self, s16 shouldDelete);
+void* dtor_80217F80(void* self, s16 shouldDelete);
+void dtor_801F593C(void* self, s16 shouldDelete);

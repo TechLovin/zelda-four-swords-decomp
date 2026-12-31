@@ -16,3 +16,18 @@ void fn_80221184(UnkActor_80222CC4* self);
 void* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 
+#pragma exceptions on
+void fn_80222CC4(UnkActor_80222CC4* self) {
+    s32 id;
+
+    fn_80221184(self);
+    id = self->unk_0x2B8;
+    if (id >= 0) {
+        UnkTarget_80222CC4* target = fn_801F666C(fn_801F856C(), id);
+        if (target != NULL) {
+            target->unk_0x108 = 0;
+        }
+        self->unk_0x2B8 = -1;
+    }
+}
+#pragma exceptions reset

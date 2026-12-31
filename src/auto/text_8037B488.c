@@ -45,10 +45,13 @@ void fn_8037B4D0(UnkStruct_8037B488* arg0) {
 
 void fn_8037B554(UnkStruct_8037B488* arg0) {
     if (arg0->unk_0x234 <= 0) {
+        s32 offset;
+
         arg0->unk_0x23C++;
         arg0->unk_0x23C &= 3;
         arg0->unk_0x234 = lbl_8053A200[arg0->unk_0x23C];
-        arg0->unk_0x238 = lbl_8053A204[arg0->unk_0x248 / 2 * 4 + arg0->unk_0x23C];
+        offset = arg0->unk_0x248 / 2 * 4;
+        arg0->unk_0x238 = lbl_8053A204[offset + arg0->unk_0x23C];
     }
 }
 

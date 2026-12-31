@@ -32,14 +32,6 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void* dtor_801F593C(void* self, s16 shouldDelete);
 void dtor_80084580(void* ptr);
 
-static inline void deleteEmitter(JPABaseEmitter** emitter) {
-    if (*emitter != NULL) {
-        JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
-        fn_800EC240(manager, *emitter);
-        *emitter = NULL;
-    }
-}
-
 UnkActor_80366D44* fn_80366D44(UnkActor_80366D44* self, s16 shouldDelete) {
     s32 i;
 

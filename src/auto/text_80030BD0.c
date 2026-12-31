@@ -549,6 +549,29 @@ extern "C" JASDisposer* fn_8003143C(JASDisposer* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JASChannel* fn_80031750(s32 oscType, u8 key, u8 velocity, u16 priority, JASChannelCallback callback, void* data) {
+    JASChannel* channel = newChannel(callback, data);
+
+    if (channel == NULL) {
+        return 0;
+    }
+    channel->mPriority = priority;
+    channel->unk_0x108 = oscType;
+    channel->unk_0x0DC = 2;
+    channel->unk_0x0BC = lbl_8053B1FC / fn_8002A1F0();
+    channel->mKey = key - channel->mWaveInfo.mBaseKey;
+    channel->mVelocity = velocity;
+    fn_8002AE34(channel, 0, lbl_8045D1B4);
+    if (!fn_8002AC14(channel)) {
+        return 0;
+    }
+    return channel;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
 
 #pragma cplusplus reset
 

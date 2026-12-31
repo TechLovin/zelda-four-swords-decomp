@@ -43,3 +43,20 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
 }
+
+void fn_802C1DFC(UnkActor* self) {
+    s32 layer = self->mLayer;
+    Vec2f pos;
+    u32 id;
+
+    if (layer >= 8) {
+        fn_801F9484(fn_801F856C(), 'KMRI', layer, &self->mPos, 0, -1, -1);
+    } else {
+        fn_8013CC50(layer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_80540C7C);
+    }
+    pos.x = self->unk_0x230;
+    pos.y = self->unk_0x234;
+    id = self->unk_0x238;
+    fn_802D6C10(fn_802D6A9C(), pos, id);
+    self->unk_0x11C = 0;
+}

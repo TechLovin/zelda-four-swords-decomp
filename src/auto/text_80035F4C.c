@@ -930,6 +930,16 @@ struct TTrackLinkList : public TNodeLinkList {
     void Push_back(JASTrack* element) { Insert(end(), element); }
 };
 
+/* JASTrack with its destructor (out of line: fn_8003626C) and operator delete */
+struct JASTrackObject : public JASTrack {
+    ~JASTrackObject() {
+        for (int i = 1; i < 4; i++) {
+            freeChannelMgr(mChannelMgrs[i]);
+        }
+    }
+    void operator delete(void* ptr) { freeTrack((JASTrack*)ptr); }
+};
+
 /* JSystem's JASTrack::TList */
 struct TTrackList : public TTrackLinkList {
     /* 0xC */ u8 mCallbackRegistered;

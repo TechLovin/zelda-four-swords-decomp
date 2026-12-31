@@ -26,3 +26,18 @@ void fn_8003C30C(SoundTable* self, const void* data) {
         self->root = NULL;
     }
 }
+
+void fn_8003C5CC(SoundTable* self, const void* data) {
+    if (data != NULL) {
+        self->header = data;
+        if (self->header->magic != 'BSTN') {
+            self->header = NULL;
+            return;
+        }
+        self->root = (const u8*)self->header + self->header->rootOffset;
+    } else {
+        self->header = NULL;
+        self->root = NULL;
+    }
+}
+

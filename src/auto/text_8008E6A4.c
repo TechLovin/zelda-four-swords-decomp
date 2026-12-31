@@ -511,7 +511,7 @@ void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName);       /* JU
 
 void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, u8 tlutName); /* JUTTexture::storeTIMG */
 void fn_80092798(JUTTexture* self);              /* JUTTexture::initTexObj() */
-void fn_80092888(JUTTexture* self, u8 tlutName); /* JUTTexture::initTexObj(GXTlut) */
+void fn_80092888(JUTTexture* self, u32 tlutName); /* JUTTexture::initTexObj(GXTlut) */
 /* GXInitTexObj */
 void fn_8005D6E0(void* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
 /* GXInitTexObjLOD */

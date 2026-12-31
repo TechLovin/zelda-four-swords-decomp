@@ -6,3 +6,6 @@
 
 void fn_8005FE94(u32 id); /* GXSetCurrentMtx */
 
+void fn_8030DD68(void) {
+    fn_8005FE94(0x18); /* GX_PNMTX8 */
+}

@@ -756,7 +756,62 @@ public:
 class J2DScreen : public J2DDrawPane {
 public:
     /* 0x98 */ virtual J2DPane* createPane(const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent, JKRArchive* archive);
+
+    /* 0x0DC */ u8 unk_0x0DC[0x102 - 0x0DC];
+    /* 0x102 */ u16 mMaterialNum;
+    /* 0x104 */ J2DMaterial* mMaterials;
 };
+
+/* The J2D animations a screen hands to its materials; names follow JSystem (inferred) */
+class J2DAnmBase {
+public:
+    /* 0x08 */ virtual ~J2DAnmBase();
+    /* 0x0C */ virtual void searchUpdateMaterialID(J2DScreen* screen);
+
+    /* 0x04 */ u8 unk_0x04[0x10 - 0x04];
+}; // size 0x10
+
+class J2DAnmTextureSRTKey : public J2DAnmBase {
+public:
+    u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
+    u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
+
+    /* 0x10 */ u8 unk_0x10[0x14 - 0x10];
+    /* 0x14 */ u16 mTrackNum;
+    /* 0x16 */ u8 unk_0x16[0x34 - 0x16];
+    /* 0x34 */ u16* mUpdateMaterialID;
+};
+
+class J2DAnmTexPattern : public J2DAnmBase {
+public:
+    u16 getUpdateMaterialNum() const { return mUpdateMaterialNum; }
+    u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
+
+    /* 0x10 */ u8 unk_0x10[0x1A - 0x10];
+    /* 0x1A */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
+};
+
+class J2DAnmTevRegKey : public J2DAnmBase {
+public:
+    u16 getCRegUpdateMaterialNum() const { return mCRegUpdateMaterialNum; }
+    u16 getKRegUpdateMaterialNum() const { return mKRegUpdateMaterialNum; }
+    u16 getCRegUpdateMaterialID(u16 index) const { return mCRegUpdateMaterialID[index]; }
+    u16 getKRegUpdateMaterialID(u16 index) const { return mKRegUpdateMaterialID[index]; }
+
+    /* 0x10 */ u16 mCRegUpdateMaterialNum;
+    /* 0x12 */ u16 mKRegUpdateMaterialNum;
+    /* 0x14 */ u8 unk_0x14[0x24 - 0x14];
+    /* 0x24 */ u16* mCRegUpdateMaterialID;
+    /* 0x28 */ u8 unk_0x28[0x38 - 0x28];
+    /* 0x38 */ u16* mKRegUpdateMaterialID;
+};
+
+extern "C" {
+void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm); /* J2DMaterial::setAnimation */
+void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);    /* J2DMaterial::setAnimation */
+void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm);     /* J2DMaterial::setAnimation */
+}
 #pragma cplusplus reset
 
 void* fn_800832A0(const char* name, void* fileLoader); /* JKRFileLoader::getGlbResource */

@@ -107,6 +107,18 @@ void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 
 #pragma cplusplus reset
 
+extern u8 lbl_80499548[];
+void dtor_80084580(void* ptr);
+void* fn_80093768(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499548;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_80093E14(void) {
     return 1;
 }

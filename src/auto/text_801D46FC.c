@@ -51,9 +51,7 @@ static inline void destroyHolder(UnkHolder_801D46FC* holder) {
 UnkObject_801D46FC* fn_801D46FC(UnkObject_801D46FC* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_804A4958;
-        if (&self->unk_0x568 != NULL) {
-            destroyMember(&self->unk_0x568.unk_0x10);
-        }
+        destroyHolder(&self->unk_0x568);
         dtor_801D7730(self->unk_0x4C4, -1);
         dtor_801EB8CC(self->unk_0x464, -1);
         dtor_80217F80(self->unk_0x448, -1);

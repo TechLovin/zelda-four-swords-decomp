@@ -301,10 +301,11 @@ void fn_800E3890(u32 arg0) {
     lbl_8053A9E8 = arg0;
 }
 
-void fn_800E3920(UnkStruct_800E3920* self, u8* arg1) {
-    self->vtable->unk_0x08(self, arg1 + 0x88);
+#pragma cplusplus on
+extern "C" void fn_800E3920(UnkClass_800E3920* self, u8* arg1) {
+    self->unkVirtual_0x08(arg1 + 0x88);
 }
-
+#pragma cplusplus reset
 void fn_800E3968(const J3DShapeDraw* self) {
     fn_8005FC54(self->mpDisplayList, self->mDisplayListSize);
 }

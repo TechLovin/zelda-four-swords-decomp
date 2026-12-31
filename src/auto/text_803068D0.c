@@ -41,7 +41,7 @@ static inline s32 getSpriteCount(const UnkPacket_802F53F4* packet) {
     return lbl_80541618[packet->mSizeType] - 7;
 }
 
-static inline s32 getTile(const UnkSprite* sprite) {
+static inline s32 getTile(UnkSprite* sprite) {
     return (sprite->mTileHigh << 8) | sprite->mTileLow;
 }
 
@@ -59,8 +59,8 @@ void fn_803068D0(UnkPacket_802F53F4* packet) {
         s32 sizeType = packet->mSizeType;
         s32 i;
 
-        for (i = 0; i < lbl_80541618[sizeType] - 7; i++) {
-            sprites[i] = src[i];
+        for (i = 0; i < lbl_80541618[sizeType] - 7; i++, src++) {
+            sprites[i] = *src;
         }
         for (; i < SPRITE_COUNT; i++) {
             setX(&sprites[i], SPRITE_X_HIDDEN);

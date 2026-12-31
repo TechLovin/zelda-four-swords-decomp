@@ -262,6 +262,18 @@ extern "C" s32 fn_80083AD0(JKRHeap* heap, int alignment) {
     return (freeSize - ptrOffset) & ~(alignment - 1);
 }
 
+extern "C" JKRHeap* fn_80083B50(void* ptr) {
+    JKRHeap* root = lbl_8053A8B0;
+
+    if (root == 0) {
+        return 0;
+    }
+    if (root->mStart <= (u8*)ptr && (u8*)ptr < root->mEnd) {
+        return fn_80083BB0(root, ptr);
+    }
+    return fn_80083EA0(root, ptr);
+}
+
 extern "C" JSUHeapTree* fn_80083E20(JSUHeapTree* self) {
     return self->getNextChild();
 }
@@ -320,6 +332,28 @@ extern "C" s32 fn_80084110(JKRHeap* self, void* ptr, u32 size) {
         }
     }
     return 0;
+}
+
+extern "C" void fn_800841B8(void* self, void* begin, void* end) {
+    JKRHeap* heap = (JKRHeap*)self;
+    JSUPtrLink* last = 0;
+    JSUPtrLink* link = heap->mDisposerList.getFirstLink();
+
+    while (link != 0) {
+        JKRDisposer* disposer = (JKRDisposer*)link->mObject;
+
+        if ((u8*)begin <= (u8*)disposer && (u8*)disposer < (u8*)end) {
+            disposer->~JKRDisposer();
+            if (last == 0) {
+                link = heap->mDisposerList.getFirstLink();
+            } else {
+                link = last->mNext;
+            }
+        } else {
+            last = link;
+            link = link->mNext;
+        }
+    }
 }
 
 extern "C" void fn_8008425C(void* self) {

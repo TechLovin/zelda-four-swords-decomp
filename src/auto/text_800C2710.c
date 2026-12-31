@@ -2329,6 +2329,27 @@ extern "C" u8 fn_800CAF38(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+extern "C" J3DGXColor fn_800CB104(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DGXColor defaultColor = (GXColor){0x32, 0x32, 0x32, 0x32};
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mAmbColorIdx[no] != 0xFFFF) {
+        return factory->mpAmbColor[initData->mAmbColorIdx[no]];
+    }
+    return defaultColor;
+}
+
+extern "C" u8 fn_800CB15C(J3DMaterialFactory* factory, s32 idx) {
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];
+
+    if (initData->mTexGenNumIdx != 0xFF) {
+        return factory->mpTexGenNum[initData->mTexGenNumIdx];
+    }
+    return 0;
+}
+
 extern "C" J3DBlend fn_800CBA88(J3DMaterialFactory* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData* initData = &factory->mpMaterialInitData[materialID];

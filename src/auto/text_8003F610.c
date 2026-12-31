@@ -1237,6 +1237,13 @@ extern void fn_80063F80(TRKBuffer* buffer);              // TRKTargetAddStopInfo
 extern s32 fn_80065DC8(const void* bytes, u32 length);   // TRK_WriteUARTN
 extern s32 fn_800613F0(TRKBuffer* buffer, const void* data, s32 length); // TRKAppendBuffer_ui8
 extern TRKBuffer* TRKGetBuffer(s32 bufferId);
+extern s32 TRKDispatchMessage(TRKBuffer* buffer);
+extern void TRKGetInput(void);
+extern s32 TRKTargetInterrupt(TRKEvent* event);
+extern s32 TRKTargetSupportRequest(void);
+extern BOOL TRKGetNextEvent(TRKEvent* event);
+extern void TRKDestructEvent(TRKEvent* event);
+extern volatile u8* gTRKInputPendingPtr[]; // one pointer in .bss; unsized so it isn't addressed as small data
 
 // Debugger's state (field names inferred)
 typedef struct TRKState {

@@ -44,3 +44,26 @@ public:
 extern "C" void* fn_802D6A9C(void);
 extern "C" u8 fn_802D7544(void* self, s32 index);
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80379584(UnkActor* self) {
+    self->unk_0x060 = lbl_80543020;
+    self->unk_0x064 = lbl_80543020;
+    self->unk_0x068 = lbl_8054301C;
+    self->unk_0x06C = lbl_80543024;
+    self->unk_0x240 = 1;
+    self->unk_0x23C = 0;
+    self->unk_0x243 = 0;
+    self->unk_0x242 = 0;
+    self->unk_0x241 = 0;
+    if (!((self->unk_0x090 >> 4) & 1) && fn_802D7544(fn_802D6A9C(), self->unk_0x16C)) {
+        self->unk_0x241 = 3;
+        self->unk_0x060 = lbl_80543020;
+        self->unk_0x064 = lbl_80543020;
+        self->unk_0x068 = lbl_80543014;
+        self->unk_0x06C = lbl_80543024;
+        self->unkVirtual_0x30(0xFF, 1);
+        self->unk_0x23C = 2;
+    }
+}
+#pragma cplusplus reset

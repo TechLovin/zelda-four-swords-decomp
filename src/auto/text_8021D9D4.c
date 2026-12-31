@@ -16,3 +16,10 @@ typedef struct UnkActor {
 extern const f32 lbl_8053FD64; /* 350.0f */
 
 void fn_801CE120(UnkActor* self);
+
+void fn_8021D9D4(UnkActor* self) {
+    fn_801CE120(self);
+    if (self->unk_0x248 == 9 && self->mPosZ > 350.0f) {
+        self->mPosZ = 350.0f;
+    }
+}

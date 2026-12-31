@@ -194,9 +194,9 @@ JASGenericMemPool* fn_8002898C(JASGenericMemPool* self, s16 flag) {
 #pragma cplusplus on
 extern "C" void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count) {
     for (s32 i = 0; i < count; i++) {
-        void* chunk = fn_80084514(size, lbl_8053A2C0, 0);
-        ((JASMemChunk*)chunk)->mNext = self->mFreeList;
-        self->mFreeList = (JASMemChunk*)chunk;
+        JASMemChunk* chunk = (JASMemChunk*)new (lbl_8053A2C0, 0) u8[size];
+        chunk->mNext = self->mFreeList;
+        self->mFreeList = chunk;
     }
     self->mFreeCount += count;
     self->mTotalCount += count;

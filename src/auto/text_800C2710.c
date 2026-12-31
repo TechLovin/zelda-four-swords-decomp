@@ -417,6 +417,10 @@ s32 fn_800C6F5C(void) {
     return 0x10;
 }
 
+s32 fn_800C6FD0(void) {
+    return 9;
+}
+
 s32 fn_800C7034(void) {
     return 0;
 }

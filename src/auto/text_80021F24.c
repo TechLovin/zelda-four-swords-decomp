@@ -165,6 +165,11 @@ struct JAISeq {
 
 extern "C" {
 
+extern u8 lbl_804916C0[]; /* JAISeq's vtable */
+
+void fn_80025574(JAISound* self);            /* JAISound::JAISound */
+JASTrack* fn_80036188(JASTrack* self);       /* JASTrack::JASTrack */
+void* fn_80086E2C(void* self, void* object); /* JSUPtrLink::JSUPtrLink */
 void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, void* audience); /* JAISound::start_JAISound_ */
 void fn_800257D4(JAISound* self);                                                 /* JAISound::die_JAISound_ */
 void fn_8002585C(JAISound* self);

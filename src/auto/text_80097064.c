@@ -2562,6 +2562,30 @@ extern "C" J2DMaterial* fn_800A4220(J2DWindowEx* self) {
 }
 
 #pragma cplusplus on
+extern "C" bool fn_800A4228(J2DWindowEx* self, const ResTIMG* img) {
+    for (u8 i = 0; i < 4; i++) {
+        if (self->mFrameMaterial[i] != NULL && self->mFrameMaterial[i]->mTevBlock != NULL) {
+            for (u32 j = 0; j < 8; j++) {
+                JUTTexture* texture = (JUTTexture*)self->mFrameMaterial[i]->mTevBlock->getTexture(j);
+                if (texture != NULL && texture->mTexInfo == img) {
+                    return true;
+                }
+            }
+        }
+    }
+    if (self->mContentsMaterial != NULL && self->mContentsMaterial->mTevBlock != NULL) {
+        for (u32 i = 0; i < 8; i++) {
+            JUTTexture* texture = (JUTTexture*)self->mContentsMaterial->mTevBlock->getTexture(i);
+            if (texture != NULL && texture->mTexInfo == img) {
+                return true;
+            }
+        }
+    }
+    return fn_80096328(self, img);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800A4340(J2DWindowEx* self, J2DAnmColor* anm) {
     for (u8 i = 0; i < 4; i++) {
         if (fn_800A4580(self, i)) {
@@ -2797,10 +2821,10 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
 void* fn_800A5364(J3DAnmKeyLoader* self, const void* data) {
     const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    u32 blockNum = file->mBlockNum;
-    u32 i = 0;
+    s32 blockNum = file->mBlockNum;
+    u32 i;
 
-    for (; i < blockNum; i++) {
+    for (i = 0; i < (u32)blockNum; i++) {
         switch (block->mType) {
             case 'ANK1':
                 fn_800A55BC(self, (const J3DAnmTransformKeyData*)block);
@@ -2897,9 +2921,10 @@ void fn_800A5E58(J3DAnmKeyLoader* self, const J3DAnmColorFullData* data);
 void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
-void* fn_800A5ACC(J3DAnmKeyLoader* self, JUTDataFileHeader* file) {
+#pragma cplusplus on
+extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     u32 blockNum = file->mBlockNum;
-    JUTDataBlockHeader* block = &file->mFirstBlock;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
 
     for (i = 0; i < blockNum; i++) {
@@ -2920,11 +2945,11 @@ void* fn_800A5ACC(J3DAnmKeyLoader* self, JUTDataFileHeader* file) {
             fn_800A6270(self, (const J3DAnmVtxColorFullData*)block);
             break;
         }
-        block = (JUTDataBlockHeader*)((u8*)block + block->mSize);
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
     return self->mAnm;
 }
-
+#pragma cplusplus reset
 extern u8 lbl_80499AE8[];
 HandlerTable* fn_800A5D40(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

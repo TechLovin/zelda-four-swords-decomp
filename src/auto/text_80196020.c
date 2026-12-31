@@ -414,7 +414,7 @@ void fn_801964AC(UnkActor* self) {
             self->mWork[1] = 0;
         }
         if (lbl_804A2298[self->unk_0x28C][self->mWork[1]] == 0xFF) {
-            if ((self->unk_0x28C >= 0 && self->unk_0x28C <= 1) || self->unk_0x28C == 5 || self->unk_0x28C == 3 ||
+            if (self->unk_0x28C == 5 || self->unk_0x28C == 0 || self->unk_0x28C == 1 || self->unk_0x28C == 3 ||
                 self->unk_0x28C == 10 || self->unk_0x28C == 12) {
                 self->mWork[1] = 0;
             } else if (self->unk_0x28C == 6) {

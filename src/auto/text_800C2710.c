@@ -3485,8 +3485,8 @@ extern "C" void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClus
 
 #pragma cplusplus on
 extern "C" void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data) {
-    anm->base.base.mAttribute = data->mAttribute;
     anm->base.base.mFrameMax = data->mFrameMax;
+    anm->base.base.mAttribute = data->mAttribute;
     anm->base.base.mFrame = 0.0f;
     anm->base.mAnmTableNum[0] = data->mAnmTableNum[0];
     anm->base.mAnmTableNum[1] = data->mAnmTableNum[1];
@@ -3888,6 +3888,24 @@ extern "C" void fn_800D6404(J3DColorBlockLightOff* self) {
     GDWrite_u32(*(u32*)&self->mMatColor[0]);
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
 }
+
+#pragma cplusplus off
+void fn_800BFFEC(u32 texGenNum, const J3DTexCoord* texCoords); /* loadTexGen */
+void fn_800C051C(void* texMtx, u32 idx);                       /* J3DTexMtx::load */
+void fn_800D6B04(J3DTexGenBlockBasic* self) {
+    u8* start;
+    u32 i;
+
+    GDSetCurrOffset(self->unk_0x58);
+    start = GDGetCurrPointer();
+    for (i = 0; i < 8; i++) {
+        if (self->mTexMtx[i] != NULL) {
+            fn_800C051C(self->mTexMtx[i], i);
+        }
+    }
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 

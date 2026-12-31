@@ -1697,7 +1697,7 @@ void fn_800EC904(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     alpha *= 255.0f * (0.5f * ((sin - 1.0f) * shape->mData->mAlphaWaveParam3) + 1.0f);
     ptcl->mPrmColorAlphaAnm = (u8)alpha;
 }
-#pragma gecko_float_typecasts reset
+
 void fn_800ECA1C(JPAExtraShape* self); // JPAExtraShape::init
 
 JPAExtraShape* fn_800EC9E8(JPAExtraShape* self, const JPAExtraShapeData* data) {

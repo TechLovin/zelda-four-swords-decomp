@@ -1354,10 +1354,10 @@ extern "C" void fn_800C305C(J3DModel* self) {
     fn_800DF908(self->getModelData());
     lbl_80536C50.setTexture(self->getModelData()->getTexture());
 
-    for (u16 i = 0; i < self->getModelData()->getJointNum(); i++) {
-        J3DJoint* joint = self->getModelData()->getJointNodePointer(i);
+    for (u16 i = 0; i < self->mModelData->mJointTree.mJointNum; i++) {
+        J3DJoint* joint = self->mModelData->mJointTree.mJointNodePointer[i];
 
-        if (joint->getMesh() != NULL) {
+        if (joint->mMesh != NULL) {
             fn_800C8C10(joint);
         }
     }
@@ -2296,6 +2296,21 @@ extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s
     return shapeDraw;
 }
 
+extern "C" s32 fn_800CEB28(J3DShapeFactory* self, s32 shapeNo, u32 flags) {
+    const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
+    u32 mtxGroupNum = initData.mMtxGroupNum;
+    s32 size = 0x68; /* sizeof(J3DShape) */
+    u32 i;
+
+    size += mtxGroupNum * 4;
+    size += mtxGroupNum * 4;
+    for (i = 0; i < mtxGroupNum; i++) {
+        size += fn_800CEBC4(self, flags, shapeNo, i);
+        size += sizeof(J3DShapeDraw);
+    }
+    return size;
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_800CEBC4(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo);
 extern "C" s32 fn_800CEBB4(J3DShapeFactory* self, u32 count) {
@@ -2470,6 +2485,12 @@ extern "C" void fn_800D0694(const J3DAnmTransformKey* self, u16 idx, J3DTransfor
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
+    GDWriteBPCmd((width - 1) | (height - 1) << 10 | format << 20 | lbl_80539DDC[texMap] << 24);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 

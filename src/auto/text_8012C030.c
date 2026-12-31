@@ -53,13 +53,9 @@ static inline int getEfbHeight(JUTVideo* video) {
 }
 
 #pragma cplusplus on
-struct TVec3f {
-    TVec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-    TVec3f(const TVec3f& other) {
+struct TVec3Base {
+    TVec3Base() {}
+    TVec3Base(const TVec3Base& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other;
         z = other.z;
         *(__vec2x32float__*)this = xy;
@@ -70,6 +66,30 @@ struct TVec3f {
     f32 z;
 };
 
+struct TVec3f : public TVec3Base {
+    TVec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+};
+
 extern "C" u8 fn_8038BD08(s32 arg0, s32 arg1, s32 arg2, TVec3f pos, s32 arg4);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8012C030(UnkStruct_8012B0D8* self) {
+    u8 done = fn_8012A5EC(self);
+
+    if (self->unk_0x23C == lbl_8053CB74 + self->unk_0x3F4 && lbl_8053CB78 == self->unk_0x248 && done == 1) {
+        TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f, lbl_8053CB8C);
+        pos.y += lbl_8053CBB4;
+        fn_8022FE80(0, self->unk_0x4, self->unk_0x198, 1, 0);
+        if (fn_8038BD08(0, lbl_804650C8[self->unk_0x254], self->unk_0x4, pos, 0x22)) {
+            self->unk_0x254++;
+            fn_80118454(fn_8011921C());
+            self->unk_0x230++;
+        }
+    }
+}
+#pragma cplusplus reset

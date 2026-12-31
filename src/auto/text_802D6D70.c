@@ -182,6 +182,13 @@ u8 fn_802D7E5C(void* self, u8 index, s32 bit) {
     return ((1 << bit) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x348[index].unk_0x80) != 0;
 }
 
+const char* fn_802D9C1C(UnkStruct_802D9FBC* arg0) {
+    if (arg0->unk_0x44 >= 0 && arg0->unk_0x44 < 16) {
+        return lbl_804A96D0[arg0->unk_0x44];
+    }
+    return lbl_805410DC;
+}
+
 const char* fn_802D9C4C(UnkStruct_802D9FBC* arg0) {
     if (arg0->unk_0x40 >= 0 && arg0->unk_0x40 < 28) {
         return lbl_804A9660[arg0->unk_0x40];

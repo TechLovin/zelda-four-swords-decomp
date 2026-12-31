@@ -140,21 +140,6 @@ extern f32 lbl_80539D38[]; // __float_nan
 extern void* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern s32 lbl_804A3740[7];
-extern const f32 lbl_8053E9C0; // 0.0f
-extern const f32 lbl_8053E9C4; // 50.0f
-extern const f32 lbl_8053E9C8; // 32.0f
-extern const f64 lbl_8053E9D0; // 0.5
-extern const f64 lbl_8053E9D8; // 3.0
-extern const f64 lbl_8053E9E0; // 0.0
-extern const f32 lbl_8053E9E8; // 64.0f
-extern const f32 lbl_8053E9EC; // 8.0f
-extern const f32 lbl_8053E9F0;
-extern const f32 lbl_8053E9F4;
-extern const f32 lbl_8053E9F8;
-extern const f32 lbl_8053E9FC; // -10.0f
-extern const f32 lbl_8053EA00;
-extern const f32 lbl_8053EA04; // 4.0f
-extern const f32 lbl_8053EA08; // -8.0f
 
 s32 fn_80138A30(void* arg0);
 void fn_801EEC98(UnkActor* self, s32 id, u16* angle, s32* direction, f32* distance, s32* player, s32 arg6, s32 arg7);

@@ -2351,6 +2351,22 @@ extern "C" u16 fn_800B1020(J2DMaterialFactory* factory, s32 idx) {
     return 0xFFFF;
 }
 
+extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevOrderIdx[no] != 0xFFFF) {
+        const J2DTevOrder* info = &factory->mpTevOrderInfo[initData->mTevOrderIdx[no]];
+        order->mTexCoordID = info->mTexCoordID;
+        order->mTexMapID = info->mTexMapID;
+        order->mColorChannelID = info->mColorChannelID;
+    } else {
+        const J2DTevOrder* info = &lbl_8053BAF8;
+        order->mTexCoordID = info->mTexCoordID;
+        order->mTexMapID = info->mTexMapID;
+        order->mColorChannelID = info->mColorChannelID;
+    }
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 

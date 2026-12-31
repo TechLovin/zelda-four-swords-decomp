@@ -1222,6 +1222,15 @@ void fn_800CF734(void* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorF
 void fn_800CF998(void* self, J3DAnmClusterFull* anm, const J3DAnmClusterFullData* __restrict data);
 void fn_800CFA2C(void* self, J3DAnmVtxColorFull* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 extern u8 lbl_8049AE24[]; /* J3DAnmFullLoader's vtable */
+
+/* How a shape loads its matrices; only the vtable is known so far */
+typedef struct J3DShapeMtx {
+    /* 0x00 */ void* vtable;
+} J3DShapeMtx;
+
+extern u8 lbl_8049BD4C[]; /* vtable of a class derived from J3DShapeMtx */
+extern u8 lbl_8049BD74[]; /* J3DShapeMtx's vtable */
+
 void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);
 

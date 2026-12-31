@@ -41,6 +41,12 @@ void* fn_8002F34C(JASBNKHeader* header, JKRHeap* heap);
 void* fn_8002FB90(JASBNKHeader* header, JKRHeap* heap);
 s32 fn_80083A3C(JKRHeap* heap);
 
+static inline JASWaveInfo* JASWaveInfo_ct(JASWaveInfo* self) {
+    self->mBaseKey = 60;
+    self->unk_0x24 = lbl_80539BD8;
+    return self;
+}
+
 JASWaveHandle* fn_8002F1A4(JASWaveHandle* self) {
     self->vtable = lbl_804919E4;
     self->vtable = lbl_804919D0;

@@ -935,7 +935,8 @@ static inline const s32* JPABaseShape_getTevColorArg(const JPABaseShape* self) {
 }
 
 static inline const s32* JPABaseShape_getTevAlphaArg(const JPABaseShape* self) {
-    return lbl_8049C044[(self->mData->mFlags >> 18) & 1];
+    u32 idx = JPABaseShape_getTevAlphaArgIdx(self);
+    return lbl_8049C044[idx];
 }
 
 void fn_8005E8DC(s32 tevStage);                                    // GXSetTevDirect

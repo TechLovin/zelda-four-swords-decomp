@@ -371,9 +371,11 @@ static inline void J3DFifoWriteXFCmdHdr(u16 addr, u8 len) {
     GXWGFifo.u16 = addr;
 }
 
-static inline void J3DFifoWriteF32(f32 value) {
+#pragma cplusplus on
+static inline void J3DFifoWriteF32(const f32& value) {
     GXWGFifo.u32 = *(u32*)&value;
 }
+#pragma cplusplus reset
 
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
@@ -3412,43 +3414,35 @@ extern "C" void fn_800D3254(f32 (*mtx)[3], u32 id) {
 }
 
 extern "C" void fn_800D32C0(f32 (*mtx)[4], u32 id) {
-    f32 tx = 0.0f;
-    f32 ty = 0.0f;
-    f32 tz = 0.0f;
-
     J3DFifoWriteXFCmdHdr(id * 4, 12);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];
     GXWGFifo.u32 = *(u32*)&mtx[0][1];
     GXWGFifo.u32 = *(u32*)&mtx[0][2];
-    GXWGFifo.u32 = *(u32*)&tx;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[1][0];
     GXWGFifo.u32 = *(u32*)&mtx[1][1];
     GXWGFifo.u32 = *(u32*)&mtx[1][2];
-    GXWGFifo.u32 = *(u32*)&ty;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[2][0];
     GXWGFifo.u32 = *(u32*)&mtx[2][1];
     GXWGFifo.u32 = *(u32*)&mtx[2][2];
-    GXWGFifo.u32 = *(u32*)&tz;
+    J3DFifoWriteF32(0.0f);
 }
 
 extern "C" void fn_800D3358(f32 (*mtx)[3], u32 id) {
-    f32 tx = 0.0f;
-    f32 ty = 0.0f;
-    f32 tz = 0.0f;
-
     J3DFifoWriteXFCmdHdr(id * 4, 12);
     GXWGFifo.u32 = *(u32*)&mtx[0][0];
     GXWGFifo.u32 = *(u32*)&mtx[0][1];
     GXWGFifo.u32 = *(u32*)&mtx[0][2];
-    GXWGFifo.u32 = *(u32*)&tx;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[1][0];
     GXWGFifo.u32 = *(u32*)&mtx[1][1];
     GXWGFifo.u32 = *(u32*)&mtx[1][2];
-    GXWGFifo.u32 = *(u32*)&ty;
+    J3DFifoWriteF32(0.0f);
     GXWGFifo.u32 = *(u32*)&mtx[2][0];
     GXWGFifo.u32 = *(u32*)&mtx[2][1];
     GXWGFifo.u32 = *(u32*)&mtx[2][2];
-    GXWGFifo.u32 = *(u32*)&tz;
+    J3DFifoWriteF32(0.0f);
 }
 
 #pragma cplusplus reset

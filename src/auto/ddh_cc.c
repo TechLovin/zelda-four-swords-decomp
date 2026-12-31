@@ -391,6 +391,11 @@ s32 ddh_cc_peek(void) {
     return poll;
 }
 
+s32 ddh_cc_post_stop(void) {
+    fn_80070600();
+    return 0;
+}
+
 s32 ddh_cc_pre_continue(void) {
     fn_80070604();
     return 0;

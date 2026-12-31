@@ -97,8 +97,7 @@ struct TTrackLinkList : public TNodeLinkList {
     static TLinkListNode* Element_toNode(JASTrack* element) { return &element->mNode; }
 
     iterator end() {
-        TNodeLinkList::iterator iter = TNodeLinkList::end();
-        return iterator(iter);
+        return iterator(TNodeLinkList::end());
     }
 
     iterator Insert(iterator pos, JASTrack* element) {

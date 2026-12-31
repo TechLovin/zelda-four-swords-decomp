@@ -25,3 +25,10 @@ void fn_8003B2CC(void);
 void fn_8009711C(s32* arg0); /* sets it to -1 */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 
+UnkStruct_80203924* fn_80203924(UnkStruct_80203924* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804A0440;
+    fn_80066FFC(self->unk_0x2B8, fn_8003B2CC, NULL, sizeof(Vec3f), 4);
+    fn_80066FFC(self->unk_0x2F4, fn_8009711C, NULL, sizeof(s32), 3);
+    return self;
+}

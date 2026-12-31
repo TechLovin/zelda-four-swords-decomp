@@ -942,6 +942,7 @@ extern OSResetFunctionInfo lbl_80496AF0; // ResetFunctionInfo (CARDBios.c)
 extern void fn_80051D40(void);           // DSPInit
 extern void fn_800531DC(DVDDiskID* id);  // __CARDSetDiskID
 
+#define CARD_RESULT_WRONGDEVICE -2
 #define CARD_RESULT_NOPERM -10
 #define CARD_RESULT_CANCELED -14
 #define CARD_RESULT_FATAL_ERROR -128
@@ -8333,6 +8334,53 @@ s32 fn_80058478(s32 chan, s32 fileNo, CARDStat* stat) {
     }
     return fn_800532CC(card, result);
 }
+
+#pragma dont_inline on
+s32 fn_8005858C(s32 chan, s32 fileNo, CARDStat* stat, CARDCallback callback) {
+    CARDControl* card;
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 result;
+
+    if (fileNo < 0 || CARD_MAX_FILE <= fileNo ||
+        (stat->iconAddr != 0xFFFFFFFF && CARD_SEG_SIZE <= stat->iconAddr) ||
+        (stat->commentAddr != 0xFFFFFFFF &&
+         CARD_SYSTEM_BLOCK_SIZE - CARD_COMMENT_SIZE < stat->commentAddr % CARD_SYSTEM_BLOCK_SIZE)) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    dir = fn_80054DB0(card);
+    ent = &dir[fileNo];
+    result = fn_80057360(card, ent);
+    if (result < 0) {
+        return fn_800532CC(card, result);
+    }
+
+    ent->bannerFormat = stat->bannerFormat;
+    ent->iconAddr = stat->iconAddr;
+    ent->iconFormat = stat->iconFormat;
+    ent->iconSpeed = stat->iconSpeed;
+    ent->commentAddr = stat->commentAddr;
+    fn_80058280(ent, stat);
+
+    if (ent->iconAddr == 0xFFFFFFFF) {
+        ent->iconSpeed = (ent->iconSpeed & ~CARD_STAT_SPEED_MASK) | CARD_STAT_SPEED_FAST;
+    }
+
+    ent->time = (u32)(OSGetTime() / OS_TIMER_CLOCK);
+    result = fn_80054F50(chan, callback);
+    if (result < 0) {
+        fn_800532CC(card, result);
+    }
+    return result;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
@@ -8493,6 +8541,43 @@ void GXSetCPUFifo(GXFifoObj* fifo) {
         GX_GET_PI_REG(5) = reg;
     }
     fn_8003F648();
+    OSRestoreInterrupts(enabled);
+}
+
+void GXSetGPFifo(GXFifoObj* fifo) {
+    BOOL enabled = OSDisableInterrupts();
+
+    fn_8005A248();
+    fn_8005A2A0(0, 0);
+    lbl_8053A6CC = fifo;
+
+    GX_SET_CP_REG(16, (u32)fifo->base);
+    GX_SET_CP_REG(18, (u32)fifo->top);
+    GX_SET_CP_REG(24, fifo->count);
+    GX_SET_CP_REG(26, (u32)fifo->wrPtr);
+    GX_SET_CP_REG(28, (u32)fifo->rdPtr);
+    GX_SET_CP_REG(20, fifo->hiWatermark);
+    GX_SET_CP_REG(22, fifo->loWatermark);
+    GX_SET_CP_REG(17, ((u32)fifo->base & 0x3FFFFFFF) >> 16);
+    GX_SET_CP_REG(19, ((u32)fifo->top & 0x3FFFFFFF) >> 16);
+    GX_SET_CP_REG(25, fifo->count >> 16);
+    GX_SET_CP_REG(27, ((u32)fifo->wrPtr & 0x3FFFFFFF) >> 16);
+    GX_SET_CP_REG(29, ((u32)fifo->rdPtr & 0x3FFFFFFF) >> 16);
+    GX_SET_CP_REG(21, fifo->hiWatermark >> 16);
+    GX_SET_CP_REG(23, fifo->loWatermark >> 16);
+    fn_8003F648();
+
+    if (lbl_8053A6C8 == lbl_8053A6CC) {
+        lbl_8053A6D4 = TRUE;
+        fn_8005A2A0(1, 0);
+        fn_8005A26C(1);
+    } else {
+        lbl_8053A6D4 = FALSE;
+        fn_8005A2A0(0, 0);
+        fn_8005A26C(0);
+    }
+    fn_8005A2D0(1, 1);
+    fn_8005A224();
     OSRestoreInterrupts(enabled);
 }
 
@@ -9772,6 +9857,66 @@ void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel
     SET_REG_FIELD(reg, 1, 20, addPrev);
     SET_REG_FIELD(reg, 8, 24, tevStage + 0x10);
     GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp) {
+    s32 mtx[6];
+    u32 reg;
+    u32 id;
+
+    switch (mtxID) {
+        case 1: // GX_ITM_0
+        case 2:
+        case 3:
+            id = mtxID - 1;
+            break;
+        case 5: // GX_ITM_S0
+        case 6:
+        case 7:
+            id = mtxID - 5;
+            break;
+        case 9: // GX_ITM_T0
+        case 10:
+        case 11:
+            id = mtxID - 9;
+            break;
+        case 4:
+        case 8:
+        default:
+            id = 0;
+            break;
+    }
+
+    scaleExp += 17;
+
+    mtx[0] = 1024.0f * offset[0][0];
+    mtx[1] = 1024.0f * offset[1][0];
+    reg = 0;
+    SET_REG_FIELD(reg, 11, 0, mtx[0]);
+    SET_REG_FIELD(reg, 11, 11, mtx[1]);
+    SET_REG_FIELD(reg, 2, 22, scaleExp & 3);
+    SET_REG_FIELD(reg, 8, 24, id * 3 + 6);
+    GX_WRITE_BP_REG(reg);
+
+    mtx[2] = 1024.0f * offset[0][1];
+    mtx[3] = 1024.0f * offset[1][1];
+    reg = 0;
+    SET_REG_FIELD(reg, 11, 0, mtx[2]);
+    SET_REG_FIELD(reg, 11, 11, mtx[3]);
+    SET_REG_FIELD(reg, 2, 22, (scaleExp >> 2) & 3);
+    SET_REG_FIELD(reg, 8, 24, id * 3 + 7);
+    GX_WRITE_BP_REG(reg);
+
+    mtx[4] = 1024.0f * offset[0][2];
+    mtx[5] = 1024.0f * offset[1][2];
+    reg = 0;
+    SET_REG_FIELD(reg, 11, 0, mtx[4]);
+    SET_REG_FIELD(reg, 11, 11, mtx[5]);
+    SET_REG_FIELD(reg, 2, 22, (scaleExp >> 4) & 3);
+    SET_REG_FIELD(reg, 8, 24, id * 3 + 8);
+    GX_WRITE_BP_REG(reg);
+
     __GXData->bpSent = 0;
 }
 
@@ -11807,6 +11952,50 @@ void TRKPostInterruptEvent(void) {
 
     fn_80060CA4(&event, eventType);
     fn_80060CBC(&event);
+}
+
+s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {
+    s32 error;
+    u32 count;
+    u32* data;
+    TRKExceptionStatus savedStatus;
+
+    if (lastRegister > 0x60) {
+        return DS_InvalidRegister;
+    }
+
+    savedStatus = gTRKExceptionStatus_804979FC;
+    gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
+
+    *length = 0;
+
+    if (firstRegister <= lastRegister) {
+        data = &gTRKCPUState.sr[firstRegister];
+        count = lastRegister - firstRegister + 1;
+        *length += count * sizeof(u32);
+
+        if (read) {
+            error = fn_800612F4(buffer, data, count);
+        } else {
+            if (data <= &gTRKCPUState.tbu && data + count - 1 >= &gTRKCPUState.tbl) {
+                gTRKRestoreFlags.tbr = 1;
+            }
+
+            if (data <= &gTRKCPUState.dec && data + count - 1 >= &gTRKCPUState.dec) {
+                gTRKRestoreFlags.dec = 1;
+            }
+
+            error = fn_80061084(buffer, data, count);
+        }
+    }
+
+    if (gTRKExceptionStatus_804979FC.exceptionDetected) {
+        *length = 0;
+        error = DS_CWDSException;
+    }
+
+    gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
 }
 
 s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {

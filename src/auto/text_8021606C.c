@@ -24,3 +24,25 @@ typedef struct UnkStruct_8021606C {
 } UnkStruct_8021606C;
 
 u8 fn_801ED7B0(UnkStatus* status);
+
+static inline s32 getCount(UnkStruct_8021606C* self) {
+    return self->count;
+}
+
+static inline UnkEntry_8021606C* getEntry(UnkStruct_8021606C* self, s32 index) {
+    return &self->entries[index];
+}
+
+BOOL fn_8021606C(const UnkStruct_8021606C* __restrict self) {
+    s32 count = self->count;
+    BOOL result = FALSE;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (self->entries[i].unk_0x4 < 0 && fn_801ED7B0((UnkStatus*)&self->entries[i].status)) {
+            result = TRUE;
+            break;
+        }
+    }
+    return result;
+}

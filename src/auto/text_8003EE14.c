@@ -121,4 +121,13 @@ void fn_8003EF58(JAUSoundObject* self) {
     }
     self->unk_0x0C = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8003F00C(JAUSoundObject* self) {
+    if (self->unk_0x0C) {
+        fn_80026100(self, self->mPosition);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset

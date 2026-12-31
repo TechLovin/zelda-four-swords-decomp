@@ -4238,6 +4238,27 @@ BOOL fn_8004853C(DVDFileInfo* fileInfo) {
     return TRUE;
 }
 
+u32 fn_80048560(u32 entry, char* path, u32 maxlen) {
+    char* name;
+    u32 loc;
+
+    if (entry == 0) {
+        return 0;
+    }
+
+    name = FstStringStart_8053A4F0 + (FstStart_8053A4EC[entry].isDirAndStringOff & 0x00FFFFFF);
+    loc = fn_80048560(FstStart_8053A4EC[entry].parentOrPosition, path, maxlen);
+
+    if (loc == maxlen) {
+        return loc;
+    }
+
+    *(path + loc++) = '/';
+    loc += myStrncpy(path + loc, name, maxlen - loc);
+
+    return loc;
+}
+
 BOOL fn_800486C0(char* path, u32 maxlen) {
     return DVDConvertEntrynumToPath(lbl_8053A4F8, path, maxlen);
 }
@@ -10667,7 +10688,7 @@ s32 fn_80062DEC(u32 handle, u32* position, u8 origin, s32* ioResult) {
 
 // TRKGetBuffer is in another original file: keep the call
 #pragma dont_inline on
-s32 fn_80062EFC(u32 handle, u32* ioResult) {
+s32 fn_80062EFC(u32 handle, s32* ioResult) {
     CommandFileRequest request;
     s32 error;
     s32 replyBufferId;
@@ -10811,6 +10832,85 @@ s32 fn_80063100(TRKBuffer* buffer, s32* replyBufferId, u32 timeout, s32 retries,
     }
     return error;
 }
+
+#pragma dont_inline on
+s32 fn_800632E0(u32 handle, u8* data, u32* count, u32* ioResult, BOOL needReply, BOOL read) {
+    CommandAccessFileRequest request;
+    u32 length;
+    u32 position;
+    BOOL done;
+    TRKBuffer* replyBuffer;
+    s32 error;
+    u8 replyIOResult;
+    u32 replyLength;
+    s32 replyBufferId;
+    s32 bufferId;
+    TRKBuffer* buffer;
+
+    if (data == NULL || *count == 0) {
+        return DS_ParameterError;
+    }
+
+    done = FALSE;
+    *ioResult = 0;
+    position = 0;
+    error = 0;
+
+    while (!done && position < *count && error == 0 && *ioResult == 0) {
+        memset(&request, 0, sizeof(CommandAccessFileRequest));
+
+        length = *count - position > TRK_FILE_CHUNK_SIZE ? TRK_FILE_CHUNK_SIZE : *count - position;
+
+        request.commandID = read ? DSMSG_ReadFile : DSMSG_WriteFile;
+        request.length = read ? sizeof(CommandAccessFileRequest) : length + sizeof(CommandAccessFileRequest);
+        request.handle = handle;
+        request.dataLength = length;
+
+        fn_80061784(&bufferId, &buffer);
+        error = fn_800613F0(buffer, &request, sizeof(CommandAccessFileRequest));
+        if (!read && error == 0) {
+            error = fn_800613F0(buffer, data + position, length);
+        }
+
+        if (error == 0) {
+            if (needReply) {
+                error = fn_80063100(buffer, &replyBufferId, read ? 5 : 5, 3, !(read && handle == 0));
+                if (error == 0) {
+                    replyBuffer = TRKGetBuffer(replyBufferId);
+                }
+
+                replyIOResult = ((FileRequestReply*)replyBuffer->data)->ioResult;
+                replyLength = ((FileRequestReply*)replyBuffer->data)->dataLength;
+
+                if (read && error == 0 && replyLength <= length) {
+                    fn_80061684(replyBuffer, 0x40);
+                    error = fn_80061174(replyBuffer, data + position, replyLength);
+                    if (error == DSERR_MessageBufferReadError) {
+                        error = 0;
+                    }
+                }
+
+                if (replyLength != length) {
+                    length = replyLength;
+                    done = TRUE;
+                }
+
+                *ioResult = replyIOResult;
+                fn_800616F4(replyBufferId);
+            } else {
+                error = fn_80061040(buffer);
+            }
+        }
+
+        fn_800616F4(bufferId);
+        position += length;
+    }
+
+    *count = position;
+    return error;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset

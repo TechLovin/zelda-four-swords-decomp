@@ -14,6 +14,7 @@ typedef struct UnkPlayerManager {
     /* 0x70 */ u8 unk_0x70;
     /* 0x71 */ u8 unk_0x71;
     /* 0x72 */ u8 unk_0x72;
+    /* 0x73 */ u8 unk_0x73;
 } UnkPlayerManager;
 
 extern UnkPlayerManager* lbl_8053AC90;

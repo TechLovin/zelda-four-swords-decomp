@@ -229,6 +229,60 @@ public:
     /* 0xD4 */ f32 mTranslateX;
     /* 0xD8 */ f32 mTranslateY;
 };
+
+/* JGeometry::TVec2<f32> */
+struct TVec2 {
+    TVec2() {}
+    TVec2(f32 x_, f32 y_) { set(x_, y_); }
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+};
+
+/* JGeometry::TBox2<f32> */
+struct TBox2 {
+    TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
+        i.set(x0, y0);
+        f.set(x1, y1);
+    }
+    TBox2(const TVec2& pos, f32 x1, f32 y1) {
+        i = pos;
+        f.set(x1, y1);
+    }
+
+    /* 0x00 */ TVec2 i;
+    /* 0x08 */ TVec2 f;
+};
+
+/* The panes that are drawn into a box; draw is the only slot known. */
+class J2DDrawPane : public J2DPane {
+public:
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x94 */ virtual void draw(const TBox2& box);
+};
 #pragma cplusplus reset
 
 extern void* lbl_80499888[]; /* J2DTextBox vtable */

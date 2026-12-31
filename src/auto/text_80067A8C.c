@@ -2239,6 +2239,80 @@ void fn_800710DC(void) {
     }
 }
 
+#pragma dont_inline on
+void SetExiInterruptMask(s32 chan, EXIControl* exi) {
+    EXIControl* exi2 = &Ecb_804B97D8[2];
+
+    switch (chan) {
+        case 0:
+            if ((exi->exiCallback == 0 && exi2->exiCallback == 0) || (exi->state & EXI_STATE_LOCKED)) {
+                __OSMaskInterrupts(0x410000);
+            } else {
+                __OSUnmaskInterrupts(0x410000);
+            }
+            break;
+        case 1:
+            if (exi->exiCallback == 0 || (exi->state & EXI_STATE_LOCKED)) {
+                __OSMaskInterrupts(0x80000);
+            } else {
+                __OSUnmaskInterrupts(0x80000);
+            }
+            break;
+        case 2:
+            if (fn_800426A0(25) == 0 || (exi->state & EXI_STATE_LOCKED)) {
+                __OSMaskInterrupts(0x40);
+            } else {
+                __OSUnmaskInterrupts(0x40);
+            }
+            break;
+    }
+}
+
+/* EXIImmEx */
+BOOL fn_80071F64(s32 chan, void* buf, s32 len, u32 type) {
+    s32 xLen;
+
+    while (len) {
+        xLen = (len < 4) ? len : 4;
+        if (!EXIImm(chan, buf, xLen, type, NULL)) {
+            return FALSE;
+        }
+        if (!EXISync(chan)) {
+            return FALSE;
+        }
+        buf = (u8*)buf + xLen;
+        len -= xLen;
+    }
+    return TRUE;
+}
+
+BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    if ((exi->state & EXI_STATE_BUSY) || !(exi->state & EXI_STATE_SELECTED)) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->tcCallback = callback;
+    if (exi->tcCallback) {
+        EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
+        __OSUnmaskInterrupts(0x200000u >> (3 * chan));
+    }
+
+    exi->state |= EXI_STATE_DMA;
+
+    __EXIRegs[chan * 5 + 1] = (u32)buf & 0x3FFFFE0;
+    __EXIRegs[chan * 5 + 2] = len;
+    __EXIRegs[chan * 5 + 3] = (type << 2) | 3;
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+#pragma dont_inline reset
+
 BOOL __EXIProbe(s32 chan);
 u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {
     volatile u32* reg = &__EXIRegs[chan * 5];

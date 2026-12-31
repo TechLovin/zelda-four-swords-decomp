@@ -75,8 +75,33 @@ typedef struct UnkDrawParams {
     /* 0x30 */ s32 unk_0x30;
     /* 0x34 */ s32 unk_0x34;
     /* 0x38 */ s32 unk_0x38;
+
+    UnkDrawParams() {
+        mPaletteMap.unk_0x10 = -1;
+        mPaletteMap.unk_0x14 = 0;
+        unk_0x18 = 0;
+        unk_0x1C = 0;
+        unk_0x1D = 0;
+        unk_0x1E = 0;
+        unk_0x1F = 1;
+        unk_0x20 = 1;
+        unk_0x21 = 0;
+        unk_0x22 = 0;
+        unk_0x23 = 0;
+        unk_0x24 = 0;
+        unk_0x25 = 0;
+        unk_0x26 = 1;
+        unk_0x28 = 3;
+        unk_0x2C = 1;
+        unk_0x2D = 0;
+        unk_0x2E = 0;
+        unk_0x30 = -1;
+        unk_0x34 = 0;
+        unk_0x38 = 2;
+    }
 } UnkDrawParams;
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_8046CA80[]; /* "enemy_both2_sob.bin" */
 extern const f32 lbl_805409D8; /* 1.0f */
@@ -85,6 +110,8 @@ extern const f32 lbl_805409E8; /* 30.0f */
 void fn_80158B5C(void* arg0, s32 arg1, Vec3f* arg2, GXColor arg3, f32 arg4);
 void fn_801F06F0(UnkActor_802B2728* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+void fn_802B2728(UnkActor_802B2728* self);
+}
 
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);

@@ -36,3 +36,76 @@ static inline u8 UnkPlayer_isState33Or34(UnkPlayer* player) {
     }
     return FALSE;
 }
+
+/* same as fn_80270DDC */
+static inline void UnkPlayer_addUnkBFC(UnkPlayer* player, s32 amount, u8 arg2) {
+    s32 old;
+
+    if (player->unk_0xD35 != 0) {
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x7F == 0 && (lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4))) {
+        if (player->unk_0xBFC <= 0 || UnkPlayer_isState33Or34(player)) {
+            return;
+        }
+    }
+    /* hangs if the value can't be changed */
+    old = player->unk_0xBFC;
+    player->unk_0xBFC = old + 1;
+    if (player->unk_0xBFC == old) {
+        while (TRUE) {
+        }
+    }
+    player->unk_0xBFC = old;
+    if (fn_80240808(player)) {
+        player->unk_0xBFC = fn_802376D8(fn_80240644(player));
+    } else {
+        player->unk_0xBFC += amount;
+    }
+    if (player->unk_0xBFC > player->unk_0xBF8) {
+        player->unk_0xBFC = player->unk_0xBF8;
+    }
+    player->unk_0xD35 = arg2;
+}
+
+void fn_80270F00(UnkPlayer* player, s32 arg1) {
+    s32 amount;
+    s32 old;
+
+    player->unk_0xBF8 += arg1;
+    if (player->unk_0xBF8 > 0x20) {
+        player->unk_0xBF8 = 0x20;
+    }
+    amount = player->unk_0xBF8;
+    if (player->unk_0xD35 != 0) {
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x7F == 0 && (lbl_8053AAF8->unk_0x82 & (u8)(1 << player->unk_0x4))) {
+        u8 isState;
+
+        if (player->unk_0xBFC <= 0) {
+            return;
+        }
+        isState = UnkPlayer_isState33Or34(player);
+        if (isState) {
+            return;
+        }
+    }
+    /* hangs if the value can't be changed */
+    old = player->unk_0xBFC;
+    player->unk_0xBFC = old + 1;
+    if (player->unk_0xBFC == old) {
+        while (TRUE) {
+        }
+    }
+    player->unk_0xBFC = old;
+    if (fn_80240808(player)) {
+        player->unk_0xBFC = fn_802376D8(fn_80240644(player));
+    } else {
+        player->unk_0xBFC += amount;
+    }
+    if (player->unk_0xBFC > player->unk_0xBF8) {
+        player->unk_0xBFC = player->unk_0xBF8;
+    }
+    player->unk_0xD35 = 0;
+}

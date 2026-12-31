@@ -42,7 +42,7 @@ inline u8 fn_8023F264(s32 index) {
 }
 
 // does the player have a leader
-extern inline u8 fn_8022F514(s32 index) {
+inline u8 fn_8022F514(s32 index) {
     if (lbl_8053AC90 == NULL) {
         return 0;
     }

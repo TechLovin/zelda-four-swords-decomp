@@ -52,3 +52,31 @@ static inline u8 isLayerUnk131DF(s32 layer) {
     return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
 }
 
+void fn_80293E8C(UnkPlayer* player) {
+    player->unk_0x124D = 1;
+    player->mPos.z = lbl_805405B4;
+    player->unk_0x458 = 0;
+    fn_8024F0E8(player, 0x10003);
+    fn_8024F0E8(player, 0x2002D);
+
+    if (player->mLayer > 8 && player->unk_0xCE4 > 8 && isLayerUnk131DF(player->mLayer) &&
+        isLayerUnk131DF(player->unk_0xCE4) && player->unk_0xCE4 != player->mLayer) {
+        player->mTimer = 58;
+    }
+
+    player->unk_0x2F4.x = player->mPos.x;
+    player->unk_0x2F4.y = player->mPos.y;
+    player->unk_0x2F4.z = player->mPos.z;
+    player->unk_0x2F4.z += lbl_805405A8;
+
+    if (player->mState == 0x24 && player->mLayer >= 8 && player->unk_0xCE4 < 8) {
+        fn_8024EFA0(player, 0);
+    }
+
+    if (fn_802486A0(player) != 4) {
+        if (fn_802486A0(player) != 5) {
+            fn_80248004(player, 5, 1);
+        }
+        fn_8024BAEC(player);
+    }
+}

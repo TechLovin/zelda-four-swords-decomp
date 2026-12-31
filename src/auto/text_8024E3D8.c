@@ -33,3 +33,11 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80540030;
 }
+
+void fn_8024E3D8(UnkPlayer* player) {
+    if (player->unk_0x3B4 < 8) {
+        fn_8024E694(player, (s32)(lbl_8054007C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 20, 0);
+    } else {
+        fn_8024E694(player, 20, 0);
+    }
+}

@@ -174,6 +174,14 @@ void* fn_80084370(u32 size);                         /* operator new */
 void fn_8004C228(void);                              /* VIWaitForRetrace */
 void fn_8004C6F0(const GXRenderModeObj* mode);       /* VIConfigure */
 void fn_8004CF18(void);                              /* VIFlush */
+void fn_8004D048(void* fb);                          /* VISetNextFrameBuffer */
+u32 fn_8004D140(void);                               /* VIGetRetraceCount */
+VIRetraceCallback fn_8004BA50(VIRetraceCallback callback); /* VISetPreRetraceCallback */
+VIRetraceCallback fn_8004BA94(VIRetraceCallback callback); /* VISetPostRetraceCallback */
+BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
+void fn_8005BD44(void);                              /* GXSetDrawDone */
+extern s8 lbl_8053A98C;                              /* sDrawWaiting */
+extern u8 lbl_80499510[];                            /* JUTVideo vtable */
 u16 fn_8005C7E0(u16 efbHeight, f32 yScale);          /* GXGetNumXfbLines */
 f32 fn_8005C870(u16 efbHeight, u16 xfbHeight);       /* GXGetYScaleFactor */
 void fn_80093198(JUTXfb* self, u16 width, u16 height, void* heap, s32 bufferNum); /* JUTXfb::initiate */

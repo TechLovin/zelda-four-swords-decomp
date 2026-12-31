@@ -63,3 +63,17 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_8030C4A0(UnkView_8030C4A0* self, const Vec2f* pos, u8 useScissor, Vec3f* out) {
+    UnkRect_8030C4A0* rect = &self->unk_0x164;
+
+    if (useScissor) {
+        UnkScissor_8030C4A0* scissor = &self->unk_0x144;
+
+        Vec3f_set(out, rect->left + (pos->x - scissor->left) * (rect->right - rect->left) / (scissor->right - scissor->left),
+                  rect->top + (pos->y - scissor->top) * (rect->bottom - rect->top) / (scissor->bottom - scissor->top), 0.0f);
+    } else {
+        Vec3f_set(out, rect->left + pos->x * (rect->right - rect->left) / getFbWidth(lbl_8053A980),
+                  rect->top + pos->y * (rect->bottom - rect->top) / getEfbHeight(lbl_8053A980), 0.0f);
+    }
+}

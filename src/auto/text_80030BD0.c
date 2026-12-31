@@ -275,6 +275,63 @@ static inline JASChannel* newChannel(JASChannelCallback callback, void* data) {
 }
 #pragma cplusplus reset
 
+extern const f32 lbl_8053B1F0; /* 1.0f */
+extern const f32 lbl_8053B1F4; /* 0.0f */
+extern const f32 lbl_8053B1F8; /* 0.5f */
+
+#pragma cplusplus on
+class JASInstParam {
+public:
+    JASInstParam() {
+        mVolume = lbl_8053B1F0;
+        mPitch = lbl_8053B1F0;
+        unk_0x04 = lbl_8053B1F4;
+        mPan = lbl_8053B1F8;
+        unk_0x10 = lbl_8053B1F4;
+        unk_0x14 = 0;
+        mWaveId = 0;
+        mOscData = 0;
+        mOscCount = 0;
+        mIsPercussion = false;
+        mDirectRelease = 0;
+    }
+
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ u32 mWaveId;
+    /* 0x1C */ const void** mOscData;
+    /* 0x20 */ u32 mOscCount;
+    /* 0x24 */ bool mIsPercussion;
+    /* 0x26 */ u16 mDirectRelease;
+}; // size 0x28
+
+/* These only declare the virtual functions, to call them. */
+class JASWaveHandleVirtual {
+public:
+    /* 0x08 */ virtual ~JASWaveHandleVirtual();
+    /* 0x0C */ virtual const JASWaveInfo* getWaveInfo() const;
+    /* 0x10 */ virtual u32 getWavePtr() const;
+};
+
+class JASWaveBankVirtual {
+public:
+    /* 0x08 */ virtual ~JASWaveBankVirtual();
+    /* 0x0C */ virtual JASWaveHandleVirtual* getWaveHandle(u32 index) const;
+};
+
+class JASBank {
+public:
+    /* 0x08 */ virtual ~JASBank();
+    /* 0x0C */ virtual bool getParam(int key, int velocity, JASInstParam* param) const;
+
+    /* 0x04 */ JASWaveBankVirtual* mWaveBank;
+};
+#pragma cplusplus reset
+
 /* JASWaveArc::setEntryNum */
 static inline void setEntryNum(JASWaveArc* self, s32 entryNum) {
     DVDFileInfo fileInfo;

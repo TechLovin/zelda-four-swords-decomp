@@ -842,12 +842,15 @@ typedef struct JUTConsole {
     /* 0x34 */ s32 mFirstLine;   /* oldest line in the ring buffer */
     /* 0x38 */ s32 mCurrentLine; /* line being written */
     /* 0x3C */ u32 mCurrentColumn;
-    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x40 */ s32 mPositionX;
+    /* 0x44 */ s32 mPositionY;
     /* 0x48 */ u32 mHeight;
     /* 0x4C */ JUTFont* mFont;
-    /* 0x50 */ u8 unk_0x50[0x8];
+    /* 0x50 */ f32 mFontSizeX;
+    /* 0x54 */ f32 mFontSizeY;
     /* 0x58 */ u32 mOutput;
-    /* 0x5C */ u8 unk_0x5C[0x10];
+    /* 0x5C */ u8 unk_0x5C[0xC];
+    /* 0x68 */ u8 mVisible;
 } JUTConsole; // size 0x6C
 
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); /* operator new */
@@ -1179,6 +1182,16 @@ extern "C" void fn_80088B7C(JKRHeap* heap) {
     }
     lbl_8053A8E0 = new (heap, 0) JUTConsoleManager();
 }
+
+#pragma cplusplus on
+extern "C" void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console) {
+    self->mConsoleList.Push_back(console);
+    if (self->mActiveConsole == NULL) {
+        self->mActiveConsole = console;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* JUTSetReportConsole */

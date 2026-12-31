@@ -243,13 +243,13 @@ static inline int fpclassifyf(f32 x) {
 }
 
 static inline f32 sqrtf(f32 x) {
-    if (x > lbl_8053E278) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte(x);
-        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
-        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
-        guess = lbl_8053E348 * guess * (lbl_8053E350 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
         return x * guess;
-    } else if (x < lbl_8053E358) {
+    } else if (x < 0.0) {
         return lbl_80539D38[0];
     } else if (fpclassifyf(x) == FP_NAN) {
         return lbl_80539D38[0];

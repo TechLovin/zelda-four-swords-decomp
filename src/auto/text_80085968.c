@@ -1473,6 +1473,45 @@ extern "C" void fn_80087AC0(void) {
     }
 }
 
+extern "C" {
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                                  /* JKRHeap::alloc */
+JUTConsole* fn_80087EE0(JUTConsole* self, u32 columns, u32 maxLines, bool param_3);         /* JUTConsole::JUTConsole */
+u32 fn_80088050(u32 columns, u32 maxLines);                     /* JUTConsole::getObjectSizeFromBufferSize */
+u32 fn_80088060(u32 objectSize, u32 columns);                   /* JUTConsole::getLineFromObjectSize */
+void fn_80088070(JUTConsole* self);                             /* JUTConsole::clear */
+void fn_80088BE4(JUTConsoleManager* self, JUTConsole* console); /* JUTConsoleManager::appendConsole */
+}
+
+/* JUTConsole::create */
+extern "C" JUTConsole* fn_80087DC0(u32 columns, u32 maxLines, JKRHeap* heap) {
+    JUTConsoleManager* manager = lbl_8053A8E0;
+    u8* buffer = (u8*)fn_80083868(fn_80088050(columns, maxLines), 0, heap);
+    JUTConsole* console = (JUTConsole*)buffer;
+
+    if (console != 0) {
+        console = fn_80087EE0(console, columns, maxLines, true);
+    }
+    console->mBuffer = buffer + sizeof(JUTConsole);
+    fn_80088070(console);
+    fn_80088BE4(manager, console);
+    return console;
+}
+
+/* JUTConsole::create, in a given buffer */
+extern "C" JUTConsole* fn_80087E48(u32 columns, void* buffer, u32 bufferSize) {
+    JUTConsoleManager* manager = lbl_8053A8E0;
+    u32 maxLines = fn_80088060(bufferSize, columns);
+    JUTConsole* console = (JUTConsole*)buffer;
+
+    if (console != 0) {
+        console = fn_80087EE0(console, columns, maxLines, false);
+    }
+    console->mBuffer = (u8*)buffer + sizeof(JUTConsole);
+    fn_80088070(console);
+    fn_80088BE4(manager, console);
+    return console;
+}
+
 #pragma cplusplus on
 extern "C" JUTConsole* fn_80087EE0(JUTConsole* self, u32 columns, u32 maxLines, bool param_3) {
     fn_8007E6F4(self);

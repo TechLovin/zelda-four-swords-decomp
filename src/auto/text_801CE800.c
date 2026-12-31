@@ -76,4 +76,4 @@ void fn_801CE800(UnkActor* self) {
         }
     }
 }
-#pragma cplusplus reset
+

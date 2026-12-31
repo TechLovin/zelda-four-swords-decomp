@@ -213,6 +213,10 @@ void fn_800D91D8(void) {
 
 }
 
+s32* fn_800DDF24(UnkStruct_800DDF24* arg0, s32 arg1) {
+    return &arg0->unk_0x130[arg1];
+}
+
 void fn_800DDFAC(void) {
 
 }

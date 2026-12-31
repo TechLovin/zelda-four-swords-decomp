@@ -54,10 +54,10 @@ typedef struct {
 } UnkStruct_8053AB10;
 
 extern SinCosEntry lbl_8052EBC0[];
-extern u8 lbl_80534C00[];
+extern f32 lbl_80534C00[]; // atan table
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
-f32 fn_80093340(void* random);
+f32 fn_80093340(const f32* table, f32 y, f32 x); // atan2, in radians
 UnkStruct_802D6A9C* fn_802D6A9C(void);
 void fn_802DCD0C(UnkStruct_802D6A9C* self);
 void fn_8030C210(void* self, s32 arg1);

@@ -1,6 +1,44 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
 
+// Dolphin SDK OSAlloc.c (0x80040A58-0x80040C6C)
+#define ALIGNMENT 32
+#define HEADERSIZE 32
+#define ROUND_UP_32(n) (((u32)(n) + ALIGNMENT - 1) & ~(ALIGNMENT - 1))
+#define ROUND_DOWN_32(n) ((u32)(n) & ~(ALIGNMENT - 1))
+
+typedef struct Cell {
+    struct Cell* prev;
+    struct Cell* next;
+    s32 size;
+} Cell;
+
+typedef struct HeapDesc {
+    s32 size;
+    Cell* free;
+    Cell* allocated;
+} HeapDesc;
+
+extern volatile s32 lbl_80539C00; // __OSCurrHeap
+extern HeapDesc* lbl_8053A418;    // HeapArray
+extern s32 lbl_8053A41C;          // NumHeaps
+extern void* lbl_8053A420;        // ArenaStart
+extern void* lbl_8053A424;        // ArenaEnd
+
+// DLInsert
+extern Cell* fn_80040A58(Cell* list, Cell* cell);
+
+static inline Cell* DLExtract(Cell* list, Cell* cell) {
+    if (cell->next != NULL) {
+        cell->next->prev = cell->prev;
+    }
+    if (cell->prev == NULL) {
+        return cell->next;
+    }
+    cell->prev->next = cell->next;
+    return list;
+}
+
 void fn_800450A8(void) {
 
 }

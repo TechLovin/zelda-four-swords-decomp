@@ -84,3 +84,34 @@ struct UnkStruct_80529DEC {
 extern "C" UnkStruct_80529DEC lbl_80529DEC;
 extern "C" UnkGeldmanScreen* lbl_8053AF18;
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" UnkGeldmanScreen* fn_804495B8(UnkGeldmanScreen* self) {
+    self->mVtable = lbl_804B1C90;
+    lbl_8053AF18 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490C30, 0x1100000, lbl_80529DEC.mArchive);
+
+    self->unk_0x08 = new UnkPane();
+    fn_80402F04(self->unk_0x08, self->mScreen->search('Ndata00'));
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x0C[i] = new UnkPane();
+        fn_80402F04(self->unk_0x0C[i], self->mScreen->search(lbl_80490940[i][0][6]));
+
+        self->unk_0x1C[i] = new UnkPane();
+        fn_80402F04(self->unk_0x1C[i], self->mScreen->search(lbl_80490940[i][1][6]));
+    }
+
+    self->unk_0x2C = 0;
+    self->unk_0x2D = 0;
+    self->unk_0x2E = 0;
+    self->unk_0x2F = 0;
+    self->unk_0x30 = 0;
+    self->unk_0x31 = 0;
+    self->unk_0x32 = 0;
+    return self;
+}
+#pragma cplusplus reset

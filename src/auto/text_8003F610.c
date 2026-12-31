@@ -1151,6 +1151,27 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
 
 extern void fn_800601E8(s32 matIdxAttr); // __GXSetMatrixIndex
 
+// Dolphin SDK GXTransform.c, projection copy and write to the FIFO
+static inline void Copy6Floats(const __vec2x32float__* src, __vec2x32float__* dst) {
+    __vec2x32float__ a = src[0];
+    __vec2x32float__ b = src[1];
+    __vec2x32float__ c = src[2];
+
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
+}
+
+static inline void WriteProjPS(const __vec2x32float__* src, volatile __vec2x32float__* dst) {
+    __vec2x32float__ a = src[0];
+    __vec2x32float__ b = src[1];
+    __vec2x32float__ c = src[2];
+
+    *dst = a;
+    *dst = b;
+    *dst = c;
+}
+
 // Dolphin SDK GXTransform.c, matrix writes to the FIFO
 static inline void WriteMTXPS4x3(const f32* mtx) {
     s32 i;
@@ -5302,20 +5323,24 @@ s32 fn_800526C8(s32 chan, u8* status) {
     return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
 }
 
-s32 fn_800527B8(s32 chan) {
-    BOOL err;
-    u32 cmd;
+s32 fn_800527B8(s32 arg0) {
+    s32 EXIImm(s32, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
+    s32 EXISelect(M2C_UNK, M2C_UNK);
+    s32 EXISync(s32);
+    s32 spC;
+    s32 temp_r31;
+    s32 temp_r31_2;
 
-    if (!EXISelect(chan, 0, 4)) {
-        return CARD_RESULT_NOCARD;
+    if (EXISelect(0, 4) == 0) {
+        return -3;
     }
-
-    cmd = 0x89000000;
-    err = FALSE;
-    err |= !EXIImm(chan, &cmd, 1, 1, NULL);
-    err |= !EXISync(chan);
-    err |= !EXIDeselect(chan);
-    return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
+    spC = 0x89000000;
+    temp_r31 = EXIImm(arg0, &spC, 1, 1, 0) == 0;
+    temp_r31_2 = temp_r31 | (EXISync(arg0) == 0);
+    if ((temp_r31_2 | (EXIDeselect(arg0) == 0)) != 0) {
+        return -3;
+    }
+    return 0;
 }
 
 #pragma dont_inline on

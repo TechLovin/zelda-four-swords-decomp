@@ -40,15 +40,11 @@ static inline void createEffects(UnkActor* self, const Vec3f* pos) {
 void fn_8035EC98(UnkActor* self) {
     if (self->unk_0x234 == 0) {
         Vec3f pos;
-        int i;
 
         pos.x = lbl_805429C0;
         pos.y = lbl_805429C4;
         pos.z = lbl_805429BC;
-
-        for (i = 0; i < 17; i++) {
-            fn_8013CC50(self->mLayer, &pos, getEffectId(i), 1, 1, NULL, NULL, 1, lbl_805429C8);
-        }
+        createEffects(self, &pos);
 
         fn_801F0E34(self, 0x30087, 0);
         self->unk_0x234 = 20;

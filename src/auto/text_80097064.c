@@ -437,7 +437,47 @@ struct J2DWindowExMaterial {
     /* 0x00 */ J2DMaterial* mFrameMaterial[4];
     /* 0x10 */ J2DMaterial* mContentsMaterial;
 };
+
+class JSURandomInputStream;
+class JKRArchive;
+struct J2DScrnBlockHeader;
+struct J2DResReference;
+
+extern "C" {
+s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
+s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
+void* fn_80084478(u32 size);                                           /* operator new[] */
+void* fn_800844C4(u32 size, s32 alignment);                            /* operator new[] */
+J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPane::search */
+}
+
+class JSURandomInputStream {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 amount);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
+    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
+
+    s32 readS32() {
+        s32 value;
+        fn_80086AF8(this, &value, sizeof(value));
+        return value;
+    }
+};
+
+/* Class, slot and parameter names follow JSystem (inferred) */
+class J2DScreen : public J2DDrawPane {
+public:
+    /* 0x98 */ virtual J2DPane* createPane(const J2DScrnBlockHeader& header, JSURandomInputStream* stream, u32 flags, J2DPane* parent, JKRArchive* archive);
+};
 #pragma cplusplus reset
+
+void* fn_800832A0(const char* name, void* fileLoader); /* JKRFileLoader::getGlbResource */
+void* fn_800A68D4(J2DDataManage* self, const char* name); /* J2DDataManage::get */
+extern J2DDataManage* lbl_8053A9B0;                    /* J2DScreen::mDataManage */
 
 extern void* lbl_80499888[]; /* J2DTextBox vtable */
 extern void* lbl_804994B0[]; /* JUTNameTab vtable */

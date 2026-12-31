@@ -479,6 +479,12 @@ s32 fn_800977F8(void) {
     return 1;
 }
 
+#pragma cplusplus on
+extern "C" bool fn_800978E8(J2DPicture* self, const ResTIMG* img, f32 blend) {
+    return self->insert(img, self->mTextureNum, blend);
+}
+#pragma cplusplus reset
+
 s32 fn_8009A6D0(void) {
     return 0x12;
 }

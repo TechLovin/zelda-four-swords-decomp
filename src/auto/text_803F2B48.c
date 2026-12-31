@@ -9,3 +9,7 @@ typedef struct UnkStruct_803F2B48 {
     /* 0x240 */ s16 unk_0x240;
 } UnkStruct_803F2B48;
 
+void fn_803F2B48(UnkStruct_803F2B48* self) {
+    self->unk_0x1C8 = self->unk_0x1C4;
+    self->unk_0x1C4 = 5;
+}

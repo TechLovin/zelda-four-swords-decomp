@@ -307,10 +307,26 @@ typedef s32 (*__pos_proc)(__file_handle file, u32* position, s32 mode, void* ref
 typedef s32 (*__io_proc)(__file_handle file, u8* buff, u32* count, void* ref_con);
 typedef s32 (*__close_proc)(__file_handle file);
 
+typedef struct __file_modes {
+    u32 open_mode : 2;
+    u32 io_mode : 3;
+    u32 buffer_mode : 2;
+    u32 file_kind : 3;
+    u32 file_orientation : 2;
+    u32 binary_io : 1;
+} __file_modes;
+
+typedef struct __file_state {
+    /* 0x0 */ u32 io_state : 3;
+    u32 free_buffer : 1;
+    /* 0x1 */ u8 eof;
+    /* 0x2 */ u8 error;
+} __file_state;
+
 typedef struct FILE {
     /* 0x00 */ __file_handle handle;
-    /* 0x04 */ u32 file_mode;
-    /* 0x08 */ u32 file_state;
+    /* 0x04 */ __file_modes file_mode;
+    /* 0x08 */ __file_state file_state;
     /* 0x0C */ u8 is_dynamically_allocated;
     /* 0x0D */ u8 char_buffer;
     /* 0x0E */ u8 char_buffer_overflow;

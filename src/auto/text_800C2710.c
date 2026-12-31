@@ -860,13 +860,19 @@ typedef struct UnkStruct_800D06E8 {
     /* 0x4 */ u16 unk_0x4;
 } UnkStruct_800D06E8;
 
+#pragma cplusplus on
 typedef struct J3DJoint {
+    struct J3DMaterial* getMesh() { return mMesh; }
+
     /* 0x00 */ u8 unk_0x00[0x14];
     /* 0x14 */ u16 mJntNo;
     /* 0x16 */ u8 mKind;
     /* 0x17 */ u8 mScaleCompensate;
     /* 0x18 */ J3DTransformInfo mTransformInfo;
-} J3DJoint;
+    /* 0x38 */ u8 unk_0x38[0x20];
+    /* 0x58 */ struct J3DMaterial* mMesh;
+} J3DJoint; /* the rest isn't known yet */
+#pragma cplusplus reset
 
 typedef struct J3DMtxCalc {
     /* 0x0 */ u8 unk_0x0[0x8];

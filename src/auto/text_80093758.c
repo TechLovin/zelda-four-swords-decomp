@@ -320,6 +320,29 @@ struct J2DDefaultOrthoGraph {
     /* 0x04 */ u8 unk_0x04[sizeof(J2DOrthoGraph) - 0x04];
 }; // size 0xD4
 
+/* The same with the base class's constructor and destructor on their own, as in the original classes */
+struct J2DStackGrafContext {
+    J2DStackGrafContext(f32 x, f32 y, f32 width, f32 height) { fn_80093E64(getGraf(), x, y, width, height); }
+    ~J2DStackGrafContext() { vtable = lbl_80499548; }
+
+    J2DGrafContext* getGraf() { return (J2DGrafContext*)this; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[sizeof(J2DGrafContext) - 0x04];
+}; // size 0xBC
+
+struct J2DStackOrthoGraph : public J2DStackGrafContext {
+    J2DStackOrthoGraph() : J2DStackGrafContext(0.0f, 0.0f, 0.0f, 0.0f) {
+        vtable = lbl_80499520;
+        getGraf()->setLookat();
+    }
+    ~J2DStackOrthoGraph() { vtable = lbl_80499520; }
+
+    /* 0xBC */ TBox2 mOrtho;
+    /* 0xCC */ f32 mNear;
+    /* 0xD0 */ f32 mFar;
+}; // size 0xD4
+
 /* JGeometry::TVec2<f32>::zero */
 extern "C" void fn_80093758(TVec2* self) {
     self->set(0.0f, 0.0f);

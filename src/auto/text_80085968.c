@@ -377,6 +377,11 @@ void fn_800863C0(JKRUnitHeap* self, void* ptr) {
     }
 }
 
+void fn_80086438(JKRUnitHeap* self) {
+    fn_80085CB8(self);
+    self->mFreeSize = self->mUnitSize * self->mUnitCount;
+}
+
 void fn_8008657C(void) {
 
 }

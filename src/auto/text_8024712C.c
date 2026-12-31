@@ -139,3 +139,7 @@ static inline u8 isPlayerControllable(UnkPlayer* player) {
     }
     return 1;
 }
+
+f32 fn_8024712C(UnkPlayer* player) {
+    return !isPlayerControllable(player) ? lbl_80540034 : fn_80309F20(lbl_8053AD30, fn_8030AAF4(player->unk_0x11EC));
+}

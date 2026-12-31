@@ -400,8 +400,7 @@ void fn_8006000C(f32 x, f32 y, f32 width, f32 height, f32 nearZ, f32 farZ); /* G
 
 /* JSUTree<J2DPane>::JSUTree(J2DPane*) */
 static inline JSUPaneTree* JSUPaneTree_ct(JSUPaneTree* self, J2DPane* owner) {
-    fn_80086F44(self);
-    self->JSUPtrLink::init(owner);
+    self->init(owner);
     return self;
 }
 
@@ -691,11 +690,8 @@ extern "C" void fn_80094A1C(J2DPane* self) {
 #pragma use_lmw_stmw on
 /* J2DPane::J2DPane(J2DPane*, bool, u64, const TBox2&) */
 extern "C" J2DPane* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const TBox2& bounds) {
-    JSUPaneTree* tree = &self->mPaneTree;
-
     *(void**)self = lbl_80499590;
-    fn_80086F44(tree);
-    tree->JSUPtrLink::init(self);
+    self->initPaneTree();
     self->mTransform = 0;
     fn_80094B2C(self, parent, visible, tag, bounds);
     return self;
@@ -720,22 +716,7 @@ extern "C" void fn_80094CC4(J2DPane* __restrict self, u64 tag, const TBox2& __re
     self->mUserInfoTag = 0;
     self->mBounds.i.set(bounds.i.x, bounds.i.y);
     self->mBounds.f.set(bounds.f.x, bounds.f.y);
-    self->unk_0x04 = 0xFFFF;
-    self->mRotateX = 0.0f;
-    self->mRotateY = 0.0f;
-    self->mRotateZ = 0.0f;
-    self->mRotateOffsetX = 0.0f;
-    self->mRotateOffsetY = 0.0f;
-    self->mBasePosition = 0;
-    self->mRotateAxis = ROTATE_Z;
-    self->mScaleX = 1.0f;
-    self->mScaleY = 1.0f;
-    self->mCullMode = GX_CULL_NONE;
-    self->mAlpha = 255;
-    self->mIsInfluencedAlpha = true;
-    self->mColorAlpha = 255;
-    self->mConnected = false;
-    self->calcMtx();
+    fn_80094A1C(self);
     fn_80095218(self, 0);
     self->calcMtx();
 }

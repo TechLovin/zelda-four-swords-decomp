@@ -300,6 +300,12 @@ struct TPushCurrentHeap {
 /* JAUSection::newCopy */
 extern "C" void* fn_8003DD3C(JAUSection* self, const void* data, u32 size, s32 alignment);
 
+/* JKRDvdRipper::EAllocDirection */
+enum EAllocDirection {
+    ALLOC_DIRECTION_FORWARD = 1,
+    ALLOC_DIRECTION_BACKWARD = 2
+};
+
 class JAISoundInfo {
 public:
     /* 0x08 */ virtual s32 getSoundType(JAISoundID id) = 0;

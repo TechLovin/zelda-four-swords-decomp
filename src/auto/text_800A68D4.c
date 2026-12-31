@@ -1347,6 +1347,24 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
 
 #pragma push
 #pragma use_lmw_stmw on
+extern "C" bool fn_800A8D1C(J2DTevBlock2* self, u32 index, JUTTexture* texture) {
+    if (index >= 2) {
+        return false;
+    }
+    if (self->mUndeleteFlag & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    self->mTexture[index] = texture;
+    self->mUndeleteFlag &= ~(1 << index);
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
 extern "C" bool fn_800A8FD4(J2DTevBlock2* self, u32 index, const ResTLUT* tlut) {
     if (index >= 2) {
         return false;
@@ -3837,6 +3855,38 @@ J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 
         }
     }
     return self;
+}
+
+void fn_800B9380(const J2DAnmTexPattern* self, u16 idx, u16* texNo) {
+    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
+
+    if (self->base.mFrame < 0.0f) {
+        *texNo = self->mValues[self->mAnmTable[idx].mOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        *texNo = self->mValues[self->mAnmTable[idx].mOffset + (maxFrame - 1)];
+    } else {
+        *texNo = self->mValues[self->mAnmTable[idx].mOffset + (s32)self->base.mFrame];
+    }
+}
+
+const ResTIMG* fn_800B9434(const J2DAnmTexPattern* self, u16 idx) {
+    u16 texNo;
+
+    if (self->mTIMGPtrArray == NULL) {
+        return NULL;
+    }
+    fn_800B9380(self, idx, &texNo);
+    return self->mTIMGPtrArray[texNo].mRes;
+}
+
+JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx) {
+    u16 texNo;
+
+    if (self->mTIMGPtrArray == NULL) {
+        return NULL;
+    }
+    fn_800B9380(self, idx, &texNo);
+    return self->mTIMGPtrArray[texNo].mPalette;
 }
 
 /* J2DAnmTevRegKey::~J2DAnmTevRegKey() */

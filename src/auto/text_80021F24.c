@@ -150,6 +150,24 @@ void fn_8002585C(JAISound* self);
 bool fn_800258A8(JAISound* self);                                                 /* JAISound::calc_JAISound_ */
 void fn_800225DC(JAISeq* self);
 
+void fn_800223BC(JAISeq* self) {
+    fn_800225DC(self);
+
+    if (fn_800258A8(&self->mSound)) {
+        self->mTempo.calc();
+
+        if (self->mStrategy != 0) {
+            self->mStrategy->calc(self);
+        }
+    }
+
+    if (self->mSound.isStopping() || self->mSound.mPriority == 0xFFFFFFFF) {
+        self->unk_0xB0 = -1;
+    } else {
+        self->unk_0xB0 = self->unk_0xAC + self->mSound.mPriority;
+    }
+}
+
 s32 fn_800224B8(JAISeq* self) {
     switch (self->mTrack.mTrackStatus) {
     case 0:

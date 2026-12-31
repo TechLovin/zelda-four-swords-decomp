@@ -542,6 +542,30 @@ static inline f32 (*J3DModelData_getInvJointMtx(J3DModelData* self, s32 index))[
     return self->mJointTree.mInvJointMtx[index];
 }
 
+extern u8* lbl_8053AA0C; /* J3DShapeMtx::sMtxScaleFlag? 1: uniform scale, no inverse transpose needed */
+extern u8 lbl_8053AA10;  /* J3DShapeMtx::sNBTFlag */
+
+void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]); /* J3DPSCalcInverseTranspose */
+void fn_800D3254(f32 (*mtx)[3], u32 id);
+void fn_800D3358(f32 (*mtx)[3], u32 id);
+
+/* The rotation part of a 3x4 matrix */
+static inline void Mtx34_copyTo33(const f32 (*src)[4], f32 (*dst)[3]) {
+    __vec2x32float__ row0 = *(const __vec2x32float__*)src[0];
+    f32 z0 = src[0][2];
+    __vec2x32float__ row1 = *(const __vec2x32float__*)src[1];
+    f32 z1 = src[1][2];
+    __vec2x32float__ row2 = *(const __vec2x32float__*)src[2];
+    f32 z2 = src[2][2];
+
+    *(__vec2x32float__*)dst[0] = row0;
+    dst[0][2] = z0;
+    *(__vec2x32float__*)dst[1] = row1;
+    dst[1][2] = z1;
+    *(__vec2x32float__*)dst[2] = row2;
+    dst[2][2] = z2;
+}
+
 /* J3DPSMtx33Copy */
 static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
     const __vec2x32float__* from = (const __vec2x32float__*)src;
@@ -1131,6 +1155,75 @@ extern "C" void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmM
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E2408(const J3DShapeMtxMulti* self, s32 slot, u16 index, f32 (*mtx)[4]) {
+    if (lbl_8053AA0C[index] == 1) {
+        if (lbl_8053AA14 == 0x2000) {
+            fn_800D32C0(mtx, slot * 3 + GX_TEXMTX0);
+        }
+        if (lbl_8053AA10 == 0) {
+            fn_800D31E8(mtx, slot * 3);
+        } else {
+            f32 nrmMtx[3][3];
+            Mtx33_copyFrom34(mtx, nrmMtx);
+            fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);
+            fn_800D3254(nrmMtx, 0);
+        }
+    } else {
+        f32 nrmMtx[3][3];
+        fn_800BBA14(mtx, nrmMtx);
+        if (lbl_8053AA14 == 0x2000) {
+            fn_800D3358(nrmMtx, slot * 3 + GX_TEXMTX0);
+        }
+        if (lbl_8053AA10 == 0) {
+            fn_800D3254(nrmMtx, slot * 3);
+        } else {
+            fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);
+            fn_800D3254(nrmMtx, slot * 3);
+        }
+    }
+}
+#pragma cplusplus reset
+
+void fn_800BB8D8(f32 (*mtx)[4]);                          /* J3DCalcYBBoardMtx */
+void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]);     /* J3DPSCalcInverseTranspose */
+void fn_800BBEE4(f32 (*mtx)[4], const Vec* scale);        /* J3DScaleNrmMtx */
+void fn_800D3254(f32 (*mtx)[3], u32 id);                  /* J3DFifoLoadNrmMtxImm3x3 */
+void fn_800E2648(const J3DShapeMtx* self) {
+    f32 mtx[3][4];
+    f32 nrmMtx[3][3];
+    J3DModel* model = lbl_80536C50.mModel;
+    J3DModelData* modelData = model->mModelData;
+    u16 drawMtxIndex = modelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex];
+
+    if (modelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex] == 0) {
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
+    } else {
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
+    }
+
+    fn_800BB8D8(mtx);
+    fn_800D3168(mtx, 0);
+
+    if (lbl_8053AA0C[self->mUseMtxIndex] == 1) {
+        if (!lbl_8053AA10) {
+            fn_800D31E8(mtx, 0);
+        } else {
+            fn_800BBEE4(mtx, lbl_80536C50.mNBTScale);
+            fn_800D31E8(mtx, 0);
+        }
+    } else {
+        fn_800BBA14(mtx, nrmMtx);
+        if (!lbl_8053AA10) {
+            fn_800D3254(nrmMtx, 0);
+        } else {
+            fn_800BBF48(nrmMtx, lbl_80536C50.mNBTScale);
+            fn_800D3254(nrmMtx, 0);
+        }
+    }
+}
+
 #pragma pop
 
 #pragma cplusplus reset

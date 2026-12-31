@@ -318,6 +318,10 @@ JASDspTChannel* fn_8002CE60(s32 index) {
     return &lbl_8053A330[index];
 }
 
+void fn_8002CE70(void) {
+    DCInvalidateRange(lbl_8053A330, DSP_CHANNEL_MAX * sizeof(JASDspTChannel));
+}
+
 void fn_8002D1A4(JASDspTChannel* self) {
     self->mIsActive = 0;
 }

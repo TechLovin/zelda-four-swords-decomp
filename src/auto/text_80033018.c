@@ -144,3 +144,24 @@ BOOL fn_80033514(JASSeqCtrl* ctrl) {
     return TRUE;
 }
 
+void fn_800335CC(JASSeqCtrl* ctrl) {
+    if (ctrl->unk_0x54 == 0) {
+        return;
+    }
+    ctrl->unk_0x54--;
+    if (ctrl->unk_0x54 != 0) {
+        return;
+    }
+    if (ctrl->unk_0x4E & 0x20) {
+        ctrl->unk_0x4C |= 0x20;
+    }
+    if (ctrl->unk_0x50 != 0) {
+        ctrl->unk_0x50--;
+        if (ctrl->unk_0x50 != 0) {
+            ctrl->unk_0x54 = ctrl->unk_0x58;
+        }
+    } else {
+        ctrl->unk_0x54 = ctrl->unk_0x58;
+    }
+}
+

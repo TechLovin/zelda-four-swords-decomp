@@ -9,7 +9,10 @@ typedef struct UnkStruct_8053AAF8_04_0C_348 {
 } UnkStruct_8053AAF8_04_0C_348; /* size = 0x320; where an entry starts is a guess */
 
 typedef struct UnkStruct_8053AAF8_04_0C {
-    /* 0x000 */ u8 pad_0x000[0x34];
+    /* 0x000 */ u8 pad_0x000[0x4];
+    /* 0x004 */ s32 unk_0x04;
+    /* 0x008 */ s32 unk_0x08;
+    /* 0x00C */ u8 pad_0x00C[0x28];
     /* 0x034 */ s32 unk_0x34;
     /* 0x038 */ u8 pad_0x038[0x20];
     /* 0x058 */ s32 unk_0x58;
@@ -186,7 +189,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFF;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ -1;
     }
 }
 

@@ -124,6 +124,44 @@ void fn_80440D78(UnkClass_80440C6C* self, const ResTIMG* timg);
 }
 
 extern "C" void fn_803EDA2C(UnkClass_803EDA2C* self) {
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(self->mScreen, lbl_80543664, lbl_80543664, lbl_8053AB10->mGrafContext);
+
+    if (self->mState != 15) {
+        (self->*lbl_804B0A24[self->mState])();
+    } else {
+        (self->*lbl_804B0A24[self->unk_0x1D8])();
+    }
+
+    if (self->mFadeState != 0) {
+        switch (self->mFadeState) {
+        case 1:
+            if (self->mFadeAlpha >= 245) {
+                if (self->unk_0x1DC == 9) {
+                    fn_80440D78(lbl_8053AED8, (const ResTIMG*)fn_804030C4('TIMG', lbl_80478920));
+                    fn_80440CE4(lbl_8053AED8, (const ResTIMG*)fn_804030C4('TIMG', lbl_80478934));
+                }
+                self->mFadeAlpha = 255;
+                self->mFadeState = 2;
+                (self->*lbl_804B0754[self->unk_0x1DC])();
+            } else {
+                self->mFadeAlpha += 10;
+            }
+            break;
+        case 2:
+            if (self->mFadeAlpha <= 10) {
+                self->mFadeAlpha = 0;
+                self->mFadeState = 0;
+            } else {
+                self->mFadeAlpha -= 10;
+            }
+            break;
+        }
+
+        fn_8013B490(lbl_8053AB10);
+        self->mFadePicture->setAlpha(self->mFadeAlpha);
+        self->mFadePicture->draw(lbl_80543664, lbl_80543664, lbl_80543684, lbl_80543688, false, false, false);
+    }
 }
 
 #pragma exceptions reset

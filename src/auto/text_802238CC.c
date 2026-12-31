@@ -33,17 +33,6 @@ extern const f32 lbl_8053FF20; /* -16.0f */
 
 void fn_802A20F0(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 arg4, s32 arg5);
 
-static inline void hitTileAt(UnkActor* self, f32 x, f32 y) {
-    Vec3f pos;
-    f32 z = lbl_8053FF1C;
-    s32 layer = self->mLayer;
-
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
-    fn_802A20F0(lbl_8053AC98, &pos, -1, layer, 0, 0);
-}
-
 static inline void hitTile(f32 x, f32 y, s32 layer) {
     Vec3f pos;
 

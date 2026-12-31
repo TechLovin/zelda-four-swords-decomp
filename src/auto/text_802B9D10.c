@@ -27,6 +27,7 @@ public:
     /* 0x30 */ virtual void unkVirtual_0x30(s32 arg0, s32 arg1);
 
     s32 getUnk4() const { return unk_0x4; }
+    const Vec3f& getPos() const { return mPos; }
 
     /* 0x04 */ s32 unk_0x4; // compared with the player's fn_8023DE58
     /* 0x08 */ u8 unk_0x8[0xC - 0x8];
@@ -69,14 +70,18 @@ extern "C" void fn_802B9D10(UnkActor* self) {
         if (self->getUnk4() != fn_8023DE58(i)) {
             continue;
         }
-        if (distanceSquared(fn_8023A478(i), &self->mPos) > lbl_80540B48) {
+
+        const Vec3f* playerPos = fn_8023A478(i);
+        const Vec3f* pos = &self->mPos;
+
+        if (distanceSquared(playerPos, pos) > lbl_80540B48) {
             continue;
         }
         if (self->getUnk4() != 0) {
             self->unkVirtual_0x30(0xFF, 1);
             return;
         }
-        if (fn_8030C2A8(lbl_8053AB10->unk_0x24, &self->mPos) == TRUE) {
+        if (fn_8030C2A8(lbl_8053AB10->unk_0x24, pos) == TRUE) {
             self->unkVirtual_0x30(0xFF, 1);
             return;
         }

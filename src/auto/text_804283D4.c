@@ -470,6 +470,10 @@ void fn_8042E33C(OSMessage audioBuffer) {
     fn_8042A74C(lbl_8053AE84, audioBuffer);
 }
 
+void fn_8042E364(void) {
+    fn_8042A3E4(lbl_8053AE84);
+}
+
 extern void* lbl_8053AE80;
 void fn_8042A818(void* arg0);
 void fn_8042E388(void) {

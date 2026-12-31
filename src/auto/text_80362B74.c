@@ -29,13 +29,15 @@ extern f32 lbl_80542B10;
 void fn_801F06F0(UnkActor_80362B74* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, void* params, s32 arg6);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
 
+#pragma push
+#pragma optimization_level 2
 void fn_80362B74(UnkActor_80362B74* self) {
     Vec3f pos;
     s32 i;
@@ -48,3 +50,4 @@ void fn_80362B74(UnkActor_80362B74* self) {
     }
     Vec3f_copy(&self->mPos, &pos);
 }
+#pragma pop

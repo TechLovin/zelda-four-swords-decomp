@@ -24,3 +24,12 @@ void fn_80258BA8(UnkStruct_80258BA8* self) {
     self->unk_0xB9F = 0;
     self->unk_0xBA0 = 0;
 }
+
+void fn_80258BBC(UnkStruct_80258BA8* self) {
+    if (self->unk_0x1244 != 5 && self->unk_0x1244 != 7) {
+        self->unk_0x10 = lbl_805400C4;
+    }
+    self->unk_0xB79 = 0;
+    self->unk_0x1204 = 0;
+}
+

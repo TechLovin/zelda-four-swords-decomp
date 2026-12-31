@@ -4,15 +4,24 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor UnkActor;
+#pragma cplusplus on
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual s32 unkVirtual_0x3C();
 
-typedef struct UnkActorVtable {
-    /* 0x00 */ u8 pad_0x0[0x3C];
-    /* 0x3C */ s32 (*unk_0x3C)(UnkActor* self);
-} UnkActorVtable;
-
-struct UnkActor {
-    /* 0x000 */ UnkActorVtable* vtable;
     /* 0x004 */ u8 pad_0x4[0x60 - 0x4];
     /* 0x060 */ f32 unk_0x60;
     /* 0x064 */ f32 unk_0x64;
@@ -48,3 +57,47 @@ extern const f32 lbl_80542248; // -12.0f
 extern const f32 lbl_8054224C; // 12.0f
 extern const f32 lbl_80542250; // -18.0f
 extern const f32 lbl_80542254; // 18.0f
+
+extern "C" void fn_8033F0E8(UnkActor* self) {
+    self->unk_0x25E = 0;
+    self->unk_0x25F = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x261 = 0;
+    self->unk_0x244 = self->unk_0x90 & 0xF;
+    self->unk_0x248 = (self->unk_0x90 >> 4) & 0xF;
+    self->unk_0x250 = (self->unk_0x90 >> 8) & 0xF;
+    self->unk_0x254 = self->unk_0x250;
+    self->unk_0x258 = (self->unk_0x90 >> 12) & 0xFF;
+    self->unk_0x24C = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x262 = 0;
+    self->unk_0x234 = self->unk_0x238 = self->unk_0x23C = lbl_80542210;
+    self->unk_0x240 = lbl_8054221C;
+    self->unk_0x230 = 0;
+
+    if (self->unkVirtual_0x3C() > 0) {
+        self->unk_0x230 = 2;
+        self->unk_0x240 = lbl_80542210;
+    }
+
+    switch (self->unk_0x244) {
+        case 0:
+            self->unk_0x60 = lbl_80542240;
+            self->unk_0x64 = lbl_80542240;
+            self->unk_0x68 = lbl_80542244;
+            self->unk_0x6C = lbl_80542244;
+            break;
+        case 1:
+            self->unk_0x60 = lbl_80542248;
+            self->unk_0x64 = lbl_80542248;
+            self->unk_0x68 = lbl_8054224C;
+            self->unk_0x6C = lbl_8054224C;
+            break;
+        case 2:
+            self->unk_0x60 = lbl_80542250;
+            self->unk_0x64 = lbl_80542250;
+            self->unk_0x68 = lbl_80542254;
+            self->unk_0x6C = lbl_80542254;
+            break;
+    }
+}

@@ -2272,6 +2272,14 @@ void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A56A8(self, self->mAnm, data);
 }
 
+void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);
+void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data);
+void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data);
+void fn_800A5E80(J3DAnmKeyLoader* self, J3DAnmColorFull* __restrict anm, const J3DAnmColorFullData* __restrict data);
+void fn_800A5894(J3DAnmKeyLoader* self, const J3DAnmColorKeyData* data) {
+    fn_800A58BC(self, (J3DAnmColorKey*)self->mAnm, data);
+}
+
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data) {
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

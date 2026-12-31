@@ -352,6 +352,9 @@ public:
         branchQuery(code);
     }
 
+    /* value in a tag's data, as JGadget::binary::TParseValue reads it */
+    static u16 parseValue_u16(const void* data) { return *(const u16*)data; }
+
     /* data: number of targets, then the targets */
     void queryBranch_data(u16 code, const char* (*branch)(TSequenceProcessor* self, u32 index), const void* data) {
         const void* targets = (const u16*)data + 1;

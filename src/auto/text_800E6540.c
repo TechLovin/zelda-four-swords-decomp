@@ -186,6 +186,11 @@ typedef struct JPAExtraShapeData {
     /* 0x24 */ f32 mScaleOutRandom;
     /* 0x28 */ s16 mScaleAnmCycleX;
     /* 0x2A */ s16 mScaleAnmCycleY;
+    /* 0x2C */ f32 mAlphaInTiming;
+    /* 0x30 */ f32 mAlphaOutTiming;
+    /* 0x34 */ f32 mAlphaInValue;
+    /* 0x38 */ f32 mAlphaBaseValue;
+    /* 0x3C */ f32 mAlphaOutValue;
 } JPAExtraShapeData;
 
 typedef struct JPAExtraShape {

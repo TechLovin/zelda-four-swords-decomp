@@ -1455,6 +1455,23 @@ typedef struct TRKState {
 
 extern TRKState gTRKState;
 
+// Debugger's communication device (field names inferred from the udp_cc_* / ddh_cc_* / gdev_cc_* functions)
+typedef struct DBCommTable {
+    /* 0x00 */ s32 (*initialize)(void* inputPendingPtr, void* callback);
+    /* 0x04 */ s32 (*initInterrupts)(void);
+    /* 0x08 */ s32 (*shutdown)(void);
+    /* 0x0C */ s32 (*peek)(void);
+    /* 0x10 */ s32 (*read)(void* data, u32 size);
+    /* 0x14 */ s32 (*write)(const void* data, u32 size);
+    /* 0x18 */ s32 (*open)(void);
+    /* 0x1C */ s32 (*close)(void);
+    /* 0x20 */ s32 (*preContinue)(void);
+    /* 0x24 */ s32 (*postStop)(void);
+} DBCommTable; // size 0x28
+
+extern DBCommTable gDBCommTable;
+extern u8 TRK_Use_BBA[]; // one u8 in .bss; unsized so it isn't addressed as small data
+
 #define DSMSG_NotifyException 0x91
 #define DSMSG_NotifyStopped 0x90
 #define DS_CWDSException 0x702

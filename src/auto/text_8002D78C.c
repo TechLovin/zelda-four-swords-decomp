@@ -51,11 +51,13 @@ HandlerTable* fn_8002E218(HandlerTable* self) {
 
 s32 fn_8002E270(HandlerTable* self, s32 index, s32 arg2, s32 arg3, s32 arg4) {
     Handler* handler = fn_8002E2F0(self, index);
+    HandlerVtable* vtable;
 
     if (handler == NULL) {
         return 0;
     }
-    return handler->vtable->unk_0x0C(handler, arg2, arg3, arg4);
+    vtable = handler->vtable;
+    return vtable->unk_0x0C(handler, arg2, arg3, arg4);
 }
 
 void fn_8002E2E0(HandlerTable* self, s32 index, Handler* handler) {
@@ -73,9 +75,7 @@ Handler* fn_8002E2F0(HandlerTable* self, s32 index) {
 }
 
 void dtor_80084580(void* ptr);
-UnkStruct_8002E200* fn_8002E200(s32 arg0);
-void fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
-void fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
+
 HandlerTable* fn_8002E368(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80491980;

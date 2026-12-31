@@ -1239,6 +1239,7 @@ extern "C" void fn_800A6C44(J2DColorBlock* self) {
     }
     fn_8005C46C((GXCullMode)self->mCullMode);
 }
+#pragma auto_inline reset
 
 /* J2DTexGenBlock::initialize() */
 extern "C" void fn_800A6D38(J2DTexGenBlock* self) {

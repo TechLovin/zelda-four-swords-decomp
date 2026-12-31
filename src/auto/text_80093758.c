@@ -248,6 +248,7 @@ void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f); /* C_MTXOrt
 void fn_8005FCC4(const Mtx44 mtx, GXProjectionType type);          /* GXSetProjection */
 J2DGrafContext* fn_80093E64(J2DGrafContext* self, f32 x, f32 y, f32 width, f32 height); /* J2DGrafContext::J2DGrafContext */
 void fn_80093F10(J2DGrafContext* self);                             /* J2DGrafContext::setPort */
+void fn_800960C4(J2DPane* self, f32 angle);                         /* J2DPane::rotate(f32) */
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 }
 

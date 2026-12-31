@@ -1818,10 +1818,10 @@ void fn_800CC6F8(void) {
 #pragma cplusplus on
 extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
     self->mpModelData->getJointTree().mWEvlpMtxNum = block->mWEvlpMtxNum;
-    self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, (u32)block->mWEvlpMixMtxNumOffset);
-    self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, (u32)block->mWEvlpMixMtxIndexOffset);
-    self->mpModelData->getJointTree().mWEvlpMixWeight = fn_800A652C(block, (u32)block->mWEvlpMixWeightOffset);
-    self->mpModelData->getJointTree().mInvJointMtx = fn_800CE1D4(block, (u32)block->mInvJointMtxOffset);
+    self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, block->mWEvlpMixMtxNumOffset);
+    self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, block->mWEvlpMixMtxIndexOffset);
+    self->mpModelData->getJointTree().mWEvlpMixWeight = fn_800A652C(block, block->mWEvlpMixWeightOffset);
+    self->mpModelData->getJointTree().mInvJointMtx = fn_800CE1D4(block, block->mInvJointMtxOffset);
 }
 #pragma cplusplus reset
 
@@ -1831,8 +1831,8 @@ extern "C" void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block) {
     u16 i;
 
     drawMtxData->mEntryNum = block->mMtxNum - self->mpModelData->getJointTree().mWEvlpMtxNum;
-    drawMtxData->mDrawMtxFlag = fn_800A64CC(block, (u32)block->mDrawMtxFlagOffset);
-    drawMtxData->mDrawMtxIndex = fn_800A64FC(block, (u32)block->mDrawMtxIndexOffset);
+    drawMtxData->mDrawMtxFlag = fn_800A64CC(block, block->mDrawMtxFlagOffset);
+    drawMtxData->mDrawMtxIndex = fn_800A64FC(block, block->mDrawMtxIndexOffset);
     for (i = 0; i < drawMtxData->mEntryNum; i++) {
         if (drawMtxData->mDrawMtxFlag[i] == 1) {
             break;
@@ -2176,6 +2176,13 @@ extern "C" void fn_800D5DAC(J3DColorBlock* self, u32 flags) {
     if (flags & 2) {
         self->diffLight();
     }
+}
+
+extern "C" void fn_800D5E14(J3DColorBlockLightOff* self) {
+    GDOverflowCheck(lbl_80539E10);
+    GDWriteXFCmdHdr(0x100C, 2);
+    GDWrite_u32(*(u32*)&self->mMatColor[0]);
+    GDWrite_u32(*(u32*)&self->mMatColor[1]);
 }
 
 /* J3DColorBlock::diff, also when any of the light flags is set */

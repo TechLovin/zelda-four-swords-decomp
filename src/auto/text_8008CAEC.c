@@ -293,7 +293,7 @@ extern "C" void fn_8008CB40(JUTFader* self) {
     self->draw();
 }
 
-#pragma cplusplus on
+/* JUTFont::JUTFont */
 extern "C" JUTFont* fn_8008CC40(JUTFont* self) {
     *(void**)self = lbl_80499428;
     self->mColor1.set(0xFFFFFFFF);

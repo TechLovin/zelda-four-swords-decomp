@@ -40,3 +40,48 @@ extern const f32 lbl_80541F64;
 extern const f32 lbl_80541F68;
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_80333FC4(UnkActor* self) {
+    self->mDirection = (self->mParams >> 4) & 0xF;
+    self->unk_0x108 = 0x80;
+    if (self->mParams & 0xF) {
+        self->unk_0x23C = 1;
+        self->unk_0x060 = lbl_80541F54;
+        self->unk_0x064 = lbl_80541F54;
+        self->unk_0x068 = lbl_80541F58;
+        self->unk_0x06C = lbl_80541F58;
+    } else {
+        self->unk_0x23C = 0;
+        self->unk_0x060 = lbl_80541F5C;
+        self->unk_0x064 = lbl_80541F5C;
+        self->unk_0x068 = lbl_80541F60;
+        self->unk_0x06C = lbl_80541F60;
+    }
+    switch (self->mDirection) {
+    case 0:
+        self->unk_0x03C.x = lbl_80541F40;
+        self->unk_0x03C.y = lbl_80541F64;
+        self->unk_0x03C.z = lbl_80541F40;
+        break;
+    case 1:
+        self->unk_0x03C.x = lbl_80541F40;
+        self->unk_0x03C.y = lbl_80541F68;
+        self->unk_0x03C.z = lbl_80541F40;
+        break;
+    case 2:
+        self->unk_0x03C.x = lbl_80541F64;
+        self->unk_0x03C.y = lbl_80541F40;
+        self->unk_0x03C.z = lbl_80541F40;
+        break;
+    case 3:
+        self->unk_0x03C.x = lbl_80541F68;
+        self->unk_0x03C.y = lbl_80541F40;
+        self->unk_0x03C.z = lbl_80541F40;
+        break;
+    }
+    self->unk_0x230 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x234 = 30;
+    self->unk_0x244 = 0;
+    fn_801F0E34(self, 0x30019, 0);
+}

@@ -1131,7 +1131,7 @@ const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getNa
 typedef struct J2DAnmTextureSRTKey {
     u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
     u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
-    u8 getUpdateTexMtxID(s32 index) const { return mUpdateTexMtxID[index]; }
+    u8 getUpdateTexMtxID(u16 index) const { return mUpdateTexMtxID[index]; }
 
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u8 unk_0x10[0x4];
@@ -3531,8 +3531,8 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
             self->mAnmPointer->mTextureSRTIndex[i] = 0xFFFF;
         }
         if (anm != NULL) {
-            u16 index = self->getIndex();
             u16 materialNum = anm->getUpdateMaterialNum();
+            u16 index = self->mIndex;
             for (u16 i = 0; i < materialNum; i++) {
                 if (index == anm->getUpdateMaterialID(i)) {
                     u8 texMtxID = anm->getUpdateTexMtxID(i);

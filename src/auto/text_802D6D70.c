@@ -516,6 +516,19 @@ void* fn_802DE604(void* self, s16 flag) {
     return self;
 }
 
+BOOL fn_802DE764(s32 arg0, s32 arg1, s32 arg2) {
+    UnkStruct_8053AAF8_04_0C* obj;
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    obj = lbl_8053AAF8->unk_0x04->unk_0x0C;
+    if (arg0 == obj->unk_0x04 && arg1 == obj->unk_0x08 && arg2 == obj->unk_0x60[obj->unk_0x18][obj->unk_0x14]) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 BOOL fn_802DE7CC(void) {
     UnkStruct_8053AAF8_04_0C* obj;
 

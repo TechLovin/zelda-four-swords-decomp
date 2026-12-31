@@ -1235,6 +1235,30 @@ extern "C" void fn_800A806C(J2DTevBlock1* self, s32 texMapID, u32 index) {
     }
 }
 
+extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499E14;
+        if (self->mUndeleteFlag & 1) {
+            dtor_80092364(self->mTexture[0], 1);
+        }
+        if (self->mUndeleteFlag & 2) {
+            dtor_80092364(self->mTexture[1], 1);
+        }
+        dtor_80084580(self->mPalette[0]);
+        dtor_80084580(self->mPalette[1]);
+        if (self->mUndeleteFlag & 0x80) {
+            delete self->mFont;
+        }
+        if (self != NULL) {
+            *(void**)self = lbl_80499F8C;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 #pragma cplusplus reset
 
 /* J2DPEBlock::setGX */

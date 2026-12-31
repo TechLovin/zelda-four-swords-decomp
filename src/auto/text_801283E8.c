@@ -30,3 +30,20 @@ extern UnkObject_804BD36C* fn_80128460(UnkObject_804BD36C* self, s16 shouldDelet
 extern DestructorChain lbl_804BD360;
 extern UnkObject_804BD36C lbl_804BD36C;
 extern s8 lbl_8053AAA8;
+
+UnkObject_804BD36C* fn_801283E8(void) {
+    if (!lbl_8053AAA8) {
+        lbl_804BD36C.unk_0x0 = 0;
+        lbl_804BD36C.unk_0x4 = 0;
+        lbl_804BD36C.unk_0x8 = 0;
+        lbl_804BD36C.unk_0xC = 0;
+        lbl_804BD36C.unk_0x10 = 0;
+        lbl_804BD36C.unk_0x14 = 0;
+        lbl_804BD36C.unk_0x18 = 0;
+        lbl_804BD36C.unk_0x1C = 0;
+        lbl_804BD36C.unk_0x20 = 0;
+        __register_global_object(&lbl_804BD36C, fn_80128460, &lbl_804BD360);
+        lbl_8053AAA8 = 1;
+    }
+    return &lbl_804BD36C;
+}

@@ -225,9 +225,12 @@ struct JPAResource {
     /* 0x24 */ void* unk_0x24;
     /* 0x28 */ JPAExTexShape* mExTexShape;
     /* 0x2C */ struct JPADynamicsBlock* mDynamicsBlock;
-    /* 0x30 */ u8 unk_0x30[0x8];
+    /* 0x30 */ struct JPAFieldBlock** mFieldBlocks;
+    /* 0x34 */ struct JPAKeyBlock** mKeyBlocks;
     /* 0x38 */ const u16* mTexIdxTbl; // texture index in the resource -> in the manager
     /* 0x3C */ u16 mUsrIdx;
+    /* 0x3E */ u8 mFieldNum;
+    /* 0x3F */ u8 mKeyNum;
 };
 
 typedef struct ResTIMG ResTIMG;

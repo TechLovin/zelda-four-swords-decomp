@@ -100,6 +100,10 @@ void fn_800CAAA8(void) {
 
 }
 
+void fn_800CAAAC(UnkStruct_800CAAAC* arg0, s32 arg1) {
+    arg0->unk_0x4 = arg1;
+}
+
 void fn_800CBC44(void) {
 
 }

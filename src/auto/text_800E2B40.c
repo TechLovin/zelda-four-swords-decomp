@@ -1075,9 +1075,6 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
     return 0;
 }
 
-void fn_800BB7E8(f32 (*mtx)[4]);                      /* J3DCalcBBoardMtx */
-void fn_800BB8D8(f32 (*mtx)[4]);                      /* J3DCalcYBBoardMtx */
-void fn_800BBA14(const f32 (*src)[4], f32 (*dst)[3]); /* J3DPSCalcInverseTranspose */
 #pragma push
 #pragma use_lmw_stmw on
 void fn_800E4570(J3DMtxBuffer* self) {

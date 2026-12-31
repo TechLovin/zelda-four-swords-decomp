@@ -1031,6 +1031,27 @@ static inline void DoReset(void) {
     memset(&lbl_804B5B60[lbl_80539C7C], 0, sizeof(PADStatus));
     fn_80075178(lbl_80539C7C, fn_8004DF44);
 }
+
+#define PAD_CHAN1_BIT 0x40000000
+#define PAD_CHAN2_BIT 0x20000000
+#define PAD_CHAN3_BIT 0x10000000
+
+typedef void (*PADSamplingCallback)(void);
+
+extern PADSamplingCallback lbl_8053A5E8; // SamplingCallback
+extern BOOL lbl_8053A5EC;                // recalibrated
+
+extern BOOL fn_80073BC4(void);                                                     // SIBusy
+extern BOOL fn_800742F8(void (*handler)(s16 interrupt, OSContext* context));       // SIRegisterPollingHandler
+extern BOOL fn_800743C4(void (*handler)(s16 interrupt, OSContext* context));       // SIUnregisterPollingHandler
+extern BOOL fn_8004E4C0(u32 mask);                                                 // PADRecalibrate
+extern void fn_8004F3C4(s16 interrupt, OSContext* context);                        // SamplingHandler
+extern PADSamplingCallback fn_8004F424(PADSamplingCallback callback);              // PADSetSamplingCallback
+
+static inline BOOL PADSync(void) {
+    return lbl_8053A5D0 == 0 && lbl_80539C7C == 32 && !fn_80073BC4();
+}
+
 extern void fn_80060CA4(TRKEvent* event, s32 eventType); // TRKConstructEvent
 extern s32 fn_80060CBC(TRKEvent* event);                 // TRKPostEvent
 extern void fn_80065A58(void);                           // __TRK_copy_vectors
@@ -3497,6 +3518,20 @@ void fn_8004EADC(u32 spec) {
             break;
     }
     lbl_80539C88 = spec;
+}
+
+void fn_8004F294(u32 mode) {
+    BOOL enabled;
+    u32 mask;
+
+    enabled = OSDisableInterrupts();
+    lbl_80539C84 = mode << 8;
+    mask = lbl_8053A5CC;
+    lbl_8053A5CC &= ~mask;
+    lbl_8053A5D8 &= ~mask;
+    lbl_8053A5DC &= ~mask;
+    fn_80074920(mask);
+    OSRestoreInterrupts(enabled);
 }
 
 s32 fn_80050074(void) {

@@ -41,7 +41,7 @@ static inline u8 hasActor(UnkStruct_801C1374* self) {
 }
 
 extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
-    bool active = self->mActorId >= 0;
+    bool active = isValidId(self->mActorId);
 
     self->mTimer++;
 

@@ -2281,10 +2281,6 @@ void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height)
     self->mFbSize = self->mStride * self->mFbHeight * 2;
 }
 
-void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
-    fn_80089CD0(self, x, y, lbl_8053B7E8, string);
-}
-
 extern u8 lbl_804990C8[]; /* JUTDirectPrint's sAsciiTable */
 
 void fn_80040F90(void* addr, u32 size);                         /* DCStoreRange */
@@ -2320,6 +2316,10 @@ static inline void JUTDirectPrint_printSub(JUTDirectPrint* self, u16 x, u16 y, c
         }
     }
     fn_80040F90(self->mFrameMemory, self->mFbSize);
+}
+
+void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string) {
+    fn_80089CD0(self, x, y, lbl_8053B7E8, string);
 }
 
 #pragma cplusplus on

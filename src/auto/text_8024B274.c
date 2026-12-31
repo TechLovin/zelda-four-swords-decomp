@@ -16,3 +16,6 @@ typedef struct UnkPlayer {
 
 void fn_80269420(UnkBF0* arg0);
 
+void fn_8024B274(UnkPlayer* player) {
+    fn_80269420(player->unk_0xBF0);
+}

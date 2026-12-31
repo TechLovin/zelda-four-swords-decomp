@@ -335,6 +335,10 @@ void fn_800C6C04(void) {
 
 }
 
+s32 fn_800C6C74(void) {
+    return 0xF;
+}
+
 s32 fn_800C6CE8(void) {
     return 0xE;
 }

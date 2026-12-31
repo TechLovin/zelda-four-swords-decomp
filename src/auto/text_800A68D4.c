@@ -1212,6 +1212,11 @@ void fn_800B7960(void) {
 
 }
 
+void fn_80096B7C(void);
+void fn_800B7964(void) {
+    fn_80096B7C();
+}
+
 void fn_80096A94(void);
 void fn_800B7984(void) {
     fn_80096A94();

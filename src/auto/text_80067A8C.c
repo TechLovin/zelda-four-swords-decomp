@@ -39,6 +39,13 @@ extern void* lbl_804989F8[]; /* TLinkList_factory vtable */
 void* fn_80084370(u32 size);    /* operator new */
 void dtor_80084580(void* ptr);  /* operator delete */
 
+/* fdlibm (MSL) */
+extern s32 fn_8006E5C8(f64 x, f64* y);        /* __ieee754_rem_pio2 */
+extern f64 fn_8006E968(f64 x, f64 y);         /* __kernel_cos */
+extern f64 fn_8006F8B0(f64 x, f64 y, s32 iy); /* __kernel_sin */
+extern f64 fn_8007023C(f64 x);                /* sin */
+extern const f64 lbl_8053B6A8;                /* 0.0 */
+
 void __end_critical_region(void) {
 
 }

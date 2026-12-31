@@ -330,8 +330,11 @@ public:
     /* 0xDC */ virtual void unkVirtual_0xDC();
     /* 0xE0 */ virtual void unkVirtual_0xE0();
     /* 0xE4 */ virtual void unkVirtual_0xE4();
-    /* 0xE8 */ virtual void unkVirtual_0xE8();
+    /* 0xE8 */ virtual void draw(f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90);
     /* 0xEC */ virtual void draw(f32 x, f32 y, f32 width, f32 height, bool mirrorX, bool mirrorY, bool rotate90);
+    /* 0xF0 */ virtual void unkVirtual_0xF0();
+    /* 0xF4 */ virtual void unkVirtual_0xF4();
+    /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
 
     /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
     /* 0x100 */ JUTTexture* mTexture[4];

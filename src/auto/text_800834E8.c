@@ -658,6 +658,10 @@ typedef struct JKRSolidHeap {
 #define JKR_SOLID_HEAP_SIZE ((sizeof(JKRSolidHeap) + 0xF) & ~0xF)
 
 extern "C" {
+void* fn_80084E48(JKRSolidHeap* self, u32 size, int alignment); /* JKRSolidHeap::alloc */
+void* fn_80084EF8(JKRSolidHeap* self, u32 size, int alignment); /* JKRSolidHeap::allocFromHead */
+
+extern const char lbl_8045E6B0[]; /* "allocFromHead: cannot alloc memory (0x%x byte).\n" */
 extern const char lbl_8045E6E4[]; /* "allocFromTail: cannot alloc memory (0x%x byte).\n" */
 extern const char lbl_8045E718[]; /* "free: cannot free memory block (%08x)\n" */
 extern const char lbl_8045E740[]; /* "resize: cannot resize memory block (%08x: %d)\n" */

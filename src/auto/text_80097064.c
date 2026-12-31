@@ -983,6 +983,27 @@ static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTe
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
 }
 
+#pragma cplusplus on
+extern "C" J2DPicture* fn_80097064(J2DPicture* self) {
+    fn_800948E0(self);
+    *(void**)self = lbl_80499628;
+    fn_80066FFC(self->mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    self->mPalette = 0;
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    fn_80066FFC(self->mCornerColor, (void*)fn_8009711C, 0, sizeof(JUTColor), 4);
+    self->mBlendKonstColor.set(0xFFFFFFFF);
+    self->mBlendKonstAlpha.set(0xFFFFFFFF);
+    for (s32 i = 0; i < 4; i++) {
+        self->mTexture[i] = 0;
+    }
+    self->unk_0x111 = 0;
+    self->mTextureNum = 0;
+    fn_80098120(self);
+    return self;
+}
+#pragma cplusplus reset
+
 void fn_8009711C(s32 *arg0) {
     *arg0 = -1;
 }

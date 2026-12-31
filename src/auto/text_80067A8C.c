@@ -342,13 +342,15 @@ int fn_8006B334(char* str, const char* format, ...) {
     va_start(args, format);
     return __vsnprintf(str, 0xFFFFFFFF, format, args);
 }
-#pragma use_lmw_stmw reset
+
+/* snprintf */
 int fn_8006B414(char* str, u32 size, const char* format, ...) {
     va_list args;
 
     va_start(args, format);
     return __vsnprintf(str, size, format, args);
 }
+#pragma use_lmw_stmw reset
 
 #pragma auto_inline off
 f64 fn_8007023C(f64 x) {

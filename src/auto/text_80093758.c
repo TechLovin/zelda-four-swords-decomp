@@ -472,6 +472,12 @@ inline void J2DGrafContext::setColor(TColor color) {
     fn_8009447C(this, color, color, color, color);
 }
 
+extern "C" void fn_800947D0(J2DGrafContext* __restrict self, TVec2 pos); /* J2DGrafContext::lineTo(TVec2) */
+
+inline void J2DGrafContext::lineTo(f32 x, f32 y) {
+    fn_800947D0(this, TVec2(x, y));
+}
+
 inline void J2DGrafContext::line(TVec2 start, TVec2 end) {
     fn_8005F48C(mLinePart.mType, mLinePart.mSrcFactor, mLinePart.mDstFactor, 15); /* GX_LO_SET */
     fn_8005FDF4(mPosMtx, 0);

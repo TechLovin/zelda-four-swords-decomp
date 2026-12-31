@@ -145,6 +145,10 @@ typedef struct J3DMaterial {
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ u8 unk_0x2C[0x20];
 } J3DMaterial; /* size = 0x4C */
+
+static inline struct J3DNBTScaleInfo* J3DMaterial_getNBTScale(J3DMaterial* self) {
+    return self->mTexGenBlock->getNBTScale();
+}
 #pragma cplusplus reset
 
 typedef struct J3DShapeBlock {
@@ -1162,18 +1166,18 @@ s32 fn_800E3C28(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 viewNum) {
     if (modelData->getModelDataType() == 0) {
-        u32 bumpMtxNum = 0;
+        u16 bumpMtxNum = 0;
         u16 bumpMaterialNum = 0;
         u16 materialNum = modelData->getMaterialNum();
 
         for (u16 i = 0; i < materialNum; i++) {
             J3DMaterial* material = modelData->getMaterialNodePointer(i);
             if (material->getNBTScale()->mbHasScale == 1) {
-                bumpMtxNum += fn_800BCE64(material->getShape());
+                bumpMtxNum = bumpMtxNum + material->getShape()->countBumpMtxNum();
                 bumpMaterialNum++;
             }
         }
-        if ((u16)bumpMtxNum != 0 && viewNum != 0) {
+        if (bumpMtxNum != 0 && viewNum != 0) {
             for (int i = 0; i < 2; i++) {
                 self->mpBumpMtxArr[i] = (Mtx33***)fn_80084478(bumpMaterialNum * sizeof(Mtx33**));
             }
@@ -1186,7 +1190,7 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
                 J3DMaterial* material = modelData->getMaterialNodePointer(j);
                 if (material->getNBTScale()->mbHasScale == 1) {
                     self->mpBumpMtxArr[i][offset] = (Mtx33**)fn_80084478(viewNum * sizeof(Mtx33*));
-                    material->getShape()->mBumpMtxOffset = offset;
+                    material->getShape()->setBumpMtxOffset(offset);
                     offset++;
                 }
             }

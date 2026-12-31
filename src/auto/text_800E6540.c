@@ -652,6 +652,24 @@ void fn_800E70C0(void) {
     fn_8005B6BC(0, 0, 0, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
 }
 
+void fn_800E752C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    s32 frame = ptcl->mAge;
+    s32 maxFrm = JPABaseShape_getTexAnmKeyNum(shape) - 1;
+
+    if (maxFrm < frame) {
+        frame = maxFrm;
+    }
+    ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame);
+}
+
+void fn_800E7564(JPAEmitterWorkData* work) {
+    JPABaseEmitter* emitter = work->mEmitter;
+    JPABaseShape* shape = work->mResource->mBaseShape;
+
+    emitter->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, emitter->mTick % JPABaseShape_getTexAnmKeyNum(shape));
+}
+
 void fn_800E759C(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     s32 frame = ptcl->mAge + JPABaseShape_getTexLoopOffset(shape, ptcl->mAnmRandom);

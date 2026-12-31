@@ -44,3 +44,18 @@ void fn_802AF6B0(UnkActor* self) {
         }
     }
 }
+
+void fn_802AF78C(UnkActor* self) {
+    self->unk_0x238 = self->unk_0x90 & 0x3F;
+    self->unk_0x23C = (self->unk_0x90 >> 7) & 0x1F;
+    self->unk_0x234 = 0;
+    if (self->unk_0x238 == 2) {
+        self->unk_0x230 = 10;
+    } else if (self->unk_0x238 == 4) {
+        self->unk_0x230 = 4;
+    } else {
+        self->unk_0x230 = 2;
+    }
+    self->unk_0x240 = 0;
+}
+

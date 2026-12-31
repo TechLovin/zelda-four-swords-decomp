@@ -35,3 +35,30 @@ typedef struct UnkStruct_80439AB0 {
 
 extern const f32 lbl_80543C40; // 255.0f
 extern const f32 lbl_80543C44; // 0.0f
+
+void fn_80439AB0(UnkStruct_80439AB0* self) {
+    self->unk_0x40 = 0;
+    self->unk_0x42 = 0;
+    self->unk_0x5D = 0;
+    self->unk_0x44 = -1;
+    self->unk_0x48 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x59 = 0xFF;
+    self->unk_0x5A = 0xFF;
+    self->unk_0x4C = lbl_80543C40;
+    self->unk_0x50 = lbl_80543C44;
+    self->unk_0x54 = 0;
+    self->unk_0x56 = 0;
+    self->unk_0x3C = 0;
+    self->unk_0xC = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+    self->unk_0x20 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x28 = 0;
+    self->unk_0x2C = 0;
+    self->unk_0x30 = 0;
+    self->unk_0x5F = 0;
+}

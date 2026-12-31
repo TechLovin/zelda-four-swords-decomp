@@ -28,3 +28,13 @@ extern const f32 lbl_80540288;
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8024F0E8(UnkActor* self, s32 arg1);
 
+void fn_8027769C(UnkActor* self) {
+    self->unk_0x0458 = 0;
+    if (self->unk_0x137C == NULL) {
+        self->unk_0x137C = fn_8013CC50(self->mLayer, &self->mPos, 0x285, 0, -1, NULL, NULL, 1, lbl_80540288);
+    }
+    if (self->unk_0x1380 == NULL) {
+        self->unk_0x1380 = fn_8013CC50(self->mLayer, &self->mPos, 0x286, 0, 3, NULL, NULL, 1, lbl_80540288);
+    }
+    fn_8024F0E8(self, 0x10013);
+}

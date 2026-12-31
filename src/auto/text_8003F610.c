@@ -464,6 +464,8 @@ volatile u16 __VIRegs[59] : 0xCC002000;
 
 extern VIData lbl_804963E8;
 extern VIBss lbl_804B5A08;
+extern VIPositionInfo lbl_804B5AF8; // HorVer
+extern VITiming* lbl_8053A5B0; // CurrTiming
 extern u32 lbl_8053A5C0; // FBSet
 extern void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb); // setFbbRegs
 extern void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black); // setVerticalRegs
@@ -1082,6 +1084,11 @@ void __OSStopAudioSystem(void) {
     }
 }
 
+void DCEnable(void) {
+    __sync();
+    __mtspr(1008, __mfspr(1008) | 0x4000);
+}
+
 void DCInvalidateRange(void* addr, u32 length) {
     if (length > 0) {
         u32 lines = (length + ((u32)addr & 0x1F) + 0x1F) >> 5;
@@ -1099,31 +1106,36 @@ s32 fn_80041848(void) {
 
 void fn_8004323C(u32 chan, void* addr, u32 nBytes, u32 control) {
     volatile u16* regs = (volatile u16*)0xCC004000;
-    u32 access;
-    u32 mask;
-    u32 end;
     BOOL enabled;
     u32 start;
+    u32 end;
+    u32 mask;
+    u16 reg;
 
     if (chan >= 4) {
         return;
     }
 
+    control &= 3;
+    end = (u32)addr + nBytes;
     start = (u32)addr & ~0x3FF;
-    end = ((u32)addr + nBytes + 0x3FF) & ~0x3FF;
-    access = control & 3;
+    end = (end + 0x3FF) & ~0x3FF;
 
     DCFlushRange((void*)start, end - start);
 
-    mask = 0x80000000 >> chan;
     enabled = OSDisableInterrupts();
+    mask = 0x80000000 >> chan;
     __OSMaskInterrupts(mask);
 
     regs[chan * 2] = start >> 10;
     regs[chan * 2 + 1] = end >> 10;
-    regs[8] = (regs[8] & ~(3 << (chan * 2))) | (access << (chan * 2));
 
-    if (access != 3) {
+    reg = regs[8];
+    reg &= ~(3 << (chan * 2));
+    reg |= control << (chan * 2);
+    regs[8] = reg;
+
+    if (control != 3) {
         __OSUnmaskInterrupts(mask);
     }
 

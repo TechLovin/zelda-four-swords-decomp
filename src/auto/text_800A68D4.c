@@ -204,6 +204,7 @@ struct JUTTexture {
 
     s32 getWidth() const { return mTexInfo->width; }
     s32 getHeight() const { return mTexInfo->height; }
+    const ResTIMG* getTexInfo() const { return mTexInfo; }
 
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
@@ -3463,6 +3464,32 @@ extern "C" void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma auto_inline off /* J2DPictureEx and J2DTextBoxEx, separate files, call it */
+extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
+    if (anm != NULL || self->mAnmPointer != NULL) {
+        if (self->mAnmPointer == NULL) {
+            self->mAnmPointer = new J2DMaterialAnmPointer();
+        }
+        self->mAnmPointer->mAnmTextureSRTKey = anm;
+        for (s32 i = 0; i < 8; i++) {
+            self->mAnmPointer->mTextureSRTIndex[i] = 0xFFFF;
+        }
+        if (anm != NULL) {
+            u16 materialNum = anm->mTrackNum / 3;
+            u16 index = self->mIndex;
+            for (u16 i = 0; i < materialNum; i++) {
+                if (index == anm->mUpdateMaterialID[i]) {
+                    self->mAnmPointer->mTextureSRTIndex[anm->mUpdateTexMtxID[i]] = i;
+                }
+            }
+        }
+    }
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 
@@ -3681,6 +3708,15 @@ extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no
         return J2DIndTexMtx(factory->mpIndInitData[idx].mIndTexMtx[no]);
     }
     return defaultMtx;
+}
+
+extern "C" J2DIndTevStage fn_800B1520(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DIndTevStage defaultStage;
+
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return J2DIndTevStage(factory->mpIndInitData[idx].mIndTevStage[no]);
+    }
+    return defaultStage;
 }
 
 extern "C" J2DIndTexCoordScale fn_800B166C(J2DMaterialFactory* factory, s32 idx, s32 no) {

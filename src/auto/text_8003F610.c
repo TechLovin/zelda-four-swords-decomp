@@ -991,7 +991,14 @@ typedef struct GXData {
     /* 0x4D6 */ u8 unk_0x4D6[0x4D8 - 0x4D6];
     /* 0x4D8 */ s32 projType;
     /* 0x4DC */ f32 projMtx[6];
-    /* 0x4F4 */ u8 unk_0x4F4[0x514 - 0x4F4];
+    /* 0x4F4 */ f32 vpLeft;
+    /* 0x4F8 */ f32 vpTop;
+    /* 0x4FC */ f32 vpWd;
+    /* 0x500 */ f32 vpHt;
+    /* 0x504 */ f32 vpNearz;
+    /* 0x508 */ f32 vpFarz;
+    /* 0x50C */ f32 zOffset;
+    /* 0x510 */ f32 zScale;
     /* 0x514 */ u32 tImage0[8];
     /* 0x534 */ u32 tMode0[8];
     /* 0x554 */ u8 unk_0x554[0x5AB - 0x554];
@@ -6008,6 +6015,18 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
     fn_80046228(&lbl_8053A6F4);
 }
 
+void fn_8005C31C(void) {
+    u32 numD = __GXData->vNum * __GXData->vLim;
+    u32 i;
+
+    GXWGFifo.u8 = 0x98;
+    GXWGFifo.u16 = __GXData->vNum;
+    for (i = 0; i < numD; i += 4) {
+        GXWGFifo.u32 = 0;
+    }
+    __GXData->bpSent = 1;
+}
+
 void fn_8005C3A4(u8 width, s32 texOffsets) {
     SET_REG_FIELD(__GXData->lpSize, 8, 0, width);
     SET_REG_FIELD(__GXData->lpSize, 3, 16, texOffsets);
@@ -6019,6 +6038,13 @@ void fn_8005C3E4(u8 pointSize, s32 texOffsets) {
     SET_REG_FIELD(__GXData->lpSize, 8, 8, pointSize);
     SET_REG_FIELD(__GXData->lpSize, 3, 19, texOffsets);
     GX_WRITE_BP_REG(__GXData->lpSize);
+    __GXData->bpSent = 0;
+}
+
+void fn_8005C424(s32 coord, u32 lineEnable, u8 pointEnable) {
+    SET_REG_FIELD(__GXData->suTs0[coord], 1, 18, lineEnable);
+    SET_REG_FIELD(__GXData->suTs0[coord], 1, 19, pointEnable);
+    GX_WRITE_BP_REG(__GXData->suTs0[coord]);
     __GXData->bpSent = 0;
 }
 
@@ -6599,6 +6625,15 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SET_REG_FIELD(tevReg, 3, 4, d);
     GX_WRITE_BP_REG(tevReg);
     __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel) {
+    u32* pTevReg = &__GXData->teva[stage];
+
+    SET_REG_FIELD(*pTevReg, 2, 0, rasSel);
+    SET_REG_FIELD(*pTevReg, 2, 2, texSel);
+    GX_WRITE_BP_REG(*pTevReg);
     __GXData->bpSent = 0;
 }
 
@@ -7212,6 +7247,20 @@ s32 TRKInitializeMessageBuffers(void) {
 
 s32 fn_800618C0(void) {
     return 0;
+}
+
+void TRKGetInput(void) {
+    TRKEvent event;
+    s32 msgBufID;
+
+    msgBufID = fn_80061A3C();
+    if (msgBufID != -1) {
+        TRKGetBuffer(msgBufID);
+        fn_80060CA4(&event, NUBEVENT_Request);
+        event.msgBufID = msgBufID;
+        lbl_804B8078.msgBufID = -1;
+        fn_80060CBC(&event);
+    }
 }
 
 void usr_put_initialize(void) {

@@ -59,8 +59,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-#pragma push
-#pragma opt_propagation off
 void fn_80335D4C(UnkStruct_80335D4C* self) {
     self->unk_0x0B0 = 0x2000;
     Vec3f_copy(&self->unk_0x230, &self->mPos);

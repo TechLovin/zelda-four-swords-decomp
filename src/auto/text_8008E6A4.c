@@ -95,6 +95,7 @@ public:
     /* 0x38 */ virtual int getFontType() const;
     /* 0x3C */ virtual void* getResFont() const;
     /* 0x40 */ virtual bool isLeadByte(int chr) const;
+    /* 0x44 */ virtual void loadImage(int code, s32 texMapID);
 };
 #pragma cplusplus reset
 
@@ -783,13 +784,14 @@ u16 fn_80091AE4(void *arg0) {
 
 void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
     s32 code = fn_80091D0C(self, chr);
+    ResFontWid1** blocks = self->mpWidthBlocks;
     s32 i;
 
     width->unk_0x0 = 0;
     width->unk_0x1 = self->mInf1Ptr->width;
     for (i = 0; i < self->mWid1BlockNum; i++) {
-        if (self->mpWidthBlocks[i]->startCode <= code && code <= self->mpWidthBlocks[i]->endCode) {
-            const JUTFontWidth* entry = &self->mpWidthBlocks[i]->widths[code - self->mpWidthBlocks[i]->startCode];
+        if (blocks[i]->startCode <= code && code <= blocks[i]->endCode) {
+            const JUTFontWidth* entry = &blocks[i]->widths[code - blocks[i]->startCode];
 
             width->unk_0x0 = entry->unk_0x0;
             width->unk_0x1 = entry->unk_0x1;

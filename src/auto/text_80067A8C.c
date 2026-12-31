@@ -134,6 +134,11 @@ void fn_80070314(void) {
     fn_8006E100();
 }
 
+void fn_8006E338(void);
+void fn_80070334(void) {
+    fn_8006E338();
+}
+
 #pragma auto_inline reset
 
 /* debugger EXI driver */

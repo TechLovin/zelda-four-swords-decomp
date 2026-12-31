@@ -508,6 +508,19 @@ void fn_80041FB4(const char* file, int line, const char* msg, ...);         /* O
 void fn_8005DCC8(void* tlutObj, void* lut, s32 format, u16 numEntries);     /* GXInitTlutObj */
 u16 fn_8008EABC(const JUTNameTab* self, const char* name);                  /* JUTNameTab::calcKeyCode */
 
+void fn_8005D3C8(u8 numChans);                                              /* GXSetNumChans */
+void fn_8005F11C(u8 numStages);                                             /* GXSetNumTevStages */
+void fn_8005B93C(u8 numTexGens);                                            /* GXSetNumTexGens */
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);                 /* GXSetTevOrder */
+/* GXSetChanCtrl */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn);
+void fn_8005E9E0(s32 stage, s32 mode);                                      /* GXSetTevOp */
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);           /* GXSetBlendMode */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac);          /* GXSetVtxAttrFmt */
+void fn_8005AD7C(void);                                                     /* GXClearVtxDesc */
+void fn_8005A464(s32 attr, s32 type);                                       /* GXSetVtxDesc */
+void* memcpy(void* dst, const void* src, u32 n);
+
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
@@ -783,12 +796,13 @@ u16 fn_80091AE4(void *arg0) {
 }
 
 void fn_80091B78(const JUTResFont* self, s32 chr, JUTFontWidth* __restrict width) {
-    s32 code = fn_80091D0C(self, chr);
-    ResFontWid1** blocks = self->mpWidthBlocks;
     s32 i;
+    ResFontWid1** blocks;
+    s32 code = fn_80091D0C(self, chr);
 
     width->unk_0x0 = 0;
     width->unk_0x1 = self->mInf1Ptr->width;
+    blocks = self->mpWidthBlocks;
     for (i = 0; i < self->mWid1BlockNum; i++) {
         if (blocks[i]->startCode <= code && code <= blocks[i]->endCode) {
             const JUTFontWidth* entry = &blocks[i]->widths[code - blocks[i]->startCode];
@@ -883,6 +897,41 @@ void* fn_800921F8(JUTResReference* self, u32 resType, void* archive) {
     }
     return resource;
 }
+
+#pragma use_lmw_stmw on
+JUTTexture* fn_80092270(JUTTexture* self, s32 width, s32 height, s32 format) {
+    u32 size;
+
+    self->mFlags = (self->mFlags & JUTTEXTURE_OWNS_PALETTE) | JUTTEXTURE_OWNS_TEXINFO;
+    size = fn_8005D4BC(width, height, format, FALSE, 1);
+    self->mOwnTexInfo = fn_800844C4(size + sizeof(ResTIMG), 0x20);
+    self->mOwnTexInfo->format = format;
+    self->mOwnTexInfo->alphaEnabled = 0;
+    self->mOwnTexInfo->width = width;
+    self->mOwnTexInfo->height = height;
+    self->mOwnTexInfo->wrapS = 0;
+    self->mOwnTexInfo->wrapT = 0;
+    self->mOwnTexInfo->indexTexture = 0;
+    self->mOwnTexInfo->colorFormat = 0;
+    self->mOwnTexInfo->numColors = 0;
+    self->mOwnTexInfo->paletteOffset = 0;
+    self->mOwnTexInfo->mipmapEnabled = 0;
+    self->mOwnTexInfo->doEdgeLOD = 0;
+    self->mOwnTexInfo->biasClamp = 0;
+    self->mOwnTexInfo->maxAnisotropy = 0;
+    self->mOwnTexInfo->minFilter = 1;
+    self->mOwnTexInfo->magFilter = 1;
+    self->mOwnTexInfo->minLOD = 0;
+    self->mOwnTexInfo->maxLOD = 0;
+    self->mOwnTexInfo->mipmapCount = 1;
+    self->mOwnTexInfo->LODBias = 0;
+    self->mOwnTexInfo->imageOffset = sizeof(ResTIMG);
+    self->mEmbPalette = NULL;
+    fn_800923D8(self, self->mOwnTexInfo, 0);
+    DCFlushRange(self->mTexData, size);
+    return self;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 JUTTexture* dtor_80092364(JUTTexture* self, s16 shouldDelete) {

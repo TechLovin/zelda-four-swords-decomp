@@ -3417,3 +3417,20 @@ f32 fn_800790A0(void) {
     return lbl_8053B6C0;
 }
 
+#pragma use_lmw_stmw on
+JKRAram* fn_800790A8(u32 audioSize, u32 graphSize, s32 streamPriority, s32 decompPriority, s32 aramPriority) {
+    if (lbl_8053A7A0 == NULL) {
+        JKRAram* aram = (JKRAram*)fn_8008440C(sizeof(JKRAram), lbl_8053A8A8, 0);
+
+        if (aram != NULL) {
+            aram = fn_8007913C(aram, audioSize, graphSize, aramPriority);
+        }
+        lbl_8053A7A0 = aram;
+    }
+    fn_8007B694(streamPriority);
+    fn_8007E034(decompPriority);
+    fn_80045D44(lbl_8053A7A0->mThread.mThreadRecord);
+    return lbl_8053A7A0;
+}
+#pragma use_lmw_stmw reset
+

@@ -1,14 +1,6 @@
 /* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
-typedef struct QueueEntry {
-    /* 0x0 */ u32 unk_0x0;
-    /* 0x4 */ u32 unk_0x4;
-} QueueEntry;
-typedef struct Queue {
-    /* 0x000 */ QueueEntry entries[32];
-} Queue;
-
 
 // Dolphin SDK vec.c
 typedef struct Vec {
@@ -4889,6 +4881,29 @@ void fn_800522EC(s32 chan, OSContext* context) {
     }
 }
 
+void fn_80053128(void) {
+    s32 chan;
+
+    if (lbl_804B5BA0[0].diskID != NULL && lbl_804B5BA0[1].diskID != NULL) {
+        return;
+    }
+
+    lbl_8053A698 = fn_800425E0();
+    OSRegisterVersion(lbl_80539CB8);
+    fn_80051D40();
+    OSInitAlarm();
+
+    for (chan = 0; chan < 2; chan++) {
+        CARDControl* card = &lbl_804B5BA0[chan];
+
+        card->result = CARD_RESULT_NOCARD;
+        OSInitThreadQueue(&card->threadQueue);
+        OSCreateAlarm(&card->alarm);
+    }
+    fn_800531DC((DVDDiskID*)OSPhysicalToCached(0));
+    OSRegisterResetFunction(&lbl_80496AF0);
+}
+
 u16 fn_800531D4(void) {
     extern u16 lbl_8053A698;
     return lbl_8053A698;
@@ -4918,6 +4933,18 @@ s32 fn_80053214(s32 chan, CARDControl** pcard) {
         result = CARD_RESULT_READY;
         card->apiCallback = NULL;
         *pcard = card;
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+
+s32 fn_800532CC(CARDControl* card, s32 result) {
+    BOOL enabled = OSDisableInterrupts();
+
+    if (card->attached) {
+        card->result = result;
+    } else if (card->result == CARD_RESULT_BUSY) {
+        card->result = result;
     }
     OSRestoreInterrupts(enabled);
     return result;

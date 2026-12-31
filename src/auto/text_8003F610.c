@@ -7020,7 +7020,7 @@ void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg) {
         SET_REG_FIELD(tevReg, 2, 20, scale);
         SET_REG_FIELD(tevReg, 2, 16, bias);
     } else {
-        SET_REG_FIELD(tevReg, 2, 20, op >> 1);
+        tevReg = (tevReg & ~0x300000) | ((op << 19) & 0x300000);
         SET_REG_FIELD(tevReg, 2, 16, 3);
     }
     SET_REG_FIELD(tevReg, 1, 19, clamp);
@@ -7039,7 +7039,7 @@ void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg) {
         SET_REG_FIELD(tevReg, 2, 20, scale);
         SET_REG_FIELD(tevReg, 2, 16, bias);
     } else {
-        SET_REG_FIELD(tevReg, 2, 20, op >> 1);
+        tevReg = (tevReg & ~0x300000) | ((op << 19) & 0x300000);
         SET_REG_FIELD(tevReg, 2, 16, 3);
     }
     SET_REG_FIELD(tevReg, 1, 19, clamp);
@@ -7894,10 +7894,11 @@ void usr_put_initialize(void) {
 }
 
 UARTError fn_80061B7C(const char* msg) {
-    BOOL error = FALSE;
+    extern void OSReport(); // MetroTRK's own declaration has no varargs
+    UARTError error = 0;
     char c;
 
-    while (!error && (c = *msg++) != '\0') {
+    while (error == 0 && (c = *msg++) != '\0') {
         BOOL isConnected = fn_80062D34();
         char buffer[2];
 
@@ -7906,8 +7907,9 @@ UARTError fn_80061B7C(const char* msg) {
         fn_80062D28(FALSE);
         OSReport(buffer);
         fn_80062D28(isConnected);
-        error = FALSE;
+        error = 0;
     }
+    return error;
 }
 
 s32 TRKInitializeDispatcher(void) {

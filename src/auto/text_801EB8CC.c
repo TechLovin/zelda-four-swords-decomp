@@ -12,3 +12,18 @@ typedef struct UnkObject {
 
 void fn_801EE434(void* arg0);
 void dtor_80084580(void* ptr); /* operator delete */
+
+UnkObject* dtor_801EB8CC(UnkObject* self, s16 flag) {
+    s32 i;
+
+    if (self != NULL) {
+        for (i = 0; i < 7; i++) {
+            fn_801EE434(self->unk_0x34[i]);
+        }
+        fn_801EE434(self->unk_0x50);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

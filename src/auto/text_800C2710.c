@@ -891,7 +891,9 @@ typedef struct UnkStruct_800D06E8 {
 typedef struct J3DJoint {
     struct J3DMaterial* getMesh() { return mMesh; }
 
-    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ struct J3DJoint* mChild;
+    /* 0x10 */ struct J3DJoint* mYounger;
     /* 0x14 */ u16 mJntNo;
     /* 0x16 */ u8 mKind;
     /* 0x17 */ u8 mScaleCompensate;

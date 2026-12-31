@@ -760,6 +760,7 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
 }
 
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                // PSMTXConcat
+void fn_80046C8C(Mtx m, const TVec3f* axis, f32 rad);              // PSMTXRotAxisRad
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
 void fn_80046E84(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVec
 void fn_80046ED8(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVecSR
@@ -1534,15 +1535,11 @@ void fn_800E9F28(GXColor** table, const JPAClrAnmKeyData* keys, u8 keyNum, s16 m
 
     for (i = 0; i < maxFrm + 1; i++) {
         if (i == keys[key].mFrame) {
-            u8 keyA = keys[key].mColor.a;
-            u8 keyB = keys[key].mColor.b;
-            u8 keyG = keys[key].mColor.g;
-            u8 keyR = keys[key].mColor.r;
-            GXColor_set(&colors[i], keyR, keyG, keyB, keyA);
-            r = keyR;
-            g = keyG;
-            b = keyB;
-            a = keyA;
+            r = keys[key].mColor.r;
+            g = keys[key].mColor.g;
+            b = keys[key].mColor.b;
+            a = keys[key].mColor.a;
+            colors[i] = keys[key].mColor;
             key++;
             if (key < keyNum) {
                 f32 rate = 1.0f / (keys[key].mFrame - keys[key - 1].mFrame);

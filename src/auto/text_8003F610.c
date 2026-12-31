@@ -95,55 +95,6 @@ s32 fn_80040C00(void* start, void* end) {
     return -1;
 }
 
-// Dolphin SDK OSMutex.c
-typedef struct OSThread OSThread;
-typedef struct OSMutex OSMutex;
-
-typedef struct OSThreadQueue {
-    OSThread* head;
-    OSThread* tail;
-} OSThreadQueue;
-
-typedef struct OSMutexLink {
-    OSMutex* next;
-    OSMutex* prev;
-} OSMutexLink;
-
-typedef struct OSMutexQueue {
-    OSMutex* head;
-    OSMutex* tail;
-} OSMutexQueue;
-
-struct OSMutex {
-    OSThreadQueue queue;
-    OSThread* thread;
-    s32 count;
-    OSMutexLink link;
-};
-
-typedef struct OSCond {
-    OSThreadQueue queue;
-} OSCond;
-
-struct OSThread {
-    u8 unk_0x0[0x2D0];
-    s32 priority;
-    s32 base;
-    u8 unk_0x2D8[0x1C];
-    OSMutexQueue queueMutex;
-};
-
-extern BOOL OSDisableInterrupts(void);
-extern BOOL OSRestoreInterrupts(BOOL level);
-extern s32 OSDisableScheduler(void);
-extern s32 OSEnableScheduler(void);
-extern void OSInitThreadQueue(OSThreadQueue* queue);
-extern void fn_80043568(OSMutex* mutex);       // OSLockMutex
-extern OSThread* fn_80045214(void);            // OSGetCurrentThread
-extern s32 fn_8004533C(OSThread* thread);      // __OSGetEffectivePriority
-extern void fn_8004613C(OSThreadQueue* queue); // OSSleepThread
-extern void fn_80046228(OSThreadQueue* queue); // OSWakeupThread
-
 void fn_800450A8(void) {
 
 }

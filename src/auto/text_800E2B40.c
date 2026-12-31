@@ -1308,7 +1308,6 @@ JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, 
             display->unk_0x48 = 0;
             display->unk_0x4A = 0;
             display->mDrawDoneMethod = 0;
-            fn_800E5B70();
             fn_8008EC64();
             fn_8008EDD4();
             display->unk_0x38 = 1;

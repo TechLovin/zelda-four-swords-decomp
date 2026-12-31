@@ -20,3 +20,16 @@ u8 fn_8025F500(UnkPlayer_8025F500* player) {
     }
     return FALSE;
 }
+
+s32 fn_8025F534(UnkPlayer_8025F500* player) {
+    s32 index;
+
+    if (player->unk_0xD64 != 1) {
+        index = player->unk_0xD70;
+        if (index >= 0 && index < 4) {
+            return index;
+        }
+    }
+    return -1;
+}
+

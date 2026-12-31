@@ -33,3 +33,36 @@ typedef struct UnkActorManager_80319A58 {
 UnkActorManager_80319A58* fn_801F856C(void);
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 arg2, f32* pos, s32 params, s32 arg5, s32 arg6);
+
+static inline s32 getCount(const UnkActorManager_80319A58* self) {
+    return self->mCount;
+}
+
+static inline UnkActor_80319A58* getActor(const UnkActorManager_80319A58* self, s32 index) {
+    return self->mActors[index];
+}
+
+void fn_80319A58(UnkActor_80319A58* self) {
+    UnkActor_80319A58* actor;
+    s32 count;
+    s32 i;
+
+    if (self->unk_0x238 != 0) {
+        return;
+    }
+    count = fn_801F856C()->mCount;
+    for (i = 0; i < count; i++) {
+        actor = fn_801F856C()->mActors[i];
+        if (actor != NULL && actor->mType == 'JIJI' && actor->unk_0x004 == self->unk_0x004 &&
+            ((actor->params >> 16) & 0xFF) == 0x2A) {
+            self->unk_0x258 = fn_801F9484(fn_801F856C(), 'SNPC', self->unk_0x004, actor->pos,
+                                          (actor->params & 0xFFF) | 0x90000, -1, -1);
+            if (self->unk_0x258 >= 0) {
+                UnkActor_80319A58* npc = fn_801F666C(fn_801F856C(), self->unk_0x258);
+                npc->unk_0x258 = self->mId;
+                actor->unk_0x11C = 0;
+            }
+            return;
+        }
+    }
+}

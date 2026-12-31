@@ -18,10 +18,6 @@ typedef struct UnkActor_80276538 {
     /* 0x4D0 */ Rect_80276538 unk_0x4D0;
 } UnkActor_80276538;
 
-extern const f32 lbl_805402E0;
-extern const f32 lbl_805402E4;
-extern const f32 lbl_805402E8;
-
 static inline void setRect(Rect_80276538* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;

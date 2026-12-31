@@ -934,6 +934,18 @@ extern "C" bool fn_800A7C0C(J2DTevBlock1* self, ResFONT* resFont) {
     return true;
 }
 
+extern "C" bool fn_800A7CC8(J2DTevBlock1* self, JUTFont* font) {
+    if (font == NULL) {
+        return false;
+    }
+    if (self->mUndeleteFlag & 0x80) {
+        delete self->mFont;
+    }
+    self->mFont = font;
+    self->mUndeleteFlag &= 0x7F;
+    return true;
+}
+
 #pragma cplusplus reset
 
 u32 fn_800ADF0C(void) {

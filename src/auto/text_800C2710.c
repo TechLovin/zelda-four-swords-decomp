@@ -864,6 +864,25 @@ s32 fn_800C6A4C(void) {
     return 2;
 }
 
+J3DAnmTevRegKey* fn_800C6A54(J3DAnmTevRegKey* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A8F8;
+        if (&self->mKRegUpdateMaterialName != NULL) {
+            self->mKRegUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (&self->mCRegUpdateMaterialName != NULL) {
+            self->mCRegUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_8049AA08;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6ADC(void) {
     return 5;
 }

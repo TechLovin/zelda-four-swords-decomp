@@ -1076,6 +1076,7 @@ void fn_800C615C(const J3DAnmTexPatternFull* self, u16 idx, u16* texNo) {
         *texNo = self->mTextureIndex[self->mAnmTable[idx].mOffset + (s32)self->base.mFrame];
     }
 }
+#pragma auto_inline reset
 
 s32 fn_800C6A4C(void) {
     return 2;

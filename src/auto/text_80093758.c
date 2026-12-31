@@ -600,7 +600,7 @@ extern "C" void fn_80094448(J2DGrafContext* __restrict self, const TBox2* __rest
 }
 
 #pragma cplusplus on
-extern "C" void fn_8009447C(J2DGrafContext* self, TColor colorTL, TColor colorTR, TColor colorBR, TColor colorBL) {
+extern "C" void fn_8009447C(J2DGrafContext* __restrict self, TColor colorTL, TColor colorTR, TColor colorBR, TColor colorBL) {
     *(TColor*)&self->mColorTL = colorTL;
     *(TColor*)&self->mColorTR = colorTR;
     *(TColor*)&self->mColorBR = colorBR;

@@ -576,28 +576,36 @@ u16 fn_8007C138(u16 *arg0) {
     return *arg0;
 }
 
-SDIFileEntry* fn_8007C140(JKRArchive* const self, u32 type, const char* name) {
+#pragma cplusplus on
+extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* name) {
     if (type != 0) {
         JKRArcName arcName;
         SDIDirEntry* dirEntry;
 
         fn_8007C6F4(&arcName, name);
         dirEntry = JKRArchive_findResType(self, type);
-        if (dirEntry != NULL) {
+        if (dirEntry != 0) {
+            const char* stringTable = self->mStringTable;
             SDIFileEntry* fileEntry = &self->mFiles[dirEntry->firstFileIndex];
-            s32 i;
 
-            for (i = 0; i < dirEntry->numEntries; i++) {
-                if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
+            for (s32 i = 0; i < dirEntry->numEntries; i++) {
+                bool isSameName;
+
+                if (arcName.mHash != fileEntry->hash) {
+                    isSameName = false;
+                } else {
+                    isSameName = fn_8006D828(stringTable + (fileEntry->typeFlagsAndNameOffset & 0xFFFFFF), arcName.mString) == 0;
+                }
+                if (isSameName) {
                     return fileEntry;
                 }
                 fileEntry++;
             }
         }
     }
-    return NULL;
+    return 0;
 }
-
+#pragma cplusplus reset
 SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     if (index < self->mArcInfoBlock->numFileEntries) {
         return &self->mFiles[index];
@@ -657,7 +665,26 @@ void fn_8007C6F4(JKRArcName* self, const char* name) {
 
 #pragma cplusplus on
 extern "C" const char* fn_8007C78C(JKRArcName* self, const char* name, char endChar) {
-    return ((CArcName*)self)->store(name, endChar);
+    s32 length = 0;
+    char last;
+
+    self->mHash = 0;
+    while (*name != '\0' && *name != endChar) {
+        s32 c = fn_8006A36C(*name);
+
+        self->mHash = c + self->mHash * 3;
+        if (length < 0x100) {
+            self->mString[length++] = c;
+        }
+        name++;
+    }
+    last = *name;
+    self->mLength = length;
+    self->mString[length] = '\0';
+    if (last == '\0') {
+        return 0;
+    }
+    return name + 1;
 }
 #pragma cplusplus reset
 void fn_8007C854(JKRArchive* self, SDIFileEntry* fileEntry, u32 expandSize) {
@@ -678,15 +705,13 @@ s32 fn_8007C8A0(JKRArchive* self, SDIFileEntry* fileEntry) {
     return self->mExpandedSize[index];
 }
 
-JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
-    JSUPtrList* volumeList;
-    JSUPtrLink* link;
-
-    if (heap == NULL) {
+/* JKRArchive::check_mount_already */
+#pragma cplusplus on
+extern "C" JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
+    if (heap == 0) {
         heap = lbl_8053A8AC;
     }
-    volumeList = &lbl_8052E844;
-    for (link = volumeList->mHead; link != NULL; link = link->mNext) {
+    for (JSUPtrLink* link = lbl_8052E844.mHead; link != 0; link = link->mNext) {
         JKRArchive* archive = (JKRArchive*)link->mObject;
 
         if (archive->mVolumeType == 'RARC' && archive->mEntryNum == entryNum && archive->mHeap == heap) {
@@ -694,8 +719,9 @@ JKRArchive* fn_8007C8F0(s32 entryNum, JKRHeap* heap) {
             return archive;
         }
     }
-    return NULL;
+    return 0;
 }
+#pragma cplusplus reset
 
 JKRArchive* fn_8007C95C(const char* path, s32 mountMode, JKRHeap* heap, s32 mountDirection) {
     s32 entryNum = fn_8004810C(path);

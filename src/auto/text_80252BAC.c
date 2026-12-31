@@ -21,6 +21,10 @@ s32 fn_80252F68(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0xBEC), s32 *, 0x294);
 }
 
+s32 fn_80252F74(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0xBEC), s32 *, 0x290);
+}
+
 void fn_80252FBC(void) {
 
 }

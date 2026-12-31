@@ -27,8 +27,7 @@ u8 fn_80224E88(Vec3f* pos, s32 layer);
 u8 fn_8022517C(Vec3f* pos, s32 layer);
 
 /* Plays the sound (and effects) for the tile the actor is on. */
-#pragma cplusplus on
-extern "C" void fn_8020D16C(UnkActor* self) {
+void fn_8020D16C(UnkActor* self) {
     if (fn_8022461C(&self->mPos, self->mLayer) == 0x39) {
         fn_8013CC50(self->mLayer, &self->mPos, 0x15B, 0, 1, NULL, NULL, 1, lbl_8053FA08);
         fn_8013CC50(self->mLayer, &self->mPos, 0x15C, -1, 0, NULL, NULL, 1, lbl_8053FA08);

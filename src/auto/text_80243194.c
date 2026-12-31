@@ -9,3 +9,7 @@ typedef struct UnkPlayer {
     /* 0x4 */ s32 unk_0x4; // player index
 } UnkPlayer;
 
+u8 fn_8022E438(s32 index, s32 otherIndex);
+u8 fn_80243194(UnkPlayer* player, s32 otherIndex) {
+    return fn_8022E438(player->unk_0x4, otherIndex);
+}

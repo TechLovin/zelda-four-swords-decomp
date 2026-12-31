@@ -53,7 +53,32 @@ typedef struct UnkStruct_80529DEC {
     /* 0x3C */ void* unk_0x3C;
     /* 0x40 */ void* unk_0x40;
     /* 0x44 */ void* unk_0x44;
+    /* 0x48 */ u8 unk_0x48[0x1FA];
+    /* 0x242 */ u8 unk_0x242;
 } UnkStruct_80529DEC; /* only the start is known */
+
+/* Virtual destructor of the objects at 0x04 - 0x10 of UnkStruct_8053AD68 */
+class UnkClass_8037A768_Member {
+public:
+    /* vtable pointer at 0x00 */
+    /* 0x08 */ virtual ~UnkClass_8037A768_Member();
+};
+
+/* Virtual functions of the objects at 0x14 / 0x18 of UnkStruct_8053AD68 */
+class UnkClass_8053AD68_0x14 {
+public:
+    /* vtable pointer at 0x00 */
+    /* 0x08 */ virtual ~UnkClass_8053AD68_0x14();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+};
+
+extern "C" void dtor_80084580(void* ptr); /* operator delete */
 
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x7E];

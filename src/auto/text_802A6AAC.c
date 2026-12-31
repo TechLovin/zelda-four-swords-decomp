@@ -22,3 +22,28 @@ typedef struct UnkStruct_802A6AAC {
 extern void* lbl_8053AC98;
 
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 layer, u16 tile);
+
+void fn_802A6AAC(UnkStruct_802A6AAC* self, s32 arg1) {
+    switch (self->mTile) {
+    case 0x12:
+    case 0x41:
+    case 0x68:
+        fn_802A3948(lbl_8053AC98, &self->mPos, arg1, self->mLayer, 0x13);
+        break;
+    case 0x43:
+    case 0x50:
+    case 0x6A:
+        fn_802A3948(lbl_8053AC98, &self->mPos, arg1, self->mLayer, 0x51);
+        break;
+    case 0x14:
+    case 0x52:
+        fn_802A3948(lbl_8053AC98, &self->mPos, arg1, self->mLayer, 0x15);
+        break;
+    case 0x15A:
+        fn_802A3948(lbl_8053AC98, &self->mPos, arg1, self->mLayer, 0x360);
+        break;
+    case 0x13:
+    case 0x69:
+        break;
+    }
+}

@@ -741,10 +741,6 @@ static inline void GXColor1u32(const u32 color) {
     GXWGFifo.u32 = color;
 }
 
-static inline u32 packColor(u8 r, u8 g, u8 b, u8 a) {
-    return (r << 24) | (g << 16) | (b << 8) | a;
-}
-
 static inline void GXTexCoord2u16(const u16 s, const u16 t) {
     GXWGFifo.u16 = s;
     GXWGFifo.u16 = t;
@@ -2850,7 +2846,8 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    JUTColor color(packColor(0xFF, 0xFF, 0xFF, self->mColorAlpha));
+    JUTColor color(0xFFFFFFFF);
+    color.set((color & 0xFFFFFF00) | self->mColorAlpha);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
     GXPosition3f32(x, y, z);

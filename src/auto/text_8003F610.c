@@ -9904,6 +9904,7 @@ s32 fn_80064E3C(void* data, u32 start, u32* length, s32 accessOptions, BOOL read
     return error;
 }
 
+#pragma auto_inline on
 s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
     s32 error = DS_InvalidMemory;
     u32 start;
@@ -9936,7 +9937,7 @@ s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
     }
     return error;
 }
-
+#pragma auto_inline reset
 s32 TRKInitializeTarget(void) {
     gTRKState.stopped = TRUE;
     gTRKState.msr = fn_800636A0();

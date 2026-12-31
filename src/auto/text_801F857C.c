@@ -23,3 +23,24 @@ struct UnkStruct_801F857C {
 };
 
 extern "C" void fn_80456120(UnkObject* self);
+
+extern "C" void fn_801F857C(UnkStruct_801F857C* self) {
+    for (u32 i = 0; i < 0x400; i++) {
+        if (self->mActors[i] != 0) {
+            fn_80456120(self->unk_0x100C[i]);
+            delete self->mActors[i];
+            self->mActors[i] = 0;
+
+            if ((s32)(i + 1) == self->mCount) {
+                s32 last;
+                for (last = self->mCount - 2; last >= 0; last--) {
+                    if (self->mActors[last] != 0) {
+                        break;
+                    }
+                }
+                self->mCount = last + 1;
+            }
+        }
+    }
+    fn_80456120(self->unk_0x200C);
+}

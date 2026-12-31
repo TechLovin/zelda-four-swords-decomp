@@ -34,6 +34,13 @@ typedef struct UnkActor {
 
 extern const f32 lbl_8053F748; // 32.0f
 
+static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}
+
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
@@ -42,3 +49,24 @@ UnkScene* fn_802D6A9C(void);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8022E438(s32 index, s32 otherIndex);
 u8 fn_80239B64(s32 index, const UnkRect* rect, s32 layer, s32 arg3, u8 arg4, u8 arg5);
+
+BOOL fn_801F2A10(UnkActor* self, s32 player, s32 arg2, u8 arg3, u8 arg4) {
+    UnkRect rect;
+    s32 i;
+
+    rect.left = self->unk_0x60.left + self->mPos.x;
+    rect.top = self->unk_0x60.top + self->mPos.y - self->mPos.z;
+    rect.right = self->unk_0x60.right + self->mPos.x;
+    rect.bottom = self->unk_0x60.bottom + self->mPos.y - self->mPos.z;
+
+    for (i = 0; i < 4; i++) {
+        s32 layer = self->mLayer;
+
+        if ((UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 ||
+             !(__fabsf(self->mPos.z - fn_8023E724(i)->z) > lbl_8053F748)) &&
+            !fn_8022E438(i, player) && fn_80239B64(i, &rect, self->mLayer, arg2, arg3, arg4)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

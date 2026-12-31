@@ -68,7 +68,7 @@ struct UnkStruct_80529CA0 {
 
     UnkJobIterator begin() { return UnkJobIterator(mHead); }
 
-    bool getFirst(UnkStruct_80401FA0** job) {
+    bool getFirst(void** job) {
         *job = mHead;
         return *job != 0;
     }
@@ -100,14 +100,14 @@ struct UnkStruct_80529CA0 {
 extern "C" void* fn_80402054(void* param) {
     UnkStruct_80529CA0* queue = (UnkStruct_80529CA0*)param;
 
-    JKRThread(fn_80045214(), 0);
+    {
+        JKRThread thread(fn_80045214(), 0);
+        fn_80085674(&thread, -1);
+    }
 
     while (queue->waitMessage()) {
-        while (TRUE) {
-            UnkJobIterator job(queue->mHead);
-            if (!job.isValid()) {
-                break;
-            }
+        UnkJobIterator job;
+        while ((job = queue->begin()).isValid()) {
             queue->remove(job.get());
             job->execute();
         }

@@ -3262,7 +3262,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8021FB94.c"),
             Object(NonMatching, "auto/text_8021FDB8.c"),
             Object(NonMatching, "auto/text_8021FFB4.c"),
-            Object(NonMatching, "auto/text_802201D8.c"),
+            Object(Matching, "auto/text_802201D8.c"),
             Object(NonMatching, "auto/text_80220230.c"),
             Object(NonMatching, "auto/text_80220274.c"),
             Object(NonMatching, "auto/text_802202CC.c"),

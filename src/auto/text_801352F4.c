@@ -52,6 +52,24 @@ s32 fn_8030AAF4(s32 arg0);
 void fn_8037A708(void* arg0);
 
 void fn_80021840(void);
+void fn_80136500(UnkStruct_8053AAF8* self) {
+    u8 paused = lbl_8053AAF8->unk_0x94;
+
+    if (lbl_8053AAF8->unk_0x96 != 0) {
+        paused = TRUE;
+    }
+    if (lbl_8053AAF8->unk_0x7E == 0 && fn_8037F1E4(0)) {
+        paused = TRUE;
+    }
+    if (self->unk_0xFE == 1 && !paused) {
+        self->unk_0xFC++;
+        if (self->unk_0xFC >= 60) {
+            self->unk_0xFC = 0;
+            self->unk_0xF8++;
+        }
+    }
+}
+
 void fn_801365A8(void) {
     fn_80021840();
 }

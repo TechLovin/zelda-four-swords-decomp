@@ -661,6 +661,16 @@ void fn_800A4870(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800A4874(const J2DWindowEx* __restrict self, J2DWindowExMaterial* __restrict material) {
+    material->mFrameMaterial[0] = self->mFrameMaterial[0];
+    material->mFrameMaterial[1] = self->mFrameMaterial[1];
+    material->mFrameMaterial[2] = self->mFrameMaterial[2];
+    material->mFrameMaterial[3] = self->mFrameMaterial[3];
+    material->mContentsMaterial = self->mContentsMaterial;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800A48A0(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
     self->draw(TBox2(TVec2(x, y), x + width, y + height));
 }

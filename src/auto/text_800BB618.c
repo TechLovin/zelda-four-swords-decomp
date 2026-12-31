@@ -90,6 +90,8 @@ extern void* lbl_8049B8E4[];                  /* J3DIndBlockFull's vtable */
 
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
 void* fn_80084370(u32 size);                                                /* operator new */
+s32 fn_800BC19C(J3DDisplayListObj* self, u32 maxSize); /* J3DDisplayListObj::newDisplayList */
+void fn_800BC2DC(J3DDisplayListObj* self);             /* J3DDisplayListObj::callDL */
 void fn_800D3DB4(J3DIndBlockFull* self);
 void fn_800E48EC(J3DIndTexMtx* dst, const J3DIndTexMtx* src);
 J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete);

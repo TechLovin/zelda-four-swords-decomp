@@ -69,3 +69,36 @@ static inline void setSoundIDs(UnkSoundObject_804578F4* self, JAISoundID id1, JA
     self->unk_0x54 = id1;
     self->unk_0x58 = id2;
 }
+
+UnkSoundObject_804578F4* fn_804578F4(UnkSoundObject_804578F4* self, const UnkVec3f* pos, JKRHeap* heap, u8 numHandles) {
+    JAISoundID id1;
+    JAISoundID id2;
+
+    fn_8003EE34(&self->mSoundObject, (void*)pos, numHandles, heap);
+    fn_8007E6F4(&self->mDisposer);
+    self->mSoundObject.vtable = lbl_804B1E28;
+    self->mDisposer.vtbl = lbl_804B1E28 + 0x24;
+    self->unk_0x31 = 1;
+    self->mSourcePosition = pos;
+    if (pos != NULL) {
+        self->mPositionCopy.x = pos->x;
+        self->mPositionCopy.y = pos->y;
+        self->mPositionCopy.z = pos->z;
+        self->mSoundObject.mPosition = &self->mPositionCopy;
+    } else {
+        self->mSoundObject.mPosition = NULL;
+    }
+    self->unk_0x44 = 0;
+    self->unk_0x45 = 0;
+    self->unk_0x50 = 0;
+    self->unk_0x51 = 0;
+    self->unk_0x52 = 0;
+    self->unk_0x4C = lbl_80543E70;
+    self->unk_0x48 = lbl_80543E68;
+    id1.mId = 0x400A5;
+    self->unk_0x54 = id1;
+    id2.mId = 0x3006D;
+    self->unk_0x58 = id2;
+    self->unk_0x30 = 0;
+    return self;
+}

@@ -28,7 +28,7 @@ BOOL fn_801F305C(UnkActor* self) {
     BOOL result = checkPlayerHits(self);
 
     if (!result) {
-        return fn_801F2DB4(self, 'NULL', 'NULL', NULL);
+        result = fn_801F2DB4(self, 'NULL', 'NULL', NULL);
     }
     return result;
 }

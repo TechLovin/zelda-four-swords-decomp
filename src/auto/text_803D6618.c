@@ -43,10 +43,12 @@ static inline void setUnk7F8(UnkStruct_8053AB10_24* obj, s32 value) {
 }
 
 void fn_803D6618(UnkStruct_803D6618* arg0) {
-    if (arg0->unk_0x234 != -1) {
-        setUnk7F8(lbl_8053AB10->unk_0x24, arg0->unk_0x234);
+    s32 value = arg0->unk_0x234;
+
+    if (value != -1) {
+        requestUnk7F8(value);
     } else {
-        setUnk7F8(lbl_8053AB10->unk_0x24, -1);
+        requestUnk7F8(-1);
     }
 
     if (arg0->unk_0x23C > 0) {

@@ -14,3 +14,7 @@ s16 fn_803A3060(void *arg0) {
     return M2C_FIELD(arg0, s16 *, 0x192);
 }
 
+s16 fn_803A3068(void *arg0) {
+    return M2C_FIELD(arg0, s16 *, 0x190);
+}
+

@@ -187,7 +187,63 @@ public:
 private:
     BOOL mLevel;
 };
+
+/* JASMemChunkPool<1024, JASThreadingModel::ObjectLevelLockable>, same as in text_80028268.c */
+struct JASMemChunkPool {
+    struct MemoryChunk {
+        bool checkArea(void* ptr) { return mBuffer <= (u8*)ptr && (u8*)ptr < mBuffer + sizeof(mBuffer); }
+        void free(void* ptr) { mChunks--; }
+        bool isEmpty() { return mChunks == 0; }
+        MemoryChunk* getNextChunk() { return mNextChunk; }
+        void setNextChunk(MemoryChunk* chunk) { mNextChunk = chunk; }
+
+        /* 0x00 */ MemoryChunk* mNextChunk;
+        /* 0x04 */ u32 mUsedSize;
+        /* 0x08 */ u32 mChunks;
+        /* 0x0C */ u8 mBuffer[0x400];
+    }; // size 0x40C
+
+    bool free(void* ptr) {
+        JASMutexLock lock(&mMutex);
+        MemoryChunk* chunk = mChunk;
+        MemoryChunk* prevChunk = 0;
+
+        while (chunk != 0) {
+            if (chunk->checkArea(ptr)) {
+                chunk->free(ptr);
+                if (chunk != mChunk && chunk->isEmpty()) {
+                    MemoryChunk* nextChunk = chunk->getNextChunk();
+                    dtor_80084580(chunk);
+                    prevChunk->setNextChunk(nextChunk);
+                }
+                return true;
+            }
+            prevChunk = chunk;
+            chunk = chunk->getNextChunk();
+        }
+        return false;
+    }
+
+    /* 0x00 */ OSMutex mMutex;
+    /* 0x18 */ MemoryChunk* mChunk;
+}; // size 0x1C
+
+/* JKRThread::waitMessage */
+static inline OSMessage JASThread_waitMessage(JASThread* self, BOOL* received) {
+    OSMessage message;
+    BOOL result = fn_80042FE4(&self->mMessageQueue, &message, 0);
+
+    if (received != 0) {
+        *received = result;
+    }
+    return message;
+}
 #pragma cplusplus reset
+
+typedef struct JASMemChunkPool JASMemChunkPool;
+
+JASMemChunkPool* fn_80028C14(void);              // JASKernel::getCommandHeap
+void* fn_80085674(void* self, s16 shouldDelete); // JKRThread's destructor
 
 JSUTree* fn_80028D24(JSUTree* self, s16 shouldDelete) {
     if (self != NULL) {

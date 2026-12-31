@@ -85,3 +85,14 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80112E68(UnkActor_80112E68* self) {
+    fn_8010DF58(self);
+    if (self->unk_0x230 == 0) {
+        s32 baseIndex = lbl_80464704[self->unk_0x234];
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        fn_801F06F0(self, lbl_804647B0, baseIndex + self->unk_0x270, lbl_8053C644, lbl_8053C644, &params, 7);
+    }
+}

@@ -43,6 +43,13 @@ void* fn_802D6A9C(void);
 void fn_802D7844(void* self, u8 value, s32 index);
 
 static inline void setStatusBytes(u8 arg0, u8 arg1) {
-    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65 = arg0;
-    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64 = arg1;
+    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x65 = arg1;
+    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x64 = arg0;
+}
+
+void fn_80215BCC(UnkStruct_80215BCC* self, s32 index) {
+    if (self->entries[index].status.unk_0x0 && !fn_801ED7B0(&self->entries[index].status)) {
+        setStatusBytes(self->entries[index].status.unk_0x8, self->entries[index].status.unk_0x9);
+        fn_802D7844(fn_802D6A9C(), 1, self->entries[index].unk_0x0);
+    }
 }

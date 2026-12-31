@@ -46,6 +46,8 @@ typedef struct UnkActor {
     /* 0x3AF */ u8 unk_0x3AF;
     /* 0x3B0 */ u8 unk_0x3B0;
     /* 0x3B1 */ u8 unk_0x3B1;
+    /* 0x3B4 */ s32 unk_0x3B4;
+    /* 0x3B8 */ UnkStruct_3B8* unk_0x3B8;
 } UnkActor;
 
 typedef struct UnkActorState {

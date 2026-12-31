@@ -12,9 +12,34 @@ typedef enum GXCullMode {
 
 class J2DPane;
 struct J2DAnmTransform;
+struct J2DAnmColor;
+struct J2DAnmTexPattern;
+struct J2DAnmTextureSRTKey;
+struct J2DAnmTevRegKey;
 struct J2DAnmVisibilityFull;
 struct J2DAnmVtxColor;
 struct JSUPtrLink;
+
+/* What J2DPane::setAnimation dispatches on; names follow the overload each kind selects */
+typedef enum J2DAnmKind {
+    J2D_ANM_KIND_TRANSFORM = 0,
+    J2D_ANM_KIND_COLOR = 1,
+    J2D_ANM_KIND_TEX_PATTERN = 2,
+    J2D_ANM_KIND_TEXTURE_SRT = 4,
+    J2D_ANM_KIND_TEV_REG = 5,
+    J2D_ANM_KIND_VISIBILITY = 6,
+    J2D_ANM_KIND_VTX_COLOR = 7
+} J2DAnmKind;
+
+struct J2DAnmBase {
+    J2DAnmKind getKind() const { return mKind; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ J2DAnmKind mKind;
+}; // size 0x10
 struct JSUPtrList;
 
 extern "C" {

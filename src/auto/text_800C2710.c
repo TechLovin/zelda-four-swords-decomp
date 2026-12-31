@@ -576,8 +576,7 @@ typedef struct J3DAnmColorFullData {
 /* The base class of J3DAnmColorFull; fn_800C6BFC returns its kind, 1 */
 #pragma cplusplus on
 typedef struct J3DAnmColor {
-    J3DAnmColor() {}
-    J3DAnmColor(void* vtbl);
+    inline J3DAnmColor();
     inline J3DAnmColor* construct();
 
     /* 0x00 */ J3DAnmBase base;

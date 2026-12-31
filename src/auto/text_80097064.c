@@ -37,3 +37,7 @@ void fn_800A219C(void) {
 
 }
 
+void fn_800A21A8(void) {
+
+}
+

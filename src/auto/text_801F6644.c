@@ -20,3 +20,9 @@ typedef struct UnkObjectManager {
     /* 0x2014 */ s32 unk_0x2014; /* index of the object to check first */
 } UnkObjectManager;
 
+s32 fn_801F6644(UnkObjectManager* self, s32 index) {
+    if (self->mObjects[index]->unk_0x4 == 0) {
+        return self->unk_0x100C[index];
+    }
+    return self->unk_0x200C;
+}

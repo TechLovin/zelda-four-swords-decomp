@@ -506,7 +506,7 @@ JKRArchive* fn_8007BD24(JKRArchive* self, s16 shouldDelete) {
 
 /* JKRArchive::isSameName */
 #pragma cplusplus on
-extern "C" bool fn_8007BD84(JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
+extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
     if (name->mHash != nameHash) {
         return false;
     }

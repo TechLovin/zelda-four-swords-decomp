@@ -416,12 +416,12 @@ void fn_800A7338(void) {
 
 }
 
-J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
+#pragma cplusplus on
+extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
     J2DTevOrder_setTevOrderInfo(self, &lbl_8053BAF8);
     return self;
 }
 
-#pragma cplusplus on
 extern "C" J2DTevBlock1* fn_800A73A4(J2DTevBlock1* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80499ED0;
@@ -860,7 +860,8 @@ u32 fn_800B00E4(void) {
 extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DGXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
     JUTColor defaultColor(white);
-    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u16* materialID = factory->mpMaterialID;
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[materialID[idx]];
 
     if (initData->mMatColorIdx[no] != 0xFFFF) {
         return JUTColor(factory->mpMatColor[initData->mMatColorIdx[no]]);

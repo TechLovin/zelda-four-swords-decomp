@@ -442,6 +442,18 @@ void* fn_8009209C(JUTResReference* self, void* stream, u32 resType, void* archiv
     return fn_800921F8(self, resType, archive);
 }
 
+JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {
+    if (self != NULL) {
+        self->vtable = lbl_80499510;
+        fn_8004BA50(self->mPreRetraceCallback);
+        fn_8004BA94(self->mPostRetraceCallback);
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_80092EF0(void) {
     extern s8 lbl_8053A98C;
     lbl_8053A98C = 0;

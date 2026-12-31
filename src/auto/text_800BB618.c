@@ -89,3 +89,7 @@ void fn_800BFD68(void) {
 
 }
 
+void fn_800BFD6C(void) {
+
+}
+

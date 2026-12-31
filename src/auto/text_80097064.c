@@ -807,6 +807,7 @@ J2DPane* fn_800961C8(J2DPane* self, u64 tag);                          /* J2DPan
 bool fn_80096328(J2DPane* self, const ResTIMG* img);                   /* J2DPane::isUsed */
 void fn_80096578(J2DPane* self, s32 cullMode);                         /* J2DPane::setCullMode */
 bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white); /* J2DWindowEx::getBlackWhite */
+void fn_800A3670(J2DWindowEx* self, J3DTevStage* stage, u32 type);    /* J2DWindowEx::setTevStage */
 bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the frame material is set and not shared with an earlier one */
 void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm);                 /* J2DMaterial::setAnimation */
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                    /* PSMTXConcat */
@@ -1840,12 +1841,10 @@ extern "C" void fn_8009C5FC(J2DScreen* self) {
 #pragma cplusplus on
 extern "C" bool fn_8009C7B0(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive);
 extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive) {
-    void* resource;
-
     if (archive == NULL) {
         return false;
     }
-    resource = fn_800832A0(name, archive);
+    void* resource = fn_800832A0(name, archive);
     if (resource != NULL) {
         s32 size = archive->getExpandedResSize(resource);
         JSUMemoryInputStream stream(resource, size);
@@ -3058,7 +3057,7 @@ void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
 #pragma cplusplus on
 extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
-    u32 blockNum = JUTDataFileHeader_getBlockNum(file);
+    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
 

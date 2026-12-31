@@ -1038,22 +1038,23 @@ u8 fn_800DDB0C(void *arg0) {
 }
 
 void fn_800DDB70(J3DTevBlock16* self) {
+    u32 i = 0;
     u8* start;
-    u32 i;
+    u8* reg;
+    u16 texNo;
 
     GDSetCurrOffset(self->mTexNoOffset);
-    start = GDGetCurrPointer();
-    for (i = 0;; i++) {
-        u16 texNo;
-        u8* reg = GDGetCurrPointer();
-
+    start = lbl_8053A760->ptr;
+    while (TRUE) {
+        reg = lbl_8053A760->ptr;
         if (!fn_800C176C(reg)) {
             break;
         }
         texNo = fn_800C1790(reg);
         fn_800C179C(i, &texNo);
+        i++;
     }
-    fn_80040F90(start, GDGetCurrPointer() - start);
+    fn_80040F90(start, lbl_8053A760->ptr - start);
 }
 
 void fn_800DDC1C(J3DTevBlock16* block, u32 idx, u16 texNo) {

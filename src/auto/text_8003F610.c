@@ -756,7 +756,10 @@ typedef struct CARDControl {
     /* 0x084 */ struct CARDDir* currentDir;
     /* 0x088 */ u16* currentFat;
     /* 0x08C */ OSThreadQueue threadQueue;
-    /* 0x094 */ u8 unk_0x94[0x18];
+    /* 0x094 */ u8 cmd[9];
+    /* 0x0A0 */ s32 cmdlen;
+    /* 0x0A4 */ volatile u32 mode;
+    /* 0x0A8 */ s32 retry;
     /* 0x0AC */ s32 repeat;
     /* 0x0B0 */ u32 addr;
     /* 0x0B4 */ void* buffer;
@@ -6625,6 +6628,18 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     SET_REG_FIELD(tevReg, 3, 4, d);
     GX_WRITE_BP_REG(tevReg);
     __GXData->teva[stage] = tevReg;
+    __GXData->bpSent = 0;
+}
+
+void fn_8005ED8C(s32 stage, s32 sel) {
+    u32* Kreg = &__GXData->tevKsel[stage >> 1];
+
+    if (stage & 1) {
+        SET_REG_FIELD(*Kreg, 5, 19, sel);
+    } else {
+        SET_REG_FIELD(*Kreg, 5, 9, sel);
+    }
+    GX_WRITE_BP_REG(*Kreg);
     __GXData->bpSent = 0;
 }
 

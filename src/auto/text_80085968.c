@@ -158,6 +158,7 @@ void fn_800838F4(void* ptr, JKRHeap* heap);                                     
 void fn_80085CB8(JKRUnitHeap* self);                                                    /* clears the bitmap */
 }
 extern "C" bool fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+extern "C" bool fn_800866D4(JKRUnitHeap* self, s32 index);       /* whether the unit is used */
 #pragma cplusplus reset
 
 JSUPtrList* fn_80085968(JSUPtrList* self, s16 shouldDelete) {

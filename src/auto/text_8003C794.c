@@ -131,6 +131,13 @@ void* fn_8003C878(void** self, s16 flag) {
     return self;
 }
 
+extern void* lbl_804916A0[];
+
+/* inline base class constructor */
+static inline void UnkAudience_construct(void** self) {
+    *self = lbl_804916A0;
+}
+
 void fn_8003C8D8(UnkAudienceParam* self) {
     self->unk_0x3C = (self->unk_0x20 - self->unk_0x1C) / self->unk_0x10;
     self->unk_0x40 = (self->unk_0x18 - self->unk_0x1C) / self->unk_0x14;

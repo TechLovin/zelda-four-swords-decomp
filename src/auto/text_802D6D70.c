@@ -109,6 +109,13 @@ typedef struct UnkStruct_8050EC80 {
 } UnkStruct_8050EC80;
 
 extern UnkStruct_8050EC80 lbl_8050EC80;
+typedef struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 pad_0x000[0x128];
+    /* 0x128 */ s32 unk_0x128;
+    /* 0x12C */ s32 unk_0x12C;
+} UnkStruct_80529DEC; /* the rest isn't known yet */
+
+extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_804A9530[19][4];
@@ -204,7 +211,7 @@ void fn_802D78B4(void* self, s32 index, u8 value) {
     if (value) {
         lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 |= 1 << index;
     } else {
-        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ -1;
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 &= (1 << index) ^ 0xFFFFFFFFFFFFFFFFULL;
     }
 }
 

@@ -772,6 +772,22 @@ UnkStruct_800C54B4* fn_800C54B4(UnkStruct_800C54B4* self) {
     return self;
 }
 
+J3DAnmColor* fn_800C5AD0(J3DAnmColor* self, s16 flag) {
+    if (self != NULL) {
+        self->base.vtable = lbl_8049A930;
+        if (&self->mUpdateMaterialName != NULL) {
+            self->mUpdateMaterialName.vtable = lbl_804994B0;
+        }
+        if (self != NULL) {
+            self->base.vtable = lbl_8049AA08;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 s32 fn_800C6A4C(void) {
     return 2;
 }

@@ -44,6 +44,14 @@ void fn_8008D8E4(void);
 void fn_80092AF0(void);
 void fn_8009304C(JUTXfb* self);
 
+static inline u8 getResetByte(int index) {
+    return lbl_80529DEC.unk_0x216[index];
+}
+
+static inline void setSavedByte(int index, u8 value) {
+    ((u8*)0x80700000)[index] = value;
+}
+
 static inline void saveResetData(void) {
     int i;
     int j;

@@ -121,6 +121,32 @@ struct JAISound {
 }; // size 0x98
 
 struct JASAramStream {
+    void setPitch(f32 pitch) { mPitch = pitch; }
+
+    void setVolume(f32 volume) {
+        for (s32 i = 0; i < 6; i++) {
+            mVolume[i] = volume;
+        }
+    }
+
+    void setPan(f32 pan) {
+        for (s32 i = 0; i < 6; i++) {
+            mPan[i] = pan;
+        }
+    }
+
+    void setFxMix(f32 fxMix) {
+        for (s32 i = 0; i < 6; i++) {
+            mFxMix[i] = fxMix;
+        }
+    }
+
+    void setDolby(f32 dolby) {
+        for (s32 i = 0; i < 6; i++) {
+            mDolby[i] = dolby;
+        }
+    }
+
     /* 0x000 */ u8 unk_0x0[0x178];
     /* 0x178 */ f32 mPitch;
     /* 0x17C */ f32 mVolume[6];

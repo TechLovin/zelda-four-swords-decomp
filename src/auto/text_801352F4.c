@@ -15,7 +15,8 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0x64 */ s32 unk_0x64;
     /* 0x68 */ u8 unk_0x68[0x16];
     /* 0x7E */ u8 unk_0x7E;
-    /* 0x7F */ u8 unk_0x7F[4];
+    /* 0x7F */ u8 unk_0x7F[3];
+    /* 0x82 */ u8 unk_0x82; // one bit per player
     /* 0x83 */ u8 unk_0x83;
     /* 0x84 */ u8 unk_0x84;
     /* 0x85 */ u8 unk_0x85[0xF];
@@ -62,7 +63,8 @@ BOOL fn_80136320(UnkStruct_8053AAF8* self) {
     if (lbl_8053AAF8 != NULL) {
         s32 state = self->unk_0x4C;
 
-        if (state == 0 || (state >= 1 && state <= 6) || state == 9 || state == 12) {
+        if (state == 0 || state == 2 || state == 1 || state == 3 || state == 4 || state == 5 || state == 6 ||
+            state == 9 || state == 12) {
             return TRUE;
         }
     }

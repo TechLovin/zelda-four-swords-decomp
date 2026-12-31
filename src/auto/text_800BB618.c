@@ -282,7 +282,6 @@ void fn_800BC488(void) {
 }
 
 extern u8 lbl_8049A414[];
-void dtor_80084580(void* ptr);
 void* fn_800BC48C(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049A414;

@@ -36,3 +36,25 @@ extern const f32 lbl_80543478; /* 1.0f */
 
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 void fn_803BC6F0(UnkStruct_803C6690* self, s32 arg1, f32 ratio);
+
+#pragma use_lmw_stmw on
+void fn_803C6690(UnkStruct_803C6690* self) {
+    s16 delay = lbl_8050DB0C.unk_0x1CC;
+    s16 duration = lbl_8050DB0C.unk_0x1CE;
+    s32 end = delay + duration;
+    s32 i;
+
+    self->mTimer++;
+    if (self->mTimer > delay) {
+        for (i = 0; i < 3; i++) {
+            fn_80402940(self->unk_0x38[i], duration, 0, self->unk_0x70[i], lbl_80543458);
+            fn_80402940(self->unk_0x44[i], duration, 0, self->unk_0x64[i], lbl_80543458);
+        }
+        fn_803BC6F0(self, self->unk_0xA4, lbl_80543478 - (f32)(self->mTimer - delay) / (f32)duration);
+    }
+    if (self->mTimer > end) {
+        self->mPrevState = self->mState;
+        self->mState = 5;
+    }
+}
+#pragma use_lmw_stmw reset

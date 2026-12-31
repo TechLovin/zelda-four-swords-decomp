@@ -55,3 +55,31 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+static inline void Vec3f_setPolar(Vec3f* vec, f32 length, s16 angle, f32 z) {
+    f32 cos = cosShort(angle);
+    f32 sin = sinShort(angle);
+    Vec3f_set(vec, sin * length, cos * length, z);
+}
+
+void fn_8020B434(UnkActor* self) {
+    if (self->mState == 1) {
+        s16 angle;
+        f32 cos;
+
+        fn_801F0E34(self, 0x400D8, 0);
+        self->unk_0x60 = lbl_8053F9B8;
+        self->unk_0x64 = lbl_8053F9B8;
+        self->unk_0x68 = lbl_8053F9BC;
+        self->unk_0x6C = lbl_8053F9BC;
+        self->unk_0x70 = self->unk_0x60;
+        self->unk_0x74 = self->unk_0x64;
+        self->unk_0x78 = self->unk_0x68;
+        self->unk_0x7C = self->unk_0x6C;
+        angle = ((self->mDirection & 3) << 14) - 0x6000;
+        cos = cosShort(angle);
+        Vec3f_set(&self->mVelocity, lbl_8053F9C0 * sinShort(angle), lbl_8053F9C0 * cos, lbl_8053F9C4);
+        self->mTimer = 0;
+        self->mState = 2;
+    }
+}

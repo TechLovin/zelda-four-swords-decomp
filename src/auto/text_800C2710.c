@@ -1140,6 +1140,72 @@ typedef struct J3DAnmTevRegKeyLoader {
     /* 0x04 */ J3DAnmTevRegKey* mAnm;
 } J3DAnmTevRegKeyLoader;
 
+typedef struct J3DAnmTransformKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmTransformKey* mAnm;
+} J3DAnmTransformKeyLoader;
+
+typedef struct J3DAnmTextureSRTKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmTextureSRTKey* mAnm;
+} J3DAnmTextureSRTKeyLoader;
+
+typedef struct J3DAnmColorKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmColorKey* mAnm;
+} J3DAnmColorKeyLoader;
+
+typedef struct J3DAnmClusterKeyLoader {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ J3DAnmClusterKey* mAnm;
+} J3DAnmClusterKeyLoader;
+
+typedef struct J3DAnmTextureSRTKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 mDecShift;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u16 mScaleNum;
+    /* 0x10 */ u16 mRotNum;
+    /* 0x12 */ u16 mTransNum;
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mUpdateMaterialIDOffset;
+    /* 0x1C */ u32 mNameTabOffset;
+    /* 0x20 */ u32 mUpdateTexMtxIDOffset;
+    /* 0x24 */ u32 mSRTCenterOffset;
+    /* 0x28 */ u32 mScaleOffset;
+    /* 0x2C */ u32 mRotOffset;
+    /* 0x30 */ u32 mTransOffset;
+    /* 0x34 */ u16 mPostTrackNum;
+    /* 0x36 */ u16 mPostScaleNum;
+    /* 0x38 */ u16 mPostRotNum;
+    /* 0x3A */ u16 mPostTransNum;
+    /* 0x3C */ u32 mPostTableOffset;
+    /* 0x40 */ u32 mPostUpdateMaterialIDOffset;
+    /* 0x44 */ u32 mPostNameTabOffset;
+    /* 0x48 */ u32 mPostUpdateTexMtxIDOffset;
+    /* 0x4C */ u32 mPostSRTCenterOffset;
+    /* 0x50 */ u32 mPostScaleOffset;
+    /* 0x54 */ u32 mPostRotOffset;
+    /* 0x58 */ u32 mPostTransOffset;
+    /* 0x5C */ s32 mTexMtxCalcType;
+} J3DAnmTextureSRTKeyData; /* size = 0x60 */
+
+typedef struct J3DAnmClusterKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u8 unk_0x0C[0x4];
+    /* 0x10 */ u32 mTableOffset;
+    /* 0x14 */ u32 mWeightOffset;
+} J3DAnmClusterKeyData;
+
+void fn_800CFE2C(void* self, J3DAnmTransformKey* __restrict anm, const J3DAnmTransformKeyData* __restrict data);
+void fn_800CFEF0(void* self, J3DAnmTextureSRTKey* __restrict anm, const J3DAnmTextureSRTKeyData* __restrict data);
+void fn_800D00F0(void* self, J3DAnmColorKey* __restrict anm, const J3DAnmColorKeyData* __restrict data);
+void fn_800D0204(void* self, J3DAnmClusterKey* __restrict anm, const J3DAnmClusterKeyData* __restrict data);
+
 /* The full animation loaders share one layout; each casts the animation to its own type */
 typedef struct J3DAnmFullLoader {
     /* 0x00 */ void* vtable;

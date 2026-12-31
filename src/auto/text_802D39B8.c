@@ -27,3 +27,7 @@ u8 fn_802D39CC(UnkGrid_802D39CC* self) {
     return FALSE;
 }
 
+u8 fn_802D39FC(UnkGrid_802D39CC* self) {
+    return self->mCells[self->mRow][self->mColumn];
+}
+

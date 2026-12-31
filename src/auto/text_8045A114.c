@@ -120,12 +120,12 @@ static inline f32 Audience_calcPan(const Audience* self, const AudibleChannel* c
     f32 distance = channel->mDistance;
     f32 ratio;
 
-    if (distance <= lbl_80543ED0 * lbl_80539D44[0]) {
-        ratio = lbl_80543EB0;
+    if (distance <= 32.0f * lbl_80539D44[0]) {
+        ratio = 0.0f;
     } else {
         ratio = channel->mPosX / distance;
     }
-    return lbl_80543EC4 + ratio * self->mPanPower;
+    return 0.5f + ratio * self->mPanPower;
 }
 
 static inline f32 Audience_calcFxMix(const Audience* self, f32 distance) {

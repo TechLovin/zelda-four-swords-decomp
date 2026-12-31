@@ -635,6 +635,7 @@ typedef struct J3DPEBlockFogOff {
     /* 0xF */ u8 mDither;
 } J3DPEBlockFogOff;
 
+#pragma cplusplus on
 typedef struct J3DFog {
     /* 0x00 */ u8 mType;
     /* 0x01 */ u8 mAdjEnable;
@@ -648,7 +649,6 @@ typedef struct J3DFog {
 } J3DFog; /* size = 0x2C */
 
 /* The base class, for its virtual functions */
-#pragma cplusplus on
 class J3DPEBlock {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

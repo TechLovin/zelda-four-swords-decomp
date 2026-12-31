@@ -19,6 +19,104 @@ typedef struct J3DTevOrder {
     /* 0x03 */ u8 pad;
 } J3DTevOrder; // size 0x4
 
+typedef struct J3DTevSwapModeInfo {
+    /* 0x0 */ u8 mRasSel;
+    /* 0x1 */ u8 mTexSel;
+    /* 0x2 */ u8 unk_0x2[2];
+} J3DTevSwapModeInfo; // size 0x4
+
+typedef struct J3DTevStage {
+    /* 0x0 */ u8 unk_0x0;
+    /* 0x1 */ u8 mTevColorOp;
+    /* 0x2 */ u8 mTevColorAB;
+    /* 0x3 */ u8 mTevColorCD;
+    /* 0x4 */ u8 unk_0x4;
+    /* 0x5 */ u8 mTevAlphaOp;
+    /* 0x6 */ u8 mTevAlphaAB;
+    /* 0x7 */ u8 mTevSwapModeInfo;
+} J3DTevStage; // size 0x8
+
+typedef struct J3DTevStageInfo {
+    /* 0x00 */ u8 mTevMode;
+    /* 0x01 */ u8 mTevColorA;
+    /* 0x02 */ u8 mTevColorB;
+    /* 0x03 */ u8 mTevColorC;
+    /* 0x04 */ u8 mTevColorD;
+    /* 0x05 */ u8 mTevColorOp;
+    /* 0x06 */ u8 mTevColorBias;
+    /* 0x07 */ u8 mTevColorScale;
+    /* 0x08 */ u8 mTevColorClamp;
+    /* 0x09 */ u8 mTevColorReg;
+    /* 0x0A */ u8 mTevAlphaA;
+    /* 0x0B */ u8 mTevAlphaB;
+    /* 0x0C */ u8 mTevAlphaC;
+    /* 0x0D */ u8 mTevAlphaD;
+    /* 0x0E */ u8 mTevAlphaOp;
+    /* 0x0F */ u8 mTevAlphaBias;
+    /* 0x10 */ u8 mTevAlphaScale;
+    /* 0x11 */ u8 mTevAlphaClamp;
+    /* 0x12 */ u8 mTevAlphaReg;
+    /* 0x13 */ u8 unk_0x13;
+} J3DTevStageInfo; // size 0x14
+
+typedef struct J3DTexCoordInfo {
+    /* 0x0 */ u8 mTexGenType;
+    /* 0x1 */ u8 mTexGenSrc;
+    /* 0x2 */ u8 mTexGenMtx;
+    /* 0x3 */ u8 pad;
+} J3DTexCoordInfo; // size 0x4
+
+typedef struct J3DTexCoord {
+    /* 0x0 */ J3DTexCoordInfo mInfo;
+    /* 0x4 */ u16 mTexMtxReg;
+} J3DTexCoord; // size 0x6
+
+typedef struct J3DColorChanInfo {
+    /* 0x0 */ u8 mEnable;
+    /* 0x1 */ u8 mMatSrc;
+    /* 0x2 */ u8 mLightMask;
+    /* 0x3 */ u8 mDiffuseFn;
+    /* 0x4 */ u8 mAttnFn;
+    /* 0x5 */ u8 mAmbSrc;
+    /* 0x6 */ u8 pad[2];
+} J3DColorChanInfo; // size 0x8
+
+typedef struct J3DColorChan {
+    /* 0x0 */ u16 mColorChanID;
+} J3DColorChan; // size 0x2
+
+extern const J3DTevStageInfo lbl_804634F0;    /* j3dDefaultTevStageInfo */
+extern const J3DTevSwapModeInfo lbl_8053BBCC; /* j3dDefaultTevSwapMode */
+extern const J3DTexCoordInfo lbl_80463450[8]; /* j3dDefaultTexCoordInfo */
+extern const J3DColorChanInfo lbl_8053BBD8;   /* j3dDefaultColorChanInfo */
+
+void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info); /* J3DTevStage::setTevStageInfo */
+
+/* J3DTevStage::setTevSwapModeInfo */
+static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x03) | info->mRasSel;
+}
+
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
+    u32 reg = 0;
+    reg = (reg & ~0x0002) | (enable << 1);
+    reg = (reg & ~0x0001) | matSrc;
+    reg = (reg & ~0x0040) | (ambSrc << 6);
+    reg = (reg & ~0x0004) | (((lightMask & 0x01) != 0) << 2);
+    reg = (reg & ~0x0008) | (((lightMask & 0x02) != 0) << 3);
+    reg = (reg & ~0x0010) | (((lightMask & 0x04) != 0) << 4);
+    reg = (reg & ~0x0020) | (((lightMask & 0x08) != 0) << 5);
+    reg = (reg & ~0x0800) | (((lightMask & 0x10) != 0) << 11);
+    reg = (reg & ~0x1000) | (((lightMask & 0x20) != 0) << 12);
+    reg = (reg & ~0x2000) | (((lightMask & 0x40) != 0) << 13);
+    reg = (reg & ~0x4000) | (((lightMask & 0x80) != 0) << 14);
+    reg = (reg & ~0x0180) | ((attnFn == 0 ? 0 : diffuseFn) << 7);
+    reg = (reg & ~0x0200) | ((attnFn != 2) << 9);
+    reg = (reg & ~0x0400) | ((attnFn != 0) << 10);
+    return reg;
+}
+
 typedef struct J3DIndTevStageInfo {
     /* 0x00 */ u8 mIndStage;
     /* 0x01 */ u8 mIndFormat;

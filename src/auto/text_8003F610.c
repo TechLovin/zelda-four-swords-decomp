@@ -6031,6 +6031,11 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     __GXData->bpSent = 0;
 }
 
+void fn_8005F11C(u8 nStages) {
+    SET_REG_FIELD(__GXData->genMode, 4, 10, nStages - 1);
+    __GXData->dirtyState |= 4;
+}
+
 void fn_80060AB4(void) {
     GX_SET_CP_REG(2, 4);
 }

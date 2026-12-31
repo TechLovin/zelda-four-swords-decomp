@@ -597,6 +597,10 @@ void fn_800522B4(void) {
 
 }
 
+s32 fn_80054A48(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x88);
+}
+
 void fn_8005E988(void) {
 
 }

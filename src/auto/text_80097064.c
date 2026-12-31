@@ -403,6 +403,12 @@ void fn_8009F5B8(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" void fn_800A1D4C(J2DDrawPane* self, f32 x, f32 y, f32 width, f32 height) {
+    self->draw(TBox2(x, y, x + width, y + height));
+}
+#pragma cplusplus reset
+
 s32 fn_800A1E78(void) {
     return 0;
 }
@@ -523,8 +529,8 @@ void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const
 }
 
 void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data) {
-    anm->mAttribute = data->mAttribute;
     anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
     anm->mFrame = 0.0f;
     anm->unk_0x10 = data->unk_0x0C;
     anm->unk_0x12 = data->unk_0x0E;

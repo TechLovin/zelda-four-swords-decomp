@@ -697,14 +697,12 @@ s32 fn_8003843C(JASTrack* track) {
 }
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" bool fn_800385AC(JASTrack* track) {
-    if (track->mParent != NULL) {
-        return track->mPaused || fn_800385AC(track->mParent);
+    if (track->mParent == NULL) {
+        return track->mPaused;
     }
-    return track->mPaused;
+    return track->mPaused || fn_800385AC(track->mParent);
 }
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
@@ -846,6 +844,7 @@ struct TTrackLinkList : public TNodeLinkList {
         friend bool operator==(iterator a, iterator b) {
             return (TNodeLinkList::iterator&)a == (TNodeLinkList::iterator&)b;
         }
+        friend bool operator!=(iterator a, iterator b) { return !(a == b); }
     };
 
     static TLinkListNode* Element_toNode(JASTrack* element) { return &element->mNode; }

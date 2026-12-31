@@ -1143,23 +1143,22 @@ void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     } while (dst != decompEnd);
 }
 
-s32 fn_8007E5F0(u8* src) {
-    const char* magic = (const char*)src;
-
-    if (magic[0] == 'Y' && magic[1] == 'a' && magic[3] == '0') {
-        if (magic[2] == 'y') {
+#pragma cplusplus on
+extern "C" s32 fn_8007E5F0(u8* src) {
+    if (src[0] == 'Y' && src[1] == 'a' && src[3] == '0') {
+        if (src[2] == 'y') {
             return 1; /* SZP */
         }
-        if (magic[2] == 'z') {
+        if (src[2] == 'z') {
             return 2; /* SZS */
         }
     }
-    if (magic[0] == 'A' && magic[1] == 'S' && magic[2] == 'R') {
+    if (src[0] == 'A' && src[1] == 'S' && src[2] == 'R') {
         return 3; /* ASR */
     }
     return 0;
 }
-
+#pragma cplusplus reset
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self) {
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
     self->mCallback = NULL;

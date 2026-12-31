@@ -4609,7 +4609,7 @@ extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block,
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CDCD4(J3DModelLoader* __restrict self, const J3DMaterialDLBlock* __restrict block, u32 flags) {
+extern "C" void fn_800CDCD4(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags) {
     J3DMaterialFactory factory;
 
     fn_800C919C(&factory, block);

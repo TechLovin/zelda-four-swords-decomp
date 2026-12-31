@@ -22,3 +22,8 @@ extern UnkPlayerManager* lbl_8053AC90;
 
 void fn_8024CD20(UnkPlayer* player, UnkRect* rect, s32 arg2, s32 arg3, u8 arg4, u8 arg5);
 
+void fn_8022FF8C(s32 index, UnkRect* rect, s32 arg2, s32 arg3, u8 arg4, u8 arg5) {
+    if (lbl_8053AC90 != NULL) {
+        fn_8024CD20(lbl_8053AC90->unk_0x4[index], rect, arg2, arg3, arg4, arg5);
+    }
+}

@@ -1247,12 +1247,18 @@ extern void fn_80061B7C(const char* msg);            // usr_puts_serial
 // TRKReadBuffer
 static inline s32 TRKReadBuffer(TRKBuffer* buffer, void* data, u32 length) {
     s32 error = 0;
-    u32 bytesLeft = buffer->length - buffer->position;
+    u32 bytesLeft;
 
+    if (length == 0) {
+        return 0;
+    }
+
+    bytesLeft = buffer->length - buffer->position;
     if (length > bytesLeft) {
         error = DSERR_MessageBufferReadError;
         length = bytesLeft;
     }
+
     fn_80003488(data, &buffer->data[buffer->position], length);
     buffer->position += length;
     return error;
@@ -6133,12 +6139,12 @@ void fn_8005F11C(u8 nStages) {
 void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op) {
     u32 reg = __GXData->cmode0;
 
-    reg = (reg & ~0x800) | ((type == 3) << 11);
-    reg = (reg & ~1) | (type & 1);
-    reg = (reg & ~2) | ((type == 2) << 1);
-    reg = (reg & ~0xF000) | (op << 12);
-    reg = (reg & ~0x700) | (srcFactor << 8);
-    reg = (reg & ~0xE0) | (dstFactor << 5);
+    SET_REG_FIELD(reg, 1, 11, type == 3);
+    SET_REG_FIELD(reg, 1, 0, type);
+    SET_REG_FIELD(reg, 1, 1, type == 2);
+    SET_REG_FIELD(reg, 4, 12, op);
+    SET_REG_FIELD(reg, 3, 8, srcFactor);
+    SET_REG_FIELD(reg, 3, 5, dstFactor);
     GX_WRITE_BP_REG(reg);
     __GXData->cmode0 = reg;
     __GXData->bpSent = 0;
@@ -6162,16 +6168,15 @@ void fn_8005F50C(u8 updateEnable) {
     __GXData->bpSent = 0;
 }
 
-void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable) {
-    GXData* gx = __GXData;
-    u32 reg = gx->zmode;
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable) {
+    u32 reg = __GXData->zmode;
 
     SET_REG_FIELD(reg, 1, 0, compareEnable);
     SET_REG_FIELD(reg, 3, 1, func);
     SET_REG_FIELD(reg, 1, 4, updateEnable);
     GX_WRITE_BP_REG(reg);
-    gx->zmode = reg;
-    gx->bpSent = 0;
+    __GXData->zmode = reg;
+    __GXData->bpSent = 0;
 }
 
 void fn_8005F674(u8 dither) {
@@ -6214,20 +6219,18 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
 void fn_80060138(u32* left, u32* top, u32* width, u32* height) {
     u32 scis0 = __GXData->suScis0;
     u32 scis1 = __GXData->suScis1;
-    u32 lf = GET_REG_FIELD(scis0, 11, 12);
-    u32 tp = GET_REG_FIELD(scis0, 11, 0);
 
-    *left = lf - 342;
-    *top = tp - 342;
-    *width = GET_REG_FIELD(scis1, 11, 12) - lf + 1;
-    *height = GET_REG_FIELD(scis1, 11, 0) - tp + 1;
+    *left = GET_REG_FIELD(scis0, 11, 12) - 342;
+    *top = GET_REG_FIELD(scis0, 11, 0) - 342;
+    *width = GET_REG_FIELD(scis1, 11, 12) - GET_REG_FIELD(scis0, 11, 12) + 1;
+    *height = GET_REG_FIELD(scis1, 11, 0) - GET_REG_FIELD(scis0, 11, 0) + 1;
 }
 
 void fn_80060180(s32 xOffset, s32 yOffset) {
     u32 reg = 0;
 
-    reg = (reg & ~0x3FF) | (((u32)(xOffset + 342) >> 1) & 0x3FF);
-    reg = (reg & ~0xFFC00) | ((((u32)(yOffset + 342) >> 1) << 10) & 0xFFC00);
+    SET_REG_FIELD(reg, 10, 0, (u32)(xOffset + 342) >> 1);
+    SET_REG_FIELD(reg, 10, 10, (u32)(yOffset + 342) >> 1);
     SET_REG_FIELD(reg, 8, 24, 0x59);
     GX_WRITE_BP_REG(reg);
     __GXData->bpSent = 0;
@@ -6239,12 +6242,16 @@ void fn_800601C0(s32 mode) {
 }
 
 void fn_800601E8(s32 matIdxAttr) {
+    u32 reg;
+
     if (matIdxAttr < 5) {
-        GX_WRITE_CP_REG(0x30, __GXData->matIdxA);
-        GX_WRITE_XF_REG(0x18, __GXData->matIdxA);
+        reg = __GXData->matIdxA;
+        GX_WRITE_CP_REG(0x30, reg);
+        GX_WRITE_XF_REG(0x18, reg);
     } else {
-        GX_WRITE_CP_REG(0x40, __GXData->matIdxB);
-        GX_WRITE_XF_REG(0x19, __GXData->matIdxB);
+        reg = __GXData->matIdxB;
+        GX_WRITE_CP_REG(0x40, reg);
+        GX_WRITE_XF_REG(0x19, reg);
     }
     __GXData->bpSent = 1;
 }

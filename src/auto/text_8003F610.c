@@ -6655,9 +6655,6 @@ s32 fn_80061084(TRKBuffer* buffer, u32* data, s32 count) {
     return error;
 }
 
-extern s32 fn_80061554(TRKBuffer* buffer, void* data, u32 length);
-#pragma push
-#pragma defer_codegen on
 s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     s32 error;
     s32 i;
@@ -6667,7 +6664,7 @@ s32 fn_80061174(TRKBuffer* buffer, u8* data, s32 count) {
     }
     return error;
 }
-#pragma pop
+
 s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     s32 error;
     u8* bigEndianData;

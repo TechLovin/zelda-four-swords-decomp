@@ -28,6 +28,13 @@ typedef struct GXColorS10 {
 } GXColorS10;
 
 typedef struct J2DGXColorS10 : public GXColorS10 {
+    J2DGXColorS10() {}
+    J2DGXColorS10(const J2DGXColorS10& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+    }
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {

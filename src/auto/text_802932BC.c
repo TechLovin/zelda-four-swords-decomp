@@ -41,3 +41,29 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 void* fn_802D6A9C(void);
 void fn_801F349C(void* actor, s32 arg1, UnkVec3_802932BC* pos);
+
+void fn_802932BC(UnkActor_802932BC* self) {
+    self->unk_0x124D = 1;
+    self->mPos.z = lbl_805405B4;
+    self->unk_0x0458 = 0;
+    self->unk_0x0344.x = lbl_805405B4;
+    self->unk_0x0344.y = lbl_80540644;
+    self->unk_0x0344.z = lbl_8054061C;
+    self->unk_0x02F4.x = self->mPos.x;
+    self->unk_0x02F4.y = self->mPos.y;
+    self->unk_0x02F4.z = self->mPos.z;
+    self->unk_0x02F4.z += lbl_805405A8;
+    if (fn_8025F684(self)) {
+        s32 id = self->unk_0x0D68;
+        if (id >= 0) {
+            void* actor = fn_801F666C(fn_801F856C(), id);
+            fn_802D6A9C();
+            if (actor != NULL) {
+                fn_801F349C(actor, self->unk_0x03B4, &self->unk_0x02F4);
+            }
+        }
+    }
+    if (self->unk_0x0CF4 == 0x1F) {
+        self->unk_0x03FC = 0x32;
+    }
+}

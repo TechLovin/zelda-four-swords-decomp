@@ -383,22 +383,23 @@ JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode) {
 }
 
 JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size) {
+    JKRAramBlock* block;
+    JSUPtrLink* link;
     u32 alignedSize = (size + 0x1F) & ~0x1F;
     u32 bestFreeSize = 0xFFFFFFFF;
     JKRAramBlock* bestBlock = NULL;
 
-    for (JSUPtrLink* link = lbl_8052E7D8.mHead; link != NULL; link = link->mNext) {
-        JKRAramBlock* block = (JKRAramBlock*)link->mObject;
-        u32 freeSize = block->mFreeSize;
-        if (freeSize < alignedSize) {
+    for (link = lbl_8052E7D8.mHead; link != NULL; link = link->mNext) {
+        block = (JKRAramBlock*)link->mObject;
+        if (block->mFreeSize < alignedSize) {
             continue;
         }
-        if (bestFreeSize <= freeSize) {
+        if (bestFreeSize <= block->mFreeSize) {
             continue;
         }
-        bestFreeSize = freeSize;
+        bestFreeSize = block->mFreeSize;
         bestBlock = block;
-        if (freeSize == alignedSize) {
+        if (block->mFreeSize == alignedSize) {
             break;
         }
     }

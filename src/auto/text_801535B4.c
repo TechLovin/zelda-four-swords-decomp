@@ -217,7 +217,7 @@ void fn_8015394C(UnkStruct_8015394C* self) {
         resetActorCounter(self->unk_0x2A4);
     }
     for (i = 0; i < 4; i++) {
-        if (self->unk_0x198 == lbl_804BF850[i]) {
+        if (lbl_804BF850[i] == UnkStruct_8015394C_getId(self)) {
             lbl_804BF850[i] = -1;
             self->unk_0x0BC = 2;
         }

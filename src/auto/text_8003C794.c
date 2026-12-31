@@ -160,13 +160,6 @@ void fn_8003C984(UnkAudienceParam* self) {
     fn_8003C8D8(self);
 }
 
-extern void* lbl_804916A0[];
-
-/* inline base class constructor */
-static inline void UnkAudience_construct(void** self) {
-    *self = lbl_804916A0;
-}
-
 extern void* lbl_804954D8[];
 void* fn_8003CAB0(void** self, s16 shouldDelete) {
     if (self != NULL) {

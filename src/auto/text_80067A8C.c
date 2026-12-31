@@ -34,21 +34,31 @@ typedef struct TResourceContainer {
 } TResourceContainer;
 
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
-typedef struct TProcessor TProcessor;
+#pragma cplusplus on
+class TProcessor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void do_reset(const char* text);
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void do_begin(const void* entry, const char* text);
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
 
-typedef struct TProcessorVtbl {
-    /* 0x00 */ void* unk_0x00[12];
-    /* 0x30 */ void (*reset)(TProcessor* self, const char* text);
-    /* 0x34 */ void* unk_0x34[5];
-    /* 0x48 */ void (*unk_0x48)(TProcessor* self);
-    /* 0x4C */ void (*unk_0x4C)(TProcessor* self);
-    /* 0x50 */ void (*do_begin)(TProcessor* self, const void* entry, const char* text);
-    /* 0x54 */ void* unk_0x54;
-    /* 0x58 */ void (*unk_0x58)(TProcessor* self);
-} TProcessorVtbl;
-
-struct TProcessor {
-    /* 0x00 */ TProcessorVtbl* vtable;
     /* 0x04 */ void* unk_0x04[2];
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
@@ -56,7 +66,8 @@ struct TProcessor {
     /* 0x24 */ BOOL (*mOnEnd)(TProcessor* self);
 };
 
-BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
+extern "C" BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
+#pragma cplusplus reset
 
 extern void* lbl_804989E4[]; /* TCResource vtable */
 extern void* lbl_804989F8[]; /* TLinkList_factory vtable */

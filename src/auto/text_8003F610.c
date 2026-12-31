@@ -902,7 +902,8 @@ extern void __GXFlushTextureState(void);
 typedef struct GXData {
     /* 0x000 */ u16 unk_0x000;
     /* 0x002 */ u16 bpSent;
-    /* 0x004 */ u8 unk_0x004[0x4];
+    /* 0x004 */ u16 vNum;
+    /* 0x006 */ u16 vLim;
     /* 0x008 */ u32 cpEnable;
     /* 0x00C */ u32 cpStatus;
     /* 0x010 */ u32 cpClr;
@@ -6227,7 +6228,7 @@ void GXInitTexCacheRegion(GXTexRegion* region, u8 is32bMipmap, u32 tmemEven, s32
     }
 
     region->image1 = 0;
-    region->image1 = (region->image1 & ~0x7FFF) | ((tmemEven >> 5) & 0x7FFF);
+    SET_REG_FIELD(region->image1, 15, 0, tmemEven >> 5);
     SET_REG_FIELD(region->image1, 3, 15, widthExp2);
     SET_REG_FIELD(region->image1, 3, 18, widthExp2);
     SET_REG_FIELD(region->image1, 1, 21, 0);

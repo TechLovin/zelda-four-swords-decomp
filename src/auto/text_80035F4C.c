@@ -351,6 +351,15 @@ void fn_8003688C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x240) = 1;
 }
 
+BOOL fn_80036BA8(JASTrack* track, u32 index, JASTrack* child) {
+    if (track->mChildren[index] != NULL) {
+        return FALSE;
+    }
+    child->mParent = track;
+    track->mChildren[index] = child;
+    return TRUE;
+}
+
 void fn_80037050(JASTrack* track, u32 index, u32 value) {
     track->unk_0x234[index] = value;
 }

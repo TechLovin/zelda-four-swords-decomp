@@ -47,3 +47,45 @@ extern const f32 lbl_80540098; /* 85.333336f */
 UnkScene* fn_802D6A9C(void);
 s32 fn_804033D4(s32 index);
 s32 fn_8040305C(s32 index);
+
+void fn_802544B0(UnkPlayer* player) {
+    int i;
+
+    player->unk_0xC10 = fn_802D6A9C()->unk_0x48;
+    player->unk_0xC14 = fn_802D6A9C()->unk_0x4C;
+    player->unk_0xC18 = 1;
+    player->unk_0xB7A = 0;
+    player->unk_0xB7B = 0;
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (player->unk_0xD60 >= 0) {
+            player->unk_0xBF8 = 0x10;
+        } else {
+            player->unk_0xBF8 = fn_8040305C(fn_804033D4(player->unk_0x4)) * 4;
+        }
+    } else {
+        player->unk_0xBF8 = fn_8040305C(fn_804033D4(player->unk_0x4)) * 4;
+    }
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        player->unk_0xB90 = lbl_80540034;
+    } else {
+        player->unk_0xB90 = lbl_80540098;
+    }
+    player->unk_0xC08 = 0x180;
+    player->unk_0xC0C = 0x180;
+    player->unk_0xBFC = player->unk_0xBF8 - 4;
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (player->unk_0xD60 >= 0) {
+            player->unk_0xC04 = 0;
+        } else {
+            player->unk_0xC04 = 0;
+        }
+    } else {
+        player->unk_0xC04 = 0;
+    }
+    for (i = 0; i < 13; i++) {
+        player->unk_0xC1C[i] = 0;
+    }
+    for (i = 0; i < 12; i++) {
+        player->unk_0xC50[i] = 0;
+    }
+}

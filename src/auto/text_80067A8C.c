@@ -13,3 +13,7 @@ void __kill_critical_regions(void) {
 
 }
 
+void fn_800705E0(void) {
+
+}
+

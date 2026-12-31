@@ -23,3 +23,12 @@ typedef struct UnkActor {
 
 void fn_801CE4BC(UnkActor* self);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801DB560(UnkActor* self) {
+    s32 prev = self->mAnim.unk_0x10;
+
+    fn_801CE4BC(self);
+    if (prev == 8 && self->mAnim.unk_0x10 == 7) {
+        fn_801F0E34(self, 0x4005B, 0);
+    }
+}

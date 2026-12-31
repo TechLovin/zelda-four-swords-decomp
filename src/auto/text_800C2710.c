@@ -4154,8 +4154,9 @@ extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFile
     self->mpMaterialTable = table;
     fn_800DF9DC(self->mpMaterialTable);
 
+    u32 blockNum = JUTDataFileHeader_getBlockNum(file);
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    for (u32 i = 0; i < file->mBlockNum; i++) {
+    for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'MAT3':
                 self->readMaterialTable((const J3DMaterialBlock*)block, 0x51100000);
@@ -4167,7 +4168,7 @@ extern "C" J3DMaterialTable* fn_800CC5AC(J3DModelLoader* self, const JUTDataFile
                 fn_800CDAC0(self, (const J3DTextureBlock*)block);
                 break;
         }
-        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+        block = JUTDataBlockHeader_getNext(block);
     }
 
     if (self->mpMaterialTable->mTexture == 0) {
@@ -4364,6 +4365,35 @@ extern "C" void fn_800CD828(J3DModelLoader* self, const J3DMaterialBlock* block,
             (u32)self->mpMaterialTable->mMaterialNodePointer + factory.mpMaterialID[i];
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CD974(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
+    J3DMaterialFactory_v21 factory;
+    JUTNameTab* nameTab;
+    u16 i;
+
+    fn_800DFEFC(&factory, block);
+    self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
+    if (block->mpNameTable != 0) {
+        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != 0) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
+        }
+        self->mpMaterialTable->mMaterialName = nameTab;
+    } else {
+        self->mpMaterialTable->mMaterialName = 0;
+    }
+    self->mpMaterialTable->mMaterialNodePointer =
+        (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
+    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+        self->mpMaterialTable->mMaterialNodePointer[i] = fn_800E0128(&factory, 0, i, flags);
+    }
+    for (i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+        self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
+            ((u32)self->mpMaterialTable->mMaterialNodePointer >> 4) + factory.mpMaterialID[i];
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
@@ -5149,6 +5179,14 @@ extern "C" J3DAnmClusterFullTable* fn_800D06D0(const void* base, u32 offset) {
 extern "C" u16 fn_800D06E8(const UnkStruct_800D06E8* self) {
     return self->unk_0x4;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D0860(u8 texGenNum, u8 tevStageNum, u8 indTexStageNum) {
+    GDOverflowCheck(10);
+    GDWriteBPCmd(0xFE073C0F);
+    GDWriteBPCmd(texGenNum | (tevStageNum - 1) << 10 | indTexStageNum << 16);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 extern "C" void fn_800D0CD4(s32 light, GXColor color) {

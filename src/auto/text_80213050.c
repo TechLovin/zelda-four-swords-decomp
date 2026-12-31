@@ -15,3 +15,8 @@ typedef struct UnkActor {
 
 extern void fn_80213774(UnkActor* self, s32 state);
 
+void fn_80213050(UnkActor* self) {
+    if (self->unk_0x0D4 == 1 && self->unk_0x248 != 0 && !(self->unk_0x230 & 0x4000)) {
+        fn_80213774(self, 4);
+    }
+}

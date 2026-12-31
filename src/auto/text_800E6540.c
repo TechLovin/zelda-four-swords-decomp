@@ -856,10 +856,6 @@ static inline s32 JPABaseShape_getZCmp(const JPABaseShape* self) {
     return lbl_8049BFB4[(self->mData->mZModeCfg >> 1) & 7];
 }
 
-/* temporary while the getters below move to the tables */
-#define JPA_BASE_SHAPE_TABLES (&sTables)
-#define sTables (*(const struct { u8 unk_0x0[0xF4]; s32 mCompare[8]; s32 mAlphaOp[4]; s32 mTevColorArg[6][4]; s32 mTevAlphaArg[2][4]; }*)lbl_8049BEC0)
-
 static inline u8 JPABaseShape_getZUpd(const JPABaseShape* self) {
     return (self->mData->mZModeCfg >> 4) & 1;
 }
@@ -869,7 +865,7 @@ static inline u8 JPABaseShape_getZCompLoc(const JPABaseShape* self) {
 }
 
 static inline s32 JPABaseShape_getAlphaCmp0(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mCompare[self->mData->mAlphaCompareCfg & 7];
+    return lbl_8049BFB4[self->mData->mAlphaCompareCfg & 7];
 }
 
 static inline u8 JPABaseShape_getAlphaRef0(const JPABaseShape* self) {
@@ -877,11 +873,11 @@ static inline u8 JPABaseShape_getAlphaRef0(const JPABaseShape* self) {
 }
 
 static inline s32 JPABaseShape_getAlphaOp(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mAlphaOp[(self->mData->mAlphaCompareCfg >> 3) & 3];
+    return lbl_8049BFD4[(self->mData->mAlphaCompareCfg >> 3) & 3];
 }
 
 static inline s32 JPABaseShape_getAlphaCmp1(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mCompare[(self->mData->mAlphaCompareCfg >> 5) & 7];
+    return lbl_8049BFB4[(self->mData->mAlphaCompareCfg >> 5) & 7];
 }
 
 static inline u8 JPABaseShape_getAlphaRef1(const JPABaseShape* self) {
@@ -889,11 +885,11 @@ static inline u8 JPABaseShape_getAlphaRef1(const JPABaseShape* self) {
 }
 
 static inline const s32* JPABaseShape_getTevColorArg(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mTevColorArg[(self->mData->mFlags >> 15) & 7];
+    return lbl_8049BFE4[(self->mData->mFlags >> 15) & 7];
 }
 
 static inline const s32* JPABaseShape_getTevAlphaArg(const JPABaseShape* self) {
-    return JPA_BASE_SHAPE_TABLES->mTevAlphaArg[(self->mData->mFlags >> 18) & 1];
+    return lbl_8049C044[(self->mData->mFlags >> 18) & 1];
 }
 
 void fn_8005E8DC(s32 tevStage);                                    // GXSetTevDirect

@@ -919,6 +919,10 @@ u32 fn_800AEBF4(void) {
     return 'TVB1';
 }
 
+s32 fn_800AEC00(void) {
+    return 1;
+}
+
 void fn_800AED20(void) {
 
 }

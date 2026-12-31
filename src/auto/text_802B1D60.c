@@ -24,6 +24,11 @@ BOOL fn_802B1D7C(void) {
     return lbl_80529DEC.unk_0x221 != 0;
 }
 
+void fn_802B1D98(UnkStruct_802B1D98* self) {
+    lbl_80529DEC.unk_0x221 = 0;
+    self->unk_0x06 = 0;
+}
+
 void fn_802B1EB0(void) {
 
 }

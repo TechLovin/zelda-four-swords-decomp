@@ -109,6 +109,21 @@ void fn_803A2BF8(UnkActorState* self) {
     self->unk_0x5C = 1;
 }
 
+void fn_803A2F74(UnkActorState* self) {
+    self->unk_0x4C = 0;
+    self->unk_0x54 = 0;
+    self->unk_0x50 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x5D = 0;
+    self->mActor->unk_0x15C++;
+    UnkActor_set150(self->mActor, 0xFF, 0);
+    self->mActor->unk_0x148 = -1;
+    self->mActor->unk_0x13C[0] = -1;
+    self->mActor->unk_0x13C[1] = -1;
+    self->mActor->unk_0x13C[2] = -1;
+    self->mActor->unk_0x3AE = 2;
+}
+
 s32 fn_803A3050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x17C);
 }

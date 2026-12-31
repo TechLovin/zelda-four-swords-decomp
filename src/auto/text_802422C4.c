@@ -12,3 +12,6 @@ typedef struct UnkPlayer {
     /* 0xBF0 */ UnkBF0* unk_0xBF0;
 } UnkPlayer;
 
+u8* fn_802422C4(UnkPlayer* player) {
+    return player->unk_0xBF0->unk_0x14;
+}

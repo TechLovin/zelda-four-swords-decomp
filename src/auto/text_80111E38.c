@@ -59,3 +59,25 @@ static inline void setState(Actor* self, s32 state) {
     }
     self->mState = state;
 }
+
+void fn_80111E38(Actor* self) {
+    fn_8010DF98(self);
+    self->mType = self->unk_0x090 & 0xFF;
+    self->unk_0x244 = (self->unk_0x090 >> 8) & 0xF;
+    self->unk_0x248 = (self->unk_0x090 >> 12) & 0xF;
+    self->unk_0x254 = (self->unk_0x090 >> 17) & 0x1F;
+    self->unk_0x250 = (self->unk_0x090 >> 22) & 0x1F;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049D1A0, 26);
+    fn_801D22DC((AnimPlayer*)self->anim, 8, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C55C);
+    fn_801D2608((AnimPlayer*)self->anim2, lbl_80539EF8, 2);
+    fn_801D22DC((AnimPlayer*)self->anim2, 0, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim2, lbl_8053C55C);
+    if (self->mType == 2) {
+        if (fn_802D800C(fn_802D6A9C(), self->unk_0x250)) {
+            setState(self, 0x3D);
+        } else {
+            self->unk_0x11D = 0;
+        }
+    }
+}

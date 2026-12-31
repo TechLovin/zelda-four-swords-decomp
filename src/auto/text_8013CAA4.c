@@ -1,3 +1,26 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef f32 Mtx[3][4];
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkStruct_8013CAA4 {
+    /* 0x00 */ u8 unk_0x00[0x68];
+    /* 0x68 */ Mtx unk_0x68;
+} UnkStruct_8013CAA4;
+
+extern const f32 lbl_8053CE00; /* 0.0f */
+extern const f32 lbl_8053CE04; /* 1.0f */
+extern const f32 lbl_8053CE08; /* pi */
+extern const f32 lbl_8053CE0C; /* -1.0f */
+
+void fn_8010F668(Mtx dst, const Vec3f* axis, f32 angle); /* rotation around an axis */
+void fn_800EF0A4(const Mtx src, Mtx dst);

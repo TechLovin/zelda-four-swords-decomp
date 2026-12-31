@@ -672,6 +672,24 @@ BOOL fn_802DE7CC(void) {
     return FALSE;
 }
 
+BOOL fn_802DE814(void) {
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    if ((lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 1 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 2 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 3 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 4 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 5 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 6 && lbl_80529DEC.unk_0x11C == 2) ||
+        (lbl_80529DEC.unk_0x118 == 7 && lbl_80529DEC.unk_0x11C == 1) ||
+        (lbl_80529DEC.unk_0x118 == 10 && lbl_80529DEC.unk_0x11C == 2)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 BOOL fn_802DE93C(void) {
     if (lbl_8053AAF8->unk_0x7F != 0) {
         UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;

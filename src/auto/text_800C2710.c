@@ -935,6 +935,10 @@ s32 fn_800DD9B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
+void fn_800DD9B8(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+}
+
 u32 fn_800DDA50(void) {
     return 'PEFG';
 }

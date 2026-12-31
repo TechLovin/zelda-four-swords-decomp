@@ -201,6 +201,10 @@ s32 fn_800772EC(void) {
     return 1;
 }
 
+BOOL fn_800772F4(int c) {
+    return (c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC);
+}
+
 s32 fn_8007788C(void) {
     return 0;
 }

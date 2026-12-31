@@ -69,3 +69,7 @@ BOOL fn_801E1D9C(UnkActor_801E1CF8* self) {
     return result;
 }
 
+u8 fn_801E1DB4(UnkActor_801E1CF8* self) {
+    return checkUnk278(self);
+}
+

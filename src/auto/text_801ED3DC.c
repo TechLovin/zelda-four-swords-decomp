@@ -31,4 +31,3 @@ void fn_801ED3DC(UnkTimer* timer, s32 index, s32 arg2) {
         lbl_8053AEF8->unk_0x40[index] = arg2 + 1;
     }
 }
-#pragma cplusplus reset

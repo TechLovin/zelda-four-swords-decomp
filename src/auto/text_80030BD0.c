@@ -179,6 +179,113 @@ static inline bool sendLoadCmd(JASWaveArc* self) {
 }
 #pragma cplusplus reset
 
+typedef struct DVDFileInfo {
+    /* 0x00 */ u8 unk_0x00[0x34];
+    /* 0x34 */ u32 length;
+    /* 0x38 */ void* callback;
+} DVDFileInfo; // size 0x3C
+
+/* JASChannel */
+typedef struct JASChannel {
+    /* 0x000 */ u8 unk_0x000[0x98];
+    /* 0x098 */ u16 mPriority;
+    /* 0x09A */ u8 unk_0x09A[0xB4 - 0x9A];
+    /* 0x0B4 */ f32 unk_0x0B4;
+    /* 0x0B8 */ f32 unk_0x0B8;
+    /* 0x0BC */ f32 unk_0x0BC;
+    /* 0x0C0 */ f32 unk_0x0C0;
+    /* 0x0C4 */ f32 unk_0x0C4;
+    /* 0x0C8 */ s16 mKey;
+    /* 0x0CA */ s16 mVelocity;
+    /* 0x0CC */ u8 unk_0x0CC[0xDC - 0xCC];
+    /* 0x0DC */ s32 unk_0x0DC;
+    /* 0x0E0 */ JASWaveInfo mWaveInfo;
+    /* 0x108 */ u32 unk_0x108;
+} JASChannel; // size 0x10C
+
+typedef void (*JASChannelCallback)(u32 type, JASChannel* channel, void* dspChannel, void* data);
+
+/* A JASMemPool */
+typedef struct GlobalObject GlobalObject;
+
+extern GlobalObject lbl_804B21CC;  /* JASChannel's memory pool */
+extern const u8 lbl_8045D1B4[];    /* oscillator data */
+extern const f32 lbl_8053B1FC;     /* 16736.0f */
+
+BOOL OSDisableInterrupts(void);
+BOOL OSRestoreInterrupts(BOOL level);
+void* fn_80028A8C(GlobalObject* pool, u32 size);                                      /* JASGenericMemPool::alloc */
+JASChannel* fn_8002AAF8(JASChannel* self, JASChannelCallback callback, void* data);   /* JASChannel::JASChannel */
+s32 fn_8002AC14(JASChannel* self);                                                    /* JASChannel::play */
+void fn_8002AE34(JASChannel* self, u32 index, const void* data);                      /* JASChannel::setOscInit */
+f32 fn_8002A1F0(void);                                                                /* JASDriver::getDacRate */
+
+void* fn_80028C0C(void);                              /* JASDram */
+char* fn_8006D950(char* dst, const char* src);        /* strcat */
+void fn_800845A4(void* ptr);                          /* operator delete[] */
+s32 fn_8004810C(const char* path);                    /* DVDConvertPathToEntrynum */
+BOOL fn_80048400(s32 entryNum, DVDFileInfo* fileInfo); /* DVDFastOpen */
+BOOL fn_8004853C(DVDFileInfo* fileInfo);              /* DVDClose */
+
+#pragma cplusplus on
+/* JASWaveArc::eraseSetup */
+static inline bool eraseSetup(JASWaveArc* self) {
+    JASCriticalSection lock(self->mMutex);
+
+    if (self->unk_0x4C == 0) {
+        return false;
+    }
+    if (self->unk_0x4C == 1) {
+        self->unk_0x4C = 0;
+        return false;
+    }
+    self->unk_0x48 = 0;
+    self->unk_0x4C = 0;
+    return true;
+}
+
+/* JSystem's interrupt lock. */
+class JASInterruptLock {
+public:
+    JASInterruptLock() { mLevel = OSDisableInterrupts(); }
+    ~JASInterruptLock() { OSRestoreInterrupts(mLevel); }
+
+private:
+    /* 0x00 */ BOOL mLevel;
+};
+
+/* JASChannel::operator new */
+static inline void* allocChannel(u32 size) {
+    JASInterruptLock lock;
+    return fn_80028A8C(&lbl_804B21CC, size);
+}
+
+/* new JASChannel(callback, data) */
+static inline JASChannel* newChannel(JASChannelCallback callback, void* data) {
+    JASChannel* channel = (JASChannel*)allocChannel(sizeof(JASChannel));
+
+    if (channel != NULL) {
+        channel = fn_8002AAF8(channel, callback, data);
+    }
+    return channel;
+}
+#pragma cplusplus reset
+
+/* JASWaveArc::setEntryNum */
+static inline void setEntryNum(JASWaveArc* self, s32 entryNum) {
+    DVDFileInfo fileInfo;
+
+    if (entryNum < 0) {
+        return;
+    }
+    if (!fn_80048400(entryNum, &fileInfo)) {
+        return;
+    }
+    self->mFileLength = fileInfo.length;
+    fn_8004853C(&fileInfo);
+    self->mEntryNum = entryNum;
+}
+
 extern u8 lbl_80491B10[]; /* JASWaveArc vtable */
 extern u8 lbl_80491B28[]; /* JASDisposer vtable */
 

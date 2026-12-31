@@ -290,7 +290,7 @@ void fn_8007BBD0(u8* buffer, u32 size, JKRHeap* heap);                          
 
 #pragma cplusplus on
 extern "C" JKRDvdFile* fn_8007E7E0(JKRDvdFile* self) {
-    ((JKRFileData*)self)->JKRFileData::JKRFileData();
+    JKRFileBase_ct((JKRFileBase*)self);
     self->mDisposer.vtbl = lbl_80498D60;
     fn_80086E2C(&self->mDvdLink, self);
     fn_8007E9A0(self);

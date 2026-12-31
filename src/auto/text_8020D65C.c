@@ -27,7 +27,7 @@ void fn_8020D65C(void) {
 void fn_8020D660(UnkStruct_804CB8B0* self) {
     self->unk_0x0 ^= 1;
     self->unk_0x1 ^= 1;
-    self->mLists[self->unk_0x0].mCount = 0;
+    UnkList_8020D60C_clear(&self->mLists[self->unk_0x0]);
 }
 
 void fn_8020D690(UnkStruct_804CB8B0* self) {

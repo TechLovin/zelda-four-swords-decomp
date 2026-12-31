@@ -41,3 +41,24 @@ static inline u8 UnkActor_isActive(UnkActor* self) {
     }
     return result;
 }
+
+void fn_801B8908(UnkActor* self) {
+    if (self->unk_0x0D4 == 1) {
+        if (UnkActor_isActive(self) && self->mPos.z <= lbl_8053EB20) {
+            switch (self->unk_0x248) {
+                case 0:
+                    fn_801B91A8(self, 1);
+                    break;
+                case 2:
+                case 3:
+                case 5:
+                    fn_801B91A8(self, 4);
+                    break;
+                case 1:
+                case 4:
+                    break;
+            }
+        }
+        self->unk_0x0D4 = 0;
+    }
+}

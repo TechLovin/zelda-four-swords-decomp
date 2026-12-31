@@ -23,3 +23,10 @@ void fn_8022AF2C(void) {
         lbl_8053AC90->unk_0x72 = 0;
     }
 }
+
+void fn_8022AF44(void) {
+    if (lbl_8053AC90 != NULL) {
+        lbl_8053AC90->unk_0x72 = 1;
+    }
+}
+

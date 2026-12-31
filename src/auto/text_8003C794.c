@@ -126,6 +126,7 @@ typedef struct UnkAudience {
 
 void fn_80046E84(const Mtx m, const Vec3f* src, Vec3f* dst); /* PSMTXMultVec */
 f32 fn_80047090(const Vec3f* vec);                           /* PSVECMag */
+u32 fn_80067334(f64 value);                                  /* __cvt_fp2unsigned */
 
 static inline u32 UnkAudienceParam_calcPriority(const UnkAudienceParam* self, f32 distance, u32 dropWhenFar) {
     if (distance > self->unk_0x4) {

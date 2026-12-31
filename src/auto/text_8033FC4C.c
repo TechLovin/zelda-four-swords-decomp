@@ -21,77 +21,65 @@ typedef struct {
 
 #pragma cplusplus on
 
-struct Mtx34f {
-    Mtx34f() {}
-    // Scale, then rotate (radians, applied X, Y, Z), then translate.
-    Mtx34f(const Vec3f& scale, const Vec3f& rotation, const Vec3f& translation) {
-        f32 sinXsinY, cosXsinZ, cosXcosZ;
-        f32 sinX, sinY, sinZ;
-        f32 cosX, cosY, cosZ;
+// Sets a 3x4 matrix from its columns.
+static inline void setMtxColumns(f32 (*mtx)[4], f32 xx, f32 xy, f32 xz, f32 yx, f32 yy, f32 yz,
+                                 f32 zx, f32 zy, f32 zz, f32 tx, f32 ty, f32 tz) {
+    mtx[0][0] = xx;
+    mtx[1][0] = xy;
+    mtx[2][0] = xz;
+    mtx[0][1] = yx;
+    mtx[1][1] = yy;
+    mtx[2][1] = yz;
+    mtx[0][2] = zx;
+    mtx[1][2] = zy;
+    mtx[2][2] = zz;
+    mtx[0][3] = tx;
+    mtx[1][3] = ty;
+    mtx[2][3] = tz;
+}
 
-        sinX = sinf(rotation.x);
-        sinY = sinf(rotation.y);
-        sinZ = sinf(rotation.z);
-        cosX = cosf(rotation.x);
-        cosY = cosf(rotation.y);
-        cosZ = cosf(rotation.z);
-        sinXsinY = sinX * sinY;
-        cosXsinZ = cosX * sinZ;
-        cosXcosZ = cosX * cosZ;
+extern "C" void fn_8033FC4C(f32 (*mtx)[4], const Vec3f& scale, const Vec3f& rotation, const Vec3f& translation) {
+    f32 tz, ty, tx;
+    f32 zz, zy, zx;
+    f32 yz, yy, yx;
+    f32 xz, xy, xx;
+    f32 sinXsinY, cosXsinZ, cosXcosZ;
+    f32 sinX, sinY, sinZ;
+    f32 cosX, cosY, cosZ;
 
-        m[0][0] = scale.x * (cosY * cosZ);
-        m[1][0] = scale.x * (cosY * sinZ);
-        m[2][0] = scale.x * -sinY;
-        m[0][1] = scale.y * (sinXsinY * cosZ - cosXsinZ);
-        m[1][1] = scale.y * (sinXsinY * sinZ + cosXcosZ);
-        m[2][1] = scale.y * (sinX * cosY);
-        m[0][2] = scale.z * (cosXcosZ * sinY + sinX * sinZ);
-        m[1][2] = scale.z * (cosXsinZ * sinY - sinX * cosZ);
-        m[2][2] = scale.z * (cosX * cosY);
-        m[0][3] = translation.x;
-        m[1][3] = translation.y;
-        m[2][3] = translation.z;
-    }
-    Mtx34f(f32 xx, f32 xy, f32 xz, f32 xw, f32 yx, f32 yy, f32 yz, f32 yw, f32 zx, f32 zy, f32 zz,
-           f32 zw) {
-        m[0][0] = xx;
-        m[1][0] = yx;
-        m[2][0] = zx;
-        m[0][1] = xy;
-        m[1][1] = yy;
-        m[2][1] = zy;
-        m[0][2] = xz;
-        m[1][2] = yz;
-        m[2][2] = zz;
-        m[0][3] = xw;
-        m[1][3] = yw;
-        m[2][3] = zw;
-    }
+    sinX = sinf(rotation.x);
+    sinY = sinf(rotation.y);
+    sinZ = sinf(rotation.z);
+    cosX = cosf(rotation.x);
+    cosY = cosf(rotation.y);
+    cosZ = cosf(rotation.z);
+    sinXsinY = sinX * sinY;
+    cosXsinZ = cosX * sinZ;
+    cosXcosZ = cosX * cosZ;
 
-    f32 m[3][4];
-};
+    xx = scale.x * (cosY * cosZ);
+    xy = scale.x * (cosY * sinZ);
+    xz = scale.x * -sinY;
+    yx = scale.y * (sinXsinY * cosZ - cosXsinZ);
+    yy = scale.y * (sinXsinY * sinZ + cosXcosZ);
+    yz = scale.y * (sinX * cosY);
+    zx = scale.z * (cosXcosZ * sinY + sinX * sinZ);
+    zy = scale.z * (cosXsinZ * sinY - sinX * cosZ);
+    zz = scale.z * (cosX * cosY);
+    tx = translation.x;
+    ty = translation.y;
+    tz = translation.z;
 
-extern "C" Mtx34f fn_8033FC4C(const Vec3f& scale, const Vec3f& rotation, const Vec3f& translation) {
-    f32 sinX = sinf(rotation.x);
-    f32 sinY = sinf(rotation.y);
-    f32 sinZ = sinf(rotation.z);
-    f32 cosX = cosf(rotation.x);
-    f32 cosY = cosf(rotation.y);
-    f32 cosZ = cosf(rotation.z);
-    f32 sinXsinY = sinX * sinY;
-    f32 cosXsinZ = cosX * sinZ;
-    f32 cosXcosZ = cosX * cosZ;
-
-    return Mtx34f(scale.x * (cosY * cosZ),
-                  scale.y * (sinXsinY * cosZ - cosXsinZ),
-                  scale.z * (cosXcosZ * sinY + sinX * sinZ),
-                  translation.x,
-                  scale.x * (cosY * sinZ),
-                  scale.y * (sinXsinY * sinZ + cosXcosZ),
-                  scale.z * (cosXsinZ * sinY - sinX * cosZ),
-                  translation.y,
-                  scale.x * -sinY,
-                  scale.y * (sinX * cosY),
-                  scale.z * (cosX * cosY),
-                  translation.z);
+    mtx[0][0] = xx;
+    mtx[1][0] = xy;
+    mtx[2][0] = xz;
+    mtx[0][1] = yx;
+    mtx[1][1] = yy;
+    mtx[2][1] = yz;
+    mtx[0][2] = zx;
+    mtx[1][2] = zy;
+    mtx[2][2] = zz;
+    mtx[0][3] = tx;
+    mtx[1][3] = ty;
+    mtx[2][3] = tz;
 }

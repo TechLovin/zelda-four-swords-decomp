@@ -1321,6 +1321,36 @@ s32 fn_8006ACE8(FILE* file) {
     return ret;
 }
 
+char* fn_8006D97C(char* dst, const char* src, u32 n);
+u32 wcstombs(char* s, const u16* pwcs, u32 n) {
+    int chars_written = 0;
+    int result;
+    char temp[3];
+    const u16* source;
+
+    if (!s || !pwcs) {
+        return 0;
+    }
+
+    source = pwcs;
+    while (chars_written <= n) {
+        if (!*source) {
+            *(s + chars_written) = '\0';
+            break;
+        } else {
+            result = unicode_to_UTF8(temp, *source++);
+            if ((chars_written + result) <= n) {
+                fn_8006D97C(s + chars_written, temp, result);
+                chars_written += result;
+            } else {
+                break;
+            }
+        }
+    }
+
+    return chars_written;
+}
+
 #pragma auto_inline off
 int fn_8006AEE4(const void* s1, const void* s2, u32 n) {
     const u8* p1;
@@ -4370,7 +4400,7 @@ extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 gro
     self->mMessageCode = groupID;
     self->mMessageIndex = index;
     self->unk_0x10 = processor->getResourceCache();
-    self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
+    self->unk_0x18 = (char*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
     self->unk_0x20 = self->unk_0x18;
     self->unk_0x24 = 0;
     return true;

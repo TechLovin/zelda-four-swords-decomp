@@ -14,78 +14,71 @@ typedef struct JSUPtrList {
     /* 0x08 */ u32 mLength;
 } JSUPtrList; // size 0xC
 
-typedef struct UnkRange {
-    /* 0x00 */ u32 mStart;
+/* JSystem's JAudio2: JAISeqMgr. */
+typedef struct JAISeqData {
+    /* 0x00 */ u32 mAddr;
     /* 0x04 */ u32 mSize;
-} UnkRange;
+} JAISeqData; // size 0x8
 
-/* The objects a UnkSoundMgr keeps in its list. */
-typedef struct UnkSound {
+typedef struct JAISeqDataRegion {
+    /* 0x00 */ u32 mAddr;
+    /* 0x04 */ u32 mSize;
+} JAISeqDataRegion; // size 0x8
+
+typedef struct JAISeq {
     /* 0x000 */ u8 unk_0x0[0x10];
-    /* 0x010 */ u8 unk_0x10[0xA0];
+    /* 0x010 */ u8 mSound[0xA0]; /* JAISound */
     /* 0x0B0 */ u32 unk_0xB0;
     /* 0x0B4 */ u8 unk_0xB4[0x264];
-    /* 0x318 */ UnkRange unk_0x318;
-} UnkSound;
+    /* 0x318 */ JAISeqData mSeqData;
+} JAISeq;
 
-typedef struct UnkSoundMgr {
+typedef struct JAISeqMgr {
     /* 0x00 */ u8 unk_0x0[0x58];
-    /* 0x58 */ JSUPtrList mList;
-} UnkSoundMgr;
+    /* 0x58 */ JSUPtrList mSeqList;
+} JAISeqMgr;
 
-s32 fn_800224B8(UnkSound* self);
+s32 fn_800224B8(JAISeq* self);
 void fn_80025784(void* self);
 u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);
 u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);
 
-static inline u8 UnkRange_isOverlapped(u32 start, u32 end, UnkRange* other) {
-    if (end < other->mStart) {
+static inline u8 JAISeqDataRegion_intersects(JAISeqDataRegion* self, JAISeqData* seqData) {
+    if (self->mAddr + self->mSize < seqData->mAddr) {
         return FALSE;
     }
-    if (other->mStart + other->mSize < start) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-static inline u8 UnkRange_overlaps(UnkRange* self, u32 start, u32 end) {
-    if (end < self->mStart) {
-        return FALSE;
-    }
-    if (self->mStart + self->mSize < start) {
+    if (seqData->mAddr + seqData->mSize < self->mAddr) {
         return FALSE;
     }
     return TRUE;
 }
 
 s32 fn_800228B4(void* self) {
-    return fn_800224B8((UnkSound*)((u8*)self - 0x10));
+    return fn_800224B8((JAISeq*)((u8*)self - 0x10));
 }
 
-s32 fn_800228F4(UnkSoundMgr* self, UnkRange* range) {
-    u32 size = range->mSize;
-    u32 start = range->mStart;
+/* JAISeqMgr::isUsingSeqData */
+u8 fn_800228F4(JAISeqMgr* self, JAISeqDataRegion region) {
     JSUPtrLink* link;
 
-    for (link = self->mList.mHead; link != NULL; link = link->mNext) {
-        if (UnkRange_overlaps(&((UnkSound*)link->mObject)->unk_0x318, start, start + size)) {
-            return 1;
+    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+        if (JAISeqDataRegion_intersects(&region, &((JAISeq*)link->mObject)->mSeqData)) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 fn_80022960(UnkSoundMgr* self, UnkRange* range) {
-    u32 size = range->mSize;
-    u32 start = range->mStart;
+/* JAISeqMgr::releaseSeqData */
+s32 fn_80022960(JAISeqMgr* self, JAISeqDataRegion region) {
     JSUPtrLink* link;
     u8 found = FALSE;
     s32 result;
 
-    for (link = self->mList.mHead; link != NULL; link = link->mNext) {
-        UnkSound* sound = link->mObject;
-        if (UnkRange_overlaps(&sound->unk_0x318, start, start + size)) {
-            fn_80025784(sound->unk_0x10);
+    for (link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+        JAISeq* seq = link->mObject;
+        if (JAISeqDataRegion_intersects(&region, &seq->mSeqData)) {
+            fn_80025784(seq->mSound);
             found = TRUE;
         }
     }
@@ -96,26 +89,26 @@ s32 fn_80022960(UnkSoundMgr* self, UnkRange* range) {
     return result;
 }
 
-void fn_80022B7C(UnkSoundMgr* self) {
+void fn_80022B7C(JAISeqMgr* self) {
     u32 count;
 
-    for (count = self->mList.mLength; count != 0; count--) {
-        JSUPtrLink* first = self->mList.mHead;
+    for (count = self->mSeqList.mLength; count != 0; count--) {
+        JSUPtrLink* first = self->mSeqList.mHead;
         JSUPtrLink* lowest = first;
-        u32 value = ((UnkSound*)first->mObject)->unk_0xB0;
+        u32 value = ((JAISeq*)first->mObject)->unk_0xB0;
         JSUPtrLink* link = first->mNext;
         u32 i;
 
         for (i = 1; i < count; i++) {
-            u32 other = ((UnkSound*)link->mObject)->unk_0xB0;
+            u32 other = ((JAISeq*)link->mObject)->unk_0xB0;
             if (other < value) {
                 value = other;
                 lowest = link;
             }
             link = link->mNext;
         }
-        fn_80087298(&self->mList, lowest);
-        fn_80086F58(&self->mList, lowest);
+        fn_80087298(&self->mSeqList, lowest);
+        fn_80086F58(&self->mSeqList, lowest);
     }
 }
 

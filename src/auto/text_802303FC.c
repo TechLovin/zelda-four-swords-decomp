@@ -40,3 +40,12 @@ static inline u8 isPlayerActive(s32 index) {
 
 s32 fn_8024D99C(UnkPlayer* player, const Vec3f* arg1, u8 arg2);
 
+s32 fn_802303FC(s32 index, const Vec3f* arg1, u8 arg2) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (isPlayerActive(index)) {
+        return fn_8024D99C(lbl_8053AC90->unk_0x4[index], arg1, arg2);
+    }
+    return 0;
+}

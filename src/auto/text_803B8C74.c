@@ -50,10 +50,10 @@ BOOL fn_803B90E4(s32 entry, s32 arg1) {
 BOOL fn_803B9120(s32 arg0) {
     if (arg0 < 3) {
         return TRUE;
-    } else if (lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14 & 0x80000000) {
-        return TRUE;
-    } else {
-        return FALSE;
     }
+    if (isLastBitSet(&lbl_8050EC80.mEntries[lbl_8050EC80.mIndex])) {
+        return TRUE;
+    }
+    return FALSE;
 }
 

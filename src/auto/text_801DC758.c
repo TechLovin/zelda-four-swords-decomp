@@ -20,7 +20,7 @@ void fn_801DC758(UnkActor_801DC758* self) {
     self->unk_0x3C = lbl_8053F344;
     self->unk_0x44 = lbl_8053F344;
     if (self->unk_0x248 == 2) {
-        self->unk_0x40 += __fabsf(lbl_8053EFB8);
+        self->unk_0x40 += fabsf(lbl_8053EFB8);
     } else {
         self->unk_0x40 = lbl_8053F344;
     }

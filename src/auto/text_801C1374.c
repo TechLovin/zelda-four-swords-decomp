@@ -28,13 +28,17 @@ void fn_802D6BC8(void* self, u8 value);
 void fn_802D7440(void* self, s32 arg1);
 }
 
+static inline s32 getTimer(UnkStruct_801C1374* self) {
+    return self->mTimer;
+}
+
 static inline u8 hasActor(UnkStruct_801C1374* self) {
     return self->mActorId >= 0 ? TRUE : FALSE;
 }
 
 extern "C" void fn_801C1374(UnkStruct_801C1374* self, bool arg1) {
     s32 timer;
-    bool active = hasActor(self);
+    bool active = self->mActorId >= 0;
 
     self->mTimer++;
     timer = self->mTimer;

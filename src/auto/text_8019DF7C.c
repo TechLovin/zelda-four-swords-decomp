@@ -10,13 +10,6 @@ typedef struct UnkVec3f {
     /* 0x8 */ f32 z;
 } UnkVec3f;
 
-/* What fn_8019DC5C remembers of the actors it replaces, by actor index */
-typedef struct UnkStruct_804C1E30 {
-    /* 0x0000 */ UnkVec3f mPos[1024];
-    /* 0x3000 */ s32 mType[1024];
-    /* 0x4000 */ u8 mActive[1024];
-} UnkStruct_804C1E30; // size 0x4400
-
 typedef struct UnkActor_8019DF7C {
     /* 0x000 */ u8 unk_0x000[0x90];
     /* 0x090 */ u32 mParams;

@@ -477,6 +477,7 @@ extern void fn_80041FB4(const char* file, int line, const char* msg, ...); // OS
 extern __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler);
 extern u32 __OSMaskInterrupts(u32 mask);
 extern u32 __OSUnmaskInterrupts(u32 mask);
+extern u32 fn_80042728(u32 mask, u32 current); // SetInterruptMask
 extern void __DVDFSInit(void);
 extern void __DVDClearWaitingQueue(void);
 extern void __DVDInitWA(void);
@@ -2097,6 +2098,19 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
         }
     }
     __PIRegs[0] = 2;
+}
+
+void fn_80044494(s32 chan, OSContext* context) {
+    Scb_804B4DC0.sync = fn_800444F4(Scb_804B4DC0.sram + Scb_804B4DC0.offset, Scb_804B4DC0.offset, 0x40 - Scb_804B4DC0.offset);
+    if (Scb_804B4DC0.sync) {
+        Scb_804B4DC0.offset = 0x40;
+    }
+}
+
+extern u32 fn_80042728(u32 mask, u32 current);
+extern BOOL fn_800444F4(void* buffer, u32 offset, u32 size);
+OSSram* __OSLockSram(void) {
+    return LockSram(0);
 }
 
 OSSramEx* __OSLockSramEx(void) {

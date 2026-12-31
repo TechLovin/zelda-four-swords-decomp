@@ -6,3 +6,6 @@ typedef struct UnkStruct_8044CB00 {
     /* 0x140 */ u8 unk_0x140;
 } UnkStruct_8044CB00;
 
+u8 fn_8044CB00(UnkStruct_8044CB00* arg0) {
+    return arg0->unk_0x140;
+}

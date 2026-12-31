@@ -82,12 +82,7 @@ void fn_802B7568(UnkActor_802B7568* self) {
     self->unk_0x230 = 0;
     self->unk_0x240 = 0;
     if (fn_802D7544(fn_802D6A9C(), self->unk_0x16C)) {
-        Vec3f pos;
-
-        pos.x = self->mPos.x - lbl_80540AA0;
-        pos.y = self->mPos.y;
-        pos.z = self->mPos.z;
-        fn_8029D8F0(lbl_8053AC98, &pos, self->mLayer, self->unk_0x244, 0);
+        callFn_8029D8F0(self->mPos.x - lbl_80540AA0, self->mPos.y, self->mPos.z, self->mLayer, self->unk_0x244, 0);
         self->unk_0x11C = 0;
     }
 }

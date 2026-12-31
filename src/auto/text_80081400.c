@@ -527,6 +527,27 @@ s32 fn_800822C8(JKRExpHeap* self) {
     return size;
 }
 
+void fn_8008232C(JKRExpHeap* self, CMemBlock* block) {
+    CMemBlock* tail;
+
+    if (block == NULL) {
+        fn_8008A324(lbl_8045E328, 1568, lbl_8053B708, lbl_8045E338);
+    }
+    tail = self->mTailUsedList;
+    block->mMagic = 'HM';
+    if (tail != NULL) {
+        tail->mNext = block;
+        block->mPrev = tail;
+    } else {
+        block->mPrev = NULL;
+    }
+    self->mTailUsedList = block;
+    if (self->mHeadUsedList == NULL) {
+        self->mHeadUsedList = block;
+    }
+    block->mNext = NULL;
+}
+
 void fn_800823C8(JKRExpHeap* self, CMemBlock* block, CMemBlock* prev, CMemBlock* next) {
     if (prev == NULL) {
         self->mHead = block;

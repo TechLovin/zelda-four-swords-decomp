@@ -23,3 +23,26 @@ u8 fn_801F37AC(UnkActor* self, s32 damage, f32* pos, s32 arg3, s32 type, s32 att
 void fn_80205E0C(UnkActor* self, s32 state);
 s32 fn_8023B6CC(s32 player);
 f32* fn_8023E724(s32 player); /* the player's position */
+
+u8 fn_80206EFC(UnkActor* self) {
+    u8 result = FALSE;
+    s32 i;
+
+    if (!self->unk_0xC4 && self->unk_0x248 != 3 && self->unk_0x248 != 4 &&
+        self->unk_0x68 - self->unk_0x60 > lbl_8053F8AC && self->unk_0x6C - self->unk_0x64 > lbl_8053F8AC) {
+        for (i = 0; i < 4; i++) {
+            s32 type;
+
+            if (i == fn_801F285C(self, NULL, &type, 1, i)) {
+                fn_8023B6CC(i);
+                if (fn_801F37AC(self, 0, fn_8023E724(i), 0, type, i)) {
+                    result = TRUE;
+                }
+            }
+        }
+        if (result) {
+            fn_80205E0C(self, 7);
+        }
+    }
+    return result;
+}

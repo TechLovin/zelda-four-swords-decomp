@@ -157,7 +157,9 @@ extern f64 fn_8007023C(f64 x);                /* sin */
 extern const f64 lbl_8053B6A8;                /* 0.0 */
 
 s32 fn_8006A258(s32 n) {
-    return __abs(n);
+    s32 sign = n >> 31;
+
+    return (sign ^ n) - sign;
 }
 
 s32 __flush_buffer(FILE* file, u32* bytes_flushed) {
@@ -262,6 +264,13 @@ int fn_8006B334(char* str, const char* format, ...) {
 
     va_start(args, format);
     return __vsnprintf(str, 0xFFFFFFFF, format, args);
+}
+
+int fn_8006B414(char* str, u32 size, const char* format, ...) {
+    va_list args;
+
+    va_start(args, format);
+    return __vsnprintf(str, size, format, args);
 }
 
 #pragma auto_inline off
@@ -417,6 +426,10 @@ s32 fn_8007090C(void) {
 
 void fn_800747F4(s32 chan, u32 command) {
     __SIRegs[3 * chan] = command;
+}
+
+void fn_80074808(void) {
+    __SIRegs[14] = 0x80000000;
 }
 
 void fn_80077124(void) {

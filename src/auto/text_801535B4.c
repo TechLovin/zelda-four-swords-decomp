@@ -61,12 +61,6 @@ struct TVec3f {
     f32 z;
 };
 
-struct TBox2f {
-    TBox2f() {}
-
-    TVec2f start;
-    TVec2f end;
-};
 #pragma cplusplus reset
 
 f32 fn_801544FC(u16 angle) {

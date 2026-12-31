@@ -98,6 +98,15 @@ void fn_80039F20(void);
 void fn_8003A0A0(DSPTaskInfo* task);
 void fn_8003A500(void);
 
+extern u8 lbl_8053A3B0;           // DSP status, 1 when running
+extern BOOL lbl_8053A3B4;         // a command is waiting in lbl_804B4A80
+extern DSPTaskInfo* lbl_8053A3B8; // first task
+extern u32 lbl_804B4A80[3];       // arguments of the waiting command
+extern const char lbl_8045D3B0[]; // "Already inited prior DSP task\n"
+
+void OSReport(const char* msg, ...);
+void fn_80051FF4(DSPTaskInfo* task); // __DSP_boot_task
+
 extern const f32 lbl_8053B290;
 void fn_80039B80(u32 index) {
     u32 commands[2];
@@ -220,13 +229,12 @@ s32 fn_80039F60(u32 command, DspTaskCallback callback) {
 }
 
 void fn_80039FC0(u16 command) {
-    u32 index = lbl_8053A3A8;
-
-    if (command == lbl_804B4A00[index].command) {
-        if (lbl_804B4A00[index].callback != NULL) {
-            lbl_804B4A00[index].callback(index);
+    if (command == lbl_804B4A00[lbl_8053A3A8].command) {
+        if (lbl_804B4A00[lbl_8053A3A8].callback != NULL) {
+            lbl_804B4A00[lbl_8053A3A8].callback(lbl_8053A3A8);
         }
-        lbl_8053A3A8 = (lbl_8053A3A8 + 1) & 0xF;
+        lbl_8053A3A8++;
+        lbl_8053A3A8 &= 0xF;
     }
 }
 
@@ -419,6 +427,14 @@ extern "C" u8 fn_8003A5E4(JAUAudioArcInterpreter* self) {
     }
     return TRUE;
 }
+
+UnkNodeOwner* fn_8003AA08(UnkNodeOwner* self, UnkNode* node) {
+    fn_8003A50C((struct JAUAudioArcInterpreter*)self);
+    self->vtable = lbl_80495408;
+    self->unk_0x0C = node;
+    return self;
+}
+
 #pragma cplusplus reset
 
 /* From fn_8003AA08 on: the loader class derived from JAUAudioArcInterpreter, a separate original file

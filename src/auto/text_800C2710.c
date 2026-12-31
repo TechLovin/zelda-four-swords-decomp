@@ -864,6 +864,10 @@ void fn_800D91D8(void) {
 
 }
 
+s32 fn_800DD8F0(s32 arg0) {
+    return arg0 + 4;
+}
+
 J3DAlphaComp* fn_800DD930(J3DPEBlockFull* block) {
     return &block->mAlphaComp;
 }

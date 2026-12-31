@@ -2095,6 +2095,56 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+#pragma cplusplus on
+/* J2DTextBoxEx::getBlackWhite */
+extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white);
+
+/* J2DTextBoxEx::setWhite */
+extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
+    JUTColor black;
+    JUTColor oldWhite;
+
+    if (!fn_800B73E4(self, &black, &oldWhite)) {
+        return false;
+    }
+    return self->setBlackWhite(black, white);
+}
+
+/* J2DTextBoxEx::isSetBlackWhite */
+extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
+    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
+        return true;
+    }
+    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    if (self->mMaterial->mTevBlock->getMaxStage() == 1) {
+        return false;
+    }
+    return true;
+}
+
+/* J2DTextBoxEx::getBlack */
+extern "C" JUTColor fn_800B760C(const J2DTextBoxEx* self) {
+    JUTColor black;
+    JUTColor white;
+
+    if (!fn_800B73E4(self, &black, &white)) {
+        return JUTColor(0);
+    }
+    return black;
+}
+
+/* J2DTextBoxEx::getWhite */
+extern "C" JUTColor fn_800B766C(const J2DTextBoxEx* self) {
+    JUTColor black;
+    JUTColor white;
+
+    if (!fn_800B73E4(self, &black, &white)) {
+        return JUTColor(0xFFFFFFFF);
+    }
+    return white;
+}
+#pragma cplusplus reset
+
 /* J2DTextBoxEx::setAlpha(u8) */
 void fn_800B76CC(J2DTextBoxEx* self, u8 alpha) {
     self->mAlpha = alpha;

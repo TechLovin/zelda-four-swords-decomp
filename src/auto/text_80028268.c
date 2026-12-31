@@ -157,6 +157,22 @@ void fn_80028974(JASGenericMemPool* self) {
     self->mUsedMax = 0;
 }
 
+JASGenericMemPool* fn_8002898C(JASGenericMemPool* self, s16 flag) {
+    if (self != NULL) {
+        JASMemChunk* chunk = self->mFreeList;
+
+        while (chunk != NULL) {
+            JASMemChunk* next = chunk->mNext;
+            fn_800845A4(chunk);
+            chunk = next;
+        }
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void* fn_80028A8C(JASGenericMemPool* self, u32 size) {
     JASMemChunk* chunk = self->mFreeList;
 

@@ -34,19 +34,11 @@ struct UnkActorList {
 extern "C" void* fn_801F856C(void); /* actor manager */
 extern "C" void* fn_801F666C(void* manager, s32 id);
 
-static inline void resetActors(const UnkActorList* list, s32 count) {
-    for (s32 i = 0; i < count; i++) {
-        UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), list->getId(i));
-
-        if (actor != 0) {
-            actor->unk_0x10C = -1;
-            actor->unkVirtual_0x24();
-        }
-    }
-}
 
 extern "C" void fn_801DAE24(const UnkActorList* __restrict self) {
-    for (s32 i = 0; i < self->getCount(); i++) {
+    const s32 count = self->getCount();
+
+    for (s32 i = 0; i < count; i++) {
         UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->getId(i));
 
         if (actor != 0) {

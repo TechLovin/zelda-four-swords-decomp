@@ -70,14 +70,14 @@ public:
     /* 0x20 */ virtual void setCullBack(GXCullMode cullMode);
     /* 0x24 */ virtual void unkVirtual_0x24();
     /* 0x28 */ virtual void unkVirtual_0x28();
-    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x2C */ virtual void calcMtx();
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void unkVirtual_0x40();
-    /* 0x44 */ virtual void unkVirtual_0x44();
-    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x44 */ virtual void makeMatrix(f32 x, f32 y);
+    /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
     /* 0x54 */ virtual void unkVirtual_0x54();

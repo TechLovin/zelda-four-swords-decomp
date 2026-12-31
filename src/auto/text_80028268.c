@@ -174,14 +174,14 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-/* JASHeap::insertChild */
+/* JASHeap::insertChild. The original's first parameter is `this`; taking it as another type than JASHeap*
+ * is only known to be needed for the register allocation (self in r31). */
 extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate) {
     JASHeap* self = (JASHeap*)tree;
     JASCriticalSection lock(self->mMutex);
 
     if (!noTailUpdate) {
-        JSUTreeBase* prev = next == 0 ? ((JSUTreeBase*)&self->mTree)->getLastChild()
-                                      : ((JSUTreeBase*)&next->mTree)->getPrevChild();
+        JSUTree* prev = next == 0 ? self->mTree.getLastChild() : next->mTree.getPrevChild();
 
         if (self->unk_0x40 == (prev != 0 ? (JASHeap*)prev->getObject() : 0)) {
             self->unk_0x40 = heap;

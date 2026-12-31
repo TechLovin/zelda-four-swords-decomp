@@ -97,17 +97,31 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
+/* sends actor off along angle, on the ellipse it was spawned on */
+static inline void launch(UnkActor_801BE86C* actor, BOOL inFront, s16 angle) {
+    Vec3f velocity;
+    Vec2f dir;
+    f32 lengthSq;
+
+    actor->unk_0x94 = inFront;
+    Vec2f_set(&dir, 10.0f * getSin(angle), 6.0f * getCos(angle));
+    lengthSq = lengthSquared(dir.x, dir.y);
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+        lengthSq = invSqrt(lengthSquared(dir.x, dir.y));
+        dir.x *= lengthSq;
+        dir.y *= lengthSq;
+    }
+    dir.x *= 10.5f;
+    dir.y *= 10.5f;
+    Vec3f_set(&velocity, dir.x, dir.y, 0.0f);
+    Vec3f_copy(&actor->mVelocity, &velocity);
+}
+
 void fn_801BE86C(UnkActor_801BE86C* self) {
     Vec3f pos;
-    f32 x;
-    f32 y;
     s32 id;
 
-    pos.z = self->mPos.z;
-    y = lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y);
-    x = lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x;
-    pos.y = y;
-    pos.x = x;
+    Vec3f_set(&pos, 10.0f * getSin(self->mAngle) + self->mPos.x, -15.0f + (6.0f * getCos(self->mAngle) + self->mPos.y), self->mPos.z);
     id = spawnActor('LNBM', self->mLayer, &pos, self->unk_0x198);
     if (id >= 0) {
         UnkActor_801BE86C* actor = fn_801F666C(fn_801F856C(), id);
@@ -119,22 +133,22 @@ void fn_801BE86C(UnkActor_801BE86C* self) {
             s16 angle;
             BOOL inFront = FALSE;
 
-            if (pos.y >= lbl_8053ECA4 + self->mPos.y) {
+            if (pos.y >= -15.0f + self->mPos.y) {
                 inFront = TRUE;
             }
             angle = self->mAngle;
             actor->unk_0x94 = inFront;
 
-            Vec2f_set(&dir, lbl_8053ECAC * getSin(angle), lbl_8053ECA8 * getCos(angle));
+            Vec2f_set(&dir, 10.0f * getSin(angle), 6.0f * getCos(angle));
             lengthSq = lengthSquared(dir.x, dir.y);
-            if (!(lengthSq <= lbl_8053ECD8 * lbl_80539D44[0])) {
+            if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
                 lengthSq = invSqrt(lengthSquared(dir.x, dir.y));
                 dir.x *= lengthSq;
                 dir.y *= lengthSq;
             }
-            dir.x *= lbl_8053ECE8;
-            dir.y *= lbl_8053ECE8;
-            Vec3f_set(&velocity, dir.x, dir.y, lbl_8053ECDC);
+            dir.x *= 10.5f;
+            dir.y *= 10.5f;
+            Vec3f_set(&velocity, dir.x, dir.y, 0.0f);
             Vec3f_copy(&actor->mVelocity, &velocity);
         }
     }

@@ -781,7 +781,14 @@ void* fn_80084370(u32 size); /* operator new */
 void* memcpy(void* dst, const void* src, u32 n);
 
 #pragma cplusplus on
+extern "C" void* __memcpy(void* dst, const void* src, u32 n); /* compiler intrinsic */
+
 typedef struct J3DTexCoordInfo {
+    J3DTexCoordInfo& operator=(const J3DTexCoordInfo& other) {
+        __memcpy(this, &other, sizeof(J3DTexCoordInfo));
+        return *this;
+    }
+
     /* 0x0 */ u8 mTexGenType;
     /* 0x1 */ u8 mTexGenSrc;
     /* 0x2 */ u8 mTexGenMtx;
@@ -4897,6 +4904,30 @@ extern "C" J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlo
     self->mIndexTable = fn_800CE24C(block, block->mIndexTableOffset);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx) {
+    J3DJoint* joint = (J3DJoint*)fn_80084370(sizeof(J3DJoint));
+    if (joint != 0) {
+        joint = fn_800C8B14(joint);
+    }
+
+    joint->mJntNo = idx;
+    joint->mKind = self->getKind(idx);
+    joint->mScaleCompensate = self->getScaleCompensate(idx);
+    J3DTransformInfo_copy(joint->mTransformInfo, self->getTransformInfo(idx));
+    joint->mBoundingSphereRadius = self->getRadius(idx);
+    joint->mMin = self->getMin(idx);
+    joint->mMax = self->getMax(idx);
+    joint->mMtxCalc = 0;
+
+    if (joint->mScaleCompensate == 0xFF) {
+        joint->mScaleCompensate = 0;
+    }
+
+    return joint;
+}
+#pragma cplusplus reset
 
 extern u8 lbl_8049AD68[];
 void* fn_800CE424(const void* base, u32 offset) {

@@ -386,7 +386,10 @@ extern "C" void fn_80086724(JKRUnitHeap* self, s32 index) {
     if (index < 0 || index >= self->mUnitCount) {
         return;
     }
-    ((u8*)self->mBitmap)[index / 8] |= lbl_8053B770[index & 7];
+    u8* bitmap = (u8*)self->mBitmap;
+    s32 byte = index / 8;
+
+    bitmap[byte] = bitmap[byte] | lbl_8053B770[index & 7];
 }
 #pragma cplusplus reset
 
@@ -429,6 +432,26 @@ void* fn_80086A54(void* self, s16 flag) {
     return self;
 }
 
+/* The original is C++: these are virtual calls, which C function pointers don't reproduce. */
+#pragma cplusplus on
+class JSURandomInputStream {
+public:
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x0C */ virtual s32 getAvailable() const;
+    /* 0x10 */ virtual s32 skip(s32 amount);
+    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
+    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
+
+    void setState(u8 state) { mState |= state; }
+    void clrState(u8 state) { mState &= ~state; }
+
+private:
+    /* 0x04 */ u8 mState;
+};
+#pragma cplusplus reset
+
 HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049904C;
@@ -442,23 +465,7 @@ HandlerTable* fn_80086A9C(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
 #pragma cplusplus on
-class JSURandomInputStream {
-public:
-    /* 0x08 */ virtual void unk_0x08();
-    /* 0x0C */ virtual s32 getAvailable() const;
-    /* 0x10 */ virtual s32 skip(s32 amount);
-    /* 0x14 */ virtual u32 readData(void* buffer, s32 length);
-    /* 0x18 */ virtual s32 getLength() const;
-    /* 0x1C */ virtual s32 getPosition() const;
-    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
-
-    void clrState(u8 state) { mState &= ~state; }
-
-private:
-    /* 0x04 */ u8 mState;
-};
 
 /* JSURandomInputStream::seek */
 extern "C" s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence) {
@@ -1612,15 +1619,15 @@ void fn_8008AC7C(JUTException* self) {
     if (lbl_8053A914 == NULL) {
         return;
     }
-    fn_80088710(lbl_8053A914, lbl_8045E878 + 0x150);
+    fn_80088710(lbl_8053A914, "-------------------------------- TRACE\n");
     stackPointer = self->mStackPointer;
-    fn_80088684(lbl_8053A914, lbl_8045E878 + 0x178);
+    fn_80088684(lbl_8053A914, "Address:   BackChain   LR save\n");
     for (i = 0; stackPointer != NULL && stackPointer != (u32*)0xFFFFFFFF && i++ < 16;) {
         if (i > self->mTraceSuppress) {
-            fn_80088710(lbl_8053A914, lbl_8045E878 + 0x198);
+            fn_80088710(lbl_8053A914, "Suppress trace.\n");
             break;
         }
-        fn_80088684(lbl_8053A914, lbl_8045E878 + 0x1AC, stackPointer, stackPointer[0], stackPointer[1]);
+        fn_80088684(lbl_8053A914, "%08X:  %08X    %08X\n", stackPointer, stackPointer[0], stackPointer[1]);
         fn_8008AFBC(self, stackPointer[1], FALSE);
         fn_80088DE8(lbl_8053A8E0, TRUE);
         fn_8008C308(self->mPrintWaitTime);

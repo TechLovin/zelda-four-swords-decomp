@@ -4,18 +4,23 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor UnkActor;
+#pragma cplusplus on
 
-typedef struct UnkActorVtbl {
-    /* 0x00 */ u8 pad_0x0[0x24];
-    /* 0x24 */ void (*unk_0x24)(UnkActor* self);
-    /* 0x28 */ u8 pad_0x28[0x30 - 0x28];
-    /* 0x30 */ void (*unk_0x30)(UnkActor* self, s32 arg1, s32 arg2);
-    /* 0x34 */ u8 (*unk_0x34)(UnkActor* self);
-} UnkActorVtbl;
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unk_vt08();
+    /* 0x0C */ virtual void unk_vt0C();
+    /* 0x10 */ virtual void unk_vt10();
+    /* 0x14 */ virtual void unk_vt14();
+    /* 0x18 */ virtual void unk_vt18();
+    /* 0x1C */ virtual void unk_vt1C();
+    /* 0x20 */ virtual void unk_vt20();
+    /* 0x24 */ virtual void unk_vt24();
+    /* 0x28 */ virtual void unk_vt28();
+    /* 0x2C */ virtual void unk_vt2C();
+    /* 0x30 */ virtual void unk_vt30(s32 arg1, s32 arg2);
+    /* 0x34 */ virtual u8 unk_vt34();
 
-struct UnkActor {
-    /* 0x000 */ UnkActorVtbl* vtbl;
     /* 0x004 */ u8 pad_0x4[0x230 - 0x4];
     /* 0x230 */ s32 mTimer;
     /* 0x234 */ u8 unk_0x234;
@@ -26,5 +31,37 @@ struct UnkActor {
     /* 0x240 */ u16 unk_0x240;
 };
 
+extern "C" {
 void* fn_802D6A9C(void);
 void fn_802D8050(void* self, s32 arg1, u8 arg2, u8 arg3);
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802EECB4(UnkActor* self) {
+    if (self->mTimer != 0) {
+        self->mTimer--;
+        if (self->mTimer == 0) {
+            if (self->unk_0x23E == 1) {
+                self->unk_vt30(0xFF, 1);
+            } else if (self->unk_0x23E == 2) {
+                self->unk_vt30(0xFF, 0);
+            }
+            if (self->unk_0x23D == 0) {
+                fn_802D8050(fn_802D6A9C(), self->unk_0x240, 1, 0xFF);
+            } else if (self->unk_0x23D == 1) {
+                fn_802D8050(fn_802D6A9C(), self->unk_0x240, 0, 0xFF);
+            }
+            if (self->unk_0x23C == 1) {
+                self->unk_vt24();
+            }
+        }
+    } else {
+        if (self->unk_0x234 == 0 && self->unk_vt34() == 1) {
+            self->mTimer = self->unk_0x238;
+        }
+        self->unk_0x234 = self->unk_vt34();
+    }
+}
+#pragma cplusplus reset

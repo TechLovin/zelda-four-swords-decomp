@@ -1956,6 +1956,35 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
 
+void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
+    extern f64 lbl_8053B7F0;
+    extern f64 lbl_8053B7F8;
+    extern f64 lbl_8053B800;
+    extern f64 lbl_8053B808;
+    extern f64 lbl_8053B810;
+    extern f64 lbl_8053B818;
+    extern f64 lbl_8053B820;
+    extern f64 lbl_8053B828;
+    extern f64 lbl_8053B830;
+    extern f64 lbl_8053B838;
+    s16 temp_r0;
+    s16 temp_r0_2;
+
+    M2C_FIELD(arg0, u8 *, 0x18) = arg1;
+    M2C_FIELD(arg0, u8 *, 0x19) = arg2;
+    M2C_FIELD(arg0, u8 *, 0x1A) = arg3;
+    M2C_FIELD(arg0, s8 *, 0x1B) = 0xFF;
+    M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (((s32) (lbl_8053B820 + ((lbl_8053B828 * (f64) arg3) + ((lbl_8053B830 * (f64) arg1) + (lbl_8053B838 * (f64) arg2)))) << 8) & 0xFF00);
+    temp_r0 = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x1E) = temp_r0;
+    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) temp_r0 >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) temp_r0 >> 2U) & 0x3FFF);
+    temp_r0_2 = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
+    M2C_FIELD(arg0, s16 *, 0x24) = temp_r0_2;
+    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) temp_r0_2 >> 1U) & 0x7FFF);
+    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) temp_r0_2 >> 2U) & 0x3FFF);
+}
+
 void fn_8008A220(u16 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK OSEnableScheduler();
     s32 PPCMfmsr();

@@ -234,6 +234,20 @@ typedef struct J3DDrawMtxData {
 
 void dtor_80084580(void* ptr); /* operator delete */
 
+extern const f32 lbl_8053BB80; /* 0.0f */
+
+static inline f32 square(f32 x) {
+    return x * x;
+}
+
+/* JMAFastSqrt */
+static inline f32 fastSqrt(f32 x) {
+    if (x > lbl_8053BB80) {
+        return __frsqrte(x) * x;
+    }
+    return x;
+}
+
 extern J3DSys lbl_80536C50;                   /* j3dSys */
 extern const J3DIndTexMtx lbl_804634D4;       /* j3dDefaultIndTexMtxInfo */
 extern J3DIndTevStageInfo lbl_80463504;       /* j3dDefaultIndTevStageInfo */
@@ -290,13 +304,9 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
 }
 
 void fn_800BB774(J3DVertexBuffer* self) {
-    void* pos = self->mCurrentVtxPos;
-    void* nrm = self->mCurrentVtxNrm;
-    void* col = self->mCurrentVtxCol;
-
-    lbl_80536C50.mVtxPos = pos;
-    lbl_80536C50.mVtxNrm = nrm;
-    lbl_80536C50.mVtxCol = col;
+    J3DSys_setVtxPos(&lbl_80536C50, self->mCurrentVtxPos);
+    J3DSys_setVtxNrm(&lbl_80536C50, self->mCurrentVtxNrm);
+    J3DSys_setVtxCol(&lbl_80536C50, self->mCurrentVtxCol);
 }
 
 void fn_800BB798(J3DDrawMtxData* self) {

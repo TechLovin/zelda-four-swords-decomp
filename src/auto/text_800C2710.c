@@ -3126,19 +3126,21 @@ s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, 
 
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags) {
     s32 size = 0;
-    s32 indFlag;
+    u32 indFlag;
+    J3DMaterialInitData* initData;
     s32 i;
 
     if (material == NULL) {
         size = 0x4C;
     }
-    indFlag = (flags & 0x03000000) != 0;
+    indFlag = (flags & 0x03000000) ? 1 : 0;
     size += fn_800BEA6C(0x40000000);
     size += 0x134;
     size += fn_800BEB30(indFlag);
     size += fn_800BEB44(0x10000000, factory->mpMaterialInitData[factory->mpMaterialID[idx]].mMaterialMode);
+    initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
     for (i = 0; i < 8; i++) {
-        if (factory->mpMaterialInitData[factory->mpMaterialID[idx]].mTexMtxIdx[i] != 0xFFFF) {
+        if (initData->mTexMtxIdx[i] != 0xFFFF) {
             size += 0x94;
         }
     }
@@ -3917,16 +3919,19 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD648(J3DModelLoader* __restrict self, const J3DShapeBlock* __restrict block, u32 flags) {
-    self->mpShapeBlock = (void*)block;
-
-    J3DShapeTable* const __restrict shapeTable = self->mpModelData->getShapeTable();
+extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {
     J3DShapeFactory factory;
+    J3DShapeTable* shapeTable;
+    JUTNameTab* nameTab;
+    const J3DModelHierarchy* hierarchy;
+    void* vtxDescList;
 
+    self->mpShapeBlock = (void*)block;
+    shapeTable = self->mpModelData->getShapeTable();
     fn_800CE43C(&factory, block);
     shapeTable->mShapeNum = block->mShapeNum;
     if (block->mNameTabOffset != 0) {
-        JUTNameTab* nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
             nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
         }
@@ -3936,10 +3941,8 @@ extern "C" void fn_800CD648(J3DModelLoader* __restrict self, const J3DShapeBlock
     }
     shapeTable->mShapeNodePointer = (J3DShape**)fn_80084478(shapeTable->mShapeNum * sizeof(J3DShape*));
     fn_800CEA1C(&factory, shapeTable->mShapeNum);
-
-    const J3DModelHierarchy* hierarchy = self->mpModelData->getHierarchy();
-    void* vtxDescList = 0;
-    for (; hierarchy->mType != 0; hierarchy++) {
+    vtxDescList = 0;
+    for (hierarchy = self->mpModelData->getHierarchy(); hierarchy->mType != 0; hierarchy++) {
         if (hierarchy->mType == 0x12) {
             shapeTable->mShapeNodePointer[hierarchy->mValue] = fn_800CE4EC(&factory, hierarchy->mValue, flags, vtxDescList);
             vtxDescList = J3DShapeFactory_getVtxDescList(&factory, hierarchy->mValue);
@@ -4325,13 +4328,11 @@ extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {
 }
 
 extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* file) {
-    u32 i;
-    const JUTDataBlockHeader* block;
-    u32 blockNum;
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    u32 i = 0;
 
-    blockNum = file->mBlockNum;
-    block = &file->mFirstBlock;
-    for (i = 0; i < blockNum; i++) {
+    while (i < blockNum) {
         switch (block->mType) {
         case 'ANF1':
             fn_800CF650(self, (const J3DAnmTransformFullData*)block);
@@ -4352,6 +4353,7 @@ extern "C" void* fn_800CF3E8(J3DAnmFullLoader* self, const JUTDataFileHeader* fi
             fn_800CFA04(self, (const J3DAnmVtxColorData*)block);
             break;
         }
+        i++;
         block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
     }
     return self->mAnm;
@@ -5217,7 +5219,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        (GXColorS10&)self->mTevColor[i] = lbl_8053BBBC;
+        GXColorS10_setDefaultTevColor(&self->mTevColor[i]);
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

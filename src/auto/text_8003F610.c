@@ -2699,6 +2699,34 @@ void fn_80059D9C(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark) {
     fifo->loWatermark = loWatermark;
 }
 
+void fn_8005A068(GXFifoObj* fifo) {
+    BOOL enabled = OSDisableInterrupts();
+
+    fn_8005BA0C();
+    fifo->base = OSPhysicalToCached(GX_GET_PI_REG(3));
+    fifo->top = OSPhysicalToCached(GX_GET_PI_REG(4));
+    fifo->wrPtr = OSPhysicalToCached(GX_GET_PI_REG(5) & 0xFBFFFFFF);
+    if (lbl_8053A6D4) {
+        fifo->rdPtr = OSPhysicalToCached((GX_GET_CP_REG(29) << 16) | GX_GET_CP_REG(28));
+        fifo->count = (GX_GET_CP_REG(25) << 16) | GX_GET_CP_REG(24);
+    } else {
+        fifo->count = (u8*)fifo->wrPtr - (u8*)fifo->rdPtr;
+        if (fifo->count < 0) {
+            fifo->count += fifo->size;
+        }
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8005A144(u8* overhi, u8* underlow, u8* readIdle, u8* cmdIdle, u8* brkpt) {
+    __GXData->cpStatus = GX_GET_CP_REG(0);
+    *overhi = __GXData->cpStatus & 1;
+    *underlow = (__GXData->cpStatus >> 1) & 1;
+    *readIdle = (__GXData->cpStatus >> 2) & 1;
+    *cmdIdle = (__GXData->cpStatus >> 3) & 1;
+    *brkpt = (__GXData->cpStatus >> 4) & 1;
+}
+
 OSThread* fn_8005A44C(void) {
     extern OSThread* lbl_8053A6D0;
     return lbl_8053A6D0;

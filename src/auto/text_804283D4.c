@@ -80,6 +80,12 @@ s32 fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags);      // OS
 s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags);     // OSReceiveMessage
 BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, s32 priority,
                  u16 attribute);                                           // OSCreateThread
+s32 fn_80045D44(OSThread* thread); // OSResumeThread
+s32 fn_80045FCC(OSThread* thread); // OSSuspendThread
+void OSCancelThread(OSThread* thread);
+void* fn_8042E4EC(void* param);              // AudioDecoder
+void* fn_8042E514(void* param);              // AudioDecoderForOnMemory
+void fn_8042E53C(THPReadBuffer* readBuffer); // AudioDecode
 void* fn_8042E5FC(void* param); // VideoDecoder
 void* fn_8042E624(void* param); // VideoDecoderForOnMemory
 

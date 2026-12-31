@@ -9,7 +9,6 @@
 class JAISoundID {
 public:
     JAISoundID(u32 id) { mId = id; }
-    JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
     /* 0x0 */ u32 mId;
 }; // size 0x4
@@ -72,3 +71,47 @@ void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count);
 JAISoundHandle* fn_80456334(JAUSoundObject* self, JAISoundID id, u32 fadeTime);
 }
 
+extern "C" void fn_804561D8(JAUSoundObject* self, JAISoundID id, u8 position, u32 fadeTime, u8 arg4) {
+    f32 pan;
+    f32 volume;
+
+    self->unk_0x44 = arg4;
+    JAISoundHandle* handle = fn_80456334(self, id, fadeTime);
+
+    if (handle->isSoundAttached()) {
+        switch (position) {
+        case 0:
+        case 1:
+            pan = lbl_80543E84;
+            volume = lbl_80543E6C;
+            break;
+        case 2:
+            pan = lbl_80543E70;
+            volume = lbl_80543E6C;
+            break;
+        case 3:
+            pan = lbl_80543E68;
+            volume = lbl_80543E6C;
+            break;
+        default:
+            pan = lbl_80543E84;
+            volume = lbl_80543E68;
+            break;
+        }
+
+        fn_800263B4(&(*handle)->mMove, pan, 0);
+        if (arg4) {
+            fn_800262AC(&(*handle)->mMove, lbl_80543E70, 0);
+        } else {
+            fn_800262AC(&(*handle)->mMove, volume, 0);
+        }
+
+        if (self->unk_0x44 != 1) {
+            if (lbl_8053AF80->unk_0x06 == 1) {
+                fn_800262AC(&(*handle)->mMove, lbl_80543E80, 0);
+            } else {
+                fn_800262AC(&(*handle)->mMove, volume, 0);
+            }
+        }
+    }
+}

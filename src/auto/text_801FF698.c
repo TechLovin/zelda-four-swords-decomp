@@ -1,2 +1,6 @@
 /* Functions from 0x801FF698 to 0x801FF744, found by decomp-toolkit. */
 #include "common.h"
+
+void fn_801FF698(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x16C) = arg1;
+}

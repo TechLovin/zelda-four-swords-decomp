@@ -204,6 +204,24 @@ u32 fn_8007D14C(JKRArchive* self, void* resource) {
     return fileEntry->dataSize;
 }
 
+u32 fn_8007D180(JKRArchive* self, const char* path) {
+    SDIDirEntry* dirEntry;
+
+    if (*path == '/') {
+        path++;
+        if (*path == '\0') {
+            path = NULL;
+        }
+        dirEntry = fn_8007BDD0(self, path, 0);
+    } else {
+        dirEntry = fn_8007BDD0(self, path, lbl_8053A7F0);
+    }
+    if (dirEntry != NULL) {
+        return dirEntry->numEntries;
+    }
+    return 0;
+}
+
 void fn_8007E20C(JKRDecompCommand* command) {
     fn_80042F1C(&lbl_80498D20, command, 0);
 }

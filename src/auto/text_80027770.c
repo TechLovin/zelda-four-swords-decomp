@@ -18,6 +18,22 @@ typedef struct JSUPtrList {
     /* 0x8 */ u32 mLength;
 } JSUPtrList; // size 0xC
 
+typedef struct JSUPtrLink {
+    /* 0x0 */ void* mObject;
+    /* 0x4 */ JSUPtrList* mList;
+    /* 0x8 */ struct JSUPtrLink* mPrev;
+    /* 0xC */ struct JSUPtrLink* mNext;
+} JSUPtrLink; // size 0x10
+
+/* A callback kept in a JSUPtrList. */
+typedef struct UnkCallbackLink_8002811C {
+    /* 0x00 */ JSUPtrLink mLink;
+    /* 0x10 */ void (*mFunc)(void* arg);
+    /* 0x14 */ void* mArg;
+} UnkCallbackLink_8002811C;
+
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+
 extern JSUPtrList lbl_8052E184;
 extern JSUPtrList lbl_8052E19C;
 
@@ -42,6 +58,13 @@ void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
         *dst++ = *s1++;
         *dst++ = *s2++;
     }
+}
+
+s16 fn_80027E9C(s32 value) {
+    if (value <= -0x8000) {
+        return -0x8000;
+    }
+    return value >= 0x7FFF ? 0x7FFF : (s16)value;
 }
 
 #pragma cplusplus on

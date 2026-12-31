@@ -777,7 +777,8 @@ public:
     /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
     /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
 
-    /* 0x0DC */ u8 unk_0x0DC[0x100 - 0x0DC];
+    /* 0x0DC */ JSUPaneTree mPaneTree;
+    /* 0x0F8 */ u8 unk_0x0F8[0x100 - 0x0F8];
     /* 0x100 */ JUTTexture* mFrameTexture[4];
     /* 0x110 */ JUTTexture* mContentsTexture;
     /* 0x114 */ TBox2 mContentsBounds;

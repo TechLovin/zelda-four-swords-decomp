@@ -1,2 +1,8 @@
 /* Functions from 0x801162B8 to 0x801162E0, found by decomp-toolkit. */
 #include "common.h"
+
+typedef struct UnkStruct_801162B8 {
+    /* 0x000 */ u8 pad_0x0[0x230];
+    /* 0x230 */ s32 unk_0x230;
+} UnkStruct_801162B8;
+

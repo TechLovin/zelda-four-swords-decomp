@@ -27,7 +27,11 @@ typedef struct JASTrack {
     /* 0x05C */ JASTrackPort mPort;
     /* 0x080 */ u16 mRegisters[0x58]; /* register block written by fn_80033098; real length unknown */
     /* 0x130 */ struct JASTrack* mChildren[16];
-} JASTrack; /* incomplete: the full size is 0x250 */
+    /* 0x170 */ u8 unk_0x170[0xBC];
+    /* 0x22C */ u16 unk_0x22C;
+    /* 0x22E */ u16 unk_0x22E;
+    /* 0x230 */ u8 unk_0x230[0x20];
+} JASTrack; /* size: 0x250 */
 
 extern u8 fn_80039A44(JASTrackPort* port, u32 index);
 extern void fn_80033098(u16* registers, s32 index, u32 value);

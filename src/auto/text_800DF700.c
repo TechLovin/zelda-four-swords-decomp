@@ -48,6 +48,23 @@ typedef struct J3DShapeMtx {
     /* 0x4 */ u16 mUseMtxIndex;
 } J3DShapeMtx; /* size = 0x8 */
 
+#pragma cplusplus on
+/* J3DShapeMtx with its virtual functions, names inferred from J3D */
+class J3DShapeMtxConcatView {
+public:
+    /* 0x08 */ virtual ~J3DShapeMtxConcatView();
+    /* 0x0C */ virtual u32 getType() const;
+    /* 0x10 */ virtual u16 getUseMtxNum() const;
+    /* 0x14 */ virtual u16 getUseMtxIndex(u16 idx) const;
+    /* 0x18 */ virtual void load() const;
+    /* 0x1C */ virtual void calcNBTScale(const struct Vec& scale, f32 (*nrmMtx)[3][3], f32 (*bumpMtx)[3][3]);
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void loadNrmMtx(s32 slot, u16 index, f32 (*mtx)[4]) const;
+
+    /* 0x4 */ u16 mUseMtxIndex;
+}; /* size = 0x8 */
+#pragma cplusplus reset
+
 /* fn_800E2968 returns its type, 'SMML' */
 typedef struct J3DShapeMtxMulti {
     /* 0x0 */ J3DShapeMtx base;

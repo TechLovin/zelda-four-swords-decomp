@@ -37,11 +37,9 @@ u8 fn_8023077C(void);
 void fn_8023EE28(s32 index);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    dst->z = z;
-    *(__vec2x32float__*)&dst->x = xy;
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 static inline void Vec3f_assign(Vec3f* dst, f32 x, f32 y, f32 z) {
@@ -51,4 +49,41 @@ static inline void Vec3f_assign(Vec3f* dst, f32 x, f32 y, f32 z) {
     pos.y = y;
     pos.z = z;
     Vec3f_copy(dst, &pos);
+}
+
+void fn_8012C334(UnkActor_8012C334* self) {
+    int i;
+    int j;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_80230188(i)) {
+            return;
+        }
+        if (!fn_802300EC(i)) {
+            return;
+        }
+    }
+    if (!lbl_8053AAB0) {
+        f32 x = self->unk_0x3F8;
+        f32 y = lbl_8053CBF0 + (lbl_8053CB68 + self->unk_0x3F4);
+
+        Vec3f_assign(&lbl_804BD790[0], x - lbl_8053CBF0, y, lbl_8053CB8C);
+        Vec3f_assign(&lbl_804BD790[1], x - lbl_8053CBF4, y, lbl_8053CB8C);
+        Vec3f_assign(&lbl_804BD790[2], lbl_8053CBF4 + x, y, lbl_8053CB8C);
+        Vec3f_assign(&lbl_804BD790[3], lbl_8053CBF0 + x, y, lbl_8053CB8C);
+        lbl_8053AAB0 = TRUE;
+    }
+    for (i = 0; i < 4; i++) {
+        Vec3f_copy(&self->unk_0x3B8[i], &lbl_804BD790[i]);
+        fn_8023EE28(i);
+    }
+    fn_8023077C();
+    self->unk_0x3E8 = 0x18;
+    self->unk_0x3EC = 0;
+    self->unk_0x3F0 = 6;
+    for (j = 0; j < 4; j++) {
+        fn_80230498(j, &self->unk_0x3B8[j], self->unk_0x3E8 + self->unk_0x3EC, 0xFF, -0x80, -0x80, 1);
+    }
+    self->unk_0x230++;
+    fn_8012A5EC(self);
 }

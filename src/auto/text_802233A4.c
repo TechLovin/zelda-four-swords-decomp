@@ -32,20 +32,6 @@ extern const f32 lbl_8053FF20; /* -16.0f */
 
 u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3); /* returns a mask of players */
 
-static inline void setBox(TBox2f* box, f32 x0, f32 y0, f32 x1, f32 y1) {
-    box->x0 = x0;
-    box->y0 = y0;
-    box->x1 = x1;
-    box->y1 = y1;
-}
-
-static inline void moveBox(TBox2f* box, f32 x, f32 y) {
-    box->x0 += x;
-    box->y0 += y;
-    box->x1 += x;
-    box->y1 += y;
-}
-
 u8 fn_802233A4(UnkActor* self) {
     u8 result = 0;
     f32 x0 = lbl_8053FF08;

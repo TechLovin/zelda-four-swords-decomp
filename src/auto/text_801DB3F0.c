@@ -39,20 +39,12 @@ extern const f32 lbl_8053F2E8;
 extern const f32 lbl_8053F2EC;
 extern const f32 lbl_8053F2F0;
 
-static inline f32 sinShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
-}
-
-static inline f32 cosShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
-}
-
 static inline f32 getCircleX(u16 angle, f32 radius) {
-    return sinShort(angle) * radius;
+    return lbl_8052EBC0[angle >> 5].sin * radius;
 }
 
 static inline f32 getCircleY(u16 angle, f32 radius) {
-    return cosShort(angle) * radius;
+    return lbl_8052EBC0[angle >> 5].cos * radius;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -85,13 +77,9 @@ void fn_801DB3F0(UnkActor* self) {
     if (self->mState == 0) {
         Vec3f_set(&self->mVelocity, self->unk_0x2B4.x, self->unk_0x2B4.y, lbl_8053F2E4);
     } else {
-        f32 radius = self->unk_0x2D4;
-        f32 cos = cosShort(self->unk_0x2DC);
-        f32 sin = sinShort(self->unk_0x2DC);
-        f32 offsetX = sin * radius;
-        f32 offsetY = cos * radius;
+        f32 x = self->unk_0x2BC.x + getCircleX(self->unk_0x2DC, self->unk_0x2D4);
+        f32 y = self->unk_0x2BC.y + getCircleY(self->unk_0x2DC, self->unk_0x2D4);
 
-        Vec3f_set(&self->mVelocity, self->unk_0x2BC.x + offsetX - self->mPos.x,
-                  self->unk_0x2BC.y + offsetY - self->mPos.y, lbl_8053F2E4);
+        Vec3f_set(&self->mVelocity, x - self->mPos.x, y - self->mPos.y, lbl_8053F2E4);
     }
 }

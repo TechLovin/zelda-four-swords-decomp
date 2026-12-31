@@ -16,3 +16,14 @@ void dtor_80084580(void* ptr);
 void* dtor_801EB8CC(void* self, s16 shouldDelete);
 void* dtor_801F593C(void* self, s16 shouldDelete);
 
+UnkObject_80353E70* fn_80353E70(UnkObject_80353E70* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804ACCC0;
+        dtor_801EB8CC(self->unk_0x230, -1);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

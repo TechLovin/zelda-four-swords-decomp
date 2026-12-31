@@ -681,6 +681,7 @@ typedef void (*CARDCallback)(s32 chan, s32 result);
 #define CARD_RESULT_NOCARD -3
 #define CARD_RESULT_NOFILE -4
 #define CARD_RESULT_BROKEN -6
+#define CARD_RESULT_INSSPACE -9
 
 typedef struct OSAlarm OSAlarm;
 
@@ -4629,10 +4630,10 @@ BOOL fn_8004B27C(DVDCommandBlock* block) {
 
 extern u32 lbl_80496330[18]; /* ErrorTable */
 u8 ErrorCode2Num(u32 errorCode) {
-    u32 i;
+    s32 i;
 
     for (i = 0; i < 18; i++) {
-        if (lbl_80496330[i] == errorCode) {
+        if (errorCode == lbl_80496330[i]) {
             return i;
         }
     }

@@ -71,15 +71,50 @@ static inline u8 isCheckingTile(UnkActor_801C9AF8* self, const Vec3f* pos) {
     return result;
 }
 
-static inline BOOL checkPosDefault(UnkActor_801C9AF8* self, s32 layer, const Vec3f* pos) {
-    BOOL result = TRUE;
+
+
+BOOL fn_801C9AF8(UnkActor_801C9AF8* self, s32 layer, const Vec3f* src) {
+    Vec3f pos;
+    BOOL result;
     s32 id;
     UnkStruct_804CB8B0* manager;
 
-    if (!fn_802265DC(pos, layer, 0)) {
+    Vec3f_copy(&pos, src);
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+        pos.y -= pos.z;
+        pos.z = lbl_8053EF20;
+    }
+
+    if (isCheckingTile(self, &pos)) {
+        switch (fn_8022461C(&pos, layer)) {
+            case 0x27:
+            case 0x28:
+            case 0x29:
+            case 0x2A:
+            case 0x2B:
+                return FALSE;
+            case 3:
+                if (fn_80226850(&pos, layer) == 0x7A) {
+                    return FALSE;
+                }
+                break;
+            case 1:
+                switch (fn_80226850(&pos, layer)) {
+                    case 0x9B:
+                    case 0x9C:
+                    case 0x322:
+                    case 0x323:
+                        return FALSE;
+                }
+                break;
+        }
+    }
+
+    result = TRUE;
+    if (!fn_802265DC(&pos, layer, 0)) {
         id = self->mId;
         manager = fn_8020D58C();
-        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, lbl_8053EF18)) {
+        if (!fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, &pos, id, lbl_8053EF18)) {
             result = FALSE;
         }
     }

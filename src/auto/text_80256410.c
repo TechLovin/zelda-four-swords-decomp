@@ -43,3 +43,59 @@ static inline s32 UnkActor_getMoveType(const UnkActor* self) {
 static inline u32 UnkActor_getMoveTime(const UnkActor* self) {
     return ((self->mParams >> 17) & 0x1F) * 32;
 }
+
+void fn_80256410(UnkActor* self) {
+    if (self->mWaitTimer != 0) {
+        self->mWaitTimer--;
+        return;
+    }
+
+    if (UnkActor_getMoveType(self) == 6 || UnkActor_getMoveType(self) == 7) {
+        if (self->mMoveTimer < UnkActor_getMoveTime(self)) {
+            self->mMoveTimer++;
+        } else {
+            self->mWaitTimer = 60;
+            self->mMoveTimer = 0;
+            switch (self->mDirection) {
+            case 0:
+                self->mDirection = 1;
+                break;
+            case 1:
+                self->mDirection = 0;
+                break;
+            case 2:
+                self->mDirection = 3;
+                break;
+            case 3:
+                self->mDirection = 2;
+                break;
+            }
+        }
+    }
+
+    if (UnkActor_getMoveType(self) < 6) {
+        self->mRotation += 0x40;
+    }
+
+    if (UnkActor_getMoveType(self) == 6) {
+        if (self->mDirection == 0) {
+            self->mPosX += lbl_805400AC;
+        } else {
+            self->mPosX -= lbl_805400AC;
+        }
+    }
+
+    if (UnkActor_getMoveType(self) == 7) {
+        if (self->mDirection == 2) {
+            self->mPosY += lbl_805400AC;
+        } else {
+            self->mPosY -= lbl_805400AC;
+        }
+    }
+
+    if (UnkActor_getMoveType(self) == 8) {
+        self->mOrbitAngle += 0x40;
+        self->mPosX = self->mHomePosX + lbl_805400B4 * JMASCos(self->mOrbitAngle);
+        self->mPosY = self->mHomePosY + lbl_805400B4 * JMASSin(self->mOrbitAngle);
+    }
+}

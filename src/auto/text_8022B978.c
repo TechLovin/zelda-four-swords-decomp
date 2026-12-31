@@ -35,3 +35,17 @@ static inline u8 isPlayerActive(s32 index) {
 
 /* rect: x0, y0, x1, y1; anyCorner: one corner is enough instead of all four */
 u8 fn_80241BA0(UnkPlayer* player, s32 layer, const f32* rect, u8 anyCorner);
+
+u8 fn_8022B978(s32 layer, const f32* rect, u8 anyCorner) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return FALSE;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_80241BA0(lbl_8053AC90->unk_0x4[i], layer, rect, anyCorner)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

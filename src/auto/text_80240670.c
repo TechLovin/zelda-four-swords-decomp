@@ -138,10 +138,14 @@ static inline s32 getMode(const UnkPlayer* player) {
 }
 
 static inline s32 getTurn(const UnkPlayer* player) {
+    s32 turn;
+
     if (player->mLeader >= 0) {
-        return fn_80234004(player->mLeader);
+        turn = fn_80234004(player->mLeader);
+    } else {
+        turn = player->mTurn;
     }
-    return player->mTurn;
+    return turn;
 }
 
 static inline s32 getIndex(const UnkPlayer* player) {
@@ -174,14 +178,11 @@ static inline bool isOutOfTurn(const UnkPlayer* player) {
 }
 
 extern "C" bool fn_80240670(UnkPlayer* self) {
-    s32 turn;
-
-    if (!isPlayerActive(getIndex(self)) && self->mLeader < 0) {
+    if (!isPlayerActive(self->mIndex) && self->mLeader < 0) {
         return true;
     }
     if (getMode(self) == 4) {
-        turn = getTurn(self);
-        return turn != getOrder(self);
+        return isOutOfTurn(self);
     }
     return self->mLeader >= 0;
 }

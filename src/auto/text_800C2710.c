@@ -1139,14 +1139,6 @@ static inline JUTNameTab* J3DTextureBlock_newNameTab(const J3DTextureBlock* bloc
     return nameTab;
 }
 
-static inline J3DTexture* J3DTexture_ct(J3DTexture* self, u16 num, void* res) {
-    self->vtable = lbl_8049ADC0;
-    self->mNum = num;
-    self->unk_0x2 = 0;
-    self->mpRes = res;
-    return self;
-}
-
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 void fn_800C8650(const struct Vec* scale, const Mtx mtx);
 void fn_800C8968(const J3DTransformInfo* info);
@@ -2261,18 +2253,14 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 #pragma cplusplus on
 extern "C" void fn_800CD764(J3DModelLoader* self, const J3DTextureBlock* block) {
     u16 num = block->mTextureNum;
-    void* res = fn_800CE1BC(block, block->mTextureResOffset);
+    ResTIMG* res = (ResTIMG*)fn_800CE1BC(block, block->mTextureResOffset);
 
     if (block->mNameTabOffset != 0) {
         self->mpMaterialTable->mTextureName = J3DTextureBlock_newNameTab(block);
     } else {
         self->mpMaterialTable->mTextureName = 0;
     }
-    J3DTexture* texture = (J3DTexture*)fn_80084370(sizeof(J3DTexture));
-    if (texture != 0) {
-        J3DTexture_ct(texture, num, res);
-    }
-    self->mpMaterialTable->mTexture = texture;
+    self->mpMaterialTable->mTexture = new J3DTexture(num, res);
 }
 #pragma cplusplus reset
 void fn_800CDE90(J3DModelLoader* self, u32 flags) {

@@ -635,7 +635,8 @@ typedef struct J2DTevSwapModeTableInfo {
 } J2DTevSwapModeTableInfo; // size 0x4
 
 typedef struct J2DMaterialInitData {
-    /* 0x00 */ u8 unk_0x00[0x2];
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mCullModeIdx;
     /* 0x02 */ u8 mColorChanNumIdx;
     /* 0x03 */ u8 mTexGenNumIdx;
     /* 0x04 */ u8 mTevStageNumIdx;

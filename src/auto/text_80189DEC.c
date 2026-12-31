@@ -161,9 +161,23 @@ u16 fn_80189DEC(UnkActor_80189F74* self) {
     }
     if (!fn_8023F264(current) || UnkActor_getLayer(self) != fn_8023DE58(current) || fn_80230188(current) ||
         fn_80236B50(current) || lbl_8053AB78 == 1) {
-        if (UnkActor_selectOtherPlayer(self, current)) {
-            return self->unk_0x94;
-        }
+        s32 i = 0;
+        s32 player = lbl_8053E050 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+
+        do {
+            if (player != current && fn_8023F264(player) && UnkActor_getLayer(self) == fn_8023DE58(player) &&
+                player == fn_8022EA0C(player) && !fn_80230188(player) && !fn_80236B50(player) &&
+                !fn_8022DCD8(player)) {
+                self->unk_0x94 = player;
+                if (lbl_8053AB78 == 1) {
+                    self->unk_0x27C = self->unk_0x94;
+                }
+                return self->unk_0x94;
+            }
+            i++;
+            player++;
+            player &= 3;
+        } while (i < 4);
     }
     self->unk_0x94 = current;
     return self->unk_0x94;

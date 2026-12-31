@@ -44,7 +44,16 @@ typedef struct JASAudioThread {
 } JASAudioThread;
 
 /* Messages the audio thread's loop handles */
+#define AUDIOMSG_DMA 0
 #define AUDIOMSG_STOP 2
+
+#define OS_MESSAGE_NOBLOCK 0
+
+extern void fn_80028DA8(s32 index, const char* name);                          // JASProbe::start
+extern void fn_80028E14(s32 index);                                            // JASProbe::stop
+extern BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); // OSSendMessage
+
+extern const char lbl_8045CB28[]; // "UPDATE-DAC"
 
 extern BOOL fn_800430C0(OSMessageQueue* queue, OSMessage message, s32 flags); // OSJamMessage
 

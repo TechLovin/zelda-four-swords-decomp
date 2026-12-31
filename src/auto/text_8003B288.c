@@ -14,3 +14,9 @@ void dtor_80084580(void* ptr);
 void fn_8003B2CC(void) {
 
 }
+
+JAISoundHandle* fn_8003B320(JAISoundHandle* self) {
+    self->mSound = 0;
+    return self;
+}
+

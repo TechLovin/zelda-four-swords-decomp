@@ -817,6 +817,11 @@ bool fn_800A4580(const J2DWindowEx* self, u8 index);                   /* the fr
 void fn_800AF5F4(J2DMaterial* self, J2DAnmColor* anm);                 /* J2DMaterial::setAnimation */
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                    /* PSMTXConcat */
 void fn_8005FDF4(const Mtx mtx, u32 id);                               /* GXLoadPosMtxImm */
+void fn_8005FE94(u32 id);                                              /* GXSetCurrentMtx */
+void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);  /* GXSetTevSwapModeTable */
+void fn_8005E8B8(u8 numIndStages);                                     /* GXSetNumIndStages */
+void fn_8005E8DC(s32 tevStage);                                        /* GXSetTevDirect */
+extern const f32 lbl_8053BA98;                                         /* 0.0f */
 void fn_8009614C(J2DPane* self, const TBox2& bounds);                  /* J2DPane::clip */
 void dtor_80092364(JUTTexture* self, s16 flag);                        /* JUTTexture::~JUTTexture */
 void* fn_800953D4(J2DPane* self, s16 flag);                            /* J2DPane::~J2DPane */
@@ -1912,11 +1917,9 @@ extern "C" bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArc
     if (archive == NULL) {
         return false;
     }
-    void* resource = fn_800832A0(name, archive);
+    const void* resource = fn_800832A0(name, archive);
     if (resource != NULL) {
-        s32 size = archive->getExpandedResSize(resource);
-        JSUMemoryInputStream stream;
-        stream.setBuffer(resource, size);
+        JSUMemoryInputStream stream(resource, archive->getExpandedResSize(resource));
         return fn_8009C7B0(self, stream.getStream(), flags, archive);
     }
     return false;

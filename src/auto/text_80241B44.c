@@ -31,3 +31,16 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
 void fn_8030AE84(void* self, Rectf* rect);
+
+void fn_80241B44(UnkStruct_80241B44* self, Rectf* rect) {
+    if (self->unk_0x3B4 < 8) {
+        UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+
+        rect->left = camera->unk_0x164.left;
+        rect->top = camera->unk_0x164.top;
+        rect->right = camera->unk_0x164.right;
+        rect->bottom = camera->unk_0x164.bottom;
+    } else {
+        fn_8030AE84(self->unk_0xBEC, rect);
+    }
+}

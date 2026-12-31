@@ -100,6 +100,7 @@ struct JAITempoMgr {
 
 struct JASTrack {
     JASTrack* getChild(u32 index) { return mChildren[index]; }
+    bool isStopped() const { return mTrackStatus == 0 || mTrackStatus == 2; }
 
     /* 0x000 */ u8 unk_0x0[0x130];
     /* 0x130 */ JASTrack* mChildren[16];
@@ -255,6 +256,20 @@ static inline void JAISeq_releaseChildTracks(JAISeq* self) {
             fn_8003626C(track, 1);
         }
     }
+}
+
+extern "C" JAISeq* fn_80023B74(JAISeq* self, JAISeqMgr* seqMgr, JAISeqStrategyMgr* strategyMgr) {
+    fn_80025574(self);
+    fn_80086E2C(&self->mObject, self);
+    *(void**)self = lbl_8049175C;
+    JAISeqInner_init(*self);
+    self->mSeqMgr = seqMgr;
+    self->mStrategyMgr = strategyMgr;
+    self->mParams.init();
+    for (s32 i = 0; i < 32; i++) {
+        self->mChildren[i] = 0;
+    }
+    return self;
 }
 
 extern "C" void fn_80023CD4(JAISeq* self, JAISoundID id, const struct Vec3f* pos, void* audience, s32 param_4, s32 trackCount) {

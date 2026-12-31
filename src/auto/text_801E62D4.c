@@ -12,11 +12,15 @@ typedef struct UnkEffect UnkEffect;
 
 typedef struct UnkActor {
     void* vtable;
-    void* unk_0x004;
+    s32 mLayer;
     u8 unk_0x008[0xC - 0x8];
     Vec3f mPos;
 } UnkActor;
 
 extern const f32 lbl_8053F5A8;
 
-UnkEffect* fn_8013CC50(void* self, Vec3f* pos, s32 id, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 scale);
+UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+void fn_801E62D4(UnkActor* self) {
+    fn_8013CC50(self->mLayer, &self->mPos, 0x259, 0, 0, NULL, NULL, 1, lbl_8053F5A8);
+}

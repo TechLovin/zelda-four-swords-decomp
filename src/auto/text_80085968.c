@@ -365,3 +365,12 @@ JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap) {
     return lbl_8053A8F0;
 }
 
+JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font) {
+    JUTFont* oldFont = self->mFont;
+
+    if (font != NULL) {
+        self->mFont = font;
+    }
+    return oldFont;
+}
+

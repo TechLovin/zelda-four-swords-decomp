@@ -278,6 +278,10 @@ extern "C" s32 fn_80087514(JSUFileInputStream* self, void* buffer, s32 length) {
     return read;
 }
 
+extern "C" s32 fn_8008770C(const JSUFileInputStream* self) {
+    return self->mPosition;
+}
+
 /* JSystem's JGadget::TLinkListNode */
 struct TLinkListNode {
     TLinkListNode() : mNext(0), mPrev(0) {}

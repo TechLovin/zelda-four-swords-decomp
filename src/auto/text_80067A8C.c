@@ -3342,8 +3342,7 @@ extern "C" const char* fn_80077FF0(TProcessor* self) {
 /* TProcessor's constructor */
 static inline void TProcessor_construct(TProcessor* self, void* reference) {
     *(u8**)self = lbl_80498AB8;
-    self->unk_0x04[0] = reference;
-    self->unk_0x04[1] = NULL;
+    self->setReference((const TReference*)reference);
     self->mCurrent = 0;
     self->mStackSize = 0;
     self->mOnEnd = fn_80077E68;

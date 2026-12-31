@@ -209,6 +209,22 @@ void* fn_8007E75C(void* self, s16 flag);                    /* JKRDisposer::~JKR
 void* fn_80086E44(JSUPtrLink* self, s16 flag);              /* JSUPtrLink::~JSUPtrLink */
 JKRFileLoader* fn_80083338(const char** path);              /* JKRFileLoader::findVolume */
 
+void* fn_8007E6F4(void* self);                           /* JKRDisposer::JKRDisposer */
+JSUPtrLink* fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
+s32 fn_8006D828(const char* a, const char* b);           /* strcmp */
+char* fn_8006D9C0(char* dst, const char* src);           /* strcpy */
+/* JKRFileLoader::fetchVolumeName */
+const char* fn_800833C4(char* buffer, s32 bufferSize, const char* path);
+
+extern u8 lbl_80497DF0[];          /* MSL's lower case map */
+extern char lbl_80539D78[2];       /* rootPath: "/" */
+extern const char lbl_8053B738[2]; /* "/" */
+
+/* MSL's tolower */
+static inline int tolower(int c) {
+    return c == -1 ? -1 : lbl_80497DF0[(u8)c];
+}
+
 /* JKRExpHeap::getUsedSize */
 static inline s32 JKRExpHeap_getUsedSize(JKRExpHeap* self, u8 groupId) {
     CMemBlock* block;

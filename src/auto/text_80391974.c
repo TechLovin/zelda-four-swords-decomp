@@ -25,3 +25,18 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" Owner80391974* fn_80391974(Owner80391974* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF490;
+        delete self->unk_0x48;
+        self->unk_0x48 = 0;
+        delete self->unk_0x4C;
+        self->unk_0x4C = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

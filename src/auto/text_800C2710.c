@@ -1042,6 +1042,11 @@ extern const GXColor lbl_8053BC70;
 
 void dtor_80084580(void* ptr);
 void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */
+void dtor_800C781C(void);                                          /* J3DMatColorAnm::~J3DMatColorAnm */
+void dtor_800C7858(void);                                          /* J3DTexMtxAnm::~J3DTexMtxAnm */
+void dtor_800C7894(void);                                          /* J3DTexNoAnm::~J3DTexNoAnm */
+void dtor_800C78DC(void);                                          /* J3DTevColorAnm::~J3DTevColorAnm */
+void dtor_800C7918(void);                                          /* J3DTevKColorAnm::~J3DTevKColorAnm */
 
 s32 fn_800CAB34(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
 s32 fn_800CAD8C(J3DMaterialFactory* factory, void* material, s32 idx, u32 flags);
@@ -1770,12 +1775,12 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCEE8(J3DModelLoader* __restrict self, const J3DEnvelopeBlock* __restrict block) {
+extern "C" void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block) {
     self->mpModelData->getJointTree().mWEvlpMtxNum = block->mWEvlpMtxNum;
-    self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, block->mWEvlpMixMtxNumOffset);
-    self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, block->mWEvlpMixMtxIndexOffset);
-    self->mpModelData->getJointTree().mWEvlpMixWeight = fn_800A652C(block, block->mWEvlpMixWeightOffset);
-    self->mpModelData->getJointTree().mInvJointMtx = fn_800CE1D4(block, block->mInvJointMtxOffset);
+    self->mpModelData->getJointTree().mWEvlpMixMtxNum = fn_800A64CC(block, (u32)block->mWEvlpMixMtxNumOffset);
+    self->mpModelData->getJointTree().mWEvlpMixMtxIndex = fn_800A64FC(block, (u32)block->mWEvlpMixMtxIndexOffset);
+    self->mpModelData->getJointTree().mWEvlpMixWeight = fn_800A652C(block, (u32)block->mWEvlpMixWeightOffset);
+    self->mpModelData->getJointTree().mInvJointMtx = fn_800CE1D4(block, (u32)block->mInvJointMtxOffset);
 }
 #pragma cplusplus reset
 

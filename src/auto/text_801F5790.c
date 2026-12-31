@@ -46,11 +46,11 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->bottom = bottom;
 }
 
-static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
-    self->left += x;
-    self->top += y;
-    self->right += x;
-    self->bottom += y;
+static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {

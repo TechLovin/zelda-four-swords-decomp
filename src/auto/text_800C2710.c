@@ -874,6 +874,30 @@ typedef struct J3DIndBlockFull {
     /* 0x18 */ J3DIndTexMtx mIndTexMtx[3];
     /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
 } J3DIndBlockFull; /* size = 0x7C */
+
+/* The base class, for its virtual functions */
+#pragma cplusplus on
+class J3DIndBlock {
+public:
+    /* 0x08 */ virtual void reset(J3DIndBlock* block);
+    /* 0x0C */ virtual void diff(u32 flags);
+    /* 0x10 */ virtual void load();
+    /* 0x14 */ virtual s32 countDLSize();
+    /* 0x18 */ virtual u32 getType();
+    /* 0x1C */ virtual void setIndTexStageNum(u8 num);
+    /* 0x20 */ virtual u8 getIndTexStageNum();
+    /* 0x24 */ virtual void setIndTexOrder(u32 idx, const J3DIndTexOrder& order);
+    /* 0x28 */ virtual void setIndTexOrder(u32 idx, const J3DIndTexOrder* order);
+    /* 0x2C */ virtual J3DIndTexOrder* getIndTexOrder(u32 idx);
+    /* 0x30 */ virtual void setIndTexMtx(u32 idx, const J3DIndTexMtx& mtx);
+    /* 0x34 */ virtual void setIndTexMtx(u32 idx, const J3DIndTexMtx* mtx);
+    /* 0x38 */ virtual J3DIndTexMtx* getIndTexMtx(u32 idx);
+    /* 0x3C */ virtual void setIndTexCoordScale(u32 idx, const J3DIndTexCoordScale& scale);
+    /* 0x40 */ virtual void setIndTexCoordScale(u32 idx, const J3DIndTexCoordScale* scale);
+    /* 0x44 */ virtual J3DIndTexCoordScale* getIndTexCoordScale(u32 idx);
+};
+#pragma cplusplus reset
+
 void fn_800E4910(J3DFog* dst, const J3DFog* src);             /* J3DFog::operator= */
 
 typedef struct JUTNameTab {

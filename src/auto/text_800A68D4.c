@@ -1060,6 +1060,16 @@ u8 fn_800AE7E0(void *arg0) {
 extern "C" void fn_800AE890(J2DTevBlock4* self, u32 index, J2DIndTevStage stage) {
     self->mIndTevStage[index] = stage;
 }
+
+J2DIndTevStage* fn_800AE8A4(J2DTevBlock4* self, u32 index) {
+    return &self->mIndTevStage[index];
+}
+
+extern "C" bool fn_800AE8B8(J2DTevBlock4* self, u32 index, const ResTIMG* img) {
+    return self->insertTexture(index, img, 0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_800AE928(void *arg0) {

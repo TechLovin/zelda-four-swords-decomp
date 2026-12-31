@@ -75,3 +75,8 @@ void* fn_80028268(void* self, s16 flag) {
     }
     return self;
 }
+
+JASAudioThread* fn_800282C0(void) {
+    return lbl_8053A2B8;
+}
+

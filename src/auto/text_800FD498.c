@@ -60,3 +60,13 @@ BOOL fn_800FD4C0(UnkStruct_800FD498* self, u8 idx0, u8 idx1) {
     return FALSE;
 }
 
+u32 fn_800FD548(UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        idx = self->unk_0x03;
+    }
+    if (self->unk_0x01 != 0) {
+        return (self->mEntries[idx]->mFlags >> 3) & 1;
+    }
+    return (self->mEntries[idx]->mFlags >> 4) & 1;
+}
+

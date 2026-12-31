@@ -3461,6 +3461,44 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
     DoReset();
 }
 
+void fn_8004EA24(s32 chan, u32 command) {
+    BOOL enabled;
+    u32 chanBit;
+
+    enabled = OSDisableInterrupts();
+    chanBit = PAD_CHAN0_BIT >> chan;
+    if ((lbl_8053A5CC & chanBit) && !(SIGetType(chan) & SI_GC_NOMOTOR)) {
+        if (lbl_80539C88 < PAD_SPEC_2 && command == PAD_MOTOR_STOP_HARD) {
+            command = PAD_MOTOR_STOP;
+        }
+        if (*(u8*)0x800030E3 & 0x20) {
+            command = PAD_MOTOR_STOP;
+        }
+        fn_800747F4(chan, lbl_80539C84 | 0x400000 | (command & 3));
+        fn_80074808();
+    }
+    OSRestoreInterrupts(enabled);
+}
+
+void fn_8004EADC(u32 spec) {
+    __PADSpec = 0;
+    switch (spec) {
+        case PAD_SPEC_0:
+            lbl_80539C8C = fn_8004EB3C;
+            break;
+        case PAD_SPEC_1:
+            lbl_80539C8C = fn_8004ECB0;
+            break;
+        case PAD_SPEC_2:
+        case PAD_SPEC_3:
+        case PAD_SPEC_4:
+        case PAD_SPEC_5:
+            lbl_80539C8C = fn_8004EE24;
+            break;
+    }
+    lbl_80539C88 = spec;
+}
+
 s32 fn_80050074(void) {
     extern s32 lbl_8053A63C;
     return lbl_8053A63C;

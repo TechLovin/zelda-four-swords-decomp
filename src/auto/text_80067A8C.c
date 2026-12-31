@@ -3631,20 +3631,12 @@ extern "C" bool fn_80078C0C(TControl* self) {
 
 /* TControl::setMessageCode_inSequence_ */
 extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 groupID, u16 index) {
-    const TResource* resource = fn_80077944(processor, groupID);
-    const TResource* cache;
-
-    self->unk_0x14 = (void*)(resource == 0 ? 0
-                             : index < ((const TResourceInfoBlock*)resource->mInfo)->mEntryNum
-                                 ? (const u8*)resource->mInfo + index * ((const TResourceInfoBlock*)resource->mInfo)->mEntrySize + 0x10
-                                 : 0);
+    self->unk_0x14 = (void*)TProcessor_getMessageEntry(processor, groupID, index);
     if (self->unk_0x14 == 0) {
         return false;
     }
     self->mMessageCode = groupID;
-    cache = processor->getResourceCache();
-    self->mMessageIndex = index;
-    self->unk_0x10 = (void*)cache;
+    TControl_setMessageIndex(self, index, processor->getResourceCache());
     self->unk_0x18 = (void*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
     self->unk_0x20 = self->unk_0x18;
     self->unk_0x24 = 0;
@@ -3779,7 +3771,7 @@ u8* fn_80079D8C(u8* src) {
     if (size > lbl_8053A7BC) {
         size = lbl_8053A7BC;
     }
-    fn_8007B268(1, lbl_8053A7C4 + lbl_8053A7B8, (u32)(buffer + limit), (size + 0x1F) & ~0x1F, NULL);
+    fn_8007B268(1, lbl_8053A7C4 + lbl_8053A7B8, (u32)buffer + limit, (size + 0x1F) & ~0x1F, NULL);
     lbl_8053A7B8 += size;
     lbl_8053A7BC -= size;
     if (lbl_8053A7BC == 0) {

@@ -103,6 +103,11 @@ extern const char lbl_8053B6BC[4]; /* "MGCL" */
 extern void* lbl_804989A8[]; /* TParseColor vtable */
 extern void* lbl_804989D0[]; /* TParse_header_block vtable */
 
+static inline TParseColor* TParse_header_block_ct(TParseColor* self) {
+    self->vtable = lbl_804989D0;
+    return self;
+}
+
 /* JMessage::TProcessor and its derived processors (member names after JSystem's) */
 #pragma cplusplus on
 class TProcessor {
@@ -1008,6 +1013,39 @@ u32 fn_80074884(u32 poll) {
 
 u32 fn_80075400(s32 chan) {
     return fn_800752B4(SIGetType(chan));
+}
+
+extern XY lbl_80498528[12]; /* XYPAL */
+volatile u16 __VIRegs[59] : 0xCC002000;
+void SISetSamplingRate(u32 msec) {
+    XY* xy;
+    BOOL enabled;
+
+    if (msec > 11) {
+        msec = 11;
+    }
+
+    enabled = OSDisableInterrupts();
+    SamplingRate_8053A790 = msec;
+
+    switch (VIGetTvFormat()) {
+        case 0: /* VI_NTSC */
+        case 2: /* VI_MPAL */
+        case 5: /* VI_EURGB60 */
+            xy = XYNTSC_804984F8;
+            break;
+        case 1: /* VI_PAL */
+            xy = lbl_80498528;
+            break;
+        default:
+            OSReport("SISetSamplingRate: unknown TV format. Use default.");
+            msec = 0;
+            xy = XYNTSC_804984F8;
+            break;
+    }
+
+    SISetXY((__VIRegs[54] & 1 ? 2 : 1) * xy[msec].line, xy[msec].count);
+    OSRestoreInterrupts(enabled);
 }
 
 void fn_80075508(void) {

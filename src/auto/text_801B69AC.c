@@ -37,3 +37,29 @@ extern const f32 lbl_8053EA98;
 extern const f32 lbl_8053EA9C;
 extern const f32 lbl_8053EAB8;
 extern const f32 lbl_8053EABC;
+
+void fn_801B69AC(UnkActor_801B69AC* self) {
+    self->unk_0x60 = lbl_8053EAB8;
+    self->unk_0x64 = lbl_8053EAB8;
+    self->unk_0x68 = lbl_8053EABC;
+    self->unk_0x6C = lbl_8053EABC;
+    self->unk_0x80 = lbl_8053EAB8;
+    self->unk_0x84 = lbl_8053EAB8;
+    self->unk_0x88 = lbl_8053EABC;
+    self->unk_0x8C = lbl_8053EABC;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x258 = lbl_8053EA9C;
+    self->unk_0x25C = lbl_8053EA9C;
+    self->unk_0x260 = lbl_8053EA9C;
+    self->unk_0x264 = lbl_8053EA9C;
+    self->unk_0x268 = lbl_8053EA9C;
+    self->unk_0x26C = lbl_8053EA9C;
+    self->unk_0x24C = self->unk_0x250 = self->unk_0x254 = lbl_8053EA98;
+    self->unk_0x230 = 0;
+    self->unk_0x11F = 1;
+}

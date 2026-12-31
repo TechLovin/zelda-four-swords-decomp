@@ -19,3 +19,14 @@ s32 fn_8024FF6C(UnkPlayer* player) {
     }
     return result;
 }
+
+s32 fn_8024FF84(UnkPlayer* player) {
+    s32 value = player->unk_0xD94;
+    s32 result = -1;
+
+    if (value >= 0) {
+        result = value;
+    }
+    return result;
+}
+

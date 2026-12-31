@@ -2,6 +2,28 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma exceptions on
+
+typedef struct UnkStruct_8018D9D4 {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x004[0x268];
+    /* 0x26C */ s32 unk_0x26C;
+    /* 0x270 */ u8 unk_0x270[0xB8];
+    /* 0x328 */ void* unk_0x328;
+    /* 0x32C */ void* unk_0x32C;
+    /* 0x330 */ void* unk_0x330;
+} UnkStruct_8018D9D4;
+
+extern u8 lbl_804A1E50[]; /* vtable */
+
+void dtor_80084580(void* ptr); /* operator delete */
+void dtor_801F593C(void* self, s16 shouldDelete);
+void fn_801EE434(void* arg0);
+void fn_8022ADCC(void);
+void* fn_802D6A9C(void);
+void fn_802D7440(void* self, s32 arg1);
+void fn_802D8050(void* self, s32 arg1, u8 arg2, s8 arg3);
+
 void fn_8018E890(void) {
 
 }

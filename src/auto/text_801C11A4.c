@@ -11,7 +11,7 @@ typedef struct UnkActor {
 
 typedef struct UnkTarget {
     /* 0x000 */ u8 unk_0x0[0x2D8];
-    /* 0x2D8 */ u8 unk_0x2D8[4]; // four 0x48-byte entries, see fn_8021C468
+    /* 0x2D8 */ u8 unk_0x2D8[4][0x48]; // entries filled in by fn_8021C468
 } UnkTarget;
 
 void* fn_801F856C(void);

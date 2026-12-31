@@ -262,7 +262,8 @@ static inline s32 releaseCategorySeqData(JAISeCategoryMgr* category, u32 addr, u
 
 static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, u32 addr, u32 size) {
     for (JSUPtrLink* link = category->mSeList.mHead; link != 0; link = link->mNext) {
-        if (intersectsRange(addr, size, ((JAISe*)link->mObject)->mSeqData)) {
+        JAISe* se = (JAISe*)link->mObject;
+        if (intersectsRange(addr, size, se->mSeqData)) {
             return true;
         }
     }
@@ -388,11 +389,8 @@ JAISeCategoryMgr* fn_80022DBC(JAISeCategoryMgr* self) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80022E94(JAISeMgr* self, const JAISeqDataRegion& region) {
-    u32 size = region.mSize;
-    u32 addr = region.mAddr;
-
     for (s32 i = 0; i < 16; i++) {
-        if (isUsingCategorySeqData(&self->mCategories[i], addr, size)) {
+        if (isUsingCategorySeqData(&self->mCategories[i], region)) {
             return true;
         }
     }
@@ -418,6 +416,16 @@ extern "C" s32 fn_80022F98(JAISeMgr* self, const JAISeqDataRegion& region) {
     }
     return found != 0;
 }
+
+void fn_80023088(JAISeMgr* __restrict self, const JAISeCategoryArrangement* __restrict arrangement) {
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        self->mCategories[i].unk_0x68 = arrangement->mItems[i].mMaxActiveSe;
+        self->mCategories[i].unk_0x64 = arrangement->mItems[i].mMaxInactiveSe;
+    }
+}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

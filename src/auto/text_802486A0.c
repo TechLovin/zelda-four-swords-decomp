@@ -19,15 +19,17 @@ s32 fn_8022F3DC(s32 index); /* leader of a player, -1 if none */
 u8 fn_8022F514(s32 index);  /* whether a player follows another */
 
 /* Number of players in this player's group, itself included (same body as fn_80248970). */
-static inline s32 getGroupNum(UnkPlayer* player, s32 index) {
+static inline s32 getGroupNum(UnkPlayer* player) {
     s32 leader;
     s32 self;
-    s32 count = 0;
+    s32 count;
     s32 i;
-    s32 playerIndex = player->mIndex;
+    s32 index;
 
+    index = player->mIndex;
+    count = 0;
     for (i = 0; i < 4; i++) {
-        if (i == playerIndex) {
+        if (i == index) {
             count++;
         } else if (fn_8022F514(i)) {
             leader = player->mLeader;
@@ -50,9 +52,7 @@ static inline s32 getGroupNum(UnkPlayer* player, s32 index) {
 
 /* Mode of the player's group, 5 when the player is alone. */
 s32 fn_802486A0(UnkPlayer* player) {
-    s32 index = player->mIndex;
-
-    if (getGroupNum(player, index) <= 1) {
+    if (getGroupNum(player) <= 1) {
         return 5;
     }
     if (player->mLeader >= 0) {

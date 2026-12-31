@@ -18,11 +18,12 @@ void* fn_802D6A9C(void);
 u8 fn_802D800C(void* scene, s32 bit);
 
 void fn_802B33B0(UnkActor* self) {
+    u32 bits;
     s32 count = 0;
     int i;
 
     for (i = 0; i < 4; i++) {
-        u32 bits = self->unk_0x90 & lbl_8046CA98[i];
+        bits = self->unk_0x90 & lbl_8046CA98[i];
 
         if (bits != 0 && fn_802D800C(fn_802D6A9C(), bits >> lbl_8046CAA8[i])) {
             count++;

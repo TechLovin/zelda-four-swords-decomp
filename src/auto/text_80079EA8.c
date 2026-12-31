@@ -169,6 +169,19 @@ JKRFile* fn_8007A138(JKRFile* self, s16 flag);
 void* fn_8007A7F0(JKRAramArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize);
 u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize,
                 s32 compression); /* JKRAramArchive::fetchResource_subroutine */
+
+extern JSUPtrList lbl_8052E7D8; /* JKRAramHeap::sAramList */
+extern u8 lbl_80498C10[];       /* JKRAramHeap's vtable */
+
+void fn_80043568(void* mutex); /* OSLockMutex */
+void fn_80043644(void* mutex); /* OSUnlockMutex */
+
+JKRAramBlock* fn_8007AD54(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocHead */
+JKRAramBlock* fn_8007ADFC(JKRAramBlock* self, u32 size, u8 groupID, JKRAramHeap* heap); /* JKRAramBlock::allocTail */
+JKRAramHeap* fn_8007AF88(JKRAramHeap* self, s16 flag);                 /* JKRAramHeap::~JKRAramHeap */
+JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode); /* JKRAramHeap::alloc */
+JKRAramBlock* fn_8007B0B0(JKRAramHeap* self, u32 size);                /* JKRAramHeap::allocFromHead */
+JKRAramBlock* fn_8007B138(JKRAramHeap* self, u32 size);                /* JKRAramHeap::allocFromTail */
 }
 
 inline s32 JKRConvertAttrToCompressionType(u32 attr) {

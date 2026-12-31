@@ -1258,6 +1258,7 @@ extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransf
     self->calcTransform(self->mFrame, index, info);
 }
 
+/* J3DGetKeyFrameInterpolation<f32> */
 extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame) {
     u32 count;
     u32 half;

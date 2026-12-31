@@ -69,6 +69,11 @@ typedef struct J3DIndBlockFull {
     /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
 } J3DIndBlockFull; // size 0x7C
 
+typedef enum J3DError {
+    kJ3DError_Success = 0,
+    kJ3DError_Alloc = 4
+} J3DError;
+
 typedef struct J3DDisplayListObj {
     /* 0x00 */ void* mpDisplayList[2];
     /* 0x08 */ u32 mSize;
@@ -565,6 +570,30 @@ HandlerTable* fn_800BC4D4(HandlerTable* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+s32 fn_800BC530(J3DDrawPacket* self, u32 size) {
+    J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
+    if (dlObj != NULL) {
+        J3DDisplayListObj_ct(dlObj);
+    }
+    self->mpDisplayListObj = dlObj;
+    if (self->mpDisplayListObj == NULL) {
+        return 4;
+    }
+    return fn_800BC19C(self->mpDisplayListObj, size);
+}
+
+s32 fn_800BC5D4(J3DDrawPacket* self, u32 size) {
+    J3DDisplayListObj* dlObj = fn_80084370(sizeof(J3DDisplayListObj));
+    if (dlObj != NULL) {
+        J3DDisplayListObj_ct(dlObj);
+    }
+    self->mpDisplayListObj = dlObj;
+    if (self->mpDisplayListObj == NULL) {
+        return 4;
+    }
+    return fn_800BC1FC(self->mpDisplayListObj, size);
 }
 
 extern u8 lbl_8049A3EC[]; /* JSURandomInputStream's vtable */

@@ -1051,6 +1051,9 @@ typedef struct GXLightObj {
 
 extern GXData* const __GXData;
 extern u32 lbl_804974B0[4][5]; // TEVCOpTableST0, TEVCOpTableST1, TEVAOpTableST0, TEVAOpTableST1
+extern u32 lbl_80497528[8]; // GXSetPixelFmt p2f
+extern void fn_8005C1CC(void); // __GXSetDirtyState
+extern void fn_8005C31C(void); // __GXSendFlushPrim
 extern void* __piReg;
 extern void* __cpReg;
 extern void* __peReg;

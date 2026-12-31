@@ -439,7 +439,56 @@ struct TNodeLinkList {
     /* 0x4 */ TLinkListNode mEnd;
 };
 
+extern "C" TNodeLinkList::iterator fn_800878F0(TNodeLinkList* self, TNodeLinkList::iterator first,
+                                               TNodeLinkList::iterator last);
+extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node); /* TNodeLinkList::Erase */
 extern "C" void fn_800879CC(TNodeLinkList* self, TPRIsEqual_pointer predicate);
+
+/* JGadget::TNodeLinkList's destructor */
+extern "C" TNodeLinkList* fn_80087868(TNodeLinkList* self, s16 shouldDelete) {
+    if (self != NULL) {
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
+/* JGadget::TNodeLinkList::erase */
+extern "C" TNodeLinkList::iterator fn_800878A4(TNodeLinkList* self, TNodeLinkList::iterator position) {
+    TNodeLinkList::iterator next(position);
+
+    ++next;
+    return fn_800878F0(self, position, next);
+}
+
+/* JGadget::TNodeLinkList::erase, for a range */
+extern "C" TNodeLinkList::iterator fn_800878F0(TNodeLinkList* self, TNodeLinkList::iterator first,
+                                               TNodeLinkList::iterator last) {
+    TLinkListNode* node = first.mNode;
+    TLinkListNode* end = last.mNode;
+
+    while (node != end) {
+        TLinkListNode* next = node->getNext();
+
+        fn_8008797C(self, node);
+        node = next;
+    }
+    return last;
+}
+
+/* JGadget::TNodeLinkList::Insert */
+extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkList::iterator pos, TLinkListNode* node) {
+    TLinkListNode* next = pos.mNode;
+    TLinkListNode* prev = next->mPrev;
+
+    node->mNext = next;
+    node->mPrev = prev;
+    next->mPrev = node;
+    prev->mNext = node;
+    self->mCount++;
+    return TNodeLinkList::iterator(node);
+}
 
 /* JGadget::TNodeLinkList::remove */
 extern "C" void fn_800879A0(TNodeLinkList* self, TLinkListNode* node) {

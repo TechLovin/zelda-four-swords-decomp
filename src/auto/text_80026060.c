@@ -26,7 +26,7 @@ struct JAIAudible {
 };
 
 struct JAISound {
-    JAISoundID getID() const { return mSoundID; }
+    const JAISoundID& getID() const { return mSoundID; }
 
     /* 0x00 */ u8 pad_0x0[0x8];
     /* 0x08 */ JAIAudible* mAudible;
@@ -53,9 +53,15 @@ void fn_80026100(JAISoundHandles* self, const Vec3f* pos);
 }
 
 JAISoundHandle* fn_80026060(JAISoundHandles* self, JAISoundID id) {
+    u32 soundID = id;
+
     for (s32 i = 0; i < self->mNumHandles; i++) {
-        if (self->mHandles[i].isSoundAttached() && self->mHandles[i]->getID() == id) {
-            return &self->mHandles[i];
+        JAISound* sound = self->mHandles[i].mSound;
+        if (sound != 0) {
+            u32 handleID = sound->getID();
+            if (handleID == soundID) {
+                return &self->mHandles[i];
+            }
         }
     }
     return 0;

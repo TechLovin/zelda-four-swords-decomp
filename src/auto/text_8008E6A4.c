@@ -1049,6 +1049,45 @@ u16 fn_80091EB8(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 8);
 }
 
+extern const f32 lbl_8053B910; /* 0.0f */
+void fn_80091EC4(JUTResFont* self, s32 code, s32 texMapID) {
+    s32 i;
+    s32 pageCells;
+    s32 page;
+    s32 cell;
+    s32 column;
+    s32 row;
+
+    for (i = 0; i < self->mGly1BlockNum; i++) {
+        if (self->mpGlyphBlocks[i]->startCode <= code && code <= self->mpGlyphBlocks[i]->endCode) {
+            code -= self->mpGlyphBlocks[i]->startCode;
+            break;
+        }
+    }
+
+    if (i == self->mGly1BlockNum) {
+        return;
+    }
+
+    pageCells = self->mpGlyphBlocks[i]->numRows * self->mpGlyphBlocks[i]->numColumns;
+    page = code / pageCells;
+    cell = code % pageCells;
+    column = cell % self->mpGlyphBlocks[i]->numRows;
+    row = cell / self->mpGlyphBlocks[i]->numRows;
+    self->mWidth = column * self->mpGlyphBlocks[i]->cellWidth;
+    self->mHeight = row * self->mpGlyphBlocks[i]->cellHeight;
+
+    if (page != self->mTexPageIdx || i != self->unk_0x66) {
+        fn_8005D6E0(self->mTexObj, &self->mpGlyphBlocks[i]->data[page * self->mpGlyphBlocks[i]->textureSize],
+                    self->mpGlyphBlocks[i]->textureWidth, self->mpGlyphBlocks[i]->textureHeight,
+                    self->mpGlyphBlocks[i]->textureFormat, GX_CLAMP, GX_CLAMP, 0);
+        fn_8005D974(self->mTexObj, GX_LINEAR, GX_LINEAR, lbl_8053B910, lbl_8053B910, lbl_8053B910, 0, 0, GX_ANISO_1);
+        self->mTexPageIdx = page;
+        self->unk_0x66 = i;
+    }
+    fn_8005DC74(self->mTexObj, texMapID);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
     s32 hi = JSUHiByte(chr);

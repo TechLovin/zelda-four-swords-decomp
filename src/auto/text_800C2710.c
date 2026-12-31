@@ -2251,6 +2251,49 @@ static inline J3DVertexData* J3DModelData_getVertexData(J3DModelData* self) {
     return (J3DVertexData*)(self + 1);
 }
 
+typedef struct J3DModelInfoBlock {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u16 mFlags;
+    /* 0x0C */ u32 mPacketNum;
+    /* 0x10 */ u32 mVtxNum;
+    /* 0x14 */ u32 mHierarchyOffset;
+} J3DModelInfoBlock;
+
+J3DModelHierarchy* fn_800CE21C(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
+
+extern u8 lbl_80498B20[]; /* J3DMtxCalc's vtable */
+extern u8 lbl_8049AD94[]; /* J3DMtxCalcNoAnmBase's vtable */
+extern u8 lbl_8049AD68[]; /* J3DMtxCalcNoAnm's vtable, Basic */
+extern u8 lbl_8049AD3C[]; /* J3DMtxCalcNoAnm's vtable, Softimage */
+extern u8 lbl_8049AD10[]; /* J3DMtxCalcNoAnm's vtable, Maya */
+
+#pragma cplusplus on
+/* The matrix calculators as they are allocated */
+struct J3DMtxCalcObj {
+    J3DMtxCalcObj() { vtable = lbl_80498B20; }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* vtable;
+}; /* size = 0x4 */
+
+struct J3DMtxCalcNoAnmBase : J3DMtxCalcObj {
+    J3DMtxCalcNoAnmBase() { vtable = lbl_8049AD94; }
+};
+
+struct J3DMtxCalcNoAnmBasic : J3DMtxCalcNoAnmBase {
+    J3DMtxCalcNoAnmBasic() { vtable = lbl_8049AD68; }
+};
+
+struct J3DMtxCalcNoAnmSoftimage : J3DMtxCalcNoAnmBase {
+    J3DMtxCalcNoAnmSoftimage() { vtable = lbl_8049AD3C; }
+};
+
+struct J3DMtxCalcNoAnmMaya : J3DMtxCalcNoAnmBase {
+    J3DMtxCalcNoAnmMaya() { vtable = lbl_8049AD10; }
+};
+#pragma cplusplus reset
+
 /* new UnkStruct_800C35C0, a J3DMtxBuffer with a vtable */
 static inline J3DMtxBuffer* UnkStruct_800C35C0_new(void) {
     UnkStruct_800C35C0* mtxBuffer = (UnkStruct_800C35C0*)fn_80084370(sizeof(UnkStruct_800C35C0));
@@ -6472,22 +6515,19 @@ extern "C" void fn_800D800C(J3DTevBlockPatched* self) {
 
 extern "C" void fn_800D80DC(J3DTevBlockPatched* self) {
     u8* start;
-    u8 stageNum;
-    u32 i;
 
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
-    stageNum = self->mTevStageNum;
-    for (i = 0; i < 8; i++) {
+    u8 stageNum = self->mTevStageNum;
+    for (u32 i = 0; i < 8; i++) {
         if (self->mTexNo[i] != 0xFFFF) {
             fn_800C179C(i, &self->mTexNo[i]);
         }
     }
-    for (i = 0; i < stageNum; i += 2) {
-        u32 next = i + 1;
-        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[next].mTexCoord, self->mTevOrder[next].mTexMap, self->mTevOrder[next].mColorChan);
+    for (u32 i = 0; i < stageNum; i += 2) {
+        fn_800D27A8(i, self->mTevOrder[i].mTexCoord, self->mTevOrder[i].mTexMap, self->mTevOrder[i].mColorChan, self->mTevOrder[i + 1].mTexCoord, self->mTevOrder[i + 1].mTexMap, self->mTevOrder[i + 1].mColorChan);
         loadTexCoordScale(self->mTevOrder[i].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i].mTexMap & 7]);
-        loadTexCoordScale(self->mTevOrder[next].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[next].mTexMap & 7]);
+        loadTexCoordScale(self->mTevOrder[i + 1].mTexCoord & 7, &lbl_80536E3C[self->mTevOrder[i + 1].mTexMap & 7]);
     }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }

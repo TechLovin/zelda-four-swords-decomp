@@ -1223,7 +1223,13 @@ extern u8 lbl_8053A6D4;         // CPGPLinked
 extern BOOL lbl_8053A6D8;       // GXOverflowSuspendInProgress
 
 extern void fn_80059B8C(s16 interrupt, OSContext* context); // GXCPInterruptHandler
+extern void fn_8003F648(void);                              // PPCSync
 extern void fn_8005BA0C(void);                              // GXFlush
+
+#define GX_MT_NULL 0
+#define GX_MT_XF_FLUSH 1
+#define GX_MT_DL_SAVE_CONTEXT 2
+#define GX_MT_ABORT_WAIT_COPYOUT 3
 extern s32 fn_8005DAD8(void* obj); // GXGetTexObjFmt
 extern u8 fn_8005DAE0(GXTexObj* obj); // GXGetTexObjMipMap
 extern void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT,

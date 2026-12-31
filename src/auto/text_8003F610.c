@@ -1945,6 +1945,28 @@ extern const TRKMemRange lbl_8045D928[1]; // gTRKMemMap
 #define MSR_DR 0x10 // data address translation
 
 extern u32 lbl_804B8618[]; // one u32 in .bss; unsized so it isn't addressed as small data
+extern u32 lbl_80497A20[15]; // TRK_ISR_OFFSETS
+extern u8 gTRKInterruptVectorTable[];
+
+// Body of fn_80065B84 (TRKTargetTranslate), which the original also inlines into functions placed before it
+static inline u32 TRKTranslateAddress(u32 address) {
+    if (address >= lbl_804B8618[0] && address < lbl_804B8618[0] + 0x4000 && (gTRKCPUState.dbat3u & 3) != 0) {
+        return address;
+    }
+
+    if (address >= 0x7E000000 && address <= 0x80000000) {
+        return address;
+    }
+
+    return (address & 0x3FFFFFFF) | 0x80000000;
+}
+
+static inline void TRKCopyVector(u32 offset) {
+    void* dst = (void*)TRKTranslateAddress(offset);
+
+    fn_80003488(dst, gTRKInterruptVectorTable + offset, 0x100);
+    fn_800635B0(dst, 0x100);
+}
 
 #define DS_InvalidMemory 0x700
 #define DS_InvalidRegister 0x701

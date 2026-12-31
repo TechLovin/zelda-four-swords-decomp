@@ -832,6 +832,47 @@ static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
     return self->mData->mFlags & 0x400000;
 }
 
+/* The settings, as indices into the GX value tables */
+static inline u32 JPABaseShape_getBlendModeIdx(const JPABaseShape* self) {
+    return self->mData->mBlendModeCfg & 3;
+}
+
+static inline u32 JPABaseShape_getBlendSrcIdx(const JPABaseShape* self) {
+    return (self->mData->mBlendModeCfg >> 2) & 0xF;
+}
+
+static inline u32 JPABaseShape_getBlendDstIdx(const JPABaseShape* self) {
+    return (self->mData->mBlendModeCfg >> 6) & 0xF;
+}
+
+static inline u32 JPABaseShape_getLogicOpIdx(const JPABaseShape* self) {
+    return (self->mData->mBlendModeCfg >> 10) & 0xF;
+}
+
+static inline u32 JPABaseShape_getZCmpIdx(const JPABaseShape* self) {
+    return (self->mData->mZModeCfg >> 1) & 7;
+}
+
+static inline u32 JPABaseShape_getAlphaCmp0Idx(const JPABaseShape* self) {
+    return self->mData->mAlphaCompareCfg & 7;
+}
+
+static inline u32 JPABaseShape_getAlphaOpIdx(const JPABaseShape* self) {
+    return (self->mData->mAlphaCompareCfg >> 3) & 3;
+}
+
+static inline u32 JPABaseShape_getAlphaCmp1Idx(const JPABaseShape* self) {
+    return (self->mData->mAlphaCompareCfg >> 5) & 7;
+}
+
+static inline u32 JPABaseShape_getTevColorArgIdx(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 15) & 7;
+}
+
+static inline u32 JPABaseShape_getTevAlphaArgIdx(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 18) & 1;
+}
+
 static inline s32 JPABaseShape_getBlendMode(const JPABaseShape* self) {
     return lbl_8049BF40[self->mData->mBlendModeCfg & 3];
 }
@@ -1952,7 +1993,8 @@ JPABaseShape* fn_800EA1AC(JPABaseShape* self, const u8* data, struct JKRHeap* he
 }
 
 #pragma auto_inline off
-void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
+#pragma cplusplus on
+extern "C" void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
     const s32* colorArg = JPABaseShape_getTevColorArg(self);
     const s32* alphaArg = JPABaseShape_getTevAlphaArg(self);
 
@@ -1967,6 +2009,7 @@ void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work) {
     fn_8005E8DC(1);
     fn_8005F56C(JPABaseShape_getZCompLoc(self));
 }
+#pragma cplusplus reset
 #pragma auto_inline reset
 
 void fn_800EA400(JPAEmitterWorkData* work) {

@@ -23,7 +23,12 @@ s32 fn_8022F340(s32 index);
 s32 fn_80390850(void* self);
 
 static inline u8 isMode7F(s32 mode) {
-    return mode == 7 || mode == 8 || mode == 9 || mode == 0x16 || mode == 0xA || mode == 0xB;
+    u8 result = FALSE;
+
+    if (mode == 7 || mode == 8 || mode == 9 || mode == 0x16 || mode == 0xA || mode == 0xB) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline u8 isMode(s32 mode) {
@@ -47,3 +52,6 @@ static inline s32 remapIndex(s32 index) {
     return index;
 }
 
+s32 fn_8037E9F4(s32 index) {
+    return fn_80390850(lbl_8053AD78->unk_0x114[remapIndex(index)]);
+}

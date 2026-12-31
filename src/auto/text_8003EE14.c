@@ -51,8 +51,8 @@ public:
 
 class JAISoundID {
 public:
-    JAISoundID(const JAISoundID& other) : mId(other.mId) {}
     operator u32() const { return mId; }
+    JAISoundID(const JAISoundID& other) { mId = other; }
 
     /* 0x00 */ u32 mId;
 };
@@ -224,8 +224,7 @@ extern "C" JAISoundHandle* fn_8003F290(JAUSoundObject* self, JAISoundID id, u8 i
 extern "C" void fn_8003F37C(JAUSoundObject* self, JAISoundID id, u32 fadeCount) {
     JAISoundHandle* handle = fn_80026060(self, id);
     if (handle != 0) {
-        JAISound* sound = handle->mSound;
-        fn_800256C8(sound, fadeCount);
+        fn_800256C8(handle->mSound, fadeCount);
     }
 }
 #pragma use_lmw_stmw on
@@ -236,7 +235,7 @@ extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
     JAISoundInfo* soundInfo = lbl_8053A294;
 
     for (s32 i = 0; i < (s32)self->mNumHandles; i++) {
-        if (!(self->unk_0x10 & (1 << i))) {
+        if ((self->unk_0x10 & (1 << i)) == 0) {
             JAISoundHandle* handle = &self->mHandles[i];
             u32 priority = soundInfo->getPriority(handle->mSound->mSoundID);
             if (priority < lowestPriority) {
@@ -246,10 +245,10 @@ extern "C" JAISoundHandle* fn_8003F3C8(JAUSoundObject* self, JAISoundID id) {
         }
     }
 
-    if (soundInfo->getPriority(id) >= lowestPriority) {
-        return lowestHandle;
+    if (soundInfo->getPriority(id) < lowestPriority) {
+        return 0;
     }
-    return 0;
+    return lowestHandle;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset

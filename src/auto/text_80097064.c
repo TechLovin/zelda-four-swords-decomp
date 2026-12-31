@@ -735,11 +735,12 @@ extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* s
     s32 offset = stream->readS32();
     fn_80086D7C(stream, position + offset, 0);
     size -= offset;
-    void* buffer = (flags & 0x1F0000) ? fn_80084478(size) : fn_800844C4(size, -4);
+    char* buffer = (flags & 0x1F0000) ? (char*)fn_80084478(size) : (char*)fn_800844C4(size, -4);
+    J2DResReference* resReference = (J2DResReference*)buffer;
     if (buffer != 0) {
         fn_80086AF8(stream, buffer, size);
     }
-    return (J2DResReference*)buffer;
+    return resReference;
 }
 
 #pragma auto_inline off

@@ -7267,6 +7267,7 @@ s32 fn_800618C0(void) {
     return 0;
 }
 
+#pragma dont_inline on
 void TRKGetInput(void) {
     TRKEvent event;
     s32 msgBufID;
@@ -7280,7 +7281,7 @@ void TRKGetInput(void) {
         fn_80060CBC(&event);
     }
 }
-
+#pragma dont_inline reset
 void usr_put_initialize(void) {
 
 }

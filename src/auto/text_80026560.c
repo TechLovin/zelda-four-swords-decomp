@@ -270,6 +270,31 @@ void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JA
     }
 }
 
+#pragma use_lmw_stmw on
+bool fn_80026B5C(JAIStream* self) {
+    if (self->mFinished) {
+        JAIStream_die(self);
+        return true;
+    }
+
+    switch (self->mPhase) {
+        case 0:
+        case 1:
+            JAIStream_die(self);
+            return true;
+        case 2:
+        case 3:
+            self->mPhase = 5;
+            fn_80031CE4(&self->mAramStream);
+            break;
+        case 4:
+            self->mPhase = 6;
+            fn_80031C64(&self->mAramStream, 10);
+            break;
+    }
+    return false;
+}
+#pragma use_lmw_stmw reset
 void fn_80026CC8(JAIStream* self) {
     if (self->mFinished) {
         self->mPhase = 0;

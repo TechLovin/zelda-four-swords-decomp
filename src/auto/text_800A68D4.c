@@ -338,15 +338,27 @@ typedef struct J2DPictureEx {
     /* 0xF4 */ virtual void unkVirtual_0xF4();
     /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
     /* 0xFC */ virtual void load(s32 texMapID, u8 index);
+    /* 0x100 */ virtual void unkVirtual_0x100();
+    /* 0x104 */ virtual void unkVirtual_0x104();
+    /* 0x108 */ virtual void unkVirtual_0x108();
+    /* 0x10C */ virtual const ResTIMG* changeTexture(const char* name, u8 index);
+    /* 0x110 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index);
+    /* 0x114 */ virtual const ResTIMG* changeTexture(const char* name, u8 index, JUTPalette* palette);
+    /* 0x118 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index, JUTPalette* palette);
 
     /* 0x004 */ u8 unk_0x004[0xB1 - 0x4];
     /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
-    /* 0x0B3 */ u8 unk_0x0B3[0x168 - 0xB3];
+    /* 0x0B3 */ u8 unk_0x0B3[0x124 - 0xB3];
+    /* 0x124 */ f32 mBlendColorRatio[4];
+    /* 0x134 */ f32 mBlendAlphaRatio[4];
+    /* 0x144 */ u8 unk_0x144[0x168 - 0x144];
     /* 0x168 */ J2DMaterial* mMaterial;
     /* 0x16C */ u8 unk_0x16C[4];
     /* 0x170 */ u16 mVtxColorIndex[4];
-    /* 0x178 */ u8 unk_0x178[0x24];
+    /* 0x178 */ f32 mBlendColorRatioEx[4]; // textures 4-7
+    /* 0x188 */ f32 mBlendAlphaRatioEx[4]; // textures 4-7
+    /* 0x198 */ u8 unk_0x198[4];
     /* 0x19C */ void* unk_0x19C;
     /* 0x1A0 */ const J2DAnmVtxColor* mAnmVtxColor;
     /* 0x1A4 */ u8 mAnmVtxColorFlag;

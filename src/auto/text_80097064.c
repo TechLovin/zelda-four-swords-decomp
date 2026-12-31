@@ -3338,6 +3338,11 @@ extern "C" bool fn_800A4580(const J2DWindowEx* self, u8 index) {
 }
 
 #pragma cplusplus on
+/* J2DAnmVisibilityFull::getVisibility */
+extern "C" void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible);
+/* J2DPane::animationPane */
+extern "C" const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransform* transform);
+
 extern "C" void fn_800A45DC(J2DWindowEx* self, void* arg1) {
     self->unk_0x174 = arg1;
 }

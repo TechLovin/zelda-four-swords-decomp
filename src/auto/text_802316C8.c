@@ -52,3 +52,13 @@ static inline Vec3f* getPlayerPos(s32 index) {
     }
     return &lbl_8053AC90->unk_0x4[index]->unk_0x8;
 }
+
+u8 fn_802316C8(s32 index, s32 arg1, Vec3f* arg2) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0;
+    }
+    return fn_80290070(lbl_8053AC90->unk_0x4[index], arg1, getPlayerPos(index), arg2, 0x11);
+}

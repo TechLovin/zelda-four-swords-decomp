@@ -150,7 +150,7 @@ typedef struct JPABaseEmitter {
     /* 0x106 */ u8 unk_0x106[0x2];
     /* 0x108 */ GXColor mPrmClr;
     /* 0x10C */ GXColor mEnvClr;
-    /* 0x110 */ u8 unk_0x110;
+    /* 0x110 */ u8 mDrawTimes;
     /* 0x111 */ u8 mTexAnmIdx;
     /* 0x112 */ u8 mGroupID;
     /* 0x113 */ u8 mResMgrID;

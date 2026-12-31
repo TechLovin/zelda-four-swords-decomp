@@ -17,3 +17,8 @@ extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
 u8 fn_80196DF0(void) {
     return lbl_80529DEC.unk_0x24F;
 }
+
+void fn_80196E00(void) {
+    lbl_8053AED0->unk_0xDC |= 0x10;
+}
+

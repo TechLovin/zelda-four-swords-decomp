@@ -1563,6 +1563,25 @@ extern "C" J2DTevBlock16* fn_800AC4BC(J2DTevBlock16* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" bool fn_800ACADC(J2DTevBlock16* self, u8 num) {
+    for (u8 i = 0; i < num; i++) {
+        if (i >= 8) {
+            return false;
+        }
+        if (self->mTexture[i] == NULL) {
+            self->mTexture[i] = new JUTTexture();
+            if (self->mTexture[i] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << i;
+        }
+    }
+    return true;
+}
+#pragma cplusplus reset
+
 extern "C" bool fn_800AD400(J2DTevBlock16* self, u32 index, JUTTexture* texture) {
     if (index >= 8) {
         return false;

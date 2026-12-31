@@ -62,6 +62,15 @@ static inline void UnkStruct_80214F9C_stop(UnkStruct_80214F9C* self) {
     fn_801CDC8C(self->unk_0x34, 0x4000E);
 }
 
+static inline void UnkStruct_80214F9C_release(UnkStruct_80214F9C* self) {
+    if (self->unk_0x00 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x00);
+        self->unk_0x00 = NULL;
+    }
+    UnkStruct_80214F9C_stop(self);
+}
+
 static inline void UnkCallback_80214F9C_dtor(UnkCallback_80214F9C* self) {
     if (self != NULL) {
         self->vtable = lbl_804A64A8;
@@ -71,27 +80,12 @@ static inline void UnkCallback_80214F9C_dtor(UnkCallback_80214F9C* self) {
 
 UnkStruct_80214F9C* dtor_80214F9C(UnkStruct_80214F9C* self, s16 shouldDelete) {
     if (self != NULL) {
-        s32 id;
-
         if (self->unk_0x00 != NULL) {
             JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
             fn_800EC240(manager, self->unk_0x00);
             self->unk_0x00 = NULL;
         }
-        id = self->unk_0x30;
-        if (id >= 0) {
-            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-            if (actor != NULL) {
-                actor->unk_0x11C = 0;
-            }
-            self->unk_0x30 = -1;
-        }
-        if (self->unk_0x18 != NULL) {
-            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-            fn_800EC240(manager, self->unk_0x18);
-            self->unk_0x18 = NULL;
-        }
-        fn_801CDC8C(self->unk_0x34, 0x4000E);
+        UnkStruct_80214F9C_stop(self);
         UnkCallback_80214F9C_dtor(&self->unk_0x1C);
         UnkCallback_80214F9C_dtor(&self->unk_0x04);
         if (shouldDelete > 0) {

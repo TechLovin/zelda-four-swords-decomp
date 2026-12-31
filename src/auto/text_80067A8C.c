@@ -81,3 +81,7 @@ void fn_800779EC(void) {
 
 }
 
+void fn_800779F0(void) {
+
+}
+

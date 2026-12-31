@@ -21,3 +21,12 @@ typedef struct UnkStruct_802B39E8 {
 
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter);
+
+void fn_802B39E8(UnkStruct_802B39E8* self) {
+    self->unk_0x290 = 0;
+    if (self->unk_0x23C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, self->unk_0x23C);
+        self->unk_0x23C = NULL;
+    }
+}

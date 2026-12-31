@@ -360,18 +360,6 @@ public:
 struct TColor {
     TColor(u32 color) { set(color); }
 
-    TColor& operator=(const TColor& other) {
-        set(other.r, other.g, other.b, other.a);
-        return *this;
-    }
-
-    void set(u8 r_, u8 g_, u8 b_, u8 a_) {
-        r = r_;
-        g = g_;
-        b = b_;
-        a = a_;
-    }
-
     void set(u32 color) { *(u32*)&r = color; }
     u32 toUInt32() const { return *(u32*)&r; }
 

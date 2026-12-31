@@ -42,8 +42,6 @@ static inline void resetTrail(UnkPlayer* player) {
 }
 
 void fn_80248604(UnkPlayer* player) {
-    s32 i;
-
     if (player->unk_0x1216 != 0) {
         return;
     }
@@ -51,14 +49,5 @@ void fn_80248604(UnkPlayer* player) {
         fn_8024B2E0(player);
         return;
     }
-    for (i = 0; i < 49; i++) {
-        player->unk_0x38[i].x = player->unk_0x8.x;
-        player->unk_0x38[i].y = player->unk_0x8.y;
-        player->unk_0x38[i].z = player->unk_0x8.z;
-        if (player->unk_0x8.z > lbl_80540034) {
-            player->unk_0x284[i] = 1;
-        } else {
-            player->unk_0x284[i] = 0;
-        }
-    }
+    resetTrail(player);
 }

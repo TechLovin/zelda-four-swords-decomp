@@ -47,3 +47,31 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
 }
+
+void fn_801B82E8(UnkActor_801B82E8* self) {
+    if ((self->unk_0x230 & 0x2000) && (self->unk_0x230 & 0x4000) && self->unk_0x10C >= 0 && self->unk_0x10C < 4 &&
+        self->unk_0x10C == self->unk_0x2A8) {
+        f32 negSpeedX = -lbl_8053EB28;
+        s32 i;
+
+        for (i = 0; i < 2; i++) {
+            s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 2);
+
+            if (id >= 0) {
+                UnkActor_801B82E8* rupee = fn_801F666C(fn_801F856C(), id);
+
+                if (rupee != NULL) {
+                    Vec3f vec;
+                    f32 speedX = lbl_8053EB28;
+
+                    if (i != 0) {
+                        speedX = negSpeedX;
+                    }
+                    Vec3f_set(&vec, speedX, lbl_8053EB20, lbl_8053EB2C);
+                    Vec3f_copy(&rupee->unk_0x03C, &vec);
+                }
+            }
+        }
+    }
+    fn_801F4F28(self);
+}

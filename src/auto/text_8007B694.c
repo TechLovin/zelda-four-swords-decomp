@@ -319,6 +319,26 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+/* JKRAramBlock's virtual destructor, for calls through the vtable. */
+class JKRAramBlock {
+public:
+    /* 0x08 */ virtual ~JKRAramBlock();
+};
+
+/* JSystem's JKRCompArchive; member names from there */
+struct JKRCompArchive {
+    /* 0x00 */ JKRArchive mArchive;
+    /* 0x64 */ s32 unk_0x64;
+    /* 0x68 */ JKRAramBlock* mAramPart;
+    /* 0x6C */ s32 unk_0x6C;
+    /* 0x70 */ JKRFile* mDvdFile;
+    /* 0x74 */ u32 mSizeOfMemPart;
+    /* 0x78 */ u32 mSizeOfAramPart;
+    /* 0x7C */ u32 unk_0x7C;
+}; // size 0x80
+#pragma cplusplus reset
+
 extern u8 lbl_80498B90[];             // JKRFile's vtable
 extern u8 lbl_80498D60[];             // JKRDvdFile's vtable
 extern JSUPtrList lbl_8052E820;       // JKRDvdFile::sDvdList

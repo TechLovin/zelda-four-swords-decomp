@@ -135,7 +135,9 @@ public:
 
     /* 0x04 */ u8 unk_0x04[0xB1 - 0x04];
     /* 0xB1 */ u8 mCullMode;
-    /* 0xB2 */ u8 unk_0xB2[0xB5 - 0xB2];
+    /* 0xB2 */ u8 mAlpha;
+    /* 0xB3 */ u8 mColorAlpha;
+    /* 0xB4 */ u8 mIsInfluencedAlpha;
     /* 0xB5 */ u8 mConnected;
     /* 0xB6 */ s8 mRotateAxis; /* J2DRotateAxis */
     /* 0xB7 */ u8 unk_0xB7;
@@ -395,10 +397,9 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
-    TBox2 box(x, y, x + width, y + height);
-    fn_80093C18(box, color);
+    fn_80093C18(TBox2(x, y, x + width, y + height), color);
 }
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_80093C18(const TBox2& box, TColor color) {
     J2DStackOrthoGraph graf;
     graf.getGraf()->setColor(color);

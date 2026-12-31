@@ -153,7 +153,10 @@ s32 fn_80033FF0(void* unused, JASTrack* track, u32* args) {
 }
 
 s32 fn_80034024(void* unused, JASTrack* track, u32* args) {
-    fn_80035FF8(track, JASSeqReader_get24(&track->mReader, args[1] + (args[0] + args[0] * 2)));
+    u32 offset = args[0];
+
+    offset += offset * 2;
+    fn_80035FF8(track, JASSeqReader_get24(&track->mReader, args[1] + offset));
     return 0;
 }
 

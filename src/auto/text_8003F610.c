@@ -817,6 +817,7 @@ typedef struct CARDControl {
 #define CARD_FILENAME_MAX 32
 #define CARD_MAX_FILE 127
 #define CARD_PAGE_SIZE 0x80
+#define CARD_SEG_SIZE 0x200
 #define CARD_SYSTEM_BLOCK_SIZE 0x2000
 #define CARD_NUM_SYSTEM_BLOCK 5
 

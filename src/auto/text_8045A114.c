@@ -30,27 +30,6 @@ typedef struct AudibleChannel {
     /* 0x20 */ f32 mDistance;
 } AudibleChannel;
 
-struct Audible;
-
-typedef struct AudibleVtable {
-    /* 0x00 */ void* unk_0x00[3];
-    /* 0x0C */ JASSoundParams* (*getOuterParams)(struct Audible* self, int channelIndex);
-} AudibleVtable;
-
-typedef struct Audible {
-    /* 0x00 */ AudibleVtable* vtable;
-    /* 0x04 */ u8 unk_0x04[0xC];
-    /* 0x10 */ u8 unk_0x10_0 : 5;
-    u8 mCalcVolume : 1;
-    u8 mCalcFxMix : 1;
-    u8 unk_0x10_7 : 1;
-    /* 0x11 */ u8 mCalcPan : 1;
-    u8 mCalcDolby : 1;
-    u8 mPanFlags : 6;
-    /* 0x12 */ u8 unk_0x12[6];
-    /* 0x18 */ AudibleChannel* mChannels[1];
-} Audible;
-
 #pragma cplusplus on
 struct JAIAudible {
     /* 0x08 */ virtual void unkVirtual_0x08();

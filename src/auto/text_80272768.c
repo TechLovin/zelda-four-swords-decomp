@@ -34,5 +34,33 @@ s32 fn_8024FF84(UnkPlayer* player);
 u8 fn_80250D30(UnkPlayer* player);
 
 static inline u8 UnkRect_contains(const UnkRect* rect, f32 x, f32 y) {
-    return x >= rect->left && y >= rect->top && x < rect->right && y < rect->bottom;
+    u8 result = FALSE;
+
+    if (x >= rect->left && y >= rect->top && x < rect->right && y < rect->bottom) {
+        result = TRUE;
+    }
+    return result;
+}
+
+u8 fn_80272768(UnkPlayer* player, const UnkRect* rect, s32 layer, s32 arg3) {
+    if (!fn_802413F0(player)) {
+        return 0;
+    }
+    if (layer != player->mLayer) {
+        return 0;
+    }
+    if (fn_8024FF84(player) >= 0 && arg3 != fn_8024FF84(player)) {
+        return 0;
+    }
+    if (!fn_80250D30(player)) {
+        return 0;
+    }
+    if (!UnkRect_contains(rect, player->mPos.x + lbl_8046BD68[player->mDirection].x,
+                          player->mPos.y + lbl_8046BD68[player->mDirection].y)) {
+        return 0;
+    }
+    if (player->unk_0xD94 < 0) {
+        player->unk_0xD94 = arg3;
+    }
+    return 1;
 }

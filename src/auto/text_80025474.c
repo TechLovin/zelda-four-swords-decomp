@@ -315,6 +315,17 @@ s32 fn_800257CC(void) {
     return 0;
 }
 
+void fn_800257D4(JAISound* self) {
+    if (self->mAudible != 0) {
+        self->mAudience->deleteAudible(self->mAudible);
+        self->mAudible = 0;
+        self->mAudience = 0;
+    }
+    self->mFader.forceOut();
+    self->releaseHandle();
+    self->mStatus.mState = 6;
+}
+
 }
 
 #pragma cplusplus reset

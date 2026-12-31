@@ -31,3 +31,29 @@ extern const f32 lbl_805429BC; /* 0.0f */
 
 void fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
+static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+void fn_8035EB90(UnkActor* self) {
+    if (self->unk_0x234 == 0) {
+        s32 i;
+
+        self->pos.y += lbl_805429B8;
+        fn_80230498(0, &self->pos, self->unk_0x250 + self->unk_0x248, 0xFF, -0x80, -0x80, 1);
+        self->unk_0x260 = self->pos.y;
+        for (i = 0; i < 3; i++) {
+            Vec3f pos;
+
+            pos.x = self->unk_0x254[i];
+            pos.y = self->unk_0x260;
+            pos.z = lbl_805429BC;
+            fn_80230498(i + 1, &pos, self->unk_0x264 + self->unk_0x268, 0xFF, -0x80, -0x80, 1);
+        }
+        self->unk_0x264 = -1;
+        self->unk_0x234 = 380;
+        self->unk_0x230++;
+    }
+}

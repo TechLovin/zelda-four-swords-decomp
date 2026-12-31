@@ -104,6 +104,11 @@ extern "C" bool fn_80031CE4(JASAramStream* self) {
     return fn_80029558(lbl_8053A368, fn_80031E54, self) != 0;
 }
 
+extern "C" void fn_80031D28(void* arg) {
+    JASAramStreamHeaderTask* task = (JASAramStreamHeaderTask*)arg;
+    fn_80031F0C(task->mStream, task->mBufferSize, task->mPrepareCount);
+}
+
 extern "C" void fn_80031E34(void* arg) {
     fn_800320D8((JASAramStream*)arg);
 }

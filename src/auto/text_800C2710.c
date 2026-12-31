@@ -2659,6 +2659,10 @@ void fn_800DEF34(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
+s32 fn_800DEF3C(void) {
+    return 0x54474234;
+}
+
 s32 fn_800DEF90(s32 arg0) {
     return arg0 + 0x5C;
 }

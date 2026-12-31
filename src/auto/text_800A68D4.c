@@ -2234,7 +2234,6 @@ extern "C" J2DMaterial* fn_800AF0B4(J2DMaterial* self, s16 flag) {
     }
     return self;
 }
-#pragma auto_inline reset
 
 extern "C" void fn_800AF584(J2DIndTexCoordScale* self) {
     *self = lbl_8053BB08;
@@ -2374,6 +2373,16 @@ extern "C" void fn_800B1060(J2DTevOrder* order, J2DMaterialFactory* factory, s32
     }
 }
 
+extern "C" JUTColor fn_800B116C(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    JUTColor defaultColor((J2DGXColor){0xFF, 0xFF, 0xFF, 0xFF});
+    J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mTevKColorIdx[no] != 0xFFFF) {
+        return JUTColor(factory->mpTevKColor[initData->mTevKColorIdx[no]]);
+    }
+    return defaultColor;
+}
+
 extern "C" u8 fn_800B1208(J2DMaterialFactory* factory, s32 idx) {
     J2DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
@@ -2425,6 +2434,15 @@ extern "C" J2DIndTexOrder fn_800B13CC(J2DMaterialFactory* factory, s32 idx, s32 
         return J2DIndTexOrder(factory->mpIndInitData[idx].mIndTexOrder[no]);
     }
     return defaultOrder;
+}
+
+extern "C" J2DIndTexMtx fn_800B1434(J2DMaterialFactory* factory, s32 idx, s32 no) {
+    J2DIndTexMtx defaultMtx;
+
+    if (factory->mpIndInitData != 0 && factory->mpIndInitData[idx].mEnabled == 1) {
+        return J2DIndTexMtx(factory->mpIndInitData[idx].mIndTexMtx[no]);
+    }
+    return defaultMtx;
 }
 
 extern "C" J2DAlphaComp fn_800B16D4(J2DMaterialFactory* factory, s32 idx) {

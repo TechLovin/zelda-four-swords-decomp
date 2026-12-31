@@ -40,3 +40,17 @@ public:
     /* 0x1AC */ Vec3f unk_0x1AC[4]; /* target positions, one per player */
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801F32F4(UnkStruct_801F32F4* self) {
+    for (s32 i = 0; i < 4; i++) {
+        if (self->isShared(i)) {
+            Vec3f pos;
+            fn_801CD150(fn_8023E724(i), &pos);
+            self->unk_0x1AC[i].set(pos);
+        } else {
+            self->unk_0x1AC[i].set(*fn_8023E724(i));
+        }
+    }
+}
+#pragma cplusplus reset

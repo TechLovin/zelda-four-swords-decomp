@@ -32,3 +32,7 @@ void fn_8002A1E4(s32 arg0, s32 arg1) {
     lbl_80539BC4 = arg1;
 }
 
+f32 fn_8002A1F0(void) {
+    return lbl_80539BC8;
+}
+

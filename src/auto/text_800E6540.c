@@ -709,19 +709,18 @@ void fn_800EC2AC(JPAEmitterManager* self, JPAResourceManager* resMgr, u8 resMgrI
 }
 
 void fn_800EC2BC(JPAEmitterManager* self, u8 resMgrID) {
+    JSUPtrLink* link;
+    JSUPtrLink* next;
+    JPABaseEmitter* emitter;
     u8 i;
 
     for (i = 0; i < self->mGroupNum; i++) {
-        JSUPtrLink* link = self->mUseLists[i].mHead;
-
-        while (link != NULL) {
-            JPABaseEmitter* emitter = (JPABaseEmitter*)link->mObject;
-            JSUPtrLink* next = link->mNext;
-
+        for (link = self->mUseLists[i].mHead; link != NULL; link = next) {
+            emitter = (JPABaseEmitter*)link->mObject;
+            next = link->mNext;
             if (resMgrID == emitter->mResMgrID) {
                 fn_800EC240(self, emitter);
             }
-            link = next;
         }
     }
     self->mResMgrs[resMgrID] = NULL;

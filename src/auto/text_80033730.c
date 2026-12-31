@@ -148,7 +148,10 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
 }
 
 s32 fn_80033FF0(void* unused, JASTrack* track, u32* args) {
-    track->mReader.mCurPos = track->mReader.mBase + JASSeqReader_get24(&track->mReader, args[1] + args[0] * 3);
+    u32 offset = args[0];
+
+    offset += offset * 2;
+    track->mReader.mCurPos = track->mReader.mBase + JASSeqReader_get24(&track->mReader, args[1] + offset);
     return 0;
 }
 

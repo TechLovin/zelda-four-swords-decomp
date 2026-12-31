@@ -1348,6 +1348,14 @@ void fn_800BFF38(const J3DLightInfo* self, u32 lightNo) {
     fn_800D0FD0(light, self->mLightDirection.x, self->mLightDirection.y, self->mLightDirection.z);
 }
 
+void fn_800C051C(const J3DTexMtx* self, u32 idx) {
+    if (lbl_80536C50.mFlags & 0x40000000) {
+        fn_800C0B3C(self, idx);
+    } else {
+        fn_800C0558(self, idx);
+    }
+}
+
 void fn_800C1128(void);
 void fn_800C1108(void) {
     fn_800C1128();

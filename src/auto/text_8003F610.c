@@ -1463,7 +1463,9 @@ typedef struct TRKExceptionStatus {
     /* 0x0 */ u32 pc;
     /* 0x4 */ u32 unk_0x4;
     /* 0x8 */ u16 exceptionID;
-    /* 0xA */ u8 unk_0xA[0x6];
+    /* 0xA */ u8 unk_0xA[0x2];
+    /* 0xC */ u8 inTRK;
+    /* 0xD */ u8 exceptionDetected;
 } TRKExceptionStatus; // size 0x10
 
 // Exception notification sent to the debugger (names inferred)

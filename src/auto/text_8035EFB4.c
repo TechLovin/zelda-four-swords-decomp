@@ -32,3 +32,24 @@ extern const f32 lbl_805429D4; // 64.0f
 void fn_80234810(void);
 void fn_802382D0(s32 playerIdx, s32 arg1);
 u8 fn_8023077C(void);
+
+void fn_8035EFB4(UnkStruct_8035EFB4* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 24;
+    fn_80234810();
+    fn_802382D0(0, 0);
+    fn_8023077C();
+    self->unk_0x254[0] = lbl_805429D0 + (self->mPosX + lbl_805429BC);
+    self->unk_0x254[1] = lbl_805429D0 + (self->mPosX + lbl_805429D0);
+    self->unk_0x254[2] = lbl_805429D0 + (self->mPosX + lbl_805429D4);
+    self->unk_0x260 = self->mPosY;
+    self->unk_0x264 = 24;
+    self->unk_0x268 = 0;
+    self->unk_0x26C = 0;
+}

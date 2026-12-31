@@ -427,6 +427,16 @@ void fn_80081F48(void) {
 
 }
 
+u8 fn_80081F4C(JKRExpHeap* self, u8 groupId) {
+    u8 prevGroupId;
+
+    fn_80043568(self->mMutex);
+    prevGroupId = self->mCurrentGroupId;
+    self->mCurrentGroupId = groupId;
+    fn_80043644(self->mMutex);
+    return prevGroupId;
+}
+
 CMemBlock* fn_80082DF0(void* ptr); /* JKRExpHeap::CMemBlock::getHeapBlock */
 s32 fn_80082160(JKRExpHeap* self, void* ptr) {
     CMemBlock* block;

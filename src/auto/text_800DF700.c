@@ -594,6 +594,14 @@ static inline void Mtx34_copyTo33(const f32 (*src)[4], f32 (*dst)[3]) {
     dst[2][2] = z2;
 }
 
+static inline u8 J3DModelData_getDrawMtxFlag(const J3DModelData* self, u16 index) {
+    return self->mJointTree.mDrawMtxData.mDrawMtxFlag[index];
+}
+
+static inline u16 J3DModelData_getDrawMtxIndex(const J3DModelData* self, u16 index) {
+    return self->mJointTree.mDrawMtxData.mDrawMtxIndex[index];
+}
+
 /* J3DPSMtx33Copy */
 static inline void Mtx33_copy(const f32 (*src)[3], f32 (*dst)[3]) {
     const __vec2x32float__* from = (const __vec2x32float__*)src;
@@ -961,6 +969,18 @@ extern "C" J3DTevSwapModeTable fn_800E0EE8(J3DMaterialFactory_v21* factory, s32 
 }
 
 #pragma cplusplus on
+extern "C" J3DFog fn_800E0F84(J3DMaterialFactory_v21* factory, s32 idx) {
+    J3DFog fog;
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mFogIdx != 0xFFFF) {
+        fog.setFogInfo(factory->mpFogInfo[initData->mFogIdx]);
+    }
+    return fog;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" J3DAlphaComp fn_800E10C4(J3DMaterialFactory_v21* factory, s32 idx) {
     u16 materialID = factory->mpMaterialID[idx];
     J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
@@ -1241,6 +1261,39 @@ extern "C" void fn_800E2408(const J3DShapeMtxMulti* self, s32 slot, u16 index, f
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800E2540(const J3DShapeMtx* self) {
+    f32 mtx[3][4];
+    J3DModel* model = lbl_80536C50.mModel;
+    J3DModelData* modelData = model->mModelData;
+    u16 drawMtxIndex = modelData->mJointTree.mDrawMtxData.mDrawMtxIndex[self->mUseMtxIndex];
+
+    if (modelData->mJointTree.mDrawMtxData.mDrawMtxFlag[self->mUseMtxIndex] == 0) {
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpUserAnmMtx[drawMtxIndex], mtx);
+    } else {
+        fn_800468F8(lbl_80536C50.mViewMtx, model->mMtxBuffer->mpWeightEvlpMtx[drawMtxIndex], mtx);
+    }
+
+    fn_800BB7E8(mtx);
+    fn_800D3168(mtx, 0);
+
+    mtx[0][0] = 1.0f / mtx[0][0];
+    mtx[0][3] = 0.0f;
+    mtx[1][1] = 1.0f / mtx[1][1];
+    mtx[1][3] = 0.0f;
+    mtx[2][2] = 1.0f / mtx[2][2];
+    mtx[2][3] = 0.0f;
+
+    if (!lbl_8053AA10) {
+        fn_800D31E8(mtx, 0);
+    } else {
+        fn_800BBEE4(mtx, lbl_80536C50.mNBTScale);
+        fn_800D31E8(mtx, 0);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800BB8D8(f32 (*mtx)[4]);                          /* J3DCalcYBBoardMtx */

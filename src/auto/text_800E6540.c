@@ -948,6 +948,31 @@ JPAKeyBlock* fn_800EEDBC(JPAKeyBlock* self, const JPAKeyBlockData* data) {
     return self;
 }
 
+f32 fn_800EEDCC(const JPAKeyBlock* self, f32 time) {
+    if (JPAKeyBlock_isLoopEnable(self)) {
+        s32 loopTime = (s32)self->mKeyFrames[self->mData->mKeyNum - 1].mTime + 1;
+        time -= (s32)time / loopTime * loopTime;
+    }
+    return fn_800EF258(time, self->mData->mKeyNum, self->mKeyFrames);
+}
+
+void fn_800EEF94(s16 y, s16 z, Mtx dst) {
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
+    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
+    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
+    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+
+    dst[0][0] = cosY * cosZ;
+    dst[0][1] = -sinZ;
+    dst[0][2] = sinY * cosZ;
+    dst[1][0] = cosY * sinZ;
+    dst[1][1] = cosZ;
+    dst[1][2] = sinY * sinZ;
+    dst[2][0] = -sinY;
+    dst[2][2] = cosY;
+    dst[0][3] = dst[1][3] = dst[2][1] = dst[2][3] = 0.0f;
+}
+
 extern u8 lbl_8049C178[];
 void* fn_800EF320(void* self, s16 flag) {
     if (self != NULL) {

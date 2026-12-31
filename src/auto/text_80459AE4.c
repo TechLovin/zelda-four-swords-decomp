@@ -86,3 +86,7 @@ u8 fn_8045A0D8(void) {
     return lbl_8053AAF8->unk_0x96;
 }
 
+void fn_8045A0E4(s32 count) {
+    fn_800289FC(&lbl_804B21DC, 0x40, count);
+}
+

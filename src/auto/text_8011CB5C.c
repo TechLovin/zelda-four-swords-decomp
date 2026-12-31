@@ -39,3 +39,26 @@ extern const f32 lbl_8053C858;
 void fn_800FEB78(UnkAnim* self, s32 anim);
 void fn_8010DF98(Actor* self);
 void fn_8011B878(Actor* self, u32 state);
+
+void fn_8011CB5C(Actor* self) {
+    fn_8010DF98(self);
+    self->mType = self->unk_0x090 & 0xF;
+    self->mDirection = (s8)((self->unk_0x090 >> 4) & 3);
+    switch (self->mType) {
+        case 1:
+            fn_8011B878(self, 13);
+            self->mDirection = 3;
+            fn_800FEB78(&self->mAnim, 0);
+            break;
+        case 2:
+            fn_8011B878(self, 22);
+            self->mDirection = 3;
+            fn_800FEB78(&self->mAnim, 1);
+            self->mPos.y += lbl_8053C858;
+            break;
+        default:
+            fn_800FEB78(&self->mAnim, 0);
+            break;
+    }
+    self->mAnim.mDirection = self->mDirection;
+}

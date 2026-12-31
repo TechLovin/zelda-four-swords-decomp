@@ -115,14 +115,20 @@ extern JASDSPChannel* fn_8002CD70(u32 index);                   // JASDSPChannel
 extern void* lbl_8053A2A8; // JASGlobalInstance<JASAudioThread>::sInstance
 
 #pragma cplusplus on
-/* JASAudioThread's constructor */
-static inline JASAudioThread* JASAudioThread_ct(JASAudioThread* self, s32 priority) {
-    fn_8008552C(self, lbl_8053A2C0, 0x1000, 0x10, priority);
-    JASGlobalInstance<JASAudioThread>& instance = *self;
+inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
+    return fn_8008440C(size, heap, alignment);
+}
+
+inline JASAudioThread::JASAudioThread(s32 priority) {
+    fn_8008552C(this, lbl_8053A2C0, 0x1000, 0x10, priority);
+    JASGlobalInstance<JASAudioThread>& instance = *this;
     lbl_8053A2A8 = instance.getInstance();
-    self->vtable = lbl_804918D0;
-    self->unk_0x84 = FALSE;
-    OSInitThreadQueue(&self->mThreadQueue);
+    vtable = lbl_804918D0;
+    unk_0x84 = FALSE;
+    OSInitThreadQueue(&mThreadQueue);
+}
+
+static inline JASAudioThread* JASAudioThread_ct(JASAudioThread* self, s32 priority) {
     return self;
 }
 

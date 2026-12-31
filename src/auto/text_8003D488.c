@@ -425,7 +425,9 @@ extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void
 }
 #pragma cplusplus on
 extern "C" BOOL fn_8003DB58(JAUSection* self, JAISoundID id, const void* data, u32 size) {
-    if (void* block = fn_8003DA30(self, id, size)) {
+    JAISoundID soundID = id;
+    void* block = fn_8003DA30(self, soundID, size);
+    if (block != NULL) {
         memcpy(block, data, size);
         return TRUE;
     }
@@ -451,8 +453,9 @@ extern "C" BOOL fn_8003DBC0(JAUSection* self, JAISoundID id) {
 extern "C" void* fn_8003DC90(JAUSection* self, const char* path, bool fromTail, s32 expandSwitch) {
     TPushCurrentHeap push(self->mSectionHeap->mHeap);
     JKRHeap* heap = self->mSectionHeap->mHeap;
-    return fn_80080774(path, 0, expandSwitch, 0, heap, fromTail ? ALLOC_DIRECTION_BACKWARD : ALLOC_DIRECTION_FORWARD,
-                       0, 0, 0);
+    void* data = fn_80080774(path, 0, expandSwitch, 0, heap,
+                             fromTail ? ALLOC_DIRECTION_BACKWARD : ALLOC_DIRECTION_FORWARD, 0, 0, 0);
+    return data;
 }
 #pragma cplusplus reset
 
@@ -497,22 +500,22 @@ extern "C" bool fn_8003DF84(JAUSection* self, u32 bankNo) {
     return false;
 }
 
-extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, s32 count) {
+#pragma use_lmw_stmw on
+extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
     JAUBankTableLink* bankTable = 0;
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
-        JASBank** banks = (JASBank**)fn_80084478(count * sizeof(JASBank*));
+        JASBank** banks = new JASBank*[count];
         if (banks != NULL) {
-            JAUBankTableLink* link = new JAUBankTableLink(id, banks, count);
-            bankTable = link;
-            if (link != NULL) {
-                self->mBuildingBankTable = link;
+            bankTable = new JAUBankTableLink(id, banks, count);
+            if (bankTable != NULL) {
+                self->mBuildingBankTable = bankTable;
             }
         }
     }
     return bankTable != NULL;
 }
-
+#pragma use_lmw_stmw reset
 extern "C" JAUBankTable* fn_8003E3A4(JAUSection* self) {
     JAUBankTable* bankTable = 0;
     if (self->mBuildingBankTable != NULL) {

@@ -39,6 +39,10 @@ void fn_800FD818(RingIndex* index, s8 delta);
 /* Layer of entry idx (0xFF: the current one). */
 s32 fn_800FE25C(RingIndex* index, u8 idx);
 
+static inline s32 UnkActor_getLayer(UnkActor* self) {
+    return self->mLayer;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;

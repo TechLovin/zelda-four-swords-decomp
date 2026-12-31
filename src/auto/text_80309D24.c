@@ -49,3 +49,10 @@ u8 fn_8030A308(UnkStruct_8030ABFC* self, s32 port) {
     return self->unk_0xD8[port] == 1;
 }
 
+BOOL fn_8030A364(UnkStruct_8030ABFC* self, s32 port) {
+    if (port == PORT_NONE) {
+        return FALSE;
+    }
+    return self->unk_0xE0[port] < 3;
+}
+

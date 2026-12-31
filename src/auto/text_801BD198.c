@@ -54,6 +54,14 @@ static inline s16 getAngleSpeed(UnkActor_801BD198* self) {
     return speed;
 }
 
+/* speed, reversed while the switch is on */
+static inline s16 applySwitch(s16 speed, s32 bit) {
+    if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
+        speed = -speed;
+    }
+    return speed;
+}
+
 static inline f32 getSin(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
@@ -71,12 +79,10 @@ void fn_801BD198(UnkActor_801BD198* self) {
     Vec3f pos;
     f32 stepX;
     f32 stepY;
-    s16 speed;
     s32 i;
 
     self->mAngle += getAngleSpeed(self);
-    speed = getAngleSpeed(self);
-    if (speed < 0) {
+    if (getAngleSpeed(self) < 0) {
         self->mPartAngle = self->mAngle - 0x4000;
     } else {
         self->mPartAngle = self->mAngle + 0x4000;

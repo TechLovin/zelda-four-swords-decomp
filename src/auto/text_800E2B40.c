@@ -100,10 +100,11 @@ static inline u8 J3DJoint_getMtxType(const J3DJoint* self) {
     return (self->mKind >> 4) & 0xF;
 }
 
-struct J3DShape;
 struct J3DNBTScaleInfo;
 
 #pragma cplusplus on
+struct J3DShape;
+
 class J3DTexGenBlock {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

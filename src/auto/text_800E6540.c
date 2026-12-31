@@ -403,6 +403,10 @@ void fn_800E76A8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mTexAnmIdx = JPABaseShape_getTexIdxFromTbl(shape, frame % maxFrm);
 }
 
+void fn_800E7720(JPAEmitterWorkData* work) {
+    work->mEmitter->mTexAnmIdx = JPABaseShape_getTexIdx(work->mResource->mBaseShape);
+}
+
 void fn_800E77A0(void) {
 
 }

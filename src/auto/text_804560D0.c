@@ -53,7 +53,8 @@ extern "C" UnkGlobal* lbl_8053AF80;
 
 #pragma cplusplus on
 extern "C" BOOL fn_804560D0(void* self, UnkSound** sound) {
-    if (lbl_8053AF80->getSoundFlags((*sound)->getID()) & 0x8000) {
+    UnkSoundInfo* info = lbl_8053AF80->getSoundInfo();
+    if (info->unkVirtual_0x50((*sound)->getID()) & 0x8000) {
         return FALSE;
     }
     return TRUE;

@@ -187,6 +187,13 @@ s32 fn_80033EC8(s32 unused, s32* obj, s32* args) {
     return 0;
 }
 
+s32 fn_80033EE0(void* self, JASTrack* track, u32* args) {
+    if (JASSeqParser_conditionCheck(self, track, args[0])) {
+        track->mReader.mCurPos = track->mReader.mBase + args[1];
+    }
+    return 0;
+}
+
 s32 fn_80033FF0(void* unused, JASTrack* track, u32* args) {
     u32 offset = args[0];
 

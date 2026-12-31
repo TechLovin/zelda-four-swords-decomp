@@ -5997,6 +5997,33 @@ void fn_8004EB3C(s32 chan, PADStatus* status, u32 data[2]) {
     status->substickY -= 128;
 }
 
+void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]) {
+    status->button = 0;
+    status->button |= ((data[0] >> 16) & 0x0080) ? PAD_BUTTON_A : 0;
+    status->button |= ((data[0] >> 16) & 0x0100) ? PAD_BUTTON_B : 0;
+    status->button |= ((data[0] >> 16) & 0x0020) ? PAD_BUTTON_X : 0;
+    status->button |= ((data[0] >> 16) & 0x0010) ? PAD_BUTTON_Y : 0;
+    status->button |= ((data[0] >> 16) & 0x0200) ? PAD_BUTTON_START : 0;
+    status->stickX = (s8)(data[1] >> 16);
+    status->stickY = (s8)(data[1] >> 24);
+    status->substickX = (s8)(data[1]);
+    status->substickY = (s8)(data[1] >> 8);
+    status->triggerLeft = (u8)(data[0] >> 8);
+    status->triggerRight = (u8)data[0];
+    status->analogA = 0;
+    status->analogB = 0;
+    if (170 <= status->triggerLeft) {
+        status->button |= PAD_TRIGGER_L;
+    }
+    if (170 <= status->triggerRight) {
+        status->button |= PAD_TRIGGER_R;
+    }
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->substickX -= 128;
+    status->substickY -= 128;
+}
+
 void fn_8004F294(u32 mode) {
     BOOL enabled;
     u32 mask;
@@ -10993,6 +11020,63 @@ UARTError fn_80061B7C(const char* msg) {
     }
     return error;
 }
+
+#pragma dont_inline on
+s32 TRKDispatchMessage(TRKBuffer* buffer) {
+    s32 result = TRK_DISPATCH_ERROR;
+
+    fn_80061684(buffer, 0);
+    MWTRACE(1, "Dispatch command 0x%08x\n", buffer->data[0x4]);
+
+    switch (buffer->data[0x4]) {
+    case DSMSG_Connect:
+        result = fn_80062CC4(buffer);
+        break;
+    case DSMSG_Disconnect:
+        result = fn_80062C4C(buffer);
+        break;
+    case DSMSG_Reset:
+        result = fn_80062BF4(buffer);
+        break;
+    case DSMSG_Override:
+        result = fn_80062B9C(buffer);
+        break;
+    case DSMSG_Versions:
+        result = fn_80062B94(buffer);
+        break;
+    case DSMSG_SupportMask:
+        result = fn_80062B8C(buffer);
+        break;
+    case DSMSG_ReadMemory:
+        result = fn_80062948(buffer);
+        break;
+    case DSMSG_WriteMemory:
+        result = fn_8006270C(buffer);
+        break;
+    case DSMSG_ReadRegisters:
+        result = fn_8006242C(buffer);
+        break;
+    case DSMSG_WriteRegisters:
+        result = fn_8006219C(buffer);
+        break;
+    case DSMSG_Continue:
+        result = fn_800620EC(buffer);
+        break;
+    case DSMSG_Step:
+        result = fn_80061ECC(buffer);
+        break;
+    case DSMSG_Stop:
+        result = fn_80061E24(buffer);
+        break;
+    case DSMSG_SetOption:
+        result = fn_80061D7C(buffer);
+        break;
+    }
+
+    MWTRACE(1, "Dispatch complete err = %ld\n", result);
+    return result;
+}
+#pragma dont_inline reset
 
 s32 TRKInitializeDispatcher(void) {
     return 0;

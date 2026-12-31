@@ -21,3 +21,25 @@ typedef struct UnkStruct_8053AAF8 {
 } UnkStruct_8053AAF8;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
+
+void fn_8043CEA0(UnkStruct_8043CEA0* self) {
+    self->unk_0x104--;
+    if (lbl_8053AAF8->unk_0x4C != 7) {
+        self->unk_0x104 = 0;
+    }
+    if (self->unk_0x104 <= 0) {
+        self->unk_0x40[0]->unk_0x22 = 0;
+        self->unk_0x40[1]->unk_0x22 = 0;
+        self->unk_0x40[2]->unk_0x22 = 0;
+        self->unk_0x40[3]->unk_0x22 = 0;
+        self->unk_0x40[4]->unk_0x22 = 0;
+        self->unk_0x40[5]->unk_0x22 = 0;
+        self->unk_0x40[6]->unk_0x22 = 0;
+        self->unk_0x40[7]->unk_0x22 = 0;
+        self->unk_0x40[8]->unk_0x22 = 0;
+        self->unk_0x40[9]->unk_0x22 = 0;
+        self->unk_0x40[10]->unk_0x22 = 0;
+        self->unk_0x40[11]->unk_0x22 = 0;
+        self->unk_0x10B = 3;
+    }
+}

@@ -13,9 +13,9 @@ typedef struct UnkStruct_8053AB10 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const s32 lbl_8046C4C8[16]; /* 15 down to 0 */
 
-s32 fn_802D4C10(void* self, s32 layer, u16 index);
+s32 fn_802D4C10(void* self, int layer, u16 index);
 void* fn_802D6A9C(void);
-void fn_802D7BE8(void* self, s32 layer, s32 index, s32 value);
+void fn_802D7BE8(void* self, int layer, int index, int value);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
 
 static inline void setTilePair(s32 layer, s32 index, s32 upperTile, s32 lowerTile) {
@@ -130,7 +130,7 @@ static inline void setTileAttribute(s32 layer, s32 index, u16 tile) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8029EC84(void* unused, u32 index, u32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
+extern "C" void fn_8029EC84(void* unused, s32 index, s32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile) {
     moveTile(layer + layerOffset, index, upperTile, lowerTile);
     updateTileAttribute(fn_802D6A9C(), layer, index, upperTile);
 }

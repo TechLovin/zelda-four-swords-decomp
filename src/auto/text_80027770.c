@@ -44,6 +44,21 @@ void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n) {
     }
 }
 
+#pragma cplusplus on
+extern "C" BOOL fn_80027EC4(JASCallbackMgr* self, JASCallbackFunc func, void* arg) {
+    JASCriticalSection cs;
+
+    for (int i = 0; i < 32; i++) {
+        if (self->mCallbacks[i].mFunc == NULL) {
+            self->mCallbacks[i].mFunc = func;
+            self->mCallbacks[i].mArg = arg;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset
+
 void fn_8002811C(JSUPtrList* list);
 void fn_8002819C(JSUPtrList* list);
 void fn_800280E8(void) {

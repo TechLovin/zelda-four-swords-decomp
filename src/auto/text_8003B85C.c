@@ -35,14 +35,19 @@ typedef struct JAUDynamicSeqDataBlocks {
     /* 0x18 */ JSUPtrList mLoadedBlocks;
 } JAUDynamicSeqDataBlocks; // size 0x24
 
-typedef struct JAISeqDataUser {
-    /* 0x00 */ struct JAISeqDataUserVtbl* vtbl;
-} JAISeqDataUser;
+#pragma cplusplus on
+class JAISeqDataUser {
+public:
+    /* 0x08 */ virtual ~JAISeqDataUser() = 0;
+    /* 0x0C */ virtual bool isUsingSeqData(const JAISeqDataRegion& region) = 0;
+};
 
-typedef struct JAISeqDataUserVtbl {
-    /* 0x00 */ void* unk_0x0[3];
-    /* 0x0C */ u8 (*isUsingSeqData)(JAISeqDataUser* self, const JAISeqDataRegion* region);
-} JAISeqDataUserVtbl;
+extern "C" {
+void fn_8003BEC8(JAUDynamicSeqDataBlocks* self);
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::append */
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+}
+#pragma cplusplus reset
 
 /* The sound manager, which owns the sound effect, sequence and stream managers. */
 typedef struct JAISeMgr {

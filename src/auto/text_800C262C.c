@@ -33,3 +33,14 @@ static MemberFuncPtr lbl_8049A840[6] = { 0 }; /* J3DDrawBuffer::sortFuncTable */
 static MemberFuncPtr lbl_8049A888 = { 0, -1, fn_800C2524 };
 static MemberFuncPtr lbl_8049A894 = { 0, -1, fn_800C25A8 };
 static MemberFuncPtr lbl_8049A8A0[2] = { 0 }; /* J3DDrawBuffer::drawFuncTable */
+
+void fn_800C262C(void) {
+    lbl_8049A840[0] = lbl_8049A7F8;
+    lbl_8049A840[1] = lbl_8049A804;
+    lbl_8049A840[2] = lbl_8049A810;
+    lbl_8049A840[3] = lbl_8049A81C;
+    lbl_8049A840[4] = lbl_8049A828;
+    lbl_8049A840[5] = lbl_8049A834;
+    lbl_8049A8A0[0] = lbl_8049A888;
+    lbl_8049A8A0[1] = lbl_8049A894;
+}

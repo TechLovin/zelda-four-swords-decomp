@@ -55,26 +55,17 @@ typedef struct UnkActor {
     /* 0x196 */ u8 unk_0x196;
     /* 0x197 */ u8 unk_0x197[0x230 - 0x197];
     /* 0x230 */ s32 unk_0x230;
-    /* 0x234 */ s32 unk_0x234;
-    /* 0x238 */ s32 unk_0x238;
-    /* 0x23C */ s32 unk_0x23C;
-    /* 0x240 */ s32 unk_0x240;
-    /* 0x244 */ s32 unk_0x244;
-    /* 0x248 */ s32 unk_0x248;
-    /* 0x24C */ s32 unk_0x24C;
-    /* 0x250 */ s32 unk_0x250;
-    /* 0x254 */ s32 unk_0x254;
-    /* 0x258 */ s32 unk_0x258;
-    /* 0x25C */ s32 unk_0x25C;
-    /* 0x260 */ s32 unk_0x260;
-    /* 0x264 */ s32 unk_0x264;
-    /* 0x268 */ s32 unk_0x268;
-    /* 0x26C */ s32 unk_0x26C;
-    /* 0x270 */ s32 unk_0x270;
-    /* 0x274 */ s32 unk_0x274;
-    /* 0x278 */ s32 unk_0x278;
-    /* 0x27C */ s32 unk_0x27C;
-    /* 0x280 */ s32 unk_0x280;
+    /* 0x234 */ union {
+        s32 mTimers[10];
+        s32 unk_0x234;
+    };
+    /* 0x25C */ union {
+        s32 mWork[10];
+        struct {
+            s32 unk_0x25C[3];
+            s32 unk_0x268;
+        };
+    };
     /* 0x284 */ s32 unk_0x284;
     /* 0x288 */ s32 unk_0x288;
     /* 0x28C */ s32 unk_0x28C;
@@ -308,89 +299,6 @@ void fn_80196208(UnkActor* self, s32 mode) {
 }
 
 void fn_801964AC(UnkActor* self) {
-    if (self->unk_0x28C != self->unk_0x290) {
-        self->unk_0x290 = self->unk_0x28C;
-        self->unk_0x2A4 = 0;
-        self->unk_0x234 = 0;
-        self->unk_0x238 = 0;
-        self->unk_0x25C = 0;
-        self->unk_0x260 = 0;
-    }
-
-    if (self->unk_0x234 == 0) {
-        self->unk_0x284 = lbl_804A1FF8.mFrames0[self->unk_0x28C][self->unk_0x25C];
-        self->unk_0x284 += lbl_804A1FF8.mBaseFrame[self->unk_0x28C];
-        self->unk_0x234 = lbl_804A1FF8.mDurations0[self->unk_0x28C][self->unk_0x25C];
-        self->unk_0x25C++;
-        if (self->unk_0x28C == 8) {
-            if (self->unk_0x264 == 0) {
-                if (self->unk_0x25C > 2) {
-                    self->unk_0x25C = 0;
-                }
-            } else {
-                self->unk_0x2A5 = 0;
-            }
-        }
-        if (lbl_804A1FF8.mFrames0[self->unk_0x28C][self->unk_0x25C] == 0xFF) {
-            if (self->unk_0x28C == 0 || self->unk_0x28C == 1 || self->unk_0x28C == 5 || self->unk_0x28C == 3 ||
-                self->unk_0x28C == 10 || self->unk_0x28C == 12) {
-                self->unk_0x25C = 0;
-                if (self->unk_0x28C == 10 && (self->unk_0x23C != 0 || self->unk_0x230 != 11)) {
-                    fn_801F0E34(self, 0x50006, 0);
-                }
-            } else if (self->unk_0x28C == 6) {
-                self->unk_0x25C = 4;
-            } else {
-                self->unk_0x25C--;
-            }
-            self->unk_0x2A4 = 1;
-            if (self->unk_0x28C == 2) {
-                self->unk_0x28C = 3;
-                self->unk_0x25C = 0;
-            }
-            if (self->unk_0x28C == 13 || self->unk_0x28C == 14) {
-                self->unk_0x2A4 = 0;
-                self->unk_0x25C = 0;
-                self->unk_0x28C = 9;
-            }
-            if (self->unk_0x28C == 9) {
-                self->unk_0x28C = 10;
-                fn_801F0E34(self, 0x50006, 0);
-                self->unk_0x25C = 0;
-            }
-        }
-    }
-
-    if (self->unk_0x238 == 0) {
-        self->unk_0x288 = lbl_804A1FF8.mFrames1[self->unk_0x28C][self->unk_0x260];
-        self->unk_0x288 += lbl_804A1FF8.mBaseFrame[self->unk_0x28C];
-        self->unk_0x238 = lbl_804A1FF8.mDurations1[self->unk_0x28C][self->unk_0x260];
-        self->unk_0x260++;
-        if (self->unk_0x28C == 8 && self->unk_0x264 == 0 && self->unk_0x260 > 2) {
-            self->unk_0x260 = 0;
-        }
-        if (lbl_804A1FF8.mFrames1[self->unk_0x28C][self->unk_0x260] == 0xFF) {
-            if (self->unk_0x28C == 0 || self->unk_0x28C == 1 || self->unk_0x28C == 5 || self->unk_0x28C == 3 ||
-                self->unk_0x28C == 10 || self->unk_0x28C == 12) {
-                self->unk_0x260 = 0;
-            } else if (self->unk_0x28C == 6) {
-                self->unk_0x260 = 4;
-            } else {
-                self->unk_0x260--;
-            }
-            if (self->unk_0x28C == 2) {
-                self->unk_0x28C = 3;
-                self->unk_0x260 = 0;
-            }
-            if (self->unk_0x28C == 13 || self->unk_0x28C == 14) {
-                self->unk_0x260 = 0;
-            }
-            if (self->unk_0x28C == 9) {
-                self->unk_0x28C = 10;
-                self->unk_0x260 = 0;
-            }
-        }
-    }
 }
 
 #pragma pop
@@ -412,139 +320,6 @@ UnkActor* fn_80196834(UnkActor* self, s16 flag) {
 }
 
 void fn_801968C8(UnkActor* self) {
-    s32 i;
-
-    self->unk_0x25C = 0;
-    self->unk_0x260 = 0;
-    self->unk_0x264 = 0;
-    self->unk_0x268 = 0;
-    self->unk_0x26C = 0;
-    self->unk_0x270 = 0;
-    self->unk_0x274 = 0;
-    self->unk_0x278 = 0;
-    self->unk_0x27C = 0;
-    self->unk_0x280 = 0;
-    self->unk_0x234 = 0;
-    self->unk_0x238 = 0;
-    self->unk_0x23C = 0;
-    self->unk_0x240 = 0;
-    self->unk_0x244 = 0;
-    self->unk_0x248 = 0;
-    self->unk_0x24C = 0;
-    self->unk_0x250 = 0;
-    self->unk_0x254 = 0;
-    self->unk_0x258 = 0;
-    self->unk_0x318[0] = -1;
-    self->unk_0x318[1] = -1;
-    self->unk_0x318[2] = -1;
-    self->unk_0x318[3] = -1;
-    self->unk_0x094 = 0;
-    self->unk_0x196 = 1;
-    self->unk_0x308[0] = -1;
-    self->unk_0x308[1] = -1;
-    self->unk_0x308[2] = -1;
-    self->unk_0x308[3] = -1;
-    self->unk_0x284 = 0;
-    self->unk_0x288 = 0;
-    self->unk_0x2B4 = 0;
-    self->unk_0x29C = 0;
-    self->unk_0x28C = 0;
-    self->unk_0x290 = 0;
-    self->unk_0x2B8.x = self->unk_0x2B8.y = self->unk_0x2B8.z = lbl_8053E278;
-    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053E278;
-    self->unk_0x298 = 480;
-    self->unk_0x2A0 = 0;
-    self->unk_0x2A8 = lbl_8053E278;
-    self->unk_0x294 = -1;
-    self->unk_0x2F8 = -1;
-    self->unk_0x2AC = lbl_8053E2B0;
-    self->unk_0x2B0 = lbl_8053E2B0;
-    self->unk_0x2A5 = 0;
-    self->unk_0x2B6 = lbl_8053E364 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    Vec3f_copy(&self->unk_0x2DC, &self->mPos);
-    Vec3f_copy(&self->unk_0x2E8, &self->mPos);
-    self->unk_0x054.x = lbl_8053E298;
-    self->unk_0x054.y = lbl_8053E298;
-    self->unk_0x054.z = lbl_8053E298;
-    self->unk_0x2D0.x = lbl_8053E298;
-    self->unk_0x2D0.y = lbl_8053E298;
-    self->unk_0x2D0.z = lbl_8053E298;
-    self->unk_0x2F4 = lbl_8053E278;
-    self->unk_0x300 = 0;
-    self->unk_0x2FC = -1;
-    self->unk_0x304 = 0;
-    self->unk_0x328[0] = NULL;
-    self->unk_0x328[1] = NULL;
-    self->unk_0x328[2] = NULL;
-    self->unk_0x328[3] = NULL;
-    self->unk_0x328[4] = NULL;
-    self->unk_0x2A4 = 0;
-    self->unk_0x2A6 = 1;
-    self->unk_0x118 = 2;
-
-    if (self->unk_0x090 == 0) {
-        self->unk_0x0B0 = 0x0A040004;
-        lbl_8053AB91 = 0;
-        lbl_80539FE8 = self->unk_0x004;
-        for (i = 0; i < 4; i++) {
-            if (fn_8023F264(i)) {
-                Vec3f_copy(&lbl_804C1C00[i], fn_8023E724(i));
-            }
-        }
-        lbl_8053AB90 = 0;
-        self->unk_0x060 = lbl_8053E2BC;
-        self->unk_0x064 = lbl_8053E2BC;
-        self->unk_0x068 = lbl_8053E2C0;
-        self->unk_0x06C = lbl_8053E2C0;
-        self->unk_0x080 = lbl_8053E2BC;
-        self->unk_0x084 = lbl_8053E2BC;
-        self->unk_0x088 = lbl_8053E2C0;
-        self->unk_0x08C = lbl_8053E2A0;
-        self->unk_0x230 = 0;
-    }
-    if (self->unk_0x090 == 10 || self->unk_0x090 == 11 || self->unk_0x090 == 12 || self->unk_0x090 == 13) {
-        self->unk_0x060 = lbl_8053E320;
-        self->unk_0x064 = lbl_8053E320;
-        self->unk_0x068 = lbl_8053E324;
-        self->unk_0x06C = lbl_8053E324;
-        self->unk_0x080 = lbl_8053E320;
-        self->unk_0x084 = lbl_8053E320;
-        self->unk_0x088 = lbl_8053E324;
-        self->unk_0x08C = lbl_8053E324;
-        self->unk_0x230 = 0x1F;
-    }
-    if (self->unk_0x090 == 20 || self->unk_0x090 == 21 || self->unk_0x090 == 22 || self->unk_0x090 == 23) {
-        self->unk_0x060 = lbl_8053E328;
-        self->unk_0x064 = lbl_8053E328;
-        self->unk_0x068 = lbl_8053E32C;
-        self->unk_0x06C = lbl_8053E32C;
-        self->unk_0x080 = lbl_8053E328;
-        self->unk_0x084 = lbl_8053E328;
-        self->unk_0x088 = lbl_8053E32C;
-        self->unk_0x08C = lbl_8053E32C;
-        self->unk_0x114 = 2;
-        self->unk_0x230 = 0x23;
-    }
-    if (self->unk_0x090 == 1 || self->unk_0x090 == 2 || self->unk_0x090 == 3 || self->unk_0x090 == 4) {
-        self->unk_0x25C = self->unk_0x090 - 1;
-        lbl_804C1BC0[self->unk_0x25C] = self->unk_0x004;
-        Vec3f_copy(&lbl_804C1BD0[self->unk_0x25C], &self->mPos);
-        lbl_804C1BD0[self->unk_0x25C].y += lbl_8053E2C0;
-        self->unk_0x230 = 0x28;
-    }
-    if (self->unk_0x090 == 31) {
-        self->unk_0x0B0 = 0x05000000;
-        self->unk_0x230 = 0x2C;
-    }
-    if (self->unk_0x090 == 30) {
-        self->unk_0x0B0 = 0x0A040004;
-        self->unk_0x114 = 4;
-        self->unk_0x060 = lbl_8053E368;
-        self->unk_0x064 = lbl_8053E368;
-        self->unk_0x068 = lbl_8053E2A8;
-        self->unk_0x06C = lbl_8053E2A8;
-        self->unk_0x230 = 0x2A;
-    }
 }
 
 void fn_80196CF4(UnkStruct_80196CF4* __restrict self, const Vec3f* __restrict pos) {

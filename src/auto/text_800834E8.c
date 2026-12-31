@@ -56,12 +56,6 @@ struct JSUHeapTree : public JSUPtrList, public JSUPtrLink {
     JSUHeapTree* getParent() const { return static_cast<JSUHeapTree*>(mList); }
 }; // size 0x1C
 
-static inline JSUHeapTree* JSUHeapTree_ct(JSUHeapTree* self, JKRHeap* owner) {
-    fn_80086F44(self);
-    fn_80086E2C(&static_cast<JSUPtrLink&>(*self), owner);
-    return self;
-}
-
 class JKRDisposer {
 public:
     /* 0x08 */ virtual ~JKRDisposer();

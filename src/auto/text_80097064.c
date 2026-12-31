@@ -53,3 +53,7 @@ void fn_800A3D28(void) {
 
 }
 
+void fn_800A4870(void) {
+
+}
+

@@ -2,6 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+void fn_8018A588(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x108) = arg1;
+}
+
 u16 fn_8018A590(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x94);
 }

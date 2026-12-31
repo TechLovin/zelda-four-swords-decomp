@@ -50,8 +50,58 @@ void fn_802412D4(UnkActor_80241284* self) {
     self->unk_0xCAF = 1;
 }
 
+BOOL fn_802412E0(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 0xD || self->unk_0x1240 == 0xE || self->unk_0x1240 == 0x11 ||
+        self->unk_0x1240 == 0x12 || self->unk_0x1240 == 0x1A || self->unk_0x1240 == 0x3C ||
+        self->unk_0x1240 == 0x3B || self->unk_0x1240 == 0x3A || self->unk_0x1240 == 0x47) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_80241338(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 4 || self->unk_0x1240 == 8 || self->unk_0x1240 == 0x39 ||
+        self->unk_0x1240 == 0x44 || self->unk_0x1240 == 0x45 || self->unk_0x1240 == 0x3D ||
+        self->unk_0x1240 == 0x37) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_80241380(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 0 || self->unk_0x1240 == 2 || self->unk_0x1240 == 3 ||
+        self->unk_0x1240 == 4 || self->unk_0x1240 == 8 || self->unk_0x1240 == 0x4A ||
+        self->unk_0x1240 == 0x4B) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_802413C8(UnkActor_80241284* self) {
+    if (self->unk_0x1240 == 8 || self->unk_0x1240 == 0x37) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 fn_802413E8(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x454);
+}
+
+BOOL fn_802413F0(UnkActor_80241284* self) {
+    if (self->unk_0xC80 == 0) {
+        return FALSE;
+    }
+    if (self->unk_0xCEE != 0) {
+        return FALSE;
+    }
+    if (self->unk_0x1215 != 0) {
+        return FALSE;
+    }
+    if (self->unk_0xCA0 == 0) {
+        return FALSE;
+    }
+    return self->unk_0xCE9 != 0;
 }
 
 void fn_80241454(void *arg0, s8 arg1) {

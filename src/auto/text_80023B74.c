@@ -66,6 +66,16 @@ struct JAITransition {
     /* 0x8 */ u32 mRemainingSteps;
 }; // size 0xC
 
+struct JAISoundFader {
+    void forceOut() {
+        mIntensity = lbl_8053AFC4;
+        mTransition.zero();
+    }
+
+    /* 0x0 */ f32 mIntensity;
+    /* 0x4 */ JAITransition mTransition;
+}; // size 0x10
+
 struct JAISoundParamsMove {
     /* 0x00 */ JASSoundParams mParams;
     /* 0x14 */ JAITransition mTransitions[5];

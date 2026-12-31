@@ -57,3 +57,7 @@ JASWaveInfo* fn_8002F240(JASWaveHandle* self) {
     return &self->mWaveInfo;
 }
 
+u32 fn_8002F26C(UnkStruct_8002F248* self) {
+    return self->unk_0x28;
+}
+

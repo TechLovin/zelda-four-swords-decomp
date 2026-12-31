@@ -73,3 +73,20 @@ s32 fn_802F9908(void* self, s32 layer, s32 index);
 void fn_802FA160(void* arg0, void* sch, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802AA868(UnkActor_802AA868* self);
 }
+
+void fn_802AA868(UnkActor_802AA868* self) {
+    self->unk_0x234 = (self->unk_0x90 >> 22) & 0x1F;
+    self->unk_0x23C = (self->unk_0x90 >> 17) & 0x1F;
+    self->unk_0x230 = 0;
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226AE0(&self->mPos, self->mLayer));
+
+    if (fn_802D800C(fn_802D6A9C(), self->unk_0x234)) {
+
+        void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+        fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0x180, 0, 0x40, 0xC0);
+        self->unk_0x11C = 0;
+    } else {
+        void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+        fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0, 0, 0x40, 0xC0);
+    }
+}

@@ -49,3 +49,17 @@ void fn_801CBB98(const UnkBox* box, const Vec3f* pos, s16 angle, Vec2f* result, 
 static inline const UnkBox* UnkScene_getLayerBox(const UnkScene* self, s32 layer) {
     return layer < 8 ? &self->unk_0xCC : &self->unk_0xDC;
 }
+
+void fn_80221670(UnkActor* self) {
+    const Vec3f* pos = &self->mPos;
+    s32 layer = self->mLayer;
+    UnkScene* scene = fn_802D6A9C();
+    const UnkBox* box;
+
+    if (layer < 8) {
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
+    }
+    fn_801CBB98(box, pos, fn_801F6874(self->mDirection), &self->unk_0x2B0, lbl_8053FE88);
+}

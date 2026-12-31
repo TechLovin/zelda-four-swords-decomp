@@ -490,12 +490,10 @@ extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkLis
     return TNodeLinkList::iterator(node);
 }
 
-#pragma cplusplus on
-extern "C" u8 lbl_804989D0[];
+/* JGadget::TNodeLinkList::Erase */
 extern "C" TNodeLinkList::iterator fn_8008797C(TNodeLinkList* self, TLinkListNode* node) {
     return self->Erase(node);
 }
-#pragma cplusplus reset
 
 /* JGadget::TNodeLinkList::remove */
 extern "C" void fn_800879A0(TNodeLinkList* self, TLinkListNode* node) {

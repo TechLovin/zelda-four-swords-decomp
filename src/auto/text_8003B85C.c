@@ -24,7 +24,7 @@ typedef struct JAISeqDataRegion {
 
 typedef struct JAUSeqDataBlock {
     /* 0x00 */ JSUPtrLink mLink;
-    /* 0x10 */ s32 mSoundID;
+    /* 0x10 */ u32 mSoundID; /* 0xFFFFFFFF: none */
     /* 0x14 */ JAISeqDataRegion mRegion;
     /* 0x1C */ s32 mLoadStatus; /* 0: failed, 1: loading, 2: loaded */
 } JAUSeqDataBlock;

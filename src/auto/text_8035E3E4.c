@@ -88,3 +88,19 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8035E3E4(UnkActor_8035E3E4* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if (self->unk_0x230 < 3 || (self->unk_0x230 == 3 && self->unk_0x238 == 0)) {
+        params.unk_0x1D = -1;
+    } else {
+        params.unk_0x1D = 0;
+    }
+    if (self->unk_0x240 == 0) {
+        fn_801F06F0(self, lbl_804727F8, self->unk_0x250 + self->unk_0x248, lbl_805429A0, lbl_805429A0, &params, 7);
+    } else {
+        fn_801F06F0(self, lbl_8047280C, self->unk_0x250 + self->unk_0x248, lbl_805429A0, lbl_805429A0, &params, 7);
+    }
+}

@@ -86,11 +86,12 @@ void fn_8003BA9C(void *arg0, s32 arg1) {
 }
 
 void fn_8003BEC8(JAUDynamicSeqDataBlocks* self) {
-    JSUPtrLink* link = self->mLoadingBlocks.mHead;
+    JSUPtrLink* next;
+    JSUPtrLink* link;
 
-    while (link != NULL) {
-        JSUPtrLink* next = link->mNext;
+    for (link = self->mLoadingBlocks.mHead; link != NULL; link = next) {
         s32 status = ((JAUSeqDataBlock*)link->mObject)->mLoadStatus;
+        next = link->mNext;
         if (status == 0) {
             fn_80087298(&self->mLoadingBlocks, link);
             fn_80086F58(&self->mFreeBlocks, link);
@@ -98,7 +99,6 @@ void fn_8003BEC8(JAUDynamicSeqDataBlocks* self) {
             fn_80087298(&self->mLoadingBlocks, link);
             fn_80086F58(&self->mLoadedBlocks, link);
         }
-        link = next;
     }
 }
 

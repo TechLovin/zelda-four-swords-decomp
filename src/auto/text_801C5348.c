@@ -19,3 +19,13 @@ extern const f32 lbl_8053EE08;
 
 s32 fn_801D05F8(Actor* actor, Vec3f* pos, f32 range);
 u8 fn_801D0D50(Actor* actor, s32 index, Vec3f* pos, f32 speed);
+
+BOOL fn_801C5348(Actor* actor, f32 speed) {
+    BOOL result = FALSE;
+    s32 index = fn_801D05F8(actor, &actor->mPos, lbl_8053EE08);
+
+    if (index >= 0 && fn_801D0D50(actor, index, &actor->mPos, speed)) {
+        result = TRUE;
+    }
+    return result;
+}

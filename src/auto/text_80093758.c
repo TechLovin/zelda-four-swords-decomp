@@ -240,6 +240,25 @@ void fn_80093F10(J2DGrafContext* self);                             /* J2DGrafCo
 void fn_80096EE0(J2DPane* self, const J2DAnmTransform* transform);
 }
 
+/* A J2DOrthoGraph on the stack: its inline default constructor and destructor, with the vtables by address */
+struct J2DDefaultOrthoGraph {
+    J2DDefaultOrthoGraph() {
+        fn_80093E64(getGraf(), 0.0f, 0.0f, 0.0f, 0.0f);
+        vtable = lbl_80499520;
+        getGraf()->setLookat();
+    }
+    ~J2DDefaultOrthoGraph() {
+        vtable = lbl_80499520;
+        vtable = lbl_80499548;
+    }
+
+    J2DGrafContext* getGraf() { return (J2DGrafContext*)this; }
+    void setColor(TColor color) { fn_8009447C(getGraf(), color, color, color, color); }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[sizeof(J2DOrthoGraph) - 0x04];
+}; // size 0xD4
+
 /* JGeometry::TVec2<f32>::zero */
 extern "C" void fn_80093758(TVec2* self) {
     self->set(0.0f, 0.0f);
@@ -290,6 +309,20 @@ extern "C" void fn_80093920(J2DOrthoGraph* self) {
     fn_80046898(self->mPosMtx);
     fn_8005FDF4(self->mPosMtx, 0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color) {
+    fn_80093C18(TBox2(x, y, x + width, y + height), color);
+}
+
+#pragma cplusplus on
+extern "C" void fn_80093CE4(f32 x, f32 y, f32 width, f32 height, TColor color, u8 lineWidth) {
+    fn_80093D30(TBox2(x, y, x + width, y + height), color, lineWidth);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

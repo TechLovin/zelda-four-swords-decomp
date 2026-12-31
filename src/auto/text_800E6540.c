@@ -2800,7 +2800,7 @@ void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work) {
     u8 hasPlane = JPAChildShape_getType(self->mChildShape) == 3 || JPAChildShape_getType(self->mChildShape) == 7;
     u32 plane = hasPlane ? JPAChildShape_getBasePlaneType(self->mChildShape) : 0;
 
-    fn_8005B620(9, lbl_8049C1A0 + plane * 0x6C + 0x30, 3); /* GX_VA_POS */
+    fn_8005B620(9, &lbl_8049C1A0[plane * 0x6C + 0x30], 3); /* GX_VA_POS */
     fn_8005B620(13, lbl_8049C300, 2);                      /* GX_VA_TEX0 */
     fn_8005EF80(0, 0, 1, 0xFF);                            /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR_NULL */
     fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY */

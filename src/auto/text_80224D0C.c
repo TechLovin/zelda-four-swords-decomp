@@ -59,17 +59,21 @@ static inline s32 getTileIndex(UnkRect_80226AE0* rect, UnkVec2_80226AE0* pos) {
     return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
 }
 
-static inline u16 getTile(UnkStruct_802D6A9C* self, UnkVec2_80226AE0* pos, s32 layer) {
-    UnkRect_80226AE0 rect = layer < 8 ? self->unk_0xCC : self->unk_0xDC;
-
+static inline u16 getTileInRect(UnkRect_80226AE0 rect, UnkVec2_80226AE0* pos, s32 layer) {
     if (!isInRect(&rect, pos)) {
         return 0xF;
     }
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, getTileIndex(&rect, pos)) & 0x3FF;
 }
 
+static inline u16 getTile(UnkVec2_80226AE0* pos, s32 layer) {
+    UnkStruct_802D6A9C* self = fn_802D6A9C();
+
+    return getTileInRect(layer < 8 ? self->unk_0xCC : self->unk_0xDC, pos, layer);
+}
+
 s32 fn_80224D0C(UnkVec2_80226AE0* pos, s32 layer) {
-    u16 tile = getTile(fn_802D6A9C(), pos, layer);
+    u16 tile = getTile(pos, layer);
     s32 i;
 
     for (i = 0; i < 2; i++) {

@@ -37,6 +37,19 @@ static inline f32 sqrtf(f32 x) {
     return x * (lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess)));
 }
 
+/* Same as fn_801CD8E4 (text_801CD8E4.c) */
+static inline BOOL approachValue(f32* value, f32 target, f32 ratio, f32 threshold) {
+    if (ratio > lbl_8053EF60) {
+        ratio = lbl_8053EF60;
+    }
+    threshold = __fabsf(threshold);
+    *value += ratio * (target - *value);
+    if (__fabsf(*value - target) <= threshold) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 #pragma cplusplus on
 
 struct Vec2 {
@@ -64,20 +77,25 @@ static inline void approach(f32* value, f32 target, f32 ratio) {
 }
 
 #pragma cplusplus on
-extern "C" BOOL fn_801CD754(Vec2* pos, const Vec2* target, f32 ratio, f32 minStep, f32 maxStep) {
+extern "C" bool fn_801CD754(Vec2* __restrict pos, const Vec2* target, f32 ratio, f32 minStep, f32 maxStep) {
     f32 distance;
+    u8 reached;
 
     ratio = clamp(ratio, lbl_8053EF7C, lbl_8053EF60);
-    distance = (*target - *pos).length();
+    Vec2 diff = *target - *pos;
+    distance = sqrtf(square(diff.x) + square(diff.y));
     if (distance > lbl_8053EF7C) {
         if (distance * ratio < minStep) {
             ratio = clamp(minStep * (lbl_8053EF60 / distance), ratio, lbl_8053EF60);
         } else if (distance * ratio > maxStep) {
             ratio = clamp(maxStep * (lbl_8053EF60 / distance), lbl_8053EF7C, ratio);
         }
-        approach(&pos->x, target->x, ratio);
-        approach(&pos->y, target->y, ratio);
+        f32 targetX = target->x;
+        approach(&pos->x, targetX, ratio);
+        f32 targetY = target->y;
+        approach(&pos->y, targetY, ratio);
     }
-    return !(*pos == *target);
+    reached = *pos == *target;
+    return !reached;
 }
 #pragma cplusplus reset

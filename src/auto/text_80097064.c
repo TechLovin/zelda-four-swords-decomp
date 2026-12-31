@@ -989,6 +989,22 @@ void fn_80097128(void) {
 
 }
 
+#pragma cplusplus on
+extern "C" J2DPicture* fn_8009712C(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
+    fn_800948E0(self);
+    *(void**)self = lbl_80499628;
+    fn_80066FFC(self->mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    self->mPalette = 0;
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    fn_80066FFC(self->mCornerColor, (void*)fn_8009711C, 0, sizeof(JUTColor), 4);
+    self->mBlendKonstColor.set(0xFFFFFFFF);
+    self->mBlendKonstAlpha.set(0xFFFFFFFF);
+    fn_80097B5C(self, parent, stream, archive);
+    return self;
+}
+#pragma cplusplus reset
+
 s32 fn_800977E4(void) {
     return 0;
 }

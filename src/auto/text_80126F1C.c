@@ -97,3 +97,18 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80126F1C(UnkActor_80126F1C* self) {
+    UnkDrawParams params;
+
+    fn_801F5778();
+    UnkDrawParams_init(&params);
+    if (self->unk_0x230 == 13 || self->unk_0x230 == 14) {
+        u8 brightness = self->unk_0x254;
+
+        params.mPaletteMap.unk_0x14.rgba.r = brightness;
+        params.mPaletteMap.unk_0x14.rgba.g = brightness;
+        params.mPaletteMap.unk_0x14.rgba.b = brightness;
+    }
+    fn_801F02BC(self, lbl_80464FAC, self->unk_0x28C + 0x242, lbl_8053CAA4, lbl_8053CAA4, &params, 0x407, 0, 0);
+}

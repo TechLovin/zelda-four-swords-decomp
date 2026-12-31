@@ -574,12 +574,33 @@ class JUTPalette;
 
 extern "C" void* fn_80084370(u32 size); /* operator new */
 
+class JUTTexture;
+struct ResTLUT;
+
+extern "C" void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutID); /* JUTTexture::storeTIMG */
+extern "C" void fn_800926F0(JUTTexture* self, JUTPalette* palette);           /* JUTTexture::attachPalette */
+extern "C" void fn_8008EB34(JUTPalette* self, s32 tlutName, const ResTLUT* tlut); /* JUTPalette::storeTLUT */
+
+class JUTPalette {
+public:
+    JUTPalette(s32 tlutName, const ResTLUT* tlut) { fn_8008EB34(this, tlutName, tlut); }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x00 */ u8 unk_0x00[0x18];
+}; // size 0x18
+
 class JUTTexture {
 public:
     JUTTexture() {
         mFlags &= 2;
         mEmbPalette = 0;
         mTexInfo = 0;
+    }
+    JUTTexture(const ResTIMG* img, u8 tlutID) {
+        mEmbPalette = 0;
+        fn_800923D8(this, img, tlutID);
+        mFlags &= 2;
     }
 
     void* operator new(u32 size) { return fn_80084370(size); }

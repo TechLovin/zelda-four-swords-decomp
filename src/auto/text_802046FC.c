@@ -40,6 +40,22 @@ static inline f32 square(f32 x) {
 
 static inline s32 getCount(const SlotTable* table) { return table->unk_0x54; }
 
+static inline s32 findNearest(const SlotTable* table, const Vec3f* pos) {
+    s32 nearest = 0;
+
+    if (getCount(table) > 1) {
+        f32 minDistance = lbl_80539D40[0];
+        for (s32 i = 0; i < getCount(table); i++) {
+            f32 distance = square(table->unk_0x58[i].x - pos->x) + square(table->unk_0x58[i].y - pos->y);
+            if (distance < minDistance) {
+                minDistance = distance;
+                nearest = i;
+            }
+        }
+    }
+    return nearest;
+}
+
 static inline s32 findNearest(const Vec3f* positions, s32 count, const Vec3f* pos) {
     s32 nearest = 0;
 
@@ -67,7 +83,8 @@ extern "C" u8 fn_802046FC(SlotTable* table, const Vec3f* prevPos, Vec3f* pos) {
     u8 moved = false;
     if (table->unk_0x54 >= 1) {
         Vec2f newPos(pos->x, pos->y);
-        s32 nearest = findNearest(table->unk_0x58, table->unk_0x54, pos);
+        s32 count = getCount(table);
+        s32 nearest = findNearest(table->unk_0x58, count, pos);
 
         moved = fn_801CB85C(&table->unk_0x58[nearest], prevPos, &newPos, lbl_8053F838, lbl_8053F83C);
         if (moved) {

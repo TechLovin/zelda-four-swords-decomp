@@ -279,6 +279,9 @@ typedef struct JFWDisplay {
 } JFWDisplay; /* only the start is known */
 
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
+J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* factory, const J3DMaterialDLBlock* block);
+u8* fn_800CE21C(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
+u32 fn_800E3340(J3DModelLoader* self, const J3DTextureBlock* block);
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);
 J3DShapeFactory* fn_800CE43C(J3DShapeFactory* factory, const J3DShapeBlock* block);

@@ -135,6 +135,18 @@ typedef struct J2DTevBlock2 {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u16 mTexNo[2];
     /* 0x08 */ u16 mFontNo;
+    /* 0x0A */ J2DTevOrder mTevOrder[2];
+    /* 0x12 */ J2DGXColorS10 mTevColor[4];
+    /* 0x32 */ J2DTevStage mTevStage[2];
+    /* 0x42 */ J2DGXColor mTevKColor[4];
+    /* 0x52 */ u8 mTevKColorSel[2];
+    /* 0x54 */ u8 mTevKAlphaSel[2];
+    /* 0x56 */ J2DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x5C */ J2DIndTevStage mIndTevStage[2];
+    /* 0x64 */ JUTTexture* mTexture[2];
+    /* 0x6C */ JUTFont* mFont;
+    /* 0x70 */ JUTPalette* mPalette[2];
+    /* 0x78 */ u8 mUndeleteFlag;
 } J2DTevBlock2;
 
 s32 fn_800A717C(void) {

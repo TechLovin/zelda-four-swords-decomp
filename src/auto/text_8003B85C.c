@@ -134,3 +134,9 @@ JAISoundMgr* fn_8003BF64(JAISoundMgr* self) {
     return self;
 }
 
+void fn_8003C0D0(JAISoundMgr* self) {
+    fn_8002339C(&self->mSeMgr);
+    fn_80024F2C(&self->mSeqMgr);
+    fn_80027220(&self->mStreamMgr);
+}
+

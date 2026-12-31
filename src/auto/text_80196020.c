@@ -268,12 +268,8 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
 
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    union {
-        u32 u;
-        f32 f;
-    } value;
-    value.u = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
-    return value.f - lbl_8053E298;
+    u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
+    return *(f32*)&bits - lbl_8053E298;
 }
 
 static inline f32 getRandomF(void) {

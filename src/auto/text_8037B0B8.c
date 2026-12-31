@@ -20,9 +20,6 @@ class UnkClass_80452A80 {
 public:
     UnkClass_80452A80() { fn_80452A80(this); }
 
-    void* operator new(u32 size) { return fn_80084370(size); }
-    void operator delete(void* ptr) { dtor_80084580(ptr); }
-
     /* 0x000 */ u8 unk_0x000[0x188];
 }; // size 0x188
 
@@ -51,4 +48,21 @@ struct UnkStruct_8053AAF8 {
 
 extern "C" UnkStruct_8053AAF8* lbl_8053AAF8;
 extern "C" UnkClass_8037B0B8* lbl_8053AD70;
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkClass_8037B0B8* fn_8037B0B8(UnkClass_8037B0B8* self) {
+    self->mVtable = lbl_804AE9B0;
+    lbl_8053AD70 = self;
+    self->unk_0x4 = 0;
+    self->unk_0x8 = 0;
+    self->unk_0xC = 0;
+
+    if (lbl_8053AAF8->unk_0x7F) {
+        self->unk_0x4 = new UnkClass_80452A80();
+    } else {
+        self->unk_0x8 = new UnkClass_80454DEC();
+    }
+    return self;
+}
 #pragma cplusplus reset

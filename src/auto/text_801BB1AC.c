@@ -140,7 +140,7 @@ static inline u32 clampU32(u32 value, u32 min, u32 max) {
     return value;
 }
 
-void fn_801BB1AC(UnkActor_801BB1AC* self) {
+extern "C" void fn_801BB1AC(UnkActor_801BB1AC* self) {
     fn_801D0ED0(self);
     fn_801D0E58(self);
     self->unk_0x98 = 2;
@@ -166,4 +166,5 @@ void fn_801BB1AC(UnkActor_801BB1AC* self) {
     fn_801D22DC(&self->mAnim, 0, 2, 0);
     fn_801D1D60(&self->mAnim);
     self->unk_0x90 = clampU32(self->unk_0x90, 0, 15);
+    self->unkVirtual_0xA4();
 }

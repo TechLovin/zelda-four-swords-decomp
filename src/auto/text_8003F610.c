@@ -833,7 +833,24 @@ typedef struct CARDID {
 extern s32 fn_800572CC(CARDControl* card, CARDDir* ent); // __CARDAccess
 
 // Dolphin SDK GXInit.c
-typedef struct GXTexObj GXTexObj;
+typedef struct GXTexObj {
+    /* 0x00 */ u32 mode0;
+    /* 0x04 */ u32 mode1;
+    /* 0x08 */ u32 image0;
+    /* 0x0C */ u32 image3;
+    /* 0x10 */ void* userData;
+    /* 0x14 */ s32 fmt;
+    /* 0x18 */ u32 tlutName;
+    /* 0x1C */ u16 loadCnt;
+    /* 0x1E */ u8 loadFmt;
+    /* 0x1F */ u8 flags;
+} GXTexObj; // size 0x20
+
+typedef struct GXTlutObj {
+    /* 0x0 */ u32 tlut;
+    /* 0x4 */ u32 loadTlut0;
+    /* 0x8 */ u16 numEntries;
+} GXTlutObj; // size 0xC
 
 typedef struct GXTexRegion {
     /* 0x00 */ u32 dummy[4];
@@ -5433,13 +5450,18 @@ void fn_8005BE5C(void) {
 }
 
 void fn_8005BE80(s32 func, u8 threshold) {
-    u32 reg = (func << 8) | threshold;
+    u16 reg = threshold;
 
+    SET_REG_FIELD(reg, 24, 8, func);
     GX_SET_PE_REG(3, reg);
 }
 
 void fn_8005BE94(s32 mode) {
-    GX_SET_PE_REG(4, __rlwimi(__rlwimi(0, mode, 0, 30, 31), 1, 2, 29, 29));
+    s32 reg = 0;
+
+    SET_REG_FIELD(reg, 2, 0, mode);
+    SET_REG_FIELD(reg, 1, 2, 1);
+    GX_SET_PE_REG(4, reg);
 }
 
 void fn_8005BEB4(u8 updateEnable) {
@@ -5451,11 +5473,7 @@ void fn_8005BF30(u8 updateEnable) {
 }
 
 void fn_8005BF48(u8 enable, u8 alpha) {
-    u32 reg = 0;
-
-    SET_REG_FIELD(reg, 8, 0, alpha);
-    SET_REG_FIELD(reg, 1, 8, enable);
-    GX_SET_PE_REG(2, reg);
+    GX_SET_PE_REG(2, __rlwimi(__rlwimi(0, alpha, 0, 24, 31), enable, 8, 23, 23));
 }
 
 void fn_8005BF6C(u8 dither) {
@@ -5463,12 +5481,27 @@ void fn_8005BF6C(u8 dither) {
 }
 
 void fn_8005BF84(u8 compareEnable, s32 func, u32 updateEnable) {
-    u32 reg = 0;
+    GX_SET_PE_REG(0, __rlwimi(__rlwimi(__rlwimi(0, compareEnable, 0, 31, 31), func, 1, 28, 30), updateEnable, 4, 27, 27));
+}
 
-    reg = (reg & ~1) | (compareEnable & 1);
-    reg = (reg & ~0xE) | ((func << 1) & 0xE);
-    reg = (reg & ~0x10) | ((updateEnable << 4) & 0x10);
-    GX_SET_PE_REG(0, reg);
+u32 fn_8005CAA8(f32 vscale) {
+    u32 scale;
+    u32 check;
+    u32 reg;
+    u32 height;
+
+    scale = fn_80067334(256.0f / vscale) & 0x1FF;
+    check = scale != 0x100;
+
+    reg = 0;
+    SET_REG_FIELD(reg, 9, 0, scale);
+    SET_REG_FIELD(reg, 8, 24, 0x4E);
+    GX_WRITE_BP_REG(reg);
+    __GXData->bpSent = 0;
+
+    SET_REG_FIELD(__GXData->cpDisp, 1, 10, check);
+    height = GET_REG_FIELD(__GXData->cpDispSize, 10, 10) + 1;
+    return __GXGetNumXfbLines(height, scale);
 }
 
 void fn_8005CB74(GXColor color, u32 z) {
@@ -5551,6 +5584,48 @@ void fn_8005D16C(GXLightObj* obj, u32 light) {
     GXWGFifo.f32 = obj->ldir[1];
     GXWGFifo.f32 = obj->ldir[2];
     __GXData->bpSent = 1;
+}
+
+void fn_8005D1E8(s32 chan, GXColor color) {
+    u32 reg;
+    u32 colIdx;
+
+    switch (chan) {
+    case GX_COLOR0:
+        reg = GXCOLOR_AS_U32(color) & ~0xFF;
+        SET_REG_FIELD(reg, 8, 0, __GXData->ambColor[0]);
+        colIdx = 0;
+        break;
+    case GX_COLOR1:
+        reg = GXCOLOR_AS_U32(color) & ~0xFF;
+        SET_REG_FIELD(reg, 8, 0, __GXData->ambColor[1]);
+        colIdx = 1;
+        break;
+    case GX_ALPHA0:
+        reg = __GXData->ambColor[0];
+        SET_REG_FIELD(reg, 8, 0, color.a);
+        colIdx = 0;
+        break;
+    case GX_ALPHA1:
+        reg = __GXData->ambColor[1];
+        SET_REG_FIELD(reg, 8, 0, color.a);
+        colIdx = 1;
+        break;
+    case GX_COLOR0A0:
+        reg = GXCOLOR_AS_U32(color);
+        colIdx = 0;
+        break;
+    case GX_COLOR1A1:
+        reg = GXCOLOR_AS_U32(color);
+        colIdx = 1;
+        break;
+    default:
+        return;
+    }
+
+    GX_WRITE_XF_REG(colIdx + 10, reg);
+    __GXData->bpSent = 1;
+    __GXData->ambColor[colIdx] = reg;
 }
 
 s32 fn_8005DAD8(void *arg0) {
@@ -5657,23 +5732,25 @@ void TRKDestructEvent(TRKEvent* event) {
 }
 
 s32 fn_80060CBC(TRKEvent* event) {
-    s32 ret = 0;
+    s32 ret;
+    s32 nextEventID;
+    TRKEventQueue* queue = &lbl_804B6698;
 
-    fn_80063508(&lbl_804B6698);
-    if (lbl_804B6698.count == 2) {
+    ret = 0;
+    fn_80063508(queue);
+    if (queue->count == 2) {
         ret = 0x100;
     } else {
-        s32 nextEventID = (lbl_804B6698.first + lbl_804B6698.count) % 2;
-        TRKEvent* next = &lbl_804B6698.events[nextEventID];
-
-        fn_80003488(next, event, sizeof(TRKEvent));
-        lbl_804B6698.events[nextEventID].eventID = lbl_804B6698.eventID;
-        if (++lbl_804B6698.eventID < 0x100) {
-            lbl_804B6698.eventID = 0x100;
+        nextEventID = (queue->first + queue->count) % 2;
+        fn_80003488(&queue->events[nextEventID], event, sizeof(TRKEvent));
+        queue->events[nextEventID].eventID = queue->eventID;
+        queue->eventID++;
+        if (queue->eventID < 0x100) {
+            queue->eventID = 0x100;
         }
-        lbl_804B6698.count++;
+        queue->count++;
     }
-    fn_80063500(&lbl_804B6698);
+    fn_80063500(queue);
     return ret;
 }
 

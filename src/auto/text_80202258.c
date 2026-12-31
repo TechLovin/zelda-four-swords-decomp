@@ -14,3 +14,9 @@ extern u8 lbl_804A1790[];
 
 void* fn_801F5AE0(void* self);
 
+UnkClass_80202258* fn_80202258(UnkClass_80202258* self) {
+    fn_801F5AE0(self);
+    self->vtable = lbl_804A1790;
+    self->unk_0x234 = -1;
+    return self;
+}

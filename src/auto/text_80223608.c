@@ -13,3 +13,9 @@ typedef struct UnkStruct_80223608 {
 
 void fn_80221210(UnkStruct_80223608* self);
 void fn_8013CB44(void* self, void* arg1, s32 arg2, s32 arg3, s32 arg4);
+
+void fn_80223608(UnkStruct_80223608* self) {
+    fn_80221210(self);
+    fn_8013CB44(self->unk_0x2BC, self->unk_0x00C, 0, 0, 1);
+    fn_8013CB44(self->unk_0x2C0, self->unk_0x00C, 0, 0, 1);
+}

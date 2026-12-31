@@ -6104,7 +6104,7 @@ u8 fn_8004F8CC(void) {
 }
 
 void fn_8004F8DC(u8 volume) {
-    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
+    AISetStreamVolRight(volume);
 }
 
 u8 fn_8004F8F8(void) {
@@ -9024,7 +9024,6 @@ void fn_8005CDF4(s32 gamma) {
 void fn_8005CE08(void* dest, u8 clear) {
     u32 reg;
     u32 tempPeCtrl;
-    u32 phyAddr;
     u8 changePeCtrl;
 
     if (clear) {
@@ -9051,9 +9050,8 @@ void fn_8005CE08(void* dest, u8 clear) {
     GX_WRITE_BP_REG(__GXData->cpDispSize);
     GX_WRITE_BP_REG(__GXData->cpDispStride);
 
-    phyAddr = (u32)dest & 0x3FFFFFFF;
     reg = 0;
-    SET_REG_FIELD(reg, 21, 0, phyAddr >> 5);
+    SET_REG_FIELD(reg, 21, 0, (u32)dest >> 5);
     SET_REG_FIELD(reg, 8, 24, 0x4B);
     GX_WRITE_BP_REG(reg);
 

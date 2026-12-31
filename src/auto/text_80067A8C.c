@@ -2350,7 +2350,7 @@ extern s32 lbl_8053A770;
 extern s32 lbl_8053A774;
 extern u32 lbl_8053A778;
 extern u32 lbl_8053A77C;
-s32 fn_80073938(void) {
+s32 fn_80073938(u32 baudRate) {
     if (lbl_8053A77C == 0xA5FF005A) {
         return 0;
     }

@@ -82,8 +82,10 @@ static inline void requestUnk7F8(s32 value) {
 }
 
 void fn_803D6494(UnkStruct_803D6494* self) {
-    if (self->unk_0x234 != -1) {
-        requestUnk7F8(self->unk_0x234);
+    s32 player = self->unk_0x234;
+
+    if (player != -1) {
+        requestUnk7F8(player);
     } else {
         requestUnk7F8(-1);
     }

@@ -66,8 +66,6 @@ struct UnkStruct_80529CA0 {
 
     BOOL waitMessage() { return fn_80042FE4(&mMessageQueue, 0, OS_MESSAGE_BLOCK); }
 
-    UnkJobIterator begin() { return UnkJobIterator(mHead); }
-
     UnkStruct_80401FA0* getFirst(void** job) {
         UnkStruct_80401FA0* first = mHead;
         *job = first;

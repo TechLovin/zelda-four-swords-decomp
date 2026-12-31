@@ -583,3 +583,18 @@ s32 fn_800A6588(void) {
     return 0;
 }
 
+void fn_800A65E0(J2DDataManage* self) {
+    J2DDataManageNode* node = self->mList;
+    J2DDataManageNode* next;
+
+    while (node != NULL) {
+        next = node->mNext;
+        if (node != NULL) {
+            fn_800845A4(node->mName);
+            dtor_80084580(node);
+        }
+        node = next;
+    }
+    self->mList = NULL;
+}
+

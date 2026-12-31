@@ -475,6 +475,8 @@ extern DVDBB2 BB2_804B58E0;
 extern void OSRegisterVersion(const char* id);
 extern void OSReport(const char* msg, ...);
 extern void fn_80041FB4(const char* file, int line, const char* msg, ...); // OSPanic
+extern __OSInterruptHandler* InterruptHandlerTable_8053A430;
+extern void ExternalInterruptHandler(__OSException exception, OSContext* context);
 extern __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler);
 extern u32 __OSMaskInterrupts(u32 mask);
 extern u32 __OSUnmaskInterrupts(u32 mask);
@@ -1733,7 +1735,11 @@ u16 fn_800425E0(void) {
 
     switch (*(s32*)OSPhysicalToCached(0xCC)) {
     case 0: // VI_NTSC
-        lbl_80539C18 = (__VIRegs[55] & 2) ? 1 : 0;
+        if (__VIRegs[55] & 2) {
+            lbl_80539C18 = 1;
+        } else {
+            lbl_80539C18 = 0;
+        }
         break;
     case 1: // VI_PAL
     case 2: // VI_MPAL
@@ -1743,6 +1749,25 @@ u16 fn_800425E0(void) {
     }
 
     return lbl_80539C18;
+}
+
+u32 __OSMaskInterrupts(u32 global) {
+    BOOL enabled;
+    u32 prev;
+    u32 local;
+    u32 mask;
+
+    enabled = OSDisableInterrupts();
+    prev = *(u32*)OSPhysicalToCached(0x00C4);
+    local = *(u32*)OSPhysicalToCached(0x00C8);
+    mask = ~(prev | local) & global;
+    global |= prev;
+    *(u32*)OSPhysicalToCached(0x00C4) = global;
+    while (mask) {
+        mask = fn_80042728(mask, global | local);
+    }
+    OSRestoreInterrupts(enabled);
+    return prev;
 }
 
 u32 __OSUnmaskInterrupts(u32 global) {

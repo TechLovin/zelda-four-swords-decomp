@@ -33,15 +33,37 @@ void fn_802F745C(void* arg0, Vec3f_802FF2D8* pos, void* timg, void* params); /* 
 void fn_802F86CC(void* arg0, Vec3f_802FF2D8* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, void* params);
 void fn_802FEE68(UnkSpriteDrawer_802FF2D8* self);
 
-static inline UnkSprite_802FF2D8* getSprite(UnkSpriteDrawer_802FF2D8* self, s32 index) {
-    return &self->sprites[index];
-}
-
-void fn_802FF2D8(UnkSpriteDrawer_802FF2D8* self) {
+static inline void drawSprites(UnkSpriteDrawer_802FF2D8* self) {
     s32 i;
 
     for (i = 0; i < self->spriteCount; i++) {
-        drawSprite(self, &self->sprites[i]);
+        UnkSprite_802FF2D8* sprite = &self->sprites[i];
+
+        if (sprite->sob != NULL) {
+            fn_802F86CC(self, &sprite->pos, sprite->sob, sprite->index, lbl_80541518, lbl_80541518, sprite->params);
+        } else if (sprite->timg != NULL) {
+            fn_802F745C(self, &sprite->pos, sprite->timg, sprite->params);
+        } else if (sprite->unk_0x18 != NULL) {
+            fn_802F6CF4(self, &sprite->pos, sprite->unk_0x18, sprite->params);
+        }
+    }
+
+    self->spriteCount = 0;
+}
+
+void fn_802FF2D8(UnkSpriteDrawer_802FF2D8* self) {
+    int i;
+
+    for (i = 0; i < self->spriteCount; i++) {
+        UnkSprite_802FF2D8* sprite = &self->sprites[i];
+
+        if (sprite->sob != NULL) {
+            fn_802F86CC(self, &sprite->pos, sprite->sob, sprite->index, lbl_80541518, lbl_80541518, sprite->params);
+        } else if (sprite->timg != NULL) {
+            fn_802F745C(self, &sprite->pos, sprite->timg, sprite->params);
+        } else if (sprite->unk_0x18 != NULL) {
+            fn_802F6CF4(self, &sprite->pos, sprite->unk_0x18, sprite->params);
+        }
     }
 
     self->spriteCount = 0;

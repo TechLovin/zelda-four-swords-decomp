@@ -233,6 +233,12 @@ void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info);         /* J3D
 
 extern J3DTevSwapModeInfo lbl_8053BBCC; /* j3dDefaultTevSwapMode */
 
+/* J3DTevStage::setStageNo */
+static inline void J3DTevStage_setStageNo(J3DTevStage* self, u32 stageNo) {
+    self->unk_0x0 = 0xC0 + stageNo * 2;
+    self->unk_0x4 = 0xC1 + stageNo * 2;
+}
+
 /* J3DTevStage::setTevSwapModeInfo */
 static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);

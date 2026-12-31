@@ -26,12 +26,6 @@ typedef struct UnkPlayer {
 
 u8 fn_80251BFC(UnkPlayer* player, s32 state);
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 static inline u8 setNextState(UnkPlayer* player, s32 state) {
     if (!fn_80251BFC(player, state)) {
         return FALSE;

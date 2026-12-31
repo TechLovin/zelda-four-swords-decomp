@@ -1873,6 +1873,10 @@ void* fn_800CE1BC(const void* base, u32 offset);                                
 J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */
 J3DJoint* fn_800CE2BC(J3DJointFactory* self, s32 idx);                                 /* J3DJointFactory::create */
 
+J3DMaterialTable* fn_800DFA04(J3DMaterialTable* self);                                 /* J3DMaterialTable::J3DMaterialTable */
+void fn_800DF9DC(J3DMaterialTable* self);                                              /* J3DMaterialTable::clear */
+void fn_800CDAC0(J3DModelLoader* self, const J3DTextureBlock* block);                  /* J3DModelLoader::readTextureTable */
+
 static inline JUTNameTab* J3DTextureBlock_newNameTab(const J3DTextureBlock* block) {
     JUTNameTab* nameTab = fn_80084370(sizeof(JUTNameTab));
     if (nameTab != NULL) {

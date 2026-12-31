@@ -373,6 +373,11 @@ static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 
 
 /* JSystem's JKRAram (names from JSystem, inferred) */
 typedef struct JKRHeap JKRHeap;
+#pragma cplusplus on
+struct JKRAramHeap {
+    /* 0x08 */ virtual ~JKRAramHeap();
+};
+#pragma cplusplus reset
 typedef struct JKRAramHeap JKRAramHeap;
 typedef struct JKRAramStream JKRAramStream;
 typedef struct JKRDecomp JKRDecomp;
@@ -2361,6 +2366,27 @@ BOOL fn_80074260(BOOL enable) {
     return rc;
 }
 
+void SIInit(void) {
+    OSRegisterVersion(__SIVersion);
+
+    Packet_804B9898[0].chan = Packet_804B9898[1].chan = Packet_804B9898[2].chan = Packet_804B9898[3].chan = -1;
+    Si_80498424.poll = 0;
+
+    SISetSamplingRate(0);
+
+    while (__SIRegs[13] & 1) {
+    }
+    __SIRegs[13] = 0x80000000;
+
+    __OSSetInterruptHandler(0x14, SIInterruptHandler);
+    __OSUnmaskInterrupts(0x800);
+
+    SIGetType(0);
+    SIGetType(1);
+    SIGetType(2);
+    SIGetType(3);
+}
+
 extern u32 Type_80498438[4];
 extern BOOL lbl_804B9A48[4];   /* InputBufferValid */
 extern u32 lbl_804B9A58[4][2]; /* InputBuffer */
@@ -2474,6 +2500,18 @@ BOOL fn_80074A60(s32 chan, void* data) {
     return rc;
 }
 
+void fn_80074B24(OSAlarm* alarm, OSContext* context) {
+    s32 chan = alarm - lbl_804B9918;
+    SIPacket* packet = &Packet_804B9898[chan];
+
+    if (packet->chan != -1) {
+        if (fn_8007456C(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes,
+                        packet->callback)) {
+            packet->chan = -1;
+        }
+    }
+}
+
 u32 fn_80075400(s32 chan) {
     return fn_800752B4(SIGetType(chan));
 }
@@ -2526,6 +2564,24 @@ void fn_8007552C(s32 chan) {
         return;
     }
     gba->status[0] = gba->input[2] & 0x3A;
+}
+
+void fn_80075580(void) {
+    GBAControlBlock* gba;
+    s32 chan;
+
+    for (chan = 0; chan < 4; chan++) {
+        gba = &lbl_804B9BA0[chan];
+        gba->delay = OSMicrosecondsToTicks(60);
+        OSInitThreadQueue(&gba->threadQueue);
+        gba->param = &lbl_804B9AA0[chan];
+    }
+
+    OSInitAlarm();
+    fn_80051D40();
+
+    lbl_8053A798 = FALSE;
+    OSRegisterResetFunction(&lbl_80498590);
 }
 
 s32 fn_80075624(s32 chan, u8* status, GBACallback callback) {

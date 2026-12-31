@@ -79,3 +79,13 @@ void fn_8007B248(JKRAMCommand* command) {
     fn_8007B418(command);
 }
 
+void fn_8007B418(JKRAMCommand* command) {
+    if (command->mTransferDirection == 1) {
+        DCInvalidateRange((void*)command->mDst, command->mDataLength);
+    } else {
+        fn_80040F90((void*)command->mSrc, command->mDataLength);
+    }
+    fn_80051B58(&command->mRequest, 0, command->mTransferDirection, 0, command->mSrc, command->mDst,
+                command->mDataLength, fn_8007B490);
+}
+

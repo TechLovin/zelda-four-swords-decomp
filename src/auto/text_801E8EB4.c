@@ -13,11 +13,6 @@ typedef struct UnkActor_801E8EB4 {
     /* 0x2B0 */ Vec2f unk_0x2B0[4]; /* real length unknown */
 } UnkActor_801E8EB4;
 
-static inline void setVec2f(Vec2f* vec, f32 x, f32 y) {
-    vec->x = x;
-    vec->y = y;
-}
-
 void fn_801E8EB4(UnkActor_801E8EB4* __restrict self, u8 index, s32 unused, const Vec2f* __restrict pos) {
     self->unk_0x2A8 |= 1 << index;
     self->unk_0x2B0[index].x = pos->x;

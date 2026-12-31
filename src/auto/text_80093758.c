@@ -610,6 +610,13 @@ extern "C" void fn_800949A0(J2DPane* self) {
         self->makeMatrix(self->mTranslateX, self->mTranslateY);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800949E0(J2DPane* self, f32 x, f32 y) {
+    self->makeMatrix(x, y, -self->mBounds.i.x, -self->mBounds.i.y);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80095BC4(void) {

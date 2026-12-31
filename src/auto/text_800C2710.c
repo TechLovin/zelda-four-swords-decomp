@@ -1778,12 +1778,13 @@ typedef struct J3DJointTree {
 typedef struct J3DMaterialTable {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ u16 mMaterialNum;
+    /* 0x06 */ u16 mUniqueMatNum;
     /* 0x08 */ J3DMaterial** mMaterialNodePointer;
     /* 0x0C */ JUTNameTab* mMaterialName;
-    /* 0x10 */ u8 unk_0x10[0x4];
+    /* 0x10 */ void* unk_0x10;
     /* 0x14 */ J3DTexture* mTexture;
     /* 0x18 */ JUTNameTab* mTextureName;
-    /* 0x1C */ u8 unk_0x1C[0x4];
+    /* 0x1C */ u16 unk_0x1C;
 } J3DMaterialTable; /* size = 0x20 */
 
 typedef struct J3DShapeTable {

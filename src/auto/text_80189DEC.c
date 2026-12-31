@@ -12,6 +12,30 @@ typedef struct {
     f32 z;
 } Vec3f;
 
+#pragma exceptions on
+
+typedef struct JPAEmitterManager JPAEmitterManager;
+
+typedef struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0xF4];
+    /* 0xF4 */ u32 mStatus;
+} JPABaseEmitter;
+
+typedef struct UnkStruct_8053AB10_0x28 {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ JPAEmitterManager* unk_0x0C;
+} UnkStruct_8053AB10_0x28;
+
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x82];
+    /* 0x82 */ u8 unk_0x82;
+} UnkStruct_8053AAF8;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+
+UnkStruct_8053AB10_0x28* fn_8013C824(void);
+UnkStruct_802D6A9C* fn_801F856C(void);
+void fn_801F6884(UnkStruct_802D6A9C* self);
 
 void fn_8018A588(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x108) = arg1;

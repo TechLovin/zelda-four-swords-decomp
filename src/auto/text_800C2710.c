@@ -471,16 +471,6 @@ static inline void loadTevOrderTexCoordScale(const J3DTevOrder* order) {
     loadTexCoordScale(order->mTexCoord & 7, &lbl_80536E3C[order->mTexMap & 7]);
 }
 
-static inline void J3DTevBlock4_loadTexNo(const J3DTevBlock4* self) {
-    u32 i;
-
-    for (i = 0; i < 8; i++) {
-        if (self->mTexNo[i] != 0xFFFF) {
-            fn_800C179C(i, &self->mTexNo[i]);
-        }
-    }
-}
-
 static inline void GDSetCurrOffset(u32 offset) {
     lbl_8053A760->ptr = lbl_8053A760->start + offset;
 }
@@ -3808,8 +3798,9 @@ extern "C" J3DTexCoord fn_800CB194(J3DMaterialFactory* factory, s32 idx, s32 no)
 extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx) {
     J3DTexCoord coord[8];
     u32 texGenNum = J3DMaterialFactory_newTexGenNum(self, idx);
+    u8 i;
 
-    for (u8 i = 0; i < texGenNum; i++) {
+    for (i = 0; i < texGenNum; i++) {
         coord[i] = fn_800CB194(self, idx, i);
     }
     J3DCurrentMtx_setCurrentTexMtx(material->mCurrentMtx, coord[0].getTexGenMtx(), coord[1].getTexGenMtx(),
@@ -6861,7 +6852,11 @@ extern "C" void fn_800D8884(J3DTevBlock4* self) {
     GDSetCurrOffset(self->mTexNoOffset);
     start = GDGetCurrPointer();
     tevStageNum = self->mTevStageNum;
-    J3DTevBlock4_loadTexNo(self);
+    for (i = 0; i < 8; i++) {
+        if (self->mTexNo[i] != 0xFFFF) {
+            fn_800C179C(i, &self->mTexNo[i]);
+        }
+    }
     for (i = 0; i < tevStageNum; i += 2) {
         u32 next = i + 1;
         loadTevOrder(i, &self->mTevOrder[i], &self->mTevOrder[next]);

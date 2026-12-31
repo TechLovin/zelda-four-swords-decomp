@@ -69,3 +69,18 @@ static inline bool isOutsideLayerBox(const UnkActor* self) {
     }
     return isOutside;
 }
+
+void fn_80204EB8(UnkActor* self) {
+    if (!isOutsideLayerBox(self)) {
+        switch (self->mState) {
+            case 1:
+            case 2:
+            case 6:
+            case 8:
+                if (fn_802046FC(fn_80204638(), &self->unk_0x03C, &self->mPos) && (self->unk_0x230 & 0x1000)) {
+                    fn_801F2618(self, &self->unk_0x264, lbl_8053EFC0);
+                }
+                break;
+        }
+    }
+}

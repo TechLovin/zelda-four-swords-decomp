@@ -322,6 +322,12 @@ void fn_800EA584(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
+JPADynamicsBlock* fn_800EAF38(JPADynamicsBlock* self, const JPADynamicsBlockData* data) {
+    self->mData = data;
+    fn_800EAF6C(self);
+    return self;
+}
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;

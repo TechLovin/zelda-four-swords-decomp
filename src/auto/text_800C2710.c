@@ -821,6 +821,7 @@ typedef struct J3DNBTScale : public J3DNBTScaleInfo {
 #pragma cplusplus reset
 
 extern const J3DNBTScaleInfo lbl_8046353C; /* j3dDefaultNBTScaleInfo */
+void fn_800E49BC(J3DNBTScaleInfo* dst, const J3DNBTScaleInfo* src); /* J3DNBTScaleInfo::operator= */
 
 /* fn_800DEE00 returns its type, 'TGBC' */
 typedef struct J3DTexGenBlockBasic {
@@ -2910,18 +2911,19 @@ extern "C" void fn_800C8650(Vec* __restrict scale, const Mtx mtx) {
 }
 
 extern "C" void fn_800C86E8(const J3DTransformInfo* __restrict info) {
+    const Vec* __restrict scale = &info->mScale;
     J3DJoint* joint = lbl_8053A9EC;
     J3DMtxBuffer* mtxBuffer = lbl_8053A9E8;
     u16 jntNo = joint->mJntNo;
     f32 (*anmMtx)[4] = mtxBuffer->getAnmMtx(jntNo);
 
-    lbl_80536E24.x *= info->mScale.x;
-    lbl_80536E24.y *= info->mScale.y;
-    lbl_80536E24.z *= info->mScale.z;
+    lbl_80536E24.x *= scale->x;
+    lbl_80536E24.y *= scale->y;
+    lbl_80536E24.z *= scale->z;
     fn_800BBADC(info, anmMtx);
     if (!checkScaleOne(&lbl_80536E24)) {
         mtxBuffer->setScaleFlag(jntNo, 0);
-        fn_800932D4(anmMtx, anmMtx, info->mScale.x, info->mScale.y, info->mScale.z);
+        fn_800932D4(anmMtx, anmMtx, scale->x, scale->y, scale->z);
     } else {
         mtxBuffer->setScaleFlag(jntNo, 1);
     }
@@ -5121,7 +5123,7 @@ extern "C" void fn_800D38C0(J3DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
     for (i = 0; i < 3; i++) {
-        (GXColorS10&)self->mTevColor[i] = lbl_8053BBBC;
+        GXColorS10_copy(&self->mTevColor[i], &lbl_8053BBBC);
     }
     for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;

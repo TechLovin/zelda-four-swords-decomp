@@ -30,6 +30,10 @@ typedef struct JUTResReference {
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
+void* fn_80092088(JUTResFont* self) {
+    return self->mResFont;
+}
+
 void fn_80093048(void) {
 
 }

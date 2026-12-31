@@ -8,3 +8,7 @@ typedef struct UnkStruct_803F358C {
 } UnkStruct_803F358C;
 
 void fn_80436668(void* self);
+
+void fn_803F358C(UnkStruct_803F358C* self) {
+    fn_80436668(self->unk_0x58);
+}

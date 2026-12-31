@@ -1767,8 +1767,8 @@ void fn_800452D4(OSThread* thread) {
 
 s32 fn_8004533C(OSThread* thread) {
     s32 priority;
-    OSMutex* mutex;
     OSThread* blocked;
+    OSMutex* mutex;
 
     priority = thread->base;
     for (mutex = thread->queueMutex.head; mutex != NULL; mutex = mutex->link.next) {

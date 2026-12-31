@@ -4454,8 +4454,11 @@ extern "C" bool fn_80078E30(TControl* self, u16 groupID, u16 index) {
     if (!fn_80078F4C(self, TControl_getProcessor(self), groupID, index)) {
         return false;
     }
-    if (TControl_isReady_update(self)) {
-        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14, self->unk_0x18);
+
+    const char* text = self->unk_0x18;
+    bool isReady = text != 0 && self->mSequenceProcessor != 0;
+    if (isReady) {
+        TProcessor_setBegin(self->mSequenceProcessor, (TResource*)self->unk_0x10, self->unk_0x14, text);
     }
     return true;
 }

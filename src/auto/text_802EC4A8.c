@@ -19,3 +19,14 @@ typedef struct UnkActor {
 /* Actor ids as four characters ('STAL', 'KETH', 'SLR1', ...). */
 extern const u32 lbl_8046F398[];
 
+void fn_802EC4A8(UnkActor* self) {
+    self->unk_0x234 = self->unk_0x90 & 0x7F;
+    self->unk_0x250 = lbl_8046F398[self->unk_0x234];
+    self->unk_0x238 = (self->unk_0x90 >> 7) & 0x1FF;
+    self->unk_0x23C = (self->unk_0x90 >> 16) & 0xF;
+    self->unk_0x240 = (self->unk_0x90 >> 20) & 0xF;
+    self->unk_0x244 = (self->unk_0x90 >> 24) & 1;
+    self->unk_0x248 = self->unk_0x23C;
+    self->unk_0x24C = 1;
+    self->unk_0x230 = 0;
+}

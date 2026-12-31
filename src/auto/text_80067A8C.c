@@ -110,6 +110,12 @@ class TSequenceProcessor : public TProcessor {
 public:
     /* 0x5C */ virtual void do_begin_sequence(const void* entry, const char* text);
 
+    void setJump(const char* (*jump)(TSequenceProcessor* self), u32 target) {
+        mStatus = 3;
+        mJump = jump;
+        mJumpTarget = target;
+    }
+
     /* 0x28 */ u8 unk_0x28[0x10];
     /* 0x38 */ void* mControl;
     /* 0x3C */ s32 mStatus; /* 0: normal, 2: selecting, 3: jumping */
@@ -500,9 +506,7 @@ void fn_800747F4(s32 chan, u32 command) {
 }
 
 void fn_80074808(void) {
-    volatile u32* regs = (volatile u32*)0xCC006400;
-
-    regs[14] = 0x80000000;
+    __SIRegs[14] = 0x80000000;
 }
 
 u32 SISetXY(u32 x, u32 y) {
@@ -583,6 +587,11 @@ s32 fn_8007577C(s32 chan, u8* status) {
         return ret;
     }
     return fn_80076C94(chan);
+}
+
+BOOL fn_8007580C(BOOL final) {
+    lbl_8053A798 = TRUE;
+    return TRUE;
 }
 
 void fn_80077124(void) {

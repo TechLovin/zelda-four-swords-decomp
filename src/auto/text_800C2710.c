@@ -551,7 +551,9 @@ extern "C" void fn_800DF020(J3DColorBlockLightOn* block, u32 idx, const J3DGXCol
     matColor[idx] = *color;
 }
 #pragma cplusplus reset
-GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
+#pragma cplusplus on
+extern "C" GXColor* fn_800DF078(J3DColorBlockLightOn* block, u32 idx) {
     return &block->mMatColor[idx];
 }
+#pragma cplusplus reset
 

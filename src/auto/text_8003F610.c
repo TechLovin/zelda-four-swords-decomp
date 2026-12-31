@@ -1835,7 +1835,6 @@ s32 OSDisableScheduler(void) {
     return count;
 }
 
-extern s32 Reschedule_8053A490;
 s32 OSEnableScheduler(void) {
     BOOL enabled;
     s32 count;

@@ -155,11 +155,10 @@ typedef struct JAISoundMgr {
 extern void* lbl_804954B8[]; /* JAISoundMgr's vtable */
 
 #pragma cplusplus on
-union JAISoundID {
+struct JAISoundID {
     bool isAnonymous() const { return mId == 0xFFFFFFFF; }
 
     /* 0x00 */ u32 mId;
-    /* 0x00 */ JAISoundIDInfo mInfo;
 }; // size 0x4
 
 extern "C" bool fn_8003BC98(JAUDynamicSeqDataMgr* self, JAISoundID id, bool releaseIdle, JAISeqDataUser* user);
@@ -286,6 +285,24 @@ JAUDynamicSeqDataMgr* fn_8003BA54(JAUDynamicSeqDataMgr* self) {
 void fn_8003BA9C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x24) = arg1;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_8003BAA4(JAUDynamicSeqDataMgr* self, JAISoundID id, JAISeqDataUser* user, JAISeqData* seqData, bool releaseIdle) {
+    fn_8003BEC8(&self->mBlocks);
+    if (hasFailedBlock(&self->mBlocks.mFreeBlocks, id)) {
+        return 0;
+    }
+    if (getBlockSeqData(&self->mBlocks.mLoadingBlocks, id) != 0) {
+        return 1;
+    }
+    u32 addr = getBlockSeqData(&self->mBlocks.mLoadedBlocks, id);
+    if (addr != 0) {
+        seqData->set((const void*)addr, 0);
+        return 2;
+    }
+    return fn_8003BC98(self, id, releaseIdle, user) ? 1 : 0;
+}
+#pragma cplusplus reset
 
 BOOL fn_8003BC0C(JAUDynamicSeqDataBlocks* self, JAUSeqDataBlock* block) {
     fn_8003BEC8(self);

@@ -1253,6 +1253,22 @@ static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 
     return value - elapsed * slope;
 }
 
+/* The same cubic for s16 keys */
+static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s16* value0, const s16* tangent0,
+                                           const s16* time1, const s16* value1, const s16* tangent1) {
+    f32 start = *time0;
+    f32 length = *time1 - start;
+    f32 from = *value0;
+    f32 to = *value1;
+    f32 t = (frame - start) / length;
+    f32 slope = *tangent0;
+    f32 excess = (to - from) - length * slope;
+    f32 t2 = t * t;
+    f32 cubic = t2 * (*tangent1 * length + from - to - excess);
+
+    return excess * t2 + ((length * slope + cubic) * t + from) - cubic;
+}
+
 #pragma cplusplus on
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
     self->calcTransform(self->mFrame, index, info);

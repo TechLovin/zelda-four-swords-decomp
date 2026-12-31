@@ -72,20 +72,32 @@ static inline void UnkActor_stop(UnkActor* self) {
 }
 
 BOOL fn_8014D6DC(UnkActor* self) {
-    UnkBox box;
     Vec2f center;
+    f32 x;
+    f32 y;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
     u16 tile;
 
     if (self->mPos.z > lbl_8053D160) {
         return FALSE;
     }
 
-    box.left = lbl_8053D198;
-    box.top = box.left;
-    box.right = lbl_8053D178;
-    box.bottom = box.right;
-    UnkBox_move(&box, self->mPos.x, self->mPos.y);
-    UnkBox_getCenter(&box, &center);
+    // 6x6 box around the actor
+    left = lbl_8053D198;
+    top = left;
+    right = lbl_8053D178;
+    bottom = right;
+    y = self->mPos.y;
+    x = self->mPos.x;
+    left += x;
+    top += y;
+    right += x;
+    bottom += y;
+    center.x = lbl_8053D12C * (left - right) + right;
+    center.y = lbl_8053D12C * (top - bottom) + bottom;
 
     tile = fn_802265FC(&center, self->mLayer);
     if (tile == 3) {

@@ -816,6 +816,17 @@ extern "C" J2DTevOrder* fn_800A733C(J2DTevOrder* self) {
     return self;
 }
 
+/* J2DTevBlock::~J2DTevBlock() */
+extern "C" J2DTevBlock* fn_800A735C(J2DTevBlock* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_80499F8C;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 extern "C" J2DTevBlock1* fn_800A73A4(J2DTevBlock1* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_80499ED0;

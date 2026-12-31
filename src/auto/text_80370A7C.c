@@ -29,7 +29,11 @@ struct TVec3f {
         y = y_;
         z = z_;
     }
-    TVec3f(const TVec3f& other) { setTVec3f(&other.x, &x); }
+    TVec3f(const TVec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
+        z = other.z;
+        *(__vec2x32float__*)this = xy;
+    }
 
     f32 x;
     f32 y;

@@ -62,6 +62,11 @@ void fn_8002D1A4(JASDspTChannel* self) {
     self->mIsActive = 0;
 }
 
+void fn_8002D1B0(JASDspTChannel* self) {
+    self->mIsFinished = 0;
+    self->mIsActive = 0;
+}
+
 void fn_8002D54C(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x150) = arg1;
 }

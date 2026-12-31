@@ -402,6 +402,30 @@ JAISoundMgr* fn_8003BF64(JAISoundMgr* self) {
     return self;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw off
+extern "C" s32 fn_8003BFC8(JAISoundMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
+    JAISoundInfo* soundInfo = JAISoundInfo::getInstance();
+    s32 type;
+
+    if (soundInfo != 0) {
+        type = soundInfo->getSoundType(id);
+    } else {
+        type = ((const JAISoundIDInfo*)&id)->mSectionID;
+    }
+    switch (type) {
+    case 0:
+        return fn_80023750(&self->mSeMgr, id, handle, pos);
+    case 1:
+        return fn_80024DEC(&self->mSeqMgr, id, handle, pos);
+    case 2:
+        return fn_800270F4(&self->mStreamMgr, id, handle, pos);
+    }
+    return 0;
+}
+#pragma use_lmw_stmw on
+#pragma cplusplus reset
+
 void fn_8003C0D0(JAISoundMgr* self) {
     fn_8002339C(&self->mSeMgr);
     fn_80024F2C(&self->mSeqMgr);

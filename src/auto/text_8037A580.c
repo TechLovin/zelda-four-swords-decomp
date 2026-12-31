@@ -55,6 +55,18 @@ void fn_803D5554(UnkStruct_8053ADB8* arg0);
 
 void fn_8037AA7C(void);
 
+static inline u8 getState_8053ADA0(void) {
+    return lbl_8053ADA0->unk_0x4C0;
+}
+
+static inline u8 getState_8053ADA8(void) {
+    return lbl_8053ADA8->unk_0x294;
+}
+
+static inline u8 getState_8053ADC0(void) {
+    return lbl_8053ADC0->unk_0x76;
+}
+
 static inline BOOL isState(u8 state, u8 value) {
     return state == value;
 }

@@ -248,7 +248,7 @@ BOOL OSEnableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
 
 s32 fn_80048874(void* fileInfo, void* addr, s32 length, s32 offset, s32 prio); // DVDReadPrio
-void fn_80428C38(BOOL prepared);            // PrepareReady
+void fn_80428C38(u8 prepared);              // PrepareReady
 void fn_8042E70C(THPReadBuffer* readBuffer); // PushReadedBuffer
 THPReadBuffer* fn_8042E734(void);           // PopFreeReadBuffer
 s32 fn_8042AF54(s32** readBuffer);          // size of the next frame

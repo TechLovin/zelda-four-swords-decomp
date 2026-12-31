@@ -174,11 +174,11 @@ public:
     /* 0x08 */ virtual void unkVirtual_0x08();
     /* 0x0C */ virtual void unkVirtual_0x0C();
     /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void unkVirtual_0x14();
-    /* 0x18 */ virtual void unkVirtual_0x18();
-    /* 0x1C */ virtual void unkVirtual_0x1C();
-    /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x14 */ virtual void diffTexNo();
+    /* 0x18 */ virtual void diffTexCoordScale();
+    /* 0x1C */ virtual void diffTevReg();
+    /* 0x20 */ virtual void diffTevStage();
+    /* 0x24 */ virtual void diffTevStageIndirect();
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void patchTexNo();
     /* 0x30 */ virtual void patchTevReg();

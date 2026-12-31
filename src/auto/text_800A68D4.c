@@ -33,3 +33,7 @@ void fn_800AED20(void) {
 
 }
 
+void fn_800AEE94(void) {
+
+}
+

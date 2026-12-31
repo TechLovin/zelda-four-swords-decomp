@@ -224,6 +224,13 @@ s32 fn_803A310C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x16C);
 }
 
+void fn_803A3114(UnkActor* actor) {
+    if (actor->unk_0x1A0 == 0) {
+        actor->unk_0x168++;
+    }
+    actor->unk_0x16C++;
+}
+
 u8 fn_803A313C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1AA);
 }

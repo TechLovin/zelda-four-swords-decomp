@@ -138,7 +138,7 @@ struct JUTResFont {
     /* 0x50 */ void** mpMemBlocks;
     /* 0x54 */ ResFontWid1** mpWidthBlocks;
     /* 0x58 */ ResFontGly1** mpGlyphBlocks;
-    /* 0x5C */ void** mpMapBlocks;
+    /* 0x5C */ ResFontMap1** mpMapBlocks;
     /* 0x60 */ u16 mWid1BlockNum;
     /* 0x62 */ u16 mGly1BlockNum;
     /* 0x64 */ u16 mMap1BlockNum;

@@ -16,11 +16,7 @@ typedef struct UnkStruct_802E055C {
 void* fn_802D6A9C(void);
 void fn_802D77E4(void* self, s32 index, u16 value);
 
-static inline u32 getParamType(UnkStruct_802E055C* self) {
-    return self->unk_0x090 >> 27;
-}
-
 void fn_802E055C(UnkStruct_802E055C* self) {
     fn_802D77E4(fn_802D6A9C(), self->unk_0x004, self->unk_0x090);
-    self->unk_0x230 = (u8)(self->unk_0x090 >> 27);
+    self->unk_0x230 = self->unk_0x090 >> 27;
 }

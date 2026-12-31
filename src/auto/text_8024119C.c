@@ -23,6 +23,10 @@ BOOL fn_802411D8(UnkActor_8024119C* self) {
     return self->unk_0x1240 == 0xA;
 }
 
+BOOL fn_802411EC(UnkActor_8024119C* self) {
+    return self->unk_0x1240 == 1;
+}
+
 BOOL fn_80241230(UnkActor_8024119C* self) {
     return self->unk_0x1240 == 0xB || self->unk_0x1244 == 0xB;
 }

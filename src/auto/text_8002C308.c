@@ -40,3 +40,8 @@ BOOL fn_8002C3EC(u32 arg0, u32 arg1) {
     return fn_80027EC4(&lbl_804B2550, arg0, arg1);
 }
 
+void fn_80028070(Queue* queue);
+void fn_8002C454(void) {
+    fn_80028070(&lbl_804B2650);
+}
+

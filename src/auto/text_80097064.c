@@ -553,6 +553,18 @@ extern "C" J2DMaterial* fn_800A4194(J2DWindowEx* self, u8 frame) {
     }
     return self->mFrameMaterial[frame];
 }
+
+#pragma cplusplus on
+extern "C" void* fn_800A41B8(J2DWindowEx* self, u8 index) {
+    J2DMaterial* material = self->getContentsMaterial();
+
+    if (material != NULL && material->mTevBlock != NULL) {
+        return material->mTevBlock->getTexture(index);
+    }
+    return NULL;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

@@ -6605,7 +6605,7 @@ s32 fn_80053214(s32 chan, CARDControl** pcard) {
     return result;
 }
 
-s32 fn_800532CC(CARDControl* card, s32 result) {
+static inline s32 CARDPutControlBlock(CARDControl* card, s32 result) {
     BOOL enabled = OSDisableInterrupts();
 
     if (card->attached) {
@@ -6615,6 +6615,10 @@ s32 fn_800532CC(CARDControl* card, s32 result) {
     }
     OSRestoreInterrupts(enabled);
     return result;
+}
+
+s32 fn_800532CC(CARDControl* card, s32 result) {
+    return CARDPutControlBlock(card, result);
 }
 
 extern u16* fn_80054A48(CARDControl* card);

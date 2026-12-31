@@ -34,15 +34,23 @@ extern DestructorChain lbl_804B24B0;
 #pragma cplusplus on
 inline void* operator new(u32 size, void* ptr) { return ptr; }
 
-class JSUTree {
+class JSUList {
 public:
-    JSUTree(void* owner) {
-        fn_80086F44(&mList);
-        fn_80086E2C(&mLink, owner);
-    }
+    JSUList() { fn_80086F44(&mList); }
 
     /* 0x00 */ JSUPtrList mList;
-    /* 0x0C */ JSUPtrLink mLink;
+}; // size 0xC
+
+class JSULink {
+public:
+    JSULink(void* object) { fn_80086E2C(&mLink, object); }
+
+    /* 0x00 */ JSUPtrLink mLink;
+}; // size 0x10
+
+class JSUTree : public JSUList, public JSULink {
+public:
+    JSUTree(void* owner) : JSUList(), JSULink(owner) {}
 }; // size 0x1C
 
 class JASHeap {
@@ -66,4 +74,8 @@ public:
 extern "C" JASHeap lbl_804B24BC; /* JASKernel's ARAM heap */
 #pragma cplusplus reset
 
-
+#pragma cplusplus on
+extern "C" void fn_80028CA4(void) {
+    __register_global_object(lbl_804B24BC.__ct(0), (void*)fn_80028D24, &lbl_804B24B0);
+}
+#pragma cplusplus reset

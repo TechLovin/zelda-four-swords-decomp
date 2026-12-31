@@ -414,6 +414,20 @@ typedef struct JUTDbPrint {
     /* 0x10 */ JKRHeap* mHeap;
 } JUTDbPrint; // size 0x14
 
+typedef struct JUTDirectPrint {
+    /* 0x00 */ u8 unk_0x0[0x18];
+    /* 0x18 */ JUTColor mCharColor;
+} JUTDirectPrint;
+
+extern u8 lbl_80539D88;               /* JUTAssertion's mVisible */
+extern u32 lbl_8053A8D8;              /* JUTAssertion's sMessageLife */
+extern JUTDirectPrint* lbl_8053A8F8;  /* JUTDirectPrint::sDirectPrint */
+extern char lbl_804BA070[64];         /* JUTAssertion's sMessageFileLine */
+extern char lbl_804BA0B0[];           /* JUTAssertion's sMessageString */
+
+void fn_80089CA4(JUTDirectPrint* self, u16 x, u16 y, char* string); /* JUTDirectPrint::drawString */
+void fn_80089E44(JUTDirectPrint* self, JUTColor color);             /* JUTDirectPrint::setCharColor */
+
 extern JKRHeap* lbl_8053A8AC;      /* JKRHeap::sCurrentHeap */
 extern JUTConsole* lbl_8053A8E4;   /* the report console */
 extern JUTDbPrint* lbl_8053A8F0;   /* JUTDbPrint::sDebugPrint */

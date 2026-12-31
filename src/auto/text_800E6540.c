@@ -421,7 +421,15 @@ typedef struct JPAFieldBaseVtbl {
 
 struct JPAFieldBase {
     /* 0x00 */ const JPAFieldBaseVtbl* vtable;
-};
+    /* 0x04 */ TVec3f mAccel;
+}; // size 0x10
+
+/* Fields that act around a point */
+typedef struct JPAFieldPoint {
+    /* 0x00 */ JPAFieldBase base;
+    /* 0x10 */ TVec3f mCenter; // relative to the emitter
+    /* 0x1C */ f32 mSqDist;
+} JPAFieldPoint;
 
 typedef struct JPAFieldBlock {
     /* 0x00 */ const JPAFieldBlockData* mData;

@@ -13,6 +13,8 @@ typedef struct UnkManager_802ED140 {
     /* 0x1008 */ s32 mCount;
 } UnkManager_802ED140;
 
+static inline s32 getCount(const UnkManager_802ED140* self) { return self->mCount; }
+
 typedef struct UnkStruct_802ED140 {
     /* 0x000 */ u8 unk_0x000[0x11C];
     /* 0x11C */ u8 unk_0x11C;
@@ -26,3 +28,18 @@ void fn_802AC09C(UnkActor_802ED140* actor);
 void fn_80134FBC(void* arg0, s8 arg1);
 void fn_80458658(void* self, u8 arg1);
 
+void fn_802ED140(UnkStruct_802ED140* self) {
+    s32 i;
+    s32 count = fn_801F856C()->mCount;
+
+    for (i = 0; i < count; i++) {
+        UnkActor_802ED140* actor = fn_801F856C()->mActors[i];
+
+        if (actor != NULL && actor->unk_0x1A0 == 'ITMS') {
+            fn_802AC09C(actor);
+        }
+    }
+    fn_80134FBC(lbl_8053AAF8, 0);
+    fn_80458658(lbl_8053AF80, 0);
+    self->unk_0x11C = 0;
+}

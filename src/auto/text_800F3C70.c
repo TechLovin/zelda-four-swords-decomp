@@ -56,10 +56,7 @@ extern const f32 lbl_8053BE60;
 void fn_801F06F0(UnkActor_800F3C70* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline s32 UnkActor_800F3C70_getIndex(UnkActor_800F3C70* self) {
-    s32 index = self->unk_0x240 + self->unk_0x234 * 2;
-
-    index += lbl_80539E68[self->unk_0x235] * 4;
-    return index;
+    return self->unk_0x240 + self->unk_0x234 * 2;
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
@@ -119,7 +116,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_800F3C70(UnkActor_800F3C70* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 index;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
@@ -127,7 +123,5 @@ void fn_800F3C70(UnkActor_800F3C70* self) {
         Mtx_setScale(mtx, 1.2f, 1.2f, 1.2f);
         params.mMtx = &mtx;
     }
-    index = self->unk_0x240 + self->unk_0x234 * 2 + lbl_80539E68[self->unk_0x235] * 4;
-    index += 0xA1;
-    fn_801F06F0(self, lbl_80463660, index, 1.0f, 1.0f, &params, 0);
+    fn_801F06F0(self, lbl_80463660, UnkActor_800F3C70_getIndex(self) + 0xA1, 1.0f, 1.0f, &params, 0);
 }

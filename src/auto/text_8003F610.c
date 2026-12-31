@@ -2031,12 +2031,10 @@ u16 fn_800425E0(void) {
 }
 
 __OSInterruptHandler __OSSetInterruptHandler(s16 interrupt, __OSInterruptHandler handler) {
-    __OSInterruptHandler* entry;
     __OSInterruptHandler oldHandler;
 
-    entry = &InterruptHandlerTable_8053A430[interrupt];
-    oldHandler = *entry;
-    *entry = handler;
+    oldHandler = InterruptHandlerTable_8053A430[interrupt];
+    InterruptHandlerTable_8053A430[interrupt] = handler;
     return oldHandler;
 }
 
@@ -4548,7 +4546,7 @@ u8 fn_8004F8CC(void) {
 }
 
 void fn_8004F8DC(u8 volume) {
-    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | (volume << 8);
+    __AIRegs[1] = (__AIRegs[1] & ~0xFF00) | ((volume & 0xFF) << 8);
 }
 
 u8 fn_8004F8F8(void) {
@@ -5636,6 +5634,11 @@ void fn_8005C0D8(s16 interrupt, OSContext* context) {
         OSSetCurrentContext(context);
     }
     fn_80046228(&lbl_8053A6F4);
+}
+
+void fn_8005C764(s32 mode) {
+    SET_REG_FIELD(__GXData->cpDisp, 2, 12, mode);
+    SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
 }
 
 u32 fn_8005CAA8(f32 vscale) {

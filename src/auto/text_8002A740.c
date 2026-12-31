@@ -131,6 +131,18 @@ static inline void JKRThread_setCurrentHeap(JKRThread* self, JKRHeap* heap) {
 
 s32 fn_8002A66C(void* data);
 
+#pragma cplusplus on
+extern "C" void fn_8002A740(s32 priority) {
+    JASAudioThread* thread = (JASAudioThread*)fn_8008440C(sizeof(JASAudioThread), lbl_8053A2C0, 0);
+
+    if (thread != NULL) {
+        thread = JASAudioThread_ct(thread, priority);
+    }
+    JKRThread_setCurrentHeap(thread, lbl_8053A8A8);
+    fn_80045D44(thread->mThreadRecord);
+}
+#pragma cplusplus reset
+
 void fn_8002A7F0(JASAudioThread* self) {
     fn_800430C0(&self->mMessageQueue, (OSMessage)AUDIOMSG_STOP, OS_MESSAGE_BLOCK);
 }
@@ -142,4 +154,39 @@ void fn_8002A958(void) {
     fn_80028DA8(4, lbl_8045CB28);
     fn_80042F1C(&thread->mMessageQueue, (OSMessage)AUDIOMSG_DMA, OS_MESSAGE_NOBLOCK);
 }
+
+void fn_8002A9A8(void) {
+    JASAudioThread* thread = (JASAudioThread*)lbl_8053A2A8;
+    u32 mail;
+
+    while (fn_80051CC4() == 0) {
+    }
+    mail = fn_80051CD4();
+    if (mail >> 16 == 0xF355) {
+        if ((mail & 0xFF00) == 0xFF00) {
+            fn_80042F1C(&thread->mMessageQueue, (OSMessage)AUDIOMSG_DSP, OS_MESSAGE_NOBLOCK);
+        } else {
+            fn_8002CDEC(mail);
+        }
+    }
+}
+#pragma cplusplus on
+
+#pragma cplusplus on
+extern "C" JASAudioThread* fn_8002AA14(JASAudioThread* self, s16 shouldDelete) {
+    if (self != NULL) {
+        JASGlobalInstance<JASAudioThread>& instance = *self;
+
+        self->vtable = lbl_804918D0;
+        if (&instance != NULL && lbl_8053A2A8 == instance.getInstance()) {
+            lbl_8053A2A8 = NULL;
+        }
+        fn_80085674(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
 

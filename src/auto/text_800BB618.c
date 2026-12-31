@@ -577,8 +577,6 @@ J3DShapePacket* fn_800BC958(J3DShapePacket* self, s16 shouldDelete) {
     return self;
 }
 
-#pragma cplusplus reset
-
 s32 fn_800BC9C4(void) {
     return 1;
 }

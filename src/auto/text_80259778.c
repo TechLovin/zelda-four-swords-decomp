@@ -7,3 +7,7 @@ typedef struct UnkStruct_80259778 {
 } UnkStruct_80259778;
 
 extern const f32 lbl_8054010C; /* 5.4f */
+
+void fn_80259778(UnkStruct_80259778* arg0) {
+    arg0->unk_0x34C = lbl_8054010C;
+}

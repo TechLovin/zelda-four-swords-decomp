@@ -440,6 +440,10 @@ BOOL fn_8042E22C(void) {
     return fn_8042852C(lbl_8053AE7C);
 }
 
+void fn_8042E278(void) {
+    fn_8042855C(lbl_8053AE7C);
+}
+
 void fn_8042E29C(s32 arg0) {
     fn_8042858C(lbl_8053AE7C, arg0);
 }

@@ -344,12 +344,27 @@ struct OSAlarm {
     /* 0x20 */ s64 start;
 }; // size 0x28
 
+typedef struct CARDFileInfo {
+    /* 0x00 */ s32 chan;
+    /* 0x04 */ s32 fileNo;
+    /* 0x08 */ s32 offset;
+    /* 0x0C */ s32 length;
+    /* 0x10 */ u16 iBlock;
+} CARDFileInfo; // size 0x14
+
 typedef struct CARDControl {
     /* 0x000 */ BOOL attached;
     /* 0x004 */ s32 result;
-    /* 0x008 */ u8 unk_0x8[0x1C];
+    /* 0x008 */ u16 size;
+    /* 0x00A */ u16 pageSize;
+    /* 0x00C */ s32 sectorSize;
+    /* 0x010 */ u8 unk_0x10[0x14];
     /* 0x024 */ s32 mountStep;
-    /* 0x028 */ u8 unk_0x28[0xA8];
+    /* 0x028 */ u8 unk_0x28[0x8C];
+    /* 0x0B4 */ void* buffer;
+    /* 0x0B8 */ u8 unk_0xB8[0x8];
+    /* 0x0C0 */ CARDFileInfo* fileInfo;
+    /* 0x0C4 */ u8 unk_0xC4[0xC];
     /* 0x0D0 */ CARDCallback apiCallback;
     /* 0x0D4 */ u8 unk_0xD4[0xC];
     /* 0x0E0 */ OSAlarm alarm;
@@ -1297,6 +1312,18 @@ void fn_8005692C(s32 chan, s32 result) {
         card->mountStep = 0;
     }
     OSRestoreInterrupts(enabled);
+}
+
+s32 fn_800569C8(s32 chan) {
+    CARDControl* card;
+    s32 result;
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+    fn_8005692C(chan, CARD_RESULT_NOCARD);
+    return CARD_RESULT_READY;
 }
 
 s32 fn_8005A44C(void) {

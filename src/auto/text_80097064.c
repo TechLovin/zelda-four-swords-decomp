@@ -679,7 +679,7 @@ public:
     /* 0x54 */ virtual void unkVirtual_0x54();
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual void unkVirtual_0x5C();
-    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x60 */ virtual J3DTevStage* getTevStage(u32 index);
     /* 0x64 */ virtual void unkVirtual_0x64();
     /* 0x68 */ virtual void unkVirtual_0x68();
     /* 0x6C */ virtual void unkVirtual_0x6C();
@@ -2951,7 +2951,7 @@ HandlerTable* fn_800A5308(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* __restrict file) {
+void* fn_800A5364(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;
 
@@ -3053,7 +3053,7 @@ void fn_800A5F4C(J3DAnmKeyLoader* self, const J3DAnmTexPatternFullData* data);
 void fn_800A61CC(J3DAnmKeyLoader* self, const J3DAnmVisibilityFullData* data);
 void fn_800A6270(J3DAnmKeyLoader* self, const J3DAnmVtxColorFullData* data);
 #pragma cplusplus on
-void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
+extern "C" void* fn_800A5ACC(J3DAnmKeyLoader* self, const JUTDataFileHeader* file) {
     u32 blockNum = JUTDataFileHeader_getBlockNum(file);
     const JUTDataBlockHeader* block = &file->mFirstBlock;
     u32 i;

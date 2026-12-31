@@ -462,6 +462,11 @@ void fn_800E1398(J3DShapeMtx* self, s32 slot, u16 index) {
     fn_800BA67C(&lbl_80536C50, slot, index);
 }
 
+void fn_800E13F8(J3DShapeMtx* self, s32 slot, u16 index) {
+    fn_800BA658(&lbl_80536C50, slot, index);
+    fn_800D31E8(*lbl_80536C50.mShapePacket->mpBaseMtxPtr, slot * 3);
+}
+
 extern u8 lbl_8049BCB4[]; /* JSURandomInputStream's vtable */
 JSUIosBase* fn_800E2784(JSUIosBase* self, s16 shouldDelete) {
     if (self != NULL) {

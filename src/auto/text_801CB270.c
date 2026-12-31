@@ -49,6 +49,12 @@ struct ResTIMG {
 extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
+typedef enum GXTexFmt { GX_TF_I4, GX_TF_I8, GX_TF_IA4, GX_TF_IA8 } GXTexFmt; /* the rest isn't declared */
+typedef enum GXTexWrapMode { GX_CLAMP, GX_REPEAT, GX_MIRROR } GXTexWrapMode;
+typedef enum GXTexFilter { GX_NEAR, GX_LINEAR } GXTexFilter; /* the mipmap filters aren't declared */
+typedef enum GXAnisotropy { GX_ANISO_1, GX_ANISO_2, GX_ANISO_4 } GXAnisotropy;
+typedef enum GXTlutFmt { GX_TL_IA8, GX_TL_RGB565, GX_TL_RGB5A3 } GXTlutFmt;
+
 /* GXInitTexObj */
 void fn_8005D6E0(void* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
 /* GXInitTexObjCI */
@@ -61,4 +67,23 @@ void fn_8005D974(void* obj, s32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD
 void fn_8005DCC8(void* tlutObj, const void* lut, s32 format, u16 numEntries);
 
 f32 fn_801CB270(const char* name, void* texObj, void* tlutObj);
+}
+
+f32 fn_801CB270(const char* name, void* texObj, void* tlutObj) {
+    ResTIMG* timg = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+    bool mipmap = timg->mipmapEnabled > 0;
+    u8* image = (u8*)timg;
+
+    image += timg->imageOffset ? timg->imageOffset : 0x20;
+    if (timg->indexTexture) {
+        fn_8005D92C(texObj, image, timg->width, timg->height, timg->format, timg->wrapS, timg->wrapT, mipmap, 0);
+        if (tlutObj != NULL) {
+            fn_8005DCC8(tlutObj, (u8*)timg + timg->paletteOffset, timg->colorFormat, timg->numColors);
+        }
+    } else {
+        fn_8005D6E0(texObj, image, timg->width, timg->height, timg->format, timg->wrapS, timg->wrapT, mipmap);
+    }
+    fn_8005D974(texObj, timg->minFilter, timg->magFilter, 0.125f * timg->minLOD, 0.125f * timg->maxLOD,
+                0.01f * timg->LODBias, timg->biasClamp, timg->doEdgeLOD, timg->maxAnisotropy);
+    return timg->height * (1.0f / timg->width);
 }

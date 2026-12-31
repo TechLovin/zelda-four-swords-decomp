@@ -27,6 +27,64 @@ typedef struct JUTResReference {
     /* 0x02 */ char mName[0x100];
 } JUTResReference;
 
+/* JUTProcBar::CTime */
+typedef struct JUTProcBarTime {
+    /* 0x00 */ u32 mTick;
+    /* 0x04 */ u32 mCost;
+    /* 0x08 */ u32 mMaxCost;
+    /* 0x0C */ u32 unk_0x0C;
+    /* 0x10 */ u8 mR;
+    /* 0x11 */ u8 mG;
+    /* 0x12 */ u8 mB;
+} JUTProcBarTime;
+
+/* JUTProcBar (names from JSystem, inferred) */
+typedef struct JUTProcBar {
+    /* 0x000 */ JUTProcBarTime mIdle;
+    /* 0x014 */ JUTProcBarTime mGp;
+    /* 0x028 */ JUTProcBarTime mCpu;
+    /* 0x03C */ JUTProcBarTime mGpWait;
+    /* 0x050 */ JUTProcBarTime mWholeLoop;
+    /* 0x064 */ JUTProcBarTime mUsers[8];
+    /* 0x104 */ s32 mCostFrame;
+    /* 0x108 */ u32 unk_0x108;
+    /* 0x10C */ u8 mVisible;
+    /* 0x110 */ s32 unk_0x110;
+    /* 0x114 */ s32 mBarWidth;
+    /* 0x118 */ s32 mPosX;
+    /* 0x11C */ s32 mPosY;
+    /* 0x120 */ s32 mWidth;
+    /* 0x124 */ s32 mUserPosition;
+    /* 0x128 */ s32 unk_0x128;
+    /* 0x12C */ void* mWatchHeap;
+    /* 0x130 */ u8 mHeapBarVisible;
+} JUTProcBar;
+
+extern JUTProcBar* lbl_8053A968; /* JUTProcBar::sManager */
+extern f32 lbl_80539DB0;
+extern f32 lbl_80539DB4;
+extern const f32 lbl_8053B8C8; /* 8.0f */
+extern const f32 lbl_8053B8CC; /* 10.0f */
+
+u32 OSGetTick(void);
+void dtor_80084580(void* ptr); /* operator delete */
+void fn_8008EED8(JUTProcBar* self);
+void fn_800906EC(JUTProcBar* self);
+
+static inline void JUTProcBarTime_start(JUTProcBarTime* self, u8 r, u8 g, u8 b) {
+    self->mR = r;
+    self->mG = g;
+    self->mB = b;
+    self->mTick = OSGetTick();
+}
+
+static inline void JUTProcBar_delete(JUTProcBar* self) {
+    if (self != NULL) {
+        lbl_8053A968 = NULL;
+        dtor_80084580(self);
+    }
+}
+
 static inline u8 JSUHiByte(u16 value) {
     return value >> 8;
 }
@@ -38,22 +96,22 @@ static inline u8 JSULoByte(u16 value) {
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);
 void* fn_800921F8(JUTResReference* self, u32 resType, void* archive);
 
-s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
-    u8 hi = JSUHiByte(chr);
-    u8 lo = JSULoByte(chr);
+#pragma cplusplus on
+extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
+    s32 hi = JSUHiByte(chr);
+    s32 lo = JSULoByte(chr);
     s32 index = lo - 0x40;
-    u16 lead;
 
     if (index >= 0x40) {
         index--;
     }
-    lead = 0x31C;
+    u16 lead = 0x31C;
     if (leadPtr != NULL) {
         lead = *leadPtr;
     }
     return index + (hi - 0x88) * 0xBC - 0x5E + lead;
 }
-
+#pragma cplusplus reset
 void* fn_80092088(JUTResFont* self) {
     return self->mResFont;
 }

@@ -3935,6 +3935,20 @@ void fn_8005A300(void) {
     }
 }
 
+// __GXXfVtxSpecs
+static inline void GXXfVtxSpecs(void) {
+    u32 nCols;
+    u32 nNrm;
+    u32 nTex;
+
+    nNrm = __GXData->hasBiNrms ? 2 : __GXData->hasNrms ? 1 : 0;
+    nCols = (33 - __cntlzw((__GXData->vcdLo >> 13) & 0xF)) / 2;
+    nTex = (33 - __cntlzw(__GXData->vcdHi & 0xFFFF)) / 2;
+
+    GX_WRITE_XF_REG(8, nCols | (nNrm << 2) | (nTex << 4));
+    __GXData->bpSent = 1;
+}
+
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }

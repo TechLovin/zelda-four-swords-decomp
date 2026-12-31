@@ -162,7 +162,8 @@ struct JUTTexture {
     /* 0x20 */ const ResTIMG* mTexInfo;
     /* 0x24 */ void* mTexData;
     /* 0x28 */ JUTPalette* mEmbPalette;
-    /* 0x2C */ u8 unk_0x2C[0x3B - 0x2C];
+    /* 0x2C */ u8 unk_0x2C[0x3A - 0x2C];
+    /* 0x3A */ u8 mTlutName;
     /* 0x3B */ u8 mFlags;
     /* 0x3C */ u8 unk_0x3C[0x4];
 }; // size 0x40

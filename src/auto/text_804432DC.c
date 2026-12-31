@@ -69,14 +69,12 @@ s32 fn_804432DC(UnkStruct_804434B8* self, u8 index, s16 timer, s16 arg3) {
             self->unk_0xC->mPane->mVisible = TRUE;
             self->mState = 2;
         } else {
-            f32 scale;
-
             self->mPane->unk_0x20 = 0;
             self->mPane->unk_0x22 = 0;
             self->mPane->unk_0x24 = 0;
             fn_80402E08(self->mPane, sOffsetsX[self->mIndex], sOffsetsY[self->mIndex]);
-            scale = sWidths[self->mIndex] / self->mPane->mWidth;
-            fn_80402CE0(self->mPane, scale, scale);
+            fn_80402CE0(self->mPane, sWidths[self->mIndex] / getPaneWidth(self->mPane),
+                        sWidths[self->mIndex] / getPaneWidth(self->mPane));
             self->mPane->mPane->mVisible = TRUE;
             self->unk_0xC->mPane->mVisible = FALSE;
             self->mState = 2;

@@ -154,8 +154,8 @@ extern "C" const J2DAnmTransform* fn_80096E40(J2DPane* self, const J2DAnmTransfo
     if (self->mTransform != 0) {
         anm = self->mTransform;
     }
-    for (JSUPaneTree* child = self->mPaneTree.getFirstChild(); child != 0; child = child->getNextChild()) {
-        child->getObject()->animationTransform(anm);
+    for (JSUPaneTreeIterator iter(self->mPaneTree.getFirstChild()); iter != self->mPaneTree.getEndChild(); ++iter) {
+        iter->animationTransform(anm);
     }
     fn_80096EE0(self, anm);
     return anm;

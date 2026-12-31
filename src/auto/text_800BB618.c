@@ -401,6 +401,10 @@ s32 fn_800BFF20(void) {
     return 0;
 }
 
+s32 fn_800BFF28(void) {
+    return 0;
+}
+
 void fn_800BFF30(void) {
 
 }

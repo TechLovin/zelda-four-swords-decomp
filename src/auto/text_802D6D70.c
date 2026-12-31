@@ -76,6 +76,12 @@ typedef struct UnkStruct_802D7544 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const char* lbl_804A9530[19][4];
+extern const char* lbl_804A9660[28];
+extern const char* lbl_804A96D0[16];
+extern const char lbl_8054106C[2];
+extern const char lbl_805410DC[2];
+extern const char lbl_80541128[4];
 
 void fn_802D752C(void* self, u8 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131EF = value;
@@ -129,6 +135,10 @@ void fn_802D7844(void* self, u8 value, s32 index) {
 
 void fn_802D7870(void* self, u16 value) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131DC = value;
+}
+
+BOOL fn_802D7888(void* self, s32 index) {
+    return (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x174 & (1 << index)) != 0;
 }
 
 void fn_802D790C(void* self, u8 value) {

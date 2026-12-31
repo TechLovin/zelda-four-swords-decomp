@@ -20,3 +20,20 @@ typedef struct UnkStruct_80433718 {
 UnkScene* fn_802D6A9C(void);
 void fn_802D7870(UnkScene* scene, u16 arg1);
 
+static inline u16 UnkScene_getUnk131DC(const UnkScene* scene) {
+    return scene->unk_0x131DC;
+}
+
+void fn_80433718(UnkStruct_80433718* self) {
+    if (self->unk_0xA0 != fn_802D6A9C()->unk_0x131DC) {
+        self->unk_0xA0 = fn_802D6A9C()->unk_0x131DC;
+        self->unk_0x9E = fn_802D6A9C()->unk_0x131DC;
+        if (self->unk_0x9E & 0x8000) {
+            self->unk_0xA4 = 1;
+            self->unk_0x9E &= 0x7FFF;
+            fn_802D7870(fn_802D6A9C(), self->unk_0x9E);
+        } else {
+            self->unk_0xA4 = 0;
+        }
+    }
+}

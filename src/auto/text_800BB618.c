@@ -149,3 +149,7 @@ void fn_800BFDC4(void) {
 
 }
 
+void fn_800BFDC8(void) {
+
+}
+

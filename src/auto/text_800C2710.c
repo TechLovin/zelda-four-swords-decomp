@@ -1597,28 +1597,6 @@ void fn_800CC6F8(void) {
 
 }
 
-void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* __restrict block) {
-    J3DJointFactory factory;
-    JUTNameTab* nameTab;
-    u16 i;
-
-    fn_800CE264(&factory, block);
-    self->mpModelData->mJointNum = block->mJointNum;
-    if (block->mNameTabOffset != 0) {
-        nameTab = fn_80084370(sizeof(JUTNameTab));
-        if (nameTab != NULL) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, block->mNameTabOffset));
-        }
-        self->mpModelData->mJointName = nameTab;
-    } else {
-        self->mpModelData->mJointName = NULL;
-    }
-    J3DModelData_setJointNodePointer(self->mpModelData, fn_80084478(self->mpModelData->mJointNum * sizeof(J3DJoint*)));
-    for (i = 0; i < self->mpModelData->mJointNum; i++) {
-        J3DModelData_setJoint(self->mpModelData, i, fn_800CE2BC(&factory, i));
-    }
-}
-
 J3DMaterial* fn_800CD398(J3DMaterial* self) {
     self->vtable = lbl_8049A4A0;
     self->mCurrentMtx[0] = 0x3CF3CF00;

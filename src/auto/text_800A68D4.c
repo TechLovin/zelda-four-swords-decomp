@@ -365,7 +365,11 @@ typedef struct J2DAnmVtxColorIndexData {
 } J2DAnmVtxColorIndexData;
 
 typedef struct J2DAnmVtxColor {
-    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x08 */ virtual ~J2DAnmVtxColor();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void getColor(u8 tableNo, u16 index, J2DGXColor* color) const;
+
+    /* 0x04 */ u8 unk_0x04[0x10 - 0x4];
     /* 0x10 */ u16 mAnmTableNum[2];
     /* 0x14 */ J2DAnmVtxColorIndexData* mVtxColorIndexData[2];
     /* 0x1C */ u16* mVtxColorIndexPointer[2];

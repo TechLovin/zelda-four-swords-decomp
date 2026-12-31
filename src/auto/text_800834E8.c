@@ -136,25 +136,22 @@ extern "C" s32 fn_80083A10(JKRHeap* heap, void* ptr) {
     return heap->getSize(ptr);
 }
 
-#pragma cplusplus reset
-
-s32 fn_80083AC0(void) {
-    return 0;
-}
-
-s32 fn_80083AC8(void) {
-    return 0;
-}
-
-s32 fn_80083E4C(void) {
-    return 0;
-}
-
-#pragma cplusplus on
 /* JSUTreeIterator<JKRHeap> */
 struct JSUHeapTreeIterator {
     /* 0x00 */ JSUHeapTree* mTree;
 };
+
+extern "C" s32 fn_80083AC0(void) {
+    return 0;
+}
+
+extern "C" s32 fn_80083AC8(void) {
+    return 0;
+}
+
+extern "C" s32 fn_80083E4C(void) {
+    return 0;
+}
 
 /* JSUTreeIterator<JKRHeap>::operator++ */
 extern "C" void fn_80083E54(JSUHeapTreeIterator* self) {

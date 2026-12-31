@@ -574,6 +574,11 @@ s32 fn_8006DA94(const char* str, char** end, int base) {
     return svalue;
 }
 
+f64 fn_8006FCAC(f64 x, f64 y) {
+    *(s32*)&x = (*(s32*)&x & 0x7fffffff) | (*(s32*)&y & 0x80000000);
+    return x;
+}
+
 extern const f64 lbl_8053B5F0; /* S2 */
 extern const f64 lbl_8053B5F8; /* S3 */
 extern const f64 lbl_8053B600; /* S4 */

@@ -68,8 +68,7 @@ public:
     /* 0x84 */ virtual void unkVirtual_0x84();
 
     /* 0x004 */ u8 unk_0x4[0x38];
-    /* 0x03C */ f32 unk_0x3C; /* x velocity */
-    /* 0x040 */ f32 unk_0x40; /* y velocity */
+    /* 0x03C */ TVec2f unk_0x3C; /* velocity */
     /* 0x044 */ u8 unk_0x44[0x210];
     /* 0x254 */ f32 unk_0x254; /* speed */
     /* 0x258 */ u8 unk_0x258[0x56];
@@ -80,12 +79,7 @@ public:
 
 #pragma cplusplus on
 extern "C" void fn_8020C374(UnkActor_8020C374* self) {
-    u16 angle = self->unk_0x2AE;
-    f32 y = self->unk_0x254 * lbl_8052EBC0[angle >> 5].cos;
-    f32 x = self->unk_0x254 * lbl_8052EBC0[angle >> 5].sin;
-
-    self->unk_0x3C = x;
-    self->unk_0x40 = y;
+    self->unk_0x3C.set(self->unk_0x254 * sinShort(self->unk_0x2AE), self->unk_0x254 * cosShort(self->unk_0x2AE));
     self->unkVirtual_0x84();
 }
 #pragma cplusplus reset

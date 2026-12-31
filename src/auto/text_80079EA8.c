@@ -99,8 +99,8 @@ public:
 };
 
 typedef struct JSUPtrList {
-    /* 0x0 */ void* mHead;
-    /* 0x4 */ void* mTail;
+    /* 0x0 */ JSUPtrLink* mHead;
+    /* 0x4 */ JSUPtrLink* mTail;
     /* 0x8 */ u32 mLength;
 } JSUPtrList; // size 0xC
 

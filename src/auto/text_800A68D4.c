@@ -4535,6 +4535,20 @@ void fn_800BAF04(J3DSys* self) {
     fn_8005D2D8(5, lbl_80539DBC);
 }
 
+void fn_800BB0B4(J3DSys* self) {
+    GXTexObj texObj;
+
+    fn_8005D6E0(&texObj, lbl_8049A380, 4, 4, 3, 0, 0, 0); /* GX_TF_IA8, GX_CLAMP, GX_CLAMP */
+    fn_8005DC74(&texObj, 0);
+    fn_8005DC74(&texObj, 1);
+    fn_8005DC74(&texObj, 2);
+    fn_8005DC74(&texObj, 3);
+    fn_8005DC74(&texObj, 4);
+    fn_8005DC74(&texObj, 5);
+    fn_8005DC74(&texObj, 6);
+    fn_8005DC74(&texObj, 7);
+}
+
 void fn_800BB5EC(void) {
 
 }

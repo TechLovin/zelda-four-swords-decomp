@@ -39,6 +39,12 @@ typedef struct UnkActor {
 u8 fn_801CD2F8(s32 index);
 UnkScene* fn_802D6A9C(void);
 
+static inline const UnkBox* getLayerBox(s32 layer) {
+    UnkScene* scene = fn_802D6A9C();
+
+    return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+}
+
 static inline u8 isInsideArea(const UnkActor* self, const Vec3f* pos, u8 useOwnArea) {
     u8 result = TRUE;
     f32 left;

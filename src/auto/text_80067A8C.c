@@ -2711,6 +2711,25 @@ extern "C" const char* fn_80077D5C(TProcessor* self, u32 code) {
     return fn_80077D7C(self, code);
 }
 
+extern "C" const char* fn_80077D7C(TProcessor* self, u32 code) {
+    const u32* entry = self->getMessageEntry(code >> 16, code);
+
+    if (entry == 0) {
+        return 0;
+    }
+    return TResource_getMessageText(self->getResourceCache(), entry);
+}
+
+extern "C" BOOL fn_80077E68(TProcessor* self) {
+    if (self->mStackSize != 0) {
+        self->popCurrent();
+        return TRUE;
+    }
+    self->unkVirtual_0x3C();
+    self->unkVirtual_0x14();
+    return FALSE;
+}
+
 /* process_onSelect_: a choice's text has ended */
 extern "C" BOOL fn_80077EE8(TProcessor* self) {
     self->mSelectRest--;
@@ -2895,10 +2914,9 @@ extern "C" const char* fn_80078818(TSequenceProcessor* self, u32 index) {
 }
 
 #pragma cplusplus on
-extern "C" TProcessor* fn_80078884(TProcessor* self, void* reference) {
+extern "C" void fn_80078884(TProcessor* self, void* reference) {
     TProcessor_construct(self, reference);
     *(u8**)self = lbl_80498A10;
-    return self;
 }
 #pragma cplusplus reset
 

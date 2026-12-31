@@ -576,10 +576,12 @@ public:
 
 class J2DMaterial {
 public:
+    /* 0x08 */ virtual ~J2DMaterial();
+
     J2DColorBlock* getColorBlock() { return &mColorBlock; }
     J2DTevBlock* getTevBlock() { return mTevBlock; }
 
-    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x04 */ u8 unk_0x04[0x10 - 0x04];
     /* 0x10 */ J2DColorBlock mColorBlock;
     /* 0x24 */ u8 unk_0x24[0x70 - 0x24];
     /* 0x70 */ J2DTevBlock* mTevBlock;

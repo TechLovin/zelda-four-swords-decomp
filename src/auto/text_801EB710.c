@@ -58,10 +58,6 @@ static inline s16 getAngle(const UnkStruct_801EB950* self, s32 index) {
     return self->mAngle + index * 0x1F70;
 }
 
-static inline UnkEffect* createEffect(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4) {
-    return fn_8013CC50(layer, pos, id, arg3, arg4, NULL, NULL, 1, lbl_8053F67C);
-}
-
 static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
     f32 sin = sinShort(angle);
     f32 cos = cosShort(angle);

@@ -50,6 +50,14 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 
+static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
+    return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);
+}
+
+static inline UnkActor_801BE86C* getActor(s32 id) {
+    return id >= 0 ? (UnkActor_801BE86C*)fn_801F666C(fn_801F856C(), id) : NULL;
+}
+
 static inline f32 getSin(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
@@ -93,9 +101,9 @@ void fn_801BE86C(UnkActor_801BE86C* self) {
     Vec3f pos;
     s32 id;
 
-    pos.x = lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x;
-    pos.y = lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y);
     pos.z = self->mPos.z;
+    pos.y = lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y);
+    pos.x = lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x;
     id = fn_801F9484(fn_801F856C(), 'LNBM', self->mLayer, &pos, self->unk_0x198, -1, -1);
     if (id >= 0) {
         UnkActor_801BE86C* actor = fn_801F666C(fn_801F856C(), id);
@@ -104,18 +112,14 @@ void fn_801BE86C(UnkActor_801BE86C* self) {
             Vec3f velocity;
             Vec2f dir;
             f32 lengthSq;
-            s16 inFront = FALSE;
 
-            if (pos.y >= lbl_8053ECA4 + self->mPos.y) {
-                inFront = TRUE;
-            }
-            actor->unk_0x94 = inFront;
+            actor->unk_0x94 = pos.y >= lbl_8053ECA4 + self->mPos.y ? TRUE : FALSE;
 
-            dir.x = lbl_8053ECAC * getSin(self->mAngle);
             dir.y = lbl_8053ECA8 * getCos(self->mAngle);
+            dir.x = lbl_8053ECAC * getSin(self->mAngle);
             lengthSq = lengthSquared(dir.x, dir.y);
             if (!(lengthSq <= lbl_8053ECD8 * lbl_80539D44[0])) {
-                lengthSq = invSqrt(lengthSq);
+                lengthSq = invSqrt(lengthSquared(dir.x, dir.y));
                 dir.x *= lengthSq;
                 dir.y *= lengthSq;
             }

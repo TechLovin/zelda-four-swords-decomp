@@ -15,7 +15,9 @@ struct JASTaskThread;
 struct JASAramStream {
     /* 0x000 */ OSMessageQueue mCommandQueue;
     /* 0x020 */ OSMessageQueue mLoadQueue;
-    /* 0x040 */ u8 unk_0x40[0x8C];
+    /* 0x040 */ u8 unk_0x40[0x50];
+    /* 0x090 */ struct JASChannel* mChannels[6];
+    /* 0x0A8 */ u8 unk_0xA8[0x24];
     /* 0x0CC */ u8 mDvdFileInfo[0x34];
     /* 0x100 */ u32 mDvdFileLength;
     /* 0x104 */ u8 unk_0x104[0x4];

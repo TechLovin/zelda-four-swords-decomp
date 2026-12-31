@@ -18,10 +18,10 @@ typedef struct UnkActor_801E2F40 {
 
 u16 fn_8022461C(UnkPos* pos, s32 layer); /* the tile type at a position */
 
-static inline BOOL UnkPos_CheckTileType(UnkPos* pos, s32 layer) {
+BOOL fn_801E2F40(UnkActor_801E2F40* self) {
     BOOL result = FALSE;
 
-    switch (fn_8022461C(pos, layer)) {
+    switch (fn_8022461C(&self->mPos, self->mLayer)) {
         case 3:
         case 13:
         case 14:
@@ -29,8 +29,4 @@ static inline BOOL UnkPos_CheckTileType(UnkPos* pos, s32 layer) {
             break;
     }
     return result;
-}
-
-BOOL fn_801E2F40(UnkActor_801E2F40* self) {
-    return UnkPos_CheckTileType(&self->mPos, self->mLayer);
 }

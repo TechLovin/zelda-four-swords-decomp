@@ -42,10 +42,6 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline void setHeight(UnkStruct_802C18BC* self, f32 height) {
-    self->unk_0x14 = height;
-}
-
 u8 fn_802C1970(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
     s32 type = fn_8022461C(pos, layer);
     s32 tile = fn_80226850(pos, layer);
@@ -83,7 +79,9 @@ u8 fn_802C1970(UnkStruct_802C18BC* self, s32 layer, UnkPos* pos) {
             }
             if (self->unk_0x14 > lbl_80540C70 && self->unk_0x3C == lbl_80540C74) {
                 self->mTimer = 300;
-                raiseToMinHeight(self);
+                if (self->unk_0x14 < lbl_80540C78) {
+                    setHeight(self, lbl_80540C78);
+                }
                 return FALSE;
             }
         }

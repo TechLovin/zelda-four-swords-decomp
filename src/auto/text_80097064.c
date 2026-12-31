@@ -1025,6 +1025,27 @@ extern "C" bool fn_800979B0(J2DPicture* self, JUTTexture* texture, f32 blend) {
     return self->insert(texture, self->mTextureNum, blend);
 }
 
+extern "C" J2DPicture* fn_800979E0(J2DPicture* self, u64 tag, const TBox2* bounds, const ResTIMG* img, const ResTLUT* tlut) {
+    fn_80094C4C(self, tag, bounds);
+    *(void**)self = lbl_80499628;
+    fn_80066FFC(self->mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    self->mPalette = 0;
+    self->mWhite.set(0xFFFFFFFF);
+    self->mBlack.set(0xFFFFFFFF);
+    fn_80066FFC(self->mCornerColor, (void*)fn_8009711C, 0, sizeof(JUTColor), 4);
+    self->mBlendKonstColor.set(0xFFFFFFFF);
+    self->mBlendKonstAlpha.set(0xFFFFFFFF);
+    self->mTexture[0] = 0;
+    self->mTexture[1] = 0;
+    self->mTexture[2] = 0;
+    self->mTexture[3] = 0;
+    self->unk_0x111 = 0;
+    self->mTextureNum = 0;
+    fn_80097FE4(self, img, tlut);
+    fn_80098120(self);
+    return self;
+}
+
 /* J2DPicture::setBlendRatio */
 extern "C" void fn_80097AC0(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                             f32 ratio6, f32 ratio7) {

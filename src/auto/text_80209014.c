@@ -78,16 +78,6 @@ static inline UnkTarget_80209014* getChild(UnkActor_80209014* self, s32 index) {
     return (UnkTarget_80209014*)fn_801F666C(fn_801F856C(), self->mChildren[index].mId);
 }
 
-static inline void setActive(UnkActor_80209014* self, u8 active) {
-    self->unk_0x11C = active;
-    for (s32 i = 0; i < 4; i++) {
-        UnkTarget_80209014* child = getChild(self, i);
-        if (child != NULL) {
-            child->unk_0x11C = active;
-        }
-    }
-}
-
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
 
@@ -102,11 +92,12 @@ static inline const UnkBox* getLayerBox(s32 layer) {
 extern "C" void fn_80209014(UnkActor_80209014* self) {
     fn_80207A60(self);
     switch (self->mState) {
-    default:
+        s32 i;
+    case 2:
         break;
     case 0:
         if ((self->unk_0x348 == 0 && self->mTimer >= self->unk_0x250) || self->unkVirtual_0x34()) {
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 UnkTarget_80209014* child = getChild(self, i);
                 if (child != NULL) {
                     fn_8020B500(child);
@@ -117,14 +108,21 @@ extern "C" void fn_80209014(UnkActor_80209014* self) {
         }
         break;
     case 1: {
-        const UnkBox* box = getLayerBox(self->mLayer);
+        s32 layer = self->mLayer;
+        UnkScene* scene = fn_802D6A9C();
+        const UnkBox* box;
 
-        if (self->mPos.x < box->left - lbl_8053F924 || self->mPos.x > box->right + lbl_8053F924) {
-            self->unk_0x11C = 0;
-            for (s32 i = 0; i < 4; i++) {
+        if (layer < 8) {
+            box = &scene->unk_0xCC;
+        } else {
+            box = &scene->unk_0xDC;
+        }
+        if (self->mPos.x < box->left - lbl_8053F924 || self->mPos.x > lbl_8053F924 + box->right) {
+            self->unk_0x11C = FALSE;
+            for (i = 0; i < 4; i++) {
                 UnkTarget_80209014* child = getChild(self, i);
                 if (child != NULL) {
-                    child->unk_0x11C = 0;
+                    child->unk_0x11C = FALSE;
                 }
             }
         }

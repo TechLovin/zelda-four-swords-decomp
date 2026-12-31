@@ -52,6 +52,12 @@ public:
 };
 
 struct MessageWindow {
+    void setScale(f32 scale, f32 fontSize) {
+        unk_0x2C8 = scale;
+        unk_0x07C = scale;
+        unk_0x080 = fontSize;
+    }
+
     /* 0x000 */ u8 unk_0x000[0x7C];
     /* 0x07C */ f32 unk_0x07C;
     /* 0x080 */ f32 unk_0x080;

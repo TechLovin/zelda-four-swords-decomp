@@ -143,6 +143,19 @@ void fn_800815B8(JKRExpHeap* self) {
     }
 }
 
+JKRExpHeap* fn_8008163C(JKRExpHeap* self, void* data, u32 size, JKRHeap* parent, u8 errorFlag) {
+    fn_8008353C(self, data, size, parent, errorFlag);
+    self->vtable = &lbl_80498DD8;
+    self->mAllocMode = 0;
+    self->mCurrentGroupId = 0xFF;
+    self->mHead = (CMemBlock*)data;
+    self->mTail = self->mHead;
+    fn_80082CD4(self->mHead, NULL, NULL, size - sizeof(CMemBlock), 0, 0);
+    self->mHeadUsedList = NULL;
+    self->mTailUsedList = NULL;
+    return self;
+}
+
 void fn_80081F48(void) {
 
 }

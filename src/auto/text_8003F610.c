@@ -6044,19 +6044,19 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
 }
 
 void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha) {
-    GXData* gx = __GXData;
-    u32* Kreg0 = &gx->tevKsel[table * 2];
-    u32* Kreg1 = &gx->tevKsel[table * 2 + 1];
+    u32* Kreg;
 
-    SET_REG_FIELD(*Kreg0, 2, 0, red);
-    SET_REG_FIELD(*Kreg0, 2, 2, green);
-    GX_WRITE_BP_REG(*Kreg0);
+    Kreg = &__GXData->tevKsel[table * 2];
+    SET_REG_FIELD(*Kreg, 2, 0, red);
+    SET_REG_FIELD(*Kreg, 2, 2, green);
+    GX_WRITE_BP_REG(*Kreg);
 
-    SET_REG_FIELD(*Kreg1, 2, 0, blue);
-    SET_REG_FIELD(*Kreg1, 2, 2, alpha);
-    GX_WRITE_BP_REG(*Kreg1);
+    Kreg = &__GXData->tevKsel[table * 2 + 1];
+    SET_REG_FIELD(*Kreg, 2, 0, blue);
+    SET_REG_FIELD(*Kreg, 2, 2, alpha);
+    GX_WRITE_BP_REG(*Kreg);
 
-    gx->bpSent = 0;
+    __GXData->bpSent = 0;
 }
 
 void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1) {
@@ -6406,6 +6406,31 @@ s32 fn_8006120C(TRKBuffer* buffer, u64* data) {
     return error;
 }
 
+s32 fn_800615E0(TRKBuffer* buffer, const void* data, u32 length) {
+    s32 error = 0;
+    u32 bytesLeft;
+
+    if (length == 0) {
+        return 0;
+    }
+
+    bytesLeft = sizeof(buffer->data) - buffer->position;
+    if (bytesLeft < length) {
+        error = 0x301;
+        length = bytesLeft;
+    }
+
+    if (length == 1) {
+        buffer->data[buffer->position] = *(const u8*)data;
+    } else {
+        fn_80003488(&buffer->data[buffer->position], data, length);
+    }
+
+    buffer->position += length;
+    buffer->length = buffer->position;
+    return error;
+}
+
 s32 fn_80061684(TRKBuffer* buffer, u32 position) {
     s32 error = 0;
 
@@ -6448,6 +6473,35 @@ TRKBuffer* TRKGetBuffer(s32 bufferId) {
     }
     return buffer;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80061784(s32* bufferId, TRKBuffer** outBuffer) {
+    TRKBuffer* buffer;
+    s32 error = DSERR_NoMessageBufferAvailable;
+    s32 i;
+
+    *outBuffer = NULL;
+
+    for (i = 0; i < TRK_NUM_BUFFERS; i++) {
+        buffer = TRKGetBuffer(i);
+        fn_80063508(buffer);
+        if (!buffer->isInUse) {
+            fn_800616B4(buffer, TRUE);
+            buffer->isInUse = TRUE;
+            error = 0;
+            *outBuffer = buffer;
+            *bufferId = i;
+            i = TRK_NUM_BUFFERS;
+        }
+        fn_80063500(buffer);
+    }
+
+    if (error == DSERR_NoMessageBufferAvailable) {
+        fn_80061B7C(lbl_8045D4A8);
+    }
+    return error;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 

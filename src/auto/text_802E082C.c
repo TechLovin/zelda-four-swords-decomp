@@ -11,3 +11,7 @@ typedef struct UnkStruct_802E082C {
 
 void* fn_802D6A9C(void);
 void fn_802D77BC(void* self, s32 index, s32 flags);
+
+void fn_802E082C(UnkStruct_802E082C* self) {
+    fn_802D77BC(fn_802D6A9C(), self->unk_0x04, 1);
+}

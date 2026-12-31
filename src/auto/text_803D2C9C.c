@@ -61,10 +61,6 @@ static inline u8 getFlags(void) {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].mFlags;
 }
 
-static inline void setFlags(u8 flags) {
-    lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].mFlags = flags;
-}
-
 static inline void setSaveTime(s64 time) {
     lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].mSaveTime = time;
 }

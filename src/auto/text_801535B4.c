@@ -24,6 +24,17 @@ typedef struct {
 } SinCosEntry;
 
 typedef struct {
+    u8 unk_0x0[0xD8];
+    s32 unk_0xD8;
+    s32 unk_0xDC;
+} UnkStruct_801544D0;
+
+typedef struct {
+    u8 unk_0x0[0xB8];
+    s32 unk_0xB8;
+} UnkStruct_80154614;
+
+typedef struct {
     u8 unk_0x0[0x114];
     s32 unk_0x114;
 } UnkStruct_80154510;

@@ -8,3 +8,6 @@ typedef struct UnkStruct_801EE4F0 {
 
 extern const f32 lbl_8046A00C[5];
 
+f32 fn_801EE4F0(UnkStruct_801EE4F0* self) {
+    return lbl_8046A00C[self->unk_0xC0];
+}

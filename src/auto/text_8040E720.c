@@ -65,20 +65,6 @@ static inline u8 isEnableDeleteEmitter(JPABaseEmitter* emitter) {
     return result;
 }
 
-// Deletes the emitter once it is finished and counts the ones that are gone
-static inline void checkEmitter(JPABaseEmitter** emitter, s32& count) {
-    if (*emitter != NULL) {
-        if (isEnableDeleteEmitter(*emitter)) {
-            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-            fn_800EC240(manager, *emitter);
-            *emitter = 0;
-            count++;
-        }
-    } else {
-        count++;
-    }
-}
-
 // Returns how many of the emitters are gone
 static inline s32 updateEmitters(UnkStruct_8040E720* self) {
     s32 count = 0;

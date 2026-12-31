@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x7E];
     /* 0x7E */ u8 unk_0x7E;
@@ -61,6 +67,12 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 void fn_80138A30(void* arg0);
 void fn_8018E89C(void) {
     fn_80138A30(lbl_8053AAF8);
+}
+
+void fn_8018E8C0(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 void fn_8018E8DC(s32 arg0, u8 arg1, s8 arg2) {

@@ -150,6 +150,20 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" u32 fn_8002890C(JASHeap* self) {
+    JASCriticalSection lock(self->mMutex);
+    u32 size;
+
+    if (self->unk_0x40 == 0) {
+        size = 0;
+    } else {
+        size = (u32)self->unk_0x40->mBase + self->unk_0x40->mSize - (u32)self->mBase;
+    }
+    return size;
+}
+#pragma cplusplus reset
+
 void fn_80028974(JASGenericMemPool* self) {
     self->mFreeList = NULL;
     self->mFreeCount = 0;
@@ -171,6 +185,18 @@ JASGenericMemPool* fn_8002898C(JASGenericMemPool* self, s16 flag) {
         }
     }
     return self;
+}
+
+void fn_800289FC(JASGenericMemPool* self, u32 size, s32 count) {
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        JASMemChunk* chunk = fn_80084514(size, lbl_8053A2C0, 0);
+        chunk->mNext = self->mFreeList;
+        self->mFreeList = chunk;
+    }
+    self->mFreeCount += count;
+    self->mTotalCount += count;
 }
 
 void* fn_80028A8C(JASGenericMemPool* self, u32 size) {

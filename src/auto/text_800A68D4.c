@@ -82,7 +82,49 @@ struct J2DTevBlock {
     /* 0x74 */ virtual void unk_0x74();
     /* 0x78 */ virtual void unk_0x78();
     /* 0x7C */ virtual bool insertTexture(u32 index, const ResTIMG* img, JUTPalette* palette);
+    /* 0x80 */ virtual void unk_0x80();
+    /* 0x84 */ virtual void unk_0x84();
+    /* 0x88 */ virtual void unk_0x88();
+    /* 0x8C */ virtual void unk_0x8C();
+    /* 0x90 */ virtual void unk_0x90();
+    /* 0x94 */ virtual void unk_0x94();
+    /* 0x98 */ virtual void unk_0x98();
+    /* 0x9C */ virtual void unk_0x9C();
+    /* 0xA0 */ virtual JUTTexture* getTexture(u32 index);
 };
+
+struct JUTTexture {
+    /* 0x00 */ u8 unk_0x00[0x20];
+    /* 0x20 */ const ResTIMG* mTexInfo;
+};
+
+typedef struct J2DMaterial {
+    /* 0x00 */ u8 unk_0x00[0x70];
+    /* 0x70 */ J2DTevBlock* mTevBlock;
+} J2DMaterial;
+
+typedef struct J2DAnmVtxColorIndexData {
+    /* 0x0 */ u16 mNum;
+    /* 0x4 */ u32 mOffset;
+} J2DAnmVtxColorIndexData;
+
+typedef struct J2DAnmVtxColor {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ J2DAnmVtxColorIndexData* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+} J2DAnmVtxColor;
+
+typedef struct J2DPictureEx {
+    /* 0x000 */ u8 unk_0x000[0x168];
+    /* 0x168 */ J2DMaterial* mMaterial;
+    /* 0x16C */ u8 unk_0x16C[4];
+    /* 0x170 */ u16 mVtxColorIndex[4];
+    /* 0x178 */ u8 unk_0x178[0x24];
+    /* 0x19C */ void* unk_0x19C;
+    /* 0x1A0 */ const J2DAnmVtxColor* mAnmVtxColor;
+    /* 0x1A4 */ u8 mAnmVtxColorFlag;
+} J2DPictureEx;
 
 typedef struct J2DTevBlock8 : public J2DTevBlock {
     /* 0x004 */ u16 mTexNo[8];

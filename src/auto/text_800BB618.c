@@ -321,6 +321,13 @@ void fn_800BF9C4(void) {
 
 }
 
+void fn_800BFAAC(J3DMaterial* self) {
+    if ((self->mDiffFlag & 0xC0000000) == 0) {
+        self->mDiffFlag |= 0x80000000;
+        self->mpMaterialAnm = NULL;
+    }
+}
+
 s32 fn_800BFACC(J3DMaterial* self, u32 maxSize) {
     if (self->mSharedDLObj == NULL) {
         s32 error;

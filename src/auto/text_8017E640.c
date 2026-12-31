@@ -187,6 +187,8 @@ UnkActor_8017E640* fn_8017E640(UnkActor_8017E640* self, s16 flag) {
     return self;
 }
 
+#pragma exceptions on
+#pragma use_lmw_stmw on
 void fn_8017E770(UnkActor_8017E640* self) {
     s32 i;
 
@@ -249,8 +251,10 @@ void fn_8017E770(UnkActor_8017E640* self) {
             break;
         case 10:
             for (i = 0; i < 4; i++) {
-                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[i][0], 1, 2, NULL, NULL, 1, lbl_8053DD38);
-                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, lbl_804A1210[i][1], 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                UnkEffectIds_804A1210* ids = (UnkEffectIds_804A1210*)lbl_804A1210 + i;
+
+                self->unk_0x2BC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x0, 1, 2, NULL, NULL, 1, lbl_8053DD38);
+                self->unk_0x2CC[i] = fn_8013CC50(self->unk_0x04, &self->mPos, ids->unk_0x2, 1, 2, NULL, NULL, 1, lbl_8053DD38);
                 if (i != 0) {
                     if (self->unk_0x2BC[i] != NULL) {
                         self->unk_0x2BC[i]->unk_0xF4 |= 4;
@@ -291,6 +295,7 @@ void fn_8017E770(UnkActor_8017E640* self) {
             break;
     }
 }
+#pragma use_lmw_stmw reset
 #pragma exceptions reset
 
 void fn_8017EAB4(UnkStruct_8017EAB4* self) {

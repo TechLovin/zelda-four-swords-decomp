@@ -233,8 +233,6 @@ s32 fn_800342A0(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
-#pragma cplusplus reset
-
 s32 fn_80034310(void* unused, JASTrack* track, u32* args) {
     u8 port = args[0];
     JASTrack* child = track->mChildren[port >> 4];

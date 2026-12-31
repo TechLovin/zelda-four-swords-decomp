@@ -1,6 +1,8 @@
 /* Functions from 0x8002E90C to 0x8003046C, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma use_lmw_stmw on
+
 /* JSystem's JAudio code, written in C: wave banks and the BNK parser. */
 typedef struct JKRHeap JKRHeap;
 

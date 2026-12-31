@@ -964,6 +964,14 @@ extern u32 __PADSpec;
 extern u32 lbl_80539C88;         // Spec
 extern void (*lbl_80539C8C)(s32 chan, PADStatus* status, u32 data[2]); // MakeStatus
 
+#define PAD_TRIGGER_R 0x0020
+#define PAD_TRIGGER_L 0x0040
+#define PAD_BUTTON_A 0x0100
+#define PAD_BUTTON_B 0x0200
+#define PAD_BUTTON_X 0x0400
+#define PAD_BUTTON_Y 0x0800
+#define PAD_BUTTON_START 0x1000
+
 #define PAD_MOTOR_STOP 0
 #define PAD_MOTOR_STOP_HARD 2
 
@@ -3532,6 +3540,51 @@ void fn_8004F294(u32 mode) {
     lbl_8053A5DC &= ~mask;
     fn_80074920(mask);
     OSRestoreInterrupts(enabled);
+}
+
+BOOL fn_8004F308(BOOL final) {
+    BOOL sync;
+
+    if (lbl_8053A5E8 != NULL) {
+        fn_8004F424(NULL);
+    }
+
+    if (!final) {
+        sync = PADSync();
+        if (!lbl_8053A5EC && sync) {
+            lbl_8053A5EC = fn_8004E4C0(PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT);
+            return FALSE;
+        }
+        return sync;
+    }
+
+    lbl_8053A5EC = FALSE;
+    return TRUE;
+}
+
+void fn_8004F3C4(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+
+    if (lbl_8053A5E8 != NULL) {
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        lbl_8053A5E8();
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+}
+
+PADSamplingCallback fn_8004F424(PADSamplingCallback callback) {
+    PADSamplingCallback prev;
+
+    prev = lbl_8053A5E8;
+    lbl_8053A5E8 = callback;
+    if (callback != NULL) {
+        fn_800742F8(fn_8004F3C4);
+    } else {
+        fn_800743C4(fn_8004F3C4);
+    }
+    return prev;
 }
 
 s32 fn_80050074(void) {

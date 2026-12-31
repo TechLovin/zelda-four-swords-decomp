@@ -22,12 +22,16 @@ typedef struct MemberFuncPtr {
     void* func;
 } MemberFuncPtr;
 
-typedef struct MemberFuncTable {
-    MemberFuncPtr init[3];
-    MemberFuncPtr table[3];
-} MemberFuncTable;
+extern void fn_80416038(void);
+extern void fn_80415028(void);
+extern void fn_80414F78(void);
 
-extern MemberFuncTable lbl_804B1330;
+static MemberFuncPtr lbl_804B1330[3] = {
+    { 0, -1, fn_80416038 },
+    { 0, -1, fn_80415028 },
+    { 0, -1, fn_80414F78 },
+};
+static MemberFuncPtr lbl_804B1354[3] = { 0 };
 
 extern void* __register_global_object(void* object, void* destructor, void* registration);
 extern void fn_80028974(GlobalObject* object);

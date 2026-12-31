@@ -29,3 +29,16 @@ struct UnkPlayer {
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" BOOL fn_802684A4(UnkPlayer* player, const Vec3f* pos, s32 layer) {
+    s32 i;
+
+    for (i = 0; i < 80; i++) {
+        if (player->unk_0xDB0[i] >= 0 && layer == player->unk_0x1030[i] && player->unk_0x5FC[i].isInside(*pos)) {
+            player->unk_0xEF0[i] = player->unk_0xDB0[i];
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

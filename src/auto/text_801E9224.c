@@ -27,13 +27,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern f32 lbl_80539D44[];     // __float_epsilon
-extern const f32 lbl_8053F5FC; // 0.0f
-extern const f32 lbl_8053F600; // 1.0f
-extern const f32 lbl_8053F604; // 1.0f / 16.0f
 extern const f32 lbl_8053F60C; // 0.5f
-extern const f32 lbl_8053F610; // 3.0f
-extern const f32 lbl_8053F640; // 16.0f
-extern const f32 lbl_8053F644; // 32.0f
 
 f32 fn_801CD6D8(f32 p0, f32 p1, f32 p2, f32 p3, f32 t); // Catmull-Rom spline
 

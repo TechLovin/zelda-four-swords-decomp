@@ -40,6 +40,8 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
+    TBox2() {}
+
     bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
 
     void set(f32 newX0, f32 newY0, f32 newX1, f32 newY1) {
@@ -135,11 +137,11 @@ static inline u8 checkList(int layer, const Vec3f* pos, s32 id) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 fn_802957CC(UnkActor* self, u8 direction) {
+extern "C" u8 fn_802957CC(UnkActor* __restrict self, u8 direction) {
     u8 canMove = TRUE;
     Vec3f oldPos(self->mPos);
 
-    self->mVelocity.set(lbl_8046C268[direction].x, lbl_8046C268[direction].y, lbl_8046C268[direction].z);
+    self->mVelocity.set(lbl_8046C268[direction]);
     self->mPos.add(self->mVelocity);
     self->mBox.set(lbl_80540668, lbl_80540668, lbl_8054066C, lbl_8054066C);
 
@@ -148,6 +150,8 @@ extern "C" u8 fn_802957CC(UnkActor* self, u8 direction) {
 
     Vec3f pos(self->mPos);
     pos.z = lbl_80540674;
+    if (!layerBox.isInside(pos)) {
+    }
 
     if (direction == 0 || direction == 1) {
         if (direction == 0) {

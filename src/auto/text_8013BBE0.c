@@ -116,11 +116,11 @@ static inline bool isRemapped(void) {
     return isRemapMode(lbl_8053AAF8);
 }
 
-static inline bool isModeBOrPlayersReady(void) {
-    bool ready = true;
+static inline u8 isModeBOrPlayersReady(void) {
+    u8 ready = TRUE;
 
     if (lbl_8053AAF8->unk_0x4C != UNK_MODE_B && !fn_80239D38()) {
-        ready = false;
+        ready = FALSE;
     }
     return ready;
 }

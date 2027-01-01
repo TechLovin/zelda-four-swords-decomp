@@ -152,4 +152,3 @@ void fn_8010645C(UnkActor_8010645C* self) {
             break;
     }
 }
-#pragma cplusplus reset

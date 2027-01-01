@@ -84,3 +84,85 @@ s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 void fn_80458F9C(void* self, u32 fadeCount);
+
+/* spawn parameters of a 'WRTC' actor: group, index in the group, id of the parent */
+static inline u32 makeChildParams(u32 group, s32 index, u32 parentId) {
+    u32 params = (index << 16) + (group << 24);
+    params = (parentId & 0xFFFF) + params;
+    return params;
+}
+
+void fn_800FCF80(UnkActor_800FCF80* self) {
+    s32 i;
+    s32 j;
+    u32 id;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    self->unk_0x23C.x = self->mPos.x;
+    self->unk_0x23C.y = self->mPos.y;
+    self->unk_0x23C.z = self->mPos.z;
+    self->unk_0x248.x = self->mPos.x;
+    self->unk_0x248.y = self->mPos.y;
+    self->unk_0x248.z = self->mPos.z;
+    self->unk_0x258 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 500;
+    self->unk_0x254 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x255 = 0;
+    self->unk_0x256 = 0;
+    self->unk_0x2AD = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x262 = 0;
+    self->unk_0x270 = lbl_8053BFCC;
+    self->unk_0x274 = lbl_8053BFAC;
+    self->mScale = lbl_8053BFCC;
+    self->unk_0x260 = 0;
+    self->unk_0x25C = lbl_8053BFAC;
+    self->mFlags = 0;
+    self->unk_0x257 = 0;
+    self->unk_0x284 = 0;
+    self->unk_0x286 = 0;
+    self->unk_0x098 = 2;
+    fn_802D7440(fn_802D6A9C(), 0);
+    self->unk_0x196 = 1;
+    if (self->unk_0x090 == 1) {
+        self->mFlags |= 8;
+    }
+    if (self->mFlags & 8) {
+        self->unk_0x108 = 240;
+    } else {
+        self->unk_0x108 = 480;
+    }
+    self->unk_0x0BC = 3;
+    x = lbl_8053C054 * self->mScale;
+    y = lbl_8053C058 * self->mScale;
+    z = lbl_8053C05C * self->mScale;
+    self->unk_0x060.x = x;
+    self->unk_0x060.y = y;
+    self->unk_0x060.z = z;
+    self->unk_0x060.w = lbl_8053BFAC;
+    self->unk_0x080.x = x;
+    self->unk_0x080.y = y;
+    self->unk_0x080.z = z;
+    self->unk_0x080.w = lbl_8053BFAC;
+    self->mAnim = 0;
+    fn_801F0E34(self, 0x40026, 0);
+    self->mPrevAnim = 9;
+    fn_800FA6B0(self);
+    fn_80458F9C(lbl_8053AF80, 60);
+    id = self->mId;
+    for (i = 0; i < 24; i++) {
+        fn_801F9484(fn_801F856C(), 'WRTC', self->mLayer, &self->mPos,
+                    (id & 0xFFFF) + ((i << 16) + 0x1000000u), -1, -1);
+        self->mChildCount++;
+    }
+    if (self->mFlags & 8) {
+        for (j = 0; j < 2; j++) {
+            self->unk_0x288[j] = fn_801F9484(fn_801F856C(), 'WRTC', self->mLayer, &self->mPos,
+                                             (id & 0xFFFF) + ((j << 16) + 0x2000000u), -1, -1);
+        }
+    }
+}

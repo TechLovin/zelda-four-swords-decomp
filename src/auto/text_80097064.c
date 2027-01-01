@@ -971,6 +971,7 @@ public:
 class J2DColorBlock {
 public:
     JUTColor* getMatColor(u32 index) { return &mMatColor[index]; }
+    u32 getMatSrc(u32 index) const { return mColorChan[index] & 1; }
 
     void setCullMode(u8 cullMode) { mCullMode = cullMode; }
 

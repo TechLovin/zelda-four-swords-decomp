@@ -105,7 +105,7 @@ static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f3
                 x3 = self->unk_0x2B0[segment + 2].x;
                 y3 = self->unk_0x2B0[segment + 2].y;
             }
-            t = lbl_8053F604 * step;
+            t = 0.0625f * step;
             *y = fn_801CD6D8(y0, y1, y2, y3, t);
             *x = fn_801CD6D8(x0, x1, x2, x3, t);
             break;

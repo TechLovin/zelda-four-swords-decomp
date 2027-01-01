@@ -70,3 +70,56 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802E484C(UnkClass_802E484C* self) {
+    self->unk_0x234 = (self->mParams >> 26) & 1;
+    self->unk_0x238 = (self->mParams >> 25) & 1;
+    self->unk_0x23C = (self->mParams >> 24) & 1;
+    self->unk_0x240 = (self->mParams >> 23) & 1;
+    self->unk_0x248 = (self->mParams >> 22) & 1;
+    self->unk_0x24C = (self->mParams >> 21) & 1;
+    self->unk_0x250 = (self->mParams >> 20) & 1;
+    self->unk_0x254 = (self->mParams >> 19) & 1;
+    self->unk_0x25C = (self->mParams >> 18) & 1;
+    self->unk_0x260 = (self->mParams >> 17) & 1;
+    self->unk_0x264 = (self->mParams >> 16) & 1;
+    self->unk_0x268 = (self->mParams >> 15) & 1;
+    self->unk_0x270 = (self->mParams >> 14) & 1;
+    self->unk_0x278 = (self->mParams >> 13) & 1;
+    self->unk_0x27C = (self->mParams >> 12) & 1;
+    self->unk_0x280 = (self->mParams >> 11) & 1;
+
+    self->unk_0x284 = fn_8016A3AC()->unk_0x1F2;
+    if (self->unk_0x240 != 0) {
+        self->unk_0x244 = 0xFF;
+    }
+    fn_8016A3AC()->unk_0x1F2 = self->unk_0x284;
+
+    self->unk_0x285 = fn_8016A3AC()->unk_0x1F3;
+    if (self->unk_0x254 != 0) {
+        self->unk_0x258 = 0xFF;
+    }
+    fn_8016A3AC()->unk_0x1F3 = self->unk_0x285;
+
+    self->unk_0x286 = fn_8016A3AC()->unk_0x1F4;
+    if (self->unk_0x268 != 0) {
+        self->unk_0x26C = 0xFF;
+    }
+    fn_8016A3AC()->unk_0x1F4 = self->unk_0x286;
+
+    self->unk_0x287 = fn_8016A3AC()->unk_0x1F5;
+    if (self->unk_0x270 != 0) {
+        self->unk_0x274 = 0xFF;
+    }
+    fn_8016A3AC()->unk_0x1F5 = self->unk_0x287;
+
+    self->unk_0x288 = fn_8016A3AC()->unk_0x1EF;
+    if (self->unk_0x280 != 0) {
+        self->unk_0x288 = 0xFF;
+    }
+    fn_8016A3AC()->unk_0x1EF = self->unk_0x288;
+
+    self->unk_0x230 = new UnkClass_804578F4(0, 0, 8);
+    self->unk_vfunc_0x14();
+}
+#pragma cplusplus reset

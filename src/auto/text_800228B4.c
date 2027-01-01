@@ -458,7 +458,11 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
 
 /* JAISeMgr::newSe_ */
 static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) {
-    JAISeCategoryMgr* categoryMgr = &self->mCategories[category < 0 ? 0 : category];
+    s32 index = category;
+    if (category < 0) {
+        index = 0;
+    }
+    JAISeCategoryMgr* categoryMgr = &self->mCategories[index];
     if (!JAISeCategoryMgr_isAcceptable(categoryMgr, priority)) {
         return 0;
     }

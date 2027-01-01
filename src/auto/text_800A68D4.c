@@ -1969,6 +1969,10 @@ void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm);
 s32 fn_800B78FC(void* arg0);
 void fn_800B7960(void);
 
+void* fn_800A68D4(J2DDataManage* self, const char* name);             /* J2DDataManage::get */
+const void* fn_800A6A00(const J2DResReference* self, u16 index);      /* J2DResReference::getResReference */
+const char* fn_800A6A34(const J2DResReference* self, u16 index);      /* J2DResReference::getName */
+
 /* J2DAnm classes */
 void fn_800B9380(const J2DAnmTexPattern* self, u16 idx, u16* texNo);
 const ResTIMG* fn_800B9434(const J2DAnmTexPattern* self, u16 idx);

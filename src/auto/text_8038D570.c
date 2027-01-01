@@ -19,6 +19,7 @@ typedef struct UnkStruct_80391A1C {
 
 struct UnkStruct_8053AD78 {
     void setTextVisible(s32 visible) { unk_0xE4 = visible; }
+    s32 isTextPlayer(s32 player) const { return unk_0xE5 & (1 << player); }
 
     /* 0x000 */ u8 unk_0x000[0x44];
     /* 0x044 */ u32 unk_0x44; // time in frames

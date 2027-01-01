@@ -1073,7 +1073,7 @@ typedef struct CARDControl {
     /* 0x018 */ u8 unk_0x18[0xC];
     /* 0x024 */ s32 mountStep;
     /* 0x028 */ s32 formatStep;
-    /* 0x02C */ u8 unk_0x2C[0x4];
+    /* 0x02C */ u32 scramble;
     /* 0x030 */ u8 task[0x50]; // DSPTaskInfo
     /* 0x080 */ void* workArea;
     /* 0x084 */ struct CARDDir* currentDir;
@@ -4828,6 +4828,51 @@ OSSram* __OSLockSram(void) {
 OSSramEx* __OSLockSramEx(void) {
     return LockSram(sizeof(OSSram));
 }
+
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+BOOL fn_80044800(BOOL commit, u32 offset) {
+    u16* p;
+
+    if (commit) {
+        if (offset == 0) {
+            OSSram* sram = (OSSram*)Scb_804B4DC0.sram;
+
+            if ((sram->flags & 3) > 2) {
+                sram->flags &= ~3;
+            }
+
+            sram->checkSum = sram->checkSumInv = 0;
+            for (p = (u16*)&sram->counterBias; p < (u16*)(Scb_804B4DC0.sram + sizeof(OSSram)); p++) {
+                sram->checkSum += *p;
+                sram->checkSumInv += ~*p;
+            }
+        }
+
+        if (offset < Scb_804B4DC0.offset) {
+            Scb_804B4DC0.offset = offset;
+        }
+
+        if (Scb_804B4DC0.offset <= sizeof(OSSram)) {
+            OSSramEx* sram = (OSSramEx*)(Scb_804B4DC0.sram + sizeof(OSSram));
+
+            if ((sram->gbs & 0x7C00) == 0x5000 || (sram->gbs & 0xC0) == 0xC0) {
+                sram->gbs = 0;
+            }
+        }
+
+        Scb_804B4DC0.sync = fn_800444F4(Scb_804B4DC0.sram + Scb_804B4DC0.offset, Scb_804B4DC0.offset, 0x40 - Scb_804B4DC0.offset);
+        if (Scb_804B4DC0.sync) {
+            Scb_804B4DC0.offset = 0x40;
+        }
+    }
+
+    Scb_804B4DC0.locked = FALSE;
+    OSRestoreInterrupts(Scb_804B4DC0.enabled);
+    return Scb_804B4DC0.sync;
+}
+#pragma use_lmw_stmw reset
+#pragma auto_inline reset
 
 BOOL __OSUnlockSram(BOOL commit) {
     return fn_80044800(commit, 0);

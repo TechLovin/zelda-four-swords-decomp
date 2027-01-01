@@ -134,7 +134,7 @@ typedef struct J2DIndTevStageInfo {
     /* 0x9 */ u8 field_0x9[3];
 } J2DIndTevStageInfo; // size 0xC
 
-extern "C" const J2DIndTevStageInfo lbl_80463264; /* j2dDefaultIndTevStageInfo */
+extern "C" J2DIndTevStageInfo lbl_80463264; /* j2dDefaultIndTevStageInfo */
 
 typedef struct J2DIndTevStage {
     /* 0x0 */ u32 mFlags;

@@ -111,3 +111,133 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8014CFBC(UnkActor* self) {
+    self->unk_0x060[0] = lbl_8053D16C;
+    self->unk_0x060[1] = lbl_8053D16C;
+    self->unk_0x060[2] = lbl_8053D170;
+    self->unk_0x060[3] = lbl_8053D170;
+    self->unk_0x080[0] = lbl_8053D16C;
+    self->unk_0x080[1] = lbl_8053D16C;
+    self->unk_0x080[2] = lbl_8053D170;
+    self->unk_0x080[3] = lbl_8053D170;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x108 = 2;
+    self->unk_0x26C = 0;
+    self->unk_0x280 = 0;
+    self->unk_0x27C = lbl_8053D130;
+    self->unk_0x290 = 0;
+    self->unk_0x294 = 0;
+    self->unk_0x298 = 0;
+    self->mScale = lbl_8053D130;
+    self->unk_0x268 = -1;
+    self->unk_0x0B0 = 0x53308;
+    self->unk_0x270 = (self->mParams >> 8) & 1;
+    self->mParams &= 0xFF;
+    self->unk_0x094 = 0;
+    self->unk_0x260 = -1;
+    self->unk_0x278 = lbl_8053D128;
+
+    switch (self->mParams) {
+    case 10:
+        self->unk_0x248 = 20;
+        // fallthrough
+    case 0:
+    case 8: {
+        self->unk_0x238 = 300;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        s32 layer = self->mLayer;
+        if (fn_802D6A9C()->getUnk131DF(layer)) {
+            self->mPos.y -= self->mPos.z;
+            self->mPos.z = lbl_8053D128;
+            self->mVelocity.z = lbl_8053D128;
+        }
+        if (self->mParams == 8) {
+            self->unk_0x060[0] = lbl_8053D19C;
+            self->unk_0x060[1] = lbl_8053D19C;
+            self->unk_0x060[2] = lbl_8053D1A0;
+            self->unk_0x060[3] = lbl_8053D1A0;
+            self->mScale = lbl_8053D174;
+        }
+        if (self->unk_0x294 == 0) {
+            self->unk_0x294 = fn_8013CC50(self->mLayer, &self->mPos, 0x66, 0, 0, 0, 0, 0, self->mScale);
+        }
+        if (self->unk_0x298 == 0) {
+            self->unk_0x298 = fn_8013CC50(self->mLayer, &self->mPos, 0x67, 0, 0, 0, 0, 0, self->mScale);
+        }
+        break;
+    }
+    case 5:
+    case 6:
+    default:
+        self->unk_0x240 = 50;
+        // fallthrough
+    case 3:
+    case 9:
+        self->unk_0x240 = 50;
+        if (self->mParams == 9) {
+            self->unk_0x060[0] = lbl_8053D19C;
+            self->unk_0x060[1] = lbl_8053D19C;
+            self->unk_0x060[2] = lbl_8053D1A0;
+            self->unk_0x060[3] = lbl_8053D1A0;
+            self->mScale = lbl_8053D174;
+        }
+        self->unk_0x0B0 = 0x73308;
+        self->mState = 0;
+        break;
+    case 1:
+        self->unk_0x060[0] = lbl_8053D128;
+        self->unk_0x060[1] = lbl_8053D128;
+        self->unk_0x060[2] = lbl_8053D128;
+        self->unk_0x060[3] = lbl_8053D128;
+        self->mScale = lbl_8053D128;
+        self->unk_0x0B0 = 0;
+        self->mState = 9;
+        break;
+    case 2:
+        self->mScale = lbl_8053D128;
+        // fallthrough
+    case 4:
+        if (lbl_8053AAF8->unk_0x7F == 0) {
+            self->unk_0x11F = 1;
+        }
+        self->unk_0x060[0] = lbl_8053D138;
+        self->unk_0x060[1] = lbl_8053D138;
+        self->unk_0x060[2] = lbl_8053D144;
+        self->unk_0x060[3] = lbl_8053D144;
+        self->unk_0x0B0 = 0x53303;
+        self->mState = 10;
+        break;
+    case 12:
+        self->unkVirtual_0x54();
+        break;
+    case 7:
+    case 11:
+    case 13:
+        self->unk_0x24C = 2;
+        self->mScale = lbl_8053D130;
+        if ((s32)self->mParams == 13) {
+            self->mScale = lbl_8053D174;
+            self->unk_0x27C = lbl_8053D174;
+        }
+        fn_801F0E34(self, 0x30001, 0);
+        self->unk_0x234 = lbl_8049F760[self->unk_0x24C];
+        self->mState = 4;
+        break;
+    }
+}
+#pragma cplusplus reset

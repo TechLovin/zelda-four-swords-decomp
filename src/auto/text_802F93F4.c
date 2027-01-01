@@ -108,7 +108,7 @@ static inline u16 makeColor(u8 r, u8 g, u8 b) {
     return (r << 10) | 0x8000 | (g << 5) | b;
 }
 
-/* rotate: red, green and blue become green, blue and red */
+/* rotate: the new red, green and blue are the old blue, red and green */
 static inline u16 tintColor(u16 color, f32 scale, f32 offset, u8 rotate) {
     if (color & 0x8000) {
         u8 r = tintComponent((color >> 10) & 0x1F, scale, offset);

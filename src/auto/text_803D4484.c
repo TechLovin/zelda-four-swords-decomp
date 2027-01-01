@@ -76,3 +76,64 @@ u8 fn_80402940(UnkPane* self, s16 duration, u8 easing, f32 start, f32 end);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803D4484(UnkClass_803D5090* self) {
+    s16 fadeDelay = lbl_8050DB0C.unk_0xE4;
+    s16 fadeDuration = lbl_8050DB0C.unk_0xE6;
+    s16 moveDelay = lbl_8050DB0C.unk_0xE8;
+    s16 moveDuration = lbl_8050DB0C.unk_0xEA;
+    s16 interval = lbl_8050DB0C.unk_0xEC;
+    u8 finished[3]; // the two panes at 0x1C, the text
+
+    finished[0] = finished[1] = finished[2] = FALSE;
+    self->mMessageTimer++;
+
+    if (self->unk_0x216F == 1) {
+        for (s32 i = 0; i < 2; i++) {
+            if (self->mMessageTimer > moveDelay + i * interval) {
+                finished[i] = fn_80402940(self->unk_0x1C[i], moveDuration, 0, lbl_805434D4, lbl_805434C0);
+            }
+        }
+        if (finished[0] && finished[1]) {
+            self->unk_0x216F = 3;
+            self->unk_0x80 = 30;
+            self->unk_0x28->mPane->mVisible = TRUE;
+        }
+    } else if (self->unk_0x216F == 2) {
+        for (s32 i = 0; i < 2; i++) {
+            if (self->mMessageTimer > moveDelay + i * interval) {
+                finished[i] = fn_80402940(self->unk_0x1C[i], moveDuration, 0, lbl_805434C0, lbl_805434D4);
+            }
+        }
+        if (self->mMessageTimer > moveDelay + 1) {
+            self->unk_0x28->mPane->mVisible = FALSE;
+        }
+        if (finished[0] && finished[1]) {
+            self->unk_0x216F = 0;
+        }
+    } else {
+        finished[0] = finished[1] = TRUE;
+    }
+
+    if (self->mMessageTimer > fadeDelay) {
+        f32 ratio = (f32)(self->mMessageTimer - fadeDelay) / (f32)fadeDuration;
+
+        self->unk_0x0C->setAlpha(lbl_805434D8 * (lbl_805434CC - ratio));
+        self->unk_0x10->setAlpha(lbl_805434D8 * ratio);
+        if (self->mMessageTimer >= fadeDuration + fadeDelay) {
+            finished[2] = TRUE;
+        }
+    }
+
+    if (finished[0] && finished[1] && finished[2]) {
+        if (self->mNextMessageId == 0x80) {
+            fn_80458880(lbl_8053AF80, 0x5B, -1);
+        }
+        fn_8006D9C0(fn_8009F0D0(self->unk_0x0C), self->mMessage);
+        self->unk_0x0C->setAlpha(255);
+        self->unk_0x10->setAlpha(0);
+        self->mState = self->mNextState;
+    }
+}
+#pragma cplusplus reset

@@ -255,7 +255,9 @@ typedef struct JPAExtraShape {
 typedef struct JPAChildShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags; // shape type in the low 4 bits, 0x400: base plane, 0x100000: clipping
-    /* 0x0C */ u8 unk_0xC[0x28];
+    /* 0x0C */ u8 unk_0xC[0x10];
+    /* 0x1C */ f32 mGravity;
+    /* 0x20 */ u8 unk_0x20[0x14];
     /* 0x34 */ GXColor mPrmClr;
     /* 0x38 */ GXColor mEnvClr;
     /* 0x3C */ f32 mTiming; // part of the parent's life after which it creates children

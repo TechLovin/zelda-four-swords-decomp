@@ -25,7 +25,6 @@ typedef struct UnkActor {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80534C00[];         /* atan table */
-extern const f32 lbl_8053EEE0;     /* 1.0f / 32768.0f */
 extern const f32 lbl_8053EEFC;     /* 32768.0f / 3.1415927f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */

@@ -118,11 +118,11 @@ static inline f32 square(f32 x) {
 static inline f32 fastSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053C964) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (lbl_8053C974 * guess * (lbl_8053C978 - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 static inline f32 getDistanceXY(const Vec3f* a, const Vec3f* b) {

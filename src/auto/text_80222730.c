@@ -115,8 +115,8 @@ extern "C" void fn_80222730(UnkActor* self) {
 
     distance = 64.0f + (32.0f + box.getHeight());
     y = box.top - 32.0f;
-    count = (s32)(width / 16.0f) + 1;
     x = self->mPos.x - 0.5f * width;
+    count = (s32)(0.0625f * width) + 1;
     for (i = 0; i < count; i++) {
         Vec3f pos(x + getRandomRangeF(7.0f), y + getRandomRangeF(15.0f), 0.0f);
         s32 id = fn_801F9484(fn_801F856C(), 'OKTM', self->mLayer, &pos, 5, -1, -1);

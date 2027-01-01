@@ -82,15 +82,29 @@ static inline void Vec2f_Normalize(Vec2f* v) {
     }
 }
 
-/* pushes the entry of the actor with this id */
-static inline void pushEntry(UnkActor* self, s32 id, const Vec2f* direction, u8 arg3) {
+static inline s32 getId(const UnkActor* actor) {
+    return actor->unk_0x198;
+}
+
+static inline f32 fastInvSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_8053F578) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return lbl_8053F584 * guess * (lbl_8053F588 - x * (guess * guess));
+}
+
+void fn_801E5BA8(void* actor, UnkActor* other, const Vec2f* direction, u8 arg3) {
     s32 i;
+    UnkActor* self = actor;
+    s32 id = other->unk_0x198;
+    Vec2f velocity;
 
     for (i = 0; i < 16; i++) {
         if (self->unk_0x308[i].unk_0x04 && self->unk_0x308[i].unk_0x00 == id) {
             if (!arg3) {
-                Vec2f velocity;
-
                 velocity.x = direction->x;
                 velocity.y = direction->y;
                 Vec2f_Normalize(&velocity);
@@ -101,89 +115,22 @@ static inline void pushEntry(UnkActor* self, s32 id, const Vec2f* direction, u8 
                 self->unk_0x308[i].unk_0x10 = lbl_8053F590;
                 self->unk_0x308[i].unk_0x05 = TRUE;
             } else {
-                f32 x;
-                f32 y;
                 s32 player = fn_801D05F8(self, &self->mPos, lbl_8053F594);
 
                 if (player >= 0 && !self->unk_0x2A8[player].unk_0x00) {
                     s32 angle = fn_801D0280(self, player);
 
-                    x = lbl_8052EBC0[(u16)angle >> 5].sin;
-                    y = lbl_8052EBC0[(u16)angle >> 5].cos;
+                    velocity.x = lbl_8052EBC0[(u16)angle >> 5].sin;
+                    velocity.y = lbl_8052EBC0[(u16)angle >> 5].cos;
                 } else {
-                    f32 length;
-
-                    x = direction->x;
-                    y = direction->y;
-                    length = lengthSquared(x, y);
-                    if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
-                        length = invSqrt(length);
-                        x *= length;
-                        y *= length;
-                    }
+                    velocity.x = direction->x;
+                    velocity.y = direction->y;
+                    Vec2f_Normalize(&velocity);
                 }
-                x *= lbl_8053F598;
-                y *= lbl_8053F598;
-                self->unk_0x308[i].mVelocity.x = x;
-                self->unk_0x308[i].mVelocity.y = y;
-                self->unk_0x308[i].unk_0x10 = lbl_8053F588;
-                self->unk_0x308[i].unk_0x05 = TRUE;
-            }
-            return;
-        }
-    }
-}
-
-void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg3) {
-    s32 i;
-
-    for (i = 0; i < 16; i++) {
-        s32 id = other->unk_0x198;
-
-        if (self->unk_0x308[i].unk_0x04 && self->unk_0x308[i].unk_0x00 == id) {
-            if (!arg3) {
-                f32 length;
-                f32 y = direction->y;
-                f32 x = direction->x;
-
-                length = lengthSquared(x, y);
-                if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
-                    length = invSqrt(length);
-                    x *= length;
-                    y *= length;
-                }
-                x *= lbl_8053F58C;
-                y *= lbl_8053F58C;
-                self->unk_0x308[i].mVelocity.x = x;
-                self->unk_0x308[i].mVelocity.y = y;
-                self->unk_0x308[i].unk_0x10 = lbl_8053F590;
-                self->unk_0x308[i].unk_0x05 = TRUE;
-            } else {
-                f32 x;
-                f32 y;
-                s32 player = fn_801D05F8(self, &self->mPos, lbl_8053F594);
-
-                if (player >= 0 && !self->unk_0x2A8[player].unk_0x00) {
-                    s32 angle = fn_801D0280(self, player);
-
-                    x = lbl_8052EBC0[(u16)angle >> 5].sin;
-                    y = lbl_8052EBC0[(u16)angle >> 5].cos;
-                } else {
-                    f32 length;
-
-                    x = direction->x;
-                    y = direction->y;
-                    length = lengthSquared(x, y);
-                    if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
-                        length = invSqrt(length);
-                        x *= length;
-                        y *= length;
-                    }
-                }
-                x *= lbl_8053F598;
-                y *= lbl_8053F598;
-                self->unk_0x308[i].mVelocity.x = x;
-                self->unk_0x308[i].mVelocity.y = y;
+                velocity.x *= lbl_8053F598;
+                velocity.y *= lbl_8053F598;
+                self->unk_0x308[i].mVelocity.x = velocity.x;
+                self->unk_0x308[i].mVelocity.y = velocity.y;
                 self->unk_0x308[i].unk_0x10 = lbl_8053F588;
                 self->unk_0x308[i].unk_0x05 = TRUE;
             }

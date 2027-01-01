@@ -52,13 +52,6 @@ static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
 }
 
 struct UnkBox {
-    void move(f32 x, f32 y) {
-        left += x;
-        right += x;
-        top += y;
-        bottom += y;
-    }
-
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -122,5 +115,101 @@ s32 fn_80239470(UnkBox* box, s32 layer, s32 id); // player in the box, -1 if non
 void fn_80239914(UnkBox* box, s32 layer, s32 id);
 void fn_8023DFF4(s32 player, const Vec3f& offset);
 Vec3f* fn_8023E724(s32 player); // the player's position
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8028A460(UnkActor* self) {
+    UnkBox box;
+    box.left = self->mBox.left;
+    box.top = self->mBox.top;
+    box.right = self->mBox.right;
+    box.bottom = self->mBox.bottom;
+    box.left += self->mPos.x;
+    box.top += self->mPos.y;
+    box.right += self->mPos.x;
+    box.bottom += self->mPos.y;
+    self->mVelocity.set(lbl_80540494, lbl_80540494, lbl_80540494);
+
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+    if (self->mPlayer >= 0) {
+        if (self->mTimer == 0) {
+            if (fn_80230224(self->mPlayer, 0)) {
+                self->mPlayer = -1;
+            }
+        } else {
+            Vec3f pos(self->unk_0x230);
+            pos.y += lbl_80540498;
+            if (self->mTimer >= 0x70) {
+                fn_80230498(self->mPlayer, &pos, 0x2E2, 0xFF, -0x80, -0x80, 1);
+            } else if (self->mTimer >= 0x68) {
+                fn_80230498(self->mPlayer, &pos, 0x2E3, 0xFF, -0x80, -0x80, 1);
+            } else {
+                fn_80230498(self->mPlayer, &pos, 0x2E4, 0xFF, -0x80, -0x80, 1);
+            }
+        }
+    }
+
+    s32 player = fn_80239470(&box, self->mLayer, self->mId);
+    if (player >= 0) {
+        fn_80239914(&box, self->mLayer, self->mId);
+        f32 dx = self->mPos.x - fn_8023E724(player)->x;
+        if (__fabsf(dx) >= lbl_8054049C) {
+            fn_8023DFF4(player, Vec3f(dx, lbl_80540494, lbl_80540494));
+        }
+        if (self->unk_0x240) {
+            self->mHeight = lbl_80540498;
+            self->mPos.y = self->mHomePos.y + self->mHeight;
+        } else if (self->mHeight >= 4.0f) {
+            self->mHeight += 0.1f;
+            if (self->mHeight >= 8.0f) {
+                self->mHeight = 8.0f;
+                self->unk_0x240 = TRUE;
+                fn_801F0E34(self, 0x3004B, 0);
+                self->unkVirtual_0x30(0xFF, 1);
+                self->mPos.y = self->mHomePos.y + self->mHeight;
+                self->mVelocity.set(0.0f, 4.0f, 0.0f);
+                if (fn_802300EC(player)) {
+                    fn_80230AD4(player);
+                    self->mTimer = 30;
+                    self->mPlayer = player;
+                }
+            } else {
+                self->mPos.y = 4.0f + self->mHomePos.y;
+            }
+        } else {
+            if (self->mHeight <= lbl_80540494) {
+                self->unk_0x230 = self->mPos;
+                self->unk_0x230.y += lbl_805404A8;
+                Vec3f playerPos(*fn_8023E724(player));
+                fn_8023DFF4(player, self->unk_0x230 - playerPos);
+            }
+            self->mHeight += lbl_805404AC;
+            self->mVelocity.set(lbl_80540494, lbl_805404AC, lbl_80540494);
+            self->mPos.y = self->mHomePos.y + self->mHeight;
+        }
+    } else if (self->unk_0x240) {
+        self->mHeight = lbl_80540498;
+        self->mPos.y = self->mHomePos.y + self->mHeight;
+    } else {
+        self->mHeight -= lbl_805404AC;
+        if (self->mHeight < lbl_80540494) {
+            self->mHeight = lbl_80540494;
+        }
+        self->mVelocity.set(lbl_80540494, lbl_805404B0, lbl_80540494);
+        self->mPos.y = self->mHomePos.y + self->mHeight;
+    }
+
+    if (self->mHeight < lbl_80540490) {
+        self->mFrame = 0;
+    } else if (self->mHeight < lbl_805404B4) {
+        self->mFrame = 1;
+    } else if (self->mHeight < lbl_80540498) {
+        self->mFrame = 2;
+    } else {
+        self->mFrame = 4;
+    }
 }
 #pragma cplusplus reset

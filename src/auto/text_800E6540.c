@@ -1228,6 +1228,14 @@ static inline void TVec3f_normalize(TVec3f* self) {
 }
 
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
+void fn_800F2EEC(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_c
+void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calcField
+
+/* TVec3f_scale in place, with x and y as a pair */
+static inline void TVec3f_scaleSelf(TVec3f* self, f32 scale) {
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x * scale;
+    self->z *= scale;
+}
 
 extern void* fn_80086EDC(GlobalObject* object, s16 flag);
 void* fn_800E6540(GlobalObject* object, s16 flag) {

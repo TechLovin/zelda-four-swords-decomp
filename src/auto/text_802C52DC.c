@@ -150,6 +150,7 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
 
 void fn_802C52DC(UnkKeyActor* self) {
     u32 flag;
+    u32 params;
     s32 row;
     s32 column;
 
@@ -217,18 +218,17 @@ void fn_802C52DC(UnkKeyActor* self) {
         case 6: {
             Vec2f key;
             Vec2f pos;
-            u32 id;
             u32 params;
-            u32 baseParams;
+            u32 id;
 
             self->unk_0x240 = 4;
             self->unk_0x2B1 = 1;
-            baseParams = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29) | ((self->unk_0x280 & 0x1F) << 24) |
-                         (self->mLayer & 0xFF);
+            params = getBaseParams(self);
             if (!fn_802DCD0C(fn_802D6A9C())) {
-                row = fn_802D6A9C()->unk_0x18;
-                column = fn_802D6A9C()->unk_0x14;
-                params = baseParams | (((column & 0xFF) << 16) | ((row & 0xFF) << 8));
+                s32 roomRow = fn_802D6A9C()->unk_0x18;
+                s32 roomColumn = fn_802D6A9C()->unk_0x14;
+
+                params |= ((roomColumn & 0xFF) << 16) | ((roomRow & 0xFF) << 8);
             } else {
                 params = self->unk_0x2AA << 8;
             }

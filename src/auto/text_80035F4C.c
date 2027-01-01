@@ -43,14 +43,14 @@ typedef struct MoveParam {
     /* 0x8 */ u32 mTime;
 } MoveParam; /* size: 0xC */
 
-/* JSystem's JASOscillator::Point */
+#pragma cplusplus on
+/* JSystem's JASOscillator::Point; a C++ struct, it's copied member by member */
 typedef struct JASOscillatorPoint {
     /* 0x0 */ s16 mMode;
     /* 0x2 */ s16 mTime;
     /* 0x4 */ s16 mValue;
 } JASOscillatorPoint; /* size: 0x6 */
 
-#pragma cplusplus on
 /* JSystem's JASOscillator::Data; a C++ struct, it's copied member by member */
 struct JASOscillatorData {
     /* 0x00 */ u32 mTarget;

@@ -75,9 +75,12 @@ static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
 
 /* sets the 3x3 part to a rotation around x, y, then z, scaled */
 static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale) {
+    f32 xx, xy, xz;
+    f32 yx, yy, yz;
+    f32 zx, zy, zz;
     f32 cosXcosZ, cosXsinZ, sinXsinY;
-    f32 cosX, cosY, cosZ;
     f32 sinX, sinY, sinZ;
+    f32 cosX, cosY, cosZ;
 
     sinX = sinf(x);
     sinY = sinf(y);
@@ -89,15 +92,25 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale)
     cosXsinZ = cosX * sinZ;
     cosXcosZ = cosX * cosZ;
 
-    mtx[0][0] = scale * (cosY * cosZ);
-    mtx[1][0] = scale * (cosY * sinZ);
-    mtx[2][0] = scale * -sinY;
-    mtx[0][1] = scale * (sinXsinY * cosZ - cosXsinZ);
-    mtx[1][1] = scale * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scale * (sinX * cosY);
-    mtx[0][2] = scale * (cosXcosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scale * (cosX * cosY);
+    xx = scale * (cosY * cosZ);
+    xy = scale * (cosY * sinZ);
+    xz = scale * -sinY;
+    yx = scale * (sinXsinY * cosZ - cosXsinZ);
+    yy = scale * (sinXsinY * sinZ + cosXcosZ);
+    yz = scale * (sinX * cosY);
+    zx = scale * (cosXcosZ * sinY + sinX * sinZ);
+    zy = scale * (cosXsinZ * sinY - sinX * cosZ);
+    zz = scale * (cosX * cosY);
+
+    mtx[0][0] = xx;
+    mtx[1][0] = xy;
+    mtx[2][0] = xz;
+    mtx[0][1] = yx;
+    mtx[1][1] = yy;
+    mtx[2][1] = yz;
+    mtx[0][2] = zx;
+    mtx[1][2] = zy;
+    mtx[2][2] = zz;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

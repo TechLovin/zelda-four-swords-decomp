@@ -41,3 +41,51 @@ extern u8 lbl_804B146C[]; /* UnkStruct_80426AD4 vtable */
 void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_80426AD4* fn_80426AD4(UnkStruct_80426AD4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B146C;
+        delete self->unk_0x4C;
+        self->unk_0x4C = 0;
+        delete self->unk_0xF0;
+        self->unk_0xF0 = 0;
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x08[i];
+            self->unk_0x08[i] = 0;
+            delete self->unk_0x2C[i];
+            self->unk_0x2C[i] = 0;
+        }
+        delete self->unk_0x18;
+        self->unk_0x18 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x50[i];
+            self->unk_0x50[i] = 0;
+            delete self->unk_0x60[i];
+            self->unk_0x60[i] = 0;
+            delete self->unk_0x70[i];
+            self->unk_0x70[i] = 0;
+            delete self->unk_0x80[i];
+            self->unk_0x80[i] = 0;
+            delete self->unk_0x90[i];
+            self->unk_0x90[i] = 0;
+            delete self->unk_0xA0[i];
+            self->unk_0xA0[i] = 0;
+            delete self->unk_0xB0[i];
+            self->unk_0xB0[i] = 0;
+            delete self->unk_0xC0[i];
+            self->unk_0xC0[i] = 0;
+            delete self->unk_0xD0[i];
+            self->unk_0xD0[i] = 0;
+            delete self->unk_0xE0[i];
+            self->unk_0xE0[i] = 0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

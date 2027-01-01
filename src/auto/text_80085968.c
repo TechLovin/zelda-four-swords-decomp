@@ -2399,16 +2399,6 @@ BOOL fn_80089578(JUTDirectFile* self, const char* path) {
     return TRUE;
 }
 
-void fn_80089620(JUTDirectFile* self) {
-    if (self->mIsOpen) {
-        BOOL interrupts = OSEnableInterrupts();
-
-        fn_8004853C(&self->mFileInfo);
-        OSRestoreInterrupts(interrupts);
-        self->mIsOpen = FALSE;
-    }
-}
-
 BOOL fn_80048784(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, void* callback, s32 prio); /* DVDReadAsyncPrio */
 s32 fn_8004A9EC(const DVDFileInfo* fileInfo); /* DVDGetCommandBlockStatus */
 
@@ -2432,6 +2422,16 @@ static inline s32 JUTDirectFile_fetch32byte(JUTDirectFile* self) {
     }
     OSRestoreInterrupts(interrupts);
     return self->mToRead;
+}
+
+void fn_80089620(JUTDirectFile* self) {
+    if (self->mIsOpen) {
+        BOOL interrupts = OSEnableInterrupts();
+
+        fn_8004853C(&self->mFileInfo);
+        OSRestoreInterrupts(interrupts);
+        self->mIsOpen = FALSE;
+    }
 }
 
 #pragma cplusplus on

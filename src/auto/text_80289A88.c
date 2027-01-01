@@ -29,6 +29,11 @@ struct Vec3f {
         y = newY;
         z = newZ;
     }
+    void set(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
     Vec3f(const Vec3f& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
@@ -169,6 +174,9 @@ static inline bool isPlayerOn(const UnkStruct_80289F6C* self, s32 player) {
 
 #pragma cplusplus on
 extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
+    Vec3f prevCenter;
+    Vec3f center;
+
     if (self->virtual_0x34()) {
         if (self->unk_0x244 == 0) {
             fn_801F0E34(self, 0x30041, 0);
@@ -207,7 +215,7 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
         }
     }
 
-    Vec3f prevCenter = self->mRect.getCenter();
+    self->mRect.getCenter(&prevCenter);
 
     switch (self->getDirection()) {
     case 0:
@@ -225,8 +233,7 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
     }
 
     self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
-
-    Vec3f center = self->mRect.getCenter();
+    self->mRect.getCenter(&center);
 
     for (s32 i = 0; i < 4; i++) {
         if (isPlayerOn(self, i) && !isZero(center - prevCenter)) {

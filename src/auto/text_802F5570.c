@@ -112,8 +112,7 @@ void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* __restrict pos, UnkDr
 inline f32 UnkStruct_8053AB10_20::getHeight(const Vec3f& pos) const {
     f32 height = pos.z;
 
-    if (hasGrid() && pos.x >= unk_0x2368.x && pos.x < unk_0x2368.x + 8.0f * unk_0x2380 && pos.y >= unk_0x2368.y &&
-        pos.y < unk_0x2368.y + 8.0f * unk_0x2384) {
+    if (hasGrid() && isInGrid(pos)) {
         f32 dx = pos.x - unk_0x2368.x;
         f32 dy = pos.y - unk_0x2368.y;
         s32 ix = 0.125f * dx;

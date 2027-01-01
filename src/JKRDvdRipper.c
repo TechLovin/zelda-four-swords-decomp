@@ -55,6 +55,17 @@ u8 fn_8007EA0C(JKRDvdFile* self, const char* path);                             
 u8 fn_8007EA84(JKRDvdFile* self, s32 entryNum); // JKRDvdFile::open
 
 #pragma cplusplus on
+/* JKRFile's virtual functions, as called on a JKRDvdFile. */
+class JKRFile {
+public:
+    /* 0x08 */ virtual ~JKRFile();
+    /* 0x0C */ virtual bool open(const char* path);
+    /* 0x10 */ virtual void close();
+    /* 0x14 */ virtual s32 readData(void* addr, s32 length, s32 offset);
+    /* 0x18 */ virtual s32 writeData(const void* addr, s32 length, s32 offset);
+    /* 0x1C */ virtual s32 getFileSize() const;
+};
+
 /* A JKRDvdFile on the stack: constructed here, closed and destroyed when it goes out of scope. */
 class JKRLocalDvdFile {
 public:
@@ -133,6 +144,163 @@ extern "C" void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLen
     return fn_800808DC(&file.mFile, dst, expandSwitch, dstLength, heap, allocDirection, offset, compression,
                        returnSize);
 }
+
+#pragma cplusplus on
+extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
+                             s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {
+    u32 fileSize;
+    u8 allocated = FALSE;
+    s32 type = 0;
+    u32 expandSize;
+    u8* src = 0;
+
+    fileSize = (((JKRDvdFileVtbl*)file->vtbl)->getFileSize(file) + 0x1F) & ~0x1F;
+    if (expandSwitch == 1) {
+        u8 buffer[0x40];
+        u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
+
+        while (TRUE) {
+            s32 result = fn_80048874(&file->mFileInfo, header, 0x20, 0, 2);
+            if (result >= 0) {
+                break;
+            }
+            if (result == -3 || !lbl_80539D70) {
+                return 0;
+            }
+            fn_8004C228();
+        }
+        DCInvalidateRange(header, 0x20);
+        type = checkCompressed_noASR(header);
+        expandSize = getExpandSize(header);
+    }
+
+    if (compression != 0) {
+        *compression = type;
+    }
+
+    if (expandSwitch == 1 && type != 0) {
+        if (dstLength != 0 && expandSize > dstLength) {
+            expandSize = dstLength;
+        }
+        if (dst == 0) {
+            dst = (u8*)fn_80083868(expandSize, allocDirection == 1 ? 0x20 : -0x20, heap);
+            allocated = TRUE;
+        }
+        if (dst == 0) {
+            return 0;
+        }
+        if (type == 1) {
+            src = (u8*)fn_80083868(fileSize, 0x20, heap);
+            if (src == 0 && allocated == TRUE) {
+                fn_800838F4(dst, 0);
+                return 0;
+            }
+        }
+    } else {
+        if (dst == 0) {
+            u32 size = fileSize - offset;
+            if (dstLength != 0 && size > dstLength) {
+                size = dstLength;
+            }
+            dst = (u8*)fn_80083868(size, allocDirection == 1 ? 0x20 : -0x20, heap);
+            allocated = TRUE;
+        }
+        if (dst == 0) {
+            return 0;
+        }
+    }
+
+    if (type == 0) {
+        s32 fileType = 0;
+
+        if (offset != 0) {
+            u8 buffer[0x40];
+            u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
+
+            while (TRUE) {
+                s32 result = fn_80048874(&file->mFileInfo, header, 0x20, (s32)offset, 2);
+                if (result >= 0) {
+                    break;
+                }
+                if (result == -3 || !lbl_80539D70) {
+                    if (allocated == TRUE) {
+                        fn_800838F4(dst, 0);
+                    }
+                    return 0;
+                }
+                fn_8004C228();
+            }
+            DCInvalidateRange(header, 0x20);
+            fileType = checkCompressed_noASR(header);
+        }
+
+        if (fileType == 0 || expandSwitch == 2 || expandSwitch == 0) {
+            u32 size = fileSize - offset;
+            if (dstLength != 0 && dstLength < size) {
+                size = dstLength;
+            }
+            while (TRUE) {
+                s32 result = fn_80048874(&file->mFileInfo, dst, size, (s32)offset, 2);
+                if (result >= 0) {
+                    break;
+                }
+                if (result == -3 || !lbl_80539D70) {
+                    if (allocated == TRUE) {
+                        fn_800838F4(dst, 0);
+                    }
+                    return 0;
+                }
+                fn_8004C228();
+            }
+            if (returnSize != 0) {
+                *returnSize = size;
+            }
+            return dst;
+        } else if (fileType == 2) {
+            fn_80080DA8(file, dst, fileSize, dstLength, 0, offset, returnSize);
+        } else {
+            fn_8008A324("JKRDvdRipper.cpp", 323, "%s", "Sorry, not applied for SZP archive.");
+        }
+        return dst;
+    } else if (type == 1) {
+        if (offset != 0) {
+            fn_8008A324("JKRDvdRipper.cpp", 333, "%s", "Not support SZP with offset read");
+        }
+        while (TRUE) {
+            s32 result = fn_80048874(&file->mFileInfo, src, fileSize, 0, 2);
+            if (result >= 0) {
+                break;
+            }
+            if (result == -3 || !lbl_80539D70) {
+                if (allocated == TRUE) {
+                    fn_800838F4(dst, 0);
+                }
+                fn_800838F4(src, 0);
+                return 0;
+            }
+            fn_8004C228();
+        }
+        DCInvalidateRange(src, fileSize);
+        fn_8007E23C(src, dst, expandSize, offset);
+        fn_800838F4(src, 0);
+        if (returnSize != 0) {
+            *returnSize = expandSize;
+        }
+        return dst;
+    } else if (type == 2) {
+        if (fn_80080DA8(file, dst, fileSize, expandSize, offset, 0, returnSize) != 0u) {
+            if (allocated) {
+                fn_800838F4(dst, 0);
+            }
+            dst = 0;
+        }
+        return dst;
+    } else if (allocated) {
+        fn_800838F4(dst, 0);
+    }
+    return 0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80080DA8(JKRDvdFile* file, u8* dst, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset,

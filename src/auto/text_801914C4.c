@@ -116,3 +116,32 @@ static inline bool UnkStruct_8053AAF8_IsActive(UnkStruct_8053AAF8* self) {
     return self->unk_0x4C == UNK_MODE_B ? true : self->unk_0x88 == 2;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801914C4(UnkStruct_801914C4* self) {
+    if ((!isRemapped() || !fn_802DCD0C(fn_802D6A9C())) && !lbl_8053AAF8->unk_0x94 && !lbl_8053AAF8->unk_0x96 &&
+        (!lbl_8053AAF8->unk_0x7F || (!fn_80239D38() && !UnkStruct_8053AAF8_IsActive(lbl_8053AAF8))) &&
+        !lbl_80529DEC.unk_0x240 && !lbl_8053AEC8->unk_0x5D) {
+        self->unk_0x064 = 0;
+        self->unk_0x0C4 = 0;
+        self->unk_0x124 = 0;
+        self->unk_0x184 = 0;
+        self->unk_0x1E4 = 0;
+        self->unk_0x244 = 0;
+        self->unk_0x2A4 = 0;
+        self->unk_0x2C0 = 0;
+        self->unk_0x2DC = 0;
+        self->unk_0x2FC = 0;
+        self->unk_0x31C = 0;
+        self->unk_0x33C = 0;
+        self->unk_0x4A8 = 0;
+        self->unk_0x5EC = 0;
+        self->unk_0x618 = 0;
+        self->unk_0x79C = 0;
+        self->unk_0x7A8 = 0;
+        self->unk_0x7C0 = 0;
+        self->unk_0x7EC = 0;
+    }
+    self->unk_0x004++;
+}
+#pragma cplusplus reset

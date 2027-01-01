@@ -125,13 +125,16 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+extern const f32 lbl_8053D4B8; /* 0.0f */
+extern const f32 lbl_8053D4BC; /* -10430.2f */
+extern const f32 lbl_8053D4C0; /* 1.0f */
 void fn_8015B9EC(UnkActor_8015B9EC* self) {
     Mtx mtx;
     UnkDrawParams params;
 
     Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
     UnkDrawParams_init(&params);
-    Mtx_setRotationScale(mtx, 0.0f, self->mRotationY / -10430.2f, 0.0f, 1.0f);
+    Mtx_setRotationScale(mtx, lbl_8053D4B8, self->mRotationY / lbl_8053D4BC, lbl_8053D4B8, lbl_8053D4C0);
     params.mMtx = &mtx;
-    fn_801F06F0(self, lbl_804660E0, self->unk_0x258 + 0x70, 1.0f, 1.0f, &params, 0);
+    fn_801F06F0(self, lbl_804660E0, self->unk_0x258 + 0x70, lbl_8053D4C0, lbl_8053D4C0, &params, 0);
 }

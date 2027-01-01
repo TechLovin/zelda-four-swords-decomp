@@ -45,21 +45,13 @@ typedef struct UnkStruct_801902C0 {
     /* 0x008 */ UnkModelEntry_801902C0 mModels[7];
 } UnkStruct_801902C0;
 
-/* the actor's constant tables; the size of mModelIndices is not known */
-typedef struct UnkTables_804647C8 {
-    /* 0x000 */ u8 unk_0x000[0xEC];
-    /* 0x0EC */ s32 mStartFrames[3];
-    /* 0x0F8 */ s32 mEndFrames[3];
-    /* 0x104 */ s32 mModelIndices[1];
-} UnkTables_804647C8;
-
-extern const UnkTables_804647C8 lbl_804647C8;
-
 typedef struct UnkAnimFrame {
     /* 0x0 */ s16 mId;
     /* 0x2 */ s16 mDuration;
 } UnkAnimFrame;
 
+/* the actor's constant tables (0x804647C8-0x804648E8), shared with the functions around this one */
+const UnkAnimFrame lbl_804647C8[7] = { { 0, 1 }, { 1, 1 }, { 2, 1 }, { 3, 1 }, { 4, 1 }, { 5, 1 }, { -1, -1 } };
 const UnkAnimFrame lbl_804647E4[7] = { { 0, 9 }, { 1, 9 }, { 2, 9 }, { 3, 9 }, { 4, 9 }, { 5, 9 }, { -1, -1 } };
 const UnkAnimFrame lbl_80464800[4] = { { 11, 10 }, { 10, 30 }, { 8, 10 }, { -1, -1 } };
 const UnkAnimFrame lbl_80464810[4] = { { 0, 9 }, { 1, 9 }, { 2, 9 }, { -1, -1 } };
@@ -146,16 +138,15 @@ void fn_8011395C(UnkActor_8011395C* self) {
     switch (self->mAnim) {
         case 0:
         case 2:
-            if (self->mFrame >= lbl_804647C8.mEndFrames[self->mAnim]) {
-                self->mFrame = lbl_804647C8.mStartFrames[self->mAnim];
+            if (self->mFrame >= sAnimEndFrames[self->mAnim]) {
+                self->mFrame = sAnimStartFrames[self->mAnim];
             }
             break;
         case 1:
-            if (self->mFrame >= lbl_804647C8.mEndFrames[self->mAnim]) {
+            if (self->mFrame >= sAnimEndFrames[self->mAnim]) {
                 self->mAnim = 2;
             }
             break;
     }
-    UnkStruct_801902C0_showModel(fn_801902C0(), mtx, lbl_8053C694, lbl_804647C8.mModelIndices[self->mType],
-                                 self->mFrame);
+    UnkStruct_801902C0_showModel(fn_801902C0(), mtx, lbl_8053C694, sModelIndices[self->mType], self->mFrame);
 }

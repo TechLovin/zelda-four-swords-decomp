@@ -84,13 +84,6 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
     self->z -= other->z;
 }
 
-static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
-    Vec3f result(a);
-
-    Vec3f_subFrom(&result, &b);
-    return result;
-}
-
 static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
     Vec3f temp;
 

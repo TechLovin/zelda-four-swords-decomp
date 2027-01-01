@@ -4,15 +4,22 @@
 
 #pragma exceptions on
 
-typedef struct UnkActor UnkActor;
-
-typedef struct UnkActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*unk_0x34)(UnkActor* self);
-} UnkActorVtable;
+#pragma cplusplus on
 
 struct UnkActor {
-    /* 0x000 */ UnkActorVtable* vtable;
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual u8 unkVirtual_0x34();
+
     /* 0x004 */ u8 unk_0x004[0x60 - 0x4];
     /* 0x060 */ f32 unk_0x060[4];
     /* 0x070 */ f32 unk_0x070[4];
@@ -85,3 +92,6 @@ extern const f32 lbl_8053E5A0;
 extern const f32 lbl_8053E5A4;
 extern const f32 lbl_8053E5A8;
 extern const f32 lbl_8053E5AC;
+
+void fn_801A3068(UnkActor* self) {
+}

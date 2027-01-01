@@ -15,7 +15,9 @@ typedef struct UnkStruct_80391A1C {
     /* 0x1C */ u8 unk_0x1C[0x40];
 } UnkStruct_80391A1C; // size 0x5C
 
-typedef struct UnkStruct_8053AD78 {
+#pragma cplusplus on
+
+struct UnkStruct_8053AD78 {
     /* 0x000 */ u8 unk_0x000[0x44];
     /* 0x044 */ u32 unk_0x44; // time in frames
     /* 0x048 */ u32 unk_0x48; // time limit in seconds
@@ -25,7 +27,7 @@ typedef struct UnkStruct_8053AD78 {
     /* 0x078 */ f32 unk_0x78;
     /* 0x07C */ s32 unk_0x7C;
     /* 0x080 */ u8 unk_0x80[0x64];
-    /* 0x0E4 */ u8 unk_0xE4;
+    /* 0x0E4 */ bool unk_0xE4;
     /* 0x0E5 */ u8 unk_0xE5; // one bit per player
     /* 0x0E6 */ u8 unk_0xE6;
     /* 0x0E7 */ u8 unk_0xE7;
@@ -37,8 +39,9 @@ typedef struct UnkStruct_8053AD78 {
     /* 0x0ED */ u8 unk_0xED;
     /* 0x0EE */ u8 unk_0xEE[0x26];
     /* 0x114 */ UnkStruct_80391A1C* unk_0x114[4];
-} UnkStruct_8053AD78;
+};
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern u8 lbl_8053ACD8[4]; /* per player */
 extern void* lbl_8053AD30;
@@ -51,6 +54,9 @@ void fn_802D8050(void* self, s32 index, u8 set, u8 value);
 u32 fn_80309D6C(void* self, s32 port, u32 mask);
 s32 fn_8030AAF4(s32 player);
 void fn_80390EBC(UnkStruct_80391A1C* self);
+
+void fn_8038D570(void);
+}
 
 /* text_80189DEC.c has the same test as an out-of-line function. */
 static inline u8 isPlayerBitSet(s32 index) {

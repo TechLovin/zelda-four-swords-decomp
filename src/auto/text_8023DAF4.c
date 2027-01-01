@@ -41,13 +41,9 @@ struct UnkPlayerManager {
     UnkPlayer* unk_0x4[4];
 };
 
-struct UnkVec3Data {
-    f32 x, y, z;
-};
-
 extern "C" {
 extern UnkPlayerManager* lbl_8053AC90;
-extern UnkVec3Data lbl_804CF460; /* returned when there's no active player */
+extern Vec3f lbl_804CF460; /* returned when there's no active player */
 
 Vec3f* fn_8024E018(UnkPlayer* player); /* offset of the drawn position */
 s32 fn_80252F74(UnkPlayer* player);
@@ -114,5 +110,20 @@ static inline u16 getScreenX(const Vec3f& pos, s32 screenIndex) {
         return x;
     }
     return 0x180;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u16 fn_8023DAF4(s32 playerIndex, s32 screenIndex) {
+    if (lbl_8053AC90 == NULL) {
+        return 0x180;
+    }
+    if (!isPlayerActive(playerIndex)) {
+        return 0x180;
+    }
+    if (!isPlayerActive(screenIndex)) {
+        return 0x180;
+    }
+    return getScreenX(*getPlayerPos(playerIndex) + *getPlayerOffset(playerIndex), screenIndex);
 }
 #pragma cplusplus reset

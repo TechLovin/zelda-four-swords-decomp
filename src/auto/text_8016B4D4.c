@@ -6,12 +6,6 @@
 
 typedef f32 Mtx[3][4];
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3f;
-
 typedef union PPCWGPipe {
     u8 u8;
     u16 u16;
@@ -137,41 +131,76 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
 
 #pragma cplusplus on
 extern "C" void fn_8016B4D4(UnkStruct_8016B4D4* self) {
-    struct Pair {
-        f32 x;
-        f32 y;
-    };
-    struct Nested {
-        Pair xy;
-        f32 z;
-    };
-    f32 s = -lbl_8053AB10->unk_0x24->mViewMtx[0][3];
-    f32 t = -lbl_8053AB10->unk_0x24->mViewMtx[1][3];
-    Vec3f a;
-    Vec3f b;
-    Nested c;
-    Nested d;
+    if ((self->unk_0x1CC != 0 && self->unk_0x110 != 0) || (self->unk_0x1CD != 0 && self->unk_0x118 != 0)) {
+        TVec3f backCenter;
+        TVec3f frontCenter;
+        TVec3f backHalf;
+        TVec3f frontHalf;
+        f32 halfS;
+        f32 halfT;
+        f32 s;
+        f32 t;
+        f32 width;
+        f32 height;
+        f32 scroll;
+        f32 zoom;
+        f32 scaleY;
+        f32 scaleX;
 
-    a.x = s;
-    a.y = t;
-    a.z = lbl_8053D944;
-    b.x = lbl_8053D93C;
-    b.y = lbl_8053D984;
-    b.z = lbl_8053D93C;
-    *(__vec2x32float__*)&a = *(__vec2x32float__*)&a * *(__vec2x32float__*)&b;
-    a.z *= b.z;
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
+        scroll = lbl_8053D980 * (self->unk_0x1C0 & 0xFFF);
+        scaleX = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2384;
+        zoom = 1.0f / lbl_8053AB10->unk_0x24->unk_0x858;
+        halfS = zoom * (0.5f * (scaleX * getFbWidth(lbl_8053A980)));
+        halfT = zoom * (0.5f * (scaleY * getEfbHeight(lbl_8053A980)));
+        s = -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX;
+        t = -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY;
+        backHalf.set(halfS, halfT, 0.0f);
+        backCenter.set(s, t, 0.0f);
+        frontCenter.set(s, t, 0.0f);
+        frontHalf.set(halfS, halfT, 0.0f);
 
-    c.xy.x = s;
-    c.xy.y = t;
-    c.z = lbl_8053D944;
-    d.xy.x = lbl_8053D93C;
-    d.xy.y = lbl_8053D97C;
-    d.z = lbl_8053D93C;
-    *(__vec2x32float__*)&c.xy = *(__vec2x32float__*)&c.xy * *(__vec2x32float__*)&d.xy;
-    c.z *= d.z;
+        backCenter.mul(TVec3f(1.0f, 3.0f, 1.0f));
+        backCenter.x -= scroll;
+        backHalf.mul(TVec3f(1.0f, 3.0f, 1.0f));
+        frontCenter.mul(TVec3f(1.0f, 0.75f, 1.0f));
+        frontHalf.mul(TVec3f(1.0f, 1.5f, 1.0f));
 
-    fn_8013B460(lbl_8053AB10);
-    GXPosition3f32(a.x, a.y, a.z);
-    GXPosition3f32(c.xy.x, c.xy.y, c.z);
+        fn_8013B460(lbl_8053AB10);
+        fn_8013B1E8(lbl_8053AB10);
+        fn_8005F538(0, 3, 0);
+
+        if (self->unk_0x1CC != 0) {
+            fn_80092984(self->unk_0x114, 0);
+        } else {
+            fn_80092984(self->unk_0x11C, 0);
+        }
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(backCenter.x - backHalf.x, backCenter.y - backHalf.y);
+        GXPosition3f32(width, 0.0f, 0.0f);
+        GXTexCoord2f32(backCenter.x + backHalf.x, backCenter.y - backHalf.y);
+        GXPosition3f32(width, height, 0.0f);
+        GXTexCoord2f32(backCenter.x + backHalf.x, backCenter.y + backHalf.y);
+        GXPosition3f32(0.0f, height, 0.0f);
+        GXTexCoord2f32(backCenter.x - backHalf.x, backCenter.y + backHalf.y);
+
+        if (self->unk_0x1CC != 0) {
+            fn_80092984(self->unk_0x110, 0);
+        } else {
+            fn_80092984(self->unk_0x118, 0);
+        }
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(frontCenter.x - frontHalf.x, frontCenter.y - frontHalf.y);
+        GXPosition3f32(width, 0.0f, 0.0f);
+        GXTexCoord2f32(frontCenter.x + frontHalf.x, frontCenter.y - frontHalf.y);
+        GXPosition3f32(width, height, 0.0f);
+        GXTexCoord2f32(frontCenter.x + frontHalf.x, frontCenter.y + frontHalf.y);
+        GXPosition3f32(0.0f, height, 0.0f);
+        GXTexCoord2f32(frontCenter.x - frontHalf.x, frontCenter.y + frontHalf.y);
+    }
 }
 #pragma cplusplus reset

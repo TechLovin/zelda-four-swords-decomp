@@ -104,6 +104,23 @@ static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player,
     }
 }
 
+static inline void UnkStruct_802162B8_update(UnkStruct_802162B8* self, s32 player, s32 row) {
+    if (self->mActive) {
+        if (self->mTimer) {
+            fn_8021BFA8(&self->mAnim);
+            self->mTimer--;
+            if (self->mTimer) {
+                UnkStruct_802162B8_draw(self, player, row);
+            }
+        }
+    } else if (self->mRequested && fn_802308E0(player)) {
+        self->mActive = TRUE;
+        self->mRequested = FALSE;
+        self->mTimer = 30;
+        UnkStruct_802162B8_draw(self, player, row);
+    }
+}
+
 extern "C" void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
     if (self->mActive) {
         if (self->mTimer) {

@@ -77,6 +77,7 @@ static inline u8 isPlayerBitSet(s32 index) {
 void fn_802A6600(UnkActor* self) {
     s32 i;
     s32 total;
+    s32 player;
     u32 offset;
 
     self->mBoxLeft = lbl_805407E0;

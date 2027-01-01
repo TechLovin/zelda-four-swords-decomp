@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 
 struct Vec3f {
@@ -46,5 +47,68 @@ u8 fn_80234ECC(s32 player);
 s32 fn_8023DE58(s32 player);    /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 UnkScene* fn_802D6A9C(void);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_8030B570(UnkCamera* self, s32* outX, s32* outY) {
+    s32 x;
+    s32 y;
+    s32 player = fn_8022EA0C(self->mPlayer);
+
+    if (fn_80234950(player)) {
+        player = self->unk_0x2B4;
+    }
+    if (self->mLayer != fn_8023DE58(player)) {
+        player = self->unk_0x2B0;
+    }
+    if (self->mLayer != fn_8023DE58(player)) {
+        player = self->mPlayer;
+    }
+
+    if (fn_8023DE58(player) >= 8) {
+        x = fn_8023E724(player)->x;
+        y = fn_8023E724(player)->y;
+        if (fn_80234ECC(player)) {
+            y -= (s32)fn_8023E724(player)->z;
+        }
+    } else {
+        UnkScene* fromX = fn_802D6A9C();
+        UnkScene* toX = fn_802D6A9C();
+        x = toX->unk_0xDC.left + (fn_8023E724(player)->x - fromX->unk_0xCC.left);
+        UnkScene* fromY = fn_802D6A9C();
+        UnkScene* toY = fn_802D6A9C();
+        y = toY->unk_0xDC.top + (fn_8023E724(player)->y - fromY->unk_0xCC.top);
+    }
+
+    x -= 0x78;
+    y -= 0x50;
+    if (x + 0xF0 >= self->mRight) {
+        x = self->mRight - 0xF0;
+    } else if (x <= self->mLeft) {
+        x = self->mLeft;
+    }
+    if (y + 0xA0 >= self->mBottom) {
+        y = self->mBottom - 0xA0;
+    } else if (y <= self->mTop) {
+        y = self->mTop;
+    }
+
+    x += self->mOffsetX;
+    y += self->mOffsetY;
+    if (x < 0) {
+        x = 0;
+    } else if (x > 0x110) {
+        x = 0x110;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y > 0x160) {
+        y = 0x160;
+    }
+
+    *outX = x;
+    *outY = y;
+    return player;
 }
 #pragma cplusplus reset

@@ -3272,6 +3272,7 @@ extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma auto_inline reset
 /* JUTException::showSRR0Map, inlined in printDebugInfo */
 static void JUTException_showSRR0Map(JUTException* self, OSContext* context) {
     if (lbl_8053A914 == 0) {

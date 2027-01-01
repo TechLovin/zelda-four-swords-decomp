@@ -2272,6 +2272,45 @@ typedef struct DBCommTable {
 } DBCommTable; // size 0x28
 
 extern DBCommTable gDBCommTable;
+
+#define HARDWARE_AMC_DDH 0
+#define HARDWARE_GDEV 1
+#define HARDWARE_BBA 2
+
+extern s32 udp_cc_initialize(void* inputPendingPtr, void* callback);
+extern s32 udp_cc_shutdown(void);
+extern s32 udp_cc_open(void);
+extern s32 udp_cc_close(void);
+extern s32 udp_cc_read(void* data, u32 size);
+extern s32 udp_cc_write(const void* data, u32 size);
+extern s32 udp_cc_peek(void);
+extern s32 udp_cc_pre_continue(void);
+extern s32 udp_cc_post_stop(void);
+
+extern BOOL Hu_IsStub(void);
+extern s32 gdev_cc_initialize(void* inputPendingPtr, void* callback);
+extern s32 gdev_cc_shutdown(void);
+extern s32 gdev_cc_open(void);
+extern s32 gdev_cc_close(void);
+extern s32 gdev_cc_read(void* data, u32 size);
+extern s32 gdev_cc_write(const void* data, u32 size);
+extern s32 gdev_cc_peek(void);
+extern s32 gdev_cc_pre_continue(void);
+extern s32 gdev_cc_post_stop(void);
+extern s32 gdev_cc_initinterrupts(void);
+
+extern BOOL AMC_IsStub(void);
+extern s32 ddh_cc_initialize(void* inputPendingPtr, void* callback);
+extern s32 ddh_cc_shutdown(void);
+extern s32 ddh_cc_open(void);
+extern s32 ddh_cc_close(void);
+extern s32 ddh_cc_read(void* data, u32 size);
+extern s32 ddh_cc_write(const void* data, u32 size);
+extern s32 ddh_cc_peek(void);
+extern s32 ddh_cc_pre_continue(void);
+extern s32 ddh_cc_post_stop(void);
+extern s32 ddh_cc_initinterrupts(void);
+
 extern u8 TRK_Use_BBA[]; // one u8 in .bss; unsized so it isn't addressed as small data
 extern const char lbl_8045D9D4[]; // "%s\n"
 
@@ -10560,7 +10599,7 @@ GXFifoObj* fn_8005A45C(void) {
 }
 
 void fn_8005A464(s32 attr, s32 type) {
-    SetVcdAttr(attr, type);
+    SET_VCD_ATTR(attr, type);
 
     if (__GXData->hasNrms || __GXData->hasBiNrms) {
         SET_REG_FIELD(__GXData->vcdLo, 2, 11, __GXData->nrmType);
@@ -14104,14 +14143,17 @@ s32 fn_8006270C(TRKBuffer* buffer) {
 
     return TRKSendACK(buffer);
 }
-#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma use_lmw_stmw on
 s32 fn_80062948(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
+    u8 options;
     s32 error;
     s32 replyError;
     u32 length;
-    u8 options;
     u16 dataLength;
     u32 start;
 
@@ -14190,7 +14232,7 @@ s32 fn_80062948(TRKBuffer* buffer) {
 
     return TRKSendACK(buffer);
 }
-#pragma dont_inline reset
+#pragma pop
 
 #pragma use_lmw_stmw reset
 

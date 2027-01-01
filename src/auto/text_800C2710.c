@@ -2753,6 +2753,24 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     return 0;
 }
 
+extern "C" {
+void fn_800BC69C(void);                                       /* J3DMatPacket::J3DMatPacket */
+void fn_800BC6F8(void);                                       /* J3DMatPacket::~J3DMatPacket */
+void fn_800BC764(J3DMatPacket* self, J3DShapePacket* packet); /* J3DMatPacket::addShapePacket */
+s32 fn_800BC254(void* self);                                  /* J3DDisplayListObj::single_To_Double */
+s32 fn_800BC530(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newDisplayList */
+s32 fn_800BC5D4(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newSingleDisplayList */
+u32 fn_800BEBFC(J3DMaterial* self);                           /* J3DMaterial::countDLSize */
+s32 fn_800BFACC(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSharedDisplayList */
+s32 fn_800BFB60(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSingleSharedDisplayList */
+}
+
+/* new J3DMatPacket[count] */
+static inline J3DMatPacket* J3DMatPacket_newArray(u32 count) {
+    return (J3DMatPacket*)fn_800671B0(fn_80084478(count * sizeof(J3DMatPacket) + 0x10), (void*)fn_800BC69C,
+                                      (void*)fn_800BC6F8, sizeof(J3DMatPacket), count);
+}
+
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {
     lbl_80536C50.setModel(self);
@@ -5943,6 +5961,49 @@ extern "C" void fn_800CFEC8(J3DAnmTextureSRTKeyLoader* self, const J3DAnmTexture
     fn_800CFEF0(self, self->mAnm, data);
 }
 
+extern "C" void fn_800CFEF0(void* self, J3DAnmTextureSRTKey* __restrict anm, const J3DAnmTextureSRTKeyData* __restrict data) {
+    anm->mTrackNum = data->mTrackNum;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mDecShift = data->mDecShift;
+    anm->mFrame = 0.0f;
+    anm->mTrackNum = data->mTrackNum;
+    anm->mScaleNum = data->mScaleNum;
+    anm->mRotNum = data->mRotNum;
+    anm->mTransNum = data->mTransNum;
+    anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+    anm->mUpdateTexMtxID = fn_800A64CC(data, data->mUpdateTexMtxIDOffset);
+    anm->mSRTCenter = fn_800A64B4(data, data->mSRTCenterOffset);
+    anm->mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->mTransData = fn_800A652C(data, data->mTransOffset);
+    if (data->mPostNameTabOffset != 0) {
+        fn_8008E9B8(&anm->mPostUpdateMaterialName, fn_800A64E4(data, data->mPostNameTabOffset));
+    }
+    anm->mPostTrackNum = data->mPostTrackNum;
+    anm->mPostScaleNum = data->mPostScaleNum;
+    anm->mPostRotNum = data->mPostRotNum;
+    anm->mPostTransNum = data->mPostTransNum;
+    anm->mPostAnmTable = fn_800A6544(data, data->mPostTableOffset);
+    anm->mPostUpdateMaterialID = fn_800A64FC(data, data->mPostUpdateMaterialIDOffset);
+    anm->mPostUpdateTexMtxID = fn_800A64CC(data, data->mPostUpdateTexMtxIDOffset);
+    anm->mPostSRTCenter = fn_800A64B4(data, data->mPostSRTCenterOffset);
+    anm->mPostScaleData = fn_800A652C(data, data->mPostScaleOffset);
+    anm->mPostRotData = fn_800A6514(data, data->mPostRotOffset);
+    anm->mPostTransData = fn_800A652C(data, data->mPostTransOffset);
+    switch (data->mTexMtxCalcType) {
+        case 0:
+        case 1:
+            anm->mTexMtxCalcType = data->mTexMtxCalcType;
+            break;
+        default:
+            anm->mTexMtxCalcType = 0;
+            break;
+    }
+}
+
 extern "C" void fn_800D00C8(J3DAnmColorKeyLoader* self, const J3DAnmColorKeyData* data) {
     fn_800D00F0(self, self->mAnm, data);
 }
@@ -6096,13 +6157,23 @@ extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     GDWriteXFCmd(offset + 0x603, reg);
 }
 
+void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
+    u16 offset;
+
+    offset = __GDLightID2Offset(light);
+    GDWriteXFCmdHdr(offset + 0x60A, 3);
+    GDWrite_f32(x);
+    GDWrite_f32(y);
+    GDWrite_f32(z);
+}
+
 extern "C" void fn_800D1704(s32 type, u32 src) {
+    u32 texGenType;
     u32 form = 0;
     u32 proj = 0;
     u32 row = 5;
     u32 embossRow = 5;
     u32 embossLit = 0;
-    u32 texGenType;
 
     switch (src) {
     case 0: /* GX_TG_POS */

@@ -46,3 +46,51 @@ static inline f32 calcSqrt(f32 x) {
 static inline f32 Vec2f_length(const Vec2f* self) {
     return calcSqrt(self->x * self->x + self->y * self->y);
 }
+
+void fn_800F802C(UnkStruct_800F802C* self) {
+    f32 speed;
+    s32 duration;
+    s32 i;
+
+    if (self->mActive) {
+        switch (self->mType) {
+            case 0:
+                speed = lbl_8053BFA0;
+                duration = 40;
+                break;
+            case 1:
+                speed = lbl_8053BFA4;
+                duration = 40;
+                break;
+            case 2:
+                speed = lbl_8053BFA8;
+                duration = 20;
+                break;
+            default:
+                speed = lbl_8053BFA0;
+                duration = 40;
+                break;
+        }
+
+        self->mRadius = self->mTimer * speed;
+        self->mTimer++;
+        if (self->mTimer > duration) {
+            self->mActive = 0;
+        }
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && i == fn_8022EA0C(i) && !(self->mHitPlayers & (1 << i)) && fn_8023DE58(i) == 0) {
+                Vec2f pos;
+
+                pos.x = fn_8023E724(i)->x - self->mPos.x;
+                pos.y = fn_8023E724(i)->y - self->mPos.y;
+                if (Vec2f_length(&pos) < self->mRadius) {
+                    pos.x = self->mPos.x;
+                    pos.y = self->mPos.y;
+                    fn_80238548(i, 0, &pos, 11);
+                    self->mHitPlayers |= 1 << i;
+                }
+            }
+        }
+    }
+}

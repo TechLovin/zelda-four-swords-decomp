@@ -125,6 +125,15 @@ static inline u8 isModeBOrPlayersReady(void) {
     return ready;
 }
 
+static inline bool isFullAndReady(UnkStruct_8013BBE0* self) {
+    bool enabled = false;
+
+    if (self->unk_0x38 >= 0xFF && isModeBOrPlayersReady()) {
+        enabled = true;
+    }
+    return enabled;
+}
+
 extern "C" void fn_8013BBE0(UnkStruct_8013BBE0* self) {
     if (lbl_8053AAF8->unk_0x4C != UNK_MODE_9) {
         fn_8030E154(self->unk_0x24);
@@ -143,7 +152,12 @@ extern "C" void fn_8013BBE0(UnkStruct_8013BBE0* self) {
         } else if (!isRemapped()) {
             self->unk_0x39 = true;
         } else {
-            self->unk_0x39 = self->unk_0x38 >= 0xFF && isModeBOrPlayersReady();
+            bool enabled = false;
+
+            if (self->unk_0x38 >= 0xFF && isModeBOrPlayersReady()) {
+                enabled = true;
+            }
+            self->unk_0x39 = enabled;
         }
     }
 }

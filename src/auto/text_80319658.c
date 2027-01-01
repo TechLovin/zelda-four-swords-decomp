@@ -88,15 +88,21 @@ static inline u8 startTalk(UnkActor* self, s32 player) {
     return FALSE;
 }
 
+static inline UnkActor* getActor(s32 id) {
+    return (UnkActor*)fn_801F666C(fn_801F856C(), id);
+}
+
+static inline void setTalkState(UnkActor* actor, s32 state) {
+    if (actor != NULL && actor->mType == 'SNPC') {
+        if (actor->unk_0x238 == 6 || actor->unk_0x238 == 7 || actor->unk_0x238 == 0 || actor->unk_0x238 == 8) {
+            actor->unk_0x264 = state;
+        }
+    }
+}
+
 static inline void setPartnerState(s32 id, s32 state) {
     if (id >= 0) {
-        UnkActor* partner = (UnkActor*)fn_801F666C(fn_801F856C(), id);
-        if (partner != NULL && partner->mType == 'SNPC') {
-            if (partner->unk_0x238 == 6 || partner->unk_0x238 == 7 || partner->unk_0x238 == 0 ||
-                partner->unk_0x238 == 8) {
-                partner->unk_0x264 = state;
-            }
-        }
+        setTalkState(getActor(id), state);
     }
 }
 

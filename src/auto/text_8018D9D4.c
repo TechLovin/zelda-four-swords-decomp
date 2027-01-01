@@ -131,7 +131,7 @@ struct UnkFireActor {
 };
 
 static inline s32 findFires(s32 layer, UnkFireActor** fires) {
-    return fn_801F7818(fn_801F856C(), 'FIRE', layer, (UnkFire**)fires, -1);
+    return fn_801F7818(fn_801F856C(), 'FIRE', layer, fires, -1);
 }
 #pragma cplusplus reset
 

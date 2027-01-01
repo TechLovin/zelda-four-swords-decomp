@@ -126,9 +126,6 @@ struct JAISoundParams {
 }; // size 0x5C
 
 struct JAISoundActivity {
-    JAISoundActivity(const JAISoundActivity& other) { *(u8*)this = *(const u8*)&other; }
-    JAISoundActivity() {}
-
     /* 0x0 */ u8 mMute : 1;
     /* 0x0 */ u8 mPaused : 1;
     /* 0x0 */ u8 unk_0x0_2 : 6;

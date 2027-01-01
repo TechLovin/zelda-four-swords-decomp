@@ -16,6 +16,11 @@ struct Vec3f {
         y = newY;
         z = newZ;
     }
+    void set(const Vec3f& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+    }
     void copy(const Vec3f& other) {
         __vec2x32float__ otherXY = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;

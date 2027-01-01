@@ -121,6 +121,7 @@ static inline void UnkActor_801AA508_setAnimation(UnkActor_801AA508* self, s32 a
 }
 
 void fn_801AA508(UnkActor_801AA508* self) {
+    s32 id;
     s32 i;
 
     self->unk_0x060 = lbl_8053E724;
@@ -178,8 +179,6 @@ void fn_801AA508(UnkActor_801AA508* self) {
         self->unk_0x08C = lbl_8053E73C;
         self->unk_0x2B8 = fn_8013CC50(self->mLayer, &self->mPos, lbl_8053A108, 0, 0, NULL, NULL, 1, lbl_8053E6E8);
         for (i = 0; i < 4; i++) {
-            s32 id;
-
             self->unk_0x270[i] = fn_801F9484(fn_801F856C(), 'TTAT', self->mLayer, &self->unk_0x280[i], i + 1, -1, -1);
             id = self->unk_0x270[i];
             if (id >= 0) {

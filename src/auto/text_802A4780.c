@@ -144,7 +144,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 
 static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* params) {
     if (layer < 8) {
-        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046C658.mSobName);
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', "enemy_gc_sob.bin");
         fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, 1.0f, 1.0f, params);
     }
 }

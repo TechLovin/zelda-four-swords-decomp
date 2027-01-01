@@ -1530,8 +1530,8 @@ void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     s32 srcChunkOffset;
     s32 count;
     s32 dstOffset;
-    s32 linkInfo;
     s32 linkLength;
+    s32 linkInfo;
     s32 offset;
     s32 i;
     s32 decodedSize;

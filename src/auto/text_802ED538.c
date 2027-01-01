@@ -75,12 +75,16 @@ static inline f32 fastSqrt(f32 x) {
     f32 guess;
     f32 root;
 
-    if (!(x > lbl_80541400)) {
-        return x;
+    if (x > lbl_80541400) {
+        guess = __frsqrte(x);
+        root = guess * x;
+        guess = lbl_80541408 - root * guess;
+        guess = guess * root;
+        guess = guess * lbl_8054140C;
+    } else {
+        guess = x;
     }
-    guess = __frsqrte(x);
-    root = guess * x;
-    return (lbl_80541408 - root * guess) * root * lbl_8054140C;
+    return guess;
 }
 
 static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
@@ -102,10 +106,8 @@ BOOL fn_802ED538(UnkActor* self) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        UnkPulledPlayer* entry = &self->mPlayers[i];
-
         if (fn_8023F264(i) && isPlayerInLayer(i, self->mLayer) && !fn_80236B50(i) && !fn_8023EA28(i) && !fn_80230188(i) &&
-            !fn_8022D534(i) && !entry->mActive && fn_802300EC(i)) {
+            !fn_8022D534(i) && !self->mPlayers[i].mActive && fn_802300EC(i)) {
             const Vec3f* pos = fn_8023E724(i);
             f32 x = pos->x;
             f32 y = pos->y;
@@ -115,24 +117,25 @@ BOOL fn_802ED538(UnkActor* self) {
                 f32 dx = self->mPos.x - x;
                 f32 dy = lbl_80541404 + self->mPos.y - y;
 
-                Vec3f_Copy(&entry->mPos, fn_8023E724(i));
-                entry->mDistance = fastSqrt(dx * dx + dy * dy);
-                entry->mAngle = atan2s(-dx, -dy);
-                entry->mActive = TRUE;
+                Vec3f_Copy(&self->mPlayers[i].mPos, fn_8023E724(i));
+                self->mPlayers[i].mDistance = fastSqrt(dx * dx + dy * dy);
+                self->mPlayers[i].mAngle = atan2s(-dx, -dy);
+                self->mPlayers[i].mActive = TRUE;
                 fn_80230AD4(i);
                 fn_8022CA6C(i, 5, 0);
             }
         }
-        if (entry->mActive && fn_80230188(i) && !fn_8022D75C(i)) {
-            if (entry->mDistance > lbl_80541414) {
-                entry->mDistance -= lbl_80541414;
+        if (self->mPlayers[i].mActive && fn_80230188(i) && !fn_8022D75C(i)) {
+            if (self->mPlayers[i].mDistance > lbl_80541414) {
+                self->mPlayers[i].mDistance -= lbl_80541414;
             } else {
-                entry->mDistance = lbl_80541400;
+                self->mPlayers[i].mDistance = lbl_80541400;
             }
-            entry->mPos.x = entry->mDistance * sins(entry->mAngle) + self->mPos.x;
-            entry->mPos.y = entry->mDistance * coss(entry->mAngle) + (lbl_80541404 + self->mPos.y);
-            fn_802303FC(i, &entry->mPos, 0xFF);
-            if (entry->mDistance < lbl_80541418) {
+            self->mPlayers[i].mPos.x = self->mPlayers[i].mDistance * sins(self->mPlayers[i].mAngle) + self->mPos.x;
+            self->mPlayers[i].mPos.y =
+                self->mPlayers[i].mDistance * coss(self->mPlayers[i].mAngle) + (lbl_80541404 + self->mPos.y);
+            fn_802303FC(i, &self->mPlayers[i].mPos, 0xFF);
+            if (self->mPlayers[i].mDistance < lbl_80541418) {
                 fn_80230224(i, 0);
             }
         }

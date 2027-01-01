@@ -5609,6 +5609,7 @@ extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
     }
 }
 
+#ifndef J2D_DECLS_AT_TOP
 /* the GX write gather pipe */
 typedef union PPCWGPipe {
     u8 u8;
@@ -5634,6 +5635,7 @@ static inline void GXTexCoord2s16(const s16 s, const s16 t) {
     GXWGFifo.s16 = s;
     GXWGFifo.s16 = t;
 }
+#endif
 
 extern "C" {
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                /* PSMTXConcat */

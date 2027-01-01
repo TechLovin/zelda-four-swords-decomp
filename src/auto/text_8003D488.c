@@ -163,8 +163,6 @@ public:
 /* Looks the files up by path (vtable lbl_804954C8) */
 class JAUStreamPathMgr : public JAIStreamDataMgr, public JAUStreamPathTable {
 public:
-    JAUStreamPathMgr() {}
-
     /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id); /* fn_8003C820 */
     /* 0x0C */ virtual ~JAUStreamPathMgr();                   /* fn_8003C878 */
 }; // size 0x8

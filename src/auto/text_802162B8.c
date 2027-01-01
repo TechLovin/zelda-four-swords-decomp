@@ -41,7 +41,8 @@ typedef struct UnkScene {
     /* 0xD0 */ f32 mTop;
 } UnkScene;
 
-extern f32 lbl_80539D44[];     // __float_epsilon
+extern s32 lbl_80539D44[]; // __float_epsilon
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern const f32 lbl_8053FBD8; // 16.0f
 extern const f32 lbl_8053FBDC; // 17.5f
 extern const f32 lbl_8053FBE0; // 32.0f

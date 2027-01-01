@@ -16,7 +16,32 @@ typedef struct UnkStruct_8050EC80 {
     /* 0x14 */ UnkEntry_8050EC80 mEntries[43];
 } UnkStruct_8050EC80;
 
+typedef struct UnkState_803B9160 {
+    /* 0x00 */ u8 unk_0x00[4][8];
+    /* 0x20 */ u8 unk_0x20[8];
+    /* 0x28 */ u8 unk_0x28;
+    /* 0x29 */ u8 unk_0x29[8];
+    /* 0x31 */ u8 unk_0x31[8];
+    /* 0x39 */ u8 unk_0x39[8];
+    /* 0x41 */ u8 unk_0x41;
+    /* 0x42 */ u8 unk_0x42;
+    /* 0x43 */ u8 unk_0x43;
+    /* 0x44 */ u8 unk_0x44;
+} UnkState_803B9160; // size 0x45
+
+typedef struct UnkStruct_803B9160 {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ UnkState_803B9160 unk_0x04;
+    /* 0x4C */ s32 unk_0x4C[8];
+    /* 0x6C */ s32 unk_0x6C[8];
+    /* 0x8C */ s32 unk_0x8C;
+    /* 0x90 */ s32 unk_0x90;
+    /* 0x94 */ UnkState_803B9160 unk_0x94; // same fields as unk_0x04
+} UnkStruct_803B9160;
+
 extern UnkStruct_8050EC80 lbl_8050EC80;
+extern const s32 lbl_80476548[8];
+extern u8 lbl_804AFB3C[]; /* vtable */
 
 static inline UnkEntry_8050EC80* getEntry(s32 entry) {
     return &lbl_8050EC80.mEntries[entry];

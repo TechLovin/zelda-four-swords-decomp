@@ -123,9 +123,9 @@ void fn_802A6600(UnkActor* self) {
     fn_8022ADE4();
 
     total = 0;
-    for (i = 0; i < 4; i++) {
-        if (isPlayerBitSet(i) == TRUE) {
-            total += fn_80236228(i);
+    for (player = 0; player < 4; player++) {
+        if (isPlayerBitSet(player) == TRUE) {
+            total += fn_80236228(player);
         }
     }
 

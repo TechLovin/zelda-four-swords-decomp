@@ -88,7 +88,8 @@ s32 fn_8028FC2C(UnkPlayer* player) {
 
     int stage = fn_802D6A9C()->unk_0x4;
     int area = fn_802D6A9C()->unk_0x8;
-    int room = getCurrentRoom();
+    int roomX = fn_802D6A9C()->unk_0x14;
+    int room = fn_802D6A9C()->getRoomInRow(roomX);
     int house = player->mLayer - 7;
 
     if (stage == 0 && area == 0) {

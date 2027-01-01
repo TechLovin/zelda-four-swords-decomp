@@ -38,3 +38,54 @@ static inline s32 powerOfTen(s32 exponent) {
     }
     return result;
 }
+
+BOOL fn_8043CB24(UnkClass_8053AED0* self, s32 value, f32 x, f32 y, f32 scale, u8 alpha, u8 color, u8 digits, u8 showZeros) {
+    if (self->mNumberCount < NUMBER_MAX) {
+        s32 i;
+        s32 divisor = 1;
+        u8 isStarted = FALSE;
+
+        self->mNumberX[self->mNumberCount] = x - 0.5f * (19.0f * (digits % 2) * scale) - 16.0f * (digits >> 1) * scale;
+        self->mNumberY[self->mNumberCount] = y - 0.5f * (19.0f * scale);
+        self->mNumberScale[self->mNumberCount] = scale;
+        self->mNumberAlpha[self->mNumberCount] = alpha;
+        self->mDigitCount[self->mNumberCount] = digits;
+        for (i = 0; i < DIGIT_MAX; i++) {
+            self->mDigits[i][self->mNumberCount] = DIGIT_NONE;
+        }
+        if (showZeros) {
+            isStarted = TRUE;
+        }
+        for (i = 0; i < digits; i++) {
+            divisor *= 10;
+        }
+        if (value > divisor - 1) {
+            value = divisor - 1;
+        }
+        if (value < 0) {
+            value = 0;
+        }
+        divisor /= 10;
+        for (i = 0; i < digits - 1; i++) {
+            s32 digit = value / divisor;
+            value %= divisor;
+            if (!isStarted && digit == 0) {
+                self->mDigits[i][self->mNumberCount] = DIGIT_NONE;
+            } else {
+                if (!isStarted) {
+                    isStarted = TRUE;
+                }
+                self->mDigits[i][self->mNumberCount] = digit;
+            }
+            divisor /= 10;
+        }
+        self->mDigits[digits - 1][self->mNumberCount] = value;
+        if (color > 5) {
+            color = 5;
+        }
+        self->mNumberColor[self->mNumberCount] = color;
+        self->mNumberCount++;
+        return TRUE;
+    }
+    return FALSE;
+}

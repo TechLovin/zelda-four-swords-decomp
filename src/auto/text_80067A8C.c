@@ -2974,9 +2974,10 @@ f64 fn_8007023C(f64 x) {
     }
 }
 
-void fn_8006E100(void);
-void fn_80070314(void) {
-    fn_8006E100();
+f64 fn_8006E100(f64 x); /* __ieee754_asin */
+/* asin */
+f64 fn_80070314(f64 x) {
+    return fn_8006E100(x);
 }
 
 void fn_8006E338(void);
@@ -4067,8 +4068,8 @@ s32 fn_800739A8(void* buffer, u32 count) {
         }
     }
 
-    error = 0;
     cmd = 0xA0010000;
+    error = 0;
     while (count != 0) {
         qLen = QueueLength();
         if (qLen < 0) {

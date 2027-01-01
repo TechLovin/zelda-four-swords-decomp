@@ -1949,6 +1949,67 @@ void fn_800E5C10(JFWDisplay* self, GXColor color) {
     u16 height = lbl_8053A980->mRenderMode->efbHeight;
     fn_800E5C54(self, 0, 0, width, height, color);
 }
+
+#pragma use_lmw_stmw on
+void fn_800E5C54(JFWDisplay* self, s32 x, s32 y, s32 width, s32 height, GXColor color) {
+    Mtx44 mtx;
+    u16 fbWidth = lbl_8053A980->mRenderMode->fbWidth;
+    u16 efbHeight = lbl_8053A980->mRenderMode->efbHeight;
+
+    fn_80046FB4(mtx, 0.0f, efbHeight, 0.0f, fbWidth, 0.0f, 1.0f);
+    fn_8005FCC4(mtx, 1); /* GX_ORTHOGRAPHIC */
+    fn_8006000C(0.0f, 0.0f, fbWidth, efbHeight, 0.0f, 1.0f);
+    fn_800600C0(0, 0, fbWidth, efbHeight);
+
+    fn_8005FDF4(lbl_8049BE20, 0);
+    fn_8005FE94(0);
+    fn_8005AD7C();
+    fn_8005A464(9, 1);           /* GX_VA_POS, GX_DIRECT */
+    fn_8005A464(13, 1);          /* GX_VA_TEX0, GX_DIRECT */
+    fn_8005ADB4(0, 9, 0, 2, 0);  /* GX_POS_XY, GX_U16 */
+    fn_8005ADB4(0, 13, 1, 0, 0); /* GX_TEX_ST, GX_U8 */
+    fn_8005D3C8(0);
+    fn_8005D404(4, 0, 0, 0, 0, 0, 2); /* GX_COLOR0A0 */
+    fn_8005D404(5, 0, 0, 0, 0, 0, 2); /* GX_COLOR1A1 */
+    fn_8005B93C(1);
+    fn_8005B6BC(0, 1, 4, 60, 0, 125); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+    fn_8005DC74(&lbl_804BA5D4, 0);
+    fn_8005F11C(1);
+    fn_8005EBC4(1, color);            /* GX_TEVREG0 */
+    fn_8005EF80(0, 0, 0, 0xFF);       /* GX_COLOR_NULL */
+    fn_8005EA6C(0, 15, 15, 15, 2);    /* GX_CC_ZERO x3, GX_CC_C0 */
+    fn_8005EAF4(0, 0, 0, 0, 1, 0);
+    fn_8005EAB0(0, 7, 7, 7, 1);       /* GX_CA_ZERO x3, GX_CA_A0 */
+    fn_8005EB5C(0, 0, 0, 0, 1, 0);
+    fn_8005EEB0(7, 0, 1, 7, 0);       /* GX_ALWAYS, GX_AOP_OR, GX_ALWAYS */
+    fn_8005EEF4(2, 0x16, 0);          /* GX_ZT_REPLACE, GX_TF_Z24X8 */
+    fn_8005F56C(0);
+    fn_8005F48C(0, 0, 0, 5);          /* GX_BM_NONE, GX_LO_NOOP */
+    if (self->mEnableAlpha) {
+        fn_8005F50C(1);
+        fn_8005F6A0(1, color.a);
+    }
+    fn_8005F538(1, 7, 1); /* GX_ALWAYS */
+    fn_8005C46C(2);       /* GX_CULL_BACK */
+
+    fn_8005C24C(0x80, 0, 4); /* GX_QUADS, GX_VTXFMT0 */
+    GXPosition2u16(x, y);
+    GXTexCoord2u8(0, 0);
+    GXPosition2u16(x + width, y);
+    GXTexCoord2u8(1, 0);
+    GXPosition2u16(x + width, y + height);
+    GXTexCoord2u8(1, 1);
+    GXPosition2u16(x, y + height);
+    GXTexCoord2u8(0, 1);
+
+    fn_8005EEF4(0, 0x16, 0); /* GX_ZT_DISABLE */
+    fn_8005F56C(1);
+    if (self->mEnableAlpha) {
+        fn_8005F6A0(0, color.a);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 
 void fn_8004CF18(void);                                          /* VIFlush */

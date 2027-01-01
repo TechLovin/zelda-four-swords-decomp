@@ -78,7 +78,7 @@ typedef struct J2DTevStage {
     u8 getColorD() const { return mData[3] & 0x0F; }
     u8 getAlphaA() const { return (mData[6] & 0xE0) >> 5; }
     u8 getAlphaB() const { return (mData[6] >> 2) & 7; }
-    u8 getAlphaC() const { return ((mData[6] & 3) << 1) | (mData[7] >> 7); }
+    u8 getAlphaC() const { return ((mData[6] & 3) << 1) | ((mData[7] >> 7) & 1); }
     u8 getAlphaD() const { return (mData[7] >> 4) & 7; }
 
     u8 getCBias() const { return mData[1] & 3; }
@@ -1920,6 +1920,47 @@ extern "C" bool fn_800A7D48(J2DTevBlock1* self, u32 index, const ResTLUT* tlut) 
 
 extern "C" void fn_800A7E10(J2DTevBlock1* self) {
     self->mUndeleteFlag &= 0x80;
+}
+
+extern "C" void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                               /* GXSetTevColorIn */
+extern "C" void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                               /* GXSetTevAlphaIn */
+extern "C" void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);        /* GXSetTevColorOp */
+extern "C" void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);        /* GXSetTevAlphaOp */
+extern "C" void fn_8005EC40(s32 id, GXColorS10 color);                                            /* GXSetTevColorS10 */
+extern "C" void fn_8005ECBC(s32 id, J2DGXColor color);                                            /* GXSetTevKColor */
+extern "C" void fn_8005ED30(s32 stage, s32 sel);                                                  /* GXSetTevKColorSel */
+extern "C" void fn_8005ED8C(s32 stage, s32 sel);                                                  /* GXSetTevKAlphaSel */
+extern "C" void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel);                                   /* GXSetTevSwapMode */
+extern "C" void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);                  /* GXSetTevSwapModeTable */
+extern "C" void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);                            /* GXSetTevOrder */
+extern "C" void fn_8005F11C(u8 numStages);                                                        /* GXSetNumTevStages */
+extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage);                                   /* J2DIndTevStage::load */
+extern "C" void fn_800A7E20(J2DTevBlock1* self) {
+    ((J2DTevBlock*)self)->loadTexture(0, 0);
+    fn_8005EF80(0, self->mTevOrder[0].mTexCoordID, self->mTevOrder[0].mTexMapID, self->mTevOrder[0].mColorChannelID);
+    for (int i = 0; i < 4; i++) {
+        fn_8005EC40(i != 3 ? i + 1 : 0, *(GXColorS10*)&self->mTevColor[i]);
+    }
+    fn_8005F11C(1);
+    fn_8005EA6C(0, self->mTevStage[0].getColorA(), self->mTevStage[0].getColorB(), self->mTevStage[0].getColorC(),
+                self->mTevStage[0].getColorD());
+    fn_8005EAB0(0, self->mTevStage[0].getAlphaA(), self->mTevStage[0].getAlphaB(), self->mTevStage[0].getAlphaC(),
+                self->mTevStage[0].getAlphaD());
+    fn_8005EAF4(0, self->mTevStage[0].getCOp(), self->mTevStage[0].getCBias(), self->mTevStage[0].getCScale(),
+                self->mTevStage[0].getCClamp(), self->mTevStage[0].getCReg());
+    fn_8005EB5C(0, self->mTevStage[0].getAOp(), self->mTevStage[0].getABias(), self->mTevStage[0].getAScale(),
+                self->mTevStage[0].getAClamp(), self->mTevStage[0].getAReg());
+    fn_8005ED30(0, self->mTevKColorSel[0] != 0xFF ? self->mTevKColorSel[0] : 0);
+    fn_8005ED8C(0, self->mTevKAlphaSel[0] != 0xFF ? self->mTevKAlphaSel[0] : 0);
+    for (int i = 0; i < 4; i++) {
+        fn_8005ECBC(i, self->mTevKColor[i]);
+    }
+    fn_8005EDE8(0, self->mTevStage[0].getRasSel(), self->mTevStage[0].getTexSel());
+    for (int i = 0; i < 4; i++) {
+        fn_8005EE30(i, self->mTevSwapModeTable[i].getR(), self->mTevSwapModeTable[i].getG(),
+                    self->mTevSwapModeTable[i].getB(), self->mTevSwapModeTable[i].getA());
+    }
+    fn_800B6074(&self->mIndTevStage[0], 0);
 }
 
 extern "C" void fn_800A806C(J2DTevBlock1* self, s32 texMapID, u32 index) {

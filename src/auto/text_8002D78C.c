@@ -455,11 +455,10 @@ extern "C" void* fn_8002DD34(const void* stream, JKRHeap* heap) {
     }
     s32 freeSize = fn_80083A3C(heap);
     const THeader* header = (const THeader*)stream;
-    void* block = fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
-    if (block != NULL) {
-        block = fn_8002E90C((JASBasicWaveBank*)block);
+    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
+    if (waveBank != NULL) {
+        waveBank = fn_8002E90C(waveBank);
     }
-    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)block;
     if (waveBank == NULL) {
         return NULL;
     }

@@ -1471,6 +1471,14 @@ typedef struct J2DAnmTevRegKey {
     /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;
     /* 0x4C */ J2DAnmTevRegKeyTable* mAnmCRegKeyTable;
     /* 0x50 */ J2DAnmTevRegKeyTable* mAnmKRegKeyTable;
+    /* 0x54 */ s16* mCRValues;
+    /* 0x58 */ s16* mCGValues;
+    /* 0x5C */ s16* mCBValues;
+    /* 0x60 */ s16* mCAValues;
+    /* 0x64 */ s16* mKRValues;
+    /* 0x68 */ s16* mKGValues;
+    /* 0x6C */ s16* mKBValues;
+    /* 0x70 */ s16* mKAValues;
 } J2DAnmTevRegKey;
 
 #pragma cplusplus on

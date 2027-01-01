@@ -169,8 +169,8 @@ void fn_8036FDAC(UnkActor_8036FDAC* self) {
     self->unk_0x3AC = 0;
     self->unk_0x244.zero();
     self->unk_0x250.zero();
-    self->unk_0x25C = 0.0f;
-    self->unk_0x260 = 0.0f;
+    self->unk_0x25C = lbl_80542DC4;
+    self->unk_0x260 = lbl_80542DC4;
     for (i = 0; i < 4; i++) {
         self->unk_0x374[i] = 0;
         self->unk_0x384[i] = 0;

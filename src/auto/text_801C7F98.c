@@ -107,8 +107,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EEC8;
 }
 
-static inline s32 RingIndex_getIndex(RingIndex* self) {
+static inline u8 RingIndex_getIndex(RingIndex* self) {
     return self->index;
+}
+
+static inline void RingIndex_saveIndex(RingIndex* self, u8* index) {
+    *index = self->index;
 }
 
 static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
@@ -191,10 +195,10 @@ void fn_801C7F98(UnkActor* self) {
     } else {
         Vec3f nextPos(fn_800FE294(fn_80214244(&self->route), next));
         Vec3f prevPos(fn_800FE294(fn_80214244(&self->route), prev));
-        f32 nextX = nextPos.x - self->unk_0x32C.x;
         f32 nextY = nextPos.y - self->unk_0x32C.y;
-        f32 prevX = prevPos.x - self->unk_0x32C.x;
+        f32 nextX = nextPos.x - self->unk_0x32C.x;
         f32 prevY = prevPos.y - self->unk_0x32C.y;
+        f32 prevX = prevPos.x - self->unk_0x32C.x;
         f32 prevTurn = fabsf((s16)(angle - atan2Angle(prevX, prevY)));
         f32 nextTurn = fabsf((s16)(angle - atan2Angle(nextX, nextY)));
 

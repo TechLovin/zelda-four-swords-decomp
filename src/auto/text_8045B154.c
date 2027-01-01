@@ -105,11 +105,12 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
     return max * (value.f - 1.0f);
 }
 
+/* largest value below 1 */
+static inline f32 Random_getLimit(void) { return 1.0f - FLT_EPSILON; }
+
 /* about -max to max */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-        f32 limit = 1.0f - FLT_EPSILON;
-
-    return Random_getFloatMax(self, 2.0f * max) - max * limit;
+    return Random_getFloatMax(self, 2.0f * max) - max * Random_getLimit();
 }
 
 extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
@@ -175,8 +176,7 @@ extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
             if (groupID == 1) {
                 fn_80026304(&(*handle)->mMove, lbl_80491680[index], 0);
             } else if (groupID == 2) {
-                f32 pitch = 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f);
-                fn_80026304(&(*handle)->mMove, pitch, 0);
+                fn_80026304(&(*handle)->mMove, 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
             }
         }
     }

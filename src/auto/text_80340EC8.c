@@ -58,13 +58,13 @@ void fn_801F06F0(UnkActor_80340EC8* self, const char* fileName, s32 index, f32 s
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_805422C0;
-    mtx[0][2] = lbl_805422C0;
-    mtx[1][0] = lbl_805422C0;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_805422C0;
-    mtx[2][0] = lbl_805422C0;
-    mtx[2][1] = lbl_805422C0;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -101,4 +101,30 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80340EC8(UnkActor_80340EC8* self) {
+    if (self->mState == 8 || self->mState == 11) {
+        UnkDrawParams params;
+        Mtx mtx;
+
+        UnkDrawParams_init(&params);
+        fn_80046898(mtx);
+        params.unk_0x2E = 0x40;
+        if (self->mState == 8) {
+            f32 scaleX = self->unk_0x250;
+            f32 scaleY = lbl_805422B8 - lbl_805422BC * scaleX;
+
+            Mtx_setScale(mtx, scaleX, scaleY, scaleY);
+        } else {
+            f32 scaleX = self->unk_0x250;
+            f32 scaleY = lbl_805422BC - scaleX;
+
+            Mtx_setScale(mtx, scaleX, scaleY, scaleY);
+        }
+        params.mMtx = &mtx;
+        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, lbl_805422C4, lbl_805422C4, &params, 7);
+    } else if (self->mState >= 4 && self->mState <= 7) {
+        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, lbl_805422C4, lbl_805422C4, NULL, 7);
+    }
 }

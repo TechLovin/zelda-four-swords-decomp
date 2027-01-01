@@ -63,7 +63,48 @@ static inline u8* expandData(UnkStruct_802F9BE8* self, u8* src) {
     return src;
 }
 
+static inline u16* getBuffer(UnkStruct_802F9BE8* self, s32 index, u32 offset) {
+    if (index >= 0 && index < 4) {
+        return &self->unk_0x28[index][offset / 2];
+    } else if (index >= 4 && index < 8) {
+        return &self->unk_0x28[index][offset / 2];
+    } else {
+        return &self->unk_0x28[index][offset / 2];
+    }
+}
+
 static inline u16 makeU16(u8 low, u8 high) {
     return (high << 8) | low;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F99DC(UnkStruct_802F9BE8* self, u8* src, s32 offset, s32 index, u32 dstOffset, u32 size) {
+    u32 end;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x2000;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
+    u8* data = expandData(self, src) + offset;
+    u16* dst;
+    if (index >= 0 && index < 4) {
+        dst = &self->unk_0x28[index][dstOffset / 2];
+    } else if (index >= 4 && index < 8) {
+        dst = &self->unk_0x28[index][dstOffset / 2];
+    } else {
+        dst = &self->unk_0x28[index][dstOffset / 2];
+    }
+
+    for (u32 i = 0; i < end; i += 2) {
+        dst[i / 2] = makeU16(data[i], data[i + 1]);
+    }
 }
 #pragma cplusplus reset

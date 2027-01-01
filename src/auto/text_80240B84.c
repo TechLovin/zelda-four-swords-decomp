@@ -91,15 +91,15 @@ static inline s32 getTurn(const UnkPlayer* player) {
 
 /* position of this player behind the leader, 0 for the leader */
 static inline s32 getOrder(const UnkPlayer* player) {
-    s32 index;
-    s32 leader;
-    s32 i;
     s32 num;
+    s32 i;
+    s32 leader;
+    s32 index;
 
-    if (player->mLeader < 0) {
+    leader = player->mLeader;
+    if (leader < 0) {
         return 0;
     }
-    leader = player->mLeader;
     num = 0;
     index = player->mIndex;
     for (i = 0; i < index; i++) {

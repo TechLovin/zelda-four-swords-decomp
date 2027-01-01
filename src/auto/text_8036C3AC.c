@@ -151,10 +151,6 @@ static inline void findGol2(Actor* self) {
     }
 }
 
-static inline void findTarget(Actor* self, u32) {
-    findGol2(self);
-}
-
 static inline void createEmitters(Actor* self, const Vec3f* pos) {
     for (s32 i = 0; i < 5; i++) {
         self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_80474CE0[i], 0, lbl_80474CEC[i], NULL, NULL, 1, lbl_80542C58);

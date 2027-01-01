@@ -17,7 +17,7 @@ typedef struct UnkStruct_8050EC80 {
 } UnkStruct_8050EC80;
 
 typedef struct UnkState_803B9160 {
-    /* 0x00 */ u8 unk_0x00[4][8];
+    /* 0x00 */ u8 unk_0x00[4 * 8];
     /* 0x20 */ u8 unk_0x20[8];
     /* 0x28 */ u8 unk_0x28;
     /* 0x29 */ u8 unk_0x29[8];

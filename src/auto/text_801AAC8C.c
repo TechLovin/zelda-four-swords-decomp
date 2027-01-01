@@ -69,11 +69,6 @@ extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const char* lbl_804A3020[]; /* texture names */
 
-extern const f32 lbl_8053E740; /* -1.0f */
-extern const f32 lbl_8053E744; /* 0.0f */
-extern const f32 lbl_8053E748; /* -5.0f */
-extern const f32 lbl_8053E74C; /* -3.0f */
-
 void fn_801EFD34(UnkActor_801AAC8C* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 void fn_801AAC8C(UnkActor_801AAC8C* self);
 }

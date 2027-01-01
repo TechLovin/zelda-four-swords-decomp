@@ -140,11 +140,13 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
+    x = lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
+    return x;
 }
 
 void fn_80169DCC(UnkActor* self) {
     s32 i;
+    s32 angle;
     f32 x;
     f32 y;
     f32 lengthSq;
@@ -186,14 +188,14 @@ void fn_80169DCC(UnkActor* self) {
     self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D8A8;
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
-    y = lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
-    x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
+    angle = lbl_804A0718[self->mDirection];
+    y = lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, angle);
+    x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, angle);
     lengthSq = x * x + y * y;
     if (!(lengthSq <= lbl_8053D8D8 * lbl_80539D44[0])) {
-        f32 scale = invSqrt(lengthSq);
-
-        x *= scale;
-        y *= scale;
+        toInvSqrt(&lengthSq);
+        x *= lengthSq;
+        y *= lengthSq;
     }
     if (self->unk_0x25C != 0) {
         self->mVelocity.x = lbl_8053D8E4 * x;

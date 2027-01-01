@@ -146,6 +146,7 @@ void fn_80043568(void* mutex);                            /* OSLockMutex */
 void fn_80043644(void* mutex);                            /* OSUnlockMutex */
 s32 fn_80083A68(JKRHeap* heap);                           /* JKRHeap::getTotalFreeSize */
 void fn_80082448(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::recycleFreeBlock */
+void fn_8008262C(JKRExpHeap* self, CMemBlock* block);     /* JKRExpHeap::joinTwoBlocks */
 
 /* JKRExpHeap.cpp's strings */
 extern const char lbl_8045E300[] = ":::cannot alloc memory (0x%x byte).\n";

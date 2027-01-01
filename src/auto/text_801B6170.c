@@ -114,7 +114,7 @@ void fn_801B6170(UnkActor* self) {
         Vec3f pos;
 
         Vec3f_copy(&pos, &self->mPos);
-        UnkBox_getPoint(&box, &pos, lbl_8053EA88);
+        UnkBox_getCenter(&box, &pos);
         Vec3f_copy(&pos, &self->mPos);
         pos.x += lbl_8053EA8C;
         pos.y += lbl_8053EA90;

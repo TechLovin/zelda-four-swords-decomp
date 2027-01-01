@@ -139,10 +139,16 @@ static inline void UnkEffect_stop(UnkEffect* self) {
 }
 
 static inline u8 isPlayerBitSet(s32 index) {
+    u8 result;
+
     if (index < 0) {
         return FALSE;
     }
-    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) ? TRUE : FALSE;
+    result = TRUE;
+    if (!(lbl_8053AAF8->unk_0x82 & (u8)(1 << index))) {
+        result = FALSE;
+    }
+    return result;
 }
 
 static inline BOOL setUnk28C(f32 value) {

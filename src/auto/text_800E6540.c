@@ -2416,7 +2416,8 @@ JPAEmitterManager* fn_800EBA98(JPAEmitterManager* self, u32 ptclMax, u32 emitter
     JPAEmitterWorkData* work;
     u32 count;
     u32 i;
-    s32 j;
+    u32 j;
+    s32 k;
 
     fn_80086F44(&self->mFreeList);
     self->mPtclFreeList.mFirst = NULL;
@@ -2439,8 +2440,8 @@ JPAEmitterManager* fn_800EBA98(JPAEmitterManager* self, u32 ptclMax, u32 emitter
     count = self->mPtclMaxNum;
     nodes = (JPANode*)fn_800671B0(fn_80084514(count * sizeof(JPANode) + 0x10, heap, 0), (void*)fn_800EBD00,
                                   (void*)fn_800EBCC4, sizeof(JPANode), count);
-    for (i = 0; i < self->mPtclMaxNum; i++) {
-        JPAList_push_back(&self->mPtclFreeList, &nodes[i]);
+    for (j = 0; j < self->mPtclMaxNum; j++) {
+        JPAList_push_back(&self->mPtclFreeList, &nodes[j]);
     }
 
     /* new (heap, 0) JSUPtrList[mGroupNum] */
@@ -2449,8 +2450,8 @@ JPAEmitterManager* fn_800EBA98(JPAEmitterManager* self, u32 ptclMax, u32 emitter
                                                (void*)fn_800EBC94, (void*)fn_800EBDC8, sizeof(JSUPtrList), count);
 
     self->mResMgrs = (JPAResourceManager**)fn_80084514(self->mResMgrNum * sizeof(JPAResourceManager*), heap, 0);
-    for (j = 0; j < self->mResMgrNum; j++) {
-        self->mResMgrs[j] = NULL;
+    for (k = 0; k < self->mResMgrNum; k++) {
+        self->mResMgrs[k] = NULL;
     }
 
     /* new (heap, 0) JPAEmitterWorkData */
@@ -3382,7 +3383,7 @@ void fn_800F2FD4(JPAResource* self, JPAEmitterWorkData* work) {
     }
 }
 
-#pragma auto_inline off
+#pragma dont_inline on
 void fn_800F310C(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx scaleMtx;
     Mtx rotMtx;
@@ -3407,15 +3408,21 @@ void fn_800F310C(JPAResource* self, JPAEmitterWorkData* work) {
     fn_800468F8(work->mGlobalSR, rotMtx, work->mGlobalRot);
     fn_800468F8(work->mGlobalRot, scaleMtx, work->mEmitterMtx);
     emitter = work->mEmitter;
-    TVec3f_set(&work->mEmitterPos, emitter->mLocalTrans.x, emitter->mLocalTrans.y, emitter->mLocalTrans.z);
+    work->mEmitterPos.x = emitter->mLocalTrans.x;
+    work->mEmitterPos.y = emitter->mLocalTrans.y;
+    work->mEmitterPos.z = emitter->mLocalTrans.z;
     emitter = work->mEmitter;
-    TVec3f_mul(&work->mPublicScale, &emitter->mGlobalScl, &emitter->mLocalScl);
+    *(__vec2x32float__*)&work->mPublicScale.x =
+        ((const __vec2x32float__*)emitter)[0x13] * ((const __vec2x32float__*)emitter)[0];
+    work->mPublicScale.z = emitter->mGlobalScl.z * emitter->mLocalScl.z;
     fn_800EEE60(&work->mEmitter->mLocalDir, work->mDirectionMtx);
     emitter = work->mEmitter;
-    TVec3f_set(&work->mGlobalScl, emitter->mGlobalScl.x, emitter->mGlobalScl.y, emitter->mGlobalScl.z);
+    work->mGlobalScl.x = emitter->mGlobalScl.x;
+    work->mGlobalScl.y = emitter->mGlobalScl.y;
+    work->mGlobalScl.z = emitter->mGlobalScl.z;
     fn_80046E84(mtx, &work->mEmitter->mLocalTrans, &work->mGlobalPos);
 }
-#pragma auto_inline reset
+#pragma dont_inline reset
 
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx mtx;

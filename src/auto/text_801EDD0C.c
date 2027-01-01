@@ -188,7 +188,8 @@ void fn_801EDD0C(UnkObject_801EDC0C* __restrict self) {
         priority = 0x407;
         params.mPaletteMap.unk_0x10.rgba.a = 0;
     }
-    Mtx_initScale(mtx, 1.0f, 1.0f, maxf(1.0f + self->unk_0x554, 0.001f));
+    f32 scaleZ = 1.0f + self->unk_0x554;
+    Mtx_initScale(mtx, 1.0f, 1.0f, lbl_8053F720 >= scaleZ ? lbl_8053F720 : scaleZ);
     params.mMtx = &mtx;
     if (self->mState == 5) {
         if (self->unk_0x138 == 0) {

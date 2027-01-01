@@ -138,13 +138,7 @@ UnkScene* fn_802D6A9C(void);
 u8 fn_802D800C(UnkScene* self, s32 bit);
 }
 
-static inline u8 isLayerUnk131DF(s32 layer) {
-    return fn_802D6A9C()->unk_0x131DF[layer];
-}
 
-static inline bool isSwitchOn(s32 bit) {
-    return bit > 0 && fn_802D800C(fn_802D6A9C(), bit);
-}
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

@@ -122,3 +122,53 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 static inline UnkActor* UnkActorManager_getActor(const UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
+
+void fn_803126C8(UnkActor* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1F = 0;
+
+    if (self->mState >= 6 && self->mState < 13) {
+        self->mPosZ += self->mVelocityZ;
+        self->mVelocityZ += self->mAccelerationZ;
+        if (self->mVelocityZ <= lbl_805417E8 || self->mVelocityZ >= lbl_805417EC) {
+            self->mAccelerationZ = -self->mAccelerationZ;
+        }
+
+        params.mPaletteMap.mColor.channels.a = self->mAlpha;
+        params.unk_0x1C = 1;
+        params.unk_0x1D = 1;
+        params.unk_0x20 = 0;
+        params.unk_0x2D = 1;
+        fn_801F06F0(self, lbl_804714C0, self->unk_0x234 + 0x27B, lbl_805417F0, lbl_805417F0, &params, -1);
+    } else if (self->mState >= 13 && self->unk_0x27C == 1) {
+        s32 priority;
+
+        if ((self->mState >= 14 && self->mState < 16) || (self->mState == 16 && self->unk_0x238 > 60)) {
+            self->mPosZ += self->mVelocityZ;
+            self->mVelocityZ += self->mAccelerationZ;
+            if (self->mVelocityZ <= lbl_805417F4 || self->mVelocityZ >= lbl_805417F8) {
+                self->mAccelerationZ = -self->mAccelerationZ;
+            }
+
+            if (self->unk_0x278 >= 0) {
+                UnkActor* actor = UnkActorManager_getActor(fn_801F856C(), self->unk_0x278);
+
+                if (actor != NULL && actor->mType == 'GNEF') {
+                    fn_802ED7F0(actor, self->mPosZ);
+                }
+            }
+        }
+
+        if (self->mState < 20) {
+            params.unk_0x20 = 0;
+            priority = 7;
+        } else {
+            params.unk_0x1D = 1;
+            params.unk_0x1C = 1;
+            priority = -1;
+        }
+        fn_801F06F0(self, lbl_804714C0, self->unk_0x234 + 0x27F, lbl_805417F0, lbl_805417F0, &params, priority);
+    }
+}

@@ -222,19 +222,6 @@ static inline s32 getPushDirection(UnkActor* self) {
     return -1;
 }
 
-// Direction in which the players move the block, -1 for none
-static inline s32 getMoveDirection(UnkActor* self) {
-    s32 direction = -1;
-
-    if (!self->unk_0x2B9) {
-        direction = getPullDirection(self);
-        if (direction == -1) {
-            direction = getPushDirection(self);
-        }
-    }
-    return direction;
-}
-
 // puts the block's tiles into the layer's map
 static inline void setTiles(UnkActor* self) {
     if (!self->mHasTiles) {

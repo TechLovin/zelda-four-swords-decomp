@@ -705,7 +705,12 @@ s32 OSDisableScheduler(void);
 s32 OSEnableScheduler(void);
 void fn_80071098(GDLObj* dl, void* start, u32 length); /* GDInitGDLObj */
 
+#pragma cplusplus on
 typedef struct J3DMaterialTable {
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialNodePointer[idx]; }
+    bool isLocked() const { return unk_0x1C == 1; }
+    inline s32 createTexMtxForAnimator(J3DAnmTextureSRTKey* anm);
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ u16 mMaterialNum;
     /* 0x06 */ u16 unk_0x06;
@@ -716,6 +721,7 @@ typedef struct J3DMaterialTable {
     /* 0x18 */ void* mTextureName;
     /* 0x1C */ u16 unk_0x1C;
 } J3DMaterialTable; /* size = 0x20 */
+#pragma cplusplus reset
 
 typedef struct J3DShapeTable {
     /* 0x0 */ void* vtable;

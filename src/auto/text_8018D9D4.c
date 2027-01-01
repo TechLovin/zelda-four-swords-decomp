@@ -79,8 +79,8 @@ void fn_8018E8DC(s32 arg0, u8 arg1, s8 arg2) {
     fn_802D8050(fn_802D6A9C(), arg0, arg1, arg2);
 }
 
-void* fn_802D800C(void* manager, s32 id);
-void* fn_8018E930(s32 id) {
+u8 fn_802D800C(void* self, s32 bit);
+u8 fn_8018E930(s32 id) {
     return fn_802D800C(fn_802D6A9C(), id);
 }
 

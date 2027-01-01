@@ -1612,6 +1612,9 @@ typedef struct J3DShape {
     /* 0x00 */ void* vtable;
     /* 0x04 */ struct J3DMaterial* mMaterial;
     /* 0x08 */ u16 mIndex;
+    /* 0x0C */ u32 mFlags; /* 1: hidden */
+
+    u32 checkFlag(u32 flag) const { return mFlags & flag; }
 } J3DShape; /* the rest isn't known here */
 #pragma cplusplus reset
 

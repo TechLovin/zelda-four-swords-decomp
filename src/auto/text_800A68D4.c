@@ -1020,7 +1020,7 @@ typedef struct J2DTevSwapModeTableInfo {
 } J2DTevSwapModeTableInfo; // size 0x4
 
 inline void J2DTevSwapModeTable::setTevSwapModeTableInfo(const J2DTevSwapModeTableInfo& info) {
-    mIndex = (info.mR << 6) + ((info.mG << 4) + (info.mB << 2) + info.mA);
+    mIndex = (info.mR << 6) + (info.mG << 4) + (info.mB << 2) + info.mA;
 }
 
 typedef struct J2DMaterialInitData {

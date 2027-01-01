@@ -3737,6 +3737,9 @@ extern "C" void fn_800AF174(J2DMaterial* self) {
 
 #pragma cplusplus on
 extern "C" void* fn_800843BC(u32 size, int alignment); /* operator new(u32, int) */
+
+#pragma dont_inline on /* the J2DTevBlock constructors are in a separate file */
+/* J2DMaterial::createTevBlock(int, bool) */
 extern "C" J2DTevBlock* fn_800AF1F8(s32 stageNum, bool noAlign) {
     if (noAlign) {
         if (stageNum <= 1) {

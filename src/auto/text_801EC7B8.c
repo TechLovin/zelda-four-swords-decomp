@@ -139,12 +139,9 @@ void fn_801EC7B8(UnkActor* self) {
     f32 middleY = 0.5f * (box->top + box->bottom);
 
     for (int i = 0; i < self->mPlayerCount; i++) {
-        if (!UnkEntryList_hasId(&self->mResults, i) && isPlayerOnLayer(i, self->mLayer) &&
-            fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
-            crossed[i] = TRUE;
-            times[i] = getCrossingTime(i, goalX);
-            count++;
-        }
+        crossed[i] = TRUE;
+        times[i] = goalX;
+        count++;
     }
 
     if (count > 0) {
@@ -160,12 +157,7 @@ void fn_801EC7B8(UnkActor* self) {
                     minTime = times[i];
                 }
             }
-            fn_80215FB8(&self->mResults, first, place, times[first]);
-            fn_80215D8C(&self->mResults, first);
-            if (place == 0 && fn_80215C6C(&self->mResults, first)) {
-                self->unk_0x230 |= 0x2000;
-            }
-            crossed[first] = FALSE;
+            finishPlayer(self, crossed, times, first, place);
             count--;
             place++;
         }

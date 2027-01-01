@@ -316,12 +316,12 @@ static inline void clearAllMapFlags(void) {
 
     for (y = 0; y < 10; y++) {
         for (x = 0; x < 10; x++) {
-            int word = 0;
+            u32 word;
             int i;
 
-            do {
+            for (word = 0; word < 32; word++) {
                 clearMapFlags(y, x, word);
-            } while (++word < 32);
+            }
             for (i = 0; i < 256; i++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[y][x][i] = 0;
             }

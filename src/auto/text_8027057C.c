@@ -53,25 +53,27 @@ typedef struct UnkPlayer {
     /* 0x124D */ u8 unk_0x124D;
 } UnkPlayer; // size unknown here
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const f32 lbl_8054028C; /* 0.0f */
 
 void* fn_801F856C(void);
 s32 fn_801F7A08(void* manager, u32 type); /* first actor id with that name, -1 if none */
-u8 fn_8022E438(s32 index, s32 otherIndex);
+bool fn_8022E438(s32 index, s32 otherIndex);
 void fn_80236350(s32 index);
 void fn_802363DC(s32 index);
-u8 fn_80236890(void);
-u8 fn_80236AB4(s32 index);
-u8 fn_80236B50(s32 index);
+bool fn_80236890(void);
+bool fn_80236AB4(s32 index);
+bool fn_80236B50(s32 index);
 s32 fn_802376D8(s32 index);
-u8 fn_80239D38(void);
+bool fn_80239D38(void);
 s32 fn_80240644(UnkPlayer* player); /* leader of a player */
-u8 fn_80240808(UnkPlayer* player);  /* has a leader */
+bool fn_80240808(UnkPlayer* player); /* has a leader */
 s32 fn_802417CC(UnkPlayer* player);
-u8 fn_80243194(UnkPlayer* player, s32 otherIndex);
-u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state */
-u8 fn_8025F448(UnkPlayer* player);
+bool fn_80243194(UnkPlayer* player, s32 otherIndex);
+bool fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state */
+bool fn_8025F448(UnkPlayer* player);
+}
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;

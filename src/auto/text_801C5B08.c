@@ -182,7 +182,7 @@ static inline u8 UnkActor_checkRoute(UnkActor* self) {
         if (square(dx) + square(dy) <= lbl_8053EE74) {
             if ((u8)fn_800FD5E8(fn_80214244(&self->mRoute), nearest)) {
                 result = TRUE;
-            } else if (angleSize(self->mAngle - fn_801D02E0(self, (const Vec2f*)&pos)) <= lbl_8053EE7C &&
+            } else if (angleSize(self->mAngle - (s16)fn_801D02E0(self, (const Vec2f*)&pos)) <= lbl_8053EE7C &&
                        UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE80) {
                 result = TRUE;
             }

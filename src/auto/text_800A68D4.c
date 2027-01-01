@@ -4319,6 +4319,18 @@ extern "C" void fn_800B407C(J2DPictureEx* self, u8 textureNum);
 extern "C" void fn_800B2508(J2DPictureEx* self, u8 index, f32 blend);
 /* J2DPictureEx::isInsert */
 extern "C" bool fn_800B283C(const J2DPictureEx* self, u8 index);
+/* J2DPictureEx::isRemove */
+extern "C" bool fn_800B2C0C(J2DPictureEx* self, u8 index);
+/* J2DPictureEx::setTevOrder */
+extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
+/* J2DPictureEx::setTevStage */
+extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
+/* J2DPictureEx::setTevKColorSel */
+extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum);
+/* J2DPictureEx::setTevKAlphaSel */
+extern "C" void fn_800B45D0(J2DPictureEx* self, u8 stageNum);
+/* J2DPictureEx::shiftSetBlendRatio */
+extern "C" void fn_800B4680(J2DPictureEx* self, u8 index, f32 blend, bool isColor, bool insert);
 
 /* J2DPictureEx::append(JUTTexture*, f32) */
 extern "C" bool fn_800B22F0(J2DPictureEx* self, JUTTexture* texture, f32 blend) {

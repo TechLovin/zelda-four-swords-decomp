@@ -2183,20 +2183,6 @@ extern "C" void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);
 extern "C" void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);                            /* GXSetTevOrder */
 extern "C" void fn_8005F11C(u8 numStages);                                                        /* GXSetNumTevStages */
 extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage);                                   /* J2DIndTevStage::load */
-inline u8 J2DTevStage_getCClamp(const J2DTevStage& stage) { return (stage.mData[1] & 0x08) >> 3; }
-inline u8 J2DTevStage_getCReg(const J2DTevStage& stage) { return (stage.mData[1] & 0xC0) >> 6; }
-inline u8 J2DTevStage_getCOp(const J2DTevStage& stage) {
-    if (stage.getCBias() != 3) {
-        return stage.getCOpMode();
-    }
-    return stage.getCOpMode() + 8 + ((stage.mData[1] & 0x30) >> 3);
-}
-inline u8 J2DTevStage_getAOp(const J2DTevStage& stage) {
-    if (stage.getABias() != 3) {
-        return stage.getAOpMode();
-    }
-    return stage.getAOpMode() + 8 + ((stage.mData[5] & 0x30) >> 3);
-}
 extern "C" void fn_800A7E20(J2DTevBlock1* self) {
     ((J2DTevBlock*)self)->loadTexture(0, 0);
     fn_8005EF80(0, self->mTevOrder[0].mTexCoordID, self->mTevOrder[0].mTexMapID, self->mTevOrder[0].mColorChannelID);

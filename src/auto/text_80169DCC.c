@@ -138,8 +138,6 @@ void fn_80169DCC(UnkActor* self) {
     s32 angle;
     f32 lengthSq;
     s32 i;
-    f32 x;
-    f32 y;
 
     self->mDirection = (self->mPlayer >> 4) & 7;
     self->unk_0x25C = (self->mPlayer >> 8) & 1;

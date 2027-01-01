@@ -305,6 +305,14 @@ static inline const Vec2f* getEntryKey(s32 index) {
     return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
 }
 
+static inline void setFlags3548(int y, int x, int index, u32 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[y][x][index] = value;
+}
+
+static inline void setFlags6768(int y, int x, int index, u32 value) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[y][x][index] = value;
+}
+
 #pragma exceptions on
 u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
     u8 result = FALSE;
@@ -739,26 +747,23 @@ void fn_8016A330(void* self);
 void fn_801F7B18(void* self);
 void fn_802D3D48(UnkStruct_802D7544* self);
 void fn_802D92F0(UnkStruct_802D7544* self);
+#pragma exceptions on
 void fn_802D9CD8(UnkStruct_802D7544* self) {
-    s32 i;
-    s32 j;
+    int i;
+    int j;
+    int k;
     UnkStruct_8053AB10_24* obj;
     Vec3f pos;
 
     fn_802D3D48(self);
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
-            s32 k;
-            s32 l;
-
             for (k = 0; k < 32; k++) {
-                u32 flags = 0;
-                u32 flags2 = 0;
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = flags;
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] = flags2;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = 0;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] = 0;
             }
-            for (l = 0; l < 256; l++) {
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][l] = 0;
+            for (k = 0; k < 256; k++) {
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][k] = 0;
             }
         }
     }
@@ -776,7 +781,7 @@ void fn_802D9CD8(UnkStruct_802D7544* self) {
     Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], 0.0f);
     Vec3f_copy(&lbl_8053AB10->unk_0x20->unk_0x2368, &pos);
 }
-
+#pragma exceptions reset
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
     if (lbl_8053AAF8->unk_0x7F == 1) {
         arg0->unk_0xC4 = 36000;

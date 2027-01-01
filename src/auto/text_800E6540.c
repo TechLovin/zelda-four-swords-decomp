@@ -450,7 +450,7 @@ typedef struct JPAEmitterWorkData {
     /* 0x048 */ Mtx mDirectionMtx;
     /* 0x078 */ Mtx mGlobalSR;
     /* 0x0A8 */ Mtx mGlobalRot;
-    /* 0x0D8 */ u8 unk_0xD8[0x30];
+    /* 0x0D8 */ Mtx mEmitterMtx; // mGlobalRot with the emitter's own scale
     /* 0x108 */ TVec3f mEmitterPos;
     /* 0x114 */ TVec3f mPublicScale;
     /* 0x120 */ TVec3f mGlobalEmtrDir;

@@ -80,7 +80,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 /* same as fn_801F2740 */
-static inline u8 getTouchingPlayers(UnkActor* self, s32 player) {
+static inline s32 getTouchingPlayers(UnkActor* self, s32 player) {
     s32 layer;
     u8 mask = 0;
     s32 i;

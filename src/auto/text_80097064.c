@@ -1395,7 +1395,7 @@ void* fn_800A6454(const void* base, u32 offset);
 void* fn_800A646C(const void* base, u32 offset);
 
 void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
-void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTextureSRTKey* anm, const J3DAnmTextureSRTKeyData* data);
+void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTextureSRTKey* __restrict anm, const J3DAnmTextureSRTKeyData* __restrict data);
 void* fn_800A64B4(const void* base, u32 offset);
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data);
@@ -2209,6 +2209,37 @@ void* fn_8009AC20(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" char* fn_8009AE50(u32 size);                    /* J2DPrint::setBuffer */
+extern "C" void fn_8009AEBC(J2DPrint* self);               /* J2DPrint::setFontSize */
+extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y); /* J2DPrint::locate */
+extern "C" void fn_8009C230(J2DPrint* self);               /* J2DPrint::initiate */
+extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
+                            JUTColor black, JUTColor white, bool useFontLeading) {
+    if (lbl_8053A9A0 == 0) {
+        fn_8009AE50(0x400);
+    }
+    self->mFont = font;
+    self->mCharSpacing = charSpacing;
+    self->mLineSpacing = 32.0f;
+    if (self->mFont != 0) {
+        self->mLineSpacing = !useFontLeading ? lineSpacing : self->mFont->getLeading();
+    }
+    self->unk_0x5A = true;
+    fn_8009AF54(self, 0.0f, 0.0f);
+    self->mCharColor = *(J2DPrint::Color*)&charColor;
+    self->mGradColor = *(J2DPrint::Color*)&gradColor;
+    self->mBlack = *(J2DPrint::Color*)&black;
+    self->mWhite = *(J2DPrint::Color*)&white;
+    self->mTabWidth = self->mFont == 0 ? 80 : self->mFont->getWidth() * 4;
+    if (self->mFont != 0) {
+        fn_8009AEBC(self);
+        self->mFont->setGX(*(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+    }
+    fn_8009C230(self);
+}
+#pragma cplusplus reset
 
 #pragma auto_inline reset
 
@@ -3577,7 +3608,7 @@ void fn_800A3D28(void) {
 
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" bool fn_800A3D2C(const J2DWindowEx* __restrict self, JUTColor* black, JUTColor* white) {
+extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white) {
     if (self->mFrameMaterial[0] == NULL) {
         return false;
     }
@@ -3590,20 +3621,11 @@ extern "C" bool fn_800A3D2C(const J2DWindowEx* __restrict self, JUTColor* black,
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        const J2DGXColorS10* color = self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
-        s16 blackR = color->r;
-        s16 blackG = color->g;
-        s16 blackB = color->b;
-        s16 blackA = color->a;
+        J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
 
-        color = self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
-        s16 whiteR = color->r;
-        s16 whiteG = color->g;
-        s16 whiteB = color->b;
-        s16 whiteA = color->a;
-
-        *black = JUTColor(blackR, blackG, blackB, blackA);
-        *white = JUTColor(whiteR, whiteG, whiteB, whiteA);
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
     }
     return true;
 }
@@ -4102,6 +4124,51 @@ void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A56A8(self, (J3DAnmTextureSRTKey*)self->mAnm, (const J3DAnmTextureSRTKeyData*)data);
 }
 
+void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTextureSRTKey* anm, const J3DAnmTextureSRTKeyData* data) {
+    anm->mTrackNum = data->mTrackNum;
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mDecShift = data->mDecShift;
+    anm->mFrame = 0.0f;
+    anm->mTrackNum = data->mTrackNum;
+    anm->mScaleNum = data->mScaleNum;
+    anm->mRotNum = data->mRotNum;
+    anm->mTransNum = data->mTransNum;
+    anm->mAnmTable = fn_800A6544(data, data->mTableOffset);
+    anm->mUpdateMaterialID = fn_800A64FC(data, data->mUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mUpdateMaterialName, fn_800A64E4(data, data->mNameTabOffset));
+    anm->mUpdateTexMtxID = fn_800A64CC(data, data->mUpdateTexMtxIDOffset);
+    anm->mSRTCenter = fn_800A64B4(data, data->mSRTCenterOffset);
+    anm->mScaleData = fn_800A652C(data, data->mScaleOffset);
+    anm->mRotData = fn_800A6514(data, data->mRotOffset);
+    anm->mTransData = fn_800A652C(data, data->mTransOffset);
+    if (data->mPostNameTabOffset != 0) {
+        fn_8008E9B8(&anm->mPostUpdateMaterialName, fn_800A64E4(data, data->mPostNameTabOffset));
+    }
+    anm->mPostTrackNum = data->mPostTrackNum;
+    anm->mPostScaleNum = data->mPostScaleNum;
+    anm->mPostRotNum = data->mPostRotNum;
+    anm->mPostTransNum = data->mPostTransNum;
+    anm->mPostAnmTable = fn_800A6544(data, data->mPostTableOffset);
+    anm->mPostUpdateMaterialID = fn_800A64FC(data, data->mPostUpdateMaterialIDOffset);
+    anm->mPostUpdateTexMtxID = fn_800A64CC(data, data->mPostUpdateTexMtxIDOffset);
+    anm->mPostSRTCenter = fn_800A64B4(data, data->mPostSRTCenterOffset);
+    anm->mPostScaleData = fn_800A652C(data, data->mPostScaleOffset);
+    anm->mPostRotData = fn_800A6514(data, data->mPostRotOffset);
+    anm->mPostTransData = fn_800A652C(data, data->mPostTransOffset);
+    switch (data->mTexMtxCalcType) {
+        case 0:
+            anm->mTexMtxCalcType = 0;
+            break;
+        case 1:
+            anm->mTexMtxCalcType = 1;
+            break;
+        default:
+            anm->mTexMtxCalcType = 0;
+            break;
+    }
+}
+
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data);
 void fn_800A5DC4(J3DAnmKeyLoader* self, J3DAnmTransformFull* __restrict anm, const J3DAnmTransformFullData* __restrict data);
@@ -4536,7 +4603,7 @@ J3DTevStage* fn_800A6650(J3DTevStage* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A66B8(J3DTevStage* self, const J3DTevStageInfo* __restrict info) {
+extern "C" void fn_800A66B8(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
     J2DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
     J2DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
     J2DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,

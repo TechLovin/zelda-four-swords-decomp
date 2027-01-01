@@ -126,6 +126,27 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 void fn_8002C95C(JASDSPChannel* self);     // JASDSPChannel::updateProc
 void fn_8002CDCC(u32 index);               // JASDsp::syncFrame
 JASDspTChannel* fn_8002CE60(s32 index);    // JASDsp::getDSPHandle
+void fn_8002D0C8(JASDspTChannel* self);
+void fn_8002D104(JASDspTChannel* self);
+void fn_8002D1A4(JASDspTChannel* self);
+void fn_8002D1B0(JASDspTChannel* self);
+void fn_8002D1C0(JASDspTChannel* self);
+u8 fn_8002D1CC(JASDspTChannel* self);
+void fn_8002D410(JASDspTChannel* self);
+
+/* callback type 2; a negative result (or no callback) resets the priority */
+static inline void JASDSPChannel_notifyStop(JASDSPChannel* self) {
+    s32 result;
+
+    if (self->mCallback != NULL) {
+        result = self->mCallback(2, NULL, self->mCallbackData);
+    } else {
+        result = -1;
+    }
+    if (result < 0) {
+        self->mPriority = -1;
+    }
+}
 
 /* JAudio2's JASDsp::FxBuf */
 typedef struct JASDspFxBuf {

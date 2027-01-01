@@ -72,4 +72,68 @@ static inline bool isRemapped(void) {
     }
     return isRemapMode(lbl_8053AAF8);
 }
+
+static inline void updateEffect(UnkStruct_8013C628* self) {
+    if (lbl_8053AAF8->unk_0x4C == UNK_MODE_C) {
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x94) {
+        return;
+    }
+
+    self->mTimer++;
+    switch (self->mState) {
+        case 0:
+            if (self->mTimer >= 8) {
+                self->mTimer = 0;
+                fn_801F9484(fn_801F856C(), 'PEFF', fn_8023DE58(self->mPlayer), fn_8023E724(self->mPlayer),
+                            self->mPlayer & 3, -1, self->mPlayer);
+            }
+            break;
+        case 1:
+            if (self->mTimer >= 8) {
+                self->mTimer = 0;
+                fn_801F9484(fn_801F856C(), 'PEFF', fn_8023DE58(self->mPlayer), fn_8023E724(self->mPlayer),
+                            (self->mPlayer & 3) | 0x30, -1, self->mPlayer);
+            }
+            break;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8013C628(UnkStruct_8013C628* self, UnkArg_8013C628* arg1) {
+    if (arg1->mFlags & 1) {
+        return;
+    }
+    if (isRemapped()) {
+        if (lbl_8053AAF8->unk_0x4C == UNK_MODE_C) {
+            return;
+        }
+        if (!lbl_8053AAF8->unk_0x94) {
+            s32 player;
+            self->mTimer++;
+            switch (self->mState) {
+                case 0:
+                    if (self->mTimer < 8) {
+                        return;
+                    }
+                    self->mTimer = 0;
+                    player = self->mPlayer;
+                    fn_801F9484(fn_801F856C(), 'PEFF', fn_8023DE58(self->mPlayer), fn_8023E724(player), player & 3, -1,
+                                player);
+                    return;
+                case 1:
+                    if (self->mTimer < 8) {
+                        return;
+                    }
+                    self->mTimer = 0;
+                    player = self->mPlayer;
+                    fn_801F9484(fn_801F856C(), 'PEFF', fn_8023DE58(self->mPlayer), fn_8023E724(player),
+                                (player & 3) | 0x30, -1, player);
+                    return;
+            }
+        }
+    }
+}
 #pragma cplusplus reset

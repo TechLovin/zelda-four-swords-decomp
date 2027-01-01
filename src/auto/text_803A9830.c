@@ -88,3 +88,72 @@ void fn_803AA1F8(UnkStruct_8053ADA0* self);
 void fn_803A9AB8(UnkStruct_8053ADA0* self);
 }
 
+extern "C" void fn_803A9830(UnkStruct_8053ADA0* self) {
+    switch (self->unk_0x4C0) {
+        case 0:
+            self->unk_0x440--;
+            if (self->unk_0x440 == 0) {
+                self->unk_0x4C0 = 1;
+            }
+            break;
+        case 1:
+            self->unk_0x4C2 += 2;
+            if (self->unk_0x4C2 >= 0xFE) {
+                self->unk_0x4C2 = 0xFF;
+                self->unk_0x4C0 = 2;
+                self->unk_0x4C1 = 1;
+                lbl_8053AB10->unk_0x20->unk_0x235C = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235D = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235E = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235F = 0;
+                fn_80128C58(0xFF);
+                JUTColor color(0xFFFFFF00);
+                fn_8013A884(&color);
+            }
+            break;
+        case 2:
+            fn_803AA8F8(self);
+            break;
+        case 3:
+            fn_803AA1F8(self);
+            break;
+        case 4:
+            fn_803A9AB8(self);
+            break;
+        case 6:
+            if (self->unk_0x4C2 >= 0xF5) {
+                self->unk_0x4C2 = 0xFF;
+                if (lbl_80529DEC.unk_0x24D == 1) {
+                    self->unk_0x4C0 = 5;
+                    for (s32 i = 0; i < 4; i++) {
+                        JPABaseEmitter* emitter = self->mEmitters[i];
+                        if (emitter != 0) {
+                            emitter->mFlags |= 1;
+                            emitter->unk_0x24 = 1;
+                            self->mEmitters[i] = 0;
+                        }
+                    }
+                } else {
+                    self->unk_0x4C0 = 9;
+                }
+            } else {
+                self->unk_0x4C2 += 10;
+            }
+            break;
+        case 5:
+            if (self->unk_0x4C2 <= 10) {
+                self->unk_0x4C2 = 0;
+                lbl_8053AD68->unk_0x1D = 1;
+            } else {
+                self->unk_0x4C2 -= 10;
+            }
+            break;
+    }
+
+    self->mFrame++;
+    if (self->mFrame >= self->mAnims[self->unk_0x450]->mFrameMax) {
+        self->mFrame = 0;
+    }
+    self->mAnims[self->unk_0x450]->mFrame = self->mFrame;
+    fn_8009DB58(self->mScreens[self->unk_0x450]);
+}

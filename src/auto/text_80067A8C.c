@@ -400,6 +400,9 @@ public:
     /* 0x54 */ virtual void do_branchQuery(u16 code); /* TSequenceProcessor's */
     /* 0x58 */ virtual void unkVirtual_0x58();
 
+    bool isStackEmpty() const { return mStackSize == 0; }
+    void clearStack() { mStackSize = 0; }
+
     void pushCurrent(const char* text) {
         mStack[mStackSize] = mCurrent;
         mStackSize++;
@@ -3657,6 +3660,51 @@ void EXTIntrruptHandler(s16 interrupt, OSContext* context) {
     }
 }
 
+extern u32 IDSerialPort1_8053A768;
+extern BOOL __OSInIPL;
+extern const char* __EXIVersion;
+void TCIntrruptHandler(s16 interrupt, OSContext* context);
+void __OSEnableBarnacle(s32 chan, u32 dev);
+#pragma dont_inline on
+void EXIInit(void) {
+    u32 id;
+
+    while ((__EXIRegs[3] & 1) == 1 || (__EXIRegs[8] & 1) == 1 || (__EXIRegs[13] & 1) == 1) {
+    }
+
+    __OSMaskInterrupts(0x7F8000);
+
+    __EXIRegs[0] = 0;
+    __EXIRegs[5] = 0;
+    __EXIRegs[10] = 0;
+    __EXIRegs[0] = 0x2000;
+
+    __OSSetInterruptHandler(9, EXIIntrruptHandler);
+    __OSSetInterruptHandler(10, TCIntrruptHandler);
+    __OSSetInterruptHandler(11, EXTIntrruptHandler);
+    __OSSetInterruptHandler(12, EXIIntrruptHandler);
+    __OSSetInterruptHandler(13, TCIntrruptHandler);
+    __OSSetInterruptHandler(14, EXTIntrruptHandler);
+    __OSSetInterruptHandler(15, EXIIntrruptHandler);
+    __OSSetInterruptHandler(16, TCIntrruptHandler);
+
+    EXIGetID(0, 2, &IDSerialPort1_8053A768);
+
+    if (__OSInIPL) {
+        ((s32*)0x800030C0)[0] = ((s32*)0x800030C0)[1] = 0;
+        Ecb_804B97D8[0].idTime = Ecb_804B97D8[1].idTime = 0;
+        __EXIProbe(0);
+        __EXIProbe(1);
+    } else if (EXIGetID(0, 0, &id) && id == 0x07010000) {
+        __OSEnableBarnacle(1, 0);
+    } else if (EXIGetID(1, 0, &id) && id == 0x07010000) {
+        __OSEnableBarnacle(0, 2);
+    }
+
+    OSRegisterVersion(__EXIVersion);
+}
+#pragma dont_inline reset
+
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -4500,6 +4548,54 @@ void fn_80075D14(s32 chan, s32 ret) {
     }
     gba->ret = ret;
 }
+
+void fn_80075F70(s32 chan, s32 ret);
+#pragma dont_inline on
+void fn_80075D94(s32 chan, s32 ret) {
+    GBAControlBlock* gba = &lbl_804B9BA0[chan];
+    GBABootInfo* bootInfo = &gba->bootInfo;
+    GBACallback callback;
+
+    if (ret == 0) {
+        bootInfo->keyA = ((GBASecParam*)gba->param)->keyA;
+        bootInfo->keyB = ((GBASecParam*)gba->param)->keyB;
+
+        if (bootInfo->readbuf[3] == 0 || bootInfo->readbuf[2] == 0 ||
+            (bootInfo->keyA & (lbl_804985A0[5] << 9)) == 0 || bootInfo->readbuf[1] == 0 ||
+            bootInfo->keyA >> 15 == 0 || bootInfo->readbuf[0] == 0) {
+            ret = 3;
+        } else {
+            bootInfo->i = ~lbl_804985A0[0x24] & (bootInfo->length + lbl_804985A0[0x24]);
+            if (bootInfo->i < lbl_804985A0[0x14] << lbl_804985A0[0x21]) {
+                bootInfo->i = lbl_804985A0[0x14] << lbl_804985A0[0x21];
+            }
+            bootInfo->unk_0x64 = bootInfo->i;
+            bootInfo->i -= lbl_804985A0[0x14] << lbl_804985A0[0x21];
+            bootInfo->i >>= lbl_804985A0[0x20];
+
+            bootInfo->unk_0x1C[0] = bootInfo->keyB;
+            bootInfo->unk_0x1C[1] = bootInfo->keyB >> 8;
+            bootInfo->unk_0x1C[3] = bootInfo->keyB >> 24;
+            bootInfo->unk_0x1C[2] = bootInfo->keyB >> 16;
+
+            bootInfo->unk_0x38 = (lbl_804985A0[0x26] + 1) << lbl_804985A0[0x22];
+            bootInfo->unk_0x34 = lbl_804985A0[8];
+            bootInfo->begin = OSGetTime();
+            bootInfo->unk_0x30 = 1;
+            ret = fn_80076A2C(chan, bootInfo->unk_0x1C, bootInfo->status, fn_80075F70);
+        }
+    }
+    if (ret != 0) {
+        bootInfo->begin = 0;
+        if (bootInfo->callback != NULL) {
+            callback = bootInfo->callback;
+            bootInfo->callback = NULL;
+            callback(chan, ret);
+        }
+    }
+    gba->ret = ret;
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80076408(s32 chan, s32 ret) {

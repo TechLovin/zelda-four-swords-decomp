@@ -79,8 +79,8 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
-    Vec2f_set(center, 0.5f * (self->left - self->right) + self->right,
-              0.5f * (self->top - self->bottom) + self->bottom);
+    center->x = 0.5f * (self->left - self->right) + self->right;
+    center->y = 0.5f * (self->top - self->bottom) + self->bottom;
 }
 
 static inline void UnkBox_move(UnkBox* self, f32 x, f32 y) {

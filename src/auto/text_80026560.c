@@ -226,7 +226,7 @@ void fn_80026560(s32 type, JASAramStream* aramStream, void* arg);
 JAIStream* fn_80026590(JAIStream* self, JAIStreamMgr* mgr, JAIStreamStrategyMgr* strategyMgr);
 void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JAIAudience* audience, s32 category);
 bool fn_800266C0(JAIStream* self);
-void fn_80026874(JAIStream* self, const JAISoundParamsMove& params, const JAISoundActivity& activity);
+void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity activity); /* JAIStream::mixOut_ */
 bool fn_80026B5C(JAIStream* self);
 void fn_80026CC8(JAIStream* self);
 s32 fn_80026D88(void);

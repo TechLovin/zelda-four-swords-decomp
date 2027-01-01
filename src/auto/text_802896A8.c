@@ -199,9 +199,9 @@ static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const Un
     cosXcosZ = cosX * cosZ;
     cosXsinZ = cosX * sinZ;
 
-    mtx[2][0] = scaleX * -sinY;
     mtx[0][0] = scaleX * (cosY * cosZ);
     mtx[1][0] = scaleX * (cosY * sinZ);
+    mtx[2][0] = scaleX * -sinY;
     mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
     mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
     mtx[2][1] = scaleY * (sinX * cosY);

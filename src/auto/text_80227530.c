@@ -104,8 +104,16 @@ static inline void Rect_CopyMoved(Rect* dst, const Rect* src, f32 x, f32 y) {
     dst->bottom += y;
 }
 
-static inline s32 toLayer(u32 index) {
-    return index == 0 ? index : index + 7;
+static inline s32 toLayer(u32 params) {
+    s32 layer = (params >> 24) & 7;
+
+    return layer == 0 ? layer : layer + 7;
+}
+
+static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
 }
 
 static inline bool isPlayerOnLayer(s32 player, s32 layer) {
@@ -120,19 +128,19 @@ static inline s32 getParamsLayer(const UnkActor* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
+extern "C" void fn_80227530(UnkActor* self, Rect rect) {
     for (s32 i = 0; i < 4; i++) {
         fn_80226FC8(self, i);
-        Rect_Copy(rect, &self->mRect);
-        Rect_Move(rect, self->mPos.x, self->mPos.y);
+        Rect_CopyMoved(&rect, &self->mRect, self->mPos.x, self->mPos.y);
         if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
             s32 layer = getParamsLayer(self);
+            s32 playerLayer = fn_8023DE58(i);
 
-            if (fn_8023DE58(i) != layer) {
+            if (playerLayer != layer) {
                 continue;
             }
         }
-        if (fn_8023B0F4(i, rect, self->mLayer, lbl_8053FF70, 0)) {
+        if (fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF70, 0)) {
             if (self->unk_0x234[i] == 1) {
                 continue;
             }
@@ -147,8 +155,10 @@ extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
                     continue;
                 }
             }
-            s32 type = self->mParams & 0x7F;
-            if (fn_802317F0(i, getParamsLayer(self), &self->mPos, &self->unk_0x238, type) && self->unk_0x254 == 1) {
+            u32 params = self->mParams;
+            s32 type = params & 0x7F;
+            if (fn_802317F0(i, toLayer((params >> 24) & 7), &self->mPos, &self->unk_0x238, type) &&
+                self->unk_0x254 == 1) {
                 fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
                             i, self->mLayer, 0xC);
                 fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
@@ -163,8 +173,8 @@ extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
                 }
             }
         } else {
-            Rect_Expand(rect, lbl_8053FF78);
-            if (!fn_8023B0F4(i, rect, self->mLayer, lbl_8053FF74, 0)) {
+            Rect_Expand(&rect, lbl_8053FF78);
+            if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
                 self->unk_0x234[i] = 0;
             }
         }

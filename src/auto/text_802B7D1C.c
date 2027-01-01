@@ -135,8 +135,8 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {

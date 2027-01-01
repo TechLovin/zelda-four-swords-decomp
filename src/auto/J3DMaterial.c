@@ -121,7 +121,7 @@ static inline void J3DTevStage_setTevColorCD(J3DTevStage* self, u32 c, u32 d) {
     self->mTevColorCD = (c << 4) | d;
 }
 
-static inline void J3DTevStage_setAlphaABCD(J3DTevStage* self, u8 a, u8 b, u8 c, u8 d) {
+static inline void J3DTevStage_setAlphaABCD(J3DTevStage* self, u32 a, u8 b, u8 c, u8 d) {
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0xE0) | (a << 5);
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0x1C) | (b << 2);
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0x03) | (c >> 1);

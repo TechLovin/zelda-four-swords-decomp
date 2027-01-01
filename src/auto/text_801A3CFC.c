@@ -102,9 +102,6 @@ struct UnkActor {
 extern "C" {
 extern Mtx lbl_804C6640;       // function-local static matrix
 extern s8 lbl_8053ABC8;        // its guard
-extern const f32 lbl_8053E5D0; // 1.0f
-extern const f32 lbl_8053E5D4; // 0.0f
-extern const f32 lbl_8053E5D8; // -1.0f
 
 void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z); // PSMTXTrans
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z); // PSMTXScale

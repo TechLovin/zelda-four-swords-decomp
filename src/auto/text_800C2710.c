@@ -2503,8 +2503,8 @@ typedef struct J3DVertexBlock {
 } J3DVertexBlock; /* size = 0x40 */
 
 void* fn_800CE1EC(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
-u8* fn_800CE204(u8* base, u32 offset);           /* JSUConvertOffsetToPtr */
 
+#pragma cplusplus on
 /* The component type of an attribute in a vertex format list */
 static inline s32 getFmtType(GXVtxAttrFmtList* fmtList, s32 attr) {
     for (; fmtList->mAttr != 0xFF; fmtList++) { /* GX_VA_NULL */
@@ -2514,6 +2514,7 @@ static inline s32 getFmtType(GXVtxAttrFmtList* fmtList, s32 attr) {
     }
     return 4; /* GX_F32 */
 }
+#pragma cplusplus reset
 
 typedef struct J3DVertexBuffer {
     /* 0x00 */ J3DVertexData* mVtxData;

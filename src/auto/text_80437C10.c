@@ -158,10 +158,46 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline BOOL checkFlags(const u8* flags, u8 mask) {
+static inline u8 checkFlags(const u8* flags, u8 mask) {
     return (*flags & mask) != 0;
 }
 
 static inline void clearFlags(u8* flags, u8 mask) {
     *flags &= ~mask;
+}
+
+void fn_80437C10(UnkActor_80437F78* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        u8 mask = 1 << i;
+
+        if (checkFlags(&lbl_80529DEC.unk_0x236, mask)) {
+            UnkDrawParams params;
+            Mtx mtx;
+            void* texture;
+
+            UnkDrawParams_init(&params);
+            params.unk_0x1D = 2;
+            params.unk_0x1C = 2;
+            params.unk_0x2D = 1;
+            Mtx_setRotationScale(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08, lbl_8050DB0C.unk_0x30);
+            Mtx_setTranslation(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08);
+            params.mMtx = &mtx;
+            if (self->mDirections[i] == 0) {
+                texture = fn_804030C4('TIMG', lbl_804B16C0[i]);
+                if (self->mLayer < 8) {
+                    fn_802F745C(lbl_8053AB10->unk_0x20, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
+                }
+            } else if (self->mDirections[i] == 1) {
+                texture = fn_804030C4('TIMG', lbl_804B16D0[i]);
+                if (self->mLayer < 8) {
+                    fn_802F745C(lbl_8053AB10->unk_0x20, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
+                }
+            }
+            clearFlags(&lbl_80529DEC.unk_0x236, mask);
+        } else {
+            self->mDirections[i] = 0xFF;
+        }
+    }
 }

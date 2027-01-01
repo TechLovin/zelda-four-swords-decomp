@@ -82,8 +82,8 @@ static inline void fillPacket(void* self, s32 index, u8 arg2) {
     }
     fn_803085A4(self, index);
 
-    start = getDataPosition(index);
     count = (lbl_80541618[lbl_8053AD08] - 2) * 2;
+    start = getDataPosition(index);
     for (i = 0; i < count; i++) {
         lbl_805071E8[index][start + i] = fn_8037F0CC(index);
         if (fn_8037F1E4(index) != 3) {
@@ -122,7 +122,7 @@ static inline void fillPacket(void* self, s32 index, u8 arg2) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80307B58(void* self, int index, u8 arg2) {
+extern "C" void fn_80307B58(void* self, s32 index, u8 arg2) {
     fillPacket(self, index, arg2);
 }
 #pragma cplusplus reset

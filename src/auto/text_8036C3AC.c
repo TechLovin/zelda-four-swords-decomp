@@ -217,13 +217,6 @@ extern "C" void fn_8036C3AC(Actor* self) {
     }
     self->mPartPos[5] = self->mPos;
 
-    ActorManager* manager = fn_801F856C();
-    for (s32 i = 0, count = manager->getCount(); i < count; i++) {
-        Actor* actor = fn_801F856C()->getActor(i);
-        if (actor != NULL && actor->mName == 'GOL2') {
-            self->unk_0x2F4 = actor;
-            break;
-        }
-    }
+    findTarget(self, 'GOL2');
 }
 #pragma cplusplus reset

@@ -89,8 +89,8 @@ typedef struct J2DTevStage {
     u8 getCOpMode() const { return (mData[1] & 0x04) >> 2; }
     u8 getCBias() const { return mData[1] & 0x03; }
     u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
-    u8 getCClamp() const { return (mData[1] >> 3) & 0x01; }
-    u8 getCReg() const { return (mData[1] >> 6) & 0x03; }
+    u8 getCClamp() const { return (mData[1] & 0x08) >> 3; }
+    u8 getCReg() const { return (mData[1] & 0xC0) >> 6; }
     /* bias 3 selects a compare op, which the scale bits and the op bit pick */
     u8 getCOp() const {
         return getCBias() != 3 ? getCOpMode() : (u8)(getCOpMode() + 8 + getCScale() * 2);
@@ -1787,8 +1787,7 @@ extern "C" void fn_800A745C(J2DTevBlock1* self) {
     self->mTevKColorSel[0] = 0xFF;
     self->mTevKAlphaSel[0] = 0xFF;
     for (s32 i = 0; i < 4; i++) {
-        const J2DTevSwapModeTableInfo& info = lbl_8053BB14;
-        self->mTevSwapModeTable[i].mIndex = J2DCalcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
+        J2DTevSwapModeTable_initialize(&self->mTevSwapModeTable[i], lbl_8053BB14);
     }
     self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
     self->mPalette[0] = 0;

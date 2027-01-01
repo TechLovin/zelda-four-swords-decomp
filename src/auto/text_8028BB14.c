@@ -7,6 +7,12 @@
 #pragma cplusplus on
 
 struct Vec3f {
+    void set(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
@@ -114,5 +120,78 @@ static inline f32 bitsToFloat(u32 bits) {
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((self->getRandom() >> 9) | 0x3F800000) - lbl_805404CC;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8028BB14(UnkActor* self) {
+    self->unk_0x060.x0 = lbl_805404F0;
+    self->unk_0x060.y0 = lbl_805404F0;
+    self->unk_0x060.x1 = lbl_805404D8;
+    self->unk_0x060.y1 = lbl_805404D8;
+    self->unk_0x108 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x0B0 = 3;
+    self->unk_0x23C = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x248 = 120;
+    self->unk_0x234 = false;
+    self->unk_0x251 = false;
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 0;
+
+    const TBox2& destBox = fn_802D6A9C()->getLayerBox(self->getDestLayer());
+    f32 destX = destBox.x0;
+    f32 destY = destBox.y0;
+    f32 fromX;
+    f32 fromY;
+
+    if (self->getDestLayer() != 0) {
+        const TBox2& box = fn_802D6A9C()->getLayerBox(self->mLayer);
+
+        fromX = box.x0;
+        fromY = box.y0;
+    } else {
+        fromX = fromY = lbl_805404C0;
+    }
+
+    if (self->getDestX() == 0 && self->getDestY() == 0) {
+        self->mDestPos.x = destX + (self->mPos.x - fromX);
+        self->mDestPos.y = destY + (self->mPos.y - fromY);
+        self->mDestPos.z = lbl_805404C0;
+    } else {
+        self->mDestPos.x = lbl_805404D8 + (self->getDestX() + destX);
+        self->mDestPos.y = lbl_805404D8 + (self->getDestY() + destY);
+        self->mDestPos.z = lbl_805404C0;
+    }
+
+    self->unk_0x252 = false;
+    self->unk_0x253 = false;
+    self->unk_0x254 = false;
+    self->unk_0x255 = false;
+    self->unk_0x258 = 0;
+    self->unk_0x250 = false;
+    self->unk_0x260 = false;
+    self->unk_0x262 = false;
+    self->unk_0x263 = true;
+    self->unk_0x264 = false;
+    self->unk_0x24C = (self->mParams >> 4) & 0xF;
+    self->unk_0x25C = self->mParams & 7;
+
+    if (self->unk_0x25C == 6) {
+        s32 count = fn_80138A30(lbl_8053AAF8);
+
+        if (count >= 2) {
+            self->unk_0x25C = (s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 1;
+        } else {
+            self->unk_0x25C = 0;
+        }
+    } else if (self->unk_0x25C == 5) {
+        self->unk_0x260 = true;
+    }
+
+    if (self->unk_0x16C == -1) {
+        self->unkVirtual_0x10();
+    }
 }
 #pragma cplusplus reset

@@ -1189,6 +1189,14 @@ static inline u32 JPABaseShape_getRotType(const JPABaseShape* self) {
     return (self->mData->mFlags >> 7) & 7;
 }
 
+static inline BOOL JPABaseShape_isEnableProjection(const JPABaseShape* self) {
+    return self->mData->mFlags & 0x100000;
+}
+
+static inline u32 JPABaseShape_isEnableTexCrdAnm(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 24) & 1;
+}
+
 /* 0: no texture projection */
 static inline u32 JPABaseShape_getPrjType(const JPABaseShape* self) {
     return (self->mData->mFlags & 0x100000) ? ((self->mData->mFlags >> 24) & 1) + 1 : 0;
@@ -3903,6 +3911,63 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800F2478(JPAResource* self, JPAEmitterWorkData* work) {
+    work->mEmitter->mStatus &= ~0x80;
+    work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * JPABaseShape_getBaseSizeX(self->mBaseShape);
+    work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * JPABaseShape_getBaseSizeY(self->mBaseShape);
+
+    u32 type = JPABaseShape_getType(self->mBaseShape);
+    if (type == 0) {
+        work->mGlobalPtclSclX *= 1.02f;
+    } else if (type == 1) {
+        work->mGlobalPtclSclX *= 1.02f;
+        work->mGlobalPtclSclY *= 0.4f;
+    }
+    if (self->mExtraShape != NULL && JPAExtraShape_isEnableScale(self->mExtraShape)) {
+        work->mPivotX = JPAExtraShape_getScaleCenterX(self->mExtraShape) - 1.0f;
+        work->mPivotY = JPAExtraShape_getScaleCenterY(self->mExtraShape) - 1.0f;
+    } else {
+        work->mPivotX = work->mPivotY = 0.0f;
+    }
+    work->mDirType = JPABaseShape_getDirType(self->mBaseShape);
+    work->mRotType = JPABaseShape_getRotType(self->mBaseShape);
+    u8 isCross = JPABaseShape_getType(self->mBaseShape) == 4 || JPABaseShape_getType(self->mBaseShape) == 8;
+    work->mDLType = isCross;
+    work->mPlaneType = work->mDLType ? 2 : JPABaseShape_getBasePlaneType(self->mBaseShape);
+    work->mPrjType = JPABaseShape_getPrjType(self->mBaseShape);
+    work->mAlivePtcls = &work->mEmitter->mAlivePtclBase;
+    fn_800F2A9C(self);
+
+    for (s32 i = self->mDrawEmitterFuncNum - 1; i >= 0; i--) {
+        self->mDrawEmitterFuncs[i](work);
+    }
+    if (JPABaseShape_isDrawFwdAhead(self->mBaseShape)) {
+        for (JPANode* node = work->mEmitter->mAlivePtclBase.mLast; node != NULL; node = node->mPrev) {
+            work->mCurNode = node;
+            if (self->mDrawParticleFuncs != NULL) {
+                for (s32 i = self->mDrawParticleFuncNum - 1; i >= 0; i--) {
+                    self->mDrawParticleFuncs[i](work, &node->mObject);
+                }
+            }
+        }
+    } else {
+        for (JPANode* node = work->mEmitter->mAlivePtclBase.mFirst; node != NULL; node = node->mNext) {
+            work->mCurNode = node;
+            if (self->mDrawParticleFuncs != NULL) {
+                for (s32 i = self->mDrawParticleFuncNum - 1; i >= 0; i--) {
+                    self->mDrawParticleFuncs[i](work, &node->mObject);
+                }
+            }
+        }
+    }
+    GXSetMisc(1, 0); /* GX_MT_XF_FLUSH */
+    if (work->mEmitter->mEmitterCallBack != NULL) {
+        work->mEmitter->mEmitterCallBack->drawAfter(work->mEmitter);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800F27AC(JPAResource* self, JPAEmitterWorkData* work) {

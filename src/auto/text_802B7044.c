@@ -159,12 +159,6 @@ u8 fn_8030C210(void* self, const Vec3f* pos);
 void fn_802B7044(UnkActor* self);
 }
 
-static inline void callFn_8029D8F0(f32 x, f32 y, f32 z, s32 layer, s32 arg3, s32 arg4) {
-    Vec3f pos(x, y, z);
-
-    fn_8029D8F0(lbl_8053AC98, &pos, layer, arg3, arg4);
-}
-
 static inline void callFn_8029D8F0(const Vec3f& pos, s32 layer, s32 arg3, s32 arg4) {
     fn_8029D8F0(lbl_8053AC98, &pos, layer, arg3, arg4);
 }
@@ -194,7 +188,7 @@ void fn_802B7044(UnkActor* self) {
             self->mBox.set(lbl_80540A90, lbl_80540A94, lbl_80540A98, lbl_80540A9C);
 
             Box2f box;
-            box.set(self->mBox.minX, self->mBox.minY, self->mBox.maxX, self->mBox.maxY);
+            box.copy(self->mBox);
             box.move(self->mPos.x, self->mPos.y);
 
             for (int i = 0; i < 4; i++) {
@@ -218,7 +212,7 @@ void fn_802B7044(UnkActor* self) {
         case 2:
             self->mTimer--;
             if (self->mTimer == 0) {
-                callFn_8029D8F0(self->mPos.x - lbl_80540AA0, self->mPos.y, self->mPos.z, self->mLayer, self->unk_0x244, 0);
+                callFn_8029D8F0(Vec3f(self->mPos.x - lbl_80540AA0, self->mPos.y, self->mPos.z), self->mLayer, self->unk_0x244, 0);
                 self->mState = 3;
                 if (self->getType() == 'u') {
                     self->mEmitter = createEffect(self->mLayer, Vec3f(self->mPos.x, self->mPos.y, self->mPos.z), 0x280);

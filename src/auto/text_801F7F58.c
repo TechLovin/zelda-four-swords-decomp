@@ -49,19 +49,6 @@ static inline u8 isHeightIgnored(s32 layer) {
     return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
 }
 
-static inline s32 UnkActorManager_getCount(UnkActorManager* self) {
-    return self->mCount;
-}
-
-static inline s32 getActorCount(UnkActorManager* manager) {
-    s32 count = UnkActorManager_getCount(manager);
-    return count;
-}
-
-static inline UnkActor* UnkActorManager_getActor(UnkActorManager* self, s32 index) {
-    return self->mActors[index];
-}
-
 static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     f32 left;
     f32 bottom;
@@ -144,12 +131,13 @@ extern "C" s32 fn_801F7F58(UnkActorManager* manager, UnkActor* self, u32* types,
     UnkBox box;
     UnkBox otherBox;
     s32 foundId = -1;
+    s32 i;
+    UnkActor* actor;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);
     s32 count = manager->mCount;
 
-    for (s32 i = 0; i < count; i++) {
-        UnkActor* actor = manager->mActors[i];
-
+    for (i = 0; i < count; i++) {
+        actor = manager->mActors[i];
         if (actor == NULL) {
             continue;
         }

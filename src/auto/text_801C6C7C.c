@@ -69,3 +69,68 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EEB8;
 }
 
+void fn_801C6C7C(UnkActor* self) {
+    u8 finished = FALSE;
+
+    if (self->unk_0x24C >= self->unk_0x250) {
+        finished = TRUE;
+    } else if (self->unk_0x338 >= 0 && !fn_801CAED4(self, self->unk_0x338) && fn_801D0B44(self, self->unk_0x338)) {
+        f32 distance = fn_801D0DA0(self, self->unk_0x338, &self->mPos);
+
+        if (self->unk_0x24C > 1 && (self->unk_0x524 & 8) && distance <= square(self->unk_0x5B0)) {
+            if (self->unk_0x524 & 0x20) {
+                switch (fn_801CD664(6)) {
+                    case 0:
+                        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EEBC) {
+                            fn_801C3B7C(self, 0x23);
+                        } else {
+                            fn_801C3B7C(self, 0x24);
+                        }
+                        break;
+                    case 1:
+                    case 2:
+                        fn_801C3B7C(self, 0x25);
+                        break;
+                    default:
+                        fn_801C3B7C(self, 0x26);
+                        break;
+                }
+            } else if (self->unk_0x524 & 0x10) {
+                switch (fn_801CD664(3)) {
+                    case 0:
+                        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EEBC) {
+                            fn_801C3B7C(self, 0x23);
+                        } else {
+                            fn_801C3B7C(self, 0x24);
+                        }
+                        break;
+                    default:
+                        fn_801C3B7C(self, 0x25);
+                        break;
+                }
+            } else if (self->unk_0x524 & 8) {
+                if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EEBC) {
+                    fn_801C3B7C(self, 0x23);
+                } else {
+                    fn_801C3B7C(self, 0x24);
+                }
+            }
+        } else if (distance > square(lbl_8053EDF4)) {
+            finished = TRUE;
+        } else if (!fn_801D12CC(self)) {
+            finished = TRUE;
+        } else {
+            self->unk_0x33C = fn_801D02E0(self, &self->target);
+        }
+    } else {
+        finished = TRUE;
+    }
+
+    if (finished) {
+        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EEC0) {
+            fn_801C3B7C(self, 0xF);
+        } else {
+            fn_801C3B7C(self, 0x11);
+        }
+    }
+}

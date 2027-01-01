@@ -22,7 +22,7 @@ typedef struct UnkWave {
     /* 0x2BC */ u8 mId;
 } UnkWave;
 
-static inline f32 JMASSin(s16 angle) {
+static inline f32 JMASSin(int angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
@@ -37,4 +37,53 @@ static inline void UnkWave_start(UnkWave* self, u8 id, u8 type) {
     self->mPhase = 0;
     self->mId = id;
     self->mType = type;
+}
+
+s32* fn_8030B1E8(UnkWave* self, u8 id, u8 type, s32 pos) {
+    int i;
+    s16 angle;
+
+    if (id != self->mId) {
+        if (type == 0 || type == 6) {
+            self->mAmplitude = 0;
+            self->mPhase = 0;
+            self->mId = 0xFF;
+            self->mType = 0;
+        } else {
+            UnkWave_start(self, id, type);
+        }
+    } else if (type != 6 && type != self->mType) {
+        UnkWave_start(self, id, type);
+    }
+
+    if (self->mAmplitude == 0) {
+        return NULL;
+    }
+
+    switch (self->mType) {
+        case 2:
+            self->mPhase += (352 - pos) * 7 + 0xC0;
+            break;
+        case 3:
+            self->mPhase += pos * 7 + 0xC0;
+            break;
+        case 5:
+            self->mPhase += 0x120;
+            break;
+        case 4:
+        default:
+            self->mPhase += self->mAmplitude * 16 + 0x100;
+            break;
+    }
+
+    angle = self->mPhase;
+    for (i = 0; i < WAVE_LINE_COUNT; i++) {
+        self->mOffsets[i] = self->mAmplitude * JMASSin(angle);
+        angle += 0x200;
+    }
+
+    if (self->mType == 0 || self->mType == 4) {
+        self->mAmplitude--;
+    }
+    return self->mOffsets;
 }

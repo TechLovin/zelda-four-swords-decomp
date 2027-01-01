@@ -85,6 +85,22 @@ static inline s32 getNextIconLineCode(UnkStruct_8039D0DC* self, s32 base) {
            self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
 }
 
+static inline BOOL isNextIconOnFirstLineA(UnkStruct_8039D0DC* self) {
+    s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
+    u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
+    return line - pageLine - 1 == 0;
+}
+
+static inline BOOL isNextIconOnFirstLineB(UnkStruct_8039D0DC* self) {
+    u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
+    s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
+    return line - pageLine - 1 == 0;
+}
+
+static inline BOOL isFirstLineC(u8 line, s8 pageLine) {
+    return line - pageLine - 1 == 0;
+}
+
 /* appends the position of the next icon: each icon has its own range of codes */
 static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
@@ -109,27 +125,10 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
 
     switch (self->unk_0x2D4) {
         case 0:
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset);
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            if (self->unk_0x2D8->unk_0x1A1 && isFirstLine((s8)self->unk_0x038.unk_0x1EE[self->unk_0x2D4],
-                                                          getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x20);
-            } else {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x1F);
-            }
+            addIconPos(self, offset, 0);
             break;
         case 1:
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + 0x40;
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            if (self->unk_0x2D8->unk_0x1A1 &&
-                (self->unk_0x038.unk_0x1EE[self->unk_0x2D4] & 0xFF) -
-                        getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C) - 1 == 0) {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x60);
-            } else {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x5F);
-            }
+            addIconPos(self, offset, 0x40);
             break;
         case 2:
             addIconPos(self, offset, 0x80);

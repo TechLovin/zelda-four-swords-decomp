@@ -83,11 +83,11 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-static inline u8 isState33Or34(UnkPlayer* self) {
+static inline bool isState33Or34(UnkPlayer* self) {
     if (self->unk_0x1244 == 0x33 || self->unk_0x1240 == 0x33 || self->unk_0x1240 == 0x34) {
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
 static inline void addHealth(UnkPlayer* self, s32 amount) {

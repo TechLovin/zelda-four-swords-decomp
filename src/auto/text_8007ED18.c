@@ -41,13 +41,27 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct OSThread OSThread;
+typedef struct JKRAramHeap JKRAramHeap;
+
+typedef struct JKRAramBlock {
+    /* 0x00 */ u8 unk_0x0[0x14];
+    /* 0x14 */ u32 mAddress;
+} JKRAramBlock;
+
+typedef struct JKRAram {
+    /* 0x00 */ u8 unk_0x0[0x94];
+    /* 0x94 */ JKRAramHeap* mAramHeap;
+    /* 0x98 */ u8 unk_0x98[0xC];
+} JKRAram; // size 0xA4
+
 typedef struct JKRDvdFile {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ u8 unk_0x4[0x18];
     /* 0x1C */ OSMutex mMutex;
     /* 0x34 */ OSMutex unk_0x34;
-    /* 0x4C */ u32 unk_0x4C;
-    /* 0x50 */ u32 unk_0x50;
+    /* 0x4C */ JKRAramBlock* unk_0x4C;
+    /* 0x50 */ OSThread* unk_0x50; /* the thread that is loading the file */
     /* 0x54 */ void* unk_0x54; /* deleted through its vtable */
     /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ DVDFileInfo mFileInfo;

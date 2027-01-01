@@ -142,6 +142,14 @@ static inline bool isActive(const UnkStruct_8053AAF8* self) {
 static inline f32 getCenteredPos(f32 pos, f32 size, int screenSize) {
     return -(screenSize / 2.0f - size * (pos / screenSize));
 }
+
+static inline f32 getScreenX(const Vec3f& pos, f32 width) {
+    return getCenteredPos(pos.x, width, lbl_8053A980->getFbWidth());
+}
+
+static inline f32 getScreenY(const Vec3f& pos, f32 height) {
+    return lbl_8050DB0C.unk_0x4E + getCenteredPos(pos.y, height, lbl_8053A980->getEfbHeight());
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -157,8 +165,7 @@ extern "C" void fn_80425F6C(UnkStruct_80425F6C* self) {
             if (self->unk_0x1E8[i] > 0 && lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x75) {
                 fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(i)), 0, 0, &screenPos);
                 f32 x = -(lbl_8053A980->getFbWidth() / 2.0f - width * (screenPos.x / lbl_8053A980->getFbWidth()));
-                f32 y = -(lbl_8053A980->getEfbHeight() / 2.0f - height * (screenPos.y / lbl_8053A980->getEfbHeight()));
-                y += lbl_8050DB0C.unk_0x4E;
+                f32 y = lbl_8050DB0C.unk_0x4E + getCenteredPos(screenPos.y, height, lbl_8053A980->getEfbHeight());
                 self->mGraph->setOrtho(0.0f, 0.0f, width, height, -10000.0f, 10000.0f);
                 self->mGraph->setPort();
                 fn_8009D340(self->unk_0x008[i], x, y, self->mGraph);
@@ -166,8 +173,7 @@ extern "C" void fn_80425F6C(UnkStruct_80425F6C* self) {
             } else if (!isActive(lbl_8053AAF8) && fn_802366CC(fn_8022EA0C(i)) > 0 && fn_802366CC(fn_8022EA0C(i)) < 300) {
                 fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(i)), 0, 0, &screenPos);
                 f32 x = -(lbl_8053A980->getFbWidth() / 2.0f - width * (screenPos.x / lbl_8053A980->getFbWidth()));
-                f32 y = -(lbl_8053A980->getEfbHeight() / 2.0f - height * (screenPos.y / lbl_8053A980->getEfbHeight()));
-                y += lbl_8050DB0C.unk_0x4E;
+                f32 y = lbl_8050DB0C.unk_0x4E + getCenteredPos(screenPos.y, height, lbl_8053A980->getEfbHeight());
                 self->mGraph->setOrtho(0.0f, 0.0f, width, height, -10000.0f, 10000.0f);
                 self->mGraph->setPort();
                 fn_8009D340(self->unk_0x02C[i], x, y, self->mGraph);

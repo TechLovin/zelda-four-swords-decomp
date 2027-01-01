@@ -86,18 +86,18 @@ static inline void Mtx_setRotationY(Mtx mtx, u16 angle) {
     f32 sin = lbl_8052EBC0[angle >> 5].sin;
     f32 cos = lbl_8052EBC0[angle >> 5].cos;
 
-    mtx[1][1] = lbl_80542A40;
+    mtx[1][1] = 1.0f;
     mtx[0][0] = cos;
     mtx[0][2] = sin;
     mtx[2][0] = -sin;
     mtx[2][2] = cos;
-    mtx[0][1] = mtx[1][0] = mtx[1][2] = mtx[2][1] = lbl_80542A00;
+    mtx[0][1] = mtx[1][0] = mtx[1][2] = mtx[2][1] = 0.0f;
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_80542A00;
-    mtx[1][3] = lbl_80542A00;
-    mtx[2][3] = lbl_80542A00;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
@@ -133,4 +133,49 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80361424(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    u8 isHidden;
+    s32 index;
+
+    UnkDrawParams_init(&params);
+    isHidden = FALSE;
+    if (self->unk_0x250 == 1) {
+        if (self->mPos.y >= lbl_80542A4C && self->mPos.y < lbl_80542A50) {
+            params.unk_0x1C = 0;
+            params.unk_0x1D = 1;
+            isHidden = FALSE;
+        } else if (self->mPos.y >= lbl_80542A50 && self->mPos.y < lbl_80542A54) {
+            params.unk_0x1C = 1;
+            params.unk_0x1D = 2;
+            isHidden = TRUE;
+        } else {
+            params.unk_0x1C = 1;
+            params.unk_0x1D = 2;
+            isHidden = FALSE;
+        }
+    } else if (self->unk_0x250 == 0x10) {
+        params.unk_0x1D = 2;
+    } else if (self->unk_0x250 == 0) {
+        params.unk_0x1C = 1;
+        params.unk_0x1D = 2;
+    }
+    params.unk_0x1F = 0;
+    Mtx_setRotationY(mtx, (u16)self->mAngle - lbl_805429F8[self->mDirection]);
+    Mtx_clearTranslation(mtx);
+    params.mMtx = &mtx;
+    if (!isHidden) {
+        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, lbl_80542A40, lbl_80542A40, &params, 7);
+    } else {
+        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, lbl_80542A40, lbl_80542A40, &params, -1);
+        params.unk_0x1C = 0;
+        params.unk_0x1D = -1;
+        index = self->unk_0x23C + 0x3E0;
+        if (self->unk_0x138 == NULL) {
+            fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_804742F4, index, 0);
+        }
+    }
 }

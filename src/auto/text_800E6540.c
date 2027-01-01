@@ -1111,7 +1111,9 @@ static inline s8 JPAExTexShape_getExpScale(const JPAExTexShape* self) {
 
 void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT, u8 addPrev,
                  u8 utcLod, s32 alphaSel);                        // GXSetTevIndirect
-void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp); // GXSetIndTexMtx
+#pragma cplusplus on
+extern "C" void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp); // GXSetIndTexMtx
+#pragma cplusplus reset
 void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT);           // GXSetIndTexCoordScale
 void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);         // GXSetIndTexOrder
 
@@ -3616,7 +3618,8 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
     }
 }
 
-void fn_800F2A9C(JPAResource* self) {
+#pragma cplusplus on
+extern "C" void fn_800F2A9C(JPAResource* self) {
     s32 texCoord = 1; /* GX_TEXCOORD1 */
     u8 tevStages = 1;
     u8 texGens = 1;
@@ -3662,7 +3665,7 @@ void fn_800F2A9C(JPAResource* self) {
     }
     fn_8005B93C(texGens);
 }
-
+#pragma cplusplus reset
 void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work) {
     u8 hasPlane = JPAChildShape_getType(self->mChildShape) == 3 || JPAChildShape_getType(self->mChildShape) == 7;
     u32 plane = hasPlane ? JPAChildShape_getBasePlaneType(self->mChildShape) : 0;

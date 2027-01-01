@@ -122,7 +122,7 @@ static inline u8 getPlayerMask(s32 player) {
 }
 
 /* like fn_801DB2C8, for some of the players */
-static inline u8 hitTouchingPlayers(UnkActor* self, u8 players) {
+static inline u8 hitTouchingPlayers(UnkActor* self, s32 players) {
     u8 touching;
     s32 i;
 

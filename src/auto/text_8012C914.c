@@ -154,11 +154,11 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
 }
 
 static inline void focusCamera(const UnkClass_8012B0D8* self) {
+    f32 bottom;
+    f32 top;
     f32 x = self->unk_0x238.x;
     f32 y = self->unk_0x238.y;
     f32 halfHeight = self->unk_0x248;
-    f32 bottom;
-    f32 top;
 
     top = y - halfHeight;
     bottom = y + halfHeight;
@@ -172,6 +172,33 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     s32 i;
 
     fn_8037AE00(lbl_8053AD70);
+
+    self->unk_0x3F4 = 384.0f * (s32)(self->mPos.y / 384.0f);
+    self->unk_0x3F8 = 512.0f * (s32)(self->mPos.x / 512.0f) + 256.0f;
+    self->mPos.x = self->unk_0x3F8;
+    self->mPos.y = 250.0f + self->unk_0x3F4;
+    self->mState = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x248 = 130.0f;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238.set(self->unk_0x3F8, 384.0f + self->unk_0x3F4 - 102.0f, 0.0f);
+    self->unk_0x3FC = self->unk_0x400 = 0.0f;
+
+    for (i = 0; i < 6; i++) {
+        s16 angle = lbl_804650D4[i];
+
+        self->unk_0x25C[i] = self->mPos + Vec3f(55.0f * cosShort(angle), 35.0f * sinShort(angle), 0.0f);
+        self->unk_0x2A4[i] = lbl_804650B0[i];
+    }
+    self->unk_0x2BC = 0;
+    self->unk_0x2C0 = 8;
+    self->unk_0x2C4 = 0;
+
+    self->unk_0x60 = -8.0f;
+    self->unk_0x64 = -8.0f;
+    self->unk_0x68 = 8.0f;
+    self->unk_0x6C = 8.0f;
 
     if (lbl_8053AF80->unk_0x58 != 0x0100001C) {
         fn_80458F9C(lbl_8053AF80, 60);

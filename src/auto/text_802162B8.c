@@ -133,6 +133,5 @@ extern "C" void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
         self->mActive = TRUE;
         self->mRequested = FALSE;
         self->mTimer = 30;
-        UnkStruct_802162B8_draw(self, player, row);
     }
 }

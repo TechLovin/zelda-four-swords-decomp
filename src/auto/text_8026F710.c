@@ -114,27 +114,5 @@ void fn_8026F710(Unk_8026E464* self) {
     Unk_8026E464_update(self);
     self->unk_0x9A = 0;
     self->unk_0x1C = 0;
-    for (i = 0; i < 8; i++) {
-        self->unk_0x20[i] = 0;
-        self->unk_0x28[i] = 0;
-        self->unk_0x38[i] = 0;
-        self->unk_0x50[i] = 0;
-        self->unk_0x58[i] = 0;
-        self->unk_0x60[i] = 0;
-        self->unk_0x68[i] = 0;
-        self->unk_0x70[i] = 0;
-        self->unk_0x78[i] = 0;
-        self->unk_0x80[i] = 0;
-        self->unk_0x88[i] = 0;
-    }
-    self->unk_0x98 = 0;
-    self->unk_0x99 = 0;
-    self->unk_0xA0 = 0;
-    self->unk_0xA4 = 0;
-    self->unk_0xA8 = 0;
-    self->unk_0xBC = 0;
-    self->unk_0xB0 = 0;
-    self->unk_0xAC = 0;
-    self->unk_0x14 = lbl_80540228;
-    self->unk_0x18 = lbl_80540228;
+    Unk_8026E464_clear(self);
 }

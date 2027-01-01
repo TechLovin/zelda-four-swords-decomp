@@ -77,3 +77,64 @@ static inline void JPABaseEmitter_becomeInvalidEmitter(JPABaseEmitter* emitter) 
     emitter->mFlags |= 1;
     emitter->mMaxFrame = 1;
 }
+
+void fn_80281A90(UnkPlayer* self) {
+    if (self->mAnimTimer >= 5 && fn_802466B4(self) && !fn_802DEBF8() && fn_80251AEC(self, 9)) {
+        self->unk_0x11AC = 4;
+    }
+
+    self->mPos.x += self->mVelocity.x;
+    self->mPos.x += fn_8022C82C(self->mIndex);
+    if (!isLayerUnk131DF(self->mLayer) || fn_8022461C(&self->mPos, self->mLayer) != 2) {
+        self->mPos.y += self->mVelocity.y;
+        self->mPos.y -= fn_8022C76C(self->mIndex);
+    }
+    self->unk_0x368.x = lbl_80540360;
+    self->unk_0x368.y = lbl_80540360;
+    self->unk_0x368.z = lbl_80540360;
+
+    if (self->mAnimTimer < 4) {
+        self->mAnimFrame = 0;
+    } else if (self->mAnimTimer < 8) {
+        self->mAnimFrame = 1;
+    } else if (self->mAnimTimer < 11) {
+        self->mAnimFrame = 2;
+    } else if (self->mAnimTimer < 14) {
+        self->mAnimFrame = 3;
+    } else if (self->mAnimTimer < 17) {
+        self->mAnimFrame = 4;
+    } else if (self->mAnimTimer < 20) {
+        self->mAnimFrame = 5;
+    } else {
+        self->mAnimFrame = 5;
+        fn_80251AEC(self, 0);
+    }
+    self->mAnimTimer++;
+    fn_80268B3C(self);
+
+    if (self->mPos.z <= lbl_80540360) {
+        if (fn_8022461C(&self->mPos, self->mLayer) == 0x39) {
+            if (self->unk_0x1358 == NULL) {
+                self->unk_0x1358 = fn_8013CC50(self->mLayer, &self->mPos, 0x3D4, 0, -1, &self->unk_0x13A8, NULL, 1,
+                                               lbl_8054036C);
+            } else {
+                fn_8013CB44(self->unk_0x1358, &self->mPos, 0, -1, 1);
+            }
+            if (self->unk_0x1354 != NULL) {
+                JPABaseEmitter_becomeInvalidEmitter(self->unk_0x1354);
+                self->unk_0x1354 = NULL;
+            }
+        } else {
+            if (self->unk_0x1354 == NULL) {
+                self->unk_0x1354 = fn_8013CC50(self->mLayer, &self->mPos, 0x3D3, 0, -1, &self->unk_0x1398, NULL, 1,
+                                               lbl_8054036C);
+            } else {
+                fn_8013CB44(self->unk_0x1354, &self->mPos, 0, -1, 1);
+            }
+            if (self->unk_0x1358 != NULL) {
+                JPABaseEmitter_becomeInvalidEmitter(self->unk_0x1358);
+                self->unk_0x1358 = NULL;
+            }
+        }
+    }
+}

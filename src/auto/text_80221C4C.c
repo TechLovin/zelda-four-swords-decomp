@@ -173,10 +173,7 @@ extern "C" void fn_80221C4C(UnkActor* self) {
             break;
         case 5:
             if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
-                fn_801D22DC(&self->mAnim, 0x19, 0, 0);
-                UnkActor_spawnJumpEffects(self);
-                fn_801F0E34(self, 0x400C4, 0);
-                self->setState(6);
+                UnkActor_startJump(self);
             }
             break;
         case 6:

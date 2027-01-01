@@ -115,14 +115,10 @@ public:
         z = z_;
     }
     void mul(const TVec3f& other) {
-        __vec2x32float__ xy = *(__vec2x32float__*)&x * *(const __vec2x32float__*)&other.x;
-        f32 newZ = z * other.z;
-        *(__vec2x32float__*)&x = xy;
-        z = newZ;
+        TVec2f::mul(other);
+        z *= other.z;
     }
 
-    f32 x;
-    f32 y;
     f32 z;
 };
 

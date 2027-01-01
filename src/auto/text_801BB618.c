@@ -133,7 +133,8 @@ static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
         case 8:
             return 255;
         default:
-            height = self->mPos.z - 100.0f;
+            height = self->mPos.z;
+            height -= 100.0f;
             return 255.0f * clamp01(height * (-1.0f / 52.0f));
     }
 }
@@ -149,5 +150,5 @@ void fn_801BB618(UnkActor_801BB618* self) {
 
     UnkDrawParams_init(&params);
     params.mPaletteMap.mColor.rgba.a = UnkActor_getAlpha(self);
-    fn_801F02BC(self, lbl_804693C4, self->unk_0x280 + 0x8A, lbl_8053EC08, lbl_8053EC08, &params, 0x407, 0, 0);
+    fn_801F02BC(self, lbl_804693C4, self->unk_0x280 + 0x8A, 1.0f, 1.0f, &params, 0x407, 0, 0);
 }

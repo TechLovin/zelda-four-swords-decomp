@@ -61,7 +61,7 @@ static inline BOOL isEntryBitSet(s32 entry, s32 index, s32 bit) {
         return FALSE;
     }
     mask = 1 << (index * 4 + bit);
-    return (mask & lbl_8050EC80.mEntries[entry].unk_0x14) != 0;
+    return (mask & getEntry(entry)->unk_0x14) != 0;
 }
 
 static inline BOOL isIndexBitSet(s32 index, s32 bit) {
@@ -80,6 +80,19 @@ void fn_803B8C74(u8 value) {
 
 u8 fn_803B8C90(void) {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x72;
+}
+
+BOOL fn_803B8CAC(s32 entry, s32 index) {
+    if (index == 7) {
+        if (isEntryBitSet(entry, index, 0) && isEntryBitSet(entry, index, 2) && isEntryBitSet(entry, index, 3)) {
+            return TRUE;
+        }
+    } else {
+        if (isEntryBitSet(entry, index, 0) && isEntryBitSet(entry, index, 1) && isEntryBitSet(entry, index, 3)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 BOOL fn_803B8EBC(s32 index) {

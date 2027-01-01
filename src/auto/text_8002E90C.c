@@ -267,6 +267,19 @@ extern "C" JASWaveHandle* fn_8002ECA8(JASWaveHandle* self, s16 shouldDelete) {
     return self;
 }
 
+extern "C" void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+extern "C" JASWaveHandle* fn_8002F1A4(JASWaveHandle* self);
+extern "C" void fn_8002ED08(JASWaveGroup* self, u32 count, JKRHeap* heap) {
+    fn_80066F08(self->unk_0x78, (void*)fn_8002ECA8);
+    self->unk_0x7C = count;
+    self->unk_0x78 = (JASWaveHandle*)fn_800671B0(fn_80084514(count * sizeof(JASWaveHandle) + 0x10, heap, 0),
+                                                 (void*)fn_8002F1A4, (void*)fn_8002ECA8, sizeof(JASWaveHandle), count);
+    for (u32 i = 0; i < count; i++) {
+        self->unk_0x78[i].unk_0x2C = (JASHeap*)self->unk_0x04;
+        self->unk_0x78[i].mWaveInfo.unk_0x24 = (s32*)&self->unk_0x04[0x44];
+    }
+}
+
 extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info) {
     self->unk_0x78[index].unk_0x30 = waveId;
     self->unk_0x78[index].mWaveInfo = *info;

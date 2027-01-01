@@ -2031,8 +2031,8 @@ static inline void JUTProcBar_cpuStart(JUTProcBar* self) {
 }
 
 static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
-    u16 height = getEfbHeight(lbl_8053A980);
-    u16 width = getFbWidth(lbl_8053A980);
+    u16 width = JUTVideo_getFbWidth(lbl_8053A980);
+    u16 height = JUTVideo_getEfbHeight(lbl_8053A980);
     f32 yScale = fn_8005C870(height, getXfbHeight(lbl_8053A980));
     u16 lines = fn_8005C7E0(height, yScale);
 

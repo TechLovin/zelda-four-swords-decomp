@@ -1971,7 +1971,8 @@ typedef struct J3DJointTree {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ const J3DModelHierarchy* mHierarchy;
     /* 0x08 */ u32 mFlags;
-    /* 0x0C */ u8 unk_0x0C[0x8];
+    /* 0x0C */ u32 mModelDataType; /* 1: the materials are locked */
+    /* 0x10 */ u8 unk_0x10[0x4];
     /* 0x14 */ void* mBasicMtxCalc; /* J3DMtxCalc */
     /* 0x18 */ J3DJoint** mJointNodePointer;
     /* 0x1C */ u16 mJointNum;

@@ -943,6 +943,16 @@ struct J2DGXColorS10 : public GXColorS10 {
     }
 };
 
+struct J2DTevOrderInfo {
+    /* 0x0 */ u8 mTexCoordID;
+    /* 0x1 */ u8 mTexMapID;
+    /* 0x2 */ u8 mColorChannelID;
+};
+
+struct J2DTevOrder : public J2DTevOrderInfo {
+    /* 0x3 */ u8 field_0x3;
+};
+
 /* Slot and member names follow JSystem where the use is clear */
 class J2DTevBlock {
 public:
@@ -955,9 +965,9 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void unkVirtual_0x24();
     /* 0x28 */ virtual void unkVirtual_0x28();
-    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x2C */ virtual void setTevOrder(u32 index, J2DTevOrder order);
     /* 0x30 */ virtual void unkVirtual_0x30();
-    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x34 */ virtual void setTevColor(u32 index, J2DGXColorS10 color);
     /* 0x38 */ virtual J2DGXColorS10* getTevColor(u32 index);
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void unkVirtual_0x40();
@@ -965,7 +975,7 @@ public:
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
-    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x54 */ virtual void setTevStageNum(u8 num);
     /* 0x58 */ virtual u8 getTevStageNum();
     /* 0x5C */ virtual void unkVirtual_0x5C();
     /* 0x60 */ virtual J3DTevStage* getTevStage(u32 index);
@@ -3765,6 +3775,64 @@ extern "C" bool fn_800A1E88(J2DWindow* self, const ResFONT* font) {
 void fn_800A1EA8(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+                                    J2DMaterial* materials) {
+    fn_8009F5BC(self);
+    *(void***)self = lbl_80499A18;
+    self->unk_0x174 = 0;
+    self->mAnmVtxColor = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    self->mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684(self, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DWindowExInfo info;
+    fn_80086AF8(stream, &info, sizeof(info));
+    JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
+                                   &self->mContentsColor[3] };
+    for (s32 i = 0; i < 4; i++) {
+        self->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
+        self->mFrameMaterial[i] = 0;
+        if (self->mFrameMaterialIndex[i] != 0xFFFF) {
+            self->mFrameMaterial[i] = &materials[self->mFrameMaterialIndex[i]];
+            materials[self->mFrameMaterialIndex[i]].mPane = self;
+        }
+        self->mVtxColorIndex[i] = info.mVtxColorIndex[i];
+        *contentsColor[i] = JUTColor(info.mContentsColor[i]);
+    }
+    self->unk_0x144 = info.unk_0x18;
+    self->mContentsBounds.set(info.mContentsX, info.mContentsY, info.mContentsX + info.mContentsWidth,
+                              info.mContentsY + info.mContentsHeight);
+    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    self->mContentsMaterialIndex = info.mContentsMaterialIndex;
+    self->mContentsMaterial = 0;
+    if (self->mContentsMaterialIndex != 0xFFFF) {
+        self->mContentsMaterial = &materials[self->mContentsMaterialIndex];
+        materials[self->mContentsMaterialIndex].mPane = self;
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    self->rewriteAlpha();
+    self->mFrameTexture[0] = 0;
+    self->mFrameTexture[1] = 0;
+    self->mFrameTexture[2] = 0;
+    self->mFrameTexture[3] = 0;
+    self->mPalette = 0;
+    self->mContentsTexture = 0;
+    self->unk_0x170 = 0;
+    fn_800A21B4(self);
+    return self;
+}
+#pragma cplusplus reset
 
 s32 fn_800A2194(void) {
     return 0;

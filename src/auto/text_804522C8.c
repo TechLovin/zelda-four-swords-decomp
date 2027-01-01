@@ -126,6 +126,21 @@ void dtor_80084580(void* ptr); /* operator delete */
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 }
+
+static inline void releaseEmitter(JPABaseEmitter*& emitter) {
+    if (emitter != NULL) {
+        emitter->becomeInvalidEmitter();
+        emitter = 0;
+    }
+}
+
+static inline void forceDeleteEmitter(JPABaseEmitter*& emitter) {
+    if (emitter != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, emitter);
+        emitter = 0;
+    }
+}
 #pragma cplusplus reset
 
 void fn_804522C8(UnkStruct_804522C8* self) {
@@ -138,6 +153,74 @@ void fn_80452308(UnkStruct_80440EE8* arg0) {
     fn_8013B490(lbl_8053AB10);
     fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
 }
+
+#pragma cplusplus on
+extern "C" UnkClass_8045270C* fn_8045270C(UnkClass_8045270C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B1D58;
+        fn_80459274(lbl_8053AF80);
+        for (s32 i = 0; i < 7; i++) {
+            if (self->unk_0x6C[i] != NULL) {
+                self->unk_0x6C[i]->becomeInvalidEmitter();
+                self->unk_0x6C[i] = 0;
+            }
+            if (self->unk_0x88[i] != NULL) {
+                self->unk_0x88[i]->becomeInvalidEmitter();
+                self->unk_0x88[i] = 0;
+            }
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0xB0[i] != NULL) {
+                self->unk_0xB0[i]->becomeInvalidEmitter();
+                self->unk_0xB0[i] = 0;
+            }
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (self->unk_0xA4[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0xA4[i]);
+                self->unk_0xA4[i] = 0;
+            }
+            if (self->unk_0xC0[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0xC0[i]);
+                self->unk_0xC0[i] = 0;
+            }
+        }
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0xD8[i];
+            self->unk_0xD8[i] = 0;
+        }
+        delete self->unk_0xEC;
+        self->unk_0xEC = 0;
+        delete self->unk_0xF4;
+        self->unk_0xF4 = 0;
+        delete self->unk_0xD0;
+        self->unk_0xD0 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        for (s32 i = 0; i < 15; i++) {
+            delete self->unk_0x0C[i];
+            self->unk_0x0C[i] = 0;
+        }
+        for (s32 i = 0; i < 3; i++) {
+            delete self->unk_0x48[i];
+            self->unk_0x48[i] = 0;
+            delete self->unk_0x54[i];
+            self->unk_0x54[i] = 0;
+            delete self->unk_0x60[i];
+            self->unk_0x60[i] = 0;
+        }
+        lbl_8053AF40 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset
 
 void fn_80453830(UnkStruct_803B7B90* self) {
     self->unk_0x0 = -1;

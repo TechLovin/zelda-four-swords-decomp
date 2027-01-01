@@ -208,7 +208,7 @@ void fn_80323434(UnkActor_80323434* self) {
         self->unk_0x0B0 = 0;
         self->mState = 7;
     }
-    if (self->mState == 0 && self->vtable->unk_0x4C(self, self->mLayer, &self->mPos) == 1) {
+    if (self->mState == 0) {
         self->unk_0x11C = 0;
     }
 }

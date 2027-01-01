@@ -65,8 +65,8 @@ public:
 
 class J3DShapeMtxMultiConcatView : public J3DShapeMtxConcatView {
 public:
-    /* 0x8 */ u16 mUseMtxNum;
-    /* 0xC */ u16* mUseMtxIndexTable;
+    /* 0x8 */ const u16 mUseMtxNum;
+    /* 0xC */ u16* const mUseMtxIndexTable;
 }; /* size = 0x10 */
 #pragma cplusplus reset
 

@@ -118,6 +118,10 @@ static inline u8 calcFadeAlpha(s32 timer, s16 interval) {
     return lbl_805431EC * (interval - timer) / interval;
 }
 
+static inline s32 calcFade(s32 timer, s16 interval) {
+    return lbl_805431EC * (interval - timer) / interval;
+}
+
 static inline u32 setColorAlpha(u32 color, int alpha) {
     return (color & 0xFFFFFF00) | (alpha & 0xFF);
 }
@@ -142,8 +146,8 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
         fn_8006D9C0(shadowText, self->unk_0x2AB);
         if (strlen(self->unk_0x3AB) != 0) {
             char colorTag[30];
-            s32 timer = self->unk_0x010->getTimer();
             s16 interval = lbl_8050DB0C.unk_0x4C;
+            s32 timer = self->unk_0x010->getTimer();
 
             text[self->unk_0x170] = '\0';
             shadowText[self->unk_0x170] = '\0';
@@ -151,7 +155,7 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
             if (timer > interval) {
                 timer = 0;
             }
-            int alpha = lbl_805431EC * (interval - timer) / interval;
+            u8 alpha = calcFadeAlpha(timer, interval);
 
             fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, setColorAlpha(self->unk_0x154, alpha));
             fn_8006D950(text, colorTag);

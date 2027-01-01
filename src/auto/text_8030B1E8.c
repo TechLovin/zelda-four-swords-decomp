@@ -22,7 +22,7 @@ typedef struct UnkWave {
     /* 0x2BC */ u8 mId;
 } UnkWave;
 
-static inline f32 JMASSin(int angle) {
+static inline f32 JMASSin(s32 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 

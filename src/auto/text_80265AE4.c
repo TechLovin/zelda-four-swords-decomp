@@ -59,17 +59,73 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
     self->z -= other->z;
 }
 
-static inline f32 getMoveDistance(const UnkPlayer* player) {
+static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
     Vec3f temp;
+
+    Vec3f_copy(&temp, a);
+    Vec3f_subFrom(&temp, b);
+    Vec3f_copy(dst, &temp);
+}
+
+static inline f32 getMoveDistance(const UnkPlayer* player) {
     Vec3f diff;
 
-    Vec3f_copy(&temp, &player->mPos);
-    Vec3f_subFrom(&temp, &player->mPrevPos);
-    Vec3f_copy(&diff, &temp);
+    Vec3f_sub(&diff, &player->mPos, &player->mPrevPos);
     return fn_80047090(&diff);
 }
 
 static inline void stopEmitter(JPABaseEmitter* emitter) {
     emitter->mStatus |= 1;
     emitter->mMaxFrame = 1;
+}
+
+void fn_80265AE4(UnkPlayer* player) {
+    if (player->unk_0x3C4 != player->unk_0x3C6 || getMoveDistance(player) > lbl_80540200) {
+        player->unk_0x3D0++;
+        if (player->unk_0x3D0 >= 16) {
+            player->unk_0x3D0 = 0;
+        }
+        player->unk_0x3CC = 8;
+    } else if (player->unk_0x3CC > 0) {
+        player->unk_0x3CC--;
+    } else {
+        player->unk_0x3D0 = 0;
+    }
+
+    if (player->unk_0x3D0 < 4) {
+        player->unk_0x3C8 = 0x195;
+    } else if (player->unk_0x3D0 < 8) {
+        player->unk_0x3C8 = 0x196;
+    } else if (player->unk_0x3D0 < 12) {
+        player->unk_0x3C8 = 0x197;
+    } else {
+        player->unk_0x3C8 = 0x196;
+    }
+
+    player->unk_0x3D4++;
+    if (player->unk_0x3D4 >= 12) {
+        player->unk_0x3D4 = 0;
+    }
+
+    if (player->unk_0x3D4 < 3) {
+        player->unk_0x3CA = 0x18F;
+    } else if (player->unk_0x3D4 < 6) {
+        player->unk_0x3CA = 0x190;
+    } else if (player->unk_0x3D4 < 9) {
+        player->unk_0x3CA = 0x191;
+    } else {
+        player->unk_0x3CA = 0x190;
+    }
+
+    if (player->mPos.z <= lbl_805401F0 && fn_8022461C(&player->mPos, player->mLayer) == 0x39 &&
+        (player->unk_0x3C4 != player->unk_0x3C6 || getMoveDistance(player) > lbl_80540200)) {
+        if (player->unk_0x1384 == NULL) {
+            player->unk_0x1384 = fn_8013CC50(player->mLayer, &player->mPos, 0x4D2, 0, 0, NULL, NULL, 1, lbl_805401F4);
+        } else {
+            fn_8013CB44(player->unk_0x1384, &player->mPos, 0, 0, 1);
+        }
+    } else if (player->unk_0x1384 != NULL) {
+        stopEmitter(player->unk_0x1384);
+        player->unk_0x1384 = NULL;
+    }
 }

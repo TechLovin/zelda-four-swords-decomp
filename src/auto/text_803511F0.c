@@ -58,11 +58,11 @@ static inline f32 square(f32 x) {
 static inline f32 fastSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_805425D8) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    guess = lbl_80542600 * guess * (lbl_80542604 - x * (guess * guess));
+    guess = 0.5f * guess * (3.0f - x * (guess * guess));
     return x * guess;
 }
 
@@ -88,9 +88,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 void fn_803511F0(UnkActor* self) {
-    f32 dx;
-    f32 dy;
-
     fn_8013CC50(self->mLayer, &self->mPos, 0x97, 0, -3, NULL, NULL, 1, lbl_805425F0);
     fn_8013CC50(self->mLayer, &self->mPos, 0x98, 0, -3, NULL, NULL, 1, lbl_805425F0);
     self->unk_0x258 = 11;
@@ -101,12 +98,10 @@ void fn_803511F0(UnkActor* self) {
     self->unk_0x248 = 10;
     self->unk_0x274 = -1;
     self->unk_0x268 = self->unk_0x264;
-    dx = self->mPos.x - self->unk_0x24.x;
-    dy = self->mPos.y - self->unk_0x24.y;
-    if (fastSqrt(square(dx) + square(dy)) > lbl_80542608) {
+    if (distanceXY(&self->mPos, &self->unk_0x24) > lbl_80542608) {
         s32 layer;
 
-        Vec3f_copy(&self->mPos, &self->unk_0x24);
+        Vec3f_copyPaired(&self->mPos, &self->unk_0x24);
         layer = self->mLayer;
         if (layer >= 8) {
             fn_801F9484(fn_801F856C(), 'KMRI', layer, &self->mPos, 0x83, -1, -1);

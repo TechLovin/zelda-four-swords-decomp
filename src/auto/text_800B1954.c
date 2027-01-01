@@ -2728,6 +2728,53 @@ extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
     return self->setBlackWhite(black, white);
 }
 
+extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white); /* J2DPictureEx::isSetBlackWhite */
+extern "C" bool fn_800B4D30(J2DPictureEx* self, JUTColor black, JUTColor white) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    if (self->mMaterial->getTevBlock() == 0) {
+        return false;
+    }
+    if (!fn_800B5348(self, black, white)) {
+        return false;
+    }
+
+    bool hasBlackWhite = true;
+    u8 textureNum = self->mMaterial->getTexGenNum();
+    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
+        hasBlackWhite = false;
+    }
+    u8 stageNum;
+    if (textureNum == 1) {
+        stageNum = hasBlackWhite ? 2 : 1;
+    } else {
+        stageNum = textureNum + (hasBlackWhite ? 2 : 1);
+    }
+    self->mMaterial->getTevBlock()->setTevStageNum(stageNum);
+    fn_800B38C4(self, textureNum, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, textureNum, stageNum, hasBlackWhite);
+    fn_800B407C(self, textureNum);
+    fn_800B4520(self, textureNum);
+    fn_800B45D0(self, textureNum);
+
+    if (hasBlackWhite) {
+        J2DGXColorS10 color0;
+        color0.r = black.r;
+        color0.g = black.g;
+        color0.b = black.b;
+        color0.a = black.a;
+        self->mMaterial->getTevBlock()->setTevColor(0, color0);
+        J2DGXColorS10 color1;
+        color1.r = white.r;
+        color1.g = white.g;
+        color1.b = white.b;
+        color1.a = white.a;
+        self->mMaterial->getTevBlock()->setTevColor(1, color1);
+    }
+    return true;
+}
+
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white) {
     if (self->mMaterial == 0) {
         return false;

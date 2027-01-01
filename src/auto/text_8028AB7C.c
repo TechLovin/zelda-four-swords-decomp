@@ -74,6 +74,32 @@ static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
 }
 
 /* sets the 3x3 part to a rotation around x, y, then z, scaled */
+static inline void Mtx_setScaleRotation(Mtx mtx, f32 scale, f32 x, f32 y, f32 z) {
+    f32 cosXcosZ, cosXsinZ, sinXsinY;
+    f32 sinX, sinY, sinZ;
+    f32 cosX, cosY, cosZ;
+
+    sinX = sinf(x);
+    sinY = sinf(y);
+    sinZ = sinf(z);
+    cosX = cosf(x);
+    cosY = cosf(y);
+    cosZ = cosf(z);
+    sinXsinY = sinX * sinY;
+    cosXsinZ = cosX * sinZ;
+    cosXcosZ = cosX * cosZ;
+
+    mtx[0][0] = scale * (cosY * cosZ);
+    mtx[1][0] = scale * (cosY * sinZ);
+    mtx[2][0] = scale * -sinY;
+    mtx[0][1] = scale * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = scale * (sinXsinY * sinZ + cosXcosZ);
+    mtx[2][1] = scale * (sinX * cosY);
+    mtx[0][2] = scale * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scale * (cosX * cosY);
+}
+
 static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale) {
     f32 xx, xy, xz;
     f32 yx, yy, yz;

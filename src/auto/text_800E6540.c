@@ -3314,6 +3314,59 @@ JPAFieldBlock* fn_800EE710(JPAFieldBlock* self, const JPAFieldBlockData* data, s
     return self;
 }
 
+void fn_800EE748(JPAFieldBlock* self, struct JKRHeap* heap) {
+    self->mFadeInRate = self->mData->mFadeInTime - self->mData->mEnTime;
+    if (0.0f == self->mFadeInRate) {
+        self->mFadeInRate = 1.0f;
+    } else {
+        self->mFadeInRate = 1.0f / self->mFadeInRate;
+    }
+
+    self->mFadeOutRate = self->mData->mDisTime - self->mData->mFadeOutTime;
+    if (0.0f == self->mFadeOutRate) {
+        self->mFadeOutRate = 1.0f;
+    } else {
+        self->mFadeOutRate = 1.0f / self->mFadeOutRate;
+    }
+
+    TVec3f_copy(&self->mPos, &self->mData->mPos);
+    TVec3f_copy(&self->mDir, &self->mData->mDir);
+    self->mMag = self->mData->mMag;
+
+    switch (JPAFieldBlock_getType(self)) {
+    case FIELD_Gravity:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldBase), heap, lbl_8049C160);
+        break;
+    case FIELD_Air:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldBase), heap, lbl_8049C14C);
+        break;
+    case FIELD_Magnet:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldMagnet), heap, lbl_8049C138);
+        break;
+    case FIELD_Newton:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldPoint), heap, lbl_8049C124);
+        break;
+    case FIELD_Vortex:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldVortex), heap, lbl_8049C110);
+        break;
+    case FIELD_Random:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldBase), heap, lbl_8049C0E8);
+        break;
+    case FIELD_Drag:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldBase), heap, lbl_8049C0D4);
+        break;
+    case FIELD_Convection:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldConvection), heap, lbl_8049C0FC);
+        break;
+    case FIELD_Spin:
+        self->mField = JPAFieldBase_create(sizeof(JPAFieldSpin), heap, lbl_8049C0C0);
+        break;
+    default:
+        self->mField = NULL;
+        break;
+    }
+}
+
 extern u8 lbl_8049C0AC[];
 void* fn_800EEA34(void* self, s16 flag) {
     if (self != NULL) {

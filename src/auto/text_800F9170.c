@@ -143,13 +143,9 @@ static inline f32 JMASCos(s16 angle) {
 }
 
 /* place of the next child on the rings around the owner */
-static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
-    Vec3f pos;
+static inline Vec3f getRingPos(UnkOwner_800F953C* owner) {
     s32 ring;
     s32 step;
-    s32 offset;
-    s16 angle;
-    f32 radius;
     u8 count = owner->mCount;
 
     if (count < 8) {
@@ -171,24 +167,24 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
         ring = 5;
         step = 0x2000;
     }
-    offset = count * step;
+    s32 offset = count * step;
     offset += ring * 0x1000;
-    angle = owner->mAngle + offset;
-    radius = lbl_8049C634[ring];
-    pos.x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
-    pos.y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
-    pos.z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
+    u16 angle = owner->mAngle + offset;
+    f32 radius = lbl_8049C634[ring];
+    f32 x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
+    f32 y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
+    f32 z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
+    Vec3f pos(x, y, z);
     owner->mCount++;
-    Vec3f_copy(out, &pos);
+    return pos;
 }
 
-void fn_800F9170(UnkActor_800F953C* self) {
+extern "C" void fn_800F9170(UnkActor_800F953C* self) {
     Vec3f diff;
-    Vec3f ringPos;
     s32 id;
 
     self->unk_0x249 = 1;
-    getRingPos(self->mOwner, &ringPos);
+    Vec3f ringPos = getRingPos(self->mOwner);
 
     id = self->unk_0x0A0;
     if (id != -1) {

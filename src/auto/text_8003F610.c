@@ -4844,8 +4844,8 @@ BOOL fn_80044800(BOOL commit, u32 offset) {
         if (offset == 0) {
             OSSram* sram = (OSSram*)Scb_804B4DC0.sram;
 
-            if ((sram->flags & 3) > 2) {
-                sram->flags &= ~3;
+            if ((sram->flags & 3u) > 2u) {
+                sram->flags &= ~3u;
             }
 
             sram->checkSum = sram->checkSumInv = 0;
@@ -4862,7 +4862,7 @@ BOOL fn_80044800(BOOL commit, u32 offset) {
         if (Scb_804B4DC0.offset <= sizeof(OSSram)) {
             OSSramEx* sram = (OSSramEx*)(Scb_804B4DC0.sram + sizeof(OSSram));
 
-            if ((sram->gbs & 0x7C00) == 0x5000 || (sram->gbs & 0xC0) == 0xC0) {
+            if ((sram->gbs & 0x7C00u) == 0x5000u || (sram->gbs & 0xC0u) == 0xC0u) {
                 sram->gbs = 0;
             }
         }
@@ -7149,6 +7149,96 @@ void stateReady(void) {
     }
 }
 
+void stateBusy_80049C44(DVDCommandBlock* block) {
+    DVDCommandBlock* finished;
+
+    lbl_8053A54C = stateBusy_80049C44;
+
+    switch (block->command) {
+        case 5:
+            __DIRegs[1] = __DIRegs[1];
+            block->currTransferSize = sizeof(DVDDiskID);
+            fn_80047B54(block->addr, fn_80049F64);
+            break;
+        case 1:
+        case 4:
+            if (!block->length) {
+                finished = executing_8053A508;
+                executing_8053A508 = &DummyCommandBlock_804B5920;
+                finished->state = 0;
+                if (finished->callback) {
+                    (finished->callback)(0, finished);
+                }
+                stateReady();
+            } else {
+                __DIRegs[1] = __DIRegs[1];
+                block->currTransferSize = (block->length - block->transferredSize > 0x80000)
+                                              ? 0x80000
+                                              : (block->length - block->transferredSize);
+                fn_800477FC((void*)((u8*)block->addr + block->transferredSize), block->currTransferSize,
+                            block->offset + block->transferredSize, fn_80049F64);
+            }
+            break;
+        case 2:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047A94(block->offset, fn_80049F64);
+            break;
+        case 3:
+            DVDLowStopMotor(fn_80049F64);
+            break;
+        case 15:
+            DVDLowStopMotor(fn_80049F64);
+            break;
+        case 6:
+            __DIRegs[1] = __DIRegs[1];
+            if (lbl_8053A51C) {
+                executing_8053A508->currTransferSize = 0;
+                fn_80047E44(0, fn_80049F64);
+            } else {
+                executing_8053A508->currTransferSize = 1;
+                fn_80047DAC(0, block->length, block->offset, fn_80049F64);
+            }
+            break;
+        case 7:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047DAC(0x10000, 0, 0, fn_80049F64);
+            break;
+        case 8:
+            __DIRegs[1] = __DIRegs[1];
+            lbl_8053A51C = TRUE;
+            fn_80047DAC(0, 0, 0, fn_80049F64);
+            break;
+        case 9:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047E44(0, fn_80049F64);
+            break;
+        case 10:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047E44(0x10000, fn_80049F64);
+            break;
+        case 11:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047E44(0x20000, fn_80049F64);
+            break;
+        case 12:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047E44(0x30000, fn_80049F64);
+            break;
+        case 13:
+            __DIRegs[1] = __DIRegs[1];
+            fn_80047ED0(block->offset, block->length, fn_80049F64);
+            break;
+        case 14:
+            __DIRegs[1] = __DIRegs[1];
+            block->currTransferSize = sizeof(DVDDriveInfo);
+            fn_80047D10(block->addr, fn_80049F64);
+            break;
+        default:
+            (*lbl_80539C48)(block, fn_80049F64);
+            break;
+    }
+}
+
 BOOL fn_8004A59C(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio) {
     BOOL idle;
 
@@ -8469,6 +8559,28 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
         lbl_8053A5D8 |= PAD_CHAN0_BIT >> lbl_80539C7C;
     }
     DoReset();
+}
+
+#define SI_TYPE_MASK 0x18000000
+#define SI_TYPE_GC 0x08000000
+#define SI_GC_STANDARD 0x01000000
+
+extern u32 lbl_80539C94; // CmdCalibrate
+extern u32 lbl_8053A5D4; // RecalibrateBits
+
+// DoReset, with Origin addressed from the start of Pad.c's .bss
+static inline void DoResetBss(void) {
+    u32 chanBit;
+
+    lbl_80539C7C = __cntlzw(lbl_8053A5D0);
+    if (lbl_80539C7C == 32) {
+        return;
+    }
+
+    chanBit = PAD_CHAN0_BIT >> lbl_80539C7C;
+    lbl_8053A5D0 &= ~chanBit;
+    memset(&lbl_804B5B50.origin[lbl_80539C7C], 0, sizeof(PADStatus));
+    fn_80075178(lbl_80539C7C, fn_8004DF44);
 }
 
 void fn_8004E270(s32 chan, u32 type) {
@@ -10321,6 +10433,65 @@ void fn_80054434(void* task) {
     fn_80051CEC((u32)param);
     while (fn_80051CB4()) {
     }
+}
+
+void fn_800544A4(void* task) {
+    u8 rbuf[64];
+    u8 status;
+    s32 chan;
+    u32 ans;
+    CARDControl* card;
+    s32 result;
+    s32 dummy;
+    CARDDecParam* param;
+    u8* input;
+    u8* output;
+    u32 wk;
+    u32 wk1;
+    u32 rshift;
+
+    for (chan = 0; chan < 2; chan++) {
+        card = &lbl_804B5BA0[chan];
+        if ((void*)card->task == task) {
+            break;
+        }
+    }
+
+    param = (CARDDecParam*)card->workArea;
+    input = (u8*)ROUND_UP_32((u8*)param + sizeof(CARDDecParam));
+    output = input + 32;
+    ans = *(u32*)output;
+
+    dummy = fn_80053818();
+    if (fn_800536D4(chan, (ans ^ card->scramble) & 0xFFFF0000, rbuf, dummy, 1) < 0) {
+        EXIUnlock(chan);
+        fn_8005660C(chan, CARD_RESULT_NOCARD);
+        return;
+    }
+
+    rshift = (dummy + card->latency + 4) * 8 + 1;
+    wk = exnor(card->scramble, rshift);
+    wk1 = ~(wk ^ (wk << 7) ^ (wk << 15) ^ (wk << 23));
+    card->scramble = wk | ((wk1 >> 31) & 0x00000001);
+
+    dummy = fn_80053818();
+    if (fn_800536D4(chan, ((ans << 16) ^ card->scramble) & 0xFFFF0000, rbuf, dummy, 1) < 0) {
+        EXIUnlock(chan);
+        fn_8005660C(chan, CARD_RESULT_NOCARD);
+        return;
+    }
+
+    result = fn_800526C8(chan, &status);
+    if (!fn_80072574(chan)) {
+        EXIUnlock(chan);
+        fn_8005660C(chan, CARD_RESULT_NOCARD);
+        return;
+    }
+    if (result == CARD_RESULT_READY && !(status & 0x40)) {
+        EXIUnlock(chan);
+        result = CARD_RESULT_IOERROR;
+    }
+    fn_8005660C(chan, result);
 }
 
 void fn_800547C8(s32 chan, s32 result) {

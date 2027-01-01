@@ -130,10 +130,97 @@ static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
     Box2f_move(box, x, y);
 }
 
+static inline s32 UnkActor_getSpawnParams(const UnkActor_8032B0A4* self, s32 player) {
+    s32 params = (player << 26) + (player << 24);
+
+    params += 0xA00000;
+    params += self->mKind;
+    return params;
+}
+
 static inline void UnkActor_setPickedUp(UnkActor_8032B0A4* self, s32 player) {
     self->unk_0x094 = 1;
     self->mPlayer = player;
     self->mState = 3;
     self->unk_0x274 = 0;
     self->unk_0x0B0 = 0;
+}
+
+void fn_8032ABE0(UnkActor_8032B0A4* self) {
+    s32 player;
+    s32 i;
+    s32 leader;
+    Box2f box;
+    Vec3f playerPos;
+    Vec3f pos;
+    Vec2f center;
+
+    if (self->mState == 0 || self->mState == 6 || self->mState == 1 || self->mState == 2 || self->mState == 9 ||
+        self->mState == 13) {
+        if (self->unk_0x094 == 2 || (lbl_8053AAF8->unk_0x7E == 1 && self->mTimer <= 0x3D4) ||
+            (lbl_8053AAF8->unk_0x7E == 0 && self->mTimer <= 0x320)) {
+            player = -1;
+            Vec2f_set(&center, self->mPos.x, self->mPos.y);
+            Box2f_setMoved(&box, &self->mBox, self->mPos.x, self->mPos.y);
+
+            for (i = 0; i < 4; i++) {
+                if (fn_8023B0F4(i, &box, self->mLayer, self->mPos.z, 0) == TRUE &&
+                    (!(self->mPos.z > lbl_80541D8C) || self->unk_0x094 == 2) && fn_80230188(i) != TRUE &&
+                    fn_80234ECC(i) != TRUE && fn_8023EA28(i) != TRUE) {
+                    player = i;
+                    break;
+                }
+            }
+
+            if (player < 0 && (self->mPos.z < lbl_80541D8C || self->unk_0x094 == 2)) {
+                for (i = 0; i < 4; i++) {
+                    if (!fn_80230188(i) && !fn_8023EA28(i) && !fn_80236B50(i) &&
+                        (fn_8023B9CC(i, &box, self->mLayer, &center, 1) == TRUE ||
+                         fn_8023B848(i, &box, self->mLayer, &center) == TRUE)) {
+                        player = i;
+                        break;
+                    }
+                }
+            }
+
+            if (player >= 0 && !fn_80234C5C(player) &&
+                ((self->unk_0x094 != 0x23 && !fn_8022B7C4(player)) ||
+                 (self->unk_0x094 == 0x23 && fn_8022B7C4(player) == TRUE))) {
+                self->unk_0x238 = lbl_80541D90;
+                leader = player;
+                if (fn_8022F514(player) == TRUE) {
+                    leader = fn_8022F3DC(player);
+                }
+
+                if (fn_802D6A9C()->unk_0x4 == 0 && fn_802D6A9C()->unk_0x8 == 0 && !fn_802D7F40(fn_802D6A9C(), 0)) {
+                    fn_8043D67C(lbl_8053AED0, 0x13F, leader, 0);
+                    fn_802D7F84(fn_802D6A9C(), 0, TRUE);
+                }
+
+                if (self->mKind >= 4) {
+                    if (!fn_8023ED8C(player) && !fn_8023EBB8(player) && !fn_80233DA4(player)) {
+                        if (fn_802308E0(player) == TRUE) {
+                            Vec3f_copy(&playerPos, fn_8023E724(player));
+                            Vec3f_set(&pos, playerPos.x, playerPos.y - lbl_80541D94, playerPos.z);
+                            if (fn_80233E40(player)) {
+                                fn_80230498(player, &playerPos, 0x336, 0xFF, -0x80, -0x80, 1);
+                            } else {
+                                fn_80230498(player, &playerPos, 0xED, 0xFF, -0x80, -0x80, 1);
+                            }
+                            fn_801F9484(fn_801F856C(), 'IMUP', self->mLayer, &pos,
+                                        self->mKind + ((player << 26) + (player << 24) + 0xA00000), -1, -1);
+                            fn_801F3668(self);
+                        }
+                    } else {
+                        fn_8043D874(lbl_8053AED0, player, lbl_804719D8[self->mKind], 0);
+                        UnkActor_setPickedUp(self, player);
+                    }
+                } else {
+                    fn_80230FD0(leader, 0x20011);
+                    fn_802362C4(player, lbl_804719D8[self->mKind]);
+                    UnkActor_setPickedUp(self, player);
+                }
+            }
+        }
+    }
 }

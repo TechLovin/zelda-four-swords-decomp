@@ -64,12 +64,8 @@ static inline void UnkList_801EA75C_reset(UnkList_801EA75C* self) {
 }
 
 void fn_801EA384(UnkStruct_804CA358* self, u8 init) {
-    s32 i;
-
     if (init) {
-        for (i = 0; i < 3; i++) {
-            self->mAspects[i] = fn_801CB270(lbl_804A5610[i], &self->mTexObjs[i], &self->mTlutObjs[i]);
-        }
+        UnkStruct_804CA358_loadTextures(self);
         self->mCurrent = 0;
         UnkList_801EA75C_reset(&self->mLists[0]);
         UnkList_801EA75C_reset(&self->mLists[1]);

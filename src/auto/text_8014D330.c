@@ -3,15 +3,23 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
-typedef struct JPAEmitterManager JPAEmitterManager;
-typedef struct JPABaseEmitter JPABaseEmitter;
+struct JPAEmitterManager;
+struct JPABaseEmitter;
 
-typedef struct Vec3f {
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+}; // size 0xC
 
 typedef struct UnkStruct_8053AB10_0x28 {
     /* 0x00 */ u8 unk_0x00[0xC];

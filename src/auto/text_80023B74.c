@@ -98,7 +98,7 @@ struct JAISoundChild {
 
 struct JAITempoMgr {
     void init() {
-        mTempo = lbl_8053AFC0;
+        mTempo = 1.0f;
         mTransition.zero();
     }
 

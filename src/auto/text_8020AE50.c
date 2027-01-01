@@ -105,6 +105,11 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+static inline void Vec2f_scale(Vec2f* self, f32 scale) {
+    self->x *= scale;
+    self->y *= scale;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -153,6 +158,7 @@ void fn_8020AE50(UnkActor_8020AE50* self) {
         fn_801F0E34(self, 0x50037, 0);
         break;
     case 3: {
+        Vec2f direction;
         s32 player;
         s16 angle;
 
@@ -165,8 +171,8 @@ void fn_8020AE50(UnkActor_8020AE50* self) {
         } else {
             angle = fn_801CD664(0x10000);
         }
-        Vec3f_set(&self->unk_0x2B4, lbl_8052EBC0[(u16)angle >> 5].sin * lbl_8053F9AC,
-                  lbl_8052EBC0[(u16)angle >> 5].cos * lbl_8053F9AC,
+        Vec2f_set(&direction, getSin(angle), getCos(angle));
+        Vec3f_set(&self->unk_0x2B4, direction.x * lbl_8053F9AC, direction.y * lbl_8053F9AC,
                   lbl_8053F98C * (lbl_8053F9B0 * (lbl_8053F970 * -lbl_8053EFB8)));
         self->mVelocity.x = self->unk_0x2B4.x;
         self->mVelocity.y = self->unk_0x2B4.y;

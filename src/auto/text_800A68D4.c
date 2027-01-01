@@ -1145,6 +1145,38 @@ typedef struct J2DAnmColorKey {
     /* 0x00 */ J2DAnmColor base;
 } J2DAnmColorKey;
 
+typedef struct J2DAnmColorFullTable {
+    /* 0x0 */ u16 mRMaxFrame;
+    /* 0x2 */ u16 mROffset;
+    /* 0x4 */ u16 mGMaxFrame;
+    /* 0x6 */ u16 mGOffset;
+    /* 0x8 */ u16 mBMaxFrame;
+    /* 0xA */ u16 mBOffset;
+    /* 0xC */ u16 mAMaxFrame;
+    /* 0xE */ u16 mAOffset;
+} J2DAnmColorFullTable; // size 0x10
+
+typedef struct J2DAnmColorFull {
+    /* 0x00 */ J2DAnmColor base;
+    /* 0x30 */ u8* mRValues;
+    /* 0x34 */ u8* mGValues;
+    /* 0x38 */ u8* mBValues;
+    /* 0x3C */ u8* mAValues;
+    /* 0x40 */ J2DAnmColorFullTable* mAnmTable;
+} J2DAnmColorFull;
+
+typedef struct J2DAnmVtxColorFull {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ void* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+    /* 0x24 */ J2DAnmColorFullTable* mAnmTable[2];
+    /* 0x2C */ u8* mRValues;
+    /* 0x30 */ u8* mGValues;
+    /* 0x34 */ u8* mBValues;
+    /* 0x38 */ u8* mAValues;
+} J2DAnmVtxColorFull;
+
 typedef struct J2DAnmVisibilityFullTable {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;

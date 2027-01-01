@@ -72,10 +72,6 @@ static inline u8 isLayerCheckMode(UnkStruct_8053AAF8* self) {
     return mode0B != FALSE;
 }
 
-static inline u8 getHighByte(s32 value) {
-    return value >> 8;
-}
-
 s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
     UnkSprite* sprite = lbl_80506DE8[index].mSprites;
     s32 count = 0;

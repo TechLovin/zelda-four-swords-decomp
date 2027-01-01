@@ -1477,6 +1477,72 @@ extern "C" void fn_800E3F1C(J3DMtxBuffer* self) {
 }
 #pragma pop
 
+typedef struct J3DSys {
+    f32 (*getViewMtx())[4] { return mViewMtx; }
+
+    /* 0x00 */ Mtx mViewMtx;
+} J3DSys; /* only the start is declared */
+
+extern "C" {
+extern J3DSys lbl_80536C50;                                                            /* j3dSys */
+void fn_800468C4(const Mtx src, Mtx dst);                                              /* PSMTXCopy */
+void fn_800BC0C0(const Mtx a, const Mtx* b, Mtx* ab, u32 count);                       /* J3DPSMtxArrayConcat */
+void fn_800E46C0(const Mtx a, const Vec* __restrict scale, const f32 (*__restrict b)[4], Mtx ab);
+}
+
+/* J3DMtxBuffer::calcDrawMtx (name inferred from J3D) */
+#pragma push
+#pragma use_lmw_stmw off
+extern "C" void fn_800E413C(J3DMtxBuffer* self, s32 mode, const Vec* scale, const Mtx* baseMtx) {
+    switch (mode) {
+        case 0: {
+            f32(*viewMtx)[4] = lbl_80536C50.getViewMtx();
+            u16 fullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
+
+            for (u16 i = 0; i < fullWgtMtxNum; i++) {
+                fn_800468F8(viewMtx, self->mpAnmMtx[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)],
+                            *J3DMtxBuffer_getDrawMtx(self, i));
+            }
+            if (J3DJointTree_getDrawMtxNum(self->mJointTree) > fullWgtMtxNum) {
+                fn_800BC0C0(viewMtx, self->mpWeightEvlpMtx, J3DMtxBuffer_getDrawMtx(self, fullWgtMtxNum),
+                            J3DJointTree_getWEvlpMtxNum(self->mJointTree));
+            }
+            break;
+        }
+        case 1: {
+            u16 fullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
+            for (u16 i = 0; i < fullWgtMtxNum; i++) {
+                fn_800468C4(self->mpAnmMtx[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)],
+                            *J3DMtxBuffer_getDrawMtx(self, i));
+            }
+
+            u16 wEvlpMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
+            for (u16 i = 0; i < wEvlpMtxNum; i++) {
+                fn_800468C4(self->mpWeightEvlpMtx[i],
+                            *J3DMtxBuffer_getDrawMtx(self, i + J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree)));
+            }
+            break;
+        }
+        case 2: {
+            Mtx mtx;
+            fn_800E46C0(lbl_80536C50.getViewMtx(), scale, *baseMtx, mtx);
+
+            u16 fullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
+            for (u16 i = 0; i < fullWgtMtxNum; i++) {
+                fn_800468F8(mtx, self->mpAnmMtx[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)],
+                            *J3DMtxBuffer_getDrawMtx(self, i));
+            }
+            if (J3DJointTree_getDrawMtxNum(self->mJointTree) > J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree)) {
+                fn_800BC0C0(mtx, self->mpWeightEvlpMtx,
+                            J3DMtxBuffer_getDrawMtx(self, J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree)),
+                            J3DJointTree_getWEvlpMtxNum(self->mJointTree));
+            }
+            break;
+        }
+    }
+}
+#pragma pop
+
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_800E43B4(J3DMtxBuffer* self) {

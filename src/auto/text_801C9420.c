@@ -63,10 +63,8 @@ static inline void Vec2f_negate(Vec2f* self) {
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
-    f32 lengthSq = square(self->x) + square(self->y);
-
-    if (!(lengthSq <= FLT_TOLERANCE)) {
-        Vec2f_scale(self, invSqrt(lengthSq));
+    if (!(self->x * self->x + self->y * self->y <= FLT_TOLERANCE)) {
+        Vec2f_scale(self, invSqrt(self->x * self->x + self->y * self->y));
     }
 }
 

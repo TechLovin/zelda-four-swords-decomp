@@ -46,6 +46,13 @@ typedef struct MoveParam {
 #pragma cplusplus on
 /* JSystem's JASOscillator::Point; a C++ struct, it's copied member by member */
 typedef struct JASOscillatorPoint {
+    JASOscillatorPoint& operator=(const JASOscillatorPoint& other) {
+        mMode = other.mMode;
+        mTime = other.mTime;
+        mValue = other.mValue;
+        return *this;
+    }
+
     /* 0x0 */ s16 mMode;
     /* 0x2 */ s16 mTime;
     /* 0x4 */ s16 mValue;

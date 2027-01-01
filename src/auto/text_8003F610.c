@@ -5834,6 +5834,20 @@ void fn_8004D5E0(s16* x, s16* y) {
     fn_8004D3C4(hcount, vcount, x, y);
 }
 
+static inline f32 sqrtf(f32 x) {
+    volatile f32 y;
+
+    if (x > 0.0f) {
+        f64 guess = __frsqrte((f64)x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        y = (f32)(x * guess);
+        return y;
+    }
+    return x;
+}
+
 void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
     int x = *px;
     int y = *py;
@@ -5928,6 +5942,54 @@ void fn_8004DA2C(PADStatus* status) {
         ClampTrigger(&status->triggerRight);
     }
 }
+
+#pragma dont_inline on
+void fn_8004DB38(s32 chan) {
+    PADStatus* origin;
+    u32 chanBit;
+
+    chanBit = PAD_CHAN0_BIT >> chan;
+    origin = &lbl_804B5B60[chan];
+    switch (lbl_80539C84 & 0x700) {
+    case 0x000:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        origin->triggerLeft &= ~15;
+        origin->triggerRight &= ~15;
+        origin->analogA &= ~15;
+        origin->analogB &= ~15;
+        break;
+    case 0x100:
+        origin->substickX &= ~15;
+        origin->substickY &= ~15;
+        origin->analogA &= ~15;
+        origin->analogB &= ~15;
+        break;
+    case 0x200:
+        origin->substickX &= ~15;
+        origin->substickY &= ~15;
+        origin->triggerLeft &= ~15;
+        origin->triggerRight &= ~15;
+        break;
+    case 0x300:
+        break;
+    case 0x400:
+        break;
+    }
+
+    origin->stickX -= 128;
+    origin->stickY -= 128;
+    origin->substickX -= 128;
+    origin->substickY -= 128;
+
+    if (lbl_80539C80 & chanBit) {
+        if (origin->stickX > 64 && (SIGetType(chan) & 0xFFFF0000) == SI_GC_CONTROLLER) {
+            origin->stickX = 0;
+        }
+    }
+}
+#pragma dont_inline reset
 
 void fn_8004DCDC(s32 chan, u32 error, OSContext* context) {
     if (!(error & 0xF)) {

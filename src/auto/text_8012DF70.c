@@ -139,9 +139,23 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
-/* only the first 8 layers are drawn */
-static inline void drawTexture(s32 layer, const Vec3f* pos, void* timg, UnkDrawParams* params) {
-    if (layer < 8) {
-        fn_802F745C(lbl_8053AB10->unk_0x20, pos, timg, params);
+void fn_8012DF70(UnkActor_8012DF70* self) {
+    fn_801F5778(self);
+
+    UnkDrawParams params;
+    UnkDrawParams unusedParams;
+    Mtx mtx;
+
+    if (!(Vec3f_lengthSq(&self->mScale) <= lbl_8053CC50 * lbl_80539D44[0])) {
+        Mtx_setTranslation(mtx, lbl_8053CC54, lbl_8053CC54, lbl_8053CC54);
+        Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.z);
+        Mtx_setTranslation(mtx, lbl_8053CC54, lbl_8053CC50 * (lbl_8053CC3C - self->unk_0x238), lbl_8053CC54);
+        params.mMtx = &mtx;
+    }
+
+    void* timg = self->mTimg;
+    const Vec3f* pos = &self->mPos;
+    if (self->mLayer < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, pos, timg, &params);
     }
 }

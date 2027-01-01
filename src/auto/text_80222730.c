@@ -65,19 +65,6 @@ struct UnkStruct_8053AAF8 {
 extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
-extern const f32 lbl_8053FEC0; // 0.0f
-extern const f32 lbl_8053FEC4; // 0.5f
-extern const f32 lbl_8053FEC8; // 64.0f
-extern const f32 lbl_8053FECC; // 32.0f
-extern const f32 lbl_8053FED0; // 1.0f / 16.0f
-extern const f32 lbl_8053FED4; // 15.0f
-extern const f32 lbl_8053FED8; // 2.0f
-extern const f32 lbl_8053FEDC; // 1.0f
-extern const f32 lbl_8053FEE0; // 7.0f
-extern const f32 lbl_8053FEE4; // 3.2f
-extern const f32 lbl_8053FEE8; // 0.6f
-extern const f32 lbl_8053FEEC; // 16.0f
-
 void* fn_801F856C(void); /* actor manager */
 UnkActor* fn_801F666C(void* manager, s32 id);
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
@@ -90,12 +77,12 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* random number in [0, 1) */
 static inline f32 getRandomF() {
-    return bitsToFloat((lbl_8053AAF8->getRandom() >> 9) | 0x3F800000) - lbl_8053FEDC;
+    return bitsToFloat((lbl_8053AAF8->getRandom() >> 9) | 0x3F800000) - 1.0f;
 }
 
 /* random number in [-1, 1) */
 static inline f32 getRandomSignedF() {
-    return lbl_8053FED8 * getRandomF() - lbl_8053FEDC;
+    return 2.0f * getRandomF() - 1.0f;
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {

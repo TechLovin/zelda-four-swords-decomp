@@ -1333,7 +1333,6 @@ typedef struct J2DScreen {
     /* 0x110 */ JUTNameTab* mNameTable;
 } J2DScreen;
 
-#define J2DPRINT_DECLARED
 /* See text_80097064.c */
 struct J2DPrint {
     void setFontSize(f32 sizeX, f32 sizeY) {

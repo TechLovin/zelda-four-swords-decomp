@@ -61,10 +61,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CB20;
 }
 
-static inline s32 getItem(const UnkActor_80129200* self, s32 index) {
-    return self->unk_0x248[index];
-}
-
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

@@ -82,3 +82,53 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkClass_803D901C* fn_803D8D74(UnkClass_803D901C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B03D8;
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        if (self->mEmitters[0] != NULL) {
+            self->mEmitters[0]->becomeInvalidEmitter();
+            self->mEmitters[0] = 0;
+        }
+        for (s32 i = 1; i < 3; i++) {
+            if (self->mEmitters[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->mEmitters[i]);
+                self->mEmitters[i] = 0;
+            }
+        }
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        delete self->mPicture;
+        self->mPicture = 0;
+        delete self->unk_0x20;
+        self->unk_0x20 = 0;
+        for (s32 i = 0; i < 2; i++) {
+            delete self->unk_0x24[i];
+            self->unk_0x24[i] = 0;
+        }
+        delete self->unk_0x2C;
+        self->unk_0x2C = 0;
+        delete self->unk_0x30;
+        self->unk_0x30 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x34[i];
+            self->unk_0x34[i] = 0;
+        }
+        delete self->unk_0x44;
+        self->unk_0x44 = 0;
+        delete self->unk_0x10;
+        self->unk_0x10 = 0;
+        delete self->unk_0x18;
+        self->unk_0x18 = 0;
+        lbl_8053ADC0 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

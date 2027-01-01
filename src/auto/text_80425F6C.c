@@ -137,5 +137,46 @@ void fn_8044148C(void* self);
 static inline bool isActive(const UnkStruct_8053AAF8* self) {
     return self->unk_0x4C == 0xB ? true : self->unk_0x88 == 2;
 }
+
+/* a screen position, scaled to size and relative to the center of the screen */
+static inline f32 getCenteredPos(f32 pos, f32 size, int screenSize) {
+    return -(screenSize / 2.0f - size * (pos / screenSize));
+}
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80425F6C(UnkStruct_80425F6C* self) {
+    Vec3f screenPos;
+    f32 zoom = lbl_8053AB10->unk_0x24->mZoom;
+    f32 scale = lbl_8050DB0C.unk_0x40;
+    f32 width = scale * (lbl_8053A980->getFbWidth() / zoom);
+    f32 height = scale * (lbl_8053A980->getEfbHeight() / zoom);
+
+    for (s32 i = 0; i < 4; i++) {
+        if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && fn_8023DE58(fn_8022EA0C(i)) < 8) {
+            if (self->unk_0x1E8[i] > 0 && lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x75) {
+                fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(i)), 0, 0, &screenPos);
+                f32 x = -(lbl_8053A980->getFbWidth() / 2.0f - width * (screenPos.x / lbl_8053A980->getFbWidth()));
+                f32 y = -(lbl_8053A980->getEfbHeight() / 2.0f - height * (screenPos.y / lbl_8053A980->getEfbHeight()));
+                y += lbl_8050DB0C.unk_0x4E;
+                self->mGraph->setOrtho(0.0f, 0.0f, width, height, -10000.0f, 10000.0f);
+                self->mGraph->setPort();
+                fn_8009D340(self->unk_0x008[i], x, y, self->mGraph);
+                self->unk_0x208[i] = 0;
+            } else if (!isActive(lbl_8053AAF8) && fn_802366CC(fn_8022EA0C(i)) > 0 && fn_802366CC(fn_8022EA0C(i)) < 300) {
+                fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(fn_8022EA0C(i)), 0, 0, &screenPos);
+                f32 x = -(lbl_8053A980->getFbWidth() / 2.0f - width * (screenPos.x / lbl_8053A980->getFbWidth()));
+                f32 y = -(lbl_8053A980->getEfbHeight() / 2.0f - height * (screenPos.y / lbl_8053A980->getEfbHeight()));
+                y += lbl_8050DB0C.unk_0x4E;
+                self->mGraph->setOrtho(0.0f, 0.0f, width, height, -10000.0f, 10000.0f);
+                self->mGraph->setPort();
+                fn_8009D340(self->unk_0x02C[i], x, y, self->mGraph);
+            }
+        }
+    }
+
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(self->unk_0x004, 0.0f, 0.0f, lbl_8053AB10->unk_0x10);
+    fn_8044148C(self->unk_0x0F0);
+}
+#pragma cplusplus reset

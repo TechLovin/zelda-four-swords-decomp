@@ -123,11 +123,15 @@ typedef struct J2DTevStage {
     u8 getCOpMode() const { return (mData[1] & 0x04) >> 2; }
     u8 getCBias() const { return mData[1] & 0x03; }
     u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
-    u8 getCClamp() const { return (mData[1] >> 3) & 0x01; }
-    u8 getCReg() const { return (mData[1] >> 6) & 0x03; }
+    u8 getCClamp() const { return (mData[1] & 0x08) >> 3; }
+    u8 getCReg() const { return (mData[1] & 0xC0) >> 6; }
     /* bias 3 selects a compare op, which the scale bits and the op bit pick */
     u8 getCOp() const {
-        return getCBias() != 3 ? getCOpMode() : (u8)(((mData[1] & 0x04) >> 2) + 8 + ((mData[1] & 0x30) >> 3));
+        u8 op = getCOpMode();
+        if (getCBias() != 3) {
+            return op;
+        }
+        return op + 8 + ((mData[1] & 0x30) >> 3);
     }
 
     u8 getAOpMode() const { return (mData[5] & 0x04) >> 2; }
@@ -5888,6 +5892,27 @@ extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool
         stage = self->mMaterial->getTevBlock()->getTevStage((u8)(textureNum + 1));
         fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
     }
+}
+
+extern "C" void fn_800B3D7C(J2DPictureEx* self, J2DTevStage* stage, J2DPictureExStage type) {
+    J2DPictureExStageArgs colorArgs[8] = {
+        {15, 8, 10, 15}, {15, 8, 10, 15}, {15, 8, 14, 15}, {15, 8, 14, 0},
+        {15, 10, 0, 15}, {2, 4, 8, 15},   {2, 4, 8, 15},   {2, 4, 0, 15},
+    };
+    J2DPictureExStageArgs alphaArgs[8] = {
+        {7, 4, 5, 7}, {5, 7, 7, 7}, {7, 4, 6, 7}, {7, 4, 6, 0},
+        {7, 5, 0, 7}, {1, 2, 4, 7}, {7, 7, 7, 2}, {1, 2, 0, 7},
+    };
+    J2DPictureExStageOp ops[8] = {
+        {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0},
+        {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 0, 0},
+    };
+
+    stage->setTevColorAB(colorArgs[type].a, colorArgs[type].b);
+    stage->setTevColorCD(colorArgs[type].c, colorArgs[type].d);
+    stage->setTevColorOp(ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
+    stage->setAlphaABCD(alphaArgs[type].a, alphaArgs[type].b, alphaArgs[type].c, alphaArgs[type].d);
+    stage->setTevAlphaOp(ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
 }
 
 extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {

@@ -720,7 +720,7 @@ extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOf
     return fn_8006D828(self->mStringTable + nameOffset, fn_8007C130(name)) == 0;
 }
 
-extern "C" SDIDirEntry* fn_8007BDD0(JKRArchive* __restrict self, const char* path, u32 directoryId) {
+extern "C" SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId) {
     if (path == 0) {
         return self->mNodes + directoryId;
     }
@@ -783,7 +783,20 @@ extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* nam
 }
 
 #pragma cplusplus on
-extern "C" SDIFileEntry* fn_8007C234(JKRArchive* __restrict self, const char* path, u32 directoryId) {
+struct JKRArchiveMember {
+    JKRArchive mArchive;
+
+    bool isSameName(JKRArcName& name, u32 nameOffset, u16 nameHash) const {
+        u16 hash = fn_8007C138(&name);
+
+        if (hash != nameHash) {
+            return false;
+        }
+        return fn_8006D828(mArchive.mStringTable + nameOffset, fn_8007C130(&name)) == 0;
+    }
+};
+
+extern "C" SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId) {
     if (path != 0) {
         JKRArcName arcName;
         fn_8007C0EC(&arcName, &path, '/');

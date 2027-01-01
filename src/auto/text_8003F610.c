@@ -419,6 +419,12 @@ extern void fn_8004B56C(void);                    // __DVDPrintFatalMessage
 extern void cbForStateError(u32 intType);
 extern void stateReady(void);
 extern void __DVDStoreErrorCode(u32 error);
+extern BOOL lbl_8053A51C; // AutoFinishing
+extern void (*lbl_80539C48)(DVDCommandBlock* block, DVDLowCallback callback); // checkOptionalCommand
+extern void fn_80049F64(u32 intType); // cbForStateBusy
+extern BOOL fn_80047D10(DVDDriveInfo* info, DVDLowCallback callback); // DVDLowInquiry
+extern BOOL fn_80047DAC(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback); // DVDLowAudioStream
+extern BOOL fn_80047E44(u32 subcmd, DVDLowCallback callback); // DVDLowRequestAudioStatus
 
 // Dolphin SDK dvdlow.c
 extern BOOL WaitingCoverClose_8053A4BC;

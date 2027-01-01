@@ -97,6 +97,111 @@ static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
+/* moves *value towards target by at most step, returns the distance there was */
+static inline f32 approach(f32* value, f32 target, f32 step) {
+    f32 diff = target - *value;
+
+    if (diff >= step) {
+        *value += step;
+    } else if (diff <= -step) {
+        *value -= step;
+    } else if (0.0f != diff) {
+        *value = target;
+    }
+    return diff;
+}
+
 static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+void fn_80262BAC(UnkPlayer* self) {
+    const UnkStruct_8046B7B0* entry;
+
+    if (self->mActorName == 'NIWA' && self->unk_0x441 == 0) {
+        f32 diff = self->unk_0x324.x - self->mPos.x;
+
+        if (diff >= 0.5f) {
+            self->mPos.x += 0.5f;
+        } else if (diff <= -0.5f) {
+            self->mPos.x -= 0.5f;
+        } else if (0.0f != diff) {
+            self->mPos.x = self->unk_0x324.x;
+        }
+
+        if (0.0f != diff) {
+            self->unk_0x344.z -= 0.25f;
+            if (self->unk_0x344.z <= 0.0f) {
+                self->unk_0x344.z = 0.0f;
+            }
+            self->mPos.z += self->unk_0x344.z;
+            self->mPos.z += 0.1f * sinShort(4096.0f * diff);
+        } else {
+            self->unk_0x344.z -= 0.25f;
+            if (self->unk_0x344.z <= -4.0f) {
+                self->unk_0x344.z = -4.0f;
+            }
+            self->mPos.z += self->unk_0x344.z;
+            if (self->mPos.z <= 0.0f) {
+                self->mPos.z = 0.0f;
+                if (fn_80251AEC(self, 0x12)) {
+                    self->unk_0xCE8 = 0;
+                }
+            }
+        }
+        self->unk_0x2F4.x = 0.0f;
+        self->unk_0x2F4.y = 0.0f;
+        self->unk_0x2F4.z = 18.0f;
+        Vec3f_addTo(&self->unk_0x2F4, &self->mPos);
+    } else {
+        if (self->mPos.z >= 0.0f) {
+            Vec3f_addTo(&self->mPos, &self->unk_0x344);
+        }
+        if (self->unk_0x43F != 0 || self->unk_0x441 != 0) {
+            if (self->unk_0x344.z >= -6.0f) {
+                self->unk_0x344.z -= 0.17f;
+                if (self->unk_0x344.z < -6.0f) {
+                    self->unk_0x344.z = -6.0f;
+                }
+            }
+        } else {
+            self->unk_0x344.z -= 0.25f;
+        }
+        if (self->mPos.z <= 0.0f) {
+            if ((self->unk_0x43F != 0 || self->unk_0x441 != 0) && self->mPos.y < self->unk_0x324.y) {
+                self->mPos.z = 8.0f;
+            } else {
+                self->mPos.z = 0.0f;
+                self->unk_0x124D = 0;
+                fn_80251AEC(self, 0x12);
+            }
+        }
+
+        if (Vec3f_isNear(&self->mPos, &self->mPrevPos, 32.0f * lbl_80539D44[0]) && Vec3f_isZero(&self->unk_0x368)) {
+            self->mFrameTimer = 0;
+        } else {
+            self->mFrameTimer++;
+            if (self->mFrameTimer >= 0x18) {
+                self->mFrameTimer = 0;
+            }
+        }
+        self->mFrame = lbl_8046B790[self->mDirection][self->mFrameTimer / 3];
+
+        entry = &lbl_8046B7B0[self->mFrame];
+        self->unk_0x2F4.x = entry->offset.x;
+        self->unk_0x2F4.y = entry->offset.y;
+        self->unk_0x2F4.z = entry->offset.z;
+        Vec3f_addTo(&self->unk_0x2F4, &self->mPos);
+
+        if (self->unk_0x440 != 0 && self->unk_0x344.z < 0.0f) {
+            fn_8024F0E8(self, 0x1000D);
+            fn_8024F0E8(self, 0x2003E);
+        }
+    }
+
+    if (self->unk_0x344.z < -1.0f) {
+        self->mFrame = 1;
+    } else {
+        self->mFrame = 0;
+    }
 }

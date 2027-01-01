@@ -72,7 +72,7 @@ static inline f32 Vec3f_lengthSq(const Vec3f* v) {
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {
-    return Vec3f_lengthSq(v) <= 32.0f * FLT_EPSILON;
+    return Vec3f_lengthSq(v) <= lbl_8054017C * FLT_EPSILON;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {

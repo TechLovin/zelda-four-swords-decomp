@@ -123,7 +123,7 @@ static inline void RingIndex_setReversed(RingIndex* self, u8 reversed) {
 
 /* Indices of the entries before and after the current one. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* next) {
-    u8 index = RingIndex_getIndex(fn_80214244(self));
+    s32 index = RingIndex_getIndex(fn_80214244(self));
     u8 nextIndex;
     u8 prevIndex;
 

@@ -169,10 +169,6 @@ private:
     BOOL mLevel;
 };
 
-inline bool isResetDone(UnkStruct_8053AF80* self) {
-    return self->unk_0x7C && fn_8002A664(self->mReseter);
-}
-
 inline void updateSoundMgr(JAISoundMgr* soundMgr) {
     fn_8003C0D0(soundMgr);
     fn_8003C110(soundMgr);

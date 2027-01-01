@@ -96,7 +96,7 @@ void fn_8014D330(UnkActor* self) {
     if (self->unk_0x294 != NULL) {
         JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
         fn_800EC240(manager, self->unk_0x294);
-        self->unk_0x294 = NULL;
+        self->unk_0x294 = 0;
     }
     if (self->unk_0x298 != NULL) {
         JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
@@ -143,9 +143,8 @@ void fn_8014D330(UnkActor* self) {
                 for (j = 0; j < 2; j++) {
                     Vec3f pos;
 
-                    pos.x = self->mPos.x - lbl_8053D134 + offsetX;
-                    pos.y = self->mPos.y - lbl_8053D134 + lbl_8053D17C * j;
-                    pos.z = self->mPos.z;
+                    Vec3f_set(&pos, self->mPos.x - lbl_8053D134 + offsetX,
+                              self->mPos.y - lbl_8053D134 + lbl_8053D17C * j, self->mPos.z);
                     if (fn_8029EDB8(lbl_8053AC98, &pos, 0, self->mLayer, &outPos) == TRUE) {
                         fn_8014D868(self, &outPos);
                     }

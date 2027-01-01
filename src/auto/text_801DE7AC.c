@@ -49,6 +49,10 @@ void fn_801D01A0(UnkActor_801DE7AC* self, const Vec2f* target, Vec2f* out, f32 m
 void* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
 
+static inline u8 isStopped(UnkActor_801DE7AC* self) {
+    return fn_801CCF7C(self);
+}
+
 static inline UnkActor_801DE7AC* getTarget(const UnkActor_801DE7AC* self) {
     UnkActor_801DE7AC* target = NULL;
     s32 id = self->mTargetIds[0];

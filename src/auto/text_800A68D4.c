@@ -2521,6 +2521,45 @@ extern "C" void fn_800A90A4(J2DTevBlock2* self, u8 index, bool insert) {
     self->mUndeleteFlag |= fontFlag;
 }
 
+extern "C" void fn_800A912C(J2DTevBlock2* self) {
+    for (int i = 0; i < 2; i++) {
+        self->loadTexture(i, i);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EF80(i, self->mTevOrder[i].mTexCoordID, self->mTevOrder[i].mTexMapID,
+                    self->mTevOrder[i].mColorChannelID);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EC40(i != 3 ? (GXTevRegID)(i + 1) : GX_TEVPREV, *(GXColorS10*)&self->mTevColor[i]);
+    }
+    fn_8005F11C(self->mTevStageNum);
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EA6C(i, self->mTevStage[i].getColorA(), self->mTevStage[i].getColorB(), self->mTevStage[i].getColorC(),
+                    self->mTevStage[i].getColorD());
+        fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
+                    self->mTevStage[i].getAlphaD());
+        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+                    self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
+        fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
+        fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005ECBC(i, self->mTevKColor[i]);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EDE8(i, self->mTevStage[i].getRasSel(), self->mTevStage[i].getTexSel());
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EE30(i, self->mTevSwapModeTable[i].getR(), self->mTevSwapModeTable[i].getG(),
+                    self->mTevSwapModeTable[i].getB(), self->mTevSwapModeTable[i].getA());
+    }
+    for (u8 i = 0; i < self->mTevStageNum; i++) {
+        fn_800B6074(&self->mIndTevStage[i], i);
+    }
+}
+
 extern "C" void fn_800A9414(J2DTevBlock2* self, s32 texMapID, u32 index) {
     if (index < 2 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
         fn_80092984(self->mTexture[index], texMapID);
@@ -2608,12 +2647,13 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
 
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
+        JUTTexture* other;
         u8 usedTluts = 0;
         for (int i = 0; i < 3; i++) {
-            if (self->mTexture[i] != NULL && self->mTexture[i]->mTexInfo != NULL &&
-                self->mTexture[i]->mTexInfo->indexTexture != 0) {
+            other = self->mTexture[i];
+            if (other != NULL && other->getTexInfo() != NULL && other->getTexInfo()->indexTexture != 0) {
                 s32 base = 0;
-                s32 otherTlut = self->mTexture[i]->mTlutName;
+                s32 otherTlut = other->mTlutName;
                 if (otherTlut >= 0x10) {
                     base = 0x10;
                 }
@@ -5257,6 +5297,81 @@ s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURan
 void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStream* stream);
 }
 
+/* J2DPictureEx's stream constructor. A class of its own, so that no vtable is emitted for J2DPictureEx. */
+struct J2DPictureExCtor {
+    inline J2DPictureExCtor(struct J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials);
+
+    /* 0x000 */ void** mVtable;
+    /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
+    /* 0x008 */ u32 mKind;
+    /* 0x00C */ u8 unk_0x00C[0xB2 - 0xC];
+    /* 0x0B2 */ u8 mAlpha;
+    /* 0x0B3 */ u8 unk_0x0B3[0x112 - 0xB3];
+    /* 0x112 */ TVec2S16 mTexCoord[4];
+    /* 0x122 */ u8 unk_0x122[0x124 - 0x122];
+    /* 0x124 */ f32 mBlendColorRatio[4];
+    /* 0x134 */ f32 mBlendAlphaRatio[4];
+    /* 0x144 */ u8 unk_0x144[0x150 - 0x144];
+    /* 0x150 */ J2DGXColor mCornerColor[4];
+    /* 0x160 */ u8 unk_0x160[0x168 - 0x160];
+    /* 0x168 */ J2DMaterial* mMaterial;
+    /* 0x16C */ u16 mAnmVisibilityIndex;
+    /* 0x16E */ u16 mMaterialIndex;
+    /* 0x170 */ u16 mVtxColorIndex[4];
+    /* 0x178 */ f32 mBlendColorRatioEx[4];
+    /* 0x188 */ f32 mBlendAlphaRatioEx[4];
+    /* 0x198 */ u8 unk_0x198;
+    /* 0x19C */ J2DAnmVisibilityFull* unk_0x19C;
+    /* 0x1A0 */ const J2DAnmVtxColor* mAnmVtxColor;
+};
+
+inline J2DPictureExCtor::J2DPictureExCtor(struct J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials) {
+    fn_80097064((J2DPictureEx*)this);
+    mVtable = lbl_8049A0A8;
+    unk_0x19C = 0;
+    mAnmVtxColor = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684((struct J2DPane*)this, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DPictureExInfo info;
+    fn_80066FFC(info.mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    fn_80086AF8(stream, &info, sizeof(info));
+    mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    mMaterialIndex = info.mMaterialIndex;
+    for (int i = 0; i < 4; i++) {
+        mVtxColorIndex[i] = info.mVtxColorIndex[i];
+        mTexCoord[i] = info.mTexCoord[i];
+        mCornerColor[i] = JUTColor(info.mCornerColor[i]);
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    mMaterial = 0;
+    if (mMaterialIndex != 0xFFFF) {
+        mMaterial = &materials[mMaterialIndex];
+        materials[mMaterialIndex].unk_0x04 = (struct J2DPane*)this;
+    }
+    unk_0x198 = 0;
+    mAlpha = 0xFF;
+    ((J2DPictureEx*)this)->unkVirtual_0x58();
+    for (int i = 0; i < 4; i++) {
+        mBlendColorRatio[i] = 1.0f;
+        mBlendAlphaRatio[i] = 1.0f;
+    }
+    for (int i = 0; i < 4; i++) {
+        mBlendColorRatioEx[i] = 1.0f;
+        mBlendAlphaRatioEx[i] = 1.0f;
+    }
+}
+
 extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }
@@ -5295,11 +5410,7 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent,
     fn_80086AF8(stream, &info, sizeof(info));
     self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
     self->mMaterialIndex = info.mMaterialIndex;
-    for (int i = 0; i < 4; i++) {
-        self->setVtxColorIndex(i, info.mVtxColorIndex[i]);
-        self->setTexCoord(i, info.mTexCoord[i]);
-        self->setCornerColor(i, JUTColor(info.mCornerColor[i]));
-    }
+    self->setCornerInfo(info);
     fn_80086D7C(stream, position + header.mSize, 0);
 
     self->mMaterial = 0;

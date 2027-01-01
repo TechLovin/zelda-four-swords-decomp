@@ -396,7 +396,12 @@ struct JAISoundHandle {
     /* 0x0 */ JAISound* mSound;
 }; // size 0x4
 
+struct JAISoundInfo;
+extern "C" JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+
 struct JAISoundInfo {
+    static JAISoundInfo* getInstance() { return lbl_8053A294; }
+
     /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
     /* 0x0C */ virtual s32 getCategory(JAISoundID id);
     /* 0x10 */ virtual u32 getPriority(JAISoundID id);

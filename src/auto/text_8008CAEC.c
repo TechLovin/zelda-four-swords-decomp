@@ -74,7 +74,7 @@ static inline bool CRumble_isEnabledPort(int port) {
     return CRumble_isEnabled(lbl_80499470[port]);
 }
 
-static inline u8 CRumble_getStatus(s16 port) {
+static inline u8 CRumble_getStatus(int port) {
     return lbl_8053A934[port];
 }
 
@@ -644,7 +644,7 @@ void fn_8008DF30(s32 port, u8 stopHard) {
 
 #pragma cplusplus on
 extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
-    if (!CRumble_isEnabledPort(port)) {
+    if (!CRumble_isEnabled(lbl_80499470[port])) {
         self->mFrame = 0;
         self->mLength = 0;
         self->mData = 0;
@@ -660,13 +660,13 @@ extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
         fn_8008DF30(port, TRUE);
         self->mLength = 0;
     } else if (self->mFrameCount == 0) {
-        if (!lbl_8053A934[port]) {
+        if (!CRumble_getStatus(port)) {
             fn_8008DED8(port);
         }
         return;
     } else {
         int frame = self->mFrame % self->mFrameCount;
-        bool isRumbling = lbl_8053A934[port] ? TRUE : FALSE;
+        bool isRumbling = CRumble_getStatus(port) ? TRUE : FALSE;
         bool isOn = getNumBit(self->mData, frame);
 
         if (isOn && !isRumbling) {

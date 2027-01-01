@@ -5613,12 +5613,12 @@ HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80078340(TProcessor* self) {
-    self->unkVirtual_0x48();
+extern "C" bool fn_80078340(TProcessor* self) {
+    return self->do_isReady();
 }
 
-extern "C" void fn_8007836C(TProcessor* self) {
-    self->unkVirtual_0x4C();
+extern "C" bool fn_8007836C(TProcessor* self) {
+    return self->do_jump_isReady();
 }
 
 extern "C" void fn_80078398(TProcessor* self, const void* entry, const char* text) {

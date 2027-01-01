@@ -305,6 +305,7 @@ void fn_8002662C(JAIStream* self, JAISoundID id, s32 entry, const Vec3f* pos, JA
     }
 }
 
+#pragma auto_inline off /* fn_80026874 calls this */
 bool fn_800266C0(JAIStream* self) {
     switch (self->mPhase) {
         case 0: {
@@ -353,12 +354,8 @@ bool fn_800266C0(JAIStream* self) {
 void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity activity) {
     JASSoundParams mix;
     mix.init();
-
-    bool muted = false;
-    if (self->mSound.mStatus.isMute() || activity.mMute) {
-        muted = true;
-    }
-    fn_800254FC(self->mSound.unk_0x3C, params, &mix, muted ? lbl_8053B01C : self->mSound.mFader.mIntensity);
+    fn_800254FC(self->mSound.unk_0x3C, params, &mix,
+                self->mSound.mStatus.isMute(activity) ? lbl_8053B01C : self->mSound.mFader.getIntensity());
     if (self->mStrategy != 0) {
         self->mStrategy->mixOut(self, mix);
     }
@@ -376,23 +373,23 @@ void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity
     }
 
     for (s32 i = 0; i < 6; i++) {
-        self->mAramStream.mPitch = outParams->mPitch;
+        self->mAramStream.setPitch(outParams->mPitch);
         if (self->mChildren[i] != 0) {
-            self->mAramStream.mVolume[i] = self->mChildren[i]->mMove.mParams.mVolume * outParams->mVolume;
-            self->mAramStream.mPan[i] = self->mChildren[i]->mMove.mParams.mPan + outParams->mPan - lbl_8053B020;
-            self->mAramStream.mFxMix[i] = self->mChildren[i]->mMove.mParams.mFxMix + outParams->mFxMix;
-            self->mAramStream.mDolby[i] = self->mChildren[i]->mMove.mParams.mDolby + outParams->mDolby;
+            self->mAramStream.setChannelVolume(i, self->mChildren[i]->mMove.mParams.mVolume * outParams->mVolume);
+            self->mAramStream.setChannelPan(i, self->mChildren[i]->mMove.mParams.mPan + outParams->mPan - lbl_8053B020);
+            self->mAramStream.setChannelFxMix(i, self->mChildren[i]->mMove.mParams.mFxMix + outParams->mFxMix);
+            self->mAramStream.setChannelDolby(i, self->mChildren[i]->mMove.mParams.mDolby + outParams->mDolby);
         } else {
-            self->mAramStream.mVolume[i] = outParams->mVolume;
-            self->mAramStream.mPan[i] = outParams->mPan;
-            self->mAramStream.mFxMix[i] = outParams->mFxMix;
-            self->mAramStream.mDolby[i] = outParams->mDolby;
+            self->mAramStream.setChannelVolume(i, outParams->mVolume);
+            self->mAramStream.setChannelPan(i, outParams->mPan);
+            self->mAramStream.setChannelFxMix(i, outParams->mFxMix);
+            self->mAramStream.setChannelDolby(i, outParams->mDolby);
         }
     }
 
     if (!self->mFinished) {
         switch (self->mSound.mStatus.mState) {
-            default:
+            case 5:
                 break;
             case 0:
                 if (fn_800266C0(self)) {
@@ -421,10 +418,7 @@ void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity
     }
 
     if (self->mPhase == 4) {
-        bool paused = false;
-        if (self->mSound.mStatus.isPaused() || activity.mPaused) {
-            paused = true;
-        }
+        bool paused = self->mSound.mStatus.isPaused(activity);
         if (paused != self->mPaused) {
             fn_80031C9C(&self->mAramStream, paused);
             self->mPaused = paused;

@@ -100,6 +100,11 @@ static inline f32 getCos(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;

@@ -240,6 +240,7 @@ typedef struct J2DMaterial {
 
     u32 getTexGenNum() const { return mTexGenNum; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }
+    J2DGXColorS10 getTevColor(u32 index) const { return *mTevBlock->getTevColor(index); }
 
     /* 0x04 */ u32 unk_0x04;
     /* 0x08 */ u32 mMaterialMode;
@@ -5242,7 +5243,7 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
 
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* __restrict black, JUTColor* __restrict white) {
+extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white) {
     if (self->mMaterial == NULL) {
         return false;
     }
@@ -5258,8 +5259,8 @@ extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* __restrict black
         J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
         J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
 
-        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
+        *black = JUTColor((color0.g & 0xFF) << 16 | color0.r << 24 | (color0.b & 0xFF) << 8 | (color0.a & 0xFF));
+        *white = JUTColor((color1.g & 0xFF) << 16 | color1.r << 24 | (color1.b & 0xFF) << 8 | (color1.a & 0xFF));
     }
     return true;
 }

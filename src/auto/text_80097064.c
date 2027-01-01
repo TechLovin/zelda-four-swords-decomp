@@ -2163,6 +2163,14 @@ void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int 
                  u8 alpha);                                                                 /* J2DPrint::printReturn */
 }
 
+static inline void J2DPrint_setColors(J2DPrint* __restrict self, const JUTColor& charColor, const JUTColor& gradColor,
+                                      const JUTColor& black, const JUTColor& white) {
+    self->mCharColor = *(const J2DPrint::Color*)&charColor;
+    self->mGradColor = *(const J2DPrint::Color*)&gradColor;
+    self->mBlack = *(const J2DPrint::Color*)&black;
+    self->mWhite = *(const J2DPrint::Color*)&white;
+}
+
 /* J2DPrint::private_initiate */
 extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
                             JUTColor black, JUTColor white, bool useFontLeading);
@@ -2215,8 +2223,8 @@ extern "C" char* fn_8009AE50(u32 size);                    /* J2DPrint::setBuffe
 extern "C" void fn_8009AEBC(J2DPrint* self);               /* J2DPrint::setFontSize */
 extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y); /* J2DPrint::locate */
 extern "C" void fn_8009C230(J2DPrint* self);               /* J2DPrint::initiate */
-extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
-                            JUTColor black, JUTColor white, bool useFontLeading) {
+extern "C" void fn_8009AC68(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+                            JUTColor gradColor, JUTColor black, JUTColor white, bool useFontLeading) {
     if (lbl_8053A9A0 == 0) {
         fn_8009AE50(0x400);
     }
@@ -2232,10 +2240,16 @@ extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 
     self->mGradColor = *(J2DPrint::Color*)&gradColor;
     self->mBlack = *(J2DPrint::Color*)&black;
     self->mWhite = *(J2DPrint::Color*)&white;
-    self->mTabWidth = self->mFont == 0 ? 80 : self->mFont->getWidth() * 4;
+    if (self->mFont == 0) {
+        self->mTabWidth = 80;
+    } else {
+        self->mTabWidth = self->mFont->getWidth() * 4;
+    }
     if (self->mFont != 0) {
+        J2DPrint* print = self;
+
         fn_8009AEBC(self);
-        self->mFont->setGX(*(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+        self->mFont->setGX(*(JUTColor*)&print->mBlack, *(JUTColor*)&print->mWhite);
     }
     fn_8009C230(self);
 }
@@ -4124,7 +4138,7 @@ void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A56A8(self, (J3DAnmTextureSRTKey*)self->mAnm, (const J3DAnmTextureSRTKeyData*)data);
 }
 
-void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTextureSRTKey* anm, const J3DAnmTextureSRTKeyData* data) {
+void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTextureSRTKey* __restrict anm, const J3DAnmTextureSRTKeyData* __restrict data) {
     anm->mTrackNum = data->mTrackNum;
     anm->mFrameMax = data->mFrameMax;
     anm->mAttribute = data->mAttribute;

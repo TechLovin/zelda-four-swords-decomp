@@ -131,10 +131,8 @@ static inline u8 isActiveState(const UnkActor* self) {
 /* inlined fn_801E4618 */
 static inline void getArea(const UnkActor* self, Rectf* result, u8 useOwnArea) {
     if (useOwnArea) {
-        f32 left = self->unk_0x5E0;
-        f32 top = self->unk_0x5E4;
-
-        Rectf_Set(result, left, top, left + self->unk_0x5E8 * 16.0f, top + self->unk_0x5E9 * 16.0f);
+        Rectf_Set(result, self->unk_0x5E0, self->unk_0x5E4, self->unk_0x5E0 + self->unk_0x5E8 * 16.0f,
+                  self->unk_0x5E4 + self->unk_0x5E9 * 16.0f);
     } else {
         s32 layer = self->unk_0x5D8;
         UnkScene* scene = fn_802D6A9C();
@@ -170,4 +168,17 @@ static inline BOOL keepInside(const UnkActor* self, const Rectf* bounds, Vec3f* 
         Vec3f_Set(direction, offset.x, offset.y, lbl_8053F530);
     }
     return isOutside;
+}
+
+u8 fn_801E376C(UnkActor* self) {
+    BOOL result = FALSE;
+
+    if (isActiveState(self) && !(self->unk_0x230 & 0x1000) && !(self->unk_0x230 & 0x2000) &&
+        self->mBox.right - self->mBox.left > lbl_8053F530 && self->mBox.bottom - self->mBox.top > lbl_8053F530) {
+        Rectf area;
+
+        getArea(self, &area, fn_801CD2F8(self->mLayer));
+        result = keepInside(self, &area, &self->mPos, &self->mHitNormal);
+    }
+    return result;
 }

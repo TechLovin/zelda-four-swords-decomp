@@ -198,13 +198,13 @@ static inline void placeAtStart(const UnkBox* box, const s32* order) {
 
 /* lines the players up at the start in a random order */
 static inline void UnkActor_startRace(UnkActor* self) {
-    int i;
-    const UnkBox* box;
-    s32 count;
-    s32* next;
-    Vec3f pos;
-    s32 order[4];
     s32 values[4];
+    s32 order[4];
+    Vec3f pos;
+    s32* next;
+    s32 count;
+    const UnkBox* box;
+    int i;
 
     box = getLayerBox(self->mLayer);
     count = self->mPlayerCount;
@@ -269,7 +269,7 @@ void fn_801ECB08(UnkActor* self, u32 state) {
         case 6:
             fadeOut();
             break;
-        case 7: {
+        case 7:
             setSwitch(self->mSwitchId, TRUE);
             for (int i = 0; i < self->mPlayerCount; i++) {
                 if (fn_80236B50(i)) {
@@ -277,16 +277,10 @@ void fn_801ECB08(UnkActor* self, u32 state) {
                 }
             }
             fn_8022B064();
-
-            s32 order[4];
-            const UnkBox* box = getLayerBox(self->mLayer);
-
-            shuffleOrder(self->mPlayerCount, order);
-            placeAtStart(box, order);
+            UnkActor_startRace(self);
             self->mDirection = 2;
             fn_802160F4(&self->mResults);
             break;
-        }
         case 9:
             fn_801ED968(&self->mTimer);
             break;

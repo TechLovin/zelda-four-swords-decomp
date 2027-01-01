@@ -159,10 +159,29 @@ static inline s32 findTarget(UnkClass_801DA504* self) {
     return result;
 }
 
+/* Direction from pos to the player in front of the actor, or straight ahead */
+static inline void getShotDirection(UnkClass_801DA504* self, const Vec3f* pos, Vec2f* dir) {
+    s32 player = findTarget(self);
+
+    if (player >= 0) {
+        Vec2f_set(dir, fn_8023E724(player)->x - pos->x, fn_8023E724(player)->y - pos->y);
+        if (dir->x * dir->x + dir->y * dir->y <= lbl_8053F1E4 * lbl_80539D44[0]) {
+            Vec2f_set(dir, lbl_8053F1D8, lbl_8053F1CC);
+        } else {
+            Vec2f_normalize(dir);
+        }
+    } else {
+        s32 facing = getFacingAngle(self);
+
+        Vec2f_set(dir, lbl_8053F1CC, lbl_8053F1D8);
+        Vec2f_rotate(dir, -facing);
+    }
+}
+
 s32 fn_801D95F4(UnkClass_801DA504* self) {
+    s32 id;
     s32 result = FALSE;
     Vec3f pos;
-    s32 id;
 
     getShotPos(self, &pos);
     id = fn_801F9484(fn_801F856C(), 'BOIB', self->mLayer, &pos, 0, -1, -1);
@@ -183,12 +202,16 @@ s32 fn_801D95F4(UnkClass_801DA504* self) {
                     Vec2f_normalize(&dir);
                 }
             } else {
+                s32 facing = getFacingAngle(self);
+
                 Vec2f_set(&dir, lbl_8053F1CC, lbl_8053F1D8);
-                Vec2f_rotate(&dir, -getFacingAngle(self));
+                Vec2f_rotate(&dir, -facing);
             }
             angle = fn_801CD664(0xE39) - 0x71C;
             Vec2f_rotate(&dir, -angle);
-            Vec3f_set(&velocity, dir.x * lbl_8053F220, dir.y * lbl_8053F220, lbl_8053F1CC);
+            dir.x *= lbl_8053F220;
+            dir.y *= lbl_8053F220;
+            Vec3f_set(&velocity, dir.x, dir.y, lbl_8053F1CC);
             Vec3f_copy(&actor->mVelocity, &velocity);
             result = TRUE;
         }

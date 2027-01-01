@@ -20,8 +20,6 @@ struct GXColor {
 
 /* JUtility::TColor */
 struct JUTColor : public GXColor {
-    JUTColor(const JUTColor& other) { set(other.toUInt32()); }
-
     u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
 }; // size 0x4
@@ -107,12 +105,14 @@ extern "C" s32 fn_8037F2FC(u32 messageId, s32 scrollTime, u8 arg2, JUTColor colo
 
         f32 scale = fontSizeX / lbl_805430D0;
         f32 width = lbl_8053AD78->mTextWidth * scale;
-        f32 distance = width + lbl_8053A980->getFbWidth();
+        f32 screenWidth = lbl_8053A980->getFbWidth();
+        f32 distance = width + screenWidth;
         J2DTextBox::TFontSize size;
         size.mSizeX = fontSizeX;
         size.mSizeY = fontSizeY;
         lbl_8053AD78->mTextBox->setFontSize(size);
-        lbl_8053AD78->mTextBox->setFontColor(color);
+        JUTColor fontColor(color);
+        lbl_8053AD78->mTextBox->setFontColor(fontColor, fontColor);
 
         lbl_8053AD78->mScrollTime = scrollTime;
         if (lbl_8053AD78->mScrollTime == 0) {

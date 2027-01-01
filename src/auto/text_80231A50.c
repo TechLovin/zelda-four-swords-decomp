@@ -159,14 +159,58 @@ static inline s32 getPlayerLayer(s32 index) {
     return lbl_8053AC90->unk_0x4[index]->mLayer;
 }
 
-static inline u8 Vec2i_isZero(const Vec2i* self) {
-    return self->x * self->x + self->y * self->y <= (s32)(lbl_8054000C * lbl_80539D44[0]);
+static inline u8 isZeroDirection(s32 x, s32 y) {
+    return x * x + y * y <= (s32)(lbl_8054000C * lbl_80539D44[0]);
 }
 
-static inline u8 Vec2i_equals(const Vec2i* self, const Vec2i* other) {
+static inline u8 isSameDirection(s32 x, s32 y, const Vec2i* other) {
     u8 result = FALSE;
-    if (self->x == other->x && self->y == other->y) {
+    if (x == other->x && y == other->y) {
         result = TRUE;
+    }
+    return result;
+}
+
+s32 fn_80231A50(void) {
+    Vec2i direction;
+    s32 result;
+    s32 i;
+
+    if (isAnyFlagSet()) {
+        return -1;
+    }
+    if (getUnk73()) {
+        return -1;
+    }
+
+    direction.x = 0;
+    direction.y = 0;
+    result = -1;
+    for (i = 0; i < 4; i++) {
+        UnkPlayer* player = lbl_8053AC90->unk_0x4[i];
+
+        if (player != NULL && isPlayerActive(i) && !isPlayerInactive(i)) {
+            Vec2i playerDirection;
+
+            if (!fn_802527B0(player, &playerDirection)) {
+                if (result == -1) {
+                    result = i;
+                } else {
+                    return -1;
+                }
+            } else if (Vec2i_isZero(&direction)) {
+                direction = playerDirection;
+            } else if (!Vec2i_equals(&direction, &playerDirection)) {
+                return -1;
+            }
+        }
+    }
+
+    if (result < 0) {
+        return -1;
+    }
+    if (getPlayerLayer(result) < 8) {
+        return -1;
     }
     return result;
 }

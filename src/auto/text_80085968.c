@@ -2520,6 +2520,16 @@ extern "C" JUTDirectPrint* fn_800898B0(void) {
 }
 #pragma cplusplus reset
 
+/* JUTDirectPrint's tables */
+typedef struct JUTDirectPrintData {
+    /* 0x000 */ u8 asciiTable[128];
+    /* 0x080 */ u32 fontData[64];  /* characters below 100: 5 per group of 7 rows, 6 bits wide */
+    /* 0x180 */ u32 fontData2[77]; /* characters from 100 */
+    /* 0x2B4 */ u32 twiceBit[4];   /* doubles the bits of a pixel pair */
+} JUTDirectPrintData; // size 0x2C4
+
+extern JUTDirectPrintData lbl_804990C8;
+
 void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     u16* pixel;
     s32 i;
@@ -2553,16 +2563,6 @@ void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height)
     self->mStride = (width + 15) & ~15;
     self->mFbSize = self->mStride * self->mFbHeight * 2;
 }
-
-/* JUTDirectPrint's tables */
-typedef struct JUTDirectPrintData {
-    /* 0x000 */ u8 asciiTable[128];
-    /* 0x080 */ u32 fontData[64];   /* characters below 100: 5 per group of 7 rows, 6 bits wide */
-    /* 0x180 */ u32 fontData2[77];  /* characters from 100 */
-    /* 0x2B4 */ u32 twiceBit[4];    /* doubles the bits of a pixel pair */
-} JUTDirectPrintData; // size 0x2C4
-
-extern JUTDirectPrintData lbl_804990C8;
 
 void fn_80040F90(void* addr, u32 size);                         /* DCStoreRange */
 void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code); /* JUTDirectPrint::drawChar */

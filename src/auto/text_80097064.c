@@ -1129,7 +1129,9 @@ J2DPane* fn_80096668(J2DPane* self);                                   /* J2DPan
 void fn_8005D2D8(s32 chan, GXColor color);                             /* GXSetChanMatColor */
 void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */
 s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
+s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length); /* JSURandomInputStream::peek */
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
+void fn_80096684(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream); /* J2DPane::makePaneExStream */
 void* fn_80084478(u32 size);                                           /* operator new[] */
 void* fn_800844C4(u32 size, s32 alignment);                            /* operator new[] */
 void fn_80095EAC(J2DPane* self, f32 width, f32 height);                /* J2DPane::resize */

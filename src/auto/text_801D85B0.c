@@ -102,7 +102,7 @@ void fn_801D85B0(UnkClass_801DA504* self) {
                 self->mFlags |= 0x2000;
             }
         } else {
-            chooseNextPointB(self);
+            chooseNextPoint(self);
             if (needsTurn(self)) {
                 fn_801D9C58(self, 12);
             } else {

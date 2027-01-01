@@ -65,11 +65,11 @@ static inline f32 cosS(s16 angle) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053F150) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
     return x;
 }
 
@@ -85,12 +85,18 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
-    f32 posX = pos->x;
-    f32 posY = lbl_8053F16C + pos->y;
-    f32 posZ = pos->z;
+    f32 posX;
+    f32 posY;
+    f32 posZ;
     s32 id;
 
-    Vec3f_Set(&self->mPos, posX, posY, posZ);
+    posX = pos->x;
+    posY = pos->y;
+    posZ = pos->z;
+    posY = lbl_8053F16C + posY;
+    self->mPos.x = posX;
+    self->mPos.y = posY;
+    self->mPos.z = posZ;
     if (fn_801CD2F8(self->mLayer)) {
         self->mPos.y = lbl_8053F170 + pos->y;
     }
@@ -101,27 +107,27 @@ void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
 
         if (actor != NULL) {
             Vec3f velocity;
-            f32 y;
             f32 x;
+            f32 y;
 
             if (player >= 0 && player < 4) {
-                f32 lengthSq;
-                f32 dirX;
-                f32 dirY;
-                f32 cos;
+                f32 dirY = fn_8023E724(player)->y - actor->mPos.y;
+                f32 dirX = fn_8023E724(player)->x - actor->mPos.x;
                 f32 sin;
+                f32 cos;
                 s16 angle;
 
-                dirY = fn_8023E724(player)->y - actor->mPos.y;
-                dirX = fn_8023E724(player)->x - actor->mPos.x;
-                lengthSq = dirX * dirX + dirY * dirY;
-                if (lengthSq <= FLT_TOLERANCE) {
+                if (dirX * dirX + dirY * dirY <= FLT_TOLERANCE) {
                     dirX = lbl_8053F174;
                     dirY = lbl_8053F150;
-                } else if (!(lengthSq <= FLT_TOLERANCE)) {
-                    lengthSq = invSqrt(lengthSq);
-                    dirX *= lengthSq;
-                    dirY *= lengthSq;
+                } else {
+                    f32 lengthSq = dirX * dirX + dirY * dirY;
+
+                    if (!(lengthSq <= FLT_TOLERANCE)) {
+                        lengthSq = invSqrt(lengthSq);
+                        dirX *= lengthSq;
+                        dirY *= lengthSq;
+                    }
                 }
 
                 angle = fn_801CD664(0xE39) - 0x71C;
@@ -135,9 +141,9 @@ void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
                 x = sinS(angle);
                 y = cosS(angle);
             }
-            x *= lbl_8053F188;
-            y *= lbl_8053F188;
-            Vec3f_Set(&velocity, x, y, lbl_8053F150);
+            velocity.x = x * lbl_8053F188;
+            velocity.y = y * lbl_8053F188;
+            velocity.z = lbl_8053F150;
             Vec3f_copy(&actor->mVelocity, &velocity);
         }
     }

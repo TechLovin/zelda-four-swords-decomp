@@ -191,8 +191,6 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     fn_80119998(fn_80119DD0(), 150, 0, 0, 0, 0, 110, 0);
     self->unk_0x250 = 60;
 
-    lbl_8053AB10->unk_0x24->unk_0x179 = 1;
-    setCameraRange(lbl_8053AB10->unk_0x24, self->unk_0x238.x, self->unk_0x238.y - self->unk_0x248,
-                   self->unk_0x238.x, self->unk_0x238.y + self->unk_0x248);
+    setCameraCenter(self->unk_0x238.x, self->unk_0x238.y, self->unk_0x248);
 }
 #pragma cplusplus reset

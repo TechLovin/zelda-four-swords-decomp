@@ -1075,6 +1075,9 @@ u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void*
 
 extern int lbl_8053A738; /* errno */
 
+extern f32 lbl_80539D38[]; /* __float_nan */
+
+#define EDOM 0x21
 #define ERANGE 0x22
 #define LONG_MAX 0x7FFFFFFFL
 #define LONG_MIN (-LONG_MAX - 1)

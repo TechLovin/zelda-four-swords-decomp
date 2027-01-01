@@ -1108,7 +1108,26 @@ struct J2DWindowExMaterial {
 
 class JSURandomInputStream;
 class JKRArchive;
-struct J2DScrnBlockHeader;
+struct J2DScrnBlockHeader {
+    /* 0x0 */ u32 mTag;
+    /* 0x4 */ s32 mSize;
+}; // size 0x8
+
+/* A 'WIN2' block after its pane */
+struct J2DWindowExInfo {
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ u16 mFrameMaterialIndex[4];
+    /* 0x18 */ u8 unk_0x18;
+    /* 0x1A */ u16 mContentsX;
+    /* 0x1C */ u16 mContentsY;
+    /* 0x1E */ u16 mContentsWidth;
+    /* 0x20 */ u16 mContentsHeight;
+    /* 0x22 */ u16 mAnmVisibilityIndex;
+    /* 0x24 */ u16 mContentsMaterialIndex;
+    /* 0x26 */ u8 unk_0x26[0x2];
+    /* 0x28 */ u16 mVtxColorIndex[4];
+    /* 0x30 */ u32 mContentsColor[4];
+}; // size 0x40
 struct J2DResReference;
 class J2DAnmTransform;
 class J2DAnmColor;
@@ -3590,28 +3609,19 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
-    M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAF4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EB5C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EBC4(M2C_UNK, u32 *);
-    u32 sp1C;
-    s32 sp18;
-    u32 sp14;
-    u32 sp10;
-    u32 spC;
-    s32 sp8;
-
-    if (((u32) *arg2 == 0U) && ((u32) (*arg3 + 0x10000) == -1U)) {
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                        /* GXSetTevColorIn */
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        /* GXSetTevAlphaIn */
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
+void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
+extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
+    if ((u32)black == 0 && (u32)white == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+        if (texture->getTransparency()) {
             fn_8005EAB0(0, 7, 4, 5, 7);
         } else {
-            sp18 = -1;
-            sp1C = -1U;
-            fn_8005EBC4(3, &sp1C);
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
             fn_8005EAB0(0, 7, 3, 5, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
@@ -3620,17 +3630,13 @@ void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
         fn_8005F48C(1, 4, 5, 0xF);
     } else {
         fn_8005EF80(0, 0, 0, 0xFF);
-        sp14 = *arg2;
-        fn_8005EBC4(1, &sp14);
-        sp10 = *arg3;
-        fn_8005EBC4(2, &sp10);
+        fn_8005EBC4(1, black);
+        fn_8005EBC4(2, white);
         fn_8005EA6C(0, 2, 4, 8, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+        if (texture->getTransparency()) {
             fn_8005EAB0(0, 1, 2, 4, 7);
         } else {
-            sp8 = -1;
-            spC = -1U;
-            fn_8005EBC4(3, &spC);
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
             fn_8005EAB0(0, 1, 2, 3, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);

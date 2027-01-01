@@ -353,7 +353,7 @@ public:
     /* 0x08 */ virtual void reset(J3DPEBlock* block);
     /* 0x0C */ virtual void unkVirtual_0x0C();
     /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x14 */ virtual void diff(u32 diffFlags);
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
     /* 0x20 */ virtual s32 countDLSize();
@@ -989,7 +989,8 @@ J3DTevStage* fn_800BE3F0(J3DTevStage* self) {
     return self;
 }
 
-void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
+#pragma cplusplus on
+extern "C" void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
     J3DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
                               info->mTevColorReg);
     J3DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
@@ -998,7 +999,7 @@ void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict
     J3DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
                               info->mTevAlphaReg);
 }
-
+#pragma cplusplus reset
 J3DTevOrder* fn_800BE630(J3DTevOrder* self) {
     *self = lbl_8053BBB4;
     return self;

@@ -112,20 +112,20 @@ inline f32 UnkStruct_8053AB10_20::getHeight(const Vec3f& pos) const {
         pos.y >= unk_0x2368.y && pos.y < unk_0x2368.y + lbl_80541510 * unk_0x2384) {
         f32 dx = pos.x - unk_0x2368.x;
         f32 dy = pos.y - unk_0x2368.y;
-        s32 ix = lbl_80541514 * dx;
-        s32 iy = lbl_80541514 * dy;
-        f32 fx = lbl_80541514 * (dx - lbl_80541510 * ix);
-        f32 fy = lbl_80541514 * (dy - lbl_80541510 * iy);
+        s32 ix = 0.125f * dx;
+        s32 iy = 0.125f * dy;
+        f32 fx = 0.125f * (dx - lbl_80541510 * ix);
+        f32 fy = 0.125f * (dy - lbl_80541510 * iy);
         const Vec3f* point = &unk_0x0100[unk_0x2388]->points[iy][ix];
 
-        height += (lbl_80541518 - fy) * (point[0].z * (lbl_80541518 - fx) + point[1].z * fx) +
-                  fy * ((lbl_80541518 - fx) * point[65].z + fx * point[66].z);
+        height += (1.0f - fy) * (point[0].z * (1.0f - fx) + point[1].z * fx) +
+                  fy * ((1.0f - fx) * point[65].z + fx * point[66].z);
     }
     return height;
 }
 
-void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* pos, UnkDrawParams* params, Vec3f* outPos, UnkDrawParams** outParams,
-                 Mtx* mtx, UnkDrawParams* paramsBuffer) {
+void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* __restrict pos, UnkDrawParams* params, Vec3f* __restrict outPos,
+                 UnkDrawParams** outParams, Mtx* mtx, UnkDrawParams* paramsBuffer) {
     if (params == NULL || params->unk_0x38 == 2) {
         if (fn_802F58A8(self, pos, mtx)) {
             if (params != NULL) {
@@ -139,12 +139,16 @@ void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* pos, UnkDrawParams* p
         } else {
             *outParams = params;
         }
-        Vec3f_copy(outPos, pos);
+        outPos->x = pos->x;
+        outPos->y = pos->y;
+        outPos->z = pos->z;
     } else if (params->unk_0x38 == 1) {
         outPos->set(pos->x, pos->y, pos->z + self->getHeight(*pos));
         *outParams = params;
     } else {
-        Vec3f_copy(outPos, pos);
+        outPos->x = pos->x;
+        outPos->y = pos->y;
+        outPos->z = pos->z;
         *outParams = params;
     }
 }

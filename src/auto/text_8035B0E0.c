@@ -116,6 +116,22 @@ extern const f32 lbl_80542870;      /* 16.0f */
 
 void fn_802A381C(void* self, const Vec3f* pos, s32 layer, s32 tile);
 }
+
+static inline void fillTiles(UnkActor_8035B0E0* self, const Vec3f& start, u16 tile) {
+    s32 i;
+    s32 j;
+    Vec3f pos(start);
+
+    self->unk_0x258 = 0;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 6; j++) {
+            fn_802A381C(lbl_8053AC98, &pos, self->mLayer, tile);
+            pos.y += 16.0f;
+        }
+        pos.y = start.y;
+        pos.x += 16.0f;
+    }
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -146,11 +162,9 @@ extern "C" void fn_8035B0E0(UnkActor_8035B0E0* self) {
         self->unk_0x26C[i] = 0;
     }
 
-    u16 tile = lbl_80542868;
-    Vec3f offset(self->mRect.left, self->mRect.top, 0.0f);
-    Vec3f start(self->mPos + offset);
-    Vec3f rowStart(start);
+    Vec3f start(self->mPos + Vec3f(self->mRect.left, self->mRect.top, 0.0f));
     Vec3f pos(start);
+    u16 tile = lbl_80542868;
 
     self->unk_0x258 = 0;
     for (s32 i = 0; i < 6; i++) {
@@ -158,7 +172,7 @@ extern "C" void fn_8035B0E0(UnkActor_8035B0E0* self) {
             fn_802A381C(lbl_8053AC98, &pos, self->mLayer, tile);
             pos.y += 16.0f;
         }
-        pos.y = rowStart.y;
+        pos.y = start.y;
         pos.x += 16.0f;
     }
 }

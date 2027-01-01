@@ -594,6 +594,8 @@ typedef struct JPADynamicsBlockData {
     /* 0x0C */ u32 mResUserWork;
     /* 0x10 */ u8 unk_0x10[0x60];
     /* 0x70 */ s16 mStartFrame;
+    /* 0x72 */ u8 unk_0x72[0x4];
+    /* 0x76 */ u16 mDivNumber;
 } JPADynamicsBlockData;
 
 typedef struct JPADynamicsBlock {

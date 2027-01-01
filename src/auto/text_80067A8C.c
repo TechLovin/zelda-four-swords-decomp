@@ -4198,6 +4198,7 @@ s32 fn_80073938(u32 baudRate) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
 s32 fn_800739A8(void* buffer, u32 count) {
     char* buf = buffer;
     u32 cmd;
@@ -4262,7 +4263,7 @@ s32 fn_800739A8(void* buffer, u32 count) {
     OSRestoreInterrupts(enabled);
     return error;
 }
-
+#pragma use_lmw_stmw reset
 extern u32 lbl_804B9A78[4];
 BOOL fn_80073BC4(void) {
     return Si_80498424.chan != -1 ? TRUE : FALSE;
@@ -5715,6 +5716,32 @@ void fn_800779F0(void) {
 s32 fn_800779F4(void) {
     return 1;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800779FC(TProcessor* self, u32 tag, const void* data, u32 size) {
+    u16 code = tag;
+
+    switch ((tag >> 16) & 0xFF) {
+        case 0xFF:
+            if (!self->do_systemTagCode(code, data, size)) {
+                self->do_systemTagCode_(code, data, size);
+            }
+            break;
+        case 0xFE:
+            self->callText(self->getReference()->do_word(code));
+            break;
+        case 0xFD:
+            self->callText(fn_80077C3C(self, code));
+            break;
+        case 0xF6:
+            TProcessor_selectBegin(self, fn_80077FD4, data, (const char*)data + size, code);
+            break;
+        case 0xF5:
+            TProcessor_selectBegin(self, fn_80077FF0, data, (const char*)data + size, code);
+            break;
+    }
+}
+#pragma cplusplus reset
 
 extern u8 lbl_80498A58[];
 

@@ -157,7 +157,8 @@ inline void UnkActor_80207830::pickRandomBits() {
     unkVirtual_0xA8();
 }
 
-static inline void pickRandomBits(UnkActor_80207830* self) {
+static inline void pickRandomBits(void* arg0) {
+    UnkActor_80207830* self = (UnkActor_80207830*)arg0;
     s32 values[4];
     s32 pickCount = 1;
     s32 remaining;
@@ -191,7 +192,7 @@ static inline void pickRandomBits(UnkActor_80207830* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, Vec3f pos, s32 arg5) {
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
         f32 z;
         f32 y;
@@ -200,9 +201,9 @@ extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 a
         u8 isFirst;
         s32 i;
 
-        x = pos->x;
-        y = pos->y;
-        z = pos->z;
+        x = pos.x;
+        y = pos.y;
+        z = pos.z;
         self->unk_0x2B0[index].unk_0x4 = TRUE;
         self->unk_0x2B0[index].unk_0x8 = arg2;
         self->unk_0x2B0[index].unk_0xC = arg3;

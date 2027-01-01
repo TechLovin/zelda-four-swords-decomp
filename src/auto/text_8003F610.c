@@ -6461,8 +6461,8 @@ static inline BOOL DVDCancelAllAsync(DVDCBCallback callback) {
     return retVal;
 }
 
-s32 fn_8004AE90(void) {
-    return 0x80000000;
+DVDDiskID* fn_8004AE90(void) {
+    return (DVDDiskID*)0x80000000;
 }
 
 BOOL fn_8004AE98(void) {

@@ -156,6 +156,8 @@ struct JAUStreamPathTable {
 /* vtable lbl_80491870 */
 class JAIStreamDataMgr {
 public:
+    JAIStreamDataMgr() {}
+
     /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id) = 0;
     /* 0x0C */ virtual ~JAIStreamDataMgr(); /* fn_80026FD8 */
 }; // size 0x4

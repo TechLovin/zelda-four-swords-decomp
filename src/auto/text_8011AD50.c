@@ -115,6 +115,10 @@ static inline void Actor_getBox(const Actor* self, Box2f* box) {
     Box2f_move(box, self->mPos.x, self->mPos.y);
 }
 
+static inline void UnkStruct_801902C0_setUnk7A8(UnkStruct_801902C0* self, u8 value) {
+    self->unk_0x7A8 = value;
+}
+
 static inline void UnkEffect_stop(UnkEffect* self) {
     self->mStatus |= 1;
     self->unk_0x24 = 1;

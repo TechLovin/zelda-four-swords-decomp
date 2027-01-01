@@ -79,3 +79,36 @@ static inline s32 callFn_802416C4(s32 index) {
     }
     return fn_802416C4(lbl_8053AC90->unk_0x4[index]);
 }
+
+u8 fn_8022B334(s32 index) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (callFn_80240AF0(index)) {
+        return 0;
+    }
+    if (callFn_802486A0(index) == 4) {
+        if (!fn_80257DB4(lbl_8053AC90->unk_0x4[index])) {
+            return 0;
+        }
+    } else if (callFn_802486A0(index) == 5) {
+        if (hasLeader(index) &&
+            (callFn_802416C4(index) != 7 || !fn_8024B24C(lbl_8053AC90->unk_0x4[index]))) {
+            return 0;
+        }
+        if (!fn_80257DB4(lbl_8053AC90->unk_0x4[index])) {
+            return 0;
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (isPlayerActive(i) && (index == i || fn_8022E438(index, i))) {
+                if (!callFn_80240AF0(i) && !fn_80257DB4(lbl_8053AC90->unk_0x4[i])) {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
+}

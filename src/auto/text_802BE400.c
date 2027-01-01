@@ -51,3 +51,62 @@ u8 fn_802D800C(void* self, s32 bit);
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802BE400(UnkActor_802BE400* self) {
+    switch (self->unk_0x230) {
+    case 0:
+        if (fn_802D800C(fn_802D6A9C(), self->unk_0x240)) {
+            self->unk_0x230 = 1;
+            if (self->unk_0x23C >= 1 && self->unk_0x23C <= 5) {
+                if (!fn_802D75BC(fn_802D6A9C(), self->unk_0x16C)) {
+                    fn_80134DE4(lbl_8053AAF8, 10, self->unk_0x234);
+                }
+            }
+        }
+        break;
+    case 1:
+        if (!fn_802D75BC(fn_802D6A9C(), self->unk_0x16C)) {
+            if (self->unk_0x23C >= 1 && self->unk_0x23C <= 5) {
+                fn_802D79E8(fn_802D6A9C(), self->unk_0x4, 0, self->unk_0x248, 0.0f);
+                self->unk_0x24C--;
+                if (self->unk_0x24C == 0) {
+                    self->unk_0x24C = self->unk_0x250;
+                    if (self->unk_0x23C == 4) {
+                        self->unk_0x248 += 1.0f;
+                        if (self->unk_0x248 >= 5.0f) {
+                            self->unk_0x248 = 5.0f;
+                        }
+                    } else if (self->unk_0x23C == 5) {
+                        self->unk_0x248 -= 1.0f;
+                        if (self->unk_0x248 <= 1.0f) {
+                            self->unk_0x248 = 1.0f;
+                        }
+                    }
+                }
+            }
+            self->unk_0x238--;
+        } else {
+            self->unk_0x238 = 0;
+        }
+        if (self->unk_0x238 == 0) {
+            if (self->unk_0x23C == 6) {
+                self->unk_0x238 = self->unk_0x234;
+                self->unk_0x244 ^= 1;
+                if (self->unk_0x244 != 0) {
+                    self->unk_vt30(0xFF, 1);
+                } else {
+                    self->unk_vt30(0xFF, 0);
+                }
+            } else {
+                self->unk_vt30(0xFF, 1);
+                self->unk_0x230 = 2;
+            }
+        }
+        break;
+    case 2:
+        fn_801F3518(self);
+        break;
+    }
+}
+#pragma cplusplus reset

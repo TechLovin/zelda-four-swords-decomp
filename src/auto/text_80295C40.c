@@ -68,3 +68,60 @@ static inline void becomeInvalidEmitter(JPABaseEmitter* emitter) {
     emitter->mStatus |= 1;
     emitter->mMaxFrame = 1;
 }
+
+static inline void releaseEmitter(JPABaseEmitter** emitter) {
+    if (*emitter != NULL) {
+        becomeInvalidEmitter(*emitter);
+        *emitter = NULL;
+    }
+}
+
+static inline void clearTarget(s32 id) {
+    UnkTarget* target = fn_801F666C(fn_801F856C(), id);
+
+    if (target != NULL) {
+        target->unk_0x11C = FALSE;
+    }
+}
+
+void fn_80295C40(UnkActor* self) {
+    const char* sceneName;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && !fn_8022F514(i) && getParamsLayer(self) == fn_8023DE58(i)) {
+            if (movePlayer(i, self->mLayer, &self->mPos, 0x1F)) {
+                self->unk_0x2BC[i] = TRUE;
+            } else {
+                self->unk_0x2BC[i] = movePlayer(i, self->mLayer, &self->mPos, 0x21);
+            }
+        }
+    }
+
+    sceneName = fn_802D9C4C(fn_802D6A9C());
+    fn_8013CC50(self->mLayer, &self->mPos, 0x82, 1, 0, NULL, NULL, 1, lbl_80540688);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x83, 1, 0, NULL, NULL, 1, lbl_80540688);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x84, 1, 0, NULL, NULL, 1, lbl_80540688);
+    if (sceneName[0] == 'r' || sceneName[0] == 's') {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x80, 1, 0, NULL, NULL, 1, lbl_80540688);
+    } else {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x81, 1, 0, NULL, NULL, 1, lbl_80540688);
+    }
+    fn_801F0E34(self, 0x30092, 0);
+
+    for (i = 0; i < 4; i++) {
+        if (self->mEmitters[i] != NULL) {
+            becomeInvalidEmitter(self->mEmitters[i]);
+            self->mEmitters[i] = NULL;
+        }
+    }
+
+    for (i = 0; i < self->unk_0x2A4; i++) {
+        UnkTarget* target = fn_801F666C(fn_801F856C(), self->unk_0x27C[i]);
+
+        if (target != NULL) {
+            target->unk_0x11C = FALSE;
+        }
+    }
+    self->unk_0x2BB = TRUE;
+}

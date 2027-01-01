@@ -90,13 +90,19 @@ static inline f32 sqrtFast(f32 x) {
 }
 
 static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
-    f32 left = actor->mRect.left + actor->mPos.x;
-    f32 top = actor->mRect.top + actor->mPos.y;
-    f32 right = actor->mRect.right + actor->mPos.x;
-    f32 bottom = actor->mRect.bottom + actor->mPos.y;
-    f32 dx = pos->x - (lbl_80542824 * (left - right) + right);
-    f32 dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
+    f32 left = actor->mRect.left;
+    f32 top = actor->mRect.top;
+    f32 right = actor->mRect.right;
+    f32 bottom = actor->mRect.bottom;
+    f32 dx;
+    f32 dy;
 
+    left += actor->mPos.x;
+    top += actor->mPos.y;
+    right += actor->mPos.x;
+    bottom += actor->mPos.y;
+    dx = pos->x - (lbl_80542824 * (left - right) + right);
+    dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
     return sqrtFast(dx * dx + dy * dy);
 }
 

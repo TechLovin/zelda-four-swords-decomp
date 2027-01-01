@@ -97,6 +97,27 @@ struct JAISoundStatus {
     /* 0x3 */ u8 unk_0x3_5 : 3;
 }; // size 0x4
 
+struct JAISoundActivity {
+    /* 0x0 */ u8 mMute : 1;
+    /* 0x0 */ u8 mPaused : 1;
+    /* 0x0 */ u8 unk_0x0_2 : 6;
+}; // size 0x1
+
+struct JAIAudible;
+
+struct JAIAudience {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual s32 getMaxChannels();
+    /* 0x14 */ virtual void deleteAudible(JAIAudible* audible);
+    /* 0x18 */ virtual u32 calcPriority(JAIAudible* audible);
+    /* 0x1C */ virtual void mixChannelOut(const JASSoundParams& params, JAIAudible* audible, s32 index);
+};
+
+struct JAISoundParams {
+    /* 0x00 */ u8 unk_0x00[0x5C];
+}; // size 0x5C
+
 struct JAISound {
     bool isStopping() const {
         return mStatus.mDead && (!mStatus.mFadingOut || mFader.isOut());
@@ -104,15 +125,16 @@ struct JAISound {
 
     /* 0x00 */ void* vtbl;
     /* 0x04 */ void* mHandle;
-    /* 0x08 */ void* mAudible;
-    /* 0x0C */ void* mAudience;
+    /* 0x08 */ JAIAudible* mAudible;
+    /* 0x0C */ JAIAudience* mAudience;
     /* 0x10 */ u8 unk_0x10[0x8];
     /* 0x18 */ JAISoundID mSoundID;
     /* 0x1C */ JAISoundStatus mStatus;
     /* 0x20 */ u8 unk_0x20[0x4];
     /* 0x24 */ JAISoundFader mFader;
     /* 0x34 */ u32 mPriority;
-    /* 0x38 */ u8 unk_0x38[0x60];
+    /* 0x38 */ u8 unk_0x38[0x4];
+    /* 0x3C */ JAISoundParams mSoundParams;
 }; // size 0x98
 
 struct JASTrack {

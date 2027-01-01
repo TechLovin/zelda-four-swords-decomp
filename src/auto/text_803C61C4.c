@@ -180,4 +180,63 @@ static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self
             break;
     }
 }
+
+/* last frame of a movement: two panes, the second one starts an interval later */
+static inline s32 getMoveEnd(s32 delay, s32 duration, s32 interval) {
+    return delay + duration + interval;
+}
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_803C61C4(UnkStruct_803CE370* self) {
+    s16 outDelay = lbl_8050DB0C.unk_0x1E0;
+    s16 outDuration = lbl_8050DB0C.unk_0x1E2;
+    s16 outInterval = lbl_8050DB0C.unk_0x1E4;
+    s16 inDelay = lbl_8050DB0C.unk_0x1E6;
+    s16 inDuration = lbl_8050DB0C.unk_0x1E8;
+    s16 inInterval = lbl_8050DB0C.unk_0x1EA;
+    s32 end = 0;
+
+    if (inDelay < outDelay + outInterval + outDuration + 1) {
+        inDelay = outDelay + outInterval + outDuration + 1;
+    }
+    end = inDelay + inDuration + inInterval;
+
+    self->unk_0x0D8++;
+    if (self->mPrevState != 5) {
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0x0D8 > outDelay + i * outInterval &&
+                self->unk_0x0D8 <= outDelay + i * outInterval + outDuration) {
+                fn_80402940(self->unk_0x024[i], outDuration, 0, lbl_80543458, lbl_8054349C);
+                fn_80402628(self->unk_0x024[i], outDuration, self->unk_0x024[i]->mInitAlpha, 0);
+                UnkStruct_803CE370_resetButtonAlphas(self, i);
+                if (self->unk_0x0D8 == outDelay + i * outInterval + outDuration) {
+                    if (i == 0) {
+                        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tstr01')), 0x11E, 0, 0, 0);
+                        self->unk_0x024[i]->unk_0x22 = 0;
+                        self->unk_0x024[i]->unk_0x26 = 0;
+                    } else if (i == 1) {
+                        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tcop01')), 0x11F, 0, 0, 0);
+                        self->unk_0x024[i]->unk_0x22 = 0;
+                        self->unk_0x024[i]->unk_0x26 = 0;
+                    }
+                }
+            }
+        }
+    }
+
+    for (s32 i = 0; i < 2; i++) {
+        if (self->unk_0x0D8 > inDelay + i * inInterval) {
+            fn_80402940(self->unk_0x024[i], inDuration, 0, lbl_8054349C, lbl_80543458);
+            fn_80402628(self->unk_0x024[i], inDuration, 0, self->unk_0x024[i]->mInitAlpha);
+            UnkStruct_803CE370_resetButtonAlphas(self, i);
+        }
+    }
+
+    if (self->unk_0x0D8 > end) {
+        self->mPrevState = self->mState;
+        self->mState = 37;
+    }
+}
 #pragma cplusplus reset

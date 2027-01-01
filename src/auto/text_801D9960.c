@@ -63,19 +63,15 @@ static inline f32 fabsf(f32 x) {
 
 /* The player in front of the actor, or -1 */
 static inline s32 findTarget(UnkClass_801DA504* self) {
-    s32 result = -1;
     Vec3f pos;
     s16 angle;
     s32 player;
+    s32 result = -1;
 
     if (self->mFlags & 0x2000) {
-        pos.y = lbl_8053F200 + self->mPos.y;
-        pos.x = self->mPos.x - lbl_8053F204;
-        pos.z = lbl_8053F1CC;
+        Vec3f_set(&pos, self->mPos.x - lbl_8053F204, lbl_8053F200 + self->mPos.y, lbl_8053F1CC);
     } else {
-        pos.y = lbl_8053F200 + self->mPos.y;
-        pos.x = lbl_8053F204 + self->mPos.x;
-        pos.z = lbl_8053F1CC;
+        Vec3f_set(&pos, lbl_8053F204 + self->mPos.x, lbl_8053F200 + self->mPos.y, lbl_8053F1CC);
     }
 
     angle = (self->mFlags & 0x2000) ? 0x2000 : -0x2000;
@@ -141,4 +137,24 @@ static inline u8 needsTurn(UnkClass_801DA504* self) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_801D9960(UnkClass_801DA504* self) {
+    if (self->unk_0x33C != 0) {
+        self->unk_0x33C--;
+    }
+    if (self->unk_0x33C == 0) {
+        if (findTarget(self) >= 0 && fn_801DA894(self->mAnim)) {
+            fn_801D9C58(self, 13);
+        }
+    }
+    if (self->mState == 11) {
+        self->unk_0x338--;
+        if (self->unk_0x338 == 0) {
+            chooseNextPoint(self);
+            if (needsTurn(self)) {
+                fn_801D9C58(self, 12);
+            }
+        }
+    }
 }

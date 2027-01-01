@@ -142,6 +142,8 @@ static inline void J3DTevStage_setTevAlphaOp(J3DTevStage* self, u8 op, u8 bias, 
     self->mTevAlphaOp = (self->mTevAlphaOp & ~0xC0) | (reg << 6);
 }
 
+#pragma cplusplus reset
+
 /* J3DTevStage::setTevSwapModeInfo */
 static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);

@@ -393,7 +393,7 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ GXColor* mpMatColor;
     /* 0x10 */ u8* mpColorChanNum;
-    /* 0x14 */ void* mpColorChanInfo;
+    /* 0x14 */ J3DColorChanInfo* mpColorChanInfo;
     /* 0x18 */ u8* mpTexGenNum;
     /* 0x1C */ J3DTexCoordInfo* mpTexCoordInfo;
     /* 0x20 */ void* unk_0x20;

@@ -1044,6 +1044,8 @@ BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback);
 BOOL EXISync(s32 chan);
 u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext);
 extern void* fn_800426A0(s16 interrupt); /* __OSGetInterruptHandler */
+extern u32 fn_800402BC(void);            /* __OSGetDIConfig */
+#define __OSDeviceCode (*(u16*)0x800030E6)
 
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);

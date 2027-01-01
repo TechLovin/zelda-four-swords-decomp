@@ -3817,6 +3817,52 @@ extern "C" J3DJoint* fn_800C8B14(J3DJoint* self) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C8DAC(J3DJoint* self) {
+    J3DMtxCalc* prevMtxCalc = 0;
+    Mtx prevMtx;
+
+    fn_800468C4(lbl_80536DF4, prevMtx);
+    Vec prevS = lbl_80536E24;
+    Vec prevParentS = lbl_80536E30;
+
+    if (self->mMtxCalc != 0) {
+        J3DMtxCalc* mtxCalc = self->mMtxCalc;
+        prevMtxCalc = lbl_8053A9F0;
+        lbl_8053A9EC = self;
+        lbl_8053A9F0 = mtxCalc;
+        mtxCalc->calc();
+    } else if (lbl_8053A9F0 != 0) {
+        lbl_8053A9EC = self;
+        lbl_8053A9F0->calc();
+    }
+
+    J3DJointCallBack callBack = (J3DJointCallBack)self->mCallBack;
+    if (callBack != 0) {
+        callBack(self, 0);
+    }
+
+    if (self->mChild != 0) {
+        fn_800C8DAC(self->mChild);
+    }
+
+    fn_800468C4(prevMtx, lbl_80536DF4);
+    lbl_80536E24 = prevS;
+    lbl_80536E30 = prevParentS;
+    if (prevMtxCalc != 0) {
+        lbl_8053A9F0 = prevMtxCalc;
+    }
+
+    if (callBack != 0) {
+        callBack(self, 1);
+    }
+
+    if (self->mYounger != 0) {
+        fn_800C8DAC(self->mYounger);
+    }
+}
+#pragma cplusplus reset
+
 extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* __restrict self, const J3DMaterialDLBlock* __restrict block) {
     self->mMaterialNum = block->mMaterialNum;
     self->mpMaterialInitData = 0;
@@ -6689,6 +6735,16 @@ s32 fn_800D3E90(void) {
 extern "C" void fn_800D5120(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
+}
+
+extern "C" void fn_800D516C(J3DColorBlockLightOff* self) {
+    GDSetCurrOffset(self->mMatColorOffset);
+    u8* start = GDGetCurrPointer();
+    GDOverflowCheck(lbl_80539E10);
+    GDWriteXFCmdHdr(0x100C, 2);
+    GDWrite_u32(*(u32*)&self->mMatColor[0]);
+    GDWrite_u32(*(u32*)&self->mMatColor[1]);
+    fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
 extern "C" void fn_800D5750(J3DColorBlock* self) {

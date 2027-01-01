@@ -47,3 +47,55 @@ static inline void UnkPart_remove(UnkPart* self) {
         self->unk_0x24 = 1;
     }
 }
+
+void fn_8011F5C0(Actor* self, s32 state) {
+    s32 i;
+
+    self->mState = state;
+    switch (state) {
+        case 0:
+            self->unk_0x0B0 = 0x0A040304;
+            if (self->unk_0x240) {
+                for (i = 0; i < 3; i++) {
+                    self->mParts[i]->mStatus &= ~4;
+                }
+                self->unk_0x250->mStatus &= ~4;
+                self->unk_0x254->mStatus &= ~4;
+                setFlag(self->mFlag, FALSE);
+            }
+            break;
+        case 1:
+            fn_8011EEEC(self);
+            for (i = 0; i < 3; i++) {
+                self->mParts[i]->mStatus |= 4;
+            }
+            self->unk_0x250->mStatus |= 4;
+            self->unk_0x254->mStatus |= 4;
+            self->unk_0x23C = 0;
+            break;
+        case 2:
+            fn_801F0E34(self, 0x50011, 0);
+            self->unk_0x0B0 = 0;
+            setFlag(self->mFlag, TRUE);
+            break;
+        case 3:
+            if (!self->unk_0x241) {
+                fn_801F0E34(self, 0x50011, 0);
+            }
+            self->unk_0x23C = 0;
+            fn_8011EEEC(self);
+            for (i = 0; i < 3; i++) {
+                UnkPart_remove(self->mParts[i]);
+            }
+            UnkPart_remove(self->unk_0x250);
+            UnkPart_remove(self->unk_0x254);
+            break;
+        case 4:
+            setFlag(self->mFlag, TRUE);
+            if (!self->unk_0x241) {
+                fn_801F0D20(self, 3);
+            }
+            fn_801F3668(self);
+            break;
+    }
+}

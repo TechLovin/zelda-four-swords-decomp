@@ -76,13 +76,6 @@ struct UnkPlayer {
 };
 
 extern "C" {
-extern const f32 lbl_8054028C; /* 0.0f */
-extern const f32 lbl_8054029C; /* 0.5f */
-extern const f32 lbl_805402B0; /* 2.0f */
-extern const f32 lbl_805402B8; /* 0.25f */
-extern const f32 lbl_805402C0; /* -8.0f */
-extern const f32 lbl_805402D4; /* -16.0f */
-
 u16 fn_8022461C(const Vec3f* pos, s32 layer);             /* the tile type at a position */
 f32 fn_8022C76C(s32 index);                               /* y input */
 bool fn_80246464(UnkPlayer* player);
@@ -112,27 +105,27 @@ static inline void land(UnkPlayer* player) {
 
 #pragma cplusplus on
 extern "C" void fn_8027C6C4(UnkPlayer* self) {
-    self->mVelocity.z -= lbl_805402B8;
-    if (self->mVelocity.z < lbl_805402C0) {
-        self->mVelocity.z = lbl_805402C0;
+    self->mVelocity.z -= 0.25f;
+    if (self->mVelocity.z < -8.0f) {
+        self->mVelocity.z = -8.0f;
     }
 
     s32 layer = self->mLayer;
     if (fn_802D6A9C()->getUnk131DF(layer)) {
         self->mPos.x += self->mVelocity.x;
         self->mPos.y -= self->mVelocity.z;
-        self->mPos.z = lbl_8054029C;
+        self->mPos.z = 0.5f;
 
         s32 boxLayer = self->mLayer;
         TBox2 box = fn_802D6A9C()->getLayerBox(boxLayer);
-        box.expand(lbl_805402D4);
-        if (self->mVelocity.z < lbl_8054028C && (self->unk_0xBF0->unk_0x4A != 0 || !box.isInside(self->mPos))) {
-            self->mPos.z = lbl_8054028C;
+        box.expand(-16.0f);
+        if (self->mVelocity.z < 0.0f && (self->unk_0xBF0->unk_0x4A != 0 || !box.isInside(self->mPos))) {
+            self->mPos.z = 0.0f;
         }
     } else {
         self->mPos.add(self->mVelocity);
-        if (self->mVelocity.z < lbl_8054028C && self->mPos.z <= lbl_8054028C) {
-            self->mPos.z = lbl_8054028C;
+        if (self->mVelocity.z < 0.0f && self->mPos.z <= 0.0f) {
+            self->mPos.z = 0.0f;
         }
     }
 
@@ -153,16 +146,16 @@ extern "C" void fn_8027C6C4(UnkPlayer* self) {
 
     if (self->mAnimTimer >= 15) {
         s32 currentLayer = self->mLayer;
-        if (fn_802D6A9C()->getUnk131DF(currentLayer) && fn_8022C76C(self->mIndex) != lbl_8054028C) {
+        if (fn_802D6A9C()->getUnk131DF(currentLayer) && fn_8022C76C(self->mIndex) != 0.0f) {
             Vec3f pos;
 
             fn_8024B298(self, 2, &pos);
-            pos.y += lbl_805402B0;
+            pos.y += 2.0f;
             if (fn_8022461C(&pos, self->mLayer) != 2) {
                 land(self);
             }
         }
-        if (self->mVelocity.z < lbl_8054028C && self->mPos.z <= lbl_8054028C) {
+        if (self->mVelocity.z < 0.0f && self->mPos.z <= 0.0f) {
             land(self);
         }
     } else {

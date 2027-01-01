@@ -137,6 +137,9 @@ struct TNodeLinkList {
     /* 0x4 */ TLinkListNode mEnd;
 };
 
+/* TNodeLinkList::Insert */
+extern "C" TNodeLinkList::iterator fn_80087950(TNodeLinkList* self, TNodeLinkList::iterator pos, TLinkListNode* node);
+
 /* JGadget::TLinkList<JMessage::TResource, 0> */
 struct TResourceLinkList : public TNodeLinkList {
     struct iterator : public TNodeLinkList::iterator {
@@ -5241,6 +5244,16 @@ extern "C" bool fn_80078C0C(TControl* self) {
         return false;
     }
     return true;
+}
+
+extern "C" void fn_80078C94(TControl* self) {
+    const char* text = self->unk_0x20;
+    bool isReady = text != 0 && self->mRenderingProcessor != 0;
+    if (isReady) {
+        TProcessor_setBegin(self->mRenderingProcessor, (TResource*)self->unk_0x10, self->unk_0x14, text);
+        TProcessor_setStack(self->mRenderingProcessor, self->unk_0x24, self->mStack);
+        fn_8007891C(self->mRenderingProcessor, (const char*)self->unk_0x1C);
+    }
 }
 
 extern "C" bool fn_80078E30(TControl* self, u16 groupID, u16 index) {

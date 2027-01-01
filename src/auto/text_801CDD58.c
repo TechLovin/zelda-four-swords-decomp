@@ -137,7 +137,7 @@ extern "C" void fn_801CDD58(UnkActor* self) {
     self->unkVirtual_0x98();
 
     result = self->unkVirtual_0x64();
-    if (self->isBusy() == false && !self->isFlag(0x100)) {
+    if (!self->isBusy() && !self->isFlag(0x100)) {
         self->unk_0x240 = self->unkVirtual_0x68();
     }
     self->unkVirtual_0x9C(result);

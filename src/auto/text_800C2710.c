@@ -534,6 +534,16 @@ static inline void GDWrite_u16(u16 data) {
     GDWrite_u8(data & 0xFF);
 }
 
+static inline void GDWrite_f32(f32 data) {
+    union {
+        f32 f;
+        u32 u;
+    } fid;
+
+    fid.f = data;
+    GDWrite_u32(fid.u);
+}
+
 void fn_800711D4(void); /* GDOverflowed */
 
 static inline void GDOverflowCheck(u32 size) {

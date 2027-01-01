@@ -177,7 +177,7 @@ extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
             if (groupID == 1) {
                 fn_80026304(&(*handle)->mMove, lbl_80491680[index], 0);
             } else if (groupID == 2) {
-                fn_80026304(&(*handle)->mMove, lbl_80543EE8 + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
+                fn_80026304(&(*handle)->mMove, 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
             }
         }
     }

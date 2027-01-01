@@ -39,11 +39,64 @@ u8 fn_802DE9A0(void);
 u8 fn_802DEB58(void);
 
 static inline void startFalling(UnkActor_803477DC* self) {
-    self->mHoleX = lbl_8054245C + ((s32)self->mPos.x & 0xFFF0);
-    self->mHoleY = lbl_8054245C + ((s32)self->mPos.y & 0xFFF0);
+    self->mHoleX = 8.0f + ((s32)self->mPos.x & 0xFFF0);
+    self->mHoleY = 8.0f + ((s32)self->mPos.y & 0xFFF0);
     self->unk_0x24C = 0x400;
     self->mState = 3;
-    self->mVelocity.x = lbl_80542438;
-    self->mVelocity.y = lbl_80542438;
-    self->mVelocity.z = lbl_80542438;
+    self->mVelocity.x = 0.0f;
+    self->mVelocity.y = 0.0f;
+    self->mVelocity.z = 0.0f;
+}
+
+BOOL fn_803477DC(UnkActor_803477DC* self, s32 layer, const Vec3f* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    if (type == 0x4C || type == 0x4D || type == 0x4E || type == 0x4F) {
+        return FALSE;
+    }
+
+    if (type == 3) {
+        if (self->mPos.z <= lbl_80542438) {
+            self->mHoleX = lbl_8054245C + ((s32)self->mPos.x & 0xFFF0);
+            self->mHoleY = lbl_8054245C + ((s32)self->mPos.y & 0xFFF0);
+            self->unk_0x24C = 0x400;
+            self->mState = 3;
+            self->mVelocity.x = lbl_80542438;
+            self->mVelocity.y = lbl_80542438;
+            self->mVelocity.z = lbl_80542438;
+        }
+        return FALSE;
+    }
+
+    if (type == 0xD || type == 0x3A) {
+        if (self->mPos.z <= lbl_80542438) {
+            fn_8013CC50(self->mLayer, &self->mPos, 0x3D0, 0, 1, NULL, NULL, 1, lbl_8054243C);
+            fn_801F0E34(self, 0x30022, 0);
+            self->unk_0x11C = 0;
+        }
+        return FALSE;
+    }
+
+    if (type == 0xE) {
+        if (self->mPos.z <= lbl_80542438) {
+            if (fn_802DE9A0()) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x2A9, -1, 1, NULL, NULL, 1, lbl_8054243C);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x2AA, -1, 0, NULL, NULL, 1, lbl_8054243C);
+                fn_801F0E34(self, 0x5005F, 0);
+                self->unk_0x11C = 0;
+            } else if (fn_802DEB58()) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x45E, -1, 1, NULL, NULL, 1, lbl_8054243C);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x45F, 0, 0, NULL, NULL, 1, lbl_8054243C);
+                fn_801F0E34(self, 0x5003F, 0);
+            } else {
+                startFalling(self);
+            }
+        }
+        return FALSE;
+    }
+
+    if (type == 0x39) {
+        return FALSE;
+    }
+    return fn_801F15BC(self, layer, pos);
 }

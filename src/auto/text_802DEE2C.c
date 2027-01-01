@@ -1,11 +1,12 @@
 /* Functions from 0x802DEE2C to 0x802DF234, found by decomp-toolkit. */
 #include "common.h"
+
 typedef struct UnkData {
     /* 0x00000 */ u8 unk_0x0[0x178];
     /* 0x00178 */ s32 unk_0x178[10][10];
-    /* 0x00308 */ u8 unk_0x308[16][2];
-    /* 0x00328 */ u8 unk_0x328[16][2];
-    /* 0x00348 */ s32 unk_0x348[32];
+    /* 0x00308 */ u8 unk_0x308[32];
+    /* 0x00328 */ u8 unk_0x328[32];
+    /* 0x00348 */ s32 unk_0x348[4][8];
     /* 0x003C8 */ s64 unk_0x3C8[10][10];
     /* 0x006E8 */ s64 unk_0x6E8[10][10];
     /* 0x00A08 */ s64 unk_0xA08[10][10];

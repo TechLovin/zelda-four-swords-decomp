@@ -1803,7 +1803,17 @@ typedef struct J3DTexture {
     /* 0x8 */ void* vtable;
 } J3DTexture; /* size = 0xC */
 
+typedef struct J3DDrawBuffer {
+    void setZMtx(f32 (*mtx)[4]) { mpZMtx = mtx; }
+
+    /* 0x00 */ u8 unk_0x00[0x1C];
+    /* 0x1C */ f32 (*mpZMtx)[4];
+    /* 0x20 */ void* mpCallBackPacket;
+} J3DDrawBuffer; /* size = 0x24 */
+
 typedef struct J3DSys {
+    struct J3DModel* getModel() { return mModel; }
+    J3DDrawBuffer* getDrawBuffer(int idx) { return mDrawBuffer[idx]; }
     void setModel(struct J3DModel* model) { mModel = model; }
     void setMatPacket(struct J3DMatPacket* packet) { mMatPacket = packet; }
     void setTexture(J3DTexture* texture) { mTexture = texture; }
@@ -1815,7 +1825,9 @@ typedef struct J3DSys {
     /* 0x34 */ u32 mFlags;
     /* 0x38 */ struct J3DModel* mModel;
     /* 0x3C */ struct J3DMatPacket* mMatPacket;
-    /* 0x40 */ u8 unk_0x40[0x18];
+    /* 0x40 */ u8 unk_0x40[0x8];
+    /* 0x48 */ J3DDrawBuffer* mDrawBuffer[2];
+    /* 0x50 */ u8 unk_0x50[0x8];
     /* 0x58 */ J3DTexture* mTexture;
 } J3DSys; /* the rest isn't known yet */
 #pragma cplusplus reset

@@ -158,8 +158,7 @@ extern "C" void fn_80221C4C(UnkActor* self) {
             break;
         case 3:
             if (self->mTimer >= self->unk_0x250) {
-                fn_801D22DC(&self->mAnim, 0x18, 0, 0);
-                self->setState(5);
+                UnkActor_startCrouch(self);
             }
             break;
         case 4:

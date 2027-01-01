@@ -10763,7 +10763,7 @@ void fn_8005AD7C(void) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-#pragma peephole off
+// GXSetVtxAttrFmt
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
     u32* va;
     u32* vb;

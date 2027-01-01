@@ -142,9 +142,11 @@ static inline BOOL isStageBitSet(s32 index, s32 bit) {
     return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
 }
 
-static inline BOOL isSwitchSet(s32 bit) {
+#pragma cplusplus on
+static inline bool isSwitchSet(s32 bit) {
     return bit != 0 && fn_802D800C(fn_802D6A9C(), bit);
 }
+#pragma cplusplus reset
 
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
@@ -161,4 +163,94 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_80219E4C(UnkActor* self) {
+    u8 isStageDone;
+    u8 isUnk131F9;
+    u32 value;
+    const UnkBox* box;
+
+    fn_801D0ED0(self);
+    isStageDone = isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C) != 0;
+    isUnk131F9 = fn_802D6A9C()->unk_0x131F9 != 0;
+
+    self->unk_0x2A8 = (self->mParams & 0xFFFF) + 0x12B;
+    value = (self->mParams >> 20) & 0x1F;
+    self->unk_0x2AC = MAX((f32)value, lbl_8053FC94);
+    self->unk_0x2B0 = (self->mParams >> 25) & 0x1F;
+    if (lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 0 && (self->mParams >> 31) != 0) {
+        self->mFlags |= 0x10000;
+    }
+
+    if ((self->mParams >> 19) & 1) {
+        self->unk_0x2B4 = 2;
+    } else if (isStageDone || isUnk131F9 || isSwitchSet(self->unk_0x2B0)) {
+        self->unk_0x2B4 = 1;
+        self->mFlags &= ~0x10000;
+    } else {
+        self->unk_0x2B4 = 0;
+    }
+
+    switch (self->unk_0x2B4) {
+        case 0:
+        case 3:
+            self->mFlags |= 0x4000;
+            break;
+    }
+    switch (self->unk_0x2B4) {
+        case 0:
+        case 3:
+            if ((self->mParams >> 30) & 1) {
+                self->mFlags |= 0x8000;
+            }
+            break;
+    }
+
+    UnkBox_set(&self->unk_0x060, lbl_8053FC9C, lbl_8053FC9C, lbl_8053FC84, lbl_8053FC64);
+    UnkBox_set(&self->unk_0x070, lbl_8053FC74, lbl_8053FC74, lbl_8053FCA0, lbl_8053FCA0);
+    UnkBox_set(&self->unk_0x080, lbl_8053FC74, lbl_8053FC74, lbl_8053FCA0, lbl_8053FCA0);
+    self->unk_0x0B0 = 0;
+    self->unk_0x098 = 2;
+    self->mFlags |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x194 = 1;
+    fn_801D0E58(self);
+    self->mPos.z = lbl_8053FC8C;
+
+    box = getLayerBox(self->mLayer);
+    if (self->mPos.x <= lbl_8053FCA4 * (box->left + box->right)) {
+        self->mFlags |= 0x2000;
+    }
+
+    switch (self->unk_0x2B4) {
+        case 0:
+            if (self->mFlags & 0x10000) {
+                self->mState = 0;
+            } else {
+                self->mState = 2;
+            }
+            break;
+        case 1:
+            self->mState = 3;
+            break;
+        case 2:
+            self->mState = 6;
+            fn_8021ABC0(&self->unk_0x2C8);
+            break;
+        case 3:
+            self->mState = 2;
+            fn_8021ABC0(&self->unk_0x2C8);
+            break;
+    }
+    self->mStateTimer = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053FC5C;
+    self->unk_0x258 = lbl_8053FC5C;
+    fn_801D2608(&self->mAnim, lbl_804A6540, 4);
+    fn_801D22DC(&self->mAnim, 0, 0, 0);
+    if (self->mFlags & 0x10000) {
+        lbl_8053AB10->unk_0x2C->unk_0xC = self->unk_0x2C8.unk_0x10;
+    }
 }

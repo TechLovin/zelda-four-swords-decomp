@@ -4132,6 +4132,7 @@ u32 fn_80042728(u32 mask, u32 current) {
 #pragma peephole reset
 
 #pragma dont_inline reset
+#pragma auto_inline off /* OSInterrupt.c: other SDK files call these */
 u32 __OSMaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;
@@ -4151,7 +4152,6 @@ u32 __OSMaskInterrupts(u32 global) {
     return prev;
 }
 
-#pragma auto_inline off /* OSInterrupt.c: other SDK files call this */
 u32 __OSUnmaskInterrupts(u32 global) {
     BOOL enabled;
     u32 prev;
@@ -4170,7 +4170,156 @@ u32 __OSUnmaskInterrupts(u32 global) {
     OSRestoreInterrupts(enabled);
     return prev;
 }
-#pragma auto_inline reset
+
+#pragma peephole off
+void fn_80042B10(__OSException exception, OSContext* context) {
+    u32 intsr;
+    u32 reg;
+    u32 cause;
+    u32 unmasked;
+    u32* prio;
+    s16 interrupt;
+    __OSInterruptHandler handler;
+
+    intsr = __PIRegs[0];
+    intsr &= ~0x00010000;
+
+    if (intsr == 0 || (intsr & __PIRegs[1]) == 0) {
+        OSLoadContext(context);
+    }
+
+    cause = 0;
+
+    if (intsr & 0x00000080) {
+        reg = __MEMRegs[15];
+        if (reg & 0x1) {
+            cause |= OS_INTERRUPTMASK_MEM_0;
+        }
+        if (reg & 0x2) {
+            cause |= OS_INTERRUPTMASK_MEM_1;
+        }
+        if (reg & 0x4) {
+            cause |= OS_INTERRUPTMASK_MEM_2;
+        }
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_MEM_3;
+        }
+        if (reg & 0x10) {
+            cause |= OS_INTERRUPTMASK_MEM_ADDRESS;
+        }
+    }
+
+    if (intsr & 0x00000040) {
+        reg = __DSPRegs[5];
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_DSP_AI;
+        }
+        if (reg & 0x20) {
+            cause |= OS_INTERRUPTMASK_DSP_ARAM;
+        }
+        if (reg & 0x80) {
+            cause |= OS_INTERRUPTMASK_DSP_DSP;
+        }
+    }
+
+    if (intsr & 0x00000020) {
+        reg = __AIRegs[0];
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_AI_AI;
+        }
+    }
+
+    if (intsr & 0x00000010) {
+        reg = __EXIRegs[0];
+        if (reg & 0x2) {
+            cause |= OS_INTERRUPTMASK_EXI_0_EXI;
+        }
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_EXI_0_TC;
+        }
+        if (reg & 0x800) {
+            cause |= OS_INTERRUPTMASK_EXI_0_EXT;
+        }
+
+        reg = __EXIRegs[5];
+        if (reg & 0x2) {
+            cause |= OS_INTERRUPTMASK_EXI_1_EXI;
+        }
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_EXI_1_TC;
+        }
+        if (reg & 0x800) {
+            cause |= OS_INTERRUPTMASK_EXI_1_EXT;
+        }
+
+        reg = __EXIRegs[10];
+        if (reg & 0x2) {
+            cause |= OS_INTERRUPTMASK_EXI_2_EXI;
+        }
+        if (reg & 0x8) {
+            cause |= OS_INTERRUPTMASK_EXI_2_TC;
+        }
+    }
+
+    if (intsr & 0x00002000) {
+        cause |= OS_INTERRUPTMASK_PI_HSP;
+    }
+    if (intsr & 0x00001000) {
+        cause |= OS_INTERRUPTMASK_PI_DEBUG;
+    }
+    if (intsr & 0x00000400) {
+        cause |= OS_INTERRUPTMASK_PI_PE_FINISH;
+    }
+    if (intsr & 0x00000200) {
+        cause |= OS_INTERRUPTMASK_PI_PE_TOKEN;
+    }
+    if (intsr & 0x00000100) {
+        cause |= OS_INTERRUPTMASK_PI_VI;
+    }
+    if (intsr & 0x00000008) {
+        cause |= OS_INTERRUPTMASK_PI_SI;
+    }
+    if (intsr & 0x00000004) {
+        cause |= OS_INTERRUPTMASK_PI_DI;
+    }
+    if (intsr & 0x00000002) {
+        cause |= OS_INTERRUPTMASK_PI_RSW;
+    }
+    if (intsr & 0x00000800) {
+        cause |= OS_INTERRUPTMASK_PI_CP;
+    }
+    if (intsr & 0x00000001) {
+        cause |= OS_INTERRUPTMASK_PI_ERROR;
+    }
+
+    unmasked = cause & ~(*(u32*)OSPhysicalToCached(0x00C4) | *(u32*)OSPhysicalToCached(0x00C8));
+    if (unmasked) {
+        for (prio = lbl_80495FA8;; ++prio) {
+            if (unmasked & *prio) {
+                interrupt = (s16)__cntlzw(unmasked & *prio);
+                break;
+            }
+        }
+
+        handler = InterruptHandlerTable_8053A430[interrupt];
+        if (handler) {
+            if (interrupt > 4) {
+                __OSLastInterrupt = interrupt;
+                __OSLastInterruptTime = OSGetTime();
+                __OSLastInterruptSrr0 = context->srr0;
+            }
+
+            OSDisableScheduler();
+            handler(interrupt, context);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext(context);
+        }
+    }
+
+    OSLoadContext(context);
+}
+#pragma peephole reset
 
 void __OSModuleInit(void) {
     __OSModuleInfoList.tail = NULL;
@@ -4586,6 +4735,52 @@ static inline void StopStreaming(void) {
 void fn_8004395C(void) {
     lbl_8053A450 = TRUE;
 }
+
+#pragma use_lmw_stmw on
+void __OSReboot(u32 resetCode, BOOL forceMenu) {
+    OSContext exceptionContext;
+    u32 length;
+    s64 start;
+
+    OSDisableInterrupts();
+
+    *(u32*)0x817FFFFC = 0;
+    *(u32*)0x817FFFF8 = 0;
+    *(u8*)0x800030E2 = 1;
+    *(s32*)0x812FDFF0 = lbl_8053A448;
+    *(s32*)0x812FDFEC = lbl_8053A44C;
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    DVDInit();
+    fn_8004AAE4(TRUE);
+    fn_8004AAF4();
+
+    lbl_8053A450 = FALSE;
+    fn_8004AF90((DVDCBCallback)fn_8004395C);
+
+    __OSMaskInterrupts(~0x1F);
+    __OSUnmaskInterrupts(0x400);
+    OSEnableInterrupts();
+
+    start = OSGetTime();
+    while (lbl_8053A450 != TRUE) {
+        CheckDiskTimeout(start);
+    }
+
+    StopStreaming();
+
+    ReadApploader(&lbl_804B4DA0, sizeof(AppLoaderHeader), OS_APPLOADER_OFFSET);
+    length = ROUND_UP_32(lbl_804B4DA0.rebootSize);
+    ReadApploader((void*)OS_BOOTROM_ADDR, length, lbl_804B4DA0.size + sizeof(AppLoaderHeader) + OS_APPLOADER_OFFSET);
+
+    ICInvalidateRange((u8*)OS_BOOTROM_ADDR, length);
+    OSDisableInterrupts();
+    ICFlashInvalidate();
+    fn_8004394C(OS_BOOTROM_ADDR);
+}
+#pragma use_lmw_stmw reset
 
 void fn_80043CA8(s32 arg0, s32 arg1) {
     extern s32 lbl_8053A448;
@@ -8643,6 +8838,57 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
         lbl_8053A5D8 |= PAD_CHAN0_BIT >> lbl_80539C7C;
     }
     DoReset();
+}
+
+void fn_8004DF44(s32 chan, u32 type) {
+    u32 chanBit;
+    u32 recalibrate;
+    BOOL rc = TRUE;
+    u32 error;
+
+    chanBit = PAD_CHAN0_BIT >> lbl_80539C7C;
+    error = type & 0xFF;
+    recalibrate = lbl_8053A5D4 & chanBit;
+    lbl_8053A5D4 &= ~chanBit;
+
+    if (error & 0xF) {
+        DoResetBss();
+        return;
+    }
+
+    type &= ~0xFF;
+    lbl_804B5B50.type[lbl_80539C7C] = type;
+
+    if ((type & SI_TYPE_MASK) != SI_TYPE_GC || !(type & SI_GC_STANDARD)) {
+        DoResetBss();
+        return;
+    }
+
+    if (lbl_80539C88 < PAD_SPEC_2) {
+        PADEnable(lbl_80539C7C);
+        DoResetBss();
+        return;
+    }
+
+    if (!(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
+        if (recalibrate) {
+            rc = SITransfer(lbl_80539C7C, &lbl_80539C94, 3, &lbl_804B5B50.origin[lbl_80539C7C], 10, fn_8004DCDC, 0);
+        } else {
+            rc = SITransfer(lbl_80539C7C, &lbl_80539C90, 1, &lbl_804B5B50.origin[lbl_80539C7C], 10, fn_8004DCDC, 0);
+        }
+    } else if ((type & SI_WIRELESS_FIX_ID) && !(type & SI_WIRELESS_CONT_MASK) && !(type & SI_WIRELESS_LITE)) {
+        if (type & SI_WIRELESS_RECEIVED) {
+            rc = SITransfer(lbl_80539C7C, &lbl_80539C90, 1, &lbl_804B5B50.origin[lbl_80539C7C], 10, fn_8004DCDC, 0);
+        } else {
+            rc = SITransfer(lbl_80539C7C, &lbl_804B5B50.cmdProbeDevice[lbl_80539C7C], 3, &lbl_804B5B50.origin[lbl_80539C7C], 8,
+                            fn_8004DE6C, 0);
+        }
+    }
+
+    if (!rc) {
+        lbl_8053A5E0 |= chanBit;
+        DoResetBss();
+    }
 }
 
 void fn_8004E270(s32 chan, u32 type) {
@@ -14328,6 +14574,67 @@ void fn_8005DFD4(void) {
         }
     }
 }
+
+void __GXSetTmemConfig(u32 config) {
+    switch (config) {
+        case 2:
+            GX_WRITE_BP_REG(0x8C0D8000);
+            GX_WRITE_BP_REG(0x900DC000);
+            GX_WRITE_BP_REG(0x8D0D8800);
+            GX_WRITE_BP_REG(0x910DC800);
+            GX_WRITE_BP_REG(0x8E0D9000);
+            GX_WRITE_BP_REG(0x920DD000);
+            GX_WRITE_BP_REG(0x8F0D9800);
+            GX_WRITE_BP_REG(0x930DD800);
+            GX_WRITE_BP_REG(0xAC0DA000);
+            GX_WRITE_BP_REG(0xB00DC400);
+            GX_WRITE_BP_REG(0xAD0DA800);
+            GX_WRITE_BP_REG(0xB10DCC00);
+            GX_WRITE_BP_REG(0xAE0DB000);
+            GX_WRITE_BP_REG(0xB20DD400);
+            GX_WRITE_BP_REG(0xAF0DB800);
+            GX_WRITE_BP_REG(0xB30DDC00);
+            break;
+        case 1:
+            GX_WRITE_BP_REG(0x8C0D8000);
+            GX_WRITE_BP_REG(0x900DC000);
+            GX_WRITE_BP_REG(0x8D0D8800);
+            GX_WRITE_BP_REG(0x910DC800);
+            GX_WRITE_BP_REG(0x8E0D9000);
+            GX_WRITE_BP_REG(0x920DD000);
+            GX_WRITE_BP_REG(0x8F0D9800);
+            GX_WRITE_BP_REG(0x930DD800);
+            GX_WRITE_BP_REG(0xAC0DA000);
+            GX_WRITE_BP_REG(0xB00DE000);
+            GX_WRITE_BP_REG(0xAD0DA800);
+            GX_WRITE_BP_REG(0xB10DE800);
+            GX_WRITE_BP_REG(0xAE0DB000);
+            GX_WRITE_BP_REG(0xB20DF000);
+            GX_WRITE_BP_REG(0xAF0DB800);
+            GX_WRITE_BP_REG(0xB30DF800);
+            break;
+        case 0:
+        default:
+            GX_WRITE_BP_REG(0x8C0D8000);
+            GX_WRITE_BP_REG(0x900DC000);
+            GX_WRITE_BP_REG(0x8D0D8400);
+            GX_WRITE_BP_REG(0x910DC400);
+            GX_WRITE_BP_REG(0x8E0D8800);
+            GX_WRITE_BP_REG(0x920DC800);
+            GX_WRITE_BP_REG(0x8F0D8C00);
+            GX_WRITE_BP_REG(0x930DCC00);
+            GX_WRITE_BP_REG(0xAC0D9000);
+            GX_WRITE_BP_REG(0xB00DD000);
+            GX_WRITE_BP_REG(0xAD0D9400);
+            GX_WRITE_BP_REG(0xB10DD400);
+            GX_WRITE_BP_REG(0xAE0D9800);
+            GX_WRITE_BP_REG(0xB20DD800);
+            GX_WRITE_BP_REG(0xAF0D9C00);
+            GX_WRITE_BP_REG(0xB30DDC00);
+            break;
+    }
+}
+
 #pragma pop
 
 void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT, u8 addPrev,

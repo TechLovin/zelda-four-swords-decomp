@@ -19,6 +19,12 @@ struct Vec3f {
         z = otherZ;
     }
 
+    void set(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+
     Vec3f& operator=(const Vec3f& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
@@ -147,5 +153,59 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
         camera->unk_0x1D4 = -1.0f;
         camera->unk_0x1D8 = -1.0f;
     }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
+    s32 i;
+
+    fn_8037AE00(lbl_8053AD70);
+
+    self->unk_0x3F4 = 384.0f * (s32)(self->mPos.y / 384.0f);
+    self->unk_0x3F8 = 512.0f * (s32)(self->mPos.x / 512.0f) + 256.0f;
+    self->mPos.x = self->unk_0x3F8;
+    self->mPos.y = 250.0f + self->unk_0x3F4;
+    self->mState = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x248 = 130.0f;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238 = self->unk_0x3F8;
+    self->unk_0x23C = 384.0f + self->unk_0x3F4 - 102.0f;
+    self->unk_0x240 = 0.0f;
+    self->unk_0x3FC = self->unk_0x400 = 0.0f;
+
+    for (i = 0; i < 6; i++) {
+        self->unk_0x25C[i] =
+            self->mPos + Vec3f(55.0f * cosShort(lbl_804650D4[i]), 35.0f * sinShort(lbl_804650D4[i]), 0.0f);
+        self->unk_0x2A4[i] = lbl_804650B0[i];
+    }
+    self->unk_0x2BC = 0;
+    self->unk_0x2C0 = 8;
+    self->unk_0x2C4 = 0;
+
+    self->unk_0x60 = -8.0f;
+    self->unk_0x64 = -8.0f;
+    self->unk_0x68 = 8.0f;
+    self->unk_0x6C = 8.0f;
+
+    if (lbl_8053AF80->unk_0x58 != 0x0100001C) {
+        fn_80458F9C(lbl_8053AF80, 60);
+        self->unk_0x258 = 60;
+    }
+    self->unk_0x404 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x388[i] = 0;
+        self->unk_0x398[i] = 0;
+        self->unk_0x3A8[i] = 0;
+    }
+
+    fn_80119998(fn_80119DD0(), 150, 0, 0, 0, 0, 110, 0);
+    self->unk_0x250 = 60;
+
+    lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+    setCameraRange(lbl_8053AB10->unk_0x24, self->unk_0x238, self->unk_0x23C - self->unk_0x248, self->unk_0x238,
+                   self->unk_0x23C + self->unk_0x248);
 }
 #pragma cplusplus reset

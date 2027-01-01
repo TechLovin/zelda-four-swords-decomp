@@ -75,9 +75,9 @@ static inline s32 getLeader(s32 player) {
 }
 
 static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player, s32 row) {
+    s32 i;
     u16 sprite = fn_8023CBC0(getLeader(player));
     f32 offsetY = lbl_8053FBD8 * (lbl_8053FBDC + row);
-    s32 i;
 
     for (i = 0; i < 4; i++) {
         if (fn_8022E438(i, player)) {

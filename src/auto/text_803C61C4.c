@@ -153,4 +153,31 @@ void fn_804023D0(UnkPaneAnm* self, J2DPane* pane, u8 alpha);
 BOOL fn_80402628(UnkPaneAnm* self, s16 duration, u8 startAlpha, u8 endAlpha);
 u8 fn_80402940(UnkPaneAnm* self, s16 duration, u8 easing, f32 start, f32 end);
 }
+
+static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self, s32 button) {
+    s32 i;
+
+    switch (button) {
+        case 0:
+            for (i = 0; i < 4; i++) {
+                fn_804023D0(self->unk_0x024[button], self->mScreen->search(lbl_80476DC8[i]), self->mButtonPaneAlpha[i]);
+            }
+            break;
+        case 1:
+            for (i = 0; i < 4; i++) {
+                fn_804023D0(self->unk_0x024[button], self->mScreen->search(lbl_80476DA8[i]), self->mButtonPaneAlpha[i]);
+            }
+            break;
+        case 2:
+            for (i = 0; i < 4; i++) {
+                fn_804023D0(self->unk_0x024[button], self->mScreen->search(lbl_80476D88[i]), self->mButtonPaneAlpha[i]);
+            }
+            break;
+        case 3:
+            for (i = 0; i < 4; i++) {
+                fn_804023D0(self->unk_0x024[button], self->mScreen->search(lbl_80476D68[i]), self->mButtonPaneAlpha[i]);
+            }
+            break;
+    }
+}
 #pragma cplusplus reset

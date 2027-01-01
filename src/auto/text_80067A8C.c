@@ -2800,7 +2800,7 @@ f64 fn_8006FEF0(f64 x, s32* eptr) {
 f64 fn_8006FF7C(f64 x, s32 n) {
     s32 k, hx, lx;
 
-    if (!isfinite(x) || x == lbl_8053B680) {
+    if (!isfinite(x) || lbl_8053B680 == x) {
         return x;
     }
     hx = *(s32*)&x;
@@ -2837,7 +2837,7 @@ f64 fn_8006FF7C(f64 x, s32 n) {
     }
     k += 54;
     *(s32*)&x = (hx & 0x800fffff) | (k << 20);
-    return x * lbl_8053B6A0;
+    return lbl_8053B6A0 * x;
 }
 
 f64 fn_80070140(f64 x, f64* iptr) {
@@ -4095,6 +4095,43 @@ BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputB
     OSRestoreInterrupts(enabled);
     return TRUE;
 }
+
+extern s64 TypeTime_804B99B8[4];
+void GetTypeCallback(s32 chan, u32 error, OSContext* context);
+#pragma use_lmw_stmw on
+u32 SIGetType(s32 chan) {
+    static u32 cmdTypeAndStatus;
+    BOOL enabled;
+    u32 type;
+    s64 diff;
+
+    enabled = OSDisableInterrupts();
+    type = Type_80498438[chan];
+    diff = __OSGetSystemTime() - TypeTime_804B99B8[chan];
+    if (Si_80498424.poll & (0x80 >> chan)) {
+        if (type != SI_ERROR_NO_RESPONSE) {
+            TypeTime_804B99B8[chan] = __OSGetSystemTime();
+            OSRestoreInterrupts(enabled);
+            return type;
+        } else {
+            type = Type_80498438[chan] = SI_ERROR_BUSY;
+        }
+    } else if (diff <= OSMillisecondsToTicks(50) && type != SI_ERROR_NO_RESPONSE) {
+        OSRestoreInterrupts(enabled);
+        return type;
+    } else if (diff <= OSMillisecondsToTicks(75)) {
+        Type_80498438[chan] = SI_ERROR_BUSY;
+    } else {
+        type = Type_80498438[chan] = SI_ERROR_BUSY;
+    }
+    TypeTime_804B99B8[chan] = __OSGetSystemTime();
+
+    SITransfer(chan, &cmdTypeAndStatus, 1, &Type_80498438[chan], 3, GetTypeCallback, OSMicrosecondsToTicks(65));
+    OSRestoreInterrupts(enabled);
+    return type;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 

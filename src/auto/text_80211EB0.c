@@ -108,7 +108,9 @@ static inline void getPull(UnkActor* self, const Vec3f* pos, Vec3f* pull) {
             f32 distance = fastSqrt(square(dx) + square(dy));
 
             if (lbl_8053FB04 < distance && distance <= radius) {
-                Vec3f_scale(pull, invSqrt(pull->z));
+                Vec3f_sub(pull, &self->mPos, pos);
+                pull->z = lbl_8053FAF8;
+                Vec3f_normalize(pull);
                 Vec3f_scale(pull, minf(distance - lbl_8053FB04, self->unk_0x3A4));
             }
         }

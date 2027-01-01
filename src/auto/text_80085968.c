@@ -1548,6 +1548,12 @@ struct JUTFont {
     /* 0x20 */ virtual int getDescent() const;
     /* 0x24 */ virtual int getHeight() const;
     /* 0x28 */ virtual int getWidth() const;
+    /* 0x2C */ virtual void getWidthEntry(int chr, struct JUTFontWidth* width) const;
+    /* 0x30 */ virtual int getCellWidth() const;
+    /* 0x34 */ virtual int getCellHeight() const;
+    /* 0x38 */ virtual int getFontType() const;
+    /* 0x3C */ virtual void* getResFont() const;
+    /* 0x40 */ virtual bool isLeadByte(int chr) const;
 }; /* the rest isn't needed yet */
 
 /* JUTFont::drawString_size_scale */
@@ -3146,6 +3152,34 @@ u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
         }
     }
     return FALSE;
+}
+
+void fn_8008B214(JUTException* self, OSContext* context) {
+    u8 found;
+    s32 i;
+
+    if (lbl_8053A914 == NULL) {
+        return;
+    }
+
+    found = FALSE;
+    fn_80088710(lbl_8053A914, "-------------------------------- GPRMAP\n");
+    for (i = 0; i < 31; i++) {
+        u32 address = context->gpr[i];
+
+        if (address >= 0x80000000 && address <= 0x82FFFFFF) {
+            found = TRUE;
+            fn_80088684(lbl_8053A914, "R%02d: %08XH", i, address);
+            if (!fn_8008AFBC(self, address, TRUE)) {
+                fn_80088710(lbl_8053A914, "  no information\n");
+            }
+            fn_80088DE8(lbl_8053A8E0, TRUE);
+            fn_8008C308(self->mPrintWaitTime);
+        }
+    }
+    if (!found) {
+        fn_80088710(lbl_8053A914, "  no register which seem to address.\n");
+    }
 }
 
 /* JUTException::waitTime */

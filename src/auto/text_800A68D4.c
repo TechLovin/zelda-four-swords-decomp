@@ -1695,6 +1695,13 @@ struct J2DScrnBlockHeader {
     /* 0x4 */ s32 mSize;
 }; // size 0x8
 
+/* J2DAnmColor's virtual functions */
+struct J2DAnmColorObj {
+    /* 0x08 */ virtual ~J2DAnmColorObj();
+    /* 0x0C */ virtual void unk_0x0C();
+    /* 0x10 */ virtual void getColor(u16 index, J2DGXColor* color) const;
+};
+
 /* A J2DPictureEx's data in a screen resource, after its pane block */
 struct J2DPictureExInfo {
     /* 0x00 */ u16 unk_0x00;

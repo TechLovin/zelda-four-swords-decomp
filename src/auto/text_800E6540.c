@@ -667,6 +667,13 @@ typedef struct JPAFieldSpin {
     /* 0x28 */ TVec3f mAxisZ;
 } JPAFieldSpin; // size 0x34
 
+typedef struct JPAFieldConvection {
+    /* 0x00 */ JPAFieldBase base;
+    /* 0x10 */ TVec3f mAxisX;
+    /* 0x1C */ TVec3f mAxisY;
+    /* 0x28 */ TVec3f mAxisZ;
+} JPAFieldConvection;
+
 typedef struct JPAFieldBlock {
     /* 0x00 */ const JPAFieldBlockData* mData;
     /* 0x04 */ JPAFieldBase* mField;

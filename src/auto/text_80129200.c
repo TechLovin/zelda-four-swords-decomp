@@ -61,16 +61,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CB20;
 }
 
-/* random entry of unk_0x248 */
-static inline s32 getRandomItem(UnkActor_80129200* self) {
-    s32 item = self->unk_0x248[(s32)(self->unk_0x240 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
-
-    if (self->unk_0x240 == 0) {
-        item = self->unk_0x248[(s32)(lbl_8053CB24 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
-    }
-    return item;
-}
-
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
@@ -110,10 +100,7 @@ s32 fn_80129200(UnkActor_80129200* self) {
             self->mTargetId = fn_801F9484(fn_801F856C(), 'CRTL', self->mLayer, &pos, self->unk_0x280, -1, -1);
             break;
         case 2:
-            item = self->unk_0x248[(s32)(self->unk_0x240 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
-            if (self->unk_0x240 == 0) {
-                item = self->unk_0x248[(s32)(lbl_8053CB24 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
-            }
+            item = getRandomItem(self);
             if ((UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) >= lbl_8053CB28 && item != 2) || item == 11) {
                 params = item | 0x800000 | 0x180;
             } else {

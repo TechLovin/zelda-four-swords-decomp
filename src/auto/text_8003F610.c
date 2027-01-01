@@ -9449,7 +9449,6 @@ void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]) {
     status->substickY -= 128;
 }
 
-#pragma peephole off
 void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]) {
     PADStatus* origin;
 

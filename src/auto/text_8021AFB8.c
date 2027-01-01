@@ -70,9 +70,6 @@ typedef struct UnkDrawParams {
 
 extern "C" {
 extern const char lbl_8046A660[]; /* "enemy_gc_sob.bin" */
-extern const f32 lbl_8053FCCC;    /* 0.0f */
-extern const f32 lbl_8053FCD0;    /* -1.0f */
-extern const f32 lbl_8053FCD4;    /* 1.0f */
 
 u8 fn_80219E04(UnkActor* self);
 void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const char* sobName, s32 index, s32 arg6);

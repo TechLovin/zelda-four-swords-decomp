@@ -1629,7 +1629,9 @@ void fn_80092C94(u32 retraceCount) {
     }
 
     if (lbl_8053A990 != NULL) {
-        fn_80089C70(lbl_8053A8F8, lbl_8053A990, JUTVideo_getFbWidth(lbl_8053A980), JUTVideo_getEfbHeight(lbl_8053A980));
+        const GXRenderModeObj* renderMode = lbl_8053A980->mRenderObj;
+
+        fn_80089C70(lbl_8053A8F8, lbl_8053A990, renderMode->fbWidth, renderMode->efbHeight);
     }
 
     if (lbl_8053A980->mSetBlack == TRUE) {

@@ -137,22 +137,27 @@ static inline void UnkActor_spawnParts(UnkActor_801BD348* self) {
 }
 
 void fn_801BD348(UnkActor_801BD348* self) {
-    u32 isClockwise;
     s32 speed;
     s32 direction;
+    u32 isClockwise;
 
     fn_801D0ED0(self);
-    if (!((self->mParams >> 17) & 1)) {
+    if (!getParam(self, 17, 1)) {
         fn_801D0E58(self);
     }
 
-    self->unk_0x2EC = (self->mParams >> 31) ^ 1;
-    self->mSwitch = (self->mParams >> 26) & 0x1F;
-    speed = clamp((self->mParams >> 24) & 3, 0, 2);
-    self->mFirstPart = ((self->mParams >> 20) & 0xF) + 1;
-    isClockwise = (self->mParams >> 16) & 1;
-    direction = clamp((self->mParams >> 8) & 0xFF, 0, 3);
-    self->mPartCount = clamp(self->mParams & 0xFF, 1, 16);
+    self->unk_0x2EC = getParam(self, 31, 1) ^ 1;
+    self->mSwitch = getParam(self, 26, 0x1F);
+    speed = getParam(self, 24, 3);
+    if (speed > 2) {
+        speed = 2;
+    } else if (speed < 0) {
+        speed = 0;
+    }
+    self->mFirstPart = getParam(self, 20, 0xF) + 1;
+    isClockwise = getParam(self, 16, 1);
+    direction = clamp(getParam(self, 8, 0xFF), 0, 3);
+    self->mPartCount = clamp(getParam(self, 0, 0xFF), 1, 16);
     self->mAngle = fn_801F6874(direction);
 
     switch (speed) {

@@ -138,28 +138,15 @@ f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
 
 void fn_8030A078(UnkStruct_8030ABFC* self) {
     s32 port;
-    s32 i;
 
     for (port = 0; port < 4; port++) {
         self->unk_0x24[port] = self->unk_0x4[port] & (self->unk_0x4[port] ^ self->unk_0x14[port]);
         self->unk_0xA4[port] = self->unk_0x14[port] & (self->unk_0x4[port] ^ self->unk_0x14[port]);
         self->unk_0x34[port] = 0;
-        for (i = 0; i < 4; i++) {
-            if (self->unk_0x4[port] & (1 << i)) {
-                if (self->unk_0x24[port] & (1 << i)) {
-                    self->unk_0x34[port] |= 1 << i;
-                    self->unk_0x44[i][port] = 20;
-                } else {
-                    self->unk_0x44[i][port]--;
-                    if (self->unk_0x44[i][port] <= 0) {
-                        self->unk_0x34[port] |= 1 << i;
-                        self->unk_0x44[i][port] = 10;
-                    }
-                }
-            } else {
-                self->unk_0x44[i][port] = 0;
-            }
-        }
+        updateRepeat(self, port, 0, 1);
+        updateRepeat(self, port, 1, 2);
+        updateRepeat(self, port, 2, 4);
+        updateRepeat(self, port, 3, 8);
     }
 }
 

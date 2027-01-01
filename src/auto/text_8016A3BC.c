@@ -78,19 +78,10 @@ J3DModelData* fn_800CC094(const void* data, u32 flags);                      /* 
 void* fn_800CECCC(const void* data, u32 flags);                              /* J3DAnmLoaderDataBase::load */
 s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm);           /* entryTexMtxAnimator */
 s32 fn_800DFD94(J3DMaterialTable* self, J3DAnmTevRegKey* anm);               /* entryTevRegAnimator */
-
-/* constructors and destructors of J3DMaterialAnm's members */
-void fn_800DFA80(void);
-void fn_800DFA98(void);
-void fn_800DFABC(void);
-void fn_800DFAD4(void);
-void fn_800DFAEC(void);
-void dtor_800C781C(void);
-void dtor_800C7858(void);
-void dtor_800C7894(void);
-void dtor_800C78DC(void);
-void dtor_800C7918(void);
 }
+
+inline s32 J3DModelData::entryTexMtxAnimator(J3DAnmTextureSRTKey* anm) { return fn_800DFB04(&mMaterialTable, anm); }
+inline s32 J3DModelData::entryTevRegAnimator(J3DAnmTevRegKey* anm) { return fn_800DFD94(&mMaterialTable, anm); }
 
 void* operator new(u32 size, JKRHeap* heap, int alignment); /* fn_8008440C */
 

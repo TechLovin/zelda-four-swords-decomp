@@ -1411,7 +1411,7 @@ typedef struct JUTConsole {
     /* 0x30 */ s32 mViewLine;    /* first line shown */
     /* 0x34 */ s32 mFirstLine;   /* oldest line in the ring buffer */
     /* 0x38 */ s32 mCurrentLine; /* line being written */
-    /* 0x3C */ u32 mCurrentColumn;
+    /* 0x3C */ s32 mCurrentColumn;
     /* 0x40 */ s32 mPositionX;
     /* 0x44 */ s32 mPositionY;
     /* 0x48 */ u32 mHeight;

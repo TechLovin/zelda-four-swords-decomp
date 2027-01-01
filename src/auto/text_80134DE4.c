@@ -31,17 +31,37 @@ typedef struct UnkStruct_80529DEC {
     /* 0x247 */ u8 unk_0x247[0x354 - 0x247];
 } UnkStruct_80529DEC; // size 0x354
 
-// Rumble patterns: frame count, then one bit per frame.
-typedef struct UnkStruct_8049ED88 {
-    /* 0x000 */ void* unk_0x000[0xD0 / 4];
-    /* 0x0D0 */ u8 unk_0x0D0[0x88];
-    /* 0x158 */ u8 unk_0x158[0x10];
-    /* 0x168 */ u8 unk_0x168[0x10];
-    /* 0x178 */ u8 unk_0x178[0x10];
-    /* 0x188 */ u8 unk_0x188[0x10];
-} UnkStruct_8049ED88;
+extern const char lbl_8046538C[], lbl_80465398[], lbl_804653A4[], lbl_804653B0[];
+extern const char lbl_804653BC[], lbl_804653C8[], lbl_804653D4[], lbl_804653E0[];
+extern const char lbl_804653EC[], lbl_804653F8[], lbl_80465404[], lbl_80465410[];
+extern const char lbl_8046541C[], lbl_80465428[], lbl_80465434[], lbl_80465440[];
+extern const char lbl_8046544C[], lbl_80465458[], lbl_80465464[], lbl_80465470[];
+extern const char lbl_8046547C[], lbl_80465488[], lbl_80465494[], lbl_804654A0[];
+extern const char lbl_804654AC[], lbl_804654B8[], lbl_804654C4[], lbl_804654D0[];
+extern const char lbl_804654DC[], lbl_804654E8[], lbl_804654F4[], lbl_80465500[];
+extern const char lbl_8046550C[], lbl_80465518[], lbl_80465524[], lbl_80465530[];
+extern const char lbl_8046553C[], lbl_80465548[], lbl_80465554[], lbl_80465560[];
+extern const char lbl_8046556C[], lbl_80465578[], lbl_80465584[], lbl_80465590[];
+extern const char lbl_8046559C[], lbl_804655A8[], lbl_804655B4[], lbl_804655C0[];
+extern const char lbl_804655CC[], lbl_804655D8[], lbl_804655E4[], lbl_804655F0[];
 
-extern UnkStruct_8049ED88 lbl_8049ED88;
+// Archive names, the first one is "boss010.arc".
+const char* lbl_8049ED88[52] = {
+    lbl_8046538C, lbl_80465398, lbl_804653A4, lbl_804653B0,
+    lbl_804653BC, lbl_804653C8, lbl_804653D4, lbl_804653E0,
+    lbl_804653EC, lbl_804653F8, lbl_80465404, lbl_80465410,
+    lbl_8046541C, lbl_80465428, lbl_80465434, lbl_80465440,
+    lbl_8046544C, lbl_80465458, lbl_80465464, lbl_80465470,
+    lbl_8046547C, lbl_80465488, lbl_80465494, lbl_804654A0,
+    lbl_804654AC, lbl_804654B8, lbl_804654C4, lbl_804654D0,
+    lbl_804654DC, lbl_804654E8, lbl_804654F4, lbl_80465500,
+    lbl_8046550C, lbl_80465518, lbl_80465524, lbl_80465530,
+    lbl_8046553C, lbl_80465548, lbl_80465554, lbl_80465560,
+    lbl_8046556C, lbl_80465578, lbl_80465584, lbl_80465590,
+    lbl_8046559C, lbl_804655A8, lbl_804655B4, lbl_804655C0,
+    lbl_804655CC, lbl_804655D8, lbl_804655E4, lbl_804655F0,
+};
+
 extern UnkStruct_80529DEC lbl_80529DEC;
 
 // Rumble patterns: u16 frame count, u16 repeat frame, then one bit per frame.
@@ -87,23 +107,23 @@ void fn_80134DE4(UnkStruct_80134DE4* self, s32 arg1, s32 arg2) {
         } else if (arg1 == 4) {
             self->unk_0x108 = 120;
         } else if (arg1 == 5) {
-            fn_8008E1FC(&pad->mRumble, lbl_8049ED88.unk_0x0D0, 0, 60);
+            fn_8008E1FC(&pad->mRumble, lbl_8049EE58, 0, 60);
             self->unk_0x10C = 1;
             self->unk_0x108 = 1050;
         } else if (arg1 == 6) {
-            fn_8008E1FC(&pad->mRumble, lbl_8049ED88.unk_0x158, 0, 60);
+            fn_8008E1FC(&pad->mRumble, lbl_8049EEE0, 0, 60);
             self->unk_0x10C = 1;
             self->unk_0x108 = 91;
         } else if (arg1 == 7) {
-            fn_8008E1FC(&pad->mRumble, lbl_8049ED88.unk_0x168, 0, 60);
+            fn_8008E1FC(&pad->mRumble, lbl_8049EEF0, 0, 60);
             self->unk_0x10C = 1;
             self->unk_0x108 = 91;
         } else if (arg1 == 8) {
-            fn_8008E1FC(&pad->mRumble, lbl_8049ED88.unk_0x178, 0, 60);
+            fn_8008E1FC(&pad->mRumble, lbl_8049EF00, 0, 60);
             self->unk_0x10C = 1;
             self->unk_0x108 = 91;
         } else if (arg1 == 9) {
-            fn_8008E1FC(&pad->mRumble, lbl_8049ED88.unk_0x188, 0, 60);
+            fn_8008E1FC(&pad->mRumble, lbl_8049EF10, 0, 60);
             self->unk_0x10C = 1;
             self->unk_0x108 = 91;
         } else if (arg1 == 10) {

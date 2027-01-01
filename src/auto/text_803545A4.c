@@ -139,42 +139,42 @@ extern "C" void fn_803545A4(UnkActor* self) {
     UnkStruct_801EBA14 params;
 
     self->mBox = fn_802D6A9C()->unk_0xCC;
-    self->mPos.x = lbl_80542768 + self->mBox.right;
-    self->mPos.y = (self->mBox.top + self->mBox.bottom) * lbl_80542738 + lbl_80542734;
-    self->mPos.z = lbl_8054276C;
+    self->mPos.x = 64.0f + self->mBox.right;
+    self->mPos.y = (self->mBox.top + self->mBox.bottom) / 2.0f + 96.0f;
+    self->mPos.z = 100.0f;
 
     params.unk_0x00 = 1;
     params.unk_0x04 = 1;
-    params.unk_0x08 = lbl_8054276C;
-    params.unk_0x0C = lbl_80542770;
-    params.unk_0x10 = lbl_80542774;
+    params.unk_0x08 = 100.0f;
+    params.unk_0x0C = 90.0f;
+    params.unk_0x10 = 20.0f;
     self->mEffectRing.mParams.set(params);
     fn_801EB710(&self->mEffectRing, 0, &self->mPos);
 
     self->unk_0x2C8 = 0;
     self->unk_0x2BC = 0;
     self->unk_0x2C0 = 0;
-    self->unk_0x2F4 = lbl_8054273C;
-    self->mCenter.x = lbl_80542738 * (self->mBox.left - self->mBox.right) + self->mBox.right;
-    self->mCenter.y = lbl_80542738 * (self->mBox.top - self->mBox.bottom) + self->mBox.bottom;
-    self->mCenter.y += lbl_80542734;
-    self->unk_0x2A0.x = self->unk_0x2A0.y = lbl_8054273C;
-    self->mSize.x = self->mBox.right - self->mBox.left - lbl_80542734;
-    self->mSize.y = self->mBox.bottom - self->mBox.top - lbl_80542734;
+    self->unk_0x2F4 = 0.0f;
+    self->mCenter.x = 0.5f * (self->mBox.left - self->mBox.right) + self->mBox.right;
+    self->mCenter.y = 0.5f * (self->mBox.top - self->mBox.bottom) + self->mBox.bottom;
+    self->mCenter.y += 96.0f;
+    self->unk_0x2A0.x = self->unk_0x2A0.y = 0.0f;
+    self->mSize.x = self->mBox.right - self->mBox.left - 96.0f;
+    self->mSize.y = self->mBox.bottom - self->mBox.top - 96.0f;
     self->unk_0x2C4 = 0;
     self->unk_0x2CC = self->unk_0x2CE = 0;
     self->unk_0x2D0 = 0;
     self->unk_0x2F8 = 1;
 
     self->mColor = fn_8018330C().toUInt32();
-    self->mRed = (self->mColor >> 24) & 0xFF;
-    self->mGreen = (self->mColor >> 16) & 0xFF;
-    self->mBlue = (self->mColor >> 8) & 0xFF;
-    self->mAlpha = self->mColor & 0xFF;
-    self->mRedStep = -(lbl_80542778 * self->mRed) / lbl_8054277C;
-    self->mGreenStep = -(lbl_80542778 * self->mGreen) / lbl_8054277C;
-    self->mBlueStep = -(lbl_80542778 * self->mBlue) / lbl_8054277C;
-    self->unk_0x03C = lbl_80542780;
+    self->mRed = (u8)(self->mColor >> 24);
+    self->mGreen = (u8)(self->mColor >> 16);
+    self->mBlue = (u8)(self->mColor >> 8);
+    self->mAlpha = (u8)self->mColor;
+    self->mRedStep = -(0.4f * self->mRed) / 60.0f;
+    self->mGreenStep = -(0.4f * self->mGreen) / 60.0f;
+    self->mBlueStep = -(0.4f * self->mBlue) / 60.0f;
+    self->unk_0x03C = -2.0f;
     self->unk_0x2B8 = 0;
 }
 #pragma cplusplus reset

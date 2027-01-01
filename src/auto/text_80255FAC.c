@@ -88,8 +88,6 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_804A6F48[9]; /* texture names, by type */
 extern SinCosEntry lbl_8052EBC0[];  /* JMath sin/cos table, 2048 entries */
-extern const f32 lbl_805400A0;      /* 0.0f */
-extern const f32 lbl_805400A4;      /* 1.0f */
 
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */
 }

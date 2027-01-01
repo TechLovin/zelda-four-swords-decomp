@@ -97,3 +97,26 @@ static inline UnkBox* getLayerBox(s32 layer) {
     }
     return &scene->unk_0xDC;
 }
+
+u16 fn_8023D21C(s32 playerIndex, s32 screenIndex) {
+    UnkBox* box;
+    Vec3f* pos;
+    s32 x;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(playerIndex)) {
+        return 0;
+    }
+    if (!isPlayerActive(screenIndex)) {
+        return 0;
+    }
+    box = getLayerBox(getPlayerLayer(playerIndex));
+    pos = getPlayerPos(playerIndex);
+    x = (s32)(pos->x - box->left) - getPlayerScrollX(screenIndex);
+    if (x >= -0x40 && x < 0x140) {
+        return x;
+    }
+    return 0x180;
+}

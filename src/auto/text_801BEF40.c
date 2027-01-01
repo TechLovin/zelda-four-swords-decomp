@@ -54,7 +54,7 @@ struct UnkActor;
 
 struct UnkActorVtable {
     /* 0x00 */ u8 unk_0x00[0x4C];
-    /* 0x4C */ u8 (*isBlocked)(UnkActor* self, s32 layer, const Vec3f* pos);
+    /* 0x4C */ u8 (*isBlocked)(UnkActor* self, s32 layer, const Vec3f& pos);
     /* 0x50 */ void* unk_0x50;
     /* 0x54 */ void (*start)(UnkActor* self);
 };

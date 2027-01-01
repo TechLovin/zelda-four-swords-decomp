@@ -79,7 +79,7 @@ static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
 /* random float in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomFloat(UnkStruct_8053AAF8* self) {
     u32 bits = (UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000;
-    return *(f32*)&bits - lbl_80542ED8;
+    return *(f32*)&bits - 1.0f;
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
@@ -98,4 +98,58 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_803754E8(UnkActor_803754E8* self) {
+    s32 variant;
+
+    Vec3f_set(&self->mVelocity, lbl_80542EDC, lbl_80542EDC, lbl_80542EDC);
+    variant = (self->mParams >> 2) & 7;
+    if (variant == 5) {
+        s32 usedVariants = 0;
+        s32 id = -1;
+
+        while (TRUE) {
+            id = fn_801F78F4(fn_801F856C(), 'BCK2', id);
+            if (id < 0) {
+                break;
+            }
+            if (id != self->mId) {
+                UnkActor_803754E8* other = fn_801F666C(fn_801F856C(), id);
+
+                if (other != NULL && other->unk_0x240 != 0) {
+                    usedVariants |= 1 << other->unk_0x240;
+                }
+            }
+        }
+        while (TRUE) {
+            self->unk_0x240 = 4.0f * UnkStruct_8053AAF8_getRandomFloat(lbl_8053AAF8) + 1.0f;
+            if ((usedVariants & 0x1E) == 0x1E) {
+                break;
+            }
+            if (!((1 << self->unk_0x240) & usedVariants)) {
+                break;
+            }
+        }
+    } else {
+        self->unk_0x240 = variant;
+    }
+
+    self->mPos.x = self->unk_0x024.x = (s32)self->mPos.x / 16 * 16 + 8;
+    self->mPos.y = self->unk_0x024.y = (s32)self->mPos.y / 16 * 16 + 8;
+    Vec3f_copy(&self->unk_0x230, &self->mPos);
+    UnkBox_set(&self->unk_0x060, lbl_80542F14, lbl_80542F14, lbl_80542F18, lbl_80542F18);
+    UnkBox_set(&self->unk_0x080, lbl_80542F14, lbl_80542F14, lbl_80542F18, lbl_80542F18);
+    self->unk_0x1A4 = 1;
+    self->unk_0x0B8 = 2;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = (self->mParams >> 5) & 1;
+    if (self->unk_0x248 == 0 && fn_8028D4DC(&self->mPos, 0, self->unk_0x16C)) {
+        self->unk_0x244 = 1;
+        self->mVtbl->unk_0x30(self, 0xFF, 1);
+        self->unk_0x240 = 0;
+    }
+    if ((self->mParams >> 8) & 0xF) {
+        self->unk_0x244 = 1;
+    }
 }

@@ -123,7 +123,7 @@ static inline void UnkActor_spawnParts(UnkActor_801BD348* self) {
     pos.y += self->mFirstPart * stepY;
 
     for (i = 0; i < self->mPartCount; i++) {
-        params = self->unk_0x2EC == 0;
+        params = self->unk_0x2EC ? 0 : 1;
         self->mPartIds[i] = fn_801F9484(fn_801F856C(), 'FBOB', self->mLayer, &pos, params, -1, -1);
         fn_801BD8C0(fn_801F666C(fn_801F856C(), self->mPartIds[i]), &pos, self->mPartAngle);
         pos.x += stepX;

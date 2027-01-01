@@ -61,6 +61,16 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CB20;
 }
 
+/* random entry of unk_0x248 */
+static inline s32 getRandomItem(UnkActor_80129200* self) {
+    s32 item = self->unk_0x248[(s32)(self->unk_0x240 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+
+    if (self->unk_0x240 == 0) {
+        item = self->unk_0x248[(s32)(lbl_8053CB24 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+    }
+    return item;
+}
+
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
@@ -71,4 +81,55 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+s32 fn_80129200(UnkActor_80129200* self) {
+    Vec3f pos;
+    s32 layer;
+    s32 kind;
+    s32 item;
+    s32 params;
+
+    Vec3f_copy(&pos, &self->mPos);
+    layer = self->mLayer;
+    if (!UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        pos.z = lbl_8053CB24;
+    }
+
+    kind = self->unk_0x234;
+    if (kind == 15) {
+        if (self->unk_0x244 <= 0) {
+            kind = 1;
+        } else {
+            kind = self->unk_0x270[(s32)(self->unk_0x244 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+        }
+    }
+
+    switch (kind) {
+        case 0:
+            self->mTargetId = fn_801F9484(fn_801F856C(), 'CRTL', self->mLayer, &pos, self->unk_0x280, -1, -1);
+            break;
+        case 2:
+            item = self->unk_0x248[(s32)(self->unk_0x240 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+            if (self->unk_0x240 == 0) {
+                item = self->unk_0x248[(s32)(lbl_8053CB24 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+            }
+            if ((UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) >= lbl_8053CB28 && item != 2) || item == 11) {
+                params = item | 0x800000 | 0x180;
+            } else {
+                params = item | 0x400000 | 0x180;
+            }
+            self->mTargetId = fn_801F9484(fn_801F856C(), 'LSTI', self->mLayer, &pos, params, -1, -1);
+            fn_801F0E34(self, 0x3004A, 0);
+            break;
+        case 3:
+            self->mTargetId = fn_801F9484(fn_801F856C(), 'NNJN', self->mLayer, &pos, 1, -1, -1);
+            break;
+        default:
+            self->mTargetId = fn_801F9484(fn_801F856C(), 'CRTL', self->mLayer, &pos, 0, -1, -1);
+            break;
+    }
+
+    self->mTimer = 0;
+    return 1;
 }

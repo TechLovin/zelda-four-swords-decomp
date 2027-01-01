@@ -2901,6 +2901,69 @@ JUTNameTabCpp* fn_8008E97C(JUTNameTabCpp* self, const ResNTAB* nameTable);   /* 
 
 /* J2DScreen::createMaterial */
 extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
+    J2DScrnBlockHeader header;
+    u16 materialNum;
+
+    s32 position = stream->getPosition();
+    fn_80086AF8(stream, &header, sizeof(header));
+    fn_80086AF8(stream, &materialNum, sizeof(materialNum));
+    self->mMaterialNum = materialNum;
+    stream->skip(2);
+
+    if (flags & 0x1F0000) {
+        u32 count = self->mMaterialNum;
+        self->mMaterials = (J2DMaterial*)fn_800671B0(fn_80084478(count * sizeof(J2DMaterial) + 0x10), (void*)fn_800AEF1C,
+                                                     (void*)fn_800AF0B4, sizeof(J2DMaterial), count);
+    } else {
+        u32 count = self->mMaterialNum;
+        self->mMaterials = (J2DMaterial*)fn_800671B0(fn_800844C4(count * sizeof(J2DMaterial) + 0x10, -4), (void*)fn_800AEF1C,
+                                                     (void*)fn_800AF0B4, sizeof(J2DMaterial), count);
+    }
+    u8* buffer = (u8*)fn_800844C4(header.mSize, -4);
+    if (self->mMaterials != 0 && buffer != 0) {
+        fn_80086D7C(stream, position, 0);
+        fn_80086AF8(stream, buffer, header.mSize);
+
+        J2DMaterialFactory factory;
+        fn_800B014C(&factory, buffer);
+        for (u16 i = 0; i < self->mMaterialNum; i++) {
+            fn_800B0310(&factory, &self->mMaterials[i], i, flags, self->mTexRes, self->mFontRes, archive);
+        }
+
+        if (flags & 0x1F0000) {
+            /* keep a copy of the name table, up to the end of its last name */
+            const char* nameTable =
+                (const char*)buffer + ((buffer[0x14] << 24) | (buffer[0x15] << 16) | (buffer[0x16] << 8) | buffer[0x17]);
+            const ResNTAB* ntab = (const ResNTAB*)nameTable;
+            u16 size = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
+            while (nameTable[size] != '\0') {
+                size++;
+            }
+            size++;
+            char* nameTableCopy = (char*)fn_80084478(size);
+            if (nameTableCopy == 0) {
+                goto failed;
+            }
+            for (u16 i = 0; i < size; i++) {
+                nameTableCopy[i] = nameTable[i];
+            }
+            JUTNameTabCpp* nameTab = (JUTNameTabCpp*)fn_80084370(sizeof(JUTNameTabCpp));
+            if (nameTab != 0) {
+                nameTab = fn_8008E97C(nameTab, (const ResNTAB*)nameTableCopy);
+            }
+            self->mNameTab = nameTab;
+            if (self->mNameTab == 0) {
+                fn_800845A4(nameTableCopy);
+                goto failed;
+            }
+        }
+        fn_800845A4(buffer);
+        return true;
+    }
+
+failed:
+    fn_800845A4(buffer);
+    fn_8009C5FC(self);
     return false;
 }
 
@@ -3834,7 +3897,7 @@ void fn_800A1EA8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* __restrict self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
     fn_8009F5BC(self);
     *(void***)self = lbl_80499A18;

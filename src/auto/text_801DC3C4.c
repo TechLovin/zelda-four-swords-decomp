@@ -108,38 +108,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-/* random number in [-1, 1) */
-static inline f32 UnkStruct_8053AAF8_getRandomSignedF(UnkStruct_8053AAF8* self) {
-    return lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(self) - lbl_8053F340;
-}
-
-/* thrown up the screen, for side view layers */
-static inline void UnkActor_setSideViewVelocity(UnkActor_801DC3C4* self) {
-    Vec3f velocity;
-
-    velocity.z = lbl_8053F344;
-    velocity.y = lbl_8053F350 - lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    velocity.x = lbl_8053F348 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
-    Vec3f_copy(&self->mVelocity, &velocity);
-}
-
-static inline void UnkActor_setRandomVelocity(UnkActor_801DC3C4* self) {
-    Vec3f velocity;
-
-    velocity.z = lbl_8053F358 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053F358;
-    velocity.y = lbl_8053F354 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
-    velocity.x = lbl_8053F354 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
-    Vec3f_copy(&self->mVelocity, &velocity);
-}
-
-static inline void UnkActor_setVelocity(UnkActor_801DC3C4* self, const Vec3f& velocity) {
-    Vec3f_copy(&self->mVelocity, &velocity);
-}
-
-static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
-    return fn_801F8544(fn_801F856C(), type, layer, pos, params);
-}
-
 extern "C" u8 fn_801DC3C4(UnkActor_801DC3C4* self) {
     u8 isHit = FALSE;
 

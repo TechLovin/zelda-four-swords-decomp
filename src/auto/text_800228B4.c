@@ -392,6 +392,96 @@ static inline bool isUsingCategorySeqData(const JAISeCategoryMgr* category, u32 
     return false;
 }
 
+struct JAISoundHandle {
+    /* 0x0 */ JAISound* mSound;
+}; // size 0x4
+
+struct JAISoundInfo {
+    /* 0x08 */ virtual s32 getSoundType(JAISoundID id);
+    /* 0x0C */ virtual s32 getCategory(JAISoundID id);
+    /* 0x10 */ virtual u32 getPriority(JAISoundID id);
+    /* 0x14 */ virtual void getSeInfo(JAISoundID id, JAISe* se);
+    /* 0x18 */ virtual void getSeqInfo(JAISoundID id, void* seq);
+    /* 0x1C */ virtual void getStreamInfo(JAISoundID id, void* stream);
+};
+
+extern "C" {
+extern JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
+extern const char lbl_8045C660[];  /* "cannot new Se %08x." */
+extern const f32 lbl_8053AFB0;     /* 0.01f */
+
+JAISe* fn_80021F24(JAISe* self, JAISeMgr* seMgr, void* strategyMgr, u32 priority); /* JAISe::JAISe */
+void fn_80022540(JAISe* self, JAISoundID id, const void* pos, void* audience);     /* JAISe::startTrack_ */
+void fn_80025490(JAISound* self, JAISoundHandle* handle);                          /* JAISound::attachHandle */
+void* fn_80028A8C(JASGenericMemPool* self, u32 size);                              /* JASGenericMemPool::alloc */
+void fn_80028F54(const char* format, ...);
+}
+
+static inline bool JAISound_isFadedOut(const JAISound* sound) {
+    return sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < lbl_8053AFB0;
+}
+
+/* JAISound::isStopping */
+static inline bool JAISound_isStopping(const JAISound* sound) {
+    return sound->mDead && (!sound->mFadingOut || JAISound_isFadedOut(sound));
+}
+
+static inline s32 JAISeCategoryMgr_getMaxSe(const JAISeCategoryMgr* self) {
+    if (self->unk_0x68 == 0) {
+        return 0;
+    }
+    return self->unk_0x68 + self->unk_0x64;
+}
+
+/* JAISeCategoryMgr::isAcceptable: is there room for a sound of this priority? */
+static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u32 priority) {
+    s32 maxSe = JAISeCategoryMgr_getMaxSe(self);
+    if (maxSe <= 0) {
+        return true;
+    }
+    s32 count = 0;
+    for (JSUPtrLink* link = self->mSeList.mHead; link != 0; link = link->mNext) {
+        JAISe* se = (JAISe*)link->mObject;
+        if (priority < (u32)se->unk_0xAC) {
+            return true;
+        }
+        if (!JAISound_isStopping(&se->mSound)) {
+            count++;
+        }
+    }
+    if (count < maxSe) {
+        return true;
+    }
+    return false;
+}
+
+/* JAISeMgr::newSe_ */
+static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) {
+    JAISeCategoryMgr* categoryMgr = &self->mCategories[category < 0 ? 0 : category];
+    if (!JAISeCategoryMgr_isAcceptable(categoryMgr, priority)) {
+        return 0;
+    }
+    JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));
+    if (se != 0) {
+        se = fn_80021F24(se, self, self->unk_0x10, priority);
+    }
+    if (se == 0) {
+        return 0;
+    }
+    fn_80086F58(&categoryMgr->mSeList, &se->mLink);
+    return se;
+}
+
+static inline void* JAISeMgr_getAudience(JAISeMgr* self, s32 category) {
+    if (category >= 0 && category < 16) {
+        void* audience = self->mCategories[category].unk_0x4;
+        if (audience != 0) {
+            return audience;
+        }
+    }
+    return self->unk_0x8;
+}
+
 /* JAISeqMgr::isUsingSeqData */
 bool fn_800228F4(JAISeqMgr* self, const JAISeqDataRegion& region) {
     u32 size = region.mSize;

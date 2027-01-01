@@ -2320,6 +2320,7 @@ JPABaseParticle* fn_800EB5A0(JPABaseEmitter* self);
 void fn_800EB008(JPADynamicsBlock* self, JPAEmitterWorkData* work) {
     if (JPABaseEmitter_checkStatus(work->mEmitter, 0x20)) {
         s32 createNum;
+        s32 i;
 
         if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
             createNum = JPADynamicsBlock_getVolumeType(self) == VOL_Sphere
@@ -2330,8 +2331,7 @@ void fn_800EB008(JPADynamicsBlock* self, JPAEmitterWorkData* work) {
             f32 emitNum = work->mEmitter->mRate *
                           (self->mData->mRateRndm * JPABaseEmitter_getRandomRF(work->mEmitter) + 1.0f);
 
-            work->mEmitter->mEmitCount += emitNum;
-            createNum = work->mEmitter->mEmitCount;
+            createNum = work->mEmitter->mEmitCount += emitNum;
             work->mEmitter->mEmitCount -= createNum;
             if (JPABaseEmitter_checkStatus(work->mEmitter, 0x10) && 0.0f < emitNum && emitNum < 1.0f) {
                 createNum = 1;
@@ -2341,11 +2341,10 @@ void fn_800EB008(JPADynamicsBlock* self, JPAEmitterWorkData* work) {
         if (JPABaseEmitter_checkStatus(work->mEmitter, 1)) {
             createNum = 0;
         }
-        while (createNum > 0) {
+        for (i = createNum; i > 0; i--) {
             if (fn_800EB5A0(work->mEmitter) == NULL) {
                 break;
             }
-            createNum--;
         }
     }
     if (++work->mEmitter->mRateStepTimer >= work->mEmitter->mRateStep + 1) {

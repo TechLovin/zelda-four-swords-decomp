@@ -116,7 +116,7 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
 extern "C" s32 fn_80227290(UnkActor* self, u32* types, s32 excludeId, f32 range) {
     s32 foundId = -1;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);
-    s32 count = fn_801F856C()->mCount;
+    s32 count = UnkActorManager_getCount(fn_801F856C());
 
     for (s32 i = 0; i < count; i++) {
         UnkActor* actor = fn_801F856C()->mActors[i];
@@ -138,25 +138,8 @@ extern "C" s32 fn_80227290(UnkActor* self, u32* types, s32 excludeId, f32 range)
         }
         for (u32* type = types; *type != 'NULL'; type++) {
             if (*type == actor->mType) {
-                UnkBox box = self->mBox;
-                Vec3f pos;
-                Vec3f otherPos;
-                UnkBox otherBox = actor->mBox;
-
-                Vec3f_copy(&pos, &self->mPos);
-                Vec3f_copy(&otherPos, &actor->mPos);
-                UnkBox_move(&box, pos.x, pos.y);
-                box.top -= pos.z;
-                pos.z *= lbl_8053FF7C;
-                box.bottom -= pos.z;
-                UnkBox_move(&otherBox, otherPos.x, otherPos.y);
-                otherBox.top -= otherPos.z;
-                otherPos.z *= lbl_8053FF7C;
-                otherBox.bottom -= otherPos.z;
-                if (UnkBox_intersects(&box, &otherBox)) {
-                    foundId = actor->mId;
-                    break;
-                }
+                foundId = actor->mId;
+                break;
             }
         }
         if (foundId >= 0) {

@@ -143,7 +143,12 @@ public:
 struct JUTResFont {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 mValid;
-    /* 0x05 */ u8 unk_0x05[0x17];
+    /* 0x05 */ u8 mFixed;
+    /* 0x08 */ s32 mFixedWidth;
+    /* 0x0C */ u32 mColor1; /* JUtility::TColor, top left */
+    /* 0x10 */ u32 mColor2; /* top right */
+    /* 0x14 */ u32 mColor3; /* bottom left */
+    /* 0x18 */ u32 mColor4; /* bottom right */
     /* 0x1C */ s32 mWidth;
     /* 0x20 */ s32 mHeight;
     /* 0x24 */ u8 mTexObj[0x20]; /* GXTexObj */

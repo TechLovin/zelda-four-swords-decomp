@@ -77,6 +77,12 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = src->z;
 }
 
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
 static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     u8 result = FALSE;
 
@@ -84,4 +90,66 @@ static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
+    u32 isFinished;
+    u8 alpha;
+    s32 i;
+    f32 x;
+    f32 offsetY;
+    f32 y;
+    f32 z;
+    f32 offsetX;
+
+    Vec3f_copy(&self->mPos, pos);
+    self->mAngle += 0x16A;
+    if (self->mAlpha != self->mTargetAlpha) {
+        f32 step = lbl_8053F690;
+
+        if (self->mAlpha > self->mTargetAlpha) {
+            step = lbl_8053F694;
+        }
+        fn_801CD950(&self->mAlpha, self->mTargetAlpha, step);
+    }
+
+    isFinished = isFadedOut(self) ? TRUE : FALSE;
+    alpha = (s32)self->mAlpha;
+    offsetX = lbl_8053F678;
+    z = pos->z;
+    y = pos->y;
+    offsetY = lbl_8053F698;
+    x = pos->x;
+
+    for (i = 0; i < 7; i++) {
+        Vec3f effectPos;
+        f32 rotatedX;
+        f32 rotatedY;
+
+        rotate(&rotatedX, &rotatedY, offsetX, offsetY, -(s16)(self->mAngle + i * 0x1F70));
+        effectPos.z = z;
+        effectPos.y = y + rotatedY;
+        effectPos.x = x + rotatedX;
+
+        if (self->mEffects[i] != NULL) {
+            if (isFinished) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->mEffects[i]);
+                self->mEffects[i] = NULL;
+            } else {
+                fn_8013CB44(self->mEffects[i], &effectPos, self->unk_0x0C, self->unk_0x10, 1);
+                self->mEffects[i]->mAlpha = alpha;
+            }
+        }
+        if (i == 0 && self->mCenterEffect != NULL) {
+            if (isFinished) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->mCenterEffect);
+                self->mCenterEffect = NULL;
+            } else {
+                fn_8013CB44(self->mCenterEffect, &effectPos, self->unk_0x0C, self->unk_0x10, 1);
+                self->mCenterEffect->mAlpha = alpha;
+            }
+        }
+    }
 }

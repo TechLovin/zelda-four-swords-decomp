@@ -47,6 +47,7 @@ extern const f32 lbl_8053ECC4;     /* 0.02f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
 void fn_801BE6C4(UnkActor_801BE3BC* self, s32 state);
+u8 fn_801D08B4(UnkActor_801BE3BC* self, s32 player, const Vec3f* pos, f32 range); /* is the player in range */
 void fn_801F0E34(UnkActor_801BE3BC* actor, u32 soundId, s32 arg2);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 void* fn_802D6A9C(void);

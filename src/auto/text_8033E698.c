@@ -156,8 +156,8 @@ void fn_8033E698(UnkActor_8033E698* self) {
 
     params.unk_0x20 = 0;
     params.mMtx = &mtx;
-    params.unk_0x1C = 0;
     params.unk_0x21 = 1;
     params.unk_0x1D = -3;
+    params.unk_0x1C = 0;
     fn_801F06F0(self, lbl_80471E98, self->mKind + 0x172, lbl_8054221C, lbl_8054221C, &params, -1);
 }

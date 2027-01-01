@@ -113,8 +113,8 @@ extern const char* lbl_8049F318[6]; /* texture names */
 extern const char lbl_80465B50[];   /* "enemy_gc_sob.bin" */
 extern const f32 lbl_8053CF28;      /* 40.0f */
 extern const f32 lbl_8053CF2C;
-extern const f32 lbl_8053CF30;
-extern const f32 lbl_8053CF34;
+extern f32 lbl_8053CF30;
+extern f32 lbl_8053CF34;
 extern const f32 lbl_8053CF38;
 
 void fn_80158B5C(void* arg0, s32 layer, Vec3f* pos, GXColor color, f32 size);

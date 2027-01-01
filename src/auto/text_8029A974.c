@@ -260,59 +260,6 @@ static inline void setTiles(UnkActor* self) {
     }
 }
 
-// starts moving the block when the players move it in direction 3 and there is room
-static inline void tryMoveUp(UnkActor* self) {
-    s32 i;
-    u8 canMove;
-    s32 direction = -1;
-
-    if (!self->unk_0x2B9) {
-        direction = getPullDirection(self);
-        if (direction == -1) {
-            direction = getPushDirection(self);
-        }
-    }
-
-    if (direction == 3) {
-        canMove = TRUE;
-        TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
-        layerBox.expand(lbl_80540670);
-
-        Vec3f pos(self->mPos);
-        pos.x += self->mBox.x0;
-        pos.x += lbl_80540678;
-        pos.y += self->mBox.y0;
-        pos.y -= lbl_80540678;
-        pos.z = lbl_80540674;
-        for (i = 0; i < 6; i++) {
-            if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
-                canMove = FALSE;
-                break;
-            }
-            if (!layerBox.isInside(pos)) {
-                canMove = FALSE;
-                break;
-            }
-            pos.x += lbl_8054067C;
-        }
-        if (!fn_802957CC(self, 3)) {
-            canMove = FALSE;
-        }
-
-        if (canMove == TRUE) {
-            if (direction == 3) {
-                fn_80238E08(self->mId);
-                self->mVelocity.y = lbl_805406F4;
-                self->unk_0x2B8 = TRUE;
-            }
-            fn_801F0E34(self, 0x30004, 0);
-            self->unk_0x250.y = lbl_805406E4;
-            self->unk_0x248 = 0;
-            setTiles(self);
-        }
-    }
-}
-
 static inline void startMoveUp(UnkActor* self) {
     fn_801F0E34(self, 0x30004, 0);
     self->unk_0x250.y = lbl_805406E4;
@@ -325,6 +272,10 @@ static inline void startMoveUp(UnkActor* self) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_8029A974(UnkActor* self) {
+    s32 direction;
+    bool canMove;
+    int i;
+
     if (isZero(self->unk_0x250)) {
         if (self->unk_0x2C0 == 1) {
             self->unk_0x2C0 = 0;
@@ -332,15 +283,48 @@ extern "C" void fn_8029A974(UnkActor* self) {
         }
 
         if (self->unk_0x2B4) {
-            s32 direction = getMoveDirection(self);
-
-            if (direction == 3 && canMoveUp(self) == TRUE) {
-                if (direction == 3) {
-                    fn_80238E08(self->mId);
-                    self->mVelocity.y = lbl_805406F4;
-                    self->unk_0x2B8 = TRUE;
+            direction = -1;
+            if (!self->unk_0x2B9) {
+                direction = getPullDirection(self);
+                if (direction == -1) {
+                    direction = getPushDirection(self);
                 }
-                startMoveUp(self);
+            }
+
+            if (direction == 3) {
+                canMove = true;
+                TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
+                layerBox.expand(lbl_80540670);
+
+                Vec3f pos(self->mPos);
+                pos.x += self->mBox.x0;
+                pos.x += lbl_80540678;
+                pos.y += self->mBox.y0;
+                pos.y -= lbl_80540678;
+                pos.z = lbl_80540674;
+                for (i = 0; i < 6; i++) {
+                    if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                        canMove = false;
+                        break;
+                    }
+                    if (!layerBox.isInside(pos)) {
+                        canMove = false;
+                        break;
+                    }
+                    pos.x += lbl_8054067C;
+                }
+                if (!fn_802957CC(self, 3)) {
+                    canMove = false;
+                }
+
+                if (canMove == true) {
+                    if (direction == 3) {
+                        fn_80238E08(self->mId);
+                        self->mVelocity.y = lbl_805406F4;
+                        self->unk_0x2B8 = TRUE;
+                    }
+                    startMoveUp(self);
+                }
             }
         }
     }

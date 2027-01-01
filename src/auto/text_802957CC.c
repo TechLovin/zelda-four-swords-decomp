@@ -127,6 +127,15 @@ u8 fn_802A1490(void* self, const Vec3f* pos); // whether the tile at a position 
 UnkScene* fn_802D6A9C(void);
 }
 
+// whether the actor is inside its layer's box, 32 units away from the edge
+static inline bool isInLayerBox(const UnkActor* self) {
+    s32 layer = self->mLayer;
+    TBox2 box = fn_802D6A9C()->getLayerBox(layer);
+
+    box.expand(lbl_80540670);
+    return box.isInside(self->mPos);
+}
+
 // whether another actor is at the position
 static inline u8 checkList(int layer, const Vec3f* pos, s32 id) {
     UnkStruct_804CB8B0* manager = fn_8020D58C();
@@ -139,19 +148,14 @@ static inline u8 checkList(int layer, const Vec3f* pos, s32 id) {
 #pragma cplusplus on
 extern "C" u8 fn_802957CC(UnkActor* __restrict self, u8 direction) {
     u8 canMove = TRUE;
-    Vec3f oldPos(self->mPos);
 
     self->mVelocity.set(lbl_8046C268[direction]);
-    self->mPos.add(self->mVelocity);
     self->mBox.set(lbl_80540668, lbl_80540668, lbl_8054066C, lbl_8054066C);
 
-    TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
-    layerBox.expand(lbl_80540670);
+    TBox2(fn_802D6A9C()->getLayerBox(self->mLayer)).expand(lbl_80540670); // never used
 
     Vec3f pos(self->mPos);
     pos.z = lbl_80540674;
-    if (!layerBox.isInside(pos)) {
-    }
 
     if (direction == 0 || direction == 1) {
         if (direction == 0) {
@@ -207,7 +211,6 @@ extern "C" u8 fn_802957CC(UnkActor* __restrict self, u8 direction) {
         }
     }
 
-    self->mPos.copy(oldPos);
     self->mVelocity.set(lbl_80540674, lbl_80540674, lbl_80540674);
     self->mBox.set(lbl_80540680, lbl_80540680, lbl_80540684, lbl_80540684);
     return canMove;

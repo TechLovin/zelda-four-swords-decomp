@@ -10759,7 +10759,6 @@ void fn_8005AD7C(void) {
 }
 
 #pragma push
-#pragma dont_inline off
 #pragma always_inline on
 // GXSetVtxAttrFmt
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
@@ -10841,6 +10840,28 @@ void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
     __GXData->dirtyState |= 0x10;
     __GXData->dirtyVAT |= (u8)(1 << (u8)fmt);
 }
+
+#pragma push
+#pragma always_inline on
+void fn_8005B010(s32 fmt, GXVtxAttrFmtList* list) {
+    u32* va;
+    u32* vb;
+    u32* vc;
+
+    va = &__GXData->vatA[fmt];
+    vb = &__GXData->vatB[fmt];
+    vc = &__GXData->vatC[fmt];
+
+    while (list->attr != GX_VA_NULL) {
+        SETVAT(va, vb, vc, list->attr, list->cnt, list->type, list->frac);
+        list++;
+    }
+
+    __GXData->dirtyState |= 0x10;
+    __GXData->dirtyVAT |= (u8)(1 << (u8)fmt);
+}
+#pragma pop
+
 #pragma pop
 void fn_8005B290(void) {
     s32 i;
@@ -15353,6 +15374,63 @@ s32 TRKInitializeIntDrivenUART(u32 baudRate, u32 unk1, u32 unk2, void* inputPend
     gDBCommTable.open();
     return 0;
 }
+
+#pragma dont_inline on
+s32 InitMetroTRKCommTable(s32 hwId) {
+    s32 result = 1;
+
+    OSReport("Devkit set to : %ld\n", hwId);
+    TRK_Use_BBA[0] = FALSE;
+
+    if (hwId == HARDWARE_BBA) {
+        OSReport("MetroTRK : Set to BBA\n");
+        TRK_Use_BBA[0] = TRUE;
+        gDBCommTable.initialize = udp_cc_initialize;
+        gDBCommTable.open = udp_cc_open;
+        gDBCommTable.close = udp_cc_close;
+        gDBCommTable.read = udp_cc_read;
+        gDBCommTable.write = udp_cc_write;
+        gDBCommTable.shutdown = udp_cc_shutdown;
+        gDBCommTable.peek = udp_cc_peek;
+        gDBCommTable.preContinue = udp_cc_pre_continue;
+        gDBCommTable.postStop = udp_cc_post_stop;
+        gDBCommTable.initInterrupts = NULL;
+        return 0;
+    } else if (hwId == HARDWARE_GDEV) {
+        OSReport("MetroTRK : Set to GDEV hardware\n");
+        result = Hu_IsStub();
+        gDBCommTable.initialize = gdev_cc_initialize;
+        gDBCommTable.open = gdev_cc_open;
+        gDBCommTable.close = gdev_cc_close;
+        gDBCommTable.read = gdev_cc_read;
+        gDBCommTable.write = gdev_cc_write;
+        gDBCommTable.shutdown = gdev_cc_shutdown;
+        gDBCommTable.peek = gdev_cc_peek;
+        gDBCommTable.preContinue = gdev_cc_pre_continue;
+        gDBCommTable.postStop = gdev_cc_post_stop;
+        gDBCommTable.initInterrupts = gdev_cc_initinterrupts;
+    } else if (hwId == HARDWARE_AMC_DDH) {
+        OSReport("MetroTRK : Set to AMC DDH hardware\n");
+        result = AMC_IsStub();
+        gDBCommTable.initialize = ddh_cc_initialize;
+        gDBCommTable.open = ddh_cc_open;
+        gDBCommTable.close = ddh_cc_close;
+        gDBCommTable.read = ddh_cc_read;
+        gDBCommTable.write = ddh_cc_write;
+        gDBCommTable.shutdown = ddh_cc_shutdown;
+        gDBCommTable.peek = ddh_cc_peek;
+        gDBCommTable.preContinue = ddh_cc_pre_continue;
+        gDBCommTable.postStop = ddh_cc_post_stop;
+        gDBCommTable.initInterrupts = ddh_cc_initinterrupts;
+    } else {
+        OSReport("MetroTRK : Set to UNKNOWN hardware. (%ld)\n", hwId);
+        OSReport("MetroTRK : Invalid hardware ID passed from OS\n");
+        OSReport("MetroTRK : Defaulting to GDEV Hardware\n");
+    }
+
+    return result;
+}
+#pragma dont_inline reset
 
 void TRKEXICallBack(s16 interrupt, OSContext* context) {
     OSEnableScheduler();

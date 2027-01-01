@@ -121,3 +121,55 @@ static inline u8 UnkActor_updateUnk268(UnkActor* self) {
     }
     return FALSE;
 }
+
+void fn_800FC984(UnkActor* self) {
+    UnkStruct_801F1184* soundObject;
+
+    if (UnkActor_startDeath(self)) {
+        return;
+    }
+    if (self->mHitTimer != 0) {
+        self->mHitTimer--;
+    }
+    if (self->mAnimFrame == 3 || self->mAnimFrame == 6) {
+        self->unk_0x0B0 = 0x10;
+    } else {
+        self->unk_0x0B0 = 4;
+    }
+    fn_800FA1A4(self);
+    if (UnkActor_updateUnk268(self) == TRUE) {
+        fn_801F3D94(self, 1);
+        return;
+    }
+
+    self->unk_0x2B0 = 0x40;
+    self->unk_0x2AE += self->unk_0x2B0;
+    self->unk_0x2A8 = lbl_8053BFCC;
+    soundObject = fn_801F1184(self);
+    soundObject->unk_0x48 = lbl_8053BFAC;
+    fn_801F0E34(self, 0x4002F, 0);
+    self->unk_0x234--;
+    if (self->unk_0x234 <= 0) {
+        if ((self->mFlags & 8) && self->unk_0x2AC <= 12) {
+            self->mState = 4;
+            self->unk_0x234 = 0;
+            self->unk_0x284[0] = lbl_8053C094 + (s32)(lbl_8053C078 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            self->unk_0x284[1] = lbl_8053C094 + (s32)(lbl_8053C078 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            self->unk_0x2B2 = 0x3000;
+            self->unk_0x2B4 = 0x5000;
+        } else {
+            self->mState = 3;
+            self->unk_0x234 = 600;
+        }
+    }
+
+    self->unk_0x23C.x = self->unk_0x248.x;
+    self->unk_0x23C.y = self->unk_0x248.y;
+    self->unk_0x23C.z = self->unk_0x248.z;
+    self->unk_0x260 += 0x200;
+    self->mPos.z = self->unk_0x25C + 5.0f * JMASSin(self->unk_0x260);
+    self->mAngle += 0xB0;
+    self->mPos.x = self->unk_0x23C.x + 100.0f * JMASSin(self->mAngle);
+    self->mPos.y = self->unk_0x23C.y + 50.0f * JMASCos(self->mAngle) - 50.0f;
+    fn_801F3D94(self, 1);
+}

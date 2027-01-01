@@ -2509,6 +2509,107 @@ void fn_8006C628(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+char* longlong2str_8006CA8C(s64 num, char* buff, print_format format) {
+    int precision;
+    u64 unsigned_num, base;
+    char* p;
+    int n, digits;
+    int minus = 0;
+
+    unsigned_num = num;
+    p = buff;
+    *--p = 0;
+    digits = 0;
+
+    if (!num && !format.precision && !(format.alternate_form && format.conversion_char == 'o')) {
+        return p;
+    }
+
+    switch (format.conversion_char) {
+    case 'd':
+    case 'i':
+        base = 10;
+        if (num < 0) {
+            unsigned_num = -unsigned_num;
+            minus = 1;
+        }
+        break;
+    case 'o':
+        base = 8;
+        format.sign_options = only_minus;
+        break;
+    case 'u':
+        base = 10;
+        format.sign_options = only_minus;
+        break;
+    case 'x':
+    case 'X':
+        base = 16;
+        format.sign_options = only_minus;
+        break;
+    }
+
+    do {
+        n = unsigned_num % base;
+        unsigned_num /= base;
+        if (n < 10) {
+            n += '0';
+        } else {
+            n -= 10;
+            if (format.conversion_char == 'x') {
+                n += 'a';
+            } else {
+                n += 'A';
+            }
+        }
+        *--p = n;
+        ++digits;
+    } while (unsigned_num != 0);
+
+    if (base == 8 && format.alternate_form && *p != '0') {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (format.justification_options == zero_fill) {
+        format.precision = format.field_width;
+        if (minus || format.sign_options != only_minus) {
+            --format.precision;
+        }
+        if (base == 16 && format.alternate_form) {
+            format.precision -= 2;
+        }
+    }
+
+    precision = format.precision;
+    if (buff - p + precision > CONVERSION_BUFF_SIZE - 3) {
+        return NULL;
+    }
+
+    while (digits < precision) {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (base == 16 && format.alternate_form) {
+        *--p = format.conversion_char;
+        *--p = '0';
+    }
+
+    if (minus) {
+        *--p = '-';
+    } else if (format.sign_options == sign_always) {
+        *--p = '+';
+    } else if (format.sign_options == space_holder) {
+        *--p = ' ';
+    }
+
+    return p;
+}
+#pragma pop
+
 char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
     u8 conversion_char;
     int precision;

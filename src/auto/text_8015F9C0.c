@@ -170,7 +170,7 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
                 }
                 case 1: {
                     Vec3f screenPos;
-                    f32 ratio = 1.0f - self->mTimers[i] / 30.0f;
+                    f32 ratio = 1.0f - (1.0f / 30.0f) * self->mTimers[i];
                     f32 alpha;
 
                     ratio *= ratio;

@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 

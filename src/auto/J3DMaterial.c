@@ -579,7 +579,7 @@ typedef struct J3DPEBlockFull {
 } J3DPEBlockFull; // size 0x40
 
 extern const J3DFog lbl_80463510;       /* j3dDefaultFogInfo */
-extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
+extern J3DBlendInfo lbl_8053BBD4;       /* j3dDefaultBlendInfo */
 extern const u16 lbl_8053BBE2;          /* j3dDefaultAlphaCmpID */
 extern const u16 lbl_8053BBE4;          /* j3dDefaultZModeID */
 extern u8 lbl_8049A4D0[];               /* J3DPEBlock's vtable */
@@ -930,6 +930,50 @@ J3DIndBlock* fn_800BE834(J3DIndBlock* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+void* fn_800BE87C(u32 peFlag, u32 materialMode) {
+    void* block = NULL;
+
+    if (peFlag == 0) {
+        if (materialMode & 1) {
+            J3DPEBlockNull* opa = fn_80084370(sizeof(J3DPEBlockNull));
+            if (opa != NULL) {
+                J3DPEBlock_ct(opa);
+                opa->vtbl = lbl_8049B868;
+            }
+            return opa;
+        } else if (materialMode & 2) {
+            J3DPEBlockNull* texEdge = fn_80084370(sizeof(J3DPEBlockNull));
+            if (texEdge != NULL) {
+                J3DPEBlock_ct(texEdge);
+                texEdge->vtbl = lbl_8049B7EC;
+            }
+            return texEdge;
+        } else if (materialMode & 4) {
+            J3DPEBlockNull* xlu = fn_80084370(sizeof(J3DPEBlockNull));
+            if (xlu != NULL) {
+                J3DPEBlock_ct(xlu);
+                xlu->vtbl = lbl_8049B770;
+            }
+            return xlu;
+        }
+    }
+
+    if (peFlag == 0x10000000) {
+        J3DPEBlockFull* full = fn_80084370(sizeof(J3DPEBlockFull));
+        if (full != NULL) {
+            J3DPEBlockFull_ct(full);
+        }
+        block = full;
+    } else if (peFlag == 0x20000000) {
+        J3DPEBlockFogOff* fogOff = fn_80084370(sizeof(J3DPEBlockFogOff));
+        if (fogOff != NULL) {
+            J3DPEBlockFogOff_ct(fogOff);
+        }
+        block = fogOff;
+    }
+    return block;
 }
 
 extern u8 lbl_8049A4D0[];

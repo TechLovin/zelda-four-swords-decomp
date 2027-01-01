@@ -15,11 +15,42 @@ typedef struct UnkStruct_801296FC {
     /* 0x280 */ s32 unk_0x280;
 } UnkStruct_801296FC;
 
-typedef struct UnkTables_80465000 {
-    /* 0x00 */ s32 unk_0x00[11]; /* parameter bit of each entry */
-    /* 0x2C */ s32 unk_0x2C[11]; /* flag set in unk_0x280 */
-    /* 0x58 */ s32 unk_0x58[11]; /* value added to unk_0x248 */
-    /* 0x84 */ s32 unk_0x84[4];  /* parameter bit of each unk_0x270 entry */
-} UnkTables_80465000;
+/* parameter bit of each unk_0x248 entry */
+const s32 lbl_80465000[11] = { 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+/* bit set in unk_0x280 for each entry */
+const s32 lbl_8046502C[11] = { 18, 19, 20, 21, 22, 23, 24, 25, 26, 4, 4 };
+/* value added to unk_0x248 for each entry */
+const s32 lbl_80465058[11] = { 10, 3, 4, 8, 6, 5, 7, 1, 9, 2, 11 };
+/* parameter bit of each unk_0x270 entry */
+const s32 lbl_80465084[4] = { 16, 17, 18, 19 };
 
-extern const UnkTables_80465000 lbl_80465000;
+void fn_801296FC(UnkStruct_801296FC* self) {
+    int i;
+
+    self->unk_0x234 = self->unk_0x090 & 0xF;
+    self->unk_0x280 |= 2;
+
+    /* one more than unk_0x248 holds: the last one is overwritten below */
+    for (i = 0; i < 11; i++) {
+        self->unk_0x248[i] = 10;
+    }
+    for (i = 0; i < 11; i++) {
+        if (((self->unk_0x090 >> lbl_80465000[i]) & 1) == 1) {
+            self->unk_0x280 |= 1 << lbl_8046502C[i];
+            self->unk_0x248[self->unk_0x240] = lbl_80465058[i];
+            self->unk_0x240++;
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x270[i] = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (((self->unk_0x090 >> lbl_80465084[i]) & 1) == 1) {
+            self->unk_0x270[self->unk_0x244] = i;
+            self->unk_0x244++;
+        }
+    }
+
+    self->unk_0x238 = 150;
+}

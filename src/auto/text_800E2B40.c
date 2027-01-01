@@ -2215,6 +2215,7 @@ void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode *
 void fn_8005F5A0(s32 pixFmt, s32 zFmt);                          /* GXSetPixelFmt */
 void fn_8005F674(u8 dither);                                     /* GXSetDither */
 
+#ifndef JFWDISPLAY_COPY_HELPERS
 static inline u16 getXfbHeight(const JUTVideo* video) {
     return video->mRenderMode->xfbHeight;
 }
@@ -2258,6 +2259,7 @@ static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
         fn_8005F50C(1);
     }
 }
+#endif
 
 static inline void JFWDisplay_preGX(JFWDisplay* self) {
     fn_8005DEC4();

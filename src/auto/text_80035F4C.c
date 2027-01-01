@@ -1048,15 +1048,18 @@ void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 #pragma push
 #pragma inline_depth(6)
+#pragma inline_max_total_size(20000)
 extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
-        if (track->mChannelMgrs[i]) {
-            fn_800394DC(track->mChannelMgrs[i], value);
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr) {
+            fn_800394DC(mgr, value);
         }
     }
     for (int i = 0; i < 16; i++) {
-        if (track->mChildren[i]) {
-            fn_8003814C(track->mChildren[i], value);
+        JASTrack* child = track->mChildren[i];
+        if (child) {
+            fn_8003814C(child, value);
         }
     }
 }

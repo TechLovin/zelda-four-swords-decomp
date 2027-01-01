@@ -1866,11 +1866,13 @@ typedef struct OSModuleInfo {
 #define OS_MODULE_LIST_HEAD (*(OSModuleInfo**)0x800030C8)
 
 /* search_name_part: the file name of a path, without its extension */
+#pragma cplusplus on
+extern "C" {
 static inline void search_name_part(const u8* src, u8* dst, s32 dstLength) {
     const u8* p;
     s32 i;
 
-    for (p = src; *p != '\0'; p++) {
+    for (p = src; *p != 0; p++) {
         if (*p == '\\') {
             src = p;
         }
@@ -1878,14 +1880,16 @@ static inline void search_name_part(const u8* src, u8* dst, s32 dstLength) {
     if (*src == '\\') {
         src++;
     }
-    for (i = 0; *src != '\0' && i < dstLength; i++) {
+    for (i = 0; *src != 0 && i < dstLength; i++) {
         if (*src == '.') {
             break;
         }
         *dst++ = *src++;
     }
-    *dst = '\0';
+    *dst = 0;
 }
+}
+#pragma cplusplus reset
 
 /* JUTException::searchPartialModule */
 static inline u8 searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
@@ -3017,15 +3021,15 @@ void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u
 }
 
 u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
+    u8 result;
     u32 nameOffset;
     u32 moduleId;
     u32 sectionId;
     u32 sectionOffset;
-    char namePart[36];
+    u8 namePart[36];
     const char* newLine;
-    u8 result;
 
-    if (address < 0x80000000 || 0x82FFFFFF < address) {
+    if (address < 0x80000000 || address > 0x82FFFFFF) {
         return FALSE;
     }
 
@@ -3036,7 +3040,7 @@ u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
 
     result = searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
     if (result == TRUE) {
-        search_name_part((void*)nameOffset, (void*)namePart, 32);
+        search_name_part((const u8*)nameOffset, namePart, 32);
         fn_80088684(lbl_8053A914, "%s %s:%x section:%d\n", newLine, namePart, sectionOffset, sectionId);
         beginWithNewline = FALSE;
     }
@@ -3048,8 +3052,8 @@ u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
         u8 success;
 
         if (result == TRUE) {
-            success = fn_8008C528(namePart, sectionOffset, sectionId, &outAddr, &outSize, outLine, sizeof(outLine),
-                                  TRUE, beginWithNewline);
+            success = fn_8008C528((const char*)namePart, sectionOffset, sectionId, &outAddr, &outSize, outLine,
+                                  sizeof(outLine), TRUE, beginWithNewline);
         } else {
             success = fn_8008C528(NULL, address, -1, &outAddr, &outSize, outLine, sizeof(outLine), TRUE,
                                   beginWithNewline);

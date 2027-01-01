@@ -63,16 +63,73 @@ void fn_8020EB08(UnkActor_8020EB08* self);
 }
 
 static inline u8 UnkActor_isHoldingPlayer(const UnkActor_8020EB08* self) {
+    u8 isHolding = FALSE;
+
     switch (self->mState) {
     case 5:
     case 6:
     case 7:
-        return TRUE;
+        isHolding = TRUE;
+        break;
     }
-    return FALSE;
+    return isHolding;
 }
 
 static inline void UnkActor_setPlayer(UnkActor_8020EB08* self, s32 player) {
     self->mPlayer = player;
     self->mPlayerTimer = 0;
+}
+
+void fn_8020EB08(UnkActor_8020EB08* self) {
+    s32 player;
+
+    fn_8013CB44(self->mEmitter, &self->mPos, 0, 0, 1);
+    switch (self->mState) {
+    case 1:
+    case 2:
+    case 3:
+        if (self->mPlayer >= 0) {
+            self->mPlayerTimer++;
+        }
+        player = fn_801D05F8(self, &self->mPos, 0.0f);
+        if (player != self->mPlayer) {
+            if (self->mPlayer < 0) {
+                UnkActor_setPlayer(self, player);
+            } else if (player < 0) {
+                UnkActor_setPlayer(self, -1);
+            } else if (self->mPlayerTimer >= 45) {
+                UnkActor_setPlayer(self, player);
+            }
+        }
+        break;
+    }
+    if (UnkActor_isHoldingPlayer(self)) {
+        Vec3f playerPos(*fn_8023E724(self->mPlayer));
+        Vec3f pos(playerPos);
+        f32 targetX;
+        f32 targetY;
+        f32 targetZ;
+
+        if (self->mState == 6) {
+            targetX = self->mPos.x;
+            targetY = self->mPos.y;
+            targetZ = 16.0f;
+        } else {
+            targetX = self->mPos.x;
+            targetY = self->mPos.y;
+            targetZ = 0.0f;
+        }
+        fn_801CD8E4(&pos.x, targetX, 0.2f, 0.0f);
+        fn_801CD8E4(&pos.y, targetY, 0.2f, 0.0f);
+        fn_801CD8E4(&pos.z, targetZ, 0.2f, 0.0f);
+        if (self->mState == 5) {
+            fn_80230498(self->mPlayer, &pos, fn_8023CBC0(self->mPlayer), 0xFF, -0x80, -0x80, 1);
+        } else {
+            fn_8023DFF4(self->mPlayer, pos - playerPos);
+        }
+    }
+    if ((self->mFlags & 0x4000) && fn_8022DD74(self->unk_0x2C0)) {
+        self->mFlags &= ~0x4000;
+        self->unk_0x2C0 = -1;
+    }
 }

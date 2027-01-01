@@ -4857,8 +4857,8 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
-extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
-                                     J2DMaterial* materials) {
+extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* __restrict self, struct J2DPane* parent, JSURandomInputStream* stream,
+                                     u32 flags, J2DMaterial* materials) {
     fn_80097064(self);
     *(void***)self = lbl_8049A0A8;
     self->unk_0x19C = 0;
@@ -4940,6 +4940,38 @@ extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
         fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
         self->drawFullSet(x, y, self->mBounds.getWidth(), self->mBounds.getHeight(), mtx);
     }
+}
+
+/* the GX write gather pipe */
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    s16 s16;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXColor1u32(const u32 color) {
+    GXWGFifo.u32 = color;
+}
+
+static inline void GXTexCoord2s16(const s16 s, const s16 t) {
+    GXWGFifo.s16 = s;
+    GXWGFifo.s16 = t;
+}
+
+extern "C" {
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                /* PSMTXConcat */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
+void fn_8005C24C(s32 type, s32 fmt, u16 count);                    /* GXBegin */
 }
 
 extern "C" void fn_800B1F50(J2DPictureEx* self, Mtx* mtx) {

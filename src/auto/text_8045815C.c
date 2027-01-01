@@ -165,7 +165,7 @@ extern "C" void fn_8045815C(UnkStruct_8053AF80* self, u8 arg1) {
     if (self->unk_0x84.isSoundAttached()) {
         id = self->unk_0x84->getID();
     }
-    if (id.mFull == 0x1000002 || id.mFull == 0x1000023 || id.mFull == 0x100002D || id.mFull == 0x1000001) {
+    if (id == 0x1000002 || id == 0x1000023 || id == 0x100002D || id == 0x1000001) {
         return;
     }
 

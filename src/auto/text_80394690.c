@@ -49,6 +49,8 @@ struct UnkStruct_8050DB0C {
 
 /* same object as in text_803A28A8.c */
 struct UnkActorState {
+    s32 getTimer() const { return unk_0x4C; }
+
     /* 0x00 */ u8 unk_0x00[0x4C];
     /* 0x4C */ s32 unk_0x4C; /* frames until the next character */
 };

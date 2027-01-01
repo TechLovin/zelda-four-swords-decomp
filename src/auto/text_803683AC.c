@@ -65,19 +65,8 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-/* The original file's .rodata, addressed from its start. */
-typedef struct UnkRodata_80474C38 {
-    /* 0x000 */ u8 unk_0x000[0x1B4];
-    /* 0x1B4 */ s32 unk_0x1B4[6]; /* sprites of parts in state 0 */
-    /* 0x1CC */ s32 unk_0x1CC[6]; /* first animation frames of the other parts */
-    /* 0x1E4 */ u8 unk_0x1E4[0x210 - 0x1E4];
-    /* 0x210 */ char unk_0x210[0x224 - 0x210]; /* "enemy_gc_sob.bin" */
-    /* 0x224 */ char unk_0x224[0x14];          /* "enemy_both2_sob.bin" */
-} UnkRodata_80474C38;
-
-extern const UnkRodata_80474C38 lbl_80474C38;
-
 /* the actor's constant tables (0x80474C38-0x80474E70), shared with the functions after this one */
+const char lbl_80474C38[] = "kk_black.bti";
 const s32 lbl_80474C48[8] = { 0x199, 0x1E7, 0x17F, 0x201, 0x1CD, 0x1B3, 0x21B, 0x21B };
 const s32 lbl_80474C68[9] = { 0x837, 0x838, 0x839, 0x83B, 0x83C, 0x83D, 0x83E, 0x83F, 0x849 };
 const s32 sAnimStartFrames[3] = { 0, 201, 401 };
@@ -185,11 +174,11 @@ void fn_803683AC(UnkActor_803683AC* self) {
         if (self->mPartState[i] == 0) {
             Vec3f_copy(&self->mPos, &self->mPartPos[i]);
             params.mPaletteMap.mColor.rgba.a = 255;
-            fn_801F06F0(self, lbl_80474C38.unk_0x210, lbl_80474C38.unk_0x1B4[i] + 8, lbl_80542C58, lbl_80542C58, &params, 7);
+            fn_801F06F0(self, lbl_80474E48, sIdleSprites[i] + 8, lbl_80542C58, lbl_80542C58, &params, 7);
         } else if (self->mPartState[i] != 1 && self->mPartState[i] != 4) {
             Vec3f_copy(&self->mPos, &self->mPartPos[i]);
             params.mPaletteMap.mColor.rgba.a = 255;
-            fn_801F06F0(self, lbl_80474C38.unk_0x224, self->mFrame + lbl_80474C38.unk_0x1CC[i], lbl_80542C58, lbl_80542C58, &params, -1);
+            fn_801F06F0(self, lbl_80474E5C, self->mFrame + sAnimatedSprites[i], lbl_80542C58, lbl_80542C58, &params, -1);
             // The second sprite fades out with the part's height.
             if (self->mPartPos[i].z < lbl_80542C68) {
                 params.mPaletteMap.mColor.rgba.a = 255 - (s32)self->mPartPos[i].z;
@@ -197,7 +186,7 @@ void fn_803683AC(UnkActor_803683AC* self) {
                 params.mPaletteMap.mColor.rgba.a = 0;
             }
             if (self->unk_0x138 == NULL) {
-                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474C38.unk_0x224, self->mFrame + lbl_80474C38.unk_0x1CC[i], 0);
+                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474E5C, self->mFrame + sAnimatedSprites[i], 0);
             }
         }
     }

@@ -56,7 +56,7 @@ struct Vec3f {
     void normalize() {
         f32 lengthSq = squared();
 
-        if (!(lengthSq <= lbl_8053FF28 * lbl_80539D44[0])) {
+        if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
             scale(invSqrt(lengthSq));
         }
     }

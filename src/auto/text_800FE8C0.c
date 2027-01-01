@@ -13,18 +13,6 @@ typedef struct UnkAnim {
     /* 0x14 */ u32 mFlags;
 } UnkAnim; // size: 0x18
 
-// Starts the animation from its first step when it changed.
-static inline void UnkAnim_checkChange(UnkAnim* self) {
-    s32 anim = self->mAnim;
-
-    if (anim != self->mPrevAnim) {
-        self->mPrevAnim = anim;
-        self->mTimer = 0;
-        self->mIndex = 0;
-        self->mFlags &= ~0x20;
-    }
-}
-
 void fn_800FE8C0(UnkAnim* self) {
     // First frame of each animation by direction, and how long each step lasts.
     // A duration list ends with 0xFF (start again) or 0xFE (stay on the last step).

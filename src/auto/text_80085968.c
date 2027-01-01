@@ -2164,6 +2164,73 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
     va_end(args);
 }
 
+#pragma cplusplus on
+extern "C" void fn_80088710(JUTConsole* self, const char* string) {
+    if (self->mOutput & 1) {
+        const u8* src = (const u8*)string;
+        u8* dst = getLinePtr(self, self->mCurrentLine) + self->mCurrentColumn;
+
+        while (*src != 0) {
+            if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
+                break;
+            }
+            if (*src == '\n') {
+                src++;
+                self->mCurrentColumn = self->mColumns;
+            } else if (*src == '\t') {
+                src++;
+                while (self->mCurrentColumn < self->mColumns) {
+                    *dst++ = ' ';
+                    self->mCurrentColumn++;
+                    if (self->mCurrentColumn % self->unk_0x64 == 0) {
+                        break;
+                    }
+                }
+            } else if (self->mFont != NULL && self->mFont->isLeadByte(*src)) {
+                if (self->mCurrentColumn + 1 < self->mColumns) {
+                    u8 lead = *src++;
+                    u8 trail = *src++;
+
+                    *dst++ = lead;
+                    *dst++ = trail;
+                    self->mCurrentColumn++;
+                    self->mCurrentColumn++;
+                } else {
+                    *dst++ = 0;
+                    self->mCurrentColumn++;
+                }
+            } else {
+                *dst++ = *src++;
+                self->mCurrentColumn++;
+            }
+
+            if (self->mCurrentColumn < self->mColumns) {
+                continue;
+            }
+            *dst = 0;
+            self->mCurrentLine = nextIndex(self, self->mCurrentLine);
+            self->mCurrentColumn = 0;
+            setLineAttr(self, self->mCurrentLine, 0xFF);
+            dst = getLinePtr(self, self->mCurrentLine);
+            *dst = 0;
+            if (diffIndex(self, self->mViewLine, self->mCurrentLine) == self->mHeight) {
+                self->mViewLine = nextIndex(self, self->mViewLine);
+            }
+            if (self->mCurrentLine == self->mFirstLine) {
+                self->mFirstLine = nextIndex(self, self->mFirstLine);
+            }
+            if (self->mCurrentLine == self->mViewLine) {
+                self->mViewLine = nextIndex(self, self->mViewLine);
+            }
+            if (self->unk_0x6B) {
+                break;
+            }
+        }
+        *dst = 0;
+    }
+}
+#pragma cplusplus reset
+
 /* JUTConsole::print_f_va */
 void fn_80088A10(JUTConsole* self, const char* format, va_list args) {
     char buffer[1024];
@@ -3112,6 +3179,21 @@ void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u
     }
     fn_80088684(lbl_8053A914, "SRR0:   %08XH   SRR1:%08XH\n", context->srr0, context->srr1);
     fn_80088684(lbl_8053A914, "DSISR:  %08XH   DAR: %08XH\n", dsisr, dar);
+}
+
+/* JUTException::showGPR, only left inlined in printDebugInfo (fn_8008B508) */
+static void JUTException_showGPR(JUTException* self, OSContext* context) {
+    int i;
+
+    if (lbl_8053A914 == NULL) {
+        return;
+    }
+    fn_80088710(lbl_8053A914, "-------------------------------- GPR\n");
+    for (i = 0; i < 10; i++) {
+        fn_80088684(lbl_8053A914, "R%02d:%08XH  R%02d:%08XH  R%02d:%08XH\n", i, context->gpr[i], i + 11,
+                    context->gpr[i + 11], i + 22, context->gpr[i + 22]);
+    }
+    fn_80088684(lbl_8053A914, "R%02d:%08XH  R%02d:%08XH\n", 10, context->gpr[10], 21, context->gpr[21]);
 }
 
 u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {

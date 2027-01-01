@@ -37,6 +37,11 @@ u8 fn_8023F264(s32 player);
 s32 fn_8030B570(UnkCamera* self, s32* outX, s32* outY);
 void fn_8030B97C(UnkCamera* self);
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
 static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }
@@ -61,3 +66,39 @@ static inline f32 invSqrt(f32 x) {
     return lbl_805416AC * guess * (lbl_805416B0 - x * (guess * guess));
 }
 
+void fn_8030B774(UnkCamera* self) {
+    s32 x;
+    s32 y;
+
+    if (fn_8023F264(self->mPlayer)) {
+        if (self->mLayer != fn_8023DE58(self->mPlayer)) {
+            self->mLayer = fn_8023DE58(self->mPlayer);
+            fn_8030B97C(self);
+        }
+        self->unk_0x2B4 = fn_8030B570(self, &x, &y);
+        if (self->unk_0x2B4 != self->unk_0x2B0) {
+            Vec2f delta;
+            f32 lengthSq;
+
+            delta.y = y - self->mY;
+            delta.x = x - self->mX;
+            lengthSq = lengthSquared(delta.x, delta.y);
+            if (fastSqrt(lengthSq) > lbl_805416B4) {
+                if (!(lengthSq <= lbl_805416B8 * lbl_80539D44[0])) {
+                    lengthSq = invSqrt(lengthSq);
+                    delta.x *= lengthSq;
+                    delta.y *= lengthSq;
+                }
+                self->mX += lbl_805416B4 * delta.x;
+                self->mY += lbl_805416B4 * delta.y;
+            } else {
+                self->mX = x;
+                self->mY = y;
+                self->unk_0x2B0 = self->unk_0x2B4;
+            }
+        } else {
+            self->mX = x;
+            self->mY = y;
+        }
+    }
+}

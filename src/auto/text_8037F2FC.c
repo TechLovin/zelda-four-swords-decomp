@@ -40,11 +40,12 @@ public:
     }
     void setFontSize(TFontSize size) { setFontSize(size.mSizeX, size.mSizeY); }
 
-    void setFontColor(JUTColor charColor, JUTColor gradColor) {
-        mCharColor = charColor;
-        mGradColor = gradColor;
+    void setCharColor(JUTColor color) { mCharColor = color; }
+    void setGradColor(JUTColor color) { mGradColor = color; }
+    void setFontColor(const JUTColor& color) {
+        setCharColor(color);
+        setGradColor(color);
     }
-    void setFontColor(JUTColor color) { setFontColor(color, color); }
 
     /* 0x000 */ u8 unk_0x000[0x104];
     /* 0x104 */ GXColor mCharColor;
@@ -89,4 +90,37 @@ extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 
 char* fn_8009F0D0(J2DTextBox* self); /* J2DTextBox::getStringPtr */
 f32 fn_803832BC(char* text, u32 messageId, s32 number, char* text2, char* text3);
+}
+
+extern "C" s32 fn_8037F2FC(u32 messageId, s32 scrollTime, u8 arg2, JUTColor color, f32 x, f32 y, f32 fontSizeX,
+                           f32 fontSizeY) {
+    if (lbl_8053AD78->unk_0xE4 == 0) {
+        if (lbl_8053AD78->mMessageId != messageId) {
+            lbl_8053AD78->mMessageId = messageId;
+            lbl_8053AD78->mTextWidth =
+                fn_803832BC(fn_8009F0D0(lbl_8053AD78->mTextBox), lbl_8053AD78->mMessageId, 0, 0, 0);
+        }
+
+        f32 scale = fontSizeX / lbl_805430D0;
+        f32 distance = lbl_8053AD78->mTextWidth * scale + lbl_8053A980->getFbWidth();
+        J2DTextBox::TFontSize size;
+        size.mSizeX = fontSizeX;
+        size.mSizeY = fontSizeY;
+        lbl_8053AD78->mTextBox->setFontSize(size);
+        lbl_8053AD78->mTextBox->setFontColor(color);
+
+        lbl_8053AD78->mScrollTime = scrollTime;
+        if (lbl_8053AD78->mScrollTime == 0) {
+            lbl_8053AD78->mPosX = x - lbl_8053AD78->mTextWidth * scale * lbl_805430BC;
+            lbl_8053AD78->mScrollSpeed = lbl_805430C8;
+        } else {
+            lbl_8053AD78->mPosX = lbl_8053A980->getFbWidth();
+            lbl_8053AD78->mScrollSpeed = distance / lbl_8053AD78->mScrollTime;
+        }
+        lbl_8053AD78->mPosY = y - fontSizeY * lbl_805430BC;
+        lbl_8053AD78->unk_0xE5 = arg2;
+        lbl_8053AD78->unk_0xE4 = 1;
+        return TRUE;
+    }
+    return FALSE;
 }

@@ -3155,8 +3155,8 @@ void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u
     fn_80088684(lbl_8053A914, "DSISR:  %08XH   DAR: %08XH\n", dsisr, dar);
 }
 
-/* JUTException::showGPR, only left inlined in printDebugInfo (fn_8008B508) */
-static inline void JUTException_showGPR(JUTException* self, OSContext* context) {
+/* JUTException::showGPR: no code of its own in the game, but its strings are in the pool here (so not `inline`) */
+static void JUTException_showGPR(JUTException* self, OSContext* context) {
     int i;
 
     if (lbl_8053A914 == NULL) {

@@ -74,7 +74,9 @@ static inline BOOL isFirstLine(u8 line, s32 pageLine) {
 }
 
 static inline s32 getNextIconColumn(UnkStruct_8039D0DC* self, s32 offset) {
-    return offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+    s32 column = offset;
+    column += self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+    return column;
 }
 
 /* code of the next icon's line in its page */

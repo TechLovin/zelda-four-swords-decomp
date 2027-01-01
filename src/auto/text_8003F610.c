@@ -2184,6 +2184,23 @@ static inline void TRKCopyVector(u32 offset) {
 #define DSREPLY_OsError 0x20
 #define DSREPLY_InvalidProcessID 0x21
 #define DSREPLY_InvalidThreadID 0x22
+#define DSREPLY_PacketSizeError 0x02
+#define DSREPLY_CWDSError 0x03
+#define DSREPLY_UnsupportedOptionError 0x12
+#define DSREPLY_InvalidMemoryRange 0x13
+#define DSREPLY_InvalidRegisterRange 0x14
+#define DSREPLY_CWDSException 0x15
+
+// Register groups of the read / write registers commands (names inferred)
+#define DSREG_Default 0
+#define DSREG_FP 1
+#define DSREG_Extended1 2
+#define DSREG_Extended2 3
+
+extern s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessDefault
+extern s32 fn_800647F0(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessFP
+extern s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessExtended1
+extern s32 fn_80064248(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessExtended2
 
 extern s32 fn_80063B50(void);         // TRKTargetStop
 extern s32 TRKInitializeNub(void);

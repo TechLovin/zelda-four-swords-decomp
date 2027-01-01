@@ -160,8 +160,7 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
         ring = 5;
         step = 0x2000;
     }
-    offset = count * step + ring * 0x1000;
-    angle = owner->mAngle + offset;
+    angle = owner->mAngle + (count * step + ring * 0x1000);
     radius = lbl_8049C634[ring];
     x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
     y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
@@ -169,4 +168,56 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     Vec3f_set(&pos, x, y, z);
     owner->mCount++;
     Vec3f_copy(out, &pos);
+}
+
+void fn_800F9170(UnkActor_800F953C* self) {
+    Vec3f diff;
+    Vec3f ringPos;
+    s32 id;
+
+    self->unk_0x249 = 1;
+    getRingPos(self->mOwner, &ringPos);
+
+    id = self->unk_0x0A0;
+    if (id != -1) {
+        UnkActor_800F953C* other = fn_801F666C(fn_801F856C(), id);
+
+        if (other != NULL && other->mType == 'BOME') {
+            self->mBounceAngle = 0x4000;
+            self->mTimer = 0;
+            return;
+        }
+    }
+
+    if (fn_801F3D94(self, 1) == 0) {
+        if (fn_801F305C(self)) {
+            return;
+        }
+
+        self->unk_0x0B0 = 0x80002;
+        self->mTimer++;
+
+        Vec3f_copy(&diff, &self->mOwner->mPos);
+        Vec3f_sub(&diff, &self->mPos);
+        if (fn_80047090(&diff) < lbl_8053C01C && self->mTimer > 80) {
+            self->mState = 1;
+        }
+
+        Vec3f_normalize(&diff);
+        Vec3f_scale(&diff, lbl_8053BFC8);
+        diff.z = lbl_8053BFAC;
+        if (self->mPos.z < lbl_8053BFFC || self->mTimer < 80) {
+            diff.x = diff.y = diff.z = lbl_8053BFAC;
+        }
+        self->mVelocity.x = diff.x;
+        self->mVelocity.y = diff.y;
+        self->mVelocity.z = diff.z;
+        Vec3f_add(&self->mPos, &self->mVelocity);
+
+        self->mBounceAngle += 0x480;
+        self->mPos.z = lbl_8053C020 * __fabsf(JMASSin(self->mBounceAngle));
+        if (self->mPos.z <= lbl_8053BFE8) {
+            fn_801F0E34(self, 0x50083, 0);
+        }
+    }
 }

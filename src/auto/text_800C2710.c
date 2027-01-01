@@ -2901,6 +2901,25 @@ J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 id
 u8* fn_800CBEC0(u8* base, u32 offset);
 u8* fn_800CBED8(u8* base, u32 offset);
 u8* fn_800CBEF0(u8* base, u32 offset);
+GXColorS10* fn_800B187C(const void* base, u32 offset);
+GXColor* fn_800B18F4(const void* base, u32 offset);
+u32* fn_800B190C(const void* base, u32 offset);
+struct J3DNBTScaleInfo* fn_800CBF08(const void* base, u32 offset);
+struct J3DZModeInfo* fn_800CBF20(const void* base, u32 offset);
+struct J3DBlendInfo* fn_800CBF38(const void* base, u32 offset);
+struct J3DAlphaCompInfo* fn_800CBF50(const void* base, u32 offset);
+struct J3DFog* fn_800CBF68(const void* base, u32 offset);
+struct J3DTevSwapModeTableInfo* fn_800CBF80(const void* base, u32 offset);
+void* fn_800CBF98(const void* base, u32 offset);
+struct J3DTevStageInfo* fn_800CBFB0(const void* base, u32 offset);
+struct J3DTevOrderInfo* fn_800CBFC8(const void* base, u32 offset);
+struct J3DTexMtxInfo* fn_800CBFE0(const void* base, u32 offset);
+void* fn_800CBFF8(const void* base, u32 offset);
+struct J3DTexCoordInfo* fn_800CC010(const void* base, u32 offset);
+void* fn_800CC028(const void* base, u32 offset);
+struct J3DColorChanInfo* fn_800CC040(const void* base, u32 offset);
+struct J3DIndInitData* fn_800CC058(const void* base, u32 offset);
+J3DMaterialInitData* fn_800CC070(const void* base, u32 offset);
 
 /* J3DAnmBase::J3DAnmBase */
 static inline void J3DAnmBase_ct(J3DAnmBase* self) {
@@ -5589,58 +5608,58 @@ HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 extern "C" void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block) {
-    J3DVertexData* vertexData = J3DModelData_getVertexData(self->mpModelData);
+    J3DVertexData& vertexData = *J3DModelData_getVertexData(self->mpModelData);
 
-    vertexData->mVtxAttrFmtList = (GXVtxAttrFmtList*)fn_800CE204((u8*)block, block->mVtxAttrFmtListOffset);
-    vertexData->mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
-    vertexData->mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
-    vertexData->mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);
+    vertexData.mVtxAttrFmtList = (GXVtxAttrFmtList*)fn_800CE204((u8*)block, block->mVtxAttrFmtListOffset);
+    vertexData.mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
+    vertexData.mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
+    vertexData.mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);
     for (int i = 0; i < 2; i++) {
-        vertexData->mVtxColorArray[i] = fn_800CE1EC(block, block->mVtxColorArrayOffset[i]);
+        vertexData.mVtxColorArray[i] = fn_800CE1EC(block, block->mVtxColorArrayOffset[i]);
     }
     for (int i = 0; i < 8; i++) {
-        vertexData->mVtxTexCoordArray[i] = fn_800CE1EC(block, block->mVtxTexCoordArrayOffset[i]);
+        vertexData.mVtxTexCoordArray[i] = fn_800CE1EC(block, block->mVtxTexCoordArrayOffset[i]);
     }
 
-    s32 nrmType = getFmtType(vertexData->mVtxAttrFmtList, 0xA); /* GX_VA_NRM */
-    u32 nrmSize = nrmType == 4 ? 12 : 6;                        /* GX_F32 */
+    s32 nrmType = getFmtType(vertexData.mVtxAttrFmtList, 0xA); /* GX_VA_NRM */
+    u32 nrmSize = nrmType == 4 ? 12 : 6;                       /* GX_F32 */
 
     void* nrmEnd = 0;
-    if (vertexData->mVtxNBTArray != 0) {
-        nrmEnd = vertexData->mVtxNBTArray;
-    } else if (vertexData->mVtxColorArray[0] != 0) {
-        nrmEnd = vertexData->mVtxColorArray[0];
-    } else if (vertexData->mVtxTexCoordArray[0] != 0) {
-        nrmEnd = vertexData->mVtxTexCoordArray[0];
+    if (vertexData.mVtxNBTArray != 0) {
+        nrmEnd = vertexData.mVtxNBTArray;
+    } else if (vertexData.mVtxColorArray[0] != 0) {
+        nrmEnd = vertexData.mVtxColorArray[0];
+    } else if (vertexData.mVtxTexCoordArray[0] != 0) {
+        nrmEnd = vertexData.mVtxTexCoordArray[0];
     }
 
-    if (vertexData->mVtxNrmArray == 0) {
-        vertexData->mNrmNum = 0;
+    if (vertexData.mVtxNrmArray == 0) {
+        vertexData.mNrmNum = 0;
     } else if (nrmEnd != 0) {
-        vertexData->mNrmNum = ((u32)nrmEnd - (u32)vertexData->mVtxNrmArray) / nrmSize + 1;
+        vertexData.mNrmNum = ((u32)nrmEnd - (u32)vertexData.mVtxNrmArray) / nrmSize + 1;
     } else {
-        vertexData->mNrmNum = (block->mBlockSize - block->mVtxNrmArrayOffset) / nrmSize + 1;
+        vertexData.mNrmNum = (block->mBlockSize - block->mVtxNrmArrayOffset) / nrmSize + 1;
     }
 
     void* colEnd = 0;
-    if (vertexData->mVtxColorArray[1] != 0) {
-        colEnd = vertexData->mVtxColorArray[1];
-    } else if (vertexData->mVtxTexCoordArray[0] != 0) {
-        colEnd = vertexData->mVtxTexCoordArray[0];
+    if (vertexData.mVtxColorArray[1] != 0) {
+        colEnd = vertexData.mVtxColorArray[1];
+    } else if (vertexData.mVtxTexCoordArray[0] != 0) {
+        colEnd = vertexData.mVtxTexCoordArray[0];
     }
 
-    if (vertexData->mVtxColorArray[0] == 0) {
-        vertexData->mColNum = 0;
+    if (vertexData.mVtxColorArray[0] == 0) {
+        vertexData.mColNum = 0;
     } else if (colEnd != 0) {
-        vertexData->mColNum = ((u32)colEnd - (u32)vertexData->mVtxColorArray[0]) / 4 + 1;
+        vertexData.mColNum = ((u32)colEnd - (u32)vertexData.mVtxColorArray[0]) / 4 + 1;
     } else {
-        vertexData->mColNum = (block->mBlockSize - block->mVtxColorArrayOffset[0]) / 4 + 1;
+        vertexData.mColNum = (block->mBlockSize - block->mVtxColorArrayOffset[0]) / 4 + 1;
     }
 
-    if (vertexData->mVtxTexCoordArray[0] == 0) {
-        vertexData->mTexCoordNum = 0;
+    if (vertexData.mVtxTexCoordArray[0] == 0) {
+        vertexData.mTexCoordNum = 0;
     } else {
-        vertexData->mTexCoordNum = (block->mBlockSize - block->mVtxTexCoordArrayOffset[0]) / 8 + 1;
+        vertexData.mTexCoordNum = (block->mBlockSize - block->mVtxTexCoordArrayOffset[0]) / 8 + 1;
     }
 }
 #pragma cplusplus reset

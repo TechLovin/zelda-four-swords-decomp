@@ -87,6 +87,17 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+static inline void rotate(Vec2f& v, s16 angle) {
+    f32 x = v.x;
+    v.x = x * cosShort(angle) - v.y * sinShort(angle);
+    v.y = x * sinShort(angle) + v.y * cosShort(angle);
+}
+
+static inline void scale(Vec2f& v, f32 factor) {
+    v.x *= factor;
+    v.y *= factor;
+}
+
 static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }
@@ -145,23 +156,10 @@ static inline Vec2f Vec2f_sub(const Vec2f* a, const Vec2f* b) {
     return result;
 }
 
-void fn_801C0634(UnkActor* self) {
-    Vec2f diff;
-    Vec2f pos;
-    Vec2f offset;
-    Vec2f newPos;
-    Vec2f dir;
-    Vec2f center;
-    Vec2f rotated;
-    f32 length;
-    f32 distance;
-    s16 turn;
+extern "C" void fn_801C0634(UnkActor* self) {
+    Vec2f dir = Vec2f(self->mTargetPos) -= self->mCenter;
+    f32 length = lengthSquared(dir.x, dir.y);
 
-    Vec2f_set(&diff, self->mTargetPos.x, self->mTargetPos.y);
-    Vec2f_subFrom(&diff, &self->mCenter);
-    dir.x = diff.x;
-    dir.y = diff.y;
-    length = lengthSquared(dir.x, dir.y);
     if (!(length <= lbl_8053ED6C * lbl_80539D44[0])) {
         length = invSqrt(length);
         dir.x *= length;
@@ -170,6 +168,7 @@ void fn_801C0634(UnkActor* self) {
     dir.x *= self->mRadius;
     dir.y *= self->mRadius;
 
+    Vec2f center;
     if (self->unk_0x2A8 >= 0) {
         const Vec2f* playerPos = fn_8023E724(self->unk_0x2A8);
         center.x = playerPos->x;
@@ -181,21 +180,19 @@ void fn_801C0634(UnkActor* self) {
     fn_801CD8E4(&self->mCenter.x, center.x, lbl_8053ED30, lbl_8053ED34);
     fn_801CD8E4(&self->mCenter.y, center.y, lbl_8053ED30, lbl_8053ED34);
 
-    Vec2f_set(&pos, self->mCenter.x, self->mCenter.y);
-    pos.x += dir.x;
-    pos.y += dir.y;
+    Vec2f pos = Vec2f(self->mCenter) += dir;
     fn_801CD8E4(&self->mTargetPos.x, pos.x, lbl_8053ED78, lbl_8053ED34);
     fn_801CD8E4(&self->mTargetPos.y, pos.y, lbl_8053ED78, lbl_8053ED34);
 
-    Vec2f_set(&offset, self->mTargetPos.x, self->mTargetPos.y);
-    Vec2f_subFrom(&offset, &self->mCenter);
+    Vec2f offset = Vec2f(self->mTargetPos) -= self->mCenter;
+    f32 distance;
     if (self->unk_0x2A8 >= 0) {
         distance = fastSqrt(fn_801D0DA0(self, self->unk_0x2A8, &self->mPos));
     } else {
         distance = fastSqrt(square(self->unk_0x24.x - self->mPos.x) + square(self->unk_0x24.y - self->mPos.y));
     }
 
-    turn = self->mTurnSpeed;
+    s16 turn = self->mTurnSpeed;
     if (distance > lbl_8053ED7C) {
         s16 speed = lbl_8053ED30 / distance * (turn * self->mRadius);
 
@@ -213,11 +210,10 @@ void fn_801C0634(UnkActor* self) {
         turn = -turn;
     }
 
+    Vec2f rotated;
     rotated.x = offset.x * cosShort(-turn) - offset.y * sinShort(-turn);
     rotated.y = offset.x * sinShort(-turn) + offset.y * cosShort(-turn);
-    Vec2f_set(&newPos, self->mCenter.x, self->mCenter.y);
-    newPos.x += rotated.x;
-    newPos.y += rotated.y;
+    Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;
 }

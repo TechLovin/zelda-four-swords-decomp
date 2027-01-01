@@ -50,17 +50,65 @@ static inline u8 isTouchedByAll(const UnkActor_8035A860* self) {
     return result;
 }
 
-static inline BOOL isBalanced(const UnkActor_8035A860* self) {
-    return isTouchedByAll(self) && fabsf(self->unk_0x240) < 33.0f;
+/* returns whether the push is to be cleared */
+static inline BOOL updateAngleAccel(UnkActor_8035A860* self) {
+    u8 balanced = FALSE;
+    BOOL resetPush = FALSE;
+    u8 stop;
+
+    if (isTouchedByAll(self) && fabsf(self->unk_0x240) < 33.0f) {
+        balanced = TRUE;
+    }
+    stop = balanced;
+    if (lbl_8053AAF8->unk_0x7E == 0) {
+        stop = balanced & (fn_8022CAF8(0) == 1);
+    }
+    if (0.0f != self->unk_0x240) {
+        if (stop || self->unk_0x250 > 0) {
+            if (lbl_8053AAF8->unk_0x7E == 0) {
+                if (self->unk_0x240 > 0.0f) {
+                    self->unk_0x240 = -1500.0f;
+                } else {
+                    self->unk_0x240 = 1500.0f;
+                }
+            } else {
+                if (self->unk_0x240 > 0.0f) {
+                    self->unk_0x240 = -10.0f;
+                } else {
+                    self->unk_0x240 = 10.0f;
+                }
+            }
+            resetPush = TRUE;
+        } else {
+            if (lbl_8053AAF8->unk_0x7E == 0) {
+                if (self->unk_0x240 > 0.0f) {
+                    self->unk_0x240 = 1500.0f;
+                } else {
+                    self->unk_0x240 = -1500.0f;
+                }
+            } else {
+                if (self->unk_0x240 > 0.0f) {
+                    self->unk_0x240 = 10.0f;
+                } else {
+                    self->unk_0x240 = -10.0f;
+                }
+            }
+        }
+        self->mAngleAccel = self->unk_0x240;
+    } else {
+        self->mAngleAccel = (-(0.1f * self->mAngleSpeed) - 0.01f * self->mAngle) / 15.0f;
+    }
+    return resetPush;
 }
 
 void fn_8035AA54(UnkActor_8035A860* self) {
-    u8 balanced;
+    u8 balanced = FALSE;
+    BOOL resetPush = FALSE;
     u8 stop;
-    BOOL resetPush;
 
-    resetPush = FALSE;
-    balanced = isBalanced(self);
+    if (isBalanced(self)) {
+        balanced = TRUE;
+    }
     stop = balanced;
     if (lbl_8053AAF8->unk_0x7E == 0) {
         stop = balanced & (fn_8022CAF8(0) == 1);

@@ -113,7 +113,9 @@ static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
     top = rect->top;
     right = rect->right;
     bottom = rect->bottom;
-    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
+    f32 x = pos->x;
+    f32 y = pos->y;
+    return x >= left && y >= top && x < right && y < bottom;
 }
 
 /* Is the texel at (x, y) fully opaque? Only 4-bit paletted textures (8x8 texel blocks) are supported */

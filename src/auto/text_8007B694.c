@@ -229,6 +229,8 @@ public:
     /* 0x3C */ virtual u32 getExpandedResSize(const void* resource) const;
     /* 0x40 */ virtual void* fetchResource(SDIFileEntry* fileEntry, u32* returnSize) = 0;
     /* 0x44 */ virtual void* fetchResource(void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* returnSize) = 0;
+    /* 0x48 */ virtual void setExpandSize(SDIFileEntry* fileEntry, u32 expandSize);
+    /* 0x4C */ virtual u32 getExpandSize(SDIFileEntry* fileEntry) const;
 };
 #pragma cplusplus reset
 

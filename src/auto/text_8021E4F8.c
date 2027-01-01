@@ -57,16 +57,6 @@ typedef struct UnkActor {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         /* __float_epsilon */
-extern const f32 lbl_8053FD58;     /* 0.0f */
-extern const f32 lbl_8053FD5C;     /* 1.0f */
-extern const f32 lbl_8053FDA0;     /* 18.0f */
-extern const f32 lbl_8053FDA4;     /* 32.0f */
-extern const f32 lbl_8053FDA8;     /* 0.5f */
-extern const f32 lbl_8053FDAC;     /* 3.0f */
-extern const f32 lbl_8053FDB0;     /* 0.3f */
-extern const f32 lbl_8053FDB4;     /* 4.0f */
-extern const f32 lbl_8053FDB8;     /* 0.001f */
-extern const f32 lbl_8053FDBC;     /* 1570.0f */
 
 extern "C" {
 bool fn_801CD754(Vec2f* pos, const Vec2f* target, f32 ratio, f32 minStep, f32 maxStep);

@@ -423,6 +423,27 @@ typedef struct JPAResourceFileHeader {
     /* 0x0C */ u32 mTexOffset;
 } JPAResourceFileHeader; // size 0x10
 
+/* A resource in the file: this header, then mBlockNum blocks */
+typedef struct JPAResourceHeader {
+    /* 0x0 */ u16 mUsrIdx;
+    /* 0x2 */ u16 mBlockNum;
+    /* 0x4 */ u8 mFieldNum;
+    /* 0x5 */ u8 mKeyNum;
+    /* 0x6 */ u8 mTexNum;
+    /* 0x7 */ u8 unk_0x7;
+} JPAResourceHeader; // size 0x8
+
+/* Start of every block of a resource, and of every texture */
+typedef struct JPABlockHeader {
+    /* 0x0 */ s32 mMagic;
+    /* 0x4 */ s32 mSize; // to the next block
+} JPABlockHeader; // size 0x8
+
+void fn_800F3884(JPAResourceManager* self, JPAResource* resource);      // JPAResourceManager::registRes
+void fn_800F38A4(JPAResourceManager* self, JPATexture* texture);        // JPAResourceManager::registTex
+JPATexture* fn_800F3920(JPATexture* self, const JPATextureData* data);  // JPATexture::JPATexture
+void fn_800F08EC(JPAResource* self, struct JKRHeap* heap);              // JPAResource::init
+
 JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr);
 void fn_800F3398(JPAResourceLoader* self, const JPAResourceFileHeader* data, JPAResourceManager* resMgr); // load_jpc
 
@@ -2183,27 +2204,34 @@ void fn_800E80F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
 
     if (!(ptcl->mStatus & 8)) {
         lbl_8049BF0C[work->mDirType](work, ptcl, &dir);
-        fn_800470F4(&ptcl->mAxis, &dir, &side); /* PSVECCrossProduct */
-        fn_800470F4(&dir, &side, &ptcl->mAxis);
-        scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
-        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
-        mtx[0][0] = ptcl->mAxis.x;
-        mtx[0][1] = dir.x;
-        mtx[0][2] = side.x;
-        mtx[0][3] = ptcl->mPosition.x;
-        mtx[1][0] = ptcl->mAxis.y;
-        mtx[1][1] = dir.y;
-        mtx[1][2] = side.y;
-        mtx[1][3] = ptcl->mPosition.y;
-        mtx[2][0] = ptcl->mAxis.z;
-        mtx[2][1] = dir.z;
-        mtx[2][2] = side.z;
-        mtx[2][3] = ptcl->mPosition.z;
-        lbl_8049BF34[work->mPlaneType](mtx, scaleX, scaleY);
-        fn_800468F8(work->mPosCamMtx, mtx, mtx);
-        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
-        lbl_8049BF00[work->mPrjType](work, mtx);
-        fn_8005FC54(lbl_80539E60[work->mDLType], sizeof(lbl_8049BEC0));
+        if (!(TVec3f_squared(&dir) <= 32.0f * lbl_80539D44[0])) {
+            TVec3f_normalize(&dir);
+            fn_800470F4(&ptcl->mAxis, &dir, &side); /* PSVECCrossProduct */
+            if (!(TVec3f_squared(&side) <= 32.0f * lbl_80539D44[0])) {
+                TVec3f_normalize(&side);
+                fn_800470F4(&dir, &side, &ptcl->mAxis);
+                TVec3f_normalize(&ptcl->mAxis);
+                scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+                scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+                mtx[0][0] = ptcl->mAxis.x;
+                mtx[0][1] = dir.x;
+                mtx[0][2] = side.x;
+                mtx[0][3] = ptcl->mPosition.x;
+                mtx[1][0] = ptcl->mAxis.y;
+                mtx[1][1] = dir.y;
+                mtx[1][2] = side.y;
+                mtx[1][3] = ptcl->mPosition.y;
+                mtx[2][0] = ptcl->mAxis.z;
+                mtx[2][1] = dir.z;
+                mtx[2][2] = side.z;
+                mtx[2][3] = ptcl->mPosition.z;
+                lbl_8049BF34[work->mPlaneType](mtx, scaleX, scaleY);
+                fn_800468F8(work->mPosCamMtx, mtx, mtx);
+                fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+                lbl_8049BF00[work->mPrjType](work, mtx);
+                fn_8005FC54(lbl_80539E60[work->mDLType], sizeof(lbl_8049BEC0));
+            }
+        }
     }
 }
 

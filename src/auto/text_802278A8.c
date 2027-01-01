@@ -95,7 +95,7 @@ static inline void Rect_copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline void Rect_set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+static inline void Rect_set(Rect* __restrict rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;
     rect->right = right;

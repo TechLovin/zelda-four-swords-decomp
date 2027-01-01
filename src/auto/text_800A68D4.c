@@ -1168,6 +1168,13 @@ typedef struct J2DAnmTexPattern {
     /* 0x30 */ J2DAnmTexPatternTIMGPointer* mTIMGPtrArray;
 } J2DAnmTexPattern;
 
+/* Key tables of one TEV register's four components, and the register they animate */
+typedef struct J2DAnmTevRegKeyTable {
+    /* 0x00 */ u16 mComponentTable[4][3];
+    /* 0x18 */ u8 mRegID;
+    /* 0x1A */ u16 unk_0x1A;
+} J2DAnmTevRegKeyTable; // size 0x1C
+
 typedef struct J2DAnmTevRegKey {
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u16 mCRegUpdateMaterialNum;
@@ -1177,6 +1184,8 @@ typedef struct J2DAnmTevRegKey {
     /* 0x28 */ JUTNameTab mCRegUpdateMaterialName;
     /* 0x38 */ u16* mKRegUpdateMaterialID;
     /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;
+    /* 0x4C */ J2DAnmTevRegKeyTable* mAnmCRegKeyTable;
+    /* 0x50 */ J2DAnmTevRegKeyTable* mAnmKRegKeyTable;
 } J2DAnmTevRegKey;
 
 #pragma cplusplus on

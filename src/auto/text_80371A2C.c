@@ -42,6 +42,10 @@ struct Rect {
         bottom += y;
     }
 
+    void move(const TVec3f& offset) {
+        move(offset.x, offset.y);
+    }
+
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -94,4 +98,92 @@ static inline u16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_80542DE4;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80371A2C(UnkActor* self) {
+    s32 i;
+    s32 j;
+    s32 player;
+    f32 minDistance[4];
+    Rect rect;
+
+    minDistance[0] = lbl_80542E40;
+    minDistance[1] = lbl_80542E40;
+    minDistance[2] = lbl_80542E40;
+    minDistance[3] = lbl_80542E40;
+
+    for (i = 0; i < 4; i++) {
+        if (self->mTurnTimer[i] == 0) {
+            for (j = 0; j < 4; j++) {
+                f32 distance = fn_80047204(&self->mPlayerPos[j], &self->mTargetPos[i]);
+
+                if (distance < minDistance[i]) {
+                    minDistance[i] = distance;
+
+                    u32 angle = atan2Angle(self->mPlayerPos[j].y - self->mTargetPos[i].y,
+                                           self->mPlayerPos[j].x - self->mTargetPos[i].x);
+                    s32 frame;
+                    s32 direction;
+
+                    if (angle >= 0x2000 && angle < 0x6000) {
+                        frame = 0x38E;
+                        direction = 2;
+                    } else if (angle >= 0x6000 && angle < 0xA000) {
+                        frame = 0x38B;
+                        direction = 1;
+                    } else if (angle >= 0xA000 && angle < 0xE000) {
+                        frame = 0x391;
+                        direction = 3;
+                    } else {
+                        frame = 0x388;
+                        direction = 0;
+                    }
+
+                    if (frame != self->mTargetFrame[i]) {
+                        self->mTurnTimer[i] = 30;
+                        self->mTargetFrame[i] = frame;
+                        self->mTargetDirection[i] = direction;
+                    }
+                }
+            }
+        }
+    }
+
+    if (!self->mIsTalking) {
+        if (self->unk_0x3AC == 0) {
+            s32 target = fn_80370200(self);
+
+            if (target != -1) {
+                const TVec3f& pos = self->mTargetPos[target];
+
+                rect.set(self->mRect);
+                rect.move(pos.x, pos.y);
+                fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
+
+                player = fn_8022FD8C(self->mId);
+                if (player >= 0 && fn_802300EC(player) &&
+                    fn_8038BD08(player, lbl_80474F00[target], self->mLayer, pos, 0x22)) {
+                    self->mTalkingPlayer = player;
+                    self->mIsTalking = TRUE;
+                    self->mTalkingTarget = target;
+                    fn_8023077C();
+                }
+            }
+        }
+    } else if (self->mTalkingTarget != 4 && self->mTalkingTarget >= 0) {
+        const TVec3f& pos = self->mTargetPos[self->mTalkingTarget];
+
+        rect.set(self->mRect);
+        rect.move(pos.x, pos.y);
+        fn_8022FF8C(self->mTalkingPlayer, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_80388CAC(self->mTalkingPlayer, self->mId)) {
+            self->mTalkingPlayer = -1;
+            self->mIsTalking = FALSE;
+            fn_80230534(0);
+            self->unk_0x3AC = 3;
+            self->mTalkingTarget = -1;
+        }
+    }
+}
 #pragma cplusplus reset

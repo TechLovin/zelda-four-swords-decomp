@@ -25,10 +25,8 @@ struct Vec3f {
     }
     Vec3f(const Vec3f& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
+        z = other.z;
         *(__vec2x32float__*)&x = xy;
-        z = otherZ;
     }
 
     void operator-=(const Vec3f& other) {
@@ -137,8 +135,7 @@ extern "C" void fn_80370764(UnkActor* self) {
     self->mTimer++;
     fn_803721F4(self);
 
-    Vec3f pos;
-    fn_8023E724(0);
+    Vec3f pos(Vec3f(lbl_80542DE8, lbl_80542DEC, lbl_80542DC4) - *fn_8023E724(0));
     if (fn_80047090(&pos) > lbl_80542DF0) {
         fn_8023DFF4(0, &pos);
     }
@@ -154,13 +151,14 @@ extern "C" void fn_80370764(UnkActor* self) {
         pos.set(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f, lbl_80542DC4);
         fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
         if (self->mMessage < 3) {
-            message = lbl_80474F40[self->mMessage++];
+            message = lbl_80474F40[self->mMessage];
+            self->mMessage++;
         } else if (self->mTimer < 360) {
-            message = 0x509;
             self->mMessage = 4;
+            message = 0x509;
         } else {
-            message = 0x50A;
             self->mMessage = 5;
+            message = 0x50A;
         }
         if (fn_8038BD08(0, message, self->mLayer, pos, 0x22)) {
             fn_8023077C();

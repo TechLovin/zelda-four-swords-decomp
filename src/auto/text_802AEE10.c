@@ -93,3 +93,76 @@ static inline void setTile(s32 layer, s32 index, s32 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
 
+void fn_802AEE10(Actor* self) {
+    self->mType = self->mParams & 0x7F;
+    self->unk_0x238 = (self->mParams >> 7) & 0x1F;
+    self->unk_0x240 = (self->mParams >> 12) & 0xFFF;
+    self->unk_0x23C = (self->mParams >> 24) & 3;
+    self->unk_0x248 = lbl_805408C8;
+
+    switch (self->mType) {
+        case 0:
+        case 1:
+        case 6:
+        default:
+            if (self->unk_0x23C == 1) {
+                UnkBox_set(&self->mBox, lbl_80540948, lbl_80540948, lbl_8054094C, lbl_8054094C);
+            } else {
+                UnkBox_set(&self->mBox, lbl_80540950, lbl_80540950, lbl_805408DC, lbl_805408DC);
+            }
+            break;
+        case 2:
+            UnkBox_set(&self->mBox, lbl_80540954, lbl_80540950, lbl_805408F4, lbl_805408DC);
+            break;
+        case 3:
+            UnkBox_set(&self->mBox, lbl_80540958, lbl_80540950, lbl_80540904, lbl_805408DC);
+            break;
+        case 4:
+        case 5:
+            UnkBox_set(&self->mBox, lbl_805408FC, lbl_80540900, lbl_80540904, lbl_80540908);
+            self->unk_0x248 = lbl_8054095C;
+            break;
+    }
+
+    self->unk_0x244 = 20;
+    if (lbl_8053AAF8->unk_0x7F == 1) {
+        self->unk_0x252 = 12;
+    } else {
+        self->unk_0x252 = 13;
+    }
+
+    if (self->mType >= 2) {
+        f32 x = self->mPos.x;
+        f32 y;
+        UnkBox box = *getLayerBox(self->mLayer);
+        f32 left = box.left;
+        f32 top = box.top;
+        s32 i;
+        s32 j;
+
+        for (i = 0; i < lbl_8046C8B0[self->mType]; i++) {
+            y = self->mPos.y;
+            for (j = 0; j < lbl_8046C8CC[self->mType]; j++) {
+                s32 tileX = x - left;
+                s32 tileY = y - top;
+
+                if (tileX < 0) {
+                    tileX = 0;
+                } else if (tileX >= 0x200) {
+                    tileX = 0x1FF;
+                }
+                if (tileY < 0) {
+                    tileY = 0;
+                } else if (tileY >= 0x200) {
+                    tileY = 0x1FF;
+                }
+                setTile(self->mLayer,
+                        ((tileY & 0x100) << 1) | (tileX & 0x100) | (tileY & 0xF0) | ((tileX & 0xF0) >> 4), 6);
+                y += lbl_8054090C;
+            }
+            x += lbl_8054090C;
+        }
+    }
+
+    self->unk_0x230 = 0;
+}

@@ -103,3 +103,82 @@ static inline void JPABaseEmitter_setGlobalPrmColor(JPABaseEmitter* emitter, u8 
     emitter->mGlobalPrmClr.g = g;
     emitter->mGlobalPrmClr.b = b;
 }
+
+void fn_80213470(UnkActor* self) {
+    JPABaseEmitter* emitter;
+    UnkColor color;
+
+    switch (self->mState) {
+        case 0:
+        case 1:
+        case 2:
+            break;
+        default:
+            fn_801F2B20(self, 0);
+            break;
+    }
+
+    switch (self->mState) {
+        case 0:
+            break;
+        case 1:
+            if (self->unk_0x230 & 0x4000) {
+                fn_80213774(self, 0);
+            }
+            break;
+        case 2:
+            if (self->unk_0x230 & 0x4000) {
+                fn_80213774(self, 0);
+            } else if (self->mTimer >= self->unk_0x250) {
+                fn_80213774(self, 3);
+            }
+            break;
+        case 3:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                if (self->unk_0x230 & 0x4000) {
+                    fn_80213774(self, 6);
+                } else {
+                    fn_80213774(self, 4);
+                }
+            }
+            break;
+        case 4:
+            if (self->unk_0x230 & 0x4000) {
+                fn_80213774(self, 6);
+            } else if (self->mTimer >= self->unk_0x250 && fn_801D217C(&self->mAnim)) {
+                fn_801F0E34(self, 0x50035, 0);
+                fn_80213774(self, 5);
+            }
+            break;
+        case 5:
+            if (self->unk_0x230 & 0x4000) {
+                fn_80213774(self, 6);
+            } else if (self->mTimer > 1) {
+                if (fn_800C3638(&self->mAnim.mFrameCtrl, self->mAnim.mFrameMax - 2) &&
+                    fn_801CECF4(self, 'ARSH', lbl_8053FB64, lbl_8053FB68)) {
+                    fn_801F0E34(self, 0x50031, 0);
+                }
+                if (fn_801D21F0(&self->mAnim)) {
+                    fn_80213774(self, 6);
+                }
+            }
+            break;
+        case 6:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                if (self->unk_0x230 & 0x4000) {
+                    fn_80213774(self, 0);
+                } else {
+                    fn_80213774(self, 2);
+                }
+            } else if (self->mTimer == 16) {
+                emitter = fn_8013CC50(self->mLayer, &self->mPos, 0x1DA, 0, 0, NULL, NULL, 1, lbl_8053FB48);
+                if (emitter != NULL) {
+                    JPABaseEmitter_setGlobalScale(emitter, &self->mScale);
+                    color = lbl_8053AB10->unk_0x2C->unk_0x4;
+                    JPABaseEmitter_setGlobalPrmColor(emitter, color.r, color.g, color.b);
+                }
+                fn_801F0E34(self, 0x50034, 0);
+            }
+            break;
+    }
+}

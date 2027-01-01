@@ -74,7 +74,8 @@ struct UnkActor {
     /* 0x344 */ s32 unk_0x344[4];
 };
 
-extern s32 lbl_804A2B90[4][4];
+extern "C" {
+extern s32 lbl_804A2B90[]; /* 4 per direction */
 extern f32 lbl_8053A0F8;
 extern s32 lbl_8053ABC0;
 extern u8 lbl_8053ABC4;
@@ -92,6 +93,9 @@ extern const f32 lbl_8053E5A0;
 extern const f32 lbl_8053E5A4;
 extern const f32 lbl_8053E5A8;
 extern const f32 lbl_8053E5AC;
+
+void fn_801A3068(UnkActor* self);
+}
 
 void fn_801A3068(UnkActor* self) {
 }

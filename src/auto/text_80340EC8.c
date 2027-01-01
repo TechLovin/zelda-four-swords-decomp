@@ -113,18 +113,18 @@ void fn_80340EC8(UnkActor_80340EC8* self) {
         params.unk_0x2E = 0x40;
         if (self->mState == 8) {
             f32 scaleX = self->unk_0x250;
-            f32 scaleY = lbl_805422B8 - lbl_805422BC * scaleX;
+            f32 scaleY = 3.0f - 2.0f * scaleX;
 
             Mtx_setScale(mtx, scaleX, scaleY, scaleY);
         } else {
             f32 scaleX = self->unk_0x250;
-            f32 scaleY = lbl_805422BC - scaleX;
+            f32 scaleY = 2.0f - scaleX;
 
             Mtx_setScale(mtx, scaleX, scaleY, scaleY);
         }
         params.mMtx = &mtx;
-        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, lbl_805422C4, lbl_805422C4, &params, 7);
+        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, 1.0f, 1.0f, &params, 7);
     } else if (self->mState >= 4 && self->mState <= 7) {
-        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, lbl_805422C4, lbl_805422C4, NULL, 7);
+        fn_801F06F0(self, lbl_80471EC8, self->unk_0x23C, 1.0f, 1.0f, NULL, 7);
     }
 }

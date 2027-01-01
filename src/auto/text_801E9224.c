@@ -94,13 +94,13 @@ static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f3
                 x0 = self->unk_0x2B0[segment - 1].x;
                 y0 = self->unk_0x2B0[segment - 1].y;
             }
-            x2 = self->unk_0x2B0[segment + 1].x;
-            y2 = self->unk_0x2B0[segment + 1].y;
             x1 = self->unk_0x2B0[segment].x;
             y1 = self->unk_0x2B0[segment].y;
+            x2 = self->unk_0x2B0[segment + 1].x;
+            y2 = self->unk_0x2B0[segment + 1].y;
             if (segment == self->unk_0x2AD - 2) {
-                x3 = x2;
-                y3 = y2;
+                x3 = self->unk_0x2B0[segment + 1].x;
+                y3 = self->unk_0x2B0[segment + 1].y;
             } else {
                 x3 = self->unk_0x2B0[segment + 2].x;
                 y3 = self->unk_0x2B0[segment + 2].y;

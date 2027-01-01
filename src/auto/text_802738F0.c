@@ -67,6 +67,12 @@ static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
     UnkRect_move(rect, offset.x, offset.y);
 }
 
+static inline f32 average4(f32 a, f32 b, f32 c, f32 d) {
+    f32 sum = a + b + c + d;
+
+    return sum * lbl_805402B8;
+}
+
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     UnkRect rect;
     u8 result;
@@ -118,14 +124,14 @@ u8 fn_802738F0(UnkPlayer* player, const UnkRect* area, UnkVec2f* pos, u8 checkOu
         UnkRect_toScreen(&outer, UnkScene_getRect(fn_802D6A9C(), outerLayer));
 
         if (UnkRect_intersects(&inner, area)) {
-            pos->x = (inner.x1 + inner.x2 + outer.x1 + outer.x2) * lbl_805402B8;
-            pos->y = (inner.y1 + inner.y2 + outer.y1 + outer.y2) * lbl_805402B8;
+            pos->x = lbl_805402B8 * (inner.x1 + inner.x2 + outer.x1 + outer.x2);
+            pos->y = lbl_805402B8 * (inner.y1 + inner.y2 + outer.y1 + outer.y2);
             return TRUE;
         }
         if (checkOuter && UnkRect_intersects(&outer, area)) {
             if (useAverage) {
-                pos->x = (inner.x1 + inner.x2 + outer.x1 + outer.x2) * lbl_805402B8;
-                pos->y = (inner.y1 + inner.y2 + outer.y1 + outer.y2) * lbl_805402B8;
+                pos->x = lbl_805402B8 * (inner.x1 + inner.x2 + outer.x1 + outer.x2);
+                pos->y = lbl_805402B8 * (inner.y1 + inner.y2 + outer.y1 + outer.y2);
                 return TRUE;
             }
             pos->x = lbl_8054029C * (outer.x1 - outer.x2) + outer.x2;

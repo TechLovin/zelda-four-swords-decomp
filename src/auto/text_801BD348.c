@@ -107,3 +107,93 @@ static inline f32 getSin(s16 angle) {
 static inline f32 getCos(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
+
+/* spawns the parts in a row that starts at the actor, along its angle */
+static inline void UnkActor_spawnParts(UnkActor_801BD348* self) {
+    Vec3f pos;
+    f32 stepY;
+    f32 stepX;
+    s32 params;
+    s32 i;
+
+    Vec3f_copy(&pos, &self->mPos);
+    stepX = getSin(self->mAngle) * lbl_8053EC70;
+    stepY = getCos(self->mAngle) * lbl_8053EC70;
+    pos.x += self->mFirstPart * stepX;
+    pos.y += self->mFirstPart * stepY;
+
+    for (i = 0; i < self->mPartCount; i++) {
+        params = self->unk_0x2EC == 0;
+        self->mPartIds[i] = fn_801F9484(fn_801F856C(), 'FBOB', self->mLayer, &pos, params, -1, -1);
+        fn_801BD8C0(fn_801F666C(fn_801F856C(), self->mPartIds[i]), &pos, self->mPartAngle);
+        pos.x += stepX;
+        pos.y += stepY;
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_801BD348(UnkActor_801BD348* self) {
+    Vec3f pos;
+    u32 isClockwise;
+    s32 speed;
+    s32 direction;
+    s32 params;
+    s32 i;
+
+    fn_801D0ED0(self);
+    if (!((self->mParams >> 17) & 1)) {
+        fn_801D0E58(self);
+    }
+
+    self->unk_0x2EC = (self->mParams >> 31) ^ 1;
+    self->mSwitch = (self->mParams >> 26) & 0x1F;
+    speed = clamp((self->mParams >> 24) & 3, 0, 2);
+    self->mFirstPart = ((self->mParams >> 20) & 0xF) + 1;
+    isClockwise = (self->mParams >> 16) & 1;
+    direction = clamp((self->mParams >> 8) & 0xFF, 0, 3);
+    self->mPartCount = clamp(self->mParams & 0xFF, 1, 16);
+    self->mAngle = fn_801F6874(direction);
+
+    switch (speed) {
+        case 0:
+            self->mAngleSpeed = 0x80;
+            break;
+        case 1:
+            self->mAngleSpeed = 0x100;
+            break;
+        default:
+            self->mAngleSpeed = 0x40;
+            break;
+    }
+    if (isClockwise == 0) {
+        self->mAngleSpeed = -self->mAngleSpeed;
+    }
+
+    Rect_set(&self->unk_0x60, lbl_8053EC80, lbl_8053EC80, lbl_8053EC84, lbl_8053EC84);
+    Rect_copy(&self->unk_0x70, &self->unk_0x60);
+    Rect_set(&self->unk_0x80, lbl_8053EC80, lbl_8053EC80, lbl_8053EC84, lbl_8053EC84);
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+
+    if (applySwitch(self->mAngleSpeed, self->mSwitch) < 0) {
+        self->mPartAngle = self->mAngle - 0x4000;
+    } else {
+        self->mPartAngle = self->mAngle + 0x4000;
+    }
+
+    const SinCosEntry& entry = lbl_8052EBC0[(u16)self->mAngle >> 5];
+    Vec3f_copy(&pos, &self->mPos);
+    const f32 stepX = entry.sin * lbl_8053EC70;
+    const f32 stepY = entry.cos * lbl_8053EC70;
+    pos.x += self->mFirstPart * stepX;
+    pos.y += self->mFirstPart * stepY;
+
+    for (i = 0; i < self->mPartCount; i++) {
+        params = self->unk_0x2EC == 0;
+        self->mPartIds[i] = fn_801F9484(fn_801F856C(), 'FBOB', self->mLayer, &pos, params, -1, -1);
+        fn_801BD8C0(fn_801F666C(fn_801F856C(), self->mPartIds[i]), &pos, self->mPartAngle);
+        pos.x += stepX;
+        pos.y += stepY;
+    }
+}
+#pragma cplusplus reset

@@ -79,3 +79,54 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053DCA8;
 }
+
+void fn_8017BBFC(UnkStruct_8017BBFC* self) {
+    self->unk_0x60 = lbl_8053DD00;
+    self->unk_0x64 = lbl_8053DD00;
+    self->unk_0x68 = lbl_8053DD04;
+    self->unk_0x6C = lbl_8053DD04;
+    self->unk_0x80 = lbl_8053DD00;
+    self->unk_0x84 = lbl_8053DD00;
+    self->unk_0x88 = lbl_8053DD04;
+    self->unk_0x8C = lbl_8053DD04;
+    self->unk_0x258 = self->unk_0x90 & 1;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = lbl_8053DD04 * (u8)(self->unk_0x90 >> 8);
+    self->unk_0x264 = self->unk_0x268 = self->unk_0x26C = lbl_8053DCA0;
+    self->unk_0x3C = self->unk_0x40 = self->unk_0x44 = lbl_8053DCA0;
+    self->unk_0x270 = self->unk_0x0C;
+    self->unk_0x274 = self->unk_0x10;
+    self->unk_0x278 = self->unk_0x14;
+    self->unk_0x98 = lbl_8053DD08 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    if (self->unk_0x258 == 1) {
+        self->unk_0x254 = lbl_8053DD08 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x114 = 4;
+        self->unk_0x60 = lbl_8053DD0C;
+        self->unk_0x64 = lbl_8053DD0C;
+        self->unk_0x68 = lbl_8053DCC8;
+        self->unk_0x6C = lbl_8053DCC8;
+        self->unk_0x80 = lbl_8053DD0C;
+        self->unk_0x84 = lbl_8053DD10;
+        self->unk_0x88 = lbl_8053DCC8;
+        self->unk_0x8C = lbl_8053DD14;
+    }
+    self->unk_0x230 = 0;
+    if ((u8)(self->unk_0x90 >> 4) != 0) {
+        if (self->unk_0x260 == lbl_8053DCA0) {
+            self->unk_0x260 = lbl_8053DCC8;
+        }
+        self->unk_0x98 = (self->unk_0x90 >> 4) & 0xF;
+        self->unk_0x98--;
+        self->unk_0x98 &= 3;
+        self->unk_0x230 = 4;
+    }
+}

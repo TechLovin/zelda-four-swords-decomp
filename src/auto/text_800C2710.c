@@ -2159,7 +2159,7 @@ typedef struct J3DMaterial {
     /* 0x34 */ J3DPEBlock* mPEBlock;
     /* 0x38 */ struct J3DMaterial* mpOrigMaterial;
     /* 0x3C */ struct J3DMaterialAnmVirtual* mMaterialAnm; /* J3DMaterialAnm */
-    /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
+    /* 0x40 */ J3DCurrentMtx mCurrentMtx;
     /* 0x48 */ void* mSharedDLObj;
 } J3DMaterial; /* size = 0x4C */
 

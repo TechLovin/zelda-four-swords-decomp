@@ -216,13 +216,16 @@ s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize) {
     return TRUE;
 }
 
-#pragma cplusplus on
 /* JASHeap::JASHeap */
-extern "C" JASHeap* fn_80028374(JASHeap* self, void* disposer) {
-    self->__ct(disposer);
+JASHeap* fn_80028374(JASHeap* self, void* disposer) {
+    JSUTree_ct(&self->mTree, self);
+    self->mDisposer = disposer;
+    self->mBase = NULL;
+    self->mSize = 0;
+    self->unk_0x40 = 0;
+    fn_80043530(self->mMutex);
     return self;
 }
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate);

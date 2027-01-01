@@ -44,11 +44,7 @@ struct UnkActor {
     /* 0x230 */ s32 unk_0x230;
 };
 
-struct UnkActorManager {
-    /* 0x0000 */ u8 unk_0x0000[0x8];
-    /* 0x0008 */ UnkActor* mActors[0x400];
-    /* 0x1008 */ s32 mCount;
-};
+struct UnkActorManager;
 
 extern "C" {
 UnkScene* fn_802D6A9C(void);
@@ -60,29 +56,32 @@ void fn_802048F4(SlotTable* self);
 void fn_801F7CAC(UnkActorManager* self);
 }
 
-static inline bool isPlayerActor(s32 id) {
-    return id == fn_802D6A9C()->unk_0x131A8[0] || id == fn_802D6A9C()->unk_0x131A8[1] ||
-           id == fn_802D6A9C()->unk_0x131A8[2] || id == fn_802D6A9C()->unk_0x131A8[3];
-}
+struct UnkActorManager {
+    void updatePlayerActorIds() {
+        s32 i;
+        s32 id;
 
-static inline void updatePlayerActorIds() {
-    for (s32 i = 0; i < 4; i++) {
-        fn_802D39B8(fn_802D6A9C(), i, -1);
-        if (fn_8023EBB8(i)) {
-            s32 id = fn_8023EF50(i);
-
-            fn_802D39B8(fn_802D6A9C(), i, id);
+        for (i = 0; i < 4; i++) {
+            fn_802D39B8(fn_802D6A9C(), i, -1);
+            if (fn_8023EBB8(i)) {
+                id = fn_8023EF50(i);
+                fn_802D39B8(fn_802D6A9C(), i, id);
+            }
         }
     }
-}
+
+    /* 0x0000 */ u8 unk_0x0000[0x8];
+    /* 0x0008 */ UnkActor* mActors[0x400];
+    /* 0x1008 */ s32 mCount;
+};
 
 /* deactivates the actors of layer 0 that are off screen, but the players' ones and a few types */
-static inline void UnkActorManager_deactivateOffScreenActors(UnkActorManager* self) {
+void fn_801F7CAC(UnkActorManager* self) {
     UnkScene* scene = fn_802D6A9C();
     s32 i;
     s32 count;
 
-    updatePlayerActorIds();
+    self->updatePlayerActorIds();
 
     count = self->mCount;
     for (i = 0; i < count; i++) {
@@ -105,9 +104,5 @@ static inline void UnkActorManager_deactivateOffScreenActors(UnkActorManager* se
             }
         }
     }
-}
-
-void fn_801F7CAC(UnkActorManager* self) {
-    UnkActorManager_deactivateOffScreenActors(self);
     fn_802048F4(fn_80204638());
 }

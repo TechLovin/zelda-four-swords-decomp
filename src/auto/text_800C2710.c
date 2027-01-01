@@ -2852,14 +2852,19 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags) {
+    J3DMatPacket* matPacket;
+    u16 i;
+    J3DMaterial* material;
+    u16 materialNum;
+
     if (modelData->mMaterialTable.mMaterialNum != 0) {
         self->mMatPacket = J3DMatPacket_newArray(modelData->mMaterialTable.mMaterialNum);
     }
 
-    u16 materialNum = modelData->getMaterialNum();
-    for (u16 i = 0; i < materialNum; i++) {
-        J3DMaterial* material = modelData->getMaterialNodePointer(i);
-        J3DMatPacket* matPacket = self->getMatPacket(i);
+    materialNum = modelData->getMaterialNum();
+    for (i = 0; i < materialNum; i++) {
+        material = modelData->getMaterialNodePointer(i);
+        matPacket = self->getMatPacket(i);
         J3DShapePacket* shapePacket = self->getShapePacket(material->getShape()->getIndex());
 
         matPacket->setMaterial(material);
@@ -8011,6 +8016,26 @@ void fn_800D25B0(u32 indStageNum, s32 texCoord0, s32 texMap0, s32 texCoord1, s32
                  s32 texCoord3, s32 texMap3);
 
 /* J3DIndBlockFull::diff */
+void fn_800DA080(J3DIndBlockFull* self) {
+    u8 stageNum = self->mIndTexStageNum;
+    u32 i;
+
+    for (i = 0; i < stageNum; i++) {
+        fn_800D21E8(i + 1, self->mIndTexMtx[i].mOffsetMtx, self->mIndTexMtx[i].mScaleExp);
+    }
+    for (i = 0; i < stageNum; i += 2) {
+        fn_800D24C0(i, self->mIndTexCoordScale[i].mScaleS, self->mIndTexCoordScale[i].mScaleT,
+                    self->mIndTexCoordScale[i + 1].mScaleS, self->mIndTexCoordScale[i + 1].mScaleT);
+    }
+    loadTexCoordScale(self->mIndTexOrder[0].mCoord, &lbl_80536E3C[self->mIndTexOrder[0].mMap & 7]);
+    loadTexCoordScale(self->mIndTexOrder[1].mCoord, &lbl_80536E3C[self->mIndTexOrder[1].mMap & 7]);
+    loadTexCoordScale(self->mIndTexOrder[2].mCoord, &lbl_80536E3C[self->mIndTexOrder[2].mMap & 7]);
+    loadTexCoordScale(self->mIndTexOrder[3].mCoord, &lbl_80536E3C[self->mIndTexOrder[3].mMap & 7]);
+    fn_800D25B0(stageNum, self->mIndTexOrder[0].mCoord, self->mIndTexOrder[0].mMap, self->mIndTexOrder[1].mCoord,
+                self->mIndTexOrder[1].mMap, self->mIndTexOrder[2].mCoord, self->mIndTexOrder[2].mMap,
+                self->mIndTexOrder[3].mCoord, self->mIndTexOrder[3].mMap);
+}
+
 void fn_800DA280(J3DIndBlockFull* self, u32 flags) {
     if (flags & 0x08000000) {
         u8 stageNum = self->mIndTexStageNum;

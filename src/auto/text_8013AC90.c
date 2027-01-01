@@ -92,9 +92,9 @@ static inline f32 getDepthOffset(const Vec3f* pos, s32 layer, s32 priority) {
 void fn_8013AC90(const Vec3f* pos, const GXColor* color, s32 layer, s32 priority, const Mtx baseMtx, f32 scale) {
     Mtx mtx;
     Mtx tmp;
-    f32 x;
-    f32 y;
     f32 z;
+    f32 y;
+    f32 x;
 
     mtx[0][0] = scale;
     mtx[0][1] = lbl_8053CDDC;

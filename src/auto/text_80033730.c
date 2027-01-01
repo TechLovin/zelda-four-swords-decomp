@@ -258,10 +258,7 @@ void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value) {
 }
 
 s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
-    JASTrack* child;
     u32 value;
-    u16 mask;
-    u32 i;
 
     if (index < 0x40) {
         return fn_800331CC(track->mRegisters, index);
@@ -287,16 +284,20 @@ s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
     case 0x4F:
         value = track->mPort.mValues[index - 0x40];
         break;
-    case 0x60:
-        mask = 1;
+    case 0x60: {
+        JASTrack* child;
+        u16 mask = 1;
+        int i;
+
         for (i = 0; i < 16; i++) {
-            child = track->mChildren[i];
+            child = JASTrack_getChild(track, i);
             if (child != NULL && child->unk_0x240 == 1) {
                 value |= mask;
             }
             mask <<= 1;
         }
         break;
+    }
     case 0x61:
         value = JASTrack_getLoopCount(track);
         break;

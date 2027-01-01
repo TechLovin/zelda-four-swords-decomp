@@ -128,7 +128,7 @@ void fn_801C2150(UnkActor* self) {
         lbl_8053AC1C = 1;
     }
     self->mTimg = fn_804032E8('TIMG', lbl_8053AC18);
-    if (self->unk_0xB0) {
+    if (self->unkVirtual_0x34()) {
         self->unk_0x248 = 11;
     } else {
         self->unk_0x2B0 = fn_8013CC50(self->mLayer, &self->mPos, 0x4F, 0, 0, NULL, NULL, 1, lbl_8053EDC0);

@@ -79,8 +79,11 @@ UnkScene* fn_802D6A9C(void);
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline u8 UnkPlayer_isUnk0xD64Set(const UnkPlayer* player) {
@@ -109,7 +112,9 @@ extern "C" u8 fn_8025EB18(UnkPlayer* self) {
         f32 x = to.left;
         f32 y = to.top;
         const UnkBox& from = getLayerBox(self->mLayer);
-        pos.addXY(x - from.left, y - from.top);
+        y -= from.top;
+        x -= from.left;
+        pos.addXY(x, y);
 
         u16 type = fn_8022461C(&pos, fn_8023DE58(self->unk_0xD70));
         if ((fn_802265DC(&pos, fn_8023DE58(self->unk_0xD70), 1) && type != 0xE && type != 0x39 && type != 0xD) ||

@@ -106,3 +106,40 @@ static inline void releaseEmitter(JPABaseEmitter*& emitter) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80295EE8(UnkActor* self) {
+    if (self->mMoveTimer <= 0) {
+        self->unkVirtual_0x24();
+        return;
+    }
+
+    if (self->mMoveDuration - self->mMoveTimer < 60) {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                if (self->mEmitters[i][j] != 0) {
+                    Vec3f pos(self->mPos);
+
+                    pos.x += (50.0f * i - 25.0f) * self->mScale.x;
+                    pos.y += (50.0f * j - 25.0f) * self->mScale.x;
+                    fn_8013CB44(self->mEmitters[i][j], &pos, 0, -1, 1);
+                }
+            }
+        }
+    } else {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                releaseEmitter(self->mEmitters[i][j]);
+            }
+        }
+        self->mVelocity.set(0.0f, 0.0f, 0.0f);
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8023DE58(i) == self->getParamsLayer() && !fn_80235274(i)) {
+            fn_80238548(i, 0, fn_8023E724(i), 0xC);
+        }
+    }
+    self->mMoveTimer--;
+}
+#pragma cplusplus reset

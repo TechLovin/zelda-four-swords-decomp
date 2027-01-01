@@ -218,17 +218,16 @@ void fn_802C52DC(UnkKeyActor* self) {
         case 6: {
             Vec2f key;
             Vec2f pos;
-            u32 params;
+            u32 baseParams;
             u32 id;
 
             self->unk_0x240 = 4;
             self->unk_0x2B1 = 1;
-            params = getBaseParams(self);
+            baseParams = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, 0, self->mLayer);
             if (!fn_802DCD0C(fn_802D6A9C())) {
-                s32 roomRow = fn_802D6A9C()->unk_0x18;
-                s32 roomColumn = fn_802D6A9C()->unk_0x14;
-
-                params |= ((roomColumn & 0xFF) << 16) | ((roomRow & 0xFF) << 8);
+                row = fn_802D6A9C()->unk_0x18;
+                column = fn_802D6A9C()->unk_0x14;
+                params = baseParams | (((column & 0xFF) << 16) | ((row & 0xFF) << 8));
             } else {
                 params = self->unk_0x2AA << 8;
             }

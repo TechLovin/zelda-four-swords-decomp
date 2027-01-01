@@ -66,15 +66,6 @@ static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
     rect->bottom += y;
 }
 
-static inline u8 UnkRect_contains(const UnkRect* rect, f32 x, f32 y) {
-    u8 result = FALSE;
-
-    if (x >= rect->left && y >= rect->top && x < rect->right && y < rect->bottom) {
-        result = TRUE;
-    }
-    return result;
-}
-
 static inline u8 UnkRect_containsPos(const UnkRect* rect, const Vec3f* pos) {
     u8 result = FALSE;
 

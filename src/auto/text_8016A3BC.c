@@ -1,3 +1,132 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+/* Class, slot and member names follow JSystem (inferred) */
+class JKRHeap;
+class J3DModel;
+struct J3DMaterialAnm;
+struct J3DModelData;
+struct J3DVertexBuffer;
+struct J3DAnmTextureSRTKey;
+struct J3DAnmTevRegKey;
+struct J3DSys;
+
+class JKRArchive {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+};
+
+struct J3DMaterial {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void change();
+
+    void setMaterialAnm(J3DMaterialAnm* materialAnm) { mMaterialAnm = materialAnm; }
+
+    /* 0x04 */ u8 unk_0x04[0x38];
+    /* 0x3C */ J3DMaterialAnm* mMaterialAnm;
+};
+
+struct J3DMaterialTable {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u16 mMaterialNum;
+    /* 0x06 */ u16 unk_0x06;
+    /* 0x08 */ J3DMaterial** mMaterialNodePointer;
+};
+
+struct J3DModelData {
+    u16 getMaterialNum() const { return mMaterialTable.mMaterialNum; }
+    J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.mMaterialNodePointer[idx]; }
+
+    /* 0x00 */ u8 unk_0x00[0x58];
+    /* 0x58 */ J3DMaterialTable mMaterialTable;
+};
+
+extern "C" {
+extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
+extern void* lbl_8049A8B8[]; /* J3DModel vtable */
+extern J3DSys lbl_80536C50;  /* j3dSys */
+
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                   /* operator new */
+void fn_800BB5EC(J3DSys* self, s32 error);                                   /* J3DSys::ErrorReport */
+J3DVertexBuffer* fn_800BB6E0(J3DVertexBuffer* self);                         /* J3DVertexBuffer::J3DVertexBuffer */
+void fn_800C2710(J3DModel* self);                                            /* J3DModel::initialize */
+s32 fn_800C2794(J3DModel* self, J3DModelData* modelData, u32 flags, u32 viewNum); /* J3DModel::entryModelData */
+void fn_800C6210(J3DAnmTextureSRTKey* self, J3DModelData* modelData);        /* searchUpdateMaterialID */
+void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData);            /* searchUpdateMaterialID */
+void fn_800C73EC(J3DMaterialAnm* self);                                      /* J3DMaterialAnm::initialize */
+J3DModelData* fn_800CC094(const void* data, u32 flags);                      /* J3DModelLoaderDataBase::load */
+void* fn_800CECCC(const void* data, u32 flags);                              /* J3DAnmLoaderDataBase::load */
+s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm);           /* entryTexMtxAnimator */
+s32 fn_800DFD94(J3DMaterialTable* self, J3DAnmTevRegKey* anm);               /* entryTevRegAnimator */
+
+/* constructors and destructors of J3DMaterialAnm's members */
+void fn_800DFA80(void);
+void fn_800DFA98(void);
+void fn_800DFABC(void);
+void fn_800DFAD4(void);
+void fn_800DFAEC(void);
+void dtor_800C781C(void);
+void dtor_800C7858(void);
+void dtor_800C7894(void);
+void dtor_800C78DC(void);
+void dtor_800C7918(void);
+}
+
+inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
+
+struct J3DMaterialAnm {
+    J3DMaterialAnm() {
+        vtable = lbl_8049AA18;
+        fn_80066FFC(mMatColorAnm, (void*)fn_800DFA80, (void*)dtor_800C781C, 0x8, 2);
+        fn_80066FFC(mTexMtxAnm, (void*)fn_800DFABC, (void*)dtor_800C7858, 0x8, 8);
+        fn_80066FFC(mTexNoAnm, (void*)fn_800DFA98, (void*)dtor_800C7894, 0xC, 8);
+        fn_80066FFC(mTevColorAnm, (void*)fn_800DFAEC, (void*)dtor_800C78DC, 0x8, 4);
+        fn_80066FFC(mTevKColorAnm, (void*)fn_800DFAD4, (void*)dtor_800C7918, 0x8, 4);
+        fn_800C73EC(this);
+    }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u32 mMatColorAnm[2][2];
+    /* 0x14 */ u32 mTexMtxAnm[8][2];
+    /* 0x54 */ u32 mTexNoAnm[8][3];
+    /* 0xB4 */ u32 mTevColorAnm[4][2];
+    /* 0xD4 */ u32 mTevKColorAnm[4][2];
+}; /* size = 0xF4 */
+
+struct J3DVertexBuffer {
+    J3DVertexBuffer() { fn_800BB6E0(this); }
+
+    /* 0x00 */ u8 unk_0x00[0x38];
+};
+
+class J3DModel {
+public:
+    J3DModel(J3DModelData* modelData, u32 flags, u32 viewNum) {
+        fn_800C2710(this);
+        fn_800C2794(this, modelData, flags, viewNum);
+    }
+
+    /* 0x08 */ virtual void update();
+
+    /* 0x04 */ u8 unk_0x04[0x84];
+    /* 0x88 */ J3DVertexBuffer mVertexBuffer;
+    /* 0xC0 */ u8 unk_0xC0[0x1C];
+}; /* size = 0xDC */

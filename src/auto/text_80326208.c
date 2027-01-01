@@ -64,3 +64,53 @@ void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
 static inline s32 getType(const UnkActor* self) { return self->mParams & 0xF; }
+
+void fn_80326208(UnkActor* self) {
+    s32 mask;
+    s32 i;
+    s32 tile;
+
+    self->mVelocity.x = lbl_80541BC8;
+    self->mVelocity.y = lbl_80541BC8;
+    self->mVelocity.z = lbl_80541BC8;
+    self->mPos.z = lbl_80541BC8;
+    self->unk_0x0B0 = 0;
+    self->unk_0x060.x0 = lbl_80541BFC;
+    self->unk_0x060.y0 = lbl_80541BFC;
+    self->unk_0x060.x1 = lbl_80541C00;
+    self->unk_0x060.y1 = lbl_80541C00;
+    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_80541C04, lbl_80541BC8);
+    fn_80134DE4(lbl_8053AAF8, 1, 0);
+
+    if (lbl_8053AAF8->unk_0x7F == 0 || getType(self) == 4 || getType(self) == 3) {
+        mask = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+    } else {
+        mask = fn_801F2B7C(self, 0, -1, 1);
+    }
+
+    self->mFrame = 0;
+    self->mFrameTimer = lbl_804AB440[self->mFrame];
+    fn_801F2B20(self, 5);
+
+    if (mask > 0) {
+        for (i = 0; i < 4; i++) {
+            if ((mask >> i) & 1) {
+                fn_80236074(i, 100, 0);
+            }
+        }
+    }
+
+    fn_8013CC50(self->mLayer, &self->mPos, 0x59, 1, 1, NULL, NULL, 1, lbl_80541BF4);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x5A, 1, 1, NULL, NULL, 1, lbl_80541BF4);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x5B, 1, 1, NULL, NULL, 1, lbl_80541BF4);
+    fn_801F0E34(self, 0x30001, 0);
+
+    tile = fn_8022461C(&self->mPos, self->mLayer);
+    if (tile == 0x39 || tile == 0xD || tile == 0x3B) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F3, -1, 1, NULL, NULL, 1, lbl_80541BF4);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F4, 0, 0, NULL, NULL, 1, lbl_80541BF4);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F5, 0, 0, NULL, NULL, 1, lbl_80541BF4);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F6, 0, 0, NULL, NULL, 1, lbl_80541BF4);
+        fn_801F0E34(self, 0x30022, 0);
+    }
+}

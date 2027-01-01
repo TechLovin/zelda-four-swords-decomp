@@ -36,6 +36,7 @@ typedef struct UnkStruct_801D6E20 {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         /* __float_epsilon */
+extern const f32 lbl_8053F150;     /* 0.0f */
 
 u8 fn_801CD2F8(s32 layer);
 s32 fn_801CD930(s16* value, s32 target, s32 step);
@@ -66,3 +67,84 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
     dst->z = z;
 }
+
+#pragma cplusplus on
+extern "C" void fn_801D6E20(UnkStruct_801D6E20* __restrict self, const Vec3f* __restrict pos) {
+    f32 posX = pos->x;
+    f32 posY = -22.0f + pos->y;
+    f32 posZ = pos->z;
+
+    self->mPos.x = posX;
+    self->mPos.y = posY;
+    self->mPos.z = posZ;
+    if (fn_801CD2F8(self->mLayer)) {
+        self->mPos.y = -25.0f + pos->y;
+    }
+
+    switch (self->mState) {
+    case 0:
+        break;
+    case 1: {
+        s32 id = self->mActorIds[0];
+
+        if (id >= 0) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != 0) {
+                Vec3f_copy(&actor->mPos, &self->mPos);
+            }
+        }
+        break;
+    }
+    case 2:
+        self->mTimer++;
+        if (self->mTimer >= 45) {
+            self->mState = 3;
+        } else {
+            f32 frames = 45 - self->mTimer;
+
+            approach(&self->mScale, 1.0f, frames);
+            approach(&self->mRadius, 60.0f, frames);
+        }
+        break;
+    case 3:
+        if (self->unk_0x58) {
+            fn_801CD930(&self->mAngleSpeed, 0, 0x20);
+        } else {
+            fn_801CD930(&self->mAngleSpeed, 0x100, 0x10);
+        }
+        self->mAngle += self->mAngleSpeed;
+        break;
+    case 4:
+        break;
+    }
+
+    switch (self->mState) {
+    case 2:
+    case 3:
+        for (s32 i = 0; i < 16; i++) {
+            s32 id = self->mActorIds[i];
+
+            if (id >= 0) {
+                UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+                if (actor != 0) {
+                    Vec3f actorPos;
+                    s16 angle = self->mAngle + i * 0xFFF;
+                    f32 sin = sinS(-angle);
+                    f32 cos = cosS(-angle);
+
+                    actorPos.x = self->mPos.x + (0.0f * cos - self->mRadius * sin);
+                    actorPos.y = self->mPos.y + (0.0f * sin + self->mRadius * cos);
+                    actorPos.z = self->mPos.z;
+                    Vec3f_copy(&actor->mPos, &actorPos);
+                    if (self->mState == 2) {
+                        fn_801D7DB4(actor, self->mScale);
+                    }
+                }
+            }
+        }
+        break;
+    }
+}
+#pragma cplusplus reset

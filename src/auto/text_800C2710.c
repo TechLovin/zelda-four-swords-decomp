@@ -4663,9 +4663,9 @@ extern "C" J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* __restrict self, 
 extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* __restrict self, const J3DMaterialDLBlock* __restrict block) {
     self->mMaterialNum = block->mMaterialNum;
     self->mpMaterialInitData = 0;
-    self->mpDisplayListInit = fn_800CBEF0((u8*)block, block->mDisplayListInitOffset);
-    self->mpPatchingInfo = fn_800CBED8((u8*)block, block->mPatchingInfoOffset);
-    self->mpCurrentMtxInfo = fn_800CBEC0((u8*)block, block->mCurrentMtxInfoOffset);
+    self->mpDisplayListInit = (struct J3DDisplayListInit*)fn_800CBEF0((u8*)block, block->mDisplayListInitOffset);
+    self->mpPatchingInfo = (struct J3DPatchingInfo*)fn_800CBED8((u8*)block, block->mPatchingInfoOffset);
+    self->mpCurrentMtxInfo = (struct J3DCurrentMtxInfo*)fn_800CBEC0((u8*)block, block->mCurrentMtxInfoOffset);
     self->mpMaterialMode = fn_800A64CC(block, block->mMaterialModeOffset);
     return self;
 }

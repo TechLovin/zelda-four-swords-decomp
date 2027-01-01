@@ -125,6 +125,8 @@ static inline void JKRFree(void* ptr) {
 
 u8* fn_8007F8C8(void);                                     // firstSrcData
 s32 fn_8007F648(u8* src, u32 address);                     // decompSZS_subroutine
+u8* fn_8007F97C(u8* src);                                  // nextSrcData
+u32 fn_8007FA68(u32 address);                              // dmaBufferFlush
 
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                             // operator new
 BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); // JKRAramPiece::orderSync

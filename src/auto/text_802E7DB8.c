@@ -58,8 +58,13 @@ void* fn_801F856C(void); /* actor manager */
 void fn_802C5284(UnkKeyActor* self);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    f32 z;
+    __vec2x32float__ xy;
+
+    xy = *(const __vec2x32float__*)&src->x;
+    z = src->z;
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void UnkRect_set(UnkRect* rect, f32 x1, f32 y1, f32 x2, f32 y2) {
@@ -169,9 +174,11 @@ BOOL fn_802E7DB8(UnkActor_802E7DB8* self) {
     UnkKeyActor* key;
     UnkRect rect;
     s32 id = -1;
+    f32 x = self->mPos.x;
+    f32 y = self->mPos.y;
 
     UnkRect_set(&self->unk_0x060, lbl_80541260, lbl_80541260, lbl_80541264, lbl_80541264);
-    UnkRect_setAt(&rect, &self->unk_0x060, &self->mPos);
+    UnkRect_setMoved(&rect, &self->unk_0x060, x, y);
 
     while (TRUE) {
         if (!nextActorId('KEY0', &id)) {

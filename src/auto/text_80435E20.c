@@ -87,3 +87,59 @@ static inline void rotatePane(J2DPane* pane, f32 angle) {
     fn_80096094(pane, lbl_80543BC8 * pane->getWidth(), lbl_80543BC8 * pane->getHeight(), ROTATE_Z, angle);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80435E20(UnkStruct_80435E20* self) {
+    if (self->mMoveFrame == 0) {
+        if (--self->mShakeTimer <= 0) {
+            self->mShakeTimer = (s32)(lbl_80543BDC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 10;
+            if (self->mShakeAngle == -6) {
+                self->mShakeAngle = 6;
+            } else {
+                self->mShakeAngle = -6;
+            }
+            rotatePane(self->unk_0x0C[0]->mPane, self->mAngle[0] + self->mShakeAngle);
+            rotatePane(self->unk_0x0C[1]->mPane, self->mAngle[1] + self->mShakeAngle);
+        }
+    } else {
+        if (self->mMoveFrame == 1 || self->mMoveFrame == -1) {
+            self->mShakeAngle = 0;
+            rotatePane(self->unk_0x0C[0]->mPane, self->mAngle[0] + self->mShakeAngle);
+            rotatePane(self->unk_0x0C[1]->mPane, self->mAngle[1] + self->mShakeAngle);
+        }
+
+        s32 frame = self->mMoveFrame;
+        if (self->mMoveFrame < 0) {
+            if (self->mMoveFrame > -5) {
+                frame = -self->mMoveFrame;
+            } else {
+                frame = self->mMoveFrame + 10;
+                if (self->mMoveFrame == -10) {
+                    self->mMoveFrame = 0;
+                }
+            }
+            fn_80402E08(self->unk_0x0C[0], self->mOffsetX + lbl_80543BE4 * (f32)(frame * frame) / lbl_80543BE8,
+                        self->mOffsetY);
+            fn_80402E08(self->unk_0x0C[1], -self->mOffsetX, self->mOffsetY);
+            if (self->mMoveFrame != 0) {
+                self->mMoveFrame--;
+            }
+        } else if (self->mMoveFrame > 0) {
+            if (self->mMoveFrame < 5) {
+                frame = self->mMoveFrame;
+            } else {
+                frame = 10 - self->mMoveFrame;
+                if (self->mMoveFrame == 10) {
+                    self->mMoveFrame = 0;
+                }
+            }
+            fn_80402E08(self->unk_0x0C[0], self->mOffsetX, self->mOffsetY);
+            fn_80402E08(self->unk_0x0C[1], -self->mOffsetX + lbl_80543BEC * (f32)(frame * frame) / lbl_80543BE8,
+                        self->mOffsetY);
+            if (self->mMoveFrame != 0) {
+                self->mMoveFrame++;
+            }
+        }
+    }
+}
+#pragma cplusplus reset

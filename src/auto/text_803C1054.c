@@ -86,3 +86,48 @@ static inline void UnkStruct_803CE370_resetPaneAlphas(UnkStruct_803CE370* self) 
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803C1054(UnkStruct_803CE370* self) {
+    self->unk_0x020->mPane->mVisible = TRUE;
+
+    fn_80402E08(self->unk_0x050, lbl_80543494, lbl_80543458);
+    self->unk_0x050->unk_0x20 = 0;
+    self->unk_0x050->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur01'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur02'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur03'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur04'), self->unk_0x050->mInitAlpha);
+
+    if (self->unk_0x115 & (u8)(1 << self->unk_0x0A0)) {
+        self->unk_0x020->unk_0x20 = 0;
+        self->unk_0x020->unk_0x26 = 0;
+    } else {
+        self->unk_0x014[0]->unk_0x20 = 0;
+        self->unk_0x014[0]->unk_0x26 = 0;
+        self->unk_0x014[1]->unk_0x20 = 0;
+        self->unk_0x014[1]->unk_0x26 = 0;
+        self->unk_0x014[2]->unk_0x20 = 0;
+        self->unk_0x014[2]->unk_0x26 = 0;
+
+        fn_80402E08(self->unk_0x020, lbl_80543498, self->unk_0x038[1]->mInitPosY - self->unk_0x038[0]->mInitPosY);
+        self->unk_0x020->unk_0x20 = 0;
+        self->unk_0x020->mPane->setAlpha(0);
+        UnkStruct_803CE370_resetPaneAlphas(self);
+        self->unk_0x020->unk_0x26 = 0;
+    }
+
+    self->unk_0x034->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x034, self->mScreen->search('Paccur01'), self->unk_0x034->mInitAlpha);
+    self->unk_0x034->unk_0x26 = 0;
+
+    self->unk_0x024[0]->unk_0x22 = 0;
+    self->unk_0x024[0]->unk_0x26 = 0;
+    self->unk_0x024[1]->unk_0x22 = 0;
+    self->unk_0x024[1]->unk_0x26 = 0;
+    self->unk_0x0D8 = 0;
+    self->unk_0x0DA = 0;
+    self->mPrevState = self->mState;
+    self->mState = 22;
+}
+#pragma cplusplus reset

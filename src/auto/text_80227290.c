@@ -11,12 +11,57 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-typedef struct UnkBox {
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
-} UnkBox; // size 0x10
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
+#pragma cplusplus on
+
+struct UnkBox {
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
+
+    UnkBox(const UnkBox& other) : min(other.min), max(other.max) {}
+
+    void move(const f32& x, const f32& y) {
+        min.x += x;
+        min.y += y;
+        max.x += x;
+        max.y += y;
+    }
+
+    u8 intersects(const UnkBox& other) const {
+        f32 left;
+        f32 bottom;
+        f32 right;
+        f32 top;
+        u8 result;
+
+        left = min.x;
+        top = min.y;
+        right = max.x;
+        bottom = max.y;
+
+        if (left <= other.min.x) {
+            left = other.min.x;
+        }
+        if (top <= other.min.y) {
+            top = other.min.y;
+        }
+        if (right >= other.max.x) {
+            right = other.max.x;
+        }
+        if (bottom >= other.max.y) {
+            bottom = other.max.y;
+        }
+        result = FALSE;
+        if (right >= left && bottom >= top) {
+            result = TRUE;
+        }
+        return result;
+    }
+}; // size 0x10
 
 typedef struct UnkScene {
     /* 0x00000 */ u8 unk_0x0[0x131DF];

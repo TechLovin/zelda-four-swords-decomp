@@ -4186,18 +4186,8 @@ extern "C" bool fn_800A3A3C(J2DWindowEx* self, JUTColor black, JUTColor white) {
         u8 whiteA = white.a;
 
         for (int i = 0; i < 4; i++) {
-            J2DGXColorS10 color0;
-            color0.r = blackR;
-            color0.g = blackG;
-            color0.b = blackB;
-            color0.a = blackA;
-            self->mFrameMaterial[i]->getTevBlock()->setTevColor(0, color0);
-            J2DGXColorS10 color1;
-            color1.r = whiteR;
-            color1.g = whiteG;
-            color1.b = whiteB;
-            color1.a = whiteA;
-            self->mFrameMaterial[i]->getTevBlock()->setTevColor(1, color1);
+            self->mFrameMaterial[i]->getTevBlock()->setTevColor(0, J2DGXColorS10(blackR, blackG, blackB, blackA));
+            self->mFrameMaterial[i]->getTevBlock()->setTevColor(1, J2DGXColorS10(whiteR, whiteG, whiteB, whiteA));
         }
     }
     return true;

@@ -55,3 +55,20 @@ static inline s32 getKindIndex(s32 type) {
         return DEFEAT_KIND_NUM;
     }
 }
+
+void fn_80270360(UnkRecord_80270360* self, s32 id) {
+    UnkActor_80270360* actor;
+
+    if (self->mTotalCount < DEFEAT_COUNT_MAX) {
+        self->mTotalCount++;
+    }
+    actor = fn_801F666C(fn_801F856C(), id);
+    if (actor != NULL) {
+        s32 kind = getKindIndex(actor->mType);
+        if (kind < DEFEAT_KIND_NUM) {
+            if (self->mKindCounts[kind] < DEFEAT_COUNT_MAX) {
+                self->mKindCounts[kind]++;
+            }
+        }
+    }
+}

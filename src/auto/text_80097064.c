@@ -265,6 +265,68 @@ typedef struct J3DAnmTexPatternFullData {
     /* 0x1C */ u32 mNameTabOffset;
 } J3DAnmTexPatternFullData;
 
+typedef struct J3DAnmTevRegKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ u16 mCRegUpdateMaterialNum;
+    /* 0x12 */ u16 mKRegUpdateMaterialNum;
+    /* 0x14 */ u16 mCRegDataCountR;
+    /* 0x16 */ u16 mCRegDataCountG;
+    /* 0x18 */ u16 mCRegDataCountB;
+    /* 0x1A */ u16 mCRegDataCountA;
+    /* 0x1C */ u16 mKRegDataCountR;
+    /* 0x1E */ u16 mKRegDataCountG;
+    /* 0x20 */ u16 mKRegDataCountB;
+    /* 0x22 */ u16 mKRegDataCountA;
+    /* 0x24 */ u16* mCRegUpdateMaterialID;
+    /* 0x28 */ JUTNameTab mCRegUpdateMaterialName;
+    /* 0x38 */ u16* mKRegUpdateMaterialID;
+    /* 0x3C */ JUTNameTab mKRegUpdateMaterialName;
+    /* 0x4C */ void* mAnmCRegKeyTable;
+    /* 0x50 */ void* mAnmKRegKeyTable;
+    /* 0x54 */ s16* mAnmCRegDataR;
+    /* 0x58 */ s16* mAnmCRegDataG;
+    /* 0x5C */ s16* mAnmCRegDataB;
+    /* 0x60 */ s16* mAnmCRegDataA;
+    /* 0x64 */ s16* mAnmKRegDataR;
+    /* 0x68 */ s16* mAnmKRegDataG;
+    /* 0x6C */ s16* mAnmKRegDataB;
+    /* 0x70 */ s16* mAnmKRegDataA;
+} J3DAnmTevRegKey; // size 0x74
+
+typedef struct J3DAnmTevRegKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mCRegUpdateMaterialNum;
+    /* 0x0E */ u16 mKRegUpdateMaterialNum;
+    /* 0x10 */ u16 mCRegDataCountR;
+    /* 0x12 */ u16 mCRegDataCountG;
+    /* 0x14 */ u16 mCRegDataCountB;
+    /* 0x16 */ u16 mCRegDataCountA;
+    /* 0x18 */ u16 mKRegDataCountR;
+    /* 0x1A */ u16 mKRegDataCountG;
+    /* 0x1C */ u16 mKRegDataCountB;
+    /* 0x1E */ u16 mKRegDataCountA;
+    /* 0x20 */ u32 mCRegTableOffset;
+    /* 0x24 */ u32 mKRegTableOffset;
+    /* 0x28 */ u32 mCRegUpdateMaterialIDOffset;
+    /* 0x2C */ u32 mKRegUpdateMaterialIDOffset;
+    /* 0x30 */ u32 mCRegNameTabOffset;
+    /* 0x34 */ u32 mKRegNameTabOffset;
+    /* 0x38 */ u32 mCROffset;
+    /* 0x3C */ u32 mCGOffset;
+    /* 0x40 */ u32 mCBOffset;
+    /* 0x44 */ u32 mCAOffset;
+    /* 0x48 */ u32 mKROffset;
+    /* 0x4C */ u32 mKGOffset;
+    /* 0x50 */ u32 mKBOffset;
+    /* 0x54 */ u32 mKAOffset;
+} J3DAnmTevRegKeyData; // size 0x58
+
 typedef struct J3DTevStageInfo {
     /* 0x00 */ u8 mTevMode;
     /* 0x01 */ u8 mTevColorA;

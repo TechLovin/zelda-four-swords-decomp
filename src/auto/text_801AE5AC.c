@@ -21,3 +21,58 @@ typedef struct UnkActor {
 } UnkActor;
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+void fn_801AE5AC(UnkActor* self) {
+    if (self->unk_0x238 == 0) {
+        switch (self->unk_0x290) {
+            case 0:
+                self->unk_0x238 = 6;
+                self->unk_0x258 = self->unk_0x28C;
+                self->unk_0x258 += self->unk_0x98 * 3 + self->unk_0x24C;
+                self->unk_0x24C++;
+                if (self->unk_0x24C > 2) {
+                    self->unk_0x24C = 0;
+                    fn_801F0E34(self, 0x50029, 0);
+                }
+                break;
+            case 1:
+                self->unk_0x238 = 9;
+                self->unk_0x258 = self->unk_0x28C;
+                self->unk_0x258 += self->unk_0x98 * 3 + self->unk_0x24C;
+                if (self->unk_0x24C == 0) {
+                    fn_801F0E34(self, 0x5002A, 0);
+                }
+                self->unk_0x24C++;
+                if (self->unk_0x24C > 2) {
+                    self->unk_0x24C = 2;
+                    self->unk_0x298 = TRUE;
+                }
+                break;
+            case 2:
+                self->unk_0x238 = 9;
+                self->unk_0x258 = self->unk_0x28C;
+                self->unk_0x258 += self->unk_0x98 * 2 + self->unk_0x24C;
+                self->unk_0x24C++;
+                if (self->unk_0x24C > 1) {
+                    self->unk_0x24C = 1;
+                    self->unk_0x298 = TRUE;
+                }
+                break;
+            case 3:
+                self->unk_0x258 = self->unk_0x28C;
+                self->unk_0x258 += self->unk_0x98;
+                break;
+            case 4:
+                if (self->unk_0x24C > 2) {
+                    self->unk_0x24C = 3;
+                    self->unk_0x298 = TRUE;
+                } else {
+                    self->unk_0x258 = self->unk_0x28C;
+                    self->unk_0x258 += self->unk_0x24C;
+                    self->unk_0x238 = 10;
+                    self->unk_0x24C++;
+                }
+                break;
+        }
+    }
+}

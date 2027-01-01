@@ -514,6 +514,9 @@ s32 fn_8002A20C(void);                       // JASDriver::getFrameSamples
 void fn_80040F90(void* addr, u32 size);      // DCStoreRange
 void fn_8004F538(u32 startAddr, u32 length); // AIInitDMA
 
+void DCInvalidateRange(void* addr, u32 length);
+void fn_80027770(const s16* s1, const s16* s2, s16* dst, u32 n); // JASCalc::imixcopy
+
 typedef void (*JASSubFrameCallback)(s16* buffer, u32 count);
 
 extern JASSubFrameCallback lbl_8053A2F0; // called after each DSP frame

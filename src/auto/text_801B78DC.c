@@ -57,6 +57,10 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
+static inline bool isWithin(f32 distance, f32 range) {
+    return distance <= range;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;

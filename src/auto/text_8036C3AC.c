@@ -137,6 +137,20 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+/* the first actor with that name becomes the one in 0x2F4 */
+static inline void findTarget(Actor* self, u32 name) {
+    s32 i = 0;
+    s32 count = fn_801F856C()->getCount();
+
+    for (; i < count; i++) {
+        Actor* actor = fn_801F856C()->getActor(i);
+        if (actor != NULL && actor->mName == name) {
+            self->unk_0x2F4 = actor;
+            return;
+        }
+    }
+}
+
 static inline void createEmitters(Actor* self, const Vec3f* pos) {
     for (s32 i = 0; i < 5; i++) {
         self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_80474CE0[i], 0, lbl_80474CEC[i], NULL, NULL, 1, lbl_80542C58);

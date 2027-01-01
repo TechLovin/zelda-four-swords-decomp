@@ -581,6 +581,58 @@ u8 fn_80081F4C(JKRExpHeap* self, u8 groupId) {
     return prevGroupId;
 }
 
+s32 fn_80081FA4(JKRExpHeap* self, void* ptr, u32 size) {
+    CMemBlock* block;
+
+    fn_80043568(self->mMutex);
+    block = fn_80082DF0(ptr);
+    if (block == NULL || (u8*)ptr < self->mStart || self->mEnd < (u8*)ptr) {
+        fn_80043644(self->mMutex);
+        return -1;
+    }
+    size = (size + 3) & ~3;
+    if (size == block->mSize) {
+        fn_80043644(self->mMutex);
+        return size;
+    }
+    if (size > block->mSize) {
+        CMemBlock* foundBlock = NULL;
+        CMemBlock* freeBlock;
+
+        for (freeBlock = self->mHead; freeBlock != NULL; freeBlock = freeBlock->mNext) {
+            if (freeBlock == (CMemBlock*)((u32)(block + 1) + block->mSize)) {
+                foundBlock = freeBlock;
+                break;
+            }
+        }
+        if (foundBlock == NULL) {
+            fn_80043644(self->mMutex);
+            return -1;
+        }
+        if (size > block->mSize + sizeof(CMemBlock) + foundBlock->mSize) {
+            fn_80043644(self->mMutex);
+            return -1;
+        }
+        fn_80082414(self, foundBlock);
+        block->mSize += foundBlock->mSize + sizeof(CMemBlock);
+        if (block->mSize - size > sizeof(CMemBlock)) {
+            CMemBlock* newBlock = fn_80082CF4(block, size, block->mGroupId, block->mFlags, 0, 0);
+            if (newBlock != NULL) {
+                fn_80082448(self, newBlock);
+            }
+        }
+    } else {
+        if (block->mSize - size > sizeof(CMemBlock)) {
+            CMemBlock* newBlock = fn_80082CF4(block, size, block->mGroupId, block->mFlags, 0, 0);
+            if (newBlock != NULL) {
+                fn_80082448(self, newBlock);
+            }
+        }
+    }
+    fn_80043644(self->mMutex);
+    return block->mSize;
+}
+
 CMemBlock* fn_80082DF0(void* ptr); /* JKRExpHeap::CMemBlock::getHeapBlock */
 s32 fn_80082160(JKRExpHeap* self, void* ptr) {
     CMemBlock* block;

@@ -95,7 +95,31 @@ static inline void Rect_copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline void Rect_set(Rect* __restrict rect, f32 left, f32 top, f32 right, f32 bottom) {
+struct Vec2f {
+    void set(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+    }
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+};
+
+struct Box2f {
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
+};
+
+static inline Rect Rect_moved(f32 left, f32 top, f32 right, f32 bottom, f32 x, f32 y) {
+    Rect out;
+    out.left = left + x;
+    out.top = top + y;
+    out.right = right + x;
+    out.bottom = bottom + y;
+    return out;
+}
+
+static inline void Rect_set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;
     rect->right = right;
@@ -121,8 +145,6 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         f32 right;
         f32 top;
         f32 left;
-        f32 x;
-        f32 y;
 
         left = self->mRect.left;
         rect.left = left;
@@ -132,16 +154,9 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         rect.right = right;
         bottom = self->mRect.bottom;
         rect.bottom = bottom;
-        y = self->mPos.y;
-        x = self->mPos.x;
-        top += y;
-        left += x;
-        right += x;
-        bottom += y;
-        rect.top = top;
-        rect.left = left;
-        rect.right = right;
-        rect.bottom = bottom;
+        f32 y = self->mPos.y;
+        f32 x = self->mPos.x;
+        Rect_set(&rect, left + x, top + y, right + x, bottom + y);
 
         if (!fn_8022D75C(i) && fn_8022D534(i)) {
             self->unk_0x234[i] = 1;
@@ -205,18 +220,7 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
                 }
             }
         } else {
-            left = rect.left;
-            top = rect.top;
-            right = rect.right;
-            bottom = rect.bottom;
-            left -= lbl_8053FF78;
-            top -= lbl_8053FF78;
-            right += lbl_8053FF78;
-            bottom += lbl_8053FF78;
-            rect.left = left;
-            rect.top = top;
-            rect.right = right;
-            rect.bottom = bottom;
+            Rect_expand(&rect, lbl_8053FF78);
             if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
                 self->unk_0x234[i] = 0;
             }

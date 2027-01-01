@@ -1,4 +1,4 @@
-/* Functions from 0x8003F610 to 0x80066EA8, found by decomp-toolkit. */
+/* MetroTRK's stub for the broadband adapter (BBA) device, 0x800663F8 to 0x80066440. */
 #include "common.h"
 #include "stdarg.h"
 

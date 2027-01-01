@@ -229,6 +229,7 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     fn_80043530(self->mMutex);
     return self;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate);

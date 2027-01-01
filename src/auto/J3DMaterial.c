@@ -956,24 +956,14 @@ void* fn_800BE63C(void* self, s16 flag) {
     return self;
 }
 
-J3DIndBlock* fn_800BE684(s32 flags) {
-    J3DIndBlock* block;
-
+#pragma cplusplus on
+extern "C" J3DIndBlockBase* fn_800BE684(s32 flags) {
     if (flags != 0) {
-        J3DIndBlockFull* full = fn_80084370(sizeof(J3DIndBlockFull));
-        if (full != NULL) {
-            J3DIndBlockFull_ct(full);
-        }
-        return &full->base;
+        return new J3DIndBlockFullObj;
     }
-    block = fn_80084370(sizeof(J3DIndBlock));
-    if (block != NULL) {
-        J3DIndBlock_ct(block);
-        block->vtbl = &lbl_8049A54C;
-    }
-    return block;
+    return new J3DIndBlockNullObj;
 }
-
+#pragma cplusplus reset
 J3DIndTexCoordScale* fn_800BE76C(J3DIndTexCoordScale* self, s16 shouldDelete) {
     if (self != NULL) {
         if (shouldDelete > 0) {

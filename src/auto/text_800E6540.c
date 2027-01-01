@@ -630,12 +630,29 @@ typedef struct JPADynamicsBlockData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u32 mResUserWork;
-    /* 0x10 */ u8 unk_0x10[0x40];
+    /* 0x10 */ TVec3f mEmitterScl;
+    /* 0x1C */ TVec3f mEmitterTrs;
+    /* 0x28 */ TVec3f mEmitterDir;
+    /* 0x34 */ f32 mInitialVelOmni;
+    /* 0x38 */ f32 mInitialVelAxis;
+    /* 0x3C */ f32 mInitialVelRndm;
+    /* 0x40 */ f32 mInitialVelDir;
+    /* 0x44 */ f32 mSpread;
+    /* 0x48 */ u8 unk_0x48[0x4];
+    /* 0x4C */ f32 mRate;
     /* 0x50 */ f32 mRateRndm;
-    /* 0x54 */ u8 unk_0x54[0x1C];
+    /* 0x54 */ u8 unk_0x54[0x4];
+    /* 0x58 */ f32 mVolumeSweep;
+    /* 0x5C */ f32 mVolumeMinRad;
+    /* 0x60 */ f32 mAirResist;
+    /* 0x64 */ u8 unk_0x64[0x4];
+    /* 0x68 */ TVec3s mEmitterRot;
+    /* 0x6E */ s16 mMaxFrame;
     /* 0x70 */ s16 mStartFrame;
-    /* 0x72 */ u8 unk_0x72[0x4];
+    /* 0x72 */ s16 mLifeTime;
+    /* 0x74 */ u16 mVolumeSize;
     /* 0x76 */ u16 mDivNumber;
+    /* 0x78 */ u8 mRateStep;
 } JPADynamicsBlockData;
 
 typedef struct JPADynamicsBlock {

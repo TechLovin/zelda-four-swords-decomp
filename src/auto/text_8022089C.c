@@ -87,7 +87,109 @@ void fn_801F3604(UnkActor* self);
 s32 fn_801F681C(u16 angle); // direction (0-3) of an angle
 void fn_80221670(UnkActor* self);
 
-static inline u16 atan2Angle(f32 y, f32 x) {
+static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053FE44;
+}
+
+void fn_8022089C(UnkActor* self, s32 state) {
+    switch (state) {
+        case 3:
+            self->unk_0x60 = lbl_8053FE28;
+            self->unk_0x64 = lbl_8053FE28;
+            self->unk_0x68 = lbl_8053FE2C;
+            self->unk_0x6C = lbl_8053FE2C;
+            self->unk_0x80 = lbl_8053FE28;
+            self->unk_0x84 = lbl_8053FE28;
+            self->unk_0x88 = lbl_8053FE2C;
+            self->unk_0x8C = lbl_8053FE2C;
+            break;
+        case 4:
+            self->unk_0x230 &= ~0x4000;
+            self->unk_0x60 = lbl_8053FE20;
+            self->unk_0x64 = lbl_8053FE20;
+            self->unk_0x68 = lbl_8053FE24;
+            self->unk_0x6C = lbl_8053FE24;
+            self->unk_0x70 = self->unk_0x60;
+            self->unk_0x74 = self->unk_0x64;
+            self->unk_0x78 = self->unk_0x68;
+            self->unk_0x7C = self->unk_0x6C;
+            self->unk_0x80 = lbl_8053FE20;
+            self->unk_0x84 = lbl_8053FE20;
+            self->unk_0x88 = lbl_8053FE24;
+            self->unk_0x8C = lbl_8053FE24;
+            if (!lbl_8053AC84) {
+                lbl_8053AC80 = lbl_8053FE30 * (lbl_8053FE34 * -lbl_8053EFB8);
+                lbl_8053AC84 = 1;
+            }
+            self->mVelocity.z = lbl_8053AC80;
+            switch (self->unk_0x2B8) {
+                case 0:
+                case 1:
+                    self->mVelocity.x = lbl_8053FE38;
+                    if (self->unk_0x2B8 == 1) {
+                        self->mVelocity.x = -self->mVelocity.x;
+                    }
+                    if (self->unk_0x2BC & 1) {
+                        self->mVelocity.x = -self->mVelocity.x;
+                    }
+                    self->mVelocity.y = lbl_8053FE18;
+                    break;
+                case 2:
+                case 3:
+                    self->mVelocity.y = lbl_8053FE38;
+                    if (self->unk_0x2B8 == 3) {
+                        self->mVelocity.y = -self->mVelocity.y;
+                    }
+                    if (self->unk_0x2BC & 1) {
+                        self->mVelocity.y = -self->mVelocity.y;
+                    }
+                    self->mVelocity.x = lbl_8053FE18;
+                    break;
+            }
+            fn_801F0E34(self, 0x400C7, 0);
+            break;
+        case 5:
+            self->unk_0x60 = lbl_8053FE28;
+            self->unk_0x64 = lbl_8053FE28;
+            self->unk_0x68 = lbl_8053FE2C;
+            self->unk_0x6C = lbl_8053FE2C;
+            self->unk_0x80 = lbl_8053FE28;
+            self->unk_0x84 = lbl_8053FE28;
+            self->unk_0x88 = lbl_8053FE2C;
+            self->unk_0x8C = lbl_8053FE2C;
+            if (lbl_8053AAF8->unk_0x7E) {
+                self->unk_0x250 = 6;
+            } else {
+                self->unk_0x250 = 12;
+            }
+            break;
+        case 6:
+            fn_801F3604(self);
+            self->unk_0x60 = lbl_8053FE20;
+            self->unk_0x64 = lbl_8053FE20;
+            self->unk_0x68 = lbl_8053FE24;
+            self->unk_0x6C = lbl_8053FE24;
+            self->unk_0x70 = self->unk_0x60;
+            self->unk_0x74 = self->unk_0x64;
+            self->unk_0x78 = self->unk_0x68;
+            self->unk_0x7C = self->unk_0x6C;
+            self->unk_0x80 = lbl_8053FE20;
+            self->unk_0x84 = lbl_8053FE20;
+            self->unk_0x88 = lbl_8053FE24;
+            self->unk_0x8C = lbl_8053FE24;
+            if (!lbl_8053AC8C) {
+                lbl_8053AC88 = lbl_8053FE30 * (lbl_8053FE3C * -lbl_8053EFB8);
+                lbl_8053AC8C = 1;
+            }
+            self->mVelocity.z = lbl_8053AC88;
+            fn_80221670(self);
+            self->mVelocity.x = lbl_8053FE40 * (self->unk_0x2B0.x - self->mPos.x);
+            self->mVelocity.y = lbl_8053FE40 * (self->unk_0x2B0.y - self->mPos.y);
+            self->unk_0x98 = fn_801F681C(atan2Angle(self->mVelocity.x, self->mVelocity.y));
+            fn_801D22DC(&self->mAnim, self->unk_0x98 + 8, 0, 0);
+            break;
+    }
+    self->unk_0x24C = 0;
+    self->mState = state;
 }

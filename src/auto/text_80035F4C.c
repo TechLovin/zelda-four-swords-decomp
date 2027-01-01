@@ -776,6 +776,23 @@ void fn_80037C64(JASTrack* track, u32 index, f32 target, u32 time) {
     param->mTime = time;
 }
 
+#pragma use_lmw_stmw on
+void fn_80037C8C(JASTrack* track, u16 release) {
+    u8 i;
+    s32 j;
+
+    for (i = 0; i < TRACK_CHANNEL_MAX; i++) {
+        fn_8003744C(track, i, release);
+    }
+    for (j = 0; j < 16; j++) {
+        JASTrack* child = track->mChildren[j];
+        if (child != NULL && child->unk_0x240 == 1) {
+            fn_80037C8C(child, release);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_80037F1C(JASTrack* track, JASTrackFlag paused) {
     track->mPaused = paused;
     if (paused) {
@@ -851,6 +868,24 @@ u16 fn_800399D8(JASTrackPort* port, u32 index);
 u16 fn_80038128(JASTrack* track, u32 index) {
     return fn_800399D8(&track->mPort, index);
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800394DC(TChannelMgr* mgr, u8 value);
+extern "C" void fn_8003814C(JASTrack* track, u8 value) {
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        if (track->mChannelMgrs[i] != NULL) {
+            fn_800394DC(track->mChannelMgrs[i], value);
+        }
+    }
+    for (int i = 0; i < 16; i++) {
+        if (track->mChildren[i] != NULL) {
+            fn_8003814C(track->mChildren[i], value);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_8003814C(JASTrack* track, u8 value);
 void fn_800383D4(JASTrack* track, u8 value) {

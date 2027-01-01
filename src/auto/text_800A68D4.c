@@ -325,7 +325,11 @@ struct JUTPalette {
 
     void* operator new(u32 size) { return fn_80084370(size); }
 
-    /* 0x00 */ u8 unk_0x00[0x18];
+    u16 getNumColors() const { return mNumColors; }
+
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u16 mNumColors;
+    /* 0x16 */ u8 unk_0x16[0x2];
 }; // size 0x18
 
 typedef struct J2DMaterial {

@@ -89,67 +89,6 @@ static inline void drawListShadows(UnkList_801EA75C* list) {
     }
 }
 
-static inline void drawEntries(const UnkEntry_801EA75C* entries, s32 count) {
-    for (s32 i = 0; i < count; i++) {
-        if (entries[i].actor != NULL) {
-            fn_801E801C(entries[i].actor);
-        }
-    }
-}
-
-static inline void drawActorById(s32 id) {
-    if (id >= 0) {
-        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-        if (actor != NULL) {
-            fn_801E6DE8(actor);
-        }
-    }
-}
-
-static inline void drawActors(const s32* ids, s32 count) {
-    for (s32 i = 0; i < count; i++) {
-        drawActorById(ids[i]);
-    }
-}
-
-static inline s32 getCount(const UnkList_801EA75C* list);
-
-static inline void drawEntryShadows(const UnkList_801EA75C* list) {
-    for (s32 i = 0, count = getCount(list); i < count; i++) {
-        if (list->entries[i].actor != NULL) {
-            fn_801E8080(list->entries[i].actor);
-        }
-    }
-}
-
-static inline void drawEntries(const UnkList_801EA75C* list) {
-    for (s32 i = 0, count = getCount(list); i < count; i++) {
-        if (list->entries[i].actor != NULL) {
-            fn_801E801C(list->entries[i].actor);
-        }
-    }
-}
-
-static inline void drawActorIds(const s32* ids, s32 count) {
-    for (s32 i = 0; i < count; i++) {
-        s32 id = ids[i];
-        if (id >= 0) {
-            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-            if (actor != NULL) {
-                fn_801E6DE8(actor);
-            }
-        }
-    }
-}
-
-static inline s32 getCount(const UnkList_801EA75C* list) {
-    return list->count;
-}
-
-static inline s32 getActorIdCount(const UnkList_801EA75C* list) {
-    return list->mActorIdCount;
-}
-
 static inline void drawAllShadows(UnkStruct_804CA358* self) {
     s32 count = self->mLists[0].count;
     for (s32 i = 0; i < count; i++) {

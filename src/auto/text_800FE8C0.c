@@ -65,7 +65,12 @@ void fn_800FE8C0(UnkAnim* self) {
 
     const u8* durations;
 
-    UnkAnim_checkChange(self);
+    if (self->mAnim != self->mPrevAnim) {
+        self->mPrevAnim = self->mAnim;
+        self->mTimer = 0;
+        self->mIndex = 0;
+        self->mFlags &= ~0x20;
+    }
 
     durations = NULL;
     switch (self->mAnim) {

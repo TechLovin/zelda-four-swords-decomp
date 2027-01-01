@@ -1950,6 +1950,40 @@ void fn_800BB0B4(J3DSys* self); /* reinitTexture */
 void fn_800BB158(J3DSys* self); /* reinitTevStages */
 void fn_800BB460(J3DSys* self); /* reinitIndStages */
 void fn_800BB558(J3DSys* self); /* reinitPixelProc */
+J3DSys* fn_800BA544(J3DSys* self); /* J3DSys */
+void fn_800BA658(void* self, s32 slot, u16 index);
+void fn_800BA67C(void* self, s32 slot, u16 index);
+void fn_800BAE5C(J3DSys* self); /* reinitGX */
+void fn_800BB5EC(void);
+
+/* J2DPictureEx and J2DTextBoxEx */
+void fn_800B55F8(J2DPictureEx* self, J2DAnmColor* anm);
+void fn_800B56A8(J2DPictureEx* self, J2DAnmVisibilityFull* anm);
+void fn_800B76CC(J2DTextBoxEx* self, u8 alpha);
+void fn_800B76EC(J2DTextBoxEx* self, GXCullMode cullMode);
+void fn_800B7720(J2DTextBoxEx* self);
+void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm);
+void fn_800B77F0(J2DTextBoxEx* self, J2DAnmTextureSRTKey* anm);
+void fn_800B781C(J2DTextBoxEx* self, J2DAnmTexPattern* anm);
+void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm);
+s32 fn_800B78FC(void* arg0);
+void fn_800B7960(void);
+
+/* J2DAnm classes */
+void fn_800B9380(const J2DAnmTexPattern* self, u16 idx, u16* texNo);
+const ResTIMG* fn_800B9434(const J2DAnmTexPattern* self, u16 idx);
+JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx);
+void fn_800B9668(const J2DAnmTevRegKey* self, u16 index, GXColorS10* color);
+void fn_800B9934(const J2DAnmTevRegKey* self, u16 index, J2DGXColor* color);
+void fn_800B9C00(J2DAnmTevRegKey* self, J2DScreen* screen);
+J2DAnmTevRegKey* fn_800B9D0C(J2DAnmTevRegKey* self, s16 flag);
+J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag);
+J2DAnmTextureSRTKey* fn_800B9E24(J2DAnmTextureSRTKey* self, s16 flag);
+JSUIosBase* fn_800B9EAC(JSUIosBase* self, s16 shouldDelete);
+JSUIosBase* fn_800B9F18(JSUIosBase* self, s16 shouldDelete);
+J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag);
+J2DAnmColorKey* fn_800BA008(J2DAnmColorKey* self, s16 flag);
+JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete);
 }
 
 /* J2DDataManage::get(const char*) */

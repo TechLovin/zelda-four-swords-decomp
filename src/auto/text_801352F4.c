@@ -4,8 +4,33 @@
 
 #pragma exceptions on
 
+typedef struct UnkObject {
+    /* 0x00 */ struct UnkObjectVtbl* vtbl;
+} UnkObject;
+
+typedef struct UnkObjectVtbl {
+    /* 0x00 */ u8 unk_0x00[8];
+    /* 0x08 */ void (*dtor)(UnkObject* self, s16 shouldDelete);
+} UnkObjectVtbl;
+
+/* C spelling of `delete object`. */
+static inline void deleteObject(UnkObject* object) {
+    if (object != NULL) {
+        object->vtbl->dtor(object, 1);
+    }
+}
+
 typedef struct UnkStruct_8053AAF8 {
-    /* 0x00 */ u8 unk_0x00[0x4C];
+    /* 0x00 */ u8 unk_0x00[4];
+    /* 0x04 */ UnkObject* unk_0x04;
+    /* 0x08 */ u8 unk_0x08[0x14];
+    /* 0x1C */ UnkObject* unk_0x1C;
+    /* 0x20 */ UnkObject* unk_0x20;
+    /* 0x24 */ UnkObject* unk_0x24;
+    /* 0x28 */ UnkObject* unk_0x28;
+    /* 0x2C */ UnkObject* unk_0x2C;
+    /* 0x30 */ UnkObject* unk_0x30;
+    /* 0x34 */ u8 unk_0x34[0x18];
     /* 0x4C */ s32 unk_0x4C;
     /* 0x50 */ s32 unk_0x50;
     /* 0x54 */ s32 unk_0x54;

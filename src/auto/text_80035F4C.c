@@ -505,8 +505,8 @@ void fn_80036750(JASTrack* track) {
     }
 }
 
-void fn_800367C4(JASTrack* track, u32 index, s32 value) {
-    track->mChannelMgrs[index]->unk_0x48 = value;
+void fn_800367C4(JASTrack* track, u32 index, struct JASSoundParams* params) {
+    *(struct JASSoundParams**)&track->mChannelMgrs[index]->unk_0x48 = params;
 }
 
 void fn_800367D8(void) {
@@ -962,14 +962,15 @@ extern "C" void fn_80039154(TTrackList* list, JASTrack* track) {
 #pragma use_lmw_stmw on
 extern "C" void fn_800391E0(TTrackList* list) {
     TTrackLinkList::iterator it = list->begin();
-    while (it != list->end()) {
+    TTrackLinkList::iterator end = list->end();
+    while (it != end) {
         TTrackLinkList::iterator next = it;
         ++next;
-        JASTrackObject* track = (JASTrackObject*)&*it;
+        JASTrack* track = &*it;
         if (fn_80039060(track) < 0) {
             list->Remove(track);
             if (track->mAutoDelete) {
-                delete track;
+                fn_8003626C(track, 1);
             }
         }
         it = next;

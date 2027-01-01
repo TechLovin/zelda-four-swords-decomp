@@ -13454,6 +13454,16 @@ s32 fn_80061684(TRKBuffer* buffer, u32 position) {
     return error;
 }
 
+// Body of fn_800616B4 (TRKResetBuffer), which fn_80061784 inlines but the message handlers call
+static inline void TRKResetBufferInline(TRKBuffer* buffer, BOOL keepData) {
+    buffer->length = 0;
+    buffer->position = 0;
+
+    if (!keepData) {
+        fn_80003458(buffer->data, 0, sizeof(buffer->data));
+    }
+}
+
 // auto_inline is still off here (OSSetGbsMode's region); fn_80061784 inlines this and TRKGetBuffer
 #pragma auto_inline on
 void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {

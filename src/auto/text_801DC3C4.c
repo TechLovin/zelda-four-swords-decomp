@@ -67,6 +67,7 @@ extern const f32 lbl_8053F350; /* -4.0f */
 extern const f32 lbl_8053F354; /* 1.2f */
 extern const f32 lbl_8053F358; /* 3.0f */
 
+extern "C" {
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 s32* fn_801DAC6C(void);
 void fn_801DADD0(s32* actorId);
@@ -79,6 +80,7 @@ s32 fn_801F8544(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params
 s32 fn_8023B6CC(s32 player);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 UnkScene* fn_802D6A9C(void);
+}
 
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;

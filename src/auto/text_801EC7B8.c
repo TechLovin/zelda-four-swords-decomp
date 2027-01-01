@@ -83,8 +83,7 @@ static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
 /* when in this frame the player passed x: 1.0f is the end of it, 0.0f the start */
 static inline f32 getCrossingTime(s32 player, f32 goalX) {
     f32 x = fn_8023E724(player)->x;
-    f32 distance = x - fn_8023E578(player)->x;
-    f32 step = 0.6f * distance;
+    f32 step = lbl_8053F6D0 * (x - fn_8023E578(player)->x);
     f32 time = 1.0f;
     f32 pos = x - step;
 

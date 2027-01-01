@@ -216,7 +216,7 @@ typedef struct TChannelMgr {
     /* 0x30 */ f32 mDolby;
     /* 0x34 */ f32 unk_0x34;
     /* 0x38 */ u16 unk_0x38[TRACK_CHANNEL_MAX];
-    /* 0x48 */ s32 unk_0x48;
+    /* 0x48 */ JASSoundParams* unk_0x48; /* set from outside the sequence, may be NULL */
     /* 0x4C */ JASTrack* mTrack;
 } TChannelMgr; /* size: 0x50 */
 

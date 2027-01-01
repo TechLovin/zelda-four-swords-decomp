@@ -123,10 +123,8 @@ u8 fn_80206CA8(UnkActor* self) {
 
                         if (fn_801F329C(self, i)) {
                             Vec3f result;
-                            Vec3f worldPos;
 
-                            Vec3f_set(&worldPos, center.x, center.y, lbl_8053F8AC);
-                            fn_801CD0D0(&worldPos, &result);
+                            convertPos(&center, &result);
                             Vec2f_set(&pos, result.x, result.y);
                         } else {
                             Vec2f_set(&pos, center.x, center.y);

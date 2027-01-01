@@ -1233,6 +1233,9 @@ typedef struct print_format {
     /* 0xC */ int precision;
 } print_format;
 
+char* long2str_8006CDA0(s32 num, char* buff, print_format format);
+char* fn_8006D9C0(char* dst, const char* src); /* strcpy */
+
 /* exception table fragments (Metrowerks runtime) */
 #define MAXFRAGMENTS 1
 

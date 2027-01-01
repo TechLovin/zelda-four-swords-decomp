@@ -52,16 +52,41 @@ struct UnkScene {
 struct UnkEffect;
 struct UnkActor;
 
-struct UnkActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x4C];
-    /* 0x4C */ u8 (*isBlocked)(UnkActor* self, s32 layer, const Vec3f& pos);
-    /* 0x50 */ void* unk_0x50;
-    /* 0x54 */ void (*start)(UnkActor* self);
-};
-
 // Same actor as in text_801BF380.c
 struct UnkActor {
-    /* 0x000 */ UnkActorVtable* vtable;
+    virtual void unk_0x08();
+    virtual void unk_0x0C();
+    virtual void unk_0x10();
+    virtual void unk_0x14();
+    virtual void unk_0x18();
+    virtual void unk_0x1C();
+    virtual void unk_0x20();
+    virtual void unk_0x24();
+    virtual void unk_0x28();
+    virtual void unk_0x2C();
+    virtual void unk_0x30();
+    virtual void unk_0x34();
+    virtual void unk_0x38();
+    virtual void unk_0x3C();
+    virtual void unk_0x40();
+    virtual void unk_0x44();
+    virtual void unk_0x48();
+    virtual bool isBlocked(s32 layer, const Vec3f& pos); // 0x4C
+    virtual void unk_0x50();
+    virtual void start(); // 0x54
+
+    u32 checkFlags(u32 flags) const { return mFlags & flags; }
+    void setFlags(u32 flags) { mFlags |= flags; }
+
+    bool isAnyCornerBlocked() {
+        return isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x0, mPos.y + unk_0x080.y0, mPos.z)) ||
+               isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x1, mPos.y + unk_0x080.y0, mPos.z)) ||
+               isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x0, mPos.y + unk_0x080.y1, mPos.z)) ||
+               isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x1, mPos.y + unk_0x080.y1, mPos.z));
+    }
+    inline void hitTiles();
+
+    /* 0x000 vtable */
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;
@@ -113,4 +138,9 @@ static inline f32 angleToDegrees(s16 angle) {
     return lbl_8053ED0C * angle;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801BEF40(UnkActor* self) {
+}
 #pragma cplusplus reset

@@ -5287,9 +5287,8 @@ extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMate
         material->mMaterialMode = self->mpMaterialMode[idx];
     }
 
-    const J3DCurrentMtxInfo& currentMtx = self->mpCurrentMtxInfo[idx];
-    material->mCurrentMtx[0] = currentMtx.mCurrentMtx[0];
-    material->mCurrentMtx[1] = currentMtx.mCurrentMtx[1];
+    material->mCurrentMtx[0] = ((u32*)self->mpCurrentMtxInfo)[idx * 2];
+    material->mCurrentMtx[1] = ((u32*)self->mpCurrentMtxInfo)[idx * 2 + 1];
 
     material->mColorBlock->setMatColorOffset(self->mpPatchingInfo[idx].mMatColorOffset);
     material->mColorBlock->setColorChanOffset(self->mpPatchingInfo[idx].mColorChanOffset);

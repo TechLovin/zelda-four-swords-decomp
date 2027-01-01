@@ -108,9 +108,129 @@ UnkScene* fn_802D6A9C(void);
 s32 fn_802F9908(void* self, s32 layer, s32 index);
 }
 
-static inline u8 checkList(s32 layer, const Vec3f* pos, s32 id, const u32* ignoredTypes) {
+static inline u8 checkList(int layer, const Vec3f* pos, s32 id, const u32* ignoredTypes) {
     UnkStruct_804CB8B0* manager = fn_8020D58C();
 
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, ignoredTypes);
 }
 
+extern "C" u8 fn_802BA558(UnkActor* self, s32 layer, const Vec3f* pos) {
+    u32 ignoredTypes[5] = { 'TOMI', 'IPOT', 'WDRY', 'ICEB', 'NULL' };
+    Vec3f tilePos;
+
+    if (self->unk_0x264 != 1) {
+        ignoredTypes[3] = 'NULL';
+    }
+    if (checkList(layer, pos, self->unk_0x198, ignoredTypes) == TRUE) {
+        return TRUE;
+    }
+
+    if (self->unk_0x264 != 3 && self->unk_0x264 != 4) {
+        if (self->unk_0x254 == 0) {
+            s32 index = fn_80226AE0(pos, self->mLayer);
+            s32 tileIndex = index;
+
+            self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, index);
+            if ((u8)fn_801EE3C0(self->mTile) == TRUE) {
+                fn_80226CA8(index, self->mLayer, &tilePos);
+                tilePos.x += lbl_80540B50;
+                tilePos.y += lbl_80540B50;
+                self->unkVirtual_0x54(tilePos, 0);
+                self->unk_0x254 = 5;
+                self->unk_0x291 = 1;
+                return TRUE;
+            }
+            self->unk_0x291 = 0;
+
+            if (self->mTile >= 0x140 && self->mTile <= 0x15F) {
+                self->unk_0x254 = 0x10;
+                if (self->unk_0x290 == 0) {
+                    self->unk_0x290 = 1;
+                } else {
+                    self->unk_0x290 = 0;
+                }
+                return FALSE;
+            }
+            if (self->mTile == 0x3EB || self->mTile == 0x34 || self->mTile == 0x33) {
+                fn_80226CA8(tileIndex, self->mLayer, &tilePos);
+                tilePos.x += lbl_80540B50;
+                tilePos.y += lbl_80540B50;
+                self->unkVirtual_0x54(tilePos, 1);
+                return FALSE;
+            }
+
+            self->mTileAttribute = lbl_8046CB88[self->mTile];
+            if (!(self->mTileAttribute == 0 || self->mTileAttribute == 0x61 || self->mTileAttribute == 2 ||
+                  self->mTileAttribute == 3 || self->mTileAttribute == 4 || self->mTileAttribute == 5 ||
+                  self->mTileAttribute == 6 || self->mTileAttribute == 7 || self->mTileAttribute == 0x50 ||
+                  self->mTileAttribute == 0x27 || self->mTileAttribute == 0x28 || self->mTileAttribute == 0x29 ||
+                  self->mTileAttribute == 0x2A || self->mTileAttribute == 0x2B || self->mTileAttribute == 0x2C ||
+                  self->mTileAttribute == 0x2D || self->mTileAttribute == 0x2E || self->mTileAttribute == 0x2F ||
+                  self->mTileAttribute == 0x20 || self->mTileAttribute == 0xC || self->mTileAttribute == 0xD ||
+                  self->mTileAttribute == 0xE || self->mTileAttribute == 0x39 || self->mTileAttribute == 0x3A ||
+                  self->mTileAttribute == 0x3B || self->mTileAttribute == 0x23 || self->mTileAttribute == 0x24 ||
+                  (self->mTileAttribute >= 4 && self->mTileAttribute <= 7) ||
+                  (self->mTileAttribute >= 0x18 && self->mTileAttribute <= 0x1F))) {
+                if (self->mTileAttribute == 0x10 || self->mTileAttribute == 0x11 || self->mTileAttribute == 0x12 ||
+                    self->mTileAttribute == 0x13 || self->mTileAttribute == 0x14 || self->mTileAttribute == 0x15 ||
+                    self->mTileAttribute == 0x16 || self->mTileAttribute == 0x17) {
+                    self->unk_0x254 = 0x10;
+                    if (self->unk_0x290 == 0) {
+                        self->unk_0x290 = 1;
+                    } else {
+                        self->unk_0x290 = 0;
+                    }
+                    return FALSE;
+                }
+                if (self->mTile == 0x3A || self->mTile == 0x8B || self->mTile == 0x8C || self->mTile == 0x8D ||
+                    self->mTile == 0x8E || self->mTile == 0x3D) {
+                    return FALSE;
+                }
+                if (self->mTileAttribute == 0x25) {
+                    return fn_802D6A9C()->unk_0x171 == 0;
+                }
+                if (self->mTileAttribute == 0x26) {
+                    return fn_802D6A9C()->unk_0x171 == 1;
+                }
+                if (self->mTileAttribute != 0x22 || fn_802D6A9C()->unk_0x170 == 1) {
+                    if (self->unk_0x290 == 0) {
+                        return TRUE;
+                    }
+                    return FALSE;
+                }
+            }
+        }
+        return FALSE;
+    }
+
+    if (self->unk_0x254 > 0) {
+        return FALSE;
+    }
+
+    s32 attribute = fn_8022461C(Vec3f(*pos), layer);
+    if (attribute != 0 && !(attribute >= 0x28 && attribute <= 0x2B)) {
+        switch (self->mDirection) {
+            case 2:
+                if (attribute != 0x40) {
+                    return TRUE;
+                }
+                break;
+            case 3:
+                if (attribute != 0x41) {
+                    return TRUE;
+                }
+                break;
+            case 0:
+                if (attribute != 0x42) {
+                    return TRUE;
+                }
+                break;
+            case 1:
+                if (attribute != 0x43) {
+                    return TRUE;
+                }
+                break;
+        }
+    }
+    return FALSE;
+}

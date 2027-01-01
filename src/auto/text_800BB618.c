@@ -649,11 +649,15 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
 }
 
 #pragma auto_inline off /* J3DVertex: J3DPacket, a separate file, calls this */
+/* J3DShapePacket::prepareDraw calls it: J3DPacket was probably its own file (from fn_800BC19C).
+   Drop the pragmas once this file is split there. */
+#pragma auto_inline off
 void fn_800BB774(const J3DVertexBuffer* self) {
     J3DSys_setVtxPos(&lbl_80536C50, self->mCurrentVtxPos);
     J3DSys_setVtxNrm(&lbl_80536C50, self->mCurrentVtxNrm);
     J3DSys_setVtxCol(&lbl_80536C50, self->mCurrentVtxCol);
 }
+#pragma auto_inline reset
 #pragma auto_inline reset
 
 void fn_800BB798(J3DDrawMtxData* self) {

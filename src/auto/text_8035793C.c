@@ -86,7 +86,7 @@ static inline f32 sqrtFast(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (0.5f * guess * (lbl_8054282C - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 static inline f32 square(f32 x) {

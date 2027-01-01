@@ -604,6 +604,11 @@ static inline void J3DAlphaComp_ct(J3DAlphaComp* self) {
     self->mRef1 = 0;
 }
 
+static inline J3DFog* J3DFog_ct(J3DFog* self) {
+    fn_800E4910(self, &lbl_80463510);
+    return self;
+}
+
 static inline J3DPEBlockFogOff* J3DPEBlockFogOff_ct(J3DPEBlockFogOff* self) {
     J3DPEBlock_ct(&self->base);
     self->base.vtbl = lbl_8049B054;

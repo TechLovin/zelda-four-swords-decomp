@@ -126,3 +126,38 @@ static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
 }
 
+void fn_802C0278(UnkActor_802C0278* self) {
+    if (self->unk_0x230 != 1) {
+        s32 layer = self->mLayer;
+        GXColor color;
+
+        if (layer == 0) {
+            UnkDrawParams params;
+
+            UnkDrawParams_init(&params);
+            params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+            if (self->mPos.z != lbl_80540C40) {
+                fn_801F06F0(self, lbl_8046D54C, self->unk_0x238 + 0x40, lbl_80540C38, lbl_80540C38, &params, 0);
+            } else if (self->unk_0x23C == 2) {
+                fn_801F06F0(self, lbl_8046D54C, self->unk_0x238 + 0x20C, lbl_80540C38, lbl_80540C38, &params, 0);
+            } else {
+                fn_801F06F0(self, lbl_8046D54C, self->unk_0x238 + 0x182, lbl_80540C38, lbl_80540C38, &params, 0);
+            }
+        } else if ((self->unk_0x248 == 0 || (self->unk_0x248 != 0 && !(self->unk_0x248 & 3))) &&
+                   (self->unk_0x254 >= 0x78 || (self->unk_0x254 != 0 && !(self->unk_0x254 & 3)))) {
+            if (self->mPos.z != lbl_80540C40) {
+                fn_803075AC(self->unk_0x198, layer, &self->mPos, self->unk_0x238 + 0x40, 0, 2, -1, 0, 0, 0);
+            } else if (self->unk_0x23C == 2) {
+                fn_803075AC(self->unk_0x198, layer, &self->mPos, self->unk_0x238 + 0x20C, 0, 2, -1, 0, 0, 0);
+            } else {
+                fn_803075AC(self->unk_0x198, layer, &self->mPos, self->unk_0x238 + 0x182, 0, 2, -1, 0, 0, 0);
+            }
+        }
+
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(self->mLayer, &self->mPos, color, lbl_80540C44);
+    }
+}

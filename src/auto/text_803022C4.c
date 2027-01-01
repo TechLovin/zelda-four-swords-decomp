@@ -64,13 +64,8 @@ typedef struct UnkPacket_802F53F4 {
 /* what a screen shows of the players */
 typedef struct UnkPacket_803022C4 {
     /* 0x00 */ u8 unk_0x0;
-    /* 0x01 */ union {
-        u8 mFlags;
-        struct {
-            u8 mPlayerMask : 4;
-            u8 : 4;
-        };
-    };
+    /* 0x01 */ u8 mPlayerMask : 4;
+    u8 : 4;
     /* 0x02 */ u8 : 3;
     u8 mState : 3;
     u8 : 2;

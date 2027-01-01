@@ -53,3 +53,48 @@ void dtor_80084580(void* ptr); /* operator delete */
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkClass_804009CC* fn_804007C4(UnkClass_804009CC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mVtable = lbl_804B0F50;
+        lbl_80529DEC.unk_0x018->func_0xC();
+        delete self->unk_0x0C;
+        self->unk_0x0C = 0;
+        delete self->unk_0x14;
+        self->unk_0x14 = 0;
+        if (self->unk_0x18 != 0) {
+            delete self->unk_0x18;
+            self->unk_0x18 = 0;
+        }
+        if (self->unk_0x1C != 0) {
+            delete self->unk_0x1C;
+            self->unk_0x1C = 0;
+        }
+        if (self->unk_0x20 != 0) {
+            delete self->unk_0x20;
+            self->unk_0x20 = 0;
+        }
+        if (self->unk_0x24 != 0) {
+            delete self->unk_0x24;
+            self->unk_0x24 = 0;
+        }
+        if (self->unk_0x28 != 0) {
+            delete self->unk_0x28;
+            self->unk_0x28 = 0;
+        }
+        if (self->unk_0x2C != 0) {
+            delete self->unk_0x2C;
+            self->unk_0x2C = 0;
+        }
+        if (self->unk_0x30 != 0) {
+            delete self->unk_0x30;
+            self->unk_0x30 = 0;
+        }
+        lbl_80529DEC.unk_0x225 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

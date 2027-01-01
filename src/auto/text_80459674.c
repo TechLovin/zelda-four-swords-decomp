@@ -173,6 +173,11 @@ inline bool isResetDone(UnkStruct_8053AF80* self) {
     return self->unk_0x7C && fn_8002A664(self->mReseter);
 }
 
+inline void updateSoundMgr(JAISoundMgr* soundMgr) {
+    fn_8003C0D0(soundMgr);
+    fn_8003C110(soundMgr);
+}
+
 inline void updateReset(UnkStruct_8053AF80* self) {
     if (self->unk_0x7C && fn_8002A664(self->mReseter)) {
         fn_8003C150(self->mSoundMgr);
@@ -291,78 +296,11 @@ extern "C" void fn_80459674(UnkStruct_8053AF80* self) {
     if (self->unk_0x6B) {
         self->unk_0x6B--;
     }
-
     if (self->unk_0x7C) {
-        if (isResetDone(self)) {
-            fn_8003C150(self->mSoundMgr);
-        }
+        updateReset(self);
     }
-
-    if (self->unk_0x84.isSoundAttached()) {
-        self->unk_0x54 = lbl_80543EB0;
-        if (self->unk_0x80.isSoundAttached()) {
-            fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, lbl_8053A250);
-        }
-    } else {
-        if (self->unk_0x69 == 1) {
-            self->unk_0x54 = lbl_80543EB0;
-        } else if (self->unk_0x8B == 1) {
-            JAISoundID id(0xFFFFFFFF);
-            if (self->unk_0x80.isSoundAttached()) {
-                id = self->unk_0x80->getID();
-            }
-            switch ((s32)(u32)id) {
-            case 0x1000001:
-            case 0x1000002:
-            case 0x1000004:
-            case 0x100000D:
-            case 0x1000023:
-            case 0x100002D:
-                self->unk_0x54 = lbl_80543EB4;
-                break;
-            default:
-                self->unk_0x54 = lbl_80543EC0;
-                break;
-            }
-        } else {
-            self->unk_0x54 = lbl_80543EB4;
-        }
-        if (self->unk_0x80.isSoundAttached()) {
-            fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, lbl_8053A254);
-        }
-    }
-
-    if (self->unk_0x68 && self->unk_0x64 >= 0) {
-        if (self->unk_0x64 >= lbl_8053A25C) {
-            if (!self->unk_0x04) {
-                self->mSoundMgr->startSound(self->unk_0x5C, &self->unk_0x80, 0);
-                fn_8045815C(self, self->unk_0x8B);
-
-                switch (self->unk_0x5C) {
-                case 0x100001A:
-                    setTrackPause(self, self->unk_0x5C, FALSE);
-                    break;
-                case 0x100000D:
-                case 0x1000021:
-                case 0x1000024:
-                    self->unk_0x4C = lbl_80543EB4;
-                    break;
-                }
-
-                if (self->unk_0x80.isSoundAttached()) {
-                    fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, 0);
-                    if (self->unk_0x8D) {
-                        fn_800380C4(self->unk_0x80->getTrack(), 0, 1);
-                    }
-                }
-            }
-            self->unk_0x58 = self->unk_0x5C;
-            self->unk_0x5C = 0;
-            self->unk_0x64 = -1;
-        } else {
-            self->unk_0x64++;
-        }
-    }
+    updateVolume(self);
+    updatePendingSound(self);
 
     JAISoundMgr* soundMgr = self->mSoundMgr;
     fn_8003C0D0(soundMgr);

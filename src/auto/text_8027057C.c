@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -118,8 +119,6 @@ static inline u8 isMode7(UnkStruct_8053AAF8* self) {
 
 void fn_8027057C(UnkPlayer* self) {
     s32 i;
-    s32 amount;
-    s32 old;
 
     if (!lbl_8053AAF8->unk_0x7F && (lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex))) {
         return;
@@ -133,36 +132,17 @@ void fn_8027057C(UnkPlayer* self) {
 
     if (self->unk_0xD2C == 1) {
         self->unk_0x124D = 0;
-        if (!fn_80251AEC(self, 0)) {
-            return;
-        }
-        amount = fn_802417CC(self) - 4;
-        if (self->unk_0xD35 == 0) {
-            if (lbl_8053AAF8->unk_0x7F || !(lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) ||
-                (self->unk_0xBFC > 0 && !isState33Or34(self))) {
-                old = self->unk_0xBFC;
-                self->unk_0xBFC++;
-                if (self->unk_0xBFC == old) {
-                    while (TRUE) {
-                    }
-                }
-                self->unk_0xBFC = old;
-                if (fn_80240808(self)) {
-                    self->unk_0xBFC = fn_802376D8(fn_80240644(self));
-                } else {
-                    self->unk_0xBFC += amount;
-                }
-                if (self->unk_0xBFC > self->unk_0xBF8) {
-                    self->unk_0xBFC = self->unk_0xBF8;
-                }
+        if (fn_80251AEC(self, 0)) {
+            s32 amount = fn_802417CC(self) - 4;
+            if (self->unk_0xD35 == 0) {
+                addHealth(self, amount);
             }
+            self->unk_0x464 = 180;
+            self->unk_0xD2C = 0;
+            Vec3f_copy(&self->mPos, &self->unk_0xD10);
+            self->mLayer = 0;
+            self->unk_0xCFC = 0;
         }
-        self->unk_0xD35 = 0;
-        self->unk_0x464 = 180;
-        self->unk_0xD2C = 0;
-        Vec3f_copy(&self->mPos, &self->unk_0xD10);
-        self->mLayer = 0;
-        self->unk_0xCFC = 0;
         return;
     }
 

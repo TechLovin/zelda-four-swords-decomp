@@ -98,8 +98,11 @@ static inline f32 getLength(f32 x, f32 y) {
     return sqrtf(x * x + y * y);
 }
 
+extern const f32 lbl_8053E538; // 32768.0f / 3.1415927f
+
 static inline s16 atan2s(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053E538;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {

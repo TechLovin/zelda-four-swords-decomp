@@ -7,6 +7,11 @@
 
 #pragma cplusplus on
 
+extern "C" {
+extern f32 lbl_80539D44[];     /* __float_epsilon */
+extern const f32 lbl_805406A8; /* 32.0f */
+}
+
 struct Vec2f {
     f32 x;
     f32 y;
@@ -20,6 +25,7 @@ struct Vec3f {
     }
 
     f32 squared() const { return x * x + y * y + z * z; }
+    bool isZero() const { return squared() <= lbl_805406A8 * lbl_80539D44[0]; }
 
     f32 x;
     f32 y;
@@ -116,4 +122,47 @@ void* fn_801F666C(void* manager, s32 id);
 void fn_80239914(Rect* rect, s32 layer, s32 id);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80298978(UnkActor* self) {
+    for (s32 i = 0; i < self->mWarpCount; i++) {
+        UnkWarp* warp = (UnkWarp*)fn_801F666C(fn_801F856C(), self->mWarpIds[i]);
+        BOOL blocked = FALSE;
+
+        if (warp != NULL) {
+            if (self->unk_0x250.squared() <= lbl_805406A8 * lbl_80539D44[0]) {
+                blocked = TRUE;
+            } else {
+                for (s32 corner = 0; corner < 4; corner++) {
+                    Vec3f pos(warp->mDestPos);
+
+                    pos.x += lbl_80540678 * ((corner & 1) > 0) - lbl_805406B4;
+                    pos.y += lbl_80540678 * ((corner & 2) > 0) - lbl_805406B4;
+
+                    s32 type = warp->mParams & 0x7F;
+                    if (type == 0 || type == 3) {
+                        pos.y += lbl_805406E4;
+                    } else if (type == 1 || type == 2) {
+                        pos.y += lbl_8054067C;
+                    } else if (type == 0x17) {
+                        pos.x += lbl_8054067C;
+                    } else if (type == 0x18) {
+                        pos.x += lbl_805406E4;
+                    }
+
+                    if (self->unkVirtual_0x4C(warp->getDestLayer(), &pos) == TRUE) {
+                        blocked = TRUE;
+                        break;
+                    }
+                }
+            }
+            if (blocked == TRUE) {
+                Rect rect(lbl_805406C0, lbl_805406C0, lbl_805406C4, lbl_805406C4);
+                rect.move(self->mWarpPos[i]);
+                fn_80239914(&rect, self->getLayer(), self->mId);
+            }
+        }
+    }
+}
 #pragma cplusplus reset

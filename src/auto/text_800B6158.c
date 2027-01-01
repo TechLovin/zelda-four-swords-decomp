@@ -433,7 +433,7 @@ typedef struct J2DTextBoxEx {
     /* 0x1C */ virtual void unk_0x1C();
     /* 0x20 */ virtual void setCullBack(GXCullMode cullMode);
     /* 0x24 */ virtual void unk_0x24();
-    /* 0x28 */ virtual void unk_0x28();
+    /* 0x28 */ virtual bool setConnectParent(bool connected);
     /* 0x2C */ virtual void unk_0x2C();
     /* 0x30 */ virtual void unk_0x30();
     /* 0x34 */ virtual void unk_0x34();

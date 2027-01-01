@@ -62,19 +62,24 @@ typedef struct UnkPlayer {
     /* 0x122C */ s32 unk_0x122C;
 } UnkPlayer;
 
+#pragma cplusplus on
+
+extern "C" {
 extern s32 lbl_8053A190;       // player index
 extern const f32 lbl_80540034; // 0.0f
 
 void* fn_801F856C(void); // actor manager
 void* fn_801F666C(void* manager, s32 id);
 Vec3f* fn_8023E724(s32 player); // the player's position
+void fn_802422D0(UnkPlayer* self);
 void fn_8024B2E0(UnkPlayer* player);
-u8 fn_8025F448(UnkPlayer* player);
-u8 fn_8025F500(UnkPlayer* player);
+bool fn_8025F448(UnkPlayer* player);
+bool fn_8025F500(UnkPlayer* player);
 void fn_80270948(UnkPlayer* player, const Vec3f* pos);
-u8 fn_80270A8C(UnkPlayer* player);
+bool fn_80270A8C(UnkPlayer* player);
 void fn_802C1D30(UnkKey* key, const Vec3f* pos, s32 layer);
 UnkScene* fn_802D6A9C(void);
+}
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
@@ -90,15 +95,12 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
-static inline u8 UnkBox_contains(const UnkBox* box, const Vec3f* pos) {
-    if (pos->x >= box->x0 && pos->y >= box->y0 && pos->x < box->x1 && pos->y < box->y1) {
-        return TRUE;
-    }
-    return FALSE;
+static inline bool UnkBox_contains(const UnkBox* box, const Vec3f* pos) {
+    return pos->x >= box->x0 && pos->y >= box->y0 && pos->x < box->x1 && pos->y < box->y1;
 }
 
 static inline UnkKey* getKey(s32 id) {
-    return fn_801F666C(fn_801F856C(), id);
+    return (UnkKey*)fn_801F666C(fn_801F856C(), id);
 }
 
 static inline void dropKey(UnkKey* key, UnkPlayer* player) {
@@ -106,4 +108,60 @@ static inline void dropKey(UnkKey* key, UnkPlayer* player) {
 
     Vec3f_copy(&pos, &player->mPos);
     fn_802C1D30(key, &pos, player->mLayer);
+}
+
+void fn_802422D0(UnkPlayer* self) {
+    if (fn_80270A8C(self) && !fn_8025F448(self)) {
+        fn_80270948(self, fn_8023E724(lbl_8053A190));
+    } else {
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+
+        if (self->mLayer >= 8 || !UnkBox_contains(&box, &self->mPos)) {
+            self->mPos.x = fn_8023E724(lbl_8053A190)->x;
+            self->mPos.y = fn_8023E724(lbl_8053A190)->y;
+            self->mLayer = 0;
+        }
+    }
+
+    Vec3f_copy(&self->unk_0x2C4, &self->mPos);
+    Vec3f_copy(&self->unk_0xCB0, &self->unk_0x2C4);
+    Vec3f_copy(&self->unk_0xD1C, &self->unk_0xCB0);
+    Vec3f_set(&self->mVelocity, lbl_80540034, lbl_80540034, lbl_80540034);
+    Vec3f_set(&self->unk_0x368, lbl_80540034, lbl_80540034, lbl_80540034);
+    self->unk_0xD54 = 10;
+
+    if (!self->unk_0x1216) {
+        if (self->unk_0x454) {
+            fn_8024B2E0(self);
+        } else {
+            s32 i;
+
+            for (i = 0; i < TRAIL_LENGTH; i++) {
+                self->mTrail[i].x = self->mPos.x;
+                self->mTrail[i].y = self->mPos.y;
+                self->mTrail[i].z = self->mPos.z;
+                if (self->mPos.z > lbl_80540034) {
+                    self->unk_0x284[i] = TRUE;
+                } else {
+                    self->unk_0x284[i] = FALSE;
+                }
+            }
+        }
+    }
+
+    if (fn_8025F500(self) && self->mActorName == 'KEY0') {
+        UnkKey* key = getKey(self->mActorId);
+        if (key != NULL) {
+            dropKey(key, self);
+        }
+    } else {
+        s32 id = self->unk_0xD88;
+        if (id >= 0) {
+            UnkKey* key = getKey(id);
+            if (key != NULL && key->mName == 'KEY0') {
+                dropKey(key, self);
+            }
+        }
+    }
+    self->unk_0x122C = 5;
 }

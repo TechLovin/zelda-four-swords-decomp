@@ -41,6 +41,13 @@ struct Box2f {
         maxY = y1;
     }
 
+    void copy(const Box2f& other) {
+        minX = other.minX;
+        minY = other.minY;
+        maxX = other.maxX;
+        maxY = other.maxY;
+    }
+
     void move(f32 x, f32 y) {
         minX += x;
         minY += y;
@@ -172,4 +179,80 @@ static inline bool isPlayerFacing(const Box2f& box, s32 player) {
     x += offset.x;
     y += offset.y;
     return box.isInside(x, y);
+}
+
+void fn_802B7044(UnkActor* self) {
+    switch (self->mState) {
+        case 0: {
+            self->mBox.set(lbl_80540A90, lbl_80540A94, lbl_80540A98, lbl_80540A9C);
+
+            Box2f box;
+            box.set(self->mBox.minX, self->mBox.minY, self->mBox.maxX, self->mBox.maxY);
+            box.move(self->mPos.x, self->mPos.y);
+
+            for (int i = 0; i < 4; i++) {
+                if (fn_8023F264(i) && fn_80236E3C(i) && fn_80239C00(i, &box, self->mLayer) &&
+                    isPlayerFacing(box, i) == true && fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
+                    fn_802D7584(fn_802D6A9C(), self->unk_0x16C, 1);
+                    self->mTimer = 50;
+                    self->mState = 2;
+                    break;
+                }
+            }
+            if (self->mState == 0 && self->mTimer != 0) {
+                self->mTimer--;
+            }
+            break;
+        }
+        case 1:
+            self->mState = 0;
+            self->mTimer = 20;
+            break;
+        case 2:
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                callFn_8029D8F0(self->mPos.x - lbl_80540AA0, self->mPos.y, self->mPos.z, self->mLayer, self->unk_0x244, 0);
+                self->mState = 3;
+                if (self->getType() == 'u') {
+                    self->mEmitter = createEffect(self->mLayer, Vec3f(self->mPos.x, self->mPos.y, self->mPos.z), 0x280);
+                } else {
+                    self->mEmitter = createEffect(self->mLayer, Vec3f(self->mPos.x, self->mPos.y, self->mPos.z), 0x27F);
+                }
+                self->mEmitterTimer = 50;
+            }
+            break;
+        case 3:
+            if (self->unk_0x0C4) {
+                if ((fn_8022CAF8(self->mPlayer) == 4 || fn_8022CAF8(self->mPlayer) == 5) && fn_8022F478(self->mPlayer)) {
+                    fn_80230C6C(self->mPlayer);
+                } else if (fn_8023DE58(self->mPlayer) < 8) {
+                    const Vec3f* heldPos = fn_8023E7B0(self->mPlayer);
+
+                    self->mPos.x = heldPos->x;
+                    self->mPos.y = heldPos->y;
+                    self->mPos.z = heldPos->z;
+                    if (self->mEmitter != 0) {
+                        if (self->mEmitterTimer == 0) {
+                            self->mEmitter->becomeInvalid();
+                            self->mEmitter = 0;
+                        } else {
+                            self->mEmitter->setGlobalTranslation(self->mPos.x, self->mPos.y, self->mPos.z);
+                            self->mEmitterTimer--;
+                        }
+                    }
+                } else {
+                    fn_80230C6C(self->mPlayer);
+                }
+            } else {
+                self->mVelocity.z += lbl_80540AA4;
+                self->mPos.add(self->mVelocity);
+                if (self->mPos.z < lbl_80540A88) {
+                    self->unkVirtual_0x24();
+                } else if (fn_801F2B7C(self, 0, self->mPlayer, 6) || fn_801F2B20(self, 0)) {
+                    self->unkVirtual_0x24();
+                }
+            }
+            fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+            break;
+    }
 }

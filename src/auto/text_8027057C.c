@@ -115,7 +115,7 @@ static inline void addHealth(UnkPlayer* self, s32 amount) {
     self->unk_0xD35 = 0;
 }
 
-static inline u8 isMode7(UnkStruct_8053AAF8* self) {
+static inline bool isMode7(UnkStruct_8053AAF8* self) {
     return self->unk_0x4C == 7;
 }
 

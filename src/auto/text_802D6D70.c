@@ -104,7 +104,9 @@ typedef struct UnkStruct_8053AAF8 {
 } UnkStruct_8053AAF8;
 
 typedef struct UnkStruct_8053AB10_24 {
-    /* 0x000 */ u8 pad_0x000[0x1DC];
+    /* 0x000 */ u8 pad_0x000[0x154];
+    /* 0x154 */ f32 unk_0x154[4];
+    /* 0x164 */ u8 pad_0x164[0x78];
     /* 0x1DC */ f32 unk_0x1DC; /* x, y, z */
     /* 0x1E0 */ f32 unk_0x1E0;
     /* 0x1E4 */ f32 unk_0x1E4;
@@ -112,8 +114,11 @@ typedef struct UnkStruct_8053AB10_24 {
 } UnkStruct_8053AB10_24;
 
 typedef struct UnkStruct_8053AB10 {
-    /* 0x00 */ u8 pad_0x00[0x24];
+    /* 0x00 */ u8 pad_0x00[0x20];
+    /* 0x20 */ struct UnkStruct_8053AB10_20* unk_0x20;
     /* 0x24 */ UnkStruct_8053AB10_24* unk_0x24;
+    /* 0x28 */ u8 pad_0x28[0x4];
+    /* 0x2C */ void* unk_0x2C;
 } UnkStruct_8053AB10;
 
 typedef struct UnkStruct_802D9FBC {

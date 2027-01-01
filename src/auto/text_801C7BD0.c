@@ -97,10 +97,6 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 lengthSquared(f32 x, f32 y) {
-    return square(x) + square(y);
-}
-
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

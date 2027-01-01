@@ -1866,12 +1866,18 @@ typedef struct J3DMaterial {
     }
     void calc(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calc(mtx); }
     void calcDiffTexMtx(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calcDiffTexMtx(mtx); }
+    void makeDisplayList() { ((J3DMaterialVirtual*)this)->makeDisplayList(); }
+    struct J3DMaterial* getNext() { return mNext; }
+    u16 getIndex() const { return mIndex; }
+    BOOL isDrawModeOpaTexEdge() const { return (mMaterialMode & 3) == 0; }
 
     /* 0x00 */ void* vtable;
-    /* 0x04 */ u8 unk_0x04[0x4];
+    /* 0x04 */ struct J3DMaterial* mNext;
     /* 0x08 */ J3DShape* mShape;
     /* 0x0C */ J3DJoint* mJoint;
-    /* 0x10 */ u8 unk_0x10[0x10];
+    /* 0x10 */ u32 mMaterialMode;
+    /* 0x14 */ u16 mIndex;
+    /* 0x18 */ u8 unk_0x18[0x8];
     /* 0x20 */ u32 mDiffFlag;
     /* 0x24 */ u8 unk_0x24[0x4];
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;

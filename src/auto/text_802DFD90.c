@@ -70,12 +70,6 @@ struct UnkActor_802DFD90 {
 extern "C" {
 extern void* lbl_8053AC98;
 extern const u16 lbl_8046E9B0[][4]; // the 2x2 tiles of each set
-extern const f32 lbl_80541188;      // 1.0f
-extern const f32 lbl_8054118C;      // 16.0f
-extern const f32 lbl_80541190;      // 0.0f
-extern const f32 lbl_80541194;      // -16.0f
-extern const f32 lbl_80541198;      // 25.0f
-extern const f64 lbl_805411A0;      // 0.5
 
 void fn_801F0D20(UnkActor_802DFD90* self, u32 soundId);
 void fn_801F0E34(UnkActor_802DFD90* self, u32 soundId, s32 arg2);

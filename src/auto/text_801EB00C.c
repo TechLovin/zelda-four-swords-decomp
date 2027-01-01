@@ -68,10 +68,12 @@ static inline f32 clamp01(f32 x) {
 
 /* where x lies between from (0) and to (1) */
 static inline f32 getRatio(f32 x, f32 from, f32 to) {
-    if (from == to) {
-        return 0.0f;
+    f32 ratio = 0.0f;
+
+    if (from != to) {
+        ratio = (x - from) * (1.0f / (to - from));
     }
-    return (x - from) * (1.0f / (to - from));
+    return ratio;
 }
 
 static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
@@ -114,7 +116,7 @@ void fn_801EB00C(UnkStruct_801EB950* self, const Vec3f* pos, Vec3f* offset) {
     Vec3f pull;
     Vec3f push;
 
-    Vec3f_Set(&pull, lbl_8053F678, lbl_8053F678, lbl_8053F678);
+    Vec3f_Set(&pull, 0.0f, 0.0f, 0.0f);
     if (pos->z <= self->mMaxHeight) {
         f32 distance = fastSqrt(square(pos->x - self->mPos.x) + square(pos->y - self->mPos.y));
 
@@ -123,7 +125,7 @@ void fn_801EB00C(UnkStruct_801EB950* self, const Vec3f* pos, Vec3f* offset) {
             f32 strength = ratio * (self->mOuterPull - self->mInnerPull) + self->mInnerPull;
 
             Vec3f_Sub(&pull, &self->mPos, pos);
-            pull.z = lbl_8053F678;
+            pull.z = 0.0f;
             Vec3f_Normalize(&pull);
             Vec3f_Scale(&pull, minf(distance, strength));
         }

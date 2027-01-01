@@ -91,6 +91,8 @@ struct UnkActor_80323434 {
     /* 0x2C8 */ s32 unk_0x2C8;
 };
 
+#pragma cplusplus on
+extern "C" {
 extern const f32 lbl_80541ADC; /* 8.0f */
 extern const f32 lbl_80541AE0; /* 0.0f */
 extern const f32 lbl_80541AEC; /* 1.0f */
@@ -106,6 +108,8 @@ extern const f32 lbl_80541B64; /* 10.0f */
 u8 fn_8022F9E4(s32 player, s32 arg1, u8 arg2, u8 arg3);
 UnkScene* fn_802D6A9C(void);
 void fn_80322F44(UnkActor_80323434* self);
+void fn_80323434(UnkActor_80323434* self);
+}
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
@@ -116,4 +120,95 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_80323434(UnkActor_80323434* self) {
+    s32 layer;
+
+    self->unk_0x094 = self->mParams & 0xF;
+    self->unk_0x284 = (self->mParams >> 8) & 0xF;
+    self->mPlayer = (self->mParams >> 16) & 3;
+    self->unk_0x290 = 0;
+    self->unk_0x2C4 = 0;
+    self->unk_0x2C8 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x280 = 0;
+    self->unk_0x294 = 0;
+    self->unk_0x288 = 0;
+    self->unk_0x298 = 1;
+    self->unk_0x2A4 = 0;
+    self->unk_0x2A5 = 0;
+    self->mIsStarting = 1;
+    self->unk_0x2AD = 0;
+    self->mTargetStep = 0;
+    self->mFrameTimer = 0;
+    self->mStepsLeft = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->mStartDelay = 0;
+    self->mFrame = 0;
+    self->mStep = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 900;
+    self->unk_0x27C = 0;
+    self->unk_0x234 = lbl_80541AEC;
+    self->unk_0x238 = lbl_80541AE0;
+    self->unk_0x28C = 0xFF;
+    self->unk_0x29C = -1;
+    UnkRect_set(&self->unk_0x080, lbl_80541B58, lbl_80541B3C, lbl_80541B54, lbl_80541B40);
+    UnkRect_set(&self->unk_0x060, lbl_80541B44, lbl_80541B44, lbl_80541ADC, lbl_80541ADC);
+    UnkRect_set(&self->unk_0x070, lbl_80541B5C, lbl_80541B60, lbl_80541B64, lbl_80541ADC);
+    self->unk_0x2A8 = 0;
+    self->unk_0x2AC = 0;
+    self->unk_0x2B8.x = self->unk_0x2B8.y = self->unk_0x2B8.z = lbl_80541AE0;
+    self->unk_0x2A0 = -1;
+
+    switch (self->unk_0x094) {
+        case 0:
+        case 2:
+            self->mFrameTimer = 10;
+            self->unk_0x0B0 = 0x2100A;
+            self->mState = 0;
+            break;
+        case 1:
+            self->unk_0x0B0 = 0;
+            if (fn_8022F9E4(self->mPlayer, self->unk_0x198, 0, 0) == 1) {
+                fn_80322F44(self);
+            } else {
+                self->mState = 1;
+            }
+            break;
+        case 3:
+            self->unk_0x0B0 = 0;
+            self->unk_0x294 = 2;
+            self->mFrame = 2;
+            if (fn_8022F9E4(self->mPlayer, self->unk_0x198, 0, 0) == 1) {
+                self->mState = 4;
+            } else {
+                self->mState = 3;
+            }
+            break;
+    }
+
+    layer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 1) {
+        self->mPos.y -= self->mPos.z;
+        self->mPos.z = lbl_80541AE0;
+        self->unk_0x03C.y -= self->unk_0x03C.z;
+        self->unk_0x03C.z = lbl_80541AE0;
+    }
+
+    self->unk_0x2B0 = (self->mParams >> 12) & 0xF;
+    if (self->unk_0x2B0 != 0) {
+        self->unk_0x0B0 = 0;
+        self->mState = 7;
+    }
+    if (self->mState == 0 && self->vtable->unk_0x4C(self, self->mLayer, &self->mPos) == 1) {
+        self->unk_0x11C = 0;
+    }
 }

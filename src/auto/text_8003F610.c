@@ -9526,7 +9526,6 @@ void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]) {
     status->triggerLeft = ClampU8(status->triggerLeft, origin->triggerLeft);
     status->triggerRight = ClampU8(status->triggerRight, origin->triggerRight);
 }
-#pragma peephole reset
 void fn_8004F294(u32 mode) {
     BOOL enabled;
     u32 mask;

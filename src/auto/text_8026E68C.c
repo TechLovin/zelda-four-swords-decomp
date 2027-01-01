@@ -96,15 +96,89 @@ static inline const UnkBox& getLayerBox(s32 layer) {
 static inline bool requestMove(UnkPlayer* player, const Vec2f& pos) {
     if (player->unk_0xD64 == 0) {
         if (fn_80251AEC(player, 0x38)) {
-            player->unk_0x324.set(pos.x, pos.y);
+            player->unk_0x324.x = pos.x;
+            player->unk_0x324.y = pos.y;
             return true;
         }
     } else {
         if (fn_80251AEC(player, 0x13)) {
-            player->unk_0x324.set(pos.x, pos.y);
+            player->unk_0x324.x = pos.x;
+            player->unk_0x324.y = pos.y;
             return true;
         }
     }
     return false;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8026E68C(UnkPlayerState* self, u16 type) {
+    fn_802381B8(self->mPlayer->mPlayerId);
+    if (fn_80241230(self->mPlayer)) {
+        self->unk_0x38[self->unk_0x1C] = 1;
+        return;
+    }
+    if (fn_80240F28(self->mPlayer) && fn_802415CC(self->mPlayer) >= 2) {
+        self->unk_0x38[self->unk_0x1C] = 1;
+        return;
+    }
+
+    if (!fn_80240670(self->mPlayer) &&
+        (fn_8026EB1C(self, type) || fn_8024F5E4(self->mPlayer) || fn_80240F28(self->mPlayer) ||
+         (lbl_8053AAF8->unk_0x7F && lbl_80529DEC.unk_0x118 == 2 && lbl_80529DEC.unk_0x11C == 1))) {
+        Vec2f pos;
+        bool isFound;
+
+        pos.x = self->mPos.x;
+        pos.y = self->mPos.y;
+        if (type == 0x12 || type == 0x13) {
+            pos.y += 16.0f;
+        }
+
+        isFound = false;
+        do {
+            pos.set(pos.x + lbl_8046B9C8[type - 0x10].x, pos.y + lbl_8046B9C8[type - 0x10].y);
+            if (!getLayerBox(self->mPlayer->mLayer).contains(pos)) {
+                break;
+            }
+            u16 tile = fn_802265FC(&pos, self->mPlayer->mLayer);
+            if (tile == 0 || tile == 3 || tile == 0xD || tile == 0x39 || tile == 0x3A) {
+                isFound = true;
+            }
+        } while (!isFound);
+
+        if (!isFound) {
+            if (type == 0x12 || type == 0x13) {
+                pos.x = self->mPos.x;
+                pos.y = self->mPos.y;
+                do {
+                    pos.set(pos.x + lbl_8046B9C8[type - 0x10].x, pos.y + lbl_8046B9C8[type - 0x10].y);
+                    if (!getLayerBox(self->mPlayer->mLayer).contains(pos)) {
+                        return;
+                    }
+                    u16 tile = fn_802265FC(&pos, self->mPlayer->mLayer);
+                    if (tile == 0 || tile == 3 || tile == 0xD || tile == 0x39 || tile == 0x3A) {
+                        isFound = true;
+                    }
+                } while (!isFound);
+            } else {
+                return;
+            }
+        }
+
+        /* centre of the tile */
+        pos.set(8.0f + ((s32)pos.x & 0xFFFFFFF0), 8.0f + ((s32)pos.y & 0xFFFFFFF0));
+        if (fn_80226998(&pos, self->mPlayer->mLayer) == 0x17E) {
+            pos.x += 8.0f;
+        } else if (fn_80226998(&pos, self->mPlayer->mLayer) == 0x17F) {
+            pos.x -= 8.0f;
+        }
+
+        if (requestMove(self->mPlayer, pos) && type == 0x11) {
+            self->mPlayer->unk_0x441 = 1;
+        }
+    } else {
+        self->unk_0x38[self->unk_0x1C] = 1;
+    }
 }
 #pragma cplusplus reset

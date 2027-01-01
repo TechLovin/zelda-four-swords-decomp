@@ -718,6 +718,8 @@ typedef void (J3DShapeMtxConcatView::*J3DShapeMtxConcatViewLoadFunc)(s32 slot, u
 
 extern J3DShapeMtxLoadFunc lbl_8049BAF0[4];           /* J3DShapeMtx::sMtxLoadPipeline */
 extern J3DShapeMtxConcatViewLoadFunc lbl_8049BB50[4]; /* J3DShapeMtxConcatView::sMtxLoadPipeline */
+extern J3DShapeMtxConcatViewLoadFunc lbl_8049BBB0[4]; /* J3DShapeMtxConcatView::sMtxLoadLODPipeline */
+extern u8 lbl_8053AA11;                               /* J3DShapeMtx::sLODFlag */
 extern u32 lbl_8053AA08;                              /* J3DShapeMtx::sCurrentPipeline */
 extern f32 (*lbl_8053AA18[2])[3][4];                  /* J3DShapeMtxConcatView::sMtxPtrTbl */
 extern u32 lbl_8053AA14;                              /* J3DShapeMtx::sTexMtxLoadType */

@@ -68,51 +68,6 @@ static inline s32 UnkActorManager_getCount(const UnkActorManager* self) {
     return self->mCount;
 }
 
-static inline void UnkBox_copy(UnkBox* dst, const UnkBox* src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
-
-static inline void UnkBox_move(UnkBox* box, const f32& x, const f32& y) {
-    box->left += x;
-    box->top += y;
-    box->right += x;
-    box->bottom += y;
-}
-
-static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
-    f32 left;
-    f32 bottom;
-    f32 right;
-    f32 top;
-    u8 result;
-
-    left = a->left;
-    top = a->top;
-    right = a->right;
-    bottom = a->bottom;
-
-    if (left <= b->left) {
-        left = b->left;
-    }
-    if (top <= b->top) {
-        top = b->top;
-    }
-    if (right >= b->right) {
-        right = b->right;
-    }
-    if (bottom >= b->bottom) {
-        bottom = b->bottom;
-    }
-    result = FALSE;
-    if (right >= left && bottom >= top) {
-        result = TRUE;
-    }
-    return result;
-}
-
 extern "C" s32 fn_80227290(UnkActor* self, u32* types, s32 excludeId, f32 range) {
     s32 foundId = -1;
     u8 ignoreHeight = isHeightIgnored(self->mLayer);

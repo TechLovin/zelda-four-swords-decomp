@@ -1353,6 +1353,13 @@ typedef struct J3DAnmTransformKeyData {
     /* 0x20 */ u32 mTransOffset;
 } J3DAnmTransformKeyData;
 
+typedef struct J3DAnmColorKeyTable {
+    /* 0x00 */ J3DAnmKeyTableBase mRInfo;
+    /* 0x06 */ J3DAnmKeyTableBase mGInfo;
+    /* 0x0C */ J3DAnmKeyTableBase mBInfo;
+    /* 0x12 */ J3DAnmKeyTableBase mAInfo;
+} J3DAnmColorKeyTable; /* size = 0x18 */
+
 typedef struct J3DAnmColorKey {
     /* 0x00 */ J3DAnmColor base;
     /* 0x2C */ s16* mColorR;
@@ -5697,12 +5704,13 @@ extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHead
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
+
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
     self->mpModelData->mpRawData = file;
     self->mpModelData->getJointTree().mModelDataType = 1;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
 
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
     for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'INF1':

@@ -3845,7 +3845,6 @@ extern "C" J2DTevBlock* fn_800AF1F8(s32 stageNum, bool noAlign) {
 extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self); /* J2DIndTexCoordScale::J2DIndTexCoordScale() */
 extern "C" void fn_800AF59C(J2DIndTexMtxInfo* self);        /* J2DIndTexMtx::J2DIndTexMtx() */
 extern "C" void fn_800AF5DC(J2DIndTexOrderInfo* self);      /* J2DIndTexOrder::J2DIndTexOrder() */
-extern "C" u8 lbl_8049A058[];                               /* J2DIndBlockNull's vtable */
 
 void* operator new(u32 size);                /* fn_80084370 */
 void* operator new(u32 size, int alignment); /* fn_800843BC */
@@ -5627,6 +5626,7 @@ extern "C" void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma dont_inline on /* J2DResReference and J2DDataManage are separate files */
 extern "C" void fn_800B9148(J2DAnmTexPattern* self, J2DScreen* screen) {
     if (screen != NULL && screen->mNameTable != NULL && screen->mTexRes != NULL) {
         u16 i;
@@ -5642,13 +5642,14 @@ extern "C" void fn_800B9148(J2DAnmTexPattern* self, J2DScreen* screen) {
 
         fn_80066F08(self->mTIMGPtrArray, (void*)fn_800B932C);
         /* new J2DAnmTexPatternTIMGPointer[count] */
-        u16 count = screen->mTexRes->mCount;
+        u32 count = screen->mTexRes->mCount;
         self->mTIMGPtrArray = (J2DAnmTexPatternTIMGPointer*)fn_800671B0(
             fn_80084478(count * sizeof(J2DAnmTexPatternTIMGPointer) + 0x10), (void*)fn_800B931C,
             (void*)fn_800B932C, sizeof(J2DAnmTexPatternTIMGPointer), count);
 
         if (self->mTIMGPtrArray != NULL) {
             JUTResReference resRef;
+            resRef.mType = 0;
 
             for (u16 i = 0; i < screen->mTexRes->mCount; i++) {
                 const void* data = fn_800A6A00(screen->mTexRes, i);
@@ -5664,14 +5665,19 @@ extern "C" void fn_800B9148(J2DAnmTexPattern* self, J2DScreen* screen) {
                 }
                 self->mTIMGPtrArray[i].mRes = img;
                 if (img != NULL && img->indexTexture) {
-                    self->mTIMGPtrArray[i].mPalette =
-                        new JUTPalette(0, img->colorFormat, img->alphaEnabled, img->numColors,
-                                       (u8*)img + img->paletteOffset);
+                    /* new JUTPalette(GX_TLUT0, ...) */
+                    JUTPalette* palette = (JUTPalette*)fn_80084370(sizeof(JUTPalette));
+                    if (palette != NULL) {
+                        fn_8008EBCC(palette, 0, img->colorFormat, img->alphaEnabled, img->numColors,
+                                    (u8*)img + img->paletteOffset);
+                    }
+                    self->mTIMGPtrArray[i].mPalette = palette;
                 }
             }
         }
     }
 }
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

@@ -385,7 +385,19 @@ extern THPHuffmanTab* lbl_8053AE30; // Uachuff
 extern THPHuffmanTab* lbl_8053AE34; // Yachuff
 extern const u8 lbl_8048F270[80];   // __THPJpegNaturalOrder
 
+extern u8* lbl_8053AE44;  // Gbase
+extern u32 lbl_8053AE60;  // Gwid
+extern f32* lbl_8053AE64; // Gq
+
 s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h); // __THPHuffDecodeTab
+void fn_8042C39C(THPFileInfo* info, s16* block);      // __THPHuffDecodeDCTCompY
+void fn_8042C1CC(THPFileInfo* info, s16* block);      // __THPHuffDecodeDCTCompU
+void fn_8042BD84(THPFileInfo* info, s16* block);      // __THPHuffDecodeDCTCompV
+void fn_8042B8DC(s16* in, u32 xPos);                  // __THPInverseDCTNoYPos
+void fn_8042B430(s16* in, u32 xPos);                  // __THPInverseDCTY8
+
+void fn_80041298(u32 len);                                  // LCQueueWait
+u32 fn_800411EC(void* destAddr, void* srcAddr, u32 nBytes); // LCStoreData
 
 extern u8* lbl_8053AE44;  // Gbase
 extern u32 lbl_8053AE60;  // Gwid
@@ -1741,6 +1753,142 @@ void fn_8042BD84(THPFileInfo* info, s16* block) {
     }
 }
 
+s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h) {
+    s32 cnt = info->cnt;
+    u8* increment = h->increment;
+    u32 cb = info->currByte;
+    s32 shift = cnt + 4;
+    s32 code = __rlwnm(cb, shift, 27, 31);
+    s32* maxCode;
+    s32 max;
+    s32 length;
+    s32 symbol;
+    s32 bit;
+    u32* file;
+
+    if (cnt <= 28) {
+        symbol = h->quick[code];
+        if (symbol != 0xFF) {
+            info->cnt = cnt + increment[code];
+            return symbol;
+        }
+
+        maxCode = &h->maxCode[5];
+        length = 5;
+        cnt += 5;
+        do {
+            code <<= 1;
+            if (cnt == 33) {
+                file = (u32*)info->file;
+                cnt = 1;
+                cb = *++file;
+                max = *++maxCode;
+                code = __rlwimi(code, cb, 1, 31, 31);
+                info->file = (u8*)file;
+                info->currByte = cb;
+                while (cnt++, length++, code > max) {
+                    code <<= 1;
+                    bit = __rlwnm(cb, cnt, 31, 31);
+                    max = *++maxCode;
+                    code |= bit;
+                }
+                break;
+            }
+            bit = __rlwnm(cb, cnt, 31, 31);
+            max = *++maxCode;
+            code |= bit;
+            cnt++;
+            length++;
+        } while (code > max);
+
+        info->cnt = cnt;
+        return h->Vij[code + h->valPtr[length]];
+    }
+
+    file = (u32*)info->file;
+    if (cnt != 33) {
+        code = __rlwnm(cb, shift, 27, 31);
+        if (cnt != 32) {
+            s32 newCnt;
+
+            symbol = h->quick[code];
+            newCnt = cnt + increment[code];
+            if (symbol != 0xFF) {
+                info->cnt = newCnt;
+                if (newCnt <= 33) {
+                    return symbol;
+                }
+            }
+
+            // the code goes on in the next word
+            code = cb & ~(-1 << (33 - cnt));
+            file = (u32*)info->file;
+            length = 33 - cnt;
+            maxCode = &h->maxCode[length];
+            cb = *++file;
+            length++;
+            code <<= 1;
+            info->file = (u8*)file;
+            code = __rlwimi(code, cb, 1, 31, 31);
+            info->currByte = cb;
+            cnt = 2;
+            max = *++maxCode;
+            while (bit = __rlwnm(cb, cnt, 31, 31), code > max) {
+                code <<= 1;
+                max = *++maxCode;
+                code += bit;
+                cnt++;
+                length++;
+            }
+            info->cnt = cnt;
+            return h->Vij[code + h->valPtr[length]];
+        }
+
+        cb = *++file;
+        info->file = (u8*)file;
+        code = __rlwimi(code, cb, 4, 28, 31);
+        symbol = h->quick[code];
+        info->currByte = cb;
+        info->cnt = increment[code];
+        if (symbol != 0xFF) {
+            return symbol;
+        }
+
+        {
+            u32 bits = code << 27;
+
+            maxCode = &h->maxCode[5];
+            bits = __rlwimi(bits, cb, 31, 1, 31);
+            cnt = 5;
+            do {
+                max = *++maxCode;
+                code = bits >> (31 - cnt);
+                cnt++;
+            } while (code > max);
+        }
+        info->cnt = cnt;
+        return h->Vij[code + h->valPtr[cnt]];
+    }
+
+    cb = *++file;
+    info->file = (u8*)file;
+    code = cb >> 27;
+    symbol = h->quick[code];
+    info->currByte = cb;
+    if (symbol != 0xFF) {
+        info->cnt = increment[code] + 1;
+        return symbol;
+    }
+
+    cnt = 5;
+    do {
+        code = cb >> (31 - cnt);
+        cnt++;
+    } while (code > h->maxCode[cnt]);
+    info->cnt = cnt + 1;
+    return h->Vij[code + h->valPtr[cnt]];
+}
+
 extern THPHuffmanTab* lbl_8053AE24;
 extern THPHuffmanTab* lbl_8053AE30;
 extern const u8 lbl_8048F270[];
@@ -1844,6 +1992,64 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
         }
     }
 }
+
+void fn_8042C9F8(void) {
+    u8 clNum;
+    u32 xPos;
+
+    fn_80041298(3);
+
+    for (clNum = 0; clNum < lbl_8053AE74->unk_0x696; clNum++) {
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[0]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[1]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[2]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[3]);
+        fn_8042C1CC(lbl_8053AE74, lbl_8052AAB8[4]);
+        fn_8042BD84(lbl_8053AE74, lbl_8052AAB8[5]);
+
+        lbl_8053AE44 = lbl_8052AAA0[0];
+        xPos = (u32)(clNum * 16);
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[0].quantizationTableSelector];
+        lbl_8053AE60 = 512;
+        fn_8042B8DC(lbl_8052AAB8[0], xPos);
+        fn_8042B8DC(lbl_8052AAB8[1], xPos + 8);
+        fn_8042B430(lbl_8052AAB8[2], xPos);
+        fn_8042B430(lbl_8052AAB8[3], xPos + 8);
+
+        lbl_8053AE44 = lbl_8052AAA0[1];
+        xPos /= 2;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[1].quantizationTableSelector];
+        lbl_8053AE60 = 256;
+        fn_8042B8DC(lbl_8052AAB8[4], xPos);
+
+        lbl_8053AE44 = lbl_8052AAA0[2];
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[2].quantizationTableSelector];
+        fn_8042B8DC(lbl_8052AAB8[5], xPos);
+
+        if (lbl_8053AE74->RST != 0) {
+            if (--lbl_8053AE74->currMCU == 0) {
+                lbl_8053AE74->currMCU = lbl_8053AE74->nMCU;
+                lbl_8053AE74->cnt = ((lbl_8053AE74->cnt + 6) & 0xFFFFFFF8) + 1;
+
+                if (lbl_8053AE74->cnt > 33) {
+                    lbl_8053AE74->cnt = 33;
+                }
+
+                lbl_8053AE74->components[0].predDC = 0;
+                lbl_8053AE74->components[1].predDC = 0;
+                lbl_8053AE74->components[2].predDC = 0;
+            }
+        }
+    }
+
+    fn_800411EC(lbl_8053AE74->dLC[0], lbl_8052AAA0[0], 0x2000);
+    fn_800411EC(lbl_8053AE74->dLC[1], lbl_8052AAA0[1], 0x800);
+    fn_800411EC(lbl_8053AE74->dLC[2], lbl_8052AAA0[2], 0x800);
+    lbl_8053AE74->dLC[0] += 0x2000;
+    lbl_8053AE74->dLC[1] += 0x800;
+    lbl_8053AE74->dLC[2] += 0x800;
+}
+
 #pragma scheduling reset
 void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     u16 currentY;
@@ -1902,8 +2108,9 @@ void fn_8042CD64(void) {
                     s32 code = (s32)(j >> (4 - k));
 
                     if (code <= lbl_8053AE74->huffmanTabs[i].maxCode[k + 1]) {
-                        lbl_8053AE74->huffmanTabs[i].quick[j] =
-                            (lbl_8053AE74->huffmanTabs[i].Vij + lbl_8053AE74->huffmanTabs[i].valPtr[k + 1])[code];
+                        u8* symbols = &lbl_8053AE74->huffmanTabs[i].Vij[lbl_8053AE74->huffmanTabs[i].valPtr[k + 1]];
+
+                        lbl_8053AE74->huffmanTabs[i].quick[j] = symbols[code];
                         lbl_8053AE74->huffmanTabs[i].increment[j] = (u8)(k + 1);
                         k = 99;
                     }

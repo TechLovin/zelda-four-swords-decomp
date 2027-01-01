@@ -874,22 +874,22 @@ extern "C" void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16
     fn_80429DE0();
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
-void fn_80429DE0(void) {
+extern "C" inline void fn_80429DE0(void) {
 
 }
 
-void fn_80429DE4(s16 s, s16 t) {
+extern "C" inline void fn_80429DE4(s16 s, s16 t) {
     GXWGFifo.s16 = s;
     GXWGFifo.s16 = t;
 }
 
-void fn_80429DF4(s16 x, s16 y, s16 z) {
+extern "C" inline void fn_80429DF4(s16 x, s16 y, s16 z) {
     GXWGFifo.s16 = x;
     GXWGFifo.s16 = y;
     GXWGFifo.s16 = z;
 }
+#pragma cplusplus reset
 
 void fn_8042A2A4(s32 dstCoord, s32 func, s32 srcParam, u32 mtx) {
     fn_8005B6BC(dstCoord, func, srcParam, mtx, FALSE, GX_PTIDENTITY);
@@ -1515,19 +1515,11 @@ extern THPHuffmanTab* lbl_8053AE24;
 extern THPHuffmanTab* lbl_8053AE30;
 extern const u8 lbl_8048F270[];
 s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h);
+#pragma scheduling off
 void fn_8042C1CC(THPFileInfo* info, s16* block) {
-    s32 t;
-    s16 diff;
     s32 k;
-    s32 ssss;
-    s32 rrrr;
-    u32 cb;
-    u32 cnt;
-    s32 code;
-    s32 tmp;
-    u32 cnt1;
-    u32 v;
-    u32* file;
+    s32 t;
+    u32 diff;
 
     __dcbz(block, 0);
     t = fn_8042BF54(info, lbl_8053AE24);
@@ -1536,37 +1528,57 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
     __dcbz(block, 64);
 
     if (t) {
+        u32 v;
+        u32 cnt1;
+        s32 tmp;
+        s32 code;
+        u32 cnt;
+        u32 cb;
+        u32* file;
+
         cnt = info->cnt;
         code = 33 - cnt;
         cb = info->currByte;
         tmp = t - code;
         cnt1 = cnt - 1;
         if (tmp <= 0) {
-            info->cnt = cnt + t;
-            diff = (cb << cnt1) >> (32 - t);
+            v = cnt + t;
+            cnt = cb << cnt1;
+            info->cnt = v;
+            diff = cnt >> (32 - t);
         } else {
             v = cb << cnt1;
             file = (u32*)info->file;
             cb = *++file;
+            tmp++;
             info->currByte = cb;
-            v = (cb >> code) + v;
+            cb >>= code;
+            v = cb + v;
             info->file = (u8*)file;
-            info->cnt = tmp + 1;
+            info->cnt = tmp;
             diff = v >> (32 - t);
         }
-        if (__cntlzw(diff) > 32 - t) {
-            diff += (-1 << t) + 1;
+        if (__cntlzw((s16)diff) > 32 - t) {
+            diff = (s16)(diff + ((-1 << t) + 1));
         }
     }
     __dcbz(block, 96);
-    info->components[1].predDC += diff;
-    block[0] = info->components[1].predDC;
+    block[0] = info->components[1].predDC += diff;
 
     for (k = 1; k < 64; k++) {
-        ssss = fn_8042BF54(info, lbl_8053AE30);
-        rrrr = ssss >> 4;
+        s32 ssss = fn_8042BF54(info, lbl_8053AE30);
+        s32 rrrr = ssss >> 4;
+
         ssss &= 15;
         if (ssss) {
+            u32 v;
+            u32 cnt1;
+            s32 tmp;
+            s32 code;
+            u32 cnt;
+            u32 cb;
+            u32* file;
+
             k += rrrr;
             cnt = info->cnt;
             code = 33 - cnt;
@@ -1574,22 +1586,26 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
             tmp = ssss - code;
             cnt1 = cnt - 1;
             if (tmp <= 0) {
-                info->cnt = cnt + ssss;
-                v = (cb << cnt1) >> (32 - ssss);
+                v = cnt + ssss;
+                cnt = cb << cnt1;
+                info->cnt = v;
+                cb = cnt >> (32 - ssss);
             } else {
                 v = cb << cnt1;
                 file = (u32*)info->file;
                 cb = *++file;
+                tmp++;
                 info->currByte = cb;
-                v = (cb >> code) + v;
+                cb >>= code;
+                v = cb + v;
                 info->file = (u8*)file;
-                info->cnt = tmp + 1;
-                v = v >> (32 - ssss);
+                info->cnt = tmp;
+                cb = v >> (32 - ssss);
             }
-            if (__cntlzw(v) > 32 - ssss) {
-                v += (-1 << ssss) + 1;
+            if (__cntlzw(cb) > 32 - ssss) {
+                cb += (-1 << ssss) + 1;
             }
-            block[lbl_8048F270[k]] = v;
+            block[lbl_8048F270[k]] = cb;
         } else {
             if (rrrr != 15) {
                 break;
@@ -1598,7 +1614,7 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
         }
     }
 }
-
+#pragma scheduling reset
 void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     u16 currentY;
     u16 targetY;

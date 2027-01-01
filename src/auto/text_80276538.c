@@ -39,6 +39,17 @@ static inline void setRect(Rect_80276538* rect, f32 left, f32 top, f32 right, f3
     rect->bottom = bottom;
 }
 
+static inline void Vec3f_set(Vec3f_80276538* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
+static inline void Vec3f_add(Vec3f_80276538* self, const Vec3f_80276538* other) {
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
+    self->z += other->z;
+}
+
 void fn_80276538(UnkActor_80276538* self) {
     setRect(&self->unk_0x4C0, self->x - 7.0f, self->y - 7.0f, self->x + 7.0f, self->y + 7.0f);
     setRect(&self->unk_0x4D0, -15.0f, -15.0f, 15.0f, 15.0f);

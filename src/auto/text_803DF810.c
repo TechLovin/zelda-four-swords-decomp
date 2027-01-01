@@ -79,7 +79,7 @@ extern "C" void fn_803DF810(UnkStruct_8053ADD0* self) {
         BOOL playing = fn_80427D60(self->mMoviePlayer);
 
         if (fn_804286A0() && self->unk_0xA1 == 0) {
-            self->mMoviePlayer->unk_vt_0x14(lbl_80543604);
+            self->mMoviePlayer->unk_0x14(self->mMoviePlayer, lbl_80543604);
             self->unk_0xA1 = 1;
         }
         if (self->unk_0x68 != 2 || fn_802B1DCC(lbl_8053ACA8)) {

@@ -5797,6 +5797,31 @@ void fn_80048C80(void) {
     fn_80047C84(fn_80048D5C);
 }
 
+static inline BOOL CheckCancel(u32 resume) {
+    DVDCommandBlock* finished;
+
+    if (lbl_8053A528) {
+        ResumeFromHere_8053A530 = resume;
+        lbl_8053A528 = FALSE;
+        finished = executing_8053A508;
+        executing_8053A508 = &DummyCommandBlock_804B5920;
+        finished->state = 10;
+        if (finished->callback) {
+            (*finished->callback)(-3, finished);
+        }
+        if (lbl_8053A52C) {
+            (lbl_8053A52C)(0, finished);
+        }
+        stateReady();
+        return TRUE;
+    }
+    return FALSE;
+}
+
+extern void fn_80048FF0(u32 intType); // cbForUnrecoveredError
+extern void fn_8004979C(void);        // stateCoverClosed
+extern void fn_80049908(void);        // stateMotorStopped
+
 u32 fn_80048CA8(u32 error) {
     if (error == 0x20400) {
         lbl_8053A538 = error;

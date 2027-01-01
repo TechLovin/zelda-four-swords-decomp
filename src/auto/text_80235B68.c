@@ -81,6 +81,9 @@ inline s32 fn_8022F3DC(s32 index) {
     return fn_80240644(lbl_8053AC90->unk_0x4[index]);
 }
 
+// only from here on: the functions above belong to other files, which have their exception tables
+#pragma exceptions on
+
 void fn_80235B68(s32 index, s32 arg1) {
     if (lbl_8053AC90 == NULL) {
         return;

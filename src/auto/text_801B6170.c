@@ -53,7 +53,7 @@ typedef struct UnkActor {
     /* 0x2A0 */ void* mEffects[20];
 } UnkActor; // size 0x2F0
 
-extern const u16 lbl_804A37E0[20];
+extern u16 lbl_804A37E0[20];
 extern s32 lbl_8053A118;
 extern u8 lbl_8053ABF8;
 extern const f32 lbl_8053EA10; /* 1.0f */
@@ -121,13 +121,13 @@ void fn_801B6170(UnkActor* self) {
         Vec3f pos;
 
         Vec3f_copy(&pos, &self->mPos);
-        pos.x = lbl_8053EA88 * (box.right - box.left) + box.left;
-        pos.y = lbl_8053EA88 * (box.bottom - box.top) + box.top;
+        pos.x = UnkBox_getCenterX(&box);
+        pos.y = UnkBox_getCenterY(&box);
         Vec3f_copy(&pos, &self->mPos);
         pos.x += lbl_8053EA8C;
         pos.y += lbl_8053EA90;
         for (i = 0; i < 20; i++) {
-            self->mEffects[i] = fn_8013CC50(self->mLayer, &pos, lbl_804A37E0[i], 0, 0, NULL, NULL, 1, lbl_8053EA10);
+            self->mEffects[i] = fn_8013CC50(UnkActor_getLayer(self), &pos, lbl_804A37E0[i], 0, 0, NULL, NULL, 1, lbl_8053EA10);
         }
     }
 

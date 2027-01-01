@@ -77,6 +77,7 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0x7F */ u8 unk_0x7F;
 } UnkStruct_8053AAF8;
 
+extern "C" {
 extern s32 lbl_804A8858[5]; /* player mask >> 1 to player index */
 extern f32 lbl_80539D44[];  // __float_epsilon
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
@@ -96,6 +97,9 @@ s32 fn_80237774(s32 player);
 s32 fn_8023DE58(s32 player);    /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8023F264(s32 player);
+
+void fn_802B7D1C(UnkActor* self, s32 index, s32 state);
+}
 
 static inline f32 absf(f32 x) {
     return (f32)__fabs(x);

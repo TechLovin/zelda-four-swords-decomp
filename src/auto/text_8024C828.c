@@ -102,3 +102,16 @@ public:
     /* 0x1217 */ u8 unk_0x1217[0x1224 - 0x1217];
     /* 0x1224 */ s32 mTurn;
 };
+
+extern "C" bool fn_8024C828(UnkPlayer* self, s32 arg1) {
+    if (self->isInactive()) {
+        return false;
+    }
+    if (self->unk_0x1216 == 1) {
+        return false;
+    }
+    if (self->unk_0xD4C == 1) {
+        return false;
+    }
+    return self->unk_0xD44 == arg1;
+}

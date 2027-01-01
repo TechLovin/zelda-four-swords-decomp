@@ -113,7 +113,15 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
 }
 
 static inline bool isFirstLineToRight(UnkStruct_80209640* self) {
-    bool toRight = self->unk_0x0C == 0;
+    return self->unk_0x0C == 0 ? true : false;
+}
+
+static inline u8 isSecondLineToRight(UnkStruct_80209640* self) {
+    return self->unk_0x0C != 0;
+}
+
+static inline u8 isSecondLineToRightSet(UnkStruct_80209640* self) {
+    u8 toRight = isSecondLineToRight(self);
     return toRight != false;
 }
 #pragma cplusplus reset
@@ -121,13 +129,13 @@ static inline bool isFirstLineToRight(UnkStruct_80209640* self) {
 #pragma cplusplus on
 extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
     Vec2f old;
+    bool toRight;
 
-    old.x = self->mPos.x;
-    old.y = self->mPos.y;
+    old.set(self->mPos);
 
     switch (self->mState) {
         case 0:
-            if (moveStraight(self, self->unk_0x0C == 0)) {
+            if (moveStraight(self, isFirstLineToRight(self))) {
                 self->mState = 1;
             }
             break;
@@ -137,7 +145,8 @@ extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
             }
             break;
         case 2:
-            if (moveStraight(self, self->unk_0x0C != 0)) {
+            toRight = self->unk_0x0C != 0;
+            if (moveStraight(self, toRight)) {
                 self->mState = 3;
             }
             break;
@@ -156,10 +165,8 @@ extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
     }
 
     if (delta != NULL) {
-        delta->x = self->mPos.x;
-        delta->y = self->mPos.y;
-        delta->x -= old.x;
-        delta->y -= old.y;
+        delta->set(self->mPos);
+        delta->sub(old);
     }
 }
 #pragma cplusplus reset

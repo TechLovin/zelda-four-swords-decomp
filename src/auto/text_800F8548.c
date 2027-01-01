@@ -138,3 +138,41 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_800F8548(UnkActor_800F8548* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 wobbleX;
+    f32 wobbleY;
+    void* texture;
+
+    wobbleY = wobbleX = lbl_8053BFAC;
+    if (self->mState == 2) {
+        f32 wobble = fabsf(sins(self->mAngle + 0x4000));
+        wobbleX = lbl_8053BFE0 * wobble;
+        wobbleY = lbl_8053BFE4 * wobble;
+    }
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    if (self->unk_0x248 == 2) {
+        Mtx_setScale(mtx, lbl_8053BFE8, lbl_8053BFE8, lbl_8053BFE8);
+        params.mMtx = &mtx;
+        fn_801F02BC(self, lbl_80463A58, 0x25, lbl_8053BFCC, lbl_8053BFCC, &params, 0, 0, 0);
+    } else {
+        Mtx_setScale(mtx, lbl_8053BFCC + wobbleX, lbl_8053BFCC, lbl_8053BFCC + wobbleY);
+        params.mMtx = &mtx;
+        if (self->unk_0x249 != 0) {
+            params.unk_0x30 = 15;
+        }
+        if (self->mState == 2) {
+            s32 index = self->mTextureIndex;
+            index++;
+            texture = fn_804032E8('WART', lbl_8049C648[index][1]);
+        } else {
+            s32 index = self->mTextureIndex;
+            index++;
+            texture = fn_804032E8('WART', lbl_8049C648[index][0]);
+        }
+        fn_801EFD34(self, texture, &params, 0, lbl_8053BFAC, lbl_8053BFAC, lbl_8053BFAC);
+    }
+}

@@ -54,3 +54,78 @@ static inline void reset(UnkStruct_80119628* self) {
     self->unk_0x28 = 0;
     self->unk_0x10 = 0;
 }
+
+void fn_80119628(UnkStruct_80119628* self) {
+    Vec3f pos;
+
+    switch (lbl_8053AAF8->unk_0x4C) {
+        case 9:
+        case 0x16:
+            return;
+    }
+
+    if (self->unk_0x00 == 0) {
+        return;
+    }
+
+    if (self->unk_0x01 != 0) {
+        if (self->unk_0x02 != 0) {
+            self->unk_0x10--;
+            if (self->unk_0x10 <= 0) {
+                self->unk_0x01 = 0;
+            }
+        }
+        return;
+    }
+
+    self->unk_0x04++;
+    switch (self->unk_0x1C) {
+        case 0:
+            if (self->unk_0x02 != 0 && self->unk_0x10 > 0) {
+                self->unk_0x01 = 1;
+            }
+            self->mAlpha -= self->unk_0x18;
+            break;
+        case 1:
+            self->mAlpha += self->unk_0x18;
+            break;
+        case 2:
+            if (self->unk_0x24 == 2 && self->unk_0x04 == self->unk_0x08 / 2) {
+                pos.x = lbl_8053C798;
+                pos.y = lbl_8053C798;
+                pos.z = lbl_8053C798;
+                fn_8013CC50(0, &pos, 0x3EC, 0, 0, NULL, NULL, 1, lbl_8053C7A0);
+                fn_8013CC50(0, &pos, 0x3ED, 0, 0, NULL, NULL, 1, lbl_8053C7A0);
+                fn_8013CC50(0, &pos, 0x3EE, 0, 0, NULL, NULL, 1, lbl_8053C7A0);
+                fn_8013CC50(0, &pos, 0x3EF, 0, 0, NULL, NULL, 1, lbl_8053C7A0);
+            }
+            if (self->unk_0x04 >= self->unk_0x08 / 2 + 1) {
+                if (self->unk_0x02 != 0 && self->unk_0x10 > 0) {
+                    self->unk_0x01 = 1;
+                } else {
+                    self->mAlpha -= self->unk_0x18;
+                }
+            } else {
+                self->mAlpha += self->unk_0x18;
+            }
+            break;
+    }
+
+    if (self->mAlpha >= lbl_8053C7B0) {
+        self->mAlpha = lbl_8053C7B0;
+    } else if (self->mAlpha <= lbl_8053C798) {
+        self->mAlpha = lbl_8053C798;
+    }
+
+    if (self->unk_0x04 > self->unk_0x08) {
+        if (self->unk_0x02 != 0) {
+            if (self->unk_0x10 <= 0) {
+                reset(self);
+            } else {
+                self->unk_0x01 = 1;
+            }
+        } else {
+            reset(self);
+        }
+    }
+}

@@ -295,17 +295,21 @@ public:
         const u8* tagText = (const u8*)mCurrent;
         u32 size = tagText[1];
         u32 tag;
-        const void* data = tagText + 5;
+        const void* data;
 
         mCurrent = (const char*)tagText + size;
         tag = toTagCode(tagText[2], tagText[3], tagText[4]);
+        data = tagText + 5;
         if (!do_tag(tag, data, size - 5)) {
             do_tag_(tag, data, size - 5);
         }
     }
 
-    static u32 toTagCode(u8 group, u8 codeHigh, u32 codeLow) {
-        return (group << 16) | (codeHigh << 8) | codeLow;
+    static u32 toTagCode(u8 group, u8 codeHigh, u8 codeLow) {
+        u32 tag = (group << 16) | (codeHigh << 8);
+
+        tag |= codeLow;
+        return tag;
     }
 
     /* handles the next character or tag */

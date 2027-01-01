@@ -56,15 +56,6 @@ void fn_802048F4(SlotTable* self);
 }
 
 struct UnkActorManager {
-    void updatePlayerActorIds() {
-        for (s32 i = 0; i < 4; i++) {
-            fn_802D39B8(fn_802D6A9C(), i, -1);
-            if (fn_8023EBB8(i)) {
-                fn_802D39B8(fn_802D6A9C(), i, fn_8023EF50(i));
-            }
-        }
-    }
-
     /* 0x0000 */ u8 unk_0x0000[0x8];
     /* 0x0008 */ UnkActor* mActors[0x400];
     /* 0x1008 */ s32 mCount;
@@ -75,15 +66,17 @@ extern "C" void fn_801F7CAC(void* manager) {
     UnkActorManager* self = (UnkActorManager*)manager;
     UnkScene* scene = fn_802D6A9C();
     s32 i;
+    s32 count;
+    s32 player;
 
-    for (i = 0; i < 4; i++) {
-        fn_802D39B8(fn_802D6A9C(), i, -1);
-        if (fn_8023EBB8(i)) {
-            fn_802D39B8(fn_802D6A9C(), i, fn_8023EF50(i));
+    for (player = 0; player < 4; player++) {
+        fn_802D39B8(fn_802D6A9C(), player, -1);
+        if (fn_8023EBB8(player)) {
+            fn_802D39B8(fn_802D6A9C(), player, fn_8023EF50(player));
         }
     }
 
-    s32 count = self->mCount;
+    count = self->mCount;
     for (i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
             self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&

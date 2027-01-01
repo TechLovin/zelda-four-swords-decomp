@@ -123,3 +123,27 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801B4EC8(UnkActor_801B4D0C* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    switch (self->unk_0x250) {
+        case 2:
+            params.unk_0x1D = 1;
+            params.mPaletteMap.mEntries[2] = 9;
+            break;
+        case 1:
+            params.unk_0x1D = 1;
+            params.mPaletteMap.mEntries[2] = 3;
+            break;
+        case 3:
+            params.unk_0x1D = 1;
+            params.mPaletteMap.mEntries[2] = 4;
+            break;
+    }
+    Mtx_setRotationScale(mtx, lbl_8053EA18, self->mRotationY / lbl_8053EA14, lbl_8053EA18, lbl_8053EA10);
+    params.mMtx = &mtx;
+    fn_801F06F0(self, lbl_8046910C, self->unk_0x24C + 0xC0, lbl_8053EA10, lbl_8053EA10, &params, 7);
+}

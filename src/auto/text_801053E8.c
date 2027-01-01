@@ -100,8 +100,8 @@ static inline void Rect_Copy(Rect* dst, const Rect* src) {
 
 static inline void Rect_Move(Rect* rect, const f32& x, const f32& y) {
     rect->left += x;
-    rect->right += x;
     rect->top += y;
+    rect->right += x;
     rect->bottom += y;
 }
 
@@ -124,10 +124,7 @@ extern "C" BOOL fn_801053E8(UnkActor* self, s32 player) {
     }
     Rect_Copy(&rect, &self->mRect);
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
-        f32 x = self->mPos.x;
-        f32 y = self->mPos.y;
-
-        Rect_Move(&rect, x, y);
+        Rect_Move(&rect, self->mPos.x, self->mPos.y);
         rect.top -= lbl_8053C22C;
         if (fn_8023B0F4(player, &rect, self->mLayer, lbl_8053C228, 0)) {
             fn_8022DF48(player);

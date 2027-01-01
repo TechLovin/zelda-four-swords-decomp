@@ -105,7 +105,7 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 }
 
 static inline u8 UnkActor_unkVirtual_0x54(UnkActor* self) {
-    return self->vtable->unk_0x54(self);
+    return (*(UnkActorVtable**)self)->unk_0x54(self);
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {

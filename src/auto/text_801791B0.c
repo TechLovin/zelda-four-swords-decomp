@@ -120,11 +120,5 @@ void fn_801791B0(UnkActor_801791B0* self) {
         params.unk_0x1D = -1;
         fn_801F06F0(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1);
         fn_801F02BC(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1, 0, 0);
-    } else {
-        UnkColor innerColor;
-        UnkColor outerColor;
-
-        innerColor.value = 0x3F3F1F7F;
-        outerColor.value = 0x3F3F1F3F;
     }
 }

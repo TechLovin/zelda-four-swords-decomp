@@ -3847,6 +3847,34 @@ extern "C" void fn_800AF59C(J2DIndTexMtxInfo* self);        /* J2DIndTexMtx::J2D
 extern "C" void fn_800AF5DC(J2DIndTexOrderInfo* self);      /* J2DIndTexOrder::J2DIndTexOrder() */
 extern "C" u8 lbl_8049A058[];                               /* J2DIndBlockNull's vtable */
 
+void* operator new(u32 size);                /* fn_80084370 */
+void* operator new(u32 size, int alignment); /* fn_800843BC */
+
+/* J2DIndBlockFull and J2DIndBlockNull as classes, for J2DMaterial::createIndBlock */
+class J2DIndBlockFullObj : public J2DIndBlock {
+public:
+    J2DIndBlockFullObj() {
+        fn_80066FFC(mIndTexOrder, (void*)fn_800AF5DC, 0, sizeof(J2DIndTexOrderInfo), 4);
+        fn_80066FFC(mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtxInfo), 3);
+        fn_80066FFC(mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8, sizeof(J2DIndTexCoordScaleInfo), 4);
+        unk_0x08();
+    }
+
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x34 */ virtual ~J2DIndBlockFullObj();
+
+    /* 0x04 */ u8 mIndTexStageNum;
+    /* 0x05 */ J2DIndTexOrderInfo mIndTexOrder[4];
+    /* 0x10 */ J2DIndTexMtxInfo mIndTexMtx[3];
+    /* 0x64 */ J2DIndTexCoordScaleInfo mIndTexCoordScale[4];
+}; // size 0x6C
+
+class J2DIndBlockNullObj : public J2DIndBlock {
+public:
+    /* 0x08 */ virtual void unk_0x08();
+    /* 0x34 */ virtual ~J2DIndBlockNullObj();
+}; // size 0x4
+
 /* J2DIndBlockFull::J2DIndBlockFull() */
 static inline J2DIndBlockFull* J2DIndBlockFull_construct(J2DIndBlockFull* self) {
     self->vtable = lbl_80499BA8;

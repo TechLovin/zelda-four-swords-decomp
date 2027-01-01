@@ -95,5 +95,62 @@ static inline bool isOutsideLayerBox(const UnkActor* self) {
 }
 
 static inline bool isPlayerOnLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
+}
+
+void fn_802051AC(UnkActor* self, s32 arg1) {
+    if (self->unk_0x0C4 && self->mPlayer >= 0 && self->mPlayer < 4) {
+        if (fn_80204638()->unk_0x0 || isUnk354Set(self)) {
+            fn_80230C6C(self->mPlayer);
+        }
+    }
+
+    if (isUnk354Set(self)) {
+        switch (self->mState) {
+            case 3:
+            case 4:
+            case 5:
+            case 7:
+            case 9:
+                break;
+            default:
+                fn_80205E0C(self, 9);
+                break;
+        }
+    }
+
+    if (self->unk_0x348 != 0) {
+        self->unk_0x348--;
+    }
+    if (self->unk_0x349 != 0) {
+        self->unk_0x349--;
+    }
+
+    if (isOutsideLayerBox(self)) {
+        return;
+    }
+
+    switch (self->mState) {
+        case 3:
+        case 4:
+        case 9:
+            break;
+        default:
+            if (!fn_80204638()->unk_0x0 && !isUnk354Set(self)) {
+                TBox2 box;
+
+                fn_801F31C4(self, &box);
+                for (int i = 0; i < 4; i++) {
+                    if (fn_801CCFE4(i) && isPlayerOnLayer(i, self->mLayer) && fn_80239C00(i, &box, self->mLayer) &&
+                        fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
+                        fn_80205E0C(self, 3);
+                        break;
+                    }
+                }
+            }
+            break;
+    }
+
+    fn_801CE0A4(self, arg1);
+    fn_8020FADC(self);
 }

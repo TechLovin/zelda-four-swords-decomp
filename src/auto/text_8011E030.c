@@ -202,21 +202,6 @@ static inline u8 Actor_isTouchingFire(Actor* self) {
     return FALSE;
 }
 
-static inline void removeFromList(s32 id) {
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
-
-    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
-}
-
-static inline void Actor_removeFromList(Actor* self) {
-    UnkStruct_804CB8B0* manager;
-    s32 id;
-
-    id = self->mId;
-    manager = fn_8020D58C();
-    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
-}
-
 static inline void Actor_spawn(Actor* self, s32 type, s32 params) {
     fn_801F9484(fn_801F856C(), type, self->mLayer, &self->mPos, params, -1, -1);
 }

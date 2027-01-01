@@ -105,24 +105,8 @@ extern "C" void fn_803F8050(UnkClass_803FC304* self) {
         (self->*lbl_804B0BDC[3])();
     } else if (fn_80309C4C(lbl_8053AD30, 0x1100, lbl_80529DEC.unk_0x23D + 2)) {
         if (self->mCursor < 3) {
-            s32 i = 0;
-
             self->unk_0x1CC = 13;
-            self->unk_0x240 = 0;
-            self->unk_0x1D0 = 5;
-            if (self->mCursor == 0) {
-                for (; i < 4; i++) {
-                    if (i < self->unk_0x1AC + 2) {
-                        setPlayerBit(lbl_8053AAF8, i);
-                        setPlayerMode(lbl_8053AAF8, i, 1);
-                    } else {
-                        clearPlayerBit(lbl_8053AAF8, i);
-                        clearPlayerMode(lbl_8053AAF8, i);
-                    }
-                }
-            }
-            self->unk_0x1C8 = self->mState;
-            self->mState = 9;
+            selectCursor(self);
         }
         fn_80458880(lbl_8053AF80, 0xB, -1);
     } else if (fn_80309C4C(lbl_8053AD30, 0x200, lbl_80529DEC.unk_0x23D + 2)) {

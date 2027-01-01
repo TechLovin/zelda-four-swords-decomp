@@ -1,3 +1,85 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f;
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox;
+
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x000[0x4];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0xC - 0x8];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x60 - 0x18];
+    /* 0x060 */ UnkBox mHitBox; /* relative to mPos */
+    /* 0x070 */ u8 unk_0x070[0x90 - 0x70];
+    /* 0x090 */ u32 mParams;
+    /* 0x094 */ u16 unk_0x094;
+    /* 0x096 */ u8 unk_0x096[0x98 - 0x96];
+    /* 0x098 */ s32 mDirection;
+    /* 0x09C */ u8 unk_0x09C[0xD8 - 0x9C];
+    /* 0x0D8 */ s32 unk_0x0D8;
+    /* 0x0DC */ u8 unk_0x0DC[0x108 - 0xDC];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ u8 unk_0x10C[0x114 - 0x10C];
+    /* 0x114 */ s32 unk_0x114;
+    /* 0x118 */ u8 unk_0x118[0x238 - 0x118];
+    /* 0x238 */ s32 mTargetId;
+    /* 0x23C */ s32 unk_0x23C;
+} UnkActor;
+
+extern Vec2f lbl_804A0AD8[4];  /* position offset per direction */
+extern UnkBox lbl_804A0B10[8]; /* hit box per direction, 4-7: second set */
+extern const f32 lbl_8053DAC0;
+extern const f32 lbl_8053DAC8;
+
+void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+void fn_801EF510(UnkActor* self);
+s32 fn_801F285C(UnkActor* self, f32* outPos, s32* arg2, s32 arg3, s32 player);
+u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3);
+void* fn_801F666C(void* manager, s32 id);
+void* fn_801F856C(void); /* actor manager */
+void fn_80230FD0(s32 index, s32 arg1);
+u8 fn_80235448(s32 player);
+u8 fn_80237948(s32 index, Vec2f* pos);
+
+static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}
+
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
+    Vec2f_set(center, lbl_8053DAC8 * (self->left - self->right) + self->right,
+              lbl_8053DAC8 * (self->top - self->bottom) + self->bottom);
+}
+
+static inline UnkActor* getTarget(s32 id) {
+    if (id < 0) {
+        return NULL;
+    }
+    return fn_801F666C(fn_801F856C(), id);
+}

@@ -46,6 +46,10 @@ public:
         setCharColor(color);
         setGradColor(color);
     }
+    void setFontColor(JUTColor charColor, JUTColor gradColor) {
+        mCharColor = charColor;
+        mGradColor = gradColor;
+    }
 
     /* 0x000 */ u8 unk_0x000[0x104];
     /* 0x104 */ GXColor mCharColor;
@@ -102,8 +106,8 @@ extern "C" s32 fn_8037F2FC(u32 messageId, s32 scrollTime, u8 arg2, JUTColor colo
         }
 
         f32 scale = fontSizeX / lbl_805430D0;
-        f32 distance = lbl_8053AD78->mTextWidth * scale;
-        distance += lbl_8053A980->getFbWidth();
+        f32 width = lbl_8053AD78->mTextWidth * scale;
+        f32 distance = width + lbl_8053A980->getFbWidth();
         J2DTextBox::TFontSize size;
         size.mSizeX = fontSizeX;
         size.mSizeY = fontSizeY;

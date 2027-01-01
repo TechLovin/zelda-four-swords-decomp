@@ -66,3 +66,45 @@ void fn_803721F4(UnkActor* self);
 void fn_8037AE00(void* self);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 }
+
+static inline bool isInBox(const Vec3f& pos, UnkBox box) {
+    return box.contains(pos);
+}
+
+extern "C" void fn_8037100C(UnkActor* self) {
+    fn_803703C8(self);
+    fn_803721F4(self);
+    fn_80370020(self);
+
+    UnkBox box(Vec2f(lbl_80542E18, lbl_80542DEC), Vec2f(lbl_80542E1C, lbl_80542E20));
+    if (!box.contains(self->mPlayerPos[self->unk_0x39C])) {
+        return;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (!fn_802300EC(i)) {
+            return;
+        }
+    }
+
+    if (self->unk_0x398 == 1) {
+        for (s32 i = 0; i < 4; i++) {
+            if (fn_8023ED8C(i)) {
+                fn_80230C6C(i);
+            }
+        }
+        fn_8022CA6C(0, 0, 0);
+        if (fn_80230AD4(self->unk_0x39C)) {
+            for (s32 i = 0; i < 4; i++) {
+                if (!fn_80230188(i) && fn_802300EC(i)) {
+                    fn_80230AD4(i);
+                }
+            }
+            self->unk_0x230 = 4;
+            fn_8037AE00(lbl_8053AD70);
+            fn_80119998(fn_80119DD0(), 60, 0, 2, 0, 0, 10, 0);
+            self->unk_0x240 = 70;
+            fn_80458FF0(lbl_8053AF80, 0x01000007, 0, 0);
+        }
+    }
+}

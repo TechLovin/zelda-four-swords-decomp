@@ -5144,7 +5144,7 @@ static inline f32 acosRadian(f32 value) {
         return 3.1415927f;
     }
     if (value < 0.0f) {
-        return lbl_80535C20[(u32)(-value * 1023.5f)] + 1.5707964f;
+        return 1.5707964f + lbl_80535C20[(u32)(-value * 1023.5f)];
     }
     return 1.5707964f - lbl_80535C20[(u32)(value * 1023.5f)];
 }
@@ -5241,22 +5241,28 @@ extern "C" void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
 
 #pragma cplusplus on
 extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList) {
-    f32* dstArray = (f32*)buffer->mVtxNrmArray[0];
-    f32* srcArray = self->mDeformData->mVtxNrm;
-    f32* nrmList = self->mNrmList;
-    u16 keyNum = cluster->mKeyNum;
-    int vertexNum = cluster->mVertexNum;
+    f32* dstArray;
+    f32* nrmList;
+    u16 keyNum;
+    int vertexNum;
+    u16 nrmNo;
+    f32* srcArray;
 
-    for (u16 i = 0; i < cluster->mNrmNum; i++) {
-        int nrmIdx = i * 3;
-        f32* nrm = &nrmList[nrmIdx];
+    dstArray = (f32*)buffer->mVtxNrmArray[0];
+    srcArray = self->mDeformData->mVtxNrm;
+    nrmList = self->mNrmList;
+    keyNum = cluster->mKeyNum;
+    vertexNum = cluster->mVertexNum;
 
-        nrm[0] = 0.0f;
-        nrm[1] = 0.0f;
-        nrm[2] = 0.0f;
+    for (nrmNo = 0; nrmNo < cluster->mNrmNum; nrmNo++) {
+        int nrmIdx = nrmNo * 3;
 
-        for (u16 j = 0; j < keyNum; j++) {
-            u32 idx = key[j].mNrmIdx[i];
+        nrmList[nrmIdx + 0] = 0.0f;
+        nrmList[nrmIdx + 1] = 0.0f;
+        nrmList[nrmIdx + 2] = 0.0f;
+
+        for (u16 i = 0; i < keyNum; i++) {
+            u32 idx = key[i].mNrmIdx[nrmNo];
             f32 x;
             f32 y;
             f32 z;
@@ -5277,12 +5283,12 @@ extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
                 z = srcArray[(idx & ~0xE000) * 3 + 2];
             }
 
-            nrm[0] += x * weightList[j];
-            nrm[1] += y * weightList[j];
-            nrm[2] += z * weightList[j];
+            nrmList[nrmIdx + 0] += x * weightList[i];
+            nrmList[nrmIdx + 1] += y * weightList[i];
+            nrmList[nrmIdx + 2] += z * weightList[i];
         }
 
-        fn_8004704C((Vec3f*)nrm, (Vec3f*)nrm);
+        fn_8004704C((Vec3f*)&nrmList[nrmIdx], (Vec3f*)&nrmList[nrmIdx]);
     }
 
     for (u16 i = 0; i < vertexNum; i++) {
@@ -5296,11 +5302,10 @@ extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
         f32 scale = 1.0f / vertex->mNum;
         for (u16 j = 0; j < vertex->mNum; j++) {
             int srcIdx = vertex->mSrcIdx[j] * 3;
-            f32* src = &nrmList[srcIdx];
 
-            average.x += scale * src[0];
-            average.y += scale * src[1];
-            average.z += scale * src[2];
+            average.x += scale * nrmList[srcIdx + 0];
+            average.y += scale * nrmList[srcIdx + 1];
+            average.z += scale * nrmList[srcIdx + 2];
         }
 
         fn_8004704C(&average, &average);
@@ -5312,8 +5317,8 @@ extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
                 int dstIdx = dstNrm * 3;
                 u16 srcNrm = vertex->mSrcIdx[j];
                 int srcIdx = srcNrm * 3;
-                f32* src = &nrmList[srcIdx];
-                f32 angle = acosDegree(average.x * src[0] + average.y * src[1] + average.z * src[2]);
+                f32 angle = acosDegree(average.x * nrmList[srcIdx + 0] + average.y * nrmList[srcIdx + 1] +
+                                       average.z * nrmList[srcIdx + 2]);
 
                 if (angle <= cluster->mMinAngle) {
                     dstArray[dstIdx + 0] = average.x;
@@ -5327,9 +5332,9 @@ extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
                     f32 ratio = (angle - cluster->mMinAngle) / (cluster->mMaxAngle - cluster->mMinAngle);
                     f32 invRatio = 1.0f - ratio;
 
-                    dstArray[dstIdx + 0] = ratio * src[0] + invRatio * average.x;
-                    dstArray[dstIdx + 1] = ratio * src[1] + invRatio * average.y;
-                    dstArray[dstIdx + 2] = ratio * src[2] + invRatio * average.z;
+                    dstArray[dstIdx + 0] = ratio * nrmList[srcIdx + 0] + invRatio * average.x;
+                    dstArray[dstIdx + 1] = ratio * nrmList[srcIdx + 1] + invRatio * average.y;
+                    dstArray[dstIdx + 2] = ratio * nrmList[srcIdx + 2] + invRatio * average.z;
                 }
             }
         }

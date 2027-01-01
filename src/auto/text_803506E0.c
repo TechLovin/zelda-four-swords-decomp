@@ -50,16 +50,18 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 }
 
 s32 fn_803506E0(UnkActor* self) {
-    s32 wasInRange;
-    s32 flags;
-    s32 i;
+    s32 bit;
     s32 j;
+    s32 wasInRange;
+    s32 i;
+    s32 wasSideInRange;
+    s32 flags;
 
     if (!lbl_8053AD40) {
-        Vec2f_set(&lbl_8050AED8[0], lbl_80542614, lbl_805425D8);
-        Vec2f_set(&lbl_8050AED8[1], lbl_80542620, lbl_805425D8);
-        Vec2f_set(&lbl_8050AED8[2], lbl_805425D8, lbl_80542614);
-        Vec2f_set(&lbl_8050AED8[3], lbl_805425D8, lbl_80542620);
+        Vec2f_set(&lbl_8050AED8[0], 32.0f, 0.0f);
+        Vec2f_set(&lbl_8050AED8[1], -32.0f, 0.0f);
+        Vec2f_set(&lbl_8050AED8[2], 0.0f, 32.0f);
+        Vec2f_set(&lbl_8050AED8[3], 0.0f, -32.0f);
         lbl_8053AD40 = 1;
     }
 
@@ -68,22 +70,25 @@ s32 fn_803506E0(UnkActor* self) {
     for (i = 0; i < 4; i++) {
         if (fn_8022F514(i) != 1 || fn_8022CAF8(i) != 5) {
             for (j = 0; j < 4; j++) {
-                f32 x = lbl_8050AED8[j].x + self->mPos.x;
-                f32 y = lbl_8050AED8[j].y + self->mPos.y;
-                f32 rangeSq = lbl_80542618;
-                s32 bit = 1 << j;
-                s32 wasSideInRange = wasInRange & bit;
+                f32 x = lbl_8050AED8[j].x;
+                f32 y = lbl_8050AED8[j].y;
+                f32 rangeSq;
                 Vec3f* pos;
                 f32 dx;
                 f32 dy;
 
+                x += self->mPos.x;
+                y += self->mPos.y;
+                rangeSq = 64.0f;
+                bit = 1 << j;
+                wasSideInRange = wasInRange & bit;
                 if (wasSideInRange) {
-                    rangeSq = square(lbl_8054261C + self->unk_0x260);
+                    rangeSq = square(8.0f + self->unk_0x260);
                 }
                 pos = fn_8023E724(i);
                 dx = x - pos->x;
                 dy = y - pos->y;
-                if (square(dx) + square(dy) < rangeSq && lbl_805425D8 == fn_8023E724(i)->z) {
+                if (square(dx) + square(dy) < rangeSq && 0.0f == fn_8023E724(i)->z) {
                     if (!wasSideInRange) {
                         fn_801F0E34(self, 0x30009, 0);
                     }

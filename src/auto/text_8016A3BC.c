@@ -92,23 +92,62 @@ void dtor_800C7918(void);
 
 inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
 
-struct J3DMaterialAnm {
-    J3DMaterialAnm() {
-        vtable = lbl_8049AA18;
-        fn_80066FFC(mMatColorAnm, (void*)fn_800DFA80, (void*)dtor_800C781C, 0x8, 2);
-        fn_80066FFC(mTexMtxAnm, (void*)fn_800DFABC, (void*)dtor_800C7858, 0x8, 8);
-        fn_80066FFC(mTexNoAnm, (void*)fn_800DFA98, (void*)dtor_800C7894, 0xC, 8);
-        fn_80066FFC(mTevColorAnm, (void*)fn_800DFAEC, (void*)dtor_800C78DC, 0x8, 4);
-        fn_80066FFC(mTevKColorAnm, (void*)fn_800DFAD4, (void*)dtor_800C7918, 0x8, 4);
-        fn_800C73EC(this);
-    }
+struct J3DMatColorAnm {
+    J3DMatColorAnm();  /* fn_800DFA80 */
+    ~J3DMatColorAnm(); /* dtor_800C781C */
 
-    /* 0x00 */ void* vtable;
-    /* 0x04 */ u32 mMatColorAnm[2][2];
-    /* 0x14 */ u32 mTexMtxAnm[8][2];
-    /* 0x54 */ u32 mTexNoAnm[8][3];
-    /* 0xB4 */ u32 mTevColorAnm[4][2];
-    /* 0xD4 */ u32 mTevKColorAnm[4][2];
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ void* mAnmColor;
+}; /* size = 0x8 */
+
+struct J3DTexMtxAnm {
+    J3DTexMtxAnm();  /* fn_800DFABC */
+    ~J3DTexMtxAnm(); /* dtor_800C7858 */
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ void* mAnmTransform;
+}; /* size = 0x8 */
+
+struct J3DTexNoAnm {
+    J3DTexNoAnm();  /* fn_800DFA98 */
+    ~J3DTexNoAnm(); /* dtor_800C7894 */
+
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u16 mAnmIndex;
+    /* 0x6 */ u16 mAnmFlag;
+    /* 0x8 */ void* mAnmTexPattern;
+}; /* size = 0xC */
+
+struct J3DTevColorAnm {
+    J3DTevColorAnm();  /* fn_800DFAEC */
+    ~J3DTevColorAnm(); /* dtor_800C78DC */
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ void* mAnmTevReg;
+}; /* size = 0x8 */
+
+struct J3DTevKColorAnm {
+    J3DTevKColorAnm();  /* fn_800DFAD4 */
+    ~J3DTevKColorAnm(); /* dtor_800C7918 */
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ void* mAnmTevReg;
+}; /* size = 0x8 */
+
+struct J3DMaterialAnm {
+    J3DMaterialAnm() { fn_800C73EC(this); }
+
+    /* 0x08 */ virtual ~J3DMaterialAnm(); /* fn_800C774C */
+
+    /* 0x04 */ J3DMatColorAnm mMatColorAnm[2];
+    /* 0x14 */ J3DTexMtxAnm mTexMtxAnm[8];
+    /* 0x54 */ J3DTexNoAnm mTexNoAnm[8];
+    /* 0xB4 */ J3DTevColorAnm mTevColorAnm[4];
+    /* 0xD4 */ J3DTevKColorAnm mTevKColorAnm[4];
 }; /* size = 0xF4 */
 
 struct J3DVertexBuffer {

@@ -48,7 +48,6 @@ typedef struct UnkActor {
 extern Vec2f lbl_804A0AD8[4];  /* position offset per direction */
 extern UnkBox lbl_804A0B10[8]; /* hit box per direction, 4-7: second set */
 extern const f32 lbl_8053DAC0;
-extern const f32 lbl_8053DAC8;
 
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_801EF510(UnkActor* self);

@@ -68,3 +68,19 @@ static inline s32 getLeader(s32 index) {
     }
     return fn_80240644(lbl_8053AC90->unk_0x4[index]);
 }
+
+u8 fn_8023C830(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0;
+    }
+    if (checkPlayer80240670(index)) {
+        return 0;
+    }
+    if (hasLeader(index)) {
+        return fn_80247C0C(lbl_8053AC90->unk_0x4[getLeader(index)]);
+    }
+    return fn_80247C0C(lbl_8053AC90->unk_0x4[index]);
+}

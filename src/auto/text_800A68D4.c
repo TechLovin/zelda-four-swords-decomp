@@ -5083,10 +5083,10 @@ extern "C" void fn_800B1FAC(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 hei
     if (self->mMaterial == 0 || self->mMaterial->mVisible) {
         fn_8005FDF4(drawMtx, 0);
 
-        JUTColor color0(self->mCornerColor[0]);
-        JUTColor color1(self->mCornerColor[1]);
-        JUTColor color2(self->mCornerColor[2]);
-        JUTColor color3(self->mCornerColor[3]);
+        JUTColor color0 = *(JUTColor*)&self->mCornerColor[0];
+        JUTColor color1 = *(JUTColor*)&self->mCornerColor[1];
+        JUTColor color2 = *(JUTColor*)&self->mCornerColor[2];
+        JUTColor color3 = *(JUTColor*)&self->mCornerColor[3];
         if (self->mMaterial != 0) {
             if (((J2DColorBlock*)&self->mMaterial->mMatColor)->mColorChan[1].getMatSrc() == 1) {
                 if (self->mMaterial->getMaterialAlphaCalc() == 1) {

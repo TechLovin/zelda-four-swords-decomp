@@ -2007,7 +2007,7 @@ config.libs = [
             Object(NonMatching, "auto/text_801A0F90.c"),
             Object(NonMatching, "auto/text_801A17B8.c"),
             Object(Matching, "auto/text_801A2F90.c"),
-            Object(NonMatching, "auto/text_801A3068.c"),
+            Object(Matching, "auto/text_801A3068.c"),
             Object(NonMatching, "auto/text_801A3388.c"),
             Object(NonMatching, "auto/text_801A35AC.c"),
             Object(NonMatching, "auto/text_801A3610.c"),

@@ -109,10 +109,14 @@ static inline u8 RingIndex_getIndex(RingIndex* self) {
     return self->index;
 }
 
-static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
+static inline void RingIndex_setIndex(RingIndex* self, const u8& index) {
     if (index < self->count) {
         self->index = index;
     }
+}
+
+static inline void RingIndex_setReversed(RingIndex* self, u8 reversed) {
+    self->reversed = reversed;
 }
 
 /* Indices of the entries before and after the current one. */

@@ -629,7 +629,6 @@ extern "C" void fn_80036420(JASTrack* track) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma dont_inline on /* fn_80036420 calls it */
 void fn_80036750(JASTrack* track) {
     s32 i;
 
@@ -1048,15 +1047,13 @@ void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
-        TChannelMgr* mgr = track->mChannelMgrs[i];
-        if (mgr) {
-            fn_800394DC(mgr, value);
+        if (track->mChannelMgrs[i]) {
+            fn_800394DC(track->mChannelMgrs[i], value);
         }
     }
     for (int i = 0; i < 16; i++) {
-        JASTrack* child = track->mChildren[i];
-        if (child) {
-            fn_8003814C(child, value);
+        if (track->mChildren[i]) {
+            fn_8003814C(track->mChildren[i], value);
         }
     }
 }

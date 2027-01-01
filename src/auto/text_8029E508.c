@@ -95,13 +95,10 @@ static inline void setTileAt(s32 index, s32 layer, s32 tile) {
 static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, s32 tile) {
     UnkVec2_80226AE0 tilePos;
     s32 slot;
-    s32 index;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
-    index = self->mTileIndex;
-    fn_802D782C(fn_802D6A9C(), 1);
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
+    writeTile(layer, self->mTileIndex, tile);
     slot = fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex);
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);

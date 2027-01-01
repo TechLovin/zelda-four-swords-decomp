@@ -52,3 +52,37 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
+extern const f32 lbl_805416C8; /* 0.0f */
+extern const f32 lbl_805416D8; /* 1.0f */
+extern const f32 lbl_805416E8; /* 0.5f */
+void fn_8030C5F0(UnkView_8030C5F0* self, const Vec3f* pos, u8 useScissor, u8 normalized, Vec3f* out) {
+    Vec3f viewPos;
+    f32 x;
+    f32 y;
+    f32 vx;
+    f32 vy;
+    f32 vz;
+
+    fn_80046E84(self->mViewMtx, pos, &viewPos);
+    vx = viewPos.x;
+    vy = viewPos.y;
+    vz = viewPos.z;
+    y = vx * self->mProjMtx[1][0] + vy * self->mProjMtx[1][1] + vz * self->mProjMtx[1][2] +
+        lbl_805416D8 * self->mProjMtx[1][3];
+    x = vx * self->mProjMtx[0][0] + vy * self->mProjMtx[0][1] + vz * self->mProjMtx[0][2] +
+        lbl_805416D8 * self->mProjMtx[0][3];
+
+    if (normalized) {
+        out->x = lbl_805416E8 * (lbl_805416D8 + x);
+        out->y = lbl_805416E8 * (lbl_805416D8 - y);
+    } else if (useScissor) {
+        UnkScissor_8030C5F0* scissor = &self->unk_0x144;
+
+        out->x = scissor->left + lbl_805416E8 * (lbl_805416D8 + x) * (scissor->right - scissor->left);
+        out->y = scissor->top + lbl_805416E8 * (lbl_805416D8 - y) * (scissor->bottom - scissor->top);
+    } else {
+        out->x = lbl_805416E8 * (lbl_805416D8 + x) * getFbWidth(lbl_8053A980);
+        out->y = lbl_805416E8 * (lbl_805416D8 - y) * getEfbHeight(lbl_8053A980);
+    }
+    out->z = lbl_805416C8;
+}

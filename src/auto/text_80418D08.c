@@ -215,3 +215,77 @@ extern UnkStruct_8053AEC8* lbl_8053AEC8;
 u8 fn_8022B1AC(void);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80418D08(UnkScreen_80418D08* self, s32 player, u8 force) {
+    f32 oldFade = self->mFade[player];
+    f32 oldTimerFade = self->mTimerFade[player];
+
+    if (!self->isShown(player)) {
+        if (self->mFade[player] > 0.0f) {
+            self->mFade[player] -= 0.1f;
+        } else {
+            self->mFade[player] = 0.0f;
+        }
+        lbl_8053AB10->unk_0x20->unk_0x217[player] = 1;
+    } else if (lbl_80529DEC.unk_0xD8[player] == 0 && lbl_8053AEC8->unk_0x5E == 0) {
+        if (self->mFade[player] > 0.6f) {
+            self->mFade[player] -= 0.1f;
+            if (self->mFade[player] <= 0.6f) {
+                self->mFade[player] = 0.6f;
+            }
+        } else if (self->mFade[player] < 0.6f) {
+            self->mFade[player] += 0.1f;
+            if (self->mFade[player] >= 0.6f) {
+                self->mFade[player] = 0.6f;
+            }
+        }
+    } else {
+        if (self->mFade[player] < 1.0f) {
+            self->mFade[player] += 0.1f;
+        } else {
+            self->mFade[player] = 1.0f;
+        }
+    }
+
+    if (oldFade != self->mFade[player] || force) {
+        if (!(self->unk_0x28F & (u8)(1 << player)) && !fn_8022B1AC()) {
+            if (self->mTimerFade[player] > 0.0f) {
+                self->mTimerFade[player] -= 0.1f;
+            } else {
+                self->mTimerFade[player] = 0.0f;
+            }
+        } else if (lbl_80529DEC.unk_0xD8[player] == 0 && lbl_8053AEC8->unk_0x5E == 0) {
+            if (self->mTimerFade[player] > 0.6f) {
+                self->mTimerFade[player] -= 0.1f;
+                if (self->mTimerFade[player] <= 0.6f) {
+                    self->mTimerFade[player] = 0.6f;
+                }
+            } else if (self->mTimerFade[player] < 0.6f) {
+                self->mTimerFade[player] += 0.1f;
+                if (self->mTimerFade[player] >= 0.6f) {
+                    self->mTimerFade[player] = 0.6f;
+                }
+            }
+        } else {
+            if (self->mTimerFade[player] < 1.0f) {
+                self->mTimerFade[player] += 0.1f;
+            } else {
+                self->mTimerFade[player] = 1.0f;
+            }
+        }
+
+        if (oldFade != self->mFade[player] || oldTimerFade != self->mTimerFade[player] || force) {
+            for (s32 i = 0; i < 8; i++) {
+                self->unk_0x008[player]->search(lbl_8048DF40[i])->setAlpha(self->unk_0x250[0] * self->mFade[player]);
+                self->unk_0x008[player]->search(lbl_8048DFC0[i])->setAlpha(self->unk_0x250[1] * self->mFade[player]);
+                self->unk_0x008[player]->search(lbl_8048DF80[i])->setAlpha(self->unk_0x250[2] * self->mFade[player]);
+                self->unk_0x008[player]->search(lbl_8048E000[i])->setAlpha(self->unk_0x250[3] * self->mFade[player]);
+            }
+            for (s32 i = 0; i < 6; i++) {
+                self->unk_0x02C[player]->search(lbl_8048DDD0[i])->setAlpha(self->unk_0x27B[i] * self->mTimerFade[player]);
+            }
+        }
+    }
+}
+#pragma cplusplus reset

@@ -315,6 +315,11 @@ struct JASThreadCallStack {
     };
 };
 
+/* JKRThread::sendMessage */
+static inline BOOL JASThread_sendMessage(JASThread* self, OSMessage message) {
+    return fn_80042F1C(&self->mMessageQueue, message, 0);
+}
+
 /* JKRThread::waitMessageBlock */
 static inline OSMessage JASThread_waitMessageBlock(JASThread* self) {
     OSMessage message;
@@ -541,7 +546,7 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80029300(JASThread* self, JASThreadCallback callback, const void* msg, u32 size) {
-    JASThreadCallStack* command = JASThread_allocCallStack(callback, msg, size);
+    JASThreadCallStack* command = JASThread_allocCallStack(self, callback, msg, size);
     if (command == 0) {
         return 0;
     }

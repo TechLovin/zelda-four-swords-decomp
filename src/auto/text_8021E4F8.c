@@ -121,30 +121,6 @@ static inline void approach(f32* value, f32 target, f32 frames) {
     }
 }
 
-static inline s16 clampShort(s16 value, s16 min, s16 max) {
-    if (value > max) {
-        value = max;
-    } else if (value < min) {
-        value = min;
-    }
-    return value;
-}
-
-/* angle per frame on a circle: slower the further away, never more than turn */
-static inline s16 getTurnSpeed(f32 distance, f32 radius, s16 turn) {
-    if (distance > 0.001f) {
-        s16 speed = 1.0f / distance * (turn * radius);
-
-        if (speed > turn) {
-            speed = turn;
-        } else if (speed < 0x200) {
-            speed = 0x200;
-        }
-        turn = speed;
-    }
-    return turn;
-}
-
 static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
     f32 cos = cosShort(angle);
     f32 sin = sinShort(angle);

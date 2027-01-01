@@ -24,6 +24,21 @@ typedef struct UnkStruct_800FD498 {
     /* 0x04 */ UnkEntry_800FD498* mEntries[1];
 } UnkStruct_800FD498;
 
+extern const f32 lbl_8053C0B4; /* 0.5f */
+extern const f32 lbl_8053C0B8; /* 0.0f */
+extern const f32 lbl_8053C0C0; /* 3.0f */
+extern const f32 lbl_8053C0D4; /* 10.0f */
+
+static inline f32 sqrtf(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_8053C0B8) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return x * (lbl_8053C0B4 * guess * (lbl_8053C0C0 - x * (guess * guess)));
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
@@ -44,5 +59,13 @@ s32 fn_800FE25C(UnkStruct_800FD498* self, u8 idx) {
         return self->mEntries[self->unk_0x03]->mType;
     }
     return self->mEntries[idx]->mType;
+}
+
+void fn_800FE294(Vec3f* dst, UnkStruct_800FD498* self, u8 idx) {
+    if (idx == 0xFF) {
+        Vec3f_copy(dst, &self->mEntries[self->unk_0x03]->mPos);
+    } else {
+        Vec3f_copy(dst, &self->mEntries[idx]->mPos);
+    }
 }
 

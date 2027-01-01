@@ -101,17 +101,19 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 extern "C" void fn_80222730(UnkActor* self) {
     s32 layer = self->mLayer;
     const UnkRect& box = fn_802D6A9C()->getLayerBox(layer);
+    f32 y;
+    f32 x;
+    f32 distance;
     f32 width = 0.5f * box.getWidth();
-    f32 distance = 64.0f + (32.0f + box.getHeight());
-    s32 count = (s32)(0.0625f * width) + 1;
-    f32 x = self->mPos.x - 0.5f * width;
-    f32 y = box.top - 32.0f;
+    s32 count;
     s32 i;
 
+    distance = 64.0f + (32.0f + box.getHeight());
+    count = (s32)(0.0625f * width) + 1;
+    x = self->mPos.x - 0.5f * width;
+    y = box.top - 32.0f;
     for (i = 0; i < count; i++) {
-        f32 offsetY = 15.0f * getRandomSignedF();
-        f32 offsetX = 7.0f * getRandomSignedF();
-        Vec3f pos(x + offsetX, y + offsetY, 0.0f);
+        Vec3f pos(x + getRandomRangeF(7.0f), y + getRandomRangeF(15.0f), 0.0f);
         s32 id = fn_801F9484(fn_801F856C(), 'OKTM', self->mLayer, &pos, 5, -1, -1);
 
         if (id >= 0) {

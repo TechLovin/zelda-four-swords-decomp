@@ -842,6 +842,40 @@ s16* fn_80429918(s32 numSamples) {
     return lbl_8052AD40[lbl_8053AE94];
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 textureWidth, s16 textureHeight,
+                 s16 polygonWidth, s16 polygonHeight) {
+    GXTexObj yTexture;
+    GXTexObj uTexture;
+    GXTexObj vTexture;
+
+    fn_8005D6E0(&yTexture, yImage, textureWidth, textureHeight, 1, 0, 0, 0);
+    fn_8005D974(&yTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    fn_8005DC74(&yTexture, 0);
+
+    fn_8005D6E0(&uTexture, uImage, textureWidth >> 1, textureHeight >> 1, 1, 0, 0, 0);
+    fn_8005D974(&uTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    fn_8005DC74(&uTexture, 1);
+
+    fn_8005D6E0(&vTexture, vImage, textureWidth >> 1, textureHeight >> 1, 1, 0, 0, 0);
+    fn_8005D974(&vTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    fn_8005DC74(&vTexture, 2);
+
+    fn_8005C24C(0x80, 7, 4); /* GX_QUADS, GX_VTXFMT7 */
+    fn_80429DF4(x, y, 0);
+    fn_80429DE4(0, 0);
+    fn_80429DF4(x + polygonWidth, y, 0);
+    fn_80429DE4(1, 0);
+    fn_80429DF4(x + polygonWidth, y + polygonHeight, 0);
+    fn_80429DE4(1, 1);
+    fn_80429DF4(x, y + polygonHeight, 0);
+    fn_80429DE4(0, 1);
+    fn_80429DE0();
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void fn_80429DE0(void) {
 
 }
@@ -1375,7 +1409,16 @@ u8 fn_8042B148(void) {
 void fn_8042BD84(THPFileInfo* info, s16* block) {
     s32 k;
     s32 t;
-    s16 diff;
+    s32 diff;
+    s32 rrrr;
+    s32 ssss;
+    s32 cnt1;
+    s32 tmp;
+    s32 cnt33;
+    u32 cnt;
+    u32 cb;
+    u32 v;
+    u32* file;
 
     __dcbz(block, 0);
     t = fn_8042BF54(info, lbl_8053AE28);
@@ -1384,32 +1427,36 @@ void fn_8042BD84(THPFileInfo* info, s16* block) {
     __dcbz(block, 64);
 
     if (t != 0) {
-        s32 cnt = info->cnt;
-        s32 cnt33 = 33 - cnt;
-        u32 cb = info->currByte;
-        s32 over = t - cnt33;
-        s32 cnt1 = cnt - 1;
-        u32 v;
+        cnt = info->cnt;
+        cnt33 = 33 - cnt;
+        cb = info->currByte;
+        tmp = t - cnt33;
+        cnt1 = cnt - 1;
 
-        if (over <= 0) {
-            info->cnt = cnt + t;
-            v = cb << cnt1;
-            diff = v >> (32 - t);
+        if (tmp <= 0) {
+            v = cnt + t;
+            cnt = cb << cnt1;
+            info->cnt = v;
+            v = 32 - t;
+            diff = cnt >> v;
         } else {
-            u32* file;
-
             v = cb << cnt1;
             file = (u32*)info->file;
             cb = *++file;
+            tmp++;
             info->currByte = cb;
-            v = (cb >> cnt33) + v;
+            cb >>= cnt33;
+            v = cb + v;
             info->file = (u8*)file;
-            info->cnt = over + 1;
-            diff = v >> (32 - t);
+            info->cnt = tmp;
+            tmp = 32 - t;
+            diff = v >> tmp;
         }
 
-        if (__cntlzw(diff) > 32 - t) {
-            diff = (-1 << t) + diff + 1;
+        if (__cntlzw((s16)diff) > 32 - t) {
+            v = -1 << t;
+            diff = v + diff;
+            diff = (s16)(diff + 1);
         }
     }
 
@@ -1417,46 +1464,132 @@ void fn_8042BD84(THPFileInfo* info, s16* block) {
     block[0] = info->components[2].predDC += diff;
 
     for (k = 1; k < 64; k++) {
-        s32 rs = fn_8042BF54(info, lbl_8053AE34);
-        s32 ssss = rs & 15;
-        s32 rrrr = rs >> 4;
+        ssss = fn_8042BF54(info, lbl_8053AE34);
+        rrrr = ssss >> 4;
+        ssss &= 15;
 
         if (ssss != 0) {
-            s32 cnt;
-            s32 cnt33;
-            u32 cb;
-            s32 over;
-            s32 cnt1;
-            u32 v;
-
             k += rrrr;
             cnt = info->cnt;
             cnt33 = 33 - cnt;
             cb = info->currByte;
-            over = ssss - cnt33;
+            tmp = ssss - cnt33;
             cnt1 = cnt - 1;
 
-            if (over <= 0) {
-                info->cnt = cnt + ssss;
-                v = cb << cnt1;
-                rrrr = v >> (32 - ssss);
+            if (tmp <= 0) {
+                v = cnt + ssss;
+                cnt = cb << cnt1;
+                info->cnt = v;
+                v = 32 - ssss;
+                rrrr = cnt >> v;
             } else {
-                u32* file;
+                v = cb << cnt1;
+                file = (u32*)info->file;
+                cb = *++file;
+                tmp++;
+                info->currByte = cb;
+                cb >>= cnt33;
+                v = cb + v;
+                info->file = (u8*)file;
+                info->cnt = tmp;
+                tmp = 32 - ssss;
+                rrrr = v >> tmp;
+            }
 
+            if (__cntlzw(rrrr) > 32 - ssss) {
+                v = -1 << ssss;
+                rrrr = v + rrrr;
+                rrrr = rrrr + 1;
+            }
+            block[lbl_8048F270[k]] = rrrr;
+        } else {
+            if (rrrr != 15) {
+                break;
+            }
+            k += 15;
+        }
+    }
+}
+
+extern THPHuffmanTab* lbl_8053AE24;
+extern THPHuffmanTab* lbl_8053AE30;
+extern const u8 lbl_8048F270[];
+s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h);
+void fn_8042C1CC(THPFileInfo* info, s16* block) {
+    s32 t;
+    s16 diff;
+    s32 k;
+    s32 ssss;
+    s32 rrrr;
+    u32 cb;
+    u32 cnt;
+    s32 code;
+    s32 tmp;
+    u32 cnt1;
+    u32 v;
+    u32* file;
+
+    __dcbz(block, 0);
+    t = fn_8042BF54(info, lbl_8053AE24);
+    __dcbz(block, 32);
+    diff = 0;
+    __dcbz(block, 64);
+
+    if (t) {
+        cnt = info->cnt;
+        code = 33 - cnt;
+        cb = info->currByte;
+        tmp = t - code;
+        cnt1 = cnt - 1;
+        if (tmp <= 0) {
+            info->cnt = cnt + t;
+            diff = (cb << cnt1) >> (32 - t);
+        } else {
+            v = cb << cnt1;
+            file = (u32*)info->file;
+            cb = *++file;
+            info->currByte = cb;
+            v = (cb >> code) + v;
+            info->file = (u8*)file;
+            info->cnt = tmp + 1;
+            diff = v >> (32 - t);
+        }
+        if (__cntlzw(diff) > 32 - t) {
+            diff += (-1 << t) + 1;
+        }
+    }
+    __dcbz(block, 96);
+    info->components[1].predDC += diff;
+    block[0] = info->components[1].predDC;
+
+    for (k = 1; k < 64; k++) {
+        ssss = fn_8042BF54(info, lbl_8053AE30);
+        rrrr = ssss >> 4;
+        ssss &= 15;
+        if (ssss) {
+            k += rrrr;
+            cnt = info->cnt;
+            code = 33 - cnt;
+            cb = info->currByte;
+            tmp = ssss - code;
+            cnt1 = cnt - 1;
+            if (tmp <= 0) {
+                info->cnt = cnt + ssss;
+                v = (cb << cnt1) >> (32 - ssss);
+            } else {
                 v = cb << cnt1;
                 file = (u32*)info->file;
                 cb = *++file;
                 info->currByte = cb;
-                v = (cb >> cnt33) + v;
+                v = (cb >> code) + v;
                 info->file = (u8*)file;
-                info->cnt = over + 1;
-                rrrr = v >> (32 - ssss);
+                info->cnt = tmp + 1;
+                v = v >> (32 - ssss);
             }
-
-            if (__cntlzw(rrrr) > 32 - ssss) {
-                rrrr = (-1 << ssss) + rrrr + 1;
+            if (__cntlzw(v) > 32 - ssss) {
+                v += (-1 << ssss) + 1;
             }
-            block[lbl_8048F270[k]] = rrrr;
+            block[lbl_8048F270[k]] = v;
         } else {
             if (rrrr != 15) {
                 break;
@@ -1559,7 +1692,7 @@ void fn_8042D144(void) {
 }
 
 u8 fn_8042D20C(void) {
-    u8 t_class, id, i, tab_index;
+    u8 i, id, t_class, tab_index;
     u16 length, num;
 
     lbl_8053AE3C = lbl_8053AE70;
@@ -1570,10 +1703,10 @@ u8 fn_8042D20C(void) {
 
     for (;;) {
         i = *(lbl_8053AE74->file)++;
+        lbl_8053AE38 = lbl_8053AE74->file;
         id = (u8)(i & 15);
         t_class = (u8)(i >> 4);
         tab_index = (u8)((id << 1) + t_class);
-        lbl_8053AE38 = lbl_8053AE74->file;
         num = 0;
 
         for (i = 0; i < 16; i++) {

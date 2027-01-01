@@ -173,7 +173,7 @@ static inline Vec3f getRingPos(UnkOwner_800F953C* owner) {
     f32 radius = lbl_8049C634[ring];
     f32 x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
     f32 y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
-    f32 z = (f32)(ring * 13) + (10.0f + owner->mPos.z);
+    f32 z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
     Vec3f pos(x, y, z);
     owner->mCount++;
     return pos;
@@ -207,15 +207,15 @@ extern "C" void fn_800F9170(UnkActor_800F953C* self) {
 
         Vec3f_copy(&diff, &self->mOwner->mPos);
         Vec3f_sub(&diff, &self->mPos);
-        if (fn_80047090(&diff) < lbl_8053C01C && self->mTimer > 80) {
+        if (fn_80047090(&diff) < 40.0f && self->mTimer > 80) {
             self->mState = 1;
         }
 
         Vec3f_normalize(&diff);
-        Vec3f_scale(&diff, lbl_8053BFC8);
-        diff.z = lbl_8053BFAC;
-        if (self->mPos.z < lbl_8053BFFC || self->mTimer < 80) {
-            diff.x = diff.y = diff.z = lbl_8053BFAC;
+        Vec3f_scale(&diff, 0.8f);
+        diff.z = 0.0f;
+        if (self->mPos.z < 10.0f || self->mTimer < 80) {
+            diff.x = diff.y = diff.z = 0.0f;
         }
         self->mVelocity.x = diff.x;
         self->mVelocity.y = diff.y;
@@ -223,8 +223,8 @@ extern "C" void fn_800F9170(UnkActor_800F953C* self) {
         Vec3f_add(&self->mPos, &self->mVelocity);
 
         self->mBounceAngle += 0x480;
-        self->mPos.z = lbl_8053C020 * __fabsf(JMASSin(self->mBounceAngle));
-        if (self->mPos.z <= lbl_8053BFE8) {
+        self->mPos.z = 25.0f * __fabsf(JMASSin(self->mBounceAngle));
+        if (self->mPos.z <= 1.5f) {
             fn_801F0E34(self, 0x50083, 0);
         }
     }

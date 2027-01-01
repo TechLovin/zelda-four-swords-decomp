@@ -704,7 +704,7 @@ s32 fn_80034E3C(void* unused, JASTrack* track) {
         values[i] = JASSeqReader_readByte(&track->mReader);
         switch (types[i]) {
         case 2:
-            values[i] += (u32)track->mReader.mBase;
+            values[i] = (u32)(track->mReader.mBase + values[i]);
             break;
         case 3:
         case 4:

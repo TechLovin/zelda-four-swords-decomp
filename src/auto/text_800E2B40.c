@@ -1847,7 +1847,7 @@ void fn_800E5FC4(JFWDisplay* self) {
     }
 }
 
-#pragma cplusplus reset
+
 void fn_800E6198(JFWDisplay* self) {
     s32 interval = lbl_8053A988;
     s32 frameTime = self->unk_0x30 * 2;

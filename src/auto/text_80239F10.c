@@ -74,3 +74,29 @@ static inline u8 callPlayer_80270A04(s32 index) {
     return fn_80270A04(lbl_8053AC90->unk_0x4[index]);
 }
 
+BOOL fn_80239F10(void) {
+    s32 count;
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return FALSE;
+    }
+    if (lbl_8053AAF8->unk_0x7F) {
+        return FALSE;
+    }
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+            if (callPlayer_802413E8(i)) {
+                return FALSE;
+            }
+            if (callPlayer_8024BBB0(i)) {
+                return FALSE;
+            }
+            if (!callPlayer_80270A04(i)) {
+                count++;
+            }
+        }
+    }
+    return count <= 1;
+}

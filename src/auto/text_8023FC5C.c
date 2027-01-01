@@ -218,10 +218,10 @@ static inline s32 getTurn(const UnkPlayer* player) {
 
 /* position of this player behind the leader, 0 for the leader */
 static inline s32 getOrder(const UnkPlayer* player) {
-    s32 num;
-    s32 i;
-    s32 leader;
     s32 index;
+    s32 leader;
+    s32 i;
+    s32 num;
 
     if (player->mLeader < 0) {
         return 0;
@@ -253,8 +253,8 @@ static inline bool isInactive(UnkPlayer* player) {
 
 #pragma cplusplus on
 extern "C" u8 fn_8023FC5C(UnkPlayer* self) {
-    if (self->isControllable()) {
-        if (self->getMode() == 4 && self->isInactive() && self->unk_0xCFE == 0 && !self->unk_0x454) {
+    if (isControllable(self)) {
+        if (getMode(self) == 4 && isInactive(self) && self->unk_0xCFE == 0 && !self->unk_0x454) {
             return self->unk_0xCA0 >> 1;
         }
         return self->unk_0xCA0;

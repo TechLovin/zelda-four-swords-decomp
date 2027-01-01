@@ -862,8 +862,40 @@ typedef struct J2DMaterialInitData {
     /* 0xE6 */ u8 unk_0xE6[0xE8 - 0xE6];
 } J2DMaterialInitData; // size 0xE8
 
+/* The MAT1 block of a screen file: offsets from the block's start */
+typedef struct J2DMaterialBlock {
+    /* 0x00 */ u32 mType;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u16 mMaterialNum;
+    /* 0x0A */ u8 unk_0x0A[0x2];
+    /* 0x0C */ u32 mMaterialInitDataOffset;
+    /* 0x10 */ u32 mMaterialIDOffset;
+    /* 0x14 */ u32 mNameTableOffset;
+    /* 0x18 */ u32 mIndInitDataOffset;
+    /* 0x1C */ u32 mCullModeOffset;
+    /* 0x20 */ u32 mMatColorOffset;
+    /* 0x24 */ u32 mColorChanNumOffset;
+    /* 0x28 */ u32 mColorChanInfoOffset;
+    /* 0x2C */ u32 mTexGenNumOffset;
+    /* 0x30 */ u32 mTexCoordInfoOffset;
+    /* 0x34 */ u32 mTexMtxInfoOffset;
+    /* 0x38 */ u32 mTexNoOffset;
+    /* 0x3C */ u32 mFontNoOffset;
+    /* 0x40 */ u32 mTevOrderInfoOffset;
+    /* 0x44 */ u32 mTevColorOffset;
+    /* 0x48 */ u32 mTevKColorOffset;
+    /* 0x4C */ u32 mTevStageNumOffset;
+    /* 0x50 */ u32 mTevStageInfoOffset;
+    /* 0x54 */ u32 mTevSwapModeInfoOffset;
+    /* 0x58 */ u32 mTevSwapModeTableInfoOffset;
+    /* 0x5C */ u32 mAlphaCompInfoOffset;
+    /* 0x60 */ u32 mBlendInfoOffset;
+    /* 0x64 */ u32 mDitherOffset;
+} J2DMaterialBlock; // size 0x68
+
 typedef struct J2DMaterialFactory {
-    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x00 */ u16 mMaterialNum;
+    /* 0x02 */ u8 unk_0x02[0x2];
     /* 0x04 */ J2DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;
     /* 0x0C */ J2DIndInitData* mpIndInitData;
@@ -3643,6 +3675,78 @@ extern "C" void fn_800AF174(J2DMaterial* self) {
         fn_800ADEAC((J2DPEBlock*)&self->unk_0x78);
     }
 }
+
+#pragma cplusplus on
+extern "C" void* fn_800843BC(u32 size, int alignment); /* operator new(u32, int) */
+extern "C" J2DTevBlock* fn_800AF1F8(s32 stageNum, bool noAlign) {
+    if (noAlign) {
+        if (stageNum <= 1) {
+            J2DTevBlock1* block = (J2DTevBlock1*)fn_80084370(sizeof(J2DTevBlock1));
+            if (block != NULL) {
+                block = fn_800A718C(block);
+            }
+            return (J2DTevBlock*)block;
+        } else if (stageNum == 2) {
+            J2DTevBlock2* block = (J2DTevBlock2*)fn_80084370(sizeof(J2DTevBlock2));
+            if (block != NULL) {
+                block = fn_800A80B4(block);
+            }
+            return block;
+        } else if (stageNum <= 4) {
+            J2DTevBlock4* block = (J2DTevBlock4*)fn_80084370(sizeof(J2DTevBlock4));
+            if (block != NULL) {
+                block = fn_800A945C(block);
+            }
+            return block;
+        } else if (stageNum <= 8) {
+            J2DTevBlock8* block = (J2DTevBlock8*)fn_80084370(sizeof(J2DTevBlock8));
+            if (block != NULL) {
+                block = fn_800AAB84(block);
+            }
+            return block;
+        } else {
+            J2DTevBlock16* block = (J2DTevBlock16*)fn_80084370(sizeof(J2DTevBlock16));
+            if (block != NULL) {
+                block = fn_800AC394(block);
+            }
+            return block;
+        }
+    } else {
+        if (stageNum <= 1) {
+            J2DTevBlock1* block = (J2DTevBlock1*)fn_800843BC(sizeof(J2DTevBlock1), -4);
+            if (block != NULL) {
+                block = fn_800A718C(block);
+            }
+            return (J2DTevBlock*)block;
+        } else if (stageNum == 2) {
+            J2DTevBlock2* block = (J2DTevBlock2*)fn_800843BC(sizeof(J2DTevBlock2), -4);
+            if (block != NULL) {
+                block = fn_800A80B4(block);
+            }
+            return block;
+        } else if (stageNum <= 4) {
+            J2DTevBlock4* block = (J2DTevBlock4*)fn_800843BC(sizeof(J2DTevBlock4), -4);
+            if (block != NULL) {
+                block = fn_800A945C(block);
+            }
+            return block;
+        } else if (stageNum <= 8) {
+            J2DTevBlock8* block = (J2DTevBlock8*)fn_800843BC(sizeof(J2DTevBlock8), -4);
+            if (block != NULL) {
+                block = fn_800AAB84(block);
+            }
+            return block;
+        } else {
+            J2DTevBlock16* block = (J2DTevBlock16*)fn_800843BC(sizeof(J2DTevBlock16), -4);
+            if (block != NULL) {
+                block = fn_800AC394(block);
+            }
+            return block;
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 
 extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self) {
@@ -4998,6 +5102,32 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
     }
     return self->setBlackWhite(black, white);
 }
+
+#pragma cplusplus on
+#pragma auto_inline off
+extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* __restrict black, JUTColor* __restrict white) {
+    if (self->mMaterial == NULL) {
+        return false;
+    }
+    if (self->mMaterial->getTevBlock() == NULL) {
+        return false;
+    }
+
+    bool isBlackWhite = self->mMaterial->getTevBlock()->getTevStageNum() != 1;
+
+    *black = JUTColor(0);
+    *white = JUTColor(0xFFFFFFFF);
+    if (isBlackWhite) {
+        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
+
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
+    }
+    return true;
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
 
 /* J2DTextBoxEx::isSetBlackWhite */
 extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {

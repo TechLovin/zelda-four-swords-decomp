@@ -1081,6 +1081,62 @@ extern "C" J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputSt
     }
     return self;
 }
+
+extern "C" void fn_80094ED8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream) {
+    u8 paramCount;
+
+    stream->read(&paramCount, sizeof(paramCount));
+    stream->read(&self->mVisible, sizeof(self->mVisible));
+    stream->skip(2);
+    self->mInfoTag = stream->read32b();
+
+    f32 x0 = stream->readS16();
+    f32 y0 = stream->readS16();
+    f32 x1 = x0 + stream->readS16();
+    f32 y1 = y0 + stream->readS16();
+    self->mBounds.set(x0, y0, x1, y1);
+
+    paramCount -= 6;
+    self->mRotateX = 0.0f;
+    self->mRotateY = 0.0f;
+    self->mRotateZ = 0.0f;
+    if (paramCount != 0) {
+        self->mRotateZ = stream->read16b();
+        paramCount--;
+    }
+    if (paramCount != 0) {
+        self->mBasePosition = stream->read8b();
+        paramCount--;
+    } else {
+        self->mBasePosition = 0;
+    }
+    self->mRotateAxis = ROTATE_Z;
+    self->mAlpha = 255;
+    if (paramCount != 0) {
+        self->mAlpha = stream->read8b();
+        paramCount--;
+    }
+    self->mIsInfluencedAlpha = TRUE;
+    if (paramCount != 0) {
+        self->mIsInfluencedAlpha = stream->read8b() != 0;
+        paramCount--;
+    }
+    fn_80086BD8(stream, 4);
+
+    if (parent != 0) {
+        parent->mPaneTree.appendChild(&self->mPaneTree);
+    }
+    self->mCullMode = GX_CULL_NONE;
+    self->mColorAlpha = 255;
+    self->mConnected = FALSE;
+    self->unk_0x04 = 0xFFFF;
+    self->mScaleX = 1.0f;
+    self->mScaleY = 1.0f;
+    self->mUserInfoTag = 0;
+    fn_80095218(self, parent);
+    self->calcMtx();
+}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

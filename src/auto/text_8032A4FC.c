@@ -70,7 +70,11 @@ static inline f32 cosShort(s32 angle) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *dst = *src;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void UnkActor_setAngleVelocity(UnkActor* self, s32 angle) {

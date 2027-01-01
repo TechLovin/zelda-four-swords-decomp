@@ -160,20 +160,24 @@ u16 fn_8022461C(const Vec3f* pos, s32 layer); /* the tile type at a position */
 /* Moves the actor to a random tile of type 13 around its home position */
 static inline void UnkActor_moveToRandomTile(UnkActor* self) {
     Vec3f pos(self->mHomePos);
-    u32 range = self->mRange;
 
-    if (range != 0) {
+    if (self->mRange != 0) {
+        s32 range = self->mRange;
         TileOffset tiles[31 * 31];
+        s32 x;
+        s32 y;
         s32 count = 0;
 
         fn_80066FFC(tiles, (void*)fn_801BB1A8, 0, sizeof(TileOffset), 31 * 31);
-        for (s32 x = -(s32)range; x <= (s32)range; x++) {
+        for (x = -range; x <= range; x++) {
             f32 offsetX = lbl_8053EBE0 * x;
 
-            for (s32 y = -(s32)range; y <= (s32)range; y++) {
+            for (y = -range; y <= range; y++) {
                 Vec3f tilePos;
 
-                tilePos.set(self->mHomePos.x, self->mHomePos.y, self->mHomePos.z);
+                tilePos.x = self->mHomePos.x;
+                tilePos.y = self->mHomePos.y;
+                tilePos.z = self->mHomePos.z;
                 tilePos.x += offsetX;
                 tilePos.y += lbl_8053EBE0 * y;
                 if (fn_8022461C(&tilePos, self->mLayer) == 13) {
@@ -206,37 +210,7 @@ extern "C" void fn_801BACE8(UnkActor* self, s32 state) {
             self->unk_0x250 = fn_801CD664(121) + 60;
             fn_801D22DC(&self->mAnim, 0, 2, 0);
             if (self->mActorId == 'ZORA') {
-                Vec3f pos(self->mHomePos);
-                u32 range = self->mRange;
-
-                if (range != 0) {
-                    TileOffset tiles[31 * 31];
-                    s32 count = 0;
-
-                    fn_80066FFC(tiles, (void*)fn_801BB1A8, 0, sizeof(TileOffset), 31 * 31);
-                    for (s32 x = -(s32)range; x <= (s32)range; x++) {
-                        for (s32 y = -(s32)range; y <= (s32)range; y++) {
-                            Vec3f tilePos;
-
-                            tilePos.set(self->mHomePos.x, self->mHomePos.y, self->mHomePos.z);
-                            tilePos.x += lbl_8053EBE0 * x;
-                            tilePos.y += lbl_8053EBE0 * y;
-                            if (fn_8022461C(&tilePos, self->mLayer) == 13) {
-                                tiles[count].x = x;
-                                tiles[count].y = y;
-                                count++;
-                            }
-                        }
-                    }
-                    if (count > 0) {
-                        s32 index = fn_801CD664(count);
-
-                        pos.x += lbl_8053EBE0 * tiles[index].x;
-                        pos.y += lbl_8053EBE0 * tiles[index].y;
-                    }
-                }
-                self->mPos = pos;
-                self->unk_0x018 = pos;
+                UnkActor_moveToRandomTile(self);
             }
             self->mScale.set(lbl_8053EBAC, lbl_8053EBAC, lbl_8053EBAC);
             self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x555, -1, 0, 0, 0, 1, lbl_8053EBB0);

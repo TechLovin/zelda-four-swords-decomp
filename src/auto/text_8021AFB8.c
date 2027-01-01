@@ -151,7 +151,7 @@ static inline void UnkDrawParams_setAlpha(UnkDrawParams* self, u8 alpha) {
     self->mPaletteMap.unk_0x10.c.a = alpha;
 }
 
-void fn_8021AFB8(UnkActor* self) {
+void fn_8021AFB8(UnkActor* __restrict self) {
     UnkDrawParams params;
     Mtx mtx;
     s32 index;

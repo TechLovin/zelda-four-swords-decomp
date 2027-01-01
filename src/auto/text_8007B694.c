@@ -507,6 +507,18 @@ s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length);          
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);                    // JSURandomInputStream::seek
 }
 
+inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
+inline void* JKRAllocFromSysHeap(u32 size, int alignment) {
+    return fn_800838C8(lbl_8053A8A8, size, alignment);
+}
+
+inline void JKRFree(void* ptr) {
+    fn_800838F4(ptr, 0);
+}
+
 /* JKRAramStream::writeToAram */
 extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     u32 size = command->mSize;
@@ -516,6 +528,7 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     u8* buffer = command->mTransferBuffer;
     u32 bufferSize = command->mTransferBufferSize;
     JKRHeap* heap = command->mHeap;
+    u32 length;
 
     if (buffer != 0) {
         bufferSize = bufferSize != 0 ? bufferSize : 0x8000;
@@ -546,8 +559,7 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     if (buffer != 0) {
         fn_80086D7C((JSURandomInputStream*)command->mStream, offset, 0);
         while (size != 0) {
-            u32 length = size > bufferSize ? bufferSize : size;
-
+            length = size > bufferSize ? bufferSize : size;
             if (fn_80086AF8((JSURandomInputStream*)command->mStream, buffer, length) == 0) {
                 writtenLength = 0;
                 break;
@@ -1373,6 +1385,43 @@ BOOL fn_8007DDFC(JKRArchive* self, void* resource) {
     return TRUE;
 }
 
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma cplusplus on
+extern "C" u32 fn_8007DE70(const JKRCompArchive* self, const void* resource) {
+    if (self->mArchive.mExpandedSize == 0) {
+        return ((const JKRArchiveBase*)self)->getResSize(resource);
+    }
+    SDIFileEntry* fileEntry = fn_8007C640((JKRArchive*)&self->mArchive, (void*)resource);
+    if (fileEntry == 0) {
+        return -1;
+    }
+    u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+    if (!(flags & 0x04)) {
+        return ((const JKRArchiveBase*)self)->getResSize(resource);
+    }
+    if (flags & 0x10) {
+        return JKRDecompExpandSize((const u8*)resource);
+    }
+    u8 headerBuffer[0x40];
+    u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+    if (flags & 0x20) {
+        fn_800795F0(fileEntry->dataOffset + self->mAramPart->getAddress(), header, 0x20, 0, 0, 0, -1, 0);
+        DCInvalidateRange(header, 0x20);
+    } else if (flags & 0x40) {
+        fn_80080828(self->mArchive.mEntryNum, header, 2, 0x20, 0, 1, self->mDvdOffset + fileEntry->dataOffset, 0, 0);
+        DCInvalidateRange(header, 0x20);
+    } else {
+        fn_8008A324(lbl_8045E1C0, 943, lbl_8053B6E8, lbl_8045E1E8);
+    }
+    u32 expandSize = JKRDecompExpandSize(header);
+    ((JKRArchiveBase*)self)->setExpandSize(fileEntry, expandSize);
+    return expandSize;
+}
+#pragma cplusplus reset
+#pragma auto_inline reset
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 typedef struct JKRDecomp {
@@ -1482,13 +1531,14 @@ void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     s32 count;
     s32 dstOffset;
     s32 linkInfo;
+    s32 linkLength;
     s32 offset;
     s32 i;
     s32 decodedSize;
     s32 linkTableOffset;
     s32 srcDataOffset;
-    u32 chunkBits;
     u32 bitsLeft;
+    u32 chunkBits;
 
     decodedSize = READ_U32_BE(src, 4);
     linkTableOffset = READ_U32_BE(src, 8);
@@ -1525,12 +1575,12 @@ void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
         } else {
             linkInfo = (src[linkTableOffset] << 8) | src[linkTableOffset + 1];
             linkTableOffset += 2;
+            linkLength = linkInfo >> 12;
             offset = dstOffset - (linkInfo & 0xFFF);
-            count = linkInfo >> 12;
-            if (count == 0) {
+            if (linkLength == 0) {
                 count = src[srcDataOffset++] + 0x12;
             } else {
-                count += 2;
+                count = linkLength + 2;
             }
             if (count > decodedSize - dstOffset) {
                 count = decodedSize - dstOffset;

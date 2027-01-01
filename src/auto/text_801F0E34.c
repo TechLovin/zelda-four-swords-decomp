@@ -1,3 +1,60 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    f32 x, y, z;
+} Vec3f;
+
+typedef struct SoundID {
+    u32 id;
+} SoundID;
+
+typedef struct UnkActor {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x19C - 0x18];
+    /* 0x19C */ s32 unk_0x19C;
+} UnkActor;
+
+typedef struct UnkSoundObject {
+    /* 0x00 */ u8 unk_0x00[0x44];
+    /* 0x44 */ u8 unk_0x44;
+    /* 0x45 */ u8 unk_0x45;
+} UnkSoundObject;
+
+typedef struct UnkStruct_8053AAF8_0x04 {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ void* unk_0x08;
+} UnkStruct_8053AAF8_0x04;
+
+typedef struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ UnkStruct_8053AAF8_0x04* unk_0x04;
+    /* 0x08 */ u8 unk_0x08[0x7E - 0x8];
+    /* 0x7E */ u8 unk_0x7E;
+    /* 0x7F */ u8 unk_0x7F[0x82 - 0x7F];
+    /* 0x82 */ u8 unk_0x82; /* one bit per player */
+    /* 0x83 */ u8 unk_0x83; /* two bits per player */
+} UnkStruct_8053AAF8;
+
+typedef struct UnkScene {
+    /* 0x00 */ u8 unk_0x00[0x54];
+    /* 0x54 */ s32 unk_0x54;
+} UnkScene;
+
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+
+UnkSoundObject* fn_801F6644(void* arg0, s32 index);
+u8 fn_8022BB48(s32 id, const Vec3f* pos);
+u8 fn_8022BC38(s32 index, s32 layer, const Vec3f* pos);
+UnkScene* fn_802D6A9C(void);
+u8 fn_802D7804(UnkScene* scene, s32 layer, u16 mask);
+s32 fn_802D7948(UnkScene* scene);
+void fn_803037D4(s32 index, u32 value);
+u8 fn_8030381C(s32 index);
+void* fn_80456334(void* self, const SoundID* soundID, u32 fadeTime);

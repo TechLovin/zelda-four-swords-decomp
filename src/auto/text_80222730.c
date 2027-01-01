@@ -126,13 +126,13 @@ extern "C" void fn_80222730(UnkActor* self) {
 
             if (actor != 0) {
                 actor->mDirection = 2;
-                Vec3f velocity(lbl_8053FEC0, lbl_8053FEE8 * getRandomSignedF() + lbl_8053FEE4, lbl_8053FEC0);
+                Vec3f velocity(0.0f, 0.6f * getRandomSignedF() + 3.2f, 0.0f);
                 Vec3f_copy(&actor->mVelocity, &velocity);
                 actor->unk_0x194 = 1;
-                actor->unk_0x23C = distance * (lbl_8053FEDC / actor->mVelocity.y);
+                actor->unk_0x23C = distance * (1.0f / actor->mVelocity.y);
             }
         }
-        x += lbl_8053FEEC;
+        x += 16.0f;
     }
 }
 #pragma cplusplus reset

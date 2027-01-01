@@ -70,7 +70,7 @@ void fn_802844F8(UnkPlayer* self) {
     s32 i;
 
     self->unk_0x3FE++;
-    rect = fn_802D6A9C()->unk_0xCC;
+    rect = *(UnkRect*)&fn_802D6A9C()->unk_0xCC;
     if (self->mDirection == 3 || self->mDirection == 2) {
         rect.top += 39.0f;
         rect.bottom -= 39.0f;

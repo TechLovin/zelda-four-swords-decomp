@@ -25,12 +25,6 @@ struct Vec3f {
         z = newZ;
     }
 
-    void set(f32 newX, f32 newY, f32 newZ) {
-        x = newX;
-        y = newY;
-        z = newZ;
-    }
-
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;

@@ -106,15 +106,6 @@ static inline void setPartnerState(s32 id, s32 state) {
     }
 }
 
-static inline void waitForTalk(UnkActor* self, Rect* rect) {
-    fn_8022FEB8(rect, self->mLayer, self->mId, 0, 0);
-
-    s32 player = fn_8022FD8C(self->mId);
-    if (player >= 0 && fn_802300EC(player) && fn_802373EC(player) == 6 && startTalk(self, player)) {
-        setPartnerState(self->mPartnerId, 3);
-    }
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

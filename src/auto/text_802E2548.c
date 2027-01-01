@@ -37,12 +37,7 @@ UnkScene* fn_802D6A9C(void);
 const char* fn_802D9C7C(UnkScene* self, s32 arg1, s32 arg2);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
-static inline s32 getValidMapNumber(s32 number) {
-    if (number == 0xFF) {
-        number = 0;
-    }
-    return number;
-}
+
 
 void fn_802E2548(UnkActor_802E2548* self) {
     char path[40];

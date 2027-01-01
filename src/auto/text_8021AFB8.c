@@ -143,14 +143,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void UnkDrawParams_setPriority(UnkDrawParams* self, s8 priority) {
-    self->unk_0x1D = priority;
-}
-
-static inline void UnkDrawParams_setAlpha(UnkDrawParams* self, u8 alpha) {
-    self->mPaletteMap.unk_0x10.c.a = alpha;
-}
-
 void fn_8021AFB8(UnkActor* __restrict self) {
     UnkDrawParams params;
     Mtx mtx;

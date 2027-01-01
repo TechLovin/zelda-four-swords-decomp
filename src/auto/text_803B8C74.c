@@ -54,6 +54,26 @@ static inline u8 isLastBitSet(const UnkEntry_8050EC80* entry) {
     return FALSE;
 }
 
+static inline BOOL isEntryBitSet(s32 entry, s32 index, s32 bit) {
+    u32 mask;
+
+    if (index < 0 || index > 7) {
+        return FALSE;
+    }
+    mask = 1 << (index * 4 + bit);
+    return (mask & lbl_8050EC80.mEntries[entry].unk_0x14) != 0;
+}
+
+static inline BOOL isIndexBitSet(s32 index, s32 bit) {
+    u32 mask;
+
+    if (index < 0 || index > 7) {
+        return FALSE;
+    }
+    mask = 1 << (index * 4 + bit);
+    return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
+}
+
 void fn_803B8C74(u8 value) {
     lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x72 = value;
 }

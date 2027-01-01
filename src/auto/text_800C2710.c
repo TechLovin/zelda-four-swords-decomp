@@ -2809,16 +2809,25 @@ typedef struct J3DFrameCtrl {
 typedef struct J3DDeformer J3DDeformer;
 
 typedef struct J3DCluster {
-    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x00 */ f32 mMaxAngle;
+    /* 0x04 */ f32 mMinAngle;
+    /* 0x08 */ u8 unk_0x08[0x4];
     /* 0x0C */ u8 mFlags;
     /* 0x0D */ u8 unk_0x0D[0x3];
     /* 0x10 */ u16 mKeyNum;
-    /* 0x12 */ u8 unk_0x12[0xE];
+    /* 0x12 */ u16 mPosNum;
+    /* 0x14 */ u16 mNrmNum;
+    /* 0x16 */ u16 mVertexNum;
+    /* 0x18 */ u16* mPosDstIdx;
+    /* 0x1C */ void* mClusterVertex; /* J3DClusterVertex */
     /* 0x20 */ J3DDeformer* mDeformer;
 } J3DCluster; /* size = 0x24 */
 
+/* The top three bits of an index negate the vector's x, y and z */
 typedef struct J3DClusterKey {
-    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ u16* mPosIdx;
+    /* 0x8 */ u16* mNrmIdx;
 } J3DClusterKey; /* size = 0xC */
 
 typedef struct J3DDeformData {

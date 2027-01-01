@@ -51,6 +51,16 @@ static inline f32 absf(f32 x) {
     return (f32)__fabs(x);
 }
 
+/* whole distance between two coordinates */
+static inline s32 getDistance(f32 a, f32 b) {
+    return absf(a - b);
+}
+
+/* half of what is missing to a distance of 15 */
+static inline s32 getPushOut(s32 distance) {
+    return (15 - distance) >> 1;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
@@ -64,4 +74,53 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_802C0570(UnkActor* self) {
+    Vec3f prevPos;
+    u8 players;
+    u8 bit;
+    s32 i;
+    s32 distY;
+    s32 direction;
+    s32 distX;
+
+    UnkRect_set(&self->mRect, lbl_80540C48, lbl_80540C48, lbl_80540C4C, lbl_80540C4C);
+    Vec3f_copy(&prevPos, &self->mPos);
+    players = fn_801F2740(self, -1);
+    if (players) {
+        bit = 1;
+        for (i = 0; i < 4; i++, bit <<= 1) {
+            if (players & bit) {
+                Vec3f playerPos;
+                s32 layer;
+
+                Vec3f_copy(&playerPos, fn_8023E724(i));
+                distX = absf(self->mPos.x - playerPos.x);
+                distY = absf(self->mPos.y - playerPos.y);
+                direction = fn_80230CFC(i);
+                if ((distX >= 0 && distX <= 15 && direction == 0) || direction == 1) {
+                    if (self->mPos.x > playerPos.x) {
+                        self->mPos.x += (15 - distX) >> 1;
+                    } else {
+                        self->mPos.x -= (15 - distX) >> 1;
+                    }
+                }
+                layer = self->mLayer;
+                if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
+                    if ((distY >= 0 && distY <= 15 && direction == 3) || direction == 2) {
+                        if (self->mPos.y > playerPos.y) {
+                            self->mPos.y += (15 - distY) >> 1;
+                        } else {
+                            self->mPos.y -= (15 - distY) >> 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (players && fn_801F2618(self, NULL, 0) == TRUE) {
+        Vec3f_copy(&self->mPos, &prevPos);
+    }
+    UnkRect_set(&self->mRect, lbl_80540C50, lbl_80540C50, lbl_80540C54, lbl_80540C54);
 }

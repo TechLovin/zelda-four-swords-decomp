@@ -79,3 +79,66 @@ f32 fn_803832BC(char* dst, u32 messageId, s32 arg2, char* dst2, char* dst3);
 void fn_804023D0(UnkPaneAnm* self, J2DPane* pane, u8 alpha);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803C02CC(UnkStruct_803CE370* self) {
+    u32 messageId = 0x117;
+    if (lbl_8053AAF8->unk_0x7F) {
+        messageId = 0x116;
+    }
+    self->mMessageId = messageId;
+    fn_803832BC(fn_8009F0D0(self->mScreen->search('Tft01')), self->mMessageId, 0, 0, 0);
+    if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
+        self->mTimer = 90;
+    }
+
+    self->unk_0x050->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur01'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur02'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur03'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur04'), self->unk_0x050->mInitAlpha);
+
+    self->unk_0x038[0]->unk_0x20 = 0;
+    self->unk_0x038[0]->unk_0x22 = 0;
+    self->unk_0x038[0]->unk_0x26 = 0;
+    self->unk_0x044[0]->unk_0x20 = 0;
+    self->unk_0x044[0]->unk_0x22 = 0;
+    self->unk_0x044[0]->unk_0x26 = 0;
+    self->unk_0x038[1]->unk_0x20 = 0;
+    self->unk_0x038[1]->unk_0x22 = 0;
+    self->unk_0x038[1]->unk_0x26 = 0;
+    self->unk_0x044[1]->unk_0x20 = 0;
+    self->unk_0x044[1]->unk_0x22 = 0;
+    self->unk_0x044[1]->unk_0x26 = 0;
+    self->unk_0x038[2]->unk_0x20 = 0;
+    self->unk_0x038[2]->unk_0x22 = 0;
+    self->unk_0x038[2]->unk_0x26 = 0;
+    self->unk_0x044[2]->unk_0x20 = 0;
+    self->unk_0x044[2]->unk_0x22 = 0;
+    self->unk_0x044[2]->unk_0x26 = 0;
+
+    self->unk_0x034->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x034, self->mScreen->search('Paccur01'), self->unk_0x034->mInitAlpha);
+
+    if (self->unk_0x115 & (u8)(1 << self->unk_0x0A0)) {
+        self->unk_0x020->unk_0x20 = 0;
+        self->unk_0x020->unk_0x26 = 0;
+    } else {
+        self->unk_0x014[0]->unk_0x20 = 0;
+        self->unk_0x014[0]->unk_0x26 = 0;
+        self->unk_0x014[1]->unk_0x20 = 0;
+        self->unk_0x014[1]->unk_0x26 = 0;
+        self->unk_0x014[2]->unk_0x20 = 0;
+        self->unk_0x014[2]->unk_0x26 = 0;
+    }
+
+    self->unk_0x024[0]->unk_0x22 = 0;
+    self->unk_0x024[0]->unk_0x26 = 0;
+    self->unk_0x024[1]->unk_0x22 = 0;
+    self->unk_0x024[1]->unk_0x26 = 0;
+    self->unk_0x0D8 = 0;
+    self->unk_0x0DA = 0;
+    self->mPrevState = self->mState;
+    self->mState = 28;
+}
+#pragma cplusplus reset

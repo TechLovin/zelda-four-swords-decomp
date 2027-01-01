@@ -13,11 +13,11 @@ struct TVec3f {
         z = z_;
     }
     TVec3f(const TVec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
 
-        z = otherZ;
         *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     /* 0x0 */ f32 x;

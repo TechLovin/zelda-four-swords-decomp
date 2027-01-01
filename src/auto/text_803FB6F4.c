@@ -66,3 +66,74 @@ static inline void setPlayerMode(UnkStruct_8053AAF8* self, s32 player, s32 mode)
     clearPlayerMode(self, player);
     self->unk_0x83 |= (u8)(mode << (player * 2));
 }
+
+void fn_803FB6F4(UnkStruct_803FB6F4* self) {
+    s32 i;
+
+    if (self->unk_0x240 != 0) {
+        self->unk_0x240++;
+        if (self->unk_0x240 > 10) {
+            self->unk_0x240 = 0;
+        }
+    }
+
+    self->unk_0x210++;
+    if (self->unk_0x210 >= 30) {
+        self->unk_0x210 = 0;
+    }
+
+    if (fn_80309C4C(lbl_8053AD30, 0x1100, 1) != 0) {
+        self->unk_0x1A8 = 0;
+        lbl_8053AAF8->unk_0x7E = 1;
+        if (self->mControllerCount == self->unk_0x1AC + 2) {
+            for (i = 0; i < 4; i++) {
+                if (i < self->unk_0x1AC + 2) {
+                    setPlayerBit(lbl_8053AAF8, i);
+                    setPlayerMode(lbl_8053AAF8, i, 1);
+                } else {
+                    clearPlayerBit(lbl_8053AAF8, i);
+                    clearPlayerMode(lbl_8053AAF8, i);
+                }
+            }
+            self->unk_0x1CC = 13;
+        }
+        self->unk_0x210 = 0;
+        self->unk_0x240 = 0;
+        self->unk_0x1D0 = 5;
+        self->unk_0x1C8 = self->mState;
+        self->mState = 2;
+        if (self->unk_0x1AC != lbl_80529DEC.unk_0x23D) {
+            for (i = 0; i < 4; i++) {
+                lbl_80529DEC.unk_0x140[i] = 0;
+            }
+            lbl_80529DEC.unk_0x064 = -1;
+            fn_80403680(&lbl_80529DEC);
+        }
+        lbl_80529DEC.unk_0x23D = self->unk_0x1AC;
+        fn_80458880(lbl_8053AF80, 0xB, -1);
+    } else if (fn_80309C4C(lbl_8053AD30, 0x200, 1) != 0) {
+        self->unk_0x350 = 2;
+        fn_80458880(lbl_8053AF80, 0xC, -1);
+    } else if (fn_80309A9C(lbl_8053AD30, 4, 1) != 0) {
+        self->unk_0x1AC++;
+        if (self->unk_0x1AC >= 3) {
+            self->unk_0x1AC = 0;
+        }
+        self->unk_0x240 = 1;
+        self->unk_0x1D0 = 30;
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+    } else if (fn_80309A9C(lbl_8053AD30, 8, 1) != 0) {
+        self->unk_0x1AC--;
+        if (self->unk_0x1AC < 0) {
+            self->unk_0x1AC = 2;
+        }
+        self->unk_0x240 = 1;
+        self->unk_0x1D0 = 30;
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+    }
+
+    self->unk_0x1D0++;
+    if (self->unk_0x1D0 >= 60) {
+        self->unk_0x1D0 = 0;
+    }
+}

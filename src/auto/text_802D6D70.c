@@ -319,9 +319,9 @@ static inline void clearAllMapFlags(void) {
             int word = 0;
             int i;
 
-            while (word < 32) {
-                clearMapFlags(y, x, word++);
-            }
+            do {
+                clearMapFlags(y, x, word);
+            } while (++word < 32);
             for (i = 0; i < 256; i++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[y][x][i] = 0;
             }

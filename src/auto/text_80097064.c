@@ -3317,6 +3317,63 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
     GXTexCoord2u16(s0, t1);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
+
+void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
+    M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EAF4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EB5C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EBC4(M2C_UNK, u32 *);
+    u32 sp1C;
+    s32 sp18;
+    u32 sp14;
+    u32 sp10;
+    u32 spC;
+    s32 sp8;
+
+    if (((u32) *arg2 == 0U) && ((u32) (*arg3 + 0x10000) == -1U)) {
+        fn_8005EF80(0, 0, 0, 4);
+        fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
+        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+            fn_8005EAB0(0, 7, 4, 5, 7);
+        } else {
+            sp18 = -1;
+            sp1C = -1U;
+            fn_8005EBC4(3, &sp1C);
+            fn_8005EAB0(0, 7, 3, 5, 7);
+        }
+        fn_8005EAF4(0, 0, 0, 0, 1, 0);
+        fn_8005EB5C(0, 0, 0, 0, 1, 0);
+        fn_8005F11C(1);
+        fn_8005F48C(1, 4, 5, 0xF);
+    } else {
+        fn_8005EF80(0, 0, 0, 0xFF);
+        sp14 = *arg2;
+        fn_8005EBC4(1, &sp14);
+        sp10 = *arg3;
+        fn_8005EBC4(2, &sp10);
+        fn_8005EA6C(0, 2, 4, 8, 0xF);
+        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+            fn_8005EAB0(0, 1, 2, 4, 7);
+        } else {
+            sp8 = -1;
+            spC = -1U;
+            fn_8005EBC4(3, &spC);
+            fn_8005EAB0(0, 1, 2, 3, 7);
+        }
+        fn_8005EAF4(0, 0, 0, 0, 1, 0);
+        fn_8005EB5C(0, 0, 0, 0, 1, 0);
+        fn_8005EF80(1, 0xFF, 0xFF, 4);
+        fn_8005EA6C(1, 0xF, 0, 0xA, 0xF);
+        fn_8005EAB0(1, 7, 0, 5, 7);
+        fn_8005EAF4(1, 0, 0, 0, 1, 0);
+        fn_8005EB5C(1, 0, 0, 0, 1, 0);
+        fn_8005F11C(2);
+    }
+    fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D);
+    fn_8005F48C(1, 4, 5, 0xF);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

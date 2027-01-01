@@ -1979,6 +1979,14 @@ void fn_8005CE08(void* dest, u8 clear);                          /* GXCopyDisp *
 void fn_8005F50C(u8 updateEnable);                               /* GXSetAlphaUpdate */
 void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
 
+static inline u16 JUTVideo_getFbWidth(const JUTVideo* video) {
+    return video->mRenderMode->fbWidth;
+}
+
+static inline u16 JUTVideo_getEfbHeight(const JUTVideo* video) {
+    return video->mRenderMode->efbHeight;
+}
+
 static inline u16 getXfbHeight(const JUTVideo* video) {
     return video->mRenderMode->xfbHeight;
 }
@@ -2129,9 +2137,8 @@ extern "C" void fn_800E53E8(JFWDisplay* self) {
                 break;
             case 3:
                 if (xfb->mDrawingXfbIndex >= 0) {
-                    void (*callback)(void) = self->unk_0x44;
-                    if (callback != 0) {
-                        callback();
+                    if (self->unk_0x44 != 0) {
+                        self->unk_0x44();
                     }
                     JFWDisplay_prepareCopyDisp(self);
                     fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
@@ -2143,7 +2150,7 @@ extern "C" void fn_800E53E8(JFWDisplay* self) {
         }
     }
 
-    JUTProcBar_cpuStart(lbl_8053A968);
+    JUTProcBarTime_start(&lbl_8053A968->mCpu, 255, 129, 30);
     fn_800E6198(self);
 }
 #pragma pop

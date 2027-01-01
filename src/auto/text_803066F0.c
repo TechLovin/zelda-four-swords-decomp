@@ -69,37 +69,27 @@ static inline u8 isMode0B(UnkStruct_8053AAF8* self) {
 static inline u8 isLayerCheckMode(UnkStruct_8053AAF8* self) {
     u8 mode0B = isMode0B(self);
 
-    return mode0B || self->unk_0x88;
-}
-
-static inline void setX(UnkSprite* sprite, s32 x) {
-    sprite->mXHigh = x >> 8;
-    sprite->mXLow = x;
-}
-
-static inline void setTile(UnkSprite* sprite, s32 tile) {
-    sprite->mTileHigh = tile >> 8;
-    sprite->mTileLow = tile;
+    return mode0B != FALSE;
 }
 
 s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
+    UnkSprite* sprite = lbl_80506DE8[index].mSprites;
     s32 count = 0;
     s32 largeCount = 0;
-    UnkSprite* sprite = lbl_80506DE8[index].mSprites;
     s32 player = fn_8022EA0C(index);
     s32 priority;
+    UnkEntry_80504A38* entry;
     s32 i;
 
     for (priority = 5; priority >= 0; priority--) {
-        UnkEntry_80504A38* entry = lbl_80504A38[index];
-
+        entry = lbl_80504A38[index];
         for (i = 0; i < 16; i++) {
             if (entry->mActive == 1 && entry->mPriority == priority) {
                 u16 x;
                 u8 y;
 
                 if (entry->mLayer != fn_8023DE58(player) ||
-                    ((isMode0B(lbl_8053AAF8) || lbl_8053AAF8->unk_0x88) && !entry->unk_0x23)) {
+                    (isLayerCheckMode(lbl_8053AAF8) && !entry->unk_0x23)) {
                     entry->mDone = 1;
                     entry++;
                     continue;

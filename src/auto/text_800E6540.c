@@ -627,6 +627,7 @@ typedef struct JPAFieldBlockData {
     /* 0x34 */ f32 mFadeOutTime;
     /* 0x38 */ f32 mEnTime;
     /* 0x3C */ f32 mDisTime;
+    /* 0x40 */ u8 mCycle; // random field: frames between two changes of direction, 0: never changes
 } JPAFieldBlockData;
 
 struct JPAFieldBlock;

@@ -6301,6 +6301,22 @@ extern "C" void fn_800D0860(u8 texGenNum, u8 tevStageNum, u8 indTexStageNum) {
     GDWriteBPCmd(0xFE073C0F);
     GDWriteBPCmd(texGenNum | (tevStageNum - 1) << 10 | indTexStageNum << 16);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D09BC(s32 light, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2) {
+    u16 offset;
+
+    offset = __GDLightID2Offset(light);
+    GDWriteXFCmdHdr(offset + 0x604, 6);
+    GDWrite_f32(a0);
+    GDWrite_f32(a1);
+    GDWrite_f32(a2);
+    GDWrite_f32(k0);
+    GDWrite_f32(k1);
+    GDWrite_f32(k2);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

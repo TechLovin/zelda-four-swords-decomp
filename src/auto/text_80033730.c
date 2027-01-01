@@ -30,6 +30,10 @@ static inline u32 JASSeqReader_get24(JASSeqReader* reader, s32 offset) {
     return *(u32*)(reader->mBase + offset - 1) & 0xFFFFFF;
 }
 
+static inline u8 JASSeqReader_readByte(JASSeqReader* reader) {
+    return *reader->mCurPos++;
+}
+
 typedef struct JASTrack JASTrack;
 
 /* JSystem's JASSeqParser */

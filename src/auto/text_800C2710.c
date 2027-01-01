@@ -3817,6 +3817,41 @@ extern "C" J3DJoint* fn_800C8B14(J3DJoint* self) {
     return self;
 }
 
+extern "C" void fn_800C8C10(J3DJoint* self) {
+    f32 (*anmMtx)[4] = lbl_80536C50.getModel()->getAnmMtx(self->mJntNo);
+
+    lbl_80536C50.getDrawBuffer(0)->setZMtx(anmMtx);
+    lbl_80536C50.getDrawBuffer(1)->setZMtx(anmMtx);
+
+    for (J3DMaterial* mesh = self->getMesh(); mesh != NULL;) {
+        if (mesh->getShape()->checkFlag(1)) {
+            mesh = mesh->getNext();
+        } else {
+            J3DMatPacket* matPacket = lbl_80536C50.getModel()->getMatPacket(mesh->getIndex());
+            J3DShapePacket* shapePacket = lbl_80536C50.getModel()->getShapePacket(mesh->getShape()->getIndex());
+
+            if (!matPacket->isLocked()) {
+                if (mesh->getMaterialAnm() != 0) {
+                    mesh->getMaterialAnm()->calc(mesh);
+                }
+                mesh->calc(anmMtx);
+            }
+
+            fn_800BF700(mesh);
+            matPacket->setMaterialAnmID(mesh->getMaterialAnm());
+            matPacket->setShapePacket(shapePacket);
+
+            J3DDrawBuffer* drawBuffer = lbl_80536C50.getDrawBuffer(mesh->isDrawModeOpaTexEdge());
+            if (matPacket->entry(drawBuffer)) {
+                lbl_80536C50.setMatPacket(matPacket);
+                lbl_8053A9E0++;
+                mesh->makeDisplayList();
+            }
+            mesh = mesh->getNext();
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_800C8DAC(J3DJoint* self) {
     J3DMtxCalc* prevMtxCalc = 0;
@@ -6750,6 +6785,18 @@ extern "C" void fn_800D516C(J3DColorBlockLightOff* self) {
 extern "C" void fn_800D5750(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
+}
+
+extern "C" void fn_800D579C(J3DColorBlockLightOn* self) {
+    u8* start;
+
+    GDSetCurrOffset(self->mMatColorOffset);
+    start = GDGetCurrPointer();
+    GDOverflowCheck(lbl_80539E10);
+    GDWriteXFCmdHdr(0x100C, 2);
+    GDWrite_u32(*(u32*)&self->mMatColor[0]);
+    GDWrite_u32(*(u32*)&self->mMatColor[1]);
+    fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
 /* J3DColorBlock::diff */

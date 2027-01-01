@@ -144,3 +144,29 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801BDEEC(UnkActor_801BDEEC* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if (self->mState == 2) {
+        params.mPaletteMap.mColor.r = 0x80;
+        params.mPaletteMap.mColor.g = 0x80;
+        params.mPaletteMap.mColor.b = 0x80;
+    }
+    fn_801F06F0(self, lbl_804693D8, 0x13C, lbl_8053ECA0, lbl_8053ECA0, &params, -1);
+    if (!(self->unk_0x230 & 0x2000)) {
+        if (!lbl_8053AC08) {
+            lbl_8053AC0C.set(255, 255, 255, 255);
+            lbl_8053AC08 = 1;
+        }
+        Vec3f pos(lbl_8053ECAC * getSin(self->mAngle) + self->mPos.x,
+                  lbl_8053ECA4 + (lbl_8053ECA8 * getCos(self->mAngle) + self->mPos.y), self->mPos.z);
+        BOOL inFront = FALSE;
+
+        if (pos.y >= lbl_8053ECA4 + self->mPos.y) {
+            inFront = TRUE;
+        }
+        fn_8013AC90(&pos, &lbl_8053AC0C, 0, inFront, 0, lbl_8053ECB0);
+    }
+}

@@ -62,10 +62,6 @@ static inline u32 makeKey(const u8* text) {
     return ((text[0] & 0xFF) << 24) | ((text[1] & 0xFF) << 16) | ((text[2] & 0xFF) << 8) | (text[3] & 0xFF);
 }
 
-/* Four characters as a key, like 'ABCD' */
-static inline u32 readKey(const char* text) {
-    return ((text[0] & 0xFF) << 24) | ((text[1] & 0xFF) << 16) | ((text[2] & 0xFF) << 8) | (text[3] & 0xFF);
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

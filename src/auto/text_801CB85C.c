@@ -77,7 +77,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess));
+    x = lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess));
+    return x;
 }
 
 u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radius, f32 speed) {
@@ -90,39 +91,40 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
     dx = pos->x - center->x;
     distanceSq = dx * dx + dy * dy;
     if (distanceSq <= lbl_8053EF78 * lbl_80539D44[0]) {
-        f32 x = velocity->x;
-        f32 y = velocity->y;
+        Vec2f dir;
 
+        dir.x = velocity->x;
+        dir.y = velocity->y;
         pushed = TRUE;
-        if (x * x + y * y <= lbl_8053EF78 * lbl_80539D44[0]) {
-            x = lbl_8053EF7C;
-            y = lbl_8053EF60;
+        if (dir.x * dir.x + dir.y * dir.y <= lbl_8053EF78 * lbl_80539D44[0]) {
+            dir.x = lbl_8053EF7C;
+            dir.y = lbl_8053EF60;
         }
         if ((s32)(lbl_8053EF80 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) == 0) {
-            f32 oldX = x;
-
-            x = oldX * cosShort(-0x2000) - y * sinShort(-0x2000);
-            y = oldX * sinShort(-0x2000) + y * cosShort(-0x2000);
+            dx = dir.x * cosShort(-0x2000) - dir.y * sinShort(-0x2000);
+            dy = dir.x * sinShort(-0x2000) + dir.y * cosShort(-0x2000);
         } else {
-            f32 oldX = x;
-
-            x = oldX * cosShort(0x2000) - y * sinShort(0x2000);
-            y = oldX * sinShort(0x2000) + y * cosShort(0x2000);
+            dx = dir.x * cosShort(0x2000) - dir.y * sinShort(0x2000);
+            dy = dir.x * sinShort(0x2000) + dir.y * cosShort(0x2000);
         }
-        dx = x;
-        dy = y;
     } else if (distanceSq <= radius * radius) {
-        s16 angle;
+        s16 right;
+        s16 left;
         s16 awayAngle;
+        s16 angle;
 
         pushed = TRUE;
         angle = atan2Angle(velocity->x, velocity->y);
         awayAngle = atan2Angle(dx, dy);
         if (angleDistance(angle, awayAngle) > lbl_8053EF8C) {
-            s16 left = angle + 0x4000;
-            s16 right = angle - 0x4000;
+            f32 leftDistance;
+            f32 rightDistance;
 
-            if (angleDistance(awayAngle, left) < angleDistance(awayAngle, right)) {
+            left = angle + 0x4000;
+            right = angle - 0x4000;
+            leftDistance = angleDistance(awayAngle, left);
+            rightDistance = angleDistance(awayAngle, right);
+            if (leftDistance < rightDistance) {
                 dx = sinShort(left);
                 dy = cosShort(left);
             } else {
@@ -133,11 +135,10 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
     }
 
     if (pushed) {
-        f32 lengthSq = dx * dx + dy * dy;
+        f32 scale = dx * dx + dy * dy;
 
-        if (!(lengthSq <= lbl_8053EF78 * lbl_80539D44[0])) {
-            f32 scale = invSqrt(lengthSq);
-
+        if (!(scale <= lbl_8053EF78 * lbl_80539D44[0])) {
+            scale = invSqrt(scale);
             dx *= scale;
             dy *= scale;
         }

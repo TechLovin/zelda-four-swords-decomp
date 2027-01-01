@@ -48,3 +48,70 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8054205C;
 }
 
+void fn_803376B0(UnkActor_803376B0* self) {
+    self->unk_0x234--;
+    if (self->unk_0x234 > 0) {
+        return;
+    }
+
+    self->unk_0x238++;
+    switch (self->mType) {
+        case 0:
+        case 1:
+        case 5:
+        case 6:
+        case 7:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+            if (self->mMoveType == 0 || self->mMoveType == 1 || self->mMoveType == 3 || self->mMoveType == 4) {
+                self->unk_0x238 &= 1;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][self->unk_0x238];
+            } else if (self->mMoveType == 5) {
+                self->unk_0x238 &= 3;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x4[0][self->unk_0x238];
+            }
+            break;
+        case 2:
+        case 3:
+            if (self->mMoveType == 0 || self->mMoveType == 1 || self->mMoveType == 3 || self->mMoveType == 4) {
+                self->unk_0x238 &= 3;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][self->unk_0x238];
+            } else if (self->mMoveType == 5) {
+                self->unk_0x238 &= 3;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x4[0][self->unk_0x238];
+            }
+            break;
+        case 4:
+            if (self->mMoveType == 0 || self->mMoveType == 1 || self->mMoveType == 3 || self->mMoveType == 4) {
+                self->unk_0x238 &= 1;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][self->unk_0x238];
+            } else if (self->mMoveType == 5) {
+                if (self->mDirection < 2) {
+                    self->unk_0x238 &= 1;
+                    self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][self->unk_0x238];
+                } else {
+                    self->unk_0x238 &= 3;
+                    self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x4[0][self->unk_0x238];
+                }
+            }
+            break;
+        case 8:
+        case 9:
+        case 15:
+            if (self->mMoveType == 0 || self->mMoveType == 1 || self->mMoveType == 3 || self->mMoveType == 4) {
+                self->unk_0x238 &= 1;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][self->unk_0x238];
+            } else if (self->mMoveType == 5) {
+                self->unk_0x238 &= 1;
+                self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x4[0][self->unk_0x238];
+            }
+            break;
+    }
+
+    if (self->unk_0x238 == 0) {
+        self->unk_0x234 += (s32)(lbl_80542058 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+    }
+}

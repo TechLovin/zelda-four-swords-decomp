@@ -103,3 +103,36 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = src->z;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80222730(UnkActor* self) {
+    s32 layer = self->mLayer;
+    const UnkRect& box = fn_802D6A9C()->getLayerBox(layer);
+    f32 width = 0.5f * box.getWidth();
+    f32 distance = 64.0f + (32.0f + box.getHeight());
+    s32 count = (s32)(0.0625f * width) + 1;
+    f32 x = self->mPos.x - 0.5f * width;
+    f32 y = box.top - 32.0f;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        f32 offsetY = 15.0f * getRandomSignedF();
+        f32 offsetX = 7.0f * getRandomSignedF();
+        Vec3f pos(x + offsetX, y + offsetY, 0.0f);
+        s32 id = fn_801F9484(fn_801F856C(), 'OKTM', self->mLayer, &pos, 5, -1, -1);
+
+        if (id >= 0) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != 0) {
+                actor->mDirection = 2;
+                Vec3f velocity(lbl_8053FEC0, lbl_8053FEE8 * getRandomSignedF() + lbl_8053FEE4, lbl_8053FEC0);
+                Vec3f_copy(&actor->mVelocity, &velocity);
+                actor->unk_0x194 = 1;
+                actor->unk_0x23C = distance * (lbl_8053FEDC / actor->mVelocity.y);
+            }
+        }
+        x += lbl_8053FEEC;
+    }
+}
+#pragma cplusplus reset

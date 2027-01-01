@@ -6022,38 +6022,6 @@ extern void* lbl_8049A324[]; /* J2DAnmColorKey's vtable */
 extern u8 lbl_8049A34C[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_80499B48[]; /* JSUInputStream's vtable */
 
-#ifndef J2D_DECLS_AT_TOP
-/* Cubic between two keys: (time, value, tangent) */
-static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
-                                          f32 tangent1) {
-    f32 elapsed = frame - time0;
-    f32 t = elapsed / (time1 - time0);
-    f32 t2 = t * t;
-    f32 doubleT = t + t;
-    f32 t2MinusT = t2 - t;
-    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
-    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
-
-    return value - elapsed * slope;
-}
-
-/* The same cubic for s16 keys */
-static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s16* value0, const s16* tangent0,
-                                           const s16* time1, const s16* value1, const s16* tangent1) {
-    f32 start = *time0;
-    f32 length = *time1 - start;
-    f32 from = *value0;
-    f32 to = *value1;
-    f32 t = (frame - start) / length;
-    f32 slope = *tangent0;
-    f32 excess = (to - from) - length * slope;
-    f32 t2 = t * t;
-    f32 cubic = t2 * (*tangent1 * length + from - to - excess);
-
-    return excess * t2 + ((length * slope + cubic) * t + from) - cubic;
-}
-#endif
-
 #pragma cplusplus on
 
 extern void* lbl_8049A364[]; /* J2DAnmTransformFull's vtable (inferred) */

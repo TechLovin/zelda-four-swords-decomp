@@ -40,17 +40,8 @@ typedef struct UnkClass_8035E394 {
     /* 0x278 */ JPABaseEmitter* mEmitter2;
 } UnkClass_8035E394;
 
-/* the direction tables defined in text_8035D7BC.c, reached from the first one */
-typedef struct UnkTables_80472718 {
-    /* 0x00 */ s32 unk_0x00[6];
-    /* 0x18 */ s32 unk_0x18[6]; /* first sprites */
-    /* 0x30 */ s16 unk_0x30[6]; /* angles */
-    /* 0x3C */ s16 unk_0x3C[6]; /* effect ids */
-    /* 0x48 */ s16 unk_0x48[6]; /* effect ids */
-    /* 0x54 */ u8 unk_0x54[6][3]; /* emitter colors */
-} UnkTables_80472718;
-
-extern const UnkTables_80472718 lbl_80472718;
+/* tables of the actor's directions, same as in text_8035D7BC.c (probably one original file) */
+const s32 lbl_80472718[6] = { 0x17F, 0x1CD, 0x199, 0x1B3, 0x1E7, 0x201 };
 const s32 lbl_80472730[6] = { 0x1D0, 0x1E2, 0x1D6, 0x1DC, 0x1E8, 0x1EE };
 const s16 lbl_80472748[6] = { -0x800, -0x1C00, -0x7800, -0x2C00, -0x6400, -0x5400 };
 const u16 lbl_80472754[6] = { 0x24, 0x28, 0x20, 0x26, 0x2A, 0x22 }; /* effect ids */

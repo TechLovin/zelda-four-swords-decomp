@@ -35,3 +35,53 @@ static inline u16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_80542DE4;
 }
 
+s32 fn_80370200(UnkActor* self) {
+    s32 i;
+    s32 player = self->mPlayer;
+    u8 facing[4] = { FALSE };
+    f32 minDistance = lbl_80542DE0;
+    s32 nearest = -1;
+    u8 found = FALSE;
+
+    for (i = 0; i < 4; i++) {
+        u32 angle = atan2Angle(self->mPlayerPos[player].y - self->mTargetPos[i].y,
+                               self->mPlayerPos[player].x - self->mTargetPos[i].x);
+
+        if (angle >= 0x2000 && angle < 0x6000) {
+            if (self->mTargetDirection[i] != 2) {
+                continue;
+            }
+        } else if (angle >= 0x6000 && angle < 0xA000) {
+            if (self->mTargetDirection[i] != 1) {
+                continue;
+            }
+        } else if (angle >= 0xA000 && angle < 0xE000) {
+            if (self->mTargetDirection[i] != 3) {
+                continue;
+            }
+        } else if (self->mTargetDirection[i] != 0) {
+            continue;
+        }
+
+        if (fn_80230CFC(player) == lbl_80474F4C[self->mTargetDirection[i]]) {
+            facing[i] = TRUE;
+            found = TRUE;
+        }
+    }
+
+    if (!found) {
+        return -1;
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (facing[i] == TRUE) {
+            f32 distance = fn_80047204(&self->mPlayerPos[player], &self->mTargetPos[i]);
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                nearest = i;
+            }
+        }
+    }
+    return nearest;
+}

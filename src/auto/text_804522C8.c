@@ -161,7 +161,55 @@ public:
     /* 0x108 */ virtual void unkVirtual_0x108();
     /* 0x10C */ virtual const ResTIMG* changeTexture(const char* name, u8 index);
     /* 0x110 */ virtual const ResTIMG* changeTexture(const ResTIMG* img, u8 index);
+    /* 0x114 */ virtual void unkVirtual_0x114();
+    /* 0x118 */ virtual void unkVirtual_0x118();
+    /* 0x11C */ virtual void unkVirtual_0x11C();
+    /* 0x120 */ virtual void unkVirtual_0x120();
+    /* 0x124 */ virtual void unkVirtual_0x124();
+    /* 0x128 */ virtual void setBlack(JUTColor black);
+    /* 0x12C */ virtual void setWhite(JUTColor white);
+    /* 0x130 */ virtual bool setBlackWhite(JUTColor black, JUTColor white);
+    /* 0x134 */ virtual JUTColor getBlack() const;
+    /* 0x138 */ virtual JUTColor getWhite() const;
 };
+
+struct TBox2 {
+    /* 0x0 */ f32 x0;
+    /* 0x4 */ f32 y0;
+    /* 0x8 */ f32 x1;
+    /* 0xC */ f32 y1;
+};
+
+/* The pane tags; fn_8044D894 uses them too */
+struct UnkPaneTags {
+    /* 0x000 */ u64 mText[3];        /* Pcntn01, Psc01, Psg01 */
+    /* 0x018 */ u64 mWindow[3];      /* Wcntn01, Wsc01, Wsg01 */
+    /* 0x030 */ u64 mTextShadow[3];  /* Pcntnk01, Psck01, Psgk01 */
+    /* 0x048 */ u64 unk_0x048[6];    /* Ps01 - Ps06 */
+    /* 0x078 */ u64 unk_0x078[6];    /* Psk01 - Psk06 */
+    /* 0x0A8 */ u64 unk_0x0A8[6];    /* Prs01 - Prs06 */
+    /* 0x0D8 */ u64 unk_0x0D8[6];    /* Prsk01 - Prsk06 */
+    /* 0x108 */ u64 unk_0x108[6];    /* Pts01 - Pts06 */
+    /* 0x138 */ u64 unk_0x138[6];    /* Ptsk01 - Ptsk06 */
+    /* 0x168 */ u64 unk_0x168[7];    /* Padhu12 - Padhu72 */
+    /* 0x1A0 */ u64 unk_0x1A0[7];    /* Padvw11 - Padvw71 */
+    /* 0x1D8 */ u64 unk_0x1D8[7];    /* Padvw12 - */
+    /* 0x210 */ u64 unk_0x210[7];
+    /* 0x248 */ u64 unk_0x248[4];
+    /* 0x268 */ u64 unk_0x268[4];
+    /* 0x288 */ u64 unk_0x288[4];
+    /* 0x2A8 */ u64 unk_0x2A8[15];
+}; /* size 0x320 */
+
+/* The names that follow "kk_pCselect_01.bti" */
+struct UnkFileNames {
+    /* 0x00 */ char mCursor[0x14]; /* "kk_pCselect_01.bti" */
+    /* 0x14 */ char mScreen[0xC];  /* "collect.blo" */
+    /* 0x20 */ char mBtk01[0xC];   /* "collect.btk" */
+    /* 0x2C */ char mBtk02[0x10];  /* "collect_02.btk" */
+    /* 0x3C */ char mBtk03[0x10];  /* "collect_03.btk" */
+    /* 0x4C */ char mBrk[0x10];    /* "collect.brk" */
+}; /* size 0x5C */
 
 /* A layout pane and its movement (see fn_80402E08). */
 class UnkPane {

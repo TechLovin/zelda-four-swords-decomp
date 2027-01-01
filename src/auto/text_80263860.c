@@ -89,8 +89,6 @@ static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
 }
 
 static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
-    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
-    self->z += other->z;
 }
 
 static inline void Vec3f_scale(Vec3f* self, f32 scale) {
@@ -128,3 +126,59 @@ static inline void UnkPlayer_updateHeldPos(UnkPlayer* self) {
     Vec3f_addTo(&self->unk_0x2F4, &self->mPos);
 }
 
+void fn_80263860(UnkPlayer* self) {
+    self->unk_0x3FC++;
+    if (self->unk_0x3FC < 8) {
+        self->unk_0x3FD = 0;
+    } else if (self->unk_0x3FC < 9) {
+        self->unk_0x3FD = 1;
+    } else if (self->unk_0x3FC < 10) {
+        self->unk_0x459 = 1;
+        self->unk_0x3FD = 2;
+    } else if (self->unk_0x3FC < 18) {
+        self->unk_0x3FD = 3;
+        if (self->unk_0x3FC == 11 && self->mActorName == 'TZOK') {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), self->unk_0xD68);
+
+            if (actor != 0) {
+                fn_80206168(actor);
+            }
+        }
+    } else if (self->unk_0x3FC < 22) {
+        self->unk_0x3FD = 4;
+    } else {
+        self->unk_0x3FD = 2;
+        fn_80251AEC(self, 0x12);
+    }
+
+    UnkPlayer_updateHeldPos(self);
+
+    if (self->unk_0x3FD == 2) {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &self->unk_0x2F4);
+        pos.z = lbl_80540150;
+        if (fn_802A3164(lbl_8053AC98, &pos, self->mId, self->mLayer)) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), self->unk_0xD68);
+
+            if (actor != 0) {
+                actor->unk_0x48();
+            }
+        }
+    }
+
+    if (fn_8025EB18(self)) {
+        self->unk_0x3FD = 1;
+        self->unk_0x459 = 0;
+        UnkPlayer_updateHeldPos(self);
+        if (fn_80047090(&self->unk_0x35C) < lbl_80540188) {
+            const Vec3f* direction = &lbl_8046B310[self->mDirection * 5 + 2];
+
+            Vec3f_set(&self->unk_0x35C, direction->x, direction->y, direction->z);
+            self->unk_0x35C.z = lbl_80540150;
+            Vec3f_normalize(&self->unk_0x35C);
+            Vec3f_scale(&self->unk_0x35C, lbl_805401E0);
+        }
+    }
+    fn_80268B3C(self);
+}

@@ -30,7 +30,7 @@ typedef struct UnkActor_800FCCCC {
     /* 0x254 */ u8 unk_0x254; /* step in the current state */
     /* 0x255 */ u8 unk_0x255[0x25C - 0x255];
     /* 0x25C */ f32 unk_0x25C; /* height the actor bobs around */
-    /* 0x260 */ u16 unk_0x260; /* bobbing angle */
+    /* 0x260 */ s16 unk_0x260; /* bobbing angle */
     /* 0x262 */ u8 unk_0x262[0x27C - 0x262];
     /* 0x27C */ s32 mAnim;
 } UnkActor_800FCCCC;
@@ -105,11 +105,15 @@ static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x
 }
 
 void fn_800FCCCC(UnkActor_800FCCCC* self) {
-    f32 distance = lbl_8053BFAC;
-    s32 direction = 0;
-    s32 player = 0;
-    u16 angle = 0;
+    f32 distance;
+    s32 direction;
+    s32 player;
+    u16 angle;
 
+    angle = 0;
+    distance = lbl_8053BFAC;
+    direction = 0;
+    player = 0;
     self->unk_0x234++;
     switch (self->unk_0x254) {
     case 0:
@@ -142,12 +146,9 @@ void fn_800FCCCC(UnkActor_800FCCCC* self) {
     case 3:
         startFade(lbl_8053AB10->unk_0x30, lbl_8053C074);
         requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y - lbl_8053BFF8, lbl_8053BFAC);
-        self->unk_0x25C += lbl_8053C00C;
-        if (self->unk_0x25C >= lbl_8053BFFC) {
-            self->unk_0x25C = lbl_8053BFFC;
-        }
+        addCalc(&self->unk_0x25C, lbl_8053BFFC, lbl_8053C00C);
         self->unk_0x260 += 0x200;
-        self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * lbl_8052EBC0[self->unk_0x260 >> 5].sin;
+        self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * JMASSin(self->unk_0x260);
         if (self->unk_0x234 > 150) {
             self->unk_0x230 = 1;
             self->unk_0x254 = 0;

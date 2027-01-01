@@ -83,11 +83,7 @@ static inline void Vec3f_copyPaired(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
+
 
 void fn_803511F0(UnkActor* self) {
     fn_8013CC50(self->mLayer, &self->mPos, 0x97, 0, -3, NULL, NULL, 1, lbl_805425F0);
@@ -100,7 +96,7 @@ void fn_803511F0(UnkActor* self) {
     self->unk_0x248 = 10;
     self->unk_0x274 = -1;
     self->unk_0x268 = self->unk_0x264;
-    if (distanceXY(&self->mPos, &self->unk_0x24) > 48.0f) {
+    if (distanceXY(&self->mPos, &self->unk_0x24) > lbl_80542608) {
         s32 layer;
 
         Vec3f_copyPaired(&self->mPos, &self->unk_0x24);
@@ -116,6 +112,6 @@ void fn_803511F0(UnkActor* self) {
         Vec3f_copyPaired(&self->mPos, &self->unk_0x24);
     }
     if (self->mLayer < 8) {
-        self->unk_0x28C = 0.0f;
+        self->unk_0x28C = lbl_805425D8;
     }
 }

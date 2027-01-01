@@ -13,8 +13,11 @@ struct Vec3f {
         z = newZ;
     }
     Vec3f(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     Vec3f& operator+=(const Vec3f& other) {
@@ -78,5 +81,45 @@ UnkScene* fn_802D6A9C(void);
 
 static inline u8 UnkScene_getUnk131DF(const UnkScene* scene, s32 layer) {
     return scene->unk_0x131DF[layer];
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8026022C(UnkPlayer* self) {
+    const f32* nearOffset = lbl_8046B89C[self->mDirection];
+    const f32* offset = lbl_8046B8CC[self->mDirection];
+    Vec3f front(nearOffset[0], nearOffset[1], nearOffset[2]);
+    Vec3f pos(offset[0], offset[1], offset[2]);
+
+    front += self->mPos;
+    pos += self->mPos;
+    front.z = lbl_80540150;
+
+    if (self->unk_0x1174 || self->unk_0xD64 || self->unk_0xD74 != 0) {
+        return;
+    }
+
+    if (fn_8022BF68(self->mIndex)) {
+        if (!fn_802265DC(&pos, self->mLayer, 1) && !fn_802684A4(self, &pos, self->mLayer) && !fn_8024B24C(self) &&
+            (fn_802265DC(&front, self->mLayer, 1) || fn_80272B4C(self, front))) {
+            fn_80251AEC(self, 0x1A);
+        } else if (lbl_80540150 == fn_80246F28(self)) {
+            if (!fn_8022B1F8() && fn_80251AEC(self, 0x11)) {
+                self->unk_0xD64 = TRUE;
+                self->unk_0xD68 = -1;
+                self->mActorName = 'NULL';
+            }
+        } else if (!fn_8022B244() || fn_802416C4(self) == 5) {
+            fn_80251AEC(self, 0x4F);
+        }
+    } else if (self->mState == 0x4F && fn_8022C004(self->mIndex) && !fn_8024B24C(self)) {
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer)) {
+            if (fn_8025190C(self, 1) || fn_802517F8(self, 0)) {
+                fn_80251AEC(self, 0x1A);
+            }
+        } else if (fn_8025197C(self, 1)) {
+            fn_80251AEC(self, 0x1A);
+        }
+    }
 }
 #pragma cplusplus reset

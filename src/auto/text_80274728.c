@@ -26,3 +26,66 @@ s32 fn_802486A0(UnkPlayer* player);
 u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
 void fn_802765C0(UnkPlayer* player);
 void fn_802A20F0(void* self, f32* pos, s32 arg2, s32 layer, s32 arg4, s32 arg5);
+
+void fn_80274728(UnkPlayer* player) {
+    s32 spins;
+
+    if (fn_802486A0(player) == 3 && !fn_8023434C(player->unk_0x4)) {
+        player->unk_0x3FA++;
+    } else if (player->unk_0x3FA >= 14 && player->unk_0x3FA < 37) {
+        player->unk_0x3FA += 2;
+        if (player->unk_0x3FA > 37) {
+            player->unk_0x3FA = 37;
+        }
+    } else {
+        player->unk_0x3FA++;
+    }
+
+    player->unk_0x11C0 = 0;
+    if (player->unk_0x3FA < 6) {
+        player->unk_0x3FB = 8;
+    } else if (player->unk_0x3FA < 8) {
+        player->unk_0x3FB = 9;
+    } else if (player->unk_0x3FA < 9) {
+        player->unk_0x3FB = 10;
+    } else if (player->unk_0x3FA < 10) {
+        player->unk_0x3FB = 0;
+    } else if (player->unk_0x3FA < 31) {
+        player->unk_0x3FB = ((player->unk_0x3FA - 10) / 3 + 1) & 7;
+        player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0xAAA;
+    } else if (player->unk_0x3FA < 33) {
+        player->unk_0x3FB = ((player->unk_0x3FA - 10) / 3 + 1) & 7;
+        player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0xAAA;
+    } else {
+        fn_802A20F0(lbl_8053AC98, player->unk_0x8, player->unk_0x4, player->unk_0x3B4, 0, 1);
+        player->unk_0x11B0++;
+        if (fn_802486A0(player) == 3 && !fn_8023434C(player->unk_0x4)) {
+            spins = 6;
+        } else {
+            spins = 12;
+        }
+        if (player->unk_0x11B0 < spins) {
+            player->unk_0x3FA = 10;
+            player->unk_0x3FB = 0;
+        } else {
+            player->unk_0x3FB = 11;
+            fn_80251AEC(player, 12);
+        }
+        player->unk_0x11C0 = 0;
+    }
+
+    switch (player->unk_0x3DC) {
+        case 0:
+            break;
+        case 1:
+            player->unk_0x11C0 += 0x8000;
+            break;
+        case 2:
+            player->unk_0x11C0 += 0x4000;
+            break;
+        case 3:
+            player->unk_0x11C0 -= 0x4000;
+            break;
+    }
+    fn_802765C0(player);
+}

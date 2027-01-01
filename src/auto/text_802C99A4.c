@@ -69,7 +69,7 @@ struct UnkPaletteMap {
 struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
-    /* 0x1C */ u8 unk_0x1C;
+    /* 0x1C */ s8 unk_0x1C;
     /* 0x1D */ u8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
@@ -157,5 +157,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_802C99A4(UnkActor_802C99A4* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    void* texture;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    if (self->unk_0x242 == 0) {
+        params.unk_0x1C = 1;
+        params.unk_0x1D = 1;
+    } else {
+        params.unk_0x1C = -1;
+        params.unk_0x1D = 0;
+    }
+    Mtx_setScale(mtx, self->mScaleX, 1.0f, self->mScaleZ);
+    UnkColor_set(&params.mPaletteMap.unk_0x10, 255, 255, 255, self->mAlpha);
+    UnkColor_set(&params.mPaletteMap.unk_0x14, 0, 0, 0, self->mAlpha);
+    params.mMtx = &mtx;
+    texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8046D818);
+    if (self->mLayer < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+    }
 }
 #pragma cplusplus reset

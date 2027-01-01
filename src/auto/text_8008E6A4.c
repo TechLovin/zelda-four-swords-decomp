@@ -370,6 +370,13 @@ static inline void* JUTXfb_getDrawnXfb(const JUTXfb* self) {
     return NULL;
 }
 
+static inline void* JUTXfb_getDisplayingXfb(const JUTXfb* self) {
+    if (self->mDisplayingXfbIndex >= 0) {
+        return self->mBuffer[self->mDisplayingXfbIndex];
+    }
+    return NULL;
+}
+
 #pragma cplusplus on
 /* JUTVideo's virtual destructor */
 class JUTVideoInterface {

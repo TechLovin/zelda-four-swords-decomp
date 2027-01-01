@@ -217,6 +217,49 @@ typedef struct J3DVertexData {
     /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
 } J3DVertexData; // size 0x5C
 
+typedef struct GXVtxDescList {
+    /* 0x00 */ s32 attr;
+    /* 0x04 */ s32 type;
+} GXVtxDescList; // size 0x8
+
+typedef struct GXVtxAttrFmtList {
+    /* 0x00 */ s32 attr;
+    /* 0x04 */ s32 cnt;
+    /* 0x08 */ s32 type;
+    /* 0x0C */ u8 frac;
+} GXVtxAttrFmtList; // size 0x10
+
+/* GXAttr */
+#define GX_VA_PNMTXIDX 0
+#define GX_VA_POS 9
+#define GX_VA_NRM 10
+#define GX_VA_CLR0 11
+#define GX_VA_CLR1 12
+#define GX_VA_TEX0 13
+#define GX_VA_TEX1 14
+#define GX_VA_TEX2 15
+#define GX_VA_TEX3 16
+#define GX_VA_TEX4 17
+#define GX_VA_TEX5 18
+#define GX_VA_TEX6 19
+#define GX_VA_TEX7 20
+#define GX_VA_NBT 25
+#define GX_VA_NULL 0xFF
+
+#define GX_NONE 0 /* GXAttrType */
+#define GX_F32 4  /* GXCompType */
+
+void fn_80071800(s32 attr, void* base_ptr, u8 stride); /* GDSetArray */
+void fn_80071A0C(s32 attr, u32 base, u8 stride);       /* GDSetArrayRaw */
+
+static inline void* J3DVertexData_getVtxColorArray(const J3DVertexData* self, u8 idx) {
+    return self->mVtxColorArray[idx];
+}
+
+static inline void* J3DVertexData_getVtxTexCoordArray(const J3DVertexData* self, u8 idx) {
+    return self->mVtxTexCoordArray[idx];
+}
+
 static inline void J3DSys_setVtxPos(J3DSys* self, void* vtxPos) {
     self->mVtxPos = vtxPos;
 }
@@ -1316,11 +1359,12 @@ extern "C" void fn_800BD40C(const J3DShape* self) {
         if (lbl_8053AA11) {
             fn_800E1318();
         }
-        u16 i;
+        void** shapeDraw;
+        J3DShapeMtx** shapeMtx;
         u32 mtxGroupNum = self->mMtxGroupNum;
-        J3DShapeMtx** shapeMtx = self->mShapeMtx;
-        void** shapeDraw = self->mShapeDraw;
-        for (i = 0; i < mtxGroupNum; i++) {
+        shapeMtx = self->mShapeMtx;
+        shapeDraw = self->mShapeDraw;
+        for (u16 i = 0; i < mtxGroupNum; i++) {
             if (shapeMtx[i] != NULL) {
                 shapeMtx[i]->load();
             }
@@ -1331,10 +1375,10 @@ extern "C" void fn_800BD40C(const J3DShape* self) {
     } else {
         fn_800D3168((f32 (*)[4])lbl_80536C50.mShapePacket->mpBaseMtxPtr, 0);
         fn_800D31E8((f32 (*)[4])lbl_80536C50.mShapePacket->mpBaseMtxPtr, 0);
+        void** shapeDraw;
         u32 mtxGroupNum = self->mMtxGroupNum;
-        u16 i;
-        void** shapeDraw = self->mShapeDraw;
-        for (i = 0; i < mtxGroupNum; i++) {
+        shapeDraw = self->mShapeDraw;
+        for (u16 i = 0; i < mtxGroupNum; i++) {
             if (shapeDraw[i] != NULL) {
                 fn_800E3968(shapeDraw[i]);
             }

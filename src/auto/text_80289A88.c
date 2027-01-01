@@ -57,6 +57,12 @@ static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
     return diff;
 }
 
+extern "C" {
+extern const f32 lbl_80540460; /* 0.5f */
+extern const f32 lbl_80540464; /* 0.0f */
+extern const f32 lbl_80540480; /* 3.0f */
+}
+
 struct Rect {
     void set(f32 newLeft, f32 newTop, f32 newRight, f32 newBottom) {
         left = newLeft;

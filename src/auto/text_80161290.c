@@ -122,6 +122,10 @@ static inline u8 getSlotFlags() {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73;
 }
 
+static inline u8 UnkStruct_80529DEC_getCount(const UnkStruct_80529DEC* self) {
+    return self->unk_0x24F;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;
@@ -207,10 +211,8 @@ extern "C" void fn_80161290(UnkActor_80160650* self) {
     self->unk_0x290 = fn_8013CC50(self->mLayer, &self->mPos, 0x183, 0, 0, NULL, NULL, 1, lbl_8053D670);
     self->unk_0x294 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, 0, NULL, NULL, 1, lbl_8053D670);
     if ((self->unk_0x230 == 0 || self->unk_0x230 == 5) && lbl_8053AAF8->unk_0x7F == 1) {
-        u8 flags = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73;
-
-        if (!(flags & 1)) {
-            lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73 = flags | 1;
+        if (!(getSlotFlags() & 1)) {
+            getCurrentSlot()->unk_0x73 |= 1;
             fn_8043D67C(lbl_8053AED0, 0x339, 0, lbl_80529DEC.unk_0x24F);
         }
     }

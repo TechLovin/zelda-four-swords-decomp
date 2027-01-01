@@ -427,8 +427,9 @@ struct TControl {
     /* 0x18 */ const char* unk_0x18; // text for the sequence processor
     /* 0x1C */ void* unk_0x1C;
     /* 0x20 */ const char* unk_0x20; // text for the rendering processor
-    /* 0x24 */ void* unk_0x24;
-}; // size 0x28
+    /* 0x24 */ u32 unk_0x24; // size of mStack
+    /* 0x28 */ const char* mStack[4]; // the rendering processor's stack when it starts
+}; // size 0x38
 
 extern "C" u8 lbl_80498A10[]; /* TRenderingProcessor vtable */
 

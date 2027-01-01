@@ -61,6 +61,12 @@ static inline void approach(f32* value, f32 target, f32 frames) {
     }
 }
 
+static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     f32 z = src->z;
 
@@ -121,21 +127,26 @@ extern "C" void fn_801D6E20(UnkStruct_801D6E20* __restrict self, const Vec3f* __
 
     switch (self->mState) {
     case 2:
-    case 3:
-        for (s32 i = 0; i < 16; i++) {
-            s32 id = self->mActorIds[i];
+    case 3: {
+        s32 id;
 
+        for (s32 i = 0; i < 16; i++) {
+            id = self->mActorIds[i];
             if (id >= 0) {
                 UnkActor* actor = fn_801F666C(fn_801F856C(), id);
 
                 if (actor != 0) {
                     Vec3f actorPos;
                     s16 angle = self->mAngle + i * 0xFFF;
-                    f32 sin = sinS(-angle);
                     f32 cos = cosS(-angle);
+                    f32 sin = sinS(-angle);
+                    f32 x = lbl_8053F150 * cos - self->mRadius * sin;
+                    f32 y = lbl_8053F150 * sin + self->mRadius * cos;
+                    f32 actorY = self->mPos.y + y;
+                    f32 actorX = self->mPos.x + x;
 
-                    actorPos.x = self->mPos.x + (0.0f * cos - self->mRadius * sin);
-                    actorPos.y = self->mPos.y + (0.0f * sin + self->mRadius * cos);
+                    actorPos.x = actorX;
+                    actorPos.y = actorY;
                     actorPos.z = self->mPos.z;
                     Vec3f_copy(&actor->mPos, &actorPos);
                     if (self->mState == 2) {
@@ -145,6 +156,7 @@ extern "C" void fn_801D6E20(UnkStruct_801D6E20* __restrict self, const Vec3f* __
             }
         }
         break;
+    }
     }
 }
 #pragma cplusplus reset

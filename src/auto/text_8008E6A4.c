@@ -1536,7 +1536,6 @@ void fn_80092EC8(void) {
 }
 
 void fn_80092EF0(void) {
-    extern s8 lbl_8053A98C;
     lbl_8053A98C = 0;
 }
 

@@ -116,8 +116,8 @@ typedef struct JUTGamePad {
     /* 0x7C */ s16 mPortNum;
     /* 0x7E */ u8 mErrorStatus;
     /* 0x80 */ JSUPtrLink mLink;
-    /* 0x90 */ void* mPadRecord;
-    /* 0x94 */ void* mPadReplay;
+    /* 0x90 */ struct JUTGamePadRecordBase* mPadRecord;
+    /* 0x94 */ struct JUTGamePadRecordBase* mPadReplay;
     /* 0x98 */ u8 mResetHeld; /* the reset buttons are being held since mResetTime */
     /* 0xA0 */ s64 mResetTime;
     /* 0xA8 */ u8 unk_0xA8;

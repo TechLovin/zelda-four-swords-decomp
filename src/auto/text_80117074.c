@@ -5,11 +5,27 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-typedef struct Vec3f {
+#pragma cplusplus on
+struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+}; // size 0xC
+typedef struct Vec3f Vec3f;
+
+struct TVec3f : public Vec3f {
+    TVec3f(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
+        z = other.z;
+        *(__vec2x32float__*)this = xy;
+    }
+
+    void addXY(f32 x_, f32 y_) {
+        x += x_;
+        y += y_;
+    }
+};
+#pragma cplusplus reset
 
 typedef struct JPABaseEmitter {
     /* 0x00 */ u8 unk_0x00[0x24];
@@ -84,4 +100,89 @@ static inline void stopEmitter(JPABaseEmitter** emitter) {
         (*emitter)->mMaxFrame = 1;
         *emitter = NULL;
     }
+}
+
+void fn_80117074(UnkActor* self, u32 state) {
+    s32 i;
+
+    switch (state) {
+        case 2:
+            fn_80119998(fn_80119DD0(), 120, 0, 2, 0, 1, 0, 0);
+            fn_80234810();
+            fn_802382D0(0, 0);
+            fn_80458FF0(lbl_8053AF80, 0x1000020, 1, 0);
+            stopEmitter(&self->mEmitter);
+            break;
+        case 4:
+            self->unk_0x280 = lbl_8053C754;
+            break;
+        case 5:
+            for (i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(i));
+                self->mPlayerEmitters[i] =
+                    fn_8013CC50(self->mLayer, &pos, lbl_8053C740[i], 0, -1, NULL, NULL, 1, lbl_8053C754);
+                self->mCommonEmitters[i] = fn_8013CC50(self->mLayer, &pos, 0x475, 0, -1, NULL, NULL, 1, lbl_8053C754);
+            }
+            for (i = 0; i < 4; i++) {
+                fn_80230FD0(i, 0x20048);
+            }
+            self->unk_0x23C = lbl_8053C75C;
+            fn_80118454(fn_8011921C());
+            break;
+        case 6:
+            fn_801183BC(fn_8011921C());
+            break;
+        case 7:
+            for (i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(i));
+                Vec3f_addXY(&pos, lbl_8053C78C, lbl_8053C790);
+                fn_8013CC50(self->mLayer, &pos, 0xCB, 0, 0, NULL, NULL, 1, lbl_8053C754);
+                fn_8013CC50(self->mLayer, &pos, 0xCC, 0, 0, NULL, NULL, 1, lbl_8053C754);
+            }
+            for (i = 0; i < 4; i++) {
+                stopEmitter(&self->mPlayerEmitters[i]);
+                stopEmitter(&self->mCommonEmitters[i]);
+            }
+            break;
+        case 8:
+            fn_801D22DC(&self->mAnim, 2, 0, 0);
+            fn_801D1F14(&self->mAnim, lbl_8053C75C);
+            self->unk_0x280 = lbl_8053C754;
+            for (i = 0; i < 4; i++) {
+                fn_80230FD0(i, 0x20047);
+            }
+            break;
+        case 11: {
+            Vec3f pos;
+
+            Vec3f_copy(&pos, &self->mPos);
+            for (i = 0; i < 4; i++) {
+                const Vec3f* playerPos = fn_8023E724(i);
+
+                pos.x = playerPos->x;
+                pos.y = playerPos->y;
+                pos.z = playerPos->z;
+                pos.y += lbl_8053C788;
+                fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C754);
+            }
+            for (i = 0; i < 4; i++) {
+                fn_80230BF4(i, 3);
+                fn_80230498(i, fn_8023E724(i), 0x3F, 0xFF, -0x80, -0x80, 1);
+                fn_80230FD0(i, 0x10015);
+            }
+            break;
+        }
+        case 0:
+        case 1:
+        case 3:
+        case 9:
+        case 10:
+        case 12:
+            break;
+    }
+    self->mState = state;
 }

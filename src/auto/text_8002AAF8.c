@@ -261,6 +261,58 @@ static inline f32 JASChannel_calcPan(const JASPanVector* vector) {
 }
 
 extern "C" {
+f32 fn_80027D8C(f32 x);                                                // JASCalc::pow2
+f32 fn_8002A1F0(void);                                                 // JASDriver::getDacRate
+u8 fn_8002C260(JASChannel* self);                                      // JASChannel::checkBankDispose
+void fn_8002D1E0(JASDspTChannel* dspChannel, const JASWaveInfo* info, u32 address, u32 startSample); // JASDsp::TChannel::setWaveInfo
+void fn_8002D330(JASDspTChannel* dspChannel, u32 oscillator);          // JASDsp::TChannel::setOscInfo
+void fn_8002D348(JASDspTChannel* dspChannel);                          // JASDsp::TChannel::initAutoMixer
+void fn_8002D3A0(JASDspTChannel* dspChannel, u16 pitch);               // JASDsp::TChannel::setPitch
+void fn_8002D3B8(JASDspTChannel* dspChannel, u8 index, s16 volume);    // JASDsp::TChannel::setMixerInitVolume
+void fn_8002D3D8(JASDspTChannel* dspChannel, u8 index, s16 volume);    // JASDsp::TChannel::setMixerVolume
+void fn_8002D404(JASDspTChannel* dspChannel, u8 pause);                // JASDsp::TChannel::setPauseFlag
+void fn_8002D554(JASDspTChannel* dspChannel, u8 index, u8 bus);        // JASDsp::TChannel::setBusConnect
+void fn_8002D6C8(JASLfo* self, f32 delta);                             // JASLfo::incCounter
+void fn_8002D718(JASLfo* self);                                        // JASLfo::resetCounter
+void fn_8002D860(JASOscillator* osc, f32 time);                        // JASOscillator::incCounter
+f32 fn_8002D8BC(JASOscillator* osc);                                   // JASOscillator::getValue
+void fn_8002D9D4(JASOscillator* osc);                                  // JASOscillator::update
+}
+
+/* JAudio2's JASOscillator::isRelease */
+static inline u8 JASOscillator_isRelease(const JASOscillator* osc) {
+    return osc->unk_0x1C == 3 || osc->unk_0x1C == 4;
+}
+
+/* JAudio2's JASChannel::effectOsc */
+static inline void JASChannel_effectOsc(JASChannel* self, u32 index, JASEffectParams* params) {
+    f32 value = fn_8002D8BC(&self->mOscillators[index]);
+    switch (self->mOscillators[index].mData->mTarget) {
+    case 1:
+        params->mPitch *= value;
+        break;
+    case 0:
+        params->mVolume *= value;
+        break;
+    case 2:
+        params->mPan += (f32)(value - 0.5);
+        break;
+    case 3:
+        params->mFxmix += value;
+        break;
+    case 4:
+        params->mDolby += value;
+        break;
+    case 5:
+        params->unk_0x14 *= value;
+        break;
+    case 6:
+        params->mTremolo *= value;
+        break;
+    }
+}
+
+extern "C" {
 f32 fn_8002D634(JASLfo* self); // JASLfo::getValue
 void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 volume, f32 pan, f32 fxmix, f32 dolby);
 void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 pan, f32 fxmix, f32 dolby);

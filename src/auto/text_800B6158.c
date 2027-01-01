@@ -1307,6 +1307,13 @@ typedef struct J2DAnmTransformKey {
     /* 0x04 */ u8 mAttribute;
     /* 0x06 */ s16 mFrameMax;
     /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C_data;
+    /* 0x10 */ f32* mScaleData;
+    /* 0x14 */ s16* mRotationData;
+    /* 0x18 */ f32* mTranslateData;
+    /* 0x1C */ u8 unk_0x1C[0x24 - 0x1C];
+    /* 0x24 */ s32 mDecShift;
+    /* 0x28 */ struct J3DAnmTransformKeyTable* mAnmTable;
 } J2DAnmTransformKey;
 #pragma cplusplus reset
 

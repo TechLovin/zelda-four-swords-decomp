@@ -432,7 +432,7 @@ static inline void JAISeq_playSeqData(JAISeq* __restrict self, const JASSoundPar
     fn_800367F8(&self->mTrack);
 }
 
-extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+extern "C" bool fn_80023E8C(JAISeq* __restrict self, const JASSoundParams& params, JAISoundActivity activity) {
     switch (self->mState) {
         case 2:
             self->unk_0x1F_4 = 0;
@@ -440,7 +440,7 @@ extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISound
             break;
         case 0:
             if (JAISeq_prepareGetSeqData(self)) {
-                JAISeq_setState(self, 5);
+                self->mState = 5;
                 JAISeq_playSeqData(self, params, activity);
                 return true;
             }
@@ -451,7 +451,7 @@ extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISound
             }
             return false;
         case 4:
-            JAISeq_setState(self, 5);
+            self->mState = 5;
             JAISeq_playSeqData(self, params, activity);
             return true;
         case 5:

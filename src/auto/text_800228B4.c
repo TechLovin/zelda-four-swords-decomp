@@ -422,7 +422,7 @@ void fn_80028F54(const char* format, ...);
 }
 
 static inline bool JAISound_isFadedOut(const JAISound* sound) {
-    return sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < lbl_8053AFB0;
+    return sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < 0.01f;
 }
 
 /* JAISound::isStopping */
@@ -722,7 +722,7 @@ extern "C" s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle
     if (handle != 0 && handle->mSound != 0) {
         fn_80025784(handle->mSound);
     }
-    JAISoundInfo* soundInfo = lbl_8053A294;
+    JAISoundInfo* soundInfo = JAISoundInfo::getInstance();
     s32 category;
     u32 priority;
     if (soundInfo != 0) {

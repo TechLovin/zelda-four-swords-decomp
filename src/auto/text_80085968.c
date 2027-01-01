@@ -3417,6 +3417,139 @@ u8 fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u3
     return FALSE;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8006DA94(const char* str, char** end, int base); /* strtol */
+#pragma dont_inline on
+extern "C" u8 fn_8008C608(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
+                          u32 lineLength, u8 print, u8 beginWithNewline) {
+    if (mapPath == 0) {
+        return false;
+    }
+
+    char sectionName[16];
+    char buffer[0x200];
+    JUTDirectFile file;
+    fn_80089510(&file);
+    s32 sectionIndex = 0;
+
+    if (!(u8)fn_80089578(&file, mapPath)) {
+        fn_80089534(&file, -1);
+        return false;
+    }
+
+    bool result = false;
+    while (true) {
+        bool foundSection = false;
+
+        sectionIndex++;
+        while (true) {
+            if (fn_80089680(&file, buffer, sizeof(buffer)) < 0) {
+                break;
+            }
+            if (buffer[0] != '.') {
+                continue;
+            }
+
+            char* src = buffer + 1;
+            s32 i;
+            for (i = 0; *src != 0; i++, src++) {
+                sectionName[i] = *src;
+                if (*src == ' ' || i == 15) {
+                    break;
+                }
+            }
+            sectionName[i] = 0;
+            if (*src == 0) {
+                break;
+            }
+            if (src[1] == 's' && src[2] == 'e' && src[3] == 'c' && src[4] == 't') {
+                foundSection = true;
+                break;
+            }
+        }
+        if (!foundSection) {
+            break;
+        }
+        if (sectionId >= 0 && sectionId != sectionIndex) {
+            continue;
+        }
+
+        while (true) {
+            s32 length = fn_80089680(&file, buffer, sizeof(buffer));
+
+            if (length <= 4) {
+                break;
+            }
+            if (length < 28) {
+                continue;
+            }
+            if (buffer[28] != '4') {
+                continue;
+            }
+
+            u32 symbolAddress = ((buffer[18] - '0') << 28) | fn_8006DA94(buffer + 19, 0, 16);
+            s32 symbolSize = fn_8006DA94(buffer + 11, 0, 16);
+            if (symbolAddress <= address && address < symbolAddress + symbolSize) {
+                if (outAddr != 0) {
+                    *outAddr = symbolAddress;
+                }
+                if (outSize != 0) {
+                    *outSize = symbolSize;
+                }
+                if (outLine != 0) {
+                    const u8* src = (const u8*)buffer + 30;
+                    u8* dst = (u8*)outLine;
+                    u32 count = 0;
+
+                    while (count < lineLength - 1) {
+                        if (*src < (u32)' ' && *src != (u32)'\t') {
+                            break;
+                        }
+                        if ((*src == ' ' || *src == (u32)'\t') && count != 0) {
+                            if (dst[-1] != ' ') {
+                                *dst++ = ' ';
+                                count++;
+                            }
+                        } else {
+                            *dst++ = *src;
+                            count++;
+                        }
+                        src++;
+                    }
+                    if (count != 0 && dst[-1] == ' ') {
+                        dst--;
+                    }
+                    *dst = 0;
+
+                    if (print) {
+                        if (beginWithNewline) {
+                            fn_80088710(lbl_8053A914, "\n");
+                        }
+                        fn_80088684(lbl_8053A914, "  [%08X]: .%s [%08X: %XH]\n  %s\n", address, sectionName,
+                                    symbolAddress, symbolSize, outLine);
+                        beginWithNewline = false;
+                    }
+                }
+                result = true;
+                break;
+            }
+        }
+        if (sectionId >= 0 && sectionId == sectionIndex) {
+            if (print && beginWithNewline) {
+                fn_80088710(lbl_8053A914, "\n");
+            }
+            break;
+        }
+    }
+
+    fn_80089620(&file);
+    bool found = result ? true : false;
+    fn_80089534(&file, -1);
+    return found;
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 /* JUTException::createConsole */
 void fn_8008C944(void* buffer, u32 bufferSize) {
     if (buffer == NULL || bufferSize == 0) {

@@ -70,3 +70,25 @@ static inline bool isRemapped(void) {
 static inline u32 getPlayerMode(s32 player) {
     return (lbl_8053AAF8->unk_0x83 >> (player * 2)) & 3;
 }
+
+extern "C" void fn_802FF568(UnkStruct_802FF0EC* self) {
+    fn_802FDDD4(self);
+    if (isRemapped() == true) {
+        fn_802FCE74(self);
+    }
+    for (s32 i = 0; i < 0x100; i++) {
+        if (self->mEntries[i].mTimer > 0) {
+            self->mEntries[i].mTimer--;
+        }
+    }
+    self->unk_0xBF98 = 1;
+    self->unk_0xE461 = 1;
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        for (s32 i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && getPlayerMode(i) == 2) {
+                self->unk_0xE461 = 0;
+                break;
+            }
+        }
+    }
+}

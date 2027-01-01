@@ -153,6 +153,14 @@ struct JAUStreamPathTable {
     /* 0x0 */ const void* mData;
 }; // size 0x4
 
+/* JAUStreamPathMgr's path table, constructed after its first base class */
+struct JAUStreamPathTableHolder {
+    void init(const void* data) { mTable.init(data); }
+    bool isValid() const { return mTable.isValid(); }
+
+    /* 0x0 */ JAUStreamPathTable mTable;
+}; // size 0x4
+
 /* vtable lbl_80491870 */
 class JAIStreamDataMgr {
 public:
@@ -814,7 +822,8 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
                 dataMgr = fileTable;
             }
         } else {
-            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
+            JAUStreamPathMgr* pathMgr;
+            pathMgr = new JAUStreamPathMgr();
             pathMgr->init(bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;

@@ -124,9 +124,9 @@ void fn_8020F80C(UnkActor_8020F798* self, s32 index);
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053FA90;
-    mtx[1][3] = lbl_8053FA90;
-    mtx[2][3] = lbl_8053FA90;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
@@ -175,4 +175,46 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8020F80C(UnkActor_8020F798* self, s32 index) {
+    UnkDrawParams params;
+    Mtx mtx;
+    s32 arg5;
+
+    UnkDrawParams_init(&params);
+    if (self->unk_0x0C4) {
+        params.mPaletteMap.mColor.rgba.a = fn_8023BCD4(self->mPlayer);
+        if (params.mPaletteMap.mColor.rgba.a == 0) {
+            return;
+        }
+    }
+    params.unk_0x1C = 0;
+    params.unk_0x1D = 0;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0, lbl_8046A448, 0, 0);
+    }
+    arg5 = 0;
+    params.unk_0x1F = 0;
+    if (self->unk_0x0C4) {
+        params.unk_0x20 = 0;
+        params.unk_0x1C = fn_8023CA88(self->mPlayer);
+        params.unk_0x1D = fn_8023CB24(self->mPlayer) + 1;
+        arg5 = 2;
+        Mtx_clearTranslation(mtx);
+        Mtx_setScale(mtx, lbl_8053FA94, lbl_8053FA94, lbl_8053FA98);
+        params.mMtx = &mtx;
+        self->mPos.z -= lbl_8046A238[self->unk_0x350].unk_0x10;
+    }
+    if (self->mLayer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046A458);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053FA94, lbl_8053FA94, &params);
+    }
+    if (self->mLayer == 8) {
+        Vec3f pos;
+
+        fn_801CD0D0(&self->mPos, &pos);
+        fn_801EF574(lbl_8046A458, index, &pos, &params);
+    }
+    fn_80307AC8(self->mId, self->mLayer, &self->mPos, index, 0, arg5, -1);
 }

@@ -95,7 +95,7 @@ struct UnkActor {
     /* 0x23C */ s32 mKind;
     /* 0x240 */ s32 unk_0x240; /* which player counts it is enabled for */
     /* 0x244 */ u8 mIsOn;
-    /* 0x248 */ u32 mSwitch;
+    /* 0x248 */ s32 mSwitch;
     /* 0x24C */ s32 mOnTime;
     /* 0x250 */ s32 mArrowId; /* the arrow that hit it last */
 };
@@ -178,7 +178,8 @@ extern "C" void fn_803759C4(UnkActor* self) {
                     self->mIsOn ^= 1;
                     self->mArrowId = id;
                     if (self->mKind >= 3) {
-                        fn_802D78B4(fn_802D6A9C(), self->mSwitch, self->mIsOn);
+                        void* scene = fn_802D6A9C();
+                        setSceneSwitch(scene, self->mSwitch, self->mIsOn);
                     }
                     if (self->mKind == 0 || self->mKind == 4) {
                         turnOn(self);

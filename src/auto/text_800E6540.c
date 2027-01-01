@@ -3552,9 +3552,9 @@ extern "C" BOOL fn_800F05A0(JPABaseParticle* self, JPAEmitterWorkData* work) {
 }
 #pragma cplusplus reset
 
-BOOL fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work) {
+u8 fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work) {
     JPAChildShape* shape = work->mResource->mChildShape;
-    BOOL result = FALSE;
+    u8 result = FALSE;
     s32 age = self->mAge - (s32)((self->mLifeTime - 1) * shape->mData->mTiming);
 
     if (age >= 0 && age % (shape->mData->mStep + 1) == 0) {

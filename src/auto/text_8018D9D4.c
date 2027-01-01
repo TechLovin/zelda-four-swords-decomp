@@ -33,7 +33,9 @@ static inline void becomeInvalidEmitter(UnkEmitter* emitter) {
 typedef struct UnkStruct_8018D9D4 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ s32 mLayer;
-    /* 0x008 */ u8 unk_0x008[0x88];
+    /* 0x008 */ u8 unk_0x008[4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x78];
     /* 0x090 */ u32 mParams;
     /* 0x094 */ u8 unk_0x094[0x19C];
     /* 0x230 */ s32 unk_0x230;

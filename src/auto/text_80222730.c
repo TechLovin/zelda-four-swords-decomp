@@ -115,7 +115,7 @@ extern "C" void fn_80222730(UnkActor* self) {
 
     distance = 64.0f + (32.0f + box.getHeight());
     y = box.top - 32.0f;
-    count = (s32)(0.0625f * width) + 1;
+    count = (s32)(width / 16.0f) + 1;
     x = self->mPos.x - 0.5f * width;
     for (i = 0; i < count; i++) {
         Vec3f pos(x + getRandomRangeF(7.0f), y + getRandomRangeF(15.0f), 0.0f);

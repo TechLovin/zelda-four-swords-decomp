@@ -141,9 +141,7 @@ static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
         case 8:
             return 255;
         default:
-            height = self->mPos.z - 100.0f;
-            ratio = height * (-1.0f / 52.0f);
-            return 255.0f * clamp01(ratio);
+            return 255.0f * getRatio(self->mPos.z, 100.0f, 48.0f);
     }
 }
 

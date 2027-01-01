@@ -3299,6 +3299,7 @@ void __OSInitAudioSystem(void) {
 #pragma dont_inline reset
 
 extern s32 OSGetTick(void);
+#pragma auto_inline off /* OSAudioSystem.c: OSReset.c, a separate file, calls this */
 void __OSStopAudioSystem(void) {
     u16 reg;
     u32 start;
@@ -4168,6 +4169,55 @@ void fn_80043DA8(s32 resetCode) {
     ((volatile u16*)0xCC002000)[1] = 0;
     ICFlashInvalidate();
     Reset(resetCode * 8);
+}
+
+void OSResetSystem(s32 reset, u32 resetCode, BOOL forceMenu) {
+    BOOL disableRecalibration;
+    OSSram* sram;
+
+    OSDisableScheduler();
+    __OSStopAudioSystem();
+
+    if (reset == OS_RESET_SHUTDOWN || (reset == OS_RESET_RESTART && bootThisDol_8053A460 != 0)) {
+        disableRecalibration = __PADDisableRecalibration(TRUE);
+    }
+
+    while (!CallResetFunctions(FALSE)) {
+    }
+
+    if (reset == OS_RESET_HOTRESET && forceMenu) {
+        sram = __OSLockSram();
+        sram->flags |= 0x40;
+        __OSUnlockSram(TRUE);
+        while (!__OSSyncSram()) {
+        }
+    }
+
+    OSDisableInterrupts();
+    CallResetFunctions(TRUE);
+    LCDisable();
+
+    if (reset == OS_RESET_HOTRESET) {
+        fn_80043DA8(resetCode);
+    } else if (reset == OS_RESET_RESTART) {
+        *(u32*)OSPhysicalToCached(0x30EC) = bootThisDol_8053A460;
+        if (bootThisDol_8053A460 != 0) {
+            __PADDisableRecalibration(disableRecalibration);
+        }
+        KillThreads();
+        OSEnableScheduler();
+        __OSReboot(resetCode, forceMenu);
+    }
+
+    KillThreads();
+    memset(OSPhysicalToCached(0x40), 0, 0x8C);
+    memset(OSPhysicalToCached(0xD4), 0, 0x14);
+    memset(OSPhysicalToCached(0xF4), 0, 4);
+    memset(OSPhysicalToCached(0x3000), 0, 0xC0);
+    memset(OSPhysicalToCached(0x30C8), 0, 0xC);
+    memset(OSPhysicalToCached(0x30E2), 0, 1);
+
+    __PADDisableRecalibration(disableRecalibration);
 }
 
 u32 OSGetResetCode(void) {

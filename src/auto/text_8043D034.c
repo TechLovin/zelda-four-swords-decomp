@@ -74,7 +74,7 @@ char* fn_8009F0D0(J2DPane* textBox);           /* J2DTextBox::getStringPtr */
 Vec3f* fn_8023E724(s32 player);                /* the player's position */
 void fn_8030C5F0(UnkCamera* self, const Vec3f* pos, u8 useScissor, u8 normalized, Vec3f* out);
 /* Writes the message to dst, padding its lines to width; returns the line count. */
-s32 fn_803837A4(char* dst, s32 messageId, s32 player, s32 number, f32 width, f32 charWidth);
+s32 fn_803837A4(char* dst, s32 messageId, f32 width, f32 charWidth, s32 player, s32 number);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 
 static inline int getFbWidth(JUTVideo* video) {

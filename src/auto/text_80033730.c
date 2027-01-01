@@ -96,6 +96,10 @@ typedef struct JASTrack {
     /* 0x244 */ u8 unk_0x244[0xC];
 } JASTrack; /* size: 0x250 */
 
+static inline JASTrack* JASTrack_getChild(JASTrack* track, u32 index) {
+    return track->mChildren[index];
+}
+
 /* counter of the innermost loop */
 static inline u16 JASTrack_getLoopCount(JASTrack* track) {
     if (track->mReader.mStackDepth == 0) {
@@ -285,9 +289,7 @@ s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
         s32 i;
 
         for (i = 0; i < 16; i++) {
-            JASTrack* child = track->mChildren[i];
-
-            if (child != NULL && child->unk_0x240 == 1) {
+            if (track->mChildren[i] != NULL && track->mChildren[i]->unk_0x240 == 1) {
                 value |= mask;
             }
             mask <<= 1;
@@ -295,7 +297,7 @@ s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
         break;
     }
     case 0x61:
-        value = JASSeqReader_getLoopCount(&track->mReader);
+        value = JASTrack_getLoopCount(track);
         break;
     case 0x62:
         value = track->mTimebase;

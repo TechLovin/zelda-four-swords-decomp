@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;

@@ -2788,7 +2788,7 @@ extern u32 lbl_804B8604[4]; // TRKvalue128_temp
 typedef void (*TRKAccessFunc)(void* value, void* temp);
 
 static inline s32 TRKPPCAccessSpecialReg(void* value, u32* accessFunc, BOOL read) {
-    fn_800635B0(accessFunc, sizeof(u32) * 10);
+    fn_800635B0((void*)(u32)accessFunc, sizeof(u32) * 10);
     ((TRKAccessFunc)accessFunc)(value, lbl_804B8604);
     return DSREPLY_NoError;
 }
@@ -9449,6 +9449,7 @@ void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]) {
     status->substickY -= 128;
 }
 
+#pragma peephole off
 void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]) {
     PADStatus* origin;
 
@@ -9526,7 +9527,7 @@ void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]) {
     status->triggerLeft = ClampU8(status->triggerLeft, origin->triggerLeft);
     status->triggerRight = ClampU8(status->triggerRight, origin->triggerRight);
 }
-
+#pragma peephole reset
 void fn_8004F294(u32 mode) {
     BOOL enabled;
     u32 mask;
@@ -17907,6 +17908,52 @@ void TRKPostInterruptEvent(void) {
     fn_80060CA4(&event, eventType);
     fn_80060CBC(&event);
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80064248(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {
+    TRKExceptionStatus savedStatus;
+    u32 value[2];
+    u32 spr;
+    u32 i;
+    s32 error;
+
+    if (lastRegister > 0x1F) {
+        return DS_InvalidRegister;
+    }
+
+    savedStatus = gTRKExceptionStatus_804979FC;
+    gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
+
+    // Enable paired singles and the quantised load / store instructions, without conversion
+    TRKPPCAccessSPR(&spr, SPR_HID2, TRUE);
+    spr |= 0xA0000000;
+    TRKPPCAccessSPR(&spr, SPR_HID2, FALSE);
+    spr = 0;
+    TRKPPCAccessSPR(&spr, SPR_GQR0, FALSE);
+
+    *length = 0;
+    error = DSREPLY_NoError;
+
+    for (i = firstRegister; i <= lastRegister && error == DSREPLY_NoError; i++) {
+        if (read) {
+            TRKPPCAccessPairedSingleRegister(value, i, read);
+            error = fn_80061458(buffer, *(u64*)value);
+        } else {
+            fn_8006120C(buffer, (u64*)value);
+            error = TRKPPCAccessPairedSingleRegister(value, i, read);
+        }
+        *length += sizeof(u64);
+    }
+
+    if (gTRKExceptionStatus_804979FC.exceptionDetected) {
+        *length = 0;
+        error = DS_CWDSException;
+    }
+
+    gTRKExceptionStatus_804979FC = savedStatus;
+    return error;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read) {
     s32 error;

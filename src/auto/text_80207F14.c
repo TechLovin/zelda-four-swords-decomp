@@ -75,8 +75,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
 /* is it time for the children to appear */
 static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
-    s32 bit;
-    s32 j;
     s32 i;
     u8 appear = FALSE;
     f32 range = lbl_8053F8E4 * self->unk_0x344;

@@ -86,8 +86,12 @@ static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
 }
 
+static inline f64 fabs(f64 x) {
+    return __fabs(x);
+}
+
 static inline f32 fabsf(f32 x) {
-    return (f32)__fabs(x);
+    return (f32)fabs((f64)x);
 }
 
 static inline int fpclassifyf(f32 x) {
@@ -157,8 +161,8 @@ void fn_801B5228(UnkActor* self) {
         Vec3f* pos = fn_8023E724(0);
         f32 x = pos->x;
         f32 y = pos->y;
-        f32 dz;
         f32 dx;
+        f32 dz;
 
         self->mTargetZ = lbl_8053EA34;
         if (self->unk_0x250 == 1) {
@@ -173,8 +177,8 @@ void fn_801B5228(UnkActor* self) {
         }
         fn_801F71A4(&self->mPos.x, x, lbl_8053EA28, self->mMaxStep);
         self->mPos.y = y;
-        dz = fabsf(self->mPos.z - self->mTargetZ);
-        dx = fabsf(self->mPos.x - x);
+        dx = __fabsf(self->mPos.x - x);
+        dz = __fabsf(self->mPos.z - self->mTargetZ);
         if (getLength(dx, dz) < lbl_8053EA10) {
             if (--lbl_8053A118 == 0) {
                 for (i = 0; i < 4; i++) {
@@ -211,8 +215,8 @@ void fn_801B5228(UnkActor* self) {
     }
 
     if (self->mFrameTimer == 0) {
-        self->mFrame = lbl_804A3868[self->mAnimation * 4 + self->mFrameIndex];
-        self->mFrameTimer = lbl_804A3898[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrame = lbl_804A3868[(self->mAnimation << 2) + self->mFrameIndex];
+        self->mFrameTimer = lbl_804A3898[(self->mAnimation << 2) + self->mFrameIndex];
         self->mFrameIndex++;
         self->mFrameIndex &= 3;
     }

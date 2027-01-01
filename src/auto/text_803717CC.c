@@ -62,10 +62,6 @@ struct UnkActor {
 };
 
 struct UnkStruct_8053AB10_24 {
-    UnkBox getBox() const {
-        return unk_0x164;
-    }
-
     /* 0x000 */ u8 unk_0x000[0x10];
     /* 0x010 */ f32 unk_0x010;
     /* 0x014 */ u8 unk_0x014[0x20 - 0x14];

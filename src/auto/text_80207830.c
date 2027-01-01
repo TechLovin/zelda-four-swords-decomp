@@ -228,38 +228,6 @@ static inline void registerPlayer(UnkActor_80207830* __restrict self, u16 index,
     }
 }
 
-static inline void pickRandomBits(void* arg0) {
-    UnkActor_80207830* self = (UnkActor_80207830*)arg0;
-    s32 values[4];
-    s32 pickCount = 1;
-    s32 remaining;
-    s32 i;
-
-    self->unk_0x2A8 = TRUE;
-    switch (fn_80138A30(lbl_8053AAF8)) {
-        case 3:
-            pickCount = 2;
-            break;
-        case 4:
-            pickCount = 3;
-            break;
-    }
-
-    for (i = 0; i < 4; i++) {
-        values[i] = i;
-    }
-    remaining = 4;
-    for (i = 0; i < pickCount; i++) {
-        s32 value = values[fn_801CD664(remaining)];
-
-        self->unk_0x2A9 |= 1 << value;
-        if (remaining > 0 && removeValue(values, remaining, value)) {
-            remaining--;
-        }
-    }
-    self->unkVirtual_0xA8();
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

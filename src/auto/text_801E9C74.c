@@ -81,7 +81,7 @@ static inline void drawEntryShadows(const UnkEntry_801EA75C* entries, s32 count)
     }
 }
 
-static inline void drawListShadows(const UnkList_801EA75C* list) {
+static inline void drawListShadows(UnkList_801EA75C* list) {
     for (s32 i = 0; i < list->count; i++) {
         if (list->entries[i].actor != NULL) {
             fn_801E8080(list->entries[i].actor);

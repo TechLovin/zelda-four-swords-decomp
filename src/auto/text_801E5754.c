@@ -103,12 +103,30 @@ static inline s32 UnkActor_getLayer(const UnkActor* self) {
 }
 
 static inline u8 isPlayerInLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
 }
 
-static inline void UnkStruct_801D789C_release(UnkStruct_801D789C* self) {
-    fn_801D789C(self);
-    self->mIsCaught = FALSE;
+/* lets go of the players who left, died or changed layer */
+static inline void UnkActor_releaseLostPlayers(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->mPlayers[i].mIsCaught) {
+            if (!fn_8023F264(i) || fn_80236B50(i) || fn_8022D75C(i) || !isPlayerInLayer(i, self->mLayer)) {
+                UnkStruct_801D789C* player = &self->mPlayers[i];
+
+                fn_801D789C(player);
+                player->mIsCaught = FALSE;
+                if (fn_80230188(i)) {
+                    fn_80230224(i, 0);
+                }
+            }
+        }
+    }
+}
+
+static inline u8 UnkStruct_801D789C_isCoolingDown(const UnkStruct_801D789C* self) {
+    return self->mCooldown > 0;
 }
 
 static inline void UnkStruct_801D789C_updateCooldown(UnkStruct_801D789C* self) {
@@ -122,11 +140,8 @@ void fn_801E5754(UnkActor* self) {
 
     for (i = 0; i < 4; i++) {
         if (self->mPlayers[i].mIsCaught) {
-            if (!fn_8023F264(i) || fn_80236B50(i) || fn_8022D75C(i) || UnkActor_getLayer(self) != fn_8023DE58(i)) {
-                UnkStruct_801D789C* player = &self->mPlayers[i];
-
-                fn_801D789C(player);
-                player->mIsCaught = FALSE;
+            if (!fn_8023F264(i) || fn_80236B50(i) || fn_8022D75C(i) || !isPlayerInLayer(i, self->mLayer)) {
+                UnkStruct_801D789C_release(&self->mPlayers[i]);
                 if (fn_80230188(i)) {
                     fn_80230224(i, 0);
                 }
@@ -136,18 +151,19 @@ void fn_801E5754(UnkActor* self) {
 
     for (i = 0; i < 4; i++) {
         if (self->mPlayers[i].mCooldown > 0) {
-            if (self->mPlayers[i].mCooldown > 0) {
-                self->mPlayers[i].mCooldown--;
-            }
+            UnkStruct_801D789C_updateCooldown(&self->mPlayers[i]);
         } else if (self->mPlayers[i].mIsCaught || fn_801D08B4(self, i, &self->mPos, self->unk_0x464.mInnerRadius)) {
             Vec3f pos;
             Vec3f drawPos;
             Vec3f pull;
             Vec2f direction;
-            f32 moveX = self->mPos.x - self->mPrevPos.x;
-            f32 moveY = self->mPos.y - self->mPrevPos.y;
-            const Vec3f* playerPos = fn_8023E724(i);
+            f32 moveX;
+            f32 moveY;
+            const Vec3f* playerPos;
 
+            moveY = self->mPos.y - self->mPrevPos.y;
+            moveX = self->mPos.x - self->mPrevPos.x;
+            playerPos = fn_8023E724(i);
             pos.x = playerPos->x;
             pos.y = playerPos->y;
             pos.z = playerPos->z;

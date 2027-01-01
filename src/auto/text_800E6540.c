@@ -1069,11 +1069,11 @@ static inline void JPABaseShape_getEnvClr(const JPABaseShape* self, s16 idx, GXC
 }
 
 /* 1: the texture is mirrored or repeated once more in this direction */
-static inline f32 JPABaseShape_getTilingS(const JPABaseShape* self) {
+static inline u32 JPABaseShape_getTilingS(const JPABaseShape* self) {
     return (self->mData->mFlags >> 25) & 1;
 }
 
-static inline f32 JPABaseShape_getTilingT(const JPABaseShape* self) {
+static inline u32 JPABaseShape_getTilingT(const JPABaseShape* self) {
     return (self->mData->mFlags >> 26) & 1;
 }
 
@@ -3048,35 +3048,33 @@ void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* 
 }
 
 void fn_800EE044(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
-    TVec3f accel;
+    if (ptcl->mAge == 0 || (block->mData->mCycle != 0 && ptcl->mAge % block->mData->mCycle == 0)) {
+        JPABaseEmitter* emitter = work->mEmitter;
+        TVec3f accel;
 
-    if (ptcl->mAge != 0 && (block->mData->mCycle == 0 || ptcl->mAge % block->mData->mCycle != 0)) {
-        return;
-    }
+        TVec3f_set(&self->mAccel, JPABaseEmitter_getRandomZH(emitter), JPABaseEmitter_getRandomZH(emitter),
+                   JPABaseEmitter_getRandomZH(emitter));
+        TVec3f_scale(&self->mAccel, &self->mAccel, block->mMag);
 
-    TVec3f_set(&self->mAccel, JPABaseEmitter_getRandomZH(work->mEmitter), JPABaseEmitter_getRandomZH(work->mEmitter),
-               JPABaseEmitter_getRandomZH(work->mEmitter));
-    *(__vec2x32float__*)&self->mAccel.x = *(__vec2x32float__*)&self->mAccel.x * block->mMag;
-    self->mAccel.z *= block->mMag;
+        *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->mAccel.x;
+        accel.z = self->mAccel.z;
+        if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+            f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
 
-    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->mAccel.x;
-    accel.z = self->mAccel.z;
-    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
-        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
-
-        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
-        accel.z *= affect;
-    }
-    switch (JPAFieldBlock_getAddType(block)) {
-    case 0:
-        TVec3f_add(&ptcl->mVelType0, &accel);
-        break;
-    case 1:
-        TVec3f_add(&ptcl->mVelType1, &accel);
-        break;
-    case 2:
-        TVec3f_add(&ptcl->mVelType2, &accel);
-        break;
+            *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+            accel.z *= affect;
+        }
+        switch (JPAFieldBlock_getAddType(block)) {
+        case 0:
+            TVec3f_add(&ptcl->mVelType0, &accel);
+            break;
+        case 1:
+            TVec3f_add(&ptcl->mVelType1, &accel);
+            break;
+        case 2:
+            TVec3f_add(&ptcl->mVelType2, &accel);
+            break;
+        }
     }
 }
 

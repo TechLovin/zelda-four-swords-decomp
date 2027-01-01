@@ -87,13 +87,13 @@ static inline u16 convertColor(const u8* src) {
 static inline u16 convertPalettes(const u8* src, u8* dst, u32 size) {
     u16 firstColor;
 
-    for (s32 i = 0; i < size; i += 2) {
+    for (s32 i = 0; i < size; i += 2, src += 2) {
         u16 color;
 
         if (i != 0 && (i & 0x1F) == 0) {
             color = 0;
         } else {
-            color = convertColor(&src[i]);
+            color = convertColor(src);
             if (i == 0) {
                 firstColor = color;
                 color = 0;
@@ -188,7 +188,7 @@ extern "C" void fn_802F9DA8(UnkStruct_802F9DA8* self, u8* src, s32 offset, s32 i
     }
 
     u8* data = expandData(self, src);
-    self->mFirstColors[index] = convertPalettes(&data[offset], self->mPalettes[index] + dstOffset, end);
+    self->mFirstColors[index] = convertPalettes(data, offset, self->mPalettes[index] + dstOffset, end);
 
     /* colors 8 to 10 of palette 13 */
     u8* palettes = self->mPalettes[index];

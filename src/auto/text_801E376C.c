@@ -171,7 +171,7 @@ static inline BOOL keepInside(const UnkActor* self, const Rectf* bounds, Vec3f* 
 }
 
 u8 fn_801E376C(UnkActor* self) {
-    BOOL result = FALSE;
+    u8 result = FALSE;
 
     if (isActiveState(self) && !(self->unk_0x230 & 0x1000) && !(self->unk_0x230 & 0x2000) &&
         self->mBox.right - self->mBox.left > lbl_8053F530 && self->mBox.bottom - self->mBox.top > lbl_8053F530) {

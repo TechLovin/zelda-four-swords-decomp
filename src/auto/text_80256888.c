@@ -73,6 +73,7 @@ struct UnkActor_80256888 {
     /* 0x23C */ ResTIMG* mTexture;
 
     s32 getType() const { return mParams & 0x7F; }
+    s32 getVariant() const { return (mParams >> 17) & 0x1F; }
 };
 
 extern "C" {

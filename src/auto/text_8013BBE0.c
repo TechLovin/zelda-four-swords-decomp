@@ -152,12 +152,7 @@ extern "C" void fn_8013BBE0(UnkStruct_8013BBE0* self) {
         } else if (!isRemapped()) {
             self->unk_0x39 = true;
         } else {
-            bool enabled = false;
-
-            if (self->unk_0x38 >= 0xFF && isModeBOrPlayersReady()) {
-                enabled = true;
-            }
-            self->unk_0x39 = enabled;
+            self->unk_0x39 = isFullAndReady(self);
         }
     }
 }

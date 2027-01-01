@@ -47,6 +47,8 @@ struct JASSeqParser {
     /* 0x10 */ virtual void unkVirtual_0x10(JASTrack* track, u32 arg1, u32 arg2, u32 arg3);
     /* 0x14 */ virtual void unkVirtual_0x14(JASTrack* track, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
     /* 0x18 */ virtual void unkVirtual_0x18(JASTrack* track, u32 arg1);
+    /* 0x1C */ virtual s32 execCommand(JASTrack* track, s32 (JASSeqParser::*command)(JASTrack* track, u32* args),
+                                       u32 argCount, u32* args);
 };
 #pragma cplusplus reset
 typedef struct JASSeqParser JASSeqParser;

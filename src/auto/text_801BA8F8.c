@@ -117,7 +117,6 @@ void fn_801BA8F8(UnkActor* self) {
                 self->mScale.z = self->mScale.x;
             } else if (self->mTimer >= self->unk_0x250 && fn_801D217C(&self->mAnim)) {
                 fn_801BACE8(self, 2);
-                self->vtable->unk_0xB0(self);
             }
             break;
         case 2:

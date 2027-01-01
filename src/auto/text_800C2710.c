@@ -593,6 +593,9 @@ static inline void J3DFifoWriteF32(f32 value) {
 }
 
 extern u8 lbl_80539DC8[4]; /* the hardware's cull mode for each GXCullMode */
+extern u8 lbl_80539DCC[8]; /* J3DGDTexMode0Ids */
+extern u8 lbl_80539DD4[8]; /* J3DGDTexMode1Ids */
+extern u8 lbl_80539DF4[8]; /* J3DGD2HWFiltConv: the hardware's filter for each GXTexFilter */
 extern u8 lbl_80539DDC[8]; /* J3DGDTexImage0Ids */
 extern u8 lbl_80539DE4[8]; /* J3DGDTexImage3Ids */
 extern u8 lbl_80539DEC[8]; /* J3DGDTexTlutIds */

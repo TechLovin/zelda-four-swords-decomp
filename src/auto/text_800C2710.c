@@ -2310,7 +2310,7 @@ void* fn_80084370(u32 size);                                                    
 void* fn_80084478(u32 size);                                                           /* operator new[] */
 JUTNameTab* fn_8008E97C(JUTNameTab* self, const void* resource);                       /* JUTNameTab::JUTNameTab */
 void fn_800BEBAC(J3DMaterial* self);                                                   /* J3DMaterial::initialize */
-J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* self, const void* block);          /* J3DMaterialFactory::J3DMaterialFactory */
+J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* self, const J3DMaterialBlock* block);          /* J3DMaterialFactory::J3DMaterialFactory */
 void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32 idx);
 void* fn_800CE1BC(const void* base, u32 offset);                                       /* JSUConvertOffsetToPtr */
 J3DJointFactory* fn_800CE264(J3DJointFactory* self, const J3DJointBlock* block);       /* J3DJointFactory::J3DJointFactory */

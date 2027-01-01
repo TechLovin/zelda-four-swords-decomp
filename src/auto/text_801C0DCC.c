@@ -36,8 +36,8 @@ static inline UnkActor_801C0DCC* getActor(s32 id) {
 }
 
 static inline u32 isAllReady(UnkActorGroup_801C0DCC* self) {
-    u16 readyCount = 0;
     s32 i;
+    u16 readyCount = 0;
 
     for (i = 0; i < self->mCount; i++) {
         UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
@@ -49,19 +49,20 @@ static inline u32 isAllReady(UnkActorGroup_801C0DCC* self) {
 }
 
 void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
+    s32 i;
+
     if (self->mFlags & 0x100) {
         if (fn_801186B0(fn_8011921C(), 0xF)) {
-            s32 i;
             s32 id = self->unk_0x50;
             if (id >= 0) {
-                void* target = fn_801F666C(fn_801F856C(), id);
+                UnkActor_801C0DCC* target = getActor(id);
                 if (target != NULL) {
                     fn_801C186C(target);
                 }
             }
             fn_801F7AB8(fn_801F856C(), 'HBMB', -1);
             for (i = 0; i < self->mCount; i++) {
-                UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
+                UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
                 if (actor != NULL) {
                     actor->unk_0x568 = 1;
                 }
@@ -80,21 +81,10 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     }
 
     if (self->mFlags & 0x38) {
-        u16 readyCount = 0;
-        u32 allReady;
-        s32 i;
-        s32 j;
+        u32 allReady = isAllReady(self);
 
         for (i = 0; i < self->mCount; i++) {
-            UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
-            if (actor != NULL && (actor->unk_0x230 & 0x8000)) {
-                readyCount++;
-            }
-        }
-
-        allReady = readyCount >= self->unk_0x2;
-        for (j = 0; j < self->mCount; j++) {
-            UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[j]);
+            UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
             if (actor != NULL) {
                 if (self->mFlags & 0x8) {
                     fn_801C27A8(actor);

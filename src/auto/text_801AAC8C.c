@@ -142,16 +142,16 @@ void fn_801AAC8C(UnkActor_801AAC8C* self) {
     UnkDrawParams_init(&params);
     scaleX = self->mScaleX;
     if (self->unk_0x98 == 0) {
-        scaleX *= lbl_8053E740;
+        scaleX *= -1.0f;
     }
     Mtx_setScale(mtx, scaleX, self->mScaleY, self->mScaleY);
     Mtx_clearTranslation(mtx);
     params.mMtx = &mtx;
-    offsetY = lbl_8053E748;
+    offsetY = -5.0f;
     arg3 = 4;
     if (self->unk_0x254 == 0 || self->unk_0x254 == 2) {
         arg3 = 3;
-        offsetY = lbl_8053E74C;
+        offsetY = -3.0f;
     }
-    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A3020[self->unk_0x250]), &params, arg3, lbl_8053E744, offsetY, lbl_8053E744);
+    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A3020[self->unk_0x250]), &params, arg3, 0.0f, offsetY, 0.0f);
 }

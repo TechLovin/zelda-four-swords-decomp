@@ -2388,6 +2388,16 @@ s32 fn_800EBA88(const JPABaseEmitter* self) {
     return self->mManager->mWorkData->mCreateNumber;
 }
 
+void* fn_8008440C(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new */
+void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new[] */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+JSUPtrList* fn_800EBC94(JSUPtrList* self);
+JKRDecompCommand* fn_800EBCC4(JKRDecompCommand* self, s16 shouldDelete);
+void fn_800EBD00(UnkStruct_8002C54C* self);
+JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete);
+JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self);
+void* fn_800EBDC8(GlobalObject* object, s16 flag);
+
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);
     return self;

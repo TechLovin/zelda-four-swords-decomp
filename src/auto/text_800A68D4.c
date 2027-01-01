@@ -1376,6 +1376,13 @@ typedef struct J3DAnmKeyTableBase {
     /* 0x4 */ u16 mType;
 } J3DAnmKeyTableBase; // size 0x6
 
+struct J2DAnmColorKeyTable {
+    /* 0x00 */ J3DAnmKeyTableBase mRInfo;
+    /* 0x06 */ J3DAnmKeyTableBase mGInfo;
+    /* 0x0C */ J3DAnmKeyTableBase mBInfo;
+    /* 0x12 */ J3DAnmKeyTableBase mAInfo;
+}; // size 0x18
+
 /* One axis' key tables */
 typedef struct J3DAnmTransformKeyTable {
     /* 0x0 */ J3DAnmKeyTableBase mScaleInfo;
@@ -5063,6 +5070,54 @@ extern "C" void fn_800B1F50(J2DPictureEx* self, Mtx* mtx) {
     self->drawTexCoord(self->mBounds.i.x, self->mBounds.i.y, self->mTexCoord[0].x, self->mTexCoord[0].y,
                        self->mTexCoord[1].x, self->mTexCoord[1].y, self->mTexCoord[2].x, self->mTexCoord[2].y,
                        self->mTexCoord[3].x, self->mTexCoord[3].y, mtx);
+}
+
+extern "C" void fn_800B1FAC(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, s16 s0, s16 t0, s16 s1, s16 t1,
+                            s16 s2, s16 t2, s16 s3, s16 t3, Mtx* mtx) {
+    f32 x1 = x + width;
+    f32 y1 = y + height;
+    Mtx drawMtx;
+
+    fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
+    if (self->mMaterial == 0 || self->mMaterial->mVisible) {
+        fn_8005FDF4(drawMtx, 0);
+
+        JUTColor color0(self->mCornerColor[0]);
+        JUTColor color1(self->mCornerColor[1]);
+        JUTColor color2(self->mCornerColor[2]);
+        JUTColor color3(self->mCornerColor[3]);
+        if (self->mMaterial != 0) {
+            if (((J2DColorBlock*)&self->mMaterial->mMatColor)->mColorChan[1].getMatSrc() == 1) {
+                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
+                    color0.a = color0.a * self->mColorAlpha / 0xFF;
+                    color1.a = color1.a * self->mColorAlpha / 0xFF;
+                    color2.a = color2.a * self->mColorAlpha / 0xFF;
+                    color3.a = color3.a * self->mColorAlpha / 0xFF;
+                }
+            } else if (self->mInfluencedAlpha) {
+                fn_8005D2D8(2, JUTColor(self->mColorAlpha)); /* GX_ALPHA0 */
+            }
+        }
+
+        f32 z = 0.0f;
+        fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+        fn_8005ADB4(0, 13, 1, 3, 8);  /* GX_VA_TEX0, GX_TEX_ST, GX_S16 */
+        fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
+        GXPosition3f32(x, y, z);
+        GXColor1u32(color0.toUInt32());
+        GXTexCoord2s16(s0, t0);
+        GXPosition3f32(x1, y, z);
+        GXColor1u32(color1.toUInt32());
+        GXTexCoord2s16(s1, t1);
+        GXPosition3f32(x1, y1, z);
+        GXColor1u32(color3.toUInt32());
+        GXTexCoord2s16(s3, t3);
+        GXPosition3f32(x, y1, z);
+        GXColor1u32(color2.toUInt32());
+        GXTexCoord2s16(s2, t2);
+        fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+        fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    }
 }
 
 extern "C" bool fn_800B2260(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {

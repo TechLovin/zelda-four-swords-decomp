@@ -157,7 +157,7 @@ public:
     /* 0x09C */ JASChannelParams mParams;
     /* 0x0B4 */ JASSoundParams mSoundParams;
     /* 0x0C8 */ s16 mKey;
-    /* 0x0CA */ s16 mVelocity;
+    /* 0x0CA */ u16 mVelocity;
     /* 0x0CC */ f32 mKeySweep;
     /* 0x0D0 */ f32 mKeySweepTarget;
     /* 0x0D4 */ u32 mKeySweepCount;

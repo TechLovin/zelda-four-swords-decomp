@@ -27,7 +27,7 @@ public:
     /* 0x9E */ u8 unk_0x9E;
     /* 0x9F */ u8 unk_0x9F;
     /* 0xA0 */ u8 mMovieState;
-    /* 0xA1 */ u8 unk_0xA1; // set once unk_vt_0x14 was called for the current movie
+    /* 0xA1 */ u8 unk_0xA1; // set once the player's unk_0x14 was called for the current movie
 };
 
 struct UnkStruct_80529DEC {

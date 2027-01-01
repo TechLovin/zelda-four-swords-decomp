@@ -4,6 +4,11 @@
 
 #pragma exceptions on
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -69,7 +74,7 @@ static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
     self->mVelocity.z = lbl_80541AE0;
 }
 
-BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* __restrict pos) {
+BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* pos) {
     u16 effectId2;
     u16 effectId;
     s32 type = fn_8022461C(pos, layer);
@@ -83,8 +88,13 @@ BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* __restrict pos
 
     if (self->mIsFalling == 0 && type == 3) {
         if (self->mPos.z < lbl_80541AD8) {
-            self->mHoleX = lbl_80541ADC + ((u16)pos->x & ~0xF);
-            self->mHoleY = lbl_80541ADC + ((u16)pos->y & ~0xF);
+            f32 y;
+            f32 x;
+
+            x = lbl_80541ADC + ((u16)pos->x & ~0xF);
+            y = lbl_80541ADC + ((u16)pos->y & ~0xF);
+            self->mHoleX = x;
+            self->mHoleY = y;
             self->mIsFalling = 1;
             self->mPos.z = lbl_80541AE0;
             self->mVelocity.x = lbl_80541AE0;

@@ -63,14 +63,8 @@ static inline u32 getPlayerBits83(s32 index) {
     return (lbl_8053AAF8->unk_0x83 >> (index * 2)) & 3;
 }
 
-static inline void notifyPlayers(UnkActor* self, u32 value) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
-            fn_803037D4(i, value);
-        }
-    }
+static inline BOOL isLayerBelowLimit(UnkScene* scene, s32 layer) {
+    return layer < scene->unk_0x54;
 }
 
 static inline UnkSoundObject* getSoundObject(UnkActor* self) {
@@ -78,15 +72,15 @@ static inline UnkSoundObject* getSoundObject(UnkActor* self) {
 }
 
 void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
+    s32 i;
     UnkSoundObject* sound;
     SoundID id;
-    s32 i;
 
     if (self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos)) {
         return NULL;
     }
 
-    if (self->mLayer >= 8 && (lbl_8053AAF8->unk_0x7E != 0 || (lbl_8053AAF8->unk_0x83 & 3) != 2)) {
+    if (self->mLayer >= 8 && (lbl_8053AAF8->unk_0x7E != 0 || getPlayerBits83(0) != 2)) {
         if (soundId == 0x30009) {
             for (i = 0; i < 4; i++) {
                 if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) &&
@@ -125,7 +119,7 @@ void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
         }
     }
 
-    sound = fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);
+    sound = getSoundObject(self);
     sound->unk_0x44 = self->mLayer >= 8;
     if (fn_802D7804(fn_802D6A9C(), self->mLayer, 0x800)) {
         sound->unk_0x45 = 0;

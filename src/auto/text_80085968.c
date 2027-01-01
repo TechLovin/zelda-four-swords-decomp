@@ -1427,6 +1427,7 @@ typedef struct JUTConsole {
     /* 0x6A */ u8 unk_0x6A;
     /* 0x6B */ u8 unk_0x6B;
 } JUTConsole; // size 0x6C
+#pragma cplusplus reset
 
 void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); /* operator new */
 

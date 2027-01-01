@@ -2016,8 +2016,14 @@ struct J2DPrint {
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ JUTFont* mFont;
-    /* 0x08 */ JUTColor unk_0x08;
-    /* 0x0C */ JUTColor unk_0x0C;
+    /* JUTColor without its constructors: fn_8009AAFC and fn_8009AB8C, called by name, are J2DPrint's constructors */
+    struct Color : public GXColor {
+        operator u32() const { return *(u32*)&r; }
+        void set(u32 color) { *(u32*)&r = color; }
+    };
+
+    /* 0x08 */ Color unk_0x08;
+    /* 0x0C */ Color unk_0x0C;
     /* 0x10 */ f32 mCurCharSpacing;
     /* 0x14 */ f32 mCurLineSpacing;
     /* 0x18 */ f32 mCurFontSizeX;
@@ -2029,10 +2035,10 @@ struct J2DPrint {
     /* 0x2C */ f32 unk_0x2C;
     /* 0x30 */ f32 unk_0x30;
     /* 0x34 */ f32 unk_0x34;
-    /* 0x38 */ JUTColor mBlack;
-    /* 0x3C */ JUTColor mWhite;
-    /* 0x40 */ JUTColor mCharColor;
-    /* 0x44 */ JUTColor mGradColor;
+    /* 0x38 */ Color mBlack;
+    /* 0x3C */ Color mWhite;
+    /* 0x40 */ Color mCharColor;
+    /* 0x44 */ Color mGradColor;
     /* 0x48 */ f32 mCharSpacing;
     /* 0x4C */ f32 mLineSpacing;
     /* 0x50 */ f32 mFontSizeX;
@@ -2816,17 +2822,16 @@ extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
 
 #pragma cplusplus on
 extern "C" void fn_8009EF00(J2DTextBox* self, f32 x, f32 y, f32 width, s32 hBinding) {
-    J2DPane* pane = (J2DPane*)self;
-
-    if (pane->unk_0xB0) {
-        J2DPrint print;
+    if (((J2DPane*)self)->unk_0xB0) {
+        u32 printBuffer[sizeof(J2DPrint) / sizeof(u32)]; /* constructed by fn_8009AB8C */
+        J2DPrint* print = (J2DPrint*)printBuffer;
         Mtx mtx;
 
-        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+        fn_8009AB8C(print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
                     *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
-        pane->makeMatrix(x, y, 0.0f, 0.0f);
-        fn_8005FDF4(pane->mPositionMtx, 0);
+        print->setFontSize(self->mFontSizeX, self->mFontSizeY);
+        ((J2DPane*)self)->makeMatrix(x, y, 0.0f, 0.0f);
+        fn_8005FDF4(((J2DPane*)self)->mPositionMtx, 0);
         fn_8005FE94(0); /* GX_PNMTX0 */
         fn_8005E8B8(0);
         for (int i = 0; i < 16; i++) {
@@ -2835,11 +2840,11 @@ extern "C" void fn_8009EF00(J2DTextBox* self, f32 x, f32 y, f32 width, s32 hBind
         fn_8005B93C(1);
         fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
         if (self->mStringPtr != 0) {
-            fn_8009B090(&print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, pane->mAlpha);
+            fn_8009B090(print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, ((J2DPane*)self)->mAlpha);
         }
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
-        fn_8009AC20(&print, -1);
+        fn_8009AC20(print, -1);
     }
 }
 #pragma cplusplus reset
@@ -3470,6 +3475,7 @@ void fn_800A3D28(void) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off
 extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white) {
     if (self->mFrameMaterial[0] == NULL) {
         return false;
@@ -3483,14 +3489,15 @@ extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* 
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
+        GXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
+        GXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
 
-        *black = JUTColor(((u8)color0.r << 24) | ((u8)color0.g << 16) | ((u8)color0.b << 8) | (u8)color0.a);
-        *white = JUTColor(((u8)color1.r << 24) | ((u8)color1.g << 16) | ((u8)color1.b << 8) | (u8)color1.a);
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
     }
     return true;
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -3333,6 +3333,7 @@ void __OSStopAudioSystem(void) {
         reg = __DSPRegs[5];
     }
 }
+#pragma auto_inline reset
 
 void DCEnable(void) {
     __sync();

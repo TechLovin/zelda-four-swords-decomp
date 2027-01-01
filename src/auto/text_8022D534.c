@@ -56,3 +56,16 @@ static inline u8 checkPlayer8024BBB0(s32 index) {
     }
     return fn_8024BBB0(lbl_8053AC90->unk_0x4[index]);
 }
+
+u8 fn_8022D534(s32 index) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0;
+    }
+    if (checkPlayer80240670(index)) {
+        return checkPlayer8024BBB0(fn_8022EA0C(index));
+    }
+    return checkPlayer8024BBB0(index);
+}

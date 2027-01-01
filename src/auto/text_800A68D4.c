@@ -338,11 +338,25 @@ typedef struct J2DTextBoxEx {
     /* 0xA8 */ virtual void unk_0xA8();
     /* 0xAC */ virtual bool setBlackWhite(struct JUTColor black, struct JUTColor white);
 
-    /* 0x004 */ u8 unk_0x004[0xB0 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0x50 - 0x4];
+    /* 0x050 */ f32 mPositionMtx[3][4];
+    /* 0x080 */ u8 unk_0x080[0xB0 - 0x80];
     /* 0x0B0 */ bool mVisible;
     /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
-    /* 0x0B3 */ u8 unk_0x0B3[0x138 - 0xB3];
+    /* 0x0B3 */ u8 mColorAlpha;
+    /* 0x0B4 */ u8 unk_0x0B4[0x104 - 0xB4];
+    /* 0x104 */ u32 mCharColor;     // JUtility::TColor
+    /* 0x108 */ u32 mGradientColor; // JUtility::TColor
+    /* 0x10C */ f32 unk_0x10C[2];
+    /* 0x114 */ f32 mCharSpacing;
+    /* 0x118 */ f32 mLineSpacing;
+    /* 0x11C */ f32 mFontSizeX;
+    /* 0x120 */ f32 mFontSizeY;
+    /* 0x124 */ char* mStringPtr;
+    /* 0x128 */ u32 mWhite; // JUtility::TColor
+    /* 0x12C */ u32 mBlack; // JUtility::TColor
+    /* 0x130 */ u8 unk_0x130[0x138 - 0x130];
     /* 0x138 */ J2DMaterial* mMaterial;
     /* 0x13C */ u16 mAnmVisibilityIndex;
     /* 0x13E */ u8 unk_0x13E[0x140 - 0x13E];
@@ -5604,25 +5618,7 @@ extern "C" bool fn_800B71C0(J2DTextBoxEx* self, JUTColor black, JUTColor white) 
         hasBlackWhite = true;
     }
     self->mMaterial->getTevBlock()->setTevStageNum(hasBlackWhite ? 2 : 1);
-
-    /* high byte: texture coordinate and map, low byte: color channel */
-    u16 tevOrder[2];
-    if (!hasBlackWhite) {
-        tevOrder[0] = 0x0004;
-        tevOrder[1] = 0xFFFF;
-    } else {
-        tevOrder[0] = 0x00FF;
-        tevOrder[1] = 0xFF04;
-    }
-    for (u8 i = 0; i < 2; i++) {
-        if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
-            J2DTevOrder order;
-            order.mTexCoordID = tevOrder[i] >> 8;
-            order.mTexMapID = tevOrder[i] >> 8;
-            order.mColorChannelID = tevOrder[i];
-            self->mMaterial->getTevBlock()->setTevOrder(i, order);
-        }
-    }
+    J2DTextBoxEx_setTevOrder(self, hasBlackWhite);
     fn_800B6D5C(self, hasBlackWhite);
 
     if (hasBlackWhite) {
@@ -5890,6 +5886,46 @@ extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* 
         color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
     } else {
         color->a = self->mAValues[info->mAOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
+    }
+}
+
+extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 index, J2DGXColor* color) {
+    u16 maxFrame;
+
+    maxFrame = self->mAnmTable[tableNo][index].mRMaxFrame;
+    if (self->base.mFrame < 0.0f) {
+        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset + (maxFrame - 1)];
+    } else {
+        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset + (s32)self->base.mFrame];
+    }
+
+    maxFrame = self->mAnmTable[tableNo][index].mGMaxFrame;
+    if (self->base.mFrame < 0.0f) {
+        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset + (maxFrame - 1)];
+    } else {
+        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset + (s32)self->base.mFrame];
+    }
+
+    maxFrame = self->mAnmTable[tableNo][index].mBMaxFrame;
+    if (self->base.mFrame < 0.0f) {
+        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset + (maxFrame - 1)];
+    } else {
+        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset + (s32)self->base.mFrame];
+    }
+
+    maxFrame = self->mAnmTable[tableNo][index].mAMaxFrame;
+    if (self->base.mFrame < 0.0f) {
+        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset];
+    } else if (self->base.mFrame >= maxFrame) {
+        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset + (maxFrame - 1)];
+    } else {
+        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset + (s32)self->base.mFrame];
     }
 }
 

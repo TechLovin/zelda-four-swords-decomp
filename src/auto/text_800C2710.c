@@ -2812,6 +2812,24 @@ static inline J3DShapePacket* J3DShapePacket_newArray(u32 count) {
                                         (void*)fn_800BC958, sizeof(J3DShapePacket), count);
 }
 
+extern "C" {
+void fn_800BC69C(void);                                       /* J3DMatPacket::J3DMatPacket */
+void fn_800BC6F8(void);                                       /* J3DMatPacket::~J3DMatPacket */
+void fn_800BC764(J3DMatPacket* self, J3DShapePacket* packet); /* J3DMatPacket::addShapePacket */
+s32 fn_800BC254(void* self);                                  /* J3DDisplayListObj::single_To_Double */
+s32 fn_800BC530(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newDisplayList */
+s32 fn_800BC5D4(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newSingleDisplayList */
+u32 fn_800BEBFC(J3DMaterial* self);                           /* J3DMaterial::countDLSize */
+s32 fn_800BFACC(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSharedDisplayList */
+s32 fn_800BFB60(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSingleSharedDisplayList */
+}
+
+/* new J3DMatPacket[count] */
+static inline J3DMatPacket* J3DMatPacket_newArray(u32 count) {
+    return (J3DMatPacket*)fn_800671B0(fn_80084478(count * sizeof(J3DMatPacket) + 0x10), (void*)fn_800BC69C,
+                                      (void*)fn_800BC6F8, sizeof(J3DMatPacket), count);
+}
+
 /* J3DModel::createShapePacket */
 extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     if (modelData->mShapeTable.mShapeNum != 0) {
@@ -3625,6 +3643,39 @@ void fn_800C73EC(J3DMaterialAnm* self) {
         self->mTexMtxAnm[i].mAnmFlag = 0;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C745C(const J3DMaterialAnm* self, J3DMaterial* material) {
+    for (u32 i = 0; i < 2; i++) {
+        if (self->mMatColorAnm[i].mAnmFlag != 0) {
+            J3DMatColorAnm_calc(&self->mMatColorAnm[i], material->mColorBlock->getMatColor(i));
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (self->mTexNoAnm[i].mAnmFlag != 0) {
+            u16 texNo;
+            ((const J3DTexNoAnmVirtual*)&self->mTexNoAnm[i])->calc(&texNo);
+            material->mTevBlock->setTexNo(i, texNo);
+        }
+    }
+    for (u32 i = 0; i < 3; i++) {
+        if (self->mTevColorAnm[i].mAnmFlag != 0) {
+            J3DTevColorAnm_calc(&self->mTevColorAnm[i], material->mTevBlock->getTevColor(i));
+        }
+    }
+    for (u32 i = 0; i < 4; i++) {
+        if (self->mTevKColorAnm[i].mAnmFlag != 0) {
+            J3DTevKColorAnm_calc(&self->mTevKColorAnm[i], material->mTevBlock->getTevKColor(i));
+        }
+    }
+    for (u32 i = 0; i < 8; i++) {
+        if (self->mTexMtxAnm[i].mAnmFlag != 0) {
+            J3DTexMtxAnm_calc(&self->mTexMtxAnm[i],
+                              (J3DTextureSRTInfo*)material->mTexGenBlock->getTexMtx(i)->mScale);
+        }
+    }
+}
+#pragma cplusplus reset
 
 s32 fn_800C7648(void) {
     return 0;

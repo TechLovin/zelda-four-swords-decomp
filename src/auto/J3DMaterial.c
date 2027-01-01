@@ -681,7 +681,7 @@ public:
 
 class J3DPEBlockFogOffObj : public J3DPEBlock {
 public:
-    J3DPEBlockFogOffObj() { fn_800D3DC0((J3DPEBlockFogOff*)this); }
+    J3DPEBlockFogOffObj() { fn_800D3DC0(this); }
     /* 0x08 */ virtual void reset(J3DPEBlock* block);
     virtual ~J3DPEBlockFogOffObj();
 

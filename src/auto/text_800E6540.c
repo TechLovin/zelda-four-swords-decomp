@@ -91,9 +91,11 @@ typedef struct JPAEmitterManager {
     /* 0x10 */ JPAList mPtclFreeList;
     /* 0x1C */ JPAResourceManager** mResMgrs;
     /* 0x20 */ struct JPAEmitterWorkData* mWorkData;
-    /* 0x24 */ u8 unk_0x24[0x8];
+    /* 0x24 */ u32 mEmitterMaxNum;
+    /* 0x28 */ u32 mPtclMaxNum;
     /* 0x2C */ u8 mGroupNum;
-} JPAEmitterManager;
+    /* 0x2D */ u8 mResMgrNum;
+} JPAEmitterManager; // size 0x30
 
 typedef f32 Mtx[3][4];
 
@@ -2181,6 +2183,41 @@ void fn_800EA928(JPAEmitterWorkData* work) {
     TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
 }
 
+void fn_800EAA30(JPAEmitterWorkData* work) {
+    s16 phi;
+    s16 theta;
+    f32 rad;
+
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
+        u16 angle = (work->mVolumeEmitAngleCount << 16) / (work->mVolumeEmitAngleMax - 1);
+        phi = (u16)((work->mDivNumCount << 15) / (work->mDivNum - 1) + 0x4000);
+        theta = angle * work->mVolumeSweep + 32768.0f;
+        work->mVolumeEmitAngleCount++;
+        if (work->mVolumeEmitAngleCount == work->mVolumeEmitAngleMax) {
+            work->mVolumeEmitAngleCount = 0;
+            work->mDivNumCount++;
+            if (work->mDivNumCount * 2 < work->mDivNum) {
+                work->mVolumeEmitAngleMax =
+                    work->mVolumeEmitAngleMax != 1 ? work->mVolumeEmitAngleMax + 4 : work->mVolumeEmitAngleMax + 3;
+            } else {
+                work->mVolumeEmitAngleMax = work->mVolumeEmitAngleMax != 4 ? work->mVolumeEmitAngleMax - 4 : 1;
+            }
+        }
+    } else {
+        phi = JPABaseEmitter_getRandomSS(work->mEmitter) >> 1;
+        theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
+    }
+    rad = JPABaseEmitter_getRandomF(work->mEmitter);
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
+        rad = 1.0f - rad * rad * rad;
+    }
+    rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
+    TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), -rad * JMASSin(phi),
+               rad * JMASCos(phi) * JMASCos(theta));
+    TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
+    TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
+}
+
 void fn_800EACAC(JPAEmitterWorkData* work) {
     s16 theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
     f32 rad = JPABaseEmitter_getRandomF(work->mEmitter);
@@ -2684,6 +2721,40 @@ void fn_800ECD34(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* bl
     }
 }
 
+void fn_800ECE6C(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f accel;
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->mAccel.x;
+    accel.z = self->mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
+    if (JPAFieldBlock_getStatus(block) & 4) {
+        f32 speed = fn_80047090(&ptcl->mVelType1);
+
+        if (speed > block->mData->mMagRndm) {
+            f32 scale = block->mData->mMagRndm / speed;
+
+            *(__vec2x32float__*)&ptcl->mVelType1.x = *(__vec2x32float__*)&ptcl->mVelType1.x * scale;
+            ptcl->mVelType1.z *= scale;
+        }
+    }
+}
+
 void fn_800ED060(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
     TVec3f_subTo(&self->mCenter, &block->mPos, &work->mEmitterPos);
     fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
@@ -2993,9 +3064,9 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
 }
 
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
-void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
+#pragma cplusplus on
+extern "C" void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
     TVec3f axis;
-    f32 inv;
 
     TVec3f_set(&axis, src[0][0], src[1][0], src[2][0]);
     scale->x = fn_80047090(&axis);
@@ -3004,21 +3075,21 @@ void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
     TVec3f_set(&axis, src[0][2], src[1][2], src[2][2]);
     scale->z = fn_80047090(&axis);
     fn_80046898(dst);
-    if (0.0f != scale->x) {
-        inv = 1.0f / scale->x;
+    if (scale->x != 0.0f) {
+        f32 inv = 1.0f / scale->x;
         Mtx_setXDir(dst, src[0][0] * inv, src[1][0] * inv, src[2][0] * inv);
     }
-    if (0.0f != scale->y) {
-        inv = 1.0f / scale->y;
+    if (scale->y != 0.0f) {
+        f32 inv = 1.0f / scale->y;
         Mtx_setYDir(dst, src[0][1] * inv, src[1][1] * inv, src[2][1] * inv);
     }
-    if (0.0f != scale->z) {
-        inv = 1.0f / scale->z;
+    if (scale->z != 0.0f) {
+        f32 inv = 1.0f / scale->z;
         Mtx_setZDir(dst, src[0][2] * inv, src[1][2] * inv, src[2][2] * inv);
     }
     TVec3f_set(trans, src[0][3], src[1][3], src[2][3]);
 }
-
+#pragma cplusplus reset
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
     s32 count;
     s32 half;

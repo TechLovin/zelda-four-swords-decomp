@@ -69,7 +69,7 @@ typedef struct J3DTexCoordInfo {
 #pragma cplusplus on
 typedef struct J3DTexCoord {
     u8 getTexGenMtx() { return mInfo.mTexGenMtx; }
-    u16 getTexMtxReg() { return mTexMtxReg & 0xFF; }
+    u8 getTexMtxReg() { return mTexMtxReg; }
 
     /* 0x0 */ J3DTexCoordInfo mInfo;
     /* 0x4 */ u16 mTexMtxReg;
@@ -1600,27 +1600,17 @@ void fn_800BF700(J3DMaterial* self) {
 #pragma use_lmw_stmw on
 extern "C" void fn_800BF718(J3DMaterial* self) {
     if (!(lbl_80536C50.mFlags & 0x40000000)) {
-        J3DCurrentMtx_setCurrentTexMtx(
-            &self->mCurrentMtx,
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 0)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 1)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 2)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 3)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 4)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 5)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 6)),
-            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 7)));
+        self->mCurrentMtx.setCurrentTexMtx(
+            self->getTexCoord(0)->getTexGenMtx(), self->getTexCoord(1)->getTexGenMtx(),
+            self->getTexCoord(2)->getTexGenMtx(), self->getTexCoord(3)->getTexGenMtx(),
+            self->getTexCoord(4)->getTexGenMtx(), self->getTexCoord(5)->getTexGenMtx(),
+            self->getTexCoord(6)->getTexGenMtx(), self->getTexCoord(7)->getTexGenMtx());
     } else {
-        J3DCurrentMtx_setCurrentTexMtx(
-            &self->mCurrentMtx,
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 0)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 1)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 2)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 3)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 4)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 5)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 6)),
-            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 7)));
+        self->mCurrentMtx.setCurrentTexMtx(
+            self->getTexCoord(0)->getTexMtxReg(), self->getTexCoord(1)->getTexMtxReg(),
+            self->getTexCoord(2)->getTexMtxReg(), self->getTexCoord(3)->getTexMtxReg(),
+            self->getTexCoord(4)->getTexMtxReg(), self->getTexCoord(5)->getTexMtxReg(),
+            self->getTexCoord(6)->getTexMtxReg(), self->getTexCoord(7)->getTexMtxReg());
     }
 }
 #pragma use_lmw_stmw reset
@@ -2168,6 +2158,91 @@ void fn_800C1128(J3DTexMtx* self, const f32 (*mtx)[4]); /* J3DTexMtx::calcTexMtx
 
 void fn_800C1108(J3DTexMtx* self, const f32 (*mtx)[4]) {
     fn_800C1128(self, mtx);
+}
+
+void fn_800C1128(J3DTexMtx* self, const f32 (*mtx)[4]) {
+    f32 srtMtx[4][4];
+    f32 texMtx[4][4];
+    u32 mode = self->mTexMtxInfo.mInfo & 0x3F;
+    u32 maya = (self->mTexMtxInfo.mInfo >> 7) & 1;
+
+    switch (mode) {
+    case 8:
+    case 9:
+    case 11:
+        if (maya == 0) {
+            fn_800BBC3C(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBD94(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800468F8(srtMtx, lbl_8049A6D8, srtMtx);
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 7:
+        if (maya == 0) {
+            fn_800BBC3C(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, texMtx);
+        } else if (maya == 1) {
+            fn_800BBD94(&self->mTexMtxInfo.mSRT, texMtx);
+        }
+        fn_800468F8(texMtx, lbl_8049A6D8, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 10:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800468F8(srtMtx, lbl_8049A708, srtMtx);
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 6:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, texMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, texMtx);
+        }
+        fn_800468F8(texMtx, lbl_8049A708, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 1:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, texMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, texMtx);
+        }
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 2:
+    case 3:
+    case 5:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 4:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, self->mMtx);
+        break;
+    case 0:
+    default:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, self->mMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, self->mMtx);
+        }
+        break;
+    }
 }
 
 u8 fn_800C176C(void* reg) {

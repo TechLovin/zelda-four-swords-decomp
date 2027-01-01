@@ -48,8 +48,43 @@ static inline f32 cosShort(u16 angle) {
     return lbl_8052EBC0[angle >> 5].cos;
 }
 
+static inline void Vec2f_rotate(Vec2f* vec, s16 angle) {
+    f32 x = vec->x;
+    vec->x = x * cosShort(angle) - vec->y * sinShort(angle);
+    vec->y = x * sinShort(angle) + vec->y * cosShort(angle);
+}
+
 static inline void Vec2f_set(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;
 }
 
+void fn_801C9234(UnkActor* self, Vec2f* out) {
+    f32 rightX;
+    f32 rightY;
+    f32 leftX;
+    f32 leftY;
+    f32 x = self->unk_0x264.x;
+    f32 y = self->unk_0x264.y;
+    s16 angle = atan2Angle(self->mVelocity.x, self->mVelocity.y);
+    f32 leftDistance;
+    f32 rightDistance;
+    Vec2f offset;
+
+    leftX = x * cosShort(0x4000) - y * sinShort(0x4000);
+    leftY = x * sinShort(0x4000) + y * cosShort(0x4000);
+    rightX = x * cosShort(0xC000) - y * sinShort(0xC000);
+    rightY = x * sinShort(0xC000) + y * cosShort(0xC000);
+
+    leftDistance = fabsf((s16)(angle - atan2Angle(leftX, leftY)));
+    rightDistance = fabsf((s16)(angle - atan2Angle(rightX, rightY)));
+    if (lbl_8053EEE0 * rightDistance < lbl_8053EEE0 * leftDistance) {
+        offset.x = rightX;
+        offset.y = rightY;
+    } else {
+        offset.x = leftX;
+        offset.y = leftY;
+    }
+    fn_801C9420(self, &offset);
+    Vec2f_set(out, self->mPos.x + offset.x, self->mPos.y + offset.y);
+}

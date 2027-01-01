@@ -375,9 +375,9 @@ s32 fn_8007F648(u8* src, u32 address) {
             src++;
             lbl_8053A834++;
         } else {
-            u32 code = src[0];
+            s32 code = src[0];
             u32 dist = src[1] | ((code & 0x0F) << 8);
-            numBytes = (s32)code >> 4;
+            numBytes = code >> 4;
             src += 2;
             copySource = lbl_8053A810 - dist - 1;
             if (copySource < lbl_8053A808) {

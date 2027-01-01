@@ -117,6 +117,21 @@ static inline s32 findCarrier(UnkActor* self, s32 player) {
     return -1;
 }
 
+static inline s32 findOwnCarrier(UnkActor* self) {
+    s32 i;
+    s32 player = getPlayerIndex(self);
+
+    if (!fn_8023E98C(player)) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (fn_8023ED8C(i) && player == fn_8023ECF0(i) && fn_8022D75C(i)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 /* fn_80122730 with useAltAnim = FALSE, delayed = TRUE */
 static inline void setDirection(UnkActor* self, s32 direction) {
     if (direction < 0) {
@@ -140,13 +155,23 @@ static inline void setDirection(UnkActor* self, s32 direction) {
 void fn_80122148(UnkActor* self) {
     Vec3f pos;
     s32 carrier;
+    s32 linked;
+    s32 i;
     s32 player;
 
     if (getPlayerIndex(self) < 0) {
         return;
     }
 
-    if (isPlayerBusy(getPlayerIndex(self)) || !fn_8023BCD4(getPlayerIndex(self))) {
+    player = getPlayerIndex(self);
+    linked = player;
+    for (i = 0; i < 4; i++) {
+        if (player == fn_8023ECF0(i)) {
+            linked = i;
+            break;
+        }
+    }
+    if (isPairBusy(linked, player) || !fn_8023BCD4(getPlayerIndex(self))) {
         self->unk_0x11D = 0;
     } else {
         self->unk_0x11D = 1;
@@ -154,8 +179,7 @@ void fn_80122148(UnkActor* self) {
 
     self->unk_0x331 = 0;
     Vec3f_copy(&pos, fn_8023E724(getPlayerIndex(self)));
-    player = getPlayerIndex(self);
-    carrier = findCarrier(self, player);
+    carrier = findCarrier(self, getPlayerIndex(self));
     if (carrier >= 0 && carrier != getPlayerIndex(self)) {
         pos.z = fn_8023E724(carrier)->z;
     }
@@ -176,8 +200,7 @@ void fn_80122148(UnkActor* self) {
             break;
     }
     self->unk_0x37C = lbl_8053C9C4;
-    player = getPlayerIndex(self);
-    if (fn_8023DE58(player) == fn_8023E10C(getPlayerIndex(self))) {
+    if (fn_8023DE58(getPlayerIndex(self)) == fn_8023E10C(getPlayerIndex(self))) {
         self->mPos.x = pos.x;
         self->mPos.y = pos.y;
         self->mPos.z = pos.z;

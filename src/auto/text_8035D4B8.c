@@ -33,6 +33,8 @@ static inline void setState(UnkClass_8035E394* self, s32 state) {
         self->unk_0x234 = lbl_80472780[self->mParams & 7] + 0x128;
         self->mSubState = 0;
         break;
+    default:
+        break;
     }
 }
 
@@ -51,12 +53,20 @@ void fn_8035D4B8(UnkClass_8035E394* self) {
             fn_8035C1C4(self, 8, lbl_80472718[self->mParams & 7]);
         }
     } else if (self->mSubState == 3) {
-        if (updateSteps(self)) {
-            self->mStepValue = 8;
-            self->mStepIndex = 0;
-            self->mState = 2;
-            self->unk_0x234 = lbl_80472780[self->mParams & 7] + 0x128;
-            self->mSubState = 0;
+        if (self->mStepValue < 0x14) {
+            self->mStepValue = 0x14;
+            self->mStepTimer = 9;
+        } else if (self->mStepTimer == 0) {
+            if (self->mStepValue == 0x14) {
+                self->mStepValue = 0x18;
+                self->mStepTimer = 60;
+            } else if (self->mStepValue == 0x18) {
+                self->mStepValue = 0x19;
+                self->mStepTimer = 3;
+            } else {
+                self->mStepValue = 8;
+                setState(self, 2);
+            }
         }
     } else if (self->mSubState == 4) {
         if (self->mStepTimer == 0) {

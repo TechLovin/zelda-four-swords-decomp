@@ -57,10 +57,6 @@ static inline bool isPlayerLayer(s32 layer, s32 player) {
     return playerLayer == layer;
 }
 
-static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return isPlayerLayer(layer, player);
-}
-
 static inline f32 sins(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }

@@ -113,6 +113,7 @@ static inline void fillPacket(void* self, int index, u8 arg2) {
         }
     }
     packet->mChecksum = sum;
+    lbl_8053AD24[index] = sum; /* TEMPORARY DIAGNOSTIC, not in the original */
 }
 
 #pragma cplusplus reset

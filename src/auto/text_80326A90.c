@@ -124,11 +124,11 @@ void fn_80326A90(UnkActor_80326A90* self) {
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
-    Mtx_setUniformScale(mtx, lbl_80541C2C);
+    Mtx_setScale(mtx, 1.5f, 1.5f, 1.5f);
     params.mMtx = &mtx;
     if (self->unk_0x234 >= 0x100 || !(self->unk_0x234 & 2)) {
         params.unk_0x2D = 1;
-        fn_801F06F0(self, lbl_80471888, self->unk_0x250 + 0x5E, lbl_80541C30, lbl_80541C30, &params, 0);
+        fn_801F06F0(self, lbl_80471888, self->unk_0x250 + 0x5E, 1.0f, 1.0f, &params, 0);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x250 + 0x5E, 0, 2, -1, 0, 0, 0);
     }
 }

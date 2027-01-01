@@ -1670,7 +1670,6 @@ extern const J2DGXColor lbl_8053BAF4;                            /* j2dDefaultCo
 extern J2DColorChanInfo lbl_8053BB20;                            /* j2dDefaultColorChanInfo */
 }
 
-#define J2DPICTUREEX_STREAM_DECLS
 struct JSURandomInputStream : public JSUInputStream {
     /* 0x18 */ virtual s32 getLength() const;
     /* 0x1C */ virtual s32 getPosition() const;

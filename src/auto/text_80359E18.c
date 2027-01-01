@@ -143,12 +143,39 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     mtx[0][0] = scale * (cosY * cosZ);
     mtx[1][0] = scale * (cosY * sinZ);
     mtx[2][0] = scale * -sinY;
-    mtx[0][1] = scale * (sinX * sinY * cosZ - cosX * sinZ);
-    mtx[1][1] = scale * (sinX * sinY * sinZ + cosX * cosZ);
+    mtx[0][1] = scale * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = scale * (sinXsinY * sinZ + cosXcosZ);
     mtx[2][1] = scale * (sinX * cosY);
-    mtx[0][2] = scale * (cosX * cosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scale * (cosX * sinZ * sinY - sinX * cosZ);
+    mtx[0][2] = scale * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
     mtx[2][2] = scale * (cosX * cosY);
+}
+
+/* same, with a scale per axis */
+static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
+    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
+    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
+    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
+    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
+    f32 cosXcosZ;
+    f32 sinXsinY;
+    f32 cosXsinZ;
+
+    sinXsinY = sinX * sinY;
+    cosXcosZ = cosX * cosZ;
+    cosXsinZ = cosX * sinZ;
+
+    mtx[0][0] = scaleX * (cosY * cosZ);
+    mtx[1][0] = scaleX * (cosY * sinZ);
+    mtx[2][0] = scaleX * -sinY;
+    mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
+    mtx[2][1] = scaleY * (sinX * cosY);
+    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scaleZ * (cosX * cosY);
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

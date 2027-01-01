@@ -239,6 +239,60 @@ static inline void UnkAudible_ct(UnkAudible* self, const Vec3f* pos, u32 dropMas
     UnkAudibleBase_ct(self, pos, dropMask);
     self->vtable = lbl_8049552C;
 }
+
+extern "C" {
+extern const f32 lbl_8053B2C8; /* 0.0f */
+extern const f32 lbl_8053B2CC; /* 1.0f */
+extern const f32 lbl_8053B2D4; /* 0.5f */
+}
+
+static inline void JASSoundParams_reset(JASSoundParams* self) {
+    self->mVolume = lbl_8053B2CC;
+    self->mPitch = lbl_8053B2CC;
+    self->mFxMix = lbl_8053B2C8;
+    self->mPan = lbl_8053B2D4;
+    self->mDolby = lbl_8053B2C8;
+}
+
+struct UnkAudibleVtbl {
+    UnkAudibleVtbl() { vtable = lbl_80491880; }
+
+    /* 0x0 */ void* vtable;
+};
+
+/* JAUAudible<1> */
+struct UnkAudibleChannels : public UnkAudibleVtbl {
+    UnkAudibleChannels(const Vec3f& pos, u32 dropMask) {
+        vtable = lbl_80495518;
+        fn_80066FFC(mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
+        mParam.mRaw = 0xFFFFFFFF;
+        mPos.x = pos.x;
+        mPos.y = pos.y;
+        mPos.z = pos.z;
+        for (int i = 0; i < 1; i++) {
+            if (!(dropMask & (1 << i))) {
+                JASSoundParams_reset(&mChannelData[i].mParams);
+                mChannels[i] = &mChannelData[i];
+            } else {
+                mChannels[i] = 0;
+            }
+        }
+    }
+
+    void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
+
+    /* 0x04 */ Vec3f mPos;
+    /* 0x10 */ UnkAudibleParam mParam;
+    /* 0x14 */ u8 unk_0x14[4];
+    /* 0x18 */ AudibleChannel* mChannels[1]; /* NULL: the player doesn't hear it */
+    /* 0x1C */ AudibleChannel mChannelData[1];
+}; // size 0x40
+
+struct UnkPooledAudible : public UnkAudibleChannels {
+    UnkPooledAudible(const Vec3f& pos, u32 dropMask) : UnkAudibleChannels(pos, dropMask) { vtable = lbl_8049552C; }
+
+    void* operator new(unsigned long size) { return fn_80028A8C(&lbl_804B21DC, size); }
+}; // size 0x40
 #pragma cplusplus reset
 
 void fn_8003C794(s32 *arg0) {
@@ -423,6 +477,36 @@ void* fn_8003CFC0(void** self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" UnkAudible* fn_8003D03C(UnkAudience* self, const Vec3f* pos, JAISoundID id, const Vec3f* velocity, u32 dropMask) {
+    u32 mask = dropMask | ~((1 << self->mNumPlayers) - 1);
+    if (mask == 0xFFFFFFFF) {
+        return 0;
+    }
+    UnkAudible* audible = (UnkAudible*)fn_80028A8C(&lbl_804B21DC, sizeof(UnkAudible));
+    if (audible != 0) {
+        UnkAudible_ct(audible, pos, mask);
+    }
+    if (audible == 0) {
+        return 0;
+    }
+    for (int i = 0; i < self->mNumPlayers; i++) {
+        AudibleChannel* channel = audible->mChannels[i];
+        if (channel != 0) {
+            fn_80046E84(self->mMics[i].mViewMtx, &audible->mPos, &channel->mRelPos);
+            channel->mDistance = fn_80047090(&channel->mRelPos);
+        }
+    }
+    UnkSoundInfo* soundInfo = lbl_8053A28C;
+    if (soundInfo != 0) {
+        audible->setParam(UnkAudibleParam(soundInfo->getAudibleSw(id)));
+    }
+    return audible;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 extern void* lbl_80495518[];
 void* fn_80027654(void* self, s16 flag);

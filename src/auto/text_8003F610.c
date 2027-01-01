@@ -5915,10 +5915,10 @@ void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
 }
 
 void fn_8004D770(s8* px, s8* py, s8 radius, s8 min) {
-    int length;
-    int squared;
-    int y = *py;
     int x = *px;
+    int y = *py;
+    int squared;
+    int length;
 
     if (-min < x && x < min) {
         x = 0;
@@ -7295,6 +7295,44 @@ void fn_80052B34(s32 chan, s32 result) {
     }
 }
 
+#pragma dont_inline reset
+#pragma use_lmw_stmw on
+s32 fn_80052C44(s32 chan, CARDCallback txCallback, CARDCallback exiCallback) {
+    CARDControl* card;
+    s32 result;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    card = &lbl_804B5BA0[chan];
+    if (!card->attached) {
+        result = CARD_RESULT_NOCARD;
+    } else {
+        if (txCallback != NULL) {
+            card->txCallback = txCallback;
+        }
+        if (exiCallback != NULL) {
+            card->exiCallback = exiCallback;
+        }
+        card->unlockCallback = fn_80052B34;
+        if (!EXILock(chan, 0, fn_80052584)) {
+            result = CARD_RESULT_BUSY;
+        } else {
+            card->unlockCallback = NULL;
+            if (!EXISelect(chan, 0, 4)) {
+                EXIUnlock(chan);
+                result = CARD_RESULT_NOCARD;
+            } else {
+                SetupTimeoutAlarm(card);
+                result = CARD_RESULT_READY;
+            }
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return result;
+}
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
 s32 fn_80052DF8(s32 chan, CARDCallback callback) {
     CARDControl* card = &lbl_804B5BA0[chan];
     s32 result;
@@ -8554,7 +8592,6 @@ s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo
 #pragma dont_inline on
 s32 fn_80057A90(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** pcard) {
     CARDControl* card;
-    CARDDir* dir;
     CARDDir* ent;
     s32 result;
     u16* fat;
@@ -8568,8 +8605,8 @@ s32 fn_80057A90(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** pc
         return fn_800532CC(card, CARD_RESULT_FATAL_ERROR);
     }
 
-    dir = fn_80054DB0(card);
-    ent = &dir[fileInfo->fileNo];
+    ent = fn_80054DB0(card);
+    ent += fileInfo->fileNo;
     if (ent->length * card->sectorSize <= offset || ent->length * card->sectorSize < offset + length) {
         return fn_800532CC(card, CARD_RESULT_LIMIT);
     }
@@ -9388,6 +9425,84 @@ void fn_8005AA14(void) {
         vlim += lbl_80539CDC[GET_REG_FIELD(vh, 2, 14)];
         __GXData->vLim = vlim;
     }
+}
+
+void fn_8005AB38(s32 attr, s32* type) {
+    u32 cpType;
+
+    switch (attr) {
+    case GX_VA_PNMTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 0);
+        break;
+    case GX_VA_TEX0MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 1);
+        break;
+    case GX_VA_TEX1MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 2);
+        break;
+    case GX_VA_TEX2MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 3);
+        break;
+    case GX_VA_TEX3MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 4);
+        break;
+    case GX_VA_TEX4MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 5);
+        break;
+    case GX_VA_TEX5MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 6);
+        break;
+    case GX_VA_TEX6MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 7);
+        break;
+    case GX_VA_TEX7MTXIDX:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 1, 8);
+        break;
+    case GX_VA_POS:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 2, 9);
+        break;
+    case GX_VA_NRM:
+        cpType = __GXData->hasNrms ? GET_REG_FIELD(__GXData->vcdLo, 2, 11) : 0;
+        break;
+    case GX_VA_NBT:
+        cpType = __GXData->hasBiNrms ? GET_REG_FIELD(__GXData->vcdLo, 2, 11) : 0;
+        break;
+    case GX_VA_CLR0:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 2, 13);
+        break;
+    case GX_VA_CLR1:
+        cpType = GET_REG_FIELD(__GXData->vcdLo, 2, 15);
+        break;
+    case GX_VA_TEX0:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 0);
+        break;
+    case GX_VA_TEX1:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 2);
+        break;
+    case GX_VA_TEX2:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 4);
+        break;
+    case GX_VA_TEX3:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 6);
+        break;
+    case GX_VA_TEX4:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 8);
+        break;
+    case GX_VA_TEX5:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 10);
+        break;
+    case GX_VA_TEX6:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 12);
+        break;
+    case GX_VA_TEX7:
+        cpType = GET_REG_FIELD(__GXData->vcdHi, 2, 14);
+        break;
+    default:
+        cpType = 0;
+        break;
+    }
+
+    *type = cpType;
 }
 
 void fn_8005ACEC(GXVtxDescList* attrPtr) {

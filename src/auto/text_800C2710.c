@@ -696,12 +696,18 @@ static inline u16 calcZModeID(s32 compareEnable, s32 func, s32 updateEnable) {
     return func * 2 + compareEnable * 0x10 + updateEnable;
 }
 
+extern u8 lbl_80539AB4[]; /* j3dZModeTable: compare enable, function, update enable for each ID */
+
 #pragma cplusplus on
 typedef struct J3DZMode {
     J3DZMode() : mZModeID(lbl_8053BBE4) {}
     J3DZMode(const J3DZModeInfo& info) {
         mZModeID = calcZModeID(info.mCompareEnable, info.mFunc, info.mUpdateEnable);
     }
+
+    u8 getCompareEnable() const { return lbl_80539AB4[mZModeID * 3 + 0]; }
+    u8 getFunc() const { return lbl_80539AB4[mZModeID * 3 + 1]; }
+    u8 getUpdateEnable() const { return lbl_80539AB4[mZModeID * 3 + 2]; }
 
     /* 0x0 */ u16 mZModeID;
 } J3DZMode;

@@ -765,6 +765,27 @@ static inline s32 cntlzd(u64 bit) {
     return 32 + __cntlzw(lo);
 }
 
+static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, u32 xfbMode, u16 dispPosY, u32* tfbb, u32* bfbb) {
+    u32 bytesPerLine;
+    u32 xoffInWords;
+    u32 tmp;
+
+    xoffInWords = (u32)panPosX / 16;
+    bytesPerLine = (u32)wordPerLine * 32;
+
+    *tfbb = bufAddr + xoffInWords * 32 + bytesPerLine * panPosY;
+    *bfbb = (xfbMode == 0) ? *tfbb : (*tfbb + bytesPerLine);
+
+    if (dispPosY % 2 == 1) {
+        tmp = *tfbb;
+        *tfbb = *bfbb;
+        *bfbb = tmp;
+    }
+
+    *tfbb &= 0x3FFFFFFF;
+    *bfbb &= 0x3FFFFFFF;
+}
+
 static inline BOOL VISetRegs(void) {
     extern u32 CurrTvMode_8053A5B4;
     extern s32 lbl_8053A5B8; // NextBufAddr

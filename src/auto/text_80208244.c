@@ -77,57 +77,9 @@ static inline UnkActor_80208244* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-static inline UnkChild_80208244* getChild(UnkActor_80208244* self, int index) {
-    return &self->mChildren[index];
-}
-
-static inline void addSteps(UnkActor_80208244* self, u8 steps) {
-    self->unk_0x34A += steps;
-}
-
-/* makes the remaining children move */
-static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            UnkActor_80208244* actor = getActor(self->mChildren[i].mId);
-
-            if (actor != NULL) {
-                fn_80209D20(actor, direction, steps);
-            }
-        }
-    }
-}
-
-/* sends the remaining children to their places in a new row */
-static inline void arrangeChildren(UnkActor_80208244* self, Vec2f* pos, const Vec2f* step) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
-
-            if (child != NULL) {
-                fn_80209CF4(child, pos);
-            }
-        }
-        pos->x += step->x;
-        pos->y += step->y;
-    }
-}
-
 /* one to three steps */
 static inline u8 getRandomSteps(void) {
     return fn_801CD664(3) + 1;
-}
-
-/* adds one to three steps to the total, returns their number */
-static inline u8 addRandomSteps(UnkActor_80208244* self) {
-    u8 steps = fn_801CD664(3) + 1;
-
-    self->unk_0x34A += steps;
-    return steps;
 }
 
 /* average position of the remaining children */

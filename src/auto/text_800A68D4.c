@@ -242,6 +242,7 @@ typedef struct J2DMaterial {
     /* 0x08 */ virtual ~J2DMaterial();
 
     u16 getIndex() const { return mIndex; }
+    s32 getMaterialAlphaCalc() const { return mMaterialAlphaCalc; }
 
     u32 getTexGenNum() const { return mTexGenNum; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }

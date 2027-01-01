@@ -88,25 +88,6 @@ static inline f32 coss(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline u8 canTurnFreely(const UnkStruct_800FD498* self) {
-    return ((self->mEntries[self->mNearest]->mFlags >> 2) & 1) ^ 1;
-}
-
-// Turns from current towards target, by maxTurn at most.
-static inline s16 limitTurn(s16 current, s16 target, s16 maxTurn) {
-    s16 diff = target - current;
-
-    if (diff >= 0) {
-        if (diff > maxTurn) {
-            return current + maxTurn;
-        }
-    } else {
-        if (diff < -maxTurn) {
-            return current - maxTurn;
-        }
-    }
-    return target;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

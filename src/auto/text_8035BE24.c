@@ -116,6 +116,10 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
     }
 }
 
+static inline UnkPart_8035BE24* getPart(s32 id) {
+    return (UnkPart_8035BE24*)fn_801F666C(fn_801F856C(), id);
+}
+
 static inline void setPartOwner(const UnkActor_8035BE24* self, s32 id) {
     if (id >= 0) {
         UnkPart_8035BE24* part = (UnkPart_8035BE24*)fn_801F666C(fn_801F856C(), id);

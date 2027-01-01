@@ -8,12 +8,26 @@ typedef struct Rect_80276538 {
     /* 0x0C */ f32 bottom;
 } Rect_80276538;
 
+typedef struct Vec3f_80276538 {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f_80276538;
+
 typedef struct UnkActor_80276538 {
     /* 0x000 */ u8 unk_0x0[0x8];
     /* 0x008 */ f32 x;
     /* 0x00C */ f32 y;
     /* 0x010 */ f32 z;
-    /* 0x014 */ u8 unk_0x14[0x4AC];
+    /* 0x014 */ u8 unk_0x14[0x30C - 0x14];
+    /* 0x30C */ Vec3f_80276538 unk_0x30C;
+    /* 0x318 */ u8 unk_0x318[0x3DC - 0x318];
+    /* 0x3DC */ s32 mDirection;
+    /* 0x3E0 */ u8 unk_0x3E0[0x3F0 - 0x3E0];
+    /* 0x3F0 */ s32 unk_0x3F0;
+    /* 0x3F4 */ u8 unk_0x3F4[0x4A0 - 0x3F4];
+    /* 0x4A0 */ Rect_80276538 unk_0x4A0;
+    /* 0x4B0 */ Rect_80276538 unk_0x4B0;
     /* 0x4C0 */ Rect_80276538 unk_0x4C0;
     /* 0x4D0 */ Rect_80276538 unk_0x4D0;
 } UnkActor_80276538;

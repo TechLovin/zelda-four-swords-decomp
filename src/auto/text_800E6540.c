@@ -137,7 +137,8 @@ typedef struct JPABaseEmitter {
     /* 0x04C */ TVec3s mLocalRot; // degrees
     /* 0x052 */ s16 mLifeTime;
     /* 0x054 */ u16 mVolumeSize;
-    /* 0x056 */ u8 unk_0x56[0x2];
+    /* 0x056 */ u8 mRateStep; // frames skipped between two creations
+    /* 0x057 */ u8 unk_0x57[0x1];
     /* 0x058 */ JSUPtrLink mLink;
     /* 0x068 */ Mtx mGlobalRot;
     /* 0x098 */ TVec3f mGlobalScl;
@@ -2238,10 +2239,10 @@ void fn_800EAA30(JPAEmitterWorkData* work) {
     }
     rad = JPABaseEmitter_getRandomF(work->mEmitter);
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
-        rad = 1.0f - rad * (rad * rad);
+        rad = 1.0f - rad * rad * rad;
     }
     rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
-    TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), -rad * JMASSin(phi),
+    TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), rad * -JMASSin(phi),
                rad * JMASCos(phi) * JMASCos(theta));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
     TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);

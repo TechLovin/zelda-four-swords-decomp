@@ -1272,8 +1272,15 @@ struct J2DAnmColor {
     /* 0x20 */ JUTNameTab mUpdateMaterialName;
 };
 
+typedef struct J2DAnmColorKeyTable J2DAnmColorKeyTable;
+
 typedef struct J2DAnmColorKey {
     /* 0x00 */ J2DAnmColor base;
+    /* 0x30 */ s16* mRValues;
+    /* 0x34 */ s16* mGValues;
+    /* 0x38 */ s16* mBValues;
+    /* 0x3C */ s16* mAValues;
+    /* 0x40 */ J2DAnmColorKeyTable* mAnmTable;
 } J2DAnmColorKey;
 
 typedef struct J2DAnmColorFullTable {
@@ -2196,6 +2203,84 @@ extern "C" bool fn_800A85EC(J2DTevBlock2* self, u8 num) {
     }
     return true;
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800A86CC(J2DTevBlock2* self, u32 index, const ResTIMG* img, JUTPalette* palette) {
+    if (index >= 2 || img == NULL) {
+        return false;
+    }
+
+    u8 textureNum;
+    for (textureNum = 0; textureNum < 2; textureNum++) {
+        if (self->mTexture[textureNum] == NULL || self->mTexture[textureNum]->mTexInfo == NULL) {
+            break;
+        }
+    }
+    if (textureNum < index) {
+        return false;
+    }
+    if (textureNum == 2) {
+        return false;
+    }
+
+    u8 tlutName = 0;
+    if (img->indexTexture != 0 && palette == NULL) {
+        JUTTexture* other = self->mTexture[0];
+        if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
+            s32 otherTlut = other->mTlutName;
+            if (otherTlut == 0 || otherTlut == 0x10) {
+                tlutName = 1;
+            }
+        }
+    }
+
+    JUTTexture* texture = self->mTexture[textureNum];
+    if (texture == NULL) {
+        JUTTexture* newTexture = new JUTTexture(img, tlutName);
+        if (newTexture == NULL) {
+            return false;
+        }
+        if (palette != NULL) {
+            fn_80092584(newTexture, img, palette);
+        }
+        if (index == 0) {
+            self->mTexture[1] = self->mTexture[0];
+            self->mPalette[1] = self->mPalette[0];
+            self->mTexNo[1] = self->mTexNo[0];
+        }
+        self->mTexture[index] = newTexture;
+        self->shiftDeleteFlag(index, true);
+        self->mUndeleteFlag |= 1 << index;
+    } else {
+        if (palette == NULL) {
+            fn_800923D8(texture, img, tlutName);
+        } else {
+            fn_80092584(texture, img, palette);
+        }
+        u8 undeleteFlag[2];
+        undeleteFlag[0] = self->mUndeleteFlag & 1;
+        undeleteFlag[1] = (self->mUndeleteFlag >> 1) & 1;
+        if (index == 0 && textureNum == 1) {
+            self->mTexture[1] = self->mTexture[0];
+            self->mPalette[1] = self->mPalette[0];
+            self->mTexNo[1] = self->mTexNo[0];
+            undeleteFlag[1] = undeleteFlag[0];
+        }
+        self->mTexture[index] = texture;
+        self->mUndeleteFlag &= 0x80;
+        for (u8 i = 0; i < 2; i++) {
+            if (undeleteFlag[i] != 0) {
+                self->mUndeleteFlag |= 1 << i;
+            }
+        }
+        self->mUndeleteFlag |= 1 << index;
+    }
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma pop
 
 extern "C" bool fn_800A8998(J2DTevBlock2* self, u32 index, JUTTexture* texture) {
     if (index >= 2 || texture == NULL) {
@@ -4857,8 +4942,8 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
-extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* __restrict self, struct J2DPane* parent, JSURandomInputStream* stream,
-                                     u32 flags, J2DMaterial* materials) {
+extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+                                     J2DMaterial* materials) {
     fn_80097064(self);
     *(void***)self = lbl_8049A0A8;
     self->unk_0x19C = 0;
@@ -4880,7 +4965,7 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* __restrict self, struct J2DPa
     fn_80086AF8(stream, &info, sizeof(info));
     self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
     self->mMaterialIndex = info.mMaterialIndex;
-    for (int i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         self->mVtxColorIndex[i] = info.mVtxColorIndex[i];
         self->mTexCoord[i] = info.mTexCoord[i];
         self->mCornerColor[i] = JUTColor(info.mCornerColor[i]);
@@ -4895,11 +4980,11 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* __restrict self, struct J2DPa
     self->unk_0x198 = 0;
     self->mAlpha = 0xFF;
     self->unkVirtual_0x58();
-    for (int i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         self->mBlendColorRatio[i] = 1.0f;
         self->mBlendAlphaRatio[i] = 1.0f;
     }
-    for (int i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         self->mBlendColorRatioEx[i] = 1.0f;
         self->mBlendAlphaRatioEx[i] = 1.0f;
     }

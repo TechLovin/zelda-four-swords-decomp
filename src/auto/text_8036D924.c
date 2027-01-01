@@ -55,3 +55,33 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 static inline u16 getTile(s32 layer, UnkVec2_80226AE0* pos) {
     return fn_802F9908(lbl_8053AB10->unk_0x20, layer, fn_80226BC4(pos, layer)) & 0x3FF;
 }
+
+void fn_8036D924(UnkActor* self) {
+    s32 x;
+    u16 tile;
+    s32 y;
+    s32 i;
+    s32 j;
+
+    if (!fn_802DEBA0()) {
+        f32 left = 512.0f * (s32)(self->mPos.x / 512.0f);
+        f32 top = 384.0f * (s32)(self->mPos.y / 384.0f);
+
+        for (i = 0; i < 24; i++) {
+            y = 16.0f * i + top;
+            for (j = 0; j < 32; j++) {
+                UnkVec2_80226AE0 tilePos;
+
+                x = 16.0f * j + left;
+                Vec2_set(&tilePos, x, y);
+                tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&tilePos, self->mLayer)) & 0x3FF;
+                if (tile == 0x1E1 || tile == 0x1E2 || tile == 0x1F1 || tile == 0x1F2) {
+                    Vec3f pos;
+
+                    Vec3f_set(&pos, x, y, 0.0f);
+                    fn_801F9484(fn_801F856C(), 'LEAF', self->mLayer, &pos, tile, -1, -1);
+                }
+            }
+        }
+    }
+}

@@ -3612,8 +3612,8 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_800F2A9C(JPAResource* self) {
+/* JPAResource::setPTev */
+void fn_800F2A9C(JPAResource* self) {
     s32 texCoord = 1; /* GX_TEXCOORD1 */
     u8 tevStages = 1;
     u8 texGens = 1;

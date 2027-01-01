@@ -117,9 +117,9 @@ static inline void setCameraPos(UnkStruct_8053AB10_24* camera, const Vec3f* pos)
         camera->unk_0x840 = 1;
         camera->unk_0x844.x0 = camera->unk_0x844.x1 = pos->x;
         camera->unk_0x844.y0 = camera->unk_0x844.y1 = pos->y;
-        camera->unk_0x854 = lbl_8053C7F8;
-        camera->unk_0x1D4 = lbl_8053C7FC;
-        camera->unk_0x1D8 = lbl_8053C7FC;
+        camera->unk_0x854 = 1.0f;
+        camera->unk_0x1D4 = -1.0f;
+        camera->unk_0x1D8 = -1.0f;
     }
 }
 

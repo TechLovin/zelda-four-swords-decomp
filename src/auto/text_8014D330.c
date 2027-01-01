@@ -59,7 +59,6 @@ extern void* lbl_8053AC98;
 extern s32 lbl_8049F760[9];
 extern const f32 lbl_8053D128; // 0.0f
 extern const f32 lbl_8053D130;
-extern const f32 lbl_8053D134; // 8.0f
 extern const f32 lbl_8053D174; // 2.0f
 extern const f32 lbl_8053D17C; // 16.0f
 extern const f32 lbl_8053D180;

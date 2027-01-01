@@ -83,10 +83,7 @@ void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 void fn_801F3604(UnkActor* self);
 
-/* Same code as fn_80221670 */
-static inline void UnkActor_findTarget(UnkActor* self) {
-    s32 layer = self->mLayer;
-    const Vec3f* pos = &self->mPos;
+static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
     const UnkBox* box;
 
@@ -95,6 +92,14 @@ static inline void UnkActor_findTarget(UnkActor* self) {
     } else {
         box = &scene->unk_0xDC;
     }
+    return box;
+}
+
+/* Same code as fn_80221670 */
+static inline void UnkActor_findTarget(UnkActor* self) {
+    const Vec3f* pos = &self->mPos;
+    const UnkBox* box = getLayerBox(self->mLayer);
+
     fn_801CBB98(box, pos, fn_801F6874(self->mDirection), &self->unk_0x2B0, lbl_8053FE88);
 }
 

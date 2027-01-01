@@ -173,24 +173,23 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scaleX
 
 void fn_801060A0(UnkActor_801060A0* self) {
     Mtx mtx;
-    UnkDrawParams params;
-    Mtx mtx2;
-    f32 scaleX;
-    f32 scaleZ;
 
     fn_801F5778(self);
     self->mDrawParams.unk_0x1D = -1;
     fn_80046CFC(mtx, lbl_8053C274, lbl_8053C274, lbl_8053C274);
-    scaleX = self->mScaleX;
-    scaleZ = self->mScaleZ;
-    Mtx_setRotationScale(mtx, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX, lbl_8053C278, scaleZ);
+    f32 scaleX = self->mScaleX;
+    f32 scaleZ = self->mScaleZ;
+    Mtx_setRotationScale(mtx, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX, 1.0f, scaleZ);
     self->mDrawParams.mMtx = &mtx;
+
+    UnkDrawParams params;
+    Mtx mtx2;
 
     params.unk_0x1D = 0;
     fn_80046CFC(mtx2, lbl_8053C274, lbl_8053C274, lbl_8053C274);
-    scaleX = self->unk_0x280;
-    scaleZ = self->unk_0x284;
-    Mtx_setRotationScale(mtx2, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX, lbl_8053C278, scaleZ);
+    f32 scaleX2 = self->unk_0x280;
+    f32 scaleZ2 = self->unk_0x284;
+    Mtx_setRotationScale(mtx2, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX2, 1.0f, scaleZ2);
     params.mMtx = &mtx2;
 
     const char* name = lbl_80539EC8;

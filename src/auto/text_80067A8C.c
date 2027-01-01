@@ -822,6 +822,27 @@ static inline u32 getExpandSize(u8* src) {
     return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
 }
 
+extern "C" JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode); /* JKRAramHeap::alloc */
+
+static inline JKRAramBlock* JKRAllocFromAram(u32 size, s32 allocMode) {
+    return fn_8007B030(lbl_8053A7A0->mAramHeap, size, allocMode);
+}
+
+/* JKRAram::decideAramGroupId */
+static inline u8 decideAramGroupId(s32 groupId) {
+    if (groupId < 0) {
+        return lbl_8053A7A0->mAramHeap->getGroupID();
+    }
+    return groupId;
+}
+
+/* JKRAram::checkOkAddress */
+static inline void checkOkAddress(u8* buffer, u32 address) {
+    if (((u32)buffer & 0x1F) && (address & 0x1F)) {
+        fn_8008A324(lbl_8045E0C8, 219, lbl_8053B6C8, lbl_8045E0D4);
+    }
+}
+
 /* JKRAram::changeGroupIdIfNeed */
 static inline void JKRAram_changeGroupIdIfNeed(u8* data, s32 groupId) {
     JKRHeapBase* heap = (JKRHeapBase*)lbl_8053A8AC;
@@ -5078,6 +5099,53 @@ BOOL fn_80073BE4(s32 chan) {
         busy = FALSE;
     }
     return busy;
+}
+
+u32 fn_80073C20(void) {
+    u32 sr;
+    u32 i;
+    u32 rLen;
+    u8* input;
+    u32 temp;
+
+    sr = __SIRegs[14];
+    __SIRegs[13] = (__SIRegs[13] | 0x80000000) & ~1;
+
+    if (Si_80498424.chan != -1) {
+        lbl_804B99D8[Si_80498424.chan] = __OSGetSystemTime();
+
+        input = Si_80498424.input;
+        rLen = Si_80498424.inputBytes / 4;
+        for (i = 0; i < rLen; i++) {
+            *(u32*)input = __SIRegs[32 + i];
+            input += 4;
+        }
+
+        rLen = Si_80498424.inputBytes & 3;
+        if (rLen != 0) {
+            temp = __SIRegs[32 + i];
+            for (i = 0; i < rLen; i++) {
+                *input++ = temp >> ((3 - i) * 8);
+            }
+        }
+
+        if (__SIRegs[13] & 0x20000000) {
+            sr >>= 8 * (3 - Si_80498424.chan);
+            sr &= 0xF;
+            if ((sr & SI_ERROR_NO_RESPONSE) && !(Type_80498438[Si_80498424.chan] & SI_ERROR_BUSY)) {
+                Type_80498438[Si_80498424.chan] = SI_ERROR_NO_RESPONSE;
+            }
+            if (sr == 0) {
+                sr = 4;
+            }
+        } else {
+            TypeTime_804B99B8[Si_80498424.chan] = __OSGetSystemTime();
+            sr = 0;
+        }
+
+        Si_80498424.chan = -1;
+    }
+    return sr;
 }
 
 BOOL fn_80074260(BOOL enable) {

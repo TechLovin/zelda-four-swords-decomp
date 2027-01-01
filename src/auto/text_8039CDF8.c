@@ -99,9 +99,15 @@ static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
         lineWidth = getLineWidth(&self->unk_0x038, line);
     } else {
         boxWidth = self->unk_0x2D8->unk_0x0F0;
-        lineWidth = getLineWidth(&self->unk_0x038, line) + getLineSpacing(&self->unk_0x038, line);
+        lineWidth = getLineWidth(&self->unk_0x038, line);
+        lineWidth += getLineSpacing(&self->unk_0x038, line);
     }
     return (boxWidth - lineWidth) / 2.0f + 0.5f;
+}
+
+/* first line of a page */
+static inline s32 getPageLine(UnkStruct_8039A510* self, s32 page) {
+    return self->unk_0x202[page];
 }
 
 /* puts a symbol in the first free slot */
@@ -116,4 +122,29 @@ static inline void UnkActor_addSymbol(UnkActor* actor, f32 x, f32 y, u8 symbol) 
             break;
         }
     }
+}
+
+extern "C" void fn_8039CDF8(UnkStruct_8039D0DC* self, u8 symbol) {
+    s32 offset;
+    s32 line;
+
+    if (self->unk_0x2CC > self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C]) {
+        fn_8006D950(self->unk_0x2C0, lbl_805432B8);
+        fn_8006D950(self->unk_0x2C4, lbl_805432B8);
+        self->unk_0x2D0 += 4;
+    } else {
+        self->unk_0x2D5++;
+        return;
+    }
+
+    offset = 0;
+    line = self->unk_0x2CC;
+    if (!isLineFlagSet(&self->unk_0x038, line) &&
+        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
+        offset = getLineOffset(self, line);
+    }
+    UnkActor_addSymbol(
+        self->unk_0x2D8, offset + self->unk_0x038.unk_0x1A8[self->unk_0x2D5],
+        self->unk_0x038.unk_0x1F1[self->unk_0x2D5] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1, symbol);
+    self->unk_0x2D5++;
 }

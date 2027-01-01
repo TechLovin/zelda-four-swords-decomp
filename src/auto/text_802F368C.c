@@ -75,6 +75,10 @@ static inline UnkBox* getLayerBox(s32 layer) {
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
 }
 
+static inline s32 packTileIndex(s32 x, s32 y) {
+    return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+}
+
 static inline void setTile(s32 layer, s32 index, s32 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
@@ -138,6 +142,7 @@ void fn_802F368C(Actor* self) {
             for (j = 0; j < lbl_8046F7A4[self->mType]; j++) {
                 s32 tileX = x - left;
                 s32 tileY = y - top;
+                s32 index;
 
                 if (tileX < 0) {
                     tileX = 0;
@@ -149,8 +154,9 @@ void fn_802F368C(Actor* self) {
                 } else if (tileY >= 0x200) {
                     tileY = 0x1FF;
                 }
-                setTile(self->mLayer, ((tileY & 0x100) << 1) | (tileX & 0x100) | (tileY & 0xF0) | ((tileX >> 4) & 0xF),
-                        6);
+                index = (tileX & 0x100) | ((tileY & 0x100) << 1);
+                index |= (tileY & 0xF0) | ((tileX >> 4) & 0xF);
+                setTile(self->mLayer, index, 6);
                 y += lbl_80541488;
             }
             x += lbl_80541488;

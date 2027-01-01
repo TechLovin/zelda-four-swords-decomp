@@ -1099,6 +1099,9 @@ void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 binding, s32 m
                  bool rotate90);                                       /* J2DPicture::setTexCoord */
 void fn_80095BCC(J2DPane* self, const TBox2& bounds);                  /* J2DPane::place */
 void fn_800AFC6C(J2DMaterial* self);                                   /* J2DMaterial::animation */
+void fn_800AF174(J2DMaterial* self);                                   /* J2DMaterial::setGX */
+J2DPane* fn_80096668(J2DPane* self);                                   /* J2DPane::getParentPane */
+void fn_8005D2D8(s32 chan, GXColor color);                             /* GXSetChanMatColor */
 void fn_80046898(Mtx mtx);                                             /* PSMTXIdentity */
 s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSUInputStream::read */
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */

@@ -72,12 +72,11 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_8053F308;
 }
 
-static inline f32 square(f32 x) {
-    return x * x;
-}
-
 static inline f32 Vec2f_lengthSq(const Vec2f* v) {
-    return square(v->x) + square(v->y);
+    f32 xSq = v->x * v->x;
+    f32 ySq = v->y * v->y;
+
+    return xSq + ySq;
 }
 
 static inline BOOL Vec2f_isZero(const Vec2f* v) {
@@ -101,4 +100,72 @@ static inline void Vec2f_rotate(Vec2f* dst, const Vec2f* src, s16 angle) {
 
     dst->x = src->x * cos - src->y * sin;
     dst->y = src->x * sin + src->y * cos;
+}
+
+void fn_801DB9CC(Actor* self) {
+    Vec2f offset;
+
+    if (fn_801CD664(2) == 0) {
+        self->unk_0x230 &= ~0x2000;
+    } else {
+        self->unk_0x230 |= 0x2000;
+    }
+    self->unk_0x2D8 = fn_801CD664(31) + 30;
+    self->unk_0x2DE = 0;
+    self->unk_0x2DC = fn_801CD664(0x10000);
+    if (self->unk_0x16C == -1) {
+        BOOL zero = Vec2f_isZero(&self->unk_0x2B4);
+
+        if (!zero) {
+            Vec2f direction;
+
+            if (self->unk_0x2B4.x < lbl_8053F2E4) {
+                self->unk_0x230 |= 0x2000;
+                Vec2f_rotate(&direction, &self->unk_0x2B4, -0x4000);
+            } else {
+                self->unk_0x230 &= ~0x2000;
+                Vec2f_rotate(&direction, &self->unk_0x2B4, 0x4000);
+            }
+            if (fn_801CD664(2) == 0) {
+                direction.x = -direction.x;
+                direction.y = -direction.y;
+                self->unk_0x230 ^= 0x2000;
+            }
+            self->unk_0x2DC = atan2Angle(direction.x, direction.y);
+            self->unk_0x2DE = lbl_8053F30C * (lbl_8053F310 * sqrtf(Vec2f_lengthSq(&self->unk_0x2B4)));
+        }
+    }
+    offset.x = -sinShort(self->unk_0x2DC);
+    offset.y = -cosShort(self->unk_0x2DC);
+    offset.x *= self->unk_0x2D4;
+    offset.y *= self->unk_0x2D4;
+    self->unk_0x2BC.x = self->mPos.x;
+    self->unk_0x2BC.y = self->mPos.y;
+    self->unk_0x2BC.x += offset.x;
+    self->unk_0x2BC.y += offset.y;
+    self->unk_0x2C4.x = self->unk_0x2BC.x;
+    self->unk_0x2C4.y = self->unk_0x2BC.y;
+    if (self->unk_0x16C == -1) {
+        Vec3f pos;
+
+        if (fn_801DACAC(fn_801DAC6C(), &pos)) {
+            self->unk_0x2CC.x = self->unk_0x2C4.x;
+            self->unk_0x2CC.y = self->unk_0x2C4.y;
+            self->unk_0x2CC.x -= pos.x;
+            self->unk_0x2CC.y -= pos.y;
+        }
+        switch (fn_801CD664(3)) {
+        case 0:
+            self->unk_0x2B0 = lbl_8053F314;
+            break;
+        case 1:
+            self->unk_0x2B0 = lbl_8053F318;
+            break;
+        default:
+            self->unk_0x2B0 = lbl_8053F31C;
+            break;
+        }
+    } else {
+        self->unk_0x2B0 = lbl_8053F2E4;
+    }
 }

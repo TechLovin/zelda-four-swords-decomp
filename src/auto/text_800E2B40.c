@@ -1964,7 +1964,6 @@ JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, 
     return lbl_8053AA48;
 }
 
-#define JFWDISPLAY_COPY_HELPERS
 void fn_8004CF18(void);                                          /* VIFlush */
 void fn_8005BE5C(void);                                          /* GXPixModeSync */
 void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht);             /* GXSetDispCopySrc */

@@ -3625,14 +3625,28 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
-extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
-    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
+void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
+    M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EAF4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EB5C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8005EBC4(M2C_UNK, u32 *);
+    u32 sp1C;
+    s32 sp18;
+    u32 sp14;
+    u32 sp10;
+    u32 spC;
+    s32 sp8;
+
+    if (((u32) *arg2 == 0U) && ((u32) (*arg3 + 0x10000) == -1U)) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
-        if (texture->getTransparency()) {
+        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
             fn_8005EAB0(0, 7, 4, 5, 7);
         } else {
-            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
+            sp18 = -1;
+            sp1C = -1U;
+            fn_8005EBC4(3, &sp1C);
             fn_8005EAB0(0, 7, 3, 5, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
@@ -3641,13 +3655,17 @@ extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black
         fn_8005F48C(1, 4, 5, 0xF);
     } else {
         fn_8005EF80(0, 0, 0, 0xFF);
-        fn_8005EBC4(1, black);
-        fn_8005EBC4(2, white);
+        sp14 = *arg2;
+        fn_8005EBC4(1, &sp14);
+        sp10 = *arg3;
+        fn_8005EBC4(2, &sp10);
         fn_8005EA6C(0, 2, 4, 8, 0xF);
-        if (texture->getTransparency()) {
+        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
             fn_8005EAB0(0, 1, 2, 4, 7);
         } else {
-            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
+            sp8 = -1;
+            spC = -1U;
+            fn_8005EBC4(3, &spC);
             fn_8005EAB0(0, 1, 2, 3, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
@@ -3799,7 +3817,7 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURando
     fn_80086AF8(stream, &info, sizeof(info));
     JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
                                    &self->mContentsColor[3] };
-    for (s32 i = 0; i < 4; i++) {
+    for (u8 i = 0; i < 4; i++) {
         self->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
         self->mFrameMaterial[i] = 0;
         if (self->mFrameMaterialIndex[i] != 0xFFFF) {
@@ -4109,6 +4127,68 @@ extern "C" bool fn_800A39B4(J2DWindowEx* self, JUTColor white) {
     }
     return self->setBlackWhite(black, white);
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800A3A3C(J2DWindowEx* self, JUTColor black, JUTColor white) {
+    if (self->mFrameMaterial[0] == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[0]->getTevBlock() == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[1] == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[1]->getTevBlock() == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[2] == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[2]->getTevBlock() == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[3] == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[3]->getTevBlock() == NULL) {
+        return false;
+    }
+    if (!fn_800A3EC0(self, black, white)) {
+        return false;
+    }
+
+    bool hasBlackWhite = false;
+    if (black.toUInt32() != 0 || white.toUInt32() != 0xFFFFFFFF) {
+        hasBlackWhite = true;
+    }
+    u8 stageNum = hasBlackWhite ? 2 : 1;
+    for (int i = 0; i < 4; i++) {
+        self->mFrameMaterial[i]->getTevBlock()->setTevStageNum(stageNum);
+    }
+    J2DWindowEx_setTevOrder(self, hasBlackWhite);
+    fn_800A354C(self, hasBlackWhite);
+
+    if (hasBlackWhite) {
+        J2DGXColorS10 color0;
+        color0.r = black.r;
+        color0.g = black.g;
+        color0.b = black.b;
+        color0.a = black.a;
+        J2DGXColorS10 color1;
+        color1.r = white.r;
+        color1.g = white.g;
+        color1.b = white.b;
+        color1.a = white.a;
+        for (int i = 0; i < 4; i++) {
+            self->mFrameMaterial[i]->getTevBlock()->setTevColor(0, color0);
+            self->mFrameMaterial[i]->getTevBlock()->setTevColor(1, color1);
+        }
+    }
+    return true;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800A3D28(void) {

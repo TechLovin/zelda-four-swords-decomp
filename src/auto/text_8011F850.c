@@ -101,3 +101,66 @@ static inline u8 isEnableDeleteEmitter(JPABaseEmitter* emitter) {
     }
     return result;
 }
+
+extern "C" void fn_8011F850(Actor* self) {
+    fn_801F5930(self);
+
+    Rect rect(self->unk_0x080);
+    rect.move(self->mPos.x, self->mPos.y);
+
+    switch (self->mState) {
+        case 0:
+            fn_801F0E34(self, 0x50010, 0);
+            if (self->func_0x34()) {
+                if (self->unk_0x240) {
+                    fn_8011F5C0(self, 1);
+                } else {
+                    fn_8011F5C0(self, 3);
+                }
+            } else {
+                if (fn_801F2DB4(self, 'NULL', 'NULL', 0)) {
+                    self->unk_0x0D8 = 0;
+                }
+                u8 players = fn_801F2B7C(self, self->unk_0x114, -1, 10);
+                if (players == 0) {
+                    fn_80239914(&rect, self->mLayer, self->mId);
+                } else {
+                    for (s32 i = 0; i < 4; i++) {
+                        if (players & (1 << i)) {
+                            fn_80230FD0(i, 0x20042);
+                        }
+                    }
+                }
+            }
+            break;
+        case 1:
+            if (!self->unk_0x241) {
+                fn_8011F5C0(self, 2);
+            } else {
+                self->mTimer++;
+                if (self->mTimer >= 55) {
+                    self->mTimer = 0;
+                    fn_8011F5C0(self, 2);
+                }
+            }
+            break;
+        case 2:
+            if (!self->func_0x34()) {
+                fn_8011F5C0(self, 0);
+            }
+            break;
+        case 3:
+            if (self->unk_0x241) {
+                self->mTimer++;
+                if (self->mTimer == 55) {
+                    fn_801F0E34(self, 0x50011, 0);
+                    fn_8011F5C0(self, 4);
+                }
+            } else if (isEnableDeleteEmitter(self->mEmitters[0])) {
+                fn_8011F5C0(self, 4);
+            }
+            break;
+        case 4:
+            break;
+    }
+}

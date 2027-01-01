@@ -248,7 +248,7 @@ typedef struct J3DShape {
 #pragma cplusplus on
 class J3DColorBlock {
 public:
-    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x08 */ virtual void load();
     /* 0x0C */ virtual void reset(J3DColorBlock* block);
     /* 0x10 */ virtual void unkVirtual_0x10();
     /* 0x14 */ virtual void unkVirtual_0x14();

@@ -14,25 +14,80 @@ typedef struct Vec3f {
 typedef struct UnkStruct_8019C500 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ s32 unk_0x004;
-    /* 0x008 */ u8 unk_0x008[0x8];
-    /* 0x010 */ f32 unk_0x010;
-    /* 0x014 */ u8 unk_0x014[0x7C];
+    /* 0x008 */ u8 unk_0x008[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x24];
+    /* 0x03C */ Vec3f unk_0x03C;
+    /* 0x048 */ u8 unk_0x048[0x18];
+    /* 0x060 */ f32 unk_0x060[4];
+    /* 0x070 */ u8 unk_0x070[0x10];
+    /* 0x080 */ f32 unk_0x080[4];
     /* 0x090 */ s32 unk_0x090;
-    /* 0x094 */ u8 unk_0x094[0x210];
+    /* 0x094 */ u16 unk_0x094;
+    /* 0x098 */ s32 unk_0x098;
+    /* 0x09C */ u8 unk_0x09C[0x4];
+    /* 0x0A0 */ s32 unk_0x0A0; /* actor id */
+    /* 0x0A4 */ u8 unk_0x0A4[0xC];
+    /* 0x0B0 */ u32 unk_0x0B0;
+    /* 0x0B4 */ u8 unk_0x0B4[0xE4];
+    /* 0x198 */ s32 unk_0x198;
+    /* 0x19C */ u8 unk_0x19C[0x94];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ s32 unk_0x234[4];
+    /* 0x244 */ s32 unk_0x244[4];
+    /* 0x254 */ s32 unk_0x254;
+    /* 0x258 */ s32 unk_0x258;
+    /* 0x25C */ s32 unk_0x25C; /* actor id */
+    /* 0x260 */ s32 unk_0x260; /* 'LIMT' actor id */
+    /* 0x264 */ s32 unk_0x264;
+    /* 0x268 */ u8 unk_0x268;
+    /* 0x26C */ f32 unk_0x26C;
+    /* 0x270 */ f32 unk_0x270;
+    /* 0x274 */ Vec3f unk_0x274;
+    /* 0x280 */ Vec3f unk_0x280;
+    /* 0x28C */ Vec3f unk_0x28C;
+    /* 0x298 */ Vec3f unk_0x298;
     /* 0x2A4 */ Vec3f unk_0x2A4[4];
-    /* 0x2D4 */ u8 unk_0x2D4[0x30];
+    /* 0x2D4 */ Vec3f unk_0x2D4[4];
     /* 0x304 */ void* unk_0x304[13];
 } UnkStruct_8019C500;
 
+typedef struct JPAEmitterManager JPAEmitterManager;
+
+typedef struct UnkStruct_8053AB10_0x28 {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ JPAEmitterManager* unk_0x0C;
+} UnkStruct_8053AB10_0x28;
+
+/* 'ARRW' actor */
+typedef struct UnkArrow_8019C500 {
+    /* 0x000 */ u8 unk_0x000[0xC];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x188];
+    /* 0x1A0 */ u32 mTag;
+    /* 0x1A4 */ u8 unk_0x1A4[0xC8];
+    /* 0x26C */ s32 unk_0x26C;
+} UnkArrow_8019C500;
+
 extern u8 lbl_804A2944[]; /* vtable */
+extern s32 lbl_8053A100;
 extern void* lbl_8053AAF8;
 extern u8 lbl_8053AB98;
 extern u8 lbl_8053ABA8;
+extern const f32 lbl_8053E370; /* 1.0f */
+extern const f32 lbl_8053E388; /* 0.0f */
+extern const f32 lbl_8053E3EC; /* 32.0f */
 
 void dtor_80084580(void* ptr);
+void fn_800EC240(JPAEmitterManager* self, void* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_8013670C(void* self, s32 arg1);
+UnkStruct_8053AB10_0x28* fn_8013C824(void);
+u8 fn_8013CB44(void* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
+void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_801EE434(void* arg0);
+void* fn_801F666C(void* manager, s32 id);
+void* fn_801F856C(void); /* actor manager */
 void fn_80230498(s32 index, Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 s32 fn_8023DE58(s32 index);
 u8 fn_8023F264(s32 index);
@@ -54,7 +109,7 @@ void fn_8019C500(UnkStruct_8019C500* self, s32 arg1) {
             pos.y = self->unk_0x2A4[i].y;
             pos.z = self->unk_0x2A4[i].z;
             if (arg1 == 0) {
-                pos.y = 32.0f + self->unk_0x010;
+                pos.y = lbl_8053E3EC + self->mPos.y;
             }
             fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
         }

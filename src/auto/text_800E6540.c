@@ -144,7 +144,8 @@ typedef struct JPABaseEmitter {
     /* 0x068 */ Mtx mGlobalRot;
     /* 0x098 */ TVec3f mGlobalScl;
     /* 0x0A4 */ TVec3f mGlobalTrans;
-    /* 0x0B0 */ u8 unk_0xB0[0x8];
+    /* 0x0B0 */ f32 mGlobalPtclSclX;
+    /* 0x0B4 */ f32 mGlobalPtclSclY;
     /* 0x0B8 */ GXColor mGlobalPrmClr;
     /* 0x0BC */ GXColor mGlobalEnvClr;
     /* 0x0C0 */ u8 unk_0xC0[0x4];

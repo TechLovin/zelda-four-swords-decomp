@@ -82,6 +82,9 @@ void fn_8009D340(s32, s32, f32, f32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 struct ResTIMG;
+class JKRArchive;
+class J2DAnmTextureSRTKey;
+class J2DAnmTevRegKey;
 
 /* Class, slot and member names follow JSystem (inferred) */
 class J2DPane {

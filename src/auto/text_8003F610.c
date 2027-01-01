@@ -10694,9 +10694,6 @@ GXFifoObj* fn_8005A45C(void) {
     return lbl_8053A6CC;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 void fn_8005A464(s32 attr, s32 type) {
     SET_VCD_ATTR(attr, type);
 
@@ -10708,7 +10705,7 @@ void fn_8005A464(s32 attr, s32 type) {
 
     __GXData->dirtyState |= 8;
 }
-#pragma pop
+
 void fn_8005A958(void) {
     GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
     GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
@@ -10975,6 +10972,98 @@ void fn_8005B290(void) {
         }
     }
     __GXData->dirtyVAT = 0;
+}
+
+void fn_8005B32C(s32 fmt, s32 attr, s32* cnt, s32* type, u8* frac) {
+    u32* va;
+    u32* vb;
+    u32* vc;
+
+    va = &__GXData->vatA[fmt];
+    vb = &__GXData->vatB[fmt];
+    vc = &__GXData->vatC[fmt];
+
+    switch (attr) {
+    case GX_VA_POS:
+        *cnt = GET_REG_FIELD(*va, 1, 0);
+        *type = GET_REG_FIELD(*va, 3, 1);
+        *frac = GET_REG_FIELD(*va, 5, 4);
+        return;
+    case GX_VA_NRM:
+    case GX_VA_NBT:
+        *cnt = GET_REG_FIELD(*va, 1, 9);
+        if (*cnt == 1 && GET_REG_FIELD(*va, 1, 31)) {
+            *cnt = 2;
+        }
+        *type = GET_REG_FIELD(*va, 3, 10);
+        switch (*type) {
+        case 1:
+            *frac = 6;
+            break;
+        case 3:
+            *frac = 14;
+            break;
+        default:
+            *frac = 0;
+            break;
+        }
+        return;
+    case GX_VA_CLR0:
+        *cnt = GET_REG_FIELD(*va, 1, 13);
+        *type = GET_REG_FIELD(*va, 3, 14);
+        *frac = 0;
+        return;
+    case GX_VA_CLR1:
+        *cnt = GET_REG_FIELD(*va, 1, 17);
+        *type = GET_REG_FIELD(*va, 3, 18);
+        *frac = 0;
+        return;
+    case GX_VA_TEX0:
+        *cnt = GET_REG_FIELD(*va, 1, 21);
+        *type = GET_REG_FIELD(*va, 3, 22);
+        *frac = GET_REG_FIELD(*va, 5, 25);
+        return;
+    case GX_VA_TEX1:
+        *cnt = GET_REG_FIELD(*vb, 1, 0);
+        *type = GET_REG_FIELD(*vb, 3, 1);
+        *frac = GET_REG_FIELD(*vb, 5, 4);
+        return;
+    case GX_VA_TEX2:
+        *cnt = GET_REG_FIELD(*vb, 1, 9);
+        *type = GET_REG_FIELD(*vb, 3, 10);
+        *frac = GET_REG_FIELD(*vb, 5, 13);
+        return;
+    case GX_VA_TEX3:
+        *cnt = GET_REG_FIELD(*vb, 1, 18);
+        *type = GET_REG_FIELD(*vb, 3, 19);
+        *frac = GET_REG_FIELD(*vb, 5, 22);
+        return;
+    case GX_VA_TEX4:
+        *cnt = GET_REG_FIELD(*vb, 1, 27);
+        *type = GET_REG_FIELD(*vb, 3, 28);
+        *frac = GET_REG_FIELD(*vc, 5, 0);
+        return;
+    case GX_VA_TEX5:
+        *cnt = GET_REG_FIELD(*vc, 1, 5);
+        *type = GET_REG_FIELD(*vc, 3, 6);
+        *frac = GET_REG_FIELD(*vc, 5, 9);
+        return;
+    case GX_VA_TEX6:
+        *cnt = GET_REG_FIELD(*vc, 1, 14);
+        *type = GET_REG_FIELD(*vc, 3, 15);
+        *frac = GET_REG_FIELD(*vc, 5, 18);
+        return;
+    case GX_VA_TEX7:
+        *cnt = GET_REG_FIELD(*vc, 1, 23);
+        *type = GET_REG_FIELD(*vc, 3, 24);
+        *frac = GET_REG_FIELD(*vc, 5, 27);
+        return;
+    default:
+        *cnt = 1;
+        *type = 0;
+        *frac = 0;
+        return;
+    }
 }
 
 void fn_8005B5AC(s32 fmt, GXVtxAttrFmtList* vat) {

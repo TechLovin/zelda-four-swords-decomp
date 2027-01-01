@@ -57,15 +57,10 @@ static inline UnkActor* getActor(const UnkActorManager* self, s32 index) {
     return self->mActors[index];
 }
 
-/* the actor at index if it is a 'MRTA', NULL otherwise */
-static inline UnkActor* getMRTA(s32 index) {
-    UnkActor* actor = getActor(fn_801F856C(), index);
-
-    if (actor != NULL && actor->mType == 'MRTA') {
-        return actor;
-    }
-    return NULL;
-}
+/* the 'MRTA' actor */
+typedef struct UnkActorMRTA {
+    /* 0x000 */ UnkActor mBase;
+} UnkActorMRTA;
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     f32 left;
@@ -96,4 +91,94 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_80357E4C(UnkActor* self) {
+    s32 id = -1;
+    s32 i;
+    s32 count;
+
+    switch (self->unk_0x234) {
+    case 0:
+    case 1:
+        count = getCount(fn_801F856C());
+        for (i = 0; i < count; i++) {
+            UnkActor* actor = getActor(fn_801F856C(), i);
+
+            if (actor != NULL && actor->mType == 'MRTA') {
+                UnkActor* mrta = actor;
+
+                if (mrta != NULL) {
+                    UnkRect rect;
+                    UnkRect otherRect;
+
+                    fn_801F31C4(self, &rect);
+                    fn_801F31C4(mrta, &otherRect);
+                    if (UnkRect_intersects(&rect, &otherRect) && mrta->mPos.z <= lbl_80542848) {
+                        id = mrta->mId;
+                        break;
+                    }
+                }
+            }
+        }
+        if (id < 0) {
+            fn_801F0D20(self, 3);
+            fn_801F3668(self);
+        }
+        break;
+    case 2:
+    case 3: {
+        Vec3f oldPos;
+        s32 step;
+
+        Vec3f_copy(&oldPos, &self->mPos);
+        switch (self->unk_0x234) {
+        case 2:
+            self->mPos.x -= lbl_8054284C;
+            break;
+        case 3:
+            self->mPos.y -= lbl_8054284C;
+            break;
+        }
+        /* there must be a 'MRTA' on both sides */
+        for (step = 0; step < 2; step++) {
+            count = getCount(fn_801F856C());
+            id = -1;
+            for (i = 0; i < count; i++) {
+                UnkActor* actor = getActor(fn_801F856C(), i);
+
+                if (actor != NULL && actor->mType == 'MRTA') {
+                    UnkActor* mrta = actor;
+
+                    if (mrta != NULL) {
+                        UnkRect rect;
+                        UnkRect otherRect;
+
+                        fn_801F31C4(self, &rect);
+                        fn_801F31C4(mrta, &otherRect);
+                        if (UnkRect_intersects(&rect, &otherRect) && mrta->mPos.z <= lbl_80542848) {
+                            id = mrta->mId;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (id < 0) {
+                fn_801F0D20(self, 3);
+                fn_801F3668(self);
+                break;
+            }
+            switch (self->unk_0x234) {
+            case 2:
+                self->mPos.x += lbl_80542850;
+                break;
+            case 3:
+                self->mPos.y += lbl_80542850;
+                break;
+            }
+        }
+        Vec3f_copy(&self->mPos, &oldPos);
+        break;
+    }
+    }
 }

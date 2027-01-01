@@ -84,6 +84,20 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline void Vec3f_assign(Vec3f* dst, const Vec3f* src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
+
+static inline s32 UnkActor_getCurrentPoint(const UnkActor* self) {
+    s32 index = 1;
+
+    if (self->unk_0x2A8 <= 1) {
+        index = 0;
+    }
+    return index;
+}
+
 static inline f32 square(f32 x) {
     return x * x;
 }
@@ -111,4 +125,70 @@ static inline void UnkActor_stepRoute(UnkActor* self) {
         delta = -1;
     }
     fn_800FD818(fn_80214244(&self->route), delta);
+}
+
+u8 fn_801C7BD0(UnkActor* self) {
+    u8 result = FALSE;
+
+    if (self->unk_0x2A8 == 2) {
+        if (lengthSquared(self->unk_0x32C.x - self->mPos.x, self->unk_0x32C.y - self->mPos.y) <=
+            square(lbl_8053EEF0 + lbl_8053EDF0)) {
+            Vec3f_set(&self->unk_0x32C, self->unk_0x2AC[UnkActor_getPointIndex(self)].x,
+                      self->unk_0x2AC[UnkActor_getPointIndex(self)].y, lbl_8053EEF4);
+            self->unk_0x2A8 = 0;
+            self->flags &= ~0x1000;
+        }
+    } else {
+        f32 x = self->unk_0x32C.x;
+        f32 y = self->unk_0x32C.y;
+        f32 range = lbl_8053EEF8;
+        u8 isBlocked = FALSE;
+        s32 layer = self->mLayer;
+
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+            Vec3f pos;
+            Vec3f entryPos;
+
+            range = lbl_8053EEF0 + lbl_8053EDF0;
+            fn_800FE294(&entryPos, fn_80214244(&self->route), 0xFF);
+            Vec3f_copy(&pos, &entryPos);
+            if (!fn_801CCB1C(&pos, self->mLayer)) {
+                x = pos.x;
+                y = pos.y;
+            } else {
+                isBlocked = TRUE;
+            }
+            if (UnkActor_getLayer(self) == fn_800FE25C(fn_80214244(&self->route), 0xFF) &&
+                !fn_800FD548(fn_80214244(&self->route), 0xFF)) {
+                Vec3f nextEntryPos;
+                Vec3f nextPos;
+
+                fn_800FE294(&nextEntryPos, fn_80214244(&self->route), 0xFF);
+                Vec3f_copy(&nextPos, &nextEntryPos);
+                if (fn_801CC9F8(&self->mPos, self->mLayer) && fn_8022461C(&nextPos, self->mLayer) == 0) {
+                    self->unk_0x32C.x = nextPos.x;
+                    self->unk_0x32C.y = nextPos.y;
+                    self->unk_0x32C.z = nextPos.z;
+                } else {
+                    Vec3f_set(&self->unk_0x32C, nextPos.x, self->mPos.y, nextPos.z);
+                }
+            }
+        }
+
+        if (lengthSquared(x - self->mPos.x, y - self->mPos.y) <= square(range)) {
+            if (isBlocked) {
+                fn_801C8B50(self);
+            } else {
+                if (fn_800FD594(fn_80214244(&self->route), 0xFF)) {
+                    self->flags |= 0x20000;
+                } else {
+                    self->flags &= ~0x20000;
+                }
+                UnkActor_stepRoute(self);
+                fn_801C8C84(self, 0, 0);
+            }
+            result = TRUE;
+        }
+    }
+    return result;
 }

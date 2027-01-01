@@ -113,7 +113,7 @@ extern "C" UnkStruct_8053AD78* fn_8038DA00(UnkStruct_8053AD78* self) {
     lbl_8053AD78 = self;
 
     const ResFONT* resFont = (const ResFONT*)lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755B0);
-    self->mFont = new JUTResFont(resFont, NULL);
+    self->mFont = new JUTResFont(resFont, 0);
     self->mMessageData = lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755C4);
 
     for (int i = 0; i < 4; i++) {

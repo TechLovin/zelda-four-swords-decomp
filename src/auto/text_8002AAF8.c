@@ -102,7 +102,7 @@ typedef struct JASWaveInfo {
     /* 0x1C */ s32 unk_0x1C;
     /* 0x20 */ s16 unk_0x20;
     /* 0x22 */ s16 unk_0x22;
-    /* 0x24 */ s32* unk_0x24;
+    /* 0x24 */ const u32* unk_0x24; // 0 once the wave is unloaded
 } JASWaveInfo; // size 0x28
 
 typedef struct JASChannelParams {
@@ -125,7 +125,7 @@ typedef struct JASSoundParams {
 extern const f32 lbl_8053B0C0; // 1.0f
 extern const f32 lbl_8053B0C4; // 0.0f
 extern const f32 lbl_8053B0C8; // 0.5f
-extern s32 lbl_80539BD8[2];
+extern const u32 lbl_80539BD8[2];
 
 extern "C" {
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); // __construct_array

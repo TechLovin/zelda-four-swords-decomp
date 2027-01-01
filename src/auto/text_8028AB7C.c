@@ -44,15 +44,20 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-extern const char lbl_8046C10C[]; /* file name */
+#pragma cplusplus on
+
+extern "C" {
+extern const char lbl_8046C10C[]; /* "enemy_gc_sob.bin" */
 extern const f32 lbl_805404C0; /* 0.0f */
-extern const f32 lbl_805404C4;
-extern const f32 lbl_805404C8;
+extern const f32 lbl_805404C4; /* 2.0f */
+extern const f32 lbl_805404C8; /* 3.14f */
 extern const f32 lbl_805404CC; /* 1.0f */
 
 f64 fn_8006FCD4(f64 x); /* cos */
 f64 fn_8007023C(f64 x); /* sin */
 void fn_801F06F0(UnkActor_8028AB7C* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
+void fn_8028AB7C(UnkActor_8028AB7C* self);
+}
 
 static inline f32 cosf(f32 x) {
     return (f32)fn_8006FCD4(x);

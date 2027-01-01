@@ -295,11 +295,11 @@ static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
 }
 
 static inline void Vec2f_copy(Vec2f* dst, const Vec2f* src) {
-    Vec2f v;
+    f32 x = src->x;
+    f32 y = src->y;
 
-    Vec2f_set(&v, src->x, src->y);
-    dst->x = v.x;
-    dst->y = v.y;
+    dst->y = y;
+    dst->x = x;
 }
 
 static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
@@ -393,7 +393,7 @@ void fn_802D6F38(UnkStruct_8053AAF8_04_0C* self, u32 params, const Vec2f* pos, u
     } else {
         for (i = 0; i < 8; i++) {
             if ((self->unk_0x13068[i] & ~0xF80) == (params & ~0xF80)
-                && Vec2f_isNear(&self->unk_0x13088[i], pos, 32.0f * *(f32*)(s32*)lbl_80539D44)
+                && Vec2f_isNear(&self->unk_0x13088[i], pos, 32.0f * FLT_EPSILON)
                 && self->unk_0x130C8[i] == id) {
                 for (j = i; j < 7; j++) {
                     self->unk_0x13068[j] = self->unk_0x13068[j + 1];

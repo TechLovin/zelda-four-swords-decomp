@@ -1387,6 +1387,76 @@ static inline void __GXAbortWaitPECopyDone(void) {
 
 extern void fn_800601E8(s32 matIdxAttr); // __GXSetMatrixIndex
 
+// Dolphin SDK GXAttr.c, shared by GXSetVtxAttrFmt and GXSetVtxAttrFmtv
+static inline void SETVAT(u32* va, u32* vb, u32* vc, s32 attr, s32 cnt, s32 type, u8 frac) {
+    switch (attr) {
+    case GX_VA_POS:
+        SET_REG_FIELD(*va, 1, 0, cnt);
+        SET_REG_FIELD(*va, 3, 1, type);
+        SET_REG_FIELD(*va, 5, 4, frac);
+        break;
+    case GX_VA_NRM:
+    case GX_VA_NBT:
+        SET_REG_FIELD(*va, 3, 10, type);
+        if (cnt == 2) {
+            SET_REG_FIELD(*va, 1, 9, 1);
+            SET_REG_FIELD(*va, 1, 31, 1);
+        } else {
+            SET_REG_FIELD(*va, 1, 9, cnt);
+            SET_REG_FIELD(*va, 1, 31, 0);
+        }
+        break;
+    case GX_VA_CLR0:
+        SET_REG_FIELD(*va, 1, 13, cnt);
+        SET_REG_FIELD(*va, 3, 14, type);
+        break;
+    case GX_VA_CLR1:
+        SET_REG_FIELD(*va, 1, 17, cnt);
+        SET_REG_FIELD(*va, 3, 18, type);
+        break;
+    case GX_VA_TEX0:
+        SET_REG_FIELD(*va, 1, 21, cnt);
+        SET_REG_FIELD(*va, 3, 22, type);
+        SET_REG_FIELD(*va, 5, 25, frac);
+        break;
+    case GX_VA_TEX1:
+        SET_REG_FIELD(*vb, 1, 0, cnt);
+        SET_REG_FIELD(*vb, 3, 1, type);
+        SET_REG_FIELD(*vb, 5, 4, frac);
+        break;
+    case GX_VA_TEX2:
+        SET_REG_FIELD(*vb, 1, 9, cnt);
+        SET_REG_FIELD(*vb, 3, 10, type);
+        SET_REG_FIELD(*vb, 5, 13, frac);
+        break;
+    case GX_VA_TEX3:
+        SET_REG_FIELD(*vb, 1, 18, cnt);
+        SET_REG_FIELD(*vb, 3, 19, type);
+        SET_REG_FIELD(*vb, 5, 22, frac);
+        break;
+    case GX_VA_TEX4:
+        SET_REG_FIELD(*vb, 1, 27, cnt);
+        SET_REG_FIELD(*vb, 3, 28, type);
+        SET_REG_FIELD(*vc, 5, 0, frac);
+        break;
+    case GX_VA_TEX5:
+        SET_REG_FIELD(*vc, 1, 5, cnt);
+        SET_REG_FIELD(*vc, 3, 6, type);
+        SET_REG_FIELD(*vc, 5, 9, frac);
+        break;
+    case GX_VA_TEX6:
+        SET_REG_FIELD(*vc, 1, 14, cnt);
+        SET_REG_FIELD(*vc, 3, 15, type);
+        SET_REG_FIELD(*vc, 5, 18, frac);
+        break;
+    case GX_VA_TEX7:
+        SET_REG_FIELD(*vc, 1, 23, cnt);
+        SET_REG_FIELD(*vc, 3, 24, type);
+        SET_REG_FIELD(*vc, 5, 27, frac);
+        break;
+    }
+}
+
 // Dolphin SDK GXTransform.c, projection copy and write to the FIFO
 static inline void Copy6Floats(const __vec2x32float__* src, __vec2x32float__* dst) {
     __vec2x32float__ a = src[0];
@@ -8944,6 +9014,67 @@ s32 fn_80055448(CARDControl* card, s32* outCurrent) {
     }
     return errors;
 }
+
+#pragma push
+#pragma dont_inline off
+s32 fn_80055688(CARDControl* card, s32* outCurrent) {
+    u16* fat[2];
+    u16* fatp;
+    u16 nBlock;
+    u16 cFree;
+    s32 i;
+    u16 checkSum;
+    u16 checkSumInv;
+    s32 errors;
+    s32 current;
+
+    current = errors = 0;
+    for (i = 0; i < 2; i++) {
+        fatp = fat[i] = (u16*)((u8*)card->workArea + (3 + i) * CARD_SYSTEM_BLOCK_SIZE);
+
+        fn_80055014(&fatp[CARD_FAT_CHECKCODE], CARD_SYSTEM_BLOCK_SIZE - sizeof(u32), &checkSum, &checkSumInv);
+        if (fatp[CARD_FAT_CHECKSUM] != checkSum || fatp[CARD_FAT_CHECKSUMINV] != checkSumInv) {
+            ++errors;
+            current = i;
+            card->currentFat = NULL;
+            continue;
+        }
+
+        cFree = 0;
+        for (nBlock = CARD_NUM_SYSTEM_BLOCK; nBlock < card->cBlock; nBlock++) {
+            if (fatp[nBlock] == CARD_FAT_AVAIL) {
+                cFree++;
+            }
+        }
+        if (cFree != fatp[CARD_FAT_FREEBLOCKS]) {
+            ++errors;
+            current = i;
+            card->currentFat = NULL;
+            continue;
+        }
+    }
+
+    if (errors == 0) {
+        if (card->currentFat == NULL) {
+            if ((s16)fat[0][CARD_FAT_CHECKCODE] - (s16)fat[1][CARD_FAT_CHECKCODE] < 0) {
+                current = 0;
+            } else {
+                current = 1;
+            }
+            card->currentFat = fat[current];
+            memcpy(fat[current], fat[current ^ 1], CARD_SYSTEM_BLOCK_SIZE);
+        } else {
+            current = (card->currentFat == fat[0]) ? 0 : 1;
+        }
+    }
+
+    if (outCurrent != NULL) {
+        *outCurrent = current;
+    }
+    return errors;
+}
+#pragma pop
+
 #pragma pop
 s32 fn_8005590C(CARDControl* card) {
     s32 result;
@@ -13758,6 +13889,96 @@ s32 fn_8006219C(TRKBuffer* buffer) {
     return error;
 }
 
+s32 fn_8006242C(TRKBuffer* buffer) {
+    CommandReply reply;
+    s32 error;
+    s32 replyError;
+    u32 length;
+    u16 firstRegister = *(u16*)&buffer->data[0xC];
+    u16 lastRegister = *(u16*)&buffer->data[0x10];
+
+    if (firstRegister > lastRegister) {
+        CommandReply errorReply;
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = DSREPLY_InvalidRegisterRange;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    reply.commandID = DSMSG_ReplyACK;
+    reply.length = sizeof(CommandReply) + 0x428; /* 37 default, 34 FP, 97 extended1 and 32 extended2 registers */
+    fn_800616B4(buffer, FALSE);
+
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    fn_800613F0(buffer, &reply, sizeof(CommandReply));
+
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+    error = fn_80064CFC(0, 36, buffer, &length, TRUE);
+    MWTRACE(4, "DoReadRegisters : Error reading  default regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+
+    if (error == 0) {
+        error = fn_800647F0(0, 33, buffer, &length, TRUE);
+    }
+    MWTRACE(4, "DoReadRegisters : Error FP regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+
+    if (error == 0) {
+        error = fn_80064680(0, 96, buffer, &length, TRUE);
+    }
+    MWTRACE(4, "DoReadRegisters : Error extended1 regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+
+    if (error == 0) {
+        error = fn_80064248(0, 31, buffer, &length, TRUE);
+    }
+    MWTRACE(4, "DoReadRegisters : Error extended2 regs 0x%08x\n", error);
+    MWTRACE(4, "DoReadRegisters : Buffer length 0x%08x\n", buffer->length);
+
+    if (error != 0) {
+        CommandReply errorReply;
+
+        switch (error) {
+        case DS_UnsupportedError:
+            replyError = DSREPLY_UnsupportedOptionError;
+            break;
+        case DS_InvalidRegister:
+            replyError = DSREPLY_InvalidRegisterRange;
+            break;
+        case DS_CWDSException:
+            replyError = DSREPLY_CWDSException;
+            break;
+        case DS_InvalidProcessID:
+            replyError = DSREPLY_InvalidProcessID;
+            break;
+        case DS_InvalidThreadID:
+            replyError = DSREPLY_InvalidThreadID;
+            break;
+        case DS_OsError:
+            replyError = DSREPLY_OsError;
+            break;
+        default:
+            replyError = DSREPLY_CWDSError;
+            break;
+        }
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = replyError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    error = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", error);
+    return error;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_8006270C(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
@@ -13846,7 +14067,7 @@ s32 fn_8006270C(TRKBuffer* buffer) {
     return result;
 }
 
-#pragma dont_inline on
+#pragma auto_inline off
 #pragma use_lmw_stmw on
 s32 fn_80062948(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
@@ -13854,9 +14075,13 @@ s32 fn_80062948(TRKBuffer* buffer) {
     s32 error;
     s32 replyError;
     u32 length;
-    u32 start = *(u32*)&buffer->data[0x10];
-    u16 dataLength = *(u16*)&buffer->data[0xC];
-    u8 options = buffer->data[0x8];
+    u8 options;
+    u16 dataLength;
+    u32 start;
+
+    start = *(u32*)&buffer->data[0x10];
+    dataLength = *(u16*)&buffer->data[0xC];
+    options = buffer->data[0x8];
 
     MWTRACE(1, "ReadMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", buffer->data[0x4], start, dataLength, options);
 
@@ -13884,8 +14109,8 @@ s32 fn_80062948(TRKBuffer* buffer) {
     if (error == 0) {
         memset(&reply, 0, sizeof(CommandReply));
         reply.length = length + sizeof(CommandReply);
-        reply.commandID = DSMSG_ReplyACK;
         reply.replyError = error;
+        reply.commandID = DSMSG_ReplyACK;
         fn_800615E0(buffer, &reply, sizeof(CommandReply));
 
         if (options & DSMEM_ARAM) {
@@ -13927,13 +14152,10 @@ s32 fn_80062948(TRKBuffer* buffer) {
         return 0;
     }
 
-    MWTRACE(1, "SendACK : Calling MessageSend\n");
-    error = fn_80061040(buffer);
-    MWTRACE(1, "MessageSend err : %ld\n", error);
-    return error;
+    return TRKSendACK(buffer);
 }
 #pragma use_lmw_stmw reset
-#pragma dont_inline reset
+#pragma auto_inline reset
 
 #pragma use_lmw_stmw reset
 

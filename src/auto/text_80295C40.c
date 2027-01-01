@@ -110,7 +110,6 @@ extern "C" void fn_80295C40(UnkActor* self) {
 
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < 2; j++) {
-            releaseEmitter(self->mEmitters[i * 2 + j]);
         }
     }
     for (s32 i = 0; i < self->unk_0x2A4; i++) {

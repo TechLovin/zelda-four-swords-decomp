@@ -65,7 +65,7 @@ void fn_801F3668(UnkActor_802BF7CC* actor);
 void* fn_802D6A9C(void);
 u16 fn_802D7B34(void* self, s32 layer, s32 slot);
 void fn_802D7BE8(void* self, s32 layer, s32 slot, u32 value);
-void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
+void fn_802F9974(void* self, s32 layer, s32 index, s32 tile);
 }
 
 const u16 lbl_8046D470[5] = { 0x20, 0x360, 0x370, 0x361, 0x371 };
@@ -94,10 +94,10 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
         if (self->mTimer == 0) {
             switch (self->unk_0x234) {
                 case 0:
-                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x30);
+                    setTile(self->mLayer, self->mTileIndex, 0x30);
                     break;
                 case 1:
-                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
+                    setTile(self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
                 case 2: {
                     int layer = self->mLayer;
@@ -111,34 +111,30 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                     attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
                     index = self->mTileIndex;
                     if (attribute == 0) {
-                        u16 tile = lbl_8046D498[self->unk_0x240];
+                        u32 tile = lbl_8046D498[self->unk_0x240];
 
                         if (tile < 0xA0) {
                             fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0x26);
                         } else {
                             fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
                         }
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D498[self->unk_0x240]);
+                        setTile(self->mLayer + layerOffset, index, lbl_8046D498[self->unk_0x240]);
                         if ((index & 0x100) != ((index - 0x10) & 0x100)) {
                             index -= 0x110;
                         } else {
                             index -= 0x10;
                         }
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D47C[self->unk_0x240]);
+                        setTile(self->mLayer + layerOffset, index, lbl_8046D47C[self->unk_0x240]);
                     } else {
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D4B4[attribute][1]);
+                        setTile(self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][1]);
                         if ((index & 0x100) != ((index - 0x10) & 0x100)) {
                             index -= 0x110;
                         } else {
                             index -= 0x10;
                         }
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D4B4[attribute][0]);
+                        setTile(self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][0]);
                     }
-                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x17);
+                    setTile(self->mLayer, self->mTileIndex, 0x17);
                     break;
                 }
                 case 3:

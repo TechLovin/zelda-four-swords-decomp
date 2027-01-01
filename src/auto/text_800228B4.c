@@ -412,7 +412,6 @@ struct JAISoundInfo {
 
 extern "C" {
 extern const char lbl_8045C660[];  /* "cannot new Se %08x." */
-extern const f32 lbl_8053AFB0;     /* 0.01f */
 
 JAISe* fn_80021F24(JAISe* self, JAISeMgr* seMgr, void* strategyMgr, u32 priority); /* JAISe::JAISe */
 void fn_80022540(JAISe* self, JAISoundID id, const void* pos, void* audience);     /* JAISe::startTrack_ */

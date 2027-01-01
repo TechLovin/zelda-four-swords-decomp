@@ -92,12 +92,14 @@ static inline void UnkRoute_step(UnkRoute* self, s8 delta) {
     fn_800FD818(fn_80214244(self), delta);
 }
 
-/* Indices of the entries before and after the current one, and the current one itself. */
-static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
-    u8 index = UnkRoute_getIndex(self);
+/* Indices of the entries before and after entry index (0xFF: the current one), and that entry's own. */
+static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next, u8 index = 0xFF) {
     u8 nextIndex;
     u8 prevIndex;
 
+    if (index == 0xFF) {
+        index = UnkRoute_getIndex(self);
+    }
     UnkRoute_step(self, 1);
     nextIndex = UnkRoute_getIndex(self);
     UnkRoute_setIndex(self, index);
@@ -113,5 +115,44 @@ static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current,
     }
     if (next != NULL) {
         *next = nextIndex;
+    }
+}
+
+void fn_801C887C(UnkActor* self) {
+    Vec3f pos;
+
+    fn_800FE294(&pos, fn_80214244(&self->route), 0xFF);
+    if (fn_801CCB1C(&pos, self->mLayer)) {
+        u8 prev;
+        u8 current;
+        u8 next;
+
+        UnkRoute_getNeighbours(&self->route, &prev, &current, &next);
+        if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {
+            UnkRoute_setIndex(&self->route, next);
+        } else if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), next)) {
+            UnkRoute_setIndex(&self->route, prev);
+        } else if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EED8) {
+            Vec3f prevPos;
+
+            fn_800FE294(&prevPos, fn_80214244(&self->route), prev);
+            if (fn_801CCB1C(&prevPos, self->mLayer)) {
+                UnkRoute_setIndex(&self->route, next);
+            } else {
+                UnkRoute_setIndex(&self->route, prev);
+            }
+        } else {
+            Vec3f nextPos;
+
+            fn_800FE294(&nextPos, fn_80214244(&self->route), next);
+            if (fn_801CCB1C(&nextPos, self->mLayer)) {
+                UnkRoute_setIndex(&self->route, prev);
+            } else {
+                UnkRoute_setIndex(&self->route, next);
+            }
+        }
+        if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), 0xFF)) {
+            UnkRoute_setIndex(&self->route, current);
+        }
     }
 }

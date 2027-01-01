@@ -100,12 +100,8 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EEC8;
 }
 
-/* Entry idx (0xFF: the current one). */
-static inline u8 RingIndex_getIndex(RingIndex* self, u8 idx = 0xFF) {
-    if (idx == 0xFF) {
-        return self->index;
-    }
-    return idx;
+static inline u8 RingIndex_getIndex(RingIndex* self) {
+    return self->index;
 }
 
 static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
@@ -183,40 +179,4 @@ static inline u8 UnkActor_pickNeighbour(UnkActor* self) {
 }
 
 void fn_801C844C(UnkActor* self) {
-    UnkActor_getNearestEntry(self);
-    if (!(self->flags & 0x2000000)) {
-        if ((self->unk_0x524 & 0x100) &&
-            fn_800FD5E8(fn_80214244(&self->route), fn_80214244(&self->route)->index)) {
-            UnkRoute_setIndex(&self->route, UnkActor_pickNeighbour(self));
-        }
-        if (!(self->flags & 0x200000)) {
-            s32 layer = self->mLayer;
-
-            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
-                fn_801C887C(self);
-            } else if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EF00) {
-                u8 prev;
-                u8 next;
-
-                UnkRoute_getNeighbours(&self->route, &prev, &next);
-                if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EED8) {
-                    if (UnkActor_getLayer(self) == fn_800FE25C(fn_80214244(&self->route), prev)) {
-                        const Vec3f& entryPos = fn_800FE294(fn_80214244(&self->route), prev);
-                        Vec3f prevPos(entryPos);
-
-                        if (!fn_801CF888(self, &self->mPos, &prevPos, self->mLayer)) {
-                            UnkRoute_setIndex(&self->route, prev);
-                        }
-                    }
-                } else if (UnkActor_getLayer(self) == fn_800FE25C(fn_80214244(&self->route), next)) {
-                    const Vec3f& entryPos = fn_800FE294(fn_80214244(&self->route), next);
-                    Vec3f nextPos(entryPos);
-
-                    if (!fn_801CF888(self, &self->mPos, &nextPos, self->mLayer)) {
-                        UnkRoute_setIndex(&self->route, next);
-                    }
-                }
-            }
-        }
-    }
 }

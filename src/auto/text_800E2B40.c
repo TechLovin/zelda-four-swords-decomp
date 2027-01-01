@@ -2150,7 +2150,7 @@ extern "C" void fn_800E53E8(JFWDisplay* self) {
         }
     }
 
-    JUTProcBarTime_start(&lbl_8053A968->mCpu, 255, 129, 30);
+    JUTProcBar_cpuStart(lbl_8053A968);
     fn_800E6198(self);
 }
 #pragma pop

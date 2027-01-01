@@ -121,8 +121,6 @@ static inline bool isFirstLineToRight(UnkStruct_80209640* self) {
 static inline bool isSecondLineToRight(UnkStruct_80209640* self) {
     return self->unk_0x0C != 0 ? true : false;
 }
-
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

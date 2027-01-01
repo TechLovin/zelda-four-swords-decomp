@@ -2166,7 +2166,11 @@ typedef struct J3DModelLoader {
 
 extern u8 lbl_8049AC88[]; /* J3DModelLoader_v21's vtable */
 extern u8 lbl_8049ACCC[]; /* J3DModelLoader_v26's vtable */
-extern "C" J3DModelData* fn_800CC2E8(void* self, const void* data, u32 flags); /* J3DModelLoader::load */
+extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32 flags); /* J3DModelLoader::load */
+
+struct JKRHeap;
+extern JKRHeap* lbl_8053A8AC;                /* JKRHeap::sCurrentHeap */
+extern "C" s32 fn_80083A68(JKRHeap* heap); /* JKRHeap::getTotalFreeSize */
 
 /* The model loaders as they are built on the stack */
 struct J3DModelLoaderObj {
@@ -2182,7 +2186,7 @@ struct J3DModelLoaderObj {
     }
     ~J3DModelLoaderObj() { vtable = lbl_8049ADCC; }
 
-    J3DModelData* load(const void* data, u32 flags) { return fn_800CC2E8(this, data, flags); }
+    J3DModelData* load(const void* data, u32 flags) { return fn_800CC2E8((J3DModelLoader*)this, data, flags); }
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mpModelData;

@@ -115,6 +115,9 @@ extern "C" void fn_80295EE8(UnkActor* self) {
     }
 
     if (self->mMoveDuration - self->mMoveTimer < 60) {
+        self->mVelocity.copy(self->mMoveVelocity);
+        self->mVelocity.scale(2.0f * ((self->mMoveTimer + 60 - self->mMoveDuration) / 60.0f));
+        self->mPos.add(self->mVelocity);
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 2; j++) {
                 if (self->mEmitters[i][j] != 0) {

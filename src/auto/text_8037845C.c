@@ -43,3 +43,54 @@ void fn_80230FD0(s32 index, s32 arg1);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_8037845C(UnkActor_8037845C* self) {
+    s32 i;
+
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+    if (self->mState < 0) {
+        return FALSE;
+    }
+    if (self->mState < 4) {
+        if (fn_8023077C()) {
+            self->mState = 4;
+            self->mTimer = 50;
+            self->mFrame = 0;
+            for (i = 0; i < 4; i++) {
+                fn_80230498(i, fn_8023E724(i), 0xE8, 0xFF, -0x80, -0x80, 1);
+            }
+        }
+        return TRUE;
+    }
+    if (self->mFrame == 0 && self->mTimer > 30) {
+        for (i = 0; i < 4; i++) {
+            fn_80230498(i, fn_8023E724(i), 0xE8, 0xFF, -0x80, -0x80, 1);
+        }
+        return TRUE;
+    }
+    if (self->mFrame < 13) {
+        if (self->mTimer == 0) {
+            self->mFrame++;
+            self->mTimer = lbl_804751A8[self->mFrame];
+            for (i = 0; i < 4; i++) {
+                fn_80230498(i, fn_8023E724(i), self->mFrame + 0xDB, 0xFF, -0x80, -0x80, 1);
+                if (self->mFrame == 1) {
+                    fn_80230FD0(i, 0x10001);
+                }
+            }
+            if (self->mFrame == 13) {
+                self->mTimer = 25;
+            }
+        }
+    } else if (self->mTimer == 0 && fn_80230534(0)) {
+        self->mState = -1;
+        fn_801F0D20(self, 3);
+        self->unkVirtual_0x30(0xFF, 1);
+        fn_801F3668(self);
+    }
+    return TRUE;
+}
+#pragma cplusplus reset

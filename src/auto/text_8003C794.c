@@ -188,119 +188,13 @@ public:
     /* 0x08 */ virtual u16 getAudibleSw(JAISoundID id) = 0;
 };
 
-/* JAUAudible<1> */
-struct UnkAudible {
-    void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
-
-    /* 0x00 */ void* vtable;
-    /* 0x04 */ Vec3f mPos;
-    /* 0x10 */ UnkAudibleParam mParam;
-    /* 0x14 */ u8 unk_0x14[4];
-    /* 0x18 */ AudibleChannel* mChannels[1]; /* NULL: the player doesn't hear it */
-    /* 0x1C */ AudibleChannel mChannelData[1];
-}; // size 0x40
-
 extern "C" {
-extern void* lbl_80491880[];
 extern UnkSoundInfo* lbl_8053A28C; /* JASGlobalInstance<JAUSoundInfo>::sInstance */
 
-void* fn_80028A8C(JASGenericMemPool* self, u32 size);                         /* JASGenericMemPool::alloc */
-void fn_8003B0B0(JASSoundParams* self);                                       /* JASSoundParams::JASSoundParams */
-void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void* fn_80028A8C(JASGenericMemPool* self, u32 size); /* JASGenericMemPool::alloc */
 }
 
-static inline void JASSoundParams_init(JASSoundParams* self) {
-    self->mVolume = 1.0f;
-    self->mPitch = 1.0f;
-    self->mFxMix = 0.0f;
-    self->mPan = 0.5f;
-    self->mDolby = 0.0f;
-}
-
-static inline void UnkAudibleBase_ct(UnkAudible* self, const Vec3f* pos, u32 dropMask) {
-    self->vtable = lbl_80491880;
-    self->vtable = lbl_80495518;
-    fn_80066FFC(self->mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
-    self->mParam.mRaw = 0xFFFFFFFF;
-    self->mPos.x = pos->x;
-    self->mPos.y = pos->y;
-    self->mPos.z = pos->z;
-    for (int i = 0; i < 1; i++) {
-        if (!(dropMask & (1 << i))) {
-            JASSoundParams_init(&self->mChannelData[i].mParams);
-            self->mChannels[i] = &self->mChannelData[i];
-        } else {
-            self->mChannels[i] = 0;
-        }
-    }
-}
-
-static inline void UnkAudible_ct(UnkAudible* self, const Vec3f* pos, u32 dropMask) {
-    UnkAudibleBase_ct(self, pos, dropMask);
-    self->vtable = lbl_8049552C;
-}
-
-extern "C" {
-extern f32 lbl_8053B2C8; /* 0.0f */
-extern f32 lbl_8053B2CC; /* 1.0f */
-extern f32 lbl_8053B2D4; /* 0.5f */
-}
-
-static inline void JASSoundParams_reset(JASSoundParams* self) {
-    self->mVolume = lbl_8053B2CC;
-    self->mPitch = lbl_8053B2CC;
-    self->mFxMix = lbl_8053B2C8;
-    self->mPan = lbl_8053B2D4;
-    self->mDolby = lbl_8053B2C8;
-}
-
-struct UnkAudibleVtbl {
-    UnkAudibleVtbl() { vtable = lbl_80491880; }
-
-    /* 0x0 */ void* vtable;
-};
-
-/* JAUAudible<1> */
-struct UnkAudibleChannels : public UnkAudibleVtbl {
-    UnkAudibleChannels(const Vec3f& pos, u32 dropMask) {
-        vtable = lbl_80495518;
-        init(this, pos, dropMask);
-    }
-
-    static void init(void* ptr, const Vec3f& pos, u32 dropMask) {
-        UnkAudibleChannels* self = (UnkAudibleChannels*)ptr;
-        fn_80066FFC(self->mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
-        self->mParam.mRaw = 0xFFFFFFFF;
-        self->mPos.x = pos.x;
-        self->mPos.y = pos.y;
-        self->mPos.z = pos.z;
-        for (int i = 0; i < 1; i++) {
-            if (!(dropMask & (1 << i))) {
-                JASSoundParams_reset(&self->mChannelData[i].mParams);
-                self->mChannels[i] = &self->mChannelData[i];
-            } else {
-                self->mChannels[i] = 0;
-            }
-        }
-    }
-
-    void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
-
-    /* 0x04 */ Vec3f mPos;
-    /* 0x10 */ UnkAudibleParam mParam;
-    /* 0x14 */ u8 unk_0x14[4];
-    /* 0x18 */ AudibleChannel* mChannels[1]; /* NULL: the player doesn't hear it */
-    /* 0x1C */ AudibleChannel mChannelData[1];
-}; // size 0x40
-
-struct UnkPooledAudible : public UnkAudibleChannels {
-    UnkPooledAudible(const Vec3f& pos, u32 dropMask) : UnkAudibleChannels(pos, dropMask) { vtable = lbl_8049552C; }
-
-    void* operator new(unsigned long size) { return fn_80028A8C(&lbl_804B21DC, size); }
-}; // size 0x40
-#pragma cplusplus reset
-
-#pragma cplusplus on
+/* The audible fn_8003D03C creates. Vtables in the original: lbl_80491880, lbl_80495518, lbl_8049552C. */
 struct JAUVec3 {
     JAUVec3() {}
     void set(const Vec3f& other) {

@@ -73,28 +73,41 @@ void* fn_802D6A9C(void);
 u8 fn_802DCD0C(void* scene);
 }
 
-static inline u8 hasEntries(const UnkStruct_804CA358* self) {
-    return self->mLists[0].count > 0 || self->mLists[1].count > 0;
+static inline void drawEntryShadows(const UnkEntry_801EA75C* entries, s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        if (entries[i].actor != NULL) {
+            fn_801E8080(entries[i].actor);
+        }
+    }
 }
 
-static inline u8 hasActors(const UnkStruct_804CA358* self, bool drawEntries) {
-    return drawEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0;
+static inline void drawListShadows(const UnkList_801EA75C* list) {
+    for (s32 i = 0; i < list->count; i++) {
+        if (list->entries[i].actor != NULL) {
+            fn_801E8080(list->entries[i].actor);
+        }
+    }
 }
 
-static inline u8 UnkList_801EA75C_hasEntries(const UnkList_801EA75C* self) {
-    return self->count > 0;
+static inline UnkActor* getEntryActor(const UnkList_801EA75C* list, s32 i) {
+    return list->entries[i].actor;
 }
 
-static inline u8 UnkList_801EA75C_hasActors(const UnkList_801EA75C* self, bool drawEntries) {
-    return drawEntries || self->mActorIdCount > 0;
+static inline void drawActorById(s32 id) {
+    if (id >= 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL) {
+            fn_801E6DE8(actor);
+        }
+    }
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
     u8 drawBoth = fn_802DCD0C(fn_802D6A9C());
-    bool drawActors;
     u8 drawEntries;
+    bool drawActors;
 
     if (drawBoth) {
         drawEntries = (self->mLists[0].count > 0 || self->mLists[1].count > 0) ? true : false;
@@ -130,14 +143,15 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
 
         if (drawEntries) {
             if (drawBoth) {
+                s32 i;
                 s32 count = self->mLists[0].count;
-                for (s32 i = 0; i < count; i++) {
+                for (i = 0; i < count; i++) {
                     if (self->mLists[0].entries[i].actor != NULL) {
                         fn_801E8080(self->mLists[0].entries[i].actor);
                     }
                 }
                 count = self->mLists[1].count;
-                for (s32 i = 0; i < count; i++) {
+                for (i = 0; i < count; i++) {
                     if (self->mLists[1].entries[i].actor != NULL) {
                         fn_801E8080(self->mLists[1].entries[i].actor);
                     }

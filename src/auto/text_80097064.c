@@ -606,7 +606,8 @@ public:
     /* 0xB1 */ u8 mCullMode;
     /* 0xB2 */ u8 mAlpha;
     /* 0xB3 */ u8 mColorAlpha;
-    /* 0xB4 */ u8 unk_0xB4[0xD4 - 0xB4];
+    /* 0xB4 */ u8 mInfluencedAlpha;
+    /* 0xB5 */ u8 unk_0xB5[0xD4 - 0xB5];
     /* 0xD4 */ f32 mTranslateX;
     /* 0xD8 */ f32 mTranslateY;
 };

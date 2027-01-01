@@ -86,10 +86,13 @@ static inline f32 minf(f32 a, f32 b) {
     return a <= b ? a : b;
 }
 
+#define MAX(a, b) ((a) >= (b) ? (a) : (b))
+#define MIN(a, b) ((a) <= (b) ? (a) : (b))
+
 static inline void clampToBox(Vec3f* pos, const UnkBox* box) {
-    pos->y = maxf(pos->y, lbl_8053FC60 + box->top);
-    pos->x = maxf(pos->x, lbl_8053FC60 + box->left);
-    pos->x = minf(pos->x, box->right - lbl_8053FC60);
+    pos->y = MAX(lbl_8053FC60 + box->top, pos->y);
+    pos->x = MAX(lbl_8053FC60 + box->left, pos->x);
+    pos->x = MIN(pos->x, box->right - lbl_8053FC60);
 }
 
 static inline u8 isInBox(const UnkBox* box, const Vec3f* pos) {
@@ -126,7 +129,7 @@ void fn_80218CF4(UnkActor* self) {
         case 5:
         case 8:
         case 9:
-            setUnk28C(lbl_8053AB10->unk_0x30, 0.05f);
+            setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053FC58);
             break;
         }
     }
@@ -148,16 +151,18 @@ void fn_80218CF4(UnkActor* self) {
             s32 layer = self->mLayer;
             UnkScene* scene = fn_802D6A9C();
             const UnkBox* box;
+            f32 y;
 
             if (layer < 8) {
                 box = &scene->unk_0xCC;
             } else {
                 box = &scene->unk_0xDC;
             }
-            Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, 0.0f);
-            pos.y = maxf(pos.y, 0.001f + box->top);
-            pos.x = maxf(pos.x, 0.001f + box->left);
-            pos.x = minf(pos.x, box->right - 0.001f);
+            y = self->mPos.y - self->mPos.z;
+            pos.x = self->mPos.x;
+            pos.y = y;
+            pos.z = lbl_8053FC5C;
+            clampToBox(&pos, box);
 
             if (isInBox(box, &pos)) {
                 if (self->unk_0x2B4 == 0 && (self->mState == 4 || self->mState == 5)) {
@@ -167,7 +172,7 @@ void fn_80218CF4(UnkActor* self) {
                     switch (self->mState) {
                     case 8:
                     case 9:
-                        pos.y = maxf(pos.y - 24.0f, 0.001f + box->top);
+                        pos.y = maxf(pos.y - lbl_8053FC64, lbl_8053FC60 + box->top);
                         fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
                         break;
                     }

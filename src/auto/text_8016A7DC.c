@@ -33,10 +33,6 @@ typedef struct UnkStruct_8053AB10 {
 extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053D93C; /* 1.0f */
-extern const f32 lbl_8053D944; /* 0.0f */
-extern const f32 lbl_8053D950; /* 1.5f */
-extern const f32 lbl_8053D954; /* 1.0f / 512.0f */
 
 void fn_800468C4(const Mtx src, Mtx dst); /* PSMTXCopy */
 }
@@ -87,43 +83,43 @@ extern "C" void fn_8016A7DC(void* self, J3DModel* model, const Vec3f* offset, s3
                             f32 scale) {
     Mtx mtx;
     Vec3f pos;
-    UnkCamera* camera;
     f32 z;
+    UnkCamera* camera;
 
     if (layer == 1 && isActive(lbl_8053AAF8)) {
         return;
     }
 
     camera = lbl_8053AB10->mCamera;
-    z = lbl_8053D950 * (f32)(layer * 1024);
+    z = 1.5f * (f32)(layer * 1024);
     if (scrollX) {
         pos.x = getScrollPos(-camera->mViewMtx[0][3], rate);
     } else {
-        pos.x = lbl_8053D944;
+        pos.x = 0.0f;
     }
     if (scrollY) {
         pos.y = getScrollPos(-camera->mViewMtx[1][3], rate);
     } else {
-        pos.y = lbl_8053D944;
+        pos.y = 0.0f;
     }
     pos.z = z;
     pos.y += z;
     Vec3f_add(&pos, offset);
 
-    mtx[0][0] = lbl_8053D93C;
-    mtx[0][1] = lbl_8053D944;
-    mtx[0][2] = lbl_8053D944;
+    mtx[0][0] = 1.0f;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
     mtx[0][3] = pos.x;
-    mtx[1][0] = lbl_8053D944;
-    mtx[1][1] = lbl_8053D944;
-    mtx[1][2] = lbl_8053D93C;
+    mtx[1][0] = 0.0f;
+    mtx[1][1] = 0.0f;
+    mtx[1][2] = 1.0f;
     mtx[1][3] = pos.y;
-    mtx[2][0] = lbl_8053D944;
-    mtx[2][1] = lbl_8053D93C;
-    mtx[2][2] = lbl_8053D944;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 1.0f;
+    mtx[2][2] = 0.0f;
     mtx[2][3] = pos.z;
 
-    Vec3f_set(&model->mBaseScale, scale, lbl_8053D93C, scale);
+    Vec3f_set(&model->mBaseScale, scale, 1.0f, scale);
     model->setBaseTRMtx(mtx);
     model->calc();
     model->entry();

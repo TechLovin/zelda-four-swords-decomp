@@ -97,15 +97,11 @@ static inline void Vec3f_set(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-static inline bool isState(const UnkStruct_8053AAF8* self, s32 state) {
-    return self->unk_0x4C == state;
-}
-
 static inline u8 isSoundState(const UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (isState(self, 7) || isState(self, 8) || isState(self, 9) || isState(self, 0x16) || isState(self, 10) ||
-        isState(self, 11)) {
+    if (self->unk_0x4C == UNK_STATE_7 || self->unk_0x4C == UNK_STATE_8 || self->unk_0x4C == UNK_STATE_9 ||
+        self->unk_0x4C == UNK_STATE_22 || self->unk_0x4C == UNK_STATE_10 || self->unk_0x4C == UNK_STATE_11) {
         result = TRUE;
     }
     return result;
@@ -114,8 +110,9 @@ static inline u8 isSoundState(const UnkStruct_8053AAF8* self) {
 static inline u8 isSoundStateOrC(const UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (isState(self, 7) || isState(self, 8) || isState(self, 9) || isState(self, 0x16) || isState(self, 10) ||
-        isState(self, 11) || isState(self, 12)) {
+    if (self->unk_0x4C == UNK_STATE_7 || self->unk_0x4C == UNK_STATE_8 || self->unk_0x4C == UNK_STATE_9 ||
+        self->unk_0x4C == UNK_STATE_22 || self->unk_0x4C == UNK_STATE_10 || self->unk_0x4C == UNK_STATE_11 ||
+        self->unk_0x4C == UNK_STATE_12) {
         result = TRUE;
     }
     return result;

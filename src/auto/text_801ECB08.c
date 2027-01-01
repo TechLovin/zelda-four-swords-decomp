@@ -156,12 +156,35 @@ static inline void shuffle(s32* order, s32 count) {
     }
 }
 
-/* lines the players up at the start in a random order */
-static inline void UnkActor_lineUpPlayers(UnkActor* self) {
-    const UnkBox* box = getLayerBox(self->mLayer);
-    s32 order[4];
+/* puts the numbers from 0 to count - 1 in a random order */
+static inline void shuffleOrder(s32 count, s32* order) {
+    s32 values[4];
+    int i;
 
-    shuffle(order, self->mPlayerCount);
+    for (i = 0; i < 4; i++) {
+        order[i] = i;
+        values[i] = i;
+    }
+    if (count < 2) {
+        return;
+    }
+    if (count > 1) {
+        s32 remaining = count;
+
+        for (i = 0; i < count; i++) {
+            s32 index = fn_801CD664(remaining);
+
+            *order++ = values[index];
+            for (; index < remaining - 1; index++) {
+                values[index] = values[index + 1];
+            }
+            remaining--;
+        }
+    }
+}
+
+/* lines the players up at the start */
+static inline void placeAtStart(const UnkBox* box, const s32* order) {
     for (int i = 0; i < 4; i++) {
         Vec3f pos;
 
@@ -192,6 +215,8 @@ static inline void fadeOut() {
 }
 
 void fn_801ECB08(UnkActor* self, u32 state) {
+    int i;
+
     switch (state) {
         case 0:
             self->mPlayer = -1;
@@ -206,40 +231,38 @@ void fn_801ECB08(UnkActor* self, u32 state) {
             fadeOut();
             break;
         case 7: {
-            Vec3f pos;
-            s32 order[4];
-            s32 values[4];
-            int i;
-            const UnkBox* box;
-            s32 count;
-            s32* next;
-
             setSwitch(self->mSwitchId, TRUE);
-            for (int player = 0; player < self->mPlayerCount; player++) {
-                if (fn_80236B50(player)) {
-                    fn_8023764C(player, 4);
+            for (i = 0; i < self->mPlayerCount; i++) {
+                if (fn_80236B50(i)) {
+                    fn_8023764C(i, 4);
                 }
             }
             fn_8022B064();
 
-            box = getLayerBox(self->mLayer);
-            count = self->mPlayerCount;
+            Vec3f pos;
+            s32 order[4];
+            s32 values[4];
+            const UnkBox* box = getLayerBox(self->mLayer);
+            s32 count = self->mPlayerCount;
+
             for (i = 0; i < 4; i++) {
                 order[i] = i;
                 values[i] = i;
             }
             if (count >= 2) {
-                next = order;
+                s32* next = order;
+
                 if (count > 1) {
                     s32 remaining = count;
 
-                    for (i = 0; i < count; i++, remaining--) {
+                    for (i = 0; i < count; i++) {
                         s32 index = fn_801CD664(remaining);
 
                         *next++ = values[index];
                         for (; index < remaining - 1; index++) {
                             values[index] = values[index + 1];
                         }
+                        remaining--;
                     }
                 }
             }
@@ -277,7 +300,7 @@ void fn_801ECB08(UnkActor* self, u32 state) {
         case 13:
             setSwitch(self->mSwitchId, FALSE);
             fn_8022AF78();
-            for (int i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 Vec3f pos;
 
                 pos.y = 32.0f + self->mPos.y;

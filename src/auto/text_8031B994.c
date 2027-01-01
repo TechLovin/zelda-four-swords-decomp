@@ -121,6 +121,10 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+static inline void Vec3f_zero(Vec3f* self) {
+    self->x = self->y = self->z = 0.0f;
+}
+
 static inline void Rect2f_set(Rect2f* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
@@ -169,30 +173,30 @@ void fn_8031B994(UnkActor_8031B994* self) {
     self->mStartPos.x = self->mPos.x;
     self->mStartPos.y = self->mPos.y;
     self->mStartPos.z = self->mPos.z;
-    self->unk_0x2A4.x = self->unk_0x2A4.y = self->unk_0x2A4.z = lbl_80541920;
+    self->unk_0x2A4.x = self->unk_0x2A4.y = self->unk_0x2A4.z = 0.0f;
     self->mAngleSpeed = 100;
     self->unk_0x278 = 0;
-    self->unk_0x23C = lbl_80541948;
-    self->unk_0x240 = lbl_80541920;
-    self->unk_0x244 = lbl_80541920;
-    self->unk_0x248 = lbl_80541920;
+    self->unk_0x23C = 1.0f;
+    self->unk_0x240 = 0.0f;
+    self->unk_0x244 = 0.0f;
+    self->unk_0x248 = 0.0f;
     self->unk_0x280 = 0;
     self->unk_0x281 = (self->mParams >> 24) & 1;
     self->unk_0x285 = (self->mParams >> 8) & 1;
-    self->mRadius = lbl_80541988;
-    self->unk_0x2B0.x = self->unk_0x2B0.y = self->unk_0x2B0.z = lbl_80541920;
-    self->unk_0x27C = lbl_8054198C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mRadius = 30.0f;
+    self->unk_0x2B0.x = self->unk_0x2B0.y = self->unk_0x2B0.z = 0.0f;
+    self->unk_0x27C = 65536.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     self->mState = 0;
     self->mPrevState = self->mState;
-    self->mAngle = lbl_80541990 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    self->mPos.z = lbl_80541980;
+    self->mAngle = 65535.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mPos.z = 24.0f;
     if (self->unk_0x274 != 0) {
-        self->mPos.z = lbl_80541994;
+        self->mPos.z = 8.0f;
         self->unk_0x0B0 = 0x20000;
     }
     if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer) != 0) {
         self->mPos.y -= self->mPos.z;
-        self->mPos.z = lbl_80541920;
+        self->mPos.z = 0.0f;
         self->unk_0x0B0 = 0x20000;
     }
 
@@ -204,11 +208,11 @@ void fn_8031B994(UnkActor_8031B994* self) {
         case 1:
         case 6:
             self->unk_0x098 = 2;
-            self->unk_0x098 |= (s32)(lbl_80541998 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            self->unk_0x098 |= (s32)(1.99f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
             break;
         case 2:
         case 7:
-            self->unk_0x098 |= (s32)(lbl_80541998 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            self->unk_0x098 |= (s32)(1.99f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
             break;
         case 3:
             self->mAngleSpeed = -100;
@@ -222,17 +226,17 @@ void fn_8031B994(UnkActor_8031B994* self) {
             break;
         case 8:
             self->mState = 3;
-            self->mPos.z = lbl_80541920;
+            self->mPos.z = 0.0f;
             break;
     }
 
-    Vec3f_set(&self->unk_0x28C, lbl_80541920, lbl_80541920, lbl_80541920);
-    Vec3f_set(&self->mVelocity, lbl_80541920, lbl_80541920, lbl_80541920);
-    Rect2f_set(&self->unk_0x080, lbl_8054199C, lbl_805419A0, lbl_805419A4, lbl_80541938);
+    Vec3f_set(&self->unk_0x28C, 0.0f, 0.0f, 0.0f);
+    Vec3f_set(&self->mVelocity, 0.0f, 0.0f, 0.0f);
+    Rect2f_set(&self->unk_0x080, -7.0f, -4.0f, 7.0f, 4.0f);
     if (self->mKind == 5 || self->unk_0x274 != 0) {
-        Rect2f_set(&self->unk_0x060, lbl_8054199C, lbl_805419A8, lbl_805419A4, lbl_805419A4);
+        Rect2f_set(&self->unk_0x060, -7.0f, -23.0f, 7.0f, 7.0f);
     } else {
-        Rect2f_set(&self->unk_0x060, lbl_805419AC, lbl_805419B0, lbl_80541994, lbl_80541958);
+        Rect2f_set(&self->unk_0x060, -8.0f, -32.0f, 8.0f, 16.0f);
     }
 
     if (lbl_8053AAF8->unk_0x7F == 0) {

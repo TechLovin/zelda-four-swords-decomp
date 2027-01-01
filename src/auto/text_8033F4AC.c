@@ -93,9 +93,9 @@ extern "C" void fn_8033F4AC(UnkActor* self) {
     if (self->mState == 1) {
         fn_802D9FF4(fn_802D6A9C(), self->unk_0x234, self->unk_0x238);
         fn_80136798(lbl_8053AAF8, 0x10, 1);
-        for (i = 0; i < 4; i++) {
-            fn_8023764C(i, fn_80237810(i) - 4);
-            fn_8022CA6C(i, 0, 1);
+        for (s32 player = 0; player < 4; player++) {
+            fn_8023764C(player, fn_80237810(player) - 4);
+            fn_8022CA6C(player, 0, 1);
         }
         self->unk_0x11C = 0;
         return;
@@ -126,8 +126,8 @@ extern "C" void fn_8033F4AC(UnkActor* self) {
         Vec3f pos;
 
         fn_801F0E34(self, 0x30036, 0);
-        pos.set(x, y, lbl_80542260);
-        fn_8013CC50(self->mLayer, &pos, 0x1BC, 2, 2, 0, 0, 1, lbl_80542264);
+        pos.set(x, y, 0.0f);
+        fn_8013CC50(self->mLayer, &pos, 0x1BC, 2, 2, 0, 0, 1, 1.0f);
     }
 
     for (i = 0; i < 4; i++) {

@@ -1,3 +1,40 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+typedef struct SinCosEntry {
+    f32 sin;
+    f32 cos;
+} SinCosEntry;
+
+extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+
+#define WAVE_LINE_COUNT 160
+
+/* Per-line horizontal offsets of a waving picture. Names are inferred. */
+typedef struct UnkWave {
+    /* 0x000 */ u8 unk_0x0[0x4];
+    /* 0x004 */ s32 mOffsets[WAVE_LINE_COUNT];
+    /* 0x284 */ u8 mType;
+    /* 0x285 */ u8 unk_0x285[0x33];
+    /* 0x2B8 */ u16 mAmplitude;
+    /* 0x2BA */ s16 mPhase;
+    /* 0x2BC */ u8 mId;
+} UnkWave;
+
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline void UnkWave_start(UnkWave* self, u8 id, u8 type) {
+    if (type == 4) {
+        self->mAmplitude = 0x60;
+    } else if (type == 5) {
+        self->mAmplitude = 3;
+    } else {
+        self->mAmplitude = 8;
+    }
+    self->mPhase = 0;
+    self->mId = id;
+    self->mType = type;
+}

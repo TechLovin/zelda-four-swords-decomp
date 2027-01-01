@@ -115,3 +115,18 @@ static inline f32 sinTable(f32 angle) {
     }
     return lbl_8052EBC0[(s32)(lbl_8053C424 * angle) & 0x7FF].sin;
 }
+
+void fn_80109D78(UnkActor_80109D78* self) {
+    UnkDrawParams params;
+
+    fn_801F5778(self);
+    UnkDrawParams_init(&params);
+    if (self->unk_0x2F8) {
+        params.mPaletteMap.unk_0x10.rgba.a = lbl_8053C41C * sinTable(self->unk_0x30C * 60);
+    }
+    if (self->unk_0x320 == 0) {
+        fn_801F02BC(self, lbl_804642C0, self->unk_0x34C + 0x218, lbl_8053C3E8, lbl_8053C3E8, &params, 0x407, 0, 0);
+    } else {
+        fn_801F02BC(self, lbl_804642C0, self->unk_0x34C + 0x9B, lbl_8053C3E8, lbl_8053C3E8, &params, 0x407, 0, 0);
+    }
+}

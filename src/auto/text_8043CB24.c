@@ -23,10 +23,6 @@ typedef struct UnkClass_8053AED0 {
     /* 0x252 */ u8 mNumberCount;
 } UnkClass_8053AED0;
 
-extern const f32 lbl_80543CB8; // 0.5f
-extern const f32 lbl_80543CBC;
-extern const f32 lbl_80543CC0;
-
 BOOL fn_8043CB24(UnkClass_8053AED0* self, s32 value, f32 x, f32 y, f32 scale, u8 alpha, u8 color, u8 digits, u8 showZeros);
 
 BOOL fn_8043CB24(UnkClass_8053AED0* self, s32 value, f32 x, f32 y, f32 scale, u8 alpha, u8 color, u8 digits, u8 showZeros) {

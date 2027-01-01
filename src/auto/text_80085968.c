@@ -1845,6 +1845,88 @@ JUTExternalFB* fn_8008CA24(JUTExternalFB* self, GXRenderModeObj* mode, u16 gamma
 u8 fn_8008C608(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
                u32 lineLength, u8 print, u8 beginWithNewline);
 
+/* JUTException::queryMapAddress */
+u8 fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
+               u32 lineLength, u8 print, u8 beginWithNewline);
+
+typedef struct OSSectionInfo {
+    /* 0x0 */ u32 offset; // bit 0: executable
+    /* 0x4 */ u32 size;
+} OSSectionInfo; // size 0x8
+
+typedef struct OSModuleInfo {
+    /* 0x00 */ u32 id;
+    /* 0x04 */ struct OSModuleInfo* next;
+    /* 0x08 */ struct OSModuleInfo* prev;
+    /* 0x0C */ u32 numSections;
+    /* 0x10 */ u32 sectionInfoOffset;
+    /* 0x14 */ u32 nameOffset;
+} OSModuleInfo; // only the start is declared
+
+#define OS_MODULE_LIST_HEAD (*(OSModuleInfo**)0x800030C8)
+
+/* search_name_part: the file name of a path, without its extension */
+static inline void search_name_part(const char* src, char* dst, s32 dstLength) {
+    const char* p;
+    s32 i;
+
+    for (p = src; *p != '\0'; p++) {
+        if (*p == '\\') {
+            src = p;
+        }
+    }
+    if (*src == '\\') {
+        src++;
+    }
+    for (i = 0; *src != '\0' && i < dstLength; i++) {
+        if (*src == '.') {
+            break;
+        }
+        *dst++ = *src++;
+    }
+    *dst = '\0';
+}
+
+/* JUTException::searchPartialModule */
+static inline u8 searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
+                                     u32* nameOffset) {
+    OSModuleInfo* module;
+
+    if (address == 0) {
+        return FALSE;
+    }
+
+    module = OS_MODULE_LIST_HEAD;
+    while (module != NULL) {
+        OSSectionInfo* section = (OSSectionInfo*)module->sectionInfoOffset;
+        u32 i;
+
+        for (i = 0; i < module->numSections; section++, i++) {
+            if (section->size != 0) {
+                u32 start = section->offset & ~1;
+
+                if (start <= address && address < start + section->size) {
+                    if (moduleId != NULL) {
+                        *moduleId = module->id;
+                    }
+                    if (sectionId != NULL) {
+                        *sectionId = i;
+                    }
+                    if (sectionOffset != NULL) {
+                        *sectionOffset = address - start;
+                    }
+                    if (nameOffset != NULL) {
+                        *nameOffset = module->nameOffset;
+                    }
+                    return TRUE;
+                }
+            }
+        }
+        module = module->next;
+    }
+    return FALSE;
+}
+
 u32 PPCMfmsr(void);
 void PPCMtmsr(u32 msr);
 BOOL OSDisableInterrupts(void);

@@ -227,94 +227,69 @@ static inline void setTiles(UnkActor* self) {
     }
 }
 
-// Whether 6 tiles to the right, starting at pos, are free and inside the box
-static inline u8 isRowFree(UnkActor* self, const Box2f* box, Vec3f* pos) {
-    u8 isFree = TRUE;
-    s32 i;
 
-    for (i = 0; i < 6; i++) {
-        if (!fn_802A1554(lbl_8053AC98, pos) || checkList(self->mLayer, pos, self->mId) == TRUE) {
-            isFree = FALSE;
-            break;
-        }
-        if (!Box2f_contains(box, pos)) {
-            isFree = FALSE;
-            break;
-        }
-        pos->x += lbl_8054067C;
-    }
-    return isFree;
-}
-
-// Starts a move by 16 units down if the players push or pull the actor that way
-static inline void startMoveDown(UnkActor* self) {
-    Box2f layerBox;
-    Vec3f pos;
-    s32 i;
-    u8 canMove;
-    s32 direction;
-
-    if (self->unk_0x2C0 == 1) {
-        self->unk_0x2C0 = 0;
-        return;
-    }
-    if (!self->unk_0x2B4) {
-        return;
-    }
-
-    direction = -1;
-    if (!self->unk_0x2B9) {
-        direction = getPullDirection(self);
-        if (direction == -1) {
-            direction = getPushDirection(self);
-        }
-    }
-    if (direction != 2) {
-        return;
-    }
-
-    // the 6 tiles below the actor have to be free and inside the layer
-    layerBox = *UnkScene_getLayerBox(fn_802D6A9C(), self->mLayer);
-    Box2f_expand(&layerBox, lbl_80540670);
-    canMove = TRUE;
-    Vec3f_copy(&pos, &self->mPos);
-    pos.x += self->mBox.minX;
-    pos.x += lbl_80540678;
-    pos.y += self->mBox.maxY;
-    pos.y += lbl_80540678;
-    pos.z = lbl_80540674;
-    for (i = 0; i < 6; i++) {
-        if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
-            canMove = FALSE;
-            break;
-        }
-        if (!Box2f_contains(&layerBox, &pos)) {
-            canMove = FALSE;
-            break;
-        }
-        pos.x += lbl_8054067C;
-    }
-    if (!fn_802957CC(self, 2)) {
-        canMove = FALSE;
-    }
-
-    if (canMove == TRUE) {
-        if (direction == 2) {
-            fn_80238E08(self->mId);
-            self->mVelocity.y = lbl_805406F0;
-            self->unk_0x2B8 = TRUE;
-        }
-        fn_801F0E34(self, 0x30004, 0);
-        self->unk_0x250.y = lbl_8054067C;
-        self->unk_0x248 = 0;
-        setTiles(self);
-    }
-}
 
 #pragma cplusplus on
 extern "C" void fn_8029A494(UnkActor* self) {
+    s32 i;
+
     if (Vec3f_isZero(&self->unk_0x250)) {
-        startMoveDown(self);
+        if (self->unk_0x2C0 == 1) {
+            self->unk_0x2C0 = 0;
+            return;
+        }
+        if (!self->unk_0x2B4) {
+            return;
+        }
+
+        s32 direction = -1;
+        if (!self->unk_0x2B9) {
+            direction = getPullDirection(self);
+            if (direction == -1) {
+                direction = getPushDirection(self);
+            }
+        }
+        if (direction != 2) {
+            return;
+        }
+
+        // the 6 tiles below the actor have to be free and inside the layer
+        Box2f layerBox = *UnkScene_getLayerBox(fn_802D6A9C(), self->mLayer);
+        Box2f_expand(&layerBox, lbl_80540670);
+        u8 canMove = TRUE;
+        Vec3f pos;
+        Vec3f_copy(&pos, &self->mPos);
+        pos.x += self->mBox.minX;
+        pos.x += lbl_80540678;
+        pos.y += self->mBox.maxY;
+        pos.y += lbl_80540678;
+        pos.z = lbl_80540674;
+        for (i = 0; i < 6; i++) {
+            if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                canMove = FALSE;
+                break;
+            }
+            if (!Box2f_contains(&layerBox, &pos)) {
+                canMove = FALSE;
+                break;
+            }
+            pos.x += lbl_8054067C;
+        }
+        if (!fn_802957CC(self, 2)) {
+            canMove = FALSE;
+        }
+
+        if (canMove == TRUE) {
+            if (direction == 2) {
+                fn_80238E08(self->mId);
+                self->mVelocity.y = lbl_805406F0;
+                self->unk_0x2B8 = TRUE;
+            }
+            fn_801F0E34(self, 0x30004, 0);
+            self->unk_0x250.y = lbl_8054067C;
+            self->unk_0x248 = 0;
+            setTiles(self);
+        }
     }
 }
 #pragma cplusplus reset

@@ -2266,6 +2266,8 @@ extern "C" void fn_80088D1C(const JUTConsoleManager* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+/* JUTException calls these two from another file in the original: drop auto_inline after a split. */
+#pragma auto_inline off
 void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
     if (self->mDirectConsole != NULL) {
         if (waitRetrace) {
@@ -2280,8 +2282,6 @@ void fn_80088DE8(const JUTConsoleManager* self, u8 waitRetrace) {
     }
 }
 
-/* fn_8008C944 (JUTException) calls this from another file in the original: drop auto_inline after a split. */
-#pragma auto_inline off
 extern "C" void fn_80088E64(JUTConsoleManager* self, JUTConsole* console) {
     if (self->mDirectConsole != NULL) {
         fn_80088BE4(self, self->mDirectConsole);

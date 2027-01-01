@@ -31,11 +31,27 @@ void fn_801C26FC(UnkActor_801C0DCC* actor);
 void fn_801C272C(UnkActor_801C0DCC* actor);
 void fn_801C27A8(UnkActor_801C0DCC* actor);
 
-void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
+static inline UnkActor_801C0DCC* getActor(s32 id) {
+    return fn_801F666C(fn_801F856C(), id);
+}
+
+static inline u32 isAllReady(UnkActorGroup_801C0DCC* self) {
+    u16 readyCount = 0;
     s32 i;
 
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
+        if (actor != NULL && (actor->unk_0x230 & 0x8000)) {
+            readyCount++;
+        }
+    }
+    return readyCount >= self->unk_0x2;
+}
+
+void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     if (self->mFlags & 0x100) {
         if (fn_801186B0(fn_8011921C(), 0xF)) {
+            s32 i;
             s32 id = self->unk_0x50;
             if (id >= 0) {
                 void* target = fn_801F666C(fn_801F856C(), id);
@@ -66,6 +82,8 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     if (self->mFlags & 0x38) {
         u16 readyCount = 0;
         u32 allReady;
+        s32 i;
+        s32 j;
 
         for (i = 0; i < self->mCount; i++) {
             UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
@@ -75,8 +93,8 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
         }
 
         allReady = readyCount >= self->unk_0x2;
-        for (i = 0; i < self->mCount; i++) {
-            UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[i]);
+        for (j = 0; j < self->mCount; j++) {
+            UnkActor_801C0DCC* actor = fn_801F666C(fn_801F856C(), self->mIds[j]);
             if (actor != NULL) {
                 if (self->mFlags & 0x8) {
                     fn_801C27A8(actor);

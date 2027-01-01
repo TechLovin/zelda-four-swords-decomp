@@ -117,3 +117,64 @@ extern UnkClass_804009CC* lbl_8053AAF0;
 extern UnkClass_8053ACA8* lbl_8053ACA8;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkClass_804009CC* fn_804009CC(UnkClass_804009CC* self) {
+    self->mVtable = lbl_804B0F50;
+    lbl_8053AAF0 = self;
+
+    if (lbl_80529DEC.unk_0x223 == 1) {
+        self->unk_0x7A = 1;
+        lbl_80529DEC.unk_0x223 = 0;
+    } else {
+        self->unk_0x7A = 0;
+    }
+    if (lbl_80529DEC.unk_0x224 == 1) {
+        if (lbl_80529DEC.unk_0x225 != 1) {
+            self->unk_0x7A = 1;
+        }
+        lbl_80529DEC.unk_0x224 = 0;
+    }
+
+    fn_8009AE50(0x400);
+    if (OSGetResetCode() == 0 || self->unk_0x7A) {
+        if (fn_8004D388() == 0) {
+            fn_80044D28(0);
+            fn_80092FD0(lbl_8053A980, &lbl_8048C17C);
+        } else {
+            fn_80092FD0(lbl_8053A980, &lbl_8048C17C);
+        }
+    }
+
+    self->unk_0x60 = 0;
+    self->unk_0x6E = 0;
+    self->unk_0x64 = lbl_805437D8;
+    self->unk_0x76 = 0;
+    self->unk_0x70 = 0;
+    self->unk_0x72 = 0;
+    self->unk_0x68 = lbl_805437D8;
+    self->unk_0x74 = 0x30;
+    self->unk_0x79 = 0;
+    self->unk_0x78 = 0;
+    self->unk_0x04 = 0;
+    self->unk_0x08 = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x0C = new UnkClass_8053ACA8();
+    self->unk_0x14 = new UnkClass_804429B4();
+    self->unk_0x18 = 0;
+    self->unk_0x1C = 0;
+    self->unk_0x20 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x28 = 0;
+    self->unk_0x2C = 0;
+    self->unk_0x30 = 0;
+    fn_802B1EB0(self->unk_0x0C);
+    self->unk_0x44 = fn_80401E10(lbl_80479C34, 0, lbl_80529DEC.unk_0x008);
+    fn_802B1DE8(lbl_8053ACA8);
+
+    lbl_8053A951 = FALSE;
+    lbl_8053A93C = fn_80139994;
+    lbl_8053A940 = 0;
+    return self;
+}
+#pragma cplusplus reset

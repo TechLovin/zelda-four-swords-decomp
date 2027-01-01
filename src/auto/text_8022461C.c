@@ -99,7 +99,7 @@ static inline int getCurrentRoom() {
     return fn_802D6A9C()->getRoomInRow(fn_802D6A9C()->unk_0x14);
 }
 
-static inline u16 getTileAttribute(const UnkVec2_80226AE0* pos, int layer) {
+static inline int getTileAttribute(const UnkVec2_80226AE0* pos, int layer) {
     u16 attribute = lbl_8046CB88[getTile(fn_802D6A9C(), *pos, layer)];
 
     if (isLayerRemapped(layer)) {

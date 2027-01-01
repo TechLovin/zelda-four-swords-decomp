@@ -2460,8 +2460,8 @@ s32 fn_80089680(JUTDirectFile* self, void* buffer, s32 length) {
     while (self->mPos < self->mLength) {
         u32 offset;
         u32 size;
-        u32 i;
         BOOL foundNewline;
+        u32 i;
 
         if (self->mToRead == 0 && JUTDirectFile_fetch32byte(self) < 0) {
             return -1;

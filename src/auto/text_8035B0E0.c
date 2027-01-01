@@ -53,7 +53,7 @@ struct Vec3f {
 };
 
 static inline Vec3f operator+(const Vec3f& a, const Vec3f& b) {
-    Vec3f sum(a);
+    Vec3f sum(a.x, a.y, a.z);
 
     sum += b;
     return sum;
@@ -115,5 +115,51 @@ extern const f32 lbl_8054286C;      /* 0.0f */
 extern const f32 lbl_80542870;      /* 16.0f */
 
 void fn_802A381C(void* self, const Vec3f* pos, s32 layer, s32 tile);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8035B0E0(UnkActor_8035B0E0* self) {
+    self->mTexture = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8053A1B8[self->getType()]);
+    self->mRect.set(-self->mTexture->width / 2, -self->mTexture->height / 2, self->mTexture->width / 2,
+                    self->mTexture->height / 2);
+    self->unk_0x108 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23A = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x23E = 24;
+    self->unk_0x240 = 0.0f;
+    self->unk_0x244 = 0;
+    self->unk_0x245 = 0;
+    self->unk_0x24E = 0;
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x246[i] = 0;
+        self->unk_0x24A[i] = 0;
+    }
+    self->unk_0x250 = 0;
+    self->unk_0x26C[0] = 0;
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x25C[i] = 0;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x26C[i] = 0;
+    }
+
+    u16 tile = lbl_80542868;
+    Vec3f offset(self->mRect.left, self->mRect.top, 0.0f);
+    Vec3f start(self->mPos + offset);
+    Vec3f rowStart(start);
+    Vec3f pos(start);
+
+    self->unk_0x258 = 0;
+    for (s32 i = 0; i < 6; i++) {
+        for (s32 j = 0; j < 6; j++) {
+            fn_802A381C(lbl_8053AC98, &pos, self->mLayer, tile);
+            pos.y += 16.0f;
+        }
+        pos.y = rowStart.y;
+        pos.x += 16.0f;
+    }
 }
 #pragma cplusplus reset

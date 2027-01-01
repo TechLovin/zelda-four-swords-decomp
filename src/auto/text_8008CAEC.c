@@ -35,6 +35,7 @@ typedef struct CStick {
     /* 0xE */ s8 unk_0xE; /* raw x */
     /* 0xF */ s8 unk_0xF; /* raw y */
 } CStick; // size 0x10
+#pragma cplusplus reset
 
 /* JUTGamePad::CRumble */
 typedef struct CRumble {
@@ -635,6 +636,51 @@ void fn_8008D4CC(JUTGamePad* self, s64 holdTime) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008D538(JUTGamePad* self) {
+    if (self->mPortNum != -1) {
+        if (self->mPortNum >= 0 && self->mPortNum < 4) {
+            self->mButton = lbl_8052EA58[self->mPortNum];
+            self->mMainStick = lbl_8052EB18[self->mPortNum];
+            self->mSubStick = lbl_8052EB58[self->mPortNum];
+            self->mErrorStatus = lbl_8052EA28[self->mPortNum].err;
+        }
+
+        if (!self->unk_0xA8 || lbl_80539DA8 != (self->mButton.mButton & lbl_80539DAC)) {
+            self->mResetHeld = FALSE;
+        } else if (!lbl_8053A951) {
+            if (self->mResetHeld == TRUE) {
+                fn_8008D4CC(self, OSGetTime() - self->mResetTime);
+            } else {
+                self->mResetHeld = TRUE;
+                self->mResetTime = OSGetTime();
+            }
+        }
+
+        for (JSUPtrLink* link = lbl_8052EB98.mHead; link != NULL; link = link->mNext) {
+            if (getLongPressObject(link)->mValid && self->mPortNum >= 0 && self->mPortNum < 4) {
+                if ((self->mButton.mButton & getLongPressObject(link)->mMaskPattern) ==
+                    getLongPressObject(link)->mPattern) {
+                    if (getLongPressObject(link)->mHeld[self->mPortNum] == TRUE) {
+                        s64 holdTime = OSGetTime() - getLongPressObject(link)->mHoldStart[self->mPortNum];
+                        fn_8008E530(getLongPressObject(link), self->mPortNum, holdTime);
+                    } else {
+                        getLongPressObject(link)->mHeld[self->mPortNum] = TRUE;
+                        getLongPressObject(link)->mHoldStart[self->mPortNum] = OSGetTime();
+                    }
+                } else {
+                    getLongPressObject(link)->mHeld[self->mPortNum] = FALSE;
+                }
+            }
+        }
+
+        if (self->mPortNum >= 0 && self->mPortNum < 4) {
+            fn_8008DFA0(&self->mRumble, self->mPortNum);
+        }
+    }
+}
+#pragma cplusplus reset
 
 void fn_8008D864(void) {
     if (!lbl_8053A951) {

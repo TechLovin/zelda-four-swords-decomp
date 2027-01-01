@@ -2321,8 +2321,8 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ void* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;
-    /* 0x0C */ u8 unk_0x0C[0x68];
-} J3DMaterialFactory_v21; /* size = 0x74 */
+    /* 0x0C */ u8 unk_0x0C[0x60];
+} J3DMaterialFactory_v21; /* size = 0x6C */
 
 /* J3DMaterialFactory_v21::J3DMaterialFactory_v21 */
 J3DMaterialFactory_v21* fn_800DFEFC(J3DMaterialFactory_v21* self, const J3DMaterialBlock* block);

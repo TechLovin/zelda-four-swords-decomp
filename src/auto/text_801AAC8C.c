@@ -79,21 +79,21 @@ void fn_801AAC8C(UnkActor_801AAC8C* self);
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053E744;
-    mtx[1][3] = lbl_8053E744;
-    mtx[2][3] = lbl_8053E744;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053E744;
-    mtx[0][2] = lbl_8053E744;
-    mtx[1][0] = lbl_8053E744;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053E744;
-    mtx[2][0] = lbl_8053E744;
-    mtx[2][1] = lbl_8053E744;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -130,4 +130,28 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801AAC8C(UnkActor_801AAC8C* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 scaleX;
+    f32 offsetY;
+    s32 arg3;
+
+    UnkDrawParams_init(&params);
+    scaleX = self->mScaleX;
+    if (self->unk_0x98 == 0) {
+        scaleX *= lbl_8053E740;
+    }
+    Mtx_setScale(mtx, scaleX, self->mScaleY, self->mScaleY);
+    Mtx_clearTranslation(mtx);
+    params.mMtx = &mtx;
+    offsetY = lbl_8053E748;
+    arg3 = 4;
+    if (self->unk_0x254 == 0 || self->unk_0x254 == 2) {
+        arg3 = 3;
+        offsetY = lbl_8053E74C;
+    }
+    fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A3020[self->unk_0x250]), &params, arg3, lbl_8053E744, offsetY, lbl_8053E744);
 }

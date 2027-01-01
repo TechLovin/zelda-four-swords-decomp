@@ -3644,15 +3644,22 @@ extern "C" J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomI
     *(JUTColor*)&self->mBlack = JUTColor(0);
     *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
     if (material != 0 && material->getTevBlock() != 0 && material->getTevBlock()->getTevStageNum() != 1) {
-        J2DGXColorS10* black = material->getTevBlock()->getTevColor(0);
-        s16 blackR = black->r;
-        s16 blackG = black->g;
-        s16 blackB = black->b;
-        s16 blackA = black->a;
-        J2DGXColorS10* white = material->getTevBlock()->getTevColor(1);
+        GXColorS10 black;
+        GXColorS10 white;
 
-        *(JUTColor*)&self->mBlack = JUTColor(blackR, blackG, blackB, blackA);
-        *(JUTColor*)&self->mWhite = JUTColor(white->r, white->g, white->b, white->a);
+        J2DGXColorS10* tevColor = material->getTevBlock()->getTevColor(0);
+        black.r = tevColor->r;
+        black.g = tevColor->g;
+        black.b = tevColor->b;
+        black.a = tevColor->a;
+        tevColor = material->getTevBlock()->getTevColor(1);
+        white.r = tevColor->r;
+        white.g = tevColor->g;
+        white.b = tevColor->b;
+        white.a = tevColor->a;
+
+        *(JUTColor*)&self->mBlack = JUTColor(black.r, black.g, black.b, black.a);
+        *(JUTColor*)&self->mWhite = JUTColor(white.r, white.g, white.b, white.a);
     }
     self->unk_0x10C[0] = 0.0f;
     self->unk_0x10C[1] = 0.0f;

@@ -383,6 +383,76 @@ extern "C" void fn_80023D84(JAISeq* self, s32 trackCount) {
 }
 #pragma use_lmw_stmw reset
 
+extern "C" {
+void fn_8002585C(JAISound* self);                            /* JAISound::stop_JAISound_ */
+void fn_80025BCC(JAISound* self, JASTrack* track);           /* JAISound::initTrack_JAISound_ */
+void fn_80036310(JASTrack* self, u32 count);                 /* JASTrack::setChannelMgrCount */
+void fn_800367D8(JASTrack* self, void* base, u32 offset);    /* JASTrack::setSeqData */
+void fn_800367F8(JASTrack* self);                            /* JASTrack::startSeq */
+}
+
+/* JAISeq::prepare_getSeqData_ (name inferred) */
+static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
+    if (self->mSoundID.isAnonymous()) {
+        return true;
+    }
+
+    switch (self->mSeqMgr->mSeqDataMgr->getSeqData(self->mSoundID, &self->mSeqData)) {
+        case 0:
+            self->mState = 2;
+            break;
+        case 1:
+            fn_8002585C(self);
+            return false;
+        case 2:
+            return true;
+    }
+    return false;
+}
+
+/* JAISeq::playSeqData_ (name inferred) */
+static inline void JAISeq_playSeqData(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+    self->mState = 5;
+    fn_800367D8(&self->mTrack, self->mSeqData.mBase, self->mSeqData.mOffset);
+    if (self->mAudible != 0) {
+        fn_80025BCC(self, &self->mTrack);
+    } else {
+        fn_80036310(&self->mTrack, 1);
+        fn_800367C4(&self->mTrack, 0, &self->mParams);
+    }
+    fn_800244F0(self, params, activity);
+    fn_800367F8(&self->mTrack);
+}
+
+extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+    switch (self->mState) {
+        case 2:
+            self->unk_0x1F_4 = 0;
+            self->mDead = 1;
+            break;
+        case 0:
+            if (JAISeq_prepareGetSeqData(self)) {
+                JAISeq_playSeqData(self, params, activity);
+                return true;
+            }
+            break;
+        case 1:
+            if (JAISeq_prepareGetSeqData(self)) {
+                self->mState = 3;
+            }
+            return false;
+        case 4:
+            JAISeq_playSeqData(self, params, activity);
+            return true;
+        case 5:
+            return true;
+        case 3:
+        case 6:
+            break;
+    }
+    return false;
+}
+
 extern "C" void fn_80024150(JAISeq* self) {
     if (self->mTrack.mTrackStatus == 2 || (self->mTrack.mTrackStatus == 0 && self->mState == 2)) {
         fn_80024244(self);

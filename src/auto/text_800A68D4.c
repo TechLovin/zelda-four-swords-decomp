@@ -653,7 +653,7 @@ typedef struct J2DPictureEx {
     /* 0x160 */ u8 unk_0x160[0x168 - 0x160];
     /* 0x168 */ J2DMaterial* mMaterial;
     /* 0x16C */ u16 mAnmVisibilityIndex;
-    /* 0x16E */ u8 unk_0x16E[2];
+    /* 0x16E */ u16 mMaterialIndex;
     /* 0x170 */ u16 mVtxColorIndex[4];
     /* 0x178 */ f32 mBlendColorRatioEx[4]; // textures 4-7
     /* 0x188 */ f32 mBlendAlphaRatioEx[4]; // textures 4-7

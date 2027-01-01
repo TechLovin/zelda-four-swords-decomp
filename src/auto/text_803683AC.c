@@ -183,8 +183,9 @@ void fn_803683AC(UnkActor_803683AC* self) {
             } else {
                 params.mPaletteMap.mColor.rgba.a = 0;
             }
+            index = self->mFrame + sAnimatedSprites[i];
             if (self->unk_0x138 == NULL) {
-                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474E5C, self->mFrame + sAnimatedSprites[i], 0);
+                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474E5C, index, 0);
             }
         }
     }

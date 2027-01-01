@@ -310,8 +310,8 @@ void fn_8005D974(GXTexObj* obj, s32 minFilter, s32 magFilter, f32 minLod, f32 ma
 void fn_8005DC74(GXTexObj* obj, s32 id);         // GXLoadTexObj
 void fn_8005C24C(s32 type, s32 fmt, u16 count);  // GXBegin
 void fn_80429DE0(void);                          // GXEnd
-void fn_80429DE4(s16 s, s16 t);                  // GXTexCoord2s16
-void fn_80429DF4(s16 x, s16 y, s16 z);           // GXPosition3s16
+void fn_80429DE4(const s16 s, const s16 t);                 // GXTexCoord2s16
+void fn_80429DF4(const s16 x, const s16 y, const s16 z);    // GXPosition3s16
 
 typedef union PPCWGPipe {
     u8 u8;

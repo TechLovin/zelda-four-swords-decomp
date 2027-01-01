@@ -4351,11 +4351,11 @@ void* fn_800A649C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
-u8* fn_800A64B4(u8* base, u32 offset) {
+void* fn_800A64B4(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (u8*)base + offset;
 }
 
 void* fn_800A64CC(const void* base, u32 offset) {
@@ -4456,4 +4456,16 @@ J3DTevStage* fn_800A6650(J3DTevStage* self) {
     J3DTevStage_setTevSwapModeInfo(self, &lbl_8053BB10);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A66B8(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
+    J2DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
+    J2DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
+    J2DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
+                              info->mTevColorReg);
+    J2DTevStage_setTevAlphaABCD(self, info->mTevAlphaA, info->mTevAlphaB, info->mTevAlphaC, info->mTevAlphaD);
+    J2DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
+                              info->mTevAlphaReg);
+}
+#pragma cplusplus reset
 

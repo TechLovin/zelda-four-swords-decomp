@@ -190,12 +190,11 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_8019E480(UnkObject_8019E37C* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 index;
     f32 rotationY;
     f32 scale;
 
     UnkDrawParams_init(&params);
-    index = 0;
+    s32 index = 0;
     Mtx_setTranslation(mtx, lbl_8053E464, lbl_8053E464, lbl_8053E464);
     rotationY = self->mRotationY / lbl_8053E468;
     scale = self->mScale;
@@ -218,9 +217,5 @@ void fn_8019E480(UnkObject_8019E37C* self) {
     }
 
     params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
-    index += self->unk_0x264;
-    if (self->mLayer < 8) {
-        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80468480);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053E460, lbl_8053E460, &params);
-    }
+    drawSprite(self, lbl_80468480, index + self->unk_0x264, lbl_8053E460, lbl_8053E460, &params);
 }

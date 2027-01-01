@@ -162,7 +162,7 @@ void fn_8036FDAC(UnkActor_8036FDAC* self) {
     self->unk_0x394 = 0;
     self->unk_0x398 = 1;
     self->unk_0x399 = 0;
-    UnkRect_set(&self->mRect, -8.0f, -8.0f, 8.0f, 8.0f);
+    UnkRect_set(&self->mRect, lbl_80542DD0, lbl_80542DD0, lbl_80542DD4, lbl_80542DD4);
     self->unk_0x3A0 = -1;
     self->unk_0x3A4 = 0;
     self->unk_0x3A8 = 0;

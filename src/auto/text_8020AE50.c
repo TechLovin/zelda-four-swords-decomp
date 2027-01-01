@@ -172,7 +172,8 @@ void fn_8020AE50(UnkActor_8020AE50* self) {
             angle = fn_801CD664(0x10000);
         }
         Vec2f_set(&direction, getSin(angle), getCos(angle));
-        Vec3f_set(&self->unk_0x2B4, direction.x * lbl_8053F9AC, direction.y * lbl_8053F9AC,
+        Vec2f_scale(&direction, 1.5f);
+        Vec3f_set(&self->unk_0x2B4, direction.x, direction.y,
                   lbl_8053F98C * (lbl_8053F9B0 * (lbl_8053F970 * -lbl_8053EFB8)));
         self->mVelocity.x = self->unk_0x2B4.x;
         self->mVelocity.y = self->unk_0x2B4.y;

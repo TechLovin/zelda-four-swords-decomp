@@ -87,14 +87,22 @@ void fn_8038D570(void) {
 
     if (lbl_8053AD78->unk_0xE4) {
         if (lbl_8053AD78->unk_0x7C == 0) {
-            closeTextOnButton();
+            for (i = 0; i < 4; i++) {
+                if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
+                    lbl_8053AD78->unk_0xE4 = 0;
+                }
+            }
         } else {
             lbl_8053AD78->unk_0x7C--;
             lbl_8053AD78->unk_0x70 -= lbl_8053AD78->unk_0x78;
             if (lbl_8053AD78->unk_0x7C == 0) {
                 lbl_8053AD78->unk_0xE4 = 0;
             }
-            closeTextOnButton();
+            for (i = 0; i < 4; i++) {
+                if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
+                    lbl_8053AD78->unk_0xE4 = 0;
+                }
+            }
         }
     }
 

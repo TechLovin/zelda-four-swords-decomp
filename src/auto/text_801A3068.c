@@ -1,3 +1,87 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkActor UnkActor;
+
+typedef struct UnkActorVtable {
+    /* 0x00 */ u8 unk_0x00[0x34];
+    /* 0x34 */ u8 (*unk_0x34)(UnkActor* self);
+} UnkActorVtable;
+
+struct UnkActor {
+    /* 0x000 */ UnkActorVtable* vtable;
+    /* 0x004 */ u8 unk_0x004[0x60 - 0x4];
+    /* 0x060 */ f32 unk_0x060[4];
+    /* 0x070 */ f32 unk_0x070[4];
+    /* 0x080 */ f32 unk_0x080[4];
+    /* 0x090 */ u32 mParams;
+    /* 0x094 */ u8 unk_0x094[0x98 - 0x94];
+    /* 0x098 */ s32 unk_0x098;
+    /* 0x09C */ u8 unk_0x09C[0xB0 - 0x9C];
+    /* 0x0B0 */ u32 unk_0x0B0;
+    /* 0x0B4 */ u8 unk_0x0B4[0x108 - 0xB4];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ u8 unk_0x10C[0x230 - 0x10C];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ u8 unk_0x234[0x238 - 0x234];
+    /* 0x238 */ s32 unk_0x238;
+    /* 0x23C */ s32 unk_0x23C;
+    /* 0x240 */ s32 unk_0x240;
+    /* 0x244 */ s32 unk_0x244;
+    /* 0x248 */ s32 unk_0x248; /* 0-3, column of lbl_804A2B90 */
+    /* 0x24C */ s32 unk_0x24C;
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ s32 unk_0x254;
+    /* 0x258 */ s32 unk_0x258;
+    /* 0x25C */ s32 unk_0x25C;
+    /* 0x260 */ s32 unk_0x260;
+    /* 0x264 */ s32 unk_0x264;
+    /* 0x268 */ s32 unk_0x268;
+    /* 0x26C */ s32 unk_0x26C;
+    /* 0x270 */ u8 unk_0x270;
+    /* 0x271 */ u8 unk_0x271[0x274 - 0x271];
+    /* 0x274 */ s32 mType; /* 0-2 */
+    /* 0x278 */ s32 unk_0x278;
+    /* 0x27C */ s32 unk_0x27C[4];
+    /* 0x28C */ s32 unk_0x28C[4];
+    /* 0x29C */ s32 unk_0x29C[4];
+    /* 0x2AC */ s32 unk_0x2AC[4];
+    /* 0x2BC */ u8 unk_0x2BC[4];
+    /* 0x2C0 */ s32 unk_0x2C0;
+    /* 0x2C4 */ s32 unk_0x2C4;
+    /* 0x2C8 */ s32 unk_0x2C8[20];
+    /* 0x318 */ s32 unk_0x318;
+    /* 0x31C */ s32 unk_0x31C;
+    /* 0x320 */ s32 unk_0x320;
+    /* 0x324 */ f32 unk_0x324;
+    /* 0x328 */ f32 unk_0x328;
+    /* 0x32C */ f32 unk_0x32C;
+    /* 0x330 */ f32 unk_0x330;
+    /* 0x334 */ f32 unk_0x334;
+    /* 0x338 */ f32 unk_0x338;
+    /* 0x33C */ f32 unk_0x33C;
+    /* 0x340 */ f32 unk_0x340;
+    /* 0x344 */ s32 unk_0x344[4];
+};
+
+extern s32 lbl_804A2B90[4][4];
+extern f32 lbl_8053A0F8;
+extern s32 lbl_8053ABC0;
+extern u8 lbl_8053ABC4;
+extern u8 lbl_8053ABC5;
+extern const f32 lbl_8053E4F0; /* 0.0f */
+extern const f32 lbl_8053E4F8;
+extern const f32 lbl_8053E4FC;
+extern const f32 lbl_8053E504;
+extern const f32 lbl_8053E53C;
+extern const f32 lbl_8053E554;
+extern const f32 lbl_8053E594; /* 255.0f */
+extern const f32 lbl_8053E598;
+extern const f32 lbl_8053E59C;
+extern const f32 lbl_8053E5A0;
+extern const f32 lbl_8053E5A4;
+extern const f32 lbl_8053E5A8;
+extern const f32 lbl_8053E5AC;

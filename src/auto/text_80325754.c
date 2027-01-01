@@ -129,3 +129,45 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80325754(UnkActor_80325754* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    u8 isPlayerColored;
+    s32 arg6;
+
+    UnkDrawParams_init(&params);
+    isPlayerColored = FALSE;
+    arg6 = 7;
+    if (lbl_80541BC8 == self->mPos.z) {
+        s32 tile = fn_8022461C(&self->mPos, self->mLayer);
+
+        if (tile == 0x39) {
+            arg6 = 0;
+        }
+    }
+    fn_80046898(mtx);
+    Mtx_setRotationY(mtx, self->mAngle);
+    params.mMtx = &mtx;
+    params.unk_0x1D = 1;
+    params.unk_0x1C = 1;
+    if (self->mState == 0) {
+        params.unk_0x1D = 0;
+        params.unk_0x1C = 0;
+    }
+    if (self->unk_0x0C4) {
+        params.unk_0x20 = 0;
+        params.unk_0x1D = fn_8023CB24(self->unk_0x0C8) + 1;
+        params.unk_0x1C = fn_8023CA88(self->unk_0x0C8);
+        isPlayerColored = TRUE;
+        arg6 = -1;
+    }
+    if (self->mState != 3) {
+        fn_801F06F0(self, lbl_80471870, self->mFrame + 0x8C, lbl_80541BF4, lbl_80541BF4, &params, arg6);
+    }
+    if (self->mState != 3) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0x8C, 0, 2, -1, 0, 0, 0);
+    } else {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0xE8, 0, 2, -1, isPlayerColored, 0, 0);
+    }
+}

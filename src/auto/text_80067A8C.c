@@ -2713,13 +2713,11 @@ f64 fn_8006FDA8(f64 x) {
 
 #pragma auto_inline reset
 
-#ifndef FP_NAN
 #define FP_NAN 1
 #define FP_INFINITE 2
 #define FP_ZERO 3
 #define FP_NORMAL 4
 #define FP_SUBNORMAL 5
-#endif
 
 static inline int __fpclassifyd(f64 x) {
     switch (*(s32*)&x & 0x7ff00000) {

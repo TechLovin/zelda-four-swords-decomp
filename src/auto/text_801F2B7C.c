@@ -41,7 +41,6 @@ typedef struct UnkActor {
 
 extern const f32 lbl_8053F740; // 0.0f
 extern const f32 lbl_8053F748; // 32.0f
-extern const f32 lbl_8053F74C; // 0.5f
 
 void fn_801CD0D0(const Vec3f* pos, Vec3f* result);
 u8 fn_8022D75C(s32 index);

@@ -1175,6 +1175,7 @@ void* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const T
 extern void* lbl_804997E8[]; /* J2DScreen vtable */
 J2DWindow* fn_800A0420(J2DWindow* self, s16 flag);                     /* J2DWindow::~J2DWindow */
 void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white); /* J2DWindow::setTevMode */
+void fn_800A21B4(J2DWindowEx* self);                                   /* J2DWindowEx::setMinSize */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
 void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */
 void fn_8009FCC0(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive); /* J2DWindow::private_readStream */
@@ -3615,7 +3616,7 @@ void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); 
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
 extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
-    if ((u32)black == 0 && (u32)white == 0xFFFFFFFF) {
+    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
         if (texture->getTransparency()) {

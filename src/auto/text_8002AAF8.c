@@ -333,23 +333,23 @@ extern "C" JASChannel* fn_8002AAF8(JASChannel* self, JASChannel::Callback callba
     fn_8002D604(&self->mVibrate);
     fn_8002D604(&self->mTremolo);
 
-    self->mParams.mVolume = lbl_8053B0C0;
-    self->mParams.mPitch = lbl_8053B0C0;
-    self->mParams.unk_0x08 = lbl_8053B0C4;
-    self->mParams.mPan = lbl_8053B0C8;
-    self->mParams.unk_0x10 = lbl_8053B0C4;
-    self->mParams.unk_0x14 = lbl_8053B0C4;
+    self->mParams.mVolume = 1.0f;
+    self->mParams.mPitch = 1.0f;
+    self->mParams.unk_0x08 = 0.0f;
+    self->mParams.mPan = 0.5f;
+    self->mParams.unk_0x10 = 0.0f;
+    self->mParams.unk_0x14 = 0.0f;
 
-    self->mSoundParams.mVolume = lbl_8053B0C0;
-    self->mSoundParams.mPitch = lbl_8053B0C0;
-    self->mSoundParams.unk_0x04 = lbl_8053B0C4;
-    self->mSoundParams.mPan = lbl_8053B0C8;
-    self->mSoundParams.unk_0x10 = lbl_8053B0C4;
+    self->mSoundParams.mVolume = 1.0f;
+    self->mSoundParams.mPitch = 1.0f;
+    self->mSoundParams.unk_0x04 = 0.0f;
+    self->mSoundParams.mPan = 0.5f;
+    self->mSoundParams.unk_0x10 = 0.0f;
 
     self->mKey = 0;
     self->mVelocity = 0x7F;
-    self->mKeySweep = lbl_8053B0C4;
-    self->mKeySweepTarget = lbl_8053B0C4;
+    self->mKeySweep = 0.0f;
+    self->mKeySweepTarget = 0.0f;
     self->mKeySweepCount = 0;
     self->mSkipSamples = 0;
     self->mWaveInfo.mBaseKey = 60;

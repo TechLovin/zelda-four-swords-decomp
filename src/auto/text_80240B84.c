@@ -79,14 +79,10 @@ static inline s32 getMode(const UnkPlayer* player) {
 }
 
 static inline s32 getTurn(const UnkPlayer* player) {
-    s32 turn;
-
     if (player->mLeader >= 0) {
-        turn = fn_80234004(player->mLeader);
-    } else {
-        turn = player->mTurn;
+        return fn_80234004(player->mLeader);
     }
-    return turn;
+    return player->mTurn;
 }
 
 /* position of this player behind the leader, 0 for the leader */

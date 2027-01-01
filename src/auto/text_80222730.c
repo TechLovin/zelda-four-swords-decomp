@@ -126,7 +126,7 @@ extern "C" void fn_80222730(UnkActor* self) {
 
             if (actor != 0) {
                 actor->mDirection = 2;
-                Vec3f velocity(0.0f, 0.6f * getRandomSignedF() + 3.2f, 0.0f);
+                Vec3f velocity(0.0f, getRandomAroundF(3.2f, 0.6f), 0.0f);
                 Vec3f_copy(&actor->mVelocity, &velocity);
                 actor->unk_0x194 = 1;
                 actor->unk_0x23C = distance * (1.0f / actor->mVelocity.y);

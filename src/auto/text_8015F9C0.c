@@ -84,17 +84,6 @@ struct UnkStruct_8053AB10 {
 
 // Darkens the screen and draws up to 32 lights into it (constructor: fn_801602E8, update: fn_8016005C).
 struct UnkStruct_80160278 {
-    bool isActive() const {
-        bool active = false;
-
-        for (int i = 0; i < 32; i++) {
-            if (mTimers[i] > 0) {
-                active = true;
-            }
-        }
-        return active;
-    }
-
     /* 0x000 */ void* vtable;
     /* 0x004 */ s32 mTypes[32];
     /* 0x084 */ Vec3f mPositions[32];

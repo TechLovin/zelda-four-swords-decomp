@@ -2226,7 +2226,7 @@ extern "C" void fn_800B2508(J2DPictureEx* self, u8 index, f32 blend) {
         info.mTexGenType = 1; /* GX_TG_MTX2x4 */
         info.mTexGenSrc = 4;  /* GX_TG_TEX0 */
         info.mTexGenMtx = 30 + i * 3;
-        ((J2DTexGenBlock*)&self->mMaterial->mTexGenNum)->mTexCoord[(u8)i].setTexCoordInfo(info);
+        ((J2DTexGenBlock*)&self->mMaterial->mTexGenNum)->setTexCoord((u8)i, info);
     }
     for (int i = (u8)(texGenNum + 1) - 1; i > index; i--) {
         J2DTexGenBlock* texGenBlock = (J2DTexGenBlock*)&self->mMaterial->mTexGenNum;

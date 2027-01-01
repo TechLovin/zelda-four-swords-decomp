@@ -749,6 +749,69 @@ s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSRece
 BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); /* JKRAramPiece::orderSync */
 void fn_8007B418(JKRAMCommand* command);                               /* JKRAramPiece::startDMA */
 
+extern JKRHeap* lbl_8053A8AC;       /* sCurrentHeap */
+extern const char lbl_8045E0C8[];   /* "JKRAram.cpp" */
+extern const char lbl_8045E0D4[];   /* ":::address not 32Byte aligned." */
+extern const char lbl_8053B6C8[3];  /* "%s" */
+
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);             /* JKRHeap::alloc */
+s32 fn_8007E5F0(u8* src);                                              /* JKRDecomp::checkCompressed */
+s32 fn_8007E23C(u8* src, u8* dst, u32 srcLength, u32 dstLength);       /* JKRDecomp::orderSync */
+void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
+s32 fn_800798D8(u32 srcAddress, u8* dst, u32 srcLength, u32 maxDest, u32 fileOffset,
+                u32* resultSize); /* JKRDecompressFromAramToMainRam */
+
+#pragma cplusplus on
+/* JKRHeap's virtual functions, for calls through the vtable */
+class JKRHeapBase {
+public:
+    /* 0x08 */ virtual ~JKRHeapBase();
+    /* 0x0C */ virtual void callAllDisposer();
+    /* 0x10 */ virtual u32 getHeapType();
+};
+
+/* header in front of each block of a JKRExpHeap */
+struct JKRExpHeapBlock {
+    /* 0x0 */ u16 mMagic;
+    /* 0x2 */ u8 mFlags;
+    /* 0x3 */ u8 mGroupId;
+    /* 0x4 */ u32 mSize;
+    /* 0x8 */ JKRExpHeapBlock* mPrev;
+    /* 0xC */ JKRExpHeapBlock* mNext;
+}; // size 0x10
+
+static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
+static inline void JKRFreeToHeap(JKRHeap* heap, void* ptr) {
+    fn_800838F4(ptr, heap);
+}
+
+/* JKRDecomp::checkCompressed, with ASR archives treated as uncompressed */
+static inline s32 checkCompressed_noASR(u8* src) {
+    s32 compression = fn_8007E5F0(src);
+    if (compression == 3) {
+        compression = 0;
+    }
+    return compression;
+}
+
+/* size of the expanded data, from an SZP / SZS header */
+static inline u32 getExpandSize(u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
+/* JKRAram::changeGroupIdIfNeed */
+static inline void JKRAram_changeGroupIdIfNeed(u8* data, s32 groupId) {
+    JKRHeapBase* heap = (JKRHeapBase*)lbl_8053A8AC;
+    if (heap->getHeapType() == 'EXPH' && groupId >= 0) {
+        JKRExpHeapBlock* block = (JKRExpHeapBlock*)(data - sizeof(JKRExpHeapBlock));
+        block->mGroupId = groupId;
+    }
+}
+#pragma cplusplus reset
+
 /* MSL's FILE (member names after MSL's) */
 typedef void* __file_handle;
 typedef s32 (*__pos_proc)(__file_handle file, u32* position, s32 mode, void* ref_con);

@@ -146,7 +146,7 @@ static inline f32 invSqrt(f32 x) {
 }
 
 static inline f32 lengthSquared(f32 x, f32 y) {
-    return x * x + y * y;
+    return square(x) + square(y);
 }
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
@@ -191,7 +191,7 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
             Vec2f velocity;
 
             Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
-            if (Vec2f_isZero(&velocity)) {
+            if (velocity.x * velocity.x + velocity.y * velocity.y <= lbl_8053EFE0 * lbl_80539D44[0]) {
                 Vec2f_set(&velocity, lbl_8053EFC4, speed);
             } else {
                 Vec2f_normalize(&velocity);

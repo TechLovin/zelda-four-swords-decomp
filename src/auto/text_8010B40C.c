@@ -55,3 +55,54 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void fn_801D1F14(AnimPlayer* anim, f32 value);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
+
+BOOL fn_8010B40C(UnkActor* self, s32 state) {
+    switch (state) {
+    case 1:
+        self->unk_0x23C = lbl_8053C470;
+        fn_801F0E34(self, 0x3007C, 0);
+        break;
+    case 2:
+        if (self->unk_0x100 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x100);
+            self->unk_0x100 = NULL;
+        }
+        if (self->unk_0x104 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x104);
+            self->unk_0x104 = NULL;
+        }
+        if (self->mLayer == 0) {
+            fn_8013CC50(self->mLayer, &self->mPos, 0x28D, 0, 0, NULL, NULL, 1, lbl_8053C474);
+            self->unk_0x27C = fn_8013CC50(self->mLayer, &self->mPos, 0x28E, 0, 0, NULL, NULL, 1, lbl_8053C474);
+        }
+        self->unk_0x23C = lbl_8053C470;
+        fn_801F0E34(self, 0x30061, 0);
+        break;
+    case 3:
+        fn_8013CC50(self->mLayer, &self->mPos, 0x28B, 0, 0, NULL, NULL, 1, lbl_8053C478);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x28C, 0, 0, NULL, NULL, 1, lbl_8053C478);
+        fn_801D22DC((AnimPlayer*)self->anim, 1, 0, 0);
+        self->unk_0x23C = lbl_8053C470;
+        fn_801F0E34(self, 0x3007D, 0);
+        break;
+    case 4:
+        self->unk_0x11D = 0;
+        self->unk_0x240 = lbl_8053C470;
+        fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+        self->mPos.x = self->unk_0x024.x;
+        self->mPos.y = self->unk_0x024.y;
+        self->mPos.z = self->unk_0x024.z;
+        self->mPos.y = self->unk_0x024.y - lbl_8053C47C;
+        break;
+    case 5:
+        self->unk_0x0D8 = 0;
+        self->unk_0x238 = 0;
+        break;
+    }
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C470);
+    self->mState = state;
+    self->unk_0x234 = 0;
+    return TRUE;
+}

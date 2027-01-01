@@ -109,6 +109,14 @@ void fn_80046CFC(Mtx mtx, f32 x, f32 y, f32 z); /* PSMTXTrans */
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */
 }
 
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;

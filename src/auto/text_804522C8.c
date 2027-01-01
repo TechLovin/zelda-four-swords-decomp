@@ -193,7 +193,7 @@ struct UnkStruct_8053AB10_0x28 {
 /* The object lbl_8053AF40 points to; it's larger than this */
 struct UnkClass_8045270C {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ UnkPane* unk_0x04;
+    /* 0x04 */ J2DPane* unk_0x04; /* screen */
     /* 0x08 */ UnkPane* unk_0x08;
     /* 0x0C */ UnkPane* unk_0x0C[15];
     /* 0x48 */ UnkPane* unk_0x48[3];

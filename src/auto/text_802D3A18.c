@@ -116,7 +116,7 @@ void fn_802D3A18(UnkScene* self) {
             Vec3f pos;
 
             getViewPos(&pos);
-            pos.z = lbl_8054111C;
+            pos.z = 0.0f;
             if (lbl_8053AAF8->unk_0x7F != 0) {
                 fn_801F9484(fn_801F856C(), 'TUTM', 0, &pos, 0, -1, -1);
                 self->mTimeLimit = 36000;

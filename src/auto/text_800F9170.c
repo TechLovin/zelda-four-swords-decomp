@@ -170,11 +170,10 @@ static inline Vec3f getRingPos(UnkOwner_800F953C* owner) {
     s32 offset = ring * 0x1000;
     offset = count * step + offset;
     u16 angle = owner->mAngle + offset;
-    f32 scale = owner->mRadius;
     f32 radius = lbl_8049C634[ring];
-    f32 x = scale * (radius * JMASSin(angle)) + owner->mPos.x;
-    f32 y = scale * (radius * JMASCos(angle)) + owner->mPos.y;
-    f32 z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
+    f32 x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
+    f32 y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
+    f32 z = (f32)(ring * 13) + (10.0f + owner->mPos.z);
     Vec3f pos(x, y, z);
     owner->mCount++;
     return pos;

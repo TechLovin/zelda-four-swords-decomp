@@ -429,6 +429,97 @@ void* fn_8008173C(JKRExpHeap* self, u32 size, int alignment) {
     return ptr;
 }
 
+extern u32 lbl_8053A888;        /* DBfoundSize */
+extern u32 lbl_8053A88C;        /* DBfoundOffset */
+extern CMemBlock* lbl_8053A890; /* DBfoundBlock */
+extern CMemBlock* lbl_8053A894; /* DBnewFreeBlock */
+extern CMemBlock* lbl_8053A898; /* DBnewUsedBlock */
+void* fn_80081858(JKRExpHeap* self, u32 size, int alignment) {
+    u32 offset;
+    u32 foundSize = 0xFFFFFFFF;
+    u32 foundOffset = 0;
+    CMemBlock* foundBlock = NULL;
+    CMemBlock* newFreeBlock;
+    CMemBlock* newUsedBlock;
+    CMemBlock* block;
+
+    size = (size + 3) & ~3;
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        offset = ((alignment - 1 + (u32)(block + 1)) & ~(alignment - 1)) - (u32)(block + 1);
+        if (block->mSize < size + offset) {
+            continue;
+        }
+        if (foundSize <= block->mSize) {
+            continue;
+        }
+        foundSize = block->mSize;
+        foundBlock = block;
+        foundOffset = offset;
+        if (self->mAllocMode != 0) {
+            break;
+        }
+        if (foundSize == size) {
+            break;
+        }
+    }
+
+    lbl_8053A888 = foundSize;
+    lbl_8053A88C = foundOffset;
+    lbl_8053A890 = foundBlock;
+
+    if (foundBlock != NULL) {
+        if (foundOffset >= sizeof(CMemBlock)) {
+            CMemBlock* prev = foundBlock->mPrev;
+            CMemBlock* next = foundBlock->mNext;
+
+            newUsedBlock = fn_80082CF4(foundBlock, foundOffset - sizeof(CMemBlock), 0, 0, 0, 0);
+            if (newUsedBlock != NULL) {
+                newFreeBlock = fn_80082CF4(newUsedBlock, size, self->mCurrentGroupId, 0, 0, 0);
+            } else {
+                newFreeBlock = NULL;
+            }
+            if (newFreeBlock != NULL) {
+                fn_800823C8(self, foundBlock, prev, newFreeBlock);
+            } else {
+                fn_800823C8(self, foundBlock, prev, next);
+            }
+            if (newFreeBlock != NULL) {
+                fn_800823C8(self, newFreeBlock, foundBlock, next);
+            }
+            fn_8008232C(self, newUsedBlock);
+            lbl_8053A894 = newFreeBlock;
+            lbl_8053A898 = newUsedBlock;
+            return newUsedBlock + 1;
+        }
+        if (foundOffset != 0) {
+            CMemBlock* prev = foundBlock->mPrev;
+            CMemBlock* next = foundBlock->mNext;
+
+            fn_80082414(self, foundBlock);
+            newUsedBlock = (CMemBlock*)((u8*)foundBlock + foundOffset);
+            newUsedBlock->mSize = foundBlock->mSize - foundOffset;
+            newFreeBlock = fn_80082CF4(newUsedBlock, size, self->mCurrentGroupId, foundOffset, 0, 0);
+            if (newFreeBlock != NULL) {
+                fn_800823C8(self, newFreeBlock, prev, next);
+            }
+            fn_8008232C(self, newUsedBlock);
+            return newUsedBlock + 1;
+        } else {
+            CMemBlock* prev = foundBlock->mPrev;
+            CMemBlock* next = foundBlock->mNext;
+
+            newFreeBlock = fn_80082CF4(foundBlock, size, self->mCurrentGroupId, 0, 0, 0);
+            fn_80082414(self, foundBlock);
+            if (newFreeBlock != NULL) {
+                fn_800823C8(self, newFreeBlock, prev, next);
+            }
+            fn_8008232C(self, foundBlock);
+            return foundBlock + 1;
+        }
+    }
+    return NULL;
+}
+
 /* JKRExpHeap::allocFromHead(size) */
 void* fn_80081AAC(JKRExpHeap* self, u32 size) {
     u32 foundSize = 0xFFFFFFFF;

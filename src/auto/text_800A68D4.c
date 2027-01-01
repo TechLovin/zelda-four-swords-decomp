@@ -6669,7 +6669,6 @@ extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
     }
 }
 
-extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y, u8 alpha); /* J2DPrint::printReturn */
 extern "C" void fn_800B6A58(J2DTextBoxEx* self, f32 x, f32 y, f32 width, int hBinding) {
     if (self->mVisible) {
         JUTFont* font = 0;

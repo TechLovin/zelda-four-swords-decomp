@@ -94,10 +94,6 @@ void fn_801F02BC(UnkActor_801A81F4* self, const char* fileName, s32 index, f32 s
                  s32 arg7, u8 arg8);
 }
 
-static inline BOOL isZero(f32 value) {
-    return value == 0.0f;
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
@@ -181,7 +177,8 @@ extern "C" void fn_801A81F4(UnkActor_801A81F4* self) {
         y = self->mPos.y;
         z = self->mPos.z;
         for (s32 i = 1; i < 40; i++) {
-            if (0.0f != self->mPosHistory[i].z) {
+            const Vec3f& pos = self->mPosHistory[i];
+            if (pos.z != 0.0f) {
                 scale *= 0.95f;
                 if (scale < 0.5f) {
                     scale = 0.5f;
@@ -197,9 +194,9 @@ extern "C" void fn_801A81F4(UnkActor_801A81F4* self) {
                 if (frame < 0) {
                     frame = 2;
                 }
-                self->mPos.x = self->mPosHistory[i].x;
-                self->mPos.y = self->mPosHistory[i].y;
-                self->mPos.z = self->mPosHistory[i].z;
+                self->mPos.x = pos.x;
+                self->mPos.y = pos.y;
+                self->mPos.z = pos.z;
                 fn_801F02BC(self, lbl_80468518, frame + 0x155, 1.0f, 1.0f, &params, 7, 0, 0);
             }
         }

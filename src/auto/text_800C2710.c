@@ -1679,6 +1679,7 @@ extern void* lbl_8049A96C[]; /* its base class's vtable */
 
 JUTNameTab* fn_8008E93C(JUTNameTab* self); /* JUTNameTab::JUTNameTab */
 /* J3DHermiteInterpolation of a key track */
+f32 fn_800C703C(const J3DAnmKeyTableBase* table, const s16* data, f32 frame);
 f32 fn_800C7270(const J3DAnmKeyTableBase* table, const f32* data, f32 frame);
 
 typedef f32 Mtx[3][4];

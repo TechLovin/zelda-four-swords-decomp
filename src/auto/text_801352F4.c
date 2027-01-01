@@ -182,6 +182,62 @@ static inline void startPause(UnkStruct_8053AAF8* self, u8 arg1) {
 }
 
 void fn_80021840(void);
+void fn_80139BE8(UnkObject* self);
+void fn_801352F4(UnkStruct_8053AAF8* self, s32 arg1) {
+    switch (arg1) {
+        case 7:
+            if (self->unk_0x04 != NULL) {
+                fn_80139BE8(self->unk_0x04);
+                deleteObject(self->unk_0x04);
+                self->unk_0x04 = NULL;
+            }
+            break;
+        case 12:
+            if (self->unk_0x1C != NULL) {
+                deleteObject(self->unk_0x1C);
+                self->unk_0x1C = NULL;
+            }
+            break;
+        case 1:
+            if (self->unk_0x20 != NULL) {
+                deleteObject(self->unk_0x20);
+                self->unk_0x20 = NULL;
+            }
+            break;
+        case 2:
+        case 5:
+            if (self->unk_0x28 != NULL) {
+                deleteObject(self->unk_0x28);
+                self->unk_0x28 = NULL;
+            }
+            break;
+        case 3:
+            if (self->unk_0x24 != NULL) {
+                deleteObject(self->unk_0x24);
+                self->unk_0x24 = NULL;
+            }
+            break;
+        case 4:
+            if (self->unk_0x2C != NULL) {
+                deleteObject(self->unk_0x2C);
+                self->unk_0x2C = NULL;
+            }
+            break;
+        case 6:
+            if (self->unk_0x30 != NULL) {
+                deleteObject(self->unk_0x30);
+                self->unk_0x30 = NULL;
+            }
+            break;
+        case 0:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+            break;
+    }
+}
+
 BOOL fn_80136320(UnkStruct_8053AAF8* self) {
     if (lbl_8053AAF8 != NULL &&
         (self->unk_0x4C == 0 || self->unk_0x4C == 1 || self->unk_0x4C == 2 || self->unk_0x4C == 3 ||
@@ -190,6 +246,21 @@ BOOL fn_80136320(UnkStruct_8053AAF8* self) {
         return TRUE;
     }
     return FALSE;
+}
+
+void fn_80136364(UnkStruct_8053AAF8* self) {
+    if (self->unk_0xFE == 1 && !fn_802DCD0C(fn_802D6A9C()) && lbl_8053AAF8->unk_0x4C != 11 &&
+        fn_80309C4C(lbl_8053AD30, 0x1000, -1) && !fn_8037AD34(lbl_8053AD70) && !fn_8037ACC4(lbl_8053AD70)) {
+        if (lbl_8053AAF8->unk_0x85 == 1) {
+            if (self->unk_0x54 == 7) {
+                changeStage(self, self->unk_0x74, self->unk_0x78, 0);
+            } else {
+                changeState(self, self->unk_0x54, 0);
+            }
+        } else if (!fn_802DEBF8() && fn_8037ADD8(lbl_8053AD70)) {
+            startPause(self, TRUE);
+        }
+    }
 }
 
 void fn_80136500(UnkStruct_8053AAF8* self) {

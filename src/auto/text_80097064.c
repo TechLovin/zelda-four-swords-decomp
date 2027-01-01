@@ -919,7 +919,7 @@ typedef union PPCWGPipe {
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
     GXWGFifo.f32 = z;
@@ -2246,17 +2246,16 @@ extern "C" void fn_800992D4(J2DPicture* self, const TBox2& box, const TBox2& tex
         f32 y0 = box.i.y;
         f32 x1 = box.f.x;
         f32 y1 = box.f.y;
-        f32 z = 0.0f;
-        GXPosition3f32((s16)x0, (s16)y0, z);
+        GXPosition3f32((s16)x0, (s16)y0, 0.0f);
         GXColor1u32(color[0]);
         GXTexCoord2f32(s0, t0);
-        GXPosition3f32((s16)x1, (s16)y0, z);
+        GXPosition3f32((s16)x1, (s16)y0, 0.0f);
         GXColor1u32(color[1]);
         GXTexCoord2f32(s1, t0);
-        GXPosition3f32((s16)x1, (s16)y1, z);
+        GXPosition3f32((s16)x1, (s16)y1, 0.0f);
         GXColor1u32(color[3]);
         GXTexCoord2f32(s1, t1);
-        GXPosition3f32((s16)x0, (s16)y1, z);
+        GXPosition3f32((s16)x0, (s16)y1, 0.0f);
         GXColor1u32(color[2]);
         GXTexCoord2f32(s0, t1);
         fn_8005ADB4(0, 9, 1, 3, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_S16 */

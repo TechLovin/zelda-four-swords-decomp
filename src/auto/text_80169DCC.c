@@ -106,14 +106,6 @@ void fn_8016890C(UnkActor* self, const Vec3f* pos, s32 layer, Box2f* box);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
-static inline f32 sinShort(s16 angle) {
-    return lbl_8052EBC0[(u16)angle >> 5].sin;
-}
-
-static inline f32 cosShort(s16 angle) {
-    return lbl_8052EBC0[(u16)angle >> 5].cos;
-}
-
 static inline f32 TSinCosTable_sinShort(const SinCosEntry* table, s16 angle) {
     return table[(u16)angle >> 5].sin;
 }

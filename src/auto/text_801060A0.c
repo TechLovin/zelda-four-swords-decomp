@@ -162,3 +162,32 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801060A0(UnkActor_801060A0* self) {
+    Mtx mtx;
+    UnkDrawParams params;
+    Mtx mtx2;
+    f32 scaleX;
+    f32 scaleZ;
+
+    fn_801F5778(self);
+    self->mDrawParams.unk_0x1D = -1;
+    fn_80046CFC(mtx, lbl_8053C274, lbl_8053C274, lbl_8053C274);
+    scaleX = self->mScaleX;
+    scaleZ = self->mScaleZ;
+    Mtx_setRotationScale(mtx, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX, lbl_8053C278, scaleZ);
+    self->mDrawParams.mMtx = &mtx;
+
+    params.unk_0x1D = 0;
+    fn_80046CFC(mtx2, lbl_8053C274, lbl_8053C274, lbl_8053C274);
+    scaleX = self->unk_0x280;
+    scaleZ = self->unk_0x284;
+    Mtx_setRotationScale(mtx2, lbl_8053C274, lbl_8053C274, lbl_8053C274, scaleX, lbl_8053C278, scaleZ);
+    params.mMtx = &mtx2;
+
+    const char* name = lbl_80539EC8;
+    if (self->mLayer < 8) {
+        void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &self->mDrawParams);
+    }
+}

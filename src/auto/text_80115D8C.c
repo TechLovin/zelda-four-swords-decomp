@@ -9,6 +9,11 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
 typedef struct SinCosEntry {
     /* 0x0 */ f32 sin;
     /* 0x4 */ f32 cos;
@@ -79,4 +84,47 @@ static inline void Vec3f_Sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_80115D8C(UnkActor* self, const Vec3f* __restrict pos, Vec3f* __restrict offset) {
+    Vec3f target;
+    f32 length;
+    f32 x;
+    f32 y;
+    f32 lengthSq;
+    f32 dy;
+    f32 dx;
+
+    Vec3f_Set(offset, lbl_8053C6D0, lbl_8053C6D0, lbl_8053C6D0);
+    if (pos->z <= lbl_8053C6E4) {
+        dx = pos->x - self->mPos.x;
+        dy = pos->y - self->mPos.y;
+        if (square(dx) + square(dy) <= lbl_8053C6FC) {
+            f32 sin = sinS(-0x600);
+            f32 cos = cosS(-0x600);
+
+            x = dx * cos - dy * sin;
+            y = dx * sin + dy * cos;
+            lengthSq = x * x + y * y;
+            if (lengthSq <= lbl_8053C6F4 * lbl_80539D44[0]) {
+                x = lbl_8053C6D0;
+                y = lbl_8053C700;
+            } else {
+                length = sqrtf(lengthSq);
+                fn_801CD950(&length, lbl_8053C704, lbl_8053C708);
+                if (!(lengthSq <= lbl_8053C6F4 * lbl_80539D44[0])) {
+                    f32 scale = x * x + y * y;
+
+                    scale = invSqrt(scale);
+                    x *= scale;
+                    y *= scale;
+                }
+                x *= length;
+                y *= length;
+            }
+            Vec3f_Set(&target, x + self->mPos.x, y + self->mPos.y, pos->z);
+            Vec3f_Sub(offset, &target, pos);
+            offset->z = lbl_8053C70C;
+        }
+    }
 }

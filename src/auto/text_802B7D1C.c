@@ -126,12 +126,9 @@ static inline void Vec2f_scale(Vec2f* self, f32 scale) {
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
-    f32 lengthSq = self->x * self->x + self->y * self->y;
-
-    if (lengthSq <= lbl_80540AB8 * lbl_80539D44[0]) {
-        return;
+    if (!(self->x * self->x + self->y * self->y <= lbl_80540AB8 * lbl_80539D44[0])) {
+        Vec2f_scale(self, invSqrt(self->x * self->x + self->y * self->y));
     }
-    Vec2f_scale(self, invSqrt(lengthSq));
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
@@ -153,8 +150,6 @@ static inline s32 UnkActor_getLayer(const UnkActor* self) {
 
 void fn_802B7D1C(UnkActor* self, s32 index, s32 state) {
     Vec3f playerPos;
-    Vec2f direction;
-    Vec3f* target;
     s32 damage;
     s32 damageType;
     s32 mask;
@@ -170,12 +165,7 @@ void fn_802B7D1C(UnkActor* self, s32 index, s32 state) {
     fn_801F0E34(self, 0x40040, 0);
 
     if (fn_8023DE58(self->mPlayer) == UnkActor_getLayer(self)) {
-        target = fn_8023E724(self->mPlayer);
-        Vec2f_set(&direction, target->x, target->y);
-        direction.x -= self->mPos.x;
-        direction.y -= self->mPos.y;
-        self->mDirection.x = direction.x;
-        self->mDirection.y = direction.y;
+        self->mDirection = *fn_8023E724(self->mPlayer) - self->mPos;
         Vec2f_normalize(&self->mDirection);
         self->mTargetVelocity.x = self->mDirection.x * self->mSpeed[index];
         self->mTargetVelocity.y = self->mDirection.y * self->mSpeed[index];

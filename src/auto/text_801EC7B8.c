@@ -88,7 +88,7 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     f32 pos = x - step;
 
     while (pos < goalX) {
-        time -= 0.6f;
+        time -= lbl_8053F6D0;
         pos -= step;
         if (time <= 0.0f) {
             break;

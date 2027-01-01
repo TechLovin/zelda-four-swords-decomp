@@ -124,13 +124,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void drawPlayerSprite(s32 layer, Vec3f* pos, s32 index) {
-    if (layer < 8) {
-        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80464B84);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053C7F8, lbl_8053C7F8, NULL);
-    }
-}
-
 void fn_8011C118(UnkActor_8011C118* self) {
     UnkDrawParams params;
     s32 index;

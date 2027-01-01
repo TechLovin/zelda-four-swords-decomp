@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma readonly_strings on
 
 typedef f32 Mtx[3][4];
 

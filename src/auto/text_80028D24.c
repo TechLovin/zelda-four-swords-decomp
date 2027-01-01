@@ -164,8 +164,6 @@ extern u32 lbl_8053A310;          // updateDSP's old_time
 extern s8 lbl_8053A314;           // guard of old_time
 extern volatile s32 lbl_8053A318; // DSP mails left in this frame
 extern JASLfo lbl_8052E318;       // JASLfo::sFreeRunLfo
-extern const char lbl_8045CAE0[]; // "SFR-UPDATE"
-extern const char lbl_8045CAEC[]; // "kill DSP channel"
 
 u32 OSGetTick(void);
 void fn_800280E8(void);

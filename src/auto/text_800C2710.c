@@ -1842,6 +1842,7 @@ struct J3DTexGenBlock {
 struct J3DMaterialVirtual {
     /* 0x08 */ virtual void calc(const Mtx mtx);
     /* 0x0C */ virtual void calcDiffTexMtx(const Mtx mtx);
+    /* 0x10 */ virtual void makeDisplayList();
 };
 
 /* J3DMaterialAnm, for its virtual functions */

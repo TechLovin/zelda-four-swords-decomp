@@ -3317,9 +3317,10 @@ f64 fn_80070314(f64 x) {
     return fn_8006E100(x);
 }
 
-void fn_8006E338(void);
-void fn_80070334(void) {
-    fn_8006E338();
+f64 fn_8006E338(f64 y, f64 x); /* __ieee754_atan2 */
+/* atan2 */
+f64 fn_80070334(f64 y, f64 x) {
+    return fn_8006E338(y, x);
 }
 
 f64 fn_80070354(f64 x) {

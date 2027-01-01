@@ -117,3 +117,7 @@ extern "C" void fn_80443B0C(void* self, char* buffer, s32 index, s32 value) {
     }
     buffer[length] = text[pos];
 }
+
+#pragma use_lmw_stmw reset
+#pragma exceptions reset
+#pragma cplusplus reset

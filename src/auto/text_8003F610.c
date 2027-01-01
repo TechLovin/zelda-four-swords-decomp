@@ -2097,7 +2097,7 @@ extern TRKRestoreFlags gTRKRestoreFlags;
 typedef struct TRKStepStatus {
     /* 0x00 */ BOOL active;
     /* 0x04 */ s32 type;
-    /* 0x08 */ s32 count;
+    /* 0x08 */ u32 count;
     /* 0x0C */ u32 rangeStart;
     /* 0x10 */ u32 rangeEnd;
 } TRKStepStatus; // size 0x14

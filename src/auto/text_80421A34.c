@@ -77,3 +77,6 @@ extern const f32 lbl_80543A48; /* 0.6f */
 extern const f32 lbl_80543A4C; /* 1.0f */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset

@@ -206,21 +206,21 @@ extern const f32 lbl_80542B5C;    /* -1.0f */
 void fn_801F06F0(UnkActor_80362680* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_80542B0C;
-    mtx[1][3] = lbl_80542B0C;
-    mtx[2][3] = lbl_80542B0C;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_80542B0C;
-    mtx[0][2] = lbl_80542B0C;
-    mtx[1][0] = lbl_80542B0C;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_80542B0C;
-    mtx[2][0] = lbl_80542B0C;
-    mtx[2][1] = lbl_80542B0C;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -282,10 +282,10 @@ void fn_80362680(UnkActor_80362680* self) {
         params.mMtx = &mtx;
     }
     if (self->mFileIndex == 0) {
-        fn_801F06F0(self, lbl_80474BD4, self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_gc_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
     } else if (self->mFileIndex == 1) {
-        fn_801F06F0(self, lbl_80474BD4 + 0x14, self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_both_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
     } else if (self->mFileIndex == 2) {
-        fn_801F06F0(self, lbl_80474BFC, self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_both2_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
     }
 }

@@ -171,9 +171,9 @@ typedef struct J3DMaterialFactory {
     /* 0x6C */ u8* mpZCompLoc;
     /* 0x70 */ u8* mpDither;
     /* 0x74 */ struct J3DNBTScaleInfo* mpNBTScaleInfo;
-    /* 0x78 */ void* mpDisplayListInit;
-    /* 0x7C */ void* mpPatchingInfo;
-    /* 0x80 */ void* mpCurrentMtxInfo;
+    /* 0x78 */ struct J3DDisplayListInit* mpDisplayListInit;
+    /* 0x7C */ struct J3DPatchingInfo* mpPatchingInfo;
+    /* 0x80 */ struct J3DCurrentMtxInfo* mpCurrentMtxInfo;
     /* 0x84 */ u8* mpMaterialMode;
 } J3DMaterialFactory; /* size = 0x88 */
 #pragma cplusplus reset

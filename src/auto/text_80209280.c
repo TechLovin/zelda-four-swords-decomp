@@ -159,11 +159,8 @@ static inline void UnkActor_initPath(UnkActor_80209280* self) {
 
 static inline void UnkPath_getStart(const UnkPath_80209280* self, Vec2f* pos) {
     if (pos != NULL) {
-        f32 x = self->mStart.x;
-        f32 y = self->mStart.y;
-
-        pos->x = x;
-        pos->y = y;
+        pos->x = self->mStart.x;
+        pos->y = self->mStart.y;
     }
 }
 

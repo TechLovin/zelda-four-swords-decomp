@@ -52,7 +52,7 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-static inline s16 atan2Angle(f32 y, f32 x) {
+static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053EF84;
 }
@@ -107,7 +107,6 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             dy = dir.x * sinShort(0x2000) + dir.y * cosShort(0x2000);
         }
     } else if (distanceSq <= radius * radius) {
-        s16 right;
         s16 left;
         s16 awayAngle;
         s16 angle;
@@ -120,23 +119,25 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             f32 rightDistance;
 
             left = angle + 0x4000;
-            right = angle - 0x4000;
-            rightDistance = fabsf((s16)(awayAngle - right));
+            angle -= 0x4000;
+            rightDistance = fabsf((s16)(awayAngle - angle));
             leftDistance = fabsf((s16)(awayAngle - left));
             if (lbl_8053EF88 * leftDistance < lbl_8053EF88 * rightDistance) {
                 dx = sinShort(left);
                 dy = cosShort(left);
             } else {
-                dx = sinShort(right);
-                dy = cosShort(right);
+                dx = sinShort(angle);
+                dy = cosShort(angle);
             }
         }
     }
 
     if (pushed) {
-        f32 scale = dx * dx + dy * dy;
+        f32 lengthSq = dx * dx + dy * dy;
 
-        if (!(scale <= lbl_8053EF78 * lbl_80539D44[0])) {
+        if (!(lengthSq <= lbl_8053EF78 * lbl_80539D44[0])) {
+            f32 scale = dx * dx + dy * dy;
+
             scale = invSqrt(scale);
             dx *= scale;
             dy *= scale;

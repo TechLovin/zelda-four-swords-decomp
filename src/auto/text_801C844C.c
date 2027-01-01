@@ -125,6 +125,21 @@ static inline u8 UnkActor_getNearestEntry(UnkActor* self) {
     return fn_800FE2E4(fn_80214244(&self->route), &pos, self->mLayer);
 }
 
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+/* Position of entry idx. */
+static inline void UnkRoute_getPosition(UnkRoute* self, Vec3f* dst, u8 idx) {
+    Vec3f pos(fn_800FE294(fn_80214244(self), idx));
+
+    Vec3f_copy(dst, &pos);
+}
+
 /* Indices of the entries before and after the current one. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* next) {
     u8 index = RingIndex_getIndex(fn_80214244(self));

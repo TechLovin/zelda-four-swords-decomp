@@ -93,41 +93,6 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
-static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
-    u8 i;
-
-    self->unk_0x10 = -1;
-    self->unk_0x14 = -1;
-    for (i = 0; i < 16; i++) {
-        self->mEntries[i] = i;
-    }
-}
-
-static inline void UnkDrawParams_init(UnkDrawParams* self) {
-    UnkPaletteMap_init(&self->mPaletteMap);
-    self->mPaletteMap.unk_0x10 = -1;
-    self->mPaletteMap.unk_0x14 = 0;
-    self->mMtx = NULL;
-    self->unk_0x1C = 0;
-    self->unk_0x1D = 0;
-    self->unk_0x1E = 0;
-    self->unk_0x1F = 1;
-    self->unk_0x20 = 1;
-    self->unk_0x21 = 0;
-    self->unk_0x22 = 0;
-    self->unk_0x23 = 0;
-    self->unk_0x24 = 0;
-    self->unk_0x25 = 0;
-    self->unk_0x26 = 1;
-    self->unk_0x28 = 3;
-    self->unk_0x2C = 1;
-    self->unk_0x2D = 0;
-    self->unk_0x2E = 0;
-    self->unk_0x30 = -1;
-    self->unk_0x34 = 0;
-    self->unk_0x38 = 2;
-}
-
 /* only the first 8 layers are drawn */
 static inline void drawTexture(s32 layer, const Vec3f* pos, void* timg, UnkDrawParams* params) {
     if (layer < 8) {

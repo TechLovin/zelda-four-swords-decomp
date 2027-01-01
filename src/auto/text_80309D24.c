@@ -111,6 +111,51 @@ f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
     return getAxisX(self, port);
 }
 
+void fn_8030A078(UnkStruct_8030ABFC* self) {
+    s32 port;
+    s32 i;
+
+    for (port = 0; port < 4; port++) {
+        self->unk_0x24[port] = self->unk_0x4[port] & (self->unk_0x4[port] ^ self->unk_0x14[port]);
+        self->unk_0xA4[port] = self->unk_0x14[port] & (self->unk_0x4[port] ^ self->unk_0x14[port]);
+        self->unk_0x34[port] = 0;
+        for (i = 0; i < 4; i++) {
+            if (self->unk_0x4[port] & (1 << i)) {
+                if (self->unk_0x24[port] & (1 << i)) {
+                    self->unk_0x34[port] |= 1 << i;
+                    self->unk_0x44[i][port] = 20;
+                } else {
+                    self->unk_0x44[i][port]--;
+                    if (self->unk_0x44[i][port] <= 0) {
+                        self->unk_0x34[port] |= 1 << i;
+                        self->unk_0x44[i][port] = 10;
+                    }
+                }
+            } else {
+                self->unk_0x44[i][port] = 0;
+            }
+        }
+    }
+}
+
+/* a held direction repeats after 20 frames, then every 10 */
+static inline void updateRepeat(UnkStruct_8030ABFC* self, s32 port, s32 direction, u32 mask) {
+    if (self->unk_0x4[port] & mask) {
+        if (self->unk_0x24[port] & mask) {
+            self->unk_0x34[port] |= mask;
+            self->unk_0x44[direction][port] = 20;
+        } else {
+            self->unk_0x44[direction][port]--;
+            if (self->unk_0x44[direction][port] <= 0) {
+                self->unk_0x34[port] |= mask;
+                self->unk_0x44[direction][port] = 10;
+            }
+        }
+    } else {
+        self->unk_0x44[direction][port] = 0;
+    }
+}
+
 u8 fn_8030A258(UnkStruct_8030ABFC* self, s32 port) {
     if (port == PORT_NONE) {
         return FALSE;

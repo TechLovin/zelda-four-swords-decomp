@@ -119,8 +119,8 @@ static inline bool isFirstLineToRight(UnkStruct_80209640* self) {
     return self->unk_0x0C == 0 ? true : false;
 }
 
-static inline u8 isSecondLineToRight(UnkStruct_80209640* self) {
-    return self->unk_0x0C != 0;
+static inline bool isSecondLineToRight(UnkStruct_80209640* self) {
+    return self->unk_0x0C != 0 ? true : false;
 }
 
 static inline u8 isSecondLineToRightSet(UnkStruct_80209640* self) {

@@ -28,15 +28,23 @@ typedef struct UnkEffect {
     /* 0xF4 */ u32 mStatus;
 } UnkEffect;
 
-typedef struct Actor Actor;
+#pragma cplusplus on
 
-typedef struct ActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*unk_0x34)(Actor* self);
-} ActorVtable;
+class Actor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual u8 unkVirtual_0x34();
 
-struct Actor {
-    /* 0x000 */ ActorVtable* vtable;
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;
@@ -50,38 +58,39 @@ struct Actor {
     /* 0x25C */ UnkAnim mAnim;
 };
 
-typedef struct UnkStruct_801186B0 {
+struct UnkStruct_801186B0 {
     /* 0x0 */ u8 unk_0x0;
     /* 0x1 */ u8 unk_0x1;
     /* 0x2 */ u8 unk_0x2;
     /* 0x4 */ s32 unk_0x4;
     /* 0x8 */ s32 unk_0x8;
-} UnkStruct_801186B0;
+};
 
-typedef struct UnkStruct_80119E5C UnkStruct_80119E5C;
+struct UnkStruct_80119E5C;
 
-typedef struct UnkStruct_801902C0 {
+struct UnkStruct_801902C0 {
     /* 0x000 */ u8 unk_0x000[0x7A8];
     /* 0x7A8 */ u8 unk_0x7A8;
-} UnkStruct_801902C0;
+};
 
-typedef struct UnkStruct_8053AAF8 {
+struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x82];
     /* 0x82 */ u8 unk_0x82; // one bit per player
-} UnkStruct_8053AAF8;
+};
 
-typedef struct UnkStruct_8053AB10_30 {
+struct UnkStruct_8053AB10_30 {
     /* 0x000 */ u8 unk_0x000[0x284];
     /* 0x284 */ u8 unk_0x284;
     /* 0x285 */ u8 unk_0x285[0x28C - 0x285];
     /* 0x28C */ f32 unk_0x28C;
-} UnkStruct_8053AB10_30;
+};
 
-typedef struct UnkStruct_8053AB10 {
+struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x30];
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
-} UnkStruct_8053AB10;
+};
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053C7B8;
@@ -99,11 +108,15 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 UnkStruct_801902C0* fn_801902C0(void);
 void fn_801D1C18(UnkAnim* anim);
 s32 fn_8023AF14(const Box2f* box, s32 layer, f32 arg2, u8 arg3); /* index of the player in the box, or -1 */
+}
 
-static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
+static inline void Box2f_moveX(Box2f* box, f32 x) {
     box->minX += x;
-    box->minY += y;
     box->maxX += x;
+}
+
+static inline void Box2f_moveY(Box2f* box, f32 y) {
+    box->minY += y;
     box->maxY += y;
 }
 
@@ -112,7 +125,8 @@ static inline void Actor_getBox(const Actor* self, Box2f* box) {
     box->minY = self->unk_0x060.minY;
     box->maxX = self->unk_0x060.maxX;
     box->maxY = self->unk_0x060.maxY;
-    Box2f_move(box, self->mPos.x, self->mPos.y);
+    Box2f_moveX(box, self->mPos.x);
+    Box2f_moveY(box, self->mPos.y);
 }
 
 static inline void UnkStruct_801902C0_setUnk7A8(UnkStruct_801902C0* self, u8 value) {
@@ -128,7 +142,7 @@ static inline u8 isPlayerBitSet(s32 index) {
     if (index < 0) {
         return FALSE;
     }
-    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
+    return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) ? TRUE : FALSE;
 }
 
 static inline BOOL setUnk28C(f32 value) {
@@ -142,15 +156,17 @@ static inline BOOL setUnk28C(f32 value) {
     return result;
 }
 
-void fn_8011AD50(Actor* self) {
+extern "C" void fn_8011AD50(Actor* self) {
     fn_8010DF78(self);
     UnkStruct_801902C0_setUnk7A8(fn_801902C0(), 1);
 
     switch (self->mState) {
+        case 0:
+            break;
         case 1:
             break;
         case 2:
-            if (self->vtable->unk_0x34(self)) {
+            if (self->unkVirtual_0x34()) {
                 if (self->unk_0x254 == NULL) {
                     self->unk_0x254 = fn_8013CC50(self->mLayer, &self->mPos, 0x111, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
                 }

@@ -5292,116 +5292,116 @@ u8* fn_800CBEF0(u8* base, u32 offset) {
     return base + offset;
 }
 
-u8* fn_800CBF08(u8* base, u32 offset) {
+struct J3DNBTScaleInfo* fn_800CBF08(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DNBTScaleInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBF20(u8* base, u32 offset) {
+struct J3DZModeInfo* fn_800CBF20(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DZModeInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBF38(u8* base, u32 offset) {
+struct J3DBlendInfo* fn_800CBF38(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DBlendInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBF50(u8* base, u32 offset) {
+struct J3DAlphaCompInfo* fn_800CBF50(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DAlphaCompInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBF68(u8* base, u32 offset) {
+struct J3DFog* fn_800CBF68(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DFog*)((u8*)base + offset);
 }
 
-u8* fn_800CBF80(u8* base, u32 offset) {
+struct J3DTevSwapModeTableInfo* fn_800CBF80(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DTevSwapModeTableInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBF98(u8* base, u32 offset) {
+void* fn_800CBF98(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (u8*)base + offset;
 }
 
-u8* fn_800CBFB0(u8* base, u32 offset) {
+struct J3DTevStageInfo* fn_800CBFB0(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DTevStageInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBFC8(u8* base, u32 offset) {
+struct J3DTevOrderInfo* fn_800CBFC8(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DTevOrderInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBFE0(u8* base, u32 offset) {
+struct J3DTexMtxInfo* fn_800CBFE0(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DTexMtxInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CBFF8(u8* base, u32 offset) {
+void* fn_800CBFF8(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (u8*)base + offset;
 }
 
-u8* fn_800CC010(u8* base, u32 offset) {
+struct J3DTexCoordInfo* fn_800CC010(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DTexCoordInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CC028(u8* base, u32 offset) {
+void* fn_800CC028(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (u8*)base + offset;
 }
 
-u8* fn_800CC040(u8* base, u32 offset) {
+struct J3DColorChanInfo* fn_800CC040(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DColorChanInfo*)((u8*)base + offset);
 }
 
-u8* fn_800CC058(u8* base, u32 offset) {
+struct J3DIndInitData* fn_800CC058(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (struct J3DIndInitData*)((u8*)base + offset);
 }
 
-u8* fn_800CC070(u8* base, u32 offset) {
+J3DMaterialInitData* fn_800CC070(const void* base, u32 offset) {
     if (offset == 0) {
         return NULL;
     }
-    return base + offset;
+    return (J3DMaterialInitData*)((u8*)base + offset);
 }
 
 s32 fn_800CC088(void) {

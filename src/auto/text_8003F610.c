@@ -586,6 +586,23 @@ extern char* FstStringStart_8053A4F0;
 extern u32 MaxEntryNum_8053A4F4;
 extern u32 lbl_8053A4F8; // currentDirectory
 
+extern u32 __DVDLongFileNameFlag;
+extern int fn_8006A36C(int c); // tolower
+
+static inline BOOL isSame(const char* path, const char* string) {
+    while (*string != '\0') {
+        if (fn_8006A36C(*path++) != fn_8006A36C(*string++)) {
+            return FALSE;
+        }
+    }
+
+    if ((*path == '/') || (*path == '\0')) {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 extern s32 fn_8004810C(const char* path);          // DVDConvertPathToEntrynum
 extern BOOL fn_800486C0(char* path, u32 maxlen);   // DVDGetCurrentDir
 extern s32 fn_8004ADC0(DVDCommandBlock* block);    // DVDCancel
@@ -5756,6 +5773,7 @@ void __DVDInitWA(void) {
 
 #pragma use_lmw_stmw on
 void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
+    DVDLowBss* bss = DVDLOW_BSS;
     u32 cause = 0;
     u32 reg;
     u32 intr;
@@ -5766,7 +5784,7 @@ void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
     if (lbl_8053A4E0) {
         lbl_8053A4D0 = __OSGetSystemTime();
         lbl_80539C30 = FALSE;
-        lbl_804B58C8 = lbl_804B58D4;
+        bss->Prev = bss->Curr;
         if (StopAtNextInt_8053A4A0 == TRUE) {
             cause |= 8;
         }
@@ -5791,7 +5809,7 @@ void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
 
     if (cause != 0) {
         ResetOccurred_8053A4B8 = FALSE;
-        fn_8004061C(&AlarmForTimeout_804B5878);
+        fn_8004061C(&bss->AlarmForTimeout);
     }
 
     __DIRegs[0] = intr | mask;
@@ -5829,7 +5847,7 @@ void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
             return;
         }
     } else {
-        CommandList_804B5810[0].cmd = -1;
+        bss->CommandList[0].cmd = -1;
         NextCommandNumber_8053A4E4 = 0;
     }
 
@@ -7676,10 +7694,10 @@ void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfb
     VIBss* vi = &lbl_804B5A08;
     u32 shifted;
 
-    calcFbbs(hv->bufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, hv->FBMode, hv->AdjustedDispPosY, tfbb, bfbb);
+    calcFbbs(hv->bufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, (VIXFBMode)hv->FBMode, hv->AdjustedDispPosY, tfbb, bfbb);
 
     if (hv->threeD) {
-        calcFbbs(hv->rbufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, hv->FBMode, hv->AdjustedDispPosY, rtfbb, rbfbb);
+        calcFbbs(hv->rbufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, (VIXFBMode)hv->FBMode, hv->AdjustedDispPosY, rtfbb, rbfbb);
     }
 
     if (*tfbb < 0x01000000 && *bfbb < 0x01000000 && *rtfbb < 0x01000000 && *rbfbb < 0x01000000) {

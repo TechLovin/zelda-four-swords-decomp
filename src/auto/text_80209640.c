@@ -77,8 +77,7 @@ static inline bool moveStraight(UnkStruct_80209640* self, u8 toRight) {
 /* Moves along a half circle, returns true at its end */
 static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
     bool done = false;
-    f32 offsetX;
-    f32 offsetY;
+    Vec2f offset;
 
     self->mAngle += self->mAngleSpeed;
     if (aroundRight) {
@@ -101,18 +100,21 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
         }
     }
 
-    offsetX = lbl_8053F938 * sinShort(self->mAngle);
-    offsetY = lbl_8053F938 * cosShort(self->mAngle);
+    offset.x = sinShort(self->mAngle);
+    offset.y = cosShort(self->mAngle);
+    offset.scale(lbl_8053F938);
     if (aroundRight) {
-        self->mPos.x = self->mRight.x;
-        self->mPos.y = self->mRight.y;
+        self->mPos.set(self->mRight);
     } else {
-        self->mPos.x = self->mLeft.x;
-        self->mPos.y = self->mLeft.y;
+        self->mPos.set(self->mLeft);
     }
-    self->mPos.x += offsetX;
-    self->mPos.y += offsetY;
+    self->mPos.add(offset);
     return done;
+}
+
+static inline bool isFirstLineToRight(UnkStruct_80209640* self) {
+    bool toRight = self->unk_0x0C == 0;
+    return toRight != false;
 }
 #pragma cplusplus reset
 

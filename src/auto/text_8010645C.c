@@ -85,6 +85,31 @@ static inline BOOL isPlayerLayer(s32 layer, s32 player) {
     return playerLayer == layer;
 }
 
+static inline u8 isPlayerInRect(s32 layer, s32 player, const Vec3f* center, const UnkRect* rect) {
+    Vec3f pos;
+    f32 x;
+    f32 y;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+
+    if (!isPlayerLayer(layer, player)) {
+        return FALSE;
+    }
+    Vec3f_copy(&pos, fn_8023E724(player));
+    x = lbl_8053C270 + center->x;
+    y = lbl_8053C270 + center->y;
+    left = rect->left + x;
+    top = rect->top + y;
+    right = rect->right + x;
+    bottom = rect->bottom + y;
+    if (isInside(&pos, left, top, right, bottom)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     Vec3f pos;
     f32 x;
@@ -144,36 +169,15 @@ static inline void moveUp(UnkActor_8010645C* self) {
 }
 
 void fn_8010645C(UnkActor_8010645C* self) {
-    Vec3f offset;
-    s32 i;
-
     fn_801F5930(self);
     switch (self->mState) {
         case 3:
             break;
         case 0:
-            for (i = 0; i < 4; i++) {
-                if (!isPlayerOn(self, i)) {
-                    return;
-                }
-            }
-            self->mState = 1;
-            Vec3f_copy(&self->unk_0x274, &self->mPos);
+            waitForPlayers(self);
             break;
         case 1:
-            self->mTimer++;
-            Vec3f_set(&offset, lbl_8053C274, lbl_8053C27C, lbl_8053C274);
-            Vec3f_add(&self->mPos, &offset);
-            self->unk_0x280 *= lbl_8053C280;
-            self->unk_0x284 *= lbl_8053C280;
-            for (i = 0; i < 4; i++) {
-                fn_8022DF48(i);
-                fn_8023DF68(i, &offset);
-            }
-            if (self->mTimer >= 120) {
-                self->mState = 2;
-                self->mTimer = 0;
-            }
+            moveUp(self);
             break;
         case 2:
             fn_802D9FF4(fn_802D6A9C(), self->unk_0x29C, self->unk_0x2A0);

@@ -872,12 +872,17 @@ u16 fn_80038128(JASTrack* track, u32 index) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800394DC(TChannelMgr* mgr, u8 value);
-extern "C" void fn_8003814C(JASTrack* track, u8 value) {
+/* applies value to the channels of one track */
+static inline void JASTrack_setChannelValue(JASTrack* track, u8 value) {
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
         if (track->mChannelMgrs[i] != NULL) {
             fn_800394DC(track->mChannelMgrs[i], value);
         }
     }
+}
+
+extern "C" void fn_8003814C(JASTrack* track, u8 value) {
+    JASTrack_setChannelValue(track, value);
     for (int i = 0; i < 16; i++) {
         if (track->mChildren[i] != NULL) {
             fn_8003814C(track->mChildren[i], value);

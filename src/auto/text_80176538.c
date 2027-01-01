@@ -99,3 +99,91 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053DB54;
 }
+
+void fn_80176538(UnkActor_80176538* self) {
+    s32 layer;
+
+    self->unk_0x060 = lbl_8053DB98;
+    self->unk_0x064 = lbl_8053DB98;
+    self->unk_0x068 = lbl_8053DB9C;
+    self->unk_0x06C = lbl_8053DB9C;
+    self->unk_0x070 = lbl_8053DBA0;
+    self->unk_0x074 = lbl_8053DBA0;
+    self->unk_0x078 = lbl_8053DB90;
+    self->unk_0x07C = lbl_8053DB90;
+    self->unk_0x080 = lbl_8053DB98;
+    self->unk_0x084 = lbl_8053DB58;
+    self->unk_0x088 = lbl_8053DB9C;
+    self->unk_0x08C = lbl_8053DB9C;
+    self->unk_0x264 = (self->mParams >> 4) & 1;
+    if (self->unk_0x264 != 0) {
+        self->unk_0x060 = lbl_8053DBA4;
+        self->unk_0x064 = lbl_8053DBA4;
+        self->unk_0x068 = lbl_8053DBA8;
+        self->unk_0x06C = lbl_8053DBA8;
+    }
+    self->mParams &= 0xF;
+    self->unk_0x094 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x278.x = lbl_8053DB54;
+    self->unk_0x278.y = lbl_8053DB54;
+    self->unk_0x278.z = lbl_8053DB54;
+    self->unk_0x0B0 = 0x42205;
+    self->unk_0x098 = lbl_8053DBAC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    layer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0) {
+        self->unk_0x098 &= 1;
+    }
+    self->unk_0x250 = self->unk_0x098;
+    self->unk_0x26C.x = lbl_8053DB58;
+    self->unk_0x26C.y = lbl_8053DB58;
+    self->unk_0x26C.z = lbl_8053DB58;
+    self->mVelocity.x = lbl_8053DB58;
+    self->mVelocity.y = lbl_8053DB58;
+    self->mVelocity.z = lbl_8053DB58;
+    self->unk_0x260 = self->unk_0x108;
+    self->unk_0x25C = self->unk_0x260;
+    switch (self->mParams) {
+    case 3:
+        self->unk_0x240 = 30;
+        self->unk_0x0B0 = 0;
+        self->mParams = 0;
+        break;
+    case 5: {
+        UnkActor_80176538* actors[1024];
+        s32 count;
+        s32 i;
+
+        self->unk_0x260 = 4;
+        self->unk_0x25C = 4;
+        self->unk_0x190 = 0;
+        self->unk_0x108 = 1000;
+        count = fn_801F7818(fn_801F856C(), 'WIZR', self->mLayer, actors, -1);
+        for (i = 0; i < count; i++) {
+            if (actors[i] != NULL) {
+                UnkActor_80176538* actor = actors[i];
+
+                if (actor != NULL && actor->mParams == 1) {
+                    self->unk_0x230 = 0;
+                    return;
+                }
+            }
+        }
+        self->unk_0x230 = 7;
+        break;
+    }
+    case 4:
+        self->unk_0x0B0 = 0;
+        break;
+    }
+    self->unk_0x230 = 0;
+}

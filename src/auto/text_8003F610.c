@@ -4021,6 +4021,33 @@ s64 __OSGetSystemTime(void) {
     return result;
 }
 
+typedef struct OSCalendarTime {
+    /* 0x00 */ s32 sec;
+    /* 0x04 */ s32 min;
+    /* 0x08 */ s32 hour;
+    /* 0x0C */ s32 mday;
+    /* 0x10 */ s32 mon;
+    /* 0x14 */ s32 year;
+    /* 0x18 */ s32 wday;
+    /* 0x1C */ s32 yday;
+    /* 0x20 */ s32 msec;
+    /* 0x24 */ s32 usec;
+} OSCalendarTime;
+
+extern s32 lbl_80495FE8[12]; // YearDays
+extern s32 lbl_80496018[12]; // LeapYearDays
+
+static inline BOOL IsLeapYear(s32 year) {
+    return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+}
+
+static inline s32 GetLeapDays(s32 year) {
+    if (year < 1) {
+        return 0;
+    }
+    return (year + 3) / 4 - (year - 1) / 100 + (year - 1) / 400;
+}
+
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
     void (**constructor)(void);

@@ -87,12 +87,6 @@ void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archi
 void fn_801E5FC8(UnkActor* self);
 }
 
-static inline void UnkColor_addRGB(UnkColor* self, s32 r, s32 g, s32 b) {
-    self->rgba.r += r;
-    self->rgba.g += g;
-    self->rgba.b += b;
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;

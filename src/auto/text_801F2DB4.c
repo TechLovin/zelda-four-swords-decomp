@@ -62,15 +62,15 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
 
 /* 'NULL' stands for any type in type, for none in excludedType, and ends excludedTypes */
 static inline u8 UnkActor_matchesType(UnkActor* actor, u32 type, u32 excludedType, const u32* excludedTypes) {
+    const u32* excluded;
     u8 matches = FALSE;
+    u32 listType;
 
     if ((type == 'NULL' || type == actor->mType) && (excludedType == 'NULL' || excludedType != actor->mType)) {
         matches = TRUE;
         if (excludedTypes != NULL) {
-            s32 i;
-
-            for (i = 0; excludedTypes[i] != 'NULL'; i++) {
-                if (excludedTypes[i] == actor->mType) {
+            for (excluded = excludedTypes; (listType = *excluded) != 'NULL'; excluded++) {
+                if (listType == actor->mType) {
                     matches = FALSE;
                     break;
                 }

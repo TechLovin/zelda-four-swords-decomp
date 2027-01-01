@@ -1647,10 +1647,28 @@ typedef struct J3DShape {
     /* 0x00 */ void* vtable;
     /* 0x04 */ struct J3DMaterial* mMaterial;
     /* 0x08 */ u16 mIndex;
+    /* 0x0A */ u16 mMtxGroupNum;
     /* 0x0C */ u32 mFlags; /* 1: hidden */
+    /* 0x10 */ f32 mRadius;
+    /* 0x14 */ Vec mMin;
+    /* 0x20 */ Vec mMax;
+    /* 0x2C */ u8* mVcdVatCmd;
+    /* 0x30 */ void* mVtxDesc;
+    /* 0x34 */ u8 mHasNBT;
+    /* 0x38 */ J3DShapeMtx** mShapeMtx;
+    /* 0x3C */ struct J3DShapeDraw** mShapeDraw;
+    /* 0x40 */ u32 mCurrentMtx[2];
+    /* 0x48 */ u8 mHasPNMTXIdx;
+    /* 0x4C */ struct J3DVertexData* mVertexData;
+    /* 0x50 */ struct J3DDrawMtxData* mDrawMtxData;
+    /* 0x54 */ u8* mScaleFlagArray;
+    /* 0x58 */ void** mDrawMtx;
+    /* 0x5C */ void** mNrmMtx;
+    /* 0x60 */ u32* mCurrentViewNo;
+    /* 0x64 */ u32 mBumpMtxOffset;
 
     u32 checkFlag(u32 flag) const { return mFlags & flag; }
-} J3DShape; /* the rest isn't known here */
+} J3DShape; /* size = 0x68 */
 #pragma cplusplus reset
 
 typedef struct J3DShapeInitData {

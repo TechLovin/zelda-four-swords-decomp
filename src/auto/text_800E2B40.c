@@ -1434,6 +1434,49 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
     return 0;
 }
 
+/* J3DMtxBuffer::calcWeightEnvelopeMtx (name inferred from J3D) */
+#pragma push
+#pragma use_lmw_stmw off
+extern "C" void fn_800E3F1C(J3DMtxBuffer* self) {
+    s32 wEvlpMtxNum = self->mJointTree->mWEvlpMtxNum;
+    const u16* index = self->mJointTree->mWEvlpMixMtxIndex;
+    const f32* weight = self->mJointTree->mWEvlpMixWeight;
+
+    for (s32 i = 0; i < wEvlpMtxNum; i++) {
+        f32(*weightMtx)[4] = self->mpWeightEvlpMtx[i];
+        u8* scaleFlag = &self->mpEvlpScaleFlagArr[i];
+        s32 mixNum = J3DJointTree_getWEvlpMixMtxNum(self->mJointTree, i);
+        s32 j = 0;
+
+        for (s32 row = 0; row < 3; row++) {
+            for (s32 col = 0; col < 4; col++) {
+                weightMtx[row][col] = 0.0f;
+            }
+        }
+        *scaleFlag = 1;
+        do {
+            u16 idx = *index++;
+            f32 mixWeight = *weight++;
+            const f32(*invMtx)[4] = self->mJointTree->mInvJointMtx[idx];
+            const f32(*anmMtx)[4] = self->mpAnmMtx[idx];
+
+            for (s32 row = 0; row < 3; row++) {
+                for (s32 col = 0; col < 4; col++) {
+                    f32 value = anmMtx[row][0] * invMtx[0][col] + anmMtx[row][1] * invMtx[1][col] +
+                                anmMtx[row][2] * invMtx[2][col];
+                    if (col == 3) {
+                        value += anmMtx[row][3];
+                    }
+                    weightMtx[row][col] += value * mixWeight;
+                }
+            }
+            *scaleFlag &= self->mpScaleFlagArr[idx];
+            j++;
+        } while (j < mixNum);
+    }
+}
+#pragma pop
+
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_800E43B4(J3DMtxBuffer* self) {

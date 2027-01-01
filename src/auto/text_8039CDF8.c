@@ -111,7 +111,9 @@ static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
 
 /* line of a symbol in its page */
 static inline s32 getNextSymbolLine(UnkStruct_8039D0DC* self) {
-    return self->unk_0x038.unk_0x1F1[self->unk_0x2D5] - 1 - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+    s32 line = self->unk_0x038.unk_0x1F1[self->unk_0x2D5];
+    s32 pageLine = self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+    return line - pageLine - 1;
 }
 
 /* first line of a page */

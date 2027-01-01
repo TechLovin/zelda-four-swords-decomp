@@ -52,12 +52,10 @@ static inline f32 cosS(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline void Vec2f_Rotate(Vec2f* dst, const Vec2f* src, s16 angle) {
-    f32 cos = cosS(angle);
-    f32 sin = sinS(angle);
-
-    dst->x = src->x * cos - src->y * sin;
-    dst->y = src->x * sin + src->y * cos;
+static inline void Vec2f_rotate(Vec2f* vec, s16 angle) {
+    f32 x = vec->x;
+    vec->x = x * cosS(angle) - vec->y * sinS(angle);
+    vec->y = x * sinS(angle) + vec->y * cosS(angle);
 }
 
 static inline f32 invSqrt(f32 x) {

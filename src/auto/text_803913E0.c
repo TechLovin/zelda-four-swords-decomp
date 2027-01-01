@@ -81,3 +81,41 @@ static inline bool isRemapped(void) {
     return isRemapMode(lbl_8053AAF8);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803913E0(UnkStruct_803913E0* self) {
+    self->unk_0x08 = 0;
+    self->unk_0x25 = 0;
+    self->unk_0x26 = 0;
+    self->unk_0x41 = 0;
+    self->unk_0x40 = 1;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x42 = 0;
+    self->unk_0x43 = 0;
+
+    for (s32 i = 0; i < 4; i++) {
+        s32 id = self->unk_0x48->mIds[i];
+        if (id >= 0) {
+            if (isRemapped() == true) {
+                UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL && actor->mType == 'TKRA') {
+                    fn_802EB27C(actor);
+                }
+            }
+            self->unk_0x48->mIds[i] = -1;
+        }
+
+        id = self->unk_0x4C->mIds[i];
+        if (id >= 0) {
+            if (isRemapped() == true) {
+                UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL && actor->mType == 'TKRA') {
+                    fn_802EB27C(actor);
+                }
+            }
+            self->unk_0x4C->mIds[i] = -1;
+        }
+    }
+}
+#pragma cplusplus reset

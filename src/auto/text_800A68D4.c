@@ -8052,6 +8052,7 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
 
 #pragma cplusplus reset
 
+#ifndef J2D_DECLS_AT_TOP
 #define GX_LOAD_INDX_A 0x20
 #define GX_LOAD_INDX_B 0x28
 
@@ -8100,6 +8101,7 @@ void fn_800C1D74(void);    /* makeTevSwapTable */
 typedef struct GXTexObj {
     u32 dummy[8];
 } GXTexObj; // size 0x20
+#endif
 
 void fn_8005B93C(u8 numTexGens);              /* GXSetNumTexGens */
 void fn_8005C46C(GXCullMode mode);            /* GXSetCullMode */

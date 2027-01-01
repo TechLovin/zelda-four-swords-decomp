@@ -118,7 +118,7 @@ static inline f32 getLength(f32 x, f32 y) {
 extern "C" void fn_8032F148(void* self, s32 id, u16* outAngle, s32* outDirection, f32* outDistance, s32* outPlayer, s32 player) {
     UnkActor* actor = fn_801F666C(fn_801F856C(), id);
     f32 distance = lbl_80541E98;
-    u16 angle = 0;
+    s32 angle = 0;
     s32 found = -1;
     s32 layerMatch;
 

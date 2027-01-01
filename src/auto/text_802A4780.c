@@ -18,6 +18,13 @@ public:
 };
 
 struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
     void set(f32 newX, f32 newY, f32 newZ) {
         x = newX;
         y = newY;
@@ -170,6 +177,8 @@ static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* para
 
 #pragma cplusplus on
 extern "C" void fn_802A4780(UnkActor* self) {
+    s32 index;
+
     if (self->mState >= 2 && self->mState < 9) {
         UnkDrawParams params;
 
@@ -178,8 +187,9 @@ extern "C" void fn_802A4780(UnkActor* self) {
             Vec3f pos;
 
             params.unk_0x1D = -1;
-            s32 index = self->unk_0x250 + 0x10D;
-            pos.set(self->mPos.x, self->mPos.y, self->mPos.z);
+            index = self->unk_0x250 + 0x10D;
+            pos.set(self->mPos.x + lbl_8046C658[self->unk_0x234][i], self->mPos.y + lbl_8046C6C8[self->unk_0x234][i],
+                    self->mPos.z);
             drawSob(self->mLayer, &pos, index, &params);
         }
         for (s32 i = 0; i < 4; i++) {
@@ -187,9 +197,8 @@ extern "C" void fn_802A4780(UnkActor* self) {
                 Vec3f pos;
 
                 params.unk_0x1D = -1;
-                s32 index = self->unk_0x250 + 0x10A;
                 pos.set(self->unk_0x264[i].x, self->unk_0x264[i].y, self->unk_0x264[i].z);
-                drawSob(self->mLayer, &pos, index, &params);
+                drawSob(self->mLayer, &pos, self->unk_0x250 + 0x10A, &params);
             }
         }
     }

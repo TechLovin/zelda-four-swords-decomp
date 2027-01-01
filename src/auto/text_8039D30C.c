@@ -15,7 +15,7 @@ typedef struct UnkStruct_8039A510 {
     /* 0x03C */ u32 unk_0x03C; /* flags of lines 0-31 */
     /* 0x040 */ u32 unk_0x040; /* flags of lines 32-63 */
     /* 0x044 */ u8 unk_0x044[0x1EE - 0x44];
-    /* 0x1EE */ u8 unk_0x1EE[ICON_MAX]; /* icon lines */
+    /* 0x1EE */ s8 unk_0x1EE[ICON_MAX]; /* icon lines */
     /* 0x1F1 */ u8 unk_0x1F1[0x1FE - 0x1F1];
     /* 0x1FE */ s8 unk_0x1FE[ICON_MAX]; /* icon columns */
     /* 0x201 */ u8 unk_0x201;
@@ -159,8 +159,8 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
             self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset);
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
             if (self->unk_0x2D8->unk_0x1A1 &&
-                isFirstLineD(getIconLine(&self->unk_0x038, self->unk_0x2D4),
-                             getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
+                isFirstLineG(getIconLine(&self->unk_0x038, self->unk_0x2D4),
+                             getPageLineG(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
                 self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x20);
             } else {
                 self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x1F);
@@ -171,7 +171,7 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
             self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + 0x40;
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
             if (self->unk_0x2D8->unk_0x1A1 &&
-                isFirstLineE(self->unk_0x038.unk_0x1EE[self->unk_0x2D4],
+                isFirstLineH(getIconLine(&self->unk_0x038, self->unk_0x2D4),
                              getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
                 self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x60);
             } else {
@@ -179,16 +179,7 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
             }
             break;
         case 2:
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + 0x80;
-            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            if (self->unk_0x2D8->unk_0x1A1 &&
-                isFirstLineE(getIconLine(&self->unk_0x038, self->unk_0x2D4),
-                             getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0xA0);
-            } else {
-                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x9F);
-            }
+            addIconPos(self, offset, 0x80);
             break;
     }
 

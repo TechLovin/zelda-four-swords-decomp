@@ -1027,13 +1027,14 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 inline s32 J3DMaterialTable::createTexMtxForAnimator(J3DAnmTextureSRTKey* anm) {
+    u16 i;
     s32 result = 0;
     u16 updateNum = anm->getUpdateMaterialNum();
 
     if (isLocked()) {
         result = 2;
     } else {
-        for (u16 i = 0; i < updateNum; i++) {
+        for (i = 0; i < updateNum; i++) {
             u16 materialID = anm->getUpdateMaterialID(i);
             if (materialID != 0xFFFF) {
                 J3DMaterial* material = getMaterialNodePointer(materialID);
@@ -1055,9 +1056,31 @@ inline s32 J3DMaterialTable::createTexMtxForAnimator(J3DAnmTextureSRTKey* anm) {
 
 /* J3DMaterialTable::entryTexMtxAnimator */
 extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
+    s32 createResult = 0;
     u16 updateNum = anm->getUpdateMaterialNum();
-    s32 result = self->createTexMtxForAnimator(anm);
 
+    if (self->isLocked()) {
+        createResult = 2;
+    } else {
+        for (u16 i = 0; i < updateNum; i++) {
+            u16 materialID = anm->getUpdateMaterialID(i);
+            if (materialID != 0xFFFF) {
+                J3DMaterial* material = self->getMaterialNodePointer(materialID);
+                u8 texMtxID = anm->getUpdateTexMtxID(i);
+                if (material->getMaterialAnm() == 0) {
+                    createResult = 1;
+                } else if (texMtxID != 0xFF) {
+                    if (material->getTexMtx(texMtxID) == 0) {
+                        J3DTexMtx* texMtx = new J3DTexMtx(lbl_80463470);
+                        createResult = 4;
+                        material->setTexMtx(texMtxID, texMtx);
+                    }
+                }
+            }
+        }
+    }
+
+    s32 result = createResult;
     if (result != 0) {
         return result;
     }

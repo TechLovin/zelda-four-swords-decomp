@@ -2627,21 +2627,6 @@ int fwide(FILE* file, int mode) {
     return result;
 }
 
-/* __write_console */
-s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
-    if ((fn_8003F938() & OS_CONSOLE_DEVELOPMENT) == 0) {
-        if (__init_uart_console() != 0) {
-            return 1;
-        }
-        if (fn_800739A8(buffer, *count) != 0) {
-            *count = 0;
-            return 1;
-        }
-    }
-    fn_80066280((u32)handle, buffer, count, ref_con);
-    return 0;
-}
-
 static inline f64 fabs(f64 x) {
     return __fabs(x);
 }
@@ -2665,6 +2650,21 @@ extern const f64 lbl_8053B498; /* qS4 */
 extern const f64 lbl_8053B4A0; /* 0.5 */
 extern const f64 lbl_8053B4A8; /* 2.0 */
 extern const f64 lbl_8053B4B0; /* pio4_hi */
+
+/* __write_console */
+s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
+    if ((fn_8003F938() & OS_CONSOLE_DEVELOPMENT) == 0) {
+        if (__init_uart_console() != 0) {
+            return 1;
+        }
+        if (fn_800739A8(buffer, *count) != 0) {
+            *count = 0;
+            return 1;
+        }
+    }
+    fn_80066280((u32)handle, buffer, count, ref_con);
+    return 0;
+}
 
 /* the math functions were separate files: their callers don't inline them */
 #pragma auto_inline off

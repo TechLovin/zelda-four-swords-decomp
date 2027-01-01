@@ -85,3 +85,81 @@ static inline void* createObject(JKRHeap* heap, u32 size, void* (*construct)(voi
     return object;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80135020(UnkStruct_8053AAF8* self, s32 arg1) {
+    switch (arg1) {
+        case 7:
+            if (self->unk_0x04 == NULL) {
+                void* object = fn_8008440C(0x38, self->mHeap, 0);
+                if (object != NULL) {
+                    object = fn_8013A538(object, self->mHeap);
+                }
+                self->unk_0x04 = (UnkObject_8013A538*)object;
+                fn_8013BE04(lbl_8053AB10);
+                if (lbl_8053AAF8->unk_0x7F != 0) {
+                    s32 room = lbl_80529DEC.unk_0x11C;
+                    s32 area = lbl_80529DEC.unk_0x118;
+                    fn_802D6A9C()->setStage(area, room);
+                } else {
+                    s32 room = lbl_80529DEC.unk_0x12C;
+                    s32 area = lbl_80529DEC.unk_0x128;
+                    fn_802D6A9C()->setStage(area, room);
+                }
+                fn_8013A1A4(self->unk_0x04);
+            }
+            break;
+        case 12:
+            if (self->unk_0x1C == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x1C = (UnkStruct_8053AD68*)createObject(self->mHeap, 0x20, fn_8037A8D4);
+                fn_80083A94(self->mHeap, groupID);
+                fn_80139958();
+            }
+            break;
+        case 1:
+            if (self->unk_0x20 == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x20 = (UnkObject_803A59E0*)createObject(self->mHeap, 0x158, fn_803A59E0);
+                fn_80083A94(self->mHeap, groupID);
+                self->unk_0x87 = 0;
+            }
+            break;
+        case 2:
+        case 5:
+            if (self->unk_0x28 == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x28 = (UnkObject_803DFF40*)createObject(self->mHeap, 0x120, fn_803DFF40);
+                fn_80083A94(self->mHeap, groupID);
+            }
+            break;
+        case 3:
+            if (self->unk_0x24 == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x24 = (UnkObject_803D0264*)createObject(self->mHeap, 0x1AC, fn_803D0264);
+                fn_80083A94(self->mHeap, groupID);
+            }
+            break;
+        case 4:
+            if (self->unk_0x2C == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x2C = (UnkObject_803A8884*)createObject(self->mHeap, 0x10, fn_803A8884);
+                fn_80083A94(self->mHeap, groupID);
+            }
+            break;
+        case 6:
+            if (self->unk_0x30 == NULL) {
+                u8 groupID = fn_80083A94(self->mHeap, 1);
+                self->unk_0x30 = (UnkObject_8039027C*)createObject(self->mHeap, 0x10, fn_8039027C);
+                fn_80083A94(self->mHeap, groupID);
+            }
+            break;
+        case 0:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+            break;
+    }
+}
+#pragma cplusplus reset

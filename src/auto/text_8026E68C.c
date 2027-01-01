@@ -137,7 +137,8 @@ extern "C" void fn_8026E68C(UnkPlayerState* self, u16 type) {
 
         isFound = false;
         do {
-            pos.set(pos.x + lbl_8046B9C8[type - 0x10].x, pos.y + lbl_8046B9C8[type - 0x10].y);
+            pos.x += lbl_8046B9C8[type - 0x10].x;
+            pos.y += lbl_8046B9C8[type - 0x10].y;
             if (!getLayerBox(self->mPlayer->mLayer).contains(pos)) {
                 break;
             }
@@ -152,7 +153,8 @@ extern "C" void fn_8026E68C(UnkPlayerState* self, u16 type) {
                 pos.x = self->mPos.x;
                 pos.y = self->mPos.y;
                 do {
-                    pos.set(pos.x + lbl_8046B9C8[type - 0x10].x, pos.y + lbl_8046B9C8[type - 0x10].y);
+                    pos.x += lbl_8046B9C8[type - 0x10].x;
+                    pos.y += lbl_8046B9C8[type - 0x10].y;
                     if (!getLayerBox(self->mPlayer->mLayer).contains(pos)) {
                         return;
                     }
@@ -167,7 +169,8 @@ extern "C" void fn_8026E68C(UnkPlayerState* self, u16 type) {
         }
 
         /* centre of the tile */
-        pos.set(8.0f + ((s32)pos.x & 0xFFFFFFF0), 8.0f + ((s32)pos.y & 0xFFFFFFF0));
+        pos.x = 8.0f + ((s32)pos.x & 0xFFFFFFF0);
+        pos.y = 8.0f + ((s32)pos.y & 0xFFFFFFF0);
         if (fn_80226998(&pos, self->mPlayer->mLayer) == 0x17E) {
             pos.x += 8.0f;
         } else if (fn_80226998(&pos, self->mPlayer->mLayer) == 0x17F) {

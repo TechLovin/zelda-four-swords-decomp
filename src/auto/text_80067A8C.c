@@ -400,23 +400,23 @@ public:
     /* 0x54 */ virtual void do_branchQuery(u16 code); /* TSequenceProcessor's */
     /* 0x58 */ virtual void unkVirtual_0x58();
 
-    bool isStackEmpty() const { return mStackSize == 0; }
-    void clearStack() { mStackSize = 0; }
+    bool isStackEmpty() const { return getStack().mSize == 0; }
+    void clearStack() { getStack().mSize = 0; }
 
     void pushCurrent(const char* text) {
-        mStack[mStackSize] = mCurrent;
-        mStackSize++;
+        getStack().mTexts[getStack().mSize] = mCurrent;
+        getStack().mSize++;
         mCurrent = text;
     }
 
     void popCurrent() {
-        mCurrent = mStack[mStackSize - 1];
-        mStackSize--;
+        mCurrent = getStack().mTexts[getStack().mSize - 1];
+        getStack().mSize--;
     }
 
     /* continues with another text, then returns to the current one */
     void callText(const char* text) {
-        if (text != 0 && mStackSize < 4) {
+        if (text != 0 && getStack().mSize < 4) {
             pushCurrent(text);
         }
     }

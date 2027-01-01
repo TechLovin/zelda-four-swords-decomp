@@ -2125,13 +2125,21 @@ extern "C" void fn_8009AEBC(J2DPrint* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
+static inline void J2DPrint_locate(J2DPrint* self, f32 x, f32 y) {
     self->mCursorX = x;
     self->mCursorY = y;
     self->unk_0x2C = x;
     self->unk_0x30 = y;
     self->unk_0x34 = 0.0f;
 }
+
+/* J2DPrint::locate; J2DTextBox, a separate file in the original, calls it: after a split, drop auto_inline off and the
+   inline above */
+#pragma auto_inline off
+extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
+    J2DPrint_locate(self, x, y);
+}
+#pragma auto_inline reset
 
 #pragma cplusplus on
 extern "C" int fn_8006B4E8(char* str, u32 size, const char* format, va_list args); /* vsnprintf */
@@ -2142,7 +2150,7 @@ extern "C" f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* f
     va_list args;
     TVec2 size;
 
-    fn_8009AF54(self, x, y);
+    J2DPrint_locate(self, x, y);
     va_start(args, format);
     fn_8009C230(self);
     int length = fn_8006B4E8(lbl_8053A9A0, lbl_8053A9A8, format, args);
@@ -2781,14 +2789,41 @@ extern "C" void fn_8005B93C(u8 numTexGens); /* GXSetNumTexGens */
 extern "C" void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
 #pragma auto_inline off
 extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
+    if (((J2DPane*)self)->unk_0xB0) {
+        J2DPrint print;
+        Mtx mtx;
+
+        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, JUTColor(self->mCharColor),
+                    JUTColor(self->mGradientColor), JUTColor(self->mBlack), JUTColor(self->mWhite));
+        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
+        ((J2DPane*)self)->makeMatrix(x, y, 0.0f, 0.0f);
+        fn_8005FDF4(((J2DPane*)self)->mPositionMtx, 0);
+        fn_8005FE94(0); /* GX_PNMTX0 */
+        fn_8005E8B8(0);
+        for (int i = 0; i < 16; i++) {
+            fn_8005E8DC(i);
+        }
+        fn_8005B93C(1);
+        fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+        if (self->mStringPtr != 0) {
+            fn_8009AF70(&print, 0.0f, 0.0f, ((J2DPane*)self)->mAlpha, "%s", self->mStringPtr);
+        }
+        fn_80046898(mtx);
+        fn_8005FDF4(mtx, 0);
+        fn_8009AC20(&print, -1);
+    }
+}
+
+#pragma cplusplus on
+extern "C" void fn_8009EF00(J2DTextBox* self, f32 x, f32 y, f32 width, s32 hBinding) {
     J2DPane* pane = (J2DPane*)self;
 
     if (pane->unk_0xB0) {
         J2DPrint print;
         Mtx mtx;
 
-        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, JUTColor(self->mCharColor),
-                    JUTColor(self->mGradientColor), JUTColor(self->mBlack), JUTColor(self->mWhite));
+        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
         print.setFontSize(self->mFontSizeX, self->mFontSizeY);
         pane->makeMatrix(x, y, 0.0f, 0.0f);
         fn_8005FDF4(pane->mPositionMtx, 0);
@@ -2800,13 +2835,15 @@ extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
         fn_8005B93C(1);
         fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
         if (self->mStringPtr != 0) {
-            fn_8009AF70(&print, 0.0f, 0.0f, pane->mAlpha, "%s", self->mStringPtr);
+            fn_8009B090(&print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, pane->mAlpha);
         }
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);
         fn_8009AC20(&print, -1);
     }
 }
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

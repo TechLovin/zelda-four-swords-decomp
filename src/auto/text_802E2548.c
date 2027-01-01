@@ -25,7 +25,7 @@ typedef struct UnkScene {
     /* 0x04 */ s32 unk_0x04;
     /* 0x08 */ s32 unk_0x08;
     /* 0x0C */ u8 unk_0x0C[0x60 - 0xC];
-    /* 0x60 */ u8 mMapNumbers[100]; // 10 per row, 0xFF: none
+    /* 0x60 */ u8 mMapNumbers[10][10]; // [y][x], 0xFF: none
 } UnkScene;
 
 extern s32 lbl_804D4768[16][5];

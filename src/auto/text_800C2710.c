@@ -3801,6 +3801,87 @@ void fn_800C6210(J3DAnmTextureSRTKey* self, J3DModelData* modelData) {
     }
 }
 
+void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, GXColorS10* color) {
+    const J3DAnmTevRegKeyTable* table = (const J3DAnmTevRegKeyTable*)self->mAnmCRegKeyTable + idx;
+    f32 value;
+
+    switch (table->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mAnmCRegDataR[table->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&table->mRInfo, &self->mAnmCRegDataR[table->mRInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->r = -1024;
+        } else if (value > 1023.0f) {
+            color->r = 1023;
+        } else {
+            color->r = (s16)value;
+        }
+        break;
+    }
+
+    switch (table->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mAnmCRegDataG[table->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&table->mGInfo, &self->mAnmCRegDataG[table->mGInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->g = -1024;
+        } else if (value > 1023.0f) {
+            color->g = 1023;
+        } else {
+            color->g = (s16)value;
+        }
+        break;
+    }
+
+    switch (table->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mAnmCRegDataB[table->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&table->mBInfo, &self->mAnmCRegDataB[table->mBInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->b = -1024;
+        } else if (value > 1023.0f) {
+            color->b = 1023;
+        } else {
+            color->b = (s16)value;
+        }
+        break;
+    }
+
+    switch (table->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mAnmCRegDataA[table->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&table->mAInfo, &self->mAnmCRegDataA[table->mAInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->a = -1024;
+        } else if (value > 1023.0f) {
+            color->a = 1023;
+        } else {
+            color->a = (s16)value;
+        }
+        break;
+    }
+}
+
 void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
     u16 i;
 
@@ -8940,6 +9021,16 @@ void fn_800DA280(J3DIndBlockFull* self, u32 flags) {
                     self->mIndTexOrder[1].mMap, self->mIndTexOrder[2].mCoord, self->mIndTexOrder[2].mMap,
                     self->mIndTexOrder[3].mCoord, self->mIndTexOrder[3].mMap);
     }
+}
+
+void fn_800DA35C(void) {
+    GDOverflowCheck(30);
+    GDWriteBPCmd(0xF33F0000); /* alpha compare: always, always */
+    GDWriteBPCmd(0xFE00FFE3);
+    GDWriteBPCmd(0x41003100); /* blend mode: none, one, zero, copy */
+    GDWriteBPCmd(0x40000017); /* Z mode: enabled, less or equal, update */
+    GDWriteBPCmd(0xFE000040);
+    GDWriteBPCmd(0x43000040); /* Z compare before texturing */
 }
 
 void fn_800DB844(J3DPEBlockFull* self) {

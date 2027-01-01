@@ -113,21 +113,22 @@ static inline u8 canEnterState7(const UnkActor* self) {
 
 void fn_801E1300(UnkActor* self) {
     u8 isLost = FALSE;
+    s32 id;
 
-    if (self->unk_0x2AC >= 0) {
-        void* target = getActor(self->unk_0x2AC);
+    if ((id = self->unk_0x2AC) >= 0) {
+        void* target = getActor(id);
 
         if (target == NULL || !fn_801CC910(target)) {
             isLost = TRUE;
         }
-    } else if (self->unk_0x2B0 >= 0) {
-        void* target = getActor(self->unk_0x2B0);
+    } else if ((id = self->unk_0x2B0) >= 0) {
+        void* target = getActor(id);
 
         if (target == NULL || !fn_801CC960(target)) {
             isLost = TRUE;
         }
-    } else if (self->unk_0x2B4 >= 0) {
-        void* target = getActor(self->unk_0x2B4);
+    } else if ((id = self->unk_0x2B4) >= 0) {
+        void* target = getActor(id);
 
         if (target == NULL || !fn_801CC9B0(target)) {
             isLost = TRUE;

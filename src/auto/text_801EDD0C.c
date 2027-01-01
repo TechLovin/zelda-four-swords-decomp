@@ -75,10 +75,15 @@ extern const char* lbl_804A5760[4]; /* "e_gufu_1.bti", ... */
 extern const f32 lbl_8053F0B8; /* 90.0f */
 extern const f32 lbl_8053F0BC; /* 1.7f */
 
+#pragma cplusplus on
+
+extern "C" {
+void fn_801EDD0C(UnkObject_801EDC0C* self);
 void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const char* sobName, s32 index, void* texture);
 void fn_801EFD34(UnkObject_801EDC0C* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 f32 fn_802F5FF4(f32 x);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
+}
 
 #pragma gen_fsel on
 

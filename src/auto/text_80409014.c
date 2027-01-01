@@ -88,8 +88,13 @@ public:
                                            f32 ratio6, f32 ratio7);
 };
 
+extern "C" const f32 lbl_805438C8; /* 0.5f */
+
 /* a pane of the screen with its original size */
 struct UnkPane_80409014 {
+    f32 getCenterX() const { return mWidth * lbl_805438C8; }
+    f32 getCenterY() const { return mHeight * lbl_805438C8; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPicture* mPicture;
     /* 0x08 */ u8 unk_0x08[0x18 - 0x8];
@@ -117,4 +122,70 @@ extern const f32 lbl_80543918; /* 270.0f */
 
 void fn_80096094(J2DPane* self, f32 offsetX, f32 offsetY, J2DRotateAxis axis, f32 angle); /* J2DPane::rotate */
 void fn_80409014(UnkStruct_80409330* self);
+}
+
+void fn_80409014(UnkStruct_80409330* self) {
+    self->mBlinkTimer++;
+    if (self->mBlinkTimer >= 15) {
+        self->mBlinkTimer = 0;
+        if (self->mBlinkPanes[0]->mPicture->isVisible()) {
+            self->mBlinkPanes[0]->mPicture->hide();
+            self->mBlinkPanes[1]->mPicture->show();
+            self->mBlinkPanes[2]->mPicture->hide();
+            self->mBlinkPanes[3]->mPicture->show();
+        } else {
+            self->mBlinkPanes[0]->mPicture->show();
+            self->mBlinkPanes[1]->mPicture->hide();
+            self->mBlinkPanes[2]->mPicture->show();
+            self->mBlinkPanes[3]->mPicture->hide();
+        }
+    }
+
+    J2DPicture* picture = self->mRotatePane->mPicture;
+
+    self->mRotateTimer++;
+    if (self->mRotateTimer >= 180) {
+        self->mRotateTimer = 0;
+    }
+    if (self->mRotateTimer < 45) {
+        s32 time = self->mRotateTimer;
+        f32 ratio = (time * time) / lbl_80543910;
+
+        picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
+                               lbl_805438BC, lbl_805438BC);
+
+        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
+        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
+        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543914);
+    } else if (self->mRotateTimer < 90) {
+        s32 time = self->mRotateTimer - 45;
+        f32 ratio = (time * time) / lbl_80543910;
+
+        picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
+                               lbl_805438BC, lbl_805438BC);
+
+        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
+        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
+        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543914);
+    } else if (self->mRotateTimer < 135) {
+        s32 time = self->mRotateTimer - 90;
+        f32 ratio = (time * time) / lbl_80543910;
+
+        picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
+                               lbl_805438BC, lbl_805438BC);
+
+        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
+        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
+        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543918);
+    } else {
+        s32 time = self->mRotateTimer - 135;
+        f32 ratio = (time * time) / lbl_80543910;
+
+        picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
+                               lbl_805438BC, lbl_805438BC);
+
+        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
+        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
+        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543918);
+    }
 }

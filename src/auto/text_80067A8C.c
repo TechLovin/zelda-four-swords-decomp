@@ -610,35 +610,7 @@ static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, co
     self->unkVirtual_0x10(entry, text);
 }
 
-/* std::copy and the helper it forwards to */
-static inline const char** copyTexts_(const char* const* first, const char* const* last, const char** dest) {
-    for (; first < last; ++first, ++dest) {
-        *dest = *first;
-    }
-    return dest;
-}
-
-static inline const char** copyTexts(const char* const* first, const char* const* last, const char** dest) {
-    return copyTexts_(first, last, dest);
-}
-
-/* texts to return to */
-struct TTextStack {
-    TTextStack& operator=(const TTextStack& other) {
-        mSize = other.mSize;
-        copyTexts(other.mTexts, other.mTexts + other.mSize, mTexts);
-        return *this;
-    }
-
-    /* 0x00 */ u32 mSize;
-    /* 0x04 */ const char* mTexts[4];
-};
-
-/* replaces the stack of texts to return to */
-static inline void TProcessor_setStack(TProcessor* self, const u32& size, const char* const* stack) {
-    self->mStackSize = size;
-    copyTexts(stack, stack + size, self->mStack);
-}
+typedef TStack_ TTextStack;
 
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);

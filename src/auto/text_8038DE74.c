@@ -38,3 +38,74 @@ u8 fn_802D800C(void* self, s32 bit);
 void fn_802D8050(void* self, s32 index, u8 set, u8 value);
 void fn_8038470C(s32 player, s32 messageId);
 u8 fn_80388CAC(s32 player, s32 id);
+
+static inline s32 getFlag(UnkActor_8038DE74* self) {
+    return self->mFlags[fn_8022F340(self->mPlayer)];
+}
+
+static inline u8 isSceneFlagSet(s32 flag) {
+    return fn_802D800C(fn_802D6A9C(), flag);
+}
+
+static inline void setSceneFlag(s32 flag) {
+    fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
+}
+
+void fn_8038DE74(UnkActor_8038DE74* self) {
+    if (self->mFlags[fn_8022F340(self->mPlayer)] != 0 &&
+        fn_802D800C(fn_802D6A9C(), self->mFlags[fn_8022F340(self->mPlayer)]) == TRUE) {
+        self->mItem = 12;
+    } else {
+        switch (fn_802373EC(fn_8022F340(self->mPlayer))) {
+            case 10:
+                self->mItem = 1;
+                break;
+            case 6:
+                self->mItem = 2;
+                break;
+            case 5:
+                self->mItem = 3;
+                break;
+            case 3:
+                self->mItem = 4;
+                break;
+            case 4:
+                self->mItem = 5;
+                break;
+            case 8:
+                self->mItem = 6;
+                break;
+            case 1:
+                self->mItem = 7;
+                break;
+            case 7:
+                self->mItem = 8;
+                break;
+            case 9:
+                self->mItem = 9;
+                break;
+            default:
+                self->mItem = 12;
+                break;
+        }
+    }
+    if (self->mItem != 12 && fn_8023725C(fn_8022F340(self->mPlayer)) >= 2) {
+        self->mItem = 12;
+    }
+    if (self->mItem == 12) {
+        self->mMessageId = 0x267;
+        fn_8038470C(self->mPlayer, self->mMessageId);
+        self->mState = 2;
+    } else if (fn_80388CAC(self->mPlayer, self->mId) == TRUE) {
+        self->mChildId = fn_801F9484(fn_801F856C(), 'BFRY', self->mLayer, &self->mPos,
+                                     3 | ((self->mItem & 0xF) << 4) | ((self->mPlayer & 3) << 8), -1, -1);
+        if (self->mChildId >= 0) {
+            self->mState = 5;
+            if (self->mFlags[fn_8022F340(self->mPlayer)] != 0) {
+                fn_802D8050(fn_802D6A9C(), self->mFlags[fn_8022F340(self->mPlayer)], 1, 0xFF);
+            }
+        } else {
+            self->mItem = 0;
+        }
+    }
+}

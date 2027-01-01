@@ -1,3 +1,71 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+} SinCosEntry;
+
+typedef struct JPABaseEmitter JPABaseEmitter;
+
+typedef struct UnkClass_8035E394 {
+    /* 0x000 */ u8 unk_0x000[0xC];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x90 - 0x18];
+    /* 0x090 */ u32 mParams;
+    /* 0x094 */ u8 unk_0x094[0x230 - 0x94];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ s32 unk_0x234;
+    /* 0x238 */ u8 unk_0x238[0x254 - 0x238];
+    /* 0x254 */ f32 mSpeed;
+    /* 0x258 */ f32 mRadiusX;
+    /* 0x25C */ f32 mRadiusY;
+    /* 0x260 */ s16 mAngle;
+    /* 0x264 */ f32 mCenterX;
+    /* 0x268 */ f32 mCenterY;
+    /* 0x26C */ u8 unk_0x26C[0x274 - 0x26C];
+    /* 0x274 */ JPABaseEmitter* mEmitter1;
+    /* 0x278 */ JPABaseEmitter* mEmitter2;
+} UnkClass_8035E394;
+
+extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
+extern const s32 lbl_80472730[6];
+extern const s32 lbl_804727A4[];
+extern const f32 lbl_80542930;
+extern const f32 lbl_80542934;
+
+u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
+u8 fn_8035C15C(UnkClass_8035E394* self, s32 sequence);
+void fn_8035C1C4(UnkClass_8035E394* self, s32 sequence, s32 arg2);
+f32 fn_80093280(const Vec3f* vec); // length
+
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+
+    dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
+}

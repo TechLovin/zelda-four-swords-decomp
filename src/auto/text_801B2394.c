@@ -73,3 +73,57 @@ static inline void Vec3_copy(Vec3* dst, const Vec3* src) {
     dst->y = src->y;
     dst->z = src->z;
 }
+
+void fn_801B2394(UnkActor_802007A0* self) {
+    s32 i;
+    s32 duration;
+
+    UnkBox_set(&self->unk_0x060, lbl_8053E928, lbl_8053E928, lbl_8053E8E8, lbl_8053E8E8);
+    UnkBox_set(&self->unk_0x080, lbl_8053E928, lbl_8053E928, lbl_8053E8E8, lbl_8053E8E8);
+    self->mAnimStep = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->mAnimTimer = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->mAnim = 0;
+    self->mPrevAnim = -1;
+    fn_80458F9C(lbl_8053AF80, 60);
+    self->mDirection = 2;
+    fn_801B2138(self, self->mAnim);
+    Vec3_copy(&self->unk_0x264, &self->mPos);
+    Vec3_copy(&self->unk_0x270, &self->mPos);
+    Vec3_copy(&self->unk_0x27C, &self->mPos);
+    self->unk_0x258 = 0;
+    self->unk_0x259 = 0;
+    for (i = 0; i < 4; i++) {
+        Vec3_copy(&self->unk_0x288[i], &self->mPos);
+    }
+    for (i = 0; i < 2; i++) {
+        self->unk_0x2B8[i] = NULL;
+    }
+    self->unk_0x25C = lbl_8053E8E4;
+    self->unk_0x260 = lbl_8053E8E4;
+    fn_802D7440(fn_802D6A9C(), 0);
+
+    duration = 200;
+    switch (self->unk_0x090) {
+        case 0:
+            if (!fn_802D800C(fn_802D6A9C(), 0x10)) {
+                self->unk_0x230 = 0;
+            } else {
+                self->unk_0x090 = 2;
+                fn_802D8050(fn_802D6A9C(), 1, TRUE, 0xFF);
+                self->unk_0x230 = 20;
+            }
+            break;
+        case 1:
+            self->unk_0x230 = 15;
+            duration = 100;
+            break;
+    }
+
+    if (self->unk_0x11C == 1 && self->unk_0x090 != 2) {
+        fn_80119998(fn_80119DD0(), duration, 0, 0, 0, 0, 0, 0);
+    }
+}

@@ -21,13 +21,6 @@ struct Vec2f {
         x = other.x;
         y = other.y;
     }
-    // a - b
-    Vec2f(const Vec2f& a, const Vec3f& b) {
-        x = a.x;
-        y = a.y;
-        x -= b.x;
-        y -= b.y;
-    }
 
     Vec2f& operator+=(const Vec2f& other) {
         x += other.x;

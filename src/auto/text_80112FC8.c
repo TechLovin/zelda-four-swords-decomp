@@ -135,12 +135,7 @@ static inline f32 getCos(s16 angle) {
 
 static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * (32768.0f / 3.1415927f);
-}
-
-static inline void setPolar(TVec3f& dst, const f32& length, s16 angle) {
-    dst.x = length * getSin(angle);
-    dst.y = length * getCos(angle);
+    return radians * lbl_8053C63C;
 }
 
 static inline u8 isAtGoal(s32 distX, s32 distY) {
@@ -172,7 +167,7 @@ extern "C" void fn_80112FC8(UnkActor_80112FC8* self) {
             s32 player = fn_8022FD8C(self->mId);
             if (player >= 0 && player < 4 && (lbl_8053AAF8->unk_0x82 & (u8)(1 << player))) {
                 TVec3f pos(self->mPos);
-                pos.y += -32.0f;
+                pos.y += lbl_8053C658;
                 if (fn_8038AD24(player, 0x23E, self->mId, self->mLayer, pos, 0x20)) {
                     self->mPlayerIndex = player;
                     fn_80112654(self, 1);
@@ -190,18 +185,18 @@ extern "C" void fn_80112FC8(UnkActor_80112FC8* self) {
         case 3:
             if (fn_801D208C(&self->mAnim) && self->mAnim.mIndex == 10) {
                 fn_801D22DC(&self->mAnim, 0, 2, 0);
-                fn_801D1F14(&self->mAnim, 0.0f);
+                fn_801D1F14(&self->mAnim, lbl_8053C628);
             }
             break;
         case 4:
             if (fn_801D208C(&self->mAnim) && self->mAnim.mIndex == 10) {
                 fn_801D22DC(&self->mAnim, 0, 2, 0);
-                fn_801D1F14(&self->mAnim, 0.0f);
+                fn_801D1F14(&self->mAnim, lbl_8053C628);
             }
             break;
         case 12: {
-            self->mAngle += 0.04f;
-            fn_801CD950(&self->mSpeed, 2.0f, 0.05f);
+            self->mAngle += lbl_8053C630;
+            fn_801CD950(&self->mSpeed, lbl_8053C634, lbl_8053C638);
 
             s16 angle = atan2Angle(self->mGoal.x - self->mPos.x, self->mGoal.y - self->mPos.y);
             self->mVelocity.x = self->mSpeed * getSin(angle);
@@ -209,14 +204,14 @@ extern "C" void fn_80112FC8(UnkActor_80112FC8* self) {
 
             s32 distX = fn_801CD950(&self->mPos.x, self->mGoal.x, self->mVelocity.x);
             s32 distY = fn_801CD950(&self->mPos.y, self->mGoal.y, self->mVelocity.y);
-            fn_801CD950(&self->mScale, 0.05f, -0.005f);
+            fn_801CD950(&self->mScale, lbl_8053C638, lbl_8053C640);
             if (isAtGoal(distX, distY)) {
                 fn_80112654(self, 13);
             }
             break;
         }
         case 13:
-            fn_801CD950(&self->mScale, 0.0f, -0.02f);
+            fn_801CD950(&self->mScale, lbl_8053C628, lbl_8053C62C);
             break;
         case 15:
             self->unk_0x11D = 0;

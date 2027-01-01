@@ -64,7 +64,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053EB34 * guess * (lbl_8053EB38 - x * (guess * guess));
+    x = lbl_8053EB34 * guess * (lbl_8053EB38 - x * (guess * guess));
+    return x;
 }
 
 static inline void Vec3f_normalize(Vec3f* self) {
@@ -72,5 +73,35 @@ static inline void Vec3f_normalize(Vec3f* self) {
 
     if (!(lengthSq <= lbl_8053EB30 * FLT_EPSILON)) {
         Vec3f_scale(self, invSqrt(lengthSq));
+    }
+}
+
+void fn_801B89DC(UnkActor* self) {
+    if (self->mState == 5) {
+        s32 frames;
+
+        self->mVelocity.z += lbl_8053EFB8;
+        frames = self->unk_0x250 - self->unk_0x24C;
+        if (frames > 0 && frames < 30) {
+            approach(&self->mVelocity.x, lbl_8053EB20, frames);
+            approach(&self->mVelocity.y, lbl_8053EB20, frames);
+        } else {
+            Vec3f velocity;
+
+            Vec3f_set(&velocity, self->mVelocity.x, self->mVelocity.y, lbl_8053EB20);
+            if (Vec3f_lengthSq(&velocity) < lbl_8053EB3C) {
+                if (Vec3f_lengthSq(&velocity) <= lbl_8053EB30 * FLT_EPSILON) {
+                    self->mVelocity.x = lbl_8053EB20;
+                    self->mVelocity.y = lbl_8053EB40;
+                } else {
+                    Vec3f_normalize(&velocity);
+                    Vec3f_scale(&velocity, lbl_8053EB40);
+                    self->mVelocity.x = velocity.x;
+                    self->mVelocity.y = velocity.y;
+                }
+            }
+        }
+    } else {
+        fn_801CE4E8(self);
     }
 }

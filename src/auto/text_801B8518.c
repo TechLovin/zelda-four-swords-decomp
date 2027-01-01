@@ -48,7 +48,6 @@ static inline u8 isMovingState(UnkActor* self) {
         case 5:
             result = TRUE;
             break;
-        case 0:
         case 4:
             break;
     }
@@ -80,4 +79,44 @@ static inline f32 invSqrt(f32 x) {
     }
     guess = __frsqrte(x);
     return lbl_8053EB34 * guess * (lbl_8053EB38 - x * (guess * guess));
+}
+
+u8 fn_801B8518(UnkActor* self) {
+    u8 result = 0;
+
+    if (canTouchPlayer(self)) {
+        if (self->unk_0x230 & 0x2000) {
+            fn_801CEBD0(self);
+        } else if (self->mState == 0) {
+            s32 player = fn_801F285C(self, NULL, NULL, 1, -1);
+
+            if (player >= 0) {
+                f32 dx;
+                f32 dy;
+                f32 lengthSq;
+
+                fn_801B91A8(self, 5);
+                dy = self->mPos.y - fn_8023E724(player)->y;
+                dx = self->mPos.x - fn_8023E724(player)->x;
+                lengthSq = dx * dx + dy * dy;
+                if (lengthSq <= lbl_8053EB30 * lbl_80539D44[0]) {
+                    self->mSpeedX = lbl_8053EB20;
+                    self->mSpeedY = self->unk_0x254;
+                } else {
+                    if (!(lengthSq <= lbl_8053EB30 * lbl_80539D44[0])) {
+                        f32 scale = invSqrt(lengthSq);
+
+                        dx *= scale;
+                        dy *= scale;
+                    }
+                    self->mSpeedX = dx * self->unk_0x254;
+                    self->mSpeedY = dy * self->unk_0x254;
+                }
+                fn_801F0E34(self, 0x4003B, 0);
+            }
+        }
+    } else {
+        result = fn_801F2FAC(self);
+    }
+    return result;
 }

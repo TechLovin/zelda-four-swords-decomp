@@ -44,8 +44,8 @@ void fn_80161F98(UnkActor* self, s32 colorType, s32 duration) {
             self->mFadeTimer = duration;
         }
     } else if (self->mFadeTimer > 0) {
-        f32 ratio = 1.0f / self->mFadeTimer;
-        f32 rest = 1.0f - ratio;
+        f32 ratio = lbl_8053D6C4 / self->mFadeTimer;
+        f32 rest = lbl_8053D6C4 - ratio;
 
         for (i = 0; i < 3; i++) {
             self->mColors[i].r = self->mColors[i].r * rest + ratio * lbl_804661E0[self->mColorType][i].r;

@@ -63,10 +63,7 @@ static inline f32 Vec3f_lengthSq(const Vec3f* self) {
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* self) {
-    if (Vec3f_lengthSq(self) <= 32.0f * lbl_80539D44[0]) {
-        return TRUE;
-    }
-    return FALSE;
+    return Vec3f_lengthSq(self) <= 32.0f * lbl_80539D44[0];
 }
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
@@ -81,7 +78,6 @@ void fn_802808E8(UnkPlayer* player, f32 speed) {
     Vec2f pos;
     f32 y;
     f32 x;
-    f32 lengthSq;
     u16 type;
     s32 i;
 
@@ -90,8 +86,7 @@ void fn_802808E8(UnkPlayer* player, f32 speed) {
     if (player->unk_0x1216 != 0) {
         return;
     }
-    lengthSq = Vec3f_lengthSq(&player->unk_0x35C);
-    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+    if (!Vec3f_isZero(&player->unk_0x35C)) {
         y = x = 0.0f;
     }
     if (player->unk_0x3C1 != 0) {

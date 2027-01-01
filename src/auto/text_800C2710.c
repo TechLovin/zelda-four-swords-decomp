@@ -1677,7 +1677,9 @@ typedef struct J3DShapeInitData {
     /* 0x04 */ u16 mVtxDescListIndex; /* byte offset */
     /* 0x06 */ u8 unk_0x06[0x2];
     /* 0x08 */ u16 mDrawInitDataIndex;
-    /* 0x0A */ u8 unk_0x0A[0x1E];
+    /* 0x0C */ f32 mRadius;
+    /* 0x10 */ Vec3f mMin;
+    /* 0x1C */ Vec3f mMax;
 } J3DShapeInitData; /* size = 0x28 */
 
 typedef struct J3DShapeDrawInitData {

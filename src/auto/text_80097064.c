@@ -1086,6 +1086,11 @@ class J2DWindowEx : public J2DWindow {
 public:
     const J2DAnmVtxColor* getAnmVtxColor() const { return (const J2DAnmVtxColor*)mAnmVtxColor; }
 
+    u16 getFrameMaterialIndex(u32 frame) const { return mFrameMaterialIndex[frame]; }
+    void setFrameMaterialIndex(u32 frame, u16 index) { mFrameMaterialIndex[frame] = index; }
+    void setFrameMaterial(u32 frame, J2DMaterial* material) { mFrameMaterial[frame] = material; }
+    void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
+
     /* The preset a TEV stage is set to */
     enum stage_enum {
         STAGE_TEXTURE,
@@ -2935,10 +2940,11 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             const char* nameTable =
                 (const char*)buffer + ((buffer[0x14] << 24) | (buffer[0x15] << 16) | (buffer[0x16] << 8) | buffer[0x17]);
             const ResNTAB* ntab = (const ResNTAB*)nameTable;
-            u16 size = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
-            while (nameTable[size] != '\0') {
-                size++;
+            u16 end = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
+            while (nameTable[end] != '\0') {
+                end++;
             }
+            u16 size = end;
             size++;
             char* nameTableCopy = (char*)fn_80084478(size);
             if (nameTableCopy == 0) {

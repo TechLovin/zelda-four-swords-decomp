@@ -120,37 +120,6 @@ static inline BOOL UnkActor_isAnimFacing(const UnkActor* self) {
     return direction == animDirection;
 }
 
-static inline s32 AnimPlayer_getDirection(const AnimPlayer* anim) {
-    s32 direction = 0;
-
-    switch (anim->mAnimIndex) {
-        case 0:
-        case 4:
-        case 12:
-        case 14:
-            direction = 0;
-            break;
-        case 1:
-        case 5:
-        case 13:
-        case 15:
-            direction = 1;
-            break;
-        case 2:
-        case 6:
-        case 8:
-        case 10:
-            direction = 2;
-            break;
-        case 3:
-        case 7:
-        case 9:
-        case 11:
-            direction = 3;
-            break;
-    }
-    return direction;
-}
 
 void fn_801B9A5C(UnkActor* self, u8 arg1) {
     switch (self->mState) {

@@ -119,8 +119,8 @@ inline f32 UnkStruct_8053AB10_20::getHeight(const Vec3f& pos) const {
         s32 ix = 0.125f * dx;
         s32 iy = 0.125f * dy;
 
-        fx = 0.125f * (dx - cellSize * ix);
-        fy = 0.125f * (dy - cellSize * iy);
+        fx = 0.125f * (dx - 8.0f * ix);
+        fy = 0.125f * (dy - 8.0f * iy);
         const Vec3f* point = &unk_0x0100[unk_0x2388]->points[iy][ix];
 
         height += (1.0f - fy) * (point[0].z * (1.0f - fx) + point[1].z * fx) +

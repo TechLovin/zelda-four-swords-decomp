@@ -109,8 +109,8 @@ static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
     top += actor->mPos.y;
     right += actor->mPos.x;
     bottom += actor->mPos.y;
-    dx = pos->x - (lbl_80542824 * (left - right) + right);
-    dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
+    dx = pos->x - (0.5f * (left - right) + right);
+    dy = pos->y - (0.5f * (top - bottom) + bottom);
     return sqrtFast(square(dx) + square(dy));
 }
 

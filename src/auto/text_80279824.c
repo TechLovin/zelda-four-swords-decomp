@@ -21,7 +21,10 @@ struct UnkBox {
         bottom += amount;
     }
     bool contains(const Vec3f& pos) const {
-        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+        if (pos.x < left || pos.y < top || pos.x >= right || pos.y >= bottom) {
+            return false;
+        }
+        return true;
     }
 
     /* 0x0 */ f32 left;
@@ -166,6 +169,9 @@ extern "C" void fn_80279824(UnkPlayer* self) {
         int layer = self->mLayer;
         UnkBox box = fn_802D6A9C()->getLayerBox(layer);
         box.grow(-16.0f);
+        if (!box.contains(self->mPos)) {
+            // nothing happens outside of the area
+        }
         UnkPlayer_land(self);
     } else {
         if (self->mPos.z <= lbl_8054028C) {
@@ -185,7 +191,8 @@ extern "C" void fn_80279824(UnkPlayer* self) {
                 fn_8013CB44(self->unk_0x135C, &self->mPos, 0, -1, 1);
                 break;
         }
-        fn_800EF008(0, lbl_8046BC98[self->mDirection], 0, self->unk_0x135C->mGlobalRot);
+        s32 angle = lbl_8046BC98[self->mDirection];
+        JPABaseEmitter_setGlobalRotation(self->unk_0x135C, 0, angle, 0);
     }
 
     if (self->unk_0x132C != 0) {
@@ -200,7 +207,8 @@ extern "C" void fn_80279824(UnkPlayer* self) {
         self->unk_0x1330.mPos.x = self->unk_0x1344.x;
         self->unk_0x1330.mPos.y = self->unk_0x1344.y;
         self->unk_0x1330.mPos.z = self->unk_0x1344.z;
-        fn_800EF008(0, lbl_8046BC98[self->mDirection], 0, self->unk_0x132C->mGlobalRot);
+        s32 angle = lbl_8046BC98[self->mDirection];
+        JPABaseEmitter_setGlobalRotation(self->unk_0x132C, 0, angle, 0);
     }
 
     if (self->mPos.z <= lbl_8054028C) {

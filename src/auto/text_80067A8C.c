@@ -850,12 +850,6 @@ static inline void checkOkAddress(u8* buffer, u32 address, JKRAramBlock* block, 
     }
 }
 
-static inline void checkOkAddress(u8* buffer, u32 address) {
-    if (((u32)buffer & 0x1F) && (address & 0x1F)) {
-        fn_8008A324(lbl_8045E0C8, 219, lbl_8053B6C8, lbl_8045E0D4);
-    }
-}
-
 /* JKRAram::changeGroupIdIfNeed */
 static inline void JKRAram_changeGroupIdIfNeed(u8* data, s32 groupId) {
     JKRHeapBase* heap = (JKRHeapBase*)lbl_8053A8AC;

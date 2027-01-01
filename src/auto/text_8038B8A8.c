@@ -87,3 +87,33 @@ static inline void setState(s32 index, u8 state) {
     lbl_8053AD78->unk_0x114[remapIndex(index)]->unk_0x24 = state;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_8038B8A8(void* arg0, s32 player, s32 index, u32 messageId, u16 flags) {
+    if (getState(player) == 0 && !fn_80303750(player) && fn_8022C8EC(player)) {
+        if (flags & 0x91F) {
+            fn_80390E40(lbl_8053AD78->unk_0x114[player], messageId, 0);
+            setState(player, 1);
+            if (flags & 2) {
+                lbl_8053AD78->unk_0x114[player]->unk_0x28 |= 0x80;
+            } else {
+                lbl_8053AD78->unk_0x114[player]->unk_0x28 |= 1;
+            }
+            if (flags & 8) {
+                lbl_8053AD78->unk_0x114[player]->unk_0x28 |= 0x10;
+            } else if (flags & 0x10) {
+                lbl_8053AD78->unk_0x114[player]->unk_0x28 |= 0x20;
+            }
+            if (flags & 0x100) {
+                lbl_8053AD78->unk_0x114[player]->unk_0x28 |= 0x100;
+            }
+            return true;
+        } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0 && fn_8037EC98(index, flags)) {
+            fn_80390E40(lbl_8053AD78->unk_0x114[player], messageId, 0);
+            setState(player, 1);
+            return true;
+        }
+    }
+    return false;
+}
+#pragma cplusplus reset

@@ -139,3 +139,30 @@ static inline u8 UnkPlayer_isTouchingBox(UnkPlayer* player, const UnkBox* box, s
     }
     return UnkBox_intersects(&player->unk_0x04C0, box);
 }
+
+s32 fn_80273FB8(UnkPlayer* player, const UnkBox* box, s32 layer, Vec2f* pos) {
+    u8 result;
+
+    player->unk_0x0492 = 0;
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    result = FALSE;
+    if (fn_80247BD4(player) > 0) {
+        result = UnkPlayer_isTouchingBox(player, box, layer);
+        if (result == TRUE) {
+            pos->x = player->mPosX;
+            pos->y = player->mPosY;
+        }
+        player->unk_0x0492 = 1;
+    }
+    if (result == TRUE) {
+        UnkBox* layerBox = getLayerBox(layer);
+        pos->x += layerBox->left;
+        pos->y += layerBox->top;
+    }
+    return result;
+}

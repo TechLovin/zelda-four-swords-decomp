@@ -89,6 +89,47 @@ u8 fn_802258D4(const Vec3f* pos, s32 layer);
 void* fn_802D6A9C(void); /* scene */
 void fn_802D79E8(void* scene, s32 layer, s32 arg2, f32 arg3, f32 arg4);
 }
+
+static inline void UnkActor_spawnJumpEffects(UnkActor* self) {
+    Vec3f pos(self->mPos);
+
+    pos.y -= lbl_8053FEA4;
+    fn_8013CC50(self->mLayer, pos, 0xCB, 0, 1, 0, 0, 1, lbl_8053FEA8);
+    fn_8013CC50(self->mLayer, pos, 0xCC, 0, 1, 0, 0, 1, lbl_8053FEA8);
+}
+
+static inline void UnkActor_hitGround(UnkActor* self) {
+    Vec3f pos(self->mPos.x, self->mPos.y, lbl_8053FEA0);
+
+    switch (self->mDirection) {
+        case 0:
+            pos.x += lbl_8053FEAC;
+            break;
+        case 1:
+            pos.x -= lbl_8053FEAC;
+            break;
+        case 2:
+            pos.y += lbl_8053FEAC;
+            break;
+        case 3:
+            pos.y -= lbl_8053FEAC;
+            break;
+    }
+    fn_800F8210(&self->unk_0x2BC, self->mLayer, pos, 2);
+    fn_8013CC50(self->mLayer, pos, 0x23B, 0, 0, 0, 0, 1, lbl_8053FEA8);
+    fn_8013CC50(self->mLayer, pos, 0x23C, 0, 0, 0, 0, 1, lbl_8053FEA8);
+    fn_8013CC50(self->mLayer, pos, 0x23D, 0, 0, 0, 0, 1, lbl_8053FEB0);
+    fn_8013CC50(self->mLayer, pos, 0x23E, 0, 0, 0, 0, 1, lbl_8053FEB4);
+    fn_8013CC50(self->mLayer, pos, 0x23F, 0, 0, 0, 0, 1, lbl_8053FEB4);
+    if (fn_802258D4(&pos, self->mLayer) || fn_80225614(&pos, self->mLayer)) {
+        fn_8013CC50(self->mLayer, pos, 0x3D0, 0, 0, 0, 0, 1, lbl_8053FEB4);
+    } else {
+        fn_8013CC50(self->mLayer, pos, 0x3CF, 0, 0, 0, 0, 1, lbl_8053FEB4);
+    }
+    fn_801F0E34(self, 0x400E6, 0);
+    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053FEB8, lbl_8053FEA0);
+    fn_80134DE4(lbl_8053AAF8, 1, 0);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

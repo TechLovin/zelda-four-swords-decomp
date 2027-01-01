@@ -8,13 +8,6 @@
 #pragma cplusplus on
 struct Vec3f {
     Vec3f() {}
-    Vec3f(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
-    }
 
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -87,3 +80,35 @@ static inline s16 limitTurn(s16 current, s16 target, s16 maxTurn) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity, s32* layer, s16* angle, s16 maxTurn, f32 speed) {
+    Vec3f target;
+    s32 result = fn_800FE090(self, *pos, &target);
+    f32 dx = target.x - pos->x;
+    f32 dy = target.y - pos->y;
+    s16 targetAngle = atan2s(dx, dy);
+    s16 newAngle;
+
+    if (layer != NULL) {
+        s32 type = self->mEntries[self->mNearest]->mType;
+
+        if (*layer != type) {
+            *layer = type;
+            velocity->x = dx;
+            velocity->y = dy;
+            return 4;
+        }
+    }
+    if (lbl_8053C0B8 == velocity->x && lbl_8053C0B8 == velocity->y && canTurnFreely(self)) {
+        newAngle = targetAngle;
+    } else {
+        newAngle = limitTurn(atan2s(velocity->x, velocity->y), targetAngle, maxTurn);
+    }
+    velocity->x = speed * sins(newAngle);
+    velocity->y = speed * coss(newAngle);
+    if (angle != NULL) {
+        *angle = newAngle;
+    }
+    return result;
+}
+#pragma cplusplus reset

@@ -57,6 +57,11 @@ extern const f32 lbl_80543604;
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 
+static inline void setCursorAlpha(UnkSelectScreen* self, f32 ratio) {
+    self->mScreen->search('Paccur01')->setAlpha(self->mCursorAlpha * ratio);
+    self->mScreen->search('Paccur02')->setAlpha(self->mCursorAlpha * ratio);
+}
+
 static inline f32 getColorRatio(UnkSelectScreen* self) {
     f32 ratio;
 
@@ -86,23 +91,8 @@ static inline f32 getMoveOffset(UnkSelectScreen* self) {
 #pragma cplusplus on
 #pragma exceptions on
 extern "C" void fn_803DD1A4(UnkSelectScreen* self) {
-    f32 ratio;
-    f32 offset;
-    s32 frame;
-    s32 moveFrame;
-
-    if (self->mColorFrame < 30) {
-        ratio = self->mColorFrame * self->mColorFrame / lbl_805435F8;
-    } else {
-        ratio = lbl_805435E8 - (self->mColorFrame - 30) * (self->mColorFrame - 30) / lbl_805435F8;
-    }
-
-    moveFrame = self->mMoveFrame;
-    frame = 10 - moveFrame;
-    if (moveFrame < 5) {
-        frame = moveFrame;
-    }
-    offset = lbl_805435FC * (frame * frame) / lbl_80543600;
+    f32 ratio = getColorRatio(self);
+    f32 offset = getMoveOffset(self);
 
     if (self->unk_0x80 == 0) {
         fn_80402E08(self->unk_0x50, lbl_80543604, offset);

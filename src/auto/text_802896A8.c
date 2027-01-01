@@ -146,6 +146,31 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX
     mtx[2][2] = scaleZ * (cosX * cosY);
 }
 
+/* same, scaled along x and z only */
+static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const UnkVec2& scale) {
+    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
+    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
+    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
+    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
+    f32 scaleX = scale.x;
+    f32 scaleZ = scale.y;
+    f32 cosXcosZ = cosX * cosZ;
+    f32 sinXsinY = sinX * sinY;
+    f32 cosXsinZ = cosX * sinZ;
+
+    mtx[0][0] = scaleX * (cosY * cosZ);
+    mtx[1][0] = scaleX * (cosY * sinZ);
+    mtx[2][0] = scaleX * -sinY;
+    mtx[0][1] = 1.0f * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = 1.0f * (sinXsinY * sinZ + cosXcosZ);
+    mtx[2][1] = 1.0f * (sinX * cosY);
+    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scaleZ * (cosX * cosY);
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 

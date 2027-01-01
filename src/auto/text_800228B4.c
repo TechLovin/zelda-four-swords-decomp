@@ -458,10 +458,7 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
 /* new JAISe(self, strategyMgr, priority) */
 static inline JAISe* JAISe_new(JAISeMgr* self, u32 priority) {
     JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));
-    if (se != 0) {
-        se = fn_80021F24(se, self, self->unk_0x10, priority);
-    }
-    return se;
+    return se != 0 ? fn_80021F24(se, self, self->unk_0x10, priority) : se;
 }
 
 /* JAISeMgr::newSe_ */

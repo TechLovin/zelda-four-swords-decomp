@@ -6938,18 +6938,6 @@ extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32
 
 #pragma cplusplus reset
 
-#ifndef GXWGFifo
-/* the GX write gather pipe */
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    f32 f32;
-} PPCWGPipe;
-
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
-#endif
-
 #define GX_LOAD_INDX_A 0x20
 #define GX_LOAD_INDX_B 0x28
 

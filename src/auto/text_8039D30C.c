@@ -60,7 +60,7 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
-static inline u8 getIconLine(UnkStruct_8039A510* self, s32 icon) {
+static inline s32 getIconLine(UnkStruct_8039A510* self, s32 icon) {
     return self->unk_0x1EE[icon];
 }
 
@@ -115,33 +115,25 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
     switch (self->unk_0x2D4) {
         case 0:
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            self->unk_0x2C0[self->unk_0x2D0++] = offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+            self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset);
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            if (self->unk_0x2D8->unk_0x1A1 &&
-                self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1 == 0) {
-                self->unk_0x2C0[self->unk_0x2D0++] = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] + 0x20;
+            if (self->unk_0x2D8->unk_0x1A1 && isFirstLine(getIconLine(&self->unk_0x038, self->unk_0x2D4),
+                                                          getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
+                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x20);
             } else {
-                self->unk_0x2C0[self->unk_0x2D0++] = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1 + 0x20;
+                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x1F);
             }
             break;
-        case 1: {
-            s32 column = offset;
-            column += self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+        case 1:
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            self->unk_0x2C0[self->unk_0x2D0++] = column + 0x40;
+            self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + 0x40;
             self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-            if (self->unk_0x2D8->unk_0x1A1 &&
-                isFirstLine((u8)(s32)self->unk_0x038.unk_0x1EE[self->unk_0x2D4], self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C])) {
-                s32 code = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + 0x60;
-                code -= self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
-                self->unk_0x2C0[self->unk_0x2D0++] = code;
+            if (self->unk_0x2D8->unk_0x1A1 && getNextIconLineCode(self, 0) - 1 == 0) {
+                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x60);
             } else {
-                s32 code = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + 0x5F;
-                code -= self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
-                self->unk_0x2C0[self->unk_0x2D0++] = code;
+                self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, 0x5F);
             }
             break;
-        }
         case 2:
             addIconPos(self, offset, 0x80);
             break;

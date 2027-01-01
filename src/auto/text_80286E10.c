@@ -60,45 +60,69 @@ u32 fn_80309D6C(void* self, s32 port, u32 mask);
 s32 fn_8030AAF4(s32 player);
 
 void fn_80286E10(UnkPlayer* self) {
-    if (self->unk_0x1220 <= 0 && self->unk_0x1216 != 1 && !isGroupBusy(self) && !fn_80240808(self)) {
-        s32 player = self->mIndex;
+    s32 next;
+    s32 current;
+    s32 oldTurn;
+    s32 player;
+    s32 i;
 
-        if (fn_802486A0(self) == 4) {
-            player = fn_8022EA0C(self->mIndex);
-        }
+    if (self->unk_0x1220 > 0) {
+        return;
+    }
+    if (self->unk_0x1216 == 1) {
+        return;
+    }
 
-        if (!fn_80230188(player) && fn_8023E724(player)->z <= lbl_80540410 && !fn_8023EA28(player) &&
-            !fn_80234ECC(player) && !fn_80235274(player) && !fn_80234CF8(player) && !fn_80234C5C(player) &&
-            !fn_80235744(player) && !fn_802353AC(player) && !fn_80233DA4(player) && !fn_80233EDC(player) &&
-            !fn_80234E30(player) && fn_80248970(self) >= 2 && self->unk_0x121E == 0 &&
-            fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), 0x400) != 0) {
-            if (fn_802486A0(self) == 4) {
-                s32 oldTurn = self->mTurn;
-                s32 current = fn_8022EA0C(self->mIndex);
-                s32 next;
-
-                do {
-                    self->mTurn++;
-                    if (self->mTurn >= fn_80248970(self)) {
-                        self->mTurn = 0;
-                    }
-                    next = fn_8022EA0C(self->mIndex);
-                    if (!fn_80234134(next) && !fn_8023EA28(next) &&
-                        fn_8022BC38(next, fn_8023DE58(current), fn_8023E724(current))) {
-                        break;
-                    }
-                } while (oldTurn != self->mTurn);
-
-                if (oldTurn != self->mTurn) {
-                    fn_80230FD0(next, 0x10010);
-                    if (fn_8023ED8C(current)) {
-                        fn_8023105C(fn_8023ECF0(current));
-                        fn_802310F8(current);
-                    }
-                }
-            } else {
-                fn_80248004(self, 4, 1);
+    for (i = 0; i < 4; i++) {
+        if (fn_8022E438(self->mIndex, i)) {
+            if (fn_80236B50(i)) {
+                return;
             }
+            if (fn_8022D75C(i)) {
+                return;
+            }
+        }
+    }
+
+    if (fn_80240808(self)) {
+        return;
+    }
+
+    player = self->mIndex;
+    if (fn_802486A0(self) == 4) {
+        player = fn_8022EA0C(self->mIndex);
+    }
+
+    if (!fn_80230188(player) && fn_8023E724(player)->z <= lbl_80540410 && !fn_8023EA28(player) &&
+        !fn_80234ECC(player) && !fn_80235274(player) && !fn_80234CF8(player) && !fn_80234C5C(player) &&
+        !fn_80235744(player) && !fn_802353AC(player) && !fn_80233DA4(player) && !fn_80233EDC(player) &&
+        !fn_80234E30(player) && fn_80248970(self) >= 2 && self->unk_0x121E == 0 &&
+        fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), 0x400) != 0) {
+        if (fn_802486A0(self) == 4) {
+            oldTurn = self->mTurn;
+            current = fn_8022EA0C(self->mIndex);
+
+            do {
+                self->mTurn++;
+                if (self->mTurn >= fn_80248970(self)) {
+                    self->mTurn = 0;
+                }
+                next = fn_8022EA0C(self->mIndex);
+                if (!fn_80234134(next) && !fn_8023EA28(next) &&
+                    fn_8022BC38(next, fn_8023DE58(current), fn_8023E724(current))) {
+                    break;
+                }
+            } while (oldTurn != self->mTurn);
+
+            if (oldTurn != self->mTurn) {
+                fn_80230FD0(next, 0x10010);
+                if (fn_8023ED8C(current)) {
+                    fn_8023105C(fn_8023ECF0(current));
+                    fn_802310F8(current);
+                }
+            }
+        } else {
+            fn_80248004(self, 4, 1);
         }
     }
 }

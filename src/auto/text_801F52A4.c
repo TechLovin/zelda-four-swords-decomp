@@ -84,9 +84,7 @@ static inline s32 getDropTable(const UnkActor* self) {
     return self->unk_0x18C;
 }
 
-static inline f32 getX(const UnkActor* self) {
-    return self->mPos.x;
-}
+
 
 /* does the actor drop something? */
 static inline BOOL rollDropChance(s32 table) {

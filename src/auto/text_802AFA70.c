@@ -141,3 +141,27 @@ static inline void drawSob(UnkActor_802AFA70* self, UnkDrawParams* params) {
     fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x240 + 0x10, 0, 0, -1);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_802AFA70(UnkActor_802AFA70* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = -3;
+    switch (self->mState) {
+        case 0:
+            params.mPaletteMap.unk_0x10.rgba.a = 0x60;
+            drawSob(self, &params);
+            break;
+        case 1:
+        case 3:
+            if (self->mIsVisible) {
+                params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+                drawSob(self, &params);
+            }
+            break;
+        case 2:
+            break;
+    }
+}
+#pragma cplusplus reset

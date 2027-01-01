@@ -2736,7 +2736,30 @@ u32 fn_800419AC(void);                                              /* OSGetStac
 struct OSThread* fn_80045214(void);                                 /* OSGetCurrentThread */
 s32 fn_80045FCC(struct OSThread* thread);                           /* OSSuspendThread */
 extern OSContext lbl_804BA1D0;     /* the context panic_f reports */
-extern const char lbl_8045E934[]; /* "%s in \"%s\" on line %d\n" */
+
+#pragma readonly_strings on
+
+/* JUTException::sCpuExpName */
+const char* lbl_804993D0[17] = {
+    "SYSTEM RESET",
+    "MACHINE CHECK",
+    "DSI",
+    "ISI",
+    "EXTERNAL INTERRUPT",
+    "ALIGNMENT",
+    "PROGRAM",
+    "FLOATING POINT",
+    "DECREMENTER",
+    "SYSTEM CALL",
+    "TRACE",
+    "PERFORMACE MONITOR",
+    "BREAK POINT",
+    "SYSTEM INTERRUPT",
+    "THERMAL INTERRUPT",
+    "PROTECTION",
+    "FLOATING POINT",
+};
+
 void fn_8008A324(const char* file, int line, const char* format, ...) {
     va_list args;
     char buffer[256];
@@ -2755,10 +2778,10 @@ void fn_8008A324(const char* file, int line, const char* format, ...) {
     lbl_804BA1B0.mDsisr = 0;
     lbl_804BA1B0.mDar = 0;
     if (lbl_8053A914 == NULL || (lbl_8053A914 != NULL && (lbl_8053A914->mOutput & 2) == 0)) {
-        OSReport(lbl_8045E934, buffer, file, line);
+        OSReport("%s in \"%s\" on line %d\n", buffer, file, line);
     }
     if (lbl_8053A914 != NULL) {
-        fn_80088684(lbl_8053A914, lbl_8045E934, buffer, file, line);
+        fn_80088684(lbl_8053A914, "%s in \"%s\" on line %d\n", buffer, file, line);
     }
     fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, OS_MESSAGE_BLOCK);
     fn_80045FCC(fn_80045214());

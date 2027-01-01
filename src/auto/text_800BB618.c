@@ -1159,9 +1159,15 @@ s32 fn_800BC9CC(void) {
 
 #pragma cplusplus on
 extern "C" void fn_800BC9D4(J3DShapePacket* self) {
-    if (!(self->base.mFlags & 0x10) && self->mpShape != NULL) {
+    if (!(self->base.mFlags & J3DPktFlag_Hidden) && self->mpShape != 0) {
         J3DShapePacket_prepareDraw(self);
-        if (self->base.mpDisplayListObj != NULL) {
+        if (self->base.mpTexMtxObj != 0) {
+            lbl_8053AA20 = self->mpShape->mMaterial->mTexGenBlock;
+            lbl_8053AA24 = self->base.mpTexMtxObj;
+        } else {
+            lbl_8053AA20 = 0;
+        }
+        if (self->base.mpDisplayListObj != 0) {
             fn_800BC2DC(self->base.mpDisplayListObj);
         }
         self->mpShape->draw();

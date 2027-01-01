@@ -51,10 +51,7 @@ struct UnkStruct_8053AD78 {
     /* at least 1 */
     s32 getSeconds() const {
         s32 seconds = unk_0x44 / 60 % 60;
-        if (seconds == 0) {
-            return 1;
-        }
-        return seconds;
+        return seconds != 0 ? seconds : 1;
     }
 
     /* 0x00 */ u8 unk_0x00[0x44];
@@ -197,9 +194,6 @@ public:
 
 #pragma cplusplus on
 extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const char* text) {
-    s32 frames;
-    s32 seconds;
-
     self->unk_0x2D8->resetFlags();
     self->unk_0x2C0[0] = 0;
     self->unk_0x2C4[0] = 0;
@@ -216,13 +210,7 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
     self->mMeasure.unk_0x38 = self->unk_0x2BC;
     self->mMeasure.setParams(self->unk_0x2D8->unk_0x190, self->unk_0x2D8->unk_0x192, self->unk_0x2D8->unk_0x178,
                              self->unk_0x2D8->unk_0x17C);
-
-    frames = lbl_8053AD78->unk_0x44;
-    seconds = frames / 60 % 60;
-    if (seconds == 0) {
-        seconds = 1;
-    }
-    self->mMeasure.setTime(frames / 3600, seconds);
+    self->mMeasure.setTime(lbl_8053AD78->getMinutes(), lbl_8053AD78->getSeconds());
     TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
     fn_8007891C(&self->mMeasure, 0);
 

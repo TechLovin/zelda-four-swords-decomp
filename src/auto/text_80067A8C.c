@@ -548,6 +548,8 @@ extern "C" void fn_800779FC(TProcessor* self, u32 tag, const void* data, u32 siz
 
 /* JMessage::TControl */
 struct TControl {
+    void clearStack() { unk_0x24 = 0; }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ TProcessor* mSequenceProcessor;
     /* 0x08 */ TProcessor* mRenderingProcessor;

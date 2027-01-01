@@ -168,11 +168,11 @@ static inline void Vec2f_scale(Vec2f* self, f32 scale) {
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
-    f32 length = Vec2f_squared(self);
+    if (!(self->x * self->x + self->y * self->y <= lbl_8053EFE0 * lbl_80539D44[0])) {
+        f32 scale = lengthSquared(self->x, self->y);
 
-    if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
-        length = invSqrt(length);
-        Vec2f_scale(self, length);
+        scale = invSqrt(scale);
+        Vec2f_scale(self, scale);
     }
 }
 

@@ -90,6 +90,21 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
+
+static inline void Vec2f_addTo(Vec2f* v, const Vec2f* other) {
+    v->x += other->x;
+    v->y += other->y;
+}
+
+static inline void Vec2f_subFrom(Vec2f* v, const Vec2f* other) {
+    v->x -= other->x;
+    v->y -= other->y;
+}
+
 static inline Vec2f Vec2f_add(const Vec2f* a, const Vec2f* b) {
     Vec2f result;
 
@@ -108,4 +123,78 @@ static inline Vec2f Vec2f_sub(const Vec2f* a, const Vec2f* b) {
     result.x -= b->x;
     result.y -= b->y;
     return result;
+}
+
+void fn_801C0634(UnkActor* self) {
+    Vec2f diff;
+    Vec2f pos;
+    Vec2f offset;
+    Vec2f newPos;
+    Vec2f dir;
+    Vec2f center;
+    Vec2f rotated;
+    f32 length;
+    f32 distance;
+    s16 turn;
+
+    Vec2f_set(&diff, self->mTargetPos.x, self->mTargetPos.y);
+    Vec2f_subFrom(&diff, &self->mCenter);
+    Vec2f_set(&dir, diff.x, diff.y);
+    length = lengthSquared(dir.x, dir.y);
+    if (!(length <= lbl_8053ED6C * lbl_80539D44[0])) {
+        length = invSqrt(length);
+        dir.x *= length;
+        dir.y *= length;
+    }
+    dir.x *= self->mRadius;
+    dir.y *= self->mRadius;
+
+    if (self->unk_0x2A8 >= 0) {
+        const Vec2f* playerPos = fn_8023E724(self->unk_0x2A8);
+        center.x = playerPos->x;
+        center.y = playerPos->y;
+    } else {
+        center.x = self->unk_0x24.x;
+        center.y = self->unk_0x24.y;
+    }
+    fn_801CD8E4(&self->mCenter.x, center.x, lbl_8053ED30, lbl_8053ED34);
+    fn_801CD8E4(&self->mCenter.y, center.y, lbl_8053ED30, lbl_8053ED34);
+
+    Vec2f_set(&pos, self->mCenter.x, self->mCenter.y);
+    Vec2f_addTo(&pos, &dir);
+    fn_801CD8E4(&self->mTargetPos.x, pos.x, lbl_8053ED78, lbl_8053ED34);
+    fn_801CD8E4(&self->mTargetPos.y, pos.y, lbl_8053ED78, lbl_8053ED34);
+
+    Vec2f_set(&offset, self->mTargetPos.x, self->mTargetPos.y);
+    Vec2f_subFrom(&offset, &self->mCenter);
+    if (self->unk_0x2A8 >= 0) {
+        distance = fastSqrt(fn_801D0DA0(self, self->unk_0x2A8, &self->mPos));
+    } else {
+        distance = fastSqrt(square(self->unk_0x24.x - self->mPos.x) + square(self->unk_0x24.y - self->mPos.y));
+    }
+
+    turn = self->mTurnSpeed;
+    if (distance > lbl_8053ED7C) {
+        s16 speed = lbl_8053ED30 / distance * (turn * self->mRadius);
+
+        if (speed > turn) {
+            speed = turn;
+        } else if (speed < 0x100) {
+            speed = 0x100;
+        }
+        turn = speed;
+    }
+    if (self->mState == 5) {
+        turn = (lbl_8053ED30 - lbl_8053ED78 * (20 - self->unk_0x24C)) * turn;
+    }
+    if (self->mFlags & 0x2000) {
+        turn = -turn;
+    }
+
+    rotated.x = offset.x * cosShort(-turn) - offset.y * sinShort(-turn);
+    rotated.y = offset.x * sinShort(-turn) + offset.y * cosShort(-turn);
+    Vec2f_set(&newPos, self->mCenter.x, self->mCenter.y);
+    Vec2f_addTo(&newPos, &rotated);
+    self->mTargetPos.x = newPos.x;
+    self->mTargetPos.y = newPos.y;
 }

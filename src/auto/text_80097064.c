@@ -2982,7 +2982,7 @@ extern "C" void fn_8009F150(J2DPicture* self, f32 x, f32 y) {
 }
 
 #pragma cplusplus on
-#pragma auto_inline off
+/* J2DTextBox::drawSelf(f32, f32, Mtx*) */
 extern "C" void fn_8009F1B8(J2DTextBox* self, f32 x, f32 y, Mtx* mtx) {
     J2DPane* pane = (J2DPane*)self;
     J2DPrint print;
@@ -3006,7 +3006,6 @@ extern "C" void fn_8009F1B8(J2DTextBox* self, f32 x, f32 y, Mtx* mtx) {
     }
     fn_8009AC20(&print, -1);
 }
-#pragma auto_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

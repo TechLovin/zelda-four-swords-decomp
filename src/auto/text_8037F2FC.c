@@ -43,20 +43,14 @@ public:
     }
     void setFontSize(TFontSize size) { setFontSize(size.mSizeX, size.mSizeY); }
 
-    void setCharColor(JUTColor color) { mCharColor = color; }
-    void setGradColor(JUTColor color) { mGradColor = color; }
-    void setFontColor(JUTColor color) {
-        setCharColor(color);
-        setGradColor(color);
-    }
     void setFontColor(JUTColor charColor, JUTColor gradColor) {
-        mCharColor = charColor;
-        mGradColor = gradColor;
+        mCharColor.set(charColor.r, charColor.g, charColor.b, charColor.a);
+        mGradColor.set(gradColor.r, gradColor.g, gradColor.b, gradColor.a);
     }
 
     /* 0x000 */ u8 unk_0x000[0x104];
-    /* 0x104 */ GXColor mCharColor;
-    /* 0x108 */ GXColor mGradColor;
+    /* 0x104 */ JUTColor mCharColor;
+    /* 0x108 */ JUTColor mGradColor;
     /* 0x10C */ u8 unk_0x10C[0x11C - 0x10C];
     /* 0x11C */ f32 mFontSizeX;
     /* 0x120 */ f32 mFontSizeY;

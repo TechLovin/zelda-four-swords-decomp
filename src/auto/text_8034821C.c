@@ -10,15 +10,21 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f;
 
-typedef struct UnkActor_8034821C UnkActor_8034821C;
-
-typedef struct UnkActorVtable_8034821C {
-    /* 0x00 */ void* unk_0x00[0x34 / 4];
-    /* 0x34 */ u8 (*isSwitchOn)(UnkActor_8034821C* self);
-} UnkActorVtable_8034821C;
-
+#pragma cplusplus on
 struct UnkActor_8034821C {
-    /* 0x000 */ UnkActorVtable_8034821C* vtable;
+    /* 0x08 */ virtual void unk_vt08();
+    /* 0x0C */ virtual void unk_vt0C();
+    /* 0x10 */ virtual void unk_vt10();
+    /* 0x14 */ virtual void unk_vt14();
+    /* 0x18 */ virtual void unk_vt18();
+    /* 0x1C */ virtual void unk_vt1C();
+    /* 0x20 */ virtual void unk_vt20();
+    /* 0x24 */ virtual void unk_vt24();
+    /* 0x28 */ virtual void unk_vt28();
+    /* 0x2C */ virtual void unk_vt2C();
+    /* 0x30 */ virtual void unk_vt30();
+    /* 0x34 */ virtual u8 isSwitchOn();
+
     /* 0x004 */ u8 unk_0x004[0xC - 0x4];
     /* 0x00C */ Vec3f mPos;
     /* 0x018 */ u8 unk_0x018[0x230 - 0x18];
@@ -30,6 +36,9 @@ struct UnkActor_8034821C {
     /* 0x244 */ s32 mDirection;  // type 2: 1 forward, -1 backward, 0 stopped
     /* 0x248 */ u8 unk_0x248;    // type 2: sound 3 was played
 };
+#pragma cplusplus reset
+
+typedef struct UnkActor_8034821C UnkActor_8034821C;
 
 typedef struct UnkModel_8034821C {
     /* 0x00 */ Vec3f mPos;
@@ -67,4 +76,7 @@ static inline void UnkModel_8034821C_show(UnkModel_8034821C* self, const Vec3f* 
         self->mPos.z = pos->z;
         self->mRatio = ratio;
     }
+}
+
+void fn_8034821C(UnkActor_8034821C* self) {
 }

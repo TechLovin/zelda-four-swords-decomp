@@ -248,8 +248,8 @@ void fn_8030E154(UnkView_8030E5BC* self) {
             fn_8030CB10(self, &view, distance);
             self->unk_0x858 = getFbWidth(lbl_8053A980) / (view.right - view.left);
 
-            Vec3f_set(&topLeft, view.left, view.top, distance);
             Vec3f_set(&topRight, view.right, view.top, distance);
+            Vec3f_set(&topLeft, view.left, view.top, distance);
             Vec3f_add(&center, &topLeft, &topRight);
             Vec3f_scale(&center, lbl_805416E8);
             fn_80459624(lbl_8053AF80, &center, self->mViewMtx, 0);

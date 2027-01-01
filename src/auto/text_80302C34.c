@@ -114,21 +114,6 @@ static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     }
 }
 
-static inline s32 signExtend(s32 value, s32 bits) {
-    s32 highBits = -1;
-
-    highBits <<= bits;
-    return value | highBits;
-}
-
-static inline void UnkPaletteMap_fill(UnkPaletteMap* self, u8 palette) {
-    s32 i;
-
-    for (i = 0; i < 16; i++) {
-        self->mEntries[i] = palette;
-    }
-}
-
 static inline void UnkDrawParams_init(UnkDrawParams* self) {
     UnkPaletteMap_init(&self->mPaletteMap);
     self->mPaletteMap.unk_0x10.value = -1;
@@ -175,13 +160,12 @@ void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask,
         return;
     }
 
+    /* past the hidden position: negative coordinates */
     if (x >= SPRITE_X_HIDDEN) {
-        x = (x & 0xFF) | ~0xFF;
+        x |= ~0xFF;
     }
     if (y >= SPRITE_Y_HIDDEN) {
-        s32 highBits = ~0xFF;
-        highBits |= y;
-        y = highBits;
+        y |= ~0xFF;
     }
     tile = (sprite->mTileHigh << 8) | sprite->mTileLow;
 

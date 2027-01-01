@@ -134,8 +134,8 @@ static inline void setRangeCentered(CameraRange* range, f32 x, f32 y, f32 halfWi
     setRange(range, x - halfWidth, y - halfHeight, halfWidth + x, halfHeight + y);
 }
 
-static inline s32 getFramesSince(UnkClass_8011921C* demo, s32 start) {
-    return demo->mFrame - start;
+static inline s32 getFrame(UnkClass_8011921C* self) {
+    return self->mFrame;
 }
 
 static inline void setRangeAround(CameraRange* range, f32 x, f32 y) {

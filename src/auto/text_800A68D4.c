@@ -1625,6 +1625,44 @@ extern "C" bool fn_800A78C4(J2DTevBlock1* self, u32 index, JUTTexture* texture) 
     return true;
 }
 
+extern "C" bool fn_800A796C(J2DTevBlock1* self, u32 index, const ResTIMG* img) {
+    if (index != 0) {
+        return false;
+    }
+    if (self->mTexture[0] == NULL) {
+        if (img != NULL) {
+            self->mTexture[0] = new JUTTexture(img, 0);
+            if (self->mTexture[0] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag = (self->mUndeleteFlag & 0x80) | 1;
+        } else {
+            self->mUndeleteFlag &= 0x80;
+        }
+    } else if (self->mUndeleteFlag & 1) {
+        if (img != NULL) {
+            fn_800923D8(self->mTexture[0], img, 0);
+        } else {
+            dtor_80092364(self->mTexture[0], 1);
+            self->mTexture[0] = 0;
+            self->mUndeleteFlag &= 0x80;
+        }
+    } else {
+        self->mTexture[0] = 0;
+        if (img != NULL) {
+            self->mTexture[0] = new JUTTexture(img, 0);
+            if (self->mTexture[0] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag = (self->mUndeleteFlag & 0x80) | 1;
+        }
+    }
+    dtor_80084580(self->mPalette[0]);
+    self->mPalette[0] = 0;
+    self->mTexNo[0] = 0xFFFF;
+    return true;
+}
+
 extern "C" bool fn_800A7B04(J2DTevBlock1* self, u32 index, JUTTexture* texture) {
     if (index != 0) {
         return false;

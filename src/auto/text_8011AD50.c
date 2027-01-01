@@ -110,16 +110,6 @@ void fn_801D1C18(UnkAnim* anim);
 s32 fn_8023AF14(const Box2f* box, s32 layer, f32 arg2, u8 arg3); /* index of the player in the box, or -1 */
 }
 
-static inline void Box2f_moveX(Box2f* box, f32 x) {
-    box->minX += x;
-    box->maxX += x;
-}
-
-static inline void Box2f_moveY(Box2f* box, f32 y) {
-    box->minY += y;
-    box->maxY += y;
-}
-
 static inline void Actor_getBox(const Actor* self, Box2f* box) {
     box->minX = self->unk_0x060.minX;
     box->minY = self->unk_0x060.minY;

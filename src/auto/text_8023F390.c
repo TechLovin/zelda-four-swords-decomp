@@ -99,6 +99,9 @@ static inline void updateSound(void) {
 
 void fn_8023F390(void) {
     s32 i;
+    s32 j;
+    s32 k;
+    s32 l;
 
     for (i = 0; i < 4; i++) {
         fn_80253E6C(getPlayer(i));
@@ -106,29 +109,19 @@ void fn_8023F390(void) {
     if (lbl_8053AAF8->unk_0x94 == 1) {
         return;
     }
-    for (i = 0; i < 4; i++) {
-        fn_80252FC0(getPlayer(i));
+    for (j = 0; j < 4; j++) {
+        fn_80252FC0(getPlayer(j));
     }
-    for (i = 0; i < 4; i++) {
-        getPlayer(i)->unk_0x434 = 0;
-        getPlayer(i)->unk_0x435 = 0;
+    for (k = 0; k < 4; k++) {
+        getPlayer(k)->unk_0x434 = 0;
+        getPlayer(k)->unk_0x435 = 0;
     }
     fn_80232A0C();
     if (lbl_8053AAF8->unk_0x7F) {
         fn_80231DE4();
     }
-    for (i = 0; i < 4; i++) {
-        fn_80252FBC(getPlayer(i));
+    for (l = 0; l < 4; l++) {
+        fn_80252FBC(getPlayer(l));
     }
-    if (lbl_8053AC90 != NULL) {
-        s32 j;
-
-        for (j = 0; j < 4; j++) {
-            if (isPlayerActive(j) && !callPlayer_80240670(j) && getPlayerLayer(j) < 8) {
-                fn_80457DFC(lbl_8053AF80, 0);
-                return;
-            }
-        }
-        fn_80457DFC(lbl_8053AF80, 1);
-    }
+    updateSound();
 }

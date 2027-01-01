@@ -374,6 +374,23 @@ extern const char lbl_8045E1D4[];  /* "illegal archive." */
 extern const char lbl_8053B6E8[3]; /* "%s" */
 }
 
+extern "C" {
+void DCInvalidateRange(void* addr, u32 length);
+void* fn_800795F0(u32 address, void* buffer, u32 size, s32 expandSwitch, u32 bufferSize, JKRHeap* heap, s32 id,
+                  u32* resourceSize); /* JKRAram::aramToMainRam */
+void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize); /* JKRDvdRipper::loadToMainRAM */
+
+extern const char lbl_8045E1C0[]; /* "JKRCompArchive.cpp" */
+extern const char lbl_8045E1E8[]; /* "illegal resource." */
+extern const char lbl_8053B6E8[3]; /* "%s" */
+}
+
+/* Size of the data once expanded, from the header of a SZP / SZS file */
+inline u32 JKRDecompExpandSize(const u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
 /* JSystem's JKRCompArchive; member names from there */
 struct JKRCompArchive {
     /* 0x00 */ JKRArchive mArchive;

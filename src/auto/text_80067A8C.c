@@ -1560,7 +1560,7 @@ int fn_8006A850(FILE* file) {
     if (file->file_mode.file_kind == 0) {
         return 0;
     }
-    flush_result = _fflush(file);
+    flush_result = fn_8006A718(file);
     close_result = file->close_proc(file->handle);
     file->file_mode.file_kind = 0;
     file->handle = NULL;

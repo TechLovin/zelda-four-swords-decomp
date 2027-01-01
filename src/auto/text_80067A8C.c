@@ -1536,6 +1536,26 @@ int fn_8006A718(FILE* file) {
     return 0;
 }
 
+int fn_8006A850(FILE* file) {
+    int flush_result;
+    int close_result;
+
+    if (file == NULL) {
+        return -1;
+    }
+    if (file->file_mode.file_kind == 0) {
+        return 0;
+    }
+    flush_result = _fflush(file);
+    close_result = file->close_proc(file->handle);
+    file->file_mode.file_kind = 0;
+    file->handle = NULL;
+    if (file->file_state.free_buffer) {
+        fn_80067D38(file->buffer);
+    }
+    return (flush_result || close_result) ? -1 : 0;
+}
+
 #pragma auto_inline reset
 
 int fseek(FILE* file, s32 offset, int whence) {
@@ -3587,6 +3607,14 @@ void UnlockedHandler(s32 chan, OSContext* context) {
 
     EXIGetID(chan, 0, &id);
 }
+
+/* EXIUart.c */
+#define EXI_MAGIC 0xA5FF005A
+
+extern s32 lbl_8053A770; /* Chan */
+extern s32 lbl_8053A774; /* Dev */
+extern u32 lbl_8053A778; /* Enabled */
+extern u32 lbl_8053A77C; /* BarnacleEnabled */
 
 #pragma dont_inline on
 BOOL fn_800735F0(s32 chan, u32 dev, u32* revision) {

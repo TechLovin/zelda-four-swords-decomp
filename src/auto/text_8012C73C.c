@@ -109,3 +109,38 @@ static inline void startFade(UnkStruct_8053AB10_30* fade) {
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8012C73C(UnkClass_8012B0D8* self) {
+    if (self->unk_0x258 != 0) {
+        self->unk_0x258--;
+    } else if (lbl_8053AF80->unk_0x58 != 0x0100001C) {
+        fn_80458FF0(lbl_8053AF80, 0x0100001C, 0, 0);
+    }
+    if (self->unk_0x3F0 != 0) {
+        self->unk_0x3F0--;
+    }
+    if (self->unk_0x2BC != 0) {
+        self->unk_0x2BC--;
+    }
+    if (self->unk_0x250 != 0) {
+        self->unk_0x250--;
+    }
+
+    startFade(lbl_8053AB10->unk_0x30);
+    lbl_8053AB10->unk_0x24->unk_0x17C = 1;
+
+    if (isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C) && self->mState >= 3 && self->mState <= 9) {
+        lbl_8053AAF8->unk_0x85 = 2;
+        if (fn_80309C4C(lbl_8053AD30, 0x1000, -1)) {
+            self->unk_0x404 = 1;
+            fn_80387494(0);
+            fn_80119958(fn_80119DD0());
+            self->mState = 9;
+            self->unk_0x250 = 0;
+        }
+    }
+
+    (self->*lbl_8049E6EC[self->mState])();
+}
+#pragma cplusplus reset

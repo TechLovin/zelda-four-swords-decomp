@@ -61,7 +61,7 @@ typedef struct UnkActor_80201D00 {
     /* 0x3C0 */ void* unk_0x3C0[3];
 } UnkActor_80201D00;
 
-extern const SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
+extern SinCosEntry lbl_8052EBC0[]; // JMath sin/cos table, 2048 entries
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern s32 lbl_8053AB88;
 

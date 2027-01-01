@@ -264,6 +264,10 @@ extern OSErrorHandler __OSErrorTable[];
 #define FPSCR_ENABLE_BITS 0xF8
 #define FPSCR_NI 0x04
 
+// Dolphin SDK OSError.c
+#define MSR_FP 0x2000 // floating-point available
+#define FPSCR_EXCEPTION_BITS 0x9FFA0700 // FX, OX, UX, ZX, XX, every VX cause and FI
+
 extern u32 lbl_80539C10; // __OSFpscrEnableBits
 extern void fn_800419D8(OSContext* context, u32 pc, u32 newsp); // OSInitContext
 extern void fn_80045A04(void* val); // OSExitThread
@@ -2691,6 +2695,7 @@ void OSSetArenaLo(s32 newLo) {
 extern u8 DSPInitCode_80495800[128];
 #pragma dont_inline on
 #pragma use_lmw_stmw on
+#pragma scheduling off
 void __OSInitAudioSystem(void) {
     u16 reg;
     u32 start;
@@ -2752,6 +2757,7 @@ void __OSInitAudioSystem(void) {
 
     memcpy((void*)0x81000000, (u8*)OSGetArenaHi() - 128, 128);
 }
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
@@ -4393,6 +4399,35 @@ void fn_80046464(s32 days, OSCalendarTime* td) {
     td->mon = month;
     td->mday = days - md[month] + 1;
 }
+
+#pragma use_lmw_stmw on
+void fn_80046600(s64 ticks, OSCalendarTime* td) {
+    s32 days;
+    s32 secs;
+    s64 d;
+
+    d = ticks % OSSecondsToTicks((s64)1);
+    if (d < 0) {
+        d += OSSecondsToTicks((s64)1);
+    }
+    td->usec = (d * 8) / (OS_TIMER_CLOCK / 125000) % 1000;
+    td->msec = d / (OS_TIMER_CLOCK / 1000) % 1000;
+
+    ticks -= d;
+    days = ticks / OSSecondsToTicks((s64)1) / 86400 + 730485;
+    secs = ticks / OSSecondsToTicks((s64)1) % 86400;
+    if (secs < 0) {
+        days -= 1;
+        secs += 86400;
+    }
+
+    fn_80046464(days, td);
+    td->hour = secs / 60 / 60;
+    td->min = secs / 60 % 60;
+    td->sec = secs % 60;
+}
+#pragma use_lmw_stmw reset
+
 #pragma peephole reset
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
@@ -5913,12 +5948,12 @@ VITiming* fn_8004BAD8(VITVMode mode) {
 #pragma dont_inline on
 void fn_8004BB78(VITVMode mode) {
     VITiming* tm;
-    u32 nonInter;
     u32 tv;
+    u32 nonInter;
     volatile u32 a;
 
-    nonInter = mode & 2;
     tv = (u32)mode >> 2;
+    nonInter = mode & 2;
 
     *(u32*)OSPhysicalToCached(0xCC) = tv;
 
@@ -10431,6 +10466,89 @@ void fn_8005CB74(GXColor color, u32 z) {
     __GXData->bpSent = 0;
 }
 
+#pragma use_lmw_stmw on
+void fn_8005CBEC(u8 aa, const u8 sample_pattern[12][2], u8 vf, const u8 vfilter[7]) {
+    u32 msLoc[4];
+    u32 coeff0;
+    u32 coeff1;
+
+    if (aa) {
+        msLoc[0] = 0;
+        SET_REG_FIELD(msLoc[0], 4, 0, sample_pattern[0][0]);
+        SET_REG_FIELD(msLoc[0], 4, 4, sample_pattern[0][1]);
+        SET_REG_FIELD(msLoc[0], 4, 8, sample_pattern[1][0]);
+        SET_REG_FIELD(msLoc[0], 4, 12, sample_pattern[1][1]);
+        SET_REG_FIELD(msLoc[0], 4, 16, sample_pattern[2][0]);
+        SET_REG_FIELD(msLoc[0], 4, 20, sample_pattern[2][1]);
+        SET_REG_FIELD(msLoc[0], 8, 24, 1);
+
+        msLoc[1] = 0;
+        SET_REG_FIELD(msLoc[1], 4, 0, sample_pattern[3][0]);
+        SET_REG_FIELD(msLoc[1], 4, 4, sample_pattern[3][1]);
+        SET_REG_FIELD(msLoc[1], 4, 8, sample_pattern[4][0]);
+        SET_REG_FIELD(msLoc[1], 4, 12, sample_pattern[4][1]);
+        SET_REG_FIELD(msLoc[1], 4, 16, sample_pattern[5][0]);
+        SET_REG_FIELD(msLoc[1], 4, 20, sample_pattern[5][1]);
+        SET_REG_FIELD(msLoc[1], 8, 24, 2);
+
+        msLoc[2] = 0;
+        SET_REG_FIELD(msLoc[2], 4, 0, sample_pattern[6][0]);
+        SET_REG_FIELD(msLoc[2], 4, 4, sample_pattern[6][1]);
+        SET_REG_FIELD(msLoc[2], 4, 8, sample_pattern[7][0]);
+        SET_REG_FIELD(msLoc[2], 4, 12, sample_pattern[7][1]);
+        SET_REG_FIELD(msLoc[2], 4, 16, sample_pattern[8][0]);
+        SET_REG_FIELD(msLoc[2], 4, 20, sample_pattern[8][1]);
+        SET_REG_FIELD(msLoc[2], 8, 24, 3);
+
+        msLoc[3] = 0;
+        SET_REG_FIELD(msLoc[3], 4, 0, sample_pattern[9][0]);
+        SET_REG_FIELD(msLoc[3], 4, 4, sample_pattern[9][1]);
+        SET_REG_FIELD(msLoc[3], 4, 8, sample_pattern[10][0]);
+        SET_REG_FIELD(msLoc[3], 4, 12, sample_pattern[10][1]);
+        SET_REG_FIELD(msLoc[3], 4, 16, sample_pattern[11][0]);
+        SET_REG_FIELD(msLoc[3], 4, 20, sample_pattern[11][1]);
+        SET_REG_FIELD(msLoc[3], 8, 24, 4);
+    } else {
+        msLoc[0] = 0x01666666;
+        msLoc[1] = 0x02666666;
+        msLoc[2] = 0x03666666;
+        msLoc[3] = 0x04666666;
+    }
+
+    GX_WRITE_BP_REG(msLoc[0]);
+    GX_WRITE_BP_REG(msLoc[1]);
+    GX_WRITE_BP_REG(msLoc[2]);
+    GX_WRITE_BP_REG(msLoc[3]);
+
+    coeff0 = 0;
+    SET_REG_FIELD(coeff0, 8, 24, 0x53);
+    coeff1 = 0;
+    SET_REG_FIELD(coeff1, 8, 24, 0x54);
+
+    if (vf) {
+        SET_REG_FIELD(coeff0, 6, 0, vfilter[0]);
+        SET_REG_FIELD(coeff0, 6, 6, vfilter[1]);
+        SET_REG_FIELD(coeff0, 6, 12, vfilter[2]);
+        SET_REG_FIELD(coeff0, 6, 18, vfilter[3]);
+        SET_REG_FIELD(coeff1, 6, 0, vfilter[4]);
+        SET_REG_FIELD(coeff1, 6, 6, vfilter[5]);
+        SET_REG_FIELD(coeff1, 6, 12, vfilter[6]);
+    } else {
+        SET_REG_FIELD(coeff0, 6, 0, 0);
+        SET_REG_FIELD(coeff0, 6, 6, 0);
+        SET_REG_FIELD(coeff0, 6, 12, 21);
+        SET_REG_FIELD(coeff0, 6, 18, 22);
+        SET_REG_FIELD(coeff1, 6, 0, 21);
+        SET_REG_FIELD(coeff1, 6, 6, 0);
+        SET_REG_FIELD(coeff1, 6, 12, 0);
+    }
+
+    GX_WRITE_BP_REG(coeff0);
+    GX_WRITE_BP_REG(coeff1);
+    __GXData->bpSent = 0;
+}
+#pragma use_lmw_stmw reset
+
 void fn_8005CDF4(s32 gamma) {
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
 }
@@ -13570,13 +13688,11 @@ s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
 #pragma use_lmw_stmw on
 void fn_800656EC(u32 data, u32 start, u32* length) {
     u8 buffer[32] __attribute__((aligned(32)));
-    u32 end = start;
     u16 interruptStatus;
     u32 alignedStart;
     u32 size;
     u32 readBlock;
     u32 offset;
-    u32 i;
     u32 alignedEnd;
 
     if (start < 0x4000 || start + *length > 0x08000000) {
@@ -13587,8 +13703,8 @@ void fn_800656EC(u32 data, u32 start, u32* length) {
     size = *length + (start & 0x1F);
     size = (size + 0x1F) & ~0x1F;
 
-    for (i = 0; i < size; i += 0x20) {
-        __dcbf((void*)i, data);
+    for (offset = 0; offset < size; offset += 0x20) {
+        __dcbf((void*)offset, data);
     }
 
     while (fn_8004FE1C() != 0) {
@@ -13611,10 +13727,10 @@ void fn_800656EC(u32 data, u32 start, u32* length) {
     }
 
     // Same for the last block
-    end += *length;
-    offset = end & 0x1F;
+    start += *length;
+    offset = start & 0x1F;
     if (offset != 0) {
-        alignedEnd = end & ~0x1F;
+        alignedEnd = start & ~0x1F;
         if (alignedEnd != readBlock) {
             __dcbi(buffer, 0);
             fn_800500F4();
@@ -13622,8 +13738,8 @@ void fn_800656EC(u32 data, u32 start, u32* length) {
             while (fn_80050114() == 0) {
             }
         }
-        fn_80003488((void*)(data + end), buffer + offset, sizeof(buffer) - offset);
-        __dcbf((void*)(data + end), 0);
+        fn_80003488((void*)(data + start), buffer + offset, sizeof(buffer) - offset);
+        __dcbf((void*)(data + start), 0);
     }
 
     __sync();

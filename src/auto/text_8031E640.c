@@ -163,17 +163,6 @@ static inline void deleteEmitter(JPABaseEmitter** emitter) {
     }
 }
 
-static inline void addHitRect(const UnkRect* rect, s32 layer, s32 id) {
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
-
-    fn_8020D8C0(&manager->mLists[manager->unk_0x0], rect, layer, id);
-}
-
-static inline void setFlag(s32 flag) {
-    if (flag > 0) {
-        fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
-    }
-}
 
 void fn_8031E640(UnkActor* self) {
     UnkRect rect;
@@ -212,15 +201,20 @@ void fn_8031E640(UnkActor* self) {
             self->unk_0x25C--;
             if (self->unk_0x25C <= 0) {
                 s32 id;
-                s32 type = self->unk_0x258;
+                s32 flag;
+                s32 type;
+                s32 params = self->unk_0x258;
 
-                if (type == 4 || type == 5) {
-                    type -= 4;
+                if (params == 4 || params == 5) {
+                    type = params - 4;
                 } else {
-                    type += 4;
+                    type = params + 4;
                 }
                 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, type);
-                setFlag(self->unk_0x260);
+                flag = self->unk_0x260;
+                if (flag > 0) {
+                    fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+                }
                 if (id >= 0) {
                     UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
 

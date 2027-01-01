@@ -40,12 +40,12 @@ static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     s32 points[12];
     s32 count = 0;
     s32 row;
-    s32 column;
 
     for (row = 0; row < 3; row++) {
-        for (column = 1; column < 3; column++) {
-            points[count++] = row * 4 + column;
-        }
+        points[count] = row * 4 + 1;
+        count++;
+        points[count] = row * 4 + 2;
+        count++;
     }
     if (count > 0) {
         self->unk_0x334 = points[fn_801CD664(count)];

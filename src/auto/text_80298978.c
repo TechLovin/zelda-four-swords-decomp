@@ -45,8 +45,8 @@ struct Rect {
 
     void move(const Vec2f& offset) {
         left += offset.x;
-        right += offset.x;
         top += offset.y;
+        right += offset.x;
         bottom += offset.y;
     }
 

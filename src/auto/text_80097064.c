@@ -1880,7 +1880,6 @@ extern "C" void fn_80098F60(J2DPicture* self, f32 x, f32 y, f32 width, f32 heigh
         fn_8005B93C(self->mTextureNum);
         self->mColorAlpha = self->mAlpha;
 
-        TVec2S16 texCoord[4];
         JUTColor color[4];
         fn_8009A0AC(self, color);
         fn_8009990C(self);
@@ -1895,6 +1894,7 @@ extern "C" void fn_80098F60(J2DPicture* self, f32 x, f32 y, f32 width, f32 heigh
         fn_8005A464(13, 1);            /* GX_VA_TEX0, GX_DIRECT */
         fn_8005ADB4(0, 9, 1, 4, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
 
+        TVec2S16 texCoord[4];
         fn_8009A250(self, texCoord, self->mTexture[0], 15, (mirrorX << 1) | mirrorY, rotate90);
 
         f32 z = 0.0f;
@@ -3368,8 +3368,6 @@ extern "C" J2DWindow* fn_8009F6B4(J2DWindow* self, J2DPane* parent, JSURandomInp
 
 #pragma cplusplus on
 extern "C" void fn_800A01A4(J2DWindow* self) {
-    const JUTTexture* other;
-
     if (self->mFrameTexture[0] != NULL && self->mFrameTexture[1] != NULL && self->mFrameTexture[2] != NULL &&
         self->mFrameTexture[3] != NULL) {
         self->mMinWidth = self->mFrameTexture[0]->getWidth() + self->mFrameTexture[1]->getWidth();
@@ -3380,16 +3378,13 @@ extern "C" void fn_800A01A4(J2DWindow* self) {
         return;
     }
     self->unk_0x145[0] = 0;
-    other = self->mFrameTexture[0];
-    if (*self->mFrameTexture[1] != *other) {
+    if (*self->mFrameTexture[0] != *self->mFrameTexture[1]) {
         self->unk_0x145[0] |= 1;
     }
-    other = self->mFrameTexture[1];
-    if (*self->mFrameTexture[3] != *other) {
+    if (*self->mFrameTexture[1] != *self->mFrameTexture[3]) {
         self->unk_0x145[0] |= 2;
     }
-    other = self->mFrameTexture[3];
-    if (*self->mFrameTexture[2] != *other) {
+    if (*self->mFrameTexture[3] != *self->mFrameTexture[2]) {
         self->unk_0x145[0] |= 4;
     }
 }
@@ -3538,6 +3533,7 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 }
 
 extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, bool mirrorX, bool mirrorY, bool load) {
+    u32 rgba;
     f32 y1;
     f32 x1;
     x1 = x + texture->getWidth();
@@ -3548,22 +3544,23 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    s32 rgba = self->mColorAlpha | ~0xFF;
+    rgba = 0xFFFFFF00;
+    rgba |= self->mColorAlpha;
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
     f32 z = 0.0f;
     GXPosition3f32(x, y, z);
     GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? (u16)0x8000 : (u16)0, mirrorY ? (u16)0x8000 : (u16)0);
+    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
     GXPosition3f32(x1, y, z);
     GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? (u16)0 : (u16)0x8000, mirrorY ? (u16)0x8000 : (u16)0);
+    GXTexCoord2u16(!mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
     GXPosition3f32(x1, y1, z);
     GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? (u16)0 : (u16)0x8000, mirrorY ? (u16)0 : (u16)0x8000);
+    GXTexCoord2u16(!mirrorX ? 0x8000 : 0, !mirrorY ? 0x8000 : 0);
     GXPosition3f32(x, y1, z);
     GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? (u16)0x8000 : (u16)0, mirrorY ? (u16)0 : (u16)0x8000);
+    GXTexCoord2u16(mirrorX ? 0x8000 : 0, !mirrorY ? 0x8000 : 0);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 

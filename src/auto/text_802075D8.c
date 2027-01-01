@@ -111,4 +111,75 @@ s32 fn_8023DE58(s32 player); /* the player's layer */
 const Vec3f* fn_8023E724(s32 player); /* the player's position */
 }
 
+static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
+    return layer == fn_8023DE58(player);
+}
+
+/* Keeps the vertical velocity */
+static inline void UnkTarget_setVelocityXY(UnkTarget_802075D8* self, f32 x, f32 y) {
+    Vec3f velocity;
+
+    Vec3f_set(&velocity, x, y, self->mVelocity.z);
+    Vec3f_copy(&self->mVelocity, &velocity);
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
+    u8 allDone;
+    s32 i;
+
+    self->unk_0x2B0[index].unk_0x20 = TRUE;
+    allDone = TRUE;
+    for (i = 0; i < 4; i++) {
+        if (i != index && self->unk_0x2B0[i].unk_0x20 == 0) {
+            allDone = FALSE;
+        }
+    }
+
+    if (self->unk_0x2A8 != 0 && (self->unk_0x2A9 & (1 << index))) {
+        Vec3f pos;
+        UnkTarget_802075D8* actor;
+        s32 rupeeId;
+        s32 player;
+
+        Vec3f_copy(&pos, &self->mPos);
+        actor = fn_801F666C(fn_801F856C(), self->unk_0x2B0[index].unk_0x0);
+        if (actor != NULL) {
+            pos.x = actor->mPos.x;
+            pos.y = actor->mPos.y;
+            pos.z = actor->mPos.z;
+        }
+        rupeeId = fn_801CB434(self->mLayer, &pos, 1);
+        player = self->unk_0x2B0[index].unk_0x8;
+        if (player >= 0 && player < 4 && self->mLayer == fn_8023DE58(player) &&
+            self->unkVirtual_0x4C(self->mLayer, &pos)) {
+            UnkTarget_802075D8* rupee = fn_801F666C(fn_801F856C(), rupeeId);
+
+            if (rupee != NULL) {
+                Vec2f delta;
+                Vec3f velocity;
+                f32 lengthSq;
+
+                delta.y = fn_8023E724(player)->y - pos.y;
+                delta.x = fn_8023E724(player)->x - pos.x;
+                lengthSq = delta.x * delta.x + delta.y * delta.y;
+                if (!(lengthSq <= FLT_TOLERANCE)) {
+                    lengthSq = invSqrt(lengthSq);
+                    delta.x *= lengthSq;
+                    delta.y *= lengthSq;
+                }
+                delta.x *= lbl_8053F8DC;
+                delta.y *= lbl_8053F8DC;
+                Vec3f_set(&velocity, delta.x, delta.y, rupee->mVelocity.z);
+                Vec3f_copy(&rupee->mVelocity, &velocity);
+            }
+        }
+    }
+
+    if (allDone) {
+        fn_801F3668(self);
+    }
+}
 #pragma cplusplus reset

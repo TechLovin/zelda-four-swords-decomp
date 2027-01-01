@@ -87,12 +87,18 @@ static inline void Vec3f_Sub(Vec3f* self, const Vec3f* other) {
 }
 
 static inline u8 Rect_containsPoint(const Rect* rect, const Vec3f* pos, f32 margin) {
-    f32 left = rect->left - margin;
-    f32 top = rect->top - margin;
-    f32 right = rect->right + margin;
-    f32 bottom = rect->bottom + margin;
+    f32 bottom;
+    f32 right;
+    f32 top;
+    f32 left;
+    f32 y = pos->y;
+    f32 x = pos->x;
 
-    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
+    left = rect->left - margin;
+    top = rect->top - margin;
+    right = rect->right + margin;
+    bottom = rect->bottom + margin;
+    return x >= left && y >= top && x < right && y < bottom;
 }
 
 static inline u8 Rect_contains(const Rect* rect, f32 x, f32 y, f32 margin) {

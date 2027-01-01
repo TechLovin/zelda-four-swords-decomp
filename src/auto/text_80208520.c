@@ -72,12 +72,13 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053F8F8;
 }
 
-static inline UnkActor_80208520* findActor(void* manager, s32 id) {
-    return (UnkActor_80208520*)fn_801F666C(manager, id);
-}
+/* id of an actor, negative = none */
+struct UnkActorId {
+    s32 mValue;
+};
 
 static inline UnkActor_80208520* getActor(s32 id) {
-    return findActor(fn_801F856C(), id);
+    return (UnkActor_80208520*)fn_801F666C(fn_801F856C(), id);
 }
 
 /* average position of the remaining children */

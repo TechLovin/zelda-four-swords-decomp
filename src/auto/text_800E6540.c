@@ -2174,6 +2174,39 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleX;
 }
 
+void fn_800E80F8(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    Mtx mtx;
+    TVec3f dir;
+    TVec3f side;
+    f32 scaleX;
+    f32 scaleY;
+
+    if (!(ptcl->mStatus & 8)) {
+        lbl_8049BF0C[work->mDirType](work, ptcl, &dir);
+        fn_800470F4(&ptcl->mAxis, &dir, &side); /* PSVECCrossProduct */
+        fn_800470F4(&dir, &side, &ptcl->mAxis);
+        scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+        scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+        mtx[0][0] = ptcl->mAxis.x;
+        mtx[0][1] = dir.x;
+        mtx[0][2] = side.x;
+        mtx[0][3] = ptcl->mPosition.x;
+        mtx[1][0] = ptcl->mAxis.y;
+        mtx[1][1] = dir.y;
+        mtx[1][2] = side.y;
+        mtx[1][3] = ptcl->mPosition.y;
+        mtx[2][0] = ptcl->mAxis.z;
+        mtx[2][1] = dir.z;
+        mtx[2][2] = side.z;
+        mtx[2][3] = ptcl->mPosition.z;
+        lbl_8049BF34[work->mPlaneType](mtx, scaleX, scaleY);
+        fn_800468F8(work->mPosCamMtx, mtx, mtx);
+        fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+        lbl_8049BF00[work->mPrjType](work, mtx);
+        fn_8005FC54(lbl_80539E60[work->mDLType], sizeof(lbl_8049BEC0));
+    }
+}
+
 void fn_800470F4(const TVec3f* a, const TVec3f* b, TVec3f* axb);
 void fn_800E88A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     Mtx mtx;
@@ -2438,8 +2471,10 @@ void fn_800EA554(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     ptcl->mParticleScaleY = ptcl->unk_0x6C * (1.0f - ptcl->mTime);
 }
 
-void fn_800EA584(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+/* JPAChildShape::JPAChildShape */
+JPAChildShape* fn_800EA584(JPAChildShape* self, const JPAChildShapeData* data) {
+    self->mData = (JPAChildShapeData*)data;
+    return self;
 }
 
 void fn_800EA58C(JPAEmitterWorkData* work) {

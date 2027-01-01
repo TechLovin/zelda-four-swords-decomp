@@ -66,10 +66,15 @@ typedef struct J3DTexCoordInfo {
     /* 0x3 */ u8 pad;
 } J3DTexCoordInfo; // size 0x4
 
+#pragma cplusplus on
 typedef struct J3DTexCoord {
+    u8 getTexGenMtx() { return mInfo.mTexGenMtx; }
+    u16 getTexMtxReg() { return mTexMtxReg & 0xFF; }
+
     /* 0x0 */ J3DTexCoordInfo mInfo;
     /* 0x4 */ u16 mTexMtxReg;
 } J3DTexCoord; // size 0x6
+#pragma cplusplus reset
 
 typedef struct J3DColorChanInfo {
     /* 0x0 */ u8 mEnable;

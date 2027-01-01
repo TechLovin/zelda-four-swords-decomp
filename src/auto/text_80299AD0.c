@@ -161,35 +161,6 @@ static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
     return playerLayer == layer;
 }
 
-// whether the block can move in direction 0: the tiles next to it are free and inside the layer
-static inline u8 canMoveRight(UnkActor* self) {
-    u8 canMove = TRUE;
-    TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
-    layerBox.expand(lbl_80540670);
-
-    Vec3f pos(self->mPos);
-    pos.x += self->mBox.x1;
-    pos.x += lbl_80540678;
-    pos.y += self->mBox.y0;
-    pos.y += lbl_80540678;
-    pos.z = lbl_80540674;
-    for (s32 i = 0; i < 6; i++) {
-        if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
-            canMove = FALSE;
-            break;
-        }
-        if (!layerBox.isInside(pos)) {
-            canMove = FALSE;
-            break;
-        }
-        pos.y += lbl_8054067C;
-    }
-    if (!fn_802957CC(self, 0)) {
-        canMove = FALSE;
-    }
-    return canMove;
-}
-
 // Direction in which the players pull the block, -1 for none
 static inline s32 getPullDirection(UnkActor* self) {
     if (fn_80239108(self->mId) >= 4 && isPlayerInLayer(0, self->mLayer)) {

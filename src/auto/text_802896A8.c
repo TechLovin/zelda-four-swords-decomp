@@ -159,12 +159,12 @@ static inline void Mtx_setRotationScaleXYZ(Mtx mtx, s16 x, s16 y, s16 z, f32 sca
     f32 sinX, sinY, sinZ;
     f32 cosX, cosY, cosZ;
 
-    sinX = lbl_8052EBC0[(u16)x >> 5].sin;
-    sinY = lbl_8052EBC0[(u16)y >> 5].sin;
-    sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
-    cosX = lbl_8052EBC0[(u16)x >> 5].cos;
-    cosY = lbl_8052EBC0[(u16)y >> 5].cos;
-    cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
+    sinX = sinShort(x);
+    sinY = sinShort(y);
+    sinZ = sinShort(z);
+    cosX = cosShort(x);
+    cosY = cosShort(y);
+    cosZ = cosShort(z);
     cosXcosZ = cosX * cosZ;
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;

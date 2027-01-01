@@ -428,6 +428,23 @@ static inline Mtx33* J3DMtxBuffer_getNrmMtx(const J3DMtxBuffer* self, int idx) {
     return &self->mpNrmMtxArr[1][self->mCurrentViewNo][idx];
 }
 
+/* The rotation part of a 3x4 matrix */
+static inline void Mtx34_copyTo33(const f32 (*src)[4], f32 (*dst)[3]) {
+    __vec2x32float__ row0 = *(const __vec2x32float__*)src[0];
+    f32 z0 = src[0][2];
+    __vec2x32float__ row1 = *(const __vec2x32float__*)src[1];
+    f32 z1 = src[1][2];
+    __vec2x32float__ row2 = *(const __vec2x32float__*)src[2];
+    f32 z2 = src[2][2];
+
+    *(__vec2x32float__*)dst[0] = row0;
+    dst[0][2] = z0;
+    *(__vec2x32float__*)dst[1] = row1;
+    dst[1][2] = z1;
+    *(__vec2x32float__*)dst[2] = row2;
+    dst[2][2] = z2;
+}
+
 extern Mtx* lbl_80539E20;   /* J3DMtxBuffer::sNoUseDrawMtxPtr */
 extern Mtx33* lbl_80539E24; /* J3DMtxBuffer::sNoUseNrmMtxPtr */
 
@@ -676,6 +693,51 @@ u16 fn_800E2B40(J3DModelLoader* self, const J3DModelFileData* data) {
     }
     return 0;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" u32 fn_800E2B80(J3DModelLoader* self, const J3DModelFileData* data, u32 flags) {
+    s32 size = 0;
+    const J3DDataBlock* block;
+    u32 i;
+    u32 blockNum = data->mBlockNum;
+
+    size += 0xE4; /* sizeof(J3DModelData) */
+    block = data->mBlocks;
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mBlockType) {
+        case 'INF1':
+            size += fn_800E300C(self, (const J3DModelInfoBlock*)block, flags);
+            break;
+        case 'JNT1':
+            size += fn_800E309C(self, (const J3DJointBlock*)block);
+            break;
+        case 'MAT3':
+            size += self->calcSizeMaterial((const J3DMaterialBlock*)block, flags);
+            break;
+        case 'SHP1':
+            size += fn_800E31D0(self, (const J3DShapeBlock*)block, flags);
+            break;
+        case 'TEX1':
+            size += fn_800E3284(self, (const J3DTextureBlock*)block);
+            break;
+        case 'EVP1':
+            size += fn_800E30C8(self, (const J3DEnvelopeBlock*)block);
+            break;
+        case 'DRW1':
+            size += fn_800E30D8(self, (const J3DDrawBlock*)block);
+            break;
+        case 'VTX1':
+        case 'MAT2':
+        default:
+            break;
+        }
+        block = (const J3DDataBlock*)((const u8*)block + block->mBlockSize);
+    }
+    return size;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

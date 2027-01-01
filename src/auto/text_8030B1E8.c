@@ -81,8 +81,9 @@ s32* fn_8030B1E8(UnkWave* self, u8 id, u8 type, s32 pos) {
     }
 
     angle = self->mPhase;
-    for (i = 0; i < WAVE_LINE_COUNT; i++, angle += 0x200) {
-        self->mOffsets[i] = self->mAmplitude * JMASSin(angle);
+    for (i = 0; i < WAVE_LINE_COUNT; i++) {
+        self->mOffsets[i] = self->mAmplitude * sinShort(angle);
+        angle += 0x200;
     }
 
     if (self->mType == 0 || self->mType == 4) {

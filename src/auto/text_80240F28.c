@@ -19,7 +19,7 @@ s32 fn_8022EA0C(s32 player); /* the player whose turn it is in this player's gro
 s32 fn_8022F3DC(s32 player); /* leader of a player, -1 if none */
 bool fn_8022F514(s32 player);
 s32 fn_80234004(s32 player);
-BOOL fn_8023513C(s32 player); /* fn_80240F28 of a player */
+bool fn_8023513C(s32 player); /* fn_80240F28 of a player */
 }
 
 class UnkPlayer {

@@ -1706,7 +1706,16 @@ typedef struct J3DShapeBlock {
     /* 0x28 */ u32 mDrawInitDataOffset;
 } J3DShapeBlock;
 
+#pragma cplusplus on
 typedef struct J3DShapeFactory {
+    u16 getMtxGroupNum(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMtxGroupNum; }
+    void* getVtxDescList(int idx) const {
+        return (u8*)mpVtxDescList + mpShapeInitData[mpIndexTable[idx]].mVtxDescListIndex;
+    }
+    f32 getRadius(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mRadius; }
+    const Vec3f& getMin(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMin; }
+    const Vec3f& getMax(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMax; }
+
     /* 0x00 */ J3DShapeInitData* mpShapeInitData;
     /* 0x04 */ u16* mpIndexTable;
     /* 0x08 */ void* mpVtxDescList;

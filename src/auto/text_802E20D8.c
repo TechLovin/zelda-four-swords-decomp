@@ -94,8 +94,92 @@ static inline u32 readU32(const u8* src) {
     return (src[0] << 24) | (src[1] << 16) | (src[2] << 8) | src[3];
 }
 
+static inline f32 tileToPos(u16 tile) {
+    return lbl_805411BC * tile;
+}
+
 static inline void UnkActor_start(UnkActor* self) {
     if (self != NULL) {
         self->mState = 1;
+    }
+}
+
+void fn_802E20D8(UnkActor* self) {
+    TBox2 box = fn_802D6A9C()->getLayerBox(self->mLayer);
+    s32 offset = 0;
+    u8 isDone = FALSE;
+    u8 isFound;
+    u32 type;
+
+    switch (self->mState) {
+        case 1:
+            self->mLine = 0;
+            do {
+                while (TRUE) {
+                    const EnemyMapEntry* entry = (const EnemyMapEntry*)(self->mEnemyMap + offset);
+
+                    isFound = TRUE;
+                    type = readU32(entry->mType);
+                    if (type == '    ') {
+                        offset = 0;
+                        isFound = FALSE;
+                        self->mLine++;
+                        if (self->mPosition == self->mEndPosition) {
+                            isDone = TRUE;
+                            break;
+                        }
+                    } else {
+                        if (self->mPosition == entry->mColumn) {
+                            break;
+                        }
+                        offset += sizeof(EnemyMapEntry);
+                    }
+                }
+
+                if (isFound == TRUE) {
+                    const EnemyMapEntry* entry = (const EnemyMapEntry*)(self->mEnemyMap + offset);
+                    u8 entryLayer = entry->mLayer;
+                    u16 column = entry->mColumn;
+                    u16 row = entry->mRow;
+                    u32 params = readU32(entry->mParams);
+                    f32 x;
+                    f32 y;
+                    s32 layer;
+
+                    offset += sizeof(EnemyMapEntry);
+                    if (entryLayer == 0) {
+                        y = box.y0;
+                        x = box.x0;
+                        layer = 0;
+                    } else {
+                        x = y = lbl_805411B8;
+                        layer = entryLayer + 7;
+                    }
+
+                    if (self->mDirection < 2) {
+                        Vec3f pos(lbl_805411BC * column + x, lbl_805411BC * lbl_8046E9D8[self->mDirection][self->mLine] + y,
+                                  lbl_805411B8);
+
+                        lbl_804D4768[lbl_8053ACB0] = fn_801F9484(fn_801F856C(), type, layer, &pos, params, 0, -1);
+                    } else {
+                        Vec3f pos(lbl_805411BC * lbl_8046E9D8[self->mDirection][self->mLine] + x, lbl_805411BC * row + y,
+                                  lbl_805411B8);
+
+                        lbl_804D4768[lbl_8053ACB0] = fn_801F9484(fn_801F856C(), type, layer, &pos, params, 0, -1);
+                    }
+
+                    if (lbl_804D4768[lbl_8053ACB0] >= 0) {
+                        lbl_8053ACB0++;
+                        if (lbl_8053ACB0 >= 80) {
+                            fn_801F3668(self);
+                            break;
+                        }
+                    }
+                } else {
+                    break;
+                }
+            } while (isDone != TRUE);
+            self->mState = 0;
+            break;
     }
 }

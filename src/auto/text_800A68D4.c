@@ -642,6 +642,7 @@ typedef struct J2DPictureEx {
     void setTexCoord(u32 corner, const TVec2S16& texCoord) { mTexCoord[corner] = texCoord; }
     void setCornerColor(u32 corner, J2DGXColor color) { mCornerColor[corner] = color; }
     void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
+    void setCornerInfo(const struct J2DPictureExInfo& info);
 
     /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
     /* 0x008 */ u32 mKind;
@@ -2609,19 +2610,16 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
     if (img->indexTexture != 0 && palette == NULL) {
         u8 usedTluts = 0;
         for (int i = 0; i < 3; i++) {
-            JUTTexture* other = self->mTexture[i];
-            if (other != NULL) {
-                const ResTIMG* otherImg = other->mTexInfo;
-                if (otherImg != NULL && otherImg->indexTexture != 0) {
-                    s32 base = 0;
-                    s32 otherTlut = other->mTlutName;
-                    if (otherTlut >= 0x10) {
-                        base = 0x10;
-                    }
-                    u8 tlut = otherTlut - base;
-                    if (tlut < 4) {
-                        usedTluts |= 1 << tlut;
-                    }
+            if (self->mTexture[i] != NULL && self->mTexture[i]->mTexInfo != NULL &&
+                self->mTexture[i]->mTexInfo->indexTexture != 0) {
+                s32 base = 0;
+                s32 otherTlut = self->mTexture[i]->mTlutName;
+                if (otherTlut >= 0x10) {
+                    base = 0x10;
+                }
+                u8 tlut = otherTlut - base;
+                if (tlut < 4) {
+                    usedTluts |= 1 << tlut;
                 }
             }
         }
@@ -2663,9 +2661,9 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
         undeleteFlag[3] = (self->mUndeleteFlag >> 3) & 1;
         for (u8 i = textureNum; i > index; i--) {
             self->mTexture[i] = self->mTexture[i - 1];
-            undeleteFlag[i] = undeleteFlag[i - 1];
             self->mPalette[i] = self->mPalette[i - 1];
             self->mTexNo[i] = self->mTexNo[i - 1];
+            undeleteFlag[i] = undeleteFlag[i - 1];
         }
         self->mTexture[index] = texture;
         self->mUndeleteFlag &= 0x80;

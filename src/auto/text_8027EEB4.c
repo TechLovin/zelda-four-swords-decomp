@@ -75,8 +75,8 @@ static inline u8 Vec3f_isNear(const Vec3f* a, const Vec3f* b, f32 range) {
     return result;
 }
 
-static inline f32 UnkPlayer_getInput(const UnkPlayer* player) {
-    return fn_8022C6AC(player->mIndex);
+static inline BOOL isZero(f32 value) {
+    return value == lbl_80540360;
 }
 
 static inline f32 Vec3f_lengthSq(const Vec3f* v) {
@@ -94,7 +94,7 @@ void fn_8027EEB4(UnkPlayer* player) {
                player->unk_0xBF0->unk_0xA0 == 0) {
         fn_80251AEC(player, 0);
         player->mFrameTimer = 0;
-    } else if (player->unk_0xBF0->unk_0xB7 != 0 && fn_8022C6AC(player->mIndex) == 0.0f &&
+    } else if (player->unk_0xBF0->unk_0xB7 != 0 && UnkPlayer_getInput(player) == lbl_80540360 &&
                player->unk_0xBF0->unk_0xA0 == 0) {
         player->mFrameTimer = 0;
     } else if (player->unk_0xBF0->unk_0xB7 == 0 &&

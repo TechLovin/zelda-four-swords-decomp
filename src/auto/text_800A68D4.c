@@ -4571,25 +4571,24 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
     if (!fn_800B2C0C(self, index)) {
         return false;
     }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    bool hasBlackWhite = texGenNum + 1 != self->mMaterial->mTevBlock->getTevStageNum();
+    u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
+    bool hasBlackWhite = self->mMaterial->mTevBlock->getTevStageNum() != texGenNum + 1;
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
-    u8 newTexGenNum = texGenNum - 1;
-    self->mMaterial->mTexGenNum = newTexGenNum;
+    self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
     self->mMaterial->mTevBlock->removeTexture(index);
     u8 stageNum;
-    if (newTexGenNum != 1) {
-        stageNum = newTexGenNum + (hasBlackWhite ? 2 : 1);
+    if ((u8)(texGenNum - 1) != 1) {
+        stageNum = (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1);
     } else {
         stageNum = hasBlackWhite ? 2 : 1;
     }
     self->mMaterial->mTevBlock->setTevStageNum(stageNum);
-    fn_800B38C4(self, newTexGenNum, stageNum, hasBlackWhite);
-    fn_800B3AC0(self, newTexGenNum, stageNum, hasBlackWhite);
-    fn_800B407C(self, newTexGenNum);
-    fn_800B4520(self, newTexGenNum);
-    fn_800B45D0(self, newTexGenNum);
+    fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B407C(self, texGenNum - 1);
+    fn_800B4520(self, texGenNum - 1);
+    fn_800B45D0(self, texGenNum - 1);
     return true;
 }
 
@@ -4661,6 +4660,37 @@ extern "C" void fn_800B332C(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 hei
 extern "C" void fn_800B387C(J2DPictureEx* self, s32 texMapID, u8 index) {
     if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
         self->mMaterial->mTevBlock->loadTexture(texMapID, index);
+    }
+}
+
+extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite) {
+    /* high byte: texture coordinate and map, low byte: color channel */
+    u16 tevOrder[10];
+
+    if (textureNum == 1) {
+        if (!hasBlackWhite) {
+            tevOrder[0] = 0x0004;
+        } else {
+            tevOrder[0] = 0x00FF;
+            tevOrder[1] = 0xFF04;
+        }
+    } else {
+        for (u8 i = 0; i < textureNum; i++) {
+            tevOrder[i] = (i << 8) | 0xFF;
+        }
+        if (!hasBlackWhite) {
+            tevOrder[textureNum] = 0xFF04;
+        } else {
+            tevOrder[textureNum] = 0xFFFF;
+            tevOrder[textureNum + 1] = 0xFF04;
+        }
+    }
+    for (u8 i = 0; i < stageNum; i++) {
+        J2DTevOrder order;
+        order.mTexCoordID = tevOrder[i] >> 8;
+        order.mTexMapID = tevOrder[i] >> 8;
+        order.mColorChannelID = tevOrder[i];
+        self->mMaterial->mTevBlock->setTevOrder(i, order);
     }
 }
 

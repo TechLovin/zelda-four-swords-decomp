@@ -83,13 +83,25 @@ static inline f32 bitsToFloat(u32 bits) {
     return *(f32*)&bits;
 }
 
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline s32 getFrame(s32 direction, s32 index) {
+    return lbl_8049F2B8[direction * 8 + index];
+}
+
 static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
     s32 direction = 0;
 
     if (self->mVelocity.x < lbl_8053CF34) {
         direction = 1;
     }
-    self->mFrame = lbl_8049F2B8[direction * 8 + self->unk_0x258];
+    self->mFrame = getFrame(direction, self->unk_0x258);
 }
 
 /* random number in [0, 1) */

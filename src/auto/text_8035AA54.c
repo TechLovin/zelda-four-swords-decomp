@@ -46,17 +46,17 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-static inline bool isTouchedByAll(const UnkActor_8035A860* self) {
-    bool result = false;
+static inline u8 isTouchedByAll(const UnkActor_8035A860* self) {
+    u8 result = FALSE;
 
     if (self->unk_0x246[0] && self->unk_0x246[1] && self->unk_0x246[2] && self->unk_0x246[3]) {
-        result = true;
+        result = TRUE;
     }
     return result;
 }
 
 void fn_8035AA54(UnkActor_8035A860* self) {
-    bool balanced = false;
+    u8 balanced = FALSE;
     BOOL resetPush = FALSE;
     u8 stop;
 

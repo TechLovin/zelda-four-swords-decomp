@@ -13,8 +13,11 @@ struct TVec3f {
         z = z_;
     }
     TVec3f(const TVec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        f32 otherZ = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     /* 0x0 */ f32 x;
@@ -80,25 +83,19 @@ extern "C" void fn_80393228(UnkActor_80393228* self) {
 
     if (self->mNumber < 10) {
         if (self->mLayer < 8) {
-            addNumber(self->mNumber, self->mPos,
-                      JUTColor(lbl_80543170[self->mPlayer], lbl_80543174[self->mPlayer], lbl_80543178[self->mPlayer], alpha),
-                      lbl_8054318C);
+            addNumber(self->mNumber, self->mPos, self->getColor(alpha), lbl_8054318C);
         }
     } else if (self->mNumber < 100) {
         if (self->mLayer < 8) {
             addNumber(self->mNumber / 10, TVec3f(self->mPos.x - lbl_805431B4, self->mPos.y, self->mPos.z),
-                      JUTColor(lbl_80543170[self->mPlayer], lbl_80543174[self->mPlayer], lbl_80543178[self->mPlayer], alpha),
-                      lbl_8054318C);
+                      self->getColor(alpha), lbl_8054318C);
         }
         alpha = self->getAlpha();
         if (self->mLayer < 8) {
             addNumber(self->mNumber % 10, TVec3f(self->mPos.x + lbl_805431B4, self->mPos.y, self->mPos.z),
-                      JUTColor(lbl_80543170[self->mPlayer], lbl_80543174[self->mPlayer], lbl_80543178[self->mPlayer], alpha),
-                      lbl_8054318C);
+                      self->getColor(alpha), lbl_8054318C);
         }
     } else if (self->mLayer < 8) {
-        addNumber(10, self->mPos,
-                  JUTColor(lbl_80543170[self->mPlayer], lbl_80543174[self->mPlayer], lbl_80543178[self->mPlayer], alpha),
-                  lbl_8054318C);
+        addNumber(10, self->mPos, self->getColor(alpha), lbl_8054318C);
     }
 }

@@ -78,14 +78,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 
 #pragma gen_fsel on
 
-static inline f32 maxf(f32 a, f32 b) {
-    return b >= a ? b : a;
-}
-
-static inline f32 minf(f32 a, f32 b) {
-    return a <= b ? a : b;
-}
-
 #define MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 
@@ -151,17 +143,13 @@ void fn_80218CF4(UnkActor* self) {
             s32 layer = self->mLayer;
             UnkScene* scene = fn_802D6A9C();
             const UnkBox* box;
-            f32 y;
 
             if (layer < 8) {
                 box = &scene->unk_0xCC;
             } else {
                 box = &scene->unk_0xDC;
             }
-            y = self->mPos.y - self->mPos.z;
-            pos.x = self->mPos.x;
-            pos.y = y;
-            pos.z = lbl_8053FC5C;
+            Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053FC5C);
             clampToBox(&pos, box);
 
             if (isInBox(box, &pos)) {
@@ -172,7 +160,7 @@ void fn_80218CF4(UnkActor* self) {
                     switch (self->mState) {
                     case 8:
                     case 9:
-                        pos.y = maxf(pos.y - lbl_8053FC64, lbl_8053FC60 + box->top);
+                        pos.y = MAX(lbl_8053FC60 + box->top, pos.y - lbl_8053FC64);
                         fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
                         break;
                     }

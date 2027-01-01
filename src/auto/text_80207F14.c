@@ -73,6 +73,53 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+/* is it time for the children to appear */
+static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
+    u8 appear = FALSE;
+    f32 range = lbl_8053F8E4 * self->unk_0x344;
+
+    switch (self->unk_0x340) {
+    case 0:
+        appear = TRUE;
+        break;
+    case 1: {
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            if (fn_801D08B4(self, i, &self->mPos, range)) {
+                appear = TRUE;
+                break;
+            }
+        }
+        break;
+    }
+    case 2: {
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            s32 bit = 1 << i;
+
+            if (self->unk_0x345 & bit) {
+                if (fn_801D0B44(self, i) && !fn_801D0D50(self, i, &self->mPos, range)) {
+                    appear = TRUE;
+                    break;
+                }
+            } else if (fn_801D08B4(self, i, &self->mPos, range)) {
+                self->unk_0x345 |= bit;
+            }
+        }
+        break;
+    }
+    case 3:
+        if (self->unk_0x346 != fn_8022461C(&self->mPos, self->mLayer) ||
+            self->unk_0x348 != fn_80226850(&self->mPos, self->mLayer)) {
+            appear = TRUE;
+        }
+        break;
+    }
+    return appear;
+}
+
 /* spawns the four children in a row along x or y */
 static inline void UnkActor_spawnChildren(UnkActor_80207F14* self) {
     Vec3f pos;
@@ -114,5 +161,68 @@ static inline void UnkActor_spawnChildren(UnkActor_80207F14* self) {
         }
         pos.x += stepX;
         pos.y += stepY;
+    }
+}
+
+void fn_80207F14(UnkActor_80207F14* self) {
+    u8 appear;
+    f32 range;
+    s32 i;
+
+    fn_80207A60(self);
+    switch (self->unk_0x248) {
+    case 0:
+        appear = FALSE;
+        range = lbl_8053F8E4 * self->unk_0x344;
+        switch (self->unk_0x340) {
+        case 0:
+            appear = TRUE;
+            break;
+        case 1:
+            for (i = 0; i < 4; i++) {
+                if (fn_801D08B4(self, i, &self->mPos, range)) {
+                    appear = TRUE;
+                    break;
+                }
+            }
+            break;
+        case 2:
+            for (i = 0; i < 4; i++) {
+                s32 bit = 1 << i;
+
+                if (self->unk_0x345 & bit) {
+                    if (fn_801D0B44(self, i) && !fn_801D0D50(self, i, &self->mPos, range)) {
+                        appear = TRUE;
+                        break;
+                    }
+                } else if (fn_801D08B4(self, i, &self->mPos, range)) {
+                    self->unk_0x345 |= bit;
+                }
+            }
+            break;
+        case 3:
+            if (self->unk_0x346 != fn_8022461C(&self->mPos, self->mLayer) ||
+                self->unk_0x348 != fn_80226850(&self->mPos, self->mLayer)) {
+                appear = TRUE;
+            }
+            break;
+        }
+        if (appear) {
+            fn_801F3604(self);
+            UnkActor_spawnChildren(self);
+            fn_80208244(self, 1);
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (self->unk_0x24C >= self->unk_0x250) {
+            if (!(self->unk_0x230 & 0x2000) && self->unk_0x34A >= 5) {
+                fn_80208244(self, 4);
+            } else {
+                fn_80208244(self, 3);
+            }
+        }
+        break;
     }
 }

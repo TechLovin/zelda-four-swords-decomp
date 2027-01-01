@@ -130,13 +130,10 @@ static inline f32 invSqrt(f32 x) {
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
-    f32 squared = self->x * self->x + self->y * self->y;
+    f32 squared = Vec2f_squared(self);
 
     if (!(squared <= lbl_8053D8D8 * lbl_80539D44[0])) {
-        f32 scale = invSqrt(squared);
-
-        self->x *= scale;
-        self->y *= scale;
+        Vec2f_scale(self, invSqrt(squared));
     }
 }
 
@@ -183,8 +180,7 @@ void fn_80169DCC(UnkActor* self) {
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
     angle = lbl_804A0718[self->mDirection];
-    dir.x = lbl_8053D904 * lbl_8052EBC0[(u16)angle >> 5].sin;
-    dir.y = lbl_8053D904 * lbl_8052EBC0[(u16)angle >> 5].cos;
+    Vec2f_set(&dir, lbl_8053D904 * sinShort(angle), lbl_8053D904 * cosShort(angle));
     Vec2f_normalize(&dir);
     if (self->unk_0x25C != 0) {
         self->mVelocity.x = lbl_8053D8E4 * dir.x;

@@ -384,8 +384,8 @@ public:
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void do_character(int character);
     /* 0x1C */ virtual bool do_tag(u32 tag, const void* data, u32 size); /* true: handled */
-    /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x20 */ virtual bool do_systemTagCode(u16 code, const void* data, u32 size); /* true: handled */
+    /* 0x24 */ virtual void do_select_begin(u32 num);
     /* 0x28 */ virtual void unkVirtual_0x28();
     /* 0x2C */ virtual void unkVirtual_0x2C();
     /* 0x30 */ virtual void do_reset(const char* text);
@@ -393,7 +393,7 @@ public:
     /* 0x38 */ virtual void unkVirtual_0x38(const void* entry, const char* text);
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void do_tag_(u32 tag, const void* data, u32 size);
-    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x44 */ virtual void do_systemTagCode_(u16 code, const void* data, u32 size);
     /* 0x48 */ virtual bool do_isReady();
     /* 0x4C */ virtual bool do_jump_isReady();
     /* 0x50 */ virtual void do_begin(const void* entry, const char* text);

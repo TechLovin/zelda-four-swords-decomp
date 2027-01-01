@@ -91,14 +91,6 @@ void fn_8024F0E8(UnkPlayer* player, s32 sound);
 void fn_8027FA08(UnkPlayer* player, Vec3f* pos); // where the player should go
 }
 
-static inline f32 slowDown(f32 speed, f32 amount, f32 minSpeed) {
-    speed -= amount;
-    if (speed < minSpeed) {
-        speed = minSpeed;
-    }
-    return speed;
-}
-
 static inline f32 invSqrt(f32 x) {
     if (x <= lbl_80540360) {
         return x;
@@ -121,5 +113,101 @@ static inline void moveForward(UnkPlayer* self, f32 speed) {
     self->mVelocity.set(direction.x, direction.y, direction.z);
     self->mVelocity *= speed;
     self->mPos += self->mVelocity;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80280074(UnkPlayer* self) {
+    u8 followLeader = fn_80240808(self);
+
+    if (fn_802486A0(self) == 4) {
+        s32 leaderIndex = fn_80248778(self);
+        s32 index = fn_80240888(self);
+
+        if (index == leaderIndex) {
+            followLeader = false;
+        }
+    }
+
+    if (followLeader) {
+        Vec3f goal;
+
+        fn_8027FA08(self, &goal);
+        Vec3f step = goal - self->mPos;
+        step.z = 0.0f;
+        if (fn_80047090(step) >= 4.5f) {
+            step.normalize();
+            step *= 4.5f;
+            self->mPos += step;
+        } else {
+            self->mPos.x = goal.x;
+            self->mPos.y = goal.y;
+            self->mPos.z = goal.z;
+        }
+
+        if (self->unk_0x3FF == 0) {
+            if (fn_80245238(self)) {
+                self->unk_0x3FF = 1;
+                fn_8024F0E8(self, 0x20039);
+            }
+        } else {
+            self->unk_0x3FF++;
+            if (self->unk_0x3FF >= 33) {
+                self->unk_0x3FF = 0;
+            }
+        }
+    } else if (fn_80246B10(self, 0x40) == 0) {
+        if (self->unk_0x3FF == 0) {
+            if (fn_80245238(self)) {
+                self->unk_0x3FF = 1;
+                fn_8024F0E8(self, 0x20039);
+            } else {
+                f32 speed = fn_80047090(self->mVelocity);
+
+                if (fn_80244FFC(self)) {
+                    speed -= 0.025f;
+                    if (speed < 1.2f) {
+                        speed = 1.2f;
+                    }
+                } else if (fn_80246F28(self) > 0.0f) {
+                    speed -= 0.025f;
+                    if (speed < 1.0f) {
+                        speed = 1.0f;
+                    }
+                } else {
+                    speed -= 0.025f;
+                    if (speed < 0.0f) {
+                        speed = 0.0f;
+                    }
+                }
+                moveForward(self, speed);
+            }
+        } else {
+            f32 speed;
+
+            if (self->unk_0x3FF < 10) {
+                speed = fn_80047090(self->mVelocity);
+            } else if (self->unk_0x3FF == 10) {
+                self->unk_0x410 = -0.6f;
+                speed = 1.0f;
+            } else if (self->unk_0x3FF < 16) {
+                speed = fn_80047090(self->mVelocity);
+                speed += 0.25f;
+            } else {
+                speed = fn_80047090(self->mVelocity);
+                speed -= 0.025f;
+                if (speed < 1.2f) {
+                    speed = 1.2f;
+                }
+            }
+            moveForward(self, speed);
+
+            if (self->unk_0x3FF >= 33) {
+                self->unk_0x3FF = 0;
+            } else {
+                self->unk_0x3FF++;
+            }
+        }
+    }
 }
 #pragma cplusplus reset

@@ -828,12 +828,6 @@ struct GXColorS10 {
 
 struct J2DGXColorS10 : public GXColorS10 {
     J2DGXColorS10() {}
-    J2DGXColorS10(const J2DGXColorS10& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
-    }
 };
 
 /* Slot and member names follow JSystem where the use is clear */
@@ -2837,15 +2831,17 @@ extern "C" void fn_8005B93C(u8 numTexGens); /* GXSetNumTexGens */
 extern "C" void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
 #pragma auto_inline off
 extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
-    if (((J2DPane*)self)->unk_0xB0) {
+    J2DPane* pane = (J2DPane*)self;
+
+    if (pane->unk_0xB0) {
         J2DPrint print;
         Mtx mtx;
 
-        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, JUTColor(self->mCharColor),
-                    JUTColor(self->mGradientColor), JUTColor(self->mBlack), JUTColor(self->mWhite));
+        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
         print.setFontSize(self->mFontSizeX, self->mFontSizeY);
-        ((J2DPane*)self)->makeMatrix(x, y, 0.0f, 0.0f);
-        fn_8005FDF4(((J2DPane*)self)->mPositionMtx, 0);
+        pane->makeMatrix(x, y, 0.0f, 0.0f);
+        fn_8005FDF4(pane->mPositionMtx, 0);
         fn_8005FE94(0); /* GX_PNMTX0 */
         fn_8005E8B8(0);
         for (int i = 0; i < 16; i++) {
@@ -2854,7 +2850,7 @@ extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
         fn_8005B93C(1);
         fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
         if (self->mStringPtr != 0) {
-            fn_8009AF70(&print, 0.0f, 0.0f, ((J2DPane*)self)->mAlpha, "%s", self->mStringPtr);
+            fn_8009AF70(&print, 0.0f, 0.0f, pane->mAlpha, "%s", self->mStringPtr);
         }
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);

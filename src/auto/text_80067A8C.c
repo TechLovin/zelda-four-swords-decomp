@@ -394,11 +394,16 @@ public:
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual void do_tag_(u32 tag, const void* data, u32 size);
     /* 0x44 */ virtual void unkVirtual_0x44();
-    /* 0x48 */ virtual void unkVirtual_0x48();
-    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x48 */ virtual bool do_isReady();
+    /* 0x4C */ virtual bool do_jump_isReady();
     /* 0x50 */ virtual void do_begin(const void* entry, const char* text);
     /* 0x54 */ virtual void do_branchQuery(u16 code); /* TSequenceProcessor's */
-    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x58 */ virtual u32 do_branch_queryResult(); /* choice, -1: not yet, -2: none */
+
+    /* matched wrappers below still use these names */
+    void unkVirtual_0x48() { do_isReady(); }
+    void unkVirtual_0x4C() { do_jump_isReady(); }
+    void unkVirtual_0x58() { do_branch_queryResult(); }
 
     bool isStackEmpty() const { return getStack().mSize == 0; }
     void clearStack() { getStack().mSize = 0; }
@@ -4012,6 +4017,47 @@ void SIInit(void) {
     SIGetType(1);
     SIGetType(2);
     SIGetType(3);
+}
+
+BOOL fn_8007456C(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                 void (*callback)(s32 chan, u32 sr, OSContext* context)) {
+    BOOL enabled;
+    u32 rLen;
+    u32 i;
+    u32 sr;
+    SIComm comcsr;
+
+    enabled = OSDisableInterrupts();
+    if (Si_80498424.chan != -1) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    sr = __SIRegs[14];
+    sr &= 0x0F000000 >> (8 * chan);
+    __SIRegs[14] = sr;
+
+    Si_80498424.chan = chan;
+    Si_80498424.callback = callback;
+    Si_80498424.inputBytes = inputBytes;
+    Si_80498424.input = input;
+
+    rLen = (outputBytes + 3) / 4;
+    for (i = 0; i < rLen; i++) {
+        __SIRegs[32 + i] = ((u32*)output)[i];
+    }
+
+    comcsr.val = __SIRegs[13];
+    comcsr.f.tcint = 1;
+    comcsr.f.tcintmsk = callback ? 1 : 0;
+    comcsr.f.outlngth = (outputBytes == 128) ? 0 : outputBytes;
+    comcsr.f.inlngth = (inputBytes == 128) ? 0 : inputBytes;
+    comcsr.f.channel = chan;
+    comcsr.f.tstart = 1;
+    __SIRegs[13] = comcsr.val;
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
 }
 
 extern u32 Type_80498438[4];

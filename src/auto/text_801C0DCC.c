@@ -63,6 +63,25 @@ static inline void activateActors(UnkActorGroup_801C0DCC* self) {
     }
 }
 
+static inline void applyFlags(UnkActorGroup_801C0DCC* self, u32 allReady) {
+    s32 i;
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
+        if (actor != NULL) {
+            if (self->mFlags & 0x8) {
+                fn_801C27A8(actor);
+            }
+            if ((self->mFlags & 0x10) && allReady) {
+                fn_801C272C(actor);
+            }
+            if (self->mFlags & 0x20) {
+                fn_801C26FC(actor);
+            }
+        }
+    }
+}
+
 static inline void updateActors(UnkActorGroup_801C0DCC* self) {
     u32 allReady = getReadyCount(self) >= self->unk_0x2;
     s32 i;

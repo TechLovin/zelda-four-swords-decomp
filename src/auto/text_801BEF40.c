@@ -138,6 +138,23 @@ static inline f32 angleToDegrees(s16 angle) {
     return lbl_8053ED0C * angle;
 }
 
+// Hits the tiles under the four corners of the box
+inline void UnkActor::hitTiles() {
+    Vec3f pos(mPos);
+
+    pos.x = mPos.x + unk_0x080.x0;
+    for (s32 i = 0; i < 2; i++) {
+        pos.y = mPos.y + unk_0x080.y0;
+        for (s32 j = 0; j < 2; j++) {
+            if (fn_801CCC78(&pos, mLayer)) {
+                fn_802A20F0(lbl_8053AC98, &pos, -1, mLayer, 0, 0);
+            }
+            pos.y += unk_0x080.y1 - unk_0x080.y0;
+        }
+        pos.x += unk_0x080.x1 - unk_0x080.x0;
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

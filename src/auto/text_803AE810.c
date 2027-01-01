@@ -43,3 +43,113 @@ extern const s32 lbl_80543388[2];
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_803AE810(UnkStruct_803AE810* self);
 }
+
+void fn_803AE810(UnkStruct_803AE810* self) {
+    s32 finished = 0;
+    s32 selected = 0;
+    u8 hasPoints = FALSE;
+    s32 best = 0;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (lbl_80529DEC.unk_0x160[i] != 0) {
+            hasPoints = TRUE;
+            break;
+        }
+    }
+
+    if (hasPoints) {
+        s32 points[4];
+        s32 isRanked[4];
+        s32 rank = 0;
+
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            isRanked[i] = FALSE;
+            points[i] = lbl_80529DEC.unk_0x160[i];
+        }
+
+        while (TRUE) {
+            s32 max = -1;
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (!isRanked[i] && max < points[i]) {
+                    max = points[i];
+                }
+            }
+
+            s32 tied = 0;
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (!isRanked[i] && max == points[i]) {
+                    if (points[i] == 0) {
+                        self->mBonus[i] = 0;
+                    } else {
+                        switch (self->unk_0x450) {
+                            case 0:
+                                self->mBonus[i] = lbl_804763C0[rank];
+                                break;
+                            case 1:
+                                self->mBonus[i] = lbl_804763D0[rank];
+                                break;
+                            case 2:
+                                self->mBonus[i] = lbl_80543388[rank];
+                                break;
+                        }
+                    }
+                    tied++;
+                    isRanked[i] = TRUE;
+                }
+            }
+            rank += tied;
+            if (rank >= self->mPlayerCount) {
+                break;
+            }
+        }
+    } else {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            self->mBonus[i] = 0;
+        }
+    }
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (self->mShownBonus[i] < self->mBonus[i]) {
+            self->mShownBonus[i] += 2;
+        }
+        if (self->mShownBonus[i] >= self->mBonus[i]) {
+            self->mShownBonus[i] = self->mBonus[i];
+            finished++;
+        }
+    }
+
+    if (finished >= self->mPlayerCount) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (best < self->mBonus[i]) {
+                best = self->mBonus[i];
+                self->mLastSelected = 0;
+                self->unk_0x4AC[self->mLastSelected] = i;
+            } else if (best > 0 && best == self->mBonus[i]) {
+                self->mLastSelected++;
+                self->unk_0x4AC[self->mLastSelected] = i;
+            }
+        }
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (self->mLastSelected != 0xFF && i == self->unk_0x4AC[selected]) {
+                self->unk_0x3C0[i] = 0x3E;
+                if (self->mLastSelected > selected) {
+                    selected++;
+                }
+            }
+        }
+        if (self->mLastSelected != 0xFF) {
+            fn_80458880(lbl_8053AF80, 0xF, -1);
+            fn_80458880(lbl_8053AF80, 0x2A, -1);
+        } else {
+            fn_80458880(lbl_8053AF80, 0x2D, -1);
+        }
+        self->mFinishedCount = 0;
+        self->mState = 17;
+    } else {
+        if (finished != self->mFinishedCount) {
+            self->mFinishedCount = finished;
+            fn_80458880(lbl_8053AF80, 0x10, -1);
+        }
+        fn_80458880(lbl_8053AF80, 0xE, -1);
+    }
+}

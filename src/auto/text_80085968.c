@@ -1785,7 +1785,7 @@ BOOL fn_8004853C(DVDFileInfo* fileInfo);                                  /* DVD
 void fn_800880CC(const JUTConsole* self, JUTConsoleType type);            /* JUTConsole::doDraw */
 void fn_800892B4(JUTDbPrint* self, int x, int y, int width, int height);  /* JUTDbPrint::flush */
 void fn_80088E64(JUTConsoleManager* self, JUTConsole* console);           /* JUTConsoleManager::setDirectConsole */
-void fn_8008AFBC(JUTException* self, u32 address, BOOL beginWithNewline); /* JUTException::showMapInfo_subroutine */
+u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline);     /* JUTException::showMapInfo_subroutine */
 void fn_8008C308(s32 timeout);                                            /* JUTException::waitTime */
 
 typedef struct JUTMapFile {

@@ -15,6 +15,15 @@ struct Vec3f {
         z = otherZ;
     }
 
+    Vec3f& operator=(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
+        return *this;
+    }
+
     Vec3f& operator-=(const Vec3f& other) {
         *(__vec2x32float__*)&x = *(__vec2x32float__*)&x - *(const __vec2x32float__*)&other.x;
         z -= other.z;
@@ -75,5 +84,52 @@ static inline s16 atan2Angle(f32 y, f32 x) {
 static inline void setDirection(UnkPlayer* self, s32 direction) {
     self->mDirection = direction;
     self->unk_0x3E8 = direction;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8027E7E0(UnkPlayer* self) {
+    f32 nearest;
+    s32 i;
+
+    if (self->mTarget >= 0 && (fn_80235580(self->mTarget) || fn_8023DE58(self->mTarget) != self->mLayer ||
+                               getDistance(self, self->mTarget) > lbl_80540350)) {
+        self->mTarget = -1;
+    }
+
+    if (self->mTarget >= 0) {
+        nearest = getDistance(self, self->mTarget);
+    } else {
+        nearest = lbl_80540350;
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (i != self->mIndex && (fn_802486A0(self) != 4 || fn_80240888(self) == fn_80248778(self)) &&
+            getDistance(self, i) < nearest - lbl_80540354) {
+            self->mTarget = i;
+            nearest = getDistance(self, i);
+        }
+    }
+
+    if (self->mTarget < 0) {
+        setDirection(self, 2);
+    } else {
+        Vec3f diff;
+        s16 angle;
+
+        diff = *fn_8023E724(self->mTarget) - self->mPos;
+        angle = atan2Angle(diff.y, diff.x);
+        if (angle < -0x6000) {
+            setDirection(self, 1);
+        } else if (angle < -0x2000) {
+            setDirection(self, 3);
+        } else if (angle < 0x2000) {
+            setDirection(self, 0);
+        } else if (angle < 0x6000) {
+            setDirection(self, 2);
+        } else {
+            setDirection(self, 1);
+        }
+    }
 }
 #pragma cplusplus reset

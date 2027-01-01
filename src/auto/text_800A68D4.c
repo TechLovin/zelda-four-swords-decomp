@@ -1332,6 +1332,35 @@ typedef struct J2DScreen {
     /* 0x10C */ J2DResReference* mFontRes;
     /* 0x110 */ JUTNameTab* mNameTable;
 } J2DScreen;
+
+#define J2DPRINT_DECLARED
+/* See text_80097064.c */
+struct J2DPrint {
+    void setFontSize(f32 sizeX, f32 sizeY) {
+        mFontSizeX = sizeX > 0.0f ? sizeX : 0.0f;
+        mFontSizeY = sizeY > 0.0f ? sizeY : 0.0f;
+    }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0x50 - 0x4];
+    /* 0x50 */ f32 mFontSizeX;
+    /* 0x54 */ f32 mFontSizeY;
+    /* 0x58 */ s16 mTabWidth;
+    /* 0x5A */ u8 unk_0x5A;
+}; // size 0x5C
+
+extern "C" {
+/* J2DPrint::J2DPrint(JUTFont*, f32, f32, TColor, TColor, TColor, TColor) */
+J2DPrint* fn_8009AB8C(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
+                      JUTColor black, JUTColor white);
+void* fn_8009AC20(void* self, s16 flag);                                           /* J2DPrint::~J2DPrint */
+f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* format, ...);  /* J2DPrint::print */
+void fn_80046898(Mtx mtx);                                                         /* PSMTXIdentity */
+void fn_8005E8DC(s32 tevStage);                                                    /* GXSetTevDirect */
+void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);              /* GXSetTevSwapModeTable */
+void fn_8005FDF4(const Mtx mtx, u32 id);                                           /* GXLoadPosMtxImm */
+void fn_8005FE94(u32 id);                                                          /* GXSetCurrentMtx */
+}
 #pragma cplusplus reset
 
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */

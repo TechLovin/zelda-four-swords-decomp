@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -116,5 +117,87 @@ static inline void UnkActor_801AA508_setAnimation(UnkActor_801AA508* self, s32 a
                 break;
         }
         self->unk_0x24C = self->unk_0x25C + self->unk_0x240;
+    }
+}
+
+void fn_801AA508(UnkActor_801AA508* self) {
+    s32 i;
+
+    self->unk_0x060 = lbl_8053E724;
+    self->unk_0x064 = lbl_8053E724;
+    self->unk_0x068 = lbl_8053E728;
+    self->unk_0x06C = lbl_8053E728;
+    self->unk_0x080 = lbl_8053E72C;
+    self->unk_0x084 = lbl_8053E72C;
+    self->unk_0x088 = lbl_8053E730;
+    self->unk_0x08C = lbl_8053E730;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x270[i] = -1;
+        self->unk_0x280[i].x = self->mPos.x;
+        self->unk_0x280[i].y = self->mPos.y;
+        self->unk_0x280[i].z = self->mPos.z;
+    }
+    self->unk_0x0B0 = 0x5040004;
+    self->unk_0x108 = 10000;
+    self->mType = self->mParams & 0xF;
+    self->unk_0x268 = -1;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = -1;
+    self->unk_0x264 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x2B4 = lbl_8053E6E0;
+    self->unk_0x2B2 = lbl_8053E734 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x2B2 &= 3;
+    self->unk_0x2B2 <<= 14;
+    self->unk_0x2B2 += 0x2000;
+    self->unk_0x2B8 = NULL;
+    self->unk_0x2B0 = FALSE;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 1;
+    self->unk_0x26C = 0;
+    if (self->mType != 0 && self->mType != 5) {
+        self->unk_0x264 = self->mParams - 1;
+        UnkActor_801AA508_setAnimation(self, 0);
+        self->unk_0x060 = lbl_8053E724;
+        self->unk_0x064 = lbl_8053E724;
+        self->unk_0x068 = lbl_8053E728;
+        self->unk_0x06C = lbl_8053E728;
+        self->mState = 5;
+    } else {
+        self->unk_0x250 = 4;
+        self->unk_0x240 = self->unk_0x250;
+        self->unk_0x080 = lbl_8053E738;
+        self->unk_0x084 = lbl_8053E738;
+        self->unk_0x088 = lbl_8053E73C;
+        self->unk_0x08C = lbl_8053E73C;
+        self->unk_0x2B8 = fn_8013CC50(self->mLayer, &self->mPos, lbl_8053A108, 0, 0, NULL, NULL, 1, lbl_8053E6E8);
+        for (i = 0; i < 4; i++) {
+            s32 id;
+
+            self->unk_0x270[i] = fn_801F9484(fn_801F856C(), 'TTAT', self->mLayer, &self->unk_0x280[i], i + 1, -1, -1);
+            id = self->unk_0x270[i];
+            if (id >= 0) {
+                UnkActor_801AA508* child = fn_801F666C(fn_801F856C(), id);
+                if (child != NULL) {
+                    child->unk_0x268 = self->mId;
+                }
+            }
+        }
+        self->unk_0x244 = lbl_8053E700 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x244 &= 1;
+        self->unk_0x248 = 0x100;
+        if (self->mType == 0 || lbl_8053ABD0 != 0) {
+            self->mState = 1;
+        } else if (lbl_8053ABD0 == 0) {
+            fn_80458F9C(lbl_8053AF80, 60);
+            self->mState = 0;
+            lbl_8053ABD0++;
+        }
     }
 }

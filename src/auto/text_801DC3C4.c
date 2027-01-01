@@ -66,7 +66,7 @@ void fn_801F0E34(void* actor, u32 soundId, s32 arg2);
 s32 fn_801F285C(UnkActor_801DC3C4* self, f32* outPos, s32* outType, s32 arg3, s32 player);
 u8 fn_801F37AC(UnkActor_801DC3C4* self, s32 damage, const Vec3f* pos, s32 arg3, s32 type, s32 attacker);
 void* fn_801F856C(void); /* actor manager */
-void* fn_801F666C(void* manager, s32 id);
+UnkActor_801DC3C4* fn_801F666C(void* manager, s32 id);
 s32 fn_801F8544(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params);
 s32 fn_8023B6CC(s32 player);
 Vec3f* fn_8023E724(s32 player); /* the player's position */

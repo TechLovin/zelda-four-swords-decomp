@@ -142,3 +142,25 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80329468(UnkActor_80329468* self) {
+    if (self->unk_0x230 == 3) {
+        UnkDrawParams params;
+        Mtx mtx;
+        Vec3f pos;
+        f32 scale;
+        f32 z;
+
+        UnkDrawParams_init(&params);
+        fn_80046898(mtx);
+        scale = self->unk_0x248;
+        Mtx_setScale(mtx, scale, scale, scale);
+        params.mMtx = &mtx;
+        z = self->mPos.z;
+        Vec3f_set(&pos, lbl_80541D14 + self->mPos.x, lbl_80541D14 + self->mPos.y, z);
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80471930);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &pos, sob, 0x2A, lbl_80541D18, lbl_80541D18, &params);
+        }
+    }
+}

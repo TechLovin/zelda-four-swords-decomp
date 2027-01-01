@@ -155,7 +155,7 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 }
 
 static inline BOOL Vec2f_isZero(const Vec2f* self) {
-    return lengthSquared(self->x, self->y) <= lbl_8053EFE0 * lbl_80539D44[0];
+    return self->x * self->x + self->y * self->y <= lbl_8053EFE0 * lbl_80539D44[0];
 }
 
 static inline void Vec2f_scale(Vec2f* self, f32 scale) {

@@ -103,3 +103,57 @@ static inline bool isRemapped(void) {
     return isRemapMode(lbl_8053AAF8);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80391678(UnkStruct_80391678* self) {
+    self->unk_0x08 = 0;
+    self->unk_0x20 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x25 = self->unk_0x24;
+    self->unk_0x26 = 0;
+    self->unk_0x41 = 0;
+    self->unk_0x40 = 1;
+    self->unk_0x28 = 0;
+    self->unk_0x10 = 0;
+    self->unk_0x14 = 0;
+    self->unk_0x42 = 0;
+    self->unk_0x43 = 0;
+    self->unk_0x3C = 0;
+    self->unk_0x3E = 0;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 0;
+    self->unk_0x30 = -1;
+    self->unk_0x50 = lbl_8054316C;
+    self->unk_0x54 = lbl_8054316C;
+    self->unk_0x58 = lbl_8054316C;
+    self->unk_0x44 = 0;
+
+    if (lbl_8053AD78->unk_0xED && self->unk_0x18 == lbl_8053AD78->unk_0x110) {
+        lbl_8053AD78->unk_0xED = 0;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        s32 id = self->unk_0x48->mIds[i];
+        if (id >= 0) {
+            if (isRemapped() == true) {
+                UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL && actor->mType == 'TKRA') {
+                    fn_802EB27C(actor);
+                }
+            }
+            self->unk_0x48->mIds[i] = -1;
+        }
+
+        id = self->unk_0x4C->mIds[i];
+        if (id >= 0) {
+            if (isRemapped() == true) {
+                UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL && actor->mType == 'TKRA') {
+                    fn_802EB27C(actor);
+                }
+            }
+            self->unk_0x4C->mIds[i] = -1;
+        }
+    }
+}
+#pragma cplusplus reset

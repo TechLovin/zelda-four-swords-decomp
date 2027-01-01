@@ -361,6 +361,22 @@ public:
     /* 0x90 */ virtual void unkVirtual_0x90();
     /* 0x94 */ virtual void unkVirtual_0x94();
     /* 0x98 */ virtual u8 getTevStageNum();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+    /* 0xA8 */ virtual void unkVirtual_0xA8();
+    /* 0xAC */ virtual void unkVirtual_0xAC();
+    /* 0xB0 */ virtual void unkVirtual_0xB0();
+    /* 0xB4 */ virtual void unkVirtual_0xB4();
+    /* 0xB8 */ virtual void unkVirtual_0xB8();
+    /* 0xBC */ virtual void unkVirtual_0xBC();
+    /* 0xC0 */ virtual void unkVirtual_0xC0();
+    /* 0xC4 */ virtual void unkVirtual_0xC4();
+    /* 0xC8 */ virtual void unkVirtual_0xC8();
+    /* 0xCC */ virtual void unkVirtual_0xCC();
+    /* 0xD0 */ virtual void setTexNoOffset(u32 offset);
+    /* 0xD4 */ virtual void setTevRegOffset(u32 offset);
+    /* 0xD8 */ virtual ~J3DTevBlock();
 };
 
 /* J3DIndBlock itself is a C struct, for the constructors below */
@@ -1256,6 +1272,23 @@ void* fn_800BDF40(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J3DTevBlock* fn_800BDF88(s32 tevStageNum) {
+    J3DTevBlock* block = 0;
+
+    if (tevStageNum <= 1) {
+        block = new J3DTevBlock1Obj;
+    } else if (tevStageNum == 2) {
+        block = new J3DTevBlock2Obj;
+    } else if (tevStageNum <= 4) {
+        block = new J3DTevBlock4Obj;
+    } else if (tevStageNum <= 16) {
+        block = new J3DTevBlock16Obj;
+    }
+    return block;
+}
+#pragma cplusplus reset
 
 void fn_800BE2FC(u8 *arg0) {
     extern u8 lbl_8053BBE0;

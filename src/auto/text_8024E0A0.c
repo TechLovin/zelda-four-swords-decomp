@@ -87,19 +87,21 @@ static inline void Vec3f_set(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-static inline u8 isSoundState(s32 state) {
+static inline u8 isSoundState(const UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (state == 7 || state == 8 || state == 9 || state == 0x16 || state == 10 || state == 11) {
+    if (self->unk_0x4C == 7 || self->unk_0x4C == 8 || self->unk_0x4C == 9 || self->unk_0x4C == 0x16 ||
+        self->unk_0x4C == 10 || self->unk_0x4C == 11) {
         result = TRUE;
     }
     return result;
 }
 
-static inline u8 isSoundStateOrC(s32 state) {
+static inline u8 isSoundStateOrC(const UnkStruct_8053AAF8* self) {
     u8 result = FALSE;
 
-    if (state == 7 || state == 8 || state == 9 || state == 0x16 || state == 10 || state == 11 || state == 12) {
+    if (self->unk_0x4C == 7 || self->unk_0x4C == 8 || self->unk_0x4C == 9 || self->unk_0x4C == 0x16 ||
+        self->unk_0x4C == 10 || self->unk_0x4C == 11 || self->unk_0x4C == 12) {
         result = TRUE;
     }
     return result;
@@ -107,9 +109,9 @@ static inline u8 isSoundStateOrC(s32 state) {
 
 static inline bool isSoundEnabled(const UnkStruct_8053AAF8* self) {
     if (self->unk_0x7F) {
-        return isSoundState(self->unk_0x4C);
+        return isSoundState(self);
     }
-    return isSoundStateOrC(self->unk_0x4C);
+    return isSoundStateOrC(self);
 }
 
 /* same body as fn_8024189C */
@@ -171,4 +173,22 @@ static inline Vec3f* UnkPlayer_getMainPos(UnkPlayer* self) {
         return &self->unk_0x1268;
     }
     return &self->mPos;
+}
+
+extern "C" void fn_8024E0A0(UnkPlayer* self) {
+    self->unk_0x1264++;
+    if (self->unk_0x1264 >= 60) {
+        self->unk_0x1264 = 0;
+        if (isSoundEnabled(lbl_8053AAF8) && !fn_80270A8C(self) && !self->unk_0x0454 &&
+            UnkPlayer_getUnkBFC(self) <= 4 && self->unk_0x0D60 < 0) {
+            UnkPlayer_playSound(self, 5);
+        }
+    }
+    if (self->mLayer < 8) {
+        Vec3f_copy(&self->unk_0x1258, &self->mPos);
+    } else {
+        Vec3f_copy(&self->unk_0x1258, UnkPlayer_getMainPos(self));
+    }
+    fn_80456154(self->unk_0x1250);
+    fn_80456154(self->unk_0x1254);
 }

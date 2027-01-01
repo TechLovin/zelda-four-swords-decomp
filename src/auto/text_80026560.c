@@ -4,12 +4,6 @@
 /* JSystem's JAudio2: JAIStream (names inferred from JAudio2). */
 #pragma cplusplus on
 
-extern "C" {
-extern const f32 lbl_8053B018; /* 1.0f */
-extern const f32 lbl_8053B01C; /* 0.0f */
-extern const f32 lbl_8053B020; /* 0.5f */
-}
-
 struct JASGenericMemPool;
 struct JAIStream;
 struct Vec3f;

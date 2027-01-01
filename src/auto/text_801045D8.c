@@ -172,10 +172,7 @@ extern "C" void fn_801045D8(UnkActor* self) {
     if (self->unk_0x244 != 0) {
         UnkRect rect;
 
-        rect.left = self->mPos.x - 32.0f;
-        rect.top = y - 32.0f;
-        rect.right = 32.0f + self->mPos.x;
-        rect.bottom = 32.0f + y;
+        rect.set(self->mPos.x - 32.0f, y - 32.0f, 32.0f + self->mPos.x, 32.0f + y);
         fn_80239914(&rect, self->mLayer, self->mId);
     }
 

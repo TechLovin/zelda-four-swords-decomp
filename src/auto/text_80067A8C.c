@@ -2260,10 +2260,10 @@ void fn_8006C628(decimal* dec, int new_length) {
 char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
     u32 unsigned_num, base;
     char* p;
-    u8 conversion_char;
     int n, digits;
     int minus = 0;
     int precision;
+    int conversion_char;
 
     unsigned_num = num;
     p = buff;
@@ -2304,13 +2304,10 @@ char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
         unsigned_num /= base;
         if (n < 10) {
             n += '0';
+        } else if (conversion_char == 'x') {
+            n += 'a' - 10;
         } else {
-            n -= 10;
-            if (conversion_char == 'x') {
-                n += 'a';
-            } else {
-                n += 'A';
-            }
+            n += 'A' - 10;
         }
         *--p = n;
         ++digits;
@@ -2770,23 +2767,6 @@ static const f64 qS2 = 2.02094576023350569471e+00;
 static const f64 qS3 = -6.88283971605453293030e-01;
 static const f64 qS4 = 7.70381505559019352791e-02;
 
-extern const f64 lbl_8053B430; /* pio2_hi */
-extern const f64 lbl_8053B438; /* pio2_lo */
-extern const f64 lbl_8053B440; /* 1e300 */
-extern const f64 lbl_8053B448; /* 1.0 */
-extern const f64 lbl_8053B450; /* pS0 */
-extern const f64 lbl_8053B458; /* pS1 */
-extern const f64 lbl_8053B460; /* pS2 */
-extern const f64 lbl_8053B468; /* pS3 */
-extern const f64 lbl_8053B470; /* pS4 */
-extern const f64 lbl_8053B478; /* pS5 */
-extern const f64 lbl_8053B480; /* qS1 */
-extern const f64 lbl_8053B488; /* qS2 */
-extern const f64 lbl_8053B490; /* qS3 */
-extern const f64 lbl_8053B498; /* qS4 */
-extern const f64 lbl_8053B4A0; /* 0.5 */
-extern const f64 lbl_8053B4A8; /* 2.0 */
-extern const f64 lbl_8053B4B0; /* pio4_hi */
 
 /* __write_console */
 s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {

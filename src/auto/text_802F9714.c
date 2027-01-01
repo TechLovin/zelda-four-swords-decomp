@@ -59,7 +59,7 @@ static inline u8* getBuffer(UnkStruct_802F9714* self, s32 index, s32 offset) {
     return self->unk_0x88[index] + offset;
 }
 
-static inline u8 swapPixels(u32 pixels) {
+static inline u8 swapPixels(u8 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }
 
@@ -112,8 +112,7 @@ extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    dst = self->unk_0x88[index];
-    dst = dst + dstOffset;
+    dst = getBuffer(self, index, dstOffset);
     copyPixels(dst, expandData(self, src) + offset, end);
 }
 #pragma cplusplus reset

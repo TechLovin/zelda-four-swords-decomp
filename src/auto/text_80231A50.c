@@ -198,9 +198,10 @@ s32 fn_80231A50(void) {
                 } else {
                     return -1;
                 }
-            } else if (Vec2i_isZero(&direction)) {
-                direction = playerDirection;
-            } else if (!Vec2i_equals(&direction, &playerDirection)) {
+            } else if (isZeroDirection(direction.x, direction.y)) {
+                direction.x = playerDirection.x;
+                direction.y = playerDirection.y;
+            } else if (!isSameDirection(direction.x, direction.y, &playerDirection)) {
                 return -1;
             }
         }

@@ -28,6 +28,7 @@ class UnkPlayer {
 public:
     s32 getIndex() const { return mIndex; }
     s32 getLeader() const { return mLeader; }
+    s32 getLayer() const { return mLayer; }
 
     bool isControllable() const {
         if (!unk_0xC80) {

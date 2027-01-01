@@ -220,9 +220,6 @@ extern "C" {
 extern FILE __files[];
 extern const char lbl_8045D3F4[]; /* "index out of range of bitset::test" */
 extern const char lbl_8045D418[]; /* "index out of range of bitset::set" */
-extern u8 lbl_80493660[];         /* JASBankList's vtable */
-extern u8 lbl_80495588[];         /* JAUBankTable's vtable */
-extern u8 lbl_80495574[];         /* JAUBankTableLink's vtable */
 
 void* memset(void* dst, int val, u32 n);
 s32 fn_8006B5F4(FILE* file, const char* format, ...);      /* fprintf */

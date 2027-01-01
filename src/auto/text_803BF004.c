@@ -159,20 +159,26 @@ static inline void UnkStruct_803CE370_resetFileAlphas(UnkStruct_803CE370* self, 
     fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476BD8[i]), self->mFilePaneAlpha[11]);
     fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476BC0[i]), self->mFilePaneAlpha[12]);
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void fn_803BF004(void* arg0) {
-    UnkStruct_803CE370* self = (UnkStruct_803CE370*)arg0;
-
-    self->unk_0x020->unk_0x20 = 0;
-    self->unk_0x020->unk_0x26 = 0;
-
+static inline void UnkStruct_803CE370_resetFilePane(UnkStruct_803CE370* self) {
     fn_80402E08(self->unk_0x038[self->unk_0x0A4], 0.0f,
                 self->unk_0x038[0]->getInitPosY() - self->unk_0x038[self->unk_0x0A4]->getInitPosY());
     self->unk_0x038[self->unk_0x0A4]->unk_0x22 = 0;
     self->unk_0x038[self->unk_0x0A4]->unk_0x26 = 0;
     self->unk_0x038[self->unk_0x0A4]->mPane->setAlpha(self->unk_0x038[self->unk_0x0A4]->mInitAlpha);
+    UnkStruct_803CE370_resetFileAlphas(self, self->unk_0x0A4);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803BF004(UnkStruct_803CE370* self) {
+    self->unk_0x020->unk_0x20 = 0;
+    self->unk_0x020->unk_0x26 = 0;
+
+    fn_80402E08(self->getFilePane(), 0.0f, self->unk_0x038[0]->getInitPosY() - self->getFilePane()->getInitPosY());
+    self->getFilePane()->unk_0x22 = 0;
+    self->getFilePane()->unk_0x26 = 0;
+    self->getFilePane()->mPane->setAlpha(self->getFilePane()->mInitAlpha);
     UnkStruct_803CE370_resetFileAlphas(self, self->unk_0x0A4);
 
     self->unk_0x0D8 = 0;

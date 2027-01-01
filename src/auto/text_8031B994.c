@@ -146,6 +146,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
+/* random number in [0, max) */
+static inline f32 UnkStruct_8053AAF8_getRandomMax(UnkStruct_8053AAF8* self, f32 max) {
+    f32 random = UnkStruct_8053AAF8_getRandomF(self);
+    return max * random;
+}
+
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
@@ -173,7 +179,7 @@ void fn_8031B994(UnkActor_8031B994* self) {
     self->mStartPos.x = self->mPos.x;
     self->mStartPos.y = self->mPos.y;
     self->mStartPos.z = self->mPos.z;
-    self->unk_0x2A4.x = self->unk_0x2A4.y = self->unk_0x2A4.z = 0.0f;
+    Vec3f_zero(&self->unk_0x2A4);
     self->mAngleSpeed = 100;
     self->unk_0x278 = 0;
     self->unk_0x23C = 1.0f;
@@ -184,7 +190,7 @@ void fn_8031B994(UnkActor_8031B994* self) {
     self->unk_0x281 = (self->mParams >> 24) & 1;
     self->unk_0x285 = (self->mParams >> 8) & 1;
     self->mRadius = 30.0f;
-    self->unk_0x2B0.x = self->unk_0x2B0.y = self->unk_0x2B0.z = 0.0f;
+    Vec3f_zero(&self->unk_0x2B0);
     self->unk_0x27C = 65536.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     self->mState = 0;
     self->mPrevState = self->mState;

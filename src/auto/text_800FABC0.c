@@ -150,6 +150,13 @@ u8 fn_8030C210(void* self, Vec3f* pos);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 }
 
+static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}
+
 static inline f32 JMASSin(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
@@ -190,5 +197,129 @@ static inline void requestUnk178(UnkStruct_8053AB10_24* camera) {
     if (camera->unk_0x179 == 0) {
         camera->unk_0x178 = 1;
     }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800FABC0(UnkActor* self) {
+    self->unk_0x070.left = lbl_8053C068;
+    self->unk_0x070.top = lbl_8053C06C + self->mPos.z;
+    self->unk_0x070.right = lbl_8053C070;
+    self->unk_0x070.bottom = lbl_8053C064 + self->mPos.z;
+    if (self->unkVirtual_0x2C(lbl_8053BFAC, lbl_8053C060, lbl_8053C048)) {
+        return;
+    }
+    if (!(self->mFlags & 1)) {
+        if (self->mFlags & 0x10) {
+            fn_801F2B7C(self, 4, -1, 6);
+        } else {
+            fn_801F2B7C(self, 1, -1, 6);
+        }
+    }
+
+    switch (self->mState) {
+    case 0:
+        fn_800FCCCC(self);
+        break;
+    case 1:
+        self->unk_0x2B0 = 0;
+        self->unk_0x2AE += self->unk_0x2B0;
+        self->unk_0x2A8 = lbl_8053BFCC;
+        self->unk_0x260 += 0x200;
+        self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * JMASSin(self->unk_0x260);
+        switch (self->unk_0x254) {
+        case 0:
+            startFade(lbl_8053AB10->unk_0x30, lbl_8053C074);
+            requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y - lbl_8053BFF8, lbl_8053BFAC);
+            if (self->mChildCount >= 24) {
+                fn_801F6884(fn_801F856C());
+                fn_80458FF0(lbl_8053AF80, 0x1000004, 0, 0);
+                self->unk_0x234 = 0;
+                self->unk_0x254++;
+            }
+            break;
+        case 1:
+            self->unk_0x234++;
+            if (self->unk_0x234 > 100) {
+                self->mAnim = 1;
+                self->mState = 2;
+                self->unk_0x234 = (s32)(lbl_8053C078 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 200;
+            }
+            break;
+        }
+        break;
+    case 2:
+        fn_800FC984(self);
+        break;
+    case 3:
+        fn_800FC4A8(self);
+        break;
+    case 4:
+        fn_800FC128(self);
+        break;
+    case 5:
+        fn_800FBD90(self);
+        break;
+    case 6:
+        fn_800FBA14(self);
+        break;
+    case 7:
+        fn_800FB32C(self);
+        break;
+    case 8:
+        fn_801F3D94(self, 1);
+        if (self->unk_0x268 != 0) {
+            self->unk_0x268 += 0x2000;
+            if (self->unk_0x268 > 0x20000) {
+                self->unk_0x268 = 0;
+            }
+        }
+        if (self->unk_0x234 == 60) {
+            self->mAnim = 0;
+        }
+        if (self->unk_0x234 == 100) {
+            self->mAnim = 2;
+            fn_801F0E34(self, 0x4002A, 0);
+        }
+        if (self->unk_0x234 > 150) {
+            self->mPos.z = lbl_8053BFAC;
+            self->mFlags |= 1;
+            self->mFlags |= 4;
+            self->unk_0x0B0 = 4;
+            self->mVelocity.x = lbl_8053BFAC;
+            self->mVelocity.y = lbl_8053BFAC;
+            self->mVelocity.z = lbl_8053BFFC;
+            self->mState = 6;
+            self->unk_0x268 = 1;
+            self->unk_0x264 = 0;
+            if (!(self->mFlags & 8)) {
+                if (self->unk_0x108 / lbl_8053C07C < lbl_8053BFC4) {
+                    self->unk_0x257 = 3;
+                } else {
+                    self->unk_0x257 = 2;
+                }
+            }
+            fn_801F0E34(self, 0x4002B, 0);
+        } else {
+            self->mVelocity.z -= lbl_8053C00C;
+            self->mPos.z += self->mVelocity.z;
+            if (self->mPos.z <= lbl_8053BFAC) {
+                self->mPos.z = lbl_8053BFAC;
+                self->mVelocity.z = lbl_8053BFAC;
+            }
+            self->unk_0x234++;
+        }
+        break;
+    case 9:
+        fn_800FB070(self);
+        break;
+    }
+
+    self->unk_0x258++;
+    self->mChildCount = 0;
+    fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+    requestUnk178(lbl_8053AB10->unk_0x24);
+    fn_800F802C(&self->unk_0x290);
+    fn_800FA6B0(self);
 }
 #pragma cplusplus reset

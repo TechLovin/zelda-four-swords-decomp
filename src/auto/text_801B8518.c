@@ -78,7 +78,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053EB34 * guess * (lbl_8053EB38 - x * (guess * guess));
+    x = lbl_8053EB34 * guess * (lbl_8053EB38 - x * (guess * guess));
+    return x;
 }
 
 u8 fn_801B8518(UnkActor* self) {
@@ -104,13 +105,14 @@ u8 fn_801B8518(UnkActor* self) {
                     self->mSpeedY = self->unk_0x254;
                 } else {
                     if (!(lengthSq <= lbl_8053EB30 * lbl_80539D44[0])) {
-                        f32 scale = invSqrt(lengthSq);
-
-                        dx *= scale;
-                        dy *= scale;
+                        lengthSq = invSqrt(lengthSq);
+                        dx *= lengthSq;
+                        dy *= lengthSq;
                     }
-                    self->mSpeedX = dx * self->unk_0x254;
-                    self->mSpeedY = dy * self->unk_0x254;
+                    dx *= self->unk_0x254;
+                    dy *= self->unk_0x254;
+                    self->mSpeedX = dx;
+                    self->mSpeedY = dy;
                 }
                 fn_801F0E34(self, 0x4003B, 0);
             }

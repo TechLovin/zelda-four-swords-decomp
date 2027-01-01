@@ -12,7 +12,11 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-volatile PPCWGPipe GXWGFifo : 0xCC008000;
+static volatile PPCWGPipe GXWGFifo : 0xCC008000;
+
+extern const f32 lbl_8053D628; /* 0.0f */
+extern const f32 lbl_8053D638; /* -1.0f */
+extern const f32 lbl_8053D63C; /* 1.0f */
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
@@ -96,12 +100,13 @@ static inline int getFormat(const JUTTexture* texture) {
     return texture->mTexInfo->format;
 }
 
-void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454* box, const UnkBox_8015F454* texBox, const GXColor* color0,
-                 const GXColorS10* color1, JUTTexture* mask, u8 centered, u8 blend) {
-    f32 s0 = texBox->x0;
-    f32 t0 = texBox->y0;
-    f32 s1 = texBox->x1;
-    f32 t1 = texBox->y1;
+#pragma cplusplus on
+extern "C" void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454& box, const UnkBox_8015F454& texBox,
+                            const GXColor& color0, const GXColorS10* color1, JUTTexture* mask, bool centered, bool blend) {
+    f32 s0 = texBox.x0;
+    f32 t0 = texBox.y0;
+    f32 s1 = texBox.x1;
+    f32 t1 = texBox.y1;
 
     fn_8013B490(lbl_8053AB10);
     fn_8013B1E8(lbl_8053AB10);
@@ -129,7 +134,7 @@ void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454* box, const UnkBox_8
         }
         fn_8005F11C(2);
     }
-    fn_8005EBC4(1, *color0); /* GX_TEVREG0 */
+    fn_8005EBC4(1, color0); /* GX_TEVREG0 */
     if (color1 != NULL) {
         fn_8005EC40(2, *color1); /* GX_TEVREG1 */
     }
@@ -146,40 +151,41 @@ void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454* box, const UnkBox_8
     fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
     if (mask != NULL) {
         if (centered) {
-            GXPosition3f32(box->x0, box->y0, 0.0f);
+            GXPosition3f32(box.x0, box.y0, 0.0f);
             GXTexCoord2f32(s0, t0);
             GXTexCoord2f32(-1.0f, -1.0f);
-            GXPosition3f32(box->x1, box->y0, 0.0f);
+            GXPosition3f32(box.x1, box.y0, 0.0f);
             GXTexCoord2f32(s1, t0);
             GXTexCoord2f32(1.0f, -1.0f);
-            GXPosition3f32(box->x1, box->y1, 0.0f);
+            GXPosition3f32(box.x1, box.y1, 0.0f);
             GXTexCoord2f32(s1, t1);
             GXTexCoord2f32(1.0f, 1.0f);
-            GXPosition3f32(box->x0, box->y1, 0.0f);
+            GXPosition3f32(box.x0, box.y1, 0.0f);
             GXTexCoord2f32(s0, t1);
             GXTexCoord2f32(-1.0f, 1.0f);
         } else {
-            GXPosition3f32(box->x0, box->y0, 0.0f);
+            GXPosition3f32(box.x0, box.y0, 0.0f);
             GXTexCoord2f32(s0, t0);
             GXTexCoord2f32(0.0f, 0.0f);
-            GXPosition3f32(box->x1, box->y0, 0.0f);
+            GXPosition3f32(box.x1, box.y0, 0.0f);
             GXTexCoord2f32(s1, t0);
             GXTexCoord2f32(1.0f, 0.0f);
-            GXPosition3f32(box->x1, box->y1, 0.0f);
+            GXPosition3f32(box.x1, box.y1, 0.0f);
             GXTexCoord2f32(s1, t1);
             GXTexCoord2f32(1.0f, 1.0f);
-            GXPosition3f32(box->x0, box->y1, 0.0f);
+            GXPosition3f32(box.x0, box.y1, 0.0f);
             GXTexCoord2f32(s0, t1);
             GXTexCoord2f32(0.0f, 1.0f);
         }
     } else {
-        GXPosition3f32(box->x0, box->y0, 0.0f);
+        GXPosition3f32(box.x0, box.y0, 0.0f);
         GXTexCoord2f32(s0, t0);
-        GXPosition3f32(box->x1, box->y0, 0.0f);
+        GXPosition3f32(box.x1, box.y0, 0.0f);
         GXTexCoord2f32(s1, t0);
-        GXPosition3f32(box->x1, box->y1, 0.0f);
+        GXPosition3f32(box.x1, box.y1, 0.0f);
         GXTexCoord2f32(s1, t1);
-        GXPosition3f32(box->x0, box->y1, 0.0f);
+        GXPosition3f32(box.x0, box.y1, 0.0f);
         GXTexCoord2f32(s0, t1);
     }
 }
+#pragma cplusplus reset

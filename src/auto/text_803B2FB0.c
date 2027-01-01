@@ -52,29 +52,6 @@ struct UnkStruct_803B2FB0 {
     /* 0x4B4 */ u8 mOrder[4]; /* players holding the button, oldest first */
 
     bool isHeld(s32 player) const { return (mFlags[player] >> 1) & 1; }
-
-    u8 getHeldCount() const {
-        u8 count = 0;
-        for (s32 i = 0; i < mPlayerCount; i++) {
-            if (mOrder[i] != UNK_ORDER_NONE) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    void removeFromOrder(u8 player) {
-        for (s32 i = 0; i < mPlayerCount; i++) {
-            if (mOrder[i] == player) {
-                if (i < mPlayerCount - 1) {
-                    for (s32 j = i; j < mPlayerCount - 1; j++) {
-                        mOrder[j] = mOrder[j + 1];
-                    }
-                }
-                mOrder[mPlayerCount - 1] = UNK_ORDER_NONE;
-            }
-        }
-    }
 };
 
 extern "C" {

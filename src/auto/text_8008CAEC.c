@@ -548,7 +548,7 @@ void fn_8008D94C(CButton* self, const PADStatus* status, u32 stickButton) {
     self->mTrigger = button & (button ^ self->mButton);
     self->mRelease = self->mButton & (button ^ self->mButton);
     self->mButton = button;
-    self->mRepeat |= (u32)((s32)self->mRepeatMask ^ -1LL) & self->mTrigger;
+    self->mRepeat |= (self->mRepeatMask ^ 0xFFFFFFFFLL) & self->mTrigger;
 
     if (status != NULL) {
         self->mAnalogA = status->analogA;

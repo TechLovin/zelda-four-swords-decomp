@@ -1449,7 +1449,7 @@ static inline void J2DTevStage_setTevColorOp(J3DTevStage* self, u8 op, u8 bias, 
     self->mTevColorOp = (self->mTevColorOp & ~0xC0) | (reg << 6);
 }
 
-static inline void J2DTevStage_setTevAlphaABCD(J3DTevStage* self, u8 a, u8 b, u8 c, u8 d) {
+static inline void J2DTevStage_setTevAlphaABCD(J3DTevStage* self, u32 a, u8 b, u8 c, u8 d) {
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0xE0) | (a << 5);
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0x1C) | (b << 2);
     self->mTevAlphaAB = (self->mTevAlphaAB & ~0x03) | (c >> 1);

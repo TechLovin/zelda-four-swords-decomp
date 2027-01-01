@@ -64,9 +64,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-#pragma push
-#pragma peephole off
-#pragma scheduling off
 void fn_80336E08(UnkActor* self) {
     s32 i;
 

@@ -96,6 +96,22 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x24 */ void* unk_0x24;
 } UnkStruct_8053AB10;
 
+/* JGeometry::TBox2<f32> */
+typedef struct TBox2 {
+    /* 0x0 */ f32 x0;
+    /* 0x4 */ f32 y0;
+    /* 0x8 */ f32 x1;
+    /* 0xC */ f32 y1;
+} TBox2;
+
+/* a pane and the position it started at */
+typedef struct UnkMenuPane {
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ struct J2DPane* mPane;
+    /* 0x8 */ f32 mInitPosX;
+    /* 0xC */ f32 mInitPosY;
+} UnkMenuPane;
+
 typedef struct UnkClass_8053AED0 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ struct J2DPane* mScreen;
@@ -105,13 +121,20 @@ typedef struct UnkClass_8053AED0 {
     /* 0x01C */ struct J2DPicture* unk_0x1C;
     /* 0x020 */ struct J2DPicture* unk_0x20;
     /* 0x024 */ struct J2DPicture* unk_0x24;
-    /* 0x028 */ u8 unk_0x028[0xB4];
-    /* 0x0DC */ u8 unk_0xDC;
+    /* 0x028 */ u8 unk_0x028[0x18];
+    /* 0x040 */ UnkMenuPane* unk_0x40;
+    /* 0x044 */ u8 unk_0x044[0x20];
+    /* 0x064 */ UnkMenuPane* unk_0x64;
+    /* 0x068 */ u8 unk_0x068[0x74];
+    /* 0x0DC */ u8 unk_0xDC; /* covered corners, one bit each */
     /* 0x0DD */ u8 unk_0xDD;
     /* 0x0DE */ u8 unk_0x0DE[0x2];
     /* 0x0E0 */ s32 unk_0xE0;
     /* 0x0E4 */ s32 unk_0xE4;
-    /* 0x0E8 */ u8 unk_0x0E8[0x28];
+    /* 0x0E8 */ u8 unk_0x0E8[0x23];
+    /* 0x10B */ u8 unk_0x10B;
+    /* 0x10C */ u8 unk_0x10C;
+    /* 0x10D */ u8 unk_0x10D[0x3];
     /* 0x110 */ f32 unk_0x110;
     /* 0x114 */ f32 unk_0x114;
     /* 0x118 */ u8 unk_0x118[0xA8];

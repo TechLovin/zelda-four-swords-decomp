@@ -77,6 +77,8 @@ struct JAISoundFader {
 struct JAISoundStatus {
     bool isMute() const { return mActivity.mMute; }
     bool isPaused() const { return mActivity.mPaused; }
+    bool isMute(const JAISoundActivity& activity) const { return mActivity.mMute || activity.mMute; }
+    bool isPaused(const JAISoundActivity& activity) const { return mActivity.mPaused || activity.mPaused; }
 
     void die() {
         mFadingOut = 0;

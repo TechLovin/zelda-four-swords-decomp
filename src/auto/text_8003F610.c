@@ -10556,6 +10556,18 @@ GXFifoObj* fn_8005A45C(void) {
     return lbl_8053A6CC;
 }
 
+void fn_8005A464(s32 attr, s32 type) {
+    SetVcdAttr(attr, type);
+
+    if (__GXData->hasNrms || __GXData->hasBiNrms) {
+        SET_REG_FIELD(__GXData->vcdLo, 2, 11, __GXData->nrmType);
+    } else {
+        SET_REG_FIELD(__GXData->vcdLo, 2, 11, 0);
+    }
+
+    __GXData->dirtyState |= 8;
+}
+
 void fn_8005A958(void) {
     GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
     GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
@@ -10706,6 +10718,10 @@ void fn_8005AD7C(void) {
     __GXData->dirtyState |= 8;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma peephole off
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
     u32* va;
     u32* vb;
@@ -10720,7 +10736,7 @@ void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
     __GXData->dirtyState |= 0x10;
     __GXData->dirtyVAT |= (u8)(1 << (u8)fmt);
 }
-
+#pragma pop
 void fn_8005B290(void) {
     s32 i;
 
@@ -13999,11 +14015,13 @@ s32 fn_8006242C(TRKBuffer* buffer) {
     return error;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
 #pragma use_lmw_stmw on
 s32 fn_8006270C(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
-    s32 result;
     s32 error;
     s32 replyError;
     u32 length;
@@ -14081,13 +14099,9 @@ s32 fn_8006270C(TRKBuffer* buffer) {
         return 0;
     }
 
-    MWTRACE(1, "SendACK : Calling MessageSend\n");
-    result = fn_80061040(buffer);
-    MWTRACE(1, "MessageSend err : %ld\n", result);
-    return result;
+    return TRKSendACK(buffer);
 }
-
-#pragma dont_inline off
+#pragma pop
 s32 fn_80062948(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
@@ -15332,11 +15346,11 @@ s32 udp_cc_peek(void) {
     return 0;
 }
 
-s32 udp_cc_write(void) {
+s32 udp_cc_write(const void* data, u32 size) {
     return 0;
 }
 
-s32 udp_cc_read(void) {
+s32 udp_cc_read(void* data, u32 size) {
     return 0;
 }
 
@@ -15352,7 +15366,7 @@ s32 udp_cc_shutdown(void) {
     return -1;
 }
 
-s32 udp_cc_initialize(void) {
+s32 udp_cc_initialize(void* inputPendingPtr, void* callback) {
     return -1;
 }
 

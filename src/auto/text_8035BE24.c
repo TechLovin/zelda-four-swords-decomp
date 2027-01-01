@@ -120,17 +120,12 @@ static inline UnkPart_8035BE24* getPart(s32 id) {
     return (UnkPart_8035BE24*)fn_801F666C(fn_801F856C(), id);
 }
 
-static inline void setPartOwner(const UnkActor_8035BE24* self, s32 id) {
-    if (id >= 0) {
-        UnkPart_8035BE24* part = (UnkPart_8035BE24*)fn_801F666C(fn_801F856C(), id);
-
-        part->unk_0x23C = self->mId;
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8035BE24(UnkActor_8035BE24* self) {
+    s32 zeldaId;
+    s32 id;
     s32 i;
 
     fn_801365C8(lbl_8053AAF8, 0);
@@ -141,16 +136,28 @@ extern "C" void fn_8035BE24(UnkActor_8035BE24* self) {
 
     self->unk_0x278 = fn_801F9484(fn_801F856C(), 'EZLD', self->mLayer,
                                   self->mPos + Vec3f(lbl_805428D4, lbl_805428F8, lbl_805428D4), 0, -1, -1);
-    setPartOwner(self, self->unk_0x278);
+    zeldaId = self->unk_0x278;
+    if (zeldaId >= 0) {
+        UnkPart_8035BE24* part = getPart(zeldaId);
+        part->unk_0x23C = self->mId;
+    }
 
     for (i = 0; i < 6; i++) {
         self->unk_0x27C[i] = fn_801F9484(fn_801F856C(), 'EMIK', self->mLayer, self->mPos, i, -1, -1);
-        setPartOwner(self, self->unk_0x27C[i]);
+        id = self->unk_0x27C[i];
+        if (id >= 0) {
+            UnkPart_8035BE24* part = getPart(id);
+            part->unk_0x23C = self->mId;
+        }
     }
 
     self->unk_0x294 = fn_801F9484(fn_801F856C(), 'ELNK', self->mLayer,
                                   self->mPos + Vec3f(lbl_805428FC, lbl_80542900, lbl_805428D4), self->unk_0x278, -1, -1);
-    setPartOwner(self, self->unk_0x294);
+    id = self->unk_0x294;
+    if (id >= 0) {
+        UnkPart_8035BE24* part = getPart(id);
+        part->unk_0x23C = self->mId;
+    }
 
     fn_80230498(0, self->mPos + Vec3f(lbl_805428D4, lbl_80542900, lbl_805428D4), 0, 0xFF, -0x80, -0x80, 1);
     for (i = 0; i < 3; i++) {

@@ -1442,6 +1442,7 @@ void fn_800BF424(void) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void fn_800BF428(J3DMaterial* self, u32 diffFlags) {
     if (lbl_80536C50.mMatPacket->mpInitShapePacket->mpDisplayListObj != NULL) {
         fn_800BC784(lbl_80536C50.mMatPacket);
@@ -1458,6 +1459,7 @@ extern "C" void fn_800BF428(J3DMaterial* self, u32 diffFlags) {
         fn_800BC7E8(lbl_80536C50.mMatPacket);
     }
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 void fn_800BF624(void) {

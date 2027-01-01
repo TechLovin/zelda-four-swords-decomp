@@ -67,6 +67,14 @@ struct UnkStruct_8053AB10 {
     /* 0x24 */ void* unk_0x24;
 };
 
+/* The table of text_80204638.c. */
+struct SlotTable {
+    /* 0x00 */ u8 unk_0x0;
+    /* 0x04 */ void* unk_0x4[10][2]; /* actors */
+    /* 0x54 */ s32 unk_0x54;
+    /* 0x58 */ Vec3_80351F28 unk_0x58[10];
+};
+
 struct UnkStruct_8053AD78 {
     /* 0x000 */ u8 unk_0x00[0x10C];
     /* 0x10C */ s32 unk_0x10C; /* number of actors still missing */

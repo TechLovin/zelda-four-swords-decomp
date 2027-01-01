@@ -83,7 +83,84 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->bottom += y;
 }
 
+static inline void UnkRect_copyMoved(UnkRect* dst, const UnkRect* src, f32 x, f32 y) {
+    UnkRect_copy(dst, src);
+    UnkRect_move(dst, x, y);
+}
+
 static inline void UnkRect_getCenter(const UnkRect* self, Vec2f* center) {
     center->x = lbl_80541CE8 * (self->left - self->right) + self->right;
     center->y = lbl_80541CE8 * (self->top - self->bottom) + self->bottom;
+}
+
+void fn_80328E7C(UnkActor* self) {
+    UnkRect rect;
+    Vec2f center;
+    s32 i;
+    u8 collided;
+    u8 touched = FALSE;
+
+    UnkRect_copy(&rect, &self->unk_0x060);
+    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    self->unk_0x238[0] = 0;
+    self->unk_0x238[1] = 0;
+    self->unk_0x238[2] = 0;
+    self->unk_0x238[3] = 0;
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    collided = fn_801F2618(self, NULL, 0);
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && !fn_8023EA28(i)) {
+            if (fn_8023E724(i)->y > self->mPos.y && self->mPos.x - lbl_80541CE4 < fn_8023E724(i)->x &&
+                self->mPos.x + lbl_80541CE4 > fn_8023E724(i)->x && self->mState == 1 && !collided &&
+                fn_8023B190(i, &rect, self->mLayer)) {
+                UnkRect_getCenter(&rect, &center);
+                fn_80238548(i, self->unk_0x114, &center, 0x14);
+                if (!touched) {
+                    touched = TRUE;
+                }
+            }
+            fn_802399D8(i, &rect, self->mLayer, self->mId);
+            self->unk_0x238[i] = fn_80239718(i, self->mId);
+        }
+        if (self->mState == 0 && self->mPos.x - lbl_80541CEC < fn_8023E724(i)->x &&
+            self->mPos.x + lbl_80541CEC > fn_8023E724(i)->x) {
+            self->mState = 1;
+        }
+    }
+
+    switch (self->mState) {
+        case 0:
+            break;
+        case 1:
+            if (collided || touched == TRUE) {
+                fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_80541CF0, lbl_80541CF4);
+                fn_801F0E34(self, 0x3000F, 0);
+                self->mState = 2;
+                self->mTimer = 100;
+            }
+            break;
+        case 2:
+            self->mTimer--;
+            if (self->mTimer <= 0) {
+                self->mState = 3;
+            }
+            break;
+        case 3:
+            if (self->mPos.y <= self->mHomePos.y) {
+                self->mPos.y = self->mHomePos.y;
+                self->mState = 0;
+            }
+            break;
+    }
+
+    if (self->mState == 1) {
+        if (self->mVelocity.y < lbl_80541CF8) {
+            self->mVelocity.y += lbl_80541CFC;
+        }
+    } else if (self->mState == 3) {
+        self->mVelocity.y = lbl_80541D00;
+    } else {
+        self->mVelocity.y = lbl_80541CF4;
+    }
 }

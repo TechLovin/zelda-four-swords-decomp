@@ -300,6 +300,84 @@ struct UnkPooledAudible : public UnkAudibleChannels {
 }; // size 0x40
 #pragma cplusplus reset
 
+#pragma cplusplus on
+struct JAUVec3 {
+    JAUVec3() {}
+    void set(const Vec3f& other) { set(other.x, other.y, other.z); }
+    void set(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct JAUChannelParams {
+    JAUChannelParams();
+    void init() {
+        mVolume = 1.0f;
+        mPitch = 1.0f;
+        mFxMix = 0.0f;
+        mPan = 0.5f;
+        mDolby = 0.0f;
+    }
+
+    f32 mVolume;
+    f32 mFxMix;
+    f32 mPitch;
+    f32 mPan;
+    f32 mDolby;
+};
+
+struct JAUChannel {
+    JAUChannel();
+
+    JAUChannelParams mParams;
+    Vec3f mRelPos;
+    f32 mDistance;
+};
+
+class JAUAudibleBase {
+public:
+    JAUAudibleBase() {}
+    virtual ~JAUAudibleBase();
+};
+
+class JAUAudibleChannels : public JAUAudibleBase {
+public:
+    JAUAudibleChannels(const Vec3f& pos, u32 dropMask) {
+        mParam.mRaw = 0xFFFFFFFF;
+        mPos.set(pos);
+        for (int i = 0; i < 1; i++) {
+            if (!(dropMask & (1 << i))) {
+                mChannelData[i].mParams.init();
+                mChannels[i] = &mChannelData[i];
+            } else {
+                mChannels[i] = 0;
+            }
+        }
+    }
+    virtual ~JAUAudibleChannels();
+    void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
+
+    JAUVec3 mPos;
+    UnkAudibleParam mParam;
+    u8 unk_0x14[4];
+    JAUChannel* mChannels[1];
+    JAUChannel mChannelData[1];
+};
+
+class JAUPooledAudible : public JAUAudibleChannels {
+public:
+    JAUPooledAudible(const Vec3f& pos, u32 dropMask) : JAUAudibleChannels(pos, dropMask) {}
+    virtual ~JAUPooledAudible();
+    void* operator new(unsigned long size) { return fn_80028A8C(&lbl_804B21DC, size); }
+};
+#pragma cplusplus reset
+
 void fn_8003C794(s32 *arg0) {
     *arg0 = 0;
 }

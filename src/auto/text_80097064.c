@@ -1171,6 +1171,25 @@ struct J2DWindowExInfo {
     /* 0x28 */ u16 mVtxColorIndex[4];
     /* 0x30 */ u32 mContentsColor[4];
 }; // size 0x40
+
+/* A 'TBX2' block after its pane; the string follows */
+struct J2DTextBoxExInfo {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 mAnmVisibilityIndex;
+    /* 0x04 */ u16 mMaterialIndex;
+    /* 0x06 */ s16 mCharSpacing;
+    /* 0x08 */ s16 mLineSpacing;
+    /* 0x0A */ u16 mFontSizeX;
+    /* 0x0C */ u16 mFontSizeY;
+    /* 0x0E */ u8 mHBinding;
+    /* 0x0F */ u8 mVBinding;
+    /* 0x10 */ u32 mCharColor;
+    /* 0x14 */ u32 mGradientColor;
+    /* 0x18 */ u8 mConnectParent;
+    /* 0x19 */ u8 unk_0x19[0x1C - 0x19];
+    /* 0x1C */ u16 mBufferSize; // 0xFFFF: just enough for the string
+    /* 0x1E */ u16 mStringLength;
+}; // size 0x20
 struct J2DResReference;
 class J2DAnmTransform;
 class J2DAnmColor;

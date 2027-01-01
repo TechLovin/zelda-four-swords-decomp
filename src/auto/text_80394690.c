@@ -103,17 +103,29 @@ void fn_8009D340(J2DPane* self, f32 x, f32 y, const J2DGrafContext* grafContext)
 void fn_8013B490(UnkStruct_8053AB10* self);
 }
 
-/* alpha of the character fading in */
-static inline u8 getFadeAlpha(s32 timer, s16 interval) {
+static inline u32 setColorAlpha(u32 color, u8 alpha) {
+    return (color & 0xFFFFFF00) | alpha;
+}
+
+/* adds the next character to the text and its shadow, fading in until it's due */
+static inline void addFadingCharacter(UnkStruct_80394690* self, char* text, char* shadowText, s32 timer,
+                                      s16 interval) {
+    char colorTag[30];
+
+    text[self->unk_0x170] = '\0';
+    shadowText[self->unk_0x170] = '\0';
+
     if (timer > interval) {
         timer = 0;
     }
-    return lbl_805431EC * (interval - timer) / interval;
-}
+    u8 alpha = lbl_805431EC * (interval - timer) / interval;
 
-/* centers the lines in a box of three */
-static inline f32 getTextOffsetY(s32 lineNum, f32 lineSpacing) {
-    return lbl_805431E4 * ((lbl_805431E8 - lineNum) * lineSpacing) + lbl_805431E0;
+    fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, setColorAlpha(self->unk_0x154, alpha));
+    fn_8006D950(text, colorTag);
+    fn_8006D950(text, self->unk_0x3AB);
+    fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, setColorAlpha(self->unk_0x158, alpha));
+    fn_8006D950(shadowText, colorTag);
+    fn_8006D950(shadowText, self->unk_0x3AB);
 }
 #pragma cplusplus reset
 
@@ -124,9 +136,9 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
         self->unk_0x3B0 = 0;
     }
 
-    f32 emptyHeight =
-        (lbl_805431E8 - self->mLineNum) * ((J2DTextBox*)self->mScreen->search('Tm01'))->mLineSpacing;
-    f32 offsetY = lbl_805431E4 * emptyHeight + lbl_805431E0;
+    f32 offsetY = lbl_805431E4 * ((lbl_805431E8 - self->mLineNum) *
+                                  ((J2DTextBox*)self->mScreen->search('Tm01'))->getLineSpacing()) +
+                  lbl_805431E0;
 
     if (self->unk_0x1AA == 0) {
         char text[0x100];
@@ -136,15 +148,20 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
         fn_8006D9C0(shadowText, self->unk_0x2AB);
         if (strlen(self->unk_0x3AB) != 0) {
             char colorTag[30];
+            s32 wait = self->unk_0x010->unk_0x4C;
+            s16 interval = lbl_8050DB0C.unk_0x4C;
+            s32 timer;
 
             text[self->unk_0x170] = '\0';
             shadowText[self->unk_0x170] = '\0';
 
-            s32 timer = self->unk_0x010->unk_0x4C;
-            if (self->unk_0x010->unk_0x4C > lbl_8050DB0C.unk_0x4C) {
+            if (wait > interval) {
                 timer = 0;
+            } else {
+                timer = wait;
             }
-            u8 alpha = lbl_805431EC * (lbl_8050DB0C.unk_0x4C - timer) / lbl_8050DB0C.unk_0x4C;
+            s32 fade = lbl_805431EC * (interval - timer) / interval;
+            u8 alpha = fade;
 
             fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x154 & 0xFFFFFF00) | alpha);
             fn_8006D950(text, colorTag);

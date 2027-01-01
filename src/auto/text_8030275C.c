@@ -100,11 +100,10 @@ s32 fn_803074A4(s32 kind, s32 tile); /* priority of a sprite */
 void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask, u8 arg4);
 void fn_80302F9C(const UnkSprite* sprite, u8 arg1, u8 arg2, f32 angle);
 
-static inline s32 getPlayerPriority(u8 playerMask, s32 screen, s32 player) {
-    s32 mask = playerMask;
-    s32 owner = lbl_80506DD8[screen];
+static inline s32 getPlayerPriority(u8 flags, s32 screen, s32 player) {
+    s32 mask = (flags >> 4) & 0xF;
 
-    if (((mask >> player) & 1) != ((mask >> owner) & 1)) {
+    if (((mask >> player) & 1) != ((mask >> lbl_80506DD8[screen]) & 1)) {
         return -1;
     }
     return lbl_80506DA8[screen][player];

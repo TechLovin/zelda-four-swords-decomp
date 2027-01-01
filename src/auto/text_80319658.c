@@ -88,15 +88,16 @@ static inline u8 startTalk(UnkActor* self, s32 player) {
     return FALSE;
 }
 
-static inline bool isKind(const UnkActor* actor, u32 kind) {
-    return actor->unk_0x238 == kind;
+static inline bool isKind(u32 kind, u32 other) {
+    return kind == other;
 }
 
 static inline void setPartnerState(s32 id, s32 state) {
     if (id >= 0) {
         UnkActor* partner = (UnkActor*)fn_801F666C(fn_801F856C(), id);
         if (partner != NULL && partner->mType == 'SNPC') {
-            if (isKind(partner, 6) || isKind(partner, 7) || isKind(partner, 0) || isKind(partner, 8)) {
+            u32 kind = partner->unk_0x238;
+            if (isKind(kind, 6) || isKind(kind, 7) || isKind(kind, 0) || isKind(kind, 8)) {
                 partner->unk_0x264 = state;
             }
         }

@@ -76,15 +76,7 @@ struct Rect {
         f32 x = right + 0.5f * (left - right);
         f32 y = bottom + 0.5f * (top - bottom);
 
-        center->x = x;
-        center->y = y;
-        center->z = 0.0f;
-    }
-    Vec3f getCenter() const {
-        f32 x = right + 0.5f * (left - right);
-        f32 y = bottom + 0.5f * (top - bottom);
-
-        return Vec3f(x, y, 0.0f);
+        center->set(x, y, 0.0f);
     }
 
     /* 0x0 */ f32 left;

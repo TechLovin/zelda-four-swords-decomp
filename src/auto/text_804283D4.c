@@ -412,18 +412,6 @@ void fn_8042BD84(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompV
 void fn_8042C1CC(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompU
 void fn_8042C39C(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompY
 
-extern u8* lbl_8053AE44;  // __THPLCPtr: where the inverse DCTs write (name inferred)
-extern u32 lbl_8053AE60;  // Gwid
-extern f32* lbl_8053AE64; // Gq
-
-void fn_80041298(u32 len);                                 // LCQueueWait
-u32 fn_800411EC(void* destAddr, void* srcAddr, u32 nBytes); // LCStoreData
-void fn_8042B430(s16* in, u32 xPos);                       // __THPInverseDCTY8
-void fn_8042B8DC(s16* in, u32 xPos);                       // __THPInverseDCTNoYPos
-void fn_8042BD84(THPFileInfo* info, s16* block);           // __THPHuffDecodeDCTCompV
-void fn_8042C1CC(THPFileInfo* info, s16* block);           // __THPHuffDecodeDCTCompU
-void fn_8042C39C(THPFileInfo* info, s16* block);           // __THPHuffDecodeDCTCompY
-
 void fn_8042B1DC(void); // __THPDecompressiMCURowNxN
 void fn_8042C79C(void); // __THPDecompressiMCURow640x480
 void fn_8042C9F8(void); // __THPDecompressiMCURow512x448

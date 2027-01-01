@@ -70,3 +70,33 @@ extern const f32 lbl_805436B0;
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void fn_803E4344(UnkStruct_803E4344* self);
 }
+
+void fn_803E4344(UnkStruct_803E4344* self) {
+    self->unk_0x0F8 = lbl_805436A8;
+    self->mScreen->search('Pmadbb07')->move(self->unk_0x0F0, self->unk_0x0F4 + self->unk_0x0F8);
+
+    self->unk_0x0FC = lbl_8054368C;
+    fn_80402E08(self->unk_0x078, lbl_80543664, self->unk_0x0FC);
+
+    self->unk_0x120[0] = lbl_805436AC;
+    self->mScreen->search('Pnopb04')->move(self->unk_0x100[0] + self->unk_0x120[0], self->unk_0x110[0]);
+    self->unk_0x120[1] = lbl_805436AC;
+    self->mScreen->search('Pnopb08')->move(self->unk_0x100[1] + self->unk_0x120[1], self->unk_0x110[1]);
+    self->unk_0x120[2] = lbl_805436AC;
+    self->mScreen->search('Pnopb12')->move(self->unk_0x100[2] + self->unk_0x120[2], self->unk_0x110[2]);
+    self->unk_0x120[3] = lbl_805436AC;
+    self->mScreen->search('Pnopb16')->move(self->unk_0x100[3] + self->unk_0x120[3], self->unk_0x110[3]);
+
+    self->unk_0x138 = lbl_805436B0;
+    self->mScreen->search('Ndata02')->move(self->unk_0x130 + self->unk_0x138, self->unk_0x134);
+
+    self->unk_0x14C = lbl_805436B0;
+    self->mScreen->search('Ndata05')->move(self->unk_0x13C + self->unk_0x14C, self->unk_0x140);
+    self->mScreen->search('Ndata07')->move(self->unk_0x144 + self->unk_0x14C, self->unk_0x148);
+
+    self->unk_0x220 = 0;
+    self->unk_0x1E0 = 0;
+    self->unk_0x254 = 0;
+    self->mPrevState = self->mState;
+    self->mState = 2;
+}

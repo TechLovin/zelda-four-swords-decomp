@@ -35,8 +35,8 @@ public:
     };
 
     void setFontSize(f32 sizeX, f32 sizeY) {
-        mFontSizeX = sizeX > 0.0f ? sizeX : 0.0f;
-        mFontSizeY = sizeY > 0.0f ? sizeY : 0.0f;
+        mFontSizeX = sizeX > lbl_805430C8 ? sizeX : lbl_805430C8;
+        mFontSizeY = sizeY > lbl_805430C8 ? sizeY : lbl_805430C8;
     }
     void setFontSize(TFontSize size) { setFontSize(size.mSizeX, size.mSizeY); }
 

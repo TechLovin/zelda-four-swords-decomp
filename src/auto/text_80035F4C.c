@@ -256,6 +256,8 @@ extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
 void fn_8002AE68(JASChannel* channel, u32 index, u16 mixConfig); /* JASChannel::setMixConfig */
+void fn_8002AE78(JASChannel* channel, s32 keySweep, u32 count); /* JASChannel::setKeySweepTarget */
+u32 fn_80037BC8(JASTrack* track, f32 time); /* JASTrack::seqTimeToDspTime */
 void fn_8003750C(JASTrack* track, JASChannel* channel);
 void fn_80038774(s32 type, JASChannel* channel, JASDspTChannel* dspChannel, void* data);
 

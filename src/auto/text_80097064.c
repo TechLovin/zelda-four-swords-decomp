@@ -1795,6 +1795,71 @@ extern "C" bool fn_80098328(J2DPicture* self, u8 num) {
     return true;
 }
 
+#pragma cplusplus on
+extern "C" void fn_80092584(JUTTexture* self, const ResTIMG* img, JUTPalette* palette); /* JUTTexture::storeTIMG */
+extern "C" bool fn_80098408(J2DPicture* self, const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend) {
+    if (img == 0 || self->mTextureNum >= 4 || index >= 4 || index > self->mTextureNum) {
+        return false;
+    }
+
+    u8 tlutID = 0;
+    if (img->indexTexture != 0 && palette == 0) {
+        tlutID = self->getUsableTlut(self->mTextureNum);
+    }
+
+    JUTTexture* texture;
+    if (self->mTexture[self->mTextureNum] == 0) {
+        texture = new JUTTexture(img, tlutID);
+        if (palette != 0) {
+            fn_80092584(texture, img, palette);
+        }
+        for (u8 i = 3; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            self->mBlendColorRatio[i] = self->mBlendColorRatio[i - 1];
+            self->mBlendAlphaRatio[i] = self->mBlendAlphaRatio[i - 1];
+        }
+        self->unk_0x111 = (self->unk_0x111 & ((1 << index) - 1)) | ((self->unk_0x111 & ~((1 << index) - 1)) << 1);
+        self->unk_0x111 |= 1 << index;
+    } else {
+        texture = self->mTexture[self->mTextureNum];
+        if (palette == 0) {
+            fn_800923D8(texture, img, tlutID);
+        } else {
+            fn_80092584(texture, img, palette);
+        }
+        u8 allocated[4];
+        allocated[0] = self->unk_0x111 & 1;
+        allocated[1] = (self->unk_0x111 >> 1) & 1;
+        allocated[2] = (self->unk_0x111 >> 2) & 1;
+        allocated[3] = (self->unk_0x111 >> 3) & 1;
+        for (u8 i = self->mTextureNum; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            allocated[i] = allocated[i - 1];
+            self->mBlendColorRatio[i] = self->mBlendColorRatio[i - 1];
+            self->mBlendAlphaRatio[i] = self->mBlendAlphaRatio[i - 1];
+        }
+        self->unk_0x111 = 0;
+        for (u8 i = 0; i < 4; i++) {
+            if (allocated[i] != 0) {
+                self->unk_0x111 |= 1 << i;
+            }
+        }
+        self->unk_0x111 |= 1 << index;
+    }
+    self->mTexture[index] = texture;
+    self->mBlendColorRatio[index] = blend;
+    self->mBlendAlphaRatio[index] = blend;
+    if (self->mTextureNum == 0 && self->mTexture[0] != 0) {
+        fn_80095BCC(self, TBox2(0.0f, 0.0f, self->mTexture[0]->getWidth(), self->mTexture[0]->getHeight()));
+        fn_8009A214(self, 0, 0xF, 0, false);
+    }
+    self->mTextureNum++;
+    fn_80099E0C(self);
+    fn_80099F5C(self);
+    return true;
+}
+#pragma cplusplus reset
+
 extern "C" bool fn_80098734(J2DPicture* self, const char* name, JUTPalette* palette, u8 index, f32 blend) {
     return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
 }
@@ -2142,12 +2207,13 @@ extern "C" void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 bin
 
 #pragma cplusplus on
 extern "C" s16 fn_80096890(f32 value, u8 fracBits); /* J2DCast_F32_TO_S16 */
+#pragma cplusplus on
 extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
                             bool rotate90) {
-    bool bindLeft;
-    bool bindRight;
-    bool bindTop;
     bool bindBottom;
+    bool bindTop;
+    bool bindRight;
+    bool bindLeft;
 
     if (!rotate90) {
         bindLeft = (mirror & 2) ? (binding & 4) != 0 : (binding & 8) != 0;
@@ -2627,6 +2693,58 @@ extern "C" f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* f
     fn_8009B3AC(self, (const u8*)lbl_8053A9A0, length, 0x7FFFFFFF, 0, &size, alpha, true);
     return size.x;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y,
+                            u8 alpha) {
+    if (self->mFont == 0) {
+        return;
+    }
+    fn_8009C230(self);
+    self->mCursorX = self->unk_0x2C;
+    self->mCursorY = self->unk_0x30;
+    u32 length = strlen(string);
+    if (length >= lbl_8053A9A8) {
+        length = lbl_8053A9A8 - 1;
+        lbl_8053A9AC = true;
+    }
+    u16 lineOffsets[256];
+    TVec2 size;
+    f32 textHeight = fn_8009B3AC(self, (const u8*)string, length, (int)width, lineOffsets, &size, alpha, false);
+    f32 scale = self->mFontSizeY / self->mFont->getCellHeight();
+    f32 ascent = self->mFont->getAscent() * scale;
+    textHeight += ascent;
+    switch (vBinding) {
+        case 2:
+            break;
+        case 1:
+            y += (int)(height - textHeight - 0.5f);
+            break;
+        case 0:
+            y += (int)(height - textHeight - 0.5f) / 2;
+            break;
+    }
+    for (u16* offset = lineOffsets; *offset != 0xFFFF; offset++) {
+        switch (hBinding) {
+            case 2:
+                *offset = 0;
+                break;
+            case 1:
+                *offset = width - *offset;
+                break;
+            case 0:
+                *offset = (width - *offset) * 0.5f;
+                break;
+        }
+    }
+    fn_8009C230(self);
+    self->unk_0x2C += x;
+    self->unk_0x30 += y + ascent;
+    self->mCursorX = self->unk_0x2C;
+    self->mCursorY = self->unk_0x30;
+    fn_8009B3AC(self, (const u8*)string, length, (int)width, lineOffsets, &size, alpha, true);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8009BB68(J2DPrint* self, int ctrlCode) {

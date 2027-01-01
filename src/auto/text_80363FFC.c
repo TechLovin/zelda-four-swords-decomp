@@ -76,6 +76,16 @@ static inline f32 cosShort(s32 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+static inline f32 fastReciprocal(f32 value) {
+    return __fres(value);
+}
+
+/* moves pos to the point of the circle around center at angle */
+static inline void setCirclePos(Vec3f* pos, const Vec3f* center, f32 radius, s32 angle) {
+    pos->x = radius * cosShort(angle) + center->x;
+    pos->y = radius * sinShort(angle) + center->y;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -89,4 +99,82 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 
 static inline s32 getTileIndex(s32 x, s32 y) {
     return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+}
+
+void fn_80363FFC(UnkWalker* self) {
+    Vec3f center;
+    s32 x;
+    s32 y;
+
+    if (0.0f == self->mVelocity.x) {
+        x = self->mPos.x;
+        if (self->mVelocity.y < 0.0f) {
+            y = self->mPos.y - 24.0f;
+        } else {
+            y = 24.0f + self->mPos.y;
+        }
+    } else {
+        y = self->mPos.y;
+        if (self->mVelocity.x < 0.0f) {
+            x = self->mPos.x - 24.0f;
+        } else {
+            x = 24.0f + self->mPos.x;
+        }
+    }
+
+    if (0.0f == self->mVelocity.z && 0.0f == self->mPos.z) {
+        self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, getTileIndex(x, y)) & 0x3FF;
+        if (self->mTile == 0x1A8) {
+            self->mFrame = 0;
+            self->mVelocity.z = 3.0f;
+        }
+    } else {
+        if (self->mPos.z > 0.0f) {
+            self->mVelocity.z -= 0.125f;
+        } else {
+            self->mPos.z = 0.0f;
+            self->mVelocity.z = 0.0f;
+        }
+        self->mFrame = 0;
+        self->mFrameTimer = 1;
+    }
+
+    Vec3f_set(&center, 1808.0f, 3296.0f, 0.0f);
+    if (self->mPos.x >= center.x) {
+        if (self->mPos.y < center.y) {
+            s16 angle;
+            s32 startAngle = atan2Angle(self->mPos.y - center.y, self->mPos.x - center.x);
+            f32 radius = fn_80047204(&self->mPos, &center);
+            f32 invCircumference = __fres(6.28318f * radius);
+            s32 turn = 65536.0f * (1.3f * invCircumference);
+
+            angle = startAngle + turn;
+            self->mPos.x = radius * cosShort(angle) + center.x;
+            self->mPos.y = radius * sinShort(angle) + center.y;
+            if ((u16)angle >= 0xE000) {
+                self->mDirection = 0;
+                if (self->mType == 0) {
+                    self->mAnim = 0x32F;
+                } else {
+                    self->mAnim = 0x33B;
+                }
+                self->mAnim += lbl_80474598[self->mDirection];
+            }
+            self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = 0.0f;
+        } else {
+            self->mVelocity.x = lbl_8050C028.x;
+            self->mVelocity.y = lbl_8050C028.y;
+            self->mVelocity.z = lbl_8050C028.z;
+        }
+    }
+    Vec3f_add(&self->mPos, &self->mVelocity);
+
+    if (self->mFrameTimer == 0) {
+        self->mFrameIndex++;
+        if (self->mDurations[self->mFrameIndex] < 0) {
+            self->mFrameIndex = 0;
+        }
+        self->mFrameTimer = self->mDurations[self->mFrameIndex];
+        self->mFrame = self->mFrames[self->mFrameIndex];
+    }
 }

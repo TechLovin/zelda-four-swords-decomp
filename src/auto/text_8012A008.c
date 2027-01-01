@@ -4,23 +4,32 @@
 
 #pragma exceptions on
 
-typedef struct UnkEffect UnkEffect;
-typedef struct UnkClass_8012A364 UnkClass_8012A364;
+#pragma cplusplus on
 
-typedef struct Vec3f {
+struct UnkEffect;
+
+struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f;
+}; // size 0xC
 
-typedef struct UnkVtable_8049E610 {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*unk_0x34)(UnkClass_8012A364* self);
-} UnkVtable_8049E610;
+/* Built by fn_8012A364, vtable lbl_8049E610. */
+class UnkClass_8012A364 {
+public:
+    /* 0x08 */ virtual void unk_vt_0x08();
+    /* 0x0C */ virtual void unk_vt_0x0C();
+    /* 0x10 */ virtual void unk_vt_0x10();
+    /* 0x14 */ virtual void unk_vt_0x14();
+    /* 0x18 */ virtual void unk_vt_0x18();
+    /* 0x1C */ virtual void unk_vt_0x1C();
+    /* 0x20 */ virtual void unk_vt_0x20();
+    /* 0x24 */ virtual void unk_vt_0x24();
+    /* 0x28 */ virtual void unk_vt_0x28();
+    /* 0x2C */ virtual void unk_vt_0x2C();
+    /* 0x30 */ virtual void unk_vt_0x30();
+    /* 0x34 */ virtual u8 unk_vt_0x34();
 
-/* Built by fn_8012A364. */
-struct UnkClass_8012A364 {
-    /* 0x000 */ UnkVtable_8049E610* vtable;
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ Vec3f mPos;
@@ -45,6 +54,7 @@ struct UnkClass_8012A364 {
     /* 0x23C */ UnkEffect* mEffects[5]; /* released by fn_801EE434 */
 };
 
+extern "C" {
 extern const u16 lbl_80465098[5]; /* effect ids while the flag isn't set */
 extern const u16 lbl_804650A4[5]; /* effect ids once the flag is set */
 extern const f32 lbl_8053CB48; /* 1.0f */
@@ -58,3 +68,56 @@ void fn_801F0E34(UnkClass_8012A364* self, u32 soundId, s32 arg2);
 void fn_801F5938(UnkClass_8012A364* self);
 void* fn_802D6A9C(void);
 u8 fn_802D800C(void* self, s32 bit);
+void fn_8012A008(UnkClass_8012A364* self);
+}
+
+void fn_8012A008(UnkClass_8012A364* self) {
+    s32 i;
+
+    fn_801F5938(self);
+    self->unk_0x230 = (self->mParams >> 22) & 0x1F;
+    if (self->unk_vt_0x34()) {
+        self->mState = 1;
+        switch (self->mState) {
+            case 0:
+                break;
+            case 1:
+                if (!fn_802D800C(fn_802D6A9C(), self->unk_0x230)) {
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x39F, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    for (i = 0; i < 5; i++) {
+                        if (self->mEffects[i] == NULL) {
+                            self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_80465098[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                        }
+                    }
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x3A0, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x39B, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x39C, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x39D, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x39E, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                } else {
+                    for (i = 0; i < 5; i++) {
+                        if (self->mEffects[i] == NULL) {
+                            self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_804650A4[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                        }
+                    }
+                }
+                if (!fn_802D800C(fn_802D6A9C(), self->unk_0x230)) {
+                    fn_801F0E34(self, 0x5004D, 0);
+                    self->unk_0x234 = 0;
+                }
+                break;
+        }
+    }
+    self->unk_0x060 = lbl_8053CB4C;
+    self->unk_0x064 = lbl_8053CB50;
+    self->unk_0x068 = lbl_8053CB54;
+    self->unk_0x06C = lbl_8053CB58;
+    self->unk_0x070 = self->unk_0x060;
+    self->unk_0x074 = self->unk_0x064;
+    self->unk_0x078 = self->unk_0x068;
+    self->unk_0x07C = self->unk_0x06C;
+    self->unk_0x080 = self->unk_0x060;
+    self->unk_0x084 = self->unk_0x064;
+    self->unk_0x088 = self->unk_0x068;
+    self->unk_0x08C = self->unk_0x06C;
+}

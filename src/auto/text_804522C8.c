@@ -107,10 +107,6 @@ public:
     /* 0x3C */ virtual J2DPane* search(u64 tag);
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual void unkVirtual_0x44();
-};
-
-class J2DPicture : public J2DPane {
-public:
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
@@ -120,8 +116,8 @@ public:
     /* 0x60 */ virtual void unkVirtual_0x60();
     /* 0x64 */ virtual void unkVirtual_0x64();
     /* 0x68 */ virtual void unkVirtual_0x68();
-    /* 0x6C */ virtual void unkVirtual_0x6C();
-    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x6C */ virtual void setAnimation(J2DAnmTextureSRTKey* anm);
+    /* 0x70 */ virtual void setAnimation(J2DAnmTevRegKey* anm);
     /* 0x74 */ virtual void unkVirtual_0x74();
     /* 0x78 */ virtual void unkVirtual_0x78();
     /* 0x7C */ virtual void unkVirtual_0x7C();
@@ -130,6 +126,67 @@ public:
     /* 0x88 */ virtual void unkVirtual_0x88();
     /* 0x8C */ virtual void unkVirtual_0x8C();
     /* 0x90 */ virtual void unkVirtual_0x90();
+
+    /* 0x04 */ u8 unk_0x04[0xB0 - 0x04];
+    /* 0xB0 */ bool mVisible;
+    /* 0xB1 */ u8 unk_0xB1;
+    /* 0xB2 */ u8 mAlpha;
+};
+
+class J2DScreen {
+public:
+    J2DScreen(); /* fn_8009C4EC */
+
+    /* 0x000 */ u8 unk_0x000[0x118];
+}; /* size 0x118, a J2DPane too */
+
+class J2DAnmBase {
+public:
+    /* 0x08 */ virtual ~J2DAnmBase();
+    /* 0x0C */ virtual void searchUpdateMaterialID(J2DPane* screen);
+};
+/* No base class here: an implicit destructor would be generated for a derived one */
+class J2DAnmTextureSRTKey {
+public:
+    /* 0x08 */ virtual ~J2DAnmTextureSRTKey();
+    /* 0x0C */ virtual void searchUpdateMaterialID(J2DPane* screen);
+};
+class J2DAnmTevRegKey {
+public:
+    /* 0x08 */ virtual ~J2DAnmTevRegKey();
+    /* 0x0C */ virtual void searchUpdateMaterialID(J2DPane* screen);
+};
+
+struct J2DContentsColor {
+    /* 0x0 */ JUTColor mColor[4];
+}; /* size 0x10, constructor fn_80453830 */
+
+struct J2DWindow : public J2DPane {
+    /* 0x94 */ virtual void unkVirtual_0x94();
+    /* 0x98 */ virtual void unkVirtual_0x98();
+    /* 0x9C */ virtual void unkVirtual_0x9C();
+    /* 0xA0 */ virtual void unkVirtual_0xA0();
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+    /* 0xA8 */ virtual bool setBlackWhite(JUTColor black, JUTColor white);
+    /* 0xAC */ virtual JUTColor getBlack() const;
+    /* 0xB0 */ virtual JUTColor getWhite() const;
+
+    void getContentsColor(J2DContentsColor& colors) const {
+        colors.mColor[0] = mContentsColor[0];
+        colors.mColor[1] = mContentsColor[1];
+        colors.mColor[2] = mContentsColor[2];
+        colors.mColor[3] = mContentsColor[3];
+    }
+    void setContentsColor(J2DContentsColor colors) {
+        fn_800A0CE4(this, colors.mColor[0], colors.mColor[1], colors.mColor[2], colors.mColor[3]);
+    }
+
+    /* 0x0B3 */ u8 unk_0x0B3[0x128 - 0xB3];
+    /* 0x128 */ JUTColor mContentsColor[4];
+}; /* only the start is known */
+
+class J2DPicture : public J2DPane {
+public:
     /* 0x94 */ virtual void unkVirtual_0x94();
     /* 0x98 */ virtual void unkVirtual_0x98();
     /* 0x9C */ virtual void unkVirtual_0x9C();

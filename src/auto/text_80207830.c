@@ -45,6 +45,29 @@ static inline u8 removeValue(s32* values, s32 count, s32 value) {
     return found;
 }
 
+/* Removes value from the first *count entries */
+static inline void removeFromList(s32* values, s32* count, s32 value) {
+    u8 found = FALSE;
+    s32* entry = values;
+    s32 i;
+
+    if (*count > 0) {
+        for (i = 0; i < *count; i++) {
+            if (!found) {
+                if (value == *entry) {
+                    found = TRUE;
+                }
+            } else {
+                entry[-1] = *entry;
+            }
+            entry++;
+        }
+        if (found) {
+            (*count)--;
+        }
+    }
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -192,7 +215,9 @@ static inline void pickRandomBits(void* arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+extern "C" void fn_80207830(void* arg0, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+    UnkActor_80207830* __restrict self = (UnkActor_80207830*)arg0;
+
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
         f32 z;
         f32 y;
@@ -227,7 +252,7 @@ extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 a
         if (isFirst) {
             self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
         } else if (isLast && self->unk_0x2AA != 0) {
-            pickRandomBits(self);
+            self->pickRandomBits();
         }
     }
 }

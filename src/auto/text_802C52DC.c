@@ -122,23 +122,6 @@ static inline u32 makeParams(s32 arg0, u8 arg1, s32 type, u16 room, u8 layer) {
     return (arg0 << 30) | (arg1 << 29) | ((type & 0x1F) << 24) | (room << 8) | layer;
 }
 
-static inline u32 makeEntryParams(u32 arg0, u32 arg1, u32 type, u32 layer) {
-    return (arg0 << 30) | (arg1 << 29) | ((type & 0x1F) << 24) | (layer & 0xFF);
-}
-
-static inline u32 getBaseParams(const UnkKeyActor* self) {
-    u32 params = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29);
-
-    return params | ((self->unk_0x280 & 0x1F) << 24) | (self->mLayer & 0xFF);
-}
-
-static inline u16 getRoom(void) {
-    s32 row = fn_802D6A9C()->unk_0x18;
-    s32 column = fn_802D6A9C()->unk_0x14;
-
-    return ((column << 8) & 0xFF00) | (row & 0xFF);
-}
-
 static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
     Vec2f entryPos;
     Vec2f entryKey;

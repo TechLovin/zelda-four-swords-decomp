@@ -1701,6 +1701,18 @@ s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length); /* JSURan
 s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
 /* J2DPane::makePaneExStream */
 void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStream* stream);
+
+void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                               /* PSMTXConcat */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac);                /* GXSetVtxAttrFmt */
+void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
+void fn_8005B93C(u8 numTexGens);                                                  /* GXSetNumTexGens */
+void fn_8005C24C(s32 type, s32 fmt, u16 count);                                   /* GXBegin */
+void fn_8005C46C(GXCullMode mode);                                                /* GXSetCullMode */
+void fn_8005D2D8(s32 chan, J2DGXColor color);                                     /* GXSetChanMatColor */
+void fn_8005D3C8(u8 numChans);                                                    /* GXSetNumChans */
+/* GXSetChanCtrl */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn);
+void fn_800B5CCC(J2DTexMtx* self, u32 index); /* J2DTexMtx::load(u32) */
 }
 
 /* J2DDataManage::get(const char*) */

@@ -71,6 +71,22 @@ static inline void setSoundPos(UnkStruct_803AFA78* self, const Vec3f* pos) {
     self->unk_0x244.z = pos->z;
 }
 
+static inline void showEndEffects(UnkStruct_803AFA78* self) {
+    s32 i;
+
+    for (i = 0; i < self->mLast + 1; i++) {
+        Vec3f pos1;
+        Vec3f pos2;
+
+        getEffectPos(&pos1, &self->unk_0x2F0[self->unk_0x4AC[i]]);
+        fn_8013CC50(0, &pos1, 0xCB, 1, 0, NULL, NULL, 1, lbl_805433D4);
+        getEffectPos(&pos2, &self->unk_0x2F0[self->unk_0x4AC[i]]);
+        fn_8013CC50(0, &pos2, 0xCC, 1, 0, NULL, NULL, 1, lbl_805433D4);
+        setSoundPos(self, &self->unk_0x2F0[self->unk_0x4AC[i]]);
+        playSound(self->unk_0x174[self->unk_0x4AC[i]], 0x2000E);
+    }
+}
+
 /* returns TRUE once the animation has ended */
 static inline BOOL updateAnimation(UnkStruct_803AFA78* self) {
     s32 i;

@@ -33,3 +33,68 @@ extern UnkBox lbl_8050AE38[5][2];
 extern const f32 lbl_80542604;
 
 u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);
+
+u8 fn_803502CC(UnkActor* self) {
+    f32 left = self->unk_0x080.left;
+    f32 top = self->unk_0x080.top;
+    f32 right = self->unk_0x080.right;
+    f32 bottom = self->unk_0x080.bottom;
+
+    if (self->unk_0x258 == 4) {
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            const UnkBox* box = &lbl_8050ADF8[i];
+
+            self->unk_0x080.left = box->left;
+            self->unk_0x080.top = box->top;
+            self->unk_0x080.right = box->right;
+            self->unk_0x080.bottom = box->bottom;
+            if (self->unk_0x268 == 0 || self->unk_0x268 == 1) {
+                self->unk_0x080.bottom -= lbl_80542604;
+            } else {
+                self->unk_0x080.top += self->unk_0x290;
+                self->unk_0x080.bottom += self->unk_0x290;
+            }
+            if (fn_801F2618(self, NULL, 0) == TRUE) {
+                self->unk_0x080.left = left;
+                self->unk_0x080.top = top;
+                self->unk_0x080.right = right;
+                self->unk_0x080.bottom = bottom;
+                return TRUE;
+            }
+        }
+    } else if (self->unk_0x258 >= 0x10 && self->unk_0x258 <= 0x14) {
+        s32 i;
+
+        for (i = 0; i < 2; i++) {
+            const UnkBox* box = &lbl_8050AE38[self->unk_0x258 - 0x10][i];
+
+            self->unk_0x080.left = box->left;
+            self->unk_0x080.top = box->top;
+            self->unk_0x080.right = box->right;
+            self->unk_0x080.bottom = box->bottom;
+            if (self->unk_0x268 == 0 || self->unk_0x268 == 1) {
+                self->unk_0x080.bottom -= lbl_80542604;
+            } else {
+                self->unk_0x080.top += self->unk_0x290;
+                self->unk_0x080.bottom += self->unk_0x290;
+            }
+            if (fn_801F2618(self, NULL, 0) == TRUE) {
+                self->unk_0x080.left = left;
+                self->unk_0x080.top = top;
+                self->unk_0x080.right = right;
+                self->unk_0x080.bottom = bottom;
+                return TRUE;
+            }
+        }
+    } else {
+        return fn_801F2618(self, NULL, 0);
+    }
+
+    self->unk_0x080.left = left;
+    self->unk_0x080.top = top;
+    self->unk_0x080.right = right;
+    self->unk_0x080.bottom = bottom;
+    return FALSE;
+}

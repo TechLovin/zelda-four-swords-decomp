@@ -40,6 +40,8 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
+    TBox2() {}
+
     void set(f32 newX0, f32 newY0, f32 newX1, f32 newY1) {
         x0 = newX0;
         y0 = newY0;

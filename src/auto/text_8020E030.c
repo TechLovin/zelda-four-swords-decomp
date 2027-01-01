@@ -99,8 +99,8 @@ u8 fn_8020E030(UnkActor* self) {
         self->unk_0x070.bottom - self->unk_0x070.top <= lbl_8053FA2C) {
         return FALSE;
     }
-    Vec3f_set(&offset, lbl_8053FA2C, lbl_8053FA2C, lbl_8053FA2C);
     id = -1;
+    Vec3f_set(&offset, lbl_8053FA2C, lbl_8053FA2C, lbl_8053FA2C);
     isHit = FALSE;
     isPlayerHit = FALSE;
     fn_801F317C(self, &rect);
@@ -131,11 +131,14 @@ u8 fn_8020E030(UnkActor* self) {
             if (fn_801EAC20(&self->unk_0x1DC, index)) {
                 result = TRUE;
             }
-        } else if (id >= 0) {
-            UnkActor* other = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+        } else {
+            index = id;
+            if (index >= 0) {
+                UnkActor* other = (UnkActor*)fn_801F666C(fn_801F856C(), index);
 
-            if (other != NULL && fn_801EAC54(&self->unk_0x1DC, other->mId)) {
-                result = TRUE;
+                if (other != NULL && fn_801EAC54(&self->unk_0x1DC, other->mId)) {
+                    result = TRUE;
+                }
             }
         }
         if (result) {

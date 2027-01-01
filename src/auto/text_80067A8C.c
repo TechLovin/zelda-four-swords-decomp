@@ -1102,6 +1102,23 @@ extern f32 lbl_80539D38[]; /* __float_nan */
 #define LONG_MAX 0x7FFFFFFFL
 #define LONG_MIN (-LONG_MAX - 1)
 
+/* printf (MSL) */
+#define CONVERSION_BUFF_SIZE 512
+
+enum justification_options { left_justification, right_justification, zero_fill };
+enum sign_options { only_minus, sign_always, space_holder };
+
+typedef struct print_format {
+    /* 0x0 */ u8 justification_options;
+    /* 0x1 */ u8 sign_options;
+    /* 0x2 */ u8 precision_specified;
+    /* 0x3 */ u8 alternate_form;
+    /* 0x4 */ u8 argument_options;
+    /* 0x5 */ u8 conversion_char;
+    /* 0x8 */ int field_width;
+    /* 0xC */ int precision;
+} print_format;
+
 /* exception table fragments (Metrowerks runtime) */
 #define MAXFRAGMENTS 1
 

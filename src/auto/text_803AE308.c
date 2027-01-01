@@ -94,8 +94,9 @@ extern "C" void fn_803AE308(UnkActor_803AE308* self) {
             self->unk_0x094->move(self->unk_0x094->getGlbX(), self->unk_0x400 + offset);
         }
     } else if (timer >= 128) {
-        self->unk_0x094->move(self->unk_0x094->getGlbX(),
-                              self->unk_0x400 + lbl_80543404 * ((f32)(timer - 128) / lbl_80543408));
+        f32 x = self->unk_0x094->getGlbX();
+        f32 offset = lbl_80543404 * ((f32)(timer - 128) / lbl_80543408);
+        self->unk_0x094->move(x, self->unk_0x400 + offset);
         if (self->mTimer == 128) {
             self->unk_0x090->move(self->unk_0x090->getGlbX(), self->unk_0x3FC);
             fn_80458880(lbl_8053AF80, 0x2C, -1);

@@ -57,7 +57,10 @@ extern f32 lbl_80539D44[]; // __float_epsilon
 void fn_801F06F0(UnkActor_801BA670* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline f32 Vec3f_LengthSq(const Vec3f* v) {
-    return v->x * v->x + v->y * v->y + v->z * v->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&v->x;
+    __vec2x32float__ z = __ps_madd(v->z, v->z, xy * xy);
+
+    return __ps_sum0(z, xy * xy, xy * xy);
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {
@@ -121,13 +124,15 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_801BA670(UnkActor_801BA670* self) {
     UnkDrawParams params;
     Mtx mtx;
+    BOOL isZero;
 
     switch (self->unk_0x248) {
         case 0:
         case 1:
             return;
     }
-    if (!Vec3f_isZero(&self->mScale)) {
+    isZero = Vec3f_isZero(&self->mScale);
+    if (!isZero) {
         UnkDrawParams_init(&params);
         Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
         Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.z);

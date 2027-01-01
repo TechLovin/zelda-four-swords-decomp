@@ -22,9 +22,6 @@ s32 fn_80234004(s32 player);
 
 class UnkPlayer {
 public:
-    s32 getIndex() const { return mIndex; }
-    s32 getLeader() const { return mLeader; }
-
     bool isControllable() const {
         if (!unk_0xC80) {
             return false;

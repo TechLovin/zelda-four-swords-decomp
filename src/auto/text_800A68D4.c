@@ -5753,68 +5753,6 @@ extern "C" void* fn_800B193C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
-#ifndef J2DPICTUREEX_STREAM_DECLS
-struct JSURandomInputStream : public JSUInputStream {
-    /* 0x18 */ virtual s32 getLength() const;
-    /* 0x1C */ virtual s32 getPosition() const;
-    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
-};
-
-/* The header of a block in a screen resource */
-struct J2DScrnBlockHeader {
-    /* 0x0 */ u32 mTag;
-    /* 0x4 */ s32 mSize;
-}; // size 0x8
-
-/* A J2DPictureEx's data in a screen resource, after its pane block */
-struct J2DPictureExInfo {
-    /* 0x00 */ u16 unk_0x00;
-    /* 0x02 */ u16 mAnmVisibilityIndex;
-    /* 0x04 */ u16 mMaterialIndex;
-    /* 0x06 */ u16 unk_0x06;
-    /* 0x08 */ u16 mVtxColorIndex[4];
-    /* 0x10 */ TVec2S16 mTexCoord[4];
-    /* 0x20 */ u32 mCornerColor[4];
-}; // size 0x30
-
-extern "C" {
-void fn_80097064(J2DPictureEx* self); /* J2DPicture::J2DPicture() */
-void fn_80097128(void);               /* JGeometry::TVec2<s16>::TVec2 */
-s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length); /* JSURandomInputStream::peek */
-s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
-/* J2DPane::makePaneExStream */
-void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStream* stream);
-}
-#endif
-
-#ifndef J2D_DECLS_AT_TOP
-/* the GX write gather pipe */
-typedef union PPCWGPipe {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    s16 s16;
-    f32 f32;
-} PPCWGPipe;
-
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
-
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor1u32(const u32 color) {
-    GXWGFifo.u32 = color;
-}
-
-static inline void GXTexCoord2s16(const s16 s, const s16 t) {
-    GXWGFifo.s16 = s;
-    GXWGFifo.s16 = t;
-}
-#endif
-
 extern "C" {
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                /* PSMTXConcat */
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */

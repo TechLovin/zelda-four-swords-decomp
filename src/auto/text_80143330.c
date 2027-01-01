@@ -95,13 +95,18 @@ static inline s32 getFrame(s32 direction, s32 index) {
     return lbl_8049F2B8[direction * 8 + index];
 }
 
-static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
+/* 0: moving right, 1: moving left */
+static inline s32 UnkActor_80142684_getDirection(UnkActor_80142684* self) {
     s32 direction = 0;
 
     if (self->mVelocity.x < lbl_8053CF34) {
         direction = 1;
     }
-    self->mFrame = getFrame(direction, self->unk_0x258);
+    return direction;
+}
+
+static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
+    self->mFrame = getFrame(UnkActor_80142684_getDirection(self), self->unk_0x258);
 }
 
 /* random number in [0, 1) */
@@ -150,8 +155,8 @@ void fn_80143330(UnkActor_80142684* self) {
         self->mAlpha = lbl_8053CF34;
         self->mPos.z = lbl_8053CF98;
         self->unk_0x238 = 30;
-        self->mVelocity.x = lbl_8053CF9C * lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
-        self->mVelocity.y = lbl_8053CF9C * lbl_8052EBC0[(u16)self->mAngle >> 5].cos;
+        self->mVelocity.x = lbl_8053CF9C * sinShort(self->mAngle);
+        self->mVelocity.y = lbl_8053CF9C * cosShort(self->mAngle);
         self->unk_0x230 = 0;
         break;
     case 4:

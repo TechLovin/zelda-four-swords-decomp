@@ -134,7 +134,29 @@ static inline void UnkVolleyballScreen_setUnk10(u8 value) {
 }
 
 static inline void UnkVolleyballScreen_setTime(s32 frames) {
+    s32 rest = frames % 60;
+
     lbl_8053AF28->mSeconds = frames / 60;
-    lbl_8053AF28->mHundredths = 100.0f * (f32)(frames % 60) / 60.0f;
+    lbl_8053AF28->mHundredths = 100.0f * (f32)rest / 60.0f;
     lbl_8053AF28->mFlags |= 2;
+}
+
+void fn_801A0910(UnkActor_801A0910* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 y;
+
+    UnkDrawParams_init(&params);
+    y = self->mPos.y;
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, self->mScaleX, self->mScaleY, self->mScaleY);
+    params.mMtx = &mtx;
+    self->mPos.y = y + (self->unk_0x33C - 16.0f);
+    fn_801EFD34(self, fn_804032E8('TIMG', lbl_804A2BE4[self->unk_0x264]), &params, 7, 0.0f, -2.0f, 0.0f);
+    self->mPos.y = y;
+
+    if (self->mTimer >= 0) {
+        UnkVolleyballScreen_setUnk10(self->unk_0x26C);
+        UnkVolleyballScreen_setTime(self->mTimer);
+    }
 }

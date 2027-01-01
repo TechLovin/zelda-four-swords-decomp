@@ -70,8 +70,66 @@ extern const f32 lbl_8053EA90;
 UnkScene* fn_802D6A9C(void);
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+void fn_801B6170(UnkActor* self) {
+    int i;
+
+    self->unk_0x060 = lbl_8053EA7C;
+    self->unk_0x064 = lbl_8053EA7C;
+    self->unk_0x068 = lbl_8053EA80;
+    self->unk_0x06C = lbl_8053EA80;
+    self->unk_0x080 = lbl_8053EA84;
+    self->unk_0x084 = lbl_8053EA84;
+    self->unk_0x088 = lbl_8053EA3C;
+    self->unk_0x08C = lbl_8053EA3C;
+    for (i = 0; i < 3; i++) {
+        self->unk_0x240[i] = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        self->unk_0x234[i] = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        self->unk_0x294[i] = 0;
+    }
+    for (i = 0; i < 20; i++) {
+        self->mEffects[i] = NULL;
+    }
+    lbl_8053ABF8 = 0;
+    self->unk_0x25C = lbl_8053EA10;
+    self->unk_0x250 = (self->unk_0x090 >> 4) & 0xF;
+    self->unk_0x254 = self->unk_0x090 & 0xF;
+
+    if (self->unk_0x250 == 0 && self->unk_0x254 == 0) {
+        Vec3f pos;
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+
+        Vec3f_set(&pos, self->mPos.x, self->mPos.y, self->mPos.z);
+        pos.x = lbl_8053EA88 * (box.right - box.left) + box.left;
+        pos.y = lbl_8053EA88 * (box.bottom - box.top) + box.top;
+        Vec3f_set(&pos, self->mPos.x, self->mPos.y, self->mPos.z);
+        pos.x += lbl_8053EA8C;
+        pos.y += lbl_8053EA90;
+        for (i = 0; i < 20; i++) {
+            self->mEffects[i] = fn_8013CC50(self->mLayer, &pos, lbl_804A37E0[i], 0, 0, NULL, NULL, 1, lbl_8053EA10);
+        }
+    }
+
+    self->unk_0x24C = 0;
+    for (i = 0; i < 4; i++) {
+        Vec3f_set(&self->unk_0x264[i], self->mPos.x, self->mPos.y, self->mPos.z);
+    }
+    self->unk_0x258 = lbl_8053EA18;
+    self->unk_0x260 = 0;
+    if (self->unk_0x250 == 0) {
+        lbl_8053A118 = 3;
+        self->mState = 0;
+    } else {
+        self->mPos.z = lbl_8053EA58;
+        self->mState = 8;
+    }
 }

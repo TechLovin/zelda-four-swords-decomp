@@ -184,6 +184,15 @@ public:
     /* 0x1C */ virtual s32 getFileSize() const;
 };
 
+// new (JKRHeap::sSystemHeap, -4) JSUFileInputStream(file)
+static inline void* newFileInputStream(JKRDvdFile* file) {
+    void* stream = fn_8008440C(0x10, lbl_8053A8A8, -4);
+    if (stream != 0) {
+        stream = fn_800874D0(stream, file);
+    }
+    return stream;
+}
+
 static inline u8 isErrorRetry(void) {
     return lbl_80539D68;
 }
@@ -278,6 +287,115 @@ JKRADCommand* fn_8007EEAC(JKRDvdFile* file, u32 address, s32 expandSwitch, JKRAD
     }
     return command;
 }
+
+#pragma cplusplus on
+extern "C" JKRADCommand* fn_8007EF58(JKRADCommand* command) {
+    bool result = true;
+    JKRDvdFile* dvdFile = command->mDvdFile;
+    s32 compression = 0;
+    u32 expandSize;
+    u32 fileSize;
+    void* stream;
+
+    fn_80043568(&dvdFile->unk_0x34);
+    if (command->mReturnSize != 0) {
+        *command->mReturnSize = 0;
+    }
+
+    if (dvdFile->unk_0x50 != 0) {
+        result = false;
+    } else {
+        dvdFile->unk_0x50 = fn_80045214();
+        stream = fn_8008440C(0x10, lbl_8053A8A8, -4);
+        if (stream != 0) {
+            stream = fn_800874D0(stream, dvdFile);
+        }
+        dvdFile->unk_0x54 = stream;
+
+        fileSize = ((JKRFile*)dvdFile)->getFileSize();
+        if (command->mMaxSize != 0 && fileSize > command->mMaxSize) {
+            fileSize = command->mMaxSize;
+        }
+        fileSize = (fileSize + 0x1F) & ~0x1F;
+
+        if (command->mExpandSwitch == 1) {
+            u8 buffer[0x40];
+            u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
+
+            while (TRUE) {
+                s32 readResult = fn_80048874(&dvdFile->mFileInfo, header, 0x20, 0, 2);
+                if (readResult >= 0) {
+                    break;
+                }
+                if (!isErrorRetry()) {
+                    delete (JKRVirtualObject*)stream;
+                    return 0;
+                }
+                fn_8004C228();
+            }
+            DCInvalidateRange(header, 0x20);
+            compression = checkCompressed_noASR(header);
+            expandSize = getExpandSize(header);
+            if (command->mMaxSize != 0 && expandSize > command->mMaxSize) {
+                expandSize = command->mMaxSize;
+            }
+        }
+
+        if (compression == 0) {
+            command->mExpandSwitch = 0;
+        }
+
+        if (command->mExpandSwitch == 1) {
+            if (command->unk_0x2C == 0 && command->mBlock == 0) {
+                command->mBlock = JKRAllocFromAram(expandSize, 0);
+                if (command->mBlock != 0) {
+                    command->unk_0x2C = command->mBlock->mAddress;
+                }
+                dvdFile->unk_0x4C = command->mBlock;
+            }
+            if (command->mBlock != 0) {
+                command->unk_0x2C = command->mBlock->mAddress;
+            }
+            if (command->unk_0x2C == 0) {
+                dvdFile->unk_0x50 = 0;
+                return 0;
+            }
+        } else {
+            if (command->unk_0x2C == 0 && command->mBlock == 0) {
+                command->mBlock = JKRAllocFromAram(fileSize, 0);
+            }
+            if (command->mBlock != 0) {
+                command->unk_0x2C = command->mBlock->mAddress;
+            }
+            if (command->unk_0x2C == 0) {
+                dvdFile->unk_0x50 = 0;
+                return 0;
+            }
+        }
+
+        if (compression == 0) {
+            command->mStreamCommand = fn_8007BA74(stream, command->unk_0x2C, fileSize - command->mOffset,
+                                                  command->mOffset, command->mReturnSize);
+        } else if (compression == 1) {
+            command->mStreamCommand = fn_8007BA74(stream, command->unk_0x2C, fileSize - command->mOffset,
+                                                  command->mOffset, command->mReturnSize);
+        } else if (compression == 2) {
+            command->mStreamCommand = 0;
+            fn_8007F4D0(command->mDvdFile, command->unk_0x2C, fileSize, expandSize, command->mOffset, 0,
+                        command->mReturnSize);
+        }
+
+        if (command->mCallback == 0) {
+            fn_80086F58(&lbl_8052E82C, &command->mLink);
+        } else {
+            command->mCallback(command);
+        }
+    }
+
+    fn_80043644(&dvdFile->unk_0x34);
+    return result == true ? command : 0;
+}
+#pragma cplusplus reset
 
 extern void* lbl_80499028[];
 extern void* lbl_80499090[];

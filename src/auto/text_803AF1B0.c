@@ -115,14 +115,14 @@ static inline s32 setRankBonus(UnkStruct_803AF1B0* self, s32* isRanked, s32* poi
 }
 
 void fn_803AF1B0(UnkStruct_803AF1B0* self) {
-    s32 selected = 0;
-    bool hasPoints = false;
-    s32 best = 0;
     s32 finished = 0;
+    s32 selected = 0;
+    u8 hasPoints = FALSE;
+    s32 best = 0;
 
     for (s32 i = 0; i < self->mPlayerCount; i++) {
         if (self->mPoints[i] != 0) {
-            hasPoints = true;
+            hasPoints = TRUE;
             break;
         }
     }
@@ -137,10 +137,41 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
             points[i] = self->mPoints[i];
         }
 
-        do {
-            s32 max = getMaxPoints(self, isRanked, points);
-            rank += setRankBonus(self, isRanked, points, max, rank);
-        } while (rank < self->mPlayerCount);
+        while (TRUE) {
+            s32 max = -1;
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (!isRanked[i] && max < points[i]) {
+                    max = points[i];
+                }
+            }
+
+            s32 tied = 0;
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (!isRanked[i] && max == points[i]) {
+                    if (points[i] == 0) {
+                        self->mBonus[i] = 0;
+                    } else {
+                        switch (self->unk_0x450) {
+                            case 0:
+                                self->mBonus[i] = lbl_804763A4[rank];
+                                break;
+                            case 1:
+                                self->mBonus[i] = lbl_804763B4[rank];
+                                break;
+                            case 2:
+                                self->mBonus[i] = lbl_80543380[rank];
+                                break;
+                        }
+                    }
+                    tied++;
+                    isRanked[i] = TRUE;
+                }
+            }
+            rank += tied;
+            if (rank >= self->mPlayerCount) {
+                break;
+            }
+        }
     } else {
         for (s32 i = 0; i < self->mPlayerCount; i++) {
             self->mBonus[i] = 0;

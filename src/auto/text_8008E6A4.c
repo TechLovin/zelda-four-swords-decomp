@@ -1083,6 +1083,56 @@ BOOL fn_80091CDC(const JUTResFont* self, s32 chr) {
     return (*self->mIsLeadByte)(chr);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_80092044(const JUTResFont* self, s32 chr, u16* leadPtr); /* JUTResFont::convertSjis */
+extern "C" const u16 lbl_8045EE20[]; /* full-width codes of the ASCII characters from 0x20 */
+extern "C" s32 fn_80091D0C(const JUTResFont* self, s32 chr) {
+    s32 code = self->mInf1Ptr->defaultCode;
+
+    if (((const JUTFont*)self)->getFontType() == 2 && self->mMaxCode >= 0x8000U && chr >= 0x20 && chr < 0x7FU) {
+        chr = lbl_8045EE20[chr - 0x20];
+    }
+
+    for (int i = 0; i < self->mMap1BlockNum; i++) {
+        if (self->mpMapBlocks[i]->startCode <= chr && chr <= self->mpMapBlocks[i]->endCode) {
+            ResFontMap1* map = self->mpMapBlocks[i];
+
+            if (map->mappingMethod == 0) {
+                code = chr - map->startCode;
+            } else if (map->mappingMethod == 2) {
+                code = map->entries[chr - map->startCode];
+            } else if (map->mappingMethod == 3) {
+                u16* entries = map->entries;
+                int low = 0;
+                int high = map->numEntries - 1;
+
+                while (high >= low) {
+                    int mid = (high + low) / 2;
+
+                    if (chr < entries[mid * 2]) {
+                        high = mid - 1;
+                    } else if (chr > entries[mid * 2]) {
+                        low = mid + 1;
+                    } else {
+                        code = entries[mid * 2 + 1];
+                        break;
+                    }
+                }
+            } else if (map->mappingMethod == 1) {
+                u16* lead = 0;
+
+                if (map->numEntries == 1) {
+                    lead = map->entries;
+                }
+                code = fn_80092044(self, chr, lead);
+            }
+            break;
+        }
+    }
+    return code;
+}
+#pragma cplusplus reset
+
 u16 fn_80091EB8(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 8);
 }
@@ -1248,6 +1298,54 @@ JUTTexture* dtor_80092364(JUTTexture* self, s16 shouldDelete) {
     }
     return self;
 }
+
+void fn_800926F0(JUTTexture* self, JUTPalette* palette); /* JUTTexture::attachPalette */
+#pragma dont_inline on
+void fn_800923D8(JUTTexture* self, const ResTIMG* img, u8 tlutName) {
+    if (img != NULL && tlutName < 16) {
+        self->mTexInfo = (ResTIMG*)img;
+        self->mTexData = (u8*)self->mTexInfo + self->mTexInfo->imageOffset;
+        if (self->mTexInfo->imageOffset == 0) {
+            self->mTexData = (u8*)self->mTexInfo + sizeof(ResTIMG);
+        }
+        self->mAttachedPalette = NULL;
+        self->mTlutName = 0;
+        self->mWrapS = self->mTexInfo->wrapS;
+        self->mWrapT = self->mTexInfo->wrapT;
+        self->mMinFilter = self->mTexInfo->minFilter;
+        self->mMagFilter = self->mTexInfo->magFilter;
+        self->mMinLOD = self->mTexInfo->minLOD;
+        self->mMaxLOD = self->mTexInfo->maxLOD;
+        self->mLODBias = self->mTexInfo->LODBias;
+
+        if (self->mTexInfo->numColors == 0) {
+            fn_80092798(self);
+        } else {
+            s32 tlut;
+
+            if (self->mTexInfo->numColors > 256) {
+                tlut = tlutName % 4 + 16; /* GX_BIGTLUT0 */
+            } else {
+                tlut = tlutName;
+            }
+            if (self->mEmbPalette == NULL || !(self->mFlags & JUTTEXTURE_OWNS_PALETTE)) {
+                JUTPalette* palette = fn_80084370(sizeof(JUTPalette));
+
+                if (palette != NULL) {
+                    fn_8008EBCC(palette, tlut, self->mTexInfo->colorFormat, self->mTexInfo->alphaEnabled,
+                                self->mTexInfo->numColors, (u8*)self->mTexInfo + self->mTexInfo->paletteOffset);
+                }
+                self->mEmbPalette = palette;
+                self->mFlags = (self->mFlags & JUTTEXTURE_OWNS_TEXINFO) | JUTTEXTURE_OWNS_PALETTE;
+            } else {
+                fn_8008EBCC(self->mEmbPalette, tlut, self->mTexInfo->colorFormat, self->mTexInfo->alphaEnabled,
+                            self->mTexInfo->numColors, (u8*)self->mTexInfo + self->mTexInfo->paletteOffset);
+            }
+            fn_800926F0(self, self->mEmbPalette);
+        }
+    }
+}
+#pragma dont_inline reset
 
 /* JUTTexture::storeTIMG with a palette and a GXTlut */
 void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName);

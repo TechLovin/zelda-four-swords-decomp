@@ -105,7 +105,7 @@ extern const f32 lbl_8053E1BC; /* 0.03f */
 extern const f32 lbl_8053E1C0; /* 0.005f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
-s32 fn_801F7818(void* manager, s32 type, s32 layer, UnkFire** actors, s32 excludeId);
+s32 fn_801F7818(void* manager, s32 type, s32 layer, void* actors, s32 excludeId);
 void* fn_801F856C(void); /* actor manager */
 u8 fn_80236BEC(s32 player);
 void fn_8023DFF4(s32 player, const Vec3f* velocity);

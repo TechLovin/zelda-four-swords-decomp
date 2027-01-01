@@ -1187,6 +1187,44 @@ extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32*
     }
     return fileEntry->data;
 }
+
+extern "C" void* fn_8007DBC4(JKRCompArchive* self, void* buffer, u32 bufferSize, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 size = 0;
+    u32 fileSize = fileEntry->dataSize;
+    u32 alignedSize = (fileSize + 0x1F) & ~0x1F;
+    u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+    s32 compression = JKRConvertAttrToCompressionType(flags);
+
+    if (fileEntry->data != 0) {
+        if (compression == 2) {
+            u32 expandSize = ((JKRArchiveBase*)self)->getExpandSize(fileEntry);
+            if (expandSize != 0) {
+                fileSize = expandSize;
+            }
+        }
+        if (fileSize > bufferSize) {
+            fileSize = bufferSize;
+        }
+        fn_800842AC(buffer, fileEntry->data, fileSize);
+        size = fileSize;
+    } else if (flags & 0x10) {
+        size = fn_80084A44((u8*)(self->mMemPart + fileEntry->dataOffset), alignedSize, (u8*)buffer,
+                           bufferSize & ~0x1F, compression);
+    } else if (flags & 0x20) {
+        size = fn_8007A8E8(fileEntry->dataOffset + self->mAramPart->getAddress() - self->mSizeOfMemPart, alignedSize,
+                           buffer, bufferSize & ~0x1F, compression);
+    } else if (flags & 0x40) {
+        size = fn_80080214(self->mArchive.mEntryNum, self->mDvdOffset + fileEntry->dataOffset, alignedSize, buffer,
+                           bufferSize & ~0x1F, compression, self->mArchive.mCompression);
+    } else {
+        fn_8008A324(lbl_8045E1C0, 776, lbl_8053B6E8, lbl_8045E1D4);
+    }
+    if (resourceSize != 0) {
+        *resourceSize = size;
+    }
+    return buffer;
+}
+
 #pragma cplusplus reset
 #pragma dont_inline on
 
@@ -1324,6 +1362,81 @@ void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
     } else if (compression == 2) {
         fn_8007E50C(src, dst, srcLength, dstLength);
     }
+}
+
+void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
+    s32 srcChunkOffset;
+    s32 count;
+    s32 dstOffset;
+    s32 linkInfo;
+    s32 offset;
+    s32 i;
+    s32 decodedSize;
+    s32 linkTableOffset;
+    s32 srcDataOffset;
+    u32 chunkBits;
+    u32 bitsLeft;
+
+    decodedSize = READ_U32_BE(src, 4);
+    linkTableOffset = READ_U32_BE(src, 8);
+    srcDataOffset = READ_U32_BE(src, 12);
+    dstOffset = 0;
+    bitsLeft = 0;
+    srcChunkOffset = 16;
+
+    if (srcLength == 0) {
+        return;
+    }
+    if (skipCount > decodedSize) {
+        return;
+    }
+
+    do {
+        if (bitsLeft == 0) {
+            chunkBits = READ_U32_BE(src, srcChunkOffset);
+            srcChunkOffset += 4;
+            bitsLeft = 32;
+        }
+        if (chunkBits & 0x80000000) {
+            if (skipCount == 0) {
+                dst[dstOffset] = src[srcDataOffset];
+                srcLength--;
+                if (srcLength == 0) {
+                    return;
+                }
+            } else {
+                skipCount--;
+            }
+            dstOffset++;
+            srcDataOffset++;
+        } else {
+            linkInfo = (src[linkTableOffset] << 8) | src[linkTableOffset + 1];
+            linkTableOffset += 2;
+            offset = dstOffset - (linkInfo & 0xFFF);
+            count = linkInfo >> 12;
+            if (count == 0) {
+                count = src[srcDataOffset++] + 0x12;
+            } else {
+                count += 2;
+            }
+            if (count > decodedSize - dstOffset) {
+                count = decodedSize - dstOffset;
+            }
+            for (i = 0; i < count; i++, dstOffset++, offset++) {
+                if (skipCount == 0) {
+                    dst[dstOffset] = dst[offset - 1];
+                    srcLength--;
+                    if (srcLength == 0) {
+                        return;
+                    }
+                } else {
+                    skipCount--;
+                }
+            }
+        }
+        chunkBits <<= 1;
+        bitsLeft--;
+    } while (dstOffset < decodedSize);
 }
 
 /* Reads a big-endian word */

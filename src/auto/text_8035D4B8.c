@@ -44,18 +44,27 @@ void fn_8035D4B8(UnkClass_8035E394* self) {
         if (self->mStepValue < 0x14) {
             self->mStepValue = 0x14;
             self->mStepTimer = 9;
+            return;
         } else if (self->mStepTimer == 0) {
             if (self->mStepValue == 0x14) {
                 self->mStepValue = 0x18;
                 self->mStepTimer = 60;
+                return;
             } else if (self->mStepValue == 0x18) {
                 self->mStepValue = 0x19;
                 self->mStepTimer = 3;
+                return;
             } else {
                 self->mStepValue = 8;
-                setState(self, 2);
             }
+        } else {
+            return;
         }
+        self->mStepValue = 8;
+        self->mStepIndex = 0;
+        self->mState = 2;
+        self->unk_0x234 = lbl_80472780[self->mParams & 7] + 0x128;
+        self->mSubState = 0;
     } else if (self->mSubState == 4) {
         if (self->mStepTimer == 0) {
             self->mStepIndex = fn_801CD664(6);

@@ -43,6 +43,22 @@ struct TBox2 {
 
 // constructor fn_8030E718, destructor fn_8030E6D0
 struct UnkStruct_8030E718 {
+    bool addPosition(f32 x, f32 y, f32 z) {
+        s32 count = unk_0x7F0;
+        bool added = false;
+
+        if (count < 128) {
+            if (unk_0x154.isInside(x, y)) {
+                Vec3f* dest = &unk_0x1F0[count];
+
+                dest->set(x, y, z);
+                unk_0x7F0++;
+                added = true;
+            }
+        }
+        return added;
+    }
+
     /* 0x000 */ u8 unk_0x000[0x154];
     /* 0x154 */ TBox2 unk_0x154;
     /* 0x164 */ u8 unk_0x164[0x1F0 - 0x164];

@@ -101,10 +101,21 @@ s32 fn_8007E5F0(u8* src);                                  // JKRDecomp::checkCo
 s32 fn_8007E23C(u8* src, u8* dst, u32 srcLength, u32 dstLength);       // JKRDecomp::orderSync
 void fn_8008A324(const char* file, int line, const char* format, ...); // JUTException::panic_f
 
-typedef struct JKRDvdFileVtbl {
-    /* 0x00 */ void* unk_0x0[7];
-    /* 0x1C */ s32 (*getFileSize)(JKRDvdFile* self);
-} JKRDvdFileVtbl;
+static inline DVDFileInfo* JKRDvdFile_getFileInfo(JKRDvdFile* self) {
+    return &self->mFileInfo;
+}
+
+static inline u8 isErrorRetry(void) {
+    return lbl_80539D70;
+}
+
+static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
+    return fn_80083868(size, alignment, heap);
+}
+
+static inline void JKRFree(void* ptr) {
+    fn_800838F4(ptr, 0);
+}
 
 // JKRDecomp::checkCompressed, with ASR archives treated as uncompressed
 static inline s32 checkCompressed_noASR(u8* src) {
@@ -149,7 +160,7 @@ extern "C" void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLen
 #pragma cplusplus on
 extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
                              s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {
-    u32 fileSize;
+    s32 fileSize;
     u8 allocated = FALSE;
     s32 type = 0;
     u32 expandSize;
@@ -219,7 +230,7 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
             u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
 
             while (TRUE) {
-                s32 result = fn_80048874(&file->mFileInfo, header, 0x20, (s32)offset, 2);
+                s32 result = fn_80048874(&file->mFileInfo, header, 0x20, offset, 2);
                 if (result >= 0) {
                     break;
                 }
@@ -236,12 +247,12 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
         }
 
         if (fileType == 0 || expandSwitch == 2 || expandSwitch == 0) {
-            u32 size = fileSize - offset;
+            s32 size = fileSize - offset;
             if (dstLength != 0 && dstLength < size) {
                 size = dstLength;
             }
             while (TRUE) {
-                s32 result = fn_80048874(&file->mFileInfo, dst, size, (s32)offset, 2);
+                s32 result = fn_80048874(&file->mFileInfo, dst, size, offset, 2);
                 if (result >= 0) {
                     break;
                 }

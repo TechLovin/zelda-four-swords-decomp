@@ -3549,6 +3549,60 @@ void OSClearContext(OSContext* context) {
         __OSFPUContext = NULL;
     }
 }
+
+#pragma use_lmw_stmw on
+void OSDumpContext(OSContext* context) {
+    u32 i;
+    u32* p;
+
+    OSReport("------------------------- Context 0x%08x -------------------------\n", context);
+
+    for (i = 0; i < 16; ++i) {
+        OSReport("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16,
+                 context->gpr[i + 16], context->gpr[i + 16]);
+    }
+
+    OSReport("LR   = 0x%08x                   CR   = 0x%08x\n", context->lr, context->cr);
+    OSReport("SRR0 = 0x%08x                   SRR1 = 0x%08x\n", context->srr0, context->srr1);
+
+    OSReport("\nGQRs----------\n");
+    for (i = 0; i < 4; ++i) {
+        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
+    }
+
+    if (context->state & 1) {
+        OSContext* currentContext;
+        OSContext fpuContext;
+        BOOL enabled;
+
+        enabled = OSDisableInterrupts();
+        currentContext = *(OSContext**)0x800000D4;
+        ClearContext(&fpuContext);
+        OSSetCurrentContext(&fpuContext);
+
+        OSReport("\n\nFPRs----------\n");
+        for (i = 0; i < 32; i += 2) {
+            OSReport("fr%d \t= %d \t fr%d \t= %d\n", i, fn_80067334(context->fpr[i]), i + 1,
+                     fn_80067334(context->fpr[i + 1]));
+        }
+        OSReport("\n\nPSFs----------\n");
+        for (i = 0; i < 32; i += 2) {
+            OSReport("ps%d \t= 0x%x \t ps%d \t= 0x%x\n", i, fn_80067334(context->psf[i]), i + 1,
+                     fn_80067334(context->psf[i + 1]));
+        }
+
+        ClearContext(&fpuContext);
+        OSSetCurrentContext(currentContext);
+        OSRestoreInterrupts(enabled);
+    }
+
+    OSReport("\nAddress:      Back Chain    LR Save\n");
+    for (i = 0, p = (u32*)context->gpr[1]; p && (u32)p != 0xffffffff && i++ < 16; p = (u32*)*p) {
+        OSReport("0x%08x:   0x%08x    0x%08x\n", p, p[0], p[1]);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma auto_inline reset
 
 #pragma dont_inline on
@@ -4182,6 +4236,7 @@ void fn_80043DA8(s32 resetCode) {
     Reset(resetCode * 8);
 }
 
+#pragma use_lmw_stmw on
 void OSResetSystem(s32 reset, u32 resetCode, BOOL forceMenu) {
     BOOL disableRecalibration;
     OSSram* sram;
@@ -4230,7 +4285,7 @@ void OSResetSystem(s32 reset, u32 resetCode, BOOL forceMenu) {
 
     __PADDisableRecalibration(disableRecalibration);
 }
-
+#pragma use_lmw_stmw reset
 u32 OSGetResetCode(void) {
     u32 resetCode;
 
@@ -7269,6 +7324,27 @@ void fn_8004C228(void) {
         fn_8004613C(&lbl_8053A574);
     } while (count == lbl_8053A56C);
     OSRestoreInterrupts(enabled);
+}
+
+static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, u32 xfbMode, u16 dispPosY, u32* tfbb, u32* bfbb) {
+    u32 bytesPerLine;
+    u32 xoffInWords;
+    u32 tmp;
+
+    xoffInWords = (u32)panPosX / 16;
+    bytesPerLine = (u32)wordPerLine * 32;
+
+    *tfbb = bufAddr + xoffInWords * 32 + bytesPerLine * panPosY;
+    *bfbb = (xfbMode == 0) ? *tfbb : (*tfbb + bytesPerLine);
+
+    if (dispPosY % 2 == 1) {
+        tmp = *tfbb;
+        *tfbb = *bfbb;
+        *bfbb = tmp;
+    }
+
+    *tfbb &= 0x3FFFFFFF;
+    *bfbb &= 0x3FFFFFFF;
 }
 
 void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black) {

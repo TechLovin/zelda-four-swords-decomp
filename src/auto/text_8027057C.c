@@ -115,13 +115,27 @@ static inline void addHealth(UnkPlayer* self, s32 amount) {
     self->unk_0xD35 = 0;
 }
 
-static inline bool isMode7(UnkStruct_8053AAF8* self) {
-    return self->unk_0x4C == 7;
+static inline bool isMode(UnkStruct_8053AAF8* self, s32 mode) {
+    return self->unk_0x4C == mode;
 }
 
-void fn_8027057C(UnkPlayer* self) {
-    s32 i;
+static inline bool isMode7(UnkStruct_8053AAF8* self) {
+    bool result = isMode(self, 7);
+    return result != false;
+}
 
+static inline void revive(UnkPlayer* self, s32 amount) {
+    if (self->unk_0xD35 == 0) {
+        addHealth(self, amount);
+    }
+    self->unk_0x464 = 180;
+    self->unk_0xD2C = 0;
+    Vec3f_copy(&self->mPos, &self->unk_0xD10);
+    self->mLayer = 0;
+    self->unk_0xCFC = 0;
+}
+
+extern "C" void fn_8027057C(UnkPlayer* self) {
     if (!lbl_8053AAF8->unk_0x7F && (lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex))) {
         return;
     }
@@ -150,7 +164,7 @@ void fn_8027057C(UnkPlayer* self) {
 
     if (self->unk_0xCFD == 1 && self->mPos.z <= lbl_8054028C && self->unk_0x14.z > lbl_8054028C &&
         lbl_8053AAF8->unk_0x7E) {
-        for (i = 0; i < 4; i++) {
+        for (s32 i = 0; i < 4; i++) {
             if (fn_80243194(self, i)) {
                 fn_802363DC(i);
             }
@@ -176,9 +190,9 @@ void fn_8027057C(UnkPlayer* self) {
                 return;
             }
             self->unk_0xCFC = 0;
-            for (i = 0; i < 4; i++) {
-                if (fn_8022E438(self->mIndex, i) && fn_80236B50(i) && !fn_80236AB4(i)) {
-                    fn_80236350(i);
+            for (s32 j = 0; j < 4; j++) {
+                if (fn_8022E438(self->mIndex, j) && fn_80236B50(j) && !fn_80236AB4(j)) {
+                    fn_80236350(j);
                 }
             }
         }

@@ -917,7 +917,7 @@ void fn_804299C0(s16* destination, s16* source, u32 sample) {
             if (lbl_8052AAD0.mPlayAudioBuffer == NULL) {
                 if ((lbl_8052AAD0.mPlayAudioBuffer = fn_8042E314(0)) == NULL) {
                     memset(dst, 0, requestSample * 4);
-                    return;
+                    break;
                 }
                 lbl_8052AAD0.mCurAudioNumber++;
             }
@@ -973,12 +973,13 @@ void fn_804299C0(s16* destination, s16* source, u32 sample) {
                 }
 
                 if (requestSample == 0) {
-                    return;
+                    break;
                 }
             }
         }
+    } else {
+        memset(destination, 0, sample * 4);
     }
-    memset(destination, 0, sample * 4);
 }
 
 #pragma cplusplus on

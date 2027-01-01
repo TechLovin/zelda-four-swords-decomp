@@ -142,7 +142,7 @@ static inline void setCameraFocus(UnkStruct_8053AB10_24* camera, const Vec2f* po
         camera->unk_0x844.x = camera->unk_0x84C.x = pos->x;
         camera->unk_0x844.y = camera->unk_0x84C.y = pos->y;
         camera->unk_0x854 = arg2;
-        camera->unk_0x1D8 = camera->unk_0x1D4 = lbl_8053F0DC;
+        camera->unk_0x1D8 = camera->unk_0x1D4 = -1.0f;
     }
 }
 

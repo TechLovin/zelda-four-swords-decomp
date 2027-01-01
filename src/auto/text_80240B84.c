@@ -23,8 +23,6 @@ s32 fn_80234004(s32 player);
 }
 
 struct UnkPlayer {
-    s32 getIndex() const { return mIndex; }
-
     /* 0x0000 */ u8 unk_0x0[0x4];
     /* 0x0004 */ s32 mIndex;
     /* 0x0008 */ u8 unk_0x8[0xD60 - 0x8];

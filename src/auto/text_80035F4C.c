@@ -602,6 +602,45 @@ extern "C" BOOL fn_8003709C(JASTrack* track, u32 index, s32 key, u32 velocity) {
     }
     return result;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" BOOL fn_80037214(JASTrack* track, u32 note, u32 velocity, f32 gate, u32 flags) {
+    note += fn_8003843C(track);
+    if (track->mGateRate != 100) {
+        gate *= track->mGateRate / 100.0f;
+    }
+    u32 time = fn_80037BC8(track, gate);
+    u32 updateTimer = (flags & 6) ? 0 : time;
+    u32 startKey = (flags & 1) ? track->unk_0x22B : note;
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr != 0) {
+            if (!track->unk_0x244_4) {
+                fn_80039454(mgr, 0, 0);
+                if (!fn_800385AC(track)) {
+                    mgr->mChannels[0] = JASTrack_channelStart(track, mgr, startKey, velocity, updateTimer);
+                }
+            } else {
+                JASChannel* channel = mgr->mChannels[0];
+                if (channel != 0) {
+                    channel->mKey = startKey - channel->mBaseKey;
+                    channel->mVelocity = velocity;
+                    channel->mUpdateTimer = updateTimer;
+                }
+            }
+            if ((flags & 1) && mgr->mChannels[0] != 0) {
+                fn_8002AE78(mgr->mChannels[0], note - startKey, time);
+            }
+        }
+    }
+    track->unk_0x244_4 = (flags >> 1) & 1;
+    track->unk_0x22B = note;
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

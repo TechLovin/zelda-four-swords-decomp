@@ -1322,8 +1322,6 @@ typedef struct J2DResReference {
 } J2DResReference;
 
 struct JUTResReference {
-    JUTResReference() { mType = 0; }
-
     /* 0x000 */ u8 mType;
     /* 0x001 */ u8 mNameLength;
     /* 0x002 */ char mName[0x100];
@@ -4615,20 +4613,20 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
     if (!fn_800B2C0C(self, index)) {
         return false;
     }
-    u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
-    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    u32 texGenNum = (u8)self->mMaterial->getTexGenNum();
+    u8 tevStageNum = self->mMaterial->getTevBlock()->getTevStageNum();
     bool hasBlackWhite = tevStageNum != texGenNum + 1;
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
     self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
-    self->mMaterial->mTevBlock->removeTexture(index);
+    self->mMaterial->getTevBlock()->removeTexture(index);
     u8 stageNum;
     if ((u8)(texGenNum - 1) != 1) {
         stageNum = (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1);
     } else {
         stageNum = hasBlackWhite ? 2 : 1;
     }
-    self->mMaterial->mTevBlock->setTevStageNum(stageNum);
+    self->mMaterial->getTevBlock()->setTevStageNum(stageNum);
     fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
     fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
     fn_800B407C(self, texGenNum - 1);
@@ -5646,6 +5644,56 @@ extern "C" void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800B9148(J2DAnmTexPattern* self, J2DScreen* screen) {
+    if (screen != NULL && screen->mNameTable != NULL && screen->mTexRes != NULL) {
+        u16 i;
+
+        for (i = 0; i < self->mUpdateMaterialNum; i++) {
+            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
+            if (index != -1) {
+                self->mUpdateMaterialID[i] = index;
+            } else {
+                self->mUpdateMaterialID[i] = 0xFFFF;
+            }
+        }
+
+        fn_80066F08(self->mTIMGPtrArray, (void*)fn_800B932C);
+        /* new J2DAnmTexPatternTIMGPointer[count] */
+        u16 count = screen->mTexRes->mCount;
+        self->mTIMGPtrArray = (J2DAnmTexPatternTIMGPointer*)fn_800671B0(
+            fn_80084478(count * sizeof(J2DAnmTexPatternTIMGPointer) + 0x10), (void*)fn_800B931C,
+            (void*)fn_800B932C, sizeof(J2DAnmTexPatternTIMGPointer), count);
+
+        if (self->mTIMGPtrArray != NULL) {
+            JUTResReference resRef;
+
+            for (u16 i = 0; i < screen->mTexRes->mCount; i++) {
+                const void* data = fn_800A6A00(screen->mTexRes, i);
+                ResTIMG* img = 0;
+                if (data != NULL) {
+                    img = (ResTIMG*)fn_80092154(&resRef, data, 'TIMG', 0);
+                    if (img == NULL) {
+                        J2DDataManage* dataManage = lbl_8053A9B0;
+                        if (dataManage != NULL) {
+                            img = (ResTIMG*)fn_800A68D4(dataManage, fn_800A6A34(screen->mTexRes, i));
+                        }
+                    }
+                }
+                self->mTIMGPtrArray[i].mRes = img;
+                if (img != NULL && img->indexTexture) {
+                    self->mTIMGPtrArray[i].mPalette =
+                        new JUTPalette(0, img->colorFormat, img->alphaEnabled, img->numColors,
+                                       (u8*)img + img->paletteOffset);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 

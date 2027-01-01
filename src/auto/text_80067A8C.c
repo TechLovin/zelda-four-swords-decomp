@@ -350,6 +350,32 @@ static inline const char* TResource_getMessageText(const TResource* self, const 
 
 typedef bool TProcessResult; /* false: processing stops */
 
+/* std::copy and the helper it forwards to */
+template <typename Iterator, typename Output>
+inline Output copy_(Iterator first, Iterator last, Output result) {
+    for (; first < last; ++first, ++result) {
+        *result = *first;
+    }
+    return result;
+}
+
+template <typename Iterator, typename Output>
+inline Output copy(Iterator first, Iterator last, Output result) {
+    return copy_(first, last, result);
+}
+
+/* texts to return to */
+struct TStack_ {
+    TStack_& operator=(const TStack_& other) {
+        mSize = other.mSize;
+        copy(other.mTexts, other.mTexts + other.mSize, mTexts);
+        return *this;
+    }
+
+    /* 0x00 */ u32 mSize;
+    /* 0x04 */ const char* mTexts[4];
+}; // size 0x14
+
 class TProcessor {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

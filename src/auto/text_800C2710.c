@@ -5900,6 +5900,14 @@ extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     offset = __GDLightID2Offset(light);
     GDWriteXFCmd(offset + 0x603, reg);
 }
+
+extern "C" void fn_800D1AD0(u32 texMap, u32 wrapS, u32 wrapT, u32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD,
+                            f32 lodBias, u8 biasClamp, u8 doEdgeLOD, u32 maxAnisotropy) {
+    GDWriteBPCmd(wrapS | wrapT << 2 | (u8)(magFilter == 1) << 4 | lbl_80539DF4[minFilter] << 5 | (u8)!doEdgeLOD << 8
+                 | (u8)(32.0f * lodBias) << 9 | maxAnisotropy << 19 | biasClamp << 21 | lbl_80539DCC[texMap] << 24);
+    GDWriteBPCmd((u8)(16.0f * minLOD) | (u8)(16.0f * maxLOD) << 8 | lbl_80539DD4[texMap] << 24);
+}
+
 extern "C" void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format) {
     GDWriteBPCmd((width - 1) | (height - 1) << 10 | format << 20 | lbl_80539DDC[texMap] << 24);
 }

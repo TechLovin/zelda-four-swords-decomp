@@ -632,6 +632,7 @@ struct GXColor {
 struct JUTColor : public GXColor {
     JUTColor() { set(0xFFFFFFFF); }
     JUTColor(u32 color) { set(color); }
+    JUTColor(u8 r, u8 g, u8 b, u8 a) { set(r, g, b, a); }
 
     operator u32() const { return toUInt32(); }
     u32 toUInt32() const { return *(u32*)&r; }

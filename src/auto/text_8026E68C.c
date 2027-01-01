@@ -7,11 +7,6 @@
 
 #pragma cplusplus on
 struct Vec2f {
-    void set(f32 newX, f32 newY) {
-        x = newX;
-        y = newY;
-    }
-
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
 }; // size 0x8

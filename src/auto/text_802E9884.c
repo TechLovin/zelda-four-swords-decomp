@@ -25,3 +25,70 @@ typedef struct UnkStruct_802E9884 {
 
 void* fn_802D6A9C(void);
 void fn_802D9CB0(void* self);
+
+BOOL fn_802E9884(UnkStruct_802E9884* self, const Vec3f* pos) {
+    s32 x = (s32)pos->x % 512;
+    s32 y = (s32)pos->y % 384 - 30;
+    s32 edge;
+
+    if (self->unk_0x297 == 0) {
+        if (*self->mPath == 0xFF) {
+            self->mState = 7;
+            return FALSE;
+        }
+        switch (*self->mPath) {
+        case 0:
+            if (y - (s32)self->mSize * 3 / 4 / 2 < 16) {
+                return TRUE;
+            }
+            break;
+        case 1:
+            if (y + (s32)self->mSize * 3 / 4 / 2 > 368) {
+                return TRUE;
+            }
+            break;
+        case 2:
+            if (x - (s32)self->mSize / 2 < 16) {
+                return TRUE;
+            }
+            break;
+        case 3:
+            if (x + (s32)self->mSize / 2 > 496) {
+                return TRUE;
+            }
+            break;
+        }
+    } else {
+        switch (self->mDirection) {
+        case 0:
+            edge = y + (s32)self->mSize * 3 / 4 / 2;
+            if (edge < 368 && edge > 352) {
+                self->unk_0x297 = 0;
+            }
+            break;
+        case 1:
+            edge = y - (s32)self->mSize * 3 / 4 / 2;
+            if (edge > 32 && edge < 48) {
+                self->unk_0x297 = 0;
+            }
+            break;
+        case 2:
+            edge = x + (s32)self->mSize / 2;
+            if (edge < 496 && edge > 480) {
+                self->unk_0x297 = 0;
+            }
+            break;
+        case 3:
+            edge = x - (s32)self->mSize / 2;
+            if (edge > 16 && edge < 32) {
+                self->unk_0x297 = 0;
+            }
+            break;
+        }
+        if (self->unk_0x297 == 0) {
+            fn_802D9CB0(fn_802D6A9C());
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

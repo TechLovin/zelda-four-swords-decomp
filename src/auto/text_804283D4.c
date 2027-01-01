@@ -766,7 +766,7 @@ u8 fn_80428F74(void) {
     return FALSE;
 }
 
-BOOL fn_804290B4(void) {
+u8 fn_804290B4(void) {
     if (lbl_8052AAD0.mVideoInfo.mVideoType & 1) {
         if (fn_8004D1EC() == 0) {
             return TRUE;

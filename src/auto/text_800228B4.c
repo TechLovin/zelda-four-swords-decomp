@@ -411,7 +411,6 @@ struct JAISoundInfo {
 };
 
 extern "C" {
-extern JAISoundInfo* lbl_8053A294; /* JASGlobalInstance<JAISoundInfo>::sInstance */
 extern const char lbl_8045C660[];  /* "cannot new Se %08x." */
 extern const f32 lbl_8053AFB0;     /* 0.01f */
 

@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 
@@ -111,4 +112,29 @@ inline f32 UnkStruct_8053AB10_20::getHeight(const Vec3f& pos) const {
                   fy * ((1.0f - fx) * point[65].z + fx * point[66].z);
     }
     return height;
+}
+
+void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* pos, UnkDrawParams* params, Vec3f* outPos, UnkDrawParams** outParams,
+                 Mtx* mtx, UnkDrawParams* paramsBuffer) {
+    if (params == NULL || params->unk_0x38 == 2) {
+        if (fn_802F58A8(self, pos, mtx)) {
+            if (params != NULL) {
+                *paramsBuffer = *params;
+                if (paramsBuffer->unk_0x18 != NULL) {
+                    fn_800468F8(*paramsBuffer->unk_0x18, *mtx, *mtx);
+                }
+            }
+            paramsBuffer->unk_0x18 = mtx;
+            *outParams = paramsBuffer;
+        } else {
+            *outParams = params;
+        }
+        outPos->set(pos->x, pos->y, pos->z);
+    } else if (params->unk_0x38 == 1) {
+        outPos->set(pos->x, pos->y, pos->z + self->getHeight(*pos));
+        *outParams = params;
+    } else {
+        outPos->set(pos->x, pos->y, pos->z);
+        *outParams = params;
+    }
 }

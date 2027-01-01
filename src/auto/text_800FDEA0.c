@@ -43,7 +43,16 @@ extern const f32 lbl_8053C0B8;     // 0.0f
 extern const f32 lbl_8053C0D0;     // 32768.0f / 3.1415927f
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); // atan2, in radians
-s32 fn_800FE090(UnkStruct_800FD498* self, Vec3f pos, Vec3f* target);
+s32 fn_800FE090(UnkStruct_800FD498* self, const Vec3f& pos, Vec3f* target);
+}
+
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
+
+static inline u8 UnkEntry_canTurnFreely(const UnkEntry_800FD498* entry) {
+    return ((entry->mFlags >> 2) & 1) ^ 1;
 }
 
 static inline s16 atan2s(f32 y, f32 x) {

@@ -111,3 +111,20 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801791B0(UnkActor_801791B0* self) {
+    if (self->unk_0x90 == 0xD) {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = -1;
+        fn_801F06F0(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1);
+        fn_801F02BC(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1, 0, 0);
+    } else {
+        UnkColor innerColor;
+        UnkColor outerColor;
+
+        innerColor.value = 0x3F3F1F7F;
+        outerColor.value = 0x3F3F1F3F;
+    }
+}

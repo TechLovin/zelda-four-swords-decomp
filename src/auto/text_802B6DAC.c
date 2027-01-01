@@ -38,6 +38,8 @@ struct UnkActor_802B6DAC {
     /* 0x234 */ s32 mState;
     /* 0x238 */ u8 unk_0x238[0x248 - 0x238];
     /* 0x248 */ const char* unk_0x248; // the first letter selects the texture
+
+    char getType() const { return unk_0x248[0]; }
 };
 
 // Palette remapping: entry i is the palette drawn in place of palette i.
@@ -113,4 +115,26 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_802B6DAC(UnkActor_802B6DAC* self) {
+    if (self->mState == 1 || self->mState >= 3) {
+        UnkDrawParams params;
+        char type;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1C = 0;
+        params.unk_0x1D = 1;
+
+        type = self->unk_0x248[0];
+        if (type == 'r' || type == 's' || type == 'y') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_ura.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+        } else if (type == 'l' || type == 'x' || type == 'p') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yasi.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+        } else if (type == 'u') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yuki.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+        } else {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_omote.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+        }
+    }
 }

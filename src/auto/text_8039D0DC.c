@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 #define ENTRY_MAX 42
 #define CHANNEL_MAX 15
@@ -87,27 +88,26 @@ static inline void UnkActor_setIconPos(UnkActor* actor, s32 index, f32 x, s32 y)
 void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
     s32 offset = 0;
     s32 line = self->unk_0x2CC;
+    u8 index;
 
     if (!isLineFlagSet(&self->unk_0x038, line) &&
         (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
-        f32 boxWidth;
         f32 lineWidth;
+        f32 boxWidth;
 
         if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
             boxWidth = self->unk_0x2D8->unk_0x0E8;
             lineWidth = self->unk_0x038.unk_0x04C[line];
         } else {
             boxWidth = self->unk_0x2D8->unk_0x0F0;
-            lineWidth = self->unk_0x038.unk_0x04C[line];
-            lineWidth += self->unk_0x038.unk_0x0F4[line] - lbl_805431E8;
+            lineWidth = self->unk_0x038.unk_0x04C[line] + getLineSpacing(&self->unk_0x038, line);
         }
-        offset = lbl_805431E4 + (boxWidth - lineWidth) * lbl_805431E4;
+        offset = getCenterOffset(boxWidth, lineWidth);
     }
-    {
-        s32 y = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
-
-        UnkActor_setIconPos(self->unk_0x2D8, self->unk_0x2D4, offset + self->unk_0x038.unk_0x19C[self->unk_0x2D4], y);
-    }
+    index = self->unk_0x2D4;
+    UnkActor_setIconPos(
+        self->unk_0x2D8, index, offset + self->unk_0x038.unk_0x19C[index],
+        self->unk_0x038.unk_0x1EE[index] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1);
     self->unk_0x2D8->unk_0x3B2[self->unk_0x2D4] = arg1;
     self->unk_0x2D4++;
 }

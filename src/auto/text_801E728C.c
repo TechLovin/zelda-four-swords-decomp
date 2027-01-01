@@ -125,8 +125,8 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
 static inline void UnkActor_burnTiles(UnkActor* self) {
     Vec2f center;
     Vec2f tilePos;
-    s32 i;
     s32 j;
+    s32 i;
 
     fn_801F3128(self, &center);
     tilePos.y = center.y - lbl_8053F5D0;
@@ -179,10 +179,6 @@ void fn_801E728C(UnkActor* self, s32 state) {
             f32 top = self->unk_0x060.top;
             f32 right = self->unk_0x060.right;
             f32 bottom = self->unk_0x060.bottom;
-            Vec2f tilePos;
-            Vec2f center;
-            s32 i;
-            s32 j;
             s32 flag;
 
             fn_80210A30(self, &self->unk_0x060);
@@ -191,26 +187,7 @@ void fn_801E728C(UnkActor* self, s32 state) {
             self->unk_0x060.right *= lbl_8053F5CC;
             self->unk_0x060.bottom *= lbl_8053F5CC;
             fn_801F2B7C(self, 4, -1, 0x16);
-
-            /* burn the tiles around */
-            fn_801F3128(self, &center);
-            tilePos.y = center.y - lbl_8053F5D0;
-            for (i = 0; i < 3; i++) {
-                tilePos.x = center.x - lbl_8053F5D0;
-                for (j = 0; j < 3; j++) {
-                    if ((u8)fn_801EE3C0(fn_80226998(&tilePos, self->mLayer))) {
-                        Vec3f pos;
-
-                        pos.x = tilePos.x;
-                        pos.y = tilePos.y;
-                        pos.z = lbl_8053F5C4;
-                        fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &pos, 0xF, -1, -1);
-                    }
-                    tilePos.x += lbl_8053F5D0;
-                }
-                tilePos.y += lbl_8053F5D0;
-            }
-
+            UnkActor_burnTiles(self);
             self->unk_0x060.left = left;
             self->unk_0x060.top = top;
             self->unk_0x060.right = right;

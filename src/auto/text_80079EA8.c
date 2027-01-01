@@ -232,6 +232,49 @@ inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }
 
+/* Header at the start of an archive file, before its SArcDataInfo */
+typedef struct SArcHeader {
+    /* 0x00 */ u32 signature;
+    /* 0x04 */ u32 fileLength;
+    /* 0x08 */ u32 headerLength;
+    /* 0x0C */ u32 fileDataOffset;
+    /* 0x10 */ u32 fileDataLength;
+    /* 0x14 */ u8 unk_0x14[0xC];
+} SArcHeader; // size 0x20
+
+typedef struct JKRAram {
+    /* 0x00 */ u8 unk_0x0[0x94];
+    /* 0x94 */ JKRAramHeap* mAramHeap;
+} JKRAram;
+
+extern "C" {
+extern JKRHeap* lbl_8053A8A8; /* JKRHeap::sSystemHeap */
+extern JKRAram* lbl_8053A7A0; /* JKRAram::sAramObject */
+
+JKRDisposer* fn_8007E854(JKRDisposer* self, s32 entryNum); /* JKRDvdFile::JKRDvdFile */
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); /* JKRHeap::alloc */
+void fn_8008393C(JKRHeap* heap, void* ptr);                /* JKRHeap::free */
+s32 fn_8006A258(s32 n);                                    /* abs */
+void* memset(void* dst, int val, u32 n);
+void DCInvalidateRange(void* addr, u32 length);
+void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
+                  u32 offset, s32* compression, u32* returnSize); /* JKRDvdRipper::loadToMainRAM */
+void* fn_8007ED6C(s32 entryNum, u32 address, s32 expandSwitch, u32 offset, u32 maxSize,
+                  u32* returnSize); /* JKRDvdAramRipper::loadToAram */
+}
+
+inline void* JKRAllocFromSysHeap(u32 size, int alignment) {
+    return fn_800838C8(lbl_8053A8A8, size, alignment);
+}
+
+inline void JKRFreeToSysHeap(void* ptr) {
+    fn_8008393C(lbl_8053A8A8, ptr);
+}
+
+inline JKRAramBlock* JKRAllocFromAram(u32 size, s32 allocMode) {
+    return fn_8007B030(lbl_8053A7A0->mAramHeap, size, allocMode);
+}
+
 JSUPtrList* fn_80079EA8(JSUPtrList* self, s16 flag) {
     if (self != NULL) {
         fn_80086EDC(self, 0);
@@ -473,26 +516,25 @@ u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression, void** ou
 }
 
 u32 fn_8007AAF8(JKRAramArchive* self, const void* resource) {
-    u8 headerBuffer[0x40];
-
-    if (!self->mExpandedSize) {
-        return ((const JKRArchive*)self)->getResSize(resource);
+    if (self->mExpandedSize == NULL) {
+        return ((JKRArchive*)self)->getResSize(resource);
     }
-    const SDIFileEntry* fileEntry = fn_8007C640(self, resource);
+    SDIFileEntry* fileEntry = fn_8007C640(self, resource);
     if (fileEntry == NULL) {
         return -1;
     }
     if (!((fileEntry->typeFlagsAndNameOffset >> 24) & 0x04)) {
-        return ((const JKRArchive*)self)->getResSize(resource);
+        return ((JKRArchive*)self)->getResSize(resource);
     }
-    u32 expandSize = ((const JKRArchive*)self)->getExpandSize((SDIFileEntry*)fileEntry);
+    u32 expandSize = ((JKRArchive*)self)->getExpandSize(fileEntry);
     if (expandSize != 0) {
         return expandSize;
     }
+    u8 headerBuffer[0x40];
     u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
     fn_800795F0(fileEntry->dataOffset + self->mBlock->getAddress(), header, 0x20, 0, 0, NULL, -1, NULL);
     expandSize = JKRDecompExpandSize(header);
-    ((JKRArchive*)self)->setExpandSize((SDIFileEntry*)fileEntry, expandSize);
+    ((JKRArchive*)self)->setExpandSize(fileEntry, expandSize);
     return expandSize;
 }
 JKRAramBlock* fn_8007AC2C(JKRAramBlock* self, u32 address, u32 size, u32 freeSize, u8 groupID, u8 isTempMemory) {

@@ -295,7 +295,8 @@ static inline void JASChannel_effectOsc(JASChannel* self, u32 index, JASEffectPa
         params->mVolume *= value;
         break;
     case 2:
-        params->mPan += (f32)(value - 0.5);
+        value -= 0.5;
+        params->mPan += value;
         break;
     case 3:
         params->mFxmix += value;
@@ -501,6 +502,94 @@ extern "C" s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data) {
         delete self;
         return -1;
     }
+    return 0;
+}
+
+#pragma cplusplus on
+extern "C" s32 fn_8002B26C(JASChannel* self, JASDspTChannel* dspChannel) {
+    if (self->mMixConfig[0] == 0xFFFF) {
+        fn_8002D348(dspChannel);
+    }
+    if (self->mCallback) {
+        self->mCallback(1, self, dspChannel, self->mCallbackData);
+    }
+    if (*self->mWaveInfo.unk_0x24 == 0) {
+        fn_8002C588(self->mDspChannel);
+        self->mDspChannel = 0;
+        delete self;
+        return -1;
+    }
+    if (fn_8002C260(self)) {
+        fn_8002C588(self->mDspChannel);
+        self->mDspChannel = 0;
+        delete self;
+        return -1;
+    }
+
+    switch (self->mWaveType) {
+    case 0:
+        fn_8002D1E0(dspChannel, &self->mWaveInfo, self->mWaveAddress, self->mSkipSamples);
+        break;
+    case 1:
+        break;
+    case 2:
+        fn_8002D330(dspChannel, self->mWaveAddress);
+        break;
+    }
+
+    for (u8 i = 0; i < 6; i++) {
+        JASMixConfig config;
+        config.whole = self->mMixConfig[i];
+        u32 outputMode = fn_8002C358();
+        if (outputMode == 0) {
+            switch (config.parts.upper) {
+            case 8:
+                config.parts.upper = 11;
+                break;
+            case 9:
+                config.parts.upper = 2;
+                break;
+            }
+        } else if (outputMode == 1) {
+            if (config.parts.upper == 8) {
+                config.parts.upper = 11;
+            }
+        }
+        fn_8002D554(dspChannel, i, config.parts.upper);
+    }
+
+    JASEffectParams params;
+    params.mVolume = 1.0f;
+    params.mPitch = 1.0f;
+    params.mPan = 0.5f;
+    params.mFxmix = 0.0f;
+    params.mDolby = 0.0f;
+    params.unk_0x14 = 1.0f;
+    params.mTremolo = 1.0f;
+    for (u32 i = 0; i < 2; i++) {
+        if (self->mOscillators[i].mData) {
+            fn_8002D9D4(&self->mOscillators[i]);
+            JASChannel_effectOsc(self, i, &params);
+        }
+    }
+    fn_8002D718(&self->mVibrate);
+    fn_8002D718(&self->mTremolo);
+
+    u16 mixerVolume[6];
+    fn_8002AEDC(self, dspChannel, mixerVolume, &params);
+    for (u8 i = 0; i < 6; i++) {
+        fn_8002D3B8(dspChannel, i, mixerVolume[i]);
+    }
+
+    f32 pitch = fn_80027D8C(params.unk_0x14 * fn_8002D634(&self->mVibrate) +
+                            (self->mParams.unk_0x08 + (self->mKey + self->mKeySweep) / 12.0f));
+    pitch = 4096.0f * (self->mParams.mPitch * (pitch * (self->mSoundParams.mPitch * params.mPitch)));
+    if (pitch < 0.0f) {
+        pitch = 0.0f;
+    }
+    fn_8002D3A0(dspChannel, pitch);
+    fn_8002D404(dspChannel, self->unk_0x4);
+    dspChannel->unk_0x66 = 0;
     return 0;
 }
 

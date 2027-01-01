@@ -54,10 +54,68 @@ static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
 }
 
+static inline s32 UnkActor_802BB1F8_getFrame(UnkActor_802BB1F8* self) {
+    return self->unk_0x26C + self->unk_0x270;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_802BB1F8(UnkActor_802BB1F8* self) {
+    Vec3f pos;
+    GXColor color;
+    s32 flip;
+
+    if (self->mState == 5 || self->mState == 6) {
+        return;
+    }
+    Vec3f_copy(&pos, &self->mPos);
+    flip = self->unk_0x268 == 2;
+    if (self->mLayer >= 8) {
+        if (self->mState == 0 || (self->mState == 3 || self->mState == 4) || self->mState == 5) {
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x26C + self->unk_0x270 + 0x109, flip != 0, 2, -1, 1, 0, 0);
+        } else if (self->mState != 1 || (!fn_8022CCAC(self->mPlayer) && !fn_80230188(self->mPlayer))) {
+            switch (self->mDirection) {
+                case 0:
+                    pos.x -= lbl_80540B64;
+                    break;
+                case 1:
+                    pos.x += lbl_80540B64;
+                    break;
+                case 2:
+                    pos.y -= lbl_80540B64;
+                    break;
+                case 3:
+                    pos.y += lbl_80540B64;
+                    break;
+            }
+            fn_803075AC(self->unk_0x198, self->mLayer, &pos, self->unk_0x26C + self->unk_0x270 + 0xF1, flip != 0, 2, -1, 1, 0, 0);
+        }
+    } else {
+        switch (self->mDirection) {
+            default:
+                break;
+            case 0:
+                pos.x -= lbl_80540B78;
+                pos.y -= lbl_80540B50;
+                break;
+            case 1:
+                pos.x += lbl_80540B78;
+                pos.y -= lbl_80540B50;
+                break;
+            case 2:
+                pos.y -= lbl_80540B50;
+                break;
+        }
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(self->mLayer, &pos, color, lbl_80540B7C);
+    }
 }

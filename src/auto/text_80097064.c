@@ -2018,6 +2018,8 @@ void* fn_8009AC20(void* self, s16 flag) {
     return self;
 }
 
+#pragma auto_inline reset
+
 char* fn_8009AE50(u32 size) {
     char* prev = lbl_8053A9A0;
 

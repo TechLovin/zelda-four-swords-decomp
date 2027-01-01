@@ -209,7 +209,9 @@ extern "C" void fn_8036C3AC(Actor* self) {
     pos[2] = topRight;
     pos[3] = bottomLeft;
     pos[4] = bottomRight;
-    createEmitters(self, pos);
+    for (s32 i = 0; i < 5; i++) {
+        self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_80474CE0[i], 0, lbl_80474CEC[i], NULL, NULL, 1, lbl_80542C58);
+    }
     fn_802D7440(fn_802D6A9C(), 0);
 
     for (s32 i = 0; i < 5; i++) {

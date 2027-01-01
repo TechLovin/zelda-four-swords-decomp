@@ -83,17 +83,18 @@ static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
               0.5f * (self->top - self->bottom) + self->bottom);
 }
 
-static inline void UnkBox_setOffset(UnkBox* self, const UnkBox* box, f32 x, f32 y) {
-    self->left = box->left + x;
-    self->top = box->top + y;
-    self->right = box->right + x;
-    self->bottom = box->bottom + y;
+static inline void UnkBox_move(UnkBox* self, f32 x, f32 y) {
+    self->left += x;
+    self->top += y;
+    self->right += x;
+    self->bottom += y;
 }
 
 static inline void getHitCenter(const UnkActor* self, Vec2f* center) {
     UnkBox box;
 
-    UnkBox_setOffset(&box, &self->mHitBox, self->mPos.x, self->mPos.y);
+    UnkBox_set(&box, self->mHitBox.left, self->mHitBox.top, self->mHitBox.right, self->mHitBox.bottom);
+    UnkBox_move(&box, self->mPos.x, self->mPos.y);
     UnkBox_getCenter(&box, center);
 }
 

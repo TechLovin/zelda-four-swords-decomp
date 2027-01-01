@@ -310,6 +310,24 @@ static inline void clearMapFlags(int y, int x, int index) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[y][x][index] = 0;
 }
 
+static inline void clearAllMapFlags(void) {
+    int y;
+    int x;
+    int i;
+
+    for (y = 0; y < 10; y++) {
+        for (x = 0; x < 10; x++) {
+            i = 0;
+            while (i < 32) {
+                clearMapFlags(y, x, i++);
+            }
+            for (i = 0; i < 256; i++) {
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[y][x][i] = 0;
+            }
+        }
+    }
+}
+
 #pragma exceptions on
 u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
     u8 result = FALSE;
@@ -755,9 +773,9 @@ void fn_802D9CD8(UnkStruct_802D7544* self) {
     fn_802D3D48(self);
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
-            for (k = 0; k < 32; k++) {
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] =
-                    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = 0;
+            k = 0;
+            while (k < 32) {
+                clearMapFlags(i, j, k++);
             }
             for (k = 0; k < 256; k++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][k] = 0;

@@ -70,7 +70,12 @@ typedef struct J2DGXColorS10 : public GXColorS10 {
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {
-    /* 0x0 */ u8 mData[8]; // 1: color op, 2-3: color in, 5: alpha op, 6-7: alpha in, 7: swap mode
+    /* 0x0 */ u8 mData[8]; // 0, 4: BP registers, 1: color op, 2-3: color in, 5: alpha op, 6-7: alpha in, 7: swap mode
+
+    void setStageNo(u32 stageNo) {
+        mData[0] = 0xC0 + stageNo * 2;
+        mData[4] = 0xC1 + stageNo * 2;
+    }
 
     u8 getColorA() const { return mData[2] >> 4; }
     u8 getColorB() const { return mData[2] & 0x0F; }
@@ -1939,7 +1944,11 @@ extern "C" void fn_800A7E20(J2DTevBlock1* self) {
     ((J2DTevBlock*)self)->loadTexture(0, 0);
     fn_8005EF80(0, self->mTevOrder[0].mTexCoordID, self->mTevOrder[0].mTexMapID, self->mTevOrder[0].mColorChannelID);
     for (int i = 0; i < 4; i++) {
-        fn_8005EC40(i != 3 ? i + 1 : 0, *(GXColorS10*)&self->mTevColor[i]);
+        s32 reg = 0;
+        if (i != 3) {
+            reg = i + 1;
+        }
+        fn_8005EC40(reg, *(GXColorS10*)&self->mTevColor[i]);
     }
     fn_8005F11C(1);
     fn_8005EA6C(0, self->mTevStage[0].getColorA(), self->mTevStage[0].getColorB(), self->mTevStage[0].getColorC(),

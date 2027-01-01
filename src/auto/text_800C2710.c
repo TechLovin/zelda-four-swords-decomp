@@ -2632,7 +2632,10 @@ typedef struct J3DModel {
     f32 (*getAnmMtx(int jointNo) const)[4] { return mMtxBuffer->getAnmMtx(jointNo); }
     Mtx33* getNrmMtxPtr() const { return mMtxBuffer->getNrmMtxPtr(); }
     Mtx33* getBumpMtxPtr(int idx) const { return mMtxBuffer->getBumpMtxPtr(idx); }
+    Mtx* getDrawMtxPtr() const { return mMtxBuffer->getDrawMtxPtr(); }
     u32 checkFlag(u32 flag) const { return mFlags & flag; }
+    u32 getMtxCalcMode() const { return mFlags & 3; }
+    bool isCpuSkinningOn() const { return checkFlag(4) && checkFlag(8); }
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ J3DModelData* mModelData;

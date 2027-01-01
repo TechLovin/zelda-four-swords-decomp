@@ -132,13 +132,27 @@ static inline void pickValues(s32* order, s32* values, s32 count) {
 /* puts the numbers from 0 to count - 1 in a random order */
 static inline void shuffle(s32* order, s32 count) {
     s32 values[4];
+    int i;
 
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         order[i] = i;
         values[i] = i;
     }
-    if (count >= 2) {
-        pickValues(order, values, count);
+    if (count < 2) {
+        return;
+    }
+    if (count > 1) {
+        s32 remaining = count;
+
+        for (i = 0; i < count; i++) {
+            s32 index = fn_801CD664(remaining);
+
+            *order++ = values[index];
+            for (; index < remaining - 1; index++) {
+                values[index] = values[index + 1];
+            }
+            remaining--;
+        }
     }
 }
 
@@ -192,20 +206,44 @@ void fn_801ECB08(UnkActor* self, u32 state) {
             fadeOut();
             break;
         case 7: {
+            Vec3f pos;
+            s32 order[4];
+            s32 values[4];
+            int i;
+            const UnkBox* box;
+            s32 count;
+            s32* next;
+
             setSwitch(self->mSwitchId, TRUE);
-            for (int i = 0; i < self->mPlayerCount; i++) {
-                if (fn_80236B50(i)) {
-                    fn_8023764C(i, 4);
+            for (int player = 0; player < self->mPlayerCount; player++) {
+                if (fn_80236B50(player)) {
+                    fn_8023764C(player, 4);
                 }
             }
             fn_8022B064();
 
-            const UnkBox* box = getLayerBox(self->mLayer);
-            s32 order[4];
-            shuffle(order, self->mPlayerCount);
-            for (int i = 0; i < 4; i++) {
-                Vec3f pos;
+            box = getLayerBox(self->mLayer);
+            count = self->mPlayerCount;
+            for (i = 0; i < 4; i++) {
+                order[i] = i;
+                values[i] = i;
+            }
+            if (count >= 2) {
+                next = order;
+                if (count > 1) {
+                    s32 remaining = count;
 
+                    for (i = 0; i < count; i++, remaining--) {
+                        s32 index = fn_801CD664(remaining);
+
+                        *next++ = values[index];
+                        for (; index < remaining - 1; index++) {
+                            values[index] = values[index + 1];
+                        }
+                    }
+                }
+            }
+            for (i = 0; i < 4; i++) {
                 pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
                 pos.x = 72.0f + box->left;
                 pos.z = 0.0f;

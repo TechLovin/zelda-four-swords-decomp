@@ -129,7 +129,7 @@ extern const char lbl_8046C814[] = "enemy_gc_sob.bin";
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
-void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
+void fn_802F86CC(void* arg0, const Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

@@ -2039,7 +2039,6 @@ void fn_8042C9F8(void) {
     lbl_8053AE74->dLC[2] += 0x800;
 }
 
-#pragma scheduling reset
 void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     u16 currentY;
     u16 targetY;

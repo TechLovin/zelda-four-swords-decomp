@@ -975,6 +975,10 @@ static inline void JPABaseEmitter_setStatus(JPABaseEmitter* self, u32 status) {
     self->mStatus |= status;
 }
 
+static inline void JPABaseEmitter_clearStatus(JPABaseEmitter* self, u32 status) {
+    self->mStatus &= ~status;
+}
+
 static inline u32 JPABaseEmitter_checkStatus(const JPABaseEmitter* self, u32 status) {
     return self->mStatus & status;
 }

@@ -596,6 +596,33 @@ s32 fn_80034BD8(void* unused, JASTrack* track, u32* args) {
     return 0;
 }
 
+extern void fn_80028F54(const char* format, ...);
+#pragma use_lmw_stmw on
+#pragma readonly_strings on
+s32 fn_80034CAC(void* unused, JASTrack* track) {
+    fn_80028F54("--------------- JASTrack (%8x) dump ----------------", track);
+    fn_80028F54(" Base: 0x%08x Cur: 0x%08x(0x%06x)", track->mReader.mBase, track->mReader.mCurPos,
+                track->mReader.mCurPos - track->mReader.mBase);
+    fn_80028F54("");
+    fn_80028F54(" REG_A: 0x%04x REG_B: 0x%04x REG_S: 0x%04x", fn_80033984(unused, track, 0),
+                fn_80033984(unused, track, 1), fn_80033984(unused, track, 2));
+    fn_80028F54(" REG_X: 0x%04x REG_Y: 0x%04x REG_F: 0x%04x", fn_80033984(unused, track, 4),
+                fn_80033984(unused, track, 5), fn_80033984(unused, track, 3));
+    fn_80028F54("");
+    fn_80028F54(" PORT 0-3: 0x%04x 0x%04x 0x%04x 0x%04x", track->mPort.mValues[0], track->mPort.mValues[1],
+                track->mPort.mValues[2], track->mPort.mValues[3]);
+    fn_80028F54(" PORT 4-7: 0x%04x 0x%04x 0x%04x 0x%04x", track->mPort.mValues[4], track->mPort.mValues[5],
+                track->mPort.mValues[6], track->mPort.mValues[7]);
+    fn_80028F54(" PORT 8-B: 0x%04x 0x%04x 0x%04x 0x%04x", track->mPort.mValues[8], track->mPort.mValues[9],
+                track->mPort.mValues[10], track->mPort.mValues[11]);
+    fn_80028F54(" PORT C-F: 0x%04x 0x%04x 0x%04x 0x%04x", track->mPort.mValues[12], track->mPort.mValues[13],
+                track->mPort.mValues[14], track->mPort.mValues[15]);
+    fn_80028F54("");
+    return 0;
+}
+#pragma readonly_strings reset
+#pragma use_lmw_stmw reset
+
 void fn_80035050(void* unused, JASTrack* track, u32 note, u32 velocity, u32 gate, u8 noteFlags) {
     u32 flags = 0;
 

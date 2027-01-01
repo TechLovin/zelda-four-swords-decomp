@@ -92,14 +92,12 @@ static inline void UnkRoute_step(UnkRoute* self, s8 delta) {
     fn_800FD818(fn_80214244(self), delta);
 }
 
-/* Indices of the entries before and after entry index (0xFF: the current one), and that entry's own. */
-static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next, u8 index = 0xFF) {
+/* Indices of the entries before and after the current one, and the current one itself. */
+static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
+    s16 index = UnkRoute_getIndex(self);
     u8 nextIndex;
     u8 prevIndex;
 
-    if (index == 0xFF) {
-        index = UnkRoute_getIndex(self);
-    }
     UnkRoute_step(self, 1);
     nextIndex = UnkRoute_getIndex(self);
     UnkRoute_setIndex(self, index);

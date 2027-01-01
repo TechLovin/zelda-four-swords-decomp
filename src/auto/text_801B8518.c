@@ -102,27 +102,26 @@ u8 fn_801B8518(UnkActor* self) {
             s32 player = fn_801F285C(self, NULL, NULL, 1, -1);
 
             if (player >= 0) {
-                f32 dx;
-                f32 dy;
+                Vec2f delta;
 
                 fn_801B91A8(self, 5);
-                dy = self->mPos.y - fn_8023E724(player)->y;
-                dx = self->mPos.x - fn_8023E724(player)->x;
-                if (dx * dx + dy * dy <= lbl_8053EB30 * lbl_80539D44[0]) {
+                delta.y = self->mPos.y - fn_8023E724(player)->y;
+                delta.x = self->mPos.x - fn_8023E724(player)->x;
+                if (delta.x * delta.x + delta.y * delta.y <= lbl_8053EB30 * lbl_80539D44[0]) {
                     self->mSpeedX = lbl_8053EB20;
                     self->mSpeedY = self->unk_0x254;
                 } else {
-                    f32 lengthSq = lengthSquared(dx, dy);
+                    f32 lengthSq = lengthSquared(delta.x, delta.y);
 
                     if (!(lengthSq <= lbl_8053EB30 * lbl_80539D44[0])) {
                         lengthSq = invSqrt(lengthSq);
-                        dx *= lengthSq;
-                        dy *= lengthSq;
+                        delta.x *= lengthSq;
+                        delta.y *= lengthSq;
                     }
-                    dx *= self->unk_0x254;
-                    dy *= self->unk_0x254;
-                    self->mSpeedX = dx;
-                    self->mSpeedY = dy;
+                    delta.x *= self->unk_0x254;
+                    delta.y *= self->unk_0x254;
+                    self->mSpeedX = delta.x;
+                    self->mSpeedY = delta.y;
                 }
                 fn_801F0E34(self, 0x4003B, 0);
             }

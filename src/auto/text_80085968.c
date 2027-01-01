@@ -2637,6 +2637,58 @@ void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
+void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
+    s32 codepoint = (code >= 100) ? code - 100 : code;
+    s32 column = (codepoint % 5) * 6;
+    s32 row = (codepoint / 5) * 7;
+    const u32* font = (code < 100) ? &lbl_804990C8.fontData[row] : &lbl_804990C8.fontData2[row];
+    s32 scaleX = (self->mFbWidth < 400) ? 1 : 2;
+    s32 scaleY = (self->mFbHeight < 300) ? 1 : 2;
+    u16* pixel = self->mFrameMemory + self->mStride * y * scaleY + x * scaleX;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 7; i++) {
+        u32 data = *font++ << column;
+
+        if (scaleX == 1) {
+            data = (data & 0xFC000000) >> 1;
+        } else {
+            data = lbl_804990C8.twiceBit[(data >> 26) & 3] | (lbl_804990C8.twiceBit[(data >> 28) & 3] << 4) |
+                   (lbl_804990C8.twiceBit[(data >> 30) & 3] << 8);
+            data <<= 19;
+        }
+
+        for (j = 0; j < scaleX * 6; j += 2) {
+            s32 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
+            s32 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
+            s32 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
+            u16 value = ((data & 0x40000000) ? self->mCharColorY : 0) | (cb + cbNext + cbPrev);
+            s32 cr;
+            s32 crPrev;
+            s32 crNext;
+
+            pixel[0] = value;
+            if (scaleY > 1) {
+                pixel[self->mStride] = value;
+            }
+
+            cr = (data & 0x20000000) ? self->mCharColorCr2 : 0x40;
+            crPrev = (data & 0x40000000) ? self->mCharColorCr4 : 0x20;
+            crNext = (data & 0x10000000) ? self->mCharColorCr4 : 0x20;
+            value = ((data & 0x20000000) ? self->mCharColorY : 0) | (cr + crNext + crPrev);
+            pixel[1] = value;
+            if (scaleY > 1) {
+                pixel[self->mStride + 1] = value;
+            }
+
+            data <<= 2;
+            pixel += 2;
+        }
+        pixel += self->mStride * scaleY - scaleX * 6;
+    }
+}
+
 void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height) {
     self->mFrameBuffer = frameBuffer;
     self->mFrameMemory = frameBuffer;
@@ -2902,6 +2954,111 @@ void fn_8008AC7C(JUTException* self) {
         fn_8008C308(self->mPrintWaitTime);
         stackPointer = (u32*)stackPointer[0];
     }
+}
+
+void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u32 dar) {
+    if (lbl_8053A914 == NULL) {
+        return;
+    }
+    if (error < 17) {
+        fn_80088684(lbl_8053A914, "CONTEXT:%08XH (%s EXCEPTION)\n", context, lbl_804993D0[error]);
+    } else {
+        fn_80088684(lbl_8053A914, "CONTEXT:%08XH\n", context);
+    }
+    if (error == 16) {
+        /* the enabled exceptions that occurred */
+        u32 flags = lbl_8053A91C & (((lbl_8053A91C & 0xF8) << 22) | 0x01F80700);
+
+        if (flags & 0x20000000) {
+            fn_80088684(lbl_8053A914, " FPE: Invalid operation\n");
+            if (lbl_8053A91C & 0x01000000) {
+                fn_80088684(lbl_8053A914, " SNaN\n");
+            }
+            if (lbl_8053A91C & 0x00800000) {
+                fn_80088684(lbl_8053A914, " Infinity - Infinity\n");
+            }
+            if (lbl_8053A91C & 0x00400000) {
+                fn_80088684(lbl_8053A914, " Infinity / Infinity\n");
+            }
+            if (lbl_8053A91C & 0x00200000) {
+                fn_80088684(lbl_8053A914, " 0 / 0\n");
+            }
+            if (lbl_8053A91C & 0x00100000) {
+                fn_80088684(lbl_8053A914, " Infinity * 0\n");
+            }
+            if (lbl_8053A91C & 0x00080000) {
+                fn_80088684(lbl_8053A914, " Invalid compare\n");
+            }
+            if (lbl_8053A91C & 0x00000400) {
+                fn_80088684(lbl_8053A914, " Software request\n");
+            }
+            if (lbl_8053A91C & 0x00000200) {
+                fn_80088684(lbl_8053A914, " Invalid square root\n");
+            }
+            if (lbl_8053A91C & 0x00000100) {
+                fn_80088684(lbl_8053A914, " Invalid integer convert\n");
+            }
+        }
+        if (flags & 0x10000000) {
+            fn_80088684(lbl_8053A914, " FPE: Overflow\n");
+        }
+        if (flags & 0x08000000) {
+            fn_80088684(lbl_8053A914, " FPE: Underflow\n");
+        }
+        if (flags & 0x04000000) {
+            fn_80088684(lbl_8053A914, " FPE: Zero division\n");
+        }
+        if (flags & 0x02000000) {
+            fn_80088684(lbl_8053A914, " FPE: Inexact result\n");
+        }
+    }
+    fn_80088684(lbl_8053A914, "SRR0:   %08XH   SRR1:%08XH\n", context->srr0, context->srr1);
+    fn_80088684(lbl_8053A914, "DSISR:  %08XH   DAR: %08XH\n", dsisr, dar);
+}
+
+u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
+    u32 nameOffset;
+    u32 moduleId;
+    u32 sectionId;
+    u32 sectionOffset;
+    char namePart[36];
+    const char* newLine;
+    u8 result;
+
+    if (address < 0x80000000 || 0x82FFFFFF < address) {
+        return FALSE;
+    }
+
+    newLine = "\n";
+    if (beginWithNewline == FALSE) {
+        newLine = "";
+    }
+
+    result = searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
+    if (result == TRUE) {
+        search_name_part((void*)nameOffset, (void*)namePart, 32);
+        fn_80088684(lbl_8053A914, "%s %s:%x section:%d\n", newLine, namePart, sectionOffset, sectionId);
+        beginWithNewline = FALSE;
+    }
+
+    if (JSUPtrList_getFirst(&lbl_8052E894) != NULL) {
+        u32 outAddr;
+        u32 outSize;
+        char outLine[256];
+        u8 success;
+
+        if (result == TRUE) {
+            success = fn_8008C528(namePart, sectionOffset, sectionId, &outAddr, &outSize, outLine, sizeof(outLine),
+                                  TRUE, beginWithNewline);
+        } else {
+            success = fn_8008C528(NULL, address, -1, &outAddr, &outSize, outLine, sizeof(outLine), TRUE,
+                                  beginWithNewline);
+        }
+        if (success == TRUE) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 /* JUTException::waitTime */

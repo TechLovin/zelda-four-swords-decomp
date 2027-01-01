@@ -114,6 +114,10 @@ static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     }
 }
 
+static inline s32 signExtend(s32 value, s32 highBits) {
+    return value | highBits;
+}
+
 static inline void UnkPaletteMap_fill(UnkPaletteMap* self, u8 palette) {
     s32 i;
 
@@ -145,4 +149,65 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask, u8 arg4) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f pos;
+    s32 x;
+    s32 y;
+    s32 tile;
+
+    UnkDrawParams_init(&params);
+    x = (sprite->mXHigh << 8) | sprite->mXLow;
+    y = sprite->mY;
+    if (x == SPRITE_X_HIDDEN || y == SPRITE_Y_HIDDEN || lbl_8053ACFC[player] >= 0x11) {
+        return;
+    }
+
+    /* sign extension */
+    if (x >= SPRITE_X_HIDDEN) {
+        x |= ~0xFF;
+    }
+    if (y >= SPRITE_Y_HIDDEN) {
+        y |= ~0xFF;
+    }
+    tile = (sprite->mTileHigh << 8) | sprite->mTileLow;
+
+    if (lbl_80506DC8[screen][player]) {
+        params.mPaletteMap.unk_0x10.rgba.a = 0xA0;
+    }
+    if ((playerMask >> player) & 1) {
+        UnkPaletteMap_fill(&params.mPaletteMap, 7);
+    } else {
+        params.mPaletteMap.mEntries[7] = player + 12;
+    }
+    if (fn_80237060(player) >= 2) {
+        params.mPaletteMap.mEntries[10] = 6;
+    }
+
+    pos.x = x;
+    pos.y = y;
+    pos.z = 0.0f;
+    if (lbl_8053ACFC[player] != 0) {
+        fn_80046D7C(mtx, 1.0f - 0.75f * lbl_8053ACFC[player] * 0.0625f, 1.0f, 1.0f + lbl_8053ACFC[player] * 0.0625f);
+    } else if (lbl_80506DB8[screen][player] == 1) {
+        fn_80046D7C(mtx, 1.0f, 1.0f, 0.5f);
+    } else {
+        fn_80046D7C(mtx, 1.0f, 1.0f, 1.0f);
+    }
+
+    params.unk_0x2C = 0;
+    params.unk_0x26 = 0;
+    params.unk_0x2D = 0;
+    if (!arg4) {
+        params.unk_0x34 = 2;
+    }
+    params.unk_0x1F = 0;
+    params.unk_0x38 = 0;
+    params.mMtx = &mtx;
+
+    void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80471208);
+    fn_802F86CC(lbl_8053AB10->unk_0x20, &pos, sob, tile, 1.0f, 1.0f, &params);
 }

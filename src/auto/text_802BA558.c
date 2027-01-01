@@ -11,8 +11,8 @@ struct Vec3f {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 z_ = other.z;
 
-        *(__vec2x32float__*)&x = xy;
         z = z_;
+        *(__vec2x32float__*)&x = xy;
     }
 
     /* 0x0 */ f32 x;
@@ -114,7 +114,7 @@ static inline u8 checkList(int layer, const Vec3f* pos, s32 id, const u32* ignor
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, ignoredTypes);
 }
 
-extern "C" u8 fn_802BA558(UnkActor* self, s32 layer, const Vec3f* pos) {
+extern "C" u8 fn_802BA558(UnkActor* self, int layer, const Vec3f* pos) {
     u32 ignoredTypes[5] = { 'TOMI', 'IPOT', 'WDRY', 'ICEB', 'NULL' };
     Vec3f tilePos;
 
@@ -128,7 +128,7 @@ extern "C" u8 fn_802BA558(UnkActor* self, s32 layer, const Vec3f* pos) {
     if (self->unk_0x264 != 3 && self->unk_0x264 != 4) {
         if (self->unk_0x254 == 0) {
             s32 index = fn_80226AE0(pos, self->mLayer);
-            s32 tileIndex = index;
+            int tileIndex = index;
 
             self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, index);
             if ((u8)fn_801EE3C0(self->mTile) == TRUE) {

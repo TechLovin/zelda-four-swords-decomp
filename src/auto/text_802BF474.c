@@ -93,8 +93,12 @@ static inline u8 getLayerOffset(int layer) {
     return offset;
 }
 
-static inline void setTile(int layer, int index, u16 tile) {
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
+static inline void updateTileAttribute(UnkActor_802BF7CC* self, u32 tile) {
+    if (tile < 0xA0) {
+        fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0x26);
+    } else {
+        fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
+    }
 }
 #pragma cplusplus reset
 
@@ -104,20 +108,18 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
         if (self->mTimer == 0) {
             switch (self->unk_0x234) {
                 case 0:
-                    setTile(self->mLayer, self->mTileIndex, 0x30);
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x30);
                     break;
                 case 1:
-                    setTile(self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
                 case 2: {
-                    int layer = self->mLayer;
-                    u8 layerOffset = 8;
+                    u8 layerOffset;
                     u16 attribute;
+                    int layer = self->mLayer;
                     int index;
 
-                    if (layer < 8) {
-                        layerOffset = 1;
-                    }
+                    layerOffset = getLayerOffset(layer);
                     attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
                     index = self->mTileIndex;
                     if (attribute == 0) {
@@ -128,23 +130,27 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                         } else {
                             fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
                         }
-                        setTile(self->mLayer + layerOffset, index, lbl_8046D498[self->unk_0x240]);
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D498[self->unk_0x240]);
                         if ((index & 0x100) != ((index - 0x10) & 0x100)) {
                             index -= 0x110;
                         } else {
                             index -= 0x10;
                         }
-                        setTile(self->mLayer + layerOffset, index, lbl_8046D47C[self->unk_0x240]);
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D47C[self->unk_0x240]);
                     } else {
-                        setTile(self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][1]);
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D4B4[attribute][1]);
                         if ((index & 0x100) != ((index - 0x10) & 0x100)) {
                             index -= 0x110;
                         } else {
                             index -= 0x10;
                         }
-                        setTile(self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][0]);
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D4B4[attribute][0]);
                     }
-                    setTile(self->mLayer, self->mTileIndex, 0x17);
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x17);
                     break;
                 }
                 case 3:

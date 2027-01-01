@@ -79,9 +79,7 @@ extern "C" {
 extern const char lbl_804660F8[]; /* "enemy_both2_sob.bin" */
 
 extern const f32 lbl_8053D520; /* 0.0f */
-extern const f32 lbl_8053D524; /* angle units per radian */
-extern const f32 lbl_8053D528; /* 1.0f */
-extern const f32 lbl_8053D52C; /* 2.0f */
+extern const f32 lbl_8053D524; /* -10430.2f */
 
 f64 fn_8006FCD4(f64 x); /* cos */
 f64 fn_8007023C(f64 x); /* sin */

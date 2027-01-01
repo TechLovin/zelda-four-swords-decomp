@@ -991,7 +991,7 @@ extern "C" {
 extern const GXColorS10 lbl_8053BB00;             /* j2dDefaultTevColor */
 extern const J2DGXColor lbl_8053BB0C;             /* j2dDefaultTevKColor */
 extern J2DTevSwapModeInfo lbl_8053BB10;            /* j2dDefaultTevSwapMode */
-extern const J2DTevSwapModeTableInfo lbl_8053BB14; /* default swap table: r, g, b, a */
+extern J2DTevSwapModeTableInfo lbl_8053BB14;       /* default swap table: r, g, b, a */
 
 J2DTevStage* fn_800A6650(J2DTevStage* self);                              /* J2DTevStage::J2DTevStage() */
 void fn_800A66B8(J2DTevStage* self, const J2DTevStageInfo* info);         /* J2DTevStage::setTevStageInfo */
@@ -1750,6 +1750,27 @@ extern "C" J2DTevBlock1* fn_800A73A4(J2DTevBlock1* self, s16 flag) {
     return self;
 }
 
+extern "C" void fn_800A745C(J2DTevBlock1* self) {
+    self->mTexNo[0] = 0xFFFF;
+    self->mFontNo = 0xFFFF;
+    J2DTevOrder_setTevOrderInfo(&self->mTevOrder[0], &lbl_8053BAF8);
+    for (s32 i = 0; i < 4; i++) {
+        self->mTevColor[i] = J2DGXColorS10(lbl_8053BB00);
+    }
+    self->mTevStage[0].setStageNo(0);
+    for (s32 i = 0; i < 4; i++) {
+        *(JUTColor*)&self->mTevKColor[i] = JUTColor(lbl_8053BB0C);
+    }
+    self->mTevKColorSel[0] = 0xFF;
+    self->mTevKAlphaSel[0] = 0xFF;
+    for (s32 i = 0; i < 4; i++) {
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
+    }
+    self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
+    self->mPalette[0] = 0;
+    self->mFont = 0;
+}
+
 /* J2DTevBlock1::prepareTexture(u8) */
 extern "C" bool fn_800A76D4(J2DTevBlock1* self, u8 count) {
     if (count == 0) {
@@ -1953,11 +1974,7 @@ extern "C" void fn_800A7E20(J2DTevBlock1* self) {
     ((J2DTevBlock*)self)->loadTexture(0, 0);
     fn_8005EF80(0, self->mTevOrder[0].mTexCoordID, self->mTevOrder[0].mTexMapID, self->mTevOrder[0].mColorChannelID);
     for (int i = 0; i < 4; i++) {
-        s32 reg = 0;
-        if (i != 3) {
-            reg = i + 1;
-        }
-        fn_8005EC40(reg, *(GXColorS10*)&self->mTevColor[i]);
+        fn_8005EC40(i != 3 ? (GXTevRegID)(i + 1) : GX_TEVPREV, *(GXColorS10*)&self->mTevColor[i]);
     }
     fn_8005F11C(1);
     fn_8005EA6C(0, self->mTevStage[0].getColorA(), self->mTevStage[0].getColorB(), self->mTevStage[0].getColorC(),

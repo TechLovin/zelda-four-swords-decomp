@@ -197,7 +197,7 @@ extern "C" void fn_80170008(UnkActor_80170008* self) {
 
         // head
         params.mPaletteMap.mEntries[8] = self->mPalette;
-        fn_801F06F0(self, lbl_804667D8, self->mFrame + 0x7F, 1.0f, 1.0f, &params, 7);
+        fn_801F06F0(self, lbl_804667D8, self->mFrame + 0x7F, lbl_8053DA14, lbl_8053DA14, &params, 7);
 
         // body
         if (self->unk_0x244 == 0) {

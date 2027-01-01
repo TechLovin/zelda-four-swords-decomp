@@ -19,6 +19,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern const GXColor lbl_804661E0[][3];
+extern const f32 lbl_8053D6C4; // 1.0f
 
 static inline void GXColor_set(GXColor* dst, GXColor src) {
     dst->r = src.r;

@@ -154,9 +154,10 @@ extern "C" void fn_8040ED20(UnkStruct_8040B388* self) {
         if (self->unk_0x432 == lbl_8050DB0C.unk_0x2C2 + 1) {
             self->mSoundObject->startSound(0x400E2);
         }
-        f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C2) / (f32)lbl_8050DB0C.unk_0x2C4;
-        f32 distance = lbl_80543944 * ratio;
-        distance *= ratio;
+        /* Quadratic ease-in */
+        f32 distance = lbl_80543944 *
+                       ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C2) / (f32)lbl_8050DB0C.unk_0x2C4) *
+                       ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C2) / (f32)lbl_8050DB0C.unk_0x2C4);
         self->unk_0x3A4 += distance;
         if (self->unk_0x3A4 <= lbl_80543944) {
             self->unk_0x3A4 += lbl_80543944;
@@ -167,19 +168,18 @@ extern "C" void fn_8040ED20(UnkStruct_8040B388* self) {
 
     if (self->unk_0x432 > lbl_8050DB0C.unk_0x2CE) {
         if (self->unk_0x432 - lbl_8050DB0C.unk_0x2CE < lbl_8050DB0C.unk_0x2D0) {
-            f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2CE) / (f32)lbl_8050DB0C.unk_0x2D0;
-            ratio *= ratio;
-            self->unk_0x665 = lbl_805438DC * (lbl_805438BC - ratio);
+            f32 square = ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2CE) / (f32)lbl_8050DB0C.unk_0x2D0) *
+                         ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2CE) / (f32)lbl_8050DB0C.unk_0x2D0);
+            self->unk_0x665 = lbl_805438DC * (lbl_805438BC - square);
         } else {
             self->unk_0x665 = 0;
         }
     }
 
     if (self->unk_0x432 > lbl_8050DB0C.unk_0x2C6) {
-        f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C6) / (f32)lbl_8050DB0C.unk_0x2C8;
-        f32 distance = lbl_80543944 * ratio;
-        distance *= ratio;
-        self->unk_0x39C = distance;
+        self->unk_0x39C = lbl_80543944 *
+                          ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C6) / (f32)lbl_8050DB0C.unk_0x2C8) *
+                          ((f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C6) / (f32)lbl_8050DB0C.unk_0x2C8);
         if (self->unk_0x39C <= lbl_80543944) {
             if (lbl_8050DB0C.unk_0x2CC == 1) {
                 self->unk_0x39C = lbl_80543898;

@@ -77,6 +77,14 @@ static inline void UnkGeldmanScreen_setTime(u8 seconds, u8 hundredths) {
     lbl_8053AF18->unk_0x32 |= 0x10;
 }
 
+static inline void UnkGeldmanScreen_setFrames(s32 frames) {
+    s32 seconds = frames / 60;
+
+    lbl_8053AF18->unk_0x30 = seconds;
+    lbl_8053AF18->unk_0x31 = (f32)(frames - seconds * 60) / 0.6f;
+    lbl_8053AF18->unk_0x32 |= 0x10;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -110,4 +118,32 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80101B48(UnkActor_80101B48* self) {
+    if (self->unk_0x090 & 0x10000) {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        if (self->unk_0x244 == 1) {
+            params.mPaletteMap.mEntries[11] = 6;
+        } else if (self->unk_0x244 != 0 && self->unk_0x244 <= 5) {
+            params.mPaletteMap.mEntries[11] = self->unk_0x244;
+        }
+        if (self->unk_0x240 != 0) {
+            fn_801F06F0(self, lbl_80463BA0, self->unk_0x246 + 0x155, 1.0f, 1.0f, &params, -1);
+        }
+    } else {
+        self->unk_0x010 = self->unk_0x250 + self->unk_0x258;
+        fn_801F06F0(self, lbl_80463BA0, self->unk_0x246 + self->unk_0x247 * 2 + 0x311, 1.0f, 1.0f, NULL, 0);
+        if (self->unk_0x230 == 5 || (self->unk_0x230 == 6 || self->unk_0x230 == 7) || self->unk_0x230 == 8) {
+            s32 i;
+
+            UnkGeldmanScreen_setTime(self->unk_0x23C / 60, (f32)(self->unk_0x23C % 60) / 0.6f);
+            for (i = 0; i < self->unk_0x244; i++) {
+                lbl_8053AF18->unk_0x32 |= (u8)(1 << i);
+                lbl_8053AF18->unk_0x2C[i] = self->unk_0x260[i];
+            }
+        }
+    }
 }

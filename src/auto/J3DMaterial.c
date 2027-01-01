@@ -624,6 +624,10 @@ static inline void GDWriteXFCmd(u16 addr, u32 val) {
     GDWrite_u32(val);
 }
 
+static inline void J3DGDSetNumChans(u8 numChans) {
+    GDWriteXFCmd(0x1009, numChans);
+}
+
 static inline void J3DGDSetNumTexGens(u8 numTexGens) {
     GDWriteXFCmd(0x103F, numTexGens);
 }

@@ -297,6 +297,42 @@ typedef struct J3DTevSwapModeTable {
 extern const J3DTevSwapModeTableInfo lbl_8053BBD0; /* j3dDefaultTevSwapModeTable */
 
 /* fn_800DDC10 returns its type, 'TV16' */
+#pragma cplusplus on
+typedef struct J3DIndTevStageInfo {
+    /* 0x0 */ u8 mIndStage;
+    /* 0x1 */ u8 mIndFormat;
+    /* 0x2 */ u8 mBiasSel;
+    /* 0x3 */ u8 mMtxSel;
+    /* 0x4 */ u8 mWrapS;
+    /* 0x5 */ u8 mWrapT;
+    /* 0x6 */ u8 mPrev;
+    /* 0x7 */ u8 mLod;
+    /* 0x8 */ u8 mAlphaSel;
+    /* 0x9 */ u8 pad[3];
+} J3DIndTevStageInfo; /* size = 0xC */
+
+extern "C" const J3DIndTevStageInfo lbl_80463504; /* j3dDefaultIndTevStageInfo */
+
+typedef struct J3DIndTevStage {
+    J3DIndTevStage() : mInfo(0) { setIndTevStageInfo(lbl_80463504); }
+    J3DIndTevStage(const J3DIndTevStageInfo& info) : mInfo(0) { setIndTevStageInfo(info); }
+
+    void setIndTevStageInfo(const J3DIndTevStageInfo& info) {
+        mInfo = (mInfo & ~0x3) | info.mIndStage;
+        mInfo = (mInfo & ~0xC) | (info.mIndFormat << 2);
+        mInfo = (mInfo & ~0x70) | (info.mBiasSel << 4);
+        mInfo = (mInfo & ~0x1E00) | (info.mMtxSel << 9);
+        mInfo = (mInfo & ~0xE000) | (info.mWrapS << 13);
+        mInfo = (mInfo & ~0x70000) | (info.mWrapT << 16);
+        mInfo = (mInfo & ~0x100000) | (info.mPrev << 20);
+        mInfo = (mInfo & ~0x80000) | (info.mLod << 19);
+        mInfo = (mInfo & ~0x180) | (info.mAlphaSel << 7);
+    }
+
+    /* 0x0 */ u32 mInfo;
+} J3DIndTevStage; /* size = 0x4 */
+#pragma cplusplus reset
+
 typedef struct J3DTevBlock16 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ u32 mTexNoOffset;
@@ -309,13 +345,9 @@ typedef struct J3DTevBlock16 {
     /* 0x10A */ u8 mTevKColorSel[16];
     /* 0x11A */ u8 mTevKAlphaSel[16];
     /* 0x12A */ J3DTevSwapModeTable mTevSwapModeTable[4];
-    /* 0x130 */ struct J3DIndTevStage {
-        /* 0x0 */ u32 mInfo;
-    } mIndTevStage[16];
+    /* 0x130 */ J3DIndTevStage mIndTevStage[16];
     /* 0x170 */ u32 mTevRegOffset;
 } J3DTevBlock16;
-
-typedef struct J3DIndTevStage J3DIndTevStage;
 
 typedef struct J3DTevBlock4 {
     /* 0x00 */ void* vtable;

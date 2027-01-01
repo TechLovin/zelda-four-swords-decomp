@@ -119,11 +119,11 @@ static inline f32 Vec3f_squared(const Vec3f* self) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= 0.0f) {
+    if (x <= lbl_8053BFAC) {
         return x;
     }
     guess = __frsqrte(x);
-    return 0.5f * guess * (3.0f - x * (guess * guess));
+    return lbl_8053BFB0 * guess * (lbl_8053BFA0 - x * (guess * guess));
 }
 
 static inline void Vec3f_normalize(Vec3f* self) {

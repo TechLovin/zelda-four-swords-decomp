@@ -896,6 +896,27 @@ void fn_802DD548(void) {
 
 }
 
+static inline void setOffset(UnkStruct_8053AB10_24* self, f32 x, f32 y, f32 z) {
+    self->unk_0x1DC = x;
+    self->unk_0x1E0 = y;
+    self->unk_0x1E4 = z;
+}
+
+/* Inlined form of fn_802DEBA0 */
+static inline u8 isLateStage(void) {
+    UnkStruct_8053AAF8_04* obj;
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        return FALSE;
+    }
+    obj = lbl_8053AAF8->unk_0x04;
+    if ((obj->unk_0x0C->unk_0x04 == 9 && obj->unk_0x0C->unk_0x08 == 3) ||
+        lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x04 >= 13) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 extern u8 lbl_804A9950[];
 void dtor_80084580(void* ptr);
 void* fn_802DE604(void* self, s16 flag) {

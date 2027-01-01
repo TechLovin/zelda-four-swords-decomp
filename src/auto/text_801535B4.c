@@ -210,6 +210,57 @@ static inline void resetActorCounter(s32 id) {
     }
 }
 
+typedef struct {
+    /* 0x000 */ void* vtbl;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0xC - 0x8];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x3C - 0x18];
+    /* 0x03C */ Vec3f unk_0x3C;
+    /* 0x048 */ u8 unk_0x048[0x98 - 0x48];
+    /* 0x098 */ s32 mDirection;
+    /* 0x09C */ u8 unk_0x09C[0xD8 - 0x9C];
+    /* 0x0D8 */ s32 unk_0xD8;
+    /* 0x0DC */ s32 unk_0xDC;
+    /* 0x0E0 */ u8 unk_0x0E0[0x108 - 0xE0];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ u8 unk_0x10C[0x230 - 0x10C];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ u8 unk_0x234[0x250 - 0x234];
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ u8 unk_0x254[0x280 - 0x254];
+    /* 0x280 */ s32 unk_0x280;
+    /* 0x284 */ u8 unk_0x284[0x2AC - 0x284];
+    /* 0x2AC */ Vec3f unk_0x2AC;
+    /* 0x2B8 */ Vec3f unk_0x2B8; /* the position checked for a tile */
+} UnkActor_801535B4;
+
+extern const f32 lbl_8053D258; /* 0.0f */
+extern const f32 lbl_8053D288;
+extern const f32 lbl_8053D314;
+
+u16 fn_801F6874(s32 direction);         /* direction to angle */
+u16 fn_8022461C(Vec3f* pos, s32 layer); /* the tile type at a position */
+u8 fn_802DE9A0(void);
+
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline void zeroVec3f(Vec3f* vec) {
+    vec->x = vec->y = vec->z = lbl_8053D258;
+}
+
+static inline u8 getLayerFlag(s32 layer) {
+    UnkStruct_802D6A9C* scene = fn_802D6A9C();
+
+    return scene->unk_0x131DF[layer];
+}
+
 extern u8 lbl_8049FCA0[]; /* vtable */
 extern const f32 lbl_8053D268;
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);

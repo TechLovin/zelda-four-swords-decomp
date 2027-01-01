@@ -117,7 +117,20 @@ extern const f32 lbl_8053E128; /* 60.0f */
 extern const f32 lbl_8053E190; /* 4.0f */
 extern const f32 lbl_8053E1C4;
 
+extern const f32 lbl_8053E0C8; /* 0.0f */
+extern const f32 lbl_8053E0D0; /* 1.0f */
+extern const f32 lbl_8053E0E0;
+extern const f32 lbl_8053E0E4;
+extern const f32 lbl_8053E104;
+extern const f32 lbl_8053E124;
+extern const f32 lbl_8053E168;
+extern const f32 lbl_8053E16C;
+extern const f32 lbl_8053E170;
+extern const f32 lbl_8053E18C;
+
 extern s32 lbl_804A1B70[]; /* frames of all animations */
+
+UnkEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
 void fn_8018E30C(UnkStruct_8018D9D4* self, s32 anim); /* starts an animation */
 void fn_801F0E34(UnkStruct_8018D9D4* actor, u32 soundId, s32 arg2);

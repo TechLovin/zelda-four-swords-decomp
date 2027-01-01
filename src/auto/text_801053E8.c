@@ -98,7 +98,7 @@ static inline void Rect_Copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline void Rect_Move(Rect* rect, f32 x, f32 y) {
+static inline void Rect_Move(Rect* rect, const f32& x, const f32& y) {
     rect->left += x;
     rect->right += x;
     rect->top += y;

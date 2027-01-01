@@ -3882,6 +3882,8 @@ void EXIInit(void) {
 }
 #pragma dont_inline reset
 
+/* EXIBios.c functions, called (not inlined) from EXIUart.c */
+#pragma auto_inline off
 BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL enabled;
@@ -5707,6 +5709,60 @@ HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma auto_inline off /* TControl, a separate file, calls it */
+extern "C" const char* fn_800780AC(TSequenceProcessor* self, const char* end) {
+    do {
+        switch (self->mStatus) {
+            case 3: {
+                if (!fn_8007836C(self)) {
+                    return self->mCurrent;
+                }
+                self->mStatus = 2;
+                const void* entry = self->mJump(self);
+                if (entry != 0) {
+                    fn_80078398(self, entry, ((TControl*)self->mControl)->unk_0x18);
+                }
+                break;
+            }
+            case 4: {
+                u32 index = fn_80078420(self);
+                if (index > 0x7FFFFFFF) {
+                    switch ((s32)index) {
+                        case -1:
+                            return self->mCurrent;
+                        case -2:
+                            self->mStatus = 2;
+                            break;
+                    }
+                } else {
+                    self->mStatus = 2;
+                    if (index < self->mBranchNum) {
+                        const void* entry = self->mBranch(self, index);
+                        if (entry != 0) {
+                            fn_8007844C(self, entry, ((TControl*)self->mControl)->unk_0x18);
+                        }
+                    }
+                }
+                break;
+            }
+        }
+
+        if (self->mCurrent == end) {
+            self->unkVirtual_0x3C();
+            self->unkVirtual_0x14();
+            return 0;
+        }
+        if (!fn_80078340(self)) {
+            return self->mCurrent;
+        }
+    } while (self->processCharacter());
+    return 0;
+}
+#pragma pop
 
 #pragma cplusplus on
 extern "C" bool fn_80078340(TProcessor* self) {

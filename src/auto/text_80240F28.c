@@ -186,7 +186,11 @@ static inline bool isInactive(UnkPlayer* player) {
         return true;
     }
     if (getMode(player) == 4) {
-        turn = getTurn(player);
+        if (player->mLeader >= 0) {
+            turn = fn_80234004(player->mLeader);
+        } else {
+            turn = player->mTurn;
+        }
         leader = player->mLeader;
         if (leader < 0) {
             order = 0;

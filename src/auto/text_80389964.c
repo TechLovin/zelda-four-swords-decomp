@@ -81,7 +81,7 @@ static inline u8 getState(s32 index) {
 }
 
 /* whether every player other than `player` is ready (1) or absent (2) */
-extern "C" bool fn_80389964(void* self, s32 player, u32 id, u32 flags) {
+extern "C" bool fn_80389964(void* self, s32 player, u32 id, s32 flags) {
     u8 ready[4];
 
     for (s32 i = 0; i < 4; i++) {

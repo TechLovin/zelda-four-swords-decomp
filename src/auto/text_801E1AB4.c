@@ -79,18 +79,6 @@ void fn_8021FDB8(UnkActor* self);
 s32 fn_8032D564(void* self, s32 index);
 }
 
-static inline void initChild(UnkActor* self, UnkActor* child, u8 arg1) {
-    if (child != 0) {
-        child->unk_0x194 = 1;
-        self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);
-        if (arg1) {
-            fn_8021FDB8(self);
-            child->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
-            child->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
-        }
-    }
-}
-
 // The first of the three actors that still exists.
 static inline void* findTarget(UnkActor* self) {
     void* actor = 0;

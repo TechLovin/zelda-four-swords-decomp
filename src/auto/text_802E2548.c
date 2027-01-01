@@ -28,7 +28,7 @@ typedef struct UnkScene {
     /* 0x60 */ u8 mMapNumbers[100]; // 10 per row, 0xFF: none
 } UnkScene;
 
-extern s32 lbl_804D4768[8][10];
+extern s32 lbl_804D4768[16][5];
 extern s32 lbl_8053ACB0;
 extern const char lbl_8046E9F8[]; // "d_enemy_map%s_%d%d.bin"
 
@@ -51,8 +51,8 @@ void fn_802E2548(UnkActor_802E2548* self) {
     s32 i;
     s32 j;
 
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 40; j++) {
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 10; j++) {
             lbl_804D4768[i][j] = -1;
         }
     }

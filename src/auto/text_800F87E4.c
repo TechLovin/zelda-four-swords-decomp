@@ -68,9 +68,9 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 static inline void UnkActor_setRandomVelocity(UnkActor_800F87E4* self) {
     Vec3f velocity;
 
-    velocity.z = lbl_8053BFA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053BFA0;
-    velocity.y = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    velocity.x = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    velocity.z = 3.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + 3.0f;
+    velocity.y = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    velocity.x = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 
@@ -86,13 +86,7 @@ void fn_800F87E4(UnkActor_800F87E4* self) {
 
     id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, params);
     if (id >= 0) {
-        UnkActor_800F87E4* rupee = fn_801F666C(fn_801F856C(), id);
-        Vec3f velocity;
-
-        velocity.z = lbl_8053BFA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053BFA0;
-        velocity.y = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-        velocity.x = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-        Vec3f_copy(&rupee->mVelocity, &velocity);
+        UnkActor_setRandomVelocity(fn_801F666C(fn_801F856C(), id));
     }
 
     if ((s32)(lbl_8053BFF4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) == 3) {

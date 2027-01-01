@@ -90,8 +90,8 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 /* spawns the four children in a row along x or y */
 static inline void UnkActor_spawnChildren(UnkActor_8020896C* self) {
     Vec3f pos;
-    f32 stepX;
     f32 stepY;
+    f32 stepX;
     const Vec3f* spawnPos;
     s32 params;
     s32 i;

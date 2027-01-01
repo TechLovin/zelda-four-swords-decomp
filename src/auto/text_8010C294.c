@@ -28,12 +28,13 @@ struct Vec3f {
         return *this;
     }
 
-    Vec3f operator-() const {
-        Vec3f result;
-
-        result.set(-x, -y, -z);
-        return result;
+    Vec3f(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
     }
+
+    Vec3f operator-() const { return Vec3f(-x, -y, -z); }
 
     void set(f32 newX, f32 newY, f32 newZ) {
         x = newX;
@@ -127,5 +128,140 @@ void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 layer, s32 arg2, f32 arg3, f32 arg4);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_8010C294(UnkActor_8010C294* self, u32 state) {
+    switch (state) {
+    case 0:
+        break;
+    case 1:
+        self->unk_0x24C = 0;
+        self->unk_0x254 = 5;
+        break;
+    case 2: {
+        f32 distance;
+        s32 player;
+        s32 direction;
+        u16 angle;
+
+        self->unk_0x248 = 0;
+        self->unk_0x24C = 0;
+        angle = 0;
+        direction = 0;
+        player = 0;
+        distance = lbl_8053C490;
+        fn_801EEC98(self, self->mId, &angle, &direction, &distance, &player, self->unk_0x23C, 2);
+        self->mAngle = angle;
+        break;
+    }
+    case 3:
+        self->unk_0x2AE = 0;
+        self->unk_0x2AF = 0;
+        self->unk_0x2AD = 0;
+        break;
+    case 4:
+        self->unk_0x264 = lbl_8053C494;
+        if (self->unk_0x258 > 0 && self->unk_0x25C > 0) {
+            u8 index = self->unk_0x25C;
+            if (index < self->unk_0x2AE) {
+                self->unk_0x2AF = index;
+            }
+        }
+        break;
+    case 5:
+        self->mVelocity = -self->mVelocity;
+        self->mVelocity.z = lbl_8053C4D4;
+        fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053C4D8, lbl_8053C490);
+        if (self->unk_0x374 != 0) {
+            self->unk_0x374->mFlags |= 1;
+        }
+        break;
+    case 6:
+        self->unk_0x264 = lbl_8053C490;
+        self->unk_0x244 = 0;
+        break;
+    case 7:
+        self->unk_0x248 = 0;
+        break;
+    case 8:
+        self->unk_0x23C = self->unk_0x0C8;
+        self->unk_0x264 = lbl_8053C490;
+        self->mVelocity.set(lbl_8053C490, lbl_8053C490, lbl_8053C490);
+        break;
+    case 9:
+        break;
+    case 10:
+        self->mVelocity.x *= lbl_8053C4DC;
+        self->mVelocity.y *= lbl_8053C4DC;
+        self->mVelocity.z = lbl_8053C490;
+        self->unk_0x0D8 = 0;
+        fn_801D22DC((AnimPlayer*)self->mAnim, 1, 0, 0);
+        if (self->mLayer == 0) {
+            self->unk_0x378 = fn_8013CC50(self->mLayer, &self->mPos, 0x93, 0, -1, 0, 0, 1, self->unk_0x260);
+            self->unk_0x37C = fn_8013CC50(self->mLayer, &self->mPos, 0x94, 1, 0, 0, 0, 1, self->unk_0x260);
+        }
+        break;
+    case 11:
+        break;
+    case 12: {
+        if (self->unk_0x100 != 0) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x100);
+            self->unk_0x100 = 0;
+        }
+        if (self->unk_0x104 != 0) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x104);
+            self->unk_0x104 = 0;
+        }
+        if (self->unk_0x374 != 0) {
+            self->unk_0x374->mFlags |= 1;
+        }
+
+        Vec3f pos(self->mPos);
+        pos.y -= lbl_8053C4A0 * self->unk_0x260;
+        fn_8013CC50(self->mLayer, &pos, 0x44A, 0, 1, 0, 0, 1, self->unk_0x260);
+        fn_8013CC50(self->mLayer, &pos, 0x44B, 0, 1, 0, 0, 1, self->unk_0x260);
+        fn_8013CC50(self->mLayer, &pos, 0x44C, 0, 1, 0, 0, 1, self->unk_0x260);
+        fn_801F0E34(self, 0x50077, 0);
+        self->unk_0x270 = self->unk_0x260;
+        break;
+    }
+    case 13:
+        self->mVelocity.set(lbl_8053C490, lbl_8053C490, lbl_8053C490);
+        self->mPos.z = lbl_8053C490;
+        switch (self->mContent) {
+        case 1:
+            fn_801F0D20(self, 3);
+            fn_801F9484(fn_801F856C(), 'KEY0', self->mLayer, &self->mPos, 0x60000000, -1, -1);
+            break;
+        case 0:
+        default: {
+            s32 type = 0;
+            if (self->unk_0x270 >= lbl_8053C4A4) {
+                type = 2;
+            } else if (self->unk_0x270 >= lbl_8053C4A8) {
+                type = 1;
+            }
+            if (self->unk_0x258 >= 1) {
+                type = 1;
+            }
+            for (s32 i = 0; i < 1; i++) {
+                s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, lbl_80464328[type]);
+                if (id >= 0) {
+                    fn_801F666C(fn_801F856C(), id);
+                }
+            }
+            break;
+        }
+        }
+        fn_801F3668(self);
+        break;
+    }
+    self->mState = state;
+    fn_801D1F14((AnimPlayer*)self->mAnim, lbl_8053C490);
+    return 1;
 }
 #pragma cplusplus reset

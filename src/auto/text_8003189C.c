@@ -426,6 +426,51 @@ extern "C" void fn_80031EB4(void* arg) {
     }
 }
 
+extern "C" bool fn_80031F0C(JASAramStream* self, u32 bufferSize, s32 prepareCount) {
+    if (lbl_8053A379) {
+        return false;
+    }
+    if (self->mCancelled) {
+        return false;
+    }
+    if (fn_80048874((struct DVDFileInfo*)self->mDvdFileInfo, lbl_8053A36C, sizeof(JASAramStreamHeader), 0, 1) < 0) {
+        lbl_8053A379 = true;
+        return false;
+    }
+    JASAramStreamHeader* header = (JASAramStreamHeader*)lbl_8053A36C;
+    self->mFormat = header->mFormat;
+    self->mChannelNum = header->mChannelNum;
+    self->mSampleRate = header->mSampleRate;
+    self->mLoop = header->mLoop != 0;
+    self->mLoopStart = header->mLoopStart;
+    self->mLoopEnd = header->mLoopEnd;
+    self->mChannelVolume = header->mVolume / 127.0f;
+    self->mPendingLoads = 0;
+    self->mBlock = 0;
+    self->unk_0x10C = 0;
+    self->mAramBlocksPerChannel = bufferSize / lbl_8053A370 / header->mChannelNum;
+    self->mBufCount = self->mAramBlocksPerChannel;
+    self->mBufCount--;
+    self->unk_0x108 = self->mBufCount;
+    if (prepareCount < 0 || prepareCount > self->unk_0x108) {
+        prepareCount = self->unk_0x108;
+    }
+    if (self->mCancelled) {
+        return false;
+    }
+    JASAramStreamLoadTask task;
+    task.mStream = self;
+    task.mRemaining = self->unk_0x108 - 1;
+    task.mPrepareCount = prepareCount;
+    if (!fn_80029300(lbl_8053A368, fn_80031D58, &task, sizeof(task))) {
+        lbl_8053A379 = true;
+        return false;
+    }
+    JASCriticalSection cs;
+    self->mPendingLoads++;
+    return true;
+}
+
 extern "C" s32 fn_80032BAC(JASAramStream* self); /* JASAramStream::channelProc */
 /* JASAramStream::channelProcCallback */
 extern "C" s32 fn_800323A0(void* arg) {
@@ -514,7 +559,7 @@ extern "C" s32 fn_80032BAC(JASAramStream* self) {
 
 #pragma use_lmw_stmw on
 extern "C" void fn_80032D54(JASAramStream* self) {
-    u8 format;
+    s32 format;
 
     switch (self->mFormat) {
         case 0:
@@ -535,14 +580,7 @@ extern "C" void fn_80032D54(JASAramStream* self) {
         waveInfo.unk_0x22 = 0;
         waveInfo.unk_0x24 = &lbl_8053B218;
 
-        JASChannel* channel;
-        {
-            JASCriticalSection cs;
-            channel = (JASChannel*)fn_80028A8C(&lbl_804B21CC, sizeof(JASChannel));
-        }
-        if (channel != 0) {
-            channel = fn_8002AAF8(channel, fn_8003241C, self);
-        }
+        JASChannel* channel = JASChannel_new(fn_8003241C, self);
         channel->mPriority = 0x7F7F;
         for (u32 j = 0; j < 6; j++) {
             fn_8002AE68(channel, j, self->mMixConfig[j]);

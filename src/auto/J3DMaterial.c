@@ -113,11 +113,11 @@ static inline void J3DTevStage_setTevColorOp(J3DTevStage* self, u8 op, u8 bias, 
     self->mTevColorOp = (self->mTevColorOp & ~0xC0) | (reg << 6);
 }
 
-static inline void J3DTevStage_setTevColorAB(J3DTevStage* self, u8 a, u8 b) {
+static inline void J3DTevStage_setTevColorAB(J3DTevStage* self, s32 a, s32 b) {
     self->mTevColorAB = (a << 4) | b;
 }
 
-static inline void J3DTevStage_setTevColorCD(J3DTevStage* self, u8 c, u8 d) {
+static inline void J3DTevStage_setTevColorCD(J3DTevStage* self, u32 c, u32 d) {
     self->mTevColorCD = (c << 4) | d;
 }
 
@@ -1396,6 +1396,25 @@ void fn_800BF420(void) {
 void fn_800BF424(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" void fn_800BF428(J3DMaterial* self, u32 diffFlags) {
+    if (lbl_80536C50.mMatPacket->mpInitShapePacket->mpDisplayListObj != NULL) {
+        fn_800BC784(lbl_80536C50.mMatPacket);
+        self->mTevBlock->diff(diffFlags);
+        self->mIndBlock->diff(diffFlags);
+        self->mPEBlock->diff(diffFlags);
+        if (diffFlags & 0x02000000) {
+            fn_800D0860(self->mTexGenBlock->getTexGenNum(), self->mTevBlock->getTevStageNum(),
+                        self->mIndBlock->getIndTexStageNum());
+            J3DGDSetNumTexGens(self->mTexGenBlock->getTexGenNum());
+        }
+        self->mTexGenBlock->diff(diffFlags);
+        self->mColorBlock->diff(diffFlags);
+        fn_800BC7E8(lbl_80536C50.mMatPacket);
+    }
+}
+#pragma cplusplus reset
 
 void fn_800BF624(void) {
 

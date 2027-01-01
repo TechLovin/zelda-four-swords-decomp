@@ -56,9 +56,8 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x20 */ UnkDrawList* unk_0x20;
 } UnkStruct_8053AB10;
 
-extern "C" void fn_802F5040(const Vec3f* pos, const UnkDrawParams* params, Vec3f* drawPos);
-
-extern "C" UnkStruct_8053AB10* lbl_8053AB10;
+extern "C" {
+extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_805414F8; /* 0.0f */
 extern const f32 lbl_805414FC;
 extern const f32 lbl_80541500;
@@ -71,6 +70,7 @@ void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);    /* GXSetZMode 
 void fn_8013B1E8(UnkStruct_8053AB10* self);
 void fn_8013B3CC(UnkStruct_8053AB10* self, Mtx mtx);
 void fn_8013B3F0(UnkStruct_8053AB10* self);
+}
 
 static inline void Mtx_copy(const Mtx src, Mtx dst) {
     __vec2x32float__ a = *(const __vec2x32float__*)&src[0][0];

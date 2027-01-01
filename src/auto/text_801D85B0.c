@@ -38,13 +38,12 @@ void fn_801D9C58(UnkClass_801DA504* self, u32 state);
 /* One of the points 1, 2, 5, 6, 9, 10 */
 static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     s32 points[12];
-    s32 count = 0;
-    s32 i;
+    int count = 0;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        points[count] = i * 4 + 1;
-        points[count + 1] = i * 4 + 2;
-        count += 2;
+        points[count++] = i * 4 + 1;
+        points[count++] = i * 4 + 2;
     }
     if (count > 0) {
         self->unk_0x334 = points[fn_801CD664(count)];

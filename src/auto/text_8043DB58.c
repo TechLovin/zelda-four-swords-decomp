@@ -209,6 +209,69 @@ extern "C" void fn_8043DB58(UnkClass_8053AED0* self) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8043DC98(UnkClass_8053AED0* self) {
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        fn_8041F720(self->unk_0x290);
+        if (self->unk_0x2B0 != NULL) {
+            fn_8044A024(self->unk_0x2B0);
+        }
+        if (self->unk_0x29C != NULL) {
+            fn_80445CDC(self->unk_0x29C);
+        }
+        if (self->unk_0x2A8 != NULL) {
+            fn_804482EC(self->unk_0x2A8);
+        }
+        if (self->unk_0x2B4 != NULL) {
+            fn_8044AF90(self->unk_0x2B4);
+        }
+        if (self->unk_0x2AC != NULL) {
+            fn_80449070(self->unk_0x2AC);
+        }
+        if (self->unk_0x2A4 != NULL) {
+            fn_80447958(self->unk_0x2A4);
+        }
+        if (self->unk_0x2A0 != NULL) {
+            fn_80446D68(self->unk_0x2A0);
+        }
+        if (self->unk_0x2B8 != NULL) {
+            fn_8044C14C(self->unk_0x2B8);
+        }
+    } else {
+        fn_80425F6C(self->unk_0x294);
+    }
+    if (self->unk_0x2BC != NULL) {
+        fn_804556A4(self->unk_0x2BC);
+    }
+    lbl_8053AED0->unk_0xDC &= ~1;
+    lbl_8053AED0->unk_0xDC &= ~2;
+    lbl_8053AED0->unk_0xDC &= ~4;
+    lbl_8053AED0->unk_0xDC &= ~8;
+    lbl_8053AED0->unk_0xDC &= ~1;
+    lbl_8053AED0->unk_0xDC &= ~2;
+    lbl_8053AED0->unk_0xDC &= ~4;
+    lbl_8053AED0->unk_0xDC &= ~8;
+    fn_8013B490(lbl_8053AB10);
+    fn_8043BB84(self);
+    fn_8043ACE4(self);
+    fn_8043A638(self);
+    if (self->unk_0x10 != NULL && self->unk_0x254 != 0) {
+        self->unk_0x10->draw(self->unk_0x1C0, self->unk_0x1C4, self->unk_0x1C8, self->unk_0x1CC, false, false, false);
+        self->unk_0x254 = 0;
+    }
+    if (self->unk_0x298 != NULL) {
+        fn_804435E4(lbl_8053AEF0);
+    }
+    if (self->unk_0x257 != 0) {
+        fn_8013B490(lbl_8053AB10);
+        self->mScreen->search(0x4E646174613035ULL /* 'Ndata05' */)
+            ->move(self->unk_0x110 + lbl_8050DB0C.unk_0x2A2, self->unk_0x114 + lbl_8050DB0C.unk_0x2A4);
+        fn_8009D340(self->mScreen, 0.0f, 0.0f, lbl_8053AB10->unk_0x10);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 u8 fn_8043DF24(f32 centerX, f32 centerY, f32 x, f32 y, f32 margin) {

@@ -118,9 +118,131 @@ static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->y = y;
 }
 
+static inline void Vec2f_copy(Vec2f* dst, const Vec2f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+}
+
+/* As at the start of fn_801CE5D4 */
+static inline void UnkActor_restoreZ(UnkActor* self) {
+    self->mPos.z = self->unk_0x018.z;
+    self->mVelocityZ = self->unk_0x23C;
+}
+
 static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;
     v->z = z;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801D4ED4(UnkActor* self) {
+    bool isMoving = false;
+
+    if (self->unk_0x5D1 != 0) {
+        self->unk_0x5D1--;
+        if (self->unk_0x5D1 == 0) {
+            Vec2f direction;
+
+            fn_80217CD8(&self->unk_0x448);
+            Vec2f_set(&direction, getSin(self->unk_0x5D2), getCos(self->unk_0x5D2));
+            self->mVelocity.x = lbl_8053F104 * direction.x;
+            self->mVelocity.y = lbl_8053F104 * direction.y;
+        }
+    }
+
+    switch (self->mState) {
+        case 6:
+            if (self->unk_0x230 & 1) {
+                self->mPos.z = self->unk_0x018.z;
+                self->mVelocityZ = self->unk_0x23C;
+                isMoving = true;
+            }
+            break;
+        case 7:
+            self->mPos.z = lbl_8053F108;
+            break;
+        case 0:
+        case 11:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+            break;
+        default: {
+            Vec2f oldTarget;
+            Vec3f pos;
+            bool isTurning;
+
+            Vec2f_set(&oldTarget, self->mTarget.x, self->mTarget.y);
+            switch (self->mDirection) {
+                case 0:
+                    self->mTarget.x += lbl_8053F10C;
+                    break;
+                case 1:
+                    self->mTarget.x -= lbl_8053F10C;
+                    break;
+                case 2:
+                    self->mTarget.y += lbl_8053F10C;
+                    break;
+                case 3:
+                    self->mTarget.y -= lbl_8053F10C;
+                    break;
+            }
+
+            Vec3f_set(&pos, self->mTarget.x, self->mTarget.y, lbl_8053F0C8);
+            isTurning = false;
+            if (self->unkVirtual_0x4C(self->mLayer, &pos)) {
+                self->mTarget.x = oldTarget.x;
+                self->mTarget.y = oldTarget.y;
+                isTurning = true;
+            } else {
+                self->unk_0x5B4++;
+                if (self->unk_0x5B4 >= 60) {
+                    isTurning = true;
+                }
+            }
+            if (isTurning) {
+                self->mDirection = fn_801CD580(self->mDirection);
+                self->unk_0x5B4 = 0;
+            }
+            if (!(self->unk_0x230 & 7)) {
+                isMoving = true;
+            }
+            break;
+        }
+    }
+
+    if (isMoving) {
+        fn_801CE32C(self);
+    }
+
+    switch (self->mState) {
+        case 1: {
+            f32 z = self->mPos.z;
+
+            if (z < lbl_8053F0EC) {
+                self->mPos.z = lbl_8053F0EC;
+            }
+            break;
+        }
+        default:
+            if (!fn_801CD2F8(self->mLayer)) {
+                f32 z = self->mPos.z;
+
+                if (z > lbl_8053F108) {
+                    z = lbl_8053F108;
+                } else if (z < lbl_8053F110) {
+                    z = lbl_8053F110;
+                }
+                self->mPos.z = z;
+            }
+            break;
+    }
+
+    fn_801E4A18(&self->unk_0x52C);
+    fn_801E4A18(&self->unk_0x540);
+    fn_801E4A18(&self->unk_0x554);
 }
 #pragma cplusplus reset

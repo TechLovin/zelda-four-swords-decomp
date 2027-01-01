@@ -148,8 +148,7 @@ void fn_80122148(UnkActor* self) {
 
     self->unk_0x331 = 0;
     Vec3f_copy(&pos, fn_8023E724(getPlayerIndex(self)));
-    player = getPlayerIndex(self);
-    carrier = findCarrier(self, player);
+    carrier = findCarrier(self, getPlayerIndex(self));
     if (carrier >= 0 && carrier != getPlayerIndex(self)) {
         pos.z = fn_8023E724(carrier)->z;
     }

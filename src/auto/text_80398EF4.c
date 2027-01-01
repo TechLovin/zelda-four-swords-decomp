@@ -49,7 +49,7 @@ struct UnkStruct_80398EF4 {
     void addCharacter(int chr, f32 ratio) {
         JUTFontWidth width;
         mFont->getWidthEntry(chr, &width);
-        mLineWidth[mLine] += ratio * (mScaleX * width.field_0x1);
+        mLineWidth[mLine] += ratio * (mScaleX * (s32)width.field_0x1);
         mLineSpacing[mLine] += lbl_805431E8;
         mLineCharCount[mLine]++;
     }
@@ -63,4 +63,28 @@ struct UnkStruct_80398EF4 {
         mLineCharCount[mLine]++;
     }
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80398EF4(UnkStruct_80398EF4* self, s32 first, s32 second) {
+    f32 ratio = self->mFontSizeX / self->mFont->getCellWidth();
+
+    if (first > 99) {
+        first = 99;
+    }
+    s32 tens = first / 10;
+    s32 ones = first % 10;
+    if (tens > 0) {
+        self->addCharacter(tens + '0', ratio);
+    }
+    self->addCharacter(ones + '0', ratio);
+    self->addCharacter('\'', ratio);
+
+    if (second > 99) {
+        second = 99;
+    }
+    self->addCharacter(second / 10 + '0', ratio);
+    self->addCharacter(second % 10 + '0', ratio);
+    self->addDoubleCharacter('\'', ratio);
+}
 #pragma cplusplus reset

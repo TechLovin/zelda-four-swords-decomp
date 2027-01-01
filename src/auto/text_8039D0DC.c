@@ -85,15 +85,34 @@ static inline void UnkActor_setIconPos(UnkActor* actor, s32 index, f32 x, s32 y)
     actor->unk_0x130[index] = y;
 }
 
-void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
+static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
+    f32 boxWidth;
+    f32 lineWidth;
+
+    if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
+        boxWidth = self->unk_0x2D8->unk_0x0E8;
+        lineWidth = self->unk_0x038.unk_0x04C[line];
+    } else {
+        boxWidth = self->unk_0x2D8->unk_0x0F0;
+        lineWidth = self->unk_0x038.unk_0x04C[line] + getLineSpacing(&self->unk_0x038, line);
+    }
+    return getCenterOffset(boxWidth, lineWidth);
+}
+
+static inline void setIconPos(UnkStruct_8039D0DC* self, s32 offset) {
+    UnkActor_setIconPos(
+        self->unk_0x2D8, self->unk_0x2D4, offset + self->unk_0x038.unk_0x19C[self->unk_0x2D4],
+        self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1);
+}
+
+extern "C" void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
     s32 offset = 0;
     s32 line = self->unk_0x2CC;
-    u8 index;
 
     if (!isLineFlagSet(&self->unk_0x038, line) &&
         (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
-        f32 lineWidth;
         f32 boxWidth;
+        f32 lineWidth;
 
         if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
             boxWidth = self->unk_0x2D8->unk_0x0E8;
@@ -102,12 +121,11 @@ void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
             boxWidth = self->unk_0x2D8->unk_0x0F0;
             lineWidth = self->unk_0x038.unk_0x04C[line] + getLineSpacing(&self->unk_0x038, line);
         }
-        offset = getCenterOffset(boxWidth, lineWidth);
+        offset = 0.5f + 0.5f * (boxWidth - lineWidth);
     }
-    index = self->unk_0x2D4;
-    UnkActor_setIconPos(
-        self->unk_0x2D8, index, offset + self->unk_0x038.unk_0x19C[index],
-        self->unk_0x038.unk_0x1EE[index] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1);
+    s32 first = self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+    s32 y = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - first - 1;
+    UnkActor_setIconPos(self->unk_0x2D8, self->unk_0x2D4, offset + self->unk_0x038.unk_0x19C[self->unk_0x2D4], y);
     self->unk_0x2D8->unk_0x3B2[self->unk_0x2D4] = arg1;
     self->unk_0x2D4++;
 }

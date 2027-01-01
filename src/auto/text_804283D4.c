@@ -393,6 +393,7 @@ extern THPHuffmanTab* lbl_8053AE2C; // Vachuff
 extern THPHuffmanTab* lbl_8053AE30; // Uachuff
 extern THPHuffmanTab* lbl_8053AE34; // Yachuff
 extern const u8 lbl_8048F270[80];   // __THPJpegNaturalOrder
+extern const f64 lbl_8048F2C0[8];   // __THPAANScaleFactor
 
 extern u8* lbl_8053AE44;  // Gbase
 extern u32 lbl_8053AE60;  // Gwid

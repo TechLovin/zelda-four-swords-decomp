@@ -6647,6 +6647,58 @@ void fn_80051D40(void) {
 void fn_80051E04(char* str, ...) {
 }
 
+#pragma dont_inline on
+void fn_80051FF4(DSPTaskInfo* task) {
+    volatile u32 mail;
+
+    while (fn_80051CC4() == 0) {
+    }
+    mail = fn_80051CD4();
+
+    fn_80051CEC(0x80F3A001);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC((u32)task->iram_mmem_addr);
+    while (fn_80051CB4() != 0) {
+    }
+
+    fn_80051CEC(0x80F3C002);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(task->iram_addr & 0xFFFF);
+    while (fn_80051CB4() != 0) {
+    }
+
+    fn_80051CEC(0x80F3A002);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(task->iram_length);
+    while (fn_80051CB4() != 0) {
+    }
+
+    fn_80051CEC(0x80F3B002);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(0);
+    while (fn_80051CB4() != 0) {
+    }
+
+    fn_80051CEC(0x80F3D001);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(task->dsp_init_vector);
+    while (fn_80051CB4() != 0) {
+    }
+
+    fn_80051E04("DSP is booting task: 0x%08X\n", task);
+    fn_80051E04("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", task->iram_mmem_addr);
+    fn_80051E04("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task->iram_addr);
+    fn_80051E04("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task->iram_length);
+    fn_80051E04("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task->dram_length);
+    fn_80051E04("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->dsp_init_vector);
+}
+#pragma dont_inline reset
+
 void fn_80052180(DSPTaskInfo* task) {
     DSPTaskInfo* t;
 
@@ -8517,6 +8569,62 @@ GXTlutRegion* fn_80058908(u32 idx) {
     return region;
 }
 
+extern void (*fn_8005A194(void (*callback)(void)))(void);
+extern void (*fn_8005BFC8(void (*callback)(u16 token)))(u16 token);
+extern void (*fn_8005C094(void (*callback)(void)))(void);
+extern void fn_8005BA68(void);
+extern u32 lbl_8053A6B0;
+extern s64 lbl_8053A6B8;
+extern u32 lbl_8053A6C0;
+BOOL fn_8005892C(BOOL final) {
+    u32 peCountNew;
+    s64 timeNew;
+
+    if (!final) {
+        if (!lbl_8053A6C0) {
+            lbl_8053A6B0 = __GXReadMEMCounterU32(0x28, 0x27);
+            lbl_8053A6B8 = OSGetTime();
+            lbl_8053A6C0 = 1;
+            return FALSE;
+        }
+
+        timeNew = OSGetTime();
+        peCountNew = __GXReadMEMCounterU32(0x28, 0x27);
+
+        if (timeNew - lbl_8053A6B8 < 10) {
+            return FALSE;
+        }
+
+        if (peCountNew != lbl_8053A6B0) {
+            lbl_8053A6B0 = peCountNew;
+            lbl_8053A6B8 = timeNew;
+            return FALSE;
+        }
+    } else {
+        fn_8005A194(NULL);
+        fn_8005BFC8(NULL);
+        fn_8005C094(NULL);
+
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        GXWGFifo.u32 = 0;
+        fn_8003F648();
+
+        GX_SET_CP_REG(1, 0);
+        GX_SET_CP_REG(2, 3);
+
+        __GXData->abtWaitPECopy = 1;
+        fn_8005BA68();
+    }
+
+    return TRUE;
+}
+
 #pragma dont_inline on
 void fn_80059B8C(s16 interrupt, OSContext* context) {
     OSContext exceptionContext;
@@ -9439,6 +9547,62 @@ void fn_8005CE08(void* dest, u8 clear) {
     __GXData->bpSent = 0;
 }
 
+void fn_8005CF70(void* dest, u8 clear) {
+    u32 reg;
+    u32 tempPeCtrl;
+    u8 changePeCtrl;
+
+    if (clear) {
+        reg = __GXData->zmode;
+        SET_REG_FIELD(reg, 1, 0, 1);
+        SET_REG_FIELD(reg, 3, 1, 7);
+        GX_WRITE_BP_REG(reg);
+
+        reg = __GXData->cmode0;
+        SET_REG_FIELD(reg, 1, 0, 0);
+        SET_REG_FIELD(reg, 1, 1, 0);
+        GX_WRITE_BP_REG(reg);
+    }
+
+    changePeCtrl = FALSE;
+    tempPeCtrl = __GXData->bpMask;
+    if (__GXData->cpTexZ && GET_REG_FIELD(tempPeCtrl, 3, 0) != 3) {
+        changePeCtrl = TRUE;
+        SET_REG_FIELD(tempPeCtrl, 3, 0, 3);
+    }
+    if ((clear || GET_REG_FIELD(tempPeCtrl, 3, 0) == 3) && GET_REG_FIELD(tempPeCtrl, 1, 6) == 1) {
+        changePeCtrl = TRUE;
+        SET_REG_FIELD(tempPeCtrl, 1, 6, 0);
+    }
+    if (changePeCtrl) {
+        GX_WRITE_BP_REG(tempPeCtrl);
+    }
+
+    GX_WRITE_BP_REG(__GXData->cpTexSrc);
+    GX_WRITE_BP_REG(__GXData->cpTexSize);
+    GX_WRITE_BP_REG(__GXData->cpTexStride);
+
+    reg = 0;
+    reg = __rlwimi(reg, (u32)dest, 27, 11, 31);
+    SET_REG_FIELD(reg, 8, 24, 0x4B);
+    GX_WRITE_BP_REG(reg);
+
+    SET_REG_FIELD(__GXData->cpTex, 1, 11, clear);
+    SET_REG_FIELD(__GXData->cpTex, 1, 14, 0);
+    SET_REG_FIELD(__GXData->cpTex, 8, 24, 0x52);
+    GX_WRITE_BP_REG(__GXData->cpTex);
+
+    if (clear) {
+        GX_WRITE_BP_REG(__GXData->zmode);
+        GX_WRITE_BP_REG(__GXData->cmode0);
+    }
+
+    if (changePeCtrl) {
+        GX_WRITE_BP_REG(__GXData->bpMask);
+    }
+    __GXData->bpSent = 0;
+}
+
 void fn_8005D0FC(void) {
     u32 reg;
 
@@ -9939,6 +10103,64 @@ void fn_8005DF34(u32 tmap, u32 tcoord) {
     GX_WRITE_BP_REG(__GXData->suTs1[tcoord]);
     __GXData->bpSent = 0;
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void fn_8005DFD4(void) {
+    u32 i;
+    u32 nStages;
+    u32 map;
+    u32 coord;
+    u32 nIndStages;
+    u32* ptref;
+
+    if (__GXData->tcsManEnab != 0xFF) {
+        nStages = GET_REG_FIELD(__GXData->genMode, 4, 10) + 1;
+        nIndStages = GET_REG_FIELD(__GXData->genMode, 3, 16);
+
+        for (i = 0; i < nIndStages; i++) {
+            switch (i) {
+            case 0:
+                map = GET_REG_FIELD(__GXData->indTexOrder, 3, 0);
+                coord = GET_REG_FIELD(__GXData->indTexOrder, 3, 3);
+                break;
+            case 1:
+                map = GET_REG_FIELD(__GXData->indTexOrder, 3, 6);
+                coord = GET_REG_FIELD(__GXData->indTexOrder, 3, 9);
+                break;
+            case 2:
+                map = GET_REG_FIELD(__GXData->indTexOrder, 3, 12);
+                coord = GET_REG_FIELD(__GXData->indTexOrder, 3, 15);
+                break;
+            case 3:
+                map = GET_REG_FIELD(__GXData->indTexOrder, 3, 18);
+                coord = GET_REG_FIELD(__GXData->indTexOrder, 3, 21);
+                break;
+            }
+
+            if (!(__GXData->tcsManEnab & (1 << coord))) {
+                fn_8005DF34(map, coord);
+            }
+        }
+
+        for (i = 0; i < nStages; i++) {
+            ptref = &__GXData->tref[i / 2];
+            map = __GXData->texmapId[i] & ~0x100;
+
+            if (i & 1) {
+                coord = GET_REG_FIELD(*ptref, 3, 15);
+            } else {
+                coord = GET_REG_FIELD(*ptref, 3, 3);
+            }
+
+            if (map != 0xFF && !(__GXData->tcsManEnab & (1 << coord)) && (__GXData->tevTcEnab & (1 << i))) {
+                fn_8005DF34(map, coord);
+            }
+        }
+    }
+}
+#pragma pop
 
 void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT, u8 addPrev,
                  u8 utcLod, s32 alphaSel) {
@@ -11814,6 +12036,41 @@ static inline s32 TRKTargetDoStep(void) {
 
     gTRKState.stopped = FALSE;
     return 0;
+}
+
+static inline BOOL TRKTargetStepDone(void) {
+    BOOL result = TRUE;
+
+    if (lbl_80497A0C.active && (u16)gTRKCPUState.exceptionID == PPC_EXCEPTION_TRACE) {
+        switch (lbl_80497A0C.type) {
+        case DSSTEP_IntoCount:
+            if (lbl_80497A0C.count > 0) {
+                result = FALSE;
+            }
+            break;
+        case DSSTEP_IntoRange:
+            if (gTRKCPUState.pc >= lbl_80497A0C.rangeStart && gTRKCPUState.pc <= lbl_80497A0C.rangeEnd) {
+                result = FALSE;
+            }
+            break;
+        }
+    }
+
+    return result;
+}
+
+static inline BOOL TRKTargetCheckStep(void) {
+    if (lbl_80497A0C.active) {
+        gTRKCPUState.msr &= ~MSR_SE;
+
+        if (TRKTargetStepDone()) {
+            lbl_80497A0C.active = FALSE;
+        } else {
+            TRKTargetDoStep();
+        }
+    }
+
+    return lbl_80497A0C.active;
 }
 
 void fn_800635E8(void* dst, int val, u32 n) {

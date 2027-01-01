@@ -71,6 +71,19 @@ static inline UnkActor_80208520* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+/* adds the position of an actor, if it exists */
+static inline void addPosition(s32 id, f32* x, f32* y, s32* count) {
+    if (id >= 0) {
+        UnkActor_80208520* actor = getActor(id);
+
+        if (actor != NULL) {
+            *x += actor->mPos.x;
+            *y += actor->mPos.y;
+            (*count)++;
+        }
+    }
+}
+
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
     f32 y;

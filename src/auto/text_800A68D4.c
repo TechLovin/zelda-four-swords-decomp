@@ -6032,57 +6032,6 @@ extern void* lbl_8049A364[]; /* J2DAnmTransformFull's vtable (inferred) */
 
 #pragma cplusplus reset
 
-#ifndef J2D_DECLS_AT_TOP
-#define GX_LOAD_INDX_A 0x20
-#define GX_LOAD_INDX_B 0x28
-
-static inline void J3DFifoLoadIndx(u8 cmd, u16 index, u16 addr) {
-    GXWGFifo.u8 = cmd;
-    GXWGFifo.u16 = index;
-    GXWGFifo.u16 = addr;
-}
-
-typedef struct J3DTexCoordScaleInfo {
-    /* 0x0 */ u16 mScaleS;
-    /* 0x2 */ u16 mScaleT;
-    /* 0x4 */ u16 mWrapS;
-    /* 0x6 */ u16 mWrapT;
-} J3DTexCoordScaleInfo; // size 0x8
-
-typedef struct J3DSys {
-    /* 0x000 */ Mtx mViewMtx;
-    /* 0x030 */ u8 unk_0x30[0x4];
-    /* 0x034 */ u32 mFlags;
-    /* 0x038 */ struct J3DModel* mModel;
-    /* 0x03C */ struct J3DMatPacket* mMatPacket;
-    /* 0x040 */ struct J3DShapePacket* mShapePacket;
-    /* 0x044 */ struct J3DShape* mShape;
-    /* 0x048 */ struct J3DDrawBuffer* mDrawBuffer[2];
-    /* 0x050 */ u32 mDrawMode;
-    /* 0x054 */ u32 mMaterialMode;
-    /* 0x058 */ struct J3DTexture* mTexture;
-    /* 0x05C */ u8 unk_0x5C[0xA8];
-    /* 0x104 */ Mtx* mModelDrawMtx;
-    /* 0x108 */ f32 (*mModelNrmMtx)[3][3];
-    /* 0x10C */ void* mVtxPos;
-    /* 0x110 */ void* mVtxNrm;
-    /* 0x114 */ void* mVtxCol;
-    /* 0x118 */ f32* mNBTScale;
-} J3DSys;
-
-extern J3DTexCoordScaleInfo lbl_80536E3C[8]; /* J3DSys::sTexCoordScaleTable */
-
-void fn_80046898(Mtx mtx); /* PSMTXIdentity */
-void fn_800C19AC(void);    /* makeTexCoordTable */
-void fn_800C1B0C(void);    /* makeAlphaCmpTable */
-void fn_800C1C3C(void);    /* makeZModeTable */
-void fn_800C1D74(void);    /* makeTevSwapTable */
-
-typedef struct GXTexObj {
-    u32 dummy[8];
-} GXTexObj; // size 0x20
-#endif
-
 void fn_8005B93C(u8 numTexGens);              /* GXSetNumTexGens */
 void fn_8005C46C(GXCullMode mode);            /* GXSetCullMode */
 void fn_8005C4B0(u8 enable);                  /* GXSetCoPlanar */

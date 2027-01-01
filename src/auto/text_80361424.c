@@ -70,11 +70,6 @@ extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern const char lbl_804742F4[];  /* "enemy_gc_sob.bin" */
 extern const u16 lbl_805429F8[4];  /* angle by direction */
-extern const f32 lbl_80542A00;     /* 0.0f */
-extern const f32 lbl_80542A40;     /* 1.0f */
-extern const f32 lbl_80542A4C;     /* 580.0f */
-extern const f32 lbl_80542A50;     /* 740.0f */
-extern const f32 lbl_80542A54;     /* 952.0f */
 
 void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const char* sobName, s32 index, s32 arg6);
 void fn_801F06F0(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);

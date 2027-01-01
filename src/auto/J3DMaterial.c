@@ -100,6 +100,48 @@ extern const J3DColorChanInfo lbl_8053BBD8;   /* j3dDefaultColorChanInfo */
 
 void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info); /* J3DTevStage::setTevStageInfo */
 
+static inline void J3DTevStage_setTevColorOp(J3DTevStage* self, u8 op, u8 bias, u8 scale, u8 clamp, u8 reg) {
+    self->mTevColorOp = (self->mTevColorOp & ~0x04) | (op << 2);
+    if (op <= 1) {
+        self->mTevColorOp = (self->mTevColorOp & ~0x30) | (scale << 4);
+        self->mTevColorOp = (self->mTevColorOp & ~0x03) | bias;
+    } else {
+        self->mTevColorOp = (self->mTevColorOp & ~0x30) | ((op >> 1 & 3) << 4);
+        self->mTevColorOp = (self->mTevColorOp & ~0x03) | 3;
+    }
+    self->mTevColorOp = (self->mTevColorOp & ~0x08) | (clamp << 3);
+    self->mTevColorOp = (self->mTevColorOp & ~0xC0) | (reg << 6);
+}
+
+static inline void J3DTevStage_setTevColorAB(J3DTevStage* self, u8 a, u8 b) {
+    self->mTevColorAB = (a << 4) | b;
+}
+
+static inline void J3DTevStage_setTevColorCD(J3DTevStage* self, u8 c, u8 d) {
+    self->mTevColorCD = (c << 4) | d;
+}
+
+static inline void J3DTevStage_setAlphaABCD(J3DTevStage* self, u8 a, u8 b, u8 c, u8 d) {
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0xE0) | (a << 5);
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x1C) | (b << 2);
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x03) | (c >> 1);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x80) | (c << 7);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x70) | (d << 4);
+}
+
+static inline void J3DTevStage_setTevAlphaOp(J3DTevStage* self, u8 op, u8 bias, u8 scale, u8 clamp, u8 reg) {
+    self->mTevAlphaOp = (self->mTevAlphaOp & ~0x04) | (op << 2);
+    if (op <= 1) {
+        self->mTevAlphaOp = (self->mTevAlphaOp & ~0x03) | bias;
+        self->mTevAlphaOp = (self->mTevAlphaOp & ~0x30) | (scale << 4);
+    } else {
+        self->mTevAlphaOp = (self->mTevAlphaOp & ~0x30) | ((op >> 1 & 3) << 4);
+        self->mTevAlphaOp = (self->mTevAlphaOp & ~0x03) | 3;
+    }
+    self->mTevAlphaOp = (self->mTevAlphaOp & ~0x08) | (clamp << 3);
+    self->mTevAlphaOp = (self->mTevAlphaOp & ~0xC0) | (reg << 6);
+}
+
 /* J3DTevStage::setTevSwapModeInfo */
 static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTevSwapModeInfo* info) {
     self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x0C) | (info->mTexSel << 2);

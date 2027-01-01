@@ -58,7 +58,7 @@ void fn_800FE8C0(UnkAnim* self) {
         self->mFlags &= ~0x20;
     }
 
-    durations = NULL;
+    durations = 0;
     switch (self->mAnim) {
     case 0:
         self->mFrame = lbl_80463AA0[self->mDirection];

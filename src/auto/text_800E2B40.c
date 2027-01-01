@@ -2329,51 +2329,6 @@ void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode *
 void fn_8005F5A0(s32 pixFmt, s32 zFmt);                          /* GXSetPixelFmt */
 void fn_8005F674(u8 dither);                                     /* GXSetDither */
 
-#ifndef JFWDISPLAY_COPY_HELPERS
-static inline u16 getXfbHeight(const JUTVideo* video) {
-    return video->mRenderMode->xfbHeight;
-}
-
-static inline u8 isAntiAliasing(const JUTVideo* video) {
-    return video->mRenderMode->aa;
-}
-
-static inline u8 (*getSamplePattern(const JUTVideo* video))[2] {
-    return video->mRenderMode->sample_pattern;
-}
-
-static inline u8* getVFilter(const JUTVideo* video) {
-    return video->mRenderMode->vfilter;
-}
-
-static inline s32 JUTXfb_getBufferNum(const JUTXfb* self) {
-    return self->mBufferNum;
-}
-
-static inline void* JUTXfb_getXfb(const JUTXfb* self, s32 index) {
-    return self->mBuffer[index];
-}
-
-static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
-    u16 height = getEfbHeight(lbl_8053A980);
-    u16 width = getFbWidth(lbl_8053A980);
-    f32 yScale = fn_8005C870(height, getXfbHeight(lbl_8053A980));
-    u16 lines = fn_8005C7E0(height, yScale);
-
-    fn_8005CB74(self->mClearColor, self->mZClear);
-    fn_8005C508(0, 0, width, height);
-    fn_8005C600(width, lines);
-    fn_8005CAA8(yScale);
-    fn_8004CF18();
-    fn_8005CBEC(isAntiAliasing(lbl_8053A980), getSamplePattern(lbl_8053A980), 1, getVFilter(lbl_8053A980));
-    fn_8005C788(self->mClamp);
-    fn_8005CDF4(self->mGamma);
-    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
-    if (self->mEnableAlpha) {
-        fn_8005F50C(1);
-    }
-}
-#endif
 
 static inline void JFWDisplay_preGX(JFWDisplay* self) {
     fn_8005DEC4();

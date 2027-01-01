@@ -93,6 +93,25 @@ static inline void Rect_Expand(Rect* rect, f32 size) {
     Rect_Set(rect, rect->left - size, rect->top - size, rect->right + size, rect->bottom + size);
 }
 
+static inline void Rect_CopyMoved(Rect* dst, const Rect* src, f32 x, f32 y) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
+    dst->left += x;
+    dst->top += y;
+    dst->right += x;
+    dst->bottom += y;
+}
+
+static inline s32 toLayer(u32 index) {
+    return index == 0 ? index : index + 7;
+}
+
+static inline bool isPlayerOnLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
+}
+
 static inline s32 getParamsLayer(const UnkActor* self) {
     s32 layer = (self->mParams >> 24) & 7;
 
@@ -106,8 +125,12 @@ extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
         fn_80226FC8(self, i);
         Rect_Copy(rect, &self->mRect);
         Rect_Move(rect, self->mPos.x, self->mPos.y);
-        if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i) && getParamsLayer(self) != fn_8023DE58(i)) {
-            continue;
+        if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
+            s32 layer = getParamsLayer(self);
+
+            if (fn_8023DE58(i) != layer) {
+                continue;
+            }
         }
         if (fn_8023B0F4(i, rect, self->mLayer, lbl_8053FF70, 0)) {
             if (self->unk_0x234[i] == 1) {
@@ -124,8 +147,8 @@ extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
                     continue;
                 }
             }
-            if (fn_802317F0(i, getParamsLayer(self), &self->mPos, &self->unk_0x238, self->mParams & 0x7F) &&
-                self->unk_0x254 == 1) {
+            s32 type = self->mParams & 0x7F;
+            if (fn_802317F0(i, getParamsLayer(self), &self->mPos, &self->unk_0x238, type) && self->unk_0x254 == 1) {
                 fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
                             i, self->mLayer, 0xC);
                 fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70, lbl_8053FF74),

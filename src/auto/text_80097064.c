@@ -1090,9 +1090,9 @@ public:
     void setFrameMaterialIndex(u32 frame, u16 index) { mFrameMaterialIndex[frame] = index; }
     void setFrameMaterial(u32 frame, J2DMaterial* material) { mFrameMaterial[frame] = material; }
     void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
-    u16& frameMaterialIndex(u32 frame) { return mFrameMaterialIndex[frame]; }
-    J2DMaterial*& frameMaterial(u32 frame) { return mFrameMaterial[frame]; }
-    u16& vtxColorIndex(unsigned int corner) { return mVtxColorIndex[corner]; }
+    u16& frameMaterialIndex(s32 frame) { return mFrameMaterialIndex[frame]; }
+    J2DMaterial*& frameMaterial(s32 frame) { return mFrameMaterial[frame]; }
+    u16& vtxColorIndex(int corner) { return mVtxColorIndex[corner]; }
 
     /* The preset a TEV stage is set to */
     enum stage_enum {

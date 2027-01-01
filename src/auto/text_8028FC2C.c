@@ -68,6 +68,67 @@ struct UnkScene {
     int getRoomInRow(int x) const { return *(fn_802D6A9C()->unk_0x60 + x + unk_0x18 * 10); }
 };
 
+static inline int getCurrentStage() {
+    return fn_802D6A9C()->unk_0x4;
+}
+
+static inline int getCurrentArea() {
+    return fn_802D6A9C()->unk_0x8;
+}
+
 static inline int getCurrentRoom() {
     return fn_802D6A9C()->getRoomInRow(fn_802D6A9C()->unk_0x14);
+}
+
+extern "C" s32 fn_8028FC2C(UnkPlayer* player);
+s32 fn_8028FC2C(UnkPlayer* player) {
+    if (player->unk_0xD28 < 8) {
+        return fn_80290070(player, 0, player->mPos, player->unk_0xCB0, 0x27);
+    }
+
+    int stage = fn_802D6A9C()->unk_0x4;
+    int area = fn_802D6A9C()->unk_0x8;
+    int room = getCurrentRoom();
+    int house = player->mLayer - 7;
+
+    if (stage == 0 && area == 0) {
+        return fn_80290070(player, 0, player->mPos, Vec3f(lbl_805405AC, lbl_805405B0, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 0 && room == 3) {
+        return fn_80290070(player, 0, player->mPos, Vec3f(lbl_805405B8, lbl_805405BC, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 0 && room == 5 && house == 5) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405C0, lbl_805405C4, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 0 && room == 5 && house == 6) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405C8, lbl_805405CC, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 0 && room == 5 && house == 7) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405D0, lbl_805405D4, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 0 && room == 6) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405D8, lbl_805405DC, lbl_805405B4), 0x27);
+    }
+    if (stage == 1 && area == 3) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405E0, lbl_805405E4, lbl_805405B4), 0x27);
+    }
+    if (stage == 2 && area == 0) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405E8, lbl_805405E4, lbl_805405B4), 0x27);
+    }
+    if (stage == 3 && area == 0) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405EC, lbl_805405CC, lbl_805405B4), 0x27);
+    }
+    if (stage == 5 && area == 0) {
+        return fn_80290070(player, 0, player->mPos, player->unk_0xCB0, 0x27);
+    }
+    if (stage == 6 && area == 0 && room == 3) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405F0, lbl_805405F4, lbl_805405B4), 0x27);
+    }
+    if (stage == 6 && area == 0 && room == 4) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405F0, lbl_805405F4, lbl_805405B4), 0x27);
+    }
+    if (stage == 6 && area == 0 && room == 5) {
+        return fn_80290070(player, player->unk_0xD28, player->mPos, Vec3f(lbl_805405F8, lbl_805405FC, lbl_805405B4), 0x27);
+    }
+    return 0;
 }

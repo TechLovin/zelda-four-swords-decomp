@@ -2767,6 +2767,61 @@ extern s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u
 extern s32 fn_800647F0(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessFP
 extern s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessExtended1
 extern s32 fn_80064248(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessExtended2
+extern s32 fn_8006120C(TRKBuffer* buffer, u64* data);                                                   // TRKReadBuffer1_ui64
+extern s32 fn_80061458(TRKBuffer* buffer, u64 data);                                                    // TRKAppendBuffer1_ui64
+
+extern u32 lbl_804B8604[4]; // TRKvalue128_temp
+
+#define SPR_GQR0 912
+#define SPR_HID2 920
+
+// Instructions of the functions built to access special registers
+#define INSTR_NOP 0x60000000
+#define INSTR_BLR 0x4E800020
+#define INSTR_STW(rS, offset, rA) (0x90000000 | (rS) << 21 | (rA) << 16 | (offset))
+#define INSTR_LWZ(rD, offset, rA) (0x80000000 | (rD) << 21 | (rA) << 16 | (offset))
+#define INSTR_MFSPR(rD, spr) (0x7C0002A6 | (rD) << 21 | ((spr) & 0x1F) << 16 | ((spr) & 0x3E0) << 6)
+#define INSTR_MTSPR(spr, rS) (0x7C0003A6 | (rS) << 21 | ((spr) & 0x1F) << 16 | ((spr) & 0x3E0) << 6)
+#define INSTR_PSQ_L(frD, offset, rA) (0xE0000000 | (frD) << 21 | (rA) << 16 | (offset))
+#define INSTR_PSQ_ST(frS, offset, rA) (0xF0000000 | (frS) << 21 | (rA) << 16 | (offset))
+
+typedef void (*TRKAccessFunc)(void* value, void* temp);
+
+static inline s32 TRKPPCAccessSpecialReg(void* value, u32* accessFunc, BOOL read) {
+    fn_800635B0(accessFunc, sizeof(u32) * 10);
+    ((TRKAccessFunc)accessFunc)(value, lbl_804B8604);
+    return DSREPLY_NoError;
+}
+
+static inline s32 TRKPPCAccessSPR(void* value, u32 spr, BOOL read) {
+    u32 accessFunc[10] = {INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP,
+                          INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP};
+
+    if (read) {
+        accessFunc[0] = INSTR_MFSPR(4, spr);
+        accessFunc[1] = INSTR_STW(4, 0, 3);
+    } else {
+        accessFunc[0] = INSTR_LWZ(4, 0, 3);
+        accessFunc[1] = INSTR_MTSPR(spr, 4);
+    }
+    accessFunc[9] = INSTR_BLR;
+
+    return TRKPPCAccessSpecialReg(value, accessFunc, read);
+}
+
+static inline s32 TRKPPCAccessPairedSingleRegister(void* value, u32 psr, BOOL read) {
+    u32 accessFunc[10] = {INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP,
+                          INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP, INSTR_NOP};
+
+    if (read) {
+        accessFunc[0] = INSTR_PSQ_ST(psr, 0, 3);
+    } else {
+        accessFunc[0] = INSTR_PSQ_L(psr, 0, 3);
+    }
+    accessFunc[9] = INSTR_BLR;
+
+    return TRKPPCAccessSpecialReg(value, accessFunc, read);
+}
 
 extern s32 fn_80063B50(void);         // TRKTargetStop
 extern s32 TRKInitializeNub(void);
@@ -9392,6 +9447,84 @@ void fn_8004ECB0(s32 chan, PADStatus* status, u32 data[2]) {
     status->stickY -= 128;
     status->substickX -= 128;
     status->substickY -= 128;
+}
+
+void fn_8004EE24(s32 chan, PADStatus* status, u32 data[2]) {
+    PADStatus* origin;
+
+    status->button = (u16)((data[0] >> 16) & 0x3FFF);
+    status->stickX = (s8)(data[0] >> 8);
+    status->stickY = (s8)(data[0]);
+
+    switch (lbl_80539C84 & 0x700) {
+    case 0x000:
+    case 0x500:
+    case 0x600:
+    case 0x700:
+        status->substickX = (s8)(data[1] >> 24);
+        status->substickY = (s8)(data[1] >> 16);
+        status->triggerLeft = (u8)((data[1] >> 8) & 0xF0);
+        status->triggerRight = (u8)((data[1] >> 4) & 0xF0);
+        status->analogA = (u8)(data[1] & 0xF0);
+        status->analogB = (u8)((data[1] << 4) & 0xF0);
+        break;
+    case 0x100:
+        status->substickX = (s8)((data[1] >> 24) & 0xF0);
+        status->substickY = (s8)((data[1] >> 20) & 0xF0);
+        status->triggerLeft = (u8)(data[1] >> 16);
+        status->triggerRight = (u8)(data[1] >> 8);
+        status->analogA = (u8)(data[1] & 0xF0);
+        status->analogB = (u8)((data[1] << 4) & 0xF0);
+        break;
+    case 0x200:
+        status->substickX = (s8)((data[1] >> 24) & 0xF0);
+        status->substickY = (s8)((data[1] >> 20) & 0xF0);
+        status->triggerLeft = (u8)((data[1] >> 16) & 0xF0);
+        status->triggerRight = (u8)((data[1] >> 12) & 0xF0);
+        status->analogA = (u8)(data[1] >> 8);
+        status->analogB = (u8)(data[1]);
+        break;
+    case 0x300:
+        status->substickX = (s8)(data[1] >> 24);
+        status->substickY = (s8)(data[1] >> 16);
+        status->triggerLeft = (u8)(data[1] >> 8);
+        status->triggerRight = (u8)(data[1]);
+        status->analogA = 0;
+        status->analogB = 0;
+        break;
+    case 0x400:
+        status->substickX = (s8)(data[1] >> 24);
+        status->substickY = (s8)(data[1] >> 16);
+        status->triggerLeft = 0;
+        status->triggerRight = 0;
+        status->analogA = (u8)(data[1] >> 8);
+        status->analogB = (u8)(data[1]);
+        break;
+    }
+
+    status->stickX -= 128;
+    status->stickY -= 128;
+    status->substickX -= 128;
+    status->substickY -= 128;
+
+    if ((lbl_804B5B50.type[chan] & 0xFFFF0000) == SI_GC_CONTROLLER &&
+        ((status->button & PAD_USE_ORIGIN) ^ PAD_USE_ORIGIN)) {
+        lbl_8053A5E4 |= PAD_CHAN0_BIT >> chan;
+        status->stickX = 0;
+        status->stickY = 0;
+        status->substickX = 0;
+        status->substickY = 0;
+        return;
+    }
+    lbl_8053A5E4 &= ~(PAD_CHAN0_BIT >> chan);
+
+    origin = &lbl_804B5B60[chan];
+    status->stickX = ClampS8(status->stickX, origin->stickX);
+    status->stickY = ClampS8(status->stickY, origin->stickY);
+    status->substickX = ClampS8(status->substickX, origin->substickX);
+    status->substickY = ClampS8(status->substickY, origin->substickY);
+    status->triggerLeft = ClampU8(status->triggerLeft, origin->triggerLeft);
+    status->triggerRight = ClampU8(status->triggerRight, origin->triggerRight);
 }
 
 void fn_8004F294(u32 mode) {

@@ -72,13 +72,13 @@ static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053C55C;
-    mtx[0][2] = lbl_8053C55C;
-    mtx[1][0] = lbl_8053C55C;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053C55C;
-    mtx[2][0] = lbl_8053C55C;
-    mtx[2][1] = lbl_8053C55C;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -115,4 +115,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8010F7EC(UnkActor_8010F7EC* self, s32 index) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = self->unk_0x24C;
+    if (self->unk_0x238 == 0x2F) {
+        f32 sin;
+        f32 scale;
+
+        self->mAngle += 600;
+        if (self->mAngle >= 0x10000) {
+            self->mAngle -= 0x10000;
+        }
+        sin = lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
+        scale = lbl_8053C550;
+        Mtx_setTranslation(mtx, lbl_8053C55C, lbl_8053C55C, lbl_8053C560 * sin);
+        Mtx_setScale(mtx, scale, scale, scale);
+        params.mMtx = &mtx;
+    }
+    if (index == 0x21B) {
+        fn_801F02BC(self, lbl_8046464C, index + self->unk_0x304, lbl_8053C550, lbl_8053C550, &params, 0x407, 0, 0);
+    } else {
+        fn_801F02BC(self, lbl_80464660, index + self->unk_0x304, lbl_8053C550, lbl_8053C550, &params, 0x407, 0, 0);
+    }
 }

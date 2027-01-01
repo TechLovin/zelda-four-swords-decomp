@@ -987,6 +987,7 @@ public:
 
     J2DColorBlock* getColorBlock() { return &mColorBlock; }
     J2DTevBlock* getTevBlock() { return mTevBlock; }
+    s32 getMaterialAlphaCalc() const { return mMaterialAlphaCalc; }
 
     /* 0x04 */ u8 unk_0x04[0x0E - 0x04];
     /* 0x0E */ u8 mVisible;

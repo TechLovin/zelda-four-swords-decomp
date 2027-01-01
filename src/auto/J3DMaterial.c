@@ -603,21 +603,6 @@ static inline void J3DIndTevStage_setInfo(J3DIndTevStage* self, const J3DIndTevS
     self->mInfo = (self->mInfo & ~0x180) | (info->mAlphaSel << 7);
 }
 
-static inline J3DIndBlock* J3DIndBlock_ct(J3DIndBlock* self) {
-    self->vtbl = &lbl_8049A598;
-    return self;
-}
-
-static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
-    J3DIndBlock_ct(&self->base);
-    self->base.vtbl = &lbl_8049B8E4;
-    fn_80066FFC(self->mIndTexOrder, fn_800BE828, NULL, sizeof(J3DIndTexOrder), 4);
-    fn_80066FFC(self->mIndTexMtx, fn_800BE7F0, fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
-    fn_80066FFC(self->mIndTexCoordScale, fn_800BE7A8, fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
-    fn_800D3DB4(self);
-    return self;
-}
-
 typedef struct J3DFog {
     /* 0x00 */ u8 mType;
     /* 0x01 */ u8 mAdjEnable;

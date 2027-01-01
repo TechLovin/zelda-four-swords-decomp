@@ -62,6 +62,12 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void loadNrmMtx(s32 slot, u16 index, f32 (*mtx)[4]) const;
 }; /* size = 0x8 */
+
+class J3DShapeMtxMultiConcatView : public J3DShapeMtxConcatView {
+public:
+    /* 0x8 */ u16 mUseMtxNum;
+    /* 0xC */ u16* mUseMtxIndexTable;
+}; /* size = 0x10 */
 #pragma cplusplus reset
 
 /* fn_800E2968 returns its type, 'SMML' */

@@ -258,11 +258,11 @@ struct JASMemChunkPool {
             return true;
         }
         MemoryChunk* chunk = mChunk;
-        mChunk = new (fn_80028C0C(), 0) MemoryChunk(chunk);
+        mChunk = new (fn_8008440C(sizeof(MemoryChunk), fn_80028C0C(), 0)) MemoryChunk(chunk);
         if (mChunk != 0) {
             return true;
         }
-        mChunk = new (lbl_8053A8A8, 0) MemoryChunk(chunk);
+        mChunk = new (fn_8008440C(sizeof(MemoryChunk), lbl_8053A8A8, 0)) MemoryChunk(chunk);
         if (mChunk != 0) {
             return true;
         }

@@ -92,38 +92,27 @@ static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
 }
 
 static inline void Vec2f_NormalizeTo(Vec2f* dst, const Vec2f* src) {
-    f32 x = src->x;
-    f32 y = src->y;
-    f32 length = lengthSquared(x, y);
-
-    if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
-        length = invSqrt(length);
-        x *= length;
-        y *= length;
-    }
-    dst->x = x;
-    dst->y = y;
+    dst->x = src->x;
+    dst->y = src->y;
+    Vec2f_Normalize(dst);
 }
 
 void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg3) {
-    s32 id = getId(other);
     s32 i;
+    s32 id = getId(other);
 
     for (i = 0; i < 16; i++) {
         if (self->unk_0x308[i].unk_0x04 && self->unk_0x308[i].unk_0x00 == id) {
-            if (!arg3) {
-                Vec2f velocity;
+            Vec2f velocity;
 
-                Vec2f_Set(&velocity, direction->x, direction->y);
-                Vec2f_Normalize(&velocity);
-                velocity.x *= lbl_8053F58C;
-                velocity.y *= lbl_8053F58C;
+            if (!arg3) {
+                Vec2f_NormalizeTo(&velocity, direction);
+                Vec2f_Scale(&velocity, lbl_8053F58C);
                 self->unk_0x308[i].mVelocity.x = velocity.x;
                 self->unk_0x308[i].mVelocity.y = velocity.y;
                 self->unk_0x308[i].unk_0x10 = lbl_8053F590;
                 self->unk_0x308[i].unk_0x05 = TRUE;
             } else {
-                Vec2f velocity;
                 s32 player = fn_801D05F8(self, &self->mPos, lbl_8053F594);
 
                 if (player >= 0 && !self->unk_0x2A8[player].unk_0x00) {
@@ -132,12 +121,9 @@ void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg
                     velocity.x = lbl_8052EBC0[(u16)angle >> 5].sin;
                     velocity.y = lbl_8052EBC0[(u16)angle >> 5].cos;
                 } else {
-                    velocity.x = direction->x;
-                    velocity.y = direction->y;
-                    Vec2f_Normalize(&velocity);
+                    Vec2f_NormalizeTo(&velocity, direction);
                 }
-                velocity.x *= lbl_8053F598;
-                velocity.y *= lbl_8053F598;
+                Vec2f_Scale(&velocity, lbl_8053F598);
                 self->unk_0x308[i].mVelocity.x = velocity.x;
                 self->unk_0x308[i].mVelocity.y = velocity.y;
                 self->unk_0x308[i].unk_0x10 = lbl_8053F588;

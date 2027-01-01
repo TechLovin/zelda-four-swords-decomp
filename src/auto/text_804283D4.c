@@ -1980,6 +1980,7 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
         }
     }
 }
+#pragma scheduling reset
 
 void fn_8042C9F8(void) {
     u8 clNum;

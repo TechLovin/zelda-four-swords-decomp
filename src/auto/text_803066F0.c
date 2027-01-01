@@ -66,6 +66,12 @@ static inline u8 isMode0B(UnkStruct_8053AAF8* self) {
     return self->unk_0x4C == 0xB;
 }
 
+static inline u8 isLayerCheckMode(UnkStruct_8053AAF8* self) {
+    u8 mode0B = isMode0B(self);
+
+    return mode0B || self->unk_0x88;
+}
+
 static inline void setX(UnkSprite* sprite, s32 x) {
     sprite->mXHigh = x >> 8;
     sprite->mXLow = x;

@@ -199,6 +199,14 @@ static inline JAIStreamDataMgr* JAIStreamDataMgr_ct(JAIStreamDataMgr* self) {
     return self;
 }
 
+/* JAUStreamPathMgr::JAUStreamPathMgr */
+static inline JAUStreamPathMgr* JAUStreamPathMgr_ct(JAUStreamPathMgr* self) {
+    self = (JAUStreamPathMgr*)JAIStreamDataMgr_ct(self);
+    fn_8003C794(&self->mTable);
+    self->vtbl = lbl_804954C8;
+    return self;
+}
+
 /* JAUStreamFileTable::JAUStreamFileTable */
 static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
     self = (JAUStreamFileTable*)JAIStreamDataMgr_ct(self);

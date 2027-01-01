@@ -117,11 +117,11 @@ void fn_8035D1CC(UnkClass_8035E394* self) {
                 self->mEmitter1 = fn_8013CC50(self->mLayer, &self->mPos, 0x32C, -1, -1, NULL, NULL, 1, lbl_80542954);
                 self->mEmitter2 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, -1, -1, NULL, NULL, 1, lbl_80542954);
                 if (self->mEmitter1 != NULL) {
-                    const u8* color = lbl_80472718.unk_0x54[self->mParams & 7];
-                    JPABaseEmitter_setColor(self->mEmitter1, color[0], color[1], color[2]);
+                    JPABaseEmitter_setColor(self->mEmitter1, lbl_8047276C[self->mParams & 7][0],
+                                            lbl_8047276C[self->mParams & 7][1], lbl_8047276C[self->mParams & 7][2]);
                 }
                 self->mStepValue = 0;
-                self->unk_0x250 = lbl_80472718.unk_0x18[self->mParams & 7];
+                self->unk_0x250 = lbl_80472730[self->mParams & 7];
             } else {
                 updateEmitters(self);
                 if (self->mSubState == 1) {

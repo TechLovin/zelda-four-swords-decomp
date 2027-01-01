@@ -88,19 +88,6 @@ typedef struct UnkList {
 } UnkList;
 
 extern const f32 lbl_8053FAF8; /* 0.0f */
-extern const f32 lbl_8053FB00; /* 16.0f */
-extern const f32 lbl_8053FB04; /* 2.0f */
-extern const f32 lbl_8053FB10; /* 3.0f */
-extern const f32 lbl_8053FB14; /* 1.0f */
-extern const f32 lbl_8053FB24; /* 5.0f */
-extern const f32 lbl_8053FB28; /* 6.0f */
-extern const f32 lbl_8053FB2C; /* 8.0f */
-extern const f32 lbl_8053FB30; /* 0.75f */
-extern const f32 lbl_8053FB34; /* 0.4f */
-extern const f32 lbl_8053FB38; /* 2.2f */
-extern const f32 lbl_8053FB3C; /* 0.7f */
-extern const f32 lbl_8053FB40; /* -1.0f */
-extern const f32 lbl_8053FB44; /* 0.1f */
 
 UnkStruct_801902C0* fn_801902C0(void);
 void fn_801D0ED0(UnkActor_80212288* self);

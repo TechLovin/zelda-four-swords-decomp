@@ -89,3 +89,41 @@ static inline void setFrame(AnimPlayer* anim, f32 frame) {
     anim->frameCtrl.frame = frame;
     updateValue(anim);
 }
+
+void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, u8 keepFrame) {
+    AnimFrame* entry;
+    f32 frame;
+
+    anim->animIndex = index;
+    entry = anim->anims[anim->animIndex];
+    for (anim->duration = 0; entry->value >= 0; entry++) {
+        anim->duration += entry->duration;
+    }
+    if (mode != 2) {
+        anim->duration--;
+    }
+    frame = anim->frameCtrl.frame;
+    fn_800C3608(&anim->frameCtrl, anim->duration);
+    anim->frameCtrl.attribute = mode;
+    if (keepFrame) {
+        f32 maxFrame = anim->duration;
+        if (frame > maxFrame) {
+            frame = maxFrame;
+        } else if (frame < lbl_8053F040) {
+            frame = lbl_8053F040;
+        }
+        if (frame == anim->duration) {
+            if (anim->frameCtrl.attribute == 2) {
+                frame = lbl_8053F040;
+            } else {
+                frame -= lbl_8053F044;
+            }
+        }
+        anim->frameCtrl.frame = frame;
+        updateValue(anim);
+        anim->skipUpdate = 0;
+    } else {
+        updateValue(anim);
+        anim->skipUpdate = 1;
+    }
+}

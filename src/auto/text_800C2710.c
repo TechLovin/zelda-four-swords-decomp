@@ -2401,7 +2401,7 @@ struct J3DModelVirtual {
 
 typedef struct J3DModel {
     J3DModelData* getModelData() { return mModelData; }
-    J3DMatPacket* getMatPacket(int idx) const { return &mMatPacket[idx]; }
+    J3DMatPacket* getMatPacket(u16 idx) const { return &mMatPacket[idx]; }
     J3DShapePacket* getShapePacket(u16 idx) const { return &mShapePacket[idx]; }
     f32 (*getAnmMtx(int jointNo) const)[4] { return mMtxBuffer->getAnmMtx(jointNo); }
     Mtx33* getNrmMtxPtr() const { return mMtxBuffer->getNrmMtxPtr(); }

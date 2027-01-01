@@ -70,9 +70,9 @@ struct Vec3f {
     f32 normalize(const Vec3f& other) {
         f32 lengthSq = other.squared();
 
-        if (lengthSq <= lbl_8053F748 * lbl_80539D44[0]) {
+        if (lengthSq <= 32.0f * lbl_80539D44[0]) {
             zero();
-            return lbl_8053F740;
+            return 0.0f;
         }
         f32 inverse = invSqrt(lengthSq);
         scale(inverse, other);

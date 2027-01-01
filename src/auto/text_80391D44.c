@@ -6,6 +6,7 @@
 #pragma exceptions on
 
 struct TVec3f {
+    TVec3f() {}
     TVec3f(f32 x_, f32 y_, f32 z_) {
         x = x_;
         y = y_;

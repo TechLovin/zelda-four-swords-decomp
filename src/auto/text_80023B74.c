@@ -400,7 +400,8 @@ static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
         return true;
     }
 
-    switch (self->mSeqMgr->mSeqDataMgr->getSeqData(self->mSoundID, &self->mSeqData)) {
+    JAISeqDataMgr* dataMgr = self->mSeqMgr->mSeqDataMgr;
+    switch (dataMgr->getSeqData(self->mSoundID, &self->mSeqData)) {
         case 0:
             self->mState = 2;
             break;
@@ -434,6 +435,7 @@ extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISound
             break;
         case 0:
             if (JAISeq_prepareGetSeqData(self)) {
+                self->mState = 5;
                 JAISeq_playSeqData(self, params, activity);
                 return true;
             }
@@ -444,6 +446,7 @@ extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISound
             }
             return false;
         case 4:
+            self->mState = 5;
             JAISeq_playSeqData(self, params, activity);
             return true;
         case 5:

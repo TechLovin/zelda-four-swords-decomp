@@ -2153,8 +2153,7 @@ extern "C" void fn_800A829C(J2DTevBlock2* self) {
         self->mTevKAlphaSel[i] = 0xFF;
     }
     for (int i = 0; i < 4; i++) {
-        self->mTevSwapModeTable[i].mIndex =
-            J2DCalcTevSwapTable(lbl_8053BB14.mR, lbl_8053BB14.mG, lbl_8053BB14.mB, lbl_8053BB14.mA);
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
     }
     self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
     self->mIndTevStage[1].setIndTevStageInfo(lbl_80463264);

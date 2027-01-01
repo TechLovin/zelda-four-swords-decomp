@@ -123,16 +123,6 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
-static inline void toInvSqrt(f32* x) {
-    f32 guess;
-
-    if (*x <= lbl_8053D8A8) {
-        return;
-    }
-    guess = __frsqrte(*x);
-    *x = lbl_8053D8DC * guess * (lbl_8053D8E0 - *x * (guess * guess));
-}
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -140,16 +130,16 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
-    return x;
+    return lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
 }
 
 void fn_80169DCC(UnkActor* self) {
-    s32 i;
+    Vec2f dir;
     s32 angle;
+    f32 lengthSq;
+    s32 i;
     f32 x;
     f32 y;
-    f32 lengthSq;
 
     self->mDirection = (self->mPlayer >> 4) & 7;
     self->unk_0x25C = (self->mPlayer >> 8) & 1;
@@ -193,7 +183,7 @@ void fn_80169DCC(UnkActor* self) {
     x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, angle);
     lengthSq = x * x + y * y;
     if (!(lengthSq <= lbl_8053D8D8 * lbl_80539D44[0])) {
-        toInvSqrt(&lengthSq);
+        lengthSq = invSqrt(lengthSq);
         x *= lengthSq;
         y *= lengthSq;
     }

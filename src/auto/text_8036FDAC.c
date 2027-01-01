@@ -117,7 +117,7 @@ void fn_8036FDAC(UnkActor_8036FDAC* self);
 }
 
 inline void Vec3f::zero() {
-    x = y = z = lbl_80542DC4;
+    x = y = z = 0.0f;
 }
 
 static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
@@ -129,4 +129,50 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
 
 static inline void* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
+}
+
+void fn_8036FDAC(UnkActor_8036FDAC* self) {
+    s32 i;
+
+    self->unk_0x238 = 0x50;
+    if (!lbl_8053AD63) {
+        lbl_8050C8D0[0] = Vec3f(lbl_80542DC4, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[1] = Vec3f(lbl_80542DC8, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[2] = Vec3f(lbl_80542DCC, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[3] = Vec3f(lbl_80542DC0, lbl_80542DC4, lbl_80542DC4);
+        lbl_8053AD63 = 1;
+    }
+    self->mState = 11;
+    self->unk_0x234 = 1;
+    for (i = 0; i < 4; i++) {
+        self->mPartHome[i] = self->mPos + lbl_8050C8D0[i];
+        self->mPartPos[i] = self->mPartHome[i];
+        self->mPartVelocity[i].zero();
+        self->mParts[i] = getActor(fn_801F9484(fn_801F856C(), 'JIJI', self->mLayer, &self->mPartPos[i],
+                                               lbl_80474F5C[i], -1, -1));
+        self->unk_0x340[i] = 1;
+    }
+    self->mVelocity = self->mPartVelocity[0];
+    self->unk_0x360 = 8;
+    self->unk_0x364 = 0;
+    self->unk_0x324 = self->mPartPos[0];
+    self->unk_0x368 = 0x386;
+    self->unk_0x36C = 0x10;
+    self->unk_0x370 = 0;
+    self->unk_0x394 = 0;
+    self->unk_0x398 = 1;
+    self->unk_0x399 = 0;
+    UnkRect_set(&self->mRect, lbl_80542DD0, lbl_80542DD0, lbl_80542DD4, lbl_80542DD4);
+    self->unk_0x3A0 = -1;
+    self->unk_0x3A4 = 0;
+    self->unk_0x3A8 = 0;
+    self->unk_0x3AC = 0;
+    self->unk_0x244.zero();
+    self->unk_0x250.zero();
+    self->unk_0x25C = lbl_80542DC4;
+    self->unk_0x260 = lbl_80542DC4;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x374[i] = 0;
+        self->unk_0x384[i] = 0;
+    }
 }

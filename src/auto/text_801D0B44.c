@@ -19,7 +19,9 @@ u8 fn_8022F514(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 u8 fn_801D0B44(UnkActor* self, s32 player) {

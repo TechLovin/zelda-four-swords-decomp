@@ -104,8 +104,8 @@ static inline void UnkActor_sortRanking(UnkActor* self) {
 /* number of players with a better score */
 static inline s32 countBetterPlayers(s32 player) {
     s32 score = fn_80236228(player);
-    s32 i;
     s32 better = 0;
+    s32 i;
 
     for (i = 0; i < 4; i++) {
         if (i != player && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && score < fn_80236228(i)) {

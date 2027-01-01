@@ -2005,6 +2005,8 @@ extern "C" J2DPrint* fn_8009AAFC(J2DPrint* self, JUTFont* font, f32 charSpacing,
     return self;
 }
 
+/* J2DTextBox is in another file in the original: drop auto_inline off once this file is split. */
+#pragma auto_inline off
 #pragma cplusplus on
 extern "C" J2DPrint* fn_8009AB8C(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
                                  JUTColor gradColor, JUTColor black, JUTColor white) {
@@ -2732,6 +2734,34 @@ extern "C" void fn_8009F150(J2DPicture* self, f32 x, f32 y) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off
+extern "C" void fn_8009F1B8(J2DTextBox* self, f32 x, f32 y, Mtx* mtx) {
+    J2DPane* pane = (J2DPane*)self;
+    J2DPrint print;
+    Mtx drawMtx;
+
+    fn_8009AB8C(&print, (JUTFont*)self->mFont, self->unk_0x10C[2], self->unk_0x10C[3], *(JUTColor*)&self->mCharColor,
+                *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+    J2DPrint_setFontSize(&print, self->unk_0x10C[4], self->unk_0x10C[5]);
+    fn_800468F8(*mtx, pane->mGlobalMtx, drawMtx);
+    fn_8005FDF4(drawMtx, 0);
+    fn_8005E8B8(0);
+    for (int i = 0; i < 16; i++) {
+        fn_8005E8DC(i);
+    }
+    fn_8005B93C(1);
+    fn_8005B6BC(0, 1, 4, 0x3C, false, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+    fn_8009AF54(&print, x + pane->mBounds.i.x, y + pane->mBounds.i.y);
+    if (self->mStringPtr != 0) {
+        fn_8009B090(&print, self->mStringPtr, 0.0001f + pane->mBounds.getWidth(), pane->mBounds.getHeight(),
+                    (self->mBinding >> 2) & 3, self->mBinding & 3, self->unk_0x10C[0], self->unk_0x10C[1], pane->mColorAlpha);
+    }
+    fn_8009AC20(&print, -1);
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009F360(J2DTextBox* self, f32 width, f32 height) {
     if (self->mConnected && &self->mPaneTree != NULL) {
         J2DPaneTree* parentTree = self->mPaneTree.mParent;
@@ -3297,6 +3327,30 @@ extern "C" bool fn_800A39B4(J2DWindowEx* self, JUTColor white) {
 void fn_800A3D28(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white) {
+    if (self->mFrameMaterial[0] == NULL) {
+        return false;
+    }
+    if (self->mFrameMaterial[0]->getTevBlock() == NULL) {
+        return false;
+    }
+
+    bool isBlackWhite = self->mFrameMaterial[0]->getTevBlock()->getTevStageNum() != 1;
+
+    *black = JUTColor(0);
+    *white = JUTColor(0xFFFFFFFF);
+    if (isBlackWhite) {
+        J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
+
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
+    }
+    return true;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor white) {
@@ -3990,6 +4044,36 @@ void fn_800A5F74(J3DAnmKeyLoader* self, J3DAnmTexPattern* __restrict anm, const 
 
 void fn_800A6018(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
     fn_800A6040(self, (J3DAnmTevRegKey*)self->mAnm, (const J3DAnmTevRegKeyData*)data);
+}
+
+void fn_800A6040(J3DAnmKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data) {
+    anm->mFrameMax = data->mFrameMax;
+    anm->mAttribute = data->mAttribute;
+    anm->mFrame = 0.0f;
+    anm->mCRegUpdateMaterialNum = data->mCRegUpdateMaterialNum;
+    anm->mAnmCRegKeyTable = fn_800A6424(data, data->mCRegTableOffset);
+    anm->mCRegUpdateMaterialID = fn_800A64FC(data, data->mCRegUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mCRegUpdateMaterialName, fn_800A64E4(data, data->mCRegNameTabOffset));
+    anm->mKRegUpdateMaterialNum = data->mKRegUpdateMaterialNum;
+    anm->mAnmKRegKeyTable = fn_800A640C(data, data->mKRegTableOffset);
+    anm->mKRegUpdateMaterialID = fn_800A64FC(data, data->mKRegUpdateMaterialIDOffset);
+    fn_8008E9B8(&anm->mKRegUpdateMaterialName, fn_800A64E4(data, data->mKRegNameTabOffset));
+    anm->mCRegDataCountR = data->mCRegDataCountR;
+    anm->mCRegDataCountG = data->mCRegDataCountG;
+    anm->mCRegDataCountB = data->mCRegDataCountB;
+    anm->mCRegDataCountA = data->mCRegDataCountA;
+    anm->mAnmCRegDataR = fn_800A6514(data, data->mCROffset);
+    anm->mAnmCRegDataG = fn_800A6514(data, data->mCGOffset);
+    anm->mAnmCRegDataB = fn_800A6514(data, data->mCBOffset);
+    anm->mAnmCRegDataA = fn_800A6514(data, data->mCAOffset);
+    anm->mKRegDataCountR = data->mKRegDataCountR;
+    anm->mKRegDataCountG = data->mKRegDataCountG;
+    anm->mKRegDataCountB = data->mKRegDataCountB;
+    anm->mKRegDataCountA = data->mKRegDataCountA;
+    anm->mAnmKRegDataR = fn_800A6514(data, data->mKROffset);
+    anm->mAnmKRegDataG = fn_800A6514(data, data->mKGOffset);
+    anm->mAnmKRegDataB = fn_800A6514(data, data->mKBOffset);
+    anm->mAnmKRegDataA = fn_800A6514(data, data->mKAOffset);
 }
 
 void fn_800A61F4(J3DAnmKeyLoader* self, J3DAnmVisibilityFull* __restrict anm, const J3DAnmVisibilityFullData* __restrict data);

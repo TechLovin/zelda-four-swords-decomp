@@ -458,6 +458,15 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
     return false;
 }
 
+/* new JAISe(self, strategyMgr, priority) */
+static inline JAISe* JAISe_new(JAISeMgr* self, u32 priority) {
+    JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));
+    if (se != 0) {
+        se = fn_80021F24(se, self, self->unk_0x10, priority);
+    }
+    return se;
+}
+
 /* JAISeMgr::newSe_ */
 static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) {
     s32 index = category;
@@ -716,7 +725,7 @@ extern "C" void fn_800235B0(JAISeMgr* self) {
     }
 }
 
-extern "C" s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
+extern "C" bool fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
     if (handle != 0 && handle->mSound != 0) {
         fn_80025784(handle->mSound);
     }
@@ -733,7 +742,7 @@ extern "C" s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle
     JAISe* se = JAISeMgr_newSe(self, category, priority);
     if (se == 0) {
         fn_80028F54(lbl_8045C660, id.mId);
-        return 0;
+        return false;
     }
     fn_80022540(se, id, pos, JAISeMgr_getAudience(self, category));
     if (soundInfo != 0) {
@@ -742,7 +751,7 @@ extern "C" s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle
     if (handle != 0) {
         fn_80025490(&se->mSound, handle);
     }
-    return 1;
+    return true;
 }
 
 #pragma use_lmw_stmw reset

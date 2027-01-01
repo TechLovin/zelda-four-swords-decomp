@@ -82,8 +82,8 @@ typedef struct JPABaseEmitter {
     /* 0xBC */ u8 mGlobalPrmColor[3];
 } JPABaseEmitter;
 
-extern const u8 lbl_804A28C4[6][3]; /* effect colors */
-extern u8 lbl_804A2944[];           /* vtable */
+extern u8 lbl_804A28C4[6][3]; /* effect colors */
+extern u8 lbl_804A2944[];     /* vtable */
 extern s32 lbl_8053A100;
 extern void* lbl_8053AAF8;
 extern u8 lbl_8053AB98;
@@ -223,6 +223,123 @@ UnkStruct_8019C500* fn_8019C7EC(UnkStruct_8019C500* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+void fn_8019C8A4(UnkStruct_8019C500* self) {
+    int i;
+
+    lbl_8053ABA8 = 0;
+    self->unk_0x060[0] = lbl_8053E434;
+    self->unk_0x060[1] = lbl_8053E434;
+    self->unk_0x060[2] = lbl_8053E438;
+    self->unk_0x060[3] = lbl_8053E438;
+    self->unk_0x080[0] = lbl_8053E434;
+    self->unk_0x080[1] = lbl_8053E434;
+    self->unk_0x080[2] = lbl_8053E438;
+    self->unk_0x080[3] = lbl_8053E438;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x244[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x234[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2A4[i].x = self->unk_0x2A4[i].y = self->unk_0x2A4[i].z = lbl_8053E388;
+        self->unk_0x2D4[i].x = self->unk_0x2D4[i].y = self->unk_0x2D4[i].z = lbl_8053E388;
+    }
+    self->unk_0x25C = -1;
+    self->unk_0x264 = -1;
+    self->unk_0x274.x = self->unk_0x274.y = self->unk_0x274.z = lbl_8053E388;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053E388;
+    self->unk_0x094 = (self->unk_0x090 >> 4) & 0xF;
+    self->unk_0x090 &= 3;
+    self->unk_0x26C = lbl_8053E388;
+    self->unk_0x270 = lbl_8053E388;
+    self->unk_0x268 = 0;
+    Vec3f_copy(&self->unk_0x280, &self->mPos);
+    Vec3f_copy(&self->unk_0x28C, &self->mPos);
+    Vec3f_copy(&self->unk_0x298, &self->mPos);
+    for (i = 0; i < 13; i++) {
+        self->unk_0x304[i] = NULL;
+    }
+    lbl_8053AB9C = 0;
+    self->unk_0x0B0 = 0xA040004;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 5;
+
+    switch (self->unk_0x090) {
+        case 0: {
+            s32 id;
+
+            self->unk_0x098 = 2;
+            lbl_8053AB98 = 0;
+            self->unk_0x254 = 0x24;
+            lbl_8053ABA0 = 0;
+            lbl_8053ABA4 = 0;
+            fn_802D7440(fn_802D6A9C(), 0);
+            fn_80458F9C(lbl_8053AF80, 60);
+            self->unk_0x260 = fn_801F9484(fn_801F856C(), 'LIMT', self->unk_0x004, &self->mPos, 0, -1, -1);
+            id = self->unk_0x260;
+            if (id >= 0) {
+                UnkLimit_8019C500* limit = fn_801F666C(fn_801F856C(), id);
+
+                if (limit != NULL) {
+                    limit->unk_0x250 = self->unk_0x198;
+                    limit->unk_0x254 = lbl_8053E3E8;
+                    limit->unk_0x24C = self->unk_0x258;
+                }
+            }
+            if (self->unk_0x304[0] == NULL) {
+                self->unk_0x304[0] =
+                    fn_8013CC50(self->unk_0x004, &self->unk_0x280, 0x1CA, 0, 0, NULL, NULL, 1, lbl_8053E370);
+            }
+            if (self->unk_0x304[1] == NULL) {
+                self->unk_0x304[1] =
+                    fn_8013CC50(self->unk_0x004, &self->unk_0x280, 0x1CB, 0, 0, NULL, NULL, 1, lbl_8053E370);
+            }
+            self->mPos.y += lbl_8053E43C;
+            self->mPos.x = self->unk_0x280.x;
+            self->mState = 0;
+            break;
+        }
+        case 1:
+            self->unk_0x0B0 = 0xA000000;
+            if (self->unk_0x304[0] == NULL) {
+                self->unk_0x304[0] =
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0x533, 1, 5, NULL, NULL, 1, lbl_8053E370);
+            }
+            if (self->unk_0x304[1] == NULL) {
+                self->unk_0x304[1] =
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0x534, 1, 5, NULL, NULL, 1, lbl_8053E370);
+            }
+            if (self->unk_0x304[2] == NULL) {
+                self->unk_0x304[2] =
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0x535, 1, 5, NULL, NULL, 1, lbl_8053E370);
+            }
+            self->mState = 0x46;
+            break;
+        case 2:
+            self->unk_0x270 = lbl_8053E380;
+            if (self->unk_0x304[0] == NULL) {
+                self->unk_0x304[0] =
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0x32C, 0, 4, NULL, NULL, 1, lbl_8053E370);
+                JPABaseEmitter_setGlobalPrmColor(self->unk_0x304[0], lbl_804A28C4[self->unk_0x094][0],
+                                                 lbl_804A28C4[self->unk_0x094][1], lbl_804A28C4[self->unk_0x094][2]);
+            }
+            if (self->unk_0x304[1] == NULL) {
+                self->unk_0x304[1] =
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0x184, 0, 4, NULL, NULL, 1, lbl_8053E370);
+                JPABaseEmitter_setGlobalPrmColor(self->unk_0x304[1], lbl_804A28C4[self->unk_0x094][0],
+                                                 lbl_804A28C4[self->unk_0x094][1], lbl_804A28C4[self->unk_0x094][2]);
+            }
+            self->mState = 0x4A;
+            break;
+        case 3:
+            self->unk_0x26C = self->mPos.z;
+            self->unk_0x234[0] = 9;
+            self->mState = 0x4F;
+            break;
+    }
 }
 
 void fn_8019CD9C(s32 arg0) {

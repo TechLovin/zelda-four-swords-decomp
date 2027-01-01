@@ -176,15 +176,6 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
 
     fn_8037AE00(lbl_8053AD70);
 
-    self->unk_0x2BC = 0;
-    self->unk_0x2C0 = 8;
-    self->unk_0x2C4 = 0;
-
-    self->unk_0x60 = -8.0f;
-    self->unk_0x64 = -8.0f;
-    self->unk_0x68 = 8.0f;
-    self->unk_0x6C = 8.0f;
-
     if (lbl_8053AF80->unk_0x58 != 0x0100001C) {
         fn_80458F9C(lbl_8053AF80, 60);
         self->unk_0x258 = 60;

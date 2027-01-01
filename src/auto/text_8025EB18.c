@@ -6,6 +6,14 @@
 
 #pragma cplusplus on
 struct Vec3f {
+    void addXY(f32 offsetX, f32 offsetY) {
+        f32 newX = x + offsetX;
+        f32 newY = y + offsetY;
+
+        x = newX;
+        y = newY;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
@@ -94,5 +102,47 @@ static inline u8 UnkPlayer_isUnk0xD70Set(const UnkPlayer* player) {
 
 static inline const UnkBox& getLayerBox(s32 layer) {
     return fn_802D6A9C()->getLayerBox(layer);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_8025EB18(UnkPlayer* self) {
+    if (UnkPlayer_isUnk0xD70Set(self) && self->mLayer == 8 && fn_8023DE58(self->unk_0xD70) < 8) {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &self->unk_0x2F4);
+        const UnkBox& to = getLayerBox(fn_8023DE58(self->unk_0xD70));
+        f32 x = to.left;
+        f32 y = to.top;
+        const UnkBox& from = getLayerBox(self->mLayer);
+        pos.x += x - from.left;
+        pos.y += y - from.top;
+
+        u16 type = fn_8022461C(&pos, fn_8023DE58(self->unk_0xD70));
+        if ((fn_802265DC(&pos, fn_8023DE58(self->unk_0xD70), 1) && type != 0xE && type != 0x39 && type != 0xD) ||
+            fn_802684A4(self, &pos, fn_8023DE58(self->unk_0xD70))) {
+            self->unk_0x2F4.x = self->mPos.x;
+            self->unk_0x2F4.y = self->mPos.y;
+            return TRUE;
+        }
+    } else {
+        u16 type = fn_8022461C(&self->unk_0x2F4, self->mLayer);
+        if (UnkPlayer_isUnk0xD70Set(self)) {
+            if ((fn_802265DC(&self->unk_0x2F4, self->mLayer, 1) && type != 0xE && type != 0x39 && type != 0xD) ||
+                fn_802684A4(self, &self->unk_0x2F4, self->mLayer)) {
+                self->unk_0x2F4.x = self->mPos.x;
+                self->unk_0x2F4.y = self->mPos.y;
+                return TRUE;
+            }
+        } else {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), self->unk_0xD68);
+            if (actor != NULL && actor->unkVirtual_0x4C(self->mLayer, &self->unk_0x2F4)) {
+                self->unk_0x2F4.x = self->mPos.x;
+                self->unk_0x2F4.y = self->mPos.y;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
 }
 #pragma cplusplus reset

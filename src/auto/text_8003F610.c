@@ -6213,16 +6213,12 @@ void fn_8004D148(u32* hct, u32* vct) {
     *vct = vcount;
 }
 
-static inline u32 getHalfLine(u32 hct, u32 vct) {
-    return ((vct - 1) << 1) + (hct - 1) / lbl_8053A5B0->hlw;
-}
-
 static inline u32 getCurrentHalfLine(void) {
     u32 hcount;
     u32 vcount;
 
     fn_8004D148(&hcount, &vcount);
-    return getHalfLine(hcount, vcount);
+    return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
 }
 
 u32 fn_8004D184(void) {

@@ -319,7 +319,7 @@ extern "C" UnkStruct_803A56C4* fn_803A59E0(UnkStruct_803A56C4* self) {
     fn_8009C69C(self->mScreen, names->mScreen, 0x1100000, lbl_80529DEC.unk_0x024);
     self->mAnimation = fn_800A4994(fn_800832A0(names->mAnimation, lbl_80529DEC.unk_0x024));
     self->mScreen->setAnimation(self->mAnimation);
-    self->mScreen->search('Pcmark')->mVisible = false;
+    self->mScreen->search('Pcmark')->hide();
     self->mText1Alpha = self->mScreen->search('prsstrt1')->mAlpha;
     self->mText2Alpha = self->mScreen->search('prsstrt2')->mAlpha;
 

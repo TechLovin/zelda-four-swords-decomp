@@ -78,11 +78,11 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 s32 fn_80129200(UnkActor_80129200* self) {
-    s32 params;
-    s32 item;
-    s32 kind;
-    s32 layer;
     Vec3f pos;
+    s32 layer;
+    s32 kind;
+    s32 item;
+    s32 params;
 
     Vec3f_copy(&pos, &self->mPos);
     layer = self->mLayer;

@@ -68,15 +68,13 @@ static inline UnkLimt* getLimt(s32 id) {
 
 static inline void createLimt(UnkActor* self, s32 index) {
     if (self->unk_0x332 != 0 && index < self->count && index >= 0) {
-        s32 id;
         Vec3f pos;
 
         Vec3f_copy(&pos, &self->mPos);
         pos.x -= 8.0f * index + 16.0f;
         self->ids[index] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &pos, 0, -1, -1);
-        id = self->ids[index];
-        if (id >= 0) {
-            UnkLimt* limt = getLimt(id);
+        if (self->ids[index] >= 0) {
+            UnkLimt* limt = getLimt(self->ids[index]);
             if (limt != NULL) {
                 limt->unk_0x11D = FALSE;
             }
@@ -132,19 +130,19 @@ void fn_801217EC(UnkActor* self, bool arg1) {
             }
             if (arg1) {
                 if (self->unk_0x24C < 8) {
-                    UnkLimt_set(limt, clampAmount(self->unk_0x108 + 2 - i * 4), self->mId, -28.0f);
+                    setLimtAmount(self, limt, clampAmount(self->unk_0x108 + 2 - i * 4));
                 } else if (self->unk_0x24C < 12) {
-                    UnkLimt_set(limt, self->unk_0x108, self->mId, -28.0f);
+                    setLimtAmount(self, limt, self->unk_0x108);
                 } else {
                     limt->unk_0x11D = FALSE;
                 }
             } else if (self->unk_0x335 != 0) {
-                UnkLimt_set(limt, clampAmount(self->unk_0x108 - i * 4), self->mId, -28.0f);
+                setLimtAmount(self, limt, clampAmount(self->unk_0x108 - i * 4));
             } else if (self->unk_0x333 != 0) {
                 if (self->unk_0x354 < 45) {
-                    UnkLimt_set(limt, clampAmount(self->unk_0x108 + 2 - i * 4), self->mId, -28.0f);
+                    setLimtAmount(self, limt, clampAmount(self->unk_0x108 + 2 - i * 4));
                 } else {
-                    UnkLimt_set(limt, clampAmount(self->unk_0x108 - i * 4), self->mId, -28.0f);
+                    setLimtAmount(self, limt, clampAmount(self->unk_0x108 - i * 4));
                 }
             }
         }

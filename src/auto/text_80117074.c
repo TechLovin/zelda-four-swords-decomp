@@ -94,10 +94,14 @@ static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
     self->y += y;
 }
 
+static inline void JPABaseEmitter_stop(JPABaseEmitter* self) {
+    self->mStatus |= 1;
+    self->mMaxFrame = 1;
+}
+
 static inline void stopEmitter(JPABaseEmitter** emitter) {
     if (*emitter != NULL) {
-        (*emitter)->mStatus |= 1;
-        (*emitter)->mMaxFrame = 1;
+        JPABaseEmitter_stop(*emitter);
         *emitter = NULL;
     }
 }

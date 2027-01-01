@@ -94,21 +94,21 @@ static inline void UnkBox_Set(UnkBox* box, f32 left, f32 top, f32 right, f32 bot
 }
 
 void fn_80351B84(void) {
-    UnkBox_Set(&lbl_8050ADF8[0], lbl_80542630, lbl_80542630, lbl_80542634, lbl_8054265C);
-    UnkBox_Set(&lbl_8050ADF8[1], lbl_80542630, lbl_80542660, lbl_80542634, lbl_80542634);
-    UnkBox_Set(&lbl_8050ADF8[2], lbl_80542630, lbl_80542630, lbl_8054265C, lbl_80542634);
-    UnkBox_Set(&lbl_8050ADF8[3], lbl_80542660, lbl_80542630, lbl_80542634, lbl_80542660);
+    UnkBox_Set(&lbl_8050ADF8[0], -31.0f, -31.0f, 31.0f, -17.0f);
+    UnkBox_Set(&lbl_8050ADF8[1], -31.0f, 17.0f, 31.0f, 31.0f);
+    UnkBox_Set(&lbl_8050ADF8[2], -31.0f, -31.0f, -17.0f, 31.0f);
+    UnkBox_Set(&lbl_8050ADF8[3], 17.0f, -31.0f, 31.0f, 17.0f);
 
-    UnkBox_Set(&lbl_8050AE38[0][0], lbl_80542664, lbl_80542668, lbl_805425D8, lbl_8054266C);
-    UnkBox_Set(&lbl_8050AE38[0][1], lbl_805425D8, lbl_80542670, lbl_80542674, lbl_80542678);
-    UnkBox_Set(&lbl_8050AE38[1][0], lbl_80542664, lbl_80542670, lbl_805425D8, lbl_8054267C);
-    UnkBox_Set(&lbl_8050AE38[1][1], lbl_805425D8, lbl_80542670, lbl_80542674, lbl_8054266C);
-    UnkBox_Set(&lbl_8050AE38[2][0], lbl_80542670, lbl_80542664, lbl_80542678, lbl_805425D8);
-    UnkBox_Set(&lbl_8050AE38[2][1], lbl_80542668, lbl_805425D8, lbl_8054266C, lbl_80542674);
-    UnkBox_Set(&lbl_8050AE38[3][0], lbl_80542664, lbl_8054261C, lbl_805425D8, lbl_8054266C);
-    UnkBox_Set(&lbl_8050AE38[3][1], lbl_805425D8, lbl_80542670, lbl_80542674, lbl_8054266C);
-    UnkBox_Set(&lbl_8050AE38[4][0], lbl_80542664, lbl_80542670, lbl_805425D8, lbl_8054266C);
-    UnkBox_Set(&lbl_8050AE38[4][1], lbl_805425D8, lbl_80542670, lbl_80542674, lbl_8054267C);
+    UnkBox_Set(&lbl_8050AE38[0][0], -14.0f, -6.0f, 0.0f, 22.0f);
+    UnkBox_Set(&lbl_8050AE38[0][1], 0.0f, -22.0f, 14.0f, 6.0f);
+    UnkBox_Set(&lbl_8050AE38[1][0], -14.0f, -22.0f, 0.0f, -8.0f);
+    UnkBox_Set(&lbl_8050AE38[1][1], 0.0f, -22.0f, 14.0f, 22.0f);
+    UnkBox_Set(&lbl_8050AE38[2][0], -22.0f, -14.0f, 6.0f, 0.0f);
+    UnkBox_Set(&lbl_8050AE38[2][1], -6.0f, 0.0f, 22.0f, 14.0f);
+    UnkBox_Set(&lbl_8050AE38[3][0], -14.0f, 8.0f, 0.0f, 22.0f);
+    UnkBox_Set(&lbl_8050AE38[3][1], 0.0f, -22.0f, 14.0f, 22.0f);
+    UnkBox_Set(&lbl_8050AE38[4][0], -14.0f, -22.0f, 0.0f, 22.0f);
+    UnkBox_Set(&lbl_8050AE38[4][1], 0.0f, -22.0f, 14.0f, -8.0f);
 
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);

@@ -101,7 +101,8 @@ static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
     if (self->mVelocity.x < lbl_8053CF34) {
         direction = 1;
     }
-    self->mFrame = lbl_8049F2B8[self->unk_0x258 + direction * 8];
+    direction *= 8;
+    self->mFrame = lbl_8049F2B8[direction + self->unk_0x258];
 }
 
 /* random number in [0, 1) */

@@ -70,22 +70,51 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
-static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
+static inline s32 getLineOffset(UnkStruct_8039D0DC* self) {
     s32 offset = 0;
 
-    if (!isLineFlagSet(&self->unk_0x038, line) &&
-        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
+    if (!isLineFlagSet(&self->unk_0x038, self->unk_0x2CC) &&
+        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, self->unk_0x2CC))) {
         f32 boxWidth;
         f32 lineWidth;
 
         if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
             boxWidth = self->unk_0x2D8->unk_0x0E8;
-            lineWidth = self->unk_0x038.unk_0x04C[line];
+            lineWidth = self->unk_0x038.unk_0x04C[self->unk_0x2CC];
         } else {
             boxWidth = self->unk_0x2D8->unk_0x0F0;
-            lineWidth = self->unk_0x038.unk_0x04C[line] + (self->unk_0x038.unk_0x0F4[line] - lbl_805431E8);
+            lineWidth = self->unk_0x038.unk_0x04C[self->unk_0x2CC] +
+                        (self->unk_0x038.unk_0x0F4[self->unk_0x2CC] - lbl_805431E8);
         }
         offset = (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
     }
     return offset;
+}
+
+void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
+    s32 offset = 0;
+    f32 x;
+    f32 y;
+
+    if (!isLineFlagSet(&self->unk_0x038, self->unk_0x2CC) &&
+        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, self->unk_0x2CC))) {
+        f32 boxWidth;
+        f32 lineWidth;
+
+        if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
+            boxWidth = self->unk_0x2D8->unk_0x0E8;
+            lineWidth = self->unk_0x038.unk_0x04C[self->unk_0x2CC];
+        } else {
+            boxWidth = self->unk_0x2D8->unk_0x0F0;
+            lineWidth = self->unk_0x038.unk_0x04C[self->unk_0x2CC] +
+                        (self->unk_0x038.unk_0x0F4[self->unk_0x2CC] - lbl_805431E8);
+        }
+        offset = (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
+    }
+    x = offset + self->unk_0x038.unk_0x19C[self->unk_0x2D4];
+    y = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
+    self->unk_0x2D8->unk_0x124[self->unk_0x2D4] = x;
+    self->unk_0x2D8->unk_0x130[self->unk_0x2D4] = y;
+    self->unk_0x2D8->unk_0x3B2[self->unk_0x2D4] = arg1;
+    self->unk_0x2D4++;
 }

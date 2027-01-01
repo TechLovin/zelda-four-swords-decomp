@@ -2405,6 +2405,27 @@ extern "C" bool fn_800ABB40(J2DTevBlock8* self, u32 index, JUTTexture* texture) 
     self->mTexNo[index] = 0xFFFF;
     return true;
 }
+
+extern "C" bool fn_800ABBE8(J2DTevBlock8* self, u32 index) {
+    if (index >= 8) {
+        return false;
+    }
+    if (self->mUndeleteFlag & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    dtor_80084580(self->mPalette[index]);
+    for (u32 i = index; i < 7; i++) {
+        self->mTexture[i] = self->mTexture[i + 1];
+        self->mPalette[i] = self->mPalette[i + 1];
+        self->mTexNo[i] = self->mTexNo[i + 1];
+    }
+    self->mTexture[7] = 0;
+    self->mPalette[7] = 0;
+    self->mTexNo[7] = 0xFFFF;
+    self->shiftDeleteFlag(index, false);
+    return true;
+}
+
 #pragma use_lmw_stmw reset
 
 extern "C" bool fn_800ABDF8(J2DTevBlock8* self, ResFONT* resFont) {

@@ -56,7 +56,10 @@ static inline u8 testPoint(f32 x, f32 y) {
 static inline u8 testRect(UnkPlayer* player, s32 layer, const UnkRect* rect, u8 anyCorner) {
     UnkRect copy;
 
-    UnkRect_set(&copy, rect->left, rect->top, rect->right, rect->bottom);
+    copy.left = rect->left;
+    copy.top = rect->top;
+    copy.right = rect->right;
+    copy.bottom = rect->bottom;
     return fn_8030AF10(player->unk_0xBEC, layer, &copy, anyCorner);
 }
 
@@ -84,10 +87,6 @@ u8 fn_80241BA0(UnkPlayer* player, s32 layer, const UnkRect* rect, u8 anyCorner) 
             return FALSE;
         }
         return testPoint(rect->right, rect->bottom) != FALSE;
-    } else {
-        UnkRect copy;
-
-        UnkRect_set(&copy, rect->left, rect->top, rect->right, rect->bottom);
-        return fn_8030AF10(player->unk_0xBEC, layer, &copy, anyCorner);
     }
+    return testRect(player, layer, rect, anyCorner);
 }

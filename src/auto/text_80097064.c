@@ -925,6 +925,11 @@ static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = z;
 }
 
+/* Drops the fraction of a screen coordinate (name inferred) */
+static inline f32 truncateToS16(f32 value) {
+    return (s16)value;
+}
+
 static inline void GXColor1u32(const u32 color) {
     GXWGFifo.u32 = color;
 }
@@ -2242,20 +2247,18 @@ extern "C" void fn_800992D4(J2DPicture* self, const TBox2& box, const TBox2& tex
         fn_8005ADB4(0, 13, 1, 4, 0);   /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
         fn_8005ADB4(0, 9, 1, 4, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
         fn_8005C24C(0x80, 0, 4);       /* GX_QUADS */
-        f32 x0 = box.i.x;
-        f32 y0 = box.i.y;
-        f32 x1 = box.f.x;
-        f32 y1 = box.f.y;
-        GXPosition3f32((s16)x0, (s16)y0, 0.0f);
+        TBox2 quad(box.i.x, box.i.y, box.f.x, box.f.y);
+        f32 z = 0.0f;
+        GXPosition3f32((s16)quad.i.x, (s16)quad.i.y, z);
         GXColor1u32(color[0]);
         GXTexCoord2f32(s0, t0);
-        GXPosition3f32((s16)x1, (s16)y0, 0.0f);
+        GXPosition3f32((s16)quad.f.x, (s16)quad.i.y, z);
         GXColor1u32(color[1]);
         GXTexCoord2f32(s1, t0);
-        GXPosition3f32((s16)x1, (s16)y1, 0.0f);
+        GXPosition3f32((s16)quad.f.x, (s16)quad.f.y, z);
         GXColor1u32(color[3]);
         GXTexCoord2f32(s1, t1);
-        GXPosition3f32((s16)x0, (s16)y1, 0.0f);
+        GXPosition3f32((s16)quad.i.x, (s16)quad.f.y, z);
         GXColor1u32(color[2]);
         GXTexCoord2f32(s0, t1);
         fn_8005ADB4(0, 9, 1, 3, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_S16 */

@@ -106,6 +106,12 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+/* Center of an 8x8 tile, relative to offset */
+static inline f32 getTileCenter(u32 tile, f32 offset) {
+    f32 pos = tile * 8;
+    return lbl_8053EC3C + (pos + offset);
+}
+
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
@@ -125,4 +131,73 @@ static inline u8 isActiveState(const UnkActor_801BC9DC* self) {
             break;
     }
     return result;
+}
+
+void fn_801BC9DC(UnkActor_801BC9DC* self) {
+    u32 type;
+
+    fn_801D0ED0(self);
+    type = self->unk_0x90 & 0x1F;
+    if (type >= 2) {
+        self->unk_0x230 |= 0x4000;
+    }
+    self->unk_0x2A8 = type & 1;
+    fn_801BCD70(&self->unk_0x2C8, self->unk_0x90);
+    if (self->unk_0x230 & 0x4000) {
+        self->unk_0x2AC = self->mLayer;
+    } else {
+        self->unk_0x2AC = (self->unk_0x90 >> 24) & 7;
+        if (self->unk_0x2AC != 0) {
+            self->unk_0x2AC += 7;
+        }
+    }
+    if (!(self->unk_0x230 & 0x4000)) {
+        f32 offsetX = lbl_8053EC0C;
+        f32 offsetY = offsetX;
+        s32 layer = self->unk_0x2AC;
+        f32 x;
+        f32 y;
+
+        if (layer == 0) {
+            const UnkBox* box = getLayerBox(layer);
+            offsetX = box->left;
+            offsetY = box->top;
+        }
+        y = ((self->unk_0x90 >> 8) & 0x3F) * 8;
+        x = ((self->unk_0x90 >> 16) & 0x3F) * 8;
+        Vec2f_set(&self->unk_0x2B0, lbl_8053EC3C + (x + offsetX), lbl_8053EC3C + (y + offsetY));
+    }
+    self->unk_0x60 = lbl_8053EC08;
+    self->unk_0x64 = lbl_8053EC08;
+    self->unk_0x68 = lbl_8053EC68;
+    self->unk_0x6C = lbl_8053EC68;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = lbl_8053EC08;
+    self->unk_0x84 = lbl_8053EC08;
+    self->unk_0x88 = lbl_8053EC68;
+    self->unk_0x8C = lbl_8053EC68;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x100;
+    self->unk_0x194 = 1;
+    if (self->unk_0x2A8 == 0) {
+        self->unk_0x248 = 0;
+        self->unk_0x250 = fn_801CD664(121) + 60;
+        self->mPos.z = lbl_8053EC00;
+    } else {
+        self->unk_0x248 = 9;
+        self->unk_0x250 = fn_801CD664(181) + 180;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x254 = lbl_8053EC0C;
+    self->unk_0x258 = lbl_8053EC0C;
+    fn_801D2608(&self->mAnim, lbl_804A3E30, 5);
+    fn_801D22DC(&self->mAnim, 0, 0, 0);
+    if (isActiveState(self)) {
+        self->unk_0xB0 = 0x40004;
+    } else {
+        self->unk_0xB0 = 0x41101;
+    }
 }

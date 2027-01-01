@@ -164,7 +164,7 @@ extern "C" void fn_80157FB0(UnkActor* self) {
     clearCounters(&self->unk_0x238);
     clearCounters(&self->unk_0x244);
     clearCounters(&self->unk_0x250);
-    self->mType &= 0xFF;
+    self->mType = (u8)self->mType;
     self->unk_0x108 = lbl_8049FDC8[self->mType][0];
     self->unk_0x274 = 0;
     self->unk_0x278 = 0;

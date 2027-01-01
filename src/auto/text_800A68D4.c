@@ -3897,44 +3897,14 @@ static inline J2DIndBlock* J2DIndBlockNull_construct(J2DIndBlock* self) {
 extern "C" J2DIndBlock* fn_800AF3AC(s32 type, bool noAlign) {
     if (noAlign) {
         if (type != 0) {
-            J2DIndBlockFull* block = (J2DIndBlockFull*)fn_80084370(sizeof(J2DIndBlockFull));
-            if (block != NULL) {
-                block->vtable = lbl_80499BA8;
-                block->vtable = lbl_80499B70;
-                fn_80066FFC(block->mIndTexOrder, (void*)fn_800AF5DC, 0, sizeof(J2DIndTexOrder), 4);
-                fn_80066FFC(block->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
-                fn_80066FFC(block->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8,
-                            sizeof(J2DIndTexCoordScale), 4);
-                ((J2DIndBlock*)block)->unk_0x08();
-            }
-            return (J2DIndBlock*)block;
-        } else {
-            J2DIndBlock* block = (J2DIndBlock*)fn_80084370(sizeof(J2DIndBlock));
-            if (block != NULL) {
-                block = J2DIndBlockNull_construct(block);
-            }
-            return block;
+            return new J2DIndBlockFullObj;
         }
+        return new J2DIndBlockNullObj;
     } else {
         if (type != 0) {
-            J2DIndBlockFull* block = (J2DIndBlockFull*)fn_800843BC(sizeof(J2DIndBlockFull), -4);
-            if (block != NULL) {
-                *(void**)block = lbl_80499BA8;
-                *(void**)block = lbl_80499B70;
-                fn_80066FFC(block->mIndTexOrder, (void*)fn_800AF5DC, NULL, sizeof(J2DIndTexOrder), 4);
-                fn_80066FFC(block->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
-                fn_80066FFC(block->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8,
-                            sizeof(J2DIndTexCoordScale), 4);
-                ((J2DIndBlock*)block)->unk_0x08();
-            }
-            return (J2DIndBlock*)block;
-        } else {
-            J2DIndBlock* block = (J2DIndBlock*)fn_800843BC(sizeof(J2DIndBlock), -4);
-            if (block != NULL) {
-                block = J2DIndBlockNull_construct(block);
-            }
-            return block;
+            return new (-4) J2DIndBlockFullObj;
         }
+        return new (-4) J2DIndBlockNullObj;
     }
 }
 

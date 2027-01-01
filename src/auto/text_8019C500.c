@@ -110,6 +110,12 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
+static inline void UnkLimit_setParams(UnkLimit_8019C500* self, s32 arg1, f32 arg2, s32 arg3) {
+    self->unk_0x250 = arg1;
+    self->unk_0x254 = arg2;
+    self->unk_0x24C = arg3;
+}
+
 static inline void JPABaseEmitter_setGlobalPrmColor(JPABaseEmitter* emitter, u8 r, u8 g, u8 b) {
     emitter->mGlobalPrmColor[0] = r;
     emitter->mGlobalPrmColor[1] = g;

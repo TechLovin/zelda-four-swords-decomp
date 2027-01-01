@@ -2376,10 +2376,19 @@ typedef struct J3DVertexBuffer {
     /* 0x00 */ J3DVertexData* mVtxData;
     /* 0x04 */ void* mVtxPosArray[2];
     /* 0x0C */ void* mVtxNrmArray[2];
-    /* 0x14 */ u8 unk_0x14[0x18];
+    /* 0x14 */ void* mVtxColArray[2];
+    /* 0x1C */ u8 unk_0x1C[0x10];
     /* 0x2C */ void* mCurrentVtxPos;
     /* 0x30 */ void* mCurrentVtxNrm;
-} J3DVertexBuffer; /* the rest isn't known yet */
+    /* 0x34 */ void* mCurrentVtxCol;
+} J3DVertexBuffer; /* size = 0x38 */
+
+/* J3DVertexBuffer::frameInit */
+static inline void J3DVertexBuffer_frameInit(J3DVertexBuffer* self) {
+    self->mCurrentVtxPos = self->mVtxPosArray[0];
+    self->mCurrentVtxNrm = self->mVtxNrmArray[0];
+    self->mCurrentVtxCol = self->mVtxColArray[0];
+}
 
 typedef f32 Mtx33[3][3];
 
@@ -2460,6 +2469,8 @@ struct J3DModelVirtual {
     /* 0x10 */ virtual void calc();
 };
 
+typedef void (*J3DCalcCallBack)(struct J3DModel* model, u32 timing);
+
 typedef struct J3DModel {
     J3DModelData* getModelData() { return mModelData; }
     J3DMatPacket* getMatPacket(u16 idx) const { return &mMatPacket[idx]; }
@@ -2473,14 +2484,13 @@ typedef struct J3DModel {
     /* 0x04 */ J3DModelData* mModelData;
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u32 mDiffFlag;
-    /* 0x10 */ void* mCalcCallBack;
+    /* 0x10 */ J3DCalcCallBack mCalcCallBack;
     /* 0x14 */ u32 mUserArea;
     /* 0x18 */ Vec mBaseScale;
     /* 0x24 */ Mtx mBaseTransformMtx;
     /* 0x54 */ Mtx mInternalView;
     /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
-    /* 0xBC */ u8 unk_0xBC[0x4];
     /* 0xC0 */ J3DMatPacket* mMatPacket;
     /* 0xC4 */ J3DShapePacket* mShapePacket;
     /* 0xC8 */ void* mDeformData;

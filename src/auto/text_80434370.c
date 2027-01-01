@@ -98,3 +98,49 @@ f32 fn_803832BC(char* dst, u32 messageId, s32 number, char* line2, char* line3);
 void fn_80434370(UnkClass_804361A8* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_80434370(UnkClass_804361A8* self) {
+    f32 fontSize = ((J2DTextBox*)self->mScreen->search('Ta01'))->getFontSizeX();
+    f32 scale = fontSize / lbl_8053AD78->mFont->getCellWidth();
+    s16 cursor = self->mCursor;
+
+    if (cursor == 0) {
+        if (self->mOptions[0] == 1) {
+            self->mOptions[0] = 0;
+            self->mTextWidth[0] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta01')), 0xFD, 0, 0, 0);
+        } else {
+            self->mOptions[0] = 1;
+            self->mTextWidth[0] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta01')), 0xFC, 0, 0, 0);
+        }
+        self->unk_0x40 = (self->mScreen->search('Ta01')->getWidth() - self->mTextWidth[0] * scale) / 2.0f;
+    } else if (cursor == 1) {
+        if (self->mMode == 0) {
+            if (self->mOptions[1] == 1) {
+                self->mOptions[1] = 0;
+                self->mTextWidth[1] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta02')), 0xFD, 0, 0, 0);
+            } else {
+                self->mOptions[1] = 1;
+                self->mTextWidth[1] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta02')), 0xFC, 0, 0, 0);
+            }
+        } else {
+            if (self->mOptions[1] == 1) {
+                self->mOptions[1] = 0;
+                self->mTextWidth[1] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta02')), 0xFF, 0, 0, 0);
+            } else {
+                self->mOptions[1] = 1;
+                self->mTextWidth[1] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta02')), 0xFE, 0, 0, 0);
+            }
+        }
+        self->unk_0x40 = (self->mScreen->search('Ta02')->getWidth() - self->mTextWidth[1] * scale) / 2.0f;
+    } else if (cursor == 2 && self->mMode == 1) {
+        if (self->mOptions[2] == 1) {
+            self->mOptions[2] = 0;
+            self->mTextWidth[2] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta03')), 0xFD, 0, 0, 0);
+        } else {
+            self->mOptions[2] = 1;
+            self->mTextWidth[2] = fn_803832BC(fn_8009F0D0(self->mScreen->search('Ta03')), 0xFC, 0, 0, 0);
+        }
+    }
+}
+#pragma cplusplus reset

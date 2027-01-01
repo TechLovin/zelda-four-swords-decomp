@@ -135,14 +135,10 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     f32 cosXcosZ;
     f32 sinXsinY;
     f32 cosXsinZ;
-    f32 sinXsinZ;
-    f32 sinXcosZ;
 
-    sinXsinZ = sinX * sinZ;
-    cosXcosZ = cosX * cosZ;
     sinXsinY = sinX * sinY;
+    cosXcosZ = cosX * cosZ;
     cosXsinZ = cosX * sinZ;
-    sinXcosZ = sinX * cosZ;
 
     mtx[0][0] = scale * (cosY * cosZ);
     mtx[1][0] = scale * (cosY * sinZ);

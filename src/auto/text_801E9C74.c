@@ -206,7 +206,7 @@ static inline void drawAll(UnkStruct_804CA358* self) {
     }
 }
 
-static inline void drawList(const UnkList_801EA75C* list) {
+static inline void drawList(UnkList_801EA75C* list) {
     for (s32 i = 0; i < list->count; i++) {
         if (list->entries[i].actor != NULL) {
             fn_801E801C(list->entries[i].actor);

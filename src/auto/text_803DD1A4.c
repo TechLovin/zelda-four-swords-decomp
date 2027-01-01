@@ -2,30 +2,36 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma cplusplus on
 #pragma exceptions on
 
-typedef struct J2DPane J2DPane;
-
-/* Slot and member names follow JSystem (inferred) */
-typedef struct J2DPaneVtbl {
-    /* 0x00 */ u8 unk_0x00[0x24];
-    /* 0x24 */ void (*setAlpha)(J2DPane* self, u8 alpha);
-    /* 0x28 */ u8 unk_0x28[0x3C - 0x28];
-    /* 0x3C */ J2DPane* (*search)(J2DPane* self, u64 tag);
-} J2DPaneVtbl;
-
-struct J2DPane {
-    /* 0x00 */ J2DPaneVtbl* vtbl;
+/* Class, slot and member names follow JSystem (inferred) */
+class J2DPane {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void setAlpha(u8 alpha);
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual J2DPane* search(u64 tag);
 };
 
 /* A layout pane and its movement (see fn_80402E08). */
-typedef struct UnkPane {
+struct UnkPane {
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ f32 unk_0x08;
-} UnkPane;
+};
 
 /* Same class as UnkSelectScreen in text_803DD3E0.c */
-typedef struct UnkSelectScreen {
+struct UnkSelectScreen {
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mScreen;
     /* 0x08 */ u8 unk_0x08[0x50 - 0x8];
@@ -39,8 +45,9 @@ typedef struct UnkSelectScreen {
     /* 0x8C */ s32 mColorFrame;
     /* 0x90 */ u8 unk_0x90[0xA2 - 0x90];
     /* 0xA2 */ u8 mCursorAlpha;
-} UnkSelectScreen;
+};
 
+extern "C" {
 extern const f32 lbl_805435E8; /* 1.0f */
 extern const f32 lbl_805435F8;
 extern const f32 lbl_805435FC;
@@ -48,25 +55,13 @@ extern const f32 lbl_80543600;
 extern const f32 lbl_80543604;
 
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
-
-static inline void setPaneAlpha(J2DPane* screen, u64 tag, u8 alpha) {
-    J2DPane* pane = screen->vtbl->search(screen, tag);
-
-    pane->vtbl->setAlpha(pane, alpha);
 }
 
-static inline void setCursorAlpha(UnkSelectScreen* self, f32 ratio) {
-    J2DPane* pane;
-
-    pane = self->mScreen->vtbl->search(self->mScreen, 'Paccur01');
-    pane->vtbl->setAlpha(pane, self->mCursorAlpha * ratio);
-    pane = self->mScreen->vtbl->search(self->mScreen, 'Paccur02');
-    pane->vtbl->setAlpha(pane, self->mCursorAlpha * ratio);
+static inline void setPaneAlpha(UnkSelectScreen* self, u64 tag, f32 ratio) {
+    self->mScreen->search(tag)->setAlpha(self->mCursorAlpha * ratio);
 }
 
-#pragma cplusplus off
-#pragma exceptions on
-void fn_803DD1A4(UnkSelectScreen* self) {
+extern "C" void fn_803DD1A4(UnkSelectScreen* self) {
     f32 ratio;
     f32 offset;
     s32 frame;
@@ -95,7 +90,8 @@ void fn_803DD1A4(UnkSelectScreen* self) {
         fn_80402E08(self->unk_0x58, self->unk_0x54->unk_0x08 - self->unk_0x50->unk_0x08, offset);
     }
 
-    setCursorAlpha(self, ratio);
+    setPaneAlpha(self, 'Paccur01', ratio);
+    setPaneAlpha(self, 'Paccur02', ratio);
 }
 #pragma exceptions reset
 #pragma cplusplus reset

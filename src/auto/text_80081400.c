@@ -956,12 +956,15 @@ extern "C" bool fn_80082ADC(JKRExpHeap* self) {
                 break;
             }
             if (block->mMagic != 'HM') {
-                fn_80088FA8(lbl_8045E4F8, block);
+                fn_80088FA8(lbl_8045E4F8, prevBlock);
                 break;
             }
-            fn_80088FA8(lbl_8045E534, (block->mFlags & 0x80) ? lbl_8053B714 : lbl_8053B71C, block + 1, block->mSize,
-                        block->mGroupId, block->mFlags & 0x7F, block->mPrev, block->mNext);
-            usedBytes += block->mSize + (block->mFlags & 0x7F) + sizeof(CMemBlock);
+            int alignment = block->mFlags & 0x7F;
+            void* content = block + 1;
+            const char* type = (block->mFlags & 0x80) ? lbl_8053B714 : lbl_8053B71C;
+            fn_80088FA8(lbl_8045E534, type, content, block->mSize, block->mGroupId, alignment, block->mPrev,
+                        block->mNext);
+            usedBytes += sizeof(CMemBlock) + block->mSize + (block->mFlags & 0x7F);
             usedCount++;
             prevBlock = block;
         }

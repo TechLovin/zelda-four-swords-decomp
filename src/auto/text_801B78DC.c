@@ -29,6 +29,9 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0xB4 */ u32 mRandomSeed;
 } UnkStruct_8053AAF8;
 
+#pragma cplusplus on
+
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern f32 lbl_80539D40[];     /* __float_max */
 extern const f32 lbl_8053EAF0; /* 1.0f */
@@ -40,13 +43,15 @@ extern const f32 lbl_8053EB0C; /* 14400.0f */
 extern const f32 lbl_8053EB10; /* 1.5f */
 extern const f32 lbl_8053EB14; /* 0.35f */
 
+void fn_801B78DC(UnkActor* self, u8 isBlocked);
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 s32 fn_801CF6B8(UnkActor* self);
 s32 fn_801CF720(UnkActor* self, s32 direction);
-u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance);
-u8 fn_801D0B44(UnkActor* self, s32 player);                    /* can the player be targeted */
+bool fn_801CFD68(UnkActor* self, s32 direction, f32 distance);
+bool fn_801D0B44(UnkActor* self, s32 player);                  /* can the player be targeted */
 f32 fn_801D0DA0(UnkActor* self, s32 player, const Vec3f* pos); /* squared distance to the player */
 Vec3f* fn_8023E724(s32 player);                                /* the player's position */
+}
 
 static inline f32 fabsf(f32 x) {
     return __fabsf(x);
@@ -92,17 +97,19 @@ static inline void setState(UnkActor* self, s32 state) {
 void fn_801B78DC(UnkActor* self, u8 isBlocked) {
     switch (self->mState) {
         case 0:
-        case 1:
-            if (self->unk_0x24C >= 30) {
-                u8 found = FALSE;
-                s32 direction = 0;
-                f32 minDistance = lbl_80539D40[0];
-                s32 i;
+        case 1: {
+            s32 i;
+            s32 direction;
+            u8 found = FALSE;
 
+            if (self->unk_0x24C >= 30) {
+                f32 minDistance = lbl_80539D40[0];
+
+                direction = 0;
                 for (i = 0; i < 4; i++) {
                     if (fn_801D0B44(self, i)) {
-                        f32 dx = __fabsf(self->mPos.x - fn_8023E724(i)->x);
-                        f32 dy = __fabsf(self->mPos.y - fn_8023E724(i)->y);
+                        f32 dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
+                        f32 dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
 
                         if (dx <= lbl_8053EB04) {
                             f32 distance = fn_801D0DA0(self, i, &self->mPos);
@@ -143,13 +150,14 @@ void fn_801B78DC(UnkActor* self, u8 isBlocked) {
                         }
                     }
                 }
+            }
 
-                if (found) {
-                    setState(self, 2);
-                    self->mDirection = direction;
-                }
+            if (found) {
+                setState(self, 2);
+                self->mDirection = direction;
             }
             break;
+        }
     }
 
     switch (self->mState) {

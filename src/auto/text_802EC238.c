@@ -63,4 +63,91 @@ void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void*
 void fn_801F35AC(UnkSpawner* self);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 }
+
+static inline void spawnAppearEffect(s32 layer, const Vec3f* pos) {
+    if (layer >= 8) {
+        fn_801F9484(fn_801F856C(), 'KMRI', layer, pos, 3, -1, -1);
+    } else {
+        fn_8013CC50(layer, pos, 0x35C, 1, 1, NULL, NULL, 1, lbl_805413F0);
+    }
+}
+
+static inline void spawnActor(UnkSpawner* self, s32 params) {
+    fn_801F9484(fn_801F856C(), self->mSpawnName, self->mLayer, &self->mPos, params, -1, -1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802EC238(UnkSpawner* self) {
+    switch (self->mState) {
+        case 0:
+            if (self->isActive()) {
+                self->mState = 1;
+                self->mTimer = 1;
+            }
+            break;
+        case 1:
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                s32 count = 0;
+
+                if (self->mMode == 1) {
+                    s32 id = -1;
+
+                    while (TRUE) {
+                        s32 nextId = fn_801F78F4(fn_801F856C(), self->mSpawnName, id);
+
+                        id = nextId;
+                        if (nextId < 0) {
+                            break;
+                        }
+                        count++;
+                        if (count >= 30) {
+                            self->mSpawnsLeft = self->mSpawnCount;
+                            self->mState = 4;
+                            return;
+                        }
+                    }
+                }
+
+                s32 layer = self->mLayer;
+                if (layer >= 8) {
+                    fn_801F9484(fn_801F856C(), 'KMRI', layer, &self->mPos, 3, -1, -1);
+                } else {
+                    fn_8013CC50(layer, &self->mPos, 0x35C, 1, 1, NULL, NULL, 1, lbl_805413F0);
+                }
+            }
+            self->mState = 2;
+            self->mTimer = 2;
+            break;
+        case 2:
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                s32 params = lbl_8046F450[self->mParamsIndex];
+
+                fn_801F9484(fn_801F856C(), self->mSpawnName, self->mLayer, &self->mPos, params, -1, -1);
+                if (lbl_8053AF80->unk_0x58 != 0x01000021 && lbl_8053AAF8->unk_0x7F == 1 && self->unk_0x244 == 0) {
+                    fn_80458FF0(lbl_8053AF80, 0x01000021, 1, 0);
+                }
+                self->mTimer = self->mInterval;
+                self->mSpawnsLeft--;
+                if (self->mSpawnsLeft == 0) {
+                    if (self->mMode == 0) {
+                        fn_801F35AC(self);
+                    } else if (self->mMode == 1) {
+                        self->mSpawnsLeft = self->mSpawnCount;
+                        self->mState = 4;
+                    }
+                } else {
+                    self->mState = 1;
+                }
+            }
+            break;
+        case 4:
+            if (!self->isActive()) {
+                self->mState = 0;
+            }
+            break;
+    }
+}
 #pragma cplusplus reset

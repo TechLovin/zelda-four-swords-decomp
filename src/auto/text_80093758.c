@@ -301,6 +301,26 @@ struct J2DScrnBlockHeader {
     /* 0x04 */ s32 mSize;
 }; // size 0x8
 
+/* A pane block in a screen resource, read by J2DPane::makePaneExStream */
+struct J2DScrnBlockPaneParameter {
+    /* 0x00 */ J2DScrnBlockHeader mHeader;
+    /* 0x08 */ u16 unk_0x08;
+    /* 0x0A */ u16 unk_0x0A;
+    /* 0x0C */ u8 mVisible;
+    /* 0x0D */ u8 mBasePosition;
+    /* 0x10 */ u64 mInfoTag;
+    /* 0x18 */ u64 mUserInfoTag;
+    /* 0x20 */ f32 mWidth;
+    /* 0x24 */ f32 mHeight;
+    /* 0x28 */ f32 mScaleX;
+    /* 0x2C */ f32 mScaleY;
+    /* 0x30 */ f32 mRotateX;
+    /* 0x34 */ f32 mRotateY;
+    /* 0x38 */ f32 mRotateZ;
+    /* 0x3C */ f32 mTranslateX;
+    /* 0x40 */ f32 mTranslateY;
+}; // size 0x48
+
 extern "C" {
 s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length);          /* JSURandomInputStream::read */
 s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length);          /* JSURandomInputStream::peek */

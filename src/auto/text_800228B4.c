@@ -426,10 +426,6 @@ static inline bool JAISound_isStopping(const JAISound* sound) {
            (!sound->mFadingOut || (sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < 0.01f));
 }
 
-static inline s32 JAISeCategoryMgr_getMaxSe(const JAISeCategoryMgr* self) {
-    return self->unk_0x68 == 0 ? 0 : self->unk_0x68 + self->unk_0x64;
-}
-
 /* JAISeCategoryMgr::isAcceptable: is there room for a sound of this priority? */
 static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u32 priority) {
     s32 maxSe = self->unk_0x68 == 0 ? 0 : self->unk_0x68 + self->unk_0x64;

@@ -709,10 +709,10 @@ typedef struct J3DZMode {
 #define J3DGDWriteBPCmd(regval)                \
     {                                          \
         GDWrite_u8(0x61);                      \
-        GDWrite_u8((u8)((regval) >> 24));      \
-        GDWrite_u8((u8)((regval) >> 16));      \
-        GDWrite_u8((u8)((regval) >> 8));       \
-        GDWrite_u8((u8)(regval));              \
+        GDWrite_u8(((regval) >> 24) & 0xFF);   \
+        GDWrite_u8(((regval) >> 16) & 0xFF);   \
+        GDWrite_u8(((regval) >> 8) & 0xFF);    \
+        GDWrite_u8((regval) & 0xFF);           \
     }
 
 #define BP_BLEND_MODE(enable, logic, dither, dstFactor, srcFactor, subtract, logicOp)                              \
@@ -9605,6 +9605,12 @@ void fn_800DA8F8(void) {
     GDWriteBPCmd(0x40000007); /* Z mode: enabled, less or equal, no update */
     GDWriteBPCmd(0xFE000040);
     GDWriteBPCmd(0x43000040); /* Z compare before texturing */
+}
+
+void fn_800DB068(J3DPEBlockFogOff* self) {
+    GDOverflowCheck(0xF);
+    loadBlend(&self->mBlend, self->mDither);
+    loadZMode(&self->mZMode);
 }
 
 void fn_800DB844(J3DPEBlockFull* self) {

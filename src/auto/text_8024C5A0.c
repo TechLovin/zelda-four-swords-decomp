@@ -113,7 +113,10 @@ public:
         if (unk_0xD4C == 1) {
             return false;
         }
-        return unk_0xD44 == id;
+        if (unk_0xD44 != id) {
+            return false;
+        }
+        return true;
     }
 
     /* 0x0000 */ u8 unk_0x0[0x4];

@@ -150,8 +150,8 @@ void fn_801E1E08(UnkActor_801E1E08* self) {
     const UnkBox* box;
 
     if (self->mActorId >= 0) {
-        if (!(self->mFlags & 0x80000)) {
-            setFlags(&self->mFlags, 0x40000);
+        if (!(getFlags(self) & 0x80000)) {
+            self->mFlags |= 0x40000;
         }
         releaseActor(self);
     }

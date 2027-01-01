@@ -75,11 +75,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541D90;
 }
 
-/* random number in (-1, 1] */
-static inline f32 UnkStruct_8053AAF8_getRandomSigned(UnkStruct_8053AAF8* self) {
-    return lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(self);
-}
-
 /* random number in (center - 1, center + 1] */
 static inline f32 UnkStruct_8053AAF8_getRandomAround(UnkStruct_8053AAF8* self, f32 center) {
     return center + (lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(self));

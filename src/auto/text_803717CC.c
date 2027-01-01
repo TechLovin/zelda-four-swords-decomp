@@ -118,6 +118,11 @@ static inline bool isInBox(const Vec3f& pos, UnkBox box) {
     return box.contains(pos);
 }
 
+static inline f32 getCameraHeight() {
+    UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
+    return box.getHeight();
+}
+
 static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0, f32 x1, f32 y1) {
     if (camera->unk_0x840 == 0) {
         camera->unk_0x840 = 1;
@@ -128,5 +133,47 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
         camera->unk_0x854 = lbl_80542E38;
         camera->unk_0x1D4 = lbl_80542E3C;
         camera->unk_0x1D8 = lbl_80542E3C;
+    }
+}
+
+extern "C" void fn_803717CC(UnkActor* self) {
+    fn_803721F4(self);
+
+    if (isInBox(self->mPlayerPos[self->unk_0x39C],
+                UnkBox(lbl_80542E1C, lbl_80542E28, lbl_80542E2C, lbl_80542E30))) {
+        for (s32 i = 0; i < 4; i++) {
+            if (fn_8023ED8C(i)) {
+                fn_80230C6C(i);
+            }
+        }
+        fn_8022CA6C(self->unk_0x39C, 5, 0);
+        for (s32 i = 0; i < 4; i++) {
+            if (!fn_80230188(i) && fn_802300EC(i)) {
+                fn_80230AD4(i);
+            }
+        }
+
+        self->unk_0x324.set(lbl_80542DF4, lbl_80542E00, lbl_80542DC4);
+        self->unk_0x399 = 1;
+        self->unk_0x230 = 1;
+
+        UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+        self->unk_0x244.x = -camera->unk_0x010;
+        self->unk_0x244.y = -camera->unk_0x020;
+        self->unk_0x244.z = lbl_80542DC4;
+        self->unk_0x250.x = (lbl_80542DF4 - self->unk_0x244.x) / lbl_80542E34;
+        self->unk_0x250.y = (lbl_80542DF8 - self->unk_0x244.y) / lbl_80542E34;
+
+        UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
+        self->unk_0x25C = box.getHeight() * lbl_80542E04;
+        self->unk_0x260 = lbl_80542DFC - self->unk_0x25C;
+
+        f32 y = self->unk_0x244.y;
+        f32 bottom = y + self->unk_0x25C;
+        f32 top = y - self->unk_0x25C;
+        f32 x = self->unk_0x244.x;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        setCameraRange(lbl_8053AB10->unk_0x24, x, top, x, bottom);
     }
 }

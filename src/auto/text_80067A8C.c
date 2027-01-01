@@ -187,7 +187,7 @@ static inline void __ull2dec(decimal* result, u64 val) {
     }
     {
         u8* i = result->sig.text;
-        u8* j = i + result->sig.length;
+        u8* j = &result->sig.text[result->sig.length];
 
         for (; i < --j; ++i) {
             u8 t = *i;
@@ -1887,6 +1887,44 @@ void fn_80068304(const decform* form, f64 x, decimal* dec) {
         dec->sig.text[i] += '0';
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_800684A8(decimal* dec, f64 x) {
+    char sign = signbit(x) != 0;
+
+    if (lbl_8053B418 == x) {
+        dec->sign = sign;
+        dec->exponent = 0;
+        dec->sig.length = 1;
+        dec->sig.text[0] = 0;
+        return;
+    }
+    if (!isfinite(x)) {
+        dec->sign = sign;
+        dec->exponent = 0;
+        dec->sig.length = 1;
+        dec->sig.text[0] = fpclassify(x) == FP_NAN ? 'N' : 'I';
+        return;
+    }
+    if (sign != 0) {
+        x = -x;
+    }
+    {
+        decimal int_d, pow2_d;
+        f64 integer;
+        s32 exp;
+        f64 frac = fn_8006FEF0(x, &exp);
+        s32 num_bits_extract = 53 - __count_trailing_zero(frac);
+
+        fn_8006885C(&pow2_d, exp - num_bits_extract);
+        fn_80070140(fn_8006FF7C(frac, num_bits_extract), &integer);
+        __ull2dec(&int_d, fn_80067944(integer));
+        fn_80069FE0(dec, &int_d, &pow2_d);
+        dec->sign = sign;
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma auto_inline reset
 
 #pragma use_lmw_stmw on

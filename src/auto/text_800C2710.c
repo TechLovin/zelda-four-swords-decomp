@@ -870,24 +870,11 @@ typedef struct J3DColorChan {
         return attnFnTable[(mColorChanID >> 9) & 3];
     }
 
-    /* The channel control register; attnFn: 0 = specular, 1 = spot, 2 = none */
-    static u32 calcChanCtrl(u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFn, s32 attnFn) {
-        return matSrc << 0 | enable << 1 | (lightMask & 0x0F) << 2 | ambSrc << 6 |
-               (attnFn == 0 ? 0 : diffuseFn) << 7 | (attnFn != 2) << 9 | (attnFn != 0) << 10 |
-               ((lightMask >> 4) & 0x0F) << 11;
-    }
-
-    void load() const {
-        GDWrite_u32(calcChanCtrl(getEnable(), getAmbSrc(), getMatSrc(), getLightMask(), getDiffuseFn(), getAttnFn()));
-    }
-
     /* 0x0 */ u16 mColorChanID;
 } J3DColorChan; /* size = 0x2 */
 #pragma cplusplus reset
 
 struct J3DLightObj;
-extern u32 lbl_80539E18;                                       /* the size of the channel controls' display list */
-void fn_800BFF38(const struct J3DLightObj* self, u32 lightNo); /* J3DLightObj::load */
 
 /* The base class, for its virtual functions */
 #pragma cplusplus on

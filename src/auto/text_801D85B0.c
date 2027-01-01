@@ -36,24 +36,26 @@ s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801D9C58(UnkClass_801DA504* self, u32 state);
 
 /* One of the points 1, 2, 5, 6, 9, 10 */
-static inline s32 getRandomMiddlePoint(void) {
+static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     s32 points[12];
     s32 count = 0;
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        points[count++] = i * 4 + 1;
-        points[count++] = i * 4 + 2;
+        points[count] = i * 4 + 1;
+        points[count + 1] = i * 4 + 2;
+        count += 2;
     }
     if (count > 0) {
-        return points[fn_801CD664(count)];
+        self->unk_0x334 = points[fn_801CD664(count)];
+    } else {
+        self->unk_0x334 = 0;
     }
-    return 0;
 }
 
 static inline void chooseNextPoint(UnkClass_801DA504* self) {
     if (self->unk_0x33F == 3) {
-        self->unk_0x334 = getRandomMiddlePoint();
+        chooseMiddlePoint(self);
     } else {
         self->unk_0x334 = fn_801CD664(12);
     }
@@ -82,4 +84,29 @@ static inline u8 needsTurn(UnkClass_801DA504* self) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_801D85B0(UnkClass_801DA504* self) {
+    switch (self->mState) {
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        if (self->mState == 12) {
+            chooseNextPoint(self);
+            if (isPointOnRight(self)) {
+                self->mFlags &= ~0x2000;
+            } else {
+                self->mFlags |= 0x2000;
+            }
+        } else {
+            chooseNextPoint(self);
+            if (needsTurn(self)) {
+                fn_801D9C58(self, 12);
+            } else {
+                fn_801D9C58(self, 11);
+            }
+        }
+        break;
+    }
 }

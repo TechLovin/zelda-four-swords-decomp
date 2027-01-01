@@ -61,7 +61,16 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 static inline u8 UnkPlayer_isUnk0xD64Set(UnkPlayer* player) {
-    return player->unk_0xD64 == 1;
+    u8 isSet = player->unk_0xD64 == 1;
+
+    return isSet;
+}
+
+static inline s32 getCarryState(u8 arg0) {
+    if (arg0) {
+        return 0x11;
+    }
+    return 0x12;
 }
 
 static inline u8 UnkPlayer_isUnk0xD68Set(UnkPlayer* player) {
@@ -126,4 +135,41 @@ static inline u8 UnkPlayer_canCarry(UnkPlayer* player) {
         return FALSE;
     }
     return TRUE;
+}
+
+BOOL fn_8025EFFC(UnkPlayer* self, s32 id, u8 arg2, u8 arg3) {
+    UnkActor* actor;
+    s32 state;
+    u8 isSet;
+
+    if (arg3) {
+        if ((isSet = UnkPlayer_isUnk0xD64Set(self)) || (isSet = UnkPlayer_isUnk0xD68Set(self)) ||
+            fn_80241230(self) || fn_802412A4(self)) {
+            UnkPlayer_setUnk0xD88(self, id);
+            return TRUE;
+        }
+    } else if (!UnkPlayer_canCarry(self)) {
+        return FALSE;
+    }
+
+    actor = fn_801F666C(fn_801F856C(), id);
+    if (actor != NULL) {
+        state = 0x12;
+        if (arg2) {
+            state = 0x11;
+        }
+        if (fn_80251AEC(self, state)) {
+            self->unk_0xD88 = -1;
+            self->mActorName = actor->mName;
+            Vec3f_copy(&self->unk_0x2F4, &actor->mPos);
+            self->unk_0xD64 = 1;
+            self->unk_0xD68 = id;
+            fn_801F3744(actor, self->mIndex);
+            self->unk_0xD74 = 3;
+            self->unk_0x1174 = 1;
+            fn_8024F0E8(self, 0x20022);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

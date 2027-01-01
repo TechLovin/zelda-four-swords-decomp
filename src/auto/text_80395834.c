@@ -74,14 +74,15 @@ extern "C" void fn_80395834(UnkStruct_80395834* self, J2DPane* pane) {
     int end3 = end2 + lbl_8050DB0C.unk_0x28E;
     f32 scaleX;
     f32 scaleY;
+    u8 targetAlpha;
 
     self->mTimer++;
-    if (pane->getAlpha() < self->mAlpha) {
+    if (pane->getAlpha() < (targetAlpha = self->mAlpha)) {
         if (self->mTimer == 10) {
             self->mTimer = 0;
             pane->setAlpha(self->mAlpha);
         } else {
-            pane->setAlpha(self->mAlpha * (self->mTimer / lbl_80543230));
+            pane->setAlpha(targetAlpha * (self->mTimer / lbl_80543230));
         }
         return;
     }

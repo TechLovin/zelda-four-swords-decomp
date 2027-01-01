@@ -100,7 +100,7 @@ static inline u32 rollDrop(s32 table) {
 
 
 void fn_801F52A4(UnkActor* self) {
-    s32 table = self->unk_0x18C;
+    s32 table = getDropTable(self);
 
     if (rollDropChance(table)) {
         u32 types[2] = { 'NULL', 'NULL' };

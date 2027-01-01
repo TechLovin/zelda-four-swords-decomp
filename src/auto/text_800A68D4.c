@@ -6138,6 +6138,79 @@ extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 inde
     }
 }
 
+#pragma use_lmw_stmw on
+extern "C" void fn_800B8E14(const J2DAnmTextureSRTKey* self, f32 frame, u16 index, J3DTextureSRTInfo* info) {
+    u16 track = index * 3;
+    J3DAnmTransformKeyTable* xTable = &self->mAnmTable[track];
+    J3DAnmTransformKeyTable* yTable = &self->mAnmTable[track + 1];
+    J3DAnmTransformKeyTable* zTable = &self->mAnmTable[track + 2];
+
+    switch (xTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScaleX = 1.0f;
+        break;
+    case 1:
+        info->mScaleX = self->mScaleData[xTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScaleX = fn_800BA3C8(&xTable->mScaleInfo, &self->mScaleData[xTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScaleY = 1.0f;
+        break;
+    case 1:
+        info->mScaleY = self->mScaleData[yTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScaleY = fn_800BA3C8(&yTable->mScaleInfo, &self->mScaleData[yTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotation = 0;
+        break;
+    case 1:
+        info->mRotation = self->mRotationData[zTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotation =
+            (s32)fn_800BA194(&zTable->mRotationInfo, &self->mRotationData[zTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (xTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslationX = 0.0f;
+        break;
+    case 1:
+        info->mTranslationX = self->mTranslateData[xTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslationX =
+            fn_800BA3C8(&xTable->mTranslateInfo, &self->mTranslateData[xTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslationY = 0.0f;
+        break;
+    case 1:
+        info->mTranslationY = self->mTranslateData[yTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslationY =
+            fn_800BA3C8(&yTable->mTranslateInfo, &self->mTranslateData[yTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+}
+#pragma use_lmw_stmw reset
+
 extern "C" void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
     if (screen != NULL && screen->mNameTable != NULL) {
         u16 i;

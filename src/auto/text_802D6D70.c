@@ -733,6 +733,50 @@ void fn_802D9CB0(void) {
     fn_8030C85C(lbl_8053AB10->unk_0x24);
 }
 
+void fn_80158B3C(void* self);
+void* fn_8016A3AC(void);
+void fn_8016A330(void* self);
+void fn_801F7B18(void* self);
+void fn_802D3D48(UnkStruct_802D7544* self);
+void fn_802D92F0(UnkStruct_802D7544* self);
+void fn_802D9CD8(UnkStruct_802D7544* self) {
+    s32 i;
+    s32 j;
+    UnkStruct_8053AB10_24* obj;
+    Vec3f pos;
+
+    fn_802D3D48(self);
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 10; j++) {
+            s32 k;
+            s32 l;
+
+            for (k = 0; k < 32; k++) {
+                u32 flags = 0;
+                u32 flags2 = 0;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = flags;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] = flags2;
+            }
+            for (l = 0; l < 256; l++) {
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][l] = 0;
+            }
+        }
+    }
+    fn_801F7B18(fn_801F856C());
+    fn_8016A330(fn_8016A3AC());
+    fn_80158B3C(lbl_8053AB10->unk_0x2C);
+    fn_802D92F0(self);
+    fn_802D8D50(self, 0);
+    fn_802D8328(self, 1, 0);
+    obj = lbl_8053AB10->unk_0x24;
+    obj->unk_0x154[0] = self->unk_0xCC[0];
+    obj->unk_0x154[1] = self->unk_0xCC[1];
+    obj->unk_0x154[2] = self->unk_0xCC[2];
+    obj->unk_0x154[3] = self->unk_0xCC[3];
+    Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], 0.0f);
+    Vec3f_copy(&lbl_8053AB10->unk_0x20->unk_0x2368, &pos);
+}
+
 void fn_802D9FBC(UnkStruct_802D9FBC* arg0) {
     if (lbl_8053AAF8->unk_0x7F == 1) {
         arg0->unk_0xC4 = 36000;
@@ -946,6 +990,9 @@ void fn_802DD54C(UnkStruct_8053AAF8_04_0C* self) {
     f32 shakeX = self->unk_0xF0[0][0];
     f32 shakeY = self->unk_0xF0[0][1];
     s32 i;
+    s32 x;
+    s32 y;
+    s32 j;
 
     if (lbl_8053AAF8->unk_0x5C & 2) {
         shakeY = -shakeY;
@@ -954,9 +1001,8 @@ void fn_802DD54C(UnkStruct_8053AAF8_04_0C* self) {
     setOffset(lbl_8053AB10->unk_0x24, shakeX, shakeY, 0.0f);
     for (i = 0; i < 4; i++) {
         if (fn_8023F264(i)) {
-            s32 x = self->unk_0xF0[fn_8023DE58(i)][0];
-            s32 y = self->unk_0xF0[fn_8023DE58(i)][1];
-
+            x = self->unk_0xF0[fn_8023DE58(i)][0];
+            y = self->unk_0xF0[fn_8023DE58(i)][1];
             if (lbl_8053AAF8->unk_0x5C & 2) {
                 y = -y;
                 x = -x;
@@ -965,18 +1011,18 @@ void fn_802DD54C(UnkStruct_8053AAF8_04_0C* self) {
             fn_8023CC5C(i, y + (s32)self->unk_0x1323C[i]);
         }
     }
-    for (i = 0; i < 16; i++) {
-        if (self->unk_0xF0[i][0] > lbl_8053A1A8) {
-            self->unk_0xF0[i][0] -= lbl_8053A1A8;
+    for (j = 0; j < 16; j++) {
+        if (self->unk_0xF0[j][0] > lbl_8053A1A8) {
+            self->unk_0xF0[j][0] -= lbl_8053A1A8;
             fn_80458880(lbl_8053AF80, 0x4F, -1);
         } else {
-            self->unk_0xF0[i][0] = 0.0f;
+            self->unk_0xF0[j][0] = 0.0f;
         }
-        if (self->unk_0xF0[i][1] > lbl_8053A1A8) {
-            self->unk_0xF0[i][1] -= lbl_8053A1A8;
+        if (self->unk_0xF0[j][1] > lbl_8053A1A8) {
+            self->unk_0xF0[j][1] -= lbl_8053A1A8;
             fn_80458880(lbl_8053AF80, 0x4F, -1);
         } else {
-            self->unk_0xF0[i][1] = 0.0f;
+            self->unk_0xF0[j][1] = 0.0f;
         }
     }
     if (lbl_8053AAF8->unk_0x4C == 7 && !isLateStage() && lbl_8053AB10->unk_0x24->unk_0x1E8 == 0) {

@@ -87,7 +87,12 @@ static inline f32 minf(f32 a, f32 b) {
 }
 
 static inline u8 isInBox(const UnkBox* box, const Vec3f* pos) {
-    return pos->x >= box->left && pos->y >= box->top && pos->x < box->right && pos->y < box->bottom;
+    u8 result = FALSE;
+
+    if (pos->x >= box->left && pos->y >= box->top && pos->x < box->right && pos->y < box->bottom) {
+        result = TRUE;
+    }
+    return result;
 }
 
 static inline void setUnk28C(UnkStruct_8053AB10_30* obj, f32 value) {

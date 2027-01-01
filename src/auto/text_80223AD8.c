@@ -40,11 +40,8 @@ struct Vec3f {
         z += other.z;
     }
     void scale(f32 factor) {
-        __vec2x32float__ scaledXY = *(__vec2x32float__*)&x * factor;
-        f32 scaledZ = z * factor;
-
-        *(__vec2x32float__*)&x = scaledXY;
-        z = scaledZ;
+        *(__vec2x32float__*)&x = *(__vec2x32float__*)&x * factor;
+        z *= factor;
     }
     f32 squared() const { return x * x + y * y + z * z; }
     void normalize() {

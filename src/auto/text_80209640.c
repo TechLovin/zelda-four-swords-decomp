@@ -3,6 +3,10 @@
 
 #pragma cplusplus on
 struct Vec2f {
+    void set(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+    }
     void set(const Vec2f& other) {
         x = other.x;
         y = other.y;

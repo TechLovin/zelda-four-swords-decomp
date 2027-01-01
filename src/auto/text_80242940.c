@@ -113,3 +113,21 @@ public:
     /* 0x1228 */ u8 unk_0x1228[0x1240 - 0x1228];
     /* 0x1240 */ s32 mState;
 };
+
+extern "C" void fn_80242940(UnkPlayer* self) {
+    if (!self->unk_0x454 && self->isState4AOr4B()) {
+        if (self->unk_0xBE4 > 0) {
+            self->unk_0xBE4--;
+            if (!self->isInactive() && self->unk_0xBE4 > 0 && self->unk_0xBE4 % 60 == 0 &&
+                fn_8030381C(self->mIndex)) {
+                fn_803037D4(self->mIndex, 2);
+            }
+        }
+        if (self->unk_0xBE8 && self->unk_0xBE4 <= 0 && self->unk_0x3B4 >= 8) {
+            fn_8028FC2C(self);
+        }
+        if (self->unk_0x3B4 < 8 && self->unk_0xBE4 > 0) {
+            self->unk_0xBE4 = 0;
+        }
+    }
+}

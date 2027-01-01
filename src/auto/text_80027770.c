@@ -75,6 +75,40 @@ extern "C" void fn_80027770(const s16* __restrict s1, const s16* __restrict s2, 
     }
 }
 
+extern "C" void fn_80027844(const void* src, void* dst, u32 size) {
+    const u8* src8 = (const u8*)src;
+    u8* dst8 = (u8*)dst;
+    u8 srcMisalign = (u32)src8 & 3;
+    u8 dstMisalign = (u32)dst8 & 3;
+
+    if (srcMisalign == dstMisalign && (size & 0xF) == 0) {
+        bcopyfast((const u32*)src, (u32*)dst, size);
+    } else if (srcMisalign == dstMisalign && size >= 0x10) {
+        if (srcMisalign != 0) {
+            for (srcMisalign = 4 - srcMisalign; srcMisalign != 0; srcMisalign--) {
+                *dst8++ = *src8++;
+                size--;
+            }
+        }
+        const u32* src32 = (const u32*)src8;
+        u32* dst32 = (u32*)dst8;
+        for (; size >= 4; size -= 4) {
+            *dst32++ = *src32++;
+        }
+        if (size != 0) {
+            src8 = (const u8*)src32;
+            dst8 = (u8*)dst32;
+            for (; size != 0; size--) {
+                *dst8++ = *src8++;
+            }
+        }
+    } else {
+        for (; size != 0; size--) {
+            *dst8++ = *src8++;
+        }
+    }
+}
+
 void fn_80041018(u8* addr, u32 nBytes); /* DCZeroRange */
 extern "C" void fn_80041018(u8* addr, u32 nBytes); /* DCZeroRange */
 extern "C" void fn_80027B18(void* ptr, u32 size) {

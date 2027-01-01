@@ -30,11 +30,16 @@ typedef struct UnkStruct_800FD498 {
     /* 0x04 */ UnkEntry_800FD498* mEntries[MAX_ENTRIES];
 } UnkStruct_800FD498; // size 0xC8
 
+#pragma cplusplus on
+
+extern "C" {
 extern const f32 lbl_8053C0D8;
 
 f32 fn_80047090(const Vec3f* vec); /* PSVECMag */
 u8 fn_801F71E8(void* manager, u32 id, UnkEntry_800FD498** out, s32* outCount, s32 maxCount);
 void* fn_801F856C(void); /* actor manager */
+s32 fn_800FE3EC(UnkStruct_800FD498* self, u8 id, const Vec3f* pos, s32 type);
+}
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;

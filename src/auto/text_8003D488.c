@@ -152,24 +152,26 @@ struct JAUStreamPathTable {
     /* 0x0 */ const void* mData;
 }; // size 0x4
 
-struct JAIStreamDataMgr {
-    JAIStreamDataMgr() { vtbl = lbl_80491870; }
-
-    /* 0x0 */ void* vtbl;
+/* vtable lbl_80491870 */
+class JAIStreamDataMgr {
+public:
+    /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id) = 0;
+    /* 0x0C */ virtual ~JAIStreamDataMgr(); /* fn_80026FD8 */
 }; // size 0x4
 
-/* Looks the files up by path */
-struct JAUStreamPathMgr : public JAIStreamDataMgr {
-    JAUStreamPathMgr() { vtbl = lbl_804954C8; }
-    bool isValid() const { return mTable.isValid(); }
+/* Looks the files up by path (vtable lbl_804954C8) */
+class JAUStreamPathMgr : public JAIStreamDataMgr, public JAUStreamPathTable {
+public:
+    JAUStreamPathMgr() {}
 
-    /* 0x4 */ JAUStreamPathTable mTable;
+    /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id); /* fn_8003C820 */
+    /* 0x0C */ virtual ~JAUStreamPathMgr();                   /* fn_8003C878 */
 }; // size 0x8
 
-/* The stream manager's table of file entry numbers */
-struct JAUStreamFileTable : public JAIStreamDataMgr {
+/* The stream manager's table of file entry numbers (vtable lbl_80495594) */
+class JAUStreamFileTable : public JAIStreamDataMgr {
+public:
     JAUStreamFileTable(const void* data) {
-        vtbl = lbl_80495594;
         JAUStreamPathTable table;
         fn_8003C7A0(&table, data);
         if (!table.isValid()) {
@@ -188,96 +190,24 @@ struct JAUStreamFileTable : public JAIStreamDataMgr {
         }
     }
     bool isValid() const { return mNumFiles != 0; }
+
+    /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id); /* fn_8003EC34 */
+    /* 0x0C */ virtual ~JAUStreamFileTable();                 /* fn_8003EBD4 */
 
     /* 0x4 */ u32 mNumFiles;
     /* 0x8 */ s32* mEntryNums;
 }; // size 0xC
 
-/* JAIStreamDataMgr, JAUStreamFileTable and JAUStreamPathMgr with virtual functions */
-class StreamDataMgrBase {
-public:
-    virtual ~StreamDataMgrBase();
-    virtual s32 getStreamFileEntry(u32 id);
-};
-
-class StreamFileTable : public StreamDataMgrBase {
-public:
-    StreamFileTable(const void* data) {
-        JAUStreamPathTable table;
-        fn_8003C7A0(&table, data);
-        if (!table.isValid()) {
-            mNumFiles = 0;
-            mEntryNums = 0;
-            return;
-        }
-        mNumFiles = fn_8003C7EC(&table);
-        mEntryNums = (s32*)fn_80084478(mNumFiles * sizeof(s32));
-        if (mEntryNums == 0) {
-            mNumFiles = 0;
-            return;
-        }
-        for (u32 i = 0; i < mNumFiles; i++) {
-            mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
-        }
-    }
-    bool isValid() const { return mNumFiles != 0; }
-    virtual ~StreamFileTable();
-    virtual s32 getStreamFileEntry(u32 id);
-
-    /* 0x4 */ u32 mNumFiles;
-    /* 0x8 */ s32* mEntryNums;
-};
-
-class StreamPathMgr : public StreamDataMgrBase {
+typedef JAIStreamDataMgr StreamDataMgrBase;
+typedef JAUStreamFileTable StreamFileTable;
+class StreamPathMgr : public JAIStreamDataMgr {
 public:
     StreamPathMgr() {}
     bool isValid() const { return mTable.isValid(); }
+    virtual s32 getStreamFileEntry(JAISoundID id);
     virtual ~StreamPathMgr();
-    virtual s32 getStreamFileEntry(u32 id);
-
-    /* 0x4 */ JAUStreamPathTable mTable;
+    JAUStreamPathTable mTable;
 };
-
-/* JAIStreamDataMgr::JAIStreamDataMgr */
-static inline JAIStreamDataMgr* JAIStreamDataMgr_ct(JAIStreamDataMgr* self) {
-    self->vtbl = lbl_80491870;
-    return self;
-}
-
-/* JAUStreamPathMgr::JAUStreamPathMgr */
-static inline JAUStreamPathMgr* JAUStreamPathMgr_ct(JAUStreamPathMgr* self) {
-    self = (JAUStreamPathMgr*)JAIStreamDataMgr_ct(self);
-    fn_8003C794(&self->mTable);
-    self->vtbl = lbl_804954C8;
-    return self;
-}
-
-/* The body of JAUStreamFileTable's constructor, after its base class's */
-static inline JAUStreamFileTable* JAUStreamFileTable_init(JAUStreamFileTable* self, const void* data) {
-    self->vtbl = lbl_80495594;
-    JAUStreamPathTable table;
-    fn_8003C7A0(&table, data);
-    if (!table.isValid()) {
-        self->mNumFiles = 0;
-        self->mEntryNums = 0;
-        return self;
-    }
-    self->mNumFiles = fn_8003C7EC(&table);
-    self->mEntryNums = (s32*)fn_80084478(self->mNumFiles * sizeof(s32));
-    if (self->mEntryNums == 0) {
-        self->mNumFiles = 0;
-        return self;
-    }
-    for (u32 i = 0; i < self->mNumFiles; i++) {
-        self->mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
-    }
-    return self;
-}
-
-/* JAUStreamFileTable::JAUStreamFileTable */
-static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
-    return JAUStreamFileTable_init((JAUStreamFileTable*)JAIStreamDataMgr_ct(self), data);
-}
 
 struct JASBank;
 struct JASHeap;

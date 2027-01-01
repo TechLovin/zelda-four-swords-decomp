@@ -1931,6 +1931,16 @@ void fn_8005D1E8(s32 chan, J2DGXColor color); /* GXSetChanAmbColor */
 void fn_8005D6E0(GXTexObj* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
 void fn_8005DC74(GXTexObj* obj, s32 mapID);                   /* GXLoadTexObj */
 void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);     /* GXSetIndTexOrder */
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);      /* GXSetTevColorIn */
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);      /* GXSetTevAlphaIn */
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
+void fn_8005EBC4(s32 id, J2DGXColor color);                   /* GXSetTevColor */
+void fn_8005ECBC(s32 id, J2DGXColor color);                   /* GXSetTevKColor */
+void fn_8005ED30(s32 stage, s32 sel);                         /* GXSetTevKColorSel */
+void fn_8005ED8C(s32 stage, s32 sel);                         /* GXSetTevKAlphaSel */
+void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel);          /* GXSetTevSwapMode */
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);   /* GXSetTevOrder */
 void fn_8005F11C(u8 numStages);                               /* GXSetNumTevStages */
 /* GXSetFog */
 void fn_8005F144(s32 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, J2DGXColor color);

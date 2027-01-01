@@ -86,8 +86,8 @@ static inline u8 UnkActor_nextMessage(UnkActor* self, s32 message) {
 
 /* sorts the players by score, best first */
 static inline void UnkActor_sortRanking(UnkActor* self) {
-    s32 i;
     s32 last;
+    s32 i;
 
     for (last = fn_80138A30(lbl_8053AAF8) - 1; last > 0; last--) {
         for (i = 0; i < last; i++) {
@@ -129,35 +129,15 @@ void fn_80315864(UnkActor* self) {
         switch (self->mStep) {
             case 0:
                 if (UnkActor_nextMessage(self, 0x486)) {
-                    s32 last;
-                    s32 i;
-
-                    for (last = fn_80138A30(lbl_8053AAF8) - 1; last > 0; last--) {
-                        for (i = 0; i < last; i++) {
-                            if (fn_80236228(self->mRanking[i]) < fn_80236228(self->mRanking[i + 1])) {
-                                s32 player = self->mRanking[i];
-
-                                self->mRanking[i] = self->mRanking[i + 1];
-                                self->mRanking[i + 1] = player;
-                            }
-                        }
-                    }
+                    UnkActor_sortRanking(self);
                 }
                 break;
             case 1:
             case 2:
             case 3:
             case 4: {
-                s32 player = self->mRanking[4 - self->mStep];
-                s32 score = fn_80236228(player);
-                s32 better = 0;
-                s32 i;
+                s32 better = countBetterPlayers(self->mRanking[4 - self->mStep]);
 
-                for (i = 0; i < 4; i++) {
-                    if (i != player && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && score < fn_80236228(i)) {
-                        better++;
-                    }
-                }
                 fn_803894BC(self->mPlayerIndex, better + 1);
                 fn_8038938C(self->mPlayerIndex, fn_80236228(self->mRanking[4 - self->mStep]));
                 if (better != 0) {

@@ -126,3 +126,5 @@ static inline s32 isInTable5(const u16* table, u16 tile) {
     }
     return FALSE;
 }
+
+

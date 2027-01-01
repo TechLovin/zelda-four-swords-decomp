@@ -874,42 +874,6 @@ void fn_800D3660(J3DTexGenBlockPatched* self); /* J3DTexGenBlockPatched::initial
 void fn_800D3690(J3DTexGenBlockBasic* self);   /* J3DTexGenBlock4::initialize */
 void fn_800D36B0(J3DTexGenBlockBasic* self);   /* J3DTexGenBlockBasic::initialize */
 
-static inline void J3DNBTScale_ct(J3DNBTScale* self, J3DNBTScale* info) {
-    self->mbHasScale = info->mbHasScale;
-    self->mScale[0] = info->mScale[0];
-    self->mScale[1] = info->mScale[1];
-    self->mScale[2] = info->mScale[2];
-}
-
-static inline void* J3DTexGenBlock_ct(void* self) {
-    *(void**)self = lbl_8049A5E4;
-    return self;
-}
-
-static inline J3DTexGenBlockPatched* J3DTexGenBlockPatched_ct(J3DTexGenBlockPatched* self) {
-    J3DTexGenBlock_ct(self);
-    self->vtbl = lbl_8049B5F4;
-    fn_80066FFC(self->mTexCoord, fn_800BDF28, NULL, sizeof(J3DTexCoord), 8);
-    fn_800D3660(self);
-    return self;
-}
-
-static inline J3DTexGenBlockBasic* J3DTexGenBlock4_ct(J3DTexGenBlockBasic* self) {
-    J3DTexGenBlockPatched_ct(&self->base);
-    self->base.vtbl = lbl_8049B588;
-    J3DNBTScale_ct(&self->mNBTScale, &lbl_8046353C);
-    fn_800D3690(self);
-    return self;
-}
-
-static inline J3DTexGenBlockBasic* J3DTexGenBlockBasic_ct(J3DTexGenBlockBasic* self) {
-    J3DTexGenBlockPatched_ct(&self->base);
-    self->base.vtbl = lbl_8049B51C;
-    J3DNBTScale_ct(&self->mNBTScale, &lbl_8046353C);
-    fn_800D36B0(self);
-    return self;
-}
-
 #pragma cplusplus on
 struct J3DNBTScaleObj {
     J3DNBTScaleObj(const J3DNBTScale& info) {

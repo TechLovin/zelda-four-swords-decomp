@@ -58,6 +58,16 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 #pragma cplusplus reset
 
+static inline void requestCameraPlayer(s32 player) {
+    UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+
+    if (camera->unk_0x7F5 == 0) {
+        camera->unk_0x7F4 = 1;
+        camera->unk_0x7F8 = player;
+        camera->unk_0x7F6 = 0;
+    }
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;

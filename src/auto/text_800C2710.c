@@ -5137,16 +5137,19 @@ extern f32 lbl_80535C20[1025];                   /* JMath asin/acos table */
 
 /* JMAAcosRadian */
 static inline f32 acosRadian(f32 value) {
+    f32 radian;
+
     if (value >= 1.0f) {
-        return 0.0f;
+        radian = 0.0f;
+    } else if (value <= -1.0f) {
+        radian = 3.1415927f;
+    } else if (value < 0.0f) {
+        radian = lbl_80535C20[(u32)(-value * 1023.5f)];
+        radian += 1.5707964f;
+    } else {
+        radian = 1.5707964f - lbl_80535C20[(u32)(value * 1023.5f)];
     }
-    if (value <= -1.0f) {
-        return 3.1415927f;
-    }
-    if (value < 0.0f) {
-        return 1.5707964f + lbl_80535C20[(u32)(-value * 1023.5f)];
-    }
-    return 1.5707964f - lbl_80535C20[(u32)(value * 1023.5f)];
+    return radian;
 }
 
 /* The angle whose cosine is value, in degrees */

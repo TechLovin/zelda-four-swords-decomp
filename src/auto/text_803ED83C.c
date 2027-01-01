@@ -47,11 +47,6 @@ static inline void clearPlayerBit(UnkStruct_8053AAF8* self, s32 player) {
     self->unk_0x82 &= ~(u8)(1 << player);
 }
 
-#pragma exceptions reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma exceptions on
 extern "C" void fn_803ED83C(UnkClass_803ED83C* self) {
     s32 i;
 

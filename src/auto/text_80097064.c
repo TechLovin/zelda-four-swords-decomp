@@ -896,6 +896,11 @@ static inline void GXTexCoord2u16(const u16 s, const u16 t) {
     GXWGFifo.u16 = t;
 }
 
+static inline void GXTexCoord2s16(const s16 s, const s16 t) {
+    GXWGFifo.s16 = s;
+    GXWGFifo.s16 = t;
+}
+
 extern "C" {
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
 void fn_8005C24C(s32 type, s32 fmt, u16 count);                    /* GXBegin */

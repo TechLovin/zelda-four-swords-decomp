@@ -95,6 +95,10 @@ void* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
 UnkScene* fn_802D6A9C(void);
 
+static inline void setFlags(u32* flags, u32 mask) {
+    *flags |= mask;
+}
+
 static inline UnkEntry_8050EC80* getCurrentEntry(void) {
     return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
 }
@@ -140,4 +144,46 @@ static inline const UnkBox* getLayerBox(s32 layer) {
         return &scene->unk_0xCC;
     }
     return &scene->unk_0xDC;
+}
+
+void fn_801E1E08(UnkActor_801E1E08* self) {
+    const UnkBox* box;
+
+    if (self->mActorId >= 0) {
+        if (!(self->mFlags & 0x80000)) {
+            *(s32*)&self->mFlags |= 0x40000;
+        }
+        releaseActor(self);
+    }
+    self->mLayer = 0;
+    self->unk_0x98 = 0;
+    self->mPos.x = getLayerBox(self->mLayer)->left - lbl_8053F4A4;
+    box = getLayerBox(self->mLayer);
+    self->mPos.y = lbl_8053F4C8 + box->top;
+    self->mPos.z = lbl_8053F4A4;
+    self->mScale.x = lbl_8053F4C0;
+    self->mScale.y = lbl_8053F4C0;
+    self->mScale.z = lbl_8053F4C0;
+    self->unk_0x60 = lbl_8053F4C0;
+    self->unk_0x64 = lbl_8053F4C0;
+    self->unk_0x68 = lbl_8053F4C4;
+    self->unk_0x6C = lbl_8053F4C4;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0xB0 = 0;
+    self->mFlags &= ~0x7BE000;
+    self->unk_0x2A8 = -1;
+    self->unk_0x2AC = -1;
+    self->unk_0x2B0 = -1;
+    self->unk_0x2B4 = -1;
+    self->mActorId = -1;
+    self->unk_0x2C0 = 0;
+    self->mTimer = fn_801CD664(121) + 180;
+    self->unk_0x2CE = 0;
+    self->unk_0x2D0 = -1;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F480;
+    self->unk_0x258 = lbl_8053F480;
 }

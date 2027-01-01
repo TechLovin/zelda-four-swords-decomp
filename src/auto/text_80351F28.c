@@ -52,7 +52,7 @@ public:
     /* 0x30 */ virtual void unk_vt30(s32 arg0, s32 on);
     /* 0x34 */ virtual u8 unk_vt34();
 
-    bool isComplete() const { return mCount >= mRequiredCount; }
+    u8 isComplete() const { return mCount >= mRequiredCount; }
 
     /* 0x004 */ s32 unk_0x04;
     /* 0x008 */ u8 unk_0x08[0x234 - 0x8];
@@ -86,4 +86,44 @@ u8 fn_802D800C(void* self, s32 bit);
 void fn_8030C058(void* camera, UnkRect_80351F28* area);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80351F28(UnkActor_80351F28* self) {
+    s32 id = -1;
+    s32 bit;
+
+    self->mCount = 0;
+    while (true) {
+        id = fn_801F78F4(fn_801F856C(), 'TZOK', id);
+        if (id < 0) {
+            break;
+        }
+        UnkTarget_80351F28* target = (UnkTarget_80351F28*)fn_801F666C(fn_801F856C(), id);
+        if (target == NULL) {
+            continue;
+        }
+        if (self->unk_0x04 == target->unk_0x04 && (target->mPos.z < lbl_80542680 || target->unk_0xD8 > 0) &&
+            target->unk_0xC4 == 0 && self->mArea.contains(target->mPos) == true &&
+            !fn_802D800C(fn_802D6A9C(), self->mSwitch)) {
+            target->unk_0x94 = 1;
+            self->mCount++;
+        } else {
+            target->unk_0x94 = 0;
+        }
+    }
+
+    lbl_8053AD78->unk_0x10C = self->mRequiredCount - self->mCount;
+    if (self->mCount > 0) {
+        fn_8030C058(lbl_8053AB10->unk_0x24, &self->mArea);
+    }
+    if (self->isComplete() == true && !self->unk_vt34()) {
+        self->unk_vt30(0xFF, 1);
+        *fn_80204638() = 1;
+    }
+    bit = self->mSwitch;
+    if (bit > 0 && fn_802D800C(fn_802D6A9C(), bit) == 1 && self->unk_vt34() == 1) {
+        self->unk_vt30(0xFF, 0);
+    }
+}
 #pragma cplusplus reset

@@ -80,3 +80,44 @@ static inline bool isSoundEnabled(const UnkStruct_8053AAF8* self) {
     }
     return isSoundStateOrC();
 }
+
+extern "C" void fn_8013B71C(UnkCameraOwner* self) {
+    if (!self->unk_0x39 || lbl_8053AAF8->unk_0x4C == 4 || lbl_8053AAF8->unk_0x4C == 6) {
+        fn_8030DFE8(lbl_8053AB10->unk_0x24, 0);
+        fn_800BA6A4(&lbl_80536C50);
+        fn_800BAE5C(&lbl_80536C50);
+        fn_8005F4E0(1);
+        fn_8005F50C(0);
+        lbl_80536C50.mDrawMode = 3;
+        fn_800C24D0(self->unk_0x08);
+        fn_800BAE5C(&lbl_80536C50);
+        if (isSoundEnabled(lbl_8053AAF8) && lbl_8053AAF8->unk_0x4C != 12) {
+            fn_802FF3B0(self->unk_0x20);
+        }
+
+        fn_8030DFE8(lbl_8053AB10->unk_0x24, 0);
+        fn_800BA6A4(&lbl_80536C50);
+        fn_800BAE5C(&lbl_80536C50);
+        fn_8005F4E0(1);
+        fn_8005F50C(0);
+        fn_8005F48C(1, 1, 1, 5); /* GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_NOOP */
+        lbl_80536C50.mDrawMode = 4;
+        fn_800C24D0(self->unk_0x0C);
+        fn_800BAE5C(&lbl_80536C50);
+        if (isSoundEnabled(lbl_8053AAF8) && lbl_8053AAF8->unk_0x4C != 12) {
+            fn_802FF2D8(self->unk_0x20);
+        }
+
+        fn_8013DA10(self->unk_0x28);
+        fn_800BA6A4(&lbl_80536C50);
+        fn_80158F70(self->unk_0x2C);
+    }
+
+    fn_8013D908(self->unk_0x28);
+    if (!self->unk_0x39 || lbl_8053AAF8->unk_0x4C == 4 || lbl_8053AAF8->unk_0x4C == 6) {
+        fn_8013D6E4(self->unk_0x28);
+        if (isSoundEnabled(lbl_8053AAF8) || lbl_8053AAF8->unk_0x4C == 12) {
+            fn_8015F9C0(self->unk_0x30);
+        }
+    }
+}

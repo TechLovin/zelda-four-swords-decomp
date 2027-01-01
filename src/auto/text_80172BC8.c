@@ -112,6 +112,18 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
+static inline void Mtx_setUniformScale(Mtx mtx, f32 scale) {
+    mtx[0][0] = scale;
+    mtx[0][1] = lbl_8053DAB8;
+    mtx[0][2] = lbl_8053DAB8;
+    mtx[1][0] = lbl_8053DAB8;
+    mtx[1][1] = scale;
+    mtx[1][2] = lbl_8053DAB8;
+    mtx[2][0] = lbl_8053DAB8;
+    mtx[2][1] = lbl_8053DAB8;
+    mtx[2][2] = scale;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 

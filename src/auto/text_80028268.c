@@ -70,21 +70,30 @@ struct JASDisposer {
     virtual ~JASDisposer();
     virtual void onDispose();
 }; // size 0x4
+
+struct JASHeap {
+    JASHeap(void* disposer) : mTree(this) {
+        mDisposer = disposer;
+        mBase = 0;
+        mSize = 0;
+        unk_0x40 = 0;
+        fn_80043530(mMutex);
+    }
+
+    /* 0x00 */ JSUTree mTree;
+    /* 0x1C */ u8 mMutex[0x18];
+    /* 0x34 */ void* mDisposer;
+    /* 0x38 */ u8* mBase;
+    /* 0x3C */ u32 mSize;
+    /* 0x40 */ JASHeap* unk_0x40;
+}; // size 0x44
 #pragma cplusplus reset
 
 typedef struct JASDisposer JASDisposer;
 typedef struct JSUPtrLink JSUPtrLink;
 typedef struct JSUPtrList JSUPtrList;
 typedef struct JSUTree JSUTree;
-
-typedef struct JASHeap {
-    /* 0x00 */ JSUTree mTree;
-    /* 0x1C */ u8 mMutex[0x18];
-    /* 0x34 */ void* mDisposer;
-    /* 0x38 */ u8* mBase;
-    /* 0x3C */ u32 mSize;
-    /* 0x40 */ struct JASHeap* unk_0x40;
-} JASHeap;
+typedef struct JASHeap JASHeap;
 
 typedef struct JASAudioThread {
     /* 0x00 */ void* vtbl;

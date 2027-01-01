@@ -495,10 +495,12 @@ typedef struct J2DTextBoxEx {
     /* 0x128 */ u32 mWhite; // JUtility::TColor
     /* 0x12C */ u32 mBlack; // JUtility::TColor
     /* 0x130 */ u8 mBinding; // horizontal << 2 | vertical
-    /* 0x131 */ u8 unk_0x131[0x138 - 0x131];
+    /* 0x131 */ u8 mFontOwned;
+    /* 0x132 */ s16 mStringLength;
+    /* 0x134 */ u8 unk_0x134[0x138 - 0x134];
     /* 0x138 */ J2DMaterial* mMaterial;
     /* 0x13C */ u16 mAnmVisibilityIndex;
-    /* 0x13E */ u8 unk_0x13E[0x140 - 0x13E];
+    /* 0x13E */ u16 mMaterialIndex;
     /* 0x140 */ u8 unk_0x140; // set when the destructor has to delete mMaterial
     /* 0x144 */ J2DAnmVisibilityFull* mAnmVisibility;
 } J2DTextBoxEx;

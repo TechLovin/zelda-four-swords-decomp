@@ -139,9 +139,108 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541948;
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
+}
+
+void fn_8031B994(UnkActor_8031B994* self) {
+    self->mKind = (self->mParams >> 16) & 0xFF;
+    self->unk_0x270 = self->mParams & 7;
+    self->unk_0x274 = (self->mParams >> 12) & 1;
+    self->unk_0x284 = (self->mParams >> 14) & 1;
+    self->unk_0x286 = (self->mParams >> 10) & 1;
+    self->unk_0x282 = (self->mParams >> 25) & 1;
+    self->unk_0x283 = (self->mParams >> 26) & 1;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->mAngle = 0;
+    self->mAngleSpeed = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x288 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x26C = -1;
+    self->unk_0x098 = 0;
+    self->mStartPos.x = self->mPos.x;
+    self->mStartPos.y = self->mPos.y;
+    self->mStartPos.z = self->mPos.z;
+    self->unk_0x2A4.x = self->unk_0x2A4.y = self->unk_0x2A4.z = lbl_80541920;
+    self->mAngleSpeed = 100;
+    self->unk_0x278 = 0;
+    self->unk_0x23C = lbl_80541948;
+    self->unk_0x240 = lbl_80541920;
+    self->unk_0x244 = lbl_80541920;
+    self->unk_0x248 = lbl_80541920;
+    self->unk_0x280 = 0;
+    self->unk_0x281 = (self->mParams >> 24) & 1;
+    self->unk_0x285 = (self->mParams >> 8) & 1;
+    self->mRadius = lbl_80541988;
+    self->unk_0x2B0.x = self->unk_0x2B0.y = self->unk_0x2B0.z = lbl_80541920;
+    self->unk_0x27C = lbl_8054198C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mState = 0;
+    self->mPrevState = self->mState;
+    self->mAngle = lbl_80541990 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mPos.z = lbl_80541980;
+    if (self->unk_0x274 != 0) {
+        self->mPos.z = lbl_80541994;
+        self->unk_0x0B0 = 0x20000;
+    }
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer) != 0) {
+        self->mPos.y -= self->mPos.z;
+        self->mPos.z = lbl_80541920;
+        self->unk_0x0B0 = 0x20000;
+    }
+
+    switch (self->mKind) {
+        case 0:
+            self->unk_0x17C = 0;
+            self->unk_0x174 = 50;
+            break;
+        case 1:
+        case 6:
+            self->unk_0x098 = 2;
+            self->unk_0x098 |= (s32)(lbl_80541998 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            break;
+        case 2:
+        case 7:
+            self->unk_0x098 |= (s32)(lbl_80541998 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            break;
+        case 3:
+            self->mAngleSpeed = -100;
+            /* fallthrough */
+        case 4:
+            self->mPos.x = self->mStartPos.x + self->mRadius * lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
+            self->mPos.y = self->mStartPos.y + self->mRadius * lbl_8052EBC0[(u16)self->mAngle >> 5].cos;
+            break;
+        case 5:
+            self->unk_0x180 = 60;
+            break;
+        case 8:
+            self->mState = 3;
+            self->mPos.z = lbl_80541920;
+            break;
+    }
+
+    Vec3f_set(&self->unk_0x28C, lbl_80541920, lbl_80541920, lbl_80541920);
+    Vec3f_set(&self->mVelocity, lbl_80541920, lbl_80541920, lbl_80541920);
+    Rect2f_set(&self->unk_0x080, lbl_8054199C, lbl_805419A0, lbl_805419A4, lbl_80541938);
+    if (self->mKind == 5 || self->unk_0x274 != 0) {
+        Rect2f_set(&self->unk_0x060, lbl_8054199C, lbl_805419A8, lbl_805419A4, lbl_805419A4);
+    } else {
+        Rect2f_set(&self->unk_0x060, lbl_805419AC, lbl_805419B0, lbl_80541994, lbl_80541958);
+    }
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        fn_801F3668(self);
+    } else if (self->unk_0x283 == 1 && lbl_8053AAF8->unk_0x7E == 0) {
+        fn_801F3668(self);
+    } else if (self->unk_0x285 == 1) {
+        self->mPrevState = self->mState;
+        self->mState = 1;
+    }
 }

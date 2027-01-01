@@ -19,7 +19,7 @@ u8 fn_8022F514(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
 }
 
 u8 fn_801D0B44(UnkActor* self, s32 player) {
@@ -38,7 +38,7 @@ u8 fn_801D0B44(UnkActor* self, s32 player) {
             case 'SLK2':
             case 'TINK':
             case 'TZOK':
-                if (self->mLayer == fn_8023DE58(player)) {
+                if (isPlayerLayer(self->mLayer, player)) {
                     sameLayer = TRUE;
                 }
                 break;

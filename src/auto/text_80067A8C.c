@@ -2656,6 +2656,9 @@ void fn_8006C628(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
+/* printf.c's strings are one pool in .rodata */
+#pragma readonly_strings on
+#pragma pool_strings on
 char* double2hex(f64 num, char* buff, print_format format) {
     decform form;
     f64 ld;

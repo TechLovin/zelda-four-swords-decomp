@@ -17,10 +17,17 @@ static inline void deleteObject(UnkObject* object) {
 
 typedef struct UnkObject UnkObject;
 
+typedef struct UnkStruct_8053AAF8_0xA0 {
+    /* 0x0 */ u8 unk_0x0[5];
+    /* 0x5 */ u8 unk_0x5;
+} UnkStruct_8053AAF8_0xA0;
+
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[4];
     /* 0x04 */ UnkObject* unk_0x04;
-    /* 0x08 */ u8 unk_0x08[0x14];
+    /* 0x08 */ u8 unk_0x08[8];
+    /* 0x10 */ void* unk_0x10;
+    /* 0x14 */ u8 unk_0x14[8];
     /* 0x1C */ UnkObject* unk_0x1C;
     /* 0x20 */ UnkObject* unk_0x20;
     /* 0x24 */ UnkObject* unk_0x24;

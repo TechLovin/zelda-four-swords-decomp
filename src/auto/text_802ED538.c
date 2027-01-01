@@ -92,7 +92,9 @@ static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 BOOL fn_802ED538(UnkActor* self) {

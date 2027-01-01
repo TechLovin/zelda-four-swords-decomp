@@ -722,6 +722,7 @@ typedef struct J3DZMode {
 #define BP_Z_MODE(compareEnable, func, updateEnable) \
     ((u32)(compareEnable) << 0 | (u32)(func) << 1 | (u32)(updateEnable) << 4 | (u32)0x40 << 24)
 
+#pragma cplusplus on
 /* type: 1 = blend, 2 = logic, 3 = subtract */
 static inline void J3DGDSetBlendMode(s32 type, s32 srcFactor, s32 dstFactor, s32 logicOp, u8 dither) {
     J3DGDWriteBPCmd(0xFE00FFE7);
@@ -5290,7 +5291,7 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
 }
 
 #pragma cplusplus on
-extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMaterial* __restrict material, s32 idx, u32 flags) {
+extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMaterial* material, s32 idx, u32 flags) {
     if (material == 0) {
         material = new J3DLockedMaterial();
         material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
@@ -5302,8 +5303,7 @@ extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMate
         material->mMaterialMode = self->mpMaterialMode[idx];
     }
 
-    material->mCurrentMtx[0] = ((u32*)self->mpCurrentMtxInfo)[idx * 2];
-    material->mCurrentMtx[1] = ((u32*)self->mpCurrentMtxInfo)[idx * 2 + 1];
+    material->mCurrentMtx = self->mpCurrentMtxInfo[idx];
 
     material->mColorBlock->setMatColorOffset(self->mpPatchingInfo[idx].mMatColorOffset);
     material->mColorBlock->setColorChanOffset(self->mpPatchingInfo[idx].mColorChanOffset);
@@ -9631,12 +9631,13 @@ void fn_800DA8F8(void) {
     GDWriteBPCmd(0x43000040); /* Z compare before texturing */
 }
 
-void fn_800DB068(J3DPEBlockFogOff* self) {
+#pragma cplusplus on
+extern "C" void fn_800DB068(J3DPEBlockFogOff* self) {
     GDOverflowCheck(0xF);
     loadBlend(&self->mBlend, self->mDither);
     loadZMode(&self->mZMode);
 }
-
+#pragma cplusplus reset
 void fn_800DB844(J3DPEBlockFull* self) {
     u8* start;
 

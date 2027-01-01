@@ -122,3 +122,55 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80543354;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803A7280(UnkStruct_803A7280* self) {
+    self->unk_0x64 = 0;
+    self->unk_0x68 = 0;
+    self->unk_0x76 = 0;
+
+    fn_80402E08(self->unk_0x08, lbl_80543370, lbl_80543374);
+    self->unk_0x08->unk_0x22 = 0;
+    for (int i = 0; i < 6; i++) {
+        fn_80402E08(self->unk_0x0C[i], lbl_80543370, lbl_80543374);
+        self->unk_0x0C[i]->unk_0x22 = 0;
+    }
+    for (int i = 0; i < 2; i++) {
+        fn_80402E08(self->unk_0x24[i], lbl_80543370, lbl_80543374);
+        self->unk_0x24[i]->unk_0x22 = 0;
+    }
+    fn_80402E08(self->unk_0x2C, lbl_80543370, lbl_80543374);
+    self->unk_0x2C->unk_0x22 = 0;
+    fn_80402E08(self->unk_0x30, lbl_80543370, lbl_80543374);
+    self->unk_0x30->unk_0x22 = 0;
+    fn_80402E08(self->unk_0x34, lbl_80543370, lbl_80543374);
+    self->unk_0x34->unk_0x22 = 0;
+
+    self->unk_0x77 = lbl_80529DEC.unk_0x245;
+    self->unk_0x78 = lbl_80529DEC.unk_0x246;
+    if (self->unk_0x77 == 1) {
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tso02')), 0x98, 0, 0, 0);
+    } else {
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tso02')), 0x99, 0, 0, 0);
+    }
+    if (self->unk_0x78 == 1) {
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tsi02')), 0x38, 0, 0, 0);
+    } else {
+        fn_803832BC(fn_8009F0D0(self->mScreen->search('Tsi02')), 0x39, 0, 0, 0);
+    }
+
+    fn_80096094(self->mScreen->search('Par01'), self->mScreen->search('Par01')->getWidth() * 0.5f,
+                self->mScreen->search('Par01')->getHeight() * 0.5f, ROTATE_Z, self->unk_0x70 + self->unk_0x74);
+    fn_80096094(self->mScreen->search('Par02'), self->mScreen->search('Par02')->getWidth() * 0.5f,
+                self->mScreen->search('Par02')->getHeight() * 0.5f, ROTATE_Z, self->unk_0x72 + self->unk_0x74);
+
+    self->unk_0x6A = (s32)(lbl_80543350 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 10;
+    self->unk_0x6C = (s32)(lbl_80543350 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 10;
+    self->unk_0x6E = 0;
+    self->unk_0x79 = 0;
+    self->unk_0x7A = 10;
+    self->unk_0x7B = 255;
+    self->unk_0x7C = 192;
+    self->unk_0x80 = 5;
+}
+#pragma cplusplus reset

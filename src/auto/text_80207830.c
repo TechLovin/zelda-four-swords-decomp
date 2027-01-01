@@ -28,10 +28,21 @@ extern const u8 lbl_8053F8C8[4]; // countdown by number of players: 2, 30, 30, 3
 s32 fn_80138A30(void* arg0); /* number of players */
 s32 fn_801CD664(s32 max);    /* random integer in [0, max) */
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+/* Removes value from the first count entries, returns whether it was there */
+static inline u8 removeValue(s32* values, s32 count, s32 value) {
+    u8 found = FALSE;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (!found) {
+            if (value == values[i]) {
+                found = TRUE;
+            }
+        } else {
+            values[i - 1] = values[i];
+        }
+    }
+    return found;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -98,20 +109,25 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, Vec3f* pos, s32 arg5) {
-    UnkStruct_80207B2C* entry = &self->unk_0x2B0[index];
-
-    if (entry->unk_0x4 == 0) {
-        u8 isFirst = TRUE;
-        u8 isLast = TRUE;
+extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+    if (self->unk_0x2B0[index].unk_0x4 == 0) {
+        f32 x = pos->x;
+        f32 y = pos->y;
+        f32 z = pos->z;
+        u8 isLast;
+        u8 isFirst;
         s32 i;
 
-        entry->unk_0x4 = TRUE;
-        entry->unk_0x8 = arg2;
-        entry->unk_0xC = arg3;
-        Vec3f_set(&entry->unk_0x10, pos->x, pos->y, pos->z);
-        entry->unk_0x1C = arg5;
+        self->unk_0x2B0[index].unk_0x4 = TRUE;
+        self->unk_0x2B0[index].unk_0x8 = arg2;
+        self->unk_0x2B0[index].unk_0xC = arg3;
+        self->unk_0x2B0[index].unk_0x10.x = x;
+        self->unk_0x2B0[index].unk_0x10.y = y;
+        self->unk_0x2B0[index].unk_0x10.z = z;
+        self->unk_0x2B0[index].unk_0x1C = arg5;
 
+        isFirst = TRUE;
+        isLast = TRUE;
         for (i = 0; i < 4; i++) {
             if (i != index) {
                 if (self->unk_0x2B0[i].unk_0x4 != 0) {
@@ -126,9 +142,9 @@ extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 ar
             self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
         } else if (isLast && self->unk_0x2AA != 0) {
             s32 values[4];
-            s32 pickCount = 1;
-            s32 remaining;
             s32 j;
+            s32 remaining;
+            s32 pickCount = 1;
 
             self->unk_0x2A8 = TRUE;
             switch (fn_80138A30(lbl_8053AAF8)) {

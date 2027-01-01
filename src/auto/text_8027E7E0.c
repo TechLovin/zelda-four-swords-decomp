@@ -44,6 +44,10 @@ static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
 
 /* Partial player layout: only the fields used here */
 struct UnkPlayer {
+    s32 getLayer() const {
+        return mLayer;
+    }
+
     /* 0x0000 */ u8 unk_0x0000[0x4];
     /* 0x0004 */ s32 mIndex;
     /* 0x0008 */ Vec3f mPos;
@@ -92,7 +96,7 @@ extern "C" void fn_8027E7E0(UnkPlayer* self) {
     f32 nearest;
     s32 i;
 
-    if (self->mTarget >= 0 && (fn_80235580(self->mTarget) || fn_8023DE58(self->mTarget) != self->mLayer ||
+    if (self->mTarget >= 0 && (fn_80235580(self->mTarget) || self->mLayer != fn_8023DE58(self->mTarget) ||
                                getDistance(self, self->mTarget) > lbl_80540350)) {
         self->mTarget = -1;
     }

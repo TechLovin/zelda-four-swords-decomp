@@ -31,16 +31,6 @@ typedef struct UnkActor {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
-extern const f32 lbl_80541D10;     /* 0.0f */
-extern const f32 lbl_80541D14;     /* 8.0f */
-extern const f32 lbl_80541D18;     /* 1.0f */
-extern const f32 lbl_80541D20;
-extern const f32 lbl_80541D3C; /* 3.0f */
-extern const f32 lbl_80541D44;
-extern const f64 lbl_80541D68; /* 2.5 */
-extern const f32 lbl_80541D70; /* 1280.0f */
-extern const f32 lbl_80541D74;
-extern const f32 lbl_80541D78;
 
 u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
 void* fn_801F856C(void);    /* actor manager */

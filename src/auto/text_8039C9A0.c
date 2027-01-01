@@ -71,6 +71,10 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
+static inline f32 getLineWidth(UnkStruct_8039A510* self, s32 line) {
+    return self->unk_0x04C[line];
+}
+
 /* space between the characters of a line: none after the last one */
 static inline f32 getLineSpacing(UnkStruct_8039A510* self, s32 line) {
     return self->unk_0x0F4[line] - lbl_805431E8;
@@ -99,4 +103,74 @@ static inline void appendCharacter(UnkStruct_8039D0DC* self, const char* text) {
     fn_8006D950(self->unk_0x2C0, text);
     fn_8006D950(self->unk_0x2C4, text);
     self->unk_0x2D0++;
+}
+
+extern "C" void fn_8039C9A0(UnkStruct_8039D0DC* self, s32 number) {
+    u8 started = FALSE;
+    u8 negative = FALSE;
+    char text[3];
+    s32 digit;
+
+    if (number < 0) {
+        number *= -1;
+        negative = TRUE;
+    }
+
+    if (self->unk_0x2D6) {
+        s32 line = self->unk_0x2CC;
+
+        if (!isLineFlagSet(&self->unk_0x038, line)) {
+            if (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line)) {
+                s32 offset = getLineOffset(self, line);
+
+                if (offset > 0) {
+                    fn_8006B414(lbl_8050E528, 15, lbl_80543298, offset);
+                    fn_8006D950(self->unk_0x2C0, lbl_8050E528);
+                    fn_8006D950(self->unk_0x2C4, lbl_8050E528);
+                    self->unk_0x2D0 += strlen(lbl_8050E528);
+                }
+            }
+            self->unk_0x2D6 = FALSE;
+        }
+    }
+
+    text[0] = text[1] = text[2] = '\0';
+    if (negative) {
+        text[0] = '-';
+        appendCharacter(self, text);
+    }
+
+    digit = number / 10000;
+    number %= 10000;
+    if (digit != 0) {
+        text[0] = digit + '0';
+        started = TRUE;
+        appendCharacter(self, text);
+    }
+
+    digit = number / 1000;
+    number %= 1000;
+    if (digit != 0 || started) {
+        text[0] = digit + '0';
+        started = TRUE;
+        appendCharacter(self, text);
+    }
+
+    digit = number / 100;
+    number %= 100;
+    if (digit != 0 || started) {
+        text[0] = digit + '0';
+        started = TRUE;
+        appendCharacter(self, text);
+    }
+
+    digit = number / 10;
+    number %= 10;
+    if (digit != 0 || started) {
+        text[0] = digit + '0';
+        appendCharacter(self, text);
+    }
+
+    text[0] = number + '0';
+    appendCharacter(self, text);
 }

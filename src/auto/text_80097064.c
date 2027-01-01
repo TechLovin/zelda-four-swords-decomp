@@ -1019,6 +1019,11 @@ public:
     /* 0x98 */ virtual void unkVirtual_0x98();
     /* 0x9C */ virtual void unkVirtual_0x9C();
     /* 0xA0 */ virtual void* getTexture(u32 index);
+    /* 0xA4 */ virtual void unkVirtual_0xA4();
+    /* 0xA8 */ virtual class JUTFont* getFont();
+    /* 0xAC */ virtual void unkVirtual_0xAC();
+    /* 0xB0 */ virtual void unkVirtual_0xB0();
+    /* 0xB4 */ virtual void setFontUndeleteFlag();
 };
 
 class J2DColorBlock {

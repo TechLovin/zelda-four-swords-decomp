@@ -3804,6 +3804,7 @@ extern "C" J2DTevBlock* fn_800AF1F8(s32 stageNum, bool noAlign) {
         }
     }
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma auto_inline reset
@@ -4512,18 +4513,24 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
         return false;
     }
     u8 texGenNum = self->mMaterial->mTexGenNum;
-    bool hasBlackWhite = self->mMaterial->mTevBlock->getTevStageNum() != texGenNum + 1;
+    bool hasBlackWhite = texGenNum + 1 != self->mMaterial->mTevBlock->getTevStageNum();
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
-    self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
+    u8 newTexGenNum = texGenNum - 1;
+    self->mMaterial->mTexGenNum = newTexGenNum;
     self->mMaterial->mTevBlock->removeTexture(index);
-    u8 stageNum = (u8)(texGenNum - 1) != 1 ? (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1) : (hasBlackWhite ? 2 : 1);
+    u8 stageNum;
+    if (newTexGenNum != 1) {
+        stageNum = newTexGenNum + (hasBlackWhite ? 2 : 1);
+    } else {
+        stageNum = hasBlackWhite ? 2 : 1;
+    }
     self->mMaterial->mTevBlock->setTevStageNum(stageNum);
-    fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
-    fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
-    fn_800B407C(self, texGenNum - 1);
-    fn_800B4520(self, texGenNum - 1);
-    fn_800B45D0(self, texGenNum - 1);
+    fn_800B38C4(self, newTexGenNum, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, newTexGenNum, stageNum, hasBlackWhite);
+    fn_800B407C(self, newTexGenNum);
+    fn_800B4520(self, newTexGenNum);
+    fn_800B45D0(self, newTexGenNum);
     return true;
 }
 
@@ -5256,11 +5263,11 @@ extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor*
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
+        J2DGXColorS10 color0 = self->mMaterial->getTevColor(0);
+        J2DGXColorS10 color1 = self->mMaterial->getTevColor(1);
 
-        *black = JUTColor((color0.g & 0xFF) << 16 | color0.r << 24 | (color0.b & 0xFF) << 8 | (color0.a & 0xFF));
-        *white = JUTColor((color1.g & 0xFF) << 16 | color1.r << 24 | (color1.b & 0xFF) << 8 | (color1.a & 0xFF));
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
     }
     return true;
 }

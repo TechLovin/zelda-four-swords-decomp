@@ -112,7 +112,7 @@ static inline void Vec2f_normalize(Vec2f* self) {
     }
 }
 
-static inline s32 getPlayerMask(s32 player) {
+static inline u8 getPlayerMask(s32 player) {
     u8 mask = 0xF;
 
     if (player != 4) {

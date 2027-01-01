@@ -59,3 +59,73 @@ static inline void Vec3f_set(Vec3f* dst, f32 x, f32 y, f32 z) {
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
+
+u8 fn_80354D64(UnkActor* self, u8 direction) {
+    Vec3f oldPos;
+    Vec3f normal;
+    Box2f box;
+    Vec3f pos;
+    Vec3f offset;
+    u8 result = FALSE;
+    s32 i;
+
+    Vec3f_set(&self->mVelocity, lbl_804722F0[direction].x, lbl_804722F0[direction].y, lbl_804722F0[direction].z);
+    Vec3f_copy(&oldPos, &self->mPos);
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    Vec3f_set(&normal, lbl_80542790, lbl_80542790, lbl_80542790);
+
+    if (fn_801F2618(self, &normal, 0)) {
+        switch (direction) {
+            case 0:
+                if (normal.x >= lbl_80542790) {
+                    result = TRUE;
+                }
+                break;
+            case 1:
+                if (normal.x <= lbl_80542790) {
+                    result = TRUE;
+                }
+                break;
+            case 2:
+                if (normal.y >= lbl_80542790) {
+                    result = TRUE;
+                }
+                break;
+            case 3:
+                if (normal.y <= lbl_80542790) {
+                    result = TRUE;
+                }
+                break;
+        }
+    } else {
+        result = TRUE;
+    }
+
+    if (!result) {
+        result = TRUE;
+        box.minX = self->mBounds.minX;
+        box.minY = self->mBounds.minY;
+        box.maxX = self->mBounds.maxX;
+        box.maxY = self->mBounds.maxY;
+        box.minX += self->mPos.x;
+        box.maxX += self->mPos.x;
+        box.minY += self->mPos.y;
+        box.maxY += self->mPos.y;
+        for (i = 0; i < 4; i++) {
+            if (fn_8023B0F4(i, &box, self->mLayer, lbl_80542790, 0)) {
+                Vec3f* playerPos = fn_8023E724(i);
+
+                Vec3f_set(&offset, lbl_80472320[direction].x, lbl_80472320[direction].y, lbl_80472320[direction].z);
+                Vec3f_copy(&pos, playerPos);
+                Vec3f_add(&pos, &offset);
+                if (self->mVtable->unk_0x4C(self, self->mLayer, &pos) == TRUE) {
+                    result = FALSE;
+                }
+            }
+        }
+    }
+
+    Vec3f_copy(&self->mPos, &oldPos);
+    Vec3f_set(&self->mVelocity, lbl_80542790, lbl_80542790, lbl_80542790);
+    return result;
+}

@@ -57,7 +57,7 @@ s32 fn_801D05F8(UnkActor_8020EB08* actor, Vec3f* pos, f32 range); /* player in r
 u8 fn_8022DD74(s32 player);
 void fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 u16 fn_8023CBC0(s32 player);
-void fn_8023DFF4(s32 player, const Vec3f& offset);
+void fn_8023DFF4(s32 player, Vec3f offset);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_8020EB08(UnkActor_8020EB08* self);
 }

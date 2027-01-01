@@ -45,6 +45,10 @@ static inline u8 removeValue(s32* values, s32 count, s32 value) {
     return found;
 }
 
+static inline void setFlag(u8* flag) {
+    *flag = TRUE;
+}
+
 /* Removes value from the first *count entries */
 static inline void removeFromList(s32* values, s32* count, s32 value) {
     s32* entry = values;
@@ -254,6 +258,42 @@ static inline void pickRandomBits(void* arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
-    registerPlayer(self, index, arg2, arg3, pos, arg5);
+    if (self->unk_0x2B0[index].unk_0x4 == 0) {
+        f32 z;
+        f32 y;
+        f32 x;
+        u8 isLast;
+        u8 isFirst;
+        s32 i;
+
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+        self->unk_0x2B0[index].unk_0x4 = TRUE;
+        self->unk_0x2B0[index].unk_0x8 = arg2;
+        self->unk_0x2B0[index].unk_0xC = arg3;
+        self->unk_0x2B0[index].unk_0x10.x = x;
+        self->unk_0x2B0[index].unk_0x10.y = y;
+        self->unk_0x2B0[index].unk_0x10.z = z;
+        self->unk_0x2B0[index].unk_0x1C = arg5;
+
+        isFirst = TRUE;
+        isLast = TRUE;
+        for (i = 0; i < 4; i++) {
+            if (i != index) {
+                if (self->unk_0x2B0[i].unk_0x4 != 0) {
+                    isFirst = FALSE;
+                } else {
+                    isLast = FALSE;
+                }
+            }
+        }
+
+        if (isFirst) {
+            self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
+        } else if (isLast && self->unk_0x2AA != 0) {
+            self->pickRandomBits();
+        }
+    }
 }
 #pragma cplusplus reset

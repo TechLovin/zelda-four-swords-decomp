@@ -1271,6 +1271,14 @@ static inline void TVec3f_normalize(TVec3f* self) {
     }
 }
 
+static inline void TVec3f_setLength(TVec3f* self, f32 length) {
+    f32 squared = TVec3f_squared(self);
+
+    if (!(squared <= 32.0f * lbl_80539D44[0])) {
+        TVec3f_scale(self, self, TUtil_invSqrt(squared) * length);
+    }
+}
+
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
 u8 fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work); // JPABaseParticle::canCreateChild
 void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_p

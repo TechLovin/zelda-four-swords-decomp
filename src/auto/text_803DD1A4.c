@@ -57,5 +57,65 @@ extern const f32 lbl_80543604;
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 
+static inline f32 getColorRatio(UnkSelectScreen* self) {
+    f32 ratio;
+
+    if (self->mColorFrame < 30) {
+        ratio = (f32)(self->mColorFrame * self->mColorFrame) / lbl_805435F8;
+    } else {
+        ratio = lbl_805435E8 - (f32)((self->mColorFrame - 30) * (self->mColorFrame - 30)) / lbl_805435F8;
+    }
+    return ratio;
+}
+
+static inline f32 getMoveOffset(UnkSelectScreen* self) {
+    s32 frame;
+    s32 moveFrame;
+
+    moveFrame = self->mMoveFrame;
+    frame = 10 - moveFrame;
+    if (moveFrame < 5) {
+        frame = moveFrame;
+    }
+    return lbl_805435FC * (f32)(frame * frame) / lbl_80543600;
+}
+
+#pragma exceptions reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void fn_803DD1A4(UnkSelectScreen* self) {
+    f32 ratio;
+    f32 offset;
+    s32 frame;
+    s32 moveFrame;
+
+    if (self->mColorFrame < 30) {
+        ratio = self->mColorFrame * self->mColorFrame / lbl_805435F8;
+    } else {
+        ratio = lbl_805435E8 - (self->mColorFrame - 30) * (self->mColorFrame - 30) / lbl_805435F8;
+    }
+
+    moveFrame = self->mMoveFrame;
+    frame = 10 - moveFrame;
+    if (moveFrame < 5) {
+        frame = moveFrame;
+    }
+    offset = lbl_805435FC * (frame * frame) / lbl_80543600;
+
+    if (self->unk_0x80 == 0) {
+        fn_80402E08(self->unk_0x50, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x54, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x58, lbl_80543604, offset);
+    } else {
+        fn_80402E08(self->unk_0x50, lbl_80543604, lbl_80543604);
+        fn_80402E08(self->unk_0x54, lbl_80543604, offset);
+        fn_80402E08(self->unk_0x58, self->unk_0x54->unk_0x08 - self->unk_0x50->unk_0x08, offset);
+    }
+
+    self->mScreen->search('Paccur01')->setAlpha(self->mCursorAlpha * ratio);
+    self->mScreen->search('Paccur02')->setAlpha(self->mCursorAlpha * ratio);
+}
 #pragma exceptions reset
 #pragma cplusplus reset

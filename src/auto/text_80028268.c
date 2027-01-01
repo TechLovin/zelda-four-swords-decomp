@@ -224,19 +224,17 @@ extern "C" u32 fn_800283E8(JASHeap* self, JASHeap* mother, u32 size) {
     size = (size + 0x1F) & ~0x1F;
     u32 tailOffset = fn_8002890C(mother);
     u32 curOffset = fn_80028848(mother);
-    u8* base;
     if (tailOffset + size <= curOffset) {
         JASHeap* tail = fn_800287BC(mother);
-        base = mother->mBase + tailOffset;
-        fn_800286DC(&mother->mTree, self, tail, base, size, false);
+        fn_800286DC(&mother->mTree, self, tail, mother->mBase + tailOffset, size, false);
         return TRUE;
     }
 
+    u8* base = mother->mBase;
     u32 bestSize = -1;
     u8* bestBase;
     bool found = false;
     JASHeap* next = 0;
-    base = mother->mBase;
     JSUTreeIterator it;
     for (it = mother->mTree.getFirstChild(); it != 0; ++it) {
         if (base >= mother->mBase + curOffset) {
@@ -249,11 +247,10 @@ extern "C" u32 fn_800283E8(JASHeap* self, JASHeap* mother, u32 size) {
             bestSize = freeSize;
             found = true;
         }
-        base = ((JASHeap*)it.getObject())->mBase;
-        base += ((JASHeap*)it.getObject())->mSize;
+        base = JASHeap_getEnd((JASHeap*)it.getObject());
     }
     if (base != mother->mBase && base < mother->mBase + curOffset) {
-        u32 freeSize = mother->mBase + mother->mSize - base;
+        u32 freeSize = JASHeap_getEnd(mother) - base;
         if (freeSize >= size && freeSize < bestSize) {
             bestBase = base;
             next = 0;

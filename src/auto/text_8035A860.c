@@ -81,3 +81,71 @@ static inline u8 isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bo
     }
     return result;
 }
+
+static inline BOOL isInsideMargin(const Rect* rect, const Vec3f* pos, f32 margin) {
+    f32 left = rect->left;
+    f32 top = rect->top;
+    f32 right = rect->right;
+    f32 bottom = rect->bottom;
+
+    left += margin;
+    right -= margin;
+    return isInside(pos, left, top, right, bottom) != 0;
+}
+
+/* Widens by up to 0.3, more at high speed and for short actors. */
+static inline f32 getStretch(const UnkActor_8035A860* self, f32 speed) {
+    f32 stretch = lbl_805428C4 * fabsf(sins(self->mAngle));
+
+    stretch *= fabsf(speed) / (self->mRect.bottom * fabsf(coss(self->mAngle)));
+    if (stretch > lbl_805428C4) {
+        stretch = lbl_805428C4;
+    }
+    return stretch;
+}
+
+void fn_8035A860(UnkActor_8035A860* self, s32 player, f32 speed) {
+    Vec3f scale;
+    Vec3f pos;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+    BOOL inside;
+
+    Vec3f_copy(&pos, fn_8023E724(player));
+    Vec3f_subFrom(&pos, &self->mPos);
+    pos.z = lbl_8054286C;
+
+    left = self->mRect.left;
+    top = self->mRect.top;
+    right = self->mRect.right;
+    bottom = self->mRect.bottom;
+    left += lbl_80542874;
+    right -= lbl_80542874;
+    inside = isInside(&pos, left, top, right, bottom) != 0;
+    if (inside) {
+        f32 stretch = lbl_805428C4 * fabsf(sins(self->mAngle)) *
+                      (fabsf(speed) / (self->mRect.bottom * fabsf(coss(self->mAngle))));
+        f32 size;
+
+        if (stretch > lbl_805428C4) {
+            stretch = lbl_805428C4;
+        }
+        if (self->unk_0x244 == 0) {
+            if (self->mAngle * speed >= lbl_8054286C) {
+                size = lbl_80542878 - stretch;
+            } else {
+                size = lbl_80542878 + stretch;
+            }
+        } else {
+            if (self->mAngle * speed >= lbl_8054286C) {
+                size = lbl_80542878 + stretch;
+            } else {
+                size = lbl_80542878 - stretch;
+            }
+        }
+        Vec3f_set(&scale, size, lbl_80542878, size);
+        fn_8022BE24(player, &scale);
+    }
+}

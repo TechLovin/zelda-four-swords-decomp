@@ -1847,6 +1847,58 @@ void fn_800E49BC(J3DNBTScaleInfo* __restrict dst, const J3DNBTScaleInfo* __restr
     dst->mScale[2] = src->mScale[2];
 }
 
+#pragma cplusplus on
+extern "C" void fn_800E49E0(void) {
+    if (lbl_8053AA28 == NULL) {
+        JFWSystem_firstInit();
+    }
+    lbl_8053AA44 = true;
+    fn_800790A8(lbl_80539E3C, lbl_80539E40, lbl_80539E44, lbl_80539E48, lbl_80539E4C);
+
+    JKRThread* thread = (JKRThread*)fn_80084370(sizeof(JKRThread));
+    if (thread != NULL) {
+        thread = fn_800855CC(thread, fn_80045214(), 4);
+    }
+    lbl_8053AA30 = thread;
+
+    fn_80092A98(lbl_80539E54);
+    JUTCreateFifo(lbl_80539E38);
+    fn_8008D110();
+
+    JUTDirectPrint* directPrint = fn_800898B0();
+    fn_80087ABC();
+    fn_80089FF0(directPrint);
+
+    JUTFont* font = (JUTFont*)fn_80084370(sizeof(JUTFont));
+    if (font != NULL) {
+        font = fn_80090DF0(font, lbl_80539E50, 0);
+    }
+    lbl_8053AA38 = font;
+
+    lbl_8053AA34 = fn_800891B8(0, 0);
+    fn_80089264(lbl_8053AA34, lbl_8053AA38);
+
+    lbl_8053AA3C = fn_80088B7C(0);
+    lbl_8053AA40 = fn_80087DC0(60, 200, 0);
+    lbl_8053AA40->setFont(lbl_8053AA38);
+    if (lbl_80539E54->efbHeight < 300) {
+        lbl_8053AA40->setFontSize(lbl_8053AA38->getWidth() * 0.85f, lbl_8053AA38->getHeight() * 0.5f);
+        lbl_8053AA40->setPosition(20, 25);
+    } else {
+        lbl_8053AA40->setFontSize(lbl_8053AA38->getWidth(), lbl_8053AA38->getHeight());
+        lbl_8053AA40->setPosition(20, 50);
+    }
+    lbl_8053AA40->setHeight(25);
+    lbl_8053AA40->setVisible(false);
+    lbl_8053AA40->setOutput(3);
+    fn_80088F88(lbl_8053AA40);
+    fn_80088F98(lbl_8053AA40);
+
+    void* buffer = fn_800838C8(lbl_8053AA2C, lbl_80539E58, 4);
+    fn_8008C944(buffer, lbl_80539E58);
+}
+#pragma cplusplus reset
+
 JFWDisplay* fn_800E4D30(JFWDisplay* self, s16 flag) {
     if (self != NULL) {
         self->vtable = lbl_8049BEA0;

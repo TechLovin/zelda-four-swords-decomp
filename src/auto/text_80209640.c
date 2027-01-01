@@ -84,8 +84,8 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
         }
     }
 
-    offsetX = sinShort(self->mAngle) * lbl_8053F938;
-    offsetY = cosShort(self->mAngle) * lbl_8053F938;
+    offsetX = lbl_8053F938 * sinShort(self->mAngle);
+    offsetY = lbl_8053F938 * cosShort(self->mAngle);
     if (aroundRight) {
         self->mPos.x = self->mRight.x;
         self->mPos.y = self->mRight.y;
@@ -99,3 +99,46 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
+    f32 oldX = self->mPos.x;
+    f32 oldY = self->mPos.y;
+
+    switch (self->mState) {
+        case 0:
+            if (moveStraight(self, self->unk_0x0C == 0)) {
+                self->mState = 1;
+            }
+            break;
+        case 1:
+            if (moveAround(self, self->unk_0x0C == 0)) {
+                self->mState = 2;
+            }
+            break;
+        case 2:
+            if (moveStraight(self, self->unk_0x0C != 0)) {
+                self->mState = 3;
+            }
+            break;
+        case 3:
+            if (moveAround(self, self->unk_0x0C != 0)) {
+                self->mState = 4;
+            }
+            break;
+        case 4:
+            if (self->unk_0x0C == 0) {
+                self->mPos.x += lbl_8053F91C;
+            } else {
+                self->mPos.x -= lbl_8053F91C;
+            }
+            break;
+    }
+
+    if (delta != NULL) {
+        delta->x = self->mPos.x;
+        delta->y = self->mPos.y;
+        delta->x -= oldX;
+        delta->y -= oldY;
+    }
+}
+#pragma cplusplus reset

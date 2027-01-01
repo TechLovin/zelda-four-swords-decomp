@@ -1781,6 +1781,73 @@ void fn_800E5C10(JFWDisplay* self, GXColor color) {
     fn_800E5C54(self, 0, 0, width, height, color);
 }
 #pragma cplusplus reset
+
+void fn_8004CF18(void);                                          /* VIFlush */
+void fn_8005B6AC(void);                                          /* GXInvalidateVtxCache */
+void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht);             /* GXSetDispCopySrc */
+void fn_8005C600(u16 width, u16 height);                         /* GXSetDispCopyDst */
+void fn_8005C788(u32 clamp);                                     /* GXSetCopyClamp */
+u16 fn_8005C7E0(u16 efbHeight, f32 yScale);                      /* GXGetNumXfbLines */
+f32 fn_8005C870(u16 efbHeight, u16 xfbHeight);                   /* GXGetYScaleFactor */
+u32 fn_8005CAA8(f32 vscale);                                     /* GXSetDispCopyYScale */
+void fn_8005CB74(GXColor color, u32 z);                          /* GXSetCopyClear */
+void fn_8005CBEC(u8 aa, const u8 samplePattern[12][2], u8 vf, const u8 vfilter[7]); /* GXSetCopyFilter */
+void fn_8005CDF4(s32 gamma);                                     /* GXSetDispCopyGamma */
+void fn_8005CE08(void* dest, u8 clear);                          /* GXCopyDisp */
+void fn_8005DEC4(void);                                          /* GXInvalidateTexAll */
+void fn_8005F50C(u8 updateEnable);                               /* GXSetAlphaUpdate */
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
+void fn_8005F5A0(s32 pixFmt, s32 zFmt);                          /* GXSetPixelFmt */
+void fn_8005F674(u8 dither);                                     /* GXSetDither */
+void fn_800E5FC4(JFWDisplay* self) {
+    u16 width;
+    u16 efbHeight;
+    f32 yScale;
+    u16 lines;
+    s32 bufferNum;
+    s32 i;
+
+    efbHeight = lbl_8053A980->mRenderMode->efbHeight;
+    width = lbl_8053A980->mRenderMode->fbWidth;
+    yScale = fn_8005C870(efbHeight, lbl_8053A980->mRenderMode->xfbHeight);
+    lines = fn_8005C7E0(efbHeight, yScale);
+
+    fn_8005CB74(self->mClearColor, self->mZClear);
+    fn_8005C508(0, 0, width, efbHeight);
+    fn_8005C600(width, lines);
+    fn_8005CAA8(yScale);
+    fn_8004CF18();
+    fn_8005CBEC(lbl_8053A980->mRenderMode->aa, lbl_8053A980->mRenderMode->sample_pattern, 1,
+                lbl_8053A980->mRenderMode->vfilter);
+    fn_8005C788(self->mClamp);
+    fn_8005CDF4(self->mGamma);
+    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
+    if (self->mEnableAlpha) {
+        fn_8005F50C(1);
+    }
+    fn_800E5BE4(self);
+    fn_8005DEC4();
+    fn_8005B6AC();
+
+    if (lbl_8053A980->mRenderMode->aa) {
+        fn_8005F5A0(2, 0); /* GX_PF_RGB565_Z16 */
+        fn_8005F674(1);
+    } else if (self->mEnableAlpha) {
+        fn_8005F5A0(1, 0); /* GX_PF_RGBA6_Z24 */
+        fn_8005F674(1);
+    } else {
+        fn_8005F5A0(0, 0); /* GX_PF_RGB8_Z24 */
+        fn_8005F674(0);
+    }
+
+    bufferNum = lbl_8053A998->mBufferNum;
+    for (i = 0; i < bufferNum; i++) {
+        fn_8005CE08(lbl_8053A998->mBuffer[i], 1);
+        fn_800E6224();
+    }
+}
+
+#pragma cplusplus reset
 void fn_800E6198(JFWDisplay* self) {
     s32 interval = lbl_8053A988;
     s32 frameTime = self->unk_0x30 * 2;

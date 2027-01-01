@@ -89,16 +89,6 @@ static inline const TBox2& getLayerBox(s32 layer) {
     return layer < 8 ? scene->unk_0xCC : scene->unk_0xDC;
 }
 
-// Same code as fn_8020609C
-static inline bool isOutsideLayerBox(const UnkActor* self) {
-    bool isOutside = false;
-
-    if (self->unk_0x094 == 1 && !fn_801CD2F8(self->mLayer) && !getLayerBox(self->mLayer).isInside(self->mPos)) {
-        isOutside = true;
-    }
-    return isOutside;
-}
-
 static inline bool isPlayerOnLayer(s32 player, s32 layer) {
     s32 playerLayer = fn_8023DE58(player);
 

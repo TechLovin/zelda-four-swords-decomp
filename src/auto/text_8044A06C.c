@@ -112,3 +112,29 @@ void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archi
 
 #pragma exceptions on
 
+#pragma cplusplus on
+extern "C" void fn_8044A06C(UnkFishingScreen* self) {
+    const ResTIMG* timg;
+
+    self->unk_0x13 &= ~1;
+    timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1CA0[0]);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C40[2]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C40[3]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C40[4]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C40[5]))->changeTexture(timg, 0);
+
+    self->unk_0x13 &= ~2;
+    timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1CA0[0]);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[4]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[5]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[6]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[7]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[8]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[9]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[10]))->changeTexture(timg, 0);
+    ((J2DPicture*)self->mScreen->search(lbl_80490C78[11]))->changeTexture(timg, 0);
+
+    self->mScreen->search(lbl_80490C40[6])->hide();
+    self->mScreen->search(lbl_80490C78[12])->hide();
+}
+#pragma cplusplus reset

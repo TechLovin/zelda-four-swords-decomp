@@ -143,16 +143,13 @@ extern "C" void fn_8028538C(UnkPlayer* self) {
     if (fn_802486A0(self) == 5 && self->unk_0x0BF0->unk_0xB4 != 0) {
         fn_802808E8(self, lbl_80540378);
     } else if (self->unk_0x122C <= 0) {
+        Vec3f offset;
         Vec3f step;
         Vec3f target;
 
         fn_8027FA08(self, &target);
-        step = target - self->mPos;
-        step.z = lbl_80540360;
         if (fn_80047090(&step) >= lbl_8054037C) {
-            Vec3f_normalize(&step);
-            Vec3f_scale(&step, lbl_8054037C);
-            Vec3f_addTo(&self->mPos, &step);
+            self->mPos.z = step.z;
         } else {
             self->mPos.x = target.x;
             self->mPos.y = target.y;

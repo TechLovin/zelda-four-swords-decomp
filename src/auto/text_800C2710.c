@@ -5300,6 +5300,35 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
 }
 
 #pragma cplusplus on
+inline J3DMaterial* J3DMaterialFactory::createLockedMaterial(J3DMaterial* material, int idx, u32 flags) const {
+    if (material == 0) {
+        material = new J3DLockedMaterial();
+        material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
+        material->mTexGenBlock = (J3DTexGenBlock*)new J3DTexGenBlockNull();
+        material->mTevBlock = (J3DTevBlock*)new J3DTevBlockNull();
+        material->mIndBlock = (J3DIndBlock*)new J3DIndBlockNull();
+        material->mPEBlock = (J3DPEBlock*)new J3DPEBlockNull();
+        material->mIndex = idx;
+        material->mMaterialMode = mpMaterialMode[idx];
+    }
+
+    material->mCurrentMtx = mpCurrentMtxInfo[idx];
+
+    material->mColorBlock->setMatColorOffset(mpPatchingInfo[idx].mMatColorOffset);
+    material->mColorBlock->setColorChanOffset(mpPatchingInfo[idx].mColorChanOffset);
+    material->mTexGenBlock->setTexMtxOffset(mpPatchingInfo[idx].mTexMtxOffset);
+    material->mTevBlock->setTexNoOffset(mpPatchingInfo[idx].mTexNoOffset);
+    material->mTevBlock->setTevRegOffset(mpPatchingInfo[idx].mTevRegOffset);
+    material->mPEBlock->setFogOffset(mpPatchingInfo[idx].mFogOffset);
+
+    if (material->mSharedDLObj == 0) {
+        material->mSharedDLObj = new J3DDisplayListObj();
+        J3DDisplayListInit* init = &mpDisplayListInit[idx];
+        fn_800BC2BC((J3DDisplayListObj*)material->mSharedDLObj, (void*)(init->mOffset + (u32)init), init->mSize);
+    }
+    return material;
+}
+
 extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags) {
     return self->createLockedMaterial(material, idx, flags);
 }

@@ -263,9 +263,9 @@ void fn_8021E8D0(UnkActor* self) {
             fn_801F3668(self);
         } else {
             self->unk_0x2D0 =
-                fn_8013CC50(self->mLayer, &self->mPos, 0x32C, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
+                fn_8013CC50(getLayer(self), &self->mPos, 0x32C, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
             self->unk_0x2D4 =
-                fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
+                fn_8013CC50(getLayer(self), &self->mPos, 0x184, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
             if (self->unk_0x2D0 != NULL) {
                 JPABaseEmitter_setGlobalPrmColor(self->unk_0x2D0, lbl_8046A7AC[self->mColor][0],
                                                  lbl_8046A7AC[self->mColor][1], lbl_8046A7AC[self->mColor][2]);

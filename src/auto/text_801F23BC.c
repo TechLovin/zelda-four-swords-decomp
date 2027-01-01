@@ -20,10 +20,6 @@ typedef struct UnkBox {
 
 typedef struct UnkActor UnkActor;
 
-extern const f32 lbl_8053F74C;
-extern const f32 lbl_8053F7A4;
-extern const f32 lbl_8053F7A8;
-
 u8 fn_801F172C(UnkActor* actor, s32 layer, Vec3f* pos, const UnkBox* box, Vec3f* outNormal, s32 arg5);
 
 static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {

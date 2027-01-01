@@ -99,4 +99,132 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 void* fn_802D6A9C(void);
 void fn_802D7704(void* self, s32 index, u8 arg2, s32 layer);
 }
+
+static inline void createEffect(UnkActor* self) {
+    Vec3f pos(self->mPos);
+
+    pos.y += lbl_8053C3E4;
+    fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+}
+
+static inline void hideLimt(s32 id) {
+    if (id >= 0) {
+        UnkActor* limt = fn_801F666C(fn_801F856C(), id);
+        if (limt != NULL && limt->mType == 'LIMT') {
+            limt->unk_0x11C = FALSE;
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
+    self->mPrevState = self->mState;
+    self->mState = state;
+    self->unk_0x338 = FALSE;
+
+    switch (state) {
+        case 0:
+            return 0;
+        case 1:
+            self->unk_0x338 = TRUE;
+            fn_801D22DC((AnimPlayer*)self->mAnim, 7, 2, 0);
+            break;
+        case 5: {
+            s32 index = self->unk_0x16C;
+            if (index != -1) {
+                fn_802D7704(fn_802D6A9C(), index, self->unk_0x1A8, self->mLayer);
+            }
+            fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
+            break;
+        }
+        case 6:
+            fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
+            break;
+        case 7: {
+            Vec3f pos(self->mPos);
+            pos.y += lbl_8053C3E4;
+            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+            fn_801D22DC((AnimPlayer*)self->mAnim, 9, 0, 0);
+            break;
+        }
+        case 8: {
+            Vec3f pos(self->mPos);
+            pos.y += lbl_8053C3E4;
+            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+            fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
+            break;
+        }
+        case 9:
+            fn_801D22DC((AnimPlayer*)self->mAnim, fn_80230CFC(self->mPlayerIndex), 2, 0);
+            break;
+        case 10:
+            fn_801D22DC((AnimPlayer*)self->mAnim, fn_80230CFC(self->mPlayerIndex), 2, 0);
+            break;
+        case 11:
+            fn_801D22DC((AnimPlayer*)self->mAnim, self->unk_0x098 + 10, 0, 0);
+            self->unk_0x2F8 = TRUE;
+            break;
+        case 12:
+            fn_801D22DC((AnimPlayer*)self->mAnim, 4, 0, 0);
+            fn_80458880(lbl_8053AF80, 0xA, self->mPlayerIndex);
+            for (s32 i = 0; i < 4; i++) {
+                fn_80230AD4(i);
+            }
+            break;
+        case 13: {
+            for (s32 i = 0; i < 4; i++) {
+                fn_80230224(i, 0);
+                if (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) {
+                    fn_8023764C(i, 0);
+                }
+            }
+            s32 id = self->unk_0x310;
+            if (id >= 0) {
+                UnkActor* limt = fn_801F666C(fn_801F856C(), id);
+                if (limt != NULL && limt->mType == 'LIMT') {
+                    limt->unk_0x11C = FALSE;
+                }
+            }
+            self->unk_0x308 = 0;
+            self->unk_0x310 = -1;
+            return 1;
+        }
+        case 14:
+            fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
+            lbl_8053AA80 = FALSE;
+            self->unk_0x108 = 4;
+            self->unk_0x2F8 = TRUE;
+            self->unk_0x30C = 0;
+            self->unk_0x310 = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &self->mPos, 0, -1, -1);
+            break;
+        case 15: {
+            if (self->mRailId > 0 && self->unk_0x320 == 0) {
+                fn_800FE3EC(&self->mRail, self->mRailId, self->mPos, self->mLayer);
+            }
+            fn_8023077C();
+            Vec3f pos(self->mPos);
+            pos.y += lbl_8053C3E4;
+            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+            break;
+        }
+        case 16:
+            fn_80230534(0);
+            fn_801D22DC((AnimPlayer*)self->mAnim, 7, 2, 0);
+            self->unk_0x338 = TRUE;
+            self->unk_0x318 = 0;
+            break;
+        case 17:
+            self->unk_0x338 = TRUE;
+            break;
+        case 2:
+        case 3:
+        case 4:
+            break;
+        default:
+            return 0;
+    }
+    fn_801D1F14((AnimPlayer*)self->mAnim, lbl_8053C3E0);
+    return 1;
+}
 #pragma cplusplus reset

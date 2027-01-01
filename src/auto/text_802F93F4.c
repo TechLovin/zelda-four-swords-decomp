@@ -108,17 +108,19 @@ static inline u16 makeColor(u8 r, u8 g, u8 b) {
     return (r << 10) | 0x8000 | (g << 5) | b;
 }
 
+/* rotate: red, green and blue become green, blue and red */
+static inline u16 packColor(u8 b, u8 g, u8 r, u8 rotate) {
+    if (rotate) {
+        return makeColor(b, r, g);
+    } else {
+        return makeColor(r, g, b);
+    }
+}
+
 static inline u16 tintColor(u16 color, f32 scale, f32 offset, u8 rotate) {
     if (color & 0x8000) {
-        u8 r = tintComponent((color >> 10) & 0x1F, scale, offset);
-        u8 g = tintComponent((color >> 5) & 0x1F, scale, offset);
-        u8 b = tintComponent(color & 0x1F, scale, offset);
-
-        if (rotate) {
-            color = makeColor(b, r, g);
-        } else {
-            color = makeColor(r, g, b);
-        }
+        color = packColor(tintComponent(color & 0x1F, scale, offset), tintComponent((color >> 5) & 0x1F, scale, offset),
+                          tintComponent((color >> 10) & 0x1F, scale, offset), rotate);
     }
     return color;
 }
@@ -135,7 +137,6 @@ static inline void tintPalettes(const u8* src, u8* dst, u32 size, u8 rotate) {
 
 #pragma cplusplus on
 extern "C" void fn_802F93F4(UnkStruct_802F9714* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate) {
-    u8* dst;
     s32 end;
 
     if (size == 0) {
@@ -149,10 +150,7 @@ extern "C" void fn_802F93F4(UnkStruct_802F9714* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    dst = self->mPalettes[index] + dstOffset;
-    convertPalettes(dst, expandData(self, src) + offset, end);
-
-    dst = self->mTintedPalettes[index] + dstOffset;
-    tintPalettes(dst, self->mPalettes[index] + dstOffset, end, rotate);
+    convertPalettes(expandData(self, src) + offset, self->mPalettes[index] + dstOffset, end);
+    tintPalettes(self->mPalettes[index] + dstOffset, self->mTintedPalettes[index] + dstOffset, end, rotate);
 }
 #pragma cplusplus reset

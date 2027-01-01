@@ -126,7 +126,8 @@ static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
         case 8:
             return 255;
         default:
-            height = self->mPos.z - lbl_8053EC00;
+            height = self->mPos.z;
+            height -= lbl_8053EC00;
             return lbl_8053EC10 * clamp01(height * lbl_8053EC04);
     }
 }
@@ -137,11 +138,10 @@ void fn_801BB618(UnkActor_801BB618* self) {
     switch (self->mState) {
         case 0:
         case 9:
-            break;
-        default:
-            UnkDrawParams_init(&params);
-            params.mPaletteMap.mColor.rgba.a = UnkActor_getAlpha(self);
-            fn_801F02BC(self, lbl_804693C4, self->unk_0x280 + 0x8A, lbl_8053EC08, lbl_8053EC08, &params, 0x407, 0, 0);
-            break;
+            return;
     }
+
+    UnkDrawParams_init(&params);
+    params.mPaletteMap.mColor.rgba.a = UnkActor_getAlpha(self);
+    fn_801F02BC(self, lbl_804693C4, self->unk_0x280 + 0x8A, lbl_8053EC08, lbl_8053EC08, &params, 0x407, 0, 0);
 }

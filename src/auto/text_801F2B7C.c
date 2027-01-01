@@ -80,7 +80,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 /* same as fn_801F2740 */
-static inline s32 getTouchingPlayers(UnkActor* self, s32 player) {
+static inline u8 getTouchingPlayers(UnkActor* self, s32 player) {
     s32 layer;
     u8 mask = 0;
     s32 i;
@@ -119,4 +119,36 @@ static inline u8 isPlayerOnOtherLayer(UnkActor* self, s32 player) {
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3) {
+    u8 mask = getTouchingPlayers(self, arg2);
+    s32 i;
+
+    if (mask) {
+        Vec2f center;
+
+        getCenter(self, &center);
+        for (i = 0; i < 4; i++) {
+            if (mask & (1 << i)) {
+                Vec2f pos;
+
+                if (isPlayerOnOtherLayer(self, i)) {
+                    Vec3f result;
+                    Vec3f worldPos;
+
+                    Vec3f_set(&worldPos, center.x, center.y, lbl_8053F740);
+                    fn_801CD0D0(&worldPos, &result);
+                    Vec2f_set(&pos, result.x, result.y);
+                } else {
+                    Vec2f_set(&pos, center.x, center.y);
+                }
+                if (arg1 == -100) {
+                    arg1 = self->unk_0x114;
+                }
+                fn_80238548(i, arg1, &pos, arg3);
+            }
+        }
+    }
+    return mask;
 }

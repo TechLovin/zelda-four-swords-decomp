@@ -106,6 +106,38 @@ public:
     /* 0x2B0 */ UnkStruct_80207B2C unk_0x2B0[4];
 };
 
+/* Everyone is registered: picks one to three different bits by the number of players */
+static inline void pickRandomBits(UnkActor_80207830* self) {
+    s32 values[4];
+    s32 i;
+    s32 remaining;
+    s32 pickCount = 1;
+
+    self->unk_0x2A8 = TRUE;
+    switch (fn_80138A30(lbl_8053AAF8)) {
+        case 3:
+            pickCount = 2;
+            break;
+        case 4:
+            pickCount = 3;
+            break;
+    }
+
+    for (i = 0; i < 4; i++) {
+        values[i] = i;
+    }
+    remaining = 4;
+    for (i = 0; i < pickCount; i++) {
+        s32 value = values[fn_801CD664(remaining)];
+
+        self->unk_0x2A9 |= 1 << value;
+        if (remaining > 0 && removeValue(values, remaining, value)) {
+            remaining--;
+        }
+    }
+    self->unkVirtual_0xA8();
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

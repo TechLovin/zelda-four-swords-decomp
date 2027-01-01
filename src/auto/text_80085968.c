@@ -439,12 +439,12 @@ extern "C" s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
     s32 bestLength;
     u32* end;
 
+    length = 0xFFFF;
+    bestLength = count == 0 ? 0 : 0xFFFF;
     end = (u32*)self->mBitmap + (self->mUnitCount + 31) / 32;
     inRun = false;
     start = -1;
-    length = 0xFFFF;
     bestStart = -1;
-    bestLength = count == 0 ? 0 : 0xFFFF;
 
     for (u32* word = (u32*)self->mBitmap; word <= end; word++) {
         u32 used = word != end ? *word : 0xFFFFFFFF;

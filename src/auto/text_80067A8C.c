@@ -1874,6 +1874,109 @@ s32 fn_8006A36C(s32 c) {
     return c == -1 ? -1 : lbl_80497DF0[(u8)c];
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline on /* a separate file in the original: __prep_buffer stays a call */
+u32 __fwrite(const void* buffer, u32 size, u32 count, FILE* file) {
+    u8* write_ptr;
+    u32 num_bytes;
+    u32 bytes_to_go;
+    u32 bytes_written;
+    int ioresult;
+    int always_buffer;
+
+    if (fwide(file, 0) == 0) {
+        fwide(file, -1);
+    }
+
+    bytes_to_go = size * count;
+    if (!bytes_to_go || file->file_state.error || file->file_mode.file_kind == 0) {
+        return 0;
+    }
+    if (file->file_mode.file_kind == 2) {
+        __stdio_atexit();
+    }
+
+    always_buffer = !file->file_mode.binary_io || file->file_mode.buffer_mode == 2 || file->file_mode.buffer_mode == 1;
+
+    if (file->file_state.io_state == 0) {
+        if (file->file_mode.io_mode & 2) {
+            if (file->file_mode.io_mode & 4) {
+                if (fseek(file, 0, 2)) {
+                    return 0;
+                }
+            }
+            file->file_state.io_state = 1;
+            __prep_buffer(file);
+        }
+    }
+    if (file->file_state.io_state != 1) {
+        file->file_state.error = 1;
+        file->buffer_len = 0;
+        return 0;
+    }
+
+    write_ptr = (u8*)buffer;
+    bytes_written = 0;
+    if (bytes_to_go && (file->buffer_ptr != file->buffer || always_buffer)) {
+        file->buffer_len = file->buffer_size - (file->buffer_ptr - file->buffer);
+        do {
+            u8* newline = NULL;
+
+            num_bytes = file->buffer_len;
+            if (num_bytes > bytes_to_go) {
+                num_bytes = bytes_to_go;
+            }
+            if (file->file_mode.buffer_mode == 1 && num_bytes) {
+                if ((newline = __memrchr(write_ptr, '\n', num_bytes)) != NULL) {
+                    num_bytes = newline + 1 - write_ptr;
+                }
+            }
+            if (num_bytes) {
+                memcpy(file->buffer_ptr, write_ptr, num_bytes);
+                write_ptr += num_bytes;
+                bytes_written += num_bytes;
+                bytes_to_go -= num_bytes;
+                file->buffer_ptr += num_bytes;
+                file->buffer_len -= num_bytes;
+            }
+            if (!file->buffer_len || newline != NULL || file->file_mode.buffer_mode == 0) {
+                ioresult = __flush_buffer(file, NULL);
+                if (ioresult) {
+                    file->file_state.error = 1;
+                    file->buffer_len = 0;
+                    bytes_to_go = 0;
+                    break;
+                }
+            }
+        } while (bytes_to_go && always_buffer);
+    }
+
+    if (bytes_to_go && !always_buffer) {
+        u8* save_buffer = file->buffer;
+        u32 save_size = file->buffer_size;
+
+        file->buffer = write_ptr;
+        file->buffer_size = bytes_to_go;
+        file->buffer_ptr = write_ptr + bytes_to_go;
+        if (__flush_buffer(file, &num_bytes) != 0) {
+            file->file_state.error = 1;
+            file->buffer_len = 0;
+        }
+        bytes_written += num_bytes;
+        file->buffer = save_buffer;
+        file->buffer_size = save_size;
+        __prep_buffer(file);
+        file->buffer_len = 0;
+    }
+
+    if (file->file_mode.buffer_mode != 2) {
+        file->buffer_len = 0;
+    }
+    return (bytes_written + size - 1) / size;
+}
+#pragma pop
+
 #pragma auto_inline off
 u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file) {
     u32 ret;

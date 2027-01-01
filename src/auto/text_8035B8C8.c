@@ -55,3 +55,40 @@ static inline void setPartParams(UnkStruct_8035B8C8* self, s32 index, s32 arg2, 
         part->unk_0x24C = arg4;
     }
 }
+
+void fn_8035B8C8(UnkStruct_8035B8C8* self) {
+    if (self->unk_0x240 > lbl_805428E0) {
+        self->unk_0x240 -= self->unk_0x258;
+    } else {
+        self->unk_0x240 = lbl_805428E0;
+    }
+    if (self->unk_0x254 < lbl_805428E4) {
+        self->unk_0x254 += self->unk_0x25C;
+    } else {
+        self->unk_0x254 = lbl_805428E4;
+    }
+
+    if (self->unk_0x260 == 240) {
+        s32 i;
+        setPartState(self, 0, 1);
+        setPartParams(self, 0, 0, 0, 0);
+        for (i = 1; i <= 6; i++) {
+            setPartState(self, i, 1);
+            setPartParams(self, i, 0, 8, 0);
+        }
+    } else if (self->unk_0x260 == 1) {
+        s32 i;
+        setPartState(self, 0, 3);
+        for (i = 1; i <= 6; i++) {
+            setPartState(self, i, 3);
+        }
+    } else {
+        UnkPart_8035B8C8* part = fn_801F666C(fn_801F856C(), self->mPartIds[5]);
+        if (part != NULL && part->unk_0x230 == 2 && part->unk_0x234 == 0) {
+            s32 i;
+            for (i = 1; i <= 6; i++) {
+                setPartState(self, i, 1);
+            }
+        }
+    }
+}

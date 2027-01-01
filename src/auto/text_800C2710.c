@@ -738,6 +738,11 @@ public:
     /* 0x58 */ virtual void setZCompLoc(u8 zCompLoc);
     /* 0x5C */ virtual void setZCompLoc(const u8* zCompLoc);
     /* 0x60 */ virtual u8 getZCompLoc();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void setFogOffset(u32 offset);
 };
 #pragma cplusplus reset
 

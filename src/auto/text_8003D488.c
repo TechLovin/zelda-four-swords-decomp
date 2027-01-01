@@ -399,7 +399,8 @@ struct JAUSectionBase {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x14]; /* rest of JKRDisposer */
     /* 0x18 */ JSUPtrLink mLink;
-    /* 0x28 */ u8 unk_0x28[0x8];
+    /* 0x28 */ u32 mSectionID;
+    /* 0x2C */ bool mIsBuilding;
     /* 0x30 */ JAUSectionHeap* mSectionHeap;
     /* 0x34 */ JAUBankTableLink* mBuildingBankTable;
 }; // size 0x38

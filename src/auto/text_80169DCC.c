@@ -147,10 +147,11 @@ static inline f32 invSqrt(f32 x) {
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
-    f32 scale = self->x * self->x + self->y * self->y;
+    f32 squared = lengthSquared(self->x, self->y);
 
-    if (!(scale <= lbl_8053D8D8 * lbl_80539D44[0])) {
-        scale = invSqrt(scale);
+    if (!(squared <= lbl_8053D8D8 * lbl_80539D44[0])) {
+        f32 scale = invSqrt(squared);
+
         self->x *= scale;
         self->y *= scale;
     }

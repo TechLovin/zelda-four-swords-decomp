@@ -80,6 +80,7 @@ extern const f32 lbl_805413E4;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern void* lbl_8053AD30;
 
+extern "C" {
 void* fn_801F856C(void); // actor manager
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 s32 fn_8022EA0C(s32 player);
@@ -95,6 +96,8 @@ UnkScene* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
 u32 fn_80309D6C(void* self, s32 port, u32 mask); // pressed
 s32 fn_8030AAF4(s32 player);
+void fn_802EB90C(UnkActor* self);
+}
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;

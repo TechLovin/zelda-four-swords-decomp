@@ -153,6 +153,10 @@ static inline f32 Vec2f_squared(const Vec2f* self) {
     return square(self->x) + square(self->y);
 }
 
+static inline BOOL Vec2f_isZero(const Vec2f* self) {
+    return Vec2f_squared(self) <= lbl_8053EFE0 * lbl_80539D44[0];
+}
+
 static inline void Vec2f_scale(Vec2f* self, f32 scale) {
     self->x *= scale;
     self->y *= scale;

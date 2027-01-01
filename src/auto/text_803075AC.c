@@ -38,7 +38,7 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 s32 fn_8022EA0C(s32 index);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 
-static inline u8 isPlayerActive(UnkStruct_8053AAF8* self, s32 index) {
+static inline BOOL isPlayerActive(UnkStruct_8053AAF8* self, s32 index) {
     return self->mPlayerMask & (u8)(1 << index);
 }
 
@@ -48,4 +48,59 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority, s32 player, u8 kind, u8 arg8, u8 arg9) {
+    s32 result = 0;
+    s32 i;
+    s32 j;
+    UnkEntry_80504A38* entry;
+
+    if (layer < 8 && layer != -1) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        s32 index = fn_8022EA0C(i);
+
+        if (!isPlayerActive(lbl_8053AAF8, i)) {
+            continue;
+        }
+        if (player != i && (player >= 0 || layer != fn_8023DE58(index))) {
+            continue;
+        }
+        entry = lbl_80505438[i];
+        for (j = 0; j < 40; entry++, j++) {
+            if (entry->mActive == 1 && entry->unk_0x04 == arg0) {
+                break;
+            }
+        }
+        if (j < 40) {
+            entry->mLayer = layer;
+            Vec3f_copy(&entry->mPos, pos);
+            entry->mTile = tile;
+            entry->unk_0x21 = arg4 != 0;
+            entry->unk_0x22 = arg8;
+            result = 1;
+        } else {
+            entry = lbl_80505438[i];
+            for (j = 0; j < 40; entry++, j++) {
+                if (entry->mActive == 0) {
+                    entry->mPriority = priority;
+                    entry->unk_0x04 = arg0;
+                    entry->mLayer = layer;
+                    entry->mPlayer = player;
+                    Vec3f_copy(&entry->mPos, pos);
+                    entry->mTile = tile;
+                    entry->unk_0x21 = arg4 != 0;
+                    entry->mKind = kind;
+                    entry->unk_0x23 = arg9;
+                    entry->unk_0x22 = arg8;
+                    entry->mActive = 1;
+                    result = 1;
+                    break;
+                }
+            }
+        }
+    }
+    return result;
 }

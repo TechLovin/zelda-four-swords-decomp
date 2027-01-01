@@ -16,21 +16,6 @@ struct JASTaskThread;
 struct JASWaveInfo {
     JASWaveInfo() { mBaseKey = 60; }
 
-    void operator=(const JASWaveInfo& other) {
-        mFormat = other.mFormat;
-        mBaseKey = other.mBaseKey;
-        unk_0x04 = other.unk_0x04;
-        mOffsetStart = other.mOffsetStart;
-        unk_0x0C = other.unk_0x0C;
-        unk_0x10 = other.unk_0x10;
-        unk_0x14 = other.unk_0x14;
-        unk_0x18 = other.unk_0x18;
-        unk_0x1C = other.unk_0x1C;
-        unk_0x20 = other.unk_0x20;
-        unk_0x22 = other.unk_0x22;
-        unk_0x24 = other.unk_0x24;
-    }
-
     /* 0x00 */ u8 mFormat;
     /* 0x01 */ u8 mBaseKey;
     /* 0x04 */ f32 unk_0x04;
@@ -559,19 +544,17 @@ extern "C" s32 fn_80032BAC(JASAramStream* self) {
 
 #pragma use_lmw_stmw on
 extern "C" void fn_80032D54(JASAramStream* self) {
-    s32 format;
+    JASWaveInfo waveInfo;
 
     switch (self->mFormat) {
         case 0:
-            format = 0;
+            waveInfo.mFormat = 0;
             break;
         case 1:
-            format = 3;
+            waveInfo.mFormat = 3;
             break;
     }
     for (int i = 0; i < self->mChannelNum; i++) {
-        JASWaveInfo waveInfo;
-        waveInfo.mFormat = format;
         waveInfo.unk_0x10 = -1;
         waveInfo.unk_0x14 = 0;
         waveInfo.unk_0x18 = self->mBufCount * (self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2);

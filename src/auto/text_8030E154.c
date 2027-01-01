@@ -129,9 +129,11 @@ static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
 
 /* three times the size, same center */
 static inline void UnkRect_expand(UnkRect* self) {
-    f32 width = self->right - self->left;
-    f32 height = self->bottom - self->top;
+    f32 height;
+    f32 width;
 
+    width = self->right - self->left;
+    height = self->bottom - self->top;
     self->left -= width;
     self->top -= height;
     self->right += width;
@@ -164,4 +166,100 @@ static inline void UnkView_endTransition(UnkView_8030E5BC* self) {
     self->unk_0x154.bottom = self->unk_0x190.bottom;
     self->unk_0x1B4.left = self->unk_0x1B4.top = lbl_805416C8;
     self->unk_0x1B4.right = self->unk_0x1B4.bottom = lbl_805416C8;
+}
+
+void fn_8030E154(UnkView_8030E5BC* self) {
+    UnkRect view;
+    UnkRect bounds;
+    Vec3f center;
+    Vec3f topLeft;
+    Vec3f topRight;
+    f32 distance;
+
+    UnkRect_copy(&bounds, &self->unk_0x154);
+
+    if (lbl_8053AAF8->unk_0x7E != 0) {
+        if (self->unk_0x179 != 0) {
+            self->unk_0x174 = 3;
+        } else {
+            self->unk_0x174 = 1;
+        }
+    } else if (self->unk_0x179 != 0) {
+        self->unk_0x174 = 3;
+    } else if (self->unk_0x17A != 0) {
+        self->unk_0x174 = 6;
+    } else if (self->unk_0x178 != 0) {
+        self->unk_0x174 = 2;
+    } else if (self->unk_0x17B != 0) {
+        self->unk_0x174 = 5;
+    } else if (self->unk_0x7F0 == 0) {
+        self->unk_0x174 = 4;
+    } else {
+        self->unk_0x174 = 0;
+    }
+
+    self->unk_0x179 = 0;
+    self->unk_0x178 = 0;
+    self->unk_0x17A = 0;
+    self->unk_0x17B = 0;
+
+    if (lbl_805416C8 == self->unk_0x1B4.left && lbl_805416C8 == self->unk_0x1B4.top &&
+        lbl_805416C8 == self->unk_0x1B4.right && lbl_805416C8 == self->unk_0x1B4.bottom) {
+        self->unk_0x7F5 = 0;
+    }
+
+    {
+        const UnkStruct_804AA8E8* params = &lbl_804AA8E8[self->unk_0x174];
+
+        if (self->unk_0x17C != 0) {
+            UnkRect_expand(&bounds);
+        }
+
+        if (self->unk_0x17D == 0) {
+            fn_8030CD18(self, &bounds, params, &self->unk_0x1B4, &view, &distance);
+
+            if (self->unk_0x1E8 != 0) {
+                f32 ratio = self->unk_0x1EC / lbl_80541720;
+                f32 endRatio;
+
+                ratio *= ratio;
+                endRatio = lbl_805416D8 - ratio;
+                view.left = ratio * view.left + endRatio * self->unk_0x1A0.left;
+                view.top = ratio * view.top + endRatio * self->unk_0x1A0.top;
+                view.right = ratio * view.right + endRatio * self->unk_0x1A0.right;
+                view.bottom = ratio * view.bottom + endRatio * self->unk_0x1A0.bottom;
+                distance = ratio * distance + endRatio * self->unk_0x1B0;
+
+                if (self->unk_0x1EC == 0) {
+                    UnkView_endTransition(self);
+                } else {
+                    self->unk_0x1EC--;
+                }
+            }
+
+            if (self->unk_0x17E != 0) {
+                self->unk_0x1B4.left = self->unk_0x1B4.top = lbl_805416C8;
+                self->unk_0x1B4.right = self->unk_0x1B4.bottom = lbl_805416C8;
+                UnkRect_copy(&view, &self->unk_0x180);
+                distance = lbl_805416E8 * (view.top + view.bottom) + lbl_80541714;
+                self->unk_0x17E = 0;
+            }
+
+            fn_8030CB10(self, &view, distance);
+            self->unk_0x858 = getFbWidth(lbl_8053A980) / (view.right - view.left);
+
+            Vec3f_set(&topLeft, view.left, view.top, distance);
+            Vec3f_set(&topRight, view.right, view.top, distance);
+            Vec3f_add(&center, &topLeft, &topRight);
+            Vec3f_scale(&center, lbl_805416E8);
+            fn_80459624(lbl_8053AF80, &center, self->mViewMtx, 0);
+        }
+    }
+
+    self->unk_0x7F0 = 0;
+    self->unk_0x7F4 = 0;
+    self->unk_0x7F5 = 0;
+    self->unk_0x840 = 0;
+    self->unk_0x17C = 0;
+    self->unk_0x17D = 0;
 }

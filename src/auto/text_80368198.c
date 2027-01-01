@@ -203,3 +203,38 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80368198(UnkObject_80368198* self) {
+    if (self->unk_0x270 != 0) {
+        if (self->unk_0x274 < 0x80) {
+            self->mAlpha -= 2.0f;
+        } else {
+            self->mAlpha += 2.0f;
+        }
+        if (self->mAlpha >= 255.0f) {
+            self->mAlpha = 255.0f;
+        } else if (self->mAlpha < 0.0f) {
+            self->mAlpha = 0.0f;
+        }
+        if (self->mPicture == 0) {
+            const ResTIMG* img = getTexture(lbl_8053A1C8);
+            self->mPicture = new J2DPicture(img);
+        }
+        fn_8013B490(lbl_8053AB10);
+        self->mPicture->setBlackWhite(JUTColor(0xFFFFFFFF), JUTColor(0));
+        self->mPicture->setAlpha(self->mAlpha);
+        self->mPicture->draw(0.0f, 0.0f, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980), false, false, false);
+        if (self->unk_0x274 == 0x80) {
+            self->unk_0x234 = 0;
+            self->unk_0x236 = 1;
+            self->unk_0x24C = 1;
+            fn_8036A65C(self);
+        } else if (self->unk_0x274 == 0) {
+            self->unk_0x270 = 0;
+            self->unkVirtual_0x60(0x26);
+            fn_801183BC(fn_8011921C());
+        }
+    }
+}
+#pragma cplusplus reset

@@ -82,7 +82,7 @@ struct UnkDrawParams {
 extern "C" {
 extern const char lbl_804667D8[]; /* "enemy_gc_sob.bin" */
 extern const f32 lbl_8053DA10;    /* 0.0f */
-extern const f32 lbl_8053DA14;    /* 1.0f */
+extern f32 lbl_8053DA14;          /* 1.0f, read again in each pass: not const */
 extern const f32 lbl_8053DA18;    /* 0.7f */
 
 f64 fn_8006FCD4(f64 x); /* cos */

@@ -74,15 +74,9 @@ extern "C" {
 extern f32 lbl_80539D38[]; // __float_nan
 extern s32 lbl_8053A100;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const f32 lbl_8053E5D0; /* 1.0f */
 extern const f32 lbl_8053E5D4; /* 0.0f */
-extern const f32 lbl_8053E5E8; /* 2.0f */
 extern const f32 lbl_8053E5F8; /* 50.0f */
 extern const f32 lbl_8053E5FC; /* 777.0f */
-extern const f64 lbl_8053E600; /* 0.5 */
-extern const f64 lbl_8053E608; /* 3.0 */
-extern const f64 lbl_8053E610; /* 0.0 */
-extern const f32 lbl_8053E618; /* 5.0f */
 extern const f32 lbl_8053E61C; /* 0.5f */
 
 void fn_801F3780(UnkActor* self, s32 arg1);

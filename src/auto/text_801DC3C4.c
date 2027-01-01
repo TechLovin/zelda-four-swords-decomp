@@ -140,34 +140,38 @@ static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) 
     return fn_801F8544(fn_801F856C(), type, layer, pos, params);
 }
 
-u8 fn_801DC3C4(UnkActor_801DC3C4* self) {
+extern "C" u8 fn_801DC3C4(UnkActor_801DC3C4* self) {
     u8 isHit = FALSE;
-    s32 i;
 
     if (self->mRect.right - self->mRect.left > lbl_8053F344 && self->mRect.bottom - self->mRect.top > lbl_8053F344) {
-        for (i = 0; i < 4; i++) {
+        for (s32 i = 0; i < 4; i++) {
             s32 type;
 
             if (i == fn_801F285C(self, 0, &type, 1, i)) {
                 fn_8023B6CC(i);
                 if (fn_801F37AC(self, 0, fn_8023E724(i), 0, type, i)) {
-                    s32 layer;
-                    u32 isSideView;
-                    s32 id;
-
                     isHit = TRUE;
                     self->unk_0x2A8++;
-                    layer = self->mLayer;
-                    isSideView = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
-                    id = spawnActor('RUPY', self->mLayer, &self->mPos, 2);
+                    s32 layer = self->mLayer;
+                    u32 isSideView = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+                    s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 2);
                     if (id >= 0) {
                         UnkActor_801DC3C4* rupee = fn_801F666C(fn_801F856C(), id);
 
                         if (rupee != NULL) {
+                            Vec3f velocity;
+                            Vec3f sideViewVelocity;
+
                             if (isSideView) {
-                                UnkActor_setSideViewVelocity(rupee);
+                                sideViewVelocity.z = lbl_8053F344;
+                                sideViewVelocity.y = lbl_8053F350 - lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                                sideViewVelocity.x = lbl_8053F348 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                Vec3f_copy(&rupee->mVelocity, &sideViewVelocity);
                             } else {
-                                UnkActor_setRandomVelocity(rupee);
+                                velocity.z = lbl_8053F358 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053F358;
+                                velocity.y = lbl_8053F354 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                velocity.x = lbl_8053F354 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                Vec3f_copy(&rupee->mVelocity, &velocity);
                             }
                         }
                     }

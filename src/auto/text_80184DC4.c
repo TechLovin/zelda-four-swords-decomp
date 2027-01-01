@@ -13,6 +13,12 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+// Vec3f seen as a pair and a single
+typedef struct PairedVec3f {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} PairedVec3f;
+
 typedef struct UnkActor_80184DC4 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ Vec3f mPos;
@@ -100,4 +106,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80184DC4(UnkActor_80184DC4* self) {
+    UnkDrawParams params;
+    Vec3f pos;
+    s32 i;
+
+    UnkDrawParams_init(&params);
+    i = 0;
+    Vec3f_copy(&pos, &self->mPos);
+    if (self->unk_0x260 >= 0) {
+        i = 1;
+    }
+    for (; i < 9; i++) {
+        self->mPos.x = self->unk_0x294[i].x;
+        self->mPos.y = self->unk_0x294[i].y;
+        self->mPos.z = self->unk_0x294[i].z;
+        params.unk_0x20 = 0;
+        params.unk_0x1D = -1;
+        fn_801F06F0(self, lbl_80466ED8, 0x13B, 1.0f, 1.0f, &params, 7);
+    }
+    self->mPos.x = pos.x;
+    self->mPos.y = pos.y;
+    self->mPos.z = pos.z;
+    params.unk_0x20 = 0;
+    params.unk_0x1D = 0;
+    fn_801F06F0(self, lbl_80466ED8, self->unk_0x264 + 0x134, 1.0f, 1.0f, &params, 0);
 }

@@ -151,14 +151,17 @@ static inline void UnkPlayer_playSound(UnkPlayer* player, u32 arg1) {
 /* same body as fn_8024C378 */
 static inline Vec3f* UnkPlayer_getMainPos(UnkPlayer* self) {
     if (self->mLayer == 8) {
-        UnkScene* scene = fn_802D6A9C();
-        f32 toLeft = scene->unk_0xCC.left;
-        f32 toTop = scene->unk_0xCC.top;
-        s32 layer = self->mLayer;
-        const UnkBox* box;
+        f32 toTop;
+        f32 toLeft;
         f32 fromLeft;
         f32 fromTop;
+        const UnkBox* box;
+        s32 layer;
+        UnkScene* scene = fn_802D6A9C();
 
+        toLeft = scene->unk_0xCC.left;
+        toTop = scene->unk_0xCC.top;
+        layer = self->mLayer;
         scene = fn_802D6A9C();
         if (layer < 8) {
             box = &scene->unk_0xCC;

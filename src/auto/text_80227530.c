@@ -5,8 +5,17 @@
 #pragma exceptions on
 
 #pragma cplusplus on
+extern "C" const f32 lbl_8053FF70; /* 8.0f */
+extern "C" const f32 lbl_8053FF74; /* 0.0f */
+extern "C" const f32 lbl_8053FF78; /* 1.0f */
+
 struct Vec3f {
     Vec3f() {}
+    Vec3f(f32 newX, f32 newY) {
+        x = newX;
+        y = newY;
+        z = lbl_8053FF74;
+    }
     Vec3f(f32 newX, f32 newY, f32 newZ) {
         x = newX;
         y = newY;
@@ -131,7 +140,14 @@ static inline s32 getParamsLayer(const UnkActor* self) {
 extern "C" void fn_80227530(UnkActor* self, Rect rect) {
     for (s32 i = 0; i < 4; i++) {
         fn_80226FC8(self, i);
-        Rect_CopyMoved(&rect, &self->mRect, self->mPos.x, self->mPos.y);
+        rect.left = self->mRect.left;
+        rect.top = self->mRect.top;
+        rect.right = self->mRect.right;
+        rect.bottom = self->mRect.bottom;
+        rect.left += self->mPos.x;
+        rect.top += self->mPos.y;
+        rect.right += self->mPos.x;
+        rect.bottom += self->mPos.y;
         if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
             s32 layer = getParamsLayer(self);
             s32 playerLayer = fn_8023DE58(i);
@@ -157,23 +173,37 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
             }
             u32 params = self->mParams;
             s32 type = params & 0x7F;
-            if (fn_802317F0(i, toLayer((params >> 24) & 7), &self->mPos, &self->unk_0x238, type) &&
-                self->unk_0x254 == 1) {
-                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
-                            i, self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
-                            i, self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, lbl_8053FF70 + self->mPos.y, lbl_8053FF74),
-                            i, self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, lbl_8053FF70 + self->mPos.y, lbl_8053FF74),
-                            i, self->mLayer, 0xC);
+            if (fn_802317F0(i, toLayer(params), &self->mPos, &self->unk_0x238, type) && self->unk_0x254 == 1) {
+                {
+                    Vec3f pos;
+
+                    pos.x = self->mPos.x - lbl_8053FF70;
+                    pos.y = self->mPos.y - lbl_8053FF70;
+                    pos.z = lbl_8053FF74;
+                    fn_802A3948(lbl_8053AC98, pos, i, self->mLayer, 0xC);
+                }
+                {
+                    Vec3f pos(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70, lbl_8053FF74);
+
+                    fn_802A3948(lbl_8053AC98, pos, i, self->mLayer, 0xC);
+                }
+                {
+                    Vec3f pos;
+
+                    Vec3f_Set(&pos, self->mPos.x - lbl_8053FF70, lbl_8053FF70 + self->mPos.y, lbl_8053FF74);
+                    fn_802A3948(lbl_8053AC98, pos, i, self->mLayer, 0xC);
+                }
+                fn_802A3948(lbl_8053AC98, Vec3f(8.0f + self->mPos.x, 8.0f + self->mPos.y, 0.0f), i, self->mLayer, 0xC);
                 if (self->unk_0x255 == 0) {
                     fn_8013CC50(self->mLayer, &self->mPos, 0x3E3, 0, -2, 0, 0, 1, lbl_8053FF78);
                     self->unk_0x255 = 1;
                 }
             }
         } else {
-            Rect_Expand(&rect, lbl_8053FF78);
+            rect.left -= lbl_8053FF78;
+            rect.top -= lbl_8053FF78;
+            rect.right += lbl_8053FF78;
+            rect.bottom += lbl_8053FF78;
             if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
                 self->unk_0x234[i] = 0;
             }

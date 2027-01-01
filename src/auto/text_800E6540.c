@@ -1272,6 +1272,8 @@ static inline void TVec3f_normalize(TVec3f* self) {
 }
 
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
+u8 fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work); // JPABaseParticle::canCreateChild
+void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_p
 void fn_800F2EEC(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_c
 void fn_800F2F60(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calcField
 

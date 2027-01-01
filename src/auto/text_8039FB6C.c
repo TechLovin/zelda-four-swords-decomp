@@ -150,11 +150,19 @@ struct UnkActor_8039FB28 {
 /* goes through the text first and finds its lines and pages (role inferred) */
 class UnkMeasureProcessor : public TProcessor {
 public:
-    void setParams(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
+    void set_0x1EA(s16 arg0, s16 arg1) {
         unk_0x1EA = arg0;
         unk_0x1EC = arg1;
-        unk_0x1E0 = arg2;
-        unk_0x1E4 = arg3;
+    }
+
+    void set_0x1E0(s32 arg0, s32 arg1) {
+        unk_0x1E0 = arg0;
+        unk_0x1E4 = arg1;
+    }
+
+    void setParams(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
+        set_0x1EA(arg0, arg1);
+        set_0x1E0(arg2, arg3);
     }
 
     void setTime(s32 minutes, s32 seconds) {
@@ -211,8 +219,11 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
     self->unk_0x2D6 = true;
 
     self->mMeasure.unk_0x38 = self->unk_0x2BC;
-    self->mMeasure.setParams(self->unk_0x2D8->unk_0x190, self->unk_0x2D8->unk_0x192, self->unk_0x2D8->unk_0x178,
-                             self->unk_0x2D8->unk_0x17C);
+    s32 unk_0x17C = self->unk_0x2D8->unk_0x17C;
+    s32 unk_0x178 = self->unk_0x2D8->unk_0x178;
+    s16 unk_0x192 = self->unk_0x2D8->unk_0x192;
+    s16 unk_0x190 = self->unk_0x2D8->unk_0x190;
+    self->mMeasure.setParams(unk_0x190, unk_0x192, unk_0x178, unk_0x17C);
     self->mMeasure.setTime(lbl_8053AD78->getMinutes(), lbl_8053AD78->getSeconds());
     TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
     fn_8007891C(&self->mMeasure, 0);

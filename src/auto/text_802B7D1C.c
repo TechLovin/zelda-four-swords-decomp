@@ -189,12 +189,14 @@ void fn_802B7D1C(UnkActor* self, s32 index, s32 state) {
         if (lbl_8053AAF8->unk_0x7F == 0) {
             s32 health = fn_80237774(self->mPlayer);
 
+            /* leaves the player one health point */
             if (health > 1) {
                 damage = health - 1;
+                damageType = 4;
             } else {
                 damage = 0;
+                damageType = 4;
             }
-            damageType = 4;
         }
 
         if (fn_8023F264(self->mPlayer) == 1 && !fn_80236B50(self->mPlayer)) {

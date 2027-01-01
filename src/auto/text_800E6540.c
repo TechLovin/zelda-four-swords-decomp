@@ -447,7 +447,7 @@ typedef struct JPAEmitterWorkData {
     /* 0x03C */ f32 mVolumeSweep;
     /* 0x040 */ s32 mCreateNumber;
     /* 0x044 */ s32 mVolumeEmitIdx;
-    /* 0x048 */ u8 unk_0x48[0x30];
+    /* 0x048 */ Mtx mDirectionMtx;
     /* 0x078 */ Mtx mGlobalSR;
     /* 0x0A8 */ Mtx mGlobalRot;
     /* 0x0D8 */ u8 unk_0xD8[0x30];

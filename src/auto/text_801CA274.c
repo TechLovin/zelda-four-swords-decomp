@@ -89,10 +89,6 @@ static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline f32 Vec2f_lengthSq(const Vec2f* self) {
-    return self->x * self->x + self->y * self->y;
-}
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -167,7 +163,7 @@ u8 fn_801CA274(UnkActor* self) {
     u8 result = 0;
 
     if (self->unk_0x564 != 3) {
-        u8 players = getPlayerMask(self->mPlayer);
+        s32 players = getPlayerMask(self->mPlayer);
 
         if (self->unk_0x528.mRect.right - self->unk_0x528.mRect.left > lbl_8053EF20 &&
             self->unk_0x528.mRect.bottom - self->unk_0x528.mRect.top > lbl_8053EF20) {
@@ -195,7 +191,7 @@ u8 fn_801CA274(UnkActor* self) {
                             fn_801C3B7C(self, 0x20);
                             self->mFlags |= 0x80000;
                         }
-                        players &= ~(1 << i);
+                        players = (u8)(players & ~(1 << i));
                     }
                 }
             }

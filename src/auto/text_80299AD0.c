@@ -231,16 +231,14 @@ static inline void setTiles(UnkActor* self) {
         self->mHasTiles = TRUE;
 
         Vec3f pos(self->mPos);
-        pos.x += self->mBox.x0;
-        pos.y += self->mBox.y0;
-        pos.x += lbl_80540678;
-        pos.y += lbl_80540678;
+        pos.add(self->mBox.x0, self->mBox.y0);
+        pos.add(lbl_80540678, lbl_80540678);
         pos.z = lbl_80540674;
 
         Vec3f tilePos(pos);
-        for (s32 i = 0; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             tilePos.y = pos.y;
-            for (s32 j = 0; j < 6; j++) {
+            for (int j = 0; j < 6; j++) {
                 fn_802A381C(lbl_8053AC98, &tilePos, 0, self->mTiles[i][j]);
                 fn_802A381C(lbl_8053AC98, &tilePos, 1, 0);
                 tilePos.y += lbl_8054067C;

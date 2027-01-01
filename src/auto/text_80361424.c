@@ -87,8 +87,8 @@ static inline void Mtx_setRotationY(Mtx mtx, u16 angle) {
     f32 cos = lbl_8052EBC0[angle >> 5].cos;
 
     mtx[1][1] = 1.0f;
-    mtx[0][0] = cos;
     mtx[0][2] = sin;
+    mtx[0][0] = cos;
     mtx[2][0] = -sin;
     mtx[2][2] = cos;
     mtx[0][1] = mtx[1][0] = mtx[1][2] = mtx[2][1] = 0.0f;

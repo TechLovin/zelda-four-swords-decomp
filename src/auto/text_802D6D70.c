@@ -276,6 +276,7 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 extern f32 lbl_80539D44[];        /* __float_epsilon */
+#define FLT_EPSILON (*(f32*)(s32*)lbl_80539D44)
 extern const f32 lbl_8054111C;    /* 0.0f */
 extern const f32 lbl_80541120;    /* 32.0f */
 

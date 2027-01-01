@@ -36,6 +36,7 @@ struct UnkActor {
 
 struct UnkColor {
     UnkColor() { set(0xFFFFFFFF); }
+    UnkColor(const UnkColor& other) { set(*(const u32*)&other.r); }
 
     UnkColor& operator=(const UnkColor& other) {
         r = other.r;
@@ -130,7 +131,7 @@ void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f3
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* __restrict params, s32 arg6, s32 arg7, u8 arg8) {
+extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6, s32 arg7, u8 arg8) {
     if (params != NULL && params->mPaletteMap.unk_0x10.a == 0) {
         return;
     }
@@ -152,8 +153,8 @@ extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32
             if (params != NULL) {
                 UnkDrawParams scaledParams(*params);
 
-                if (scaledParams.mMtx != NULL) {
-                    fn_800468F8(*scaledParams.mMtx, mtx, mtx);
+                if (params->mMtx != NULL) {
+                    fn_800468F8(*params->mMtx, mtx, mtx);
                 }
                 scaledParams.mMtx = &mtx;
                 fn_801F06F0(self, fileName, index, scaleX, scaleY, &scaledParams, arg6);

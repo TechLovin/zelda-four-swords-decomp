@@ -66,6 +66,16 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
 }
 #pragma cplusplus reset
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+static inline void Vec2f_sub(Vec2f* self, f32 x, f32 y) {
+    self->x -= x;
+    self->y -= y;
+}
+
 static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
     box->minX += x;
     box->minY += y;

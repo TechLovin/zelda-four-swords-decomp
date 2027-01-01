@@ -95,6 +95,10 @@ static inline f32 sqrtf(f32 x) {
     return x;
 }
 
+static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
+    return layer == fn_8023DE58(player);
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->x = src->x;
     dst->y = src->y;
@@ -108,6 +112,74 @@ void fn_8022ADCC(void);
 UnkScene* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 
+
+#pragma use_lmw_stmw on
+void fn_80181BC8(UnkActor* self, s32 direction, s32 step) {
+    s32 sprite = direction;
+    s32 frame = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+            switch (step) {
+            case 0:
+                if (fn_8023E724(i)->x < self->unk_0x00C.x) {
+                    sprite = 0;
+                } else {
+                    sprite = 1;
+                }
+                self->mPlayerTimer[i] = 0;
+                Vec3f_copy(&self->mPlayerPos[i], fn_8023E724(i));
+                Vec3f_copy(&self->mPlayerTargetPos[i], fn_8023E724(i));
+                self->mPlayerPos[i].z = 0.0f;
+                self->mPlayerTargetPos[i].z = 0.0f;
+                self->mPlayerMoving[i] = 0;
+                break;
+            case 1:
+                if (self->mPlayerMoving[i] == 1) {
+                    sprite = direction + 4;
+                }
+                if (self->mPlayerTimer[i] < 4) {
+                    frame = 0;
+                } else if (self->mPlayerTimer[i] < 8) {
+                    frame = 1;
+                } else if (self->mPlayerTimer[i] < 11) {
+                    frame = 2;
+                } else if (self->mPlayerTimer[i] < 14) {
+                    frame = 3;
+                } else if (self->mPlayerTimer[i] < 17) {
+                    frame = 4;
+                } else if (self->mPlayerTimer[i] < 20) {
+                    frame = 5;
+                } else {
+                    frame = 0;
+                    self->mPlayerTimer[i] = 20;
+                    sprite = 3;
+                }
+                fn_801F71A4(&self->mPlayerPos[i].y, self->mPlayerTargetPos[i].y, 0.3f, 1.0f);
+                if (self->mPlayerMoving[i] == 0) {
+                    f32 dx = fn_8023E724(i)->x - self->unk_0x00C.x;
+
+                    if (sqrtf(dx * dx) < 128.0f) {
+                        f32 dy = fn_8023E724(i)->y - self->mHomePos.y;
+
+                        if (sqrtf(dy * dy) < 80.0f) {
+                            self->mPlayerTargetPos[i].y = 30.0f + fn_8023E724(i)->y;
+                            self->mPlayerMoving[i] = 1;
+                        }
+                    }
+                } else {
+                    self->mPlayerTimer[i]++;
+                }
+                break;
+            }
+            if (step == 0 || self->mPlayerMoving[i] == 1) {
+                fn_80230498(i, &self->mPlayerPos[i], frame + lbl_804A1440[sprite], 0xFF, -0x80, -0x80, 1);
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 UnkActor* fn_80181FFC(UnkActor* self, s16 shouldDelete) {
     s32 i;

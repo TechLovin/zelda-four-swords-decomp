@@ -546,6 +546,8 @@ struct TVec2 {
         y += y_;
     }
 
+    bool isAbove(const TVec2& other) const { return (x >= other.x) && (y >= other.y) ? true : false; }
+
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
 };
@@ -2703,16 +2705,16 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
     fn_8009C230(self);
     self->mCursorX = self->unk_0x2C;
     self->mCursorY = self->unk_0x30;
-    u32 length = strlen(string);
+    int length = strlen(string);
     if (length >= lbl_8053A9A8) {
         length = lbl_8053A9A8 - 1;
         lbl_8053A9AC = true;
     }
-    u16 lineOffsets[256];
+    u16 lineOffsets[256 + 1]; // one per line and the 0xFFFF terminator
     TVec2 size;
     f32 textHeight = fn_8009B3AC(self, (const u8*)string, length, (int)width, lineOffsets, &size, alpha, false);
     f32 scale = self->mFontSizeY / self->mFont->getCellHeight();
-    f32 ascent = self->mFont->getAscent() * scale;
+    f32 ascent = scale * self->mFont->getAscent();
     textHeight += ascent;
     switch (vBinding) {
         case 2:

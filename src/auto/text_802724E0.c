@@ -116,3 +116,31 @@ static inline u8 isUnkCFCReady(UnkPlayer* player) {
     }
     return result;
 }
+
+u8 fn_802724E0(UnkPlayer* player, const UnkRect* area, s32 layer) {
+    UnkRect areaRect;
+    UnkRect playerRect;
+    s32 playerLayer;
+
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (layer != player->mLayer && (player->mLayer >= 8 || layer != 8)) {
+        return FALSE;
+    }
+    if (player->unk_0x010 > lbl_8054028C) {
+        return FALSE;
+    }
+    if (!(isState33Or34(player) && isUnkCFCReady(player)) && !fn_80251BFC(player, 0x19)) {
+        return FALSE;
+    }
+
+    UnkRect_copy(&areaRect, area);
+    UnkRect_toScreen(&areaRect, UnkScene_getRect(fn_802D6A9C(), layer));
+
+    UnkRect_copy(&playerRect, &player->unk_0x4D0);
+    playerLayer = player->mLayer;
+    UnkRect_toScreen(&playerRect, UnkScene_getRect(fn_802D6A9C(), playerLayer));
+
+    return UnkRect_intersects(&playerRect, &areaRect);
+}

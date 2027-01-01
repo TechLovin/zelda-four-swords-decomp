@@ -161,10 +161,6 @@ static inline void UnkActor_initTiles(UnkActor* self) {
     }
     self->unk_0x2B5 = 1;
 }
-
-static inline bool isInside(const Vec3f& pos, f32 left, f32 top, f32 right, f32 bottom) {
-    return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -120,3 +120,47 @@ static inline void Vec2f_rotate(Vec2f* self, s16 angle) {
     self->y = x * sinShort(angle) + self->y * cosShort(angle);
 }
 
+void fn_801DBCEC(UnkActor_801DBCEC* self) {
+    fn_801D0ED0(self);
+    self->unk_0x60 = lbl_8053F328;
+    self->unk_0x64 = lbl_8053F32C;
+    self->unk_0x68 = lbl_8053F330;
+    self->unk_0x6C = lbl_8053F330;
+    self->unk_0x80 = lbl_8053F2E0;
+    self->unk_0x84 = lbl_8053F2E0;
+    self->unk_0x88 = lbl_8053F300;
+    self->unk_0x8C = lbl_8053F300;
+    self->unk_0xB0 = 0x10101;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x20;
+    self->unk_0x114 = 2;
+    self->unk_0x194 = 1;
+    if (self->unk_0x16C == -1) {
+        s32 distance;
+        s16 angle = fn_801CD664(0x3800);
+        if (fn_801CD664(2) == 0) {
+            angle = -angle;
+        }
+        distance = fn_801CD664(60) + 1;
+        self->unk_0x2B4.x = lbl_8053F2E4;
+        self->unk_0x2B4.y = lbl_8053F334 * distance;
+        Vec2f_rotate(&self->unk_0x2B4, -angle);
+    }
+    self->mState = 0;
+    self->unk_0x24C = 0;
+    if (self->unk_0x16C == -1) {
+        self->unk_0x250 = fn_801CD664(1) + 1;
+    } else {
+        self->unk_0x250 = fn_801CD664(61) + 30;
+    }
+    self->unk_0x254 = lbl_8053F2E4;
+    self->unk_0x258 = lbl_8053F2E4;
+    fn_801D2608(&self->mAnim, lbl_8053A148, 1);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+    self->mAnim.speed = lbl_8053F338;
+    fn_801D1D60(&self->mAnim);
+    self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x258, 1, 0, 0, 0, 1, lbl_8053F2E0);
+    if (self->unk_0x16C == -1) {
+        fn_801DAF14(fn_801DAC6C(), self->unk_0x198);
+    }
+}

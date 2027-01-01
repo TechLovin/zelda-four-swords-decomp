@@ -24,27 +24,28 @@ struct TVec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
-struct Rect {
-    Rect() {}
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
 
+struct Rect {
     void set(const Rect& other) {
-        left = other.left;
-        top = other.top;
-        right = other.right;
-        bottom = other.bottom;
+        min.x = other.min.x;
+        min.y = other.min.y;
+        max.x = other.max.x;
+        max.y = other.max.y;
     }
 
     void move(const f32& x, const f32& y) {
-        left += x;
-        top += y;
-        right += x;
-        bottom += y;
+        min.x += x;
+        min.y += y;
+        max.x += x;
+        max.y += y;
     }
 
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
 }; // size 0x10
 
 struct UnkActor {
@@ -81,7 +82,9 @@ u8 fn_8038C678(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags
 
 #pragma cplusplus on
 extern "C" void fn_80318B84(UnkActor* self) {
-    Rect rect(self->unk_0x060);
+    Rect rect;
+
+    rect.set(self->unk_0x060);
     rect.move(self->mPos.x, self->mPos.y);
     fn_80239914(&rect, self->mLayer, self->mId);
 

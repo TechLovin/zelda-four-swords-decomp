@@ -39,12 +39,7 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = src->z;
 }
 
-static inline UnkActor_8021FDB8* getActor(s32 id) {
-    if (id < 0) {
-        return NULL;
-    }
-    return fn_801F666C(fn_801F856C(), id);
-}
+
 
 void fn_8021FDB8(UnkActor_8021FDB8* self) {
     s32 id = self->mActorId;

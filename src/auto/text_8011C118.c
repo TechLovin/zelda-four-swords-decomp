@@ -130,3 +130,25 @@ static inline void drawPlayerSprite(s32 layer, Vec3f* pos, s32 index) {
         fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053C7F8, lbl_8053C7F8, NULL);
     }
 }
+
+void fn_8011C118(UnkActor_8011C118* self) {
+    UnkDrawParams params;
+    s32 index;
+    Vec3f* pos;
+
+    fn_8010DF58(self);
+    UnkDrawParams_init(&params);
+    params.unk_0x2E = 0x40;
+    index = self->unk_0x280;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 7, lbl_80464B84, index, 0);
+    }
+
+    index = self->unk_0x280;
+    pos = &self->mPos;
+    if (self->mLayer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80464B84);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053C7F8, lbl_8053C7F8, NULL);
+    }
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x280, 0, 1, -1, 0, 0, 0);
+}

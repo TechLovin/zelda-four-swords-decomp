@@ -142,8 +142,6 @@ void fn_80103A90(UnkActor_80103F9C* self) {
             switch (self->unk_0x230) {
                 case 2:
                     break;
-                case 1:
-                    break;
                 case 0:
                     if (self->unkVirtual_0x34()) {
                         self->unk_0x230 = 2;
@@ -153,6 +151,8 @@ void fn_80103A90(UnkActor_80103F9C* self) {
                         fn_801F0E34(self, 0x30001, 0);
                     }
                     break;
+                case 1:
+                    return;
             }
             break;
     }

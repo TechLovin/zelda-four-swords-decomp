@@ -66,11 +66,34 @@ typedef struct JASTrack {
     /* 0x080 */ u16 mRegisters[0x56]; /* register block written by fn_80033098; real length unknown */
     /* 0x12C */ struct JASTrack* mParent;
     /* 0x130 */ struct JASTrack* mChildren[16];
-    /* 0x170 */ u8 unk_0x170[0xBC];
+    /* 0x170 */ u8 unk_0x170[0x70];
+    /* 0x1E0 */ f32 mVibDepth;
+    /* 0x1E4 */ f32 mVibPitch;
+    /* 0x1E8 */ f32 mTremDepth;
+    /* 0x1EC */ f32 mTremPitch;
+    /* 0x1F0 */ u16 mVibDelay;
+    /* 0x1F2 */ u16 mTremDelay;
+    /* 0x1F4 */ u8 unk_0x1F4[0x24];
+    /* 0x218 */ f32 unk_0x218; /* scales the pan */
+    /* 0x21C */ f32 mTempoRate;
+    /* 0x220 */ u32 mSkipSamples;
+    /* 0x224 */ u16 mDirectRelease;
+    /* 0x226 */ u16 mTempo;
+    /* 0x228 */ u16 mTimebase;
+    /* 0x22A */ s8 unk_0x22A; /* transpose */
+    /* 0x22B */ u8 unk_0x22B;
     /* 0x22C */ u16 unk_0x22C;
     /* 0x22E */ u16 unk_0x22E;
-    /* 0x230 */ u8 unk_0x230[0x20];
+    /* 0x230 */ u8 unk_0x230;
+    /* 0x231 */ u8 mNoteOnPrio;
+    /* 0x232 */ u8 mReleasePrio;
+    /* 0x233 */ u8 mGateRate;
+    /* 0x234 */ u8 unk_0x234[0xC];
+    /* 0x240 */ s32 unk_0x240;
+    /* 0x244 */ u8 unk_0x244[0xC];
 } JASTrack; /* size: 0x250 */
+
+extern void fn_8003875C(JASTrack* track, u16 timebase);
 
 extern u8 fn_80039A44(JASTrackPort* port, u32 index);
 extern void fn_80033098(u16* registers, s32 index, u32 value);
@@ -624,6 +647,76 @@ s32 fn_80034CAC(void* unused, JASTrack* track) {
     fn_80028F54("");
     return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80034E3C(void* unused, JASTrack* track) {
+    char buffer[128];
+    u32 values[4];
+    u8 types[4];
+    u32 count = 0;
+    u32 i;
+
+    for (i = 0; i < 128; i++) {
+        buffer[i] = JASSeqReader_readByte(&track->mReader);
+        if (buffer[i] == '\0') {
+            break;
+        }
+        if (buffer[i] == '\\') {
+            buffer[i] = JASSeqReader_readByte(&track->mReader);
+            if (buffer[i] == '\0') {
+                break;
+            }
+            switch (buffer[i]) {
+            case 'n':
+                buffer[i] = '\r';
+                break;
+            }
+        } else if (buffer[i] == '%') {
+            i++;
+            buffer[i] = JASSeqReader_readByte(&track->mReader);
+            if (buffer[i] == '\0') {
+                break;
+            }
+            switch (buffer[i]) {
+            case 'd':
+                types[count] = 0;
+                break;
+            case 'x':
+                types[count] = 1;
+                break;
+            case 's':
+                types[count] = 2;
+                break;
+            case 'r':
+                types[count] = 3;
+                buffer[i] = 'd';
+                break;
+            case 'R':
+                types[count] = 4;
+                buffer[i] = 'x';
+                break;
+            }
+            count++;
+        }
+    }
+
+    for (i = 0; i < count; i++) {
+        values[i] = JASSeqReader_readByte(&track->mReader);
+        switch (types[i]) {
+        case 2:
+            values[i] += (u32)track->mReader.mBase;
+            break;
+        case 3:
+        case 4:
+            values[i] = fn_80033984(unused, track, (u8)values[i]);
+            break;
+        }
+    }
+    fn_80028F54(buffer, values[0], values[1], values[2], values[3]);
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 #pragma readonly_strings reset
 #pragma use_lmw_stmw reset
 

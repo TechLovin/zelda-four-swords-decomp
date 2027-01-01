@@ -36,3 +36,25 @@ u8 fn_8022E438(s32 index, s32 otherIndex);
 u8 fn_8024E060(UnkPlayer* player);
 u8 fn_8024DCD0(UnkPlayer* player);
 
+u8 fn_802308E0(s32 index) {
+    s32 i;
+    s32 j;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_8022E438(index, i) && !fn_8024E060(lbl_8053AC90->unk_0x4[i])) {
+            return 0;
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        if (isPlayerActive(j) && fn_8022E438(index, j) && !fn_8024DCD0(lbl_8053AC90->unk_0x4[j])) {
+            return 0;
+        }
+    }
+    return 1;
+}

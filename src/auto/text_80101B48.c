@@ -71,10 +71,8 @@ extern const char lbl_80463BA0[];
 
 void fn_801F06F0(UnkActor_80101B48* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
-static inline void UnkGeldmanScreen_setTime(u8 seconds, u8 hundredths) {
-    lbl_8053AF18->unk_0x30 = seconds;
-    lbl_8053AF18->unk_0x31 = hundredths;
-    lbl_8053AF18->unk_0x32 |= 0x10;
+static inline void UnkGeldmanScreen_setFlag(u8 flag) {
+    lbl_8053AF18->unk_0x32 |= flag;
 }
 
 static inline void UnkGeldmanScreen_setFrames(s32 frames) {
@@ -135,11 +133,11 @@ void fn_80101B48(UnkActor_80101B48* self) {
         }
     } else {
         self->unk_0x010 = self->unk_0x250 + self->unk_0x258;
-        fn_801F06F0(self, lbl_80463BA0, self->unk_0x246 + self->unk_0x247 * 2 + 0x311, 1.0f, 1.0f, NULL, 0);
+        fn_801F06F0(self, lbl_80463BA0, self->unk_0x247 * 2 + self->unk_0x246 + 0x311, 1.0f, 1.0f, NULL, 0);
         if (self->unk_0x230 == 5 || (self->unk_0x230 == 6 || self->unk_0x230 == 7) || self->unk_0x230 == 8) {
             s32 i;
 
-            UnkGeldmanScreen_setTime(self->unk_0x23C / 60, (f32)(self->unk_0x23C % 60) / 0.6f);
+            UnkGeldmanScreen_setFrames(self->unk_0x23C);
             for (i = 0; i < self->unk_0x244; i++) {
                 lbl_8053AF18->unk_0x32 |= (u8)(1 << i);
                 lbl_8053AF18->unk_0x2C[i] = self->unk_0x260[i];

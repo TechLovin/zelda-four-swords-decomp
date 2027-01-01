@@ -60,19 +60,51 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
-/* line of the next icon in its page */
-static inline s32 getNextIconLine(UnkStruct_8039D0DC* self) {
-    return self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
+static inline u8 getIconLine(UnkStruct_8039A510* self, s32 icon) {
+    return self->unk_0x1EE[icon];
+}
+
+/* first line of a page */
+static inline s32 getPageLine(UnkStruct_8039A510* self, s32 page) {
+    return self->unk_0x202[page];
 }
 
 /* appends the position of the next icon: each icon has its own range of codes */
 static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-    self->unk_0x2C0[self->unk_0x2D0++] = offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4] + base;
+    self->unk_0x2C0[self->unk_0x2D0++] = base + (offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4]);
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-    if (self->unk_0x2D8->unk_0x1A1 && getNextIconLine(self) == 0) {
-        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLine(self) + base + 0x21;
+    if (self->unk_0x2D8->unk_0x1A1 && getIconLine(&self->unk_0x038, self->unk_0x2D4) -
+                                              getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C) - 1 == 0) {
+        self->unk_0x2C0[self->unk_0x2D0++] = base + 0x20 + getIconLine(&self->unk_0x038, self->unk_0x2D4) -
+                                             getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
     } else {
-        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLine(self) + base + 0x20;
+        self->unk_0x2C0[self->unk_0x2D0++] = base + 0x1F + getIconLine(&self->unk_0x038, self->unk_0x2D4) -
+                                             getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
     }
+}
+
+extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
+    s32 offset = 0;
+    s32 line = self->unk_0x2CC;
+
+    if (!isLineFlagSet(&self->unk_0x038, line) &&
+        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
+        offset = (LINE_LENGTH - self->unk_0x038.unk_0x22D[line]) / 2;
+    }
+
+    switch (self->unk_0x2D4) {
+        case 0:
+            addIconPos(self, offset, 0);
+            break;
+        case 1:
+            addIconPos(self, offset, 0x40);
+            break;
+        case 2:
+            addIconPos(self, offset, 0x80);
+            break;
+    }
+
+    self->unk_0x2D8->unk_0x3B2[self->unk_0x2D4] = arg1;
+    self->unk_0x2D4++;
 }

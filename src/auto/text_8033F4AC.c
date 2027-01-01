@@ -22,13 +22,6 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
-extern "C" {
-extern const f32 lbl_80542258; // 0.1f
-extern const f32 lbl_8054225C; // 0.5f
-extern const f32 lbl_80542260; // 0.0f
-extern const f32 lbl_80542264;
-}
-
 struct UnkBox {
     f32 getCenterX() const { return 0.5f * (left - right) + right; }
     f32 getCenterY() const { return 0.5f * (top - bottom) + bottom; }

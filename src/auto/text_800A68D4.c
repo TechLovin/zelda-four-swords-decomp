@@ -2990,6 +2990,72 @@ extern "C" bool fn_800AB6C4(J2DTevBlock8* self, u32 index, JUTTexture* texture) 
     return true;
 }
 
+extern "C" bool fn_800AB85C(J2DTevBlock8* self, u32 index, const ResTIMG* img) {
+    if (index >= 8) {
+        return false;
+    }
+
+    u8 tlutName = 0;
+    if (img != NULL && img->indexTexture != 0) {
+        u8 usedTluts = 0;
+        for (u32 i = 0; i < 8; i++) {
+            if (i != index && self->mTexture[i] != NULL) {
+                const ResTIMG* otherImg = self->mTexture[i]->getTexInfo();
+                if (otherImg != NULL && otherImg->indexTexture != 0) {
+                    s32 base = 0;
+                    s32 otherTlut = self->mTexture[i]->mTlutName;
+                    if (otherTlut >= 0x10) {
+                        base = 0x10;
+                    }
+                    u8 tlut = otherTlut - base;
+                    if (tlut < 8) {
+                        usedTluts |= 1 << tlut;
+                    }
+                }
+            }
+        }
+        for (u8 i = 0; i < 4; i++) {
+            if ((usedTluts & (1 << i)) == 0) {
+                tlutName = i;
+                break;
+            }
+        }
+    }
+
+    if (self->mTexture[index] == NULL) {
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, tlutName);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        } else {
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else if (self->mUndeleteFlag & (1 << index)) {
+        if (img != NULL) {
+            fn_800923D8(self->mTexture[index], img, tlutName);
+        } else {
+            dtor_80092364(self->mTexture[index], 1);
+            self->mTexture[index] = 0;
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else {
+        self->mTexture[index] = 0;
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, 0);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        }
+    }
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+
 #pragma use_lmw_stmw on
 extern "C" bool fn_800ABB40(J2DTevBlock8* self, u32 index, JUTTexture* texture) {
     if (index >= 8) {

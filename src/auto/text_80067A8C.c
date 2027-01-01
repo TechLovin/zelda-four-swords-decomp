@@ -4746,7 +4746,7 @@ void* dtor_8007734C(void** self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" BOOL fn_800773AC(TParseResource* self, const void** data, u32* blockNum, u32 flags) {
-    const TResourceHeader* header = (const TResourceHeader*)*data;
+    TResourceHeader* header = (TResourceHeader*)*data;
 
     *data = header + 1;
     *blockNum = header->mBlockNum;

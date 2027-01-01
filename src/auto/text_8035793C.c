@@ -52,11 +52,6 @@ public:
 
 extern "C" {
 extern f32 lbl_80539D44[]; // __float_epsilon
-extern const f32 lbl_80542820; /* 32.0f */
-extern const f32 lbl_80542824;
-extern const f32 lbl_80542828;
-extern const f32 lbl_8054282C;
-extern const f32 lbl_80542830;
 
 s32 fn_801F2718(UnkActor* self, u32 type);
 void* fn_801F666C(void* manager, s32 id);
@@ -119,7 +114,7 @@ void fn_8035793C(UnkActor* self) {
     s32 id = fn_801F2718(self, 'MRTA');
 
     if (id >= 0 && (actor = (UnkActorMRTA*)fn_801F666C(fn_801F856C(), id)) != NULL && isStill(actor) == true &&
-        distanceToCenter(&self->mPos, actor) < lbl_80542830) {
+        distanceToCenter(&self->mPos, actor) < 4.0f) {
         if (!self->unkVirtual_0x34()) {
             self->unkVirtual_0x30(0xFF, true);
         }

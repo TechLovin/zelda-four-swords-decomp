@@ -47,8 +47,11 @@ s32 fn_800FE090(UnkStruct_800FD498* self, const Vec3f& pos, Vec3f* target);
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline u8 UnkEntry_canTurnFreely(const UnkEntry_800FD498* entry) {

@@ -100,8 +100,8 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
@@ -126,5 +126,119 @@ static inline f32 getDistanceXY(const Vec3f* a, const Vec3f* b) {
     f32 dy = a->y - b->y;
 
     return fastSqrt(square(dx) + square(dy));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80120174(UnkActor* self, s32 state) {
+    self->unk_0x330 = FALSE;
+
+    switch (state) {
+        case 0:
+            self->unk_0x330 = TRUE;
+            fn_801D22DC((AnimPlayer*)self->anim, 7, 2, 0);
+            break;
+        case 2:
+            self->unk_0x3C8 = 0;
+            self->unk_0x330 = TRUE;
+            fn_801220C4(self);
+            break;
+        case 3:
+            self->unk_0x330 = TRUE;
+            break;
+        case 4:
+            self->unk_0x331 = FALSE;
+            break;
+        case 5: {
+            self->unk_0x330 = TRUE;
+            s32 layer = self->mLayer;
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+                fn_801D22DC((AnimPlayer*)self->anim, 6, 2, 0);
+            } else {
+                fn_801D22DC((AnimPlayer*)self->anim, 7, 2, 0);
+            }
+            break;
+        }
+        case 7:
+            self->unk_0x11E = TRUE;
+            break;
+        case 8: {
+            fn_801F3668(self);
+            u32 params = self->mParams | 4;
+            params |= fn_8012285C(self) << 3;
+            fn_801F9484(fn_801F856C(), 'FAZR', self->mLayer, &self->mPos, params, -1, -1);
+            break;
+        }
+        case 9:
+            fn_8012202C(self);
+            break;
+        case 10:
+            fn_80121FA8(self);
+            fn_801D22DC((AnimPlayer*)self->anim, 2, 2, 0);
+            break;
+        case 11:
+            fn_801D22DC((AnimPlayer*)self->anim, fn_80230CFC(fn_8012285C(self)), 2, 0);
+            break;
+        case 12:
+            fn_801D22DC((AnimPlayer*)self->anim, fn_80230CFC(fn_8012285C(self)), 2, 0);
+            break;
+        case 13: {
+            Vec3f railPos;
+            Vec3f otherRailPos;
+
+            Vec3f_copy(&railPos, &self->mPos);
+            Vec3f_copy(&otherRailPos, &self->mPos);
+
+            s32 id = fn_801F7A08(fn_801F856C(), 'RAIL');
+            while (id != -1) {
+                UnkActor* rail = fn_801F666C(fn_801F856C(), id);
+                if (rail == 0) {
+                    break;
+                }
+                s32 railId = (rail->mParams >> 8) & 0xFF;
+                if (railId == self->mRailId) {
+                    Vec3f_copy(&railPos, &rail->mPos);
+                } else if (railId == self->mOtherRailId) {
+                    Vec3f_copy(&otherRailPos, &rail->mPos);
+                }
+                id = fn_801F78F4(fn_801F856C(), 'RAIL', id);
+            }
+
+            f32 distance = getDistanceXY(&self->mPos, &railPos);
+            f32 otherDistance = getDistanceXY(&self->mPos, &otherRailPos);
+            if (distance > otherDistance) {
+                if (self->unk_0x3C4) {
+                    fn_80127ED8(fn_801283E8(), &otherRailPos);
+                } else {
+                    fn_80127E20(fn_801283E8(), &otherRailPos);
+                }
+                self->mRailId = self->mOtherRailId;
+            } else {
+                if (self->unk_0x3C4) {
+                    fn_80127ED8(fn_801283E8(), &railPos);
+                } else {
+                    fn_80127E20(fn_801283E8(), &railPos);
+                }
+            }
+            fn_80121D68(self);
+            fn_801220C4(self);
+            break;
+        }
+        case 14:
+            self->unk_0x3C8 = 0;
+            break;
+        case 15: {
+            s32 flag = self->getFlagIndex();
+            fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+            self->unk_0x11E = FALSE;
+            self->unk_0x11D = FALSE;
+            self->unk_0x11C = FALSE;
+            lbl_80539F30 = -1;
+            fn_80131EE4(fn_80131F0C());
+            break;
+        }
+    }
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C964);
+    fn_80123E80(self, state);
 }
 #pragma cplusplus reset

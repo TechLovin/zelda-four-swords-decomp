@@ -144,16 +144,6 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
-/* leaves the player one health point */
-static inline s32 getNonLethalDamage(s32 player) {
-    s32 health = fn_80237774(player);
-
-    if (health > 1) {
-        return health - 1;
-    }
-    return 0;
-}
-
 static inline s32 UnkActor_getLayer(const UnkActor* self) {
     return self->mLayer;
 }

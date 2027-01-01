@@ -480,11 +480,7 @@ static inline JAISe* JAISe_new(JAISeMgr* self, u32 priority) {
 
 /* JAISeMgr::newSe_ */
 static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) {
-    s32 index = category;
-    if (category < 0) {
-        index = 0;
-    }
-    JAISeCategoryMgr* categoryMgr = &self->mCategories[index];
+    JAISeCategoryMgr* categoryMgr = JAISeMgr_getCategory(self, category);
     if (!JAISeCategoryMgr_isAcceptable(categoryMgr, priority)) {
         return 0;
     }

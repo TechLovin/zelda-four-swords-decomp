@@ -158,15 +158,7 @@ static inline void Vec2f_scale(Vec2f* self, f32 scale) {
     self->y *= scale;
 }
 
-static inline void Vec2f_normalize(Vec2f* self) {
-    if (!Vec2f_isZero(self)) {
-        f32 scale = lengthSquared(self->x, self->y);
-
-        scale = invSqrt(scale);
-        Vec2f_scale(self, scale);
-    }
-}
-
+/* Creates an actor that flies at the closest player within range (0 = any distance) */
 u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
     s32 player = getClosestPlayer(self, &self->mPos, range);
     s32 id;

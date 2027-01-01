@@ -445,7 +445,7 @@ typedef struct J2DTextBoxEx {
     /* 0x4C */ virtual void unk_0x4C();
     /* 0x50 */ virtual void unk_0x50();
     /* 0x54 */ virtual void unk_0x54();
-    /* 0x58 */ virtual void unk_0x58();
+    /* 0x58 */ virtual void rewriteAlpha();
     /* 0x5C */ virtual void unk_0x5C();
     /* 0x60 */ virtual void unk_0x60();
     /* 0x64 */ virtual void unk_0x64();

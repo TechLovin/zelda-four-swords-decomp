@@ -134,3 +134,35 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((self->getRandom() >> 9) | 0x3F800000) - lbl_80543D74;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_804446F0(UnkStruct_804446F0* self, s32 value) {
+    self->mValue = value;
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm01')), 0x241, value);
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm02')), 0x241, value);
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm03')), 0x242, value);
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm04')), 0x242, value);
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm05')), 0x243, value);
+    fn_80443B0C(self, fn_8009F0D0(self->mScreen->search('Tmm06')), 0x243, value);
+
+    fn_80402E08(self->mPane, lbl_80543D78, lbl_80543D84);
+    self->mPane->mFrame = 0;
+    self->mFadePane->mPane->setAlpha(0);
+    self->mFadePane->mFadeFrame = 0;
+    self->unk_0x10[0]->mPane->show();
+    self->unk_0x10[1]->mPane->show();
+    self->unk_0x48 = (s32)(lbl_80543D70 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 10;
+    self->unk_0x4C = 0;
+
+    ((J2DTextBox*)self->mScreen->search('Tmm03'))->setBlackWhite(self->unk_0x30, self->unk_0x34);
+    ((J2DTextBox*)self->mScreen->search('Tmm05'))->setBlackWhite(self->unk_0x38, self->unk_0x3C);
+
+    for (s32 i = 0; i < 6; i++) {
+        fn_80402E08(self->unk_0x10[i], lbl_80543D78, self->unk_0x40);
+    }
+    for (s32 i = 0; i < 2; i++) {
+        fn_80402E08(self->unk_0x28[i], lbl_80543D78, self->unk_0x40);
+    }
+    self->mState = 0;
+}
+#pragma cplusplus reset

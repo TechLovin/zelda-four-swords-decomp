@@ -10600,6 +10600,9 @@ GXFifoObj* fn_8005A45C(void) {
     return lbl_8053A6CC;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 void fn_8005A464(s32 attr, s32 type) {
     SET_VCD_ATTR(attr, type);
 
@@ -10611,7 +10614,7 @@ void fn_8005A464(s32 attr, s32 type) {
 
     __GXData->dirtyState |= 8;
 }
-
+#pragma pop
 void fn_8005A958(void) {
     GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
     GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
@@ -14155,6 +14158,7 @@ s32 fn_8006242C(TRKBuffer* buffer) {
 s32 fn_8006270C(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
+    s32 result;
     s32 error;
     s32 replyError;
     u32 length;
@@ -14232,7 +14236,10 @@ s32 fn_8006270C(TRKBuffer* buffer) {
         return 0;
     }
 
-    return TRKSendACK(buffer);
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    result = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", result);
+    return result;
 }
 #pragma push
 #pragma dont_inline off
@@ -15526,41 +15533,4 @@ s32 fn_8006633C(u32 handle, void* buffer, u32* count) {
 }
 
 #pragma dont_inline reset
-
-s32 udp_cc_post_stop(void) {
-    return -1;
-}
-
-s32 udp_cc_pre_continue(void) {
-    return -1;
-}
-
-s32 udp_cc_peek(void) {
-    return 0;
-}
-
-s32 udp_cc_write(const void* data, u32 size) {
-    return 0;
-}
-
-s32 udp_cc_read(void* data, u32 size) {
-    return 0;
-}
-
-s32 udp_cc_close(void) {
-    return -1;
-}
-
-s32 udp_cc_open(void) {
-    return -1;
-}
-
-s32 udp_cc_shutdown(void) {
-    return -1;
-}
-
-s32 udp_cc_initialize(void* inputPendingPtr, void* callback) {
-    return -1;
-}
-
 

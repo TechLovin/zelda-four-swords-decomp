@@ -154,33 +154,7 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX
     mtx[2][2] = scaleZ * (cosX * cosY);
 }
 
-static inline void Mtx_setRotationScaleXYZ(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
-    f32 cosXcosZ, cosXsinZ, sinXsinY;
-    f32 sinX, sinY, sinZ;
-    f32 cosX, cosY, cosZ;
-
-    sinX = sinShort(x);
-    sinY = sinShort(y);
-    sinZ = sinShort(z);
-    cosX = cosShort(x);
-    cosY = cosShort(y);
-    cosZ = cosShort(z);
-    cosXcosZ = cosX * cosZ;
-    sinXsinY = sinX * sinY;
-    cosXsinZ = cosX * sinZ;
-
-    mtx[0][0] = scaleX * (cosY * cosZ);
-    mtx[1][0] = scaleX * (cosY * sinZ);
-    mtx[2][0] = scaleX * -sinY;
-    mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
-    mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scaleY * (sinX * cosY);
-    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scaleZ * (cosX * cosY);
-}
-
-/* same, the x and z scales given together */
+/* sets the 3x3 part to a rotation around x, y, then z, scaled; the x and z scales are given together */
 static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const UnkVec2& scaleXZ, f32 scaleY) {
     f32 scaleX, scaleZ;
     f32 cosXcosZ, sinXsinY, cosXsinZ;

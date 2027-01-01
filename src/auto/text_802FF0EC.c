@@ -96,8 +96,7 @@ static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
                 }
             }
 
-            fn_802FB69C(self, i, getUnk11C(self, i), &self->unk_0x0150[i], &self->unk_0x0190[i], self->unk_0x0210[i],
-                        size, alpha);
+            drawPlayerScreen(self, i, self->unk_0x0210[i], size, alpha);
         }
     }
     return drawn;

@@ -64,12 +64,6 @@ struct Box2f {
 }; // size 0x10
 
 struct JPABaseEmitter {
-    void setGlobalTranslation(f32 x, f32 y, f32 z) {
-        mGlobalTranslation[0] = x;
-        mGlobalTranslation[1] = y;
-        mGlobalTranslation[2] = z;
-    }
-
     void setGlobalTranslation(const Vec3f& pos) {
         f32 z, y, x;
 

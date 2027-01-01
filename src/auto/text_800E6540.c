@@ -122,7 +122,7 @@ typedef struct JPAEmitterCallBack JPAEmitterCallBack;
 typedef struct JPAParticleCallBack JPAParticleCallBack;
 
 typedef struct JPABaseEmitter {
-    /* 0x000 */ u8 unk_0x0[0xC];
+    /* 0x000 */ TVec3f mLocalScl;
     /* 0x00C */ TVec3f mLocalTrans;
     /* 0x018 */ TVec3f mLocalDir;
     /* 0x024 */ s32 mMaxFrame; // 0: endless, negative: ends at once

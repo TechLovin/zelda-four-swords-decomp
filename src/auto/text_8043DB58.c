@@ -207,6 +207,30 @@ void fn_8044AFD8(void* self);
 void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y);
 void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 void fn_80440928(f32 x, f32 y);
+TBox2* fn_80095FB4(struct J2DPane* self); /* J2DPane::getGlbBounds */
+
+/* how far the upper boxes have slid, same as fn_8043D514 */
+static inline f32 UnkClass_8053AED0_getTopOffset(UnkClass_8053AED0* self) {
+    f32 offset = 0.0f;
+
+    if (self->unk_0x10B && self->unk_0x10C == 1) {
+        TBox2* bounds = fn_80095FB4(self->unk_0x64->mPane);
+        offset = -66.0f * (-87.0f - (bounds->y0 - 13.0f)) / 100.0f;
+    }
+    return offset;
+}
+
+/* how far the lower boxes have slid, same as fn_8043D57C */
+static inline f32 UnkClass_8053AED0_getBottomOffset(UnkClass_8053AED0* self) {
+    f32 offset = 0.0f;
+
+    if (self->unk_0x10B && self->unk_0x10C == 0) {
+        TBox2* bounds = fn_80095FB4(self->unk_0x40->mPane);
+        offset = bounds->y0 - self->unk_0x40->mInitPosY;
+        offset = -66.0f * (100.0f - offset) / 100.0f;
+    }
+    return offset;
+}
 
 void fn_8013B490(UnkStruct_8053AB10* self);
 #pragma cplusplus on

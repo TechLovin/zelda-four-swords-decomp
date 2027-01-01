@@ -88,12 +88,6 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->mBottom = bottom;
 }
 
-static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
-    self->mLeft += x;
-    self->mTop += y;
-    self->mRight += x;
-    self->mBottom += y;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -468,7 +468,9 @@ typedef struct J2DTextBoxEx {
     /* 0xA8 */ virtual void unk_0xA8();
     /* 0xAC */ virtual bool setBlackWhite(struct JUTColor black, struct JUTColor white);
 
-    /* 0x004 */ u8 unk_0x004[0x20 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
+    /* 0x008 */ u32 mKind;
+    /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];
     struct { // laid out like TBox2
         /* 0x020 */ struct { f32 x, y; } i;
         /* 0x028 */ struct { f32 x, y; } f;

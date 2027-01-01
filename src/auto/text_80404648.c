@@ -32,6 +32,11 @@ public:
 
 /* A layout pane and its movement (see fn_80402E08). */
 struct UnkPaneAnm {
+    void setUnk20(s16 value) { unk_0x20 = value; }
+    void setUnk22(s16 value) { unk_0x22 = value; }
+    void setUnk24(s16 value) { unk_0x24 = value; }
+    void setUnk26(s16 value) { unk_0x26 = value; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ u8 unk_0x08[0x20 - 0x8];
@@ -98,33 +103,33 @@ static inline void resetPanes(UnkStruct_8040B388* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80404648(UnkStruct_8040B388* self) {
+    int i;
+
     if (self->unk_0x38C & 0x10) {
-        for (int i = 0; i < 3; i++) {
+        for (i = 0; i < 3; i++) {
             self->unk_0x0C8[i]->unk_0x20 = 0;
             self->unk_0x0C8[i]->unk_0x22 = 0;
             self->unk_0x0C8[i]->unk_0x24 = 0;
             self->unk_0x0C8[i]->unk_0x26 = 0;
         }
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 6; j++) {
-                self->unk_0x0D4[i * 6 + j]->unk_0x20 = 0;
-                self->unk_0x0D4[i * 6 + j]->unk_0x22 = 0;
-                self->unk_0x0D4[i * 6 + j]->unk_0x24 = 0;
-                self->unk_0x0D4[i * 6 + j]->unk_0x26 = 0;
-            }
+        for (; i < 21; i++) {
+            self->unk_0x0C8[i]->unk_0x20 = 0;
+            self->unk_0x0C8[i]->unk_0x22 = 0;
+            self->unk_0x0C8[i]->unk_0x24 = 0;
+            self->unk_0x0C8[i]->unk_0x26 = 0;
         }
-        for (int i = 0; i < 6; i++) {
+        for (i = 0; i < 6; i++) {
             self->unk_0x228[i]->unk_0x22 = 0;
         }
         self->unk_0x41E = 0;
 
         if (self->mIndex <= 7) {
-            for (int i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
+            for (i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
                 self->unk_0x128[i]->unk_0x26 = 0;
                 self->unk_0x128[i]->mPane->setAlpha(0);
                 fn_804023D0(self->unk_0x128[i], self->mScreen->search(lbl_8048C2F8[i * 2 + 1]), self->unk_0x641);
             }
-            for (int i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
+            for (i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
                 self->unk_0x1A8[i]->unk_0x26 = 0;
                 self->unk_0x1A8[i]->mPane->setAlpha(0);
             }
@@ -132,7 +137,7 @@ extern "C" void fn_80404648(UnkStruct_8040B388* self) {
             self->unk_0x208[self->mIndex]->mPane->setAlpha(0);
         }
 
-        for (int i = 0; i < 8; i++) {
+        for (i = 0; i < 8; i++) {
             fn_80402E08(self->mAreas[i][0], lbl_805438C0, lbl_80543898);
             self->mAreas[i][0]->unk_0x20 = 0;
             for (int j = 0; j < 3; j++) {

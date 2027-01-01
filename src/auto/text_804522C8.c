@@ -26,9 +26,10 @@ struct JUTColor : public GXColor {
         a = alpha;
     }
 };
+
+struct J2DWindow;
 #pragma cplusplus reset
 typedef struct JUTColor JUTColor;
-
 typedef struct J2DWindow J2DWindow;
 
 typedef struct UnkStruct_804522C8 {

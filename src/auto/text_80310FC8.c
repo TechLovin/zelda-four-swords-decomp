@@ -59,16 +59,7 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-typedef struct UnkRodata_80471438 {
-    /* 0x00 */ s32 unk_0x00[5];
-    /* 0x14 */ s32 mSpriteIds[5];
-    /* 0x28 */ char mGcFileName[0x14];    /* "enemy_gc_sob.bin" */
-    /* 0x3C */ char mBoth2FileName[0x14]; /* "enemy_both2_sob.bin" */
-} UnkRodata_80471438;
-
-extern const UnkRodata_80471438 lbl_80471438;
-
-const s32 sUnkTable_80471438[5] = { 1, 100, 150, 300, 1000 }; // not used here
+const s32 lbl_80471438[5] = { 1, 100, 150, 300, 1000 }; // not used here
 // Sprite of each type; the last one is in enemy_gc_sob.bin.
 static const s32 sSpriteIds[5] = { 0x1, 0x11, 0x15, 0x1D, 0x45A };
 extern const f32 lbl_80541798;
@@ -136,7 +127,7 @@ void fn_80310FC8(UnkActor_80310FC8* self) {
         if (self->mType == 4) {
             fn_80046D7C(mtx, lbl_80541798, lbl_80541798, lbl_80541798);
             params.mMtx = &mtx;
-            fn_801F06F0(self, "enemy_gc_sob.bin", sSpriteIds[4], lbl_8054179C, lbl_8054179C, &params, -1);
+            fn_801F06F0(self, "enemy_gc_sob.bin", 0x45A, lbl_8054179C, lbl_8054179C, &params, -1);
             fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x11, 1, 2, -1, 1, 0, 0);
         } else {
             fn_801F06F0(self, "enemy_both2_sob.bin", sSpriteIds[self->mType], lbl_8054179C, lbl_8054179C, &params, -1);

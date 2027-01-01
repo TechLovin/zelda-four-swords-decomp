@@ -207,9 +207,8 @@ static inline JAUStreamPathMgr* JAUStreamPathMgr_ct(JAUStreamPathMgr* self) {
     return self;
 }
 
-/* JAUStreamFileTable::JAUStreamFileTable */
-static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* mem, const void* data) {
-    JAUStreamFileTable* self = (JAUStreamFileTable*)JAIStreamDataMgr_ct(mem);
+/* The body of JAUStreamFileTable's constructor, after its base class's */
+static inline JAUStreamFileTable* JAUStreamFileTable_init(JAUStreamFileTable* self, const void* data) {
     self->vtbl = lbl_80495594;
     JAUStreamPathTable table;
     fn_8003C7A0(&table, data);
@@ -228,6 +227,11 @@ static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* mem,
         self->mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
     }
     return self;
+}
+
+/* JAUStreamFileTable::JAUStreamFileTable */
+static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
+    return JAUStreamFileTable_init((JAUStreamFileTable*)JAIStreamDataMgr_ct(self), data);
 }
 
 struct JASBank;

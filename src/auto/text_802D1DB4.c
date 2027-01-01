@@ -88,7 +88,7 @@ u8 fn_8023CA88(s32 index);
 u8 fn_8023CB24(s32 index);
 UnkScene* fn_802D6A9C(void);
 void fn_801F02BC(UnkActor_802D1DB4* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
-                 s32 arg7, s32 arg8);
+                 s32 arg7, u8 arg8);
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
@@ -161,15 +161,10 @@ void fn_802D1DB4(UnkActor_802D1DB4* self) {
 
     layer = self->mLayer;
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
-        index = self->unk_0x234;
-        index += self->unk_0x238;
-        index += 0x1BB;
-        fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        fn_801F02BC(self, lbl_8046E100, getSpriteIndex(self, 0x1BB), lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     } else {
-        index = self->unk_0x234;
-        index += self->unk_0x238;
-        index += 0x21;
-        fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        index = getFrame(self);
+        fn_801F02BC(self, lbl_8046E100, index + 0x21, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     }
 
     if (self->unk_0x234 == 1) {

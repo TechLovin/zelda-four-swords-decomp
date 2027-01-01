@@ -53,7 +53,8 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
-    self->z = other->x;
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
+    self->z += other->z;
 }
 
 static inline void UnkActor_move(UnkActor* self, f32 x, f32 y, f32 z) {

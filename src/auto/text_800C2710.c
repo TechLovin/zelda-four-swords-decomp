@@ -2679,6 +2679,14 @@ static inline BOOL checkScaleOne(const struct Vec* scale) {
     return FALSE;
 }
 
+void fn_80040FEC(void* addr, u32 size); /* DCStoreRangeNoSync */
+void fn_800C33A0(J3DModel* self);     /* J3DModel::calcNrmMtx */
+void fn_800C33C4(J3DModel* self);     /* J3DModel::calcBumpMtx */
+void fn_800C34C4(J3DModel* self);     /* J3DModel::calcBBoardMtx */
+/* J3DMtxBuffer::calcDrawMtx */
+void fn_800E413C(J3DMtxBuffer* self, u32 mode, const struct Vec* scale, const Mtx* baseMtx);
+/* J3DCalcViewBaseMtx */
+void fn_800E46C0(const Mtx a, const struct Vec* scale, const Mtx b, Mtx ab);
 void fn_800E43B4(J3DMtxBuffer* self); /* J3DMtxBuffer::calcNrmMtx */
 void fn_800E4570(J3DMtxBuffer* self); /* J3DMtxBuffer::calcBBoardMtx */
 /* J3DShape::calcNBTScale */

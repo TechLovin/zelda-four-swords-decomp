@@ -86,7 +86,7 @@ void fn_8019D958(UnkActor* self) {
             fn_801F0E34(self, 0x30001, 0);
             fn_80134DE4(lbl_8053AAF8, 3, 0);
             for (i = 0; i < 4; i++) {
-                if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                if (fn_8023F264(i) && UnkActor_getLayer(self) == fn_8023DE58(i)) {
                     fn_8013CC50(self->mLayer, fn_8023E724(i), 0x424, 1, 4, NULL, NULL, 1, lbl_8053E444);
                 }
             }

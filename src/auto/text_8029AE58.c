@@ -119,7 +119,158 @@ u16 fn_80226850(const Vec3f* pos, s32 layer);         /* the tile at a position 
 UnkScene* fn_802D6A9C(void);
 }
 
+/* remembers the 6 x 6 tiles under the actor, and chooses the ones to put there */
+static inline void UnkActor_initTiles(UnkActor* self) {
+    Vec3f pos;
+    Vec3f start;
+
+    start = self->mPos;
+    start.x += self->mBox.x0;
+    start.y += self->mBox.y0;
+    start.x += lbl_80540678;
+    start.y += lbl_80540678;
+    start.z = lbl_80540674;
+
+    pos = start;
+    for (int i = 0; i < 6; i++) {
+        pos.y = start.y;
+        for (int j = 0; j < 6; j++) {
+            self->unk_0x320[i][j] = fn_80226850(&pos, 1);
+            self->unk_0x368[i][j] = fn_80226850(&pos, 0);
+            if (self->unk_0x2B5 == 0) {
+                if (self->unk_0x244 == 0 || self->unk_0x244 == 2) {
+                    self->unk_0x3B0[i][j] = 0x78;
+                } else {
+                    self->unk_0x3B0[i][j] = 0x360;
+                }
+            }
+            pos.y += lbl_8054067C;
+        }
+        pos.x += lbl_8054067C;
+    }
+    self->unk_0x2B5 = 1;
+}
+
 static inline bool isInside(const Vec3f& pos, f32 left, f32 top, f32 right, f32 bottom) {
     return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8029AE58(UnkActor* self) {
+    Vec3f warpPos;
+    Vec3f pos;
+    Vec3f start;
+
+    start = self->mPos;
+    start.x += self->mBox.x0;
+    start.y += self->mBox.y0;
+    start.x += lbl_80540678;
+    start.y += lbl_80540678;
+    start.z = lbl_80540674;
+
+    pos = start;
+    for (int i = 0; i < 6; i++) {
+        pos.y = start.y;
+        for (int j = 0; j < 6; j++) {
+            self->unk_0x320[0][i * 6 + j] = fn_80226850(&pos, 1);
+            self->unk_0x368[0][i * 6 + j] = fn_80226850(&pos, 0);
+            if (self->unk_0x2B5 == 0) {
+                if (self->unk_0x244 == 0 || self->unk_0x244 == 2) {
+                    self->unk_0x3B0[0][i * 6 + j] = 0x78;
+                } else {
+                    self->unk_0x3B0[0][i * 6 + j] = 0x360;
+                }
+            }
+            pos.y += lbl_8054067C;
+        }
+        pos.x += lbl_8054067C;
+    }
+    self->unk_0x2B5 = 1;
+
+    s32 warpId = -1;
+    s32 flameId = -1;
+    s32 doorId = -1;
+    f32 left = self->mBox.x0 + self->mPos.x;
+    f32 top = self->mBox.y0 + self->mPos.y;
+    f32 right = self->mBox.x1 + self->mPos.x;
+    f32 bottom = self->mBox.y1 + self->mPos.y;
+
+    while (TRUE) {
+        warpId = fn_801F78F4(fn_801F856C(), 'WARP', warpId);
+        if (warpId < 0) {
+            break;
+        }
+
+        UnkWarp* warp = (UnkWarp*)fn_801F666C(fn_801F856C(), warpId);
+        if (warp != NULL && fn_802D6A9C()->unk_0x14 == warp->unk_0x244 &&
+            fn_802D6A9C()->unk_0x18 == warp->unk_0x248) {
+            if (warp->mLayer == self->getDestLayer() && self->mLayer == warp->getDestLayer()) {
+                if (self->mWarpCount < 4) {
+                    self->mWarpIds[self->mWarpCount] = warpId;
+                    self->mWarpCount++;
+                }
+            } else if (self->getDestLayer() == warp->getDestLayer() && self->mLayer == warp->mLayer) {
+                if (self->mExitWarpCount < 4) {
+                    self->mExitWarpIds[self->mExitWarpCount] = warpId;
+                    self->mExitWarpCount++;
+
+                    warpPos = warp->mPos;
+                    switch ((s32)(warp->mParams & 0x7F)) {
+                        case 0:
+                        case 3:
+                            warpPos.y -= lbl_8054068C;
+                            break;
+                        case 1:
+                        case 2:
+                            warpPos.y += lbl_8054068C;
+                            break;
+                        case 0x17:
+                            warpPos.x += lbl_8054068C;
+                            break;
+                    }
+                    warp->mPos = warpPos;
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < self->mWarpCount; i++) {
+        UnkWarp* warp = (UnkWarp*)fn_801F666C(fn_801F856C(), self->mWarpIds[i]);
+        if (warp != NULL) {
+            self->mWarpPos[i].x = warp->mPos.x;
+            self->mWarpPos[i].y = warp->mPos.y;
+        }
+    }
+
+    while (TRUE) {
+        flameId = fn_801F78F4(fn_801F856C(), 'FLME', flameId);
+        if (flameId < 0) {
+            break;
+        }
+        if (fn_801F666C(fn_801F856C(), flameId) != NULL) {
+            if (self->mFlameCount >= 4) {
+                break;
+            }
+            self->mFlameIds[self->mFlameCount] = flameId;
+            self->mFlameCount++;
+        }
+    }
+
+    while (TRUE) {
+        doorId = fn_801F78F4(fn_801F856C(), 'DOOR', doorId);
+        if (doorId < 0) {
+            break;
+        }
+
+        UnkWarp* door = (UnkWarp*)fn_801F666C(fn_801F856C(), doorId);
+        if (door != NULL && isInside(door->mPos, left, top, right, bottom)) {
+            if (self->mDoorCount >= 4) {
+                break;
+            }
+            self->mDoorIds[self->mDoorCount] = doorId;
+            self->mDoorCount++;
+        }
+    }
 }
 #pragma cplusplus reset

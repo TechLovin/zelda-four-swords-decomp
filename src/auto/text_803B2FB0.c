@@ -51,7 +51,7 @@ struct UnkStruct_803B2FB0 {
     /* 0x4B0 */ u8 mFlags[4];
     /* 0x4B4 */ u8 mOrder[4]; /* players holding the button, oldest first */
 
-    bool isHeld(s32 player) const { return (mFlags[player] & 2) != 0; }
+    bool isHeld(s32 player) const { return (mFlags[player] >> 1) & 1; }
 
     u8 getHeldCount() const {
         u8 count = 0;

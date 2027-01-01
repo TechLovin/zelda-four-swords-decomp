@@ -84,21 +84,6 @@ void fn_804023D0(UnkPaneAnm* self, J2DPane* pane, u8 alpha);
 void fn_80402E08(UnkPaneAnm* self, f32 x, f32 y);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
-
-static inline void resetPanes(UnkStruct_8040B388* self) {
-    for (int i = 0; i < 3; i++) {
-        self->unk_0x0C8[i]->unk_0x20 = 0;
-        self->unk_0x0C8[i]->unk_0x22 = 0;
-        self->unk_0x0C8[i]->unk_0x24 = 0;
-        self->unk_0x0C8[i]->unk_0x26 = 0;
-    }
-    for (int i = 0; i < 18; i++) {
-        self->unk_0x0D4[i]->unk_0x20 = 0;
-        self->unk_0x0D4[i]->unk_0x22 = 0;
-        self->unk_0x0D4[i]->unk_0x24 = 0;
-        self->unk_0x0D4[i]->unk_0x26 = 0;
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

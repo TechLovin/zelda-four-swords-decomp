@@ -33,7 +33,9 @@ s32 fn_8006B4E8(char* buffer, u32 size, const char* format, va_list args); // vs
 SDIFileEntry* fn_8007C674(const JKRArchive* self, u16 id);                 // JKRArchive::findIdResource
 u32 fn_8007CF9C(JKRArchive* self, void* buffer, u32 bufferSize, u16 id);   // JKRArchive::readResource
 void* fn_800282C0(void);                                                   // JASDvd::getThreadPointer
-s32 fn_80029300(void* thread, void* callback, const void* msg, u32 size);  // JASTaskThread::sendCmdMsg
+
+typedef void* JASThreadCallback;
+s32 fn_80029300(void* thread, JASThreadCallback callback, const void* msg, u32 size); // JASTaskThread::sendCmdMsg
 
 typedef void (*LoadResCallback)(u32 readSize, void* arg);
 

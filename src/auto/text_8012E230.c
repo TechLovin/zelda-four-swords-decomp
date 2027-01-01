@@ -74,6 +74,12 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
@@ -108,4 +114,70 @@ static inline u8 melt(UnkActor* self) {
         return TRUE;
     }
     return FALSE;
+}
+
+void fn_8012E230(UnkActor* self) {
+    UnkRect rect;
+    Vec3f effectPos;
+    Vec2f hitPos;
+    s32 player;
+
+    fn_801F5930(self);
+    rect.left = self->unk_0x060.left;
+    rect.top = self->unk_0x060.top;
+    rect.right = self->unk_0x060.right;
+    rect.bottom = self->unk_0x060.bottom;
+    rect.left += self->mPos.x;
+    rect.top += self->mPos.y;
+    rect.right += self->mPos.x;
+    rect.bottom += self->mPos.y;
+    fn_80239914(&rect, self->mLayer, self->mId);
+
+    switch (self->mState) {
+        case 2:
+            break;
+        case 0:
+            fn_801F0E34(self, 0x50069, 0);
+            fn_801F2DB4(self, 'NULL', 'NULL', NULL);
+            player = fn_801F285C(self, NULL, NULL, 1, -1);
+            if (player >= 0) {
+                fn_801F0E34(self, 0x400D1, 0);
+                Vec2f_set(&hitPos, self->mPos.x, self->mPos.y);
+                fn_802379E4(player, &hitPos);
+            }
+            if (!isTouchingFire(self)) {
+                self->mFireTimer = 0;
+                break;
+            }
+            if (self->mFireTimer == 0) {
+                Vec3f_copy(&effectPos, &self->mPos);
+                effectPos.y += lbl_8053CC38;
+                fn_8013CC50(self->mLayer, &effectPos, 0x28D, 0, 0, NULL, NULL, 1, self->mSize);
+                fn_8013CC50(self->mLayer, &effectPos, 0x28E, 0, 0, NULL, NULL, 1, self->mSize);
+                fn_801F0E34(self, 0x30061, 0);
+            }
+            self->mFireTimer++;
+            if (self->mFireTimer >= 60) {
+                self->mState = 1;
+                fn_801EE434(self->unk_0x240);
+                fn_801EE434(self->unk_0x244);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x44F, 0, 0, NULL, NULL, 1, lbl_8053CC3C);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x450, 0, 0, NULL, NULL, 1, lbl_8053CC3C);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x451, 0, 0, NULL, NULL, 1, lbl_8053CC3C);
+                fn_801F0E34(self, 0x5006A, 0);
+            }
+            break;
+        case 1:
+            self->unk_0x11D = 0;
+            if (melt(self)) {
+                self->mState = 2;
+                fn_801F0D20(self, 3);
+                fn_801F3668(self);
+            }
+            break;
+    }
+
+    self->mScale.x = self->mSize;
+    self->mScale.y = self->mSize;
+    self->mScale.z = self->mSize;
 }

@@ -185,10 +185,7 @@ void fn_801B9A5C(UnkActor* self, u8 arg1) {
             break;
         case 2:
             if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
-                s32 direction = self->mDirection;
-                s32 animDirection = AnimPlayer_getDirection(&self->mAnim);
-
-                if (direction != animDirection) {
+                if (!UnkActor_isAnimFacing(self)) {
                     fn_801B9DD4(self, 2);
                 } else {
                     fn_801B9DD4(self, 0);

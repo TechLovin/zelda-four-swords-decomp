@@ -91,10 +91,8 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_mul(Vec3f* self, const Vec3f* other) {
-    f32 z = self->z * other->z;
-
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x * *(const __vec2x32float__*)&other->x;
-    self->z = z;
+    self->z *= other->z;
 }
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {

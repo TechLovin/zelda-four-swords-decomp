@@ -4228,23 +4228,6 @@ s32 fn_800739A8(void* buffer, u32 count) {
     return error;
 }
 
-static inline int QueueLength(void) {
-    u32 cmd;
-
-    if (!EXISelect(lbl_8053A770, lbl_8053A774, 3)) {
-        return -1;
-    }
-
-    cmd = 0x20010000;
-    EXIImm(lbl_8053A770, &cmd, 4, 1, NULL);
-    EXISync(lbl_8053A770);
-    EXIImm(lbl_8053A770, &cmd, 1, 0, NULL);
-    EXISync(lbl_8053A770);
-    EXIDeselect(lbl_8053A770);
-
-    return 16 - (int)((cmd >> 24) & 0xFF);
-}
-
 extern u32 lbl_804B9A78[4];
 BOOL fn_80073BC4(void) {
     return Si_80498424.chan != -1 ? TRUE : FALSE;

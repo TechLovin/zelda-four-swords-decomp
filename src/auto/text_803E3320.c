@@ -45,3 +45,42 @@ static inline void setPlayerMode(UnkStruct_8053AAF8* self, s32 player, s32 mode)
     clearPlayerMode(self, player);
     self->unk_0x83 |= (u8)(mode << (player * 2));
 }
+
+void fn_803E3320(UnkStruct_803E3320* self) {
+    s32 i;
+
+    self->unk_0x254 = 0;
+    self->unk_0x1E0 = 5;
+    if (self->unk_0x1BC == 0) {
+        if (self->unk_0x1B8 == 1) {
+            setPlayerBit(lbl_8053AAF8, 4);
+            clearPlayerBit(lbl_8053AAF8, 5);
+            clearPlayerBit(lbl_8053AAF8, 6);
+            clearPlayerBit(lbl_8053AAF8, 7);
+            setPlayerBit(lbl_8053AAF8, 0);
+            clearPlayerBit(lbl_8053AAF8, 1);
+            clearPlayerBit(lbl_8053AAF8, 2);
+            clearPlayerBit(lbl_8053AAF8, 3);
+            if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0))) {
+                setPlayerMode(lbl_8053AAF8, 0, 1);
+            } else {
+                setPlayerMode(lbl_8053AAF8, 0, 2);
+            }
+            clearPlayerMode(lbl_8053AAF8, 1);
+            clearPlayerMode(lbl_8053AAF8, 2);
+            clearPlayerMode(lbl_8053AAF8, 3);
+        }
+    } else if (self->unk_0x1B8 == 0) {
+        for (i = 0; i < 4; i++) {
+            if (i < self->unk_0x1BC + 1) {
+                setPlayerBit(lbl_8053AAF8, i);
+                setPlayerMode(lbl_8053AAF8, i, 1);
+            } else {
+                clearPlayerBit(lbl_8053AAF8, i);
+                clearPlayerMode(lbl_8053AAF8, i);
+            }
+        }
+    }
+    self->unk_0x1D8 = self->unk_0x1D4;
+    self->unk_0x1D4 = 11;
+}

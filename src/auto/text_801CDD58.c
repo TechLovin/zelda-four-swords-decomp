@@ -57,6 +57,8 @@ public:
     /* 0xA0 */ virtual void unkVirtual_0xA0();
 
     bool isBusy() const { return (mFlags & 7) != 0; }
+    BOOL isFlag(u32 flag) const { return (mFlags & flag) != 0; }
+    void onFlag(u32 flag) { mFlags |= flag; }
 
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
@@ -80,5 +82,63 @@ public:
 extern "C" {
 u8 fn_801CD2F8(s32 layer);
 s32 fn_801F3D94(UnkActor* self, bool arg1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801CDD58(UnkActor* self) {
+    if (!(self->mFlags & 0x400)) {
+        self->mFlags |= 0x400;
+        self->unkVirtual_0x54();
+    }
+
+    bool isMovable = true;
+    self->mFlags &= ~0x1F;
+    self->unk_0x240 = false;
+    if (self->mFlags & 0x80) {
+        isMovable = false;
+    }
+    self->mPrevVelocity.x = self->mVelocity.x;
+    self->mPrevVelocity.y = self->mVelocity.y;
+    self->mPrevVelocity.z = self->mVelocity.z;
+    if (self->mFlags & 0x200) {
+        self->mHealth = self->mFixedHealth;
+    }
+    self->unkVirtual_0x58();
+
+    s32 prevTimer = self->unk_0x0D8;
+    if (fn_801F3D94(self, isMovable)) {
+        self->mFlags |= 1;
+    } else if (self->unkVirtual_0x5C()) {
+        self->mFlags |= 2;
+        self->unkVirtual_0x6C();
+    } else if (self->unkVirtual_0x60()) {
+        self->mFlags |= 4;
+        self->unkVirtual_0x70();
+    }
+
+    if (!isMovable && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
+        self->mVelocity.z = lbl_8053EFC4;
+    }
+    if (self->mFlags & 0x200) {
+        self->mHealth = self->mFixedHealth;
+    }
+    if (prevTimer == 1 && self->unk_0x0D8 == 0) {
+        self->unkVirtual_0x74();
+    }
+    if (!(self->mFlags & 0x800) && self->mHealth <= 0) {
+        self->mFlags |= 0x800;
+        self->unkVirtual_0x78();
+    }
+    self->unkVirtual_0x98();
+
+    bool result = self->unkVirtual_0x64();
+    if (!self->isBusy() && !(self->mFlags & 0x100)) {
+        self->unk_0x240 = self->unkVirtual_0x68();
+    }
+    self->unkVirtual_0x9C(result);
+    if (!fn_801CD2F8(self->mLayer)) {
+        self->unkVirtual_0xA0();
+    }
 }
 #pragma cplusplus reset

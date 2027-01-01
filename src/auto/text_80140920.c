@@ -99,3 +99,67 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CE2C;
 }
+
+void fn_80140920(UnkActor_80140920* self) {
+    Rect2f_set(&self->unk_0x060, lbl_8053CE80, lbl_8053CE80, lbl_8053CE84, lbl_8053CE84);
+    Rect2f_set(&self->unk_0x080, lbl_8053CE80, lbl_8053CE28, lbl_8053CE84, lbl_8053CE84);
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    Vec3f_set(&self->mScale, lbl_8053CE2C, lbl_8053CE2C, lbl_8053CE2C);
+    self->unk_0x26C = lbl_8053CE50;
+    self->unk_0x274 = lbl_8053AB28 & 0x1F;
+    lbl_8053AB28++;
+    self->mType &= 0xFF;
+    self->mDirection = (s32)(lbl_8053CE88 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) & 3;
+    self->unk_0x0B0 = 0x11101;
+    self->unk_0x270 = 0;
+    self->mSpeed = lbl_8053CE2C;
+    self->unk_0x278 = 3;
+    self->unk_0x234 = (s32)(lbl_8053CE54 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 50;
+    self->unk_0x238 = (s32)(lbl_8053CE54 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 100;
+
+    switch (self->mType) {
+    case 0:
+    case 3:
+        break;
+    case 1:
+        self->mSpeed = lbl_8053CE8C;
+        self->unk_0x0C0 = 3;
+        self->unk_0x108 = 48;
+        Vec3f_set(&self->mScale, lbl_8053CE34, lbl_8053CE34, lbl_8053CE34);
+        self->unk_0x278 = 4;
+        Rect2f_set(&self->unk_0x060, lbl_8053CE90, lbl_8053CE90, lbl_8053CE3C, lbl_8053CE3C);
+        Rect2f_set(&self->unk_0x080, lbl_8053CE94, lbl_8053CE90, lbl_8053CE98, lbl_8053CE98);
+        break;
+    case 2:
+        self->unk_0x238 = 10000;
+        self->unk_0x270 = 400;
+        self->unk_0x0B8 = 1;
+        self->unk_0x278 = 5;
+        break;
+    }
+
+    switch (self->mDirection) {
+    case 0:
+        Vec3f_set(&self->mVelocity, self->mSpeed, lbl_8053CE28, lbl_8053CE28);
+        break;
+    case 1:
+        Vec3f_set(&self->mVelocity, -self->mSpeed, lbl_8053CE28, lbl_8053CE28);
+        break;
+    case 2:
+        Vec3f_set(&self->mVelocity, lbl_8053CE28, self->mSpeed, lbl_8053CE28);
+        break;
+    case 3:
+        Vec3f_set(&self->mVelocity, lbl_8053CE28, -self->mSpeed, lbl_8053CE28);
+        break;
+    }
+    self->mState = 0;
+}

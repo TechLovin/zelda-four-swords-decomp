@@ -62,123 +62,14 @@ static inline u32 makeKey(const u8* text) {
     return (text[0] << 24) | (text[1] << 16) | (text[2] << 8) | text[3];
 }
 
-/* One row per enemy (key, name, values), the first row has the column keys */
-static inline void parseEnemyParam(UnkStruct_801F62AC* self, JKRHeap* heap, char* text, s32 size) {
-    self->columnCount = 0;
-    for (s32 i = 0;; i++) {
-        if (text[i] == ',') {
-            self->columnCount++;
-        } else if (text[i] == '\n') {
-            break;
-        }
-    }
-    self->columnCount--;
-
-    self->rowCount = 0;
-    for (s32 i = 0; i <= size; i++) {
-        if (text[i] == '\n') {
-            self->rowCount++;
-        }
-    }
-    self->rowCount--;
-
-    self->rowKeys = (u32*)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(u32), heap, 0);
-    self->rowNames = (char**)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(char*), heap, 0);
-    self->columnKeys = (u32*)fn_80084514(ROUND_UP_32(self->columnCount) * sizeof(u32), heap, 0);
-    self->values = (u32*)fn_80084514(ROUND_UP_32(self->rowCount * self->columnCount) * sizeof(u32), heap, 0);
-
-    for (s32 i = 0, column = 0, start = 0;; i++) {
-        char c = text[i];
-        if (c == ',' || c == '\n') {
-            if (column > 1) {
-                self->columnKeys[column - 2] = makeKey((u8*)&text[start]);
-            }
-            if (c == ',') {
-                column++;
-                start = i + 1;
-            } else {
-                break;
-            }
-        }
-    }
-
-    for (s32 i = 0, column = 0, start = 0, row = 0; i <= size; i++) {
-        char c = text[i];
-        if (c == ',' || c == '\n' || c == '\0') {
-            if (row > 0 && (c != '\0' || column >= 2)) {
-                if (column == 0) {
-                    self->rowKeys[row - 1] = makeKey((u8*)&text[start]);
-                } else if (column == 1) {
-                    self->rowNames[row - 1] = &text[start];
-                    text[i] = '\0';
-                } else {
-                    s32 value = 0;
-                    for (s32 j = start; j < i; j++) {
-                        char digit = text[j];
-                        if (digit >= '0' && digit <= '9') {
-                            value = value * 10 + (digit - '0');
-                        }
-                    }
-                    self->values[column + (row - 1) * self->columnCount - 2] = value;
-                }
-            }
-            if (c == ',' || c == '\0') {
-                column++;
-                start = i + 1;
-            } else if (c == '\n') {
-                start = i + 1;
-                column = 0;
-                row++;
-            }
-        }
-    }
+/* Four characters as a key, like 'ABCD' */
+static inline u32 readKey(const char* text) {
+    return ((text[0] & 0xFF) << 24) | ((text[1] & 0xFF) << 16) | ((text[2] & 0xFF) << 8) | (text[3] & 0xFF);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801F62AC(UnkStruct_801F62AC* actorMgr, JKRHeap* heap) {
-    char* text = getEnemyParam();
-    s32 size = getEnemyParamSize();
-    UnkStruct_801F62AC* self = (UnkStruct_801F62AC*)lbl_8053AAF8;
-
-    self->columnCount = 0;
-    for (s32 i = 0;; i++) {
-        if (text[i] == ',') {
-            self->columnCount++;
-        } else if (text[i] == '\n') {
-            break;
-        }
-    }
-    self->columnCount--;
-
-    self->rowCount = 0;
-    for (s32 i = 0; i <= size; i++) {
-        if (text[i] == '\n') {
-            self->rowCount++;
-        }
-    }
-    self->rowCount--;
-
-    self->rowKeys = (u32*)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(u32), heap, 0);
-    self->rowNames = (char**)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(char*), heap, 0);
-    self->columnKeys = (u32*)fn_80084514(ROUND_UP_32(self->columnCount) * sizeof(u32), heap, 0);
-    self->values = (u32*)fn_80084514(ROUND_UP_32(self->rowCount * self->columnCount) * sizeof(u32), heap, 0);
-
-    for (s32 i = 0, column = 0, start = 0;; i++) {
-        char c = text[i];
-        if (c == ',' || c == '\n') {
-            if (column > 1) {
-                self->columnKeys[column - 2] = makeKey((u8*)&text[start]);
-            }
-            if (c == ',') {
-                column++;
-                start = i + 1;
-            } else {
-                break;
-            }
-        }
-    }
-
+extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, char* text, s32 size) {
     for (s32 i = 0, column = 0, start = 0, row = 0; i <= size; i++) {
         char c = text[i];
         if (c == ',' || c == '\n' || c == '\0') {

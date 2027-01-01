@@ -160,10 +160,10 @@ void fn_8031B994(UnkActor_8031B994* self) {
     self->mKind = (self->mParams >> 16) & 0xFF;
     self->unk_0x270 = self->mParams & 7;
     self->unk_0x274 = (self->mParams >> 12) & 1;
-    self->unk_0x284 = (self->mParams >> 14) & 1;
-    self->unk_0x286 = (self->mParams >> 10) & 1;
-    self->unk_0x282 = (self->mParams >> 25) & 1;
-    self->unk_0x283 = (self->mParams >> 26) & 1;
+    self->unk_0x284 = (self->mParams & 0x4000) != 0;
+    self->unk_0x286 = (self->mParams & 0x400) != 0;
+    self->unk_0x282 = (self->mParams & 0x2000000) != 0;
+    self->unk_0x283 = (self->mParams & 0x4000000) != 0;
     self->unk_0x25C = 0;
     self->unk_0x260 = 0;
     self->mAngle = 0;
@@ -187,8 +187,8 @@ void fn_8031B994(UnkActor_8031B994* self) {
     self->unk_0x244 = 0.0f;
     self->unk_0x248 = 0.0f;
     self->unk_0x280 = 0;
-    self->unk_0x281 = (self->mParams >> 24) & 1;
-    self->unk_0x285 = (self->mParams >> 8) & 1;
+    self->unk_0x281 = (self->mParams & 0x1000000) != 0;
+    self->unk_0x285 = (self->mParams & 0x100) != 0;
     self->mRadius = 30.0f;
     Vec3f_zero(&self->unk_0x2B0);
     self->unk_0x27C = 65536.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);

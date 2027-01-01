@@ -2129,6 +2129,20 @@ static inline void JFWDisplay_exchangeXfb(JFWDisplay* self) {
 }
 #pragma cplusplus reset
 
+/* JFWDisplay::endRender (name inferred from JFramework) */
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800E53E8(JFWDisplay* self) {
+    JFWDisplay_endGX(self);
+    if (self->unk_0x40) {
+        JFWDisplay_exchangeXfb(self);
+    }
+    JUTProcBar_cpuStart(lbl_8053A968);
+    fn_800E6198(self);
+}
+#pragma pop
+
 void fn_800E5748(JFWDisplay* self) {
     JUTProcBar_cpuEnd(lbl_8053A968);
 

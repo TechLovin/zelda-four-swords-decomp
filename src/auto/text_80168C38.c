@@ -106,20 +106,14 @@ static inline void Box2f_expand(Box2f* box, f32 amount) {
     box->maxY += amount;
 }
 
-s32 fn_80168C38(UnkActor* self) {
+#pragma cplusplus on
+extern "C" s32 fn_80168C38(UnkActor* self) {
     Box2f box;
     Vec3f offset;
-    Vec2f delta;
-    Vec3f* playerPos;
-    s32 found;
     s32 i;
+    s32 found = -1;
 
-    playerPos = fn_8023E724(self->mPlayer);
-    found = -1;
-    delta.x = playerPos->x;
-    delta.y = playerPos->y;
-    delta.x -= self->mPos.x;
-    delta.y -= self->mPos.y;
+    Vec2(*fn_8023E724(self->mPlayer)).sub(self->mPos.x, self->mPos.y);
     Box2f_setMoved(&box, &self->mBox, self->mPos.x, self->mPos.y);
     Box2f_expand(&box, lbl_8053D8C0);
 

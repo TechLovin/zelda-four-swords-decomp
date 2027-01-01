@@ -32,6 +32,9 @@ struct UnkStruct_80335D4C {
     /* 0x30 */ virtual void unk_vf30();
     /* 0x34 */ virtual u8 unk_vf34();
 
+    void onParam(u32 flag) { mParams |= flag; }
+    void offParam(u32 flag) { mParams &= ~flag; }
+
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x90 - 0x8];
     /* 0x090 */ u32 mParams;
@@ -79,4 +82,46 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_80335ADC(UnkStruct_80335D4C* self) {
+    Vec3f pos;
+
+    Vec3f_copy(&pos, &self->unk_0x230);
+    if (!self->unk_vf34()) {
+        if (self->mTimer == 0) {
+            if (self->unk_0x247) {
+                if (self->unk_0x246 == 0) {
+                    self->unk_0x246 = 5;
+                    self->mParams |= 1;
+                } else {
+                    self->unk_0x246--;
+                    self->mParams &= ~1;
+                    if (self->mDirection < 2) {
+                        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) <= self->unk_0x23C) {
+                            pos.x += lbl_80542000;
+                            self->unk_0x23C = lbl_80542008;
+                        } else {
+                            pos.x -= lbl_80542000;
+                            self->unk_0x23C = lbl_8054200C;
+                        }
+                    } else {
+                        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) <= self->unk_0x23C) {
+                            pos.y += lbl_80542010;
+                            self->unk_0x23C = lbl_80542008;
+                        } else {
+                            pos.y -= lbl_80542010;
+                            self->unk_0x23C = lbl_8054200C;
+                        }
+                    }
+                }
+            }
+            fn_801F9484(fn_801F856C(), 'BALL', self->mLayer, &pos, self->mParams & 0xF80000FF, -1, -1);
+        }
+        if (self->mTimer <= 0) {
+            self->mTimer = self->unk_0x244 + (s32)(self->unk_0x245 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+        } else {
+            self->mTimer--;
+        }
+    }
 }

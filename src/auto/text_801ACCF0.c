@@ -52,8 +52,7 @@ typedef struct UnkActor {
     /* 0x258 */ u8 unk_0x258[0x294 - 0x258];
     /* 0x294 */ s32 unk_0x294;
     /* 0x298 */ u8 unk_0x298[0x29C - 0x298];
-    /* 0x29C */ JPABaseEmitter* unk_0x29C;
-    /* 0x2A0 */ JPABaseEmitter* unk_0x2A0;
+    /* 0x29C */ JPABaseEmitter* mEmitters[2];
 } UnkActor;
 
 extern const s32 lbl_804689C0[4]; // emitter angle by direction
@@ -95,76 +94,4 @@ static inline void becomeInvalidEmitter(JPABaseEmitter* emitter) {
 }
 
 void fn_801ACCF0(UnkActor* self) {
-    s32 i;
-    s32 j;
-    f32 stepX;
-    f32 stepY;
-    f32 scale = lbl_8053E7D0;
-
-    if (self->unk_0x294 == 1) {
-        scale = lbl_8053E7E0;
-    }
-
-    switch (self->mState) {
-    case 12:
-        self->unk_0x29C = fn_8013CC50(self->mLayer, &self->mPos, 0x1AC, 1, 1, NULL, NULL, 1, scale);
-        if (self->unk_0x29C == NULL) {
-            break;
-        }
-        self->mTimer = 8;
-        self->mState = 13;
-        /* fallthrough */
-    case 13:
-        if (self->unk_0x29C != NULL) {
-            s32 rotX = 0;
-
-            if (self->mDirection == 2) {
-                rotX = 0x4000;
-            }
-            fn_8013CB44(self->unk_0x29C, &self->mPos, 1, 1, 1);
-            fn_800EF008(rotX, lbl_804689C0[self->mDirection], -0x8000, self->unk_0x29C->mGlobalRot);
-            fn_801F0E34(self, 0x30011, 0);
-        }
-        if (self->mTimer == 0) {
-            Vec3f pos;
-
-            UnkRect_set(&self->unk_0x060, scale * lbl_804A31C8[self->mDirection].left,
-                        scale * lbl_804A31C8[self->mDirection].top, scale * lbl_804A31C8[self->mDirection].right,
-                        scale * lbl_804A31C8[self->mDirection].bottom);
-            fn_801F2B7C(self, self->unk_0x114, -1, 9);
-            fn_801F2B20(self, 5);
-
-            Vec3f_copy(&pos, &self->mPos);
-            if (self->unk_0x254 == 0) {
-                self->unk_0x254 = 1;
-                stepX = (self->unk_0x060.right - self->unk_0x060.left) * lbl_8053E7E4;
-                stepY = (self->unk_0x060.bottom - self->unk_0x060.top) * lbl_8053E7E4;
-                pos.x = self->mPos.x + self->unk_0x060.left;
-                for (i = 0; i < 8; i++) {
-                    pos.y = self->mPos.y + self->unk_0x060.top;
-                    for (j = 0; j < 8; j++) {
-                        s32 type = fn_8022461C(&pos, self->mLayer);
-
-                        if (type == 0x21 || fn_8022517C(&pos, self->mLayer) == 1) {
-                            fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &pos, 0xE0C0, -1, -1);
-                        }
-                        pos.y += stepY;
-                    }
-                    pos.x += stepX;
-                }
-            }
-        }
-        if (self->unk_0x108 <= 0) {
-            if (self->unk_0x29C != NULL) {
-                becomeInvalidEmitter(self->unk_0x29C);
-                self->unk_0x29C = NULL;
-            }
-            if (self->unk_0x2A0 != NULL) {
-                becomeInvalidEmitter(self->unk_0x2A0);
-                self->unk_0x2A0 = NULL;
-            }
-            self->unk_0x11C = 0;
-        }
-        break;
-    }
 }

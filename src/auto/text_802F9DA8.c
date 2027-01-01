@@ -85,15 +85,14 @@ static inline u16 convertColor(const u8* src) {
 
 /* The first color of each palette of 16 is transparent; returns the very first one */
 static inline u16 convertPalettes(const u8* src, u8* dst, u32 size) {
+    u16 color;
     u16 firstColor;
 
-    for (s32 i = 0; i < size; i += 2, src += 2) {
-        u16 color;
-
+    for (s32 i = 0; i < size; i += 2) {
         if (i != 0 && (i & 0x1F) == 0) {
             color = 0;
         } else {
-            color = convertColor(src);
+            color = convertColor(&src[i]);
             if (i == 0) {
                 firstColor = color;
                 color = 0;
@@ -175,6 +174,7 @@ static inline void tintPalettes(const u8* src, u8* dst, u32 size, u8 rotate) {
 extern "C" void fn_802F9DA8(UnkStruct_802F9DA8* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate) {
     s32 end;
     s32 color;
+    u16 firstColor;
 
     if (size == 0) {
         s32 dataSize = getDataSize(src);
@@ -187,8 +187,25 @@ extern "C" void fn_802F9DA8(UnkStruct_802F9DA8* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    u8* data = expandData(self, src);
-    self->mFirstColors[index] = convertPalettes(data, offset, self->mPalettes[index] + dstOffset, end);
+    const u8* data = expandData(self, src) + offset;
+    u8* dst = self->mPalettes[index] + dstOffset;
+
+    /* the first color of each palette of 16 is transparent */
+    for (s32 i = 0; i < (u32)end; i += 2) {
+        u16 newColor;
+
+        if (i != 0 && (i & 0x1F) == 0) {
+            newColor = 0;
+        } else {
+            newColor = convertColor(&data[i]);
+            if (i == 0) {
+                firstColor = newColor;
+                newColor = 0;
+            }
+        }
+        writeColor(&dst[i], newColor);
+    }
+    self->mFirstColors[index] = firstColor;
 
     /* colors 8 to 10 of palette 13 */
     u8* palettes = self->mPalettes[index];

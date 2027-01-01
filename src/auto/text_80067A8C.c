@@ -233,7 +233,16 @@ extern "C" const char lbl_8053B6B8[4];           /* "MESG" */
 /* JGadget::toValueFromIndex */
 static inline const IsLeadByteFunc& toIsLeadByteFromIndex(u32 index, const IsLeadByteFunc* values, u32 count,
                                                           const IsLeadByteFunc& fallback) {
-    return index < count ? values[index] : fallback;
+    const IsLeadByteFunc* value = &values[index];
+
+    if (index >= count) {
+        value = &fallback;
+    }
+    return *value;
+}
+
+static inline IsLeadByteFunc TResourceContainer_toIsLeadByte(u8 encoding) {
+    return toIsLeadByteFromIndex(encoding, lbl_80498998, 4, 0);
 }
 
 static inline bool TResourceContainer_isEncodingSettable(const TResourceContainer* self, u8 encoding) {
@@ -1398,6 +1407,27 @@ void __close_all(void) {
         }
     }
     __end_critical_region(2);
+}
+
+void fn_80068304(const decform* form, f64 x, decimal* dec) {
+    s16 digits = form->digits;
+    int i;
+
+    fn_800684A8(dec, x);
+    if (dec->sig.text[0] > 9) {
+        return;
+    }
+    if (digits > 36) {
+        digits = 36;
+    }
+    __rounddec(dec, digits);
+    while (dec->sig.length < digits) {
+        dec->sig.text[dec->sig.length++] = 0;
+    }
+    dec->exponent -= dec->sig.length - 1;
+    for (i = 0; i < dec->sig.length; i++) {
+        dec->sig.text[i] += '0';
+    }
 }
 
 s32 fn_8006A258(s32 n) {

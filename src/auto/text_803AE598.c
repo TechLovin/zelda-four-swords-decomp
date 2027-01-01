@@ -22,6 +22,7 @@ struct Vec3f {
 class JAISoundID {
 public:
     JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
 
     /* 0x0 */ u32 mId;
 };

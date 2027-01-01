@@ -350,7 +350,7 @@ typedef struct J3DColorChanInfo {
 
 extern const J3DColorChanInfo lbl_8053BBD8; /* j3dDefaultColorChanInfo */
 
-static inline u32 calcColorChanID(u16 enable, u8 matSrc, u32 lightMask, u8 ambSrc, u32 diffuseFn, u32 attnFn) {
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
     u32 reg = 0;
     reg = (reg & ~0x0002) | (enable << 1);
     reg = (reg & ~0x0001) | matSrc;
@@ -1030,7 +1030,8 @@ extern "C" u8 fn_800E09B8(J3DMaterialFactory_v21* factory, s32 idx) {
 }
 
 extern "C" J3DColorChan fn_800E09F0(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+    u16 materialID = factory->mpMaterialID[idx];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
 
     if (initData->mColorChanIdx[no] != 0xFFFF) {
         return J3DColorChan(factory->mpColorChanInfo[initData->mColorChanIdx[no]]);

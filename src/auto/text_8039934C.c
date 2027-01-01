@@ -64,3 +64,34 @@ struct UnkStruct_80398EF4 {
     }
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8039934C(UnkStruct_80398EF4* self, s32 minutes, s32 seconds) {
+    f32 ratio = self->mFontSizeX / self->mFont->getCellWidth();
+
+    if (minutes > 0) {
+        if (minutes > 99) {
+            minutes = 99;
+            seconds = 59;
+        }
+        s32 tens = minutes / 10;
+        s32 ones = minutes % 10;
+        if (tens > 0) {
+            self->addCharacter(tens + '0', ratio);
+        }
+        self->addCharacter(ones + '0', ratio);
+        self->addCharacter('\'', ratio);
+    }
+
+    if (seconds > 59) {
+        seconds = 59;
+    }
+    s32 tens = seconds / 10;
+    s32 ones = seconds % 10;
+    if (tens > 0 || minutes > 0) {
+        self->addCharacter(tens + '0', ratio);
+    }
+    self->addCharacter(ones + '0', ratio);
+    self->addDoubleCharacter('\'', ratio);
+}
+#pragma cplusplus reset

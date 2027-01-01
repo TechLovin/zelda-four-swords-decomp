@@ -57,13 +57,7 @@ extern f32 lbl_80539D44[]; // __float_epsilon
 void fn_801F06F0(UnkActor_801BA670* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline f32 Vec3f_LengthSq(const Vec3f* v) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&v->x;
-    __vec2x32float__ z = v->z;
-    f32 sum[2];
-
-    xy = xy * xy;
-    *(__vec2x32float__*)sum = z * z + xy;
-    return sum[0] + sum[1];
+    return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {

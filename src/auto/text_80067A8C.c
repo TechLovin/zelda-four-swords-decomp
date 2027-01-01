@@ -246,6 +246,8 @@ static inline const char* TResource_getMessageText(const TResource* self, const 
     return (const char*)self->mData + *entry;
 }
 
+typedef BOOL TProcessResult; /* FALSE: processing stops */
+
 class TProcessor {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

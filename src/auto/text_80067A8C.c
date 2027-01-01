@@ -4148,6 +4148,23 @@ void __OSEnableBarnacle(s32 chan, u32 dev) {
 
 #pragma dont_inline reset
 
+static inline int QueueLength(void) {
+    u32 cmd;
+
+    if (!EXISelect(lbl_8053A770, lbl_8053A774, 3)) {
+        return -1;
+    }
+
+    cmd = 0x20010000;
+    EXIImm(lbl_8053A770, &cmd, 4, 1, NULL);
+    EXISync(lbl_8053A770);
+    EXIImm(lbl_8053A770, &cmd, 1, 0, NULL);
+    EXISync(lbl_8053A770);
+    EXIDeselect(lbl_8053A770);
+
+    return 16 - (int)((cmd >> 24) & 0xFF);
+}
+
 extern u32 fn_8003F938(void);
 s32 fn_80073938(u32 baudRate) {
     if (lbl_8053A77C == 0xA5FF005A) {

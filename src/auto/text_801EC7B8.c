@@ -51,6 +51,7 @@ typedef struct UnkActor {
 
 extern "C" {
 extern f32 lbl_80539D40[]; /* __float_max */
+extern const f32 lbl_8053F6D0; /* 0.6f */
 
 UnkScene* fn_802D6A9C(void);
 s32 fn_8023DE58(s32 player);    /* the player's layer */
@@ -127,12 +128,12 @@ static inline bool UnkEntryList_isComplete(UnkEntryList* self) {
 }
 
 void fn_801EC7B8(UnkActor* self) {
-    bool crossed[4];
+    u8 crossed[4];
     f32 times[4];
     s32 count = 0;
 
     for (s32 i = 0; i < 4; i++) {
-        crossed[i] = false;
+        crossed[i] = FALSE;
         times[i] = 1.0f;
     }
 
@@ -143,7 +144,7 @@ void fn_801EC7B8(UnkActor* self) {
     for (s32 i = 0; i < self->mPlayerCount; i++) {
         if (!UnkEntryList_hasId(&self->mResults, i) && isPlayerOnLayer(i, self->mLayer) &&
             fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
-            crossed[i] = true;
+            crossed[i] = TRUE;
             times[i] = getCrossingTime(i, goalX);
             count++;
         }
@@ -153,21 +154,14 @@ void fn_801EC7B8(UnkActor* self) {
         fn_801F0D20(self, 0x3A);
         s32 place = fn_80215E98(&self->mResults);
         while (count > 0) {
-            f32 minTime = lbl_80539D40[0];
-            s32 first = -1;
+            s32 first = findFirst(crossed, times, self->mPlayerCount);
 
-            for (s32 i = 0; i < self->mPlayerCount; i++) {
-                if (crossed[i] && times[i] <= minTime) {
-                    first = i;
-                    minTime = times[i];
-                }
-            }
             fn_80215FB8(&self->mResults, first, place, times[first]);
             fn_80215D8C(&self->mResults, first);
             if (place == 0 && fn_80215C6C(&self->mResults, first)) {
                 self->unk_0x230 |= 0x2000;
             }
-            crossed[first] = false;
+            crossed[first] = FALSE;
             count--;
             place++;
         }

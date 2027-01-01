@@ -772,6 +772,54 @@ void fn_80429120(void) {
     fn_80042EBC(&lbl_8052ACE0, &lbl_8053AE8C, 1);
 }
 
+BOOL fn_804291F0(u8* buffer) {
+    u32 i;
+    u8* ptr;
+    u32 ySize;
+    u32 uvSize;
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 0) {
+        if (lbl_8052AAD0.mOnMemory) {
+            lbl_8052AAD0.mMovieData = buffer;
+            ptr = buffer + lbl_8052AAD0.mMovieDataSize;
+        } else {
+            ptr = buffer;
+            for (i = 0; i < 10; i++) {
+                lbl_8052AAD0.mReadBuffer[i].mPtr = ptr;
+                ptr += OSRoundUp32B(lbl_8052AAD0.mBufSize);
+            }
+        }
+
+        ySize = OSRoundUp32B(lbl_8052AAD0.mVideoInfo.mXSize * lbl_8052AAD0.mVideoInfo.mYSize);
+        uvSize = OSRoundUp32B(lbl_8052AAD0.mVideoInfo.mXSize * lbl_8052AAD0.mVideoInfo.mYSize / 4);
+
+        for (i = 0; i < 3; i++) {
+            lbl_8052AAD0.mTextureSet[i].mYTexture = ptr;
+            DCInvalidateRange(ptr, ySize);
+            ptr += ySize;
+            lbl_8052AAD0.mTextureSet[i].mUTexture = ptr;
+            DCInvalidateRange(ptr, uvSize);
+            ptr += uvSize;
+            lbl_8052AAD0.mTextureSet[i].mVTexture = ptr;
+            DCInvalidateRange(ptr, uvSize);
+            ptr += uvSize;
+        }
+
+        if (lbl_8052AAD0.mAudioExist) {
+            for (i = 0; i < 3; i++) {
+                lbl_8052AAD0.mAudioBuffer[i].mBuffer = (s16*)ptr;
+                lbl_8052AAD0.mAudioBuffer[i].mCurPtr = (s16*)ptr;
+                lbl_8052AAD0.mAudioBuffer[i].mValidSample = 0;
+                ptr += OSRoundUp32B(lbl_8052AAD0.mAudioMaxSamples * 4);
+            }
+        }
+
+        lbl_8052AAD0.mThpWork = ptr;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 BOOL fn_80429400(void) {
     if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 0) {
         lbl_8052AAD0.mOpen = FALSE;

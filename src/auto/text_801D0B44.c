@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct UnkActor {
     /* 0x000 */ u8 unk_0x000[0x4];

@@ -86,9 +86,10 @@ static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
 /* when in this frame the player passed x: 1.0f is the end of it, 0.0f the start */
 static inline f32 getCrossingTime(s32 player, f32 goalX) {
     f32 x = fn_8023E724(player)->x;
+    f32 distance = x - fn_8023E578(player)->x;
     f32 time = 1.0f;
-    const f32 timeStep = 0.6f;
-    f32 step = timeStep * (x - fn_8023E578(player)->x);
+    f32 timeStep = 0.6f;
+    f32 step = timeStep * distance;
     f32 pos = x - step;
 
     while (pos < goalX) {
@@ -126,46 +127,47 @@ static inline bool UnkEntryList_isComplete(UnkEntryList* self) {
 }
 
 void fn_801EC7B8(UnkActor* self) {
-    u8 crossed[4];
+    bool crossed[4];
     f32 times[4];
-    const UnkBox* box;
-    f32 goalX;
-    f32 middleY;
     s32 count = 0;
-    s32 i;
 
-    for (i = 0; i < 4; i++) {
-        crossed[i] = FALSE;
+    for (s32 i = 0; i < 4; i++) {
+        crossed[i] = false;
         times[i] = 1.0f;
     }
 
-    box = getLayerBox(self->mLayer);
-    goalX = 88.0f + box->left;
-    middleY = 0.5f * (box->top + box->bottom);
+    const UnkBox* box = getLayerBox(self->mLayer);
+    f32 goalX = 88.0f + box->left;
+    f32 middleY = 0.5f * (box->top + box->bottom);
 
-    for (i = 0; i < self->mPlayerCount; i++) {
-        if (UnkEntryList_hasId(&self->mResults, i) == FALSE && isPlayerOnLayer(i, self->mLayer) &&
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (!UnkEntryList_hasId(&self->mResults, i) && isPlayerOnLayer(i, self->mLayer) &&
             fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
-            crossed[i] = TRUE;
+            crossed[i] = true;
             times[i] = getCrossingTime(i, goalX);
             count++;
         }
     }
 
     if (count > 0) {
-        s32 place;
-
         fn_801F0D20(self, 0x3A);
-        place = fn_80215E98(&self->mResults);
+        s32 place = fn_80215E98(&self->mResults);
         while (count > 0) {
-            s32 first = findFirst(crossed, times, self->mPlayerCount);
+            f32 minTime = lbl_80539D40[0];
+            s32 first = -1;
 
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (crossed[i] && times[i] <= minTime) {
+                    first = i;
+                    minTime = times[i];
+                }
+            }
             fn_80215FB8(&self->mResults, first, place, times[first]);
             fn_80215D8C(&self->mResults, first);
             if (place == 0 && fn_80215C6C(&self->mResults, first)) {
                 self->unk_0x230 |= 0x2000;
             }
-            crossed[first] = FALSE;
+            crossed[first] = false;
             count--;
             place++;
         }
@@ -174,11 +176,9 @@ void fn_801EC7B8(UnkActor* self) {
     if (UnkEntryList_isComplete(&self->mResults)) {
         fn_801ECB08(self, 0xB);
     } else if (fn_8021606C(&self->mResults)) {
-        s32 j;
-
-        for (j = 0; j < self->mPlayerCount; j++) {
-            if (UnkEntryList_hasId(&self->mResults, j) == FALSE) {
-                fn_80215D8C(&self->mResults, j);
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (!UnkEntryList_hasId(&self->mResults, i)) {
+                fn_80215D8C(&self->mResults, i);
             }
         }
         fn_801F0D20(self, 0x3B);

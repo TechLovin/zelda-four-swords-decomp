@@ -173,10 +173,6 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     self->unk_0x3FC = self->unk_0x400 = 0.0f;
 
     for (i = 0; i < 6; i++) {
-        s16 angle = lbl_804650D4[i];
-
-        self->unk_0x25C[i].set(55.0f * cosShort(angle), 35.0f * sinShort(angle), 0.0f);
-        self->unk_0x2A4[i] = lbl_804650B0[i];
     }
     self->unk_0x2BC = 0;
     self->unk_0x2C0 = 8;

@@ -80,9 +80,7 @@ static inline f32 Vec3f_lengthSq(const Vec3f* self) {
     return self->x * self->x + self->y * self->y + self->z * self->z;
 }
 
-static inline u8 Vec3f_isZero(const Vec3f* self) {
-    return Vec3f_lengthSq(self) <= lbl_80540614 * lbl_80539D44[0];
-}
+
 
 void fn_802948C0(UnkPlayer* player) {
     Vec3f diff;

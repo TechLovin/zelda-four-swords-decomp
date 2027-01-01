@@ -60,3 +60,44 @@ void fn_803ADC0C(UnkActor_803ADC0C* self);
 static inline f32 J2DPane_getGlobalPosX(J2DPane* pane) {
     return fn_80095FB4(pane)->x0;
 }
+
+void fn_803ADC0C(UnkActor_803ADC0C* self) {
+    self->mTimer--;
+    if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        if (self->mTimer >= 60) {
+            self->unk_0x094->mVisible = FALSE;
+            self->unk_0x0A0->mVisible = TRUE;
+            self->unk_0x094->move(J2DPane_getGlobalPosX(self->unk_0x094), self->unk_0x400);
+            self->unk_0x0A0->move(J2DPane_getGlobalPosX(self->unk_0x0A0), self->unk_0x410);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+        self->mTimer = 0;
+    }
+
+    s32 timer = self->mTimer;
+    if (timer == 0) {
+        self->mTimer = 150;
+        self->mFrame = 0;
+        self->unk_0x4C6 = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            self->unk_0x3C0[i] = 0x3E;
+        }
+        self->mState = 0x15;
+    } else if (timer >= 138) {
+        f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
+        self->unk_0x094->move(J2DPane_getGlobalPosX(self->unk_0x094), self->unk_0x400 + offset);
+        if (self->mTimer == 138) {
+            self->unk_0x094->mVisible = FALSE;
+            self->unk_0x0A0->mVisible = TRUE;
+            self->unk_0x0A0->move(J2DPane_getGlobalPosX(self->unk_0x0A0), self->unk_0x410 + offset);
+        }
+    } else if (timer >= 128) {
+        f32 x = J2DPane_getGlobalPosX(self->unk_0x0A0);
+        f32 offset = lbl_80543404 * ((f32)(timer - 128) / lbl_80543408);
+        self->unk_0x0A0->move(x, self->unk_0x410 + offset);
+        if (self->mTimer == 128) {
+            self->unk_0x0A0->move(J2DPane_getGlobalPosX(self->unk_0x0A0), self->unk_0x410);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+    }
+}

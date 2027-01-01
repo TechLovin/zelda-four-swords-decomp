@@ -1159,7 +1159,7 @@ typedef struct GXData {
     /* 0x388 */ GXTlutRegion TlutRegions[20];
     /* 0x4C8 */ GXTexRegionCallback texRegionCallback;
     /* 0x4CC */ GXTlutRegionCallback tlutRegionCallback;
-    /* 0x4D0 */ u8 unk_0x4D0[0x4];
+    /* 0x4D0 */ s32 nrmType;
     /* 0x4D4 */ u8 hasNrms;
     /* 0x4D5 */ u8 hasBiNrms;
     /* 0x4D6 */ u8 unk_0x4D6[0x4D8 - 0x4D6];
@@ -10631,72 +10631,7 @@ void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac) {
     vb = &__GXData->vatB[fmt];
     vc = &__GXData->vatC[fmt];
 
-    switch (attr) {
-    case GX_VA_POS:
-        SET_REG_FIELD(*va, 1, 0, count);
-        SET_REG_FIELD(*va, 3, 1, type);
-        SET_REG_FIELD(*va, 5, 4, frac);
-        break;
-    case GX_VA_NRM:
-    case GX_VA_NBT:
-        SET_REG_FIELD(*va, 3, 10, type);
-        if (count == 2) {
-            SET_REG_FIELD(*va, 1, 9, 1);
-            SET_REG_FIELD(*va, 1, 31, 1);
-        } else {
-            SET_REG_FIELD(*va, 1, 9, count);
-            SET_REG_FIELD(*va, 1, 31, 0);
-        }
-        break;
-    case GX_VA_CLR0:
-        SET_REG_FIELD(*va, 1, 13, count);
-        SET_REG_FIELD(*va, 3, 14, type);
-        break;
-    case GX_VA_CLR1:
-        SET_REG_FIELD(*va, 1, 17, count);
-        SET_REG_FIELD(*va, 3, 18, type);
-        break;
-    case GX_VA_TEX0:
-        SET_REG_FIELD(*va, 1, 21, count);
-        SET_REG_FIELD(*va, 3, 22, type);
-        SET_REG_FIELD(*va, 5, 25, frac);
-        break;
-    case GX_VA_TEX1:
-        SET_REG_FIELD(*vb, 1, 0, count);
-        SET_REG_FIELD(*vb, 3, 1, type);
-        SET_REG_FIELD(*vb, 5, 4, frac);
-        break;
-    case GX_VA_TEX2:
-        SET_REG_FIELD(*vb, 1, 9, count);
-        SET_REG_FIELD(*vb, 3, 10, type);
-        SET_REG_FIELD(*vb, 5, 13, frac);
-        break;
-    case GX_VA_TEX3:
-        SET_REG_FIELD(*vb, 1, 18, count);
-        SET_REG_FIELD(*vb, 3, 19, type);
-        SET_REG_FIELD(*vb, 5, 22, frac);
-        break;
-    case GX_VA_TEX4:
-        SET_REG_FIELD(*vb, 1, 27, count);
-        SET_REG_FIELD(*vb, 3, 28, type);
-        SET_REG_FIELD(*vc, 5, 0, frac);
-        break;
-    case GX_VA_TEX5:
-        SET_REG_FIELD(*vc, 1, 5, count);
-        SET_REG_FIELD(*vc, 3, 6, type);
-        SET_REG_FIELD(*vc, 5, 9, frac);
-        break;
-    case GX_VA_TEX6:
-        SET_REG_FIELD(*vc, 1, 14, count);
-        SET_REG_FIELD(*vc, 3, 15, type);
-        SET_REG_FIELD(*vc, 5, 18, frac);
-        break;
-    case GX_VA_TEX7:
-        SET_REG_FIELD(*vc, 1, 23, count);
-        SET_REG_FIELD(*vc, 3, 24, type);
-        SET_REG_FIELD(*vc, 5, 27, frac);
-        break;
-    }
+    SETVAT(va, vb, vc, attr, count, type, frac);
 
     __GXData->dirtyState |= 0x10;
     __GXData->dirtyVAT |= (u8)(1 << (u8)fmt);

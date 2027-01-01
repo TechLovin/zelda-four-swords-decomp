@@ -281,6 +281,52 @@ void* fn_80080118(JKRDvdArchive* self, void* buffer, u32 bufferSize, SDIFileEntr
     return buffer;
 }
 
+u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s32 fileCompression,
+                s32 archiveCompression) {
+    u32 alignedSize = (size + 0x1F) & ~0x1F;
+    u32 alignedDstLength = dstLength & ~0x1F;
+
+    switch (archiveCompression) {
+        case 0:
+            switch (fileCompression) {
+                case 0:
+                    if (alignedSize > alignedDstLength) {
+                        alignedSize = alignedDstLength;
+                    }
+                    fn_80080828(entryNum, (u8*)dst, 0, alignedSize, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(dst, alignedSize);
+                    return alignedSize;
+                case 1:
+                case 2: {
+                    u8 headerBuffer[0x40];
+                    u8* header = (u8*)(((u32)headerBuffer + 0x1F) & ~0x1F);
+                    fn_80080828(entryNum, header, 2, 0x20, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(header, 0x20);
+                    u32 expandSize = JKRDecompExpandSize(header);
+                    u32 alignedExpandSize = (expandSize + 0x1F) & ~0x1F;
+                    if (alignedExpandSize > alignedDstLength) {
+                        alignedExpandSize = alignedDstLength;
+                    }
+                    fn_80080828(entryNum, (u8*)dst, 1, alignedExpandSize, NULL, 1, offset, NULL, NULL);
+                    DCInvalidateRange(dst, alignedExpandSize);
+                    return expandSize;
+                }
+            }
+        case 2:
+            if (size > alignedDstLength) {
+                size = alignedDstLength;
+            }
+            fn_80080828(entryNum, (u8*)dst, 1, size, NULL, 1, offset, NULL, NULL);
+            DCInvalidateRange(dst, size);
+            return size;
+        case 1:
+            fn_8008A324(lbl_8045E228, 649, lbl_8053B6F8, lbl_8045E23C);
+        default:
+            fn_8008A324(lbl_8045E228, 653, lbl_8053B6F8, lbl_8045E264);
+            return 0;
+    }
+}
+
 u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
                 void** outBuffer) {
     u32 alignedSize = (size + 0x1F) & ~0x1F;

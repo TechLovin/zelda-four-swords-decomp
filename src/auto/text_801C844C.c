@@ -145,8 +145,8 @@ static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* next) {
 
 /* One of the two neighbours at random, preferring one on the actor's layer (see fn_801C976C). */
 static inline u8 UnkActor_pickNeighbour(UnkActor* self) {
-    u8 next;
     u8 prev;
+    u8 next;
     u8 result;
 
     UnkRoute_getNeighbours(&self->route, &prev, &next);

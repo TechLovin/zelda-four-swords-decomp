@@ -108,7 +108,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     UnkPaletteMap_init(&self->mPaletteMap);
     self->mPaletteMap.unk_0x10.rgba = -1;
     self->mPaletteMap.unk_0x14 = 0;
-    self->mMtx = NULL;
+    self->mMtx = 0;
     self->unk_0x1C = 0;
     self->unk_0x1D = 0;
     self->unk_0x1E = 0;
@@ -127,4 +127,42 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8021AFB8(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    s32 index;
+    s8 priority;
+    u32 flags;
+    void* unk_0x138;
+
+    UnkDrawParams_init(&params);
+    priority = params.unk_0x1F = 0;
+    if (fn_80219E04(self)) {
+        priority = -6;
+    }
+    flags = self->unk_0x230;
+    params.unk_0x1D = priority;
+    if (flags & 0x2000) {
+        Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
+        mtx[0][0] = -1.0f;
+        mtx[0][1] = 0.0f;
+        mtx[0][2] = 0.0f;
+        mtx[1][0] = 0.0f;
+        mtx[1][1] = 1.0f;
+        mtx[1][2] = 0.0f;
+        mtx[2][0] = 0.0f;
+        mtx[2][1] = 0.0f;
+        mtx[2][2] = 1.0f;
+        params.mMtx = &mtx;
+    }
+    fn_801F06F0(self, lbl_8046A660, self->unk_0x280 + 0x25C, 1.0f, 1.0f, &params, -1);
+    unk_0x138 = self->unk_0x138;
+    index = self->unk_0x280 + 0x25C;
+    params.mPaletteMap.unk_0x10.c.a = 200;
+    params.unk_0x1D = 0;
+    if (unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_8046A660, index, 0);
+    }
 }

@@ -123,26 +123,99 @@ static inline u8 UnkActor_isHurtBy(UnkActor* self, UnkActor* other) {
         return TRUE;
     }
     result = FALSE;
-    if (other->mVelocity.z > lbl_8053F38C) {
-        return result;
-    }
-    switch (self->mState) {
-        case 12:
-            result = TRUE;
-            break;
-        case 11:
-        case 13:
-        case 14:
-            if (other->mVelocity.z < lbl_8053F38C) {
+    if (!(other->mVelocity.y > lbl_8053F38C)) {
+        switch (self->mState) {
+            case 12:
                 result = TRUE;
-            } else if (self->mFlags & 0x2000) {
-                if (other->mVelocity.x < lbl_8053F3D0) {
+                break;
+            case 11:
+            case 13:
+            case 14:
+                if (other->mVelocity.y < lbl_8053F38C) {
+                    result = TRUE;
+                } else if (self->mFlags & 0x2000) {
+                    if (other->mVelocity.x < lbl_8053F3D0) {
+                        result = TRUE;
+                    }
+                } else if (other->mVelocity.x > lbl_8053F3D0) {
                     result = TRUE;
                 }
-            } else if (other->mVelocity.x > lbl_8053F3D0) {
-                result = TRUE;
-            }
-            break;
+                break;
+        }
     }
     return result;
+}
+
+u8 fn_801DDBE4(UnkActor* self) {
+    u8 isHit = FALSE;
+
+    if (UnkActor_isInState4_6_7(self)) {
+        f32 savedX0 = self->mHitBox.x0;
+        f32 savedY0 = self->mHitBox.y0;
+        f32 savedX1 = self->mHitBox.x1;
+        f32 savedY1 = self->mHitBox.y1;
+        s32 id;
+
+        TBox2f_set(&self->mHitBox, lbl_8053F3A4, lbl_8053F3A8, lbl_8053F3AC, lbl_8053F3B0);
+        id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F3CC);
+        if (id >= 0 && id != self->mId) {
+            fn_801D9C58(self, 5);
+        }
+        TBox2f_set(&self->mHitBox, savedX0, savedY0, savedX1, savedY1);
+    }
+
+    if (self->mHitBox.x1 - self->mHitBox.x0 > lbl_8053F38C && self->mHitBox.y1 - self->mHitBox.y0 > lbl_8053F38C) {
+        s32 id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F3CC);
+
+        if (id >= 0 && id != self->mId) {
+            UnkActor* other = fn_801F666C(fn_801F856C(), id);
+
+            if (UnkActor_isHurtBy(self, other)) {
+                s32 health = self->mHealth;
+                Vec3f pos;
+
+                Vec3f_copy(&pos, &self->mPos);
+                Vec3f_subFrom(&pos, &other->mVelocity);
+                if (fn_801F37AC(self, other->unk_0x118, &pos, 0, other->unk_0x168, other->unk_0x110) &&
+                    health != self->mHealth) {
+                    isHit = TRUE;
+                    if (self->mState != 17) {
+                        self->mHealth = health;
+                    }
+                }
+            }
+
+            if (isHit) {
+                self->unk_0x0F8 = 0;
+                self->mVelocity.z = lbl_8053F38C;
+                self->mPos.z = lbl_8053F38C;
+                fn_801F0E34(self, 0x40005, 0);
+                fn_801E62D4(self);
+                if (self->mState != 17) {
+                    self->unk_0x33F++;
+                    if (self->unk_0x33F >= lbl_8053F1C8) {
+                        self->mVelocity.x *= lbl_8053F3C4;
+                        self->mVelocity.y *= lbl_8053F3C4;
+                        fn_801D9C58(self, 15);
+                    }
+                }
+                if (self->mHealth <= 0) {
+                    fn_801D9C58(self, 19);
+                }
+            } else if (fn_801EAC54(self->unk_0x1DC, other->mId)) {
+                fn_801F0E34(self, 0x400D1, 0);
+                switch (other->mType) {
+                    case 'SWBM':
+                        fn_801CB538(self->mLayer, &other->mPos, 0, 0);
+                        break;
+                    case 'FIRE':
+                        fn_801CB538(self->mLayer, &other->mPos, 0, 0);
+                        fn_8013CC50(self->mLayer, &other->mPos, 0x19D, 0, 0, NULL, NULL, 1, lbl_8053F388);
+                        break;
+                }
+            }
+            other->unk_0x164 = 1;
+        }
+    }
+    return isHit;
 }

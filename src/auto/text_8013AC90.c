@@ -79,10 +79,96 @@ static inline void Mtx_copy(const Mtx src, Mtx dst) {
 }
 
 // Offset towards the camera of a layer and a priority; a position above the ground of layer 0 counts as layer 1.
+static inline f32 getDepthOffset(const Vec3f* pos, s32 layer, s32 priority) {
+    if (pos->z > lbl_8053CDDC && layer < 1) {
+        layer++;
+        priority--;
+    }
+    return (layer << 10) + (priority << 7);
+}
+
+// Offset towards the camera of a layer and a priority; a position above the ground of layer 0 counts as layer 1.
 static inline f32 getLayerOffset(f32 z, s32 layer, s32 priority) {
     if (z > lbl_8053CDDC && layer < 1) {
         layer++;
         priority--;
     }
     return (layer << 10) + (priority << 7);
+}
+
+void fn_8013AC90(const Vec3f* pos, const GXColor* color, s32 layer, s32 priority, const Mtx baseMtx, f32 scale) {
+    f32 z;
+    f32 y;
+    f32 x;
+    Mtx mtx;
+    Mtx tmp;
+
+    mtx[0][0] = scale;
+    mtx[0][1] = lbl_8053CDDC;
+    mtx[0][2] = lbl_8053CDDC;
+    mtx[0][3] = lbl_8053CDDC;
+    mtx[1][0] = lbl_8053CDDC;
+    mtx[1][1] = lbl_8053CDDC;
+    mtx[1][2] = scale;
+    mtx[1][3] = lbl_8053CDDC;
+    mtx[2][0] = lbl_8053CDDC;
+    mtx[2][1] = scale;
+    mtx[2][2] = lbl_8053CDDC;
+    mtx[2][3] = lbl_8053CDDC;
+
+    if (baseMtx != NULL) {
+        f32 offset = getLayerOffset(pos->z, layer, priority);
+
+        Mtx_copy(baseMtx, tmp);
+        tmp[1][3] += offset;
+        tmp[2][3] += offset;
+        fn_800468F8(tmp, mtx, mtx);
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+    } else {
+        f32 offset = getLayerOffset(pos->z, layer, priority);
+
+        x = pos->x;
+        y = pos->y + offset;
+        z = pos->z + offset;
+    }
+
+    mtx[1][0] *= lbl_8053CDE0;
+    mtx[1][1] *= lbl_8053CDE0;
+    mtx[1][2] *= lbl_8053CDE0;
+    mtx[2][0] *= lbl_8053CDE0;
+    mtx[2][1] *= lbl_8053CDE0;
+    mtx[2][2] *= lbl_8053CDE0;
+    mtx[0][3] += x;
+    mtx[1][3] += y;
+    mtx[2][3] += z;
+
+    fn_8030DFE8(lbl_8053AB10->unk_0x24, 0);
+    fn_8030DD20(lbl_8053AB10->unk_0x24, mtx);
+
+    fn_8005AD7C();
+    fn_8005A464(9, 1);
+    fn_8005ADB4(0, 9, 1, 4, 0);
+    fn_8005D404(4, 1, 0, 0, 3, 2, 2);
+    fn_8005D3C8(1);
+    fn_8005B93C(0);
+    fn_8005EBC4(1, *color);
+    fn_8005EF80(0, 0xFF, 0xFF, 4);
+    fn_8005EA6C(0, 0xF, 2, 0xA, 0xF);
+    fn_8005EAB0(0, 7, 7, 7, 1);
+    fn_8005EAF4(0, 0, 0, 0, 1, 0);
+    fn_8005EB5C(0, 0, 0, 0, 1, 0);
+    fn_8005EDE8(0, 0, 0);
+    fn_8005E8DC(0);
+    fn_8005F11C(1);
+    fn_8005E8B8(0);
+    fn_8005F48C(1, 4, 5, 0xF);
+    fn_8005F538(1, 3, 1);
+    fn_8005F56C(0);
+    fn_8005EEB0(4, 0, 0, 7, 0);
+    fn_8005F4E0(1);
+    fn_8005F50C(0);
+    fn_8005C46C(2);
+    fn_8005FB40(2);
 }

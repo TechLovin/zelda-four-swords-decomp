@@ -594,6 +594,89 @@ extern "C" s32 fn_8002B26C(JASChannel* self, JASDspTChannel* dspChannel) {
 }
 
 #pragma cplusplus on
+extern "C" s32 fn_8002B6D4(JASChannel* self, JASDspTChannel* dspChannel) {
+    if (self->mCallback) {
+        self->mCallback(0, self, dspChannel, self->mCallbackData);
+    }
+    if (*self->mWaveInfo.unk_0x24 == 0) {
+        fn_8002C588(self->mDspChannel);
+        self->mDspChannel = 0;
+        delete self;
+        return -1;
+    }
+    if (fn_8002C260(self)) {
+        fn_8002C588(self->mDspChannel);
+        self->mDspChannel = 0;
+        delete self;
+        return -1;
+    }
+
+    fn_8002D404(dspChannel, self->unk_0x4);
+
+    JASEffectParams params;
+    params.mVolume = 1.0f;
+    params.mPitch = 1.0f;
+    params.mPan = 0.5f;
+    params.mFxmix = 0.0f;
+    params.mDolby = 0.0f;
+    params.unk_0x14 = 1.0f;
+    params.mTremolo = 1.0f;
+    if (self->unk_0x4) {
+        if (JASOscillator_isRelease(&self->mOscillators[0])) {
+            fn_8002C588(self->mDspChannel);
+            self->mDspChannel = 0;
+            delete self;
+            return -1;
+        }
+    } else {
+        f32 lfoDelta = 32028.5f / fn_8002A1F0();
+        fn_8002D6C8(&self->mVibrate, lfoDelta);
+        fn_8002D6C8(&self->mTremolo, lfoDelta);
+
+        if (self->unk_0x14) {
+            self->unk_0x14--;
+            if (self->unk_0x14 == 0 && self->mCallback) {
+                self->mCallback(3, self, dspChannel, self->mCallbackData);
+            }
+        }
+
+        f32 oscDelta = 48000.0f / fn_8002A1F0();
+        for (u32 i = 0; i < 2; i++) {
+            if (self->mOscillators[i].mData) {
+                fn_8002D860(&self->mOscillators[i], oscDelta);
+                JASChannel_effectOsc(self, i, &params);
+                if (i == 0 && self->mOscillators[i].unk_0x1C == 0) {
+                    fn_8002C588(self->mDspChannel);
+                    self->mDspChannel = 0;
+                    delete self;
+                    return -1;
+                }
+            }
+        }
+    }
+
+    u16 mixerVolume[6];
+    fn_8002AEDC(self, dspChannel, mixerVolume, &params);
+    for (u8 i = 0; i < 6; i++) {
+        fn_8002D3D8(dspChannel, i, mixerVolume[i]);
+    }
+
+    f32 pitch = fn_80027D8C(params.unk_0x14 * fn_8002D634(&self->mVibrate) +
+                            (self->mParams.unk_0x08 + (self->mKey + self->mKeySweep) / 12.0f));
+    pitch = 4096.0f * (self->mParams.mPitch * (pitch * (self->mSoundParams.mPitch * params.mPitch)));
+    if (pitch < 0.0f) {
+        pitch = 0.0f;
+    }
+    fn_8002D3A0(dspChannel, pitch);
+
+    if (self->unk_0x4 == 0 && self->mKeySweepCount != 0) {
+        self->mKeySweep += (self->mKeySweepTarget - self->mKeySweep) / self->mKeySweepCount;
+        self->mKeySweepCount--;
+    }
+    return 0;
+}
+
+#pragma cplusplus on
 extern "C" void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 volume, f32 pan, f32 fxmix, f32 dolby) {
     if (fn_8002C358() == 0) {
         volume *= 0.707f;

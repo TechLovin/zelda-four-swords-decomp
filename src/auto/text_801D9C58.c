@@ -89,3 +89,143 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_801D9C58(UnkClass_801DA504* self, u32 state) {
+    self->unk_0x336 = 0;
+    if (self->mState == 17) {
+        self->mFlags &= ~0x80;
+    }
+
+    switch (state) {
+        case 2:
+            fn_801DA9E8(&self->mAnim, 3, 0);
+            fn_801F0E34(self, 0x40052, 0);
+            break;
+        case 3:
+            fn_801DA9E8(&self->mAnim, 4, 0);
+            fn_801F0E34(self, 0x4005D, 0);
+            break;
+        case 4:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA994(&self->mAnim, 0, 2);
+            break;
+        case 5:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            switch (self->mState) {
+                case 6:
+                case 7:
+                    fn_801DA9E8(&self->mAnim, 2, 0);
+                    break;
+                default:
+                    fn_801DA9E8(&self->mAnim, 1, 0);
+                    break;
+            }
+            fn_801F0E34(self, 0x40052, 0);
+            break;
+        case 6:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 3, 0);
+            fn_801F0E34(self, 0x40052, 0);
+            break;
+        case 7:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 4, 0);
+            fn_801F0E34(self, 0x4005D, 0);
+            if (self->mState == 5) {
+                self->mFlags |= 0x4000;
+            } else {
+                self->mFlags &= ~0x4000;
+            }
+            break;
+        case 8:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 5, 0);
+            fn_801F0E34(self, 0x40056, 0);
+            fn_801E6394(self);
+            fn_801E631C(self);
+            break;
+        case 9:
+            self->mFlags &= ~0x280;
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 6, 0);
+            fn_801F0E34(self, 0x40057, 0);
+            fn_801E631C(self);
+            break;
+        case 10:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 7, 0);
+            break;
+        case 11:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F224;
+            fn_801DA994(&self->mAnim, 8, 2);
+            if (self->mState != 12) {
+                self->unk_0x33C = fn_801CD664(241) + 120;
+            }
+            break;
+        case 12:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 9, 0);
+            break;
+        case 13:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 14, 0);
+            break;
+        case 14:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 15, 0);
+            break;
+        case 15:
+            self->unk_0x33F = 0;
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 10, 0);
+            break;
+        case 16:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 11, 0);
+            break;
+        case 17:
+            self->mFlags |= 0x80;
+            self->unk_0x250 = -1;
+            self->unk_0x336 = fn_801CD664(1) + 240;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA994(&self->mAnim, 12, 2);
+            fn_801F0E34(self, 0x40057, 0);
+            fn_801E631C(self);
+            break;
+        case 18:
+            self->unk_0x250 = -1;
+            self->unk_0x258 = lbl_8053F1CC;
+            fn_801DA9E8(&self->mAnim, 13, 0);
+            break;
+        case 19:
+            /* no hitbox */
+            Rect_set(&self->unk_0x060, lbl_8053F1D8, lbl_8053F1D8, lbl_8053F1DC, lbl_8053F1DC);
+            Rect_copy(&self->unk_0x070, &self->unk_0x060);
+            self->unk_0x258 = lbl_8053F1CC;
+            self->unk_0x254 = lbl_8053F1CC;
+            Vec3f_set(&self->mVelocity, lbl_8053F1CC, lbl_8053F1CC, lbl_8053F1CC);
+            self->unk_0x0D8 = 16;
+            self->unk_0x0DC = 16;
+            fn_801F0E34(self, 0x4005A, 0);
+            break;
+        case 20:
+            fn_801DAE24(fn_801DAC6C());
+            break;
+    }
+
+    self->unk_0x24C = 0;
+    self->mState = state;
+}

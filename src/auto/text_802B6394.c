@@ -128,10 +128,7 @@ static inline void UnkActor_getBox(const UnkActor* self, Box2f* box) {
     box->minY = self->mBox.minY;
     box->maxX = self->mBox.maxX;
     box->maxY = self->mBox.maxY;
-    box->minX += self->mPos.x;
-    box->minY += self->mPos.y;
-    box->maxX += self->mPos.x;
-    box->maxY += self->mPos.y;
+    Box2f_move(box, self->mPos.x, self->mPos.y);
 }
 
 static inline f32 lengthSquared(f32 x, f32 y) {
@@ -164,7 +161,7 @@ void fn_802B6394(UnkActor* self) {
         case 0: {
             Box2f box;
 
-            Box2f_setMoved(&box, &self->mBox, self->mPos.x, self->mPos.y);
+            UnkActor_getBox(self, &box);
             self->mPlayer = fn_8023AF14(&box, self->mLayer, lbl_80540A38, 0);
             if (self->mPlayer >= 0) {
                 Vec3f playerPos;
@@ -215,9 +212,8 @@ void fn_802B6394(UnkActor* self) {
             break;
         case 3: {
             Vec3f prevPos;
-            Vec2f direction(*fn_8023E724(self->mPlayer));
+            Vec2f direction(Vec2f(*fn_8023E724(self->mPlayer)) -= self->mPos);
 
-            direction -= self->mPos;
             Vec2f_normalize(&direction);
             self->mTargetVelocity.x = direction.x * self->mSpeed;
             self->mTargetVelocity.y = direction.y * self->mSpeed;

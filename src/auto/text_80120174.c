@@ -100,8 +100,10 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    f32 z = src->z;
+
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    dst->z = z;
 }
 
 // Same as in text_8011F5C0.c
@@ -207,9 +209,7 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
                 id = fn_801F78F4(fn_801F856C(), 'RAIL', id);
             }
 
-            f32 distance = getDistanceXY(&self->mPos, &railPos);
-            f32 otherDistance = getDistanceXY(&self->mPos, &otherRailPos);
-            if (distance > otherDistance) {
+            if (getDistanceXY(&self->mPos, &railPos) > getDistanceXY(&self->mPos, &otherRailPos)) {
                 if (self->unk_0x3C4) {
                     fn_80127ED8(fn_801283E8(), &otherRailPos);
                 } else {
@@ -230,16 +230,14 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
         case 14:
             self->unk_0x3C8 = 0;
             break;
-        case 15: {
-            s32 flag = self->getFlagIndex();
-            fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+        case 15:
+            setFlag(self->getFlagIndex(), TRUE);
             self->unk_0x11E = FALSE;
             self->unk_0x11D = FALSE;
             self->unk_0x11C = FALSE;
             lbl_80539F30 = -1;
             fn_80131EE4(fn_80131F0C());
             break;
-        }
     }
     fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C964);
     fn_80123E80(self, state);

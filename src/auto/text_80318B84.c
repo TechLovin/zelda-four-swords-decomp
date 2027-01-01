@@ -25,7 +25,9 @@ struct TVec3f {
 }; // size 0xC
 
 struct Rect {
-    Rect(const Rect& other) {
+    Rect() {}
+
+    void set(const Rect& other) {
         left = other.left;
         top = other.top;
         right = other.right;
@@ -75,4 +77,38 @@ u8 fn_80388CAC(s32 player, s32 id);
 u8 fn_8038C678(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80318B84(UnkActor* self) {
+    Rect rect(self->unk_0x060);
+    rect.move(self->mPos.x, self->mPos.y);
+    fn_80239914(&rect, self->mLayer, self->mId);
+
+    rect = self->mTalkRect;
+    rect.move(self->mPos.x, self->mPos.y);
+
+    if (self->mState != 1) {
+        fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
+
+        s32 player = fn_8022FD8C(self->mId);
+        if (player >= 0 && fn_802300EC(player) &&
+            fn_8038C678(player, self->mMessage, self->mId, self->mLayer, self->mPos, 0x10)) {
+            self->mPlayerIndex = player;
+            self->mState = 1;
+        }
+    } else {
+        fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_80388CAC(self->mPlayerIndex, self->mId)) {
+            self->mPlayerIndex = -1;
+            self->mState = 0;
+        }
+    }
+
+    self->mAnimTimer++;
+    if ((self->mAnimFrame == 0 && self->mAnimTimer >= 16) || (self->mAnimFrame == 1 && self->mAnimTimer >= 50)) {
+        self->mAnimTimer = 0;
+        self->mAnimFrame ^= 1;
+    }
+}
 #pragma cplusplus reset

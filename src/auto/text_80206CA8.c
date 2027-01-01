@@ -83,9 +83,76 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+static inline void convertPos(const Vec2f* pos, Vec3f* result) {
+    Vec3f worldPos;
+
+    Vec3f_set(&worldPos, pos->x, pos->y, lbl_8053F8AC);
+    fn_801CD0D0(&worldPos, result);
+}
+
 static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+u8 fn_80206CA8(UnkActor* self) {
+    u8 mask = 0;
+    s32 i;
+
+    if (!self->unk_0x0C4 && self->mRect.right - self->mRect.left > lbl_8053F8AC &&
+        self->mRect.bottom - self->mRect.top > lbl_8053F8AC && !fn_802064E0(self)) {
+        switch (self->mState) {
+        case 2: {
+            f32 left = self->mRect.left;
+            f32 top = self->mRect.top;
+            f32 right = self->mRect.right;
+            f32 bottom = self->mRect.bottom;
+
+            UnkRect_set(&self->mRect, lbl_8053F8B0, lbl_8053F8B4, lbl_8053F8B8, lbl_8053F8B8);
+            mask = fn_801F2740(self, -1);
+            UnkRect_set(&self->mRect, left, top, right, bottom);
+            if (mask) {
+                Vec2f center;
+
+                fn_801F3128(self, &center);
+                for (i = 0; i < 4; i++) {
+                    if (mask & (1 << i)) {
+                        Vec2f pos;
+
+                        if (fn_801F329C(self, i)) {
+                            Vec3f result;
+                            Vec3f worldPos;
+
+                            Vec3f_set(&worldPos, center.x, center.y, lbl_8053F8AC);
+                            fn_801CD0D0(&worldPos, &result);
+                            Vec2f_set(&pos, result.x, result.y);
+                        } else {
+                            Vec2f_set(&pos, center.x, center.y);
+                        }
+                        fn_80238548(i, 0, &pos, lbl_8046A238[self->unk_0x350].unk_0x08);
+                        if (self->mState != 5) {
+                            fn_801D2978(&self->mKnockback, &pos, (Vec2f*)fn_8023E724(i), 24, lbl_8053F8A8);
+                            fn_80205E0C(self, 5);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 3:
+        case 4:
+        case 9:
+            break;
+        default: {
+            UnkRect rect;
+
+            fn_801F31C4(self, &rect);
+            fn_802397B4(&rect, self->mLayer, self->mId);
+            break;
+        }
+        }
+    }
+    return mask;
 }

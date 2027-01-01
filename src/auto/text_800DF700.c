@@ -1026,22 +1026,21 @@ static inline s32 J3DMaterialTable_createTexMtxForAnimator(J3DMaterialTable* sel
     u16 updateNum = anm->getUpdateMaterialNum();
 
     if (self->unk_0x1C == 1) {
-        result = 2;
-    } else {
-        u16 i;
-        for (i = 0; i < updateNum; i++) {
-            u16 materialID = anm->getUpdateMaterialID(i);
-            if (materialID != 0xFFFF) {
-                J3DMaterial* material = self->mMaterialNodePointer[materialID];
-                u8 texMtxID = anm->getUpdateTexMtxID(i);
-                if (material->getMaterialAnm() == 0) {
-                    result = 1;
-                } else if (texMtxID != 0xFF) {
-                    if (material->getTexMtx(texMtxID) == 0) {
-                        J3DTexMtx* texMtx = new J3DTexMtx(lbl_80463470);
-                        result = 4;
-                        material->setTexMtx(texMtxID, texMtx);
-                    }
+        return 2;
+    }
+
+    for (u16 i = 0; i < updateNum; i++) {
+        u16 materialID = anm->getUpdateMaterialID(i);
+        if (materialID != 0xFFFF) {
+            J3DMaterial* material = self->mMaterialNodePointer[materialID];
+            u8 texMtxID = anm->getUpdateTexMtxID(i);
+            if (material->getMaterialAnm() == 0) {
+                result = 1;
+            } else if (texMtxID != 0xFF) {
+                if (material->getTexMtx(texMtxID) == 0) {
+                    J3DTexMtx* texMtx = new J3DTexMtx(lbl_80463470);
+                    result = 4;
+                    material->setTexMtx(texMtxID, texMtx);
                 }
             }
         }

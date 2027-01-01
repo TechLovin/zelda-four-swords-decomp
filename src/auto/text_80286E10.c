@@ -1,3 +1,60 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkPlayer {
+    /* 0x0000 */ u8 unk_0x0000[0x4];
+    /* 0x0004 */ s32 mIndex;
+    /* 0x0008 */ u8 unk_0x0008[0x11EC - 0x8];
+    /* 0x11EC */ s32 unk_0x11EC; /* player index */
+    /* 0x11F0 */ u8 unk_0x11F0[0x1216 - 0x11F0];
+    /* 0x1216 */ u8 unk_0x1216;
+    /* 0x1217 */ u8 unk_0x1217[0x121E - 0x1217];
+    /* 0x121E */ u8 unk_0x121E;
+    /* 0x121F */ u8 unk_0x121F[0x1220 - 0x121F];
+    /* 0x1220 */ s32 unk_0x1220;
+    /* 0x1224 */ s32 mTurn;
+} UnkPlayer;
+
+extern void* lbl_8053AD30;     /* global instance */
+extern const f32 lbl_80540410;
+
+u8 fn_8022BC38(s32 index, s32 layer, const Vec3f* pos);
+u8 fn_8022D75C(s32 index);
+u8 fn_8022E438(s32 index, s32 otherIndex); /* are two players in the same group */
+s32 fn_8022EA0C(s32 index);                /* the player whose turn it is in this player's group */
+u8 fn_80230188(s32 index);
+void fn_80230FD0(s32 index, s32 arg1);
+s32 fn_8023105C(s32 index);
+u8 fn_802310F8(s32 index);
+u8 fn_80233DA4(s32 index);
+u8 fn_80233EDC(s32 index);
+u8 fn_80234134(s32 index);
+u8 fn_80234C5C(s32 index);
+u8 fn_80234CF8(s32 index);
+u8 fn_80234E30(s32 index);
+u8 fn_80234ECC(s32 index);
+u8 fn_80235274(s32 index);
+u8 fn_802353AC(s32 index);
+u8 fn_80235744(s32 index);
+u8 fn_80236B50(s32 index);
+s32 fn_8023DE58(s32 index);    /* the player's layer */
+Vec3f* fn_8023E724(s32 index); /* the player's position */
+u8 fn_8023EA28(s32 index);
+s32 fn_8023ECF0(s32 index);
+u8 fn_8023ED8C(s32 index);
+u8 fn_80240808(UnkPlayer* player); /* has a leader */
+void fn_80248004(UnkPlayer* player, s32 arg1, u8 arg2);
+s32 fn_802486A0(UnkPlayer* player);
+s32 fn_80248970(UnkPlayer* player); /* number of players in the group */
+u32 fn_80309D6C(void* self, s32 port, u32 mask);
+s32 fn_8030AAF4(s32 player);

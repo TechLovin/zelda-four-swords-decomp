@@ -84,7 +84,7 @@ extern const f32 lbl_805400B4;      /* 64.0f */
 }
 
 extern "C" void fn_80256888(UnkActor_80256888* self) {
-    if (((self->mParams >> 17) & 0x1F) == 0) {
+    if (self->getVariant() == 0) {
         self->mParams |= 0x20000;
     }
     self->mTexture = (ResTIMG*)lbl_8053AAF8->unk_0xA4->getResource('????', lbl_804A6F48[self->getType()]);

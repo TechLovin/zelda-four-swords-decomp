@@ -130,10 +130,9 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     return result;
 }
 
-u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos) {
+extern "C" u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos) {
     UnkRect rect;
     UnkRect areaRect;
-    UnkActor* actor;
 
     if (!fn_802413F0(player)) {
         return FALSE;
@@ -167,15 +166,18 @@ u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos)
                 return TRUE;
             }
         } else {
-            actor = fn_801F666C(fn_801F856C(), player->unk_0xD68);
+            UnkActor* actor = fn_801F666C(fn_801F856C(), player->unk_0xD68);
+
             if (actor != NULL) {
                 UnkRect_copy(&rect, &actor->unk_0x60);
-                UnkRect_toLayerScreen(&rect, player->mLayer);
+                s32 playerLayer = player->mLayer;
+                UnkRect_toLayerScreen(&rect, playerLayer);
                 UnkRect_moveBy(&rect, &player->unk_0x2F4);
 
                 if (UnkRect_intersects(&rect, &areaRect)) {
                     pos->x = lbl_8054029C * (rect.x1 - rect.x2) + rect.x2;
                     pos->y = lbl_8054029C * (rect.y1 - rect.y2) + rect.y2;
+                    actor->unkVirtual_0x48();
                     return TRUE;
                 }
             }

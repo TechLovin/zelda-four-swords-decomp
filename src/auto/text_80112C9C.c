@@ -48,12 +48,8 @@ const s32 lbl_8046478C[6] = { 5, 10, 0, 0, 15, 20 };
 UnkClass_8011921C* fn_8011921C(void); /* returns a lazily constructed singleton */
 void fn_80112654(UnkActor_80112C9C* self, u32 state);
 
-void fn_80112C9C(UnkActor_80112C9C* self) {
-    s32 frame = fn_8011921C()->unk_0x8;
-
-    if (self->unk_0x23C != 0) {
-        return;
-    }
+// Enters the state that starts at this frame, if any.
+static inline void UnkActor_updateState(UnkActor_80112C9C* self, s32 frame) {
     if (frame == lbl_8046471C[2]) {
         fn_80112654(self, 2);
     } else if (frame == lbl_8046471C[3] + lbl_8046475C[self->unk_0x234]) {
@@ -78,5 +74,39 @@ void fn_80112C9C(UnkActor_80112C9C* self) {
         fn_80112654(self, 12);
     } else if (frame == lbl_8046471C[14]) {
         fn_80112654(self, 15);
+    }
+}
+
+void fn_80112C9C(UnkActor_80112C9C* self) {
+    s32 frame = fn_8011921C()->unk_0x8;
+
+    switch (self->unk_0x23C) {
+    case 0:
+        if (frame == lbl_8046471C[2]) {
+            fn_80112654(self, 2);
+        } else if (frame == lbl_8046471C[3] + lbl_8046475C[self->unk_0x234]) {
+            fn_80112654(self, 3);
+        } else if (frame == lbl_8046471C[4]) {
+            fn_80112654(self, 4);
+        } else if (frame == lbl_8046471C[5]) {
+            fn_80112654(self, 5);
+        } else if (frame == lbl_8046471C[6]) {
+            fn_80112654(self, 6);
+        } else if (frame == lbl_8046471C[7]) {
+            fn_80112654(self, 7);
+        } else if (frame == lbl_8046471C[8]) {
+            fn_80112654(self, 8);
+        } else if (frame == lbl_8046471C[9] + lbl_8046478C[self->unk_0x234]) {
+            fn_80112654(self, 9);
+        } else if (frame == lbl_8046471C[10]) {
+            fn_80112654(self, 10);
+        } else if (frame == lbl_8046471C[11]) {
+            fn_80112654(self, 11);
+        } else if (frame == lbl_8046471C[12] + lbl_80464774[self->unk_0x234]) {
+            fn_80112654(self, 12);
+        } else if (frame == lbl_8046471C[14]) {
+            fn_80112654(self, 15);
+        }
+        break;
     }
 }

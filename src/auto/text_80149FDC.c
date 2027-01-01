@@ -65,3 +65,82 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053D0B4;
 }
+
+static inline void UnkActor_deleteEmitters(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (self->mEmitters[i] != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+            fn_800EC240(manager, self->mEmitters[i]);
+            self->mEmitters[i] = NULL;
+        }
+    }
+}
+
+BOOL fn_80149FDC(UnkActor* self) {
+    s32 i;
+    s32 color;
+
+    if (self->unk_0x250 == 0) {
+        return TRUE;
+    }
+
+    if (self->unk_0x24C == 0) {
+        self->unk_0x24C = 300 - self->unk_0x250;
+        self->unk_0x24C = self->unk_0x24C * lbl_8053D110;
+        if (self->unk_0x24C < 8) {
+            self->unk_0x24C = 8;
+        }
+        self->mColor++;
+        self->mColor &= 3;
+        if (self->unk_0x230 != 1 && self->unk_0x230 != 2) {
+            switch (self->mColor) {
+                case 0:
+                    fn_801F0E34(self, 0x400BB, 0);
+                    break;
+                case 1:
+                    fn_801F0E34(self, 0x400BC, 0);
+                    break;
+                case 2:
+                    fn_801F0E34(self, 0x400BD, 0);
+                    break;
+                case 3:
+                    fn_801F0E34(self, 0x400BE, 0);
+                    break;
+            }
+        }
+    }
+
+    if (self->unk_0x250 != 1) {
+        return FALSE;
+    }
+
+    self->mColor = self->mLastColor;
+    i = 0;
+    while (self->mLastColor == self->mColor && i < 100) {
+        i++;
+        self->mColor = lbl_8053D114 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->mColor &= 3;
+    }
+    self->mLastColor = self->mColor;
+
+    for (i = 0; i < 2; i++) {
+        if (self->mEmitters[i] != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+            fn_800EC240(manager, self->mEmitters[i]);
+            self->mEmitters[i] = NULL;
+        }
+    }
+
+    color = self->mColor;
+    self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, lbl_8049F630[color][0], 0, 0, NULL, NULL, 1, lbl_8053D0B4);
+    self->mEmitters[1] = fn_8013CC50(self->mLayer, &self->mPos, lbl_8049F630[color][1], 0, 0, NULL, NULL, 1, lbl_8053D0B4);
+    if (self->unk_0x230 != 1 && self->unk_0x230 != 2) {
+        fn_801F0E34(self, 0x400BF, 0);
+    }
+    self->unk_0x254 = 3600;
+    return FALSE;
+}

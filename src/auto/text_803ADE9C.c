@@ -81,7 +81,7 @@ void fn_803ADE9C(UnkActor_803ADE9C* self) {
 
     self->unk_0x440--;
     if (self->unk_0x440 == 120) {
-        s32 points[8];
+        s32 points[4];
 
         self->mLastSelected = 0xFF;
         self->unk_0x448 = 0;

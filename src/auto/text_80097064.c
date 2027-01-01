@@ -754,6 +754,20 @@ void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);  /* GXSetBlend
 
 extern "C" const f32 lbl_8053B9D8; /* 1.0f */
 
+struct GXColorS10 {
+    /* 0x00 */ s16 r, g, b, a;
+};
+
+struct J2DGXColorS10 : public GXColorS10 {
+    J2DGXColorS10() {}
+    J2DGXColorS10(const J2DGXColorS10& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+    }
+};
+
 /* Slot and member names follow JSystem where the use is clear */
 class J2DTevBlock {
 public:

@@ -451,29 +451,6 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
     return false;
 }
 
-/* JAISeMgr::getCategory: sounds without a category go to the first one */
-static inline JAISeCategoryMgr* JAISeMgr_getCategory(JAISeMgr* self, s32 category) {
-    s32 index = category;
-    if (category < 0) {
-        index = 0;
-    }
-    return &self->mCategories[index];
-}
-
-static inline void JSUPtrList_append(JSUPtrList* self, JSUPtrLink* link) {
-    fn_80086F58(self, link);
-}
-
-static inline void JAISound_attachHandle(JAISound* self, JAISoundHandle* handle) {
-    fn_80025490(self, handle);
-}
-
-/* new JAISe(self, strategyMgr, priority) */
-static inline JAISe* JAISe_new(JAISeMgr* self, u32 priority) {
-    JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));
-    return se != 0 ? fn_80021F24(se, self, self->unk_0x10, priority) : se;
-}
-
 /* JAISeMgr::newSe_ */
 static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) {
     if (category < 0) {

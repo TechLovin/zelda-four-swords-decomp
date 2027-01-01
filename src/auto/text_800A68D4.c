@@ -7832,7 +7832,7 @@ JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx) {
     u16 texNo;
 
     if (self->mTIMGPtrArray == NULL) {
-        return NULL;
+        return 0;
     }
     fn_800B9380(self, idx, &texNo);
     return self->mTIMGPtrArray[texNo].mPalette;

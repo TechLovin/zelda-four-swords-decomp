@@ -1078,15 +1078,6 @@ static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTab
     self->mIndex = (info->mR << 6) + (info->mG << 4) + (info->mB << 2) + info->mA;
 }
 
-/* J2DCalcTevSwapTable */
-static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
-    return (r << 6) + (g << 4) + (b << 2) + a;
-}
-
-static inline void J2DTevSwapModeTable_setInfo(J2DTevSwapModeTable* self, const J2DTevSwapModeTableInfo& info) {
-    self->mIndex = J2DCalcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
-}
-
 extern "C" const J2DIndTexMtxInfo lbl_80463234;    /* j2dDefaultIndTexMtxInfo */
 extern "C" const J2DIndTexCoordScaleInfo lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
 #pragma cplusplus reset

@@ -8817,6 +8817,8 @@ s32 fn_80054F50(s32 chan, CARDCallback callback) {
     return fn_80053048(chan, addr, fn_80054E88);
 }
 
+#pragma push
+#pragma auto_inline on /* CARDCheck.c: VerifyID, VerifyDir and VerifyFAT inline this */
 void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv) {
     u16* p;
     s32 i;
@@ -8834,7 +8836,12 @@ void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv) {
         *checkSumInv = 0;
     }
 }
+#pragma pop
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma use_lmw_stmw on
 s32 fn_80055448(CARDControl* card, s32* outCurrent) {
     CARDDir* dir[2];
     CARDDirCheck* check[2];
@@ -8849,7 +8856,7 @@ s32 fn_80055448(CARDControl* card, s32* outCurrent) {
         dir[i] = (CARDDir*)((u8*)card->workArea + (1 + i) * CARD_SYSTEM_BLOCK_SIZE);
         check[i] = CARDGetDirCheck(dir[i]);
         fn_80055014(dir[i], CARD_SYSTEM_BLOCK_SIZE - sizeof(u32), &checkSum, &checkSumInv);
-        if (check[i]->checkSum != checkSum || check[i]->checkSumInv != checkSumInv) {
+        if (checkSum != check[i]->checkSum || checkSumInv != check[i]->checkSumInv) {
             ++errors;
             current = i;
             card->currentDir = NULL;
@@ -8875,7 +8882,7 @@ s32 fn_80055448(CARDControl* card, s32* outCurrent) {
     }
     return errors;
 }
-
+#pragma pop
 s32 fn_8005590C(CARDControl* card) {
     s32 result;
     s32 errors;
@@ -11477,6 +11484,89 @@ void fn_8005D618(s32 format, u16 width, u16 height, u32* rowTiles, u32* colTiles
     *cmpTiles = (format == 0x6 || format == 0x16) ? 2 : 1;
 }
 
+#pragma use_lmw_stmw on
+void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap) {
+    u32 maxLOD;
+    u16 rowT;
+    u16 colT;
+    u32 rowC;
+    u32 colC;
+    u8 lmax;
+
+    memset(obj, 0, sizeof(GXTexObj));
+    SET_REG_FIELD(obj->mode0, 2, 0, wrapS);
+    SET_REG_FIELD(obj->mode0, 2, 2, wrapT);
+    SET_REG_FIELD(obj->mode0, 1, 4, 1);
+
+    if (mipmap) {
+        obj->flags |= 1;
+        if ((u32)(format - 8) <= 2) {
+            SET_REG_FIELD(obj->mode0, 3, 5, 5);
+        } else {
+            SET_REG_FIELD(obj->mode0, 3, 5, 6);
+        }
+        if (width > height) {
+            maxLOD = 31 - __cntlzw(width);
+        } else {
+            maxLOD = 31 - __cntlzw(height);
+        }
+        lmax = 16.0f * maxLOD;
+        SET_REG_FIELD(obj->mode1, 8, 8, lmax);
+    } else {
+        SET_REG_FIELD(obj->mode0, 3, 5, 4);
+    }
+
+    obj->fmt = format;
+    SET_REG_FIELD(obj->image0, 10, 0, width - 1);
+    SET_REG_FIELD(obj->image0, 10, 10, height - 1);
+    SET_REG_FIELD(obj->image0, 4, 20, format & 0xF);
+    SET_REG_FIELD(obj->image3, 21, 0, (u32)image >> 5);
+
+    switch (format & 0xF) {
+    case 0x0:
+    case 0x8:
+        obj->loadFmt = 1;
+        rowT = 3;
+        colT = 3;
+        break;
+    case 0x1:
+    case 0x2:
+    case 0x9:
+        obj->loadFmt = 2;
+        rowT = 3;
+        colT = 2;
+        break;
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case 0xA:
+        obj->loadFmt = 2;
+        rowT = 2;
+        colT = 2;
+        break;
+    case 0x6:
+        obj->loadFmt = 3;
+        rowT = 2;
+        colT = 2;
+        break;
+    case 0xE:
+        obj->loadFmt = 0;
+        rowT = 3;
+        colT = 3;
+        break;
+    default:
+        obj->loadFmt = 2;
+        rowT = 2;
+        colT = 2;
+        break;
+    }
+
+    rowC = (width + (1 << rowT) - 1) >> rowT;
+    colC = (height + (1 << colT) - 1) >> colT;
+    obj->loadCnt = (rowC * colC) & 0x7FFF;
+    obj->flags |= 2;
+}
+#pragma use_lmw_stmw reset
 void fn_8005D92C(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap,
                  u32 tlutName) {
     fn_8005D6E0(obj, image, width, height, format, wrapS, wrapT, mipmap);
@@ -13525,6 +13615,186 @@ s32 fn_8006219C(TRKBuffer* buffer) {
     MWTRACE(1, "MessageSend err : %ld\n", error);
     return error;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8006270C(TRKBuffer* buffer) {
+    u8 tempBuffer[0x820] __attribute__((aligned(32)));
+    CommandReply reply;
+    s32 result;
+    s32 error;
+    s32 replyError;
+    u32 length;
+    u8 options;
+    u16 dataLength;
+    u32 start;
+
+    start = *(u32*)&buffer->data[0x10];
+    dataLength = *(u16*)&buffer->data[0xC];
+    options = buffer->data[0x8];
+
+    MWTRACE(1, "WriteMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", buffer->data[0x4], start, dataLength, options);
+
+    if (options & DSMEM_Invalid) {
+        CommandReply errorReply;
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = DSREPLY_UnsupportedOptionError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    length = dataLength;
+    fn_80061684(buffer, sizeof(CommandReply));
+
+    if (options & DSMEM_ARAM) {
+        fn_80061554(buffer, tempBuffer + (start & 0x1F), length);
+        error = fn_80063A7C((u32)tempBuffer, start, &length, FALSE);
+    } else {
+        fn_80061554(buffer, tempBuffer, length);
+        error = fn_80064E3C(tempBuffer, start, &length, (options & DSMEM_UserView) ? 0 : 1, FALSE);
+    }
+
+    fn_800616B4(buffer, FALSE);
+
+    if (error == 0) {
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.length = sizeof(CommandReply);
+        reply.commandID = DSMSG_ReplyACK;
+        reply.replyError = error;
+        error = fn_800615E0(buffer, &reply, sizeof(CommandReply));
+    }
+
+    if (error != 0) {
+        CommandReply errorReply;
+
+        switch (error) {
+        case DS_CWDSException:
+            replyError = DSREPLY_CWDSException;
+            break;
+        case DS_InvalidMemory:
+            replyError = DSREPLY_InvalidMemoryRange;
+            break;
+        case DS_InvalidProcessID:
+            replyError = DSREPLY_InvalidProcessID;
+            break;
+        case DS_InvalidThreadID:
+            replyError = DSREPLY_InvalidThreadID;
+            break;
+        case DS_OsError:
+            replyError = DSREPLY_OsError;
+            break;
+        default:
+            replyError = DSREPLY_CWDSError;
+            break;
+        }
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = replyError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    result = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", result);
+    return result;
+}
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80062948(TRKBuffer* buffer) {
+    u8 tempBuffer[0x820] __attribute__((aligned(32)));
+    CommandReply reply;
+    s32 error;
+    s32 replyError;
+    u32 length;
+    u32 start = *(u32*)&buffer->data[0x10];
+    u16 dataLength = *(u16*)&buffer->data[0xC];
+    u8 options = buffer->data[0x8];
+
+    MWTRACE(1, "ReadMemory (0x%02x) : 0x%08x 0x%08x 0x%08x\n", buffer->data[0x4], start, dataLength, options);
+
+    if (options & DSMEM_Invalid) {
+        CommandReply errorReply;
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = DSREPLY_UnsupportedOptionError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    length = dataLength;
+
+    if (options & DSMEM_ARAM) {
+        error = fn_80063A7C((u32)tempBuffer, start, &length, TRUE);
+    } else {
+        error = fn_80064E3C(tempBuffer, start, &length, (options & DSMEM_UserView) ? 0 : 1, TRUE);
+    }
+
+    fn_800616B4(buffer, FALSE);
+
+    if (error == 0) {
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.length = length + sizeof(CommandReply);
+        reply.commandID = DSMSG_ReplyACK;
+        reply.replyError = error;
+        fn_800615E0(buffer, &reply, sizeof(CommandReply));
+
+        if (options & DSMEM_ARAM) {
+            error = fn_800615E0(buffer, tempBuffer + (start & 0x1F), length);
+        } else {
+            error = fn_800615E0(buffer, tempBuffer, length);
+        }
+    }
+
+    if (error != 0) {
+        CommandReply errorReply;
+
+        switch (error) {
+        case DS_CWDSException:
+            replyError = DSREPLY_CWDSException;
+            break;
+        case DS_InvalidMemory:
+            replyError = DSREPLY_InvalidMemoryRange;
+            break;
+        case DS_InvalidProcessID:
+            replyError = DSREPLY_InvalidProcessID;
+            break;
+        case DS_InvalidThreadID:
+            replyError = DSREPLY_InvalidThreadID;
+            break;
+        case DS_OsError:
+            replyError = DSREPLY_OsError;
+            break;
+        default:
+            replyError = DSREPLY_CWDSError;
+            break;
+        }
+
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = replyError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
+        return 0;
+    }
+
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    error = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", error);
+    return error;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline reset
 
 s32 fn_80062B8C(TRKBuffer* buffer) {

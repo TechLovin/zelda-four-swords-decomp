@@ -418,21 +418,6 @@ void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap); /* JASBasicW
 void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap); /* JASBasicWaveBank::setWaveTableSize */
 void fn_8002ED08(JASWaveGroup* self, u32 count, JKRHeap* heap);     /* JASWaveGroup::setWaveCount */
 
-/* what new does with the block it allocated */
-static inline JASBasicWaveBank* constructBasicWaveBank(JASBasicWaveBank* self) {
-    return self != NULL ? fn_8002E90C(self) : self;
-}
-
-/* new (heap, 0) JASBasicWaveBank() */
-static inline JASBasicWaveBank* newBasicWaveBank(JKRHeap* heap) {
-    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
-
-    if (waveBank != NULL) {
-        waveBank = fn_8002E90C(waveBank);
-    }
-    return waveBank;
-}
-
 #pragma cplusplus on
 /* JASWaveGroup::setWaveInfo */
 extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info);

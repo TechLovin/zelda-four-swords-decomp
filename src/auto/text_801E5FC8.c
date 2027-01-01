@@ -82,10 +82,10 @@ s32 fn_801DAD2C(const UnkActorRef* ref);
 void fn_801EFD34(UnkActor* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
-static inline void UnkColor_setRGB(UnkColor* self, u8 r, u8 g, u8 b) {
-    self->rgba.r = r;
-    self->rgba.g = g;
-    self->rgba.b = b;
+static inline void UnkColor_addRGB(UnkColor* self, s32 r, s32 g, s32 b) {
+    self->rgba.r += r;
+    self->rgba.g += g;
+    self->rgba.b += b;
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
@@ -145,7 +145,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_801E5FC8(UnkActor* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 shade;
+    u8 shade;
     void* texture = fn_804032E8('ICEB', fn_801DA938(&self->mAnim));
 
     if (texture != NULL) {

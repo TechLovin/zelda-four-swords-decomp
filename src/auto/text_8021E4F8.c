@@ -111,11 +111,6 @@ static inline void approach(f32* value, f32 target, f32 frames) {
     }
 }
 
-static inline void setRotated(Vec2f& out, f32 x, f32 y, s16 angle) {
-    out.x = x * cosShort(angle) - y * sinShort(angle);
-    out.y = x * sinShort(angle) + y * cosShort(angle);
-}
-
 static inline void rotate(Vec2f& v, s16 angle) {
     f32 x = v.x;
     v.x = x * cosShort(angle) - v.y * sinShort(angle);

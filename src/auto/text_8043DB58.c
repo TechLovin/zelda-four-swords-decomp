@@ -209,8 +209,12 @@ void fn_8043E7CC(UnkClass_8053AED0* self, const Vec3f* pos);
 void fn_80440928(f32 x, f32 y);
 TBox2* fn_80095FB4(struct J2DPane* self); /* J2DPane::getGlbBounds */
 
+static inline f64 fabs(f64 x) {
+    return __fabs(x);
+}
+
 static inline f32 fabsf(f32 x) {
-    return __fabsf(x);
+    return (f32)fabs((f64)x);
 }
 
 static inline f32 maxf(f32 a, f32 b) {

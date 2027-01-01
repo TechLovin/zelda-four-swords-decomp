@@ -99,3 +99,24 @@ static inline s32 atan2Angle(f32 y, f32 x) {
 static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
+
+s32 fn_801D0338(UnkActor* self, const Vec3f* pos, s16 angle) {
+    s32 closest = -1;
+    f32 minDistance = lbl_8053F000;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (canTargetPlayer(self, i)) {
+            const Vec3f* target = &self->mPlayerPos[i];
+            s32 targetAngle = atan2Angle(target->x - pos->x, target->y - pos->y);
+            f32 distance = lbl_8053F004 * fabsf((s16)(angle - targetAngle));
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                closest = i;
+            }
+        }
+    }
+
+    return closest;
+}

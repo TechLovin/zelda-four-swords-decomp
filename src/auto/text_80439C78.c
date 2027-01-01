@@ -198,17 +198,10 @@ struct UnkStruct_80529DEC {
     /* 0x4C */ JKRArchive* unk_0x4C;
 };
 
-/* The file's constants and strings */
-struct UnkStruct_8048F6D0 {
-    /* 0x00 */ s32 unk_0x00[3];   /* 100, 200, 300 */
-    /* 0x0C */ char mScreenName[0x10];    /* "gameover.blo" */
-    /* 0x1C */ char mAnimationName[0x10]; /* "gameover.bck" */
-    /* 0x2C */ char mBlackName[0x14];     /* "kk_black.bti" */
-};
-
 extern "C" {
 extern u8 lbl_804B17A0[]; /* UnkStruct_8053AEC8 vtable */
-extern const UnkStruct_8048F6D0 lbl_8048F6D0;
+
+extern const s32 lbl_8048F6D0[3] = { 100, 200, 300 }; /* not used here */
 extern const char lbl_8048F6DC[] = "gameover.blo";
 extern const char lbl_8048F6EC[] = "gameover.bck";
 extern const char lbl_8048F6FC[] = "kk_black.bti";
@@ -230,10 +223,10 @@ extern "C" UnkStruct_8053AEC8* fn_80439C78(UnkStruct_8053AEC8* self) {
     lbl_8053AEC8 = self;
 
     self->mScreen = new J2DScreen();
-    fn_8009C69C(self->mScreen, lbl_8048F6D0.mScreenName, 0x1100000, lbl_80529DEC.unk_0x4C);
+    fn_8009C69C(self->mScreen, lbl_8048F6DC, 0x1100000, lbl_80529DEC.unk_0x4C);
 
     /* The original has the SDK's inline OSInitFastCast (GQR2-5 setup) here */
-    self->mAnimation = fn_800A4994(fn_80403084('SCRN', lbl_8048F6D0.mAnimationName));
+    self->mAnimation = fn_800A4994(fn_80403084('SCRN', lbl_8048F6EC));
     self->mScreen->search('Ndata01')->setAnimation(self->mAnimation);
 
     self->unk_0x3C = 0;
@@ -243,7 +236,7 @@ extern "C" UnkStruct_8053AEC8* fn_80439C78(UnkStruct_8053AEC8* self) {
     self->unk_0x2C = 0;
     self->unk_0x30 = 0;
 
-    const ResTIMG* img = (const ResTIMG*)fn_804030C4('TIMG', lbl_8048F6D0.mBlackName);
+    const ResTIMG* img = (const ResTIMG*)fn_804030C4('TIMG', lbl_8048F6FC);
     self->mBlackPicture = new J2DPicture(img);
     self->mBlackPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
 

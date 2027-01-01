@@ -137,3 +137,73 @@ void fn_804316EC(UnkStruct_804316EC*);
 void fn_80440EE8(UnkStruct_80440EE8*);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803D521C(UnkClass_803D5090* self) {
+    fn_8013B490(lbl_8053AB10);
+
+    if (self->unk_0x216F == 3) {
+        f32 offset = lbl_805434C0;
+        f32 alpha;
+
+        if (self->mMoveFrame > 0) {
+            if (self->mMoveFrame == 1) {
+                self->mAlphaFrame = 30;
+            }
+
+            s32 moveFrame = self->mMoveFrame;
+            s32 frame = 10 - moveFrame;
+            if (moveFrame < 5) {
+                frame = moveFrame;
+            }
+            offset = lbl_805434FC * (f32)(frame * frame) / lbl_80543500;
+
+            if (moveFrame < 10) {
+                self->mMoveFrame++;
+            } else {
+                self->mMoveFrame = 0;
+            }
+        }
+
+        self->mAlphaFrame++;
+        if (self->mAlphaFrame >= 60) {
+            self->mAlphaFrame = 0;
+        }
+
+        if (self->mAlphaFrame < 30) {
+            f32 ratio = (f32)(self->mAlphaFrame * self->mAlphaFrame) / lbl_80543504;
+            alpha = ratio * self->unk_0x28->mInitAlpha;
+        } else {
+            s32 alphaFrame = self->mAlphaFrame - 30;
+            f32 ratio = lbl_805434CC - (f32)(alphaFrame * alphaFrame) / lbl_80543504;
+            alpha = ratio * self->unk_0x28->mInitAlpha;
+        }
+        self->unk_0x28->mPane->setAlpha(alpha);
+        self->mScreen->search('Paccur01')->setAlpha(alpha);
+
+        if (self->mShownCursor == 0) {
+            fn_80402E08(self->unk_0x28, lbl_805434C0, offset);
+            fn_80402E08(self->unk_0x1C[0], lbl_805434C0, offset);
+            fn_80402E08(self->unk_0x1C[1], lbl_805434C0, lbl_805434C0);
+        } else {
+            fn_80402E08(self->unk_0x28, self->unk_0x1C[1]->mInitPosX - self->unk_0x1C[0]->mInitPosX, offset);
+            fn_80402E08(self->unk_0x1C[0], lbl_805434C0, lbl_805434C0);
+            fn_80402E08(self->unk_0x1C[1], lbl_805434C0, offset);
+        }
+
+        if (lbl_805434C0 == offset && self->mShownCursor != self->mCursor) {
+            self->mShownCursor = self->mCursor;
+        }
+    }
+
+    fn_8009D340(self->mScreen, lbl_805434C0, lbl_805434C0, lbl_8053AB10->mGrafContext);
+    if (self->mWindowState != 0) {
+        self->unk_0x08->setAlpha(self->mWindowAlpha);
+        self->unk_0x08->draw(lbl_80543508, lbl_80543508, lbl_8054350C, lbl_80543510, false, false, false);
+        fn_804316EC(lbl_8053AEC0);
+    }
+    if (self->unk_0x2176 != 0) {
+        fn_80440EE8(lbl_8053AED8);
+    }
+}
+#pragma cplusplus reset

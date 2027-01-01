@@ -65,15 +65,19 @@ static inline void Mtx_scaleAll(Mtx mtx, f32 scale) {
 }
 
 static inline f32 getDepthScale(f32 z) {
-    return lbl_805414FC / (lbl_805414FC - (z >= lbl_80541500 ? lbl_80541500 : z));
+    f32 maxZ = lbl_80541500;
+    f32 distance = lbl_805414FC;
+
+    return distance / (distance - (z >= maxZ ? maxZ : z));
 }
 
 void fn_802F91AC(void* self, const Vec3f* pos, const UnkDrawParams* params, u8* isMtxSet, f32 offset) {
     Mtx mtx;
 
     *isMtxSet = FALSE;
-    if (hasMtx(params) || isScaled(pos, params)) {
-        if (hasMtx(params)) {
+    if ((params != NULL && params->mMtx != NULL) ||
+        (lbl_805414F8 != pos->z && (params == NULL || params->unk_0x1F))) {
+        if (params != NULL && params->mMtx != NULL) {
             Mtx_copy(*params->mMtx, mtx);
             if (lbl_805414F8 == mtx[0][0] && lbl_805414F8 == mtx[1][1] && lbl_805414F8 == mtx[2][2]) {
                 mtx[0][0] = lbl_80541518;
@@ -83,7 +87,7 @@ void fn_802F91AC(void* self, const Vec3f* pos, const UnkDrawParams* params, u8* 
         } else {
             fn_80046898(mtx);
         }
-        if (isScaled(pos, params)) {
+        if (lbl_805414F8 != pos->z && (params == NULL || params->unk_0x1F)) {
             Mtx_scaleAll(mtx, getDepthScale(pos->z));
         }
         mtx[0][3] += pos->x;

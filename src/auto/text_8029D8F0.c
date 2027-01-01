@@ -51,24 +51,6 @@ static inline void setTile(s32 layer, s32 index, u16 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
 
-// Writes a block of 4x4 tiles.
-static inline void setTileBlock(s32 layer, s32 index, const u16 (*tiles)[4]) {
-    s32 row;
-    s32 column;
-    s32 tileIndex;
-
-    for (row = 0; row < 4; row++) {
-        tileIndex = index;
-        for (column = 0; column < 4; column++) {
-            setTile(layer, tileIndex, tiles[row][column]);
-            tileIndex++;
-            if ((tileIndex & 0xF) == 0) {
-                tileIndex += 0xF0;
-            }
-        }
-        index = getBelowIndex(index);
-    }
-}
 
 void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, u32 layer, s32 layerOffset, s32 type) {
     UnkStruct_802D6A9C* scene = fn_802D6A9C();

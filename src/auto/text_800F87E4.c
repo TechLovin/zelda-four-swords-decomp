@@ -68,9 +68,9 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 static inline void UnkActor_setRandomVelocity(UnkActor_800F87E4* self) {
     Vec3f velocity;
 
-    velocity.z = 3.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + 3.0f;
-    velocity.y = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-    velocity.x = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    velocity.z = lbl_8053BFA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053BFA0;
+    velocity.y = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    velocity.x = lbl_8053BFF0 - lbl_8053BFA4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 

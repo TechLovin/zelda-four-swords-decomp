@@ -987,6 +987,7 @@ typedef struct CARDID {
 } CARDID;
 
 extern s32 fn_800572CC(CARDControl* card, CARDDir* ent); // __CARDAccess
+extern char* fn_8006D97C(char* dst, const char* src, u32 n); // strncpy
 
 // Dolphin SDK dsp_task.c
 typedef void (*DSPCallback)(void* task);

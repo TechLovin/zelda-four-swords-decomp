@@ -31,6 +31,7 @@ struct JPABaseEmitter {
 
 /* Actor followed by a trail of effects (names inferred) */
 struct Actor {
+    static s32 getHeightIndex(s32 index) { return index / 4.0f; }
     f32 getHistoryHeight(s32 index) { return mPosHistory[index].z; }
 
     /* 0x000 */ u8 unk_0x000[0x4];
@@ -68,16 +69,13 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 a
 
 #pragma cplusplus on
 extern "C" void fn_8014A2CC(Actor* self, s32 onlyHeight) {
-    s32 i;
-    s32 index;
-    const s32* tailIndex;
     s32 base = 0;
 
     if (self->unk_0x274 == 1) {
         base = 7;
     }
 
-    for (i = 78; i >= 0; i--) {
+    for (s32 i = 78; i >= 0; i--) {
         if (onlyHeight == 0) {
             self->mPosHistory[i + 1] = self->mPosHistory[i];
             self->mAngleHistory[i + 1] = self->mAngleHistory[i];
@@ -95,14 +93,15 @@ extern "C" void fn_8014A2CC(Actor* self, s32 onlyHeight) {
         self->mPosHistory[0].z = self->mPos.z;
     }
 
-    for (i = 0; i < 6; i++) {
-        index = lbl_8049F640[base + i];
+    for (s32 i = 0; i < 6; i++) {
+        s32 index = lbl_8049F640[base + i];
+
         self->mPartPos[i + 1].x = self->mPosHistory[index].x;
         self->mPartPos[i + 1].y = self->mPosHistory[index].y;
         self->mPartPos[i + 1].z = self->mPosHistory[index].z;
         self->mPartAngles[i + 1] = self->mAngleHistory[index];
         if (onlyHeight != 0) {
-            self->mPartPos[i + 1].z = self->mPosHistory[(s32)(lbl_8049F640[i] / 4.0f)].z;
+            self->mPartPos[i + 1].z = self->getHistoryHeight(lbl_8049F640[i] / 4.0f);
         }
         if (i < 5) {
             if (self->mBodyEmitters[i] == NULL) {
@@ -114,17 +113,18 @@ extern "C" void fn_8014A2CC(Actor* self, s32 onlyHeight) {
         }
     }
 
-    tailIndex = &lbl_8049F640[6];
-    index = tailIndex[base];
+    const s32* tailIndex = &lbl_8049F640[6];
+    s32 index = tailIndex[base];
+
     self->mPartPos[7].x = self->mPosHistory[index].x;
     self->mPartPos[7].y = self->mPosHistory[index].y;
     self->mPartPos[7].z = self->mPosHistory[index].z;
     self->mPartAngles[7] = self->mAngleHistory[index];
-    for (i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++) {
         fn_8013CB44(self->mTailEmitters[i], &self->mPartPos[7], 0, 0, 1);
     }
     if (onlyHeight != 0) {
-        self->mPartPos[7].z = self->mPosHistory[(s32)(*tailIndex / 4.0f)].z;
+        self->mPartPos[7].z = self->getHistoryHeight(*tailIndex / 4.0f);
     }
 
     self->mPartPos[0].x = self->mPosHistory[0].x;

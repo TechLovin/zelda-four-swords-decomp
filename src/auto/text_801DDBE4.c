@@ -53,7 +53,7 @@ typedef struct UnkActor {
     /* 0x33F */ u8 unk_0x33F; /* number of hits taken */
 } UnkActor;
 
-extern u8 lbl_8053F1C8;
+extern const u8 lbl_8053F1C8; /* hits until it changes to state 15 */
 extern const f32 lbl_8053F388; /* 1.0f */
 extern const f32 lbl_8053F38C; /* 0.0f */
 extern const f32 lbl_8053F3A4; /* -40.0f */

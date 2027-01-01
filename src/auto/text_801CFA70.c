@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec2f {
     /* 0x0 */ f32 x;

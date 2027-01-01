@@ -275,10 +275,9 @@ static inline void startMoveLeft(UnkActor* self, s32 direction) {
 
 #pragma cplusplus on
 extern "C" void fn_80299FB0(UnkActor* self) {
-    s32 j;
-    s32 i;
-    u8 canMove;
     s32 direction;
+    u8 canMove;
+    s32 i;
 
     if (isZero(self->unk_0x250)) {
         if (self->unk_0x2C0 == 1) {
@@ -287,13 +286,7 @@ extern "C" void fn_80299FB0(UnkActor* self) {
         }
 
         if (self->unk_0x2B4) {
-            direction = -1;
-            if (!self->unk_0x2B9) {
-                direction = getPullDirection(self);
-                if (direction == -1) {
-                    direction = getPushDirection(self);
-                }
-            }
+            direction = getMoveDirection(self);
 
             if (direction == 1) {
                 canMove = TRUE;
@@ -322,37 +315,7 @@ extern "C" void fn_80299FB0(UnkActor* self) {
                 }
 
                 if (canMove == TRUE) {
-                    if (direction == 1) {
-                        fn_80238E08(self->mId);
-                        self->mVelocity.x = lbl_805406F4;
-                        self->unk_0x2B8 = TRUE;
-                    }
-                    fn_801F0E34(self, 0x30004, 0);
-                    self->unk_0x250.x = lbl_805406E4;
-                    self->unk_0x248 = 0;
-
-                    // put the block's tiles into the layer's map
-                    if (!self->mHasTiles) {
-                        self->mHasTiles = TRUE;
-
-                        Vec3f pos(self->mPos);
-                        pos.x += self->mBox.x0;
-                        pos.y += self->mBox.y0;
-                        pos.x += lbl_80540678;
-                        pos.y += lbl_80540678;
-                        pos.z = lbl_80540674;
-
-                        Vec3f tilePos(pos);
-                        for (i = 0; i < 6; i++) {
-                            tilePos.y = pos.y;
-                            for (j = 0; j < 6; j++) {
-                                fn_802A381C(lbl_8053AC98, &tilePos, 0, self->mTiles[i][j]);
-                                fn_802A381C(lbl_8053AC98, &tilePos, 1, 0);
-                                tilePos.y += lbl_8054067C;
-                            }
-                            tilePos.x += lbl_8054067C;
-                        }
-                    }
+                    startMoveLeft(self, direction);
                 }
             }
         }

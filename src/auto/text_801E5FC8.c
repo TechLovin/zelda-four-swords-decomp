@@ -70,11 +70,6 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-extern const f32 lbl_8053F5A0; /* 0.0f */
-extern const f32 lbl_8053F5A4; /* -1.0f */
-extern const f32 lbl_8053F5A8; /* 1.0f */
-extern const f32 lbl_8053F5AC; /* -40.0f */
-
 #pragma cplusplus on
 
 extern "C" {

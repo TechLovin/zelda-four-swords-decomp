@@ -137,12 +137,11 @@ static inline s32 getClosestPlayer(UnkActor* self, const Vec3f* pos, f32 range) 
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= 0.0f) {
+    if (x <= lbl_8053EFC4) {
         return x;
     }
     guess = __frsqrte(x);
-    x = 0.5f * guess * (3.0f - x * (guess * guess));
-    return x;
+    return lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
 }
 
 static inline f32 lengthSquared(f32 x, f32 y) {
@@ -192,7 +191,7 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
 
             Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
             if (Vec2f_isZero(&velocity)) {
-                Vec2f_set(&velocity, lbl_8053EFC4, speed);
+                Vec2f_set(&velocity, 0.0f, speed);
             } else {
                 Vec2f_normalize(&velocity);
                 Vec2f_scale(&velocity, speed);

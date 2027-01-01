@@ -356,6 +356,7 @@ config.libs = [
             Object(NonMatching, "auto/text_80093758.c"),
             Object(NonMatching, "auto/text_80097064.c"),
             Object(NonMatching, "auto/text_800A68D4.c"),
+            Object(NonMatching, "auto/text_800B1954.c"),
             Object(NonMatching, "auto/text_800BB618.c"),
             Object(NonMatching, "auto/J3DMaterial.c"),
             Object(NonMatching, "auto/text_800C2710.c"),

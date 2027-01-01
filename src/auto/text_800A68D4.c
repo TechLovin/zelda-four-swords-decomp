@@ -5787,105 +5787,6 @@ void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStr
 }
 #endif
 
-extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
-    return self->append(img, 0, blend);
-}
-
-extern "C" bool fn_800B1984(J2DPictureEx* self, const char* name, f32 blend) {
-    return self->append(name, 0, blend);
-}
-
-extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette) {
-    if (self->mMaterial->mTexGenNum == 0 && self->append(img, 1.0f) && palette != 0 &&
-        self->mMaterial->mTevBlock->getPalette(0) == 0) {
-        self->mMaterial->mTevBlock->setPalette(0, palette);
-    }
-}
-
-extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
-                                     J2DMaterial* materials) {
-    fn_80097064(self);
-    *(void***)self = lbl_8049A0A8;
-    self->unk_0x19C = 0;
-    self->mAnmVtxColor = 0;
-
-    s32 position = stream->getPosition();
-    J2DScrnBlockHeader header;
-    fn_80086AF8(stream, &header, sizeof(header));
-    self->mKind = header.mTag;
-
-    s32 panePosition = stream->getPosition();
-    J2DScrnBlockHeader paneHeader;
-    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
-    fn_80096684((struct J2DPane*)self, parent, stream);
-    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
-
-    J2DPictureExInfo info;
-    fn_80066FFC(info.mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
-    fn_80086AF8(stream, &info, sizeof(info));
-    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
-    self->mMaterialIndex = info.mMaterialIndex;
-    for (int i = 0; i < 4; i++) {
-        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
-        self->texCoord(i) = info.mTexCoord[i];
-        self->cornerColor(i) = JUTColor(info.mCornerColor[i]);
-    }
-    fn_80086D7C(stream, position + header.mSize, 0);
-
-    self->mMaterial = 0;
-    if (self->mMaterialIndex != 0xFFFF) {
-        self->mMaterial = &materials[self->mMaterialIndex];
-        materials[self->mMaterialIndex].unk_0x04 = (struct J2DPane*)self;
-    }
-    self->unk_0x198 = 0;
-    self->mAlpha = 0xFF;
-    self->unkVirtual_0x58();
-    for (int i = 0; i < 4; i++) {
-        self->mBlendColorRatio[i] = 1.0f;
-        self->mBlendAlphaRatio[i] = 1.0f;
-    }
-    for (int i = 0; i < 4; i++) {
-        self->mBlendColorRatioEx[i] = 1.0f;
-        self->mBlendAlphaRatioEx[i] = 1.0f;
-    }
-    return self;
-}
-extern "C" J2DPictureEx* fn_800B1CFC(J2DPictureEx* self, s16 flag) {
-    if (self != 0) {
-        *(void***)self = lbl_8049A0A8;
-        if (self->unk_0x198) {
-            delete self->mMaterial;
-        }
-        dtor_8009828C(self, 0);
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-extern "C" bool fn_800B1D8C(J2DPictureEx* self, u8 textureNum) {
-    if (!self->mMaterial->mTevBlock->prepareTexture(textureNum)) {
-        return false;
-    }
-    for (u8 i = 0; i < textureNum; i++) {
-        J2DTexMtx texMtx(lbl_80463210);
-        fn_800A6F6C((J2DTexGenBlock*)&self->mMaterial->mTexGenNum, i, texMtx);
-    }
-    return true;
-}
-
-extern "C" void fn_800B1E84(J2DPictureEx* self, f32 x, f32 y, Mtx* mtx) {
-    if (self->mMaterial != 0) {
-        fn_800AF174(self->mMaterial);
-        fn_8005AD7C();
-        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
-        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
-        fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
-        self->drawFullSet(x, y, self->mBounds.getWidth(), self->mBounds.getHeight(), mtx);
-    }
-}
-
 #ifndef J2D_DECLS_AT_TOP
 /* the GX write gather pipe */
 typedef union PPCWGPipe {
@@ -5918,74 +5819,6 @@ extern "C" {
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                /* PSMTXConcat */
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
 void fn_8005C24C(s32 type, s32 fmt, u16 count);                    /* GXBegin */
-}
-
-extern "C" void fn_800B1F50(J2DPictureEx* self, Mtx* mtx) {
-    self->drawTexCoord(self->mBounds.i.x, self->mBounds.i.y, self->mTexCoord[0].x, self->mTexCoord[0].y,
-                       self->mTexCoord[1].x, self->mTexCoord[1].y, self->mTexCoord[2].x, self->mTexCoord[2].y,
-                       self->mTexCoord[3].x, self->mTexCoord[3].y, mtx);
-}
-
-extern "C" void fn_800B1FAC(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, s16 s0, s16 t0, s16 s1, s16 t1,
-                            s16 s2, s16 t2, s16 s3, s16 t3, Mtx* mtx) {
-    f32 x1 = x + width;
-    f32 y1 = y + height;
-    Mtx drawMtx;
-
-    fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
-    if (self->mMaterial == 0 || self->mMaterial->mVisible) {
-        fn_8005FDF4(drawMtx, 0);
-
-        JUTColor color0 = *(JUTColor*)&self->mCornerColor[0];
-        JUTColor color1 = *(JUTColor*)&self->mCornerColor[1];
-        JUTColor color2 = *(JUTColor*)&self->mCornerColor[2];
-        JUTColor color3 = *(JUTColor*)&self->mCornerColor[3];
-        if (self->mMaterial != 0) {
-            if (((J2DColorBlock*)&self->mMaterial->mMatColor)->mColorChan[1].getMatSrc() == 1) {
-                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
-                    color0.a = color0.a * self->mColorAlpha / 0xFF;
-                    color1.a = color1.a * self->mColorAlpha / 0xFF;
-                    color2.a = color2.a * self->mColorAlpha / 0xFF;
-                    color3.a = color3.a * self->mColorAlpha / 0xFF;
-                }
-            } else if (self->mInfluencedAlpha) {
-                fn_8005D2D8(2, JUTColor(self->mColorAlpha)); /* GX_ALPHA0 */
-            }
-        }
-
-        f32 z = 0.0f;
-        fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
-        fn_8005ADB4(0, 13, 1, 3, 8);  /* GX_VA_TEX0, GX_TEX_ST, GX_S16 */
-        fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
-        GXPosition3f32(x, y, z);
-        GXColor1u32(color0.toUInt32());
-        GXTexCoord2s16(s0, t0);
-        GXPosition3f32(x1, y, z);
-        GXColor1u32(color1.toUInt32());
-        GXTexCoord2s16(s1, t1);
-        GXPosition3f32(x1, y1, z);
-        GXColor1u32(color3.toUInt32());
-        GXTexCoord2s16(s3, t3);
-        GXPosition3f32(x, y1, z);
-        GXColor1u32(color2.toUInt32());
-        GXTexCoord2s16(s2, t2);
-        fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
-        fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
-    }
-}
-
-extern "C" bool fn_800B2260(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    return self->insert(img, palette, self->mMaterial->mTexGenNum, blend);
-}
-
-extern "C" bool fn_800B22A8(J2DPictureEx* self, const char* name, JUTPalette* palette, f32 blend) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    return self->insert(name, palette, self->mMaterial->mTexGenNum, blend);
 }
 
 extern "C" void* fn_8009DB08(const char* name);
@@ -6032,588 +5865,63 @@ extern "C" void fn_800B45D0(J2DPictureEx* self, u8 stageNum);
 extern "C" void fn_800B4680(J2DPictureEx* self, u8 index, f32 blend, bool isColor, bool insert);
 
 /* J2DPictureEx::append(JUTTexture*, f32) */
-extern "C" bool fn_800B22F0(J2DPictureEx* self, JUTTexture* texture, f32 blend) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    return self->insert(texture, self->mMaterial->mTexGenNum, blend);
-}
 
 /* J2DPictureEx::insert(const ResTIMG*, JUTPalette*, u8, f32) */
-extern "C" bool fn_800B2338(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, u8 index, f32 blend) {
-    if (img == 0) {
-        return false;
-    }
-    if (!fn_800B283C(self, index)) {
-        return false;
-    }
-    fn_800B2508(self, index, blend);
-    self->mMaterial->mTevBlock->insertTexture(index, img, palette);
-    return true;
-}
 
 /* J2DPictureEx::insert(const char*, JUTPalette*, u8, f32) */
-extern "C" bool fn_800B23EC(J2DPictureEx* self, const char* name, JUTPalette* palette, u8 index, f32 blend) {
-    return self->insert((const ResTIMG*)fn_8009DB08(name), palette, index, blend);
-}
 
 /* J2DPictureEx::insert(JUTTexture*, u8, f32) */
-extern "C" bool fn_800B2464(J2DPictureEx* self, JUTTexture* texture, u8 index, f32 blend) {
-    if (texture == 0) {
-        return false;
-    }
-    if (!fn_800B283C(self, index)) {
-        return false;
-    }
-    fn_800B2508(self, index, blend);
-    self->mMaterial->mTevBlock->insertTexture(index, texture);
-    return true;
-}
-
-s32 fn_800B283C(void *arg0, u8 arg1) {
-    s32 temp_r0;
-    u8 temp_r3_2;
-    void **temp_r3;
-    void **temp_r3_3;
-    void *temp_r5;
-
-    temp_r5 = M2C_FIELD(arg0, void **, 0x168);
-    if (temp_r5 == NULL) {
-        return 0;
-    }
-    temp_r3 = M2C_FIELD(temp_r5, void ***, 0x70);
-    if (temp_r3 == NULL) {
-        return 0;
-    }
-    temp_r0 = M2C_FIELD(temp_r5, s32 *, 0x28);
-    if (((u8) temp_r0 >= 8U) || (arg1 >= 8U) || (arg1 > (u8) temp_r0)) {
-        return 0;
-    }
-    temp_r3_2 = M2C_FIELD(*temp_r3, u8 (**)(), 0x18)();
-    if ((temp_r3_2 <= 2U) && ((u8) temp_r0 != 0)) {
-        return 0;
-    }
-    temp_r3_3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
-    if ((temp_r3_2 == M2C_FIELD(*temp_r3_3, u8 (**)(void **), 0x58)(temp_r3_3)) && ((u8) temp_r0 != 0)) {
-        return 0;
-    }
-    return 1;
-}
-
-extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
-    if (!fn_800B2C0C(self, index)) {
-        return false;
-    }
-    s32 texGenNum = (u8)self->mMaterial->mTexGenNum;
-    u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    bool hasBlackWhite = stageNum != texGenNum + 1;
-    fn_800B4680(self, index, 0.0f, true, false);
-    fn_800B4680(self, index, 0.0f, false, false);
-    self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
-    self->mMaterial->mTevBlock->removeTexture(index);
-    if ((u8)(texGenNum - 1) != 1) {
-        stageNum = (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1);
-    } else {
-        stageNum = hasBlackWhite ? 2 : 1;
-    }
-    self->mMaterial->mTevBlock->setTevStageNum(stageNum);
-    fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
-    fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
-    fn_800B407C(self, texGenNum - 1);
-    fn_800B4520(self, texGenNum - 1);
-    fn_800B45D0(self, texGenNum - 1);
-    return true;
-}
-
-extern "C" bool fn_800B2AE0(J2DPictureEx* self) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    if (self->mMaterial->mTevBlock == 0) {
-        return false;
-    }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    return self->remove(texGenNum - 1);
-}
-
-extern "C" bool fn_800B2B44(J2DPictureEx* self, JUTTexture* texture) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    if (self->mMaterial->mTevBlock == 0) {
-        return false;
-    }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    u8 i;
-    for (i = 0; i < texGenNum; i++) {
-        if (self->mMaterial->mTevBlock->getTexture(i) == texture) {
-            break;
-        }
-    }
-    return self->remove(i);
-}
-
-extern "C" bool fn_800B2C0C(J2DPictureEx* self, u8 index) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    if (self->mMaterial->mTevBlock == 0) {
-        return false;
-    }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    if (texGenNum <= index || texGenNum == 1) {
-        return false;
-    }
-    return true;
-}
 
 #pragma cplusplus on
-extern "C" void fn_800B2C60(J2DPictureEx* self, f32 x, f32 y, u8 index, bool mirrorX, bool mirrorY, bool rotate90) {
-    J2DMaterial* material = self->mMaterial;
-    if (material != NULL && material->mTevBlock != NULL && self->mVisible && index < material->mTexGenNum) {
-        JUTTexture* texture = material->mTevBlock->getTexture(index);
-        if (texture != NULL) {
-            self->draw(x, y, texture->getWidth(), texture->getHeight(), mirrorX, mirrorY, rotate90);
-        }
-    }
-}
-
-extern "C" void fn_800B332C(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, f32 s, f32 t) {
-    if (self->mMaterial != NULL && self->mMaterial->mTevBlock != NULL && self->mVisible) {
-        JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(0);
-        if (texture != NULL) {
-            self->drawOut(TBox2(x, y, x + width, y + height),
-                          TBox2(s, t, s + texture->getWidth(), t + texture->getHeight()));
-        }
-    }
-}
 
 #pragma cplusplus reset
 
-extern "C" void fn_800B387C(J2DPictureEx* self, s32 texMapID, u8 index) {
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        self->mMaterial->mTevBlock->loadTexture(texMapID, index);
-    }
-}
-
-extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite) {
-    /* high byte: texture coordinate and map, low byte: color channel */
-    u16 tevOrder[10];
-
-    if (textureNum == 1) {
-        if (!hasBlackWhite) {
-            tevOrder[0] = 0x0004;
-        } else {
-            tevOrder[0] = 0x00FF;
-            tevOrder[1] = 0xFF04;
-        }
-    } else {
-        for (u8 i = 0; i < textureNum; i++) {
-            tevOrder[i] = (i << 8) | 0xFF;
-        }
-        if (!hasBlackWhite) {
-            tevOrder[textureNum] = 0xFF04;
-        } else {
-            tevOrder[textureNum] = 0xFFFF;
-            tevOrder[textureNum + 1] = 0xFF04;
-        }
-    }
-    for (u8 i = 0; i < stageNum; i++) {
-        J2DTevOrder order;
-        order.mTexCoordID = tevOrder[i] >> 8;
-        order.mTexMapID = tevOrder[i] >> 8;
-        order.mColorChannelID = tevOrder[i];
-        self->mMaterial->mTevBlock->setTevOrder(i, order);
-    }
-}
-
-extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite) {
-    J2DTevStage* stage;
-
-    if (textureNum == 1) {
-        stage = self->mMaterial->getTevBlock()->getTevStage(0);
-        JUTTexture* texture = self->mMaterial->getTevBlock()->getTexture(0);
-        bool isOpaqueIntensity = false;
-        if (texture != NULL && texture->getTexInfo() != NULL &&
-            (texture->getFormat() == 0 || texture->getFormat() == 1) && texture->getTransparency() == 0) {
-            isOpaqueIntensity = true;
-        }
-
-        if (!hasBlackWhite) {
-            fn_800B3D7C(self, stage, isOpaqueIntensity ? J2DPICTUREEX_STAGE_INTENSITY : J2DPICTUREEX_STAGE_TEXTURE);
-        } else {
-            fn_800B3D7C(self, stage,
-                        isOpaqueIntensity ? J2DPICTUREEX_STAGE_BLACK_WHITE_INTENSITY
-                                          : J2DPICTUREEX_STAGE_BLACK_WHITE_TEXTURE);
-            stage = self->mMaterial->getTevBlock()->getTevStage(1);
-            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
-        }
-    } else if (!hasBlackWhite) {
-        stage = self->mMaterial->getTevBlock()->getTevStage(0);
-        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_FIRST);
-        for (u8 i = 1; i < textureNum; i++) {
-            stage = self->mMaterial->getTevBlock()->getTevStage(i);
-            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_NEXT);
-        }
-        stage = self->mMaterial->getTevBlock()->getTevStage(textureNum);
-        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
-    } else {
-        stage = self->mMaterial->getTevBlock()->getTevStage(0);
-        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_FIRST);
-        for (u8 i = 1; i < textureNum; i++) {
-            stage = self->mMaterial->getTevBlock()->getTevStage(i);
-            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_NEXT);
-        }
-        stage = self->mMaterial->getTevBlock()->getTevStage(textureNum);
-        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLACK_WHITE_BLEND);
-        stage = self->mMaterial->getTevBlock()->getTevStage((u8)(textureNum + 1));
-        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
-    }
-}
-
-extern "C" void fn_800B3D7C(J2DPictureEx* self, J2DTevStage* stage, J2DPictureExStage type) {
-    J2DPictureExStageArgs colorArgs[8] = {
-        {15, 8, 10, 15}, {15, 8, 10, 15}, {15, 8, 14, 15}, {15, 8, 14, 0},
-        {15, 10, 0, 15}, {2, 4, 8, 15},   {2, 4, 8, 15},   {2, 4, 0, 15},
-    };
-    J2DPictureExStageArgs alphaArgs[8] = {
-        {7, 4, 5, 7}, {5, 7, 7, 7}, {7, 4, 6, 7}, {7, 4, 6, 0},
-        {7, 5, 0, 7}, {1, 2, 4, 7}, {7, 7, 7, 2}, {1, 2, 0, 7},
-    };
-    J2DPictureExStageOp ops[8] = {
-        {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0},
-        {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 0, 0},
-    };
-
-    stage->setTevColorAB(colorArgs[type].a, colorArgs[type].b);
-    stage->setTevColorCD(colorArgs[type].c, colorArgs[type].d);
-    stage->setTevColorOp(ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
-    stage->setAlphaABCD(alphaArgs[type].a, alphaArgs[type].b, alphaArgs[type].c, alphaArgs[type].d);
-    stage->setTevAlphaOp(ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
-}
-
-extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
-    for (u8 i = 0; i < stageNum; i++) {
-        if (i < 4) {
-            self->mMaterial->mTevBlock->setTevKColorSel(i, 0x1F - i * 4);
-        } else {
-            self->mMaterial->mTevBlock->setTevKColorSel(i, 0x1E - (i - 4) * 4);
-        }
-    }
-}
-
-extern "C" void fn_800B45D0(J2DPictureEx* self, u8 stageNum) {
-    for (u8 i = 0; i < stageNum; i++) {
-        if (i < 4) {
-            self->mMaterial->mTevBlock->setTevKAlphaSel(i, 0x1D - i * 4);
-        } else {
-            self->mMaterial->mTevBlock->setTevKAlphaSel(i, 0x1C - (i - 4) * 4);
-        }
-    }
-}
-
 #pragma cplusplus on
-extern "C" void fn_800B4680(J2DPictureEx* self, u8 index, f32 blend, bool isColor, bool insert) {
-    f32* ratio = isColor ? self->mBlendColorRatio : self->mBlendAlphaRatio;
-    f32* ratioEx = isColor ? self->mBlendColorRatioEx : self->mBlendAlphaRatioEx;
 
-    if (insert) {
-        for (int i = 7; i > index; i--) {
-            if (i > 4) {
-                ratioEx[i - 4] = ratioEx[i - 5];
-            } else if (i == 4) {
-                ratioEx[0] = ratio[3];
-            } else {
-                ratio[i] = ratio[i - 1];
-            }
-        }
-        if (index >= 4) {
-            ratioEx[index - 4] = blend;
-        } else {
-            ratio[index] = blend;
-        }
-    } else {
-        for (int i = index + 1; i < 8; i++) {
-            if (i > 4) {
-                ratioEx[i - 5] = ratioEx[i - 4];
-            } else if (i == 4) {
-                ratio[3] = ratioEx[0];
-            } else {
-                ratio[i - 1] = ratio[i];
-            }
-        }
-    }
-}
 #pragma cplusplus reset
 
 /* J2DPictureEx::setBlendColorRatio */
-extern "C" void fn_800B4798(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
-                            f32 ratio6, f32 ratio7) {
-    if (self->mMaterial != 0) {
-        self->mBlendColorRatio[0] = ratio0;
-        self->mBlendColorRatio[1] = ratio1;
-        self->mBlendColorRatio[2] = ratio2;
-        self->mBlendColorRatio[3] = ratio3;
-        self->mBlendColorRatioEx[0] = ratio4;
-        self->mBlendColorRatioEx[1] = ratio5;
-        self->mBlendColorRatioEx[2] = ratio6;
-        self->mBlendColorRatioEx[3] = ratio7;
-        fn_800B407C(self, self->mMaterial->mTexGenNum);
-    }
-}
 
 /* J2DPictureEx::setBlendAlphaRatio */
-extern "C" void fn_800B47F0(J2DPictureEx* self, f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
-                            f32 ratio6, f32 ratio7) {
-    if (self->mMaterial != 0) {
-        self->mBlendAlphaRatio[0] = ratio0;
-        self->mBlendAlphaRatio[1] = ratio1;
-        self->mBlendAlphaRatio[2] = ratio2;
-        self->mBlendAlphaRatio[3] = ratio3;
-        self->mBlendAlphaRatioEx[0] = ratio4;
-        self->mBlendAlphaRatioEx[1] = ratio5;
-        self->mBlendAlphaRatioEx[2] = ratio6;
-        self->mBlendAlphaRatioEx[3] = ratio7;
-        fn_800B407C(self, self->mMaterial->mTexGenNum);
-    }
-}
-
-extern "C" const ResTIMG* fn_800B4848(J2DPictureEx* self, const ResTIMG* img, u8 index) {
-    if (self->mMaterial == 0 || img == 0) {
-        return 0;
-    }
-
-    u32 texGenNum = self->mMaterial->getTexGenNum();
-    if (index > texGenNum) {
-        return 0;
-    }
-
-    u8 stageNum = self->mMaterial->getTevBlock()->getMaxStage();
-    if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
-        return 0;
-    }
-
-    if (index < texGenNum) {
-        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
-        u8 tlutName = 0;
-
-        if (img->indexTexture != 0) {
-            tlutName = self->getUsableTlut(index);
-        }
-        fn_800923D8(self->getTexture(index), img, tlutName);
-        return oldImg;
-    }
-    self->append(img, 1.0f);
-    return 0;
-}
 
 /* J2DPictureEx::changeTexture(const char*, u8) */
-extern "C" const ResTIMG* fn_800B4988(J2DPictureEx* self, const char* name, u8 index) {
-    return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index);
-}
 
 extern "C" void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName); /* JUTTexture::storeTIMG */
 extern "C" s32 fn_8009A69C(J2DPictureEx* self, const ResTIMG* img, u8 index);
-extern "C" const ResTIMG* fn_800B49E0(J2DPictureEx* self, const ResTIMG* img, u8 index, JUTPalette* palette) {
-    if (self->mMaterial == 0 || img == 0) {
-        return 0;
-    }
-
-    u32 texGenNum = self->mMaterial->getTexGenNum();
-    if (index > texGenNum) {
-        return 0;
-    }
-
-    u8 stageNum = self->mMaterial->getTevBlock()->getMaxStage();
-    if (index >= (stageNum <= 8 ? stageNum : (u8)8)) {
-        return 0;
-    }
-
-    if (index < texGenNum) {
-        const ResTIMG* oldImg = self->getTexture(index)->getTexInfo();
-        s32 tlutName = 0;
-
-        if (img->indexTexture != 0) {
-            u8 tlutID = self->getUsableTlut(index);
-            tlutName = fn_8009A69C(self, img, tlutID);
-        }
-        fn_800925B8(self->getTexture(index), img, palette, tlutName);
-        return oldImg;
-    }
-    self->append(img, palette, 1.0f);
-    return 0;
-}
 
 /* J2DPictureEx::changeTexture(const char*, u8, JUTPalette*) */
-extern "C" const ResTIMG* fn_800B4B40(J2DPictureEx* self, const char* name, u8 index, JUTPalette* palette) {
-    return self->changeTexture((const ResTIMG*)fn_8009DB08(name), index, palette);
-}
-
-extern "C" JUTTexture* fn_800B4BA8(const J2DPictureEx* self, u8 index) {
-    if (self->mMaterial == 0) {
-        return 0;
-    }
-    if (self->mMaterial->mTevBlock == 0) {
-        return 0;
-    }
-    return self->mMaterial->mTevBlock->getTexture(index);
-}
-
-extern "C" u8 fn_800B4C00(const J2DPictureEx* self) {
-    if (self->mMaterial == 0) {
-        return 0;
-    }
-    return self->mMaterial->mTexGenNum;
-}
 
 /* J2DPictureEx::getBlackWhite */
 extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
 
 /* J2DPictureEx::setBlack */
-extern "C" bool fn_800B4C20(J2DPictureEx* self, JUTColor black) {
-    JUTColor oldBlack;
-    JUTColor white;
-
-    if (!fn_800B5184(self, &oldBlack, &white)) {
-        return false;
-    }
-    return self->setBlackWhite(black, white);
-}
 
 /* J2DPictureEx::setWhite */
-extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
-    JUTColor black;
-    JUTColor oldWhite;
-
-    if (!fn_800B5184(self, &black, &oldWhite)) {
-        return false;
-    }
-    return self->setBlackWhite(black, white);
-}
 
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white) {
-    if (self->mMaterial == 0) {
-        return false;
-    }
-    if (self->mMaterial->getTevBlock() == 0) {
-        return false;
-    }
 
-    u8 texGenNum = self->mMaterial->getTexGenNum();
-    u8 tevStageNum = self->mMaterial->getTevBlock()->getTevStageNum();
-    bool isBlackWhite;
-    if (texGenNum == 1) {
-        isBlackWhite = tevStageNum != 1;
-    } else {
-        isBlackWhite = tevStageNum != texGenNum + 1;
-    }
-
-    *black = JUTColor(0);
-    *white = JUTColor(0xFFFFFFFF);
-    if (isBlackWhite) {
-        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
-
-        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
-    }
-    return true;
-}
 #pragma auto_inline reset
 #pragma cplusplus reset
 
 /* J2DPictureEx::isSetBlackWhite */
-extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white) {
-    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
-        return true;
-    }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
-    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    u8 maxStage = self->mMaterial->mTevBlock->getMaxStage();
-    if (maxStage == 16) {
-        return true;
-    }
-    if (maxStage == 1) {
-        return false;
-    }
-    u8 stageNum = texGenNum == 1 ? 2 : texGenNum + 2;
-    return stageNum <= maxStage;
-}
 
 /* J2DPictureEx::getBlack */
-extern "C" JUTColor fn_800B5424(const J2DPictureEx* self) {
-    JUTColor black;
-    JUTColor white;
-
-    if (!fn_800B5184(self, &black, &white)) {
-        return JUTColor(0);
-    }
-    return black;
-}
 
 /* J2DPictureEx::getWhite */
-extern "C" JUTColor fn_800B5484(const J2DPictureEx* self) {
-    JUTColor black;
-    JUTColor white;
-
-    if (!fn_800B5184(self, &black, &white)) {
-        return JUTColor(0xFFFFFFFF);
-    }
-    return white;
-}
 
 /* J2DPictureEx::setAlpha */
-extern "C" void fn_800B54E4(J2DPictureEx* self, u8 alpha) {
-    self->mAlpha = alpha;
-    if (self->mMaterial != 0) {
-        J2DGXColor* color = &self->mMaterial->mMatColor;
-        if (color != 0) {
-            color->a = alpha;
-        }
-    }
-}
 
 /* J2DPane::setCullBack(GXCullMode) */
 extern "C" void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
 
 /* J2DPictureEx::setCullBack(GXCullMode) */
-extern "C" void fn_800B5504(J2DPictureEx* self, GXCullMode cullMode) {
-    self->mCullMode = cullMode;
-    if (self->mMaterial != 0) {
-        self->mMaterial->mCullMode = cullMode;
-    }
-    fn_80096578((J2DPane*)self, cullMode);
-}
-
-extern "C" void fn_800B5538(J2DPictureEx* self) {
-    if (self->mMaterial != 0) {
-        self->mAlpha = self->mMaterial->mMatColor.a;
-    }
-}
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" bool fn_800B5550(J2DPictureEx* self, const ResTIMG* img) {
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        for (u32 i = 0; i < 8; i++) {
-            JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(i);
-            if (texture != 0 && texture->mTexInfo == img) {
-                return true;
-            }
-        }
-    }
-    return fn_80096328(self, img);
-}
-#pragma cplusplus reset
 
-void fn_800B55F8(J2DPictureEx* self, J2DAnmColor* anm) {
-    if (self->mMaterial != NULL) {
-        fn_800AF5F4(self->mMaterial, anm);
-    }
-}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef struct J2DAnmTevRegKey J2DAnmTevRegKey;
@@ -6632,163 +5940,32 @@ extern "C" void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* vis
 extern "C" const J2DAnmTransform* fn_80096E40(J2DTextBoxEx* self, const J2DAnmTransform* transform);
 
 /* J2DPictureEx::setAnimation(J2DAnmTextureSRTKey*) */
-extern "C" void fn_800B5624(J2DPictureEx* self, J2DAnmTextureSRTKey* anm) {
-    if (self->mMaterial != 0) {
-        fn_800AF738(self->mMaterial, anm);
-    }
-}
 
 /* J2DPictureEx::setAnimation(J2DAnmTexPattern*) */
-extern "C" void fn_800B5650(J2DPictureEx* self, J2DAnmTexPattern* anm) {
-    if (self->mMaterial != 0) {
-        fn_800AF8DC(self->mMaterial, anm);
-    }
-}
 
 /* J2DPictureEx::setAnimation(J2DAnmTevRegKey*) */
-extern "C" void fn_800B567C(J2DPictureEx* self, J2DAnmTevRegKey* anm) {
-    if (self->mMaterial != 0) {
-        fn_800AFA70(self->mMaterial, anm);
-    }
-}
+
 #pragma cplusplus reset
 
 /* J2DPictureEx::setAnimation(J2DAnmVisibilityFull*) */
-void fn_800B56A8(J2DPictureEx* self, J2DAnmVisibilityFull* anm) {
-    self->unk_0x19C = anm;
-}
 
 #pragma cplusplus on
-extern "C" void fn_800B56B0(J2DPictureEx* self, const J2DAnmVtxColor* anm) {
-    self->mAnmVtxColor = anm;
-    self->mAnmVtxColorFlag = 0;
-    if (anm != 0) {
-        u32 tableNum = anm->getAnmTableNum(0);
-        for (u8 i = 0; i < 4; i++) {
-            if (self->mVtxColorIndex[i] != 0xFFFF) {
-                for (u16 j = 0; j < tableNum; j++) {
-                    J2DAnmVtxColorIndexData* data = &anm->mVtxColorIndexData[0][j];
-                    u16* indices = &anm->mVtxColorIndexPointer[0][data->mOffset];
-                    for (u16 k = 0; k < data->mNum; k++) {
-                        if (self->mVtxColorIndex[i] == indices[k]) {
-                            self->mAnmVtxColor = anm;
-                            self->mAnmVtxColorFlag |= 1 << i;
-                            goto next;
-                        }
-                    }
-                }
-            }
-        next:;
-        }
-    }
-    if (self->mAnmVtxColorFlag == 0) {
-        self->mAnmVtxColor = 0;
-    }
-}
 
 #pragma cplusplus on
-extern "C" const J2DAnmTransform* fn_800B5790(J2DPictureEx* self, const J2DAnmTransform* transform) {
-    if (self->unk_0x19C != 0 && self->mAnmVisibilityIndex != 0xFFFF) {
-        u8 visible;
-        fn_800B95C0(self->unk_0x19C, self->mAnmVisibilityIndex, &visible);
-        if (visible) {
-            self->mVisible = true;
-        } else {
-            self->mVisible = false;
-        }
-    }
-    if (self->mAnmVtxColor != 0) {
-        u32 tableNum = self->mAnmVtxColor->getAnmTableNum(0);
-        for (u8 i = 0; i < 4; i++) {
-            if (self->mAnmVtxColorFlag & (1 << i)) {
-                for (u16 j = 0; j < tableNum; j++) {
-                    J2DAnmVtxColorIndexData* data = &self->mAnmVtxColor->mVtxColorIndexData[0][j];
-                    u16* indices = &self->mAnmVtxColor->mVtxColorIndexPointer[0][data->mOffset];
-                    for (u16 k = 0; k < data->mNum; k++) {
-                        if (self->mVtxColorIndex[i] == indices[k]) {
-                            self->mAnmVtxColor->getColor(0, j, &self->mCornerColor[i]);
-                            goto next;
-                        }
-                    }
-                }
-            }
-        next:;
-        }
-    }
-    return fn_80096E40((J2DTextBoxEx*)self, transform);
-}
+
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-extern "C" u8 fn_800B58F4(J2DPictureEx* self, u8 index) {
-    u32 texGenNum = self->mMaterial->mTexGenNum;
-    u8 usedTluts = 0;
 
-    for (u8 i = 0; i < texGenNum; i++) {
-        JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(i);
-        if (i != index && texture != 0) {
-            const ResTIMG* img = texture->mTexInfo;
-            if (img != 0 && img->indexTexture != 0) {
-                s32 base = 0;
-                s32 tlutName = texture->mTlutName;
-                if (tlutName >= 0x10) {
-                    base = 0x10;
-                }
-                u8 tlut = tlutName - base;
-                if (tlut < 8) {
-                    usedTluts |= 1 << tlut;
-                }
-            }
-        }
-    }
-    for (u8 i = 0; i < 8; i++) {
-        if ((usedTluts & (1 << i)) == 0) {
-            return i;
-        }
-    }
-    return 0;
-}
 #pragma use_lmw_stmw reset
 
-extern "C" J2DMaterial* fn_800B59F8(J2DPictureEx* self) {
-    return self->mMaterial;
-}
-
-extern "C" bool fn_800B5AC0(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
-    return self->insert(img, 0, blend);
-}
-
-extern "C" bool fn_800B5AF0(J2DPictureEx* self, const char* name, u8 index, f32 blend) {
-    return self->insert(name, 0, index, blend);
-}
-
-extern "C" bool fn_800B5B24(J2DPictureEx* self, const ResTIMG* img, u8 index, f32 blend) {
-    return self->insert(img, 0, index, blend);
-}
-
-extern "C" void fn_800B5B58(J2DPictureEx* self, f32 x, f32 y, bool mirrorX, bool mirrorY, bool rotate90) {
-    self->draw(x, y, 0, mirrorX, mirrorY, rotate90);
-}
-
 /* J2DPicture::prepend(JUTTexture*, f32) */
-extern "C" bool fn_800B5A00(J2DPictureEx* self, JUTTexture* texture, f32 blend) {
-    return self->insert(texture, 0, blend);
-}
 
 /* J2DPicture::prepend(const char*, JUTPalette*, f32) */
-extern "C" bool fn_800B5A30(J2DPictureEx* self, const char* name, JUTPalette* palette, f32 blend) {
-    return self->insert(name, palette, 0, blend);
-}
 
 /* J2DPicture::prepend(const char*, f32) */
-extern "C" bool fn_800B5A60(J2DPictureEx* self, const char* name, f32 blend) {
-    return self->insert(name, 0, blend);
-}
 
 /* J2DPicture::prepend(const ResTIMG*, JUTPalette*, f32) */
-extern "C" bool fn_800B5A90(J2DPictureEx* self, const ResTIMG* img, JUTPalette* palette, f32 blend) {
-    return self->insert(img, palette, 0, blend);
-}
 
 /* J2DPane::setAnimation(J2DAnmTransform*) */
 extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
@@ -6796,312 +5973,29 @@ extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
 extern "C" void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
 
 /* J2DPicture::drawOut */
-extern "C" void fn_800B5B98(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 height, f32 texX, f32 texY, f32 texWidth, f32 texHeight) {
-    self->drawOut(TBox2(x, y, x + width, y + height), TBox2(texX, texY, texX + texWidth, texY + texHeight));
-}
 
 /* J2DPicture::load(index) */
-extern "C" void fn_800B5BFC(J2DPictureEx* self, u8 index) {
-    self->load(index, index);
-}
 
 /* J2DPane::setCullBack(bool) */
-extern "C" void fn_800B5C30(J2DPictureEx* self, u8 cullBack) {
-    GXCullMode mode = GX_CULL_NONE;
-    if (cullBack) {
-        mode = GX_CULL_BACK;
-    }
-    self->setCullBack(mode);
-}
 
 /* J2DPictureEx::isUsed(const ResFONT*) */
-extern "C" bool fn_800B5C6C(J2DPictureEx* self, const ResFONT* font) {
-    return fn_800963B0((J2DTextBoxEx*)self, font);
-}
 
 /* J2DPictureEx::setAnimation(J2DAnmTransform*) */
-extern "C" void fn_800B5C8C(J2DPictureEx* self, struct J2DAnmTransform* anm) {
-    fn_80096B7C((J2DPane*)self, anm);
-}
 
 /* J2DPictureEx::setAnimation(J2DAnmBase*) */
-extern "C" void fn_800B5CAC(J2DPictureEx* self, J2DAnmBase* anm) {
-    fn_80096A94((J2DPane*)self, anm);
-}
-
-extern "C" void fn_800B5CCC(J2DTexMtx* self, u32 index) {
-    fn_8005FEC8(self->mTexMtx, index * 3 + 0x1E, self->mTexMtxType);
-}
-
-extern "C" void fn_800B5CFC(J2DTexMtx* self) {
-    if (self->mTexMtxDCC == 0) {
-        fn_800B5D64(self, &self->mTexSRT, self->mCenter, self->mTexMtx);
-    } else if (self->mTexMtxDCC == 1) {
-        fn_800B5EF4(self, &self->mTexSRT, self->mTexMtx);
-    }
-}
-
-extern "C" void fn_800B5D64(J2DTexMtx* self, const J2DTextureSRTInfo* info, J2DVec center, f32 mtx[3][4]) {
-    f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
-
-    mtx[0][0] = info->mScaleX * cosf(angle);
-    mtx[0][1] = -info->mScaleX * sinf(angle);
-    mtx[0][2] = 0.0f;
-    mtx[0][3] = -info->mScaleX * cosf(angle) * center.x + info->mScaleX * sinf(angle) * center.y + center.x + info->mTranslationX;
-
-    mtx[1][0] = info->mScaleY * sinf(angle);
-    mtx[1][1] = info->mScaleY * cosf(angle);
-    mtx[1][2] = 0.0f;
-    mtx[1][3] = -info->mScaleY * sinf(angle) * center.x - info->mScaleY * cosf(angle) * center.y + center.y + info->mTranslationY;
-
-    mtx[2][0] = 0.0f;
-    mtx[2][1] = 0.0f;
-    mtx[2][2] = 1.0f;
-    mtx[2][3] = 0.0f;
-}
 
 /* J2DTexMtx::getTextureMtxMaya */
-extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]) {
-    f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
-
-    mtx[0][0] = info->mScaleX * cosf(angle);
-    mtx[0][1] = info->mScaleY * sinf(angle);
-    mtx[0][2] = 0.0f;
-    mtx[0][3] = (info->mTranslationX - 0.5f) * cosf(angle) -
-                (info->mTranslationY - 0.5f + info->mScaleY) * sinf(angle) + 0.5f;
-
-    mtx[1][0] = -info->mScaleX * sinf(angle);
-    mtx[1][1] = info->mScaleY * cosf(angle);
-    mtx[1][2] = 0.0f;
-    mtx[1][3] = -(info->mTranslationX - 0.5f) * sinf(angle) -
-                (info->mTranslationY - 0.5f + info->mScaleY) * cosf(angle) + 0.5f;
-
-    mtx[2][0] = 0.0f;
-    mtx[2][1] = 0.0f;
-    mtx[2][2] = 1.0f;
-    mtx[2][3] = 0.0f;
-}
-
-extern "C" void fn_800B6074(J2DIndTevStage* self, u8 tevStage) {
-    fn_8005E4A4(tevStage, self->getIndStage(), self->getIndFormat(), self->getBiasSel(), self->getMtxSel(),
-                self->getWrapS(), self->getWrapT(), self->getPrev(), self->getLod(), self->getAlphaSel());
-}
-
-extern "C" void fn_800B60C8(J2DIndTexMtx* self, u8 index) {
-    fn_8005E510(index + 1, self->mMtx, self->mScaleExp);
-}
-
-extern "C" void fn_800B60F8(J2DIndTexCoordScale* self, u8 indStage) {
-    fn_8005E688(indStage, self->mScaleS, self->mScaleT);
-}
 
 extern "C" void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);
-extern "C" void fn_800B6128(J2DIndTexOrder* self, u8 indStage) {
-    fn_8005E7CC(indStage, self->mTexCoordID, self->mTexMapID);
-}
 
 #pragma cplusplus on
-extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
-    if (self != 0) {
-        *(void***)self = lbl_8049A1F8;
-        if (self->unk_0x140) {
-            delete self->mMaterial;
-        }
-        dtor_8009EC54(self, 0);
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-extern "C" void fn_800B6518(J2DTextBoxEx* self, f32 x, f32 y, Mtx* mtx) {
-    JUTFont* font = 0;
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        font = self->mMaterial->mTevBlock->getFont();
-    }
-
-    J2DPrint print;
-    Mtx drawMtx;
-
-    fn_8009AB8C(&print, font, (int)self->mCharSpacing, (int)self->mLineSpacing, *(JUTColor*)&self->mCharColor,
-                *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-    print.setFontSize((int)self->mFontSizeX, (int)self->mFontSizeY);
-    if (self->mMaterial != 0) {
-        fn_800AF174(self->mMaterial);
-        fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
-        fn_8005FDF4(drawMtx, 0);
-        fn_8005AD7C();
-        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
-        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
-        fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
-        fn_8009AF54(&print, x + self->mBounds.i.x, y + self->mBounds.i.y);
-        if (self->mMaterial->mVisible && self->mStringPtr != 0) {
-            u8 alpha = 0xFF;
-            if (((J2DColorBlock*)&self->mMaterial->mMatColor)->mColorChan[1].getMatSrc() == 1) {
-                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
-                    alpha = self->mColorAlpha;
-                }
-            } else if (self->mInfluencedAlpha) {
-                fn_8005D2D8(2, JUTColor(self->mColorAlpha)); /* GX_ALPHA0 */
-            }
-            fn_8009B090(&print, self->mStringPtr, (int)(0.0001f + (self->mBounds.f.x - self->mBounds.i.x)),
-                        (int)(self->mBounds.f.y - self->mBounds.i.y), (self->mBinding >> 2) & 3, self->mBinding & 3,
-                        self->unk_0x10C[0], self->unk_0x10C[1], alpha);
-        }
-    }
-    fn_8009AC20(&print, -1);
-}
-
-extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
-    if (self->mVisible) {
-        JUTFont* font = 0;
-        if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-            font = self->mMaterial->mTevBlock->getFont();
-        }
-
-        J2DPrint print;
-        Mtx mtx;
-
-        fn_8009AB8C(&print, font, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
-                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
-        self->mColorAlpha = self->mAlpha;
-        if (self->mMaterial != 0) {
-            fn_800AF174(self->mMaterial);
-            self->makeMatrix(x, y, 0.0f, 0.0f);
-            fn_8005FDF4(self->mPositionMtx, 0);
-            fn_8005FE94(0); /* GX_PNMTX0 */
-            if (!self->mMaterial->mVisible) {
-                fn_8009AC20(&print, -1);
-                return;
-            }
-            fn_8005AD7C();
-            fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
-            fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
-            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
-            if (self->mStringPtr != 0) {
-                u8 alpha = 0xFF;
-                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
-                    alpha = self->mColorAlpha;
-                }
-                fn_8009AF70(&print, 0.0f, 0.0f, alpha, "%s", self->mStringPtr);
-            }
-            for (int i = 0; i < 4; i++) {
-                fn_8005EE30(i, 0, 1, 2, 3);
-            }
-            fn_8005E8B8(0);
-            for (int i = 0; i < 16; i++) {
-                fn_8005E8DC(i);
-            }
-            fn_80046898(mtx);
-            fn_8005FDF4(mtx, 0);
-        }
-        fn_8009AC20(&print, -1);
-    }
-}
-
-extern "C" void fn_800B6A58(J2DTextBoxEx* self, f32 x, f32 y, f32 width, int hBinding) {
-    if (self->mVisible) {
-        JUTFont* font = 0;
-        if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-            font = self->mMaterial->mTevBlock->getFont();
-        }
-
-        J2DPrint print;
-        Mtx mtx;
-
-        fn_8009AB8C(&print, font, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
-                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
-        self->mColorAlpha = self->mAlpha;
-        if (self->mMaterial != 0) {
-            fn_800AF174(self->mMaterial);
-            self->makeMatrix(x, y, 0.0f, 0.0f);
-            fn_8005FDF4(self->mPositionMtx, 0);
-            fn_8005FE94(0); /* GX_PNMTX0 */
-            if (!self->mMaterial->mVisible) {
-                fn_8009AC20(&print, -1);
-                return;
-            }
-            fn_8005AD7C();
-            fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
-            fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
-            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
-            if (self->mStringPtr != 0) {
-                u8 alpha = 0xFF;
-                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
-                    alpha = self->mColorAlpha;
-                }
-                fn_8009B090(&print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, alpha);
-            }
-            for (int i = 0; i < 4; i++) {
-                fn_8005EE30(i, 0, 1, 2, 3);
-            }
-            fn_8005E8B8(0);
-            for (int i = 0; i < 16; i++) {
-                fn_8005E8DC(i);
-            }
-            fn_80046898(mtx);
-            fn_8005FDF4(mtx, 0);
-        }
-        fn_8009AC20(&print, -1);
-    }
-}
-
-extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
-    if (font != 0 && self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        self->mMaterial->mTevBlock->setFont(font);
-    }
-}
-
-extern "C" JUTFont* fn_800B6D10(const J2DTextBoxEx* self) {
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        return self->mMaterial->mTevBlock->getFont();
-    }
-    return 0;
-}
 
 #pragma auto_inline off
-extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {
-    J2DTevStage* stage = self->mMaterial->mTevBlock->getTevStage(0);
-
-    if (!twoStages) {
-        fn_800B6E00(self, stage, J2DTEXTBOXEX_STAGE_0);
-    } else {
-        fn_800B6E00(self, stage, J2DTEXTBOXEX_STAGE_1);
-        fn_800B6E00(self, self->mMaterial->mTevBlock->getTevStage(1), J2DTEXTBOXEX_STAGE_2);
-    }
-}
-
-extern "C" void fn_800B6E00(J2DTextBoxEx* self, J2DTevStage* stage, J2DTextBoxExStage type) {
-    J2DTevStageArgs colorArgs = {{{15, 8, 10, 15}, {2, 4, 8, 15}, {15, 10, 0, 15}}};
-    J2DTevStageArgs alphaArgs = {{{7, 4, 5, 7}, {1, 2, 4, 7}, {7, 5, 0, 7}}};
-    J2DTevStageOps colorOps = {{{0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}}};
-    J2DTevStageOps alphaOps = {{{0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}}};
-
-    stage->setTevColorAB(colorArgs.mStage[type].a, colorArgs.mStage[type].b);
-    stage->setTevColorCD(colorArgs.mStage[type].c, colorArgs.mStage[type].d);
-    stage->setTevColorOp(colorOps.mStage[type].op, colorOps.mStage[type].bias, colorOps.mStage[type].scale,
-                         colorOps.mStage[type].clamp, colorOps.mStage[type].reg);
-    stage->setAlphaABCD(alphaArgs.mStage[type].a, alphaArgs.mStage[type].b, alphaArgs.mStage[type].c,
-                        alphaArgs.mStage[type].d);
-    stage->setTevAlphaOp(alphaOps.mStage[type].op, alphaOps.mStage[type].bias, alphaOps.mStage[type].scale,
-                         alphaOps.mStage[type].clamp, alphaOps.mStage[type].reg);
-}
 
 #pragma auto_inline reset
 
 #pragma cplusplus on
-extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
-    JUTColor oldBlack;
-    JUTColor white;
 
-    if (!fn_800B73E4(self, &oldBlack, &white)) {
-        return false;
-    }
-    return self->setBlackWhite(black, white);
-}
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -7139,157 +6033,33 @@ static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) 
 #endif
 
 /* J2DTextBoxEx::setWhite */
-extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
-    JUTColor black;
-    JUTColor oldWhite;
-
-    if (!fn_800B73E4(self, &black, &oldWhite)) {
-        return false;
-    }
-    return self->setBlackWhite(black, white);
-}
 
 extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white);
-extern "C" bool fn_800B71C0(J2DTextBoxEx* self, JUTColor black, JUTColor white) {
-    if (self->mMaterial == NULL) {
-        return false;
-    }
-    if (self->mMaterial->getTevBlock() == NULL) {
-        return false;
-    }
-    if (!fn_800B7578(self, black, white)) {
-        return false;
-    }
-
-    bool hasBlackWhite = false;
-    if (black.toUInt32() != 0 || white.toUInt32() != 0xFFFFFFFF) {
-        hasBlackWhite = true;
-    }
-    self->mMaterial->getTevBlock()->setTevStageNum(hasBlackWhite ? 2 : 1);
-    J2DTextBoxEx_setTevOrder(self, hasBlackWhite);
-    fn_800B6D5C(self, hasBlackWhite);
-
-    if (hasBlackWhite) {
-        J2DGXColorS10 color0;
-        color0.r = black.r;
-        color0.g = black.g;
-        color0.b = black.b;
-        color0.a = black.a;
-        self->mMaterial->getTevBlock()->setTevColor(0, color0);
-        J2DGXColorS10 color1;
-        color1.r = white.r;
-        color1.g = white.g;
-        color1.b = white.b;
-        color1.a = white.a;
-        self->mMaterial->getTevBlock()->setTevColor(1, color1);
-    }
-    return true;
-}
 
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white) {
-    if (self->mMaterial == NULL) {
-        return false;
-    }
-    if (self->mMaterial->getTevBlock() == NULL) {
-        return false;
-    }
 
-    bool isBlackWhite = self->mMaterial->getTevBlock()->getTevStageNum() != 1;
-
-    *black = JUTColor(0);
-    *white = JUTColor(0xFFFFFFFF);
-    if (isBlackWhite) {
-        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
-
-        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
-    }
-    return true;
-}
 #pragma auto_inline reset
 #pragma cplusplus reset
 
 /* J2DTextBoxEx::isSetBlackWhite */
-extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
-    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
-        return true;
-    }
-    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    if (self->mMaterial->mTevBlock->getMaxStage() == 1) {
-        return false;
-    }
-    return true;
-}
 
 /* J2DTextBoxEx::getBlack */
-extern "C" JUTColor fn_800B760C(const J2DTextBoxEx* self) {
-    JUTColor black;
-    JUTColor white;
-
-    if (!fn_800B73E4(self, &black, &white)) {
-        return JUTColor(0);
-    }
-    return black;
-}
 
 /* J2DTextBoxEx::getWhite */
-extern "C" JUTColor fn_800B766C(const J2DTextBoxEx* self) {
-    JUTColor black;
-    JUTColor white;
 
-    if (!fn_800B73E4(self, &black, &white)) {
-        return JUTColor(0xFFFFFFFF);
-    }
-    return white;
-}
 #pragma cplusplus reset
 
 /* J2DTextBoxEx::setAlpha(u8) */
-void fn_800B76CC(J2DTextBoxEx* self, u8 alpha) {
-    self->mAlpha = alpha;
-    if (self->mMaterial != NULL) {
-        J2DGXColor* color = &self->mMaterial->mMatColor;
-        if (color != NULL) {
-            color->a = alpha;
-        }
-    }
-}
 
 /* J2DPane::setCullMode(GXCullMode) */
 void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
 
 /* J2DTextBoxEx::setCullMode(GXCullMode) */
-void fn_800B76EC(J2DTextBoxEx* self, GXCullMode cullMode) {
-    self->mCullMode = cullMode;
-    if (self->mMaterial != NULL) {
-        self->mMaterial->mCullMode = cullMode;
-    }
-    fn_80096578((struct J2DPane*)self, cullMode);
-}
-
-void fn_800B7720(J2DTextBoxEx* self) {
-    if (self->mMaterial != NULL) {
-        self->mAlpha = self->mMaterial->mMatColor.a;
-    }
-}
 
 #pragma cplusplus on
-extern "C" bool fn_800B7738(J2DTextBoxEx* self, const ResFONT* font) {
-    if (self->getFont() && self->getFont()->getResFont() == font) {
-        return true;
-    }
-    return fn_800963B0(self, font);
-}
-#pragma cplusplus reset
 
-void fn_800B77C4(J2DTextBoxEx* self, J2DAnmColor* anm) {
-    if (self->mMaterial != NULL) {
-        fn_800AF5F4(self->mMaterial, anm);
-    }
-}
+#pragma cplusplus reset
 
 /* J2DMaterial::setAnimation(J2DAnmTextureSRTKey*) */
 void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm);
@@ -7297,18 +6067,8 @@ void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm);
 void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);
 
 /* J2DTextBoxEx::setAnimation(J2DAnmTextureSRTKey*) */
-void fn_800B77F0(J2DTextBoxEx* self, J2DAnmTextureSRTKey* anm) {
-    if (self->mMaterial != NULL) {
-        fn_800AF738(self->mMaterial, anm);
-    }
-}
 
 /* J2DTextBoxEx::setAnimation(J2DAnmTexPattern*) */
-void fn_800B781C(J2DTextBoxEx* self, J2DAnmTexPattern* anm) {
-    if (self->mMaterial != NULL) {
-        fn_800AF8DC(self->mMaterial, anm);
-    }
-}
 
 #pragma cplusplus on
 typedef struct J2DAnmTevRegKey J2DAnmTevRegKey;
@@ -7322,56 +6082,20 @@ extern "C" void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* vis
 extern "C" const J2DAnmTransform* fn_80096E40(J2DTextBoxEx* self, const J2DAnmTransform* transform);
 
 /* J2DTextBoxEx::setAnimation(J2DAnmTevRegKey*) */
-extern "C" void fn_800B7848(J2DTextBoxEx* self, J2DAnmTevRegKey* anm) {
-    if (self->mMaterial != 0) {
-        fn_800AFA70(self->mMaterial, anm);
-    }
-}
-#pragma cplusplus reset
 
-void fn_800B7874(J2DTextBoxEx* self, J2DAnmVisibilityFull* anm) {
-    self->mAnmVisibility = anm;
-}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 /* J2DTextBoxEx::animationPane */
-extern "C" const J2DAnmTransform* fn_800B787C(J2DTextBoxEx* self, const J2DAnmTransform* transform) {
-    if (self->mAnmVisibility != 0 && self->mAnmVisibilityIndex != 0xFFFF) {
-        u8 visible;
-        fn_800B95C0(self->mAnmVisibility, self->mAnmVisibilityIndex, &visible);
-        if (visible) {
-            self->mVisible = true;
-        } else {
-            self->mVisible = false;
-        }
-    }
-    return fn_80096E40(self, transform);
-}
-#pragma cplusplus reset
 
-s32 fn_800B78FC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x138);
-}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 /* J2DPane::setCullBack(bool) */
-extern "C" void fn_800B7904(J2DTextBoxEx* self, u8 cullBack) {
-    GXCullMode mode = GX_CULL_NONE;
-    if (cullBack) {
-        mode = GX_CULL_BACK;
-    }
-    self->setCullBack(mode);
-}
 
 /* J2DTextBoxEx::isUsed(const ResTIMG*) */
-extern "C" bool fn_800B7940(J2DTextBoxEx* self, const ResTIMG* img) {
-    return fn_80096328((J2DPictureEx*)self, img);
-}
+
 #pragma cplusplus reset
-
-void fn_800B7960(void) {
-
-}
 
 #pragma cplusplus on
 /* J2DPane::setAnimation(J2DAnmTransform*) */
@@ -7380,810 +6104,34 @@ extern "C" void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
 extern "C" void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
 
 /* J2DTextBoxEx::setAnimation(J2DAnmTransform*) */
-extern "C" void fn_800B7964(J2DTextBoxEx* self, J2DAnmTransform* anm) {
-    fn_80096B7C((J2DPane*)self, anm);
-}
 
 /* J2DTextBoxEx::setAnimation(J2DAnmBase*) */
-extern "C" void fn_800B7984(J2DTextBoxEx* self, J2DAnmBase* anm) {
-    fn_80096A94((J2DPane*)self, anm);
-}
-
-extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
-    if (screen != NULL && screen->mNameTable != NULL) {
-        u16 i;
-
-        for (i = 0; i < self->mUpdateMaterialNum; i++) {
-            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
-            if (index != -1) {
-                self->mUpdateMaterialID[i] = index;
-            } else {
-                self->mUpdateMaterialID[i] = 0xFFFF;
-            }
-        }
-    }
-}
-
-extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* color) {
-    J2DAnmColorFullTable* info = &self->mAnmTable[index];
-    u16 maxFrame;
-
-    maxFrame = info->mRMaxFrame;
-    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
-        color->r = self->mRValues[info->mROffset];
-    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
-        color->r = self->mRValues[info->mROffset + (maxFrame - 1)];
-    } else {
-        color->r = self->mRValues[info->mROffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
-    }
-
-    maxFrame = info->mGMaxFrame;
-    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
-        color->g = self->mGValues[info->mGOffset];
-    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
-        color->g = self->mGValues[info->mGOffset + (maxFrame - 1)];
-    } else {
-        color->g = self->mGValues[info->mGOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
-    }
-
-    maxFrame = info->mBMaxFrame;
-    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
-        color->b = self->mBValues[info->mBOffset];
-    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
-        color->b = self->mBValues[info->mBOffset + (maxFrame - 1)];
-    } else {
-        color->b = self->mBValues[info->mBOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
-    }
-
-    maxFrame = info->mAMaxFrame;
-    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
-        color->a = self->mAValues[info->mAOffset];
-    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
-        color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
-    } else {
-        color->a = self->mAValues[info->mAOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
-    }
-}
-
-extern "C" void fn_800B8614(const J2DAnmColorKey* self, u16 index, J2DGXColor* color) {
-    J2DAnmColorKeyTable* info = &self->mAnmTable[index];
-    f32 value;
-
-    switch (info->mRInfo.mMaxFrame) {
-    case 0:
-        color->r = 0;
-        break;
-    case 1:
-        color->r = self->mRValues[info->mRInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mRInfo, &self->mRValues[info->mRInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
-        if (value < 0.0f) {
-            color->r = 0;
-        } else if (value > 255.0f) {
-            color->r = 255;
-        } else {
-            color->r = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mGInfo.mMaxFrame) {
-    case 0:
-        color->g = 0;
-        break;
-    case 1:
-        color->g = self->mGValues[info->mGInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mGInfo, &self->mGValues[info->mGInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
-        if (value < 0.0f) {
-            color->g = 0;
-        } else if (value > 255.0f) {
-            color->g = 255;
-        } else {
-            color->g = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mBInfo.mMaxFrame) {
-    case 0:
-        color->b = 0;
-        break;
-    case 1:
-        color->b = self->mBValues[info->mBInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mBInfo, &self->mBValues[info->mBInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
-        if (value < 0.0f) {
-            color->b = 0;
-        } else if (value > 255.0f) {
-            color->b = 255;
-        } else {
-            color->b = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mAInfo.mMaxFrame) {
-    case 0:
-        color->a = 0;
-        break;
-    case 1:
-        color->a = self->mAValues[info->mAInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mAInfo, &self->mAValues[info->mAInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
-        if (value < 0.0f) {
-            color->a = 0;
-        } else if (value > 255.0f) {
-            color->a = 255;
-        } else {
-            color->a = (u8)value;
-        }
-        break;
-    }
-}
-
-extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 index, J2DGXColor* color) {
-    J2DAnmColorFullTable* info = &self->mAnmTable[tableNo][index];
-    u16 maxFrame;
-
-    maxFrame = info->mRMaxFrame;
-    if (self->base.mFrame < 0.0f) {
-        color->r = self->mRValues[info->mROffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        color->r = self->mRValues[info->mROffset + (maxFrame - 1)];
-    } else {
-        color->r = self->mRValues[info->mROffset + (s32)self->base.mFrame];
-    }
-
-    maxFrame = info->mGMaxFrame;
-    if (self->base.mFrame < 0.0f) {
-        color->g = self->mGValues[info->mGOffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        color->g = self->mGValues[info->mGOffset + (maxFrame - 1)];
-    } else {
-        color->g = self->mGValues[info->mGOffset + (s32)self->base.mFrame];
-    }
-
-    maxFrame = info->mBMaxFrame;
-    if (self->base.mFrame < 0.0f) {
-        color->b = self->mBValues[info->mBOffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        color->b = self->mBValues[info->mBOffset + (maxFrame - 1)];
-    } else {
-        color->b = self->mBValues[info->mBOffset + (s32)self->base.mFrame];
-    }
-
-    maxFrame = info->mAMaxFrame;
-    if (self->base.mFrame < 0.0f) {
-        color->a = self->mAValues[info->mAOffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
-    } else {
-        color->a = self->mAValues[info->mAOffset + (s32)self->base.mFrame];
-    }
-}
-
-extern "C" void fn_800B8B20(const J2DAnmVtxColorKey* self, u8 tableNo, u16 index, J2DGXColor* color) {
-    J2DAnmColorKeyTable* info = &self->mAnmTable[tableNo][index];
-    f32 value;
-
-    switch (info->mRInfo.mMaxFrame) {
-    case 0:
-        color->r = 0;
-        break;
-    case 1:
-        color->r = self->mRValues[info->mRInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mRInfo, &self->mRValues[info->mRInfo.mOffset], self->base.mFrame);
-        if (value <= 0.0f) {
-            color->r = 0;
-        } else if (value <= 255.0f) {
-            color->r = (u8)value;
-        } else {
-            color->r = 255;
-        }
-        break;
-    }
-
-    switch (info->mGInfo.mMaxFrame) {
-    case 0:
-        color->g = 0;
-        break;
-    case 1:
-        color->g = self->mGValues[info->mGInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mGInfo, &self->mGValues[info->mGInfo.mOffset], self->base.mFrame);
-        if (value <= 0.0f) {
-            color->g = 0;
-        } else if (value <= 255.0f) {
-            color->g = (u8)value;
-        } else {
-            color->g = 255;
-        }
-        break;
-    }
-
-    switch (info->mBInfo.mMaxFrame) {
-    case 0:
-        color->b = 0;
-        break;
-    case 1:
-        color->b = self->mBValues[info->mBInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mBInfo, &self->mBValues[info->mBInfo.mOffset], self->base.mFrame);
-        if (value <= 0.0f) {
-            color->b = 0;
-        } else if (value <= 255.0f) {
-            color->b = (u8)value;
-        } else {
-            color->b = 255;
-        }
-        break;
-    }
-
-    switch (info->mAInfo.mMaxFrame) {
-    case 0:
-        color->a = 0;
-        break;
-    case 1:
-        color->a = self->mAValues[info->mAInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mAInfo, &self->mAValues[info->mAInfo.mOffset], self->base.mFrame);
-        if (value <= 0.0f) {
-            color->a = 0;
-        } else if (value <= 255.0f) {
-            color->a = (u8)value;
-        } else {
-            color->a = 255;
-        }
-        break;
-    }
-}
 
 #pragma use_lmw_stmw on
-extern "C" void fn_800B8E14(const J2DAnmTextureSRTKey* self, f32 frame, u16 index, J3DTextureSRTInfo* info) {
-    u16 track = index * 3;
-    J3DAnmTransformKeyTable* xTable = &self->mAnmTable[track];
-    J3DAnmTransformKeyTable* yTable = &self->mAnmTable[track + 1];
-    J3DAnmTransformKeyTable* zTable = &self->mAnmTable[track + 2];
 
-    switch (xTable->mScaleInfo.mMaxFrame) {
-    case 0:
-        info->mScaleX = 1.0f;
-        break;
-    case 1:
-        info->mScaleX = self->mScaleData[xTable->mScaleInfo.mOffset];
-        break;
-    default:
-        info->mScaleX = fn_800BA3C8(&xTable->mScaleInfo, &self->mScaleData[xTable->mScaleInfo.mOffset], frame);
-        break;
-    }
-
-    switch (yTable->mScaleInfo.mMaxFrame) {
-    case 0:
-        info->mScaleY = 1.0f;
-        break;
-    case 1:
-        info->mScaleY = self->mScaleData[yTable->mScaleInfo.mOffset];
-        break;
-    default:
-        info->mScaleY = fn_800BA3C8(&yTable->mScaleInfo, &self->mScaleData[yTable->mScaleInfo.mOffset], frame);
-        break;
-    }
-
-    switch (zTable->mRotationInfo.mMaxFrame) {
-    case 0:
-        info->mRotation = 0;
-        break;
-    case 1:
-        info->mRotation = self->mRotationData[zTable->mRotationInfo.mOffset] << self->mDecShift;
-        break;
-    default:
-        info->mRotation =
-            (s32)fn_800BA194(&zTable->mRotationInfo, &self->mRotationData[zTable->mRotationInfo.mOffset], frame)
-            << self->mDecShift;
-        break;
-    }
-
-    switch (xTable->mTranslateInfo.mMaxFrame) {
-    case 0:
-        info->mTranslationX = 0.0f;
-        break;
-    case 1:
-        info->mTranslationX = self->mTranslateData[xTable->mTranslateInfo.mOffset];
-        break;
-    default:
-        info->mTranslationX =
-            fn_800BA3C8(&xTable->mTranslateInfo, &self->mTranslateData[xTable->mTranslateInfo.mOffset], frame);
-        break;
-    }
-
-    switch (yTable->mTranslateInfo.mMaxFrame) {
-    case 0:
-        info->mTranslationY = 0.0f;
-        break;
-    case 1:
-        info->mTranslationY = self->mTranslateData[yTable->mTranslateInfo.mOffset];
-        break;
-    default:
-        info->mTranslationY =
-            fn_800BA3C8(&yTable->mTranslateInfo, &self->mTranslateData[yTable->mTranslateInfo.mOffset], frame);
-        break;
-    }
-}
 #pragma use_lmw_stmw reset
-
-extern "C" void fn_800B907C(J2DAnmTextureSRTKey* self, J2DScreen* screen) {
-    if (screen != NULL && screen->mNameTable != NULL) {
-        u16 i;
-        for (i = 0; i < (u16)(self->mTrackNum / 3); i++) {
-            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
-            if (index != -1) {
-                self->mUpdateMaterialID[i] = index;
-            } else {
-                self->mUpdateMaterialID[i] = 0xFFFF;
-            }
-        }
-    }
-}
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma dont_inline on /* J2DResReference and J2DDataManage are separate files */
-extern "C" void fn_800B9148(J2DAnmTexPattern* self, J2DScreen* screen) {
-    if (screen != NULL && screen->mNameTable != NULL && screen->mTexRes != NULL) {
-        u32 count;
-        u16 i;
 
-        for (i = 0; i < self->mUpdateMaterialNum; i++) {
-            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mUpdateMaterialName, i));
-            if (index != -1) {
-                self->mUpdateMaterialID[i] = index;
-            } else {
-                self->mUpdateMaterialID[i] = 0xFFFF;
-            }
-        }
-
-        fn_80066F08(self->mTIMGPtrArray, (void*)fn_800B932C);
-        /* new J2DAnmTexPatternTIMGPointer[count] */
-        count = screen->mTexRes->mCount;
-        self->mTIMGPtrArray = (J2DAnmTexPatternTIMGPointer*)fn_800671B0(
-            fn_80084478(count * sizeof(J2DAnmTexPatternTIMGPointer) + 0x10), (void*)fn_800B931C,
-            (void*)fn_800B932C, sizeof(J2DAnmTexPatternTIMGPointer), count);
-
-        if (self->mTIMGPtrArray != NULL) {
-            JUTResReference resRef;
-            resRef.mType = 0;
-
-            for (u16 i = 0; i < screen->mTexRes->mCount; i++) {
-                const void* data = fn_800A6A00(screen->mTexRes, i);
-                ResTIMG* img = 0;
-                if (data != NULL) {
-                    img = (ResTIMG*)fn_80092154(&resRef, data, 'TIMG', 0);
-                    if (img == NULL && lbl_8053A9B0 != NULL) {
-                        J2DDataManage* dataManage = lbl_8053A9B0;
-                        img = (ResTIMG*)fn_800A68D4(dataManage, fn_800A6A34(screen->mTexRes, i));
-                    }
-                }
-                self->mTIMGPtrArray[i].mRes = img;
-                if (img != NULL && img->indexTexture) {
-                    /* new JUTPalette(GX_TLUT0, ...) */
-                    JUTPalette* palette = (JUTPalette*)fn_80084370(sizeof(JUTPalette));
-                    if (palette != NULL) {
-                        fn_8008EBCC(palette, 0, img->colorFormat, img->alphaEnabled, img->numColors,
-                                    (u8*)img + img->paletteOffset);
-                    }
-                    self->mTIMGPtrArray[i].mPalette = palette;
-                }
-            }
-        }
-    }
-}
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-void fn_800B931C(UnkStruct_8002C54C* self) {
-    self->unk_0x0 = 0;
-    self->unk_0x4 = 0;
-}
-
-J2DAnmTexPatternTIMGPointer* fn_800B932C(J2DAnmTexPatternTIMGPointer* self, s16 flag) {
-    if (self != NULL) {
-        dtor_80084580(self->mPalette);
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-void fn_800B9380(const J2DAnmTexPattern* self, u16 idx, u16* texNo) {
-    u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
-
-    if (self->base.mFrame < 0.0f) {
-        *texNo = self->mValues[self->mAnmTable[idx].mOffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        *texNo = self->mValues[self->mAnmTable[idx].mOffset + (maxFrame - 1)];
-    } else {
-        *texNo = self->mValues[self->mAnmTable[idx].mOffset + (s32)self->base.mFrame];
-    }
-}
-
-const ResTIMG* fn_800B9434(const J2DAnmTexPattern* self, u16 idx) {
-    u16 texNo;
-
-    if (self->mTIMGPtrArray == NULL) {
-        return 0;
-    }
-    fn_800B9380(self, idx, &texNo);
-    return self->mTIMGPtrArray[texNo].mRes;
-}
-
-JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx) {
-    u16 texNo;
-
-    if (self->mTIMGPtrArray == NULL) {
-        return 0;
-    }
-    fn_800B9380(self, idx, &texNo);
-    return self->mTIMGPtrArray[texNo].mPalette;
-}
-
-void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible) {
-    u16 maxFrame = self->mAnmTable[index].mMaxFrame;
-
-    if (self->base.mFrame < 0.0f) {
-        *visible = self->mValues[self->mAnmTable[index].mOffset];
-    } else if (self->base.mFrame >= maxFrame) {
-        *visible = self->mValues[self->mAnmTable[index].mOffset + (maxFrame - 1)];
-    } else {
-        *visible = self->mValues[self->mAnmTable[index].mOffset + (s32)self->base.mFrame];
-    }
-}
-
-void fn_800B9668(const J2DAnmTevRegKey* self, u16 index, GXColorS10* color) {
-    J2DAnmTevRegKeyTable* info = &self->mAnmCRegKeyTable[index];
-    f32 value;
-
-    switch (info->mRInfo.mMaxFrame) {
-    case 0:
-        color->r = 0;
-        break;
-    case 1:
-        color->r = self->mCRValues[info->mRInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mRInfo, &self->mCRValues[info->mRInfo.mOffset], self->base.mFrame);
-        if (value < -1024.0f) {
-            color->r = -1024;
-        } else if (value > 1023.0f) {
-            color->r = 1023;
-        } else {
-            color->r = (s16)value;
-        }
-        break;
-    }
-
-    switch (info->mGInfo.mMaxFrame) {
-    case 0:
-        color->g = 0;
-        break;
-    case 1:
-        color->g = self->mCGValues[info->mGInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mGInfo, &self->mCGValues[info->mGInfo.mOffset], self->base.mFrame);
-        if (value < -1024.0f) {
-            color->g = -1024;
-        } else if (value > 1023.0f) {
-            color->g = 1023;
-        } else {
-            color->g = (s16)value;
-        }
-        break;
-    }
-
-    switch (info->mBInfo.mMaxFrame) {
-    case 0:
-        color->b = 0;
-        break;
-    case 1:
-        color->b = self->mCBValues[info->mBInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mBInfo, &self->mCBValues[info->mBInfo.mOffset], self->base.mFrame);
-        if (value < -1024.0f) {
-            color->b = -1024;
-        } else if (value > 1023.0f) {
-            color->b = 1023;
-        } else {
-            color->b = (s16)value;
-        }
-        break;
-    }
-
-    switch (info->mAInfo.mMaxFrame) {
-    case 0:
-        color->a = 0;
-        break;
-    case 1:
-        color->a = self->mCAValues[info->mAInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mAInfo, &self->mCAValues[info->mAInfo.mOffset], self->base.mFrame);
-        if (value < -1024.0f) {
-            color->a = -1024;
-        } else if (value > 1023.0f) {
-            color->a = 1023;
-        } else {
-            color->a = (s16)value;
-        }
-        break;
-    }
-}
-
-void fn_800B9934(const J2DAnmTevRegKey* self, u16 index, J2DGXColor* color) {
-    J2DAnmTevRegKeyTable* info = &self->mAnmKRegKeyTable[index];
-    f32 value;
-
-    switch (info->mRInfo.mMaxFrame) {
-    case 0:
-        color->r = 0;
-        break;
-    case 1:
-        color->r = self->mKRValues[info->mRInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mRInfo, &self->mKRValues[info->mRInfo.mOffset], J2DAnmBase_getFrame(&self->base));
-        if (value < 0.0f) {
-            color->r = 0;
-        } else if (value > 255.0f) {
-            color->r = 255;
-        } else {
-            color->r = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mGInfo.mMaxFrame) {
-    case 0:
-        color->g = 0;
-        break;
-    case 1:
-        color->g = self->mKGValues[info->mGInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mGInfo, &self->mKGValues[info->mGInfo.mOffset], J2DAnmBase_getFrame(&self->base));
-        if (value < 0.0f) {
-            color->g = 0;
-        } else if (value > 255.0f) {
-            color->g = 255;
-        } else {
-            color->g = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mBInfo.mMaxFrame) {
-    case 0:
-        color->b = 0;
-        break;
-    case 1:
-        color->b = self->mKBValues[info->mBInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mBInfo, &self->mKBValues[info->mBInfo.mOffset], J2DAnmBase_getFrame(&self->base));
-        if (value < 0.0f) {
-            color->b = 0;
-        } else if (value > 255.0f) {
-            color->b = 255;
-        } else {
-            color->b = (u8)value;
-        }
-        break;
-    }
-
-    switch (info->mAInfo.mMaxFrame) {
-    case 0:
-        color->a = 0;
-        break;
-    case 1:
-        color->a = self->mKAValues[info->mAInfo.mOffset];
-        break;
-    default:
-        value = fn_800BA194(&info->mAInfo, &self->mKAValues[info->mAInfo.mOffset], J2DAnmBase_getFrame(&self->base));
-        if (value < 0.0f) {
-            color->a = 0;
-        } else if (value > 255.0f) {
-            color->a = 255;
-        } else {
-            color->a = (u8)value;
-        }
-        break;
-    }
-}
-
-void fn_800B9C00(J2DAnmTevRegKey* self, J2DScreen* screen) {
-    if (screen != NULL && screen->mNameTable != NULL) {
-        u16 i;
-
-        for (i = 0; i < self->mCRegUpdateMaterialNum; i++) {
-            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mCRegUpdateMaterialName, i));
-            if (index != -1) {
-                self->mCRegUpdateMaterialID[i] = index;
-            } else {
-                self->mCRegUpdateMaterialID[i] = 0xFFFF;
-            }
-        }
-        for (i = 0; i < self->mKRegUpdateMaterialNum; i++) {
-            s32 index = fn_8008E9F4(screen->mNameTable, fn_8008EA8C(&self->mKRegUpdateMaterialName, i));
-            if (index != -1) {
-                self->mKRegUpdateMaterialID[i] = index;
-            } else {
-                self->mKRegUpdateMaterialID[i] = 0xFFFF;
-            }
-        }
-    }
-}
-
 /* J2DAnmTevRegKey::~J2DAnmTevRegKey() */
-J2DAnmTevRegKey* fn_800B9D0C(J2DAnmTevRegKey* self, s16 flag) {
-    if (self != NULL) {
-        self->base.vtable = lbl_8049A2B8;
-        if (&self->mKRegUpdateMaterialName != NULL) {
-            self->mKRegUpdateMaterialName.vtable = lbl_804994B0;
-        }
-        if (&self->mCRegUpdateMaterialName != NULL) {
-            self->mCRegUpdateMaterialName.vtable = lbl_804994B0;
-        }
-        if (self != NULL) {
-            self->base.vtable = lbl_80499B5C;
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-J2DAnmTexPattern* fn_800B9D94(J2DAnmTexPattern* self, s16 flag) {
-    if (self != NULL) {
-        self->base.vtable = lbl_8049A2C8;
-        fn_80066F08(self->mTIMGPtrArray, (void*)fn_800B932C);
-        if (&self->mUpdateMaterialName != NULL) {
-            self->mUpdateMaterialName.vtable = lbl_804994B0;
-        }
-        if (self != NULL) {
-            self->base.vtable = lbl_80499B5C;
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-J2DAnmTextureSRTKey* fn_800B9E24(J2DAnmTextureSRTKey* self, s16 flag) {
-    if (self != NULL) {
-        self->base.vtable = lbl_8049A2D8;
-        if (&self->mPostUpdateMaterialName != NULL) {
-            self->mPostUpdateMaterialName.vtable = lbl_804994B0;
-        }
-        if (&self->mUpdateMaterialName != NULL) {
-            self->mUpdateMaterialName.vtable = lbl_804994B0;
-        }
-        if (self != NULL) {
-            self->base.vtable = lbl_80499B5C;
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
 
 extern u8 lbl_8049A2E8[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_80499B34[]; /* JSUInputStream's vtable */
-JSUIosBase* fn_800B9EAC(JSUIosBase* self, s16 shouldDelete) {
-    if (self != NULL) {
-        self->vtbl = lbl_8049A2E8;
-        if (self != NULL) {
-            self->vtbl = lbl_80499B34;
-            if (self != NULL) {
-                self->vtbl = lbl_80499B5C;
-            }
-        }
-        if (shouldDelete > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
 
 extern u8 lbl_8049A2FC[]; /* JSURandomInputStream's vtable */
-JSUIosBase* fn_800B9F18(JSUIosBase* self, s16 shouldDelete) {
-    if (self != NULL) {
-        self->vtbl = lbl_8049A2FC;
-        if (self != NULL) {
-            self->vtbl = lbl_80499B34;
-            if (self != NULL) {
-                self->vtbl = lbl_80499B5C;
-            }
-        }
-        if (shouldDelete > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-J2DAnmColorKey* fn_800B9F84(J2DAnmColorKey* self, s16 flag) {
-    if (self != NULL) {
-        self->base.base.vtable = lbl_8049A310;
-        if (self != NULL) {
-            self->base.base.vtable = lbl_8049A338;
-            if (&self->base.mUpdateMaterialName != NULL) {
-                self->base.mUpdateMaterialName.vtable = lbl_804994B0;
-            }
-            if (self != NULL) {
-                self->base.base.vtable = lbl_80499B5C;
-            }
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
 
 extern void* lbl_8049A324[]; /* J2DAnmColorKey's vtable */
-J2DAnmColorKey* fn_800BA008(J2DAnmColorKey* self, s16 flag) {
-    if (self != NULL) {
-        self->base.base.vtable = lbl_8049A324;
-        if (self != NULL) {
-            self->base.base.vtable = lbl_8049A338;
-            if (&self->base.mUpdateMaterialName != NULL) {
-                self->base.mUpdateMaterialName.vtable = lbl_804994B0;
-            }
-            if (self != NULL) {
-                self->base.base.vtable = lbl_80499B5C;
-            }
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
 
 extern u8 lbl_8049A34C[]; /* JSURandomInputStream's vtable */
 extern u8 lbl_80499B48[]; /* JSUInputStream's vtable */
-JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {
-    if (self != NULL) {
-        self->vtbl = lbl_8049A34C;
-        if (self != NULL) {
-            self->vtbl = lbl_80499B48;
-            if (self != NULL) {
-                self->vtbl = lbl_80499B5C;
-            }
-        }
-        if (shouldDelete > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
 
 #ifndef J2D_DECLS_AT_TOP
 /* Cubic between two keys: (time, value, tangent) */
@@ -8218,115 +6166,12 @@ static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s1
 #endif
 
 #pragma cplusplus on
-extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {
-    self->calcTransform(self->mFrame, index, info);
-}
 
 extern void* lbl_8049A364[]; /* J2DAnmTransformFull's vtable (inferred) */
 
 /* J2DAnmTransformFull::~J2DAnmTransformFull() (inferred) */
-extern "C" J2DAnmBase* fn_800BA128(J2DAnmBase* self, s16 flag) {
-    if (self != NULL) {
-        self->vtable = lbl_8049A364;
-        if (self != NULL) {
-            self->vtable = lbl_80499B48;
-            if (self != NULL) {
-                self->vtable = lbl_80499B5C;
-            }
-        }
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
-extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32 frame) {
-    u32 count;
-    u32 half;
-    u32 index;
-
-    if (frame < data[0]) {
-        return data[1];
-    }
-    if (table->mType == 0) {
-        count = table->mMaxFrame;
-        if (data[(count - 1) * 3] <= frame) {
-            return data[(count - 1) * 3 + 1];
-        }
-        while (count > 1) {
-            half = count >> 1;
-            index = half * 3;
-            if (frame >= data[index]) {
-                data += index;
-                count -= half;
-            } else {
-                count = half;
-            }
-        }
-        return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[2], &data[3], &data[4], &data[5]);
-    } else {
-        count = table->mMaxFrame;
-        if (data[(count - 1) * 4] <= frame) {
-            return data[(count - 1) * 4 + 1];
-        }
-        while (count > 1) {
-            half = count >> 1;
-            index = half * 4;
-            if (frame >= data[index]) {
-                data += index;
-                count -= half;
-            } else {
-                count = half;
-            }
-        }
-        return J3DHermiteInterpolationS(frame, &data[0], &data[1], &data[3], &data[4], &data[5], &data[6]);
-    }
-}
 
 /* J3DGetKeyFrameInterpolation<f32> */
-extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame) {
-    u32 count;
-    u32 half;
-    u32 index;
-
-    if (frame < data[0]) {
-        return data[1];
-    }
-    if (table->mType == 0) {
-        count = table->mMaxFrame;
-        if (data[(count - 1) * 3] <= frame) {
-            return data[(count - 1) * 3 + 1];
-        }
-        while (count > 1) {
-            half = count >> 1;
-            index = half * 3;
-            if (frame >= data[index]) {
-                data += index;
-                count -= half;
-            } else {
-                count = half;
-            }
-        }
-        return J3DHermiteInterpolation(frame, data[0], data[1], data[2], data[3], data[4], data[5]);
-    } else {
-        count = table->mMaxFrame;
-        if (data[(count - 1) * 4] <= frame) {
-            return data[(count - 1) * 4 + 1];
-        }
-        while (count > 1) {
-            half = count >> 1;
-            index = half * 4;
-            if (frame >= data[index]) {
-                data += index;
-                count -= half;
-            } else {
-                count = half;
-            }
-        }
-        return J3DHermiteInterpolation(frame, data[0], data[1], data[3], data[4], data[5], data[6]);
-    }
-}
 
 #pragma cplusplus reset
 
@@ -8418,134 +6263,10 @@ void fn_800BB460(J3DSys* self); /* reinitIndStages */
 void fn_800BB558(J3DSys* self); /* reinitPixelProc */
 
 /* J3DSys::J3DSys() */
-J3DSys* fn_800BA544(J3DSys* self) {
-    u32 i;
-
-    fn_800C19AC();
-    fn_800C1D74();
-    fn_800C1B0C();
-    fn_800C1C3C();
-    self->mFlags = 0;
-    fn_80046898(self->mViewMtx);
-    self->mDrawMode = 1;
-    self->mMaterialMode = 0;
-    self->mModel = 0;
-    self->mShape = 0;
-    self->mDrawBuffer[0] = 0;
-    self->mDrawBuffer[1] = 0;
-    self->mTexture = 0;
-    self->mMatPacket = 0;
-    self->mShapePacket = 0;
-    self->mModelDrawMtx = 0;
-    self->mModelNrmMtx = 0;
-    self->mVtxPos = 0;
-    self->mVtxNrm = 0;
-    self->mVtxCol = 0;
-    for (i = 0; i < 8; i++) {
-        lbl_80536E3C[i].mScaleS = 1;
-        lbl_80536E3C[i].mScaleT = 1;
-        lbl_80536E3C[i].mWrapS = 0;
-        lbl_80536E3C[i].mWrapT = 0;
-    }
-    return self;
-}
 
 /* Loads a position matrix from the matrix array */
-void fn_800BA658(void* self, s32 slot, u16 index) {
-    J3DFifoLoadIndx(GX_LOAD_INDX_A, index, 0xB000 | (u16)(slot * 0xC));
-}
 
 /* Loads a 3x3 normal matrix from the matrix array */
-void fn_800BA67C(void* self, s32 slot, u16 index) {
-    J3DFifoLoadIndx(GX_LOAD_INDX_B, index, 0x8000 | (u16)(slot * 9 + 0x400));
-}
-
-void fn_800BAE5C(J3DSys* self) {
-    fn_800BAEB8(self);
-    fn_800BAF04(self);
-    fn_800BAFB0(self);
-    fn_800BB0B4(self);
-    fn_800BB158(self);
-    fn_800BB460(self);
-    fn_800BB558(self);
-}
-
-void fn_800BAEB8(J3DSys* self) {
-    fn_8005D3C8(0);
-    fn_8005B93C(1);
-    fn_8005F11C(1);
-    fn_8005E8B8(0);
-    fn_8005C46C(GX_CULL_BACK);
-    fn_8005C4B0(0);
-}
-
-void fn_800BAF04(J3DSys* self) {
-    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
-    fn_8005D404(5, 0, 0, 1, 0, 0, 2); /* GX_COLOR1A1 */
-    fn_8005D1E8(4, lbl_80539DB8);
-    fn_8005D1E8(5, lbl_80539DB8);
-    fn_8005D2D8(4, lbl_80539DBC);
-    fn_8005D2D8(5, lbl_80539DBC);
-}
 
 void fn_8005FE94(u32 id); /* GXSetCurrentMtx */
-void fn_800BAFB0(J3DSys* self) {
-    fn_8005FE94(0); /* GX_PNMTX0 */
-    fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_8005B6BC(1, 1, 5, 0x3C, 0, 0x7D);
-    fn_8005B6BC(2, 1, 6, 0x3C, 0, 0x7D);
-    fn_8005B6BC(3, 1, 7, 0x3C, 0, 0x7D);
-    fn_8005B6BC(4, 1, 8, 0x3C, 0, 0x7D);
-    fn_8005B6BC(5, 1, 9, 0x3C, 0, 0x7D);
-    fn_8005B6BC(6, 1, 10, 0x3C, 0, 0x7D);
-    fn_8005B6BC(7, 1, 11, 0x3C, 0, 0x7D);
-}
-
-void fn_800BB0B4(J3DSys* self) {
-    GXTexObj texObj;
-
-    fn_8005D6E0(&texObj, lbl_8049A380, 4, 4, 3, 0, 0, 0); /* GX_TF_IA8, GX_CLAMP, GX_CLAMP */
-    fn_8005DC74(&texObj, 0);
-    fn_8005DC74(&texObj, 1);
-    fn_8005DC74(&texObj, 2);
-    fn_8005DC74(&texObj, 3);
-    fn_8005DC74(&texObj, 4);
-    fn_8005DC74(&texObj, 5);
-    fn_8005DC74(&texObj, 6);
-    fn_8005DC74(&texObj, 7);
-}
-
-void fn_800BB460(J3DSys* self) {
-    u32 i;
-
-    for (i = 0; i < 16; i++) {
-        fn_8005E8DC(i);
-    }
-    fn_8005E7CC(0, 0, 0);
-    fn_8005E7CC(1, 1, 1);
-    fn_8005E7CC(2, 2, 2);
-    fn_8005E7CC(3, 3, 3);
-    fn_8005E688(0, 0, 0); /* GX_ITS_1, GX_ITS_1 */
-    fn_8005E688(1, 0, 0);
-    fn_8005E688(2, 0, 0);
-    fn_8005E688(3, 0, 0);
-    fn_8005E510(1, lbl_8049A3C0, 1); /* GX_ITM_0 */
-    fn_8005E510(2, lbl_8049A3C0, 1); /* GX_ITM_1 */
-    fn_8005E510(3, lbl_8049A3C0, 1); /* GX_ITM_2 */
-}
-
-void fn_800BB558(J3DSys* self) {
-    fn_8005F48C(0, 4, 5, 0); /* GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR */
-    fn_8005F4E0(1);
-    fn_8005F50C(1);
-    fn_8005F674(1);
-    fn_8005F144(0, 0.0f, 1.0f, 0.1f, 1.0f, lbl_80539DB8); /* GX_FOG_NONE */
-    fn_8005F368(0, 0, NULL);
-    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
-    fn_8005F56C(1);
-}
-
-void fn_800BB5EC(void) {
-
-}
 

@@ -495,7 +495,10 @@ auto/text_800A6898.c:
 	.ctors      start:0x8045BDD8 end:0x8045BDDC
 
 auto/text_800A68D4.c:
-	.text       start:0x800A68D4 end:0x800BB5F0
+	.text       start:0x800A68D4 end:0x800B1954
+
+auto/text_800B1954.c:
+	.text       start:0x800B1954 end:0x800BB5F0
 
 auto/text_800BB5F0.c:
 	.text       start:0x800BB5F0 end:0x800BB618

@@ -7,10 +7,12 @@
 
 typedef struct UnkStruct_803AF1B0 {
     /* 0x000 */ u8 pad_0x000[0x330];
-    /* 0x330 */ s32 mBonus[8];      // bonus of each player
-    /* 0x350 */ s32 mShownBonus[8]; // counts up to mBonus
-    /* 0x370 */ u8 pad_0x370[0x390 - 0x370];
-    /* 0x390 */ s32 mPoints[12];
+    /* 0x330 */ s32 mBonus[4]; // bonus of each player
+    /* 0x340 */ u8 pad_0x340[0x350 - 0x340];
+    /* 0x350 */ s32 mShownBonus[4]; // counts up to mBonus
+    /* 0x360 */ u8 pad_0x360[0x390 - 0x360];
+    /* 0x390 */ s32 mPoints[4];
+    /* 0x3A0 */ u8 pad_0x3A0[0x3C0 - 0x3A0];
     /* 0x3C0 */ s32 unk_0x3C0[17]; // sprite ids
     /* 0x404 */ u8 pad_0x404[0x438 - 0x404];
     /* 0x438 */ s32 mFinishedCount;

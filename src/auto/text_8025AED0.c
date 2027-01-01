@@ -117,8 +117,8 @@ static inline void Vec3f_normalize(Vec3f* self) {
 
 /* same as fn_8025197C */
 static inline u8 UnkPlayer_isButtonPressed(UnkPlayer* self, u8 arg1) {
-    int i;
     UnkBF0* temp = self->unk_0xBF0;
+    int i;
 
     for (i = 0; i < 8; i++) {
         if (arg1 == 0 && i >= 4) {
@@ -137,4 +137,43 @@ static inline u8 UnkPlayer_isButtonPressed(UnkPlayer* self, u8 arg1) {
 static inline void UnkPlayer_setDirection(UnkPlayer* self, s32 direction) {
     self->mDirection = direction;
     self->unk_0x3E8 = direction;
+}
+
+void fn_8025AED0(UnkPlayer* self) {
+    s32 frame;
+
+    self->unk_0x3FC++;
+    frame = (self->unk_0x3FC >> 1) & 3;
+    if (frame == 0) {
+        UnkPlayer_setDirection(self, 0);
+    } else if (frame == 1) {
+        UnkPlayer_setDirection(self, 2);
+    } else if (frame == 2) {
+        UnkPlayer_setDirection(self, 1);
+    } else {
+        UnkPlayer_setDirection(self, 3);
+    }
+    fn_80268B3C(self);
+
+    if (self->unk_0xAFC != 1 && !UnkPlayer_isButtonPressed(self, 1)) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), self->unk_0x11F8);
+
+        if (actor != NULL && actor->mLayer == self->mLayer) {
+            Vec3f step;
+            Vec3f offset;
+
+            Vec3f_sub(&offset, &actor->mPos, &self->mPos);
+            Vec3f_copy(&step, &offset);
+            step.z = lbl_805400C4;
+            Vec3f_normalize(&step);
+            if (!Vec3f_isZero(&step)) {
+                Vec3f_scale(&step, lbl_80540114);
+                Vec3f_addTo(&self->mPos, &step);
+            }
+            self->mPos.z = lbl_805400C4;
+            return;
+        }
+    }
+    self->unk_0x124D = 0;
+    fn_80251AEC(self, 0);
 }

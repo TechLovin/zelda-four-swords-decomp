@@ -3114,6 +3114,13 @@ typedef struct J3DFrameCtrl {
 
 typedef struct J3DDeformer J3DDeformer;
 
+/* The normals that share a vertex: where they come from and where they go (0xFFFF: nowhere) */
+typedef struct J3DClusterVertex {
+    /* 0x0 */ u16 mNum;
+    /* 0x4 */ u16* mSrcIdx;
+    /* 0x8 */ u16* mDstIdx;
+} J3DClusterVertex; /* size = 0xC */
+
 typedef struct J3DCluster {
     /* 0x00 */ f32 mMaxAngle;
     /* 0x04 */ f32 mMinAngle;

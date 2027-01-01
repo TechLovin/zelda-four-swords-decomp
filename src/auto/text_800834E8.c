@@ -380,41 +380,95 @@ extern "C" JKRHeap* fn_80083B50(void* ptr) {
     return fn_80083EA0(lbl_8053A8B0, ptr);
 }
 
-extern "C" JSUHeapTree* fn_80083E20(JSUHeapTree* self) {
+/* JSUPtrList::getFirstLink */
+extern "C" inline JSUPtrLink* fn_80028DA0(const JSUPtrList* self) {
+    return self->mHead;
+}
+
+/* JSUTree<JKRHeap>::getNextChild */
+extern "C" inline JSUHeapTree* fn_80083E20(const JSUHeapTree* self) {
     return self->getNextChild();
 }
 
-extern "C" BOOL fn_80083E34(JSUHeapTreeIterator* self, const JSUHeapTree* tree) {
+/* JSUTreeIterator<JKRHeap>::operator!= */
+extern "C" inline bool fn_80083E34(const JSUHeapTreeIterator* self, const JSUHeapTree* tree) {
     return self->mTree != tree;
 }
 
-extern "C" s32 fn_80083E4C(void) {
+/* JSUTree<JKRHeap>::getEndChild */
+extern "C" inline JSUHeapTree* fn_80083E4C(const JSUHeapTree* self) {
     return 0;
 }
 
 /* JSUTreeIterator<JKRHeap>::operator++ */
-extern "C" void fn_80083E54(JSUHeapTreeIterator* self) {
-    self->mTree = self->mTree->getNextChild();
+extern "C" inline void fn_80083E54(JSUHeapTreeIterator* self) {
+    self->mTree = fn_80083E20(self->mTree);
 }
 
 /* JSUTreeIterator<JKRHeap>::operator-> */
-extern "C" JKRHeap* fn_80083E70(JSUHeapTreeIterator* self) {
+extern "C" inline JKRHeap* fn_80083E70(const JSUHeapTreeIterator* self) {
     return self->mTree->getObject();
 }
 
 /* JSUTreeIterator<JKRHeap>::operator= */
-extern "C" void fn_80083E7C(JSUHeapTreeIterator* self, JSUHeapTree* tree) {
+extern "C" inline void fn_80083E7C(JSUHeapTreeIterator* self, JSUHeapTree* tree) {
     self->mTree = tree;
 }
 
-extern "C" u32 fn_80083E84(JSUPtrList* self) {
+/* JSUTree<JKRHeap>::getNumChildren */
+extern "C" inline u32 fn_80083E84(const JSUHeapTree* self) {
     return self->mLength;
 }
 
 /* JSUTree<JKRHeap>::getFirstChild */
-extern "C" JSUHeapTree* fn_80083E8C(JSUHeapTree* self) {
-    return self->getFirstChild();
+extern "C" inline JSUHeapTree* fn_80083E8C(const JSUHeapTree* self) {
+    return static_cast<JSUHeapTree*>(fn_80028DA0(self));
 }
+
+/* find and findAllHeap are inlined into themselves */
+#pragma auto_inline on
+
+/* JKRHeap::find */
+extern "C" JKRHeap* fn_80083BB0(JKRHeap* self, void* ptr) {
+    if (self->mStart <= (u8*)ptr && (u8*)ptr < self->mEnd) {
+        if (fn_80083E84(&self->mChildTree) != 0) {
+            JSUHeapTreeIterator iterator;
+
+            for (fn_80083E7C(&iterator, fn_80083E8C(&self->mChildTree));
+                 fn_80083E34(&iterator, fn_80083E4C(&self->mChildTree)); fn_80083E54(&iterator)) {
+                JKRHeap* result = fn_80083BB0(fn_80083E70(&iterator), ptr);
+
+                if (result != 0) {
+                    return result;
+                }
+            }
+        }
+        return self;
+    }
+    return 0;
+}
+
+/* JKRHeap::findAllHeap */
+extern "C" JKRHeap* fn_80083EA0(JKRHeap* self, void* ptr) {
+    if (fn_80083E84(&self->mChildTree) != 0) {
+        JSUHeapTreeIterator iterator;
+
+        for (fn_80083E7C(&iterator, fn_80083E8C(&self->mChildTree));
+             fn_80083E34(&iterator, fn_80083E4C(&self->mChildTree)); fn_80083E54(&iterator)) {
+            JKRHeap* result = fn_80083EA0(fn_80083E70(&iterator), ptr);
+
+            if (result != 0) {
+                return result;
+            }
+        }
+    }
+    if (self->mStart <= (u8*)ptr && (u8*)ptr < self->mEnd) {
+        return self;
+    }
+    return 0;
+}
+
+#pragma auto_inline off
 
 extern "C" s32 fn_80084110(JKRHeap* self, void* ptr, u32 size) {
     JSUPtrLink* last = 0;

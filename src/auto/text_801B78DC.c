@@ -94,70 +94,74 @@ static inline void setState(UnkActor* self, s32 state) {
     self->mState = state;
 }
 
-void fn_801B78DC(UnkActor* self, u8 isBlocked) {
-    switch (self->mState) {
-        case 0:
-        case 1: {
-            s32 i;
-            s32 direction;
-            u8 found = FALSE;
+/* run at the nearest player that is in line with the actor and not behind a wall */
+static inline void chasePlayer(UnkActor* self) {
+    s32 i;
+    s32 direction;
+    bool found = false;
 
-            if (self->unk_0x24C >= 30) {
-                f32 minDistance = lbl_80539D40[0];
+    if (self->unk_0x24C >= 30) {
+        f32 minDistance = lbl_80539D40[0];
 
-                direction = 0;
-                for (i = 0; i < 4; i++) {
-                    if (fn_801D0B44(self, i)) {
-                        f32 dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
-                        f32 dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
+        direction = 0;
+        for (i = 0; i < 4; i++) {
+            if (fn_801D0B44(self, i)) {
+                f32 dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
+                f32 dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
 
-                        if (dx <= lbl_8053EB04) {
-                            f32 distance = fn_801D0DA0(self, i, &self->mPos);
+                if (dx <= lbl_8053EB04) {
+                    f32 distance = fn_801D0DA0(self, i, &self->mPos);
 
-                            if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
-                                if (self->mPos.y < fn_8023E724(i)->y) {
-                                    if (!fn_801CFD68(self, 2, dy)) {
-                                        minDistance = distance;
-                                        direction = 2;
-                                        found = TRUE;
-                                    }
-                                } else {
-                                    if (!fn_801CFD68(self, 3, dy)) {
-                                        minDistance = distance;
-                                        direction = 3;
-                                        found = TRUE;
-                                    }
-                                }
+                    if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
+                        if (self->mPos.y < fn_8023E724(i)->y) {
+                            if (!fn_801CFD68(self, 2, dy)) {
+                                minDistance = distance;
+                                direction = 2;
+                                found = true;
                             }
-                        } else if (dy <= lbl_8053EB04) {
-                            f32 distance = fn_801D0DA0(self, i, &self->mPos);
+                        } else {
+                            if (!fn_801CFD68(self, 3, dy)) {
+                                minDistance = distance;
+                                direction = 3;
+                                found = true;
+                            }
+                        }
+                    }
+                } else if (dy <= lbl_8053EB04) {
+                    f32 distance = fn_801D0DA0(self, i, &self->mPos);
 
-                            if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
-                                if (self->mPos.x < fn_8023E724(i)->x) {
-                                    if (!fn_801CFD68(self, 0, dx)) {
-                                        minDistance = distance;
-                                        direction = 0;
-                                        found = TRUE;
-                                    }
-                                } else {
-                                    if (!fn_801CFD68(self, 1, dx)) {
-                                        minDistance = distance;
-                                        direction = 1;
-                                        found = TRUE;
-                                    }
-                                }
+                    if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
+                        if (self->mPos.x < fn_8023E724(i)->x) {
+                            if (!fn_801CFD68(self, 0, dx)) {
+                                minDistance = distance;
+                                direction = 0;
+                                found = true;
+                            }
+                        } else {
+                            if (!fn_801CFD68(self, 1, dx)) {
+                                minDistance = distance;
+                                direction = 1;
+                                found = true;
                             }
                         }
                     }
                 }
             }
-
-            if (found) {
-                setState(self, 2);
-                self->mDirection = direction;
-            }
-            break;
         }
+
+        if (found) {
+            setState(self, 2);
+            self->mDirection = direction;
+        }
+    }
+}
+
+void fn_801B78DC(UnkActor* self, u8 isBlocked) {
+    switch (self->mState) {
+        case 0:
+        case 1:
+            chasePlayer(self);
+            break;
     }
 
     switch (self->mState) {

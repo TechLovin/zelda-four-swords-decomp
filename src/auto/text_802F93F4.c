@@ -108,24 +108,26 @@ static inline u16 makeColor(u8 r, u8 g, u8 b) {
     return (r << 10) | 0x8000 | (g << 5) | b;
 }
 
-static inline void tintPalettes(u8* dst, const u8* src, u32 size, u8 rotate) {
+static inline u16 tintColor(u16 color, f32 scale, f32 offset, u8 rotate) {
+    if (color & 0x8000) {
+        u8 r = tintComponent((color >> 10) & 0x1F, scale, offset);
+        u8 g = tintComponent((color >> 5) & 0x1F, scale, offset);
+        u8 b = tintComponent(color & 0x1F, scale, offset);
+
+        if (rotate) {
+            color = makeColor(b, r, g);
+        } else {
+            color = makeColor(r, g, b);
+        }
+    }
+    return color;
+}
+
+static inline void tintPalettes(const u8* src, u8* dst, u32 size, u8 rotate) {
     for (s32 i = 0; i < size; i += 2) {
         u16 color = (src[i] << 8) | src[i + 1];
 
-        if (color & 0x8000) {
-            u8 b, g, r;
-
-            r = tintComponent((color >> 10) & 0x1F, 1.0f, 0.0f);
-            g = tintComponent((color >> 5) & 0x1F, 1.0f, 0.0f);
-            b = tintComponent(color & 0x1F, 1.0f, 0.0f);
-
-            if (rotate) {
-                color = makeColor(b, r, g);
-            } else {
-                color = makeColor(r, g, b);
-            }
-        }
-        writeColor(&dst[i], color);
+        writeColor(&dst[i], tintColor(color, 1.0f, 0.0f, rotate));
     }
     DCFlushRange(dst, size);
 }
@@ -133,6 +135,7 @@ static inline void tintPalettes(u8* dst, const u8* src, u32 size, u8 rotate) {
 
 #pragma cplusplus on
 extern "C" void fn_802F93F4(UnkStruct_802F9714* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate) {
+    u8* dst;
     s32 end;
 
     if (size == 0) {
@@ -146,8 +149,10 @@ extern "C" void fn_802F93F4(UnkStruct_802F9714* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    u8* dst = self->mPalettes[index] + dstOffset;
+    dst = self->mPalettes[index] + dstOffset;
     convertPalettes(dst, expandData(self, src) + offset, end);
-    tintPalettes(self->mTintedPalettes[index] + dstOffset, self->mPalettes[index] + dstOffset, end, rotate);
+
+    dst = self->mTintedPalettes[index] + dstOffset;
+    tintPalettes(dst, self->mPalettes[index] + dstOffset, end, rotate);
 }
 #pragma cplusplus reset

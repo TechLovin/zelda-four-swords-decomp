@@ -47,6 +47,7 @@ static inline s32 getValidMapNumber(s32 number) {
 void fn_802E2548(UnkActor_802E2548* self) {
     char path[40];
     const char* name;
+    s32 mapNumber;
     s32 number;
     u32 type;
     s32 area;
@@ -65,7 +66,11 @@ void fn_802E2548(UnkActor_802E2548* self) {
     area = fn_802D6A9C()->unk_0x04;
     name = fn_802D9C7C(fn_802D6A9C(), area, fn_802D6A9C()->unk_0x08);
     x = self->mMapX;
-    number = getValidMapNumber(fn_802D6A9C()->mMapNumbers[self->mMapY][x]);
+    mapNumber = fn_802D6A9C()->mMapNumbers[self->mMapY][x];
+    number = mapNumber;
+    if (mapNumber == 0xFF) {
+        number = 0;
+    }
     type = 'B   ';
     fn_8006B334(path, lbl_8046E9F8, name, number / 10, number % 10);
     type += ((name[0] - ' ') << 16) + ((name[1] - ' ') << 8) + (name[2] - ' ');

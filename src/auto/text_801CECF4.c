@@ -124,7 +124,7 @@ static inline s32 getClosestPlayer(UnkActor* self, const Vec3f* pos, f32 range) 
         if (canTargetPlayer(self, i)) {
             f32 distance = getPlayerDistanceSquared(self, i, pos);
 
-            if (distance < minDistance && (lbl_8053EFC4 == range || distance <= maxDistance)) {
+            if (distance < minDistance && (range == 0.0f || distance <= maxDistance)) {
                 minDistance = distance;
                 closest = i;
             }

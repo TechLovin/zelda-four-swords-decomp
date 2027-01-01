@@ -93,8 +93,8 @@ static inline s32 getTurn(const UnkPlayer* player) {
 static inline s32 getOrder(const UnkPlayer* player) {
     s32 num;
     s32 i;
-    s32 leader;
     s32 index;
+    s32 leader;
 
     if (player->mLeader < 0) {
         return 0;

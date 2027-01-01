@@ -69,12 +69,12 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     f32 offsetY = left;
     f32 rotatedX;
     f32 offsetX = lbl_8053F66C;
+    f32 cos;
+    f32 sin;
     f32 y0;
     f32 x0;
     f32 y1;
     f32 x1;
-    f32 cos;
-    f32 sin;
 
     if (angle < 0) {
         f32 temp = left;
@@ -96,24 +96,8 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     y0 = lbl_8053F670;
     x1 = lbl_8053F664;
     y1 = lbl_8053F664;
-
-    cos = cosShort(-angle);
-    sin = sinShort(-angle);
-    GXPosition3f32(x + (x0 * cos - y0 * sin), z + (y + (x0 * sin + y0 * cos)), z);
-    GXTexCoord2f32(left, lbl_8053F660);
-
-    cos = cosShort(-angle);
-    sin = sinShort(-angle);
-    GXPosition3f32(x + (x1 * cos - y0 * sin), z + (y + (x1 * sin + y0 * cos)), z);
-    GXTexCoord2f32(right, lbl_8053F660);
-
-    cos = cosShort(-angle);
-    sin = sinShort(-angle);
-    GXPosition3f32(x + (x1 * cos - y1 * sin), z + (y + (x1 * sin + y1 * cos)), z);
-    GXTexCoord2f32(right, lbl_8053F668);
-
-    cos = cosShort(-angle);
-    sin = sinShort(-angle);
-    GXPosition3f32(x + (x0 * cos - y1 * sin), z + (y + (x0 * sin + y1 * cos)), z);
-    GXTexCoord2f32(left, lbl_8053F668);
+    drawCorner(x, y, x0, y0, z, -angle, left, lbl_8053F660);
+    drawCorner(x, y, x1, y0, z, -angle, right, lbl_8053F660);
+    drawCorner(x, y, x1, y1, z, -angle, right, lbl_8053F668);
+    drawCorner(x, y, x0, y1, z, -angle, left, lbl_8053F668);
 }

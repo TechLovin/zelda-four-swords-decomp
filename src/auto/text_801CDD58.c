@@ -89,7 +89,7 @@ public:
 
 extern "C" {
 u8 fn_801CD2F8(s32 layer);
-s32 fn_801F3D94(UnkActor* self, u8 arg1);
+s32 fn_801F3D94(UnkActor* self, s32 arg1);
 }
 #pragma cplusplus reset
 
@@ -100,12 +100,9 @@ extern "C" void fn_801CDD58(UnkActor* self) {
         self->unkVirtual_0x54();
     }
 
-    u8 enabled = TRUE;
     self->mFlags &= ~0x1F;
     self->unk_0x240 = FALSE;
-    if (self->isFlag(0x80)) {
-        enabled = FALSE;
-    }
+    u8 isMovable = self->isMovable();
     self->mPrevVelocity.x = self->mVelocity.x;
     self->mPrevVelocity.y = self->mVelocity.y;
     self->mPrevVelocity.z = self->mVelocity.z;
@@ -115,7 +112,7 @@ extern "C" void fn_801CDD58(UnkActor* self) {
     self->unkVirtual_0x58();
 
     s32 prevTimer = self->unk_0x0D8;
-    if (fn_801F3D94(self, enabled)) {
+    if (fn_801F3D94(self, isMovable)) {
         self->onFlag(1);
     } else if (self->unkVirtual_0x5C()) {
         self->onFlag(2);
@@ -125,7 +122,7 @@ extern "C" void fn_801CDD58(UnkActor* self) {
         self->unkVirtual_0x70();
     }
 
-    if (!enabled && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
+    if (!isMovable && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
         self->mVelocity.z = lbl_8053EFC4;
     }
     if (self->isFlag(0x200)) {
@@ -140,11 +137,11 @@ extern "C" void fn_801CDD58(UnkActor* self) {
     }
     self->unkVirtual_0x98();
 
-    enabled = self->unkVirtual_0x64();
+    u8 result = self->unkVirtual_0x64();
     if (!self->isFlag(7) && !self->isFlag(0x100)) {
         self->unk_0x240 = self->unkVirtual_0x68();
     }
-    self->unkVirtual_0x9C(enabled);
+    self->unkVirtual_0x9C(result);
     if (!fn_801CD2F8(self->mLayer)) {
         self->unkVirtual_0xA0();
     }

@@ -119,6 +119,30 @@ u8 fn_80236BEC(s32 player);
 void fn_8023DFF4(s32 player, const Vec3f* velocity);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+#pragma cplusplus on
+/* 'FIRE' actor */
+struct UnkFireActor {
+    virtual void unk_vt08();
+    virtual void unk_vt0C();
+    virtual void unk_vt10();
+    virtual void unk_vt14();
+    virtual void unk_vt18();
+    virtual void unk_vt1C();
+    virtual void unk_vt20();
+    virtual void unk_vt24();
+
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x78];
+    /* 0x090 */ u32 mParams;
+};
+
+static inline s32 findFires(s32 layer, UnkFireActor** fires) {
+    return fn_801F7818(fn_801F856C(), 'FIRE', layer, (UnkFire**)fires, -1);
+}
+#pragma cplusplus reset
+
 static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053E1B0;
@@ -211,6 +235,85 @@ s32 fn_8018DA6C(UnkStruct_8018D9D4* self) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
+    if (self->unk_0x26C != 1 && self->unk_0x27A == 1) {
+        Vec3f velocity;
+        s32 i;
+
+        velocity.x = velocity.y = velocity.z = lbl_8053E0C8;
+        if (self->unk_0x254 < 0) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8023F264(i) && isPlayerLayer(self->mLayer, i) && !fn_80230188(i) &&
+                    (mode == 3 || fn_8023E724(i)->y > self->mPos.y)) {
+                    f32 x = self->mPos.x;
+                    f32 y = self->mPos.y;
+                    f32 dx;
+                    f32 dy;
+                    u16 angle;
+
+                    y -= lbl_8053E11C;
+                    dx = fn_8023E724(i)->x - x;
+                    dy = fn_8023E724(i)->y - y;
+                    angle = atan2Angle(dx, dy);
+                    if (mode == 1 || angle < 0x2000 || angle >= 0xE000) {
+                        switch (mode) {
+                        case 3:
+                            angle += 0x8000;
+                            velocity.x = lbl_8053E1B8;
+                            velocity.y = lbl_8053E1B8;
+                            break;
+                        case 1:
+                            velocity.x = lbl_8053E130;
+                            velocity.y = lbl_8053E130;
+                            break;
+                        case 0:
+                        case 2:
+                        default:
+                            velocity.x = lbl_8053E18C;
+                            velocity.y = lbl_8053E18C;
+                            break;
+                        }
+                        if (mode == 0 || mode == 1) {
+                            UnkFire* fires[1024];
+                            s32 count = fn_801F7818(fn_801F856C(), 'FIRE', self->mLayer, fires, -1);
+                            UnkFire** it = fires;
+                            s32 j;
+
+                            for (j = 0; j < count; it++, j++) {
+                                UnkFire* fire = *it;
+
+                                if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
+                                    fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC &&
+                                    self->mPos.y - lbl_8053E0CC < fire->mPos.y &&
+                                    fabsf(fire->mPos.y - self->mPos.y) < lbl_8053E100) {
+                                    fire->vtable->unk_0x24(fire);
+                                }
+                            }
+                        }
+                        if (mode != 1) {
+                            velocity.x -= lbl_8053E1BC * fabsf(fn_8023E724(i)->x - x);
+                            if (velocity.x < lbl_8053E110) {
+                                velocity.x = lbl_8053E110;
+                            }
+                            velocity.y -= lbl_8053E1C0 * fabsf(fn_8023E724(i)->y - y);
+                            if (velocity.y < lbl_8053E110) {
+                                velocity.y = lbl_8053E110;
+                            }
+                        }
+                        velocity.x *= sins(angle);
+                        velocity.y *= coss(angle);
+                        if (!fn_80236BEC(i)) {
+                            fn_8023DFF4(i, &velocity);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_8018E890(void) {
 

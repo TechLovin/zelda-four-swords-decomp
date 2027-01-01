@@ -167,3 +167,69 @@ struct UnkActor {
     /* 0x60C */ Vec3f unk_0x60C; /* spawn position */
 }; // size 0x618
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801D6554(UnkActor* self) {
+    fn_801D0ED0(self);
+
+    self->unk_0x5DC = self->unk_0x90 & 0xF;
+    if (self->unk_0x5DC != 0) {
+        self->unk_0x5DC += 7;
+    }
+    self->unk_0x5E0.set(lbl_8053F13C + ((self->unk_0x90 >> 24) & 0x3F) * 8,
+                        lbl_8053F13C + ((self->unk_0x90 >> 16) & 0x3F) * 8);
+    self->unk_0x5E8 = (self->unk_0x90 >> 10) & 0x3F;
+    self->unk_0x5E9 = (self->unk_0x90 >> 4) & 0x3F;
+    fn_801E4790(self, FALSE);
+    fn_801E4758(self);
+
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x320;
+    self->unk_0x114 = 2;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x196 = 1;
+    self->mScale.x = lbl_8053F140;
+    self->mScale.y = lbl_8053F140;
+    self->mScale.z = lbl_8053F140;
+    self->unk_0x60C.x = self->mPos.x;
+    self->unk_0x60C.y = self->mPos.y;
+    self->unk_0x60C.z = self->mPos.z;
+    self->mPos.z = lbl_8053F108;
+
+    UnkStruct_801EBA14 params;
+    params.unk_0x00 = 1;
+    params.unk_0x04 = 1;
+    self->mEffectRing.mParams.set(params);
+    fn_801EB710(&self->mEffectRing, self->mLayer, &self->mPos);
+
+    self->unk_0x5D8 = self->mLayer;
+    self->unk_0x5B8 = fn_801CD664(4);
+    self->unk_0x5BC.x = self->mPos.x;
+    self->unk_0x5BC.y = self->mPos.y;
+    self->unk_0x5EC.set(lbl_8053F0D0 + (self->unk_0x5E0.x + lbl_8053F13C * self->unk_0x5E8), self->unk_0x5E0.y);
+    self->unk_0x5F4.set(self->unk_0x5EC.x, lbl_8053F144 + self->unk_0x5E0.y);
+    if (lbl_8053AAF8->unk_0x7E != 0) {
+        self->unk_0x5CC = 6;
+    } else {
+        self->unk_0x5CC = 3;
+    }
+
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F0C8;
+    self->unk_0x258 = lbl_8053F0C8;
+    fn_801D2608(&self->mAnim, lbl_8053A138, 2);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+    fn_801D1D60(&self->mAnim);
+    fn_802D7440(fn_802D6A9C(), 0);
+
+    for (s32 i = 0; i < 4; i++) {
+        fn_80304C10(i, lbl_804694C0, 0x06017000, 1, 0);
+    }
+    void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_804694C0);
+    fn_802F9714(lbl_8053AB10->unk_0x20, sch, 0, 0, 0x7000, 0);
+}
+#pragma cplusplus reset

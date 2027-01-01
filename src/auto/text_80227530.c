@@ -11,11 +11,6 @@ extern "C" const f32 lbl_8053FF78; /* 1.0f */
 
 struct Vec3f {
     Vec3f() {}
-    Vec3f(f32 newX, f32 newY) {
-        x = newX;
-        y = newY;
-        z = lbl_8053FF74;
-    }
     Vec3f(f32 newX, f32 newY, f32 newZ) {
         x = newX;
         y = newY;

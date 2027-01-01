@@ -3309,6 +3309,7 @@ void fn_80043644(OSMutex* mutex) {
     OSRestoreInterrupts(enabled);
 }
 
+#pragma auto_inline off /* OSMutex.c: OSThread.c, a separate file, calls this */
 void fn_8004370C(OSThread* thread) {
     OSMutex* mutex;
 
@@ -3328,6 +3329,7 @@ void fn_8004370C(OSThread* thread) {
         fn_80046228(&mutex->queue);
     }
 }
+#pragma auto_inline reset
 
 BOOL fn_8004377C(OSMutex* mutex) {
     BOOL enabled = OSDisableInterrupts();
@@ -6726,6 +6728,55 @@ void fn_8004FAF0(s16 interrupt, OSContext* context) {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
+
+#pragma use_lmw_stmw on
+void fn_8004FBF4(void) {
+    s64 rising_32khz = 0;
+    s64 rising_48khz = 0;
+    s64 diff = 0;
+    s64 temp = 0;
+    u32 temp0 = 0;
+    u32 temp1 = 0;
+    u32 done = 0;
+
+    while (!done) {
+        __AIRegs[0] = (__AIRegs[0] & ~0x20) | 0x20;
+        __AIRegs[0] &= ~2;
+        __AIRegs[0] = (__AIRegs[0] & ~1) | 1;
+
+        temp0 = __AIRegs[2];
+        while (temp0 == __AIRegs[2]) {
+        }
+        rising_32khz = OSGetTime();
+
+        __AIRegs[0] = (__AIRegs[0] & ~2) | 2;
+        __AIRegs[0] = (__AIRegs[0] & ~1) | 1;
+
+        temp1 = __AIRegs[2];
+        while (temp1 == __AIRegs[2]) {
+        }
+        rising_48khz = OSGetTime();
+
+        diff = rising_48khz - rising_32khz;
+        __AIRegs[0] &= ~2;
+        __AIRegs[0] &= ~1;
+
+        if (diff < lbl_8053A610 - lbl_8053A630) {
+            temp = lbl_8053A620;
+            done = 1;
+        } else if (diff >= lbl_8053A610 + lbl_8053A630 && diff < lbl_8053A618 - lbl_8053A630) {
+            temp = lbl_8053A628;
+            done = 1;
+        } else {
+            done = 0;
+        }
+    }
+
+    while (rising_48khz + temp > OSGetTime()) {
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline reset
 
 u32 fn_8004FE1C(void) {

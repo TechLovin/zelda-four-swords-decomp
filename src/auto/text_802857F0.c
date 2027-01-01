@@ -41,7 +41,7 @@ typedef struct UnkPlayer {
 } UnkPlayer;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const f32 lbl_80540360; /* 0.0f */
+extern f32 lbl_80540360; /* 0.0f */
 extern const f32 lbl_8054036C; /* 1.0f */
 
 u16 fn_8022461C(const Vec3f* pos, s32 layer); /* the tile type at a position */

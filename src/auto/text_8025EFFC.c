@@ -61,16 +61,13 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 }
 
 static inline u8 UnkPlayer_isUnk0xD64Set(UnkPlayer* player) {
-    u8 isSet = player->unk_0xD64 == 1;
-
-    return isSet;
+    return player->unk_0xD64 == 1;
 }
 
-static inline s32 getCarryState(u8 arg0) {
-    if (arg0) {
-        return 0x11;
-    }
-    return 0x12;
+static inline u8 UnkPlayer_checkUnk0xD64(UnkPlayer* player) {
+    u8 isSet = UnkPlayer_isUnk0xD64Set(player);
+
+    return isSet != FALSE;
 }
 
 static inline u8 UnkPlayer_isUnk0xD68Set(UnkPlayer* player) {

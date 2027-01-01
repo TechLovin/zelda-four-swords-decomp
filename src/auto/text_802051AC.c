@@ -83,12 +83,15 @@ static inline bool isUnk354Set(const UnkActor* self) {
     return result;
 }
 
+static inline const TBox2& getLayerBox(s32 layer) {
+    return fn_802D6A9C()->getLayerBox(layer);
+}
+
 // Same code as fn_8020609C
 static inline bool isOutsideLayerBox(const UnkActor* self) {
     bool isOutside = false;
 
-    if (self->unk_0x094 == 1 && !fn_801CD2F8(self->mLayer) &&
-        !fn_802D6A9C()->getLayerBox(self->mLayer).isInside(self->mPos)) {
+    if (self->unk_0x094 == 1 && !fn_801CD2F8(self->mLayer) && !getLayerBox(self->mLayer).isInside(self->mPos)) {
         isOutside = true;
     }
     return isOutside;

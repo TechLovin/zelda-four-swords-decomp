@@ -115,3 +115,4 @@ void fn_80301AAC(void) {
         lbl_8053A2B4 = 1;
     }
 }
+__declspec(section ".ctors") extern void (*const fn_80301AAC_reference)(void) = fn_80301AAC;

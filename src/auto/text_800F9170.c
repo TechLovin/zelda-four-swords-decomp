@@ -7,6 +7,17 @@
 
 /* types and ring code as in text_800F953C.c */
 typedef struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    Vec3f(const Vec3f& other) {
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;

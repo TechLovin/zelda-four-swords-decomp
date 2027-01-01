@@ -100,4 +100,66 @@ char* fn_8009F0D0(J2DPane* self); /* J2DTextBox::getStringPtr */
 void fn_8009D340(J2DPane* self, f32 x, f32 y, const J2DGrafContext* grafContext);
 void fn_8013B490(UnkStruct_8053AB10* self);
 }
+
+/* alpha of the character fading in */
+static inline u8 getFadeAlpha(s32 timer, s16 interval) {
+    if (timer > interval) {
+        timer = 0;
+    }
+    return lbl_805431EC * (interval - timer) / interval;
+}
+
+/* centers the lines in a box of three */
+static inline f32 getTextOffsetY(s32 lineNum, f32 lineSpacing) {
+    return lbl_805431E4 * ((lbl_805431E8 - lineNum) * lineSpacing) + lbl_805431E0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80394690(UnkStruct_80394690* self) {
+    if (self->unk_0x3B0) {
+        fn_80078C94(self->mControl);
+        self->unk_0x3B0 = 0;
+    }
+
+    f32 lineSpacing = ((J2DTextBox*)self->mScreen->search('Tm01'))->mLineSpacing;
+    f32 offsetY = lbl_805431E4 * ((lbl_805431E8 - self->mLineNum) * lineSpacing) + lbl_805431E0;
+
+    if (self->unk_0x1AA == 0) {
+        char text[0x100];
+        char shadowText[0x100];
+
+        fn_8006D9C0(text, self->unk_0x1AB);
+        fn_8006D9C0(shadowText, self->unk_0x2AB);
+        if (strlen(self->unk_0x3AB) != 0) {
+            char colorTag[30];
+            s16 interval = lbl_8050DB0C.unk_0x4C;
+            s32 wait = self->unk_0x010->unk_0x4C;
+            s32 timer = wait;
+
+            text[self->unk_0x170] = '\0';
+            shadowText[self->unk_0x170] = '\0';
+
+            if (wait > interval) {
+                timer = 0;
+            }
+            u8 alpha = lbl_805431EC * (interval - timer) / interval;
+
+            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x154 & 0xFFFFFF00) | alpha);
+            fn_8006D950(text, colorTag);
+            fn_8006D950(text, self->unk_0x3AB);
+            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x158 & 0xFFFFFF00) | alpha);
+            fn_8006D950(shadowText, colorTag);
+            fn_8006D950(shadowText, self->unk_0x3AB);
+        }
+
+        fn_8006D9C0(fn_8009F0D0(self->mScreen->search('Tm01')), text);
+        fn_8006D9C0(fn_8009F0D0(self->mScreen->search('Tm02')), shadowText);
+        self->mScreen->search('Tm01')->move(self->unk_0x0D8, lbl_8050DB0C.unk_0x3C + (self->unk_0x09C + offsetY));
+        self->mScreen->search('Tm02')->move(self->unk_0x0D8 + self->unk_0x0E0,
+                                            self->unk_0x0E4 + (lbl_8050DB0C.unk_0x3C + (self->unk_0x09C + offsetY)));
+        fn_8013B490(lbl_8053AB10);
+        fn_8009D340(self->mScreen, lbl_805431DC, lbl_805431DC, lbl_8053AB10->unk_0x10);
+    }
+}
 #pragma cplusplus reset

@@ -36,6 +36,14 @@ struct JASSoundParams {
         mDolby = lbl_8053AFC4;
     }
 
+    void set(const JASSoundParams& other) {
+        mVolume = other.mVolume;
+        mFxMix = other.mFxMix;
+        mPitch = other.mPitch;
+        mPan = other.mPan;
+        mDolby = other.mDolby;
+    }
+
     /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 mFxMix;
     /* 0x08 */ f32 mPitch;

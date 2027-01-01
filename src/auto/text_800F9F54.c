@@ -121,3 +121,26 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_800F9F54(UnkActor_800F9F54* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 sin = lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
+    f32 wobbleX = 0.4f * sin;
+    f32 wobbleY = -0.4f * sin;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, self->mScale + wobbleX, self->mScale, self->mScale + wobbleY);
+    params.mMtx = &mtx;
+    params.mPaletteMap.unk_0x14.rgba.r = 255.0f * self->mBrightness;
+    params.mPaletteMap.unk_0x14.rgba.g = 255.0f * self->mBrightness;
+    params.mPaletteMap.unk_0x14.rgba.b = 255.0f * self->mBrightness;
+    params.mPaletteMap.unk_0x10.rgba.a = 255.0f * self->mAlpha;
+    if (self->mFlags & 2) {
+        params.unk_0x30 = 13;
+    } else if (self->mFlags & 4) {
+        params.unk_0x30 = 17;
+    }
+    fn_801EFD34(self, fn_804032E8('WART', lbl_8049C5D0[self->mTextureIndex]), &params, 5, 0.0f, -22.0f * (self->mScale + wobbleY), 0.0f);
+}

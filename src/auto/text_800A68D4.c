@@ -250,7 +250,7 @@ typedef struct J2DMaterial {
     /* 0x08 */ u32 mMaterialMode;
     /* 0x0C */ u16 mIndex;
     /* 0x0E */ u8 mVisible;
-    /* 0x0F */ u8 unk_0x0F;
+    /* 0x0F */ u8 mMaterialAlphaCalc;
     /* 0x10 */ J2DGXColor mMatColor; // the start of the material's J2DColorBlock
     /* 0x14 */ u8 unk_0x14[0x22 - 0x14];
     /* 0x22 */ u8 mCullMode;

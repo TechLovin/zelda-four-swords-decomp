@@ -798,6 +798,7 @@ struct JUTColor : public J2DGXColor {
     JUTColor() { set(0xFFFFFFFF); }
     JUTColor(u32 color) { set(color); }
     JUTColor(J2DGXColor color) { *(J2DGXColor*)this = color; }
+    JUTColor(u8 cR, u8 cG, u8 cB, u8 cA) { set((u32)((cR << 24) | (cG << 16) | (cB << 8) | cA)); }
 
     JUTColor& operator=(const JUTColor& other) {
         r = other.r;

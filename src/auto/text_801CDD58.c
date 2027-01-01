@@ -81,7 +81,7 @@ public:
 
 extern "C" {
 u8 fn_801CD2F8(s32 layer);
-s32 fn_801F3D94(UnkActor* self, bool arg1);
+s32 fn_801F3D94(UnkActor* self, u8 arg1);
 }
 #pragma cplusplus reset
 

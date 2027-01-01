@@ -211,6 +211,11 @@ private:
     BOOL mLevel;
 };
 
+/* JASAramStream::getBlockSamples: 16 samples per 9 bytes (ADPCM) or 16-bit samples */
+static inline u32 JASAramStream_getBlockSamples(const JASAramStream* self) {
+    return self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2;
+}
+
 /* JASChannel::operator new */
 static inline void* JASChannel_alloc() {
     JASCriticalSection cs;
@@ -544,24 +549,28 @@ extern "C" s32 fn_80032BAC(JASAramStream* self) {
 
 #pragma use_lmw_stmw on
 extern "C" void fn_80032D54(JASAramStream* self) {
-    JASWaveInfo waveInfo;
+    u8 format;
 
     switch (self->mFormat) {
         case 0:
-            waveInfo.mFormat = 0;
+            format = 0;
             break;
         case 1:
-            waveInfo.mFormat = 3;
+            format = 3;
             break;
     }
     for (int i = 0; i < self->mChannelNum; i++) {
+        static const u32 one = 1;
+        u32 sampleCount = self->mBufCount * (self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2);
+        JASWaveInfo waveInfo;
+        waveInfo.mFormat = format;
         waveInfo.unk_0x10 = -1;
         waveInfo.unk_0x14 = 0;
-        waveInfo.unk_0x18 = self->mBufCount * (self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2);
-        waveInfo.unk_0x1C = waveInfo.unk_0x18;
+        waveInfo.unk_0x18 = sampleCount;
+        waveInfo.unk_0x1C = sampleCount;
         waveInfo.unk_0x20 = 0;
         waveInfo.unk_0x22 = 0;
-        waveInfo.unk_0x24 = &lbl_8053B218;
+        waveInfo.unk_0x24 = &one;
 
         JASChannel* channel = JASChannel_new(fn_8003241C, self);
         channel->mPriority = 0x7F7F;

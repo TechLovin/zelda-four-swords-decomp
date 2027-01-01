@@ -75,9 +75,62 @@ static inline u8 UnkRect_contains(const UnkRect* rect, f32 x, f32 y) {
     return result;
 }
 
+static inline u8 UnkRect_containsPos(const UnkRect* rect, const Vec3f* pos) {
+    u8 result = FALSE;
+
+    if (pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom) {
+        result = TRUE;
+    }
+    return result;
+}
+
 /* steps id to the next actor with that name, FALSE if there is none */
 static inline BOOL nextActorId(u32 name, s32* id) {
     s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);
     *id = nextId;
     return nextId >= 0;
+}
+
+s32 fn_8034AAA0(UnkActor_8034AAA0* self) {
+    UnkRect rect;
+    UnkRect area;
+    s32 id = -1;
+    s32 count = 0;
+    s32 missing;
+
+    UnkRect_set(&area, lbl_80542528, lbl_8054252C, lbl_80542530, lbl_80542534);
+    rect = area;
+    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    self->unk_0x274[0] = 0;
+    self->unk_0x274[1] = 0;
+    self->unk_0x274[2] = 0;
+    self->unk_0x274[3] = 0;
+
+    while (TRUE) {
+        UnkActor_8034AAA0* actor;
+
+        if (!nextActorId('NIWA', &id)) {
+            break;
+        }
+        actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL && self->mLayer == actor->mLayer && actor->mPos.z < lbl_8054252C &&
+            UnkRect_contains(&rect, actor->mPos.x, actor->mPos.y) == TRUE && !actor->unk_0x0C4) {
+            count++;
+            actor->unk_0x2A8 = 1;
+            self->unk_0x274[actor->unk_0x25C]++;
+        }
+    }
+
+    missing = lbl_80472158[self->unk_0x25C];
+    if (missing >= self->unk_0x24C - count && !self->unk_0x28C[self->unk_0x25C]) {
+        fn_8043D67C(lbl_8053AED0, 0x42A, 0, missing);
+        self->unk_0x28C[self->unk_0x25C] = 1;
+        if (self->unk_0x25C == 2) {
+            fn_80458508(lbl_8053AF80, 1);
+        }
+        if (self->unk_0x25C < 2) {
+            self->unk_0x25C++;
+        }
+    }
+    return count;
 }

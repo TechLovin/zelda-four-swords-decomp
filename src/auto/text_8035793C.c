@@ -69,7 +69,7 @@ static inline f32 Vec3f_lengthSq(const Vec3f* v) {
 }
 
 static inline bool Vec3f_isZero(const Vec3f* v) {
-    return Vec3f_lengthSq(v) <= lbl_80542820 * lbl_80539D44[0];
+    return Vec3f_lengthSq(v) <= 32.0f * lbl_80539D44[0];
 }
 
 static inline bool isStill(const UnkActorMRTA* actor) {

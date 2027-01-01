@@ -126,6 +126,12 @@ static inline u32 makeEntryParams(u32 arg0, u32 arg1, u32 type, u32 layer) {
     return (arg0 << 30) | (arg1 << 29) | ((type & 0x1F) << 24) | (layer & 0xFF);
 }
 
+static inline u32 getBaseParams(const UnkKeyActor* self) {
+    u32 params = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29);
+
+    return params | ((self->unk_0x280 & 0x1F) << 24) | (self->mLayer & 0xFF);
+}
+
 static inline u16 getRoom(void) {
     s32 row = fn_802D6A9C()->unk_0x18;
     s32 column = fn_802D6A9C()->unk_0x14;
@@ -144,7 +150,6 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
 
 void fn_802C52DC(UnkKeyActor* self) {
     u32 flag;
-    u32 params;
     s32 row;
     s32 column;
 
@@ -212,12 +217,14 @@ void fn_802C52DC(UnkKeyActor* self) {
         case 6: {
             Vec2f key;
             Vec2f pos;
-            u32 baseParams;
             u32 id;
+            u32 params;
+            u32 baseParams;
 
             self->unk_0x240 = 4;
             self->unk_0x2B1 = 1;
-            baseParams = makeParams(self->unk_0x23C & 3, self->unk_0x2B5, self->unk_0x280, 0, self->mLayer);
+            baseParams = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29) | ((self->unk_0x280 & 0x1F) << 24) |
+                         (self->mLayer & 0xFF);
             if (!fn_802DCD0C(fn_802D6A9C())) {
                 row = fn_802D6A9C()->unk_0x18;
                 column = fn_802D6A9C()->unk_0x14;

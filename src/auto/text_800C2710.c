@@ -5157,8 +5157,8 @@ static inline f32 acosDegree(f32 value) {
     if (value >= 1.0f) {
         value = 0.0f;
     } else if (value > -1.0f) {
-        f32 radian = acosRadian(value);
-        value = radian * 57.29578f;
+        value = acosRadian(value);
+        value *= 57.29578f;
     } else {
         value = 180.0f;
     }

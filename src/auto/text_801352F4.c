@@ -129,6 +129,58 @@ static inline BOOL isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
 }
 
+extern UnkClass_8037B0B8* lbl_8053AD70;
+
+void fn_8008DF30(s32 port, u8 stopHard);   /* JUTGamePad::CRumble::stopMotor */
+void fn_8008E2B8(CRumble* self, s16 port); /* JUTGamePad::CRumble::stopPatternedRumble */
+JUTGamePad* fn_8008E328(s32 port);         /* JUTGamePad::getGamePad */
+UnkScene* fn_802D6A9C(void);
+u8 fn_802DCD0C(void* scene);
+u8 fn_802DEBF8(void);
+u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
+u8 fn_8037ACC4(void* self);
+u8 fn_8037AD34(void* self);
+void fn_8037ADA4(void* self);
+u8 fn_8037ADD8(void* self);
+void fn_80458880(void* self, u32 arg1, s8 arg2);
+void fn_804593D4(void* self);
+
+/* fn_801365E8 */
+static inline void changeStage(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2, s32 arg3) {
+    self->unk_0x50 = 7;
+    self->unk_0x58 = 1;
+    fn_802AC8AC(lbl_8053ACA0, arg3);
+    lbl_80529DEC.unk_0x118 = arg1;
+    lbl_80529DEC.unk_0x11C = arg2;
+    self->unk_0x84 = 1;
+}
+
+/* fn_80136798 */
+static inline void changeState(UnkStruct_8053AAF8* self, s32 arg1, s32 arg2) {
+    self->unk_0x50 = arg1;
+    self->unk_0x58 = 1;
+    fn_802AC8AC(lbl_8053ACA0, arg2);
+    self->unk_0x84 = 0;
+}
+
+/* fn_80134D20 (text_80134D20.c) */
+static inline void startPause(UnkStruct_8053AAF8* self, u8 arg1) {
+    JUTGamePad* pad;
+
+    self->unk_0x4C = 9;
+    fn_8037ADA4(lbl_8053AD70);
+    lbl_8053AD70->unk_0xC = 1;
+    fn_80458880(self->unk_0xA0, 1, -1);
+    if (arg1) {
+        fn_804593D4(self->unk_0xA0);
+    }
+    pad = fn_8008E328(0);
+    self->unk_0x10C = 0;
+    self->unk_0x108 = 0;
+    fn_8008DF30(pad->mPortNum, FALSE);
+    fn_8008E2B8(&pad->mRumble, pad->mPortNum);
+}
+
 void fn_80021840(void);
 BOOL fn_80136320(UnkStruct_8053AAF8* self) {
     if (lbl_8053AAF8 != NULL &&

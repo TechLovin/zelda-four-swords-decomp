@@ -222,3 +222,71 @@ static inline BOOL isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) ? TRUE : FALSE;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8042165C(UnkScreen_80421A34* self) {
+    for (s32 i = 0; i < 4; i++) {
+        self->mUsedSlots[i] = 0;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (isPlayerBitSet(i) && !fn_8022C8EC(i)) {
+            for (s32 j = 0; j < 4; j++) {
+                if (j != i) {
+                    self->mUsedSlots[j] |= (u16)(1 << i);
+                }
+            }
+            if (fn_8023DE58(i) < 8) {
+                Vec3f screenPos;
+
+                fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(i), 0, 0, &screenPos);
+                for (s32 slot = 0; slot < 10; slot++) {
+                    if (!fn_8043DF24(lbl_8053AED0, lbl_8048F188[slot], lbl_8048F1B0[slot], screenPos.x, screenPos.y,
+                                     0.0f)) {
+                        for (s32 j = 0; j < 4; j++) {
+                            self->mUsedSlots[j] |= (u16)(1 << slot);
+                        }
+                    }
+                }
+            }
+        }
+        if (self->mSlot[i] != 0xFF) {
+            for (s32 j = 0; j < 4; j++) {
+                if (j != i) {
+                    self->mUsedSlots[j] |= (u16)(1 << self->mSlot[i]);
+                }
+            }
+        }
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && !fn_8022C8EC(i) && fn_8023DE58(i) < 8) {
+            for (s32 j = 0; j < 10; j++) {
+                if (!(self->mUsedSlots[i] & (u16)(1 << lbl_8048F1D8[i][j]))) {
+                    if (self->mLastSlot[i] != lbl_8048F1D8[i][j] && self->mSlot[i] == 0xFF) {
+                        self->mSlot[i] = lbl_8048F1D8[i][j];
+                        self->mSlotTimer[i] = 0;
+                        for (s32 k = 0; k < 4; k++) {
+                            self->mUsedSlots[k] |= (u16)(1 << self->mSlot[i]);
+                        }
+                    }
+                    break;
+                }
+            }
+
+            if (self->mSlot[i] != 0xFF) {
+                self->mSlotTimer[i]++;
+                if (self->mSlotTimer[i] >= 60) {
+                    self->mLastSlot[i] = self->mSlot[i];
+                    self->mSlot[i] = 0xFF;
+                }
+            } else if (self->mSlotTimer[i] != 0) {
+                self->mSlotTimer[i]++;
+                if (self->mSlotTimer[i] >= 120) {
+                    self->mSlotTimer[i] = 0;
+                }
+            }
+        }
+    }
+}
+#pragma cplusplus reset

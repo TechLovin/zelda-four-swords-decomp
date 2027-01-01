@@ -82,7 +82,7 @@ static inline bool isStill(const UnkActorMRTA* actor) {
 static inline f32 sqrtFast(f32 x) {
     f32 guess;
 
-    if (x <= lbl_80542828) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);

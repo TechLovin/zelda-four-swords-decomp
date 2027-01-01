@@ -134,11 +134,8 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
 
 u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos) {
     UnkRect rect;
-    UnkRect actorRect;
     UnkRect areaRect;
     UnkActor* actor;
-    s32 actorLayer;
-    s32 playerLayer;
 
     if (!fn_802413F0(player)) {
         return FALSE;
@@ -154,7 +151,7 @@ u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos)
     }
 
     UnkRect_copy(&areaRect, area);
-    UnkRect_toScreen(&areaRect, UnkScene_getRect(fn_802D6A9C(), layer));
+    UnkRect_toLayerScreen(&areaRect, layer);
 
     if (layer != player->mLayer && (player->mLayer != 8 || layer >= 8)) {
         return FALSE;
@@ -163,9 +160,8 @@ u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos)
     if (player->unk_0x459) {
         if (fn_8025F590(player)) {
             UnkRect_set(&rect, -8.0f, -8.0f, 8.0f, 8.0f);
-            playerLayer = player->mLayer;
-            UnkRect_toScreen(&rect, UnkScene_getRect(fn_802D6A9C(), playerLayer));
-            UnkRect_move(&rect, player->unk_0x2F4.x, player->unk_0x2F4.y);
+            UnkRect_toLayerScreen(&rect, player->mLayer);
+            UnkRect_moveBy(&rect, &player->unk_0x2F4);
 
             if (UnkRect_intersects(&rect, &areaRect)) {
                 pos->x = lbl_8054029C * (rect.x1 - rect.x2) + rect.x2;
@@ -175,15 +171,13 @@ u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos)
         } else {
             actor = fn_801F666C(fn_801F856C(), player->unk_0xD68);
             if (actor != NULL) {
-                UnkRect_copy(&actorRect, &actor->unk_0x60);
-                actorLayer = player->mLayer;
-                UnkRect_toScreen(&actorRect, UnkScene_getRect(fn_802D6A9C(), actorLayer));
-                UnkRect_move(&actorRect, player->unk_0x2F4.x, player->unk_0x2F4.y);
+                UnkRect_copy(&rect, &actor->unk_0x60);
+                UnkRect_toLayerScreen(&rect, player->mLayer);
+                UnkRect_moveBy(&rect, &player->unk_0x2F4);
 
-                if (UnkRect_intersects(&actorRect, &areaRect)) {
-                    pos->x = lbl_8054029C * (actorRect.x1 - actorRect.x2) + actorRect.x2;
-                    pos->y = lbl_8054029C * (actorRect.y1 - actorRect.y2) + actorRect.y2;
-                    actor->vtable->unkVirtual_0x48(actor);
+                if (UnkRect_intersects(&rect, &areaRect)) {
+                    pos->x = lbl_8054029C * (rect.x1 - rect.x2) + rect.x2;
+                    pos->y = lbl_8054029C * (rect.y1 - rect.y2) + rect.y2;
                     return TRUE;
                 }
             }

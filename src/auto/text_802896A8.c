@@ -126,10 +126,14 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX
     f32 cosXcosZ;
     f32 sinXsinY;
     f32 cosXsinZ;
+    f32 sinXsinZ;
+    f32 sinXcosZ;
 
+    sinXsinZ = sinX * sinZ;
     cosXcosZ = cosX * cosZ;
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
+    sinXcosZ = sinX * cosZ;
 
     mtx[0][0] = scaleX * (cosY * cosZ);
     mtx[1][0] = scaleX * (cosY * sinZ);
@@ -175,5 +179,47 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802896A8(UnkStruct_80289F6C* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = -1;
+    switch (self->getDirection()) {
+    case 0:
+        fn_80046CFC(mtx, self->unk_0x240->width * self->unk_0x230.x / 2.0f, 0.0f,
+                    -self->unk_0x240->height * self->unk_0x230.y / 2.0f);
+        break;
+    case 1:
+        fn_80046CFC(mtx, -self->unk_0x240->width * self->unk_0x230.x / 2.0f, 0.0f,
+                    -self->unk_0x240->height * self->unk_0x230.y / 2.0f);
+        break;
+    case 2:
+        fn_80046CFC(mtx, self->unk_0x240->width * self->unk_0x230.x / 2.0f, 0.0f,
+                    -self->unk_0x240->height * self->unk_0x230.y / 2.0f);
+        break;
+    case 3:
+        fn_80046CFC(mtx, self->unk_0x240->width * self->unk_0x230.x / 2.0f, 0.0f,
+                    self->unk_0x240->height * self->unk_0x230.y / 2.0f);
+        break;
+    default:
+        Mtx_clearTranslation(mtx);
+        break;
+    }
+    f32 scaleX = self->unk_0x230.x;
+    f32 scaleZ = self->unk_0x230.y;
+    Mtx_setRotationScale(mtx, 0, 0, 0, scaleX, 1.0f, scaleZ);
+    params.mMtx = &mtx;
+    params.unk_0x21 = 1;
+    params.unk_0x1D = -2;
+    const char* name = lbl_8053A198;
+    if (self->mLayer < 8) {
+        void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+    }
 }
 #pragma cplusplus reset

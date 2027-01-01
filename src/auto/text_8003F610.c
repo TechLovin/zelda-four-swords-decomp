@@ -964,6 +964,9 @@ extern void fn_800531DC(DVDDiskID* id);  // __CARDSetDiskID
 #define CARD_RESULT_WRONGDEVICE -2
 #define CARD_RESULT_NOPERM -10
 #define CARD_RESULT_LIMIT -11
+#define CARD_RESULT_EXIST -7
+#define CARD_RESULT_NOENT -8
+#define CARD_RESULT_NAMETOOLONG -12
 #define CARD_RESULT_CANCELED -14
 #define CARD_RESULT_FATAL_ERROR -128
 
@@ -6269,9 +6272,7 @@ u32 fn_8004D388(void) {
 }
 
 void fn_8004D3C4(u32 hct, u32 vct, s16* x, s16* y) {
-    u32 halfLine = (hct - 1) / lbl_8053A5B0->hlw;
-
-    halfLine += (vct - 1) << 1;
+    u32 halfLine = (vct - 1) * 2 + (hct - 1) / lbl_8053A5B0->hlw;
 
     if (lbl_804B5AF8.nonInter == 0) { // VI_INTERLACE
         if (halfLine < lbl_8053A5B0->nhlines) {

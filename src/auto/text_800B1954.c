@@ -1260,6 +1260,12 @@ typedef struct J2DTexGenBlock {
     /* 0x04 */ J2DTexCoord mTexCoord[8];
     /* 0x24 */ J2DTexMtx* mTexMtx[8];
     /* 0x44 */ void* vtable;
+
+    void setTexCoord(u32 index, J2DTexCoordInfo info) {
+        mTexCoord[index].unk_0x0[0] = info.mTexGenType;
+        mTexCoord[index].unk_0x0[1] = info.mTexGenSrc;
+        mTexCoord[index].unk_0x0[2] = info.mTexGenMtx;
+    }
 } J2DTexGenBlock; // size 0x48
 
 extern "C" void* lbl_8049A048[]; /* J2DTexGenBlock's vtable */
@@ -2199,6 +2205,47 @@ extern "C" bool fn_800B2464(J2DPictureEx* self, JUTTexture* texture, u8 index, f
     fn_800B2508(self, index, blend);
     self->mMaterial->mTevBlock->insertTexture(index, texture);
     return true;
+}
+
+extern "C" void fn_800B2508(J2DPictureEx* self, u8 index, f32 blend) {
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    self->mMaterial->mTevBlock->getMaxStage();
+    u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    bool hasBlackWhite;
+    if (texGenNum <= 1) {
+        hasBlackWhite = stageNum != 1;
+    } else {
+        hasBlackWhite = stageNum != texGenNum + 1;
+    }
+    fn_800B4680(self, index, blend, true, true);
+    fn_800B4680(self, index, blend, false, true);
+
+    self->mMaterial->mTexGenNum = (u8)(texGenNum + 1);
+    for (int i = (u8)(texGenNum + 1) - 1; i >= index; i--) {
+        J2DTexCoordInfo info;
+        info.mTexGenType = 1; /* GX_TG_MTX2x4 */
+        info.mTexGenSrc = 4;  /* GX_TG_TEX0 */
+        info.mTexGenMtx = 30 + i * 3;
+        ((J2DTexGenBlock*)&self->mMaterial->mTexGenNum)->mTexCoord[(u8)i].setTexCoordInfo(info);
+    }
+    for (int i = (u8)(texGenNum + 1) - 1; i > index; i--) {
+        J2DTexGenBlock* texGenBlock = (J2DTexGenBlock*)&self->mMaterial->mTexGenNum;
+        fn_800A6F6C(texGenBlock, (u8)i, *texGenBlock->mTexMtx[(u8)(i - 1)]);
+    }
+    J2DTexMtx texMtx(lbl_80463210);
+    fn_800A6F6C((J2DTexGenBlock*)&self->mMaterial->mTexGenNum, index, texMtx);
+
+    if ((u8)(texGenNum + 1) == 1) {
+        stageNum = 1;
+    } else {
+        stageNum = (u8)(texGenNum + 1) + (hasBlackWhite ? 2 : 1);
+    }
+    self->mMaterial->mTevBlock->setTevStageNum(stageNum);
+    fn_800B38C4(self, texGenNum + 1, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, texGenNum + 1, stageNum, hasBlackWhite);
+    fn_800B407C(self, texGenNum + 1);
+    fn_800B4520(self, texGenNum + 1);
+    fn_800B45D0(self, texGenNum + 1);
 }
 
 s32 fn_800B283C(void *arg0, u8 arg1) {

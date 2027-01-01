@@ -877,6 +877,57 @@ static inline void JPAList_push_back(JPAList* self, JPANode* node) {
 
 void* fn_8008440C(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new */
 void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new[] */
+
+typedef struct JPAFieldMagnet {
+    /* 0x00 */ JPAFieldBase base;
+    /* 0x10 */ TVec3f mCenter; // relative to the emitter
+} JPAFieldMagnet; // size 0x1C
+
+enum JPAFieldType {
+    FIELD_Gravity,
+    FIELD_Air,
+    FIELD_Magnet,
+    FIELD_Newton,
+    FIELD_Vortex,
+    FIELD_Random,
+    FIELD_Drag,
+    FIELD_Convection,
+    FIELD_Spin
+};
+
+/* The field classes' vtables */
+extern u8 lbl_8049C0AC[]; // JPAFieldBase
+extern u8 lbl_8049C0C0[]; // spin
+extern u8 lbl_8049C0D4[]; // drag
+extern u8 lbl_8049C0E8[]; // random
+extern u8 lbl_8049C0FC[]; // convection
+extern u8 lbl_8049C110[]; // vortex
+extern u8 lbl_8049C124[]; // newton
+extern u8 lbl_8049C138[]; // magnet
+extern u8 lbl_8049C14C[]; // air
+extern u8 lbl_8049C160[]; // gravity
+
+static inline u32 JPAFieldBlock_getType(const JPAFieldBlock* self) {
+    return self->mData->mFlags & 0xF;
+}
+
+/* new (heap, 0) of a field: the constructors only set the base class's vtable, then their own */
+static inline JPAFieldBase* JPAFieldBase_create(u32 size, struct JKRHeap* heap, void* vtable) {
+    void* field = fn_8008440C(size, heap, 0);
+
+    if (field != NULL) {
+        *(void**)field = lbl_8049C0AC;
+        *(void**)field = vtable;
+    }
+    return (JPAFieldBase*)field;
+}
+
+static inline void TVec3f_copy(TVec3f* dst, const TVec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
 JSUPtrList* fn_800EBC94(JSUPtrList* self);
 JKRDecompCommand* fn_800EBCC4(JKRDecompCommand* self, s16 shouldDelete);

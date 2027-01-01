@@ -148,4 +148,16 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+void fn_801A90D4(UnkActor_801A90D4* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    void* texture;
 
+    UnkDrawParams_init(&params);
+    Mtx_setTranslation(mtx, lbl_8053E6E0, lbl_8053E6E0, lbl_8053E6E0);
+    params.unk_0x1D = 1;
+    Mtx_setRotationScale(mtx, lbl_8053E6E0, self->mRotationY / -10430.2f, lbl_8053E6E0, 1.0f);
+    params.mMtx = &mtx;
+    texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A2F2C[32]);
+    fn_801EFD34(self, texture, &params, -1, lbl_8053E6E0, lbl_8053E6E0, lbl_8053E6E0);
+}

@@ -116,3 +116,26 @@ static inline BOOL updateVanish(UnkActor_803AEF08* self) {
     return FALSE;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_803AEF08(UnkActor_803AEF08* self) {
+    BOOL isDone = FALSE;
+
+    if (self->mLastSelected != 0xFF) {
+        if (updateVanish(self)) {
+            isDone = TRUE;
+        }
+        if (isDone) {
+            self->mLastSelected = 0xFF;
+            self->mState = 0xF;
+        }
+    } else {
+        self->unk_0x440--;
+        if (self->unk_0x440 == 0) {
+            fn_80458880(lbl_8053AF80, 0x2D, -1);
+            self->unk_0x440 = 0x96;
+            self->mState = 0xF;
+        }
+    }
+}
+#pragma cplusplus reset

@@ -119,13 +119,7 @@ static inline f32 sqrtf(f32 x) {
     return x;
 }
 
-static inline void Vec2f_rotate(Vec2f* dst, const Vec2f* src, s16 angle) {
-    f32 cos = cosShort(angle);
-    f32 sin = sinShort(angle);
 
-    dst->x = src->x * cos - src->y * sin;
-    dst->y = src->x * sin + src->y * cos;
-}
 
 void fn_801DB9CC(Actor* self) {
     Vec2f offset;

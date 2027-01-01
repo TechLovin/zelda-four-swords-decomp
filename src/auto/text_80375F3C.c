@@ -115,7 +115,7 @@ void fn_80375F3C(UnkActor* self) {
             enabled = TRUE;
         }
     } else if (self->unk_0x240 == 2) {
-        if (playerCount != 2 && playerCount != 3) {
+        if (!(playerCount == 2 || playerCount == 3)) {
             enabled = TRUE;
         }
     } else if (self->unk_0x240 == 3) {

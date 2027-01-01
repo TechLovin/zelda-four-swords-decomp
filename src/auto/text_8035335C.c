@@ -65,10 +65,10 @@ extern "C" void fn_8035335C(UnkActor* self) {
     self->unk_0x230 = 0;
     self->mStartColor = fn_8018330C().toUInt32();
     self->mColor = self->mStartColor;
-    self->mRed = (self->mStartColor >> 24) & 0xFF;
-    self->mGreen = (self->mStartColor >> 16) & 0xFF;
-    self->mBlue = (self->mStartColor >> 8) & 0xFF;
-    self->mAlpha = self->mStartColor & 0xFF;
+    self->mRed = (u8)(self->mStartColor >> 24);
+    self->mGreen = (u8)(self->mStartColor >> 16);
+    self->mBlue = (u8)(self->mStartColor >> 8);
+    self->mAlpha = (u8)self->mStartColor;
     self->mRedStep = -(lbl_80542708 * self->mRed) / lbl_8054270C;
     self->mGreenStep = -(lbl_80542708 * self->mGreen) / lbl_8054270C;
     self->mBlueStep = -(lbl_80542708 * self->mBlue) / lbl_8054270C;

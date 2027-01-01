@@ -328,6 +328,100 @@ extern "C" s32 fn_8007F4D0(JKRDvdFile* file, u32 address, u32 fileSize, u32 maxD
     return result;
 }
 
+s32 fn_8007F648(u8* src, u32 address) {
+    u32 endAddress;
+    u8* copySource;
+    s32 validBitCount = 0;
+    s32 currCodeByte = 0;
+    s32 numBytes;
+    u32 writeCount = 0;
+    u32 dmaAddress = address;
+
+    if (src[0] != 'Y' || src[1] != 'a' || src[2] != 'z' || src[3] != '0') {
+        return -1;
+    }
+
+    endAddress = address + (*(u32*)(src + 4) - lbl_8053A830);
+    if (endAddress > address + lbl_8053A838) {
+        endAddress = address + lbl_8053A838;
+    }
+    src += 0x10;
+
+    do {
+        if (validBitCount == 0) {
+            if (src > lbl_8053A828 && lbl_8053A824 != 0) {
+                src = fn_8007F97C(src);
+            }
+            currCodeByte = *src;
+            validBitCount = 8;
+            src++;
+        }
+        if (currCodeByte & 0x80) {
+            if (lbl_8053A834 >= lbl_8053A830) {
+                *(lbl_8053A81C++) = *src;
+                address++;
+                writeCount++;
+                if (lbl_8053A81C == lbl_8053A818) {
+                    dmaAddress += fn_8007FA68(dmaAddress);
+                }
+                if (address == endAddress) {
+                    break;
+                }
+            }
+            *(lbl_8053A810++) = *src;
+            if (lbl_8053A810 == lbl_8053A80C) {
+                lbl_8053A810 = lbl_8053A808;
+            }
+            src++;
+            lbl_8053A834++;
+        } else {
+            u32 code = src[0];
+            u32 dist = src[1] | ((code & 0x0F) << 8);
+            numBytes = (s32)code >> 4;
+            src += 2;
+            copySource = lbl_8053A810 - dist - 1;
+            if (copySource < lbl_8053A808) {
+                copySource += lbl_8053A80C - lbl_8053A808;
+            }
+            if (numBytes == 0) {
+                numBytes = *src + 0x12;
+                src++;
+            } else {
+                numBytes += 2;
+            }
+            do {
+                if (lbl_8053A834 >= lbl_8053A830) {
+                    *(lbl_8053A81C++) = *copySource;
+                    address++;
+                    writeCount++;
+                    if (lbl_8053A81C == lbl_8053A818) {
+                        dmaAddress += fn_8007FA68(dmaAddress);
+                    }
+                    if (address == endAddress) {
+                        break;
+                    }
+                }
+                *(lbl_8053A810++) = *copySource;
+                if (lbl_8053A810 == lbl_8053A80C) {
+                    lbl_8053A810 = lbl_8053A808;
+                }
+                copySource++;
+                if (copySource == lbl_8053A80C) {
+                    copySource = lbl_8053A808;
+                }
+                lbl_8053A834++;
+                numBytes--;
+            } while (numBytes != 0);
+        }
+        currCodeByte <<= 1;
+        validBitCount--;
+    } while (address < endAddress);
+
+    fn_8007FA68(dmaAddress);
+    *lbl_8053A840 = writeCount;
+    return 0;
+}
+
 #pragma cplusplus reset
 
 u8* fn_8007F8C8(void) {

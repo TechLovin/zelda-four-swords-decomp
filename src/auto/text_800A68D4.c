@@ -2149,14 +2149,13 @@ inline u8 J2DTevStage_getCOp(const J2DTevStage& stage) {
     if (stage.getCBias() != 3) {
         return stage.getCOpMode();
     }
-    return stage.getCOpMode() + 8 + stage.getCScale() * 2;
+    return stage.getCOpMode() + 8 + ((stage.mData[1] & 0x30) >> 3);
 }
 inline u8 J2DTevStage_getAOp(const J2DTevStage& stage) {
-    u8 op = (stage.mData[5] & 0x04) >> 2;
-    if (stage.getABias() == 3) {
-        op = op + 8 + ((stage.mData[5] & 0x30) >> 3);
+    if (stage.getABias() != 3) {
+        return stage.getAOpMode();
     }
-    return op;
+    return stage.getAOpMode() + 8 + ((stage.mData[5] & 0x30) >> 3);
 }
 extern "C" void fn_800A7E20(J2DTevBlock1* self) {
     ((J2DTevBlock*)self)->loadTexture(0, 0);

@@ -71,8 +71,8 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
 }
 
 static inline void UnkRect_getCenter(const UnkRect* self, Vec2f* center) {
-    Vec2f_set(center, lbl_8053F74C * (self->left - self->right) + self->right,
-              lbl_8053F74C * (self->top - self->bottom) + self->bottom);
+    center->x = 0.5f * (self->left - self->right) + self->right;
+    center->y = 0.5f * (self->top - self->bottom) + self->bottom;
 }
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {

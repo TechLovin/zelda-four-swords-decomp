@@ -2705,15 +2705,15 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
 
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
-        const ResTIMG* otherImg;
+        int i;
         s32 otherTlut;
         JUTTexture* other;
         u8 usedTluts = 0;
-        for (int i = 0; i < 3; i++) {
+        for (i = 0; i < 3; i++) {
             other = self->mTexture[i];
-            if (other != NULL && (otherImg = other->mTexInfo) != NULL && otherImg->indexTexture != 0) {
-                s32 base = 0;
+            if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
                 otherTlut = other->mTlutName;
+                s32 base = 0;
                 if (otherTlut >= 0x10) {
                     base = 0x10;
                 }
@@ -2723,9 +2723,9 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
                 }
             }
         }
-        for (u8 i = 0; i < 4; i++) {
-            if ((usedTluts & (1 << i)) == 0) {
-                tlutName = i;
+        for (u8 j = 0; j < 4; j++) {
+            if ((usedTluts & (1 << j)) == 0) {
+                tlutName = j;
                 break;
             }
         }
@@ -3364,10 +3364,10 @@ extern "C" void fn_800AC064(J2DTevBlock8* self) {
                     self->mTevStage[i].getColorD());
         fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
                     self->mTevStage[i].getAlphaD());
-        fn_8005EAF4(i, J2DTevStage_getCOp(&self->mTevStage[i]), self->mTevStage[i].getCBias(),
-                    self->mTevStage[i].getCScale(), self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
-        fn_8005EB5C(i, J2DTevStage_getAOp(&self->mTevStage[i]), self->mTevStage[i].getABias(),
-                    self->mTevStage[i].getAScale(), self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
+        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+                    self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
         fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
         fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);
     }

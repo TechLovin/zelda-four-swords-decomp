@@ -1255,16 +1255,45 @@ typedef struct J2DScreen {
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */
 
+#define J3DANMKEYTABLEBASE_DEFINED
+typedef struct J3DAnmKeyTableBase {
+    /* 0x0 */ u16 mMaxFrame;
+    /* 0x2 */ u16 mOffset;
+    /* 0x4 */ u16 mType;
+} J3DAnmKeyTableBase; // size 0x6
+
+/* One axis' key tables */
+typedef struct J3DAnmTransformKeyTable {
+    /* 0x0 */ J3DAnmKeyTableBase mScaleInfo;
+    /* 0x6 */ J3DAnmKeyTableBase mRotationInfo;
+    /* 0xC */ J3DAnmKeyTableBase mTranslateInfo;
+} J3DAnmTransformKeyTable; // size 0x12
+
+typedef struct J3DTextureSRTInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ s16 mRotation;
+    /* 0x0C */ f32 mTranslationX;
+    /* 0x10 */ f32 mTranslationY;
+} J3DTextureSRTInfo; // size 0x14
+
 #pragma cplusplus on
+extern "C" f32 fn_800BA194(const J3DAnmKeyTableBase* table, const s16* data, f32 frame);
+extern "C" f32 fn_800BA3C8(const J3DAnmKeyTableBase* table, const f32* data, f32 frame);
+
 typedef struct J2DAnmTextureSRTKey {
     u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
     u16 getUpdateMaterialID(u16 index) const { return mUpdateMaterialID[index]; }
     u8 getUpdateTexMtxID(u16 index) const { return mUpdateTexMtxID[index]; }
 
     /* 0x00 */ J2DAnmBase base;
-    /* 0x10 */ u8 unk_0x10[0x4];
+    /* 0x10 */ s32 mDecShift;
     /* 0x14 */ u16 mTrackNum; // three tracks per material
-    /* 0x16 */ u8 unk_0x16[0x1A];
+    /* 0x18 */ J3DAnmTransformKeyTable* mAnmTable;
+    /* 0x1C */ u8 unk_0x1C[0x8];
+    /* 0x24 */ f32* mScaleData;
+    /* 0x28 */ s16* mRotationData;
+    /* 0x2C */ f32* mTranslateData;
     /* 0x30 */ u8* mUpdateTexMtxID;
     /* 0x34 */ u16* mUpdateMaterialID;
     /* 0x38 */ JUTNameTab mUpdateMaterialName;

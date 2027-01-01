@@ -83,8 +83,8 @@ static inline u8 UnkRect_containsPos(const UnkRect* rect, const Vec3f* pos) {
 
 static inline void getArea(const UnkActor_8034ACF4* self, UnkRect* rect) {
     UnkRect area;
-    f32 x;
     f32 y;
+    f32 x;
 
     UnkRect_set(&area, lbl_80542538, lbl_8054253C, lbl_80542540, lbl_80542544);
     *rect = area;
@@ -98,4 +98,53 @@ static inline void pushPlayer(s32 player, const Vec3f* velocity) {
 
     Vec3f_copy(&push, velocity);
     fn_802314D8(player, &push);
+}
+
+void fn_8034ACF4(UnkActor_8034ACF4* self) {
+    UnkRect rect;
+    s32 i;
+
+    getArea(self, &rect);
+    for (i = 0; i < 4; i++) {
+        Vec3f newPos;
+        Vec3f pos;
+        Vec3f velocity;
+
+        if (fn_8023EA28(i) == 1) {
+            self->unk_0x288[i] = 1;
+            Vec3f_copy(&self->mPlayerPos[i], fn_8023E724(i));
+        } else if (self->unk_0x288[i] == 1) {
+            Vec3f_copy(&newPos, fn_8023E724(i));
+            if (newPos.x > self->mPlayerPos[i].x) {
+                self->unk_0x260[i] = 0;
+            } else if (newPos.x < self->mPlayerPos[i].x) {
+                self->unk_0x260[i] = 1;
+            } else if (newPos.y > self->mPlayerPos[i].y) {
+                self->unk_0x260[i] = 2;
+            } else {
+                self->unk_0x260[i] = 3;
+            }
+            self->unk_0x288[i] = 0;
+        }
+
+        Vec3f_copy(&pos, fn_8023E724(i));
+        if (pos.z <= lbl_80542518 && UnkRect_containsPos(&rect, &pos) == TRUE) {
+            fn_8043D67C(lbl_8053AED0, 0x410, 0, 0);
+            switch (self->unk_0x260[i]) {
+                case 0:
+                    Vec3f_set(&velocity, lbl_80542548, lbl_8054254C, lbl_80542550);
+                    break;
+                case 1:
+                    Vec3f_set(&velocity, lbl_80542554, lbl_8054254C, lbl_80542550);
+                    break;
+                case 2:
+                    Vec3f_set(&velocity, lbl_8054254C, lbl_80542548, lbl_80542550);
+                    break;
+                case 3:
+                    Vec3f_set(&velocity, lbl_8054254C, lbl_80542554, lbl_80542550);
+                    break;
+            }
+            pushPlayer(i, &velocity);
+        }
+    }
 }

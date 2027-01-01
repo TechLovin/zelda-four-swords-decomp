@@ -335,6 +335,13 @@ typedef enum GXCullMode {
     GX_CULL_ALL
 } GXCullMode;
 
+typedef enum GXTevRegID {
+    GX_TEVPREV,
+    GX_TEVREG0,
+    GX_TEVREG1,
+    GX_TEVREG2
+} GXTevRegID;
+
 typedef struct J2DTextBoxEx {
     /* 0x08 */ virtual void unk_0x08();
     /* 0x0C */ virtual void unk_0x0C();

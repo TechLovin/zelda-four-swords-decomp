@@ -42,3 +42,47 @@ static inline BOOL isEntryBitSet(s32 entry, s32 index, s32 bit) {
 static inline BOOL isIndexBitSet(s32 index, s32 bit) {
     return isEntryBitSet(lbl_8050EC80.mIndex, index, bit);
 }
+
+BOOL fn_80404074(UnkStruct_80404074* self, s32 index, s32 bit, s32* arg3) {
+    s32 last;
+    s32 count;
+    s32 i;
+
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (isIndexBitSet(index, i)) {
+            count++;
+        }
+    }
+
+    if (index == 7) {
+        if (count <= 1) {
+            count--;
+        }
+        last = 1;
+        if (self->unk_0x388 != -1 && (self->unk_0x350 == 6 || self->unk_0x664 == 1)) {
+            if (self->unk_0x388 == 0) {
+                *arg3 = 2;
+            } else if (self->unk_0x388 == 1) {
+                *arg3 = 3;
+            }
+        }
+    } else {
+        if (count <= 2) {
+            count--;
+        }
+        last = 2;
+        if (self->unk_0x388 != -1 && (self->unk_0x350 == 6 || self->unk_0x664 == 1)) {
+            if (self->unk_0x388 == 0) {
+                *arg3 = 1;
+            } else if (self->unk_0x388 == 1) {
+                *arg3 = 3;
+            }
+        }
+    }
+
+    if (bit != last && (bit > count || bit == *arg3)) {
+        return TRUE;
+    }
+    return FALSE;
+}

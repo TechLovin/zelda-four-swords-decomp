@@ -95,8 +95,8 @@ void* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
 UnkScene* fn_802D6A9C(void);
 
-static inline void setFlags(u32* flags, u32 mask) {
-    *flags |= mask;
+static inline u32 getFlags(const UnkActor_801E1E08* self) {
+    return self->mFlags;
 }
 
 static inline UnkEntry_8050EC80* getCurrentEntry(void) {
@@ -151,7 +151,7 @@ void fn_801E1E08(UnkActor_801E1E08* self) {
 
     if (self->mActorId >= 0) {
         if (!(self->mFlags & 0x80000)) {
-            *(s32*)&self->mFlags |= 0x40000;
+            setFlags(&self->mFlags, 0x40000);
         }
         releaseActor(self);
     }

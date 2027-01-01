@@ -1,3 +1,78 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox; // size 0x10
+
+typedef struct UnkScene {
+    /* 0x00 */ u8 unk_0x00[0xCC];
+    /* 0xCC */ UnkBox unk_0xCC; // layers 0-7
+    /* 0xDC */ UnkBox unk_0xDC; // layers 8 and up
+} UnkScene;
+
+typedef struct UnkEntry {
+    /* 0x00 */ s32 mId;
+    /* 0x04 */ u8 unk_0x4[0x20];
+} UnkEntry; // size 0x24
+
+/* same list as in text_80215E48.c; here an entry is a player, its id the place (negative: not there yet) */
+typedef struct UnkEntryList {
+    /* 0x0 */ s32 mCount;
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ UnkEntry mEntries[1]; // mCount entries
+} UnkEntryList;
+
+/* same actor as in text_801ECFBC.c */
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x000[0x4];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x230 - 0x8];
+    /* 0x230 */ s32 unk_0x230; // flags
+    /* 0x234 */ u8 unk_0x234[0x2A8 - 0x234];
+    /* 0x2A8 */ s32 mPlayerCount;
+    /* 0x2AC */ u8 unk_0x2AC[0x2B8 - 0x2AC];
+    /* 0x2B8 */ UnkEntryList mResults;
+} UnkActor;
+
+extern f32 lbl_80539D40[]; /* __float_max */
+
+UnkScene* fn_802D6A9C(void);
+s32 fn_8023DE58(s32 player);    /* the player's layer */
+Vec3f* fn_8023E578(s32 player); /* the player's previous position */
+Vec3f* fn_8023E724(s32 player); /* the player's position */
+void fn_801ECB08(UnkActor* self, u32 state);
+void fn_801F0D20(UnkActor* self, u32 soundId);
+u8 fn_80215C6C(UnkEntryList* self, s32 index);
+void fn_80215D8C(UnkEntryList* self, s32 index);
+s32 fn_80215E48(UnkEntryList* self, s32 index);
+s32 fn_80215E98(UnkEntryList* self); /* number of entries with an id */
+void fn_80215FB8(UnkEntryList* self, s32 index, s32 id, f32 time);
+u8 fn_8021606C(UnkEntryList* self);
+
+static inline const UnkBox* getLayerBox(s32 layer) {
+    UnkScene* scene = fn_802D6A9C();
+
+    return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+}
+
+static inline u8 UnkEntryList_hasId(UnkEntryList* self, s32 index) {
+    return fn_80215E48(self, index) >= 0;
+}
+
+static inline u8 UnkEntryList_isComplete(UnkEntryList* self) {
+    return self->mCount == fn_80215E98(self);
+}

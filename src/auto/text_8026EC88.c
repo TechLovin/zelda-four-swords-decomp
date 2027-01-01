@@ -98,13 +98,6 @@ static inline u8 canPlaceBlock(UnkStruct_8026EC88* self) {
     return FALSE;
 }
 
-static inline s32 createBlock(UnkPlayer* player, const Vec3f* pos, s32 index) {
-    s32 direction = player->mDirection;
-    void* manager = fn_801F856C();
-
-    return fn_801F9484(manager, 'BLCK', player->mLayer, pos, ((direction & 3) << 2) | (((index + 1) & 7) << 4), -1, -1);
-}
-
 static inline void* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
@@ -115,8 +108,8 @@ void fn_8026EC88(UnkStruct_8026EC88* self, s32 index) {
         self->unk_0x38[self->mDirection] = 1;
     } else if (canPlaceBlock(self)) {
         Vec3f pos;
-        s32 id;
         s32 direction;
+        s32 id;
         UnkPlayer* player;
         void* manager;
 

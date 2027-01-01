@@ -64,6 +64,7 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             f32 sin;
             f32 offsetX;
             f32 offsetY;
+            const f32 width = lbl_8053EFF4;
             f32 lengthSq = lengthSquared(delta.x, delta.y);
 
             if (!(lengthSq <= FLT_TOLERANCE)) {

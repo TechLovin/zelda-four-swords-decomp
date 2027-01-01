@@ -461,6 +461,11 @@ void fn_8042E364(void);                                    // AudioDecodeThreadC
 void fn_8042E388(void);                                    // VideoDecodeThreadCancel
 void fn_8042E3AC(void);                                    // ReadThreadCancel
 
+u8 fn_80428F74(void);                                      // ProperTimingForGettingNextFrame
+u8 fn_804290B4(void);                                      // ProperTimingForStart
+void fn_80429894(OSMessage textureSet);                    // PushUsedTextureSet
+OSMessage fn_8042E2C4(s32 flags);                          // PopDecodedTextureSet
+
 /* Has the thread finished? */
 void fn_804283D4(void) {
     fn_80428978();

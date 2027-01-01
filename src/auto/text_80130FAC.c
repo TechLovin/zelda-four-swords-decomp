@@ -76,6 +76,19 @@ static inline void clear278IfAllReady(UnkActor* self) {
     self->unk_0x278 = 0;
 }
 
+/* redraws every player at its own position, at a fixed height */
+static inline void setPlayersAtFixedHeight(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, fn_8023E724(i));
+        pos.z = lbl_8053CCCC;
+        fn_80230498(i, &pos, 0xB0, 0xFF, -0x80, -0x80, 1);
+    }
+}
+
 static inline BOOL areAllPlayersReady(void) {
     s32 i;
 
@@ -87,9 +100,8 @@ static inline BOOL areAllPlayersReady(void) {
     return TRUE;
 }
 
-void fn_80130FAC(UnkActor* self, s32 state) {
-    s32 i;
-
+#pragma cplusplus on
+extern "C" void fn_80130FAC(UnkActor* self, s32 state) {
     self->mState = state;
     switch (self->mState) {
         case 0:
@@ -105,23 +117,21 @@ void fn_80130FAC(UnkActor* self, s32 state) {
             break;
         case 3:
             Vec3f_copy(&self->unk_0x290, fn_8023E32C(0));
-            if (areAllPlayersReady()) {
-                self->unk_0x278 = 0;
-            }
-            for (i = 0; i < 4; i++) {
+            clear278IfAllReady(self);
+            for (s32 i = 0; i < 4; i++) {
                 fn_80230498(i, &self->unk_0x290, 0xB0, 0, -0x80, -0x80, 1);
             }
             break;
         case 4:
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 fn_80230498(i, fn_8023E724(i), fn_8023CBC0(i), 0xFF, -0x80, -0x80, 1);
             }
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 fn_80230FD0(i, 0x10003);
             }
             self->unk_0x27C = lbl_8053CCB4;
-            fn_802F601C(lbl_8053AB10->unk_0x20, &self->unk_0x290, 1, NULL, lbl_8053CCA8, lbl_8053CCE0);
-            fn_8013CC50(0, &self->unk_0x290, 0x17D, 1, 0, NULL, NULL, 1, lbl_8053CCA8);
+            fn_802F601C(lbl_8053AB10->unk_0x20, &self->unk_0x290, 1, 0, lbl_8053CCA8, lbl_8053CCE0);
+            fn_8013CC50(0, &self->unk_0x290, 0x17D, 1, 0, 0, 0, 1, lbl_8053CCA8);
             break;
         case 5:
             break;
@@ -134,7 +144,7 @@ void fn_80130FAC(UnkActor* self, s32 state) {
         case 7:
             fn_8023077C();
             self->unk_0x278 = 0;
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 Vec3f pos;
 
                 Vec3f_copy(&pos, fn_8023E724(i));
@@ -149,3 +159,4 @@ void fn_80130FAC(UnkActor* self, s32 state) {
     }
     self->unk_0x11C = 0;
 }
+#pragma cplusplus reset

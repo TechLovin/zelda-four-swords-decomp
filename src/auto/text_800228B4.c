@@ -530,6 +530,20 @@ extern "C" void fn_8002334C(UnkStruct_800232F8* self) {
         self->unk_0xC = 0;
     }
 }
+
+#pragma use_lmw_stmw on
+extern "C" void fn_800235B0(JAISeMgr* self) {
+    for (s32 i = 0; i < 16; i++) {
+        JASSoundParams params;
+        JAISoundActivity activity = self->unk_0x4;
+
+        JASSoundParams_init(&params);
+        fn_8002DC74(&params, &self->mParams.mParams, &self->mCategories[i].mParams.mParams);
+        JAISeCategoryMgr_mixOut(&self->mCategories[i], &params, activity);
+    }
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus reset
 
 void fn_80066F84(void* array, void* dtor, u32 size, u32 count); /* __destroy_arr */

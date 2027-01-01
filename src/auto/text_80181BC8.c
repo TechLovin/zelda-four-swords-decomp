@@ -33,9 +33,8 @@ typedef struct UnkActor {
     /* 0x00C */ Vec3f unk_0x00C;
     /* 0x018 */ u8 unk_0x018[0x78];
     /* 0x090 */ u32 unk_0x090;
-    /* 0x094 */ u8 unk_0x094[0x28C - 0x94];
-    /* 0x28C */ f32 unk_0x28C;
-    /* 0x290 */ u8 unk_0x290[0x4];
+    /* 0x094 */ u8 unk_0x094[0x288 - 0x94];
+    /* 0x288 */ Vec3f mHomePos;
     /* 0x294 */ Vec3f mPlayerPos[4];       /* where each player's sprite is drawn */
     /* 0x2C4 */ Vec3f mPlayerTargetPos[4]; /* where it moves to */
     /* 0x2F4 */ s32 mPlayerTimer[4];

@@ -344,6 +344,7 @@ extern "C" void fn_80028E14(s32 index) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+#pragma auto_inline reset
 
 #pragma cplusplus on
 /* JASReport */

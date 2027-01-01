@@ -173,11 +173,49 @@ inline void UnkActor_80207830::pickRandomBits() {
         s32 value = values[fn_801CD664(remaining)];
 
         unk_0x2A9 |= 1 << value;
-        if (removeValue(values, remaining, value)) {
-            remaining--;
-        }
+        removeFromList(values, &remaining, value);
     }
     unkVirtual_0xA8();
+}
+
+static inline void registerPlayer(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+    if (self->unk_0x2B0[index].unk_0x4 == 0) {
+        f32 z;
+        f32 y;
+        f32 x;
+        u8 isLast;
+        u8 isFirst;
+        s32 i;
+
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+        self->unk_0x2B0[index].unk_0x4 = TRUE;
+        self->unk_0x2B0[index].unk_0x8 = arg2;
+        self->unk_0x2B0[index].unk_0xC = arg3;
+        self->unk_0x2B0[index].unk_0x10.x = x;
+        self->unk_0x2B0[index].unk_0x10.y = y;
+        self->unk_0x2B0[index].unk_0x10.z = z;
+        self->unk_0x2B0[index].unk_0x1C = arg5;
+
+        isFirst = TRUE;
+        isLast = TRUE;
+        for (i = 0; i < 4; i++) {
+            if (i != index) {
+                if (self->unk_0x2B0[i].unk_0x4 != 0) {
+                    isFirst = FALSE;
+                } else {
+                    isLast = FALSE;
+                }
+            }
+        }
+
+        if (isFirst) {
+            self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
+        } else if (isLast && self->unk_0x2AA != 0) {
+            self->pickRandomBits();
+        }
+    }
 }
 
 static inline void pickRandomBits(void* arg0) {

@@ -97,35 +97,7 @@ static inline u32 rollDrop(s32 table) {
     return lbl_80469D78[table][(s32)(8.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
 }
 
-/* spawns counts[i] items of each type in a circle around (x, y) */
-static inline void spawnDrops(UnkActor* self, const u32* types, u32* params, const u32* counts, f32 x, f32 y) {
-    s32 i;
-    u32 j;
 
-    for (i = 0; i < 2 && types[i] != 'NULL'; i++) {
-        params[i] |= 0x261E00;
-        for (j = 0; j < counts[i]; j++) {
-            Vec3f pos;
-            s32 id;
-
-            Vec3f_set(&pos, x, y, 0.0f);
-            id = fn_801F9484(fn_801F856C(), types[i], self->mLayer, &pos, params[i], -1, -1);
-            if (id >= 0 && counts[i] > 1) {
-                UnkActor* item = fn_801F666C(fn_801F856C(), id);
-                if (item != NULL) {
-                    Vec3f itemPos;
-                    f32 angle;
-
-                    Vec3f_copy(&itemPos, &pos);
-                    angle = 360.0f * i / counts[i];
-                    itemPos.x += 16.0f * JMACosDegree(angle);
-                    itemPos.y += 16.0f * JMASinDegree(angle);
-                    Vec3f_copy(&item->mPos, &itemPos);
-                }
-            }
-        }
-    }
-}
 
 void fn_801F52A4(UnkActor* self) {
     s32 table = self->unk_0x18C;

@@ -28,14 +28,6 @@ struct Vec3f {
 }; // size 0xC
 
 struct Rect {
-    Rect() {}
-    Rect(const Rect& other) {
-        left = other.left;
-        top = other.top;
-        right = other.right;
-        bottom = other.bottom;
-    }
-
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -145,7 +137,7 @@ static inline s32 getParamsLayer(const UnkActor* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80227530(UnkActor* self, Rect rect) {
+extern "C" void fn_80227530(UnkActor* self, Rect* __restrict rect) {
     for (s32 i = 0; i < 4; i++) {
         f32 bottom;
         f32 right;
@@ -157,23 +149,23 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
         fn_80226FC8(self, i);
 
         left = self->mRect.left;
-        rect.left = left;
+        rect->left = left;
         top = self->mRect.top;
-        rect.top = top;
+        rect->top = top;
         right = self->mRect.right;
-        rect.right = right;
+        rect->right = right;
         bottom = self->mRect.bottom;
-        rect.bottom = bottom;
+        rect->bottom = bottom;
         y = self->mPos.y;
         x = self->mPos.x;
-        top += y;
         left += x;
+        top += y;
         right += x;
         bottom += y;
-        rect.left = left;
-        rect.top = top;
-        rect.right = right;
-        rect.bottom = bottom;
+        rect->left = left;
+        rect->top = top;
+        rect->right = right;
+        rect->bottom = bottom;
         if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
             s32 layer = getParamsLayer(self);
             s32 playerLayer = fn_8023DE58(i);
@@ -182,7 +174,7 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
                 continue;
             }
         }
-        if (fn_8023B0F4(i, &rect, self->mLayer, 8.0f, 0)) {
+        if (fn_8023B0F4(i, rect, self->mLayer, 8.0f, 0)) {
             if (self->unk_0x234[i] == 1) {
                 continue;
             }
@@ -210,8 +202,15 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
                 }
             }
         } else {
-            Rect_Expand(&rect, 1.0f);
-            if (!fn_8023B0F4(i, &rect, self->mLayer, 0.0f, 0)) {
+            left = rect->left - 1.0f;
+            top = rect->top - 1.0f;
+            right = rect->right + 1.0f;
+            bottom = rect->bottom + 1.0f;
+            rect->left = left;
+            rect->top = top;
+            rect->right = right;
+            rect->bottom = bottom;
+            if (!fn_8023B0F4(i, rect, self->mLayer, 0.0f, 0)) {
                 self->unk_0x234[i] = 0;
             }
         }

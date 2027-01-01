@@ -209,6 +209,9 @@ struct UnkStruct_8048F6D0 {
 extern "C" {
 extern u8 lbl_804B17A0[]; /* UnkStruct_8053AEC8 vtable */
 extern const UnkStruct_8048F6D0 lbl_8048F6D0;
+extern const char lbl_8048F6DC[] = "gameover.blo";
+extern const char lbl_8048F6EC[] = "gameover.bck";
+extern const char lbl_8048F6FC[] = "kk_black.bti";
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AEC8* lbl_8053AEC8; /* the current instance */
 extern const f32 lbl_80543C40;
@@ -221,3 +224,48 @@ void* fn_804030C4(u32 type, const char* name);  /* gets a resource from the arch
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" UnkStruct_8053AEC8* fn_80439C78(UnkStruct_8053AEC8* self) {
+    self->vtable = lbl_804B17A0;
+    lbl_8053AEC8 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_8048F6D0.mScreenName, 0x1100000, lbl_80529DEC.unk_0x4C);
+
+    /* The original has the SDK's inline OSInitFastCast (GQR2-5 setup) here */
+    self->mAnimation = fn_800A4994(fn_80403084('SCRN', lbl_8048F6D0.mAnimationName));
+    self->mScreen->search('Ndata01')->setAnimation(self->mAnimation);
+
+    self->unk_0x3C = 0;
+    for (int i = 0; i < 8; i++) {
+        self->unk_0x0C[i] = 0;
+    }
+    self->unk_0x2C = 0;
+    self->unk_0x30 = 0;
+
+    const ResTIMG* img = (const ResTIMG*)fn_804030C4('TIMG', lbl_8048F6D0.mBlackName);
+    self->mBlackPicture = new J2DPicture(img);
+    self->mBlackPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
+
+    self->unk_0x4C = lbl_80543C40;
+    self->unk_0x50 = lbl_80543C44;
+    self->unk_0x54 = 0;
+    self->unk_0x56 = 0;
+    self->unk_0x40 = 0;
+    self->unk_0x42 = 0;
+    self->mScreen->search('Pblk')->hide();
+    self->mBlackAlpha = self->mScreen->search('Pblk')->mAlpha;
+    self->unk_0x5B = 0;
+    self->unk_0x44 = -1;
+    self->unk_0x48 = 0;
+    self->unk_0x58 = 0;
+    self->unk_0x59 = 255;
+    self->unk_0x5A = 255;
+    self->unk_0x38 = 0;
+    self->unk_0x5C = 0;
+    self->unk_0x5D = 0;
+    self->unk_0x5E = 0;
+    self->unk_0x5F = 0;
+    return self;
+}
+#pragma cplusplus reset

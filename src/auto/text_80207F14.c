@@ -94,15 +94,14 @@ static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
         }
         break;
     case 2:
-        for (j = 0; j < 4; j++) {
-            bit = 1 << j;
-            if (self->unk_0x345 & bit) {
-                if (fn_801D0B44(self, j) && !fn_801D0D50(self, j, &self->mPos, range)) {
+        for (i = 0; i < 4; i++) {
+            if (self->unk_0x345 & (1 << i)) {
+                if (fn_801D0B44(self, i) && !fn_801D0D50(self, i, &self->mPos, range)) {
                     appear = TRUE;
                     break;
                 }
-            } else if (fn_801D08B4(self, j, &self->mPos, range)) {
-                self->unk_0x345 |= bit;
+            } else if (fn_801D08B4(self, i, &self->mPos, range)) {
+                self->unk_0x345 |= 1 << i;
             }
         }
         break;

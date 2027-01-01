@@ -133,6 +133,33 @@ static inline f32 invSqrt(f32 x) {
     return lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
 }
 
+static inline f32 getEpsilon(void) {
+    return lbl_8053D8D8 * lbl_80539D44[0];
+}
+
+#pragma cplusplus on
+struct TVec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+
+    TVec2f(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+
+    void normalize() {
+        f32 squared = lengthSquared(x, y);
+
+        if (!(squared <= getEpsilon())) {
+            f32 scale = invSqrt(squared);
+
+            x *= scale;
+            y *= scale;
+        }
+    }
+}; // size 0x8
+#pragma cplusplus reset
+
 static inline f32 Vec2f_squared(const Vec2f* self) {
     return self->x * self->x + self->y * self->y;
 }
@@ -154,9 +181,10 @@ static inline void Vec2f_normalize(Vec2f* self) {
 }
 
 void fn_80169DCC(UnkActor* self) {
-    Vec2f dir;
-    s32 angle;
     s32 i;
+    f32 scale;
+    f32 y;
+    f32 x;
 
     self->mDirection = (self->mPlayer >> 4) & 7;
     self->unk_0x25C = (self->mPlayer >> 8) & 1;
@@ -195,16 +223,20 @@ void fn_80169DCC(UnkActor* self) {
     self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D8A8;
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
-    angle = lbl_804A0718[self->mDirection];
-    Vec2f_set(&dir, 1000.0f * TSinCosTable_sinShort(lbl_8052EBC0, angle),
-              1000.0f * TSinCosTable_cosShort(lbl_8052EBC0, angle));
-    Vec2f_normalize(&dir);
+    y = lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
+    x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
+    scale = x * x + y * y;
+    if (!(scale <= lbl_8053D8D8 * lbl_80539D44[0])) {
+        scale = invSqrt(scale);
+        x *= scale;
+        y *= scale;
+    }
     if (self->unk_0x25C != 0) {
-        self->mVelocity.x = lbl_8053D8E4 * dir.x;
-        self->mVelocity.y = lbl_8053D8E4 * dir.y;
+        self->mVelocity.x = lbl_8053D8E4 * x;
+        self->mVelocity.y = lbl_8053D8E4 * y;
     } else {
-        self->mVelocity.x = lbl_8053D8E8 * dir.x;
-        self->mVelocity.y = lbl_8053D8E8 * dir.y;
+        self->mVelocity.x = lbl_8053D8E8 * x;
+        self->mVelocity.y = lbl_8053D8E8 * y;
     }
 
     self->unk_0x094 = 0;

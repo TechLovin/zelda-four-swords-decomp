@@ -59,7 +59,7 @@ static inline s32 getEnemyParamSize() {
 
 /* Four characters as a key, like 'ABCD' */
 static inline u32 makeKey(const u8* text) {
-    return (text[0] << 24) | (text[1] << 16) | (text[2] << 8) | text[3];
+    return ((text[0] & 0xFF) << 24) | ((text[1] & 0xFF) << 16) | ((text[2] & 0xFF) << 8) | (text[3] & 0xFF);
 }
 
 /* Four characters as a key, like 'ABCD' */
@@ -69,13 +69,54 @@ static inline u32 readKey(const char* text) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, char* text, s32 size) {
+extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
+    char* text = getEnemyParam();
+    s32 size = getEnemyParamSize();
+
+    self->columnCount = 0;
+    for (s32 i = 0;; i++) {
+        if (text[i] == ',') {
+            self->columnCount++;
+        } else if (text[i] == '\n') {
+            break;
+        }
+    }
+    self->columnCount--;
+
+    self->rowCount = 0;
+    for (s32 i = 0; i <= size; i++) {
+        if (text[i] == '\n') {
+            self->rowCount++;
+        }
+    }
+    self->rowCount--;
+
+    self->rowKeys = (u32*)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(u32), heap, 0);
+    self->rowNames = (char**)fn_80084514(ROUND_UP_32(self->rowCount) * sizeof(char*), heap, 0);
+    self->columnKeys = (u32*)fn_80084514(ROUND_UP_32(self->columnCount) * sizeof(u32), heap, 0);
+    self->values = (u32*)fn_80084514(ROUND_UP_32(self->rowCount * self->columnCount) * sizeof(u32), heap, 0);
+
+    for (s32 i = 0, column = 0, start = 0;; i++) {
+        char c = text[i];
+        if (c == ',' || c == '\n') {
+            if (column > 1) {
+                self->columnKeys[column - 2] = readKey(&text[start]);
+            }
+            if (c == ',') {
+                column++;
+                start = i + 1;
+            } else {
+                break;
+            }
+        }
+    }
+
     for (s32 i = 0, column = 0, start = 0, row = 0; i <= size; i++) {
         char c = text[i];
         if (c == ',' || c == '\n' || c == '\0') {
             if (row > 0 && (c != '\0' || column >= 2)) {
                 if (column == 0) {
-                    self->rowKeys[row - 1] = makeKey((u8*)&text[start]);
+                    self->rowKeys[row - 1] = readKey(&text[start]);
                 } else if (column == 1) {
                     self->rowNames[row - 1] = &text[start];
                     text[i] = '\0';

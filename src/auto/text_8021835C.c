@@ -10,6 +10,13 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+typedef struct UnkBox {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkBox; // size 0x10
+
 typedef struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x24];
     /* 0x24 */ void* unk_0x24;

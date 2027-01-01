@@ -52,6 +52,7 @@ f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
 static inline s32 getCount(const UnkManager_80364D0C* self) { return self->mCount; }
 static inline UnkActor_80364D0C* getActor(const UnkManager_80364D0C* self, s32 index) { return self->mActors[index]; }
 
+static inline s32 getOwlIndex(const UnkActor_80364D0C* self) { return self->mOwlIndex; }
 static inline s32 getDirection(const UnkActor_80364D0C* self) { return self->mDirection; }
 
 static inline s16 atan2Angle(f32 y, f32 x) {
@@ -59,7 +60,8 @@ static inline s16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_80542B50;
 }
 
-void fn_80364D0C(UnkActor_80364D0C* self) {
+extern "C" void fn_80364D0C(void* arg0) {
+    UnkActor_80364D0C* self = (UnkActor_80364D0C*)arg0;
     s32 index = self->mOwlIndex;
 
     if (index < 0) {

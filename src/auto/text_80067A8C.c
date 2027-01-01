@@ -363,7 +363,7 @@ public:
     /* 0x48 */ u32 mBranchNum;
 };
 
-extern "C" BOOL fn_80077E68(TProcessor* self); /* end of string: pops mStack */
+extern "C" TProcessResult fn_80077E68(TProcessor* self); /* end of string: pops mStack */
 extern "C" void fn_80077C8C(TProcessor* self, u16 code, const void* data, u32 size); /* do_systemTagCode */
 extern "C" const char* fn_80078744(TSequenceProcessor* self);
 extern "C" void fn_800779FC(TProcessor* self, u32 tag, const void* data, u32 size); /* do_tag */

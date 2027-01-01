@@ -49,21 +49,23 @@ typedef struct UnkActor {
     /* 0x2B8 */ UnkEntryList mResults;
 } UnkActor;
 
+extern "C" {
 extern f32 lbl_80539D40[]; /* __float_max */
-extern const f32 lbl_8053F6D0; /* 0.6f */
 
 UnkScene* fn_802D6A9C(void);
 s32 fn_8023DE58(s32 player);    /* the player's layer */
 Vec3f* fn_8023E578(s32 player); /* the player's previous position */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
+void fn_801EC7B8(UnkActor* self);
 void fn_801ECB08(UnkActor* self, u32 state);
 void fn_801F0D20(UnkActor* self, u32 soundId);
-u8 fn_80215C6C(UnkEntryList* self, s32 index);
+bool fn_80215C6C(UnkEntryList* self, s32 index);
 void fn_80215D8C(UnkEntryList* self, s32 index);
 s32 fn_80215E48(UnkEntryList* self, s32 index);
 s32 fn_80215E98(UnkEntryList* self); /* number of entries with an id */
 void fn_80215FB8(UnkEntryList* self, s32 index, s32 id, f32 time);
-u8 fn_8021606C(UnkEntryList* self);
+bool fn_8021606C(UnkEntryList* self);
+}
 
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();

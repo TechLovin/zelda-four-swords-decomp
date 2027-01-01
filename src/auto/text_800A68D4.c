@@ -479,16 +479,6 @@ typedef struct J2DTevStageOps {
     } mStage[3];
 } J2DTevStageOps; // size 0xF
 
-typedef struct J2DTextBoxExStageTables {
-    /* 0x00 */ J2DTevStageArgs mColorArgs;
-    /* 0x0C */ J2DTevStageArgs mAlphaArgs;
-    /* 0x18 */ J2DTevStageOps mColorOps;
-    /* 0x27 */ u8 unk_0x27;
-    /* 0x28 */ J2DTevStageOps mAlphaOps;
-    /* 0x37 */ u8 unk_0x37;
-} J2DTextBoxExStageTables; // size 0x38
-extern "C" const J2DTextBoxExStageTables lbl_80463270;
-
 /* J2DTextBoxEx::setStage(J2DTevStage*, stage_enum) */
 extern "C" void fn_800B6E00(J2DTextBoxEx* self, J2DTevStage* stage, J2DTextBoxExStage type);
 extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, struct JUTColor* black, struct JUTColor* white);

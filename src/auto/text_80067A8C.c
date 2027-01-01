@@ -1423,12 +1423,14 @@ int __register_fragment(void* info, void* TOC) {
     return -1;
 }
 
+#pragma auto_inline off /* alloc.c, a separate file, calls it */
 void fn_80067AF4(void* ptr) {
     if (lbl_80539C00 == -1) {
         InitDefaultHeap();
     }
     fn_80040B04(lbl_80539C00, ptr);
 }
+#pragma auto_inline reset
 
 #pragma auto_inline off /* raise, a separate file, calls it */
 void exit(int status) {
@@ -4142,14 +4144,13 @@ BOOL fn_80070D54(u32* mail) {
 
 #pragma use_lmw_stmw on
 BOOL fn_80070E00(void* buffer, s32 bytecounter, u32 write) {
-    u8* p = buffer;
     u32 data;
     s32 i;
 
     if (write) {
         data = 0;
         for (i = 0; i < bytecounter; i++) {
-            data |= p[i] << ((3 - i) << 3);
+            data |= ((u8*)buffer)[i] << ((3 - i) << 3);
         }
         __EXIRegs[14] = data;
     }
@@ -4159,6 +4160,8 @@ BOOL fn_80070E00(void* buffer, s32 bytecounter, u32 write) {
     }
 
     if (!write) {
+        u8* p = buffer;
+
         data = __EXIRegs[14];
         for (i = 0; i < bytecounter; i++) {
             *p++ = data >> ((3 - i) << 3);
@@ -5309,6 +5312,69 @@ BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputB
     OSRestoreInterrupts(enabled);
     return TRUE;
 }
+
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+void GetTypeCallback(s32 chan, u32 error, OSContext* context) {
+    static u32 cmdFixDevice[4];
+    u32 type;
+    u32 chanBit;
+    BOOL fix;
+    u32 id;
+
+    Type_80498438[chan] &= ~SI_ERROR_BUSY;
+    Type_80498438[chan] |= error;
+    TypeTime_804B99B8[chan] = __OSGetSystemTime();
+
+    type = Type_80498438[chan];
+
+    chanBit = 0x80000000 >> chan;
+    fix = (BOOL)(lbl_8053A788 & chanBit);
+    lbl_8053A788 &= ~chanBit;
+
+    if ((error & 0xF) || (type & SI_TYPE_MASK) != SI_TYPE_GC || !(type & SI_GC_WIRELESS) || (type & SI_WIRELESS_IR)) {
+        fn_80044E50(chan, 0);
+        CallTypeAndStatusCallback(chan, Type_80498438[chan]);
+        return;
+    }
+
+    id = (u32)(fn_80044DCC(chan) << 8);
+
+    if (fix && (id & SI_WIRELESS_FIX_ID)) {
+        cmdFixDevice[chan] = 0x4E000000 | (id & SI_WIRELESS_ID) | SI_WIRELESS_FIX_ID;
+        Type_80498438[chan] = SI_ERROR_BUSY;
+        SITransfer(chan, &cmdFixDevice[chan], 3, &Type_80498438[chan], 3, GetTypeCallback, 0);
+        return;
+    }
+
+    if (type & SI_WIRELESS_FIX_ID) {
+        if ((id & SI_WIRELESS_ID) != (type & SI_WIRELESS_ID)) {
+            if (!(id & SI_WIRELESS_FIX_ID)) {
+                id = type & SI_WIRELESS_ID;
+                id |= SI_WIRELESS_FIX_ID;
+                fn_80044E50(chan, (u16)((id >> 8) & 0xFFFF));
+            }
+            cmdFixDevice[chan] = 0x4E000000 | id;
+            Type_80498438[chan] = SI_ERROR_BUSY;
+            SITransfer(chan, &cmdFixDevice[chan], 3, &Type_80498438[chan], 3, GetTypeCallback, 0);
+            return;
+        }
+    } else if (type & SI_WIRELESS_RECEIVED) {
+        id = type & SI_WIRELESS_ID;
+        id |= SI_WIRELESS_FIX_ID;
+        fn_80044E50(chan, (u16)((id >> 8) & 0xFFFF));
+        cmdFixDevice[chan] = 0x4E000000 | id;
+        Type_80498438[chan] = SI_ERROR_BUSY;
+        SITransfer(chan, &cmdFixDevice[chan], 3, &Type_80498438[chan], 3, GetTypeCallback, 0);
+        return;
+    } else {
+        fn_80044E50(chan, 0);
+    }
+
+    CallTypeAndStatusCallback(chan, Type_80498438[chan]);
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 extern s64 TypeTime_804B99B8[4];
 void GetTypeCallback(s32 chan, u32 error, OSContext* context);

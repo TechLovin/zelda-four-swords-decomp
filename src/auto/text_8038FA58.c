@@ -91,54 +91,55 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline u8 isLayerUnk131DF(s32 layer) {
-    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8038FA58(UnkActor* self) {
+    s32 flags;
+    s32 id;
+    s32 layer;
+    s32 tileLayer;
     s32 tile = fn_80226850(&self->mPos, self->mLayer);
+
     if (tile == 0x1C7) {
-        self->unk_0x060.set(lbl_80543158, lbl_80543158, lbl_8054315C, lbl_8054315C);
+        self->unk_0x060.set(0.0f, 0.0f, 32.0f, 32.0f);
     }
 
-    Rect rect(lbl_80543160 + self->unk_0x060.left, self->unk_0x060.top, self->unk_0x060.right - lbl_80543160,
-              self->unk_0x060.bottom - lbl_80543160);
+    Rect rect(2.0f + self->unk_0x060.left, self->unk_0x060.top, self->unk_0x060.right - 2.0f,
+              self->unk_0x060.bottom - 2.0f);
     rect.move(self->mPos.x, self->mPos.y);
 
     switch (self->mState) {
         case 0:
             if (tile == 0x71 || tile == 0x3C || tile == 0x1C7) {
-                s32 layer = self->mLayer;
-                if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+                tileLayer = self->mLayer;
+                if (UnkScene_getUnk131DF(fn_802D6A9C(), tileLayer)) {
                     fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
                 } else {
                     fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 1);
                 }
                 self->mPlayerIndex = fn_8022FD8C(self->mId);
 
-                s32 flags = 0x400;
+                flags = 0x400;
                 if (tile == 0x71) {
                     flags = 0x200;
                 }
 
-                s32 layer2 = self->mLayer;
-                if (UnkScene_getUnk131DF(fn_802D6A9C(), layer2)) {
+                s32 playerLayer = self->mLayer;
+                if (UnkScene_getUnk131DF(fn_802D6A9C(), playerLayer)) {
                     if (self->mPlayerIndex >= 0) {
-                        s32 id = self->mId;
-                        s32 actorLayer = self->mLayer;
-                        if (fn_8038C678(self->mPlayerIndex, (u16)self->mParams + 0x12B, id, actorLayer,
+                        id = self->mId;
+                        layer = self->mLayer;
+                        if (fn_8038C678(self->mPlayerIndex, (u16)self->mParams + 0x12B, id, layer,
                                         *fn_8023E724(self->mPlayerIndex), flags)) {
                             self->mState = 1;
                         }
                     }
                 } else if (self->mPlayerIndex >= 0 && fn_80230CFC(self->mPlayerIndex) == 3 &&
                            self->mPos.y <= fn_8023E724(self->mPlayerIndex)->y) {
-                    s32 id = self->mId;
+                    s32 actorId = self->mId;
                     s32 actorLayer = self->mLayer;
-                    if (fn_8038C678(self->mPlayerIndex, (u16)self->mParams + 0x12B, id, actorLayer,
+                    if (fn_8038C678(self->mPlayerIndex, (u16)self->mParams + 0x12B, actorId, actorLayer,
                                     *fn_8023E724(self->mPlayerIndex), flags)) {
                         self->mState = 1;
                     }

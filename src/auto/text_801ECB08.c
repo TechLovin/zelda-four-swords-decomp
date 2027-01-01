@@ -113,15 +113,9 @@ static inline s32 getLeader(s32 player) {
     return player;
 }
 
-/* puts the numbers from 0 to count - 1 in a random order */
-static inline void shuffle(s32* order, s32 count) {
-    s32 values[4];
-
-    for (int i = 0; i < 4; i++) {
-        order[i] = i;
-        values[i] = i;
-    }
-    if (count >= 2) {
+/* moves count values to order, picking them at random */
+static inline void pickValues(s32* order, s32* values, s32 count) {
+    if (count > 1) {
         s32 remaining = count;
 
         for (int i = 0; i < count; i++, remaining--) {
@@ -132,6 +126,49 @@ static inline void shuffle(s32* order, s32 count) {
                 values[index] = values[index + 1];
             }
         }
+    }
+}
+
+/* puts the numbers from 0 to count - 1 in a random order */
+static inline void shuffle(s32* order, s32 count) {
+    s32 values[4];
+
+    for (int i = 0; i < 4; i++) {
+        order[i] = i;
+        values[i] = i;
+    }
+    if (count >= 2) {
+        pickValues(order, values, count);
+    }
+}
+
+/* lines the players up at the start in a random order */
+static inline void UnkActor_lineUpPlayers(UnkActor* self) {
+    const UnkBox* box = getLayerBox(self->mLayer);
+    s32 order[4];
+
+    shuffle(order, self->mPlayerCount);
+    for (int i = 0; i < 4; i++) {
+        Vec3f pos;
+
+        pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
+        pos.x = 72.0f + box->left;
+        pos.z = 0.0f;
+        fn_80230498(i, &pos, 0x356, 0xFF, -0x80, -0x80, 1);
+        fn_80230BF4(i, 0);
+    }
+}
+
+/* puts the players side by side in front of the actor */
+static inline void UnkActor_gatherPlayers(UnkActor* self) {
+    for (int i = 0; i < 4; i++) {
+        Vec3f pos;
+
+        pos.y = 32.0f + self->mPos.y;
+        pos.x = 16.0f * getLeader(i) + self->mPos.x;
+        pos.z = 0.0f;
+        fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
+        fn_80230BF4(i, 3);
     }
 }
 

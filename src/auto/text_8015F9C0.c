@@ -106,9 +106,9 @@ void fn_8015F454(JUTTexture* texture, const TBox2& dst, const TBox2& src, TColor
 void fn_8030C5F0(UnkCamera* self, const Vec3f& pos, u8 useScissor, u8 normalized, Vec3f* out);
 }
 
-inline void fillBars(f32 ratio, const TColor& color) {
-    fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), 48.0f * ratio, color);
-    fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - 48.0f * ratio, lbl_8053A980->getFbWidth(),
+inline void fillBars(f32 barHeight, const TColor& color) {
+    fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), barHeight, color);
+    fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
                 lbl_8053A980->getEfbHeight(), color);
 }
 

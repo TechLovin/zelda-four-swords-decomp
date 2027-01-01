@@ -45,3 +45,59 @@ static inline void setDirection(UnkPlayer* player, s32 direction) {
     player->unk_0x3DC = direction;
     player->unk_0x3E8 = direction;
 }
+
+void fn_8027EB04(UnkPlayer* player) {
+    if (!fn_80241230(player) && !fn_802412A4(player) && !player->unk_0x1214) {
+        if (fn_802486A0(player) != 4 && fn_80240808(player) && fn_8022D75C(fn_80240644(player))) {
+            return;
+        }
+        if (fn_802486A0(player) == 3 && fn_80248970(player) >= 2) {
+            s32 layer = player->mLayer;
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+                setDirection(player, lbl_8046C0B8[player->mIndex]);
+            } else {
+                setDirection(player, lbl_8046C0C8[player->mIndex]);
+            }
+            return;
+        }
+        if (fn_80240808(player) && fn_802486A0(player) != 5 && fn_802486A0(player) != 4) {
+            player->unk_0x3DC = fn_80230CFC(fn_80240644(player));
+            player->unk_0x3E8 = fn_80230B70(fn_80240644(player));
+            return;
+        }
+    }
+
+    if (fn_80246B10(player, 2)) {
+        if (fn_80246B10(player, 8)) {
+            if (player->unk_0x3DC != 0 && player->unk_0x3DC != 3) {
+                player->unk_0x3DC = 0;
+            }
+            player->unk_0x3E8 = 6;
+        } else if (fn_80246B10(player, 4)) {
+            if (player->unk_0x3DC != 0 && player->unk_0x3DC != 2) {
+                player->unk_0x3DC = 0;
+            }
+            player->unk_0x3E8 = 4;
+        } else {
+            setDirection(player, 0);
+        }
+    } else if (fn_80246B10(player, 1)) {
+        if (fn_80246B10(player, 8)) {
+            if (player->unk_0x3DC != 1 && player->unk_0x3DC != 3) {
+                player->unk_0x3DC = 1;
+            }
+            player->unk_0x3E8 = 7;
+        } else if (fn_80246B10(player, 4)) {
+            if (player->unk_0x3DC != 1 && player->unk_0x3DC != 2) {
+                player->unk_0x3DC = 1;
+            }
+            player->unk_0x3E8 = 5;
+        } else {
+            setDirection(player, 1);
+        }
+    } else if (fn_80246B10(player, 8)) {
+        setDirection(player, 3);
+    } else if (fn_80246B10(player, 4)) {
+        setDirection(player, 2);
+    }
+}

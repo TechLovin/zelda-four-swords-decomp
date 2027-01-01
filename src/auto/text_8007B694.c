@@ -528,7 +528,6 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     u8* buffer = command->mTransferBuffer;
     u32 bufferSize = command->mTransferBufferSize;
     JKRHeap* heap = command->mHeap;
-    u32 length;
 
     if (buffer != 0) {
         bufferSize = bufferSize != 0 ? bufferSize : 0x8000;
@@ -537,10 +536,10 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     } else {
         bufferSize = bufferSize != 0 ? bufferSize : 0x8000;
         if (heap != 0) {
-            buffer = (u8*)fn_80083868(bufferSize, -0x20, heap);
+            buffer = (u8*)JKRAllocFromHeap(heap, bufferSize, -0x20);
             command->mTransferBuffer = buffer;
         } else {
-            buffer = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, -0x20);
+            buffer = (u8*)JKRAllocFromSysHeap(bufferSize, -0x20);
             command->mTransferBuffer = buffer;
         }
         command->mTransferBufferSize = bufferSize;
@@ -559,7 +558,8 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
     if (buffer != 0) {
         fn_80086D7C((JSURandomInputStream*)command->mStream, offset, 0);
         while (size != 0) {
-            length = size > bufferSize ? bufferSize : size;
+            u32 length = size > bufferSize ? bufferSize : size;
+
             if (fn_80086AF8((JSURandomInputStream*)command->mStream, buffer, length) == 0) {
                 writtenLength = 0;
                 break;
@@ -573,7 +573,7 @@ extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
             }
         }
         if (command->mAllocatedTransferBuffer) {
-            fn_800838F4(buffer, 0);
+            JKRFree(buffer);
             command->mAllocatedTransferBuffer = false;
         }
     }

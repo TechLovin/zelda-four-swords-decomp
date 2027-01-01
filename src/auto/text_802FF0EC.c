@@ -65,6 +65,14 @@ static inline bool isAllPlayers(UnkStruct_802FF0EC* self) {
     return self->unk_0x0230 == -1;
 }
 
+static inline void drawUnkFC(UnkStruct_802FF0EC* self, bool isAll, const UnkRect* rect) {
+    fn_80432750(self->unk_0x00FC, isAll, rect->x, rect->y, rect->width, rect->height);
+}
+
+static inline void drawPlayerScreen(UnkStruct_802FF0EC* self, s32 i, u8 arg2, s32 size, u8 alpha) {
+    fn_802FB69C(self, i, self->unk_0x011C[i], &self->unk_0x0150[i], &self->unk_0x0190[i], arg2, size, alpha);
+}
+
 /* draws every player's screen; returns whether fn_80432750 was called */
 static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
     bool drawn = false;

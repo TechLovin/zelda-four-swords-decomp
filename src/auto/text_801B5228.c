@@ -177,8 +177,8 @@ void fn_801B5228(UnkActor* self) {
         }
         fn_801F71A4(&self->mPos.x, x, lbl_8053EA28, self->mMaxStep);
         self->mPos.y = y;
-        dx = __fabsf(self->mPos.x - x);
-        dz = __fabsf(self->mPos.z - self->mTargetZ);
+        dx = fabsf(self->mPos.x - x);
+        dz = fabsf(self->mPos.z - self->mTargetZ);
         if (getLength(dx, dz) < lbl_8053EA10) {
             if (--lbl_8053A118 == 0) {
                 for (i = 0; i < 4; i++) {

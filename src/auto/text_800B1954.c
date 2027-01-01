@@ -2277,9 +2277,8 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
         return false;
     }
     u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
-    bool hasBlackWhite = true;
     u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    hasBlackWhite = stageNum != texGenNum + 1;
+    bool hasBlackWhite = stageNum != texGenNum + 1;
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
     self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);

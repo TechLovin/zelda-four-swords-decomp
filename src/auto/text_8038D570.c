@@ -18,6 +18,8 @@ typedef struct UnkStruct_80391A1C {
 #pragma cplusplus on
 
 struct UnkStruct_8053AD78 {
+    void setTextVisible(bool visible) { unk_0xE4 = visible; }
+
     /* 0x000 */ u8 unk_0x000[0x44];
     /* 0x044 */ u32 unk_0x44; // time in frames
     /* 0x048 */ u32 unk_0x48; // time limit in seconds
@@ -95,18 +97,18 @@ void fn_8038D570(void) {
         if (lbl_8053AD78->unk_0x7C == 0) {
             for (i = 0; i < 4; i++) {
                 if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
-                    lbl_8053AD78->unk_0xE4 = 0;
+                    lbl_8053AD78->unk_0xE4 = false;
                 }
             }
         } else {
             lbl_8053AD78->unk_0x7C--;
             lbl_8053AD78->unk_0x70 -= lbl_8053AD78->unk_0x78;
             if (lbl_8053AD78->unk_0x7C == 0) {
-                lbl_8053AD78->unk_0xE4 = 0;
+                lbl_8053AD78->unk_0xE4 = false;
             }
             for (i = 0; i < 4; i++) {
                 if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
-                    lbl_8053AD78->unk_0xE4 = 0;
+                    lbl_8053AD78->unk_0xE4 = false;
                 }
             }
         }

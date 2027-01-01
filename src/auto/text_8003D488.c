@@ -683,56 +683,6 @@ struct JASCriticalSection {
     /* 0x0 */ s32 mInterruptState;
 }; // size 0x4
 
-inline JAUSectionBase::JAUSectionBase(JAUSectionHeap* sectionHeap, u32 sectionID) {
-    fn_8007E6F4(this);
-    fn_80086E2C(&mLink, this);
-    vtable = lbl_804955A4;
-    mSectionID = sectionID;
-    mSectionHeap = sectionHeap;
-}
-
-inline JAUSectionData::JAUSectionData() {
-    fn_8003BA54(&mSeqDataMgr);
-    fn_80086F44(&unk_0x60);
-    fn_8003ECE4(&mRegisteredWaveBanks);
-    fn_8003ECE4(&mRegisteredBanks);
-    fn_80086F44(&mBankTables);
-    fn_80086F44(&unk_0xC4);
-    JAUSectionData_resetWaveBanks(this);
-    JAUSectionData_resetBanks(this);
-    mBst = 0;
-    mBstn = 0;
-    mSeqCollection = 0;
-}
-
-inline JAUSection::JAUSection(JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize)
-    : JAUSectionBase(sectionHeap, sectionID) {
-    mBuildingBankTable = 0;
-    mIsBuilding = true;
-    mFreeSize = freeSize;
-    if ((JAUSectionHeap*)this != mSectionHeap) {
-        fn_8003BA9C(&mSeqDataMgr, mSectionHeap->mSeqDataMgr.unk_0x24);
-    }
-}
-
-inline JAUSectionHeapBase::JAUSectionHeapBase(JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize) {
-    ((JAUSection*)this)->__ct(sectionHeap, sectionID, freeSize);
-}
-
-inline JAUSectionHeap::JAUSectionHeap(JKRHeap* heap, bool setInstance, s32 freeSize)
-    : JAUSectionHeapBase(this, 0, freeSize) {
-    JAUSectionHeapInstance_ct(this, setInstance);
-    seqDataMgrVtable = lbl_80491790;
-    vtable = lbl_80495540;
-    seqDataMgrVtable = lbl_80495540 + 0x10;
-    mHeap = heap;
-    fn_80086F44(&mSectionList);
-    JAUSectionHeapData_ct(this);
-    mSeqDataUser = 0;
-    unk_0x0DC = 0;
-    fn_80086F58(&mSectionList, JAUSection_getLink((JAUSection*)this));
-}
-
 /* JAUSection::newStaticSeqDataBlock_ */
 extern "C" void* fn_8003DA30(JAUSection* self, JAISoundID id, u32 size);
 

@@ -298,18 +298,17 @@ public:
         u32 size = tagText[1];
 
         mCurrent = (const char*)tagText + size;
-        tag = toTagCode(tagText[2], tagText[3], tagText[4]);
+        tag = toTagCode(tagText[2], tagText[3]);
+        tag |= tagText[4];
         data = tagText + 5;
         if (!do_tag(tag, data, size - 5)) {
             do_tag_(tag, data, size - 5);
         }
     }
 
-    static u32 toTagCode(u8 group, u8 codeHigh, u8 codeLow) {
-        u32 tag = (group << 16) | (codeHigh << 8);
-
-        tag |= codeLow;
-        return tag;
+    /* the upper two bytes of a tag code */
+    static u32 toTagCode(u8 group, u8 codeHigh) {
+        return (group << 16) | (codeHigh << 8);
     }
 
     /* handles the next character or tag */

@@ -1355,6 +1355,21 @@ public:
 };
 
 class J2DGrafContext;
+class J2DPictureEx;
+struct J2DTextBoxEx;
+
+/* The stream constructors used by J2DScreen::createPane */
+extern "C" {
+J2DPane* fn_80094DB8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream, bool isEx);                      /* J2DPane::J2DPane */
+J2DPicture* fn_800971F8(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials);   /* J2DPicture::J2DPicture */
+J2DTextBox* fn_8009E0BC(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive);      /* J2DTextBox::J2DTextBox */
+J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags, J2DMaterial* materials); /* J2DTextBox::J2DTextBox */
+J2DWindow* fn_8009F6B4(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive);        /* J2DWindow::J2DWindow */
+J2DWindow* fn_8009F760(J2DWindow* self, J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials);     /* J2DWindow::J2DWindow */
+J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags, J2DMaterial* materials); /* J2DWindowEx::J2DWindowEx */
+J2DPictureEx* fn_800B1A60(J2DPictureEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags, J2DMaterial* materials); /* J2DPictureEx::J2DPictureEx */
+J2DTextBoxEx* fn_800B6158(J2DTextBoxEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags, J2DMaterial* materials); /* J2DTextBoxEx::J2DTextBoxEx */
+}
 
 extern "C" {
 extern u8 lbl_80499520[]; /* J2DOrthoGraph vtable */
@@ -2215,10 +2230,10 @@ extern "C" s16 fn_80096890(f32 value, u8 fracBits); /* J2DCast_F32_TO_S16 */
 #pragma cplusplus on
 extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
                             bool rotate90) {
-    bool bindBottom;
-    bool bindTop;
-    bool bindRight;
-    bool bindLeft;
+    u8 bindLeft;
+    u8 bindRight;
+    u8 bindTop;
+    u8 bindBottom;
 
     if (!rotate90) {
         bindLeft = (mirror & 2) ? (binding & 4) != 0 : (binding & 8) != 0;

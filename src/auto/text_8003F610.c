@@ -5915,10 +5915,10 @@ void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
 }
 
 void fn_8004D770(s8* px, s8* py, s8 radius, s8 min) {
-    int x = *px;
-    int y = *py;
-    int squared;
     int length;
+    int squared;
+    int y = *py;
+    int x = *px;
 
     if (-min < x && x < min) {
         x = 0;
@@ -7214,6 +7214,23 @@ s32 fn_800527B8(s32 chan) {
     err |= !EXISync(chan);
     err |= !EXIDeselect(chan);
     return err ? CARD_RESULT_NOCARD : CARD_RESULT_READY;
+}
+
+void fn_80052864(OSAlarm* alarm, OSContext* context); // TimeoutHandler
+
+static inline void SetupTimeoutAlarm(CARDControl* card) {
+    fn_8004061C(&card->alarm);
+    switch (card->cmd[0]) {
+    case 0xF2:
+        OSSetAlarm(&card->alarm, OSMillisecondsToTicks(100), fn_80052864);
+        break;
+    case 0xF3:
+        break;
+    case 0xF4:
+    case 0xF1:
+        OSSetAlarm(&card->alarm, OSSecondsToTicks((s64)2) * (card->sectorSize / 0x2000), fn_80052864);
+        break;
+    }
 }
 
 #pragma dont_inline on
@@ -8533,6 +8550,54 @@ s32 fn_80057A48(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo
 
     return fn_80053480(chan);
 }
+
+#pragma dont_inline on
+s32 fn_80057A90(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** pcard) {
+    CARDControl* card;
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 result;
+    u16* fat;
+
+    result = fn_80053214(fileInfo->chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    if (!CARDIsValidBlockNo(card, fileInfo->iBlock) || card->cBlock * card->sectorSize <= fileInfo->offset) {
+        return fn_800532CC(card, CARD_RESULT_FATAL_ERROR);
+    }
+
+    dir = fn_80054DB0(card);
+    ent = &dir[fileInfo->fileNo];
+    if (ent->length * card->sectorSize <= offset || ent->length * card->sectorSize < offset + length) {
+        return fn_800532CC(card, CARD_RESULT_LIMIT);
+    }
+
+    card->fileInfo = fileInfo;
+    fileInfo->length = length;
+    if (offset < fileInfo->offset) {
+        fileInfo->offset = 0;
+        fileInfo->iBlock = ent->startBlock;
+        if (!CARDIsValidBlockNo(card, fileInfo->iBlock)) {
+            return fn_800532CC(card, CARD_RESULT_BROKEN);
+        }
+    }
+
+    fat = fn_80054A48(card);
+    while (fileInfo->offset < TRUNC(offset, card->sectorSize)) {
+        fileInfo->offset += card->sectorSize;
+        fileInfo->iBlock = fat[fileInfo->iBlock];
+        if (!CARDIsValidBlockNo(card, fileInfo->iBlock)) {
+            return fn_800532CC(card, CARD_RESULT_BROKEN);
+        }
+    }
+
+    fileInfo->offset = offset;
+    *pcard = card;
+    return CARD_RESULT_READY;
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on

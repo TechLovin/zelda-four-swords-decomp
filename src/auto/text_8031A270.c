@@ -98,6 +98,10 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
+static inline s32 getSpriteIndex(const UnkActor_8031A270* self, s32 direction) {
+    return self->mFrame + lbl_804AB038[direction];
+}
+
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
@@ -146,3 +150,74 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+void fn_8031A270(UnkActor_8031A270* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f savedPos;
+    s32 direction;
+    s32 index;
+    f32 scale;
+
+    if (self->unk_0x281 == 1) {
+        return;
+    }
+    if (self->mState == 1 || self->mState == 2) {
+        return;
+    }
+
+    UnkDrawParams_init(&params);
+    if (self->mDirection == 4) {
+        if (self->unk_0x278 < 3) {
+            direction = 0;
+        } else {
+            direction = 3;
+        }
+    } else {
+        direction = self->mDirection;
+    }
+
+    params.unk_0x20 = 0;
+    params.unk_0x2D = 1;
+    if (self->unk_0x284 == 0) {
+        params.unk_0x1C = 1;
+        params.unk_0x1D = 1;
+    } else {
+        params.unk_0x1C = 0;
+        params.unk_0x1D = 3;
+    }
+
+    if (self->mState == 5 || self->mState == 6) {
+        params.unk_0x2D = 1;
+        params.unk_0x1F = 0;
+        if (self->mPlayer >= 0 && self->mPlayer <= 3) {
+            params.unk_0x1D = fn_8023CB24(self->mPlayer) + 1;
+            params.unk_0x1C = fn_8023CA88(self->mPlayer);
+        }
+        direction += 8;
+        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, -1);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + lbl_804AB038[direction], 0, 2, -1, 1, 0, 0);
+        return;
+    }
+
+    Vec3f_copy(&savedPos, &self->mPos);
+    Vec3f_add(&self->mPos, &self->unk_0x2B0);
+    self->mPos.z += self->unk_0x248;
+    scale = lbl_80541948 + lbl_80541934 * self->unk_0x248 / lbl_80541930;
+    fn_80046898(mtx);
+    Mtx_setScale(mtx, scale, scale, scale);
+    params.mMtx = &mtx;
+
+    if (self->unk_0x274 == 1) {
+        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, -1);
+        params.unk_0x1D = -1;
+        params.unk_0x1C = 0;
+        index = self->mFrame + lbl_804AB038[direction];
+        if (self->unk_0x138 == NULL) {
+            fn_801EF830(self->mLayer, &self->mPos, &params, 7, lbl_804716C8, index, 0);
+        }
+    } else {
+        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, 7);
+    }
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + lbl_804AB038[direction], 0, 2, -1, 0, 0, 0);
+    Vec3f_copy(&self->mPos, &savedPos);
+}

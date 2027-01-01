@@ -616,6 +616,34 @@ void fn_80029BF0(void) {
     lbl_8053A304++;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80029D08(s16* buffer, u32 count) {
+    s32 next = lbl_8053A2E8 + 1;
+
+    if (next == lbl_80539BC0) {
+        next = 0;
+    }
+    if (next == lbl_8053A2E4 && lbl_80539BC0 >= 3) {
+        /* The DSP is late: hold the last sample of each channel. */
+        s16 right = lbl_8053A2E0[lbl_8053A2E8][count / 2 - 1];
+        s16 left = lbl_8053A2E0[lbl_8053A2E8][count - 1];
+
+        for (u32 i = 0; i < count; i++) {
+            lbl_8053A2E0[lbl_8053A2E8][i] = right;
+        }
+        for (u32 i = count; i < count * 2; i++) {
+            lbl_8053A2E0[lbl_8053A2E8][i] = left;
+        }
+    } else {
+        lbl_8053A2E8 = next;
+        DCInvalidateRange(lbl_8053A2E0[lbl_8053A2E8], count * 4);
+    }
+    fn_80027770(lbl_8053A2E0[lbl_8053A2E8] + count, lbl_8053A2E0[lbl_8053A2E8], buffer, count);
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void fn_8002A018(void) {
     s32 next;
     u32 samples;

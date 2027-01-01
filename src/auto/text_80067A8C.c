@@ -158,7 +158,36 @@ struct TResourceLinkList : public TNodeLinkList {
 
     iterator begin() { return iterator(TNodeLinkList::begin()); }
     iterator end() { return iterator(TNodeLinkList::end()); }
+
+    iterator Insert(iterator pos, TResource* resource) {
+        return iterator(fn_80087950(this, pos, &resource->mNode));
+    }
+    void Push_back(TResource* resource) { Insert(end(), resource); }
 };
+
+typedef u8 (*IsLeadByteFunc)(int c);
+extern "C" const IsLeadByteFunc lbl_80498998[4]; /* lead byte checks by encoding type */
+extern "C" const char lbl_8053B6B8[4];           /* "MESG" */
+
+/* JGadget::toValueFromIndex */
+static inline const IsLeadByteFunc& toIsLeadByteFromIndex(u32 index, const IsLeadByteFunc* values, u32 count,
+                                                          const IsLeadByteFunc& fallback) {
+    return index < count ? values[index] : fallback;
+}
+
+static inline bool TResourceContainer_isEncodingSettable(const TResourceContainer* self, u8 encoding) {
+    return self->mEncodingType == encoding || self->mEncodingType == 0;
+}
+
+static inline void TResourceContainer_setEncoding(TResourceContainer* self, u8 encoding) {
+    if (encoding == 0) {
+        self->mEncodingType = encoding;
+        self->mIsLeadByte = 0;
+    } else {
+        self->mEncodingType = encoding;
+        self->mIsLeadByte = toIsLeadByteFromIndex(encoding, lbl_80498998, 4, 0);
+    }
+}
 
 static inline u16 TResource_getGroupID(const TResource* self) {
     return ((TResourceInfoBlock*)self->mInfo)->mGroupID;

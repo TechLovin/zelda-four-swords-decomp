@@ -33,11 +33,73 @@ typedef struct UnkActor {
     /* 0x00C */ Vec3f unk_0x00C;
     /* 0x018 */ u8 unk_0x018[0x78];
     /* 0x090 */ u32 unk_0x090;
-    /* 0x094 */ u8 unk_0x094[0x284];
+    /* 0x094 */ u8 unk_0x094[0x28C - 0x94];
+    /* 0x28C */ f32 unk_0x28C;
+    /* 0x290 */ u8 unk_0x290[0x4];
+    /* 0x294 */ Vec3f mPlayerPos[4];       /* where each player's sprite is drawn */
+    /* 0x2C4 */ Vec3f mPlayerTargetPos[4]; /* where it moves to */
+    /* 0x2F4 */ s32 mPlayerTimer[4];
+    /* 0x304 */ u8 mPlayerMoving[4];
+    /* 0x308 */ u8 unk_0x308[0x318 - 0x308];
     /* 0x318 */ void* unk_0x318[2];
 } UnkActor;
 
-extern u8 lbl_804A1630[]; /* vtable */
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
+extern f32 lbl_80539D38[]; // __float_nan
+extern s32 lbl_804A1440[]; /* first sprite: facing left / right, same while moving at + 4 */
+extern u8 lbl_804A1630[];  /* vtable */
+
+void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep);
+void fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 fn_8023DE58(s32 player); /* layer */
+Vec3f* fn_8023E724(s32 player); /* position */
+u8 fn_8023F264(s32 player);
+
+static inline int fpclassifyf(f32 x) {
+    switch (*(s32*)&x & 0x7F800000) {
+    case 0x7F800000:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_NAN;
+        } else {
+            return FP_INFINITE;
+        }
+        break;
+    case 0:
+        if (*(s32*)&x & 0x007FFFFF) {
+            return FP_SUBNORMAL;
+        } else {
+            return FP_ZERO;
+        }
+        break;
+    }
+    return FP_NORMAL;
+}
+
+static inline f32 sqrtf(f32 x) {
+    if (x > 0.0f) {
+        f64 guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x < 0.0) {
+        return lbl_80539D38[0];
+    } else if (fpclassifyf(x) == FP_NAN) {
+        return lbl_80539D38[0];
+    }
+    return x;
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
 
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);

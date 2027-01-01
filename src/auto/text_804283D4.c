@@ -949,6 +949,83 @@ BOOL fn_80429400(void) {
     return FALSE;
 }
 
+u8 fn_80429454(const char* fileName, u8 onMemory) {
+    s32 offset;
+    u32 i;
+
+    if (!lbl_8053AE88) {
+        return FALSE;
+    }
+    if (lbl_8052AAD0.mOpen) {
+        return FALSE;
+    }
+
+    memset(&lbl_8052AAD0.mVideoInfo, 0, sizeof(THPVideoInfo));
+    memset(&lbl_8052AAD0.mAudioInfo, 0, sizeof(THPAudioInfo));
+
+    if (!fn_80048474(fileName, &lbl_8052AAD0.mFileInfo)) {
+        return FALSE;
+    }
+
+    if (fn_80048874(&lbl_8052AAD0.mFileInfo, lbl_8052ACA0, 0x40, 0, 2) < 0) {
+        fn_8004853C(&lbl_8052AAD0.mFileInfo);
+        return FALSE;
+    }
+    memcpy(lbl_8052AAD0.mMagic, lbl_8052ACA0, THP_HEADER_SIZE);
+
+    if (fn_8006D828(lbl_8052AAD0.mMagic, lbl_80543ABC) != 0) {
+        fn_8004853C(&lbl_8052AAD0.mFileInfo);
+        return FALSE;
+    }
+    if (lbl_8052AAD0.mVersion != THP_VERSION) {
+        fn_8004853C(&lbl_8052AAD0.mFileInfo);
+        return FALSE;
+    }
+
+    offset = lbl_8052AAD0.mCompInfoDataOffsets;
+    if (fn_80048874(&lbl_8052AAD0.mFileInfo, lbl_8052ACA0, 0x20, offset, 2) < 0) {
+        fn_8004853C(&lbl_8052AAD0.mFileInfo);
+        return FALSE;
+    }
+    memcpy(&lbl_8052AAD0.mCompInfo, lbl_8052ACA0, sizeof(THPFrameCompInfo));
+    offset += sizeof(THPFrameCompInfo);
+
+    lbl_8052AAD0.mAudioExist = FALSE;
+    for (i = 0; i < lbl_8052AAD0.mCompInfo.mNumComponents; i++) {
+        switch (lbl_8052AAD0.mCompInfo.mFrameComp[i]) {
+        case 0: // video
+            if (fn_80048874(&lbl_8052AAD0.mFileInfo, lbl_8052ACA0, 0x20, offset, 2) < 0) {
+                fn_8004853C(&lbl_8052AAD0.mFileInfo);
+                return FALSE;
+            }
+            memcpy(&lbl_8052AAD0.mVideoInfo, lbl_8052ACA0, sizeof(THPVideoInfo));
+            offset += sizeof(THPVideoInfo);
+            break;
+        case 1: // audio
+            if (fn_80048874(&lbl_8052AAD0.mFileInfo, lbl_8052ACA0, 0x20, offset, 2) < 0) {
+                fn_8004853C(&lbl_8052AAD0.mFileInfo);
+                return FALSE;
+            }
+            memcpy(&lbl_8052AAD0.mAudioInfo, lbl_8052ACA0, sizeof(THPAudioInfo));
+            offset += sizeof(THPAudioInfo);
+            lbl_8052AAD0.mAudioExist = TRUE;
+            break;
+        default:
+            return FALSE;
+        }
+    }
+
+    lbl_8052AAD0.mInternalState = 0;
+    lbl_8052AAD0.mState = 0;
+    lbl_8052AAD0.mPlayFlag = 0;
+    lbl_8052AAD0.mOnMemory = onMemory;
+    lbl_8052AAD0.mOpen = TRUE;
+    lbl_8052AAD0.mCurVolume = lbl_80543AAC;
+    lbl_8052AAD0.mTargetVolume = lbl_80543AAC;
+    lbl_8052AAD0.mRampCount = 0;
+    return TRUE;
+}
+
 void fn_80429748(void) {
     LCDisable();
     fn_804298C4();

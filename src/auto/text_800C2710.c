@@ -2127,7 +2127,8 @@ typedef struct J3DModelData {
     bool checkBumpFlag() const { return mbHasBumpArray == 1; }
     u32 getModelDataType() const { return mJointTree.mModelDataType; }
 
-    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ const void* mpRawData;
     /* 0x08 */ u32 mFlags;
     /* 0x0C */ u16 mbHasBumpArray;
     /* 0x0E */ u16 mbHasBillboard;

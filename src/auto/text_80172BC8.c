@@ -87,41 +87,23 @@ void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 s
 void fn_80172BC8(UnkActor_80172BC8* self);
 }
 
-extern "C" {
-extern const f32 lbl_8053DAB8; /* 0.0f */
-extern const f32 lbl_8053DABC; /* 2.0f */
-extern const f32 lbl_8053DAC0; /* 1.0f */
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053DAB8;
-    mtx[1][3] = lbl_8053DAB8;
-    mtx[2][3] = lbl_8053DAB8;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053DAB8;
-    mtx[0][2] = lbl_8053DAB8;
-    mtx[1][0] = lbl_8053DAB8;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053DAB8;
-    mtx[2][0] = lbl_8053DAB8;
-    mtx[2][1] = lbl_8053DAB8;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
-}
-
-static inline void Mtx_setUniformScale(Mtx mtx, f32 scale) {
-    mtx[0][0] = scale;
-    mtx[0][1] = lbl_8053DAB8;
-    mtx[0][2] = lbl_8053DAB8;
-    mtx[1][0] = lbl_8053DAB8;
-    mtx[1][1] = scale;
-    mtx[1][2] = lbl_8053DAB8;
-    mtx[2][0] = lbl_8053DAB8;
-    mtx[2][1] = lbl_8053DAB8;
-    mtx[2][2] = scale;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

@@ -92,10 +92,6 @@ typedef struct UnkFobr {
 extern const f32 lbl_8053F918; /* 0.0f */
 extern const f32 lbl_8053F928; /* 1.0f */
 extern const f32 lbl_8053F92C; /* -1.0f */
-extern const f32 lbl_8053F930; /* 0.5f */
-extern const f32 lbl_8053F934; /* 48.0f */
-extern const f32 lbl_8053F938; /* 125.0f */
-extern const f32 lbl_8053F93C; /* 100.0f */
 extern const f32 lbl_8053F940; /* 24.0f */
 extern const f32 lbl_8053F944; /* 16.0f */
 

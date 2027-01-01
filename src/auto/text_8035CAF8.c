@@ -79,12 +79,9 @@ static inline void Vec3f_subXY(Vec3f* out, const Vec3f* a, const Vec3f* b) {
     out->z = lbl_80542930;
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    f32 z = src->z;
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-
-    dst->z = z;
-    *(__vec2x32float__*)&dst->x = xy;
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 void fn_8035CAF8(UnkClass_8035E394* self) {
@@ -108,7 +105,7 @@ void fn_8035CAF8(UnkClass_8035E394* self) {
               self->mCenterY + self->mRadiusY * sinShort(self->mAngle), self->mPos.z);
     Vec3f_copy(&target, &temp);
     Vec3f_copy(&dest, &target);
-    Vec3f_subXY(&delta, &dest, &self->mPos);
+    Vec3f_set(&delta, dest.x - self->mPos.x, dest.y - self->mPos.y, lbl_80542930);
     length = fn_80093280(&delta);
     self->mPos.x += delta.x * self->mSpeed / length;
     self->mPos.y += delta.y * self->mSpeed / length;

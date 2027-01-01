@@ -68,6 +68,12 @@ void fn_8008DF30(s32 port, u8 stopHard);  /* JUTGamePad::CRumble::stopMotor */
 static inline bool CRumble_isEnabled(u32 mask) {
     return (lbl_8053A938 & mask) ? TRUE : FALSE;
 }
+
+/* Bit `index` of a rumble pattern, most significant bit first */
+static inline bool getNumBit(u8* data, int index) {
+    u8 bit = (0x80 >> (index & 7)) & data[index >> 3];
+    return bit ? TRUE : FALSE;
+}
 #pragma cplusplus reset
 
 /* JUTGamePad::CRumble::triggerPatternedRumble */

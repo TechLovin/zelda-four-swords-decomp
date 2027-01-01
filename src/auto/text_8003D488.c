@@ -394,7 +394,7 @@ struct JAUSectionHeapInstance {
 
 struct JAUSectionHeapMembers {
     /* 0x0D8 */ JKRHeap* mHeap;
-    /* 0x0DC */ u8 unk_0x0DC[0x4];
+    /* 0x0DC */ u32 unk_0x0DC;
     /* 0x0E0 */ JSUPtrList mSectionList; /* of JAUSection */
 }; // size 0x14
 

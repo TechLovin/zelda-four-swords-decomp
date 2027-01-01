@@ -113,10 +113,10 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 static inline f32 clamp01(f32 value) {
-    if (value > lbl_8053EC08) {
-        value = lbl_8053EC08;
-    } else if (value < lbl_8053EC0C) {
-        value = lbl_8053EC0C;
+    if (value > 1.0f) {
+        value = 1.0f;
+    } else if (value < 0.0f) {
+        value = 0.0f;
     }
     return value;
 }

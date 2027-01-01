@@ -5332,7 +5332,7 @@ extern "C" const char* fn_80077D7C(TProcessor* self, u32 code) {
 }
 
 extern "C" TProcessResult fn_80077E68(TProcessor* self) {
-    if (self->mStackSize != 0) {
+    if (!self->isStackEmpty()) {
         self->popCurrent();
         return TRUE;
     }

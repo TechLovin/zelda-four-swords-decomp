@@ -63,20 +63,6 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
-static inline void addClampMax(f32* value, f32 step, f32 max) {
-    *value += step;
-    if (*value > max) {
-        *value = max;
-    }
-}
-
-static inline void subClampMin(f32* value, f32 step, f32 min) {
-    *value -= step;
-    if (*value < min) {
-        *value = min;
-    }
-}
-
 /* moves value towards target so that it gets there in the given number of frames */
 static inline void approach(f32* value, f32 target, f32 frames) {
     if (frames < lbl_80539D44[0]) {

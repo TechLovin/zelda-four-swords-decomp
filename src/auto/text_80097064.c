@@ -4020,9 +4020,8 @@ void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTra
     anm->mTransData = fn_800A652C(data, data->mTransOffset);
 }
 
-void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
-    fn_800A56A8(self, self->mAnm, data);
+    fn_800A56A8(self, (void*)self->mAnm, (const void*)data);
 }
 
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);

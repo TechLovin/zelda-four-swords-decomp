@@ -95,45 +95,6 @@ static inline void Rect_copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
-struct Vec2f {
-    void set(f32 newX, f32 newY) {
-        x = newX;
-        y = newY;
-    }
-
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-};
-
-struct Box2f {
-    /* 0x0 */ Vec2f min;
-    /* 0x8 */ Vec2f max;
-};
-
-static inline Rect Rect_moved(f32 left, f32 top, f32 right, f32 bottom, f32 x, f32 y) {
-    Rect out;
-    out.left = left + x;
-    out.top = top + y;
-    out.right = right + x;
-    out.bottom = bottom + y;
-    return out;
-}
-
-static inline void Rect_set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
-    rect->left = left;
-    rect->top = top;
-    rect->right = right;
-    rect->bottom = bottom;
-}
-
-static inline void Rect_move(Rect* rect, f32 x, f32 y) {
-    Rect_set(rect, rect->left + x, rect->top + y, rect->right + x, rect->bottom + y);
-}
-
-static inline void Rect_expand(Rect* rect, f32 amount) {
-    Rect_set(rect, rect->left - amount, rect->top - amount, rect->right + amount, rect->bottom + amount);
-}
-
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

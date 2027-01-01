@@ -740,7 +740,7 @@ BOOL fn_80428C6C(void) {
 }
 
 u32 VIGetTvFormat(void);
-BOOL fn_80428F74(void) {
+u8 fn_80428F74(void) {
     s32 frameRate;
 
     if (lbl_8052AAD0.mVideoInfo.mVideoType & 1) {
@@ -1742,15 +1742,21 @@ void fn_8042BD84(THPFileInfo* info, s16* block) {
 }
 
 s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h) {
-    s32 cnt = info->cnt;
-    u8* increment = h->increment;
-    u32 cb = info->currByte;
-    s32 tmp = cnt + 4;
-    s32 code = __rlwnm(cb, tmp, 27, 31);
-    s32* maxCode;
-    s32 max;
-    s32 bit;
     u32* file;
+    s32* maxCode;
+    s32 code;
+    u32 cb;
+    s32 cnt;
+    s32 tmp;
+    u8* increment;
+    s32 bit;
+    s32 max;
+
+    cnt = info->cnt;
+    increment = h->increment;
+    cb = info->currByte;
+    tmp = cnt + 4;
+    code = __rlwnm(cb, tmp, 27, 31);
 
     if (cnt <= 28) {
         tmp = h->quick[code];
@@ -1772,12 +1778,12 @@ s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h) {
                 code |= bit;
                 cnt++;
             } else {
-                u32* next = (u32*)info->file;
+                file = (u32*)info->file;
                 cnt = 1;
-                cb = *++next;
+                cb = *++file;
                 max = *++maxCode;
-                code |= cb >> 31;
-                info->file = (u8*)next;
+                code = (code & ~1) | (cb >> 31);
+                info->file = (u8*)file;
                 info->currByte = cb;
                 while (cnt++, tmp++, code > max) {
                     code <<= 1;
@@ -1791,92 +1797,90 @@ s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h) {
         } while (code > max);
 
         info->cnt = cnt;
-        return *(h->valPtr[tmp] + h->Vij + code);
+        return (h->Vij + h->valPtr[tmp])[code];
     }
 
     file = (u32*)info->file;
     if (cnt != 33) {
-        code = __rlwnm(cb, tmp, 27, 31);
+        tmp = __rlwnm(cb, tmp, 27, 31);
         if (cnt != 32) {
-            s32 symbol = h->quick[code];
-            bit = increment[code];
+            code = h->quick[tmp];
+            bit = increment[tmp];
             tmp = cnt + bit;
-            if (symbol != 0xFF) {
+            if (code != 0xFF) {
                 info->cnt = tmp;
                 if (tmp <= 33) {
-                    return symbol;
+                    return code;
                 }
             }
 
             // the code goes on in the next word
-            code = cb & ~(-1 << (33 - cnt));
+            tmp = cb & ~(-1 << (33 - cnt));
             maxCode = h->maxCode;
             file = (u32*)info->file;
-            tmp = 33 - cnt;
+            max = 33 - cnt;
             cb = *++file;
-            cnt = tmp + 1;
-            code <<= 1;
+            cnt = max + 1;
+            tmp <<= 1;
             info->file = (u8*)file;
-            maxCode += tmp;
-            code |= cb >> 31;
+            maxCode += max;
+            tmp = (tmp & ~1) | (cb >> 31);
             info->currByte = cb;
-            tmp = 2;
+            code = 2;
             max = *++maxCode;
-            while (bit = __rlwnm(cb, tmp, 31, 31), code > max) {
-                code <<= 1;
+            while (bit = __rlwnm(cb, code, 31, 31), tmp > max) {
+                tmp <<= 1;
                 max = *++maxCode;
-                code += bit;
-                tmp++;
+                tmp += bit;
+                code++;
                 cnt++;
             }
-            info->cnt = tmp;
-            return *(h->valPtr[cnt] + h->Vij + code);
-        } else {
-            s32 symbol;
-            u32 bits;
-
-            cb = *++file;
-            info->file = (u8*)file;
-            code |= cb >> 28;
-            symbol = h->quick[code];
-            bit = increment[code];
-            info->currByte = cb;
-            info->cnt = bit;
-            if (symbol != 0xFF) {
-                return symbol;
-            }
-
-            bits = (code << 27) | (cb >> 1);
-            maxCode = &h->maxCode[5];
-            cnt = 5;
-            do {
-                max = *++maxCode;
-                code = bits >> (31 - cnt);
-                cnt++;
-            } while (code > max);
-            info->cnt = cnt;
+            info->cnt = code;
+            return (h->Vij + h->valPtr[cnt])[tmp];
         }
+
+        cb = *++file;
+        info->file = (u8*)file;
+        tmp = (tmp & ~0xF) | (cb >> 28);
+        code = h->quick[tmp];
+        bit = increment[tmp];
+        info->currByte = cb;
+        info->cnt = bit;
+        if (code != 0xFF) {
+            return code;
+        }
+
+        code = tmp << 27;
+        maxCode = &h->maxCode[5];
+        code = (code & 0x80000000) | (cb >> 1);
+        cnt = 5;
+        do {
+            max = *++maxCode;
+            tmp = (u32)code >> (31 - cnt);
+            cnt++;
+        } while (tmp > max);
+        info->cnt = cnt;
     } else {
         cb = *++file;
         info->file = (u8*)file;
-        code = cb >> 27;
-        tmp = h->quick[code];
-        bit = increment[code];
+        tmp = cb >> 27;
+        cnt = h->quick[tmp];
+        bit = increment[tmp];
         info->currByte = cb;
         bit++;
-        if (tmp != 0xFF) {
+        if (cnt != 0xFF) {
             info->cnt = bit;
-            return tmp;
+            return cnt;
         }
 
         cnt = 5;
         do {
-            code = cb >> (31 - cnt);
+            tmp = cb >> (31 - cnt);
             cnt++;
-        } while (code > h->maxCode[cnt]);
+        } while (tmp > h->maxCode[cnt]);
         info->cnt = cnt + 1;
     }
-    return *(h->valPtr[cnt] + h->Vij + code);
+    return (h->Vij + h->valPtr[cnt])[tmp];
 }
 
 extern THPHuffmanTab* lbl_8053AE24;

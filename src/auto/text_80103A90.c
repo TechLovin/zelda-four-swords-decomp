@@ -64,3 +64,97 @@ void fn_802D8050(void* self, s32 index, u8 set, u8 value);
 void fn_80103A90(UnkActor_80103F9C* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_80103A90(UnkActor_80103F9C* self) {
+    switch (self->unk_0x234) {
+        case 2:
+            break;
+        case 0:
+            switch (self->unk_0x230) {
+                case 0:
+                    if (self->unkVirtual_0x34()) {
+                        self->unk_0x230 = 1;
+                        self->unk_0x288 = 0;
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x499, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49A, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                    }
+                    break;
+                case 1:
+                    self->unk_0x288++;
+                    fn_801F0E34(self, 0x3006F, 0);
+                    if (self->unk_0x288 >= 180) {
+                        self->unk_0x230 = 2;
+                        self->unk_0x288 = 0;
+                    }
+                    break;
+                case 2:
+                    fn_801F0E34(self, 0x3006F, 0);
+                    self->unk_0x288++;
+                    if (self->unk_0x288 > 1) {
+                        self->unk_0x28C.y += lbl_8053C1E8;
+                        self->unk_0x268 += 0x20;
+                    }
+                    if (self->unk_0x288 > 30) {
+                        self->unk_0x28C.x += lbl_8053C1E8;
+                        self->unk_0x264 -= 0x40;
+                        self->unk_0x238.x += lbl_8053C1D8;
+                    }
+                    if (self->unk_0x288 > 60) {
+                        self->unk_0x28C.z += lbl_8053C1E8;
+                        self->unk_0x26C -= 0x40;
+                    }
+
+                    if (self->unk_0x288 == 1) {
+                        fn_801F0E34(self, 0x30071, 0);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49D, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49E, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_80134DE4(lbl_8053AAF8, 1, 0);
+                    } else if (self->unk_0x288 == 30) {
+                        fn_801F0E34(self, 0x30071, 0);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49B, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49C, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_80134DE4(lbl_8053AAF8, 1, 0);
+                    } else if (self->unk_0x288 == 60) {
+                        fn_801F0E34(self, 0x30070, 0);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x49F, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x4A0, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_80134DE4(lbl_8053AAF8, 3, 0);
+                    }
+
+                    if (self->unk_0x288 == 70) {
+                        u32 flag = self->unk_0x25C;
+                        if (flag != 0) {
+                            fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+                            self->unkVirtual_0x30(0xFF, 0);
+                        }
+                    }
+                    if (self->unk_0x288 > 300) {
+                        self->unk_0x11C = FALSE;
+                    }
+                    self->unk_0x238.y += self->unk_0x28C.x;
+                    self->unk_0x244.y += self->unk_0x28C.y;
+                    self->unk_0x250.y += self->unk_0x28C.z;
+                    break;
+            }
+            break;
+        case 1:
+            switch (self->unk_0x230) {
+                case 2:
+                    break;
+                case 1:
+                    break;
+                case 0:
+                    if (self->unkVirtual_0x34()) {
+                        self->unk_0x230 = 2;
+                        fn_8013CC50(self->mLayer, &self->mPos, 0xD3, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0xD4, 2, 2, NULL, NULL, 1, lbl_8053C1D8);
+                        fn_80134DE4(lbl_8053AAF8, 1, 0);
+                        fn_801F0E34(self, 0x30001, 0);
+                    }
+                    break;
+            }
+            break;
+    }
+}
+#pragma cplusplus reset

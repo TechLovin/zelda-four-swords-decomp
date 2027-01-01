@@ -110,9 +110,7 @@ extern "C" void fn_803BF3BC(UnkStruct_803CE370* self) {
         fn_80402E08(self->unk_0x020, lbl_80543498, lbl_80543458);
         self->unk_0x020->unk_0x20 = 0;
         self->unk_0x020->mPane->setAlpha(0);
-        for (s32 i = 0; i < 9; i++) {
-            fn_804023D0(self->unk_0x020, self->unk_0x004->search(lbl_80476938[i]), self->mPaneAlpha[i]);
-        }
+        UnkStruct_803CE370_resetPaneAlphas(self);
         self->unk_0x020->unk_0x26 = 0;
     }
 

@@ -110,7 +110,52 @@ static inline f32 getLength(f32 x, f32 y) {
 }
 
 static inline s16 atan2s(f32 y, f32 x) {
-    f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * (32768.0f / 3.1415927f);
+    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8040E3A0(UnkStruct_8040B388* self) {
+    f32 x = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].x;
+    f32 y = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].y;
+    f32 dx = x - self->unk_0x394;
+    f32 dy = y - self->unk_0x398;
+    f32 speed = 3.4f + lbl_8050DB0C.unk_0x2BA / 100.0f;
+    f32 distance = getLength(dx, dy);
+
+    if (self->unk_0x664 != 0) {
+        if (distance < 50.0f + speed) {
+            self->unk_0x42C = 0;
+            self->unk_0x350 = 9;
+        } else {
+            self->unk_0x394 += speed * dx / distance;
+            self->unk_0x398 += speed * dy / distance;
+            self->unk_0x2B8->unkVirtual_0x14(0x20064);
+        }
+    } else if (distance < speed) {
+        self->unk_0x394 = x;
+        self->unk_0x398 = y;
+        self->unk_0x42C = 0;
+        self->unk_0x350 = 9;
+    } else {
+        self->unk_0x394 += speed * dx / distance;
+        self->unk_0x398 += speed * dy / distance;
+        self->unk_0x2B8->unkVirtual_0x14(0x20064);
+    }
+
+    if (self->unk_0x394 == x) {
+        self->unk_0x360 = 16;
+    } else {
+        u16 angle = atan2s(-dx, -dy);
+        if (angle < 0x2000 || angle >= 0xE000) {
+            self->unk_0x360 = 24;
+        } else if (angle >= 0x2000 && angle < 0x6000) {
+            self->unk_0x360 = 8;
+        } else if (angle >= 0x6000 && angle <= 0xA000) {
+            self->unk_0x360 = 16;
+        } else {
+            self->unk_0x360 = 0;
+        }
+    }
 }
 #pragma cplusplus reset

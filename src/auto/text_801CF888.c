@@ -34,6 +34,11 @@ static inline BOOL isZero(f32 x, f32 y) {
     return lengthSquared(x, y) <= lbl_8053EFE0 * lbl_80539D44[0];
 }
 
+static inline void scaleXY(f32* x, f32* y, f32 scale) {
+    *x *= scale;
+    *y *= scale;
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -51,28 +56,30 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
     if (!blocked) {
         f32 y = to->y - from->y;
         f32 x = to->x - from->x;
-        f32 length = lengthSquared(x, y);
-        BOOL isZero = length <= lbl_8053EFE0 * lbl_80539D44[0];
+        BOOL zero = isZero(x, y);
 
-        if (!isZero) {
+        if (!zero) {
             Vec2f start;
             Vec2f end;
-            f32 sin;
             f32 cos;
+            f32 sin;
             f32 offsetX;
             f32 offsetY;
+            f32 width;
+            f32 length = lengthSquared(x, y);
 
             if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
                 length = invSqrt(length);
                 x *= length;
                 y *= length;
             }
-            sin = lbl_8052EBC0[0xC000 >> 5].sin;
             cos = lbl_8052EBC0[0xC000 >> 5].cos;
+            sin = lbl_8052EBC0[0xC000 >> 5].sin;
+            width = lbl_8053EFF4;
             offsetX = x * cos - y * sin;
             offsetY = x * sin + y * cos;
-            offsetX *= lbl_8053EFF4;
-            offsetY *= lbl_8053EFF4;
+            offsetX *= width;
+            offsetY *= width;
 
             start.x = from->x;
             start.y = from->y;
@@ -84,14 +91,16 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             end.y += offsetY;
             blocked = fn_801CFA70(self, &start, &end, layer);
             if (!blocked) {
+                offsetX = -offsetX;
+                offsetY = -offsetY;
                 start.x = from->x;
                 start.y = from->y;
                 end.x = to->x;
                 end.y = to->y;
-                start.x += -offsetX;
-                start.y += -offsetY;
-                end.x += -offsetX;
-                end.y += -offsetY;
+                start.x += offsetX;
+                start.y += offsetY;
+                end.x += offsetX;
+                end.y += offsetY;
                 blocked = fn_801CFA70(self, &start, &end, layer);
             }
         }

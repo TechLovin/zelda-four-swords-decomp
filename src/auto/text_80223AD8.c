@@ -6,15 +6,6 @@
 #pragma cplusplus on
 extern "C" {
 extern f32 lbl_80539D44[]; /* __float_epsilon */
-extern const f32 lbl_8053FF08; /* 1.0f */
-extern const f32 lbl_8053FF10; /* -8.0f */
-extern const f32 lbl_8053FF1C; /* 0.0f */
-extern const f32 lbl_8053FF24;
-extern const f32 lbl_8053FF28; /* 32.0f */
-extern const f32 lbl_8053FF2C; /* 0.5f */
-extern const f32 lbl_8053FF30; /* 3.0f */
-extern const f32 lbl_8053FF34;
-extern const f32 lbl_8053FF38;
 }
 
 static inline f32 invSqrt(f32 x) {
@@ -142,15 +133,17 @@ void fn_8036D858(void* self, const Vec3f& pos);
 extern "C" void fn_80223AD8(UnkActor* self, s32 state) {
     switch (state) {
         case 5:
-            self->unk_0x258 = lbl_8053FF24;
+            self->unk_0x258 = 2.5f;
             fn_801D22A0(&self->mAnim, self->mDirection + 0x14, 2);
-            self->unk_0x2BC = fn_8013CC50(self->mLayer, self->mPos, 0x116, 0, 0, 0, 0, 1, lbl_8053FF08);
-            self->unk_0x2C0 = fn_8013CC50(self->mLayer, self->mPos, 0x115, 0, 0, 0, 0, 1, lbl_8053FF08);
+            self->unk_0x2BC = fn_8013CC50(self->mLayer, self->mPos, 0x116, 0, 0, 0, 0, 1, 1.0f);
+            self->unk_0x2C0 = fn_8013CC50(self->mLayer, self->mPos, 0x115, 0, 0, 0, 0, 1, 1.0f);
             break;
         case 6: {
-            self->unk_0x258 = lbl_8053FF1C;
-            self->mVelocity.set(-self->mVelocity.x, -self->mVelocity.y, lbl_8053FF1C);
-            self->mVelocity.z = lbl_8053FF38;
+            self->unk_0x258 = 0.0f;
+            self->mVelocity.set(-self->mVelocity.x, -self->mVelocity.y, 0.0f);
+            self->mVelocity.normalize();
+            self->mVelocity.scale(1.2f);
+            self->mVelocity.z = 4.0f;
             fn_801D22DC(&self->mAnim, self->mDirection + 0xC, 0, 0);
 
             if (!fn_801CD2F8(self->mLayer)) {
@@ -160,41 +153,43 @@ extern "C" void fn_80223AD8(UnkActor* self, s32 state) {
                     void* actor = fn_801F666C(fn_801F856C(), id);
 
                     if (actor != 0) {
-                        fn_8036D858(actor, self->getPos());
+                        fn_8036D858(actor, Vec3f(self->mPos));
                     }
                 }
             }
             fn_801F0E34(self, 0x400EB, 0);
 
-            Vec3f offset(lbl_8053FF1C, lbl_8053FF1C, lbl_8053FF1C);
+            Vec3f offset(0.0f, 0.0f, 0.0f);
             switch (self->mDirection) {
                 case 0:
                 case 1:
-                    offset.set(lbl_8053FF1C, lbl_8053FF10, lbl_8053FF1C);
-                    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053FF1C, lbl_8053FF38);
+                    offset.set(0.0f, -8.0f, 0.0f);
+                    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, 0.0f, 4.0f);
                     break;
                 default:
-                    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053FF38, lbl_8053FF1C);
+                    fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, 4.0f, 0.0f);
                     break;
             }
             fn_80134DE4(lbl_8053AAF8, 1, 0);
 
-            Vec3f direction(-self->mVelocity.x, -self->mVelocity.y, lbl_8053FF1C);
-            Vec3f pos(self->mPos + offset);
+            Vec3f direction(-self->mVelocity.x, -self->mVelocity.y, 0.0f);
+            direction.normalize();
+            Vec3f pos;
+            Vec3f_setSum(&pos, self->mPos, offset);
             if (self->mLayer < 8) {
-                fn_802F601C(lbl_8053AB10->unk_0x20, &pos, 3, &direction, lbl_8053FF08, lbl_8053FF08);
+                fn_802F601C(lbl_8053AB10->unk_0x20, &pos, 3, &direction, 1.0f, 1.0f);
             }
             break;
         }
         case 7:
         case 8:
-            self->unk_0x254 = lbl_8053FF1C;
-            self->unk_0x258 = lbl_8053FF1C;
-            self->mVelocity.x = lbl_8053FF1C;
-            self->mVelocity.y = lbl_8053FF1C;
+            self->unk_0x254 = 0.0f;
+            self->unk_0x258 = 0.0f;
+            self->mVelocity.x = 0.0f;
+            self->mVelocity.y = 0.0f;
             fn_801D22A0(&self->mAnim, self->mDirection, 0);
             if (state == 7) {
-                self->unk_0x2B8 = fn_8013CC50(self->mLayer, self->getPos(), 0x565, 0, 1, 0, 0, 1, lbl_8053FF2C);
+                self->unk_0x2B8 = fn_8013CC50(self->mLayer, Vec3f(self->mPos), 0x565, 0, 1, 0, 0, 1, 0.5f);
                 fn_801F0E34(self, 0x4000E, 0);
             }
             break;

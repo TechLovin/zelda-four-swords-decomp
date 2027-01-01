@@ -969,7 +969,7 @@ J3DTevStage* fn_800BE3F0(J3DTevStage* self) {
     return self;
 }
 
-void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info) {
+void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
     J3DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
                               info->mTevColorReg);
     J3DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
@@ -2040,6 +2040,36 @@ extern "C" int fn_800C1F90(J3DDrawBuffer* self, J3DMatPacket* packet) {
 s32 fn_800C20E8(void) {
     return 0xFFFF;
 }
+
+#pragma cplusplus on
+extern "C" int fn_800C20F4(J3DDrawBuffer* self, J3DMatPacket* packet) {
+    void* materialAnm = packet->mpMaterialAnm;
+    u32 index = (u32)materialAnm & (self->mEntryTableSize - 1);
+
+    if (materialAnm == NULL) {
+        return fn_800C1F90(self, packet);
+    }
+
+    packet->drawClear();
+    packet->mpShapePacket->drawClear();
+
+    if (self->mpBuffer[index] == NULL) {
+        self->mpBuffer[index] = packet;
+        return 1;
+    }
+
+    for (J3DMatPacket* entry = (J3DMatPacket*)self->mpBuffer[index]; entry != NULL; entry = (J3DMatPacket*)entry->mpNextPacket) {
+        if (entry->mpMaterialAnm == materialAnm) {
+            fn_800BC764(entry, packet->mpShapePacket);
+            return 0;
+        }
+    }
+
+    packet->mpNextPacket = self->mpBuffer[index];
+    self->mpBuffer[index] = packet;
+    return 1;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" int fn_800C22DC(J3DDrawBuffer* self, J3DMatPacket* packet) {

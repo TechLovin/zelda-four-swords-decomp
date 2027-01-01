@@ -3736,9 +3736,8 @@ void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        /* GXSetTevAlphaIn */
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
-void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
-
-static inline void J2DWindow_setTevMode(JUTTexture* texture, const JUTColor& black, const JUTColor& white) {
+extern "C" void fn_8005EBC4(s32 reg, GXColor color);                            /* GXSetTevColor */
+extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
@@ -3751,6 +3750,7 @@ static inline void J2DWindow_setTevMode(JUTTexture* texture, const JUTColor& bla
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
         fn_8005EB5C(0, 0, 0, 0, 1, 0);
         fn_8005F11C(1);
+        fn_8005F48C(1, 4, 5, 0xF);
     } else {
         fn_8005EF80(0, 0, 0, 0xFF);
         fn_8005EBC4(1, black);
@@ -3771,10 +3771,6 @@ static inline void J2DWindow_setTevMode(JUTTexture* texture, const JUTColor& bla
         fn_8005EB5C(1, 0, 0, 0, 1, 0);
         fn_8005F11C(2);
     }
-}
-
-extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
-    J2DWindow_setTevMode(texture, black, white);
     fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D);
     fn_8005F48C(1, 4, 5, 0xF);
 }

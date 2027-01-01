@@ -294,14 +294,6 @@ static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->y = y;
 }
 
-static inline void Vec2f_copy(Vec2f* dst, const Vec2f* src) {
-    f32 x = src->x;
-    f32 y = src->y;
-
-    dst->y = y;
-    dst->x = x;
-}
-
 static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
     u8 result = FALSE;
 

@@ -1389,6 +1389,16 @@ extern void* lbl_8049A8F8[]; /* J3DAnmTevRegKey vtable */
 extern void* lbl_8049A91C[]; /* J3DAnmColorFull vtable */
 extern void* lbl_8049A930[]; /* J3DAnmColor vtable */
 
+/* One axis of a joint: the number of frames and where they start in the scale, rotation and translation values */
+typedef struct J3DAnmTransformFullTable {
+    /* 0x0 */ u16 mScaleMaxFrame;
+    /* 0x2 */ u16 mScaleOffset;
+    /* 0x4 */ u16 mRotationMaxFrame;
+    /* 0x6 */ u16 mRotationOffset;
+    /* 0x8 */ u16 mTranslateMaxFrame;
+    /* 0xA */ u16 mTranslateOffset;
+} J3DAnmTransformFullTable; /* size = 0xC */
+
 typedef struct J3DAnmTransformFull {
     /* 0x00 */ J3DAnmTransform base;
     /* 0x20 */ void* mAnmTable;
@@ -7955,10 +7965,11 @@ extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
 
 #pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
-    u32 reg0, reg1, reg2;
+    s32 m10, m11, m12;
     s32 m00, m01, m02;
     u32 id;
-    s32 m10, m11, m12;
+    s8 scale;
+    u32 reg0, reg1, reg2;
 
     switch (mtxId) {
         case 1: /* GX_ITM_0 */
@@ -7991,15 +8002,12 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
     m12 = (s32)(1024.0f * offsetMtx[1][2]) & 0x7FF;
 
     GDOverflowCheck(15);
-    scaleExp += 17;
-    reg0 = (id * 3 + 6) << 24;
-    reg1 = (id * 3 + 7) << 24;
-    reg2 = (id * 3 + 8) << 24;
-    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22 | reg0;
-    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | reg1;
-    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | reg2;
+    scale = scaleExp + 17;
+    reg0 = m00 | m10 << 11 | (scale & 0x03) << 22 | (id * 3 + 6) << 24;
     GDWriteBPCmd(reg0);
+    reg1 = m01 | m11 << 11 | (scale & 0x0C) << 20 | (id * 3 + 7) << 24;
     GDWriteBPCmd(reg1);
+    reg2 = m02 | m12 << 11 | (scale & 0x30) << 18 | (id * 3 + 8) << 24;
     GDWriteBPCmd(reg2);
 }
 #pragma auto_inline reset

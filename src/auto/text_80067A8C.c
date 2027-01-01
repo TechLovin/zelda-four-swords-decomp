@@ -3201,9 +3201,11 @@ f32 fn_8007059C(f32 x) {
     return (f32)fn_8006FCD4(x);
 }
 
-void fn_80070354(void);
-void fn_800705C0(void) {
-    fn_80070354();
+f64 fn_80070354(f64 x); /* __ieee754_sqrt */
+
+/* sqrt */
+f64 fn_800705C0(f64 x) {
+    return fn_80070354(x);
 }
 
 void fn_800705E0(void) {

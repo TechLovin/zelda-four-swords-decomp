@@ -56,10 +56,6 @@ static inline void Vec2f_set(UnkVec2_80226AE0* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
-static inline u32 getTile(UnkVec2_80226AE0* pos, s32 layer) {
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, fn_80226BC4(pos, layer)) & 0x3FF;
-}
-
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;

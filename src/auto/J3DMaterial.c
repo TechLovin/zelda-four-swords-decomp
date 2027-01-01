@@ -438,7 +438,7 @@ static inline u8 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
 }
 
 static inline u16 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
-    return self->mTexMtxReg;
+    return self->mTexMtxReg & 0xFF;
 }
 
 static inline J3DTexCoord* J3DMaterial_getTexCoord(J3DMaterial* self, u32 index) {

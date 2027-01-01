@@ -176,7 +176,8 @@ typedef struct JPABaseShapeData {
     /* 0x08 */ u32 mFlags; // 0x400000: children are drawn before their parents, 0x1000000: texture coordinate animation
     /* 0x0C */ s16 mPrmClrAnmOffset;
     /* 0x0E */ s16 mEnvClrAnmOffset;
-    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x10 */ f32 mBaseSizeX;
+    /* 0x14 */ f32 mBaseSizeY;
     /* 0x18 */ u16 mBlendModeCfg; // type: 2 bits, source: 4, destination: 4, logic op: 4
     /* 0x1A */ u8 mAlphaCompareCfg; // compare 0: 3 bits, op: 2, compare 1: 3
     /* 0x1B */ u8 mAlphaRef0;

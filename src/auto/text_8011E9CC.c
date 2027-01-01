@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 
@@ -55,4 +56,54 @@ static inline u8 isOnPlayerLayer(UnkActor_8011E9CC* self) {
     return FALSE;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8011E9CC(UnkActor_8011E9CC* self) {
+    s32 i;
+    s32 index;
+
+    switch (self->mState) {
+    case 2:
+        break;
+    case 0:
+        if (self->unk_vt3C() && !self->unk_vt34()) {
+            self->mState = 1;
+            break;
+        }
+        self->mTimer++;
+        if (self->mTimer >= self->mInterval) {
+            index = fn_801CD664(4);
+            if (self->mInOrder == 1) {
+                index = self->mNext++;
+                if (self->mNext >= 4) {
+                    self->mNext = 0;
+                }
+            }
+            if (self->mFlags[index] != 0) {
+                for (i = 0; i < 4; i++) {
+                    if (i != index && self->mFlags[i] != self->mFlags[index]) {
+                        fn_802D8050(fn_802D6A9C(), self->mFlags[i], FALSE, 0xFF);
+                    }
+                }
+                fn_802D8050(fn_802D6A9C(), self->mFlags[index], TRUE, 0xFF);
+            }
+            self->mTimer = 0;
+        }
+        if (self->mInterval == 0) {
+            self->mState = 2;
+            fn_801F3668(self);
+        }
+        break;
+    case 1:
+        if (self->mInterval == 0 && isOnPlayerLayer(self)) {
+            self->mState = 0;
+        } else if (!self->unk_vt3C()) {
+            self->mState = 0;
+        } else if (self->unk_vt34()) {
+            self->mState = 0;
+        }
+        break;
+    }
+}
 #pragma cplusplus reset

@@ -25,12 +25,6 @@ extern u8 lbl_80539EA0[8];
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
-static inline void restartAnim(UnkActor* self) {
-    self->mPrevAnim = self->mAnim;
-    self->mAnimTimer = 0;
-    self->mAnimIndex = 0;
-}
-
 void fn_800FA6B0(UnkActor* self) {
     if (self->mPrevAnim != self->mAnim) {
         self->mPrevAnim = self->mAnim;

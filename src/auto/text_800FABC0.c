@@ -202,11 +202,8 @@ static inline void requestUnk178(UnkStruct_8053AB10_24* camera) {
 
 #pragma cplusplus on
 extern "C" void fn_800FABC0(UnkActor* self) {
-    self->unk_0x070.left = lbl_8053C068;
-    self->unk_0x070.top = lbl_8053C06C + self->mPos.z;
-    self->unk_0x070.right = lbl_8053C070;
-    self->unk_0x070.bottom = lbl_8053C064 + self->mPos.z;
-    if (self->unkVirtual_0x2C(lbl_8053BFAC, lbl_8053C060, lbl_8053C048)) {
+    UnkRect_set(&self->unk_0x070, -21.0f, -35.0f + self->mPos.z, 22.0f, -2.0f + self->mPos.z);
+    if (self->unkVirtual_0x2C(0.0f, -20.0f, 50.0f)) {
         return;
     }
     if (!(self->mFlags & 1)) {
@@ -303,9 +300,9 @@ extern "C" void fn_800FABC0(UnkActor* self) {
         } else {
             self->mVelocity.z -= lbl_8053C00C;
             self->mPos.z += self->mVelocity.z;
-            if (self->mPos.z <= lbl_8053BFAC) {
-                self->mPos.z = lbl_8053BFAC;
-                self->mVelocity.z = lbl_8053BFAC;
+            if (self->mPos.z <= 0.0f) {
+                self->mPos.z = 0.0f;
+                self->mVelocity.z = 0.0f;
             }
             self->unk_0x234++;
         }

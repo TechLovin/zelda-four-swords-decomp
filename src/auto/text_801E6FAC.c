@@ -63,3 +63,61 @@ void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 f32 fn_80210AF8(s32 index); /* y offset */
 f32 fn_80210B34(s32 index); /* x offset */
 s32 fn_802BA9F8(void* actor); /* the 'FIRE' actor's state */
+
+s32 fn_801E6FAC(UnkActor* self) {
+    s32 id;
+    s32 fireId = -1;
+
+    if (self->mState == 0 && self->unk_0x2AC == -1) {
+        Vec2f offset;
+        f32 left = self->unk_0x060.left;
+        f32 top = self->unk_0x060.top;
+        f32 right = self->unk_0x060.right;
+        f32 bottom = self->unk_0x060.bottom;
+        f32 x = fn_80210B34(self->mDirection);
+        f32 y = fn_80210AF8(self->mDirection);
+
+        self->unk_0x060.left = x - lbl_8053F650;
+        self->unk_0x060.top = y - lbl_8053F650;
+        self->unk_0x060.right = x + lbl_8053F650;
+        self->unk_0x060.bottom = y + lbl_8053F650;
+        fn_801E9C00(self->mAngle, &offset);
+        self->unk_0x060.left += offset.x;
+        self->unk_0x060.top += offset.y;
+        self->unk_0x060.right += offset.x;
+        self->unk_0x060.bottom += offset.y;
+        fireId = fn_801E9B58(self);
+        if (fireId >= 0) {
+            fn_801E728C(self, 1);
+        }
+        self->unk_0x060.left = left;
+        self->unk_0x060.top = top;
+        self->unk_0x060.right = right;
+        self->unk_0x060.bottom = bottom;
+    }
+    if (self->unk_0x060.right - self->unk_0x060.left > lbl_8053F5C4 &&
+        self->unk_0x060.bottom - self->unk_0x060.top > lbl_8053F5C4) {
+        id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F5C8);
+        if (id >= 0 && id != self->mId && id != fireId) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                if (actor->mType == 'FIRE' && fn_802BA9F8(actor) == 1) {
+                    if (self->mState == 0) {
+                        fn_801E728C(self, 2);
+                    }
+                } else if (actor->mType == 'SWBM') {
+                    fn_801CB538(self->mLayer, &actor->mPos, 0, 0);
+                } else if (fn_801EAC54(self->unk_0x1DC, actor->mId)) {
+                    switch (actor->mType) {
+                    case 'FIRE':
+                        fn_801F0E34(self, 0x3002E, 0);
+                        break;
+                    }
+                }
+                actor->unk_0x164 = 1;
+            }
+        }
+    }
+    return 0;
+}

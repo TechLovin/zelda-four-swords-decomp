@@ -68,39 +68,33 @@ static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
+    UnkRect rect;
     u8 result;
-    f32 y2;
-    f32 x2;
-    f32 y1;
-    f32 x1;
 
-    x1 = a->x1;
-    y1 = a->y1;
-    x2 = a->x2;
-    y2 = a->y2;
+    UnkRect_copy(&rect, a);
 
-    if (a->x1 <= b->x1) {
-        x1 = b->x1;
+    if (rect.x1 <= b->x1) {
+        rect.x1 = b->x1;
     }
-    if (a->y1 <= b->y1) {
-        y1 = b->y1;
+    if (rect.y1 <= b->y1) {
+        rect.y1 = b->y1;
     }
-    if (a->x2 >= b->x2) {
-        x2 = b->x2;
+    if (rect.x2 >= b->x2) {
+        rect.x2 = b->x2;
     }
-    if (a->y2 >= b->y2) {
-        y2 = b->y2;
+    if (rect.y2 >= b->y2) {
+        rect.y2 = b->y2;
     }
     result = FALSE;
-    if (x2 >= x1 && y2 >= y1) {
+    if (rect.x2 >= rect.x1 && rect.y2 >= rect.y1) {
         result = TRUE;
     }
     return result;
 }
 
 u8 fn_802738F0(UnkPlayer* player, const UnkRect* area, UnkVec2f* pos, u8 checkOuter, u8 useAverage) {
-    UnkRect inner;
     UnkRect outer;
+    UnkRect inner;
     s32 innerLayer;
     s32 outerLayer;
 

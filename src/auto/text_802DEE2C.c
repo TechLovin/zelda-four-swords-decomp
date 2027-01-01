@@ -34,7 +34,11 @@ void fn_802DEE2C(void) {
     s32 i;
     s32 j;
     s32 k;
-    s32 index;
+    s32 l;
+    s32 m;
+    s32 x;
+    s32 y;
+    s32 z;
 
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
@@ -46,28 +50,4 @@ void fn_802DEE2C(void) {
         }
     }
 
-    index = 0;
-    for (i = 0; i < 16; i++) {
-        for (j = 0; j < 2; j++) {
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12F68[index] = 0;
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12FE8[index] = 0;
-            index++;
-        }
-    }
-
-    for (i = 0; i < 32; i++) {
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x348[i] = 0;
-    }
-
-    for (i = 0; i < 8; i++) {
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[i] = 0;
-    }
-
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 10; j++) {
-            for (k = 0; k < 32; k++) {
-                lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[i][j][k] = 0;
-            }
-        }
-    }
 }

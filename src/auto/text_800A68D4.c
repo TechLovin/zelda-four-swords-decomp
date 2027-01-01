@@ -1160,10 +1160,16 @@ struct J2DAnmVisibilityFull {
     /* 0x18 */ u8* mValues;
 };
 
+#pragma cplusplus on
+struct J2DResReference;
+
 typedef struct J2DScreen {
-    /* 0x000 */ u8 unk_0x000[0x110];
+    /* 0x000 */ u8 unk_0x000[0x108];
+    /* 0x108 */ J2DResReference* mTexRes;
+    /* 0x10C */ J2DResReference* mFontRes;
     /* 0x110 */ JUTNameTab* mNameTable;
 } J2DScreen;
+#pragma cplusplus reset
 
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */

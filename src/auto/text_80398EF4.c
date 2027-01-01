@@ -58,7 +58,7 @@ struct UnkStruct_80398EF4 {
     void addDoubleCharacter(int chr, f32 ratio) {
         JUTFontWidth width;
         mFont->getWidthEntry(chr, &width);
-        mLineWidth[mLine] += lbl_80543220 * (ratio * (mScaleX * width.field_0x1));
+        mLineWidth[mLine] += lbl_80543220 * (ratio * (mScaleX * (s32)width.field_0x1));
         mLineSpacing[mLine] += lbl_80543294;
         mLineCharCount[mLine]++;
     }

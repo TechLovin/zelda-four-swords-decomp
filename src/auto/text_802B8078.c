@@ -54,3 +54,86 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
+
+static inline s32 UnkActor_getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
+void fn_802B8078(UnkActor* self) {
+    self->mPlayerLayer = fn_8023DE58(self->mPlayer);
+    if (self->mPlayerLayer < 8) {
+        if (self->mLayer >= 8) {
+            Vec3f pos;
+
+            Vec3f_copy(&self->mPos, &self->unk_0x28C);
+            self->mLayer = self->mPlayerLayer;
+            pos.x = self->mPos.x;
+            pos.y = self->mPos.y;
+            pos.z = self->mPos.z;
+            pos.y += lbl_80540AB8;
+            pos.z += lbl_80540AD4;
+            fn_8013CC50(self->mLayer, &pos, 0x17D, 1, 0, NULL, NULL, 1, lbl_80540ACC);
+            fn_8015F8FC(lbl_8053AB10->unk_0x30, self->mLayer, &self->mPos, 3);
+            self->mTimer = 50;
+            self->unk_0x24C = 0;
+            self->mState = 4;
+        } else {
+            self->mState = 2;
+            self->mTimer = 300;
+        }
+    } else if (self->mLayer >= 8) {
+        if (self->mPlayerLayer == self->mLayer) {
+            self->mState = 7;
+            self->mTimer = 300;
+        } else {
+            Vec3f pos;
+
+            Vec3f_copy(&self->mPos, &self->unk_0x28C);
+            self->mLayer = self->mPlayerLayer;
+            pos.x = self->mPos.x;
+            pos.y = self->mPos.y;
+            pos.z = self->mPos.z;
+            pos.y += lbl_80540AB8;
+            pos.z += lbl_80540AD4;
+            fn_8013CC50(self->mLayer, &pos, 0x17D, 1, 0, NULL, NULL, 1, lbl_80540ACC);
+            fn_8015F8FC(lbl_8053AB10->unk_0x30, self->mLayer, &self->mPos, 3);
+            self->mTimer = 50;
+            self->unk_0x24C = 0;
+            self->mState = 4;
+        }
+    } else {
+        Vec3f pos;
+        Vec3f spawnPos;
+
+        pos.x = self->mPos.x;
+        pos.y = self->mPos.y;
+        pos.z = self->mPos.z;
+        pos.y += lbl_80540AB8;
+        pos.z += lbl_80540AD4;
+        fn_8013CC50(self->mLayer, &pos, 0x17D, 1, 0, NULL, NULL, 1, lbl_80540ACC);
+        fn_8015F8FC(lbl_8053AB10->unk_0x30, self->mLayer, &self->mPos, 3);
+        Vec3f_copy(&self->unk_0x28C, &self->mPos);
+        Vec3f_copy(&self->mPos, fn_8023E724(self->mPlayer));
+        self->mLayer = self->mPlayerLayer;
+        self->mTimer = 180;
+        self->unk_0x24C = 0;
+        self->mState = 5;
+
+        spawnPos.x = self->mPos.x - lbl_80540AD4;
+        spawnPos.y = self->mPos.y - lbl_80540AD4;
+        spawnPos.z = self->mPos.z;
+        fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
+        spawnPos.x = self->mPos.x + lbl_80540AD4;
+        spawnPos.y = self->mPos.y - lbl_80540AD4;
+        spawnPos.z = self->mPos.z;
+        fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
+        spawnPos.x = self->mPos.x - lbl_80540AD4;
+        spawnPos.y = self->mPos.y + lbl_80540AD4;
+        spawnPos.z = self->mPos.z;
+        fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
+        spawnPos.x = self->mPos.x + lbl_80540AD4;
+        spawnPos.y = self->mPos.y + lbl_80540AD4;
+        spawnPos.z = self->mPos.z;
+        fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
+    }
+}

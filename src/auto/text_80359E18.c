@@ -98,9 +98,6 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_8053A1B8[2]; /* texture names by type */
 extern const char lbl_804724E0[];   /* "otosiana_bg_s.bti" */
 extern SinCosEntry lbl_8052EBC0[];  /* JMath sin/cos table, 2048 entries */
-extern const f32 lbl_8054286C;      /* 0.0f */
-extern const f32 lbl_80542878;      /* 1.0f */
-extern const f32 lbl_805428B8;      /* 1.5f */
 
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */
 }

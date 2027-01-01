@@ -64,6 +64,18 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+/* clears unk_0x278 once fn_80230360 holds for every player */
+static inline void clear278IfAllReady(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (!fn_80230360(i)) {
+            return;
+        }
+    }
+    self->unk_0x278 = 0;
+}
+
 static inline BOOL areAllPlayersReady(void) {
     s32 i;
 
@@ -75,3 +87,65 @@ static inline BOOL areAllPlayersReady(void) {
     return TRUE;
 }
 
+void fn_80130FAC(UnkActor* self, s32 state) {
+    s32 i;
+
+    self->mState = state;
+    switch (self->mState) {
+        case 0:
+            break;
+        case 1:
+            fn_80230FD0(self->unk_0x26C, 0x20035);
+            break;
+        case 2:
+            self->unk_0x27C = lbl_8053CCDC;
+            fn_80230FD0(0, 0x20036);
+            fn_80134DE4(lbl_8053AAF8, 1, 0);
+            fn_8037AE00(lbl_8053AD70);
+            break;
+        case 3:
+            Vec3f_copy(&self->unk_0x290, fn_8023E32C(0));
+            if (areAllPlayersReady()) {
+                self->unk_0x278 = 0;
+            }
+            for (i = 0; i < 4; i++) {
+                fn_80230498(i, &self->unk_0x290, 0xB0, 0, -0x80, -0x80, 1);
+            }
+            break;
+        case 4:
+            for (i = 0; i < 4; i++) {
+                fn_80230498(i, fn_8023E724(i), fn_8023CBC0(i), 0xFF, -0x80, -0x80, 1);
+            }
+            for (i = 0; i < 4; i++) {
+                fn_80230FD0(i, 0x10003);
+            }
+            self->unk_0x27C = lbl_8053CCB4;
+            fn_802F601C(lbl_8053AB10->unk_0x20, &self->unk_0x290, 1, NULL, lbl_8053CCA8, lbl_8053CCE0);
+            fn_8013CC50(0, &self->unk_0x290, 0x17D, 1, 0, NULL, NULL, 1, lbl_8053CCA8);
+            break;
+        case 5:
+            break;
+        case 6:
+            fn_80230534(0);
+            fn_802D9FF4(fn_802D6A9C(), self->unk_0x270, self->unk_0x274);
+            fn_80136798(lbl_8053AAF8, 0xD, 0);
+            fn_8037AE30(lbl_8053AD70);
+            break;
+        case 7:
+            fn_8023077C();
+            self->unk_0x278 = 0;
+            for (i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(i));
+                pos.z = lbl_8053CCCC;
+                fn_80230498(i, &pos, 0xB0, 0xFF, -0x80, -0x80, 1);
+            }
+            self->unk_0x27C = lbl_8053CCA0;
+            break;
+        case 8:
+            fn_80230534(0);
+            break;
+    }
+    self->unk_0x11C = 0;
+}

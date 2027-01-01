@@ -82,9 +82,7 @@ static inline s32 UnkActor_getLayer(const UnkActor* self) {
     return self->mLayer;
 }
 
-static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
-}
+
 
 void fn_80315C84(UnkActor* self) {
     Rect rect;
@@ -95,7 +93,7 @@ void fn_80315C84(UnkActor* self) {
 
     if (self->mTimer <= 0) {
         self->mTimer = 20;
-        if (self->mPlayerIndex < 0 || !isPlayerOnLayer(self->mPlayerIndex, self->mLayer)) {
+        if (self->mPlayerIndex < 0 || fn_8023DE58(self->mPlayerIndex) != UnkActor_getLayer(self)) {
             fn_801EE558(self, &direction, &distance, 0);
         } else {
             fn_801EE558(self, &direction, &distance, self->mPlayerIndex + 1);

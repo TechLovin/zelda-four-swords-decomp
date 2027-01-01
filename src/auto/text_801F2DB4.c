@@ -67,10 +67,8 @@ static inline u8 UnkActor_matchesType(UnkActor* actor, u32 type, u32 excludedTyp
     if ((type == 'NULL' || type == actor->mType) && (excludedType == 'NULL' || excludedType != actor->mType)) {
         matches = TRUE;
         if (excludedTypes != NULL) {
-            const u32* excluded;
-
-            for (excluded = excludedTypes; *excluded != 'NULL'; excluded++) {
-                if (*excluded == actor->mType) {
+            for (; *excludedTypes != 'NULL'; excludedTypes++) {
+                if (*excludedTypes == actor->mType) {
                     matches = FALSE;
                     break;
                 }
@@ -78,4 +76,40 @@ static inline u8 UnkActor_matchesType(UnkActor* actor, u32 type, u32 excludedTyp
         }
     }
     return matches;
+}
+
+u8 fn_801F2DB4(UnkActor* self, u32 type, u32 excludedType, const u32* excludedTypes) {
+    u8 result = FALSE;
+    s32 id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F748);
+
+    if (id >= 0 && id != self->mId) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (UnkActor_matchesType(actor, type, excludedType, excludedTypes)) {
+            Vec3f pos;
+
+            Vec3f_copy(&pos, &self->mPos);
+            Vec3f_subFrom(&pos, &actor->unk_0x03C);
+            result = fn_801F37AC(self, actor->unk_0x118, &pos, 0, actor->unk_0x168, actor->unk_0x110);
+        } else if (excludedType != 'HBMB') {
+            result = TRUE;
+            switch (actor->mType) {
+                case 'SWBM':
+                    fn_801CB538(self->mLayer, &actor->mPos, 0, 0);
+                    break;
+                case 'FIRE':
+                    if (fn_801EAC54(self->unk_0x1DC, actor->mId)) {
+                        fn_801CB538(self->mLayer, &actor->mPos, 0, 0);
+                        fn_8013CC50(self->mLayer, &actor->mPos, 0x19D, 0, 0, NULL, NULL, 1, lbl_8053F774);
+                    }
+                    break;
+            }
+        } else {
+            result = FALSE;
+        }
+        if (result) {
+            actor->unk_0x164 = 1;
+        }
+    }
+    return result;
 }

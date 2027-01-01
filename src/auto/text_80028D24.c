@@ -517,7 +517,7 @@ void fn_8004F538(u32 startAddr, u32 length); // AIInitDMA
 typedef void (*JASSubFrameCallback)(s16* buffer, u32 count);
 
 extern JASSubFrameCallback lbl_8053A2F0; // called after each DSP frame
-void fn_8002CE0C(s16* left, s16* right); // JASDsp::syncFrame's buffers
+void fn_8002CE0C(u32 subFrames, s16* left, s16* right); // JASDsp::syncFrame
 
 extern JASMixCallback lbl_8053A2FC; // sMixCallback
 extern s32 lbl_80539BC4;            // sMixMode

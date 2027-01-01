@@ -1898,46 +1898,6 @@ static inline void search_name_part(const u8* src, u8* dst, s32 dstLength) {
 }
 #pragma cplusplus reset
 
-/* JUTException::searchPartialModule */
-static inline u8 searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
-                                     u32* nameOffset) {
-    OSModuleInfo* module;
-
-    if (address == 0) {
-        return FALSE;
-    }
-
-    module = OS_MODULE_LIST_HEAD;
-    while (module != NULL) {
-        OSSectionInfo* section = (OSSectionInfo*)module->sectionInfoOffset;
-        u32 i;
-
-        for (i = 0; i < module->numSections; section++, i++) {
-            if (section->size != 0) {
-                u32 start = section->offset & ~1;
-
-                if (start <= address && address < start + section->size) {
-                    if (moduleId != NULL) {
-                        *moduleId = module->id;
-                    }
-                    if (sectionId != NULL) {
-                        *sectionId = i;
-                    }
-                    if (sectionOffset != NULL) {
-                        *sectionOffset = address - start;
-                    }
-                    if (nameOffset != NULL) {
-                        *nameOffset = module->nameOffset;
-                    }
-                    return TRUE;
-                }
-            }
-        }
-        module = module->next;
-    }
-    return FALSE;
-}
-
 u32 PPCMfmsr(void);
 void PPCMtmsr(u32 msr);
 BOOL OSDisableInterrupts(void);

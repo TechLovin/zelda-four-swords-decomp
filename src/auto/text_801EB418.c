@@ -74,18 +74,6 @@ static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
     *outY = rotatedY;
 }
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
-static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 static inline void updateEffect(JPABaseEmitter** effect, const Vec3f* pos, s32 layer, s32 priority) {
     fn_8013CB44(*effect, pos, layer, priority, 1);
 }

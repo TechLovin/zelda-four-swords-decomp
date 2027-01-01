@@ -10272,6 +10272,29 @@ s32 fn_80053818(void) {
 }
 #pragma dont_inline reset
 
+typedef struct CARDDecParam {
+    /* 0x0 */ u8* inputAddr;
+    /* 0x4 */ u32 inputLength;
+    /* 0x8 */ u32 aramAddr;
+    /* 0xC */ u8* outputAddr;
+} CARDDecParam; // size 0x10
+
+extern void fn_8005660C(s32 chan, s32 result); // __CARDMountCallback
+
+// Advances the card's scramble register by rshift bits
+static inline u32 exnor(u32 data, u32 rshift) {
+    u32 wk;
+    u32 w;
+    u32 i;
+
+    w = data;
+    for (i = 0; i < rshift; i++) {
+        wk = ~(w ^ (w << 7) ^ (w << 15) ^ (w << 23));
+        w = (w << 1) | ((wk >> 30) & 0x00000002);
+    }
+    return w;
+}
+
 void fn_80054434(void* task) {
     s32 chan;
     CARDControl* card;

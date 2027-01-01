@@ -26,3 +26,32 @@ static inline void GXColor_set(GXColor* dst, GXColor src) {
     dst->b = src.b;
     dst->a = src.a;
 }
+
+void fn_80161F98(UnkActor* self, s32 colorType, s32 duration) {
+    s32 i;
+
+    if (self->mColorType != colorType) {
+        if (self->mColorType < 0) {
+            GXColor_set(&self->mColors[0], lbl_804661E0[colorType][0]);
+            GXColor_set(&self->mColors[1], lbl_804661E0[colorType][1]);
+            GXColor_set(&self->mColors[2], lbl_804661E0[colorType][2]);
+        }
+        self->mColorType = colorType;
+        if (self->mFadeTimer < 0) {
+            self->mFadeTimer = 0;
+        } else {
+            self->mFadeTimer = duration;
+        }
+    } else if (self->mFadeTimer > 0) {
+        f32 ratio = 1.0f / self->mFadeTimer;
+        f32 rest = 1.0f - ratio;
+
+        for (i = 0; i < 3; i++) {
+            self->mColors[i].r = self->mColors[i].r * rest + ratio * lbl_804661E0[self->mColorType][i].r;
+            self->mColors[i].g = self->mColors[i].g * rest + ratio * lbl_804661E0[self->mColorType][i].g;
+            self->mColors[i].b = self->mColors[i].b * rest + ratio * lbl_804661E0[self->mColorType][i].b;
+            self->mColors[i].a = self->mColors[i].a * rest + ratio * lbl_804661E0[self->mColorType][i].a;
+        }
+        self->mFadeTimer--;
+    }
+}

@@ -433,6 +433,18 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
+static inline u8 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
+    return self->mInfo.mTexGenMtx & 0xFF;
+}
+
+static inline u16 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
+    return self->mTexMtxReg & 0xFF;
+}
+
+static inline J3DTexCoord* J3DMaterial_getTexCoord(J3DMaterial* self, u32 index) {
+    return self->mTexGenBlock->getTexCoord(index);
+}
+
 static inline void J3DMaterial_copy(J3DMaterial* self, J3DMaterial* other) {
     self->mColorBlock->reset(other->mColorBlock);
     self->mTexGenBlock->reset(other->mTexGenBlock);
@@ -1518,6 +1530,28 @@ void fn_800BF700(J3DMaterial* self) {
     shape->mCurrentMtx.mMtxIdxRegA = self->mCurrentMtx.mMtxIdxRegA;
     shape->mCurrentMtx.mMtxIdxRegB = self->mCurrentMtx.mMtxIdxRegB;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800BF718(J3DMaterial* self) {
+    if (!(lbl_80536C50.mFlags & 0x40000000)) {
+        J3DCurrentMtx_setCurrentTexMtx(
+            &self->mCurrentMtx,
+            self->mTexGenBlock->getTexCoord(0)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(1)->mInfo.mTexGenMtx,
+            self->mTexGenBlock->getTexCoord(2)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(3)->mInfo.mTexGenMtx,
+            self->mTexGenBlock->getTexCoord(4)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(5)->mInfo.mTexGenMtx,
+            self->mTexGenBlock->getTexCoord(6)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(7)->mInfo.mTexGenMtx);
+    } else {
+        J3DCurrentMtx_setCurrentTexMtx(
+            &self->mCurrentMtx,
+            self->mTexGenBlock->getTexCoord(0)->mTexMtxReg, self->mTexGenBlock->getTexCoord(1)->mTexMtxReg,
+            self->mTexGenBlock->getTexCoord(2)->mTexMtxReg, self->mTexGenBlock->getTexCoord(3)->mTexMtxReg,
+            self->mTexGenBlock->getTexCoord(4)->mTexMtxReg, self->mTexGenBlock->getTexCoord(5)->mTexMtxReg,
+            self->mTexGenBlock->getTexCoord(6)->mTexMtxReg, self->mTexGenBlock->getTexCoord(7)->mTexMtxReg);
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 s32 fn_800BF9AC(void) {
     return 0;

@@ -152,7 +152,7 @@ struct J2DTevBlock {
     /* 0x80 */ virtual bool insertTexture(u32 index, JUTTexture* texture);
     /* 0x84 */ virtual void unk_0x84();
     /* 0x88 */ virtual void unk_0x88();
-    /* 0x8C */ virtual void unk_0x8C();
+    /* 0x8C */ virtual bool removeTexture(u32 index);
     /* 0x90 */ virtual void unk_0x90();
     /* 0x94 */ virtual bool setFont(struct JUTFont* font);
     /* 0x98 */ virtual bool setPalette(u32 index, JUTPalette* palette);

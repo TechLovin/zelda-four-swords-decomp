@@ -127,7 +127,7 @@ extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
             break;
         case 1:
             fn_8022FE80(player, self->mLayer, self->mId, 0, 0);
-            if (fn_8022FD8C(self->mId) == (s32)player) {
+            if (fn_8022FD8C(self->mId) == player) {
                 if (fn_8038C678(player, self->mMessage, self->mId, self->mLayer, self->mPos, 0x10)) {
                     self->mState = 2;
                 } else {

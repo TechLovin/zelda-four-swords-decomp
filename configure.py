@@ -344,7 +344,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8007B1F4.c"),
             Object(NonMatching, "auto/text_8007B694.c"),
             Object(NonMatching, "auto/JKRDvdFile.c"),
-            Object(NonMatching, "auto/text_8007ED18.c"),
+            Object(Matching, "auto/text_8007ED18.c"),
             Object(NonMatching, "auto/text_8007FB14.c"),
             Object(NonMatching, "JKRDvdRipper.c"),
             Object(NonMatching, "auto/text_80081400.c"),

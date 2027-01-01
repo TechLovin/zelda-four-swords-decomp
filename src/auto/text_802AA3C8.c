@@ -86,3 +86,96 @@ u8 fn_802D800C(void* self, s32 bit);
 void fn_802FA160(void* arg0, void* sch, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802AA3C8(UnkActor_802AA868* self);
 }
+
+void fn_802AA3C8(UnkActor_802AA868* self) {
+    switch (self->unk_0x230) {
+        case 0:
+            if (self->unkVirtual_0x34() == 1) {
+                fn_802A3948(lbl_8053AC98, self->mPos, 0, self->mLayer, 0x38);
+
+                s32 upperLayer = self->mLayer + 1;
+                UnkVec3 upperPos(self->mPos.x, self->mPos.y - lbl_80540888, lbl_8054088C);
+                fn_802A3948(lbl_8053AC98, upperPos, 0, upperLayer, 0x39);
+
+                fn_801F0E34(self, 0x30016, 0);
+                if (self->mLayer < 8) {
+                    self->unk_0x230 = 2;
+                    self->unk_0x240 = 2;
+                } else {
+                    void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                    fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0, 0, 0x40, 0xC0);
+                    self->unk_0x230 = 1;
+                }
+            }
+            break;
+        case 1:
+            if (fn_802D800C(fn_802D6A9C(), self->unk_0x234)) {
+                fn_801F0D20(self, 3);
+                self->unk_0x230 = 4;
+            }
+            break;
+        case 2:
+            self->unk_0x240--;
+            if (self->unk_0x240 == 0) {
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0xC0, 0, 0x40, 0xC0);
+                fn_801F0E34(self, 0x30016, 0);
+                self->unk_0x230 = 3;
+                self->unk_0x240 = 2;
+            }
+            break;
+        case 3:
+            self->unk_0x240--;
+            if (self->unk_0x240 == 0) {
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0, 0, 0x40, 0xC0);
+                self->unk_0x230 = 1;
+                self->unk_0x240 = 2;
+            }
+            break;
+        case 4:
+            self->unk_0x240--;
+            if (self->unk_0x240 == 0) {
+                if (self->mLayer < 8) {
+                    void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                    fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0xC0, 0, 0x40, 0xC0);
+                    self->unk_0x230 = 5;
+                    self->unk_0x240 = 2;
+                } else {
+                    fn_802A3884(lbl_8053AC98, self->mPos, 0, self->mLayer, self->mTile);
+
+                    s32 upperLayer = self->mLayer + 1;
+                    UnkVec3 upperPos(self->mPos.x, self->mPos.y - lbl_80540888, lbl_8054088C);
+                    fn_802A3884(lbl_8053AC98, upperPos, 0, upperLayer, 0);
+
+                    void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                    fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0x180, 0, 0x40, 0xC0);
+                    if (self->unk_0x23C == 0) {
+                        fn_801F35AC(self);
+                    } else {
+                        self->unk_0x11C = 0;
+                    }
+                }
+                fn_801F0E34(self, 0x30015, 0);
+            }
+            break;
+        case 5:
+            self->unk_0x240--;
+            if (self->unk_0x240 == 0) {
+                fn_802A3884(lbl_8053AC98, self->mPos, 0, self->mLayer, self->mTile);
+
+                s32 upperLayer = self->mLayer + 1;
+                UnkVec3 upperPos(self->mPos.x, self->mPos.y - lbl_80540888, lbl_8054088C);
+                fn_802A3884(lbl_8053AC98, upperPos, 0, upperLayer, 0);
+
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C860);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0x180, 0, 0x40, 0xC0);
+                if (self->unk_0x23C == 0) {
+                    fn_801F35AC(self);
+                } else {
+                    self->unk_0x11C = 0;
+                }
+            }
+            break;
+    }
+}

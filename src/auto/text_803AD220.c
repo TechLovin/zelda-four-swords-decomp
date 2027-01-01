@@ -59,9 +59,11 @@ extern "C" void fn_803AD220(UnkActor_803AD220* self) {
     if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
         if (self->mTimer >= 60) {
             self->unk_0x09C->mVisible = FALSE;
-            self->unk_0x09C->move(fn_80095FB4(self->unk_0x09C)->x0, self->unk_0x404);
+            f32 x = fn_80095FB4(self->unk_0x09C)->x0;
+            self->unk_0x09C->move(x, self->unk_0x404);
             self->unk_0x098->mVisible = TRUE;
-            self->unk_0x098->move(fn_80095FB4(self->unk_0x098)->x0, self->unk_0x408);
+            x = fn_80095FB4(self->unk_0x098)->x0;
+            self->unk_0x098->move(x, self->unk_0x408);
             fn_80458880(lbl_8053AF80, 0x2C, -1);
         }
         self->mTimer = 0;
@@ -78,17 +80,21 @@ extern "C" void fn_803AD220(UnkActor_803AD220* self) {
         self->mState = 0x1A;
     } else if (timer >= 138) {
         f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
-        self->unk_0x09C->move(fn_80095FB4(self->unk_0x09C)->x0, self->unk_0x404 + offset);
+        f32 x = fn_80095FB4(self->unk_0x09C)->x0;
+        self->unk_0x09C->move(x, self->unk_0x404 + offset);
         if (self->mTimer == 138) {
             self->unk_0x09C->mVisible = FALSE;
             self->unk_0x098->mVisible = TRUE;
-            self->unk_0x098->move(fn_80095FB4(self->unk_0x098)->x0, self->unk_0x408 + offset);
+            x = fn_80095FB4(self->unk_0x098)->x0;
+            self->unk_0x098->move(x, self->unk_0x408 + offset);
         }
     } else if (timer >= 128) {
-        self->unk_0x098->move(fn_80095FB4(self->unk_0x098)->x0,
-                              self->unk_0x408 + lbl_80543404 * ((f32)(timer - 128) / lbl_80543408));
+        f32 x = fn_80095FB4(self->unk_0x098)->x0;
+        f32 offset = lbl_80543404 * ((f32)(timer - 128) / lbl_80543408);
+        self->unk_0x098->move(x, self->unk_0x408 + offset);
         if (self->mTimer == 128) {
-            self->unk_0x09C->move(fn_80095FB4(self->unk_0x09C)->x0, self->unk_0x404);
+            x = fn_80095FB4(self->unk_0x09C)->x0;
+            self->unk_0x09C->move(x, self->unk_0x404);
             fn_80458880(lbl_8053AF80, 0x2C, -1);
         }
     }

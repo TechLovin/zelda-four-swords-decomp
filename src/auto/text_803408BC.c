@@ -17,7 +17,8 @@ struct Vec3f {
     }
 
     Vec3f& operator-=(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(__vec2x32float__*)&x - *(const __vec2x32float__*)&other.x;
+        x -= other.x;
+        y -= other.y;
         z -= other.z;
         return *this;
     }
@@ -147,5 +148,38 @@ static inline bool isPlayerOn(const UnkActor* self, s32 player) {
         }
     }
     return false;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803408BC(UnkActor* self) {
+    if (self->mIsBobbing) {
+        self->mBobAngle += 0x800;
+        self->mPos.y = self->unk_0x028 + sins(self->mBobAngle);
+        if (self->mBobAngle == 0) {
+            self->mIsBobbing = FALSE;
+        }
+    }
+    for (s32 i = 0; i < 4; i++) {
+        bool isOn = isPlayerOn(self, i);
+
+        if (fn_80233E40(i)) {
+            if (((1 << i) & fn_801F2740(self, -1)) && (self->unk_0x090 & 1)) {
+                fn_8022DC3C(i);
+            }
+        } else {
+            if (isOn && self->mPos.z <= lbl_80542268) {
+                fn_8023DF68(i, self->mPos - self->mPrevPos);
+            }
+            if (fn_8023E724(i)->z > self->mPos.z) {
+                isOn = false;
+            }
+            if (isOn != self->unk_0x2AC[i]) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x54E, -1, -2, 0, 0, 1, lbl_8054229C);
+                self->mIsBobbing = TRUE;
+            }
+            self->unk_0x2AC[i] = isOn;
+        }
+    }
 }
 #pragma cplusplus reset

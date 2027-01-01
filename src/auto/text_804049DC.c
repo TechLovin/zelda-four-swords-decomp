@@ -79,3 +79,48 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_804049DC(UnkStruct_8040B388* self) {
+    if (self->unk_0x38C & 0x10) {
+        for (int i = 0; i < 21; i++) {
+            self->unk_0x0C8[i]->unk_0x20 = 0;
+            self->unk_0x0C8[i]->unk_0x22 = 0;
+            self->unk_0x0C8[i]->unk_0x24 = 0;
+            self->unk_0x0C8[i]->unk_0x26 = 0;
+        }
+        for (int i = 0; i < 6; i++) {
+            self->unk_0x228[i]->unk_0x22 = 0;
+        }
+        self->mTimer = 0;
+
+        if (self->mIndex <= 7) {
+            for (int i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
+                self->unk_0x128[i]->unk_0x26 = 0;
+                self->unk_0x128[i]->mPane->setAlpha(0);
+                fn_804023D0(self->unk_0x128[i], self->mScreen->search(lbl_8048C2F8[i][1]), self->unk_0x641);
+            }
+            for (int i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
+                self->unk_0x1A8[i]->unk_0x26 = 0;
+                self->unk_0x1A8[i]->mPane->setAlpha(0);
+            }
+            self->unk_0x208[self->mIndex]->unk_0x26 = 0;
+            self->unk_0x208[self->mIndex]->mPane->setAlpha(0);
+        }
+
+        self->mScreen->search('Ndata10')->mVisible = 0;
+
+        for (int i = 0; i < 8; i++) {
+            fn_80402E08(self->unk_0x028[i][0], lbl_805438C0, lbl_80543898);
+            self->unk_0x028[i][0]->unk_0x20 = 0;
+            for (int j = 0; j < 3; j++) {
+                self->unk_0x028[i][j]->mPane->setAlpha(0);
+                self->unk_0x028[i][j]->unk_0x26 = 0;
+            }
+        }
+        self->unk_0x350 = 0x13;
+    } else {
+        self->unk_0x668 = 4;
+        fn_80458880(lbl_8053AF80, 11, -1);
+    }
+}
+#pragma cplusplus reset

@@ -87,8 +87,8 @@ static inline void setTileAt(s32 index, s32 layer, s32 tile) {
 /* the same code as fn_802A3948 */
 static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, s32 tile) {
     UnkVec2_80226AE0 tilePos;
-    s32 index;
     s32 slot;
+    s32 index;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);

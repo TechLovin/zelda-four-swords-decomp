@@ -25,3 +25,39 @@ typedef struct UnkActor {
 extern const f32 lbl_805419B8; /* 0.0f */
 
 u16 fn_8022461C(const Vec3f* pos, s32 layer); /* the tile type at a position */
+
+BOOL fn_8031DAB0(UnkActor* self, s32 layer, const Vec3f* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    if (type == 3) {
+        self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_805419B8;
+        self->mState = 5;
+        return FALSE;
+    }
+    if (type == 14) {
+        if (self->mState != 7) {
+            self->unk_0x248 = 10;
+            self->mState = 7;
+        }
+        return FALSE;
+    }
+    if (type == 13) {
+        if (self->mState != 6) {
+            self->unk_0x248 = 10;
+            self->mState = 6;
+        }
+        return FALSE;
+    }
+    if (type != 0 && type != 0x27 && type != 2 &&
+        (type != 0x28 || (s32)self->mPosition.y % 16 <= 8) &&
+        (type != 0x29 || (s32)self->mPosition.y % 16 >= 8) &&
+        (type != 0x2C || (s32)self->mPosition.y % 16 <= 8) &&
+        (type != 0x2D || (s32)self->mPosition.y % 16 >= 8) &&
+        (type != 0x2A || (s32)self->mPosition.x % 16 <= 8) &&
+        (type != 0x2B || (s32)self->mPosition.x % 16 >= 8) &&
+        (type != 0x2E || (s32)self->mPosition.x % 16 <= 8) &&
+        (type != 0x2F || (s32)self->mPosition.x % 16 >= 8)) {
+        return TRUE;
+    }
+    return FALSE;
+}

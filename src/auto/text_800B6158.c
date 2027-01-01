@@ -3378,6 +3378,49 @@ void fn_800BB0B4(J3DSys* self) {
     fn_8005DC74(&texObj, 7);
 }
 
+void fn_800BB158(J3DSys* self) {
+    u32 i;
+
+    /* GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL */
+    fn_8005EF80(0, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(1, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(2, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(3, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(4, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(5, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(6, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(7, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(8, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(9, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(10, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(11, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(12, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(13, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(14, 0xFF, 0xFF, 0xFF);
+    fn_8005EF80(15, 0xFF, 0xFF, 0xFF);
+    fn_8005EBC4(1, lbl_80539DBC); /* GX_TEVREG0 */
+    fn_8005EBC4(2, lbl_80539DBC); /* GX_TEVREG1 */
+    fn_8005EBC4(3, lbl_80539DBC); /* GX_TEVREG2 */
+    fn_8005ECBC(0, lbl_80539DBC);
+    fn_8005ECBC(1, lbl_80539DBC);
+    fn_8005ECBC(2, lbl_80539DBC);
+    fn_8005ECBC(3, lbl_80539DBC);
+    for (i = 0; i < 16; i++) {
+        fn_8005EA6C(i, 10, 15, 15, 15); /* GX_CC_RASC, GX_CC_ZERO */
+        fn_8005EAF4(i, 0, 0, 0, 1, 0);
+        fn_8005EAB0(i, 5, 7, 7, 7); /* GX_CA_RASA, GX_CA_ZERO */
+        fn_8005EB5C(i, 0, 0, 0, 1, 0);
+        fn_8005ED30(i, 6); /* GX_TEV_KCSEL_1_4 */
+        fn_8005ED8C(i, 0); /* GX_TEV_KASEL_1 */
+        fn_8005EDE8(i, 0, 0);
+    }
+    fn_8005EE30(0, 0, 1, 2, 3);
+    fn_8005EE30(1, 0, 0, 0, 3);
+    fn_8005EE30(2, 1, 1, 1, 3);
+    fn_8005EE30(3, 2, 2, 2, 3);
+    fn_8005EEB0(7, 0, 0, 7, 0); /* GX_ALWAYS, GX_AOP_AND, GX_ALWAYS */
+}
+
 void fn_800BB460(J3DSys* self) {
     u32 i;
 

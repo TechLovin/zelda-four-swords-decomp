@@ -120,7 +120,7 @@ void fn_80181BC8(UnkActor* self, s32 direction, s32 step) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+        if (fn_8023F264(i) && isPlayerInLayer(i, self->mLayer)) {
             switch (step) {
             case 0:
                 if (fn_8023E724(i)->x < self->unk_0x00C.x) {

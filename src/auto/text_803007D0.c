@@ -137,7 +137,7 @@ static inline void startPort(UnkStruct_804DB798* self, OSThread* thread, u8* sta
                              s32 programSize) {
     initPort(self, port, program, programSize);
     // the stack grows down from its end
-    fn_8004581C(thread, fn_80300E1C, self, stacks + (port + 1) * 0x1000, 0x1000, 8, 0);
+    fn_8004581C(thread, fn_80300E1C, self, stacks + (port * 0x1000 + 0x1000), 0x1000, 8, 0);
     fn_80045D44(thread);
 }
 #pragma cplusplus reset
@@ -157,11 +157,13 @@ extern "C" void fn_803007D0(void) {
     setGameCode(lbl_8053ACBC, lbl_8053ACC4);
 
     for (i = 0; i < 4; i++) {
-        initPort(&lbl_804DB798[i], i, lbl_8053ACBC, lbl_8053ACC0);
+        OSThread* thread = &lbl_804D6B38[i];
+        UnkStruct_804DB798* port = &lbl_804DB798[i];
+
+        initPort(port, i, lbl_8053ACBC, lbl_8053ACC0);
         // the stack grows down from its end
-        fn_8004581C(&lbl_804D6B38[i], fn_80300E1C, &lbl_804DB798[i], lbl_804D7798[0] + (i * 0x1000 + 0x1000),
-                    sizeof(lbl_804D7798[0]), 8, 0);
-        fn_80045D44(&lbl_804D6B38[i]);
+        fn_8004581C(thread, fn_80300E1C, port, lbl_804D7798[0] + (i * 0x1000 + 0x1000), sizeof(lbl_804D7798[0]), 8, 0);
+        fn_80045D44(thread);
     }
 }
 #pragma cplusplus reset

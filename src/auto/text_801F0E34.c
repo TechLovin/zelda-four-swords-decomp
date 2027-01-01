@@ -58,3 +58,95 @@ s32 fn_802D7948(UnkScene* scene);
 void fn_803037D4(s32 index, u32 value);
 u8 fn_8030381C(s32 index);
 void* fn_80456334(void* self, const SoundID* soundID, u32 fadeTime);
+
+static inline u32 getPlayerBits83(s32 index) {
+    return (lbl_8053AAF8->unk_0x83 >> (index * 2)) & 3;
+}
+
+static inline void notifyPlayers(UnkActor* self, u32 value) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+            fn_803037D4(i, value);
+        }
+    }
+}
+
+static inline UnkSoundObject* getSoundObject(UnkActor* self) {
+    return fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);
+}
+
+void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
+    UnkSoundObject* sound;
+    SoundID id;
+    s32 i;
+
+    if (self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos)) {
+        return NULL;
+    }
+
+    if (self->mLayer >= 8 && (lbl_8053AAF8->unk_0x7E != 0 || (lbl_8053AAF8->unk_0x83 & 3) != 2)) {
+        if (soundId == 0x30009) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) &&
+                    (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                    fn_803037D4(i, 8);
+                }
+            }
+            return NULL;
+        }
+        if (soundId == 0x30004) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) &&
+                    (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                    fn_803037D4(i, 0xB);
+                }
+            }
+            return NULL;
+        }
+        if (soundId == 0x30022) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) &&
+                    (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                    fn_803037D4(i, 7);
+                }
+            }
+            return NULL;
+        }
+        if (soundId == 0x3004B) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8022BC38(i, self->mLayer, &self->mPos) && fn_8030381C(i) &&
+                    (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                    fn_803037D4(i, 8);
+                }
+            }
+            return NULL;
+        }
+    }
+
+    sound = fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);
+    sound->unk_0x44 = self->mLayer >= 8;
+    if (fn_802D7804(fn_802D6A9C(), self->mLayer, 0x800)) {
+        sound->unk_0x45 = 0;
+    } else if (self->mLayer < 8) {
+        if (fn_802D7948(fn_802D6A9C()) == 1) {
+            sound->unk_0x45 = 2;
+        } else {
+            sound->unk_0x45 = 0;
+        }
+    } else if (self->mLayer == 8) {
+        sound->unk_0x45 = 3;
+    } else if (self->mLayer < fn_802D6A9C()->unk_0x54) {
+        if (fn_802D7948(fn_802D6A9C()) == 1) {
+            sound->unk_0x45 = 2;
+        } else {
+            sound->unk_0x45 = 1;
+        }
+    } else {
+        sound->unk_0x45 = 2;
+    }
+
+    id.id = soundId;
+    return fn_80456334(sound, &id, fadeTime);
+}

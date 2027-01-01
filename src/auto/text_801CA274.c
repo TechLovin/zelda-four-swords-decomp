@@ -59,7 +59,7 @@ void fn_801CD0D0(const Vec3f* pos, Vec3f* result);
 u8 fn_801F2740(UnkActor* self, s32 player); /* mask of the players touching the actor */
 void fn_801F3128(UnkActor* actor, Vec2f* center);
 u8 fn_801F329C(UnkActor* self, s32 player);
-u8 fn_8021693C(const UnkStruct_8021693C* self, u8 players);
+u8 fn_8021693C(const UnkStruct_8021693C* self, s32 players);
 u8 fn_802379E4(s32 player, const Vec3f* pos);
 u8 fn_80238548(s32 index, s32 arg1, Vec2f* pos, s32 arg3);
 Vec3f* fn_8023E724(s32 player); /* the player's position */

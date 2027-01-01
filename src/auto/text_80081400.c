@@ -840,10 +840,11 @@ extern "C" void fn_8008262C(JKRExpHeap* self, CMemBlock* block) {
 
 void fn_8008918C(const char* message); /* JUTWarningConsole */
 /* JKRExpHeap::check */
-u8 fn_80082734(JKRExpHeap* self) {
+#pragma cplusplus on
+extern "C" bool fn_80082734(JKRExpHeap* self) {
     CMemBlock* block;
     u32 totalSize;
-    u8 ok;
+    bool ok;
 
     fn_80043568(self->mMutex);
     totalSize = 0;
@@ -851,7 +852,7 @@ u8 fn_80082734(JKRExpHeap* self) {
     for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
         if (block->mMagic != 'HM') {
             ok = FALSE;
-            fn_800890B0(lbl_8045E37C, block, (u8)(block->mMagic >> 8), (u8)block->mMagic);
+            fn_800890B0(lbl_8045E37C, block, block->mMagic >> 8, JSULoByte(block->mMagic));
         }
         if (block->mNext != NULL) {
             if (block->mNext->mMagic != 'HM') {
@@ -867,7 +868,7 @@ u8 fn_80082734(JKRExpHeap* self) {
             ok = FALSE;
             fn_800890B0(lbl_8045E404, block, self->mTailUsedList);
         }
-        totalSize += block->mSize + (block->mFlags & 0x7F) + sizeof(CMemBlock);
+        totalSize += block->mSize + sizeof(CMemBlock) + (block->mFlags & 0x7F);
     }
     for (block = self->mHead; block != NULL; block = block->mNext) {
         totalSize += block->mSize + sizeof(CMemBlock);
@@ -876,7 +877,7 @@ u8 fn_80082734(JKRExpHeap* self) {
                 ok = FALSE;
                 fn_800890B0(lbl_8045E3D8, block->mNext, block->mNext->mPrev);
             }
-            if ((u32)block + (block->mSize + sizeof(CMemBlock)) > (u32)block->mNext) {
+            if ((u32)block + block->mSize + sizeof(CMemBlock) > (u32)block->mNext) {
                 ok = FALSE;
                 fn_800890B0(lbl_8045E430, block, block->mSize);
             }

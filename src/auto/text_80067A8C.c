@@ -1492,6 +1492,77 @@ void fn_80068304(const decform* form, f64 x, decimal* dec) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_80069FE0(decimal* result, const decimal* x, const decimal* y) {
+    u32 accumulator = 0;
+    u8 mantissa[36 * 2];
+    int i = x->sig.length + y->sig.length - 1;
+    u8* ip = mantissa + i + 1;
+    u8* ep = ip;
+
+    result->sign = 0;
+
+    for (; i > 0; i--) {
+        int k = y->sig.length - 1;
+        int j = i - k - 1;
+        int l;
+        int t;
+        const u8* jp;
+        const u8* kp;
+
+        if (j < 0) {
+            j = 0;
+            k = i - 1;
+        }
+
+        jp = x->sig.text + j;
+        kp = y->sig.text + k;
+        l = k + 1;
+        t = x->sig.length - j;
+
+        if (l > t) {
+            l = t;
+        }
+
+        for (; l > 0; l--, jp++, kp--) {
+            accumulator += *jp * *kp;
+        }
+
+        *--ip = accumulator % 10;
+        accumulator /= 10;
+    }
+
+    result->exponent = x->exponent + y->exponent;
+
+    if (accumulator) {
+        *--ip = accumulator;
+        result->exponent++;
+    }
+
+    for (i = 0; i < 36 && ip < ep; i++, ip++) {
+        result->sig.text[i] = *ip;
+    }
+    result->sig.length = i;
+
+    if (ip < ep && *ip >= 5) {
+        if (*ip == 5) {
+            u8* jp = ip + 1;
+
+            for (; jp < ep; jp++) {
+                if (*jp != 0) {
+                    goto round;
+                }
+            }
+            if ((ip[-1] & 1) == 0) {
+                return;
+            }
+        }
+    round:
+        __dorounddecup(result, result->sig.length);
+    }
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8006A258(s32 n) {
     s32 sign = n >> 31;
 
@@ -2666,6 +2737,57 @@ s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
     return 0;
 }
 
+#pragma auto_inline off
+f64 fn_8006E100(f64 x) {
+    f64 t, w, p, q, c, r, s;
+    s32 hx, ix;
+
+    hx = *(s32*)&x;
+    ix = hx & 0x7fffffff;
+    if (ix >= 0x3ff00000) { /* |x| >= 1 */
+        if (((ix - 0x3ff00000) | *(1 + (s32*)&x)) == 0) {
+            return x * lbl_8053B430 + x * lbl_8053B438; /* asin(1) = +-pi/2 */
+        }
+        return lbl_80539D38[0];
+    } else if (ix < 0x3fe00000) { /* |x| < 0.5 */
+        if (ix < 0x3e400000) {    /* |x| < 2^-27 */
+            if (lbl_8053B440 + x > lbl_8053B448) {
+                return x;
+            }
+        } else {
+            t = x * x;
+        }
+        p = t * (lbl_8053B450 + t * (lbl_8053B458 + t * (lbl_8053B460 + t * (lbl_8053B468 + t * (lbl_8053B470 + lbl_8053B478 * t)))));
+        q = lbl_8053B448 + t * (lbl_8053B480 + t * (lbl_8053B488 + t * (lbl_8053B490 + lbl_8053B498 * t)));
+        w = p / q;
+        return x + x * w;
+    }
+    /* 1 > |x| >= 0.5 */
+    w = lbl_8053B448 - fabs(x);
+    t = lbl_8053B4A0 * w;
+    p = t * (lbl_8053B450 + t * (lbl_8053B458 + t * (lbl_8053B460 + t * (lbl_8053B468 + t * (lbl_8053B470 + lbl_8053B478 * t)))));
+    q = lbl_8053B448 + t * (lbl_8053B480 + t * (lbl_8053B488 + t * (lbl_8053B490 + lbl_8053B498 * t)));
+    s = fn_800705C0(t);
+    if (ix >= 0x3fef3333) { /* |x| > 0.975 */
+        w = p / q;
+        t = lbl_8053B430 - (lbl_8053B4A8 * (s + s * w) - lbl_8053B438);
+    } else {
+        w = s;
+        *(1 + (s32*)&w) = 0;
+        c = (t - w * w) / (s + w);
+        r = p / q;
+        p = lbl_8053B4A8 * s * r - (lbl_8053B438 - lbl_8053B4A8 * c);
+        q = lbl_8053B4B0 - lbl_8053B4A8 * w;
+        t = lbl_8053B4B0 - (p - q);
+    }
+    if (hx > 0) {
+        return t;
+    } else {
+        return -t;
+    }
+}
+#pragma auto_inline reset
+
 /* the math functions were separate files: their callers don't inline them */
 #pragma auto_inline off
 /* __kernel_cos */
@@ -3518,36 +3640,6 @@ void fn_80070618(void) {
 
 void fn_8007061C(void) {
 
-}
-
-extern u8 lbl_80539D48;                                         /* SendCount */
-extern BOOL fn_80070B9C(u32 addr, void* buffer, s32 count);     /* DBGWrite */
-
-/* the body of fn_80070AF0 (DBGReadStatus), for the callers above it */
-static inline BOOL DBGReadStatus(u32* status) {
-    BOOL total = FALSE;
-    u32 v;
-
-    DBGEXISelect(4);
-    v = 0x40000000;
-    total |= !fn_80070E00(&v, 2, 1);
-    total |= !DBGEXISync();
-    total |= !fn_80070E00(status, 4, 0);
-    total |= !DBGEXISync();
-    DBGEXIDeselect();
-    return !total;
-}
-
-static inline BOOL DBGWriteMailbox(u32 mail) {
-    BOOL total = FALSE;
-    u32 v;
-
-    DBGEXISelect(4);
-    v = (mail & 0x1FFFFFFF) | 0xC0000000;
-    total |= !fn_80070E00(&v, 4, 1);
-    total |= !DBGEXISync();
-    DBGEXIDeselect();
-    return !total;
 }
 
 s32 fn_80070880(void* buffer, s32 count) {

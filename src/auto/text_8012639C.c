@@ -99,3 +99,34 @@ inline void UnkActor_8012639C::setState(s32 state) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8012639C(UnkActor_8012639C* self) {
+    fn_801F5938(self);
+    self->unk_0x238 = self->mParams & 1;
+    self->mFlag = (self->mParams >> 22) & 0x1F;
+    self->unk_0x60 = lbl_8053CA90;
+    self->unk_0x64 = lbl_8053CA90;
+    self->unk_0x68 = lbl_8053CA94;
+    self->unk_0x6C = lbl_8053CA94;
+    self->unk_0x70 = self->unk_0x60;
+    self->unk_0x74 = self->unk_0x64;
+    self->unk_0x78 = self->unk_0x68;
+    self->unk_0x7C = self->unk_0x6C;
+    self->unk_0x80 = self->unk_0x60;
+    self->unk_0x84 = self->unk_0x64;
+    self->unk_0x88 = self->unk_0x68;
+    self->unk_0x8C = self->unk_0x6C;
+    self->unk_0x98 = 2;
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049E330, 4);
+    fn_801D22DC((AnimPlayer*)self->anim, 2, 2, 0);
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053CA70);
+    fn_801D2608((AnimPlayer*)self->anim2, lbl_8049E340, 4);
+    fn_801D22DC((AnimPlayer*)self->anim2, 0, 0, 0);
+    fn_801D1F14((AnimPlayer*)self->anim2, lbl_8053CA70);
+    self->unk_0x11D = 0;
+    if (self->unk_vt3C() == 0 || self->unk_vt34()) {
+        self->setState(1);
+    }
+}
+#pragma cplusplus reset

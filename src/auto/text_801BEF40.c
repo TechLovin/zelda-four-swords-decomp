@@ -84,6 +84,7 @@ struct UnkActor {
                isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x0, mPos.y + unk_0x080.y1, mPos.z)) ||
                isBlocked(mLayer, Vec3f(mPos.x + unk_0x080.x1, mPos.y + unk_0x080.y1, mPos.z));
     }
+    const Vec3f& getPos() const { return mPos; }
     inline void hitTiles();
 
     /* 0x000 vtable */
@@ -159,5 +160,48 @@ inline void UnkActor::hitTiles() {
 
 #pragma cplusplus on
 extern "C" void fn_801BEF40(UnkActor* self) {
+    if (self->checkFlags(0x2000)) {
+        fn_801EE434(self->mEmitter);
+        self->mEmitter = 0;
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    self->unk_0x24C++;
+    if (self->unk_0x24C < 0) {
+        self->unk_0x24C = 0;
+    }
+
+    if (!self->checkFlags(0x400)) {
+        self->setFlags(0x400);
+        self->start();
+        return;
+    }
+
+    self->mPos += self->mVelocity;
+    if (self->mEmitter != 0) {
+        s32 arg3 = 1;
+        if (self->unk_0x24C < 2) {
+            arg3 = self->unk_0x094;
+        }
+        fn_8013CB44(self->mEmitter, &self->mPos, 0, arg3, 1);
+        fn_8013CAA4(self->mEmitter, lbl_8053ED08 * angleToDegrees(atan2Angle(self->mVelocity.x, self->mVelocity.y)));
+    }
+
+    if (!fn_802D6A9C()->getLayerBox(self->mLayer).isInside(self->mPos)) {
+        self->setFlags(0x2000);
+        return;
+    }
+
+    if (self->isAnyCornerBlocked()) {
+        self->hitTiles();
+        fn_8013CC50(self->mLayer, &self->mPos, 0x1E, 0, -1, 0, 0, 1, lbl_8053ED00);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x1F, 0, 0, 0, 0, 1, lbl_8053ED00);
+        fn_801F0E34(self, 0x30061, 0);
+        self->setFlags(0x2000);
+        return;
+    }
+
+    fn_801F2B7C(self, self->unk_0x114, -1, 1);
 }
 #pragma cplusplus reset

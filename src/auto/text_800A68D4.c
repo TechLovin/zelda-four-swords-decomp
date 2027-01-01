@@ -160,7 +160,6 @@ struct J2DTevSwapModeTableInfo;
 typedef struct J2DTevSwapModeTable {
     /* 0x0 */ u8 mIndex;
 
-    static u8 calcTevSwapTable(u32 r, u8 g, u32 b, u32 a) { return (r << 6) + (g << 4) + (b << 2) + a; }
     inline void setTevSwapModeTableInfo(const J2DTevSwapModeTableInfo& info);
 
     u8 getR() const { return (mIndex >> 6) & 3; }

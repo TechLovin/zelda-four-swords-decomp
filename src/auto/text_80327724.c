@@ -151,7 +151,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 void fn_80327724(UnkActor_80327724* self) {
-    if (0.0f == self->mScale) {
+    if (self->mScale == 0.0f) {
         return;
     }
     if (fn_802D6A9C()->unk_0x4 != 7 || fn_802D6A9C()->unk_0x8 != 2) {
@@ -170,7 +170,7 @@ void fn_80327724(UnkActor_80327724* self) {
             void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_804718D0);
             fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, 1.0f, 1.0f, &params);
         }
-        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x141, self->unk_0x240 != 0, 2, -1, 0, 0, 0);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x141, self->unk_0x240, 2, -1, 0, 0, 0);
     } else {
         void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804AB518[self->unk_0x250]);
         if (self->mLayer < 8) {

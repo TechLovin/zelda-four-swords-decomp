@@ -78,3 +78,84 @@ static inline void setVec2f(Vec2f* vec, f32 x, f32 y) {
     vec->x = x;
     vec->y = y;
 }
+
+void fn_80100A90(UnkActor* self) {
+    s32 random;
+    s32 players;
+
+    self->mParent = fn_801F666C(fn_801F856C(), self->mParams & 0xFFFF);
+    setVec2f(&self->unk_0x60, lbl_8053C148, lbl_8053C148);
+    setVec2f(&self->unk_0x68, lbl_8053C14C, lbl_8053C14C);
+    setVec2f(&self->unk_0x70, lbl_8053C148, lbl_8053C148);
+    setVec2f(&self->unk_0x78, lbl_8053C14C, lbl_8053C14C);
+    self->mTimer = 0;
+    self->mAnimFrame = 0;
+    self->mAnimTimer = 0;
+    self->unk_0x240 = 0;
+
+    random = lbl_8053C150 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    players = fn_80138A30(lbl_8053AAF8);
+
+    if (self->mParent->mTimer > 720) {
+        if (random < 10) {
+            self->mType = 1;
+        } else if (players >= 1 && random < 15) {
+            self->mType = 2;
+        } else if (players >= 2 && random < 20) {
+            self->mType = 3;
+        } else if (players >= 3 && random < 25) {
+            self->mType = 4;
+        } else if (players == 4 && random < 30) {
+            self->mType = 5;
+        } else {
+            self->mType = 0;
+        }
+    } else {
+        s32 chance2;
+        s32 chance3;
+        s32 chance4; /* only set for three or more players */
+        s32 chance5;
+        s32 chance1;
+
+        chance2 = chance3 = chance5 = chance1 = 0;
+
+        switch (players) {
+        case 1:
+            chance2 = 90;
+            chance1 = 10;
+            break;
+        case 2:
+            chance2 = 45;
+            chance3 = 45;
+            chance1 = 10;
+            break;
+        case 3:
+            chance2 = 30;
+            chance3 = 30;
+            chance4 = 30;
+            chance1 = 10;
+            break;
+        case 4:
+            chance2 = 22;
+            chance3 = 22;
+            chance4 = 22;
+            chance5 = 22;
+            chance1 = 12;
+            break;
+        }
+
+        if (random < chance1) {
+            self->mType = 1;
+        } else if (random < chance1 + chance2) {
+            self->mType = 2;
+        } else if (random < chance1 + chance2 + chance3) {
+            self->mType = 3;
+        } else if (random < chance1 + chance2 + chance3 + chance4) {
+            self->mType = 4;
+        } else if (random < chance1 + chance2 + chance3 + chance4 + chance5) {
+            self->mType = 5;
+        }
+    }
+
+    fn_8013CC50(self->mLayer, &self->mPos, 0x1DA, 0, 1, NULL, NULL, 1, lbl_8053C140);
+}

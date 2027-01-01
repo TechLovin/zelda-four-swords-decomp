@@ -87,8 +87,8 @@ struct UnkPane {
 struct UnkActor_8039FB28 {
     s32 get_0x178() const { return unk_0x178; }
     s32 get_0x17C() const { return unk_0x17C; }
-    s16 get_0x190() const { return unk_0x190; }
-    s16 get_0x192() const { return unk_0x192; }
+    s32 get_0x190() const { return unk_0x190; }
+    s32 get_0x192() const { return unk_0x192; }
 
     void resetFlags() {
         unk_0x3AD = 0;
@@ -216,8 +216,8 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
     self->unk_0x2D6 = true;
 
     self->mMeasure.unk_0x38 = self->unk_0x2BC;
-    self->mMeasure.setParams(self->unk_0x2D8->unk_0x190, self->unk_0x2D8->unk_0x192, self->unk_0x2D8->unk_0x178,
-                             self->unk_0x2D8->unk_0x17C);
+    self->mMeasure.setParams(self->unk_0x2D8->get_0x190(), self->unk_0x2D8->get_0x192(),
+                             self->unk_0x2D8->get_0x178(), self->unk_0x2D8->get_0x17C());
     self->mMeasure.setTime(lbl_8053AD78->getMinutes(), lbl_8053AD78->getSeconds());
     TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
     fn_8007891C(&self->mMeasure, 0);

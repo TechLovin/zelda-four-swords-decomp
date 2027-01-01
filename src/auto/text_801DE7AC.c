@@ -43,7 +43,7 @@ extern const f32 lbl_8053F48C; /* 0.15f */
 extern const f32 lbl_8053F490; /* 0.3f */
 extern const f32 lbl_8053F494; /* -0.1f */
 
-u8 fn_801CCF7C();
+u8 fn_801CCF7C(UnkActor_801DE7AC* self);
 void fn_801D00B4(UnkActor_801DE7AC* self, s32 player, f32 maxSpeed, Vec2f* out);
 void fn_801D01A0(UnkActor_801DE7AC* self, const Vec2f* target, Vec2f* out, f32 maxSpeed);
 void* fn_801F666C(void* manager, s32 id);

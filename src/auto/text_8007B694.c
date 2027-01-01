@@ -777,6 +777,8 @@ extern "C" SDIFileEntry* fn_8007C59C(JKRArchive* const self, const char* name) {
 #pragma cplusplus reset
 
 /* JKRArchive::findPtrResource */
+/* Its callers are in other files in the original, so it isn't inlined: drop dont_inline once this file is split. */
+#pragma dont_inline on
 SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource) {
     SDIFileEntry* fileEntry = self->mFiles;
     u32 i;
@@ -788,6 +790,7 @@ SDIFileEntry* fn_8007C640(JKRArchive* self, void* resource) {
     }
     return NULL;
 }
+#pragma dont_inline reset
 
 /* JKRArchive::findIdResource */
 SDIFileEntry* fn_8007C674(JKRArchive* self, u16 id) {

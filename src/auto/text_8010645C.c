@@ -110,6 +110,39 @@ static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     return FALSE;
 }
 
+/* state 0: starts once all players are on */
+static inline void waitForPlayers(UnkActor_8010645C* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (!isPlayerOn(self, i)) {
+            return;
+        }
+    }
+    self->mState = 1;
+    Vec3f_copy(&self->unk_0x274, &self->mPos);
+}
+
+/* state 1: moves up with the players */
+static inline void moveUp(UnkActor_8010645C* self) {
+    Vec3f offset;
+    s32 i;
+
+    self->mTimer++;
+    Vec3f_set(&offset, lbl_8053C274, lbl_8053C27C, lbl_8053C274);
+    Vec3f_add(&self->mPos, &offset);
+    self->unk_0x280 *= lbl_8053C280;
+    self->unk_0x284 *= lbl_8053C280;
+    for (i = 0; i < 4; i++) {
+        fn_8022DF48(i);
+        fn_8023DF68(i, &offset);
+    }
+    if (self->mTimer >= 120) {
+        self->mState = 2;
+        self->mTimer = 0;
+    }
+}
+
 void fn_8010645C(UnkActor_8010645C* self) {
     Vec3f offset;
     s32 i;

@@ -798,7 +798,8 @@ struct JUTColor : public J2DGXColor {
     JUTColor() { set(0xFFFFFFFF); }
     JUTColor(u32 color) { set(color); }
     JUTColor(J2DGXColor color) { *(J2DGXColor*)this = color; }
-    JUTColor(u8 cR, u8 cG, u8 cB, u8 cA) { set((u32)((cR << 24) | (cG << 16) | (cB << 8) | cA)); }
+    JUTColor(u8 cR, u8 cG, u8 cB, u8 cA) { setRGBA(cR, cG, cB, cA); }
+    void setRGBA(u8 cR, u8 cG, u8 cB, u8 cA) { set((u32)((cR << 24) | (cG << 16) | (cB << 8) | cA)); }
 
     JUTColor& operator=(const JUTColor& other) {
         r = other.r;
@@ -4831,8 +4832,8 @@ extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor*
         J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
         J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
 
-        *black = JUTColor((color0.g & 0xFF) << 16 | color0.r << 24 | (color0.b & 0xFF) << 8 | (color0.a & 0xFF));
-        *white = JUTColor((color1.g & 0xFF) << 16 | color1.r << 24 | (color1.b & 0xFF) << 8 | (color1.a & 0xFF));
+        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
     }
     return true;
 }

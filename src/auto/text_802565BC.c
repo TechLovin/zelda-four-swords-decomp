@@ -118,6 +118,16 @@ static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
     return x >= left && y >= top && x < right && y < bottom;
 }
 
+static inline bool Rect_isInside(const Rect* rect, f32 x, f32 y) {
+    f32 bottom, top, right, left;
+
+    left = rect->left;
+    top = rect->top;
+    right = rect->right;
+    bottom = rect->bottom;
+    return x >= left && y >= top && x < right && y < bottom;
+}
+
 /* Is the texel at (x, y) fully opaque? Only 4-bit paletted textures (8x8 texel blocks) are supported */
 static inline bool ResTIMG_isOpaque(const ResTIMG* timg, s32 x, s32 y) {
     bool opaque = false;
@@ -167,13 +177,14 @@ extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
         pos.z = lbl_805400A0;
-        u16 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
+        s32 angle = atan2Angle(pos.y, pos.x);
+        angle -= self->unk_0x238;
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
         Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
         if (Rect_Contains(&self->mRect, &pos)) {
             const ResTIMG* texture = self->mTexture;
 
-            if (ResTIMG_isOpaque(texture, (s32)pos.x + (texture->width >> 1), (s32)pos.y + (texture->height >> 1))) {
+            if (ResTIMG_isOpaque(texture, (s32)pos.x + texture->width / 2u, (s32)pos.y + texture->height / 2u)) {
                 fn_8022DF48(player);
                 return TRUE;
             }

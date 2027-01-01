@@ -93,6 +93,14 @@ void fn_8024F0E8(UnkPlayer* player, s32 sound);
 void fn_8027FA08(UnkPlayer* player, Vec3f* pos); // where the player should go
 }
 
+static inline f32 slowDown(f32 speed, f32 amount, f32 minSpeed) {
+    speed -= amount;
+    if (speed < minSpeed) {
+        speed = minSpeed;
+    }
+    return speed;
+}
+
 static inline f32 invSqrt(f32 x) {
     if (x <= lbl_80540360) {
         return x;
@@ -106,6 +114,65 @@ inline void Vec3f::normalize() {
 
     if (!(lengthSq <= lbl_8054035C * lbl_80539D44[0])) {
         *this *= invSqrt(lengthSq);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802804E0(UnkPlayer* self) {
+    if (fn_80246B10(self, 0x40) == 0) {
+        f32 speed = fn_80047090(self->mVelocity);
+
+        if (self->unk_0x430 > 0) {
+            speed -= lbl_8054038C;
+            if (speed < lbl_80540360) {
+                speed = lbl_80540360;
+            }
+        } else if (self->unk_0x3FF == 0) {
+            if (fn_80245238(self)) {
+                self->unk_0x3FF = 1;
+                fn_8024F0E8(self, 0x20039);
+            } else if (fn_80244FFC(self)) {
+                speed -= lbl_8054038C;
+                if (speed < lbl_80540390) {
+                    speed = lbl_80540390;
+                }
+            } else if (fn_80246F28(self) > lbl_80540360) {
+                speed -= lbl_8054038C;
+                if (speed < lbl_8054036C) {
+                    speed = lbl_8054036C;
+                }
+            } else {
+                speed -= lbl_8054038C;
+                if (speed < lbl_80540360) {
+                    speed = lbl_80540360;
+                }
+            }
+        } else {
+            if (self->unk_0x3FF >= 10) {
+                if (self->unk_0x3FF == 10) {
+                    self->unk_0x410 = lbl_80540394;
+                    speed = lbl_8054036C;
+                } else if (self->unk_0x3FF < 16) {
+                    speed += lbl_8054039C;
+                } else {
+                    speed -= lbl_8054038C;
+                    if (speed < lbl_80540390) {
+                        speed = lbl_80540390;
+                    }
+                }
+            }
+            if (self->unk_0x3FF >= 33) {
+                self->unk_0x3FF = 0;
+            } else {
+                self->unk_0x3FF++;
+            }
+        }
+
+        const Vec3f& direction = lbl_8046BED8[self->unk_0x3E8];
+        self->mVelocity.set(direction.x, direction.y, direction.z);
+        self->mVelocity *= speed;
+        self->mPos += self->mVelocity;
     }
 }
 #pragma cplusplus reset

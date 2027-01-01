@@ -161,8 +161,8 @@ static inline u8 UnkActor_checkRoute(UnkActor* self) {
         Vec3f pos;
         Vec3f selfPos;
         Vec3f entryPos;
-        u8 nearest;
         u8 current;
+        u8 nearest;
         f32 dx;
         f32 dy;
 

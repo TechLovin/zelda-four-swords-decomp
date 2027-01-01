@@ -291,9 +291,7 @@ void fn_80212288(UnkActor_80212288* self) {
             self->unk_0x39C = lbl_8053FB00 * self->mSmallScale;
         }
         self->unk_0x39C -= lbl_8053FB00;
-        if (self->unk_0x39C < lbl_8053FB44) {
-            self->unk_0x39C = lbl_8053FB44;
-        }
+        clampMin(&self->unk_0x39C, lbl_8053FB44);
         self->unk_0x3A0 = lbl_8053FB00 * self->mLargeScale + lbl_8053FB00;
     } else {
         self->unk_0x39C = lbl_8053FB00 * self->mLargeScale;

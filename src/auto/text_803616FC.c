@@ -82,9 +82,7 @@ void fn_803616FC(UnkActor* self);
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    f32 z = src->z;
-
-    dst->z = z;
+    *dst = *src;
 }
 
 /* sets the 3x3 part to a rotation around the y axis */

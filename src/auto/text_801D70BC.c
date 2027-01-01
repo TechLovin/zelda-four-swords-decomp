@@ -79,18 +79,18 @@ static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
+    f32 posX = pos->x;
+    f32 posY = lbl_8053F16C + pos->y;
+    f32 posZ = pos->z;
     s32 id;
 
-    Vec3f_Set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
+    Vec3f_Set(&self->mPos, posX, posY, posZ);
     if (fn_801CD2F8(self->mLayer)) {
         self->mPos.y = lbl_8053F170 + pos->y;
     }
@@ -101,15 +101,15 @@ void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
 
         if (actor != NULL) {
             Vec3f velocity;
-            f32 x;
             f32 y;
+            f32 x;
 
             if (player >= 0 && player < 4) {
                 f32 lengthSq;
                 f32 dirX;
                 f32 dirY;
-                f32 sin;
                 f32 cos;
+                f32 sin;
                 s16 angle;
 
                 dirY = fn_8023E724(player)->y - actor->mPos.y;

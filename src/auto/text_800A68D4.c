@@ -1231,6 +1231,13 @@ typedef struct J2DTexMtx : public J2DTexMtxInfo {
 
     void setTexMtxInfo(J2DTexMtxInfo info) { *(J2DTexMtxInfo*)this = info; }
     const J2DTexMtxInfo& getTexMtxInfo() const { return *this; }
+    void setTextureSRT(const J2DTextureSRTInfo& info) {
+        mTexSRT.mScaleX = info.mScaleX;
+        mTexSRT.mScaleY = info.mScaleY;
+        mTexSRT.mRotationDeg = info.mRotationDeg;
+        mTexSRT.mTranslationX = info.mTranslationX;
+        mTexSRT.mTranslationY = info.mTranslationY;
+    }
 } J2DTexMtx; // size 0x54
 
 extern "C" void fn_800B5CFC(J2DTexMtx* self); /* J2DTexMtx::calc */

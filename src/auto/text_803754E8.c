@@ -60,9 +60,7 @@ struct UnkActor_803754E8 {
 };
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const f32 lbl_80542ED8;
 extern const f32 lbl_80542EDC;
-extern const f32 lbl_80542F10;
 extern const f32 lbl_80542F14;
 extern const f32 lbl_80542F18;
 

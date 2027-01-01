@@ -58,3 +58,51 @@ void fn_8005F4E0(u8 updateEnable);                                              
 void fn_8005F50C(u8 updateEnable);                                                          /* GXSetAlphaUpdate */
 void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);                              /* GXSetZMode */
 void fn_8005F56C(u8 beforeTex);                                                             /* GXSetZCompLoc */
+
+void fn_802F8F0C(void* self, const UnkDrawParams* params) {
+    fn_8005AD7C();
+    fn_8005A464(9, 1);
+    fn_8005A464(13, 1);
+    fn_8005ADB4(0, 9, 1, 4, 0);
+    fn_8005ADB4(0, 13, 1, 4, 0);
+    fn_8005D404(4, FALSE, 0, 0, 0, 0, 2);
+    fn_8005D3C8(1);
+    fn_8005B6BC(0, 1, 4, 60, FALSE, 125);
+    fn_8005B93C(1);
+    if (params != NULL) {
+        fn_8005EBC4(1, params->mPaletteMap.unk_0x10);
+        fn_8005EBC4(2, params->mPaletteMap.unk_0x14);
+    } else {
+        fn_8005EBC4(1, lbl_805414F4);
+        fn_8005EBC4(2, lbl_80543F60);
+    }
+    fn_8005EA6C(0, 15, 8, 2, 4);
+    fn_8005EAB0(0, 7, 4, 1, 2);
+    fn_8005EAF4(0, 0, 0, 0, TRUE, 0);
+    fn_8005EB5C(0, 0, 0, 0, TRUE, 0);
+    fn_8005EDE8(0, 0, 0);
+    fn_8005F11C(1);
+    fn_8005E8B8(0);
+    if (params != NULL && params->mBlendType == 1) {
+        fn_8005F48C(1, 4, 1, 5);
+    } else if (params != NULL && params->mBlendType == 2) {
+        fn_8005F48C(1, 6, 7, 5);
+    } else {
+        fn_8005F48C(1, 4, 5, 5);
+    }
+    if (params != NULL) {
+        fn_8005F538(params->mZCompare, params->mZFunc, params->mZUpdate);
+    } else {
+        fn_8005F538(TRUE, 3, TRUE);
+    }
+    fn_8005F56C(FALSE);
+    fn_8005F4E0(TRUE);
+    if (params != NULL) {
+        fn_8005F50C(params->mAlphaUpdate);
+        fn_8005EEB0(4, params->mAlphaRef, 0, 7, 0);
+    } else {
+        fn_8005F50C(FALSE);
+        fn_8005EEB0(4, 0, 0, 7, 0);
+    }
+    fn_8005C46C(0);
+}

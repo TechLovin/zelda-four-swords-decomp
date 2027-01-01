@@ -141,13 +141,17 @@ static inline BOOL isStageBitSet(s32 index, s32 bit) {
 }
 
 #pragma cplusplus on
-/* whether the current stage is marked in the save data */
-static inline bool isStageDone() {
-    return isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C);
+static inline s32 getUnk118(const UnkStruct_80529DEC* self) {
+    return self->unk_0x118;
 }
 
-static inline bool isFirstStage() {
-    return lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 0;
+static inline s32 getUnk11C(const UnkStruct_80529DEC* self) {
+    return self->unk_0x11C;
+}
+
+/* whether the current stage is marked in the save data */
+static inline bool isStageDone() {
+    return isStageBitSet(getUnk118(&lbl_80529DEC), getUnk11C(&lbl_80529DEC));
 }
 
 /* reads the spawn parameters and chooses the type */
@@ -198,35 +202,10 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
 
 #pragma cplusplus on
 extern "C" void fn_80219E4C(UnkActor* self) {
-    bool isDone;
-    bool isUnk131F9;
-    u32 value;
-    f32 amount;
-    s32 switchId;
     const UnkBox* box;
 
     fn_801D0ED0(self);
-    isDone = isStageDone();
-    isUnk131F9 = fn_802D6A9C()->unk_0x131F9;
-
-    self->unk_0x2A8 = (self->mParams & 0xFFFF) + 0x12B;
-    value = (self->mParams >> 20) & 0x1F;
-    amount = value;
-    self->unk_0x2AC = value < lbl_8053FC94 ? lbl_8053FC94 : amount;
-    self->unk_0x2B0 = (self->mParams >> 25) & 0x1F;
-    if (isFirstStage() && (self->mParams >> 31) != 0) {
-        self->mFlags |= 0x10000;
-    }
-
-    if ((self->mParams >> 19) & 1) {
-        self->unk_0x2B4 = 2;
-    } else if (isDone || isUnk131F9 ||
-               ((switchId = self->unk_0x2B0) != 0 && fn_802D800C(fn_802D6A9C(), switchId))) {
-        self->unk_0x2B4 = 1;
-        self->mFlags &= ~0x10000;
-    } else {
-        self->unk_0x2B4 = 0;
-    }
+    UnkActor_readParams(self);
 
     switch (self->unk_0x2B4) {
         case 0:

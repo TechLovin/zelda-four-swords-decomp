@@ -2163,8 +2163,9 @@ void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int 
                  u8 alpha);                                                                 /* J2DPrint::printReturn */
 }
 
-static inline void J2DPrint_setColors(J2DPrint* __restrict self, const JUTColor& charColor, const JUTColor& gradColor,
-                                      const JUTColor& black, const JUTColor& white) {
+static inline void J2DPrint_setColors(J2DPrint* __restrict self, const JUTColor& __restrict charColor,
+                                      const JUTColor& __restrict gradColor, const JUTColor& __restrict black,
+                                      const JUTColor& __restrict white) {
     self->mCharColor = *(const J2DPrint::Color*)&charColor;
     self->mGradColor = *(const J2DPrint::Color*)&gradColor;
     self->mBlack = *(const J2DPrint::Color*)&black;
@@ -2223,8 +2224,8 @@ extern "C" char* fn_8009AE50(u32 size);                    /* J2DPrint::setBuffe
 extern "C" void fn_8009AEBC(J2DPrint* self);               /* J2DPrint::setFontSize */
 extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y); /* J2DPrint::locate */
 extern "C" void fn_8009C230(J2DPrint* self);               /* J2DPrint::initiate */
-extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
-                            JUTColor black, JUTColor white, bool useFontLeading) {
+extern "C" void fn_8009AC68(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
+                            JUTColor gradColor, JUTColor black, JUTColor white, bool useFontLeading) {
     if (lbl_8053A9A0 == 0) {
         fn_8009AE50(0x400);
     }
@@ -2247,7 +2248,7 @@ extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 
     }
     if (self->mFont != 0) {
         fn_8009AEBC(self);
-        self->mFont->setGX(*(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+        self->mFont->setGX(JUTColor(self->mBlack), JUTColor(self->mWhite));
     }
     fn_8009C230(self);
 }

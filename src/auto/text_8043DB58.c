@@ -91,7 +91,9 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 typedef struct UnkClass_8053AED0 {
-    /* 0x000 */ u8 unk_0x000[0x14];
+    /* 0x000 */ u8 unk_0x000[0xC];
+    /* 0x00C */ struct J2DPane* mScreen;
+    /* 0x010 */ struct J2DPicture* unk_0x10;
     /* 0x014 */ struct J2DPicture* unk_0x14;
     /* 0x018 */ struct J2DPicture* unk_0x18;
     /* 0x01C */ struct J2DPicture* unk_0x1C;

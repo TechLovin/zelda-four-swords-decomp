@@ -248,7 +248,14 @@ void* fn_80028A8C(JASGenericMemPool* self, u32 size);                     /* JAS
 void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size);           /* JASGenericMemPool::free */
 void fn_800367C4(JASTrack* self, s32 index, JASSoundParams* params);      /* JASTrack::assignExtBuffer */
 
+void fn_800254FC(JAISoundParams* self, const JASSoundParams& in, JASSoundParams* out, f32 volume); /* JAISoundParams::mixOutAll */
+void fn_80025DE0(JAISoundChild* self, JASTrack* track);                   /* JAISoundChild::mixOut */
+void fn_80037F1C(JASTrack* self, bool mute);                              /* JASTrack::mute */
+void fn_800383D4(JASTrack* self, bool pause);                             /* JASTrack::pause */
+void fn_80038744(JASTrack* self, f32 tempo);                              /* JASTrack::updateTempo */
+
 JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete);
+void fn_800244F0(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity); /* JAISeq::mixOut_ */
 s32 fn_8002488C(void);
 JAISoundChild* fn_80024894(JAISeq* self, s32 index);
 void fn_8002493C(JAISeq* self, s32 index);

@@ -49,12 +49,99 @@ u8 fn_802DE9A0(void);
 u8 fn_802DEB58(void);
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
-    self->mHoleX = lbl_80541ADC + ((u16)pos->x & ~0xF);
-    self->mHoleY = lbl_80541ADC + ((u16)pos->y & ~0xF);
+    f32 x = lbl_80541ADC + ((u16)pos->x & ~0xF);
+    f32 y = lbl_80541ADC + ((u16)pos->y & ~0xF);
+
+    self->mHoleX = x;
+    self->mHoleY = y;
     self->mIsFalling = 1;
     self->unk_0x2AC = 1;
     self->mPos.z = lbl_80541AE0;
     self->mVelocity.x = lbl_80541AE0;
     self->mVelocity.y = lbl_80541AE0;
     self->mVelocity.z = lbl_80541AE0;
+}
+
+BOOL fn_8032221C(UnkActor_8032221C* self, s32 layer, const Vec3f* pos) {
+    s32 type = fn_8022461C(pos, layer);
+
+    fn_80226850(pos, layer);
+    if ((type >= 0x10 && type <= 0x16) || type == 0x17) {
+        self->unk_0x274 = 1;
+        return FALSE;
+    }
+
+    if (self->mIsFalling == 0 && type == 3) {
+        if (self->mPos.z < lbl_80541AD8) {
+            self->mHoleX = lbl_80541ADC + ((u16)pos->x & ~0xF);
+            self->mHoleY = lbl_80541ADC + ((u16)pos->y & ~0xF);
+            self->mIsFalling = 1;
+            self->mPos.z = lbl_80541AE0;
+            self->mVelocity.x = lbl_80541AE0;
+            self->mVelocity.y = lbl_80541AE0;
+            self->mVelocity.z = lbl_80541AE0;
+        }
+        return FALSE;
+    }
+
+    if (type == 0xE && self->unk_0x2AC == 0) {
+        if (self->mPos.z < lbl_80541AD8) {
+            u16 effectId;
+            u16 effectId2;
+
+            if (fn_802DEB58()) {
+                effectId = 0x45E;
+                effectId2 = 0x45F;
+            } else if (fn_802DE9A0()) {
+                effectId = 0x2A9;
+                effectId2 = 0x2AA;
+                fn_801F0E34(self, 0x5005F, 0);
+            } else {
+                if (self->mPos.z < lbl_80541AD8) {
+                    startFalling(self, pos);
+                }
+                return FALSE;
+            }
+            fn_8013CC50(self->mLayer, &self->mPos, effectId, -1, 1, NULL, NULL, 1, lbl_80541AE4);
+            fn_8013CC50(self->mLayer, &self->mPos, effectId2, 0, 0, NULL, NULL, 1, lbl_80541AE4);
+            self->unk_0x2AC = 1;
+            fn_801F3668(self);
+        }
+        return FALSE;
+    }
+
+    if ((type == 0xD || type == 0x3B) && self->unk_0x2AC == 0) {
+        if (self->mPos.z < lbl_80541AD8) {
+            fn_8013CC50(self->mLayer, &self->mPos, 0x3D0, 0, 1, NULL, NULL, 1, lbl_80541AE4);
+            fn_801F3668(self);
+            self->unk_0x2AC = 1;
+        }
+        return FALSE;
+    }
+
+    if (type != 0 && type != 3 && type != 0xE && type != 0xD && type != 0x3B && type != 4 && type != 5 && type != 6 &&
+        type != 7 && type != 2 && type != 0x50 && type != 0xC && type != 0x27 && type != 0x28 && type != 0x29 &&
+        type != 0x2A && type != 0x2B && type != 0x2C && type != 0x2D && type != 0x2E && type != 0x2F && type != 0x20 &&
+        type != 0x39 && type != 0x3A && type != 0x4C && type != 0x4D && type != 0x4E && type != 0x4F) {
+        if (fn_80226850(pos, layer) == 0x3A || fn_80226850(pos, layer) == 0x3D) {
+            self->unk_0x274 = 0;
+            return FALSE;
+        }
+        if (type == 0x25) {
+            if (self->unk_0x274 == 0 && fn_802D6A9C()->unk_0x171 == 0) {
+                return TRUE;
+            }
+            return FALSE;
+        }
+        if (type == 0x26) {
+            if (self->unk_0x274 == 0 && fn_802D6A9C()->unk_0x171 == 1) {
+                return TRUE;
+            }
+            return FALSE;
+        }
+        if (self->unk_0x274 == 0 && (type != 0x22 || fn_802D6A9C()->unk_0x170 == 1)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

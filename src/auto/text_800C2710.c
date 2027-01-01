@@ -2359,21 +2359,6 @@ struct J3DTevKColorAnm {
     /* 0x4 */ const J3DAnmTevRegKey* mAnmTevReg;
 }; /* size = 0x8 */
 
-/* J3DMatColorAnm::calc */
-static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);
-}
-
-/* J3DTevColorAnm::calc */
-static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColorS10* color) {
-    fn_800C6334((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
-}
-
-/* J3DTevKColorAnm::calc */
-static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    fn_800C6600((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
-}
-
 /* J3DAnmTextureSRTKey::getTransform */
 static inline void J3DAnmTextureSRTKey_getTransform(const J3DAnmTextureSRTKey* anm, u16 idx,
                                                     J3DTextureSRTInfo* srt) {
@@ -3822,7 +3807,7 @@ void fn_800C73EC(J3DMaterialAnm* self) {
 extern "C" void fn_800C745C(const J3DMaterialAnm* self, J3DMaterial* material) {
     for (u32 i = 0; i < 2; i++) {
         if (self->mMatColorAnm[i].mAnmFlag != 0) {
-            J3DMatColorAnm_calc(&self->mMatColorAnm[i], material->getMatColor(i));
+            ((const J3DMatColorAnm*)&self->mMatColorAnm[i])->calc(material->getMatColor(i));
         }
     }
     for (u32 i = 0; i < 8; i++) {
@@ -3834,12 +3819,12 @@ extern "C" void fn_800C745C(const J3DMaterialAnm* self, J3DMaterial* material) {
     }
     for (u32 i = 0; i < 3; i++) {
         if (self->mTevColorAnm[i].mAnmFlag != 0) {
-            J3DTevColorAnm_calc(&self->mTevColorAnm[i], material->getTevColor(i));
+            ((const J3DTevColorAnm*)&self->mTevColorAnm[i])->calc(material->getTevColor(i));
         }
     }
     for (u32 i = 0; i < 4; i++) {
         if (self->mTevKColorAnm[i].mAnmFlag != 0) {
-            J3DTevKColorAnm_calc(&self->mTevKColorAnm[i], material->getTevKColor(i));
+            ((const J3DTevKColorAnm*)&self->mTevKColorAnm[i])->calc(material->getTevKColor(i));
         }
     }
     for (u32 i = 0; i < 8; i++) {

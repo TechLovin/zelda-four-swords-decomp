@@ -298,8 +298,34 @@ public:
     /* 0xF8 */ const J2DAnmTransform* mTransform;
 };
 
+class JSURandomInputStream;
+extern "C" s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length); /* JSURandomInputStream::read */
+extern "C" s32 fn_80086BD8(JSURandomInputStream* self, s32 alignment);            /* JSUInputStream::align */
+
 class JSURandomInputStream {
 public:
+    s32 read(void* buffer, s32 length) { return fn_80086AF8(this, buffer, length); }
+    u32 read32b() {
+        u32 value;
+        read(&value, sizeof(value));
+        return value;
+    }
+    s16 readS16() {
+        s16 value;
+        read(&value, sizeof(value));
+        return value;
+    }
+    u16 read16b() {
+        u16 value;
+        read(&value, sizeof(value));
+        return value;
+    }
+    u8 read8b() {
+        u8 value;
+        read(&value, sizeof(value));
+        return value;
+    }
+
     /* 0x08 */ virtual void unkVirtual_0x08();
     /* 0x0C */ virtual s32 getAvailable() const;
     /* 0x10 */ virtual s32 skip(s32 amount);

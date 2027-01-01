@@ -39,6 +39,67 @@ typedef struct decimal {
     } sig;
 } decimal;
 
+typedef struct decform {
+    /* 0x0 */ char style;
+    /* 0x1 */ char unk1;
+    /* 0x2 */ s16 digits;
+} decform;
+
+void fn_800684A8(decimal* dec, f64 x); /* __num2dec_internal */
+
+static inline int __must_round(const decimal* dec, int digits) {
+    const u8* i = dec->sig.text + digits;
+
+    if (*i > 5) {
+        return 1;
+    }
+    if (*i < 5) {
+        return -1;
+    }
+    {
+        const u8* end = dec->sig.text + dec->sig.length;
+
+        for (i++; i < end; i++) {
+            if (*i != 0) {
+                return 1;
+            }
+        }
+    }
+    if (dec->sig.text[digits - 1] & 1) {
+        return 1;
+    }
+    return -1;
+}
+
+static inline void __dorounddecup(decimal* dec, int digits) {
+    u8* first = dec->sig.text;
+    u8* i = first + digits - 1;
+
+    while (TRUE) {
+        if (*i < 9) {
+            *i = *i + 1;
+            break;
+        }
+        if (i == first) {
+            *i = 1;
+            dec->exponent++;
+            break;
+        }
+        *i-- = 0;
+    }
+}
+
+static inline void __rounddec(decimal* dec, int digits) {
+    if (digits > 0 && digits < dec->sig.length) {
+        int round = __must_round(dec, digits);
+
+        dec->sig.length = digits;
+        if (round >= 0) {
+            __dorounddecup(dec, digits);
+        }
+    }
+}
+
 extern void (*__stdio_exit)(void);
 void __close_all(void);
 

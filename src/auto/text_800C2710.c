@@ -5155,7 +5155,7 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
 }
 
 #pragma cplusplus on
-extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags) {
+extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMaterial* material, s32 idx, u32 flags) {
     if (material == 0) {
         material = new J3DLockedMaterial();
         material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
@@ -5181,7 +5181,7 @@ extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* mater
     if (material->mSharedDLObj == 0) {
         material->mSharedDLObj = new J3DDisplayListObj();
         J3DDisplayListInit* init = &self->mpDisplayListInit[idx];
-        fn_800BC2BC((J3DDisplayListObj*)material->mSharedDLObj, (u8*)init + init->mOffset, init->mSize);
+        fn_800BC2BC((J3DDisplayListObj*)material->mSharedDLObj, (void*)(init->mOffset + (u32)init), init->mSize);
     }
     return material;
 }
@@ -6182,7 +6182,7 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* __restrict const self, const JUTDataFileHeader* __restrict const file, u32 flags) {
+extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHeader* __restrict const file, u32 flags) {
     J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
     if (modelData != 0) {
         modelData = fn_800DF718(modelData);
@@ -6193,9 +6193,8 @@ extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* __restrict const self, cons
     self->mpModelData->getJointTree().mModelDataType = 1;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
 
-    u32 blockNum = file->mBlockNum;
     const JUTDataBlockHeader* block = &file->mFirstBlock;
-    for (u32 i = 0; i < blockNum; i++) {
+    for (u32 i = 0; i < file->mBlockNum; i++) {
         switch (block->mType) {
             case 'INF1':
                 fn_800CCAEC(self, (const J3DModelInfoBlock*)block, flags);
@@ -9608,6 +9607,33 @@ extern "C" void fn_800DC574(J3DTevBlock1* self, J3DTevBlock* block) {
     J3DTevStage_copy(&self->mTevStage[0], block->getTevStage(0));
     self->mIndTevStage[0] = *block->getIndTevStage(0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DC64C(J3DTevBlock2* self, J3DTevBlock* block) {
+    self->mTevStageNum = block->getTevStageNum();
+    self->mTexNo[0] = block->getTexNo(0);
+    self->mTexNo[1] = block->getTexNo(1);
+    J3DTevStage_copy(&self->mTevStage[0], block->getTevStage(0));
+    J3DTevStage_copy(&self->mTevStage[1], block->getTevStage(1));
+    self->mIndTevStage[0] = *block->getIndTevStage(0);
+    self->mIndTevStage[1] = *block->getIndTevStage(1);
+    *(u32*)&self->mTevOrder[0] = *(const u32*)block->getTevOrder(0);
+    *(u32*)&self->mTevOrder[1] = *(const u32*)block->getTevOrder(1);
+    self->mTevKColorSel[0] = block->getTevKColorSel(0);
+    self->mTevKColorSel[1] = block->getTevKColorSel(1);
+    self->mTevKAlphaSel[0] = block->getTevKAlphaSel(0);
+    self->mTevKAlphaSel[1] = block->getTevKAlphaSel(1);
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevColor[i] = *block->getTevColor(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevKColor[i] = *block->getTevKColor(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevSwapModeTable[i] = *block->getTevSwapModeTable(i);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800DCDD4(J3DTevBlock16* self, J3DTevBlock* block) {

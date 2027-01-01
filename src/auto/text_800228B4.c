@@ -445,11 +445,10 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
     }
     s32 count = 0;
     for (JSUPtrLink* link = self->mSeList.mHead; link != 0; link = link->mNext) {
-        JAISe* se = (JAISe*)link->mObject;
-        if (priority < (u32)se->unk_0xAC) {
+        if (priority < (u32)((JAISe*)link->mObject)->unk_0xAC) {
             return true;
         }
-        if (!JAISound_isStopping(&se->mSound)) {
+        if (!JAISound_isStopping(&((JAISe*)link->mObject)->mSound)) {
             count++;
         }
     }

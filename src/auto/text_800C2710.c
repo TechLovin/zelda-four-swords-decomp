@@ -6184,7 +6184,7 @@ extern "C" void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
     GDWrite_f32(z);
 }
 #pragma cplusplus reset
-extern "C" void fn_800D1704(s32 type, u32 src) {
+extern "C" void fn_800D1704(s32 type, s32 src) {
     u32 texGenType;
     u32 form = 0;
     u32 proj = 0;

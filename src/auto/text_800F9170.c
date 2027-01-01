@@ -167,12 +167,13 @@ static inline Vec3f getRingPos(UnkOwner_800F953C* owner) {
         ring = 5;
         step = 0x2000;
     }
-    s32 offset = count * step;
-    offset += ring * 0x1000;
+    s32 offset = ring * 0x1000;
+    offset = count * step + offset;
     u16 angle = owner->mAngle + offset;
+    f32 scale = owner->mRadius;
     f32 radius = lbl_8049C634[ring];
-    f32 x = owner->mRadius * (radius * JMASSin(angle)) + owner->mPos.x;
-    f32 y = owner->mRadius * (radius * JMASCos(angle)) + owner->mPos.y;
+    f32 x = scale * (radius * JMASSin(angle)) + owner->mPos.x;
+    f32 y = scale * (radius * JMASCos(angle)) + owner->mPos.y;
     f32 z = (f32)(ring * 13) + (lbl_8053BFFC + owner->mPos.z);
     Vec3f pos(x, y, z);
     owner->mCount++;
@@ -184,7 +185,7 @@ extern "C" void fn_800F9170(UnkActor_800F953C* self) {
     s32 id;
 
     self->unk_0x249 = 1;
-    Vec3f ringPos = getRingPos(self->mOwner);
+    getRingPos(self->mOwner); /* only counts this child, the position is not used */
 
     id = self->unk_0x0A0;
     if (id != -1) {

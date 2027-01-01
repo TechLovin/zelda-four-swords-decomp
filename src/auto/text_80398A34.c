@@ -54,3 +54,45 @@ struct UnkStruct_80398EF4 {
     }
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80398A34(UnkStruct_80398EF4* self, s32 value) {
+    bool started = false;
+    f32 ratio = self->mFontSizeX / self->mFont->getCellWidth();
+    s32 digit;
+
+    if (value < 0) {
+        value *= -1;
+        self->addCharacter('-', ratio);
+    }
+
+    digit = value / 10000;
+    value %= 10000;
+    if (digit != 0) {
+        started = true;
+        self->addCharacter(digit + '0', ratio);
+    }
+
+    digit = value / 1000;
+    value %= 1000;
+    if (digit != 0 || started) {
+        started = true;
+        self->addCharacter(digit + '0', ratio);
+    }
+
+    digit = value / 100;
+    value %= 100;
+    if (digit != 0 || started) {
+        started = true;
+        self->addCharacter(digit + '0', ratio);
+    }
+
+    digit = value / 10;
+    value %= 10;
+    if (digit != 0 || started) {
+        self->addCharacter(digit + '0', ratio);
+    }
+
+    self->addCharacter(value + '0', ratio);
+}
+#pragma cplusplus reset

@@ -109,16 +109,16 @@ void fn_80363FFC(UnkWalker* self) {
     if (0.0f == self->mVelocity.x) {
         x = self->mPos.x;
         if (self->mVelocity.y < 0.0f) {
-            y = self->mPos.y - 24.0f;
+            y = self->mPos.y - lbl_80542B94;
         } else {
-            y = 24.0f + self->mPos.y;
+            y = lbl_80542B94 + self->mPos.y;
         }
     } else {
         y = self->mPos.y;
         if (self->mVelocity.x < 0.0f) {
-            x = self->mPos.x - 24.0f;
+            x = self->mPos.x - lbl_80542B94;
         } else {
-            x = 24.0f + self->mPos.x;
+            x = lbl_80542B94 + self->mPos.x;
         }
     }
 
@@ -126,11 +126,11 @@ void fn_80363FFC(UnkWalker* self) {
         self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, getTileIndex(x, y)) & 0x3FF;
         if (self->mTile == 0x1A8) {
             self->mFrame = 0;
-            self->mVelocity.z = 3.0f;
+            self->mVelocity.z = lbl_80542B98;
         }
     } else {
         if (self->mPos.z > 0.0f) {
-            self->mVelocity.z -= 0.125f;
+            self->mVelocity.z -= lbl_80542B9C;
         } else {
             self->mPos.z = 0.0f;
             self->mVelocity.z = 0.0f;
@@ -139,16 +139,15 @@ void fn_80363FFC(UnkWalker* self) {
         self->mFrameTimer = 1;
     }
 
-    Vec3f_set(&center, 1808.0f, 3296.0f, 0.0f);
+    Vec3f_set(&center, lbl_80542BA0, lbl_80542BA4, 0.0f);
     if (self->mPos.x >= center.x) {
         if (self->mPos.y < center.y) {
-            s16 angle;
             s32 startAngle = atan2Angle(self->mPos.y - center.y, self->mPos.x - center.x);
             f32 radius = fn_80047204(&self->mPos, &center);
-            f32 invCircumference = __fres(6.28318f * radius);
-            s32 turn = 65536.0f * (1.3f * invCircumference);
+            f32 invCircumference = __fres(lbl_80542BA8 * radius);
+            s32 turn = lbl_80542BAC * (invCircumference * lbl_80542BB0);
+            s32 angle = startAngle + turn;
 
-            angle = startAngle + turn;
             self->mPos.x = radius * cosShort(angle) + center.x;
             self->mPos.y = radius * sinShort(angle) + center.y;
             if ((u16)angle >= 0xE000) {

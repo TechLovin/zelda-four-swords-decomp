@@ -6143,20 +6143,19 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHeader* file, u32 flags) {
+extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* __restrict const self, const JUTDataFileHeader* __restrict const file, u32 flags) {
     J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
     if (modelData != 0) {
         modelData = fn_800DF718(modelData);
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
-
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
     self->mpModelData->mpRawData = file;
     self->mpModelData->getJointTree().mModelDataType = 1;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
 
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
     for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'INF1':
@@ -9390,6 +9389,16 @@ void fn_800DA624(void) {
     GDWriteBPCmd(0x40000017); /* Z mode: enabled, less or equal, update */
     GDWriteBPCmd(0xFE000040);
     GDWriteBPCmd(0x43000000); /* Z compare after texturing */
+}
+
+void fn_800DA8F8(void) {
+    GDOverflowCheck(30);
+    GDWriteBPCmd(0xF33F0000); /* alpha compare: always, always */
+    GDWriteBPCmd(0xFE00FFE3);
+    GDWriteBPCmd(0x410034A1); /* blend mode: blend, source alpha, inverse source alpha, copy */
+    GDWriteBPCmd(0x40000007); /* Z mode: enabled, less or equal, no update */
+    GDWriteBPCmd(0xFE000040);
+    GDWriteBPCmd(0x43000040); /* Z compare before texturing */
 }
 
 void fn_800DB844(J3DPEBlockFull* self) {

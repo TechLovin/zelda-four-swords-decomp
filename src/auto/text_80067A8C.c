@@ -1596,8 +1596,6 @@ int fn_8006A850(FILE* file) {
     return (flush_result || close_result) ? -1 : 0;
 }
 
-#pragma auto_inline reset
-
 int fseek(FILE* file, s32 offset, int whence) {
     int ret;
 

@@ -597,7 +597,7 @@ void fn_80029BF0(void) {
     remaining = lbl_8053A318;
     lbl_804918A8[subFrames - remaining] = elapsed;
     if (subFrames != remaining && (f32)lbl_804918A8[0] / (f32)elapsed < 1.1f) {
-        fn_80028F54(lbl_8045CAEC);
+        fn_80028F54("kill DSP channel");
         fn_8002CC10();
     }
     fn_8002C1E8();

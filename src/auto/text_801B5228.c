@@ -39,15 +39,29 @@ typedef struct UnkActor {
     /* 0x264 */ Vec3f mPlayerPos[4];
 } UnkActor;
 
-typedef struct UnkActorData {
-    /* 0x00 */ u16 unk_0x00[20];
-    /* 0x28 */ s32 unk_0x28[24];
-    /* 0x88 */ s32 mFrames[3 * 4];     /* by animation and frame index */
-    /* 0xB8 */ s32 mFrameTimes[3 * 4]; /* by animation and frame index */
-    /* 0xE8 */ s32 mAnimations[3];
-} UnkActorData; // size 0xF4
+/* effect ids */
+u16 lbl_804A37E0[20] = {
+    0x51F, 0x520, 0x521, 0x522, 0x523, 0x524, 0x525, 0x526, 0x527, 0x528,
+    0x529, 0x52A, 0x52B, 0x52C, 0x52D, 0x52E, 0x52F, 0x530, 0x531, 0x532,
+};
+s32 lbl_804A3808[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+s32 lbl_804A3828[8] = { 2, 2, 2, 2, 2, 2, 2, 1 };
+s32 lbl_804A3848[8] = { 0x49C, 0x49D, 0x49E, 0x49F, 0x4A0, 0x4A1, 0x4A2, 0x4A3 };
+/* frames, four for each animation */
+s32 lbl_804A3868[3 * 4] = {
+    0, 1, 2, 1,
+    0, 1, 2, 1,
+    0, 1, 2, 1,
+};
+/* frame times, four for each animation */
+s32 lbl_804A3898[3 * 4] = {
+    10, 10, 10, 10,
+    10, 10, 10, 10,
+    10, 10, 10, 10,
+};
+/* animations by unk_0x250 - 1 */
+s32 lbl_804A38C8[3] = { 1, 1, 1 };
 
-extern UnkActorData lbl_804A37E0;
 extern f32 lbl_80539D38[]; /* __float_nan */
 extern s32 lbl_8053A118;
 extern const f32 lbl_8053EA10; /* 1.0f */
@@ -116,15 +130,17 @@ static inline f32 getLength(f32 x, f32 y) {
     return sqrtf(length);
 }
 
+extern s32 lbl_804A3868[3 * 4];
+extern s32 lbl_804A3898[3 * 4];
+extern s32 lbl_804A38C8[3];
 void fn_801B5228(UnkActor* self) {
-    const UnkActorData* data = &lbl_804A37E0;
     int i;
 
     fn_801F71A4(&self->mPos.z, self->mTargetZ, lbl_8053EA28, self->mMaxStep);
 
     switch (self->mState) {
     case 8:
-        self->mAnimation = data->mAnimations[self->unk_0x250 - 1];
+        self->mAnimation = lbl_804A38C8[self->unk_0x250 - 1];
         for (i = 0; i < 4; i++) {
             if (fn_8023F264(i) && isPlayerOnLayer(i, self->mLayer)) {
                 Vec3f* pos = fn_8023E724(i);
@@ -144,8 +160,8 @@ void fn_801B5228(UnkActor* self) {
         Vec3f* pos = fn_8023E724(0);
         f32 x = pos->x;
         f32 y = pos->y;
-        f32 dx;
         f32 dz;
+        f32 dx;
 
         self->mTargetZ = lbl_8053EA34;
         if (self->unk_0x250 == 1) {
@@ -198,8 +214,8 @@ void fn_801B5228(UnkActor* self) {
     }
 
     if (self->mFrameTimer == 0) {
-        self->mFrame = data->mFrames[self->mAnimation * 4 + self->mFrameIndex];
-        self->mFrameTimer = data->mFrameTimes[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrame = lbl_804A3868[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrameTimer = lbl_804A3898[self->mAnimation * 4 + self->mFrameIndex];
         self->mFrameIndex++;
         self->mFrameIndex &= 3;
     }

@@ -68,9 +68,7 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 }
 
 static inline UnkActor_80208520* getActor(s32 id) {
-    void* manager = fn_801F856C();
-
-    return fn_801F666C(manager, id);
+    return (UnkActor_80208520*)fn_801F666C(fn_801F856C(), id);
 }
 
 /* average position of the remaining children */

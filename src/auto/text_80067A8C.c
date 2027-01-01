@@ -3793,6 +3793,108 @@ f64 fn_8006E338(f64 y, f64 x) {
             return (z - pi_lo) - pi; /* atan(-, -) */
     }
 }
+
+s32 fn_8006E5C8(f64 x, f64* y) {
+    f64 z, w, t, r, fn;
+    f64 tx[3];
+    s32 e0, i, j, nx, n, ix, hx;
+
+    hx = *(s32*)&x;
+    ix = hx & 0x7fffffff;
+    if (ix <= 0x3fe921fb) { /* |x| <= pi/4, no reduction needed */
+        y[0] = x;
+        y[1] = 0;
+        return 0;
+    }
+    if (ix < 0x4002d97c) { /* |x| < 3pi/4, n = +-1 */
+        if (hx > 0) {
+            z = x - pio2_1;
+            if (ix != 0x3ff921fb) { /* 33 + 53 bits of pi are enough */
+                y[0] = z - pio2_1t;
+                y[1] = (z - y[0]) - pio2_1t;
+            } else { /* near pi/2, use 33 + 33 + 53 bits of pi */
+                z -= pio2_2;
+                y[0] = z - pio2_2t;
+                y[1] = (z - y[0]) - pio2_2t;
+            }
+            return 1;
+        } else {
+            z = x + pio2_1;
+            if (ix != 0x3ff921fb) {
+                y[0] = z + pio2_1t;
+                y[1] = (z - y[0]) + pio2_1t;
+            } else {
+                z += pio2_2;
+                y[0] = z + pio2_2t;
+                y[1] = (z - y[0]) + pio2_2t;
+            }
+            return -1;
+        }
+    }
+    if (ix <= 0x413921fb) { /* |x| <= 2^19 * (pi/2), medium size */
+        t = fabs(x);
+        n = (s32)(t * invpio2 + half);
+        fn = (f64)n;
+        r = t - fn * pio2_1;
+        w = fn * pio2_1t; /* 1st round, good to 85 bits */
+        if (n < 32 && ix != lbl_8045DF60[n - 1]) {
+            y[0] = r - w;
+        } else {
+            j = ix >> 20;
+            y[0] = r - w;
+            i = j - ((*(s32*)&y[0] >> 20) & 0x7ff);
+            if (i > 16) { /* 2nd round, good to 118 bits */
+                t = r;
+                w = fn * pio2_2;
+                r = t - w;
+                w = fn * pio2_2t - ((t - r) - w);
+                y[0] = r - w;
+                i = j - ((*(s32*)&y[0] >> 20) & 0x7ff);
+                if (i > 49) { /* 3rd round, 151 bits */
+                    t = r;
+                    w = fn * pio2_3;
+                    r = t - w;
+                    w = fn * pio2_3t - ((t - r) - w);
+                    y[0] = r - w;
+                }
+            }
+        }
+        y[1] = (r - y[0]) - w;
+        if (hx < 0) {
+            y[0] = -y[0];
+            y[1] = -y[1];
+            return -n;
+        } else {
+            return n;
+        }
+    }
+    /* all other (large) arguments */
+    if (ix >= 0x7ff00000) { /* x is inf or NaN */
+        y[0] = y[1] = x - x;
+        return 0;
+    }
+    /* set z = scalbn(|x|, ilogb(x) - 23) */
+    *(1 + (s32*)&z) = *(1 + (s32*)&x);
+    e0 = (ix >> 20) - 1046;
+    *(s32*)&z = ix - (e0 << 20);
+    for (i = 0; i < 2; i++) {
+        tx[i] = (f64)((s32)z);
+        z = (z - tx[i]) * two24;
+    }
+    tx[2] = z;
+    nx = 3;
+    while (tx[nx - 1] == zero) {
+        nx--; /* skip zero terms */
+    }
+    n = fn_8006EA5C(tx, y, e0, nx, 2, lbl_8045DE58);
+    if (hx < 0) {
+        y[0] = -y[0];
+        y[1] = -y[1];
+        return -n;
+    }
+    return n;
+}
+
 #pragma auto_inline reset
 
 #pragma auto_inline reset

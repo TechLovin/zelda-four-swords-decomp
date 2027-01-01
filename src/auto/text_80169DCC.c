@@ -123,6 +123,16 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+static inline void toInvSqrt(f32* x) {
+    f32 guess;
+
+    if (*x <= lbl_8053D8A8) {
+        return;
+    }
+    guess = __frsqrte(*x);
+    *x = lbl_8053D8DC * guess * (lbl_8053D8E0 - *x * (guess * guess));
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -134,10 +144,10 @@ static inline f32 invSqrt(f32 x) {
 }
 
 void fn_80169DCC(UnkActor* self) {
-    Vec2f dir;
-    s32 angle;
-    f32 lengthSq;
     s32 i;
+    f32 x;
+    f32 y;
+    f32 lengthSq;
 
     self->mDirection = (self->mPlayer >> 4) & 7;
     self->unk_0x25C = (self->mPlayer >> 8) & 1;
@@ -176,23 +186,21 @@ void fn_80169DCC(UnkActor* self) {
     self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D8A8;
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
-    angle = lbl_804A0718[self->mDirection];
-    dir.y = TSinCosTable_cosShort(lbl_8052EBC0, angle);
-    dir.x = TSinCosTable_sinShort(lbl_8052EBC0, angle);
-    dir.y *= lbl_8053D904;
-    dir.x *= lbl_8053D904;
-    lengthSq = lengthSquared(dir.x, dir.y);
+    y = lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
+    x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, lbl_804A0718[self->mDirection]);
+    lengthSq = x * x + y * y;
     if (!(lengthSq <= lbl_8053D8D8 * lbl_80539D44[0])) {
-        lengthSq = invSqrt(lengthSq);
-        dir.x *= lengthSq;
-        dir.y *= lengthSq;
+        f32 scale = invSqrt(lengthSq);
+
+        x *= scale;
+        y *= scale;
     }
     if (self->unk_0x25C != 0) {
-        self->mVelocity.x = lbl_8053D8E4 * dir.x;
-        self->mVelocity.y = lbl_8053D8E4 * dir.y;
+        self->mVelocity.x = lbl_8053D8E4 * x;
+        self->mVelocity.y = lbl_8053D8E4 * y;
     } else {
-        self->mVelocity.x = lbl_8053D8E8 * dir.x;
-        self->mVelocity.y = lbl_8053D8E8 * dir.y;
+        self->mVelocity.x = lbl_8053D8E8 * x;
+        self->mVelocity.y = lbl_8053D8E8 * y;
     }
 
     self->unk_0x094 = 0;

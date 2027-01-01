@@ -39,19 +39,6 @@ typedef struct UnkActor {
     /* 0x26C */ Vec2f unk_0x26C;
 } UnkActor;
 
-extern const f32 lbl_8053E840;
-extern const f32 lbl_8053E844;
-extern const f32 lbl_8053E84C;
-extern const f32 lbl_8053E864;
-extern const f32 lbl_8053E868;
-extern const f32 lbl_8053E86C;
-extern const f32 lbl_8053E870;
-extern const f32 lbl_8053E874;
-extern const f32 lbl_8053E878;
-extern const f32 lbl_8053E87C;
-extern const f32 lbl_8053E880;
-extern const f32 lbl_8053E884;
-
 void fn_8013CC50(s32 layer, const Vec3f* pos, s32 id, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 scale);
 void fn_801EEC98(UnkActor* self, s32 id, u16* angle, s32* direction, f32* distance, s32* outPlayer, s32 player, s32 arg7);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);

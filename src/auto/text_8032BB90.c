@@ -7,11 +7,7 @@
 #pragma cplusplus on
 struct Vec3f {
     Vec3f() {}
-    Vec3f(f32 newX, f32 newY, f32 newZ) {
-        x = newX;
-        y = newY;
-        z = newZ;
-    }
+    Vec3f(f32 newX, f32 newY, f32 newZ) : x(newX), y(newY), z(newZ) {}
 
     Vec3f& operator=(const Vec3f& other) {
         f32 otherZ = other.z;
@@ -113,13 +109,23 @@ static inline bool UnkActor_isOnPlayerLayer(const UnkActor_8032B0A4* self, s32 p
 #pragma cplusplus on
 extern "C" void fn_8032BB90(UnkActor_8032B0A4* self) {
     for (s32 i = 0; i < 4; i++) {
-        if (fn_8023A51C(i) == 1 && UnkActor_isOnPlayerLayer(self, i) &&
-            !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8) &&
-            fn_8030C2A8(lbl_8053AB10->unk_0x24, &self->mPos) == 1) {
+        if (fn_8023A51C(i) != TRUE || !UnkActor_isOnPlayerLayer(self, i)) {
+            continue;
+        }
+
+        const Vec3f* playerPos = fn_8023A478(i);
+        const Vec3f* pos = &self->getPos();
+        f32 dx = playerPos->x - self->mPos.x;
+        f32 dy = playerPos->y - self->mPos.y;
+
+        if (square(dx) + square(dy) > lbl_80541DB8) {
+            continue;
+        }
+        if (fn_8030C2A8(lbl_8053AB10->unk_0x24, pos) == TRUE) {
             self->mPos.z = lbl_80541DBC;
             if (self->mState == 7 || self->unk_0x248 != 0) {
-                s32 type = 'RUPY';
                 s32 direction;
+                s32 type = 'RUPY';
 
                 if (self->unk_0x248 != 0) {
                     type = 'ESRY';

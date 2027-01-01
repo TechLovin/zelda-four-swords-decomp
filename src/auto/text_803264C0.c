@@ -111,3 +111,117 @@ static inline f32 sinShort(s16 angle) {
 static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
+
+void fn_803264C0(UnkActor* self) {
+    f32 speed = lbl_80541BE8;
+
+    self->mPlayer = (self->mParams >> 16) & 3;
+    self->unk_0x060.x0 = lbl_80541C08;
+    self->unk_0x060.y0 = lbl_80541C08;
+    self->unk_0x060.x1 = lbl_80541C0C;
+    self->unk_0x060.y1 = lbl_80541C0C;
+    self->unk_0x080.x0 = lbl_80541C10;
+    self->unk_0x080.y0 = lbl_80541C14;
+    self->unk_0x080.x1 = lbl_80541C18;
+    self->unk_0x080.y1 = lbl_80541C18;
+    self->mFrame = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->mFrameTimer = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->mHealth = 2;
+    self->unk_0x118 = 2;
+    self->unk_0x114 = 2;
+    self->unk_0x280 = lbl_80541BF4;
+    self->mAngle = lbl_80541BC8;
+    self->unk_0x278 = (self->mParams >> 4) & 1;
+    self->unk_0x268 = 0;
+    self->unk_0x0B0 = 0x53308;
+    self->unk_0x270 = (self->mParams >> 8) & 0xF;
+    self->mParams &= 0xF;
+    self->unk_0x264 = -1;
+    self->unk_0x274 = 0;
+    self->unk_0x275 = 1;
+    self->unk_0x277 = 1;
+    self->unk_0x234 = lbl_80541C1C;
+    self->unk_0x276 = 1;
+    if (self->unk_0x270 == 1) {
+        speed = lbl_80541BE4;
+    }
+
+    switch ((s32)(self->mParams & 0xF)) {
+    case 0:
+        self->mVelocity.x = lbl_80541BC8;
+        self->mVelocity.y = lbl_80541BC8;
+        self->mVelocity.z = lbl_80541BC8;
+        self->unk_0x23C = 300;
+        self->mState = 0;
+        self->unk_0x0B0 = 0x73308;
+        break;
+    case 1:
+        self->unk_0x23C = 300;
+        self->unk_0x248 = 10;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        break;
+    case 2:
+        self->unk_0x23C = 300;
+        self->unk_0x248 = 10;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        self->unk_0x275 = 0;
+        break;
+    case 4: {
+        s16 angle;
+
+        self->unk_0x23C = 300;
+        self->unk_0x248 = 120;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        angle = lbl_80541C20 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->mVelocity.x = speed * sinShort(angle);
+        self->mVelocity.y = speed * cosShort(angle);
+        self->mVelocity.z = lbl_80541BC8;
+        self->unk_0x275 = 0;
+        break;
+    }
+    case 3: {
+        s32 isRight;
+
+        self->unk_0x23C = 300;
+        self->unk_0x24C = 10;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        isRight = lbl_80541C24 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x277 = 0;
+        if (isRight != 0) {
+            self->mVelocity.x = speed;
+        } else {
+            self->mVelocity.x = -speed;
+        }
+        self->mVelocity.y = lbl_80541BC8;
+        self->mVelocity.z = lbl_80541BC8;
+        self->unk_0x275 = 0;
+        break;
+    }
+    case 5:
+        self->unk_0x23C = 300;
+        self->mParams = 0;
+        self->mState = 2;
+        self->unk_0x0B0 = 0x73308;
+        fn_8023061C(self->mPlayer, 0);
+        if (fn_8022F9E4(self->mPlayer, self->unk_0x198, 0, 0) == 1) {
+            self->mState = 2;
+        } else {
+            self->mState = 1;
+        }
+        break;
+    }
+}

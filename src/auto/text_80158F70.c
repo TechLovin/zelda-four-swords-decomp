@@ -94,3 +94,58 @@ static inline void drawScreenQuad(f32 width, f32 height) {
     GXPosition3f32(width, height, lbl_8053D440);
     GXPosition3f32(lbl_8053D440, height, lbl_8053D440);
 }
+
+void fn_80158F70(UnkStruct_80158B5C* self) {
+    if (self->unk_0x4 != 0xFFFFFF00 || self->unk_0xC < 0xFF) {
+        f32 width = JUTVideo_getFbWidth(lbl_8053A980);
+        f32 height = JUTVideo_getEfbHeight(lbl_8053A980);
+
+        fn_8013B460(lbl_8053AB10);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);
+        fn_8005ADB4(0, 9, 1, 4, 0);
+        fn_8005D404(4, FALSE, 0, 0, 0, 0, 2);
+        fn_8005D3C8(1);
+        fn_8005B93C(0);
+        fn_8005EF80(0, 0xFF, 0xFF, 0xFF);
+        fn_8005EAF4(0, 0, 0, 0, TRUE, 0);
+        fn_8005EB5C(0, 0, 0, 0, TRUE, 0);
+        fn_8005EDE8(0, 0, 0);
+        fn_8005F11C(1);
+        fn_8005F538(FALSE, 3, FALSE);
+        fn_8005F56C(TRUE);
+        fn_8005EEB0(7, 0, 0, 7, 0);
+        fn_8005C46C(0);
+
+        if (self->unk_0xC < 0xFF) {
+            fn_8005EBC4(1, (GXColor){ 0, 0, 0, self->unk_0xC });
+            fn_8005EA6C(0, 15, 15, 15, 15);
+            fn_8005EAB0(0, 7, 7, 7, 1);
+            fn_8005F48C(1, 1, 1, 15);
+            fn_8005F4E0(FALSE);
+            fn_8005F50C(TRUE);
+            drawScreenQuad(width, height);
+        }
+
+        fn_8005F4E0(TRUE);
+        fn_8005F50C(FALSE);
+        if (self->unk_0x4 != 0xFFFFFF00) {
+            fn_8005EBC4(1, *(GXColor*)&self->unk_0x4);
+            fn_8005EA6C(0, 15, 15, 15, 2);
+            fn_8005EAB0(0, 7, 7, 7, 1);
+            if (self->unk_0xD) {
+                fn_8005F48C(1, 2, 6, 15);
+            } else {
+                fn_8005F48C(1, 4, 2, 15);
+            }
+            drawScreenQuad(width, height);
+        }
+
+        if (self->unk_0xC < 0xFF) {
+            fn_8005F48C(1, 0, 6, 15);
+            fn_8005F4E0(TRUE);
+            fn_8005F50C(FALSE);
+            drawScreenQuad(width, height);
+        }
+    }
+}

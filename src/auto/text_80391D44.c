@@ -16,8 +16,8 @@ struct TVec3f {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
 
-        *(__vec2x32float__*)&x = xy;
         z = otherZ;
+        *(__vec2x32float__*)&x = xy;
     }
 
     /* 0x0 */ f32 x;

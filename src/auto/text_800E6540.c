@@ -127,7 +127,7 @@ typedef struct JPABaseEmitter {
     /* 0x018 */ TVec3f mLocalDir;
     /* 0x024 */ s32 mMaxFrame; // 0: endless, negative: ends at once
     /* 0x028 */ f32 mRate;
-    /* 0x02C */ f32 unk_0x2C;
+    /* 0x02C */ f32 mVolumeSweep;
     /* 0x030 */ f32 mVolumeMinRad;
     /* 0x034 */ f32 mAwayFromCenterSpeed;
     /* 0x038 */ f32 mAwayFromAxisSpeed;

@@ -66,15 +66,23 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
 }
 #pragma cplusplus reset
 
-static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
-    self->x = x;
-    self->y = y;
-}
+#pragma cplusplus on
+struct Vec2 {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
 
-static inline void Vec2f_sub(Vec2f* self, f32 x, f32 y) {
-    self->x -= x;
-    self->y -= y;
-}
+    Vec2(const Vec3f& v) {
+        x = v.x;
+        y = v.y;
+    }
+
+    Vec2& sub(f32 dx, f32 dy) {
+        x -= dx;
+        y -= dy;
+        return *this;
+    }
+}; // size 0x8
+#pragma cplusplus reset
 
 static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
     box->minX += x;

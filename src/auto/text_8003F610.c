@@ -2261,6 +2261,13 @@ static inline void TRKCopyVector(u32 offset) {
 #define DSREG_Extended1 2
 #define DSREG_Extended2 3
 
+// Option bits of the read / write memory commands (names inferred)
+#define DSMEM_Invalid 0x02
+#define DSMEM_UserView 0x08
+#define DSMEM_ARAM 0x40
+
+extern s32 fn_80063A7C(u32 data, u32 start, u32* length, BOOL read); // TRKTargetAccessARAM
+
 extern s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessDefault
 extern s32 fn_800647F0(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessFP
 extern s32 fn_80064680(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessExtended1
@@ -8826,6 +8833,47 @@ void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv) {
     if (*checkSumInv == 0xffff) {
         *checkSumInv = 0;
     }
+}
+
+s32 fn_80055448(CARDControl* card, s32* outCurrent) {
+    CARDDir* dir[2];
+    CARDDirCheck* check[2];
+    u16 checkSum;
+    u16 checkSumInv;
+    s32 i;
+    s32 errors;
+    s32 current;
+
+    current = errors = 0;
+    for (i = 0; i < 2; i++) {
+        dir[i] = (CARDDir*)((u8*)card->workArea + (1 + i) * CARD_SYSTEM_BLOCK_SIZE);
+        check[i] = CARDGetDirCheck(dir[i]);
+        fn_80055014(dir[i], CARD_SYSTEM_BLOCK_SIZE - sizeof(u32), &checkSum, &checkSumInv);
+        if (check[i]->checkSum != checkSum || check[i]->checkSumInv != checkSumInv) {
+            ++errors;
+            current = i;
+            card->currentDir = NULL;
+        }
+    }
+
+    if (errors == 0) {
+        if (card->currentDir == NULL) {
+            if (check[0]->checkCode - check[1]->checkCode < 0) {
+                current = 0;
+            } else {
+                current = 1;
+            }
+            card->currentDir = dir[current];
+            memcpy(dir[current], dir[current ^ 1], CARD_SYSTEM_BLOCK_SIZE);
+        } else {
+            current = (card->currentDir == dir[0]) ? 0 : 1;
+        }
+    }
+
+    if (outCurrent != NULL) {
+        *outCurrent = current;
+    }
+    return errors;
 }
 
 s32 fn_8005590C(CARDControl* card) {

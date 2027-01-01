@@ -10,6 +10,11 @@ typedef struct AnimPlayer {
     /* 0x00 */ u8 unk_0x00[0x38];
 } AnimPlayer; // size 0x38
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -113,4 +118,59 @@ static inline void Rect_copy(Rect* self, const Rect* other) {
     self->top = other->top;
     self->right = other->right;
     self->bottom = other->bottom;
+}
+
+void fn_8020AE50(UnkActor_8020AE50* self) {
+    UnkOwner_8020AE50* owner;
+
+    fn_801D0ED0(self);
+    Rect_set(&self->unk_0x060, lbl_8053F968, lbl_8053F968, lbl_8053F9A8, lbl_8053F9A8);
+    Rect_copy(&self->unk_0x070, &self->unk_0x060);
+    Rect_set(&self->unk_0x080, lbl_8053F968, lbl_8053F968, lbl_8053F9A8, lbl_8053F9A8);
+    self->unk_0x0B0 = 0x50303;
+    self->mDirection = 2;
+    self->unk_0x230 |= 0x80;
+    self->unk_0x194 = 1;
+    self->mOwnerId = self->unk_0x090;
+    owner = fn_801F666C(fn_801F856C(), self->mOwnerId);
+    fn_801D2608(&self->mAnim, lbl_804A5D38, 10);
+    switch (owner->unk_0x340) {
+    case 0:
+        self->mState = 6;
+        fn_801D22DC(&self->mAnim, 5, 2, 0);
+        Rect_set(&self->unk_0x060, lbl_8053F974, lbl_8053F974, lbl_8053F978, lbl_8053F978);
+        Rect_copy(&self->unk_0x070, &self->unk_0x060);
+        break;
+    case 1:
+    case 2:
+        self->mState = 0;
+        fn_801D22DC(&self->mAnim, 0, 0, 0);
+        fn_801F0E34(self, 0x50037, 0);
+        break;
+    case 3: {
+        s32 player;
+        s16 angle;
+
+        self->mState = 3;
+        fn_801D22DC(&self->mAnim, 7, 0, 0);
+        fn_801F0E34(self, 0x50037, 0);
+        player = fn_801D05F8(self, &self->mPos, lbl_8053F964);
+        if (player >= 0) {
+            angle = fn_801D0280(self, player) - 0x8000;
+        } else {
+            angle = fn_801CD664(0x10000);
+        }
+        Vec3f_set(&self->unk_0x2B4, lbl_8052EBC0[(u16)angle >> 5].sin * lbl_8053F9AC,
+                  lbl_8052EBC0[(u16)angle >> 5].cos * lbl_8053F9AC,
+                  lbl_8053F98C * (lbl_8053F9B0 * (lbl_8053F970 * -lbl_8053EFB8)));
+        self->mVelocity.x = self->unk_0x2B4.x;
+        self->mVelocity.y = self->unk_0x2B4.y;
+        self->mVelocity.z = self->unk_0x2B4.z;
+        break;
+    }
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F964;
+    self->unk_0x258 = lbl_8053F964;
 }

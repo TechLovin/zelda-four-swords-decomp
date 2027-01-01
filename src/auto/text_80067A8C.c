@@ -916,6 +916,9 @@ u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file);
 u32 __fwrite(const void* buffer, u32 size, u32 count, FILE* file);
 int fn_8006AA78(FILE* file, u32 offset, int whence); /* _fseek */
 int fwide(FILE* file, int mode);
+int fseek(FILE* file, s32 offset, int whence);
+void* __memrchr(const void* src, int val, u32 n);
+void __stdio_atexit(void);
 void* __FileWrite(void* file, const char* buffer, u32 count);
 
 extern u8 lbl_80497DF0[]; /* __lower_map */

@@ -60,9 +60,24 @@ static inline s16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_80542B50;
 }
 
-extern "C" void fn_80364D0C(void* arg0) {
-    UnkActor_80364D0C* self = (UnkActor_80364D0C*)arg0;
-    s32 index = self->mOwlIndex;
+static inline void faceActor(UnkActor_80364D0C* self, const UnkActor_80364D0C* target) {
+    u16 angle;
+
+    self->mAngle = atan2Angle(target->mPos.y - self->mPos.y, target->mPos.x - self->mPos.x);
+    angle = self->mAngle;
+    if (angle >= 0x2000 && angle < 0x6000) {
+        self->mDirection = 0;
+    } else if (angle >= 0x6000 && angle < 0xA000) {
+        self->mDirection = 2;
+    } else if (angle >= 0xA000 && angle < 0xE000) {
+        self->mDirection = 1;
+    } else {
+        self->mDirection = 3;
+    }
+}
+
+extern "C" void fn_80364D0C(UnkActor_80364D0C* self) {
+    s32 index = getOwlIndex(self);
 
     if (index < 0) {
         s32 count = getCount(fn_801F856C());

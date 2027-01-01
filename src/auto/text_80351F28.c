@@ -125,9 +125,10 @@ extern "C" void fn_80351F28(UnkActor_80351F28* self) {
     if (self->mCount > 0) {
         fn_8030C058(lbl_8053AB10->unk_0x24, &self->mArea);
     }
-    if (self->isComplete() == true && !self->unk_vt34()) {
+    if (self->isComplete() == TRUE && !self->unk_vt34()) {
         self->unk_vt30(0xFF, 1);
-        *fn_80204638() = 1;
+        SlotTable* table = (SlotTable*)fn_80204638();
+        table->unk_0x0 = 1;
     }
     bit = self->mSwitch;
     if (bit > 0 && fn_802D800C(fn_802D6A9C(), bit) == 1 && self->unk_vt34() == 1) {

@@ -59,8 +59,11 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 #pragma cplusplus on
@@ -169,15 +172,36 @@ static inline void moveUp(UnkActor_8010645C* self) {
 }
 
 void fn_8010645C(UnkActor_8010645C* self) {
+    Vec3f offset;
+    s32 i;
+
     fn_801F5930(self);
     switch (self->mState) {
         case 3:
             break;
         case 0:
-            waitForPlayers(self);
+            for (i = 0; i < 4; i++) {
+                if (!isPlayerInRect(self->mLayer, i, &self->mPos, &self->mRect)) {
+                    return;
+                }
+            }
+            self->mState = 1;
+            Vec3f_copy(&self->unk_0x274, &self->mPos);
             break;
         case 1:
-            moveUp(self);
+            self->mTimer++;
+            Vec3f_set(&offset, lbl_8053C274, lbl_8053C27C, lbl_8053C274);
+            Vec3f_add(&self->mPos, &offset);
+            self->unk_0x280 *= lbl_8053C280;
+            self->unk_0x284 *= lbl_8053C280;
+            for (i = 0; i < 4; i++) {
+                fn_8022DF48(i);
+                fn_8023DF68(i, &offset);
+            }
+            if (self->mTimer >= 120) {
+                self->mState = 2;
+                self->mTimer = 0;
+            }
             break;
         case 2:
             fn_802D9FF4(fn_802D6A9C(), self->unk_0x29C, self->unk_0x2A0);

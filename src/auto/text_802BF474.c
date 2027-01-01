@@ -110,6 +110,34 @@ static inline void updateTileAttribute(UnkActor_802BF7CC* self, u32 tile) {
         fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
     }
 }
+
+// Puts the two halves of a raised tile on the upper layer, or takes the tile of its attribute if it has one.
+static inline void raiseTile(UnkActor_802BF7CC* self) {
+    s32 layer = self->mLayer;
+    u8 layerOffset = getLayerOffset(layer);
+    u16 attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
+    int index = self->mTileIndex;
+
+    if (attribute == 0) {
+        updateTileAttribute(self, lbl_8046D498[self->unk_0x240]);
+        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index, lbl_8046D498[self->unk_0x240]);
+        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
+            index -= 0x110;
+        } else {
+            index -= 0x10;
+        }
+        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index, lbl_8046D47C[self->unk_0x240]);
+    } else {
+        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][1]);
+        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
+            index -= 0x110;
+        } else {
+            index -= 0x10;
+        }
+        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index, lbl_8046D4B4[attribute][0]);
+    }
+    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x17);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

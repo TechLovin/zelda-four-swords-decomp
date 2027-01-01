@@ -613,8 +613,6 @@ static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, co
     self->unkVirtual_0x10(entry, text);
 }
 
-typedef TStack_ TTextStack;
-
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);
 

@@ -151,7 +151,8 @@ typedef struct UnkStruct_802D7544 {
     /* 0x00C8 */ u8 unk_0xC8; /* direction bit: 1 = +x, 2 = -x, 4 = +y, 8 = -y */
     /* 0x00C9 */ u8 unk_0xC9;
     /* 0x00CA */ u8 pad_0x00CA[0x2];
-    /* 0x00CC */ u8 unk_0xCC[0x347C]; /* contents unknown */
+    /* 0x00CC */ f32 unk_0xCC[4];
+    /* 0x00DC */ u8 pad_0x00DC[0x346C];
     /* 0x3548 */ u32 unk_0x3548[10][10][32]; /* bit flags */
     /* 0x6748 */ s32 unk_0x6748[8]; /* counters */
     /* 0x6768 */ u32 unk_0x6768[10][10][32]; /* bit flags */

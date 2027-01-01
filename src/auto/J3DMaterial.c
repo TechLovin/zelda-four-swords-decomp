@@ -237,10 +237,17 @@ typedef struct J3DIndBlockVtbl {
     /* 0x14 */ s32 (*countDLSize)(J3DIndBlock* self);
 } J3DIndBlockVtbl;
 
+#pragma cplusplus on
 typedef struct J3DCurrentMtx {
+    void setCurrentTexMtx(u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4, u8 mtx5, u8 mtx6, u8 mtx7) {
+        mMtxIdxRegA = mtx0 << 6 | mtx1 << 12 | mtx2 << 18 | mtx3 << 24;
+        mMtxIdxRegB = mtx4 | mtx5 << 6 | mtx6 << 12 | mtx7 << 18;
+    }
+
     /* 0x00 */ u32 mMtxIdxRegA;
     /* 0x04 */ u32 mMtxIdxRegB;
 } J3DCurrentMtx; // size 0x8
+#pragma cplusplus reset
 
 /* J3DCurrentMtx::setCurrentTexMtx */
 static inline void J3DCurrentMtx_setCurrentTexMtx(J3DCurrentMtx* self, u8 mtx0, u8 mtx1, u8 mtx2, u8 mtx3, u8 mtx4,

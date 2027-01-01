@@ -16,9 +16,23 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
+// two opposite corners
+struct UnkRect {
+    /* 0x0 */ Vec2f unk_0x0;
+    /* 0x8 */ Vec2f unk_0x8;
+}; // size 0x10
+
+extern "C" const f32 lbl_805416C8; // 0.0f
+
 // JGeometry::TBox2<f32>
 struct TBox2 {
     bool isInside(f32 x, f32 y) const { return x >= x0 && y >= y0 && x < x1 && y < y1; }
+    bool isInside(const Vec2f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
     bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
 
     /* 0x0 */ f32 x0;

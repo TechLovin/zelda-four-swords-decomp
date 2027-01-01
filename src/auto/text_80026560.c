@@ -36,11 +36,11 @@ struct JAISoundActivity {
 
 struct JASSoundParams {
     void init() {
-        mVolume = lbl_8053B018;
-        mPitch = lbl_8053B018;
-        mFxMix = lbl_8053B01C;
-        mPan = lbl_8053B020;
-        mDolby = lbl_8053B01C;
+        mVolume = 1.0f;
+        mPitch = 1.0f;
+        mFxMix = 0.0f;
+        mPan = 0.5f;
+        mDolby = 0.0f;
     }
 
     /* 0x00 */ f32 mVolume;
@@ -356,7 +356,7 @@ void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity
     JASSoundParams mix;
     mix.init();
     fn_800254FC(self->mSound.unk_0x3C, params, &mix,
-                self->mSound.mStatus.isMute(activity) ? lbl_8053B01C : self->mSound.mFader.getIntensity());
+                self->mSound.mStatus.isMute(activity) ? 0.0f : self->mSound.mFader.getIntensity());
     if (self->mStrategy != 0) {
         self->mStrategy->mixOut(self, mix);
     }

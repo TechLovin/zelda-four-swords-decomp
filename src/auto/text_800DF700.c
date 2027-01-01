@@ -1028,17 +1028,15 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 inline s32 J3DMaterialTable::createTexMtxForAnimator(J3DAnmTextureSRTKey* anm) {
-    u16 i;
     s32 result = 0;
     u16 updateNum = anm->getUpdateMaterialNum();
 
     if (isLocked()) {
         result = 2;
     } else {
-        for (i = 0; i < updateNum; i++) {
-            u16 materialID = anm->getUpdateMaterialID(i);
-            if (materialID != 0xFFFF) {
-                J3DMaterial* material = getMaterialNodePointer(materialID);
+        for (u16 i = 0; i < updateNum; i++) {
+            if (anm->isValidUpdateMaterialID(i)) {
+                J3DMaterial* material = getMaterialNodePointer(anm->getUpdateMaterialID(i));
                 u8 texMtxID = anm->getUpdateTexMtxID(i);
                 if (material->getMaterialAnm() == 0) {
                     result = 1;

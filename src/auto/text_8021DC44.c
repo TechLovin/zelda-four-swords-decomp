@@ -71,3 +71,102 @@ static inline u8 isSwitchOn(s32 switchId) {
     }
     return result;
 }
+
+void fn_8021DC44(UnkActor* self) {
+    Vec3f pos;
+
+    switch (self->mState) {
+        case 0:
+            if (self->mTimer >= 5) {
+                fn_8021DFAC(self, 1);
+            }
+            break;
+        case 1:
+            if (self->mTimer >= 45) {
+                fn_8021DFAC(self, 2);
+            }
+            break;
+        case 2:
+            if (self->mTimer >= 45) {
+                self->mPlayerIndex = fn_801CCE3C(&self->mPos, self->mLayer);
+                if (self->mPlayerIndex < 0) {
+                    self->mPlayerIndex = 0;
+                }
+                fn_8021DFAC(self, 5);
+            }
+            break;
+        case 3:
+            self->mPlayerIndex = fn_801D05F8(self, &self->mPos, lbl_8053FD8C * self->mRange);
+            if (self->mPlayerIndex >= 0 && isSwitchOn(self->mSwitchId) && fn_8023077C()) {
+                fn_8021DFAC(self, 4);
+            }
+            break;
+        case 4:
+            if (self->mTimer >= 120) {
+                fn_8021DFAC(self, 5);
+            } else {
+                fn_8021E4F8(self);
+            }
+            break;
+        case 5:
+            if (self->mFlags & 0x2000) {
+                if (!(self->mFlags & 0x4000) || fn_8021F094(fn_8021F064())) {
+                    fn_8022FE80(self->mPlayerIndex, self->mLayer, self->mId, 0, 0);
+                    if (self->mPlayerIndex == fn_8022FD8C(self->mId)) {
+                        pos.x = lbl_8053FD58;
+                        pos.y = lbl_8053FD90;
+                        pos.z = lbl_8053FD58;
+                        if (fn_8038C678(self->mPlayerIndex, self->mMessage, self->mId, self->mLayer, &pos, 0x4002)) {
+                            if (self->mFlags & 0x4000) {
+                                fn_8021F064()->unk_0x00 |= 1;
+                            } else {
+                                fn_8021DFAC(self, 6);
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        case 6:
+            if (self->mFlags & 0x2000) {
+                fn_8022FE80(self->mPlayerIndex, self->mLayer, self->mId, 0, 0);
+                if (fn_803865B8(self->mPlayerIndex) && fn_80384C58(self->mPlayerIndex, self->mId)) {
+                    if (self->mFlags & 0x4000) {
+                        fn_8021F064()->unk_0x00 |= 2;
+                    } else if (self->mFlags & 0x8000) {
+                        fn_8021DFAC(self, 10);
+                    } else {
+                        fn_8021DFAC(self, 7);
+                    }
+                }
+            }
+            break;
+        case 7:
+            if (self->mTimer >= 120) {
+                fn_8021DFAC(self, 3);
+            } else {
+                fn_8021E4F8(self);
+            }
+            break;
+        case 10:
+            if (self->mTimer >= 240) {
+                fn_8021DFAC(self, 3);
+            } else if (self->mTimer == 120) {
+                if (!(self->mFlags & 0x40000) && (self->mFlags & 0x2000)) {
+                    fn_80230534(0);
+                    self->mFlags |= 0x40000;
+                }
+            }
+            break;
+        case 8:
+            if (self->mTimer >= self->unk_0x250) {
+                fn_8021DFAC(self, 9);
+            }
+            break;
+        case 9:
+            if (self->mPos.z >= lbl_8053FD64) {
+                fn_8021DFAC(self, 3);
+            }
+            break;
+    }
+}

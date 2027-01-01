@@ -433,12 +433,12 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
-static inline u8 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
-    return self->mInfo.mTexGenMtx & 0xFF;
+static inline u32 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
+    return self->mInfo.mTexGenMtx;
 }
 
-static inline u16 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
-    return self->mTexMtxReg & 0xFF;
+static inline u32 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
+    return self->mTexMtxReg;
 }
 
 static inline J3DTexCoord* J3DMaterial_getTexCoord(J3DMaterial* self, u32 index) {
@@ -1537,17 +1537,25 @@ extern "C" void fn_800BF718(J3DMaterial* self) {
     if (!(lbl_80536C50.mFlags & 0x40000000)) {
         J3DCurrentMtx_setCurrentTexMtx(
             &self->mCurrentMtx,
-            self->mTexGenBlock->getTexCoord(0)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(1)->mInfo.mTexGenMtx,
-            self->mTexGenBlock->getTexCoord(2)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(3)->mInfo.mTexGenMtx,
-            self->mTexGenBlock->getTexCoord(4)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(5)->mInfo.mTexGenMtx,
-            self->mTexGenBlock->getTexCoord(6)->mInfo.mTexGenMtx, self->mTexGenBlock->getTexCoord(7)->mInfo.mTexGenMtx);
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 0)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 1)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 2)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 3)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 4)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 5)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 6)),
+            J3DTexCoord_getTexGenMtx(J3DMaterial_getTexCoord(self, 7)));
     } else {
         J3DCurrentMtx_setCurrentTexMtx(
             &self->mCurrentMtx,
-            self->mTexGenBlock->getTexCoord(0)->mTexMtxReg, self->mTexGenBlock->getTexCoord(1)->mTexMtxReg,
-            self->mTexGenBlock->getTexCoord(2)->mTexMtxReg, self->mTexGenBlock->getTexCoord(3)->mTexMtxReg,
-            self->mTexGenBlock->getTexCoord(4)->mTexMtxReg, self->mTexGenBlock->getTexCoord(5)->mTexMtxReg,
-            self->mTexGenBlock->getTexCoord(6)->mTexMtxReg, self->mTexGenBlock->getTexCoord(7)->mTexMtxReg);
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 0)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 1)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 2)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 3)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 4)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 5)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 6)),
+            J3DTexCoord_getTexMtxReg(J3DMaterial_getTexCoord(self, 7)));
     }
 }
 #pragma use_lmw_stmw reset

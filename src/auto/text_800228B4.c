@@ -455,6 +455,15 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
     return false;
 }
 
+/* JAISeMgr::getCategory: sounds without a category go to the first one */
+static inline JAISeCategoryMgr* JAISeMgr_getCategory(JAISeMgr* self, s32 category) {
+    s32 index = category;
+    if (category < 0) {
+        index = 0;
+    }
+    return &self->mCategories[index];
+}
+
 static inline void JSUPtrList_append(JSUPtrList* self, JSUPtrLink* link) {
     fn_80086F58(self, link);
 }
@@ -743,7 +752,8 @@ extern "C" bool fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handl
         fn_80028F54(lbl_8045C660, id.mId);
         return false;
     }
-    fn_80022540(se, id, pos, JAISeMgr_getAudience(self, category));
+    void* audience = JAISeMgr_getAudience(self, category);
+    fn_80022540(se, id, pos, audience);
     if (soundInfo != 0) {
         soundInfo->getSeInfo(id, se);
     }

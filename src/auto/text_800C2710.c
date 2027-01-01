@@ -1716,6 +1716,9 @@ typedef struct J3DShapeFactory {
     /* 0x18 */ J3DShapeDrawInitData* mpDrawInitData;
     /* 0x1C */ u8* mpVcdVatCmdBuffer;
 } J3DShapeFactory; /* size = 0x20 */
+#pragma cplusplus reset
+
+extern void* lbl_8049A428[]; /* J3DShape vtable */
 
 /* JSUConvertOffsetToPtr instances */
 J3DShapeInitData* fn_800CE234(const void* base, u32 offset);

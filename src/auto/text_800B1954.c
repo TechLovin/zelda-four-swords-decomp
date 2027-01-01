@@ -330,8 +330,6 @@ typedef struct J2DMaterial {
     s32 getMaterialAlphaCalc() const { return mMaterialAlphaCalc; }
 
     u32 getTexGenNum() const { return mTexGenNum; }
-    /* stages beyond one per texture plus the last one: the black / white stage */
-    bool hasBlackWhiteStage(u8 stageNum, u32 texGenNum) const { return stageNum != texGenNum + 1; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }
 
     /* 0x04 */ struct J2DPane* unk_0x04; // the pane that uses the material
@@ -2278,25 +2276,25 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
     if (!fn_800B2C0C(self, index)) {
         return false;
     }
-    u8 texGenNum = self->mMaterial->mTexGenNum;
+    u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
+    bool hasBlackWhite = true;
     u8 stageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    bool hasBlackWhite = stageNum != texGenNum + 1;
+    hasBlackWhite = stageNum != texGenNum + 1;
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
-    texGenNum--;
-    self->mMaterial->mTexGenNum = texGenNum;
+    self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
     self->mMaterial->mTevBlock->removeTexture(index);
-    if (texGenNum != 1) {
-        stageNum = texGenNum + (hasBlackWhite ? 2 : 1);
+    if ((u8)(texGenNum - 1) != 1) {
+        stageNum = (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1);
     } else {
         stageNum = hasBlackWhite ? 2 : 1;
     }
     self->mMaterial->mTevBlock->setTevStageNum(stageNum);
-    fn_800B38C4(self, texGenNum, stageNum, hasBlackWhite);
-    fn_800B3AC0(self, texGenNum, stageNum, hasBlackWhite);
-    fn_800B407C(self, texGenNum);
-    fn_800B4520(self, texGenNum);
-    fn_800B45D0(self, texGenNum);
+    fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B407C(self, texGenNum - 1);
+    fn_800B4520(self, texGenNum - 1);
+    fn_800B45D0(self, texGenNum - 1);
     return true;
 }
 

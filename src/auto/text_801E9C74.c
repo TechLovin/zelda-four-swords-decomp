@@ -72,4 +72,132 @@ void* fn_801F856C(void); /* actor manager */
 void* fn_802D6A9C(void);
 u8 fn_802DCD0C(void* scene);
 }
+
+static inline u8 hasEntries(const UnkStruct_804CA358* self) {
+    return self->mLists[0].count > 0 || self->mLists[1].count > 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
+    u8 drawBoth = fn_802DCD0C(fn_802D6A9C());
+    u8 hasActors;
+    u8 hasEntries;
+
+    if (drawBoth) {
+        hasEntries = self->mLists[0].count > 0 || self->mLists[1].count > 0;
+        hasActors = hasEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0;
+    } else {
+        UnkList_801EA75C* list = &self->mLists[self->mCurrent];
+        hasEntries = list->count > 0;
+        hasActors = hasEntries || list->mActorIdCount > 0;
+    }
+
+    if (hasEntries || hasActors) {
+        fn_8013B438(lbl_8053AB10);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);
+        fn_8005A464(13, 1);
+        fn_8005ADB4(0, 9, 1, 4, 0);
+        fn_8005ADB4(0, 13, 1, 4, 0);
+        fn_8005F11C(1);
+        fn_8005E8B8(0);
+        fn_8005B93C(1);
+        fn_8005D3C8(0);
+        fn_8005EF80(0, 0, 0, 0xFF);
+        fn_8005E9E0(0, 3);
+        fn_8005B6BC(0, 1, 4, 0x3C, FALSE, 0x7D);
+        fn_8005EDE8(0, 0, 0);
+        fn_8005F538(TRUE, 3, FALSE);
+        fn_8005F4E0(TRUE);
+        fn_8005F50C(FALSE);
+        fn_8005C46C(2);
+        fn_8005F48C(0, 1, 0, 5);
+        fn_8005F56C(TRUE);
+        fn_8005EEB0(2, 0xFF, 0, 7, 0);
+
+        if (hasEntries) {
+            if (drawBoth) {
+                s32 count = self->mLists[0].count;
+                for (s32 i = 0; i < count; i++) {
+                    if (self->mLists[0].entries[i].actor != NULL) {
+                        fn_801E8080(self->mLists[0].entries[i].actor);
+                    }
+                }
+                count = self->mLists[1].count;
+                for (s32 i = 0; i < count; i++) {
+                    if (self->mLists[1].entries[i].actor != NULL) {
+                        fn_801E8080(self->mLists[1].entries[i].actor);
+                    }
+                }
+            } else {
+                UnkList_801EA75C* list = &self->mLists[self->mCurrent];
+                for (s32 i = 0; i < list->count; i++) {
+                    if (list->entries[i].actor != NULL) {
+                        fn_801E8080(list->entries[i].actor);
+                    }
+                }
+            }
+        }
+
+        if (hasActors) {
+            fn_8005F48C(1, 4, 5, 5);
+            fn_8005F56C(FALSE);
+            fn_8005EEB0(4, 0, 0, 7, 0);
+            fn_8005DD00(&self->mTlutObjs[2], 0);
+            fn_8005DC74(&self->mTexObjs[2], 0);
+
+            if (drawBoth) {
+                s32 count = self->mLists[0].count;
+                for (s32 i = 0; i < count; i++) {
+                    if (self->mLists[0].entries[i].actor != NULL) {
+                        fn_801E801C(self->mLists[0].entries[i].actor);
+                    }
+                }
+                count = self->mLists[0].mActorIdCount;
+                for (s32 i = 0; i < count; i++) {
+                    s32 id = self->mLists[0].mActorIds[i];
+                    if (id >= 0) {
+                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+                        if (actor != NULL) {
+                            fn_801E6DE8(actor);
+                        }
+                    }
+                }
+                count = self->mLists[1].count;
+                for (s32 i = 0; i < count; i++) {
+                    if (self->mLists[1].entries[i].actor != NULL) {
+                        fn_801E801C(self->mLists[1].entries[i].actor);
+                    }
+                }
+                count = self->mLists[1].mActorIdCount;
+                for (s32 i = 0; i < count; i++) {
+                    s32 id = self->mLists[1].mActorIds[i];
+                    if (id >= 0) {
+                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+                        if (actor != NULL) {
+                            fn_801E6DE8(actor);
+                        }
+                    }
+                }
+            } else {
+                UnkList_801EA75C* list = &self->mLists[self->mCurrent];
+                for (s32 i = 0; i < list->count; i++) {
+                    if (list->entries[i].actor != NULL) {
+                        fn_801E801C(list->entries[i].actor);
+                    }
+                }
+                for (s32 i = 0; i < list->mActorIdCount; i++) {
+                    s32 id = list->mActorIds[i];
+                    if (id >= 0) {
+                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+                        if (actor != NULL) {
+                            fn_801E6DE8(actor);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 #pragma cplusplus reset

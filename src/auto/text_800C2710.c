@@ -1565,8 +1565,8 @@ void fn_800D01DC(J3DAnmClusterKeyLoader* self, const J3DAnmClusterKeyData* data)
 void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyData* data);
 void fn_800D0424(J3DAnmVtxColorKeyLoader* self, const J3DAnmVtxColorData* data);
 
-extern u8 lbl_8049BCB4[]; /* J3DShapeMtxBBoardConcatView's vtable */
-extern u8 lbl_8049BCDC[]; /* J3DShapeMtxYBBoardConcatView's vtable */
+extern u8 lbl_8049BCB4[]; /* J3DShapeMtxYBBoardConcatView's vtable */
+extern u8 lbl_8049BCDC[]; /* J3DShapeMtxBBoardConcatView's vtable */
 extern u8 lbl_8049BD04[]; /* J3DShapeMtxMultiConcatView's vtable */
 extern u8 lbl_8049BD2C[]; /* J3DShapeMtxMulti's vtable */
 extern u8 lbl_8049BD4C[]; /* J3DShapeMtxConcatView's vtable */

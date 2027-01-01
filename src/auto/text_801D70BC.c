@@ -80,46 +80,41 @@ static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    f32 z = src->z;
+
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    dst->z = z;
 }
 
-void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
-    f32 posX;
-    f32 posY;
-    f32 posZ;
+#pragma cplusplus on
+extern "C" void fn_801D70BC(UnkStruct_801D70BC* __restrict self, const Vec3f* __restrict pos, s32 player) {
     s32 id;
 
-    posX = pos->x;
-    posY = pos->y;
-    posZ = pos->z;
-    posY = lbl_8053F16C + posY;
-    self->mPos.x = posX;
-    self->mPos.y = posY;
-    self->mPos.z = posZ;
+    self->mPos.x = pos->x;
+    self->mPos.y = -22.0f + pos->y;
+    self->mPos.z = pos->z;
     if (fn_801CD2F8(self->mLayer)) {
-        self->mPos.y = lbl_8053F170 + pos->y;
+        self->mPos.y = -25.0f + pos->y;
     }
 
     id = self->mActorId;
     if (id >= 0) {
         UnkActor* actor = fn_801F666C(fn_801F856C(), id);
 
-        if (actor != NULL) {
+        if (actor != 0) {
             Vec3f velocity;
             f32 x;
             f32 y;
 
             if (player >= 0 && player < 4) {
-                f32 dirY = fn_8023E724(player)->y - actor->mPos.y;
-                f32 dirX = fn_8023E724(player)->x - actor->mPos.x;
-                f32 sin;
-                f32 cos;
-                s16 angle;
+                f32 dirX;
+                f32 dirY;
 
+                dirY = fn_8023E724(player)->y - actor->mPos.y;
+                dirX = fn_8023E724(player)->x - actor->mPos.x;
                 if (dirX * dirX + dirY * dirY <= FLT_TOLERANCE) {
-                    dirX = lbl_8053F174;
-                    dirY = lbl_8053F150;
+                    dirX = 1.0f;
+                    dirY = 0.0f;
                 } else {
                     f32 lengthSq = dirX * dirX + dirY * dirY;
 
@@ -130,22 +125,23 @@ void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
                     }
                 }
 
-                angle = fn_801CD664(0xE39) - 0x71C;
-                sin = sinS(-angle);
-                cos = cosS(-angle);
+                s16 angle = fn_801CD664(0xE39) - 0x71C;
+                f32 cos = cosS(-angle);
+                f32 sin = sinS(-angle);
                 x = dirX * cos - dirY * sin;
                 y = dirX * sin + dirY * cos;
             } else {
                 s16 angle = fn_801CD664(0x10000);
 
-                x = sinS(angle);
                 y = cosS(angle);
+                x = sinS(angle);
             }
-            velocity.x = x * lbl_8053F188;
-            velocity.y = y * lbl_8053F188;
-            velocity.z = lbl_8053F150;
+            x *= 5.0f;
+            y *= 5.0f;
+            Vec3f_Set(&velocity, x, y, 0.0f);
             Vec3f_copy(&actor->mVelocity, &velocity);
         }
     }
     self->mState = 4;
 }
+#pragma cplusplus reset

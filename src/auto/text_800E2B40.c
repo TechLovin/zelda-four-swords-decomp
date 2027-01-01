@@ -525,7 +525,17 @@ typedef struct GXRenderModeObj {
     /* 0x0 */ s32 viTVmode;
     /* 0x4 */ u16 fbWidth;
     /* 0x6 */ u16 efbHeight;
-} GXRenderModeObj; /* only the start is known */
+    /* 0x8 */ u16 xfbHeight;
+    /* 0xA */ u16 viXOrigin;
+    /* 0xC */ u16 viYOrigin;
+    /* 0xE */ u16 viWidth;
+    /* 0x10 */ u16 viHeight;
+    /* 0x14 */ s32 xFBmode;
+    /* 0x18 */ u8 field_rendering;
+    /* 0x19 */ u8 aa;
+    /* 0x1A */ u8 sample_pattern[12][2];
+    /* 0x32 */ u8 vfilter[7];
+} GXRenderModeObj; // size 0x3C
 
 typedef void* OSMessage;
 
@@ -1813,21 +1823,21 @@ void fn_800E6314(OSAlarm* alarm, OSContext* context) {
     fn_8005BD44();
 }
 
+#pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma readonly_strings on
-void fn_800E633C(void) {
+extern "C" void fn_800E633C(void) {
     u32 xfTop0, xfBot0, r0Rdy0, suRdy0;
     u32 xfTop1, xfBot1, r0Rdy1, suRdy1;
     u8 readIdle, cmdIdle, unused;
-    u8 xfTopIdle, xfBotIdle, r0Busy, suBusy;
 
     fn_80060AC4(&xfBot0, &xfTop0, &suRdy0, &r0Rdy0);
     fn_80060AC4(&xfBot1, &xfTop1, &suRdy1, &r0Rdy1);
 
-    xfTopIdle = (xfTop1 - xfTop0) == 0;
-    xfBotIdle = (xfBot1 - xfBot0) == 0;
-    r0Busy = (r0Rdy1 - r0Rdy0) > 0;
-    suBusy = (suRdy1 - suRdy0) > 0;
+    u8 xfTopIdle = (xfTop1 - xfTop0) == 0 ? TRUE : FALSE;
+    u8 xfBotIdle = (xfBot1 - xfBot0) == 0 ? TRUE : FALSE;
+    u8 r0Busy = (r0Rdy1 - r0Rdy0) > 0 ? TRUE : FALSE;
+    u8 suBusy = (suRdy1 - suRdy0) > 0 ? TRUE : FALSE;
 
     fn_8005A144(&unused, &unused, &readIdle, &cmdIdle, &unused);
     OSReport("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTopIdle, xfBotIdle, r0Busy, suBusy);
@@ -1846,4 +1856,5 @@ void fn_800E633C(void) {
 }
 #pragma readonly_strings reset
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 

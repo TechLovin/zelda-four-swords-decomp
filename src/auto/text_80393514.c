@@ -11,9 +11,10 @@ struct Vec3f {
     Vec3f(f32 newX, f32 newY, f32 newZ) : x(newX), y(newY), z(newZ) {}
 
     Vec3f& operator=(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
 
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        *(__vec2x32float__*)&x = xy;
         z = otherZ;
         return *this;
     }
@@ -135,7 +136,7 @@ extern "C" void fn_80393514(UnkActor_803939E0* self) {
                                          Vec3f(fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y, lbl_805431B8), 3);
                         break;
                     default:
-                        fn_801F9484(fn_801F856C(), 'FARY', self->mLayer, fn_8023E724(self->mPlayer), 0, -1, -1);
+                        UnkActor_createFairy(self, fn_8023E724(self->mPlayer));
                         break;
                 }
                 if (id >= 0) {

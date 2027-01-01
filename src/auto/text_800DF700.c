@@ -1028,7 +1028,8 @@ static inline s32 J3DMaterialTable_createTexMtxForAnimator(J3DMaterialTable* sel
     if (self->unk_0x1C == 1) {
         result = 2;
     } else {
-        for (u16 i = 0; i < updateNum; i++) {
+        u16 i;
+        for (i = 0; i < updateNum; i++) {
             u16 materialID = anm->getUpdateMaterialID(i);
             if (materialID != 0xFFFF) {
                 J3DMaterial* material = self->mMaterialNodePointer[materialID];
@@ -1050,7 +1051,7 @@ static inline s32 J3DMaterialTable_createTexMtxForAnimator(J3DMaterialTable* sel
 
 /* J3DMaterialTable::entryTexMtxAnimator */
 extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
-    u16 updateNum = anm->mTrackNum / 3;
+    u16 updateNum = anm->getUpdateMaterialNum();
     s32 result = J3DMaterialTable_createTexMtxForAnimator(self, anm);
 
     if (result != 0) {
@@ -1061,11 +1062,11 @@ extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
     }
 
     for (u16 i = 0; i < updateNum; i++) {
-        u16 materialID = anm->mUpdateMaterialID[i];
+        u16 materialID = anm->getUpdateMaterialID(i);
         if (materialID != 0xFFFF) {
             J3DMaterial* material = self->mMaterialNodePointer[materialID];
             J3DMaterialAnm* materialAnm = material->getMaterialAnm();
-            u8 texMtxID = anm->mUpdateTexMtxID[i];
+            u8 texMtxID = anm->getUpdateTexMtxID(i);
             if (materialAnm == 0) {
                 result = 1;
             } else if (texMtxID != 0xFF) {
@@ -1073,10 +1074,10 @@ extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
                     material->getTexCoord(texMtxID)->mTexGenMtx = texMtxID * 3 + GX_TEXMTX0;
                 }
                 J3DTexMtx* texMtx = material->getTexMtx(texMtxID);
-                texMtx->mInfo = (texMtx->mInfo & 0x3F) | (anm->mTexMtxCalcType << 7);
-                texMtx->mCenter[0] = anm->mSRTCenter[i].x;
-                texMtx->mCenter[1] = anm->mSRTCenter[i].y;
-                texMtx->mCenter[2] = anm->mSRTCenter[i].z;
+                texMtx->mInfo = (texMtx->mInfo & 0x3F) | (anm->getTexMtxCalcType() << 7);
+                texMtx->mCenter[0] = anm->getSRTCenter(i).x;
+                texMtx->mCenter[1] = anm->getSRTCenter(i).y;
+                texMtx->mCenter[2] = anm->getSRTCenter(i).z;
                 J3DMaterialValueAnm texMtxAnm(i, anm);
                 fn_800C768C(materialAnm, texMtxID, &texMtxAnm);
             }

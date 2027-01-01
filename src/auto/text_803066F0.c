@@ -89,7 +89,7 @@ s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
         entry = lbl_80504A38[index];
         for (i = 0; i < 16; i++) {
             if (entry->mActive == 1 && entry->mPriority == priority) {
-                u16 x;
+                s32 x;
                 u8 y;
 
                 if (entry->mLayer != fn_8023DE58(player) ||
@@ -114,7 +114,7 @@ s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
                     largeCount++;
                 }
                 count++;
-                sprite->mXHigh = getHighByte(x);
+                sprite->mXHigh = x >> 8;
                 sprite->mXLow = x;
                 sprite->mY = y;
                 sprite->mTileHigh = entry->mTile >> 8;

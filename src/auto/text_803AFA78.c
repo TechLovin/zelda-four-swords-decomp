@@ -54,8 +54,8 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
-static inline void getEffectPos(Vec3f* dst, const Vec3f* pos) {
-    Vec3f_set(dst, lbl_80543418 + pos->x, pos->y - lbl_80543414, pos->z);
+static inline void getEffectPos(Vec3f* dst, const UnkStruct_803AFA78* self, s32 slot) {
+    Vec3f_set(dst, lbl_80543418 + self->unk_0x2F0[slot].x, self->unk_0x2F0[slot].y - lbl_80543414, self->unk_0x2F0[slot].z);
 }
 
 static inline void playSound(UnkObject_803AFA78* object, u32 soundId) {
@@ -75,9 +75,9 @@ static inline void showEndEffects(UnkStruct_803AFA78* self) {
         Vec3f pos1;
         Vec3f pos2;
 
-        getEffectPos(&pos1, &self->unk_0x2F0[self->unk_0x4AC[i]]);
+        getEffectPos(&pos1, self, self->unk_0x4AC[i]);
         fn_8013CC50(0, &pos1, 0xCB, 1, 0, NULL, NULL, 1, lbl_805433D4);
-        getEffectPos(&pos2, &self->unk_0x2F0[self->unk_0x4AC[i]]);
+        getEffectPos(&pos2, self, self->unk_0x4AC[i]);
         fn_8013CC50(0, &pos2, 0xCC, 1, 0, NULL, NULL, 1, lbl_805433D4);
         setSoundPos(self, &self->unk_0x2F0[self->unk_0x4AC[i]]);
         playSound(self->unk_0x174[self->unk_0x4AC[i]], 0x2000E);

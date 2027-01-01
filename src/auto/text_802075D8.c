@@ -122,6 +122,10 @@ s32 fn_8023DE58(s32 player); /* the player's layer */
 const Vec3f* fn_8023E724(s32 player); /* the player's position */
 }
 
+static inline UnkTarget_802075D8* getActor(s32 id) {
+    return fn_801F666C(fn_801F856C(), id);
+}
+
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
 }

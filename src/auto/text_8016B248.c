@@ -146,25 +146,24 @@ void fn_8016B248(UnkStruct_8016B248* self) {
         f32 scaleY;
         f32 scaleX;
 
-        scaleX = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2380;
-        scaleY = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2384;
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
+        scaleX = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2384;
         zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
-        Vec3f_set(&half, zoom * (lbl_8053D940 * (scaleX * getFbWidth(lbl_8053A980))),
-                  zoom * (lbl_8053D940 * (scaleY * getEfbHeight(lbl_8053A980))), lbl_8053D944);
+        Vec3f_set(&half, zoom * (0.5f * (scaleX * getFbWidth(lbl_8053A980))),
+                  zoom * (0.5f * (scaleY * getEfbHeight(lbl_8053A980))), lbl_8053D944);
         Vec3f_set(&center, -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX,
                   -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY, lbl_8053D944);
 
         center.x -= lbl_8053D950;
-        center.y -= lbl_8053D940;
-        Vec3f_set(&centerScale, lbl_8053D940, lbl_8053D940, lbl_8053D93C);
+        center.y -= 0.5f;
+        Vec3f_set(&centerScale, 0.5f, 0.5f, lbl_8053D93C);
         Vec3f_mul(&center, &centerScale);
-        center.x += lbl_8053D940;
+        center.x += 0.5f;
         center.y += lbl_8053D978;
         Vec3f_set(&halfScale, lbl_8053D93C, lbl_8053D97C, lbl_8053D93C);
         Vec3f_mul(&half, &halfScale);
-
-        width = getFbWidth(lbl_8053A980);
-        height = getEfbHeight(lbl_8053A980);
 
         fn_8013B460(lbl_8053AB10);
         fn_8013B1E8(lbl_8053AB10);

@@ -49,7 +49,12 @@ u8 fn_802413E8(UnkPlayer* player);
 s32 fn_802486A0(UnkPlayer* player);
 u8 fn_8024BBB0(UnkPlayer* player);
 void fn_8024F0E8(UnkPlayer* player, u32 sound);
-u8 fn_80251AEC(UnkPlayer* player, s32 state);
+typedef enum UnkPlayerState {
+    UNK_PLAYER_STATE_11 = 0x11,
+    UNK_PLAYER_STATE_12 = 0x12
+} UnkPlayerState;
+
+u8 fn_80251AEC(UnkPlayer* player, UnkPlayerState state);
 u8 fn_80270A8C(UnkPlayer* player);
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {

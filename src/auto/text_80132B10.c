@@ -1,3 +1,21 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkActor_801334CC {
+    /* 0x000 */ u8 unk_0x000[0x238];
+    /* 0x238 */ s32 unk_0x238;
+} UnkActor_801334CC;
+
+typedef struct UnkClass_8011921C {
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ s32 unk_0x4;
+    /* 0x8 */ s32 unk_0x8; // frame
+} UnkClass_8011921C;
+
+extern const s32 lbl_80465204[27]; // frames at which the states start
+
+UnkClass_8011921C* fn_8011921C(void); /* returns a lazily constructed singleton */
+void fn_80132454(UnkActor_801334CC* self, s32 state);

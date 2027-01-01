@@ -81,10 +81,66 @@ static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
     box->maxY += y;
 }
 
+static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
+    box->minX = src->minX;
+    box->minY = src->minY;
+    box->maxX = src->maxX;
+    box->maxY = src->maxY;
+    Box2f_move(box, x, y);
+}
+
 static inline void UnkActor_getBox(const UnkActor_802E69B0* self, Box2f* box) {
-    box->minX = self->mBox.minX;
-    box->minY = self->mBox.minY;
-    box->maxX = self->mBox.maxX;
-    box->maxY = self->mBox.maxY;
-    Box2f_move(box, self->mPosX, self->mPosY);
+    Box2f_setMoved(box, &self->mBox, self->mPosX, self->mPosY);
+}
+
+extern "C" void fn_802E69B0(UnkActor_802E69B0* self) {
+    switch (self->mState) {
+    case 0: {
+        Box2f box;
+
+        UnkActor_getBox(self, &box);
+        if (fn_8023AF14(&box, self->mLayer, lbl_80541238, 0) >= 0) {
+            if (lbl_8053AB10->unk_0x24->requestUnk7F5() == TRUE) {
+                if (self->mParams >> 27 != 0) {
+                    self->unkVirtual_0x30(0xFF, 1);
+                }
+                self->mState = 1;
+                self->mTimer = self->mDuration;
+                if (self->mSoundIndex != 0) {
+                    fn_801F0D20(self, lbl_8046F260[self->mSoundIndex]);
+                }
+            }
+        }
+        break;
+    }
+    case 1:
+        if (self->unk_0x238 == 0) {
+            if (fn_8023077C() == TRUE) {
+                self->mState = 2;
+                fn_801F0D20(self, 0x3C);
+            }
+        } else {
+            self->mState = 2;
+            fn_801F0D20(self, 0x3C);
+        }
+        break;
+    case 2:
+        lbl_8053AB10->unk_0x24->requestUnk7F5();
+        if (self->mTimer == 0) {
+            self->mState = 3;
+        } else {
+            self->mTimer--;
+        }
+        break;
+    case 3:
+        lbl_8053AB10->unk_0x24->requestUnk7F5();
+        if (self->unk_0x238 == 0) {
+            if (fn_80230534(0) == TRUE) {
+                fn_801F3668(self);
+            }
+        } else {
+            fn_801F3668(self);
+        }
+        break;
+    }
 }

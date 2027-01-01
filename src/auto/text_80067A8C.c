@@ -5208,7 +5208,7 @@ extern "C" void fn_80078BAC(TControl* self) {
     self->unk_0x18 = 0;
     self->unk_0x1C = NULL;
     self->unk_0x20 = 0;
-    self->unk_0x24 = NULL;
+    self->unk_0x24 = 0;
     if (self->mSequenceProcessor != NULL) {
         fn_800778DC(self->mSequenceProcessor);
     }

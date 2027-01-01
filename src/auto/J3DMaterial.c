@@ -627,8 +627,8 @@ extern u8 lbl_8049B770[];               /* J3DPEBlockXlu's vtable */
 extern u8 lbl_8049B7EC[];               /* J3DPEBlockTexEdge's vtable */
 extern u8 lbl_8049B868[];               /* J3DPEBlockOpa's vtable */
 
-void fn_800D3DC0(J3DPEBlockFogOff* self);        /* J3DPEBlockFogOff::initialize */
-void fn_800D3DE4(J3DPEBlockFull* self);          /* J3DPEBlockFull::initialize */
+void fn_800D3DC0(void* self);                     /* J3DPEBlockFogOff::initialize */
+void fn_800D3DE4(void* self);                     /* J3DPEBlockFull::initialize */
 void fn_800E4910(J3DFog* dst, const J3DFog* src); /* J3DFog::operator= */
 
 #pragma cplusplus on

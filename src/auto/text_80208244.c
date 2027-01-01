@@ -132,7 +132,6 @@ static inline u8 addRandomSteps(UnkActor_80208244* self) {
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
-    s32 id;
     f32 y;
     f32 x;
     s32 count;
@@ -143,9 +142,8 @@ static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     count = 0;
     for (i = 0; i < 4; i++) {
         if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            id = self->mChildren[i].mId;
-            if (id >= 0) {
-                UnkActor_80208244* actor = getActor(id);
+            if (self->mChildren[i].mId >= 0) {
+                UnkActor_80208244* actor = getActor(self->mChildren[i].mId);
 
                 if (actor != NULL) {
                     x += actor->mPos.x;
@@ -187,6 +185,7 @@ static inline s32 chooseDirection(UnkActor_80208244* self) {
 void fn_80208244(UnkActor_80208244* self, s32 state) {
     Vec2f pos;
     Vec2f step;
+    s32 j;
     s32 i;
     s32 steps;
     s32 direction;
@@ -201,13 +200,21 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
         direction = chooseDirection(self);
         steps = getRandomSteps();
         self->unk_0x34A += steps;
-        moveChildren(self, direction, steps);
-        break;
-    case 4:
-        fn_80208520(self, &pos, &step);
         for (i = 0; i < 4; i++) {
             if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
                 UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+
+                if (child != NULL) {
+                    fn_80209D20(child, direction, steps);
+                }
+            }
+        }
+        break;
+    case 4:
+        fn_80208520(self, &pos, &step);
+        for (j = 0; j < 4; j++) {
+            if (self->mChildren[j].unk_0x04 == 0 && self->mChildren[j].unk_0x20 == 0) {
+                UnkActor_80208244* child = getActor(self->mChildren[j].mId);
 
                 if (child != NULL) {
                     fn_80209CF4(child, &pos);

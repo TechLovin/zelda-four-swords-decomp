@@ -627,6 +627,7 @@ extern "C" void fn_80036420(JASTrack* track) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma auto_inline off /* fn_80036420 calls it */
 extern "C" void fn_80036750(JASTrack* track) {
     track->mMoveParams[0].mCurrent = 1.0f;
     track->mMoveParams[1].mCurrent = 0.0f;
@@ -639,6 +640,7 @@ extern "C" void fn_80036750(JASTrack* track) {
         track->mMoveParams[i].mTarget = track->mMoveParams[i].mCurrent;
     }
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 void fn_800367C4(JASTrack* track, u32 index, JASSoundParams* params) {

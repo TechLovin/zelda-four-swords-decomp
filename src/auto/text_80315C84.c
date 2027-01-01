@@ -79,7 +79,9 @@ static inline u16 atan2Angle(f32 y, f32 x) {
 }
 
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 void fn_80315C84(UnkActor* self) {

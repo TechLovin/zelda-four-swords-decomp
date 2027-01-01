@@ -106,21 +106,21 @@ void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* par
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8054286C;
-    mtx[1][3] = lbl_8054286C;
-    mtx[2][3] = lbl_8054286C;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8054286C;
-    mtx[0][2] = lbl_8054286C;
-    mtx[1][0] = lbl_8054286C;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8054286C;
-    mtx[2][0] = lbl_8054286C;
-    mtx[2][1] = lbl_8054286C;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -195,9 +195,9 @@ extern "C" void fn_80359E18(UnkActor_80359E18* self) {
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
     if (self->getSubtype() == 4 && self->unk_0x230 == 0) {
-        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, lbl_80542878);
+        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, 1.0f);
     } else {
-        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, lbl_80542878);
+        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, 1.0f);
     }
     params.mMtx = &mtx;
     params.unk_0x21 = 1;

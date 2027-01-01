@@ -77,7 +77,7 @@ static inline u16 convertColor(const u8* src) {
 }
 
 /* The first color of each palette of 16 is transparent */
-static inline void convertPalettes(u8* dst, const u8* src, u32 size) {
+static inline void convertPalettes(const u8* src, u8* dst, u32 size) {
     for (s32 i = 0; i < size; i += 2) {
         u16 color;
 

@@ -88,7 +88,9 @@ static inline void UnkActor_updateSound(UnkActor_801BC244* self) {
         case 2: {
             u8 alpha = UnkActor_getAlpha(self);
 
-            fn_801F1184(self)->unk_0x4C = alpha / 255.0f;
+            JAUSoundObject* sound = fn_801F1184(self);
+
+            sound->unk_0x4C = alpha / 255.0f;
             fn_801F0E34(self, 0x400A3, 0);
             break;
         }
@@ -148,4 +150,42 @@ static inline u8 UnkActor_isDraining(const UnkActor_801BC244* self) {
     return result;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801BC244(UnkActor_801BC244* self) {
+    UnkActor_updateSound(self);
+    UnkActor_updateTarget(self);
+
+    if (UnkActor_isHolding(self)) {
+        if (!fn_8022DCD8(self->mTarget)) {
+            fn_801BC554(self, 5);
+        } else {
+            Vec3f velocity;
+
+            /* pulls the player towards the actor */
+            Vec3f_set(&velocity, self->mPos.x - fn_8023E724(self->mTarget)->x,
+                      self->mPos.y - fn_8023E724(self->mTarget)->y,
+                      self->mPos.z - fn_8023E724(self->mTarget)->z - 10.0f);
+            velocity.x *= 0.2f;
+            velocity.y *= 0.2f;
+            fn_8023DFF4(self->mTarget, &velocity);
+        }
+    }
+
+    if (UnkActor_isDraining(self)) {
+        self->mDrainTimer++;
+        if (self->mDrainTimer >= 120) {
+            if (fn_80236228(self->mTarget) >= 20) {
+                fn_80236074(self->mTarget, 20, 1);
+            }
+            self->mDrainTimer = 0;
+        }
+    }
+
+    if ((self->unk_0x230 & 0x8000) && fn_8022DD74(self->unk_0x2C4)) {
+        self->unk_0x230 &= ~0x8000;
+        self->unk_0x2C4 = -1;
+    }
+}
 #pragma cplusplus reset

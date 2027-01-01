@@ -807,7 +807,7 @@ public:
     /* 0xF4 */ virtual void unkVirtual_0xF4();
     /* 0xF8 */ virtual void drawOut(const TBox2& box, const TBox2& texBox);
     /* 0xFC */ virtual void load(s32 texMapID, u8 index);
-    /* 0x100 */ virtual void unkVirtual_0x100();
+    /* 0x100 */ virtual void load(u8 index);
     /* 0x104 */ virtual void setBlendRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,
                                              f32 ratio6, f32 ratio7);
     /* 0x108 */ virtual void setBlendColorRatio(f32 ratio0, f32 ratio1, f32 ratio2, f32 ratio3, f32 ratio4, f32 ratio5,

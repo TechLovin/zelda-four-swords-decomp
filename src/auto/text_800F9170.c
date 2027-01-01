@@ -144,9 +144,9 @@ static inline f32 JMASCos(s16 angle) {
 
 /* place of the next child on the rings around the owner */
 static inline Vec3f getRingPos(UnkOwner_800F953C* owner) {
+    u8 count = owner->mCount;
     s32 ring;
     s32 step;
-    u8 count = owner->mCount;
 
     if (count < 8) {
         ring = 0;

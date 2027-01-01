@@ -160,3 +160,59 @@ static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index
     }
 }
 
+void fn_801D3DAC(UnkActor* __restrict self, s32 index) {
+    UnkDrawParams params;
+
+    params.unk_0x30 = 0xE;
+    params.unk_0x2E = 0x40;
+    if (isSideView(self->mLayer)) {
+        params.unk_0x1F = 0;
+    }
+
+    s32 playerPalette = self->unk_0x560;
+    if (playerPalette != 4 && (self->mState == 8 || self->mState == 9)) {
+        // cross-fade between the default palette and the player's own
+        if (self->mState == 8) {
+            params.mPaletteMap.unk_0x10.a = 255;
+        } else {
+            params.mPaletteMap.unk_0x10.a = 255.0f - 255.0f * self->mTimer / lbl_8053EDF8;
+        }
+        if (params.mPaletteMap.unk_0x10.a != 0) {
+            fn_801F06F0(self, lbl_80469488, index, 1.0f, 1.0f, &params, 7);
+        }
+
+        params.mPaletteMap.mEntries[7] = self->unk_0x560 + 0xC;
+        if (self->mState == 8) {
+            params.mPaletteMap.unk_0x10.a = 255.0f * self->mTimer / lbl_8053EDFC;
+        } else {
+            params.mPaletteMap.unk_0x10.a = 255;
+        }
+        if (params.mPaletteMap.unk_0x10.a != 0) {
+            fn_801F06F0(self, lbl_80469488, index, 1.0f, 1.0f, &params, 7);
+        }
+    } else {
+        if (playerPalette != 4 && self->mState > 8 && self->mState != 0x29) {
+            params.mPaletteMap.mEntries[7] = playerPalette + 0xC;
+        }
+        if (self->mState == 0x10) {
+            if (self->unk_0x138 == NULL) {
+                fn_801EF830(self->mLayer, &self->mPos, &params, 7, lbl_80469488, index, 0);
+            }
+            drawSob(self->mLayer, &self->mPos, lbl_80469488, index, &params);
+            if (self->mLayer == 8) {
+                Vec3f pos;
+
+                fn_801CD0D0(&self->mPos, &pos);
+                fn_801EF574(lbl_80469488, index, &pos, &params);
+            }
+        } else {
+            fn_801F06F0(self, lbl_80469488, index, 1.0f, 1.0f, &params, 7);
+        }
+    }
+
+    u8 palette = self->unk_0x560;
+    if (self->mState == 0x29) {
+        palette = 4;
+    }
+    fn_80307830(self->unk_0x198, self->mLayer, &self->mPos, index, 0, 1, 0, palette);
+}

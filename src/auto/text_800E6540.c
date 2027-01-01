@@ -1216,11 +1216,6 @@ static inline u32 JPABaseShape_isEnableTexCrdAnm(const JPABaseShape* self) {
     return (self->mData->mFlags >> 24) & 1;
 }
 
-/* 0: no texture projection */
-static inline u32 JPABaseShape_getPrjType(const JPABaseShape* self) {
-    return (self->mData->mFlags & 0x100000) ? ((self->mData->mFlags >> 24) & 1) + 1 : 0;
-}
-
 static inline BOOL JPAExtraShape_isEnableScale(const JPAExtraShape* self) {
     return self->mData->mFlags & 1;
 }

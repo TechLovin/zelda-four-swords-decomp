@@ -5,22 +5,10 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-typedef struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-} Vec2f;
-
-/* The original is C++: temporaries and a virtual call, which C doesn't reproduce. */
+/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
 #pragma cplusplus on
 
 struct Vec3f {
-    Vec3f() {}
-    Vec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;

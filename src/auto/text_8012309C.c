@@ -136,43 +136,6 @@ static inline f32 getLength(f32 x, f32 y) {
     f32 length = x * x + y * y;
     return sqrtf(length);
 }
-
-/* angle, direction and distance to the given player */
-static inline void searchPlayer(UnkActor* self, u16* angle, s32* direction, f32* distance, s32* outPlayer, s32 player) {
-    s32 target = player;
-    f32 offsetX = lbl_8053C9B4;
-    f32 offsetY = lbl_8053C9B4;
-    f32 dx;
-    f32 dy;
-
-    switch (fn_8022CAF8(player)) {
-    case 0:
-        self->unkVirtual_0xA4(&offsetX, &offsetY, &target);
-        break;
-    case 1:
-        self->unkVirtual_0xA8(&offsetX, &offsetY, &target);
-        break;
-    case 2:
-        self->unkVirtual_0xAC(&offsetX, &offsetY, &target);
-        break;
-    case 3:
-        self->unkVirtual_0xB0(&offsetX, &offsetY, &target);
-        break;
-    case 5:
-        self->unkVirtual_0xB4(&offsetX, &offsetY, &target);
-        break;
-    default:
-        self->unkVirtual_0xB8(&offsetX, &offsetY, &target);
-        break;
-    }
-
-    dx = self->mPos.x - (offsetX + fn_8023E724(target)->x);
-    dy = self->mPos.y - (offsetY + fn_8023E724(target)->y);
-    *distance = getLength(dx, dy);
-    *angle = atan2Angle(-dx, -dy);
-    *direction = fn_801F681C(*angle);
-    *outPlayer = player;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

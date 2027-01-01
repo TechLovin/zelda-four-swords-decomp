@@ -680,8 +680,65 @@ void fn_800D3DC0(void* self);                     /* J3DPEBlockFogOff::initializ
 void fn_800D3DE4(void* self);                     /* J3DPEBlockFull::initialize */
 void fn_800E4910(J3DFog* dst, const J3DFog* src); /* J3DFog::operator= */
 
+void fn_800BDD1C(void);                           /* GXColor's default constructor */
+J3DColorChan* fn_800BDC68(J3DColorChan* self);    /* J3DColorChan::J3DColorChan */
+void fn_800D3470(void* self);                     /* J3DColorBlockLightOff::initialize */
+void fn_800D34D8(void* self);                     /* J3DColorBlockAmbientOn::initialize */
+void fn_800D358C(void* self);                     /* J3DColorBlockLightOn::initialize */
+
 #pragma cplusplus on
 void* operator new(u32 size);
+
+class J3DColorBlockLightOffObj : public J3DColorBlock {
+public:
+    J3DColorBlockLightOffObj() {
+        fn_80066FFC(mMatColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 2);
+        fn_80066FFC(mColorChan, (void*)fn_800BDC68, 0, sizeof(J3DColorChan), 4);
+        fn_800D3470(this);
+    }
+    /* 0x0C */ virtual void reset(J3DColorBlock* block);
+    virtual ~J3DColorBlockLightOffObj();
+
+    /* 0x04 */ GXColor mMatColor[2];
+    /* 0x0C */ u8 mColorChanNum;
+    /* 0x0E */ J3DColorChan mColorChan[4];
+    /* 0x16 */ u8 mCullMode;
+    /* 0x18 */ u32 mMatColorOffset;
+    /* 0x1C */ u32 mColorChanOffset;
+}; // size 0x20
+
+class J3DColorBlockAmbientOnObj : public J3DColorBlockLightOffObj {
+public:
+    J3DColorBlockAmbientOnObj() {
+        fn_80066FFC(mAmbColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 2);
+        fn_800D34D8(this);
+    }
+    /* 0x0C */ virtual void reset(J3DColorBlock* block);
+    virtual ~J3DColorBlockAmbientOnObj();
+
+    /* 0x20 */ GXColor mAmbColor[2];
+}; // size 0x28
+
+class J3DColorBlockLightOnObj : public J3DColorBlock {
+public:
+    J3DColorBlockLightOnObj() {
+        fn_80066FFC(mMatColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 2);
+        fn_80066FFC(mAmbColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 2);
+        fn_80066FFC(mColorChan, (void*)fn_800BDC68, 0, sizeof(J3DColorChan), 4);
+        fn_800D358C(this);
+    }
+    /* 0x0C */ virtual void reset(J3DColorBlock* block);
+    virtual ~J3DColorBlockLightOnObj();
+
+    /* 0x04 */ GXColor mMatColor[2];
+    /* 0x0C */ GXColor mAmbColor[2];
+    /* 0x14 */ u8 mColorChanNum;
+    /* 0x16 */ J3DColorChan mColorChan[4];
+    /* 0x20 */ struct J3DLightObj* mLight[8];
+    /* 0x40 */ u8 mCullMode;
+    /* 0x44 */ u32 mMatColorOffset;
+    /* 0x48 */ u32 mColorChanOffset;
+}; // size 0x4C
 
 class J3DIndBlockNullObj : public J3DIndBlockBase {
 public:

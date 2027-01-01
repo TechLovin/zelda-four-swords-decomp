@@ -2280,6 +2280,14 @@ typedef struct PADStatus {
 
 #define PAD_CHAN0_BIT 0x80000000
 #define PAD_ERR_NONE 0
+#define PAD_ERR_NO_CONTROLLER -1
+#define PAD_ERR_NOT_READY -2
+#define PAD_ERR_TRANSFER -3
+#define PAD_USE_ORIGIN 0x0080
+#define PAD_ORIGIN 0x2000
+#define SI_ERROR_NO_RESPONSE 0x08
+extern BOOL fn_80073BE4(s32 chan); // SIIsChanBusy
+extern u32 fn_80074778(s32 chan);  // SIGetStatus
 #define PAD_MAX_CONTROLLERS 4
 
 // Dolphin SDK Padclamp.c
@@ -5781,11 +5789,11 @@ void __DVDInitWA(void) {
 
 #pragma use_lmw_stmw on
 void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
+    u32 mask;
     DVDLowBss* bss = DVDLOW_BSS;
     u32 cause = 0;
     u32 reg;
     u32 intr;
-    u32 mask;
     DVDLowCallback cb;
     OSContext exceptionContext;
 
@@ -6156,6 +6164,106 @@ void __DVDFSInit(void) {
     if (FstStart_8053A4EC) {
         MaxEntryNum_8053A4F4 = FstStart_8053A4EC[0].nextEntryOrLength;
         FstStringStart_8053A4F0 = (char*)&FstStart_8053A4EC[MaxEntryNum_8053A4F4];
+    }
+}
+
+s32 fn_8004810C(const char* pathPtr) {
+    const char* ptr;
+    char* stringPtr;
+    BOOL isDir;
+    u32 length;
+    u32 dirLookAt;
+    u32 i;
+    const char* origPathPtr = pathPtr;
+    const char* extentionStart;
+    BOOL illegal;
+    BOOL extention;
+
+    dirLookAt = lbl_8053A4F8;
+
+    while (1) {
+        if (*pathPtr == '\0') {
+            return (s32)dirLookAt;
+        } else if (*pathPtr == '/') {
+            dirLookAt = 0;
+            pathPtr++;
+            continue;
+        } else if (*pathPtr == '.') {
+            if (*(pathPtr + 1) == '.') {
+                if (*(pathPtr + 2) == '/') {
+                    dirLookAt = FstStart_8053A4EC[dirLookAt].parentOrPosition;
+                    pathPtr += 3;
+                    continue;
+                } else if (*(pathPtr + 2) == '\0') {
+                    return (s32)FstStart_8053A4EC[dirLookAt].parentOrPosition;
+                }
+            } else if (*(pathPtr + 1) == '/') {
+                pathPtr += 2;
+                continue;
+            } else if (*(pathPtr + 1) == '\0') {
+                return (s32)dirLookAt;
+            }
+        }
+
+        if (__DVDLongFileNameFlag == 0) {
+            extention = FALSE;
+            illegal = FALSE;
+
+            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++) {
+                if (*ptr == '.') {
+                    if ((ptr - pathPtr > 8) || (extention == TRUE)) {
+                        illegal = TRUE;
+                        break;
+                    }
+                    extention = TRUE;
+                    extentionStart = ptr + 1;
+                } else if (*ptr == ' ') {
+                    illegal = TRUE;
+                }
+            }
+
+            if ((extention == TRUE) && (ptr - extentionStart > 3)) {
+                illegal = TRUE;
+            }
+
+            if (illegal) {
+                fn_80041FB4("dvdfs.c", 387,
+                            "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or file (%s) "
+                            "doesn't match standard 8.3 format. This is a temporary restriction and will be removed soon\n",
+                            origPathPtr);
+            }
+        } else {
+            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++) {
+            }
+        }
+
+        isDir = (*ptr == '\0') ? FALSE : TRUE;
+        length = (u32)(ptr - pathPtr);
+
+        ptr = pathPtr;
+
+        for (i = dirLookAt + 1; i < FstStart_8053A4EC[dirLookAt].nextEntryOrLength;
+             i = entryIsDir(i) ? FstStart_8053A4EC[i].nextEntryOrLength : (i + 1)) {
+            if ((entryIsDir(i) == FALSE) && (isDir == TRUE)) {
+                continue;
+            }
+
+            stringPtr = FstStringStart_8053A4F0 + (FstStart_8053A4EC[i].isDirAndStringOff & 0x00FFFFFF);
+
+            if (isSame(ptr, stringPtr) == TRUE) {
+                goto next_hier;
+            }
+        }
+
+        return -1;
+
+    next_hier:
+        if (!isDir) {
+            return (s32)i;
+        }
+
+        dirLookAt = i;
+        pathPtr += length + 1;
     }
 }
 

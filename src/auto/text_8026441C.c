@@ -58,5 +58,8 @@ static inline u8 UnkPlayer_isHolding(UnkPlayer* self) {
 }
 
 static inline u8 UnkPlayer_isHoldingPlayer(UnkPlayer* self) {
-    return UnkPlayer_isHolding(self) == 1 && self->unk_0xD70 >= 0 && self->unk_0xD70 < 4;
+    if (UnkPlayer_isHolding(self) == TRUE && self->unk_0xD70 >= 0 && self->unk_0xD70 < 4) {
+        return TRUE;
+    }
+    return FALSE;
 }

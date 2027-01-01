@@ -100,3 +100,71 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_805419BC;
 }
+
+void fn_8031DD28(UnkActor* self) {
+    self->unk_0x268 = self->mParams & 3;
+    self->unk_0x094 = (self->mParams >> 16) & 0xFF;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x274 = 0;
+    self->unk_0x276 = self->unk_0x274;
+    self->unk_0x108 = 10000;
+    self->unk_0x264 = -1;
+    self->unk_0x098 = 0;
+    self->unk_0x288 = self->mPosition.x;
+    self->unk_0x28C = self->mPosition.y;
+    self->unk_0x290 = self->mPosition.z;
+    self->unk_0x260 = 100;
+    self->unk_0x238 = lbl_805419BC;
+    self->unk_0x23C = lbl_805419B8;
+    self->unk_0x278 = 0;
+    self->unk_0x270 = self->unk_0x004;
+    self->unk_0x234 = lbl_80541A10;
+    self->unk_0x25C = lbl_80541A14 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x0B0 = 0x2000A;
+    self->unk_0x294 = self->unk_0x298 = self->unk_0x29C = lbl_805419B8;
+    self->unk_0x26C = 0;
+
+    switch (self->unk_0x094) {
+        case 0:
+            self->unk_0x268 = self->mParams & 3;
+            self->mState = 0;
+            self->unk_0x278 = 1;
+            break;
+        case 1:
+            self->unk_0x268 = self->mParams & 3;
+            self->mState = 4;
+            break;
+        case 2:
+            self->mState = 8;
+            break;
+    }
+
+    self->unk_0x27C.x = lbl_805419B8;
+    self->unk_0x27C.y = lbl_805419B8;
+    self->unk_0x27C.z = lbl_805419B8;
+    self->mVelocity.x = lbl_805419B8;
+    self->mVelocity.y = lbl_805419B8;
+    self->mVelocity.z = lbl_805419B8;
+    self->unk_0x0B8 = 1;
+    self->unk_0x080 = lbl_80541A18;
+    self->unk_0x084 = lbl_80541A18;
+    self->unk_0x088 = lbl_80541A1C;
+    self->unk_0x08C = lbl_80541A1C;
+    self->unk_0x060 = lbl_80541A18;
+    self->unk_0x064 = lbl_80541A18;
+    self->unk_0x068 = lbl_80541A1C;
+    self->unk_0x06C = lbl_80541A1C;
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        fn_801F3668(self);
+    } else {
+        self->unk_0x194 = 1;
+    }
+}

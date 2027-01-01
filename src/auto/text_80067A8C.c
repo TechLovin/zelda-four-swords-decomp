@@ -477,6 +477,18 @@ static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, co
     self->unkVirtual_0x10(entry, text);
 }
 
+static inline void copyTexts(const char* const* first, const char* const* last, const char** dest) {
+    for (; first < last; first++, dest++) {
+        *dest = *first;
+    }
+}
+
+/* replaces the stack of texts to return to */
+static inline void TProcessor_setStack(TProcessor* self, const u32& size, const char* const* stack) {
+    self->mStackSize = size;
+    copyTexts(stack, stack + size, self->mStack);
+}
+
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
     const TResource* resource = fn_80077944(self, groupID);
 

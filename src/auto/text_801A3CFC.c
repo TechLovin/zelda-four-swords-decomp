@@ -118,7 +118,7 @@ static inline void Mtx_setOffset(Mtx mtx, f32 x, f32 y, f32 z) {
 
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     fn_80046D7C(mtx, x, y, z);
-    Mtx_setOffset(mtx, lbl_8053E5D4, lbl_8053E5D4, lbl_8053E5D4);
+    Mtx_setOffset(mtx, 0.0f, 0.0f, 0.0f);
 }
 
 #pragma cplusplus reset

@@ -100,21 +100,21 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053FA2C;
-    mtx[1][3] = lbl_8053FA2C;
-    mtx[2][3] = lbl_8053FA2C;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053FA2C;
-    mtx[0][2] = lbl_8053FA2C;
-    mtx[1][0] = lbl_8053FA2C;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053FA2C;
-    mtx[2][0] = lbl_8053FA2C;
-    mtx[2][1] = lbl_8053FA2C;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -151,4 +151,43 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8020DB74(UnkActor_8020DB74* self) {
+    switch (self->mState) {
+        case 0:
+        case 1:
+        case 10:
+            break;
+        default: {
+            UnkDrawParams params;
+            Mtx mtx;
+            Vec3f pos;
+            s32 index;
+
+            Vec3f_copy(&pos, &self->mPos);
+            if (self->mState == 4 && self->mStateTimer >= 60) {
+                // shakes before it leaves the state
+                if (self->mStateTimer % 4 < 2) {
+                    pos.x += lbl_8053FA28;
+                } else {
+                    pos.x -= lbl_8053FA28;
+                }
+            }
+            UnkDrawParams_init(&params);
+            params.unk_0x1C = 0;
+            params.unk_0x1D = 0;
+            if (self->unk_0x230 & 0x8000) {
+                Mtx_clearTranslation(mtx);
+                Mtx_setScale(mtx, lbl_8053FA30, lbl_8053FA28, lbl_8053FA28);
+                params.mMtx = &mtx;
+            }
+            index = self->mFrame + 0x321;
+            if (self->mLayer < 8) {
+                void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046A430);
+                fn_802F86CC(lbl_8053AB10->unk_0x20, &pos, sob, index, lbl_8053FA28, lbl_8053FA28, &params);
+            }
+            break;
+        }
+    }
 }

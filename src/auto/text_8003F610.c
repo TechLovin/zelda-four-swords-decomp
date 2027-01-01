@@ -12280,6 +12280,22 @@ void fn_80063F80(TRKBuffer* buffer) {
     fn_800613F0(buffer, &notify, sizeof(ExceptionNotify));
 }
 
+s32 TRKTargetInterrupt(TRKEvent* event) {
+    s32 error = 0;
+
+    switch (event->eventType) {
+    case NUBEVENT_Breakpoint:
+    case NUBEVENT_Exception:
+        if (!TRKTargetCheckStep()) {
+            gTRKState.stopped = TRUE;
+            error = fn_80063518(DSMSG_NotifyStopped);
+        }
+        break;
+    }
+
+    return error;
+}
+
 void TRKPostInterruptEvent(void) {
     s32 eventType;
     u32 instruction;

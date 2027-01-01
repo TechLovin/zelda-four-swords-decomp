@@ -87,9 +87,87 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+static inline s32 UnkActor_spawn(UnkActor_8020896C* self, s32 type, const Vec3f* pos, s32 params) {
+    return fn_801F9484(fn_801F856C(), type, self->mLayer, pos, params, -1, -1);
+}
+
 static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_8020896C(UnkActor_8020896C* self) {
+    s32 kind;
+
+    fn_801D0ED0(self);
+    self->unk_0x2AC = self->unk_0x90 & 3;
+    if (self->unk_0x2AC >= 2 || self->unk_0x2AC < 0) {
+        self->unk_0x2AC = fn_801CD664(2);
+    }
+    kind = (self->unk_0x90 >> 4) & 3;
+    if (kind > 3) {
+        kind = 3;
+    } else if (kind < 0) {
+        kind = 0;
+    }
+    self->unk_0x340 = kind;
+    self->unk_0x344 = self->unk_0x90 >> 8;
+    UnkRect_set(&self->unk_0x60, lbl_8053F8F8, lbl_8053F8F8, lbl_8053F910, lbl_8053F910);
+    self->unk_0x70.left = self->unk_0x60.left;
+    self->unk_0x70.top = self->unk_0x60.top;
+    self->unk_0x70.right = self->unk_0x60.right;
+    self->unk_0x70.bottom = self->unk_0x60.bottom;
+    UnkRect_set(&self->unk_0x80, lbl_8053F8F8, lbl_8053F8F8, lbl_8053F910, lbl_8053F910);
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    if (self->unk_0x340 == 0) {
+        self->unk_0x248 = 2;
+        self->unk_0x250 = fn_801CD664(121) + 60;
+        fn_801F3604(self);
+    } else {
+        Vec3f pos;
+        f32 stepX;
+        f32 stepY;
+        s32 i;
+
+        Vec3f_copy(&pos, &self->mPos);
+        stepX = lbl_8053F8E0;
+        stepY = lbl_8053F8E0;
+        switch (self->unk_0x2AC) {
+        case 0:
+            pos.x -= lbl_8053F8E8;
+            stepX = lbl_8053F8E4;
+            break;
+        case 1:
+            pos.y -= lbl_8053F8E8;
+            stepY = lbl_8053F8E4;
+            break;
+        }
+        for (i = 0; i < 4; i++) {
+            s32 params = self->unk_0x198;
+            const Vec3f* spawnPos = self->unk_0x340 == 3 ? &self->mPos : &pos;
+            UnkFosl* fosl;
+
+            self->unk_0x2B0[i].mId = fn_801F9484(fn_801F856C(), 'FOSL', self->mLayer, spawnPos, params, -1, -1);
+            fosl = fn_801F666C(fn_801F856C(), self->unk_0x2B0[i].mId);
+            if (fosl != NULL) {
+                fosl->unk_0x94 = i;
+                if (self->unk_0x340 == 3) {
+                    Vec3f_copy(&fosl->unk_0x24, &pos);
+                }
+            }
+            pos.x += stepX;
+            pos.y += stepY;
+        }
+        self->unk_0x248 = 0;
+        self->unk_0x250 = -1;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x254 = lbl_8053F8E0;
+    self->unk_0x258 = lbl_8053F8E0;
 }

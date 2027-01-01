@@ -56,7 +56,7 @@ s32 fn_8023BC38(s32 player);
 void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, GXColor color, f32 scale);
 }
 
-static inline void addNumber(s32 type, TVec3f pos, JUTColor color, f32 scale) {
+static inline void addNumber(s32 type, TVec3f pos, const JUTColor& color, f32 scale) {
     fn_80455770(lbl_8053AF50, type, pos, color, scale);
 }
 

@@ -127,6 +127,8 @@ class UnkPane {
 public:
     f32 getPosX() { return fn_80095FB4(mPane)->x1; }
     f32 getPosY() { return fn_80095FB4(mPane)->y1; }
+    f32 getInitPosX() { return mX; }
+    f32 getInitPosY() { return mY; }
 
     /* 0x00 */ u8 unk_0x00[0x04];
     /* 0x04 */ J2DPane* mPane;
@@ -169,5 +171,43 @@ extern const f32 lbl_8054390C; /* 36.0f */
 
 bool fn_800954B4(J2DPane* self, J2DPane* child); /* J2DPane::appendChild */
 void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_804083D8(UnkScreen_804083D8* self) {
+    self->unk_0x42E = 30;
+    f32 ratioX = self->mAreas[0].mBase->mWidth / lbl_80543908;
+    f32 ratioY = self->mAreas[0].mBase->mHeight / lbl_8054390C;
+
+    for (s32 i = 0; i < 8; i++) {
+        if (i == self->unk_0x340) {
+            fn_80402CE0(self->mAreas[i].mBase, lbl_805438BC / ratioX, lbl_805438BC / ratioY);
+            self->mAreas[i].mPicture->mPane->resize(lbl_80543908, lbl_8054390C);
+            self->mAreas[i].mText->mPane->move(
+                self->mAreas[i].mText->mX + (self->mAreas[i].mBase->mX - self->mAreas[i].mBase->getPosX()),
+                self->mAreas[i].mText->mY + (self->mAreas[i].mBase->mY - self->mAreas[i].mBase->getPosY()));
+            ((J2DPicture*)self->mAreas[i].mBase->mPane)->setBlackWhite(self->mSelectedBlack[0], self->mSelectedWhite[0]);
+            ((J2DPicture*)self->mAreas[i].mPicture->mPane)->setBlackWhite(self->mSelectedBlack[1], self->mSelectedWhite[1]);
+            ((J2DTextBox*)self->mAreas[i].mText->mPane)->setBlackWhite(self->mSelectedBlack[2], self->mSelectedWhite[2]);
+        } else {
+            fn_80402CE0(self->mAreas[i].mBase, lbl_805438BC, lbl_805438BC);
+            self->mAreas[i].mPicture->mPane->resize(self->mAreas[i].mPicture->mWidth, self->mAreas[i].mPicture->mHeight);
+            self->mAreas[i].mText->mPane->move(self->mAreas[i].mText->mX, self->mAreas[i].mText->mY);
+            ((J2DPicture*)self->mAreas[i].mBase->mPane)->setBlackWhite(self->mBlack[0], self->mWhite[0]);
+            ((J2DPicture*)self->mAreas[i].mPicture->mPane)->setBlackWhite(self->mBlack[1], self->mWhite[1]);
+            ((J2DTextBox*)self->mAreas[i].mText->mPane)->setBlackWhite(self->mBlack[2], self->mWhite[2]);
+        }
+    }
+
+    /* the selected area goes last, so it's drawn on top */
+    if (self->unk_0x340 < 8) {
+        for (s32 i = 0; i < 8; i++) {
+            if (i != self->unk_0x340) {
+                fn_800954B4(self->mScreen->search('Ndata01'), self->mAreas[i].mBase->mPane);
+            }
+        }
+        fn_800954B4(self->mScreen->search('Ndata01'), self->mAreas[self->unk_0x340].mBase->mPane);
+    }
 }
 #pragma cplusplus reset

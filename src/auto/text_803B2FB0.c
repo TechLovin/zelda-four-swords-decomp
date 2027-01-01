@@ -92,7 +92,13 @@ extern "C" void fn_803B2FB0(UnkStruct_803B2FB0* self) {
     for (s32 i = 0; i < self->mPlayerCount; i++) {
         if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(i), 0x40) != 0) {
             if (!self->isHeld(i)) {
-                self->mOrder[self->getHeldCount()] = i;
+                u8 count = 0;
+                for (s32 j = 0; j < self->mPlayerCount; j++) {
+                    if (self->mOrder[j] != UNK_ORDER_NONE) {
+                        count++;
+                    }
+                }
+                self->mOrder[count] = i;
                 fn_80458880(lbl_8053AF80, 0x1E, -1);
                 self->mFlags[i] |= 2;
                 if (self->unk_0x3C0[i] == 0xE7) {
@@ -100,7 +106,16 @@ extern "C" void fn_803B2FB0(UnkStruct_803B2FB0* self) {
                 }
             }
         } else if (self->isHeld(i)) {
-            self->removeFromOrder(i);
+            for (s32 j = 0; j < self->mPlayerCount; j++) {
+                if (self->mOrder[j] == (u8)i) {
+                    if (j < self->mPlayerCount - 1) {
+                        for (s32 k = j; k < self->mPlayerCount - 1; k++) {
+                            self->mOrder[k] = self->mOrder[k + 1];
+                        }
+                    }
+                    self->mOrder[self->mPlayerCount - 1] = UNK_ORDER_NONE;
+                }
+            }
             self->mFlags[i] &= ~2;
         }
     }

@@ -417,6 +417,61 @@ typedef struct J3DMaterialFactory_v21 {
     /* 0x68 */ J3DNBTScaleInfo* mpNBTScaleInfo;
 } J3DMaterialFactory_v21;
 
+/* The older material format's 'MAT2' block: offsets from its start, 0 when there's no data */
+typedef struct J3DMaterialBlock_v21 {
+    /* 0x00 */ u32 mType;
+    /* 0x04 */ u32 mSize;
+    /* 0x08 */ u16 mMaterialNum;
+    /* 0x0C */ u32 mMaterialInitDataOffset;
+    /* 0x10 */ u32 mMaterialIDOffset;
+    /* 0x14 */ u32 mNameTableOffset;
+    /* 0x18 */ u32 mCullModeOffset;
+    /* 0x1C */ u32 mMatColorOffset;
+    /* 0x20 */ u32 mColorChanNumOffset;
+    /* 0x24 */ u32 mColorChanInfoOffset;
+    /* 0x28 */ u32 mTexGenNumOffset;
+    /* 0x2C */ u32 mTexCoordInfoOffset;
+    /* 0x30 */ u32 unk_0x30;
+    /* 0x34 */ u32 mTexMtxInfoOffset;
+    /* 0x38 */ u32 unk_0x38;
+    /* 0x3C */ u32 mTexNoOffset;
+    /* 0x40 */ u32 mTevOrderInfoOffset;
+    /* 0x44 */ u32 mTevColorOffset;
+    /* 0x48 */ u32 mTevKColorOffset;
+    /* 0x4C */ u32 mTevStageNumOffset;
+    /* 0x50 */ u32 mTevStageInfoOffset;
+    /* 0x54 */ u32 unk_0x54;
+    /* 0x58 */ u32 mTevSwapModeTableInfoOffset;
+    /* 0x5C */ u32 mFogInfoOffset;
+    /* 0x60 */ u32 mAlphaCompInfoOffset;
+    /* 0x64 */ u32 mBlendInfoOffset;
+    /* 0x68 */ u32 mZModeInfoOffset;
+    /* 0x6C */ u32 mZCompLocOffset;
+    /* 0x70 */ u32 mDitherOffset;
+    /* 0x74 */ u32 mNBTScaleInfoOffset;
+} J3DMaterialBlock_v21; /* size = 0x78 */
+
+/* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
+void* fn_800A64CC(const void* base, u32 offset);
+u16* fn_800A64FC(const void* base, u32 offset);
+void* fn_800B187C(const void* base, u32 offset);
+void* fn_800B18F4(const void* base, u32 offset);
+void* fn_800B190C(const void* base, u32 offset);
+void* fn_800CBF08(const void* base, u32 offset);
+void* fn_800CBF20(const void* base, u32 offset);
+void* fn_800CBF38(const void* base, u32 offset);
+void* fn_800CBF50(const void* base, u32 offset);
+void* fn_800CBF68(const void* base, u32 offset);
+void* fn_800CBF80(const void* base, u32 offset);
+void* fn_800CBF98(const void* base, u32 offset);
+void* fn_800CBFB0(const void* base, u32 offset);
+void* fn_800CBFC8(const void* base, u32 offset);
+void* fn_800CBFE0(const void* base, u32 offset);
+void* fn_800CBFF8(const void* base, u32 offset);
+void* fn_800CC010(const void* base, u32 offset);
+void* fn_800CC040(const void* base, u32 offset);
+u8* fn_800E1300(u8* base, u32 offset);
+
 /* the GX write gather pipe */
 typedef union PPCWGPipe {
     u8 u8;
@@ -972,6 +1027,15 @@ extern "C" u8 fn_800E09B8(J3DMaterialFactory_v21* factory, s32 idx) {
         return factory->mpColorChanNum[initData->mColorChanNumIdx];
     }
     return 0;
+}
+
+extern "C" J3DColorChan fn_800E09F0(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mColorChanIdx[no] != 0xFFFF) {
+        return J3DColorChan(factory->mpColorChanInfo[initData->mColorChanIdx[no]]);
+    }
+    return J3DColorChan();
 }
 
 #pragma cplusplus on

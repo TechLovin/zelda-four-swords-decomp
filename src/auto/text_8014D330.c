@@ -94,10 +94,6 @@ static inline s32 UnkActor_getParams(const UnkActor* self) {
 }
 
 void fn_8014D330(UnkActor* self) {
-    Vec3f outPos;
-    s32 i;
-    s32 j;
-
     self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D128;
     self->unk_0x0B0 = 0;
     fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053D1A4, lbl_8053D128);
@@ -108,28 +104,29 @@ void fn_8014D330(UnkActor* self) {
         self->unk_0x27C = lbl_8053D174;
     }
 
-    if (self->unk_0x294 != NULL) {
+    if (self->unk_0x294 != 0) {
         JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
         fn_800EC240(manager, self->unk_0x294);
         self->unk_0x294 = 0;
     }
-    if (self->unk_0x298 != NULL) {
+    if (self->unk_0x298 != 0) {
         JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
         fn_800EC240(manager, self->unk_0x298);
         self->unk_0x298 = 0;
     }
 
-    fn_8013CC50(self->mLayer, &self->mPos, 0x59, 1, 1, NULL, NULL, 1, self->unk_0x27C);
-    fn_8013CC50(self->mLayer, &self->mPos, 0x5A, 1, 1, NULL, NULL, 1, self->unk_0x27C);
-    fn_8013CC50(self->mLayer, &self->mPos, 0x5B, 1, 1, NULL, NULL, 1, self->unk_0x27C);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x59, 1, 1, 0, 0, 1, self->unk_0x27C);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x5A, 1, 1, 0, 0, 1, self->unk_0x27C);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x5B, 1, 1, 0, 0, 1, self->unk_0x27C);
     if (self->mParams == 8 || self->mParams == 9) {
-        fn_8013CC50(self->mLayer, &self->mPos, 0x5C, 1, 1, NULL, NULL, 1, lbl_8053D130);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x5C, 1, 1, 0, 0, 1, lbl_8053D130);
     }
     fn_801F0E34(self, 0x30001, 0);
 
     self->unk_0x24C = 0;
     self->unk_0x234 = lbl_8049F760[self->unk_0x24C];
 
+    Vec3f outPos;
     outPos.x = outPos.y = outPos.z = lbl_8053D128;
 
     if (UnkActor_getParams(self) != 7 && UnkActor_getParams(self) != 13 && UnkActor_getParams(self) != 11) {
@@ -147,27 +144,24 @@ void fn_8014D330(UnkActor* self) {
 
     if (self->mParams != 12) {
         if (self->mParams != 8 && self->mParams != 9) {
-            if (fn_8029EDB8(lbl_8053AC98, &self->mPos, 0, self->mLayer, &outPos) == TRUE) {
+            if (breakTile(self->mPos, self->mLayer, &outPos) == TRUE) {
                 fn_8014D868(self, &outPos);
             }
         } else {
             // the four tiles around the actor
-            for (i = 0; i < 2; i++) {
-                f32 offsetX = lbl_8053D17C * i;
+            for (s32 i = 0; i < 2; i++) {
+                f32 offsetX = 16.0f * i;
 
-                for (j = 0; j < 2; j++) {
-                    Vec3f pos;
-
-                    Vec3f_set(&pos, self->mPos.x - lbl_8053D134 + offsetX,
-                              self->mPos.y - lbl_8053D134 + lbl_8053D17C * j, self->mPos.z);
-                    if (fn_8029EDB8(lbl_8053AC98, &pos, 0, self->mLayer, &outPos) == TRUE) {
+                for (s32 j = 0; j < 2; j++) {
+                    if (breakTile(Vec3f(self->mPos.x - 8.0f + offsetX, self->mPos.y - 8.0f + 16.0f * j, self->mPos.z),
+                                  self->mLayer, &outPos) == TRUE) {
                         fn_8014D868(self, &outPos);
                     }
                 }
             }
         }
     } else {
-        fn_8029EDB8(lbl_8053AC98, &self->mPos, 0, self->mLayer, &outPos);
+        breakTile(self->mPos, self->mLayer, &outPos);
     }
 
     self->mState = 5;

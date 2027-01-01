@@ -2105,16 +2105,6 @@ void* dtor_80088628(void** self, s16 shouldDelete) {
 
 void fn_80088A10(JUTConsole* self, const char* format, va_list args);
 
-/* where a line's characters start in the buffer, after its attribute */
-static inline u32 getLineOffset(const JUTConsole* self, s32 line) {
-    return (self->mColumns + 2) * line + 1;
-}
-
-/* the address of a character in the buffer */
-static inline u8* getCharPtr(const JUTConsole* self, s32 line, s32 column) {
-    return &self->mBuffer[getLineOffset(self, line)] + column;
-}
-
 /* JUTConsole::nextIndex */
 static inline s32 nextIndex(const JUTConsole* self, s32 index) {
     return ++index >= (s32)self->mMaxLines ? 0 : index;

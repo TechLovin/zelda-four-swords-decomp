@@ -30,6 +30,8 @@ public:
 
 class J2DTextBox : public J2DPane {
 public:
+    f32 getLineSpacing() const { return mLineSpacing; }
+
     /* 0x118 */ f32 mLineSpacing;
 };
 
@@ -122,8 +124,9 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
         self->unk_0x3B0 = 0;
     }
 
-    f32 lineSpacing = ((J2DTextBox*)self->mScreen->search('Tm01'))->mLineSpacing;
-    f32 offsetY = lbl_805431E4 * ((lbl_805431E8 - self->mLineNum) * lineSpacing) + lbl_805431E0;
+    f32 emptyHeight =
+        (lbl_805431E8 - self->mLineNum) * ((J2DTextBox*)self->mScreen->search('Tm01'))->mLineSpacing;
+    f32 offsetY = lbl_805431E4 * emptyHeight + lbl_805431E0;
 
     if (self->unk_0x1AA == 0) {
         char text[0x100];
@@ -133,17 +136,15 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
         fn_8006D9C0(shadowText, self->unk_0x2AB);
         if (strlen(self->unk_0x3AB) != 0) {
             char colorTag[30];
-            s16 interval = lbl_8050DB0C.unk_0x4C;
-            s32 wait = self->unk_0x010->unk_0x4C;
-            s32 timer = wait;
 
             text[self->unk_0x170] = '\0';
             shadowText[self->unk_0x170] = '\0';
 
-            if (wait > interval) {
+            s32 timer = self->unk_0x010->unk_0x4C;
+            if (self->unk_0x010->unk_0x4C > lbl_8050DB0C.unk_0x4C) {
                 timer = 0;
             }
-            u8 alpha = lbl_805431EC * (interval - timer) / interval;
+            u8 alpha = lbl_805431EC * (lbl_8050DB0C.unk_0x4C - timer) / lbl_8050DB0C.unk_0x4C;
 
             fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x154 & 0xFFFFFF00) | alpha);
             fn_8006D950(text, colorTag);

@@ -148,13 +148,19 @@ struct JAISound {
     /* 0x20 */ virtual JASTrack* getTrack();
     /* 0x24 */ virtual JASTrack* getChildTrack(s32 index);
 
-    /* 0x04 */ u8 unk_0x4[0x1A];
+    /* 0x04 */ void* mHandle;
+    /* 0x08 */ JAIAudible* mAudible;
+    /* 0x0C */ JAIAudience* mAudience;
+    /* 0x10 */ u8 unk_0x10[0xC];
+    /* 0x1C */ JAISoundActivity mActivity;
+    /* 0x1D */ u8 unk_0x1D;
     /* 0x1E */ u8 mState;
     /* 0x1F */ u8 mDead : 1;
     /* 0x1F */ u8 unk_0x1F_1 : 7;
     /* 0x20 */ u32 mUserData;
     /* 0x24 */ JAISoundFader mFader;
-    /* 0x34 */ u8 unk_0x34[0x64];
+    /* 0x34 */ u8 unk_0x34[0x8];
+    /* 0x3C */ JAISoundParams mSoundParams;
 }; // size 0x98
 
 struct JSUPtrLink {

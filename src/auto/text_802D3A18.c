@@ -65,11 +65,10 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 
 static inline void getViewPos(Vec3f* pos) {
     UnkCamera* camera = lbl_8053AB10->unk_0x24;
-    f32 z = lbl_8054111C;
 
     pos->x = -camera->mViewMtx[0][3];
     pos->y = -camera->mViewMtx[1][3];
-    pos->z = z;
+    pos->z = 0.0f;
 }
 
 void fn_802D3A18(UnkScene* self) {

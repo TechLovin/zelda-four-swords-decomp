@@ -311,7 +311,7 @@ typedef struct J2DTextBoxEx {
     /* 0x3C */ virtual void unk_0x3C();
     /* 0x40 */ virtual void unk_0x40();
     /* 0x44 */ virtual void unk_0x44();
-    /* 0x48 */ virtual void unk_0x48();
+    /* 0x48 */ virtual void makeMatrix(f32 x, f32 y, f32 offsetX, f32 offsetY);
     /* 0x4C */ virtual void unk_0x4C();
     /* 0x50 */ virtual void unk_0x50();
     /* 0x54 */ virtual void unk_0x54();
@@ -5622,10 +5622,18 @@ extern "C" bool fn_800B71C0(J2DTextBoxEx* self, JUTColor black, JUTColor white) 
     fn_800B6D5C(self, hasBlackWhite);
 
     if (hasBlackWhite) {
-        GXColorS10 color0 = {black.r, black.g, black.b, black.a};
-        self->mMaterial->getTevBlock()->setTevColor(0, J2DGXColorS10(color0));
-        GXColorS10 color1 = {white.r, white.g, white.b, white.a};
-        self->mMaterial->getTevBlock()->setTevColor(1, J2DGXColorS10(color1));
+        J2DGXColorS10 color0;
+        color0.r = black.r;
+        color0.g = black.g;
+        color0.b = black.b;
+        color0.a = black.a;
+        self->mMaterial->getTevBlock()->setTevColor(0, color0);
+        J2DGXColorS10 color1;
+        color1.r = white.r;
+        color1.g = white.g;
+        color1.b = white.b;
+        color1.a = white.a;
+        self->mMaterial->getTevBlock()->setTevColor(1, color1);
     }
     return true;
 }
@@ -5889,43 +5897,44 @@ extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* 
     }
 }
 
-extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 index, J2DGXColor* color) {
+extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* __restrict self, u8 tableNo, u16 index, J2DGXColor* color) {
+    J2DAnmColorFullTable* info = &self->mAnmTable[tableNo][index];
     u16 maxFrame;
 
-    maxFrame = self->mAnmTable[tableNo][index].mRMaxFrame;
+    maxFrame = info->mRMaxFrame;
     if (self->base.mFrame < 0.0f) {
-        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset];
+        color->r = self->mRValues[info->mROffset];
     } else if (self->base.mFrame >= maxFrame) {
-        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset + (maxFrame - 1)];
+        color->r = self->mRValues[info->mROffset + (maxFrame - 1)];
     } else {
-        color->r = self->mRValues[self->mAnmTable[tableNo][index].mROffset + (s32)self->base.mFrame];
+        color->r = self->mRValues[info->mROffset + (s32)self->base.mFrame];
     }
 
-    maxFrame = self->mAnmTable[tableNo][index].mGMaxFrame;
+    maxFrame = info->mGMaxFrame;
     if (self->base.mFrame < 0.0f) {
-        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset];
+        color->g = self->mGValues[info->mGOffset];
     } else if (self->base.mFrame >= maxFrame) {
-        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset + (maxFrame - 1)];
+        color->g = self->mGValues[info->mGOffset + (maxFrame - 1)];
     } else {
-        color->g = self->mGValues[self->mAnmTable[tableNo][index].mGOffset + (s32)self->base.mFrame];
+        color->g = self->mGValues[info->mGOffset + (s32)self->base.mFrame];
     }
 
-    maxFrame = self->mAnmTable[tableNo][index].mBMaxFrame;
+    maxFrame = info->mBMaxFrame;
     if (self->base.mFrame < 0.0f) {
-        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset];
+        color->b = self->mBValues[info->mBOffset];
     } else if (self->base.mFrame >= maxFrame) {
-        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset + (maxFrame - 1)];
+        color->b = self->mBValues[info->mBOffset + (maxFrame - 1)];
     } else {
-        color->b = self->mBValues[self->mAnmTable[tableNo][index].mBOffset + (s32)self->base.mFrame];
+        color->b = self->mBValues[info->mBOffset + (s32)self->base.mFrame];
     }
 
-    maxFrame = self->mAnmTable[tableNo][index].mAMaxFrame;
+    maxFrame = info->mAMaxFrame;
     if (self->base.mFrame < 0.0f) {
-        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset];
+        color->a = self->mAValues[info->mAOffset];
     } else if (self->base.mFrame >= maxFrame) {
-        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset + (maxFrame - 1)];
+        color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
     } else {
-        color->a = self->mAValues[self->mAnmTable[tableNo][index].mAOffset + (s32)self->base.mFrame];
+        color->a = self->mAValues[info->mAOffset + (s32)self->base.mFrame];
     }
 }
 

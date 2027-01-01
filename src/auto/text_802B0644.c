@@ -75,6 +75,7 @@ static inline void becomeInvalidEmitter(JPABaseEmitter* emitter) {
 static inline void deleteEmitter(JPABaseEmitter** emitter) {
     if (*emitter != NULL) {
         becomeInvalidEmitter(*emitter);
-        *emitter = NULL;
+        *emitter = 0;
     }
 }
+#pragma cplusplus reset

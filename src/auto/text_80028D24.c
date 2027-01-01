@@ -309,6 +309,8 @@ s32 fn_80028DA0(s32 *arg0) {
     return *arg0;
 }
 
+/* JASProbe is probably a file of its own in the original: its functions are never inlined into the rest of this one. */
+#pragma auto_inline off
 #pragma cplusplus on
 extern "C" void fn_80028DA8(s32 index, const char* name) {
     if (index < 16) {

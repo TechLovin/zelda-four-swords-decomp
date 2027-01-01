@@ -73,3 +73,119 @@ void fn_801F0D20(UnkActor* self, u32 soundId);
 void fn_801F0E34(UnkActor* self, u32 soundId, s32 arg2);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8015EA2C(UnkActor* self) {
+    f32 distance = lbl_8053D5EC;
+    s32 direction;
+
+    switch (self->mState) {
+    case 0:
+        if (self->unkVirtual_0x34()) {
+            if (self->unk_0x240 != 0 && (self->mType == 4 || self->mType == 5)) {
+                fn_801F0D20(self, 3);
+            }
+            self->unk_0x240 = 0;
+            if (self->mType == 6) {
+                self->mState = 4;
+            }
+        } else {
+            self->unk_0x240 = 1;
+        }
+        break;
+    case 1:
+        if (self->unkVirtual_0x34()) {
+            self->unk_0x240 = 1;
+        } else {
+            self->unk_0x240 = 0;
+        }
+        break;
+    case 2:
+        if (self->unkVirtual_0x34()) {
+            self->unk_0x240 = 0;
+            self->mState = 4;
+            break;
+        }
+        fn_801EEC98(self, self->mId, 0, &direction, &distance, 0, 0, 0);
+        if (self->unk_0x240 == 0) {
+            if (direction >= 0 && distance <= lbl_8053D610) {
+                self->unk_0x240 = 1;
+            }
+        } else {
+            if (direction >= 0 && distance >= lbl_8053D614) {
+                self->unk_0x234 = 8;
+                self->unk_0x240 = 0;
+            }
+        }
+        break;
+    case 3:
+        if (self->unkVirtual_0x34()) {
+            self->unk_0x240 = 0;
+            self->mState = 4;
+            break;
+        }
+        if (self->unk_0x238 != 0) {
+            if (self->unk_0x238 == 1) {
+                self->unk_0x238 = 0;
+                self->unk_0x240 = 0;
+                self->unk_0x23C = 180;
+            }
+        } else if (self->unk_0x23C == 0) {
+            self->unk_0x238 = 120;
+            self->unk_0x240 = 1;
+        }
+        break;
+    case 4:
+        self->unk_0x240 = 0;
+        if (self->mScale < lbl_8053D5A4) {
+            JPABaseEmitter* emitter;
+            bool soundPlayed = false;
+
+            for (s32 i = 0; i < 4; i++) {
+                emitter = self->mEmitters[i];
+                if (emitter != 0) {
+                    emitter->mFlags |= 1;
+                    emitter->mMaxFrame = 1;
+                    self->mEmitters[i] = 0;
+                    if (!soundPlayed) {
+                        fn_801F0E34(self, 0x30061, 0);
+                        soundPlayed = true;
+                    }
+                }
+            }
+            self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, lbl_80539F70[self->mDirection], 1, 0, 0, 0, 1, lbl_8053D59C);
+            self->mState = 5;
+        }
+        break;
+    case 5:
+        break;
+    case 6:
+        if (self->unk_0x244 != 0) {
+            self->unkVirtual_0x30(0xFF, 1);
+            self->unk_0x11C = 0;
+        }
+        break;
+    case 7:
+        if (self->unk_0x244 != 0) {
+            self->unkVirtual_0x30(0xFF, 1);
+            self->unk_0x11C = 0;
+        }
+        break;
+    case 8:
+        if (self->unk_0x234 == 0) {
+            if (self->unk_0x248 == 0) {
+                if (self->unk_0x244 != 0) {
+                    self->unkVirtual_0x30(0xFF, 1);
+                    self->unk_0x234 = 8;
+                    self->unk_0x248 = 1;
+                }
+            } else if (self->unk_0x244 == 0) {
+                self->unkVirtual_0x30(0xFF, 1);
+                self->unk_0x234 = 8;
+                self->unk_0x248 = 0;
+            }
+        }
+        break;
+    }
+}
+#pragma cplusplus reset

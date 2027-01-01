@@ -401,7 +401,7 @@ struct JAUSectionHeapMembers {
 /* JAUSectionHeap::TSectionHeapData, with its offsets in JAUSectionHeap */
 struct JAUSectionHeapData {
     /* 0x0EC */ JASWaveBankTable mWaveBanks;
-    /* 0x0F4 */ u8 unk_0x0F4[0x4F0 - 0xF4];
+    /* 0x0F4 */ JASWaveBank* mWaveBankTable[255];
     /* 0x4F0 */ JAISeqDataUser* mSeqDataUser;
     /* 0x4F4 */ JAUDynamicSeqDataMgr mSeqDataMgr;
     /* 0x51C */ struct JAUSeqDataMgr_SeqCollection* mSeqCollection;
@@ -1036,10 +1036,10 @@ extern "C" JAUSectionHeap* fn_8003EA04(JAUSectionHeap* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_80495540;
         self->seqDataMgrVtable = lbl_80495540 + 0x10;
-        JAUSectionHeapData_dt(self);
+        JAUSectionHeapData_dt(&static_cast<JAUSectionHeapData&>(*self));
         JSUList_dt(&self->mSectionList);
         fn_80024B98(&self->seqDataMgrVtable, 0);
-        JAUSectionHeapInstance_dt(&self->seqDataMgrVtable);
+        JAUSectionHeapInstance_dt(&static_cast<JAUSectionHeapInstance&>(*self));
         JAUSection_dt((JAUSection*)self);
         if (shouldDelete > 0) {
             dtor_80084580(self);

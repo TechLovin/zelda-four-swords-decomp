@@ -118,16 +118,15 @@ void fn_8016ADE0(UnkStruct_8016AD84* self) {
         f32 zoom;
         f32 scaleY;
         f32 scaleX;
-        GXColor color;
 
         width = getFbWidth(lbl_8053A980);
         height = getEfbHeight(lbl_8053A980);
         scroll = lbl_8053D964 * (self->unk_0x1C0 & 0x7FF);
-        scaleX = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2380;
-        scaleY = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2384;
+        scaleX = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2384;
         zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
-        halfS = zoom * (lbl_8053D940 * (scaleX * getFbWidth(lbl_8053A980)));
-        halfT = zoom * (lbl_8053D940 * (scaleY * getEfbHeight(lbl_8053A980)));
+        halfS = zoom * (0.5f * (scaleX * getFbWidth(lbl_8053A980)));
+        halfT = zoom * (0.5f * (scaleY * getEfbHeight(lbl_8053A980)));
         s = -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX;
         t = -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY;
         s -= scroll;
@@ -137,9 +136,7 @@ void fn_8016ADE0(UnkStruct_8016AD84* self) {
         fn_8013B1E8(lbl_8053AB10);
         fn_80092984(self->mTexture, 0);
 
-        color = lbl_80543F38;
-        color.a = self->mAlpha;
-        fn_8005EBC4(1, color);
+        setTevAlpha(self->mAlpha);
         fn_8005F538(0, 3, 0);
         fn_8005F56C(0);
 

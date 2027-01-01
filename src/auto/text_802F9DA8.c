@@ -104,6 +104,27 @@ static inline u16 convertPalettes(const u8* src, u8* dst, u32 size) {
     return firstColor;
 }
 
+/* The first color of each palette of 16 is transparent; returns the original very first color */
+static inline u16 convertPalettes(const u8* src, s32 offset, u8* dst, u32 size) {
+    u16 firstColor;
+
+    for (s32 i = 0; i < size; i += 2) {
+        u16 color;
+
+        if (i != 0 && (i & 0x1F) == 0) {
+            color = 0;
+        } else {
+            color = convertColor(&src[offset + i]);
+            if (i == 0) {
+                firstColor = color;
+                color = 0;
+            }
+        }
+        writeColor(&dst[i], color);
+    }
+    return firstColor;
+}
+
 /* Opaque RGB5A3 to the 4-bit form with alpha 4 of 7 */
 static inline u16 makeTranslucent(u16 color) {
     return ((color >> 3) & 0xF00) | 0x4000 | ((color >> 2) & 0xF0) | ((color >> 1) & 0xF);
@@ -147,5 +168,42 @@ static inline void tintPalettes(const u8* src, u8* dst, u32 size, u8 rotate) {
         writeColor(&dst[i], tintColor(color, 1.0f, 0.0f, rotate));
     }
     DCFlushRange(dst, size);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F9DA8(UnkStruct_802F9DA8* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate) {
+    s32 end;
+    s32 color;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x200;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
+    u8* data = expandData(self, src);
+    self->mFirstColors[index] = convertPalettes(&data[offset], self->mPalettes[index] + dstOffset, end);
+
+    /* colors 8 to 10 of palette 13 */
+    u8* palettes = self->mPalettes[index];
+    color = makeTranslucent(readColor(&palettes[0x1B0]));
+    palettes[0x1B0] = color >> 8;
+    palettes[0x1B1] = color;
+    palettes = self->mPalettes[index];
+    color = makeTranslucent(readColor(&palettes[0x1B2]));
+    palettes[0x1B2] = color >> 8;
+    palettes[0x1B3] = color;
+    palettes = self->mPalettes[index];
+    color = makeTranslucent(readColor(&palettes[0x1B4]));
+    palettes[0x1B4] = color >> 8;
+    palettes[0x1B5] = color;
+
+    tintPalettes(self->mPalettes[index] + dstOffset, self->mTintedPalettes[index] + dstOffset, end, rotate);
 }
 #pragma cplusplus reset

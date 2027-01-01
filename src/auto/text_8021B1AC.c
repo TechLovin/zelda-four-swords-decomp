@@ -182,5 +182,5 @@ void fn_8021B1AC(UnkActor* self) {
     if (self->unk_0x138 == NULL) {
         fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_8046A660, 0x27A, 0);
     }
-    self->mPos.y -= -10.5f;
+    self->mPos.y -= lbl_8053FCDC;
 }

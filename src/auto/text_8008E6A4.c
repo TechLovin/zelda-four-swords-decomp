@@ -1031,6 +1031,65 @@ void fn_80091340(void) {
     fn_8005A464(13, 1);
 }
 
+#pragma cplusplus on
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+/* JUtility::TColor */
+struct JUTColor : public GXColor {
+    JUTColor() { set(0xFFFFFFFF); }
+    JUTColor(u32 color) { set(color); }
+
+    void set(u32 color) { *(u32*)&r = color; }
+    operator u32() const { return *(u32*)&r; }
+};
+
+extern "C" {
+void fn_8005EBC4(s32 reg, GXColor color);                                  /* GXSetTevColor */
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                   /* GXSetTevColorIn */
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                   /* GXSetTevAlphaIn */
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
+}
+
+/* JUTResFont::setGX(JUTColor, JUTColor) */
+extern "C" void fn_80091438(JUTFont* self, JUTColor color1, JUTColor color2) {
+    if (color1 == 0 && color2 == 0xFFFFFFFF) {
+        self->setGX();
+        return;
+    }
+
+    fn_8005D3C8(1);
+    fn_8005F11C(2);
+    fn_8005B93C(1);
+    fn_8005EF80(0, 0, 0, 0xFF);       /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL */
+    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    fn_8005EBC4(1, color1);           /* GX_TEVREG0 */
+    fn_8005EBC4(2, color2);           /* GX_TEVREG1 */
+    fn_8005EA6C(0, 2, 4, 8, 15);      /* GX_CC_C0, GX_CC_C1, GX_CC_TEXC, GX_CC_ZERO */
+    fn_8005EAB0(0, 1, 2, 4, 7);       /* GX_CA_A0, GX_CA_A1, GX_CA_TEXA, GX_CA_ZERO */
+    fn_8005EAF4(0, 0, 0, 0, 1, 0);
+    fn_8005EB5C(0, 0, 0, 0, 1, 0);
+    fn_8005EF80(1, 0xFF, 0xFF, 4);    /* GX_TEVSTAGE1, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+    fn_8005EA6C(1, 15, 0, 10, 15);    /* GX_CC_ZERO, GX_CC_CPREV, GX_CC_RASC, GX_CC_ZERO */
+    fn_8005EAB0(1, 7, 0, 5, 7);       /* GX_CA_ZERO, GX_CA_APREV, GX_CA_RASA, GX_CA_ZERO */
+    fn_8005EAF4(1, 0, 0, 0, 1, 0);
+    fn_8005EB5C(1, 0, 0, 0, 1, 0);
+    fn_8005F48C(1, 4, 5, 15);         /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
+    fn_8005ADB4(0, 9, 1, 3, 0);       /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    fn_8005ADB4(0, 11, 1, 5, 0);      /* GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8 */
+    fn_8005ADB4(0, 13, 1, 2, 15);     /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+    fn_8005AD7C();
+    fn_8005A464(9, 1);
+    fn_8005A464(11, 1);
+    fn_8005A464(13, 1);
+}
+#pragma cplusplus reset
+
 u16 fn_80091A7C(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u16 *, 0xC);
 }
@@ -1543,6 +1602,89 @@ JUTVideo* fn_80092C2C(JUTVideo* self, s16 flag) {
         }
     }
     return self;
+}
+
+void fn_80092C94(u32 retraceCount) {
+    JUTXfb* xfb;
+    u32 tick;
+
+    if (lbl_8053A980->mPreCallback != NULL) {
+        lbl_8053A980->mPreCallback(retraceCount);
+    }
+
+    tick = OSGetTick();
+    xfb = lbl_8053A998;
+    lbl_8053A988 = tick - lbl_8053A984;
+    lbl_8053A984 = tick;
+
+    if (xfb == NULL) {
+        fn_8004D0C4(TRUE);
+        fn_8004CF18();
+        return;
+    }
+
+    if (!lbl_8053A994) {
+        lbl_8053A990 = NULL;
+        lbl_8053A994 = 1;
+    }
+
+    if (lbl_8053A990 != NULL) {
+        fn_80089C70(lbl_8053A8F8, lbl_8053A990, JUTVideo_getFbWidth(lbl_8053A980), JUTVideo_getEfbHeight(lbl_8053A980));
+    }
+
+    if (lbl_8053A980->mSetBlack == TRUE) {
+        s32 frameCount = lbl_8053A980->mSetBlackFrameCount;
+
+        if (frameCount > 0) {
+            frameCount--;
+        }
+        lbl_8053A980->mSetBlackFrameCount = frameCount;
+        lbl_8053A980->mSetBlack = frameCount != 0;
+        fn_8004D0C4(TRUE);
+        fn_8004CF18();
+        return;
+    }
+
+    if (xfb == NULL) {
+        fn_8004D0C4(TRUE);
+        fn_8004CF18();
+        return;
+    }
+
+    if (xfb->mBufferNum == 3 || xfb->mBufferNum == 2) {
+        if (!lbl_8053A98C) {
+            s16 index = xfb->mDrawnXfbIndex;
+
+            xfb->mDisplayingXfbIndex = index;
+            if (index < 0) {
+                fn_8004D0C4(TRUE);
+                fn_8004CF18();
+            } else {
+                fn_8004D048(JUTXfb_getDisplayingXfb(xfb));
+                fn_8004CF18();
+                fn_8004D0C4(FALSE);
+                lbl_8053A990 = JUTXfb_getDisplayingXfb(xfb);
+            }
+        }
+    } else if (xfb->mBufferNum == 1) {
+        if (xfb->mSDrawingFlag == 0) {
+            s16 index = xfb->mDrawnXfbIndex;
+
+            if (index >= 0) {
+                xfb->mDisplayingXfbIndex = index;
+                fn_8005CE08(JUTXfb_getDisplayingXfb(xfb), TRUE);
+                fn_8005BA0C();
+                xfb->mSDrawingFlag = 2;
+                lbl_8053A990 = JUTXfb_getDisplayingXfb(xfb);
+                if (fn_8004D0B4() != NULL) {
+                    fn_8004D0C4(FALSE);
+                }
+            } else {
+                fn_8004D0C4(TRUE);
+            }
+        }
+        fn_8004CF18();
+    }
 }
 
 void fn_80092EC8(void) {

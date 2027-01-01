@@ -46,9 +46,6 @@ u8 fn_8025F684(UnkPlayer* player);
 u8 fn_80303750(s32 index);
 void fn_803037D4(s32 index, s32 arg1);
 
-extern const f32 lbl_805405B4; // 0.0f
-extern const f32 lbl_8054061C; // 4.0f
-
 static inline void setDirection(UnkPlayer* player, s32 direction) {
     player->unk_0x3DC = direction;
     player->unk_0x3E8 = direction;

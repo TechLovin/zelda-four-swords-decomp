@@ -54,6 +54,18 @@ static inline s32 getDataSize(u8* src) {
     return lbl_8053AAF8->unk_0xA4->getResSize(src);
 }
 
+/* Two 4-bit pixels, in the other order */
+static inline u8 swapPixels(u8 pixels) {
+    return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
+}
+
+static inline void copyPixels(u8* dst, const u8* src, u32 size) {
+    for (u32 i = 0; i < size; i++) {
+        dst[i] = swapPixels(src[i]);
+    }
+    DCFlushRange(dst, size);
+}
+
 /* Two 4-bit pixels */
 struct UnkPixelPair {
     u8 high : 4;
@@ -85,12 +97,9 @@ extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, s32 i
     }
 
     u8* dst = self->unk_0x88[index] + dstOffset;
-    const u8* data = expandData(self, src) + offset;
+    const UnkPixelPair* data = (const UnkPixelPair*)(expandData(self, src) + offset);
     for (u32 i = 0; i < (u32)end; i++) {
-        u8 value = data[i];
-        u8 low = value & 0xF;
-        u8 high = (value >> 4) & 0xF;
-        dst[i] = high | (low << 4);
+        dst[i] = data[i].high | (data[i].low << 4);
     }
     DCFlushRange(dst, end);
 }

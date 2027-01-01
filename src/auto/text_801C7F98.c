@@ -84,11 +84,6 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-/* Size of an angle, in half turns. */
-static inline f32 angleSize(s16 angle) {
-    return lbl_8053EEE0 * fabsf(angle);
-}
-
 static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053EEFC;

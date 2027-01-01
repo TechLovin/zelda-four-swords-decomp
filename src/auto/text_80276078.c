@@ -39,44 +39,104 @@ u8 fn_802412E0(UnkPlayer* player);
 u8 fn_80241338(UnkPlayer* player);
 u8 fn_802413F0(UnkPlayer* player);
 
-static inline void UnkBox_set(UnkBox* box, f32 left, f32 top, f32 right, f32 bottom) {
-    box->left = left;
-    box->top = top;
-    box->right = right;
-    box->bottom = bottom;
-}
-
 static inline void UnkPlayer_setBoxAround(UnkPlayer* player) {
-    UnkBox_set(&player->unk_0x5EC, player->mPosX - lbl_805402E0, player->mPosY - lbl_805402E0,
-               lbl_805402E0 + player->mPosX, player->mPosY - lbl_805402E0);
+    player->unk_0x5EC.left = player->mPosX - lbl_805402E0;
+    player->unk_0x5EC.top = player->mPosY - lbl_805402E0;
+    player->unk_0x5EC.right = lbl_805402E0 + player->mPosX;
+    player->unk_0x5EC.bottom = player->mPosY - lbl_805402E0;
     player->mDirection = -1;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox0(UnkPlayer* player) {
-    UnkBox_set(&player->unk_0x5EC, lbl_805402C4 + player->mPosX, player->mPosY - lbl_805402C4,
-               lbl_805402D8 + player->mPosX, lbl_805402C4 + player->mPosY);
+    player->unk_0x5EC.left = lbl_805402C4 + player->mPosX;
+    player->unk_0x5EC.top = player->mPosY - lbl_805402C4;
+    player->unk_0x5EC.right = lbl_805402D8 + player->mPosX;
+    player->unk_0x5EC.bottom = lbl_805402C4 + player->mPosY;
     player->mDirection = 0;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox1(UnkPlayer* player) {
-    UnkBox_set(&player->unk_0x5EC, player->mPosX - lbl_805402D8, player->mPosY - lbl_805402C4,
-               player->mPosX - lbl_805402C4, lbl_805402C4 + player->mPosY);
+    player->unk_0x5EC.left = player->mPosX - lbl_805402D8;
+    player->unk_0x5EC.top = player->mPosY - lbl_805402C4;
+    player->unk_0x5EC.right = player->mPosX - lbl_805402C4;
+    player->unk_0x5EC.bottom = lbl_805402C4 + player->mPosY;
     player->mDirection = 1;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox2(UnkPlayer* player) {
-    UnkBox_set(&player->unk_0x5EC, player->mPosX - lbl_805402C4, lbl_805402C4 + player->mPosY,
-               lbl_805402C4 + player->mPosX, lbl_805402D8 + player->mPosY);
+    player->unk_0x5EC.left = player->mPosX - lbl_805402C4;
+    player->unk_0x5EC.top = lbl_805402C4 + player->mPosY;
+    player->unk_0x5EC.right = lbl_805402C4 + player->mPosX;
+    player->unk_0x5EC.bottom = lbl_805402D8 + player->mPosY;
     player->mDirection = 2;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox3(UnkPlayer* player) {
-    UnkBox_set(&player->unk_0x5EC, player->mPosX - lbl_805402C4, player->mPosY - lbl_805402D8,
-               lbl_805402C4 + player->mPosX, player->mPosY - lbl_805402C4);
+    player->unk_0x5EC.left = player->mPosX - lbl_805402C4;
+    player->unk_0x5EC.top = player->mPosY - lbl_805402D8;
+    player->unk_0x5EC.right = lbl_805402C4 + player->mPosX;
+    player->unk_0x5EC.bottom = player->mPosY - lbl_805402C4;
     player->mDirection = 3;
     player->unk_0xB98 = 1;
+}
+
+void fn_80276078(UnkPlayer* player) {
+    player->unk_0xB98 = 0;
+    if (!fn_802413F0(player)) {
+        return;
+    }
+    if (player->unk_0x468 > 0) {
+        UnkPlayer_setBoxAround(player);
+    } else if (player->unk_0x1240 == 0 || player->unk_0x1240 == 2 || player->unk_0x1240 == 3) {
+        switch (player->unk_0x3DC) {
+            case 0:
+                UnkPlayer_setBox0(player);
+                break;
+            case 1:
+                UnkPlayer_setBox1(player);
+                break;
+            case 2:
+                UnkPlayer_setBox2(player);
+                break;
+            case 3:
+                UnkPlayer_setBox3(player);
+                break;
+        }
+    } else if (fn_80241284(player) || fn_80241230(player)) {
+        UnkPlayer_setBoxAround(player);
+    } else if (fn_80241338(player)) {
+        switch (player->unk_0x3DC) {
+            case 0:
+                UnkPlayer_setBox3(player);
+                break;
+            case 1:
+                UnkPlayer_setBox3(player);
+                break;
+            case 2:
+                UnkPlayer_setBox1(player);
+                break;
+            case 3:
+                UnkPlayer_setBox0(player);
+                break;
+        }
+    } else if (fn_802412E0(player)) {
+        switch (player->unk_0x3DC) {
+            case 0:
+                UnkPlayer_setBox1(player);
+                break;
+            case 1:
+                UnkPlayer_setBox0(player);
+                break;
+            case 2:
+                UnkPlayer_setBox3(player);
+                break;
+            case 3:
+                UnkPlayer_setBox2(player);
+                break;
+        }
+    }
 }

@@ -1555,6 +1555,16 @@ extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, c
                                                         bool flag);
 extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color); /* JUTFont::setCharColor */
 extern "C" u32 strlen(const char* str);
+
+/* JUTFont::drawString_size */
+static inline void drawString_size(JUTFont* font, int x, int y, const char* string, u32 length, bool flag) {
+    fn_8008CD70(font, x, y, font->getWidth(), font->getHeight(), string, length, flag);
+}
+
+/* JUTFont::drawString */
+static inline void drawString(JUTFont* font, int x, int y, const char* string, bool flag) {
+    drawString_size(font, x, y, string, strlen(string), flag);
+}
 #pragma cplusplus reset
 
 typedef struct DVDFileInfo {

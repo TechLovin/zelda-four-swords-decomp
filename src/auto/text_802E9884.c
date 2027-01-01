@@ -16,7 +16,7 @@ typedef struct UnkStruct_802E9884 {
     /* 0x240 */ u8 unk_0x240[0x270 - 0x240];
     /* 0x270 */ f32 mSize; /* width, the height is 3/4 of it */
     /* 0x274 */ u8 unk_0x274[0x28D - 0x274];
-    /* 0x28D */ u8 mDirection; /* up to 3: opposite screen edges, see below */
+    /* 0x28D */ u8 mDirection; /* 0: up, 1: down, 2: left, 3: right */
     /* 0x28E */ u8 unk_0x28E[0x290 - 0x28E];
     /* 0x290 */ const u8* mPath; /* list of directions, ended by 0xFF */
     /* 0x294 */ u8 unk_0x294[0x297 - 0x294];

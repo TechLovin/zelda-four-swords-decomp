@@ -208,6 +208,88 @@ static inline void removeFromList(s32 id) {
     fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
 }
 
+static inline void Actor_removeFromList(Actor* self) {
+    UnkStruct_804CB8B0* manager;
+    s32 id;
+
+    id = self->mId;
+    manager = fn_8020D58C();
+    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
+}
+
 static inline void Actor_spawn(Actor* self, s32 type, s32 params) {
     fn_801F9484(fn_801F856C(), type, self->mLayer, &self->mPos, params, -1, -1);
+}
+
+void fn_8011E030(Actor* self) {
+    UnkRect rect;
+
+    fn_801F5930(self);
+    Actor_getRect(self, &rect);
+
+    switch (self->mState) {
+        case 2:
+            break;
+        case 0:
+            fn_80239914(&rect, self->mLayer, self->mId);
+            if (!Actor_checkPlayer(self) && !Actor_checkItems(self)) {
+                if (Actor_isTouchingFire(self)) {
+                    if (self->unk_0x100 != NULL) {
+                        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                        fn_800EC240(manager, self->unk_0x100);
+                        self->unk_0x100 = NULL;
+                    }
+                    if (self->unk_0x104 != NULL) {
+                        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                        fn_800EC240(manager, self->unk_0x104);
+                        self->unk_0x104 = NULL;
+                    }
+                    if (self->mLayer == 0) {
+                        f32 scale = lbl_8053C8BC;
+
+                        if (self->unk_0x230 == 1) {
+                            scale = lbl_8053C8C0;
+                        }
+                        self->unk_0x27C = fn_8013CC50(self->mLayer, &self->mPos, 0x28D, 1, 0, NULL, NULL, 1, scale);
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x28E, 1, 0, NULL, NULL, 1, scale);
+                    }
+                    fn_801F0E34(self, 0x30061, 0);
+                    self->mState = 1;
+                } else {
+                    removeFromList(self->mId);
+                }
+            }
+            break;
+        case 1:
+            if (fn_801CD950(&self->mSize, lbl_8053C8D4, lbl_8053C8D8) == 0) {
+                JPABaseEmitter* emitter = self->unk_0x27C;
+
+                if (emitter != NULL) {
+                    emitter->mFlags |= 1;
+                    emitter->unk_0x24 = 1;
+                }
+                switch (self->unk_0x238) {
+                    case 0:
+                        break;
+                    case 1:
+                        fn_801F0D20(self, 3);
+                        break;
+                    case 2:
+                        fn_801F0D20(self, 0x42);
+                        break;
+                    case 3:
+                        fn_801F0D20(self, 6);
+                        break;
+                }
+                if (self->mDrop != 0) {
+                    Actor_spawn(self, lbl_80464BE8[self->mDrop], lbl_80464C0C[self->mDrop]);
+                }
+                fn_801F3668(self);
+                self->mState = 2;
+            }
+            break;
+    }
+
+    Vec3f_set(&self->mScale, self->mSize, self->mSize, self->mSize);
+    fn_801D1C18((AnimPlayer*)self->anim);
 }

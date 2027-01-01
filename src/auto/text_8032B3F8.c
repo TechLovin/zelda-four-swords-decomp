@@ -80,6 +80,11 @@ static inline f32 UnkStruct_8053AAF8_getRandomSigned(UnkStruct_8053AAF8* self) {
     return lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(self);
 }
 
+/* random number in (center - 1, center + 1] */
+static inline f32 UnkStruct_8053AAF8_getRandomAround(UnkStruct_8053AAF8* self, f32 center) {
+    return center + (lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(self));
+}
+
 /* random number in (-0.5, 0.5] */
 static inline f32 UnkStruct_8053AAF8_getRandomHalf(UnkStruct_8053AAF8* self) {
     return lbl_80541DAC - UnkStruct_8053AAF8_getRandomF(self);
@@ -104,10 +109,9 @@ BOOL fn_8032B3F8(UnkActor_8032B0A4* self) {
                 }
                 self->mBounceCount = 1;
                 if (self->unk_0x27F == 0) {
-                    self->mVelocity.z =
-                        lbl_80541DA0 + (lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
-                    self->mVelocity.x = lbl_80541DAC - UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-                    self->mVelocity.y = lbl_80541DAC - UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                    self->mVelocity.z = lbl_80541DA0 + UnkStruct_8053AAF8_getRandomSigned(lbl_8053AAF8);
+                    self->mVelocity.x = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
+                    self->mVelocity.y = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
                 } else {
                     self->mVelocity.z = lbl_80541DA0;
                     self->unk_0x27F = 0;
@@ -146,9 +150,8 @@ BOOL fn_8032B3F8(UnkActor_8032B0A4* self) {
                     }
                     self->mBounceCount = 1;
                     self->mVelocity.z = lbl_80541D88;
-                    self->mVelocity.x = lbl_80541DAC - UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-                    self->mVelocity.y =
-                        lbl_80541DB0 + (lbl_80541D90 - lbl_80541DA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+                    self->mVelocity.x = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
+                    self->mVelocity.y = lbl_80541DB0 + UnkStruct_8053AAF8_getRandomSigned(lbl_8053AAF8);
                 } else {
                     self->mVelocity.x = lbl_80541D88;
                     self->mVelocity.z = lbl_80541D88;

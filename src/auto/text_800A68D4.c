@@ -5771,28 +5771,6 @@ extern "C" bool fn_800B2C0C(J2DPictureEx* self, u8 index);
 extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
 /* J2DPictureEx::setTevStage */
 extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
-#ifndef J2D_DECLS_AT_TOP
-/* The preset TEV stage settings a J2DPictureEx can use (index into lbl_80463188's tables) */
-typedef enum J2DPictureExStage {
-    J2DPICTUREEX_STAGE_TEXTURE,               // texture * vertex color
-    J2DPICTUREEX_STAGE_INTENSITY,             // the same, for a texture without alpha
-    J2DPICTUREEX_STAGE_BLEND_FIRST,           // texture * blend ratio
-    J2DPICTUREEX_STAGE_BLEND_NEXT,            // the same, added to the previous stage
-    J2DPICTUREEX_STAGE_MODULATE,              // previous stage * vertex color
-    J2DPICTUREEX_STAGE_BLACK_WHITE_TEXTURE,   // black to white by the texture
-    J2DPICTUREEX_STAGE_BLACK_WHITE_INTENSITY, // the same, for a texture without alpha
-    J2DPICTUREEX_STAGE_BLACK_WHITE_BLEND      // black to white by the previous stage
-} J2DPictureExStage;
-
-/* TEV inputs and operation of one J2DPictureExStage */
-typedef struct J2DPictureExStageArgs {
-    /* 0x0 */ u8 a, b, c, d;
-} J2DPictureExStageArgs; // size 0x4
-
-typedef struct J2DPictureExStageOp {
-    /* 0x0 */ u8 op, bias, scale, clamp, reg;
-} J2DPictureExStageOp; // size 0x5
-#endif
 /* J2DPictureEx::setStage(J2DTevStage*, stage_enum) */
 extern "C" void fn_800B3D7C(J2DPictureEx* self, J2DTevStage* stage, J2DPictureExStage type);
 /* J2DPictureEx::setTevKColorSel */

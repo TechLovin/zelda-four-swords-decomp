@@ -67,10 +67,7 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AD78* lbl_8053AD78;
 }
 
-static inline char digitToChar(s32 digit) {
-    return digit + '0';
-}
-
+/* Copies a message to buffer, with its number tags (group 3, tags 3 and 4) replaced by value */
 extern "C" void fn_80443B0C(void* self, char* buffer, s32 index, s32 value) {
     BmgInfoBlock* info = (BmgInfoBlock*)((u8*)lbl_8053AAF8->unk_0xA8->getResource('????', lbl_8048FBD0) + 0x20);
     char* data = (char*)info + info->size; // "DAT1" block

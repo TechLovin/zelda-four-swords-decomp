@@ -472,6 +472,102 @@ extern "C" void fn_8018DFCC(UnkStruct_8018D9D4* self) {
     }
 }
 
+extern Vec3f lbl_804C18B8;  /* position of the last actor set up with unk_0x26C */
+extern s32 lbl_80539FC8;    /* its layer */
+extern s32 lbl_80539FCC;
+extern s32 lbl_80539FD0;
+extern void* lbl_8053AF80; /* sound manager */
+extern const f32 lbl_8053E0D0;
+extern "C" void fn_80458F9C(void* self, u32 fadeCount);
+extern "C" void fn_8018E5E4(UnkStruct_8018D9D4* self) {
+    self->unk_0x080 = lbl_8053E104;
+    self->unk_0x084 = lbl_8053E104;
+    self->unk_0x088 = lbl_8053E0E4;
+    self->unk_0x08C = lbl_8053E0E4;
+    self->unk_0x26C = self->mParams & 1;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    for (int i = 0; i < 4; i++) {
+        self->unk_0x2E8[i] = 0;
+        self->unk_0x2F8[i].x = self->mPos.x;
+        self->unk_0x2F8[i].y = self->mPos.y;
+        self->unk_0x2F8[i].z = self->mPos.z;
+    }
+    lbl_804C18B8.x = lbl_804C18B8.y = lbl_804C18B8.z = lbl_8053E0C8;
+    lbl_80539FC8 = -1;
+    self->mAnimStart = 0;
+    self->mAnimFrame = 0;
+    self->unk_0x280 = lbl_8053E0C8;
+    self->unk_0x288 = lbl_8053E0C8;
+    self->mAnim = 0;
+    self->unk_0x27B = 0;
+    self->unk_0x29C = 0;
+    self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = lbl_8053E0C8;
+    self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053E0C8;
+    self->unk_0x2A0.x = self->mPos.x;
+    self->unk_0x2A0.y = self->mPos.y;
+    self->unk_0x2A0.z = self->mPos.z;
+    self->unk_0x2C4.x = self->mPos.x;
+    self->unk_0x2C4.y = self->mPos.y;
+    self->unk_0x2C4.z = self->mPos.z;
+    self->unk_0x2D0.x = self->mPos.x;
+    self->unk_0x2D0.y = self->mPos.y;
+    self->unk_0x2D0.z = self->mPos.z;
+    self->unk_0x2DC.x = self->mPos.x;
+    self->unk_0x2DC.y = self->mPos.y;
+    self->unk_0x2DC.z = self->mPos.z;
+    self->unk_0x254 = -1;
+    self->unk_0x196 = 1;
+    self->unk_0x294 = lbl_8053E0D0;
+    self->unk_0x298 = lbl_8053E0D0;
+    self->unk_0x2B8 = lbl_8053E0D0;
+    self->unk_0x2BC = lbl_8053E0D0;
+    self->unk_0x2C0 = lbl_8053E18C;
+    self->unk_0x27A = 0;
+    self->unk_0x28C = lbl_8053E0C8;
+    self->unk_0x284 = lbl_8053E140;
+    self->unk_0x290 = lbl_8053E0C8;
+    self->unk_0x274 = 0x300;
+    self->unk_0x328 = 0;
+    self->unk_0x32C = 0;
+    self->unk_0x330 = 0;
+    self->unk_0x27C = -1;
+    self->unk_0x278 = 0;
+    if (self->unk_0x26C == 0) {
+        lbl_80539FCC = -1;
+        lbl_80539FD0 = 9;
+        self->unk_0x2A0.y += lbl_8053E0E0;
+        fn_802D7440(fn_802D6A9C(), 0);
+        self->unk_0x060 = lbl_8053E168;
+        self->unk_0x064 = lbl_8053E16C;
+        self->unk_0x068 = lbl_8053E170;
+        self->unk_0x06C = lbl_8053E124;
+        fn_80458F9C(lbl_8053AF80, 60);
+        self->unk_0x230 = 0;
+    } else {
+        self->unk_0x060 = lbl_8053E104;
+        self->unk_0x064 = lbl_8053E104;
+        self->unk_0x068 = lbl_8053E0E4;
+        self->unk_0x06C = lbl_8053E0E4;
+        self->unk_0x0B0 = 0x05040004;
+        lbl_80539FC8 = self->mLayer;
+        lbl_804C18B8.x = self->unk_0x2A0.x;
+        lbl_804C18B8.y = self->unk_0x2A0.y;
+        lbl_804C18B8.z = self->unk_0x2A0.z;
+        self->unk_0x230 = 26;
+    }
+}
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 

@@ -1609,6 +1609,37 @@ void fn_800E77A4(JPAEmitterWorkData* work, const Mtx mtx) {
     fn_8005FEC8(prjMtx, 0x1E, 0); /* GX_TEXMTX0, GX_MTX3x4 */
 }
 
+void fn_800E77DC(JPAEmitterWorkData* work, const Mtx mtx) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    f32 frame = work->mEmitter->mTick;
+    f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
+    f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
+    f32 transX = frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape);
+    f32 transY = frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape);
+    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    s16 angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
+    f32 sin = JMASSin(angle);
+    f32 cos = JMASCos(angle);
+    Mtx texMtx;
+
+    texMtx[0][0] = scaleX * cos;
+    texMtx[0][1] = -scaleX * sin;
+    texMtx[0][2] = scaleX * (sin * (centerT + transY) - cos * (centerS + transX)) + centerS;
+    texMtx[0][3] = 0.0f;
+    texMtx[1][0] = scaleY * sin;
+    texMtx[1][1] = scaleY * cos;
+    texMtx[1][2] = -scaleY * (sin * (centerS + transX) + cos * (centerT + transY)) + centerT;
+    texMtx[1][3] = 0.0f;
+    texMtx[2][0] = 0.0f;
+    texMtx[2][1] = 0.0f;
+    texMtx[2][2] = 1.0f;
+    texMtx[2][3] = 0.0f;
+    fn_800468F8(texMtx, work->mPrjMtx, texMtx);
+    fn_800468F8(texMtx, mtx, texMtx);
+    fn_8005FEC8(texMtx, 0x1E, 0); /* GX_TEXMTX0, GX_MTX3x4 */
+}
+
 void fn_800E7988(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     TVec3f pos;
     Mtx mtx;
@@ -2086,6 +2117,26 @@ void fn_800EA668(JPAEmitterWorkData* work) {
     }
     TVec3f_set(&work->mVelOmni, 0.0f, 0.0f, work->mVolumePos.z * work->mPublicScale.z);
     TVec3f_set(&work->mVelAxis, 0.0f, 0.0f, work->mVolumePos.z);
+}
+
+void fn_800EA784(JPAEmitterWorkData* work) {
+    s16 theta;
+    f32 rad;
+
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
+        theta = (s16)((work->mVolumeEmitIdx << 16) / work->mCreateNumber) * work->mVolumeSweep;
+        work->mVolumeEmitIdx++;
+    } else {
+        theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
+    }
+    rad = JPABaseEmitter_getRandomF(work->mEmitter);
+    if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
+        rad = 1.0f - rad * rad;
+    }
+    rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
+    TVec3f_set(&work->mVolumePos, rad * JMASSin(theta), 0.0f, rad * JMASCos(theta));
+    TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
+    TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);
 }
 
 void fn_800EA928(JPAEmitterWorkData* work) {
@@ -2886,6 +2937,39 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
     TVec3f trans;
 
     fn_800EF0CC(src, dst, &scale, &trans);
+}
+
+void fn_80046898(Mtx mtx); /* PSMTXIdentity */
+void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
+    TVec3f axis;
+    f32 inv;
+
+    TVec3f_set(&axis, src[0][0], src[1][0], src[2][0]);
+    scale->x = fn_80047090(&axis);
+    TVec3f_set(&axis, src[0][1], src[1][1], src[2][1]);
+    scale->y = fn_80047090(&axis);
+    TVec3f_set(&axis, src[0][2], src[1][2], src[2][2]);
+    scale->z = fn_80047090(&axis);
+    fn_80046898(dst);
+    if (0.0f != scale->x) {
+        inv = 1.0f / scale->x;
+        dst[0][0] = src[0][0] * inv;
+        dst[1][0] = src[1][0] * inv;
+        dst[2][0] = src[2][0] * inv;
+    }
+    if (0.0f != scale->y) {
+        inv = 1.0f / scale->y;
+        dst[0][1] = src[0][1] * inv;
+        dst[1][1] = src[1][1] * inv;
+        dst[2][1] = src[2][1] * inv;
+    }
+    if (0.0f != scale->z) {
+        inv = 1.0f / scale->z;
+        dst[0][2] = src[0][2] * inv;
+        dst[1][2] = src[1][2] * inv;
+        dst[2][2] = src[2][2] * inv;
+    }
+    TVec3f_set(trans, src[0][3], src[1][3], src[2][3]);
 }
 
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {

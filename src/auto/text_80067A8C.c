@@ -5432,7 +5432,7 @@ extern "C" void fn_80078420(TProcessor* self) {
 #pragma cplusplus on
 extern "C" void fn_8007844C(TSequenceProcessor* self, const void* entry, const char* text) {
     self->mCurrent = text;
-    self->mStackSize = 0;
+    self->clearStack();
     self->mOnEnd = fn_80077E68;
     self->do_reset(text);
     self->do_begin_sequence(entry, text);

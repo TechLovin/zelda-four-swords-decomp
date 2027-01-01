@@ -72,19 +72,6 @@ extern s8 lbl_8053A2B1;
 extern s8 lbl_8053A2B2;
 extern s8 lbl_8053A2B3;
 extern s8 lbl_8053A2B4;
-extern const f32 lbl_805425D8;
-extern const f32 lbl_8054261C;
-extern const f32 lbl_80542630;
-extern const f32 lbl_80542634;
-extern const f32 lbl_8054265C;
-extern const f32 lbl_80542660;
-extern const f32 lbl_80542664;
-extern const f32 lbl_80542668;
-extern const f32 lbl_8054266C;
-extern const f32 lbl_80542670;
-extern const f32 lbl_80542674;
-extern const f32 lbl_80542678;
-extern const f32 lbl_8054267C;
 
 static inline void UnkBox_Set(UnkBox* box, f32 left, f32 top, f32 right, f32 bottom) {
     box->left = left;

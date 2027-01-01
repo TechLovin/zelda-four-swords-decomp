@@ -52,8 +52,7 @@ static inline void setSceneFlag(s32 flag) {
 }
 
 void fn_8038DE74(UnkActor_8038DE74* self) {
-    if (self->mFlags[fn_8022F340(self->mPlayer)] != 0 &&
-        fn_802D800C(fn_802D6A9C(), self->mFlags[fn_8022F340(self->mPlayer)]) == TRUE) {
+    if (getFlag(self) != 0 && isSceneFlagSet(getFlag(self)) == TRUE) {
         self->mItem = 12;
     } else {
         switch (fn_802373EC(fn_8022F340(self->mPlayer))) {
@@ -101,8 +100,8 @@ void fn_8038DE74(UnkActor_8038DE74* self) {
                                      3 | ((self->mItem & 0xF) << 4) | ((self->mPlayer & 3) << 8), -1, -1);
         if (self->mChildId >= 0) {
             self->mState = 5;
-            if (self->mFlags[fn_8022F340(self->mPlayer)] != 0) {
-                fn_802D8050(fn_802D6A9C(), self->mFlags[fn_8022F340(self->mPlayer)], 1, 0xFF);
+            if (getFlag(self) != 0) {
+                setSceneFlag(getFlag(self));
             }
         } else {
             self->mItem = 0;

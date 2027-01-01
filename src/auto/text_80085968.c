@@ -2173,7 +2173,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        u8* dst = &self->mBuffer[getLineOffset(self, self->mCurrentLine) + self->mCurrentColumn];
+        u8* dst = &self->mBuffer[getLineOffset(self, self->mCurrentLine)] + self->mCurrentColumn;
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
@@ -3205,8 +3205,8 @@ static void JUTException_showGPR(JUTException* self, OSContext* context) {
 
 #pragma cplusplus on
 /* JUTException::searchPartialModule */
-static inline bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
-                                                    u32* nameOffset) {
+static bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
+                                             u32* nameOffset) {
     if (address == 0) {
         return false;
     }
@@ -3297,10 +3297,10 @@ extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
         if (address >= 0x80000000 && address <= 0x82FFFFFF) {
             found = true;
             fn_80088684(lbl_8053A914, "R%02d: %08XH", i, address);
-            if (!fn_8008AFBC(self, address, TRUE)) {
+            if (!fn_8008AFBC(self, address, true)) {
                 fn_80088710(lbl_8053A914, "  no information\n");
             }
-            fn_80088DE8(lbl_8053A8E0, TRUE);
+            fn_80088DE8(lbl_8053A8E0, true);
             fn_8008C308(self->mPrintWaitTime);
         }
     }

@@ -77,12 +77,12 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_805400A8;
 }
 
-static inline f32 sins(s16 angle) {
-    return lbl_8052EBC0[(u16)angle >> 5].sin;
+static inline f32 sins(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
 }
 
-static inline f32 coss(s16 angle) {
-    return lbl_8052EBC0[(u16)angle >> 5].cos;
+static inline f32 coss(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].cos;
 }
 
 static inline f32 fastSqrt(f32 x) {

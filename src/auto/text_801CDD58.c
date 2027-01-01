@@ -10,7 +10,7 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f;
 
-extern const f32 lbl_8053EFC4; /* 0.0f */
+extern f32 lbl_8053EFC4; /* 0.0f */
 
 #pragma cplusplus on
 /* The actor base class of text_801CE32C.c */

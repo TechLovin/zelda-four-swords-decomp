@@ -81,27 +81,33 @@ static inline f32 square(f32 x) {
 }
 
 static inline f32 squaredDistanceXY(const Vec3f* a, const Vec3f* b) {
-    return square(a->x - b->x) + square(a->y - b->y);
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+
+    return square(dx) + square(dy);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
-    u8 isNear;
-    s32 i;
-
     if (self->unk_0x094 == 0x23 || self->unk_0x094 == 0x24) {
         return;
     }
 
-    isNear = FALSE;
-    if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer) == 0) {
+    s32 layer = self->mLayer;
+    u8 isNear = FALSE;
+    s32 i;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
         if (self->mState == 1 || self->mState == 9) {
             for (i = 0; i < 4; i++) {
-                if (fn_8023A51C(i) && self->mLayer == fn_8023DE58(i) &&
-                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
-                    isNear = TRUE;
-                    break;
+                if (fn_8023A51C(i)) {
+                    layer = self->mLayer;
+                    if (layer == fn_8023DE58(i) &&
+                        !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                        isNear = TRUE;
+                        break;
+                    }
                 }
             }
             if (isNear && self->mPos.z <= lbl_80541D98) {
@@ -133,10 +139,13 @@ extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
         }
         if (self->mState != 0) {
             for (i = 0; i < 4; i++) {
-                if (fn_8023A51C(i) && self->mLayer == fn_8023DE58(i) &&
-                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
-                    isNear = TRUE;
-                    break;
+                if (fn_8023A51C(i)) {
+                    layer = self->mLayer;
+                    if (layer == fn_8023DE58(i) &&
+                        !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                        isNear = TRUE;
+                        break;
+                    }
                 }
             }
             if (isNear && self->unk_0x27E) {

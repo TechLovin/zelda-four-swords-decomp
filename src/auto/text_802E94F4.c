@@ -171,7 +171,7 @@ extern "C" void fn_802E94F4(UnkStruct_802EACC8* self) {
 
     Vec2f center = Vec2f(self->mCenter).add(lbl_805412EC, lbl_805412F8);
     Rectf view = lbl_8053AB10->unk_0x24->unk_0x164;
-    clampCenter(center, self->mBounds, view.right - view.left, view.bottom - view.top);
+    clampCenter(center, self->mBounds, (view.right - view.left) / 2.0f, (view.bottom - view.top) / 2.0f);
 
     if (self->mViewWidth != self->mTargetViewWidth) {
         self->mViewWidth += self->mViewWidthStep;

@@ -78,6 +78,8 @@ static inline UnkActor_80208520* getActor(s32 id) {
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
+    s32 id;
+    UnkChild_80208520* child;
     f32 y;
     f32 x;
     s32 count;
@@ -87,9 +89,11 @@ static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            if (self->mChildren[i].mId >= 0) {
-                UnkActor_80208520* actor = getActor(self->mChildren[i].mId);
+        child = &self->mChildren[i];
+        if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
+            id = child->mId;
+            if (id >= 0) {
+                UnkActor_80208520* actor = getActor(id);
 
                 if (actor != NULL) {
                     x += actor->mPos.x;
@@ -144,7 +148,7 @@ void fn_80208520(UnkActor_80208520* self, Vec2f* pos, Vec2f* step) {
     getCenter(self, &center);
     direction = fn_801CD354(chooseDirection(self));
     offsetX = lbl_8053F8E0;
-    offsetY = offsetX;
+    offsetY = lbl_8053F8E0;
     switch (direction) {
     case 0:
         offsetX += lbl_8053F908;

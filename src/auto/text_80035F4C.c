@@ -870,23 +870,24 @@ u16 fn_80038128(JASTrack* track, u32 index) {
     return fn_800399D8(&track->mPort, index);
 }
 
-#pragma cplusplus on
+void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 #pragma use_lmw_stmw on
-extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
-extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
-    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+void fn_8003814C(JASTrack* track, JASPauseFlag value) {
+    u32 i;
+    s32 j;
+
+    for (i = 0; i < track->mChannelMgrCount; i++) {
         if (track->mChannelMgrs[i] != NULL) {
             fn_800394DC(track->mChannelMgrs[i], value);
         }
     }
-    for (int i = 0; i < 16; i++) {
-        if (track->mChildren[i] != NULL) {
-            fn_8003814C(track->mChildren[i], value);
+    for (j = 0; j < 16; j++) {
+        if (track->mChildren[j] != NULL) {
+            fn_8003814C(track->mChildren[j], value);
         }
     }
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 void fn_800383D4(JASTrack* track, JASPauseFlag value) {
     if (track->unk_0x244_0 != value) {

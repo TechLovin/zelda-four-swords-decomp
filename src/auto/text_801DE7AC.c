@@ -49,8 +49,8 @@ void fn_801D01A0(UnkActor_801DE7AC* self, const Vec2f* target, Vec2f* out, f32 m
 void* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
 
-static inline u8 isStopped(UnkActor_801DE7AC* self) {
-    return fn_801CCF7C(self);
+static inline UnkActor_801DE7AC* getActor(s32 id) {
+    return fn_801F666C(fn_801F856C(), id);
 }
 
 static inline UnkActor_801DE7AC* getTarget(const UnkActor_801DE7AC* self) {
@@ -130,8 +130,9 @@ static inline void updateVelocityZ(UnkActor_801DE7AC* self, u8 stopped) {
     }
 }
 
-void fn_801DE7AC(UnkActor_801DE7AC* self) {
-    u8 stopped = fn_801CCF7C();
+void fn_801DE7AC(void* arg0) {
+    UnkActor_801DE7AC* self = arg0;
+    u8 stopped = fn_801CCF7C(self);
 
     self->mVelocity.x = lbl_8053F480;
     self->mVelocity.y = lbl_8053F480;

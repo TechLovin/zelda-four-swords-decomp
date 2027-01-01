@@ -3428,6 +3428,26 @@ void fn_80071A0C(s32 attr, u32 base, u8 stride) {
     GDWriteCPCmd(cpAttr + 0xB0, stride); /* CP_REG_ARRAYSTRIDE_ID */
 }
 
+/* ends a transfer: stores the bytes an immediate read got */
+static inline void CompleteTransfer(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    u8* buf;
+    u32 data;
+    s32 i;
+    s32 len;
+
+    if (exi->state & EXI_STATE_BUSY) {
+        if ((exi->state & EXI_STATE_IMM) && (len = exi->immLen)) {
+            buf = exi->immBuf;
+            data = __EXIRegs[chan * 5 + 4];
+            for (i = 0; i < len; i++) {
+                *buf++ = data >> ((3 - i) * 8);
+            }
+        }
+        exi->state &= ~EXI_STATE_BUSY;
+    }
+}
+
 #pragma dont_inline on
 void SetExiInterruptMask(s32 chan, EXIControl* exi) {
     EXIControl* exi2 = &Ecb_804B97D8[2];

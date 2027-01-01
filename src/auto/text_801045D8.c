@@ -48,6 +48,13 @@ struct Vec3f {
 }; // size 0xC
 
 struct UnkRect {
+    void set(f32 newLeft, f32 newTop, f32 newRight, f32 newBottom) {
+        left = newLeft;
+        top = newTop;
+        right = newRight;
+        bottom = newBottom;
+    }
+
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -118,7 +125,7 @@ void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 #pragma cplusplus on
 extern "C" void fn_801045D8(UnkActor* self) {
     f32 y = lbl_8049C3B8.unk_0x4 +
-            (self->mPos.y + lbl_8053C1FC * (lbl_8049C3B8.unk_0x0 + lbl_80463E50[self->unk_0x238]) +
+            (self->mPos.y + 16.0f * (lbl_8049C3B8.unk_0x0 + lbl_80463E50[self->unk_0x238]) +
              lbl_80463E98[self->unk_0x238]);
 
     switch (self->unk_0x234) {
@@ -136,27 +143,27 @@ extern "C" void fn_801045D8(UnkActor* self) {
             u16 angle;
 
             angle = 0;
-            distance = lbl_8053C1F8;
+            distance = 0.0f;
             direction = 0;
             player = 0;
             fn_801EEC98(self, self->mId, &angle, &direction, &distance, &player, 0, 0);
-            if (player >= 0 && fn_8023E724(player)->y - y < lbl_8053C210) {
+            if (player >= 0 && fn_8023E724(player)->y - y < 80.0f) {
                 self->unkVirtual_0x30(0xFF, 1);
                 self->unk_0x245 = 1;
             }
         } else if (self->unk_0x245 == 1) {
-            self->unk_0x240 -= lbl_8053C214;
-            if (self->unk_0x240 < lbl_8053C218) {
+            self->unk_0x240 -= 0.2f;
+            if (self->unk_0x240 < -24.0f) {
                 self->unk_0x244 = 0;
             }
-            if (self->unk_0x240 < lbl_8053C21C) {
-                self->unk_0x240 = lbl_8053C21C;
+            if (self->unk_0x240 < -40.0f) {
+                self->unk_0x240 = -40.0f;
                 self->unk_0x245 = 2;
             }
-            fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053C220, lbl_8053C1F8);
+            fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, 1.0f, 0.0f);
             fn_80134DE4(lbl_8053AAF8, 1, 0);
         } else {
-            self->unk_0x240 = lbl_8053C21C;
+            self->unk_0x240 = -40.0f;
             self->unk_0x244 = 0;
         }
         break;
@@ -165,10 +172,10 @@ extern "C" void fn_801045D8(UnkActor* self) {
     if (self->unk_0x244 != 0) {
         UnkRect rect;
 
-        rect.left = self->mPos.x - lbl_8053C224;
-        rect.top = y - lbl_8053C224;
-        rect.right = lbl_8053C224 + self->mPos.x;
-        rect.bottom = lbl_8053C224 + y;
+        rect.left = self->mPos.x - 32.0f;
+        rect.top = y - 32.0f;
+        rect.right = 32.0f + self->mPos.x;
+        rect.bottom = 32.0f + y;
         fn_80239914(&rect, self->mLayer, self->mId);
     }
 

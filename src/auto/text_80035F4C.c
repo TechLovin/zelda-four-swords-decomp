@@ -196,6 +196,15 @@ void fn_8002D54C(JASDspTChannel* channel, s16 value);   /* JASDsp::TChannel::set
 void fn_8002AD9C(JASChannel* channel, u16 directRelease); /* JASChannel::release */
 void fn_8002C19C(JASChannel* channel);
 
+/* JAudio2's JASSoundParams */
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; /* size: 0x14 */
+
 /* JSystem's JASTrack::TChannelMgr */
 typedef struct TChannelMgr {
     /* 0x00 */ JASChannel* mChannels[TRACK_CHANNEL_MAX];

@@ -58,9 +58,9 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0xFD68 */ u8 pad_0xFD68[0x3200];
     /* 0x12F68 */ u32 unk_0x12F68[32]; /* bit flags */
     /* 0x12FE8 */ u32 unk_0x12FE8[32]; /* bit flags, count unknown */
-    /* 0x13068 */ u8 pad_0x13068[0x20];
-    /* 0x13088 */ f32 unk_0x13088[8][2];
-    /* 0x130C8 */ u8 pad_0x130C8[0x20];
+    /* 0x13068 */ u32 unk_0x13068[8]; /* params; 0x13068, 0x13088 and 0x130C8 are parallel arrays */
+    /* 0x13088 */ Vec2f unk_0x13088[8];
+    /* 0x130C8 */ u32 unk_0x130C8[8]; /* -1 when the entry is free */
     /* 0x130E8 */ Vec2f unk_0x130E8[8];
     /* 0x13128 */ u32 unk_0x13128[8]; /* -1 when the entry is free */
     /* 0x13148 */ Vec2f unk_0x13148[8];
@@ -782,7 +782,7 @@ void fn_802D9CD8(UnkStruct_802D7544* self) {
     obj->unk_0x154[1] = self->unk_0xCC[1];
     obj->unk_0x154[2] = self->unk_0xCC[2];
     obj->unk_0x154[3] = self->unk_0xCC[3];
-    Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], lbl_8054111C);
+    Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], 0.0f);
     Vec3f_copy(&lbl_8053AB10->unk_0x20->unk_0x2368, &pos);
 }
 #pragma exceptions reset

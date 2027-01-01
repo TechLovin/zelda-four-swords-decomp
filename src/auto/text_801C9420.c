@@ -33,10 +33,6 @@ extern const f32 lbl_8053EF14; // 14.0f
 
 u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer); /* is the way blocked? */
 
-static inline f32 lengthSquared(f32 x, f32 y) {
-    return x * x + y * y;
-}
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -71,13 +67,13 @@ static inline void Vec2f_normalize(Vec2f* self) {
 void fn_801C9420(UnkActor* self, Vec2f* offset) {
     f32 startX = self->mPos.x;
     f32 startY = self->mPos.y;
-    s32 i;
     s32 j;
+    s32 i;
 
     for (i = 0; i < 2; i++) {
-        Vec2f prev;
-        Vec2f next;
         Vec2f pos;
+        Vec2f next;
+        Vec2f prev;
         f32 stepX;
         f32 stepY;
 
@@ -89,7 +85,6 @@ void fn_801C9420(UnkActor* self, Vec2f* offset) {
         pos.y = startY;
         for (j = 0; j < 30; j++) {
             Vec2f delta;
-            f32 lengthSq;
 
             prev.x = pos.x;
             prev.y = pos.y;
@@ -99,10 +94,7 @@ void fn_801C9420(UnkActor* self, Vec2f* offset) {
                 break;
             }
             Vec2f_set(&delta, self->unk_0x32C.x - pos.x, self->unk_0x32C.y - pos.y);
-            lengthSq = delta.x * delta.x + delta.y * delta.y;
-            if (!(lengthSq <= FLT_TOLERANCE)) {
-                Vec2f_scale(&delta, invSqrt(lengthSq));
-            }
+            Vec2f_normalize(&delta);
             Vec2f_scale(&delta, lbl_8053EF14);
             next.x = pos.x + delta.x;
             next.y = pos.y + delta.y;

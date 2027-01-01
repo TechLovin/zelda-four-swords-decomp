@@ -91,9 +91,83 @@ void fn_802A3948(void* self, Vec3f* pos, s32 player, s32 layer, s32 tile);
 static inline void startOpening(UnkActor_802DFD90* self) {
     self->mState = 2;
     setVec3f(&self->mPos.x, &self->mTilePos.x);
-    self->mPos.x += lbl_8054118C;
-    self->mPos.y += lbl_8054118C;
-    self->unk_0x060.set(lbl_80541194, lbl_80541194, lbl_8054118C, lbl_80541190);
+    self->mPos.x += 16.0f;
+    self->mPos.y += 16.0f;
+    self->unk_0x060.set(-16.0f, -16.0f, 16.0f, 0.0f);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802DFD90(UnkActor_802DFD90* self) {
+    f32 x;
+    f32 y;
+
+    if (self->mState < 2) {
+        x = 16.0f + self->mPos.x;
+        y = 16.0f + self->mPos.y;
+    } else {
+        x = self->mPos.x;
+        y = self->mPos.y;
+    }
+
+    Rect rect(self->unk_0x060);
+    rect.move(x, y);
+    fn_80239914(&rect, self->mLayer, self->mId);
+    s32 player = fn_80239558(&rect, self->mLayer, self->mId);
+
+    switch (self->mState) {
+        case 0: {
+            s32 other = fn_8023AF14(&rect, self->mLayer, 0.0f, 0);
+            if (player >= 0 && fn_80230CFC(player) == 3) {
+                self->mState = 1;
+                self->mPlayer = player;
+                self->mTimer = 0.0f;
+            } else if (other >= 0 && fn_8023513C(other) && fn_80230CFC(other) == 3) {
+                self->mPlayer = other;
+                self->mTimer = 0.0f;
+                startOpening(self);
+            }
+            break;
+        }
+        case 1:
+            if (player >= 0 && self->mPlayer == player && fn_80230CFC(player) == 3) {
+                self->mTimer += 1.0f;
+                if (self->mTimer >= 25.0f) {
+                    startOpening(self);
+                }
+            } else if (self->mPlayer != player) {
+                self->mPlayer = -1;
+                self->mState = 0;
+            }
+            break;
+        case 2:
+            fn_8029E050(lbl_8053AC98, &self->mTilePos, self->mLayer, lbl_8046E9B0[self->unk_0x234][0],
+                        lbl_8046E9B0[self->unk_0x234][1], lbl_8046E9B0[self->unk_0x234][2],
+                        lbl_8046E9B0[self->unk_0x234][3]);
+            self->mState = 3;
+            self->mTimer = 0.0f;
+            break;
+        case 3:
+            if (((s32)self->mTimer & 3) == 0) {
+                fn_801F0E34(self, 0x3000E, 0);
+            }
+            self->mTimer += 0.5;
+            self->mPos.y -= 0.5;
+            if (self->mTimer >= 16.0f) {
+                self->mTilePos.y = self->mPos.y - 16.0f;
+                fn_802A3948(lbl_8053AC98, &self->mTilePos, self->mPlayer, self->mLayer, 0x266);
+                self->mTilePos.x += 16.0f;
+                fn_802A3948(lbl_8053AC98, &self->mTilePos, self->mPlayer, self->mLayer, 0x269);
+                self->mState = 4;
+            }
+            break;
+        case 4:
+            if (self->unk_0x234 == 1) {
+                fn_801F0D20(self, 3);
+            }
+            self->unk_0x11C = 0;
+            break;
+    }
+}
 #pragma cplusplus reset

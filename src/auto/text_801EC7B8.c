@@ -74,7 +74,9 @@ static inline u8 UnkEntryList_hasId(UnkEntryList* self, s32 index) {
 }
 
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 /* when in this frame the player passed x: 1.0f is the end of it, 0.0f the start */

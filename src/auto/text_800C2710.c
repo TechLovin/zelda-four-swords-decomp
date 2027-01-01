@@ -1104,10 +1104,10 @@ typedef struct J3DAnmTextureSRTKey {
     /* 0x50 */ s16* mPostRotData;
     /* 0x54 */ f32* mPostTransData;
     /* 0x58 */ void* mPostAnmTable;
-    /* 0x5C */ u8 unk_0x5C[0x4];
+    /* 0x5C */ u8* mPostUpdateTexMtxID;
     /* 0x60 */ u16* mPostUpdateMaterialID;
     /* 0x64 */ JUTNameTab mPostUpdateMaterialName;
-    /* 0x74 */ u8 unk_0x74[0x4];
+    /* 0x74 */ void* mPostSRTCenter; /* Vec* */
     /* 0x78 */ u32 mTexMtxCalcType;
 } J3DAnmTextureSRTKey; /* size = 0x7C */
 
@@ -5455,6 +5455,36 @@ extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlo
     self->mpDrawInitData = fn_800CEC6C(block, block->mDrawInitDataOffset);
     self->mpVcdVatCmdBuffer = 0;
     return self;
+}
+
+extern "C" void fn_800BCD7C(J3DShape* self); /* J3DShape::initialize */
+extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo); /* J3DShapeFactory::newShapeMtx */
+extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s32 mtxGroupNo); /* J3DShapeFactory::newShapeDraw */
+extern "C" J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, void* vtxDescList) {
+    J3DShape* shape = (J3DShape*)fn_80084370(sizeof(J3DShape));
+    if (shape != 0) {
+        shape->vtable = lbl_8049A428;
+        shape->mCurrentMtx[0] = 0x3CF3CF00;
+        shape->mCurrentMtx[1] = 0x00F3CF3C;
+        fn_800BCD7C(shape);
+    }
+
+    shape->mMtxGroupNum = self->getMtxGroupNum(shapeNo);
+    shape->mRadius = self->getRadius(shapeNo);
+    shape->mVtxDesc = self->getVtxDescList(shapeNo);
+    shape->mShapeMtx = (J3DShapeMtx**)fn_80084478(shape->mMtxGroupNum * sizeof(J3DShapeMtx*));
+    shape->mShapeDraw = (J3DShapeDraw**)fn_80084478(shape->mMtxGroupNum * sizeof(J3DShapeDraw*));
+    shape->mMin = self->getMin(shapeNo);
+    shape->mMax = self->getMax(shapeNo);
+    shape->mVcdVatCmd = self->mpVcdVatCmdBuffer + shapeNo * 0xC0;
+
+    for (s32 i = 0; i < shape->mMtxGroupNum; i++) {
+        shape->mShapeMtx[i] = fn_800CE6A0(self, flags, shapeNo, i);
+        shape->mShapeDraw[i] = fn_800CE990(self, shapeNo, i);
+    }
+
+    shape->mIndex = shapeNo;
+    return shape;
 }
 
 extern "C" J3DShapeMtx* fn_800CE8EC(J3DShapeMtx* self, s16 flag) {

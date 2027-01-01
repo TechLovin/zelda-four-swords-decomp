@@ -28,6 +28,12 @@ extern const u8 lbl_8053F8C8[4]; // countdown by number of players: 2, 30, 30, 3
 s32 fn_80138A30(void* arg0); /* number of players */
 s32 fn_801CD664(s32 max);    /* random integer in [0, max) */
 
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -89,4 +95,79 @@ public:
     /* 0x2B0 */ UnkStruct_80207B2C unk_0x2B0[4];
 };
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, Vec3f* pos, s32 arg5) {
+    UnkStruct_80207B2C* entry = &self->unk_0x2B0[index];
+
+    if (entry->unk_0x4 == 0) {
+        u8 isFirst = TRUE;
+        u8 isLast = TRUE;
+        s32 i;
+
+        entry->unk_0x4 = TRUE;
+        entry->unk_0x8 = arg2;
+        entry->unk_0xC = arg3;
+        Vec3f_set(&entry->unk_0x10, pos->x, pos->y, pos->z);
+        entry->unk_0x1C = arg5;
+
+        for (i = 0; i < 4; i++) {
+            if (i != index) {
+                if (self->unk_0x2B0[i].unk_0x4 != 0) {
+                    isFirst = FALSE;
+                } else {
+                    isLast = FALSE;
+                }
+            }
+        }
+
+        if (isFirst) {
+            self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
+        } else if (isLast && self->unk_0x2AA != 0) {
+            s32 values[4];
+            s32 pickCount = 1;
+            s32 remaining;
+            s32 j;
+
+            self->unk_0x2A8 = TRUE;
+            switch (fn_80138A30(lbl_8053AAF8)) {
+                case 3:
+                    pickCount = 2;
+                    break;
+                case 4:
+                    pickCount = 3;
+                    break;
+            }
+
+            for (j = 0; j < 4; j++) {
+                values[j] = j;
+            }
+            remaining = 4;
+            for (j = 0; j < pickCount; j++) {
+                s32 value = values[fn_801CD664(remaining)];
+
+                self->unk_0x2A9 |= 1 << value;
+                if (remaining > 0) {
+                    u8 found = FALSE;
+                    s32 k;
+
+                    for (k = 0; k < remaining; k++) {
+                        if (!found) {
+                            if (value == values[k]) {
+                                found = TRUE;
+                            }
+                        } else {
+                            values[k - 1] = values[k];
+                        }
+                    }
+                    if (found) {
+                        remaining--;
+                    }
+                }
+            }
+            self->unkVirtual_0xA8();
+        }
+    }
+}
 #pragma cplusplus reset

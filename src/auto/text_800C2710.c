@@ -9117,10 +9117,18 @@ extern "C" void fn_800D5948(J3DColorBlockLightOn* self) {
     u8* start = GDGetCurrPointer();
     GDOverflowCheck(lbl_80539E18);
     GDWriteXFCmdHdr(0x100E, 4);
-    self->mColorChan[0].load();
-    self->mColorChan[2].load();
-    self->mColorChan[1].load();
-    self->mColorChan[3].load();
+    GDWrite_u32(calcChanCtrl(self->mColorChan[0].getEnable(), (GXColorSrc)self->mColorChan[0].getAmbSrc(),
+                             (GXColorSrc)self->mColorChan[0].getMatSrc(), self->mColorChan[0].getLightMask(),
+                             (GXDiffuseFn)self->mColorChan[0].getDiffuseFn(), (GXAttnFn)self->mColorChan[0].getAttnFn()));
+    GDWrite_u32(calcChanCtrl(self->mColorChan[2].getEnable(), (GXColorSrc)self->mColorChan[2].getAmbSrc(),
+                             (GXColorSrc)self->mColorChan[2].getMatSrc(), self->mColorChan[2].getLightMask(),
+                             (GXDiffuseFn)self->mColorChan[2].getDiffuseFn(), (GXAttnFn)self->mColorChan[2].getAttnFn()));
+    GDWrite_u32(calcChanCtrl(self->mColorChan[1].getEnable(), (GXColorSrc)self->mColorChan[1].getAmbSrc(),
+                             (GXColorSrc)self->mColorChan[1].getMatSrc(), self->mColorChan[1].getLightMask(),
+                             (GXDiffuseFn)self->mColorChan[1].getDiffuseFn(), (GXAttnFn)self->mColorChan[1].getAttnFn()));
+    GDWrite_u32(calcChanCtrl(self->mColorChan[3].getEnable(), (GXColorSrc)self->mColorChan[3].getAmbSrc(),
+                             (GXColorSrc)self->mColorChan[3].getMatSrc(), self->mColorChan[3].getLightMask(),
+                             (GXDiffuseFn)self->mColorChan[3].getDiffuseFn(), (GXAttnFn)self->mColorChan[3].getAttnFn()));
     for (u32 i = 0; i < 8; i++) {
         if (self->mLight[i] != 0) {
             fn_800BFF38(self->mLight[i], i);

@@ -2496,6 +2496,7 @@ JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     }
     return NULL;
 }
+#pragma auto_inline reset
 
 /* fn_800EC240 (JPAEmitterManager) is in another file in the original: drop auto_inline off once this file is split. */
 #pragma auto_inline off
@@ -3085,6 +3086,39 @@ void fn_800ED2CC(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* b
     self->mSqDist = block->mData->mVal1 * block->mData->mVal1;
 }
 
+void fn_800ED340(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f accel;
+    f32 sqDist;
+
+    TVec3f_subTo(&self->base.mAccel, &self->mCenter, &ptcl->mLocalPosition);
+    sqDist = TVec3f_squared(&self->base.mAccel);
+    if (sqDist > self->mSqDist) {
+        TVec3f_setLength(&self->base.mAccel, self->mSqDist * (10.0f * block->mMag) / sqDist);
+    } else {
+        TVec3f_setLength(&self->base.mAccel, 10.0f * block->mMag);
+    }
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->base.mAccel.x;
+    accel.z = self->base.mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
+}
+
 void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
     fn_80046ED8(work->mGlobalRot, &block->mDir, &self->mAxis);
     TVec3f_normalize(&self->mAxis);
@@ -3518,6 +3552,47 @@ void* fn_800EF320(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" BOOL fn_800F0310(JPABaseParticle* self, JPAEmitterWorkData* work) {
+    if (++self->mAge >= self->mLifeTime) {
+        return TRUE;
+    }
+    self->mTime = (f32)self->mAge / (f32)self->mLifeTime;
+    if (self->mStatus & 0x20) {
+        self->mOffsetPosition.x = work->mGlobalPos.x;
+        self->mOffsetPosition.y = work->mGlobalPos.y;
+        self->mOffsetPosition.z = work->mGlobalPos.z;
+    }
+    self->mVelType2.x = self->mVelType2.y = self->mVelType2.z = 0.0f;
+    if (!(self->mStatus & 0x40)) {
+        fn_800F2F60(work->mResource, work, self);
+    }
+    TVec3f_add(&self->mVelType2, &self->mVelType0);
+    TVec3f_scaleSelf(&self->mVelType1, work->mEmitter->mAirResist);
+    f32 scale = self->mMoment * self->mDrag;
+    TVec3f_set(&self->mVelocity, scale * (self->mVelType1.x + self->mVelType2.x),
+               scale * (self->mVelType1.y + self->mVelType2.y), scale * (self->mVelType1.z + self->mVelType2.z));
+    if (work->mEmitter->mParticleCallBack != 0) {
+        work->mEmitter->mParticleCallBack->execute(work->mEmitter, self);
+    }
+    if (self->mStatus & 2) {
+        return TRUE;
+    }
+    fn_800F2E78(work->mResource, work, self);
+    self->mRotateAngle += self->mRotateSpeed;
+    if (work->mResource->mChildShape != 0 && fn_800F07FC(self, work)) {
+        for (s32 i = work->mResource->mChildShape->mData->mRate; i > 0; i--) {
+            fn_800EB6BC(work->mEmitter, self);
+        }
+    }
+    TVec3f_add(&self->mLocalPosition, &self->mVelocity);
+    TVec3f_set(&self->mPosition, self->mLocalPosition.x * work->mGlobalScl.x + self->mOffsetPosition.x,
+               self->mLocalPosition.y * work->mGlobalScl.y + self->mOffsetPosition.y,
+               self->mLocalPosition.z * work->mGlobalScl.z + self->mOffsetPosition.z);
+    return FALSE;
+}
+#pragma cplusplus reset
 
 void fn_800F059C(void) {
 

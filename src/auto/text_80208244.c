@@ -121,21 +121,26 @@ static inline void placeChildren(UnkActor_80208244* self) {
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
+    s32 id;
+    s32 count;
+    s32 i;
     f32 y;
     f32 x;
-    s32 count = 0;
-    s32 i;
 
     x = lbl_8053F8E0;
     y = x;
+    count = 0;
     for (i = 0; i < 4; i++) {
         if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            UnkActor_80208244* child = findActor(self->mChildren[i].mId);
+            id = self->mChildren[i].mId;
+            if (id >= 0) {
+                UnkActor_80208244* child = getActor(id);
 
-            if (child != NULL) {
-                x += child->mPos.x;
-                y += child->mPos.y;
-                count++;
+                if (child != NULL) {
+                    x += child->mPos.x;
+                    y += child->mPos.y;
+                    count++;
+                }
             }
         }
     }
@@ -169,11 +174,8 @@ static inline s32 chooseDirection(UnkActor_80208244* self) {
 }
 
 void fn_80208244(UnkActor_80208244* self, s32 state) {
-    s32 i;
     s32 direction;
     u8 steps;
-    Vec2f pos;
-    Vec2f step;
 
     switch (state) {
     case 1:
@@ -185,29 +187,10 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
         direction = chooseDirection(self);
         steps = fn_801CD664(3) + 1;
         self->unk_0x34A += steps;
-        for (i = 0; i < 4; i++) {
-            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
-
-                if (child != NULL) {
-                    fn_80209D20(child, direction, steps);
-                }
-            }
-        }
+        moveChildren(self, direction, steps);
         break;
     case 4:
-        fn_80208520(self, &pos, &step);
-        for (i = 0; i < 4; i++) {
-            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
-
-                if (child != NULL) {
-                    fn_80209CF4(child, &pos);
-                }
-            }
-            pos.x += step.x;
-            pos.y += step.y;
-        }
+        placeChildren(self);
         self->unk_0x230 |= 0x2000;
         break;
     case 5:

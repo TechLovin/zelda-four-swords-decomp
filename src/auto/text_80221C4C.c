@@ -165,8 +165,7 @@ extern "C" void fn_80221C4C(UnkActor* self) {
             fn_802216E8(self, 60);
             if (self->mPos.z <= lbl_8053FEA0) {
                 if (self->mFlags & 0x2000) {
-                    fn_801D22DC(&self->mAnim, 0x18, 0, 0);
-                    self->setState(5);
+                    UnkActor_startCrouch(self);
                 } else {
                     self->mVelocity.z = lbl_8053FE70;
                 }

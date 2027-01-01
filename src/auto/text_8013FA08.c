@@ -201,7 +201,7 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     Mtx_clearTranslation(mtx);
     params.mPaletteMap.mEntries[3] = self->mPalette;
 
-    s32 index = self->getFrame();
+    s32 frame = self->getFrame();
     Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
     params.mMtx = &mtx;
     if (self->mLayer == 8) {
@@ -217,17 +217,12 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mParams == 1) {
             base = 0x446;
         }
-        fn_801EF574(lbl_80465A80, base + (self->mDirection * 4 + index), &pos, &params);
-        if (self->mState == 2 || self->mState == 1) {
-            index = lbl_8049F1E0[self->unk_0x258];
-        } else {
-            index = lbl_8049F1C0[self->mDirection * 2 + self->getTimerBit(3)];
-        }
-        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index + 0x158, false, 2, -1, 0, 0, 0);
+        fn_801EF574(lbl_80465A80, self->mDirection * 4 + base + frame, &pos, &params);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getIcon(self) + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {
-        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + 0x446 + index, 1.0f, 1.0f, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + 0x446 + frame, 1.0f, 1.0f, &params, 7, 0, 0);
     } else {
-        fn_801F02BC(self, lbl_80465A80, getSobIndex(self, index), 1.0f, 1.0f, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, getSobIndex(self, frame), 1.0f, 1.0f, &params, 7, 0, 0);
     }
 }
 #pragma cplusplus reset

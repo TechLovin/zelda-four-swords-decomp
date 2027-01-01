@@ -22,7 +22,7 @@ extern const f32 lbl_8053EFC4;     // 0.0f
 extern const f32 lbl_8053EFE0;     // 32.0f
 extern const f32 lbl_8053EFE4;     // 0.5f
 extern const f32 lbl_8053EFE8;     // 3.0f
-extern const f32 lbl_8053EFF4;     // 7.0f
+extern f32 lbl_8053EFF4;           // 7.0f
 
 #define FLT_TOLERANCE (lbl_8053EFE0 * lbl_80539D44[0])
 

@@ -127,6 +127,12 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     return result;
 }
 
+/* sets the actor's rect and gives it moved to x, y */
+static inline void initRect(UnkActor_802E7DB8* self, UnkRect* rect, f32 x, f32 y) {
+    UnkRect_set(&self->unk_0x060, lbl_80541260, lbl_80541260, lbl_80541264, lbl_80541264);
+    UnkRect_setMoved(rect, &self->unk_0x060, x, y);
+}
+
 /* steps id to the next actor with that name, FALSE if there is none */
 static inline BOOL nextActorId(u32 name, s32* id) {
     s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);

@@ -65,7 +65,7 @@ extern const f32 lbl_80542F30; /* -8.5f */
 extern const f32 lbl_80542F34; /* 8.5f */
 extern const f32 lbl_80542F38; /* -8.0f */
 
-u8 fn_80138A30(UnkStruct_8053AAF8* self); /* number of players */
+s32 fn_80138A30(UnkStruct_8053AAF8* self); /* number of players */
 void fn_802A3884(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 tile);
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 tile);
 void* fn_802D6A9C(void);
@@ -84,4 +84,60 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->top = top;
     self->right = right;
     self->bottom = bottom;
+}
+
+void fn_80375F3C(UnkActor* self) {
+    u8 playerCount;
+    BOOL enabled;
+
+    self->mPos.x += lbl_80542F28;
+    self->mPos.y += lbl_80542F28;
+    Vec3f_set(&self->mVelocity, lbl_80542F2C, lbl_80542F2C, lbl_80542F2C);
+    UnkBox_set(&self->unk_0x060, lbl_80542F30, lbl_80542F30, lbl_80542F34, lbl_80542F34);
+    UnkBox_set(&self->unk_0x080, lbl_80542F38, lbl_80542F38, lbl_80542F28, lbl_80542F28);
+    self->unk_0x250 = -1;
+    self->unk_0x24C = self->mParams & 0xFFF;
+    self->unk_0x23C = (self->mParams >> 12) & 7;
+    self->unk_0x248 = self->mParams >> 27;
+    self->unk_0x240 = (self->mParams >> 25) & 3;
+    self->unk_0x238 = 0;
+    self->unkVirtual_0x30(0xFF, 0);
+    self->unk_0x244 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x230 = 0;
+
+    playerCount = fn_80138A30(lbl_8053AAF8);
+    enabled = FALSE;
+    if (self->unk_0x240 == 0) {
+        enabled = TRUE;
+    } else if (self->unk_0x240 == 1) {
+        if (playerCount != 2) {
+            enabled = TRUE;
+        }
+    } else if (self->unk_0x240 == 2) {
+        if (playerCount != 2 && playerCount != 3) {
+            enabled = TRUE;
+        }
+    } else if (self->unk_0x240 == 3) {
+        enabled = TRUE;
+    }
+
+    if (enabled == TRUE) {
+        if (self->unk_0x23C >= 3 && fn_802D7888(fn_802D6A9C(), self->unk_0x248) == 1) {
+            fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);
+            self->unkVirtual_0x30(0xFF, 1);
+            if (self->unk_0x23C == 4) {
+                self->unk_0x234 = 2;
+            } else {
+                self->unk_0x244 = 1;
+            }
+        } else {
+            fn_802A3884(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xAC);
+        }
+    } else {
+        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);
+        self->unkVirtual_0x30(0xFF, 1);
+        self->unk_0x234 = 2;
+        self->unk_0x244 = 1;
+    }
 }

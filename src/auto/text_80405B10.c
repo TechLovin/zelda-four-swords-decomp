@@ -128,7 +128,14 @@ static inline void resetChildren(UnkStruct_80405B10* self) {
 }
 
 void fn_80405B10(UnkStruct_80405B10* self, int direction) {
-    int count = countRowFlags(self);
+    int count = 0;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x38C & (1 << (self->unk_0x340 * 4 + i))) {
+            count++;
+        }
+    }
 
     if (count == 1) {
         return;

@@ -30,6 +30,10 @@ static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }
 
+static inline BOOL isZero(f32 x, f32 y) {
+    return lengthSquared(x, y) <= lbl_8053EFE0 * lbl_80539D44[0];
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -39,4 +43,58 @@ static inline f32 invSqrt(f32 x) {
     guess = __frsqrte(x);
     x = lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
     return x;
+}
+
+u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
+    u8 blocked = fn_801CFA70(self, from, to, layer);
+
+    if (!blocked) {
+        f32 y = to->y - from->y;
+        f32 x = to->x - from->x;
+        f32 length = lengthSquared(x, y);
+        BOOL isZero = length <= lbl_8053EFE0 * lbl_80539D44[0];
+
+        if (!isZero) {
+            Vec2f start;
+            Vec2f end;
+            f32 sin;
+            f32 cos;
+            f32 offsetX;
+            f32 offsetY;
+
+            if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
+                length = invSqrt(length);
+                x *= length;
+                y *= length;
+            }
+            sin = lbl_8052EBC0[0xC000 >> 5].sin;
+            cos = lbl_8052EBC0[0xC000 >> 5].cos;
+            offsetX = x * cos - y * sin;
+            offsetY = x * sin + y * cos;
+            offsetX *= lbl_8053EFF4;
+            offsetY *= lbl_8053EFF4;
+
+            start.x = from->x;
+            start.y = from->y;
+            end.x = to->x;
+            end.y = to->y;
+            start.x += offsetX;
+            start.y += offsetY;
+            end.x += offsetX;
+            end.y += offsetY;
+            blocked = fn_801CFA70(self, &start, &end, layer);
+            if (!blocked) {
+                start.x = from->x;
+                start.y = from->y;
+                end.x = to->x;
+                end.y = to->y;
+                start.x += -offsetX;
+                start.y += -offsetY;
+                end.x += -offsetX;
+                end.y += -offsetY;
+                blocked = fn_801CFA70(self, &start, &end, layer);
+            }
+        }
+    }
+    return blocked;
 }

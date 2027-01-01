@@ -75,12 +75,8 @@ struct Rect {
     f32 getCenterY() const { return bottom + 0.5f * (top - bottom); }
     void getCenter(Vec3f* center) const {
         center->z = 0.0f;
-
-        f32 x = right + 0.5f * (left - right);
-        f32 y = bottom + 0.5f * (top - bottom);
-
-        center->x = x;
-        center->y = y;
+        center->x = right + 0.5f * (left - right);
+        center->y = bottom + 0.5f * (top - bottom);
     }
 
     /* 0x0 */ f32 left;
@@ -215,16 +211,16 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
 
     switch (self->getDirection()) {
     case 0:
-        self->mRect.set(lbl_80540464, lbl_80540480, self->unk_0x238.x, self->unk_0x238.y - lbl_80540480);
+        self->mRect.set(0.0f, 3.0f, self->unk_0x238.x, self->unk_0x238.y - 3.0f);
         break;
     case 1:
-        self->mRect.set(-self->unk_0x238.x, lbl_80540480, lbl_80540464, self->unk_0x238.y - lbl_80540480);
+        self->mRect.set(-self->unk_0x238.x, 3.0f, 0.0f, self->unk_0x238.y - 3.0f);
         break;
     case 2:
-        self->mRect.set(lbl_80540480, lbl_80540464, self->unk_0x238.x - lbl_80540480, self->unk_0x238.y);
+        self->mRect.set(3.0f, 0.0f, self->unk_0x238.x - 3.0f, self->unk_0x238.y);
         break;
     case 3:
-        self->mRect.set(lbl_80540480, -self->unk_0x238.y, self->unk_0x238.x - lbl_80540480, lbl_80540464);
+        self->mRect.set(3.0f, -self->unk_0x238.y, self->unk_0x238.x - 3.0f, 0.0f);
         break;
     }
 

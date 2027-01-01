@@ -22,18 +22,12 @@ struct Vec3f {
     f32 z;
 };
 
-/* a Vec3f seen as a pair and a single */
-struct Vec3fPair {
-    __vec2x32float__ xy;
-    f32 z;
-};
-
 static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
-    __vec2x32float__ xy = ((const Vec3fPair*)src)->xy;
 
     dst->z = z;
-    ((Vec3fPair*)dst)->xy = xy;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 class UnkPlayer;

@@ -134,17 +134,6 @@ static inline s32 isInLayerTable(u16 tile, int layer) {
     return FALSE;
 }
 
-static inline s32 isInTable5(const u16* table, u16 tile) {
-    s32 i;
-
-    for (i = 0; i < 5; i++) {
-        if (tile == table[i]) {
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
 s32 fn_802252F4(UnkVec2_80226AE0* pos, s32 layer) {
     u16 tile = getTile(fn_802D6A9C(), *pos, layer);
 

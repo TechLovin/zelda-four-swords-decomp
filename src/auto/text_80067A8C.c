@@ -1727,6 +1727,49 @@ int fseek(FILE* file, s32 offset, int whence) {
     return ret;
 }
 
+int fn_8006AA78(FILE* file, u32 offset, int whence) {
+    if (file->file_mode.file_kind != 1 || file->file_state.error) {
+        lbl_8053A738 = 0x28;
+        return -1;
+    }
+    if (file->file_state.io_state == 1) {
+        if (__flush_buffer(file, NULL)) {
+            file->file_state.error = 1;
+            file->buffer_len = 0;
+            lbl_8053A738 = 0x28;
+            return -1;
+        }
+    }
+    if (whence == 1) {
+        whence = 0;
+        offset += _ftell(file);
+    }
+    if (whence != 2 && file->file_mode.io_mode != 3 &&
+        (file->file_state.io_state == 2 || file->file_state.io_state == 3)) {
+        if (offset >= file->position || offset < file->buffer_pos) {
+            file->file_state.io_state = 0;
+        } else {
+            file->buffer_ptr = file->buffer + (offset - file->buffer_pos);
+            file->buffer_len = file->position - offset;
+            file->file_state.io_state = 2;
+        }
+    } else {
+        file->file_state.io_state = 0;
+    }
+    if (file->file_state.io_state == 0) {
+        if (file->position_proc != NULL && file->position_proc(file->handle, &offset, whence, file->ref_con)) {
+            file->file_state.error = 1;
+            file->buffer_len = 0;
+            lbl_8053A738 = 0x28;
+            return -1;
+        }
+        file->file_state.eof = 0;
+        file->position = offset;
+        file->buffer_len = 0;
+    }
+    return 0;
+}
+
 static int unicode_to_UTF8(char* s, u16 wchar) {
     int number_of_bytes;
     char* target_ptr;

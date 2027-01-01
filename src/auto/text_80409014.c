@@ -90,6 +90,9 @@ public:
 
 /* a pane of the screen with its original size */
 struct UnkPane_80409014 {
+    f32 getWidth() const { return mWidth; }
+    f32 getHeight() const { return mHeight; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPicture* mPicture;
     /* 0x08 */ u8 unk_0x08[0x18 - 0x8];
@@ -148,39 +151,31 @@ void fn_80409014(UnkStruct_80409330* self) {
 
         picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-
-        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
-        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
-        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543914);
+        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+                    lbl_80543914);
     } else if (self->mRotateTimer < 90) {
         s32 time = self->mRotateTimer - 45;
         f32 ratio = (time * time) / lbl_80543910;
 
         picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-
-        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
-        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
-        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543914);
+        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+                    lbl_80543914);
     } else if (self->mRotateTimer < 135) {
         s32 time = self->mRotateTimer - 90;
         f32 ratio = (time * time) / lbl_80543910;
 
         picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-
-        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
-        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
-        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543918);
+        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+                    lbl_80543918);
     } else {
         s32 time = self->mRotateTimer - 135;
         f32 ratio = (time * time) / lbl_80543910;
 
         picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-
-        f32 centerY = self->mRotatePane->mHeight * lbl_805438C8;
-        f32 centerX = self->mRotatePane->mWidth * lbl_805438C8;
-        fn_80096094(picture, centerX, centerY, ROTATE_Z, lbl_80543918);
+        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+                    lbl_80543918);
     }
 }

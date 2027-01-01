@@ -60,6 +60,14 @@ void fn_801D01A0(UnkActor_801D4C70* self, const Vec2f* target, Vec2f* out, f32 m
 void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+static inline f32 getSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 getCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->x = x;
     v->y = y;
@@ -108,12 +116,8 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
     }
     default:
         if (self->unk_0x5D1 != 0) {
-            Vec2f velocity;
-
-            Vec2f_set(&velocity, lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin,
+            Vec2f_set(&self->mVelocity, lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin,
                       lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos);
-            self->mVelocity.x = velocity.x;
-            self->mVelocity.y = velocity.y;
         } else {
             Vec2f velocity;
             Vec2f target;

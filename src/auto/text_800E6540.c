@@ -1419,6 +1419,38 @@ static inline void TVec3f_setLength(TVec3f* self, f32 length) {
 }
 
 void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst); // JPABaseEmitter::calcEmitterGlobalPosition
+void fn_80046898(Mtx mtx);                                 // PSMTXIdentity
+
+static inline void TVec3s_set(TVec3s* self, s16 x, s16 y, s16 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
+static inline void TVec3f_zero(TVec3f* self) {
+    self->x = self->y = self->z = 0.0f;
+}
+
+static inline void JPADynamicsBlock_getEmitterScl(const JPADynamicsBlock* self, TVec3f* dst) {
+    TVec3f_set(dst, self->mData->mEmitterScl.x, self->mData->mEmitterScl.y, self->mData->mEmitterScl.z);
+}
+
+static inline void JPADynamicsBlock_getEmitterTrs(const JPADynamicsBlock* self, TVec3f* dst) {
+    TVec3f_set(dst, self->mData->mEmitterTrs.x, self->mData->mEmitterTrs.y, self->mData->mEmitterTrs.z);
+}
+
+static inline void JPADynamicsBlock_getEmitterDir(const JPADynamicsBlock* self, TVec3f* dst) {
+    TVec3f_set(dst, self->mData->mEmitterDir.x, self->mData->mEmitterDir.y, self->mData->mEmitterDir.z);
+}
+
+static inline void JPADynamicsBlock_getEmitterRot(const JPADynamicsBlock* self, TVec3s* dst) {
+    TVec3s_set(dst, self->mData->mEmitterRot.x, self->mData->mEmitterRot.y, self->mData->mEmitterRot.z);
+}
+
+/* JMath::TRandom_fast_::get */
+static inline u32 JPAEmitterWorkData_getRandom(JPAEmitterWorkData* self) {
+    return self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+}
 u8 fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work); // JPABaseParticle::canCreateChild
 void fn_800F2E78(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_p
 void fn_800F2EEC(JPAResource* self, JPAEmitterWorkData* work, JPABaseParticle* ptcl); // JPAResource::calc_c
@@ -3955,7 +3987,7 @@ extern "C" void fn_800F2478(JPAResource* self, JPAEmitterWorkData* work) {
     u8 isCross = JPABaseShape_getType(self->mBaseShape) == 4 || JPABaseShape_getType(self->mBaseShape) == 8;
     work->mDLType = isCross;
     work->mPlaneType = work->mDLType ? 2 : JPABaseShape_getBasePlaneType(self->mBaseShape);
-    work->mPrjType = JPABaseShape_getPrjType(self->mBaseShape);
+    work->mPrjType = JPABaseShape_isEnableProjection(self->mBaseShape) ? JPABaseShape_isEnableTexCrdAnm(self->mBaseShape) + 1 : 0;
     work->mAlivePtcls = &work->mEmitter->mAlivePtclBase;
     fn_800F2A9C(self);
 

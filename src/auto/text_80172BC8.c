@@ -87,7 +87,11 @@ void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 s
 void fn_80172BC8(UnkActor_80172BC8* self);
 }
 
-extern "C" const f32 lbl_8053DAB8; /* 0.0f */
+extern "C" {
+extern const f32 lbl_8053DAB8; /* 0.0f */
+extern const f32 lbl_8053DABC; /* 2.0f */
+extern const f32 lbl_8053DAC0; /* 1.0f */
+}
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = lbl_8053DAB8;

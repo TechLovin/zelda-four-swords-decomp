@@ -34,6 +34,7 @@ extern "C" u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link);                  
 
 /* JSUTree<T>: a list of children and a link in the parent's list. */
 struct JSUTree : public JSUPtrList, public JSUPtrLink {
+    JSUTree(void* owner) : JSUPtrList(), JSUPtrLink(owner) {}
     JSUTree* getFirstChild() { return static_cast<JSUTree*>(mHead); }
     JSUTree* getLastChild() { return static_cast<JSUTree*>(mTail); }
     JSUTree* getPrevChild() { return static_cast<JSUTree*>(mPrev); }

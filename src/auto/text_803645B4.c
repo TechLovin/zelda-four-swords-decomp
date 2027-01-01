@@ -77,7 +77,9 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 }
 
 static inline UnkActor* getActor(s32 index) {
-    return fn_801F856C()->mActors[index];
+    UnkActorManager* manager = fn_801F856C();
+
+    return manager->mActors[index];
 }
 
 void fn_803645B4(UnkWalker* self) {

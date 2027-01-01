@@ -16,7 +16,7 @@ class JAISoundID {
 public:
     JAISoundID(u32 id) { mId.mFull = id; }
     JAISoundID(const JAISoundID& other) { mId.mFull = other.mId.mFull; }
-    operator u32() const { return *(const u32*)this; }
+    operator u32() const { return mId.mFull; }
     u8 getGroupID() const { return mId.mInfo.mGroupID; }
 
     union {
